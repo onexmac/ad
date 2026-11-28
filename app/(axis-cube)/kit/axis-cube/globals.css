@@ -182,7 +182,7 @@ html:has(.axis-loader:not(.out)), html:has(.axis-loader:not(.out)) body { backgr
 .axis .os-card-in { position: absolute; right: 0; bottom: 0; display: grid; padding: 6px; box-sizing: border-box; }
 .axis .os-card canvas { display: block; filter: var(--mac-letters); }
 .axis .os-item {
-  position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 48px; padding: 0 14px; margin: 0;
+  position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 48px; padding: 0 14px 0 22px; margin: 0;
   border: 0; border-radius: 12px; background: none; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
 }
 .axis .os-item:active { background: var(--mac-ink); }
