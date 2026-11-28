@@ -93,6 +93,18 @@ Open:
 
 - Lines over the room. Marcos, 24 Nov 00:24: "There's like a set of lines overlaying the room." Not found yet: it needs a screenshot.
 
+## 2.5.8 · 2026-11-28 17:35
+
+**Claude:** The iCube now answers a knock-knock. Double tap it to bring its screen up close, and double tap the screen to go back out. One tap still does nothing, so a stray finger won't whisk you away.
+
+Asked by Marcos, 28 Nov 17:31: "Double tap on the iCube zooms in. Double tap again goes back out"
+
+- Two taps on the iCube, within 0.35 s and close together, bring its screen close. With a cube in hand, as the iCube is in view then.
+- Close up, two taps on the screen take you back out.
+- A single tap on the iCube still does nothing, and a single tap on the screen is Cube OS's (its folders and its back triangle). Two taps half a second apart are two single taps.
+- The other ways stay: a long press or a slide down on the iCube brings it close; a slide down or to the right on the screen, or BACK, takes it away.
+- While initials are being typed after a solve, a double tap does not close the screen, as nothing else does. ([#303](https://github.com/onexmac/ad/pull/303))
+
 ## 2.5.7 · 2026-11-28 16:30
 
 **Claude:** The right side now plays by one simple rule: start a slide up or down anywhere right of where the right face begins, even below the cube, and it rolls the cube from the right face. Left of that line, it flips the usual way.
