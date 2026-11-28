@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "year": 2026,
   "week": 48,
-  "date": "2026-11-27",
-  "updatedAt": "2026-11-27T22:08:52.651Z",
+  "date": "2026-11-28",
+  "updatedAt": "2026-11-28T21:05:17.636Z",
   "isSample": false,
   "items": [
     {
@@ -12,22 +12,135 @@
       "kind": "game",
       "status": "live",
       "importance": 3,
-      "title": "The Grand Major 2026 starts in Stockholm, with Twitch drops",
-      "dek": "The Finals' Grand Major is underway. Watching on Twitch Nov 27–29 earns up to five free items, ending with the Grand Inferno Helmet.",
+      "title": "The Grand Major is underway, with Twitch drops through Nov 29",
+      "dek": "The Finals' Grand Major runs November 27–29. Watch on Twitch to collect drops before they end on the 29th.",
       "body": [
-        "Embark's official account posted on November 27 that \"The Grand Major 2026 is finally here,\" along with the Day 1 schedule for the Stockholm event. The tournament is running as planned.",
-        "The game's Steam Community hub lists Twitch drops for November 27 to 29. Each hour watched unlocks one item, up to five hours: Box of Glory Charm, Throwing Knives, R.357, Sledgehammer, then the Grand Inferno Helmet.",
-        "To get all five, watch at least five hours before the event ends on November 29."
+        "The Finals' Grand Major started November 27 and runs through November 29. Twitch drops are available until November 29.",
+        "Sources disagree on the start time and even the start day. The reachthefinals.com homepage banner lists the event as November 28–29. Check the official channels before tuning in for a specific match.",
+        "Update 12.5.0 (November 26) is mostly about the event's esports side. It adds nothing new on seasons or arenas beyond the two store sets already tracked. No source mentions Season 13 yet."
       ],
-      "date": "2026-11-27",
+      "date": null,
       "when": "2026-11-27",
       "tags": [
         "esports",
-        "twitch drops"
+        "twitch drops",
+        "event"
       ],
-      "source": "The Finals (X, @reachthefinals)",
-      "url": "https://x.com/reachthefinals/status/2126254770646327307",
+      "source": "Steam",
+      "url": "https://store.steampowered.com/news/app/2073850/view/703285469074424492",
       "image": "https://static1.squarespace.com/static/62d66fa29e72c560f8efc020/65369029e42c1853834ee4b8/6af4750defdf1442e9b8de94/1794561167799/THEFINALS_S12_StoreUpdate_12_3_Thumbnail_NO_TEXT.jpg?format=1500w"
+    },
+    {
+      "id": "tfd-1410",
+      "franchise": "descendant",
+      "kind": "game",
+      "status": "out",
+      "importance": 1,
+      "title": "Patch 1.4.10 full notes: Freyna effects fix and Negentropy tooltip",
+      "dek": "The full 1.4.10 notes are out. They bring small fixes but no new Descendant or skin.",
+      "body": [
+        "Nexon has posted the full notes for The First Descendant patch 1.4.10 on Steam. The patch went live November 25 at 23:00 PST, and Nexon's news page lists the notes on November 27.",
+        "The notes add a smaller visual-effects fix for Freyna, a clearer Negentropy tooltip and general bug fixes. There is no new Descendant or skin in this patch."
+      ],
+      "date": null,
+      "when": "2026-11-25",
+      "tags": [
+        "patch notes",
+        "freyna"
+      ],
+      "source": "Steam",
+      "url": "https://store.steampowered.com/news/app/2074920/view/714545101887504973",
+      "image": "https://clan.akamai.steamstatic.com/images/42627465/a0bbb9bbd1a4f897439add27c46df6639b5cd149.png"
+    },
+    {
+      "id": "tfd-devnote",
+      "franchise": "descendant",
+      "kind": "skin",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "December 17: Winter Event Pass, Nell premium skin and beach skins",
+      "dek": "Nexon's official livestream recap lists a big December 17 skin drop, including Serena's and Nell's new looks.",
+      "body": [
+        "Nexon's official recap of the November 16 dev livestream lists several skins for December 17. A Winter Event Pass includes Royal Kingston Academy skins for Taurus and Serena. Also listed are the 2026 Skin Contest skins, a premium skin for Nell, and beach vacation skins for Raven and Monet.",
+        "Plan your currency around that date. Earlier winter-themed skins have only been reported by fan accounts, not by Nexon."
+      ],
+      "date": null,
+      "when": "2026-12-17",
+      "tags": [
+        "skins",
+        "event pass",
+        "livestream"
+      ],
+      "source": "Steam",
+      "url": "https://store.steampowered.com/news/app/2074920/view/713417933269763278",
+      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2074920/ba9afd809c443d3777d3de385105b5787a0ef33d/capsule_616x353.jpg?t=1789716956"
+    },
+    {
+      "id": "cod-s1-reloaded",
+      "franchise": "cod",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 1,
+      "title": "Season 1 Reloaded still has no official date",
+      "dek": "Activision hasn't dated Season 1 Reloaded for Modern Warfare 4 and Warzone yet. Release dates you see now are guesses.",
+      "body": [
+        "Activision still hasn't given a release date for Season 1 Reloaded. Esports.gg says there is \"no concrete release date\" yet.",
+        "Any dates going around are outside predictions, not announcements. No new women operator skins have turned up in the store either, though only a limited check was possible this issue."
+      ],
+      "date": null,
+      "tags": [
+        "mw4",
+        "warzone",
+        "season 1"
+      ],
+      "source": "Esports.gg",
+      "url": "https://esports.gg/guides/call-of-duty/when-is-season-1-reloaded-in-modern-warfare-4-answered/",
+      "image": "https://image.u4n.com/article/202611/1902/3507/ooGOtPwa6v4mnicuL1wEE8odMg0a5XDkPpxxtBVT.webp"
+    },
+    {
+      "id": "zzz-34-program",
+      "franchise": "zzz",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 3,
+      "title": "Version 3.4 launches December 2",
+      "dek": "ZZZ 3.4 arrives Tuesday with Sunbringer, Kafka, a free Robin and the Cosmic Beat skin.",
+      "body": [
+        "HoYoverse confirms Zenless Zone Zero Version 3.4 launches December 2.",
+        "The update brings Sunbringer, Kafka, a free Robin and the Cosmic Beat skin. All of these are already covered in earlier stories. Save your pulls for the start of the update."
+      ],
+      "date": null,
+      "when": "2026-12-02",
+      "tags": [
+        "version 3.4",
+        "banners"
+      ],
+      "source": "HoYoverse",
+      "url": "https://www.hoyoverse.com/en-us/news/167445",
+      "image": "https://clan.akamai.steamstatic.com/images/46096005/b0ad9d562ae08b67dee2750b1abb0c0b615f733d.png"
+    },
+    {
+      "id": "sb-overwatch-eve-protocol",
+      "franchise": "stellar",
+      "kind": "collab",
+      "status": "out",
+      "importance": 2,
+      "title": "Overwatch × Stellar Blade \"EVE Protocol\" skins",
+      "dek": "Overwatch heroes dressed as Stellar Blade characters, including Widowmaker as Eve and D.Va as Lily. It started November 3.",
+      "body": [
+        "Overwatch's \"EVE Protocol\" crossover with Stellar Blade started November 3, or November 4 in Korea. According to the official key art, Widowmaker becomes Eve, D.Va becomes Lily, Soldier: 76 becomes Adam, Freja becomes Raven and Vendetta becomes Tachy.",
+        "Prices and bundle contents were not reported when the collab was announced. Check the Overwatch in-game shop for what is still on sale."
+      ],
+      "date": "2026-10-25",
+      "when": "2026-11-03",
+      "tags": [
+        "overwatch",
+        "crossover",
+        "eve"
+      ],
+      "source": "MMOHuts",
+      "url": "https://mmohuts.com/news/overwatchs-stellar-blade-crossover-starts-november-3",
+      "image": "https://theesportslibrary.com/wp-content/uploads/2026/10/overwatch-stellar-blade-eve-protocol-collab.jpg"
     },
     {
       "id": "tf-tgm26-bundles",
@@ -70,51 +183,6 @@
       "source": "IDC Games",
       "url": "https://idcgames.com/en/the-finals/news/the-finals%E2%80%99-tgm26-event-pass-gives-you-16-levels-to-finish-after-the-grand-major-2026-11-16-09-25-14225",
       "image": "https://cdn.idcgames.com/storage/image/1486/tgm26-event-pass-the-finals/default.jpg"
-    },
-    {
-      "id": "tfd-1410",
-      "franchise": "descendant",
-      "kind": "game",
-      "status": "out",
-      "importance": 2,
-      "title": "Patch 1.4.10 lets Wall Crasher drop quality 400 Transcendent loot",
-      "dek": "Wall Crasher can now drop Transcendent Weapon Loot at quality 251–400 in The First Descendant, which matters if you farm for top rolls.",
-      "body": [
-        "Nexon's Patch 1.4.10 went live on November 25 at 23:00 PST on Steam, Xbox and PS5. The official notes were posted on Steam.",
-        "Wall Crasher now has a chance to drop Transcendent Weapon Loot at quality 251 to 400, plus a low chance of quality 400. Games Lantern, jeu.video and MMOHuts also reported the patch."
-      ],
-      "date": "2026-11-26",
-      "when": "2026-11-25",
-      "tags": [
-        "patch",
-        "loot"
-      ],
-      "source": "Steam (The First Descendant)",
-      "url": "https://store.steampowered.com/news/app/2074920/view/714545101887504973",
-      "image": "https://clan.akamai.steamstatic.com/images/42627465/a0bbb9bbd1a4f897439add27c46df6639b5cd149.png"
-    },
-    {
-      "id": "cod-s1-reloaded",
-      "franchise": "cod",
-      "kind": "game",
-      "status": "upcoming",
-      "importance": 2,
-      "title": "Season 1 Reloaded still has no official date",
-      "dek": "Activision hasn't announced a date. The in-game Battle Pass countdown points to December 2 at 10 PM PT.",
-      "body": [
-        "Unplayed.gg updated its article on November 25 to say Activision had not yet published the Season 1 Reloaded blog or a release date. The only pointer is the in-game Battle Pass countdown, which ends December 2 at 10 PM PT (December 3 in India).",
-        "Two Warzone limited-time modes are expected mid-season: Extreme Resurgence and Rockets and Snipers. Activision announced both earlier.",
-        "Esports.gg says only that Reloaded is confirmed for December. Treat December 2 as likely until Activision's blog goes up."
-      ],
-      "date": "2026-11-25",
-      "when": "2026-12-02",
-      "tags": [
-        "season update",
-        "warzone"
-      ],
-      "source": "Unplayed.gg",
-      "url": "https://unplayed.gg/blog/mw4-season-1-reloaded",
-      "image": "https://image.u4n.com/article/202611/1902/3507/ooGOtPwa6v4mnicuL1wEE8odMg0a5XDkPpxxtBVT.webp"
     },
     {
       "id": "zzz-sunbringer",
@@ -317,30 +385,6 @@
       "source": "GosuGamers",
       "url": "https://www.gosugamers.net/news/79527-everything-revealed-for-zenless-zone-zero-3-4-including-sunbringer-kafka-and-free-robin",
       "image": "https://static.gosugamers.net/fa/48/e3/fd8ebe173210f4dd77d7ec63cc83e68af079dfef1f32775b6f54e3fc0c.webp"
-    },
-    {
-      "id": "zzz-34-program",
-      "franchise": "zzz",
-      "kind": "character",
-      "status": "upcoming",
-      "importance": 3,
-      "title": "Version 3.4 gives every player S-Rank Robin free on December 2",
-      "dek": "Log in after 3.4 to claim limited S-Rank Robin, plus materials to reach Level 40 and a Drive Disc set.",
-      "body": [
-        "HoYoverse announced on November 23 that everyone who logs in after Version 3.4 gets the limited S-Rank Robin. Players also get materials to raise her to Level 40 and a Drive Disc set. Robin gives shields, raises DEF and damage, and restores Sharpness to Armorer agents. The update lands December 2; the maintenance time has not been posted yet.",
-        "Robin gets a new outfit called Cosmic Beat, according to CBR. Based on HoYoverse's press release, Anime Atelier reports that Robin and each of the Sunbringers get paid outfits at launch. No prices have been given.",
-        "Version 3.4 also brings an Alice rerun alongside her W-Engine, Perfectly Forged Star. Kafka's banner is still set for January 1."
-      ],
-      "date": "2026-11-23",
-      "when": "2026-12-02",
-      "tags": [
-        "version 3.4",
-        "robin",
-        "free character"
-      ],
-      "source": "Inven Global",
-      "url": "https://www.invenglobal.com/articles/28955/zenless-zone-zero-version-34-update-set-for-december-2",
-      "image": "https://clan.akamai.steamstatic.com/images/46096005/b0ad9d562ae08b67dee2750b1abb0c0b615f733d.png"
     },
     {
       "id": "sb-black-friday-deal",
