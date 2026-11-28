@@ -27,7 +27,7 @@ const KEEP = 50, SHOW = 10;                          // the top ten go out: the 
 const PER_MINUTE = 6;                                // entries one address may send in a minute
 const setOf = (p: Puzzle) => `axis-cube:top:${p}`;
 
-async function redis(commands: (string | number)[][]): Promise<unknown[]> {
+export async function redis(commands: (string | number)[][]): Promise<unknown[]> {
   const res = await fetch(`${URL_}/pipeline`, {
     method: "POST",
     headers: { Authorization: `Bearer ${TOKEN}`, "Content-Type": "application/json" },
