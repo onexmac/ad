@@ -172,15 +172,14 @@ html:has(.axis-loader:not(.out)), html:has(.axis-loader:not(.out)) body { backgr
 .axis.os-fab-on > .mute, .axis.os-fab-on > .ver { display: none; }   /* in the menu now */
 .axis .os-wrap { position: absolute; inset: 0; z-index: 3; border-radius: inherit; pointer-events: none; }
 .axis .os-wrap.open { pointer-events: auto; }
-/* its radius is a row's plus the padding round the rows */
+/* its radius is a row's plus the padding round the rows. The scene sizes it as it opens (up, then out to the left)
+   and its rows sit at their full size against its lower right, so it uncovers them from the right */
 .axis .os-card {
-  position: absolute; right: 14px; bottom: 82px; width: min(232px, calc(100% - 28px)); box-sizing: border-box;
-  display: grid; padding: 6px; border: 2px solid var(--mac-ink); border-radius: 18px; background: var(--mac-paper);
+  position: absolute; right: 14px; bottom: 82px; width: 56px; height: 0; box-sizing: border-box; overflow: hidden;
+  border: 2px solid var(--mac-ink); border-radius: 18px; background: var(--mac-paper);
   box-shadow: 0 4px 0 var(--mac-ink), 0 14px 32px var(--mac-shade);
-  transform-origin: calc(100% - 28px) calc(100% + 40px); transform: translateY(18px) scale(0.55); opacity: 0;
-  transition: transform 0.3s cubic-bezier(0.2, 1.25, 0.4, 1), opacity 0.18s ease;
 }
-.axis .os-wrap.open .os-card { transform: none; opacity: 1; }
+.axis .os-card-in { position: absolute; right: 0; bottom: 0; display: grid; padding: 6px; box-sizing: border-box; }
 .axis .os-card canvas { display: block; filter: var(--mac-letters); }
 .axis .os-item {
   position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 48px; padding: 0 14px; margin: 0;
