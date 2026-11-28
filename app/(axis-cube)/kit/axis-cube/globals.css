@@ -791,3 +791,6 @@ html.axis-ask-native .axis-gate .ok .instalar, html.axis-ask-hello .axis-gate .o
 }
 .axis .bee-thanks.on { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .axis .bee-thanks { transition: opacity 0.2s ease; transform: none; } }
+/* the bee's question, on a player's first report: a hint's card over everything, BUG and NOP side by side */
+.axis .bee-ask { z-index: 7; }
+.axis .bee-ask-row { display: flex; gap: 14px; }
