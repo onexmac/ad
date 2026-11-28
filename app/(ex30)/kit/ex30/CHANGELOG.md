@@ -43,7 +43,7 @@ Open (seen in QA, not reported):
 - The sheet closes by a pull down from its top, a slide to the right, a push on past its end, Escape, or the key at
   its foot.
 - It is the portal's rule for every app (`docs/changelog.md`), read from this same file. Shipped in the same push as
-  0.1.3 and 0.1.4. ([#PRNUM](https://github.com/onexmac/ad/pull/PRNUM))
+  0.1.3 and 0.1.4. ([#295](https://github.com/onexmac/ad/pull/295))
 
 ## 0.1.4 · 2026-11-28 16:02
 
@@ -65,7 +65,7 @@ Asked by Marcos, 28 Nov: "Can you fix it."
 - Tail: the lower lamps end just under the shoulder's crease (they ran onto it), and the black line above the
   tailgate's panel moved down with them.
 - Bonnet: its ridges run further out at the nose (600 mm from the centre line, was 520), so the corner over each
-  lamp is flatter. Shipped in the same push as 0.1.3 and 0.1.5. ([#PRNUM](https://github.com/onexmac/ad/pull/PRNUM))
+  lamp is flatter. Shipped in the same push as 0.1.3 and 0.1.5. ([#295](https://github.com/onexmac/ad/pull/295))
 
 ## 0.1.3 · 2026-11-28 16:02
 
@@ -88,7 +88,7 @@ Asked by Marcos, 28 Nov: "Can you fix it."
   the crease under the windows over 30 (was 18).
 - The paint's clear coat is a touch softer (0.06, was 0.035), which hides what is left.
 - 419,000 triangles (were 451,000), built in 2.5 s on the build machine (was 3.3). Shipped in the same push as 0.1.4
-  and 0.1.5. ([#PRNUM](https://github.com/onexmac/ad/pull/PRNUM))
+  and 0.1.5. ([#295](https://github.com/onexmac/ad/pull/295))
 
 ## 0.1.0 · 2026-11-25 14:46
 
