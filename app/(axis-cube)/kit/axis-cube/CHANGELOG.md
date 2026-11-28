@@ -107,7 +107,7 @@ Asked by Marcos, 28 Nov 15:36: "Rendering and Cube flipping and clacking should 
   - The 2×2 in hand, still: 86, from 983. Flipping: 143, from 983.
   - The 3×3 in hand, still: 122, from 983. Flipping: 215, from 983.
 - The picture is the same: checked side by side on the ottoman, with a locked cube in hand, and put back.
-- Shipped in the same push as 2.5.3. ([#295](https://github.com/onexmac/ad/pull/295))
+- Shipped in the same push as 2.5.3. ([#296](https://github.com/onexmac/ad/pull/296))
 
 ## 2.5.3 · 2026-11-28 16:11
 
@@ -129,7 +129,7 @@ Asked by Marcos, 28 Nov 15:36: "Rendering and Cube flipping and clacking should 
 - Loading: where the browser can build the picture's programs in the background (Chrome), all 35 are asked for at once and waited for together, where they were built one after another.
 - Telemetry now also says the rate each phone holds, the size it settled on, and how long the room took from opening the page.
 - Not measured on a real iPhone or Android phone: this was built from counts and simulated phones (a slow one, one held at 30, 120 screens that hold and do not). The summary page will show how real phones run.
-- Shipped in the same push as 2.5.6. ([#295](https://github.com/onexmac/ad/pull/295))
+- Shipped in the same push as 2.5.6. ([#296](https://github.com/onexmac/ad/pull/296))
 
 ## 2.5.0 · 2026-11-28 15:30
 
