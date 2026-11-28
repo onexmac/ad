@@ -733,7 +733,7 @@ html.axis-ask-native .axis-gate .ok .instalar, html.axis-ask-hello .axis-gate .o
 .tm table { width: 100%; margin-top: 8px; margin-bottom: 14px; border-collapse: collapse; font-size: 12.5px; }
 .tm th, .tm td { padding: 5px 4px; border-bottom: 1px solid var(--tm-line); font-weight: 400; text-align: right; white-space: nowrap; }
 .tm tbody th, .tm thead th:first-child { text-align: left; white-space: normal; }
-.tm thead th { opacity: 0.7; }
+.tm thead th { opacity: 0.7; white-space: normal; vertical-align: bottom; }   /* a heading wraps, so a table never runs past the screen */
 .tm-hot { color: var(--tm-warn); font-weight: 700; }
 .tm-grid { display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: 4px; width: min(100%, 300px); aspect-ratio: 9 / 16; }
 .tm-cell {
