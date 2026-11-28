@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import { live } from "@/lib/axis-cube/scores";
-import { readBatches, summarize, type Rate, type Summary } from "@/lib/axis-cube/telemetry";
+import { readBatches, recWord, summarize, visitOf, type Rate, type Summary } from "@/lib/axis-cube/telemetry";
 
 // The Cubes' telemetry, read back (lib/axis-cube/telemetry.ts): where flips and clacks spring back, by puzzle, by
 // screen, by how the touch began and how far it got; slides that became nothing; three spring-backs in five seconds.
-// ?days=1 to 30 (7 by default).
+// ?days=1 to 30 (7 by default). ?sid=<visit>: one visit, every gesture in it in order (where a bug report came from).
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "The Cubes · Telemetry", robots: { index: false, follow: false } };
 
@@ -13,13 +13,16 @@ const NAMES: Record<string, string> = { cube2: "2×2", cube3: "3×3", cube4: "4�
 const STARTS: Record<string, string> = { hold: "on the cube", outside: "beside the cube", aim: "on the rings", spin: "on a flip in flight", look: "while it mixes", tap: "on the couch", "?": "unknown" };
 const pct = (r: Rate) => (r.n ? `${Math.round((100 * r.back) / r.n)}` : "–");
 const n = (x: number) => x.toLocaleString("en-US");
+const when = (ms: number) => new Date(ms).toLocaleString("en-US", { timeZone: "America/Costa_Rica", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false });   // Costa Rica time
+const clockOf = (ms: number) => { const s = Math.floor(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
 
 function RateCells({ r }: { r: Rate }) {
   return (<><td>{n(r.n)}</td><td className={r.n && r.back / r.n > 0.25 ? "tm-hot" : undefined}>{pct(r)}</td></>);
 }
 
-export default async function Stats({ searchParams }: { searchParams: Promise<{ days?: string }> }) {
-  const { days: d } = await searchParams;
+export default async function Stats({ searchParams }: { searchParams: Promise<{ days?: string; sid?: string }> }) {
+  const { days: d, sid } = await searchParams;
+  if (sid && /^[a-z0-9]{1,24}$/.test(sid)) return <Visit sid={sid} />;
   const days = Math.max(1, Math.min(30, Number.parseInt(d || "7", 10) || 7));
   let s: Summary | null = null, error = "";
   if (live) {
@@ -32,6 +35,26 @@ export default async function Stats({ searchParams }: { searchParams: Promise<{ 
         <nav>{[1, 7, 30].map((k) => <a key={k} href={`?days=${k}`} aria-current={k === days ? "page" : undefined}>{k === 1 ? "today" : `${k} days`}</a>)}</nav>
       </header>
       {!s ? <p className="tm-note">{error}</p> : <Body s={s} />}
+    </main>
+  );
+}
+
+// one visit: where a bug report came from
+async function Visit({ sid }: { sid: string }) {
+  let v: ReturnType<typeof visitOf> = null, error = "";
+  if (live) { try { v = visitOf(await readBatches(30), sid); } catch { error = "The database did not answer."; } } else error = "No database is connected here.";
+  return (
+    <main className="tm">
+      <header className="tm-head"><h1>The Cubes · Visit {sid}</h1><nav><a href="?days=7">all visits</a></nav></header>
+      {!v ? <p className="tm-note">{error || "No such visit in the last 30 days."}</p> : (
+        <>
+          <p className="tm-note">From {when(v.first)} to {when(v.last)}, {v.batches} {v.batches === 1 ? "batch" : "batches"}. V{v.v}, {v.os}{v.pwa ? " from the home screen" : ""}, {v.w}×{v.h} points at {v.dpr}×{v.hz ? `, ${v.hz} a second` : ""}{v.rs ? `, drawn at ${Math.round(v.rs * 100)}%` : ""}. Controls {v.c.join(" / ")}. Install {v.id}.</p>
+          <table className="tm-log"><thead><tr><th>At</th><th>What</th><th>Began</th><th>Turned</th><th>px</th><th>ms</th></tr></thead>
+            <tbody>{v.recs.map((r, i) => (
+              <tr key={i} className={r.k === "bug" ? "tm-bug" : undefined}><th>{clockOf(r.t ?? 0)}</th><td>{recWord(r)}</td><td>{r.m ? STARTS[r.m] ?? r.m : ""}</td><td>{r.a ?? ""}</td><td>{r.dx !== undefined ? Math.round(Math.hypot(r.dx, r.dy ?? 0)) : ""}</td><td>{r.ms ?? ""}</td></tr>
+            ))}</tbody></table>
+        </>
+      )}
     </main>
   );
 }
@@ -49,6 +72,14 @@ function Body({ s }: { s: Summary }) {
         <div><b>{pct(s.clacks)}</b><span>clacks sprang back, of 100</span></div>
         <div><b>{n(s.frustration.moments)}</b><span>three spring-backs in 5 s ({n(s.frustration.visits)} visits)</span></div>
       </section>
+
+      <h2>Bug reports</h2>
+      {s.bugs.length ? (
+        <table><thead><tr><th>When</th><th>Cube</th><th>Phone</th><th>The gestures before it</th></tr></thead>
+          <tbody>{s.bugs.map((b, i) => (
+            <tr key={i}><th><a href={`?sid=${b.sid}`}>{when(b.at)}</a><br /><span className="tm-dim">visit {b.sid}, {clockOf(b.t)} in</span></th><td>{NAMES[b.p] ?? (b.p || "–")}</td><td>{b.os}, V{b.v}<br /><span className="tm-dim">{b.w}×{b.h}</span></td><td className="tm-wrap">{b.before.join(" · ") || "–"}</td></tr>
+          ))}</tbody></table>
+      ) : <p className="tm-note">None. A bug report is a long press on the bee, with a cube in hand.</p>}
 
       <h2>How smoothly it runs</h2>
       <p className="tm-note">Every frame&apos;s time, by phone and by what was going on. Over 20 ms is a frame missed at 60 a second; over 34 ms, two. Under 12 ms means a screen faster than 60.</p>

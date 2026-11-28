@@ -736,6 +736,12 @@ html.axis-ask-native .axis-gate .ok .instalar, html.axis-ask-hello .axis-gate .o
 .tm tbody th, .tm thead th:first-child { text-align: left; white-space: normal; }
 .tm thead th { opacity: 0.7; white-space: normal; vertical-align: bottom; }   /* a heading wraps, so a table never runs past the screen */
 .tm-hot { color: var(--tm-warn); font-weight: 700; }
+.tm-dim { opacity: 0.6; }
+.tm td.tm-wrap { white-space: normal; text-align: left; }
+.tm tr.tm-bug th, .tm tr.tm-bug td { color: var(--tm-warn); font-weight: 700; }
+.tm table.tm-log td { white-space: normal; }   /* a visit's log wraps its words, so it fits a phone */
+.tm table.tm-log td:nth-child(2), .tm table.tm-log td:nth-child(3), .tm table.tm-log th:nth-child(2), .tm table.tm-log th:nth-child(3) { text-align: left; }
+.tm a { color: inherit; }
 .tm-grid { display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: 4px; width: min(100%, 300px); aspect-ratio: 9 / 16; }
 .tm-cell {
   display: grid; place-content: center; gap: 2px; text-align: center; font-size: 12px; border-radius: 8px; border: 1px solid var(--tm-line);
@@ -746,7 +752,7 @@ html.axis-ask-native .axis-gate .ok .instalar, html.axis-ask-hello .axis-gate .o
 /* The bee (the Sidebar): a pixel bee at the lower right while a puzzle is in hand. A press leaves a dot where the finger
    came down and lifts the bee from there in a round window of Cube OS's, a yellow ring round it growing from twelve
    o'clock: held, all the way round (a report); let go, to three o'clock and back. The scene moves the window (bee.js
-   in scene.js); the ring is the circle's dash. Its radius is the window's (42) plus the gap and half the stroke. */
+   in scene.js); the ring is the circle's dash, inside the window: 53 across its middle, less the rim (2), the air (8) and half the stroke (3). */
 .axis .bee {
   position: absolute; right: 14px; bottom: 14px; z-index: 4; margin: 0; padding: 8px; border: 0; background: none; cursor: pointer;
   opacity: 0; pointer-events: none; transition: opacity 0.25s ease; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
@@ -760,7 +766,7 @@ html.axis-ask-native .axis-gate .ok .instalar, html.axis-ask-hello .axis-gate .o
   border: 2px solid var(--mac-ink); border-radius: 50%; background: var(--bee-yellow); opacity: 0; pointer-events: none; transition: opacity 0.15s ease;
 }
 .axis .bee-dot.on { opacity: 1; }
-.axis .bee-pod { position: absolute; left: 0; top: 0; z-index: 5; width: 84px; height: 84px; margin: -42px 0 0 -42px; pointer-events: none; display: none; }
+.axis .bee-pod { position: absolute; left: 0; top: 0; z-index: 5; width: 106px; height: 106px; margin: -53px 0 0 -53px; pointer-events: none; display: none; }
 .axis .bee-pod.on { display: block; }
 .axis .bee-pod .face {
   position: absolute; inset: 0; display: grid; place-items: center; box-sizing: border-box;
@@ -768,8 +774,8 @@ html.axis-ask-native .axis-gate .ok .instalar, html.axis-ask-hello .axis-gate .o
   box-shadow: 0 4px 0 var(--mac-ink), 0 12px 28px var(--mac-shade);
 }
 .axis .bee-pod .face canvas { display: block; image-rendering: pixelated; }
-.axis .bee-pod svg { position: absolute; left: -12px; top: -12px; width: 108px; height: 108px; overflow: visible; }
-.axis .bee-pod circle { fill: none; stroke: var(--bee-yellow); stroke-width: 6; stroke-linecap: round; filter: drop-shadow(0 0 1px var(--mac-ink)); }
+.axis .bee-pod svg { position: absolute; inset: 0; width: 106px; height: 106px; overflow: visible; }
+.axis .bee-pod circle { fill: none; stroke: var(--bee-yellow); stroke-width: 6; stroke-linecap: round; }
 .axis .bee-pod.done circle { animation: bee-flash 0.6s ease; }
 .axis .bee-pod.done .face canvas { animation: bee-wiggle 0.55s ease; }
 @keyframes bee-flash { 0%, 100% { opacity: 1; } 30% { opacity: 0.35; } 60% { opacity: 1; } 80% { opacity: 0.6; } }

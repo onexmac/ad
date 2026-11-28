@@ -15,7 +15,7 @@ const PER_MINUTE = 20;                               // batches one address may 
 const DAY_CAP = 20000;                               // batches a day, at most: past it the oldest go
 const MAX_RECORDS = 250;                             // records a batch (the app sends 200 at most)
 
-const KINDS = ["flip", "clack", "dial", "put", "tap", "refuse", "lost", "pick", "solve"] as const;
+const KINDS = ["flip", "clack", "dial", "put", "tap", "refuse", "lost", "pick", "solve", "bug"] as const;   // bug: a report made with the bee
 const OUTCOMES = ["ok", "back", "square", "caught"] as const;
 const NUMS = { x: [-1, 2], y: [-1, 2], dx: [-5000, 5000], dy: [-5000, 5000], ms: [0, 864e5], a: [-50, 50], v: [-1e5, 1e5], s: [0, 1], c: [0, 1], q: [-50, 50], cut: [0, 1], t: [0, 1e9] } as const;
 const WORDS = { p: 12, m: 10, ax: 1, r: 3 } as const;
@@ -106,12 +106,23 @@ export type Summary = {
   boots: { os: string; n: number; median: number; worst: number; nav: number }[];
   rates: { os: string; rate: string; n: number }[];
   scales: { os: string; scale: string; n: number }[];
+  bugs: { at: number; sid: string; id: string; v: string; os: string; w: number; h: number; p: string; t: number; before: string[] }[];
   versions: { v: string; n: number }[];
   os: { os: string; n: number }[];
   pwa: number;
   tuned: number;                                     // installs with controls away from 30/30/30
 };
 
+/** A record in a few words: what it was, how it ended, on which puzzle. */
+export const recWord = (r: Rec) => [r.k, r.o, r.p].filter(Boolean).join(" ");
+/** One visit, every record in the order it happened, with what its batches said of the phone. */
+export function visitOf(batches: Batch[], sid: string) {
+  const mine = batches.filter((b) => b.sid === sid).sort((a, b) => a.at - b.at);
+  if (!mine.length) return null;
+  const recs = mine.flatMap((b) => b.r).sort((a, b) => (a.t ?? 0) - (b.t ?? 0));
+  const last = mine[mine.length - 1];
+  return { sid, id: last.id, v: last.v, os: last.os, w: last.w, h: last.h, dpr: last.dpr, pwa: last.pwa, c: last.c, rs: last.rs, hz: last.hz, first: mine[0].at, last: last.at, batches: mine.length, recs };
+}
 const ended = (r: Rec) => r.o === "ok" || r.o === "back" || r.o === "square";
 const rateOf = (rs: Rec[]): Rate => { const e = rs.filter(ended); return { n: e.length, back: e.filter((r) => r.o === "back").length }; };
 const median = (xs: number[]) => { if (!xs.length) return 0; const s = [...xs].sort((a, b) => a - b); return Math.round(s[Math.floor(s.length / 2)]); };
@@ -140,6 +151,13 @@ export function summarize(batches: Batch[], days: number): Summary {
   for (const r of flips.filter(ended)) { spots.flips[cell(r)]++; if (r.o === "back") spots.backs[cell(r)]++; }
   for (const r of recs.filter((r) => r.k === "lost")) spots.lost[cell(r)]++;
   const latestControls = new Map<string, number[]>(); for (const b of batches) latestControls.set(b.id, b.c);
+  // the bug reports, each with its visit and the last gestures before it in that visit
+  const bugs: Summary["bugs"] = [];
+  for (const b of batches) for (const r of b.r) if (r.k === "bug") {
+    const t = r.t ?? 0, mine = (byVisit.get(b.sid) ?? []).filter((x) => x.k !== "bug" && (x.t ?? 0) <= t).sort((x, y) => (x.t ?? 0) - (y.t ?? 0)).slice(-8);
+    bugs.push({ at: b.at, sid: b.sid, id: b.id, v: b.v, os: b.os, w: b.w, h: b.h, p: r.p ?? "", t, before: mine.map(recWord) });
+  }
+  bugs.sort((x, y) => y.at - x.at);
   // the frames, by phone and by what was going on
   const STATES = ["choosing", "in hand, still", "flip or clack moving"], oses = [...new Set(batches.map((b) => b.os || "?"))].sort();
   const frames: Summary["frames"] = [];
@@ -173,7 +191,7 @@ export function summarize(batches: Batch[], days: number): Summary {
     lost: [...count(recs.filter((r) => r.k === "lost"), (r) => r.m || "?")].map(([m, n]) => ({ m, n, travel: median(recs.filter((r) => r.k === "lost" && (r.m || "?") === m).map(travelOf)) })).sort((a, b) => b.n - a.n),
     refused: kinds.refuse ?? 0,
     frustration: { moments, visits: sore.size },
-    spots, frames, boots, scales, rates,
+    spots, frames, boots, scales, rates, bugs,
     versions: [...count(batches, (b) => b.v || "?")].map(([v, n]) => ({ v, n })).sort((a, b) => b.v.localeCompare(a.v, undefined, { numeric: true })),
     os: [...count(batches, (b) => b.os || "?")].map(([os, n]) => ({ os, n })).sort((a, b) => b.n - a.n),
     pwa: new Set(batches.filter((b) => b.pwa).map((b) => b.id)).size,
