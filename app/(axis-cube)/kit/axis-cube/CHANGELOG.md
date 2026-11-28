@@ -15,6 +15,7 @@ Every push to Vercel that changes the app gets an entry here. The first push was
 | +0.5.0 | only something massive |
 | 1.0.0 | a milestone: the stopwatch and the leaderboard |
 | 2.0.0 | a milestone: eight cubes |
+| 2.5.0 | a version Marcos named: Cube OS |
 
 The second and third numbers are single digits and roll over like an odometer: 1.0.9 and a small change make 1.1.0, and 1.0.8 and a bigger one (+0.0.3) make 1.1.1. Only the first number can go past 9 (10.0.0). The versions before 1.0.0 were numbered before this was set, and go past 9; they are kept as they shipped.
 
@@ -85,10 +86,66 @@ The bugs Marcos reported come first in the version that fixed them: his words, t
 - **1.7.1** Every way a turn can land goes through the same check for a solve. A bug report goes before anything new.
 - **1.7.6** Keep the whole subject inside the lens's sharp zone; on a blur report, find which blur first.
 - **2.1.3** Find where the gesture is lost before tuning its numbers: a flip caught in flight reads its way again.
+- **2.5.0** A function declared inside a block takes over any function of the same name around it: give each its own name.
 
 Open:
 
 - Lines over the room. Marcos, 24 Nov 00:24: "There's like a set of lines overlaying the room." Not found yet: it needs a screenshot.
+
+## 2.5.0 · 2026-11-28 15:30
+
+**Claude:** Version 2.5.0: meet Cube OS. The little cube in the corner opens a menu that clacks open like a station board. Tune how the cubes feel under your thumb, set the music and the sound, and browse every top ten on the iCube.
+
+Asked by Marcos, 28 Nov 15:22: "Push the new fab and telemetry in the same build. 2.5.0"
+
+Asked by Marcos, 28 Nov 12:46: "Ok let's do it differently. Let's add a cube os fab button with a 2x2 pixel cube (three black one hollow face) on the lower right, tapping it, opens a dropdown card (dropup actually), there it should be"
+
+Asked by Marcos, 28 Nov 13:41: "The cube on the fab (more padding on the icon), has to be the pixelated cube, also on the cubes folders use this one. Have the folder open into the highscore. As for the menu. Don't open with the controls, remove the double dots, single dots. It's Controls (this opens a whole screen card just like the changelog and remove the percentage indication) , Audio, Cube OS, Vx.xx.xx"
+
+Asked by Marcos, 28 Nov 13:47: "Audio can open into mute all or the same bar system for music and sfx as the controls, no confirm necessary there"
+
+Asked by Marcos, 28 Nov 14:58: "For the fab, have the Dropdown grow in two seamless steps, first vertically and then it extends horizontally and as it does have a solari board kind of thing making the text appear from right to left as the drop down extends that way. Springy when it makes sense :)"
+
+- **Bug fix, in the labs before it reached the app.** Marcos, 28 Nov 15:06: "Something went off with the render of the picker room"
+  - Cause: the menu's own `measure` was declared inside a block. A function declared there takes over the scene's function of the same name, the one that says where the room is drawn, so the room was drawn into the wrong box: a brown blur. The app never had it; the menu's is `menuSize` now.
+  - Don't: give a function in a block a name the scene already uses.
+- **The button.** At the ottoman's lower right: the pixel cube, the screen's mark two by two, three faces filled and the top right one hollow, with air round it. Its corner nearest the frame follows the frame's curve. The version and the sound in the corners are gone: they are in its menu now.
+- **The menu.** A tap on the button opens it in two moves that run into each other: up out of the button, as wide as it, then out to the left, on springs, a little past and back.
+  - As it widens, its words come in from the right as on a station's board: each letter turns through a few others and stops on its own, the top half of the next falling over the bottom half of the last.
+  - CONTROLS, AUDIO (with the speaker: on or crossed out), CUBE OS and, past a line, the version.
+  - The button makes the sound the other buttons make, opening and closing. The menu goes with a tap on the button or beside it, a pull down or a slide to the right, folding in and then down.
+- **Controls.** A sheet over the whole frame, as the list of changes is, OK at its foot.
+  - Sensitivity (how far the cube turns for a slide), Turn force (how much speed a release carries) and Momentum (how long a fling keeps going), for flips and clacks alike.
+  - Each a bar of twenty with minus and plus either side, a step of five each; a bar is lit, a dot is not. No numbers.
+  - 30% is the feel the cubes had until now. RESET brings all three back to it.
+  - Changes wait until the sheet is left: then SAVE? asks in a little window, YES keeps them, NOP drops them. Kept on the phone.
+- **Audio.** A sheet the same way: MUSIC and SFX, each its bar, and MUTE ALL. Heard as it is set and kept at once, nothing asked. Moving a bar while muted turns the sound back on. 100% is the sound as it was.
+- **Cube OS.** The camera goes to the iCube, whose screen is a folder of the eight, each the pixel cube with its name under it, in the order they open.
+  - A locked one has a black bar over its name, and shakes its head when tapped.
+  - An open one opens into its top ten the old way, a run of frames growing out of its cube to the window's size, and the top ten's own pixel cube solves itself again.
+  - There the window's close box is a triangle pointing back: the frames shrink back into the cube, home to the folder.
+  - A long press or a slide down on the iCube still brings its screen close, as in 2.1.6.
+- **The version** at the foot of the menu opens this list.
+- Shipped in the same push as 2.4.9 (telemetry). ([#294](https://github.com/onexmac/ad/pull/294))
+
+## 2.4.9 · 2026-11-28 15:30
+
+**Claude:** The Cubes now keeps a little flight recorder. Every flip and clack is noted, anonymously, so the ones that slip through your fingers can be found and fixed. No names, no initials: just thumbs.
+
+Asked by Marcos, 28 Nov 12:33: "Two things, can we add telemetry on our players? Not live, but send back to our servers to find this issues, when they happen?"
+
+Asked by Marcos, 28 Nov 15:21: "Dude, go telemetry"
+
+Asked by Marcos, 28 Nov 15:21: "No way to opt out"
+
+- Every gesture on a cube in hand is one small record: what it was (a flip, a clack, the Crazy 3×3's dial, a put-down, a tap, a refused turn, a slide that became nothing), how it ended (it turned, it sprang back, it was caught in flight), which cube, how the touch began (on the cube, beside it, on the rings), where on the screen, how far and how long the finger went, how far the cube had turned when let go, and how fast. Picks and solves are noted too.
+- With each batch: the screen's size, the phone (iPhone, Android or other), whether the app runs from the home screen, the controls' settings and the app's version.
+- How smoothly it runs, too: every frame's time is counted, apart for choosing on the ottoman, a cube in hand and still, and a flip or a clack moving. How many frames, how many came late (over 20, 34 and 50 ms), the longest, the resolution it settled on, and how long the room took to appear.
+- Nothing about who plays: a random name for the install and one for the visit, made on the phone. No initials, no address; the address only slows a flood, hashed, for a minute.
+- The records gather on the phone and go to the app's server in batches: every 50, and whenever the app is left. What fails to go waits on the phone for next time, 200 at most. Kept 30 days.
+- There is no way to opt out.
+- A summary page reads them back, at [/kit/axis-cube/stats](https://magi0s.vercel.app/kit/axis-cube/stats): how smoothly it runs on each kind of phone; spring-backs per hundred flips and clacks, by cube, by screen width, by how the touch began and by the way of the flip; how far a slide had turned when it sprang back; slides that became nothing; three spring-backs within five seconds; and where on the screen they start.
+- Shipped in the same push as 2.5.0. ([#294](https://github.com/onexmac/ad/pull/294))
 
 ## 2.1.6 · 2026-11-28 13:33
 
