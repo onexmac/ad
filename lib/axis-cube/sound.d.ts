@@ -16,8 +16,6 @@ export interface AxisSound {
   step(): void;
   flip(): void;
   tick(): void;
-  /** A letter of Cube OS's menu turns a flap: a dry little clack. */
-  flap(v?: number): void;
   arm(): void;
   swish(): void;
   /** Something with weight sent flying: a long, falling swoosh. */
