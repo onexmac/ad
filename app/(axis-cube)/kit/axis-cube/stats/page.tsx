@@ -54,10 +54,12 @@ function Body({ s }: { s: Summary }) {
       <p className="tm-note">Every frame&apos;s time, by phone and by what was going on. Over 20 ms is a frame missed at 60 a second; over 34 ms, two. Under 12 ms means a screen faster than 60.</p>
       <table><thead><tr><th>Phone, state</th><th>Frames</th><th>Avg ms</th><th>&gt;20 ms %</th><th>&gt;34 ms %</th><th>&gt;50 ms %</th><th>Worst ms</th><th>&lt;12 ms %</th></tr></thead>
         <tbody>{s.frames.length ? s.frames.map((x) => <tr key={x.os + x.state}><th>{x.os}, {x.state}</th><td>{n(x.n)}</td><td>{x.avg}</td><td className={x.over20 > 5 ? "tm-hot" : undefined}>{x.over20.toFixed(1)}</td><td className={x.over34 > 1 ? "tm-hot" : undefined}>{x.over34.toFixed(1)}</td><td>{x.over50.toFixed(1)}</td><td>{n(x.worst)}</td><td>{x.fast.toFixed(0)}</td></tr>) : <tr><th>none yet</th><td>0</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>}</tbody></table>
-      <table><thead><tr><th>Phone</th><th>Starts</th><th>Median s to the room</th><th>Worst s</th></tr></thead>
-        <tbody>{s.boots.map((x) => <tr key={x.os}><th>{x.os}</th><td>{n(x.n)}</td><td>{(x.median / 1000).toFixed(1)}</td><td>{(x.worst / 1000).toFixed(1)}</td></tr>)}</tbody></table>
+      <table><thead><tr><th>Phone</th><th>Starts</th><th>Median s building the room</th><th>Worst s</th><th>Median s from opening the page</th></tr></thead>
+        <tbody>{s.boots.map((x) => <tr key={x.os}><th>{x.os}</th><td>{n(x.n)}</td><td>{(x.median / 1000).toFixed(1)}</td><td>{(x.worst / 1000).toFixed(1)}</td><td>{x.nav ? (x.nav / 1000).toFixed(1) : "–"}</td></tr>)}</tbody></table>
       <table><thead><tr><th>Phone</th><th>Resolution scale</th><th>Players</th></tr></thead>
         <tbody>{s.scales.map((x) => <tr key={x.os + x.scale}><th>{x.os}</th><td>{x.scale}</td><td>{n(x.n)}</td></tr>)}</tbody></table>
+      <table><thead><tr><th>Phone</th><th>Frames a second</th><th>Players</th></tr></thead>
+        <tbody>{s.rates.map((x) => <tr key={x.os + x.rate}><th>{x.os}</th><td>{x.rate}</td><td>{n(x.n)}</td></tr>)}</tbody></table>
 
       <h2>Flips</h2>
       <p className="tm-note">{n(s.flips.n)} landed: {n(s.flips.ok)} turned, {n(s.flips.back)} sprang back, {n(s.flips.square)} caught in flight and squared. {n(s.flips.caught)} were cut by the next slide; {n(s.flips.flung)} were flung on.</p>

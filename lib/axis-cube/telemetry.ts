@@ -23,7 +23,7 @@ const WORDS = { p: 12, m: 10, ax: 1, r: 3 } as const;
 export type Rec = { k: (typeof KINDS)[number]; o?: (typeof OUTCOMES)[number] } & Partial<Record<keyof typeof NUMS, number>> & Partial<Record<keyof typeof WORDS, string>>;
 /** Frames in one state: how many, their ms in all, over 20 ms, over 34, over 50, the longest ms, under 12 ms. */
 export type Frames = number[];
-export type Batch = { id: string; sid: string; v: string; os: string; w: number; h: number; dpr: number; pwa: boolean; c: number[]; at: number; r: Rec[]; f?: Frames[]; rs?: number; boot?: number };
+export type Batch = { id: string; sid: string; v: string; os: string; w: number; h: number; dpr: number; pwa: boolean; c: number[]; at: number; r: Rec[]; f?: Frames[]; rs?: number; boot?: number; nav?: number; hz?: number; sk?: number };
 
 const word = (v: unknown, max: number) => (typeof v === "string" && v.length <= max && /^[a-z0-9_.-]*$/i.test(v) ? v : "");
 const num = (v: unknown, lo: number, hi: number) => (typeof v === "number" && Number.isFinite(v) ? Math.max(lo, Math.min(hi, v)) : undefined);
@@ -51,7 +51,7 @@ export function checkBatch(raw: unknown): Batch | null {
   const f = Array.isArray(b.f) && b.f.length === 3 && b.f.every((x) => Array.isArray(x) && x.length === 7) ? (b.f as unknown[][]).map((x) => x.map((v) => num(v, 0, 1e9) ?? 0)) : undefined;
   if (!r.length && !(f && f.some((x) => x[0] > 0))) return null;
   return {
-    f, rs: num(b.rs, 0, 2), boot: num(b.boot, 0, 6e5) || undefined,
+    f, rs: num(b.rs, 0, 2), boot: num(b.boot, 0, 6e5) || undefined, nav: num(b.nav, 0, 6e5) || undefined, hz: num(b.hz, 0, 500) || undefined, sk: num(b.sk, 0, 1) || undefined,
     id, sid, v: word(b.v, 12), os: word(b.os, 8),
     w: num(b.w, 0, 10000) ?? 0, h: num(b.h, 0, 10000) ?? 0, dpr: num(b.dpr, 0, 10) ?? 0, pwa: b.pwa === true,
     c: Array.isArray(b.c) ? b.c.slice(0, 3).map((n) => num(n, 0, 100) ?? 30) : [],
@@ -103,7 +103,8 @@ export type Summary = {
   frustration: { moments: number; visits: number };
   spots: { cols: number; rows: number; flips: number[]; backs: number[]; lost: number[] };
   frames: { os: string; state: string; n: number; avg: number; over20: number; over34: number; over50: number; worst: number; fast: number }[];
-  boots: { os: string; n: number; median: number; worst: number }[];
+  boots: { os: string; n: number; median: number; worst: number; nav: number }[];
+  rates: { os: string; rate: string; n: number }[];
   scales: { os: string; scale: string; n: number }[];
   versions: { v: string; n: number }[];
   os: { os: string; n: number }[];
@@ -147,7 +148,9 @@ export function summarize(batches: Batch[], days: number): Summary {
     for (const b of batches) if ((b.os || "?") === os && b.f) { const x = b.f[i]; t[0] += x[0]; t[1] += x[1]; t[2] += x[2]; t[3] += x[3]; t[4] += x[4]; t[5] = Math.max(t[5], x[5]); t[6] += x[6]; }
     if (t[0]) frames.push({ os, state, n: t[0], avg: Math.round((10 * t[1]) / t[0]) / 10, over20: (100 * t[2]) / t[0], over34: (100 * t[3]) / t[0], over50: (100 * t[4]) / t[0], worst: t[5], fast: (100 * t[6]) / t[0] });
   });
-  const boots = oses.map((os) => { const xs = batches.filter((b) => (b.os || "?") === os && b.boot).map((b) => b.boot as number); return { os, n: xs.length, median: median(xs), worst: xs.length ? Math.max(...xs) : 0 }; }).filter((x) => x.n);
+  const boots = oses.map((os) => { const xs = batches.filter((b) => (b.os || "?") === os && b.boot).map((b) => b.boot as number); return { os, n: xs.length, median: median(xs), worst: xs.length ? Math.max(...xs) : 0, nav: median(batches.filter((b) => (b.os || "?") === os && b.nav).map((b) => b.nav as number)) }; }).filter((x) => x.n);
+  const lastRate = new Map<string, string>(); for (const b of batches) if (b.hz) lastRate.set(b.id, `${b.os || "?"}|${b.hz}${b.sk ? " screen, drawn at half" : ""}`);
+  const rates = [...count([...lastRate.values()], (x) => x)].map(([k, n]) => ({ os: k.split("|")[0], rate: k.split("|")[1], n })).sort((a, b) => a.os.localeCompare(b.os) || b.n - a.n);
   const lastScale = new Map<string, { os: string; rs: number }>(); for (const b of batches) if (b.rs) lastScale.set(b.id, { os: b.os || "?", rs: b.rs });
   const scales = [...count([...lastScale.values()], (x) => `${x.os}|${x.rs.toFixed(2)}`)].map(([k, n]) => ({ os: k.split("|")[0], scale: k.split("|")[1], n })).sort((a, b) => a.os.localeCompare(b.os) || b.scale.localeCompare(a.scale));
   return {
@@ -170,7 +173,7 @@ export function summarize(batches: Batch[], days: number): Summary {
     lost: [...count(recs.filter((r) => r.k === "lost"), (r) => r.m || "?")].map(([m, n]) => ({ m, n, travel: median(recs.filter((r) => r.k === "lost" && (r.m || "?") === m).map(travelOf)) })).sort((a, b) => b.n - a.n),
     refused: kinds.refuse ?? 0,
     frustration: { moments, visits: sore.size },
-    spots, frames, boots, scales,
+    spots, frames, boots, scales, rates,
     versions: [...count(batches, (b) => b.v || "?")].map(([v, n]) => ({ v, n })).sort((a, b) => b.v.localeCompare(a.v, undefined, { numeric: true })),
     os: [...count(batches, (b) => b.os || "?")].map(([os, n]) => ({ os, n })).sort((a, b) => b.n - a.n),
     pwa: new Set(batches.filter((b) => b.pwa).map((b) => b.id)).size,

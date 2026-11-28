@@ -87,10 +87,49 @@ The bugs Marcos reported come first in the version that fixed them: his words, t
 - **1.7.6** Keep the whole subject inside the lens's sharp zone; on a blur report, find which blur first.
 - **2.1.3** Find where the gesture is lost before tuning its numbers: a flip caught in flight reads its way again.
 - **2.5.0** A function declared inside a block takes over any function of the same name around it: give each its own name.
+- **2.5.3** What a phone has learnt about itself is kept for its next start, and a slow frame is judged against 60 a second, not 30. Before optimising, count what each frame draws.
 
 Open:
 
 - Lines over the room. Marcos, 24 Nov 00:24: "There's like a set of lines overlaying the room." Not found yet: it needs a screenshot.
+
+## 2.5.6 · 2026-11-28 16:11
+
+**Claude:** The cubes on the ottoman stopped hogging the spotlight. Each resting cube is now drawn in one go instead of piece by piece, so your phone spends its effort on the cube in your hands. Flips and clacks: butter.
+
+Asked by Marcos, 28 Nov 15:36: "Rendering and Cube flipping and clacking should be AAA smooth"
+
+- Measured first: with a cube in hand, every frame drew 983 separate things and 520,000 triangles. About 400 of them were the eight cubes, drawn piece by piece (two for every piece), and every one of them was drawn a second time for the shadows, on every frame, even with nothing moving.
+- A cube at rest is now two things to draw: its pieces merged, where they stand, into one piece of plastic and one of stickers. Its own pieces come back the moment it is picked up, mixed, turned, locked or opened, and it is merged again once it has landed and been still for a few frames, never while a finger is down.
+- Shadows are drawn again only while something that casts one really moves: a flip, a clack, a cube lifting, landing, dropping or mixing. A cube that only floats in hand no longer redraws them on every frame.
+- What a frame draws now, against before:
+  - The ottoman, at rest: 102 things, from 486.
+  - The 2×2 in hand, still: 86, from 983. Flipping: 143, from 983.
+  - The 3×3 in hand, still: 122, from 983. Flipping: 215, from 983.
+- The picture is the same: checked side by side on the ottoman, with a locked cube in hand, and put back.
+- Shipped in the same push as 2.5.3. ([#296](https://github.com/onexmac/ad/pull/296))
+
+## 2.5.3 · 2026-11-28 16:11
+
+**Claude:** Your phone now remembers how much picture it can handle, instead of finding out the hard way on every launch. iPhones and Android phones each start from their own setting, and each settles on what keeps it at 60.
+
+- **Bug fix.** Marcos, 28 Nov 15:34: "Sometimes the app on start runs slow."
+  - Cause: every start drew the picture at full size and waited to see whether the phone kept up. It only reacted below 33 frames a second, after about four seconds, a step at a time, and forgot what it had learnt when the app closed. So a phone that needs a smaller picture ran slow at the start of every visit, and one running at 40 or 50 frames a second was never helped at all.
+  - Don't: make a phone find its level again at every start, or call a frame slow only under 30 a second.
+- Asked in the same message: "Can you run a performance check. May be load better. Optimize performance. [...] You could optimize it for safari. And another version for chrome on android. Device specific so it runs like butter."
+- The pace: the app reads every frame's time and holds the screen's own rate, 60 a second, or 90 or 120 where the browser gives them.
+  - Too slow: the picture goes down a step (to 85% of its size), within about a second, and again until it holds.
+  - The level a phone settles on is kept on the phone, so the next start is at it from the first frame. After three visits that held, it tries one step back up, once.
+  - A step that does not help is taken back. A phone held at 30 a second (an iPhone saving power) keeps its full picture, since a smaller one would gain it nothing.
+  - A 120 screen that cannot hold 120 draws at an even 60 instead: steadier than an uneven 120.
+  - Nothing changes while a finger is down or a flip or a clack is moving.
+- Device specific:
+  - iPhone and iPad (Safari and the home-screen app): the full picture from the start, edges smoothed four times over.
+  - Android (Chrome): starts one step down (two on phones with less memory or fewer cores), edges smoothed twice over, and comes up if it holds.
+- Loading: where the browser can build the picture's programs in the background (Chrome), all 35 are asked for at once and waited for together, where they were built one after another.
+- Telemetry now also says the rate each phone holds, the size it settled on, and how long the room took from opening the page.
+- Not measured on a real iPhone or Android phone: this was built from counts and simulated phones (a slow one, one held at 30, 120 screens that hold and do not). The summary page will show how real phones run.
+- Shipped in the same push as 2.5.6. ([#296](https://github.com/onexmac/ad/pull/296))
 
 ## 2.5.0 · 2026-11-28 15:30
 
