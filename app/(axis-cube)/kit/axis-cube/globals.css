@@ -156,14 +156,53 @@ html:has(.axis-loader:not(.out)), html:has(.axis-loader:not(.out)) body { backgr
   transition: opacity 0.3s ease; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
 }
 .axis.play .mute { opacity: 0; pointer-events: none; }
-/* Cube OS (the labs): under the line at the top right, on the ottoman's view only */
-.axis .cube-os {
-  position: absolute; top: 50px; right: 18px; padding: 0; border: 0; background: none; cursor: pointer;
-  transition: opacity 0.3s ease; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+/* Cube OS (the labs): a button at the ottoman's lower right, a 2×2 of the machine's pixels, three faces filled and one
+   hollow; it opens a card upward out of itself, with the controls, and under them the sound, CUBE OS and the version */
+.axis .os-fab {
+  position: absolute; right: 14px; bottom: 12px; z-index: 4; width: 56px; height: 56px; display: grid; place-items: center; padding: 0;
+  border: 2px solid var(--mac-ink); border-radius: 16px; background: var(--mac-paper); cursor: pointer;
+  box-shadow: 0 3px 0 var(--mac-ink), 0 8px 18px var(--mac-shade);
+  transition: opacity 0.3s ease, transform 0.06s ease, box-shadow 0.06s ease; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
 }
-.axis .cube-os canvas { display: block; }
-.axis.play .cube-os, .axis.crt .cube-os { opacity: 0; pointer-events: none; }
-.axis.mac .cube-os canvas { filter: drop-shadow(0 2px 6px var(--mac-shade)); }
+.axis .os-fab canvas { display: block; filter: var(--mac-letters); }
+.axis .os-fab:active, .axis .os-fab[aria-expanded="true"] { transform: translateY(2px); box-shadow: 0 1px 0 var(--mac-ink), 0 4px 10px var(--mac-shade); }
+.axis.play .os-fab, .axis.crt .os-fab { opacity: 0; pointer-events: none; }
+.axis.os-fab-on > .mute, .axis.os-fab-on > .ver { display: none; }   /* moved into the card */
+.axis .os-wrap { position: absolute; inset: 0; z-index: 3; border-radius: inherit; pointer-events: none; }
+.axis .os-wrap.open { pointer-events: auto; }
+.axis .os-card {
+  position: absolute; right: 14px; bottom: 82px; width: min(330px, calc(100% - 28px)); box-sizing: border-box; overflow: hidden;
+  padding: 0 14px 14px; border: 2px solid var(--mac-ink); border-radius: 18px; background: var(--mac-paper);
+  box-shadow: 0 4px 0 var(--mac-ink), 0 14px 32px var(--mac-shade);
+  transform-origin: calc(100% - 28px) calc(100% + 40px); transform: translateY(18px) scale(0.55); opacity: 0;
+  transition: transform 0.3s cubic-bezier(0.2, 1.25, 0.4, 1), opacity 0.18s ease;
+}
+.axis .os-wrap.open .os-card { transform: none; opacity: 1; }
+.axis .os-card canvas { display: block; filter: var(--mac-letters); }
+.axis .os-card .mac-title { margin: 0 -14px 14px; }
+.axis .os-card .ctl { margin: 0 0 14px; }
+.axis .os-card .ctl-head { display: flex; justify-content: space-between; align-items: center; margin: 0 2px 8px; }
+.axis .os-card .ctl-line { display: grid; grid-template-columns: 40px minmax(0, 1fr) 40px; gap: 10px; align-items: center; }
+.axis .os-card .ctl-meter { width: 100%; height: 22px; }
+.axis .os-key {
+  display: grid; place-items: center; height: 40px; padding: 0 10px; margin: 0; cursor: pointer;
+  border: 2px solid var(--mac-ink); border-radius: 8px; background: var(--mac-paper); box-shadow: 0 3px 0 var(--mac-ink);
+  transition: transform 0.06s ease, box-shadow 0.06s ease; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.axis .os-key:active { background: var(--mac-ink); transform: translateY(2px); box-shadow: 0 1px 0 var(--mac-ink); }
+.axis .os-key:active canvas { filter: none; }
+.axis .os-card .ctl-reset { margin: 2px auto 14px; }
+/* under the controls, past a line: the sound, CUBE OS and the version, in a row */
+.axis .os-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 14px; border-top: 2px solid var(--mac-ink); }
+.axis .os-foot .mute, .axis .os-foot .os-ver { position: static; padding: 0; border: 0; background: none; cursor: pointer; opacity: 1; pointer-events: auto; }
+.axis .os-foot .mute canvas, .axis .os-foot .os-ver canvas { filter: none; }   /* drawn in the iCube's own ink already */
+/* SAVE?, over the card when the controls changed and it is being left */
+.axis .os-ask {
+  position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 18px;
+  background: var(--mac-paper); border-radius: inherit; opacity: 0; pointer-events: none; transition: opacity 0.15s ease;
+}
+.axis .os-card.asking .os-ask { opacity: 1; pointer-events: auto; }
+.axis .os-ask-row { display: flex; gap: 14px; }
 .axis .mute canvas { display: block; }
 .axis .log {
   position: absolute; inset: 0; border-radius: inherit; overflow: hidden;
