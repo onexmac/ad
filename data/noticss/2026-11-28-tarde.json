@@ -1,0 +1,984 @@
+{
+  "schemaVersion": 6,
+  "date": "2026-11-28",
+  "slot": "tarde",
+  "number": 9,
+  "generatedAt": "2026-11-28T19:14:55.401Z",
+  "isSample": false,
+  "weather": {
+    "place": "Cartago",
+    "tempC": 21,
+    "maxC": 22,
+    "minC": 17,
+    "code": 51,
+    "condition": "llovizna",
+    "glyph": "rain",
+    "cloudCover": 86,
+    "rainProb": 80,
+    "sunrise": "05:35",
+    "sunset": "17:11",
+    "rainHours": [
+      43,
+      39,
+      35,
+      35,
+      40,
+      47,
+      55,
+      63,
+      70,
+      76,
+      79,
+      80,
+      80,
+      78,
+      74,
+      71,
+      70,
+      69,
+      67,
+      62,
+      56,
+      47,
+      34,
+      18
+    ],
+    "sky": [
+      "#223451",
+      "#4c5d7e",
+      "#838ca2",
+      "#c1b7ad",
+      "#e3c49e"
+    ],
+    "source": {
+      "name": "Open-Meteo",
+      "url": "https://open-meteo.com/"
+    }
+  },
+  "indicators": [
+    {
+      "id": "usd_crc",
+      "label": "Dólar",
+      "value": "₡447,41",
+      "delta": null,
+      "unit": "CRC",
+      "note": "venta · BCCR",
+      "series": null,
+      "seriesNote": null
+    },
+    {
+      "id": "tba",
+      "label": "Tasa Básica",
+      "value": "3,55 %",
+      "delta": -0.01,
+      "unit": "%",
+      "note": "BCCR",
+      "series": [
+        3.56,
+        3.55
+      ],
+      "seriesNote": "BCCR, anuncio del 4 nov 2026: 3,56 % previo y 3,55 % desde el 5 nov; no se encontraron los anuncios del 12, 19 y 26 nov"
+    },
+    {
+      "id": "contenedor",
+      "label": "Contenedor",
+      "value": "$4.032",
+      "delta": -144,
+      "unit": "USD/40ft",
+      "note": "Drewry WCI",
+      "series": [
+        4305,
+        4176,
+        4032
+      ],
+      "seriesNote": "Drewry WCI, tres mediciones semanales consecutivas de noviembre 2026, vía IndexBox (14 y 21 nov) y Wisevoter (27 nov)"
+    },
+    {
+      "id": "cemento",
+      "label": "Cemento",
+      "value": null,
+      "delta": null,
+      "unit": "índice",
+      "note": "INEC",
+      "series": null,
+      "seriesNote": null
+    },
+    {
+      "id": "acero",
+      "label": "Varilla",
+      "value": null,
+      "delta": null,
+      "unit": "índice",
+      "note": "INEC",
+      "series": null,
+      "seriesNote": null
+    }
+  ],
+  "subjects": [
+    {
+      "id": "crucitas-referendum",
+      "category": "politica",
+      "scope": "cr",
+      "importance": 2,
+      "title": "Crucitas: el oficialismo busca votar el referéndum la próxima semana",
+      "synopsis": "Pueblo Soberano, con 31 votos, quiere aprobar la próxima semana la consulta sobre el expediente 24.717; el TSE podría convocarla para junio o julio de 2027. El efecto directo en vivienda es casi nulo, pero una campaña nacional a mediados de 2027 ocuparía la agenda que necesitan permisos y vivienda. Vigilar la votación en el plenario, una posible consulta del TSE a la Sala IV y la fecha final.",
+      "image": {
+        "url": "https://observador.cr/wp-content/uploads/2026/10/PPSOPLENARIO1.jpg.webp",
+        "color": "https://observador.cr/wp-content/uploads/2026/10/PPSOPLENARIO1.jpg.webp",
+        "alt": "Crucitas: el oficialismo busca votar el referéndum la próxima semana",
+        "credit": "El Observador"
+      },
+      "snippets": [
+        {
+          "id": "crucitas-referendum-plenario",
+          "kind": "event",
+          "importance": 3,
+          "published": "2026-11-28",
+          "headline": "Votación pedida para la próxima semana",
+          "body": "El oficialismo buscará aprobar la próxima semana la convocatoria a referéndum sobre el expediente 24.717, que legaliza explorar y explotar oro en Crucitas. El TSE podría consultar a la Sala IV antes de convocar.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "crucitas",
+            "asamblea",
+            "referendum"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": "https://observador.cr/oficialismo-buscara-aprobar-la-proxima-semana-la-convocatoria-a-referendum-sobre-crucitas/"
+          }
+        },
+        {
+          "id": "crucitas-referendum-votos",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-11-27",
+          "headline": "31 votos oficialistas; se necesitan 29",
+          "body": "Pueblo Soberano tiene 31 diputados y puede convocar sin la oposición. El Frente Amplio anunció que no se opone al referéndum, aunque rechaza la minería a cielo abierto.",
+          "why": null,
+          "image": {
+            "url": "https://www.larepublica.net/media-library/image.png?id=68785983&width=1200&height=600&coordinates=0%2C14%2C0%2C14",
+            "color": "https://www.larepublica.net/media-library/image.png?id=68785983&width=1200&height=600&coordinates=0%2C14%2C0%2C14",
+            "alt": "31 votos oficialistas; se necesitan 29",
+            "credit": "La República"
+          },
+          "tags": [
+            "crucitas",
+            "frente amplio"
+          ],
+          "source": {
+            "name": "La República",
+            "url": "https://larepublica.net/frente-amplio-no-se-opone-a-referendum-sobre-crucitas/"
+          }
+        },
+        {
+          "id": "crucitas-referendum-fecha",
+          "kind": "event",
+          "importance": 2,
+          "published": "2026-11-28",
+          "headline": "Consulta probable en junio o julio de 2027",
+          "body": "Diputados y abogados calculan que el TSE podría convocar la votación para junio o julio de 2027. Sería el primer referéndum desde 2007 y requiere al menos 30% de participación para valer.",
+          "why": "La campaña coincidiría con el periodo en que se discutirían temas de permisos y vivienda en la Asamblea.",
+          "image": {
+            "url": "https://images.hoy.cr/wp-content/uploads/2026/11/Laura-Fernandez-y-Yara-Jimenez.jpeg",
+            "color": "https://images.hoy.cr/wp-content/uploads/2026/11/Laura-Fernandez-y-Yara-Jimenez.jpeg",
+            "alt": "Consulta probable en junio o julio de 2027",
+            "credit": "CRHoy"
+          },
+          "tags": [
+            "tse",
+            "calendario"
+          ],
+          "source": {
+            "name": "CRHoy",
+            "url": "https://crhoy.com/nacionales/los-pasos-que-debe-superar-antes-de-la-votacion-el-referendum-sobre-crucitas/"
+          }
+        },
+        {
+          "id": "crucitas-referendum-partida",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-11-28",
+          "headline": "₡2.500 millones en el Presupuesto 2027",
+          "body": "La presidenta del TSE, Eugenia Zamora, confirmó ₡2.500 millones para un posible referéndum. Tico Times aclara que la partida existe porque la ley la exige y no autoriza esta consulta.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "tse",
+            "presupuesto"
+          ],
+          "source": {
+            "name": "Tico Times",
+            "url": "https://ticotimes.net/2026/11/28/crucitas-gold-mining-referendum-request-fernandez"
+          }
+        },
+        {
+          "id": "crucitas-referendum-conveniencia",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-28",
+          "headline": "Minería de «conveniencia nacional»",
+          "body": "El proyecto declara la minería en Crucitas de conveniencia nacional, figura que permitiría agilizar trámites e inversión pública.",
+          "why": "Podría servir de precedente para acelerar permisos en otros proyectos.",
+          "image": {
+            "url": "https://images.hoy.cr/wp-content/uploads/2026/11/Laura-Fernandez-y-Yara-Jimenez.jpeg",
+            "color": "https://images.hoy.cr/wp-content/uploads/2026/11/Laura-Fernandez-y-Yara-Jimenez.jpeg",
+            "alt": "Minería de «conveniencia nacional»",
+            "credit": "CRHoy"
+          },
+          "tags": [
+            "permisos",
+            "precedente"
+          ],
+          "source": {
+            "name": "CRHoy",
+            "url": "https://crhoy.com/nacionales/los-pasos-que-debe-superar-antes-de-la-votacion-el-referendum-sobre-crucitas/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "albanese-ingreso-negado",
+      "category": "politica",
+      "scope": "cr",
+      "importance": 1,
+      "title": "Gobierno niega la entrada a la relatora de la ONU Francesca Albanese",
+      "synopsis": "Costa Rica le negó el ingreso alegando seguridad nacional; la Sala IV ordenó trasladarla a un hotel y ella salió el sábado hacia México. No hay efecto económico directo, pero suma riesgo reputacional para quien se financia o vende afuera y confirma choques del Gobierno con la Sala IV y las universidades. Vigilar el fondo del hábeas corpus y si se mezcla con la pelea por el FEES.",
+      "image": {
+        "url": "https://media.cnn.com/api/v1/images/stellar/prod/2026-11-27t175811z-1962240005-rc248oai2sjr-rtrmadp-3-costa-rica-united-nations-albanese.JPG?c=16x9&q=w_800,c_fill",
+        "color": "https://media.cnn.com/api/v1/images/stellar/prod/2026-11-27t175811z-1962240005-rc248oai2sjr-rtrmadp-3-costa-rica-united-nations-albanese.JPG?c=16x9&q=w_800,c_fill",
+        "alt": "Gobierno niega la entrada a la relatora de la ONU Francesca Albanese",
+        "credit": "CNN"
+      },
+      "snippets": [
+        {
+          "id": "albanese-ingreso-negado-decision",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-11-27",
+          "headline": "Ingreso negado por seguridad nacional",
+          "body": "El Gobierno alegó una alerta internacional sobre supuestos vínculos con actos terroristas para impedir la entrada de la relatora de la ONU para los territorios palestinos. Albanese lo rechazó.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "onu",
+            "migracion"
+          ],
+          "source": {
+            "name": "CNN",
+            "url": "https://edition.cnn.com/2026/11/27/americas/costa-rica-francesca-albanese-un-palestinians-intl-latam"
+          }
+        },
+        {
+          "id": "albanese-ingreso-negado-sala-iv",
+          "kind": "event",
+          "importance": 2,
+          "published": "2026-11-28",
+          "headline": "Sala IV ordena traslado a un hotel",
+          "body": "El viernes 27 la Sala IV dictó una medida cautelar urgentísima, dentro de un hábeas corpus, para trasladarla a un hotel cerca del aeropuerto. Un día antes había ordenado no sacarla del país mientras resolvía.",
+          "why": null,
+          "image": {
+            "url": "https://observador.cr/wp-content/uploads/2026/11/Francesca-Albanese-2.png.webp",
+            "color": "https://observador.cr/wp-content/uploads/2026/11/Francesca-Albanese-2.png.webp",
+            "alt": "Sala IV ordena traslado a un hotel",
+            "credit": "El Observador"
+          },
+          "tags": [
+            "sala iv",
+            "habeas corpus"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": "https://observador.cr/sala-iv-ordena-traslado-de-francesca-albanese-a-un-hotel-antes-de-su-salida-hacia-mexico/"
+          }
+        },
+        {
+          "id": "albanese-ingreso-negado-turk",
+          "kind": "quote",
+          "importance": 1,
+          "published": "2026-11-27",
+          "headline": "Türk: «difícil de reconciliar»",
+          "body": "El alto comisionado de la ONU, Volker Türk, dijo que la decisión es difícil de reconciliar con el compromiso histórico de Costa Rica con los derechos humanos. El embajador israelí ante la ONU la elogió.",
+          "why": "Afecta la imagen país, no costos inmediatos.",
+          "image": null,
+          "tags": [
+            "onu",
+            "reputacion"
+          ],
+          "source": {
+            "name": "CNN",
+            "url": "https://edition.cnn.com/2026/11/27/americas/costa-rica-francesca-albanese-un-palestinians-intl-latam"
+          }
+        },
+        {
+          "id": "albanese-ingreso-negado-salida",
+          "kind": "event",
+          "importance": 1,
+          "published": "2026-11-28",
+          "headline": "Sale hacia México tras dos noches",
+          "body": "Albanese dejó el país el sábado en la mañana después de dos noches en el aeropuerto. La UCR le entregó un honoris causa con ella conectada desde la terminal.",
+          "why": null,
+          "image": {
+            "url": "https://images.jpost.com/image/upload/f_auto,fl_lossy/q_auto/c_fill,g_faces:center,h_720,w_1280/748269",
+            "color": "https://images.jpost.com/image/upload/f_auto,fl_lossy/q_auto/c_fill,g_faces:center,h_720,w_1280/748269",
+            "alt": "Sale hacia México tras dos noches",
+            "credit": "Jerusalem Post"
+          },
+          "tags": [
+            "ucr",
+            "onu"
+          ],
+          "source": {
+            "name": "Jerusalem Post",
+            "url": "https://jpost.com/international/article-916364"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dolar-minimo",
+      "category": "economia",
+      "scope": "cr",
+      "importance": 3,
+      "title": "Dólar de referencia en ₡447,41 y BCCR «listo para actuar»",
+      "synopsis": "El BCCR fijó la venta de referencia en ₡447,41 tras un Monex de ₡443,41, mínimo desde 2007, y advirtió que intervendrá si el mercado se desordena. Acero e insumos importados salen más baratos en colones, pero la vivienda vendida en dólares o a quien gana en dólares rinde menos. No comprometer márgenes contando con más caída; vigilar el Monex del lunes 30 y cualquier comunicado del BCCR.",
+      "image": {
+        "url": "https://www.nacion.com/resizer/v2/6CHYAEWNBFG4ROZ2Q6I4UDHU3Q.jpg?smart=true&auth=f000f47c4b1de626c8377ce258e8e240d4d390cee9b7c213c1cbb4c4caca9554&width=1440",
+        "color": "https://www.nacion.com/resizer/v2/6CHYAEWNBFG4ROZ2Q6I4UDHU3Q.jpg?smart=true&auth=f000f47c4b1de626c8377ce258e8e240d4d390cee9b7c213c1cbb4c4caca9554&width=1440",
+        "alt": "Dólar de referencia en ₡447,41 y BCCR «listo para actuar»",
+        "credit": "La Nación"
+      },
+      "snippets": [
+        {
+          "id": "dolar-minimo-referencia",
+          "kind": "number",
+          "importance": 3,
+          "published": "2026-11-28",
+          "headline": "Referencia: venta ₡447,41, compra ₡440,18",
+          "body": "Es el tipo de cambio de referencia del BCCR para el sábado 28. No hay sesión del Monex los sábados.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "tipo de cambio",
+            "bccr"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://nacion.com/economia/bccr-bajo-la-tpm-pero-advierte-que-esta-listo-para/5EGHPPUYFZEG5FEIAF6MNJ2QDU/story"
+          }
+        },
+        {
+          "id": "dolar-minimo-bccr",
+          "kind": "quote",
+          "importance": 3,
+          "published": "2026-11-28",
+          "headline": "BCCR: «listo para actuar»",
+          "body": "El BCCR bajó la tasa de política monetaria y advirtió que está listo para actuar si se desordena el mercado cambiario. No se encontró el nivel actual de la tasa ni la fecha del recorte.",
+          "why": "Si el BCCR interviene, la caída del dólar puede frenarse o revertirse.",
+          "image": null,
+          "tags": [
+            "bccr",
+            "tpm"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://nacion.com/economia/bccr-bajo-la-tpm-pero-advierte-que-esta-listo-para/5EGHPPUYFZEG5FEIAF6MNJ2QDU/story"
+          }
+        },
+        {
+          "id": "dolar-minimo-monex",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-11-27",
+          "headline": "Monex en ₡443,41, mínimo histórico",
+          "body": "Es el cierre más bajo desde que empezó la serie en diciembre de 2007. En 2026 el dólar acumula una caída de ₡53,66.",
+          "why": null,
+          "image": {
+            "url": "https://www.nacion.com/resizer/v2/6JRBC5E3RFHRTNHZ422XIC7VNA.jpg?smart=true&auth=e55d46aecdb86382b90718c13812ca8a2be7d447fb89ff4610b255179582c3da&width=1440",
+            "color": "https://www.nacion.com/resizer/v2/6JRBC5E3RFHRTNHZ422XIC7VNA.jpg?smart=true&auth=e55d46aecdb86382b90718c13812ca8a2be7d447fb89ff4610b255179582c3da&width=1440",
+            "alt": "Monex en ₡443,41, mínimo histórico",
+            "credit": "La Nación"
+          },
+          "tags": [
+            "monex",
+            "tipo de cambio"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://nacion.com/economia/tipo-de-cambio-sigue-en-picada-dolar-se-ubica-por/2OSX5XAYVZBLTHMCMIY6DDECXI/story/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ormuz-petroleo-fletes",
+      "category": "geopolitica",
+      "scope": "mundo",
+      "importance": 2,
+      "title": "Brent cede a $95 y el flete de contenedores baja por tercera semana",
+      "synopsis": "El Brent quedó en $95,27 tras subir de $89 a casi $97 en la semana por los hutíes, y el índice Drewry bajó 3%, a $4.032. El repunte del crudo pesaría en el cálculo de combustibles posterior a la rebaja de diciembre; los fletes desde Asia bajan pero siguen caros para acero, cerámica y equipo. Vigilar el mar Rojo, un Brent cerca de $100 y los recargos navieros de diciembre.",
+      "image": {
+        "url": "https://www.oilpriceapi.com/api/og",
+        "color": "https://www.oilpriceapi.com/api/og",
+        "alt": "Brent cede a $95 y el flete de contenedores baja por tercera semana",
+        "credit": "OilPriceAPI"
+      },
+      "snippets": [
+        {
+          "id": "ormuz-petroleo-fletes-brent",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-11-28",
+          "headline": "Brent en $95,27",
+          "body": "Marca una baja de 1,35% según MundoPetroleo a las 14:53 del 28 de noviembre. Los futuros no operan los sábados, así que es el último cierre disponible.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "petroleo",
+            "brent"
+          ],
+          "source": {
+            "name": "MundoPetroleo",
+            "url": "https://mundopetroleo.com/info/precio-crudo-brent-hoy"
+          }
+        },
+        {
+          "id": "ormuz-petroleo-fletes-semana",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-11-27",
+          "headline": "De $89,42 a $96,75 en cuatro días",
+          "body": "El Brent pasó de $89,42 el martes 24 a $96,75 el viernes 27; el WTI quedó en $85,26 el viernes.",
+          "why": "Pesaría en el cálculo de ARESEP siguiente a la rebaja de diciembre, ya fijada con precios anteriores.",
+          "image": null,
+          "tags": [
+            "petroleo",
+            "aresep"
+          ],
+          "source": {
+            "name": "OilPriceAPI",
+            "url": "https://oilpriceapi.com/oil-prices-today"
+          }
+        },
+        {
+          "id": "ormuz-petroleo-fletes-wci",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-11-27",
+          "headline": "Drewry WCI baja 3%, a $4.032",
+          "body": "La medición del jueves 26 muestra a Shanghái–Nueva York en $7.615 (−7%) y Shanghái–Los Ángeles en $6.437 (−8%). La ruta transpacífica suma ocho semanas de caída.",
+          "why": "Es una señal indirecta del costo de importar desde Asia; no mide rutas a Costa Rica.",
+          "image": {
+            "url": "https://images.highwise.com/stories/446524-1795820290883.jpg",
+            "color": "https://images.highwise.com/stories/446524-1795820290883.jpg",
+            "alt": "Drewry WCI baja 3%, a $4.032",
+            "credit": "Wisevoter"
+          },
+          "tags": [
+            "fletes",
+            "drewry"
+          ],
+          "source": {
+            "name": "Wisevoter",
+            "url": "https://wisevoter.com/world/2026/11/27/container-freight-rates-fall-transpacific-demand"
+          }
+        },
+        {
+          "id": "ormuz-petroleo-fletes-xeneta",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-28",
+          "headline": "Aún casi cuatro veces más caro que hace un año",
+          "body": "Según datos de Xeneta, los fletes Asia–EE. UU. siguen casi cuatro veces por encima de hace un año.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "fletes",
+            "xeneta"
+          ],
+          "source": {
+            "name": "Poland Insight",
+            "url": "https://polandinsight.com/container-freight-rates-november-2026"
+          }
+        }
+      ]
+    },
+    {
+      "id": "presupuesto-2027-segundo-debate",
+      "category": "politica",
+      "scope": "cr",
+      "importance": 2,
+      "title": "Presupuesto 2027 se vota este domingo a las 2:45 p. m.",
+      "synopsis": "El plenario vota mañana el expediente 25.754, último día que permite la Constitución, bajo la regla de mayoría absoluta de presentes que fijó Yara Jiménez. Para la construcción importa si la inversión pública de 2027 en carreteras y agua queda firme o entra en un pleito judicial largo. Vigilar el resultado del domingo y si alguna norma queda excluida por la Sala IV.",
+      "image": {
+        "url": "https://img.delfino.cr/wp-content/uploads/2026/11/Nogui-Acosta-Jaen-PPSO-1-scaled.jpg?w=1536",
+        "color": "https://img.delfino.cr/wp-content/uploads/2026/11/Nogui-Acosta-Jaen-PPSO-1-scaled.jpg?w=1536",
+        "alt": "Presupuesto 2027 se vota este domingo a las 2:45 p. m.",
+        "credit": "Delfino"
+      },
+      "snippets": [
+        {
+          "id": "presupuesto-2027-segundo-debate-sesion",
+          "kind": "event",
+          "importance": 3,
+          "published": "2026-11-27",
+          "headline": "Sesión el domingo 29 desde las 2:45 p. m.",
+          "body": "El plenario está convocado para votar el expediente 25.754.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "presupuesto",
+            "asamblea"
+          ],
+          "source": {
+            "name": "Delfino",
+            "url": "https://delfino.cr/2026/11/chavismo-aprueba-presupuesto-extraordinario-con-29-votos-pese-a-que-sala-iv-advirtio-que-requeria-38"
+          }
+        },
+        {
+          "id": "presupuesto-2027-segundo-debate-plazo",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-11-27",
+          "headline": "Último día constitucional",
+          "body": "El domingo es el último día en que la Constitución permite votarlo. Los diputados aprobaron darse libre el lunes 30.",
+          "why": null,
+          "image": {
+            "url": "https://www.nacion.com/resizer/v2/4LM3HNILIVD7DJUECVQE7AM43U.JPG?smart=true&auth=6c5d574b517308a513f7be1e7bbda78d0844ecceffe683b6ca853f79d11e39d2&width=1440",
+            "color": "https://www.nacion.com/resizer/v2/4LM3HNILIVD7DJUECVQE7AM43U.JPG?smart=true&auth=6c5d574b517308a513f7be1e7bbda78d0844ecceffe683b6ca853f79d11e39d2&width=1440",
+            "alt": "Último día constitucional",
+            "credit": "La Nación"
+          },
+          "tags": [
+            "presupuesto",
+            "plazo"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://nacion.com/politica/diputados-aprobaron-darse-libre-el-lunes-dia/4YYIQUKD7RHADIUBPV42NK4DX4/story"
+          }
+        },
+        {
+          "id": "presupuesto-2027-segundo-debate-regla",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-11-27",
+          "headline": "Mayoría absoluta de presentes",
+          "body": "La resolución de la presidenta legislativa, Yara Jiménez, sostiene que presupuestos ordinarios y extraordinarios se aprueban por mayoría absoluta de los presentes.",
+          "why": "La Sala IV había advertido que el extraordinario requería 38 votos, lo que abre riesgo de impugnación.",
+          "image": null,
+          "tags": [
+            "sala iv",
+            "asamblea"
+          ],
+          "source": {
+            "name": "Delfino",
+            "url": "https://delfino.cr/2026/11/chavismo-aprueba-presupuesto-extraordinario-con-29-votos-pese-a-que-sala-iv-advirtio-que-requeria-38"
+          }
+        },
+        {
+          "id": "presupuesto-2027-segundo-debate-extraordinario",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-11-28",
+          "headline": "Extraordinario pasó 29 a 25",
+          "body": "El presupuesto extraordinario se aprobó el 26 de noviembre con un recorte de más de $29 millones al Poder Judicial.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "presupuesto",
+            "poder judicial"
+          ],
+          "source": {
+            "name": "Infobae",
+            "url": "https://infobae.com/costa-rica/2026/11/28/congreso-de-costa-rica-aprueba-polemico-presupuesto-..."
+          }
+        }
+      ]
+    }
+  ],
+  "suggestions": [
+    {
+      "id": "apoyo-cierre-asamblea",
+      "category": "politica",
+      "scope": "cr",
+      "importance": 1,
+      "title": "Crece el apoyo a cerrar la Asamblea, según el Estado de la Nación",
+      "synopsis": "El apoyo a cerrar la Asamblea pasó de 13% en 2010 a 28% en 2025. Un clima político más tenso puede alargar reformas sobre permisos, crédito y vivienda. Vigilar si esa tendencia se traduce en más choques entre poderes.",
+      "image": null,
+      "snippets": [
+        {
+          "id": "apoyo-cierre-asamblea-dato",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-11-21",
+          "headline": "De 13% a 28%",
+          "body": "El apoyo a cerrar la Asamblea pasó de 13% en 2010 a 28% en 2025; justificar disolver la Corte en tiempos difíciles subió de 13% a 37%.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "democracia",
+            "encuestas"
+          ],
+          "source": {
+            "name": "Infobae",
+            "url": "https://infobae.com/costa-rica/2026/11/21/crece-en-costa-rica-el-apoyo-ciudadano-a-cerrar-la-asamblea-..."
+          }
+        },
+        {
+          "id": "apoyo-cierre-asamblea-matiz",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-21",
+          "headline": "No prueba erosión profunda",
+          "body": "Los investigadores aclaran que los datos no prueban una erosión democrática profunda.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "estado de la nacion"
+          ],
+          "source": {
+            "name": "Infobae",
+            "url": "https://infobae.com/costa-rica/2026/11/21/crece-en-costa-rica-el-apoyo-ciudadano-a-cerrar-la-asamblea-..."
+          }
+        }
+      ]
+    },
+    {
+      "id": "defensora-comision-investigadora",
+      "category": "politica",
+      "scope": "cr",
+      "importance": 1,
+      "title": "Comisión legislativa investiga a la defensora de los Habitantes",
+      "synopsis": "Una comisión investiga a Angie Cruickshank por su visita al CACCO del 13 de noviembre. Es otro frente de choque entre el oficialismo y órganos de control, sin efecto directo en costos. Vigilar sus conclusiones.",
+      "image": null,
+      "snippets": [
+        {
+          "id": "defensora-comision-investigadora-motivo",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-24",
+          "headline": "Por la visita al CACCO",
+          "body": "La investigación se centra en la visita de Cruickshank al Centro de Alta Contención contra el Crimen Organizado del 13 de noviembre.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "defensoria",
+            "asamblea"
+          ],
+          "source": {
+            "name": "Infobae",
+            "url": "https://infobae.com/costa-rica/2026/11/24/..."
+          }
+        },
+        {
+          "id": "defensora-comision-investigadora-integracion",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-11-24",
+          "headline": "Cinco diputadas, tres del PPSO",
+          "body": "La comisión tramita el expediente 25.925.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "ppso",
+            "asamblea"
+          ],
+          "source": {
+            "name": "Infobae",
+            "url": "https://infobae.com/costa-rica/2026/11/24/..."
+          }
+        }
+      ]
+    },
+    {
+      "id": "bccr-proyecciones-2027",
+      "category": "economia",
+      "scope": "cr",
+      "importance": 2,
+      "title": "BCCR proyecta 3,3% de crecimiento en 2027",
+      "synopsis": "El Informe de Política Monetaria de octubre prevé 3,3% de crecimiento en 2027 y 3,6% en 2028, con inflación cerca de 2,7% en el segundo semestre de 2027. Más actividad sostiene la demanda de vivienda, pero la inflación por combustibles presiona costos y tasas. Vigilar si el BCCR ajusta su tasa ante ese repunte.",
+      "image": null,
+      "snippets": [
+        {
+          "id": "bccr-proyecciones-2027-crecimiento",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-11-21",
+          "headline": "3,3% en 2027 y 3,6% en 2028",
+          "body": "Son las proyecciones de crecimiento del Informe de Política Monetaria de octubre.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "bccr",
+            "crecimiento"
+          ],
+          "source": {
+            "name": "Infobae",
+            "url": "https://infobae.com/costa-rica/2026/11/21/banco-central-preve-..."
+          }
+        },
+        {
+          "id": "bccr-proyecciones-2027-inflacion",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-11-21",
+          "headline": "Inflación cerca de 2,7% a fines de 2027",
+          "body": "El BCCR la espera en el segundo semestre de 2027, sobre todo por combustibles más caros.",
+          "why": "Una inflación más alta reduce el margen para bajar tasas de crédito.",
+          "image": null,
+          "tags": [
+            "inflacion",
+            "tasas"
+          ],
+          "source": {
+            "name": "Infobae",
+            "url": "https://infobae.com/costa-rica/2026/11/21/banco-central-preve-..."
+          }
+        }
+      ]
+    },
+    {
+      "id": "inflacion-octubre",
+      "category": "economia",
+      "scope": "cr",
+      "importance": 1,
+      "title": "Inflación interanual vuelve a terreno positivo: 0,55% en octubre",
+      "synopsis": "Es el segundo dato positivo seguido tras 16 meses de caídas, con 0,39% mensual. Precios al alza anticipan presión sobre materiales y sobre tasas de interés. Vigilar el dato de noviembre.",
+      "image": null,
+      "snippets": [
+        {
+          "id": "inflacion-octubre-interanual",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-11-08",
+          "headline": "0,55% interanual",
+          "body": "Es el segundo dato positivo seguido tras 16 meses de inflación negativa.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "inflacion"
+          ],
+          "source": {
+            "name": "Infobae",
+            "url": "https://infobae.com/costa-rica/2026/11/08/..."
+          }
+        },
+        {
+          "id": "inflacion-octubre-mensual",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-11-08",
+          "headline": "0,39% mensual",
+          "body": "La variación de precios de octubre frente a setiembre fue de 0,39%.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "inflacion"
+          ],
+          "source": {
+            "name": "Infobae",
+            "url": "https://infobae.com/costa-rica/2026/11/08/..."
+          }
+        }
+      ]
+    },
+    {
+      "id": "desempleo-tercer-trimestre",
+      "category": "economia",
+      "scope": "cr",
+      "importance": 2,
+      "title": "Desempleo sube a 6,5% en julio–setiembre",
+      "synopsis": "El desempleo subió 0,8 puntos en un año y llegó a 155.000 personas, según el INEC. Menos empleo debilita la capacidad de compra y de calificar a crédito hipotecario. Vigilar el dato del cuarto trimestre.",
+      "image": null,
+      "snippets": [
+        {
+          "id": "desempleo-tercer-trimestre-tasa",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-11-05",
+          "headline": "6,5%, 0,8 puntos más",
+          "body": "Es la tasa de desempleo del trimestre julio–setiembre frente al mismo periodo del año anterior.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "empleo",
+            "inec"
+          ],
+          "source": {
+            "name": "EFE/Infobae",
+            "url": "https://infobae.com/america/agencias/2026/11/05/..."
+          }
+        },
+        {
+          "id": "desempleo-tercer-trimestre-personas",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-11-05",
+          "headline": "155.000 personas sin trabajo",
+          "body": "Son 20.000 desempleados más que un año antes.",
+          "why": "Reduce el número de compradores que califican a un crédito de vivienda.",
+          "image": null,
+          "tags": [
+            "empleo",
+            "demanda"
+          ],
+          "source": {
+            "name": "EFE/Infobae",
+            "url": "https://infobae.com/america/agencias/2026/11/05/..."
+          }
+        }
+      ]
+    },
+    {
+      "id": "fletes-recargos-diciembre",
+      "category": "economia",
+      "scope": "mundo",
+      "importance": 1,
+      "title": "Navieras planean recargos de temporada alta en diciembre",
+      "synopsis": "El Drewry WCI bajó tres semanas seguidas, pero las navieras planeaban recargos de $1.000 a $1.600 por contenedor en diciembre. El alivio en el costo de importar materiales desde Asia podría revertirse pronto. Vigilar si los recargos se aplican.",
+      "image": {
+        "url": "https://www.indexbox.io/landing/img/blog/telegram-fallback/a09085c5fd5dec12b75ea864334e2ba2.webp",
+        "color": "https://www.indexbox.io/landing/img/blog/telegram-fallback/a09085c5fd5dec12b75ea864334e2ba2.webp",
+        "alt": "Navieras planean recargos de temporada alta en diciembre",
+        "credit": "IndexBox"
+      },
+      "snippets": [
+        {
+          "id": "fletes-recargos-diciembre-tendencia",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-11-21",
+          "headline": "$4.305 → $4.176 → $4.032",
+          "body": "Es la evolución del Drewry WCI por contenedor de 40 pies en tres semanas.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "fletes",
+            "drewry"
+          ],
+          "source": {
+            "name": "IndexBox",
+            "url": "https://indexbox.io/blog/drewry-world-container-index-falls-3-as-transpacific-rates-weaken/"
+          }
+        },
+        {
+          "id": "fletes-recargos-diciembre-recargos",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-11-14",
+          "headline": "Recargos de $1.000 a $1.600",
+          "body": "Las navieras planeaban esos recargos de temporada alta en diciembre y Drewry esperaba alzas en las semanas siguientes.",
+          "why": "Podría encarecer importaciones de acero, cerámica y equipo.",
+          "image": null,
+          "tags": [
+            "fletes",
+            "navieras"
+          ],
+          "source": {
+            "name": "IndexBox",
+            "url": "https://indexbox.io/blog/drewry-world-container-index-falls-2-..."
+          }
+        }
+      ]
+    },
+    {
+      "id": "arancel-eeuu-seccion-301",
+      "category": "geopolitica",
+      "scope": "mundo",
+      "importance": 1,
+      "title": "EE. UU. mantiene arancel de 12,5% a parte de las exportaciones ticas",
+      "synopsis": "El arancel surge de una investigación bajo la Sección 301 por cuestionamientos sobre trabajo forzoso. Si golpea a exportadores, puede reducir empleo e ingreso en dólares de compradores de vivienda. Vigilar cambios en las exclusiones.",
+      "image": null,
+      "snippets": [
+        {
+          "id": "arancel-eeuu-seccion-301-tasa",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-07-25",
+          "headline": "12,5% por la Sección 301",
+          "body": "El arancel viene de una investigación por cuestionamientos sobre trabajo forzoso.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "comercio",
+            "eeuu"
+          ],
+          "source": {
+            "name": "Infobae",
+            "url": "https://infobae.com/costa-rica/2026/07/25/..."
+          }
+        },
+        {
+          "id": "arancel-eeuu-seccion-301-exclusiones",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-07-25",
+          "headline": "Exclusiones clave",
+          "body": "Quedan fuera café, piña, banano, semiconductores y dispositivos médicos.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "exportaciones"
+          ],
+          "source": {
+            "name": "Infobae",
+            "url": "https://infobae.com/costa-rica/2026/07/25/..."
+          }
+        }
+      ]
+    },
+    {
+      "id": "cfia-metros-setiembre",
+      "category": "construccion",
+      "scope": "cr",
+      "importance": 2,
+      "title": "Metros registrados en el CFIA crecen 12,8% a setiembre",
+      "synopsis": "De enero a setiembre se registraron 8.317.521 m², impulsados por bodegas e infraestructura productiva. El dinamismo industrial compite por mano de obra y materiales con la vivienda. Vigilar si se cumple la proyección de 10,5 millones de m² para 2026.",
+      "image": {
+        "url": "https://revistasumma.com/wp-content/uploads/2026/03/construccion-7.jpg",
+        "color": "https://revistasumma.com/wp-content/uploads/2026/03/construccion-7.jpg",
+        "alt": "Metros registrados en el CFIA crecen 12,8% a setiembre",
+        "credit": "Revista Summa"
+      },
+      "snippets": [
+        {
+          "id": "cfia-metros-setiembre-total",
+          "kind": "number",
+          "importance": 2,
+          "published": null,
+          "headline": "8.317.521 m², +12,8%",
+          "body": "Es el área registrada de enero a setiembre de 2026; bodegas e infraestructura productiva subieron 46,4%.",
+          "why": "El auge de bodegas presiona la demanda de mano de obra y materiales.",
+          "image": null,
+          "tags": [
+            "cfia",
+            "construccion"
+          ],
+          "source": {
+            "name": "Revista Summa",
+            "url": "https://revistasumma.com/costa-rica-sector-construccion-crece-un-128-en-los-primeros-9-meses-de-2026/"
+          }
+        },
+        {
+          "id": "cfia-metros-setiembre-proyeccion",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-08-06",
+          "headline": "Meta de 10,5 millones de m²",
+          "body": "En agosto, el CFIA proyectaba cerrar 2026 con cerca de 10,5 millones de m².",
+          "why": null,
+          "image": null,
+          "tags": [
+            "cfia",
+            "proyeccion"
+          ],
+          "source": {
+            "name": "Infobae",
+            "url": "https://infobae.com/costa-rica/2026/08/06/..."
+          }
+        }
+      ]
+    }
+  ]
+}
