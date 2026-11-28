@@ -140,10 +140,11 @@ Asked by Marcos, 28 Nov 15:21: "No way to opt out"
 
 - Every gesture on a cube in hand is one small record: what it was (a flip, a clack, the Crazy 3×3's dial, a put-down, a tap, a refused turn, a slide that became nothing), how it ended (it turned, it sprang back, it was caught in flight), which cube, how the touch began (on the cube, beside it, on the rings), where on the screen, how far and how long the finger went, how far the cube had turned when let go, and how fast. Picks and solves are noted too.
 - With each batch: the screen's size, the phone (iPhone, Android or other), whether the app runs from the home screen, the controls' settings and the app's version.
+- How smoothly it runs, too: every frame's time is counted, apart for choosing on the ottoman, a cube in hand and still, and a flip or a clack moving. How many frames, how many came late (over 20, 34 and 50 ms), the longest, the resolution it settled on, and how long the room took to appear.
 - Nothing about who plays: a random name for the install and one for the visit, made on the phone. No initials, no address; the address only slows a flood, hashed, for a minute.
 - The records gather on the phone and go to the app's server in batches: every 50, and whenever the app is left. What fails to go waits on the phone for next time, 200 at most. Kept 30 days.
 - There is no way to opt out.
-- A summary page reads them back, at [/kit/axis-cube/stats](https://magi0s.vercel.app/kit/axis-cube/stats): spring-backs per hundred flips and clacks, by cube, by screen width, by how the touch began and by the way of the flip; how far a slide had turned when it sprang back; slides that became nothing; three spring-backs within five seconds; and where on the screen they start.
+- A summary page reads them back, at [/kit/axis-cube/stats](https://magi0s.vercel.app/kit/axis-cube/stats): how smoothly it runs on each kind of phone; spring-backs per hundred flips and clacks, by cube, by screen width, by how the touch began and by the way of the flip; how far a slide had turned when it sprang back; slides that became nothing; three spring-backs within five seconds; and where on the screen they start.
 - Shipped in the same push as 2.5.0. ([#294](https://github.com/onexmac/ad/pull/294))
 
 ## 2.1.6 · 2026-11-28 13:33
