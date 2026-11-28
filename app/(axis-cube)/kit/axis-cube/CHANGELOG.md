@@ -90,6 +90,16 @@ Open:
 
 - Lines over the room. Marcos, 24 Nov 00:24: "There's like a set of lines overlaying the room." Not found yet: it needs a screenshot.
 
+## 2.1.6 · 2026-11-28 13:33
+
+**Claude:** The iCube now plays hard to get. Hold a finger on it, or slide down from it, and it comes close; a stray tap on the way to a cube no longer whisks you off to the high scores. And to get back, slide away.
+
+Asked by Marcos, 28 Nov 12:49: "For main: long tap or slide down on the iCube to bring it closer. This is to avoid tapping by mistake, to go back tap no longer works just sliding away"
+
+- A long press on the iCube (about half a second) or a slide down from it brings its screen close. A tap on it does nothing now, with a cube in hand or not, and with a locked one held up.
+- A slide down that starts on the iCube is the iCube's, so it no longer flips the cube in hand. One that starts anywhere else flips it as before.
+- Close up, a tap on the screen no longer takes you back. A slide down or to the right does, and BACK at the top right still does. ([#PRNUM](https://github.com/onexmac/ad/pull/PRNUM))
+
 ## 2.1.4 · 2026-11-28 12:40
 
 **Claude:** The bump is back. A flip that doesn't make it lands with its little thud and clack again, as it did before 2.1.0.
