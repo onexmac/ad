@@ -761,11 +761,12 @@ html.axis-ask-native .axis-gate .ok .instalar, html.axis-ask-hello .axis-gate .o
 .axis.play:not(.crt) .bee { opacity: 1; pointer-events: auto; }
 .axis .bee.lifted { z-index: 6; filter: none; }   /* up in its window, over it; the corner keeps only the dot */
 .axis .bee canvas { display: block; image-rendering: pixelated; }
+/* the dot: at the bee's home, under it (small enough to hide behind its black middle), seen once the bee is up */
 .axis .bee-dot {
-  position: absolute; left: 0; top: 0; z-index: 5; width: 14px; height: 14px; margin: -7px 0 0 -7px; box-sizing: border-box;
-  border: 2px solid var(--mac-ink); border-radius: 50%; background: var(--bee-yellow); opacity: 0; pointer-events: none; transition: opacity 0.15s ease;
+  position: absolute; left: 0; top: 0; z-index: 3; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; box-sizing: border-box;
+  border: 2px solid var(--mac-ink); border-radius: 50%; background: var(--bee-yellow); pointer-events: none; opacity: 0;
 }
-.axis .bee-dot.on { opacity: 1; }
+.axis.play:not(.crt) .bee-dot { opacity: 1; }
 .axis .bee-pod { position: absolute; left: 0; top: 0; z-index: 5; width: 106px; height: 106px; margin: -53px 0 0 -53px; pointer-events: none; display: none; }
 .axis .bee-pod.on { display: block; }
 .axis .bee-pod .face {
