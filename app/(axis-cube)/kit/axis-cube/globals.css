@@ -587,6 +587,7 @@ html.axis-ask-native .axis-gate .ok .instalar, html.axis-ask-hello .axis-gate .o
    a window of paper on a dark desktop. */
 .axis.mac {
   --mac-paper: #ebe4d1;
+  --bee-yellow: #f2c21b;          /* the bee and its ring (the Sidebar) */
   --mac-ink: #2a2b2f;
   --mac-dim: #6f695d;
   --mac-shade: rgba(0, 0, 0, 0.38);
@@ -742,3 +743,35 @@ html.axis-ask-native .axis-gate .ok .instalar, html.axis-ask-hello .axis-gate .o
   box-shadow: inset 0 0 0 calc(var(--l) * 4px) var(--tm-lost);   /* a blue rim as thick as its share of the lost slides */
 }
 .tm-cell span { opacity: 0.75; }
+/* The bee (the Sidebar): a pixel bee at the lower right while a puzzle is in hand. A press leaves a dot where the finger
+   came down and lifts the bee from there in a round window of Cube OS's, a yellow ring round it growing from twelve
+   o'clock: held, all the way round (a report); let go, to three o'clock and back. The scene moves the window (bee.js
+   in scene.js); the ring is the circle's dash. Its radius is the window's (42) plus the gap and half the stroke. */
+.axis .bee {
+  position: absolute; right: 14px; bottom: 14px; z-index: 4; margin: 0; padding: 8px; border: 0; background: none; cursor: pointer;
+  opacity: 0; pointer-events: none; transition: opacity 0.25s ease; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
+  filter: drop-shadow(0 2px 6px var(--mac-shade));
+}
+.axis.play:not(.crt) .bee { opacity: 1; pointer-events: auto; }
+.axis.play:not(.crt) .bee.lifted { opacity: 0; transition: none; }   /* it is up in its window, and its corner is empty but for the dot */
+.axis .bee canvas { display: block; image-rendering: pixelated; }
+.axis .bee-dot {
+  position: absolute; left: 0; top: 0; z-index: 5; width: 14px; height: 14px; margin: -7px 0 0 -7px; box-sizing: border-box;
+  border: 2px solid var(--mac-ink); border-radius: 50%; background: var(--bee-yellow); opacity: 0; pointer-events: none; transition: opacity 0.15s ease;
+}
+.axis .bee-dot.on { opacity: 1; }
+.axis .bee-pod { position: absolute; left: 0; top: 0; z-index: 5; width: 84px; height: 84px; margin: -42px 0 0 -42px; pointer-events: none; display: none; }
+.axis .bee-pod.on { display: block; }
+.axis .bee-pod .face {
+  position: absolute; inset: 0; display: grid; place-items: center; box-sizing: border-box;
+  border: 2px solid var(--mac-ink); border-radius: 50%; background: var(--mac-paper);
+  box-shadow: 0 4px 0 var(--mac-ink), 0 12px 28px var(--mac-shade);
+}
+.axis .bee-pod .face canvas { display: block; image-rendering: pixelated; }
+.axis .bee-pod svg { position: absolute; left: -12px; top: -12px; width: 108px; height: 108px; overflow: visible; }
+.axis .bee-pod circle { fill: none; stroke: var(--bee-yellow); stroke-width: 6; stroke-linecap: round; filter: drop-shadow(0 0 1px var(--mac-ink)); }
+.axis .bee-pod.done circle { animation: bee-flash 0.6s ease; }
+.axis .bee-pod.done .face canvas { animation: bee-wiggle 0.55s ease; }
+@keyframes bee-flash { 0%, 100% { opacity: 1; } 30% { opacity: 0.35; } 60% { opacity: 1; } 80% { opacity: 0.6; } }
+@keyframes bee-wiggle { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-12deg); } 40% { transform: rotate(10deg); } 60% { transform: rotate(-7deg); } 80% { transform: rotate(4deg); } }
+@media (prefers-reduced-motion: reduce) { .axis .bee-pod.done .face canvas { animation: none; } }
