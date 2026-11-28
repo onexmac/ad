@@ -43,6 +43,8 @@ export interface AxisSound {
   /** Every sound off (true), or back on. */
   mute(on: boolean): void;
   isMuted(): boolean;
+  /** The music's level and the sounds', each 0..1 of what they are made at. */
+  levels(music: number, sfx: number): void;
   wobble(on: boolean): void;
   quiet(): void;
   dispose(): void;
