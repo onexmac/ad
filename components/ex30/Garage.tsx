@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useVvvInset } from "@/components/vvv/inset";
 import { haptic } from "@/lib/histok/haptic";
 import { DEFAULT_PAINT, PAINTS } from "@/lib/ex30/paints";
 import type { Ex30, Ex30View } from "@/lib/ex30/scene";
+import { Changes } from "./Changes";
 
 const GUTTER = 6;
 const VIEWS: [Ex30View, string][] = [["front34", "3/4"], ["front", "Frente"], ["side", "Lado"], ["rear34", "Atrás"], ["top", "Arriba"]];
@@ -13,9 +14,10 @@ const PAINT_MAP = Object.fromEntries(PAINTS.map((p) => [p.id, { color: p.color, 
 /**
  * The garage: the car on its stage, and below it the controls. The stage and the controls are two panels in a vvs
  * frame (docs/ux-playbook.md). The car is built in the browser from its traced lines (lib/ex30/model), in slices,
- * while the loader's bar fills; three.js and the model come in a script of their own, after this one.
+ * while the loader's bar fills; three.js and the model come in a script of their own, after this one. The version
+ * sits quietly at the stage's top right and opens the list of changes (docs/changelog.md).
  */
-export function Garage() {
+export function Garage({ version }: { version: string }) {
   const host = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLElement>(null);
   const loader = useRef<HTMLDivElement>(null);
@@ -26,6 +28,8 @@ export function Garage() {
   const [lamps, setLamps] = useState(true);
   const [moved, setMoved] = useState(false);
   const [failed, setFailed] = useState<string | null>(null);
+  const [log, setLog] = useState(false);
+  const closeLog = useCallback(() => { setLog(false); haptic.select(); }, []);
 
   useEffect(() => {
     let gone = false;
@@ -74,6 +78,12 @@ export function Garage() {
             <p className="ex-tag"><b>EX30</b>4233 × 1836 × 1549 mm</p>
             <p className={`ex-hint${moved ? " gone" : ""}`}>Arrastrá para girar · pellizcá para acercar</p>
             {failed && <p className="ex-fail">{failed}</p>}
+            {version && (
+              <button type="button" className="ex-ver" onClick={() => { setLog(true); haptic.select(); }} aria-label={`Versión ${version}: lista de cambios`}>
+                VER {version}
+                <svg viewBox="0 0 6 8" width="6" height="8" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="square" strokeLinejoin="miter" aria-hidden="true"><path d="M1.5 1l3 3-3 3" /></svg>
+              </button>
+            )}
           </div>
           <nav className="ex-bar" aria-label="Controles">
             <div className="ex-row">
@@ -92,6 +102,7 @@ export function Garage() {
               <button type="button" className="ex-key lamp" aria-pressed={lamps} onClick={toggleLamps}>Luces</button>
             </div>
           </nav>
+          <Changes open={log} onClose={closeLog} />
         </div>
       </div>
       <div ref={loader} className="ex-loader" role="progressbar" aria-label="Cargando">
