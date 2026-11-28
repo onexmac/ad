@@ -93,6 +93,20 @@ Open:
 
 - Lines over the room. Marcos, 24 Nov 00:24: "There's like a set of lines overlaying the room." Not found yet: it needs a screenshot.
 
+## 2.5.7 · 2026-11-28 16:30
+
+**Claude:** The right side now plays by one simple rule: start a slide up or down anywhere right of where the right face begins, even below the cube, and it rolls the cube from the right face. Left of that line, it flips the usual way.
+
+Asked by Marcos, 28 Nov 16:21: "Slide down or up should behave from the right side the same anywhere after the meridian of the right face that way sliding vertical on the left behaves with the left face, and doing so on the right (even on the lower right) as if it where from the right face."
+
+- **The line.** A vertical line on the screen, standing on the cube's front-right edge, where the right face begins. It runs from the top of the screen to the bottom.
+- **To its right:** a slide up or down rolls the cube about its front face, as if it began on the right face. That holds on the right face itself, beside the cube, above it, and below it at the lower right.
+- **To its left:** it flips the cube as the front face goes, as before.
+- **How the line is found:** from the cube the puzzle fills, so it sits in the same place whatever the stickers or the shape. On the 3×3, 2×2 and 4×4 it falls just right of the cube's middle. On the Axis Cube, the Ghost Cube and the Square-1, which are shown almost square on, it falls further right, where their narrower right face begins.
+- **Before:** the band only held at heights where the right face was found under the finger. So a slide at the lower right, below the right face, flipped the usual way. On the shaped puzzles the line moved from flip to flip, and could vanish altogether.
+- **The rings** are unchanged: a slide on them still clacks.
+- **Tested:** on the 2×2, 3×3, 4×4, Axis Cube, Ghost Cube and Square-1, I slid down and up on the left face and the right face, beside the cube, above it, and below it to the left and right. Each one went the way the line says. ([#297](https://github.com/onexmac/ad/pull/297))
+
 ## 2.5.6 · 2026-11-28 16:11
 
 **Claude:** The cubes on the ottoman stopped hogging the spotlight. Each resting cube is now drawn in one go instead of piece by piece, so your phone spends its effort on the cube in your hands. Flips and clacks: butter.
