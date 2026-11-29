@@ -95,6 +95,19 @@ Open:
 
 - Lines over the room. Marcos, 24 Nov 00:24: "There's like a set of lines overlaying the room." Not found yet: it needs a screenshot.
 
+## 2.6.8 · 2026-11-29 10:17
+
+**Claude:** Changed your mind halfway through giving up? Keep holding. Hold a mixed cube and it solves itself, as before; keep your finger there and it shuffles itself again instead, ready for a fresh go.
+
+Asked by Marcos, 29 Nov 10:13: "Add to main and then to instructions, a really long press a cube that's mixed, remixes it and make it ready (standard long press brings it back to solved state)."
+
+- A long press on a mixed cube still solves it: after 0.8 s it opens, solves itself (GAME OVER), and waits solved (MIX IT).
+- Held on to 2 seconds, the solve turns round wherever it has got to: the cube mixes again (MIXING...) and ends READY, its clock at nought, as after any mix.
+- The growl of the hold comes back a moment after the solve sets off and fills toward the 2 seconds, so a finger that stays knows there is more. At 2 seconds, the same tap in the hand as at 0.8.
+- Slide the finger away while it solves and the solve stands. Let go before 2 seconds and it is the long press it always was.
+- A long press on a solved cube mixes it, as before; holding on changes nothing.
+- Tested: held 1.1 s, a mixed cube solved and showed MIX IT; held 2.4 s, it was solving at 1.3 s, mixing at 2.4 s, and ended READY, mixed. ([#312](https://github.com/onexmac/ad/pull/312))
+
 ## 2.6.7 · 2026-11-29 08:39
 
 **Claude:** One tap on the iCube is all it takes now. With a cube in hand, tap it and its screen comes close. The double tap and the swipe that wouldn't answer are gone.
