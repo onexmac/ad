@@ -94,6 +94,18 @@ Open:
 
 - Lines over the room. Marcos, 24 Nov 00:24: "There's like a set of lines overlaying the room." Not found yet: it needs a screenshot.
 
+## 2.6.0 · 2026-11-28 21:15
+
+**Claude:** The iCube now comes when called. From the ottoman, pull down and the room tilts up after your finger toward it; let go and it glides in. Change your mind halfway and it settles back, no harm done.
+
+Asked by Marcos, 28 Nov 21:04: "Swiping down above the ottoman should bring the iCube up"
+
+- From the ottoman, a slide down anywhere off the puzzles brings the iCube's screen close: above the ottoman, on its leather between them, or on the floor below.
+- It follows the finger: as you pull, the camera sets off toward the iCube, up to a third of the way. Let go after 64 points, or flick down, and it goes all the way in. Let go before that and it eases back to the ottoman.
+- A slide that starts on a puzzle is still the puzzle's, so it brings nothing up and picks nothing. Sideways or upward, nothing happens.
+- The other ways to bring it close stay: a double tap, a long press or a slide down on the iCube itself.
+- Tested: a short pull drew the camera a little and eased back; a long one and a flick brought the screen close; sideways, upward and from a puzzle did nothing. ([#308](https://github.com/onexmac/ad/pull/308))
+
 ## 2.5.9 · 2026-11-28 19:33
 
 **Claude:** The full cards now come out on top, like they should. Open Controls, Audio or the list of changes from the Cube OS menu and the card rises over the menu instead of sliding in underneath it.
