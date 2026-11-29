@@ -78,6 +78,11 @@
   and the Dynamic Island shows). Anything near one of the frame's corners
   rounds that corner as the frame's curve drawn inward by its distance from
   each edge (`useVvvCorner`), never the frame's radius itself.
+- **core** (Eva lingo): centre a shape on its core, not its box. The eye
+  centres on the main volume, so a flourish (curl, tail, swash, shadow,
+  pointer) is left out; the centre lies between the box's middle and the
+  ink's centre of mass, set a touch above the frame's middle. When Marcos says
+  core, this is it (playbook, Principles 8; Noticss's icon is the worked case).
 - Look: technical minimalism is the starting point for a new app, not a
   mandate: an app can take its own look when Marcos wants one. It is what the
   portal's own pages (`/`, `/ad`, `/kit`) wear:
