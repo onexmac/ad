@@ -17,6 +17,23 @@ Every push to Vercel that changes the app gets an entry here. The first push was
 
 Each entry gives the date and time in Costa Rica, the commit, and the pull request that took it to `main` (and so to magi0s). Editions are content, not changes to the app: a push that only adds an edition (the afternoon edition of 23 November in #128, or the pipeline's own "Noticss: edition …" commits) gets no version.
 
+## Bugs Marcos reported
+
+- **0.7.8** Don't decide an edition's slot from the time a scheduled job starts (GitHub starts them hours late); it comes from the schedule that fired.
+- **0.8.5** Don't count a heavy stroke as flourish because it grows out of one: the N's diagonal head is core, and leaving it out set the N high on the icon.
+
+Open: none on record.
+
+## 0.8.5 · 2026-11-29 13:59
+
+**Claude:** The N was standing on tiptoe. It now stands flat on its card, about four percent lower, having admitted that the big diagonal hat is part of its head.
+
+- **Bug fix.** Marcos, 29 Nov: "Lower it a little bit doesn't feel centered on the x axis"
+  - Cause: in 0.8.4 the N's core started at its serifs. The diagonal's thick head, which rises above them where the curl's bowl flows into it, was counted as curl, so the centre was measured too low in the glyph and the letter sat high on the card.
+  - Don't: sort flourish from core by where a stroke ends. Sort by weight: the hairline bowl is flourish, the heavy stroke growing out of it is core.
+- The N's visual centre moves from y 1690 to 1624 in the trace (box middle 1628, ink centre of mass 1619, with the head counted). On the icon the N drops 33 px of 1024, 4% of the card's height: 53 px of white above the head and 62 below the base serifs on the 512 px icon (before, 37 and 79), the small surplus below being the optical lift. Across, the N, its size and the curl's two-thirds cut stay as they were.
+- The core rule in the house rules now says how to tell flourish from core. ([#326](https://github.com/onexmac/ad/pull/326))
+
 ## 0.8.4 · 2026-11-29 13:55
 
 **Claude:** Fixed a bug where the icon's N centred itself by the size of its hat. The N now stands in the middle of its card and lets its curl wander off the edge, where it turns white so nobody loses it in the dark.

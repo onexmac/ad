@@ -80,7 +80,8 @@
   each edge (`useVvvCorner`), never the frame's radius itself.
 - **core** (Eva lingo): centre a shape on its core, not its box. The eye
   centres on the main volume, so a flourish (curl, tail, swash, shadow,
-  pointer) is left out; the centre lies between the box's middle and the
+  pointer) is left out, but a heavy stroke growing out of one is core; the
+  centre lies between the box's middle and the
   ink's centre of mass, set a touch above the frame's middle. When Marcos says
   core, this is it (playbook, Principles 8; Noticss's icon is the worked case).
 - Look: technical minimalism is the starting point for a new app, not a
