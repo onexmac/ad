@@ -27,7 +27,7 @@ Open: none on record.
 
 ## 0.9.2 · 2026-11-29 14:35
 
-**Claude:** The second run read six Costa Rican front pages, found the empty restaurants and the brewery sale, and then filed them all under "maybe later". Negocios now shows up even when the editor is shy about it.
+**Claude:** The second run read six Costa Rican front pages, found the empty restaurants and a restaurant group's expansion, and then filed them all under "maybe later". Negocios now shows up even when the editor is shy about it.
 
 - **Fixed (found in the second run, before Marcos saw it):** the 29 Nov afternoon edition had no Negocios section. Its business stories (AR Holdings opening restaurants, "¿Por qué hay restaurantes vacíos?", the high season with fewer seats) were all in the suggestion pool, and a section with no storyline of its own was not drawn. That is the kind of story Marcos asked for in 0.8.7.
   - Cause: the brief asked for "at least one business story if there was one", and the model read that loosely; the app only rescued Buenas noticias from the pool.
@@ -53,6 +53,7 @@ Open: none on record.
 
 Asked by Marcos, 29 Nov: "Can we add a goodness (good news about the world as last section."
 
+- Shipped in the same push as 0.8.7 and 0.8.8.
 - A seventh lens, Buenas noticias (`buenas`): what is going well in the world and in Costa Rica: science and health, conservation and the environment, less poverty or more access, communities that solve something, Costa Rican achievements. Sourced like everything else; no viral chains, ads or filler.
 - The edition carries one or two of them a day when there are any, and the suggestion pool takes them too.
 - Its section is the last of the paper, after Siguiendo; its cover is its lead story's photo, like the other lenses. A followed good-news story also shows in Siguiendo, as any other. ([#328](https://github.com/onexmac/ad/pull/328))
@@ -63,6 +64,7 @@ Asked by Marcos, 29 Nov: "Can we add a goodness (good news about the world as la
 
 Asked by Marcos, 29 Nov: "The Spain one should be in main (let's call it headlines from now on)"
 
+- Shipped in the same push as 0.8.7 and 0.9.0.
 - The front section is now labelled Titulares (it was Hoy); its internal id stays `hoy`. When Marcos says headlines, it is this section.
 - The edition marks 4 to 7 storylines as the day's headlines (`headline`, schema v7): what an informed reader in Costa Rica has to know today, from the country or the world, whatever the lens. What leads several front pages is a headline: a decisive election in Spain or the United States is one even if it never touches construction. No more than two from the same lens; a good-news story is one only if it is big news.
 - Titulares shows the marked storylines, most important first, each as its synopsis and its top note, then the figures; the rest of their notes stay in their sections. Editions from before the marks (up to this morning's) keep the old choice, the lead of each lens.
@@ -75,6 +77,7 @@ Asked by Marcos, 29 Nov: "The Spain one should be in main (let's call it headlin
 - **Bug fix.** Marcos, 29 Nov, with captures of El Financiero (Heineken buys Fifco USA; Avianca's country officer; Red506's five facts on digital consumption) and of Spain's record turnout: "I saw a noticia de how less visitors are expected in restaurants but I didn't saw it in noticss. Nor news like this."
   - Cause: the research looked at the news through the reader's industry. Business was framed for "who runs a company" but searched blind, without reading what the papers led with; geopolitics took only what had "a traceable effect on Costa Rica", so Spain's election was out; technology took only what changed "how or at what cost one builds", so digital consumption was out; and nothing covered commerce, tourism or restaurants. With 24 searches across six lenses, the big business stories of the day could slip through.
   - Don't: scope the research to the reader's sector. Noticss is his paper, not a construction bulletin; the day's stories come from the front pages first, and the construction angle is written only where it really applies.
+- Shipped in the same push as 0.8.8 and 0.9.0.
 - The research opens the front pages first (web fetch, up to 12 reads): El Financiero, La República, La Nación, CRHoy, El Observador and Delfino in Costa Rica; El País, BBC Mundo, AP and Reuters for the world. What leads several of them is a story of the day.
 - Then it searches seven lenses with up to 36 searches (24 before). Negocios adds company sales (a Costa Rican company selling a subsidiary abroad), commerce, tourism, restaurants and consumer spending, and executive interviews, with El Financiero and La República as its base. Geopolítica takes the world's big stories with or without a Costa Rican effect. Tecnología takes digital life and consumption, telecoms, AI, platforms and tech employers. Economía adds consumption and the world economy.
 - An edition carries 9 to 14 storylines (6 to 9 before) and 10 to 16 suggestions (8 to 14). The synopsis says why a story matters to the country, the world or a company head in Cartago, whichever applies, instead of always for whoever builds and sells housing.
