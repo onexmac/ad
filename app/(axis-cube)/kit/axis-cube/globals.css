@@ -589,13 +589,11 @@ html.axis-ask-native .axis-gate .ok .instalar, html.axis-ask-hello .axis-gate .o
   --mac-paper: #ebe4d1;
   --bee-yellow: #f2c21b;          /* the bee and its ring */
   /* the Sidebar's remix show (fx3d.js), built in the room and shaded as anime shades its effects: blue bolts with
-     white cores and the blue light they throw, orange sparks, a pale flash, teal smears, and smoke in three flat
-     bands inside an ink line: born sooty out of the lightning (soot), it greys out to white (white, a lavender
-     half-shade, a deeper shade) as it goes */
+     white cores and the blue light they throw, orange sparks, a pale flash, teal smears; and real smoke, born sooty
+     out of the lightning and greying out to white as it goes, each with the colour of its lit side and of its shade */
   --fx-bolt: #4f9dff; --fx-core: #ffffff; --fx-glow: #5aa0ff; --fx-spark: #ffa02a; --fx-flash: #fff4c2;
   --fx-smear: #c8f3ea; --fx-smear-edge: #2b9c86;
-  --fx-smoke: #f7f5ff; --fx-smoke-mid: #cfc8ee; --fx-smoke-shade: #9d93cf; --fx-ink: #3a3360;
-  --fx-soot: #5a5366; --fx-soot-mid: #3d3647; --fx-soot-shade: #26212e;
+  --fx-smoke: #ebe9e6; --fx-smoke-shade: #878a92; --fx-soot: #4c4849; --fx-soot-shade: #18171a;
   --mac-ink: #2a2b2f;
   --mac-dim: #6f695d;
   --mac-shade: rgba(0, 0, 0, 0.38);
