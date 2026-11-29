@@ -25,6 +25,21 @@ Each entry gives the date and time in Costa Rica, the commit, and the pull reque
 
 Open: none on record.
 
+## Sin número · 2026-11-29 16:10
+
+Waiting on Marcos, like the entry below it: the next version is 1.0.0, a milestone he names.
+
+**Claude:** The paper is round now. Keep going past the last section and Titulares slides back in from the right, like turning the last page of the Sunday paper and finding the front page again.
+
+Asked by Marcos, 29 Nov: "Sliding to the last section brings it back to main"
+
+- Past the last section the paper goes round to Titulares. That works both ways of moving between sections:
+  - swiping the cover (a fifth of the screen, or a quick flick);
+  - pulling the bottom cards on past their last one, where the pill now reads "Siga a Titulares" and letting go past the mark goes there.
+- Titulares slides in from the right as the last section leaves to the left, on the same spring as any change of section. It is a stand-in drawn just past the last section; once it is in place, the real Titulares takes its place at the front in the same frame, with no flash.
+- A touch while it slides waits for it to land, because the cards under the finger are changing hands.
+- Going back past Titulares still does nothing. Before, going on past the last section did nothing either. ([#341](https://github.com/onexmac/ad/pull/341))
+
 ## Sin número · 2026-11-29 15:46
 
 Waiting on Marcos: 0.9.9 + 0.0.2 would be 1.0.0, a milestone he names. This entry takes its number when he does.
