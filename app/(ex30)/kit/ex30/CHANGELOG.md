@@ -23,16 +23,76 @@ reported starts with it: his words, the cause, and what not to do.
 
 ## Bugs Marcos reported
 
-None yet.
+- **0.2.0** A body whose outline lies on the photograph is not a body that looks like the car: the outline says
+  nothing of the surfaces and the details inside it. Before a push, put the model shaded beside the photograph, from
+  the photograph's own camera, and look at the two as a person would.
+- **0.2.0** When "fix it" does not say what is wrong, ask which, or show both readings. Do not polish what was not
+  the complaint.
+- **0.2.0** Judge black paint in the studio the app ships, not in a debug light: under a dark floor a flank mirrors
+  nothing and any body reads as a blob.
 
 Open (seen in QA, not reported):
 
-- Wheels: the 19-inch five-spoke is built; which wheel Marcos's car has is still to come (he will send a photo).
+- Wheels: still the 19-inch five-spoke, and a plain study of it; which wheel Marcos's car has is to come (he will
+  send a photo).
+- The lamps are dark lenses with their lit bars laid on them: nothing behind the glass yet (housings, reflectors).
+- The door's lower sweep, the wing's roll and the haunch are sculpted by eye against two photographs, shaded from
+  their cameras: no measured sections exist for them.
+- The nose's and the tail's outlines are each traced on one three-quarter photograph: exact from that side, within
+  a couple of centimetres from others.
+- Not modelled: the grille's slats and the plate's holder low in the nose, the rear wiper, the sculpted crease
+  across each rear bumper corner, the "EX30" script on the pillar.
 - Ride height comes from the published figures and stock photographs, not from Marcos's own car.
 - Not yet tried on a real iPhone: how smoothly it turns, how long it takes to build, where the frame sits.
-- The edge of each wheel-arch flare is softer than the real car's crease (eased over 50 mm so it renders clean).
-- The bonnet's edge along the wing has lost the small step it has near the door on the real car.
-- On Onyx Black the headlamp's dark lens shows only by its reflections, as a patch, from some angles.
+
+## 0.2.2 · 2026-11-28 19:42
+
+**Claude:** New studio. The floor is pale and sweeps up into a lit wall, so black paint finally has something to mirror: every shoulder and crease carries a line of light. (The old floor was dark. So was everything else.)
+
+Asked by Marcos, 28 Nov: "Dude the body. It's not even close. What did you fix? The issue is the model"
+
+- Onyx Black read as a dark blob whatever the body under it: flanks mirror the floor, and the floor was nearly
+  black. The studio is a photographer's cove now: a pale floor out toward a lit wall all round, dark above it, the
+  long soft box overhead and a strip high on each side.
+- The glass is darker and less see-through, as the car's is.
+- Shipped in the same push as 0.2.0. ([#PR](https://github.com/onexmac/ad/pull/PR))
+
+## 0.2.0 · 2026-11-28 19:42
+
+**Claude:** The body, again, properly this time. The nose has its shield, its black frame and Thor's hammer where they belong; the tail its framed panel and lamps; the flanks a shoulder, a sill and crisp arches. Laid over the photographs, it holds.
+
+- **Bug fix.** Marcos, 28 Nov 17:24: "Dude the body. It's not even close. What did you fix? The issue is the model"
+  - Cause: 0.1.3 to 0.1.5 answered "Can you fix it." by polishing reflections and small parts, and left the body
+    alone. The body itself was five traced outlines joined by round edges: its silhouette lay on the photographs
+    within centimetres, and everything inside the silhouette was invented. Flat slab flanks, a nose like a bar of
+    soap, a flat tail, lamps and trims drawn as crude patches, and black arch trims that belong to the Cross Country.
+    It had only ever been checked by laying its outline over photographs, never by looking at it shaded beside one.
+  - Don't: take a matching outline for a matching body, or polish when the complaint was the form. Put the model
+    shaded beside the photograph, from the photograph's own camera, before a push.
+- **The nose.** Rebuilt on the front photograph. The bonnet ends in a crisp edge; under it the shield leans back as a
+  brow to a crease that runs from lamp to lamp, then stands upright. Each headlamp has its true outline (the blade
+  pointing in at the badge, the head climbing the wing) and its light signature: five segments along the blade,
+  four blocks down the corner, three stepping up the wing. A gloss-black strip hangs from each lamp and turns in
+  under the shield as a band right across, sunk into the body; under it the body-colour wings of the bumper, the
+  cover over the towing eye, the black valance set back between them and a lip along its foot. The corners are
+  tighter (240 mm, were 300).
+- **The tail.** Rebuilt on the rear photograph. The lower lamps wrap the corners with the rounded ends of the
+  body-colour panel set into them, standing a little proud; the panel sits between two sunk gloss lines; the upper
+  lamps climb the pillars beside the rear window under the roof's lip, with the body colour running up beside them
+  to the roof. The tailgate's cut runs down from the lamp and round under the panel. The bumper stands back from the
+  tailgate with a ledge on top; the black below runs level across the tail, steps down at the corner and on along
+  the flank to the arch. Reflectors low in the bumper.
+- **The flanks.** The doors have a section now: widest at the middle, rolling in to a shoulder under the glass,
+  tucking under low down and sweeping out again as a ledge onto the sill moulding, which stands proud with a
+  chamfer along its top. The wings roll in toward the bonnet and the haunches toward the glass, more than the doors
+  do. Each wheel arch's flare is a flat band with a creased outer edge, in body colour to the opening (the black
+  trims are gone). The shoulder over the haunch is a soft roll, not a shelf.
+- **Mirrors.** A wider, taller head on a short arm from the door, where the car's are.
+- **How.** The nose's and the tail's outlines are traced on the two three-quarter photographs in their own pixels
+  and laid on the model through those photographs' solved cameras (`lib/ex30/model/photo.js`), so from those
+  cameras they fall on the photographs'. Creases are scored into the mesh before it is refined, so each shades as
+  one clean strip; sunk and raised parts are real relief with hard rims. 536,000 triangles, built in about 3 s on
+  the build machine. ([#PR](https://github.com/onexmac/ad/pull/PR))
 
 ## 0.1.5 · 2026-11-28 16:02
 

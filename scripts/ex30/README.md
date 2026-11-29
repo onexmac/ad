@@ -23,9 +23,25 @@ Nelder-Mead fitter. A camera is solved from what is known on the car:
 
 - `mmgrid.py` draws a grid in car millimetres on a plane of the car (y = const for a flank) over a crop of the
   photograph: the profile, glass, doors and arches were read off these.
-- `grid.py` draws a plain pixel grid, for picking points to cast onto the model.
-- `overlay.py` lays the model's part edges, rendered from a solved camera, over the photograph. Every change to the
-  body is checked this way before it ships: trace the reference, don't tune toward a likeness.
+- `grid.py` draws a plain pixel grid, for tracing an outline in the photograph's own pixels.
+- `overlay.py` and `edge.py` lay the model's edges, rendered from a solved camera, over the photograph.
+- `vcam.mjs`, `cmp.py` and `crop.py` render the real viewer from a photograph's solved camera, lit like the
+  photograph (`--sky=bearing,height` of the sun), and set it beside the photograph: whole, or a crop of both.
+  `serve.mjs` (run from the repository's root) serves the page they open, `view.html`.
+
+**A matching outline is not a matching body.** 0.1.0 was checked only by laying its outline over photographs, and
+shipped a body that was "not even close" inside that outline. Every change to the body is now looked at shaded,
+beside the photograph, from the photograph's own camera (`cmp.py`, `crop.py`), and in Onyx Black under the app's
+own studio, before it ships.
+
+## Tracing on the photograph itself
+
+The nose and the tail are not traced in the car's millimetres at all. Their outlines (lamps, the black frame round
+the shield, the bumpers' black, the tail's panel and lines, the tailgate's cut) are traced on the two three-quarter
+photographs in pixels, and `lib/ex30/model/photo.js` holds those photographs' cameras: a region is "what that camera
+sees inside this outline", and a line or a lamp's bar is cast from its pixels onto the skin. From those cameras the
+model's graphics fall on the photographs' by construction; from elsewhere they are as right as the skin under them.
+Both photographs show the car's right side; the left is its mirror image.
 
 ## The photographs
 
