@@ -587,7 +587,7 @@ html.axis-ask-native .axis-gate .ok .instalar, html.axis-ask-hello .axis-gate .o
    a window of paper on a dark desktop. */
 .axis.mac {
   --mac-paper: #ebe4d1;
-  --bee-yellow: #f2c21b;          /* the bee and its ring (the Sidebar) */
+  --bee-yellow: #f2c21b;          /* the bee and its ring */
   --mac-ink: #2a2b2f;
   --mac-dim: #6f695d;
   --mac-shade: rgba(0, 0, 0, 0.38);
@@ -749,7 +749,7 @@ html.axis-ask-native .axis-gate .ok .instalar, html.axis-ask-hello .axis-gate .o
   box-shadow: inset 0 0 0 calc(var(--l) * 4px) var(--tm-lost);   /* a blue rim as thick as its share of the lost slides */
 }
 .tm-cell span { opacity: 0.75; }
-/* The bee (the Sidebar): a pixel bee at the lower right while a puzzle is in hand. A press leaves a dot where the finger
+/* The bee (the app and the Sidebar, 2.6.5): a pixel bee at the lower right while a puzzle is in hand. A press leaves a dot where the finger
    came down and lifts the bee from there in a round window of Cube OS's, a yellow ring round it growing from twelve
    o'clock: held, all the way round (a report); let go, to three o'clock and back. The scene moves the bee itself and
    the window with it (scene.js); the ring is the circle's dash, inside the window: 53 across its middle, less the rim (2), the air (8) and half the stroke (3). */
@@ -794,3 +794,8 @@ html.axis-ask-native .axis-gate .ok .instalar, html.axis-ask-hello .axis-gate .o
 /* the bee's question, on a player's first report: a hint's card over everything, BUG and NOP side by side */
 .axis .bee-ask { z-index: 7; }
 .axis .bee-ask-row { display: flex; gap: 14px; }
+/* NOP: a light key, paper with its letters in ink, beside BUG's ink (2.6.6); pressed, it fills with ink, as BUG fills with paper */
+.axis.mac .sit-ok.light { background: var(--mac-paper); }
+.axis.mac .sit-ok.light canvas { filter: var(--mac-letters); }
+.axis.mac .sit-ok.light:active { background: var(--mac-ink); }
+.axis.mac .sit-ok.light:active canvas { filter: none; }
