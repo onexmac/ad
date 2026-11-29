@@ -28,11 +28,11 @@ export function Delta({ d, className = "" }: { d: number | null; className?: str
 }
 
 /** Twenty-four hours of chance of rain, as a printed bar strip. */
-export function RainStrip({ hours, className = "" }: { hours: number[] | null; className?: string }) {
+export function RainStrip({ hours, className = "", barsClassName = "h-[44px]" }: { hours: number[] | null; className?: string; barsClassName?: string }) {
   if (!hours) return null;
   return (
     <div className={className}>
-      <div className="flex h-[44px] items-end gap-[2px]">
+      <div className={`flex items-end gap-[2px] ${barsClassName}`}>
         {hours.map((p, i) => (
           <span
             key={i}

@@ -2,32 +2,31 @@
   "schemaVersion": 1,
   "year": 2026,
   "week": 48,
-  "date": "2026-11-28",
-  "updatedAt": "2026-11-28T21:05:17.636Z",
+  "date": "2026-11-29",
+  "updatedAt": "2026-11-29T21:24:23.960Z",
   "isSample": false,
   "items": [
     {
       "id": "tf-12-3",
       "franchise": "finals",
       "kind": "game",
-      "status": "live",
-      "importance": 3,
-      "title": "The Grand Major is underway, with Twitch drops through Nov 29",
-      "dek": "The Finals' Grand Major runs November 27–29. Watch on Twitch to collect drops before they end on the 29th.",
+      "status": "out",
+      "importance": 2,
+      "title": "NTMR win The Grand Major 2026, second title in a row",
+      "dek": "The Grand Major ended in Stockholm with NTMR crowned World Champion again. The event and its Twitch drops are now over.",
       "body": [
-        "The Finals' Grand Major started November 27 and runs through November 29. Twitch drops are available until November 29.",
-        "Sources disagree on the start time and even the start day. The reachthefinals.com homepage banner lists the event as November 28–29. Check the official channels before tuning in for a specific match.",
-        "Update 12.5.0 (November 26) is mostly about the event's esports side. It adds nothing new on seasons or arenas beyond the two store sets already tracked. No source mentions Season 13 yet."
+        "The Grand Major 2026 ran November 27–29 at DreamHack Stockholm with a $150,000 prize pool. Sixteen teams played The Promotion on days 1 and 2. On day 3, The Throne, one team held the Throne, four challenged, and the first to three crowns became World Champion. Nfinite, RAD, NTMR, Luminon and Aimerz+ made it to the Throne.",
+        "Embark's esports page now reads \"ntmr wins second year in a row!\" NTMR's roster post tagged @_stewj, @Lasagna_FPS, @BizzyTF and @zuke0000. On the way, NTMR beat RAD 2–0 in a Cashout 1v1 before taking the final crown. Of the 2025 winning trio, only Lasagna stayed; Gremlin and UNI left for ENVY.",
+        "The winner's prize share and full final standings have not been published yet. The event's Twitch drops ended on schedule on November 29."
       ],
       "date": null,
-      "when": "2026-11-27",
+      "when": "2026-11-29",
       "tags": [
         "esports",
-        "twitch drops",
-        "event"
+        "grand major"
       ],
-      "source": "Steam",
-      "url": "https://store.steampowered.com/news/app/2073850/view/703285469074424492",
+      "source": "Embark Studios",
+      "url": "https://www.reachthefinals.com/tgm",
       "image": "https://static1.squarespace.com/static/62d66fa29e72c560f8efc020/65369029e42c1853834ee4b8/6af4750defdf1442e9b8de94/1794561167799/THEFINALS_S12_StoreUpdate_12_3_Thumbnail_NO_TEXT.jpg?format=1500w"
     },
     {

@@ -14,6 +14,8 @@ import { useVvvInset } from "@/components/vvv/inset";
 import { editionKey } from "@/lib/noticss/editions";
 import { featuresOf, itemId, markSeen, nudge, setVerdict, useFrozenTaste, useTaste, verdictOf, type Verdict } from "@/lib/noticss/taste";
 import { LikeFan, type Fan } from "./b/LikeFan";
+import { SectionsOverview } from "./b/Sections";
+import { orderSections, saveSectionOrder, useSectionOrder } from "@/lib/noticss/order";
 import { darken, hexToRgb, topTone } from "@/lib/noticss/tone";
 import { Page, titleOf } from "./b/Pages";
 import { useFollowing } from "@/lib/noticss/following";
@@ -61,6 +63,8 @@ type Open = { sec: number; card: number };
 type GalleryState = { sec: number; items: Media[]; start: number; piece: HTMLElement; home: HTMLElement };
 
 const HOLD_MS = 260;
+/** A press this long on a section's title opens the sections overview. */
+const SECTIONS_HOLD_MS = 450;
 /** Open, a page stops this far above the bottom edge: a card, its rounded corners in view. */
 /** vvt: the frame's bottom corners, the same as an open page's (it fills the frame). */
 const FRAME_R = RU;
@@ -85,7 +89,17 @@ export function PaperB({ editions }: { editions: Edition[] }) {
   // edition and visit (a verdict counts from the next one), so cards never
   // reshuffle under the finger.
   const taste = useFrozenTaste(editionKey(ed));
-  const sections = useMemo(() => sectionsOf(ed, editions, snap, taste ?? undefined), [ed, editions, snap, taste]);
+  const baseSections = useMemo(() => sectionsOf(ed, editions, snap, taste ?? undefined), [ed, editions, snap, taste]);
+  // The reader's own order (the sections overview): Titulares first, the rest as arranged.
+  const savedOrder = useSectionOrder();
+  const sections = useMemo(() => orderSections(baseSections, savedOrder), [baseSections, savedOrder]);
+  /** The sections overview: open, from a press and hold on a section's title. */
+  const [overview, setOverviewState] = useState(false);
+  const overviewRef = useRef(false);
+  const setOverview = (v: boolean) => {
+    overviewRef.current = v;
+    setOverviewState(v);
+  };
   const [sec, setSec] = useState(0);
   const secRef = useRef(0);
   const secX = useMemo(() => motionValue(0), []);
@@ -603,6 +617,18 @@ export function PaperB({ editions }: { editions: Edition[] }) {
         last: { x, y, t: now },
         id,
       };
+      // A press and hold on a section's title opens the sections overview.
+      if (zone === "cover" && !o && !stopped && tgt?.closest("[data-section-label]")) {
+        const gg = g;
+        gg.hold = window.setTimeout(() => {
+          if (g !== gg || gg.mode !== "none") return;
+          g = null;
+          gg.mode = "held";
+          settleRest(gg);
+          haptic.complete();
+          setOverview(true);
+        }, SECTIONS_HOLD_MS);
+      }
       if (g.media) {
         const gg = g;
         gg.hold = window.setTimeout(() => {
@@ -879,7 +905,7 @@ export function PaperB({ editions }: { editions: Edition[] }) {
     // Mouse, for desktop.
     const onPointerDown = (e: PointerEvent) => {
       if (e.pointerType !== "mouse" || e.button !== 0) return;
-      if ((e.target as HTMLElement).closest("a,button")) return;
+      if ((e.target as HTMLElement).closest("a,button,[data-own-gesture]")) return;
       start(e.clientX, e.clientY, "mouse", e.target);
     };
     const onPointerMove = (e: PointerEvent) => {
@@ -940,7 +966,7 @@ export function PaperB({ editions }: { editions: Edition[] }) {
   // Keys: arrows step, Enter opens, Escape puts the card back.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (galleryRef.current) return;
+      if (galleryRef.current || overviewRef.current) return;
       const o = openRef.current;
       const s = secRef.current;
       const t = trays[s];
@@ -1078,6 +1104,19 @@ export function PaperB({ editions }: { editions: Edition[] }) {
   );
 
   /** Another edition: everything starts again at the front. */
+  /** The overview closes: keep the order it made, and go where it was tapped (or stay on the same section). */
+  const finishOverview = (order: string[] | null, go?: string) => {
+    const target = go ?? sections[secRef.current]?.id;
+    saveSectionOrder(order);
+    const next = orderSections(baseSections, order);
+    const i = Math.max(0, next.findIndex((s) => s.id === target));
+    secRef.current = i;
+    setSec(i);
+    secX.set(-i * W());
+    setOverview(false);
+    if (go) haptic.select();
+  };
+
   const pickEdition = (i: number) => {
     if (i === edIndex) return;
     haptic.complete();
@@ -1196,6 +1235,19 @@ export function PaperB({ editions }: { editions: Edition[] }) {
             />
           ) : null,
         )}
+
+        {/* The sections overview */}
+        <AnimatePresence>
+          {overview ? (
+            <SectionsOverview
+              key="sections"
+              sections={sections}
+              current={sections[sec]?.id ?? ""}
+              defaultOrder={baseSections.slice(1).map((s) => s.id)}
+              onDone={finishOverview}
+            />
+          ) : null}
+        </AnimatePresence>
 
         {/* Section dots */}
         <motion.div
@@ -1320,7 +1372,7 @@ export function PaperB({ editions }: { editions: Edition[] }) {
       <TopFill tone={tone} mode={fill} />
       {/* Fixed to the viewport, whose top is already the cut. */}
       <div style={{ ["--sat" as string]: bleed ? "0px" : "env(safe-area-inset-top, 0px)" }}>
-        <AbSwitch current="b" hidden={!!open} tone="dark" />
+        <AbSwitch current="b" hidden={!!open || overview} tone="dark" />
 
       {gallery ? (
         <Gallery

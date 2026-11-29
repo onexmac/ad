@@ -5,6 +5,7 @@
  *   node scripts/noticss/edition.mjs                 research and write today's edition
  *   node scripts/noticss/edition.mjs --from b.json   use a brief written elsewhere (same shape as the model's)
  *   node scripts/noticss/edition.mjs --manifest      only rebuild the list the app loads
+ *   node scripts/noticss/edition.mjs --photos        searched photos for whatever the editions carried still lacks
  *
  * Options: --slot manana|tarde (default: by the hour in Costa Rica), --date YYYY-MM-DD.
  *
@@ -17,7 +18,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { Brief, Edition, INDICATORS, SLOTS, tidy } from "./schema.mjs";
-import { attachShots } from "./shots.mjs";
+import { attachShots, fillMissing } from "./shots.mjs";
 import { weather } from "./weather.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
@@ -71,8 +72,37 @@ ${list.map((e, i) => `  { raw: e${i}, slot: ${JSON.stringify(e.slot)}, number: $
   console.log(`manifest: ${list.length} editions (${list.map((e) => e.file).join(", ")})`);
 }
 
+/**
+ * Every storyline and note of the editions the app carries gets a photo:
+ * where the sources gave none, a matching one is searched for. Storylines
+ * made before `imageQuery` existed get theirs from the model first (without a
+ * key, their tags and lens are searched instead).
+ */
+async function photos() {
+  const list = (await onDisk()).reverse().slice(0, KEEP);
+  const lacking = (s) => !s.image || s.snippets.some((n) => !n.image);
+  const need = new Map();
+  for (const e of list) for (const s of [...e.raw.subjects, ...(e.raw.suggestions ?? [])]) if (!s.imageQuery && lacking(s)) need.set(s.id, s);
+  let queries = {};
+  if (need.size && (process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN)) {
+    const { imageQueries } = await import("./generate.mjs");
+    queries = await imageQueries([...need.values()].map((s) => ({ id: s.id, title: s.title, synopsis: s.synopsis })));
+    console.log(`photos: ${Object.keys(queries).length} queries written for earlier storylines`);
+  }
+  for (const e of list) {
+    const subs = e.raw.subjects.map((s) => (s.imageQuery || !queries[s.id] ? s : { ...s, imageQuery: queries[s.id] }));
+    const sugs = (e.raw.suggestions ?? []).map((s) => (s.imageQuery || !queries[s.id] ? s : { ...s, imageQuery: queries[s.id] }));
+    if (![...subs, ...sugs].some(lacking)) continue;
+    const { subjects: all, searched } = await fillMissing([...subs, ...sugs]);
+    const raw = { ...e.raw, subjects: all.slice(0, subs.length), ...(e.raw.suggestions ? { suggestions: all.slice(subs.length) } : {}) };
+    await fs.writeFile(path.join(DATA, e.file), JSON.stringify(raw, null, 2) + "\n");
+    console.log(`photos: ${e.file}: ${searched} found`);
+  }
+}
+
 async function main() {
   if (flag("manifest")) return writeManifest();
+  if (flag("photos")) return photos();
 
   const now = crNow();
   const date = arg("date") || now.date;
