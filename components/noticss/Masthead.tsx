@@ -1,41 +1,22 @@
-import { GLYPH, HEAVY, REGULAR, SLANT, glyphPaths } from "@/lib/noticss/glyph";
+import { WORDMARK } from "@/lib/noticss/wordmark";
 
 /**
- * The paper's name with its own N (lib/noticss/glyph.ts) in place of the
- * font's, then "oticss" in Newsreader. The N is sized to the font's cap
- * height (0.67 em) and keeps its advance, so the word sets as one; the
- * italic N leans out over the next letter as an italic capital does, and
- * the spur drops a little below the baseline.
+ * The paper's name: the Noticss wordmark (lib/noticss/wordmark.ts), set as
+ * text would be. Its cap height is `cap` em of the surrounding font size and
+ * its baseline sits on the line's, so it takes the masthead's place without
+ * changing the layout around it. Read as "Noticss".
  */
-export function Masthead({ italic = false, children = "oticss" }: { italic?: boolean; children?: string }) {
-  const weight = italic ? REGULAR : HEAVY;
-  const cap = 0.67; // Newsreader's cap height, in em
-  const unit = cap / GLYPH.cap; // em per glyph unit
-  const extra = italic ? SLANT * GLYPH.cap : 0;
-  const t = italic ? `translate(0 ${GLYPH.cap}) skewX(-10) translate(0 ${-GLYPH.cap})` : undefined;
+export function Masthead({ cap = 0.74 }: { cap?: number }) {
+  const [x, y, w, h] = WORDMARK.box;
+  const unit = cap / (WORDMARK.base - WORDMARK.cap); // em per wordmark unit
   return (
-    <span aria-label={`N${children}`} role="img" className="whitespace-nowrap">
-      <svg
-        aria-hidden
-        viewBox={`0 0 ${GLYPH.advance + extra} ${GLYPH.depth}`}
-        style={{
-          display: "inline-block",
-          height: `${GLYPH.depth * unit}em`,
-          width: `${(GLYPH.advance + extra) * unit}em`,
-          // The baseline of the glyph (y = cap) sits on the text's baseline.
-          verticalAlign: `${-(GLYPH.depth - GLYPH.cap) * unit}em`,
-          // The italic N's top leans over the next letter, as a font's would.
-          marginRight: `${-(extra * unit) - 0.02}em`,
-          overflow: "visible",
-        }}
-      >
-        <g fill="currentColor" transform={t}>
-          {glyphPaths(weight).map((d) => (
-            <path key={d} d={d} />
-          ))}
-        </g>
-      </svg>
-      <span aria-hidden>{children}</span>
-    </span>
+    <svg
+      role="img"
+      aria-label="Noticss"
+      viewBox={`${x} ${y} ${w} ${h}`}
+      style={{ display: "inline-block", height: `${h * unit}em`, width: `${w * unit}em`, verticalAlign: "baseline", overflow: "visible" }}
+    >
+      <path d={WORDMARK.d} fill="currentColor" fillRule="evenodd" />
+    </svg>
   );
 }

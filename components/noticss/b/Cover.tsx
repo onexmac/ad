@@ -42,7 +42,7 @@ export function Cover({
             {edition.slot ? ` · ${slotName[edition.slot]}` : ""}
           </p>
           <h1 className="mt-1 text-[19vw] italic leading-[0.86] tracking-[-0.03em] text-paper min-[520px]:text-[98px]" style={{ fontVariationSettings: '"opsz" 72' }}>
-            <Masthead italic />
+            <Masthead />
           </h1>
           <p className="mt-2 text-[16px] italic text-paper/90">{longDate(edition.date)}</p>
           {editions.length > 1 ? (

@@ -17,6 +17,28 @@ Every push to Vercel that changes the app gets an entry here. The first push was
 
 Each entry gives the date and time in Costa Rica, the commit, and the pull request that took it to `main` (and so to magi0s). Editions are content, not changes to the app: a push that only adds an edition (the afternoon edition of 23 November in #128, or the pipeline's own "Noticss: edition …" commits) gets no version.
 
+## 0.8.4 · 2026-11-29 13:55
+
+**Claude:** Fixed a bug where the icon's N centred itself by the size of its hat. The N now stands in the middle of its card and lets its curl wander off the edge, where it turns white so nobody loses it in the dark.
+
+Asked by Marcos, 29 Nov, just after 0.8.3: "Center the N, around 2/e [2/3] of the curl should Go outside and invert its color. The center is the N, don't count the curl for centering. For a human the visual center not necessarily is the absolute center (learn that where you see it fit, odd shapes should find the center by understanding where the main volume exists)."
+
+- The icon's N is centred on its body, not on its whole glyph. In 0.8.3 the glyph was centred by its box, curl included, so the letter itself sat right of the card's middle.
+  - The body's visual centre sits between its box's middle and its ink's centre of mass (the serifs and the heavy diagonal make it top-heavy), and that point goes a touch above the card's middle, where the eye reads the middle.
+- The N is larger, and the card's left edge cuts the curl two thirds of the way across from its tip. The bowl off the card is white on the black; the ball and the join to the stem stay in ink on the card.
+- The lesson is now a house rule with a name, **core**: centre a shape on its main volume, not on its box (`CLAUDE.md`; UX playbook, Principles 8). ([#324](https://github.com/onexmac/ad/pull/324))
+
+## 0.8.3 · 2026-11-29 13:40
+
+**Claude:** Out with my homemade N, in with a proper masthead: a Didone with a hooked swash on the N and two s's that hold hands. The icon wears the N alone, very dressed up for a single letter.
+
+Asked by Marcos, 29 Nov 11:00 to 13:30: "What an ugly n. Use weave for it. Ring me 8 options. More flair the serif"; then, after his references: "Let's try the whole noticss (then we can take the n apart)"; "Didone. But can we try to mix up the ss a little bit similar to what you tried in Victorian one overlaps and hides the other with negative space a bit"; and "Remove the tail you put in the last n of the c option. Let's use that one. And put the n in the logo as discussed"
+
+- The masthead is now a wordmark, not type: a high-contrast Didone whose N carries a hooked swash on its top-left serif, and whose two s letters interlock, the second over the first with a thin cut of negative space between them.
+  - It was generated with Weave (Nano Banana Pro) in three rounds, from Marcos's references (Nike and Love & Hate lettering, AURA, Verano, Crake). The tail on the last s was taken off by hand and its bowl redrawn, then the word was traced to outlines.
+  - It replaces the hand-drawn N of 0.8.0 on A's front page, B's cover and the loading bar. Its cap height is 0.74 em of the masthead's size, on the same baseline.
+- The app icon is the wordmark's N, swash included, in ink on the tall white card on black (icon 512 px, Apple touch icon 180 px). ([#323](https://github.com/onexmac/ad/pull/323))
+
 ## 0.8.0 · 2026-11-29 10:46
 
 **Claude:** The paper has its own capital now: a hand-drawn N with a ball on its hat and a spur on its heel. It also made the icon, a white page on black with that N on it, ready for your home screen.
