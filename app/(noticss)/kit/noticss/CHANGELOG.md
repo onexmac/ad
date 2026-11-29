@@ -25,6 +25,42 @@ Each entry gives the date and time in Costa Rica, the commit, and the pull reque
 
 Open: none on record.
 
+## 0.9.8 · 2026-11-29 14:53
+
+**Claude:** Hold any section's title and the whole paper lays itself out on a dark table, every section shaking with excitement to be picked. Drag them into the order you read them; Titulares, being the front page, refuses to move.
+
+Asked by Marcos, 29 Nov: "Press an hold en cualquier título de sección debería traer un overview (dark ui) de todas las secciones shaking as selectable para readomodarlas. Fb paper tenía una vista algo similar."
+
+- Shipped in the same push as 0.9.4 and 0.9.5.
+- A press and hold (450 ms) on any section's title on its cover opens the sections overview: a dark sheet with every section as a card in two columns, its lead photo, its name and its count, all jiggling like a home screen in edit mode (±1.1°, each card off phase), sized to fit the screen without scrolling.
+- Dragging a card moves it: the slot under its centre takes it and the others spring aside, with a tick each time. A tap on a card goes to that section. The section on screen is outlined.
+- Titulares stays first and does not jiggle ("fija"). "Orden original" puts the paper's own order back.
+- It closes by a pull down, a slide to the right, Listo at the bottom, or Escape. The order is kept in this browser and holds across visits and editions; a new section keeps its default place until it is moved.
+- A short tap on the title still opens the section's first page, as before. ([#335](https://github.com/onexmac/ad/pull/335))
+
+## 0.9.5 · 2026-11-29 14:53
+
+**Claude:** Tecnología now reads The Verge with its morning coffee, plus Ars Technica, TechCrunch, Wired and MIT Technology Review, and tells you about it in Spanish.
+
+Asked by Marcos, 29 Nov: "Y otra sección de tecnología, the verge... no se cual más."
+
+- Shipped in the same push as 0.9.4 and 0.9.8.
+- Tecnología is told by The Verge, Ars Technica, TechCrunch, Wired and MIT Technology Review: products, AI, platforms, big tech, chips, regulation, security. The world desk opens their front pages first and brings at least three stories a day, translated like Mundo's.
+- Costa Rica's own technology stories (digital consumption, telecoms, government systems, tech employers) stay in the same section, from the Costa Rica desk. ([#335](https://github.com/onexmac/ad/pull/335))
+
+## 0.9.4 · 2026-11-29 14:53
+
+**Claude:** New section: Mundo, the business pages of Europe and the United States, read in English, German and French and printed in Spanish. The translator works for free and never asks for a byline.
+
+Asked by Marcos, 29 Nov: "Mundo podríamos tener noticias que vengan de Europa o estados unidos (negocios). Traducidas por nuestro sistema."
+
+- Shipped in the same push as 0.9.5 and 0.9.8.
+- Mundo (`mundo`) is business and the economy of Europe and the United States, told by their own outlets: Financial Times, The Economist, Bloomberg, The Wall Street Journal, Reuters, CNBC, Handelsblatt, Les Echos, Expansión. Companies, results, mergers and acquisitions, the Fed and the ECB, markets, regulation, energy. At least two storylines a day. It sits right after Negocios, which is now Costa Rica's own.
+- The research runs as two desks side by side, plus the figures: the Costa Rica desk (its six front pages, then its six lenses) and the world desk (front pages of world politics, of business in Europe and the US, and of technology). Each has its own budget of page reads and searches, so neither crowds the other out. An edition carries 12 to 16 storylines (9 to 14 before) and 12 to 18 suggestions.
+- The world desk reads its sources in their own languages; the brief writes everything in Spanish, without calques, keeping names of people, companies and products as they are.
+- Every note keeps the language its source was published in. A translated one says so: "trad. del inglés" in a page's list of notes, and "Traducido del inglés por Noticss" under its source.
+- The first edition with Mundo is the next one the pipeline makes. ([#335](https://github.com/onexmac/ad/pull/335))
+
 ## 0.9.2 · 2026-11-29 14:35
 
 **Claude:** The second run read six Costa Rican front pages, found the empty restaurants and a restaurant group's expansion, and then filed them all under "maybe later". Negocios now shows up even when the editor is shy about it.
