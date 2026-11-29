@@ -106,10 +106,12 @@ const storyCards = (prefix: string, subs: Subject[], from?: Edition, suggested?:
 
 /** The share of every section's cards the reader's taste picks. */
 export const SUGGESTED_SHARE = 0.3;
-/** On Hoy a storyline is a highlight: its synopsis and this many of its notes. */
+/** On Titulares a storyline is a highlight: its synopsis and this many of its notes. */
 const HOY_NOTES = 1;
 /** A suggested storyline brings its first notes, not all of them. */
 const SUGGESTED_NOTES = 2;
+/** Buenas noticias on a day with none of its own: this many from the pool. */
+const GOOD_FROM_POOL = 3;
 
 /** What ranks a candidate: the taste model's view of its features. */
 export type Taste = {
@@ -224,21 +226,26 @@ function followingOf(ed: Edition, editions: Edition[], follows: string[], pool: 
 
 export function sectionsOf(ed: Edition, editions: Edition[] = [ed], follows: string[] = [], taste?: Taste): SectionDef[] {
   const pool = candidatesOf(ed, editions, taste);
-  // Each storyline is suggested in one place only: Hoy takes the best, each
-  // section the best of its own lens that Hoy did not take.
+  // Each storyline is suggested in one place only: Titulares takes the best,
+  // each section the best of its own lens that Titulares did not take.
   const used = new Set<string>();
   const take = (list: Candidate[]) => list.filter((c) => !used.has(c.subject.id));
   const mark = (cards: Card[]) => cards.forEach((c) => c.type !== "figures" && c.suggested && used.add(c.subject.id));
 
-  // Hoy is the front page, in highlights: the most important storyline of
-  // each lens, most important first, each as its synopsis and its single most
-  // important note, then the day's figures. The rest of those storylines'
-  // notes stay in their own sections (nothing is shown twice, nothing lost).
+  // Titulares (the headlines; its id is still "hoy") is the front page, in
+  // highlights: the storylines the edition marks as the day's headlines,
+  // whatever their lens, most important first, each as its synopsis and its
+  // single most important note, then the day's figures. Editions from before
+  // the marks (schema v6) take the most important storyline of each lens.
+  // The rest of those storylines' notes stay in their own sections (nothing
+  // is shown twice, nothing lost).
   const order = (a: Subject, b: Subject) => b.importance - a.importance || ed.subjects.indexOf(a) - ed.subjects.indexOf(b);
-  const front = categoryOrder
-    .map((c) => ed.subjects.filter((s) => s.category === c).sort(order)[0])
-    .filter((s): s is Subject => !!s)
-    .sort(order);
+  const marked = ed.subjects.filter((s) => s.headline);
+  const front = (
+    marked.length
+      ? marked
+      : categoryOrder.map((c) => ed.subjects.filter((s) => s.category === c).sort(order)[0]).filter((s): s is Subject => !!s)
+  ).sort(order);
   const onFront = new Set(front.map((s) => s.id));
   const top = (s: Subject) => [...s.notes].sort((a, b) => b.importance - a.importance || s.notes.indexOf(a) - s.notes.indexOf(b)).slice(0, HOY_NOTES);
   const highlight = (s: Subject): Card[] => {
@@ -252,10 +259,19 @@ export function sectionsOf(ed: Edition, editions: Edition[] = [ed], follows: str
   };
   const hoyCards = withSuggestions("hoy", front.map(highlight), take(pool), [{ type: "figures", id: "hoy-cifras", indicators: ed.indicators }]);
   mark(hoyCards);
-  const hoy: SectionDef = { id: "hoy", name: "Hoy", kind: "hoy", cards: hoyCards };
+  const hoy: SectionDef = { id: "hoy", name: "Titulares", kind: "hoy", cards: hoyCards };
   const cats = categoryOrder
     .map((c): SectionDef | null => {
       const all = ed.subjects.filter((s) => s.category === c);
+      if (!all.length && c === "buenas") {
+        // A day whose good news all went to the suggestion pool still closes
+        // on it: the section is made of the best of them, marked as suggested.
+        const good = take(pool).filter((x) => x.subject.category === c).slice(0, GOOD_FROM_POOL);
+        if (!good.length) return null;
+        const cards = good.flatMap((x) => storyCards(`${c}-sug${x.from ? `-${x.from.number}` : ""}`, [x.subject], x.from, { reason: x.reason }));
+        mark(cards);
+        return { id: c, name: categoryName[c], kind: c, lead: (good.find((x) => x.subject.image) ?? good[0]).subject, cards };
+      }
       // A storyline on the front page carries on here with its other notes.
       const blocks = all
         .map((s): Card[] => {
@@ -272,7 +288,9 @@ export function sectionsOf(ed: Edition, editions: Edition[] = [ed], follows: str
       return { id: c, name: categoryName[c], kind: c, lead, cards };
     })
     .filter(Boolean) as SectionDef[];
-  return [hoy, ...cats, followingOf(ed, editions, follows, take(pool))];
+  // Buenas noticias closes the paper, after Siguiendo.
+  const good = cats.filter((c) => c.kind === "buenas");
+  return [hoy, ...cats.filter((c) => c.kind !== "buenas"), followingOf(ed, editions, follows, take(pool)), ...good];
 }
 
 export function mediaOf(section: SectionDef): Media[] {

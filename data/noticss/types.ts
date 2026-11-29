@@ -4,7 +4,7 @@
  * and each subject holds its notes (the atoms behind the synopsis).
  */
 
-export type Category = "negocios" | "politica" | "economia" | "geopolitica" | "construccion" | "tecnologia";
+export type Category = "negocios" | "politica" | "economia" | "geopolitica" | "construccion" | "tecnologia" | "buenas";
 
 export type Picture = {
   /** Colour frame; black and white is a filter on the same element. */
@@ -35,6 +35,8 @@ export type Subject = {
   title: string;
   synopsis: string;
   importance: number;
+  /** The editor's pick for the day's Titulares (editions from v7 on). */
+  headline: boolean;
   image: Picture | null;
   notes: Note[];
 };
@@ -86,10 +88,14 @@ export const categoryName: Record<Category, string> = {
   geopolitica: "Geopolítica",
   construccion: "Construcción",
   tecnologia: "Tecnología",
+  buenas: "Buenas noticias",
 };
 
-/** The sections, in the order they follow Hoy: Negocios first. */
-export const categoryOrder: Category[] = ["negocios", "politica", "economia", "geopolitica", "construccion", "tecnologia"];
+/**
+ * The lenses, in the order their sections follow Titulares: Negocios first.
+ * Buenas noticias is last of all, after Siguiendo too: the paper ends on it.
+ */
+export const categoryOrder: Category[] = ["negocios", "politica", "economia", "geopolitica", "construccion", "tecnologia", "buenas"];
 
 export const kindName: Record<Note["kind"], string> = {
   fact: "Dato",
