@@ -94,6 +94,30 @@ Open:
 
 - Lines over the room. Marcos, 24 Nov 00:24: "There's like a set of lines overlaying the room." Not found yet: it needs a screenshot.
 
+## 2.6.6 · 2026-11-28 21:46
+
+**Claude:** The two answers no longer look alike. BUG is the dark key now and NOP the light one, so it's easier to tell which is which.
+
+Asked by Marcos, 28 Nov 21:16: "The nop button on the bug report should be light not dark, dark the bug button"
+
+- On the card a player's first bug report brings up, BUG is a key of ink with its letters in paper, and NOP a key of paper with its letters in ink.
+- Pressed, each turns over: BUG fills with paper, NOP with ink.
+- Tested: the first report in the app, the card up, BUG dark and NOP light side by side. ([#309](https://github.com/onexmac/ad/pull/309))
+
+## 2.6.5 · 2026-11-28 21:46
+
+**Claude:** The bee has left the hive. The little bug-report bee that was trying its wings in the Sidebar now lives in the app: a puzzle in hand, it waits at the lower right. Hold it for two seconds to tell us something went wrong.
+
+Asked by Marcos, 28 Nov 21:16: "Release the bee into main"
+
+- While a puzzle is in hand, a little pixel bee sits at the lower right, where Cube OS's button is on the ottoman.
+- A press lifts it off a yellow dot, well above the finger, in a round window of Cube OS's. Its body fills with yellow and its wings beat while it is held.
+- A yellow ring inside the window goes round in two seconds, with a tick at each quarter. When it closes, the report is made. Let go or slide away sooner and nothing is sent: a tap only shows the ring to three o'clock and back.
+- After a report: "Gracias for the bug report." in a small box at the lower middle.
+- The first report ever asks first: was it meant, or did you just like how the bee flies? BUG sends it, NOP lets it go. The phone keeps the answer, so it is asked once.
+- A report goes with this visit's record of how the app was used, so it can be traced to what happened just before it.
+- Tested in the app: the first report asked, BUG sent it and thanked; the next report thanked at once; after a reload the question did not come back. ([#309](https://github.com/onexmac/ad/pull/309))
+
 ## 2.6.0 · 2026-11-28 21:15
 
 **Claude:** The iCube now comes when called. From the ottoman, pull down and the room tilts up after your finger toward it; let go and it glides in. Change your mind halfway and it settles back, no harm done.
