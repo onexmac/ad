@@ -25,9 +25,7 @@ Each entry gives the date and time in Costa Rica, the commit, and the pull reque
 
 Open: none on record.
 
-## Sin número · 2026-11-29 16:10
-
-Waiting on Marcos, like the entry below it: the next version is 1.0.0, a milestone he names.
+## 1.0.2 · 2026-11-29 16:10
 
 **Claude:** The paper is round now. Keep going past the last section and Titulares slides back in from the right, like turning the last page of the Sunday paper and finding the front page again.
 
@@ -40,9 +38,9 @@ Asked by Marcos, 29 Nov: "Sliding to the last section brings it back to main"
 - A touch while it slides waits for it to land, because the cards under the finger are changing hands.
 - Going back past Titulares still does nothing. Before, going on past the last section did nothing either. ([#341](https://github.com/onexmac/ad/pull/341))
 
-## Sin número · 2026-11-29 15:46
+## 1.0.1 · 2026-11-29 15:46
 
-Waiting on Marcos: 0.9.9 + 0.0.2 would be 1.0.0, a milestone he names. This entry takes its number when he does.
+1.0.0 went by as the count rolled over, with no milestone of its own: Marcos, 29 Nov: "I don't care. Don't stop the push for the changelog."
 
 **Claude:** No more blank cards. Every story and every note now comes with a picture: the source's own when it has one, and otherwise one we went and found, signed by whoever took it.
 
