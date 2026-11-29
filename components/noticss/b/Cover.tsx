@@ -2,9 +2,9 @@
 
 import { motion, type MotionValue } from "motion/react";
 import { slotName, type Edition } from "@/data/noticss/types";
-import { editionKey } from "@/lib/noticss/editions";
-import { dayMonth, longDate, shortDate, weekday } from "@/lib/noticss/format";
+import { dayMonth, longDate, weekday } from "@/lib/noticss/format";
 import { RainStrip } from "../Figures";
+import { EditionPicker } from "./EditionPicker";
 import { Masthead } from "../Masthead";
 import { Bookmark } from "@/components/updatr/Bookmark";
 import { BOTTOM, S, type SectionDef } from "./model";
@@ -34,47 +34,37 @@ export function Cover({
     return (
       <div data-cover={index} className="absolute inset-0 text-paper" style={{ background: `linear-gradient(180deg, ${sky.join(", ")})` }}>
         <div
+          data-cover-col
           className="absolute inset-x-0 top-[calc(46px+var(--sat))] flex flex-col overflow-hidden px-5"
           style={{ bottom: `calc(${S} * 100% + ${BOTTOM + 40}px + var(--sab))` }}
         >
-          <p className="mono text-paper/80">
+          {/* On a short screen this line gives its room to the rain: the edition chip says the same. */}
+          <p className="mono text-paper/80 [@media(max-height:700px)]:hidden">
             Nº {edition.number} · {weekday(edition.date)}
             {edition.slot ? ` · ${slotName[edition.slot]}` : ""}
           </p>
-          <h1 className="mt-1 text-[19vw] italic leading-[0.86] tracking-[-0.03em] text-paper min-[520px]:text-[98px]" style={{ fontVariationSettings: '"opsz" 72' }}>
+          <h1 className="mt-1 text-[19vw] italic leading-[0.86] tracking-[-0.03em] text-paper min-[520px]:text-[98px] [@media(max-height:620px)]:text-[15vw]" style={{ fontVariationSettings: '"opsz" 72' }}>
             <Masthead />
           </h1>
-          <p className="mt-2 text-[16px] italic text-paper/90">{longDate(edition.date)}</p>
-          {editions.length > 1 ? (
-            <div className="mt-3 flex flex-wrap gap-2">
-              {/* The latest few; the current one stays in the row even when older. */}
-              {editions
-                .map((e, i) => ({ e, i }))
-                .filter(({ e, i }) => i < 3 || editionKey(e) === editionKey(edition))
-                .map(({ e, i }) => (
-                  <button
-                    key={editionKey(e)}
-                    type="button"
-                    onClick={() => onEdition?.(i)}
-                    aria-current={editionKey(e) === editionKey(edition) ? "true" : undefined}
-                    className={`rounded-full px-3 py-[6px] text-[13px] italic ${editionKey(e) === editionKey(edition) ? "bg-paper text-ink" : "bg-ink/35 text-paper/85"}`}
-                  >
-                    Nº {e.number} · {e.slot ? `${shortDate(e.date)} · ${slotName[e.slot]}` : dayMonth(e.date)}
-                  </button>
-                ))}
-            </div>
-          ) : null}
-          <div className="mt-auto flex items-end gap-4 pt-3">
-            <span className="lnum text-[68px] font-light leading-[0.8] tracking-[-0.04em]">{w?.tempC ?? "—"}°</span>
-            <span className="pb-1 text-[15px] leading-snug">
+          <p className="mt-2 text-[16px] italic text-paper/90 [@media(max-height:640px)]:hidden">{longDate(edition.date)}</p>
+          {editions.length > 1 && onEdition ? <EditionPicker editions={editions} current={edition} onPick={onEdition} /> : null}
+          {/*
+            The weather, and the next 24 hours of rain. On a short screen the
+            rain sits beside the temperature, under its words, so it always fits.
+          */}
+          <div className="mt-auto grid grid-cols-[auto_1fr] items-end gap-x-4 pt-3 [@media(max-height:800px)]:items-start">
+            <span className="lnum text-[68px] font-light leading-[0.8] tracking-[-0.04em] [@media(max-height:800px)]:row-span-2 [@media(max-height:800px)]:text-[60px]">
+              {w?.tempC ?? "—"}°
+            </span>
+            <span className="pb-1 text-[15px] leading-snug [@media(max-height:800px)]:pb-0">
               <span className="block italic">{w?.condition ?? "sin pronóstico"}</span>
               <span className="mono block text-paper/75">
                 {w?.place ?? ""} · {w?.minC ?? "—"}° / {w?.maxC ?? "—"}°
               </span>
             </span>
-          </div>
-          <div className="mt-4 max-w-[340px] shrink-0 text-paper [@media(max-height:700px)]:hidden [&_.bg-ink]:bg-paper [&_.bg-ink\/25]:bg-paper/35 [&_.text-ink-faint]:text-paper/60">
-            <RainStrip hours={w?.rainHours ?? null} />
+            <div className="col-span-2 mt-4 max-w-[340px] text-paper [@media(max-height:800px)]:col-span-1 [@media(max-height:800px)]:col-start-2 [@media(max-height:800px)]:mt-2 [&_.bg-ink]:bg-paper [&_.bg-ink\/25]:bg-paper/35 [&_.text-ink-faint]:text-paper/60">
+              <RainStrip hours={w?.rainHours ?? null} barsClassName="h-[44px] [@media(min-height:601px)_and_(max-height:800px)]:h-[26px] [@media(max-height:600px)]:h-[18px]" />
+            </div>
           </div>
         </div>
         <SectionLabel name="Titulares" sub={`${section.cards.filter((c) => c.type === "subject" && !c.suggested).length} temas · lo principal`} index={index} count={count} />
