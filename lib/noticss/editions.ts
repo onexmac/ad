@@ -10,7 +10,7 @@ import { rawEditions } from "@/data/noticss/index";
 
 type RawImage = { url: string; color?: string | null; alt: string; credit: string | null } | null | undefined;
 type RawNote = Omit<Note, "image" | "corrected" | "why"> & { image: RawImage; corrected?: string | null; why: string | null };
-type RawSubject = Omit<Subject, "image" | "notes" | "scope"> & { image?: RawImage; scope?: "cr" | "mundo"; snippets: RawNote[] };
+type RawSubject = Omit<Subject, "image" | "notes" | "scope" | "headline"> & { image?: RawImage; scope?: "cr" | "mundo"; headline?: boolean; snippets: RawNote[] };
 type RawEdition = {
   date: string;
   suggestions?: RawSubject[];
@@ -38,6 +38,7 @@ const subjectsOf = (list: RawSubject[] = []): Subject[] =>
     title: s.title,
     synopsis: s.synopsis,
     importance: s.importance,
+    headline: s.headline === true,
     image: picture(s.image),
     notes: s.snippets.map((n) => ({
       id: n.id,
