@@ -82,7 +82,7 @@ export async function weather(slot) {
       sunset: hhmm(d.daily?.sunset?.[0]),
       rainHours: Array.isArray(hourly) && hourly.length >= 24 ? hourly.slice(0, 24).map((v) => v ?? 0) : null,
       sky: skyOf(slot, g),
-      source: { name: "Open-Meteo", url: "https://open-meteo.com/" },
+      source: { name: "Open-Meteo", url: "https://open-meteo.com/", lang: null },
     };
   } catch (err) {
     console.warn(`weather: ${err instanceof Error ? err.message : err}; the cover goes neutral`);

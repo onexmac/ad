@@ -1,7 +1,7 @@
 "use client";
 
 import { memo, useRef, type RefObject } from "react";
-import { categoryName, kindName, type Edition, type Indicator, type Note, type Subject } from "@/data/noticss/types";
+import { categoryName, kindName, translatedFrom, type Edition, type Indicator, type Note, type Subject } from "@/data/noticss/types";
 import { dayMonth, longDate, shortDate } from "@/lib/noticss/format";
 import { Arrow } from "@/components/updatr/Arrow";
 import { SourceLine } from "../Article";
@@ -160,6 +160,7 @@ function SubjectPage({
               <span className={`block text-[19px] leading-[1.2] ${n.corrected ? "line-through decoration-accent/70" : ""}`}>{n.headline}</span>
               <span className="mono mt-1 block text-ink-faint">
                 {n.source.name} · {kindName[n.kind]}
+                {translatedFrom(n.source.lang) ? ` · trad. ${translatedFrom(n.source.lang)}` : ""}
               </span>
             </span>
             <span className="pt-1 text-ink-faint">
@@ -244,7 +245,7 @@ function NotePage({
         ) : null}
         <p className="mono mt-8 text-ink-soft">Del tema</p>
         <p className="mt-1 text-[17px] leading-snug">{subject.title}</p>
-        <SourceLine name={note.source.name} url={note.source.url} credit={note.image?.credit} />
+        <SourceLine name={note.source.name} url={note.source.url} credit={note.image?.credit} lang={note.source.lang} />
         <p className="mt-6 text-[13px] italic text-ink-faint">Edición del {longDate(edition.date).toLowerCase()}</p>
         {next ? (
           <div className="mt-12 border-t border-rule-soft pt-4">

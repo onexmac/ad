@@ -4,7 +4,7 @@
  * and each subject holds its notes (the atoms behind the synopsis).
  */
 
-export type Category = "negocios" | "politica" | "economia" | "geopolitica" | "construccion" | "tecnologia" | "buenas";
+export type Category = "negocios" | "mundo" | "politica" | "economia" | "geopolitica" | "construccion" | "tecnologia" | "buenas";
 
 export type Picture = {
   /** Colour frame; black and white is a filter on the same element. */
@@ -25,7 +25,8 @@ export type Note = {
   corrected: string | null;
   image: Picture | null;
   tags: string[];
-  source: { name: string; url: string | null };
+  /** `lang`: the language the source was published in (ISO 639-1); the note is always in Spanish. */
+  source: { name: string; url: string | null; lang?: string | null };
 };
 
 export type Subject = {
@@ -83,6 +84,7 @@ export const slotName = { manana: "mañana", tarde: "tarde" } as const;
 
 export const categoryName: Record<Category, string> = {
   negocios: "Negocios",
+  mundo: "Mundo",
   politica: "Política",
   economia: "Economía",
   geopolitica: "Geopolítica",
@@ -95,7 +97,26 @@ export const categoryName: Record<Category, string> = {
  * The lenses, in the order their sections follow Titulares: Negocios first.
  * Buenas noticias is last of all, after Siguiendo too: the paper ends on it.
  */
-export const categoryOrder: Category[] = ["negocios", "politica", "economia", "geopolitica", "construccion", "tecnologia", "buenas"];
+export const categoryOrder: Category[] = ["negocios", "mundo", "politica", "economia", "geopolitica", "construccion", "tecnologia", "buenas"];
+
+const languageName: Record<string, string> = {
+  en: "inglés",
+  de: "alemán",
+  fr: "francés",
+  pt: "portugués",
+  it: "italiano",
+  nl: "neerlandés",
+  zh: "chino",
+  ja: "japonés",
+  ko: "coreano",
+};
+
+/** "del inglés" for a note Noticss translated, or null when the source was in Spanish (or unknown). */
+export function translatedFrom(lang: string | null | undefined): string | null {
+  if (!lang || lang === "es") return null;
+  const name = languageName[lang.toLowerCase()];
+  return name ? `del ${name}` : "de otro idioma";
+}
 
 export const kindName: Record<Note["kind"], string> = {
   fact: "Dato",

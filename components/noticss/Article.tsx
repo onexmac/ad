@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { categoryName, kindName, type Edition, type Note, type Subject } from "@/data/noticss/types";
+import { categoryName, kindName, translatedFrom, type Edition, type Note, type Subject } from "@/data/noticss/types";
 import { longDate, shortDate } from "@/lib/noticss/format";
 import { Arrow } from "@/components/updatr/Arrow";
 
@@ -54,7 +54,7 @@ export function NoteBody({ note, subject, edition, C = Plain, start = 1 }: { not
         </C>
       ) : null}
       <C i={start + 7}>
-        <SourceLine name={note.source.name} url={note.source.url} credit={note.image?.credit} />
+        <SourceLine name={note.source.name} url={note.source.url} credit={note.image?.credit} lang={note.source.lang} />
       </C>
     </>
   );
@@ -114,12 +114,14 @@ export function SubjectBody({
   );
 }
 
-export function SourceLine({ name, url, credit }: { name: string; url: string | null; credit?: string | null }) {
+export function SourceLine({ name, url, credit, lang }: { name: string; url: string | null; credit?: string | null; lang?: string | null }) {
+  const from = translatedFrom(lang);
   const inner = (
     <>
       <span>
         <span className="mono block text-ink-soft">Fuente</span>
         <span className="mt-1 block text-[18px]">{name}</span>
+        {from ? <span className="mt-1 block text-[13px] italic text-ink-soft">Traducido {from} por Noticss</span> : null}
         {credit && credit !== name ? <span className="mt-1 block text-[13px] italic text-ink-soft">Foto: {credit}</span> : null}
       </span>
       {url ? <Arrow dir="out" /> : null}
