@@ -1,6 +1,7 @@
 "use client";
 
 import { BarGate } from "./BarGate";
+import { Masthead } from "@/components/noticss/Masthead";
 import { PILL, WALK_PERIOD, walkCss, walkStart } from "@/lib/histok/pillWalk";
 import { BACK, SPRING_IN } from "./gate";
 import { Bone, SkeletonGate } from "./SkeletonGate";
@@ -61,7 +62,7 @@ export function NoticssLoading() {
           className="block text-[64px] font-medium leading-[0.84] tracking-[-0.035em]"
           style={{ fontVariationSettings: '"opsz" 72' }}
         >
-          Noticss
+          <Masthead />
         </span>
       }
     />
