@@ -804,9 +804,10 @@ html.axis-ask-native .axis-gate .ok .instalar, html.axis-ask-hello .axis-gate .o
 .axis.mac .sit-ok.light canvas { filter: var(--mac-letters); }
 .axis.mac .sit-ok.light:active { background: var(--mac-ink); }
 .axis.mac .sit-ok.light:active canvas { filter: none; }
-/* The booklet (Side-B): the instructions as the little printed manual in the box (lib/axis-cube/booklet.js). Cream
-   paper with a grain, ink, a muted teal and a rust; serif words, the machine's letters for titles. It rises as a
-   full card does; its pages turn sideways in a track and each scrolls up and down; its foot, under a line, turns them. */
+/* The booklet (Side-B; Instructions, to players): the little printed manual in the box (lib/axis-cube/booklet.js).
+   Cream paper with a grain, ink, a muted teal and a rust; serif words, the machine's letters for titles. It rises as
+   a full card does and reads top to bottom in one scroll that snaps card by card; its foot, under a line, goes a
+   section up or down. */
 .axis .bk {
   --bk-paper: #efe6cf; --bk-card: #faf5e7; --bk-panel: #f3ecda; --bk-ink: #2b2622; --bk-soft: #8a7e70;
   --bk-teal: #7fa8a2; --bk-teal-ink: #4c736d; --bk-rust: #cc6240; --bk-gold: #e0ae3e;
@@ -816,11 +817,14 @@ html.axis-ask-native .axis-gate .ok .instalar, html.axis-ask-hello .axis-gate .o
   background-color: var(--bk-paper); color: var(--bk-ink); outline: none;
   font: 15px/1.45 Georgia, "Times New Roman", serif;
 }
-.axis .bk .bk-track { flex: 1; min-height: 0; display: flex; transition: transform 0.42s cubic-bezier(0.22, 1.12, 0.36, 1); will-change: transform; }
-.axis .bk .bk-page {
-  position: relative; flex: 0 0 100%; box-sizing: border-box; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y;
-  padding: 26px 16px 30px;
+.axis .bk .bk-scroll {
+  position: relative; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y;
+  scroll-snap-type: y mandatory; scroll-padding-top: 14px; padding: 0 16px 24px;
 }
+.axis .bk .bk-page { position: relative; padding: 26px 0 10px; }
+.axis .bk .bk-page + .bk-page { border-top: 2px dashed var(--bk-shade); }   /* between sections, a perforation */
+/* where the scroll comes to rest: a section's head, a card, the cover and the back */
+.axis .bk .bk-head, .axis .bk .bk-card, .axis .bk .bk-page.bk-cover, .axis .bk .bk-page.bk-back { scroll-snap-align: start; }
 .axis .bk .bk-page canvas { display: block; }
 /* a section's head: its sign in a teal button, its title in the machine's letters; the part, and a word to start */
 .axis .bk .bk-head { margin: 0 2px 16px; }
@@ -884,6 +888,6 @@ html.axis-ask-native .axis-gate .ok .instalar, html.axis-ask-hello .axis-gate .o
 }
 .axis .bk .bk-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--bk-ink); }
 .axis .bk .bk-btn:last-child { margin-left: 8px; }
+.axis .bk .bk-btn canvas { display: block; }
 .axis .bk .bk-num { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--bk-teal-ink); box-shadow: inset 0 0 0 2px var(--bk-ink); }
-@media (prefers-reduced-motion: reduce) { .axis .bk .bk-track { transition: none; } }
 .axis.mac .bk canvas { filter: none; }                  /* its drawings keep their own ink: not the full card's darkened letters */
