@@ -100,6 +100,11 @@ matched; when they differ, Updatr is the newer and better-tested one.
    - The eye centres a shape on its main volume. A flourish (a curl, a tail, a
      swash, a drop shadow, a pointer) hangs off the core and is left out of
      the centring, even when it makes the box lopsided.
+   - Sort flourish from core by weight, not by where a stroke ends: a hairline
+     swash is flourish; a heavy stroke that grows out of it is core. Noticss's
+     N: the curl's bowl is flourish, but the diagonal's thick head, which rises
+     above the serifs where the bowl flows into it, is core. 0.8.4 left the
+     head out and the N sat high ("Lower it a little bit").
    - Find the core's centre: take the shape without its flourishes, then go
      between its box's middle and its ink's centre of mass. A top-heavy shape
      (serifs, a heavy diagonal) sits higher than its box says; start halfway
