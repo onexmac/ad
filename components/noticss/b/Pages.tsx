@@ -1,6 +1,6 @@
 "use client";
 
-import { memo, useRef, type RefObject } from "react";
+import { memo, useRef, useState, type RefObject } from "react";
 import { categoryName, kindName, translatedFrom, type Edition, type Indicator, type Note, type Subject } from "@/data/noticss/types";
 import { dayMonth, longDate, shortDate } from "@/lib/noticss/format";
 import { Arrow } from "@/components/updatr/Arrow";
@@ -78,13 +78,25 @@ export const Page = memo(function Page({
   );
 });
 
-/** The media slot: today a photo, later a vertical short. Its holder is where a lifted picture comes home. */
+/**
+ * The media slot: today a photo, later a vertical short. Its holder is where a
+ * lifted picture comes home. A photo that does not load (a linked one can
+ * disappear) leaves the slot's own ground, never a broken picture.
+ */
 function Media({ src, alt, photo, h, id }: { src: string; alt: string; photo: RefObject<HTMLDivElement | null>; h: number | string; id: string }) {
+  const [failed, setFailed] = useState<string | null>(null);
   return (
     <div data-head className="relative overflow-hidden bg-ink" style={{ height: h }}>
-      <div ref={photo} data-media={id} className="absolute inset-0">
+      <div ref={photo} data-media={failed === src ? undefined : id} className="absolute inset-0">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={src} alt={alt} draggable={false} className="block h-full w-full object-cover" style={{ filter: "saturate(.92) contrast(1.03)" }} />
+        <img
+          src={src}
+          alt={failed === src ? "" : alt}
+          draggable={false}
+          onError={() => setFailed(src)}
+          className="block h-full w-full object-cover"
+          style={{ filter: "saturate(.92) contrast(1.03)", visibility: failed === src ? "hidden" : undefined }}
+        />
       </div>
     </div>
   );
