@@ -3,11 +3,12 @@
  * Noticss's app icon: the wordmark's N (lib/noticss/wordmark.ts) on a tall
  * white rounded card, on black.
  *
- * The N's body (not its curl) sits at the card's visual centre: its own
- * visual centre (N_BODY.centre, between its box's middle and its ink's centre
- * of mass) on a point a little above the card's middle. It is scaled so about
- * two thirds of the curl run out past the card's left edge, and the part
- * outside turns white on the black: ink on the card, paper off it.
+ * The N's core (its stems, serifs and diagonal, not its curl's bowl) sits at
+ * the card's visual centre: its own visual centre (N_BODY.centre, between its
+ * box's middle and its ink's centre of mass) on a point a little above the
+ * card's middle. It is scaled so the card's edge cuts the curl two thirds of
+ * the way across, and the part outside turns white on the black: ink on the
+ * card, paper off it.
  *
  *   npm i --no-save esbuild@0.24.2 && node scripts/noticss/icon.mjs
  *

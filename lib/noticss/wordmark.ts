@@ -22,16 +22,21 @@ export const WORDMARK_N = {
 };
 
 /**
- * The N's body without its curl, measured from the trace: its box, and its
- * visual centre. The centre is where the eye puts it, not the box's middle:
- * the box centre is (1075, 1708), the ink's centre of mass (1087, 1671) sits
- * higher because the serifs and the heavy diagonal load the top, and the
- * visual centre is between the two. The curl runs left from the body to
+ * The N's core, measured from the trace: its box, and its visual centre. The
+ * core is the letter without its curl's hairline bowl: the stems, the serifs,
+ * and the diagonal from its thick head down. That head rises above the serifs
+ * (to about y 1040, where the bowl's hairline flows into it), and it counts:
+ * it is the heaviest stroke of the letter, not flourish. Leaving it out, as
+ * 0.8.4 did, set the N high on its card.
+ *
+ * Vertically the box's middle is 1628 and the ink's centre of mass 1619;
+ * the visual centre is between them, 1624. Across, the head sits inside the
+ * stems' span, so the box keeps its middle, and the centre stays at 1081,
+ * which reads as centred on the card. The curl runs left from the body to
  * x = 226.
  */
 export const N_BODY = {
-  box: [636, 1192, 1514, 2224] as const,
-  centre: [1081, 1690] as const,
+  box: [636, 1036, 1514, 2224] as const,
+  centre: [1081, 1624] as const,
   curlLeft: 226,
 };
-
