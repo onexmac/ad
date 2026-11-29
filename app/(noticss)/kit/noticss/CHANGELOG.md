@@ -25,6 +25,22 @@ Each entry gives the date and time in Costa Rica, the commit, and the pull reque
 
 Open: none on record.
 
+## 0.9.9 · 2026-11-29 15:01
+
+**Claude:** The edition chips moved into one drawer that unfolds like Cube OS's menu, down and then out. With the cover tidied up, the rain chart finally has a seat on every phone.
+
+Asked by Marcos, 29 Nov: "On headlines solo una edición visible tapping that one brings a smooth double motion dropdown look what we did for cube os, with older editions. Don't remove the 24h amount of rain diagram on headline."
+
+- Titulares shows one chip, the edition on screen, with a small chevron. It was three chips, the latest editions, in up to two rows.
+- A tap on it opens the list of every edition in two moves that run into each other, as Cube OS's menu opens in The Cubes. First it drops down out of the chip, as wide as the chip. Once that is 85% there, it widens to the right on a spring, a little past and back, uncovering the rows as it goes. Each row has the edition, its day and its slot.
+- It folds the other way, in first and then up. A pick folds it first, then the paper turns to that edition.
+- A tap anywhere else only closes it and does nothing more. A slide to the right, a pull down, Escape or a tap on the chip close it too.
+- The list is drawn over the cards, so ten editions fit on a 659 px-tall screen; more scroll inside it.
+- The 24-hour rain strip stays, and now shows on every phone. It used to hide on screens under 700 px tall, which is most iPhones in Safari.
+  - Under 800 px it sits beside the temperature, under its words, with bars 26 px tall (18 px under 600 px).
+  - Under 700 px the "Nº · día · franja" line above the masthead gives up its room, since the chip says the same. Under 640 px so does the long date, and under 620 px the masthead is a little smaller.
+  - Checked at 568, 600, 659, 700 and 740 px tall: the strip and its hours fit each time. ([#336](https://github.com/onexmac/ad/pull/336))
+
 ## 0.9.8 · 2026-11-29 14:53
 
 **Claude:** Hold any section's title and the whole paper lays itself out on a dark table, every section shaking with excitement to be picked. Drag them into the order you read them; Titulares, being the front page, refuses to move.
