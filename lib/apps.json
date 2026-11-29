@@ -19,7 +19,7 @@
         {
           "slug": "noticss",
           "name": "Noticss",
-          "description": "El diario de la mañana, en papel: política, economía, geopolítica y construcción",
+          "description": "El diario de la mañana y de la tarde, en papel: titulares, negocios, política, economía, mundo, construcción, tecnología y buenas noticias",
           "code": "app/(noticss)/kit/noticss"
         },
         {
