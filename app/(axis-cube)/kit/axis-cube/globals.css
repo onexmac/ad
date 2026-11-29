@@ -810,7 +810,7 @@ html.axis-ask-native .axis-gate .ok .instalar, html.axis-ask-hello .axis-gate .o
 .axis .bk {
   --bk-paper: #efe6cf; --bk-card: #faf5e7; --bk-panel: #f3ecda; --bk-ink: #2b2622; --bk-soft: #8a7e70;
   --bk-teal: #7fa8a2; --bk-teal-ink: #4c736d; --bk-rust: #cc6240; --bk-gold: #e0ae3e;
-  --bk-leather: #9a5b38; --bk-wood: #5f3f2b; --bk-glove: #fffcf4; --bk-glint: #fffaf0; --bk-shade: rgba(70, 45, 20, 0.18);
+  --bk-leather: #9a5b38; --bk-wood: #5f3f2b; --bk-glove: #fffdf8; --bk-glove-shade: #c9d9e6; --bk-glint: #fffaf0; --bk-shade: rgba(70, 45, 20, 0.18);
   --bk-veil: rgba(28, 22, 18, 0.78); --bk-bondi: #86b6c3; --bk-screen: #ebe4d1;
   --bk-s-u: #e8c34a; --bk-s-d: #f6f0df; --bk-s-f: #c84f3a; --bk-s-b: #e38a3b; --bk-s-r: #4e7eae; --bk-s-l: #5c9a69;
   background-color: var(--bk-paper); color: var(--bk-ink); outline: none;
