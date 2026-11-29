@@ -23,18 +23,19 @@ const slotName = (slot) => (slot === "manana" ? "de la mañana" : "de la tarde")
 
 const RESEARCH = ({ date, slot, previous }) => `Hoy es ${date} y estás preparando la edición ${slotName(slot)} de Noticss, un diario breve para un lector en Cartago, Costa Rica: dirige una empresa constructora y desarrolladora, y lee el país y el mundo, no solo su sector.
 
-Buscá las noticias de las últimas ${slot === "manana" ? "24" : "12"} horas en cinco lentes. Cada una trae algo o dice explícitamente que no hubo nada:
-1. POLÍTICA nacional seria (nada de farándula): Asamblea Legislativa, Ejecutivo, presupuesto, Contraloría, Sala IV, municipalidades.
-2. ECONOMÍA: BCCR (tasa de política, inflación, tipo de cambio), Hacienda (déficit, deuda), empleo, crédito, INEC.
-3. GEOPOLÍTICA: comercio y aranceles de EE. UU., inversión extranjera y zonas francas, precios internacionales de acero y combustible, Centroamérica, cualquier tensión externa con efecto trazable en Costa Rica.
-4. CONSTRUCCIÓN: CFIA, permisos, SETENA, AyA, Cámara de la Construcción, vivienda y crédito hipotecario, e insumos (cemento, acero, agregados, combustible, flete).
-5. TECNOLOGÍA, solo si pasó algo con efecto real en cómo o a qué costo se construye u opera un negocio (IA incluida). Si no, decilo.
+Buscá las noticias de las últimas ${slot === "manana" ? "24" : "12"} horas en seis lentes. Cada una trae algo o dice explícitamente que no hubo nada:
+1. NEGOCIOS: empresas y mercados, en Costa Rica y en el mundo: resultados, inversiones, fusiones y adquisiciones, aperturas y cierres, banca y financiamiento empresarial, bolsas, startups, y las decisiones de gestión que mueven a una industria. Con preferencia por lo que le sirve a quien dirige una empresa.
+2. POLÍTICA nacional seria (nada de farándula): Asamblea Legislativa, Ejecutivo, presupuesto, Contraloría, Sala IV, municipalidades.
+3. ECONOMÍA: BCCR (tasa de política, inflación, tipo de cambio), Hacienda (déficit, deuda), empleo, crédito, INEC.
+4. GEOPOLÍTICA: comercio y aranceles de EE. UU., inversión extranjera y zonas francas, precios internacionales de acero y combustible, Centroamérica, cualquier tensión externa con efecto trazable en Costa Rica.
+5. CONSTRUCCIÓN: CFIA, permisos, SETENA, AyA, Cámara de la Construcción, vivienda y crédito hipotecario, e insumos (cemento, acero, agregados, combustible, flete).
+6. TECNOLOGÍA, solo si pasó algo con efecto real en cómo o a qué costo se construye u opera un negocio (IA incluida). Si no, decilo.
 
 ${previous ? `La edición anterior (${previous.label}) ya contó estas historias:\n${previous.titles.map((t) => `- [${t.id}] ${t.title}`).join("\n")}\nRepetí una solo si hay novedades, y decí cuáles. ` : ""}${slot === "tarde" ? "Es la edición de la tarde: priorizá lo que cambió desde la mañana." : ""}
 
 Organizá las notas POR HISTORIA, no por lente: una lente es un ángulo, una historia es una línea narrativa concreta. Para cada historia: un título de trabajo específico, su lente, los hechos, cifras, citas y fechas que la componen (cada uno con fuente, nombre y URL, y fecha), y qué significa para quien construye y vende vivienda en Cartago y qué vigilar.
 
-Aparte, una RED MÁS ANCHA de 10 a 14 historias más para sugerencias, repartidas entre las cinco lentes y con más mundo: economía global, geopolítica, tecnología e IA, historia y sociedad cuando tengan relación con esas lentes, gestión de empresas. Menos urgentes, igual de sólidas, cada una con sus fuentes.
+Aparte, una RED MÁS ANCHA de 10 a 14 historias más para sugerencias, repartidas entre las seis lentes y con más mundo: negocios y empresas, economía global, geopolítica, tecnología e IA, historia y sociedad cuando tengan relación con esas lentes, gestión de empresas. Menos urgentes, igual de sólidas, cada una con sus fuentes.
 
 Además, las últimas observaciones (con fecha y fuente) de: tipo de cambio de venta del BCCR, Tasa Básica Pasiva, Drewry World Container Index (contenedor de 40 pies), e índices INEC de precios de construcción de cemento y de varilla. Si una serie no aparece, decí "serie no encontrada".
 
@@ -48,7 +49,7 @@ NOTAS:
 ${notes}
 
 Reglas:
-- "subjects": entre 5 y 8 historias del día. UN SUBJECT ES UNA HISTORIA: si dos historias solo comparten la lente, son dos. Nunca agrupés por lente.
+- "subjects": entre 6 y 9 historias del día, al menos una de NEGOCIOS si hubo. UN SUBJECT ES UNA HISTORIA: si dos historias solo comparten la lente, son dos. Nunca agrupés por lente.
 - "suggestions": entre 8 y 14 historias de la red más ancha, con el mismo formato. Ninguna repite un subject del día.
 - "id" de un subject: corto, en minúsculas y con guiones (por ejemplo "jornadas-4x3"). ${previous ? `Si es la continuación de una historia de la edición anterior, usá exactamente su id: ${previous.titles.map((t) => t.id).join(", ")}.` : ""} Los ids de los snippets: el id del subject más un sufijo ("jornadas-4x3-votacion").
 - "title": específico y corto. Nunca el nombre de la lente.
