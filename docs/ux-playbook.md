@@ -95,6 +95,23 @@ matched; when they differ, Updatr is the newer and better-tested one.
    - Nested radii shrink inward: a container's radius is always bigger than
      the radius of what it holds (outer = inner + padding is the goal). A
      round button in a card needs a card radius above the button's.
+8. **core: centre a shape on its core, not on its box** (Eva lingo; when
+   Marcos says core, this is it).
+   - The eye centres a shape on its main volume. A flourish (a curl, a tail, a
+     swash, a drop shadow, a pointer) hangs off the core and is left out of
+     the centring, even when it makes the box lopsided.
+   - Find the core's centre: take the shape without its flourishes, then go
+     between its box's middle and its ink's centre of mass. A top-heavy shape
+     (serifs, a heavy diagonal) sits higher than its box says; start halfway
+     and look at it.
+   - Put that centre a touch above the frame's geometric middle (about 1.5% of
+     the frame's height): the exact middle reads low.
+   - Same idea in small: a play triangle moves toward its point, an arrow in a
+     round button toward its tail.
+   - Worked case: Noticss's icon (`scripts/noticss/icon.mjs`, `N_BODY` in
+     `lib/noticss/wordmark.ts`). The N's body sits on the card's optical
+     middle; the curl is left out and runs two thirds of its width off the
+     card, white on the black.
 
 ## Patterns and where they live
 
@@ -317,6 +334,8 @@ matched; when they differ, Updatr is the newer and better-tested one.
   Draw them as SVG.
 - **Don't add ©/® or other decoration to wordmarks** unless asked.
 - **Don't add inline colours.** Use the tokens.
+- **Don't centre an odd shape by its bounding box.** Centre it on its core
+  (Principles, 8): the N with a curl first sat off to the right.
 - **Don't fill empty states with nothing.** Say what to do, and use the real
   icon.
 
