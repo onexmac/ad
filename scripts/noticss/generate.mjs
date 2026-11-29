@@ -52,7 +52,9 @@ const FRONT_PAGES = {
     "https://observador.cr/",
     "https://delfino.cr/",
   ],
-  mundo: ["https://elpais.com/internacional/", "https://www.bbc.com/mundo", "https://apnews.com/", "https://www.reuters.com/world/"],
+  // El País, BBC Mundo, AP and Reuters refuse web fetch (url_not_allowed on
+  // 29 Nov); these opened, or are worth the try. The others are searched.
+  mundo: ["https://www.aljazeera.com/", "https://www.france24.com/es/", "https://www.dw.com/es/", "https://www.infobae.com/america/"],
 };
 
 const RESEARCH = ({ date, slot, previous }) => `Hoy es ${date} y estás preparando la edición ${slotName(slot)} de Noticss, un diario breve para un lector en Cartago, Costa Rica: dirige una empresa constructora y desarrolladora, y lee el país y el mundo, no solo su sector. Noticss es su diario, no un boletín de la construcción.
@@ -60,7 +62,7 @@ const RESEARCH = ({ date, slot, previous }) => `Hoy es ${date} y estás preparan
 PRIMERO, LAS PORTADAS. Abrí con web fetch las portadas de estos medios y anotá lo que llevan arriba hoy:
 - Costa Rica: ${FRONT_PAGES.cr.join(", ")}
 - Mundo: ${FRONT_PAGES.mundo.join(", ")}
-Si una portada no abre, seguí con las otras y buscá ese medio con web search. Lo que esté arriba en varias portadas es una historia del día, sea del tema que sea: una elección decisiva en un país grande, una guerra, una decisión de gobierno, una gran empresa que se vende o se compra.
+Si una portada no abre, seguí con las otras y buscá ese medio con web search. El País, BBC Mundo, Reuters y AP no se abren con web fetch: buscalos con web search. Lo que esté arriba en varias portadas es una historia del día, sea del tema que sea: una elección decisiva en un país grande, una guerra, una decisión de gobierno, una gran empresa que se vende o se compra.
 
 Después buscá las noticias de las últimas ${slot === "manana" ? "24" : "12"} horas en siete lentes. Cada una trae algo o dice explícitamente que no hubo nada:
 1. NEGOCIOS: empresas y mercados, en Costa Rica y en el mundo: resultados, inversiones, compras y ventas de empresas (también una empresa costarricense que vende una filial afuera), aperturas y cierres, comercio, turismo, restaurantes y consumo, banca y financiamiento, bolsas, startups, entrevistas con ejecutivos y las decisiones de gestión que mueven a una industria. El Financiero y La República son la base.
@@ -87,7 +89,7 @@ NOTAS:
 ${notes}
 
 Reglas:
-- "subjects": entre 9 y 14 historias del día, al menos una de NEGOCIOS si hubo, y SIEMPRE una o dos de BUENAS NOTICIAS (category "buenas"): las notas las traen; las demás buenas van a "suggestions". UN SUBJECT ES UNA HISTORIA: si dos historias solo comparten la lente, son dos. Nunca agrupés por lente.
+- "subjects": entre 9 y 14 historias del día, de todas las lentes que trajeron algo. SIEMPRE al menos dos de NEGOCIOS (hay negocios todos los días: una empresa que se vende o abre, un sector que sube o baja, el consumo, el turismo) y una o dos de BUENAS NOTICIAS (category "buenas"). Una lente no queda solo en "suggestions": si trajo historias, la mejor va a "subjects". UN SUBJECT ES UNA HISTORIA: si dos historias solo comparten la lente, son dos. Nunca agrupés por lente.
 - "headline": los TITULARES del día. true en 4 a 7 subjects: lo que un lector informado en Costa Rica tiene que saber hoy, del país o del mundo, sea cual sea su lente. Lo que abre varias portadas es titular (una elección decisiva en España o en Estados Unidos lo es, aunque no toque la construcción). Con variedad: no más de dos de la misma lente. Una buena noticia es titular solo si es noticia grande. En "suggestions", siempre false.
 - "suggestions": entre 10 y 16 historias de la red más ancha, con el mismo formato. Ninguna repite un subject del día.
 - "id" de un subject: corto, en minúsculas y con guiones (por ejemplo "jornadas-4x3"). ${previous ? `Si es la continuación de una historia de la edición anterior, usá exactamente su id: ${previous.titles.map((t) => t.id).join(", ")}.` : ""} Los ids de los snippets: el id del subject más un sufijo ("jornadas-4x3-votacion").

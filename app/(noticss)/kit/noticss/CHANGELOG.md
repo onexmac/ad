@@ -25,6 +25,16 @@ Each entry gives the date and time in Costa Rica, the commit, and the pull reque
 
 Open: none on record.
 
+## 0.9.2 · 2026-11-29 14:35
+
+**Claude:** The second run read six Costa Rican front pages, found the empty restaurants and the brewery sale, and then filed them all under "maybe later". Negocios now shows up even when the editor is shy about it.
+
+- **Fixed (found in the second run, before Marcos saw it):** the 29 Nov afternoon edition had no Negocios section. Its business stories (AR Holdings opening restaurants, "¿Por qué hay restaurantes vacíos?", the high season with fewer seats) were all in the suggestion pool, and a section with no storyline of its own was not drawn. That is the kind of story Marcos asked for in 0.8.7.
+  - Cause: the brief asked for "at least one business story if there was one", and the model read that loosely; the app only rescued Buenas noticias from the pool.
+  - Don't: let a lens live only in the pool. The brief now carries at least two business storylines a day, and a lens that brought stories puts its best one in the day.
+- Any lens with no storyline of its own today gets its section from the pool: its best three, marked as suggested (0.9.1 did this for Buenas noticias only).
+- El País, BBC Mundo, AP and Reuters refuse web fetch ("url_not_allowed" in both runs), so the research searches them instead; Al Jazeera, France 24, DW and Infobae are the world front pages it opens. The six Costa Rican ones all opened. ([#331](https://github.com/onexmac/ad/pull/331))
+
 ## 0.9.1 · 2026-11-29 14:24
 
 **Claude:** Patch day one of the new research: the reporter got so busy reading front pages that it forgot to check the dollar. The figures now have a reporter of their own, and the good news can no longer hide in the back room.
