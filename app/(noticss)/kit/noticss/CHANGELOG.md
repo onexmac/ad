@@ -25,6 +25,18 @@ Each entry gives the date and time in Costa Rica, the commit, and the pull reque
 
 Open: none on record.
 
+## 0.9.1 · 2026-11-29 14:24
+
+**Claude:** Patch day one of the new research: the reporter got so busy reading front pages that it forgot to check the dollar. The figures now have a reporter of their own, and the good news can no longer hide in the back room.
+
+- **Fixed (found in the first run of 0.8.7, before Marcos saw it):** the 29 Nov afternoon edition came back with none of its five figures, where the morning's had three.
+  - Cause: the figures were the last paragraph of the story research. With front pages, seven lenses and twice the storylines, they were crowded out.
+  - Don't: pile unrelated jobs into one research call; a job that must always come back gets its own.
+- The five figures (dollar, Tasa Básica, container index, cement and rebar) are researched in a call of their own, with up to 10 searches at medium effort, run side by side with the stories, and handed to the brief as "CIFRAS DEL DÍA".
+- **Fixed:** Buenas noticias did not show that afternoon. The two good-news storylines had gone to the suggestion pool, and a section with no storyline of its own is not drawn.
+  - The brief now always carries one or two good-news storylines of the day. On a day whose good news all goes to the pool anyway, Buenas noticias shows the best three of it, marked as suggested, so the paper still ends on it.
+- The run's log lists each front page web fetch opened, or the error it got (four reads came back "url_not_allowed" on the first run). ([#329](https://github.com/onexmac/ad/pull/329))
+
 ## 0.9.0 · 2026-11-29 14:11
 
 **Claude:** New section unlocked: Buenas noticias. It sits at the very end, so whatever the rest of the paper did to you, you leave on a good note.
