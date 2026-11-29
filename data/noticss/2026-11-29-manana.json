@@ -1,0 +1,1381 @@
+{
+  "schemaVersion": 6,
+  "date": "2026-11-29",
+  "slot": "manana",
+  "number": 10,
+  "generatedAt": "2026-11-29T19:41:48.123Z",
+  "isSample": false,
+  "weather": {
+    "place": "Cartago",
+    "tempC": 23,
+    "maxC": 23,
+    "minC": 17,
+    "code": 2,
+    "condition": "parcialmente nublado",
+    "glyph": "partly",
+    "cloudCover": 54,
+    "rainProb": 39,
+    "sunrise": "05:36",
+    "sunset": "17:12",
+    "rainHours": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      3,
+      6,
+      9,
+      12,
+      16,
+      25,
+      35,
+      39,
+      30,
+      14,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "sky": [
+      "#2a5488",
+      "#5b87b5",
+      "#98b5d0",
+      "#d4dad6",
+      "#f1debf"
+    ],
+    "source": {
+      "name": "Open-Meteo",
+      "url": "https://open-meteo.com/"
+    }
+  },
+  "indicators": [
+    {
+      "id": "usd_crc",
+      "label": "Dólar",
+      "value": "₡447,41",
+      "delta": null,
+      "unit": "CRC",
+      "note": "venta · BCCR",
+      "series": null,
+      "seriesNote": null
+    },
+    {
+      "id": "tba",
+      "label": "Tasa Básica",
+      "value": "3,56 %",
+      "delta": 0.01,
+      "unit": "%",
+      "note": "BCCR",
+      "series": [
+        3.55,
+        3.56
+      ],
+      "seriesNote": "BCCR: valor anterior y vigente desde el 12 de noviembre de 2026; los del 19 y 26 de noviembre no se encontraron."
+    },
+    {
+      "id": "contenedor",
+      "label": "Contenedor",
+      "value": "US$4.176",
+      "delta": null,
+      "unit": "USD/40ft",
+      "note": "Drewry WCI",
+      "series": null,
+      "seriesNote": null
+    },
+    {
+      "id": "cemento",
+      "label": "Cemento",
+      "value": null,
+      "delta": null,
+      "unit": "índice",
+      "note": "INEC",
+      "series": null,
+      "seriesNote": null
+    },
+    {
+      "id": "acero",
+      "label": "Varilla",
+      "value": null,
+      "delta": null,
+      "unit": "índice",
+      "note": "INEC",
+      "series": null,
+      "seriesNote": null
+    }
+  ],
+  "subjects": [
+    {
+      "id": "ormuz-petroleo-fletes",
+      "category": "geopolitica",
+      "scope": "mundo",
+      "importance": 2,
+      "title": "OPEP+ congela su producción y aplaza las cuotas de 2027",
+      "synopsis": "La OPEP+ dejó sin cambios su oferta y pospuso hasta el 6 de junio de 2027 la definición de cuotas, así que no llega petróleo extra para aliviar un Brent cercano a US$95 presionado por Ormuz. Para quien construye en Cartago, eso sostiene el costo del diésel, el asfalto y el flete interno, con algunas semanas de rezago. Vigile el Brent del lunes y la próxima fijación de combustibles de ARESEP.",
+      "image": {
+        "url": "https://s.yimg.com/lo/mysterio/api/635dfa80c759ee38bdce41370348823677d6884e8daea50b44f906563dcb40d6/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fes%2Fefe.es%2F7fe131fb19c404ecabb2e3aee3e4e810.jpg",
+        "color": "https://s.yimg.com/lo/mysterio/api/635dfa80c759ee38bdce41370348823677d6884e8daea50b44f906563dcb40d6/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fes%2Fefe.es%2F7fe131fb19c404ecabb2e3aee3e4e810.jpg",
+        "alt": "OPEP+ congela su producción y aplaza las cuotas de 2027",
+        "credit": "EFE vía Yahoo Noticias"
+      },
+      "snippets": [
+        {
+          "id": "ormuz-petroleo-fletes-decision",
+          "kind": "event",
+          "importance": 3,
+          "published": "2026-11-29",
+          "headline": "Oferta sin cambios mientras se negocian cuotas",
+          "body": "En videoconferencia este domingo, la OPEP+ mantuvo su oferta oficial y negociará cuotas nuevas a más tardar el 6 de junio de 2027. Según EFE, eso extiende el recorte de 2 millones de barriles diarios que vencía el 31 de diciembre.",
+          "why": "No entra petróleo adicional que empuje el precio a la baja.",
+          "image": null,
+          "tags": [
+            "petróleo",
+            "opep+"
+          ],
+          "source": {
+            "name": "EFE vía Yahoo Noticias",
+            "url": "https://es-us.noticias.yahoo.com/opep-mantendr%C3%A1-cambios-oferta-petrolera-171340112.html"
+          }
+        },
+        {
+          "id": "ormuz-petroleo-fletes-siete-paises",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-11-29",
+          "headline": "Siete productores, estables en el primer trimestre",
+          "body": "Arabia Saudita, Rusia, Irak, Kuwait, Kazajistán, Argelia y Omán mantendrán estable su producción en el primer trimestre de 2027, citando los riesgos del conflicto entre Irán y EE. UU. y el bloqueo de Ormuz.",
+          "why": null,
+          "image": {
+            "url": "https://www.latercera.com/resizer/v2/L3W2CJY25JHCBP4CRTRMN7HTTU.jpg?auth=0dc7d61055bfbb0c6a77f6e67ada5ef4afabb31bc9d087f7ff3f7bd8351623f5&height=630&width=1200&smart=true",
+            "color": "https://www.latercera.com/resizer/v2/L3W2CJY25JHCBP4CRTRMN7HTTU.jpg?auth=0dc7d61055bfbb0c6a77f6e67ada5ef4afabb31bc9d087f7ff3f7bd8351623f5&height=630&width=1200&smart=true",
+            "alt": "Siete productores, estables en el primer trimestre",
+            "credit": "La Tercera"
+          },
+          "tags": [
+            "petróleo",
+            "ormuz"
+          ],
+          "source": {
+            "name": "La Tercera",
+            "url": "https://www.latercera.com/pulso/noticia/siete-paises-de-la-opep-acuerdan-mantener-estable-la-produccion-de-petroleo-durante-el-primer-trimestre-de-2027/"
+          }
+        },
+        {
+          "id": "ormuz-petroleo-fletes-brent",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-11-28",
+          "headline": "Brent cerró el viernes en US$95,44",
+          "body": "El Brent de enero cayó 1,17% el viernes 27 y cerró en US$95,44; el WTI terminó en US$83,08. Las fuentes difieren en el alza semanal: cerca de 6,8% según EFE y alrededor de 3% según NVNoticias.",
+          "why": null,
+          "image": {
+            "url": "https://cdn.elperiodicodelaenergia.com/2026/02/699cc316951477b7efa48bf0.png",
+            "color": "https://cdn.elperiodicodelaenergia.com/2026/02/699cc316951477b7efa48bf0.png",
+            "alt": "Brent cerró el viernes en US$95,44",
+            "credit": "El Periódico de la Energía"
+          },
+          "tags": [
+            "brent",
+            "precios"
+          ],
+          "source": {
+            "name": "El Periódico de la Energía",
+            "url": "https://elperiodicodelaenergia.com/el-brent-baja-1-17-pero-se-mantiene-en-95-dolares-a-la-espera-de-la-reunion-de-la-opep/"
+          }
+        },
+        {
+          "id": "ormuz-petroleo-fletes-emiratos",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-29",
+          "headline": "Emiratos ya no está en la OPEP+",
+          "body": "Según Reuters, la guerra entre EE. UU. e Irán afecta las exportaciones del Golfo, y los Emiratos Árabes Unidos salieron de la OPEP y la OPEP+ hace varios meses.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "opep+",
+            "golfo"
+          ],
+          "source": {
+            "name": "Investing.com (Reuters)",
+            "url": "https://es.investing.com/news/commodities-news/la-opep-mantendra-inalterados-sus-objetivos-de-produccion-para-el-primer-trimestre-de-2027-3945774"
+          }
+        },
+        {
+          "id": "ormuz-petroleo-fletes-bccr-inflacion",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-11-26",
+          "headline": "BCCR espera más inflación por petróleo y granos",
+          "body": "El BCCR prevé más inflación en el último trimestre de 2026 y el primero de 2027, por el efecto retrasado de las alzas del petróleo y los granos.",
+          "why": "Más inflación de costos puede frenar nuevas bajas de tasas que abaratarían el crédito de vivienda.",
+          "image": null,
+          "tags": [
+            "inflación",
+            "bccr"
+          ],
+          "source": {
+            "name": "BCCR",
+            "url": "https://www.bccr.fi.cr/cr/es/noticias/comunicados-de-prensa/por-unanimidad-la-junta-directiva-del-bccr-acordo-reducir-la-tasa-de-politica-monetaria-en-25-puntos-base-para-ubicarla-en-2,75-porciento-anual.html"
+          }
+        }
+      ]
+    },
+    {
+      "id": "una-crecimiento-sin-empleo",
+      "category": "economia",
+      "scope": "cr",
+      "importance": 2,
+      "title": "UNA: la economía creció 27,6% desde 2019 y el empleo, 0,5%",
+      "synopsis": "Un informe del Observatorio Económico y Social de la UNA muestra que la producción creció 27,6% entre 2019 y 2026 mientras los ocupados subieron apenas 0,5%, y que las exportaciones de zonas francas se frenaron. Para vender vivienda en Cartago, eso significa menos familias que califican para un crédito, pese a cifras macro favorables. Vigile la próxima Encuesta Continua de Empleo del INEC y las exportaciones de zonas francas de noviembre.",
+      "image": {
+        "url": "https://www.infobae.com/resizer/v2/EEW5ECUPRNDR5PYE6LXPN5RS34.png?auth=ea1e8ccd352167b0eff15bda8f283f3c4f06919e19cf1b9d421b8418514e70f9&smart=true&width=1200&height=630&quality=85",
+        "color": "https://www.infobae.com/resizer/v2/EEW5ECUPRNDR5PYE6LXPN5RS34.png?auth=ea1e8ccd352167b0eff15bda8f283f3c4f06919e19cf1b9d421b8418514e70f9&smart=true&width=1200&height=630&quality=85",
+        "alt": "UNA: la economía creció 27,6% desde 2019 y el empleo, 0,5%",
+        "credit": "Infobae"
+      },
+      "snippets": [
+        {
+          "id": "una-crecimiento-sin-empleo-brecha",
+          "kind": "number",
+          "importance": 3,
+          "published": "2026-11-28",
+          "headline": "27,6% de crecimiento, 0,5% más de ocupados",
+          "body": "Entre 2019 y 2026 la economía creció 27,6%, mientras el número de personas con trabajo aumentó solo 0,5%, según el OES de la UNA.",
+          "why": "La demanda de vivienda depende del empleo y del ingreso, no del PIB.",
+          "image": null,
+          "tags": [
+            "empleo",
+            "vivienda"
+          ],
+          "source": {
+            "name": "Infobae",
+            "url": "https://www.infobae.com/costa-rica/2026/11/28/economia-de-costa-rica-crecio-un-276-en-siete-anos-pero-el-empleo-apenas-aumento-un-05-y-los-ingresos-familiares-caen/"
+          }
+        },
+        {
+          "id": "una-crecimiento-sin-empleo-zonas-francas",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-11-28",
+          "headline": "Zonas francas: de 22,5% a 2,1%",
+          "body": "El crecimiento de las exportaciones de zonas francas pasó de 22,5% en octubre de 2025 a 2,1% en octubre de 2026.",
+          "why": "Cartago tiene la Zona Franca La Lima; su frenazo pega en la demanda local.",
+          "image": null,
+          "tags": [
+            "zonas francas",
+            "cartago"
+          ],
+          "source": {
+            "name": "Infobae",
+            "url": "https://www.infobae.com/costa-rica/2026/11/28/economia-de-costa-rica-crecio-un-276-en-siete-anos-pero-el-empleo-apenas-aumento-un-05-y-los-ingresos-familiares-caen/"
+          }
+        },
+        {
+          "id": "una-crecimiento-sin-empleo-agosto",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-10-15",
+          "headline": "El crecimiento bajó a 2,2% en agosto",
+          "body": "Infobae informó en octubre que el crecimiento de la economía se desaceleró a 2,2% en agosto de 2026.",
+          "why": null,
+          "image": {
+            "url": "https://www.infobae.com/resizer/v2/V56YO556FJEJBD56HCVB6IVN4Q.png?auth=9c42677f075aaf5a71e754f4f28ce9216c3c890a84c420cb7276a4efd499b7ea&smart=true&width=1200&height=630&quality=85",
+            "color": "https://www.infobae.com/resizer/v2/V56YO556FJEJBD56HCVB6IVN4Q.png?auth=9c42677f075aaf5a71e754f4f28ce9216c3c890a84c420cb7276a4efd499b7ea&smart=true&width=1200&height=630&quality=85",
+            "alt": "El crecimiento bajó a 2,2% en agosto",
+            "credit": "Infobae"
+          },
+          "tags": [
+            "crecimiento"
+          ],
+          "source": {
+            "name": "Infobae",
+            "url": "https://www.infobae.com/costa-rica/2026/10/15/economia-de-costa-rica-pierde-fuerza-crecimiento-cae-al-22-y-registra-una-fuerte-desaceleracion-en-agosto-de-2026/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wall-street-semana-alcista",
+      "category": "negocios",
+      "scope": "mundo",
+      "importance": 1,
+      "title": "Wall Street cierra una semana de fuertes ganancias",
+      "synopsis": "Los tres índices de Wall Street subieron entre 5% y 6,5% en la semana, aunque las fuentes no coinciden en si es la mejor desde 2022 o desde abril de 2025. No llega directo a una constructora en Cartago, pero mide el apetito de riesgo de los inversionistas que deciden expansiones en zonas francas. Vigile la sesión completa del lunes y el índice ISM de manufactura de EE. UU.",
+      "image": {
+        "url": "https://s.yimg.com/lo/mysterio/api/315c1943d1e80f1fe0553ef26b3fd84e23e3ef208d32e03b16a5ad6f694f7878/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fes%2Fel_economista_434%2Fd5166c190ffe09c674520eb407d64035.jpg",
+        "color": "https://s.yimg.com/lo/mysterio/api/315c1943d1e80f1fe0553ef26b3fd84e23e3ef208d32e03b16a5ad6f694f7878/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fes%2Fel_economista_434%2Fd5166c190ffe09c674520eb407d64035.jpg",
+        "alt": "Wall Street cierra una semana de fuertes ganancias",
+        "credit": "Yahoo Noticias"
+      },
+      "snippets": [
+        {
+          "id": "wall-street-semana-alcista-viernes",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-11-27",
+          "headline": "Nasdaq sube 2,31% en sesión corta",
+          "body": "El viernes, tras Acción de Gracias, el Dow subió 1,18% a 50.774,94, el S&P 500 1,60% a 7.297,49 y el Nasdaq 2,31% a 24.129,50; ganaron los 11 sectores del S&P.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "bolsa",
+            "eeuu"
+          ],
+          "source": {
+            "name": "Yahoo Noticias",
+            "url": "https://es-us.noticias.yahoo.com/wall-street-cierra-semana-ganancias-214555995.html"
+          }
+        },
+        {
+          "id": "wall-street-semana-alcista-semana",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-11-27",
+          "headline": "S&P 500 gana 5,60% en la semana",
+          "body": "Según EFE, en la semana el S&P ganó 5,60%, el Dow 5,46% y el Nasdaq 6,5%, la mejor semana desde 2022.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "bolsa"
+          ],
+          "source": {
+            "name": "EFE vía Infobae",
+            "url": "https://infobae.com/america/agencias/2026/11/27/wall-street-cierra-en-verde-y-nasdaq-crece-un-6-semanal-tras-la-restitucion-de-huang"
+          }
+        },
+        {
+          "id": "wall-street-semana-alcista-discrepancia",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-28",
+          "headline": "Otra cuenta: la mejor desde abril de 2025",
+          "body": "Un resumen que cita a Reuters la ubica como la mejor semana desde abril de 2025 y señala que el Nasdaq iba cerca de -6% en noviembre y Nvidia alrededor de -27% en el mes.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "bolsa",
+            "nvidia"
+          ],
+          "source": {
+            "name": "Invirtiendo desde el Teide",
+            "url": "https://invirtiendodesdeelteide.substack.com/p/informe-diario-de-mercados-financieros-bcb"
+          }
+        }
+      ]
+    },
+    {
+      "id": "presupuesto-2027-segundo-debate",
+      "category": "politica",
+      "scope": "cr",
+      "importance": 2,
+      "title": "Presupuesto 2027 se vota hoy, último día constitucional",
+      "synopsis": "El plenario vota hoy a las 3 p. m. en segundo debate el expediente 25.754, porque el artículo 178 de la Constitución exige aprobar el presupuesto a más tardar el 30 de noviembre. Para el sector, de que salga a tiempo depende la ejecución de obra pública y las transferencias a vivienda en 2027. Vigile el resultado de esta tarde y si se aprueba con los cambios que ordenó la Sala IV.",
+      "image": {
+        "url": "https://www.nacion.com/resizer/v2/Y4QNDAEABJAKPKCJH2NNJPTIF4.JPG?smart=true&auth=e65bb18b45e9c7f252db20380567e5643ca0331060723ec2465c0abc772e6d09&width=1440",
+        "color": "https://www.nacion.com/resizer/v2/Y4QNDAEABJAKPKCJH2NNJPTIF4.JPG?smart=true&auth=e65bb18b45e9c7f252db20380567e5643ca0331060723ec2465c0abc772e6d09&width=1440",
+        "alt": "Presupuesto 2027 se vota hoy, último día constitucional",
+        "credit": "La Nación"
+      },
+      "snippets": [
+        {
+          "id": "presupuesto-2027-segundo-debate-votacion",
+          "kind": "event",
+          "importance": 3,
+          "published": null,
+          "headline": "Votación a las 3 p. m. de este domingo",
+          "body": "El plenario se reúne hoy para votar en segundo debate el expediente 25.754; la Constitución pide que quede aprobado en firme a más tardar el 30 de noviembre.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "presupuesto",
+            "asamblea"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/politica/por-que-los-diputados-tienen-que-trabajar-este/73BOPZEETNBQLDA5IEV6PQOLUY/story/"
+          }
+        },
+        {
+          "id": "presupuesto-2027-segundo-debate-sala-iv",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-11-26",
+          "headline": "Cinco sentencias de la Sala IV",
+          "body": "La Sala IV resolvió tres consultas sobre el presupuesto 2027 y dos sobre el extraordinario 2026, y obligó a quitar recortes.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "sala iv",
+            "presupuesto"
+          ],
+          "source": {
+            "name": "Semanario Universidad",
+            "url": "https://semanariouniversidad.com/pais/cinco-sentencias-de-sala-iv-obligaron-al-gobierno-a-retroceder-en-su-ofensiva-presupuestaria/"
+          }
+        },
+        {
+          "id": "presupuesto-2027-segundo-debate-normas-anuladas",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-11-25",
+          "headline": "¢29.843 millones y 2.463 plazas",
+          "body": "Las normas anuladas sujetaban el uso de ¢29.843 millones y 2.463 plazas a estudios de la Contraloría y a una comisión legislativa.",
+          "why": null,
+          "image": {
+            "url": "https://www.nacion.com/resizer/v2/TKXT62YCTNCBPGAJOA54VV6E5M.jpg?smart=true&auth=c7f54bd30bc2250223f40b59cbb2f61a057f7d463ce1be083b142a7ccdedccc1&width=1440",
+            "color": "https://www.nacion.com/resizer/v2/TKXT62YCTNCBPGAJOA54VV6E5M.jpg?smart=true&auth=c7f54bd30bc2250223f40b59cbb2f61a057f7d463ce1be083b142a7ccdedccc1&width=1440",
+            "alt": "¢29.843 millones y 2.463 plazas",
+            "credit": "La Nación"
+          },
+          "tags": [
+            "presupuesto"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/politica/presupuesto-nacional-2027-los-tres-escenarios-para/LI2ZMX5ZKVGBXOCH3D6HJBMCKM/story/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "crucitas-referendum",
+      "category": "politica",
+      "scope": "cr",
+      "importance": 1,
+      "title": "La oposición da la bienvenida al referéndum sobre Crucitas",
+      "synopsis": "PLN, Frente Amplio y Coalición Agenda Ciudadana dijeron que el referéndum sobre Crucitas es bienvenido, y Pueblo Soberano ya tiene 31 votos para los 29 que exige la convocatoria. Por ahora no cambia costos ni demanda para quien construye en Cartago, pero ocupará la agenda legislativa. Vigile la fecha de la votación de la convocatoria en el plenario.",
+      "image": {
+        "url": "https://www.nacion.com/resizer/v2/2FWUUM664BAS5CCZSR34RYFLAY.jpg?smart=true&auth=9d547cc6405cede833bd875bb2bc669b28e145bfcec95301c369e96d5ecc134a&width=1440",
+        "color": "https://www.nacion.com/resizer/v2/2FWUUM664BAS5CCZSR34RYFLAY.jpg?smart=true&auth=9d547cc6405cede833bd875bb2bc669b28e145bfcec95301c369e96d5ecc134a&width=1440",
+        "alt": "La oposición da la bienvenida al referéndum sobre Crucitas",
+        "credit": "La Nación"
+      },
+      "snippets": [
+        {
+          "id": "crucitas-referendum-araya",
+          "kind": "quote",
+          "importance": 2,
+          "published": "2026-11-28",
+          "headline": "Frente Amplio no se opone",
+          "body": "Edgardo Araya, del Frente Amplio: \"en el FA nunca nos opondremos a que el pueblo decida\".",
+          "why": null,
+          "image": null,
+          "tags": [
+            "crucitas",
+            "oposición"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/politica/bienvenido-el-referendum-sobre-crucitas-dicen-los/ZRXFRSVUV5CUNOQQJG4OGE44J4/story/"
+          }
+        },
+        {
+          "id": "crucitas-referendum-votos",
+          "kind": "number",
+          "importance": 2,
+          "published": null,
+          "headline": "31 votos para una convocatoria que pide 29",
+          "body": "Pueblo Soberano tiene 31 votos y la convocatoria necesita 29. Hacienda, presupuesto, pensiones y crédito del Estado no pueden ir a referéndum.",
+          "why": null,
+          "image": {
+            "url": "https://www.larepublica.net/media-library/image.png?id=68785983&width=1200&height=600&coordinates=0%2C14%2C0%2C14",
+            "color": "https://www.larepublica.net/media-library/image.png?id=68785983&width=1200&height=600&coordinates=0%2C14%2C0%2C14",
+            "alt": "31 votos para una convocatoria que pide 29",
+            "credit": "La República"
+          },
+          "tags": [
+            "crucitas",
+            "referéndum"
+          ],
+          "source": {
+            "name": "La República",
+            "url": "https://larepublica.net/frente-amplio-no-se-opone-a-referendum-sobre-crucitas"
+          }
+        },
+        {
+          "id": "crucitas-referendum-hectareas",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-28",
+          "headline": "Más de 10.000 hectáreas invadidas, según la presidenta",
+          "body": "Diario Extra tituló que, según la presidenta, hay más de 10.000 hectáreas invadidas en la zona norte.",
+          "why": null,
+          "image": {
+            "url": "https://gxtra-cr-dxtra.cdn.mediatiquepress.com/wp-content/uploads/2024/11/Diario-Extra-1280x800-1.png",
+            "color": "https://gxtra-cr-dxtra.cdn.mediatiquepress.com/wp-content/uploads/2024/11/Diario-Extra-1280x800-1.png",
+            "alt": "Más de 10.000 hectáreas invadidas, según la presidenta",
+            "credit": "Diario Extra"
+          },
+          "tags": [
+            "crucitas"
+          ],
+          "source": {
+            "name": "Diario Extra",
+            "url": "https://www.diarioextra.com/ultimas-noticias/page/2/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dolar-minimo",
+      "category": "economia",
+      "scope": "cr",
+      "importance": 2,
+      "title": "Dólar en nuevo mínimo y compras récord del BCCR",
+      "synopsis": "El promedio de Monex cerró el viernes en ¢443,41, nuevo mínimo histórico, y el BCCR compró US$405,9 millones en noviembre para estabilizar, la cifra mensual más alta desde 2006. Abarata en colones el acero y otros insumos importados, pero encarece en dólares la vivienda que se vende en colones. Vigile si el BCCR mantiene ese ritmo de compras, que hoy frena una caída mayor.",
+      "image": {
+        "url": "https://observador.cr/wp-content/uploads/2026/11/AFP__20260206__giri-notitle260204_np9JP__v1__HighRes__PhotosOfDifferentCurrenciesFro-1.jpg.webp",
+        "color": "https://observador.cr/wp-content/uploads/2026/11/AFP__20260206__giri-notitle260204_np9JP__v1__HighRes__PhotosOfDifferentCurrenciesFro-1.jpg.webp",
+        "alt": "Dólar en nuevo mínimo y compras récord del BCCR",
+        "credit": "El Observador"
+      },
+      "snippets": [
+        {
+          "id": "dolar-minimo-monex",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-11-27",
+          "headline": "Monex cierra en ¢443,41",
+          "body": "El viernes 27, el promedio en Monex cerró en ¢443,41, nuevo mínimo histórico.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "tipo de cambio"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": "https://observador.cr/dolar-vuelve-a-marcar-minimo-historico-mientras-banco-central-registra-record-mensual-de-intervencion/"
+          }
+        },
+        {
+          "id": "dolar-minimo-caida",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-11-27",
+          "headline": "-1,9% en noviembre",
+          "body": "El dólar acumula una caída de ¢8,67 (1,9%) en noviembre y está 36,4% por debajo del máximo de ¢696,76 del 21 de junio de 2022.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "tipo de cambio"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": "https://observador.cr/dolar-vuelve-a-marcar-minimo-historico-mientras-banco-central-registra-record-mensual-de-intervencion/"
+          }
+        },
+        {
+          "id": "dolar-minimo-compras",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-11-27",
+          "headline": "US$405,9 millones para estabilizar",
+          "body": "Las compras de estabilización del BCCR suman US$405,9 millones en noviembre, el mayor monto mensual desde octubre de 2006; con todas sus compras en Monex llega a US$780,6 millones.",
+          "why": "Sin esas compras, el dólar habría caído más.",
+          "image": null,
+          "tags": [
+            "bccr",
+            "intervención"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": "https://observador.cr/dolar-vuelve-a-marcar-minimo-historico-mientras-banco-central-registra-record-mensual-de-intervencion/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ruta-32-reapertura",
+      "category": "construccion",
+      "scope": "cr",
+      "importance": 2,
+      "title": "Ruta 32 reabre, con riesgo de nuevo cierre por lluvias",
+      "synopsis": "La ruta 32 se reabrió tras un cierre por caída de material, pero el MOPT advierte que puede volver a cerrarse por lluvias. Es la salida principal a los puertos de Limón: un cierre largo atrasa insumos importados y sube el flete interno hacia Cartago. Vigile los avisos del MOPT esta semana y prevea holgura en entregas de materiales importados.",
+      "image": {
+        "url": "https://gxtra-cr-dxtra.cdn.mediatiquepress.com/wp-content/uploads/2024/11/Diario-Extra-1280x800-1.png",
+        "color": "https://gxtra-cr-dxtra.cdn.mediatiquepress.com/wp-content/uploads/2024/11/Diario-Extra-1280x800-1.png",
+        "alt": "Ruta 32 reabre, con riesgo de nuevo cierre por lluvias",
+        "credit": "Diario Extra"
+      },
+      "snippets": [
+        {
+          "id": "ruta-32-reapertura-paso",
+          "kind": "event",
+          "importance": 2,
+          "published": "2026-11-28",
+          "headline": "Reabierta tras caída de material",
+          "body": "Diario Extra informó en titulares que la ruta 32 se reabrió después de un cierre por caída de material.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "ruta 32",
+            "logística"
+          ],
+          "source": {
+            "name": "Diario Extra",
+            "url": "https://www.diarioextra.com/ultimas-noticias/page/2/"
+          }
+        },
+        {
+          "id": "ruta-32-reapertura-advertencia",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-11-28",
+          "headline": "MOPT advierte posible nuevo cierre",
+          "body": "El MOPT advierte que la ruta podría cerrarse otra vez por lluvias; solo se conoce el titular, sin detalle.",
+          "why": "Un cierre afecta el abastecimiento desde los puertos de Limón.",
+          "image": null,
+          "tags": [
+            "ruta 32",
+            "mopt"
+          ],
+          "source": {
+            "name": "Diario Extra",
+            "url": "https://www.diarioextra.com/ultimas-noticias/page/2/"
+          }
+        }
+      ]
+    }
+  ],
+  "suggestions": [
+    {
+      "id": "nvidia-huang-ceo",
+      "category": "tecnologia",
+      "scope": "mundo",
+      "importance": 1,
+      "title": "Nvidia restituye a Jensen Huang como CEO",
+      "synopsis": "La junta de Nvidia restituyó por unanimidad a Jensen Huang tras su renuncia por un escándalo que incluía un posible vínculo con espionaje chino, y creará un puesto de director de cumplimiento. No cambia costos para quien construye en Cartago; es un caso de cuánto pesa una persona en una empresa. Vigile la investigación independiente que sigue abierta.",
+      "image": {
+        "url": "https://s.yimg.com/lo/mysterio/api/719397538f2523cd64c41a293acd198ec0a6b844c2cff9e41a2cf766f3b567da/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fdigital_trends_973%2F2b75767884f2d7c6ffa887a2d67a65bb.jpg",
+        "color": "https://s.yimg.com/lo/mysterio/api/719397538f2523cd64c41a293acd198ec0a6b844c2cff9e41a2cf766f3b567da/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fdigital_trends_973%2F2b75767884f2d7c6ffa887a2d67a65bb.jpg",
+        "alt": "Nvidia restituye a Jensen Huang como CEO",
+        "credit": "Yahoo Finance"
+      },
+      "snippets": [
+        {
+          "id": "nvidia-huang-ceo-restitucion",
+          "kind": "event",
+          "importance": 2,
+          "published": "2026-11-23",
+          "headline": "Restituido por unanimidad",
+          "body": "Según el 8-K presentado a la SEC, la junta votó por unanimidad devolver a Huang el cargo de CEO el 23 de noviembre.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "nvidia",
+            "gobierno corporativo"
+          ],
+          "source": {
+            "name": "SEC",
+            "url": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000090/nov23pressrelease.htm"
+          }
+        },
+        {
+          "id": "nvidia-huang-ceo-cumplimiento",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-23",
+          "headline": "Nuevo director de cumplimiento",
+          "body": "Nvidia creará el puesto de Chief Compliance Officer.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "nvidia"
+          ],
+          "source": {
+            "name": "SEC",
+            "url": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000090/nov23pressrelease.htm"
+          }
+        },
+        {
+          "id": "nvidia-huang-ceo-investigacion",
+          "kind": "fact",
+          "importance": 1,
+          "published": null,
+          "headline": "La investigación sigue",
+          "body": "La junta recibió opiniones de altos niveles del gobierno de EE. UU. y la investigación independiente continúa.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "nvidia"
+          ],
+          "source": {
+            "name": "Yahoo Finance",
+            "url": "https://finance.yahoo.com/technology/articles/jensen-huang-back-chief-nvidia-141659368.html"
+          }
+        },
+        {
+          "id": "nvidia-huang-ceo-kress",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-23",
+          "headline": "Kress vuelve a finanzas",
+          "body": "Colette Kress vuelve a ser directora financiera.",
+          "why": null,
+          "image": {
+            "url": "https://www.aljazeera.com/wp-content/uploads/2026/11/AP26316465276155-1794989333.jpg?resize=1920%2C1440",
+            "color": "https://www.aljazeera.com/wp-content/uploads/2026/11/AP26316465276155-1794989333.jpg?resize=1920%2C1440",
+            "alt": "Kress vuelve a finanzas",
+            "credit": "Al Jazeera"
+          },
+          "tags": [
+            "nvidia"
+          ],
+          "source": {
+            "name": "Al Jazeera",
+            "url": "https://www.aljazeera.com/economy/2026/11/23/nvidia-board-reinstates-jensen-huang-as-ceo"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cretex-la-lima",
+      "category": "negocios",
+      "scope": "cr",
+      "importance": 2,
+      "title": "Cretex Medical abre planta en La Lima con más de US$20 millones",
+      "synopsis": "Cretex Medical inauguró una planta en la Zona Franca La Lima, Cartago, con más de US$20 millones de inversión y unas 50 personas. Su plan de superar los 300 empleos para 2030 es demanda de vivienda que se puede seguir en la provincia. Vigile el ritmo de contratación en 2027.",
+      "image": {
+        "url": "https://www.infobae.com/resizer/v2/Q7527MBTYRA2FPC2RQMZ7CWE3I.png?auth=368b2aa14f180e7540935a5290b9d39bd4dca1b532e85b98aae5f5cbfaba5a84&smart=true&width=1200&height=630&quality=85",
+        "color": "https://www.infobae.com/resizer/v2/Q7527MBTYRA2FPC2RQMZ7CWE3I.png?auth=368b2aa14f180e7540935a5290b9d39bd4dca1b532e85b98aae5f5cbfaba5a84&smart=true&width=1200&height=630&quality=85",
+        "alt": "Cretex Medical abre planta en La Lima con más de US$20 millones",
+        "credit": "Infobae"
+      },
+      "snippets": [
+        {
+          "id": "cretex-la-lima-inversion",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-11-20",
+          "headline": "Más de US$20 millones",
+          "body": "La empresa invirtió más de US$20 millones e inauguró la planta el 18 de noviembre; opera desde enero.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "inversión",
+            "cartago"
+          ],
+          "source": {
+            "name": "Infobae",
+            "url": "https://www.infobae.com/costa-rica/2026/11/20/empresa-estadounidense-invierte-mas-de-usd-20-millones-en-costa-rica-y-anuncia-expansion-que-generara-cientos-de-empleos/"
+          }
+        },
+        {
+          "id": "cretex-la-lima-empleo",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-11-20",
+          "headline": "De 50 a más de 300 empleos",
+          "body": "Hoy emplea a unas 50 personas y planea superar las 300 para 2030.",
+          "why": "Empleo formal nuevo en Cartago amplía la base de compradores con crédito.",
+          "image": null,
+          "tags": [
+            "empleo",
+            "vivienda"
+          ],
+          "source": {
+            "name": "Infobae",
+            "url": "https://www.infobae.com/costa-rica/2026/11/20/empresa-estadounidense-invierte-mas-de-usd-20-millones-en-costa-rica-y-anuncia-expansion-que-generara-cientos-de-empleos/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "banhvi-450000-bonos",
+      "category": "construccion",
+      "scope": "cr",
+      "importance": 1,
+      "title": "BANHVI llega a 450.000 bonos en 40 años",
+      "synopsis": "El BANHVI alcanzó 450.000 bonos de vivienda en 40 años y dice que una de cada cuatro viviendas del país se construyó o reparó con ese apoyo. Para quien construye vivienda de interés social en Cartago, el bono sigue siendo una fuente central de demanda. Vigile cómo quedan sus transferencias en el presupuesto 2027.",
+      "image": {
+        "url": "https://www.infobae.com/resizer/v2/HL4OC3HQCNC3TOXMSVOIFW5O2Q.jpg?auth=8413b3a3fe549c8f2c13221eddb5bcfe0a6fdc0f0def5f0efd9c42d13dd62018&smart=true&width=1200&height=630&quality=85",
+        "color": "https://www.infobae.com/resizer/v2/HL4OC3HQCNC3TOXMSVOIFW5O2Q.jpg?auth=8413b3a3fe549c8f2c13221eddb5bcfe0a6fdc0f0def5f0efd9c42d13dd62018&smart=true&width=1200&height=630&quality=85",
+        "alt": "BANHVI llega a 450.000 bonos en 40 años",
+        "credit": "Infobae"
+      },
+      "snippets": [
+        {
+          "id": "banhvi-450000-bonos-total",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-11-23",
+          "headline": "450.000 bonos",
+          "body": "Costa Rica alcanzó los 450.000 bonos de vivienda entregados en 40 años.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "banhvi",
+            "vivienda"
+          ],
+          "source": {
+            "name": "Infobae",
+            "url": "https://www.infobae.com/costa-rica/2026/11/23/costa-rica-alcanza-los-450000-bonos-de-vivienda-entregados-tras-40-anos-de-impulso-habitacional/"
+          }
+        },
+        {
+          "id": "banhvi-450000-bonos-cuarta-parte",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-11-20",
+          "headline": "Una de cada cuatro viviendas",
+          "body": "Según el BANHVI, las viviendas hechas o reparadas con bono equivalen al 25% de todas las del país.",
+          "why": null,
+          "image": {
+            "url": "https://observador.cr/wp-content/uploads/2026/11/Familia.jpg.webp",
+            "color": "https://observador.cr/wp-content/uploads/2026/11/Familia.jpg.webp",
+            "alt": "Una de cada cuatro viviendas",
+            "credit": "El Observador"
+          },
+          "tags": [
+            "banhvi"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": "https://observador.cr/una-de-cada-cuatro-viviendas-en-costa-rica-se-construyo-o-reparo-con-un-bono-de-vivienda-del-banhvi/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "inec-construccion-2025",
+      "category": "construccion",
+      "scope": "cr",
+      "importance": 2,
+      "title": "INEC: 43.728 obras registradas en 2025, 5,6% más",
+      "synopsis": "El INEC reporta 43.728 obras registradas en 2025, con el área residencial 9,2% arriba y el área total autorizada en su nivel más alto desde 2020. La región Central, donde está Cartago, concentró 10.210 viviendas autorizadas, señal de competencia y de demanda activa. Vigile si el frenazo del empleo se refleja en los permisos de 2026.",
+      "image": {
+        "url": "https://img.delfino.cr/wp-content/uploads/2025/12/construction-site-4686908_19202.jpg?w=1536",
+        "color": "https://img.delfino.cr/wp-content/uploads/2025/12/construction-site-4686908_19202.jpg?w=1536",
+        "alt": "INEC: 43.728 obras registradas en 2025, 5,6% más",
+        "credit": "Delfino"
+      },
+      "snippets": [
+        {
+          "id": "inec-construccion-2025-obras",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-11-18",
+          "headline": "43.728 obras, +5,6%",
+          "body": "En 2025 se registraron 43.728 obras, 5,6% más que en 2024; el área total autorizada fue de 3,96 millones de m², la más alta de 2020 a 2025.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "inec",
+            "permisos"
+          ],
+          "source": {
+            "name": "Delfino",
+            "url": "https://delfino.cr/2026/11/inec-construccion-en-2025-dejo-43-728-obras-registradas-5-6-mas-que-en-2024"
+          }
+        },
+        {
+          "id": "inec-construccion-2025-residencial",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-11-18",
+          "headline": "Residencial: 2,6 millones de m²",
+          "body": "El área residencial fue de 2.600.091 m², 9,2% más que el año anterior.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "vivienda",
+            "inec"
+          ],
+          "source": {
+            "name": "Delfino",
+            "url": "https://delfino.cr/2026/11/inec-construccion-en-2025-dejo-43-728-obras-registradas-5-6-mas-que-en-2024"
+          }
+        },
+        {
+          "id": "inec-construccion-2025-central",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-11-18",
+          "headline": "10.210 viviendas en la región Central",
+          "body": "La región Central concentró 10.210 viviendas autorizadas.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "región central"
+          ],
+          "source": {
+            "name": "Delfino",
+            "url": "https://delfino.cr/2026/11/inec-construccion-en-2025-dejo-43-728-obras-registradas-5-6-mas-que-en-2024"
+          }
+        }
+      ]
+    },
+    {
+      "id": "camara-construccion-agenda",
+      "category": "construccion",
+      "scope": "cr",
+      "importance": 1,
+      "title": "Cámara de la Construcción presenta estudio sobre trámites",
+      "synopsis": "En el encuentro Construyendo País, la Cámara Costarricense de la Construcción presentó un estudio de CEFSA sobre el peso de los trámites en el sector. Los plazos de permisos son costo directo para quien desarrolla vivienda en Cartago. Vigile la publicación de las cifras del estudio.",
+      "image": {
+        "url": "https://img.delfino.cr/wp-content/uploads/2026/11/alfredo-volio-construyedo-pais.jpg?w=1536",
+        "color": "https://img.delfino.cr/wp-content/uploads/2026/11/alfredo-volio-construyedo-pais.jpg?w=1536",
+        "alt": "Cámara de la Construcción presenta estudio sobre trámites",
+        "credit": "Delfino"
+      },
+      "snippets": [
+        {
+          "id": "camara-construccion-agenda-cefsa",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-23",
+          "headline": "Estudio de CEFSA sobre trámites",
+          "body": "En el encuentro Construyendo País se presentó un estudio de CEFSA sobre cuánto pesan los trámites en el sector construcción.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "trámites",
+            "cámara"
+          ],
+          "source": {
+            "name": "Delfino",
+            "url": "https://delfino.cr/2026/11/camara-costarricense-de-la-construccion-reune-a-autoridades-y-sector-privado-para-trazar-una-agenda-de-desarrollo-para"
+          }
+        },
+        {
+          "id": "camara-construccion-agenda-volio",
+          "kind": "quote",
+          "importance": 1,
+          "published": "2026-11-23",
+          "headline": "Volio pide resultados",
+          "body": "Alfredo Volio, presidente de la Cámara, pidió que las decisiones \"se conviertan en obras\".",
+          "why": null,
+          "image": null,
+          "tags": [
+            "cámara"
+          ],
+          "source": {
+            "name": "Delfino",
+            "url": "https://delfino.cr/2026/11/camara-costarricense-de-la-construccion-reune-a-autoridades-y-sector-privado-para-trazar-una-agenda-de-desarrollo-para"
+          }
+        }
+      ]
+    },
+    {
+      "id": "arancel-eeuu-12-5",
+      "category": "geopolitica",
+      "scope": "cr",
+      "importance": 2,
+      "title": "Costa Rica sigue con arancel de 12,5% en EE. UU.",
+      "synopsis": "EE. UU. aplica a Costa Rica un arancel de 12,5%, más que el 10% de México y Centroamérica, y además investiga los dispositivos médicos por seguridad nacional. Eso pesa sobre las zonas francas que sostienen empleo y demanda de vivienda en Cartago. Vigile si el decreto sobre trabajo forzoso logra bajar la tasa al 10%.",
+      "image": {
+        "url": "https://www.nacion.com/resizer/v2/IKCTPLRCXZGDXERNTXTC2YPEQ4.jpeg?smart=true&auth=27231a2d01a25b7523cbce0b53f59f3a96a64b0ba5065842ca5768d51c8ee0d0&width=1440",
+        "color": "https://www.nacion.com/resizer/v2/IKCTPLRCXZGDXERNTXTC2YPEQ4.jpeg?smart=true&auth=27231a2d01a25b7523cbce0b53f59f3a96a64b0ba5065842ca5768d51c8ee0d0&width=1440",
+        "alt": "Costa Rica sigue con arancel de 12,5% en EE. UU.",
+        "credit": "La Nación"
+      },
+      "snippets": [
+        {
+          "id": "arancel-eeuu-12-5-tasa",
+          "kind": "number",
+          "importance": 2,
+          "published": null,
+          "headline": "12,5% frente a 10% de los vecinos",
+          "body": "El USTR fijó el 28 de julio de 2026 un arancel de 12,5% a Costa Rica; México, Guatemala, Honduras y El Salvador pagan 10% adicional.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "aranceles",
+            "eeuu"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/revista-dominical/que-puede-cambiar-para-costa-rica-con-las/QOKROLSAYJGO5PAHYH5UPEGPEQ/story/"
+          }
+        },
+        {
+          "id": "arancel-eeuu-12-5-dispositivos",
+          "kind": "fact",
+          "importance": 2,
+          "published": null,
+          "headline": "Dispositivos médicos bajo investigación",
+          "body": "Los dispositivos médicos están bajo una investigación de EE. UU. por seguridad nacional.",
+          "why": "Es el principal rubro de exportación de las zonas francas, incluida La Lima.",
+          "image": null,
+          "tags": [
+            "dispositivos médicos"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/revista-dominical/que-puede-cambiar-para-costa-rica-con-las/QOKROLSAYJGO5PAHYH5UPEGPEQ/story/"
+          }
+        },
+        {
+          "id": "arancel-eeuu-12-5-decreto",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-10-02",
+          "headline": "Decreto sobre trabajo forzoso",
+          "body": "El país preparó un decreto sobre trabajo forzoso para intentar volver al 10%.",
+          "why": null,
+          "image": {
+            "url": "https://ticoslandia.com/wp-content/uploads/2026/10/costa-rica-launches-forced-labor-decree-to-secure-competitive-us-tariff-rates.jpg",
+            "color": "https://ticoslandia.com/wp-content/uploads/2026/10/costa-rica-launches-forced-labor-decree-to-secure-competitive-us-tariff-rates.jpg",
+            "alt": "Decreto sobre trabajo forzoso",
+            "credit": "Ticoslandia"
+          },
+          "tags": [
+            "aranceles"
+          ],
+          "source": {
+            "name": "Ticoslandia",
+            "url": "https://ticoslandia.com/costa-rica-lanza-decreto-de-trabajo-forzoso-para-asegurar-tarifas-arancelarias-competitivas-de-eeuu/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ied-primer-semestre",
+      "category": "economia",
+      "scope": "cr",
+      "importance": 1,
+      "title": "La inversión extranjera creció 23,4% en el primer semestre",
+      "synopsis": "La inversión extranjera directa creció 23,4% en el primer semestre de 2026, en contraste con el frenazo de las exportaciones de zonas francas que señala la UNA. Para Cartago, la inversión nueva es la que promete empleo y demanda de vivienda futura. Vigile si los datos del segundo semestre confirman o corrigen esa tendencia.",
+      "image": {
+        "url": "https://www.infobae.com/resizer/v2/HP7PV6N4DZCMBJOD6AIXCSSQWQ.png?auth=7e69428e25207a6bf8c2ed7c163626307a07a58a9870889e5e3b395b1b92e773&smart=true&width=1200&height=630&quality=85",
+        "color": "https://www.infobae.com/resizer/v2/HP7PV6N4DZCMBJOD6AIXCSSQWQ.png?auth=7e69428e25207a6bf8c2ed7c163626307a07a58a9870889e5e3b395b1b92e773&smart=true&width=1200&height=630&quality=85",
+        "alt": "La inversión extranjera creció 23,4% en el primer semestre",
+        "credit": "Infobae"
+      },
+      "snippets": [
+        {
+          "id": "ied-primer-semestre-crecimiento",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-10-06",
+          "headline": "IED: +23,4%",
+          "body": "La inversión extranjera directa en Costa Rica creció 23,4% en el primer semestre de 2026.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "ied"
+          ],
+          "source": {
+            "name": "Infobae",
+            "url": "https://www.infobae.com/costa-rica/2026/10/06/inversion-extranjera-directa-en-costa-rica-crecio-234-en-el-primer-semestre-de-2026/"
+          }
+        },
+        {
+          "id": "ied-primer-semestre-contraste",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-11-28",
+          "headline": "Exportaciones de zonas francas, a 2,1%",
+          "body": "En contraste, el crecimiento de las exportaciones de zonas francas bajó a 2,1% en octubre de 2026, según la UNA.",
+          "why": null,
+          "image": {
+            "url": "https://www.infobae.com/resizer/v2/EEW5ECUPRNDR5PYE6LXPN5RS34.png?auth=ea1e8ccd352167b0eff15bda8f283f3c4f06919e19cf1b9d421b8418514e70f9&smart=true&width=1200&height=630&quality=85",
+            "color": "https://www.infobae.com/resizer/v2/EEW5ECUPRNDR5PYE6LXPN5RS34.png?auth=ea1e8ccd352167b0eff15bda8f283f3c4f06919e19cf1b9d421b8418514e70f9&smart=true&width=1200&height=630&quality=85",
+            "alt": "Exportaciones de zonas francas, a 2,1%",
+            "credit": "Infobae"
+          },
+          "tags": [
+            "zonas francas"
+          ],
+          "source": {
+            "name": "Infobae",
+            "url": "https://www.infobae.com/costa-rica/2026/11/28/economia-de-costa-rica-crecio-un-276-en-siete-anos-pero-el-empleo-apenas-aumento-un-05-y-los-ingresos-familiares-caen/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fletes-contenedores-wci",
+      "category": "geopolitica",
+      "scope": "mundo",
+      "importance": 2,
+      "title": "El flete de contenedores baja cuatro semanas, pero sigue 126% arriba",
+      "synopsis": "El índice WCI de Drewry estaba en US$4.176 por contenedor de 40 pies el 19 de noviembre, tras cuatro semanas de baja, pero 126% por encima de hace un año. Los insumos importados para obra siguen cargando un flete caro por los barcos atrapados en Ormuz y el mar Rojo. Vigile el próximo dato semanal de Drewry.",
+      "image": null,
+      "snippets": [
+        {
+          "id": "fletes-contenedores-wci-dato",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-11-29",
+          "headline": "US$4.176 por contenedor",
+          "body": "El WCI estaba en US$4.176 el 19 de noviembre: 126% más que un año antes y tres veces el nivel de finales de 2023.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "fletes",
+            "drewry"
+          ],
+          "source": {
+            "name": "Investace Capital (cita a Drewry)",
+            "url": "https://investacecapital.substack.com/p/who-keeps-the-rupee-when-moving-indias"
+          }
+        },
+        {
+          "id": "fletes-contenedores-wci-capacidad",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-29",
+          "headline": "Barcos atrapados restan capacidad",
+          "body": "Drewry atribuye la falta de capacidad a los barcos atrapados por los conflictos en Ormuz y el mar Rojo.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "ormuz",
+            "mar rojo"
+          ],
+          "source": {
+            "name": "Investace Capital (cita a Drewry)",
+            "url": "https://investacecapital.substack.com/p/who-keeps-the-rupee-when-moving-indias"
+          }
+        },
+        {
+          "id": "fletes-contenedores-wci-octubre",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-10-01",
+          "headline": "US$4.434 al 1 de octubre",
+          "body": "El último dato encontrado en el sitio de Drewry es US$4.434 al 1 de octubre de 2026.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "drewry"
+          ],
+          "source": {
+            "name": "Drewry",
+            "url": "https://www.drewry.co.uk/supply-chain-advisors/world-container-index-weekly-update/world-container-index-assessed-by-drewry"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bccr-proyeccion-2027",
+      "category": "economia",
+      "scope": "cr",
+      "importance": 1,
+      "title": "BCCR prevé crecer cerca de 3,5% en 2027–2028",
+      "synopsis": "El BCCR proyecta un crecimiento promedio cercano a 3,5% en 2027–2028 y bajó la tasa de política monetaria a 2,75%. La cifra contrasta con el informe de la UNA sobre crecimiento sin empleo, que es lo que define cuántos compradores califican. Vigile si la proyección se revisa en el próximo informe de política monetaria.",
+      "image": null,
+      "snippets": [
+        {
+          "id": "bccr-proyeccion-2027-crecimiento",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-10-06",
+          "headline": "Cerca de 3,5% en promedio",
+          "body": "El BCCR prevé un crecimiento de cerca de 3,5% en promedio en 2027–2028.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "bccr",
+            "crecimiento"
+          ],
+          "source": {
+            "name": "BCCR",
+            "url": "https://www.bccr.fi.cr/cr/es/noticias/comunicados-de-prensa/por-unanimidad-la-junta-directiva-del-bccr-acordo-reducir-la-tasa-de-politica-monetaria-en-25-puntos-base-para-ubicarla-en-2,75-porciento-anual.html"
+          }
+        },
+        {
+          "id": "bccr-proyeccion-2027-tpm",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-11-26",
+          "headline": "TPM en 2,75%",
+          "body": "La Junta Directiva del BCCR redujo por unanimidad la tasa de política monetaria en 25 puntos base, a 2,75% anual.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "tpm",
+            "bccr"
+          ],
+          "source": {
+            "name": "BCCR",
+            "url": "https://www.bccr.fi.cr/cr/es/noticias/comunicados-de-prensa/por-unanimidad-la-junta-directiva-del-bccr-acordo-reducir-la-tasa-de-politica-monetaria-en-25-puntos-base-para-ubicarla-en-2,75-porciento-anual.html"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tasas-hipotecarias-bn",
+      "category": "construccion",
+      "scope": "cr",
+      "importance": 2,
+      "title": "Crédito de vivienda del BN, entre 9,75% y 13,25%",
+      "synopsis": "Un comparador muestra el crédito BN Vivienda en colones con tasa variable de 9,75% a 13,25% y plazo de hasta 360 meses, pese a una TPM de 2,75% y una Tasa Básica de 3,56%. La pregunta para quien vende vivienda en Cartago es cuánto de la baja de tasas llega a la cuota del comprador. Confirme las tasas directamente con el BN.",
+      "image": null,
+      "snippets": [
+        {
+          "id": "tasas-hipotecarias-bn-rango",
+          "kind": "number",
+          "importance": 2,
+          "published": null,
+          "headline": "9,75% a 13,25% variable",
+          "body": "Según credito.cr, con datos de noviembre de 2026, BN Vivienda en colones va de 9,75% a 13,25% variable, a hasta 360 meses.",
+          "why": "Es un comparador, no el banco; hay que confirmar con el BN.",
+          "image": null,
+          "tags": [
+            "hipotecas",
+            "bn"
+          ],
+          "source": {
+            "name": "credito.cr",
+            "url": "https://credito.cr/productos/banco-nacional-vivienda-crc"
+          }
+        },
+        {
+          "id": "tasas-hipotecarias-bn-referencia",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-11-12",
+          "headline": "Tasa Básica en 3,56%",
+          "body": "La Tasa Básica Pasiva está en 3,56% desde el 12 de noviembre de 2026, frente a 3,55% antes.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "tasa básica"
+          ],
+          "source": {
+            "name": "BCCR",
+            "url": "https://www.bccr.fi.cr/cr/es/noticias/listado-de-noticias/2026/tasa-basica-pasiva-y-tasa-efectiva-en-dolares-12-11-2026.html"
+          }
+        }
+      ]
+    },
+    {
+      "id": "albanese-ingreso",
+      "category": "politica",
+      "scope": "cr",
+      "importance": 1,
+      "title": "Costa Rica impide el ingreso de la relatora Francesca Albanese",
+      "synopsis": "La relatora de la ONU Francesca Albanese salió hacia México tras horas retenida en el aeropuerto, pese a pedidos de la embajada de Italia. No tiene efecto económico visible para quien construye en Cartago; es contexto sobre la relación del Gobierno con la comunidad internacional. Vigile reacciones diplomáticas posteriores.",
+      "image": {
+        "url": "https://www.lateja.cr/pf//resources/la-teja/fallback-promo-image-lt.png?d=839",
+        "color": "https://www.lateja.cr/pf//resources/la-teja/fallback-promo-image-lt.png?d=839",
+        "alt": "Costa Rica impide el ingreso de la relatora Francesca Albanese",
+        "credit": "La Teja"
+      },
+      "snippets": [
+        {
+          "id": "albanese-ingreso-salida",
+          "kind": "event",
+          "importance": 1,
+          "published": "2026-11-28",
+          "headline": "Sale hacia México",
+          "body": "Albanese salió el sábado hacia México después de horas retenida en el aeropuerto.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "onu",
+            "política exterior"
+          ],
+          "source": {
+            "name": "La Teja",
+            "url": "https://www.lateja.cr/"
+          }
+        },
+        {
+          "id": "albanese-ingreso-italia",
+          "kind": "fact",
+          "importance": 1,
+          "published": null,
+          "headline": "Italia pidió su ingreso",
+          "body": "La embajada de Italia había pedido varias veces que la dejaran entrar.",
+          "why": null,
+          "image": {
+            "url": "https://elmundo.cr/wp-content/uploads/2023/07/Mario-Quiros-analista-1024x768.jpg",
+            "color": "https://elmundo.cr/wp-content/uploads/2023/07/Mario-Quiros-analista-1024x768.jpg",
+            "alt": "Italia pidió su ingreso",
+            "credit": "El Mundo CR"
+          },
+          "tags": [
+            "italia"
+          ],
+          "source": {
+            "name": "El Mundo CR",
+            "url": "https://elmundo.cr/"
+          }
+        },
+        {
+          "id": "albanese-ingreso-arias",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-28",
+          "headline": "Óscar Arias critica",
+          "body": "El expresidente Óscar Arias criticó la política exterior del Gobierno.",
+          "why": null,
+          "image": {
+            "url": "https://acontecer.co.cr/wp-content/uploads/2026/06/ACONTECER-MATUTINO.webp",
+            "color": "https://acontecer.co.cr/wp-content/uploads/2026/06/ACONTECER-MATUTINO.webp",
+            "alt": "Óscar Arias critica",
+            "credit": "Acontecer"
+          },
+          "tags": [
+            "política exterior"
+          ],
+          "source": {
+            "name": "Acontecer",
+            "url": "https://acontecer.co.cr/acontecer-matutino/acontecer-matutino-sabado-28-de-noviembre-de-2026"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cacco-informes",
+      "category": "construccion",
+      "scope": "cr",
+      "importance": 1,
+      "title": "Diputado pide informes técnicos sobre la obra del CACCO",
+      "synopsis": "Un diputado del PLN pidió informes técnicos y una inspección de la construcción del Centro de Alta Contención del Crimen Organizado. Es una obra pública grande cuyo control puede afectar plazos y contrataciones del Estado. Vigile si la solicitud deriva en hallazgos o atrasos.",
+      "image": {
+        "url": "https://gxtra-cr-dxtra.cdn.mediatiquepress.com/wp-content/uploads/2024/11/Diario-Extra-1280x800-1.png",
+        "color": "https://gxtra-cr-dxtra.cdn.mediatiquepress.com/wp-content/uploads/2024/11/Diario-Extra-1280x800-1.png",
+        "alt": "Diputado pide informes técnicos sobre la obra del CACCO",
+        "credit": "Diario Extra"
+      },
+      "snippets": [
+        {
+          "id": "cacco-informes-solicitud",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-28",
+          "headline": "Pide informes técnicos",
+          "body": "Un diputado del PLN pidió informes técnicos sobre la construcción del CACCO; solo se conoce el titular.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "obra pública",
+            "cacco"
+          ],
+          "source": {
+            "name": "Diario Extra",
+            "url": "https://www.diarioextra.com/ultimas-noticias/page/2/"
+          }
+        },
+        {
+          "id": "cacco-informes-inspeccion",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-28",
+          "headline": "Solicita inspección",
+          "body": "El mismo diputado solicitó una inspección de la obra.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "cacco"
+          ],
+          "source": {
+            "name": "Diario Extra",
+            "url": "https://www.diarioextra.com/ultimas-noticias/page/2/"
+          }
+        }
+      ]
+    }
+  ]
+}
