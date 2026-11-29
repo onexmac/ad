@@ -133,7 +133,13 @@
           "headline": "Sala IV ordena eliminar el recorte al FEES",
           "body": "Al resolver dos consultas legislativas facultativas, la Sala encontró vicios en el recorte de ₡8.048 millones al FEES y en los cambios que afectan al Poder Judicial, y ordenó eliminar esa modificación.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/4851/44881487835_5063d1cff4_b.jpg",
+            "color": "https://live.staticflickr.com/4851/44881487835_5063d1cff4_b.jpg",
+            "alt": "Sala IV ordena eliminar el recorte al FEES",
+            "credit": "Archivo · WIPO | OMPI · flickr · CC BY-NC-ND",
+            "stock": true
+          },
           "tags": [
             "sala iv",
             "fees",
@@ -221,7 +227,13 @@
           "headline": "Segundo debate el jueves 26, día en que vence el plazo",
           "body": "Antes de la votación, la presidenta del Congreso, Yara Jiménez, debe emitir una resolución para acatar los fallos.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/4839/45070832524_673255f013_b.jpg",
+            "color": "https://live.staticflickr.com/4839/45070832524_673255f013_b.jpg",
+            "alt": "Segundo debate el jueves 26, día en que vence el plazo",
+            "credit": "Archivo · WIPO | OMPI · flickr · CC BY-NC-ND",
+            "stock": true
+          },
           "tags": [
             "asamblea",
             "plazo"
@@ -231,7 +243,8 @@
             "url": "https://crhoy.com/nacionales/sala-iv-ordena-eliminar-recorte-de-%E2%82%A18-048-millones-al-fees-del-presupuesto-extraordinario/"
           }
         }
-      ]
+      ],
+      "imageQuery": "Costa Rica Supreme Court building"
     },
     {
       "id": "presupuesto-2027-segundo-debate",
@@ -255,7 +268,13 @@
           "headline": "Sesión convocada para el domingo 29 en la tarde",
           "body": "La presidenta del Congreso, Yara Jiménez, convocó al Plenario para votar el Presupuesto 2027 en segundo debate.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7733/17208301764_44456ab232_b.jpg",
+            "color": "https://live.staticflickr.com/7733/17208301764_44456ab232_b.jpg",
+            "alt": "Sesión convocada para el domingo 29 en la tarde",
+            "credit": "Archivo · US Mission Geneva · flickr · CC BY-ND",
+            "stock": true
+          },
           "tags": [
             "presupuesto 2027",
             "asamblea"
@@ -273,7 +292,13 @@
           "headline": "Disposiciones eliminadas sin detallar",
           "body": "El resumen indica que Jiménez ordenó eliminar disposiciones del plan de gastos, pero no explica cuáles. Es una sola fuente y falta verificar.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7474/26883911261_cebec590d3_b.jpg",
+            "color": "https://live.staticflickr.com/7474/26883911261_cebec590d3_b.jpg",
+            "alt": "Disposiciones eliminadas sin detallar",
+            "credit": "Archivo · The Lutheran World Federation · flickr · CC BY-NC-ND",
+            "stock": true
+          },
           "tags": [
             "presupuesto 2027",
             "verificar"
@@ -283,7 +308,8 @@
             "url": "https://acontecer.co.cr/acontecer-matutino/acontecer-matutino-miercoles-25-de-noviembre-de-2026"
           }
         }
-      ]
+      ],
+      "imageQuery": "Costa Rica Legislative Assembly plenary"
     },
     {
       "id": "aranceles-eeuu-ronda",
@@ -307,7 +333,13 @@
           "headline": "15 socios en la lista; Costa Rica no aparece",
           "body": "China, Brasil, la UE, India, Japón, Bangladesh, Camboya, Indonesia, Corea del Sur, Malasia, Singapur, Suiza, Taiwán, Tailandia y Vietnam. México y Noruega fueron investigados pero quedaron fuera; otras fuentes hablan de 14 socios.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7447/13998348757_d26e592741_b.jpg",
+            "color": "https://live.staticflickr.com/7447/13998348757_d26e592741_b.jpg",
+            "alt": "15 socios en la lista; Costa Rica no aparece",
+            "credit": "Archivo · Sky Noir · flickr · CC BY-NC",
+            "stock": true
+          },
           "tags": [
             "aranceles",
             "eeuu",
@@ -394,7 +426,13 @@
           "headline": "Costa Rica sigue con 12,5 % desde julio",
           "body": "El arancel viene de otra investigación 301, sobre trabajo forzoso; café, piña, banano y jugo de naranja siguen exentos.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3197/2694767229_f76165bcfd_b.jpg",
+            "color": "https://live.staticflickr.com/3197/2694767229_f76165bcfd_b.jpg",
+            "alt": "Costa Rica sigue con 12,5 % desde julio",
+            "credit": "Archivo · country_boy_shane · flickr · CC BY-ND",
+            "stock": true
+          },
           "tags": [
             "costa rica",
             "aranceles"
@@ -404,7 +442,8 @@
             "url": "https://semanariouniversidad.com/pais/estados-unidos-le-sube-aranceles-a-costa-rica-al-125-por-no-tener-prohibiciones-vinculada-al-trabajo-forzoso/"
           }
         }
-      ]
+      ],
+      "imageQuery": "steel beams warehouse"
     },
     {
       "id": "dolar-minimo",
@@ -428,7 +467,13 @@
           "headline": "Compra ₡441,10, venta ₡446,30",
           "body": "Es el tipo de cambio de referencia del BCCR para este miércoles 25 de noviembre.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7445/13648468785_59f79fe52f_b.jpg",
+            "color": "https://live.staticflickr.com/7445/13648468785_59f79fe52f_b.jpg",
+            "alt": "Compra ₡441,10, venta ₡446,30",
+            "credit": "Archivo · ChristinaT · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "tipo de cambio",
             "bccr"
@@ -446,7 +491,13 @@
           "headline": "Venta de ayer: ₡445,20",
           "body": "La venta subió ₡1,10 en un día, un movimiento chico que no cambia la tendencia.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/49/164143244_6796b124c6_b.jpg",
+            "color": "https://live.staticflickr.com/49/164143244_6796b124c6_b.jpg",
+            "alt": "Venta de ayer: ₡445,20",
+            "credit": "Archivo · Runs With Scissors · flickr · CC BY-NC",
+            "stock": true
+          },
           "tags": [
             "tipo de cambio"
           ],
@@ -455,7 +506,8 @@
             "url": null
           }
         }
-      ]
+      ],
+      "imageQuery": "US dollar bills Costa Rican colones"
     },
     {
       "id": "desempleo-cantones-icn",
@@ -479,7 +531,13 @@
           "headline": "154.736 desempleados, 20.276 más en un año",
           "body": "Dato de la Encuesta Continua de Empleo del INEC para el tercer trimestre de 2026.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/701/22719079004_30df869c82_b.jpg",
+            "color": "https://live.staticflickr.com/701/22719079004_30df869c82_b.jpg",
+            "alt": "154.736 desempleados, 20.276 más en un año",
+            "credit": "Archivo · Neil. Moralee · flickr · CC BY-NC-ND",
+            "stock": true
+          },
           "tags": [
             "empleo",
             "inec"
@@ -497,7 +555,13 @@
           "headline": "Suben a la vez desempleados y tasa",
           "body": "Es la primera vez en más de cinco años que el número de desempleados y la tasa de desempleo suben al mismo tiempo de forma significativa.",
           "why": "Señal de enfriamiento que afecta capacidad de compra y aprobación de créditos.",
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7009/6758757633_e712811baa_b.jpg",
+            "color": "https://live.staticflickr.com/7009/6758757633_e712811baa_b.jpg",
+            "alt": "Suben a la vez desempleados y tasa",
+            "credit": "Archivo · USDAgov · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "empleo",
             "vivienda"
@@ -515,7 +579,13 @@
           "headline": "Región Central: 52,5 % de ocupación",
           "body": "La región Central tiene 1.414.938 ocupados de un total nacional de 2.210.329.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7065/6903608625_5d036f230c_b.jpg",
+            "color": "https://live.staticflickr.com/7065/6903608625_5d036f230c_b.jpg",
+            "alt": "Región Central: 52,5 % de ocupación",
+            "credit": "Archivo · Marc_Smith · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "empleo",
             "region central"
@@ -533,7 +603,13 @@
           "headline": "Indicador para 82 cantones",
           "body": "El Índice de Competitividad Nacional 2026 incluye el desempleo por cantón; el dato de Cartago no apareció en el texto revisado.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/5241/5301601150_408b38c4cb_b.jpg",
+            "color": "https://live.staticflickr.com/5241/5301601150_408b38c4cb_b.jpg",
+            "alt": "Indicador para 82 cantones",
+            "credit": "Archivo · Alan Stanton · flickr · CC BY-SA",
+            "stock": true
+          },
           "tags": [
             "icn",
             "cartago"
@@ -543,7 +619,8 @@
             "url": "https://www.nacion.com/economia/cantones-fuera-del-gam-lideran-en-menor-desempleo/LCODNDV2YVBKXHIHWLQ4HHQXG4/story/"
           }
         }
-      ]
+      ],
+      "imageQuery": "unemployed people job line"
     },
     {
       "id": "ormuz-petroleo-fletes",
@@ -567,7 +644,13 @@
           "headline": "Brent en US$92,1 a media tarde europea",
           "body": "Moncloa.com lo reporta a las 17:08 de España; no es un cierre y otras fuentes dan cifras que no cuadran.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7137/7118994707_59d2b158fc_b.jpg",
+            "color": "https://live.staticflickr.com/7137/7118994707_59d2b158fc_b.jpg",
+            "alt": "Brent en US$92,1 a media tarde europea",
+            "credit": "Archivo · wbaiv · flickr · CC BY-SA",
+            "stock": true
+          },
           "tags": [
             "petroleo",
             "brent"
@@ -585,7 +668,13 @@
           "headline": "Último cierre confirmado: US$91,40",
           "body": "Cierre del Brent del martes 24 de noviembre.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8297/7775151552_df66fbe4b7_b.jpg",
+            "color": "https://live.staticflickr.com/8297/7775151552_df66fbe4b7_b.jpg",
+            "alt": "Último cierre confirmado: US$91,40",
+            "credit": "Archivo · DVIDSHUB · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "brent"
           ],
@@ -602,7 +691,13 @@
           "headline": "OPEP+ se reúne el 29 de noviembre",
           "body": "Señalado como el siguiente detonante para el precio del crudo.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8293/7775140748_69c281c2d7_b.jpg",
+            "color": "https://live.staticflickr.com/8293/7775140748_69c281c2d7_b.jpg",
+            "alt": "OPEP+ se reúne el 29 de noviembre",
+            "credit": "Archivo · DVIDSHUB · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "opep",
             "petroleo"
@@ -612,7 +707,8 @@
             "url": null
           }
         }
-      ]
+      ],
+      "imageQuery": "Strait of Hormuz oil tanker"
     }
   ],
   "suggestions": [
@@ -638,7 +734,13 @@
           "headline": "CGR: se debilitan controles previos",
           "body": "La Contraloría dice que el proyecto debilita los controles previos, la revisión de contratos y las medidas cautelares, y niega que busque coadministrar.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Costa_Rica%2C_Investment_in_WSS_per_capita_1990-2006.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+            "color": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Costa_Rica%2C_Investment_in_WSS_per_capita_1990-2006.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+            "alt": "CGR: se debilitan controles previos",
+            "credit": "Archivo · Kerres (Talk) · Wikimedia Commons · CC BY-SA 4.0",
+            "stock": true
+          },
           "tags": [
             "contraloria",
             "refrendo"
@@ -656,7 +758,13 @@
           "headline": "Corte: 10 a favor, 1 en contra, 5 abstenciones",
           "body": "Al dictaminar que el proyecto afecta al Poder Judicial, la aprobación requeriría 38 votos.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/9/94/Nogui_Acosta_Jaen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+            "color": "https://upload.wikimedia.org/wikipedia/commons/9/94/Nogui_Acosta_Jaen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+            "alt": "Corte: 10 a favor, 1 en contra, 5 abstenciones",
+            "credit": "Archivo · Contraloría General de la República de Costa Rica · Wikimedia Commons · CC BY-SA 4.0",
+            "stock": true
+          },
           "tags": [
             "corte",
             "asamblea"
@@ -666,7 +774,8 @@
             "url": "https://www.monumental.co.cr/2026/11/24/contraloria-cuestiona-reforma-del-gobierno-que-limita-sus-competencias-y-niega-que-busque-coadministrar/"
           }
         }
-      ]
+      ],
+      "imageQuery": "Contraloria General Costa Rica"
     },
     {
       "id": "fitch-bb-plus",
@@ -690,7 +799,13 @@
           "headline": "Calificación sube a BB+",
           "body": "Fitch mantiene la perspectiva estable.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/5191/5899884048_cf0833fe01_b.jpg",
+            "color": "https://live.staticflickr.com/5191/5899884048_cf0833fe01_b.jpg",
+            "alt": "Calificación sube a BB+",
+            "credit": "Archivo · Alex E. Proimos · flickr · CC BY-NC",
+            "stock": true
+          },
           "tags": [
             "fitch",
             "deuda"
@@ -708,7 +823,13 @@
           "headline": "Deuda de 60,5 % y 61,8 % del PIB",
           "body": "Proyección para 2026 y 2027, con un déficit de 3,9 %; los ingresos crecieron 0,1 % interanual hasta setiembre.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/4151/4832787986_3ba0492ee7_b.jpg",
+            "color": "https://live.staticflickr.com/4151/4832787986_3ba0492ee7_b.jpg",
+            "alt": "Deuda de 60,5 % y 61,8 % del PIB",
+            "credit": "Archivo · wallyg · flickr · CC BY-NC-ND",
+            "stock": true
+          },
           "tags": [
             "fiscal"
           ],
@@ -717,7 +838,8 @@
             "url": "https://www.infobae.com/costa-rica/2026/11/19/fitch-eleva-la-calificacion-de-costa-rica-a-bb-y-mantiene-perspectiva-estable/"
           }
         }
-      ]
+      ],
+      "imageQuery": "Fitch Ratings sign"
     },
     {
       "id": "bccr-deficit-deuda",
@@ -741,7 +863,13 @@
           "headline": "Déficit 3,8 % y deuda 62,0 % del PIB",
           "body": "Proyección del Informe de Política Monetaria de octubre.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3429/3399281314_28c23eed69_b.jpg",
+            "color": "https://live.staticflickr.com/3429/3399281314_28c23eed69_b.jpg",
+            "alt": "Déficit 3,8 % y deuda 62,0 % del PIB",
+            "credit": "Archivo · Gerwin Filius · flickr · CC BY-NC-ND",
+            "stock": true
+          },
           "tags": [
             "bccr",
             "fiscal"
@@ -759,7 +887,13 @@
           "headline": "Intereses pasarían de 4,4 % a 4,7 % del PIB",
           "body": "El pago de intereses de la deuda aumentaría su peso en las finanzas públicas.",
           "why": "Menos espacio para obra pública.",
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3067/2760315319_b594ce7255_b.jpg",
+            "color": "https://live.staticflickr.com/3067/2760315319_b594ce7255_b.jpg",
+            "alt": "Intereses pasarían de 4,4 % a 4,7 % del PIB",
+            "credit": "Archivo · Gerwin Filius · flickr · CC BY-NC-ND",
+            "stock": true
+          },
           "tags": [
             "deuda",
             "intereses"
@@ -769,7 +903,8 @@
             "url": "https://crhoy.com/economia/aumentan-el-deficit-fiscal-y-la-deuda-del-gobierno/"
           }
         }
-      ]
+      ],
+      "imageQuery": "Central Bank of Costa Rica"
     },
     {
       "id": "inflacion-octubre",
@@ -793,7 +928,13 @@
           "headline": "0,55 % interanual en octubre",
           "body": "Segundo mes en terreno positivo, aún bajo el rango meta del BCCR de 2 % a 4 %.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3318/3454900056_7919cdd237_b.jpg",
+            "color": "https://live.staticflickr.com/3318/3454900056_7919cdd237_b.jpg",
+            "alt": "0,55 % interanual en octubre",
+            "credit": "Archivo · Alex E. Proimos · flickr · CC BY-NC",
+            "stock": true
+          },
           "tags": [
             "inflacion"
           ],
@@ -810,7 +951,13 @@
           "headline": "Diésel sube 17,4 %",
           "body": "Es uno de los rubros que más empujó el índice.",
           "why": "Pesa en fletes de materiales y maquinaria.",
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/5253/5510772784_325c3c5622_b.jpg",
+            "color": "https://live.staticflickr.com/5253/5510772784_325c3c5622_b.jpg",
+            "alt": "Diésel sube 17,4 %",
+            "credit": "Archivo · elviskennedy · flickr · CC BY-NC-ND",
+            "stock": true
+          },
           "tags": [
             "diesel",
             "costos"
@@ -820,7 +967,8 @@
             "url": "https://observador.cr/inflacion-sube-a-055-en-octubre-y-acumula-dos-meses-en-terreno-positivo/"
           }
         }
-      ]
+      ],
+      "imageQuery": "gas station fuel pump prices"
     },
     {
       "id": "cfia-intencion-construccion",
@@ -844,7 +992,13 @@
           "headline": "8.317.521 m², 12,8 % más",
           "body": "Intención de construcción entre enero y setiembre de 2026.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8465/8364983687_f266023066_b.jpg",
+            "color": "https://live.staticflickr.com/8465/8364983687_f266023066_b.jpg",
+            "alt": "8.317.521 m², 12,8 % más",
+            "credit": "Archivo · [Ananabanana] · flickr · CC BY-NC-SA",
+            "stock": true
+          },
           "tags": [
             "cfia",
             "permisos"
@@ -862,7 +1016,13 @@
           "headline": "Vivienda: 2.703.241 m², 32,5 %",
           "body": "La vivienda es la mayor parte del área tramitada; el cantón central de Heredia creció 201,9 %.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7398/9695775452_0045f64e4b_b.jpg",
+            "color": "https://live.staticflickr.com/7398/9695775452_0045f64e4b_b.jpg",
+            "alt": "Vivienda: 2.703.241 m², 32,5 %",
+            "credit": "Archivo · Knowles Gallery · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "vivienda",
             "cfia"
@@ -872,7 +1032,8 @@
             "url": "https://delfino.cr/2026/10/cfia-reporta-que-la-intencion-de-construccion-crecio-128-durante-los-primeros-nueve-meses-de-2026"
           }
         }
-      ]
+      ],
+      "imageQuery": "building construction cranes skyline"
     },
     {
       "id": "ccc-agenda-tramites",
@@ -896,7 +1057,13 @@
           "headline": "Inversión: +24 % en el semestre, +37 % fuera de la GAM",
           "body": "Dato presentado en el foro del 20 de noviembre, el mismo evento ya reportado.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/5104/5636204190_6e4a53aae0_b.jpg",
+            "color": "https://live.staticflickr.com/5104/5636204190_6e4a53aae0_b.jpg",
+            "alt": "Inversión: +24 % en el semestre, +37 % fuera de la GAM",
+            "credit": "Archivo · Daniel Beilinson · flickr · CC BY-SA",
+            "stock": true
+          },
           "tags": [
             "camara construccion",
             "inversion"
@@ -914,7 +1081,13 @@
           "headline": "Foro \"Construyendo País\", 20 de noviembre",
           "body": "La Cámara planteó una agenda de inversión e infraestructura.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/5304/5636184898_7901584c71_b.jpg",
+            "color": "https://live.staticflickr.com/5304/5636184898_7901584c71_b.jpg",
+            "alt": "Foro \"Construyendo País\", 20 de noviembre",
+            "credit": "Archivo · Daniel Beilinson · flickr · CC BY-SA",
+            "stock": true
+          },
           "tags": [
             "camara construccion"
           ],
@@ -923,7 +1096,8 @@
             "url": "https://www.vidayexito.net/negocios/construccion-plantea-agenda-de-inversion-e-infraestructura-para-costa-rica/"
           }
         }
-      ]
+      ],
+      "imageQuery": "construction permit documents"
     },
     {
       "id": "ied-zonas-francas",
@@ -947,7 +1121,13 @@
           "headline": "IED de US$2.739,6 millones",
           "body": "Crecimiento de 23,4 % en el primer semestre de 2026, según PROCOMER.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/2418/2044914881_91e096d7c0_b.jpg",
+            "color": "https://live.staticflickr.com/2418/2044914881_91e096d7c0_b.jpg",
+            "alt": "IED de US$2.739,6 millones",
+            "credit": "Archivo · Earthworm · flickr · CC BY-NC-SA",
+            "stock": true
+          },
           "tags": [
             "ied",
             "procomer"
@@ -980,7 +1160,8 @@
             "url": "https://www.infobae.com/costa-rica/2026/08/11/zonas-francas-de-costa-rica-se-desaceleran-en-2026-segun-el-banco-central/"
           }
         }
-      ]
+      ],
+      "imageQuery": "free trade zone factory"
     },
     {
       "id": "fletes-drewry-cancelaciones",
@@ -989,7 +1170,13 @@
       "importance": 1,
       "title": "Fletes bajan 3 %, pero siguen 126 % arriba del año pasado",
       "synopsis": "El índice Drewry marcó US$4.176 por contenedor de 40 pies el 19 de noviembre, 3 % menos en la semana y 126 % más que hace un año. Los insumos importados para obra siguen con flete caro. Vigilar las 10 cancelaciones de viajes de la próxima semana y el dato del jueves 26.",
-      "image": null,
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Container_ship_at_sea_off_Slapton_Sands_-_4th_June_2012_-_panoramio.jpg/1280px-Container_ship_at_sea_off_Slapton_Sands_-_4th_June_2012_-_panoramio.jpg",
+        "color": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Container_ship_at_sea_off_Slapton_Sands_-_4th_June_2012_-_panoramio.jpg/1280px-Container_ship_at_sea_off_Slapton_Sands_-_4th_June_2012_-_panoramio.jpg",
+        "alt": "Fletes bajan 3 %, pero siguen 126 % arriba del año pasado",
+        "credit": "Archivo · Forester2009 · Wikimedia Commons · CC BY-SA",
+        "stock": true
+      },
       "snippets": [
         {
           "id": "fletes-drewry-cancelaciones-indice",
@@ -999,7 +1186,13 @@
           "headline": "US$4.176 por contenedor de 40 pies",
           "body": "Baja de 3 % semanal, 126 % arriba de hace un año.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/5126/5369581593_b9e2ec903c_b.jpg",
+            "color": "https://live.staticflickr.com/5126/5369581593_b9e2ec903c_b.jpg",
+            "alt": "US$4.176 por contenedor de 40 pies",
+            "credit": "Archivo · NOAA's National Ocean Service · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "fletes",
             "drewry"
@@ -1017,7 +1210,13 @@
           "headline": "10 viajes cancelados la próxima semana",
           "body": "Frente a 4 cancelaciones esta semana.",
           "why": "Menos oferta de buques puede frenar la baja de tarifas.",
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/4096/4755758395_403170af4c_b.jpg",
+            "color": "https://live.staticflickr.com/4096/4755758395_403170af4c_b.jpg",
+            "alt": "10 viajes cancelados la próxima semana",
+            "credit": "Archivo · L2F1 · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "navieras"
           ],
@@ -1026,7 +1225,8 @@
             "url": "https://www.drewry.co.uk/supply-chain-advisors/supply-chain-expertise/world-container-index-assessed-by-drewry"
           }
         }
-      ]
+      ],
+      "imageQuery": "container ship at sea"
     },
     {
       "id": "clorotalonil-cartago",
@@ -1050,7 +1250,13 @@
           "headline": "Límite sube de 0,1 a 12-80 µg/L",
           "body": "El Ministerio de Salud elevó los límites permitidos del plaguicida en agua.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8427/7634313544_9d9984c415_b.jpg",
+            "color": "https://live.staticflickr.com/8427/7634313544_9d9984c415_b.jpg",
+            "alt": "Límite sube de 0,1 a 12-80 µg/L",
+            "credit": "Archivo · Public Herald · flickr · CC BY-NC-ND",
+            "stock": true
+          },
           "tags": [
             "agua",
             "cartago"
@@ -1068,7 +1274,13 @@
           "headline": "IRET-UNA y TEC cuestionan el cálculo",
           "body": "Ambas instituciones ponen en duda la base técnica del nuevo límite.",
           "why": "Puede afectar la disponibilidad de agua para proyectos nuevos en la zona.",
-          "image": null,
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/9/95/Indian_Springs%2C_Nevada_-_DPLA_-_f56d2e857fd62dbb2a396b2d2cd1e7ec.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+            "color": "https://upload.wikimedia.org/wikipedia/commons/9/95/Indian_Springs%2C_Nevada_-_DPLA_-_f56d2e857fd62dbb2a396b2d2cd1e7ec.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+            "alt": "IRET-UNA y TEC cuestionan el cálculo",
+            "credit": "Archivo · Federal Civil Defense Administration. Region I. 1951-1958; United States. Air Force · Wikimedia Commons · Public domain",
+            "stock": true
+          },
           "tags": [
             "agua",
             "disponibilidad"
@@ -1078,7 +1290,8 @@
             "url": "https://www.teletica.com/reportajes/un-quimico-que-sigue-dejando-rastros-en-cartago_421658"
           }
         }
-      ]
+      ],
+      "imageQuery": "water spring contamination testing"
     },
     {
       "id": "cartago-municipalidad-cgr",
@@ -1102,7 +1315,13 @@
           "headline": "Una de dos con calificación máxima",
           "body": "La Municipalidad de Cartago alcanzó la nota más alta del índice de la Contraloría.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3035/3001203196_c029522a48_b.jpg",
+            "color": "https://live.staticflickr.com/3035/3001203196_c029522a48_b.jpg",
+            "alt": "Una de dos con calificación máxima",
+            "credit": "Archivo · JetPunk.com · flickr · CC BY-SA",
+            "stock": true
+          },
           "tags": [
             "cartago",
             "municipalidad"
@@ -1120,7 +1339,13 @@
           "headline": "Índice de gestión de la Contraloría",
           "body": "La CGR evalúa a las municipalidades del país con este índice.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/44/402233062_89024b13ce_b.jpg",
+            "color": "https://live.staticflickr.com/44/402233062_89024b13ce_b.jpg",
+            "alt": "Índice de gestión de la Contraloría",
+            "credit": "Archivo · thombo2 · flickr · CC BY-NC-SA",
+            "stock": true
+          },
           "tags": [
             "contraloria"
           ],
@@ -1129,7 +1354,8 @@
             "url": "https://www.infobae.com/costa-rica/2026/11/07/cartago-destaca-como-una-de-las-dos-municipalidades-de-costa-rica-en-alcanzar-la-maxima-calificacion-de-la-contraloria/"
           }
         }
-      ]
+      ],
+      "imageQuery": "Cartago city hall Costa Rica"
     },
     {
       "id": "uber-ley-plataformas",
@@ -1153,7 +1379,13 @@
           "headline": "Tarifas se duplicarían, según Uber",
           "body": "Es la posición de la empresa, no un dato verificado.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/5794/23554207726_86bcbcc4d2_b.jpg",
+            "color": "https://live.staticflickr.com/5794/23554207726_86bcbcc4d2_b.jpg",
+            "alt": "Tarifas se duplicarían, según Uber",
+            "credit": "Archivo · Majiscup Paper Cup 紙コップ美術館 · flickr · CC BY-NC-ND",
+            "stock": true
+          },
           "tags": [
             "uber",
             "plataformas"
@@ -1171,7 +1403,13 @@
           "headline": "Ley de plataformas en discusión",
           "body": "El proyecto regularía el transporte por aplicaciones.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/5666/23081609439_987ac0de1d_b.jpg",
+            "color": "https://live.staticflickr.com/5666/23081609439_987ac0de1d_b.jpg",
+            "alt": "Ley de plataformas en discusión",
+            "credit": "Archivo · sybersquad · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "asamblea",
             "transporte"
@@ -1181,7 +1419,8 @@
             "url": "https://acontecer.co.cr/acontecer-matutino/acontecer-matutino-miercoles-25-de-noviembre-de-2026"
           }
         }
-      ]
+      ],
+      "imageQuery": "Uber app smartphone car"
     },
     {
       "id": "defensora-investigacion",
@@ -1205,7 +1444,13 @@
           "headline": "Comisión investigadora conformada",
           "body": "La investigación surge por la visita de Cruickshank al CACCO.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/6145/6005428102_37dd9e52c1_b.jpg",
+            "color": "https://live.staticflickr.com/6145/6005428102_37dd9e52c1_b.jpg",
+            "alt": "Comisión investigadora conformada",
+            "credit": "Archivo · Asamblea Nacional del Ecuador · flickr · CC BY-SA",
+            "stock": true
+          },
           "tags": [
             "defensoria",
             "asamblea"
@@ -1223,7 +1468,13 @@
           "headline": "Podría terminar en destitución",
           "body": "El proceso abre la posibilidad de remover a la defensora.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/6122/6005437190_1438398a73_b.jpg",
+            "color": "https://live.staticflickr.com/6122/6005437190_1438398a73_b.jpg",
+            "alt": "Podría terminar en destitución",
+            "credit": "Archivo · Asamblea Nacional del Ecuador · flickr · CC BY-SA",
+            "stock": true
+          },
           "tags": [
             "defensoria"
           ],
@@ -1232,7 +1483,8 @@
             "url": "https://www.infobae.com/costa-rica/2026/11/24/asamblea-legislativa-de-costa-rica-conforma-comision-para-investigar-a-defensora-de-los-habitantes-tras-polemica-visita-al-cacco/"
           }
         }
-      ]
+      ],
+      "imageQuery": "Angie Cruickshank ombudsman"
     },
     {
       "id": "nvidia-huang-trump",
@@ -1256,7 +1508,13 @@
           "headline": "Mención de pasada en CNN Español",
           "body": "La nota sobre aranceles menciona que Trump se atribuye la restitución de Huang.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/5810/21134663472_c11bc28666_b.jpg",
+            "color": "https://live.staticflickr.com/5810/21134663472_c11bc28666_b.jpg",
+            "alt": "Mención de pasada en CNN Español",
+            "credit": "Archivo · Michael Vadon · flickr · CC BY-SA",
+            "stock": true
+          },
           "tags": [
             "nvidia",
             "ia"
@@ -1274,7 +1532,13 @@
           "headline": "Pendiente de confirmar",
           "body": "No apareció en otras fuentes revisadas.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/625/20958683629_229f177c91_b.jpg",
+            "color": "https://live.staticflickr.com/625/20958683629_229f177c91_b.jpg",
+            "alt": "Pendiente de confirmar",
+            "credit": "Archivo · Michael Vadon · flickr · CC BY-SA",
+            "stock": true
+          },
           "tags": [
             "verificar"
           ],
@@ -1283,7 +1547,8 @@
             "url": "https://cnnespanol.cnn.com/2026/11/25/eeuu/trump-china-nueva-ronda-aranceles-trax"
           }
         }
-      ]
+      ],
+      "imageQuery": "Jensen Huang Donald Trump"
     }
   ]
 }

@@ -81,7 +81,13 @@
           "headline": "Cuarto mínimo histórico seguido en Monex",
           "body": "El lunes 23 el dólar volvió a romper su mínimo histórico en Monex, el cuarto seguido desde el miércoles 18. En noviembre acumula una caída de ¢8,53 (1,9 %) y en el año, de 10,8 %.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7445/13648468785_59f79fe52f_b.jpg",
+            "color": "https://live.staticflickr.com/7445/13648468785_59f79fe52f_b.jpg",
+            "alt": "Cuarto mínimo histórico seguido en Monex",
+            "credit": "Archivo · ChristinaT · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "tipo de cambio",
             "monex"
@@ -122,7 +128,13 @@
           "headline": "BCCR: más de $316 millones en compras en noviembre",
           "body": "El BCCR superó los $316 millones en compras para estabilizar el tipo de cambio, su nivel mensual más alto de 2026. Aparte, compró $331,5 millones para el sector público no bancario.",
           "why": "El banco está frenando la caída, pero no la está revirtiendo.",
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/49/164143244_6796b124c6_b.jpg",
+            "color": "https://live.staticflickr.com/49/164143244_6796b124c6_b.jpg",
+            "alt": "BCCR: más de $316 millones en compras en noviembre",
+            "credit": "Archivo · Runs With Scissors · flickr · CC BY-NC",
+            "stock": true
+          },
           "tags": [
             "bccr",
             "tipo de cambio"
@@ -178,7 +190,8 @@
             "url": "https://www.nacion.com/economia/indicadores/tipo-de-cambio-del-dolar-miercoles-30-de-agosto/PXD4E7KMCFFHVP2L4ULJYU5Y6I/story/"
           }
         }
-      ]
+      ],
+      "imageQuery": "US dollar bills Costa Rican colones"
     },
     {
       "id": "ormuz-petroleo-fletes",
@@ -202,7 +215,13 @@
           "headline": "Brent en US$87,10, mínimo desde agosto",
           "body": "El lunes el Brent tocó US$87,10 en la sesión (−3,17 %) tras cerrar el viernes en US$92,57; el WTI bajó a US$80,30. Esta mañana bajaba 0,8 %, a US$88,62.",
           "why": "Las fuentes difieren en la fecha del mínimo previo: 25 o 27 de agosto.",
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7137/7118994707_59d2b158fc_b.jpg",
+            "color": "https://live.staticflickr.com/7137/7118994707_59d2b158fc_b.jpg",
+            "alt": "Brent en US$87,10, mínimo desde agosto",
+            "credit": "Archivo · wbaiv · flickr · CC BY-SA",
+            "stock": true
+          },
           "tags": [
             "petróleo",
             "brent"
@@ -243,7 +262,13 @@
           "headline": "JPMorgan prevé petróleo en la parte alta de US$70",
           "body": "JPMorgan, citado por Reuters, espera que los futuros bajen a la parte alta de los US$70 en el primer semestre de 2027 por exceso de oferta.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8297/7775151552_df66fbe4b7_b.jpg",
+            "color": "https://live.staticflickr.com/8297/7775151552_df66fbe4b7_b.jpg",
+            "alt": "JPMorgan prevé petróleo en la parte alta de US$70",
+            "credit": "Archivo · DVIDSHUB · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "petróleo",
             "pronóstico"
@@ -285,7 +310,13 @@
           "headline": "Contenedor de 40 pies: US$4.176",
           "body": "El índice Drewry bajó 3 % el 19 de noviembre, a US$4.176 por contenedor de 40 pies, y la firma espera más bajas.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8293/7775140748_69c281c2d7_b.jpg",
+            "color": "https://live.staticflickr.com/8293/7775140748_69c281c2d7_b.jpg",
+            "alt": "Contenedor de 40 pies: US$4.176",
+            "credit": "Archivo · DVIDSHUB · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "fletes",
             "drewry"
@@ -295,7 +326,8 @@
             "url": "https://www.drewry.co.uk/supply-chain-advisors/supply-chain-expertise/world-container-index-assessed-by-drewry"
           }
         }
-      ]
+      ],
+      "imageQuery": "Strait of Hormuz oil tanker"
     },
     {
       "id": "ccc-agenda-tramites",
@@ -319,7 +351,13 @@
           "headline": "Encuentro \"Construyendo País\"",
           "body": "La Cámara Costarricense de la Construcción reunió a representantes públicos y privados en \"Construyendo País: una agenda para el desarrollo\". No se confirmó qué autoridades asistieron.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/5104/5636204190_6e4a53aae0_b.jpg",
+            "color": "https://live.staticflickr.com/5104/5636204190_6e4a53aae0_b.jpg",
+            "alt": "Encuentro \"Construyendo País\"",
+            "credit": "Archivo · Daniel Beilinson · flickr · CC BY-SA",
+            "stock": true
+          },
           "tags": [
             "ccc",
             "trámites"
@@ -337,7 +375,13 @@
           "headline": "Agua y trámites en la mesa",
           "body": "Se discutió competitividad, vivienda, infraestructura, agua y trámites, además del aporte del sector a la economía.",
           "why": "Son los dos cuellos de botella que más atrasan un proyecto de vivienda.",
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/5304/5636184898_7901584c71_b.jpg",
+            "color": "https://live.staticflickr.com/5304/5636184898_7901584c71_b.jpg",
+            "alt": "Agua y trámites en la mesa",
+            "credit": "Archivo · Daniel Beilinson · flickr · CC BY-SA",
+            "stock": true
+          },
           "tags": [
             "agua",
             "vivienda",
@@ -356,7 +400,13 @@
           "headline": "Estudio de CEFSA sobre tramitología",
           "body": "La base fue el estudio \"El sector construcción en Costa Rica: importancia e impacto de la tramitología\", de CEFSA, complementado con mesas de trabajo de la CCC. Sus cifras no se encontraron.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/52084277869_21ac237624_b.jpg",
+            "color": "https://live.staticflickr.com/65535/52084277869_21ac237624_b.jpg",
+            "alt": "Estudio de CEFSA sobre tramitología",
+            "credit": "Archivo · KyllerCG · flickr · CC BY-NC-SA",
+            "stock": true
+          },
           "tags": [
             "cefsa",
             "trámites"
@@ -374,7 +424,13 @@
           "headline": "Volio: \"que esas decisiones se conviertan en obras\"",
           "body": "Alfredo Volio, presidente de la CCC: \"Nuestro trabajo, el de todos los que estamos aquí, es que esas decisiones se conviertan en obras\".",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/5182/5635595399_7470867e05_b.jpg",
+            "color": "https://live.staticflickr.com/5182/5635595399_7470867e05_b.jpg",
+            "alt": "Volio: \"que esas decisiones se conviertan en obras\"",
+            "credit": "Archivo · Daniel Beilinson · flickr · CC BY-SA",
+            "stock": true
+          },
           "tags": [
             "ccc"
           ],
@@ -383,7 +439,8 @@
             "url": "https://delfino.cr/2026/11/camara-costarricense-de-la-construccion-reune-a-autoridades-y-sector-privado-para-trazar-una-agenda-de-desarrollo-para"
           }
         }
-      ]
+      ],
+      "imageQuery": "construction permit documents"
     },
     {
       "id": "ley-plataformas-uber",
@@ -407,7 +464,13 @@
           "headline": "Uber: costo hasta el doble",
           "body": "Uber advirtió que el proyecto de ley para regular las plataformas digitales de transporte subiría el costo de sus servicios en Costa Rica hasta el doble.",
           "why": "Es la posición de una parte interesada.",
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7321/8862976586_1782d92855_b.jpg",
+            "color": "https://live.staticflickr.com/7321/8862976586_1782d92855_b.jpg",
+            "alt": "Uber: costo hasta el doble",
+            "credit": "Archivo · afagen · flickr · CC BY-NC-SA",
+            "stock": true
+          },
           "tags": [
             "uber",
             "plataformas"
@@ -425,7 +488,13 @@
           "headline": "Sin expediente ni etapa confirmados",
           "body": "No se encontró el número de expediente, la etapa del proyecto ni la respuesta de diputados o del Ejecutivo.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/4579/38347850626_7ba754b051_b.jpg",
+            "color": "https://live.staticflickr.com/4579/38347850626_7ba754b051_b.jpg",
+            "alt": "Sin expediente ni etapa confirmados",
+            "credit": "Archivo · Onasill ~ Bill · flickr · CC BY-NC-SA",
+            "stock": true
+          },
           "tags": [
             "asamblea",
             "plataformas"
@@ -435,7 +504,8 @@
             "url": "https://acontecer.co.cr/acontecer-matutino/acontecer-matutino-martes-24-de-noviembre-de-2026"
           }
         }
-      ]
+      ],
+      "imageQuery": "Uber driver car"
     },
     {
       "id": "comercio-exterior-giro",
@@ -459,7 +529,13 @@
           "headline": "Acuerdo N.º 114-P frenó el viaje",
           "body": "Con el Acuerdo N.º 114-P, del 26 de octubre, la presidenta impidió que Indiana Trejos viajara a Europa un día antes de salir; el 28 de octubre la destituyó y archivó la adhesión al CPTPP.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/2834/10861113784_20f91eedd6_b.jpg",
+            "color": "https://live.staticflickr.com/2834/10861113784_20f91eedd6_b.jpg",
+            "alt": "Acuerdo N.º 114-P frenó el viaje",
+            "credit": "Archivo · elycefeliz · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "comex",
             "cptpp"
@@ -500,7 +576,13 @@
           "headline": "Gamboa asume Comex",
           "body": "El vicepresidente Francisco Gamboa asumió Comex el 20 de noviembre sin dejar la vicepresidencia.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/2730/4243740034_3d8ac5aabb_b.jpg",
+            "color": "https://live.staticflickr.com/2730/4243740034_3d8ac5aabb_b.jpg",
+            "alt": "Gamboa asume Comex",
+            "credit": "Archivo · Frank Kehren · flickr · CC BY-NC-ND",
+            "stock": true
+          },
           "tags": [
             "comex"
           ],
@@ -517,7 +599,13 @@
           "headline": "Arancel de EE. UU. sigue en 12,5 %",
           "body": "El arancel de 12,5 % de EE. UU. sigue vigente y no se anunció cambio de política comercial.",
           "why": "Afecta a exportadores y zonas francas, motores de empleo y demanda de vivienda.",
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/6046/6859400894_2d5ba7fe82_b.jpg",
+            "color": "https://live.staticflickr.com/6046/6859400894_2d5ba7fe82_b.jpg",
+            "alt": "Arancel de EE. UU. sigue en 12,5 %",
+            "credit": "Archivo · roy.luck · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "aranceles",
             "ee. uu."
@@ -527,7 +615,8 @@
             "url": "https://ticotimes.net/2026/11/20/francisco-gamboa-costa-rica-trade-minister-cptpp"
           }
         }
-      ]
+      ],
+      "imageQuery": "Costa Rica export port"
     }
   ],
   "suggestions": [
@@ -553,7 +642,13 @@
           "headline": "Déficit de ¢1,276 billones a septiembre",
           "body": "Los ingresos tributarios bajaron 0,3 % y el déficit financiero llegó a ¢1,276 billones, 2,4 % del PIB.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/5665/23022721523_758f3a851d_b.jpg",
+            "color": "https://live.staticflickr.com/5665/23022721523_758f3a851d_b.jpg",
+            "alt": "Déficit de ¢1,276 billones a septiembre",
+            "credit": "Archivo · CGIAR Climate · flickr · CC BY-NC-SA",
+            "stock": true
+          },
           "tags": [
             "fiscal",
             "hacienda"
@@ -586,7 +681,8 @@
             "url": "https://crhoy.com/economia/aumentan-el-deficit-fiscal-y-la-deuda-del-gobierno/"
           }
         }
-      ]
+      ],
+      "imageQuery": "Costa Rica Ministry of Finance"
     },
     {
       "id": "presupuesto-extraordinario-recortes",
@@ -595,7 +691,13 @@
       "importance": 1,
       "title": "Hueco de $882 millones obliga a recortes y más deuda",
       "synopsis": "El segundo presupuesto extraordinario de 2026 recorta ₡167.968 millones netos, pide ₡187.000 millones más de deuda y pasa 10 escuelas nuevas a 2027. Menos obra pública este año implica menos licitaciones y más presión sobre tasas. Vigilar su trámite legislativo y las advertencias de la Contraloría.",
-      "image": null,
+      "image": {
+        "url": "https://live.staticflickr.com/4473/26186896429_8d0b5c4eac_b.jpg",
+        "color": "https://live.staticflickr.com/4473/26186896429_8d0b5c4eac_b.jpg",
+        "alt": "Hueco de $882 millones obliga a recortes y más deuda",
+        "credit": "Archivo · UK Prime Minister · flickr · CC BY-NC-ND",
+        "stock": true
+      },
       "snippets": [
         {
           "id": "presupuesto-extraordinario-recortes-cifras",
@@ -605,7 +707,13 @@
           "headline": "Recorte neto de ₡167.968 millones",
           "body": "El presupuesto extraordinario recorta ₡167.968 millones netos y pide ₡187.000 millones más de deuda; la plata de 10 escuelas nuevas pasa a 2027.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8417/8924214051_45c0ca8b81_b.jpg",
+            "color": "https://live.staticflickr.com/8417/8924214051_45c0ca8b81_b.jpg",
+            "alt": "Recorte neto de ₡167.968 millones",
+            "credit": "Archivo · School for Kids in Laos · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "presupuesto",
             "deuda"
@@ -623,7 +731,13 @@
           "headline": "Contraloría: peor deterioro desde 2020",
           "body": "La Contraloría advirtió que sería el mayor deterioro fiscal desde 2020.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/4461/26186903119_d0c7cbb0e4_b.jpg",
+            "color": "https://live.staticflickr.com/4461/26186903119_d0c7cbb0e4_b.jpg",
+            "alt": "Contraloría: peor deterioro desde 2020",
+            "credit": "Archivo · UK Prime Minister · flickr · CC BY-NC-ND",
+            "stock": true
+          },
           "tags": [
             "contraloría",
             "fiscal"
@@ -633,7 +747,8 @@
             "url": "https://ticotimes.net/2026/10/19/costa-rica-882-million-revenue-shortfall-budget-cuts"
           }
         }
-      ]
+      ],
+      "imageQuery": "school construction site"
     },
     {
       "id": "inflacion-positiva",
@@ -657,7 +772,13 @@
           "headline": "0,55 % interanual en octubre",
           "body": "La inflación llegó a 0,55 % interanual, segundo mes positivo después de 16 negativos.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/5303/5690658234_b46689f6f5_b.jpg",
+            "color": "https://live.staticflickr.com/5303/5690658234_b46689f6f5_b.jpg",
+            "alt": "0,55 % interanual en octubre",
+            "credit": "Archivo · Tate Nations · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "inflación",
             "inec"
@@ -675,7 +796,13 @@
           "headline": "Combustibles y transporte empujan",
           "body": "El alza la explican sobre todo combustibles y transporte.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/2264/2422097514_230b1d6d5a_b.jpg",
+            "color": "https://live.staticflickr.com/2264/2422097514_230b1d6d5a_b.jpg",
+            "alt": "Combustibles y transporte empujan",
+            "credit": "Archivo · Andy Bilodeau · flickr · CC BY-NC-SA",
+            "stock": true
+          },
           "tags": [
             "inflación",
             "combustibles"
@@ -685,7 +812,8 @@
             "url": "https://observador.cr/inflacion-sube-a-055-en-octubre-y-acumula-dos-meses-en-terreno-positivo/"
           }
         }
-      ]
+      ],
+      "imageQuery": "gas station prices sign"
     },
     {
       "id": "cfia-construccion-crece",
@@ -709,7 +837,13 @@
           "headline": "8.317.521 m², +12,8 %",
           "body": "Se registraron 8.317.521 m² de intención de construcción ante el CFIA de enero a septiembre; la vivienda suma 2.703.241 m² (32,5 %).",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7298/10672141273_41a1790044_b.jpg",
+            "color": "https://live.staticflickr.com/7298/10672141273_41a1790044_b.jpg",
+            "alt": "8.317.521 m², +12,8 %",
+            "credit": "Archivo · MTAPhotos · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "cfia",
             "vivienda"
@@ -727,7 +861,13 @@
           "headline": "Industria y urbanismo: 78,6 % del crecimiento",
           "body": "Las obras industriales y urbanísticas explican el 78,6 % del crecimiento.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/2721/4113130823_80845ae739_b.jpg",
+            "color": "https://live.staticflickr.com/2721/4113130823_80845ae739_b.jpg",
+            "alt": "Industria y urbanismo: 78,6 % del crecimiento",
+            "credit": "Archivo · Gareth1953 All Right Now · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "cfia",
             "industria"
@@ -745,7 +885,13 @@
           "headline": "Crecen 52 de 84 cantones",
           "body": "Crecieron 52 de los 84 cantones; Heredia central subió 201,9 %.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/2598/5789195635_299f2a652b_b.jpg",
+            "color": "https://live.staticflickr.com/2598/5789195635_299f2a652b_b.jpg",
+            "alt": "Crecen 52 de 84 cantones",
+            "credit": "Archivo · seier+seier · flickr · CC BY-NC",
+            "stock": true
+          },
           "tags": [
             "cfia",
             "cantones"
@@ -755,7 +901,8 @@
             "url": "https://delfino.cr/2026/10/cfia-reporta-que-la-intencion-de-construccion-crecio-128-durante-los-primeros-nueve-meses-de-2026"
           }
         }
-      ]
+      ],
+      "imageQuery": "industrial warehouse construction"
     },
     {
       "id": "ied-zonas-francas",
@@ -779,7 +926,13 @@
           "headline": "IED de $2.739,6 millones, +23,4 %",
           "body": "La inversión extranjera directa creció 23,4 % en el primer semestre y aumentó la que llega a zonas francas fuera de la Gran Área Metropolitana.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/2418/2044914881_91e096d7c0_b.jpg",
+            "color": "https://live.staticflickr.com/2418/2044914881_91e096d7c0_b.jpg",
+            "alt": "IED de $2.739,6 millones, +23,4 %",
+            "credit": "Archivo · Earthworm · flickr · CC BY-NC-SA",
+            "stock": true
+          },
           "tags": [
             "inversión",
             "zonas francas"
@@ -812,7 +965,8 @@
             "url": "https://crhoy.com/economia/economia-costarricense-terminara-2026-con-menor-impulso/"
           }
         }
-      ]
+      ],
+      "imageQuery": "free trade zone factory"
     },
     {
       "id": "acero-mundial",
@@ -821,7 +975,13 @@
       "importance": 1,
       "title": "El acero laminado sube 69,6 % en un año",
       "synopsis": "El acero laminado en caliente cotizaba US$1.433 por tonelada el 4 de noviembre, según una fuente secundaria que sigue el precio de referencia. Contrasta con la varilla local quieta y podría trasladarse al costo de obra, aunque el colón fuerte lo amortigua. Vigilar el índice INEC de varilla.",
-      "image": null,
+      "image": {
+        "url": "https://live.staticflickr.com/65535/49084873543_37296f2408_b.jpg",
+        "color": "https://live.staticflickr.com/65535/49084873543_37296f2408_b.jpg",
+        "alt": "El acero laminado sube 69,6 % en un año",
+        "credit": "Archivo · TunnelBug · flickr · CC BY-NC",
+        "stock": true
+      },
       "snippets": [
         {
           "id": "acero-mundial-precio",
@@ -831,7 +991,13 @@
           "headline": "US$1.433 por tonelada",
           "body": "El acero laminado en caliente cotizaba US$1.433 por tonelada: +8,56 % en un mes y +69,59 % en un año.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/691/33056945016_c8da864a81_b.jpg",
+            "color": "https://live.staticflickr.com/691/33056945016_c8da864a81_b.jpg",
+            "alt": "US$1.433 por tonelada",
+            "credit": "Archivo · railfan 44 · flickr · dominio público",
+            "stock": true
+          },
           "tags": [
             "acero",
             "insumos"
@@ -849,7 +1015,13 @@
           "headline": "Dato secundario, no local",
           "body": "La cifra proviene de un contrato que sigue el precio de referencia internacional, no del mercado costarricense.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/677/33056946296_7341c9f82e_b.jpg",
+            "color": "https://live.staticflickr.com/677/33056946296_7341c9f82e_b.jpg",
+            "alt": "Dato secundario, no local",
+            "credit": "Archivo · railfan 44 · flickr · dominio público",
+            "stock": true
+          },
           "tags": [
             "acero"
           ],
@@ -858,7 +1030,8 @@
             "url": "https://es.tradingeconomics.com/commodity/hrc-steel"
           }
         }
-      ]
+      ],
+      "imageQuery": "hot rolled steel coils"
     },
     {
       "id": "gas-europeo",
@@ -867,7 +1040,13 @@
       "importance": 1,
       "title": "El gas europeo sube mientras el petróleo cae",
       "synopsis": "El gas TTF subió a unos 89 euros el 23 de noviembre por la demanda de invierno, en sentido contrario al Brent. Muestra que la baja de energía no es pareja y que el alivio en costos puede ser parcial. Vigilar si el gas presiona precios industriales en Europa.",
-      "image": null,
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Major_russian_gas_pipelines_to_europe.png",
+        "color": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Major_russian_gas_pipelines_to_europe.png",
+        "alt": "El gas europeo sube mientras el petróleo cae",
+        "credit": "Archivo · Samuel Bailey (sam.bailus@gmail.com) · Wikimedia Commons · CC BY",
+        "stock": true
+      },
       "snippets": [
         {
           "id": "gas-europeo-ttf",
@@ -877,7 +1056,13 @@
           "headline": "TTF cerca de 89 euros",
           "body": "El gas TTF subió a unos 89 euros por la demanda de invierno.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7385/13716182123_cee4c5a275_b.jpg",
+            "color": "https://live.staticflickr.com/7385/13716182123_cee4c5a275_b.jpg",
+            "alt": "TTF cerca de 89 euros",
+            "credit": "Archivo · Council of Canadians · flickr · CC BY-NC-SA",
+            "stock": true
+          },
           "tags": [
             "gas",
             "europa"
@@ -895,7 +1080,13 @@
           "headline": "Brent a la baja el mismo día",
           "body": "El mismo día el Brent caía por temor a un exceso de oferta.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/2871/13716179273_156e5dcf60_b.jpg",
+            "color": "https://live.staticflickr.com/2871/13716179273_156e5dcf60_b.jpg",
+            "alt": "Brent a la baja el mismo día",
+            "credit": "Archivo · Council of Canadians · flickr · CC BY-NC-SA",
+            "stock": true
+          },
           "tags": [
             "petróleo",
             "energía"
@@ -905,7 +1096,8 @@
             "url": "https://www.elboletin.com/el-petroleo-brent-cae-un-4-hasta-los-88-dolares-por-el-temor-a-un-exceso-de-oferta/amp/"
           }
         }
-      ]
+      ],
+      "imageQuery": "natural gas pipeline Europe"
     },
     {
       "id": "banco-mundial-pronostico",
@@ -929,7 +1121,13 @@
           "headline": "3,3 % en 2026, desde 4,5 %",
           "body": "El Banco Mundial prevé que Costa Rica crezca 3,3 % en 2026, frente a 4,5 % en 2025.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8099/8656324500_af241e4aea_b.jpg",
+            "color": "https://live.staticflickr.com/8099/8656324500_af241e4aea_b.jpg",
+            "alt": "3,3 % en 2026, desde 4,5 %",
+            "credit": "Archivo · World Bank Photo Collection · flickr · CC BY-NC-ND",
+            "stock": true
+          },
           "tags": [
             "crecimiento",
             "banco mundial"
@@ -947,7 +1145,13 @@
           "headline": "América Latina: 2,2 %",
           "body": "El crecimiento previsto sigue por encima del 2,2 % de América Latina.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/2879/10213836713_c11390cff1_b.jpg",
+            "color": "https://live.staticflickr.com/2879/10213836713_c11390cff1_b.jpg",
+            "alt": "América Latina: 2,2 %",
+            "credit": "Archivo · World Bank Photo Collection · flickr · CC BY-NC-ND",
+            "stock": true
+          },
           "tags": [
             "américa latina"
           ],
@@ -956,7 +1160,8 @@
             "url": "https://www.elfinancierocr.com/economia-y-politica/banco-mundial-preve-una-desaceleracion-economica/CQPJXDCSXFA2ZDKGGAJOJXGF3Y/story/"
           }
         }
-      ]
+      ],
+      "imageQuery": "World Bank headquarters"
     },
     {
       "id": "ley-cobros-mora",
@@ -965,7 +1170,13 @@
       "importance": 2,
       "title": "Publican ley contra abusos en cobros por mora",
       "synopsis": "La ley contra abusos en cobros por mora salió en el Alcance N.º 153 de La Gaceta del 17 de noviembre; solo se revisó el título. Puede cambiar cómo se cobran atrasos en ventas de lotes o viviendas a plazo. Vigilar el texto completo y su entrada en vigencia.",
-      "image": null,
+      "image": {
+        "url": "https://live.staticflickr.com/7373/14005074018_bebe865059_b.jpg",
+        "color": "https://live.staticflickr.com/7373/14005074018_bebe865059_b.jpg",
+        "alt": "Publican ley contra abusos en cobros por mora",
+        "credit": "Archivo · Archives Branch, USMC History Division · flickr · CC BY",
+        "stock": true
+      },
       "snippets": [
         {
           "id": "ley-cobros-mora-gaceta",
@@ -975,7 +1186,13 @@
           "headline": "Alcance N.º 153, Gaceta N.º 218",
           "body": "La ley aparece publicada en el Alcance N.º 153 de La Gaceta N.º 218 del 17 de noviembre.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3560/3671535241_1a268ed69e_b.jpg",
+            "color": "https://live.staticflickr.com/3560/3671535241_1a268ed69e_b.jpg",
+            "alt": "Alcance N.º 153, Gaceta N.º 218",
+            "credit": "Archivo · mrrobertwade (wadey) · flickr · CC BY-NC-SA",
+            "stock": true
+          },
           "tags": [
             "ley",
             "crédito"
@@ -993,7 +1210,13 @@
           "headline": "Contenido sin revisar",
           "body": "Solo se verificó el título; el contenido de la ley no se leyó.",
           "why": "Puede afectar las cláusulas de mora en ventas a plazo.",
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7034/6788643857_5a9d352f26_b.jpg",
+            "color": "https://live.staticflickr.com/7034/6788643857_5a9d352f26_b.jpg",
+            "alt": "Contenido sin revisar",
+            "credit": "Archivo · elycefeliz · flickr · CC BY-NC-ND",
+            "stock": true
+          },
           "tags": [
             "ventas a plazo"
           ],
@@ -1002,7 +1225,8 @@
             "url": "https://www.imprentanacional.go.cr/pub/2026/11/17/ALCA153_17_11_2026.pdf"
           }
         }
-      ]
+      ],
+      "imageQuery": "debt collection letter bills"
     },
     {
       "id": "huelga-educativa",
@@ -1026,7 +1250,13 @@
           "headline": "Apelación anunciada",
           "body": "SEC y APSE apelarán el fallo que declaró ilegal la huelga del 11 de noviembre.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/1219/543123113_b1b9f12373_b.jpg",
+            "color": "https://live.staticflickr.com/1219/543123113_b1b9f12373_b.jpg",
+            "alt": "Apelación anunciada",
+            "credit": "Archivo · Karen Gadbois · flickr · CC BY-SA",
+            "stock": true
+          },
           "tags": [
             "huelga",
             "educación"
@@ -1044,7 +1274,13 @@
           "headline": "Huelga del 11 de noviembre",
           "body": "El fallo declaró ilegal el movimiento del 11 de noviembre.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8453/7924213210_979f587ef9_b.jpg",
+            "color": "https://live.staticflickr.com/8453/7924213210_979f587ef9_b.jpg",
+            "alt": "Huelga del 11 de noviembre",
+            "credit": "Archivo · Viewminder · flickr · CC BY-NC-ND",
+            "stock": true
+          },
           "tags": [
             "huelga"
           ],
@@ -1053,7 +1289,8 @@
             "url": "https://acontecer.co.cr/acontecer-matutino/acontecer-matutino-martes-24-de-noviembre-de-2026"
           }
         }
-      ]
+      ],
+      "imageQuery": "teachers strike protest"
     },
     {
       "id": "jasec-torito",
@@ -1077,7 +1314,13 @@
           "headline": "Pago a 17 años",
           "body": "Portada de Diario Extra: \"Jasec firmó contrato para pagar proyecto durante 17 años\".",
           "why": "Jasec da electricidad en Cartago.",
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/4043/4252486912_df5e655afd_b.jpg",
+            "color": "https://live.staticflickr.com/4043/4252486912_df5e655afd_b.jpg",
+            "alt": "Pago a 17 años",
+            "credit": "Archivo · Seattle Municipal Archives · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "jasec",
             "cartago",
@@ -1096,7 +1339,13 @@
           "headline": "Detalles sin verificar",
           "body": "Monto y condiciones del contrato no se revisaron.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3014/2861777199_a03b97face_b.jpg",
+            "color": "https://live.staticflickr.com/3014/2861777199_a03b97face_b.jpg",
+            "alt": "Detalles sin verificar",
+            "credit": "Archivo · archer10 (Dennis) · flickr · CC BY-SA",
+            "stock": true
+          },
           "tags": [
             "jasec"
           ],
@@ -1105,7 +1354,8 @@
             "url": "https://www.diarioextra.com/"
           }
         }
-      ]
+      ],
+      "imageQuery": "hydroelectric dam river"
     },
     {
       "id": "tratado-defensa-regional",
@@ -1129,7 +1379,13 @@
           "headline": "Respaldo a la convocatoria",
           "body": "Titular de portada: Costa Rica respalda la convocatoria a un tratado de defensa regional.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/83/216499438_319060d2a0_b.jpg",
+            "color": "https://live.staticflickr.com/83/216499438_319060d2a0_b.jpg",
+            "alt": "Respaldo a la convocatoria",
+            "credit": "Archivo · wallyg · flickr · CC BY-NC-ND",
+            "stock": true
+          },
           "tags": [
             "defensa",
             "región"
@@ -1147,7 +1403,13 @@
           "headline": "Sin detalles",
           "body": "Solo se vio el titular; no se confirmaron alcance ni participantes.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/92/216501733_5285bd4f05_b.jpg",
+            "color": "https://live.staticflickr.com/92/216501733_5285bd4f05_b.jpg",
+            "alt": "Sin detalles",
+            "credit": "Archivo · wallyg · flickr · CC BY-NC-ND",
+            "stock": true
+          },
           "tags": [
             "defensa"
           ],
@@ -1156,7 +1418,8 @@
             "url": "https://www.diarioextra.com/"
           }
         }
-      ]
+      ],
+      "imageQuery": "Central American leaders summit"
     },
     {
       "id": "mejores-empresas-ca",
@@ -1180,7 +1443,13 @@
           "headline": "Una de cada cuatro distinciones",
           "body": "Costa Rica obtuvo una de cada cuatro distinciones de Mejores Empresas Centroamericanas 2026.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/5483/11239993333_251d830b1c_b.jpg",
+            "color": "https://live.staticflickr.com/5483/11239993333_251d830b1c_b.jpg",
+            "alt": "Una de cada cuatro distinciones",
+            "credit": "Archivo · BC Gov Photos · flickr · CC BY-NC-SA",
+            "stock": true
+          },
           "tags": [
             "empresas",
             "gestión"
@@ -1198,7 +1467,13 @@
           "headline": "Lista sin revisar",
           "body": "Solo se vio el titular de portada; no se revisó la lista de empresas.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8167/7301719650_31c69d76b3_b.jpg",
+            "color": "https://live.staticflickr.com/8167/7301719650_31c69d76b3_b.jpg",
+            "alt": "Lista sin revisar",
+            "credit": "Archivo · fordhamalumni · flickr · CC BY-NC-ND",
+            "stock": true
+          },
           "tags": [
             "empresas"
           ],
@@ -1207,7 +1482,8 @@
             "url": "https://observador.cr/"
           }
         }
-      ]
+      ],
+      "imageQuery": "business award ceremony"
     }
   ]
 }

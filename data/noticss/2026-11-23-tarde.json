@@ -146,7 +146,13 @@
           "headline": "Sala IV anula normas del Poder Judicial y la moción del FEES",
           "body": "Las sentencias 2026-045630 y 2026-045631 hallaron vicios de procedimiento en las normas 9 a 12, que condicionaban unos ₡29.800 millones y 2.463 plazas judiciales, y en la moción que recortó ₡8.048 millones al FEES. Si la Asamblea no las elimina, se tienen por excluidas.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/1091/747112184_04d21fb9ce_b.jpg",
+            "color": "https://live.staticflickr.com/1091/747112184_04d21fb9ce_b.jpg",
+            "alt": "Sala IV anula normas del Poder Judicial y la moción del FEES",
+            "credit": "Archivo · dungodung · flickr · CC BY-SA",
+            "stock": true
+          },
           "tags": [
             "sala iv",
             "presupuesto"
@@ -248,7 +254,8 @@
             "url": "https://www.teletica.com/politica/congreso-aprueba-presupuesto-de-2027-con-recortes-al-poder-judicial-y-universidades_420483"
           }
         }
-      ]
+      ],
+      "imageQuery": "Costa Rica Legislative Assembly building"
     },
     {
       "id": "dolar-minimo",
@@ -272,7 +279,13 @@
           "headline": "₡443,55 en Monex",
           "body": "El promedio ponderado del lunes 23 bajó ₡0,42 frente al viernes y, según El Observador, es el nivel más bajo desde noviembre de 2006; en noviembre el dólar acumula una caída de ₡8,53.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7445/13648468785_59f79fe52f_b.jpg",
+            "color": "https://live.staticflickr.com/7445/13648468785_59f79fe52f_b.jpg",
+            "alt": "₡443,55 en Monex",
+            "credit": "Archivo · ChristinaT · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "tipo de cambio",
             "monex"
@@ -290,7 +303,13 @@
           "headline": "Compras de estabilización, récord del año",
           "body": "Al 20 de noviembre, el BCCR había comprado $261,3 millones para estabilizar el tipo de cambio, el mayor monto mensual de 2026; las reservas internacionales netas sumaban $20.389,9 millones al 15 de noviembre.",
           "why": "El BCCR compra para evitar una caída más brusca del dólar.",
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/49/164143244_6796b124c6_b.jpg",
+            "color": "https://live.staticflickr.com/49/164143244_6796b124c6_b.jpg",
+            "alt": "Compras de estabilización, récord del año",
+            "credit": "Archivo · Runs With Scissors · flickr · CC BY-NC",
+            "stock": true
+          },
           "tags": [
             "bccr",
             "reservas"
@@ -369,7 +388,8 @@
             "url": "https://observador.cr/caida-del-dolar-ha-reducido-el-valor-en-colones-de-parte-de-las-inversiones-del-ropc-advierte-supen/"
           }
         }
-      ]
+      ],
+      "imageQuery": "US dollar bills Costa Rican colones"
     },
     {
       "id": "costos-obra-combustible",
@@ -393,7 +413,13 @@
           "headline": "Combustibles para obra: +37,89 % interanual",
           "body": "El Índice de Precios de Combustibles de la construcción subió 16,16 % en octubre; el de lubricantes acumula 16,91 % interanual.",
           "why": "Es el mayor aumento entre los 23 índices de insumos para infraestructura del INEC.",
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/1358/536245891_d2c552a3bd_b.jpg",
+            "color": "https://live.staticflickr.com/1358/536245891_d2c552a3bd_b.jpg",
+            "alt": "Combustibles para obra: +37,89 % interanual",
+            "credit": "Archivo · Terinea IT Support · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "insumos",
             "combustibles"
@@ -411,7 +437,13 @@
           "headline": "Cemento estable; varilla y PVC, arriba en el año",
           "body": "En octubre, cemento hidráulico 0,00 % mensual y 3,46 % interanual; acero de refuerzo -0,15 % mensual y 6,47 % interanual; tubería PVC para agua potable 17,92 % interanual.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/38/123643126_f1b5b195bd_b.jpg",
+            "color": "https://live.staticflickr.com/38/123643126_f1b5b195bd_b.jpg",
+            "alt": "Cemento estable; varilla y PVC, arriba en el año",
+            "credit": "Archivo · billjacobus1 · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "cemento",
             "acero",
@@ -430,7 +462,13 @@
           "headline": "Costo de vivienda de interés social baja 0,10 %",
           "body": "El índice de precios de viviendas de interés social quedó en 101,341 en octubre (1,81 % interanual); el de edificios subió 0,15 %, a 97,957.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/54/125497551_236dc64349_b.jpg",
+            "color": "https://live.staticflickr.com/54/125497551_236dc64349_b.jpg",
+            "alt": "Costo de vivienda de interés social baja 0,10 %",
+            "credit": "Archivo · billjacobus1 · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "vivienda social",
             "costos"
@@ -448,7 +486,13 @@
           "headline": "Diésel a ₡808, ₡253 más que hace un año",
           "body": "Con el ajuste de noviembre, el litro de diésel pasó de ₡555 en noviembre de 2025 a ₡808; la súper quedó en ₡806 y la regular en ₡808.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/6033/6369611339_e166d45eb6_b.jpg",
+            "color": "https://live.staticflickr.com/6033/6369611339_e166d45eb6_b.jpg",
+            "alt": "Diésel a ₡808, ₡253 más que hace un año",
+            "credit": "Archivo · katerha · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "diésel",
             "recope"
@@ -481,7 +525,8 @@
             "url": "https://www.teletica.com/nacional/combustibles-bajaran-de-precio-en-diciembre_421147"
           }
         }
-      ]
+      ],
+      "imageQuery": "construction machinery excavator"
     },
     {
       "id": "economia-se-enfria",
@@ -505,7 +550,13 @@
           "headline": "PIB crece 2,7 %; construcción, 7,6 %",
           "body": "El crecimiento interanual del tercer trimestre bajó desde 3,5 % en el segundo; la construcción lideró y la manufactura se contrajo. El BCCR proyecta 3,2 % para 2026 y 3,3 % para 2027.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/2736/4292948126_2814a7e322_b.jpg",
+            "color": "https://live.staticflickr.com/2736/4292948126_2814a7e322_b.jpg",
+            "alt": "PIB crece 2,7 %; construcción, 7,6 %",
+            "credit": "Archivo · USACE Europe District · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "pib",
             "bccr"
@@ -607,7 +658,8 @@
             "url": "https://crhoy.com/economia/economia-costarricense-terminara-2026-con-menor-impulso/"
           }
         }
-      ]
+      ],
+      "imageQuery": "shoppers supermarket aisle"
     },
     {
       "id": "salarios-minimos-2027",
@@ -631,7 +683,13 @@
           "headline": "Aumento general de 1,70 %",
           "body": "Lo aprobó el Consejo Nacional de Salarios y rige desde el 1 de enero de 2027 para los salarios mínimos del sector privado.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/6163/6190354980_64b1077cb3_b.jpg",
+            "color": "https://live.staticflickr.com/6163/6190354980_64b1077cb3_b.jpg",
+            "alt": "Aumento general de 1,70 %",
+            "credit": "Archivo · Viewminder · flickr · CC BY-NC-ND",
+            "stock": true
+          },
           "tags": [
             "salarios",
             "mano de obra"
@@ -649,7 +707,13 @@
           "headline": "Montos por jornada ordinaria",
           "body": "Trabajador no calificado, ₡12.648; semicalificado, ₡13.754; calificado, ₡14.230.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/52360980300_ced82813dd_b.jpg",
+            "color": "https://live.staticflickr.com/65535/52360980300_ced82813dd_b.jpg",
+            "alt": "Montos por jornada ordinaria",
+            "credit": "Archivo · governortomwolf · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "salarios",
             "mano de obra"
@@ -682,7 +746,8 @@
             "url": "https://observador.cr/inflacion-sube-a-055-en-octubre-y-acumula-dos-meses-en-terreno-positivo/"
           }
         }
-      ]
+      ],
+      "imageQuery": "construction workers paycheck"
     },
     {
       "id": "comercio-exterior-giro",
@@ -706,7 +771,13 @@
           "headline": "Carta formal: no habrá firma del CPTPP",
           "body": "La ministra interina Arianna Arce comunicó el 13 de noviembre a los miembros del acuerdo que Costa Rica no firmará el protocolo de adhesión, tras la decisión anunciada por la presidenta Fernández el 28 de octubre.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/2834/10861113784_20f91eedd6_b.jpg",
+            "color": "https://live.staticflickr.com/2834/10861113784_20f91eedd6_b.jpg",
+            "alt": "Carta formal: no habrá firma del CPTPP",
+            "credit": "Archivo · elycefeliz · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "cptpp",
             "comercio"
@@ -808,7 +879,8 @@
             "url": "https://www.elfinancierocr.com/economia-y-politica/salida-de-viceministra-se-suma-a-cambios-en-la/GHS265OO2BFBHKGIV266YTG3MU/story/"
           }
         }
-      ]
+      ],
+      "imageQuery": "Costa Rica export port"
     },
     {
       "id": "eurobonos-hacienda",
@@ -832,7 +904,13 @@
           "headline": "$1.500 millones por año hasta 2034",
           "body": "El oficialismo propone $13.500 millones en nueve años; el PLN plantea $6.000 millones en cuatro años y el Frente Amplio una sola emisión de $1.000 millones en 2027. La primera colocación, prevista para diciembre de 2026, ya no es posible.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/20130102_10%EF%BC%9A53%EF%BC%9A53_31st_Full-meeting_of_the_Foreign_and_National_Defense_Committee%2C_Legislative_Yuan_%E7%AB%8B%E6%B3%95%E9%99%A2%E5%A4%96%E4%BA%A4%E5%8F%8A%E5%9C%8B%E9%98%B2%E5%A7%94%E5%93%A1%E6%9C%83%E7%AC%AC31%E6%AC%A1%E5%85%A8%E9%AB%94%E5%A7%94%E5%93%A1%E6%9C%83%E8%AD%B0.png/1280px-thumbnail.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "color": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/20130102_10%EF%BC%9A53%EF%BC%9A53_31st_Full-meeting_of_the_Foreign_and_National_Defense_Committee%2C_Legislative_Yuan_%E7%AB%8B%E6%B3%95%E9%99%A2%E5%A4%96%E4%BA%A4%E5%8F%8A%E5%9C%8B%E9%98%B2%E5%A7%94%E5%93%A1%E6%9C%83%E7%AC%AC31%E6%AC%A1%E5%85%A8%E9%AB%94%E5%A7%94%E5%93%A1%E6%9C%83%E8%AD%B0.png/1280px-thumbnail.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "alt": "$1.500 millones por año hasta 2034",
+            "credit": "Archivo · Media Searching System, Legislative Yuan (media.ly.gov.tw) · Wikimedia Commons · Attribution",
+            "stock": true
+          },
           "tags": [
             "eurobonos",
             "deuda"
@@ -850,7 +928,13 @@
           "headline": "“Yo no sé el monto”",
           "body": "“Yo no sé el monto, otra vez tenemos que discutir cuál es el monto”, dijo Nogui Acosta, presidente de Hacendarios; sobre el plazo, rechaza cuatro años y pide al menos seis.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/7/7d/ROC_Legislative_Yuan_committee_ID_20130929_face.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+            "color": "https://upload.wikimedia.org/wikipedia/commons/7/7d/ROC_Legislative_Yuan_committee_ID_20130929_face.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+            "alt": "“Yo no sé el monto”",
+            "credit": "Archivo · Solomon203 · Wikimedia Commons · CC BY-SA 3.0",
+            "stock": true
+          },
           "tags": [
             "eurobonos",
             "asamblea"
@@ -906,7 +990,8 @@
             "url": "https://www.elfinancierocr.com/finanzas/intereses-y-mayor-gasto-elevan-el-deficit-fiscal-a/3CJB72NNLREMTDYEGCNP2KO4SQ/story/"
           }
         }
-      ]
+      ],
+      "imageQuery": "Costa Rica legislative committee"
     },
     {
       "id": "ormuz-petroleo-fletes",
@@ -930,7 +1015,13 @@
           "headline": "Corredor Irán–Omán, aún sin aprobación",
           "body": "El 15 de noviembre un comité parlamentario iraní anunció un acuerdo con dos Estados costeros sobre corredores de navegación; el 16 Irán habló de un entendimiento mutuo con Omán, pero el arreglo requiere la aprobación de ambos gobiernos.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7137/7118994707_59d2b158fc_b.jpg",
+            "color": "https://live.staticflickr.com/7137/7118994707_59d2b158fc_b.jpg",
+            "alt": "Corredor Irán–Omán, aún sin aprobación",
+            "credit": "Archivo · wbaiv · flickr · CC BY-SA",
+            "stock": true
+          },
           "tags": [
             "ormuz",
             "irán"
@@ -971,7 +1062,13 @@
           "headline": "Contenedor de 40 pies: $4.176",
           "body": "El índice compuesto WCI bajó 3 % en la semana, su cuarta caída seguida, pero sigue 126 % por encima del nivel de hace un año.",
           "why": "El flete global de contenedores sigue en más del doble que hace un año, lo que encarece importar materiales y equipo.",
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8297/7775151552_df66fbe4b7_b.jpg",
+            "color": "https://live.staticflickr.com/8297/7775151552_df66fbe4b7_b.jpg",
+            "alt": "Contenedor de 40 pies: $4.176",
+            "credit": "Archivo · DVIDSHUB · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "fletes",
             "contenedores"
@@ -981,7 +1078,8 @@
             "url": "https://www.drewry.co.uk/supply-chain-advisors/supply-chain-expertise/world-container-index-assessed-by-drewry"
           }
         }
-      ]
+      ],
+      "imageQuery": "Strait of Hormuz oil tanker"
     }
   ],
   "suggestions": [
@@ -1007,7 +1105,13 @@
           "headline": "Huang vuelve a dirigir Nvidia",
           "body": "La junta lo restituyó por unanimidad como presidente, director ejecutivo y miembro de la junta, tras consultar a altos funcionarios de Estados Unidos; Nvidia y la SEC investigan aspectos del caso, según Reuters con base en The Wall Street Journal.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Jensen_huang_and_ro_khanna_stanford_2026-04-09_001.jpg/1280px-Jensen_huang_and_ro_khanna_stanford_2026-04-09_001.jpg",
+            "color": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Jensen_huang_and_ro_khanna_stanford_2026-04-09_001.jpg/1280px-Jensen_huang_and_ro_khanna_stanford_2026-04-09_001.jpg",
+            "alt": "Huang vuelve a dirigir Nvidia",
+            "credit": "Archivo · Anders Eidesvik · Wikimedia Commons · CC BY",
+            "stock": true
+          },
           "tags": [
             "nvidia",
             "ia"
@@ -1063,7 +1167,8 @@
             "url": "https://observador.cr/la-bolsa-de-wall-street-cae-con-fuerza-en-medio-del-desplome-de-las-acciones-de-las-tecnologicas-y-registra-su-peor-semana-desde-la-pandemia/"
           }
         }
-      ]
+      ],
+      "imageQuery": "Jensen Huang Nvidia stage"
     },
     {
       "id": "fed-alza-diciembre",
@@ -1087,7 +1192,13 @@
           "headline": "IPC de Estados Unidos: +0,4 % en octubre",
           "body": "La inflación mensual superó lo esperado y empujó al alza los rendimientos del Tesoro y las tasas hipotecarias de largo plazo.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7108/8163999595_b67a007124_b.jpg",
+            "color": "https://live.staticflickr.com/7108/8163999595_b67a007124_b.jpg",
+            "alt": "IPC de Estados Unidos: +0,4 % en octubre",
+            "credit": "Archivo · Boston Public Library · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "fed",
             "inflación"
@@ -1105,7 +1216,13 @@
           "headline": "Waller pide considerar 50 puntos base",
           "body": "“Creo que en la reunión de diciembre debería considerarse un alza de 50 puntos base en la tasa de política”, dijo el gobernador de la Fed Christopher Waller (traducción).",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8347/8164032436_68b8194c34_b.jpg",
+            "color": "https://live.staticflickr.com/8347/8164032436_68b8194c34_b.jpg",
+            "alt": "Waller pide considerar 50 puntos base",
+            "credit": "Archivo · Boston Public Library · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "fed",
             "tasas"
@@ -1115,7 +1232,8 @@
             "url": "https://www.nationalmortgagenews.com/news/hot-inflation-report-puts-fed-on-track-for-december-rate-hike"
           }
         }
-      ]
+      ],
+      "imageQuery": "Federal Reserve building Washington"
     },
     {
       "id": "congreso-eeuu-democratas",
@@ -1139,7 +1257,13 @@
           "headline": "Demócratas recuperan la Cámara",
           "body": "Necesitaban una ganancia neta de cinco escaños; se espera que Hakeem Jeffries presida la Cámara y el Congreso 120 jura el 3 de enero de 2027.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/81/281721387_35203b779e_b.jpg",
+            "color": "https://live.staticflickr.com/81/281721387_35203b779e_b.jpg",
+            "alt": "Demócratas recuperan la Cámara",
+            "credit": "Archivo · euthman · flickr · CC BY-SA",
+            "stock": true
+          },
           "tags": [
             "estados unidos",
             "elecciones"
@@ -1172,7 +1296,8 @@
             "url": "https://news.bgov.com/bloomberg-government-news/democrats-face-key-post-election-decision-on-government-funding"
           }
         }
-      ]
+      ],
+      "imageQuery": "US Capitol building"
     },
     {
       "id": "acero-china-baja",
@@ -1196,7 +1321,13 @@
           "headline": "Varilla en Shanghái: 2.965 yuanes por tonelada",
           "body": "El contrato para enero de 2027 cayó 1,89 % el 17 de noviembre; la varilla HRB400E de 20 mm se cotizó en 3.267 yuanes en el mercado spot, mínimo de tres meses, por débil demanda interna.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/23/33547085_bb8647d265_b.jpg",
+            "color": "https://live.staticflickr.com/23/33547085_bb8647d265_b.jpg",
+            "alt": "Varilla en Shanghái: 2.965 yuanes por tonelada",
+            "credit": "Archivo · Sanandreas · flickr · CC BY-NC-SA",
+            "stock": true
+          },
           "tags": [
             "acero",
             "china"
@@ -1214,7 +1345,13 @@
           "headline": "Exportaciones chinas de barras, +3,1 %",
           "body": "Sumaron 17,59 millones de toneladas entre enero y octubre; solo en octubre fueron 1,83 millones, 12,7 % más que un año antes.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/22/33547064_56c1bfab7d_b.jpg",
+            "color": "https://live.staticflickr.com/22/33547064_56c1bfab7d_b.jpg",
+            "alt": "Exportaciones chinas de barras, +3,1 %",
+            "credit": "Archivo · Sanandreas · flickr · CC BY-NC-SA",
+            "stock": true
+          },
           "tags": [
             "acero",
             "china"
@@ -1224,7 +1361,8 @@
             "url": "https://www.steelorbis.com/steel-news/latest-news/chinas-steel-bar-exports-increase-by-31-percent-in-january-october-2026-1491744.htm"
           }
         }
-      ]
+      ],
+      "imageQuery": "steel rebar bundles"
     },
     {
       "id": "mexico-china-desequilibrio",
@@ -1248,7 +1386,13 @@
           "headline": "Ebrard pide cerrar la brecha “de manera decidida y rápida”",
           "body": "Ebrard propuso al ministro chino de Comercio, Wang Wentao, “reducir esta disparidad entre importaciones y exportaciones de manera decidida y rápida”.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/2463/4314041841_385a9bfbf9_b.jpg",
+            "color": "https://live.staticflickr.com/2463/4314041841_385a9bfbf9_b.jpg",
+            "alt": "Ebrard pide cerrar la brecha “de manera decidida y rápida”",
+            "credit": "Archivo · Eneas · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "méxico",
             "china"
@@ -1266,7 +1410,13 @@
           "headline": "$130.000 millones contra $10.000 millones",
           "body": "Las exportaciones chinas a México superarían $130.000 millones este año y las mexicanas a China rondarían $10.000 millones; China es el segundo socio comercial de México.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3241/5784089369_5c0502e6bc_b.jpg",
+            "color": "https://live.staticflickr.com/3241/5784089369_5c0502e6bc_b.jpg",
+            "alt": "$130.000 millones contra $10.000 millones",
+            "credit": "Archivo · Noticias de tu Ciudad · flickr · CC BY-NC-SA",
+            "stock": true
+          },
           "tags": [
             "comercio",
             "méxico"
@@ -1276,7 +1426,8 @@
             "url": "https://www.nacion.com/economia/mexico-pide-a-china-disminuir-su-creciente/PCBP4YKMYJGH7OELF5RMCW4DLA/story/"
           }
         }
-      ]
+      ],
+      "imageQuery": "Marcelo Ebrard"
     },
     {
       "id": "grynspan-onu",
@@ -1300,7 +1451,13 @@
           "headline": "Carta a Rubio del 20 de noviembre",
           "body": "La firmaron nueve representantes republicanos y se copió al embajador de Estados Unidos ante la ONU, Michael Waltz; cita un informe de ONU Mujeres de 2017 y una guía de la SEGIB de 2016.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7292/8881587337_c60640eefd_b.jpg",
+            "color": "https://live.staticflickr.com/7292/8881587337_c60640eefd_b.jpg",
+            "alt": "Carta a Rubio del 20 de noviembre",
+            "credit": "Archivo · United Nations Development Programme · flickr · CC BY-NC-ND",
+            "stock": true
+          },
           "tags": [
             "onu",
             "grynspan"
@@ -1318,7 +1475,13 @@
           "headline": "Dos votaciones preliminares en contra",
           "body": "Teletica reporta vetos en los dos últimos sondeos del Consejo de Seguridad y aclara que no hay confirmación oficial de que Estados Unidos los haya emitido.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7214/6899815510_decd5f0972_b.jpg",
+            "color": "https://live.staticflickr.com/7214/6899815510_decd5f0972_b.jpg",
+            "alt": "Dos votaciones preliminares en contra",
+            "credit": "Archivo · United Nations Development Programme · flickr · CC BY-NC-ND",
+            "stock": true
+          },
           "tags": [
             "onu",
             "consejo de seguridad"
@@ -1328,7 +1491,8 @@
             "url": "https://www.teletica.com/politica/nueve-congresistas-de-ee-uu-piden-vetar-a-rebeca-grynspan-por-su-postura-sobre-aborto_421690"
           }
         }
-      ]
+      ],
+      "imageQuery": "Rebeca Grynspan"
     },
     {
       "id": "reforma-contraloria",
@@ -1352,7 +1516,13 @@
           "headline": "Corte Plena: sí afecta al Poder Judicial",
           "body": "Diez magistrados votaron contra el informe de la magistrada Iris Rocío Rojas, cinco se abstuvieron y uno lo apoyó; por el artículo 167 de la Constitución, apartarse del criterio exige dos tercios.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Costa_Rica%2C_Investment_in_WSS_per_capita_1990-2006.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+            "color": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Costa_Rica%2C_Investment_in_WSS_per_capita_1990-2006.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+            "alt": "Corte Plena: sí afecta al Poder Judicial",
+            "credit": "Archivo · Kerres (Talk) · Wikimedia Commons · CC BY-SA 4.0",
+            "stock": true
+          },
           "tags": [
             "contraloría",
             "corte"
@@ -1370,7 +1540,13 @@
           "headline": "Qué cambia el proyecto",
           "body": "Reforma 15 artículos de la Ley Orgánica de la Contraloría y nueve de la Ley de Control Interno; el control de oportunidad y conveniencia desaparece y parte del texto proviene de la Ley Jaguar, declarada inconstitucional.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/9/94/Nogui_Acosta_Jaen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+            "color": "https://upload.wikimedia.org/wikipedia/commons/9/94/Nogui_Acosta_Jaen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+            "alt": "Qué cambia el proyecto",
+            "credit": "Archivo · Contraloría General de la República de Costa Rica · Wikimedia Commons · CC BY-SA 4.0",
+            "stock": true
+          },
           "tags": [
             "contraloría",
             "contratación pública"
@@ -1388,7 +1564,13 @@
           "headline": "“Una simple oficina de revisión contable”",
           "body": "El magistrado Carlos Zamora advirtió que la reforma “convierte a un órgano constitucionalmente adscrito a la Corte Plena en una simple oficina de revisión contable”, en referencia a la auditoría judicial.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/2/25/Andr%C3%A9s_Valenciano_Yamuni.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+            "color": "https://upload.wikimedia.org/wikipedia/commons/2/25/Andr%C3%A9s_Valenciano_Yamuni.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+            "alt": "“Una simple oficina de revisión contable”",
+            "credit": "Archivo · Contraloría General de la República · Wikimedia Commons · CC BY-SA 4.0",
+            "stock": true
+          },
           "tags": [
             "contraloría",
             "corte"
@@ -1398,7 +1580,8 @@
             "url": "https://observador.cr/corte-determina-que-reformas-a-la-ley-de-la-contraloria-afectan-al-poder-judicial-y-requieren-38-votos/"
           }
         }
-      ]
+      ],
+      "imageQuery": "Contraloria General Costa Rica"
     },
     {
       "id": "ciudad-gobierno",
@@ -1422,7 +1605,13 @@
           "headline": "Contraloría: es endeudamiento y exige 38 votos",
           "body": "Por el artículo 121 inciso 15 de la Constitución, los contratos con capital extranjero de este tipo requieren dos tercios; PPSO tiene 31 diputados y necesitaría al menos siete más.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/3/39/Plaza_gonzalez_viquez_sjo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+            "color": "https://upload.wikimedia.org/wikipedia/commons/3/39/Plaza_gonzalez_viquez_sjo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+            "alt": "Contraloría: es endeudamiento y exige 38 votos",
+            "credit": "Archivo · Mariel Morales Montes de Oca · Wikimedia Commons · CC BY-SA 4.0",
+            "stock": true
+          },
           "tags": [
             "obra pública",
             "contraloría"
@@ -1440,7 +1629,13 @@
           "headline": "210.000 m² para 35 instituciones",
           "body": "El complejo sumaría 210.000 m² de construcción y áreas verdes en terrenos mayoritariamente del MOPT; el texto sustitutivo traslada un lote de 10.010 m² ligado al Liceo de Costa Rica y cierra tramos de calles 7 y 9.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3942/32000611963_0856720189_b.jpg",
+            "color": "https://live.staticflickr.com/3942/32000611963_0856720189_b.jpg",
+            "alt": "210.000 m² para 35 instituciones",
+            "credit": "Archivo · Gordon-Shukwit · flickr · CC BY-NC-ND",
+            "stock": true
+          },
           "tags": [
             "obra pública",
             "san josé"
@@ -1450,7 +1645,8 @@
             "url": "https://www.nacion.com/politica/ciudad-gobierno-requiere-38-votos-en-la-asamblea/5QZCJAGO5NHMDCGNAREPLV4FPA/story/"
           }
         }
-      ]
+      ],
+      "imageQuery": "Plaza Gonzalez Viquez San Jose"
     },
     {
       "id": "banhvi-40-anos",
@@ -1474,7 +1670,13 @@
           "headline": "450.000 bonos en cuatro décadas",
           "body": "El BANHVI estima que las obras financiadas suman unos 19 millones de m² y que el programa generó más de 1,5 millones de empleos directos e indirectos.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Veroliss.JPG/1280px-Veroliss.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "color": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Veroliss.JPG/1280px-Veroliss.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "alt": "450.000 bonos en cuatro décadas",
+            "credit": "Archivo · Banco Hipotecario de la Vivienda · Wikimedia Commons · Public domain",
+            "stock": true
+          },
           "tags": [
             "banhvi",
             "vivienda social"
@@ -1507,7 +1709,8 @@
             "url": "https://crhoy.com/nacionales/2-300-familias-se-quedaran-sin-bono-de-vivienda-por-recortes-del-gobierno/"
           }
         }
-      ]
+      ],
+      "imageQuery": "social housing Costa Rica"
     },
     {
       "id": "cartago-construccion-cae",
@@ -1531,7 +1734,13 @@
           "headline": "País +12,8 %, Cartago -19 %",
           "body": "El CFIA registró 8.317.521 m² de intención de construcción entre enero y setiembre, 942.026 m² más que un año antes; Cartago fue a la baja.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/44/188950077_deb50a9ce1_b.jpg",
+            "color": "https://live.staticflickr.com/44/188950077_deb50a9ce1_b.jpg",
+            "alt": "País +12,8 %, Cartago -19 %",
+            "credit": "Archivo · puroticorico · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "cfia",
             "cartago"
@@ -1549,7 +1758,13 @@
           "headline": "Vivienda, estancada en 2,7 millones de m²",
           "body": "La obra habitacional sumó 2.703.241 m² (32,5 % del total) y creció 0,5 %; la vivienda de interés social llegó a 440.015 m² (+9,1 %) y las oficinas cayeron 51,3 %.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7041/6894400937_70e0e3d783_b.jpg",
+            "color": "https://live.staticflickr.com/7041/6894400937_70e0e3d783_b.jpg",
+            "alt": "Vivienda, estancada en 2,7 millones de m²",
+            "credit": "Archivo · Joe Dsilva · flickr · CC BY-NC-SA",
+            "stock": true
+          },
           "tags": [
             "cfia",
             "vivienda"
@@ -1559,7 +1774,8 @@
             "url": "https://delfino.cr/2026/10/cfia-reporta-que-la-intencion-de-construccion-crecio-128-durante-los-primeros-nueve-meses-de-2026"
           }
         }
-      ]
+      ],
+      "imageQuery": "Cartago Costa Rica city"
     },
     {
       "id": "clorotalonil-cartago",
@@ -1583,7 +1799,13 @@
           "headline": "Límite pasa de 0,1 a 12–80 µg/L",
           "body": "El Ministerio de Salud, asesorado por toxicólogos de la OPS, fijó valores máximos por cada derivado; investigadores del IRET-UNA y del TEC cuestionan cómo se calcularon.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8427/7634313544_9d9984c415_b.jpg",
+            "color": "https://live.staticflickr.com/8427/7634313544_9d9984c415_b.jpg",
+            "alt": "Límite pasa de 0,1 a 12–80 µg/L",
+            "credit": "Archivo · Public Herald · flickr · CC BY-NC-ND",
+            "stock": true
+          },
           "tags": [
             "agua",
             "cartago"
@@ -1601,7 +1823,13 @@
           "headline": "La prohibición no cerró el problema",
           "body": "El fungicida se usó por décadas en papa, cebolla y hortalizas de la zona; un agricultor que pidió anonimato dijo a Teletica que aún lo usa y que es fácil de conseguir.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/9/95/Indian_Springs%2C_Nevada_-_DPLA_-_f56d2e857fd62dbb2a396b2d2cd1e7ec.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+            "color": "https://upload.wikimedia.org/wikipedia/commons/9/95/Indian_Springs%2C_Nevada_-_DPLA_-_f56d2e857fd62dbb2a396b2d2cd1e7ec.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+            "alt": "La prohibición no cerró el problema",
+            "credit": "Archivo · Federal Civil Defense Administration. Region I. 1951-1958; United States. Air Force · Wikimedia Commons · Public domain",
+            "stock": true
+          },
           "tags": [
             "agua",
             "agroquímicos"
@@ -1611,7 +1839,8 @@
             "url": "https://www.teletica.com/reportajes/un-quimico-que-sigue-dejando-rastros-en-cartago_421658"
           }
         }
-      ]
+      ],
+      "imageQuery": "water spring contamination testing"
     },
     {
       "id": "hacienda-digital",
@@ -1635,7 +1864,13 @@
           "headline": "Buzón de TRIBU-CR, medio único de notificación",
           "body": "La Ley 10.982 reforma el artículo 134 del Código Tributario: se tiene por notificado al contribuyente el día hábil siguiente al depósito, aunque no abra el mensaje; los avisos por SMS o correo son solo informativos.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E7%A6%8F%E7%94%B0_Futian_%E7%9F%B3%E5%BB%88%E7%AB%99_Shixia_Metro_Station_night_March_2019_IX2_Banners_UnionPay_QuickPass_WeChat_Smartphone_payment_system.jpg/1280px-SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E7%A6%8F%E7%94%B0_Futian_%E7%9F%B3%E5%BB%88%E7%AB%99_Shixia_Metro_Station_night_March_2019_IX2_Banners_UnionPay_QuickPass_WeChat_Smartphone_payment_system.jpg",
+            "color": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E7%A6%8F%E7%94%B0_Futian_%E7%9F%B3%E5%BB%88%E7%AB%99_Shixia_Metro_Station_night_March_2019_IX2_Banners_UnionPay_QuickPass_WeChat_Smartphone_payment_system.jpg/1280px-SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E7%A6%8F%E7%94%B0_Futian_%E7%9F%B3%E5%BB%88%E7%AB%99_Shixia_Metro_Station_night_March_2019_IX2_Banners_UnionPay_QuickPass_WeChat_Smartphone_payment_system.jpg",
+            "alt": "Buzón de TRIBU-CR, medio único de notificación",
+            "credit": "Archivo · SANGTUN GPAILAMS · Wikimedia Commons · CC BY-SA",
+            "stock": true
+          },
           "tags": [
             "hacienda",
             "tribu-cr"
@@ -1676,7 +1911,13 @@
           "headline": "Valoración de inmuebles con herramientas de Hacienda",
           "body": "La ley permite usar herramientas de valoración del Órgano de Normalización Técnica en traspasos de inmuebles, ganancias de capital inmobiliarias y el impuesto a casas de lujo.",
           "why": "Puede cambiar la base sobre la que se tributa la venta de casas y lotes.",
-          "image": null,
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/HKU_MTR_Station_concourse_gates_sign_smartphone_payment_method_Alipay_Hong_Kong_WeChat_UnionPay_June_2023_Px3.jpg/1280px-HKU_MTR_Station_concourse_gates_sign_smartphone_payment_method_Alipay_Hong_Kong_WeChat_UnionPay_June_2023_Px3.jpg",
+            "color": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/HKU_MTR_Station_concourse_gates_sign_smartphone_payment_method_Alipay_Hong_Kong_WeChat_UnionPay_June_2023_Px3.jpg/1280px-HKU_MTR_Station_concourse_gates_sign_smartphone_payment_method_Alipay_Hong_Kong_WeChat_UnionPay_June_2023_Px3.jpg",
+            "alt": "Valoración de inmuebles con herramientas de Hacienda",
+            "credit": "Archivo · Likchemen TONG · Wikimedia Commons · CC BY-SA",
+            "stock": true
+          },
           "tags": [
             "inmuebles",
             "impuestos"
@@ -1686,7 +1927,8 @@
             "url": "https://delfino.cr/2026/11/hacienda-notificara-a-contribuyentes-mediante-buzon-digital-a-partir-de-enero-de-2027"
           }
         }
-      ]
+      ],
+      "imageQuery": "Sinpe Movil smartphone payment"
     },
     {
       "id": "techos-solares-ucr",
@@ -1710,7 +1952,13 @@
           "headline": "Alianza UCR–CNFL–Enertiva por 20 años",
           "body": "La UCR aporta los techos, Enertiva financia la solución fotovoltaica y la CNFL opera y mantiene; es el cuarto proyecto del programa SER Solar.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3560/3455096973_3d65ee8963_b.jpg",
+            "color": "https://live.staticflickr.com/3560/3455096973_3d65ee8963_b.jpg",
+            "alt": "Alianza UCR–CNFL–Enertiva por 20 años",
+            "credit": "Archivo · kevin dooley · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "energía solar",
             "cnfl"
@@ -1728,7 +1976,13 @@
           "headline": "1,16 MW y ₡500.000 de alquiler mensual",
           "body": "La CNFL estima que la planta evitará unas 193 toneladas de CO₂ al año; la mayor parte de la energía se consume en la universidad.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/508/18508444073_e90899cf00_b.jpg",
+            "color": "https://live.staticflickr.com/508/18508444073_e90899cf00_b.jpg",
+            "alt": "1,16 MW y ₡500.000 de alquiler mensual",
+            "credit": "Archivo · Victor Wong (sfe-co2) · flickr · CC BY-NC-SA",
+            "stock": true
+          },
           "tags": [
             "energía solar",
             "techos"
@@ -1738,7 +1992,8 @@
             "url": "https://observador.cr/ucr-inaugura-planta-solar-que-tambien-abastece-a-san-pedro/"
           }
         }
-      ]
+      ],
+      "imageQuery": "rooftop solar panels university"
     },
     {
       "id": "temporada-alta-asientos",
@@ -1762,7 +2017,13 @@
           "headline": "Juan Santamaría podría perder 21 % de asientos",
           "body": "Según Canaeco, la reducción en el aeropuerto Juan Santamaría abarcaría de octubre de 2026 a agosto de 2027; la salida de Spirit implica 95.000 asientos menos.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/6212/6327493213_2db19a6023_b.jpg",
+            "color": "https://live.staticflickr.com/6212/6327493213_2db19a6023_b.jpg",
+            "alt": "Juan Santamaría podría perder 21 % de asientos",
+            "credit": "Archivo · MattHurst · flickr · CC BY-SA",
+            "stock": true
+          },
           "tags": [
             "turismo",
             "aerolíneas"
@@ -1795,7 +2056,8 @@
             "url": "https://www.elfinancierocr.com/negocios/como-se-preparan-las-empresas-ante-la/YMYCH6C6INFTRKVN2S3W4SZCRQ/story/"
           }
         }
-      ]
+      ],
+      "imageQuery": "airplane cabin seats passengers"
     }
   ]
 }

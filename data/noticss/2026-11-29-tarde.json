@@ -159,7 +159,13 @@
           "headline": "Sigma Dos: PP 129-134, Vox 44-48",
           "body": "El sondeo a boca de urna de Sigma Dos para RTVE y FORTA da al PP entre 129 y 134 escaños (32,2%), al PSOE entre 119 y 124 y a Vox entre 44 y 48 (16,2%).",
           "why": "PP y Vox juntos sumarían entre 173 y 182; la mayoría absoluta es 176.",
-          "image": null,
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Congreso_de_los_Diputados_%28Espa%C3%B1a%29_02.jpg/1280px-Congreso_de_los_Diputados_%28Espa%C3%B1a%29_02.jpg",
+            "color": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Congreso_de_los_Diputados_%28Espa%C3%B1a%29_02.jpg/1280px-Congreso_de_los_Diputados_%28Espa%C3%B1a%29_02.jpg",
+            "alt": "Sigma Dos: PP 129-134, Vox 44-48",
+            "credit": "Archivo · Ponciano Ponzano · Wikimedia Commons · CC BY-SA",
+            "stock": true
+          },
           "tags": [
             "españa",
             "elecciones",
@@ -224,7 +230,13 @@
           "headline": "Participación de 45,75% a media jornada",
           "body": "A media jornada votaba el 45,75% del padrón, cinco puntos más que en la elección anterior.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Congreso_de_los_Diputados_%28Espa%C3%B1a%29_01.jpg/1280px-Congreso_de_los_Diputados_%28Espa%C3%B1a%29_01.jpg",
+            "color": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Congreso_de_los_Diputados_%28Espa%C3%B1a%29_01.jpg/1280px-Congreso_de_los_Diputados_%28Espa%C3%B1a%29_01.jpg",
+            "alt": "Participación de 45,75% a media jornada",
+            "credit": "Archivo · Luis García (Zaqarbal) · Wikimedia Commons · CC BY-SA",
+            "stock": true
+          },
           "tags": [
             "españa",
             "participación"
@@ -234,7 +246,8 @@
             "url": null
           }
         }
-      ]
+      ],
+      "imageQuery": "Spanish Congress of Deputies Madrid"
     },
     {
       "id": "albanese-orden-ministro",
@@ -259,7 +272,13 @@
           "headline": "La orden vino de Gobernación",
           "body": "Migración admite en un documento a la Sala IV que la orden de rechazar el ingreso de Francesca Albanese vino del ministro y el viceministro de Gobernación. Pide a la Sala no resolver el fondo por ser de \"mera legalidad administrativa\".",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/53644987504_2c138175c3_b.jpg",
+            "color": "https://live.staticflickr.com/65535/53644987504_2c138175c3_b.jpg",
+            "alt": "La orden vino de Gobernación",
+            "credit": "Archivo · The Left in the European Parliament · flickr · CC BY-NC-SA",
+            "stock": true
+          },
           "tags": [
             "albanese",
             "migración",
@@ -324,7 +343,13 @@
           "headline": "Conare, Iplex y Colper reclaman",
           "body": "Conare exige explicaciones, mientras Iplex y el Colegio de Periodistas advierten sobre el efecto en la libertad de expresión.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/53643771297_3ec014d6e2_b.jpg",
+            "color": "https://live.staticflickr.com/65535/53643771297_3ec014d6e2_b.jpg",
+            "alt": "Conare, Iplex y Colper reclaman",
+            "credit": "Archivo · The Left in the European Parliament · flickr · CC BY-NC-SA",
+            "stock": true
+          },
           "tags": [
             "libertad de expresión",
             "universidades"
@@ -334,7 +359,8 @@
             "url": null
           }
         }
-      ]
+      ],
+      "imageQuery": "Francesca Albanese UN rapporteur"
     },
     {
       "id": "presupuesto-2027-segundo-debate",
@@ -359,7 +385,13 @@
           "headline": "Sesión a las 3 p. m.",
           "body": "El plenario convocó para las 3 p. m. del domingo el segundo debate del expediente 25.754, el presupuesto de 2027.",
           "why": "El resultado de la votación no estaba disponible al cierre.",
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7733/17208301764_44456ab232_b.jpg",
+            "color": "https://live.staticflickr.com/7733/17208301764_44456ab232_b.jpg",
+            "alt": "Sesión a las 3 p. m.",
+            "credit": "Archivo · US Mission Geneva · flickr · CC BY-ND",
+            "stock": true
+          },
           "tags": [
             "presupuesto",
             "asamblea"
@@ -377,7 +409,13 @@
           "headline": "Extraordinario aprobado 29 a 25",
           "body": "El Segundo Presupuesto Extraordinario de 2026 se aprobó el jueves 26 con 29 votos a favor y 25 en contra. Según Delfino, la Sala IV había señalado que hacían falta 38.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7474/26883911261_cebec590d3_b.jpg",
+            "color": "https://live.staticflickr.com/7474/26883911261_cebec590d3_b.jpg",
+            "alt": "Extraordinario aprobado 29 a 25",
+            "credit": "Archivo · The Lutheran World Federation · flickr · CC BY-NC-ND",
+            "stock": true
+          },
           "tags": [
             "presupuesto",
             "sala iv"
@@ -395,7 +433,13 @@
           "headline": "Recorte al FEES queda fuera",
           "body": "El recorte de más de ¢8.000 millones al FEES, el fondo de las universidades públicas, queda excluido automáticamente por un vicio de procedimiento.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/5345/17831286101_2926dc8834_b.jpg",
+            "color": "https://live.staticflickr.com/5345/17831286101_2926dc8834_b.jpg",
+            "alt": "Recorte al FEES queda fuera",
+            "credit": "Archivo · US Mission Geneva · flickr · CC BY-ND",
+            "stock": true
+          },
           "tags": [
             "fees",
             "universidades"
@@ -405,7 +449,8 @@
             "url": null
           }
         }
-      ]
+      ],
+      "imageQuery": "Costa Rica Legislative Assembly plenary"
     },
     {
       "id": "ormuz-petroleo-fletes",
@@ -415,7 +460,13 @@
       "headline": true,
       "title": "OPEP+ cierra sin acuerdo para 2027; Irak bloquea la revisión",
       "synopsis": "La OPEP+ terminó su reunión sin acuerdo: Irak frenó la revisión de capacidad que fijaría las cuotas de 2027, que siguen sin cambios en el primer trimestre. Rystad estima que unos 4 millones de barriles diarios del Golfo siguen fuera del mercado, lo que mantiene presión sobre combustibles y fletes. Hay que vigilar la apertura del Brent el lunes y si Irak cumple su amenaza de salir del grupo.",
-      "image": null,
+      "image": {
+        "url": "https://live.staticflickr.com/7137/7118994707_59d2b158fc_b.jpg",
+        "color": "https://live.staticflickr.com/7137/7118994707_59d2b158fc_b.jpg",
+        "alt": "OPEP+ cierra sin acuerdo para 2027; Irak bloquea la revisión",
+        "credit": "Archivo · wbaiv · flickr · CC BY-SA",
+        "stock": true
+      },
       "snippets": [
         {
           "id": "ormuz-petroleo-fletes-sin-acuerdo",
@@ -425,7 +476,13 @@
           "headline": "Irak frena la revisión de capacidad",
           "body": "La OPEP+ no logró acuerdo en los temas clave: Irak bloqueó la primera revisión de capacidad de producción, base para las cuotas de 2027.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8297/7775151552_df66fbe4b7_b.jpg",
+            "color": "https://live.staticflickr.com/8297/7775151552_df66fbe4b7_b.jpg",
+            "alt": "Irak frena la revisión de capacidad",
+            "credit": "Archivo · DVIDSHUB · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "opep",
             "petróleo"
@@ -443,7 +500,13 @@
           "headline": "Decisión aplazada a junio de 2027",
           "body": "Las cuotas no cambian en el primer trimestre de 2027; la revisión se discutirá con consultores hasta finales de marzo y la decisión quedó para junio, o antes si el mercado lo permite.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8293/7775140748_69c281c2d7_b.jpg",
+            "color": "https://live.staticflickr.com/8293/7775140748_69c281c2d7_b.jpg",
+            "alt": "Decisión aplazada a junio de 2027",
+            "credit": "Archivo · DVIDSHUB · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "opep",
             "cuotas"
@@ -461,7 +524,13 @@
           "headline": "\"Ganó tiempo\", dice Rystad",
           "body": "Jorge León, de Rystad Energy, dice que el grupo \"ganó tiempo\" en vez de resolver sus problemas; unos 4 millones de barriles diarios del Golfo, cerca del 4% de la demanda mundial, siguen sin llegar al mercado.",
           "why": "La escasez por la guerra con Irán sigue sin alivio en la oferta.",
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/53584651771_abdfc513b7_b.jpg",
+            "color": "https://live.staticflickr.com/65535/53584651771_abdfc513b7_b.jpg",
+            "alt": "\"Ganó tiempo\", dice Rystad",
+            "credit": "Archivo · rocbolt · flickr · CC BY-NC",
+            "stock": true
+          },
           "tags": [
             "petróleo",
             "irán"
@@ -479,7 +548,13 @@
           "headline": "Irak amenaza con salir",
           "body": "Irak amenazó con abandonar el grupo si no le suben la cuota; Kazajistán también objeta los resultados.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/53584975164_42aec9f93a_b.jpg",
+            "color": "https://live.staticflickr.com/65535/53584975164_42aec9f93a_b.jpg",
+            "alt": "Irak amenaza con salir",
+            "credit": "Archivo · rocbolt · flickr · CC BY-NC",
+            "stock": true
+          },
           "tags": [
             "irak",
             "opep"
@@ -489,7 +564,8 @@
             "url": null
           }
         }
-      ]
+      ],
+      "imageQuery": "Strait of Hormuz oil tanker"
     },
     {
       "id": "poder-judicial-caida-migracion",
@@ -514,7 +590,13 @@
           "headline": "Aeropuertos y fronteras afectados",
           "body": "Migración reportó problemas en el Juan Santamaría, el Daniel Oduber y los puestos fronterizos terrestres por la caída de los sistemas del Poder Judicial.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/2403/2186790385_469a9577d8_b.jpg",
+            "color": "https://live.staticflickr.com/2403/2186790385_469a9577d8_b.jpg",
+            "alt": "Aeropuertos y fronteras afectados",
+            "credit": "Archivo · Sergey Vladimirov · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "migración",
             "aeropuertos"
@@ -532,7 +614,13 @@
           "headline": "Contingencia a las 6:50 a. m.",
           "body": "El Poder Judicial activó su plan de contingencia a las 6:50 a. m. Según Migración, la falla vino tras un mantenimiento de madrugada.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/2237/1568955656_ac5cba936b_b.jpg",
+            "color": "https://live.staticflickr.com/2237/1568955656_ac5cba936b_b.jpg",
+            "alt": "Contingencia a las 6:50 a. m.",
+            "credit": "Archivo · markhillary · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "poder judicial"
           ],
@@ -549,7 +637,13 @@
           "headline": "Aeropuertos operan con normalidad",
           "body": "La conexión se restableció con consultas más lentas; más tarde La Nación reportó que los aeropuertos operaban con normalidad.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/75/174807455_a088652da4_b.jpg",
+            "color": "https://live.staticflickr.com/75/174807455_a088652da4_b.jpg",
+            "alt": "Aeropuertos operan con normalidad",
+            "credit": "Archivo · micahcraig · flickr · CC BY-SA",
+            "stock": true
+          },
           "tags": [
             "aeropuertos"
           ],
@@ -558,7 +652,8 @@
             "url": null
           }
         }
-      ]
+      ],
+      "imageQuery": "airport passport control queue"
     },
     {
       "id": "dolar-minimo",
@@ -568,7 +663,13 @@
       "headline": true,
       "title": "BCCR baja tasa a 2,75% y se dice listo para actuar en el dólar",
       "synopsis": "El BCCR bajó la tasa de política monetaria de 3% a 2,75% por unanimidad, vigente desde el 27, y lleva $346 millones comprados en noviembre. El recorte amplía la brecha con la Reserva Federal y podría abaratar poco a poco créditos de empresas y vivienda, aunque ningún banco ha anunciado bajas. Hay que vigilar la reapertura del Monex el lunes y si el Central interviene ante desorden cambiario.",
-      "image": null,
+      "image": {
+        "url": "https://live.staticflickr.com/7445/13648468785_59f79fe52f_b.jpg",
+        "color": "https://live.staticflickr.com/7445/13648468785_59f79fe52f_b.jpg",
+        "alt": "BCCR baja tasa a 2,75% y se dice listo para actuar en el dólar",
+        "credit": "Archivo · ChristinaT · flickr · CC BY",
+        "stock": true
+      },
       "snippets": [
         {
           "id": "dolar-minimo-tpm",
@@ -578,7 +679,13 @@
           "headline": "Tasa de política baja a 2,75%",
           "body": "El BCCR redujo la tasa de política monetaria de 3% a 2,75% el jueves 26, por unanimidad, en su última reunión del año. Rige desde el 27.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/49/164143244_6796b124c6_b.jpg",
+            "color": "https://live.staticflickr.com/49/164143244_6796b124c6_b.jpg",
+            "alt": "Tasa de política baja a 2,75%",
+            "credit": "Archivo · Runs With Scissors · flickr · CC BY-NC",
+            "stock": true
+          },
           "tags": [
             "bccr",
             "tasas"
@@ -596,7 +703,13 @@
           "headline": "\"Listo para actuar\"",
           "body": "El BCCR está \"listo para actuar\" si se desordena el mercado cambiario; el recorte amplió la diferencia con las tasas de la Fed, que podría crecer en diciembre.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3038/3039554295_1cfcfb4074_b.jpg",
+            "color": "https://live.staticflickr.com/3038/3039554295_1cfcfb4074_b.jpg",
+            "alt": "\"Listo para actuar\"",
+            "credit": "Archivo · catface3 · flickr · CC BY-NC-SA",
+            "stock": true
+          },
           "tags": [
             "bccr",
             "tipo de cambio"
@@ -614,7 +727,13 @@
           "headline": "$346 millones en compras",
           "body": "Las compras de dólares del BCCR suman $346 millones en noviembre.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7852/47063459931_ce35bf6b48_b.jpg",
+            "color": "https://live.staticflickr.com/7852/47063459931_ce35bf6b48_b.jpg",
+            "alt": "$346 millones en compras",
+            "credit": "Archivo · Washington Area Spark · flickr · CC BY-NC",
+            "stock": true
+          },
           "tags": [
             "bccr",
             "reservas"
@@ -632,7 +751,13 @@
           "headline": "Efecto gradual en créditos",
           "body": "La baja podría trasladarse poco a poco a los créditos, incluidos los de vivienda. No hay cifras de bancos que ya hayan bajado sus tasas.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8508/8446059580_4bb92d7873_b.jpg",
+            "color": "https://live.staticflickr.com/8508/8446059580_4bb92d7873_b.jpg",
+            "alt": "Efecto gradual en créditos",
+            "credit": "Archivo · wallygrom · flickr · CC BY-SA",
+            "stock": true
+          },
           "tags": [
             "crédito",
             "vivienda"
@@ -642,7 +767,8 @@
             "url": null
           }
         }
-      ]
+      ],
+      "imageQuery": "US dollar bills Costa Rican colones"
     },
     {
       "id": "prodhab-hacienda-datos",
@@ -667,7 +793,13 @@
           "headline": "Procedimiento sumario contra Hacienda",
           "body": "La Prodhab pide al ministro Rodrigo Chaves y al viceministro Víctor Carvajal explicar si se desarrolla un sistema que trate datos personales en masa.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/5/58/Rodrigo_Chaves%2C_discurso_posesi%C3%B3n_%28cropped%29.jpg",
+            "color": "https://upload.wikimedia.org/wikipedia/commons/5/58/Rodrigo_Chaves%2C_discurso_posesi%C3%B3n_%28cropped%29.jpg",
+            "alt": "Procedimiento sumario contra Hacienda",
+            "credit": "Archivo · Julieth Méndez - Presidencia de la República de Costa Rica · Wikimedia Commons · CC BY-SA",
+            "stock": true
+          },
           "tags": [
             "datos personales",
             "hacienda"
@@ -685,7 +817,13 @@
           "headline": "El anuncio del 24 de junio",
           "body": "Chaves anunció \"tecnologías desarrolladas por el Mossad\" contra el contrabando; después Hacienda dijo que aún no había herramienta definida.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/52098211765_f4d6802c17_b.jpg",
+            "color": "https://live.staticflickr.com/65535/52098211765_f4d6802c17_b.jpg",
+            "alt": "El anuncio del 24 de junio",
+            "credit": "Archivo · World Economic Forum · flickr · CC BY-NC-SA",
+            "stock": true
+          },
           "tags": [
             "contrabando",
             "evasión"
@@ -695,7 +833,8 @@
             "url": "https://www.nacion.com/el-pais/tecnologia-anunciada-por-rodrigo-chaves-lleva-a/NUAAUVPNOBAABALZIRTAZ6FPQA/story/"
           }
         }
-      ]
+      ],
+      "imageQuery": "Rodrigo Chaves Costa Rica"
     },
     {
       "id": "google-centro-datos-belgica",
@@ -720,7 +859,13 @@
           "headline": "Obra detenida en Farciennes",
           "body": "Google frenó la obra por orden de las autoridades regionales, que señalaron que no contaba con el permiso de construcción correspondiente.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/53384790306_efed2a531f_b.jpg",
+            "color": "https://live.staticflickr.com/65535/53384790306_efed2a531f_b.jpg",
+            "alt": "Obra detenida en Farciennes",
+            "credit": "Archivo · Traveller_40 · flickr · CC BY-NC-ND",
+            "stock": true
+          },
           "tags": [
             "google",
             "centros de datos",
@@ -739,7 +884,13 @@
           "headline": "Alerta de Greenpeace",
           "body": "La orden llegó después de una alerta de Greenpeace.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/53384974448_cf8d98e6d1_b.jpg",
+            "color": "https://live.staticflickr.com/65535/53384974448_cf8d98e6d1_b.jpg",
+            "alt": "Alerta de Greenpeace",
+            "credit": "Archivo · Traveller_40 · flickr · CC BY-NC-ND",
+            "stock": true
+          },
           "tags": [
             "greenpeace"
           ],
@@ -748,7 +899,8 @@
             "url": null
           }
         }
-      ]
+      ],
+      "imageQuery": "Google data center construction"
     },
     {
       "id": "arquitectos-reutilizar-edificios",
@@ -758,7 +910,13 @@
       "headline": false,
       "title": "Arquitectos proponen reutilizar edificios antes de demoler",
       "synopsis": "La Unión Internacional de Arquitectos propone priorizar la reutilización de edificios existentes antes de demolerlos. Para desarrolladores y constructoras, el enfoque puede cambiar cómo se evalúan proyectos de renovación frente a obra nueva. Hay que vigilar si colegios profesionales o normativas locales adoptan el criterio.",
-      "image": null,
+      "image": {
+        "url": "https://live.staticflickr.com/5069/5562667256_86072fd160_b.jpg",
+        "color": "https://live.staticflickr.com/5069/5562667256_86072fd160_b.jpg",
+        "alt": "Arquitectos proponen reutilizar edificios antes de demoler",
+        "credit": "Archivo · ell brown · flickr · CC BY",
+        "stock": true
+      },
       "snippets": [
         {
           "id": "arquitectos-reutilizar-edificios-propuesta",
@@ -768,7 +926,13 @@
           "headline": "Reutilizar antes de demoler",
           "body": "La Unión Internacional de Arquitectos propone reutilizar los edificios antes de optar por su demolición.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/5069/5562673408_945cf6705a_b.jpg",
+            "color": "https://live.staticflickr.com/5069/5562673408_945cf6705a_b.jpg",
+            "alt": "Reutilizar antes de demoler",
+            "credit": "Archivo · ell brown · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "arquitectura",
             "sostenibilidad"
@@ -786,7 +950,13 @@
           "headline": "Túnel en Los Negritos",
           "body": "En otra obra, avanza un túnel de 375 metros para frenar el desborde de la quebrada Los Negritos.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/52027199923_6bc8ae5e3a_b.jpg",
+            "color": "https://live.staticflickr.com/65535/52027199923_6bc8ae5e3a_b.jpg",
+            "alt": "Túnel en Los Negritos",
+            "credit": "Archivo · Onasill - Bill Badzo - 149 Million Views - Thank Y · flickr · CC BY-NC-SA",
+            "stock": true
+          },
           "tags": [
             "infraestructura",
             "inundaciones"
@@ -796,7 +966,8 @@
             "url": null
           }
         }
-      ]
+      ],
+      "imageQuery": "old building renovation scaffolding"
     },
     {
       "id": "hospital-alajuela-torre",
@@ -806,7 +977,13 @@
       "headline": false,
       "title": "Arranca torre nueva del Hospital de Alajuela, lista en 2029",
       "synopsis": "Se firmó la orden de inicio de una torre nueva para el Hospital de Alajuela, que estaría lista hasta 2029. Es una de las pocas obras públicas grandes con avance reciente, en una semana sin novedades del CFIA, la SETENA ni el AyA. Hay que vigilar el cronograma y quién ejecuta la obra.",
-      "image": null,
+      "image": {
+        "url": "https://live.staticflickr.com/2322/1526626048_833239d6d4_b.jpg",
+        "color": "https://live.staticflickr.com/2322/1526626048_833239d6d4_b.jpg",
+        "alt": "Arranca torre nueva del Hospital de Alajuela, lista en 2029",
+        "credit": "Archivo · RICarr · flickr · CC BY-NC-ND",
+        "stock": true
+      },
       "snippets": [
         {
           "id": "hospital-alajuela-torre-inicio",
@@ -816,7 +993,13 @@
           "headline": "Orden de inicio firmada",
           "body": "Se firmó la orden de inicio de la nueva torre del Hospital de Alajuela.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/2927/14496921578_8c71d4cf21_b.jpg",
+            "color": "https://live.staticflickr.com/2927/14496921578_8c71d4cf21_b.jpg",
+            "alt": "Orden de inicio firmada",
+            "credit": "Archivo · Theen ... · flickr · CC BY-NC-SA",
+            "stock": true
+          },
           "tags": [
             "hospitales",
             "obra pública"
@@ -834,7 +1017,13 @@
           "headline": "Lista hasta 2029",
           "body": "La torre estaría terminada hasta 2029.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/6186/6078784511_2325af537b_b.jpg",
+            "color": "https://live.staticflickr.com/6186/6078784511_2325af537b_b.jpg",
+            "alt": "Lista hasta 2029",
+            "credit": "Archivo · Adriano_of_Adelaide · flickr · CC BY-NC-SA",
+            "stock": true
+          },
           "tags": [
             "plazos"
           ],
@@ -843,7 +1032,8 @@
             "url": null
           }
         }
-      ]
+      ],
+      "imageQuery": "hospital construction site crane"
     },
     {
       "id": "ostional-arribada",
@@ -853,7 +1043,13 @@
       "headline": false,
       "title": "Arribada récord en Ostional: 347.000 tortugas lora",
       "synopsis": "La arribada de tortugas lora en Ostional duró más de 50 días y reunió unas 347.000 hembras, por encima de los máximos mensuales de los últimos cinco años, según el Minae. Es una de 11 arribadas en 2026 y refuerza el valor del refugio para la conservación y el turismo. Hay que vigilar la eclosión de los nidos en las próximas semanas.",
-      "image": null,
+      "image": {
+        "url": "https://live.staticflickr.com/5518/9369156423_84e3d6e4fb_b.jpg",
+        "color": "https://live.staticflickr.com/5518/9369156423_84e3d6e4fb_b.jpg",
+        "alt": "Arribada récord en Ostional: 347.000 tortugas lora",
+        "credit": "Archivo · Eustaquio Santimano · flickr · CC BY-NC-SA",
+        "stock": true
+      },
       "snippets": [
         {
           "id": "ostional-arribada-cifra",
@@ -863,7 +1059,13 @@
           "headline": "Unas 347.000 hembras",
           "body": "La arribada duró más de 50 días y contabilizó unas 347.000 hembras, según el Minae.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7180/6780166094_9b935bbda4_b.jpg",
+            "color": "https://live.staticflickr.com/7180/6780166094_9b935bbda4_b.jpg",
+            "alt": "Unas 347.000 hembras",
+            "credit": "Archivo · Jeroen Looyé · flickr · CC BY-SA",
+            "stock": true
+          },
           "tags": [
             "tortugas",
             "ostional"
@@ -881,7 +1083,13 @@
           "headline": "Supera máximos de cinco años",
           "body": "Supera los máximos mensuales de los últimos cinco años y es una de 11 arribadas en 2026.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3512/3467490943_fb0734e776_b.jpg",
+            "color": "https://live.staticflickr.com/3512/3467490943_fb0734e776_b.jpg",
+            "alt": "Supera máximos de cinco años",
+            "credit": "Archivo · krembo1 · flickr · CC BY-NC",
+            "stock": true
+          },
           "tags": [
             "conservación"
           ],
@@ -890,7 +1098,8 @@
             "url": null
           }
         }
-      ]
+      ],
+      "imageQuery": "olive ridley turtles nesting beach"
     },
     {
       "id": "indice-desarrollo-sostenible",
@@ -900,7 +1109,13 @@
       "headline": false,
       "title": "Costa Rica lidera índice de desarrollo sostenible",
       "synopsis": "Un índice de la Universidad Autónoma de Barcelona, publicado en Ecological Economics con datos de 2023, pone a Costa Rica primera en una versión y segunda en otra. Ningún país alcanza el desarrollo sostenible pleno, lo que matiza el logro pero confirma la posición del país. Hay que vigilar si la medición se actualiza con datos más recientes.",
-      "image": null,
+      "image": {
+        "url": "https://live.staticflickr.com/3666/10946511374_a6aee2f6a3_b.jpg",
+        "color": "https://live.staticflickr.com/3666/10946511374_a6aee2f6a3_b.jpg",
+        "alt": "Costa Rica lidera índice de desarrollo sostenible",
+        "credit": "Archivo · blueandyou.photography · flickr · CC BY-NC-ND",
+        "stock": true
+      },
       "snippets": [
         {
           "id": "indice-desarrollo-sostenible-posicion",
@@ -910,7 +1125,13 @@
           "headline": "Primera y segunda",
           "body": "Costa Rica queda primera en una versión del índice y segunda en otra, con datos de 2023.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/5462/13891152998_099a931978_b.jpg",
+            "color": "https://live.staticflickr.com/5462/13891152998_099a931978_b.jpg",
+            "alt": "Primera y segunda",
+            "credit": "Archivo · Steve's stills · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "sostenibilidad",
             "rankings"
@@ -928,7 +1149,13 @@
           "headline": "Nadie llega al pleno",
           "body": "Según el estudio publicado en Ecological Economics, ningún país alcanza el desarrollo sostenible pleno.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/138/318167184_a33be5f8ff_b.jpg",
+            "color": "https://live.staticflickr.com/138/318167184_a33be5f8ff_b.jpg",
+            "alt": "Nadie llega al pleno",
+            "credit": "Archivo · thombo2 · flickr · CC BY-SA",
+            "stock": true
+          },
           "tags": [
             "sostenibilidad"
           ],
@@ -937,7 +1164,8 @@
             "url": null
           }
         }
-      ]
+      ],
+      "imageQuery": "Costa Rica rainforest landscape"
     }
   ],
   "suggestions": [
@@ -949,7 +1177,13 @@
       "headline": false,
       "title": "Trump propone aranceles a 14 socios por subsidios",
       "synopsis": "El gobierno de Trump propuso aranceles a 14 socios comerciales, entre ellos China y países de la UE, por subsidios a la industria. Es el intento de reconstruir los aranceles que la Corte Suprema anuló en febrero. Hay que vigilar si Centroamérica entra en la lista y las represalias.",
-      "image": null,
+      "image": {
+        "url": "https://live.staticflickr.com/65535/54300258022_a6763fde59_b.jpg",
+        "color": "https://live.staticflickr.com/65535/54300258022_a6763fde59_b.jpg",
+        "alt": "Trump propone aranceles a 14 socios por subsidios",
+        "credit": "Archivo · BC Gov Photos · flickr · CC BY-NC-ND",
+        "stock": true
+      },
       "snippets": [
         {
           "id": "aranceles-trump-subsidios-propuesta",
@@ -959,7 +1193,13 @@
           "headline": "14 socios en la mira",
           "body": "La propuesta incluye a China y a países de la Unión Europea, por subsidios a la industria.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/54301128581_03318a914a_b.jpg",
+            "color": "https://live.staticflickr.com/65535/54301128581_03318a914a_b.jpg",
+            "alt": "14 socios en la mira",
+            "credit": "Archivo · BC Gov Photos · flickr · CC BY-NC-ND",
+            "stock": true
+          },
           "tags": [
             "aranceles",
             "comercio"
@@ -977,7 +1217,13 @@
           "headline": "Tras el fallo de febrero",
           "body": "Busca reconstruir los aranceles que la Corte Suprema anuló en febrero.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/54301128641_5ee16486be_b.jpg",
+            "color": "https://live.staticflickr.com/65535/54301128641_5ee16486be_b.jpg",
+            "alt": "Tras el fallo de febrero",
+            "credit": "Archivo · BC Gov Photos · flickr · CC BY-NC-ND",
+            "stock": true
+          },
           "tags": [
             "corte suprema"
           ],
@@ -986,7 +1232,8 @@
             "url": null
           }
         }
-      ]
+      ],
+      "imageQuery": "Donald Trump tariffs announcement"
     },
     {
       "id": "colombia-ataques-policia",
@@ -996,7 +1243,13 @@
       "headline": false,
       "title": "Ataques con drones a la policía en Cúcuta y Ocaña",
       "synopsis": "Hubo ataques con explosivos y drones contra puestos de policía en Cúcuta y Ocaña, Colombia. El presidente Abelardo de la Espriella dijo que la ofensiva \"aumentará\". Hay que vigilar la respuesta militar en la frontera con Venezuela.",
-      "image": null,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Estacion_policia_movil_C%C3%BAcuta_ene_2023.jpg/1280px-Estacion_policia_movil_C%C3%BAcuta_ene_2023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "color": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Estacion_policia_movil_C%C3%BAcuta_ene_2023.jpg/1280px-Estacion_policia_movil_C%C3%BAcuta_ene_2023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "alt": "Ataques con drones a la policía en Cúcuta y Ocaña",
+        "credit": "Archivo · EEIM · Wikimedia Commons · CC BY-SA 4.0",
+        "stock": true
+      },
       "snippets": [
         {
           "id": "colombia-ataques-policia-hechos",
@@ -1006,7 +1259,13 @@
           "headline": "Explosivos y drones",
           "body": "Los ataques golpearon puestos policiales en Cúcuta y Ocaña; en Agua Clara no hubo policías muertos ni heridos.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Policia_Atalaya_C%C3%BAcuta.jpeg/1280px-Policia_Atalaya_C%C3%BAcuta.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "color": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Policia_Atalaya_C%C3%BAcuta.jpeg/1280px-Policia_Atalaya_C%C3%BAcuta.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "alt": "Explosivos y drones",
+            "credit": "Archivo · EEIM · Wikimedia Commons · CC BY-SA 3.0",
+            "stock": true
+          },
           "tags": [
             "colombia",
             "seguridad"
@@ -1024,7 +1283,13 @@
           "headline": "\"Aumentará\"",
           "body": "Abelardo de la Espriella dijo que la ofensiva \"aumentará\".",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Polic%C3%ADa_metro_C%C3%BAcuta_my_2021.jpg/1280px-Polic%C3%ADa_metro_C%C3%BAcuta_my_2021.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "color": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Polic%C3%ADa_metro_C%C3%BAcuta_my_2021.jpg/1280px-Polic%C3%ADa_metro_C%C3%BAcuta_my_2021.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "alt": "\"Aumentará\"",
+            "credit": "Archivo · EEIM · Wikimedia Commons · CC BY-SA 4.0",
+            "stock": true
+          },
           "tags": [
             "colombia"
           ],
@@ -1033,7 +1298,8 @@
             "url": null
           }
         }
-      ]
+      ],
+      "imageQuery": "Colombian police station Cucuta"
     },
     {
       "id": "ucrania-bombardeos",
@@ -1043,7 +1309,13 @@
       "headline": false,
       "title": "Bombardeos rusos dejan tres muertos en Ucrania",
       "synopsis": "Bombardeos rusos dejaron tres muertos y Moscú dice haber tomado una aldea. RBC-Ucrania reportó un ataque con 140 drones. Hay que vigilar la ofensiva rusa de invierno.",
-      "image": null,
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Borodianka_after_Russian_shelling%2C_08_April_2022_%2811%29.jpg",
+        "color": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Borodianka_after_Russian_shelling%2C_08_April_2022_%2811%29.jpg",
+        "alt": "Bombardeos rusos dejan tres muertos en Ucrania",
+        "credit": "Archivo · State Emergency Service of Ukraine · Wikimedia Commons · CC BY",
+        "stock": true
+      },
       "snippets": [
         {
           "id": "ucrania-bombardeos-muertos",
@@ -1053,7 +1325,13 @@
           "headline": "Tres muertos",
           "body": "Los ataques rusos dejaron tres muertos; Moscú afirma haber tomado una aldea.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Destructions_in_Kostiantynivka_after_Russian_attack%2C_2024-04-09_%2801%29.jpg",
+            "color": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Destructions_in_Kostiantynivka_after_Russian_attack%2C_2024-04-09_%2801%29.jpg",
+            "alt": "Tres muertos",
+            "credit": "Archivo · State Emergency Service of Ukraine · Wikimedia Commons · CC BY",
+            "stock": true
+          },
           "tags": [
             "ucrania",
             "rusia"
@@ -1071,7 +1349,13 @@
           "headline": "140 drones",
           "body": "RBC-Ucrania reportó un ataque con 140 drones.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Destructions_in_Kupiansk_after_Russian_bombing%2C_2024-04-07_%2802%29.jpg",
+            "color": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Destructions_in_Kupiansk_after_Russian_bombing%2C_2024-04-07_%2802%29.jpg",
+            "alt": "140 drones",
+            "credit": "Archivo · Kharkiv Regional State Administration · Wikimedia Commons · CC BY",
+            "stock": true
+          },
           "tags": [
             "drones"
           ],
@@ -1080,7 +1364,8 @@
             "url": null
           }
         }
-      ]
+      ],
+      "imageQuery": "Ukraine bombed building rubble"
     },
     {
       "id": "francia-marchas",
@@ -1090,7 +1375,13 @@
       "headline": false,
       "title": "Francia: marchas pacíficas y con menos gente",
       "synopsis": "Las marchas en Francia fueron mayormente pacíficas y con mucha menos asistencia. La del 21 de noviembre reunió 82.500 personas, 21.500 en París, con unos 70.000 agentes desplegados. Falta la cifra de hoy.",
-      "image": null,
+      "image": {
+        "url": "https://live.staticflickr.com/927/29574958808_ddcc7bd8cf_b.jpg",
+        "color": "https://live.staticflickr.com/927/29574958808_ddcc7bd8cf_b.jpg",
+        "alt": "Francia: marchas pacíficas y con menos gente",
+        "credit": "Archivo · alisdare1 · flickr · CC BY-SA",
+        "stock": true
+      },
       "snippets": [
         {
           "id": "francia-marchas-cifra",
@@ -1100,7 +1391,13 @@
           "headline": "82.500 el 21-11",
           "body": "En la marcha del 21 de noviembre hubo 82.500 personas, 21.500 de ellas en París.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/1821/43397035932_4a82552dff_b.jpg",
+            "color": "https://live.staticflickr.com/1821/43397035932_4a82552dff_b.jpg",
+            "alt": "82.500 el 21-11",
+            "credit": "Archivo · alisdare1 · flickr · CC BY-SA",
+            "stock": true
+          },
           "tags": [
             "francia",
             "protestas"
@@ -1118,7 +1415,13 @@
           "headline": "70.000 agentes",
           "body": "Se desplegaron unos 70.000 agentes de seguridad.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/1785/42728778584_f4989d3a75_b.jpg",
+            "color": "https://live.staticflickr.com/1785/42728778584_f4989d3a75_b.jpg",
+            "alt": "70.000 agentes",
+            "credit": "Archivo · alisdare1 · flickr · CC BY-SA",
+            "stock": true
+          },
           "tags": [
             "francia"
           ],
@@ -1127,7 +1430,8 @@
             "url": null
           }
         }
-      ]
+      ],
+      "imageQuery": "Paris street protest march"
     },
     {
       "id": "openai-apple-contrademanda",
@@ -1137,7 +1441,13 @@
       "headline": false,
       "title": "OpenAI contrademanda a Apple por secretos comerciales",
       "synopsis": "OpenAI presentó una contrademanda ante un tribunal federal de San José, California, contra Apple. La acusa de robar secretos mediante un exempleado y de presionar a proveedores para frenar sus dispositivos. Responde a la demanda de Apple del 10 de julio.",
-      "image": null,
+      "image": {
+        "url": "https://live.staticflickr.com/7287/8735787691_241bee973f_b.jpg",
+        "color": "https://live.staticflickr.com/7287/8735787691_241bee973f_b.jpg",
+        "alt": "OpenAI contrademanda a Apple por secretos comerciales",
+        "credit": "Archivo · Theen ... · flickr · CC BY-NC-SA",
+        "stock": true
+      },
       "snippets": [
         {
           "id": "openai-apple-contrademanda-acusacion",
@@ -1147,7 +1457,13 @@
           "headline": "Secretos y proveedores",
           "body": "OpenAI acusa a Apple de robarle secretos a través de un exempleado y de presionar a proveedores contra sus dispositivos.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3874/15193732706_10624a9699_b.jpg",
+            "color": "https://live.staticflickr.com/3874/15193732706_10624a9699_b.jpg",
+            "alt": "Secretos y proveedores",
+            "credit": "Archivo · North Charleston · flickr · CC BY-SA",
+            "stock": true
+          },
           "tags": [
             "openai",
             "apple",
@@ -1166,7 +1482,13 @@
           "headline": "Respuesta a la demanda de julio",
           "body": "Es la respuesta a la demanda que Apple presentó el 10 de julio.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/2640/3792883255_69e47d752b_b.jpg",
+            "color": "https://live.staticflickr.com/2640/3792883255_69e47d752b_b.jpg",
+            "alt": "Respuesta a la demanda de julio",
+            "credit": "Archivo · Studio SSAMO · flickr · CC BY-NC-ND",
+            "stock": true
+          },
           "tags": [
             "tribunales"
           ],
@@ -1175,7 +1497,8 @@
             "url": null
           }
         }
-      ]
+      ],
+      "imageQuery": "OpenAI Apple logos courtroom"
     },
     {
       "id": "ciberataques-costa-rica",
@@ -1185,7 +1508,13 @@
       "headline": false,
       "title": "Ciberataques en Costa Rica crecen 165% desde 2023",
       "synopsis": "Los ciberataques a instituciones y empresas en Costa Rica crecieron 165% desde 2023, según Check Point. Para cualquier empresa, el dato sube la prioridad de respaldo y seguridad. Falta la fecha exacta del informe.",
-      "image": null,
+      "image": {
+        "url": "https://live.staticflickr.com/8549/29402709463_4d693aee71_b.jpg",
+        "color": "https://live.staticflickr.com/8549/29402709463_4d693aee71_b.jpg",
+        "alt": "Ciberataques en Costa Rica crecen 165% desde 2023",
+        "credit": "Archivo · Visual Content · flickr · CC BY",
+        "stock": true
+      },
       "snippets": [
         {
           "id": "ciberataques-costa-rica-cifra",
@@ -1195,7 +1524,13 @@
           "headline": "+165% desde 2023",
           "body": "Check Point reporta un aumento de 165% en ataques a instituciones y empresas costarricenses desde 2023.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8116/29723649810_8cb4a06489_b.jpg",
+            "color": "https://live.staticflickr.com/8116/29723649810_8cb4a06489_b.jpg",
+            "alt": "+165% desde 2023",
+            "credit": "Archivo · Visual Content · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "ciberseguridad"
           ],
@@ -1212,7 +1547,13 @@
           "headline": "Instituciones y empresas",
           "body": "El aumento abarca tanto a instituciones públicas como a empresas privadas.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/2039/2078867809_7e98281d7f_b.jpg",
+            "color": "https://live.staticflickr.com/2039/2078867809_7e98281d7f_b.jpg",
+            "alt": "Instituciones y empresas",
+            "credit": "Archivo · sweethappychick1985 · flickr · CC BY-ND",
+            "stock": true
+          },
           "tags": [
             "empresas"
           ],
@@ -1221,7 +1562,8 @@
             "url": null
           }
         }
-      ]
+      ],
+      "imageQuery": "cybersecurity hacker computer screen"
     },
     {
       "id": "ar-holdings-expansion",
@@ -1231,7 +1573,13 @@
       "headline": false,
       "title": "AR Holdings abrirá más restaurantes y una marca nueva",
       "synopsis": "AR Holdings, con casi 3.000 empleados, abrirá más Subway, Dunkin', Olive Garden y P.F. Chang's, además de una marca nueva, según su director, Antonio Burgo. Contrasta con la pregunta sobre restaurantes vacíos. Hay que vigilar ubicaciones y plazos.",
-      "image": null,
+      "image": {
+        "url": "https://live.staticflickr.com/7088/13954663584_5e515d66fa_b.jpg",
+        "color": "https://live.staticflickr.com/7088/13954663584_5e515d66fa_b.jpg",
+        "alt": "AR Holdings abrirá más restaurantes y una marca nueva",
+        "credit": "Archivo · JeepersMedia · flickr · CC BY",
+        "stock": true
+      },
       "snippets": [
         {
           "id": "ar-holdings-expansion-empleados",
@@ -1241,7 +1589,13 @@
           "headline": "Casi 3.000 empleados",
           "body": "El grupo tiene casi 3.000 colaboradores en Costa Rica.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7329/12777879783_b74f29b899_b.jpg",
+            "color": "https://live.staticflickr.com/7329/12777879783_b74f29b899_b.jpg",
+            "alt": "Casi 3.000 empleados",
+            "credit": "Archivo · Random Retail · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "restaurantes",
             "empleo"
@@ -1259,7 +1613,13 @@
           "headline": "Más franquicias y marca propia",
           "body": "Antonio Burgo anunció más locales de Subway, Dunkin', Olive Garden y P.F. Chang's y una marca nueva de restaurantes.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7305/13954689324_3d41af04f6_b.jpg",
+            "color": "https://live.staticflickr.com/7305/13954689324_3d41af04f6_b.jpg",
+            "alt": "Más franquicias y marca propia",
+            "credit": "Archivo · JeepersMedia · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "franquicias"
           ],
@@ -1268,7 +1628,8 @@
             "url": null
           }
         }
-      ]
+      ],
+      "imageQuery": "Olive Garden restaurant exterior"
     },
     {
       "id": "restaurantes-vacios",
@@ -1278,7 +1639,13 @@
       "headline": false,
       "title": "¿Por qué hay restaurantes vacíos?",
       "synopsis": "La Nación analiza si los restaurantes vacíos son una tendencia, un cambio de fondo o un efecto del tipo de cambio. Sirve de contrapunto a la expansión de AR Holdings. Importa a todo negocio de consumo.",
-      "image": null,
+      "image": {
+        "url": "https://live.staticflickr.com/65535/51312121574_2c9d9a9ba5_b.jpg",
+        "color": "https://live.staticflickr.com/65535/51312121574_2c9d9a9ba5_b.jpg",
+        "alt": "¿Por qué hay restaurantes vacíos?",
+        "credit": "Archivo · SheepGuardingLlama · flickr · CC BY-NC-SA",
+        "stock": true
+      },
       "snippets": [
         {
           "id": "restaurantes-vacios-pregunta",
@@ -1288,7 +1655,13 @@
           "headline": "Tendencia o tipo de cambio",
           "body": "La Revista Dominical se pregunta si la baja afluencia es tendencia, cambio de fondo o efecto cambiario.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/4642/39351324432_67f80ec96e_b.jpg",
+            "color": "https://live.staticflickr.com/4642/39351324432_67f80ec96e_b.jpg",
+            "alt": "Tendencia o tipo de cambio",
+            "credit": "Archivo · nan palmero · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "consumo",
             "restaurantes"
@@ -1306,7 +1679,13 @@
           "headline": "Contraste con expansiones",
           "body": "Mientras tanto, grupos como AR Holdings anuncian más aperturas.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3161/2318943806_1d35302922_b.jpg",
+            "color": "https://live.staticflickr.com/3161/2318943806_1d35302922_b.jpg",
+            "alt": "Contraste con expansiones",
+            "credit": "Archivo · Lauren Manning · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "consumo"
           ],
@@ -1315,7 +1694,8 @@
             "url": null
           }
         }
-      ]
+      ],
+      "imageQuery": "empty restaurant tables"
     },
     {
       "id": "turismo-temporada-alta",
@@ -1325,7 +1705,13 @@
       "headline": false,
       "title": "Temporada alta con menos asientos y presión en vivienda",
       "synopsis": "La temporada alta empieza con menos asientos de avión y vuelos más caros. Otro estudio muestra que la población percibe beneficios desiguales del turismo y presión sobre la vivienda. Relevante para quien desarrolla vivienda en zonas turísticas.",
-      "image": null,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Juan_Satamar%C3%ADa_International_Airport_passenger_destinations.png/1280px-Juan_Satamar%C3%ADa_International_Airport_passenger_destinations.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "color": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Juan_Satamar%C3%ADa_International_Airport_passenger_destinations.png/1280px-Juan_Satamar%C3%ADa_International_Airport_passenger_destinations.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "alt": "Temporada alta con menos asientos y presión en vivienda",
+        "credit": "Archivo · WamonWiki · Wikimedia Commons · CC BY-SA 4.0",
+        "stock": true
+      },
       "snippets": [
         {
           "id": "turismo-temporada-alta-vuelos",
@@ -1335,7 +1721,13 @@
           "headline": "Menos asientos, vuelos caros",
           "body": "La temporada alta arranca con menor oferta de asientos y tarifas más altas.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/B738_%285521163305%29.jpg/1280px-B738_%285521163305%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "color": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/B738_%285521163305%29.jpg/1280px-B738_%285521163305%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "alt": "Menos asientos, vuelos caros",
+            "credit": "Archivo · Bernal Saborio from Costa Rica · Wikimedia Commons · CC BY-SA 2.0",
+            "stock": true
+          },
           "tags": [
             "turismo",
             "aerolíneas"
@@ -1353,7 +1745,13 @@
           "headline": "Presión sobre la vivienda",
           "body": "Un estudio encontró percepción de beneficios desiguales del turismo y presión sobre la vivienda.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Kharkiv_International_Airport._Passenger_Terminal_A.jpg/1280px-Kharkiv_International_Airport._Passenger_Terminal_A.jpg",
+            "color": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Kharkiv_International_Airport._Passenger_Terminal_A.jpg/1280px-Kharkiv_International_Airport._Passenger_Terminal_A.jpg",
+            "alt": "Presión sobre la vivienda",
+            "credit": "Archivo · Gnesener1900 · Wikimedia Commons · CC BY-SA",
+            "stock": true
+          },
           "tags": [
             "vivienda"
           ],
@@ -1362,7 +1760,8 @@
             "url": null
           }
         }
-      ]
+      ],
+      "imageQuery": "Juan Santamaria airport passengers"
     },
     {
       "id": "ccss-remates-casas",
@@ -1372,7 +1771,13 @@
       "headline": false,
       "title": "CCSS remata casas en San José desde ¢12,9 millones",
       "synopsis": "La CCSS prepara remates de casas en San José con precios base desde ¢12,9 millones. Es una oportunidad para compradores e inversionistas inmobiliarios. Hay que vigilar fechas y condiciones.",
-      "image": null,
+      "image": {
+        "url": "https://live.staticflickr.com/8208/8235427992_46e4031b73_b.jpg",
+        "color": "https://live.staticflickr.com/8208/8235427992_46e4031b73_b.jpg",
+        "alt": "CCSS remata casas en San José desde ¢12,9 millones",
+        "credit": "Archivo · blprnt_van · flickr · CC BY",
+        "stock": true
+      },
       "snippets": [
         {
           "id": "ccss-remates-casas-precio",
@@ -1382,7 +1787,13 @@
           "headline": "Desde ¢12,9 millones",
           "body": "Los remates de casas en San José parten de ¢12,9 millones.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8065/8234365401_47f6389073_b.jpg",
+            "color": "https://live.staticflickr.com/8065/8234365401_47f6389073_b.jpg",
+            "alt": "Desde ¢12,9 millones",
+            "credit": "Archivo · blprnt_van · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "ccss",
             "inmobiliario"
@@ -1400,7 +1811,13 @@
           "headline": "En San José",
           "body": "Las propiedades a rematar se ubican en San José.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8060/8235428432_3ce6e1f773_b.jpg",
+            "color": "https://live.staticflickr.com/8060/8235428432_3ce6e1f773_b.jpg",
+            "alt": "En San José",
+            "credit": "Archivo · blprnt_van · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "remates"
           ],
@@ -1409,7 +1826,8 @@
             "url": null
           }
         }
-      ]
+      ],
+      "imageQuery": "houses for sale San Jose"
     },
     {
       "id": "gestion-empresa-sociedad",
@@ -1419,7 +1837,13 @@
       "headline": false,
       "title": "Roche: ¿cómo triunfa una empresa en una sociedad fallida?",
       "synopsis": "Álvaro Soto, gerente de Roche para el Caribe, Centroamérica y Venezuela, plantea en el pódcast Infiltrados cómo puede tener éxito una empresa en una sociedad fallida. El Financiero también cuenta cómo IGO Productos se recuperó tras caer en el supermercado. Lecciones de gestión.",
-      "image": null,
+      "image": {
+        "url": "https://live.staticflickr.com/115/299909332_29cf765c65_b.jpg",
+        "color": "https://live.staticflickr.com/115/299909332_29cf765c65_b.jpg",
+        "alt": "Roche: ¿cómo triunfa una empresa en una sociedad fallida?",
+        "credit": "Archivo · Derek K. Miller (1969-2011) · flickr · CC BY-NC",
+        "stock": true
+      },
       "snippets": [
         {
           "id": "gestion-empresa-sociedad-roche",
@@ -1429,7 +1853,13 @@
           "headline": "La pregunta de Soto",
           "body": "Álvaro Soto pregunta cómo va a tener éxito una empresa en una sociedad fallida.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/52/176316944_e2447367d4_b.jpg",
+            "color": "https://live.staticflickr.com/52/176316944_e2447367d4_b.jpg",
+            "alt": "La pregunta de Soto",
+            "credit": "Archivo · Imeallach · flickr · CC BY-NC",
+            "stock": true
+          },
           "tags": [
             "gestión",
             "liderazgo"
@@ -1447,7 +1877,13 @@
           "headline": "IGO Productos se recupera",
           "body": "IGO Productos logró recuperarse después de caer en las ventas de supermercado.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/119/299909756_2e3add3220_b.jpg",
+            "color": "https://live.staticflickr.com/119/299909756_2e3add3220_b.jpg",
+            "alt": "IGO Productos se recupera",
+            "credit": "Archivo · Derek K. Miller (1969-2011) · flickr · CC BY-NC",
+            "stock": true
+          },
           "tags": [
             "pymes"
           ],
@@ -1456,7 +1892,8 @@
             "url": null
           }
         }
-      ]
+      ],
+      "imageQuery": "podcast interview studio microphone"
     },
     {
       "id": "rop-reforma-dos-fondos",
@@ -1466,7 +1903,13 @@
       "headline": false,
       "title": "Supén: dividir el ROP en dos fondos, a más tardar en enero",
       "synopsis": "El jefe de la Supén dice que dividir el ROP en dos fondos es necesario de todos modos y estima su aprobación a más tardar en enero de 2027. Afecta la pensión complementaria de todos los trabajadores. Hay que vigilar el trámite legislativo.",
-      "image": null,
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Elderly_worker_in_front_of_a_shop%2C_NINO_F_Scholten_Porte_Entree_401-449_33.tiff",
+        "color": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Elderly_worker_in_front_of_a_shop%2C_NINO_F_Scholten_Porte_Entree_401-449_33.tiff",
+        "alt": "Supén: dividir el ROP en dos fondos, a más tardar en enero",
+        "credit": "Archivo · Frank Scholten · Wikimedia Commons · CC BY-SA",
+        "stock": true
+      },
       "snippets": [
         {
           "id": "rop-reforma-dos-fondos-supen",
@@ -1476,7 +1919,13 @@
           "headline": "\"Necesario de todos modos\"",
           "body": "El jefe de la Supén considera necesaria la división del ROP en dos fondos.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/6212/6359009399_5366d094b7_b.jpg",
+            "color": "https://live.staticflickr.com/6212/6359009399_5366d094b7_b.jpg",
+            "alt": "\"Necesario de todos modos\"",
+            "credit": "Archivo · World Bank Photo Collection · flickr · CC BY-NC-ND",
+            "stock": true
+          },
           "tags": [
             "pensiones",
             "rop"
@@ -1494,7 +1943,13 @@
           "headline": "Enero de 2027",
           "body": "Estima que la reforma se aprobaría a más tardar en enero de 2027.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8481/8285801659_e455df1c33_b.jpg",
+            "color": "https://live.staticflickr.com/8481/8285801659_e455df1c33_b.jpg",
+            "alt": "Enero de 2027",
+            "credit": "Archivo · Navaneeth K N · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "supén"
           ],
@@ -1503,7 +1958,8 @@
             "url": null
           }
         }
-      ]
+      ],
+      "imageQuery": "retirement pension savings elderly worker"
     },
     {
       "id": "black-friday-hacienda",
@@ -1513,7 +1969,13 @@
       "headline": false,
       "title": "Black Friday: Hacienda con operativos encubiertos",
       "synopsis": "Hacienda hizo operativos con funcionarios encubiertos en todo el país durante el Black Friday. Un análisis de La Nación revisa qué productos sí bajaron de precio. Útil para comercios y consumidores.",
-      "image": null,
+      "image": {
+        "url": "https://live.staticflickr.com/5245/5227664185_c14425cc2a_b.jpg",
+        "color": "https://live.staticflickr.com/5245/5227664185_c14425cc2a_b.jpg",
+        "alt": "Black Friday: Hacienda con operativos encubiertos",
+        "credit": "Archivo · jbhthescots · flickr · CC BY-ND",
+        "stock": true
+      },
       "snippets": [
         {
           "id": "black-friday-hacienda-operativos",
@@ -1523,7 +1985,13 @@
           "headline": "Funcionarios encubiertos",
           "body": "Hacienda desplegó operativos con funcionarios encubiertos en todo el país.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/52533669370_62fcf19acd_b.jpg",
+            "color": "https://live.staticflickr.com/65535/52533669370_62fcf19acd_b.jpg",
+            "alt": "Funcionarios encubiertos",
+            "credit": "Archivo · Neil. Moralee · flickr · CC BY-NC-ND",
+            "stock": true
+          },
           "tags": [
             "hacienda",
             "comercio"
@@ -1541,7 +2009,13 @@
           "headline": "Qué bajó de verdad",
           "body": "La Nación analiza qué productos realmente bajaron de precio.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7030/6396732367_2958bf1ec5_b.jpg",
+            "color": "https://live.staticflickr.com/7030/6396732367_2958bf1ec5_b.jpg",
+            "alt": "Qué bajó de verdad",
+            "credit": "Archivo · JMS2 · flickr · CC BY-NC",
+            "stock": true
+          },
           "tags": [
             "consumo"
           ],
@@ -1550,7 +2024,8 @@
             "url": null
           }
         }
-      ]
+      ],
+      "imageQuery": "Black Friday store shoppers"
     },
     {
       "id": "sarampion-minimo-historico",
@@ -1575,7 +2050,13 @@
           "headline": "Mínimo histórico",
           "body": "La OMS reporta el menor número de muertes por sarampión registrado.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/2933/14004223871_1bc9ce3628_b.jpg",
+            "color": "https://live.staticflickr.com/2933/14004223871_1bc9ce3628_b.jpg",
+            "alt": "Mínimo histórico",
+            "credit": "Archivo · theglobalpanorama · flickr · CC BY-SA",
+            "stock": true
+          },
           "tags": [
             "salud",
             "vacunas"
@@ -1593,7 +2074,13 @@
           "headline": "72.000 muertes, -91%",
           "body": "En 2025 hubo 72.000 muertes, 91% menos que en 2000; EE. UU., México y Bolivia perdieron el estatus de libres.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/2899/14007845084_c1f5f3ce9e_b.jpg",
+            "color": "https://live.staticflickr.com/2899/14007845084_c1f5f3ce9e_b.jpg",
+            "alt": "72.000 muertes, -91%",
+            "credit": "Archivo · theglobalpanorama · flickr · CC BY-SA",
+            "stock": true
+          },
           "tags": [
             "sarampión"
           ],
@@ -1602,7 +2089,8 @@
             "url": null
           }
         }
-      ]
+      ],
+      "imageQuery": "measles vaccine child injection"
     },
     {
       "id": "especies-recuperacion",
@@ -1612,7 +2100,13 @@
       "headline": false,
       "title": "La conservación funciona: 61% de especies se recuperan",
       "synopsis": "Un estudio encontró que 61% de las especies amenazadas con ayuda de conservación se recuperaron hasta al menos 100 individuos. Sin ayuda, solo lo logró el 2%. Evidencia del valor de invertir en conservación.",
-      "image": null,
+      "image": {
+        "url": "https://live.staticflickr.com/7076/6857072152_e4d1b0c66b_b.jpg",
+        "color": "https://live.staticflickr.com/7076/6857072152_e4d1b0c66b_b.jpg",
+        "alt": "La conservación funciona: 61% de especies se recuperan",
+        "credit": "Archivo · United Nations Photo · flickr · CC BY-NC-ND",
+        "stock": true
+      },
       "snippets": [
         {
           "id": "especies-recuperacion-cifra",
@@ -1622,7 +2116,13 @@
           "headline": "61% contra 2%",
           "body": "Con ayuda, 61% de las especies llegaron a al menos 100 individuos; sin ella, 2%.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3745/9510464042_ffa0a3e105_b.jpg",
+            "color": "https://live.staticflickr.com/3745/9510464042_ffa0a3e105_b.jpg",
+            "alt": "61% contra 2%",
+            "credit": "Archivo · MyFWC Florida Fish and Wildlife · flickr · CC BY-ND",
+            "stock": true
+          },
           "tags": [
             "conservación",
             "biodiversidad"
@@ -1640,7 +2140,13 @@
           "headline": "Umbral de 100 individuos",
           "body": "El estudio midió la recuperación como alcanzar al menos 100 individuos.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3719/9507669113_507f663a77_b.jpg",
+            "color": "https://live.staticflickr.com/3719/9507669113_507f663a77_b.jpg",
+            "alt": "Umbral de 100 individuos",
+            "credit": "Archivo · MyFWC Florida Fish and Wildlife · flickr · CC BY-ND",
+            "stock": true
+          },
           "tags": [
             "ciencia"
           ],
@@ -1649,7 +2155,8 @@
             "url": null
           }
         }
-      ]
+      ],
+      "imageQuery": "endangered species wildlife conservation"
     },
     {
       "id": "monologos-cientificos",
@@ -1659,7 +2166,13 @@
       "headline": false,
       "title": "Costarricense gana final iberoamericana de monólogos científicos",
       "synopsis": "Un costarricense ganó la final iberoamericana de monólogos científicos. Es un reconocimiento a la divulgación científica nacional. Vale conocer al ganador y su tema.",
-      "image": null,
+      "image": {
+        "url": "https://live.staticflickr.com/2499/3870072921_1228887770_b.jpg",
+        "color": "https://live.staticflickr.com/2499/3870072921_1228887770_b.jpg",
+        "alt": "Costarricense gana final iberoamericana de monólogos científicos",
+        "credit": "Archivo · Anirudh Koul · flickr · CC BY-NC",
+        "stock": true
+      },
       "snippets": [
         {
           "id": "monologos-cientificos-premio",
@@ -1669,7 +2182,13 @@
           "headline": "Primer lugar iberoamericano",
           "body": "Un costarricense ganó la final iberoamericana de monólogos científicos.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/1557/26559181161_5f7c028524_b.jpg",
+            "color": "https://live.staticflickr.com/1557/26559181161_5f7c028524_b.jpg",
+            "alt": "Primer lugar iberoamericano",
+            "credit": "Archivo · NASA HQ PHOTO · nasa · CC BY-NC-ND",
+            "stock": true
+          },
           "tags": [
             "ciencia",
             "divulgación"
@@ -1687,7 +2206,13 @@
           "headline": "En portada",
           "body": "La noticia figuró en la portada de Delfino del domingo.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/1617/26598351956_cc214ba3d4_b.jpg",
+            "color": "https://live.staticflickr.com/1617/26598351956_cc214ba3d4_b.jpg",
+            "alt": "En portada",
+            "credit": "Archivo · NASA HQ PHOTO · nasa · CC BY-NC-ND",
+            "stock": true
+          },
           "tags": [
             "ciencia"
           ],
@@ -1696,7 +2221,8 @@
             "url": null
           }
         }
-      ]
+      ],
+      "imageQuery": "scientist speaking on stage"
     }
   ]
 }

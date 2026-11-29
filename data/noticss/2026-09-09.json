@@ -241,7 +241,13 @@
           "importance": 3,
           "published": "2026-09-01",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/1091/747112184_04d21fb9ce_b.jpg",
+            "color": "https://live.staticflickr.com/1091/747112184_04d21fb9ce_b.jpg",
+            "alt": "¢12,4 billones, 3,1% menos, con la deuda sobre el 60%",
+            "credit": "Archivo · dungodung · flickr · CC BY-SA",
+            "stock": true
+          },
           "tags": [
             "presupuesto",
             "2027",
@@ -260,7 +266,13 @@
           "importance": 3,
           "published": "2026-09-01",
           "why": "Ese 40% es el techo real del gasto discrecional: lo que quede pelea contra planilla antes que contra obra.",
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3955/15283738440_fd37e82eeb_b.jpg",
+            "color": "https://live.staticflickr.com/3955/15283738440_fd37e82eeb_b.jpg",
+            "alt": "Cuarenta de cada cien colones van a la deuda",
+            "credit": "Archivo · NASAKennedy · nasa · CC BY-NC",
+            "stock": true
+          },
           "tags": [
             "presupuesto",
             "deuda",
@@ -303,7 +315,13 @@
           "importance": 2,
           "published": "2026-09-08",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/502/19898889148_e0244eb481_b.jpg",
+            "color": "https://live.staticflickr.com/502/19898889148_e0244eb481_b.jpg",
+            "alt": "El OIJ dice que no podrá comprar chalecos antibalas",
+            "credit": "Archivo · D-Stanley · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "presupuesto",
             "seguridad",
@@ -370,7 +388,8 @@
         "color": "/shots/plazas-533-c.jpg",
         "alt": "El presupuesto 2027 se va a seguridad y elecciones",
         "credit": "Infobae"
-      }
+      },
+      "imageQuery": "Costa Rica Legislative Assembly building"
     },
     {
       "id": "aranceles-zona-franca",
@@ -432,7 +451,13 @@
           "importance": 2,
           "published": "2026-02-20",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Biotech_Group_medical_device_manufacturing_plant%2C_2020_Di%C3%B3sd.jpg/1280px-Biotech_Group_medical_device_manufacturing_plant%2C_2020_Di%C3%B3sd.jpg",
+            "color": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Biotech_Group_medical_device_manufacturing_plant%2C_2020_Di%C3%B3sd.jpg/1280px-Biotech_Group_medical_device_manufacturing_plant%2C_2020_Di%C3%B3sd.jpg",
+            "alt": "El régimen anterior murió en la Corte Suprema en febrero",
+            "credit": "Archivo · Globetrotter19 · Wikimedia Commons · CC BY-SA",
+            "stock": true
+          },
           "tags": [
             "aranceles",
             "eeuu",
@@ -451,7 +476,13 @@
           "importance": 3,
           "published": null,
           "why": "Ahí sí está expuesto el sector que hoy queda fuera, y con él el empleo formal del Valle Central.",
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/29/42751099_6feb2f1a84_b.jpg",
+            "color": "https://live.staticflickr.com/29/42751099_6feb2f1a84_b.jpg",
+            "alt": "La investigación que sí puede pegar es la 232 de equipo médico",
+            "credit": "Archivo · Esthr · flickr · CC BY-NC",
+            "stock": true
+          },
           "tags": [
             "aranceles",
             "dispositivos-medicos",
@@ -497,7 +528,13 @@
           "headline": "La inversión extranjera cayó 7% por la incertidumbre arancelaria",
           "body": "La incertidumbre generada por los aranceles impuestos por el gobierno de Estados Unidos a las exportaciones costarricenses provocó una caída del 7% en el flujo de inversión extranjera directa.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/6094/6252247115_ea60d5d156_b.jpg",
+            "color": "https://live.staticflickr.com/6094/6252247115_ea60d5d156_b.jpg",
+            "alt": "La inversión extranjera cayó 7% por la incertidumbre arancelaria",
+            "credit": "Archivo · USDAgov · flickr · dominio público",
+            "stock": true
+          },
           "tags": [
             "ied",
             "aranceles",
@@ -515,7 +552,8 @@
         "alt": "El arancel de EE.UU. y la zona franca",
         "credit": "Infobae · BCCR"
       },
-      "scope": "mundo"
+      "scope": "mundo",
+      "imageQuery": "medical device manufacturing"
     },
     {
       "id": "oficialismo-control",
@@ -771,7 +809,13 @@
           "headline": "Los índices de precios de construcción llevan cinco meses cayendo",
           "body": "El INEC reporta disminuciones por quinto mes consecutivo. El índice de Edificaciones bajó 0,22% en marzo y acumuló −1,00% en el primer trimestre; el de Vivienda de Interés Social bajó 0,24% y acumuló −0,29%.",
           "why": "Los insumos se están abaratando, no encareciendo. Eso invierte el reflejo de comprar adelantado: conviene comprar contra necesidad y volver a cotizar lo ya presupuestado con precios de hace un trimestre.",
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/559/19301685854_d9c03472fa_b.jpg",
+            "color": "https://live.staticflickr.com/559/19301685854_d9c03472fa_b.jpg",
+            "alt": "Los índices de precios de construcción llevan cinco meses cayendo",
+            "credit": "Archivo · NASA's Marshall Space Flight Center · nasa · CC BY-NC",
+            "stock": true
+          },
           "tags": [
             "costos",
             "inec",
@@ -838,7 +882,13 @@
           "headline": "15 colones de diferencia según la ventanilla",
           "body": "En la ventanilla del 20 de agosto, el Banco Nacional vendía el dólar a ₡459,00 y compraba a ₡445,00; BAC San José 460,00 / 446,00; ARI Casa de Cambio 454,89 / 449,02.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/6042/6273505499_8b7500b010_b.jpg",
+            "color": "https://live.staticflickr.com/6042/6273505499_8b7500b010_b.jpg",
+            "alt": "15 colones de diferencia según la ventanilla",
+            "credit": "Archivo · thejaymo · flickr · CC BY-SA",
+            "stock": true
+          },
           "tags": [
             "tipo de cambio",
             "compras"
@@ -855,7 +905,8 @@
         "alt": "Insumos a la baja, con excepciones que importan",
         "credit": "Infobae · INEC"
       },
-      "scope": "cr"
+      "scope": "cr",
+      "imageQuery": "construction materials hardware store"
     },
     {
       "id": "cfia-mas-21",

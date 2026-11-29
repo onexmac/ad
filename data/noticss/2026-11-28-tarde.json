@@ -137,7 +137,13 @@
           "headline": "Sesión el domingo 29 desde las 3 p. m.",
           "body": "El plenario votará en segundo debate el expediente 25.754. Por mandato constitucional, ese domingo es el último día para aprobar el Presupuesto Nacional.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7733/17208301764_44456ab232_b.jpg",
+            "color": "https://live.staticflickr.com/7733/17208301764_44456ab232_b.jpg",
+            "alt": "Sesión el domingo 29 desde las 3 p. m.",
+            "credit": "Archivo · US Mission Geneva · flickr · CC BY-ND",
+            "stock": true
+          },
           "tags": [
             "presupuesto",
             "asamblea"
@@ -214,7 +220,8 @@
             "url": "https://www.teletica.com/nacional/que-pasa-si-el-presupuesto-no-se-aprueba-antes-de-que-termine-noviembre_420920"
           }
         }
-      ]
+      ],
+      "imageQuery": "Costa Rica Legislative Assembly plenary"
     },
     {
       "id": "crucitas-referendum",
@@ -238,7 +245,13 @@
           "headline": "Pueblo Soberano busca votar la próxima semana",
           "body": "El oficialismo afirma tener 29 votos para el expediente 24.717. El subjefe de fracción, Juan Manuel Quesada, pidió a las bancadas \"que no atrasen la votación\".",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3035/3001203196_c029522a48_b.jpg",
+            "color": "https://live.staticflickr.com/3035/3001203196_c029522a48_b.jpg",
+            "alt": "Pueblo Soberano busca votar la próxima semana",
+            "credit": "Archivo · JetPunk.com · flickr · CC BY-SA",
+            "stock": true
+          },
           "tags": [
             "crucitas",
             "referéndum"
@@ -302,7 +315,13 @@
           "headline": "30% de participación para que valga",
           "body": "La presidencia legislativa tiene ocho días hábiles para enviar la solicitud al TSE. Fernández estima en cerca de US$2.000 millones el oro extraído ilegalmente.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/44/402233062_89024b13ce_b.jpg",
+            "color": "https://live.staticflickr.com/44/402233062_89024b13ce_b.jpg",
+            "alt": "30% de participación para que valga",
+            "credit": "Archivo · thombo2 · flickr · CC BY-NC-SA",
+            "stock": true
+          },
           "tags": [
             "referéndum"
           ],
@@ -319,7 +338,13 @@
           "headline": "\"Nos veremos en las calles\"",
           "body": "El Frente Amplio apoya que la ciudadanía decida, pero mantiene su rechazo a la minería.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/97/266102702_72a24f3dac_b.jpg",
+            "color": "https://live.staticflickr.com/97/266102702_72a24f3dac_b.jpg",
+            "alt": "\"Nos veremos en las calles\"",
+            "credit": "Archivo · denetsnuff · flickr · CC BY-NC-ND",
+            "stock": true
+          },
           "tags": [
             "oposición"
           ],
@@ -328,7 +353,8 @@
             "url": "https://semanariouniversidad.com/pais/oposicion-recibe-con-cautela-propuesta-de-referendum-sobre-crucitas-y-cuestiona-proyecto-minero-del-ejecutivo/"
           }
         }
-      ]
+      ],
+      "imageQuery": "Crucitas gold mine Costa Rica"
     },
     {
       "id": "bccr-tpm-275",
@@ -352,7 +378,13 @@
           "headline": "TPM baja de 3% a 2,75%",
           "body": "Decisión unánime, vigente desde el 27 de noviembre. Las expectativas de inflación rondan el 2%, bajo la meta de 3%.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/49379185908_8073cdd83b_b.jpg",
+            "color": "https://live.staticflickr.com/65535/49379185908_8073cdd83b_b.jpg",
+            "alt": "TPM baja de 3% a 2,75%",
+            "credit": "Archivo · HBarrison · flickr · CC BY-NC-SA",
+            "stock": true
+          },
           "tags": [
             "tasas",
             "bccr"
@@ -370,7 +402,13 @@
           "headline": "\"Listo para actuar\"",
           "body": "El BCCR intervendría si la brecha entre tasas en colones y dólares desordena el mercado cambiario. La distancia frente al piso de la Fed pasó de 75 a 100 puntos base.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/49379844252_c89e1b5f16_b.jpg",
+            "color": "https://live.staticflickr.com/65535/49379844252_c89e1b5f16_b.jpg",
+            "alt": "\"Listo para actuar\"",
+            "credit": "Archivo · HBarrison · flickr · CC BY-NC-SA",
+            "stock": true
+          },
           "tags": [
             "dólar",
             "bccr"
@@ -388,7 +426,13 @@
           "headline": "Próxima cita: 9 de diciembre",
           "body": "Róger Madrigal advirtió que ese día la brecha frente a la Fed \"podría ampliarse más\".",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/49379843297_c5b5ac73c6_b.jpg",
+            "color": "https://live.staticflickr.com/65535/49379843297_c5b5ac73c6_b.jpg",
+            "alt": "Próxima cita: 9 de diciembre",
+            "credit": "Archivo · HBarrison · flickr · CC BY-NC-SA",
+            "stock": true
+          },
           "tags": [
             "bccr",
             "fed"
@@ -406,7 +450,13 @@
           "headline": "Unos seis meses hasta la Tasa Básica",
           "body": "Los cambios de la TPM suelen verse en la Tasa Básica Pasiva aproximadamente seis meses después.",
           "why": "Por esa regla, el alivio en cuotas hipotecarias ligadas a la TBP llegaría hacia mediados de 2027.",
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/49379844992_582bb8dc03_b.jpg",
+            "color": "https://live.staticflickr.com/65535/49379844992_582bb8dc03_b.jpg",
+            "alt": "Unos seis meses hasta la Tasa Básica",
+            "credit": "Archivo · HBarrison · flickr · CC BY-NC-SA",
+            "stock": true
+          },
           "tags": [
             "tbp",
             "hipotecas"
@@ -424,7 +474,13 @@
           "headline": "PIB: 3,2% en 2026 y 3,3% en 2027",
           "body": "Proyección del Informe de Política Monetaria de octubre.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/49379367418_2f43101264_b.jpg",
+            "color": "https://live.staticflickr.com/65535/49379367418_2f43101264_b.jpg",
+            "alt": "PIB: 3,2% en 2026 y 3,3% en 2027",
+            "credit": "Archivo · HBarrison · flickr · CC BY-NC-SA",
+            "stock": true
+          },
           "tags": [
             "crecimiento"
           ],
@@ -433,7 +489,8 @@
             "url": "https://www.pymenoticias.com/post/costa-rica-bccr-recorta-tasa-politica-monetaria"
           }
         }
-      ]
+      ],
+      "imageQuery": "Central Bank of Costa Rica building"
     },
     {
       "id": "dolar-minimo",
@@ -457,7 +514,13 @@
           "headline": "Mínimos históricos en Monex",
           "body": "El BCCR advierte que podría actuar si la brecha de tasas desordena el mercado cambiario.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7445/13648468785_59f79fe52f_b.jpg",
+            "color": "https://live.staticflickr.com/7445/13648468785_59f79fe52f_b.jpg",
+            "alt": "Mínimos históricos en Monex",
+            "credit": "Archivo · ChristinaT · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "dólar",
             "monex"
@@ -497,7 +560,13 @@
           "headline": "Madrigal y el impuesto a rentas pasivas",
           "body": "El presidente del BCCR señaló un posible efecto del impuesto de 15% a rentas pasivas en el extranjero sobre el tipo de cambio y las inversiones.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/49/164143244_6796b124c6_b.jpg",
+            "color": "https://live.staticflickr.com/49/164143244_6796b124c6_b.jpg",
+            "alt": "Madrigal y el impuesto a rentas pasivas",
+            "credit": "Archivo · Runs With Scissors · flickr · CC BY-NC",
+            "stock": true
+          },
           "tags": [
             "impuestos",
             "dólar"
@@ -507,7 +576,8 @@
             "url": "https://www.nacion.com/economia/bccr-bajo-la-tpm-pero-advierte-que-esta-listo-para/5EGHPPUYFZEG5FEIAF6MNJ2QDU/story/"
           }
         }
-      ]
+      ],
+      "imageQuery": "US dollar bills Costa Rican colones"
     },
     {
       "id": "ormuz-petroleo-fletes",
@@ -531,7 +601,13 @@
           "headline": "Brent cierra en US$95,44",
           "body": "Cayó 1,2% el viernes, pero subió cerca de 3% en la semana y rompió tres semanas de pérdidas. El WTI cerró en US$83,08.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7137/7118994707_59d2b158fc_b.jpg",
+            "color": "https://live.staticflickr.com/7137/7118994707_59d2b158fc_b.jpg",
+            "alt": "Brent cierra en US$95,44",
+            "credit": "Archivo · wbaiv · flickr · CC BY-SA",
+            "stock": true
+          },
           "tags": [
             "petróleo"
           ],
@@ -548,7 +624,13 @@
           "headline": "Ataques a tanqueros e infraestructura saudita",
           "body": "El alza respondió a ataques contra tanqueros en Ormuz y contra instalaciones energéticas sauditas; en la sesión tocó su máximo desde el 9 de noviembre.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8297/7775151552_df66fbe4b7_b.jpg",
+            "color": "https://live.staticflickr.com/8297/7775151552_df66fbe4b7_b.jpg",
+            "alt": "Ataques a tanqueros e infraestructura saudita",
+            "credit": "Archivo · DVIDSHUB · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "ormuz",
             "geopolítica"
@@ -580,7 +662,8 @@
             "url": "https://polandinsight.com/container-freight-rates-november-2026"
           }
         }
-      ]
+      ],
+      "imageQuery": "Strait of Hormuz oil tanker"
     },
     {
       "id": "presupuesto-extraordinario-sala-iv",
@@ -604,7 +687,13 @@
           "headline": "29 votos contra 25",
           "body": "Aprobado en segundo debate el 26 de noviembre, con un recorte al Poder Judicial superior a US$29 millones.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/4851/44881487835_5063d1cff4_b.jpg",
+            "color": "https://live.staticflickr.com/4851/44881487835_5063d1cff4_b.jpg",
+            "alt": "29 votos contra 25",
+            "credit": "Archivo · WIPO | OMPI · flickr · CC BY-NC-ND",
+            "stock": true
+          },
           "tags": [
             "presupuesto",
             "poder judicial"
@@ -622,7 +711,13 @@
           "headline": "La Sala pedía 38 votos",
           "body": "La Sala citó el artículo 167 de la Constitución; la presidenta legislativa, Yara Jiménez, consideró suficiente la mayoría absoluta de los presentes.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/4839/45070832524_673255f013_b.jpg",
+            "color": "https://live.staticflickr.com/4839/45070832524_673255f013_b.jpg",
+            "alt": "La Sala pedía 38 votos",
+            "credit": "Archivo · WIPO | OMPI · flickr · CC BY-NC-ND",
+            "stock": true
+          },
           "tags": [
             "sala iv"
           ],
@@ -631,7 +726,8 @@
             "url": "https://www.infobae.com/costa-rica/2026/11/28/congreso-de-costa-rica-aprueba-polemico-presupuesto-con-recortes-al-poder-judicial-pese-a-advertencias-de-la-sala-constitucional/"
           }
         }
-      ]
+      ],
+      "imageQuery": "Costa Rica Supreme Court building"
     }
   ],
   "suggestions": [
@@ -657,7 +753,13 @@
           "headline": "Déficit de 3,8% del PIB",
           "body": "Los intereses pasan de 4,4% a 4,7% del PIB y la deuda de 60,4% a 62,0%.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3689/11364264214_469cefe10d_b.jpg",
+            "color": "https://live.staticflickr.com/3689/11364264214_469cefe10d_b.jpg",
+            "alt": "Déficit de 3,8% del PIB",
+            "credit": "Archivo · J. Tewell · flickr · CC BY-NC",
+            "stock": true
+          },
           "tags": [
             "fiscal",
             "deuda"
@@ -675,7 +777,13 @@
           "headline": "Gasto de capital +19,1%",
           "body": "Crecimiento acumulado a agosto.",
           "why": "Es el rubro que financia obra pública.",
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3233/3591165715_31c7c72938_b.jpg",
+            "color": "https://live.staticflickr.com/3233/3591165715_31c7c72938_b.jpg",
+            "alt": "Gasto de capital +19,1%",
+            "credit": "Archivo · J. Tewell · flickr · CC BY-NC",
+            "stock": true
+          },
           "tags": [
             "obra pública"
           ],
@@ -684,7 +792,8 @@
             "url": "https://crhoy.com/economia/aumentan-el-deficit-fiscal-y-la-deuda-del-gobierno/"
           }
         }
-      ]
+      ],
+      "imageQuery": "Costa Rica Ministry of Finance building"
     },
     {
       "id": "inflacion-octubre",
@@ -708,7 +817,13 @@
           "headline": "0,55% interanual",
           "body": "Variación mensual de 0,39%, impulsada por combustibles y transporte.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3318/3454900056_7919cdd237_b.jpg",
+            "color": "https://live.staticflickr.com/3318/3454900056_7919cdd237_b.jpg",
+            "alt": "0,55% interanual",
+            "credit": "Archivo · Alex E. Proimos · flickr · CC BY-NC",
+            "stock": true
+          },
           "tags": [
             "inflación",
             "inec"
@@ -726,7 +841,13 @@
           "headline": "Segundo mes positivo",
           "body": "Llega después de 16 meses de inflación negativa.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/5253/5510772784_325c3c5622_b.jpg",
+            "color": "https://live.staticflickr.com/5253/5510772784_325c3c5622_b.jpg",
+            "alt": "Segundo mes positivo",
+            "credit": "Archivo · elviskennedy · flickr · CC BY-NC-ND",
+            "stock": true
+          },
           "tags": [
             "inflación"
           ],
@@ -735,7 +856,8 @@
             "url": "https://www.diarioextra.com/noticia/inflacion-sube-impulsada-por-combustibles-y-transporte/"
           }
         }
-      ]
+      ],
+      "imageQuery": "gas station fuel pump prices"
     },
     {
       "id": "rentas-pasivas-15",
@@ -759,7 +881,13 @@
           "headline": "Expediente 25.796",
           "body": "Presentado el 22 de septiembre junto con el 25.797 sobre exoneraciones.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7020/6757895857_8cee7a7885_b.jpg",
+            "color": "https://live.staticflickr.com/7020/6757895857_8cee7a7885_b.jpg",
+            "alt": "Expediente 25.796",
+            "credit": "Archivo · 401(K) 2013 · flickr · CC BY-SA",
+            "stock": true
+          },
           "tags": [
             "impuestos",
             "hacienda"
@@ -791,7 +919,8 @@
             "url": "https://www.nacion.com/economia/bccr-bajo-la-tpm-pero-advierte-que-esta-listo-para/5EGHPPUYFZEG5FEIAF6MNJ2QDU/story/"
           }
         }
-      ]
+      ],
+      "imageQuery": "tax forms calculator"
     },
     {
       "id": "deuda-38-votos",
@@ -815,7 +944,13 @@
           "headline": "Reforma al artículo 89",
           "body": "El Gobierno requeriría al menos 38 votos para emitir títulos de deuda.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/4698/40525009001_abd851dc19_b.jpg",
+            "color": "https://live.staticflickr.com/4698/40525009001_abd851dc19_b.jpg",
+            "alt": "Reforma al artículo 89",
+            "credit": "Archivo · InterAmericanDialogue · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "deuda",
             "asamblea"
@@ -833,7 +968,13 @@
           "headline": "\"Se está saliendo de las manos\"",
           "body": "El mismo resumen semanal recoge que la presidenta admitió así la situación en Crucitas.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/4623/40525009431_0c10daf031_b.jpg",
+            "color": "https://live.staticflickr.com/4623/40525009431_0c10daf031_b.jpg",
+            "alt": "\"Se está saliendo de las manos\"",
+            "credit": "Archivo · InterAmericanDialogue · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "crucitas"
           ],
@@ -842,7 +983,8 @@
             "url": "https://delfino.cr/2026/11/que-hizo-el-congreso-esta-semana-del-23-al-26-de-noviembre-de-2026"
           }
         }
-      ]
+      ],
+      "imageQuery": "Costa Rica legislators voting"
     },
     {
       "id": "impuesto-cigarrillos",
@@ -866,7 +1008,13 @@
           "headline": "De ₡26,19 a ₡20 por unidad",
           "body": "Rebaja de 23,6% planteada para combatir el contrabando.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7181/7044914609_075f5fb689_b.jpg",
+            "color": "https://live.staticflickr.com/7181/7044914609_075f5fb689_b.jpg",
+            "alt": "De ₡26,19 a ₡20 por unidad",
+            "credit": "Archivo · tedeytan · flickr · CC BY-SA",
+            "stock": true
+          },
           "tags": [
             "impuestos"
           ],
@@ -883,7 +1031,13 @@
           "headline": "Salud advierte riesgos",
           "body": "Instituciones de salud alertan sobre efectos en la prevención del tabaquismo.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/2074/1804685139_9b0369a32e_b.jpg",
+            "color": "https://live.staticflickr.com/2074/1804685139_9b0369a32e_b.jpg",
+            "alt": "Salud advierte riesgos",
+            "credit": "Archivo · allaboutgeorge · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "salud"
           ],
@@ -892,7 +1046,8 @@
             "url": "https://infobae.com/costa-rica/2026/11/28/costa-rica-busca-reducir-un-236-el-impuesto-a-los-cigarrillos-instituciones-advierten-riesgos-para-la-salud-y-la-prevencion-del-tabaquismo"
           }
         }
-      ]
+      ],
+      "imageQuery": "cigarette packs store shelf"
     },
     {
       "id": "acuerdos-aereos-conars",
@@ -916,7 +1071,13 @@
           "headline": "Leyes 10.985 y 10.984",
           "body": "Acuerdos aéreos con El Salvador y Uruguay, respectivamente.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3098/2527466246_d8b7c5a75b_b.jpg",
+            "color": "https://live.staticflickr.com/3098/2527466246_d8b7c5a75b_b.jpg",
+            "alt": "Leyes 10.985 y 10.984",
+            "credit": "Archivo · Anirudh Koul · flickr · CC BY-NC",
+            "stock": true
+          },
           "tags": [
             "conectividad"
           ],
@@ -933,7 +1094,13 @@
           "headline": "Conars: 13 representantes",
           "body": "El Consejo Nacional Asesor de Responsabilidad Social sería coordinado por el MEIC.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/4449/37074451650_9ab40ee5c4_b.jpg",
+            "color": "https://live.staticflickr.com/4449/37074451650_9ab40ee5c4_b.jpg",
+            "alt": "Conars: 13 representantes",
+            "credit": "Archivo · HereIsTom · flickr · CC BY-NC-ND",
+            "stock": true
+          },
           "tags": [
             "gestión",
             "meic"
@@ -943,7 +1110,8 @@
             "url": "https://delfino.cr/2026/11/que-hizo-el-congreso-esta-semana-del-23-al-26-de-noviembre-de-2026"
           }
         }
-      ]
+      ],
+      "imageQuery": "airplane taking off runway"
     },
     {
       "id": "arancel-eeuu-125",
@@ -967,7 +1135,13 @@
           "headline": "Del 10% al 12,5%",
           "body": "La USTR abrió investigaciones a 60 economías sobre controles de trabajo forzoso.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/1459/24043116533_bfdeb35f20_b.jpg",
+            "color": "https://live.staticflickr.com/1459/24043116533_bfdeb35f20_b.jpg",
+            "alt": "Del 10% al 12,5%",
+            "credit": "Archivo · SteelMaster Buildings · flickr · CC BY-SA",
+            "stock": true
+          },
           "tags": [
             "aranceles",
             "eeuu"
@@ -985,7 +1159,13 @@
           "headline": "Dispositivos médicos, entre los afectados",
           "body": "La manufactura y los dispositivos médicos figuran entre los sectores más golpeados.",
           "why": "Esos sectores sostienen buena parte del empleo y la demanda de vivienda en Cartago.",
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3459/3301412557_0670d6f394_b.jpg",
+            "color": "https://live.staticflickr.com/3459/3301412557_0670d6f394_b.jpg",
+            "alt": "Dispositivos médicos, entre los afectados",
+            "credit": "Archivo · ZapTheDingbat · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "zonas francas"
           ],
@@ -994,7 +1174,8 @@
             "url": "https://www.elfinancierocr.com/economia-y-politica/estados-unidos-eleva-a-125-el-arancel-a-las/OQMXGE5JCFFCXOA4XGF4VTDICA/story/"
           }
         }
-      ]
+      ],
+      "imageQuery": "pineapple export shipping containers"
     },
     {
       "id": "zonas-francas-cartago",
@@ -1018,7 +1199,13 @@
           "headline": "+266% en el primer trimestre",
           "body": "Datos preliminares del BCCR sobre inversión extranjera en zona franca.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/1850/30927595188_9b2bd0f443_b.jpg",
+            "color": "https://live.staticflickr.com/1850/30927595188_9b2bd0f443_b.jpg",
+            "alt": "+266% en el primer trimestre",
+            "credit": "Archivo · GovernmentZA · flickr · CC BY-ND",
+            "stock": true
+          },
           "tags": [
             "inversión",
             "zonas francas"
@@ -1036,7 +1223,13 @@
           "headline": "La Lima: más de 9.500 empleos",
           "body": "La zona franca acumula más de US$1.186 millones de inversión.",
           "why": "Empleo formal cerca de Cartago se traduce en demanda de vivienda.",
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/1941/44912226041_ffb7412e0d_b.jpg",
+            "color": "https://live.staticflickr.com/1941/44912226041_ffb7412e0d_b.jpg",
+            "alt": "La Lima: más de 9.500 empleos",
+            "credit": "Archivo · The White House · flickr · dominio público",
+            "stock": true
+          },
           "tags": [
             "cartago",
             "empleo"
@@ -1046,7 +1239,8 @@
             "url": "https://www.revistaeyn.com/empresasymanagement/inversion-en-zonas-francas-de-costa-rica-crecio-266-al-primer-trimestre-JH31278199"
           }
         }
-      ]
+      ],
+      "imageQuery": "industrial park factory Cartago"
     },
     {
       "id": "banhvi-450000-bonos",
@@ -1070,7 +1264,13 @@
           "headline": "450.000 bonos",
           "body": "Equivalen a una cuarta parte del parque habitacional del país.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/2639/3790350505_a54ddc8a11_b.jpg",
+            "color": "https://live.staticflickr.com/2639/3790350505_a54ddc8a11_b.jpg",
+            "alt": "450.000 bonos",
+            "credit": "Archivo · Nickodemo · flickr · CC BY-NC-ND",
+            "stock": true
+          },
           "tags": [
             "banhvi",
             "vivienda"
@@ -1088,7 +1288,13 @@
           "headline": "40 años de programa",
           "body": "El hito se alcanza tras cuatro décadas del sistema de bono.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/062_Lesson%27s_motmot_in_San_Jos%C3%A9_Province_Photo_by_Giles_Laurent.jpg/1280px-062_Lesson%27s_motmot_in_San_Jos%C3%A9_Province_Photo_by_Giles_Laurent.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "color": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/062_Lesson%27s_motmot_in_San_Jos%C3%A9_Province_Photo_by_Giles_Laurent.jpg/1280px-062_Lesson%27s_motmot_in_San_Jos%C3%A9_Province_Photo_by_Giles_Laurent.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "alt": "40 años de programa",
+            "credit": "Archivo · Giles Laurent · Wikimedia Commons · CC BY-SA 4.0",
+            "stock": true
+          },
           "tags": [
             "banhvi"
           ],
@@ -1097,7 +1303,8 @@
             "url": "https://www.infobae.com/costa-rica/2026/11/23/costa-rica-alcanza-los-450000-bonos-de-vivienda-entregados-tras-40-anos-de-impulso-habitacional/"
           }
         }
-      ]
+      ],
+      "imageQuery": "social housing construction Costa Rica"
     },
     {
       "id": "taxonomia-finanzas-sostenibles",
@@ -1121,7 +1328,13 @@
           "headline": "Clasificación de actividades sostenibles",
           "body": "El país avanza en la implementación de la taxonomía.",
           "why": "Puede condicionar tasas y acceso a financiamiento verde para proyectos.",
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/6041/6235037564_1b8fbaf9ac_b.jpg",
+            "color": "https://live.staticflickr.com/6041/6235037564_1b8fbaf9ac_b.jpg",
+            "alt": "Clasificación de actividades sostenibles",
+            "credit": "Archivo · USDAgov · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "crédito verde"
           ],
@@ -1138,7 +1351,13 @@
           "headline": "Detalle por confirmar",
           "body": "Solo se revisó titular y subtítulo de la nota; el alcance concreto está pendiente.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/6095/6235038132_1f80ed9f67_b.jpg",
+            "color": "https://live.staticflickr.com/6095/6235038132_1f80ed9f67_b.jpg",
+            "alt": "Detalle por confirmar",
+            "credit": "Archivo · USDAgov · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "pendiente"
           ],
@@ -1147,7 +1366,8 @@
             "url": "https://delfino.cr/2026/11/costa-rica-avanza-en-la-implementacion-de-su-taxonomia-de-finanzas-sostenibles"
           }
         }
-      ]
+      ],
+      "imageQuery": "green building solar panels"
     },
     {
       "id": "agua-cartago",
@@ -1171,7 +1391,13 @@
           "headline": "Más de 46.000 afectados",
           "body": "Comunidades abastecidas por cisternas por clorotalonil en nacientes; no hay planta de tratamiento en el cantón central.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/6007/5917765014_d4db03aa9d_b.jpg",
+            "color": "https://live.staticflickr.com/6007/5917765014_d4db03aa9d_b.jpg",
+            "alt": "Más de 46.000 afectados",
+            "credit": "Archivo · TTVo · flickr · CC BY-NC-ND",
+            "stock": true
+          },
           "tags": [
             "agua",
             "cartago"
@@ -1226,7 +1452,8 @@
             "url": "https://observador.cr/aya-acuerda-con-las-municipalidades-de-paraiso-y-cartago-eliminar-millonaria-deuda-por-servicio-de-agua-potable/"
           }
         }
-      ]
+      ],
+      "imageQuery": "water spring source Cartago"
     },
     {
       "id": "caso-albanese",
@@ -1250,7 +1477,13 @@
           "headline": "Relatora retenida; hábeas corpus",
           "body": "Migración negó la entrada a Albanese y el Frente Amplio presentó un hábeas corpus.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/49380029787_c1ddd55857_b.jpg",
+            "color": "https://live.staticflickr.com/65535/49380029787_c1ddd55857_b.jpg",
+            "alt": "Relatora retenida; hábeas corpus",
+            "credit": "Archivo · HBarrison · flickr · CC BY-NC-SA",
+            "stock": true
+          },
           "tags": [
             "sala iv",
             "onu"
@@ -1268,7 +1501,13 @@
           "headline": "Orden de traslado a un hotel",
           "body": "Una magistrada ordenó gestionarlo antes de su salida a México.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/2384/2406015712_f2cd9a6657_b.jpg",
+            "color": "https://live.staticflickr.com/2384/2406015712_f2cd9a6657_b.jpg",
+            "alt": "Orden de traslado a un hotel",
+            "credit": "Archivo · Phillip Ritz · flickr · CC BY-NC-SA",
+            "stock": true
+          },
           "tags": [
             "sala iv"
           ],
@@ -1277,7 +1516,8 @@
             "url": "https://delfino.cr/2026/11/chavismo-how-much"
           }
         }
-      ]
+      ],
+      "imageQuery": "Costa Rica Supreme Court building"
     }
   ]
 }
