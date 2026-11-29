@@ -14,10 +14,11 @@
  */
 import { z } from "zod";
 
-export const CATEGORIES = ["negocios", "politica", "economia", "geopolitica", "construccion", "tecnologia", "buenas"];
+export const CATEGORIES = ["negocios", "mundo", "politica", "economia", "geopolitica", "construccion", "tecnologia", "buenas"];
 export const SLOTS = ["manana", "tarde"];
 
-const Source = z.object({ name: z.string(), url: z.string().nullable() });
+/** `lang`: the language the source was published in (ISO 639-1); the notes are always in Spanish. */
+const Source = z.object({ name: z.string(), url: z.string().nullable(), lang: z.string().nullable() });
 
 const Image = z
   .object({ url: z.string(), color: z.string().nullable().optional(), alt: z.string(), credit: z.string().nullable() })

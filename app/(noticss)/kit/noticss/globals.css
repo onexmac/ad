@@ -10,6 +10,12 @@
   --rule: #1c1915;
   --rule-soft: rgba(28, 25, 21, 0.15);
   --accent: #a3281d;
+  /* The dark sheets (the sections overview): night paper, light ink. */
+  --night: #0f0e0c;
+  --night-raised: #1d1b18;
+  --night-ink: #f3efe6;
+  --night-soft: rgba(243, 239, 230, 0.62);
+  --night-line: rgba(243, 239, 230, 0.16);
   --sat: env(safe-area-inset-top, 0px);
   --sab: env(safe-area-inset-bottom, 0px);
   --serif: var(--font-newsreader), "Iowan Old Style", "Palatino", Georgia, serif;
@@ -27,6 +33,11 @@
   --color-rule: var(--rule);
   --color-rule-soft: var(--rule-soft);
   --color-accent: var(--accent);
+  --color-night: var(--night);
+  --color-night-raised: var(--night-raised);
+  --color-night-ink: var(--night-ink);
+  --color-night-soft: var(--night-soft);
+  --color-night-line: var(--night-line);
   --font-sans: var(--serif);
   --font-serif: var(--serif);
   --font-mono: var(--serif);
@@ -120,6 +131,24 @@ body {
 }
 @media (prefers-reduced-motion: reduce) {
   .noticss-marquee {
+    animation: none;
+  }
+}
+
+/* The sections overview: cards jiggle like a home screen in edit mode. */
+@keyframes nx-jiggle {
+  from {
+    transform: rotate(-1.1deg);
+  }
+  to {
+    transform: rotate(1.1deg);
+  }
+}
+.nx-jiggle {
+  animation: nx-jiggle 250ms ease-in-out infinite alternate;
+}
+@media (prefers-reduced-motion: reduce) {
+  .nx-jiggle {
     animation: none;
   }
 }

@@ -108,9 +108,14 @@ export function Cover({
 }
 
 /** The line just above the tray: section, count, and the hint. */
+/** A section's title on its cover; a press and hold on it opens the sections overview. */
 export function SectionLabel({ name, sub, index, count }: { name: string; sub: string; index: number; count: number }) {
   return (
-    <div className="absolute inset-x-0 px-[14px]" style={{ bottom: `calc(${S} * 100% + ${BOTTOM + 12}px + var(--sab))` }}>
+    <div
+      data-section-label
+      className="absolute inset-x-0 select-none px-[14px] py-[10px] [-webkit-touch-callout:none]"
+      style={{ bottom: `calc(${S} * 100% + ${BOTTOM + 2}px + var(--sab))` }}
+    >
       <div className="mono flex items-baseline justify-between text-paper/75">
         <span>
           {name} · {sub}
