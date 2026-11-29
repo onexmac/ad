@@ -49,7 +49,14 @@ jobs:
           NOTICSS_MODEL: ${{ vars.NOTICSS_MODEL }}
           SLOT: ${{ inputs.slot }}
           DATE: ${{ inputs.date }}
+          # Which schedule fired: GitHub often starts these runs hours late,
+          # so the slot comes from the schedule, not from the clock at start
+          # (a morning run starting after noon is still the morning edition).
+          SCHEDULE: ${{ github.event.schedule }}
         run: |
+          if [ -z "$SLOT" ]; then
+            case "$SCHEDULE" in "41 11 * * *") SLOT=manana ;; "41 21 * * *") SLOT=tarde ;; esac
+          fi
           set -- 
           case "$SLOT" in manana|tarde) set -- "$@" --slot "$SLOT" ;; "") ;; *) echo "bad slot"; exit 1 ;; esac
           if [ -n "$DATE" ]; then

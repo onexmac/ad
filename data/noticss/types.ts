@@ -4,7 +4,7 @@
  * and each subject holds its notes (the atoms behind the synopsis).
  */
 
-export type Category = "politica" | "economia" | "geopolitica" | "construccion" | "tecnologia";
+export type Category = "negocios" | "politica" | "economia" | "geopolitica" | "construccion" | "tecnologia";
 
 export type Picture = {
   /** Colour frame; black and white is a filter on the same element. */
@@ -80,6 +80,7 @@ export type Edition = {
 export const slotName = { manana: "mañana", tarde: "tarde" } as const;
 
 export const categoryName: Record<Category, string> = {
+  negocios: "Negocios",
   politica: "Política",
   economia: "Economía",
   geopolitica: "Geopolítica",
@@ -87,7 +88,8 @@ export const categoryName: Record<Category, string> = {
   tecnologia: "Tecnología",
 };
 
-export const categoryOrder: Category[] = ["politica", "economia", "geopolitica", "construccion", "tecnologia"];
+/** The sections, in the order they follow Hoy: Negocios first. */
+export const categoryOrder: Category[] = ["negocios", "politica", "economia", "geopolitica", "construccion", "tecnologia"];
 
 export const kindName: Record<Note["kind"], string> = {
   fact: "Dato",
