@@ -39,7 +39,8 @@ Asked by Marcos, 29 Nov: "All articles should have an image, if they don't you l
   - One search serves the storyline and its notes, each a different photo, and no photo repeats within an edition.
   - Each is linked, not copied, and checked to answer with an image first.
 - A searched photo is credited as an archive photo: "Foto: Archivo · author · source · licence".
-- The editions already published get the same: a run of the pipeline with photos: yes fills whatever they lack, without making a new edition. ([#337](https://github.com/onexmac/ad/pull/337))
+- The editions already published get the same: a run of the pipeline with photos: yes fills whatever they lack, without making a new edition. It ran the same evening: all 11 editions now have a photo for every storyline and every note, 466 of them searched (383 from Flickr, 41 from Wikimedia Commons, 2 from StockSnap). ([#337](https://github.com/onexmac/ad/pull/337))
+- A photo that does not load (a linked one can disappear, or its host can refuse for a while) now leaves its slot's own dark ground instead of a broken picture, and cannot be lifted into the gallery. (#339)
 
 ## 0.9.9 · 2026-11-29 15:01
 
