@@ -811,7 +811,7 @@ html.axis-ask-native .axis-gate .ok .instalar, html.axis-ask-hello .axis-gate .o
    is a set of tokens, which the drawings read too, and its own dress for the same pieces. First what they share. */
 .axis .bk {
   /* in the drawings whatever the look: the ottoman, the glove's old colours, the iCube, the dark of a pause, the stickers */
-  --bk-leather: #9a5b38; --bk-wood: #5f3f2b; --bk-glove: #ffffff; --bk-glove-shade: #d3d3d8; --bk-glove-ink: #151515; --bk-glove-hole: #4b4b52; --bk-bondi: #86b6c3; --bk-screen: #ebe4d1;
+  --bk-leather: #9a5b38; --bk-wood: #5f3f2b; --bk-glove: #fffdf8; --bk-glove-shade: #c9d9e6; --bk-bondi: #86b6c3; --bk-screen: #ebe4d1;
   --bk-veil: rgba(28, 22, 18, 0.78); --bk-white: #ffffff;
   --bk-s-u: #e8c34a; --bk-s-d: #f6f0df; --bk-s-f: #c84f3a; --bk-s-b: #e38a3b; --bk-s-r: #4e7eae; --bk-s-l: #5c9a69;
   background-color: var(--bk-paper); color: var(--bk-ink); outline: none;
