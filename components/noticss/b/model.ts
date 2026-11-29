@@ -110,8 +110,8 @@ export const SUGGESTED_SHARE = 0.3;
 const HOY_NOTES = 1;
 /** A suggested storyline brings its first notes, not all of them. */
 const SUGGESTED_NOTES = 2;
-/** Buenas noticias on a day with none of its own: this many from the pool. */
-const GOOD_FROM_POOL = 3;
+/** A lens with no storyline of its own today: this many from the pool. */
+const FROM_POOL = 3;
 
 /** What ranks a candidate: the taste model's view of its features. */
 export type Taste = {
@@ -263,10 +263,11 @@ export function sectionsOf(ed: Edition, editions: Edition[] = [ed], follows: str
   const cats = categoryOrder
     .map((c): SectionDef | null => {
       const all = ed.subjects.filter((s) => s.category === c);
-      if (!all.length && c === "buenas") {
-        // A day whose good news all went to the suggestion pool still closes
-        // on it: the section is made of the best of them, marked as suggested.
-        const good = take(pool).filter((x) => x.subject.category === c).slice(0, GOOD_FROM_POOL);
+      if (!all.length) {
+        // A lens whose stories all went to the suggestion pool today still
+        // gets its section (the paper still ends on Buenas noticias): the best
+        // of them, marked as suggested.
+        const good = take(pool).filter((x) => x.subject.category === c).slice(0, FROM_POOL);
         if (!good.length) return null;
         const cards = good.flatMap((x) => storyCards(`${c}-sug${x.from ? `-${x.from.number}` : ""}`, [x.subject], x.from, { reason: x.reason }));
         mark(cards);
