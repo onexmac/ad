@@ -46,9 +46,6 @@ const css = fs.readFileSync(path.join(ROOT, "app/(axis-cube)/kit/axis-cube/globa
 // a snippet, not the app (docs/changelog.md): it shows no version of its own. It carries the app's for Cube OS's menu,
 // tried in the labs, whose last row is the app's version and opens its list.
 const changelog = fs.readFileSync(path.join(ROOT, "app/(axis-cube)/kit/axis-cube/CHANGELOG.md"), "utf8");
-// the Sidebar's remix frames, in the page itself (only the Sidebar plays them)
-const FX = path.join(ROOT, "public/kit/axis-cube/fx/remix.webp");
-const fxSheet = LAB === "first" && fs.existsSync(FX) ? "data:image/webp;base64," + fs.readFileSync(FX).toString("base64") : "";
 const version = (/^## (\d+\.\d+\.\d+) ·/m.exec(changelog) || [])[1] || "";
 const inPage = (v) => JSON.stringify(v).replace(/[<\u007f-\uffff]/g, (ch) => "\\u" + ch.charCodeAt(0).toString(16).padStart(4, "0"));   // plain ASCII in the page, whatever its encoding is taken to be
 
@@ -60,7 +57,7 @@ ${css.replace(/<\/style/g, "<\\/style")}
 </style>
 <div class="axis-ground"><div id="root" class="axis"></div></div>
 <div class="axis-loader" id="loader" role="progressbar" aria-label="Cargando">${LOADER_HTML}</div>
-<script>window.AXIS_LOOK = "${LOOK}"; window.AXIS_LAB = "${LAB}"; window.AXIS_VERSION = ${inPage(version)}; window.AXIS_CHANGELOG = ${inPage(changelog)};${fxSheet ? ` window.AXIS_FX = "${fxSheet}";` : ""}</script>
+<script>window.AXIS_LOOK = "${LOOK}"; window.AXIS_LAB = "${LAB}"; window.AXIS_VERSION = ${inPage(version)}; window.AXIS_CHANGELOG = ${inPage(changelog)};</script>
 <script>${js.outputFiles[0].text.replace(/<\/script/g, "<\\/script")}</script>
 `;
 fs.writeFileSync(path.join(OUT, NAME), page);
