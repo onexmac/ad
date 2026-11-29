@@ -215,7 +215,7 @@ html:has(.axis-loader:not(.out)), html:has(.axis-loader:not(.out)) body { backgr
 .axis .os-ask-row { display: flex; gap: 14px; }
 .axis .mute canvas { display: block; }
 .axis .log {
-  position: absolute; inset: 0; border-radius: inherit; overflow: hidden;
+  position: absolute; inset: 0; z-index: 5; border-radius: inherit; overflow: hidden;   /* a full card (the changes, CONTROLS, AUDIO) over everything on the ottoman: Cube OS's menu folding away, its button, the line at the top right */
   display: flex; flex-direction: column;
   background: var(--log-bg); color: var(--log-text);
   font: calc(50px / 3)/1.45 "Cube OS", ui-monospace, "SF Mono", Menlo, Consolas, monospace;   /* a letter's pixel: 5 of an iPhone's device pixels */
