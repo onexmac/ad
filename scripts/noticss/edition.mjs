@@ -119,7 +119,7 @@ async function main() {
   const number = existing?.number ?? (before.length ? before[before.length - 1].number + 1 : 1);
 
   const edition = Edition.parse({
-    schemaVersion: 6,
+    schemaVersion: 7,
     date,
     slot,
     number,

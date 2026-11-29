@@ -9,7 +9,7 @@ import { Masthead } from "../Masthead";
 import { Bookmark } from "@/components/updatr/Bookmark";
 import { BOTTOM, S, type SectionDef } from "./model";
 
-/** A section's cover: full bleed behind its tray. Hoy is today's sky. */
+/** A section's cover: full bleed behind its tray. Titulares is today's sky. */
 export function Cover({
   section,
   index,
@@ -24,7 +24,7 @@ export function Cover({
   count: number;
   edition: Edition;
   photoX: MotionValue<number>;
-  /** Hoy carries the edition switch. */
+  /** Titulares carries the edition switch. */
   editions?: Edition[];
   onEdition?: (i: number) => void;
 }) {
@@ -77,7 +77,7 @@ export function Cover({
             <RainStrip hours={w?.rainHours ?? null} />
           </div>
         </div>
-        <SectionLabel name="Hoy" sub={`${section.cards.filter((c) => c.type === "subject" && !c.suggested).length} temas · lo principal`} index={index} count={count} />
+        <SectionLabel name="Titulares" sub={`${section.cards.filter((c) => c.type === "subject" && !c.suggested).length} temas · lo principal`} index={index} count={count} />
       </div>
     );
   }
