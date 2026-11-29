@@ -25,6 +25,22 @@ Each entry gives the date and time in Costa Rica, the commit, and the pull reque
 
 Open: none on record.
 
+## Sin número · 2026-11-29 15:46
+
+Waiting on Marcos: 0.9.9 + 0.0.2 would be 1.0.0, a milestone he names. This entry takes its number when he does.
+
+**Claude:** No more blank cards. Every story and every note now comes with a picture: the source's own when it has one, and otherwise one we went and found, signed by whoever took it.
+
+Asked by Marcos, 29 Nov: "All articles should have an image, if they don't you look for something that may match the article"
+
+- Every storyline and every note gets a photo. The 29 Nov afternoon edition had one for only 7 of its 28 storylines and 4 of its 66 notes: many sources offered no share image, or the same logo card on every page, which is dropped.
+- The source's own share image still comes first. Where there is none, a matching photo is searched for among freely licensed ones: Openverse, which gathers Wikimedia Commons, Flickr and others, then Wikimedia Commons itself.
+  - What is searched, in order: the storyline's photo query (a few English words the brief now writes for each one, such as "olive ridley turtles Ostional beach"), a broader version of it, its tags, then a few scenes of its lens.
+  - One search serves the storyline and its notes, each a different photo, and no photo repeats within an edition.
+  - Each is linked, not copied, and checked to answer with an image first.
+- A searched photo is credited as an archive photo: "Foto: Archivo · author · source · licence".
+- The editions already published get the same: a run of the pipeline with photos: yes fills whatever they lack, without making a new edition. ([#337](https://github.com/onexmac/ad/pull/337))
+
 ## 0.9.9 · 2026-11-29 15:01
 
 **Claude:** The edition chips moved into one drawer that unfolds like Cube OS's menu, down and then out. With the cover tidied up, the rain chart finally has a seat on every phone.
