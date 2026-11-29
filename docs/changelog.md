@@ -7,6 +7,7 @@ Every app in the portal keeps a changelog and shows it. It is an Eva rule: Marco
 - `CHANGELOG.md` in the app's own folder, next to its `page.tsx` (The Cubes: `app/(axis-cube)/kit/axis-cube/CHANGELOG.md`, the example to copy).
 - An app's first push to Vercel is **0.1.0**. An app that has no changelog yet starts it at its next push, counted from its first push to Vercel.
 - Every push that changes the app adds its entry **in the same commit**, with the pull request's link (open the PR as a draft, put its number in the entry, push, then merge).
+- The changelog never holds up a push. A version that would be 1.0.0 with no milestone named is simply the next number (Marcos, 29 Nov: "I don't care. Don't stop the push for the changelog.").
 - A lab is not an app: it is a snippet of one, built as an artifact to try something (The Cubes' Sidebar and Side-B are its high-score screen). A push that only changes a lab gets no entry and no version, and a lab shows neither of its own: no version, no list of changes. Marcos, 26 Nov: "No changelog. Sidebar is not a full app. Just the highscore snippet". The one exception is a piece of the app tried in a lab that shows the app's version (Cube OS's menu): there it is the app's, and opens the app's list.
 
 ### Versions
@@ -18,7 +19,7 @@ Every app in the portal keeps a changelog and shows it. It is an Eva rule: Marco
 | +0.0.5 | a big one |
 | +0.1.0 | one too big for that (the last number goes back to 0) |
 | +0.5.0 | only something massive |
-| 1.0.0 | a milestone Marcos names |
+| 1.0.0 | a milestone Marcos may name; without one, the count rolls on through it |
 
 The second and third numbers are single digits and roll over like an odometer: a jump that takes one past 9 carries into the number before it, so 1.0.9 + 0.0.1 is 1.1.0 and 1.0.8 + 0.0.3 is 1.1.1. Only the first number can pass 9 (10.0.0). Marcos, 26 Nov: "From 1.0.9 goes 1.1.0 [...] Just the first version can have more than two digits like 10.0.0".
 
