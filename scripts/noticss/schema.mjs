@@ -12,7 +12,7 @@
  */
 import { z } from "zod";
 
-export const CATEGORIES = ["politica", "economia", "geopolitica", "construccion", "tecnologia"];
+export const CATEGORIES = ["negocios", "politica", "economia", "geopolitica", "construccion", "tecnologia"];
 export const SLOTS = ["manana", "tarde"];
 
 const Source = z.object({ name: z.string(), url: z.string().nullable() });

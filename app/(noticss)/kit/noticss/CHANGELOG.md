@@ -17,6 +17,27 @@ Every push to Vercel that changes the app gets an entry here. The first push was
 
 Each entry gives the date and time in Costa Rica, the commit, and the pull request that took it to `main` (and so to magi0s). Editions are content, not changes to the app: a push that only adds an edition (the afternoon edition of 23 November in #128, or the pipeline's own "Noticss: edition …" commits) gets no version.
 
+## 0.7.8 · 2026-11-29 10:30
+
+**Claude:** The morning paper was sleeping in. GitHub kept waking it after lunch, so it got filed as the afternoon one and the evening run printed over it. Now it remembers which alarm rang.
+
+Found while adding Negocios (shipped in the same push as 0.7.7).
+
+- **Bug fix.** No morning edition since 24 November: every day had only a "tarde".
+  - Cause: GitHub starts scheduled runs late, here by about seven hours, so the 05:41 run began after noon in Costa Rica; the pipeline took the slot from the clock, called it the afternoon edition, and the 15:41 run, late too, wrote over it.
+  - Don't: decide the edition's slot from the time a scheduled job starts. It comes from the schedule that fired (`github.event.schedule`).
+- The runs themselves still start late; a morning edition can arrive around midday. ([#313](https://github.com/onexmac/ad/pull/313))
+
+## 0.7.7 · 2026-11-29 10:30
+
+**Claude:** New desk in the newsroom: Negocios, right after Hoy. Companies, markets, deals and the people running them, starting with the next edition.
+
+Asked by Marcos, 29 Nov 10:20: "Agrega una sección de negocios iría después del main"
+
+- Negocios is the sixth lens. The pipeline now researches companies and markets in Costa Rica and the world: results, investment, mergers and acquisitions, openings and closures, business finance, stock markets, start-ups, and the management decisions that move an industry, weighted toward what helps someone who runs a company. It asks for six to nine storylines a day (five to eight before), with at least one business story when there is one, and the suggestion pool takes business stories too.
+- In the app it is the first section after Hoy, before Política, and Hoy's highlights include its lead storyline.
+- Editions already published have no business storylines, so the section first shows up with the next edition (today's morning run, due around midday). ([#313](https://github.com/onexmac/ad/pull/313))
+
 ## 0.7.5 · 2026-11-24 07:35
 
 - The edition pipeline's web search no longer asks for results near Cartago. The API refuses Costa Rica as a search location ("Country code CR is not supported"), so the first run of the twice-daily workflow failed at its first request and no edition came out. The prompt already places the reader in Cartago. ([#152](https://github.com/onexmac/ad/pull/152))
