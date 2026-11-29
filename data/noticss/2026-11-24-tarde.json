@@ -136,7 +136,13 @@
           "headline": "30 votos y tres recortes",
           "body": "El Segundo Presupuesto Extraordinario 2026 recorta ₡13.105 millones al Poder Judicial, ₡12.923 millones a seguridad y ₡8.048 millones al FEES. El liberacionista Salvador Padilla también votó a favor.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/4851/44881487835_5063d1cff4_b.jpg",
+            "color": "https://live.staticflickr.com/4851/44881487835_5063d1cff4_b.jpg",
+            "alt": "30 votos y tres recortes",
+            "credit": "Archivo · WIPO | OMPI · flickr · CC BY-NC-ND",
+            "stock": true
+          },
           "tags": [
             "asamblea",
             "presupuesto",
@@ -178,7 +184,13 @@
           "headline": "Segundo debate, el jueves 26",
           "body": "El PPSO quiere votar el segundo debate el jueves 26 de noviembre por mayoría simple, pese al criterio de la Corte de que se requieren 38 votos.",
           "why": "Es la votación que define el choque entre poderes esta semana.",
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/4839/45070832524_673255f013_b.jpg",
+            "color": "https://live.staticflickr.com/4839/45070832524_673255f013_b.jpg",
+            "alt": "Segundo debate, el jueves 26",
+            "credit": "Archivo · WIPO | OMPI · flickr · CC BY-NC-ND",
+            "stock": true
+          },
           "tags": [
             "asamblea",
             "sala iv"
@@ -196,7 +208,13 @@
           "headline": "Presupuesto 2027 vence el domingo 29",
           "body": "El plazo para la aprobación definitiva del Presupuesto Nacional 2027 vence el 29 de noviembre. El 20 de noviembre, la Sala declaró inconstitucional un recorte de ₡8.048 millones al FEES incluido en ese proyecto.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/49380029787_c1ddd55857_b.jpg",
+            "color": "https://live.staticflickr.com/65535/49380029787_c1ddd55857_b.jpg",
+            "alt": "Presupuesto 2027 vence el domingo 29",
+            "credit": "Archivo · HBarrison · flickr · CC BY-NC-SA",
+            "stock": true
+          },
           "tags": [
             "presupuesto 2027",
             "fees"
@@ -229,7 +247,8 @@
             "url": "https://observador.cr/asamblea-legislativa-cancelo-todas-las-comisiones-de-martes-y-jueves-por-discusion-de-presupuesto-extraordinario/"
           }
         }
-      ]
+      ],
+      "imageQuery": "Costa Rica Supreme Court building"
     },
     {
       "id": "ormuz-petroleo-fletes",
@@ -253,7 +272,13 @@
           "headline": "En la mañana: US$89,11",
           "body": "A las 08:00, hora de Europa central, el Brent estaba en US$89,11 (−0,29 %) y el WTI en US$79,99. Era la segunda caída seguida, cerca de mínimos de tres meses.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7137/7118994707_59d2b158fc_b.jpg",
+            "color": "https://live.staticflickr.com/7137/7118994707_59d2b158fc_b.jpg",
+            "alt": "En la mañana: US$89,11",
+            "credit": "Archivo · wbaiv · flickr · CC BY-SA",
+            "stock": true
+          },
           "tags": [
             "brent",
             "petróleo"
@@ -271,7 +296,13 @@
           "headline": "Libia e inventarios presionaban a la baja",
           "body": "Libia reanudó sus envíos y los inventarios mundiales subieron en 52 millones de barriles.",
           "why": "La mayor oferta explica por qué el mercado le resta peso al cierre de Ormuz.",
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8297/7775151552_df66fbe4b7_b.jpg",
+            "color": "https://live.staticflickr.com/8297/7775151552_df66fbe4b7_b.jpg",
+            "alt": "Libia e inventarios presionaban a la baja",
+            "credit": "Archivo · DVIDSHUB · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "petróleo",
             "oferta"
@@ -289,7 +320,13 @@
           "headline": "Cierre: US$91,40, +2,27 %",
           "body": "El Brent para entrega en enero subió US$2,03 frente a la liquidación anterior de US$89,37. EFE lo atribuye a nuevos ataques contra buques en Ormuz.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8293/7775140748_69c281c2d7_b.jpg",
+            "color": "https://live.staticflickr.com/8293/7775140748_69c281c2d7_b.jpg",
+            "alt": "Cierre: US$91,40, +2,27 %",
+            "credit": "Archivo · DVIDSHUB · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "brent",
             "ormuz"
@@ -330,7 +367,13 @@
           "headline": "RECOPE ya había subido en noviembre",
           "body": "RECOPE había anticipado alzas de ₡42 en la súper y ₡31 en el diésel para inicios de noviembre. Los montos finales no están verificados.",
           "why": "La próxima solicitud, para diciembre, es la que tocaría el costo del diésel de obra.",
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/53584651771_abdfc513b7_b.jpg",
+            "color": "https://live.staticflickr.com/65535/53584651771_abdfc513b7_b.jpg",
+            "alt": "RECOPE ya había subido en noviembre",
+            "credit": "Archivo · rocbolt · flickr · CC BY-NC",
+            "stock": true
+          },
           "tags": [
             "recope",
             "diésel"
@@ -340,7 +383,8 @@
             "url": null
           }
         }
-      ]
+      ],
+      "imageQuery": "Strait of Hormuz oil tanker"
     },
     {
       "id": "aranceles-eeuu-ronda",
@@ -364,7 +408,13 @@
           "headline": "China, UE y 14 jurisdicciones más",
           "body": "Según fuentes citadas por The Wall Street Journal, EE. UU. alista aranceles más altos por exceso de capacidad industrial y subsidios. El acero, el aluminio y los autos probablemente quedarían excluidos porque ya tienen aranceles por seguridad nacional.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7447/13998348757_d26e592741_b.jpg",
+            "color": "https://live.staticflickr.com/7447/13998348757_d26e592741_b.jpg",
+            "alt": "China, UE y 14 jurisdicciones más",
+            "credit": "Archivo · Sky Noir · flickr · CC BY-NC",
+            "stock": true
+          },
           "tags": [
             "aranceles",
             "eeuu",
@@ -429,7 +479,13 @@
           "headline": "Costa Rica ya paga 12,5 %",
           "body": "Desde julio, Costa Rica paga 12,5 % sobre ciertos bienes por la Sección 301; el café, la piña, el banano y el jugo de naranja siguen excluidos. Las notas de hoy no mencionan al país.",
           "why": "Que no se mencione no confirma que Costa Rica quede fuera de la nueva ronda.",
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3197/2694767229_f76165bcfd_b.jpg",
+            "color": "https://live.staticflickr.com/3197/2694767229_f76165bcfd_b.jpg",
+            "alt": "Costa Rica ya paga 12,5 %",
+            "credit": "Archivo · country_boy_shane · flickr · CC BY-ND",
+            "stock": true
+          },
           "tags": [
             "comex",
             "sección 301"
@@ -439,7 +495,8 @@
             "url": "https://comex.go.cr/sala-de-prensa/comunicados/2026/julio/cp-3250-gobierno-de-los-estados-unidos-confirma-aranceles-para-60-econom%C3%ADas-incluida-costa-rica"
           }
         }
-      ]
+      ],
+      "imageQuery": "steel beams warehouse"
     },
     {
       "id": "dolar-minimo",
@@ -463,7 +520,13 @@
           "headline": "₡440,90 compra, ₡445,20 venta",
           "body": "Es la referencia del BCCR para el 24 de noviembre. No se pudo confirmar si difiere del dato usado en la edición de la mañana.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7445/13648468785_59f79fe52f_b.jpg",
+            "color": "https://live.staticflickr.com/7445/13648468785_59f79fe52f_b.jpg",
+            "alt": "₡440,90 compra, ₡445,20 venta",
+            "credit": "Archivo · ChristinaT · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "tipo de cambio",
             "bccr"
@@ -527,7 +590,13 @@
           "headline": "El 20 de noviembre: ₡448,34",
           "body": "La UNED citaba ₡448,34 en la venta el 20 de noviembre.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/49/164143244_6796b124c6_b.jpg",
+            "color": "https://live.staticflickr.com/49/164143244_6796b124c6_b.jpg",
+            "alt": "El 20 de noviembre: ₡448,34",
+            "credit": "Archivo · Runs With Scissors · flickr · CC BY-NC",
+            "stock": true
+          },
           "tags": [
             "tipo de cambio"
           ],
@@ -536,7 +605,8 @@
             "url": null
           }
         }
-      ]
+      ],
+      "imageQuery": "US dollar bills Costa Rican colones"
     },
     {
       "id": "ccc-agenda-tramites",
@@ -545,7 +615,13 @@
       "importance": 1,
       "title": "CEFSA: construcción pesa 3,6 % del PIB",
       "synopsis": "Nuevas coberturas del encuentro de la Cámara de la Construcción del 20 de noviembre suman datos de CEFSA: el sector representa el 3,6 % del PIB y genera unos 142.000 empleos directos. La inversión creció 24 % en el primer semestre y 37 % fuera de la GAM, un dato útil para dimensionar dónde se mueve la demanda. No hay hechos nuevos: solo vale si la edición de la mañana no traía estas cifras.",
-      "image": null,
+      "image": {
+        "url": "https://live.staticflickr.com/5104/5636204190_6e4a53aae0_b.jpg",
+        "color": "https://live.staticflickr.com/5104/5636204190_6e4a53aae0_b.jpg",
+        "alt": "CEFSA: construcción pesa 3,6 % del PIB",
+        "credit": "Archivo · Daniel Beilinson · flickr · CC BY-SA",
+        "stock": true
+      },
       "snippets": [
         {
           "id": "ccc-agenda-tramites-pib",
@@ -555,7 +631,13 @@
           "headline": "3,6 % del PIB y 142.000 empleos",
           "body": "Según el estudio de CEFSA citado en el encuentro, la construcción representa el 3,6 % del PIB y genera unos 142.000 empleos directos.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/5304/5636184898_7901584c71_b.jpg",
+            "color": "https://live.staticflickr.com/5304/5636184898_7901584c71_b.jpg",
+            "alt": "3,6 % del PIB y 142.000 empleos",
+            "credit": "Archivo · Daniel Beilinson · flickr · CC BY-SA",
+            "stock": true
+          },
           "tags": [
             "cámara de la construcción",
             "empleo"
@@ -573,7 +655,13 @@
           "headline": "Inversión: +24 %, y +37 % fuera de la GAM",
           "body": "La inversión en construcción creció 24 % en el primer semestre y 37 % fuera de la Gran Área Metropolitana.",
           "why": "Indica que el crecimiento es más fuerte fuera de la GAM.",
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/52084277869_21ac237624_b.jpg",
+            "color": "https://live.staticflickr.com/65535/52084277869_21ac237624_b.jpg",
+            "alt": "Inversión: +24 %, y +37 % fuera de la GAM",
+            "credit": "Archivo · KyllerCG · flickr · CC BY-NC-SA",
+            "stock": true
+          },
           "tags": [
             "inversión",
             "gam"
@@ -583,7 +671,8 @@
             "url": null
           }
         }
-      ]
+      ],
+      "imageQuery": "construction permit documents"
     }
   ],
   "suggestions": [
@@ -609,7 +698,13 @@
           "headline": "Acuerdo 7139-26-27",
           "body": "Con el acuerdo 7139-26-27 se creó la comisión especial por la visita de Cruickshank al CACCO el 13 de noviembre.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/4698/40525009001_abd851dc19_b.jpg",
+            "color": "https://live.staticflickr.com/4698/40525009001_abd851dc19_b.jpg",
+            "alt": "Acuerdo 7139-26-27",
+            "credit": "Archivo · InterAmericanDialogue · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "asamblea",
             "defensoría"
@@ -627,7 +722,13 @@
           "headline": "Posible antesala de destitución",
           "body": "La comisión podría ser un paso previo a una destitución, pero su creación no implica que haya cometido una falta.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/4623/40525009431_0c10daf031_b.jpg",
+            "color": "https://live.staticflickr.com/4623/40525009431_0c10daf031_b.jpg",
+            "alt": "Posible antesala de destitución",
+            "credit": "Archivo · InterAmericanDialogue · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "defensoría"
           ],
@@ -636,7 +737,8 @@
             "url": "https://www.infobae.com/costa-rica/2026/11/24/asamblea-legislativa-de-costa-rica-conforma-comision-para-investigar-a-defensora-de-los-habitantes-tras-polemica-visita-al-cacco/"
           }
         }
-      ]
+      ],
+      "imageQuery": "Costa Rica Legislative Assembly"
     },
     {
       "id": "tam-comision-financiamiento",
@@ -660,7 +762,13 @@
           "headline": "Convocatoria aprobada",
           "body": "Los diputados aprobaron convocar a Tam, detenido para su extradición a EE. UU., en la investigación sobre el financiamiento de campaña del PPSO.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3549/3289077639_2387dd3f79_b.jpg",
+            "color": "https://live.staticflickr.com/3549/3289077639_2387dd3f79_b.jpg",
+            "alt": "Convocatoria aprobada",
+            "credit": "Archivo · Jesse Michael Nix · flickr · CC BY-NC",
+            "stock": true
+          },
           "tags": [
             "asamblea",
             "ppso"
@@ -678,7 +786,13 @@
           "headline": "La impulsó un oficialista",
           "body": "La convocatoria la promovió el diputado oficialista José Miguel Villalobos.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8691/16984050221_a91c75e5e2_b.jpg",
+            "color": "https://live.staticflickr.com/8691/16984050221_a91c75e5e2_b.jpg",
+            "alt": "La impulsó un oficialista",
+            "credit": "Archivo · Archives New Zealand · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "ppso"
           ],
@@ -687,7 +801,8 @@
             "url": "https://www.infobae.com/costa-rica/2026/11/24/diputados-aprueban-convocar-a-extraditable-juan-carlos-tam-para-investigar-posibles-vinculos-con-partido-oficialista-de-costa-rica/"
           }
         }
-      ]
+      ],
+      "imageQuery": "legislative committee hearing"
     },
     {
       "id": "cierre-gobernacion",
@@ -711,7 +826,13 @@
           "headline": "Publicada el 17 de noviembre",
           "body": "La ley de cierre del Ministerio de Gobernación y Policía salió en La Gaceta el 17 de noviembre.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3035/3001203196_c029522a48_b.jpg",
+            "color": "https://live.staticflickr.com/3035/3001203196_c029522a48_b.jpg",
+            "alt": "Publicada el 17 de noviembre",
+            "credit": "Archivo · JetPunk.com · flickr · CC BY-SA",
+            "stock": true
+          },
           "tags": [
             "gaceta",
             "estado"
@@ -729,7 +850,13 @@
           "headline": "FA propone sacar al INCOFER de la regla fiscal",
           "body": "El mismo boletín menciona, solo como titular, que el Frente Amplio propone excluir al INCOFER de la regla fiscal.",
           "why": "Una excepción así afectaría la inversión en tren, relevante para la conexión con Cartago.",
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/44/402233062_89024b13ce_b.jpg",
+            "color": "https://live.staticflickr.com/44/402233062_89024b13ce_b.jpg",
+            "alt": "FA propone sacar al INCOFER de la regla fiscal",
+            "credit": "Archivo · thombo2 · flickr · CC BY-NC-SA",
+            "stock": true
+          },
           "tags": [
             "incofer",
             "regla fiscal"
@@ -739,7 +866,8 @@
             "url": "https://acontecer.co.cr/acontecer-matutino/acontecer-matutino-martes-24-de-noviembre-de-2026"
           }
         }
-      ]
+      ],
+      "imageQuery": "government ministry building Costa Rica"
     },
     {
       "id": "fitch-bb-plus",
@@ -763,7 +891,13 @@
           "headline": "De BB a BB+, perspectiva estable",
           "body": "Fitch elevó la calificación soberana y advirtió por la recaudación débil y las trabas al financiamiento externo.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/5191/5899884048_cf0833fe01_b.jpg",
+            "color": "https://live.staticflickr.com/5191/5899884048_cf0833fe01_b.jpg",
+            "alt": "De BB a BB+, perspectiva estable",
+            "credit": "Archivo · Alex E. Proimos · flickr · CC BY-NC",
+            "stock": true
+          },
           "tags": [
             "fitch",
             "calificación"
@@ -781,7 +915,13 @@
           "headline": "Reservas sobre US$20.400 millones",
           "body": "Las reservas internacionales superan los US$20.400 millones.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/4151/4832787986_3ba0492ee7_b.jpg",
+            "color": "https://live.staticflickr.com/4151/4832787986_3ba0492ee7_b.jpg",
+            "alt": "Reservas sobre US$20.400 millones",
+            "credit": "Archivo · wallyg · flickr · CC BY-NC-ND",
+            "stock": true
+          },
           "tags": [
             "reservas",
             "bccr"
@@ -791,7 +931,8 @@
             "url": "https://www.diarioextra.com/noticia/fitch-advierte-deterioro-fiscal-y-trabas-legislativas-para-financiamiento-externo/"
           }
         }
-      ]
+      ],
+      "imageQuery": "Fitch Ratings sign"
     },
     {
       "id": "ingresos-tributarios-caen",
@@ -815,7 +956,13 @@
           "headline": "−0,3 % ingresos, +2,6 % gasto",
           "body": "Los ingresos tributarios cayeron 0,3 % entre enero y septiembre, mientras el gasto creció 2,6 %.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/5300/5531145121_ab43a3cf0d_b.jpg",
+            "color": "https://live.staticflickr.com/5300/5531145121_ab43a3cf0d_b.jpg",
+            "alt": "−0,3 % ingresos, +2,6 % gasto",
+            "credit": "Archivo · John Englart (Takver) · flickr · CC BY-SA",
+            "stock": true
+          },
           "tags": [
             "hacienda",
             "fiscal"
@@ -833,7 +980,13 @@
           "headline": "Déficit de 2,4 % del PIB",
           "body": "El déficit financiero acumulado a septiembre llegó a 2,4 % del PIB.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/5175/5531729826_6aa43b517b_b.jpg",
+            "color": "https://live.staticflickr.com/5175/5531729826_6aa43b517b_b.jpg",
+            "alt": "Déficit de 2,4 % del PIB",
+            "credit": "Archivo · John Englart (Takver) · flickr · CC BY-SA",
+            "stock": true
+          },
           "tags": [
             "déficit"
           ],
@@ -842,7 +995,8 @@
             "url": "https://www.elfinancierocr.com/finanzas/ingresos-tributarios-caen-y-el-gasto-crece-se/2DCGUQPBXBBMJFHFTY4BGCXRW4/story/"
           }
         }
-      ]
+      ],
+      "imageQuery": "tax office counter"
     },
     {
       "id": "inflacion-octubre",
@@ -866,7 +1020,13 @@
           "headline": "0,55 % anual, 0,39 % mensual",
           "body": "Es el segundo mes con inflación positiva, después de 16 meses de variaciones negativas.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3318/3454900056_7919cdd237_b.jpg",
+            "color": "https://live.staticflickr.com/3318/3454900056_7919cdd237_b.jpg",
+            "alt": "0,55 % anual, 0,39 % mensual",
+            "credit": "Archivo · Alex E. Proimos · flickr · CC BY-NC",
+            "stock": true
+          },
           "tags": [
             "inflación",
             "inec"
@@ -884,7 +1044,13 @@
           "headline": "Combustibles y transporte, al frente",
           "body": "El alza la empujaron sobre todo los combustibles y el transporte.",
           "why": "El mismo canal que el petróleo usa para encarecer los fletes de materiales.",
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/5253/5510772784_325c3c5622_b.jpg",
+            "color": "https://live.staticflickr.com/5253/5510772784_325c3c5622_b.jpg",
+            "alt": "Combustibles y transporte, al frente",
+            "credit": "Archivo · elviskennedy · flickr · CC BY-NC-ND",
+            "stock": true
+          },
           "tags": [
             "combustibles"
           ],
@@ -893,7 +1059,8 @@
             "url": "https://www.infobae.com/costa-rica/2026/11/08/costa-rica-vuelve-a-registrar-subidas-de-precios-despues-de-mas-de-un-ano-de-bajas/"
           }
         }
-      ]
+      ],
+      "imageQuery": "gas station fuel pump prices"
     },
     {
       "id": "uned-proyeccion-cierre",
@@ -917,7 +1084,13 @@
           "headline": "TPM en 3,00 %",
           "body": "La proyección de la UNED usa una tasa de política monetaria de 3,00 %.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8508/8446059580_4bb92d7873_b.jpg",
+            "color": "https://live.staticflickr.com/8508/8446059580_4bb92d7873_b.jpg",
+            "alt": "TPM en 3,00 %",
+            "credit": "Archivo · wallygrom · flickr · CC BY-SA",
+            "stock": true
+          },
           "tags": [
             "tasas",
             "bccr"
@@ -935,7 +1108,13 @@
           "headline": "TBP de 3,56 % y dólar bajo ₡450",
           "body": "Supone una Tasa Básica Pasiva de 3,56 % y un tipo de cambio por debajo de ₡450.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/53632145814_98156ac52d_b.jpg",
+            "color": "https://live.staticflickr.com/65535/53632145814_98156ac52d_b.jpg",
+            "alt": "TBP de 3,56 % y dólar bajo ₡450",
+            "credit": "Archivo · Juhele_CZ · flickr · CC0",
+            "stock": true
+          },
           "tags": [
             "tasa básica",
             "tipo de cambio"
@@ -945,7 +1124,8 @@
             "url": "https://www.infobae.com/costa-rica/2026/11/20/dolar-por-debajo-de-450-y-tasas-de-interes-estables-uned-anticipa-como-cerrara-la-economia-de-costa-rica-en-2026/"
           }
         }
-      ]
+      ],
+      "imageQuery": "Costa Rican colones banknotes"
     },
     {
       "id": "deficit-comercial-t3",
@@ -969,7 +1149,13 @@
           "headline": "De US$197,78 a US$948,94 millones",
           "body": "El déficit comercial de bienes casi se quintuplicó en el tercer trimestre de 2026 (nota de mediados de noviembre).",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3121/3144199355_d478f8c316_b.jpg",
+            "color": "https://live.staticflickr.com/3121/3144199355_d478f8c316_b.jpg",
+            "alt": "De US$197,78 a US$948,94 millones",
+            "credit": "Archivo · Håkan Dahlström · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "comercio exterior"
           ],
@@ -986,7 +1172,13 @@
           "headline": "Exportaciones −9,8 %",
           "body": "Las exportaciones de bienes cayeron 9,8 % en el periodo.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/6240347805_871f0a8af0_b.jpg",
+            "color": "https://live.staticflickr.com/65535/6240347805_871f0a8af0_b.jpg",
+            "alt": "Exportaciones −9,8 %",
+            "credit": "Archivo · Wolfgang.W.  · flickr · CC BY-ND",
+            "stock": true
+          },
           "tags": [
             "exportaciones"
           ],
@@ -995,7 +1187,8 @@
             "url": "https://delfino.cr/2026/11/deficit-comercial-de-costa-rica-casi-se-quintuplico-en-el-tercer-trimestre-de-2026"
           }
         }
-      ]
+      ],
+      "imageQuery": "cargo port containers"
     },
     {
       "id": "fletes-drewry",
@@ -1004,7 +1197,13 @@
       "importance": 1,
       "title": "Fletes de contenedor bajan dos semanas seguidas",
       "synopsis": "El índice Drewry WCI cayó a US$4.176 por contenedor de 40 pies el 19 de noviembre, su segunda baja semanal. Aun así, sigue cerca de 63 % por encima de enero, lo que mantiene caro el flete de materiales importados. El próximo dato sale el jueves 26.",
-      "image": null,
+      "image": {
+        "url": "https://live.staticflickr.com/3503/3464243881_250feec931_b.jpg",
+        "color": "https://live.staticflickr.com/3503/3464243881_250feec931_b.jpg",
+        "alt": "Fletes de contenedor bajan dos semanas seguidas",
+        "credit": "Archivo · jdnx · flickr · CC BY",
+        "stock": true
+      },
       "snippets": [
         {
           "id": "fletes-drewry-semanas",
@@ -1014,7 +1213,13 @@
           "headline": "US$4.305 y luego US$4.176",
           "body": "El índice bajó 2 %, a US$4.305, el 12 de noviembre y 3 %, a US$4.176, el 19 de noviembre.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/MAERSK_HANOI_Container_Ship_%28Port_Koper_SIKOP%2C_2023%29.jpg/1280px-MAERSK_HANOI_Container_Ship_%28Port_Koper_SIKOP%2C_2023%29.jpg",
+            "color": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/MAERSK_HANOI_Container_Ship_%28Port_Koper_SIKOP%2C_2023%29.jpg/1280px-MAERSK_HANOI_Container_Ship_%28Port_Koper_SIKOP%2C_2023%29.jpg",
+            "alt": "US$4.305 y luego US$4.176",
+            "credit": "Archivo · Petar Milošević · Wikimedia Commons · CC BY-SA",
+            "stock": true
+          },
           "tags": [
             "fletes",
             "drewry"
@@ -1032,7 +1237,13 @@
           "headline": "En enero: US$2.557",
           "body": "En enero, el índice estaba en US$2.557; el nivel actual es cerca de 63 % más alto, según cálculo propio.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7558/26942840360_b008100b2e_b.jpg",
+            "color": "https://live.staticflickr.com/7558/26942840360_b008100b2e_b.jpg",
+            "alt": "En enero: US$2.557",
+            "credit": "Archivo · _demare.thibaut_ · flickr · CC BY-SA",
+            "stock": true
+          },
           "tags": [
             "fletes"
           ],
@@ -1041,7 +1252,8 @@
             "url": null
           }
         }
-      ]
+      ],
+      "imageQuery": "container ship port"
     },
     {
       "id": "mercurio-rio-san-juan",
@@ -1065,7 +1277,13 @@
           "headline": "Amenaza regional",
           "body": "El mercurio y el cianuro de la minería ilegal amenazan el río San Juan, compartido con Nicaragua.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/1280/1339176154_99defd3dc7_b.jpg",
+            "color": "https://live.staticflickr.com/1280/1339176154_99defd3dc7_b.jpg",
+            "alt": "Amenaza regional",
+            "credit": "Archivo · Alex Barth · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "ambiente",
             "nicaragua"
@@ -1083,7 +1301,13 @@
           "headline": "Primer debate en agosto",
           "body": "En agosto, la Asamblea aprobó en primer debate tipificar la minería ilegal como crimen organizado.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7165/6620683559_9c833826fe_b.jpg",
+            "color": "https://live.staticflickr.com/7165/6620683559_9c833826fe_b.jpg",
+            "alt": "Primer debate en agosto",
+            "credit": "Archivo · Daniel Fajardo Valenti · flickr · CC BY-NC",
+            "stock": true
+          },
           "tags": [
             "asamblea",
             "minería"
@@ -1093,7 +1317,8 @@
             "url": "https://confidencial.digital/noticias/contaminacion-por-mercurio-y-cianuro-amenaza-al-rio-san-juan"
           }
         }
-      ]
+      ],
+      "imageQuery": "San Juan River Nicaragua"
     },
     {
       "id": "inec-obras-2025",
@@ -1117,7 +1342,13 @@
           "headline": "43.728 obras, +5,6 %",
           "body": "El INEC contabilizó 43.728 obras en 2025, un 5,6 % más que en 2024 (nota de mediados de noviembre).",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/5592/14919716170_95d818b63e_b.jpg",
+            "color": "https://live.staticflickr.com/5592/14919716170_95d818b63e_b.jpg",
+            "alt": "43.728 obras, +5,6 %",
+            "credit": "Archivo · Jnzl's Photos · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "inec",
             "construcción"
@@ -1135,7 +1366,13 @@
           "headline": "Segunda mejor de la década",
           "body": "Solo 2022 superó la cifra de obras de 2025 en la década.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/2/20/Residential_construction_site_-_geograph.org.uk_-_2491746.jpg",
+            "color": "https://upload.wikimedia.org/wikipedia/commons/2/20/Residential_construction_site_-_geograph.org.uk_-_2491746.jpg",
+            "alt": "Segunda mejor de la década",
+            "credit": "Archivo · Rod Allday · Wikimedia Commons · CC BY-SA",
+            "stock": true
+          },
           "tags": [
             "inec"
           ],
@@ -1144,7 +1381,8 @@
             "url": "https://crc891.com/nacionales/construccion-toma-impulso-costa-rica-registro-mas-de-43-700-obras-en-2025-segun-el-inec"
           }
         }
-      ]
+      ],
+      "imageQuery": "residential construction site"
     },
     {
       "id": "cfia-intencion-construccion",
@@ -1168,7 +1406,13 @@
           "headline": "8,32 millones de m², +12,8 %",
           "body": "La intención de construcción de enero a septiembre llegó a 8,32 millones de m²; la habitacional suma 2,70 millones de m² (32,5 %).",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8465/8364983687_f266023066_b.jpg",
+            "color": "https://live.staticflickr.com/8465/8364983687_f266023066_b.jpg",
+            "alt": "8,32 millones de m², +12,8 %",
+            "credit": "Archivo · [Ananabanana] · flickr · CC BY-NC-SA",
+            "stock": true
+          },
           "tags": [
             "cfia",
             "vivienda"
@@ -1186,7 +1430,13 @@
           "headline": "Heredia central: +201,9 %",
           "body": "Heredia central registró un crecimiento de 201,9 %. La nota no da datos de Cartago.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7398/9695775452_0045f64e4b_b.jpg",
+            "color": "https://live.staticflickr.com/7398/9695775452_0045f64e4b_b.jpg",
+            "alt": "Heredia central: +201,9 %",
+            "credit": "Archivo · Knowles Gallery · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "cfia",
             "heredia"
@@ -1196,7 +1446,8 @@
             "url": "https://delfino.cr/2026/10/cfia-reporta-que-la-intencion-de-construccion-crecio-128-durante-los-primeros-nueve-meses-de-2026"
           }
         }
-      ]
+      ],
+      "imageQuery": "building construction cranes skyline"
     },
     {
       "id": "banhvi-450000-bonos",
@@ -1220,7 +1471,13 @@
           "headline": "Bono 450.000",
           "body": "El BANHVI alcanzó los 450.000 bonos de vivienda entregados en 40 años.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/97/266102702_72a24f3dac_b.jpg",
+            "color": "https://live.staticflickr.com/97/266102702_72a24f3dac_b.jpg",
+            "alt": "Bono 450.000",
+            "credit": "Archivo · denetsnuff · flickr · CC BY-NC-ND",
+            "stock": true
+          },
           "tags": [
             "banhvi",
             "bono de vivienda"
@@ -1238,7 +1495,13 @@
           "headline": "Una de cada cuatro viviendas",
           "body": "Una de cada cuatro viviendas del país se construyó o mejoró con el bono.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/2639/3790350505_a54ddc8a11_b.jpg",
+            "color": "https://live.staticflickr.com/2639/3790350505_a54ddc8a11_b.jpg",
+            "alt": "Una de cada cuatro viviendas",
+            "credit": "Archivo · Nickodemo · flickr · CC BY-NC-ND",
+            "stock": true
+          },
           "tags": [
             "vivienda social"
           ],
@@ -1247,7 +1510,8 @@
             "url": "https://www.infobae.com/costa-rica/2026/11/23/costa-rica-alcanza-los-450000-bonos-de-vivienda-entregados-tras-40-anos-de-impulso-habitacional/"
           }
         }
-      ]
+      ],
+      "imageQuery": "social housing construction Costa Rica"
     }
   ]
 }

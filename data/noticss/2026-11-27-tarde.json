@@ -133,7 +133,13 @@
           "headline": "Decreto entregado a la Asamblea",
           "body": "La presidenta firmó un decreto ejecutivo para convocar un referéndum nacional sobre Crucitas, en Cutris de San Carlos, y se lo entregó a la presidenta legislativa, Yara Jiménez.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3035/3001203196_c029522a48_b.jpg",
+            "color": "https://live.staticflickr.com/3035/3001203196_c029522a48_b.jpg",
+            "alt": "Decreto entregado a la Asamblea",
+            "credit": "Archivo · JetPunk.com · flickr · CC BY-SA",
+            "stock": true
+          },
           "tags": [
             "crucitas",
             "referendum",
@@ -221,7 +227,13 @@
           "headline": "Habría control constitucional",
           "body": "Tras la aprobación legislativa, la convocatoria pasaría por control de constitucionalidad.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/44/402233062_89024b13ce_b.jpg",
+            "color": "https://live.staticflickr.com/44/402233062_89024b13ce_b.jpg",
+            "alt": "Habría control constitucional",
+            "credit": "Archivo · thombo2 · flickr · CC BY-NC-SA",
+            "stock": true
+          },
           "tags": [
             "sala iv",
             "tse"
@@ -231,7 +243,8 @@
             "url": "https://www.telemetro.com/internacionales/presidenta-costa-rica-plantea-referendo-explotar-mina-oro-frontera-nicaragua-n6099822"
           }
         }
-      ]
+      ],
+      "imageQuery": "Crucitas gold mine Costa Rica"
     },
     {
       "id": "dolar-minimo",
@@ -255,7 +268,13 @@
           "headline": "Monex cierra en ₡443,41",
           "body": "El promedio ponderado del viernes rompió el mínimo de ₡443,55 del lunes 23 y suma tres días seguidos de caída.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7445/13648468785_59f79fe52f_b.jpg",
+            "color": "https://live.staticflickr.com/7445/13648468785_59f79fe52f_b.jpg",
+            "alt": "Monex cierra en ₡443,41",
+            "credit": "Archivo · ChristinaT · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "dolar",
             "monex"
@@ -273,7 +292,13 @@
           "headline": "−₡8,67 en noviembre",
           "body": "El dólar baja ₡8,67 (1,9 %) en el mes y ₡53,66 en lo que va de 2026.",
           "why": "Una venta fijada en dólares a inicios de año rinde hoy unos ₡54 menos por dólar.",
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/49/164143244_6796b124c6_b.jpg",
+            "color": "https://live.staticflickr.com/49/164143244_6796b124c6_b.jpg",
+            "alt": "−₡8,67 en noviembre",
+            "credit": "Archivo · Runs With Scissors · flickr · CC BY-NC",
+            "stock": true
+          },
           "tags": [
             "dolar",
             "ventas"
@@ -291,7 +316,13 @@
           "headline": "$405,9 millones en estabilización",
           "body": "Es el monto mensual más alto desde octubre de 2006; el miércoles 25 la cifra era $346,5 millones.",
           "why": "El BCCR busca frenar la caída, no dejarla correr.",
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3038/3039554295_1cfcfb4074_b.jpg",
+            "color": "https://live.staticflickr.com/3038/3039554295_1cfcfb4074_b.jpg",
+            "alt": "$405,9 millones en estabilización",
+            "credit": "Archivo · catface3 · flickr · CC BY-NC-SA",
+            "stock": true
+          },
           "tags": [
             "bccr",
             "intervencion"
@@ -324,7 +355,8 @@
             "url": "https://observador.cr/compras-del-banco-central-para-estabilizar-el-dolar-alcanzan-346-millones-en-noviembre/"
           }
         }
-      ]
+      ],
+      "imageQuery": "US dollar bills Costa Rican colones"
     },
     {
       "id": "ormuz-petroleo-fletes",
@@ -333,7 +365,13 @@
       "importance": 2,
       "title": "Ataques hutíes suben el Brent a $96, pero cede en la tarde",
       "synopsis": "Ataques hutíes contra refinerías sauditas llevaron el Brent a unos $96, aunque en la tarde bajó cerca de $95 y el Brent físico ronda $100. El diésel pesa en maquinaria, acarreo de agregados y asfalto; si el crudo se queda entre $95 y $100, el ajuste de enero podría ir al alza (inferencia, no dato). Vigilar nuevos ataques en el Golfo y el Brent físico.",
-      "image": null,
+      "image": {
+        "url": "https://live.staticflickr.com/7137/7118994707_59d2b158fc_b.jpg",
+        "color": "https://live.staticflickr.com/7137/7118994707_59d2b158fc_b.jpg",
+        "alt": "Ataques hutíes suben el Brent a $96, pero cede en la tarde",
+        "credit": "Archivo · wbaiv · flickr · CC BY-SA",
+        "stock": true
+      },
       "snippets": [
         {
           "id": "ormuz-petroleo-fletes-hutis",
@@ -343,7 +381,13 @@
           "headline": "Ataques a Jizan y Ras Tanura",
           "body": "Los ataques hutíes contra refinerías sauditas llevaron el ICE Brent a unos $96, rumbo a una leve ganancia semanal tras tres semanas de caídas.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8297/7775151552_df66fbe4b7_b.jpg",
+            "color": "https://live.staticflickr.com/8297/7775151552_df66fbe4b7_b.jpg",
+            "alt": "Ataques a Jizan y Ras Tanura",
+            "credit": "Archivo · DVIDSHUB · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "brent",
             "hutis",
@@ -362,7 +406,13 @@
           "headline": "Brent físico cerca de $100",
           "body": "El Dated Brent se acercaba a $100 por menor oferta de Noruega e Irak de la esperada.",
           "why": "Contradice la tesis de sobreoferta con la que se proyectan rebajas.",
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8293/7775140748_69c281c2d7_b.jpg",
+            "color": "https://live.staticflickr.com/8293/7775140748_69c281c2d7_b.jpg",
+            "alt": "Brent físico cerca de $100",
+            "credit": "Archivo · DVIDSHUB · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "brent",
             "oferta"
@@ -380,7 +430,13 @@
           "headline": "$94,95 al cierre de la tarde",
           "body": "Trading Economics registró −1,49 % en el día: 14,95 % menos que hace un mes y 52,21 % más que hace un año.",
           "why": "Las cifras varían según contrato y hora de cada fuente.",
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/53584651771_abdfc513b7_b.jpg",
+            "color": "https://live.staticflickr.com/65535/53584651771_abdfc513b7_b.jpg",
+            "alt": "$94,95 al cierre de la tarde",
+            "credit": "Archivo · rocbolt · flickr · CC BY-NC",
+            "stock": true
+          },
           "tags": [
             "brent",
             "precios"
@@ -398,7 +454,13 @@
           "headline": "Máximo anual: $120,88",
           "body": "Forbes reportó $96,61 (+0,68 % en 24 horas); el máximo intradía del último año fue $120,88, el 30 de abril de 2026.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/53584975164_42aec9f93a_b.jpg",
+            "color": "https://live.staticflickr.com/65535/53584975164_42aec9f93a_b.jpg",
+            "alt": "Máximo anual: $120,88",
+            "credit": "Archivo · rocbolt · flickr · CC BY-NC",
+            "stock": true
+          },
           "tags": [
             "brent"
           ],
@@ -407,7 +469,8 @@
             "url": "https://www.forbes.com/advisor/investing/oil-prices-today/"
           }
         }
-      ]
+      ],
+      "imageQuery": "Strait of Hormuz oil tanker"
     },
     {
       "id": "aresep-combustibles-diciembre",
@@ -416,7 +479,13 @@
       "importance": 2,
       "title": "ARESEP tramita rebaja de combustibles para diciembre; diésel baja solo ₡9",
       "synopsis": "ARESEP tramita para diciembre bajar la regular de ₡807 a ₡704 y el diésel de ₡807 a ₡798, mientras el cilindro de gas de 25 libras sube ₡883. Para la obra el alivio es mínimo: ₡9 en diésel, calculado con precios previos al repunte del Brent. Vigilar la resolución final tras el plazo de oposiciones del 2 de diciembre.",
-      "image": null,
+      "image": {
+        "url": "https://live.staticflickr.com/4254/34842642560_499ae91690_b.jpg",
+        "color": "https://live.staticflickr.com/4254/34842642560_499ae91690_b.jpg",
+        "alt": "ARESEP tramita rebaja de combustibles para diciembre; diésel baja solo ₡9",
+        "credit": "Archivo · jurvetson · flickr · CC BY",
+        "stock": true
+      },
       "snippets": [
         {
           "id": "aresep-combustibles-diciembre-diesel",
@@ -426,7 +495,13 @@
           "headline": "Diésel: de ₡807 a ₡798",
           "body": "La rebaja propuesta del diésel es de ₡9 por litro.",
           "why": "El diésel mueve maquinaria, acarreo de agregados y asfalto.",
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/6222/6269926869_82f559e02f_b.jpg",
+            "color": "https://live.staticflickr.com/6222/6269926869_82f559e02f_b.jpg",
+            "alt": "Diésel: de ₡807 a ₡798",
+            "credit": "Archivo · haymarketrebel · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "diesel",
             "aresep"
@@ -444,7 +519,13 @@
           "headline": "Regular a ₡704, súper a ₡777",
           "body": "La regular bajaría de ₡807 a ₡704 y la súper de ₡805 a ₡777.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/6121/6043466591_6895b92f06_b.jpg",
+            "color": "https://live.staticflickr.com/6121/6043466591_6895b92f06_b.jpg",
+            "alt": "Regular a ₡704, súper a ₡777",
+            "credit": "Archivo · Richard Elzey · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "gasolina",
             "aresep"
@@ -462,7 +543,13 @@
           "headline": "Gas de 25 libras sube a ₡8.604",
           "body": "El cilindro aumentaría ₡883.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/2783/4388866449_5c4ccff73f_b.jpg",
+            "color": "https://live.staticflickr.com/2783/4388866449_5c4ccff73f_b.jpg",
+            "alt": "Gas de 25 libras sube a ₡8.604",
+            "credit": "Archivo · Orin Zebest · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "gas",
             "aresep"
@@ -480,7 +567,13 @@
           "headline": "Oposiciones hasta el 2 de diciembre",
           "body": "ARESEP recibe oposiciones hasta el 2 de diciembre antes de resolver.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/5551/14746299409_4555acfd6d_b.jpg",
+            "color": "https://live.staticflickr.com/5551/14746299409_4555acfd6d_b.jpg",
+            "alt": "Oposiciones hasta el 2 de diciembre",
+            "credit": "Archivo · JeepersMedia · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "aresep",
             "plazo"
@@ -490,7 +583,8 @@
             "url": "https://www.monumental.co.cr/2026/11/24/aresep-inicia-tramite-de-rebaja-de-hasta-%C2%A2103-en-precio-de-combustibles-para-diciembre/"
           }
         }
-      ]
+      ],
+      "imageQuery": "diesel fuel pump nozzle"
     },
     {
       "id": "presupuesto-extraordinario-sala-iv",
@@ -514,7 +608,13 @@
           "headline": "Cinco fallos desacatados, según la oposición",
           "body": "La oposición denuncia que Pueblo Soberano desacató cinco fallos de la Sala IV sobre los presupuestos.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/4851/44881487835_5063d1cff4_b.jpg",
+            "color": "https://live.staticflickr.com/4851/44881487835_5063d1cff4_b.jpg",
+            "alt": "Cinco fallos desacatados, según la oposición",
+            "credit": "Archivo · WIPO | OMPI · flickr · CC BY-NC-ND",
+            "stock": true
+          },
           "tags": [
             "sala iv",
             "presupuesto"
@@ -532,7 +632,13 @@
           "headline": "FEES y Poder Judicial",
           "body": "La Sala había ordenado eliminar un recorte de ₡8.048 millones al FEES y corregir vicios en el de ₡13.000 millones al Poder Judicial. El extraordinario se aprobó con 29 votos, aunque el magistrado Fernando Cruz dijo que hacían falta 38.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/4839/45070832524_673255f013_b.jpg",
+            "color": "https://live.staticflickr.com/4839/45070832524_673255f013_b.jpg",
+            "alt": "FEES y Poder Judicial",
+            "credit": "Archivo · WIPO | OMPI · flickr · CC BY-NC-ND",
+            "stock": true
+          },
           "tags": [
             "fees",
             "poder judicial"
@@ -565,7 +671,8 @@
             "url": "https://delfino.cr/2026/11/chaves-acusa-al-poder-judicial-de-usurpar-competencias-por-medida-cautelar-a-favor-de-francesca-albanese"
           }
         }
-      ]
+      ],
+      "imageQuery": "Costa Rica Supreme Court building"
     },
     {
       "id": "presupuesto-2027-segundo-debate",
@@ -589,7 +696,13 @@
           "headline": "Sesión el domingo 29, 3:00 p.m.",
           "body": "Los diputados sesionarán el domingo porque la Constitución exige aprobar el presupuesto antes del 30 de noviembre.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7733/17208301764_44456ab232_b.jpg",
+            "color": "https://live.staticflickr.com/7733/17208301764_44456ab232_b.jpg",
+            "alt": "Sesión el domingo 29, 3:00 p.m.",
+            "credit": "Archivo · US Mission Geneva · flickr · CC BY-ND",
+            "stock": true
+          },
           "tags": [
             "presupuesto 2027",
             "asamblea"
@@ -622,7 +735,8 @@
             "url": "https://www.nacion.com/politica/presupuesto-nacional-2027-los-tres-escenarios-para/LI2ZMX5ZKVGBXOCH3D6HJBMCKM/story/"
           }
         }
-      ]
+      ],
+      "imageQuery": "Costa Rica Legislative Assembly plenary"
     }
   ],
   "suggestions": [
@@ -648,7 +762,13 @@
           "headline": "51 % ve mal la economía",
           "body": "La encuesta CIEP-UCR muestra que el 51 % califica la economía de mala o muy mala; en mayo era el 25 %.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7359/8723115055_cb304c5a87_b.jpg",
+            "color": "https://live.staticflickr.com/7359/8723115055_cb304c5a87_b.jpg",
+            "alt": "51 % ve mal la economía",
+            "credit": "Archivo · Downtown Warren History · flickr · CC BY-NC-SA",
+            "stock": true
+          },
           "tags": [
             "encuesta",
             "consumidor"
@@ -666,7 +786,13 @@
           "headline": "IMAE de setiembre: 2,4 %",
           "body": "La actividad creció 2,4 % interanual, 2,8 puntos menos que un año antes.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7392/8724240794_89f7345b1a_b.jpg",
+            "color": "https://live.staticflickr.com/7392/8724240794_89f7345b1a_b.jpg",
+            "alt": "IMAE de setiembre: 2,4 %",
+            "credit": "Archivo · Downtown Warren History · flickr · CC BY-NC-SA",
+            "stock": true
+          },
           "tags": [
             "imae",
             "crecimiento"
@@ -676,7 +802,8 @@
             "url": null
           }
         }
-      ]
+      ],
+      "imageQuery": "worried shoppers market street"
     },
     {
       "id": "finanzas-publicas-deficit",
@@ -700,7 +827,13 @@
           "headline": "Déficit de ₡1,276 billones",
           "body": "De enero a setiembre la recaudación bajó 0,3 % y el déficit financiero llegó a 2,4 % del PIB.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/5665/23022721523_758f3a851d_b.jpg",
+            "color": "https://live.staticflickr.com/5665/23022721523_758f3a851d_b.jpg",
+            "alt": "Déficit de ₡1,276 billones",
+            "credit": "Archivo · CGIAR Climate · flickr · CC BY-NC-SA",
+            "stock": true
+          },
           "tags": [
             "fiscal",
             "hacienda"
@@ -733,7 +866,8 @@
             "url": "https://crhoy.com/economia/aumentan-el-deficit-fiscal-y-la-deuda-del-gobierno/"
           }
         }
-      ]
+      ],
+      "imageQuery": "Costa Rica Ministry of Finance"
     },
     {
       "id": "drewry-fletes-baja",
@@ -757,7 +891,13 @@
           "headline": "Siete viajes cancelados",
           "body": "Drewry anunció siete cancelaciones para la próxima semana, aunque espera que las tarifas sigan bajando.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3511/3261732821_7ab55dc080_b.jpg",
+            "color": "https://live.staticflickr.com/3511/3261732821_7ab55dc080_b.jpg",
+            "alt": "Siete viajes cancelados",
+            "credit": "Archivo · Bert van Dijk · flickr · CC BY-NC-SA",
+            "stock": true
+          },
           "tags": [
             "fletes",
             "drewry"
@@ -775,7 +915,13 @@
           "headline": "Recargos de $1.000 a $1.600",
           "body": "Varias navieras anunciaron recargos de temporada alta por contenedor de 40 pies desde diciembre; al 19/11 el índice seguía 126 % arriba de hace un año.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3931/15227701798_c503a453fc_b.jpg",
+            "color": "https://live.staticflickr.com/3931/15227701798_c503a453fc_b.jpg",
+            "alt": "Recargos de $1.000 a $1.600",
+            "credit": "Archivo · Ted's photos - Stand With Ukraine - Returns early · flickr · CC BY-NC-SA",
+            "stock": true
+          },
           "tags": [
             "fletes",
             "recargos"
@@ -785,7 +931,8 @@
             "url": "https://westworldtrade.com/en/blog/container-rates-fall-transpacific-november-2026"
           }
         }
-      ]
+      ],
+      "imageQuery": "Shanghai container port"
     },
     {
       "id": "ccc-construyendo-pais",
@@ -809,7 +956,13 @@
           "headline": "Agenda con estudio de CEFSA",
           "body": "El 20 de noviembre la Cámara presentó \"Construyendo País\", con un estudio sobre el costo de la tramitología.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/2795/4264751063_89666c6fb8_b.jpg",
+            "color": "https://live.staticflickr.com/2795/4264751063_89666c6fb8_b.jpg",
+            "alt": "Agenda con estudio de CEFSA",
+            "credit": "Archivo · Trey Ratcliff · flickr · CC BY-NC-SA",
+            "stock": true
+          },
           "tags": [
             "camara construccion",
             "tramites"
@@ -827,7 +980,13 @@
           "headline": "Inversión +24 % en el semestre",
           "body": "En el encuentro se dijo que la inversión creció 24 % en el primer semestre y 37 % fuera de la GAM.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/4031/4444465706_d9f65d60cf_b.jpg",
+            "color": "https://live.staticflickr.com/4031/4444465706_d9f65d60cf_b.jpg",
+            "alt": "Inversión +24 % en el semestre",
+            "credit": "Archivo · Speaker Nancy Pelosi · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "inversion"
           ],
@@ -836,7 +995,8 @@
             "url": "https://www.vidayexito.net/negocios/construccion-plantea-agenda-de-inversion-e-infraestructura-para-costa-rica/"
           }
         }
-      ]
+      ],
+      "imageQuery": "construction industry conference"
     },
     {
       "id": "aya-reformas",
@@ -860,7 +1020,13 @@
           "headline": "Reformas en preparación",
           "body": "Lourdes Suárez habló de las reformas que prepara el AyA en el encuentro de la Cámara.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/2725/4308685457_93dc1dc3c7_b.jpg",
+            "color": "https://live.staticflickr.com/2725/4308685457_93dc1dc3c7_b.jpg",
+            "alt": "Reformas en preparación",
+            "credit": "Archivo · jasoneppink · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "aya",
             "agua"
@@ -878,7 +1044,13 @@
           "headline": "Mesas de trabajo con la Cámara",
           "body": "El AyA y la Cámara de la Construcción mantienen mesas de trabajo conjuntas.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/2428/4311737392_ae742f483f_b.jpg",
+            "color": "https://live.staticflickr.com/2428/4311737392_ae742f483f_b.jpg",
+            "alt": "Mesas de trabajo con la Cámara",
+            "credit": "Archivo · jasoneppink · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "aya",
             "camara construccion"
@@ -888,7 +1060,8 @@
             "url": "https://revistasumma.com/camara-costarricense-de-la-construccion-reune-a-autoridades-y-sector-privado-para-trazar-una-agenda-de-desarrollo-para-costa-rica/"
           }
         }
-      ]
+      ],
+      "imageQuery": "water pipes installation workers"
     },
     {
       "id": "cfia-junta-metros",
@@ -912,7 +1085,13 @@
           "headline": "Nuevo presidente del CFIA",
           "body": "Gerardo Díaz Naranjo preside el CFIA entre noviembre de 2026 y octubre de 2027.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/32/63649349_b965cffa92_b.jpg",
+            "color": "https://live.staticflickr.com/32/63649349_b965cffa92_b.jpg",
+            "alt": "Nuevo presidente del CFIA",
+            "credit": "Archivo · pmorgan · flickr · CC BY-NC-ND",
+            "stock": true
+          },
           "tags": [
             "cfia"
           ],
@@ -944,7 +1123,8 @@
             "url": "https://www.vidayexito.net/negocios/cfia-presenta-a-la-junta-directiva-que-liderara-la-institucion-hasta-octubre-de-2027/"
           }
         }
-      ]
+      ],
+      "imageQuery": "architect reviewing building plans"
     },
     {
       "id": "banhvi-450000-bonos",
@@ -968,7 +1148,13 @@
           "headline": "450.000 bonos",
           "body": "Es el total entregado en 40 años de sistema.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/97/266102702_72a24f3dac_b.jpg",
+            "color": "https://live.staticflickr.com/97/266102702_72a24f3dac_b.jpg",
+            "alt": "450.000 bonos",
+            "credit": "Archivo · denetsnuff · flickr · CC BY-NC-ND",
+            "stock": true
+          },
           "tags": [
             "banhvi",
             "bono vivienda"
@@ -986,7 +1172,13 @@
           "headline": "Un cuarto del parque habitacional",
           "body": "Las viviendas con bono representan una cuarta parte del parque habitacional del país.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/2639/3790350505_a54ddc8a11_b.jpg",
+            "color": "https://live.staticflickr.com/2639/3790350505_a54ddc8a11_b.jpg",
+            "alt": "Un cuarto del parque habitacional",
+            "credit": "Archivo · Nickodemo · flickr · CC BY-NC-ND",
+            "stock": true
+          },
           "tags": [
             "vivienda"
           ],
@@ -995,7 +1187,8 @@
             "url": "https://www.infobae.com/costa-rica/2026/11/23/costa-rica-alcanza-los-450000-bonos-de-vivienda-entregados-tras-40-anos-de-impulso-habitacional/"
           }
         }
-      ]
+      ],
+      "imageQuery": "social housing construction Costa Rica"
     },
     {
       "id": "cartago-deficit-hidrico",
@@ -1004,7 +1197,13 @@
       "importance": 2,
       "title": "Cartago proyecta déficit hídrico de hasta 30 % y sigue sin tratamiento",
       "synopsis": "Se proyecta un déficit hídrico de hasta 30 % en Cartago en 2026 por El Niño, y la provincia no tiene planta de tratamiento de aguas residuales. Esto toca directamente las cartas de disponibilidad de agua para proyectos nuevos. Vigilar criterios del AyA y la municipalidad para nuevas conexiones.",
-      "image": null,
+      "image": {
+        "url": "https://live.staticflickr.com/3167/3053712554_39a50f5ce2_b.jpg",
+        "color": "https://live.staticflickr.com/3167/3053712554_39a50f5ce2_b.jpg",
+        "alt": "Cartago proyecta déficit hídrico de hasta 30 % y sigue sin tratamiento",
+        "credit": "Archivo · 666isMONEY ☮ ♥ & ☠ · flickr · CC BY-SA",
+        "stock": true
+      },
       "snippets": [
         {
           "id": "cartago-deficit-hidrico-30",
@@ -1014,7 +1213,13 @@
           "headline": "Déficit de hasta 30 %",
           "body": "La proyección para la provincia en 2026 se atribuye a El Niño.",
           "why": "Afecta la emisión de cartas de disponibilidad de agua.",
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/2161/1506084756_fbd92cae62_b.jpg",
+            "color": "https://live.staticflickr.com/2161/1506084756_fbd92cae62_b.jpg",
+            "alt": "Déficit de hasta 30 %",
+            "credit": "Archivo · out of ideas · flickr · CC BY-SA",
+            "stock": true
+          },
           "tags": [
             "cartago",
             "agua"
@@ -1032,7 +1237,13 @@
           "headline": "Sin planta de tratamiento",
           "body": "Cartago sigue sin planta de tratamiento de aguas residuales.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/503/18664039735_91d1827e54_b.jpg",
+            "color": "https://live.staticflickr.com/503/18664039735_91d1827e54_b.jpg",
+            "alt": "Sin planta de tratamiento",
+            "credit": "Archivo · Ben Amstutz · flickr · CC BY-NC-ND",
+            "stock": true
+          },
           "tags": [
             "cartago",
             "saneamiento"
@@ -1042,7 +1253,8 @@
             "url": "https://ojoalclima.com/articles/agua-que-no-has-de-beber-dejala-correr-crisis-de-la-gestion-hidrica-y-cambio-climatico-en-cartago"
           }
         }
-      ]
+      ],
+      "imageQuery": "dry reservoir drought"
     },
     {
       "id": "arancel-eeuu-125",
@@ -1051,7 +1263,13 @@
       "importance": 1,
       "title": "EE. UU. mantiene arancel de 12,5 % a Costa Rica",
       "synopsis": "EE. UU. confirmó un arancel de 12,5 % tras la investigación de la Sección 301, con café, piña, banano y jugo de naranja excluidos. Costa Rica paga más que vecinos con 10 %, lo que puede pesar en exportaciones y empleo. Es contexto, no noticia del día.",
-      "image": null,
+      "image": {
+        "url": "https://live.staticflickr.com/1459/24043116533_bfdeb35f20_b.jpg",
+        "color": "https://live.staticflickr.com/1459/24043116533_bfdeb35f20_b.jpg",
+        "alt": "EE. UU. mantiene arancel de 12,5 % a Costa Rica",
+        "credit": "Archivo · SteelMaster Buildings · flickr · CC BY-SA",
+        "stock": true
+      },
       "snippets": [
         {
           "id": "arancel-eeuu-125-decision",
@@ -1061,7 +1279,13 @@
           "headline": "12,5 % con exclusiones agrícolas",
           "body": "Es la decisión final de la Sección 301; café, piña, banano y jugo de naranja quedan excluidos.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3459/3301412557_0670d6f394_b.jpg",
+            "color": "https://live.staticflickr.com/3459/3301412557_0670d6f394_b.jpg",
+            "alt": "12,5 % con exclusiones agrícolas",
+            "credit": "Archivo · ZapTheDingbat · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "aranceles",
             "eeuu"
@@ -1079,7 +1303,13 @@
           "headline": "Más que Guatemala, Honduras y El Salvador",
           "body": "Esos países tienen un arancel de 10 %.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8365/8484891404_2d701b2b1d_b.jpg",
+            "color": "https://live.staticflickr.com/8365/8484891404_2d701b2b1d_b.jpg",
+            "alt": "Más que Guatemala, Honduras y El Salvador",
+            "credit": "Archivo · PughPugh · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "aranceles",
             "competitividad"
@@ -1089,7 +1319,8 @@
             "url": null
           }
         }
-      ]
+      ],
+      "imageQuery": "pineapple export shipping containers"
     },
     {
       "id": "cuenta-corriente-deficit",
@@ -1113,7 +1344,13 @@
           "headline": "$239,8 millones en el segundo trimestre",
           "body": "El déficit acumulado del semestre llegó a $381 millones.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/42/84364820_2a137d22c6_b.jpg",
+            "color": "https://live.staticflickr.com/42/84364820_2a137d22c6_b.jpg",
+            "alt": "$239,8 millones en el segundo trimestre",
+            "credit": "Archivo · amalthya · flickr · CC BY-NC-ND",
+            "stock": true
+          },
           "tags": [
             "balanza de pagos"
           ],
@@ -1130,7 +1367,13 @@
           "headline": "La IED lo financia",
           "body": "Según el BCCR, la inversión extranjera de largo plazo cubre de sobra el déficit.",
           "why": "Es una de las razones por las que sobran dólares.",
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/5202/5299199423_f8de99f3ee_b.jpg",
+            "color": "https://live.staticflickr.com/5202/5299199423_f8de99f3ee_b.jpg",
+            "alt": "La IED lo financia",
+            "credit": "Archivo · photosteve101 · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "ied",
             "dolar"
@@ -1140,7 +1383,8 @@
             "url": "https://www.riotimesonline.com/costa-rica-current-account-deficit-widens-q2-2026"
           }
         }
-      ]
+      ],
+      "imageQuery": "US dollars currency exchange"
     },
     {
       "id": "feriado-1-diciembre",
@@ -1164,7 +1408,13 @@
           "headline": "Descanso no obligatorio ni trasladable",
           "body": "El Ministerio de Trabajo habría aclarado que el descanso no es obligatorio ni se puede trasladar.",
           "why": "Solo se vieron titulares; falta confirmar.",
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/130/364213857_c54a221ea7_b.jpg",
+            "color": "https://live.staticflickr.com/130/364213857_c54a221ea7_b.jpg",
+            "alt": "Descanso no obligatorio ni trasladable",
+            "credit": "Archivo · afflictedmonkey · flickr · CC BY-NC",
+            "stock": true
+          },
           "tags": [
             "feriado",
             "planilla"
@@ -1182,7 +1432,13 @@
           "headline": "Pagos dobles o triples",
           "body": "Quien trabaje el feriado tendría pago doble o triple, según el caso.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7179/6893619011_71b8c7c7d4_b.jpg",
+            "color": "https://live.staticflickr.com/7179/6893619011_71b8c7c7d4_b.jpg",
+            "alt": "Pagos dobles o triples",
+            "credit": "Archivo · World Bank Photo Collection · flickr · CC BY-NC-ND",
+            "stock": true
+          },
           "tags": [
             "feriado",
             "salarios"
@@ -1192,7 +1448,8 @@
             "url": "https://www.diarioextra.com/videos/referendum-laura-fernandez-votos-legislativos-aval/"
           }
         }
-      ]
+      ],
+      "imageQuery": "construction workers building site"
     }
   ]
 }

@@ -330,7 +330,8 @@
         "color": "/shots/plazas-533-c.jpg",
         "alt": "El presupuesto 2027 se va a seguridad y elecciones",
         "credit": "Infobae"
-      }
+      },
+      "imageQuery": "Costa Rica Legislative Assembly building"
     },
     {
       "id": "comercio-global-frena",
@@ -434,7 +435,13 @@
           "headline": "El arancel de EE.UU. a bienes ticos está en 15%",
           "body": "En julio de 2025 la tarifa aplicada a bienes exportados de Costa Rica a Estados Unidos subió al 15%. Ese mercado concentra el 47% de las exportaciones de bienes del país, y el 56,2% de lo que se le vende son instrumentos y suministros médicos.",
           "why": "Toda la cadena de demanda interna cuelga de una sola contraparte comercial y de un solo sector. Si el arancel escala a dispositivos médicos, el golpe llega al empleo de zona franca antes que a cualquier indicador de construcción.",
-          "image": null,
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Biotech_Group_medical_device_manufacturing_plant%2C_2020_Di%C3%B3sd.jpg/1280px-Biotech_Group_medical_device_manufacturing_plant%2C_2020_Di%C3%B3sd.jpg",
+            "color": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Biotech_Group_medical_device_manufacturing_plant%2C_2020_Di%C3%B3sd.jpg/1280px-Biotech_Group_medical_device_manufacturing_plant%2C_2020_Di%C3%B3sd.jpg",
+            "alt": "El arancel de EE.UU. a bienes ticos está en 15%",
+            "credit": "Archivo · Globetrotter19 · Wikimedia Commons · CC BY-SA",
+            "stock": true
+          },
           "tags": [
             "aranceles",
             "eeuu",
@@ -478,7 +485,13 @@
           "headline": "La inversión extranjera cayó 7% por la incertidumbre arancelaria",
           "body": "La incertidumbre generada por los aranceles impuestos por el gobierno de Estados Unidos a las exportaciones costarricenses provocó una caída del 7% en el flujo de inversión extranjera directa.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/29/42751099_6feb2f1a84_b.jpg",
+            "color": "https://live.staticflickr.com/29/42751099_6feb2f1a84_b.jpg",
+            "alt": "La inversión extranjera cayó 7% por la incertidumbre arancelaria",
+            "credit": "Archivo · Esthr · flickr · CC BY-NC",
+            "stock": true
+          },
           "tags": [
             "ied",
             "aranceles",
@@ -521,7 +534,8 @@
         "alt": "El arancel de EE.UU. y la zona franca",
         "credit": "Infobae · BCCR"
       },
-      "scope": "mundo"
+      "scope": "mundo",
+      "imageQuery": "medical device manufacturing"
     },
     {
       "id": "central-baja-tasas",
@@ -626,7 +640,13 @@
           "headline": "Los índices de precios de construcción llevan cinco meses cayendo",
           "body": "El INEC reporta disminuciones por quinto mes consecutivo. El índice de Edificaciones bajó 0,22% en marzo y acumuló −1,00% en el primer trimestre; el de Vivienda de Interés Social bajó 0,24% y acumuló −0,29%.",
           "why": "Los insumos se están abaratando, no encareciendo. Eso invierte el reflejo de comprar adelantado: conviene comprar contra necesidad y volver a cotizar lo ya presupuestado con precios de hace un trimestre.",
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/559/19301685854_d9c03472fa_b.jpg",
+            "color": "https://live.staticflickr.com/559/19301685854_d9c03472fa_b.jpg",
+            "alt": "Los índices de precios de construcción llevan cinco meses cayendo",
+            "credit": "Archivo · NASA's Marshall Space Flight Center · nasa · CC BY-NC",
+            "stock": true
+          },
           "tags": [
             "costos",
             "inec",
@@ -693,7 +713,13 @@
           "headline": "15 colones de diferencia según la ventanilla",
           "body": "En la ventanilla del 20 de agosto, el Banco Nacional vendía el dólar a ₡459,00 y compraba a ₡445,00; BAC San José 460,00 / 446,00; ARI Casa de Cambio 454,89 / 449,02.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/6042/6273505499_8b7500b010_b.jpg",
+            "color": "https://live.staticflickr.com/6042/6273505499_8b7500b010_b.jpg",
+            "alt": "15 colones de diferencia según la ventanilla",
+            "credit": "Archivo · thejaymo · flickr · CC BY-SA",
+            "stock": true
+          },
           "tags": [
             "tipo de cambio",
             "compras"
@@ -710,7 +736,8 @@
         "alt": "Insumos a la baja, con excepciones que importan",
         "credit": "Infobae · INEC"
       },
-      "scope": "cr"
+      "scope": "cr",
+      "imageQuery": "construction materials hardware store"
     },
     {
       "id": "cfia-mas-21",

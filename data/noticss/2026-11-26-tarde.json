@@ -136,7 +136,13 @@
           "headline": "Recorte unánime de 25 puntos base",
           "body": "La Junta Directiva del BCCR votó por unanimidad bajar la TPM de 3 % a 2,75 %. Rige desde el viernes 27 de noviembre y fue la última reunión de política monetaria del año.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3429/3399281314_28c23eed69_b.jpg",
+            "color": "https://live.staticflickr.com/3429/3399281314_28c23eed69_b.jpg",
+            "alt": "Recorte unánime de 25 puntos base",
+            "credit": "Archivo · Gerwin Filius · flickr · CC BY-NC-ND",
+            "stock": true
+          },
           "tags": [
             "bccr",
             "tasas"
@@ -177,7 +183,13 @@
           "headline": "Granos e hidrocarburos más baratos, con riesgos al alza",
           "body": "El BCCR justificó el recorte por la baja desde septiembre en granos básicos, hidrocarburos y márgenes de refinación. Reconoció riesgos al alza: El Niño, la amplia liquidez y condiciones financieras «ligeramente expansivas».",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3067/2760315319_b594ce7255_b.jpg",
+            "color": "https://live.staticflickr.com/3067/2760315319_b594ce7255_b.jpg",
+            "alt": "Granos e hidrocarburos más baratos, con riesgos al alza",
+            "credit": "Archivo · Gerwin Filius · flickr · CC BY-NC-ND",
+            "stock": true
+          },
           "tags": [
             "bccr",
             "inflacion"
@@ -195,7 +207,13 @@
           "headline": "Inflación interanual de 0,55 %, bajo la meta",
           "body": "La inflación interanual de octubre fue 0,55 %, por debajo del rango meta del BCCR de 2 % a 4 %.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3382/3425068808_f684456a17_b.jpg",
+            "color": "https://live.staticflickr.com/3382/3425068808_f684456a17_b.jpg",
+            "alt": "Inflación interanual de 0,55 %, bajo la meta",
+            "credit": "Archivo · Gerwin Filius · flickr · CC BY-NC-ND",
+            "stock": true
+          },
           "tags": [
             "inflacion",
             "inec"
@@ -228,7 +246,8 @@
             "url": "https://delfino.cr/2026/11/bccr-reduce-la-tasa-de-politica-monetaria-a-2-75"
           }
         }
-      ]
+      ],
+      "imageQuery": "Central Bank of Costa Rica"
     },
     {
       "id": "dolar-minimo",
@@ -252,7 +271,13 @@
           "headline": "₡443,79 de promedio en Monex",
           "body": "El dólar cerró en ₡443,79 de promedio ponderado, su segundo nivel más bajo de la serie, tras negociarse entre ₡443,55 y ₡444,00.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7445/13648468785_59f79fe52f_b.jpg",
+            "color": "https://live.staticflickr.com/7445/13648468785_59f79fe52f_b.jpg",
+            "alt": "₡443,79 de promedio en Monex",
+            "credit": "Archivo · ChristinaT · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "tipo de cambio",
             "monex"
@@ -270,7 +295,13 @@
           "headline": "Baja de ₡53,28 en el año",
           "body": "Frente a los ₡497,07 de inicio de 2026, el dólar acumula una caída de ₡53,28, equivalente a 10,7 %.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/49/164143244_6796b124c6_b.jpg",
+            "color": "https://live.staticflickr.com/49/164143244_6796b124c6_b.jpg",
+            "alt": "Baja de ₡53,28 en el año",
+            "credit": "Archivo · Runs With Scissors · flickr · CC BY-NC",
+            "stock": true
+          },
           "tags": [
             "tipo de cambio"
           ],
@@ -287,7 +318,13 @@
           "headline": "BCCR compró 79,4 % de lo negociado",
           "body": "El BCCR compró $26 millones en la sesión. Sus compras de estabilización en noviembre suman $367,1 millones y sus compras totales en Monex superan $736 millones.",
           "why": "Indica que el Banco Central está frenando la caída del tipo de cambio.",
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3038/3039554295_1cfcfb4074_b.jpg",
+            "color": "https://live.staticflickr.com/3038/3039554295_1cfcfb4074_b.jpg",
+            "alt": "BCCR compró 79,4 % de lo negociado",
+            "credit": "Archivo · catface3 · flickr · CC BY-NC-SA",
+            "stock": true
+          },
           "tags": [
             "bccr",
             "monex"
@@ -305,7 +342,13 @@
           "headline": "Referencia de venta en ₡445,95",
           "body": "El tipo de cambio de referencia del BCCR quedó en ₡440,90 la compra y ₡445,95 la venta, frente a ₡446,30 de venta el día anterior.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7852/47063459931_ce35bf6b48_b.jpg",
+            "color": "https://live.staticflickr.com/7852/47063459931_ce35bf6b48_b.jpg",
+            "alt": "Referencia de venta en ₡445,95",
+            "credit": "Archivo · Washington Area Spark · flickr · CC BY-NC",
+            "stock": true
+          },
           "tags": [
             "tipo de cambio",
             "bccr"
@@ -315,7 +358,8 @@
             "url": "https://telediario.cr/nacional/dolar-costa-rica-tipo-cambio-jueves-26-noviembre"
           }
         }
-      ]
+      ],
+      "imageQuery": "US dollar bills Costa Rican colones"
     },
     {
       "id": "presupuesto-extraordinario-sala-iv",
@@ -339,7 +383,13 @@
           "headline": "29 votos, todos de Pueblo Soberano",
           "body": "La noche del jueves la Asamblea aprobó en segundo debate el segundo presupuesto extraordinario de 2026 sin corregir los vicios señalados por la Sala Constitucional un día antes.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/4851/44881487835_5063d1cff4_b.jpg",
+            "color": "https://live.staticflickr.com/4851/44881487835_5063d1cff4_b.jpg",
+            "alt": "29 votos, todos de Pueblo Soberano",
+            "credit": "Archivo · WIPO | OMPI · flickr · CC BY-NC-ND",
+            "stock": true
+          },
           "tags": [
             "asamblea",
             "sala iv"
@@ -380,7 +430,13 @@
           "headline": "Oficialismo: los vicios eran de fondo",
           "body": "El diputado Villalobos dijo que los vicios eran de fondo y no impedían la aprobación. Las mociones opositoras para revertir los recortes a universidades y Poder Judicial no prosperaron.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/4839/45070832524_673255f013_b.jpg",
+            "color": "https://live.staticflickr.com/4839/45070832524_673255f013_b.jpg",
+            "alt": "Oficialismo: los vicios eran de fondo",
+            "credit": "Archivo · WIPO | OMPI · flickr · CC BY-NC-ND",
+            "stock": true
+          },
           "tags": [
             "asamblea",
             "oposicion"
@@ -435,7 +491,8 @@
             "url": "https://www.teletica.com/politica/sala-iv-ordena-eliminar-recorte-al-fees-2026-y-senala-vicio-en-rebaja-al-poder-judicial_421872"
           }
         }
-      ]
+      ],
+      "imageQuery": "Costa Rica Supreme Court building"
     },
     {
       "id": "presupuesto-2027-segundo-debate",
@@ -459,7 +516,13 @@
           "headline": "Sesión del domingo, de 3 p.m. a 11:59 p.m.",
           "body": "El segundo debate del presupuesto 2027 se discutirá el domingo 29 con límite a las 11:59 p.m.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7733/17208301764_44456ab232_b.jpg",
+            "color": "https://live.staticflickr.com/7733/17208301764_44456ab232_b.jpg",
+            "alt": "Sesión del domingo, de 3 p.m. a 11:59 p.m.",
+            "credit": "Archivo · US Mission Geneva · flickr · CC BY-ND",
+            "stock": true
+          },
           "tags": [
             "presupuesto 2027",
             "asamblea"
@@ -477,7 +540,13 @@
           "headline": "Sin sesión el lunes",
           "body": "Los diputados acordaron no sesionar el lunes y unirlo al feriado del martes.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7474/26883911261_cebec590d3_b.jpg",
+            "color": "https://live.staticflickr.com/7474/26883911261_cebec590d3_b.jpg",
+            "alt": "Sin sesión el lunes",
+            "credit": "Archivo · The Lutheran World Federation · flickr · CC BY-NC-ND",
+            "stock": true
+          },
           "tags": [
             "asamblea"
           ],
@@ -494,7 +563,13 @@
           "headline": "Pasa al Ejecutivo si no se vota",
           "body": "Si el 29 no se realiza el segundo debate, el texto aprobado en primer debate pasa automáticamente al Poder Ejecutivo.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/5345/17831286101_2926dc8834_b.jpg",
+            "color": "https://live.staticflickr.com/5345/17831286101_2926dc8834_b.jpg",
+            "alt": "Pasa al Ejecutivo si no se vota",
+            "credit": "Archivo · US Mission Geneva · flickr · CC BY-ND",
+            "stock": true
+          },
           "tags": [
             "presupuesto 2027",
             "sala iv"
@@ -504,7 +579,8 @@
             "url": "https://elmundo.cr/costa-rica/sala-iv-frena-aprobacion-del-presupuesto-2027-y-abre-un-choque-inedito-entre-los-poderes/"
           }
         }
-      ]
+      ],
+      "imageQuery": "Costa Rica Legislative Assembly plenary"
     },
     {
       "id": "ciudad-gobierno-38-votos",
@@ -528,7 +604,13 @@
           "headline": "Contraloría: es una operación de crédito",
           "body": "La Contraloría determinó que el contrato con el BCIE para Ciudad Gobierno es una operación de crédito, por lo que exige mayoría calificada.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/5325/9136289280_48d313b9d6_b.jpg",
+            "color": "https://live.staticflickr.com/5325/9136289280_48d313b9d6_b.jpg",
+            "alt": "Contraloría: es una operación de crédito",
+            "credit": "Archivo · See-ming Lee (SML) · flickr · CC BY-NC",
+            "stock": true
+          },
           "tags": [
             "contraloria",
             "bcie",
@@ -547,7 +629,13 @@
           "headline": "Faltan siete votos al oficialismo",
           "body": "Los 38 votos requeridos son siete más de los que tiene Pueblo Soberano, por lo que el Gobierno deberá negociar con otras bancadas.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/51285458253_eecc227cce_b.jpg",
+            "color": "https://live.staticflickr.com/65535/51285458253_eecc227cce_b.jpg",
+            "alt": "Faltan siete votos al oficialismo",
+            "credit": "Archivo · Onasill - Bill Badzo - 149 Million Views - Thank Y · flickr · CC BY-NC-SA",
+            "stock": true
+          },
           "tags": [
             "asamblea",
             "obra publica"
@@ -557,7 +645,8 @@
             "url": "https://acontecer.co.cr/acontecer-matutino/acontecer-matutino-jueves-26-de-noviembre-de-2026"
           }
         }
-      ]
+      ],
+      "imageQuery": "government office complex construction"
     },
     {
       "id": "ormuz-petroleo-fletes",
@@ -581,7 +670,13 @@
           "headline": "Brent en $96,04",
           "body": "El Brent llegó a $96,04 a las 7:00 del 26 de noviembre, una subida de 1,51 %, atribuida a ataques en Arabia Saudita.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7137/7118994707_59d2b158fc_b.jpg",
+            "color": "https://live.staticflickr.com/7137/7118994707_59d2b158fc_b.jpg",
+            "alt": "Brent en $96,04",
+            "credit": "Archivo · wbaiv · flickr · CC BY-SA",
+            "stock": true
+          },
           "tags": [
             "petroleo",
             "brent"
@@ -599,7 +694,13 @@
           "headline": "Afectado un centro exportador de Aramco",
           "body": "El complejo atacado lo opera Saudi Aramco y es un centro exportador importante.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8297/7775151552_df66fbe4b7_b.jpg",
+            "color": "https://live.staticflickr.com/8297/7775151552_df66fbe4b7_b.jpg",
+            "alt": "Afectado un centro exportador de Aramco",
+            "credit": "Archivo · DVIDSHUB · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "arabia saudita",
             "petroleo"
@@ -617,7 +718,13 @@
           "headline": "Caída de casi 20 % en noviembre",
           "body": "El Brent baja casi 20 % en el mes por la recuperación de exportaciones de Medio Oriente y la decisión de Trump de no reanudar ataques contra Irán. La AIE prevé superávit de oferta en el cuarto trimestre.",
           "why": "Podría reflejarse en próximos ajustes de combustibles, aunque no hay datos de RECOPE ni ARESEP.",
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8293/7775140748_69c281c2d7_b.jpg",
+            "color": "https://live.staticflickr.com/8293/7775140748_69c281c2d7_b.jpg",
+            "alt": "Caída de casi 20 % en noviembre",
+            "credit": "Archivo · DVIDSHUB · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "petroleo",
             "aie"
@@ -635,7 +742,13 @@
           "headline": "OPEP+ define producción 2027 el domingo 29",
           "body": "La OPEP+ decide el domingo su producción para 2027. Irak y Kazajistán piden que se les reconozca más capacidad.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/53584651771_abdfc513b7_b.jpg",
+            "color": "https://live.staticflickr.com/65535/53584651771_abdfc513b7_b.jpg",
+            "alt": "OPEP+ define producción 2027 el domingo 29",
+            "credit": "Archivo · rocbolt · flickr · CC BY-NC",
+            "stock": true
+          },
           "tags": [
             "opep",
             "petroleo"
@@ -645,7 +758,8 @@
             "url": "https://elfolio.es/precio-del-petroleo-brent-26-de-noviembre-de-2026/"
           }
         }
-      ]
+      ],
+      "imageQuery": "Strait of Hormuz oil tanker"
     },
     {
       "id": "drewry-fletes-baja",
@@ -669,7 +783,13 @@
           "headline": "WCI baja 3 %, a $4.032",
           "body": "El World Container Index de Drewry bajó 3 %, a $4.032 por contenedor de 40 pies.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3511/3261732821_7ab55dc080_b.jpg",
+            "color": "https://live.staticflickr.com/3511/3261732821_7ab55dc080_b.jpg",
+            "alt": "WCI baja 3 %, a $4.032",
+            "credit": "Archivo · Bert van Dijk · flickr · CC BY-NC-SA",
+            "stock": true
+          },
           "tags": [
             "fletes",
             "drewry"
@@ -687,7 +807,13 @@
           "headline": "Transpacífico baja, Génova sube",
           "body": "Shanghái–Los Ángeles cayó 8 %, a $6.437, y Shanghái–Nueva York 7 %, a $7.615. Shanghái–Génova subió 8 %, a $4.802.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3931/15227701798_c503a453fc_b.jpg",
+            "color": "https://live.staticflickr.com/3931/15227701798_c503a453fc_b.jpg",
+            "alt": "Transpacífico baja, Génova sube",
+            "credit": "Archivo · Ted's photos - Stand With Ukraine - Returns early · flickr · CC BY-NC-SA",
+            "stock": true
+          },
           "tags": [
             "fletes",
             "china"
@@ -719,7 +845,8 @@
             "url": "https://marketintellabs.com/research/drewry-world-container-index"
           }
         }
-      ]
+      ],
+      "imageQuery": "Shanghai container port"
     }
   ],
   "suggestions": [
@@ -745,7 +872,13 @@
           "headline": "Criterio en contra del proyecto 25.722",
           "body": "En un criterio del 23 de noviembre, la Contraloría rechazó el proyecto del gobierno de Laura Fernández que reforma su Ley Orgánica y la Ley de Control Interno.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Banco_de_Costa_Rica_Building_2.jpg/1280px-Banco_de_Costa_Rica_Building_2.jpg",
+            "color": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Banco_de_Costa_Rica_Building_2.jpg/1280px-Banco_de_Costa_Rica_Building_2.jpg",
+            "alt": "Criterio en contra del proyecto 25.722",
+            "credit": "Archivo · Luciuskam · Wikimedia Commons · CC BY-SA",
+            "stock": true
+          },
           "tags": [
             "contraloria",
             "contratacion publica"
@@ -778,7 +911,8 @@
             "url": "https://www.diarioextra.com/noticia/reforma-a-la-contraloria-necesitara-el-apoyo-de-38-diputados/"
           }
         }
-      ]
+      ],
+      "imageQuery": "Contraloria General Costa Rica building"
     },
     {
       "id": "fiscalia-chaves-turrucares",
@@ -802,7 +936,13 @@
           "headline": "Cerca de ₡6.000 millones en obras",
           "body": "Según la denuncia, se ofrecieron obras por cerca de ₡6.000 millones a cambio de que la municipalidad retirara sus acciones contra un relleno sanitario de EBI.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7169/6668707369_b03222e459_b.jpg",
+            "color": "https://live.staticflickr.com/7169/6668707369_b03222e459_b.jpg",
+            "alt": "Cerca de ₡6.000 millones en obras",
+            "credit": "Archivo · World Bank Photo Collection · flickr · CC BY-NC-ND",
+            "stock": true
+          },
           "tags": [
             "fiscalia",
             "obra publica"
@@ -820,7 +960,13 @@
           "headline": "Presunto tráfico de influencias",
           "body": "La Fiscalía investiga el caso como presunto tráfico de influencias.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/196/484219968_accdf67469_b.jpg",
+            "color": "https://live.staticflickr.com/196/484219968_accdf67469_b.jpg",
+            "alt": "Presunto tráfico de influencias",
+            "credit": "Archivo · Redwin Law · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "fiscalia"
           ],
@@ -829,7 +975,8 @@
             "url": "https://crhoy.com/nacionales/fiscalia-investiga-a-rodrigo-chaves-por-condicionar-obras-publicas-en-turrucares/"
           }
         }
-      ]
+      ],
+      "imageQuery": "landfill garbage trucks"
     },
     {
       "id": "cartago-municipalidad-contraloria",
@@ -853,7 +1000,13 @@
           "headline": "Una de dos con nota máxima",
           "body": "La Municipalidad de Cartago es una de las dos del país con la máxima calificación de la Contraloría.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/1293/1042898105_d29ce42e89_b.jpg",
+            "color": "https://live.staticflickr.com/1293/1042898105_d29ce42e89_b.jpg",
+            "alt": "Una de dos con nota máxima",
+            "credit": "Archivo · kevin dooley · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "cartago",
             "contraloria"
@@ -871,7 +1024,13 @@
           "headline": "Índice de Cumplimiento 2026",
           "body": "La calificación corresponde al Índice de Cumplimiento para la Mejora Pública 2026.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7276/7842174214_e8362474df_b.jpg",
+            "color": "https://live.staticflickr.com/7276/7842174214_e8362474df_b.jpg",
+            "alt": "Índice de Cumplimiento 2026",
+            "credit": "Archivo · Photomatt28 · flickr · CC BY-NC-ND",
+            "stock": true
+          },
           "tags": [
             "municipalidades"
           ],
@@ -880,7 +1039,8 @@
             "url": "https://www.infobae.com/costa-rica/2026/11/07/cartago-destaca-como-una-de-las-dos-municipalidades-de-costa-rica-en-alcanzar-la-maxima-calificacion-de-la-contraloria/"
           }
         }
-      ]
+      ],
+      "imageQuery": "Cartago city hall"
     },
     {
       "id": "fitch-deuda-2027",
@@ -904,7 +1064,13 @@
           "headline": "Deuda de 61,8 % del PIB en 2027",
           "body": "Fitch proyecta esa deuda para 2027 y un déficit financiero de 3,9 % del PIB en 2026, en el contexto de la solicitud de eurobonos.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3501/4560586060_468814b68e_b.jpg",
+            "color": "https://live.staticflickr.com/3501/4560586060_468814b68e_b.jpg",
+            "alt": "Deuda de 61,8 % del PIB en 2027",
+            "credit": "Archivo · David Hilowitz · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "deuda",
             "fitch",
@@ -923,7 +1089,13 @@
           "headline": "Ingresos crecieron 0,1 %",
           "body": "Los ingresos del Gobierno Central crecieron apenas 0,1 % entre enero y septiembre.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3612/3486488749_2b87d3aedf_b.jpg",
+            "color": "https://live.staticflickr.com/3612/3486488749_2b87d3aedf_b.jpg",
+            "alt": "Ingresos crecieron 0,1 %",
+            "credit": "Archivo · alan.stoddard · flickr · CC BY-ND",
+            "stock": true
+          },
           "tags": [
             "fiscal"
           ],
@@ -940,7 +1112,13 @@
           "headline": "Deuda de 61,5 % a septiembre",
           "body": "Hacienda reporta deuda de 61,5 % del PIB a septiembre y un pago de intereses que subió 7,4 %.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/4053/4615944285_952424524f_b.jpg",
+            "color": "https://live.staticflickr.com/4053/4615944285_952424524f_b.jpg",
+            "alt": "Deuda de 61,5 % a septiembre",
+            "credit": "Archivo · Walmart Corporate · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "deuda",
             "hacienda"
@@ -950,7 +1128,8 @@
             "url": "https://www.monumental.co.cr/2026/11/10/deuda-publica-subio-al-615-del-pib-y-deficit-fiscal-aumento-durante-los-primeros-nueve-meses-del-ano/"
           }
         }
-      ]
+      ],
+      "imageQuery": "Fitch Ratings office sign"
     },
     {
       "id": "diesel-inflacion-octubre",
@@ -959,7 +1138,13 @@
       "importance": 2,
       "title": "El diésel subió 17,4 % y empujó la inflación de octubre",
       "synopsis": "El diésel subió 17,4 % en octubre y la gasolina 3,1 %; transporte aportó 0,30 puntos al índice de precios. El diésel es el costo que más pesa en flete, maquinaria y agregados de obra. Vigilar los próximos ajustes de combustibles tras la baja del Brent en noviembre.",
-      "image": null,
+      "image": {
+        "url": "https://live.staticflickr.com/8392/8644534412_29b90b4729_b.jpg",
+        "color": "https://live.staticflickr.com/8392/8644534412_29b90b4729_b.jpg",
+        "alt": "El diésel subió 17,4 % y empujó la inflación de octubre",
+        "credit": "Archivo · born1945 · flickr · CC BY",
+        "stock": true
+      },
       "snippets": [
         {
           "id": "diesel-inflacion-octubre-diesel",
@@ -969,7 +1154,13 @@
           "headline": "Diésel +17,4 % en el mes",
           "body": "En el IPC de octubre el diésel subió 17,4 % y la gasolina 3,1 %.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/700/21185318332_17d720a6b0_b.jpg",
+            "color": "https://live.staticflickr.com/700/21185318332_17d720a6b0_b.jpg",
+            "alt": "Diésel +17,4 % en el mes",
+            "credit": "Archivo · roger4336 · flickr · CC BY-NC",
+            "stock": true
+          },
           "tags": [
             "diesel",
             "inflacion"
@@ -987,7 +1178,13 @@
           "headline": "Transporte aportó 0,30 puntos",
           "body": "El rubro de transporte aportó 0,30 puntos porcentuales a la inflación de octubre.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/6034/6282113270_27d9f5f159_b.jpg",
+            "color": "https://live.staticflickr.com/6034/6282113270_27d9f5f159_b.jpg",
+            "alt": "Transporte aportó 0,30 puntos",
+            "credit": "Archivo · crdotx · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "inflacion",
             "transporte"
@@ -997,7 +1194,8 @@
             "url": "https://observador.cr/inflacion-sube-a-055-en-octubre-y-acumula-dos-meses-en-terreno-positivo/"
           }
         }
-      ]
+      ],
+      "imageQuery": "dump truck construction site"
     },
     {
       "id": "uned-tasas-pronostico",
@@ -1021,7 +1219,13 @@
           "headline": "UNED esperaba «estabilidad»",
           "body": "La UNED anticipaba estabilidad en la TPM y la TBP hasta el cierre de 2026, con el dólar por debajo de ₡450.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3259/3238458006_85fd1de644_b.jpg",
+            "color": "https://live.staticflickr.com/3259/3238458006_85fd1de644_b.jpg",
+            "alt": "UNED esperaba «estabilidad»",
+            "credit": "Archivo · Erik Charlton · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "uned",
             "tasas"
@@ -1054,7 +1258,8 @@
             "url": "https://crhoy.com/economia/banco-central-reduce-la-tasa-de-politica-monetaria-a-275-anual/"
           }
         }
-      ]
+      ],
+      "imageQuery": "bank interest rate sign"
     },
     {
       "id": "arancel-eeuu-costa-rica",
@@ -1078,7 +1283,13 @@
           "headline": "12,5 % frente a 10 % de la región",
           "body": "La USTR fijó el 28 de julio un arancel de 12,5 % a Costa Rica, mayor que el 10 % de México, Guatemala, Honduras y El Salvador.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3121/3144199355_d478f8c316_b.jpg",
+            "color": "https://live.staticflickr.com/3121/3144199355_d478f8c316_b.jpg",
+            "alt": "12,5 % frente a 10 % de la región",
+            "credit": "Archivo · Håkan Dahlström · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "aranceles",
             "eeuu"
@@ -1096,7 +1307,13 @@
           "headline": "Dispositivos médicos bajo investigación",
           "body": "Los dispositivos médicos estaban bajo una investigación de seguridad nacional en EE. UU.",
           "why": "Es uno de los principales sectores exportadores del país.",
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/6240347805_871f0a8af0_b.jpg",
+            "color": "https://live.staticflickr.com/65535/6240347805_871f0a8af0_b.jpg",
+            "alt": "Dispositivos médicos bajo investigación",
+            "credit": "Archivo · Wolfgang.W.  · flickr · CC BY-ND",
+            "stock": true
+          },
           "tags": [
             "dispositivos medicos",
             "eeuu"
@@ -1106,7 +1323,8 @@
             "url": "https://www.nacion.com/revista-dominical/que-puede-cambiar-para-costa-rica-con-las/QOKROLSAYJGO5PAHYH5UPEGPEQ/story/"
           }
         }
-      ]
+      ],
+      "imageQuery": "cargo port export containers"
     },
     {
       "id": "opep-brent-antecedentes",
@@ -1115,7 +1333,13 @@
       "importance": 1,
       "title": "Del Brent sobre $113 a la reunión de la OPEP+",
       "synopsis": "La OPEP+ mantuvo sus metas de diciembre por tercer mes y el Brent cerró octubre en $113,43 según una fuente, o cerca de $118 según otra. Goldman Sachs lo ve en $78 a finales de 2027, lo que aliviaría combustibles y fletes de obra. Vigilar la reunión del 29 de noviembre.",
-      "image": null,
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/OPEC_Headquarter_Vienna.JPG/1280px-OPEC_Headquarter_Vienna.JPG",
+        "color": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/OPEC_Headquarter_Vienna.JPG/1280px-OPEC_Headquarter_Vienna.JPG",
+        "alt": "Del Brent sobre $113 a la reunión de la OPEP+",
+        "credit": "Archivo · Vincent Eisfeld · Wikimedia Commons · CC BY-SA",
+        "stock": true
+      },
       "snippets": [
         {
           "id": "opep-brent-antecedentes-metas",
@@ -1125,7 +1349,13 @@
           "headline": "OPEP+ mantuvo metas por tercer mes",
           "body": "La OPEP+ mantuvo sus metas de producción de diciembre y el Brent cerró octubre en $113,43. Otra fuente, citando a Reuters, habla de casi $118 el 30 de octubre.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Wien_-_OPEC-Zentrale_%28a%29.JPG/1280px-Wien_-_OPEC-Zentrale_%28a%29.JPG",
+            "color": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Wien_-_OPEC-Zentrale_%28a%29.JPG/1280px-Wien_-_OPEC-Zentrale_%28a%29.JPG",
+            "alt": "OPEP+ mantuvo metas por tercer mes",
+            "credit": "Archivo · C.Stadler/Bwag · Wikimedia Commons · CC BY-SA",
+            "stock": true
+          },
           "tags": [
             "opep",
             "brent"
@@ -1143,7 +1373,13 @@
           "headline": "Goldman: Brent en $78 a fines de 2027",
           "body": "Goldman Sachs proyecta el Brent en $78 a finales de 2027.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/6048/6379201779_189efed046_b.jpg",
+            "color": "https://live.staticflickr.com/6048/6379201779_189efed046_b.jpg",
+            "alt": "Goldman: Brent en $78 a fines de 2027",
+            "credit": "Archivo · alex.ch · flickr · CC BY-SA",
+            "stock": true
+          },
           "tags": [
             "petroleo",
             "proyecciones"
@@ -1153,7 +1389,8 @@
             "url": "https://admiralmarkets.com/analytics/traders-blog/opec-meeting-november-29-2026-preview"
           }
         }
-      ]
+      ],
+      "imageQuery": "OPEC headquarters Vienna"
     },
     {
       "id": "drewry-intra-asia",
@@ -1177,7 +1414,13 @@
           "headline": "Intra-Asia +4 %, a $1.503",
           "body": "El índice de contenedores dentro de Asia de Drewry subió 4 %, a $1.503.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3573/3845323663_33dcc6b2c0_b.jpg",
+            "color": "https://live.staticflickr.com/3573/3845323663_33dcc6b2c0_b.jpg",
+            "alt": "Intra-Asia +4 %, a $1.503",
+            "credit": "Archivo · williamcho · flickr · CC BY-NC-SA",
+            "stock": true
+          },
           "tags": [
             "fletes",
             "asia"
@@ -1195,7 +1438,13 @@
           "headline": "Shanghái–Los Ángeles −8 %",
           "body": "En la misma semana la ruta Shanghái–Los Ángeles bajó 8 %, a $6.437.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/1697/24499682346_67c57f68af_b.jpg",
+            "color": "https://live.staticflickr.com/1697/24499682346_67c57f68af_b.jpg",
+            "alt": "Shanghái–Los Ángeles −8 %",
+            "credit": "Archivo · Efe Arat · flickr · CC BY-NC",
+            "stock": true
+          },
           "tags": [
             "fletes"
           ],
@@ -1204,7 +1453,8 @@
             "url": "https://shippingtelegraph.com/freight-news/drewry-the-world-container-index-decreased-3-this-week-48-2026/"
           }
         }
-      ]
+      ],
+      "imageQuery": "Asian container port ships"
     },
     {
       "id": "cfia-intencion-construccion",
@@ -1228,7 +1478,13 @@
           "headline": "8,3 millones de m², +12,8 %",
           "body": "La intención de construcción creció 12,8 % entre enero y septiembre de 2026, hasta 8,3 millones de m².",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8465/8364983687_f266023066_b.jpg",
+            "color": "https://live.staticflickr.com/8465/8364983687_f266023066_b.jpg",
+            "alt": "8,3 millones de m², +12,8 %",
+            "credit": "Archivo · [Ananabanana] · flickr · CC BY-NC-SA",
+            "stock": true
+          },
           "tags": [
             "cfia",
             "construccion"
@@ -1246,7 +1502,13 @@
           "headline": "Vivienda, 32,5 % del total",
           "body": "La vivienda representa 32,5 % de los metros tramitados.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7398/9695775452_0045f64e4b_b.jpg",
+            "color": "https://live.staticflickr.com/7398/9695775452_0045f64e4b_b.jpg",
+            "alt": "Vivienda, 32,5 % del total",
+            "credit": "Archivo · Knowles Gallery · flickr · CC BY",
+            "stock": true
+          },
           "tags": [
             "vivienda",
             "cfia"
@@ -1264,7 +1526,13 @@
           "headline": "52 de 84 cantones crecieron",
           "body": "Heredia central creció 201,9 % y 52 de los 84 cantones registraron aumento.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/5507/11286238115_45ddc13739_b.jpg",
+            "color": "https://live.staticflickr.com/5507/11286238115_45ddc13739_b.jpg",
+            "alt": "52 de 84 cantones crecieron",
+            "credit": "Archivo · Amsterdam free photos & pictures of the Dutch city · flickr · CC0",
+            "stock": true
+          },
           "tags": [
             "cantones",
             "cfia"
@@ -1274,7 +1542,8 @@
             "url": "https://delfino.cr/2026/10/cfia-reporta-que-la-intencion-de-construccion-crecio-128-durante-los-primeros-nueve-meses-de-2026"
           }
         }
-      ]
+      ],
+      "imageQuery": "building construction cranes skyline"
     },
     {
       "id": "ccc-tramites-agenda",
@@ -1298,7 +1567,13 @@
           "headline": "Estudio de CEFSA sobre tramitología",
           "body": "En el encuentro «Construyendo País» del 20 de noviembre se presentó un estudio de CEFSA sobre el impacto de la tramitología.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3330/3238264011_65a3888187_b.jpg",
+            "color": "https://live.staticflickr.com/3330/3238264011_65a3888187_b.jpg",
+            "alt": "Estudio de CEFSA sobre tramitología",
+            "credit": "Archivo · fsse8info · flickr · CC BY-SA",
+            "stock": true
+          },
           "tags": [
             "camara de la construccion",
             "tramites"
@@ -1316,7 +1591,13 @@
           "headline": "Inversión +24 %, +37 % fuera de la GAM",
           "body": "La inversión en construcción creció 24 % en el primer semestre y 37 % fuera de la Gran Área Metropolitana.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7754/27572224141_2f6a7d22c7_b.jpg",
+            "color": "https://live.staticflickr.com/7754/27572224141_2f6a7d22c7_b.jpg",
+            "alt": "Inversión +24 %, +37 % fuera de la GAM",
+            "credit": "Archivo · Amsterdam free photos & pictures of the Dutch city · flickr · CC0",
+            "stock": true
+          },
           "tags": [
             "inversion",
             "construccion"
@@ -1350,7 +1631,13 @@
           "headline": "Cautelar pedida por Patricia Vargas",
           "body": "La presidenta de la Corte, Patricia Vargas, pidió la medida cautelar que frenó el segundo debate del presupuesto 2027.",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/49380029787_c1ddd55857_b.jpg",
+            "color": "https://live.staticflickr.com/65535/49380029787_c1ddd55857_b.jpg",
+            "alt": "Cautelar pedida por Patricia Vargas",
+            "credit": "Archivo · HBarrison · flickr · CC BY-NC-SA",
+            "stock": true
+          },
           "tags": [
             "sala iv",
             "presupuesto 2027"
@@ -1368,7 +1655,13 @@
           "headline": "«Un precedente poco frecuente»",
           "body": "elmundo.cr calificó la decisión como «un precedente poco frecuente».",
           "why": null,
-          "image": null,
+          "image": {
+            "url": "https://live.staticflickr.com/2384/2406015712_f2cd9a6657_b.jpg",
+            "color": "https://live.staticflickr.com/2384/2406015712_f2cd9a6657_b.jpg",
+            "alt": "«Un precedente poco frecuente»",
+            "credit": "Archivo · Phillip Ritz · flickr · CC BY-NC-SA",
+            "stock": true
+          },
           "tags": [
             "sala iv"
           ],
@@ -1377,7 +1670,8 @@
             "url": "https://elmundo.cr/costa-rica/sala-iv-frena-aprobacion-del-presupuesto-2027-y-abre-un-choque-inedito-entre-los-poderes/"
           }
         }
-      ]
+      ],
+      "imageQuery": "Costa Rica Supreme Court building"
     }
   ]
 }
