@@ -1,0 +1,1697 @@
+{
+  "schemaVersion": 7,
+  "date": "2026-11-29",
+  "slot": "tarde",
+  "number": 11,
+  "generatedAt": "2026-11-29T20:22:19.386Z",
+  "isSample": false,
+  "weather": {
+    "place": "Cartago",
+    "tempC": 22,
+    "maxC": 23,
+    "minC": 17,
+    "code": 2,
+    "condition": "parcialmente nublado",
+    "glyph": "partly",
+    "cloudCover": 60,
+    "rainProb": 39,
+    "sunrise": "05:36",
+    "sunset": "17:12",
+    "rainHours": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      3,
+      6,
+      9,
+      12,
+      16,
+      25,
+      35,
+      39,
+      30,
+      14,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "sky": [
+      "#20416e",
+      "#4d709e",
+      "#8ba0bb",
+      "#d2c7b9",
+      "#ebc69c"
+    ],
+    "source": {
+      "name": "Open-Meteo",
+      "url": "https://open-meteo.com/"
+    }
+  },
+  "indicators": [
+    {
+      "id": "usd_crc",
+      "label": "Dólar",
+      "value": null,
+      "delta": null,
+      "unit": "CRC",
+      "note": "venta · BCCR",
+      "series": null,
+      "seriesNote": null
+    },
+    {
+      "id": "tba",
+      "label": "Tasa Básica",
+      "value": null,
+      "delta": null,
+      "unit": "%",
+      "note": "BCCR",
+      "series": null,
+      "seriesNote": null
+    },
+    {
+      "id": "contenedor",
+      "label": "Contenedor",
+      "value": null,
+      "delta": null,
+      "unit": "USD/40ft",
+      "note": "Drewry WCI",
+      "series": null,
+      "seriesNote": null
+    },
+    {
+      "id": "cemento",
+      "label": "Cemento",
+      "value": null,
+      "delta": null,
+      "unit": "índice",
+      "note": "INEC",
+      "series": null,
+      "seriesNote": null
+    },
+    {
+      "id": "acero",
+      "label": "Varilla",
+      "value": null,
+      "delta": null,
+      "unit": "índice",
+      "note": "INEC",
+      "series": null,
+      "seriesNote": null
+    }
+  ],
+  "subjects": [
+    {
+      "id": "elecciones-espana-29n",
+      "category": "geopolitica",
+      "scope": "mundo",
+      "importance": 3,
+      "headline": true,
+      "title": "España vota: el PP va adelante, pero con Vox aún no llega a la mayoría",
+      "synopsis": "Con 8,55% escrutado, PP y Vox suman 174 diputados, a dos de la mayoría absoluta de 176, y la participación subió 15 puntos. La cuarta economía de la zona euro define su rumbo en plena guerra en el Golfo y con nuevos aranceles de EE. UU. a la UE. Vigilar el conteo con más del 90% esta noche: si PP y Vox no pasan de 176, viene una negociación larga.",
+      "image": {
+        "url": "https://static.eldiario.es/clip/3f2ab749-c243-4ad7-8b6a-cbebe9c10d8e_facebook-aspect-ratio-1200-675_default_0.jpg",
+        "color": "https://static.eldiario.es/clip/3f2ab749-c243-4ad7-8b6a-cbebe9c10d8e_facebook-aspect-ratio-1200-675_default_0.jpg",
+        "alt": "España vota: el PP va adelante, pero con Vox aún no llega a la mayoría",
+        "credit": "elDiario.es"
+      },
+      "snippets": [
+        {
+          "id": "elecciones-espana-29n-escrutinio",
+          "kind": "number",
+          "importance": 3,
+          "published": "2026-11-29",
+          "headline": "PP y Vox, en 174 escaños",
+          "body": "Con el 8,55% escrutado, PP y Vox suman 174 diputados, sin la mayoría absoluta de 176. Antes, con 5,4% contado, el reparto era PP 121, PSOE 114, Vox 51 y Frente Amplio 10.",
+          "why": "elDiario.es advierte que el conteo es todavía muy preliminar.",
+          "image": null,
+          "tags": [
+            "españa",
+            "elecciones"
+          ],
+          "source": {
+            "name": "elDiario.es",
+            "url": "https://www.eldiario.es/politica/elecciones-2026-directo-ultima-hora-elecciones-generales-29n_133_13701663.html"
+          }
+        },
+        {
+          "id": "elecciones-espana-29n-participacion",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-11-29",
+          "headline": "Participación de 68,15% a las 18:00",
+          "body": "La participación llegó al 68,15% a las 18:00 de España, 15,02 puntos más que a la misma hora en 2023.",
+          "why": null,
+          "image": {
+            "url": "https://theobjective.com/wp-content/uploads/2026/11/elecciones_29n_-svzall-1.jpg",
+            "color": "https://theobjective.com/wp-content/uploads/2026/11/elecciones_29n_-svzall-1.jpg",
+            "alt": "Participación de 68,15% a las 18:00",
+            "credit": "The Objective"
+          },
+          "tags": [
+            "españa",
+            "participación"
+          ],
+          "source": {
+            "name": "The Objective",
+            "url": "https://theobjective.com/espana/politica/2026-11-29/resultados-elecciones-generales-espana-escanos-votos-29-n/"
+          }
+        },
+        {
+          "id": "elecciones-espana-29n-sondeos",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-29",
+          "headline": "Sondeos a pie de urna divergen",
+          "body": "Sigma Dos para RTVE daba a PP y Vox hasta 184 diputados; SW Demoscopia para La Séptima daba ganador al PSOE con 33% y entre 130 y 140 escaños.",
+          "why": "Son sondeos, no resultados; el escrutinio temprano no confirma ninguno.",
+          "image": null,
+          "tags": [
+            "españa",
+            "encuestas"
+          ],
+          "source": {
+            "name": "elDiario.es",
+            "url": "https://www.eldiario.es/politica/elecciones-2026-directo-ultima-hora-elecciones-generales-29n_133_13701663.html"
+          }
+        },
+        {
+          "id": "elecciones-espana-29n-feijoo",
+          "kind": "quote",
+          "importance": 1,
+          "published": "2026-11-29",
+          "headline": "Feijóo pide votar con memoria",
+          "body": "\"Pido a los españoles que voten con memoria y convicción\", dijo Feijóo al votar. Abascal volvió a cuestionar la limpieza de la votación.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "españa",
+            "pp",
+            "vox"
+          ],
+          "source": {
+            "name": "elDiario.es",
+            "url": "https://www.eldiario.es/politica/elecciones-2026-directo-ultima-hora-elecciones-generales-29n_133_13701663.html"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ormuz-petroleo-fletes",
+      "category": "geopolitica",
+      "scope": "mundo",
+      "importance": 3,
+      "headline": true,
+      "title": "Dos petroleros chocan con minas en Ormuz y la OPEP+ no fija cuotas 2027",
+      "synopsis": "Irán dice que dos petroleros chocaron con minas en Ormuz, uno con más de dos millones de barriles, sin confirmación independiente; además, la OPEP+ no fijó cuotas para 2027 por una disputa con Irak. Sube el riesgo de suministro y eso llega a Costa Rica por combustible y flete. Vigilar el Brent el lunes y si se sostiene la rebaja de ARESEP para diciembre, calculada antes del incidente.",
+      "image": {
+        "url": "https://theobjective.com/wp-content/uploads/2026/11/lee-gratis-2026-11-29t161336-326.jpg",
+        "color": "https://theobjective.com/wp-content/uploads/2026/11/lee-gratis-2026-11-29t161336-326.jpg",
+        "alt": "Dos petroleros chocan con minas en Ormuz y la OPEP+ no fija cuotas 2027",
+        "credit": "The Objective"
+      },
+      "snippets": [
+        {
+          "id": "ormuz-petroleo-fletes-minas",
+          "kind": "event",
+          "importance": 3,
+          "published": "2026-11-29",
+          "headline": "Petroleros arden tras chocar con minas",
+          "body": "Dos buques cisterna chocaron con minas navales en Ormuz en la madrugada del domingo, con explosiones e incendios; uno llevaba más de dos millones de barriles.",
+          "why": "La fuente es la Guardia Revolucionaria de Irán; no hay confirmación independiente.",
+          "image": null,
+          "tags": [
+            "ormuz",
+            "petróleo",
+            "irán"
+          ],
+          "source": {
+            "name": "The Objective",
+            "url": "https://theobjective.com/internacional/2026-11-29/petroleros-arden-minas-estrecho-ormuz/"
+          }
+        },
+        {
+          "id": "ormuz-petroleo-fletes-bloqueo",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-11-29",
+          "headline": "Tránsito en Ormuz, en caída desde febrero",
+          "body": "El tránsito por Ormuz cayó con fuerza desde que empezó la guerra a finales de febrero; Washington dice que controla la ruta y mantiene un bloqueo naval contra Irán.",
+          "why": null,
+          "image": {
+            "url": "https://www.infobae.com/resizer/v2/P6465TMH75ENXKWGXBVHA5TBYE.JPG?auth=a9d73aa7f1e53efcf6c2f3eb7861dba7d91f77d616540386c9b637281fbe349d&smart=true&width=1200&height=630&quality=85",
+            "color": "https://www.infobae.com/resizer/v2/P6465TMH75ENXKWGXBVHA5TBYE.JPG?auth=a9d73aa7f1e53efcf6c2f3eb7861dba7d91f77d616540386c9b637281fbe349d&smart=true&width=1200&height=630&quality=85",
+            "alt": "Tránsito en Ormuz, en caída desde febrero",
+            "credit": "Infobae"
+          },
+          "tags": [
+            "ormuz",
+            "estados unidos"
+          ],
+          "source": {
+            "name": "Infobae",
+            "url": "https://www.infobae.com/america/mundo/2026/11/29/iran-dijo-que-dos-buques-cisterna-chocaron-con-minas-navales-en-el-estrecho-de-ormuz-al-atravesar-una-ruta-no-autorizada/"
+          }
+        },
+        {
+          "id": "ormuz-petroleo-fletes-opep",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-11-29",
+          "headline": "OPEP+ calla sobre metas de 2027",
+          "body": "Siete miembros se reunieron el domingo y su comunicado no menciona metas de producción para 2027; todas las cuotas vencen a finales de 2026.",
+          "why": null,
+          "image": {
+            "url": "https://s.yimg.com/lo/mysterio/api/4f1bfef89132d31d1921b68eacd451d211f969c9b2e23eb202265eca5eafe6b2/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fes%2Fel_economista_434%2Ff02fa363c05af48fc66ab2a51bf59673.jpg",
+            "color": "https://s.yimg.com/lo/mysterio/api/4f1bfef89132d31d1921b68eacd451d211f969c9b2e23eb202265eca5eafe6b2/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fes%2Fel_economista_434%2Ff02fa363c05af48fc66ab2a51bf59673.jpg",
+            "alt": "OPEP+ calla sobre metas de 2027",
+            "credit": "Yahoo Noticias"
+          },
+          "tags": [
+            "opep",
+            "petróleo"
+          ],
+          "source": {
+            "name": "Yahoo Noticias",
+            "url": "https://es-us.noticias.yahoo.com/miembros-opep-referencia-cuotas-petr%C3%B3leo-144625440.html"
+          }
+        },
+        {
+          "id": "ormuz-petroleo-fletes-irak",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-29",
+          "headline": "Irak impugna su capacidad",
+          "body": "El grupo no acordó la política de 2027 porque Irak impugnó la evaluación de su capacidad; las metas actuales seguirían en el primer trimestre de 2027.",
+          "why": "Viene de un sitio secundario; falta confirmación de una agencia.",
+          "image": {
+            "url": "https://cdn.iux24.com/news/public/images/2026/11/30/origin-d88794c17ec539cd6f289fc14133b97a-1795979641856.jpg",
+            "color": "https://cdn.iux24.com/news/public/images/2026/11/30/origin-d88794c17ec539cd6f289fc14133b97a-1795979641856.jpg",
+            "alt": "Irak impugna su capacidad",
+            "credit": "iux24"
+          },
+          "tags": [
+            "opep",
+            "irak"
+          ],
+          "source": {
+            "name": "iux24",
+            "url": "https://www.iux24.com/es/news/opec-fails-to-set-2027-output-policy-as-iraq-disputes-capacity-assessment-and-rifts-emerge-20261129/"
+          }
+        },
+        {
+          "id": "ormuz-petroleo-fletes-aresep",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-11-24",
+          "headline": "ARESEP propone rebaja de hasta ¢103",
+          "body": "Para diciembre, ARESEP propone bajar hasta ¢103 por litro la gasolina regular, ¢28 la súper y ¢9 el diésel; recibe opiniones hasta el 2 de diciembre.",
+          "why": "La rebaja se calculó con precios anteriores al incidente en Ormuz.",
+          "image": null,
+          "tags": [
+            "combustibles",
+            "aresep"
+          ],
+          "source": {
+            "name": "Monumental",
+            "url": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "presupuesto-2027-segundo-debate",
+      "category": "politica",
+      "scope": "cr",
+      "importance": 3,
+      "headline": true,
+      "title": "Presupuesto de ¢12,4 billones se vota hoy con normas que la Sala IV objetó",
+      "synopsis": "Los diputados votan a las 3 p. m. en segundo debate el expediente 25.754, de ¢12,4 billones, que debe quedar en firme el 30 de noviembre. Pueblo Soberano decidió no eliminar las normas que la Sala IV declaró inconstitucionales, otro choque entre la Asamblea y la Sala. Vigilar si hay 38 diputados presentes: sin quórum se aprueba automáticamente y no está claro qué versión.",
+      "image": {
+        "url": "https://www.nacion.com/resizer/v2/Y4QNDAEABJAKPKCJH2NNJPTIF4.JPG?smart=true&auth=e65bb18b45e9c7f252db20380567e5643ca0331060723ec2465c0abc772e6d09&width=1440",
+        "color": "https://www.nacion.com/resizer/v2/Y4QNDAEABJAKPKCJH2NNJPTIF4.JPG?smart=true&auth=e65bb18b45e9c7f252db20380567e5643ca0331060723ec2465c0abc772e6d09&width=1440",
+        "alt": "Presupuesto de ¢12,4 billones se vota hoy con normas que la Sala IV objetó",
+        "credit": "La Nación"
+      },
+      "snippets": [
+        {
+          "id": "presupuesto-2027-segundo-debate-monto",
+          "kind": "number",
+          "importance": 3,
+          "published": "2026-11-28",
+          "headline": "¢12,4 billones para el Gobierno Central",
+          "body": "El expediente 25.754 autoriza gastos por ¢12,4 billones; el artículo 178 de la Constitución exige aprobarlo en firme el 30 de noviembre.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "presupuesto",
+            "asamblea"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/politica/por-que-los-diputados-tienen-que-trabajar-este/73BOPZEETNBQLDA5IEV6PQOLUY/story/"
+          }
+        },
+        {
+          "id": "presupuesto-2027-segundo-debate-quorum",
+          "kind": "fact",
+          "importance": 3,
+          "published": "2026-11-28",
+          "headline": "Sin 38 diputados, aprobación automática",
+          "body": "Si a las 3:00 p. m. no hay 38 diputados presentes, no hay sesión y el Presupuesto queda aprobado automáticamente.",
+          "why": "No está claro si regiría la versión de Hacienda, la de Hacendarios o la de primer debate.",
+          "image": null,
+          "tags": [
+            "presupuesto",
+            "quórum"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/politica/por-que-los-diputados-tienen-que-trabajar-este/73BOPZEETNBQLDA5IEV6PQOLUY/story/"
+          }
+        },
+        {
+          "id": "presupuesto-2027-segundo-debate-sala",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-11-26",
+          "headline": "Oficialismo mantiene normas inconstitucionales",
+          "body": "Pueblo Soberano decidió no eliminar del Presupuesto las normas que la Sala IV declaró inconstitucionales.",
+          "why": null,
+          "image": {
+            "url": "https://observador.cr/wp-content/uploads/2026/11/COMISIONCONSTITUCIONALIDAD.jpg.webp",
+            "color": "https://observador.cr/wp-content/uploads/2026/11/COMISIONCONSTITUCIONALIDAD.jpg.webp",
+            "alt": "Oficialismo mantiene normas inconstitucionales",
+            "credit": "El Observador"
+          },
+          "tags": [
+            "sala iv",
+            "pueblo soberano"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": "https://observador.cr/pueblo-soberano-decidio-no-eliminar-inconstitucionalidades-del-presupuesto-2027/"
+          }
+        },
+        {
+          "id": "presupuesto-2027-segundo-debate-precedente",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-11-29",
+          "headline": "¿Desobedeció Yara Jiménez a la Sala?",
+          "body": "El oficialismo aprobó el Segundo Presupuesto Extraordinario 2026 con 29 votos pese a que la Sala IV advirtió que necesitaba 38; La Nación consulta a expertos si la presidenta legislativa incurrió en desobediencia.",
+          "why": null,
+          "image": {
+            "url": "https://www.nacion.com/resizer/v2/22KTGPLQWZFX7OHUFKN45IAS2A.JPG?smart=true&auth=1fbedc9289649e2234d8fba63e1ad9bfe611e0c41996186fba64b6aba4600aad&width=1440",
+            "color": "https://www.nacion.com/resizer/v2/22KTGPLQWZFX7OHUFKN45IAS2A.JPG?smart=true&auth=1fbedc9289649e2234d8fba63e1ad9bfe611e0c41996186fba64b6aba4600aad&width=1440",
+            "alt": "¿Desobedeció Yara Jiménez a la Sala?",
+            "credit": "La Nación"
+          },
+          "tags": [
+            "sala iv",
+            "asamblea"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/politica/incurrio-yara-jimenez-en-desobediencia-a-la-sala/7VHBRCJCCZDZXHBS6WKGI5VKXU/story/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "caso-albanese",
+      "category": "politica",
+      "scope": "cr",
+      "importance": 3,
+      "headline": true,
+      "title": "Migración atribuye a Gobernación la orden de rechazar a Albanese",
+      "synopsis": "Un documento de Migración atribuye al ministro y viceministro de Gobernación la orden de negar la entrada a la relatora de la ONU Francesca Albanese, con una alerta creada el 28 de febrero y vigente por 874 años. El caso, basado en una lista de sanciones de EE. UU., golpea la imagen del país mientras Rebeca Grynspan aspira a dirigir la ONU. Vigilar el fallo de fondo de la Sala IV y de qué gobierno eran esos jerarcas.",
+      "image": {
+        "url": "https://www.nacion.com/resizer/v2/O44PGIOB4JGQVGBPVKK2GAVTO4.jpg?smart=true&auth=370fb8e504f6f05ee38e0a172bb2c9c1522ea665abd7c45f8357f5234423c8c3&width=1440",
+        "color": "https://www.nacion.com/resizer/v2/O44PGIOB4JGQVGBPVKK2GAVTO4.jpg?smart=true&auth=370fb8e504f6f05ee38e0a172bb2c9c1522ea665abd7c45f8357f5234423c8c3&width=1440",
+        "alt": "Migración atribuye a Gobernación la orden de rechazar a Albanese",
+        "credit": "La Nación"
+      },
+      "snippets": [
+        {
+          "id": "caso-albanese-orden",
+          "kind": "fact",
+          "importance": 3,
+          "published": "2026-11-28",
+          "headline": "La orden vino de Gobernación",
+          "body": "Según un documento de Migración, el rechazo vino del ministro y el viceministro de Gobernación; la alerta se creó el 28 de febrero de 2026 por instrucción del \"entonces\" ministro y viceministro.",
+          "why": "La palabra \"entonces\" sugiere que eran del gobierno anterior, pero falta confirmarlo.",
+          "image": null,
+          "tags": [
+            "albanese",
+            "migración"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/politica/migracion-afirma-que-un-ministro-ordeno-impedir/RFXZ7WUHARERZKOUL4FWPO6GYI/story/"
+          }
+        },
+        {
+          "id": "caso-albanese-alerta",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-11-29",
+          "headline": "Alerta con vigencia de 874 años",
+          "body": "La alerta dice \"No debe ingresar con instrucción del ministro y viceministro del MGP\", rige por 874 años y se creó dos días después de que la UCR aprobara darle un honoris causa.",
+          "why": null,
+          "image": {
+            "url": "https://observador.cr/wp-content/uploads/2026/11/Franceca-Albanese-UCR-Honoris.jpeg.webp",
+            "color": "https://observador.cr/wp-content/uploads/2026/11/Franceca-Albanese-UCR-Honoris.jpeg.webp",
+            "alt": "Alerta con vigencia de 874 años",
+            "credit": "El Observador"
+          },
+          "tags": [
+            "albanese",
+            "ucr"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": "https://observador.cr/alerta-migratoria-contra-albanese-tiene-vigencia-de-874-anos-y-se-creo-dos-dias-despues-de-que-ucr/"
+          }
+        },
+        {
+          "id": "caso-albanese-ofac",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-11-29",
+          "headline": "Ligado a lista de la OFAC",
+          "body": "Migración vinculó el impedimento a que Albanese figura en una lista de la OFAC, la oficina del Tesoro de EE. UU. que administra sanciones.",
+          "why": "Una decisión de seguridad nacional apoyada en sanciones de otro país.",
+          "image": {
+            "url": "https://observador.cr/wp-content/uploads/2026/11/Franceca-Albanese-UCR-Honoris.jpeg.webp",
+            "color": "https://observador.cr/wp-content/uploads/2026/11/Franceca-Albanese-UCR-Honoris.jpeg.webp",
+            "alt": "Ligado a lista de la OFAC",
+            "credit": "El Observador"
+          },
+          "tags": [
+            "albanese",
+            "estados unidos"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": "https://observador.cr/alerta-migratoria-contra-albanese-tiene-vigencia-de-874-anos-y-se-creo-dos-dias-despues-de-que-ucr/"
+          }
+        },
+        {
+          "id": "caso-albanese-mexico",
+          "kind": "quote",
+          "importance": 2,
+          "published": "2026-11-29",
+          "headline": "Albanese promete volver",
+          "body": "Desde México, acusó presión de países vecinos sobre Costa Rica, dijo que el Poder Judicial y la academia \"están bajo ataque\" y prometió volver \"cuando vuelva a ser libre\".",
+          "why": null,
+          "image": null,
+          "tags": [
+            "albanese",
+            "onu"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": null
+          }
+        },
+        {
+          "id": "caso-albanese-grynspan",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-11-29",
+          "headline": "Presión sobre la candidatura de Grynspan",
+          "body": "La candidatura de Rebeca Grynspan a la Secretaría General de la ONU está bloqueada por las potencias con veto, y el caso Albanese suma presión; la ONU podría empezar 2027 sin secretario general.",
+          "why": null,
+          "image": {
+            "url": "https://www.nacion.com/resizer/v2/5EL43FXVFVA67JF63JAHMMKEJQ.jpg?smart=true&auth=57f26145260f11064e7b8d8d268cc882eb26e09c1fac3fbe6eb0f20c20f6f82c&width=1440",
+            "color": "https://www.nacion.com/resizer/v2/5EL43FXVFVA67JF63JAHMMKEJQ.jpg?smart=true&auth=57f26145260f11064e7b8d8d268cc882eb26e09c1fac3fbe6eb0f20c20f6f82c&width=1440",
+            "alt": "Presión sobre la candidatura de Grynspan",
+            "credit": "La Nación"
+          },
+          "tags": [
+            "grynspan",
+            "onu"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/politica/pulso-entre-potencias-bloquea-aspiracion-de-rebeca/UZJEWDVL2FEEVAUUMMKWGC6PZA/story/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "falla-nube-poder-judicial",
+      "category": "tecnologia",
+      "scope": "cr",
+      "importance": 2,
+      "headline": true,
+      "title": "Falla en la nube judicial atrasa salidas en aeropuertos y fronteras",
+      "synopsis": "Tras un mantenimiento de madrugada, una falla en la nube que enlaza al Poder Judicial con Migración atrasó salidas en el Juan Santamaría, el Daniel Oduber y fronteras terrestres; la contingencia arrancó a las 6:50 a. m. El control migratorio depende de la infraestructura de otro poder y falló al inicio de la temporada alta. Vigilar si el Poder Judicial publica la causa y nombra al proveedor.",
+      "image": {
+        "url": "https://images.hoy.cr/wp-content/uploads/2026/11/Filas-en-Migracion-por-caida-de-sistemas-informaticos-Foto-Aeropuerto-Juan-Santamaria-_1_.jpeg",
+        "color": "https://images.hoy.cr/wp-content/uploads/2026/11/Filas-en-Migracion-por-caida-de-sistemas-informaticos-Foto-Aeropuerto-Juan-Santamaria-_1_.jpeg",
+        "alt": "Falla en la nube judicial atrasa salidas en aeropuertos y fronteras",
+        "credit": "CRHoy"
+      },
+      "snippets": [
+        {
+          "id": "falla-nube-poder-judicial-reporte",
+          "kind": "event",
+          "importance": 2,
+          "published": "2026-11-29",
+          "headline": "Migración reporta caída a las 5:55 a. m.",
+          "body": "Los sistemas del Poder Judicial cayeron a nivel nacional tras un mantenimiento; hubo atrasos en ambos aeropuertos internacionales y en puestos fronterizos terrestres.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "migración",
+            "aeropuertos"
+          ],
+          "source": {
+            "name": "CRHoy",
+            "url": "https://crhoy.com/nacionales/caida-en-sistemas-informaticos-atrasa-salidas-en-aeropuertos-y-fronteras-terrestres/"
+          }
+        },
+        {
+          "id": "falla-nube-poder-judicial-causa",
+          "kind": "quote",
+          "importance": 2,
+          "published": "2026-11-29",
+          "headline": "\"Un incidente en la nube\"",
+          "body": "La Dirección de Tecnología del Poder Judicial lo atribuyó a \"un incidente en la nube donde se enlaza el servicio con la Dirección de Migración\"; la contingencia empezó a las 6:50 a. m.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "nube",
+            "poder judicial"
+          ],
+          "source": {
+            "name": "CRHoy",
+            "url": "https://crhoy.com/nacionales/caida-en-sistemas-informaticos-atrasa-salidas-en-aeropuertos-y-fronteras-terrestres/"
+          }
+        },
+        {
+          "id": "falla-nube-poder-judicial-normalidad",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-29",
+          "headline": "Aeropuertos, de vuelta a la normalidad",
+          "body": "La Nación reportó después que ambos aeropuertos operan con normalidad.",
+          "why": null,
+          "image": {
+            "url": "https://www.nacion.com/resizer/v2/36LERFWQNRHNJACQ6E2XIQSBSY.png?smart=true&auth=b3518b36b1e521fb49a9e5a209bfa554bde7199408b2c92826d0c370b8b071c9&width=1440",
+            "color": "https://www.nacion.com/resizer/v2/36LERFWQNRHNJACQ6E2XIQSBSY.png?smart=true&auth=b3518b36b1e521fb49a9e5a209bfa554bde7199408b2c92826d0c370b8b071c9&width=1440",
+            "alt": "Aeropuertos, de vuelta a la normalidad",
+            "credit": "La Nación"
+          },
+          "tags": [
+            "aeropuertos"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/sucesos/falla-informatica-retrasa-salida-de-viajeros-en/77K6MSAGOJDIVMNN4G5KXSZUTY/story/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dolar-minimo",
+      "category": "economia",
+      "scope": "cr",
+      "importance": 2,
+      "headline": true,
+      "title": "BCCR baja la tasa a 2,75% y compra US$346 millones sin frenar al dólar",
+      "synopsis": "El BCCR bajó la Tasa de Política Monetaria de 3% a 2,75% desde el 27 de noviembre y sus compras de noviembre suman US$346 millones, sin frenar la caída del dólar. Una tasa menor puede abaratar con el tiempo el crédito en colones, y el colón fuerte abarata insumos importados como el acero pero castiga a quien vende en dólares. Vigilar si el BCCR actúa en el mercado cambiario y la Fed en diciembre.",
+      "image": {
+        "url": "https://www.nacion.com/resizer/v2/6CHYAEWNBFG4ROZ2Q6I4UDHU3Q.jpg?smart=true&auth=f000f47c4b1de626c8377ce258e8e240d4d390cee9b7c213c1cbb4c4caca9554&width=1440",
+        "color": "https://www.nacion.com/resizer/v2/6CHYAEWNBFG4ROZ2Q6I4UDHU3Q.jpg?smart=true&auth=f000f47c4b1de626c8377ce258e8e240d4d390cee9b7c213c1cbb4c4caca9554&width=1440",
+        "alt": "BCCR baja la tasa a 2,75% y compra US$346 millones sin frenar al dólar",
+        "credit": "La Nación"
+      },
+      "snippets": [
+        {
+          "id": "dolar-minimo-tpm",
+          "kind": "number",
+          "importance": 3,
+          "published": "2026-11-26",
+          "headline": "TPM baja a 2,75%",
+          "body": "La Junta del BCCR bajó por unanimidad la Tasa de Política Monetaria de 3% a 2,75%, con vigencia desde el 27 de noviembre.",
+          "why": "El traslado al crédito hipotecario en colones no es inmediato.",
+          "image": null,
+          "tags": [
+            "bccr",
+            "tasas"
+          ],
+          "source": {
+            "name": "BCCR",
+            "url": null
+          }
+        },
+        {
+          "id": "dolar-minimo-factores",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-26",
+          "headline": "El Niño y liquidez pesaron en la decisión",
+          "body": "Róger Madrigal dijo que la decisión responde a la inflación esperada y al balance de riesgos; pesaron El Niño, la amplia liquidez y el diferencial creciente con tasas externas.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "bccr",
+            "inflación"
+          ],
+          "source": {
+            "name": "Semanario Universidad",
+            "url": null
+          }
+        },
+        {
+          "id": "dolar-minimo-compras",
+          "kind": "number",
+          "importance": 2,
+          "published": null,
+          "headline": "Compras de US$346 millones en noviembre",
+          "body": "Las compras del BCCR en el mercado cambiario llegan a US$346 millones en noviembre.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "bccr",
+            "dólar"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": null
+          }
+        },
+        {
+          "id": "dolar-minimo-listo",
+          "kind": "quote",
+          "importance": 2,
+          "published": "2026-11-29",
+          "headline": "BCCR, \"listo para actuar\"",
+          "body": "El BCCR dice estar \"listo para actuar\" si el mercado cambiario se desordena; el diferencial con las tasas de la Fed podría crecer otra vez en diciembre.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "bccr",
+            "fed"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/economia/bccr-bajo-la-tpm-pero-advierte-que-esta-listo-para/5EGHPPUYFZEG5FEIAF6MNJ2QDU/story/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "black-friday-2026",
+      "category": "negocios",
+      "scope": "cr",
+      "importance": 2,
+      "headline": false,
+      "title": "Black Friday: Hacienda encubierta aquí, récord de ventas en línea en EE. UU.",
+      "synopsis": "Hacienda desplegó funcionarios encubiertos en todo el país durante el Black Friday, y revisiones de La Nación y El Financiero muestran que varios descuentos no eran reales. En EE. UU., Adobe midió un récord de US$13.100 millones en ventas en línea, 11,1% más, señal de que el consumidor sigue gastando pese a la guerra y los aranceles. Vigilar el Cyber Monday de mañana.",
+      "image": {
+        "url": "https://www.elfinancierocr.com/resizer/v2/U46TM3COTZAE3LI4MRDSPUTZDI.jpeg?smart=true&auth=7ddb6a105ee1e7b9be8ae7156b2b980a729d08ca197e2c3382a3251829209616&width=1440",
+        "color": "https://www.elfinancierocr.com/resizer/v2/U46TM3COTZAE3LI4MRDSPUTZDI.jpeg?smart=true&auth=7ddb6a105ee1e7b9be8ae7156b2b980a729d08ca197e2c3382a3251829209616&width=1440",
+        "alt": "Black Friday: Hacienda encubierta aquí, récord de ventas en línea en EE. UU.",
+        "credit": "El Financiero"
+      },
+      "snippets": [
+        {
+          "id": "black-friday-2026-hacienda",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-11-29",
+          "headline": "Operativo con funcionarios encubiertos",
+          "body": "Hacienda activó un operativo con funcionarios encubiertos en todo el país durante el Black Friday.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "hacienda",
+            "comercio"
+          ],
+          "source": {
+            "name": "El Financiero",
+            "url": "https://www.elfinancierocr.com/finanzas/black-friday-activa-operativo-con-funcionarios/BLXPHYD76ZHHRPXGRST3KYJPVM/story/"
+          }
+        },
+        {
+          "id": "black-friday-2026-precios",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-11-29",
+          "headline": "Descuentos que no siempre lo son",
+          "body": "El Financiero encontró lavadoras que costaban igual o menos en mayo y mejores precios del iPhone 18 meses antes; La Nación sí halló bajas en dos celulares y una pantalla.",
+          "why": null,
+          "image": {
+            "url": "https://www.nacion.com/resizer/v2/6RGNJEQDF5FFVCMRJZEI3HFWPE.jpg?smart=true&auth=8a3e5c12475f0d41c7092ea1098bf509466fc82ca79f74dd6cff04a1cec5039a&width=1440",
+            "color": "https://www.nacion.com/resizer/v2/6RGNJEQDF5FFVCMRJZEI3HFWPE.jpg?smart=true&auth=8a3e5c12475f0d41c7092ea1098bf509466fc82ca79f74dd6cff04a1cec5039a&width=1440",
+            "alt": "Descuentos que no siempre lo son",
+            "credit": "La Nación"
+          },
+          "tags": [
+            "consumo",
+            "precios"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/economia/analizamos-precios-antes-y-durante-black-friday/R4HC25DZGZDGNA4KUYPMXIT6OE/story/"
+          }
+        },
+        {
+          "id": "black-friday-2026-adobe",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-11-29",
+          "headline": "US$13.100 millones en línea",
+          "body": "Las ventas en línea del Black Friday en EE. UU. llegaron a un récord de US$13.100 millones, 11,1% más que en 2025; el 63,2% del gasto fue desde el celular.",
+          "why": "Salesforce proyectaba solo 4%; la diferencia se explica sobre todo por lo que mide cada empresa.",
+          "image": {
+            "url": "https://i0.wp.com/thebostonreport.com/wp-content/uploads/2026/11/wayside-burlington-ma.jpg",
+            "color": "https://i0.wp.com/thebostonreport.com/wp-content/uploads/2026/11/wayside-burlington-ma.jpg",
+            "alt": "US$13.100 millones en línea",
+            "credit": "The Boston Report"
+          },
+          "tags": [
+            "estados unidos",
+            "comercio electrónico"
+          ],
+          "source": {
+            "name": "The Boston Report",
+            "url": "https://thebostonreport.com/2026/11/29/adobe-black-friday-online-sales-record-13-1-billion-2026"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ruta-32-reapertura",
+      "category": "construccion",
+      "scope": "cr",
+      "importance": 2,
+      "headline": false,
+      "title": "Empuje frío 5 trae más lluvia al Caribe; Ruta 32 sin cierre confirmado",
+      "synopsis": "El IMN anuncia que el Empuje frío 5 traerá más lluvia al Caribe esta noche, con ráfagas de hasta 100 km/h y acumulados que ya llegan a 107 mm en Limón. Hay advertencias por inundaciones y deslizamientos, un riesgo para la Ruta 32, principal vía de carga hacia Limón. No hay cierre nuevo confirmado hoy; vigilar si se reporta uno esta noche.",
+      "image": {
+        "url": "https://observador.cr/wp-content/uploads/2026/09/Limon-lluvias-6-setiembre.jpeg.webp",
+        "color": "https://observador.cr/wp-content/uploads/2026/09/Limon-lluvias-6-setiembre.jpeg.webp",
+        "alt": "Empuje frío 5 trae más lluvia al Caribe; Ruta 32 sin cierre confirmado",
+        "credit": "El Observador"
+      },
+      "snippets": [
+        {
+          "id": "ruta-32-reapertura-empuje",
+          "kind": "event",
+          "importance": 2,
+          "published": "2026-11-29",
+          "headline": "Más lluvia y ráfagas de 100 km/h",
+          "body": "El IMN prevé que el Empuje frío 5 aumente las lluvias en el Caribe durante la noche, con ráfagas de hasta 100 km/h.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "clima",
+            "caribe"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": "https://observador.cr/empuje-frio-5-provocara-nuevo-incremento-de-lluvias-en-el-caribe-durante-la-noche-y-rafagas-de-hasta-100-km-h/"
+          }
+        },
+        {
+          "id": "ruta-32-reapertura-acumulados",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-11-29",
+          "headline": "Hasta 107 mm en Limón",
+          "body": "Ya hay acumulados de hasta 107 mm en Limón y advertencias por inundaciones y deslizamientos.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "limón",
+            "lluvias"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": "https://observador.cr/empuje-frio-5-provocara-nuevo-incremento-de-lluvias-en-el-caribe-durante-la-noche-y-rafagas-de-hasta-100-km-h/"
+          }
+        },
+        {
+          "id": "ruta-32-reapertura-cierre",
+          "kind": "fact",
+          "importance": 1,
+          "published": null,
+          "headline": "Titular de cierre sin fecha verificada",
+          "body": "El Observador tiene en portada \"Cierre total de ruta 32 y vías paralelas provoca largas presas\", pero no se pudo verificar que sea de hoy.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "ruta 32"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "crucitas-referendum",
+      "category": "politica",
+      "scope": "cr",
+      "importance": 1,
+      "headline": false,
+      "title": "Crucitas: el Frente Amplio no se opone al referéndum",
+      "synopsis": "El Frente Amplio no se opone al referéndum sobre Crucitas y el PLN retiró 84 mociones, aunque mantiene su rechazo. El oficialismo busca aprobar la convocatoria la próxima semana, lo que dejaría la minería de oro en manos de los votantes. Vigilar la votación en el plenario y si el PLN cambia de táctica.",
+      "image": {
+        "url": "https://www.larepublica.net/media-library/image.png?id=68785983&width=1200&height=600&coordinates=0%2C14%2C0%2C14",
+        "color": "https://www.larepublica.net/media-library/image.png?id=68785983&width=1200&height=600&coordinates=0%2C14%2C0%2C14",
+        "alt": "Crucitas: el Frente Amplio no se opone al referéndum",
+        "credit": "La República"
+      },
+      "snippets": [
+        {
+          "id": "crucitas-referendum-fa",
+          "kind": "fact",
+          "importance": 1,
+          "published": null,
+          "headline": "FA no se opone",
+          "body": "El Frente Amplio no se opone al referéndum sobre Crucitas.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "crucitas",
+            "frente amplio"
+          ],
+          "source": {
+            "name": "La República",
+            "url": "https://www.larepublica.net/frente-amplio-no-se-opone-a-referendum-sobre-crucitas/"
+          }
+        },
+        {
+          "id": "crucitas-referendum-pln",
+          "kind": "quote",
+          "importance": 1,
+          "published": "2026-11-28",
+          "headline": "PLN retira 84 mociones",
+          "body": "\"Retiramos las 84 mociones, no nuestra oposición\", reiteró el PLN; el oficialismo quiere aprobar la convocatoria la próxima semana.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "crucitas",
+            "pln"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": null
+          }
+        }
+      ]
+    }
+  ],
+  "suggestions": [
+    {
+      "id": "aranceles-trump-china",
+      "category": "geopolitica",
+      "scope": "mundo",
+      "importance": 2,
+      "headline": false,
+      "title": "Trump suma 20% de arancel a China y amenaza con 40%",
+      "synopsis": "La Casa Blanca activó un recargo adicional de 20% a las importaciones chinas bajo la Sección 301 y amenaza con llevarlo a 40% si fallan las conversaciones. Llega tras la anulación de la mayoría de los aranceles de 2025 por la Corte Suprema en febrero y antes de una cumbre con Xi en Miami. Vigilar esa cumbre y la respuesta de China, Brasil, Japón y la UE.",
+      "image": null,
+      "snippets": [
+        {
+          "id": "aranceles-trump-china-recargo",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-11-27",
+          "headline": "Recargo de 20%, amenaza de 40%",
+          "body": "EE. UU. activó un recargo adicional de 20% a importaciones chinas bajo la Sección 301 y amenaza con 40% si fallan las conversaciones.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "aranceles",
+            "china"
+          ],
+          "source": {
+            "name": "Merca2",
+            "url": null
+          }
+        },
+        {
+          "id": "aranceles-trump-china-corte",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-25",
+          "headline": "Tras el fallo de la Corte Suprema",
+          "body": "La Corte Suprema anuló en febrero la mayoría de los aranceles de 2025, según el WSJ citado por La Prensa.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "aranceles",
+            "estados unidos"
+          ],
+          "source": {
+            "name": "La Prensa (Nicaragua)",
+            "url": null
+          }
+        },
+        {
+          "id": "aranceles-trump-china-rechazo",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-26",
+          "headline": "Rechazo internacional",
+          "body": "China, Brasil, Japón y la UE rechazaron los nuevos aranceles.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "aranceles",
+            "comercio"
+          ],
+          "source": {
+            "name": "La Jornada",
+            "url": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "china-datos-octubre",
+      "category": "economia",
+      "scope": "mundo",
+      "importance": 1,
+      "headline": false,
+      "title": "China: consumo casi plano e inversión en caída",
+      "synopsis": "Los datos de octubre mostraron ventas minoristas de apenas +0,4% y producción industrial de +4,8%, con la inversión en activos fijos en −8,1% en diez meses. Una China débil presiona precios de insumos como el acero y complica la negociación con EE. UU. Vigilar los datos de noviembre y la cumbre con Washington.",
+      "image": null,
+      "snippets": [
+        {
+          "id": "china-datos-octubre-consumo",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-11-16",
+          "headline": "Ventas minoristas +0,4%",
+          "body": "Las ventas minoristas de China crecieron 0,4% en octubre y la producción industrial 4,8%.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "china",
+            "consumo"
+          ],
+          "source": {
+            "name": "Quartz en español",
+            "url": null
+          }
+        },
+        {
+          "id": "china-datos-octubre-inversion",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-11-16",
+          "headline": "Inversión fija, −8,1%",
+          "body": "La inversión en activos fijos cayó 8,1% en los primeros diez meses del año.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "china",
+            "inversión"
+          ],
+          "source": {
+            "name": "Quartz en español",
+            "url": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "francia-protestas",
+      "category": "geopolitica",
+      "scope": "mundo",
+      "importance": 1,
+      "headline": false,
+      "title": "Francia suma su séptimo sábado de protestas, con menos gente",
+      "synopsis": "Al menos 45.500 personas protestaron en Francia según el Ministerio del Interior, frente a 80.000 el 21 de noviembre. Los reclamos van de la educación al costo de la vida y la violencia de género. Vigilar si el movimiento se apaga o escala en diciembre.",
+      "image": null,
+      "snippets": [
+        {
+          "id": "francia-protestas-cifra",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-11-28",
+          "headline": "45.500 manifestantes",
+          "body": "El Ministerio del Interior contó al menos 45.500 manifestantes, contra 80.000 el 21 de noviembre.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "francia",
+            "protestas"
+          ],
+          "source": {
+            "name": "Infobae / Europa Press",
+            "url": null
+          }
+        },
+        {
+          "id": "francia-protestas-reclamos",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-28",
+          "headline": "Educación y costo de vida",
+          "body": "Protestan por la educación, el costo de la vida y la violencia de género.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "francia"
+          ],
+          "source": {
+            "name": "Infobae / Europa Press",
+            "url": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "fifco-usa-venta",
+      "category": "negocios",
+      "scope": "cr",
+      "importance": 1,
+      "headline": false,
+      "title": "Fifco USA pasa a Saothair Capital y vuelve a ser North American Breweries",
+      "synopsis": "Saothair Capital compró Fifco USA a la subsidiaria de Heineken y la empresa retoma el nombre North American Breweries. Heineken CR explicó que la operación no encajaba con sus marcas premium, tras una caída de utilidades de más de 44% en 2025. Vigilar el destino del capital liberado en Costa Rica.",
+      "image": null,
+      "snippets": [
+        {
+          "id": "fifco-usa-venta-compra",
+          "kind": "fact",
+          "importance": 1,
+          "published": null,
+          "headline": "Saothair Capital compra",
+          "body": "Saothair Capital compró Fifco USA a la subsidiaria de Heineken; la empresa vuelve a llamarse North American Breweries.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "fifco",
+            "heineken"
+          ],
+          "source": {
+            "name": "El Financiero",
+            "url": null
+          }
+        },
+        {
+          "id": "fifco-usa-venta-utilidades",
+          "kind": "number",
+          "importance": 1,
+          "published": null,
+          "headline": "Utilidades −44% en 2025",
+          "body": "Rolando Carvajal, CEO de Heineken CR, dijo que la operación no encajaba con las marcas premium; en 2025 la unidad redujo utilidades más de 44%.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "fifco",
+            "cerveza"
+          ],
+          "source": {
+            "name": "El Financiero",
+            "url": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "ar-holdings-expansion",
+      "category": "negocios",
+      "scope": "cr",
+      "importance": 1,
+      "headline": false,
+      "title": "AR Holdings roza 3.000 empleados y abrirá más restaurantes",
+      "synopsis": "AR Holdings se acerca a los 3.000 colaboradores y planea abrir más locales de Subway, Dunkin', Olive Garden y P.F. Chang's. Es señal de que el consumo de comida fuera de casa sigue creciendo. Solo hay titular: falta verificar plazos y montos.",
+      "image": null,
+      "snippets": [
+        {
+          "id": "ar-holdings-expansion-empleo",
+          "kind": "number",
+          "importance": 1,
+          "published": null,
+          "headline": "Cerca de 3.000 colaboradores",
+          "body": "AR Holdings roza los 3.000 colaboradores.",
+          "why": "Solo titular de portada, sin nota verificada.",
+          "image": null,
+          "tags": [
+            "empleo",
+            "restaurantes"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": null
+          }
+        },
+        {
+          "id": "ar-holdings-expansion-marcas",
+          "kind": "fact",
+          "importance": 1,
+          "published": null,
+          "headline": "Más Subway, Dunkin' y Olive Garden",
+          "body": "El grupo abrirá más Subway, Dunkin', Olive Garden y P.F. Chang's.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "franquicias"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "cruz-roja-ccss",
+      "category": "negocios",
+      "scope": "cr",
+      "importance": 2,
+      "headline": false,
+      "title": "Cruz Roja perdería ¢3.000 millones al año sin contrato con la CCSS",
+      "synopsis": "La Cruz Roja se quedó sin contrato con la CCSS para traslados programados de pacientes. Perdería ¢3.000 millones al año, un golpe a sus finanzas y a la logística de atención. Vigilar si la CCSS contrata otro proveedor o renegocia.",
+      "image": null,
+      "snippets": [
+        {
+          "id": "cruz-roja-ccss-monto",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-11-29",
+          "headline": "¢3.000 millones al año",
+          "body": "La Cruz Roja perdería ¢3.000 millones al año por quedarse sin el contrato de traslados programados de la CCSS.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "cruz roja",
+            "ccss"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": null
+          }
+        },
+        {
+          "id": "cruz-roja-ccss-servicio",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-29",
+          "headline": "Traslados programados en duda",
+          "body": "El contrato cubría traslados programados de pacientes de la CCSS.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "salud"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "supen-rop-dos-fondos",
+      "category": "economia",
+      "scope": "cr",
+      "importance": 1,
+      "headline": false,
+      "title": "Reforma para dividir el ROP en dos fondos, a más tardar en enero",
+      "synopsis": "La Supén prevé que la reforma para dividir el Régimen Obligatorio de Pensiones en dos fondos se apruebe a más tardar en enero de 2027. Cambia cómo se invierte el ahorro de pensión de los trabajadores. Vigilar el texto final y los plazos de aplicación.",
+      "image": null,
+      "snippets": [
+        {
+          "id": "supen-rop-dos-fondos-plazo",
+          "kind": "event",
+          "importance": 1,
+          "published": "2026-11-29",
+          "headline": "Aprobación a más tardar en enero",
+          "body": "La reforma para dividir el ROP en dos fondos se aprobaría a más tardar en enero de 2027.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "pensiones",
+            "supén"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": null
+          }
+        },
+        {
+          "id": "supen-rop-dos-fondos-alcance",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-29",
+          "headline": "El ROP, en dos fondos",
+          "body": "La propuesta separa el Régimen Obligatorio de Pensiones en dos fondos.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "pensiones"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "clima-gasto-hogares",
+      "category": "economia",
+      "scope": "cr",
+      "importance": 1,
+      "headline": false,
+      "title": "BCCR: el clima extremo cambia el gasto de los hogares",
+      "synopsis": "Un análisis del BCCR concluye que los eventos climáticos extremos modifican el gasto de los hogares. Eso puede mover indicadores en el corto plazo, justo cuando el banco ve riesgos de inflación por El Niño. Vigilar cómo lo incorpora en sus proyecciones.",
+      "image": null,
+      "snippets": [
+        {
+          "id": "clima-gasto-hogares-hallazgo",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-29",
+          "headline": "El clima mueve el consumo",
+          "body": "Según el BCCR, los eventos climáticos extremos modifican el gasto de los hogares.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "bccr",
+            "clima"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": null
+          }
+        },
+        {
+          "id": "clima-gasto-hogares-indicadores",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-29",
+          "headline": "Efecto de corto plazo",
+          "body": "Esos cambios pueden mover indicadores económicos en el corto plazo.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "consumo"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "garrafa-gas-diciembre",
+      "category": "economia",
+      "scope": "cr",
+      "importance": 2,
+      "headline": false,
+      "title": "La garrafa de gas de 25 libras subiría ¢883 en diciembre",
+      "synopsis": "ARESEP propone que la garrafa de gas de 25 libras pase de ¢7.721 a ¢8.604, mientras gasolinas y diésel bajarían. Golpea a hogares y comercios que cocinan con gas. Vigilar la fijación final tras la consulta que cierra el 2 de diciembre.",
+      "image": null,
+      "snippets": [
+        {
+          "id": "garrafa-gas-diciembre-alza",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-11-24",
+          "headline": "De ¢7.721 a ¢8.604",
+          "body": "La garrafa de 25 libras subiría ¢883, de ¢7.721 a ¢8.604.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "gas",
+            "aresep"
+          ],
+          "source": {
+            "name": "Monumental",
+            "url": null
+          }
+        },
+        {
+          "id": "garrafa-gas-diciembre-consulta",
+          "kind": "event",
+          "importance": 1,
+          "published": "2026-11-24",
+          "headline": "Consulta hasta el 2 de diciembre",
+          "body": "ARESEP recibe opiniones sobre la propuesta de diciembre hasta el 2 de diciembre.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "combustibles"
+          ],
+          "source": {
+            "name": "Monumental",
+            "url": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "turismo-vivienda-percepcion",
+      "category": "negocios",
+      "scope": "cr",
+      "importance": 1,
+      "headline": false,
+      "title": "Ticos ven un turismo desigual que presiona la vivienda",
+      "synopsis": "Una encuesta muestra que los costarricenses perciben beneficios desiguales del turismo y presión sobre la vivienda. La temporada alta llega además con menos asientos de avión y vuelos más caros. Solo hay titular de la encuesta: falta verificar cifras.",
+      "image": null,
+      "snippets": [
+        {
+          "id": "turismo-vivienda-percepcion-encuesta",
+          "kind": "fact",
+          "importance": 1,
+          "published": null,
+          "headline": "Beneficios desiguales",
+          "body": "Encuesta: los costarricenses perciben un turismo con beneficios desiguales y presión sobre la vivienda.",
+          "why": "Solo titular de portada, sin nota verificada.",
+          "image": null,
+          "tags": [
+            "turismo",
+            "vivienda"
+          ],
+          "source": {
+            "name": "El Financiero",
+            "url": null
+          }
+        },
+        {
+          "id": "turismo-vivienda-percepcion-vuelos",
+          "kind": "fact",
+          "importance": 1,
+          "published": null,
+          "headline": "Menos asientos, vuelos más caros",
+          "body": "La temporada alta llega con menos asientos de avión y vuelos más caros, según un podcast de El Financiero.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "turismo",
+            "aviación"
+          ],
+          "source": {
+            "name": "El Financiero",
+            "url": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "ciberataques-check-point",
+      "category": "tecnologia",
+      "scope": "cr",
+      "importance": 1,
+      "headline": false,
+      "title": "Ciberataques en Costa Rica crecen 165% desde 2023",
+      "synopsis": "Check Point reporta que los ciberataques contra Costa Rica crecieron 165% desde 2023. Coincide con la falla de hoy en la nube judicial y el incidente reportado por SAP. Solo hay titular: falta verificar metodología y sectores.",
+      "image": null,
+      "snippets": [
+        {
+          "id": "ciberataques-check-point-cifra",
+          "kind": "number",
+          "importance": 1,
+          "published": null,
+          "headline": "+165% desde 2023",
+          "body": "Los ciberataques en Costa Rica crecieron 165% desde 2023, según Check Point.",
+          "why": "Solo titular de portada, sin nota verificada.",
+          "image": null,
+          "tags": [
+            "ciberseguridad"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": null
+          }
+        },
+        {
+          "id": "ciberataques-check-point-sap",
+          "kind": "fact",
+          "importance": 1,
+          "published": null,
+          "headline": "SAP confirma incidente",
+          "body": "SAP confirmó un incidente de seguridad informática.",
+          "why": "Solo titular de portada.",
+          "image": null,
+          "tags": [
+            "ciberseguridad",
+            "sap"
+          ],
+          "source": {
+            "name": "El Financiero",
+            "url": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "prodhab-hacienda-datos",
+      "category": "tecnologia",
+      "scope": "cr",
+      "importance": 2,
+      "headline": false,
+      "title": "Prodhab pide a Hacienda explicar sistema que trataría datos personales",
+      "synopsis": "La Prodhab investiga si Hacienda desarrolla un sistema que trate datos personales, tras una tecnología anunciada por Rodrigo Chaves. Toca la privacidad de contribuyentes y empresas. Vigilar la respuesta de Hacienda y si la Prodhab ordena medidas.",
+      "image": null,
+      "snippets": [
+        {
+          "id": "prodhab-hacienda-datos-investigacion",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-11-29",
+          "headline": "Hacienda debe dar explicaciones",
+          "body": "Hacienda debe explicar a la Prodhab si desarrolla un sistema que trate datos personales.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "datos personales",
+            "hacienda"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": null
+          }
+        },
+        {
+          "id": "prodhab-hacienda-datos-origen",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-29",
+          "headline": "Tecnología anunciada por Chaves",
+          "body": "La investigación surge tras una tecnología anunciada por Rodrigo Chaves.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "prodhab"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "openai-apple-acusacion",
+      "category": "tecnologia",
+      "scope": "mundo",
+      "importance": 1,
+      "headline": false,
+      "title": "OpenAI acusa a Apple de robar secretos",
+      "synopsis": "OpenAI acusa a Apple de robar secretos y presionar a sus proveedores, mientras Google suspende la construcción de un megacentro de datos en Bélgica. Son señales de tensión en la carrera de la IA y su infraestructura. Solo hay titulares: falta verificar detalles.",
+      "image": null,
+      "snippets": [
+        {
+          "id": "openai-apple-acusacion-secretos",
+          "kind": "fact",
+          "importance": 1,
+          "published": null,
+          "headline": "Acusación contra Apple",
+          "body": "OpenAI acusa a Apple de robar secretos y presionar a sus proveedores.",
+          "why": "Solo titular de portada.",
+          "image": null,
+          "tags": [
+            "openai",
+            "apple",
+            "ia"
+          ],
+          "source": {
+            "name": "CRHoy",
+            "url": null
+          }
+        },
+        {
+          "id": "openai-apple-acusacion-google",
+          "kind": "fact",
+          "importance": 1,
+          "published": null,
+          "headline": "Google frena centro en Bélgica",
+          "body": "Google suspende la construcción de un megacentro de datos en Bélgica.",
+          "why": "Solo titular de portada.",
+          "image": null,
+          "tags": [
+            "google",
+            "centros de datos"
+          ],
+          "source": {
+            "name": "CRHoy",
+            "url": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "los-negritos-tunel",
+      "category": "construccion",
+      "scope": "cr",
+      "importance": 1,
+      "headline": false,
+      "title": "Avanza túnel de 375 metros contra desbordes de Los Negritos",
+      "synopsis": "Avanza el plan de un túnel de 375 metros para frenar el desborde de la quebrada Los Negritos. Es obra pluvial clave para zonas que se inundan con frecuencia y una oportunidad para contratistas. Vigilar plazos, financiamiento y licitación.",
+      "image": null,
+      "snippets": [
+        {
+          "id": "los-negritos-tunel-obra",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-11-26",
+          "headline": "Túnel de 375 metros",
+          "body": "El plan contempla un túnel de 375 metros para frenar el desborde de la quebrada Los Negritos.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "infraestructura",
+            "inundaciones"
+          ],
+          "source": {
+            "name": "La República",
+            "url": null
+          }
+        },
+        {
+          "id": "los-negritos-tunel-cfia",
+          "kind": "number",
+          "importance": 1,
+          "published": null,
+          "headline": "Intención de construcción +12,8%",
+          "body": "El CFIA reportó que la intención de construcción creció 12,8% en los primeros nueve meses del año.",
+          "why": "Dato de hace un mes, como contexto del sector.",
+          "image": null,
+          "tags": [
+            "cfia",
+            "construcción"
+          ],
+          "source": {
+            "name": "Delfino",
+            "url": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "cr-desarrollo-sostenible",
+      "category": "buenas",
+      "scope": "cr",
+      "importance": 1,
+      "headline": false,
+      "title": "Costa Rica, entre los que más se acercan al desarrollo sostenible",
+      "synopsis": "Un estudio ubica a Costa Rica entre los países que más se acercan al desarrollo sostenible. Refuerza la imagen del país en un momento de presión diplomática. Solo hay titular: falta verificar el estudio y la posición.",
+      "image": null,
+      "snippets": [
+        {
+          "id": "cr-desarrollo-sostenible-estudio",
+          "kind": "fact",
+          "importance": 1,
+          "published": null,
+          "headline": "Bien ubicada en sostenibilidad",
+          "body": "Un estudio ubica a Costa Rica entre los países que más se acercan al desarrollo sostenible.",
+          "why": "Solo titular de portada; verificar antes de publicar.",
+          "image": null,
+          "tags": [
+            "sostenibilidad"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": null
+          }
+        },
+        {
+          "id": "cr-desarrollo-sostenible-pendiente",
+          "kind": "fact",
+          "importance": 1,
+          "published": null,
+          "headline": "Estudio por verificar",
+          "body": "No se identificó el autor del estudio ni la posición exacta del país.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "verificación"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "pollen-keepers-alas",
+      "category": "buenas",
+      "scope": "cr",
+      "importance": 1,
+      "headline": false,
+      "title": "Miel rastreable de Pollen Keepers gana Emprendedora ALAS",
+      "synopsis": "Pollen Keepers ganó el concurso Emprendedora ALAS con miel cuyo origen se puede rastrear. Es un ejemplo de valor agregado y trazabilidad en un producto agrícola. Solo hay titular: falta verificar detalles del premio.",
+      "image": null,
+      "snippets": [
+        {
+          "id": "pollen-keepers-alas-premio",
+          "kind": "event",
+          "importance": 1,
+          "published": null,
+          "headline": "Gana Emprendedora ALAS",
+          "body": "Pollen Keepers ganó el concurso Emprendedora ALAS.",
+          "why": "Solo titular de portada; verificar antes de publicar.",
+          "image": null,
+          "tags": [
+            "emprendimiento"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": null
+          }
+        },
+        {
+          "id": "pollen-keepers-alas-miel",
+          "kind": "fact",
+          "importance": 1,
+          "published": null,
+          "headline": "Miel con origen rastreable",
+          "body": "Su producto es miel cuyo origen se puede rastrear.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "agro",
+            "trazabilidad"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": null
+          }
+        }
+      ]
+    }
+  ]
+}

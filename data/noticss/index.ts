@@ -1,25 +1,27 @@
 // Written by scripts/noticss/edition.mjs: the editions the app carries, newest first.
 // Do not edit by hand; run `node scripts/noticss/edition.mjs --manifest`.
-import e0 from "./2026-11-29-manana.json";
-import e1 from "./2026-11-28-tarde.json";
-import e2 from "./2026-11-27-tarde.json";
-import e3 from "./2026-11-26-tarde.json";
-import e4 from "./2026-11-25-tarde.json";
-import e5 from "./2026-11-24-tarde.json";
-import e6 from "./2026-11-24-manana.json";
-import e7 from "./2026-11-23-tarde.json";
-import e8 from "./2026-09-09.json";
-import e9 from "./2026-09-06.json";
+import e0 from "./2026-11-29-tarde.json";
+import e1 from "./2026-11-29-manana.json";
+import e2 from "./2026-11-28-tarde.json";
+import e3 from "./2026-11-27-tarde.json";
+import e4 from "./2026-11-26-tarde.json";
+import e5 from "./2026-11-25-tarde.json";
+import e6 from "./2026-11-24-tarde.json";
+import e7 from "./2026-11-24-manana.json";
+import e8 from "./2026-11-23-tarde.json";
+import e9 from "./2026-09-09.json";
+import e10 from "./2026-09-06.json";
 
 export const rawEditions = [
-  { raw: e0, slot: "manana", number: 10 },
-  { raw: e1, slot: "tarde", number: 9 },
-  { raw: e2, slot: "tarde", number: 8 },
-  { raw: e3, slot: "tarde", number: 7 },
-  { raw: e4, slot: "tarde", number: 6 },
-  { raw: e5, slot: "tarde", number: 5 },
-  { raw: e6, slot: "manana", number: 4 },
-  { raw: e7, slot: "tarde", number: 3 },
-  { raw: e8, slot: null, number: 2 },
-  { raw: e9, slot: null, number: 1 },
+  { raw: e0, slot: "tarde", number: 11 },
+  { raw: e1, slot: "manana", number: 10 },
+  { raw: e2, slot: "tarde", number: 9 },
+  { raw: e3, slot: "tarde", number: 8 },
+  { raw: e4, slot: "tarde", number: 7 },
+  { raw: e5, slot: "tarde", number: 6 },
+  { raw: e6, slot: "tarde", number: 5 },
+  { raw: e7, slot: "manana", number: 4 },
+  { raw: e8, slot: "tarde", number: 3 },
+  { raw: e9, slot: null, number: 2 },
+  { raw: e10, slot: null, number: 1 },
 ];
