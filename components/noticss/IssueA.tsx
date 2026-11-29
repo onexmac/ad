@@ -17,6 +17,7 @@ import { useEdgeSquish } from "@/components/updatr/useEdgeSquish";
 import { Arrow } from "@/components/updatr/Arrow";
 import { GROW_SPRING, Grow } from "@/components/updatr/Grow";
 import { AbSwitch } from "./AbSwitch";
+import { Masthead } from "./Masthead";
 import { NoteBody, SubjectBody } from "./Article";
 import { Delta, RainStrip, Sparkline, weatherLine } from "./Figures";
 
@@ -250,7 +251,7 @@ export function IssueA({ editions }: { editions: Edition[] }) {
               className="mt-3 text-center text-[25vw] font-medium leading-[0.84] tracking-[-0.035em] min-[520px]:text-[128px]"
               style={{ fontVariationSettings: '"opsz" 72' }}
             >
-              Noticss
+              <Masthead />
             </motion.h1>
             <div className="mt-3 border-y-[1.5px] border-ink py-[6px]">
               <div className="flex items-baseline justify-between gap-3 border-y border-ink/40 py-[5px] text-[13px]">

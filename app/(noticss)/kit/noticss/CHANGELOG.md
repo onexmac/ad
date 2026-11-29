@@ -17,6 +17,18 @@ Every push to Vercel that changes the app gets an entry here. The first push was
 
 Each entry gives the date and time in Costa Rica, the commit, and the pull request that took it to `main` (and so to magi0s). Editions are content, not changes to the app: a push that only adds an edition (the afternoon edition of 23 November in #128, or the pipeline's own "Noticss: edition …" commits) gets no version.
 
+## 0.8.0 · 2026-11-29 10:46
+
+**Claude:** The paper has its own capital now: a hand-drawn N with a ball on its hat and a spur on its heel. It also made the icon, a white page on black with that N on it, ready for your home screen.
+
+Asked by Marcos, 29 Nov 10:35: "Can we have a custom serif N for the first n of noticss. That same n should go inside a withe tall rounded rectangle on a black background (for the app icon)."
+
+- A custom serif N, drawn for Noticss on Newsreader's own grid (cap height 0.67 em, advance 0.75 em):
+  - hairline stems, an even, heavy diagonal that runs on past the baseline into a sharp spur where it meets the right stem, bracketed serifs, and a ball terminal hanging from the top-left serif;
+  - three weights matched to where it sits: heavy beside A's upright masthead and the loading bar, regular beside B's italic one (slanted 10°, leaning over the "o" as an italic capital does), medium in the icon.
+- The masthead sets that N, then "oticss" in Newsreader: on B's cover, A's front page and the loading bar.
+- The app icon: the N in ink inside a tall white rounded rectangle (576 × 820 of 1024, corners 128) on black. It is served as the route's icon (512 px) and Apple touch icon (180 px); adding Noticss to the home screen picks it up. ([#315](https://github.com/onexmac/ad/pull/315))
+
 ## 0.7.8 · 2026-11-29 10:30
 
 **Claude:** The morning paper was sleeping in. GitHub kept waking it after lunch, so it got filed as the afternoon one and the evening run printed over it. Now it remembers which alarm rang.

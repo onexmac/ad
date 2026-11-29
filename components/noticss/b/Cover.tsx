@@ -5,6 +5,7 @@ import { slotName, type Edition } from "@/data/noticss/types";
 import { editionKey } from "@/lib/noticss/editions";
 import { dayMonth, longDate, shortDate, weekday } from "@/lib/noticss/format";
 import { RainStrip } from "../Figures";
+import { Masthead } from "../Masthead";
 import { Bookmark } from "@/components/updatr/Bookmark";
 import { BOTTOM, S, type SectionDef } from "./model";
 
@@ -41,7 +42,7 @@ export function Cover({
             {edition.slot ? ` · ${slotName[edition.slot]}` : ""}
           </p>
           <h1 className="mt-1 text-[19vw] italic leading-[0.86] tracking-[-0.03em] text-paper min-[520px]:text-[98px]" style={{ fontVariationSettings: '"opsz" 72' }}>
-            Noticss
+            <Masthead italic />
           </h1>
           <p className="mt-2 text-[16px] italic text-paper/90">{longDate(edition.date)}</p>
           {editions.length > 1 ? (
