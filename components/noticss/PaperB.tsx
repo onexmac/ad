@@ -93,6 +93,21 @@ export function PaperB({ editions }: { editions: Edition[] }) {
   // The reader's own order (the sections overview): Titulares first, the rest as arranged.
   const savedOrder = useSectionOrder();
   const sections = useMemo(() => orderSections(baseSections, savedOrder), [baseSections, savedOrder]);
+  /**
+   * On past the last section: Titulares again. While the paper wraps round, a
+   * stand-in of Titulares rides in just past the last section (`wrap`); once
+   * it is in place, the real one takes its place at the front.
+   */
+  const [wrap, setWrapState] = useState(false);
+  const wrapRef = useRef(false);
+  const setWrap = (v: boolean) => {
+    if (wrapRef.current === v) return;
+    wrapRef.current = v;
+    setWrapState(v);
+  };
+  const [landing, setLanding] = useState(false);
+  /** True while the paper slides round to Titulares: a touch then waits for it to land. */
+  const roundingRef = useRef(false);
   /** The sections overview: open, from a press and hold on a section's title. */
   const [overview, setOverviewState] = useState(false);
   const overviewRef = useRef(false);
@@ -252,11 +267,34 @@ export function PaperB({ editions }: { editions: Edition[] }) {
   /* ---------- actions ---------- */
 
   const goSection = (i: number, v = 0) => {
-    const to = clamp(i, 0, sections.length - 1);
+    const last = sections.length - 1;
+    // On past the last section: round to Titulares.
+    if (i > last && last > 0) {
+      haptic.select();
+      setWrap(true);
+      roundingRef.current = true;
+      const target = -(last + 1) * W();
+      let landed = false;
+      // It lands as soon as the stand-in is in place, not when the spring is fully at rest.
+      const land = () => {
+        if (landed) return;
+        landed = true;
+        off();
+        secRef.current = 0;
+        setSec(0);
+        setLanding(true);
+      };
+      const off = secX.on("change", (x) => {
+        if (Math.abs(x - target) < 0.75) land();
+      });
+      trays[last].run(secX, target, { ...SECTION, velocity: v }, land);
+      return;
+    }
+    const to = clamp(i, 0, last);
     if (to !== secRef.current) haptic.select();
     secRef.current = to;
     setSec(to);
-    trays[to].run(secX, -to * W(), { ...SECTION, velocity: v });
+    trays[to].run(secX, -to * W(), { ...SECTION, velocity: v }, () => setWrap(false));
   };
 
   /** Grow card j into the page (fx: which point of the card the growth comes from). */
@@ -562,6 +600,8 @@ export function PaperB({ editions }: { editions: Edition[] }) {
 
     const start = (cx: number, cy: number, id: number | "mouse", target: EventTarget | null) => {
       if (galleryRef.current) return;
+      // Sliding round to Titulares: the touch waits for it to land (the tray under the finger is changing hands).
+      if (roundingRef.current) return;
       const { x, y } = local(cx, cy);
       const o = openRef.current;
       const s = secRef.current;
@@ -712,7 +752,11 @@ export function PaperB({ editions }: { editions: Edition[] }) {
       if (g.zone === "cover") {
         if (g.mode !== "x") return true;
         let v = g.base + dx;
-        const min = -(sections.length - 1) * w;
+        const lastSec = sections.length - 1;
+        // At the last section the cover follows on to Titulares, riding in after it.
+        const atEnd = lastSec > 0 && s === lastSec;
+        if (atEnd && v < -lastSec * w) setWrap(true);
+        const min = -(lastSec + (atEnd ? 1 : 0)) * w;
         if (v > 0) v = rubber(v, w);
         else if (v < min) v = min + rubber(v - min, w);
         secX.set(v);
@@ -726,7 +770,9 @@ export function PaperB({ editions }: { editions: Edition[] }) {
           // Past the last card the finger pulls the next section in, against
           // friction; back past the first, the previous one, which shows its
           // own end. Past the mark, letting go goes there.
-          const dir = v > mx && !!sections[s + 1] ? 1 : v < 0 && !!sections[s - 1] ? -1 : 0;
+          const roundEnd = s === sections.length - 1 && s > 0;
+          const dir = v > mx && (!!sections[s + 1] || roundEnd) ? 1 : v < 0 && !!sections[s - 1] ? -1 : 0;
+          if (dir === 1 && roundEnd) setWrap(true);
           const past = dir === 1 ? (v - mx) * step : dir === -1 ? -v * step : 0;
           if (dir) {
             setSideDir((d) => (d === dir ? d : dir));
@@ -1103,6 +1149,19 @@ export function PaperB({ editions }: { editions: Edition[] }) {
     [],
   );
 
+  // The wrap lands: the real Titulares is drawn at the front; the row moves
+  // there in the same frame the stand-in leaves.
+  useLayoutEffect(() => {
+    if (!landing) return;
+    secX.jump(0);
+    trays[0].settle();
+    roundingRef.current = false;
+    setWrap(false);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the landing is a one-frame handoff
+    setLanding(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [landing]);
+
   /** Another edition: everything starts again at the front. */
   /** The overview closes: keep the order it made, and go where it was tapped (or stay on the same section). */
   const finishOverview = (order: string[] | null, go?: string) => {
@@ -1176,7 +1235,7 @@ export function PaperB({ editions }: { editions: Edition[] }) {
   const sideY = useTransform(() => Hm.get() - Bm.get() - (Cm.get() * S) / 2 - 20);
   const sideX = useTransform(() => 40 * sideDirV.get() * (1 - Math.min(1, sideLift.get() / END_LIFT_MAX)));
   const sideO = useTransform(sideLift, [0, 30, END_LIFT_MAX], [0, 0.7, 1]);
-  const sideNext = sections[sec + sideDir]?.name ?? null;
+  const sideNext = sections[sec + sideDir]?.name ?? (sideDir === 1 && sec === sections.length - 1 && sec > 0 ? sections[0].name : null);
 
   return (
     <div
@@ -1235,6 +1294,29 @@ export function PaperB({ editions }: { editions: Edition[] }) {
             />
           ) : null,
         )}
+        {/* Titulares' stand-in, just past the last section, while the paper wraps round */}
+        {wrap && sections.length > 1 ? (
+          <SectionScreen
+            key={`${editionKey(ed)}-${sections[0].id}-round`}
+            section={sections[0]}
+            index={0}
+            slot={sections.length}
+            count={sections.length}
+            edition={ed}
+            tray={trays[0]}
+            secX={secX}
+            W={Wm}
+            H={Hm}
+            B={Bm}
+            C={Cm}
+            dims={dims}
+            open={null}
+            keep={NONE}
+            onPick={onPick}
+            editions={editions}
+            onEdition={pickEdition}
+          />
+        ) : null}
 
         {/* The sections overview */}
         <AnimatePresence>
@@ -1408,6 +1490,7 @@ const NONE: number[] = [];
 function SectionScreen({
   section,
   index,
+  slot,
   count,
   edition,
   tray,
@@ -1425,6 +1508,8 @@ function SectionScreen({
 }: {
   section: SectionDef;
   index: number;
+  /** Where in the row it is drawn, when not at its own index (Titulares' stand-in past the end). */
+  slot?: number;
   count: number;
   edition: Edition;
   tray: Tray;
@@ -1440,9 +1525,10 @@ function SectionScreen({
   editions: Edition[];
   onEdition: (i: number) => void;
 }) {
-  const left = useTransform(() => index * W.get() + secX.get());
+  const at = slot ?? index;
+  const left = useTransform(() => at * W.get() + secX.get());
   // Push Pop parallax: the cover photo lags its page.
-  const photoX = useTransform(() => -(index * W.get() + secX.get()) * 0.4);
+  const photoX = useTransform(() => -(at * W.get() + secX.get()) * 0.4);
   const { p, posC, cur } = tray;
   useEffect(() => tray.setCount(section.cards.length), [tray, section.cards.length]);
   // The cover sinks to near black from 80% open, so pages turn over the dark.
