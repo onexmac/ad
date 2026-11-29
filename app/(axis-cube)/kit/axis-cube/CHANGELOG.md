@@ -89,10 +89,28 @@ The bugs Marcos reported come first in the version that fixed them: his words, t
 - **2.5.0** A function declared inside a block takes over any function of the same name around it: give each its own name.
 - **2.5.9** Every overlay gets its place in the stack when it is made; a full card goes over everything on its screen, never by the order it happened to be added.
 - **2.5.3** What a phone has learnt about itself is kept for its next start, and a slow frame is judged against 60 a second, not 30. Before optimising, count what each frame draws.
+- **2.6.7** The way to something a player reaches for is a tap. A double tap or a slide can be a second way, never the only one; a tap that shares its place with a double tap waits that long, and no longer.
 
 Open:
 
 - Lines over the room. Marcos, 24 Nov 00:24: "There's like a set of lines overlaying the room." Not found yet: it needs a screenshot.
+
+## 2.6.7 · 2026-11-29 08:39
+
+**Claude:** One tap on the iCube is all it takes now. With a cube in hand, tap it and its screen comes close. The double tap and the swipe that wouldn't answer are gone.
+
+- **Bug fix.** Marcos, 29 Nov 08:25: "Nope double tap and swip didn't work for the iCube."
+  - Cause: not found. On the computer, with a mouse and with touch, at four phone sizes, the double tap and the slide down on the iCube both brought its screen close from a cube in hand. On the phone they didn't. Each had to be made just so: two taps inside 0.35 s, close together; or a slide mostly straight down for 36 points.
+  - Don't: leave a gesture with a speed or a way to get right as the only way to something a player reaches for. A tap is what a finger tries first.
+
+Asked by Marcos, 29 Nov 08:25: "Leave the swipe on picker room, and on iCube but with an inserted cube, remove double tap and swipe, tap (with the tiniest delays (to wait for double tap, or swipe) opens the iCube"
+
+- With a cube in hand, a single tap on the iCube brings its screen close. It waits a double tap's time first (0.26 s): a second tap there is still the double tap that turns the cube round, and a slide that starts then is still a flip. Either one calls the iCube off.
+- The same with a locked cube in hand: a tap on the iCube opens its screen, on that cube's ranking.
+- The double tap and the slide down on the iCube are gone. The long press on it stays.
+- On the ottoman nothing changes: a pull down off the puzzles still draws the iCube up (2.6.0).
+- Close up, two taps on the screen still take it back.
+- Tested with touch: a tap opened the screen after the wait, not before it; two taps turned the cube round and opened nothing; a tap and then a slide, and a slide down from the iCube, opened nothing; a locked cube in hand, a tap opened it; the pull from the ottoman still worked. ([#311](https://github.com/onexmac/ad/pull/311))
 
 ## 2.6.6 · 2026-11-28 21:46
 
