@@ -55,7 +55,7 @@ Asked by Marcos, 28 Nov: "Dude the body. It's not even close. What did you fix? 
   black. The studio is a photographer's cove now: a pale floor out toward a lit wall all round, dark above it, the
   long soft box overhead and a strip high on each side.
 - The glass is darker and less see-through, as the car's is.
-- Shipped in the same push as 0.2.0. ([#PR](https://github.com/onexmac/ad/pull/PR))
+- Shipped in the same push as 0.2.0. ([#307](https://github.com/onexmac/ad/pull/307))
 
 ## 0.2.0 · 2026-11-28 19:42
 
@@ -92,7 +92,7 @@ Asked by Marcos, 28 Nov: "Dude the body. It's not even close. What did you fix? 
   and laid on the model through those photographs' solved cameras (`lib/ex30/model/photo.js`), so from those
   cameras they fall on the photographs'. Creases are scored into the mesh before it is refined, so each shades as
   one clean strip; sunk and raised parts are real relief with hard rims. 536,000 triangles, built in about 3 s on
-  the build machine. ([#PR](https://github.com/onexmac/ad/pull/PR))
+  the build machine. ([#307](https://github.com/onexmac/ad/pull/307))
 
 ## 0.1.5 · 2026-11-28 16:02
 
