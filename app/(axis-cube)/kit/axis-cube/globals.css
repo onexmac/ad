@@ -826,6 +826,7 @@ html.axis-ask-native .axis-gate .ok .instalar, html.axis-ask-hello .axis-gate .o
 .axis .bk .bk-page { position: relative; padding: 18px 0 10px; }
 /* where the scroll comes to rest: a section's head, a card, the cover and the back */
 .axis .bk .bk-head, .axis .bk .bk-card, .axis .bk .bk-page.bk-cover, .axis .bk .bk-page.bk-back { scroll-snap-align: start; }
+.axis .bk .bk-head + .bk-cards > .bk-card:first-child, .axis .bk .bk-head + .bk-grid > .bk-card:first-child { scroll-snap-align: none; }   /* a section's head and its first card are one stop */
 /* a title is there twice: in the machine's letters, and as words for a look that sets its titles in type */
 .axis .bk .bk-t { display: inline-flex; }
 .axis .bk .bk-t-text, .axis .bk .bk-tab-n { display: none; }
