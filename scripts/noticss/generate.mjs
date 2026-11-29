@@ -137,6 +137,7 @@ Reglas:
 - "importance" del subject: 3 si es de lo más importante del día o cambia una decisión esta semana, 2 si hay que saberlo, 1 si es contexto.
 - "snippets": de 2 a 5 por historia, un átomo cada uno (un hecho, una cifra, una cita o una fecha). "kind": fact | quote | number | event. "headline" corto. "body" en una o dos frases. "why" solo si la implicación no es obvia; si no, null. "published": la fecha de la fuente (AAAA-MM-DD) o null. "tags": de 1 a 3, en minúsculas. "source": nombre del medio y URL de la nota.
 - "image": siempre null en subjects y snippets (las fotos se resuelven después).
+- "imageQuery": para buscar una foto si las fuentes de la historia no traen: de 2 a 6 palabras en inglés, concretas y fotografiables (un lugar, un edificio, un objeto, una persona pública, una escena), sin fechas ni cifras. Por ejemplo "Spanish general election ballot box", "olive ridley turtles Ostional beach", "Heineken brewery".
 - "indicators": exactamente estos ids, en este orden: ${INDICATORS.map((i) => i.id).join(", ")}. "label", "unit" y "note" como en: ${JSON.stringify(INDICATORS)}. "value" como se lee en pantalla ("₡507,40", "3,66 %"), tomado de CIFRAS DEL DÍA, o null si las notas no lo traen. "delta": el cambio contra la observación anterior, o null. "series": la historia reciente en orden cronológico (mínimo 2 puntos) solo si las notas la traen con fuente; si no, null. "seriesNote": de dónde y de cuándo es la serie, o null. NUNCA inventés una cifra ni un punto.
 - Todo se escribe en español de Costa Rica, aunque la fuente esté en otro idioma: traducí con cuidado, sin calcos (los nombres propios, de empresas y de productos quedan como son). "source.lang": el idioma en que se publicó la fuente, en código ISO de dos letras ("es", "en", "de", "fr", "pt"), o null si no se sabe.
 - Registro sobrio.`;
@@ -227,6 +228,35 @@ async function structure(client, ctx, notes) {
     .finalMessage();
   check(message, "structure");
   return Brief.parse(JSON.parse(text(message)));
+}
+
+/**
+ * Photo queries for storylines of earlier editions, made before `imageQuery`
+ * existed: a few English words each. Returns { id: query }.
+ */
+export async function imageQueries(subjects) {
+  if (!subjects.length) return {};
+  const { z } = await import("zod");
+  const Queries = z.object({ queries: z.array(z.object({ id: z.string(), query: z.string() })) });
+  const client = new Anthropic();
+  const list = subjects.map((s) => `- [${s.id}] ${s.title}: ${s.synopsis.slice(0, 220)}`).join("\n");
+  const message = await client.beta.messages
+    .stream({
+      model: MODEL,
+      max_tokens: 16000,
+      betas: BETAS,
+      fallbacks: "default",
+      output_config: { effort: "low", format: betaZodOutputFormat(Queries) },
+      messages: [
+        {
+          role: "user",
+          content: `Para cada historia, de 2 a 6 palabras en inglés para buscar una foto que la acompañe: concretas y fotografiables (un lugar, un edificio, un objeto, una persona pública, una escena), sin fechas ni cifras. Usá exactamente los ids dados.\n\n${list}`,
+        },
+      ],
+    })
+    .finalMessage();
+  check(message, "image queries");
+  return Object.fromEntries(Queries.parse(JSON.parse(text(message))).queries.map((q) => [q.id, q.query]));
 }
 
 /** Researches and writes the brief: { subjects, suggestions, indicators }. */

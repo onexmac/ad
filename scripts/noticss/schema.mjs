@@ -20,8 +20,9 @@ export const SLOTS = ["manana", "tarde"];
 /** `lang`: the language the source was published in (ISO 639-1); the notes are always in Spanish. */
 const Source = z.object({ name: z.string(), url: z.string().nullable(), lang: z.string().nullable() });
 
+/** `stock`: a photo found by searching (an archive photo), not the source's own. */
 const Image = z
-  .object({ url: z.string(), color: z.string().nullable().optional(), alt: z.string(), credit: z.string().nullable() })
+  .object({ url: z.string(), color: z.string().nullable().optional(), alt: z.string(), credit: z.string().nullable(), stock: z.boolean().optional() })
   .nullable();
 
 export const Snippet = z.object({
@@ -43,6 +44,8 @@ export const Subject = z.object({
   scope: z.enum(["cr", "mundo"]),
   importance: z.number().int(),
   headline: z.boolean(),
+  /** A few English words to search a photo with, where the sources give none. */
+  imageQuery: z.string(),
   title: z.string(),
   synopsis: z.string(),
   image: Image,
