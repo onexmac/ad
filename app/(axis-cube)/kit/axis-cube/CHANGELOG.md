@@ -87,11 +87,34 @@ The bugs Marcos reported come first in the version that fixed them: his words, t
 - **1.7.6** Keep the whole subject inside the lens's sharp zone; on a blur report, find which blur first.
 - **2.1.3** Find where the gesture is lost before tuning its numbers: a flip caught in flight reads its way again.
 - **2.5.0** A function declared inside a block takes over any function of the same name around it: give each its own name.
+- **2.5.9** Every overlay gets its place in the stack when it is made; a full card goes over everything on its screen, never by the order it happened to be added.
 - **2.5.3** What a phone has learnt about itself is kept for its next start, and a slow frame is judged against 60 a second, not 30. Before optimising, count what each frame draws.
 
 Open:
 
 - Lines over the room. Marcos, 24 Nov 00:24: "There's like a set of lines overlaying the room." Not found yet: it needs a screenshot.
+
+## 2.5.9 · 2026-11-28 19:33
+
+**Claude:** The full cards now come out on top, like they should. Open Controls, Audio or the list of changes from the Cube OS menu and the card rises over the menu instead of sliding in underneath it.
+
+- **Bug fix.** Marcos, 28 Nov 18:48: "The full cards of cube os go on top of the fab menu, not behind."
+  - Cause: the full cards (CONTROLS, AUDIO and the list of changes) had no place of their own in the stack of what is drawn over what. The menu has one (above the room), so while it folded away the card that was rising drew under it.
+  - Don't: leave an overlay to the order it happened to be added in. A full card goes over everything on its screen.
+- The full cards now sit over Cube OS's menu, its button and the line at the top right, from the moment they start to rise.
+- Tested: the menu open, CONTROLS tapped, and at 150 and 400 ms the card is what is on top where the menu was, as it is over the button and the line at the top right. ([#306](https://github.com/onexmac/ad/pull/306))
+
+## 2.5.8 · 2026-11-28 17:35
+
+**Claude:** The iCube now answers a knock-knock. Double tap it to bring its screen up close, and double tap the screen to go back out. One tap still does nothing, so a stray finger won't whisk you away.
+
+Asked by Marcos, 28 Nov 17:31: "Double tap on the iCube zooms in. Double tap again goes back out"
+
+- Two taps on the iCube, within 0.35 s and close together, bring its screen close. With a cube in hand, as the iCube is in view then.
+- Close up, two taps on the screen take you back out.
+- A single tap on the iCube still does nothing, and a single tap on the screen is Cube OS's (its folders and its back triangle). Two taps half a second apart are two single taps.
+- The other ways stay: a long press or a slide down on the iCube brings it close; a slide down or to the right on the screen, or BACK, takes it away.
+- While initials are being typed after a solve, a double tap does not close the screen, as nothing else does. ([#303](https://github.com/onexmac/ad/pull/303))
 
 ## 2.5.7 · 2026-11-28 16:30
 

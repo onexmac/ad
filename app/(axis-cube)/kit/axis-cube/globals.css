@@ -215,7 +215,7 @@ html:has(.axis-loader:not(.out)), html:has(.axis-loader:not(.out)) body { backgr
 .axis .os-ask-row { display: flex; gap: 14px; }
 .axis .mute canvas { display: block; }
 .axis .log {
-  position: absolute; inset: 0; border-radius: inherit; overflow: hidden;
+  position: absolute; inset: 0; z-index: 5; border-radius: inherit; overflow: hidden;   /* a full card (the changes, CONTROLS, AUDIO) over everything on the ottoman: Cube OS's menu folding away, its button, the line at the top right */
   display: flex; flex-direction: column;
   background: var(--log-bg); color: var(--log-text);
   font: calc(50px / 3)/1.45 "Cube OS", ui-monospace, "SF Mono", Menlo, Consolas, monospace;   /* a letter's pixel: 5 of an iPhone's device pixels */
@@ -767,7 +767,7 @@ html.axis-ask-native .axis-gate .ok .instalar, html.axis-ask-hello .axis-gate .o
   border: 2px solid var(--mac-ink); border-radius: 50%; background: var(--bee-yellow); pointer-events: none; opacity: 0;
 }
 .axis.play:not(.crt) .bee-dot { opacity: 1; }
-.axis .bee-pod { position: absolute; left: 0; top: 0; z-index: 5; width: 106px; height: 106px; margin: -53px 0 0 -53px; pointer-events: none; display: none; }
+.axis .bee-pod { position: absolute; left: 0; top: 0; z-index: 5; width: 106px; height: 106px; margin: -53px 0 0 -53px; pointer-events: none; display: none; opacity: 0; }
 .axis .bee-pod.on { display: block; }
 .axis .bee-pod .face {
   position: absolute; inset: 0; display: grid; place-items: center; box-sizing: border-box;
@@ -781,3 +781,16 @@ html.axis-ask-native .axis-gate .ok .instalar, html.axis-ask-hello .axis-gate .o
 @keyframes bee-flash { 0%, 100% { opacity: 1; } 30% { opacity: 0.35; } 60% { opacity: 1; } 80% { opacity: 0.6; } }
 @keyframes bee-wiggle { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-12deg); } 40% { transform: rotate(10deg); } 60% { transform: rotate(-7deg); } 80% { transform: rotate(4deg); } }
 @media (prefers-reduced-motion: reduce) { .axis .bee.done canvas { animation: none; } }
+/* the bee's thanks: after a report, a small box at the lower middle in the hints' letters, for a moment */
+.axis .bee-thanks {
+  position: absolute; left: 64px; right: 64px; bottom: 26px; z-index: 6; width: fit-content; margin: 0 auto; box-sizing: border-box; padding: 9px 14px 10px; text-align: center;   /* centred, as clear of either side as the bee's corner is wide: on a narrow phone it takes two lines */
+  font: 14px/1.3 "Cube OS", ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-synthesis: none;
+  background: var(--confirm-bg); color: var(--log-text); border: 2px solid var(--crt-ink); border-radius: 12px;
+  opacity: 0; transform: translateY(10px); pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.3s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.axis .bee-thanks.on { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .axis .bee-thanks { transition: opacity 0.2s ease; transform: none; } }
+/* the bee's question, on a player's first report: a hint's card over everything, BUG and NOP side by side */
+.axis .bee-ask { z-index: 7; }
+.axis .bee-ask-row { display: flex; gap: 14px; }
