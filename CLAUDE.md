@@ -24,6 +24,26 @@
     of the message, after the explanation, never at the top, so Marcos doesn't
     scroll up after each push. Not necessarily the literal last line; a short
     note after them is fine.
+  - Changelog (an Eva rule): every app keeps a `CHANGELOG.md` in its folder
+    (The Cubes: `app/(axis-cube)/kit/axis-cube/CHANGELOG.md`). Its first push
+    to Vercel is 0.1.0; every push after it that changes the app adds an entry
+    in that same commit: the version, the date and time (Costa Rica) and what
+    changed, in detail. The jump says how big the push was: +0.0.1 small,
+    +0.0.2 or +0.0.3 bigger, +0.0.5 big, +0.1.0 too big for that (the last
+    number back to 0), +0.5.0 only for something massive. The second and
+    third numbers are single digits that roll over like an odometer (1.0.9
+    then 1.1.0; 1.0.8 + 0.0.3 is 1.1.1); only the first can pass 9. 1.0.0 is
+    a milestone Marcos names. An app without one starts it at its next push,
+    counted from its first push to Vercel. Bugs Marcos reports come first in
+    the entry of the push that fixes them: his words, the cause, and what not
+    to do. The changelog keeps a short list of those lessons at the top, and
+    the bugs still open, so the next change doesn't repeat them. Each change
+    gets its own entry, even when several ship in one push, and opens with
+    Claude's line in the voice of early game-dev release notes (now and then
+    a funny tidbit), shown beside what Marcos said. Every app shows
+    its version in a quiet place and opens the list of changes from it, read
+    from the same file. The whole system, with the shared reader
+    (`lib/changelog.ts`) and how an app shows it: `docs/changelog.md`.
   - He can set it in his first message (`eva sim …`, `eva launch …`) and switch
     any time by typing `sim` or `launch`; `launch` mid-session also ships what
     is there now.
@@ -66,6 +86,10 @@
   Chakra Petch numerals, signal green `#86AD00`. Whatever the look, each app
   keeps its colours as tokens in its own layout's stylesheet and reuses them;
   no inline colours.
+- Scrolling content never vanishes into its own background: wherever a scroll
+  is cut (a footer with a button, a fixed bar), a line marks the cut,
+  so the content reads as sliding under it. It need not reach the edges
+  (playbook, "Layout and chrome").
 - Nested radii: a container's corner radius is always bigger than the radius
   of anything inside it (ideally outer = inner + the padding between them).
   A round 34 px button needs a card radius above 17; a pill inside a pill

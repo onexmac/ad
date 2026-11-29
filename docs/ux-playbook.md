@@ -103,6 +103,9 @@ matched; when they differ, Updatr is the newer and better-tested one.
 | Carrier flight | Moves the live element between places along a spring. The target can be a function, re-read every frame, so it tracks a moving tile. The flight starts on the next frame, so a heavy render doesn't eat the first frame. Clips under chrome, and keeps a dimmed ancestor's opacity. | `lib/updatr/carrier.ts`, `lib/updatr/flight.ts` | open `{120, 18}`, close `{150, 22}`, cancel `{210, 26}` (stiffness, damping) |
 | Detail (article) | Sheet with a hero slot. Closes by right swipe, pull-down at top, push past the end, Back or Escape. A closing picture flies home if its tile is on screen, otherwise the sheet is flung away. | `components/updatr/Detail.tsx` | back-swipe commits at 34% of width or 520 px/s; pull commits at 110 px; end lift `200·(1−e^(−0.6d/200))`, commits at 130 px |
 | Press and hold | After 260 ms the picture lifts to the centre at its own proportions, in colour, with the page blurred behind. Slide up and release to open. | `components/updatr/HoldImage.tsx` | hold 260 ms; move-cancel 10 px; open at −70 px |
+| Lock and swipe | A picture tied to an entry (`like`), held 1.6 s from the first touch, stays up: a hairline under the hint fills while it charges. Locked, the verdict keys sit fixed at its resting bottom corners, above it (Less left, More right). Swiping it sideways tilts it under the key it heads for, which grows and warms; past the mark, the verdict, and it goes home. Down, Escape or a tap beside it: home. Up or a tap on it: open. The holding finger can carry on into the swipe. | `components/updatr/HoldImage.tsx` (`LockFace`, `LockKeys`), `lib/updatr/carrier.ts` (`nudge` takes x and a tilt) | lock 1.6 s; swipe 30% of width (≥ 80 px) or 0.5 px/ms; down 110 px; tilt 0.07°/px, ≤ 14° |
+| Pages (snap) | Every section of the magazine one screen tall (`100svh`), mandatory snap on the document, so a flick lands on a page with native momentum and everything scroll-driven keeps working. Long sections are `tall` and carry their own stops a screen apart. Blocks grow with their page's arrival (`usePageProgress`), not with a line on the screen. Animated jumps turn snapping off while they run. | `components/updatr/Pages.tsx`, `Grow.tsx`, `MagazineScreen.tsx` | page `100svh`; grow from 30% to 86% of the page's arrival, +7% / +4% per lag step |
+| Press for the fan | A text entry (a brief) held 0.42 s pops the like fan at the finger, kept on screen. Slide and let go to pick, or let go and tap. | `components/updatr/PressLike.tsx` (with `Choice` from `LikeFan.tsx`) | hold 420 ms; centre kept 82 px from the sides and 140 px from the top |
 | Snap strip | Our own spring carousel, not CSS snap. Axis lock, rubber-banded ends, momentum projection. Always lands on a card. The whole viewport takes the gesture. | `components/updatr/SnapStrip.tsx` | advance at 18% of a card or 320 px/s; project 0.22 s; rubber 0.32 |
 | Home square | Bottom navigation folded into a 60 px corner square. Its ink grows with reading progress. A tap morphs it into the tab bar (one spring value drives it). Pull it down or right to fold. | `components/updatr/BottomBar.tsx` | chrome spring `{280, 30}`; tabs live at 90% open and after 320 ms |
 | Grow from the bottom | Blocks grow slightly into place as they enter from the bottom edge, and shrink back on the way out. Scroll-linked and spring-smoothed. | `components/updatr/Grow.tsx` | 0.92–0.95 → 1; spring `{240, 19, mass 0.6}` |
@@ -139,6 +142,14 @@ matched; when they differ, Updatr is the newer and better-tested one.
   than 80 ms before release is not a fling (`freshVelocity` in `flight.ts`).
 - **Multi-touch.** One finger drives a gesture. A second finger settles it;
   it must never leave UI stuck half-way.
+- **A button on a loading screen answers on its own.** While a page builds a
+  3D scene, a tap waits for whatever task is running: React taking over the
+  page, the build, the GPU compiling shaders at the first frame. Answer the
+  button from an inline script that is in the page from the first paint, and
+  start its audio there, inside the tap (iOS allows it nowhere else). Build in
+  slices that hand the page back every few milliseconds, and wait for each
+  shader program alone before the first frame. The Cubes,
+  `lib/axis-cube/gate.ts` and `warm()` in `lib/axis-cube/scene.js`.
 
 ## Don'ts (each one happened; most errors came from here)
 
@@ -235,6 +246,31 @@ matched; when they differ, Updatr is the newer and better-tested one.
   instead.
 - **Don't treat `touchcancel` as a release.** The system took the touch, so
   settle back.
+- **Don't let the click that ends a long press act.** The browser sends it
+  to whatever is under the finger when it lifts, which by then can be a key
+  that appeared under it (the fan's centre, a verdict key) or the page beside
+  a lifted picture. Act only on a press that started on the control, or ignore
+  clicks for 400 ms after the hold ends.
+- **Don't let a swiped card carry its target off screen.** Keys that a swipe
+  aims at stay fixed where the card rests; the card slides under them.
+- **Don't animate `scrollTo` frame by frame under mandatory snap.** Each
+  frame is snapped to the nearest page. Turn snapping off for the jump and
+  land on a page's top.
+- **Don't tie scroll-linked growth to a line on the screen inside snapped
+  pages.** A block low on a page never passes the line once the page has
+  landed and stays half grown. Tie it to the page's arrival.
+- **Don't let a text-only module be the overflow.** Updatr's briefs took
+  every entry the picture modules hadn't used, pictured or not, and became
+  three pages of text with their pictures unseen. Pictured entries go to
+  picture modules; text-only ones are capped.
+- **Don't put `block` next to `line-clamp-*`.** It overrides the clamp's
+  `display`, and the text runs on and is cut mid-line.
+- **Don't test snapping with `Input.synthesizeScrollGesture`.** In headless
+  Chrome it did not scroll a snapped page at all. Dispatch real touch moves
+  and read where it settles.
+- **Sideways on a locked picture is the verdict, not the back swipe.** Marcos
+  asked for it the way cards are swiped. That overlay closes by sliding down,
+  a tap beside it or Escape.
 
 ### Layout and chrome
 - **Don't let a clipping ancestor eat an outline.** An outline drawn as an
@@ -252,6 +288,15 @@ matched; when they differ, Updatr is the newer and better-tested one.
 - **Don't put a rounder element inside a less round container.** A 17 px
   radius button in a 12 px radius card reads as broken. Raise the container's
   radius or square the element.
+- **Don't let scrolled content vanish into its own background.** Wherever a
+  scroll is cut, there has to be some sign of where the content goes as it
+  scrolls out. A fixed bar or footer is drawn on the same ground as the list,
+  so the text would just stop in mid-air. Draw a line at the cut so the content
+  reads as sliding under it; it needn't reach the edges (the text's width is
+  enough). Marcos, 26 Nov, on The Cubes' list of changes: "I never like the
+  content to visually disappear into the nothing". (The Cubes:
+  `.log-foot`, the line above CLOSE. Its title bar scrolls with the list: a
+  header that stays put was not asked for, and Marcos turned it down.)
 - **Don't put a navigation bar at the top.** And don't leave a full-width
   transparent wrapper fixed at the bottom either: Safari tints its toolbar
   from it.

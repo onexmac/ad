@@ -1,12 +1,17 @@
 /* The Cubes: a 3D stage in a rounded frame on a black screen, and a grid of rings that turns the puzzle in hand.
-   The page opens black, with a loading bar; then the room, looking down at the ottoman, with no interface
+   The page opens on paper (the iCube's), with a loading bar; then the room, looking down at the ottoman, with no interface
    at all; the rings come in when a puzzle is picked up, laid out like its face: three by three, or two by two for the 2×2.
    A swipe across a row turns that horizontal layer, a swipe along a column that vertical
    slice. On wider screens the grid stays in a phone-wide column at the centre.
    Tokens live here; the scene's own colours live in lib/axis-cube/scene.js. */
+/* Cube OS: the machine's letters as a font (scripts/axis-cube/font/build.mjs), for running text */
+@font-face { font-family: "Cube OS"; src: url("/kit/axis-cube/cube-os.otf") format("opentype"); font-display: swap; }
 :root {
-  --load-ground: #000;
-  --load-ink: #fff;
+  /* the loading screen and the welcome: the iCube's paper and ink, all the way to the edges of the phone */
+  --load-ground: #ebe4d1;
+  --load-ink: #2a2b2f;
+  /* beyond the room's frame, once it is in: black */
+  --vvv-ground: #000;
   /* vvv, the page as a rounded frame on black (docs/ux-playbook.md): the same values as Pads */
   --vvv-radius: 32px;
   --vvv-gutter: 6px;
@@ -22,9 +27,29 @@
   --ring-on: rgba(255, 244, 228, 0.95);
   --ring-fill: rgba(255, 240, 220, 0.12);
   --ring-shade: rgba(20, 10, 4, 0.28);
+  --glow: 255, 244, 228;          /* the rings' light (r, g, b): its spill, and the white-hot line at its peak */
+  --glow-core: 255, 252, 244;
+  --shroud: #000;
+  /* the machine's letters: the iCube's screen, the line at the top right, the initials keyboard */
+  --crt-ink: #ffcf3d;
+  --key-line: rgba(255, 207, 61, 0.45);
+  --key-fill: rgba(0, 0, 0, 0.55);
+  /* the list of changes: the screen's black, its yellow for headings, a warm light for the text */
+  --log-bg: rgba(6, 5, 3, 0.97);
+  --log-text: #e9dcb8;
+  --log-dim: #a8996f;
+  --log-input: #8f8466;                         /* what Marcos said, unfolded: grey, under Claude's line */
+  /* the card that asks before a new entry is kept, and the dim round it */
+  --confirm-bg: #070604;
+  --confirm-dim: rgba(0, 0, 0, 0.45);
+  /* paused: the dark over the room */
+  --pause-veil: rgba(0, 0, 0, 0.8);
   color-scheme: dark;
 }
-html, body { height: 100%; margin: 0; background: var(--load-ground); overflow: hidden; overscroll-behavior: none; }
+html, body { height: 100%; margin: 0; background: var(--vvv-ground); overflow: hidden; overscroll-behavior: none; }
+/* while the loader is up, the page itself is paper too: nothing black shows under the phone's bars or past the
+   bottom of the screen */
+html:has(.axis-loader:not(.out)), html:has(.axis-loader:not(.out)) body { background: var(--load-ground); }
 /* vvv: the room is a rounded frame on the black screen, below the status bar and above whatever the browser keeps
    at the bottom; beyond its edge everything is black. The ground is as tall as the largest viewport and the frame
    is placed on it, so that its bottom can be set clear of Safari's bar: the page measures that (useVvvInset, in
@@ -33,7 +58,7 @@ html, body { height: 100%; margin: 0; background: var(--load-ground); overflow: 
    The frame's radius clips what is laid out in it; the canvas, a layer of its own, takes the radius itself. */
 .axis-ground {
   position: fixed; left: 0; right: 0; top: 0; height: 100vh; height: 100lvh;
-  overflow: hidden; background: var(--load-ground);
+  overflow: hidden; background: var(--vvv-ground);
 }
 .axis {
   position: absolute;
@@ -64,15 +89,251 @@ html, body { height: 100%; margin: 0; background: var(--load-ground); overflow: 
 .axis #stage:focus-visible { outline: 2px solid var(--ring-on); outline-offset: -4px; }
 
 /* the rings: drawn here; their reach is worked out in the scene and runs along the way each is swiped
-   (a row owns its whole width, a column its whole height). --arm is the distance between neighbours. */
+   within the grid and a little past its outer rings; outside it a slide turns the whole puzzle. --arm is the
+   distance between neighbours, kept tight so the sides are free for turning the puzzle. */
 .axis .pad {
-  --arm: clamp(64px, 9.5vh, 92px);
+  --arm: clamp(56px, 8.3vh, 80px);
   position: absolute; top: 0; bottom: 0; left: 50%;
   width: min(100%, 430px); transform: translateX(-50%);
   pointer-events: none;
   opacity: 0; transition: opacity 0.35s ease;
 }
 .axis.play .pad { opacity: 1; transition: opacity 0.6s ease 0.45s; }
+/* the iCube's screen, close: the rings step aside, and the room beyond the iCube goes dark. The dark is a soft
+   ellipse, clear over the screen and its bezel; the scene places it on the screen each frame (--cx, --cy, half
+   widths --rx, --ry) and sets how dark it is. */
+.axis.crt .pad { opacity: 0; transition: opacity 0.25s ease; }
+.axis .shroud {
+  --cx: 50%; --cy: 50%; --rx: 40%; --ry: 30%;
+  position: absolute; inset: 0; border-radius: inherit;
+  background: var(--shroud); opacity: 0; pointer-events: none;
+  -webkit-mask-image: radial-gradient(var(--rx) var(--ry) at var(--cx) var(--cy), transparent 62%, var(--shroud) 100%);
+  mask-image: radial-gradient(var(--rx) var(--ry) at var(--cx) var(--cy), transparent 62%, var(--shroud) 100%);
+}
+/* the machine's line at the top right: drawn by the scene in the screen's letters (INSERT CUBE, MIXING..., READY,
+   the clock, GAME OVER, MIX IT) */
+.axis .hud { position: absolute; top: 14px; right: 18px; pointer-events: none; }
+/* INSERT CUBE can be tapped: the puzzles on the ottoman shake, to show where to go */
+.axis .hud.tap { pointer-events: auto; cursor: pointer; padding: 7px; margin: -7px; outline: none; }
+/* close to the screen it reads BACK, and a tap on it is the way back (a padded rim makes it big enough to hit);
+   while a new entry is typed it reads CONGRATS!! and is only words */
+.axis.crt .hud { pointer-events: auto; cursor: pointer; padding: 7px; margin: -7px; outline: none; }
+.axis.crt.entry .hud { pointer-events: none; }
+/* paused: the room dark, PAUSE in the middle with its sign above it (drawn by the scene); the dark takes every
+   touch, and a touch anywhere lifts it (held to the end of that touch, so it turns nothing as it fades). The line at
+   the top right stays over it. To the clock's left while it runs or is stopped, a sign of how it stands (▶, or ‖),
+   a tap on which does what a tap on the clock does */
+.axis .pause-wrap {
+  position: absolute; inset: 0; border-radius: inherit; z-index: 2; pointer-events: none;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
+  background: var(--pause-veil); opacity: 0; transition: opacity 0.25s ease;
+}
+.axis .pause-wrap canvas { display: block; }
+.axis.paused .pause-wrap { opacity: 1; pointer-events: auto; }
+.axis .pause-wrap.hold { pointer-events: auto; }
+.axis.paused .hud { z-index: 3; }
+.axis .hud-play {
+  position: absolute; top: 14px; right: 18px; z-index: 3; margin: -7px; padding: 7px; border: 0; background: none;
+  opacity: 0; pointer-events: none; transition: opacity 0.2s ease; cursor: pointer; outline: none;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.axis .hud-play canvas { display: block; }
+.axis .hud-play.on { opacity: 1; pointer-events: auto; }
+.axis.mac .hud-play { filter: drop-shadow(0 2px 6px var(--mac-shade)); }
+.axis.mac .hud-play:active canvas { transform: translate(1px, 1px); }
+/* the version, bottom right while a puzzle is chosen (drawn by the scene in the same letters); a tap opens the list
+   of changes, a sheet that rises over the room and closes with CLOSE at its foot, a pull down from its top, a slide
+   to the right or a push on past its end */
+.axis .ver {
+  position: absolute; right: 14px; bottom: 12px; padding: 0; border: 0; background: none; cursor: pointer;
+  transition: opacity 0.3s ease; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.axis.play .ver { opacity: 0; pointer-events: none; }
+.axis .ver canvas, .axis .log canvas { display: block; }
+/* its twin at the lower left: the sound, on (a speaker and its waves) or off (crossed out); a tap turns it over */
+.axis .mute {
+  position: absolute; left: 14px; bottom: 12px; padding: 0; border: 0; background: none; cursor: pointer;
+  transition: opacity 0.3s ease; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.axis.play .mute { opacity: 0; pointer-events: none; }
+/* Cube OS (2.5.0): a button at the ottoman's lower right, the pixel cube with air round it; it opens a menu upward
+   out of itself: CONTROLS, AUDIO, CUBE OS and the version, a row each, the version past a line */
+.axis .os-fab {
+  position: absolute; right: 14px; bottom: 12px; z-index: 4; width: 56px; height: 56px; display: grid; place-items: center; padding: 0;
+  border: 2px solid var(--mac-ink); border-radius: 16px; background: var(--mac-paper); cursor: pointer;
+  box-shadow: 0 3px 0 var(--mac-ink), 0 8px 18px var(--mac-shade);
+  transition: opacity 0.3s ease, transform 0.06s ease, box-shadow 0.06s ease; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.axis .os-fab canvas { display: block; filter: var(--mac-letters); }
+/* its lower right corner is the frame's, drawn in by its distance from each edge */
+.axis .os-fab { border-bottom-right-radius: max(16px, calc(var(--vvv-radius) - 14px)) max(16px, calc(var(--vvv-radius) - 12px)); }
+.axis .os-fab:active, .axis .os-fab[aria-expanded="true"] { transform: translateY(2px); box-shadow: 0 1px 0 var(--mac-ink), 0 4px 10px var(--mac-shade); }
+.axis.play .os-fab, .axis.crt .os-fab, .axis.sheet-up .os-fab { opacity: 0; pointer-events: none; }
+.axis.os-fab-on > .mute, .axis.os-fab-on > .ver { display: none; }   /* in the menu now */
+.axis .os-wrap { position: absolute; inset: 0; z-index: 3; border-radius: inherit; pointer-events: none; }
+.axis .os-wrap.open { pointer-events: auto; }
+/* its radius is a row's plus the padding round the rows. The scene sizes it as it opens (up, then out to the left)
+   and its rows sit at their full size against its lower right, so it uncovers them from the right */
+.axis .os-card {
+  position: absolute; right: 14px; bottom: 82px; width: 56px; height: 0; box-sizing: border-box; overflow: hidden;
+  border: 2px solid var(--mac-ink); border-radius: 18px; background: var(--mac-paper);
+  box-shadow: 0 4px 0 var(--mac-ink), 0 14px 32px var(--mac-shade);
+}
+.axis .os-card-in { position: absolute; right: 0; bottom: 0; display: grid; padding: 6px; box-sizing: border-box; }
+.axis .os-card canvas { display: block; filter: var(--mac-letters); }
+.axis .os-item {
+  position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 48px; padding: 0 14px 0 22px; margin: 0;
+  border: 0; border-radius: 12px; background: none; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.axis .os-item:active { background: var(--mac-ink); }
+.axis .os-item:active canvas { filter: none; }
+.axis .os-item.os-ver-item { margin-top: 8px; }
+.axis .os-item.os-ver-item::before { content: ''; position: absolute; left: 8px; right: 8px; top: -6px; border-top: 2px solid var(--mac-ink); }
+/* a key of the machine's: paper, an ink line round it, its letters in ink; pressed, it goes down and fills with ink */
+.axis .os-key {
+  display: grid; place-items: center; height: 44px; padding: 0 12px; margin: 0; cursor: pointer;
+  border: 2px solid var(--mac-ink); border-radius: 8px; background: var(--mac-paper); box-shadow: 0 3px 0 var(--mac-ink);
+  transition: transform 0.06s ease, box-shadow 0.06s ease; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.axis .os-key:active, .axis .os-key.on { background: var(--mac-ink); transform: translateY(2px); box-shadow: 0 1px 0 var(--mac-ink); }
+.axis.mac .log .os-key:active canvas, .axis.mac .log .os-key.on canvas, .axis .os-key:active canvas { filter: none; }
+/* CONTROLS and AUDIO: sheets as the list of changes is, a setting each: its name, then minus, its bar of twenty, plus */
+.axis .os-body { padding: 0 2px; }
+.axis .os-sheet .ctl { margin: 0 0 30px; }
+.axis .os-sheet .ctl-head { display: block; margin: 0 2px 12px; }
+.axis .os-sheet .ctl-line { display: grid; grid-template-columns: 48px minmax(0, 1fr) 48px; gap: 12px; align-items: center; }
+.axis .os-sheet .ctl-meter { display: block; width: 100%; height: 26px; }
+.axis .os-sheet .ctl-reset { margin: 4px auto 0; min-width: 110px; padding: 0 20px; box-sizing: border-box; }   /* as wide as OK */
+/* SAVE?, a little window over the sheet when the controls changed and it is being left */
+.axis .os-ask { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; pointer-events: none; transition: opacity 0.15s ease; }
+.axis .os-sheet.asking .os-ask { opacity: 1; pointer-events: auto; }
+.axis .os-alert {
+  display: grid; justify-items: center; gap: 20px; padding: 24px 26px 26px;
+  border: 2px solid var(--mac-ink); border-radius: 18px; background: var(--mac-paper);
+  box-shadow: 0 4px 0 var(--mac-ink), 0 14px 32px var(--mac-shade);
+}
+.axis .os-ask-row { display: flex; gap: 14px; }
+.axis .mute canvas { display: block; }
+.axis .log {
+  position: absolute; inset: 0; z-index: 5; border-radius: inherit; overflow: hidden;   /* a full card (the changes, CONTROLS, AUDIO) over everything on the ottoman: Cube OS's menu folding away, its button, the line at the top right */
+  display: flex; flex-direction: column;
+  background: var(--log-bg); color: var(--log-text);
+  font: calc(50px / 3)/1.45 "Cube OS", ui-monospace, "SF Mono", Menlo, Consolas, monospace;   /* a letter's pixel: 5 of an iPhone's device pixels */
+  font-synthesis: none;
+  transform: translateY(102%); transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+.axis .log.open { transform: none; }
+.axis .log-scroll {
+  flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y;
+  padding: 28px 18px 12px;
+}
+.axis .log-title { margin: 4px 4px 14px; }
+/* a version: its number (on an ink bar), the newest with its date, and Claude's line; a tap on the line unfolds what
+   Marcos said above it, in grey, fading in as the line is pushed down, and gives the line its OUTPUT title. Each
+   fold opens from no height to its own (a one-row grid going from 0fr to 1fr), so nothing jumps */
+.axis .rel { padding: 22px 0 calc(18px + 1lh); border-top: 1px dashed var(--key-line); }   /* a blank line after each version */
+.axis .log-body > .rel:first-child { border-top: 0; padding-top: 4px; }
+.axis .rel h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 0 0 14px; font-size: inherit; font-weight: inherit; }
+.axis .rel h3 .num { padding: 0 0.3em; background: var(--crt-ink); color: var(--log-bg); }
+.axis .rel b { display: block; margin-bottom: 5px; font-weight: inherit; }
+.axis .rel .claude { margin: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; outline: none; }
+.axis .rel .claude p { margin: 0; }
+.axis .rel .claude[role="button"]:focus-visible { outline: 2px dashed var(--key-line); outline-offset: 4px; }
+.axis .rel .fold { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 0.32s cubic-bezier(0.2, 0.9, 0.25, 1), opacity 0.24s ease; }
+.axis .rel .fold > div { min-height: 0; overflow: hidden; }
+.axis .rel.open .fold { grid-template-rows: 1fr; opacity: 1; transition: grid-template-rows 0.32s cubic-bezier(0.2, 0.9, 0.25, 1), opacity 0.3s ease 0.08s; }
+.axis .rel .said { color: var(--log-input); }
+.axis .rel .said p { margin: 0 0 14px; }
+@media (prefers-reduced-motion: reduce) { .axis .rel .fold, .axis .rel.open .fold { transition: opacity 0.15s ease; } }
+.axis .log p { margin: 9px 0; }
+.axis .log ul { margin: 6px 0; padding-left: 2ch; }
+.axis .log li { margin: 6px 0; }
+.axis .log strong, .axis .log code { font: inherit; }
+/* points: a dash in the margin, as a terminal lists them */
+.axis .log ul { list-style: none; }
+.axis .log li::before { content: '-'; display: inline-block; width: 2ch; margin-left: -2ch; }
+/* CLOSE, under a line across the text's width: the list scrolls under it, never into the sheet's own ground */
+.axis .log-foot { flex: none; display: flex; justify-content: center; margin: 0 18px; border-top: 2px solid var(--key-line); }
+.axis .log-close {
+  margin: 10px 0 18px; padding: 12px 20px;
+  box-sizing: border-box; min-width: 110px;   /* as wide as it was when it read CLOSE: 66 px of letters, the padding, the border */
+  display: inline-flex; justify-content: center; align-items: center;   /* and OK in its middle */
+  border: 2px solid var(--key-line); border-radius: 0; background: var(--key-fill);
+  cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.axis .log-close:active { background: var(--crt-ink); border-color: var(--crt-ink); }
+.axis .log-close:active canvas { filter: brightness(0); }
+/* the initials keyboard, under the screen while a new entry in a five is typed. In the screen's amber (the Sidebar
+   lab): square keys in the screen's letters, as old as the screen; a pressed key lights up. The iCube's are below. */
+.axis .kb {
+  position: absolute; left: 50%; bottom: 22px;
+  width: min(calc(100% - 32px), 400px);
+  display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px;   /* the columns share the width, however narrow the screen */
+  opacity: 0; transform: translate(-50%, 24px); pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.axis.crt.entry .kb { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; transition-delay: 0.15s; }
+/* while a new entry is typed, the iCube goes out of focus, and the entry floats over it: its time and three places,
+   not yet in the table */
+.axis #stage { transition: filter 0.45s ease; }
+.axis.crt.entry #stage { filter: blur(10px) brightness(0.8); }
+.axis .entry-line {
+  position: absolute; left: 50%; top: 44%; transform: translate(-50%, -50%);
+  display: flex; align-items: center; gap: 4px; box-sizing: border-box; max-width: calc(100% - 24px);
+  opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+}
+.axis.crt.entry .entry-line { opacity: 1; transition-delay: 0.15s; }
+/* after YES the line is the row it becomes in the table (the clock's bar grows to the whole row) and the scene flies
+   it into the iCube, onto that row, on a spring; the places for initials are part of it then */
+.axis.crt.placing .entry-line { opacity: 1; transition: none; }
+.axis.crt.placing .entry-line .ini { display: none; }
+/* once the row is the screen's own, the line is gone at once: no fade, in which the field and its initials would show
+   again, whole, over the screen */
+.axis.crt:not(.entry):not(.placing) .entry-line { transition: none; }
+.axis .entry-line canvas { display: block; min-width: 0; max-width: 100%; height: auto !important; flex: 0 1 auto; }   /* on a narrow screen the line draws smaller */
+.axis .entry-line .chip { transform-origin: center; will-change: transform; }
+.axis.crt.placing .hud { pointer-events: none; }
+/* END is the key that finishes: filled, its letters dark */
+.axis .key.end { background: var(--crt-ink); border-color: var(--crt-ink); }
+.axis .key.end canvas { filter: brightness(0); }
+.axis .key.end:active { background: var(--key-fill); }
+.axis .key.end:active canvas { filter: none; }
+/* the card END brings up: a frame, the initials and the time on a bar of light, SAVE?, and YES boxed beside NO
+   underlined. A tap beside it is a no. */
+.axis .confirm-wrap {
+  position: absolute; inset: 0; border-radius: inherit; display: grid; place-items: center;
+  background: var(--confirm-dim); opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
+}
+.axis .confirm-wrap.open { opacity: 1; pointer-events: auto; }
+.axis .confirm {
+  width: min(calc(100% - 56px), 320px); box-sizing: border-box; padding: 10px 10px 24px;
+  display: grid; justify-items: center; gap: 26px;
+  border: 4px solid var(--crt-ink); background: var(--confirm-bg);
+  transform: scale(0.85); transition: transform 0.34s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.axis .confirm-wrap.open .confirm { transform: none; }
+.axis .confirm-head { justify-self: stretch; display: grid; place-items: center; padding: 18px 8px; background: var(--crt-ink); }
+.axis .confirm-head canvas { filter: brightness(0); }
+.axis .confirm { grid-template-columns: minmax(0, 1fr); }   /* its contents stay inside it, however narrow the screen */
+.axis .confirm canvas { display: block; max-width: 100%; height: auto !important; }
+.axis .confirm-row { justify-self: stretch; display: flex; justify-content: space-around; align-items: center; gap: 12px; }
+.axis .confirm-row button { min-width: 0; flex: 0 1 auto; }
+.axis .confirm-row button {
+  margin: 0; padding: 8px 10px; border: 0; border-radius: 0; background: none;
+  cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.axis .confirm-row .confirm-yes { border: 3px solid var(--crt-ink); }
+.axis .confirm-row .confirm-no { border-bottom: 3px solid var(--crt-ink); }
+.axis .confirm-row button:active { background: var(--crt-ink); }
+.axis .confirm-row button:active canvas { filter: brightness(0); }
+.axis .key {
+  aspect-ratio: 1; display: grid; place-items: center; padding: 0; margin: 0;
+  border: 2px solid var(--key-line); border-radius: 0; background: var(--key-fill);
+  cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.axis .key canvas { display: block; image-rendering: pixelated; max-width: 78%; height: auto !important; }   /* a narrow key draws its letters smaller */
+.axis .key:active { background: var(--crt-ink); border-color: var(--crt-ink); }
+.axis .key:active canvas { filter: brightness(0); }
 .axis .dot {
   position: absolute; left: 50%; top: 81.5%; width: 30px; height: 30px; box-sizing: border-box;
   border: 1.5px solid var(--ring); border-radius: 50%;
@@ -80,16 +341,89 @@ html, body { height: 100%; margin: 0; background: var(--load-ground); overflow: 
   transform: translate(-50%, -50%);
   transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease, opacity 0.3s ease;
 }
+/* a puzzle's name, held on the couch: a label of the hint card's paper over it, in Cube OS */
+.axis .cube-tip {
+  position: absolute; left: 0; top: 0; z-index: 4; padding: 6px 12px 5px; white-space: nowrap; pointer-events: none;
+  font: calc(50px / 3)/1.2 "Cube OS", ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-synthesis: none;
+  background: var(--confirm-bg); color: var(--log-text); border: 2px solid var(--crt-ink); border-radius: 10px;
+  opacity: 0; transform: translate(-50%, calc(-100% + 6px)) scale(0.92); transition: opacity 0.15s ease, transform 0.22s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.axis .cube-tip.on { opacity: 1; transform: translate(-50%, -100%); }
+.axis.mac .cube-tip { box-shadow: 0 6px 16px var(--mac-shade); }
+/* the Crazy 3×3's dial (the Sidebar lab): a ring round the middle one, between it and the eight round it; a slide
+   along it, or any slide that starts inside it, turns the face toward the viewer */
+.axis .dial {
+  position: absolute; left: 50%; top: 81.5%; width: calc(var(--arm) * 1.24); height: calc(var(--arm) * 1.24); box-sizing: border-box;
+  border: 1.5px solid var(--ring); border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--ring-shade), inset 0 0 0 1px var(--ring-shade);
+  transform: translate(-50%, -50%); opacity: 0; pointer-events: none;
+  transition: border-color 0.18s ease, opacity 0.3s ease;
+}
+.axis.dialing .dial { opacity: 1; }
+.axis.two .dial { opacity: 0; }
+.axis .dial.on { border-color: var(--ring-on); }
 .axis .dot.aim { border-color: var(--ring-on); }
 .axis .dot.on { border-color: var(--ring-on); background: var(--ring-fill); transform: translate(-50%, -50%) scale(1.18); }
 .axis.busy .dot { opacity: 0.25; }
+/* once a mix is done, half a second on, the rings light up twice so they are noticed, and settle back (glowDots).
+   A ring lit as a lamp is: its line goes white-hot, a light fills it from the inside, and it spills out round it, a
+   bright edge close in and a wide soft one further out; each pulse comes up quickly and dies away slower. Every
+   frame lists the same five shadows in the same order, so each one fades rather than jumps. */
+.axis.dots-glow .dot { animation: axis-dot-glow 1.8s linear, axis-dot-swell 1.8s ease-in-out; }
+@keyframes axis-dot-glow {
+  0%, 100% {
+    border-color: var(--ring); background-color: rgba(var(--glow), 0);
+    box-shadow: 0 0 0 0 rgba(var(--glow), 0), 0 0 0 0 rgba(var(--glow), 0), 0 0 0 1px var(--ring-shade),
+      inset 0 0 0 0 rgba(var(--glow), 0), inset 0 0 0 1px var(--ring-shade);
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+  17% {
+    border-color: rgb(var(--glow-core)); background-color: rgba(var(--glow), 0.16);
+    box-shadow: 0 0 4px 1px rgba(var(--glow), 0.85), 0 0 16px 5px rgba(var(--glow), 0.32), 0 0 0 1px rgba(var(--glow), 0),
+      inset 0 0 8px 2px rgba(var(--glow), 0.55), inset 0 0 0 1px rgba(var(--glow), 0);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.4, 1);
+  }
+  39% {
+    border-color: var(--ring); background-color: rgba(var(--glow), 0.04);
+    box-shadow: 0 0 2px 0 rgba(var(--glow), 0.25), 0 0 8px 2px rgba(var(--glow), 0.08), 0 0 0 1px var(--ring-shade),
+      inset 0 0 4px 1px rgba(var(--glow), 0.15), inset 0 0 0 1px var(--ring-shade);
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+  61% {
+    border-color: rgb(var(--glow-core)); background-color: rgba(var(--glow), 0.16);
+    box-shadow: 0 0 4px 1px rgba(var(--glow), 0.85), 0 0 16px 5px rgba(var(--glow), 0.32), 0 0 0 1px rgba(var(--glow), 0),
+      inset 0 0 8px 2px rgba(var(--glow), 0.55), inset 0 0 0 1px rgba(var(--glow), 0);
+    animation-timing-function: cubic-bezier(0.25, 0.6, 0.35, 1);
+  }
+}
+@keyframes axis-dot-swell {
+  0%, 39%, 100% { transform: translate(-50%, -50%) scale(1); }
+  17%, 61% { transform: translate(-50%, -50%) scale(1.06); }
+}
+@media (prefers-reduced-motion: reduce) { .axis.dots-glow .dot { animation: axis-dot-glow 1.8s linear; } }
 .axis .dot[data-r="0"] { top: calc(81.5% - var(--arm)); }
 .axis .dot[data-r="2"] { top: calc(81.5% + var(--arm)); }
 .axis .dot[data-c="0"] { left: calc(50% - var(--arm)); }
 .axis .dot[data-c="2"] { left: calc(50% + var(--arm)); }
 /* the 2×2: only the four corners, drawn closer together */
-.axis.two .pad { --arm: clamp(34px, 5vh, 48px); }
+.axis.two .pad { --arm: clamp(30px, 4.4vh, 42px); }
 .axis.two .dot[data-r="1"], .axis.two .dot[data-c="1"] { opacity: 0; }
+/* the Square-1 (the Sidebar lab): two columns and three rows, the columns drawn closer together */
+.axis.sq-grid .dot[data-c="1"] { opacity: 0; }
+.axis.sq-grid .dot[data-c="0"] { left: calc(50% - var(--arm) * 0.55); }
+.axis.sq-grid .dot[data-c="2"] { left: calc(50% + var(--arm) * 0.55); }
+/* the 4×4's grid (the Sidebar lab): four rows, four columns, a little closer together */
+.axis .pad { --arm4: calc(var(--arm) * 0.7); }
+.axis .dot.d4, .axis.four .dot:not(.d4) { display: none; }
+.axis.four .dot.d4 { display: block; }
+.axis .dot.d4[data-r="0"] { top: calc(81.5% - 1.5 * var(--arm4)); }
+.axis .dot.d4[data-r="1"] { top: calc(81.5% - 0.5 * var(--arm4)); }
+.axis .dot.d4[data-r="2"] { top: calc(81.5% + 0.5 * var(--arm4)); }
+.axis .dot.d4[data-r="3"] { top: calc(81.5% + 1.5 * var(--arm4)); }
+.axis .dot.d4[data-c="0"] { left: calc(50% - 1.5 * var(--arm4)); }
+.axis .dot.d4[data-c="1"] { left: calc(50% - 0.5 * var(--arm4)); }
+.axis .dot.d4[data-c="2"] { left: calc(50% + 0.5 * var(--arm4)); }
+.axis .dot.d4[data-c="3"] { left: calc(50% + 1.5 * var(--arm4)); }        /* the Square-1 (the Sidebar lab): three rows (top, middle, bottom), two columns (its halves) */
 
 /* the loader: a black screen, a cube and a bar, in the page as it arrives, before any script. Only transforms move,
    so the browser keeps both going while the scene is being built; the scene then runs the bar to its end and
@@ -153,11 +487,10 @@ html, body { height: 100%; margin: 0; background: var(--load-ground); overflow: 
 /* The cube keeps turning under "reduce motion" too: it is small, it is the sign that the app is loading, and a
    still one reads as the app having stopped. */
 
-/* the install screen (lib/axis-cube/gate.ts): black, the cube of the home-screen icon where the loading cube will
-   be, a line that says how, and a button where the bar will be. It is in the page from the server and shows only
-   when the page's inline script has put axis-ask on <html>; the loader under it is held still until it goes.
-   The icon was drawn from the loading cube at 400 px to the edge on a 1024 px square, so at 2.56 edges wide it is
-   the loading cube's size. The steps sit midway between the cube and the button. */
+/* the install screen and the welcome (lib/axis-cube/gate.ts): the loader itself shows through, its cube in the
+   middle (held still while installing is asked), with a line under it and a button where the bar will be. It is in
+   the page from the server and shows only when the page's inline script has put axis-ask on <html>.
+   The steps sit midway between the cube and the button. */
 .axis-gate { display: none; }
 html.axis-ask .axis-gate {
   display: block; position: fixed; inset: 0; z-index: 11;
@@ -168,13 +501,13 @@ html.axis-ask .axis-gate {
 }
 html.axis-ask-out .axis-gate { opacity: 0; pointer-events: none; }
 html.axis-ask:not(.axis-ask-hello) .axis-loader .c, html.axis-ask:not(.axis-ask-hello) .axis-loader .o, html.axis-ask .axis-loader .track i { animation-play-state: paused; }
-/* The welcome is the loader itself, with the name and an OK where its bar will be: the screen in front lets it
+/* The welcome is the loader itself, with the name and Start where its bar will be: the screen in front lets it
    through, the loading cube is already turning in the middle, and the bar waits out of sight. When the welcome
-   goes, the bar comes up under the OK as it fades and runs out to the room. */
-html.axis-ask-hello .axis-gate { background: transparent; }
-html.axis-ask-hello .axis-gate .mark { display: none; }
+   goes, the bar comes up under Start as it fades and runs out to the room. Installing is asked the same way. */
+html.axis-ask .axis-gate { background: transparent; }
+.axis-gate .mark { display: none; }
 .axis-loader .bar { transition: opacity 0.2s ease; }
-html.axis-ask-hello .axis-loader .bar { opacity: 0; }
+html.axis-ask .axis-loader .bar { opacity: 0; }
 .axis-gate .mark {
   position: absolute; left: 50%; top: 50%;
   width: calc(var(--cube-edge) * 2.56); height: calc(var(--cube-edge) * 2.56);
@@ -188,21 +521,57 @@ html.axis-ask-hello .axis-loader .bar { opacity: 0; }
 }
 .axis-gate .how svg { flex: none; }
 html.axis-ask-ios .axis-gate .how.ios, html.axis-ask-android .axis-gate .how.android, html.axis-ask-hello .axis-gate .how.hello { display: flex; }
-/* the welcome's line is the app's name */
-.axis-gate .how.hello { font-size: 17px; font-weight: 600; letter-spacing: 0.06em; }
+/* the welcome's line is the app's name in the machine's letters, three times their size, on a title bar of stripes
+   as the iCube's windows have (a stripe a letter's pixel thick, a pixel apart) */
+.axis-gate .how.hello {
+  left: 50%; right: auto; width: min(calc(100% - 48px), 300px); height: 21px; transform: translate(-50%, -50%);
+  background: repeating-linear-gradient(to bottom, var(--load-ink) 0 3px, transparent 3px 6px);
+}
+.axis-gate .how.hello span { display: block; padding: 0 12px; background: var(--load-ground); box-shadow: 0 0 0 1px var(--load-ground); }   /* a pixel over the stripes' edges, so no seam shows on half pixels */
+.axis-gate svg.px { display: block; shape-rendering: crispEdges; }
 html.axis-ask-native .axis-gate .how.ios, html.axis-ask-native .axis-gate .how.android { display: none; }
 .axis-gate .ok {
   position: absolute; left: 50%; top: 75%; transform: translate(-50%, -50%);
+  display: grid; place-items: center;
   min-width: clamp(140px, 48vw, 220px); height: 48px; padding: 0 28px; box-sizing: border-box;
-  border: 1.5px solid var(--load-ink); border-radius: 24px;
+  border: 2px solid var(--load-ink); border-radius: 12px;
   background: var(--load-ground); color: var(--load-ink);
-  font: 600 16px/1 var(--font-body); letter-spacing: 0.02em;
+  box-shadow: 0 4px 0 var(--load-ink);                 /* the iCube's buttons stand on an ink lip */
+  outline: 3px solid var(--load-ink); outline-offset: 4px;   /* and the one to press has a ring round it */
   -webkit-appearance: none; appearance: none; cursor: pointer; touch-action: manipulation;
 }
-.axis-gate .ok:active { background: var(--load-ink); color: var(--load-ground); }
-.axis-gate .ok:focus-visible { outline: 2px solid var(--load-ink); outline-offset: 3px; }
+/* The button springs: it presses in under the finger and, let go, springs back past its size and settles, as a
+   damped spring does (overshoot 4%, settled in 0.7 s). The page's first script sets press and bounce
+   (lib/axis-cube/gate.ts), so it answers from the first paint; the motion is all transform, which runs off the
+   main thread, so it stays smooth while the room is being built behind. */
+.axis-gate .ok.press { background: var(--load-ink); color: var(--load-ground); animation: axis-ok-press 0.14s cubic-bezier(0.2, 0.8, 0.3, 1) forwards; }
+.axis-gate .ok.bounce { animation: axis-ok-bounce 0.7s linear; }
+@keyframes axis-ok-press {
+  from { transform: translate(-50%, -50%) scale(1); }
+  to { transform: translate(-50%, -50%) scale(0.88); }
+}
+@keyframes axis-ok-bounce {
+  0% { transform: translate(-50%, -50%) scale(0.88); }
+  6.25% { transform: translate(-50%, -50%) scale(0.9056); }
+  12.5% { transform: translate(-50%, -50%) scale(0.9599); }
+  18.75% { transform: translate(-50%, -50%) scale(1.0112); }
+  25% { transform: translate(-50%, -50%) scale(1.0401); }
+  31.25% { transform: translate(-50%, -50%) scale(1.043); }
+  37.5% { transform: translate(-50%, -50%) scale(1.0278); }
+  43.75% { transform: translate(-50%, -50%) scale(1.0068); }
+  50% { transform: translate(-50%, -50%) scale(0.9904); }
+  56.25% { transform: translate(-50%, -50%) scale(0.9836); }
+  62.5% { transform: translate(-50%, -50%) scale(0.9856); }
+  68.75% { transform: translate(-50%, -50%) scale(0.9927); }
+  75% { transform: translate(-50%, -50%) scale(1.0002); }
+  81.25% { transform: translate(-50%, -50%) scale(1.005); }
+  87.5% { transform: translate(-50%, -50%) scale(1.0061); }
+  93.75% { transform: translate(-50%, -50%) scale(1.0044); }
+  100% { transform: translate(-50%, -50%) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) { .axis-gate .ok.press, .axis-gate .ok.bounce { animation: none; } }
 .axis-gate .ok .instalar, .axis-gate .ok .hola, html.axis-ask-native .axis-gate .ok .listo, html.axis-ask-hello .axis-gate .ok .listo { display: none; }
-html.axis-ask-native .axis-gate .ok .instalar, html.axis-ask-hello .axis-gate .ok .hola { display: inline; }
+html.axis-ask-native .axis-gate .ok .instalar, html.axis-ask-hello .axis-gate .ok .hola { display: block; }
 
 .axis .fallback {
   position: absolute; inset: 0; display: grid; place-items: center; padding: 24px;
@@ -210,3 +579,223 @@ html.axis-ask-native .axis-gate .ok .instalar, html.axis-ask-hello .axis-gate .o
 }
 .axis .fallback[hidden] { display: none; }
 @media (prefers-reduced-motion: reduce) { .axis .dot, .axis .pad, .axis.play .pad { transition: none; } }
+
+/* The iCube (the app and the Side-B lab; the Sidebar lab keeps the screen's amber): the machine dressed as a friendly
+   old iCube. Cream paper and charcoal ink; windows with an ink line, rounded corners and a title bar of stripes; keys
+   and buttons stand on an ink lip that a press pushes them down onto. The pixel letters are drawn in paper and darkened to ink (--mac-letters) wherever they sit on
+   paper, so a pressed key, END, and the bars of a time show them in paper. On the screen, the scene draws the same:
+   a window of paper on a dark desktop. */
+.axis.mac {
+  --mac-paper: #ebe4d1;
+  --bee-yellow: #f2c21b;          /* the bee and its ring */
+  --mac-ink: #2a2b2f;
+  --mac-dim: #6f695d;
+  --mac-shade: rgba(0, 0, 0, 0.38);
+  --mac-letters: brightness(0.18);
+  --mac-stripes: repeating-linear-gradient(to bottom, var(--mac-ink) 0 2px, transparent 2px 4px);
+  --crt-ink: var(--mac-ink);
+  --key-line: var(--mac-ink);
+  --key-fill: rgba(42, 43, 47, 0.08);
+  --log-bg: var(--mac-paper);
+  --log-text: var(--mac-ink);
+  --log-dim: var(--mac-ink);   /* the list is one colour: ink on paper */
+  --log-input: #8b877c;        /* but what Marcos said, unfolded, is grey */
+  --confirm-bg: var(--mac-paper);
+  --confirm-dim: rgba(20, 20, 22, 0.4);
+  --pause-veil: rgba(16, 16, 18, 0.8);
+  --ring: rgba(235, 228, 209, 0.7);
+  --ring-on: var(--mac-paper);
+  --ring-fill: rgba(235, 228, 209, 0.2);
+  --ring-shade: rgba(42, 43, 47, 0.55);
+  --glow: 240, 234, 216;
+  --glow-core: 255, 252, 242;
+}
+/* a title bar: stripes across, the title on a clear patch in the middle */
+.axis.mac .mac-title {
+  display: flex; align-items: center; justify-content: center; height: 28px;
+  background: var(--mac-stripes) center / calc(100% - 14px) 14px no-repeat;
+  border-bottom: 2px solid var(--mac-ink);
+}
+.axis.mac .mac-title span { display: block; padding: 0 8px; background: var(--mac-paper); }
+.axis.mac .mac-title canvas { display: block; filter: var(--mac-letters); }
+/* the line at the top right and the version: boxes the scene draws; a soft shadow lifts them off the room */
+.axis.mac .hud, .axis.mac .ver canvas, .axis.mac .mute canvas { filter: drop-shadow(0 2px 6px var(--mac-shade)); }
+/* the list of changes: a sheet of paper with its title bar edge to edge, scrolling with the list */
+.axis.mac .log canvas { filter: var(--mac-letters); }
+/* its title bar roomier than a window's: taller, its stripes clear of the sheet's round corners, air under it */
+.axis.mac .log .log-title { height: 52px; margin: -28px -18px 24px; background-size: calc(100% - 44px) 14px; }
+.axis.mac .log-foot { border-top-color: var(--mac-ink); }
+.axis.mac .log-close {
+  border: 2px solid var(--mac-ink); border-radius: 10px; background: var(--mac-paper);
+  box-shadow: 0 3px 0 var(--mac-ink); transition: transform 0.06s ease, box-shadow 0.06s ease;
+}
+.axis.mac .log-close:active { background: var(--mac-ink); border-color: var(--mac-ink); transform: translateY(2px); box-shadow: 0 1px 0 var(--mac-ink); }
+.axis.mac .log-close:active canvas { filter: none; }
+/* the keyboard: a window of its own, INITIALS in its title bar; its radius is a key's plus the padding round them */
+.axis.mac .kb {
+  box-sizing: border-box; padding: 0 12px 15px; gap: 7px; overflow: hidden;
+  background: var(--mac-paper); border: 2px solid var(--mac-ink); border-radius: 18px;
+  box-shadow: 0 8px 22px var(--mac-shade);
+}
+.axis.mac .kb .mac-title { grid-column: 1 / -1; margin: 0 -12px 5px; }
+.axis.mac .key {
+  border: 2px solid var(--mac-ink); border-radius: 6px; background: var(--mac-paper);
+  box-shadow: 0 3px 0 var(--mac-ink); transition: transform 0.06s ease, box-shadow 0.06s ease;
+}
+.axis.mac .key canvas { filter: var(--mac-letters); }
+.axis.mac .key:active { background: var(--mac-ink); border-color: var(--mac-ink); transform: translateY(2px); box-shadow: 0 1px 0 var(--mac-ink); }
+.axis.mac .key:active canvas { filter: none; }
+.axis.mac .key.end { background: var(--mac-ink); }
+.axis.mac .key.end canvas { filter: none; }
+.axis.mac .key.end:active { background: var(--mac-paper); }
+.axis.mac .key.end:active canvas { filter: var(--mac-letters); }
+/* the entry while it is typed: a field of paper with the time on its ink bar; once it flies, only the bar goes */
+.axis.mac .entry-line {
+  padding: 8px 12px; gap: 6px;
+  background: var(--mac-paper); border: 2px solid var(--mac-ink); border-radius: 16px;
+  box-shadow: 0 8px 22px var(--mac-shade);
+}
+.axis.mac .entry-line .ini { filter: var(--mac-letters); }
+.axis.mac.crt.placing .entry-line { background: none; border-color: transparent; box-shadow: none; }
+/* the card that asks: a dialog, SAVE? in its title bar, the entry on an ink bar, YES the default with a ring round it */
+.axis.mac .confirm {
+  padding: 0 18px 22px; gap: 20px; overflow: hidden;
+  border: 2px solid var(--mac-ink); border-radius: 18px; background: var(--mac-paper);
+  box-shadow: 0 10px 28px var(--mac-shade);
+}
+.axis.mac .confirm .confirm-ask { order: -1; justify-self: stretch; margin: 0 -18px; }
+.axis.mac .confirm-head { margin-top: 2px; padding: 14px 8px; background: var(--mac-ink); border-radius: 8px; }
+.axis.mac .confirm-head canvas { filter: none; }
+.axis.mac .confirm-row button {
+  padding: 9px clamp(10px, 5vw, 20px); border: 2px solid var(--mac-ink); border-radius: 10px; background: var(--mac-paper);
+  box-shadow: 0 3px 0 var(--mac-ink); transition: transform 0.06s ease, box-shadow 0.06s ease;
+}
+.axis.mac .confirm-row .confirm-yes { outline: 3px solid var(--mac-ink); outline-offset: 3px; }
+.axis.mac .confirm-row button canvas { filter: var(--mac-letters); }
+.axis.mac .confirm-row button:active { background: var(--mac-ink); transform: translateY(2px); box-shadow: 0 1px 0 var(--mac-ink); }
+.axis.mac .confirm-row button:active canvas { filter: none; }
+/* YES, the one to press, is filled: ink with paper letters (as END is); pressed, it turns paper */
+.axis.mac .confirm-row .confirm-yes { background: var(--mac-ink); }
+.axis.mac .confirm-row .confirm-yes canvas { filter: none; }
+.axis.mac .confirm-row .confirm-yes:active { background: var(--mac-paper); }
+.axis.mac .confirm-row .confirm-yes:active canvas { filter: var(--mac-letters); }
+/* The first-time hint, over the room while a puzzle is first held: a box of paper over where the grid of rings is, a
+   little above its middle (the rings step aside while it is up), its words in Cube OS, and OK filled (the button to
+   press). The ground round it is clear, so the puzzle dipping toward the ottoman
+   shows, but it takes every touch until OK. */
+.axis .sit-wrap { position: absolute; inset: 0; border-radius: inherit; z-index: 3; pointer-events: none; }
+.axis .sit-wrap.open { pointer-events: auto; }
+.axis .lock-wrap.hold { pointer-events: auto; }        /* a locked puzzle in hand: no touch reaches it, even before its card is up */
+.axis .lock-wrap { touch-action: none; }               /* a pull down on it is the puzzle's, never the page's */
+.axis .sit-card {
+  position: absolute; left: 50%; top: 72%; width: min(calc(100% - 48px), 320px); box-sizing: border-box;
+  display: grid; justify-items: center; gap: 18px; padding: 22px 20px 24px;
+  font: calc(50px / 3)/1.45 "Cube OS", ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-synthesis: none; text-align: center;
+  background: var(--confirm-bg); color: var(--log-text); border: 2px solid var(--crt-ink); border-radius: 18px;
+  opacity: 0; transform: translate(-50%, calc(-50% + 24px)) scale(0.92);
+  transition: opacity 0.25s ease, transform 0.34s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.axis .sit-wrap.open .sit-card { opacity: 1; transform: translate(-50%, -50%); }
+.axis.sit .pad { opacity: 0; transition: opacity 0.25s ease; }
+.axis .sit-msg { margin: 0; white-space: pre-line; }
+.axis .sit-ok {
+  margin: 0; padding: 9px 26px; border: 2px solid var(--crt-ink); border-radius: 10px; background: var(--crt-ink);
+  cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.axis .sit-ok canvas { display: block; }
+.axis.mac .sit-card { box-shadow: 0 10px 28px var(--mac-shade); }
+.axis.mac .sit-ok { box-shadow: 0 3px 0 var(--mac-ink); outline: 3px solid var(--mac-ink); outline-offset: 3px; transition: transform 0.06s ease, box-shadow 0.06s ease; }
+.axis.mac .sit-ok:active { background: var(--mac-paper); transform: translateY(2px); box-shadow: 0 1px 0 var(--mac-ink); }
+.axis.mac .sit-ok:active canvas { filter: var(--mac-letters); }
+/* Telemetry's summary (stats/page.tsx): the iCube's paper and ink, a page that scrolls inside itself (the app's page
+   does not scroll), tables of numbers in a typewriter's letters, and the view as a grid of where spring-backs start */
+.tm {
+  --tm-paper: var(--load-ground);
+  --tm-ink: var(--load-ink);
+  --tm-line: rgba(42, 43, 47, 0.18);
+  --tm-warn: #b0412e;
+  --tm-lost: #2f6fa0;
+  position: fixed; inset: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; box-sizing: border-box;
+  padding: max(20px, env(safe-area-inset-top)) 16px max(40px, env(safe-area-inset-bottom));
+  background: var(--tm-paper); color: var(--tm-ink); font: 14px/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+.tm > * { max-width: 720px; margin-left: auto; margin-right: auto; }
+.tm-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 16px; padding-bottom: 10px; border-bottom: 2px solid var(--tm-ink); }
+.tm h1 { margin: 0; font-size: 16px; font-weight: 700; }
+.tm-head nav { display: flex; gap: 12px; }
+.tm-head a { color: inherit; }
+.tm-head a[aria-current] { padding: 0 6px; background: var(--tm-ink); color: var(--tm-paper); text-decoration: none; }
+.tm h2 { margin-top: 30px; margin-bottom: 6px; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+.tm-note { margin-top: 6px; margin-bottom: 10px; opacity: 0.8; }
+.tm-big { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-top: 16px; }
+.tm-big div { padding: 10px 12px; border: 2px solid var(--tm-ink); border-radius: 10px; }
+.tm-big b { display: block; font-size: 26px; line-height: 1.15; }
+.tm-big span { font-size: 12px; opacity: 0.8; }
+.tm table { width: 100%; margin-top: 8px; margin-bottom: 14px; border-collapse: collapse; font-size: 12.5px; }
+.tm th, .tm td { padding: 5px 4px; border-bottom: 1px solid var(--tm-line); font-weight: 400; text-align: right; white-space: nowrap; }
+.tm tbody th, .tm thead th:first-child { text-align: left; white-space: normal; }
+.tm thead th { opacity: 0.7; white-space: normal; vertical-align: bottom; }   /* a heading wraps, so a table never runs past the screen */
+.tm-hot { color: var(--tm-warn); font-weight: 700; }
+.tm-dim { opacity: 0.6; }
+.tm td.tm-wrap { white-space: normal; text-align: left; }
+.tm tr.tm-bug th, .tm tr.tm-bug td { color: var(--tm-warn); font-weight: 700; }
+.tm table.tm-log td { white-space: normal; }   /* a visit's log wraps its words, so it fits a phone */
+.tm table.tm-log td:nth-child(2), .tm table.tm-log td:nth-child(3), .tm table.tm-log th:nth-child(2), .tm table.tm-log th:nth-child(3) { text-align: left; }
+.tm a { color: inherit; }
+.tm-grid { display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: 4px; width: min(100%, 300px); aspect-ratio: 9 / 16; }
+.tm-cell {
+  display: grid; place-content: center; gap: 2px; text-align: center; font-size: 12px; border-radius: 8px; border: 1px solid var(--tm-line);
+  background: color-mix(in srgb, var(--tm-warn) calc(var(--k) * 70%), transparent);
+  box-shadow: inset 0 0 0 calc(var(--l) * 4px) var(--tm-lost);   /* a blue rim as thick as its share of the lost slides */
+}
+.tm-cell span { opacity: 0.75; }
+/* The bee (the app and the Sidebar, 2.6.5): a pixel bee at the lower right while a puzzle is in hand. A press leaves a dot where the finger
+   came down and lifts the bee from there in a round window of Cube OS's, a yellow ring round it growing from twelve
+   o'clock: held, all the way round (a report); let go, to three o'clock and back. The scene moves the bee itself and
+   the window with it (scene.js); the ring is the circle's dash, inside the window: 53 across its middle, less the rim (2), the air (8) and half the stroke (3). */
+.axis .bee {
+  position: absolute; right: 14px; bottom: 14px; z-index: 4; margin: 0; padding: 8px; border: 0; background: none; cursor: pointer;
+  opacity: 0; pointer-events: none; transition: opacity 0.25s ease; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
+  filter: drop-shadow(0 2px 6px var(--mac-shade));
+}
+.axis.play:not(.crt) .bee { opacity: 1; pointer-events: auto; }
+.axis .bee.lifted { z-index: 6; filter: none; }   /* up in its window, over it; the corner keeps only the dot */
+.axis .bee canvas { display: block; image-rendering: pixelated; }
+/* the dot: at the bee's home, under it (small enough to hide behind its black middle), seen once the bee is up */
+.axis .bee-dot {
+  position: absolute; left: 0; top: 0; z-index: 3; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; box-sizing: border-box;
+  border: 2px solid var(--mac-ink); border-radius: 50%; background: var(--bee-yellow); pointer-events: none; opacity: 0;
+}
+.axis.play:not(.crt) .bee-dot { opacity: 1; }
+.axis .bee-pod { position: absolute; left: 0; top: 0; z-index: 5; width: 106px; height: 106px; margin: -53px 0 0 -53px; pointer-events: none; display: none; opacity: 0; }
+.axis .bee-pod.on { display: block; }
+.axis .bee-pod .face {
+  position: absolute; inset: 0; display: grid; place-items: center; box-sizing: border-box;
+  border: 2px solid var(--mac-ink); border-radius: 50%; background: var(--mac-paper);
+  box-shadow: 0 4px 0 var(--mac-ink), 0 12px 28px var(--mac-shade);
+}
+.axis .bee-pod svg { position: absolute; inset: 0; width: 106px; height: 106px; overflow: visible; }
+.axis .bee-pod circle { fill: none; stroke: var(--bee-yellow); stroke-width: 6; stroke-linecap: round; }
+.axis .bee-pod.done circle { animation: bee-flash 0.6s ease; }
+.axis .bee.done canvas { animation: bee-wiggle 0.55s ease; }
+@keyframes bee-flash { 0%, 100% { opacity: 1; } 30% { opacity: 0.35; } 60% { opacity: 1; } 80% { opacity: 0.6; } }
+@keyframes bee-wiggle { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-12deg); } 40% { transform: rotate(10deg); } 60% { transform: rotate(-7deg); } 80% { transform: rotate(4deg); } }
+@media (prefers-reduced-motion: reduce) { .axis .bee.done canvas { animation: none; } }
+/* the bee's thanks: after a report, a small box at the lower middle in the hints' letters, for a moment */
+.axis .bee-thanks {
+  position: absolute; left: 64px; right: 64px; bottom: 26px; z-index: 6; width: fit-content; margin: 0 auto; box-sizing: border-box; padding: 9px 14px 10px; text-align: center;   /* centred, as clear of either side as the bee's corner is wide: on a narrow phone it takes two lines */
+  font: 14px/1.3 "Cube OS", ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-synthesis: none;
+  background: var(--confirm-bg); color: var(--log-text); border: 2px solid var(--crt-ink); border-radius: 12px;
+  opacity: 0; transform: translateY(10px); pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.3s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.axis .bee-thanks.on { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .axis .bee-thanks { transition: opacity 0.2s ease; transform: none; } }
+/* the bee's question, on a player's first report: a hint's card over everything, BUG and NOP side by side */
+.axis .bee-ask { z-index: 7; }
+.axis .bee-ask-row { display: flex; gap: 14px; }
+/* NOP: a light key, paper with its letters in ink, beside BUG's ink (2.6.6); pressed, it fills with ink, as BUG fills with paper */
+.axis.mac .sit-ok.light { background: var(--mac-paper); }
+.axis.mac .sit-ok.light canvas { filter: var(--mac-letters); }
+.axis.mac .sit-ok.light:active { background: var(--mac-ink); }
+.axis.mac .sit-ok.light:active canvas { filter: none; }

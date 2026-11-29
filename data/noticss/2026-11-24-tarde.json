@@ -1,0 +1,1253 @@
+{
+  "schemaVersion": 6,
+  "date": "2026-11-24",
+  "slot": "tarde",
+  "number": 5,
+  "generatedAt": "2026-11-25T04:43:06.988Z",
+  "isSample": false,
+  "weather": {
+    "place": "Cartago",
+    "tempC": 17,
+    "maxC": 26,
+    "minC": 13,
+    "code": 45,
+    "condition": "neblina",
+    "glyph": "cloud",
+    "cloudCover": 93,
+    "rainProb": 75,
+    "sunrise": "05:33",
+    "sunset": "17:11",
+    "rainHours": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      6,
+      14,
+      25,
+      44,
+      66,
+      75,
+      61,
+      35,
+      14,
+      7,
+      6
+    ],
+    "sky": [
+      "#21385a",
+      "#4c6287",
+      "#8592aa",
+      "#c6bcb0",
+      "#e6c59e"
+    ],
+    "source": {
+      "name": "Open-Meteo",
+      "url": "https://open-meteo.com/"
+    }
+  },
+  "indicators": [
+    {
+      "id": "usd_crc",
+      "label": "Dólar",
+      "value": "₡445,20",
+      "delta": null,
+      "unit": "CRC",
+      "note": "venta · BCCR",
+      "series": null,
+      "seriesNote": null
+    },
+    {
+      "id": "tba",
+      "label": "Tasa Básica",
+      "value": "3,56 %",
+      "delta": 0.01,
+      "unit": "%",
+      "note": "BCCR",
+      "series": [
+        3.55,
+        3.56
+      ],
+      "seriesNote": "BCCR, comunicado del 11 nov 2026: 3,55 % anterior y 3,56 % vigente desde el 12 nov"
+    },
+    {
+      "id": "contenedor",
+      "label": "Contenedor",
+      "value": "US$4.176",
+      "delta": -129,
+      "unit": "USD/40ft",
+      "note": "Drewry WCI",
+      "series": [
+        4305,
+        4176
+      ],
+      "seriesNote": "Drewry WCI, 12 y 19 nov 2026"
+    },
+    {
+      "id": "cemento",
+      "label": "Cemento",
+      "value": null,
+      "delta": null,
+      "unit": "índice",
+      "note": "INEC",
+      "series": null,
+      "seriesNote": null
+    },
+    {
+      "id": "acero",
+      "label": "Varilla",
+      "value": null,
+      "delta": null,
+      "unit": "índice",
+      "note": "INEC",
+      "series": null,
+      "seriesNote": null
+    }
+  ],
+  "subjects": [
+    {
+      "id": "presupuesto-extraordinario-sala-iv",
+      "category": "politica",
+      "scope": "cr",
+      "importance": 2,
+      "title": "PPSO aprueba en primer debate el presupuesto con recortes pese a la Sala IV",
+      "synopsis": "El PPSO aprobó con 30 votos, en primer debate, el presupuesto extraordinario con recortes al Poder Judicial, a seguridad y al FEES, pese a una medida cautelar de la Sala IV. Las fuentes no mencionan recortes a vivienda ni a infraestructura; para quien construye en Cartago, el efecto es de clima institucional. Vigilar el segundo debate del jueves 26, el Presupuesto 2027 antes del 29 y las partidas de MIVAH, BANHVI o MOPT.",
+      "image": {
+        "url": "https://images.hoy.cr/wp-content/uploads/2026/11/Fraccion-de-Pueblo-Soberano-en-el-Plenario-Legislativo-_Asamblea-Legislativa_.jpeg",
+        "color": "https://images.hoy.cr/wp-content/uploads/2026/11/Fraccion-de-Pueblo-Soberano-en-el-Plenario-Legislativo-_Asamblea-Legislativa_.jpeg",
+        "alt": "PPSO aprueba en primer debate el presupuesto con recortes pese a la Sala IV",
+        "credit": "CRHoy"
+      },
+      "snippets": [
+        {
+          "id": "presupuesto-extraordinario-sala-iv-voto",
+          "kind": "number",
+          "importance": 3,
+          "published": "2026-11-24",
+          "headline": "30 votos y tres recortes",
+          "body": "El Segundo Presupuesto Extraordinario 2026 recorta ₡13.105 millones al Poder Judicial, ₡12.923 millones a seguridad y ₡8.048 millones al FEES. El liberacionista Salvador Padilla también votó a favor.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "asamblea",
+            "presupuesto",
+            "fees"
+          ],
+          "source": {
+            "name": "CRHoy",
+            "url": "https://crhoy.com/nacionales/ppso-impone-presupuesto-extraordinario-con-recortes-al-poder-judicial-y-al-fees-sin-38-votos/"
+          }
+        },
+        {
+          "id": "presupuesto-extraordinario-sala-iv-cautelar",
+          "kind": "event",
+          "importance": 3,
+          "published": "2026-11-24",
+          "headline": "Cautelar frena solo la aprobación definitiva",
+          "body": "El magistrado Fernando Cruz ordenó suspender la discusión y la aprobación definitiva. Según la resolución, el primer debate no quedó suspendido.",
+          "why": "Explica por qué Yara Jiménez pudo llevar el proyecto a votación sin desacatar la medida.",
+          "image": {
+            "url": "https://teletica-static.ray.media/Files/Sizes/2025/9/24/sala-constitucional_35405246_760x520.png",
+            "color": "https://teletica-static.ray.media/Files/Sizes/2025/9/24/sala-constitucional_35405246_760x520.png",
+            "alt": "Cautelar frena solo la aprobación definitiva",
+            "credit": "Teletica"
+          },
+          "tags": [
+            "sala iv",
+            "asamblea"
+          ],
+          "source": {
+            "name": "Teletica",
+            "url": "https://www.teletica.com/politica/sala-iv-frena-en-seco-discusion-y-aprobacion-definitiva-de-recortes-a-presupuesto-de-2026_421739"
+          }
+        },
+        {
+          "id": "presupuesto-extraordinario-sala-iv-jueves",
+          "kind": "event",
+          "importance": 3,
+          "published": "2026-11-24",
+          "headline": "Segundo debate, el jueves 26",
+          "body": "El PPSO quiere votar el segundo debate el jueves 26 de noviembre por mayoría simple, pese al criterio de la Corte de que se requieren 38 votos.",
+          "why": "Es la votación que define el choque entre poderes esta semana.",
+          "image": null,
+          "tags": [
+            "asamblea",
+            "sala iv"
+          ],
+          "source": {
+            "name": "CRHoy",
+            "url": "https://crhoy.com/nacionales/ppso-impone-presupuesto-extraordinario-con-recortes-al-poder-judicial-y-al-fees-sin-38-votos/"
+          }
+        },
+        {
+          "id": "presupuesto-extraordinario-sala-iv-2027",
+          "kind": "event",
+          "importance": 2,
+          "published": "2026-11-24",
+          "headline": "Presupuesto 2027 vence el domingo 29",
+          "body": "El plazo para la aprobación definitiva del Presupuesto Nacional 2027 vence el 29 de noviembre. El 20 de noviembre, la Sala declaró inconstitucional un recorte de ₡8.048 millones al FEES incluido en ese proyecto.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "presupuesto 2027",
+            "fees"
+          ],
+          "source": {
+            "name": "Semanario Universidad",
+            "url": "https://semanariouniversidad.com/pais/presupuesto-extraordinario-que-recorta-%E2%82%A18-048-millones-a-universidades-publicas-debera-votarse-este-jueves/"
+          }
+        },
+        {
+          "id": "presupuesto-extraordinario-sala-iv-comisiones",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-24",
+          "headline": "Comisiones suspendidas martes y jueves",
+          "body": "La Asamblea canceló todas las comisiones del martes 24 y del jueves 26 para dedicar el Plenario al presupuesto extraordinario.",
+          "why": "Otros proyectos en comisión quedan frenados esta semana.",
+          "image": {
+            "url": "https://observador.cr/wp-content/uploads/2026/06/ASAMBLEAFAPUSC-scaled.jpg.webp",
+            "color": "https://observador.cr/wp-content/uploads/2026/06/ASAMBLEAFAPUSC-scaled.jpg.webp",
+            "alt": "Comisiones suspendidas martes y jueves",
+            "credit": "El Observador"
+          },
+          "tags": [
+            "asamblea",
+            "agenda"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": "https://observador.cr/asamblea-legislativa-cancelo-todas-las-comisiones-de-martes-y-jueves-por-discusion-de-presupuesto-extraordinario/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ormuz-petroleo-fletes",
+      "category": "geopolitica",
+      "scope": "mundo",
+      "importance": 2,
+      "title": "El Brent da la vuelta y cierra arriba de US$91 por Ormuz",
+      "synopsis": "El Brent bajaba en la mañana, pero cerró en US$91,40 (+2,27 %) tras reportes no confirmados de petroleros que chocaron con minas en Ormuz. Un solo incidente basta para mover el precio 2 % en una sesión, y eso pega en el diésel de la maquinaria y del flete. Vigilar la solicitud de precios de RECOPE para diciembre y si el Brent se sostiene arriba de US$90.",
+      "image": {
+        "url": "https://www.euribor.com.es/wp-content/uploads/2026/11/el-petroleo-cae-pese-a-los-petroleros-en.webp",
+        "color": "https://www.euribor.com.es/wp-content/uploads/2026/11/el-petroleo-cae-pese-a-los-petroleros-en.webp",
+        "alt": "El Brent da la vuelta y cierra arriba de US$91 por Ormuz",
+        "credit": "Euribor.com.es (datos de Reuters)"
+      },
+      "snippets": [
+        {
+          "id": "ormuz-petroleo-fletes-manana",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-11-24",
+          "headline": "En la mañana: US$89,11",
+          "body": "A las 08:00, hora de Europa central, el Brent estaba en US$89,11 (−0,29 %) y el WTI en US$79,99. Era la segunda caída seguida, cerca de mínimos de tres meses.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "brent",
+            "petróleo"
+          ],
+          "source": {
+            "name": "Euribor.com.es (datos de Reuters)",
+            "url": "https://www.euribor.com.es/2026/11/24/precio-petroleo-hoy-24-noviembre-2026/"
+          }
+        },
+        {
+          "id": "ormuz-petroleo-fletes-oferta",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-11-24",
+          "headline": "Libia e inventarios presionaban a la baja",
+          "body": "Libia reanudó sus envíos y los inventarios mundiales subieron en 52 millones de barriles.",
+          "why": "La mayor oferta explica por qué el mercado le resta peso al cierre de Ormuz.",
+          "image": null,
+          "tags": [
+            "petróleo",
+            "oferta"
+          ],
+          "source": {
+            "name": "Invezz",
+            "url": "https://invezz.com/es/noticias/2026/11/24/por-que-caen-los-precios-del-petroleo-pese-a-nuevos-ataques-en-el-estrecho-de-ormuz/"
+          }
+        },
+        {
+          "id": "ormuz-petroleo-fletes-cierre",
+          "kind": "number",
+          "importance": 3,
+          "published": "2026-11-24",
+          "headline": "Cierre: US$91,40, +2,27 %",
+          "body": "El Brent para entrega en enero subió US$2,03 frente a la liquidación anterior de US$89,37. EFE lo atribuye a nuevos ataques contra buques en Ormuz.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "brent",
+            "ormuz"
+          ],
+          "source": {
+            "name": "EFE vía Infobae",
+            "url": "https://www.infobae.com/america/agencias/2026/11/24/el-brent-sube-mas-de-2-y-supera-los-91-dolares-tras-nuevos-ataques-a-buques-en-ormuz/"
+          }
+        },
+        {
+          "id": "ormuz-petroleo-fletes-minas",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-11-24",
+          "headline": "Minas sin confirmar; Catar media",
+          "body": "La Guardia Revolucionaria dice que tres petroleros escoltados por EE. UU. chocaron con minas, algo que el Centro Conjunto de Información Marítima no ha confirmado. Irán ordenó reforzar el bloqueo y Catar busca reactivar el diálogo.",
+          "why": null,
+          "image": {
+            "url": "https://images.euronews.com/articles/stories/10/00/54/79/1200x675_cmsv2_d09bc77c-4395-5a65-8782-b47673e3e794-10005479.jpg",
+            "color": "https://images.euronews.com/articles/stories/10/00/54/79/1200x675_cmsv2_d09bc77c-4395-5a65-8782-b47673e3e794-10005479.jpg",
+            "alt": "Minas sin confirmar; Catar media",
+            "credit": "Euronews"
+          },
+          "tags": [
+            "ormuz",
+            "irán"
+          ],
+          "source": {
+            "name": "Euronews",
+            "url": "https://es.euronews.com/2026/11/24/iran-endurece-cierre-estrecho-ormuz-mientras-qatar-busca-retomar-dialogo"
+          }
+        },
+        {
+          "id": "ormuz-petroleo-fletes-recope",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-10-09",
+          "headline": "RECOPE ya había subido en noviembre",
+          "body": "RECOPE había anticipado alzas de ₡42 en la súper y ₡31 en el diésel para inicios de noviembre. Los montos finales no están verificados.",
+          "why": "La próxima solicitud, para diciembre, es la que tocaría el costo del diésel de obra.",
+          "image": null,
+          "tags": [
+            "recope",
+            "diésel"
+          ],
+          "source": {
+            "name": "Monumental",
+            "url": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "aranceles-eeuu-ronda",
+      "category": "geopolitica",
+      "scope": "mundo",
+      "importance": 2,
+      "title": "EE. UU. alista nuevos aranceles; el acero quedaría fuera",
+      "synopsis": "EE. UU. prepara aranceles más altos contra China, la UE, México y otras jurisdicciones por subsidios, y probablemente dejaría fuera el acero, el aluminio y los autos. La exclusión del acero reduce el riesgo directo en insumos, pero un golpe a exportadores y zonas francas podría restar demanda de vivienda de clase media alta en la GAM. Vigilar la lista oficial del USTR y si incluye a Costa Rica.",
+      "image": {
+        "url": "https://s.yimg.com/lo/mysterio/api/de5cef9e53260f7be2e4496a7267db759f9fdf90d1016221f7e035fa7b993d67/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fes%2Fel_economista_434%2F1fc44b872247f2b02caab67c1ec8058d",
+        "color": "https://s.yimg.com/lo/mysterio/api/de5cef9e53260f7be2e4496a7267db759f9fdf90d1016221f7e035fa7b993d67/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fes%2Fel_economista_434%2F1fc44b872247f2b02caab67c1ec8058d",
+        "alt": "EE. UU. alista nuevos aranceles; el acero quedaría fuera",
+        "credit": "Yahoo Noticias"
+      },
+      "snippets": [
+        {
+          "id": "aranceles-eeuu-ronda-alcance",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-11-24",
+          "headline": "China, UE y 14 jurisdicciones más",
+          "body": "Según fuentes citadas por The Wall Street Journal, EE. UU. alista aranceles más altos por exceso de capacidad industrial y subsidios. El acero, el aluminio y los autos probablemente quedarían excluidos porque ya tienen aranceles por seguridad nacional.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "aranceles",
+            "eeuu",
+            "acero"
+          ],
+          "source": {
+            "name": "Yahoo Noticias",
+            "url": "https://es-us.noticias.yahoo.com/trump-prepara-subida-aranceles-china-150947506.html"
+          }
+        },
+        {
+          "id": "aranceles-eeuu-ronda-cuando",
+          "kind": "event",
+          "importance": 2,
+          "published": "2026-11-24",
+          "headline": "Anuncio posible esta semana",
+          "body": "El anuncio podría llegar esta semana, después de que la Corte Suprema anulara en febrero de 2026 el primer paquete de aranceles de Trump.",
+          "why": null,
+          "image": {
+            "url": "https://assets.mdzol.com/social/1997577-d38b7ef215.jpg",
+            "color": "https://assets.mdzol.com/social/1997577-d38b7ef215.jpg",
+            "alt": "Anuncio posible esta semana",
+            "credit": "MDZ"
+          },
+          "tags": [
+            "aranceles",
+            "eeuu"
+          ],
+          "source": {
+            "name": "MDZ",
+            "url": "https://mdzol.com/mundo/2026/11/24/trump-prepara-nuevos-aranceles-contra-china-a-que-paises-afectarian-y-cuando-los-anunciaria-1997577.html"
+          }
+        },
+        {
+          "id": "aranceles-eeuu-ronda-mexico",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-24",
+          "headline": "México, en la lista",
+          "body": "México figuraría entre los países afectados. La medida llega cinco días después de la reunión entre Trump y Xi en Shenzhen, el 19 de noviembre.",
+          "why": null,
+          "image": {
+            "url": "https://www.elimparcial.com/resizer/v2/5NMWMFVHRFAOFHO225UFVQGVGY.png?auth=abadc9bd02d24c45f3cfc49e09c4322e3531b483467ee85b238f66447eaf9e97&smart=true&width=1200&height=630&quality=70",
+            "color": "https://www.elimparcial.com/resizer/v2/5NMWMFVHRFAOFHO225UFVQGVGY.png?auth=abadc9bd02d24c45f3cfc49e09c4322e3531b483467ee85b238f66447eaf9e97&smart=true&width=1200&height=630&quality=70",
+            "alt": "México, en la lista",
+            "credit": "El Imparcial"
+          },
+          "tags": [
+            "méxico",
+            "aranceles"
+          ],
+          "source": {
+            "name": "El Imparcial",
+            "url": "https://www.elimparcial.com/mundo/2026/11/24/cinco-dias-despues-de-reunirse-con-xi-jinping-en-china-trump-prepara-nuevos-aranceles-contra-mexico-china-y-otros-14-paises-por-los-subsidios-que-reciben-sus-industrias-una-medida-que-podria-encarecer-las-exportaciones-hacia-estados-unidos/"
+          }
+        },
+        {
+          "id": "aranceles-eeuu-ronda-cr",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-07-23",
+          "headline": "Costa Rica ya paga 12,5 %",
+          "body": "Desde julio, Costa Rica paga 12,5 % sobre ciertos bienes por la Sección 301; el café, la piña, el banano y el jugo de naranja siguen excluidos. Las notas de hoy no mencionan al país.",
+          "why": "Que no se mencione no confirma que Costa Rica quede fuera de la nueva ronda.",
+          "image": null,
+          "tags": [
+            "comex",
+            "sección 301"
+          ],
+          "source": {
+            "name": "Comex",
+            "url": "https://comex.go.cr/sala-de-prensa/comunicados/2026/julio/cp-3250-gobierno-de-los-estados-unidos-confirma-aranceles-para-60-econom%C3%ADas-incluida-costa-rica"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dolar-minimo",
+      "category": "economia",
+      "scope": "cr",
+      "importance": 2,
+      "title": "Dólar a ₡445,20, en niveles de 2004",
+      "synopsis": "La referencia del BCCR quedó en ₡445,20 en la venta, un nivel que no se veía desde agosto de 2004, por la temporada turística y los aguinaldos de empresas que ganan en dólares. Un colón fuerte abarata en colones la varilla y el acero importados, pero reduce en colones el precio de las propiedades cotizadas en dólares. Vigilar cuánto compra el BCCR en diciembre.",
+      "image": {
+        "url": "https://acontecer.co.cr/tipo-de-cambio/opengraph-image?8a1e84b001d12915",
+        "color": "https://acontecer.co.cr/tipo-de-cambio/opengraph-image?8a1e84b001d12915",
+        "alt": "Dólar a ₡445,20, en niveles de 2004",
+        "credit": "Acontecer"
+      },
+      "snippets": [
+        {
+          "id": "dolar-minimo-referencia",
+          "kind": "number",
+          "importance": 3,
+          "published": "2026-11-24",
+          "headline": "₡440,90 compra, ₡445,20 venta",
+          "body": "Es la referencia del BCCR para el 24 de noviembre. No se pudo confirmar si difiere del dato usado en la edición de la mañana.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "tipo de cambio",
+            "bccr"
+          ],
+          "source": {
+            "name": "Acontecer",
+            "url": "https://acontecer.co.cr/tipo-de-cambio"
+          }
+        },
+        {
+          "id": "dolar-minimo-causas",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-11-24",
+          "headline": "Turismo y aguinaldos en dólares",
+          "body": "Teletica ubica el nivel como el más bajo desde agosto de 2004 y lo atribuye a la temporada alta turística y a los aguinaldos de multinacionales y zonas francas.",
+          "why": "Son factores estacionales: la presión podría ceder después de diciembre.",
+          "image": {
+            "url": "https://teletica-static.ray.media/Files/Sizes/2026/11/25/dlar-vuelve-a-precios-que-no-se-vean-desde-2004_196642831_760x520.jpg",
+            "color": "https://teletica-static.ray.media/Files/Sizes/2026/11/25/dlar-vuelve-a-precios-que-no-se-vean-desde-2004_196642831_760x520.jpg",
+            "alt": "Turismo y aguinaldos en dólares",
+            "credit": "Teletica"
+          },
+          "tags": [
+            "tipo de cambio",
+            "zonas francas"
+          ],
+          "source": {
+            "name": "Teletica",
+            "url": "https://www.teletica.com/nacional/dolar-vuelve-a-precios-que-no-se-veian-desde-2004_421800"
+          }
+        },
+        {
+          "id": "dolar-minimo-bccr",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-11-24",
+          "headline": "BCCR compró unos US$300 millones",
+          "body": "La semana pasada, el Banco Central compró cerca de US$300 millones para frenar la apreciación del colón.",
+          "why": null,
+          "image": {
+            "url": "https://teletica-static.ray.media/Files/Sizes/2026/11/25/dlar-vuelve-a-precios-que-no-se-vean-desde-2004_196642831_760x520.jpg",
+            "color": "https://teletica-static.ray.media/Files/Sizes/2026/11/25/dlar-vuelve-a-precios-que-no-se-vean-desde-2004_196642831_760x520.jpg",
+            "alt": "BCCR compró unos US$300 millones",
+            "credit": "Teletica"
+          },
+          "tags": [
+            "bccr",
+            "intervención"
+          ],
+          "source": {
+            "name": "Teletica",
+            "url": "https://www.teletica.com/nacional/dolar-vuelve-a-precios-que-no-se-veian-desde-2004_421800"
+          }
+        },
+        {
+          "id": "dolar-minimo-previo",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-11-20",
+          "headline": "El 20 de noviembre: ₡448,34",
+          "body": "La UNED citaba ₡448,34 en la venta el 20 de noviembre.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "tipo de cambio"
+          ],
+          "source": {
+            "name": "Infobae",
+            "url": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "ccc-agenda-tramites",
+      "category": "construccion",
+      "scope": "cr",
+      "importance": 1,
+      "title": "CEFSA: construcción pesa 3,6 % del PIB",
+      "synopsis": "Nuevas coberturas del encuentro de la Cámara de la Construcción del 20 de noviembre suman datos de CEFSA: el sector representa el 3,6 % del PIB y genera unos 142.000 empleos directos. La inversión creció 24 % en el primer semestre y 37 % fuera de la GAM, un dato útil para dimensionar dónde se mueve la demanda. No hay hechos nuevos: solo vale si la edición de la mañana no traía estas cifras.",
+      "image": null,
+      "snippets": [
+        {
+          "id": "ccc-agenda-tramites-pib",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-11-24",
+          "headline": "3,6 % del PIB y 142.000 empleos",
+          "body": "Según el estudio de CEFSA citado en el encuentro, la construcción representa el 3,6 % del PIB y genera unos 142.000 empleos directos.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "cámara de la construcción",
+            "empleo"
+          ],
+          "source": {
+            "name": "Revista Vida y Éxito",
+            "url": null
+          }
+        },
+        {
+          "id": "ccc-agenda-tramites-inversion",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-11-24",
+          "headline": "Inversión: +24 %, y +37 % fuera de la GAM",
+          "body": "La inversión en construcción creció 24 % en el primer semestre y 37 % fuera de la Gran Área Metropolitana.",
+          "why": "Indica que el crecimiento es más fuerte fuera de la GAM.",
+          "image": null,
+          "tags": [
+            "inversión",
+            "gam"
+          ],
+          "source": {
+            "name": "Revista SUMMA",
+            "url": null
+          }
+        }
+      ]
+    }
+  ],
+  "suggestions": [
+    {
+      "id": "defensora-comision",
+      "category": "politica",
+      "scope": "cr",
+      "importance": 1,
+      "title": "Comisión investigará a la Defensora por visita al CACCO",
+      "synopsis": "La Asamblea formó una comisión especial para investigar a la Defensora Angie Cruickshank por su visita al CACCO del 13 de noviembre. Podría ser un paso previo a una destitución, aunque no implica que haya cometido una falta. Es contexto de tensión institucional sin efecto directo en vivienda; vigilar el calendario de la comisión.",
+      "image": {
+        "url": "https://www.infobae.com/resizer/v2/TY2HB6TNTRCALMHJ5XJ765CGOU.png?auth=65cd1a21e39769274b4d6978551a7d7aa331b4fe6d416c43037b3c4ef491c661&smart=true&width=1200&height=630&quality=85",
+        "color": "https://www.infobae.com/resizer/v2/TY2HB6TNTRCALMHJ5XJ765CGOU.png?auth=65cd1a21e39769274b4d6978551a7d7aa331b4fe6d416c43037b3c4ef491c661&smart=true&width=1200&height=630&quality=85",
+        "alt": "Comisión investigará a la Defensora por visita al CACCO",
+        "credit": "Infobae"
+      },
+      "snippets": [
+        {
+          "id": "defensora-comision-acuerdo",
+          "kind": "event",
+          "importance": 1,
+          "published": "2026-11-24",
+          "headline": "Acuerdo 7139-26-27",
+          "body": "Con el acuerdo 7139-26-27 se creó la comisión especial por la visita de Cruickshank al CACCO el 13 de noviembre.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "asamblea",
+            "defensoría"
+          ],
+          "source": {
+            "name": "Infobae",
+            "url": "https://www.infobae.com/costa-rica/2026/11/24/asamblea-legislativa-de-costa-rica-conforma-comision-para-investigar-a-defensora-de-los-habitantes-tras-polemica-visita-al-cacco/"
+          }
+        },
+        {
+          "id": "defensora-comision-alcance",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-24",
+          "headline": "Posible antesala de destitución",
+          "body": "La comisión podría ser un paso previo a una destitución, pero su creación no implica que haya cometido una falta.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "defensoría"
+          ],
+          "source": {
+            "name": "Infobae",
+            "url": "https://www.infobae.com/costa-rica/2026/11/24/asamblea-legislativa-de-costa-rica-conforma-comision-para-investigar-a-defensora-de-los-habitantes-tras-polemica-visita-al-cacco/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tam-comision-financiamiento",
+      "category": "politica",
+      "scope": "cr",
+      "importance": 1,
+      "title": "Diputados citan a Juan Carlos Tam por financiamiento del PPSO",
+      "synopsis": "Una comisión legislativa convocó a Juan Carlos Tam, detenido con fines de extradición a EE. UU., para investigar posibles vínculos con el financiamiento de campaña del PPSO. Suma presión política sobre el oficialismo en una semana de choque con la Sala IV. Vigilar si comparece y qué declara.",
+      "image": {
+        "url": "https://www.infobae.com/resizer/v2/LM72G4AM4BAZRHRZ3KLYMJZZDA.png?auth=4cba4200f83646b507264d6ca213e869d44ee7249a8d68f88f91009a873f4f48&smart=true&width=1200&height=630&quality=85",
+        "color": "https://www.infobae.com/resizer/v2/LM72G4AM4BAZRHRZ3KLYMJZZDA.png?auth=4cba4200f83646b507264d6ca213e869d44ee7249a8d68f88f91009a873f4f48&smart=true&width=1200&height=630&quality=85",
+        "alt": "Diputados citan a Juan Carlos Tam por financiamiento del PPSO",
+        "credit": "Infobae"
+      },
+      "snippets": [
+        {
+          "id": "tam-comision-financiamiento-convocatoria",
+          "kind": "event",
+          "importance": 1,
+          "published": "2026-11-24",
+          "headline": "Convocatoria aprobada",
+          "body": "Los diputados aprobaron convocar a Tam, detenido para su extradición a EE. UU., en la investigación sobre el financiamiento de campaña del PPSO.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "asamblea",
+            "ppso"
+          ],
+          "source": {
+            "name": "Infobae",
+            "url": "https://www.infobae.com/costa-rica/2026/11/24/diputados-aprueban-convocar-a-extraditable-juan-carlos-tam-para-investigar-posibles-vinculos-con-partido-oficialista-de-costa-rica/"
+          }
+        },
+        {
+          "id": "tam-comision-financiamiento-villalobos",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-24",
+          "headline": "La impulsó un oficialista",
+          "body": "La convocatoria la promovió el diputado oficialista José Miguel Villalobos.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "ppso"
+          ],
+          "source": {
+            "name": "Infobae",
+            "url": "https://www.infobae.com/costa-rica/2026/11/24/diputados-aprueban-convocar-a-extraditable-juan-carlos-tam-para-investigar-posibles-vinculos-con-partido-oficialista-de-costa-rica/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cierre-gobernacion",
+      "category": "politica",
+      "scope": "cr",
+      "importance": 1,
+      "title": "Se oficializa el cierre de Gobernación y Policía",
+      "synopsis": "La ley que cierra el Ministerio de Gobernación y Policía se publicó en La Gaceta el 17 de noviembre. Es reorganización del Estado sin efecto directo en trámites de construcción. Vigilar a dónde se trasladan sus funciones y la propuesta del Frente Amplio de excluir al INCOFER de la regla fiscal.",
+      "image": {
+        "url": "https://acontecer.co.cr/wp-content/uploads/2026/06/ACONTECER-MATUTINO.webp",
+        "color": "https://acontecer.co.cr/wp-content/uploads/2026/06/ACONTECER-MATUTINO.webp",
+        "alt": "Se oficializa el cierre de Gobernación y Policía",
+        "credit": "Acontecer Matutino"
+      },
+      "snippets": [
+        {
+          "id": "cierre-gobernacion-gaceta",
+          "kind": "event",
+          "importance": 1,
+          "published": "2026-11-24",
+          "headline": "Publicada el 17 de noviembre",
+          "body": "La ley de cierre del Ministerio de Gobernación y Policía salió en La Gaceta el 17 de noviembre.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "gaceta",
+            "estado"
+          ],
+          "source": {
+            "name": "Acontecer Matutino",
+            "url": "https://acontecer.co.cr/acontecer-matutino/acontecer-matutino-martes-24-de-noviembre-de-2026"
+          }
+        },
+        {
+          "id": "cierre-gobernacion-incofer",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-24",
+          "headline": "FA propone sacar al INCOFER de la regla fiscal",
+          "body": "El mismo boletín menciona, solo como titular, que el Frente Amplio propone excluir al INCOFER de la regla fiscal.",
+          "why": "Una excepción así afectaría la inversión en tren, relevante para la conexión con Cartago.",
+          "image": null,
+          "tags": [
+            "incofer",
+            "regla fiscal"
+          ],
+          "source": {
+            "name": "Acontecer Matutino",
+            "url": "https://acontecer.co.cr/acontecer-matutino/acontecer-matutino-martes-24-de-noviembre-de-2026"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fitch-bb-plus",
+      "category": "economia",
+      "scope": "cr",
+      "importance": 2,
+      "title": "Fitch sube a Costa Rica a BB+, a un escalón del grado de inversión",
+      "synopsis": "Fitch subió la calificación del país de BB a BB+ con perspectiva estable, a un escalón del grado de inversión. Una mejor nota tiende a abaratar el financiamiento externo y, con el tiempo, el crédito local. Fitch advierte por la recaudación débil y las trabas legislativas al financiamiento externo; vigilar ambos frentes.",
+      "image": {
+        "url": "https://www.diarioextra.com/wp-content/uploads/social-images/1508442-ef79a1acd5e58a0dd4ebafec705ab5d81b665c5b289a2182362b53ec0e6f2202.jpg",
+        "color": "https://www.diarioextra.com/wp-content/uploads/social-images/1508442-ef79a1acd5e58a0dd4ebafec705ab5d81b665c5b289a2182362b53ec0e6f2202.jpg",
+        "alt": "Fitch sube a Costa Rica a BB+, a un escalón del grado de inversión",
+        "credit": "Diario Extra"
+      },
+      "snippets": [
+        {
+          "id": "fitch-bb-plus-calificacion",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-11-18",
+          "headline": "De BB a BB+, perspectiva estable",
+          "body": "Fitch elevó la calificación soberana y advirtió por la recaudación débil y las trabas al financiamiento externo.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "fitch",
+            "calificación"
+          ],
+          "source": {
+            "name": "Diario Extra",
+            "url": "https://www.diarioextra.com/noticia/fitch-advierte-deterioro-fiscal-y-trabas-legislativas-para-financiamiento-externo/"
+          }
+        },
+        {
+          "id": "fitch-bb-plus-reservas",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-11-18",
+          "headline": "Reservas sobre US$20.400 millones",
+          "body": "Las reservas internacionales superan los US$20.400 millones.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "reservas",
+            "bccr"
+          ],
+          "source": {
+            "name": "Diario Extra",
+            "url": "https://www.diarioextra.com/noticia/fitch-advierte-deterioro-fiscal-y-trabas-legislativas-para-financiamiento-externo/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ingresos-tributarios-caen",
+      "category": "economia",
+      "scope": "cr",
+      "importance": 1,
+      "title": "Ingresos tributarios caen 0,3 % y el gasto sube 2,6 %",
+      "synopsis": "Entre enero y septiembre, los ingresos tributarios cayeron 0,3 % y el gasto subió 2,6 %, con un déficit financiero de 2,4 % del PIB. La presión fiscal puede traducirse en recortes a inversión pública y en presión sobre las tasas. Vigilar los ajustes de Hacienda para cerrar 2026.",
+      "image": {
+        "url": "https://www.elfinancierocr.com/resizer/v2/JDLEG5F2ARCS3OSB23PSADRQYM.jpg?smart=true&auth=9e460561daba2f7c991b6e15f94782c0250cd3e86261c6da2cca317c69a01089&width=1440",
+        "color": "https://www.elfinancierocr.com/resizer/v2/JDLEG5F2ARCS3OSB23PSADRQYM.jpg?smart=true&auth=9e460561daba2f7c991b6e15f94782c0250cd3e86261c6da2cca317c69a01089&width=1440",
+        "alt": "Ingresos tributarios caen 0,3 % y el gasto sube 2,6 %",
+        "credit": "El Financiero"
+      },
+      "snippets": [
+        {
+          "id": "ingresos-tributarios-caen-cifras",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-11-11",
+          "headline": "−0,3 % ingresos, +2,6 % gasto",
+          "body": "Los ingresos tributarios cayeron 0,3 % entre enero y septiembre, mientras el gasto creció 2,6 %.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "hacienda",
+            "fiscal"
+          ],
+          "source": {
+            "name": "El Financiero",
+            "url": "https://www.elfinancierocr.com/finanzas/ingresos-tributarios-caen-y-el-gasto-crece-se/2DCGUQPBXBBMJFHFTY4BGCXRW4/story/"
+          }
+        },
+        {
+          "id": "ingresos-tributarios-caen-deficit",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-11-11",
+          "headline": "Déficit de 2,4 % del PIB",
+          "body": "El déficit financiero acumulado a septiembre llegó a 2,4 % del PIB.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "déficit"
+          ],
+          "source": {
+            "name": "El Financiero",
+            "url": "https://www.elfinancierocr.com/finanzas/ingresos-tributarios-caen-y-el-gasto-crece-se/2DCGUQPBXBBMJFHFTY4BGCXRW4/story/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "inflacion-octubre",
+      "category": "economia",
+      "scope": "cr",
+      "importance": 2,
+      "title": "Inflación de octubre: 0,55 % interanual",
+      "synopsis": "La inflación de octubre fue de 0,55 % interanual y 0,39 % mensual, el segundo mes positivo tras 16 meses negativos, empujada por combustibles y transporte. Si los precios siguen subiendo, se reduce el margen para que las tasas de crédito hipotecario bajen. Vigilar el dato de noviembre y el efecto del alza de RECOPE.",
+      "image": {
+        "url": "https://www.infobae.com/resizer/v2/FFCDQGXKHNFMTL3JMYJACSSIIY.png?auth=a22ff5a087fa25fc572b3cde4c148e239d4bd0b01c419118789cdd3eba00e109&smart=true&width=1200&height=630&quality=85",
+        "color": "https://www.infobae.com/resizer/v2/FFCDQGXKHNFMTL3JMYJACSSIIY.png?auth=a22ff5a087fa25fc572b3cde4c148e239d4bd0b01c419118789cdd3eba00e109&smart=true&width=1200&height=630&quality=85",
+        "alt": "Inflación de octubre: 0,55 % interanual",
+        "credit": "Infobae"
+      },
+      "snippets": [
+        {
+          "id": "inflacion-octubre-dato",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-11-08",
+          "headline": "0,55 % anual, 0,39 % mensual",
+          "body": "Es el segundo mes con inflación positiva, después de 16 meses de variaciones negativas.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "inflación",
+            "inec"
+          ],
+          "source": {
+            "name": "Infobae",
+            "url": "https://www.infobae.com/costa-rica/2026/11/08/costa-rica-vuelve-a-registrar-subidas-de-precios-despues-de-mas-de-un-ano-de-bajas/"
+          }
+        },
+        {
+          "id": "inflacion-octubre-causas",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-08",
+          "headline": "Combustibles y transporte, al frente",
+          "body": "El alza la empujaron sobre todo los combustibles y el transporte.",
+          "why": "El mismo canal que el petróleo usa para encarecer los fletes de materiales.",
+          "image": null,
+          "tags": [
+            "combustibles"
+          ],
+          "source": {
+            "name": "Infobae",
+            "url": "https://www.infobae.com/costa-rica/2026/11/08/costa-rica-vuelve-a-registrar-subidas-de-precios-despues-de-mas-de-un-ano-de-bajas/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "uned-proyeccion-cierre",
+      "category": "economia",
+      "scope": "cr",
+      "importance": 1,
+      "title": "UNED proyecta tasas estables y dólar bajo ₡450 al cierre",
+      "synopsis": "La UNED proyecta un cierre de año estable, con la tasa de política monetaria en 3,00 %, la Tasa Básica Pasiva en 3,56 % y el dólar por debajo de ₡450. Un escenario de tasas quietas da previsibilidad al financiamiento de compradores. Vigilar si la inflación al alza cambia esa lectura.",
+      "image": {
+        "url": "https://www.infobae.com/resizer/v2/TAWTWVSBHRBETAMZCHYSTAFNPE.png?auth=52cd3d5af2d5c6e63d98f27024470cb6b5757b34efbf3293ce78b739e7816252&smart=true&width=1200&height=630&quality=85",
+        "color": "https://www.infobae.com/resizer/v2/TAWTWVSBHRBETAMZCHYSTAFNPE.png?auth=52cd3d5af2d5c6e63d98f27024470cb6b5757b34efbf3293ce78b739e7816252&smart=true&width=1200&height=630&quality=85",
+        "alt": "UNED proyecta tasas estables y dólar bajo ₡450 al cierre",
+        "credit": "Infobae"
+      },
+      "snippets": [
+        {
+          "id": "uned-proyeccion-cierre-tpm",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-11-20",
+          "headline": "TPM en 3,00 %",
+          "body": "La proyección de la UNED usa una tasa de política monetaria de 3,00 %.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "tasas",
+            "bccr"
+          ],
+          "source": {
+            "name": "Infobae",
+            "url": "https://www.infobae.com/costa-rica/2026/11/20/dolar-por-debajo-de-450-y-tasas-de-interes-estables-uned-anticipa-como-cerrara-la-economia-de-costa-rica-en-2026/"
+          }
+        },
+        {
+          "id": "uned-proyeccion-cierre-tbp",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-11-20",
+          "headline": "TBP de 3,56 % y dólar bajo ₡450",
+          "body": "Supone una Tasa Básica Pasiva de 3,56 % y un tipo de cambio por debajo de ₡450.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "tasa básica",
+            "tipo de cambio"
+          ],
+          "source": {
+            "name": "Infobae",
+            "url": "https://www.infobae.com/costa-rica/2026/11/20/dolar-por-debajo-de-450-y-tasas-de-interes-estables-uned-anticipa-como-cerrara-la-economia-de-costa-rica-en-2026/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "deficit-comercial-t3",
+      "category": "economia",
+      "scope": "cr",
+      "importance": 1,
+      "title": "Déficit comercial casi se quintuplica en el tercer trimestre",
+      "synopsis": "El déficit comercial de bienes pasó de US$197,78 millones a US$948,94 millones en el tercer trimestre, con exportaciones 9,8 % más bajas. Un sector exportador más débil puede enfriar el empleo que sostiene la demanda de vivienda. Vigilar el efecto de los nuevos aranceles de EE. UU.",
+      "image": {
+        "url": "https://img.delfino.cr/wp-content/uploads/2024/05/comercio-internacional-e1564848307274.jpg?w=1536",
+        "color": "https://img.delfino.cr/wp-content/uploads/2024/05/comercio-internacional-e1564848307274.jpg?w=1536",
+        "alt": "Déficit comercial casi se quintuplica en el tercer trimestre",
+        "credit": "Delfino"
+      },
+      "snippets": [
+        {
+          "id": "deficit-comercial-t3-cifra",
+          "kind": "number",
+          "importance": 1,
+          "published": null,
+          "headline": "De US$197,78 a US$948,94 millones",
+          "body": "El déficit comercial de bienes casi se quintuplicó en el tercer trimestre de 2026 (nota de mediados de noviembre).",
+          "why": null,
+          "image": null,
+          "tags": [
+            "comercio exterior"
+          ],
+          "source": {
+            "name": "Delfino",
+            "url": "https://delfino.cr/2026/11/deficit-comercial-de-costa-rica-casi-se-quintuplico-en-el-tercer-trimestre-de-2026"
+          }
+        },
+        {
+          "id": "deficit-comercial-t3-exportaciones",
+          "kind": "number",
+          "importance": 1,
+          "published": null,
+          "headline": "Exportaciones −9,8 %",
+          "body": "Las exportaciones de bienes cayeron 9,8 % en el periodo.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "exportaciones"
+          ],
+          "source": {
+            "name": "Delfino",
+            "url": "https://delfino.cr/2026/11/deficit-comercial-de-costa-rica-casi-se-quintuplico-en-el-tercer-trimestre-de-2026"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fletes-drewry",
+      "category": "geopolitica",
+      "scope": "mundo",
+      "importance": 1,
+      "title": "Fletes de contenedor bajan dos semanas seguidas",
+      "synopsis": "El índice Drewry WCI cayó a US$4.176 por contenedor de 40 pies el 19 de noviembre, su segunda baja semanal. Aun así, sigue cerca de 63 % por encima de enero, lo que mantiene caro el flete de materiales importados. El próximo dato sale el jueves 26.",
+      "image": null,
+      "snippets": [
+        {
+          "id": "fletes-drewry-semanas",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-11-19",
+          "headline": "US$4.305 y luego US$4.176",
+          "body": "El índice bajó 2 %, a US$4.305, el 12 de noviembre y 3 %, a US$4.176, el 19 de noviembre.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "fletes",
+            "drewry"
+          ],
+          "source": {
+            "name": "Drewry",
+            "url": "https://www.drewry.co.uk/trackers-and-indices/latest-trackers-and-indices"
+          }
+        },
+        {
+          "id": "fletes-drewry-enero",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-01-14",
+          "headline": "En enero: US$2.557",
+          "body": "En enero, el índice estaba en US$2.557; el nivel actual es cerca de 63 % más alto, según cálculo propio.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "fletes"
+          ],
+          "source": {
+            "name": "Cyprus Shipping News",
+            "url": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "mercurio-rio-san-juan",
+      "category": "geopolitica",
+      "scope": "cr",
+      "importance": 1,
+      "title": "Mercurio y cianuro de la minería ilegal amenazan el río San Juan",
+      "synopsis": "La contaminación por mercurio y cianuro de la minería ilegal en el río San Juan es un tema regional con Nicaragua. En agosto, la Asamblea aprobó en primer debate tipificar la minería ilegal como crimen organizado. No tiene efecto directo en Cartago; vigilar el segundo debate de esa reforma.",
+      "image": {
+        "url": "https://confidencial.digital/wp-content/uploads/2026/02/Rio-San-Juan.jpg",
+        "color": "https://confidencial.digital/wp-content/uploads/2026/02/Rio-San-Juan.jpg",
+        "alt": "Mercurio y cianuro de la minería ilegal amenazan el río San Juan",
+        "credit": "Confidencial"
+      },
+      "snippets": [
+        {
+          "id": "mercurio-rio-san-juan-contaminacion",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-24",
+          "headline": "Amenaza regional",
+          "body": "El mercurio y el cianuro de la minería ilegal amenazan el río San Juan, compartido con Nicaragua.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "ambiente",
+            "nicaragua"
+          ],
+          "source": {
+            "name": "Confidencial",
+            "url": "https://confidencial.digital/noticias/contaminacion-por-mercurio-y-cianuro-amenaza-al-rio-san-juan"
+          }
+        },
+        {
+          "id": "mercurio-rio-san-juan-ley",
+          "kind": "event",
+          "importance": 1,
+          "published": "2026-11-24",
+          "headline": "Primer debate en agosto",
+          "body": "En agosto, la Asamblea aprobó en primer debate tipificar la minería ilegal como crimen organizado.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "asamblea",
+            "minería"
+          ],
+          "source": {
+            "name": "Confidencial",
+            "url": "https://confidencial.digital/noticias/contaminacion-por-mercurio-y-cianuro-amenaza-al-rio-san-juan"
+          }
+        }
+      ]
+    },
+    {
+      "id": "inec-obras-2025",
+      "category": "construccion",
+      "scope": "cr",
+      "importance": 1,
+      "title": "INEC: 43.728 obras en 2025, un 5,6 % más",
+      "synopsis": "El INEC registró 43.728 obras en 2025, un 5,6 % más que en 2024 y la segunda cifra más alta de la década, solo detrás de 2022. Confirma un ciclo de actividad alto que compite por mano de obra y materiales. Vigilar si 2026 sostiene el ritmo.",
+      "image": {
+        "url": "https://crc891.com/wp-content/uploads/2026/11/Construccion-1.jpeg",
+        "color": "https://crc891.com/wp-content/uploads/2026/11/Construccion-1.jpeg",
+        "alt": "INEC: 43.728 obras en 2025, un 5,6 % más",
+        "credit": "CRC 891"
+      },
+      "snippets": [
+        {
+          "id": "inec-obras-2025-total",
+          "kind": "number",
+          "importance": 1,
+          "published": null,
+          "headline": "43.728 obras, +5,6 %",
+          "body": "El INEC contabilizó 43.728 obras en 2025, un 5,6 % más que en 2024 (nota de mediados de noviembre).",
+          "why": null,
+          "image": null,
+          "tags": [
+            "inec",
+            "construcción"
+          ],
+          "source": {
+            "name": "CRC 891",
+            "url": "https://crc891.com/nacionales/construccion-toma-impulso-costa-rica-registro-mas-de-43-700-obras-en-2025-segun-el-inec"
+          }
+        },
+        {
+          "id": "inec-obras-2025-decada",
+          "kind": "fact",
+          "importance": 1,
+          "published": null,
+          "headline": "Segunda mejor de la década",
+          "body": "Solo 2022 superó la cifra de obras de 2025 en la década.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "inec"
+          ],
+          "source": {
+            "name": "CRC 891",
+            "url": "https://crc891.com/nacionales/construccion-toma-impulso-costa-rica-registro-mas-de-43-700-obras-en-2025-segun-el-inec"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cfia-intencion-construccion",
+      "category": "construccion",
+      "scope": "cr",
+      "importance": 2,
+      "title": "CFIA: intención de construcción crece 12,8 % a septiembre",
+      "synopsis": "El CFIA reporta 8,32 millones de m² tramitados entre enero y septiembre, un 12,8 % más; la obra habitacional suma 2,70 millones de m². Heredia central creció 201,9 %, pero la nota no trae cifras de Cartago, lo que limita la comparación con la competencia local. Vigilar el reporte de octubre y el desglose por cantón.",
+      "image": {
+        "url": "https://img.delfino.cr/wp-content/uploads/2026/08/staplerworldtv2-construction-site-6747104_1920.jpg?w=1536",
+        "color": "https://img.delfino.cr/wp-content/uploads/2026/08/staplerworldtv2-construction-site-6747104_1920.jpg?w=1536",
+        "alt": "CFIA: intención de construcción crece 12,8 % a septiembre",
+        "credit": "Delfino"
+      },
+      "snippets": [
+        {
+          "id": "cfia-intencion-construccion-total",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-10-26",
+          "headline": "8,32 millones de m², +12,8 %",
+          "body": "La intención de construcción de enero a septiembre llegó a 8,32 millones de m²; la habitacional suma 2,70 millones de m² (32,5 %).",
+          "why": null,
+          "image": null,
+          "tags": [
+            "cfia",
+            "vivienda"
+          ],
+          "source": {
+            "name": "Delfino",
+            "url": "https://delfino.cr/2026/10/cfia-reporta-que-la-intencion-de-construccion-crecio-128-durante-los-primeros-nueve-meses-de-2026"
+          }
+        },
+        {
+          "id": "cfia-intencion-construccion-heredia",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-10-26",
+          "headline": "Heredia central: +201,9 %",
+          "body": "Heredia central registró un crecimiento de 201,9 %. La nota no da datos de Cartago.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "cfia",
+            "heredia"
+          ],
+          "source": {
+            "name": "Delfino",
+            "url": "https://delfino.cr/2026/10/cfia-reporta-que-la-intencion-de-construccion-crecio-128-durante-los-primeros-nueve-meses-de-2026"
+          }
+        }
+      ]
+    },
+    {
+      "id": "banhvi-450000-bonos",
+      "category": "construccion",
+      "scope": "cr",
+      "importance": 1,
+      "title": "BANHVI llega a 450.000 bonos de vivienda en 40 años",
+      "synopsis": "El BANHVI entregó el bono de vivienda número 450.000 en sus 40 años. Una de cada cuatro viviendas del país se construyó o mejoró con ese subsidio, lo que muestra su peso en el segmento de interés social. Vigilar si el presupuesto 2027 toca sus recursos.",
+      "image": {
+        "url": "https://www.infobae.com/resizer/v2/HL4OC3HQCNC3TOXMSVOIFW5O2Q.jpg?auth=8413b3a3fe549c8f2c13221eddb5bcfe0a6fdc0f0def5f0efd9c42d13dd62018&smart=true&width=1200&height=630&quality=85",
+        "color": "https://www.infobae.com/resizer/v2/HL4OC3HQCNC3TOXMSVOIFW5O2Q.jpg?auth=8413b3a3fe549c8f2c13221eddb5bcfe0a6fdc0f0def5f0efd9c42d13dd62018&smart=true&width=1200&height=630&quality=85",
+        "alt": "BANHVI llega a 450.000 bonos de vivienda en 40 años",
+        "credit": "Infobae"
+      },
+      "snippets": [
+        {
+          "id": "banhvi-450000-bonos-hito",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-11-23",
+          "headline": "Bono 450.000",
+          "body": "El BANHVI alcanzó los 450.000 bonos de vivienda entregados en 40 años.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "banhvi",
+            "bono de vivienda"
+          ],
+          "source": {
+            "name": "Infobae",
+            "url": "https://www.infobae.com/costa-rica/2026/11/23/costa-rica-alcanza-los-450000-bonos-de-vivienda-entregados-tras-40-anos-de-impulso-habitacional/"
+          }
+        },
+        {
+          "id": "banhvi-450000-bonos-peso",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-23",
+          "headline": "Una de cada cuatro viviendas",
+          "body": "Una de cada cuatro viviendas del país se construyó o mejoró con el bono.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "vivienda social"
+          ],
+          "source": {
+            "name": "Infobae",
+            "url": "https://www.infobae.com/costa-rica/2026/11/23/costa-rica-alcanza-los-450000-bonos-de-vivienda-entregados-tras-40-anos-de-impulso-habitacional/"
+          }
+        }
+      ]
+    }
+  ]
+}

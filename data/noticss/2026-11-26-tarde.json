@@ -1,0 +1,1383 @@
+{
+  "schemaVersion": 6,
+  "date": "2026-11-26",
+  "slot": "tarde",
+  "number": 7,
+  "generatedAt": "2026-11-27T03:54:59.266Z",
+  "isSample": false,
+  "weather": {
+    "place": "Cartago",
+    "tempC": 17,
+    "maxC": 25,
+    "minC": 15,
+    "code": 51,
+    "condition": "llovizna",
+    "glyph": "rain",
+    "cloudCover": 100,
+    "rainProb": 1,
+    "sunrise": "05:34",
+    "sunset": "17:11",
+    "rainHours": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1
+    ],
+    "sky": [
+      "#223451",
+      "#4c5d7e",
+      "#838ca2",
+      "#c1b7ad",
+      "#e3c49e"
+    ],
+    "source": {
+      "name": "Open-Meteo",
+      "url": "https://open-meteo.com/"
+    }
+  },
+  "indicators": [
+    {
+      "id": "usd_crc",
+      "label": "Dólar",
+      "value": "₡445,95",
+      "delta": -0.35,
+      "unit": "CRC",
+      "note": "venta · BCCR",
+      "series": [
+        446.3,
+        445.95
+      ],
+      "seriesNote": "Venta de referencia BCCR del 25 y 26/11/2026 (Telediario, La Nación)"
+    },
+    {
+      "id": "tba",
+      "label": "Tasa Básica",
+      "value": "3,56 %",
+      "delta": 0.01,
+      "unit": "%",
+      "note": "BCCR",
+      "series": [
+        3.55,
+        3.56
+      ],
+      "seriesNote": "Anuncios BCCR; 3,56 % vigente desde el 12/11/2026. No se encontraron los anuncios del 19 y 25/11"
+    },
+    {
+      "id": "contenedor",
+      "label": "Contenedor",
+      "value": "$4.032",
+      "delta": null,
+      "unit": "USD/40ft",
+      "note": "Drewry WCI",
+      "series": null,
+      "seriesNote": null
+    },
+    {
+      "id": "cemento",
+      "label": "Cemento",
+      "value": null,
+      "delta": null,
+      "unit": "índice",
+      "note": "INEC",
+      "series": null,
+      "seriesNote": null
+    },
+    {
+      "id": "acero",
+      "label": "Varilla",
+      "value": null,
+      "delta": null,
+      "unit": "índice",
+      "note": "INEC",
+      "series": null,
+      "seriesNote": null
+    }
+  ],
+  "subjects": [
+    {
+      "id": "tpm-recorte-275",
+      "category": "economia",
+      "scope": "cr",
+      "importance": 3,
+      "title": "BCCR baja la tasa de política monetaria a 2,75 %",
+      "synopsis": "El BCCR recortó la TPM de 3 % a 2,75 %, su nivel más bajo desde abril de 2022, con vigencia desde el viernes 27. No abarata hipotecas de inmediato, pero si la Tasa Básica Pasiva y los bancos lo trasladan, ayudaría a vender vivienda en colones en el primer trimestre de 2027. Vigilar la TBP de cada miércoles y las tasas hipotecarias y de construcción en diciembre; el BCCR anticipó pasos graduales.",
+      "image": {
+        "url": "https://images.hoy.cr/wp-content/uploads/2026/09/banco-central-1.jpeg",
+        "color": "https://images.hoy.cr/wp-content/uploads/2026/09/banco-central-1.jpeg",
+        "alt": "BCCR baja la tasa de política monetaria a 2,75 %",
+        "credit": "crhoy"
+      },
+      "snippets": [
+        {
+          "id": "tpm-recorte-275-votacion",
+          "kind": "fact",
+          "importance": 3,
+          "published": "2026-11-26",
+          "headline": "Recorte unánime de 25 puntos base",
+          "body": "La Junta Directiva del BCCR votó por unanimidad bajar la TPM de 3 % a 2,75 %. Rige desde el viernes 27 de noviembre y fue la última reunión de política monetaria del año.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "bccr",
+            "tasas"
+          ],
+          "source": {
+            "name": "crhoy",
+            "url": "https://crhoy.com/economia/banco-central-reduce-la-tasa-de-politica-monetaria-a-275-anual/"
+          }
+        },
+        {
+          "id": "tpm-recorte-275-graduales",
+          "kind": "quote",
+          "importance": 2,
+          "published": "2026-11-26",
+          "headline": "Próximos ajustes «graduales y prudentes»",
+          "body": "La TPM queda en su nivel más bajo desde abril de 2022. El BCCR dijo que los próximos ajustes serán «graduales y prudentes».",
+          "why": "Reduce la expectativa de nuevas bajas rápidas en el crédito hipotecario.",
+          "image": {
+            "url": "https://crc891.com/wp-content/uploads/2026/11/BCCR-1.jpg",
+            "color": "https://crc891.com/wp-content/uploads/2026/11/BCCR-1.jpg",
+            "alt": "Próximos ajustes «graduales y prudentes»",
+            "credit": "CRC 891"
+          },
+          "tags": [
+            "bccr",
+            "tasas"
+          ],
+          "source": {
+            "name": "CRC 891",
+            "url": "https://crc891.com/nacionales/banco-central-baja-tasa-de-politica-monetaria-a-su-nivel-mas-bajo-en-cuatro-anos"
+          }
+        },
+        {
+          "id": "tpm-recorte-275-motivos",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-11-26",
+          "headline": "Granos e hidrocarburos más baratos, con riesgos al alza",
+          "body": "El BCCR justificó el recorte por la baja desde septiembre en granos básicos, hidrocarburos y márgenes de refinación. Reconoció riesgos al alza: El Niño, la amplia liquidez y condiciones financieras «ligeramente expansivas».",
+          "why": null,
+          "image": null,
+          "tags": [
+            "bccr",
+            "inflacion"
+          ],
+          "source": {
+            "name": "crhoy",
+            "url": "https://crhoy.com/economia/banco-central-reduce-la-tasa-de-politica-monetaria-a-275-anual/"
+          }
+        },
+        {
+          "id": "tpm-recorte-275-inflacion",
+          "kind": "number",
+          "importance": 2,
+          "published": null,
+          "headline": "Inflación interanual de 0,55 %, bajo la meta",
+          "body": "La inflación interanual de octubre fue 0,55 %, por debajo del rango meta del BCCR de 2 % a 4 %.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "inflacion",
+            "inec"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": "https://observador.cr/inflacion-sube-a-055-en-octubre-y-acumula-dos-meses-en-terreno-positivo/"
+          }
+        },
+        {
+          "id": "tpm-recorte-275-acumulado",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-26",
+          "headline": "No hay acuerdo sobre el recorte acumulado del año",
+          "body": "Delfino reporta 75 puntos base de recorte en 2026; CRC 891 habla de dos recortes por 50 puntos base en total. La discrepancia no está resuelta.",
+          "why": null,
+          "image": {
+            "url": "https://img.delfino.cr/wp-content/uploads/2026/11/roger-madrigal-bccr-copia.jpg?w=1536",
+            "color": "https://img.delfino.cr/wp-content/uploads/2026/11/roger-madrigal-bccr-copia.jpg?w=1536",
+            "alt": "No hay acuerdo sobre el recorte acumulado del año",
+            "credit": "Delfino"
+          },
+          "tags": [
+            "bccr",
+            "tasas"
+          ],
+          "source": {
+            "name": "Delfino",
+            "url": "https://delfino.cr/2026/11/bccr-reduce-la-tasa-de-politica-monetaria-a-2-75"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dolar-minimo",
+      "category": "economia",
+      "scope": "cr",
+      "importance": 2,
+      "title": "Dólar cae a ₡443,79 en Monex y revierte el rebote",
+      "synopsis": "El dólar cerró en ₡443,79 en Monex, su segundo nivel más bajo de la serie, y acumula una baja de 10,7 % en 2026. Abarata acero y equipos importados, pero aprieta el margen de quien cobra en dólares y paga planilla en colones. Vigilar las compras del BCCR, que absorbió 79,4 % de lo negociado: si deja de comprar, la presión a la baja quedaría sin freno.",
+      "image": {
+        "url": "https://cdn.telediario.cr/uploads/media/2026/09/22/la-diferencia-entre-ambos-precios.jpg",
+        "color": "https://cdn.telediario.cr/uploads/media/2026/09/22/la-diferencia-entre-ambos-precios.jpg",
+        "alt": "Dólar cae a ₡443,79 en Monex y revierte el rebote",
+        "credit": "Telediario"
+      },
+      "snippets": [
+        {
+          "id": "dolar-minimo-cierre",
+          "kind": "number",
+          "importance": 3,
+          "published": "2026-11-26",
+          "headline": "₡443,79 de promedio en Monex",
+          "body": "El dólar cerró en ₡443,79 de promedio ponderado, su segundo nivel más bajo de la serie, tras negociarse entre ₡443,55 y ₡444,00.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "tipo de cambio",
+            "monex"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": "https://observador.cr/tipo-de-cambio-baja-a-44379-y-roza-su-minimo-historico-mientras-el-banco-central-amplia-record-de-compras"
+          }
+        },
+        {
+          "id": "dolar-minimo-anual",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-11-26",
+          "headline": "Baja de ₡53,28 en el año",
+          "body": "Frente a los ₡497,07 de inicio de 2026, el dólar acumula una caída de ₡53,28, equivalente a 10,7 %.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "tipo de cambio"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": "https://observador.cr/tipo-de-cambio-baja-a-44379-y-roza-su-minimo-historico-mientras-el-banco-central-amplia-record-de-compras"
+          }
+        },
+        {
+          "id": "dolar-minimo-compras-bccr",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-11-26",
+          "headline": "BCCR compró 79,4 % de lo negociado",
+          "body": "El BCCR compró $26 millones en la sesión. Sus compras de estabilización en noviembre suman $367,1 millones y sus compras totales en Monex superan $736 millones.",
+          "why": "Indica que el Banco Central está frenando la caída del tipo de cambio.",
+          "image": null,
+          "tags": [
+            "bccr",
+            "monex"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": "https://observador.cr/tipo-de-cambio-baja-a-44379-y-roza-su-minimo-historico-mientras-el-banco-central-amplia-record-de-compras"
+          }
+        },
+        {
+          "id": "dolar-minimo-referencia",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-11-26",
+          "headline": "Referencia de venta en ₡445,95",
+          "body": "El tipo de cambio de referencia del BCCR quedó en ₡440,90 la compra y ₡445,95 la venta, frente a ₡446,30 de venta el día anterior.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "tipo de cambio",
+            "bccr"
+          ],
+          "source": {
+            "name": "Telediario",
+            "url": "https://telediario.cr/nacional/dolar-costa-rica-tipo-cambio-jueves-26-noviembre"
+          }
+        }
+      ]
+    },
+    {
+      "id": "presupuesto-extraordinario-sala-iv",
+      "category": "politica",
+      "scope": "cr",
+      "importance": 2,
+      "title": "Pueblo Soberano aprueba el extraordinario sin corregir vicios de la Sala IV",
+      "synopsis": "La Asamblea aprobó el segundo presupuesto extraordinario con 29 votos oficialistas, sin corregir los vicios que señaló la Sala IV. Para quien construye pesa la previsibilidad: aprobar normas contra criterios de la Sala eleva el riesgo de litigio en reglas fiscales y de contratación. Vigilar cómo ejecuta Hacienda el recorte al FEES y si llegan nuevas acciones ante la Sala.",
+      "image": {
+        "url": "https://teletica-static.ray.media/Files/Sizes/2026/11/26/partido-pueblo-soberano_351935878_760x520.JPG",
+        "color": "https://teletica-static.ray.media/Files/Sizes/2026/11/26/partido-pueblo-soberano_351935878_760x520.JPG",
+        "alt": "Pueblo Soberano aprueba el extraordinario sin corregir vicios de la Sala IV",
+        "credit": "Teletica"
+      },
+      "snippets": [
+        {
+          "id": "presupuesto-extraordinario-sala-iv-votacion",
+          "kind": "fact",
+          "importance": 3,
+          "published": "2026-11-26",
+          "headline": "29 votos, todos de Pueblo Soberano",
+          "body": "La noche del jueves la Asamblea aprobó en segundo debate el segundo presupuesto extraordinario de 2026 sin corregir los vicios señalados por la Sala Constitucional un día antes.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "asamblea",
+            "sala iv"
+          ],
+          "source": {
+            "name": "Teletica",
+            "url": "https://www.teletica.com/politica/oficialismo-aprueba-recortes-a-presupuesto-de-2026-sin-corregir-vicios-senalados-por-sala-iv_421936"
+          }
+        },
+        {
+          "id": "presupuesto-extraordinario-sala-iv-jimenez",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-11-26",
+          "headline": "Jiménez: el «por tanto» no exigía 38 votos",
+          "body": "El presidente legislativo resolvió que la parte resolutiva del fallo no exigía expresamente 38 votos para aprobar el presupuesto.",
+          "why": null,
+          "image": {
+            "url": "https://images.hoy.cr/wp-content/uploads/2026/11/Fraccion-de-Pueblo-Soberano-en-el-Plenario-Legislativo-_Asamblea-Legislativa_.jpeg",
+            "color": "https://images.hoy.cr/wp-content/uploads/2026/11/Fraccion-de-Pueblo-Soberano-en-el-Plenario-Legislativo-_Asamblea-Legislativa_.jpeg",
+            "alt": "Jiménez: el «por tanto» no exigía 38 votos",
+            "credit": "crhoy"
+          },
+          "tags": [
+            "asamblea",
+            "sala iv"
+          ],
+          "source": {
+            "name": "crhoy",
+            "url": "https://crhoy.com/nacionales/pueblo-soberano-desacata-orden-de-la-sala-iv-y-aprueba-presupuesto-con-recorte-al-fees/"
+          }
+        },
+        {
+          "id": "presupuesto-extraordinario-sala-iv-mociones",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-26",
+          "headline": "Oficialismo: los vicios eran de fondo",
+          "body": "El diputado Villalobos dijo que los vicios eran de fondo y no impedían la aprobación. Las mociones opositoras para revertir los recortes a universidades y Poder Judicial no prosperaron.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "asamblea",
+            "oposicion"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": "https://observador.cr/oficialismo-obvio-vicios-de-constitucionalidad-y-aprobo-presupuesto-extraordinario-en-segundo-debate/"
+          }
+        },
+        {
+          "id": "presupuesto-extraordinario-sala-iv-fees",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-11-25",
+          "headline": "Recorte de ₡8.048 millones al FEES",
+          "body": "La Sala dispuso que, sin corrección, el recorte al FEES quedaría excluido automáticamente. Teletica indica que ahora «operará la consecuencia jurídica» de esa resolución.",
+          "why": null,
+          "image": {
+            "url": "https://teletica-static.ray.media/Files/Sizes/2025/9/24/sala-constitucional_35409152_760x520.png",
+            "color": "https://teletica-static.ray.media/Files/Sizes/2025/9/24/sala-constitucional_35409152_760x520.png",
+            "alt": "Recorte de ₡8.048 millones al FEES",
+            "credit": "Teletica"
+          },
+          "tags": [
+            "fees",
+            "universidades"
+          ],
+          "source": {
+            "name": "Teletica",
+            "url": "https://www.teletica.com/politica/sala-iv-ordena-eliminar-recorte-al-fees-2026-y-senala-vicio-en-rebaja-al-poder-judicial_421872"
+          }
+        },
+        {
+          "id": "presupuesto-extraordinario-sala-iv-judicial",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-25",
+          "headline": "Monto del recorte al Poder Judicial, en disputa",
+          "body": "Teletica cifra el recorte al Poder Judicial en ₡13.104 millones; El Observador habla de alrededor de ₡1.500 millones. Según Teletica, la Sala señaló un vicio pero no ordenó exclusión.",
+          "why": null,
+          "image": {
+            "url": "https://teletica-static.ray.media/Files/Sizes/2025/9/24/sala-constitucional_35409152_760x520.png",
+            "color": "https://teletica-static.ray.media/Files/Sizes/2025/9/24/sala-constitucional_35409152_760x520.png",
+            "alt": "Monto del recorte al Poder Judicial, en disputa",
+            "credit": "Teletica"
+          },
+          "tags": [
+            "poder judicial"
+          ],
+          "source": {
+            "name": "Teletica",
+            "url": "https://www.teletica.com/politica/sala-iv-ordena-eliminar-recorte-al-fees-2026-y-senala-vicio-en-rebaja-al-poder-judicial_421872"
+          }
+        }
+      ]
+    },
+    {
+      "id": "presupuesto-2027-segundo-debate",
+      "category": "politica",
+      "scope": "cr",
+      "importance": 1,
+      "title": "Presupuesto 2027 se vota el domingo 29 hasta medianoche",
+      "synopsis": "Los diputados no sesionarán el lunes y el segundo debate del presupuesto 2027 será el domingo 29, de 3 p.m. a 11:59 p.m. Si no se vota, el texto de primer debate pasa automáticamente al Ejecutivo, lo que fija el marco de gasto público para 2027. Vigilar si el oficialismo repite con este presupuesto la estrategia usada hoy con el extraordinario frente a la Sala IV.",
+      "image": {
+        "url": "https://elmundo.cr/wp-content/uploads/2017/06/Sala-Constitucional-IV-Poder-Judicial-Corte-1411160294-EMCR-LMM.jpg",
+        "color": "https://elmundo.cr/wp-content/uploads/2017/06/Sala-Constitucional-IV-Poder-Judicial-Corte-1411160294-EMCR-LMM.jpg",
+        "alt": "Presupuesto 2027 se vota el domingo 29 hasta medianoche",
+        "credit": "elmundo.cr"
+      },
+      "snippets": [
+        {
+          "id": "presupuesto-2027-segundo-debate-horario",
+          "kind": "event",
+          "importance": 2,
+          "published": "2026-11-26",
+          "headline": "Sesión del domingo, de 3 p.m. a 11:59 p.m.",
+          "body": "El segundo debate del presupuesto 2027 se discutirá el domingo 29 con límite a las 11:59 p.m.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "presupuesto 2027",
+            "asamblea"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": "https://observador.cr/diputados-aprueban-no-sesionar-el-lunes-y-lo-unen-al-feriado-del-martes/"
+          }
+        },
+        {
+          "id": "presupuesto-2027-segundo-debate-lunes",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-26",
+          "headline": "Sin sesión el lunes",
+          "body": "Los diputados acordaron no sesionar el lunes y unirlo al feriado del martes.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "asamblea"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": "https://observador.cr/diputados-aprueban-no-sesionar-el-lunes-y-lo-unen-al-feriado-del-martes/"
+          }
+        },
+        {
+          "id": "presupuesto-2027-segundo-debate-automatico",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-11-09",
+          "headline": "Pasa al Ejecutivo si no se vota",
+          "body": "Si el 29 no se realiza el segundo debate, el texto aprobado en primer debate pasa automáticamente al Poder Ejecutivo.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "presupuesto 2027",
+            "sala iv"
+          ],
+          "source": {
+            "name": "elmundo.cr",
+            "url": "https://elmundo.cr/costa-rica/sala-iv-frena-aprobacion-del-presupuesto-2027-y-abre-un-choque-inedito-entre-los-poderes/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ciudad-gobierno-38-votos",
+      "category": "politica",
+      "scope": "cr",
+      "importance": 2,
+      "title": "Ciudad Gobierno necesitará 38 votos por ser crédito del BCIE",
+      "synopsis": "La Contraloría determinó que el contrato con el BCIE para Ciudad Gobierno es una operación de crédito y requiere 38 votos, siete más de los que tiene Pueblo Soberano. Un atraso posterga una demanda grande de constructoras, mano de obra e insumos en la GAM, con efecto indirecto en la competencia por subcontratistas y materiales en Cartago. Vigilar qué bancadas se suman.",
+      "image": {
+        "url": "https://acontecer.co.cr/wp-content/uploads/2026/06/ACONTECER-MATUTINO.webp",
+        "color": "https://acontecer.co.cr/wp-content/uploads/2026/06/ACONTECER-MATUTINO.webp",
+        "alt": "Ciudad Gobierno necesitará 38 votos por ser crédito del BCIE",
+        "credit": "Acontecer Matutino"
+      },
+      "snippets": [
+        {
+          "id": "ciudad-gobierno-38-votos-contraloria",
+          "kind": "fact",
+          "importance": 3,
+          "published": "2026-11-26",
+          "headline": "Contraloría: es una operación de crédito",
+          "body": "La Contraloría determinó que el contrato con el BCIE para Ciudad Gobierno es una operación de crédito, por lo que exige mayoría calificada.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "contraloria",
+            "bcie",
+            "obra publica"
+          ],
+          "source": {
+            "name": "Acontecer Matutino",
+            "url": "https://acontecer.co.cr/acontecer-matutino/acontecer-matutino-jueves-26-de-noviembre-de-2026"
+          }
+        },
+        {
+          "id": "ciudad-gobierno-38-votos-faltantes",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-11-26",
+          "headline": "Faltan siete votos al oficialismo",
+          "body": "Los 38 votos requeridos son siete más de los que tiene Pueblo Soberano, por lo que el Gobierno deberá negociar con otras bancadas.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "asamblea",
+            "obra publica"
+          ],
+          "source": {
+            "name": "Acontecer Matutino",
+            "url": "https://acontecer.co.cr/acontecer-matutino/acontecer-matutino-jueves-26-de-noviembre-de-2026"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ormuz-petroleo-fletes",
+      "category": "geopolitica",
+      "scope": "mundo",
+      "importance": 2,
+      "title": "Brent supera $96 tras ataques en Arabia Saudita",
+      "synopsis": "El Brent llegó a $96,04 tras ataques a un complejo de Saudi Aramco, aunque acumula una caída de casi 20 % en noviembre. El diésel, que subió 17,4 % en octubre, es el costo que más pesa en flete, maquinaria y agregados. Vigilar la decisión de producción de la OPEP+ del domingo 29 y el próximo ajuste de RECOPE; todavía no hay un cierre oficial confiable.",
+      "image": {
+        "url": "https://elfolio.es/wp-content/uploads/2026/11/El-petroleo-brent-supera-los-96-dolares.webp",
+        "color": "https://elfolio.es/wp-content/uploads/2026/11/El-petroleo-brent-supera-los-96-dolares.webp",
+        "alt": "Brent supera $96 tras ataques en Arabia Saudita",
+        "credit": "El Folio"
+      },
+      "snippets": [
+        {
+          "id": "ormuz-petroleo-fletes-brent",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-11-26",
+          "headline": "Brent en $96,04",
+          "body": "El Brent llegó a $96,04 a las 7:00 del 26 de noviembre, una subida de 1,51 %, atribuida a ataques en Arabia Saudita.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "petroleo",
+            "brent"
+          ],
+          "source": {
+            "name": "El Folio",
+            "url": "https://elfolio.es/precio-del-petroleo-brent-26-de-noviembre-de-2026/"
+          }
+        },
+        {
+          "id": "ormuz-petroleo-fletes-aramco",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-26",
+          "headline": "Afectado un centro exportador de Aramco",
+          "body": "El complejo atacado lo opera Saudi Aramco y es un centro exportador importante.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "arabia saudita",
+            "petroleo"
+          ],
+          "source": {
+            "name": "El Boletín",
+            "url": "https://www.elboletin.com/el-petroleo-brent-roza-los-95-dolares-ante-la-escalada-de-las-tensiones-en-oriente-medio/"
+          }
+        },
+        {
+          "id": "ormuz-petroleo-fletes-noviembre",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-11-26",
+          "headline": "Caída de casi 20 % en noviembre",
+          "body": "El Brent baja casi 20 % en el mes por la recuperación de exportaciones de Medio Oriente y la decisión de Trump de no reanudar ataques contra Irán. La AIE prevé superávit de oferta en el cuarto trimestre.",
+          "why": "Podría reflejarse en próximos ajustes de combustibles, aunque no hay datos de RECOPE ni ARESEP.",
+          "image": null,
+          "tags": [
+            "petroleo",
+            "aie"
+          ],
+          "source": {
+            "name": "Investing.com",
+            "url": "https://es.investing.com/news/commodities-news/el-petroleo-se-encamina-a-su-primera-ganancia-semanal-de-noviembre-3944906"
+          }
+        },
+        {
+          "id": "ormuz-petroleo-fletes-opep",
+          "kind": "event",
+          "importance": 2,
+          "published": "2026-11-26",
+          "headline": "OPEP+ define producción 2027 el domingo 29",
+          "body": "La OPEP+ decide el domingo su producción para 2027. Irak y Kazajistán piden que se les reconozca más capacidad.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "opep",
+            "petroleo"
+          ],
+          "source": {
+            "name": "El Folio",
+            "url": "https://elfolio.es/precio-del-petroleo-brent-26-de-noviembre-de-2026/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "drewry-fletes-baja",
+      "category": "geopolitica",
+      "scope": "mundo",
+      "importance": 2,
+      "title": "Fletes de contenedor bajan por quinta semana: WCI en $4.032",
+      "synopsis": "El índice de Drewry bajó 3 %, a $4.032 por contenedor de 40 pies, con una caída de 8 % en Shanghái–Los Ángeles. Apunta a fletes de Asia menos presionados para acero y acabados chinos, aunque no mide rutas a Centroamérica y sigue 123 % arriba de hace un año. Vigilar si la baja transpacífica se sostiene en las próximas semanas.",
+      "image": {
+        "url": "https://shippingtelegraph.com/wp-content/uploads/2023/06/dreamstime_xxl_67361471-scaled.jpg",
+        "color": "https://shippingtelegraph.com/wp-content/uploads/2023/06/dreamstime_xxl_67361471-scaled.jpg",
+        "alt": "Fletes de contenedor bajan por quinta semana: WCI en $4.032",
+        "credit": "Shipping Telegraph"
+      },
+      "snippets": [
+        {
+          "id": "drewry-fletes-baja-wci",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-11-26",
+          "headline": "WCI baja 3 %, a $4.032",
+          "body": "El World Container Index de Drewry bajó 3 %, a $4.032 por contenedor de 40 pies.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "fletes",
+            "drewry"
+          ],
+          "source": {
+            "name": "Drewry",
+            "url": "https://www.drewry.co.uk/trackers-and-indices/latest-trackers-and-indices/port-throughput-indices"
+          }
+        },
+        {
+          "id": "drewry-fletes-baja-rutas",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-11-26",
+          "headline": "Transpacífico baja, Génova sube",
+          "body": "Shanghái–Los Ángeles cayó 8 %, a $6.437, y Shanghái–Nueva York 7 %, a $7.615. Shanghái–Génova subió 8 %, a $4.802.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "fletes",
+            "china"
+          ],
+          "source": {
+            "name": "Shipping Telegraph",
+            "url": "https://shippingtelegraph.com/freight-news/drewry-the-world-container-index-decreased-3-this-week-48-2026/"
+          }
+        },
+        {
+          "id": "drewry-fletes-baja-anual",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-11-26",
+          "headline": "Aún 123 % sobre hace un año",
+          "body": "Es la quinta caída semanal seguida, pero el índice sigue 123 % por encima del nivel de hace un año.",
+          "why": "El costo de importar insumos de Asia sigue más del doble que en 2025.",
+          "image": {
+            "url": "https://marketintellabs.com/images/covers/drewry-world-container-index.png?v=9c03f41b4830",
+            "color": "https://marketintellabs.com/images/covers/drewry-world-container-index.png?v=9c03f41b4830",
+            "alt": "Aún 123 % sobre hace un año",
+            "credit": "MarketIntelLabs"
+          },
+          "tags": [
+            "fletes"
+          ],
+          "source": {
+            "name": "MarketIntelLabs",
+            "url": "https://marketintellabs.com/research/drewry-world-container-index"
+          }
+        }
+      ]
+    }
+  ],
+  "suggestions": [
+    {
+      "id": "contraloria-reforma-25722",
+      "category": "politica",
+      "scope": "cr",
+      "importance": 2,
+      "title": "Contraloría rechaza la ley que recorta sus competencias",
+      "synopsis": "La Contraloría se opuso al proyecto 25.722, que reforma su Ley Orgánica y la Ley de Control Interno, y la Corte Plena determinó que necesitará 38 votos. Toca el control de la contratación pública, que define plazos y reglas en obra estatal. Vigilar si el oficialismo consigue los votos.",
+      "image": {
+        "url": "https://www.nacion.com/resizer/v2/YWFT4O2KSNGD5L7E36WQH6IGUY.JPG?smart=true&auth=58b90032a6b2610975986c5bbf9862c58f548cd15e11244807ff47f7f68a3275&width=1440",
+        "color": "https://www.nacion.com/resizer/v2/YWFT4O2KSNGD5L7E36WQH6IGUY.JPG?smart=true&auth=58b90032a6b2610975986c5bbf9862c58f548cd15e11244807ff47f7f68a3275&width=1440",
+        "alt": "Contraloría rechaza la ley que recorta sus competencias",
+        "credit": "La Nación"
+      },
+      "snippets": [
+        {
+          "id": "contraloria-reforma-25722-criterio",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-11-24",
+          "headline": "Criterio en contra del proyecto 25.722",
+          "body": "En un criterio del 23 de noviembre, la Contraloría rechazó el proyecto del gobierno de Laura Fernández que reforma su Ley Orgánica y la Ley de Control Interno.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "contraloria",
+            "contratacion publica"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/politica/contraloria-se-opone-a-proyecto-que-busca-limitar/O6T5NNFR3FAI7OXOOYRIV4UYFA/story/"
+          }
+        },
+        {
+          "id": "contraloria-reforma-25722-votos",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-11-24",
+          "headline": "Necesitará 38 votos",
+          "body": "La Corte Plena determinó que la reforma afecta al Poder Judicial, por lo que requiere mayoría calificada.",
+          "why": null,
+          "image": {
+            "url": "https://www.diarioextra.com/wp-content/uploads/social-images/1510942-fe829f99d709d6b11b0e24c21077adf824a2795008aa317bd0b975e781320f11.jpg",
+            "color": "https://www.diarioextra.com/wp-content/uploads/social-images/1510942-fe829f99d709d6b11b0e24c21077adf824a2795008aa317bd0b975e781320f11.jpg",
+            "alt": "Necesitará 38 votos",
+            "credit": "Diario Extra"
+          },
+          "tags": [
+            "asamblea",
+            "corte plena"
+          ],
+          "source": {
+            "name": "Diario Extra",
+            "url": "https://www.diarioextra.com/noticia/reforma-a-la-contraloria-necesitara-el-apoyo-de-38-diputados/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fiscalia-chaves-turrucares",
+      "category": "politica",
+      "scope": "cr",
+      "importance": 1,
+      "title": "Fiscalía investiga a Rodrigo Chaves por obras en Turrúcares",
+      "synopsis": "La Fiscalía investiga al ministro Rodrigo Chaves por presunto tráfico de influencias: habría ofrecido cerca de ₡6.000 millones en obras a cambio de que la municipalidad retirara acciones contra un relleno de EBI. Muestra cómo la obra pública local puede quedar atada a negociaciones políticas. Vigilar el avance de la causa.",
+      "image": {
+        "url": "https://images.hoy.cr/wp-content/uploads/2026/11/turrucares-destacada-relleno-sanitario-gobierno.jpg",
+        "color": "https://images.hoy.cr/wp-content/uploads/2026/11/turrucares-destacada-relleno-sanitario-gobierno.jpg",
+        "alt": "Fiscalía investiga a Rodrigo Chaves por obras en Turrúcares",
+        "credit": "crhoy"
+      },
+      "snippets": [
+        {
+          "id": "fiscalia-chaves-turrucares-obras",
+          "kind": "number",
+          "importance": 2,
+          "published": null,
+          "headline": "Cerca de ₡6.000 millones en obras",
+          "body": "Según la denuncia, se ofrecieron obras por cerca de ₡6.000 millones a cambio de que la municipalidad retirara sus acciones contra un relleno sanitario de EBI.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "fiscalia",
+            "obra publica"
+          ],
+          "source": {
+            "name": "crhoy",
+            "url": "https://crhoy.com/nacionales/fiscalia-investiga-a-rodrigo-chaves-por-condicionar-obras-publicas-en-turrucares/"
+          }
+        },
+        {
+          "id": "fiscalia-chaves-turrucares-delito",
+          "kind": "fact",
+          "importance": 1,
+          "published": null,
+          "headline": "Presunto tráfico de influencias",
+          "body": "La Fiscalía investiga el caso como presunto tráfico de influencias.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "fiscalia"
+          ],
+          "source": {
+            "name": "crhoy",
+            "url": "https://crhoy.com/nacionales/fiscalia-investiga-a-rodrigo-chaves-por-condicionar-obras-publicas-en-turrucares/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cartago-municipalidad-contraloria",
+      "category": "politica",
+      "scope": "cr",
+      "importance": 1,
+      "title": "Municipalidad de Cartago obtiene la nota máxima de la Contraloría",
+      "synopsis": "Cartago es una de las dos municipalidades con calificación máxima en el Índice de Cumplimiento para la Mejora Pública 2026. Una gestión municipal mejor evaluada puede traducirse en trámites más previsibles para permisos de construcción. Vigilar si eso se refleja en los plazos de permisos.",
+      "image": {
+        "url": "https://www.infobae.com/resizer/v2/XDAUFCUTVRD4JJNN5DNCGYSOFE.png?auth=1a4dccd47d5f6a1beccbe5757948b4bee6964a4cc600a502f467b6ba0242e83c&smart=true&width=1200&height=630&quality=85",
+        "color": "https://www.infobae.com/resizer/v2/XDAUFCUTVRD4JJNN5DNCGYSOFE.png?auth=1a4dccd47d5f6a1beccbe5757948b4bee6964a4cc600a502f467b6ba0242e83c&smart=true&width=1200&height=630&quality=85",
+        "alt": "Municipalidad de Cartago obtiene la nota máxima de la Contraloría",
+        "credit": "Infobae"
+      },
+      "snippets": [
+        {
+          "id": "cartago-municipalidad-contraloria-nota",
+          "kind": "fact",
+          "importance": 2,
+          "published": null,
+          "headline": "Una de dos con nota máxima",
+          "body": "La Municipalidad de Cartago es una de las dos del país con la máxima calificación de la Contraloría.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "cartago",
+            "contraloria"
+          ],
+          "source": {
+            "name": "Infobae",
+            "url": "https://www.infobae.com/costa-rica/2026/11/07/cartago-destaca-como-una-de-las-dos-municipalidades-de-costa-rica-en-alcanzar-la-maxima-calificacion-de-la-contraloria/"
+          }
+        },
+        {
+          "id": "cartago-municipalidad-contraloria-indice",
+          "kind": "fact",
+          "importance": 1,
+          "published": null,
+          "headline": "Índice de Cumplimiento 2026",
+          "body": "La calificación corresponde al Índice de Cumplimiento para la Mejora Pública 2026.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "municipalidades"
+          ],
+          "source": {
+            "name": "Infobae",
+            "url": "https://www.infobae.com/costa-rica/2026/11/07/cartago-destaca-como-una-de-las-dos-municipalidades-de-costa-rica-en-alcanzar-la-maxima-calificacion-de-la-contraloria/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fitch-deuda-2027",
+      "category": "economia",
+      "scope": "cr",
+      "importance": 2,
+      "title": "Fitch prevé deuda de 61,8 % del PIB en 2027",
+      "synopsis": "Fitch proyecta que la deuda subirá a 61,8 % del PIB en 2027, con un déficit de 3,9 % en 2026 e ingresos casi estancados. Más presión fiscal limita la inversión pública y puede encarecer el financiamiento. Vigilar la discusión de los eurobonos en la Asamblea.",
+      "image": {
+        "url": "https://culturacr.net//wp-content/uploads/2022/07/Eurobonos.jpg",
+        "color": "https://culturacr.net//wp-content/uploads/2022/07/Eurobonos.jpg",
+        "alt": "Fitch prevé deuda de 61,8 % del PIB en 2027",
+        "credit": "Culturacr"
+      },
+      "snippets": [
+        {
+          "id": "fitch-deuda-2027-proyeccion",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-11-25",
+          "headline": "Deuda de 61,8 % del PIB en 2027",
+          "body": "Fitch proyecta esa deuda para 2027 y un déficit financiero de 3,9 % del PIB en 2026, en el contexto de la solicitud de eurobonos.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "deuda",
+            "fitch",
+            "eurobonos"
+          ],
+          "source": {
+            "name": "Culturacr",
+            "url": "https://culturacr.net/eurobonos-fitch-diputados/"
+          }
+        },
+        {
+          "id": "fitch-deuda-2027-ingresos",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-11-25",
+          "headline": "Ingresos crecieron 0,1 %",
+          "body": "Los ingresos del Gobierno Central crecieron apenas 0,1 % entre enero y septiembre.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "fiscal"
+          ],
+          "source": {
+            "name": "Culturacr",
+            "url": "https://culturacr.net/eurobonos-fitch-diputados/"
+          }
+        },
+        {
+          "id": "fitch-deuda-2027-hacienda",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-11-10",
+          "headline": "Deuda de 61,5 % a septiembre",
+          "body": "Hacienda reporta deuda de 61,5 % del PIB a septiembre y un pago de intereses que subió 7,4 %.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "deuda",
+            "hacienda"
+          ],
+          "source": {
+            "name": "Monumental",
+            "url": "https://www.monumental.co.cr/2026/11/10/deuda-publica-subio-al-615-del-pib-y-deficit-fiscal-aumento-durante-los-primeros-nueve-meses-del-ano/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "diesel-inflacion-octubre",
+      "category": "economia",
+      "scope": "cr",
+      "importance": 2,
+      "title": "El diésel subió 17,4 % y empujó la inflación de octubre",
+      "synopsis": "El diésel subió 17,4 % en octubre y la gasolina 3,1 %; transporte aportó 0,30 puntos al índice de precios. El diésel es el costo que más pesa en flete, maquinaria y agregados de obra. Vigilar los próximos ajustes de combustibles tras la baja del Brent en noviembre.",
+      "image": null,
+      "snippets": [
+        {
+          "id": "diesel-inflacion-octubre-diesel",
+          "kind": "number",
+          "importance": 2,
+          "published": null,
+          "headline": "Diésel +17,4 % en el mes",
+          "body": "En el IPC de octubre el diésel subió 17,4 % y la gasolina 3,1 %.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "diesel",
+            "inflacion"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": "https://observador.cr/inflacion-sube-a-055-en-octubre-y-acumula-dos-meses-en-terreno-positivo/"
+          }
+        },
+        {
+          "id": "diesel-inflacion-octubre-transporte",
+          "kind": "number",
+          "importance": 1,
+          "published": null,
+          "headline": "Transporte aportó 0,30 puntos",
+          "body": "El rubro de transporte aportó 0,30 puntos porcentuales a la inflación de octubre.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "inflacion",
+            "transporte"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": "https://observador.cr/inflacion-sube-a-055-en-octubre-y-acumula-dos-meses-en-terreno-positivo/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "uned-tasas-pronostico",
+      "category": "economia",
+      "scope": "cr",
+      "importance": 1,
+      "title": "La UNED preveía tasas estables y el BCCR terminó bajando",
+      "synopsis": "El 20 de noviembre la UNED anticipaba estabilidad en la TPM y la TBP hasta fin de año, y hoy el BCCR recortó. Recuerda que los pronósticos de tasas son frágiles al planear financiamiento de proyectos. Vigilar si la TBP también se mueve.",
+      "image": {
+        "url": "https://www.infobae.com/resizer/v2/TAWTWVSBHRBETAMZCHYSTAFNPE.png?auth=52cd3d5af2d5c6e63d98f27024470cb6b5757b34efbf3293ce78b739e7816252&smart=true&width=1200&height=630&quality=85",
+        "color": "https://www.infobae.com/resizer/v2/TAWTWVSBHRBETAMZCHYSTAFNPE.png?auth=52cd3d5af2d5c6e63d98f27024470cb6b5757b34efbf3293ce78b739e7816252&smart=true&width=1200&height=630&quality=85",
+        "alt": "La UNED preveía tasas estables y el BCCR terminó bajando",
+        "credit": "Infobae"
+      },
+      "snippets": [
+        {
+          "id": "uned-tasas-pronostico-estabilidad",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-20",
+          "headline": "UNED esperaba «estabilidad»",
+          "body": "La UNED anticipaba estabilidad en la TPM y la TBP hasta el cierre de 2026, con el dólar por debajo de ₡450.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "uned",
+            "tasas"
+          ],
+          "source": {
+            "name": "Infobae",
+            "url": "https://www.infobae.com/costa-rica/2026/11/20/dolar-por-debajo-de-450-y-tasas-de-interes-estables-uned-anticipa-como-cerrara-la-economia-de-costa-rica-en-2026/"
+          }
+        },
+        {
+          "id": "uned-tasas-pronostico-recorte",
+          "kind": "event",
+          "importance": 1,
+          "published": "2026-11-26",
+          "headline": "El BCCR recortó a 2,75 %",
+          "body": "Seis días después, el BCCR bajó la TPM de 3 % a 2,75 %.",
+          "why": null,
+          "image": {
+            "url": "https://images.hoy.cr/wp-content/uploads/2026/09/banco-central-1.jpeg",
+            "color": "https://images.hoy.cr/wp-content/uploads/2026/09/banco-central-1.jpeg",
+            "alt": "El BCCR recortó a 2,75 %",
+            "credit": "crhoy"
+          },
+          "tags": [
+            "bccr",
+            "tasas"
+          ],
+          "source": {
+            "name": "crhoy",
+            "url": "https://crhoy.com/economia/banco-central-reduce-la-tasa-de-politica-monetaria-a-275-anual/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "arancel-eeuu-costa-rica",
+      "category": "geopolitica",
+      "scope": "mundo",
+      "importance": 1,
+      "title": "Costa Rica paga 12,5 % de arancel en EE. UU., más que sus vecinos",
+      "synopsis": "La USTR fijó a Costa Rica un arancel de 12,5 %, frente al 10 % de México, Guatemala, Honduras y El Salvador, y los dispositivos médicos estaban bajo investigación de seguridad nacional. Una exportación más débil puede enfriar empleo y demanda de vivienda. Vigilar cambios en el arancel o en la investigación.",
+      "image": {
+        "url": "https://www.nacion.com/resizer/v2/IKCTPLRCXZGDXERNTXTC2YPEQ4.jpeg?smart=true&auth=27231a2d01a25b7523cbce0b53f59f3a96a64b0ba5065842ca5768d51c8ee0d0&width=1440",
+        "color": "https://www.nacion.com/resizer/v2/IKCTPLRCXZGDXERNTXTC2YPEQ4.jpeg?smart=true&auth=27231a2d01a25b7523cbce0b53f59f3a96a64b0ba5065842ca5768d51c8ee0d0&width=1440",
+        "alt": "Costa Rica paga 12,5 % de arancel en EE. UU., más que sus vecinos",
+        "credit": "La Nación"
+      },
+      "snippets": [
+        {
+          "id": "arancel-eeuu-costa-rica-tasa",
+          "kind": "number",
+          "importance": 1,
+          "published": null,
+          "headline": "12,5 % frente a 10 % de la región",
+          "body": "La USTR fijó el 28 de julio un arancel de 12,5 % a Costa Rica, mayor que el 10 % de México, Guatemala, Honduras y El Salvador.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "aranceles",
+            "eeuu"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/revista-dominical/que-puede-cambiar-para-costa-rica-con-las/QOKROLSAYJGO5PAHYH5UPEGPEQ/story/"
+          }
+        },
+        {
+          "id": "arancel-eeuu-costa-rica-dispositivos",
+          "kind": "fact",
+          "importance": 1,
+          "published": null,
+          "headline": "Dispositivos médicos bajo investigación",
+          "body": "Los dispositivos médicos estaban bajo una investigación de seguridad nacional en EE. UU.",
+          "why": "Es uno de los principales sectores exportadores del país.",
+          "image": null,
+          "tags": [
+            "dispositivos medicos",
+            "eeuu"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/revista-dominical/que-puede-cambiar-para-costa-rica-con-las/QOKROLSAYJGO5PAHYH5UPEGPEQ/story/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "opep-brent-antecedentes",
+      "category": "economia",
+      "scope": "mundo",
+      "importance": 1,
+      "title": "Del Brent sobre $113 a la reunión de la OPEP+",
+      "synopsis": "La OPEP+ mantuvo sus metas de diciembre por tercer mes y el Brent cerró octubre en $113,43 según una fuente, o cerca de $118 según otra. Goldman Sachs lo ve en $78 a finales de 2027, lo que aliviaría combustibles y fletes de obra. Vigilar la reunión del 29 de noviembre.",
+      "image": null,
+      "snippets": [
+        {
+          "id": "opep-brent-antecedentes-metas",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-01",
+          "headline": "OPEP+ mantuvo metas por tercer mes",
+          "body": "La OPEP+ mantuvo sus metas de producción de diciembre y el Brent cerró octubre en $113,43. Otra fuente, citando a Reuters, habla de casi $118 el 30 de octubre.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "opep",
+            "brent"
+          ],
+          "source": {
+            "name": "FinanceFeeds",
+            "url": "https://financefeeds.com/oil-price-opec-holds-december-targets-for-a-third-month-as-brent-ends-october-at-113-43/"
+          }
+        },
+        {
+          "id": "opep-brent-antecedentes-goldman",
+          "kind": "number",
+          "importance": 1,
+          "published": null,
+          "headline": "Goldman: Brent en $78 a fines de 2027",
+          "body": "Goldman Sachs proyecta el Brent en $78 a finales de 2027.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "petroleo",
+            "proyecciones"
+          ],
+          "source": {
+            "name": "Admiral Markets",
+            "url": "https://admiralmarkets.com/analytics/traders-blog/opec-meeting-november-29-2026-preview"
+          }
+        }
+      ]
+    },
+    {
+      "id": "drewry-intra-asia",
+      "category": "economia",
+      "scope": "mundo",
+      "importance": 1,
+      "title": "Fletes dentro de Asia suben mientras cae el transpacífico",
+      "synopsis": "El Intra-Asia Container Index de Drewry subió 4 %, a $1.503, mientras la ruta Shanghái–Los Ángeles bajó 8 %. Muestra que la presión de fletes se está desplazando entre rutas, lo que puede afectar el costo de insumos asiáticos. Vigilar si la baja transpacífica llega a las rutas hacia Centroamérica.",
+      "image": {
+        "url": "https://shippingtelegraph.com/wp-content/uploads/2023/06/dreamstime_xxl_67361471-scaled.jpg",
+        "color": "https://shippingtelegraph.com/wp-content/uploads/2023/06/dreamstime_xxl_67361471-scaled.jpg",
+        "alt": "Fletes dentro de Asia suben mientras cae el transpacífico",
+        "credit": "Shipping Telegraph"
+      },
+      "snippets": [
+        {
+          "id": "drewry-intra-asia-indice",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-11-26",
+          "headline": "Intra-Asia +4 %, a $1.503",
+          "body": "El índice de contenedores dentro de Asia de Drewry subió 4 %, a $1.503.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "fletes",
+            "asia"
+          ],
+          "source": {
+            "name": "Drewry",
+            "url": "https://www.drewry.co.uk/trackers-and-indices/latest-trackers-and-indices/port-throughput-indices"
+          }
+        },
+        {
+          "id": "drewry-intra-asia-contraste",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-11-26",
+          "headline": "Shanghái–Los Ángeles −8 %",
+          "body": "En la misma semana la ruta Shanghái–Los Ángeles bajó 8 %, a $6.437.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "fletes"
+          ],
+          "source": {
+            "name": "Shipping Telegraph",
+            "url": "https://shippingtelegraph.com/freight-news/drewry-the-world-container-index-decreased-3-this-week-48-2026/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cfia-intencion-construccion",
+      "category": "construccion",
+      "scope": "cr",
+      "importance": 2,
+      "title": "Intención de construcción sube 12,8 % a septiembre",
+      "synopsis": "El CFIA registró 8,3 millones de m² de intención de construcción entre enero y septiembre, 12,8 % más, con la vivienda en 32,5 % del total. Más proyectos implican más competencia por mano de obra, subcontratistas y materiales. Vigilar cómo se comportan los cantones de Cartago en el próximo reporte.",
+      "image": {
+        "url": "https://img.delfino.cr/wp-content/uploads/2026/08/staplerworldtv2-construction-site-6747104_1920.jpg?w=1536",
+        "color": "https://img.delfino.cr/wp-content/uploads/2026/08/staplerworldtv2-construction-site-6747104_1920.jpg?w=1536",
+        "alt": "Intención de construcción sube 12,8 % a septiembre",
+        "credit": "Delfino"
+      },
+      "snippets": [
+        {
+          "id": "cfia-intencion-construccion-total",
+          "kind": "number",
+          "importance": 2,
+          "published": null,
+          "headline": "8,3 millones de m², +12,8 %",
+          "body": "La intención de construcción creció 12,8 % entre enero y septiembre de 2026, hasta 8,3 millones de m².",
+          "why": null,
+          "image": null,
+          "tags": [
+            "cfia",
+            "construccion"
+          ],
+          "source": {
+            "name": "Delfino",
+            "url": "https://delfino.cr/2026/10/cfia-reporta-que-la-intencion-de-construccion-crecio-128-durante-los-primeros-nueve-meses-de-2026"
+          }
+        },
+        {
+          "id": "cfia-intencion-construccion-vivienda",
+          "kind": "number",
+          "importance": 2,
+          "published": null,
+          "headline": "Vivienda, 32,5 % del total",
+          "body": "La vivienda representa 32,5 % de los metros tramitados.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "vivienda",
+            "cfia"
+          ],
+          "source": {
+            "name": "Delfino",
+            "url": "https://delfino.cr/2026/10/cfia-reporta-que-la-intencion-de-construccion-crecio-128-durante-los-primeros-nueve-meses-de-2026"
+          }
+        },
+        {
+          "id": "cfia-intencion-construccion-cantones",
+          "kind": "number",
+          "importance": 1,
+          "published": null,
+          "headline": "52 de 84 cantones crecieron",
+          "body": "Heredia central creció 201,9 % y 52 de los 84 cantones registraron aumento.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "cantones",
+            "cfia"
+          ],
+          "source": {
+            "name": "Delfino",
+            "url": "https://delfino.cr/2026/10/cfia-reporta-que-la-intencion-de-construccion-crecio-128-durante-los-primeros-nueve-meses-de-2026"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ccc-tramites-agenda",
+      "category": "construccion",
+      "scope": "cr",
+      "importance": 2,
+      "title": "La Cámara de la Construcción pone la tramitología en el centro",
+      "synopsis": "En «Construyendo País» se presentó un estudio de CEFSA sobre el impacto de los trámites y se informó que la inversión en construcción creció 24 % en el primer semestre. Los trámites definen plazos y costos financieros de cada proyecto. Vigilar propuestas concretas de simplificación.",
+      "image": {
+        "url": "https://www.vidayexito.net/wp-content/uploads/2020/09/csm_Construccion_CRN_a82a59e5a2.jpg",
+        "color": "https://www.vidayexito.net/wp-content/uploads/2020/09/csm_Construccion_CRN_a82a59e5a2.jpg",
+        "alt": "La Cámara de la Construcción pone la tramitología en el centro",
+        "credit": "Vida y Éxito"
+      },
+      "snippets": [
+        {
+          "id": "ccc-tramites-agenda-estudio",
+          "kind": "event",
+          "importance": 2,
+          "published": "2026-11-24",
+          "headline": "Estudio de CEFSA sobre tramitología",
+          "body": "En el encuentro «Construyendo País» del 20 de noviembre se presentó un estudio de CEFSA sobre el impacto de la tramitología.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "camara de la construccion",
+            "tramites"
+          ],
+          "source": {
+            "name": "Vida y Éxito",
+            "url": "https://www.vidayexito.net/negocios/construccion-plantea-agenda-de-inversion-e-infraestructura-para-costa-rica/"
+          }
+        },
+        {
+          "id": "ccc-tramites-agenda-inversion",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-11-24",
+          "headline": "Inversión +24 %, +37 % fuera de la GAM",
+          "body": "La inversión en construcción creció 24 % en el primer semestre y 37 % fuera de la Gran Área Metropolitana.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "inversion",
+            "construccion"
+          ],
+          "source": {
+            "name": "Vida y Éxito",
+            "url": "https://www.vidayexito.net/negocios/construccion-plantea-agenda-de-inversion-e-infraestructura-para-costa-rica/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sala-iv-precedente-presupuesto",
+      "category": "politica",
+      "scope": "cr",
+      "importance": 1,
+      "title": "Sala IV frenó el segundo debate de un presupuesto nacional",
+      "synopsis": "La Sala IV frenó el segundo debate del presupuesto 2027 con una medida cautelar pedida por la presidenta de la Corte, Patricia Vargas, algo poco frecuente. El choque entre poderes resta previsibilidad a las reglas fiscales. Vigilar cómo se resuelve el 29 de noviembre.",
+      "image": {
+        "url": "https://elmundo.cr/wp-content/uploads/2017/06/Sala-Constitucional-IV-Poder-Judicial-Corte-1411160294-EMCR-LMM.jpg",
+        "color": "https://elmundo.cr/wp-content/uploads/2017/06/Sala-Constitucional-IV-Poder-Judicial-Corte-1411160294-EMCR-LMM.jpg",
+        "alt": "Sala IV frenó el segundo debate de un presupuesto nacional",
+        "credit": "elmundo.cr"
+      },
+      "snippets": [
+        {
+          "id": "sala-iv-precedente-presupuesto-cautelar",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-09",
+          "headline": "Cautelar pedida por Patricia Vargas",
+          "body": "La presidenta de la Corte, Patricia Vargas, pidió la medida cautelar que frenó el segundo debate del presupuesto 2027.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "sala iv",
+            "presupuesto 2027"
+          ],
+          "source": {
+            "name": "elmundo.cr",
+            "url": "https://elmundo.cr/costa-rica/sala-iv-frena-aprobacion-del-presupuesto-2027-y-abre-un-choque-inedito-entre-los-poderes/"
+          }
+        },
+        {
+          "id": "sala-iv-precedente-presupuesto-cita",
+          "kind": "quote",
+          "importance": 1,
+          "published": "2026-11-09",
+          "headline": "«Un precedente poco frecuente»",
+          "body": "elmundo.cr calificó la decisión como «un precedente poco frecuente».",
+          "why": null,
+          "image": null,
+          "tags": [
+            "sala iv"
+          ],
+          "source": {
+            "name": "elmundo.cr",
+            "url": "https://elmundo.cr/costa-rica/sala-iv-frena-aprobacion-del-presupuesto-2027-y-abre-un-choque-inedito-entre-los-poderes/"
+          }
+        }
+      ]
+    }
+  ]
+}

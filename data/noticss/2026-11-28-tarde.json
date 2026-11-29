@@ -1,0 +1,1283 @@
+{
+  "schemaVersion": 6,
+  "date": "2026-11-28",
+  "slot": "tarde",
+  "number": 9,
+  "generatedAt": "2026-11-29T02:45:22.008Z",
+  "isSample": false,
+  "weather": {
+    "place": "Cartago",
+    "tempC": 18,
+    "maxC": 21,
+    "minC": 17,
+    "code": 45,
+    "condition": "neblina",
+    "glyph": "cloud",
+    "cloudCover": 97,
+    "rainProb": 98,
+    "sunrise": "05:35",
+    "sunset": "17:11",
+    "rainHours": [
+      43,
+      39,
+      35,
+      35,
+      39,
+      46,
+      55,
+      67,
+      81,
+      90,
+      90,
+      86,
+      84,
+      88,
+      94,
+      98,
+      98,
+      96,
+      90,
+      77,
+      60,
+      43,
+      28,
+      14
+    ],
+    "sky": [
+      "#21385a",
+      "#4c6287",
+      "#8592aa",
+      "#c6bcb0",
+      "#e6c59e"
+    ],
+    "source": {
+      "name": "Open-Meteo",
+      "url": "https://open-meteo.com/"
+    }
+  },
+  "indicators": [
+    {
+      "id": "usd_crc",
+      "label": "Dólar",
+      "value": "₡447,41",
+      "delta": 1.46,
+      "unit": "CRC",
+      "note": "venta · BCCR",
+      "series": [
+        445.95,
+        447.41
+      ],
+      "seriesNote": "26-nov (NoticiasCostaRica) y 28-nov (Acontecer). Delfino marca ₡445,88 el 28-nov: confirmar en BCCR."
+    },
+    {
+      "id": "tba",
+      "label": "Tasa Básica",
+      "value": "3,66 %",
+      "delta": null,
+      "unit": "%",
+      "note": "BCCR",
+      "series": null,
+      "seriesNote": "Sin serie; dato de julio 2026 por fuente secundaria (CostaRicaConsejos). Noviembre no encontrado."
+    },
+    {
+      "id": "contenedor",
+      "label": "Contenedor",
+      "value": "US$4.032",
+      "delta": -397,
+      "unit": "USD/40ft",
+      "note": "Drewry WCI",
+      "series": [
+        4434,
+        4429,
+        4032
+      ],
+      "seriesNote": "Drewry WCI: 1-oct, 29-oct y 26-nov 2026 (este último vía Poland Insight)."
+    },
+    {
+      "id": "cemento",
+      "label": "Cemento",
+      "value": null,
+      "delta": null,
+      "unit": "índice",
+      "note": "INEC",
+      "series": null,
+      "seriesNote": "Nivel no encontrado; solo variación mensual de 0,00% en enero 2026 (INEC, 12-feb-2026)."
+    },
+    {
+      "id": "acero",
+      "label": "Varilla",
+      "value": null,
+      "delta": null,
+      "unit": "índice",
+      "note": "INEC",
+      "series": null,
+      "seriesNote": null
+    }
+  ],
+  "subjects": [
+    {
+      "id": "presupuesto-2027-segundo-debate",
+      "category": "politica",
+      "scope": "cr",
+      "importance": 2,
+      "title": "Presupuesto 2027 se vota mañana a las 3 p. m. sin corregir lo anulado",
+      "synopsis": "El plenario vota el domingo en segundo debate el presupuesto 2027, de ₡12,9 billones, y el oficialismo dejará que las cuatro normas anuladas por la Sala se eliminen solas. Para quien construye en Cartago el riesgo es institucional, no de montos: no hay datos sobre las partidas de BANHVI ni del MOPT. Vigilar nuevas acciones ante la Sala y la ejecución de transferencias a vivienda en enero.",
+      "image": {
+        "url": "https://www.nacion.com/resizer/v2/Y4QNDAEABJAKPKCJH2NNJPTIF4.JPG?smart=true&auth=e65bb18b45e9c7f252db20380567e5643ca0331060723ec2465c0abc772e6d09&width=1440",
+        "color": "https://www.nacion.com/resizer/v2/Y4QNDAEABJAKPKCJH2NNJPTIF4.JPG?smart=true&auth=e65bb18b45e9c7f252db20380567e5643ca0331060723ec2465c0abc772e6d09&width=1440",
+        "alt": "Presupuesto 2027 se vota mañana a las 3 p. m. sin corregir lo anulado",
+        "credit": "La Nación"
+      },
+      "snippets": [
+        {
+          "id": "presupuesto-2027-segundo-debate-hora",
+          "kind": "event",
+          "importance": 3,
+          "published": "2026-11-28",
+          "headline": "Sesión el domingo 29 desde las 3 p. m.",
+          "body": "El plenario votará en segundo debate el expediente 25.754. Por mandato constitucional, ese domingo es el último día para aprobar el Presupuesto Nacional.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "presupuesto",
+            "asamblea"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/politica/por-que-los-diputados-tienen-que-trabajar-este/73BOPZEETNBQLDA5IEV6PQOLUY/story/"
+          }
+        },
+        {
+          "id": "presupuesto-2027-segundo-debate-sin-correccion",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-11-26",
+          "headline": "Pueblo Soberano no quitará las normas anuladas",
+          "body": "Las cuatro disposiciones sobre el Poder Judicial y el FEES que la Sala declaró inconstitucionales quedarán en el texto y se eliminarán por defecto en la votación.",
+          "why": "Es el segundo presupuesto en una semana que se vota sin atender a la Sala.",
+          "image": {
+            "url": "https://observador.cr/wp-content/uploads/2026/11/COMISIONCONSTITUCIONALIDAD.jpg.webp",
+            "color": "https://observador.cr/wp-content/uploads/2026/11/COMISIONCONSTITUCIONALIDAD.jpg.webp",
+            "alt": "Pueblo Soberano no quitará las normas anuladas",
+            "credit": "El Observador"
+          },
+          "tags": [
+            "presupuesto",
+            "sala iv"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": "https://observador.cr/pueblo-soberano-decidio-no-eliminar-inconstitucionalidades-del-presupuesto-2027/"
+          }
+        },
+        {
+          "id": "presupuesto-2027-segundo-debate-sala",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-11-26",
+          "headline": "La Sala: los artículos caen automáticamente",
+          "body": "La resolución indica que, si se aprueba el texto tal cual, esos artículos se eliminan de forma automática. Se prevé que la oposición vuelva a votar en contra.",
+          "why": null,
+          "image": {
+            "url": "https://observador.cr/wp-content/uploads/2026/11/COMISIONCONSTITUCIONALIDAD.jpg.webp",
+            "color": "https://observador.cr/wp-content/uploads/2026/11/COMISIONCONSTITUCIONALIDAD.jpg.webp",
+            "alt": "La Sala: los artículos caen automáticamente",
+            "credit": "El Observador"
+          },
+          "tags": [
+            "sala iv"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": "https://observador.cr/pueblo-soberano-decidio-no-eliminar-inconstitucionalidades-del-presupuesto-2027/"
+          }
+        },
+        {
+          "id": "presupuesto-2027-segundo-debate-monto",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-11-11",
+          "headline": "₡12,9 billones",
+          "body": "Es el tamaño total del Presupuesto Nacional 2027.",
+          "why": null,
+          "image": {
+            "url": "https://teletica-static.ray.media/Files/Sizes/2026/11/11/qu-pasa-si-el-presupuesto-no-se-aprueba-antes-de-que-termine-no_1015999231_760x520.jpg",
+            "color": "https://teletica-static.ray.media/Files/Sizes/2026/11/11/qu-pasa-si-el-presupuesto-no-se-aprueba-antes-de-que-termine-no_1015999231_760x520.jpg",
+            "alt": "₡12,9 billones",
+            "credit": "Teletica"
+          },
+          "tags": [
+            "presupuesto"
+          ],
+          "source": {
+            "name": "Teletica",
+            "url": "https://www.teletica.com/nacional/que-pasa-si-el-presupuesto-no-se-aprueba-antes-de-que-termine-noviembre_420920"
+          }
+        }
+      ]
+    },
+    {
+      "id": "crucitas-referendum",
+      "category": "politica",
+      "scope": "cr",
+      "importance": 2,
+      "title": "Crucitas: votación de la convocatoria la próxima semana, consulta hacia mediados de 2027",
+      "synopsis": "El oficialismo dice tener los 29 votos para convocar la próxima semana el referéndum sobre minería en Crucitas, que el TSE podría realizar en junio o julio de 2027. El efecto directo en vivienda es bajo, pero la campaña dominará la agenda del primer semestre y la figura de conveniencia nacional para agilizar trámites es un precedente. Vigilar la votación en plenario y una eventual consulta del TSE a la Sala IV.",
+      "image": {
+        "url": "https://observador.cr/wp-content/uploads/2026/10/PPSOPLENARIO1.jpg.webp",
+        "color": "https://observador.cr/wp-content/uploads/2026/10/PPSOPLENARIO1.jpg.webp",
+        "alt": "Crucitas: votación de la convocatoria la próxima semana, consulta hacia mediados de 2027",
+        "credit": "El Observador"
+      },
+      "snippets": [
+        {
+          "id": "crucitas-referendum-votos",
+          "kind": "fact",
+          "importance": 3,
+          "published": "2026-11-27",
+          "headline": "Pueblo Soberano busca votar la próxima semana",
+          "body": "El oficialismo afirma tener 29 votos para el expediente 24.717. El subjefe de fracción, Juan Manuel Quesada, pidió a las bancadas \"que no atrasen la votación\".",
+          "why": null,
+          "image": null,
+          "tags": [
+            "crucitas",
+            "referéndum"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": "https://observador.cr/oficialismo-buscara-aprobar-la-proxima-semana-la-convocatoria-a-referendum-sobre-crucitas/"
+          }
+        },
+        {
+          "id": "crucitas-referendum-calendario",
+          "kind": "event",
+          "importance": 2,
+          "published": "2026-11-28",
+          "headline": "Consulta estimada para junio o julio de 2027",
+          "body": "Diputados y abogados calculan esa fecha. El TSE confirmó ₡2.500 millones en el presupuesto 2027 para un eventual referéndum.",
+          "why": null,
+          "image": {
+            "url": "https://images.hoy.cr/wp-content/uploads/2026/11/Laura-Fernandez-y-Yara-Jimenez.jpeg",
+            "color": "https://images.hoy.cr/wp-content/uploads/2026/11/Laura-Fernandez-y-Yara-Jimenez.jpeg",
+            "alt": "Consulta estimada para junio o julio de 2027",
+            "credit": "CRHoy"
+          },
+          "tags": [
+            "tse",
+            "referéndum"
+          ],
+          "source": {
+            "name": "CRHoy",
+            "url": "https://crhoy.com/nacionales/los-pasos-que-debe-superar-antes-de-la-votacion-el-referendum-sobre-crucitas/"
+          }
+        },
+        {
+          "id": "crucitas-referendum-conveniencia",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-11-28",
+          "headline": "Minería de \"conveniencia nacional\"",
+          "body": "El proyecto declara así la minería en Crucitas, lo que agilizaría trámites e inversión pública.",
+          "why": "Es un precedente de aceleración de trámites que podría replicarse en otros sectores.",
+          "image": {
+            "url": "https://images.hoy.cr/wp-content/uploads/2026/11/Laura-Fernandez-y-Yara-Jimenez.jpeg",
+            "color": "https://images.hoy.cr/wp-content/uploads/2026/11/Laura-Fernandez-y-Yara-Jimenez.jpeg",
+            "alt": "Minería de \"conveniencia nacional\"",
+            "credit": "CRHoy"
+          },
+          "tags": [
+            "trámites",
+            "minería"
+          ],
+          "source": {
+            "name": "CRHoy",
+            "url": "https://crhoy.com/nacionales/los-pasos-que-debe-superar-antes-de-la-votacion-el-referendum-sobre-crucitas/"
+          }
+        },
+        {
+          "id": "crucitas-referendum-umbral",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-11-28",
+          "headline": "30% de participación para que valga",
+          "body": "La presidencia legislativa tiene ocho días hábiles para enviar la solicitud al TSE. Fernández estima en cerca de US$2.000 millones el oro extraído ilegalmente.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "referéndum"
+          ],
+          "source": {
+            "name": "Tico Times",
+            "url": "https://ticotimes.net/2026/11/28/crucitas-gold-mining-referendum-request-fernandez"
+          }
+        },
+        {
+          "id": "crucitas-referendum-oposicion",
+          "kind": "quote",
+          "importance": 1,
+          "published": "2026-11-27",
+          "headline": "\"Nos veremos en las calles\"",
+          "body": "El Frente Amplio apoya que la ciudadanía decida, pero mantiene su rechazo a la minería.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "oposición"
+          ],
+          "source": {
+            "name": "Semanario Universidad",
+            "url": "https://semanariouniversidad.com/pais/oposicion-recibe-con-cautela-propuesta-de-referendum-sobre-crucitas-y-cuestiona-proyecto-minero-del-ejecutivo/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bccr-tpm-275",
+      "category": "economia",
+      "scope": "cr",
+      "importance": 3,
+      "title": "BCCR baja la tasa a 2,75% y vigila el dólar",
+      "synopsis": "El Banco Central redujo la Tasa de Política Monetaria de 3% a 2,75% y dice estar listo para actuar si se desordena el mercado cambiario. El crédito en colones debería abaratarse de forma gradual; por la regla de unos seis meses de rezago, el alivio en hipotecas ligadas a la TBP llegaría hacia mediados de 2027, como inferencia. Vigilar la reunión del 9 de diciembre y cualquier intervención cambiaria.",
+      "image": {
+        "url": "https://www.nacion.com/resizer/v2/6CHYAEWNBFG4ROZ2Q6I4UDHU3Q.jpg?smart=true&auth=f000f47c4b1de626c8377ce258e8e240d4d390cee9b7c213c1cbb4c4caca9554&width=1440",
+        "color": "https://www.nacion.com/resizer/v2/6CHYAEWNBFG4ROZ2Q6I4UDHU3Q.jpg?smart=true&auth=f000f47c4b1de626c8377ce258e8e240d4d390cee9b7c213c1cbb4c4caca9554&width=1440",
+        "alt": "BCCR baja la tasa a 2,75% y vigila el dólar",
+        "credit": "La Nación"
+      },
+      "snippets": [
+        {
+          "id": "bccr-tpm-275-decision",
+          "kind": "number",
+          "importance": 3,
+          "published": "2026-11-27",
+          "headline": "TPM baja de 3% a 2,75%",
+          "body": "Decisión unánime, vigente desde el 27 de noviembre. Las expectativas de inflación rondan el 2%, bajo la meta de 3%.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "tasas",
+            "bccr"
+          ],
+          "source": {
+            "name": "PymeNoticias",
+            "url": "https://www.pymenoticias.com/post/costa-rica-bccr-recorta-tasa-politica-monetaria"
+          }
+        },
+        {
+          "id": "bccr-tpm-275-listo",
+          "kind": "quote",
+          "importance": 2,
+          "published": "2026-11-28",
+          "headline": "\"Listo para actuar\"",
+          "body": "El BCCR intervendría si la brecha entre tasas en colones y dólares desordena el mercado cambiario. La distancia frente al piso de la Fed pasó de 75 a 100 puntos base.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "dólar",
+            "bccr"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/economia/bccr-bajo-la-tpm-pero-advierte-que-esta-listo-para/5EGHPPUYFZEG5FEIAF6MNJ2QDU/story/"
+          }
+        },
+        {
+          "id": "bccr-tpm-275-9dic",
+          "kind": "event",
+          "importance": 2,
+          "published": "2026-11-28",
+          "headline": "Próxima cita: 9 de diciembre",
+          "body": "Róger Madrigal advirtió que ese día la brecha frente a la Fed \"podría ampliarse más\".",
+          "why": null,
+          "image": null,
+          "tags": [
+            "bccr",
+            "fed"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/economia/bccr-bajo-la-tpm-pero-advierte-que-esta-listo-para/5EGHPPUYFZEG5FEIAF6MNJ2QDU/story/"
+          }
+        },
+        {
+          "id": "bccr-tpm-275-rezago",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-05-01",
+          "headline": "Unos seis meses hasta la Tasa Básica",
+          "body": "Los cambios de la TPM suelen verse en la Tasa Básica Pasiva aproximadamente seis meses después.",
+          "why": "Por esa regla, el alivio en cuotas hipotecarias ligadas a la TBP llegaría hacia mediados de 2027.",
+          "image": null,
+          "tags": [
+            "tbp",
+            "hipotecas"
+          ],
+          "source": {
+            "name": "Delfino",
+            "url": "https://delfino.cr/2026/05/banco-central-mantiene-tasa-de-politica-monetaria-en-325-y-prev"
+          }
+        },
+        {
+          "id": "bccr-tpm-275-pib",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-11-27",
+          "headline": "PIB: 3,2% en 2026 y 3,3% en 2027",
+          "body": "Proyección del Informe de Política Monetaria de octubre.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "crecimiento"
+          ],
+          "source": {
+            "name": "PymeNoticias",
+            "url": "https://www.pymenoticias.com/post/costa-rica-bccr-recorta-tasa-politica-monetaria"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dolar-minimo",
+      "category": "economia",
+      "scope": "cr",
+      "importance": 2,
+      "title": "Dólar en mínimos históricos en Monex; referencias del sábado no coinciden",
+      "synopsis": "El dólar en Monex sigue en mínimos históricos y la referencia de venta del 28 de noviembre ronda ₡446-447, según fuentes que no coinciden. Un colón fuerte abarata insumos importados pero complica la venta a quien gana en colones y compara precios en dólares. Vigilar la confirmación directa en el BCCR y si el Banco interviene por volatilidad.",
+      "image": {
+        "url": "https://www.nacion.com/resizer/v2/6CHYAEWNBFG4ROZ2Q6I4UDHU3Q.jpg?smart=true&auth=f000f47c4b1de626c8377ce258e8e240d4d390cee9b7c213c1cbb4c4caca9554&width=1440",
+        "color": "https://www.nacion.com/resizer/v2/6CHYAEWNBFG4ROZ2Q6I4UDHU3Q.jpg?smart=true&auth=f000f47c4b1de626c8377ce258e8e240d4d390cee9b7c213c1cbb4c4caca9554&width=1440",
+        "alt": "Dólar en mínimos históricos en Monex; referencias del sábado no coinciden",
+        "credit": "La Nación"
+      },
+      "snippets": [
+        {
+          "id": "dolar-minimo-monex",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-11-28",
+          "headline": "Mínimos históricos en Monex",
+          "body": "El BCCR advierte que podría actuar si la brecha de tasas desordena el mercado cambiario.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "dólar",
+            "monex"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/economia/bccr-bajo-la-tpm-pero-advierte-que-esta-listo-para/5EGHPPUYFZEG5FEIAF6MNJ2QDU/story/"
+          }
+        },
+        {
+          "id": "dolar-minimo-referencia",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-11-28",
+          "headline": "Venta en ₡447,41",
+          "body": "Referencia del 28-nov según Acontecer, con compra en ₡440,18. Delfino reporta ₡445,88 / ₡440,56, sin fecha explícita.",
+          "why": "Las cifras deben confirmarse en el BCCR antes de usarlas para fijar precios.",
+          "image": {
+            "url": "https://acontecer.co.cr/tipo-de-cambio/opengraph-image?8a1e84b001d12915",
+            "color": "https://acontecer.co.cr/tipo-de-cambio/opengraph-image?8a1e84b001d12915",
+            "alt": "Venta en ₡447,41",
+            "credit": "Acontecer"
+          },
+          "tags": [
+            "tipo de cambio"
+          ],
+          "source": {
+            "name": "Acontecer",
+            "url": "https://acontecer.co.cr/tipo-de-cambio"
+          }
+        },
+        {
+          "id": "dolar-minimo-rentas",
+          "kind": "quote",
+          "importance": 1,
+          "published": "2026-11-28",
+          "headline": "Madrigal y el impuesto a rentas pasivas",
+          "body": "El presidente del BCCR señaló un posible efecto del impuesto de 15% a rentas pasivas en el extranjero sobre el tipo de cambio y las inversiones.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "impuestos",
+            "dólar"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/economia/bccr-bajo-la-tpm-pero-advierte-que-esta-listo-para/5EGHPPUYFZEG5FEIAF6MNJ2QDU/story/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ormuz-petroleo-fletes",
+      "category": "geopolitica",
+      "scope": "mundo",
+      "importance": 2,
+      "title": "Brent sube en la semana; el flete de contenedores sigue bajando",
+      "synopsis": "El Brent cerró el viernes en US$95,44 tras su primera alza semanal de noviembre por ataques en Ormuz, mientras el contenedor de 40 pies bajó 3%, a US$4.032. Para la obra en Cartago, el combustible y el transporte presionan al alza y el flete de importación al alza no: los costos se mueven en direcciones opuestas. Vigilar si el repunte llega al próximo cálculo de ARESEP tras la rebaja de diciembre.",
+      "image": {
+        "url": "https://lajornadasanluis.com.mx/wp-content/uploads/2026/11/petroleo-4.webp",
+        "color": "https://lajornadasanluis.com.mx/wp-content/uploads/2026/11/petroleo-4.webp",
+        "alt": "Brent sube en la semana; el flete de contenedores sigue bajando",
+        "credit": "La Jornada San Luis"
+      },
+      "snippets": [
+        {
+          "id": "ormuz-petroleo-fletes-brent",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-11-27",
+          "headline": "Brent cierra en US$95,44",
+          "body": "Cayó 1,2% el viernes, pero subió cerca de 3% en la semana y rompió tres semanas de pérdidas. El WTI cerró en US$83,08.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "petróleo"
+          ],
+          "source": {
+            "name": "La Jornada San Luis",
+            "url": "https://lajornadasanluis.com.mx/brent-registra-su-primera-alza-semanal-en-noviembre-por-temores-de-suministros"
+          }
+        },
+        {
+          "id": "ormuz-petroleo-fletes-ataques",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-11-27",
+          "headline": "Ataques a tanqueros e infraestructura saudita",
+          "body": "El alza respondió a ataques contra tanqueros en Ormuz y contra instalaciones energéticas sauditas; en la sesión tocó su máximo desde el 9 de noviembre.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "ormuz",
+            "geopolítica"
+          ],
+          "source": {
+            "name": "La Jornada San Luis",
+            "url": "https://lajornadasanluis.com.mx/brent-registra-su-primera-alza-semanal-en-noviembre-por-temores-de-suministros"
+          }
+        },
+        {
+          "id": "ormuz-petroleo-fletes-wci",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-11-28",
+          "headline": "Contenedor de 40 pies: US$4.032",
+          "body": "El Drewry WCI bajó 3% el 26-nov. Shanghái–Nueva York cayó 7%, a US$7.615, por demanda débil en el transpacífico.",
+          "why": null,
+          "image": {
+            "url": "https://cdn.polandinsight.com/2026/11/Fracht-morski-kontenery-import-eksport-transport-1280x854.webp",
+            "color": "https://cdn.polandinsight.com/2026/11/Fracht-morski-kontenery-import-eksport-transport-1280x854.webp",
+            "alt": "Contenedor de 40 pies: US$4.032",
+            "credit": "Poland Insight"
+          },
+          "tags": [
+            "fletes"
+          ],
+          "source": {
+            "name": "Poland Insight",
+            "url": "https://polandinsight.com/container-freight-rates-november-2026"
+          }
+        }
+      ]
+    },
+    {
+      "id": "presupuesto-extraordinario-sala-iv",
+      "category": "politica",
+      "scope": "cr",
+      "importance": 1,
+      "title": "Extraordinario 2026 aprobado con 29 votos pese a la Sala",
+      "synopsis": "El presupuesto extraordinario 2026 se aprobó con 29 votos contra 25 y un recorte de más de US$29 millones al Poder Judicial, aunque la Sala había señalado que requería 38. Para el sector, el punto es la previsibilidad institucional en decisiones fiscales que afectan transferencias y obra. Vigilar acciones posteriores ante la Sala Constitucional.",
+      "image": {
+        "url": "https://www.infobae.com/resizer/v2/SXYTUSL35NCILEAAJSFHCSFYLE.png?auth=760cbbe665a22c25c8c328c94cf507015609b18f8126913185ffb9aab7c93090&smart=true&width=1200&height=630&quality=85",
+        "color": "https://www.infobae.com/resizer/v2/SXYTUSL35NCILEAAJSFHCSFYLE.png?auth=760cbbe665a22c25c8c328c94cf507015609b18f8126913185ffb9aab7c93090&smart=true&width=1200&height=630&quality=85",
+        "alt": "Extraordinario 2026 aprobado con 29 votos pese a la Sala",
+        "credit": "Infobae"
+      },
+      "snippets": [
+        {
+          "id": "presupuesto-extraordinario-sala-iv-votos",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-11-28",
+          "headline": "29 votos contra 25",
+          "body": "Aprobado en segundo debate el 26 de noviembre, con un recorte al Poder Judicial superior a US$29 millones.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "presupuesto",
+            "poder judicial"
+          ],
+          "source": {
+            "name": "Infobae",
+            "url": "https://www.infobae.com/costa-rica/2026/11/28/congreso-de-costa-rica-aprueba-polemico-presupuesto-con-recortes-al-poder-judicial-pese-a-advertencias-de-la-sala-constitucional/"
+          }
+        },
+        {
+          "id": "presupuesto-extraordinario-sala-iv-38",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-28",
+          "headline": "La Sala pedía 38 votos",
+          "body": "La Sala citó el artículo 167 de la Constitución; la presidenta legislativa, Yara Jiménez, consideró suficiente la mayoría absoluta de los presentes.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "sala iv"
+          ],
+          "source": {
+            "name": "Infobae",
+            "url": "https://www.infobae.com/costa-rica/2026/11/28/congreso-de-costa-rica-aprueba-polemico-presupuesto-con-recortes-al-poder-judicial-pese-a-advertencias-de-la-sala-constitucional/"
+          }
+        }
+      ]
+    }
+  ],
+  "suggestions": [
+    {
+      "id": "deficit-deuda-2026",
+      "category": "economia",
+      "scope": "cr",
+      "importance": 2,
+      "title": "Déficit a 3,8% del PIB y deuda a 62%",
+      "synopsis": "Según el Marco Fiscal citado por el BCCR, el déficit financiero cerraría 2026 en 3,8% del PIB y la deuda subiría a 62%. El gasto de capital creció 19,1% a agosto, una señal favorable para la obra pública. Vigilar si el mayor peso de intereses recorta inversión en 2027.",
+      "image": {
+        "url": "https://images.hoy.cr/wp-content/uploads/2025/06/Ministerio-de-Hacienda.jpg",
+        "color": "https://images.hoy.cr/wp-content/uploads/2025/06/Ministerio-de-Hacienda.jpg",
+        "alt": "Déficit a 3,8% del PIB y deuda a 62%",
+        "credit": "CRHoy"
+      },
+      "snippets": [
+        {
+          "id": "deficit-deuda-2026-cifras",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-11-15",
+          "headline": "Déficit de 3,8% del PIB",
+          "body": "Los intereses pasan de 4,4% a 4,7% del PIB y la deuda de 60,4% a 62,0%.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "fiscal",
+            "deuda"
+          ],
+          "source": {
+            "name": "CRHoy",
+            "url": "https://crhoy.com/economia/aumentan-el-deficit-fiscal-y-la-deuda-del-gobierno/"
+          }
+        },
+        {
+          "id": "deficit-deuda-2026-capital",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-11-15",
+          "headline": "Gasto de capital +19,1%",
+          "body": "Crecimiento acumulado a agosto.",
+          "why": "Es el rubro que financia obra pública.",
+          "image": null,
+          "tags": [
+            "obra pública"
+          ],
+          "source": {
+            "name": "CRHoy",
+            "url": "https://crhoy.com/economia/aumentan-el-deficit-fiscal-y-la-deuda-del-gobierno/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "inflacion-octubre",
+      "category": "economia",
+      "scope": "cr",
+      "importance": 1,
+      "title": "Inflación vuelve a terreno positivo: 0,55% en octubre",
+      "synopsis": "La inflación interanual fue de 0,55% en octubre, el segundo mes positivo tras 16 negativos, empujada por combustibles y transporte. Para la construcción anticipa presión gradual en costos logísticos. Vigilar el IPC de noviembre, aún no encontrado.",
+      "image": {
+        "url": "https://gxtra-cr-dxtra.cdn.mediatiquepress.com/wp-content/uploads/2026/11/1500270-7bba773aaca2839aaeb3af3e0d79bc27b147b14a51940f25bc5ea37bdb5e552e.jpg",
+        "color": "https://gxtra-cr-dxtra.cdn.mediatiquepress.com/wp-content/uploads/2026/11/1500270-7bba773aaca2839aaeb3af3e0d79bc27b147b14a51940f25bc5ea37bdb5e552e.jpg",
+        "alt": "Inflación vuelve a terreno positivo: 0,55% en octubre",
+        "credit": "Diario Extra"
+      },
+      "snippets": [
+        {
+          "id": "inflacion-octubre-dato",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-11-06",
+          "headline": "0,55% interanual",
+          "body": "Variación mensual de 0,39%, impulsada por combustibles y transporte.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "inflación",
+            "inec"
+          ],
+          "source": {
+            "name": "Diario Extra",
+            "url": "https://www.diarioextra.com/noticia/inflacion-sube-impulsada-por-combustibles-y-transporte/"
+          }
+        },
+        {
+          "id": "inflacion-octubre-racha",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-06",
+          "headline": "Segundo mes positivo",
+          "body": "Llega después de 16 meses de inflación negativa.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "inflación"
+          ],
+          "source": {
+            "name": "Diario Extra",
+            "url": "https://www.diarioextra.com/noticia/inflacion-sube-impulsada-por-combustibles-y-transporte/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rentas-pasivas-15",
+      "category": "economia",
+      "scope": "cr",
+      "importance": 1,
+      "title": "Impuesto de 15% a rentas pasivas del exterior",
+      "synopsis": "Hacienda propuso gravar con 15% las rentas pasivas del exterior (expediente 25.796), junto con un proyecto sobre exoneraciones. El BCCR advierte posibles efectos sobre el tipo de cambio y la inversión, relevantes para compradores con ahorros afuera. Vigilar su avance legislativo.",
+      "image": {
+        "url": "https://www.nacion.com/resizer/v2/TXNXYBJRKJE77MRKKEJFBC3O4Y.jpeg?smart=true&auth=ca6d3c46bc67ed907fc70a50a6fbc5b83d2be063d33347209143d8cf0b22f2d4&width=1440",
+        "color": "https://www.nacion.com/resizer/v2/TXNXYBJRKJE77MRKKEJFBC3O4Y.jpeg?smart=true&auth=ca6d3c46bc67ed907fc70a50a6fbc5b83d2be063d33347209143d8cf0b22f2d4&width=1440",
+        "alt": "Impuesto de 15% a rentas pasivas del exterior",
+        "credit": "La Nación"
+      },
+      "snippets": [
+        {
+          "id": "rentas-pasivas-15-proyecto",
+          "kind": "fact",
+          "importance": 1,
+          "published": null,
+          "headline": "Expediente 25.796",
+          "body": "Presentado el 22 de septiembre junto con el 25.797 sobre exoneraciones.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "impuestos",
+            "hacienda"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/economia/hacienda-propone-impuesto-del-15-a-rentas-pasivas/FAWHTYZQKNG4ZKACOS5FH7UQBM/story/"
+          }
+        },
+        {
+          "id": "rentas-pasivas-15-bccr",
+          "kind": "quote",
+          "importance": 1,
+          "published": "2026-11-28",
+          "headline": "Madrigal ve efecto cambiario",
+          "body": "El presidente del BCCR mencionó un posible efecto sobre el tipo de cambio y las inversiones.",
+          "why": null,
+          "image": {
+            "url": "https://www.nacion.com/resizer/v2/6CHYAEWNBFG4ROZ2Q6I4UDHU3Q.jpg?smart=true&auth=f000f47c4b1de626c8377ce258e8e240d4d390cee9b7c213c1cbb4c4caca9554&width=1440",
+            "color": "https://www.nacion.com/resizer/v2/6CHYAEWNBFG4ROZ2Q6I4UDHU3Q.jpg?smart=true&auth=f000f47c4b1de626c8377ce258e8e240d4d390cee9b7c213c1cbb4c4caca9554&width=1440",
+            "alt": "Madrigal ve efecto cambiario",
+            "credit": "La Nación"
+          },
+          "tags": [
+            "dólar"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/economia/bccr-bajo-la-tpm-pero-advierte-que-esta-listo-para/5EGHPPUYFZEG5FEIAF6MNJ2QDU/story/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "deuda-38-votos",
+      "category": "politica",
+      "scope": "cr",
+      "importance": 1,
+      "title": "Proyecto exige 38 votos para emitir deuda",
+      "synopsis": "Un proyecto reformaría el artículo 89 de la Ley de Administración Financiera para que el Gobierno necesite 38 votos al emitir títulos de deuda. Endurecería el financiamiento estatal y, con él, el de la obra pública. Vigilar su trámite en comisión.",
+      "image": {
+        "url": "https://img.delfino.cr/wp-content/uploads/2026/11/curul-en-llamas.jpg?w=1536",
+        "color": "https://img.delfino.cr/wp-content/uploads/2026/11/curul-en-llamas.jpg?w=1536",
+        "alt": "Proyecto exige 38 votos para emitir deuda",
+        "credit": "Delfino"
+      },
+      "snippets": [
+        {
+          "id": "deuda-38-votos-reforma",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-28",
+          "headline": "Reforma al artículo 89",
+          "body": "El Gobierno requeriría al menos 38 votos para emitir títulos de deuda.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "deuda",
+            "asamblea"
+          ],
+          "source": {
+            "name": "Delfino",
+            "url": "https://delfino.cr/2026/11/que-hizo-el-congreso-esta-semana-del-23-al-26-de-noviembre-de-2026"
+          }
+        },
+        {
+          "id": "deuda-38-votos-crucitas",
+          "kind": "quote",
+          "importance": 1,
+          "published": "2026-11-28",
+          "headline": "\"Se está saliendo de las manos\"",
+          "body": "El mismo resumen semanal recoge que la presidenta admitió así la situación en Crucitas.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "crucitas"
+          ],
+          "source": {
+            "name": "Delfino",
+            "url": "https://delfino.cr/2026/11/que-hizo-el-congreso-esta-semana-del-23-al-26-de-noviembre-de-2026"
+          }
+        }
+      ]
+    },
+    {
+      "id": "impuesto-cigarrillos",
+      "category": "politica",
+      "scope": "cr",
+      "importance": 1,
+      "title": "Proponen rebajar 23,6% el impuesto a cigarrillos",
+      "synopsis": "El expediente 25.668 bajaría el impuesto de ₡26,19 a ₡20 por unidad con el argumento de combatir el contrabando. Es contexto fiscal: menos recaudación presiona un presupuesto ya ajustado. Vigilar la reacción de las instituciones de salud y su trámite.",
+      "image": {
+        "url": "https://www.infobae.com/resizer/v2/XHV6SECDRNDO7MHWNC73O4MCSI.jpg?auth=00ea41da3c644bb3cfef3c8f818e7cdfc1cbc2a371938f65f1c0a7a934cfa6d6&smart=true&width=1200&height=630&quality=85",
+        "color": "https://www.infobae.com/resizer/v2/XHV6SECDRNDO7MHWNC73O4MCSI.jpg?auth=00ea41da3c644bb3cfef3c8f818e7cdfc1cbc2a371938f65f1c0a7a934cfa6d6&smart=true&width=1200&height=630&quality=85",
+        "alt": "Proponen rebajar 23,6% el impuesto a cigarrillos",
+        "credit": "Infobae"
+      },
+      "snippets": [
+        {
+          "id": "impuesto-cigarrillos-monto",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-11-28",
+          "headline": "De ₡26,19 a ₡20 por unidad",
+          "body": "Rebaja de 23,6% planteada para combatir el contrabando.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "impuestos"
+          ],
+          "source": {
+            "name": "Infobae",
+            "url": "https://infobae.com/costa-rica/2026/11/28/costa-rica-busca-reducir-un-236-el-impuesto-a-los-cigarrillos-instituciones-advierten-riesgos-para-la-salud-y-la-prevencion-del-tabaquismo"
+          }
+        },
+        {
+          "id": "impuesto-cigarrillos-salud",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-28",
+          "headline": "Salud advierte riesgos",
+          "body": "Instituciones de salud alertan sobre efectos en la prevención del tabaquismo.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "salud"
+          ],
+          "source": {
+            "name": "Infobae",
+            "url": "https://infobae.com/costa-rica/2026/11/28/costa-rica-busca-reducir-un-236-el-impuesto-a-los-cigarrillos-instituciones-advierten-riesgos-para-la-salud-y-la-prevencion-del-tabaquismo"
+          }
+        }
+      ]
+    },
+    {
+      "id": "acuerdos-aereos-conars",
+      "category": "geopolitica",
+      "scope": "cr",
+      "importance": 1,
+      "title": "Acuerdos aéreos con El Salvador y Uruguay",
+      "synopsis": "Se aprobaron las leyes 10.985 y 10.984 de servicios aéreos con El Salvador y Uruguay, y avanza un consejo asesor de responsabilidad social coordinado por el MEIC. Mejor conectividad regional favorece negocios e inversión. Vigilar la integración del Conars y su peso en empresas.",
+      "image": {
+        "url": "https://img.delfino.cr/wp-content/uploads/2026/11/curul-en-llamas.jpg?w=1536",
+        "color": "https://img.delfino.cr/wp-content/uploads/2026/11/curul-en-llamas.jpg?w=1536",
+        "alt": "Acuerdos aéreos con El Salvador y Uruguay",
+        "credit": "Delfino"
+      },
+      "snippets": [
+        {
+          "id": "acuerdos-aereos-conars-leyes",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-28",
+          "headline": "Leyes 10.985 y 10.984",
+          "body": "Acuerdos aéreos con El Salvador y Uruguay, respectivamente.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "conectividad"
+          ],
+          "source": {
+            "name": "Delfino",
+            "url": "https://delfino.cr/2026/11/que-hizo-el-congreso-esta-semana-del-23-al-26-de-noviembre-de-2026"
+          }
+        },
+        {
+          "id": "acuerdos-aereos-conars-consejo",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-28",
+          "headline": "Conars: 13 representantes",
+          "body": "El Consejo Nacional Asesor de Responsabilidad Social sería coordinado por el MEIC.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "gestión",
+            "meic"
+          ],
+          "source": {
+            "name": "Delfino",
+            "url": "https://delfino.cr/2026/11/que-hizo-el-congreso-esta-semana-del-23-al-26-de-noviembre-de-2026"
+          }
+        }
+      ]
+    },
+    {
+      "id": "arancel-eeuu-125",
+      "category": "geopolitica",
+      "scope": "mundo",
+      "importance": 1,
+      "title": "Arancel de EE. UU. de 12,5% a Costa Rica",
+      "synopsis": "La USTR elevó el arancel a Costa Rica de 10% a 12,5% tras investigar controles sobre trabajo forzoso. Dispositivos médicos y manufactura, motores del empleo en Cartago, están entre los más afectados. No hay novedades recientes; vigilar cambios en esa investigación.",
+      "image": {
+        "url": "https://www.elfinancierocr.com/resizer/v2/3OLRJF4BCNDVRK3BDOEZAVUVHA.jpg?smart=true&auth=9914d7c297ceb3a0f1729436a7890a1373793b1dc0936a55da1a137a75d034a0&width=1440",
+        "color": "https://www.elfinancierocr.com/resizer/v2/3OLRJF4BCNDVRK3BDOEZAVUVHA.jpg?smart=true&auth=9914d7c297ceb3a0f1729436a7890a1373793b1dc0936a55da1a137a75d034a0&width=1440",
+        "alt": "Arancel de EE. UU. de 12,5% a Costa Rica",
+        "credit": "El Financiero"
+      },
+      "snippets": [
+        {
+          "id": "arancel-eeuu-125-tasa",
+          "kind": "number",
+          "importance": 1,
+          "published": null,
+          "headline": "Del 10% al 12,5%",
+          "body": "La USTR abrió investigaciones a 60 economías sobre controles de trabajo forzoso.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "aranceles",
+            "eeuu"
+          ],
+          "source": {
+            "name": "El Financiero",
+            "url": "https://www.elfinancierocr.com/economia-y-politica/estados-unidos-eleva-a-125-el-arancel-a-las/OQMXGE5JCFFCXOA4XGF4VTDICA/story/"
+          }
+        },
+        {
+          "id": "arancel-eeuu-125-sectores",
+          "kind": "fact",
+          "importance": 1,
+          "published": null,
+          "headline": "Dispositivos médicos, entre los afectados",
+          "body": "La manufactura y los dispositivos médicos figuran entre los sectores más golpeados.",
+          "why": "Esos sectores sostienen buena parte del empleo y la demanda de vivienda en Cartago.",
+          "image": null,
+          "tags": [
+            "zonas francas"
+          ],
+          "source": {
+            "name": "El Financiero",
+            "url": "https://www.elfinancierocr.com/economia-y-politica/estados-unidos-eleva-a-125-el-arancel-a-las/OQMXGE5JCFFCXOA4XGF4VTDICA/story/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "zonas-francas-cartago",
+      "category": "geopolitica",
+      "scope": "cr",
+      "importance": 2,
+      "title": "Inversión en zonas francas creció 266% en el primer trimestre",
+      "synopsis": "La inversión extranjera en zonas francas creció 266% en el primer trimestre de 2026, según datos preliminares del BCCR, y La Lima suma más de 9.500 empleos directos. Es un motor directo de demanda de vivienda en Cartago. Vigilar si el arancel de EE. UU. frena nuevas inversiones.",
+      "image": {
+        "url": "https://www.revistaeyn.com/binrepository/994x630/0c0/0d0/none/26086/RXQY/coyol-free-zone_14875609_20260701111538.jpg",
+        "color": "https://www.revistaeyn.com/binrepository/994x630/0c0/0d0/none/26086/RXQY/coyol-free-zone_14875609_20260701111538.jpg",
+        "alt": "Inversión en zonas francas creció 266% en el primer trimestre",
+        "credit": "Revista EyN"
+      },
+      "snippets": [
+        {
+          "id": "zonas-francas-cartago-crecimiento",
+          "kind": "number",
+          "importance": 2,
+          "published": null,
+          "headline": "+266% en el primer trimestre",
+          "body": "Datos preliminares del BCCR sobre inversión extranjera en zona franca.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "inversión",
+            "zonas francas"
+          ],
+          "source": {
+            "name": "Revista EyN",
+            "url": "https://www.revistaeyn.com/empresasymanagement/inversion-en-zonas-francas-de-costa-rica-crecio-266-al-primer-trimestre-JH31278199"
+          }
+        },
+        {
+          "id": "zonas-francas-cartago-lima",
+          "kind": "number",
+          "importance": 2,
+          "published": null,
+          "headline": "La Lima: más de 9.500 empleos",
+          "body": "La zona franca acumula más de US$1.186 millones de inversión.",
+          "why": "Empleo formal cerca de Cartago se traduce en demanda de vivienda.",
+          "image": null,
+          "tags": [
+            "cartago",
+            "empleo"
+          ],
+          "source": {
+            "name": "Revista EyN",
+            "url": "https://www.revistaeyn.com/empresasymanagement/inversion-en-zonas-francas-de-costa-rica-crecio-266-al-primer-trimestre-JH31278199"
+          }
+        }
+      ]
+    },
+    {
+      "id": "banhvi-450000-bonos",
+      "category": "construccion",
+      "scope": "cr",
+      "importance": 1,
+      "title": "BANHVI llega a 450.000 bonos de vivienda",
+      "synopsis": "El BANHVI alcanzó 450.000 bonos entregados en 40 años, equivalentes a una cuarta parte del parque habitacional. Confirma el peso del bono en la vivienda social. Vigilar las transferencias a BANHVI en el presupuesto 2027, aún sin detalle.",
+      "image": {
+        "url": "https://www.infobae.com/resizer/v2/HL4OC3HQCNC3TOXMSVOIFW5O2Q.jpg?auth=8413b3a3fe549c8f2c13221eddb5bcfe0a6fdc0f0def5f0efd9c42d13dd62018&smart=true&width=1200&height=630&quality=85",
+        "color": "https://www.infobae.com/resizer/v2/HL4OC3HQCNC3TOXMSVOIFW5O2Q.jpg?auth=8413b3a3fe549c8f2c13221eddb5bcfe0a6fdc0f0def5f0efd9c42d13dd62018&smart=true&width=1200&height=630&quality=85",
+        "alt": "BANHVI llega a 450.000 bonos de vivienda",
+        "credit": "Infobae"
+      },
+      "snippets": [
+        {
+          "id": "banhvi-450000-bonos-cifra",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-11-23",
+          "headline": "450.000 bonos",
+          "body": "Equivalen a una cuarta parte del parque habitacional del país.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "banhvi",
+            "vivienda"
+          ],
+          "source": {
+            "name": "Infobae",
+            "url": "https://www.infobae.com/costa-rica/2026/11/23/costa-rica-alcanza-los-450000-bonos-de-vivienda-entregados-tras-40-anos-de-impulso-habitacional/"
+          }
+        },
+        {
+          "id": "banhvi-450000-bonos-plazo",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-23",
+          "headline": "40 años de programa",
+          "body": "El hito se alcanza tras cuatro décadas del sistema de bono.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "banhvi"
+          ],
+          "source": {
+            "name": "Infobae",
+            "url": "https://www.infobae.com/costa-rica/2026/11/23/costa-rica-alcanza-los-450000-bonos-de-vivienda-entregados-tras-40-anos-de-impulso-habitacional/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "taxonomia-finanzas-sostenibles",
+      "category": "construccion",
+      "scope": "cr",
+      "importance": 1,
+      "title": "Avanza la taxonomía de finanzas sostenibles",
+      "synopsis": "Costa Rica avanza en su taxonomía, el sistema que define qué actividades califican como sostenibles. Podría determinar el acceso a crédito verde para proyectos de vivienda. Falta leer el detalle; vigilar criterios para edificación.",
+      "image": {
+        "url": "https://img.delfino.cr/wp-content/uploads/2024/10/Banco-Central-de-Costa-Rica-BCCR-DCR-LMM-20241021_0325-scaled.jpg?w=1536",
+        "color": "https://img.delfino.cr/wp-content/uploads/2024/10/Banco-Central-de-Costa-Rica-BCCR-DCR-LMM-20241021_0325-scaled.jpg?w=1536",
+        "alt": "Avanza la taxonomía de finanzas sostenibles",
+        "credit": "Delfino"
+      },
+      "snippets": [
+        {
+          "id": "taxonomia-finanzas-sostenibles-avance",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-28",
+          "headline": "Clasificación de actividades sostenibles",
+          "body": "El país avanza en la implementación de la taxonomía.",
+          "why": "Puede condicionar tasas y acceso a financiamiento verde para proyectos.",
+          "image": null,
+          "tags": [
+            "crédito verde"
+          ],
+          "source": {
+            "name": "Delfino",
+            "url": "https://delfino.cr/2026/11/costa-rica-avanza-en-la-implementacion-de-su-taxonomia-de-finanzas-sostenibles"
+          }
+        },
+        {
+          "id": "taxonomia-finanzas-sostenibles-pendiente",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-28",
+          "headline": "Detalle por confirmar",
+          "body": "Solo se revisó titular y subtítulo de la nota; el alcance concreto está pendiente.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "pendiente"
+          ],
+          "source": {
+            "name": "Delfino",
+            "url": "https://delfino.cr/2026/11/costa-rica-avanza-en-la-implementacion-de-su-taxonomia-de-finanzas-sostenibles"
+          }
+        }
+      ]
+    },
+    {
+      "id": "agua-cartago",
+      "category": "construccion",
+      "scope": "cr",
+      "importance": 2,
+      "title": "Agua en Cartago: el límite físico para desarrollar",
+      "synopsis": "Nacientes contaminadas con clorotalonil afectan a más de 46.000 personas y el cantón central no tiene planta de aguas residuales. ARESEP reportó 33% de rechazo de nuevos servicios de agua en Cartago, un freno directo a permisos. Vigilar el uso que dé la Municipalidad al alivio de deuda con AyA.",
+      "image": {
+        "url": "https://admin.ojoalclima.com/wp-content/uploads/2026/08/luis-tosta-SVeCm5KF_ho-unsplash.jpg",
+        "color": "https://admin.ojoalclima.com/wp-content/uploads/2026/08/luis-tosta-SVeCm5KF_ho-unsplash.jpg",
+        "alt": "Agua en Cartago: el límite físico para desarrollar",
+        "credit": "Ojo al Clima"
+      },
+      "snippets": [
+        {
+          "id": "agua-cartago-clorotalonil",
+          "kind": "number",
+          "importance": 2,
+          "published": null,
+          "headline": "Más de 46.000 afectados",
+          "body": "Comunidades abastecidas por cisternas por clorotalonil en nacientes; no hay planta de tratamiento en el cantón central.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "agua",
+            "cartago"
+          ],
+          "source": {
+            "name": "Ojo al Clima",
+            "url": "https://ojoalclima.com/articles/agua-que-no-has-de-beber-dejala-correr-crisis-de-la-gestion-hidrica-y-cambio-climatico-en-cartago"
+          }
+        },
+        {
+          "id": "agua-cartago-rechazo",
+          "kind": "number",
+          "importance": 2,
+          "published": null,
+          "headline": "33% de rechazo de nuevos servicios",
+          "body": "Dato de ARESEP con información de 2022.",
+          "why": "Sin disponibilidad de agua no hay permiso de construcción.",
+          "image": {
+            "url": "https://aresep.go.cr/wp-content/uploads/2023/02/servicio-agua-potable.jpg",
+            "color": "https://aresep.go.cr/wp-content/uploads/2023/02/servicio-agua-potable.jpg",
+            "alt": "33% de rechazo de nuevos servicios",
+            "credit": "ARESEP"
+          },
+          "tags": [
+            "permisos",
+            "aresep"
+          ],
+          "source": {
+            "name": "ARESEP",
+            "url": "https://aresep.go.cr/noticias/aresep-alerta-disponibilidad-agua/"
+          }
+        },
+        {
+          "id": "agua-cartago-deuda",
+          "kind": "number",
+          "importance": 1,
+          "published": null,
+          "headline": "₡16.000 millones condonados",
+          "body": "El AyA acordó eliminar esa deuda de la Municipalidad de Cartago.",
+          "why": null,
+          "image": {
+            "url": "https://observador.cr/wp-content/uploads/2025/06/municipalida-de-paraiso.jpg",
+            "color": "https://observador.cr/wp-content/uploads/2025/06/municipalida-de-paraiso.jpg",
+            "alt": "₡16.000 millones condonados",
+            "credit": "El Observador"
+          },
+          "tags": [
+            "aya"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": "https://observador.cr/aya-acuerda-con-las-municipalidades-de-paraiso-y-cartago-eliminar-millonaria-deuda-por-servicio-de-agua-potable/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "caso-albanese",
+      "category": "politica",
+      "scope": "cr",
+      "importance": 1,
+      "title": "Caso Albanese: nuevo roce entre Ejecutivo y Sala IV",
+      "synopsis": "Migración retuvo a la relatora de la ONU Francesca Albanese y una magistrada ordenó gestionar su traslado a un hotel. No tiene efecto económico directo identificado, pero suma tensión entre el Ejecutivo y la Sala. Vigilar la imagen externa del país.",
+      "image": {
+        "url": "https://img.delfino.cr/wp-content/uploads/2026/11/francesca-albanese-special-rapporteur-on-the-situation-of-hu.jpg?w=1536",
+        "color": "https://img.delfino.cr/wp-content/uploads/2026/11/francesca-albanese-special-rapporteur-on-the-situation-of-hu.jpg?w=1536",
+        "alt": "Caso Albanese: nuevo roce entre Ejecutivo y Sala IV",
+        "credit": "Delfino"
+      },
+      "snippets": [
+        {
+          "id": "caso-albanese-retencion",
+          "kind": "event",
+          "importance": 1,
+          "published": "2026-11-27",
+          "headline": "Relatora retenida; hábeas corpus",
+          "body": "Migración negó la entrada a Albanese y el Frente Amplio presentó un hábeas corpus.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "sala iv",
+            "onu"
+          ],
+          "source": {
+            "name": "Cubadebate",
+            "url": "https://cubadebate.cu/noticias/2026/11/27/costa-rica-niega-la-entrada-a-la-relatora-de-la-onu-francesca-albanese"
+          }
+        },
+        {
+          "id": "caso-albanese-magistrada",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-27",
+          "headline": "Orden de traslado a un hotel",
+          "body": "Una magistrada ordenó gestionarlo antes de su salida a México.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "sala iv"
+          ],
+          "source": {
+            "name": "Delfino",
+            "url": "https://delfino.cr/2026/11/chavismo-how-much"
+          }
+        }
+      ]
+    }
+  ]
+}

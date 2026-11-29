@@ -2,9 +2,9 @@
 
 import { useEffect, useRef } from "react";
 import { useVvvInset } from "@/components/vvv/inset";
-import { gateUp, leaveGate, passGate } from "@/lib/axis-cube/gate";
+import { gateUp, leaveGate, onGate } from "@/lib/axis-cube/gate";
 import { LOADER_HTML } from "@/lib/axis-cube/loader";
-import { mountAxisCube } from "@/lib/axis-cube/scene";
+import { pixelPath } from "@/lib/axis-cube/glyph";
 import { makeSound, type AxisSound } from "@/lib/axis-cube/sound";
 
 type Look = "a" | "b" | "c";
@@ -12,6 +12,19 @@ type Look = "a" | "b" | "c";
 /** Black between the frame and the phone's bars: the vvv gutter, as --vvv-gutter in the app's stylesheet. */
 const GUTTER = 6;
 const WORKER = "/kit/axis-cube-sw.js";
+/** The phone's bars: the loader's paper while it is up, then the black beyond the room's frame (--load-ground and
+ *  --vvv-ground in the app's stylesheet; the layout starts them on paper). */
+const BARS_ROOM = "#000000";
+
+/** A line of the machine's letters, each of its pixels `scale` px, in the colour of the text round it. */
+function Pixels({ text, scale, label }: { text: string; scale: number; label: string }) {
+  const { d, w, h } = pixelPath(text);
+  return (
+    <svg className="px" role="img" aria-label={label} width={w * scale} height={h * scale} viewBox={`0 0 ${w} ${h}`} fill="currentColor">
+      <path d={d} />
+    </svg>
+  );
+}
 const SCOPE = "/kit/axis-cube";
 
 /** Once the room is on screen, the service worker is told what this page loaded, so it keeps exactly that for next time. */
@@ -71,24 +84,35 @@ function startOverIfNewer() {
  * for it to go, so after the tap the bar runs out quickly and the room comes in to its notes.
  * The sounds (lib/axis-cube/sound.js) belong to the page, not to the scene: the install screen's button is heard
  * too, and its tap is what wakes the audio, so the room that follows is not silent until a second touch.
+ * The screen's button is not React's: the page's first script answers it (lib/axis-cube/gate.ts), so it springs
+ * and works from the first paint, before this has arrived and while the room is being built. This only hears of it.
+ * The scene (three.js and the room) comes in a script of its own, after this one, so that this one is small and
+ * quick to take over the page.
+ * The version (from the changelog, read when the site is built) shows at the bottom right while a puzzle is being
+ * chosen; the list of changes it opens is fetched from the app's changelog page only when it is asked for, with the
+ * version in its address so that the service worker lets it through to the network and never shows an older list.
  */
-export function Stage({ look = "a" }: { look?: Look }) {
+export function Stage({ look = "a", version = "" }: { look?: Look; version?: string }) {
   const host = useRef<HTMLDivElement>(null);
   const loader = useRef<HTMLDivElement>(null);
   const inset = useVvvInset(GUTTER);
   const voice = useRef<AxisSound | null>(null);
   useEffect(() => {
     const made = (voice.current = makeSound());
+    try { if (localStorage.getItem("axis-cube-muted") === "1") made.mute(true); } catch { /* sound on */ }   // turned off at the couch's lower left last time: off from the welcome on
     return () => { made.dispose(); if (voice.current === made) voice.current = null; };
   }, []);
-  // The screen's button. Its tap is the touch that lets the page make sound. If the room is ready behind it, it comes
-  // in at once and its notes at the end of loading are the answer to the tap; if not, the tap gets a bolololip of
-  // its own and the end of loading its notes when it comes.
-  const tapOk = () => {
-    voice.current?.wake();
-    if (host.current?.dataset.room !== "ready") voice.current?.select();
-    passGate();
-  };
+  // The screen's button was pressed. Its tap is the touch that lets the page make sound (the page's first script
+  // started the audio inside it; this takes it up). If the room is ready behind it, it comes in at once and its
+  // notes at the end of loading are the answer to the tap; if not, the tap gets a bolololip of its own and the end
+  // of loading its notes when it comes.
+  useEffect(
+    () => onGate(() => {
+      voice.current?.wake();
+      if (host.current?.dataset.room !== "ready") voice.current?.select();
+    }),
+    [],
+  );
   useEffect(() => {
     // installed from the browser's own menu while the screen was up: there is nothing left to ask
     window.addEventListener("appinstalled", leaveGate);
@@ -99,10 +123,14 @@ export function Stage({ look = "a" }: { look?: Look }) {
     navigator.serviceWorker.register(WORKER, { scope: SCOPE }).catch(() => {});
     return startOverIfNewer();
   }, []);
-  useEffect(
-    () => (host.current ? mountAxisCube(host.current, { look, loader: loader.current ?? undefined, onShown: keepForNextTime, sound: voice.current ?? undefined, hold: gateUp }) : undefined),
-    [look],
-  );
+  useEffect(() => {
+    let stop: (() => void) | undefined, gone = false;
+    import("@/lib/axis-cube/scene").then(({ mountAxisCube }) => {
+      if (gone || !host.current) return;
+      stop = mountAxisCube(host.current, { look, version, changelog: `${SCOPE}/changelog?v=${version}`, scores: `${SCOPE}/scores`, telemetry: `${SCOPE}/telemetry`, loader: loader.current ?? undefined, onShown: () => { keepForNextTime(); document.querySelector('meta[name="theme-color"]')?.setAttribute("content", BARS_ROOM); }, sound: voice.current ?? undefined, hold: gateUp });
+    });
+    return () => { gone = true; stop?.(); };
+  }, [look, version]);
   return (
     <>
       <div className="axis-ground">
@@ -121,11 +149,11 @@ export function Stage({ look = "a" }: { look?: Look }) {
         <p className="how android">
           <span>⋮ → Agregar a pantalla principal</span>
         </p>
-        <p className="how hello">The Cubes</p>
-        <button type="button" className="ok" onClick={tapOk}>
-          <span className="listo">Listo</span>
-          <span className="instalar">Instalar</span>
-          <span className="hola">OK</span>
+        <p className="how hello"><span><Pixels text="THE CUBES" scale={3} label="The Cubes" /></span></p>
+        <button type="button" className="ok">
+          <span className="listo"><Pixels text="LISTO" scale={2} label="Listo" /></span>
+          <span className="instalar"><Pixels text="INSTALAR" scale={2} label="Instalar" /></span>
+          <span className="hola"><Pixels text="START" scale={2} label="Start" /></span>
         </button>
       </div>
     </>

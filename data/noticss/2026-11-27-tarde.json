@@ -1,0 +1,1198 @@
+{
+  "schemaVersion": 6,
+  "date": "2026-11-27",
+  "slot": "tarde",
+  "number": 8,
+  "generatedAt": "2026-11-28T03:38:54.107Z",
+  "isSample": false,
+  "weather": {
+    "place": "Cartago",
+    "tempC": 18,
+    "maxC": 22,
+    "minC": 17,
+    "code": 51,
+    "condition": "llovizna",
+    "glyph": "rain",
+    "cloudCover": 100,
+    "rainProb": 100,
+    "sunrise": "05:35",
+    "sunset": "17:11",
+    "rainHours": [
+      0,
+      1,
+      3,
+      6,
+      9,
+      12,
+      20,
+      35,
+      54,
+      69,
+      75,
+      76,
+      78,
+      85,
+      92,
+      98,
+      100,
+      99,
+      98,
+      97,
+      96,
+      94,
+      92,
+      90
+    ],
+    "sky": [
+      "#223451",
+      "#4c5d7e",
+      "#838ca2",
+      "#c1b7ad",
+      "#e3c49e"
+    ],
+    "source": {
+      "name": "Open-Meteo",
+      "url": "https://open-meteo.com/"
+    }
+  },
+  "indicators": [
+    {
+      "id": "usd_crc",
+      "label": "Dólar",
+      "value": "₡445,88",
+      "delta": -0.07,
+      "unit": "CRC",
+      "note": "venta · BCCR",
+      "series": [
+        445.95,
+        445.88
+      ],
+      "seriesNote": "Tipo de cambio de venta de referencia BCCR, 26 y 27/11/2026, vía La Nación"
+    },
+    {
+      "id": "tba",
+      "label": "Tasa Básica",
+      "value": "3,56 %",
+      "delta": null,
+      "unit": "%",
+      "note": "BCCR",
+      "series": null,
+      "seriesNote": null
+    },
+    {
+      "id": "contenedor",
+      "label": "Contenedor",
+      "value": "$4.032",
+      "delta": null,
+      "unit": "USD/40ft",
+      "note": "Drewry WCI",
+      "series": null,
+      "seriesNote": null
+    },
+    {
+      "id": "cemento",
+      "label": "Cemento",
+      "value": null,
+      "delta": null,
+      "unit": "índice",
+      "note": "INEC",
+      "series": null,
+      "seriesNote": null
+    },
+    {
+      "id": "acero",
+      "label": "Varilla",
+      "value": null,
+      "delta": null,
+      "unit": "índice",
+      "note": "INEC",
+      "series": null,
+      "seriesNote": null
+    }
+  ],
+  "subjects": [
+    {
+      "id": "crucitas-referendum",
+      "category": "politica",
+      "scope": "cr",
+      "importance": 2,
+      "title": "Fernández convoca referéndum para reabrir la minería de oro en Crucitas",
+      "synopsis": "Laura Fernández firmó un decreto para convocar un referéndum sobre minería de oro en Crucitas, que requiere al menos 29 votos legislativos. No toca la construcción en Cartago, pero muestra un Ejecutivo que lleva al voto popular lo que la Asamblea frena, una vía que podría repetir en permisos, ambiente o agua. Vigilar la votación en plenario, la revisión de Sala IV y TSE, y la fecha propuesta.",
+      "image": {
+        "url": "https://img.delfino.cr/wp-content/uploads/2026/11/visita-a-crucitas-20.jpg?w=1536",
+        "color": "https://img.delfino.cr/wp-content/uploads/2026/11/visita-a-crucitas-20.jpg?w=1536",
+        "alt": "Fernández convoca referéndum para reabrir la minería de oro en Crucitas",
+        "credit": "Delfino.cr"
+      },
+      "snippets": [
+        {
+          "id": "crucitas-referendum-decreto",
+          "kind": "event",
+          "importance": 3,
+          "published": "2026-11-27",
+          "headline": "Decreto entregado a la Asamblea",
+          "body": "La presidenta firmó un decreto ejecutivo para convocar un referéndum nacional sobre Crucitas, en Cutris de San Carlos, y se lo entregó a la presidenta legislativa, Yara Jiménez.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "crucitas",
+            "referendum",
+            "asamblea"
+          ],
+          "source": {
+            "name": "Delfino.cr",
+            "url": "https://delfino.cr/2026/11/laura-fernandez-anuncia-referendum-sobre-crucitas"
+          }
+        },
+        {
+          "id": "crucitas-referendum-canon",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-11-27",
+          "headline": "Canon de 2 % e impuesto de 5 %",
+          "body": "Se votaría el proyecto del gobierno de Rodrigo Chaves, aún en comisiones: canon de 2 % sobre el oro extraído e impuesto de 5 % sobre ventas brutas. El gobierno calcula al menos cinco proyectos y 10 millones de onzas.",
+          "why": null,
+          "image": {
+            "url": "https://www.elnuevodia.com/resizer/v2/YPVINX6EYRDO3ODX566KDQYJAI.jpg?auth=e9544614f3cf508680edd68be698cfefd63880776a93848df7197e1f088f5f6e&quality=75&width=1200&height=717&focal=2261%2C1276",
+            "color": "https://www.elnuevodia.com/resizer/v2/YPVINX6EYRDO3ODX566KDQYJAI.jpg?auth=e9544614f3cf508680edd68be698cfefd63880776a93848df7197e1f088f5f6e&quality=75&width=1200&height=717&focal=2261%2C1276",
+            "alt": "Canon de 2 % e impuesto de 5 %",
+            "credit": "El Nuevo Día/EFE"
+          },
+          "tags": [
+            "mineria",
+            "impuestos"
+          ],
+          "source": {
+            "name": "El Nuevo Día/EFE",
+            "url": "https://www.elnuevodia.com/noticias/mundo/notas/presidenta-de-costa-rica-convoca-un-referendo-sobre-explotacion-de-oro-en-la-frontera-con-nicaragua/"
+          }
+        },
+        {
+          "id": "crucitas-referendum-votos",
+          "kind": "fact",
+          "importance": 3,
+          "published": "2026-11-27",
+          "headline": "Necesita 29 votos",
+          "body": "Por el artículo 105 de la Constitución, la convocatoria requiere mayoría absoluta de la Asamblea, al menos 29 votos. PLN y Frente Amplio se oponen.",
+          "why": "El Nuevo Día atribuye 31 diputados al oficialismo; Diario Extra publicó cifras contradictorias (23 y 29).",
+          "image": {
+            "url": "https://www.elfinancierocr.com/resizer/v2/2WZKNXFYUVDSVAU42VWL3BN2HQ.JPG?smart=true&auth=cf9013c1c7821dd5d724e124132764f5414cff7d3bf72973bd8d395b0aeee794&width=1440",
+            "color": "https://www.elfinancierocr.com/resizer/v2/2WZKNXFYUVDSVAU42VWL3BN2HQ.JPG?smart=true&auth=cf9013c1c7821dd5d724e124132764f5414cff7d3bf72973bd8d395b0aeee794&width=1440",
+            "alt": "Necesita 29 votos",
+            "credit": "El Financiero"
+          },
+          "tags": [
+            "asamblea",
+            "votos"
+          ],
+          "source": {
+            "name": "El Financiero",
+            "url": "https://www.elfinancierocr.com/economia-y-politica/laura-fernandez-impulsa-referendo-sobre-mineria-en/YP6NGYIGSNDB7BADWXGEUF4ERU/story/"
+          }
+        },
+        {
+          "id": "crucitas-referendum-cita",
+          "kind": "quote",
+          "importance": 2,
+          "published": "2026-11-27",
+          "headline": "\"Ya nos han robado $2.000 millones\"",
+          "body": "La presidenta planteó subastar el oro y destinar los recursos a educación, salud, seguridad y pensiones. Aún no se conocen los detalles de la consulta.",
+          "why": "Artículo 66 tituló \"$2 millones\"; la cifra no está confirmada.",
+          "image": {
+            "url": "https://www.larepublica.net/media-library/image.png?id=68785958&width=1200&height=600&coordinates=0%2C14%2C0%2C14",
+            "color": "https://www.larepublica.net/media-library/image.png?id=68785958&width=1200&height=600&coordinates=0%2C14%2C0%2C14",
+            "alt": "\"Ya nos han robado $2.000 millones\"",
+            "credit": "La República"
+          },
+          "tags": [
+            "oro",
+            "fiscal"
+          ],
+          "source": {
+            "name": "La República",
+            "url": "https://www.larepublica.net/laura-fernandez-anuncia-convocatoria-a-referendum-para-decidir-sobre-explotacion-de-oro-de-crucitas/"
+          }
+        },
+        {
+          "id": "crucitas-referendum-sala",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-27",
+          "headline": "Habría control constitucional",
+          "body": "Tras la aprobación legislativa, la convocatoria pasaría por control de constitucionalidad.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "sala iv",
+            "tse"
+          ],
+          "source": {
+            "name": "Telemetro",
+            "url": "https://www.telemetro.com/internacionales/presidenta-costa-rica-plantea-referendo-explotar-mina-oro-frontera-nicaragua-n6099822"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dolar-minimo",
+      "category": "economia",
+      "scope": "cr",
+      "importance": 3,
+      "title": "Dólar en ₡443,41: nuevo mínimo de 20 años y compras récord del BCCR",
+      "synopsis": "El Monex cerró el viernes en ₡443,41, mínimo de 20 años, y el BCCR suma $405,9 millones en compras de estabilización en noviembre, récord desde 2006. Abarata en colones acero, equipo y acabados importados, pero deja menos colones por cada venta pactada en dólares. Vigilar si el BCCR sigue comprando en diciembre y si la TPM de 2,75 % baja las tasas en colones.",
+      "image": {
+        "url": "https://observador.cr/wp-content/uploads/2026/11/AFP__20260206__giri-notitle260204_np9JP__v1__HighRes__PhotosOfDifferentCurrenciesFro-1.jpg.webp",
+        "color": "https://observador.cr/wp-content/uploads/2026/11/AFP__20260206__giri-notitle260204_np9JP__v1__HighRes__PhotosOfDifferentCurrenciesFro-1.jpg.webp",
+        "alt": "Dólar en ₡443,41: nuevo mínimo de 20 años y compras récord del BCCR",
+        "credit": "El Observador"
+      },
+      "snippets": [
+        {
+          "id": "dolar-minimo-monex",
+          "kind": "number",
+          "importance": 3,
+          "published": "2026-11-27",
+          "headline": "Monex cierra en ₡443,41",
+          "body": "El promedio ponderado del viernes rompió el mínimo de ₡443,55 del lunes 23 y suma tres días seguidos de caída.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "dolar",
+            "monex"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": "https://observador.cr/dolar-vuelve-a-marcar-minimo-historico-mientras-banco-central-registra-record-mensual-de-intervencion/"
+          }
+        },
+        {
+          "id": "dolar-minimo-caida",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-11-27",
+          "headline": "−₡8,67 en noviembre",
+          "body": "El dólar baja ₡8,67 (1,9 %) en el mes y ₡53,66 en lo que va de 2026.",
+          "why": "Una venta fijada en dólares a inicios de año rinde hoy unos ₡54 menos por dólar.",
+          "image": null,
+          "tags": [
+            "dolar",
+            "ventas"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": "https://observador.cr/dolar-vuelve-a-marcar-minimo-historico-mientras-banco-central-registra-record-mensual-de-intervencion/"
+          }
+        },
+        {
+          "id": "dolar-minimo-bccr",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-11-27",
+          "headline": "$405,9 millones en estabilización",
+          "body": "Es el monto mensual más alto desde octubre de 2006; el miércoles 25 la cifra era $346,5 millones.",
+          "why": "El BCCR busca frenar la caída, no dejarla correr.",
+          "image": null,
+          "tags": [
+            "bccr",
+            "intervencion"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": "https://observador.cr/dolar-vuelve-a-marcar-minimo-historico-mientras-banco-central-registra-record-mensual-de-intervencion/"
+          }
+        },
+        {
+          "id": "dolar-minimo-sector-publico",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-11-25",
+          "headline": "$4.125,3 millones para el sector público",
+          "body": "En 2026 el BCCR también ha comprado esa suma en Monex para cubrir la demanda del sector público.",
+          "why": null,
+          "image": {
+            "url": "https://observador.cr/wp-content/uploads/2026/11/AFP__20250509__dealmeida-dollarfa250508_npIHF__v1__HighRes__DollarFallsToR568WithPro.jpg.webp",
+            "color": "https://observador.cr/wp-content/uploads/2026/11/AFP__20250509__dealmeida-dollarfa250508_npIHF__v1__HighRes__DollarFallsToR568WithPro.jpg.webp",
+            "alt": "$4.125,3 millones para el sector público",
+            "credit": "El Observador"
+          },
+          "tags": [
+            "bccr",
+            "sector publico"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": "https://observador.cr/compras-del-banco-central-para-estabilizar-el-dolar-alcanzan-346-millones-en-noviembre/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ormuz-petroleo-fletes",
+      "category": "geopolitica",
+      "scope": "mundo",
+      "importance": 2,
+      "title": "Ataques hutíes suben el Brent a $96, pero cede en la tarde",
+      "synopsis": "Ataques hutíes contra refinerías sauditas llevaron el Brent a unos $96, aunque en la tarde bajó cerca de $95 y el Brent físico ronda $100. El diésel pesa en maquinaria, acarreo de agregados y asfalto; si el crudo se queda entre $95 y $100, el ajuste de enero podría ir al alza (inferencia, no dato). Vigilar nuevos ataques en el Golfo y el Brent físico.",
+      "image": null,
+      "snippets": [
+        {
+          "id": "ormuz-petroleo-fletes-hutis",
+          "kind": "event",
+          "importance": 2,
+          "published": "2026-11-27",
+          "headline": "Ataques a Jizan y Ras Tanura",
+          "body": "Los ataques hutíes contra refinerías sauditas llevaron el ICE Brent a unos $96, rumbo a una leve ganancia semanal tras tres semanas de caídas.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "brent",
+            "hutis",
+            "arabia saudita"
+          ],
+          "source": {
+            "name": "OilPrice",
+            "url": "https://oilprice.com/Energy/Crude-Oil/The-Oil-Glut-Everyone-Expected-Is-Looking-Increasingly-Elusive.html"
+          }
+        },
+        {
+          "id": "ormuz-petroleo-fletes-fisico",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-11-27",
+          "headline": "Brent físico cerca de $100",
+          "body": "El Dated Brent se acercaba a $100 por menor oferta de Noruega e Irak de la esperada.",
+          "why": "Contradice la tesis de sobreoferta con la que se proyectan rebajas.",
+          "image": null,
+          "tags": [
+            "brent",
+            "oferta"
+          ],
+          "source": {
+            "name": "OilPrice",
+            "url": "https://oilprice.com/Energy/Crude-Oil/The-Oil-Glut-Everyone-Expected-Is-Looking-Increasingly-Elusive.html"
+          }
+        },
+        {
+          "id": "ormuz-petroleo-fletes-tarde",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-11-27",
+          "headline": "$94,95 al cierre de la tarde",
+          "body": "Trading Economics registró −1,49 % en el día: 14,95 % menos que hace un mes y 52,21 % más que hace un año.",
+          "why": "Las cifras varían según contrato y hora de cada fuente.",
+          "image": null,
+          "tags": [
+            "brent",
+            "precios"
+          ],
+          "source": {
+            "name": "Trading Economics",
+            "url": "https://tradingeconomics.com/commodity/brent-crude-oil"
+          }
+        },
+        {
+          "id": "ormuz-petroleo-fletes-maximo",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-11-27",
+          "headline": "Máximo anual: $120,88",
+          "body": "Forbes reportó $96,61 (+0,68 % en 24 horas); el máximo intradía del último año fue $120,88, el 30 de abril de 2026.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "brent"
+          ],
+          "source": {
+            "name": "Forbes Advisor",
+            "url": "https://www.forbes.com/advisor/investing/oil-prices-today/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "aresep-combustibles-diciembre",
+      "category": "economia",
+      "scope": "cr",
+      "importance": 2,
+      "title": "ARESEP tramita rebaja de combustibles para diciembre; diésel baja solo ₡9",
+      "synopsis": "ARESEP tramita para diciembre bajar la regular de ₡807 a ₡704 y el diésel de ₡807 a ₡798, mientras el cilindro de gas de 25 libras sube ₡883. Para la obra el alivio es mínimo: ₡9 en diésel, calculado con precios previos al repunte del Brent. Vigilar la resolución final tras el plazo de oposiciones del 2 de diciembre.",
+      "image": null,
+      "snippets": [
+        {
+          "id": "aresep-combustibles-diciembre-diesel",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-11-24",
+          "headline": "Diésel: de ₡807 a ₡798",
+          "body": "La rebaja propuesta del diésel es de ₡9 por litro.",
+          "why": "El diésel mueve maquinaria, acarreo de agregados y asfalto.",
+          "image": null,
+          "tags": [
+            "diesel",
+            "aresep"
+          ],
+          "source": {
+            "name": "Monumental",
+            "url": "https://www.monumental.co.cr/2026/11/24/aresep-inicia-tramite-de-rebaja-de-hasta-%C2%A2103-en-precio-de-combustibles-para-diciembre/"
+          }
+        },
+        {
+          "id": "aresep-combustibles-diciembre-gasolinas",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-11-24",
+          "headline": "Regular a ₡704, súper a ₡777",
+          "body": "La regular bajaría de ₡807 a ₡704 y la súper de ₡805 a ₡777.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "gasolina",
+            "aresep"
+          ],
+          "source": {
+            "name": "Monumental",
+            "url": "https://www.monumental.co.cr/2026/11/24/aresep-inicia-tramite-de-rebaja-de-hasta-%C2%A2103-en-precio-de-combustibles-para-diciembre/"
+          }
+        },
+        {
+          "id": "aresep-combustibles-diciembre-gas",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-11-24",
+          "headline": "Gas de 25 libras sube a ₡8.604",
+          "body": "El cilindro aumentaría ₡883.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "gas",
+            "aresep"
+          ],
+          "source": {
+            "name": "Monumental",
+            "url": "https://www.monumental.co.cr/2026/11/24/aresep-inicia-tramite-de-rebaja-de-hasta-%C2%A2103-en-precio-de-combustibles-para-diciembre/"
+          }
+        },
+        {
+          "id": "aresep-combustibles-diciembre-plazo",
+          "kind": "event",
+          "importance": 2,
+          "published": "2026-11-24",
+          "headline": "Oposiciones hasta el 2 de diciembre",
+          "body": "ARESEP recibe oposiciones hasta el 2 de diciembre antes de resolver.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "aresep",
+            "plazo"
+          ],
+          "source": {
+            "name": "Monumental",
+            "url": "https://www.monumental.co.cr/2026/11/24/aresep-inicia-tramite-de-rebaja-de-hasta-%C2%A2103-en-precio-de-combustibles-para-diciembre/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "presupuesto-extraordinario-sala-iv",
+      "category": "politica",
+      "scope": "cr",
+      "importance": 2,
+      "title": "Oposición cuenta cinco fallos de la Sala IV desacatados; Chaves pide 38 diputados",
+      "synopsis": "La oposición acusa a Pueblo Soberano de desacatar cinco fallos de la Sala IV sobre presupuestos, y Rodrigo Chaves respondió acusando al Poder Judicial de usurpar competencias y defendiendo tener 38 diputados afines. Para una desarrolladora el riesgo no está en las partidas sino en la incertidumbre institucional creciente. Vigilar acciones de inconstitucionalidad y reformas que exijan mayoría calificada.",
+      "image": {
+        "url": "https://images.hoy.cr/wp-content/uploads/2026/07/Yara-Jimenez-y-Sala-IV.jpeg",
+        "color": "https://images.hoy.cr/wp-content/uploads/2026/07/Yara-Jimenez-y-Sala-IV.jpeg",
+        "alt": "Oposición cuenta cinco fallos de la Sala IV desacatados; Chaves pide 38 diputados",
+        "credit": "CRHoy"
+      },
+      "snippets": [
+        {
+          "id": "presupuesto-extraordinario-sala-iv-cinco-fallos",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-11-27",
+          "headline": "Cinco fallos desacatados, según la oposición",
+          "body": "La oposición denuncia que Pueblo Soberano desacató cinco fallos de la Sala IV sobre los presupuestos.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "sala iv",
+            "presupuesto"
+          ],
+          "source": {
+            "name": "CRHoy",
+            "url": "https://crhoy.com/nacionales/ppso-desacato-5-fallos-de-la-sala-iv-sobre-presupuestos-denuncia-oposicion/"
+          }
+        },
+        {
+          "id": "presupuesto-extraordinario-sala-iv-recortes",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-11-27",
+          "headline": "FEES y Poder Judicial",
+          "body": "La Sala había ordenado eliminar un recorte de ₡8.048 millones al FEES y corregir vicios en el de ₡13.000 millones al Poder Judicial. El extraordinario se aprobó con 29 votos, aunque el magistrado Fernando Cruz dijo que hacían falta 38.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "fees",
+            "poder judicial"
+          ],
+          "source": {
+            "name": "CRHoy",
+            "url": "https://crhoy.com/nacionales/ppso-desacato-5-fallos-de-la-sala-iv-sobre-presupuestos-denuncia-oposicion/"
+          }
+        },
+        {
+          "id": "presupuesto-extraordinario-sala-iv-chaves",
+          "kind": "quote",
+          "importance": 2,
+          "published": "2026-11-27",
+          "headline": "Chaves: el Poder Judicial \"usurpa competencias\"",
+          "body": "El ministro de la Presidencia y de Hacienda lo dijo por una medida cautelar a favor de la relatora de la ONU Francesca Albanese, y defendió la necesidad de 38 diputados afines.",
+          "why": "38 votos es la mayoría calificada que exigen reformas de fondo.",
+          "image": {
+            "url": "https://img.delfino.cr/wp-content/uploads/2026/11/el-presidente-de-costa-rica-rodrigo-chaves-camina-durante-un.jpg?w=1536",
+            "color": "https://img.delfino.cr/wp-content/uploads/2026/11/el-presidente-de-costa-rica-rodrigo-chaves-camina-durante-un.jpg?w=1536",
+            "alt": "Chaves: el Poder Judicial \"usurpa competencias\"",
+            "credit": "Delfino.cr"
+          },
+          "tags": [
+            "chaves",
+            "poder judicial"
+          ],
+          "source": {
+            "name": "Delfino.cr",
+            "url": "https://delfino.cr/2026/11/chaves-acusa-al-poder-judicial-de-usurpar-competencias-por-medida-cautelar-a-favor-de-francesca-albanese"
+          }
+        }
+      ]
+    },
+    {
+      "id": "presupuesto-2027-segundo-debate",
+      "category": "politica",
+      "scope": "cr",
+      "importance": 2,
+      "title": "Presupuesto 2027 se vota el domingo 29 con las órdenes de la Sala IV pendientes",
+      "synopsis": "El presupuesto 2027 sigue convocado para el domingo 29 a las 3:00 p.m., porque la Constitución exige aprobarlo antes del 30 de noviembre. Si no se acatan las órdenes de la Sala IV, crece la incertidumbre institucional que pesa sobre la planificación de proyectos. Vigilar si se usa una moción de orden para quitar el recorte al FEES y las normas sobre fondos judiciales.",
+      "image": {
+        "url": "https://images.hoy.cr/wp-content/uploads/2026/05/Jefes-de-fraccion.jpg",
+        "color": "https://images.hoy.cr/wp-content/uploads/2026/05/Jefes-de-fraccion.jpg",
+        "alt": "Presupuesto 2027 se vota el domingo 29 con las órdenes de la Sala IV pendientes",
+        "credit": "CRHoy"
+      },
+      "snippets": [
+        {
+          "id": "presupuesto-2027-segundo-debate-domingo",
+          "kind": "event",
+          "importance": 3,
+          "published": "2026-11-25",
+          "headline": "Sesión el domingo 29, 3:00 p.m.",
+          "body": "Los diputados sesionarán el domingo porque la Constitución exige aprobar el presupuesto antes del 30 de noviembre.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "presupuesto 2027",
+            "asamblea"
+          ],
+          "source": {
+            "name": "CRHoy",
+            "url": "https://crhoy.com/nacionales/por-esta-razon-los-diputados-sesionaran-el-domingo/"
+          }
+        },
+        {
+          "id": "presupuesto-2027-segundo-debate-escenarios",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-11-24",
+          "headline": "Moción de orden o esperar el plazo",
+          "body": "Una vía es una moción de orden para quitar el recorte al FEES y cuatro normas que condicionan fondos del Poder Judicial; otra es esperar al plazo del domingo.",
+          "why": null,
+          "image": {
+            "url": "https://www.nacion.com/resizer/v2/TKXT62YCTNCBPGAJOA54VV6E5M.jpg?smart=true&auth=c7f54bd30bc2250223f40b59cbb2f61a057f7d463ce1be083b142a7ccdedccc1&width=1440",
+            "color": "https://www.nacion.com/resizer/v2/TKXT62YCTNCBPGAJOA54VV6E5M.jpg?smart=true&auth=c7f54bd30bc2250223f40b59cbb2f61a057f7d463ce1be083b142a7ccdedccc1&width=1440",
+            "alt": "Moción de orden o esperar el plazo",
+            "credit": "La Nación"
+          },
+          "tags": [
+            "presupuesto 2027",
+            "sala iv"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/politica/presupuesto-nacional-2027-los-tres-escenarios-para/LI2ZMX5ZKVGBXOCH3D6HJBMCKM/story/"
+          }
+        }
+      ]
+    }
+  ],
+  "suggestions": [
+    {
+      "id": "percepcion-economia-ciep",
+      "category": "economia",
+      "scope": "cr",
+      "importance": 2,
+      "title": "Se duplica la percepción negativa de la economía",
+      "synopsis": "Según CIEP-UCR, el 51 % califica la economía de mala o muy mala, frente al 25 % en mayo, y el IMAE de setiembre se desaceleró a 2,4 %. Un ánimo así suele frenar decisiones de compra de vivienda. Vigilar la demanda de preventas en Cartago en las próximas semanas.",
+      "image": {
+        "url": "https://www.nacion.com/resizer/v2/I333IODIP5BETNNJHIWKDZMXT4.JPG?smart=true&auth=9f847135551d13a5d17f773ec4c5cdc386e2a7c7e38e346d08b73ba7b77a3527&width=1440",
+        "color": "https://www.nacion.com/resizer/v2/I333IODIP5BETNNJHIWKDZMXT4.JPG?smart=true&auth=9f847135551d13a5d17f773ec4c5cdc386e2a7c7e38e346d08b73ba7b77a3527&width=1440",
+        "alt": "Se duplica la percepción negativa de la economía",
+        "credit": "La Nación"
+      },
+      "snippets": [
+        {
+          "id": "percepcion-economia-ciep-encuesta",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-11-25",
+          "headline": "51 % ve mal la economía",
+          "body": "La encuesta CIEP-UCR muestra que el 51 % califica la economía de mala o muy mala; en mayo era el 25 %.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "encuesta",
+            "consumidor"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/el-pais/percepcion-negativa-de-la-economia-se-duplica-en/5SV6GDI4ERBKLF53Z77SLXVW6Y/story/"
+          }
+        },
+        {
+          "id": "percepcion-economia-ciep-imae",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-11-25",
+          "headline": "IMAE de setiembre: 2,4 %",
+          "body": "La actividad creció 2,4 % interanual, 2,8 puntos menos que un año antes.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "imae",
+            "crecimiento"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "finanzas-publicas-deficit",
+      "category": "economia",
+      "scope": "cr",
+      "importance": 1,
+      "title": "Recaudación cae y el déficit apunta a 3,8 % del PIB",
+      "synopsis": "La recaudación bajó 0,3 % a setiembre y el BCCR proyecta un déficit de 3,8 % del PIB para 2026, con intereses de deuda subiendo a 4,7 % del PIB. Más presión fiscal puede limitar inversión pública y empujar tasas. Vigilar el cierre fiscal y la colocación de deuda.",
+      "image": {
+        "url": "https://www.elfinancierocr.com/resizer/v2/JDLEG5F2ARCS3OSB23PSADRQYM.jpg?smart=true&auth=9e460561daba2f7c991b6e15f94782c0250cd3e86261c6da2cca317c69a01089&width=1440",
+        "color": "https://www.elfinancierocr.com/resizer/v2/JDLEG5F2ARCS3OSB23PSADRQYM.jpg?smart=true&auth=9e460561daba2f7c991b6e15f94782c0250cd3e86261c6da2cca317c69a01089&width=1440",
+        "alt": "Recaudación cae y el déficit apunta a 3,8 % del PIB",
+        "credit": "El Financiero"
+      },
+      "snippets": [
+        {
+          "id": "finanzas-publicas-deficit-setiembre",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-11-11",
+          "headline": "Déficit de ₡1,276 billones",
+          "body": "De enero a setiembre la recaudación bajó 0,3 % y el déficit financiero llegó a 2,4 % del PIB.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "fiscal",
+            "hacienda"
+          ],
+          "source": {
+            "name": "El Financiero",
+            "url": "https://www.elfinancierocr.com/finanzas/ingresos-tributarios-caen-y-el-gasto-crece-se/2DCGUQPBXBBMJFHFTY4BGCXRW4/story/"
+          }
+        },
+        {
+          "id": "finanzas-publicas-deficit-proyeccion",
+          "kind": "number",
+          "importance": 1,
+          "published": null,
+          "headline": "Intereses a 4,7 % del PIB",
+          "body": "El Informe de Política Monetaria proyecta déficit de 3,8 % del PIB en 2026; los intereses pasarían de 4,4 % a 4,7 % del PIB.",
+          "why": null,
+          "image": {
+            "url": "https://images.hoy.cr/wp-content/uploads/2025/06/Ministerio-de-Hacienda.jpg",
+            "color": "https://images.hoy.cr/wp-content/uploads/2025/06/Ministerio-de-Hacienda.jpg",
+            "alt": "Intereses a 4,7 % del PIB",
+            "credit": "CRHoy"
+          },
+          "tags": [
+            "bccr",
+            "deuda"
+          ],
+          "source": {
+            "name": "CRHoy",
+            "url": "https://crhoy.com/economia/aumentan-el-deficit-fiscal-y-la-deuda-del-gobierno/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "drewry-fletes-baja",
+      "category": "geopolitica",
+      "scope": "mundo",
+      "importance": 2,
+      "title": "Navieras cancelan viajes y anuncian recargos para diciembre",
+      "synopsis": "Drewry reporta siete viajes cancelados para la próxima semana pero espera que las tarifas sigan bajando, mientras navieras anuncian recargos de $1.000 a $1.600 por contenedor desde diciembre. Afecta el costo de acero, equipo y acabados importados. Vigilar si los recargos se aplican en rutas hacia Costa Rica.",
+      "image": {
+        "url": "https://westworldtrade.com/images/blog/container-rates-fall-transpacific-november-2026/featured.webp",
+        "color": "https://westworldtrade.com/images/blog/container-rates-fall-transpacific-november-2026/featured.webp",
+        "alt": "Navieras cancelan viajes y anuncian recargos para diciembre",
+        "credit": "West World Trade"
+      },
+      "snippets": [
+        {
+          "id": "drewry-fletes-baja-cancelaciones",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-26",
+          "headline": "Siete viajes cancelados",
+          "body": "Drewry anunció siete cancelaciones para la próxima semana, aunque espera que las tarifas sigan bajando.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "fletes",
+            "drewry"
+          ],
+          "source": {
+            "name": "Drewry",
+            "url": "https://www.drewry.co.uk/supply-chain-advisors/supply-chain-expertise/world-container-index-assessed-by-drewry"
+          }
+        },
+        {
+          "id": "drewry-fletes-baja-recargos",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-11-21",
+          "headline": "Recargos de $1.000 a $1.600",
+          "body": "Varias navieras anunciaron recargos de temporada alta por contenedor de 40 pies desde diciembre; al 19/11 el índice seguía 126 % arriba de hace un año.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "fletes",
+            "recargos"
+          ],
+          "source": {
+            "name": "West World Trade",
+            "url": "https://westworldtrade.com/en/blog/container-rates-fall-transpacific-november-2026"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ccc-construyendo-pais",
+      "category": "construccion",
+      "scope": "cr",
+      "importance": 2,
+      "title": "Cámara de la Construcción presenta agenda contra la tramitología",
+      "synopsis": "La Cámara presentó el 20 de noviembre su agenda \"Construyendo País\" con un estudio de CEFSA sobre el peso de los trámites. Se reportó que la inversión creció 24 % en el primer semestre y 37 % fuera de la GAM. Vigilar qué propuestas de simplificación de permisos avanzan.",
+      "image": {
+        "url": "https://www.vidayexito.net/wp-content/uploads/2020/09/csm_Construccion_CRN_a82a59e5a2.jpg",
+        "color": "https://www.vidayexito.net/wp-content/uploads/2020/09/csm_Construccion_CRN_a82a59e5a2.jpg",
+        "alt": "Cámara de la Construcción presenta agenda contra la tramitología",
+        "credit": "Vida y Éxito"
+      },
+      "snippets": [
+        {
+          "id": "ccc-construyendo-pais-agenda",
+          "kind": "event",
+          "importance": 2,
+          "published": "2026-11-24",
+          "headline": "Agenda con estudio de CEFSA",
+          "body": "El 20 de noviembre la Cámara presentó \"Construyendo País\", con un estudio sobre el costo de la tramitología.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "camara construccion",
+            "tramites"
+          ],
+          "source": {
+            "name": "Vida y Éxito",
+            "url": "https://www.vidayexito.net/negocios/construccion-plantea-agenda-de-inversion-e-infraestructura-para-costa-rica/"
+          }
+        },
+        {
+          "id": "ccc-construyendo-pais-inversion",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-11-24",
+          "headline": "Inversión +24 % en el semestre",
+          "body": "En el encuentro se dijo que la inversión creció 24 % en el primer semestre y 37 % fuera de la GAM.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "inversion"
+          ],
+          "source": {
+            "name": "Vida y Éxito",
+            "url": "https://www.vidayexito.net/negocios/construccion-plantea-agenda-de-inversion-e-infraestructura-para-costa-rica/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "aya-reformas",
+      "category": "construccion",
+      "scope": "cr",
+      "importance": 2,
+      "title": "AyA prepara reformas y abre mesas con la Cámara",
+      "synopsis": "La presidenta ejecutiva del AyA, Lourdes Suárez, anunció reformas en la institución y mesas de trabajo con la Cámara de la Construcción. Puede incidir en plazos de disponibilidad de agua para proyectos nuevos. Vigilar el contenido concreto de las reformas.",
+      "image": {
+        "url": "https://revistasumma.com/wp-content/uploads/2026/03/construccion-1.jpg",
+        "color": "https://revistasumma.com/wp-content/uploads/2026/03/construccion-1.jpg",
+        "alt": "AyA prepara reformas y abre mesas con la Cámara",
+        "credit": "Revista Summa"
+      },
+      "snippets": [
+        {
+          "id": "aya-reformas-anuncio",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-11-24",
+          "headline": "Reformas en preparación",
+          "body": "Lourdes Suárez habló de las reformas que prepara el AyA en el encuentro de la Cámara.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "aya",
+            "agua"
+          ],
+          "source": {
+            "name": "Revista Summa",
+            "url": "https://revistasumma.com/camara-costarricense-de-la-construccion-reune-a-autoridades-y-sector-privado-para-trazar-una-agenda-de-desarrollo-para-costa-rica/"
+          }
+        },
+        {
+          "id": "aya-reformas-mesas",
+          "kind": "event",
+          "importance": 1,
+          "published": "2026-11-24",
+          "headline": "Mesas de trabajo con la Cámara",
+          "body": "El AyA y la Cámara de la Construcción mantienen mesas de trabajo conjuntas.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "aya",
+            "camara construccion"
+          ],
+          "source": {
+            "name": "Revista Summa",
+            "url": "https://revistasumma.com/camara-costarricense-de-la-construccion-reune-a-autoridades-y-sector-privado-para-trazar-una-agenda-de-desarrollo-para-costa-rica/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cfia-junta-metros",
+      "category": "construccion",
+      "scope": "cr",
+      "importance": 1,
+      "title": "Gerardo Díaz Naranjo asume el CFIA; metros tramitados crecen",
+      "synopsis": "El arquitecto Gerardo Díaz Naranjo preside el CFIA hasta octubre de 2027, y titulares del colegio hablan de un crecimiento de 12,8 % en metros tramitados. Es interlocutor clave en trámites de planos. Vigilar el dato oficial con fecha, porque la cifra citada no la trae.",
+      "image": {
+        "url": "https://img.delfino.cr/wp-content/uploads/2022/10/CFIA.jpg?w=1536",
+        "color": "https://img.delfino.cr/wp-content/uploads/2022/10/CFIA.jpg?w=1536",
+        "alt": "Gerardo Díaz Naranjo asume el CFIA; metros tramitados crecen",
+        "credit": "Delfino.cr"
+      },
+      "snippets": [
+        {
+          "id": "cfia-junta-metros-presidente",
+          "kind": "event",
+          "importance": 1,
+          "published": null,
+          "headline": "Nuevo presidente del CFIA",
+          "body": "Gerardo Díaz Naranjo preside el CFIA entre noviembre de 2026 y octubre de 2027.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "cfia"
+          ],
+          "source": {
+            "name": "Delfino.cr",
+            "url": "https://delfino.cr/2026/11/gerardo-diaz-naranjo-asume-presidencia-del-cfia-para-periodo-2026-2027"
+          }
+        },
+        {
+          "id": "cfia-junta-metros-m2",
+          "kind": "number",
+          "importance": 1,
+          "published": null,
+          "headline": "5,78 millones de m² en el semestre",
+          "body": "Titulares del CFIA citan crecimiento de 12,8 % y más de 8,3 millones de m², y 5,78 millones de m² en el primer semestre (+20,8 %).",
+          "why": "Sin fecha precisa en la fuente.",
+          "image": {
+            "url": "https://www.vidayexito.net/wp-content/uploads/2026/10/Gerardo-RRSS-e1793821913942.jpg",
+            "color": "https://www.vidayexito.net/wp-content/uploads/2026/10/Gerardo-RRSS-e1793821913942.jpg",
+            "alt": "5,78 millones de m² en el semestre",
+            "credit": "Vida y Éxito"
+          },
+          "tags": [
+            "cfia",
+            "metros cuadrados"
+          ],
+          "source": {
+            "name": "Vida y Éxito",
+            "url": "https://www.vidayexito.net/negocios/cfia-presenta-a-la-junta-directiva-que-liderara-la-institucion-hasta-octubre-de-2027/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "banhvi-450000-bonos",
+      "category": "construccion",
+      "scope": "cr",
+      "importance": 1,
+      "title": "BANHVI llega a 450.000 bonos de vivienda en 40 años",
+      "synopsis": "El BANHVI suma 450.000 bonos de vivienda en cuatro décadas, una cuarta parte del parque habitacional. Muestra el peso del bono en la demanda de vivienda de interés social. Vigilar la asignación presupuestaria del sistema para 2027.",
+      "image": {
+        "url": "https://www.infobae.com/resizer/v2/HL4OC3HQCNC3TOXMSVOIFW5O2Q.jpg?auth=8413b3a3fe549c8f2c13221eddb5bcfe0a6fdc0f0def5f0efd9c42d13dd62018&smart=true&width=1200&height=630&quality=85",
+        "color": "https://www.infobae.com/resizer/v2/HL4OC3HQCNC3TOXMSVOIFW5O2Q.jpg?auth=8413b3a3fe549c8f2c13221eddb5bcfe0a6fdc0f0def5f0efd9c42d13dd62018&smart=true&width=1200&height=630&quality=85",
+        "alt": "BANHVI llega a 450.000 bonos de vivienda en 40 años",
+        "credit": "Infobae"
+      },
+      "snippets": [
+        {
+          "id": "banhvi-450000-bonos-cifra",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-11-23",
+          "headline": "450.000 bonos",
+          "body": "Es el total entregado en 40 años de sistema.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "banhvi",
+            "bono vivienda"
+          ],
+          "source": {
+            "name": "Infobae",
+            "url": "https://www.infobae.com/costa-rica/2026/11/23/costa-rica-alcanza-los-450000-bonos-de-vivienda-entregados-tras-40-anos-de-impulso-habitacional/"
+          }
+        },
+        {
+          "id": "banhvi-450000-bonos-parque",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-23",
+          "headline": "Un cuarto del parque habitacional",
+          "body": "Las viviendas con bono representan una cuarta parte del parque habitacional del país.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "vivienda"
+          ],
+          "source": {
+            "name": "Infobae",
+            "url": "https://www.infobae.com/costa-rica/2026/11/23/costa-rica-alcanza-los-450000-bonos-de-vivienda-entregados-tras-40-anos-de-impulso-habitacional/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cartago-deficit-hidrico",
+      "category": "construccion",
+      "scope": "cr",
+      "importance": 2,
+      "title": "Cartago proyecta déficit hídrico de hasta 30 % y sigue sin tratamiento",
+      "synopsis": "Se proyecta un déficit hídrico de hasta 30 % en Cartago en 2026 por El Niño, y la provincia no tiene planta de tratamiento de aguas residuales. Esto toca directamente las cartas de disponibilidad de agua para proyectos nuevos. Vigilar criterios del AyA y la municipalidad para nuevas conexiones.",
+      "image": null,
+      "snippets": [
+        {
+          "id": "cartago-deficit-hidrico-30",
+          "kind": "number",
+          "importance": 2,
+          "published": null,
+          "headline": "Déficit de hasta 30 %",
+          "body": "La proyección para la provincia en 2026 se atribuye a El Niño.",
+          "why": "Afecta la emisión de cartas de disponibilidad de agua.",
+          "image": null,
+          "tags": [
+            "cartago",
+            "agua"
+          ],
+          "source": {
+            "name": "Ojo al Clima",
+            "url": "https://ojoalclima.com/articles/agua-que-no-has-de-beber-dejala-correr-crisis-de-la-gestion-hidrica-y-cambio-climatico-en-cartago"
+          }
+        },
+        {
+          "id": "cartago-deficit-hidrico-tratamiento",
+          "kind": "fact",
+          "importance": 1,
+          "published": null,
+          "headline": "Sin planta de tratamiento",
+          "body": "Cartago sigue sin planta de tratamiento de aguas residuales.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "cartago",
+            "saneamiento"
+          ],
+          "source": {
+            "name": "Ojo al Clima",
+            "url": "https://ojoalclima.com/articles/agua-que-no-has-de-beber-dejala-correr-crisis-de-la-gestion-hidrica-y-cambio-climatico-en-cartago"
+          }
+        }
+      ]
+    },
+    {
+      "id": "arancel-eeuu-125",
+      "category": "geopolitica",
+      "scope": "mundo",
+      "importance": 1,
+      "title": "EE. UU. mantiene arancel de 12,5 % a Costa Rica",
+      "synopsis": "EE. UU. confirmó un arancel de 12,5 % tras la investigación de la Sección 301, con café, piña, banano y jugo de naranja excluidos. Costa Rica paga más que vecinos con 10 %, lo que puede pesar en exportaciones y empleo. Es contexto, no noticia del día.",
+      "image": null,
+      "snippets": [
+        {
+          "id": "arancel-eeuu-125-decision",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-07-23",
+          "headline": "12,5 % con exclusiones agrícolas",
+          "body": "Es la decisión final de la Sección 301; café, piña, banano y jugo de naranja quedan excluidos.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "aranceles",
+            "eeuu"
+          ],
+          "source": {
+            "name": "COMEX",
+            "url": "https://comex.go.cr/sala-de-prensa/comunicados/2026/julio/cp-3250-gobierno-de-los-estados-unidos-confirma-aranceles-para-60-econom%C3%ADas-incluida-costa-rica"
+          }
+        },
+        {
+          "id": "arancel-eeuu-125-region",
+          "kind": "fact",
+          "importance": 1,
+          "published": null,
+          "headline": "Más que Guatemala, Honduras y El Salvador",
+          "body": "Esos países tienen un arancel de 10 %.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "aranceles",
+            "competitividad"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "cuenta-corriente-deficit",
+      "category": "economia",
+      "scope": "mundo",
+      "importance": 1,
+      "title": "Déficit de cuenta corriente, cubierto por inversión extranjera",
+      "synopsis": "La cuenta corriente tuvo un déficit de $381 millones en el semestre, pero la inversión extranjera de largo plazo lo cubre de sobra, según el BCCR. Ayuda a explicar la abundancia de dólares y el colón fuerte. Vigilar los flujos de inversión en el segundo semestre.",
+      "image": {
+        "url": "https://www.riotimesonline.com/wp-content/uploads/2026/08/rt-br-15def061a6.jpg",
+        "color": "https://www.riotimesonline.com/wp-content/uploads/2026/08/rt-br-15def061a6.jpg",
+        "alt": "Déficit de cuenta corriente, cubierto por inversión extranjera",
+        "credit": "Rio Times"
+      },
+      "snippets": [
+        {
+          "id": "cuenta-corriente-deficit-cifra",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-10-01",
+          "headline": "$239,8 millones en el segundo trimestre",
+          "body": "El déficit acumulado del semestre llegó a $381 millones.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "balanza de pagos"
+          ],
+          "source": {
+            "name": "Rio Times",
+            "url": "https://www.riotimesonline.com/costa-rica-current-account-deficit-widens-q2-2026"
+          }
+        },
+        {
+          "id": "cuenta-corriente-deficit-ied",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-10-01",
+          "headline": "La IED lo financia",
+          "body": "Según el BCCR, la inversión extranjera de largo plazo cubre de sobra el déficit.",
+          "why": "Es una de las razones por las que sobran dólares.",
+          "image": null,
+          "tags": [
+            "ied",
+            "dolar"
+          ],
+          "source": {
+            "name": "Rio Times",
+            "url": "https://www.riotimesonline.com/costa-rica-current-account-deficit-widens-q2-2026"
+          }
+        }
+      ]
+    },
+    {
+      "id": "feriado-1-diciembre",
+      "category": "economia",
+      "scope": "cr",
+      "importance": 2,
+      "title": "Feriado del 1.° de diciembre: pago y descanso en obra",
+      "synopsis": "Según titulares de Diario Extra, el Ministerio de Trabajo aclaró que el descanso del 1.° de diciembre no es obligatorio ni trasladable, con pagos dobles o triples. Afecta la planilla de obra de la próxima semana. Confirmar con el Ministerio de Trabajo antes de cerrar la planilla.",
+      "image": {
+        "url": "https://www.diarioextra.com/wp-content/uploads/social-images/1514076-65e1eb856ac99837dd2cb9a944e8d50c6f6ab3e092c69e647448957cd18f9cbd.jpg",
+        "color": "https://www.diarioextra.com/wp-content/uploads/social-images/1514076-65e1eb856ac99837dd2cb9a944e8d50c6f6ab3e092c69e647448957cd18f9cbd.jpg",
+        "alt": "Feriado del 1.° de diciembre: pago y descanso en obra",
+        "credit": "Diario Extra"
+      },
+      "snippets": [
+        {
+          "id": "feriado-1-diciembre-aclaracion",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-11-27",
+          "headline": "Descanso no obligatorio ni trasladable",
+          "body": "El Ministerio de Trabajo habría aclarado que el descanso no es obligatorio ni se puede trasladar.",
+          "why": "Solo se vieron titulares; falta confirmar.",
+          "image": null,
+          "tags": [
+            "feriado",
+            "planilla"
+          ],
+          "source": {
+            "name": "Diario Extra",
+            "url": "https://www.diarioextra.com/videos/referendum-laura-fernandez-votos-legislativos-aval/"
+          }
+        },
+        {
+          "id": "feriado-1-diciembre-pago",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-11-27",
+          "headline": "Pagos dobles o triples",
+          "body": "Quien trabaje el feriado tendría pago doble o triple, según el caso.",
+          "why": null,
+          "image": null,
+          "tags": [
+            "feriado",
+            "salarios"
+          ],
+          "source": {
+            "name": "Diario Extra",
+            "url": "https://www.diarioextra.com/videos/referendum-laura-fernandez-votos-legislativos-aval/"
+          }
+        }
+      ]
+    }
+  ]
+}
