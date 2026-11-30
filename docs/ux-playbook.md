@@ -19,6 +19,7 @@ matched; when they differ, Updatr is the newer and better-tested one.
   - `sim`: each iteration goes to the chat as an artifact.
   - `launch`: each iteration goes straight to `main`, and the reply carries the
     magi0s link.
+  - `unison`: both at once, `main` and the artifact, when Marcos asks for it.
   - Either way, the app's only home is `https://magi0s.vercel.app/<section>/<slug>`.
     Never send a Vercel branch preview (it sits behind a login).
 - **The artifact is built from the repo's own code** (see
