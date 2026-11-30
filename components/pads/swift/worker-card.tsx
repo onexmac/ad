@@ -352,14 +352,15 @@ function ChevronToggle({
 }) {
   return (
     <PressableButton
-      cornerRadius={14}
+      cornerRadius={12}
       haloColor={halo.white}
       onPressStart={() => haptic.select()}
       onClick={onClick}
       style={{
         width: 60,
         height: 56,
-        borderRadius: 14,
+        // 20 px in from the card's 24 px corner: harmonics(24, 20, 12) = 12.
+        borderRadius: 12,
         background: "#000",
       }}
       className={cn("text-white")}

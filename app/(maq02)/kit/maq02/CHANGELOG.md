@@ -31,6 +31,16 @@ not to do.
 
 Open: none.
 
+## 0.2.4 · 2026-11-29 21:45
+
+**Claude:** The concrete gauge got a hair more breathing room, so its little progress pill sits snug in the window's round corners instead of elbowing them.
+
+Asked by Marcos, 29 Nov 21:31: "Check harmonics levels of all listed magi0s apps." Then: "Circle of pill are ok as long as the outer radius is bigger than the radius it should be. When is smaller is when it looks really off. [...] Fix the rest"
+
+- The meter window's padding is 10 px (was 8). Its pill bar, round at 6 px, sat 10.5 px in from the window's 18 px corner, where harmonics asks 7.5, so its corner read too square against the window's; 12.5 px in, harmonics asks 5.5 and the pill is rounder than that, which reads well.
+- The LCD keeps its 10 px corners (harmonics asks 9 there, within the margin). UI only: the mixer and its scene are untouched (the 0.2.3 lesson).
+- Shipped in the same push as harmonics fixes on the indices, pad01, pad03 and Noticss. ([#369](https://github.com/onexmac/ad/pull/369))
+
 ## 0.2.3 · 2026-11-26 21:46
 
 **Claude:** The mixer is back in its original finish (bloom, dither, chrome and all), now parked in a white-and-gray showroom under the new paper screen. Sorry, little truck.

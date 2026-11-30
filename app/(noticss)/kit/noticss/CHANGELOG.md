@@ -22,8 +22,57 @@ Each entry gives the date and time in Costa Rica, the commit, and the pull reque
 - **0.7.8** Don't decide an edition's slot from the time a scheduled job starts (GitHub starts them hours late); it comes from the schedule that fired.
 - **0.8.5** Don't count a heavy stroke as flourish because it grows out of one: the N's diagonal head is core, and leaving it out set the N high on the icon.
 - **0.8.7** Don't scope the research to the reader's sector: the day's stories come from the front pages first, and the construction angle is written only where it applies.
+- **1.0.9** Don't move between the cards of one storyline with the move that goes to the next storyline: inside a storyline the cards never overlap and never need a pull; they run on in one scroll, black between them.
 
 Open: none on record.
+
+## 1.0.9 · 2026-11-30 08:31
+
+**Claude:** A storyline now reads straight down. One card ends, a strip of black slides by with a little house in it, and the next card is already under your thumb. No more cards stacking on cards.
+
+- **Bug fix.** Marcos, 30 Nov: "While open. No overlap between the same topic cards. It's a different interaction than the slide for next. This one has too feel less friction, one card ends then a black background it could have some hollow white button that takes you home."
+  - Cause: 1.0.7 moved from one card of a storyline to the next with the same move that goes to the next storyline, only on a shorter push: the next card rose over the one you were reading as it sank back.
+  - Don't: reuse the next-storyline move inside a storyline. Its cards run on in one scroll and never overlap; only the end of the storyline asks for a pull.
+- Open, a storyline is one scroll: its page, then each of its notes, each its own card, with the frame's rounded corners (44 px) where it meets the black and 120 px of black between two. The scroll is the phone's own, momentum and all, so it carries straight through the black into the next card; before, each card ended and the next took a 40 px push to come up over it.
+- In the black between two cards, a hollow button home: a 48 px circle drawn in a hairline of warm white with a little house, empty inside. A tap folds the storyline back into its tray, the same as the button at the bottom left.
+- The count, the like, the bookmark and Fuente speak for the card in view (the one across the middle of the screen), and change as it scrolls by.
+- A note picked from the storyline's list now scrolls down to that note, where before it popped out of the list over the page.
+- Folding back, the storyline rewinds to the top of the card you were on as it shrinks, so the pile on the tray shows that card, and opening it again brings you back there. Before, the card read last went on top of the pile.
+- Past the last card of a storyline nothing changed: the full end pull (120 px) brings the next storyline up, and sideways still goes storyline to storyline. ([#372](https://github.com/onexmac/ad/pull/372))
+
+## 1.0.7 · 2026-11-29 22:35
+
+**Claude:** Stories now come in decks. Each storyline is one pile on the tray, and inside it the next card is a short push away, no long pull. Tested on the Subway pile at Negocios, which now holds all three of its notes.
+
+Asked by Marcos, 29 Nov: "Also be smart about the news, group them if they are the same topic, dunno let's try stack them begin while on section, once open after you finish scrolling the first one you get a black bg and the next one pops (no long swipe require for same subject news). Let's try it on the subway articles you had at negocios."
+
+- On the tray, a storyline's cards (its page and its notes) are one stack in one slot, where before each was a card of its own in the row. The card on top is in front; the next two peek behind it, 6 px above each other and 5% narrower each; any deeper wait out of sight. AR Holdings at Negocios (its page and its notes on its staff, its 82 Subway restaurants and its 2027 openings) is one pile, where it was four cards.
+- Open, the stack's cards sit behind the page in view.
+  - Within a storyline: at the end of a page, a short push (40 px) brings its next card up over the dark, the one you just read sinking back. Before, that took the full end pull (120 px), as it still does between storylines.
+  - Sideways, a swipe goes storyline to storyline, to the card on top of the next stack, where before it went card by card through the notes.
+- The card read last stays on top of its stack when the page folds back into the tray, so the pile shows where you left it; coming back sideways to a storyline opens it there too.
+- "On past the last article" (1.0.4) now means past the last storyline: there a swipe goes on to the next section. ([#371](https://github.com/onexmac/ad/pull/371))
+
+## 1.0.4 · 2026-11-29 22:23
+
+**Claude:** Finished a section mid-read? Keep swiping. The last article now steps aside for the next section's cover instead of bouncing you back, so the paper reads straight through.
+
+Asked by Marcos, 29 Nov: "Long swipe on the last article should send me to the next section."
+
+- On a section's last article, a swipe left past it now moves the whole section aside instead of rubber-banding the page. The next section's cover comes in from the right, with the same pill as the tray's pull ("Siga a Economía", then "Suelte: Economía" past the mark).
+- Past the mark (120 px of swipe, or a fast flick that has started past the end), the article folds back into its card as the paper lands on the next section, at its cover and tray. From the last section it goes round to Titulares, as the tray's pull does since 1.0.2.
+- Short of the mark, it springs back to the article, which stays open.
+- Swiping back past a section's first article still bounces, as before. ([#370](https://github.com/onexmac/ad/pull/370))
+
+## 1.0.3 · 2026-11-29 21:45
+
+**Claude:** The cards in the tray now round their bottom corners with the frame, like stones set in a ring, instead of sitting in its corner like a smaller copy of themselves.
+
+Asked by Marcos, 29 Nov 21:31: "Check harmonics levels of all listed magi0s apps." Then: "Circle of pill are ok as long as the outer radius is bigger than the radius it should be. When is smaller is when it looks really off. [...] Fix the rest"
+
+- A card low in the tray, 16 px over the frame's bottom and near one of its sides, now draws that bottom corner from the frame's curve (harmonics, on each axis): the leftmost card's bottom-left is 30 × 28 px as drawn, where it was 17.6, its own corner shrunk with the card.
+- Away from the frame's corners it fades back to its own radius by twice the frame's radius (88 px), so nothing jumps as the cards slide by. Open, the gaps are 0 and the corner is the frame's 44, as before.
+- Shipped in the same push as harmonics fixes on the indices, pad01, pad03 and MAQ02. ([#369](https://github.com/onexmac/ad/pull/369))
 
 ## 1.0.2 · 2026-11-29 16:10
 

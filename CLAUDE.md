@@ -74,10 +74,12 @@
   3. The exception: never below half the outer radius, then back up to the
      element's own radius, reached when the gap is twice the outer radius;
      past that the element is far enough away to keep its own.
-  When the inner shape can't change (a round button), solve for the outer:
-  R = own + gap. Code: `harmonics(R, gap, own)` in `lib/harmonics.ts`;
-  inside a vvv frame, `useVvvCorner`. Check every nesting, in a 3×
-  screenshot, before shipping (playbook, Principles 9).
+  A circle or pill is fine when its radius is at least what harmonics asks;
+  only a smaller one looks off (Marcos, 29 Nov): move it, make it taller, or
+  solve for the outer, R = own + gap. Code: `harmonics(R, gap, own)` in
+  `lib/harmonics.ts`; inside a vvv frame, `useVvvCorner`. Check every
+  nesting, in a 3× screenshot and with `scripts/harmonics/audit.mjs`,
+  before shipping (playbook, Principles 9).
 - Mobile first, native feel: navigation lives at the bottom (tab bar or bottom
   bar), never a top nav bar. Every overlay closes by pull-down and by a
   right swipe (Histok's back-swipe), and a scrolling one also by pushing on past

@@ -89,6 +89,30 @@ export type SectionDef = {
   previous?: number;
 };
 
+/**
+ * Stacks: a storyline's cards (its page and its notes) ride together as one
+ * pile in the tray, one slot, the card on top in front and the rest peeking
+ * behind it. Cards of one storyline always come one after another, so a
+ * stack is a run of consecutive cards with the same storyline (and the same
+ * edition); figures stand alone.
+ */
+export type Stacks = { slot: number[]; front: number[]; last: number[] };
+
+export function stacksOf(cards: Card[]): Stacks {
+  const slot: number[] = [];
+  const front: number[] = [];
+  const last: number[] = [];
+  cards.forEach((c, i) => {
+    const prev = cards[i - 1];
+    const same =
+      !!prev && c.type !== "figures" && prev.type !== "figures" && prev.subject.id === c.subject.id && prev.from?.number === c.from?.number;
+    if (!same) front.push(i);
+    slot.push(front.length - 1);
+    last[front.length - 1] = i;
+  });
+  return { slot, front, last };
+}
+
 /** Media a card shows at its top: photos today, vertical shorts later. */
 export type Media = { card: number; kind: "image"; src: string; alt: string; kicker: string; title: string; credit: string | null };
 
@@ -359,6 +383,70 @@ export class Tray {
 
   setCount(n: number) {
     this.count = n;
+  }
+
+  /* ---------- stacks: the tray counts storylines, the pages count cards ---------- */
+
+  stacks: Stacks = { slot: [], front: [], last: [] };
+  /**
+   * Where the reader is in each stack: the card they were on. A stack's first
+   * card carries all of it (open, its pages run on in one scroll), so on the
+   * tray it shows this card's top.
+   */
+  private mark = new Map<number, number>();
+  /** Bumped when the stacks change, so the cards redraw their order. */
+  rev = motionValue(0);
+
+  setStacks(st: Stacks) {
+    if (st.slot.join() === this.stacks.slot.join()) return;
+    this.stacks = st;
+    this.mark.clear();
+    this.rev.set(this.rev.get() + 1);
+  }
+  /** How many stacks (slots) the tray holds. */
+  get slots() {
+    return this.stacks.front.length;
+  }
+  /** The slot of card i; before the first and past the last, one slot per card. */
+  slotOf(i: number) {
+    const sl = this.stacks.slot;
+    if (!sl.length) return i;
+    if (i < 0) return i;
+    if (i >= sl.length) return sl[sl.length - 1] + (i - sl.length + 1);
+    return sl[i];
+  }
+  /** The card on top of a stack: its first, which carries the whole storyline. */
+  topOf(slot: number) {
+    return this.stacks.front[slot] ?? 0;
+  }
+  /** The card that carries card i (the first of its stack). */
+  carrierOf(i: number) {
+    return this.stacks.front[this.slotOf(i)] ?? i;
+  }
+  /** The first card after card i's stack (the next storyline). */
+  nextOf(i: number) {
+    return (this.stacks.last[this.slotOf(i)] ?? i) + 1;
+  }
+  /** The card the reader was on in a stack (its first, until another was read). */
+  markOf(slot: number) {
+    return this.mark.get(slot) ?? this.topOf(slot);
+  }
+  setMark(i: number) {
+    this.mark.set(this.slotOf(i), i);
+  }
+  /** Where card i sits in its stack, counted from the top (0 on top). */
+  depth(i: number) {
+    const f = this.stacks.front[this.slotOf(i)];
+    return f === undefined ? 0 : Math.max(0, i - f);
+  }
+  /**
+   * The page cursor (in cards) as a place on the row (in stacks): between two
+   * cards of one stack it stays put; between stacks it moves linearly.
+   */
+  slotAt(c: number) {
+    const i = Math.floor(c);
+    const a = this.slotOf(i);
+    return a + (c - i) * (this.slotOf(i + 1) - a);
   }
 
   /** Card i's own openness (0 tray, 1 page). */

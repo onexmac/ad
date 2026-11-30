@@ -71,7 +71,7 @@ button{font:inherit;color:inherit}
 .ver:active{scale:.9;transition-duration:.06s}
 .ver:focus-visible{outline:2px solid var(--ink);outline-offset:0;border-radius:6px}
 .hud-r{flex:none;width:126px;display:flex;flex-direction:column;align-items:stretch;gap:8px}
-.w-meter{border-radius:var(--r-hud);padding:8px}
+.w-meter{border-radius:var(--r-hud);padding:10px}   /* the pill bar (round, 6) 12.5 in from the 18 corner: harmonics asks 5.5 */
 .w-meter.bump{animation:bump .8s var(--spr-pop)}
 @keyframes bump{from{scale:1.14}to{scale:1}}
 .m-top{display:flex;justify-content:space-between;font:400 8px/1 var(--f-px);color:var(--ink-soft);padding:0 2px 6px}

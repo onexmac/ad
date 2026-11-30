@@ -21,7 +21,7 @@
   --signal-night: #141c06; /* the dark the hatch sits on */
   --gutter: 6px;
   --cell: 22px; /* panel radius */
-  --frame: 32px; /* the frame: panel radius + gutter, and a little more */
+  --frame: 28px; /* the frame: panel radius + gutter (harmonics: 22 + 6) */
   --sat: env(safe-area-inset-top, 0px);
   --sab: env(safe-area-inset-bottom, 0px);
 }
