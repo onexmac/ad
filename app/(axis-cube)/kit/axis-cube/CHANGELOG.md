@@ -90,10 +90,22 @@ The bugs Marcos reported come first in the version that fixed them: his words, t
 - **2.5.9** Every overlay gets its place in the stack when it is made; a full card goes over everything on its screen, never by the order it happened to be added.
 - **2.5.3** What a phone has learnt about itself is kept for its next start, and a slow frame is judged against 60 a second, not 30. Before optimising, count what each frame draws.
 - **2.6.7** The way to something a player reaches for is a tap. A double tap or a slide can be a second way, never the only one; a tap that shares its place with a double tap waits that long, and no longer.
+- **2.6.9** Whatever belongs to a thing comes and goes with it: a colour it fills with, a piece under it, fade on the thing's own time, never at once.
 
 Open:
 
 - Lines over the room. Marcos, 24 Nov 00:24: "There's like a set of lines overlaying the room." Not found yet: it needs a screenshot.
+
+## 2.6.9 · 2026-11-29 19:51
+
+**Claude:** The bee now blushes properly. Press it and its yellow fills in instead of flicking on; let it go home and the yellow drains away as it lands. Its little dot fades with it too, so no stray yellow blinks into view.
+
+- **Bug fix.** Marcos, 29 Nov: "The bee yellow it's not fading in or out."
+  - Cause: the bee itself faded in and out (a quarter of a second), but its yellow didn't. Pressed, its body was painted yellow at once; home, painted hollow at once. And the yellow dot under it, at its corner, had no fade of its own, so it popped in and out while the bee around it faded.
+  - Don't: let a colour or a piece that belongs to something switch on its own clock. Whatever comes with a thing fades with it.
+- Pressed, the bee's yellow fills in over 0.15 s as it goes up; it fades out over 0.2 s as it comes home, hollow by the time it lands.
+- The yellow dot at the bee's corner fades in and out with the bee (0.25 s), when a puzzle is picked up and put down.
+- Tested: pressed, the bee's yellow went from nothing to full in five frames; let go, it stayed yellow while the ring fell back and faded to nothing as the bee came home. ([#358](https://github.com/onexmac/ad/pull/358))
 
 ## 2.6.8 · 2026-11-29 10:17
 
