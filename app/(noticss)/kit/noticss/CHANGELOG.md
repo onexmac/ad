@@ -35,7 +35,7 @@ Asked by Marcos, 30 Nov: "Go into my ad visual Figma there's a cute home icon th
 
 - The hollow home button in the black between two cards of a storyline (1.0.9) shows the "Home" icon from AD Visual's Graveyard (the one in its nav bars): a filled house with a rounded roof, a round-arched door and soft feet, in warm white (the night sheet's ink), about 16 px wide inside the 48 px ring. Before, it was a thin line drawing of a house with a square door.
 - It is centred on its core: between the middle of its box and its centre of mass (the wide body weighs more than the roof), set a touch above the ring's middle.
-- The button still folds the storyline back into its tray. ([#PR](https://github.com/onexmac/ad/pull/PR))
+- The button still folds the storyline back into its tray. ([#376](https://github.com/onexmac/ad/pull/376))
 
 ## 1.1.3 · 2026-11-30 08:46
 
