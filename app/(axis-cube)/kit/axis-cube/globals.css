@@ -263,7 +263,7 @@ html:has(.axis-loader:not(.out)), html:has(.axis-loader:not(.out)) body { backgr
 }
 .axis .log-close:active { background: var(--crt-ink); border-color: var(--crt-ink); }
 .axis .log-close:active canvas { filter: brightness(0); }
-/* the initials keyboard, under the screen while a new entry in a five is typed. In the screen's amber (the Sidebar
+/* the initials keyboard, under the screen while a new entry in a five is typed. In the screen's amber (the amber lab
    lab): square keys in the screen's letters, as old as the screen; a pressed key lights up. The iCube's are below. */
 .axis .kb {
   position: absolute; left: 50%; bottom: 22px;
@@ -580,7 +580,7 @@ html.axis-ask-native .axis-gate .ok .instalar, html.axis-ask-hello .axis-gate .o
 .axis .fallback[hidden] { display: none; }
 @media (prefers-reduced-motion: reduce) { .axis .dot, .axis .pad, .axis.play .pad { transition: none; } }
 
-/* The iCube (the app and the Side-B lab; the Sidebar lab keeps the screen's amber): the machine dressed as a friendly
+/* The iCube (the app, the Sidecar and the Sidebar; the amber lab keeps the screen's amber): the machine dressed as a friendly
    old iCube. Cream paper and charcoal ink; windows with an ink line, rounded corners and a title bar of stripes; keys
    and buttons stand on an ink lip that a press pushes them down onto. The pixel letters are drawn in paper and darkened to ink (--mac-letters) wherever they sit on
    paper, so a pressed key, END, and the bars of a time show them in paper. On the screen, the scene draws the same:
