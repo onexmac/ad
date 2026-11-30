@@ -104,6 +104,16 @@
     The Sidecar opens on How to Play and the Axis Cube's last turn; a tap on
     the floor drops the next puzzle. The Sidebar opens on the 2×2 in hand,
     mixed, with every puzzle open.
+- **dogma** (Eva lingo; Central Dogma, where NERV keeps what matters): when
+  Marcos writes dogma as an order (alone, or opening or closing a message)
+  with a new rule, guideline or lesson, or about what he just said, Claude
+  picks where it lives and writes it there without asking; the word is the
+  yes. In this repo: a rule for every app → this file, short, with its detail
+  in `docs/ux-playbook.md` or the doc it belongs to; one app's lesson → that
+  app's `CHANGELOG.md` (lessons at the top) or its doc; never content from
+  `onexmac/magi`. How Claude works with Marcos, or anything about MAGI, goes
+  to `onexmac/magi`, whose `CLAUDE.md` holds the full map. Then one line
+  back: what went where.
 - Look: technical minimalism is the starting point for a new app, not a
   mandate: an app can take its own look when Marcos wants one. It is what the
   portal's own pages (`/`, `/ad`, `/kit`) wear:
