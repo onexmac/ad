@@ -15,11 +15,11 @@ matched; when they differ, Updatr is the newer and better-tested one.
 
 ## How Marcos works (process)
 
-- **Ask once at the start: `sim` or `launch`** (rules in `CLAUDE.md`).
-  - `sim`: each iteration goes to the chat as an artifact.
-  - `launch`: each iteration goes straight to `main`, and the reply carries the
-    magi0s link.
-  - `unison`: both at once, `main` and the artifact, when Marcos asks for it.
+- **Ask once at the start: `dummy` or `unison`** (rules in `CLAUDE.md`).
+  - `dummy`: each iteration goes to the chat as artifacts (the app's labs, or
+    the app itself when it has none); nothing reaches magi0s.
+  - `unison`: each iteration goes straight to `main` and to the chat as an
+    artifact, and the reply carries both links.
   - Either way, the app's only home is `https://magi0s.vercel.app/<section>/<slug>`.
     Never send a Vercel branch preview (it sits behind a login).
 - **The artifact is built from the repo's own code** (see
@@ -180,7 +180,7 @@ matched; when they differ, Updatr is the newer and better-tested one.
 - **Don't send a Vercel branch preview, or any `<project>.vercel.app` link.**
   Branch previews sit behind a Vercel login. The only link is the magi0s
   portal URL.
-- **Don't push a build in `sim` mode, and don't send screenshots instead of
+- **Don't push a build in `dummy` mode, and don't send screenshots instead of
   the artifact or the link.**
 - **Don't build the artifact from a copy.** It comes from the repo's code via
   the build script, and it is published at the same file path so its URL
@@ -615,7 +615,7 @@ real screen for the bones; don't guess them.
 1. Register it in `lib/apps.json` and create `app/<section>/<slug>/`. Give it
    its own route-group layout if it needs its own fonts or tokens (Updatr:
    `app/(updatr)/kit/updatr/`).
-2. Ask `sim` or `launch`.
+2. Ask `dummy` or `unison`.
 3. Import the gesture pieces instead of copying them where you can:
    - Springs and haptics come from `lib/histok/`.
    - Flights from `lib/updatr/carrier.ts` and `flight.ts`.
