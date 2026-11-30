@@ -16,6 +16,7 @@ Every push to Vercel that changes the app gets an entry here. The first push was
 | 1.0.0 | a milestone: the stopwatch and the leaderboard |
 | 2.0.0 | a milestone: eight cubes |
 | 2.5.0 | a version Marcos named: Cube OS |
+| 3.0.0 | a version Marcos named: the remix's show and How to Play |
 
 The second and third numbers are single digits and roll over like an odometer: 1.0.9 and a small change make 1.1.0, and 1.0.8 and a bigger one (+0.0.3) make 1.1.1. Only the first number can go past 9 (10.0.0). The versions before 1.0.0 were numbered before this was set, and go past 9; they are kept as they shipped.
 
@@ -96,11 +97,63 @@ Open:
 
 - Lines over the room. Marcos, 24 Nov 00:24: "There's like a set of lines overlaying the room." Not found yet: it needs a screenshot.
 
+## 3.0.0 · 2026-11-29 20:10
+
+**Claude:** Version 3.0.0. Hold a mixed cube past the solve and it remixes with a show: smears, lightning, a burst, and a cloud of smoke that swallows the cube and comes apart in little puffs. The menu has How to Play now, a little manual with a gloved hand that shows every move. There's a ninth folder in Cube OS that won't open yet (no peeking), and someone left a calculator on the rug.
+
+Asked by Marcos, 29 Nov 19:58: "Alright. Push all. This will end up being 3.0.0"
+
+Asked by Marcos, 29 Nov 10:39: "Mmm nop. Bless bring the mixing to the sidebar. It should start at your times but don't stop there, the solved mixed should last at least 2.2 seconds ; the remix which is detected at the 2 seconds mark should last 3 (2 previous seconds mixing and an extra 1 that brings it mixed). After the 2 second mark the mixing if still press should speed up in a cartoony smear way and then have lighting starting to happen and and after the 3 seconds still have smoke puffs getting smaller. Anime style"
+
+Asked by Marcos, 29 Nov 11:31: "This cannot happen. See the lousy gradient mask you used. We are going fable for this. Recreate the idea but 3d rendered like a db sparking zero game"
+
+Asked by Marcos, 29 Nov 15:39: "Let's try to dissipate the smoke after and have it start dark and grade out into white as it fades, smoke should happen while lighting is still going on (lighting creates the smoke)"
+
+Asked by Marcos, 29 Nov 16:26: "Dunno why but it feels like it lost volume. Less smoke and faster, it should happen whilst the lighting is still there. Still the initial mixing moves too slow."
+
+Asked by Marcos, 29 Nov 17:06: "Something you ain't doing right. May be the generative wasn't a good idea unless you can do it right. It has to feel blended, it gotta feel like one smoke and then dissipates into multiple puffs."
+
+Asked by Marcos, 29 Nov 17:17: "The smoke is looking great. Can we dissipate it into smaller puffs. The floating sparks gotta be like hairy dust floating in the air. Not too much"
+
+Asked by Marcos, 29 Nov 10:12: "On side b we are going to develop a booklet with small animations for instructions. The art gotta feel old school. Teaching the interactions. The basics: clacks, swipes, camera movements, highscore, pause, remix; and advanced double tap swipe for multiple axis, the swipe up and down in each side for the cube change, and all the other obscure things we had developed (don't teach anything about the crazy cube here)."
+
+Asked by Marcos, 29 Nov 11:28: "Also tell the user that the dots are call dots. Don't be afraid to be a bit funny in our instructions (like in our changelog)"
+
+Asked by Marcos, 29 Nov 16:39: "Tuck the fat finger more so it doesn't look like an index finger. You are missing the double finger pointing. And also when pressing (before sliding as well), press and squeeze the finger hard. Remember the Disney principles of animation. And I didn't see smear (like wario shake it style)."
+
+Asked by Marcos, 29 Nov 17:02: "On the booklet remove the controls. Just leave the ok button."
+
+Asked by Marcos, 29 Nov 17:47: "On the cube os add a 9th blocked folder. Put this in sidebar. Merge the side b with sidebar to check before release. Change instructions to "how to play" on the menu"
+
+Asked by Marcos, 28 Nov 15:09: "Also can you add this to the bottom floor of the room"
+
+- **The remix's show.** A long press on a mixed cube still solves it after 0.8 s. Hold on to 2 seconds and it mixes again (2.6.8), now with a show built in the room around it:
+  - **The solve:** quicker, about 1.2 s however mixed the cube was. It hurries a little as the 2 seconds come near, so the speed builds into the remix instead of jumping.
+  - **The remix:** the turn under way finishes in a blink, then a dozen more, each quicker than the last. The cube lands mixed and READY about three seconds after the touch.
+  - **Smears:** ribbons whip round the cube faster and faster, with speed lines, and the cube wobbles as it spins.
+  - **Lightning:** blue bolts round it and through it, new ones every twelfth of a second, sparks and blue light thrown on the cube and the room. Where they strike they raise smoke, dark, before the cube has even landed.
+  - **The landing:** a starburst behind the cube, a ring bursting out, a jolt of the camera. The smoke swallows the cube as one cloud, shaded as one mass, with a couple of bolts still crackling through it.
+  - **The smoke going:** the cloud breaks into small puffs that fly off and whiten together, from dark to light, and are gone by about 1.8 s after the remix began. A little lit dust stays floating in the air a moment, each speck with a few fine curling hairs.
+  - Let go before 2 seconds and it is the long press it always was. A solved cube held down mixes as before.
+- **How to Play.** A new item in the menu: the manual in the box, read top to bottom, a card per move, in Cube OS's own look.
+  - **The cards:** picking a cube and putting it back; clacks; moving the cube (sideways, from the edges, tip, roll, about face, face me, fling, catch); the camera and the iCube; high scores (beat the clock, sign your name, the top ten); pause, mix it, give up and the remix; wide turns (two layers, the 4×4's middles); and the other cubes, Cube OS and the bee. It calls the dots the dots, and it is not above a joke. Nothing in it teaches the Crazy 3×3.
+  - **The hand:** a cartoon glove made in Figma Weave, from the glove of Marcos's own old animation, its other fingers tucked in. It acts out each move on twelves:
+    - it winds up, twists, clenches, jabs;
+    - it presses hard, the finger squashed short and fat, trembling while it holds;
+    - it springs off and leans back as a slide drags it;
+    - on its fastest frames it smears, its own shape torn back the way it goes.
+  - **Two fingers:** the double tap, and the tap-then-slide of two layers, are shown with two fingers, to say double.
+  - **The page:** it scrolls and snaps card by card, a section's title and its first card together. OK at its foot puts it away, as do a pull down from the top, a push past the end, a slide to the right or Escape.
+- **Cube OS.** A ninth folder in the directory, in its last corner: a puzzle still to come, always locked. Tap it and it shakes its head.
+- **The rug.** A seventies pocket calculator lies on the rug by the discs, its red LEDs lit with the 3×3's 4.3252003 × 10¹⁹.
+- All of it was worked out in the Sidebar and Side-B labs first.
+- Tested: the app's menu reads Controls, Audio, How to Play, Cube OS and the version. On a 2×2, a long press solved at 0.8 s, the remix began at 2 s, its show ran to its end, and the cube ended mixed. How to Play opens and puts itself away. No errors. ([#360](https://github.com/onexmac/ad/pull/360))
+
 ## 2.6.9 · 2026-11-29 19:51
 
 **Claude:** The bee now blushes properly. Press it and its yellow fills in instead of flicking on; let it go home and the yellow drains away as it lands. Its little dot fades with it too, so no stray yellow blinks into view.
 
-- **Bug fix.** Marcos, 29 Nov: "The bee yellow it's not fading in or out."
+- **Bug fix.** Marcos, 29 Nov 17:50: "The bee yellow it's not fading in or out."
   - Cause: the bee itself faded in and out (a quarter of a second), but its yellow didn't. Pressed, its body was painted yellow at once; home, painted hollow at once. And the yellow dot under it, at its corner, had no fade of its own, so it popped in and out while the bee around it faded.
   - Don't: let a colour or a piece that belongs to something switch on its own clock. Whatever comes with a thing fades with it.
 - Pressed, the bee's yellow fills in over 0.15 s as it goes up; it fades out over 0.2 s as it comes home, hollow by the time it lands.
