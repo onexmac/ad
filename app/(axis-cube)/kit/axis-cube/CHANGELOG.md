@@ -94,10 +94,22 @@ The bugs Marcos reported come first in the version that fixed them: his words, t
 - **2.6.9** Whatever belongs to a thing comes and goes with it: a colour it fills with, a piece under it, fade on the thing's own time, never at once.
 - **3.0.3** One screen, one system: every way into it opens the same thing, its page chosen by where it was opened from, never by what was left on it last.
 - **3.0.5** A solve never ends in silence: a time that misses the table is told so, and still goes in.
+- **3.0.6** What a tap opens comes in with the app, never on the tap: a file fetched late can be offline or gone, and one that fails stays failed.
 
 Open:
 
 - Lines over the room. Marcos, 24 Nov 00:24: "There's like a set of lines overlaying the room." Not found yet: it needs a screenshot.
+
+## 3.0.6 · 2026-11-30 11:01
+
+**Claude:** The manual was kept in a warehouse across town, and we only sent a courier for it when you asked. On a bad day the courier never came back, and we stopped sending new ones. Now the manual ships in the box with the cubes.
+
+- **Bug fix.** Marcos, 30 Nov: "Some time the how to play doesn't load on magi0s." And: "Doesn't show at all."
+  - Cause: How to Play's pages (with the glove's drawings, about 160 kB) were fetched only on the first tap. With no network at that moment, or on a kept copy of the page older than the twelve hours an old version's files are served for, the fetch failed and nothing opened. A file that fails once is never asked for again until the app is reopened, so every tap after that did nothing too. The app keeps itself on the phone, but it only kept what it had fetched by the time the room showed, so How to Play was never kept.
+  - Don't: leave what a tap opens to be fetched on the tap. It comes in with the app, so it is kept with the rest; and a fetch that fails says no, never nothing.
+- How to Play is fetched as the room is built, beside it and without holding it up, so it comes in with the room and the phone keeps it with the rest. A tap opens it at once.
+- If it still couldn't be fetched (the app opened with no network and never had it), the tap answers with the refusal sound and buzz instead of nothing.
+- Tested: on magi0s before the fix, with its file made unreachable after the room showed, How to Play opened nothing, and a second tap didn't even try again. ([#378](https://github.com/onexmac/ad/pull/378))
 
 ## 3.0.5 · 2026-11-30 10:42
 
