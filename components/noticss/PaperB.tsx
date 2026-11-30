@@ -18,7 +18,7 @@ import { LikeFan, type Fan } from "./b/LikeFan";
 import { SectionsOverview } from "./b/Sections";
 import { orderSections, saveSectionOrder, useSectionOrder } from "@/lib/noticss/order";
 import { darken, hexToRgb, topTone } from "@/lib/noticss/tone";
-import { Page, titleOf } from "./b/Pages";
+import { Page, Peek, StackFlow, titleOf } from "./b/Pages";
 import { useFollowing } from "@/lib/noticss/following";
 import { Bookmark } from "@/components/updatr/Bookmark";
 import {
@@ -31,7 +31,6 @@ import {
   GLIDE,
   PAD,
   PAGE,
-  POP,
   RU,
   S,
   SECTION,
@@ -54,19 +53,20 @@ import {
  * thumbnail of its page, it IS the page, drawn at full size and scaled down
  * (one transform on the row). Lift a card and it grows from under the finger,
  * its neighbours riding along beside it, until it is the screen; the cover
- * behind sinks to near black. Sideways is the next page; down from the top
- * puts it back; on past the end of a page, the next one rises from below.
- * The row's order never changes: a page that arrives from somewhere else
- * (from below, from a row of notes) is a visual override on top of a jump the
- * row has already made underneath, released once it is covered.
+ * behind sinks to near black. A storyline is one stack: open, its page and
+ * its notes run on in one scroll, each its own card, black between them.
+ * Sideways is the next storyline; down from the top puts it back; on past
+ * the end of a storyline, the next one rises from below. The row's order
+ * never changes: a page that arrives from somewhere else (from below) is a
+ * visual override on top of a jump the row has already made underneath,
+ * released once it is covered.
  */
 
-type Open = { sec: number; card: number };
+/** card: the page open (a storyline's first card carries all of it); at: the card in view. */
+type Open = { sec: number; card: number; at: number };
 type GalleryState = { sec: number; items: Media[]; start: number; piece: HTMLElement; home: HTMLElement };
 
 const HOLD_MS = 260;
-/** Within a storyline, the next card comes up on this short a push past a page's end (between storylines it takes END_COMMIT). */
-const STACK_COMMIT = 40;
 /** On the tray, each card behind the top of its stack peeks this far above it, and is this much narrower. */
 const PILE_Y = 6;
 const PILE_K = 0.05;
@@ -266,10 +266,15 @@ export function PaperB({ editions }: { editions: Edition[] }) {
   /** Height of a page (the cards are pages, drawn below the status bar). */
   const C = () => Cm.get();
   const trayTop = () => H() - C() * S - Bm.get();
-  const pageEl = (s: number, c: number) => col.current?.querySelector<HTMLElement>(`[data-page="${s}-${c}"]`) ?? null;
+  /** The scroller card c is read in: its own page, or its storyline's (drawn by the stack's first card). */
+  const pageEl = (s: number, c: number) =>
+    col.current?.querySelector<HTMLElement>(`[data-page="${s}-${trays[s]?.carrierOf(c) ?? c}"]`) ?? null;
+  /** Back to the top of card c: of its page, or of its own card in its storyline. */
   const toTop = (s: number, c: number) => {
     const el = pageEl(s, c);
-    if (el) el.scrollTop = 0;
+    if (!el) return;
+    const m = el.querySelector<HTMLElement>(`[data-member="${c}"]`);
+    el.scrollTop = m ? m.offsetTop : 0;
   };
 
   /* ---------- actions ---------- */
@@ -306,15 +311,16 @@ export function PaperB({ editions }: { editions: Edition[] }) {
   };
 
   /** Grow card j into the page (fx: which point of the card the growth comes from). */
-  const expand = (j: number, vp = 0, fx = 0.5) => {
+  const expand = (j0: number, vp = 0, fx = 0.5) => {
     const s = secRef.current;
     const t = trays[s];
+    // A storyline opens by its first card, at the card the reader was on.
+    const j = t.carrierOf(j0);
     if (t.p.get() < 0.02 && !openRef.current) {
       t.cur.set(j);
       t.fx.set(fx);
     }
-    setOpen({ sec: s, card: j });
-    t.setTop(j);
+    setOpen({ sec: s, card: j, at: t.markOf(t.slotOf(j)) });
     haptic.complete();
     t.run(t.p, 1, { ...EXPAND, velocity: vp });
     t.run(t.ox, 0, EXPAND);
@@ -324,10 +330,10 @@ export function PaperB({ editions }: { editions: Edition[] }) {
   const prepareCollapse = (s: number, fx = 0.5) => {
     const t = trays[s];
     const o = openRef.current;
-    // The open card goes back on top of its stack.
-    const j = o && o.sec === s ? o.card : Math.round(t.cur.get());
+    // The storyline goes back showing the card the reader was on.
+    const j = o && o.sec === s ? o.card : t.carrierOf(Math.round(t.cur.get()));
     t.cur.set(j);
-    t.setTop(j);
+    if (o && o.sec === s) t.setMark(o.at);
     const sj = t.slotOf(j);
     const pc = t.posC.get();
     const vis = Math.floor(visible());
@@ -341,11 +347,21 @@ export function PaperB({ editions }: { editions: Edition[] }) {
     const o = openRef.current;
     if (!o) return;
     const t = trays[o.sec];
-    const j = prepareCollapse(o.sec);
+    prepareCollapse(o.sec);
+    // Read down a storyline, it goes back to the top of the card in view as it shrinks (never the black between two).
+    const sc = pageEl(o.sec, o.card);
+    const m = sc?.querySelector<HTMLElement>(`[data-member="${o.at}"]`);
+    if (sc && m && Math.abs(sc.scrollTop - m.offsetTop) > 1) {
+      const rewind = motionValue(sc.scrollTop);
+      rewind.on("change", (y) => {
+        sc.scrollTop = y;
+      });
+      t.run(rewind, m.offsetTop, COLLAPSE);
+    }
     setOpen(null);
     haptic.select();
     t.run(t.ox, 0, COLLAPSE);
-    t.run(t.p, 0, { ...COLLAPSE, velocity: vp }, () => toTop(o.sec, j));
+    t.run(t.p, 0, { ...COLLAPSE, velocity: vp }, () => toTop(o.sec, o.at));
   };
 
   /**
@@ -361,7 +377,7 @@ export function PaperB({ editions }: { editions: Edition[] }) {
     const st = t.stacks;
     const sl = t.slotOf(o.card);
     const to = clamp(sl + dir, 0, t.slots - 1);
-    const from = o.card;
+    const from = o.at;
     if (to === sl) {
       t.run(t.cur, Math.round(t.cur.get()), { ...PAGE, velocity: v }, () => t.cur.jump(o.card));
       return;
@@ -372,7 +388,8 @@ export function PaperB({ editions }: { editions: Edition[] }) {
     // From the keyboard the cursor may sit inside the stack: on to its edge first (nothing moves on screen).
     if (Math.abs(t.cur.get() - edge) >= 1) t.cur.jump(edge);
     haptic.select();
-    setOpen({ sec: o.sec, card });
+    t.setMark(from);
+    setOpen({ sec: o.sec, card, at: t.markOf(to) });
     t.run(t.cur, via, { ...PAGE, velocity: v }, () => {
       if (via !== card) t.cur.jump(card);
       toTop(o.sec, from);
@@ -380,64 +397,19 @@ export function PaperB({ editions }: { editions: Edition[] }) {
   };
 
   /**
-   * A note picked from a page's list pops out of its row into the page,
-   * while the row jumps to it underneath (the page we left stays put under
-   * an override, receding, until it is covered).
+   * A note picked from a storyline's list: the page runs on down to it (a
+   * storyline is one scroll, its notes below its page).
    */
-  const presentFrom = (noteId: string, from: DOMRect) => {
+  const presentFrom = (noteId: string) => {
     const o = openRef.current;
     if (!o) return;
-    const s = o.sec;
-    const t = trays[s];
-    const j = sections[s].cards.findIndex((c) => c.type === "note" && c.note.id === noteId);
-    const i = o.card;
-    if (j < 0 || j === i) return;
-    const box = col.current!.getBoundingClientRect();
-    const w = W();
-    const h = H();
-    const k0 = from.width / w;
-    const tr = t.begin(() => {
-      t.resetOverride(i);
-      t.resetOverride(j);
-      setKeep([]);
-      toTop(s, i);
-    });
-    const oi = t.override(i);
-    const oj = t.override(j);
-    setKeep([i, j]);
-    haptic.complete();
-    toTop(s, j);
-    // The jump underneath, with both pages held where they look to be.
-    t.cur.stop();
-    t.cur.jump(j);
-    oi.x.jump((t.slotOf(j) - t.slotOf(i)) * (w + G));
-    oi.z.jump(1);
-    oj.x.jump(from.left - box.left);
-    oj.y.jump(from.top - box.top - (H() - C()));
-    oj.s.jump(k0);
-    oj.clip.jump(Math.max(0, h - from.height / k0));
-    oj.z.jump(5);
-    setOpen({ sec: s, card: j });
-    t.setTop(j);
-    // The springs start on the next frame: this one mounts the page.
-    requestAnimationFrame(() => {
-      if (!t.isPending(tr)) return;
-      let left = 8;
-      const done = () => {
-        if (!--left) t.complete(tr);
-      };
-      tr.anims.push(
-        t.run(oj.x, 0, POP, done),
-        t.run(oj.y, 0, POP, done),
-        t.run(oj.s, 1, POP, done),
-        t.run(oj.clip, 0, POP, done),
-        // The page we leave recedes a little, from its centre.
-        t.run(oi.s, 0.94, POP, done),
-        t.run(oi.o, 0.45, POP, done),
-        t.run(oi.x, (t.slotOf(j) - t.slotOf(i)) * (w + G) + w * 0.03, POP, done),
-        t.run(oi.y, h * 0.03, POP, done),
-      );
-    });
+    const t = trays[o.sec];
+    const j = sections[o.sec].cards.findIndex((c, i) => c.type === "note" && c.note.id === noteId && t.carrierOf(i) === o.card);
+    const sc = pageEl(o.sec, o.card);
+    const m = j < 0 ? null : sc?.querySelector<HTMLElement>(`[data-member="${j}"]`);
+    if (!sc || !m) return;
+    haptic.select();
+    sc.scrollTo({ top: m.offsetTop, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   };
 
   /** The end pull committed: the next page rises from below; the row is already there. */
@@ -446,27 +418,28 @@ export function PaperB({ editions }: { editions: Edition[] }) {
     if (!o) return;
     const s = o.sec;
     const t = trays[s];
+    // From the end of this storyline to the first card of the next.
     const i = o.card;
-    const j = i + 1;
+    const j = t.nextOf(i);
     const w = W();
     const h = H();
+    t.setMark(o.at);
     const tr = t.begin(() => {
       t.resetOverride(i);
       t.resetOverride(j);
       setKeep([]);
-      toTop(s, i);
+      toTop(s, o.at);
     });
     const oi = t.override(i);
     const oj = t.override(j);
-    // Where the page we leave sits from the new one: beside it (another storyline), or in the same place (its stack).
+    // Where the page we leave sits from the new one: beside it.
     const off = (t.slotOf(j) - t.slotOf(i)) * (w + G);
     haptic.complete();
     t.cur.stop();
     t.cur.jump(j);
     oj.x.jump(0);
     oi.x.jump(off);
-    setOpen({ sec: s, card: j });
-    t.setTop(j);
+    setOpen({ sec: s, card: j, at: t.markOf(t.slotOf(j)) });
     let left = 2;
     const done = () => {
       if (!--left) t.complete(tr);
@@ -511,10 +484,11 @@ export function PaperB({ editions }: { editions: Edition[] }) {
     if (!o) return;
     const t = trays[o.sec];
     const i = o.card;
-    const hasNext = !!sections[o.sec].cards[i + 1];
+    const nx = t.nextOf(i);
+    const hasNext = !!sections[o.sec].cards[nx];
     const tr = t.begin(() => {
       t.resetOverride(i);
-      if (hasNext) t.resetOverride(i + 1);
+      if (hasNext) t.resetOverride(nx);
       setKeep([]);
     });
     const oi = t.override(i);
@@ -523,7 +497,7 @@ export function PaperB({ editions }: { editions: Edition[] }) {
       if (!--left) t.complete(tr);
     };
     tr.anims.push(t.run(oi.y, 0, SETTLE, done), t.run(oi.o, 1, SETTLE, done));
-    if (hasNext) tr.anims.push(t.run(t.override(i + 1).y, H(), SETTLE, done));
+    if (hasNext) tr.anims.push(t.run(t.override(nx).y, H(), SETTLE, done));
     t.run(endLift, 0, SETTLE);
   };
 
@@ -533,7 +507,9 @@ export function PaperB({ editions }: { editions: Edition[] }) {
     const piece = media.querySelector("img");
     if (!o || !piece || galleryRef.current) return;
     const items = mediaOf(sections[o.sec]);
-    const start = items.findIndex((m) => m.card === o.card);
+    // The card whose picture it is (in a storyline, the one it heads).
+    const card = Number(media.dataset.media?.split("-")[1] ?? o.at);
+    const start = items.findIndex((m) => m.card === card);
     if (start < 0) return;
     galleryRef.current = true;
     haptic.complete();
@@ -765,12 +741,13 @@ export function PaperB({ editions }: { editions: Edition[] }) {
             haptic.drag();
           } else if (dy < 0 && g.atEnd) {
             g.mode = "end";
-            const next = sections[s].cards[g.card + 1];
+            const nx = t.nextOf(g.card);
+            const next = sections[s].cards[nx];
             setEndNext(next ? titleOf(next) : null);
-            setKeep([g.card, g.card + 1]);
+            setKeep([g.card, nx]);
             if (next) {
-              const oj = t.override(g.card + 1);
-              oj.x.set(-(t.slotOf(g.card + 1) - t.slotOf(g.card)) * (W() + G));
+              const oj = t.override(nx);
+              oj.x.set(-(t.slotOf(nx) - t.slotOf(g.card)) * (W() + G));
               oj.y.set(H());
               oj.z.set(5);
             }
@@ -890,9 +867,9 @@ export function PaperB({ editions }: { editions: Edition[] }) {
         const oi = t.override(g.card);
         oi.y.set(-lift * 0.4);
         oi.o.set(1 - (0.25 * lift) / END_LIFT_MAX);
-        if (sections[s].cards[g.card + 1]) t.override(g.card + 1).y.set(h - lift);
-        const sameStory = t.slotOf(g.card + 1) === t.slotOf(g.card);
-        const armed = raw >= (sameStory ? STACK_COMMIT : END_COMMIT) && !!sections[s].cards[g.card + 1];
+        const nx = t.nextOf(g.card);
+        if (sections[s].cards[nx]) t.override(nx).y.set(h - lift);
+        const armed = raw >= END_COMMIT && !!sections[s].cards[nx];
         if (armed !== g.armed) {
           g.armed = armed;
           setEndArmed(armed);
@@ -1104,7 +1081,18 @@ export function PaperB({ editions }: { editions: Edition[] }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sections, trays]);
 
-  const onPick = useCallback((noteId: string, from: DOMRect) => presentFrom(noteId, from), // eslint-disable-next-line react-hooks/exhaustive-deps
+  const onPick = useCallback((noteId: string) => presentFrom(noteId), // eslint-disable-next-line react-hooks/exhaustive-deps
+  [sections, trays]);
+  // Reading down a storyline: the card in view is the one the buttons and the count speak for.
+  const onAt = useCallback((card: number) => {
+    const o = openRef.current;
+    if (!o || o.at === card) return;
+    const t = trays[o.sec];
+    if (t.carrierOf(card) !== o.card) return;
+    t.setMark(card);
+    setOpen({ ...o, at: card });
+  }, [trays]);
+  const onHome = useCallback(() => collapse(), // eslint-disable-next-line react-hooks/exhaustive-deps
   [sections, trays]);
 
   // A story opened: its notes' photos are fetched and decoded now, so a note
@@ -1150,15 +1138,27 @@ export function PaperB({ editions }: { editions: Edition[] }) {
       // up under the status bar; scrolled past it, a band in the page's own
       // paper keeps the words below the cut.
       if (o) {
-        const card = sections[o.sec]?.cards[o.card];
+        let card = sections[o.sec]?.cards[o.card];
         const sc = pageEl(o.sec, o.card);
         if (!card || !sc) return null;
-        if (card.type === "figures") return { tone: PAPER, mode: "none" };
         const sat = parseFloat(getComputedStyle(c).getPropertyValue("--sat-px")) || 0;
-        const media = sc.querySelector<HTMLElement>("[data-media]");
-        const head = sc.querySelector<HTMLElement>("[data-head]");
+        // A storyline: the card under the status bar, or the black between two.
+        let unit: HTMLElement = sc;
+        let base = 0;
+        const members = sc.querySelectorAll<HTMLElement>("[data-member]");
+        if (members.length) {
+          const y = sc.scrollTop + sat;
+          const m = [...members].find((el) => y >= el.offsetTop && y < el.offsetTop + el.offsetHeight);
+          if (!m) return { tone: DARK, mode: "none" };
+          unit = m;
+          base = m.offsetTop;
+          card = sections[o.sec].cards[Number(m.dataset.member)] ?? card;
+        }
+        if (card.type === "figures") return { tone: PAPER, mode: "none" };
+        const media = unit.querySelector<HTMLElement>("[data-media]");
+        const head = unit.querySelector<HTMLElement>("[data-head]");
         const top = media?.parentElement ?? head;
-        const inTop = !!top && sc.scrollTop < top.offsetTop + top.clientHeight - sat - 2;
+        const inTop = !!top && sc.scrollTop - base < top.offsetTop + top.clientHeight - sat - 2;
         if (media && inTop) return { tone: topTone(media.querySelector("img")) ?? DARK, mode: "none" };
         if (inTop) return { tone: PAPER, mode: "none" };
         return { tone: GROUND, mode: "solid" };
@@ -1195,6 +1195,7 @@ export function PaperB({ editions }: { editions: Edition[] }) {
       el?.removeEventListener("scroll", soon, true);
       el?.removeEventListener("load", soon, true);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sec, open, gallery, sections, ed]);
   useEffect(() => {
     // vvt: beyond the frame (under Safari's bar, past its bottom corners) is
@@ -1268,7 +1269,7 @@ export function PaperB({ editions }: { editions: Edition[] }) {
   };
 
   const near = (i: number) => Math.abs(i - sec) <= 1;
-  const openCard = open ? sections[open.sec].cards[open.card] : null;
+  const openCard = open ? sections[open.sec].cards[open.at] : null;
   // The bookmark follows the story's topic (its storyline), from any of its pages.
   const topic = openCard && openCard.type !== "figures" ? openCard.subject : null;
   // What the open page is about: a storyline, or one of its notes.
@@ -1364,6 +1365,8 @@ export function PaperB({ editions }: { editions: Edition[] }) {
               open={open?.sec === i ? open.card : null}
               keep={open?.sec === i ? keep : NONE}
               onPick={onPick}
+              onAt={onAt}
+              onHome={onHome}
               editions={editions}
               onEdition={pickEdition}
             />
@@ -1388,6 +1391,8 @@ export function PaperB({ editions }: { editions: Edition[] }) {
             open={null}
             keep={NONE}
             onPick={onPick}
+            onAt={onAt}
+            onHome={onHome}
             editions={editions}
             onEdition={pickEdition}
           />
@@ -1488,7 +1493,7 @@ export function PaperB({ editions }: { editions: Edition[] }) {
           </button>
           {open ? (
             <span className="lnum rounded-full bg-ground/90 px-3 py-2 text-[14px] italic text-ink backdrop-blur-md">
-              {open.card + 1}/{sections[open.sec].cards.length}
+              {open.at + 1}/{sections[open.sec].cards.length}
             </span>
           ) : null}
           <span className="flex items-center gap-2">
@@ -1539,15 +1544,18 @@ export function PaperB({ editions }: { editions: Edition[] }) {
           home={gallery.home}
           onNavigate={(card) => {
             const o = openRef.current;
-            if (!o || card === o.card) return;
+            if (!o || card === o.at) return;
             const t = trays[gallery.sec];
-            t.cur.set(card);
-            t.setTop(card);
-            toTop(gallery.sec, o.card);
-            setOpen({ sec: gallery.sec, card });
+            const carrier = t.carrierOf(card);
+            t.setMark(card);
+            if (carrier !== o.card) {
+              toTop(gallery.sec, o.at);
+              t.cur.set(carrier);
+            }
+            setOpen({ sec: gallery.sec, card: carrier, at: card });
             toTop(gallery.sec, card);
           }}
-          homeOf={(card) => pageEl(gallery.sec, card)?.querySelector<HTMLElement>("[data-media]") ?? null}
+          homeOf={(card) => col.current?.querySelector<HTMLElement>(`[data-media="${gallery.sec}-${card}"]`) ?? null}
           onClosed={() => {
             galleryRef.current = false;
             setGallery(null);
@@ -1579,6 +1587,8 @@ function SectionScreen({
   open,
   keep,
   onPick,
+  onAt,
+  onHome,
   editions,
   onEdition,
 }: {
@@ -1598,6 +1608,8 @@ function SectionScreen({
   open: number | null;
   keep: number[];
   onPick: (noteId: string, from: DOMRect) => void;
+  onAt: (card: number) => void;
+  onHome: () => void;
   editions: Edition[];
   onEdition: (i: number) => void;
 }) {
@@ -1615,19 +1627,20 @@ function SectionScreen({
   // view, each leading in the direction it moves. Nothing changes while a
   // card grows or shrinks, so no page is mounted mid-flight by the window.
   const winOf = (): [number, number, number, number] => {
-    const c = Math.round(cur.get());
+    // Both windows are in stacks (a storyline's first card draws all of it); drawn are all the cards of the stacks in them.
+    const st = tray.stacks;
+    const last = st.front.length - 1;
+    const c = Math.round(tray.slotAt(cur.get()));
     const t = Math.floor(posC.get());
     const vc = cur.getVelocity();
     const vt = posC.getVelocity();
     const lc = Math.ceil(Math.abs(vc) * 0.15);
     const lt = Math.ceil(Math.abs(vt) * 0.15);
-    // The tray's window is in stacks; drawn are all the cards of the stacks in it.
-    const st = tray.stacks;
+    const cLo = Math.max(0, c - 2 - (vc < 0 ? lc : 0));
+    const cHi = Math.min(last, c + 2 + (vc > 0 ? lc : 0));
     const sLo = Math.max(0, t - 1 - (vt < 0 ? lt : 0));
-    const sHi = Math.min(st.front.length - 1, t + 4 + (vt > 0 ? lt : 0));
-    const tLo = st.front[sLo] ?? sLo;
-    const tHi = st.last[sHi] ?? sHi;
-    return [c - 3 - (vc < 0 ? lc : 0), c + 3 + (vc > 0 ? lc : 0), tLo, tHi];
+    const sHi = Math.min(last, t + 4 + (vt > 0 ? lt : 0));
+    return [st.front[cLo] ?? cLo, st.last[cHi] ?? cHi, st.front[sLo] ?? sLo, st.last[sHi] ?? sHi];
   };
   const [win, setWin] = useState<[number, number, number, number]>([-2, 2, -1, 4]);
   const syncWin = () => {
@@ -1648,18 +1661,40 @@ function SectionScreen({
         {section.cards.map((c, i) => {
           const heavy = (i >= win[0] && i <= win[1]) || (i >= win[2] && i <= win[3]) || i === open || keep.includes(i);
           const next = section.cards[i + 1];
+          const sl = tray.slotOf(i);
+          const front = tray.stacks.front[sl] ?? i;
+          const last = tray.stacks.last[sl] ?? i;
           return (
             <RowCard key={c.id} tray={tray} i={i} w={dims.w} h={dims.h} W={W} H={H} C={Cpage} B={B} layer={heavy}>
-              <Page
-                card={c}
-                edition={edition}
-                live={open === i}
-                id={`${index}-${i}`}
-                h={dims.h}
-                light={!heavy}
-                next={next ? titleOf(next) : null}
-                onPick={onPick}
-              />
+              {i !== front ? (
+                <Peek card={c} light={!heavy} />
+              ) : last > front ? (
+                <StackFlow
+                  cards={section.cards}
+                  front={front}
+                  last={last}
+                  tray={tray}
+                  edition={edition}
+                  sec={index}
+                  live={open === i}
+                  h={dims.h}
+                  light={!heavy}
+                  onPick={onPick}
+                  onAt={onAt}
+                  onHome={onHome}
+                />
+              ) : (
+                <Page
+                  card={c}
+                  edition={edition}
+                  live={open === i}
+                  id={`${index}-${i}`}
+                  h={dims.h}
+                  light={!heavy}
+                  next={next ? titleOf(next) : null}
+                  onPick={onPick}
+                />
+              )}
             </RowCard>
           );
         })}
@@ -1679,8 +1714,8 @@ function SectionScreen({
  * openness, so a card still low on the thread is smaller and further down.
  *
  * Places are counted in stacks (a storyline's cards share one): on the tray
- * the cards behind the top of their stack peek above it, a little narrower;
- * open, they sit right behind the page in view, under it.
+ * the cards behind the first of their stack peek above it, a little narrower;
+ * open, they wait behind it, as the first card carries the whole storyline.
  */
 const RowCard = memo(function RowCard({
   tray,
