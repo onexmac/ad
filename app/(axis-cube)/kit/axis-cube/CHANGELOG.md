@@ -97,6 +97,14 @@ Open:
 
 - Lines over the room. Marcos, 24 Nov 00:24: "There's like a set of lines overlaying the room." Not found yet: it needs a screenshot.
 
+## 3.0.1 · 2026-11-29 20:14
+
+**Claude:** Fresh off the press, and the first copies said the wrong thing on the cover. How to Play's cover read "Side-B edition", the name of the lab it was printed in; it reads "First edition" now, and the back page drops the lab's name too.
+
+- How to Play's cover: "First edition", not "Side-B edition". Its last page: "The Cubes · Cube OS", without Side-B.
+- Found by Claude, not reported: the booklet came to the app in 3.0.0 still wearing the name of the lab where it was made. Its labs are named the Sidecar and the Sidebar now.
+- Tested: the app's How to Play opens on the new cover. ([#361](https://github.com/onexmac/ad/pull/361))
+
 ## 3.0.0 · 2026-11-29 20:10
 
 **Claude:** Version 3.0.0. Hold a mixed cube past the solve and it remixes with a show: smears, lightning, a burst, and a cloud of smoke that swallows the cube and comes apart in little puffs. The menu has How to Play now, a little manual with a gloved hand that shows every move. There's a ninth folder in Cube OS that won't open yet (no peeking), and someone left a calculator on the rug.

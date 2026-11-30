@@ -86,6 +86,24 @@
   centre lies between the box's middle and the
   ink's centre of mass, set a touch above the frame's middle. When Marcos says
   core, this is it (playbook, Principles 8; Noticss's icon is the worked case).
+- **Sidecar** and **Sidebar** (Eva lingo): an app's two labs, builds for
+  trying things before they reach the app. Each is shown as an artifact (the
+  `sim` way, whatever the mode), never on magi0s, and a change that touches
+  only a lab gets no changelog entry.
+  - **Sidecar**: the workshop. New work starts here, with whatever bench tools
+    it needs to be tried, and those tools never leave it.
+  - **Sidebar**: the next release, played as the app plays it, so what is
+    ready can be checked before it ships. Its own start (a shortcut to the
+    thing being checked) stays in it.
+  - **dock**: Sidecar → Sidebar. What is ready moves over.
+  - **push all**: Sidebar → the app. One push to `main`, and its changelog
+    entry, usually a version Marcos names. Bench tools and the Sidebar's own
+    start stay behind.
+  - The Cubes is the worked case (Side-B was the Sidecar's old name):
+    `node scripts/axis-cube/artifact/build.mjs <out> a sidecar|sidebar`.
+    The Sidecar opens on How to Play and the Axis Cube's last turn; a tap on
+    the floor drops the next puzzle. The Sidebar opens on the 2×2 in hand,
+    mixed, with every puzzle open.
 - Look: technical minimalism is the starting point for a new app, not a
   mandate: an app can take its own look when Marcos wants one. It is what the
   portal's own pages (`/`, `/ad`, `/kit`) wear:
