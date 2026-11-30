@@ -97,6 +97,15 @@ Open:
 
 - Lines over the room. Marcos, 24 Nov 00:24: "There's like a set of lines overlaying the room." Not found yet: it needs a screenshot.
 
+## 3.0.2 · 2026-11-29 21:40
+
+**Claude:** The bee's window used to fade in out of thin air. Now it pops out of the bee like a bubble on the way up and gets sucked back in on the way home. No bees were harmed.
+
+Asked by Marcos, 29 Nov 21:30: "Let's have the bee circle grow from the bee and then shrink back there"
+
+- The bee's round window grows out of the bee as it rises, on the bee's own spring (a little past its size and back), and shrinks back into it on the way home, a speck behind the bee by the time it lands. It used to fade in and out at full size.
+- Tested: a tap logged frame by frame. The window is a third of its size 60 ms in, 10% past full at 200 ms, then settles; on the way home its size follows the bee's distance down to nothing as the bee lands. ([#367](https://github.com/onexmac/ad/pull/367))
+
 ## 3.0.1 · 2026-11-29 20:14
 
 **Claude:** Fresh off the press, and the first copies said the wrong thing on the cover. How to Play's cover read "Side-B edition", the name of the lab it was printed in; it reads "First edition" now, and the back page drops the lab's name too.
