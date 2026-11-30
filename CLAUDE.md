@@ -11,18 +11,21 @@
   create or suggest new repositories for apps.
 - Deploys happen through Vercel's GitHub integration on push to `main`. Do not
   deploy with the Vercel CLI or a token.
-- Publishing mode, `sim`, `launch` or `unison`. Before the first build of a session that
-  works on an app, if Marcos hasn't said, ask him once: sim or launch? Suggest
-  `sim` for a new app and `launch` for one already live, more so when the
-  session comes from desktop (`get_session` origin `desktop_app`).
-  - `sim`: every iteration is shown in the chat as a Claude artifact (Artifact
-    tool); nothing reaches Vercel until he types `launch`.
-  - `launch`: every iteration ships to `main` (branch → PR → merge, without
-    waiting to be asked) and he gets the portal link,
-    `https://magi0s.vercel.app/<section>/<slug>`. An artifact only if he asks.
-  - `unison` (Eva lingo: the two pilots in perfect sync, episode 9): both at
-    once. Every iteration ships to `main` as in `launch` and is shown as an
-    artifact as in `sim`, built from the same commit; he gets both links.
+- Publishing mode, `dummy` or `unison` (Eva lingo; they replaced `sim` and
+  `launch`). Before the first build of a session that works on an app, if
+  Marcos hasn't said, ask him once: dummy or unison? Suggest `dummy` for a new
+  app and `unison` for one already live, more so when the session comes from
+  desktop (`get_session` origin `desktop_app`).
+  - `dummy` (the Dummy System: the Eva runs on a recorded pilot, the real one
+    stays out): every iteration is shown in the chat as Claude artifacts
+    (Artifact tool): the app's labs, Sidecar and Sidebar, built from the
+    branch as it stands, or the app itself when it has no labs. Nothing
+    reaches magi0s until he types `unison` or `push all`.
+  - `unison` (the two pilots in perfect sync, episode 9): both at once. Every
+    iteration ships to `main` (branch → PR → merge, without waiting to be
+    asked) and is shown as an artifact built from the same commit; he gets the
+    portal link, `https://magi0s.vercel.app/<section>/<slug>`, and the
+    artifact's.
   - Links at the end: links to a published app or an artifact go at the end
     of the message, after the explanation, never at the top, so Marcos doesn't
     scroll up after each push. Not necessarily the literal last line; a short
@@ -49,9 +52,9 @@
     its version in a quiet place and opens the list of changes from it, read
     from the same file. The whole system, with the shared reader
     (`lib/changelog.ts`) and how an app shows it: `docs/changelog.md`.
-  - He can set it in his first message (`eva sim …`, `eva launch …`,
-    `eva unison …`) and switch any time by typing the word; `launch` or
-    `unison` mid-session also ships what is there now.
+  - He can set it in his first message (`eva dummy …`, `eva unison …`) and
+    switch any time by typing the word; `unison` mid-session also ships what
+    is there now.
   - Never a Vercel branch preview (it sits behind a Vercel login), never
     screenshots instead of the artifact or the link. The only stop before
     `main` is the first rule above: secrets or content from `magi`.
@@ -91,7 +94,7 @@
   core, this is it (playbook, Principles 8; Noticss's icon is the worked case).
 - **Sidecar** and **Sidebar** (Eva lingo): an app's two labs, builds for
   trying things before they reach the app. Each is shown as an artifact (the
-  `sim` way, whatever the mode), never on magi0s, and a change that touches
+  `dummy` way, whatever the mode), never on magi0s, and a change that touches
   only a lab gets no changelog entry.
   - **Sidecar**: the workshop. New work starts here, with whatever bench tools
     it needs to be tried, and those tools never leave it.
@@ -102,9 +105,6 @@
   - **push all**: Sidebar → the app. One push to `main`, and its changelog
     entry, usually a version Marcos names. Bench tools and the Sidebar's own
     start stay behind.
-  - **dummy** (the Dummy System): build both labs, Sidecar and Sidebar, from
-    the branch as it stands and publish them as artifacts. Nothing goes to
-    magi0s.
   - The Cubes is the worked case (Side-B was the Sidecar's old name):
     `node scripts/axis-cube/artifact/build.mjs <out> a sidecar|sidebar`.
     The Sidecar opens on How to Play and the Axis Cube's last turn; a tap on
