@@ -95,10 +95,27 @@ The bugs Marcos reported come first in the version that fixed them: his words, t
 - **3.0.3** One screen, one system: every way into it opens the same thing, its page chosen by where it was opened from, never by what was left on it last.
 - **3.0.5** A solve never ends in silence: a time that misses the table is told so, and still goes in.
 - **3.0.6** What a tap opens comes in with the app, never on the tap: a file fetched late can be offline or gone, and one that fails stays failed.
+- **3.0.8** What a player has earned is written down the moment it exists, and let go only once it is safe somewhere else: no gesture, closed app or lost signal takes it.
 
 Open:
 
 - Lines over the room. Marcos, 24 Nov 00:24: "There's like a set of lines overlaying the room." Not found yet: it needs a screenshot.
+
+## 3.0.8 · 2026-11-30 13:10
+
+**Claude:** We spent the afternoon trying to lose a score. Put the cube down early, mashed Escape, closed the app mid-keyboard, pulled the network right after YES. Seven ways in all. The machine kept every one. A finished cube gets its initials now, and that's that.
+
+- **Bug fix.** Marcos, 30 Nov: "Fix that when the finished cube bug. That has to be billet proof."
+  - Cause: since 3.0.5 every finished cube offered its initials, but the offer lived only in the app's memory, and only while the cube stayed in hand. It was lost by putting the cube down in the two seconds before the screen came; by Escape on a keyboard; and by the app being closed, reloaded or put out by the phone before the initials were in. After YES the time was written to the phone only once the network had been tried, so an app closed in that moment lost it too. A celebration that never ended would have held the screen back for good, and the screen could open on top of a card.
+  - Don't: keep what a player earned in memory alone, or on one path alone. Write it down the moment it exists; take it off only when it is safe somewhere else.
+- From the solve until its initials are in, the time is kept on the phone. If the app is closed before then, the screen comes up for it the next time the app opens, as many times as it takes.
+- Putting the cube down brings the screen at once, from the ottoman. It used to throw the entry away.
+- While initials are going in, nothing closes the screen: no gesture, and no Escape either.
+- After YES the entry is written to the phone before the network is asked, and taken off only once the server has answered for it. Offline, or closed at once, it goes the next time the app opens. Each entry carries a tag of its own, so one sent twice is still one entry.
+- The screen waits for a card or the menu to go (it could open over the first-time tip), never waits more than eight seconds on the celebration, and if it is already up close as the last turn lands, the entry starts right there.
+- A cube put down in the middle of its celebration no longer goes on celebrating when it is picked up again.
+- The telemetry notes an entry's steps (offered, keyboard up, initials in), so the next report can be read off a visit.
+- Tested in a browser, seven cases: a real solve by turns brought the keyboard; put down at once, it came from the ottoman; the app reloaded before the initials, twice, it came back both times with the same time, and once kept it did not come again; Escape and every close were refused; YES with the server away and the app reloaded left the entry waiting on the phone, and with the server back it went once and the list emptied; the last turn landing with the screen already up started the entry there; a time out of the ten went the same way under YOU LOSE. ([#379](https://github.com/onexmac/ad/pull/379))
 
 ## 3.0.6 · 2026-11-30 11:01
 
