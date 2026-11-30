@@ -89,15 +89,19 @@ export function checkEntry(body: unknown): Entry | null {
   return { key: key as Puzzle, cs, ini };
 }
 
-/** Keeps an entry, unless its address has sent too many this minute (false). */
-export async function addEntry(e: Entry, from: string): Promise<boolean> {
+/**
+ * Keeps an entry, unless its address has sent too many this minute (false). Its place among the kept, 1 the best (0
+ * past the best fifty): a time out of the top ten shows it where its rank would be (3.0.5).
+ */
+export async function addEntry(e: Entry, from: string): Promise<number | false> {
   const gate = `axis-cube:rate:${from}`;
   const [count] = await redis([["INCR", gate], ["EXPIRE", gate, 60]]);
   if (Number(count) > PER_MINUTE) return false;
-  const tag = Math.random().toString(36).slice(2, 8);
-  await redis([
-    ["ZADD", setOf(e.key), e.cs, `${e.ini}:${e.cs}:${tag}`],
+  const tag = Math.random().toString(36).slice(2, 8), member = `${e.ini}:${e.cs}:${tag}`;
+  const [, , rank] = await redis([
+    ["ZADD", setOf(e.key), e.cs, member],
     ["ZREMRANGEBYRANK", setOf(e.key), KEEP, -1],
+    ["ZRANK", setOf(e.key), member],
   ]);
-  return true;
+  return typeof rank === "number" ? rank + 1 : 0;
 }
