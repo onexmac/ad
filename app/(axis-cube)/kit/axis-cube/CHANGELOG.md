@@ -104,7 +104,7 @@ Open:
 Asked by Marcos, 29 Nov 21:30: "Let's have the bee circle grow from the bee and then shrink back there"
 
 - The bee's round window grows out of the bee as it rises, on the bee's own spring (a little past its size and back), and shrinks back into it on the way home, a speck behind the bee by the time it lands. It used to fade in and out at full size.
-- Tested: a tap logged frame by frame. The window is a third of its size 60 ms in, 10% past full at 200 ms, then settles; on the way home its size follows the bee's distance down to nothing as the bee lands. ([#367](https://github.com/onexmac/ad/pull/367))
+- Tested: a tap logged frame by frame. The window is a third of its size 60 ms in, 10% past full at 200 ms, then settles; on the way home its size follows the bee's distance down to nothing as the bee lands. ([#368](https://github.com/onexmac/ad/pull/368))
 
 ## 3.0.1 · 2026-11-29 20:14
 
