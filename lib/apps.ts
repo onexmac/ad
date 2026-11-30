@@ -15,6 +15,8 @@ export type PortalApp = {
   apps?: PortalApp[];
   /** Where its code is: a path in this repo (its route folder), or a full URL for an app still elsewhere. */
   code?: string;
+  /** Off the indices: the app still lives at its path, it just isn't listed (or counted). */
+  unlisted?: boolean;
 };
 
 /** This repo on GitHub (public). */
@@ -33,7 +35,14 @@ export type PortalSection = {
   apps: PortalApp[];
 };
 
-export const sections = registry.sections as PortalSection[];
+/** Every app in the registry, listed or not. */
+export const allSections = registry.sections as PortalSection[];
+
+/** What the indices show: each section without its unlisted apps. */
+export const sections: PortalSection[] = allSections.map((s) => ({
+  ...s,
+  apps: s.apps.filter((a) => !a.unlisted),
+}));
 
 export function getSection(slug: string): PortalSection {
   const section = sections.find((s) => s.slug === slug);
