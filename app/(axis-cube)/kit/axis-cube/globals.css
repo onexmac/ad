@@ -759,7 +759,7 @@ html.axis-ask-native .axis-gate .ok .instalar, html.axis-ask-hello .axis-gate .o
 /* The bee (the app and the Sidebar, 2.6.5): a pixel bee at the lower right while a puzzle is in hand. A press leaves a dot where the finger
    came down and lifts the bee from there in a round window of Cube OS's, a yellow ring round it growing from twelve
    o'clock: held, all the way round (a report); let go, to three o'clock and back. The scene moves the bee itself and
-   the window with it (scene.js); the ring is the circle's dash, inside the window: 53 across its middle, less the rim (2), the air (8) and half the stroke (3). */
+   the window with it, growing it out of the bee and shrinking it back in (scene.js); the ring is the circle's dash, inside the window: 53 across its middle, less the rim (2), the air (8) and half the stroke (3). */
 .axis .bee {
   position: absolute; right: 14px; bottom: 14px; z-index: 4; margin: 0; padding: 8px; border: 0; background: none; cursor: pointer;
   opacity: 0; pointer-events: none; transition: opacity 0.25s ease; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
