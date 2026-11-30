@@ -11,6 +11,8 @@ import { redis } from "./scores";
 
 const DAY_KEY = (day: string) => `axis-cube:tm:${day}`;
 const KEEP_DAYS = 30;
+// the controls as tuned, sensitivity, turn force and momentum, on either scale (before 3.1.2, all three at 30)
+const TUNED = [[30, 70, 50], [30, 30, 30]];
 const PER_MINUTE = 20;                               // batches one address may send in a minute
 const DAY_CAP = 20000;                               // batches a day, at most: past it the oldest go
 const MAX_RECORDS = 250;                             // records a batch (the app sends 200 at most)
@@ -110,7 +112,7 @@ export type Summary = {
   versions: { v: string; n: number }[];
   os: { os: string; n: number }[];
   pwa: number;
-  tuned: number;                                     // installs with controls away from 30/30/30
+  tuned: number;                                     // installs with controls away from the feel as tuned (TUNED)
 };
 
 /** A record in a few words: what it was, how it ended, on which puzzle. */
@@ -195,6 +197,6 @@ export function summarize(batches: Batch[], days: number): Summary {
     versions: [...count(batches, (b) => b.v || "?")].map(([v, n]) => ({ v, n })).sort((a, b) => b.v.localeCompare(a.v, undefined, { numeric: true })),
     os: [...count(batches, (b) => b.os || "?")].map(([os, n]) => ({ os, n })).sort((a, b) => b.n - a.n),
     pwa: new Set(batches.filter((b) => b.pwa).map((b) => b.id)).size,
-    tuned: [...latestControls.values()].filter((c) => c.some((v) => v !== 30)).length,
+    tuned: [...latestControls.values()].filter((c) => !TUNED.some((t) => t.every((v, i) => c[i] === v))).length,
   };
 }
