@@ -93,10 +93,22 @@ The bugs Marcos reported come first in the version that fixed them: his words, t
 - **2.6.7** The way to something a player reaches for is a tap. A double tap or a slide can be a second way, never the only one; a tap that shares its place with a double tap waits that long, and no longer.
 - **2.6.9** Whatever belongs to a thing comes and goes with it: a colour it fills with, a piece under it, fade on the thing's own time, never at once.
 - **3.0.3** One screen, one system: every way into it opens the same thing, its page chosen by where it was opened from, never by what was left on it last.
+- **3.0.5** A solve never ends in silence: a time that misses the table is told so, and still goes in.
 
 Open:
 
 - Lines over the room. Marcos, 24 Nov 00:24: "There's like a set of lines overlaying the room." Not found yet: it needs a screenshot.
+
+## 3.0.5 · 2026-11-30 10:42
+
+**Claude:** The arcade was too polite. Miss the top ten and the machine just looked the other way, no screen, no keyboard, as if you'd never solved it. Now it says it to your face, YOU LOSE, and hands you the keyboard anyway. Your time goes in the book under the tenth, and once the server has counted, it tells you your real place in line.
+
+- **Bug fix.** Marcos, 30 Nov: "Me acaban de reportar que no pudieron ver las iniciales cuando se completó un cubo." And: "Que diga: you lose and let the user log his time like he normally would."
+  - Cause: the initials only came up for a time that made its puzzle's top ten. The reported 2×2 was solved in 0:03:31:52, 1.79 s slower than the tenth (0:03:29:73): the cube celebrated, the screen never came, and nothing said why. The visit's telemetry and the player's bee report show it.
+  - Don't: let a solve end in silence. Every solve by hand gets its screen and its initials; one that misses the table is told so.
+- Every solve by hand brings the screen up with the keyboard, as a top-ten time always did. A time out of the top ten reads YOU LOSE at the top right (a top-ten one still reads CONGRATS!!), and goes in the usual way: initials, END, YES.
+- Its row flies in under the tenth, lit, with -- where the rank goes. The time is kept with the others (each puzzle keeps its best fifty), and the server answers with its place, which takes the --'s spot: 14, say. Past the fifty it stays --.
+- Tested: with the 2×2's ten as they are now, 0:03:31:52 showed YOU LOSE, took ABC and landed under FBM's 0:03:29:73 with --, then with its place; 0:01:40:00 still read CONGRATS!! and went in eighth. ([#377](https://github.com/onexmac/ad/pull/377))
 
 ## 3.0.3 · 2026-11-30 08:40
 
