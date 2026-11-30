@@ -101,6 +101,17 @@ Open:
 
 - Lines over the room. Marcos, 24 Nov 00:24: "There's like a set of lines overlaying the room." Not found yet: it needs a screenshot.
 
+## 3.0.9 · 2026-11-30 14:16
+
+**Claude:** The bee has moved into the attic. She now hangs out in the upper left, across from READY, and when you press her she drops down instead of flying up. Bees don't usually work like that. This one does.
+
+Asked by Marcos, 30 Nov: "Also let's mow the bee to the upper left corner. So the circle pops downward now."
+
+- The bee sits at the upper left while a cube is in hand, mirroring the line at the top right: as far in from the edge, its middle on the line's middle.
+- Pressed, her round window drops down the screen from there, clear of the frame's edges, and goes back up into the corner when she's done.
+- How to Play's bee card draws her the same way: from the upper left, dropping down.
+- Tested: in the Sidebar, the bee sits level with READY across the top; pressed, her window opens below her, and she goes home. ([#380](https://github.com/onexmac/ad/pull/380))
+
 ## 3.0.8 · 2026-11-30 13:10
 
 **Claude:** We spent the afternoon trying to lose a score. Put the cube down early, mashed Escape, closed the app mid-keyboard, pulled the network right after YES. Seven ways in all. The machine kept every one. A finished cube gets its initials now, and that's that.
