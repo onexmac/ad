@@ -107,7 +107,7 @@ Open:
   - Don't: keep two ways into one screen that show different things. One system; where it is opened from picks its page.
 - Every way to the iCube's screen opens Cube OS. From the ottoman (the menu, or a pull down): its directory. With a cube in hand (a tap or a press on the iCube): that cube's top ten, its window's triangle a tap away from the directory, where any other open cube can be looked at.
 - A new top-ten entry opens on its cube's table, as before; the triangle waits until the initials are in.
-- Tested: a pull down from the ottoman opened the directory; with the 2×2 in hand the screen opened on the 2×2's top ten with the triangle; back in the directory with the 2×2 still in hand, the screen stayed there; closed, put down and pulled up again, the directory, not the 2×2. ([#369](https://github.com/onexmac/ad/pull/369))
+- Tested: a pull down from the ottoman opened the directory; with the 2×2 in hand the screen opened on the 2×2's top ten with the triangle; back in the directory with the 2×2 still in hand, the screen stayed there; closed, put down and pulled up again, the directory, not the 2×2. ([#373](https://github.com/onexmac/ad/pull/373))
 
 ## 3.0.2 · 2026-11-29 21:40
 
