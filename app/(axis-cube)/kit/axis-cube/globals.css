@@ -808,8 +808,8 @@ html.axis-ask-native .axis-gate .ok .instalar, html.axis-ask-hello .axis-gate .o
 .axis.mac .sit-ok.light:active canvas { filter: none; }
 /* The booklet (Side-B; Instructions, to players): the manual that came in the box (lib/axis-cube/booklet.js). It
    rises as a full card does and reads top to bottom in one scroll that snaps card by card; its foot, under a line,
-   goes a section up or down. For now it has three looks to choose between, a switch at its top right (A B C): each
-   is a set of tokens, which the drawings read too, and its own dress for the same pieces. First what they share. */
+   goes a section up or down. Its look is A, Cube OS's own (Marcos's pick of three): a set of tokens, which the drawings
+   read too, and its dress for the pieces. First what any look would share. */
 .axis .bk {
   /* in the drawings whatever the look: the ottoman, the glove's old colours, the iCube, the dark of a pause, the stickers */
   --bk-leather: #9a5b38; --bk-wood: #5f3f2b; --bk-glove: #fffdf8; --bk-glove-shade: #c9d9e6; --bk-bondi: #86b6c3; --bk-screen: #ebe4d1;
@@ -857,13 +857,6 @@ html.axis-ask-native .axis-gate .ok .instalar, html.axis-ask-hello .axis-gate .o
 }
 .axis .bk .bk-btn:last-child { margin-left: 8px; }
 .axis .bk .bk-num { width: 40px; height: 40px; }
-/* the switch between the looks: A B C at the top right, in a row of its own over the scroll, so it covers no title */
-.axis .bk .bk-abc { flex: none; align-self: flex-end; display: flex; margin: 10px 14px 0; border-radius: 9px; overflow: hidden; box-shadow: 0 0 0 2px var(--bk-ink); }
-.axis .bk .bk-abc button {
-  width: 30px; height: 28px; margin: 0; padding: 0; border: 0; background: var(--bk-paper); color: var(--bk-ink); cursor: pointer;
-  font: bold 12px/1 ui-sans-serif, system-ui, "Helvetica Neue", Arial, sans-serif; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
-}
-.axis .bk .bk-abc button.on { background: var(--bk-ink); color: var(--bk-paper); }
 
 /* A, Cube OS: the machine's own. Paper and ink and the bee's yellow; its letters for every word; a card is a window,
    an ink line round it on a lip, its name on a title bar of stripes, its number in the bar's box; keys stand on a lip. */
@@ -913,111 +906,3 @@ html.axis-ask-native .axis-gate .ok .instalar, html.axis-ask-hello .axis-gate .o
 .axis .bk-a .bk-btn { border: 2px solid var(--bk-ink); border-radius: 8px; background: var(--bk-paper); box-shadow: 0 3px 0 var(--bk-ink); transition: transform 0.06s ease, box-shadow 0.06s ease; }
 .axis .bk-a .bk-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--bk-ink); }
 .axis .bk-a .bk-num { border-radius: 8px; background: var(--bk-ink); }
-
-/* B, a console game's manual of the nineties: a white page in a plain sans; a grey band across it with an orange flag
-   at its left and the title in heavy white italics; headings in blue; a move's name on a pale blue bar over a box
-   with its keys, what to do beside them, the drawing straight on the page; the page's number in a red circle. */
-.axis .bk.bk-b {
-  --bk-paper: #fbfaf6; --bk-card: #ffffff; --bk-panel: #ffffff; --bk-ink: #17181c; --bk-soft: #7b7f87;
-  --bk-teal: #2f9e44; --bk-teal-ink: #1d4f9c; --bk-rust: #e03a2e; --bk-gold: #f5c518; --bk-glint: #ffffff; --bk-shade: rgba(20, 24, 40, 0.16);
-  --bk-blue: #1d4f9c; --bk-bar-0: #d3e4f6; --bk-bar-1: #a9c9ea; --bk-band-0: #55595f; --bk-band-1: #c9ccd0; --bk-flag: #f5a81c; --bk-red: #d8362b; --bk-band-shade: rgba(0, 0, 0, 0.45);
-  --bk-title: #17181c; --bk-tab-sign: #17181c; --bk-key-sign: #17181c; --bk-badge-sign: #ffffff; --bk-chip: #ffffff; --bk-grain: 0;
-  font: 14px/1.4 "Helvetica Neue", Helvetica, Arial, sans-serif;
-}
-.axis .bk-b .bk-t canvas { display: none; }
-.axis .bk-b .bk-t-text { display: inline; }
-.axis .bk-b .bk-page + .bk-page { border-top: 1px solid var(--bk-soft); }
-.axis .bk-b .bk-head { margin: 0 0 18px; }
-.axis .bk-b .bk-head-top { gap: 12px; height: 46px; margin: 0 -16px; padding-right: 12px; background: linear-gradient(90deg, var(--bk-band-0), var(--bk-band-1)); }
-.axis .bk-b .bk-badge { align-self: stretch; width: 12px; background: var(--bk-flag); }
-.axis .bk-b .bk-badge canvas { display: none; }
-.axis .bk-b .bk-title .bk-t-text, .axis .bk-b .bk-cover .bk-kicker {
-  font: italic 900 20px/1 "Arial Black", "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: 0.01em; text-transform: uppercase; white-space: nowrap;
-  color: var(--bk-white); text-shadow: 1px 2px 0 var(--bk-band-shade);
-}
-.axis .bk-b .bk-kicker { margin-top: 14px; font: bold 13px/1.2 "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: 0.04em; color: var(--bk-blue); }
-.axis .bk-b .bk-intro { margin-top: 5px; }
-.axis .bk-b .bk-note { margin: 0; font-size: 13px; color: var(--bk-soft); }
-.axis .bk-b .bk-card { display: grid; grid-template-columns: minmax(128px, 44%) 1fr; column-gap: 12px; margin: 0 0 28px; }
-.axis .bk-b .bk-card-head { display: contents; }
-.axis .bk-b .bk-tab { display: none; }
-.axis .bk-b .bk-name { grid-column: 1; grid-row: 1; padding: 4px 8px; background: linear-gradient(var(--bk-bar-0), var(--bk-bar-1)); color: var(--bk-blue); font: bold 14px/1.2 "Helvetica Neue", Helvetica, Arial, sans-serif; text-align: center; }
-.axis .bk-b .bk-keys { grid-column: 1; grid-row: 2; justify-content: center; gap: 4px; padding: 6px 8px; border: 1.5px solid var(--bk-ink); border-top: 0; background: var(--bk-white); }
-.axis .bk-b .bk-keys > i { display: none; }
-.axis .bk-b .bk-key { width: 22px; height: 22px; }
-.axis .bk-b .bk-sub { grid-column: 2; grid-row: 1 / span 2; align-self: center; font: bold 13px/1.3 "Helvetica Neue", Helvetica, Arial, sans-serif; }
-.axis .bk-b .bk-anim { grid-column: 1 / -1; grid-row: 3; margin: 10px 0 6px; }
-.axis .bk-b .bk-text { grid-column: 1 / -1; grid-row: 4; font-size: 13.5px; }
-.axis .bk-b .bk-grid { gap: 20px 14px; }
-.axis .bk-b .bk-grid .bk-card { grid-template-columns: 1fr; margin: 0; }
-.axis .bk-b .bk-grid .bk-sub { grid-column: 1; grid-row: 3; margin-top: 6px; text-align: center; }
-.axis .bk-b .bk-grid .bk-anim { grid-row: 4; }
-.axis .bk-b .bk-grid .bk-text { grid-row: 5; font-size: 12.5px; }
-.axis .bk-b .bk-folio { margin: 14px 0 0 auto; border-radius: 50%; background: var(--bk-red); }
-.axis .bk-b .bk-cover, .axis .bk-b .bk-back { align-items: stretch; text-align: left; gap: 8px; }
-.axis .bk-b .bk-cover .bk-kicker { margin: 0 -16px 10px; padding: 14px 16px 14px 28px; background: linear-gradient(90deg, var(--bk-band-0), var(--bk-band-1)); box-shadow: inset 12px 0 0 var(--bk-flag); font-size: 15px; }
-.axis .bk-b .bk-cover-title .bk-t-text { font: italic 900 46px/0.95 "Arial Black", "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: -0.01em; color: var(--bk-ink); text-shadow: 3px 3px 0 var(--bk-flag); }
-.axis .bk-b .bk-back-title .bk-t-text { font: italic 900 30px/1 "Arial Black", "Helvetica Neue", Helvetica, Arial, sans-serif; color: var(--bk-ink); text-shadow: 2px 2px 0 var(--bk-flag); }
-.axis .bk-b .bk-edition { margin: 0; font-weight: bold; color: var(--bk-blue); }
-.axis .bk-b .bk-hero { margin: 6px 0 2px; }
-.axis .bk-b .bk-cover .bk-intro, .axis .bk-b .bk-back .bk-intro { font-size: 15px; }
-.axis .bk-b .bk-fine { margin: 4px 0 0; font-size: 11.5px; color: var(--bk-soft); }
-.axis .bk-b .bk-toc { margin: 2px 0 0; }
-.axis .bk-b .bk-part { margin: 16px 0 4px; font: bold 13px/1.2 "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: 0.04em; color: var(--bk-blue); }
-.axis .bk-b .bk-line { padding: 7px 0; font-size: 15px; }
-.axis .bk-b .bk-line-num { font-weight: bold; color: var(--bk-red); }
-.axis .bk-b .bk-foot { border-top-width: 1.5px; }
-.axis .bk-b .bk-btn { border: 1.5px solid var(--bk-ink); border-radius: 5px; background: var(--bk-white); }
-.axis .bk-b .bk-btn:active { background: var(--bk-bar-0); }
-.axis .bk-b .bk-num { border-radius: 50%; background: var(--bk-red); }
-
-/* C, a card game's: cream paper with a grain; a section opens with a round sign over a chunky title, its words in a
-   light sans beside a rule; a move is a card, a slate tab at its top left with its number in serif and its sign, its
-   name in bold serif, what to do in small capitals, the drawing on a wash, its keys as slate dice between two lines,
-   and a word on it in italics; the page's number in a black circle. */
-.axis .bk.bk-c {
-  --bk-paper: #efe6cf; --bk-card: #fbf8ee; --bk-panel: #f1ead9; --bk-ink: #1f1c1a; --bk-soft: #8a7e70;
-  --bk-teal: #8fb3ae; --bk-teal-ink: #6c8686; --bk-rust: #d9663c; --bk-gold: #e0ae3e; --bk-glint: #fffaf0; --bk-shade: rgba(70, 45, 20, 0.18);
-  --bk-slate: #7f9799;
-  --bk-title: #1f1c1a; --bk-tab-sign: #fbf8ee; --bk-key-sign: #fbf8ee; --bk-badge-sign: #fbf8ee; --bk-chip: #fbf8ee; --bk-grain: 1;
-  font: 15px/1.45 Georgia, "Times New Roman", serif;
-}
-.axis .bk-c .bk-page + .bk-page { border-top: 2px dashed var(--bk-shade); }   /* between sections, a perforation */
-.axis .bk-c .bk-head { margin: 0 2px 18px; padding: 2px 0 2px 14px; border-left: 2px solid var(--bk-teal); }
-.axis .bk-c .bk-head-top { flex-direction: column; align-items: flex-start; gap: 12px; }
-.axis .bk-c .bk-badge { width: 32px; height: 32px; border-radius: 50%; background: var(--bk-teal); }
-.axis .bk-c .bk-kicker { margin-top: 10px; font: bold 10.5px/1.2 "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: 0.16em; text-transform: uppercase; color: var(--bk-teal-ink); }
-.axis .bk-c .bk-intro { margin-top: 8px; font: 300 16.5px/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif; color: var(--bk-teal-ink); }
-.axis .bk-c .bk-note { margin: 4px 6px 0; font-style: italic; font-size: 14px; color: var(--bk-teal-ink); text-align: center; }
-.axis .bk-c .bk-card { margin: 0 0 18px; padding: 16px 16px 18px; border-radius: 22px; background: var(--bk-card); box-shadow: 0 1px 0 var(--bk-shade), 0 10px 22px var(--bk-shade); }
-.axis .bk-c .bk-tab { left: 16px; top: 0; width: 40px; padding: 8px 0 9px; gap: 4px; border-radius: 0 0 10px 10px; background: var(--bk-slate); }
-.axis .bk-c .bk-tab canvas:first-child { display: none; }
-.axis .bk-c .bk-tab-n { display: block; font: bold 24px/1 Georgia, "Times New Roman", serif; color: var(--bk-tab-sign); }
-.axis .bk-c .bk-name { margin: 6px 46px 0; font: bold 22px/1.15 Georgia, "Times New Roman", serif; text-align: center; }
-.axis .bk-c .bk-sub { margin: 5px 46px 12px; font: bold 10.5px/1.35 "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; text-align: center; color: var(--bk-teal-ink); }
-.axis .bk-c .bk-anim { border-radius: 6px; background: var(--bk-panel); }   /* 6 inside the card's 22 and its 16 of padding */
-.axis .bk-c .bk-keys { margin: 14px 0 9px; }
-.axis .bk-c .bk-keys > i { border-top: 1.5px solid var(--bk-slate); }
-.axis .bk-c .bk-key { width: 26px; height: 26px; border-radius: 5px; background: var(--bk-slate); }
-.axis .bk-c .bk-text { margin: 0 4px; font-style: italic; font-size: 14.5px; line-height: 1.42; text-align: center; color: var(--bk-teal-ink); }
-.axis .bk-c .bk-card.words .bk-sub { margin-bottom: 0; }
-.axis .bk-c .bk-grid .bk-card { margin: 0; padding: 12px 10px 14px; border-radius: 16px; }
-.axis .bk-c .bk-grid .bk-tab { left: 10px; width: 28px; padding: 6px 0 6px; border-radius: 0 0 7px 7px; }
-.axis .bk-c .bk-grid .bk-tab-n { font-size: 17px; }
-.axis .bk-c .bk-grid .bk-name { margin: 4px 30px 0; font-size: 16px; }
-.axis .bk-c .bk-grid .bk-sub { margin: 3px 30px 10px; font-size: 9.5px; letter-spacing: 0.08em; }   /* clear of the tab, as the name is */
-.axis .bk-c .bk-grid .bk-text { margin: 0; font-size: 13px; }
-.axis .bk-c .bk-folio { border-radius: 50%; background: var(--bk-ink); }
-.axis .bk-c .bk-cover .bk-kicker { margin: 8px 0 6px; }
-.axis .bk-c .bk-cover-title { margin: 4px 0; }
-.axis .bk-c .bk-edition { margin: 0; font: italic 16px/1.3 Georgia, "Times New Roman", serif; color: var(--bk-rust); }
-.axis .bk-c .bk-hero { margin: 12px 0 4px; border-radius: 14px; background: var(--bk-card); box-shadow: 0 1px 0 var(--bk-shade), 0 10px 22px var(--bk-shade); }
-.axis .bk-c .bk-cover .bk-intro, .axis .bk-c .bk-back .bk-intro { margin: 8px 14px 0; font: italic 16px/1.45 Georgia, "Times New Roman", serif; }
-.axis .bk-c .bk-fine { margin: 10px 18px 0; font-size: 12px; color: var(--bk-soft); }
-.axis .bk-c .bk-toc { margin: 6px 2px 0; }
-.axis .bk-c .bk-part { margin: 18px 0 6px; font: bold 10.5px/1.2 "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: 0.16em; color: var(--bk-teal-ink); }
-.axis .bk-c .bk-line { font-size: 17px; }
-.axis .bk-c .bk-line-num { font-weight: bold; color: var(--bk-rust); }
-.axis .bk-c .bk-btn { border: 2px solid var(--bk-ink); border-radius: 9px; background: var(--bk-card); box-shadow: 0 3px 0 var(--bk-ink); transition: transform 0.06s ease, box-shadow 0.06s ease; }
-.axis .bk-c .bk-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--bk-ink); }
-.axis .bk-c .bk-num { border-radius: 50%; background: var(--bk-slate); }
