@@ -809,6 +809,25 @@ export function PaperB({ editions }: { editions: Edition[] }) {
       // page
       if (g.mode === "x") {
         let v = g.base - dx / (w + G);
+        // On past the last page, the next section comes in from the right
+        // (round to Titulares from the last one): a long swipe goes there.
+        const nextSec = !!sections[s + 1] || (s === sections.length - 1 && s > 0);
+        if (v > n - 1 && nextSec) {
+          const past = (v - (n - 1)) * (w + G);
+          if (!sections[s + 1]) setWrap(true);
+          t.cur.set(n - 1);
+          secX.set(-s * w - rubber(past, w));
+          setSideDir((d) => (d === 1 ? d : 1));
+          sideDirV.set(1);
+          sideLift.set(endLiftOf(past));
+          const armed = past >= END_COMMIT;
+          if (armed !== g.armed) {
+            g.armed = armed;
+            setSideArmed(armed);
+            if (armed) haptic.select();
+          }
+          return true;
+        }
         if (v < 0) v = -rubber(-v * w, w) / w;
         else if (v > n - 1) v = n - 1 + rubber((v - (n - 1)) * w, w) / w;
         t.cur.set(v);
@@ -904,6 +923,17 @@ export function PaperB({ editions }: { editions: Edition[] }) {
 
       // page
       const o = openRef.current;
+      // A long swipe on past the last page: the page folds back into its card
+      // as the paper moves on to the next section (round to Titulares from the last).
+      if (gg.mode === "x" && o && Math.abs(secX.get() + o.sec * w) > 0.5) {
+        t.run(sideLift, 0, SETTLE);
+        setSideArmed(false);
+        if (!cancelled && (gg.armed || (vx < -650 && sideLift.get() > 12))) {
+          collapse();
+          return goSection(o.sec + 1, Math.min(vx, 0));
+        }
+        return goSection(o.sec, vx);
+      }
       if (gg.mode === "x" && o) {
         const dx = gg.last.x - gg.x0;
         let to = o.card;
