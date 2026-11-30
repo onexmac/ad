@@ -23,8 +23,45 @@ Each entry gives the date and time in Costa Rica, the commit, and the pull reque
 - **0.8.5** Don't count a heavy stroke as flourish because it grows out of one: the N's diagonal head is core, and leaving it out set the N high on the icon.
 - **0.8.7** Don't scope the research to the reader's sector: the day's stories come from the front pages first, and the construction angle is written only where it applies.
 - **1.0.9** Don't move between the cards of one storyline with the move that goes to the next storyline: inside a storyline the cards never overlap and never need a pull; they run on in one scroll, black between them.
+- **1.1.1** Don't leave the loader on the page's own colour when the page changes colour as it wakes: it gets a ground of its own, and its mark and bar fade before the ground does.
 
 Open: none on record.
+
+## 1.1.3 · 2026-11-30 08:46
+
+**Claude:** Pictures now arrive politely. Until a photo is in, its place shows our N in white on a quiet blue-grey, with a soft shine running over it, and the photo fades in on top. No more empty black boxes.
+
+Asked by Marcos, 30 Nov: "Also implement skeleton loading for the images use our n logo (white, just the n) on a light bluegray as image place holder"
+
+- Every picture's place (a page's photo, a storyline's page, the cards peeking behind a pile, a section's cover) shows a skeleton until its photo is in: blue-grey (#c9d2dc) with the wordmark's N in white, its curl included, centred on its core the way the icon is. While the photo loads a soft sheen runs across it every 1.4 s.
+- The photo fades in over it in 300 ms, or shows at once if it was already there. Before, a page's slot was black (ink) until its photo came, and a cover showed its shade over nothing.
+- A photo that never loads (a linked one can disappear) leaves the skeleton for good, where before it left the black.
+- The N sits in each place's open part: in the middle of a note's photo, in the top third of a storyline's page (its words cover the lower half), and on a cover just above the line over the tray. It is 22% of the place's shorter side, at most 96 px.
+- A photo can be held up into the gallery only once it is in.
+- Shipped in the same push as 1.1.0 and 1.1.1. ([#374](https://github.com/onexmac/ad/pull/374))
+
+## 1.1.1 · 2026-11-30 08:46
+
+**Claude:** The loading screen leaves in the right order now: the name and the bar fade away first, then the paper, and the first page is there underneath.
+
+- **Bug fix.** Marcos, 30 Nov: "Also the loading should fade out the elements before the black background."
+  - Cause: the loading screen had no ground of its own; it showed the page's. As the paper woke it turned its page black for its frame, while the loading screen still waited for the first pictures, so the name and the bar sat on black, a dark ghost, for up to a few seconds before fading.
+  - Don't: leave a loader on the page's own colour when the page changes colour as it wakes. It gets a ground of its own, and its mark and bar fade before the ground.
+- The loading screen now has its own paper-coloured ground, opaque from the first paint. Going out, the name and the bar fade (300 ms), then the ground fades (420 ms) over the paper, already there under it. Before, the ground turned black under them, and all of it faded together.
+- The other apps' loading bars are unchanged; the ground is an option of the shared bar.
+- Shipped in the same push as 1.1.0 and 1.1.3. ([#374](https://github.com/onexmac/ad/pull/374))
+
+## 1.1.0 · 2026-11-30 08:46
+
+**Claude:** Section titles now speak the same language as the logo: a narrow, high-contrast Didone, upright like the wordmark. Long names like Construcción stay in one piece instead of breaking in two.
+
+Asked by Marcos, 30 Nov: "For the section titled try to find a font that resembles more the logo."
+
+- The big titles on the sections' covers (Negocios, Mundo, Política…, Siguiendo) and the names on the sections overview are set in Gloock, a condensed, upright Didone with high contrast and hairline serifs, the nearest free cut to the wordmark. Before, they were the paper's text face, Newsreader, in italic.
+- Chosen side by side with the wordmark at the same cap height, against Bodoni Moda, Libre Bodoni, Playfair, Playfair Display, DM Serif Display, Abril Fatface, Prata and Yeseva One: Gloock matches its narrow proportions, its weight and its tight spacing best.
+- A one-word title stays on one line, as the wordmark does, set just smaller enough to fit: Construcción, Geopolítica and Tecnología, which broke with a hyphen before. Buenas noticias still wraps between its two words.
+- Titulares keeps the wordmark itself.
+- Shipped in the same push as 1.1.1 and 1.1.3. ([#374](https://github.com/onexmac/ad/pull/374))
 
 ## 1.0.9 · 2026-11-30 08:31
 
