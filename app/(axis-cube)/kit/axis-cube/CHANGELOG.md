@@ -144,7 +144,7 @@ Asked by Marcos, 28 Nov 15:09: "Also can you add this to the bottom floor of the
   - **The smoke going:** the cloud breaks into small puffs that fly off and whiten together, from dark to light, and are gone by about 1.8 s after the remix began. A little lit dust stays floating in the air a moment, each speck with a few fine curling hairs.
   - Let go before 2 seconds and it is the long press it always was. A solved cube held down mixes as before.
 - **How to Play.** A new item in the menu: the manual in the box, read top to bottom, a card per move, in Cube OS's own look.
-  - **The cards:** picking a cube and putting it back; clacks; moving the cube (sideways, from the edges, tip, roll, about face, face me, fling, catch); the camera and the iCube; high scores (beat the clock, sign your name, the top ten); pause, mix it, give up and the remix; wide turns (two layers, the 4×4's middles); and the other cubes, Cube OS and the bee. It calls the dots the dots, and it is not above a joke. Nothing in it teaches the Crazy 3×3.
+  - **The cards:** picking a cube and putting it back; clacks; moving the cube (sideways, from the edges, tip, roll, about face, face me, fling); the camera and the iCube; high scores (beat the clock, sign your name, the top ten); pause, mix it, give up and the remix; wide turns (two layers, the 4×4's middles); and the other cubes, Cube OS and the bee. It calls the dots the dots, and it is not above a joke. Nothing in it teaches the Crazy 3×3.
   - **The hand:** a cartoon glove made in Figma Weave, from the glove of Marcos's own old animation, its other fingers tucked in. It acts out each move on twelves:
     - it winds up, twists, clenches, jabs;
     - it presses hard, the finger squashed short and fat, trembling while it holds;
