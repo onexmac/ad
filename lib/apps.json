@@ -32,7 +32,8 @@
           "slug": "ex30",
           "name": "EX30",
           "description": "Mi Volvo EX30 en 3D, trazado de fotos, para diseñarle un livery",
-          "code": "app/(ex30)/kit/ex30"
+          "code": "app/(ex30)/kit/ex30",
+          "unlisted": true
         },
         {
           "slug": "maq02",
