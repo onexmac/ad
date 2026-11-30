@@ -64,6 +64,20 @@
     with its `img/` files.
 - New app? Read `docs/ux-playbook.md` first: the UX learnings from Updatr
   (principles, patterns with their code and values, iOS traps, QA).
+- **harmonics** (Eva lingo: the sync between pilot and Eva, the most
+  important thing). The first check on any UI, and the mistake Claude makes
+  most: every corner that sits inside another corner is drawn from it, never
+  on its own, and never the same radius as the outer one.
+  1. Share the centre: inner radius = outer radius − the gap (12 − 4 = 8).
+  2. Count the border: the gap is everything between the two edges, the
+     outer border plus the padding (12 − 1 − 8 = 3).
+  3. The exception: never below half the outer radius, then back up to the
+     element's own radius, reached when the gap is twice the outer radius;
+     past that the element is far enough away to keep its own.
+  When the inner shape can't change (a round button), solve for the outer:
+  R = own + gap. Code: `harmonics(R, gap, own)` in `lib/harmonics.ts`;
+  inside a vvv frame, `useVvvCorner`. Check every nesting, in a 3×
+  screenshot, before shipping (playbook, Principles 9).
 - Mobile first, native feel: navigation lives at the bottom (tab bar or bottom
   bar), never a top nav bar. Every overlay closes by pull-down and by a
   right swipe (Histok's back-swipe), and a scrolling one also by pushing on past
@@ -133,10 +147,6 @@
   is cut (a footer with a button, a fixed bar), a line marks the cut,
   so the content reads as sliding under it. It need not reach the edges
   (playbook, "Layout and chrome").
-- Nested radii: a container's corner radius is always bigger than the radius
-  of anything inside it (ideally outer = inner + the padding between them).
-  A round 34 px button needs a card radius above 17; a pill inside a pill
-  needs the outer one taller. Check every nesting before shipping.
 - Outlines and zoom: a key's ring or drop shadow sits outside its box, so an
   `overflow: hidden` ancestor clips it into an uneven stroke; give the wrapper
   a padded rim, taken back with a negative margin. Check edges and corners in
