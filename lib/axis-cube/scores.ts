@@ -79,14 +79,16 @@ export async function readBoards(): Promise<Boards> {
   return Object.fromEntries(PUZZLES.map((p, i) => [p, rowsOf(got[i])])) as Boards;
 }
 
-export type Entry = { key: Puzzle; cs: number; ini: string };
+// tag: the entry's own, made by the app when its initials go in (3.0.8). The app sends an entry again if it never
+// heard back; kept under the same tag, it is still one entry.
+export type Entry = { key: Puzzle; cs: number; ini: string; tag?: string };
 export function checkEntry(body: unknown): Entry | null {
   if (!body || typeof body !== "object") return null;
-  const { key, cs, ini } = body as Record<string, unknown>;
+  const { key, cs, ini, tag } = body as Record<string, unknown>;
   if (typeof key !== "string" || !(PUZZLES as readonly string[]).includes(key)) return null;
   if (typeof cs !== "number" || !Number.isInteger(cs) || cs < FLOOR[key as Puzzle] || cs > CEIL) return null;
   if (typeof ini !== "string" || !/^[A-Z]{1,3}$/.test(ini)) return null;
-  return { key: key as Puzzle, cs, ini };
+  return { key: key as Puzzle, cs, ini, tag: typeof tag === "string" && /^[a-z0-9]{6,12}$/.test(tag) ? tag : undefined };
 }
 
 /**
@@ -97,7 +99,7 @@ export async function addEntry(e: Entry, from: string): Promise<number | false> 
   const gate = `axis-cube:rate:${from}`;
   const [count] = await redis([["INCR", gate], ["EXPIRE", gate, 60]]);
   if (Number(count) > PER_MINUTE) return false;
-  const tag = Math.random().toString(36).slice(2, 8), member = `${e.ini}:${e.cs}:${tag}`;
+  const tag = e.tag || Math.random().toString(36).slice(2, 8), member = `${e.ini}:${e.cs}:${tag}`;
   const [, , rank] = await redis([
     ["ZADD", setOf(e.key), e.cs, member],
     ["ZREMRANGEBYRANK", setOf(e.key), KEEP, -1],

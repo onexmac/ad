@@ -15,7 +15,7 @@ const PER_MINUTE = 20;                               // batches one address may 
 const DAY_CAP = 20000;                               // batches a day, at most: past it the oldest go
 const MAX_RECORDS = 250;                             // records a batch (the app sends 200 at most)
 
-const KINDS = ["flip", "clack", "dial", "put", "tap", "refuse", "lost", "pick", "solve", "bug"] as const;   // bug: a report made with the bee
+const KINDS = ["flip", "clack", "dial", "put", "tap", "refuse", "lost", "pick", "solve", "bug", "entry"] as const;   // bug: a report made with the bee. entry: a solve's way to the table (m: offer, open, open-lose, kept)
 const OUTCOMES = ["ok", "back", "square", "caught"] as const;
 const NUMS = { x: [-1, 2], y: [-1, 2], dx: [-5000, 5000], dy: [-5000, 5000], ms: [0, 864e5], a: [-50, 50], v: [-1e5, 1e5], s: [0, 1], c: [0, 1], q: [-50, 50], cut: [0, 1], t: [0, 1e9] } as const;
 const WORDS = { p: 12, m: 10, ax: 1, r: 3 } as const;
