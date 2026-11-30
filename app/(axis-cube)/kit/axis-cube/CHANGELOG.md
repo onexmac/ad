@@ -96,10 +96,23 @@ The bugs Marcos reported come first in the version that fixed them: his words, t
 - **3.0.5** A solve never ends in silence: a time that misses the table is told so, and still goes in.
 - **3.0.6** What a tap opens comes in with the app, never on the tap: a file fetched late can be offline or gone, and one that fails stays failed.
 - **3.0.8** What a player has earned is written down the moment it exists, and let go only once it is safe somewhere else: no gesture, closed app or lost signal takes it.
+- **3.1.3** Give up sharpness only for what it buys: a smaller picture that doesn't bring a steady rate is worse on both counts. Check the telemetry's resolution per phone, not only its frame times.
 
 Open:
 
 - Lines over the room. Marcos, 24 Nov 00:24: "There's like a set of lines overlaying the room." Not found yet: it needs a screenshot.
+
+## 3.1.3 · 2026-11-30 15:38
+
+**Claude:** Turns out every iPhone had been squinting. The app had quietly turned the resolution down to half to chase a frame rate it never caught, then left it there. The cubes have their edges back.
+
+- **Bug fix.** Marcos, 30 Nov, with three screenshots: "Optimize the render so the cubes look sharp. Right now there's something with the vector that makes it look pixelated."
+  - Cause: the app lowers its resolution when a phone can't keep 60 frames a second, a step at a time, down to a floor of 50%. On an iPhone 50% is one pixel for every point, a third of the screen's own pixels across, and every edge comes out in steps. Every iPhone in the telemetry for the last 30 days had gone all the way down to 50% and still didn't hold 60. It stayed there anyway, because the rule only went back up when the smaller picture had gained less than a tenth.
+  - Don't: trade sharpness for a frame rate the smaller picture doesn't reach. And don't let the floor go so low that the subject's edges break into steps.
+- The floor is 72% now, two steps down at most.
+- If a phone still can't hold 60 at the floor, it goes back to full sharpness and remembers that, rather than staying blurry and still uneven.
+- Every phone measures itself again from the start, so the iPhones that settled at 50% come back up.
+- Tested: the pace was fed frame times by hand. A phone slow at every size went down to 72% and back to 100%, and kept it. One that held at 85% stayed there. One that held at full never moved. Crops of the ottoman at an iPhone's 3×: at 50% the 2×2's edges are steps, at 100% they're clean. ([#382](https://github.com/onexmac/ad/pull/382))
 
 ## 3.1.2 · 2026-11-30 14:28
 
