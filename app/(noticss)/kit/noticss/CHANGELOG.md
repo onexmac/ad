@@ -38,7 +38,7 @@ Asked by Marcos, 30 Nov: "Also implement skeleton loading for the images use our
 - A photo that never loads (a linked one can disappear) leaves the skeleton for good, where before it left the black.
 - The N sits in each place's open part: in the middle of a note's photo, in the top third of a storyline's page (its words cover the lower half), and on a cover just above the line over the tray. It is 22% of the place's shorter side, at most 96 px.
 - A photo can be held up into the gallery only once it is in.
-- Shipped in the same push as 1.1.0 and 1.1.1.
+- Shipped in the same push as 1.1.0 and 1.1.1. ([#374](https://github.com/onexmac/ad/pull/374))
 
 ## 1.1.1 · 2026-11-30 08:46
 
@@ -49,7 +49,7 @@ Asked by Marcos, 30 Nov: "Also implement skeleton loading for the images use our
   - Don't: leave a loader on the page's own colour when the page changes colour as it wakes. It gets a ground of its own, and its mark and bar fade before the ground.
 - The loading screen now has its own paper-coloured ground, opaque from the first paint. Going out, the name and the bar fade (300 ms), then the ground fades (420 ms) over the paper, already there under it. Before, the ground turned black under them, and all of it faded together.
 - The other apps' loading bars are unchanged; the ground is an option of the shared bar.
-- Shipped in the same push as 1.1.0 and 1.1.3.
+- Shipped in the same push as 1.1.0 and 1.1.3. ([#374](https://github.com/onexmac/ad/pull/374))
 
 ## 1.1.0 · 2026-11-30 08:46
 
@@ -61,7 +61,7 @@ Asked by Marcos, 30 Nov: "For the section titled try to find a font that resembl
 - Chosen side by side with the wordmark at the same cap height, against Bodoni Moda, Libre Bodoni, Playfair, Playfair Display, DM Serif Display, Abril Fatface, Prata and Yeseva One: Gloock matches its narrow proportions, its weight and its tight spacing best.
 - A one-word title stays on one line, as the wordmark does, set just smaller enough to fit: Construcción, Geopolítica and Tecnología, which broke with a hyphen before. Buenas noticias still wraps between its two words.
 - Titulares keeps the wordmark itself.
-- Shipped in the same push as 1.1.1 and 1.1.3.
+- Shipped in the same push as 1.1.1 and 1.1.3. ([#374](https://github.com/onexmac/ad/pull/374))
 
 ## 1.0.9 · 2026-11-30 08:31
 
