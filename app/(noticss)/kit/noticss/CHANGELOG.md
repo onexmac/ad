@@ -27,6 +27,16 @@ Each entry gives the date and time in Costa Rica, the commit, and the pull reque
 
 Open: none on record.
 
+## 1.1.4 · 2026-11-30 09:03
+
+**Claude:** The home button between a storyline's cards now carries Marcos's own house from AD Visual: small, round-roofed, with an arched door. Much cozier than the line drawing it replaces (we checked; the line drawing agreed).
+
+Asked by Marcos, 30 Nov: "Go into my ad visual Figma there's a cute home icon there . Better than yours" (then: "There's one cozier, smaller look into graveyard")
+
+- The hollow home button in the black between two cards of a storyline (1.0.9) shows the "Home" icon from AD Visual's Graveyard (the one in its nav bars): a filled house with a rounded roof, a round-arched door and soft feet, in warm white (the night sheet's ink), about 16 px wide inside the 48 px ring. Before, it was a thin line drawing of a house with a square door.
+- It is centred on its core: between the middle of its box and its centre of mass (the wide body weighs more than the roof), set a touch above the ring's middle.
+- The button still folds the storyline back into its tray. ([#376](https://github.com/onexmac/ad/pull/376))
+
 ## 1.1.3 · 2026-11-30 08:46
 
 **Claude:** Pictures now arrive politely. Until a photo is in, its place shows our N in white on a quiet blue-grey, with a soft shine running over it, and the photo fades in on top. No more empty black boxes.
