@@ -12,6 +12,7 @@ import {
   NOSCRIPT,
   REVEAL,
   REVEAL_MS,
+  REVEAL_UNDER,
   SPRING_IN,
   SPRING_OUT,
   WAIT,
@@ -33,6 +34,11 @@ import {
  *
  * Nothing shows for the first 140 ms: a quick load just fades the app in. If the scripts never run, the page shows
  * itself after 20 s (at once with scripting off).
+ *
+ * `ground`: an app whose page changes colour as it wakes (Noticss turns its page black for its frame) gives the
+ * bar a ground of its own, opaque from the first paint, so the mark never sits on the new colour. Going out, the
+ * mark and the bar fade first, on that ground; then the ground fades and the app is there under it (Marcos, 30
+ * Nov: "the loading should fade out the elements before the black background").
  */
 
 const CAP = 6000; // ms: the bar can wait longer than a skeleton for the first screen's pictures
@@ -40,6 +46,8 @@ const MIN_SHOWN = 450; // ms the bar stays at least, once it has shown
 const FILL_MS = 320; // ms the fill takes to catch up
 const OUT_MS = 460; // ms the mark and bar take to go
 const FALLBACK = 20; // s
+const STAGE_OUT_MS = 300; // ms, with a ground: the mark and the bar fade out first
+const GROUND_OUT_MS = 420; // ms, then the ground
 
 const BASE = `
 [data-skeleton-gate].ld-gate{position:fixed;inset:0;z-index:2147483000;pointer-events:none;--ld-ink:currentColor;
@@ -57,6 +65,12 @@ const BASE = `
 .ld-out .ld-stage{animation:ld-out-scale ${OUT_MS}ms ${BACK} both}
 @supports (animation-timing-function: linear(0, 1)){.ld-out .ld-stage{animation-timing-function:${SPRING_OUT}}}
 .ld-skip{display:none}
+.ld-ground{position:absolute;inset:0;background:var(--ld-ground)}
+[data-skeleton-gate].ld-gate.ld-grounded.ld-out{animation:skel-out-fade ${GROUND_OUT_MS}ms cubic-bezier(.4,0,.6,1) ${STAGE_OUT_MS - 20}ms both}
+.ld-grounded.ld-out .ld-stage{animation:ld-out-scale ${OUT_MS}ms ${BACK} both,skel-out-fade ${STAGE_OUT_MS}ms cubic-bezier(.4,0,.6,1) both}
+@supports (animation-timing-function: linear(0, 1)){.ld-grounded.ld-out .ld-stage{animation-timing-function:${SPRING_OUT},cubic-bezier(.4,0,.6,1)}}
+[data-skeleton-gate].ld-gate.ld-grounded.ld-skip{display:block;animation:skel-out-fade ${GROUND_OUT_MS}ms cubic-bezier(.4,0,.6,1) both}
+.ld-grounded.ld-skip .ld-stage{display:none}
 @keyframes skel-in-fade{from{opacity:0}to{opacity:1}}
 @keyframes skel-out-fade{from{opacity:1}to{opacity:0}}
 @keyframes ld-in-scale{from{transform:scale(.94)}to{transform:scale(1)}}
@@ -81,7 +95,7 @@ g.__ld={set:function(p){real=Math.max(real,p);paint();},stop:function(){clearInt
 type Phase = "hold" | "reveal" | "done";
 type Ld = { set: (p: number) => void; stop: () => void };
 
-export function BarGate({ mark, className = "" }: { mark: ReactNode; className?: string }) {
+export function BarGate({ mark, className = "", ground }: { mark: ReactNode; className?: string; ground?: string }) {
   const gate = useRef<HTMLDivElement>(null);
   const [phase, setPhase] = useState<Phase>("hold");
   const [mode, setMode] = useState<"" | "ld-out" | "ld-skip">("");
@@ -114,14 +128,14 @@ export function BarGate({ mark, className = "" }: { mark: ReactNode; className?:
         // Ready before the bar showed: the app just fades in.
         setMode("ld-skip");
         setPhase("reveal");
-        await later(REVEAL_MS + 60, timers);
+        await later((ground ? GROUND_OUT_MS : REVEAL_MS) + 60, timers);
       } else {
         ld.set(1);
         await later(Math.max(FILL_MS, MIN_SHOWN - since), timers);
         if (!live) return;
         setMode("ld-out");
         setPhase("reveal");
-        await later(Math.max(OUT_MS, REVEAL_MS) + 60, timers);
+        await later((ground ? STAGE_OUT_MS + GROUND_OUT_MS : Math.max(OUT_MS, REVEAL_MS)) + 60, timers);
       }
       if (live) setPhase("done");
     })();
@@ -129,16 +143,25 @@ export function BarGate({ mark, className = "" }: { mark: ReactNode; className?:
       live = false;
       timers.forEach(clearTimeout);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   if (phase === "done") return null;
   return (
-    <div ref={gate} data-skeleton-gate aria-hidden className={`ld-gate ${mode} ${className}`}>
+    <div
+      ref={gate}
+      data-skeleton-gate
+      aria-hidden
+      className={`ld-gate ${ground ? "ld-grounded" : ""} ${mode} ${className}`}
+      style={ground ? { ["--ld-ground" as string]: ground } : undefined}
+    >
       <style>{BASE}</style>
-      <style>{phase === "hold" ? hold(FALLBACK) : REVEAL}</style>
+      {/* With a ground, the app is there at once under it, and the ground fades instead. */}
+      <style>{phase === "hold" ? hold(FALLBACK) : ground ? REVEAL_UNDER : REVEAL}</style>
       <noscript>
         <style>{NOSCRIPT}</style>
       </noscript>
+      {ground ? <div className="ld-ground" /> : null}
       <div className="ld-stage">
         <div className="ld-mark">{mark}</div>
         <span className="ld-bar">

@@ -54,9 +54,11 @@ export function UpdatrLoading() {
   return <BarGate mark={<span className="block text-[64px] font-bold leading-[0.8] tracking-[-0.07em]">Updatr</span>} />;
 }
 
+/** Noticss's page turns black for its frame as it wakes: the bar keeps the paper's ground until it has gone. */
 export function NoticssLoading() {
   return (
     <BarGate
+      ground="var(--ground)"
       mark={
         <span
           className="block text-[64px] font-medium leading-[0.84] tracking-[-0.035em]"

@@ -1,10 +1,11 @@
 "use client";
 
-import { Fragment, createRef, memo, useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from "react";
+import { Fragment, createRef, memo, useEffect, useLayoutEffect, useMemo, useRef, type RefObject } from "react";
 import { categoryName, kindName, translatedFrom, type Edition, type Indicator, type Note, type Subject } from "@/data/noticss/types";
 import { dayMonth, longDate, shortDate } from "@/lib/noticss/format";
 import { Arrow } from "@/components/updatr/Arrow";
 import { SourceLine } from "../Article";
+import { ShotGround, useShot } from "./Shot";
 import { Delta, Sparkline } from "../Figures";
 import { RU, type Card, type Suggested, type Tray } from "./model";
 
@@ -109,17 +110,26 @@ function PageBody({
  */
 export const Peek = memo(function Peek({ card, light }: { card: Card; light: boolean }) {
   const img = card.type === "subject" ? card.subject.image : card.type === "note" ? card.note.image : null;
+  const { bind: shotRef, state: shotState, onLoad: shotLoad, onError: shotError, imgClass: shotClass } = useShot(img && !light ? img.src : null);
   return (
     <div className="h-full w-full bg-ground">
-      {img && !light ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={img.src}
-          alt=""
-          draggable={false}
-          className="block w-full object-cover"
-          style={{ height: card.type === "subject" ? "100%" : "52%", filter: "saturate(.92) contrast(1.03)" }}
-        />
+      {img ? (
+        <div className="relative w-full overflow-hidden" style={{ height: card.type === "subject" ? "100%" : "52%" }}>
+          <ShotGround state={light ? "loading" : shotState} />
+          {!light ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              ref={shotRef}
+              src={img.src}
+              alt=""
+              draggable={false}
+              onLoad={shotLoad}
+              onError={shotError}
+              className={`relative block h-full w-full object-cover ${shotClass}`}
+              style={{ filter: "saturate(.92) contrast(1.03)" }}
+            />
+          ) : null}
+        </div>
       ) : card.type === "note" ? (
         <div className="h-[44%] bg-paper" />
       ) : null}
@@ -271,22 +281,42 @@ function StackGap({ onHome }: { onHome: () => void }) {
 
 /**
  * The media slot: today a photo, later a vertical short. Its holder is where a
- * lifted picture comes home. A photo that does not load (a linked one can
- * disappear) leaves the slot's own ground, never a broken picture.
+ * lifted picture comes home. Until the photo is in, its place is a skeleton
+ * (the N on blue-grey, Shot.tsx); a photo that never loads (a linked one can
+ * disappear) leaves the skeleton, never a broken picture.
  */
-function Media({ src, alt, photo, h, id }: { src: string; alt: string; photo: RefObject<HTMLDivElement | null>; h: number | string; id: string }) {
-  const [failed, setFailed] = useState<string | null>(null);
+function Media({
+  src,
+  alt,
+  photo,
+  h,
+  id,
+  markAt,
+}: {
+  src: string;
+  alt: string;
+  photo: RefObject<HTMLDivElement | null>;
+  h: number | string;
+  id: string;
+  /** Where the skeleton's N sits (a storyline's page sets its words over the lower half of its photo). */
+  markAt?: string;
+}) {
+  const { bind: shotRef, state: shotState, ready: shotReady, failed: shotFailed, onLoad: shotLoad, onError: shotError, imgClass: shotClass } = useShot(src);
   return (
-    <div data-head className="relative overflow-hidden bg-ink" style={{ height: h }}>
-      <div ref={photo} data-media={failed === src ? undefined : id} className="absolute inset-0">
+    <div data-head className="relative overflow-hidden" style={{ height: h }}>
+      <ShotGround state={shotState} at={markAt} />
+      {/* Only a picture that is in can be lifted into the gallery. */}
+      <div ref={photo} data-media={shotReady ? id : undefined} className="absolute inset-0">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
+          ref={shotRef}
           src={src}
-          alt={failed === src ? "" : alt}
+          alt={shotFailed ? "" : alt}
           draggable={false}
-          onError={() => setFailed(src)}
-          className="block h-full w-full object-cover"
-          style={{ filter: "saturate(.92) contrast(1.03)", visibility: failed === src ? "hidden" : undefined }}
+          onLoad={shotLoad}
+          onError={shotError}
+          className={`block h-full w-full object-cover ${shotClass}`}
+          style={{ filter: "saturate(.92) contrast(1.03)", visibility: shotFailed ? "hidden" : undefined }}
         />
       </div>
     </div>
@@ -329,7 +359,7 @@ function SubjectPage({
   return (
     <div className={`min-h-full bg-ground ${flow ? "pb-12" : "pb-[calc(110px+var(--sab))]"}`}>
       <div data-head className="relative" style={{ height: h }}>
-        {subject.image ? <Media src={subject.image.src} alt={subject.image.alt} photo={photo} h={h} id={id} /> : <div className="absolute inset-0 bg-paper" />}
+        {subject.image ? <Media src={subject.image.src} alt={subject.image.alt} photo={photo} h={h} id={id} markAt="50% 30%" /> : <div className="absolute inset-0 bg-paper" />}
         <div className={`pointer-events-none absolute inset-0 ${subject.image ? "bg-[linear-gradient(180deg,rgba(0,0,0,0)_30%,rgba(0,0,0,.78)_78%)]" : ""}`} />
         <div className={`pointer-events-none absolute inset-x-0 bottom-0 px-6 pb-[calc(96px+var(--sab))] ${subject.image ? "text-paper" : "text-ink"}`}>
           {suggested ? <SuggestedMark suggested={suggested} onPhoto={!!subject.image} /> : null}
