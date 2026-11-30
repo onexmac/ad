@@ -261,6 +261,13 @@ export const StackFlow = memo(function StackFlow({
   );
 });
 
+/**
+ * The home icon, as Marcos drew it in AD Visual (Graveyard, the "Home" component of its nav bars): a small
+ * house with a round roof, a round-arched door and soft feet, in a 24 px box (ink x 3–21, y 2.36–21).
+ */
+const HOME =
+  "M21 18V12.5925C21 10.8237 21 9.93935 20.649 9.15764C20.2979 8.37593 19.6369 7.78837 18.3149 6.61325L17.3149 5.72437C14.7855 3.476 13.5208 2.35182 12 2.35182C10.4792 2.35182 9.2145 3.476 6.68509 5.72437L5.68509 6.61325C4.36308 7.78837 3.70208 8.37593 3.35104 9.15764C3 9.93935 3 10.8237 3 12.5925V18C3 18.9319 3 19.3978 3.15224 19.7654C3.35523 20.2554 3.74458 20.6448 4.23463 20.8478C4.60218 21 5.06812 21 6 21H6.33333C6.95331 21 7.26331 21 7.51764 20.9319C8.20782 20.7469 8.74692 20.2078 8.93185 19.5176C9 19.2633 9 18.9533 9 18.3333V16C9 14.3431 10.3431 13 12 13C13.6569 13 15 14.3431 15 16V18.3333C15 18.9533 15 19.2633 15.0681 19.5176C15.2531 20.2078 15.7922 20.7469 16.4824 20.9319C16.7367 21 17.0467 21 17.6667 21H18C18.9319 21 19.3978 21 19.7654 20.8478C20.2554 20.6448 20.6448 20.2554 20.8478 19.7654C21 19.3978 21 18.9319 21 18Z";
+
 /** The black between two cards of a storyline, and in it a hollow button home (back to the tray). */
 function StackGap({ onHome }: { onHome: () => void }) {
   return (
@@ -271,8 +278,10 @@ function StackGap({ onHome }: { onHome: () => void }) {
         onClick={onHome}
         className="grid h-12 w-12 place-items-center rounded-full border-[1.5px] border-night-ink text-night-ink active:bg-night-ink/15"
       >
-        <svg viewBox="0 0 16 16" width="17" height="17" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="square" strokeLinejoin="miter" aria-hidden>
-          <path d="M2.5 7.25L8 2.75l5.5 4.5M4 6.25V13.5h8V6.25M6.75 13.5V10h2.5v3.5" />
+        {/* Centred on its core (y 11.86: between its box's middle, 11.68, and its centre of mass, 12.04),
+            set a touch above the ring's middle. */}
+        <svg viewBox="0 0.12 24 24" width="22" height="22" aria-hidden>
+          <path fill="currentColor" d={HOME} />
         </svg>
       </button>
     </div>
