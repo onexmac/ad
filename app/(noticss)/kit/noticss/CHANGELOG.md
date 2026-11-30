@@ -25,6 +25,17 @@ Each entry gives the date and time in Costa Rica, the commit, and the pull reque
 
 Open: none on record.
 
+## 1.0.4 · 2026-11-29 22:23
+
+**Claude:** Finished a section mid-read? Keep swiping. The last article now steps aside for the next section's cover instead of bouncing you back, so the paper reads straight through.
+
+Asked by Marcos, 29 Nov: "Long swipe on the last article should send me to the next section."
+
+- On a section's last article, a swipe left past it now moves the whole section aside instead of rubber-banding the page. The next section's cover comes in from the right, with the same pill as the tray's pull ("Siga a Economía", then "Suelte: Economía" past the mark).
+- Past the mark (120 px of swipe, or a fast flick that has started past the end), the article folds back into its card as the paper lands on the next section, at its cover and tray. From the last section it goes round to Titulares, as the tray's pull does since 1.0.2.
+- Short of the mark, it springs back to the article, which stays open.
+- Swiping back past a section's first article still bounces, as before. ([#370](https://github.com/onexmac/ad/pull/370))
+
 ## 1.0.3 · 2026-11-29 21:45
 
 **Claude:** The cards in the tray now round their bottom corners with the frame, like stones set in a ring, instead of sitting in its corner like a smaller copy of themselves.
