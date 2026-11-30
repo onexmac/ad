@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "The Cubes · Telemetry", robots: { index: false, follow: false } };
 
 const NAMES: Record<string, string> = { cube2: "2×2", cube3: "3×3", cube4: "4×4", axis: "Axis", ghost: "Ghost", puppet: "Puppet", crazy: "Crazy", sq1: "Square-1" };
-const STARTS: Record<string, string> = { hold: "on the cube", outside: "beside the cube", aim: "on the rings", spin: "on a flip in flight", look: "while it mixes", tap: "on the couch", "?": "unknown" };
+const STARTS: Record<string, string> = { hold: "on the cube", outside: "beside the cube", aim: "on the rings", spin: "on a flip in flight", look: "while it mixes", tap: "on the couch", "?": "unknown", offer: "its time waits for initials", open: "the keyboard is up", "open-lose": "the keyboard is up, out of the ten", kept: "initials in" };   // the last four: an entry's steps
 const pct = (r: Rate) => (r.n ? `${Math.round((100 * r.back) / r.n)}` : "–");
 const n = (x: number) => x.toLocaleString("en-US");
 const when = (ms: number) => new Date(ms).toLocaleString("en-US", { timeZone: "America/Costa_Rica", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false });   // Costa Rica time
