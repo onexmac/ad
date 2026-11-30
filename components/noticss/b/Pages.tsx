@@ -1,12 +1,12 @@
 "use client";
 
-import { memo, useRef, useState, type RefObject } from "react";
+import { Fragment, createRef, memo, useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { categoryName, kindName, translatedFrom, type Edition, type Indicator, type Note, type Subject } from "@/data/noticss/types";
 import { dayMonth, longDate, shortDate } from "@/lib/noticss/format";
 import { Arrow } from "@/components/updatr/Arrow";
 import { SourceLine } from "../Article";
 import { Delta, Sparkline } from "../Figures";
-import type { Card, Suggested } from "./model";
+import { RU, type Card, type Suggested, type Tray } from "./model";
 
 export type Pick = (noteId: string, from: DOMRect) => void;
 
@@ -57,26 +57,217 @@ export const Page = memo(function Page({
       onScroll={onScroll}
       className={`no-scrollbar h-full w-full overscroll-none ${live ? "pointer-events-auto overflow-y-auto" : "pointer-events-none overflow-hidden"}`}
     >
-      {card.type === "figures" ? (
-        <FiguresPage indicators={card.indicators} edition={edition} />
-      ) : card.type === "subject" ? (
-        <SubjectPage
-          subject={card.subject}
-          edition={card.from ?? edition}
-          earlier={!!card.from}
-          suggested={card.suggested}
-          more={card.more}
-          photo={photo}
-          h={h}
-          id={id}
-          onPick={onPick}
-        />
-      ) : (
-        <NotePage note={card.note} subject={card.subject} edition={card.from ?? edition} suggested={card.suggested} photo={photo} h={h} id={id} next={next} />
-      )}
+      <PageBody card={card} edition={edition} photo={photo} h={h} id={id} next={next} onPick={onPick} />
     </div>
   );
 });
+
+/** What a page shows: a storyline's page, one of its notes, or the day's numbers. */
+function PageBody({
+  card,
+  edition,
+  photo,
+  h,
+  id,
+  next,
+  onPick,
+  flow = false,
+}: {
+  card: Card;
+  edition: Edition;
+  photo: RefObject<HTMLDivElement | null>;
+  h: number;
+  id: string;
+  next: string | null;
+  onPick: Pick;
+  /** Another card of its storyline follows (the black between them clears the buttons, not the page). */
+  flow?: boolean;
+}) {
+  if (card.type === "figures") return <FiguresPage indicators={card.indicators} edition={edition} />;
+  if (card.type === "subject")
+    return (
+      <SubjectPage
+        subject={card.subject}
+        edition={card.from ?? edition}
+        earlier={!!card.from}
+        suggested={card.suggested}
+        more={card.more}
+        photo={photo}
+        h={h}
+        id={id}
+        onPick={onPick}
+        flow={flow}
+      />
+    );
+  return <NotePage note={card.note} subject={card.subject} edition={card.from ?? edition} suggested={card.suggested} photo={photo} h={h} id={id} next={next} flow={flow} />;
+}
+
+/**
+ * A card behind the first of its stack. It is only ever seen as the sliver
+ * that peeks above the stack on the tray (open, the first card carries the
+ * whole storyline), so it is drawn as just its picture.
+ */
+export const Peek = memo(function Peek({ card, light }: { card: Card; light: boolean }) {
+  const img = card.type === "subject" ? card.subject.image : card.type === "note" ? card.note.image : null;
+  return (
+    <div className="h-full w-full bg-ground">
+      {img && !light ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={img.src}
+          alt=""
+          draggable={false}
+          className="block w-full object-cover"
+          style={{ height: card.type === "subject" ? "100%" : "52%", filter: "saturate(.92) contrast(1.03)" }}
+        />
+      ) : card.type === "note" ? (
+        <div className="h-[44%] bg-paper" />
+      ) : null}
+    </div>
+  );
+});
+
+/** Between two pages of one storyline: this much black, with the way home in it (px). */
+export const STACK_GAP = 120;
+
+/**
+ * A storyline open: its page and its notes run on in one scroll, each its
+ * own card, black between them. Nothing overlaps and nothing needs a pull:
+ * one card ends, the black goes by with a way home in it (back to the
+ * tray), and the next card comes up under the finger. Only past the last
+ * card does the paper ask for a pull, on to the next storyline.
+ *
+ * It is drawn by the stack's first card. Not being read, it shows the top of
+ * the card the reader was on (the stack's mark), so the tray shows it too.
+ */
+export const StackFlow = memo(function StackFlow({
+  cards,
+  front,
+  last,
+  tray,
+  edition,
+  sec,
+  live,
+  h,
+  light,
+  onPick,
+  onAt,
+  onHome,
+}: {
+  /** The section's cards; the storyline runs from front to last. */
+  cards: Card[];
+  front: number;
+  last: number;
+  tray: Tray;
+  edition: Edition;
+  /** The section's place, for the pages' ids. */
+  sec: number;
+  live: boolean;
+  h: number;
+  light: boolean;
+  onPick: Pick;
+  /** The card in view changed (while being read). */
+  onAt: (card: number) => void;
+  onHome: () => void;
+}) {
+  const scroller = useRef<HTMLDivElement>(null);
+  const members = useRef<(HTMLDivElement | null)[]>([]);
+  const n = last - front + 1;
+  const photos = useMemo(() => Array.from({ length: n }, () => createRef<HTMLDivElement>()), [n]);
+  const at = useRef(-1);
+  const onScroll = () => {
+    const sc = scroller.current;
+    if (!sc) return;
+    const y = sc.scrollTop;
+    // In view: the card across the middle of the screen.
+    const mid = y + sc.clientHeight / 2;
+    let k = 0;
+    members.current.forEach((m, j) => {
+      if (!m) return;
+      const top = m.offsetTop;
+      if (top <= mid) k = j;
+      // Each photo drifts at half speed as its own card scrolls up (Push Pop's depth).
+      const ph = photos[j]?.current;
+      if (ph) ph.style.transform = `translate3d(0, ${Math.min(h, Math.max(0, y - top)) * 0.5}px, 0)`;
+    });
+    if (live && at.current !== front + k) {
+      at.current = front + k;
+      onAt(front + k);
+    }
+  };
+  // Drawn (or drawn again): at the top of the card the reader was on.
+  useLayoutEffect(() => {
+    const sc = scroller.current;
+    if (!sc) return;
+    const mark = Math.min(last, Math.max(front, tray.markOf(tray.slotOf(front))));
+    at.current = live ? mark : -1;
+    sc.scrollTop = members.current[mark - front]?.offsetTop ?? 0;
+    onScroll();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [light]);
+  useEffect(() => {
+    if (!live) at.current = -1;
+  }, [live]);
+
+  if (light) {
+    const c = cards[Math.min(last, Math.max(front, tray.markOf(tray.slotOf(front))))];
+    return (
+      <div className="h-full w-full bg-ground px-6 pt-[55%]">
+        <p className="text-[36px] leading-[1.02] text-ink/80">{titleOf(c)}</p>
+      </div>
+    );
+  }
+  const r = (on: boolean) => (on ? RU : 0);
+  return (
+    <div
+      ref={scroller}
+      data-page={`${sec}-${front}`}
+      onScroll={onScroll}
+      className={`no-scrollbar relative h-full w-full overscroll-none bg-black ${live ? "pointer-events-auto overflow-y-auto" : "pointer-events-none overflow-hidden"}`}
+    >
+      {Array.from({ length: n }, (_, j) => {
+        const i = front + j;
+        const c = cards[i];
+        const nx = cards[i + 1];
+        // Each its own card: rounded where it meets the black (Safari clips a moving photo only by a clip path).
+        const clip = `inset(0 round ${r(j > 0)}px ${r(j > 0)}px ${r(j < n - 1)}px ${r(j < n - 1)}px)`;
+        return (
+          <Fragment key={c.id}>
+            {j > 0 ? <StackGap onHome={onHome} /> : null}
+            <div
+              ref={(el) => {
+                members.current[j] = el;
+              }}
+              data-member={i}
+              className="relative bg-ground"
+              style={{ minHeight: j === n - 1 ? h : undefined, clipPath: clip, WebkitClipPath: clip }}
+            >
+              <PageBody card={c} edition={edition} photo={photos[j]} h={h} id={`${sec}-${i}`} next={nx ? titleOf(nx) : null} onPick={onPick} flow={j < n - 1} />
+            </div>
+          </Fragment>
+        );
+      })}
+    </div>
+  );
+});
+
+/** The black between two cards of a storyline, and in it a hollow button home (back to the tray). */
+function StackGap({ onHome }: { onHome: () => void }) {
+  return (
+    <div className="flex items-center justify-center" style={{ height: STACK_GAP }}>
+      <button
+        type="button"
+        aria-label="Volver a la bandeja"
+        onClick={onHome}
+        className="grid h-12 w-12 place-items-center rounded-full border-[1.5px] border-night-ink text-night-ink active:bg-night-ink/15"
+      >
+        <svg viewBox="0 0 16 16" width="17" height="17" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="square" strokeLinejoin="miter" aria-hidden>
+          <path d="M2.5 7.25L8 2.75l5.5 4.5M4 6.25V13.5h8V6.25M6.75 13.5V10h2.5v3.5" />
+        </svg>
+      </button>
+    </div>
+  );
+}
 
 /**
  * The media slot: today a photo, later a vertical short. Its holder is where a
@@ -122,6 +313,7 @@ function SubjectPage({
   h,
   id,
   onPick,
+  flow,
 }: {
   subject: Subject;
   suggested?: Suggested;
@@ -132,9 +324,10 @@ function SubjectPage({
   h: number;
   id: string;
   onPick: Pick;
+  flow?: boolean;
 }) {
   return (
-    <div className="min-h-full bg-ground pb-[calc(110px+var(--sab))]">
+    <div className={`min-h-full bg-ground ${flow ? "pb-12" : "pb-[calc(110px+var(--sab))]"}`}>
       <div data-head className="relative" style={{ height: h }}>
         {subject.image ? <Media src={subject.image.src} alt={subject.image.alt} photo={photo} h={h} id={id} /> : <div className="absolute inset-0 bg-paper" />}
         <div className={`pointer-events-none absolute inset-0 ${subject.image ? "bg-[linear-gradient(180deg,rgba(0,0,0,0)_30%,rgba(0,0,0,.78)_78%)]" : ""}`} />
@@ -200,6 +393,7 @@ function NotePage({
   h,
   id,
   next,
+  flow,
 }: {
   note: Note;
   suggested?: Suggested;
@@ -209,9 +403,10 @@ function NotePage({
   h: number;
   id: string;
   next: string | null;
+  flow?: boolean;
 }) {
   return (
-    <div className="min-h-full bg-ground pb-[calc(120px+var(--sab))]">
+    <div className={`min-h-full bg-ground ${flow ? "pb-12" : "pb-[calc(120px+var(--sab))]"}`}>
       {note.image ? (
         <Media src={note.image.src} alt={note.image.alt} photo={photo} h={Math.round(h * 0.52)} id={id} />
       ) : (

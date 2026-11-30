@@ -388,15 +388,19 @@ export class Tray {
   /* ---------- stacks: the tray counts storylines, the pages count cards ---------- */
 
   stacks: Stacks = { slot: [], front: [], last: [] };
-  /** The card on top of each stack: its first, until another of its cards was read. */
-  private top = new Map<number, number>();
-  /** Bumped when a stack's top changes, so the cards redraw their order. */
+  /**
+   * Where the reader is in each stack: the card they were on. A stack's first
+   * card carries all of it (open, its pages run on in one scroll), so on the
+   * tray it shows this card's top.
+   */
+  private mark = new Map<number, number>();
+  /** Bumped when the stacks change, so the cards redraw their order. */
   rev = motionValue(0);
 
   setStacks(st: Stacks) {
     if (st.slot.join() === this.stacks.slot.join()) return;
     this.stacks = st;
-    this.top.clear();
+    this.mark.clear();
     this.rev.set(this.rev.get() + 1);
   }
   /** How many stacks (slots) the tray holds. */
@@ -411,24 +415,29 @@ export class Tray {
     if (i >= sl.length) return sl[sl.length - 1] + (i - sl.length + 1);
     return sl[i];
   }
+  /** The card on top of a stack: its first, which carries the whole storyline. */
   topOf(slot: number) {
-    return this.top.get(slot) ?? this.stacks.front[slot] ?? 0;
+    return this.stacks.front[slot] ?? 0;
   }
-  /** Card i is now the one on top of its stack (it was opened, or read). */
-  setTop(i: number) {
-    const sl = this.slotOf(i);
-    if (this.topOf(sl) === i) return;
-    this.top.set(sl, i);
-    this.rev.set(this.rev.get() + 1);
+  /** The card that carries card i (the first of its stack). */
+  carrierOf(i: number) {
+    return this.stacks.front[this.slotOf(i)] ?? i;
+  }
+  /** The first card after card i's stack (the next storyline). */
+  nextOf(i: number) {
+    return (this.stacks.last[this.slotOf(i)] ?? i) + 1;
+  }
+  /** The card the reader was on in a stack (its first, until another was read). */
+  markOf(slot: number) {
+    return this.mark.get(slot) ?? this.topOf(slot);
+  }
+  setMark(i: number) {
+    this.mark.set(this.slotOf(i), i);
   }
   /** Where card i sits in its stack, counted from the top (0 on top). */
   depth(i: number) {
-    const sl = this.slotOf(i);
-    const f = this.stacks.front[sl];
-    const l = this.stacks.last[sl];
-    if (f === undefined || l === undefined) return 0;
-    const len = l - f + 1;
-    return (((i - this.topOf(sl)) % len) + len) % len;
+    const f = this.stacks.front[this.slotOf(i)];
+    return f === undefined ? 0 : Math.max(0, i - f);
   }
   /**
    * The page cursor (in cards) as a place on the row (in stacks): between two
