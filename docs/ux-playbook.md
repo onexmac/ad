@@ -118,7 +118,7 @@ matched; when they differ, Updatr is the newer and better-tested one.
      card, white on the black.
 9. **harmonics: a corner inside a corner is drawn from it** (Eva lingo: the
    sync between pilot and Eva; when Marcos says harmonics, this is it). The
-   first thing to check on any UI. Marcos, 30 Nov: "It's gotta be strong and
+   first thing to check on any UI. Marcos, 29 Nov: "It's gotta be strong and
    you cannot miss it when you are building UIs."
    - **Share the centre.** Near the corner the two arcs are concentric:
      inner = outer − gap. A 12 px card with 4 px padding holds an 8 px corner.
