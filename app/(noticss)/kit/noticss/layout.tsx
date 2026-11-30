@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "@fontsource-variable/newsreader/opsz.css";
 import "@fontsource-variable/newsreader/opsz-italic.css";
+import "@fontsource/gloock/400.css";
 import { fontVars } from "@/lib/fonts";
 import "./globals.css";
 
@@ -13,6 +14,13 @@ const serif = localFont({
     { path: "../../../../node_modules/@fontsource-variable/newsreader/files/newsreader-latin-opsz-italic.woff2", style: "italic" },
   ],
   weight: "200 800",
+});
+
+// The sections' titles: a condensed Didone, upright and high in contrast, the
+// nearest free cut to the Noticss wordmark (tight, narrow, hairline serifs).
+const display = localFont({
+  src: "../../../../node_modules/@fontsource/gloock/files/gloock-latin-400-normal.woff2",
+  weight: "400",
 });
 
 export const metadata: Metadata = {
@@ -35,7 +43,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es" className="h-full antialiased" style={fontVars({ "--font-newsreader": [serif, "Newsreader Variable"] })}>
+    <html lang="es" className="h-full antialiased" style={fontVars({ "--font-newsreader": [serif, "Newsreader Variable"], "--font-gloock": [display, "Gloock"] })}>
       <body data-app className="min-h-full">
         {children}
       </body>

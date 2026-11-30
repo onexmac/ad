@@ -1,10 +1,12 @@
 "use client";
 
+import { useLayoutEffect, useRef } from "react";
 import { motion, type MotionValue } from "motion/react";
 import { slotName, type Edition } from "@/data/noticss/types";
 import { dayMonth, longDate, weekday } from "@/lib/noticss/format";
 import { RainStrip } from "../Figures";
 import { EditionPicker } from "./EditionPicker";
+import { ShotGround, useShot } from "./Shot";
 import { Masthead } from "../Masthead";
 import { Bookmark } from "@/components/updatr/Bookmark";
 import { BOTTOM, S, type SectionDef } from "./model";
@@ -75,20 +77,10 @@ export function Cover({
   const lead = section.lead;
   return (
     <div data-cover={index} className="absolute inset-0 overflow-hidden bg-ink text-paper">
-      {lead?.image ? (
-        <motion.img
-          src={lead.image.src}
-          alt={lead.image.alt}
-          draggable={false}
-          className="absolute inset-y-0 left-[-20%] h-full w-[140%] max-w-none object-cover"
-          style={{ x: photoX, filter: "saturate(.92) contrast(1.04)" }}
-        />
-      ) : null}
+      {lead?.image ? <CoverPhoto image={lead.image} photoX={photoX} filter="saturate(.92) contrast(1.04)" /> : null}
       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,.55)_0%,rgba(0,0,0,.05)_32%,rgba(0,0,0,.1)_45%,rgba(0,0,0,.82)_62%,rgba(0,0,0,.92)_100%)]" />
       <div className="absolute inset-x-0 top-[calc(54px+var(--sat))] px-5">
-        <h2 className="text-[19vw] italic leading-[0.86] tracking-[-0.025em] min-[520px]:text-[98px]" style={{ fontVariationSettings: '"opsz" 72' }}>
-          {section.name}
-        </h2>
+        <SectionTitle name={section.name} className="font-display text-[19vw] leading-[0.9] tracking-[-0.02em] min-[520px]:text-[98px]" />
         {lead ? <p className="mt-4 max-w-[30ch] text-[21px] leading-[1.18]">{lead.title}</p> : null}
         {lead?.image?.credit ? <p className="mt-2 text-[12px] italic text-paper/60">Foto: {lead.image.credit}</p> : null}
       </div>
@@ -131,20 +123,10 @@ function Following({ section, index, count, photoX }: { section: SectionDef; ind
   const topics = (section.current ?? 0) + (section.previous ?? 0);
   return (
     <div data-cover={index} className="absolute inset-0 overflow-hidden bg-ink text-paper">
-      {lead?.image ? (
-        <motion.img
-          src={lead.image.src}
-          alt={lead.image.alt}
-          draggable={false}
-          className="absolute inset-y-0 left-[-20%] h-full w-[140%] max-w-none object-cover"
-          style={{ x: photoX, filter: "saturate(.6) contrast(1.04)" }}
-        />
-      ) : null}
+      {lead?.image ? <CoverPhoto image={lead.image} photoX={photoX} filter="saturate(.6) contrast(1.04)" /> : null}
       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,.62)_0%,rgba(0,0,0,.2)_32%,rgba(0,0,0,.25)_45%,rgba(0,0,0,.85)_62%,rgba(0,0,0,.94)_100%)]" />
       <div className="absolute inset-x-0 top-[calc(54px+var(--sat))] px-5">
-        <h2 className="text-[17vw] italic leading-[0.86] tracking-[-0.025em] min-[520px]:text-[88px]" style={{ fontVariationSettings: '"opsz" 72' }}>
-          Siguiendo
-        </h2>
+        <SectionTitle name="Siguiendo" className="font-display text-[17vw] leading-[0.9] tracking-[-0.02em] min-[520px]:text-[88px]" />
         {topics ? (
           <>
             <p className="mono mt-4 text-paper/75">
@@ -168,5 +150,61 @@ function Following({ section, index, count, photoX }: { section: SectionDef; ind
       </div>
       <SectionLabel name="Siguiendo" sub={topics ? `${section.cards.length} páginas` : "vacío"} index={index} count={count} />
     </div>
+  );
+}
+
+/**
+ * A cover's photo, riding its parallax. Until it is in, the cover shows its
+ * skeleton (the N on blue-grey), the N in the open part between the title and
+ * the tray, under the cover's own shade.
+ */
+function CoverPhoto({ image, photoX, filter }: { image: { src: string; alt: string }; photoX: MotionValue<number>; filter: string }) {
+  const { bind: shotRef, state: shotState, failed: shotFailed, onLoad: shotLoad, onError: shotError, imgClass: shotClass } = useShot(image.src);
+  return (
+    <>
+      <ShotGround state={shotState} at="50% 47%" size={0.22} max={104} />
+      <motion.img
+        ref={shotRef}
+        src={image.src}
+        alt={shotFailed ? "" : image.alt}
+        draggable={false}
+        onLoad={shotLoad}
+        onError={shotError}
+        className={`absolute inset-y-0 left-[-20%] h-full w-[140%] max-w-none object-cover ${shotClass}`}
+        style={{ x: photoX, filter, visibility: shotFailed ? "hidden" : undefined }}
+      />
+    </>
+  );
+}
+
+/**
+ * A section's title, in the display cut (near the wordmark). A one-word title
+ * stays one word, as the wordmark does: never broken by a hyphen, it is set a
+ * little smaller when it would not fit ("Construcción", "Geopolítica"). Titles
+ * of two words wrap between them.
+ */
+function SectionTitle({ name, className }: { name: string; className: string }) {
+  const el = useRef<HTMLHeadingElement>(null);
+  const one = !/\s/.test(name.trim());
+  useLayoutEffect(() => {
+    const h = el.current;
+    if (!h || !one) return;
+    const fit = () => {
+      h.style.fontSize = "";
+      const need = h.scrollWidth;
+      const room = h.clientWidth;
+      if (need > room + 0.5) h.style.fontSize = `${(parseFloat(getComputedStyle(h).fontSize) * room) / need}px`;
+    };
+    fit();
+    // Again once the display cut is in (its fallback measures differently), and on any resize.
+    document.fonts?.ready.then(fit);
+    const ro = new ResizeObserver(fit);
+    ro.observe(h);
+    return () => ro.disconnect();
+  }, [name, one]);
+  return (
+    <h2 ref={el} className={`${className} ${one ? "whitespace-nowrap [hyphens:manual]" : ""}`}>
+      {name}
+    </h2>
   );
 }

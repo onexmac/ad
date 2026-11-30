@@ -298,7 +298,7 @@ function SectionTile({
           ) : null}
           <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-night via-night/55 to-night/10" />
           <div className="pointer-events-none absolute inset-x-3 bottom-[10px]">
-            <p className="text-[19px] leading-[1.1]">{tile.name}</p>
+            <p className="font-display text-[21px] leading-[1.02]">{tile.name}</p>
             <p className="mono mt-[3px] text-night-soft">
               {tile.sub}
               {tile.pinned ? " · fija" : ""}

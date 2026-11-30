@@ -19,6 +19,11 @@
   --sat: env(safe-area-inset-top, 0px);
   --sab: env(safe-area-inset-bottom, 0px);
   --serif: var(--font-newsreader), "Iowan Old Style", "Palatino", Georgia, serif;
+  /* The sections' titles, near the wordmark: a condensed Didone. */
+  --display: var(--font-gloock), "Bodoni 72", Didot, var(--serif);
+  /* A picture's place while it loads, or if it never does: the N, white, on blue-grey. */
+  --shot: #c9d2dc;
+  --shot-mark: #ffffff;
   /* The shared Updatr pieces (strip, home square, held picture) read these. */
   --font-geist-sans: var(--serif);
   --font-geist-mono: var(--serif);
@@ -41,6 +46,9 @@
   --font-sans: var(--serif);
   --font-serif: var(--serif);
   --font-mono: var(--serif);
+  --font-display: var(--display);
+  --color-shot: var(--shot);
+  --color-shot-mark: var(--shot-mark);
 }
 
 html,
@@ -150,5 +158,26 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .nx-jiggle {
     animation: none;
+  }
+}
+
+/* A picture's skeleton (b/Shot.tsx): while it loads, a soft sheen runs across the blue-grey and its N. */
+.nx-shot-loading::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, color-mix(in srgb, var(--shot-mark) 34%, transparent) 50%, transparent 70%);
+  transform: translateX(-100%);
+  animation: nx-sheen 1.4s linear infinite;
+}
+@keyframes nx-sheen {
+  to {
+    transform: translateX(100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nx-shot-loading::after {
+    animation: none;
+    display: none;
   }
 }

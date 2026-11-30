@@ -46,9 +46,9 @@ const page = `<title>Noticss</title>
 <meta name="theme-color" content="#f1ece2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap">
 <style>
-:root { color-scheme: light; --font-newsreader: "Newsreader"; }
+:root { color-scheme: light; --font-newsreader: "Newsreader"; --font-gloock: "Gloock"; }
 html, body { background: #f1ece2; color: #1c1915; }
 body { margin: 0; }
 ${css.replace(/<\/style/g, "<\\/style")}
