@@ -93,9 +93,7 @@ matched; when they differ, Updatr is the newer and better-tested one.
      Characters like ↘ ↗ turn into colour emoji on iOS.
    - The house arrow is a diagonal shaft with a right-angle head
      (`components/updatr/Arrow.tsx`).
-   - Nested radii shrink inward: a container's radius is always bigger than
-     the radius of what it holds (outer = inner + padding is the goal). A
-     round button in a card needs a card radius above the button's.
+   - Nested corners follow harmonics (Principles 9).
 8. **core: centre a shape on its core, not on its box** (Eva lingo; when
    Marcos says core, this is it).
    - The eye centres a shape on its main volume. A flourish (a curl, a tail, a
@@ -118,6 +116,35 @@ matched; when they differ, Updatr is the newer and better-tested one.
      `lib/noticss/wordmark.ts`). The N's body sits on the card's optical
      middle; the curl is left out and runs two thirds of its width off the
      card, white on the black.
+9. **harmonics: a corner inside a corner is drawn from it** (Eva lingo: the
+   sync between pilot and Eva; when Marcos says harmonics, this is it). The
+   first thing to check on any UI. Marcos, 30 Nov: "It's gotta be strong and
+   you cannot miss it when you are building UIs."
+   - **Share the centre.** Near the corner the two arcs are concentric:
+     inner = outer − gap. A 12 px card with 4 px padding holds an 8 px corner.
+   - **Count the border.** The gap is everything between the two edges: the
+     outer border plus the padding. 12 − 1 − 8 = 3.
+   - **The exception.** Concentric alone drives the corner to 0 once the gap
+     reaches the outer radius, and a square corner under a round one reads as
+     broken. So the corner never drops below half the outer radius (6 for a
+     12), climbs back to the element's own radius as the gap grows, reaches it
+     at twice the outer radius (24 for a 12), and keeps its own past that: a
+     button far from the card's corner owes the card nothing.
+   - **A shape that can't change** (a round button, a pill): solve for the
+     outer instead, R = own + gap.
+   - **Never the same radius twice.** One radius on the card and on what it
+     holds is the classic miss: the inner corner bulges and the gap swells
+     at the corner.
+   - Code: `harmonics(R, gap, own)` in `lib/harmonics.ts` (own defaults to
+     R / 2). Inside a vvv frame, `useVvvCorner(dx, dy, own)` applies it on
+     each axis.
+   - Check: list every nesting on the screen (frame → panel → card → key →
+     icon plate) and run each through it. Look at the corners in a 3×
+     screenshot, cropped and enlarged.
+
+| Gap (outer 12, own 12) | 0 | 4 | 6 | 9 | 15 | 20 | 24 | 30 |
+|---|---|---|---|---|---|---|---|---|
+| Inner radius | 12 | 8 | 6 | 6 | 6 | 9.3 | 12 | 12 |
 
 ## Patterns and where they live
 
@@ -308,9 +335,10 @@ matched; when they differ, Updatr is the newer and better-tested one.
   rim doesn't leave a sliver. Before shipping, check every outlined key for an
   `overflow: hidden` ancestor. (Puncheo's bar, `components/puncheo/Footer.tsx`,
   `RIM`.)
-- **Don't put a rounder element inside a less round container.** A 17 px
-  radius button in a 12 px radius card reads as broken. Raise the container's
-  radius or square the element.
+- **Don't break harmonics.** A 17 px radius button tucked into the corner of
+  a 12 px card reads as broken: raise the card to own + gap, or move the
+  button away. The same radius on a card and on what it holds bulges at the
+  corner. (Principles 9.)
 - **Don't let scrolled content vanish into its own background.** Wherever a
   scroll is cut, there has to be some sign of where the content goes as it
   scrolls out. A fixed bar or footer is drawn on the same ground as the list,
@@ -445,20 +473,22 @@ same as a card's).
    - Reveals: `VvvGrow`, which is Noticss A's Grow with
      `useScroll({ container })`.
    - Anything else: `useVvvScroller()` gives you the scroller.
-6. **Radii nest.** The frame's radius must be at least the panels' radius
-   plus the padding between them. The indices use a 32 px frame, 22 px panels and
-   a 6 px gutter.
+6. **Radii nest by harmonics** (Principles 9). A panel in one of the frame's
+   corners takes the frame's radius minus the gutter: 32 − 6 = 26. The
+   indices still use 22 px panels in a 32 px frame with a 6 px gutter, which
+   breaks it (open).
 7. **Corners near the frame's corners follow its curve.** Anything that sits
    close to one of the frame's corners (a key at the end of a bottom bar, a
    card pressed against the top) rounds *that one corner* as the frame's own
    curve drawn inward by its distance from each edge, as if it were a stroke
    inside the frame's line. The rest of its corners keep their own radius.
-   - The corner is `frame radius − distance from the side` across and
-     `frame radius − distance from the top or bottom` up: an elliptical
-     corner, because the two distances are rarely equal.
-   - Code: `useVvvCorner(dx, dy, min)` inside the frame (it reads the frame's
-     radius), or `vvvCorner(radius, dx, dy, min)`. `min` keeps it from going
-     below the element's other corners.
+   - The corner is harmonics on each axis: `frame radius − distance from the
+     side` across and `frame radius − distance from the top or bottom` up,
+     never below half the frame's radius: an elliptical corner, because the
+     two distances are rarely equal.
+   - Code: `useVvvCorner(dx, dy, own)` inside the frame (it reads the frame's
+     radius), or `vvvCorner(radius, dx, dy, own)`. `own` is the element's
+     other corners; far from the corner it goes back to them.
    - vvt has no top curve: only its bottom corners pass the curve on.
    - When the element that sits in the corner changes (a key folds away and
      the next one slides in), the newcomer takes the curve with a short

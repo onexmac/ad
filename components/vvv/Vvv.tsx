@@ -10,6 +10,7 @@ import {
 } from "react";
 import { motion, useScroll, useSpring, useTransform } from "motion/react";
 import { GROW_SPRING } from "@/components/updatr/Grow";
+import { harmonics } from "@/lib/harmonics";
 import { useVvvInset } from "./inset";
 
 /**
@@ -67,7 +68,7 @@ export function Vvv({
   children: ReactNode;
   /** vvs ("short", default) or vvt ("tall"). */
   fit?: VvvFit;
-  /** The frame's corner radius. Keep it ≥ the panels' radius + the padding between. */
+  /** The frame's corner radius. What sits inside follows harmonics (`lib/harmonics.ts`). */
   radius?: number;
   /** Black between the frame and the status bar, and between it and the bottom bar. */
   gutter?: number;
@@ -132,16 +133,18 @@ export function useVvvRadius() {
  *   const c = vvvCorner(28, 12, 8); // "16px 20px"
  *   <button style={{ borderBottomLeftRadius: c }} />
  *
- * `min` keeps the corner from going below the element's other corners.
+ * Each axis follows harmonics (`lib/harmonics.ts`): concentric near the corner,
+ * never below half the frame's radius, back to the element's own radius (`own`,
+ * its other corners) by a distance of twice the frame's.
  */
-export function vvvCorner(radius: number, dx: number, dy: number, min = 0) {
-  return `${Math.max(min, radius - dx)}px ${Math.max(min, radius - dy)}px`;
+export function vvvCorner(radius: number, dx: number, dy: number, own = radius / 2) {
+  return `${harmonics(radius, dx, own)}px ${harmonics(radius, dy, own)}px`;
 }
 
 /** `vvvCorner` with the surrounding frame's radius; undefined outside a frame. */
-export function useVvvCorner(dx: number, dy: number, min = 0) {
+export function useVvvCorner(dx: number, dy: number, own?: number) {
   const radius = useVvvRadius();
-  return radius === null ? undefined : vvvCorner(radius, dx, dy, min);
+  return radius === null ? undefined : vvvCorner(radius, dx, dy, own ?? radius / 2);
 }
 
 /** The frame's scroller: pass it as `container` to anything that reads scroll. */
