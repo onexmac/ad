@@ -1,7 +1,8 @@
 "use client";
 
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { AnimatePresence, animate, motion, motionValue, useMotionValueEvent, useTransform, type MotionValue } from "motion/react";
+import { AnimatePresence, animate, motion, motionValue, useMotionValue, useMotionValueEvent, useTransform, type MotionValue } from "motion/react";
+import { harmonics } from "@/lib/harmonics";
 import { haptic } from "@/lib/histok/haptic";
 import { springs } from "@/lib/histok/springs";
 import type { Edition } from "@/data/noticss/types";
@@ -1647,12 +1648,53 @@ const RowCard = memo(function RowCard({
   // Open, it fills the vvt frame: its top corners go square (the phone's
   // round them), its bottom ones are the frame's.
   const top = useTransform(() => RU * Math.min(1, (1 - v.get()) * 3));
-  const radius = useTransform(() => `${top.get()}px ${top.get()}px ${RU}px ${RU}px`);
+  // The bottom corners are drawn from the frame's (harmonics, on each axis, as vvvCorner does): a card low in
+  // the tray, 16 px over the frame's bottom and near one of its sides, rounds that corner as the frame's curve
+  // drawn inward, not as a small copy of its own. Away from the frame's corners it fades back to its own radius
+  // (fully by twice the frame's radius), so nothing jumps as the cards slide by; open, the gaps are 0 and the
+  // corner is the frame's. Marcos, 29 Nov: harmonics on every listed app.
+  const frame = useRef<HTMLDivElement>(null);
+  const fw = useMotionValue(0);
+  const fh = useMotionValue(0);
+  useLayoutEffect(() => {
+    // The section the cards ride in fills the frame.
+    const sec = frame.current?.parentElement?.parentElement;
+    if (!sec) return;
+    const measure = () => {
+      fw.set(sec.clientWidth);
+      fh.set(sec.clientHeight);
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(sec);
+    return () => ro.disconnect();
+  }, [fw, fh]);
+  const bottomCorner = (right: boolean): [number, number] => {
+    const k = scale.get();
+    const W0 = fw.get();
+    const H0 = fh.get();
+    if (!W0 || !H0 || k <= 0) return [RU, RU];
+    const own = RU * k; // its own corner, as drawn
+    const gx = Math.max(0, right ? W0 - (x.get() + w * k) : x.get());
+    const gy = Math.max(0, H0 - (y.get() + h * k));
+    const fade = (g: number) => Math.min(1, Math.max(0, (2 * FRAME_R - g) / (0.5 * FRAME_R)));
+    const f = Math.min(fade(gx), fade(gy));
+    const rx = own + (harmonics(FRAME_R, gx, own) - own) * f;
+    const ry = own + (harmonics(FRAME_R, gy, own) - own) * f;
+    return [rx / k, ry / k];
+  };
+  const radius = useTransform(() => {
+    const t = top.get();
+    const [lx, ly] = bottomCorner(false);
+    const [rx, ry] = bottomCorner(true);
+    return `${t}px ${t}px ${rx}px ${lx}px / ${t}px ${t}px ${ry}px ${ly}px`;
+  });
   const clipPath = useTransform(() => `inset(0px 0px ${Math.max(0, o.clip.get())}px 0px round ${radius.get()})`);
   // The frame's shadow, except while the page grows out of a row (its window is smaller).
   const boxShadow = useTransform(o.clip, (b) => (b > 0.5 ? "none" : "0 10px 40px rgba(0,0,0,.35)"));
   return (
     <motion.div
+      ref={frame}
       className="absolute left-0 top-0"
       style={{
         width: w,
