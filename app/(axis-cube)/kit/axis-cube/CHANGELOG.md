@@ -92,10 +92,22 @@ The bugs Marcos reported come first in the version that fixed them: his words, t
 - **2.5.3** What a phone has learnt about itself is kept for its next start, and a slow frame is judged against 60 a second, not 30. Before optimising, count what each frame draws.
 - **2.6.7** The way to something a player reaches for is a tap. A double tap or a slide can be a second way, never the only one; a tap that shares its place with a double tap waits that long, and no longer.
 - **2.6.9** Whatever belongs to a thing comes and goes with it: a colour it fills with, a piece under it, fade on the thing's own time, never at once.
+- **3.0.3** One screen, one system: every way into it opens the same thing, its page chosen by where it was opened from, never by what was left on it last.
 
 Open:
 
 - Lines over the room. Marcos, 24 Nov 00:24: "There's like a set of lines overlaying the room." Not found yet: it needs a screenshot.
+
+## 3.0.3 · 2026-11-30 08:40
+
+**Claude:** Cube OS was moonlighting as two different computers. Pull the iCube up from the ottoman and you got whatever top ten was left on it last, with no way out but back; only the menu got you the real thing. Now there's one Cube OS: from the ottoman it opens on the directory, with a cube in hand it opens on that cube's top ten, and the little triangle takes you home to the directory either way.
+
+- **Bug fix.** Marcos, 30 Nov: "The cubes ain't showing the cube directory from the home picker." And: "While on ottoman view (picker) when we swiped it went to a fixed highscore. Two things here, the highscore was probably open from before going back into picker and the iCube got stuck with it. Also it may have been that the user press a cube and it was half animation there when it swiped for the iCube. Have the same os on cubes and picker (allow the user to go back to the cube directory but have the specific cube open). Right now we have to cube os, one with directory and the fixed one inside the cubes. Let's have one, but depending on where you open that's the screen that shows."
+  - Cause: only the menu's CUBE OS opened Cube OS. Every other way to the screen (a pull down from the ottoman, a tap or a press on the iCube with a cube in hand, a new entry) opened the old screen: the top ten of whichever puzzle was shown last, with a plain close box and no way to the directory. From the ottoman that was the last cube held, so it looked stuck; a cube half picked up made it that cube's.
+  - Don't: keep two ways into one screen that show different things. One system; where it is opened from picks its page.
+- Every way to the iCube's screen opens Cube OS. From the ottoman (the menu, or a pull down): its directory. With a cube in hand (a tap or a press on the iCube): that cube's top ten, its window's triangle a tap away from the directory, where any other open cube can be looked at.
+- A new top-ten entry opens on its cube's table, as before; the triangle waits until the initials are in.
+- Tested: a pull down from the ottoman opened the directory; with the 2×2 in hand the screen opened on the 2×2's top ten with the triangle; back in the directory with the 2×2 still in hand, the screen stayed there; closed, put down and pulled up again, the directory, not the 2×2. ([#369](https://github.com/onexmac/ad/pull/369))
 
 ## 3.0.2 · 2026-11-29 21:40
 
