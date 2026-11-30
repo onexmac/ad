@@ -101,6 +101,18 @@ Open:
 
 - Lines over the room. Marcos, 24 Nov 00:24: "There's like a set of lines overlaying the room." Not found yet: it needs a screenshot.
 
+## 3.1.2 · 2026-11-30 14:28
+
+**Claude:** The control knobs were painted on. Turn them all the way and the cube shrugged. Now they're wired to something: momentum at zero means zero, and the cube stops dead on the next flip however hard you throw it.
+
+Asked by Marcos, 30 Nov: "The control settings. The adjustments don't change that much. […] Our current setup will be 30 sensitivity. 50 momentum. 70 turn force. After that user should be able to reduce them to actually have the cube with no momentum and strong snap so the cube cannot turn more than one flip regardless of the flip force. That's the goal."
+
+- The feel as it was now reads sensitivity 30%, momentum 50%, turn force 70%. Nothing changes until a control is moved, and RESET goes back there.
+- Each control goes far enough to be felt: sensitivity from 0.4× to 3× as much turn for the same slide; turn force from next to nothing to 1.8× the carry; momentum up to three times the coast.
+- Under 50%, momentum caps how far a fling can carry past where the finger let go. The cap is one flip below 10%, and one more for every 10% after that. The snap onto the flip gets firmer as it goes down, with hardly a bounce. At 0% there's no coasting at all: let go and it snaps, at most one flip on, however hard the flick. The rings work the same way, by quarters.
+- Everyone starts at the new numbers. No player had changed theirs in the last 30 days, so nobody loses a setting.
+- Tested with hard flings in a browser. At the new starting point every fling lands exactly where it used to (5, 14 and 32 quarters on the rings; 3 and 6 flips). At momentum 0 every ring fling lands one quarter, with no overshoot. At 20 it's 3, and at 100 it's 15, 41 and 94. At turn force 0 a flip goes only as far as the finger took it, and at 100 it carries 5 and 10. ([#381](https://github.com/onexmac/ad/pull/381))
+
 ## 3.0.9 · 2026-11-30 14:16
 
 **Claude:** The bee has moved into the attic. She now hangs out in the upper left, across from READY, and when you press her she drops down instead of flying up. Bees don't usually work like that. This one does.
