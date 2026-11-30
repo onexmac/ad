@@ -97,10 +97,34 @@ The bugs Marcos reported come first in the version that fixed them: his words, t
 - **3.0.6** What a tap opens comes in with the app, never on the tap: a file fetched late can be offline or gone, and one that fails stays failed.
 - **3.0.8** What a player has earned is written down the moment it exists, and let go only once it is safe somewhere else: no gesture, closed app or lost signal takes it.
 - **3.1.3** Give up sharpness only for what it buys: a smaller picture that doesn't bring a steady rate is worse on both counts. Check the telemetry's resolution per phone, not only its frame times.
+- **3.1.4** A blur behind something sharp never eats into its edge: the mix of sharp and blurred is judged by the nearest depth, and only what is nearer spills.
+- **3.1.6** A lens effect is checked at every size it takes, not only its widest; and what the player looks at (the cubes) is kept in focus.
 
 Open:
 
 - Lines over the room. Marcos, 24 Nov 00:24: "There's like a set of lines overlaying the room." Not found yet: it needs a screenshot.
+
+## 3.1.6 · 2026-11-30 16:04
+
+**Claude:** The lens had one setting, "bokeh or nothing". A cube a hair out of focus got the bokeh treatment with almost none of the bokeh, and came out looking like a fax. Small blurs are real blurs now, and the cubes on the ottoman don't need one: they're in focus.
+
+- **Bug fix.** Marcos, 30 Nov, with a screenshot of the Sidebar's ottoman: "Better. But still. Look those wobbly lines"
+  - Cause: the cubes at rest sat a little off the focus, a blur of 1 to 7 pixels. The blur is gathered from 16 samples on a spiral made for the widest blur: one at 1.2 pixels, the next at nearly 8. So any blur in between came out as the half-size picture it was gathered from, and every thin line between stickers came out stepped and wobbly.
+  - Don't: tune a lens effect at its widest only. Check it at every size it takes, and keep what the player is looking at in focus.
+- The blur is gathered on two spirals of eight. The inner one follows each pixel's own blur, filled evenly however small it is. The outer one reaches as wide as before, so what's nearer still spills over.
+- With no cube in hand, every cube resting on the ottoman is in focus, nearest to farthest. Only the room around them goes soft. Picking a cube up fades it back to just that cube in focus.
+- Tested at an iPhone's 3×, in the Sidebar: the Square-1's lines and the 4×4's grid on the ottoman are crisp, where they were stepped and blocky. The room beyond them still melts. ([#383](https://github.com/onexmac/ad/pull/383))
+
+## 3.1.4 · 2026-11-30 16:04
+
+**Claude:** The background had been nibbling the cubes. Wherever a sharp cube met the blurred room, the blur took a bite out of its edge in little steps. It's been told to stay behind the cube, where backgrounds belong.
+
+- **Bug fix.** Marcos, 30 Nov, after 3.1.3: "Still looks like you bite off the edges. Let's dummy test it before launch."
+  - Cause: the last pass mixes the sharp picture with the blurred one, pixel by pixel, by how far each is out of focus. That spread of the blur was gathered at half size and spread outward from the background, so it ate one to three pixels into the edge of the sharp cube in front, in blocky steps. And the depth behind each pixel has one sample where the colour has four, so the cube's smoothed edge pixels were swapped for blurred background in a staircase.
+  - Don't: let a background's blur reach over what is in front of it. Judge each pixel's blur by the nearest depth around it.
+- The mix is judged by the nearest depth around each pixel. An edge pixel of something in focus stays sharp with its smoothing, and the cut to the blur falls a pixel outside it, between background and background.
+- Only something nearer than the focus spreads its blur over its neighbours. A background never does.
+- Tested at an iPhone's 3×: the 2×2's top edge against the blinds dissolved into them before, and is a clean, smoothed line now. ([#383](https://github.com/onexmac/ad/pull/383))
 
 ## 3.1.3 · 2026-11-30 15:38
 
