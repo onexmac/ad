@@ -43,6 +43,7 @@ import {
   mediaOf,
   rubber,
   sectionsOf,
+  stacksOf,
   type Media,
   type SectionDef,
 } from "./b/model";
@@ -64,6 +65,11 @@ type Open = { sec: number; card: number };
 type GalleryState = { sec: number; items: Media[]; start: number; piece: HTMLElement; home: HTMLElement };
 
 const HOLD_MS = 260;
+/** Within a storyline, the next card comes up on this short a push past a page's end (between storylines it takes END_COMMIT). */
+const STACK_COMMIT = 40;
+/** On the tray, each card behind the top of its stack peeks this far above it, and is this much narrower. */
+const PILE_Y = 6;
+const PILE_K = 0.05;
 /** A press this long on a section's title opens the sections overview. */
 const SECTIONS_HOLD_MS = 450;
 /** Open, a page stops this far above the bottom edge: a card, its rounded corners in view. */
@@ -132,6 +138,7 @@ export function PaperB({ editions }: { editions: Edition[] }) {
           trayCache.set(key, t);
         }
         t.setCount(sd.cards.length);
+        t.setStacks(stacksOf(sd.cards));
         return t;
       }),
     [sections, ed, trayCache],
@@ -307,6 +314,7 @@ export function PaperB({ editions }: { editions: Edition[] }) {
       t.fx.set(fx);
     }
     setOpen({ sec: s, card: j });
+    t.setTop(j);
     haptic.complete();
     t.run(t.p, 1, { ...EXPAND, velocity: vp });
     t.run(t.ox, 0, EXPAND);
@@ -315,13 +323,16 @@ export function PaperB({ editions }: { editions: Edition[] }) {
   /** Before a page shrinks: choose where it lands on the tray (in view), from its centre. */
   const prepareCollapse = (s: number, fx = 0.5) => {
     const t = trays[s];
-    const n = sections[s].cards.length;
-    const j = Math.round(t.cur.get());
+    const o = openRef.current;
+    // The open card goes back on top of its stack.
+    const j = o && o.sec === s ? o.card : Math.round(t.cur.get());
     t.cur.set(j);
+    t.setTop(j);
+    const sj = t.slotOf(j);
     const pc = t.posC.get();
     const vis = Math.floor(visible());
-    if (j < pc) t.posC.set(j);
-    else if (j > pc + vis - 1) t.posC.set(Math.min(maxPos(n), Math.max(0, j - vis + 1)));
+    if (sj < pc) t.posC.set(sj);
+    else if (sj > pc + vis - 1) t.posC.set(Math.min(maxPos(t.slots), Math.max(0, sj - vis + 1)));
     t.fx.set(fx);
     return j;
   };
@@ -337,17 +348,34 @@ export function PaperB({ editions }: { editions: Edition[] }) {
     t.run(t.p, 0, { ...COLLAPSE, velocity: vp }, () => toTop(o.sec, j));
   };
 
-  const pageTo = (j: number, v = 0) => {
+  /**
+   * Open, sideways: on to the next or previous storyline (dir ±1), at the card
+   * on top of its stack; dir 0 puts the open page back in place. The cursor
+   * crosses from the edge card of this stack to the facing edge of the next,
+   * the only stretch where the row moves, then sits on the card shown.
+   */
+  const pageStack = (dir: number, v = 0) => {
     const o = openRef.current;
     if (!o) return;
-    const n = sections[o.sec].cards.length;
-    const to = clamp(j, 0, n - 1);
-    if (to !== o.card) haptic.select();
-    const from = o.card;
-    setOpen({ sec: o.sec, card: to });
     const t = trays[o.sec];
-    t.run(t.cur, to, { ...PAGE, velocity: v }, () => {
-      if (from !== to) toTop(o.sec, from);
+    const st = t.stacks;
+    const sl = t.slotOf(o.card);
+    const to = clamp(sl + dir, 0, t.slots - 1);
+    const from = o.card;
+    if (to === sl) {
+      t.run(t.cur, Math.round(t.cur.get()), { ...PAGE, velocity: v }, () => t.cur.jump(o.card));
+      return;
+    }
+    const edge = to > sl ? st.last[sl] : st.front[sl];
+    const via = to > sl ? st.front[to] : st.last[to];
+    const card = t.topOf(to);
+    // From the keyboard the cursor may sit inside the stack: on to its edge first (nothing moves on screen).
+    if (Math.abs(t.cur.get() - edge) >= 1) t.cur.jump(edge);
+    haptic.select();
+    setOpen({ sec: o.sec, card });
+    t.run(t.cur, via, { ...PAGE, velocity: v }, () => {
+      if (via !== card) t.cur.jump(card);
+      toTop(o.sec, from);
     });
   };
 
@@ -382,7 +410,7 @@ export function PaperB({ editions }: { editions: Edition[] }) {
     // The jump underneath, with both pages held where they look to be.
     t.cur.stop();
     t.cur.jump(j);
-    oi.x.jump((j - i) * (w + G));
+    oi.x.jump((t.slotOf(j) - t.slotOf(i)) * (w + G));
     oi.z.jump(1);
     oj.x.jump(from.left - box.left);
     oj.y.jump(from.top - box.top - (H() - C()));
@@ -390,6 +418,7 @@ export function PaperB({ editions }: { editions: Edition[] }) {
     oj.clip.jump(Math.max(0, h - from.height / k0));
     oj.z.jump(5);
     setOpen({ sec: s, card: j });
+    t.setTop(j);
     // The springs start on the next frame: this one mounts the page.
     requestAnimationFrame(() => {
       if (!t.isPending(tr)) return;
@@ -405,7 +434,7 @@ export function PaperB({ editions }: { editions: Edition[] }) {
         // The page we leave recedes a little, from its centre.
         t.run(oi.s, 0.94, POP, done),
         t.run(oi.o, 0.45, POP, done),
-        t.run(oi.x, (j - i) * (w + G) + w * 0.03, POP, done),
+        t.run(oi.x, (t.slotOf(j) - t.slotOf(i)) * (w + G) + w * 0.03, POP, done),
         t.run(oi.y, h * 0.03, POP, done),
       );
     });
@@ -429,12 +458,15 @@ export function PaperB({ editions }: { editions: Edition[] }) {
     });
     const oi = t.override(i);
     const oj = t.override(j);
+    // Where the page we leave sits from the new one: beside it (another storyline), or in the same place (its stack).
+    const off = (t.slotOf(j) - t.slotOf(i)) * (w + G);
     haptic.complete();
     t.cur.stop();
     t.cur.jump(j);
     oj.x.jump(0);
-    oi.x.jump(w + G);
+    oi.x.jump(off);
     setOpen({ sec: s, card: j });
+    t.setTop(j);
     let left = 2;
     const done = () => {
       if (!--left) t.complete(tr);
@@ -460,7 +492,7 @@ export function PaperB({ editions }: { editions: Edition[] }) {
         onUpdate: (k) => {
           const sc = 1 - 0.08 * k;
           oi.s.set(sc);
-          oi.x.set(w + G + (w * (1 - sc)) / 2);
+          oi.x.set(off + (w * (1 - sc)) / 2);
           oi.y.set(y0 + (-h * 0.06 - y0) * k + (h * (1 - sc)) / 2);
           oi.o.set(o0 * Math.pow(1 - k, 1.35));
         },
@@ -553,8 +585,8 @@ export function PaperB({ editions }: { editions: Edition[] }) {
     const cardAt = (x: number) => {
       const t = trays[secRef.current];
       const step = (W() + G) * S;
-      const j = Math.floor(t.posC.get() + (x - PAD) / step);
-      return clamp(j, 0, sections[secRef.current].cards.length - 1);
+      const sl = clamp(Math.floor(t.posC.get() + (x - PAD) / step), 0, Math.max(0, t.slots - 1));
+      return t.topOf(sl);
     };
     const local = (cx: number, cy: number) => {
       const r = el.getBoundingClientRect();
@@ -581,7 +613,6 @@ export function PaperB({ editions }: { editions: Edition[] }) {
     const settleRest = (gg: NonNullable<typeof g>) => {
       const s = secRef.current;
       const t = trays[s];
-      const n = sections[s].cards.length;
       const w = W();
       if (!(gg.zone === "cover" && gg.mode === "x") && Math.abs(secX.get() + s * w) > 0.5) goSection(s);
       const o = openRef.current;
@@ -591,7 +622,7 @@ export function PaperB({ editions }: { editions: Edition[] }) {
         if (gg.mode !== "collapse" && Math.abs(t.ox.get()) > 0.5) t.run(t.ox, 0, EXPAND);
       } else {
         if (!(gg.zone === "tray" && gg.mode === "x")) {
-          const rest = clamp(Math.round(t.posC.get()), 0, maxPos(n));
+          const rest = clamp(Math.round(t.posC.get()), 0, maxPos(t.slots));
           if (Math.abs(t.posC.get() - rest) > 0.001) t.run(t.posC, rest, TRAY);
         }
         if (!(gg.zone === "tray" && gg.mode === "y") && t.p.get() > 0.001) t.run(t.p, 0, COLLAPSE);
@@ -628,7 +659,7 @@ export function PaperB({ editions }: { editions: Edition[] }) {
       const zone: Zone = o ? "page" : sliding ? "cover" : caught || y >= trayTop() - 6 ? "tray" : "cover";
       const step = (w + G) * S;
       const card = caught ? Math.round(t.cur.get()) : zone === "tray" ? cardAt(x) : o?.card ?? Math.round(t.cur.get());
-      const left0 = PAD + (card - t.posC.get()) * step;
+      const left0 = PAD + (t.slotOf(card) - t.posC.get()) * step;
       const sc = sc0;
       const tgt = target as HTMLElement | null;
       const media = o && sc && tgt ? (tgt.closest("[data-media]") as HTMLElement | null) : null;
@@ -713,7 +744,20 @@ export function PaperB({ editions }: { editions: Edition[] }) {
           g.mode = "native";
           return false;
         }
-        if (Math.abs(dx) > Math.abs(dy) && !(g.zone === "tray" && g.pBase > 0)) g.mode = "x";
+        if (Math.abs(dx) > Math.abs(dy) && !(g.zone === "tray" && g.pBase > 0)) {
+          g.mode = "x";
+          // Open, the row moves storyline by storyline: the cursor first sits on
+          // the edge card of this stack facing the swipe (nothing moves on screen).
+          if (g.zone === "page") {
+            const sl = t.slotOf(g.card);
+            const edge = dx < 0 ? t.stacks.last[sl] : t.stacks.front[sl];
+            if (edge !== undefined && Math.abs(t.cur.get() - edge) > 0.001) {
+              t.cur.stop();
+              t.cur.jump(edge);
+            }
+            g.base = t.cur.get();
+          }
+        }
         else if (g.zone === "page") {
           if (dy > 0 && g.atTop) {
             g.mode = "collapse";
@@ -726,7 +770,7 @@ export function PaperB({ editions }: { editions: Edition[] }) {
             setKeep([g.card, g.card + 1]);
             if (next) {
               const oj = t.override(g.card + 1);
-              oj.x.set(-(W() + G));
+              oj.x.set(-(t.slotOf(g.card + 1) - t.slotOf(g.card)) * (W() + G));
               oj.y.set(H());
               oj.z.set(5);
             }
@@ -767,7 +811,7 @@ export function PaperB({ editions }: { editions: Edition[] }) {
         if (g.mode === "x") {
           const step = (w + G) * S;
           let v = g.base - dx / step;
-          const mx = maxPos(n);
+          const mx = maxPos(t.slots);
           // Past the last card the finger pulls the next section in, against
           // friction; back past the first, the previous one, which shows its
           // own end. Past the mark, letting go goes there.
@@ -781,7 +825,7 @@ export function PaperB({ editions }: { editions: Edition[] }) {
             // The previous section comes in showing its last cards: its tray waits at its end.
             if (dir === -1) {
               const pt = trays[s - 1];
-              const pm = maxPos(sections[s - 1].cards.length);
+              const pm = maxPos(trays[s - 1].slots);
               if (Math.abs(pt.posC.get() - pm) > 0.001) pt.posC.jump(pm);
             }
           }
@@ -847,7 +891,8 @@ export function PaperB({ editions }: { editions: Edition[] }) {
         oi.y.set(-lift * 0.4);
         oi.o.set(1 - (0.25 * lift) / END_LIFT_MAX);
         if (sections[s].cards[g.card + 1]) t.override(g.card + 1).y.set(h - lift);
-        const armed = raw >= END_COMMIT && !!sections[s].cards[g.card + 1];
+        const sameStory = t.slotOf(g.card + 1) === t.slotOf(g.card);
+        const armed = raw >= (sameStory ? STACK_COMMIT : END_COMMIT) && !!sections[s].cards[g.card + 1];
         if (armed !== g.armed) {
           g.armed = armed;
           setEndArmed(armed);
@@ -867,7 +912,6 @@ export function PaperB({ editions }: { editions: Edition[] }) {
       const w = W();
       const s = secRef.current;
       const t = trays[s];
-      const n = sections[s].cards.length;
       const dist = Math.hypot(gg.last.x - gg.x0, gg.last.y - gg.y0);
       const quick = performance.now() - gg.t0 < 420;
       if (gg.layer) t.release();
@@ -878,7 +922,7 @@ export function PaperB({ editions }: { editions: Edition[] }) {
       if (gg.mode === "none") {
         const tap = !cancelled && !gg.stopped && !gg.onControl && dist < 10 && quick;
         if (tap && gg.zone === "tray") return expand(gg.card, 0, gg.fx);
-        if (tap && gg.zone === "cover") return expand(clamp(Math.round(t.posC.get()), 0, n - 1));
+        if (tap && gg.zone === "cover") return expand(t.topOf(clamp(Math.round(t.posC.get()), 0, Math.max(0, t.slots - 1))));
         if (tap && gg.media) return openGallery(gg.media);
         return;
       }
@@ -901,17 +945,17 @@ export function PaperB({ editions }: { editions: Edition[] }) {
             // Past the mark: on to that section, carried by the finger's speed.
             if (!cancelled && gg.armed) {
               const back = t.posC.get() < 0;
-              t.run(t.posC, back ? 0 : maxPos(n), TRAY);
+              t.run(t.posC, back ? 0 : maxPos(t.slots), TRAY);
               haptic.complete();
               return goSection(back ? s - 1 : s + 1, back ? Math.max(vx, 0) : Math.min(vx, 0));
             }
           }
           // Momentum carries the tray (iOS's deceleration), then it lands on a card.
           const projected = t.posC.get() - (vx * GLIDE.power) / step;
-          const to = clamp(Math.round(projected), 0, maxPos(n));
+          const to = clamp(Math.round(projected), 0, maxPos(t.slots));
           if (Math.round(to) !== Math.round(gg.base)) haptic.select();
           // Momentum: the tray glides on and decelerates, then lands on a card.
-          t.glide(t.posC, -vx / step, 0, maxPos(n));
+          t.glide(t.posC, -vx / step, 0, maxPos(t.slots));
           return;
         }
         const vp = -vy / travel(gg.fy);
@@ -936,10 +980,10 @@ export function PaperB({ editions }: { editions: Edition[] }) {
       }
       if (gg.mode === "x" && o) {
         const dx = gg.last.x - gg.x0;
-        let to = o.card;
-        if (!cancelled && (dx < -w * 0.18 || vx < -320)) to += 1;
-        else if (!cancelled && (dx > w * 0.18 || vx > 320)) to -= 1;
-        return pageTo(to, -vx / (w + G));
+        let dir = 0;
+        if (!cancelled && (dx < -w * 0.18 || vx < -320)) dir = 1;
+        else if (!cancelled && (dx > w * 0.18 || vx > 320)) dir = -1;
+        return pageStack(dir, -vx / (w + G));
       }
       if (gg.mode === "collapse") {
         const vp = -vy / travel(gg.fy);
@@ -1050,10 +1094,10 @@ export function PaperB({ editions }: { editions: Edition[] }) {
       const n = sections[s].cards.length;
       const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
       if (e.key === "Escape" && o) collapse();
-      else if (step && o) pageTo(o.card + step);
+      else if (step && o) pageStack(step);
       else if (step && e.shiftKey) goSection(s + step);
-      else if (step) t.run(t.posC, clamp(Math.round(t.posC.get()) + step, 0, maxPos(n)), TRAY);
-      else if (e.key === "Enter" && !o) expand(Math.round(t.posC.get()));
+      else if (step) t.run(t.posC, clamp(Math.round(t.posC.get()) + step, 0, maxPos(t.slots)), TRAY);
+      else if (e.key === "Enter" && !o && n) expand(t.topOf(clamp(Math.round(t.posC.get()), 0, t.slots - 1)));
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -1498,6 +1542,7 @@ export function PaperB({ editions }: { editions: Edition[] }) {
             if (!o || card === o.card) return;
             const t = trays[gallery.sec];
             t.cur.set(card);
+            t.setTop(card);
             toTop(gallery.sec, o.card);
             setOpen({ sec: gallery.sec, card });
             toTop(gallery.sec, card);
@@ -1576,7 +1621,13 @@ function SectionScreen({
     const vt = posC.getVelocity();
     const lc = Math.ceil(Math.abs(vc) * 0.15);
     const lt = Math.ceil(Math.abs(vt) * 0.15);
-    return [c - 2 - (vc < 0 ? lc : 0), c + 2 + (vc > 0 ? lc : 0), t - 1 - (vt < 0 ? lt : 0), t + 4 + (vt > 0 ? lt : 0)];
+    // The tray's window is in stacks; drawn are all the cards of the stacks in it.
+    const st = tray.stacks;
+    const sLo = Math.max(0, t - 1 - (vt < 0 ? lt : 0));
+    const sHi = Math.min(st.front.length - 1, t + 4 + (vt > 0 ? lt : 0));
+    const tLo = st.front[sLo] ?? sLo;
+    const tHi = st.last[sHi] ?? sHi;
+    return [c - 3 - (vc < 0 ? lc : 0), c + 3 + (vc > 0 ? lc : 0), tLo, tHi];
   };
   const [win, setWin] = useState<[number, number, number, number]>([-2, 2, -1, 4]);
   const syncWin = () => {
@@ -1626,6 +1677,10 @@ function SectionScreen({
  * sits where the tray put it, plus the finger's drift, and grows from the
  * grabbed point (fx); each other card keeps its place beside it at its own
  * openness, so a card still low on the thread is smaller and further down.
+ *
+ * Places are counted in stacks (a storyline's cards share one): on the tray
+ * the cards behind the top of their stack peek above it, a little narrower;
+ * open, they sit right behind the page in view, under it.
  */
 const RowCard = memo(function RowCard({
   tray,
@@ -1653,25 +1708,41 @@ const RowCard = memo(function RowCard({
 }) {
   const o = tray.override(i);
   const v = tray.pi(i);
-  const { posC, cur, ox, fx } = tray;
+  const { posC, cur, ox, fx, rev } = tray;
+  /** Depth in its stack (0 on top), counted only as far as it shows on the tray. */
+  const pile = () => {
+    rev.get();
+    return Math.min(2, tray.depth(i));
+  };
   const x = useTransform(() => {
     const t = v.get();
     const kk = S + (1 - S) * t;
     const ww = W.get();
-    const a = cur.get();
+    const a = tray.slotAt(cur.get());
     const left0 = PAD + (a - posC.get()) * (ww + G) * S;
     const L = (left0 + fx.get() * ww * S + ox.get() - fx.get() * ww * kk) * (1 - t);
-    return L + (i - a) * (ww + G) * kk + o.x.get();
+    // Behind the top of its stack, on the tray: narrower, still centred.
+    const inset = (ww * kk * PILE_K * pile() * (1 - t)) / 2;
+    return L + (tray.slotOf(i) - a) * (ww + G) * kk + inset + o.x.get();
   });
   const y = useTransform(() => {
     const t = v.get();
     const kk = S + (1 - S) * t;
-    // Anchored to the bottom on the tray; open, a page fills the frame.
-    return H.get() - B.get() * (1 - t) - C.get() * kk + o.y.get();
+    // Anchored to the bottom on the tray; open, a page fills the frame. Behind the top of its stack, it peeks above.
+    return H.get() - B.get() * (1 - t) - C.get() * kk - PILE_Y * pile() * (1 - t) + o.y.get();
   });
-  const scale = useTransform(() => (S + (1 - S) * v.get()) * o.s.get());
-  // The card in focus on top, then outward; an override can lift a card above.
-  const zIndex = useTransform(() => 100 - Math.min(90, Math.round(Math.abs(i - cur.get()))) + o.z.get());
+  const scale = useTransform(() => (S + (1 - S) * v.get()) * o.s.get() * (1 - PILE_K * pile() * (1 - v.get())));
+  // The card in focus on top, then outward; in a stack, its top first; an override can lift a card above.
+  const zIndex = useTransform(() => {
+    rev.get();
+    const far = Math.min(22, Math.round(Math.abs(tray.slotOf(i) - tray.slotAt(cur.get()))));
+    return 100 - far * 4 - Math.min(3, tray.depth(i)) + o.z.get();
+  });
+  // Deeper than the pile shows, a card waits out of sight on the tray.
+  const opacity = useTransform(() => {
+    rev.get();
+    return o.o.get() * (tray.depth(i) > 2 ? v.get() : 1);
+  });
   // The page is clipped to its rounded frame by a clip path, always: Safari
   // does not clip a composited child (the page's scroller, the photo) to a
   // parent's border radius with overflow alone, and the square page showed.
@@ -1733,7 +1804,7 @@ const RowCard = memo(function RowCard({
         x,
         y,
         scale,
-        opacity: o.o,
+        opacity,
         zIndex,
         originX: 0,
         originY: 0,

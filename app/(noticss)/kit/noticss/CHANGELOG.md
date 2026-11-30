@@ -25,6 +25,19 @@ Each entry gives the date and time in Costa Rica, the commit, and the pull reque
 
 Open: none on record.
 
+## 1.0.7 · 2026-11-29 22:35
+
+**Claude:** Stories now come in decks. Each storyline is one pile on the tray, and inside it the next card is a short push away, no long pull. Tested on the Subway pile at Negocios, which now holds all three of its notes.
+
+Asked by Marcos, 29 Nov: "Also be smart about the news, group them if they are the same topic, dunno let's try stack them begin while on section, once open after you finish scrolling the first one you get a black bg and the next one pops (no long swipe require for same subject news). Let's try it on the subway articles you had at negocios."
+
+- On the tray, a storyline's cards (its page and its notes) are one stack in one slot, where before each was a card of its own in the row. The card on top is in front; the next two peek behind it, 6 px above each other and 5% narrower each; any deeper wait out of sight. AR Holdings at Negocios (its page and its notes on its staff, its 82 Subway restaurants and its 2027 openings) is one pile, where it was four cards.
+- Open, the stack's cards sit behind the page in view.
+  - Within a storyline: at the end of a page, a short push (40 px) brings its next card up over the dark, the one you just read sinking back. Before, that took the full end pull (120 px), as it still does between storylines.
+  - Sideways, a swipe goes storyline to storyline, to the card on top of the next stack, where before it went card by card through the notes.
+- The card read last stays on top of its stack when the page folds back into the tray, so the pile shows where you left it; coming back sideways to a storyline opens it there too.
+- "On past the last article" (1.0.4) now means past the last storyline: there a swipe goes on to the next section. ([#371](https://github.com/onexmac/ad/pull/371))
+
 ## 1.0.4 · 2026-11-29 22:23
 
 **Claude:** Finished a section mid-read? Keep swiping. The last article now steps aside for the next section's cover instead of bouncing you back, so the paper reads straight through.
