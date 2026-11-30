@@ -11,7 +11,7 @@
   create or suggest new repositories for apps.
 - Deploys happen through Vercel's GitHub integration on push to `main`. Do not
   deploy with the Vercel CLI or a token.
-- Publishing mode, `sim` or `launch`. Before the first build of a session that
+- Publishing mode, `sim`, `launch` or `unison`. Before the first build of a session that
   works on an app, if Marcos hasn't said, ask him once: sim or launch? Suggest
   `sim` for a new app and `launch` for one already live, more so when the
   session comes from desktop (`get_session` origin `desktop_app`).
@@ -20,6 +20,9 @@
   - `launch`: every iteration ships to `main` (branch → PR → merge, without
     waiting to be asked) and he gets the portal link,
     `https://magi0s.vercel.app/<section>/<slug>`. An artifact only if he asks.
+  - `unison` (Eva lingo: the two pilots in perfect sync, episode 9): both at
+    once. Every iteration ships to `main` as in `launch` and is shown as an
+    artifact as in `sim`, built from the same commit; he gets both links.
   - Links at the end: links to a published app or an artifact go at the end
     of the message, after the explanation, never at the top, so Marcos doesn't
     scroll up after each push. Not necessarily the literal last line; a short
@@ -46,9 +49,9 @@
     its version in a quiet place and opens the list of changes from it, read
     from the same file. The whole system, with the shared reader
     (`lib/changelog.ts`) and how an app shows it: `docs/changelog.md`.
-  - He can set it in his first message (`eva sim …`, `eva launch …`) and switch
-    any time by typing `sim` or `launch`; `launch` mid-session also ships what
-    is there now.
+  - He can set it in his first message (`eva sim …`, `eva launch …`,
+    `eva unison …`) and switch any time by typing the word; `launch` or
+    `unison` mid-session also ships what is there now.
   - Never a Vercel branch preview (it sits behind a Vercel login), never
     screenshots instead of the artifact or the link. The only stop before
     `main` is the first rule above: secrets or content from `magi`.
@@ -99,6 +102,9 @@
   - **push all**: Sidebar → the app. One push to `main`, and its changelog
     entry, usually a version Marcos names. Bench tools and the Sidebar's own
     start stay behind.
+  - **dummy** (the Dummy System): build both labs, Sidecar and Sidebar, from
+    the branch as it stands and publish them as artifacts. Nothing goes to
+    magi0s.
   - The Cubes is the worked case (Side-B was the Sidecar's old name):
     `node scripts/axis-cube/artifact/build.mjs <out> a sidecar|sidebar`.
     The Sidecar opens on How to Play and the Axis Cube's last turn; a tap on
@@ -106,7 +112,8 @@
     mixed, with every puzzle open.
 - **dogma** (Eva lingo; Central Dogma, where NERV keeps what matters): when
   Marcos writes dogma as an order (alone, or opening or closing a message)
-  with a new rule, guideline or lesson, or about what he just said, Claude
+  with a new rule, guideline, lesson or system to put in place, or about what
+  he just said, Claude
   picks where it lives and writes it there without asking; the word is the
   yes. In this repo: a rule for every app → this file, short, with its detail
   in `docs/ux-playbook.md` or the doc it belongs to; one app's lesson → that
