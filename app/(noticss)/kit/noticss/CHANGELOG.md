@@ -38,7 +38,7 @@ Open: none on record.
 - The count, the like, the bookmark and Fuente speak for the card in view (the one across the middle of the screen), and change as it scrolls by.
 - A note picked from the storyline's list now scrolls down to that note, where before it popped out of the list over the page.
 - Folding back, the storyline rewinds to the top of the card you were on as it shrinks, so the pile on the tray shows that card, and opening it again brings you back there. Before, the card read last went on top of the pile.
-- Past the last card of a storyline nothing changed: the full end pull (120 px) brings the next storyline up, and sideways still goes storyline to storyline. ([#PR](https://github.com/onexmac/ad/pull/PR))
+- Past the last card of a storyline nothing changed: the full end pull (120 px) brings the next storyline up, and sideways still goes storyline to storyline. ([#372](https://github.com/onexmac/ad/pull/372))
 
 ## 1.0.7 · 2026-11-29 22:35
 
