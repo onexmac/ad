@@ -17,7 +17,8 @@
  *   harmonics(12, 1 + 8)   // 6: never below half
  *   harmonics(12, 24, 12)  // 12: far enough, its own
  *
- * When the inner shape can't change (a round button), solve for the outer:
+ * A circle or pill is already as round as it gets: it is fine when its radius is at least this (rounder reads
+ * well); only a smaller one looks off (Marcos, 29 Nov). Then move it, make it taller, or solve for the outer:
  * R = own + gap.
  */
 export function harmonics(R: number, gap: number, own = R / 2): number {

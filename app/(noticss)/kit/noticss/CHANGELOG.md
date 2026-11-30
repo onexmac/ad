@@ -25,6 +25,16 @@ Each entry gives the date and time in Costa Rica, the commit, and the pull reque
 
 Open: none on record.
 
+## 1.0.3 · 2026-11-29 21:45
+
+**Claude:** The cards in the tray now round their bottom corners with the frame, like stones set in a ring, instead of sitting in its corner like a smaller copy of themselves.
+
+Asked by Marcos, 29 Nov 21:31: "Check harmonics levels of all listed magi0s apps." Then: "Circle of pill are ok as long as the outer radius is bigger than the radius it should be. When is smaller is when it looks really off. [...] Fix the rest"
+
+- A card low in the tray, 16 px over the frame's bottom and near one of its sides, now draws that bottom corner from the frame's curve (harmonics, on each axis): the leftmost card's bottom-left is 30 × 28 px as drawn, where it was 17.6, its own corner shrunk with the card.
+- Away from the frame's corners it fades back to its own radius by twice the frame's radius (88 px), so nothing jumps as the cards slide by. Open, the gaps are 0 and the corner is the frame's 44, as before.
+- Shipped in the same push as harmonics fixes on the indices, pad01, pad03 and MAQ02. ([#369](https://github.com/onexmac/ad/pull/369))
+
 ## 1.0.2 · 2026-11-29 16:10
 
 **Claude:** The paper is round now. Keep going past the last section and Titulares slides back in from the right, like turning the last page of the Sunday paper and finding the front page again.

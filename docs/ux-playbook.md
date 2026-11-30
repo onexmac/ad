@@ -135,12 +135,22 @@ matched; when they differ, Updatr is the newer and better-tested one.
    - **Never the same radius twice.** One radius on the card and on what it
      holds is the classic miss: the inner corner bulges and the gap swells
      at the corner.
+   - **Circles and pills.** A shape that is already as round as it gets (a
+     circle, a pill) is fine when its radius is at least what harmonics asks:
+     rounder reads well. Only a smaller radius looks off, and then move it
+     further from the corner, make it taller, or solve for the outer:
+     R = own + gap. Marcos, 29 Nov: "Circle of pill are ok as long as the
+     outer radius is bigger than the radius it should be. When is smaller is
+     when it looks really off."
    - Code: `harmonics(R, gap, own)` in `lib/harmonics.ts` (own defaults to
      R / 2). Inside a vvv frame, `useVvvCorner(dx, dy, own)` applies it on
      each axis.
    - Check: list every nesting on the screen (frame → panel → card → key →
      icon plate) and run each through it. Look at the corners in a 3×
-     screenshot, cropped and enlarged.
+     screenshot, cropped and enlarged. `node scripts/harmonics/audit.mjs`
+     measures every listed app on magi0s (or `audit.mjs <base> <paths…>`, a
+     local build), first screen and four screens down, and prints a level per
+     app and every miss; it exits non-zero on a miss.
 
 | Gap (outer 12, own 12) | 0 | 4 | 6 | 9 | 15 | 20 | 24 | 30 |
 |---|---|---|---|---|---|---|---|---|
@@ -474,9 +484,10 @@ same as a card's).
      `useScroll({ container })`.
    - Anything else: `useVvvScroller()` gives you the scroller.
 6. **Radii nest by harmonics** (Principles 9). A panel in one of the frame's
-   corners takes the frame's radius minus the gutter: 32 − 6 = 26. The
-   indices still use 22 px panels in a 32 px frame with a 6 px gutter, which
-   breaks it (open).
+   corners takes the frame's radius minus the gutter, or, when every panel
+   keeps one radius, the frame is that radius plus the gutter: the indices'
+   22 px panels on a 6 px gutter sit in a 28 px frame (it was 32 until 29 Nov,
+   which broke it).
 7. **Corners near the frame's corners follow its curve.** Anything that sits
    close to one of the frame's corners (a key at the end of a bottom bar, a
    card pressed against the top) rounds *that one corner* as the frame's own
@@ -504,7 +515,7 @@ same as a card's).
 
 | Value | The indices |
 |---|---|
-| Frame radius | 32 px |
+| Frame radius | 28 px (22 + 6) |
 | Gutter (frame to bars, panel to panel) | 6 px |
 | Panel radius | 22 px |
 | Beyond the frame | `#000`, always |

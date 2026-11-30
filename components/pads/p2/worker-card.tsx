@@ -201,7 +201,7 @@ function ToggleButton({
       }}
       whileTap={{ scale: 0.94 }}
       transition={springs.snappy}
-      className="flex h-12 w-16 items-center justify-center rounded-md bg-black text-white"
+      className="flex h-12 w-16 items-center justify-center rounded-sm bg-black text-white"
       aria-label={expanded ? "Colapsar" : "Expandir"}
     >
       {expanded ? (

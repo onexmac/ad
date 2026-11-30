@@ -51,7 +51,8 @@ export function TechIndex(props: TechIndexProps) {
   const n = String(apps.length).padStart(2, "0");
 
   return (
-    <Vvs radius={32} maxWidth={460} snap className="bg-deck">
+    <Vvs radius={28} maxWidth={460} snap className="bg-deck">
+      {/* The frame is the panels' radius plus the gutter (22 + 6): harmonics, solved for the outer. */}
       <noscript>
         <style>{"[data-tile]{opacity:1!important;transform:none!important}"}</style>
       </noscript>
