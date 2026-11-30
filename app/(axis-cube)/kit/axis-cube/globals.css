@@ -588,7 +588,7 @@ html.axis-ask-native .axis-gate .ok .instalar, html.axis-ask-hello .axis-gate .o
 .axis.mac {
   --mac-paper: #ebe4d1;
   --bee-yellow: #f2c21b;          /* the bee and its ring */
-  /* the Sidebar's remix show (fx3d.js), built in the room and shaded as anime shades its effects: blue bolts with
+  /* the remix's show (fx3d.js), built in the room and shaded as anime shades its effects: blue bolts with
      white cores and the blue light they throw, orange sparks, a pale flash, teal smears; and smoke in three flat bands
      (lit, half-shade, shade), sooty as the lightning raises it and coming into the light as it goes */
   --fx-bolt: #4f9dff; --fx-core: #ffffff; --fx-glow: #5aa0ff; --fx-spark: #ffa02a; --fx-flash: #fff4c2;
@@ -806,7 +806,7 @@ html.axis-ask-native .axis-gate .ok .instalar, html.axis-ask-hello .axis-gate .o
 .axis.mac .sit-ok.light canvas { filter: var(--mac-letters); }
 .axis.mac .sit-ok.light:active { background: var(--mac-ink); }
 .axis.mac .sit-ok.light:active canvas { filter: none; }
-/* The booklet (Side-B; Instructions, to players): the manual that came in the box (lib/axis-cube/booklet.js). It
+/* The booklet (How to Play, to players; 3.0.0): the manual that came in the box (lib/axis-cube/booklet.js). It
    rises as a full card does and reads top to bottom in one scroll that snaps card by card; its foot, under a line,
    goes a section up or down. Its look is A, Cube OS's own (Marcos's pick of three): a set of tokens, which the drawings
    read too, and its dress for the pieces. First what any look would share. */
