@@ -108,6 +108,18 @@
   and the Dynamic Island shows). Anything near one of the frame's corners
   rounds that corner as the frame's curve drawn inward by its distance from
   each edge (`useVvvCorner`), never the frame's radius itself.
+- **flap in** (Eva lingo; Marcos, 1 Dec): words arrive as a station's split-flap
+  board shows them. Each character turns through a few others and lands on its
+  own, starting once whatever covered its place has moved past it; leaving, each
+  turns to blank, left to right. Quiet: no sound per flap. The Cubes' Cube OS
+  menu and its button are the worked case (playbook, "Patterns", Flap in).
+- **pixel flip** (Eva lingo; Marcos, 1 Dec): a pixel icon turns inside out a
+  square at a time, each square switching between filled and hollow with no
+  fade, so it ends inverted; the last filled square empties as the hollow one
+  fills, in one step, so the fill looks pushed. Going back, the same steps in
+  reverse. The Cube OS
+  button's cube as a new version flaps in is the worked case (playbook,
+  "Patterns", Pixel flip).
 - **core** (Eva lingo): centre a shape on its core, not its box. The eye
   centres on the main volume, so a flourish (curl, tail, swash, shadow,
   pointer) is left out, but a heavy stroke growing out of one is core; the
