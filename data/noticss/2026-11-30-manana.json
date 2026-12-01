@@ -1,0 +1,2726 @@
+{
+  "schemaVersion": 7,
+  "date": "2026-11-30",
+  "slot": "manana",
+  "number": 12,
+  "generatedAt": "2026-12-01T00:36:52.028Z",
+  "isSample": false,
+  "weather": {
+    "place": "Cartago",
+    "tempC": 19,
+    "maxC": 24,
+    "minC": 17,
+    "code": 51,
+    "condition": "llovizna",
+    "glyph": "rain",
+    "cloudCover": 100,
+    "rainProb": 89,
+    "sunrise": "05:36",
+    "sunset": "17:12",
+    "rainHours": [
+      2,
+      2,
+      1,
+      0,
+      0,
+      0,
+      0,
+      4,
+      9,
+      20,
+      41,
+      66,
+      84,
+      89,
+      87,
+      78,
+      58,
+      32,
+      12,
+      4,
+      3,
+      2,
+      0,
+      0
+    ],
+    "sky": [
+      "#2b4263",
+      "#587394",
+      "#90a4b9",
+      "#c7ccca",
+      "#eadac2"
+    ],
+    "source": {
+      "name": "Open-Meteo",
+      "url": "https://open-meteo.com/",
+      "lang": null
+    }
+  },
+  "indicators": [
+    {
+      "id": "usd_crc",
+      "label": "Dólar",
+      "value": "₡447,41",
+      "delta": 1.53,
+      "unit": "CRC",
+      "note": "venta · BCCR",
+      "series": [
+        445.88,
+        447.41
+      ],
+      "seriesNote": "Tipo de cambio de referencia de venta del BCCR, 27/11 y 30/11/2026 (La Nación y Banco General)"
+    },
+    {
+      "id": "tba",
+      "label": "Tasa Básica",
+      "value": "3,56 %",
+      "delta": 0,
+      "unit": "%",
+      "note": "BCCR",
+      "series": [
+        3.56,
+        3.55,
+        3.56,
+        3.56
+      ],
+      "seriesNote": "Comunicados del BCCR: valor previo al 5/11, 5/11, 12/11 y 26/11/2026; falta la semana del 19/11"
+    },
+    {
+      "id": "contenedor",
+      "label": "Contenedor",
+      "value": "US$4.032",
+      "delta": -144,
+      "unit": "USD/40ft",
+      "note": "Drewry WCI",
+      "series": [
+        4389,
+        4305,
+        4176,
+        4032
+      ],
+      "seriesNote": "Drewry WCI: 5/11, medición reportada el 15/11 (fecha exacta no indicada), 19/11 y 26/11/2026"
+    },
+    {
+      "id": "cemento",
+      "label": "Cemento",
+      "value": null,
+      "delta": null,
+      "unit": "índice",
+      "note": "INEC",
+      "series": null,
+      "seriesNote": null
+    },
+    {
+      "id": "acero",
+      "label": "Varilla",
+      "value": null,
+      "delta": null,
+      "unit": "índice",
+      "note": "INEC",
+      "series": null,
+      "seriesNote": null
+    }
+  ],
+  "subjects": [
+    {
+      "id": "presupuesto-2027-segundo-debate",
+      "category": "politica",
+      "scope": "cr",
+      "importance": 3,
+      "headline": true,
+      "imageQuery": "Costa Rica Legislative Assembly building",
+      "title": "El oficialismo tumba su propio presupuesto 2027",
+      "synopsis": "El PPSO votó contra el presupuesto de ₡12,419 billones (38 a 15) después de incorporar lo ordenado por la Sala IV, y la Constitución no dice qué pasa ahora. El fondo es quién define el gasto, el Ejecutivo con su mayoría o la Sala, y nadie sabe con cuánto dinero arranca el Estado el 1 de enero. El miércoles 2, Yara Jiménez dirá por resolución qué texto rige.",
+      "image": {
+        "url": "https://img.delfino.cr/wp-content/uploads/2026/11/plenario-a-oscuras-29-noviembre-2026.jpg?w=1536",
+        "color": "https://img.delfino.cr/wp-content/uploads/2026/11/plenario-a-oscuras-29-noviembre-2026.jpg?w=1536",
+        "alt": "El oficialismo tumba su propio presupuesto 2027",
+        "credit": "Delfino"
+      },
+      "snippets": [
+        {
+          "id": "presupuesto-2027-segundo-debate-votacion",
+          "kind": "number",
+          "importance": 3,
+          "published": "2026-11-29",
+          "headline": "Cae por 38 votos contra 15",
+          "body": "En segundo debate solo los 15 diputados presentes de Liberación apoyaron el presupuesto; votaron en contra los 29 del PPSO, el Frente Amplio, la Coalición Agenda Ciudadana y la Unidad Social Cristiana.",
+          "why": "La Constitución no prevé este escenario, según advirtieron hace más de diez años la Procuraduría y la entonces magistrada Nancy Hernández.",
+          "image": {
+            "url": "https://live.staticflickr.com/1091/747112184_04d21fb9ce_b.jpg",
+            "color": "https://live.staticflickr.com/1091/747112184_04d21fb9ce_b.jpg",
+            "alt": "Cae por 38 votos contra 15",
+            "credit": "Archivo · dungodung · flickr · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "presupuesto",
+            "asamblea legislativa"
+          ],
+          "source": {
+            "name": "Delfino",
+            "url": "https://delfino.cr/2026/11/chavismo-rechaza-su-propio-presupuesto-y-enfrenta-al-pais-a-un-vacio-constitucional",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "presupuesto-2027-segundo-debate-villalobos",
+          "kind": "quote",
+          "importance": 2,
+          "published": "2026-11-29",
+          "headline": "\"No estamos dispuestos a aceptar que gobiernen los magistrados\"",
+          "body": "El diputado José Miguel Villalobos (PPSO) llamó al voto \"una jugada de ajedrez\": primero aprobaron las mociones para cumplir con la Sala y luego votaron en contra.",
+          "why": null,
+          "image": {
+            "url": "https://www.nacion.com/resizer/v2/GKIXDT56O5AYJPUCJO3SGRM24A.JPG?smart=true&auth=bc1b97381c2c5bedac3e26cb2d5fe93a4e7a578cd1cb567011e6d5cb9812a2c0&width=1440",
+            "color": "https://www.nacion.com/resizer/v2/GKIXDT56O5AYJPUCJO3SGRM24A.JPG?smart=true&auth=bc1b97381c2c5bedac3e26cb2d5fe93a4e7a578cd1cb567011e6d5cb9812a2c0&width=1440",
+            "alt": "\"No estamos dispuestos a aceptar que gobiernen los magistrados\"",
+            "credit": "La Nación"
+          },
+          "tags": [
+            "ppso",
+            "sala iv"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/politica/diputados-del-ppso-votan-en-contra-del-presupuesto/ISPWSRK3HFDOVF53C3EKCES6S4/story/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "presupuesto-2027-segundo-debate-monto",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-11-30",
+          "headline": "₡12,419 billones, 3,1% menos que en 2026",
+          "body": "El expediente 25.754 suma unos US$27.970 millones.",
+          "why": null,
+          "image": {
+            "url": "https://www.infobae.com/resizer/v2/SXYTUSL35NCILEAAJSFHCSFYLE.png?auth=760cbbe665a22c25c8c328c94cf507015609b18f8126913185ffb9aab7c93090&smart=true&width=1200&height=630&quality=85",
+            "color": "https://www.infobae.com/resizer/v2/SXYTUSL35NCILEAAJSFHCSFYLE.png?auth=760cbbe665a22c25c8c328c94cf507015609b18f8126913185ffb9aab7c93090&smart=true&width=1200&height=630&quality=85",
+            "alt": "₡12,419 billones, 3,1% menos que en 2026",
+            "credit": "Infobae"
+          },
+          "tags": [
+            "presupuesto",
+            "hacienda"
+          ],
+          "source": {
+            "name": "Infobae",
+            "url": "https://www.infobae.com/costa-rica/2026/11/30/partido-de-laura-fernandez-rechaza-su-propio-presupuesto-para-2027-y-deja-a-costa-rica-ante-una-incertidumbre-constitucional/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "presupuesto-2027-segundo-debate-resolucion",
+          "kind": "event",
+          "importance": 3,
+          "published": "2026-11-30",
+          "headline": "Miércoles 2: Yara Jiménez decide qué texto rige",
+          "body": "La presidenta legislativa definirá por resolución cuál versión se publica; el expresidente legislativo Henry Mora dice que hay tres opciones y que cualquiera debe incluir lo que ya dijo la Sala.",
+          "why": "En 2014 la Sala IV anuló una resolución similar de Henry Mora que daba por aprobado el presupuesto.",
+          "image": {
+            "url": "https://images.hoy.cr/wp-content/uploads/2026/06/Yara-Jimenez-directorio.jpeg",
+            "color": "https://images.hoy.cr/wp-content/uploads/2026/06/Yara-Jimenez-directorio.jpeg",
+            "alt": "Miércoles 2: Yara Jiménez decide qué texto rige",
+            "credit": "CRHoy"
+          },
+          "tags": [
+            "presupuesto",
+            "yara jiménez"
+          ],
+          "source": {
+            "name": "CRHoy",
+            "url": "https://crhoy.com/nacionales/diputados-esperan-resolucion-de-yara-jimenez-sobre-futuro-del-presupuesto-nacional/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "presupuesto-2027-segundo-debate-corte",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-11-30",
+          "headline": "La Corte exige publicar sin las normas anuladas",
+          "body": "Patricia Vargas pidió excluir las normas que condicionaban ₡29.843 millones del presupuesto judicial y 2.463 plazas vacantes; si aparecen, \"no podrían surtir efecto\".",
+          "why": null,
+          "image": {
+            "url": "https://www.nacion.com/resizer/v2/N5367VO7FFEETH77SZK66FPHH4.JPG?smart=true&auth=71dc760ac7a89852bb1a1a30cc39b73450b477c1f753856e03ef8bf61124d21c&width=1440",
+            "color": "https://www.nacion.com/resizer/v2/N5367VO7FFEETH77SZK66FPHH4.JPG?smart=true&auth=71dc760ac7a89852bb1a1a30cc39b73450b477c1f753856e03ef8bf61124d21c&width=1440",
+            "alt": "La Corte exige publicar sin las normas anuladas",
+            "credit": "La Nación"
+          },
+          "tags": [
+            "poder judicial",
+            "sala iv"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/politica/patricia-vargas-presidenta-de-la-corte-da-por/CCL4SB44J5EFHD2G3ZVNV2A7DI/story/",
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "crucitas-referendum",
+      "category": "politica",
+      "scope": "cr",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "Crucitas open pit mining Costa Rica",
+      "title": "El referéndum sobre Crucitas entra al Congreso",
+      "synopsis": "El Ejecutivo presentó el expediente 25.931 para consultar en referéndum la minería metálica en Crucitas, con concesiones por subasta y regalías de al menos 5% sobre las ventas brutas. Necesita 29 votos; Yara Jiménez busca 38 para acelerar y el Gobierno apunta a votar entre abril y mayo de 2027. Vigilar si se juntan los votos y la revisión del TSE.",
+      "image": {
+        "url": "https://www.diarioextra.com/wp-content/uploads/social-images/1515339-d29c600feac459c5ef7699bde991d478f298bd2d3a540174872e555a5ee36016.jpg",
+        "color": "https://www.diarioextra.com/wp-content/uploads/social-images/1515339-d29c600feac459c5ef7699bde991d478f298bd2d3a540174872e555a5ee36016.jpg",
+        "alt": "El referéndum sobre Crucitas entra al Congreso",
+        "credit": "Diario Extra"
+      },
+      "snippets": [
+        {
+          "id": "crucitas-referendum-decreto",
+          "kind": "event",
+          "importance": 2,
+          "published": "2026-11-30",
+          "headline": "La solicitud entró el lunes como expediente 25.931",
+          "body": "Laura Fernández y Rodrigo Chaves firmaron el decreto 46007-MP el viernes 27; la consulta incluiría subasta de concesiones, regalías mínimas de 5% y reglas de recuperación ambiental.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3035/3001203196_c029522a48_b.jpg",
+            "color": "https://live.staticflickr.com/3035/3001203196_c029522a48_b.jpg",
+            "alt": "La solicitud entró el lunes como expediente 25.931",
+            "credit": "Archivo · JetPunk.com · flickr · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "crucitas",
+            "minería"
+          ],
+          "source": {
+            "name": "Diario Extra",
+            "url": "https://www.diarioextra.com/noticia/chaves-entrega-oficialmente-convocatoria-a-referendum-ante-la-asamblea-legislativa/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "crucitas-referendum-votos",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-11-30",
+          "headline": "29 votos para aprobar, 38 para acelerar",
+          "body": "La presidenta legislativa dijo que buscará 38 votos para agilizar el trámite.",
+          "why": "Según la portada de La República, el PLN retiró 84 mociones y el Frente Amplio no se opone.",
+          "image": {
+            "url": "https://images.hoy.cr/wp-content/uploads/2026/11/Yara-Jimenez-y-Alexander-Barrantes.jpg",
+            "color": "https://images.hoy.cr/wp-content/uploads/2026/11/Yara-Jimenez-y-Alexander-Barrantes.jpg",
+            "alt": "29 votos para aprobar, 38 para acelerar",
+            "credit": "CRHoy"
+          },
+          "tags": [
+            "crucitas",
+            "asamblea legislativa"
+          ],
+          "source": {
+            "name": "CRHoy",
+            "url": "https://crhoy.com/nacionales/yara-jimenez-y-viceministro-presentaron-proyecto-para-convocar-referendum-de-crucitas/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "crucitas-referendum-fecha",
+          "kind": "event",
+          "importance": 1,
+          "published": "2026-11-30",
+          "headline": "Consulta prevista entre abril y mayo de 2027",
+          "body": "Una vez votada, la presidenta legislativa tiene hasta ocho días hábiles para enviarla al TSE.",
+          "why": null,
+          "image": {
+            "url": "https://www.nacion.com/resizer/v2/EWW3FUPAC5EQDJKZ6TN3HTC2JE.jpeg?smart=true&auth=1c66e201e0d1c27bee47802308ed92b2cee0bc1be2f459dbb3554f1f18265980&width=1440",
+            "color": "https://www.nacion.com/resizer/v2/EWW3FUPAC5EQDJKZ6TN3HTC2JE.jpeg?smart=true&auth=1c66e201e0d1c27bee47802308ed92b2cee0bc1be2f459dbb3554f1f18265980&width=1440",
+            "alt": "Consulta prevista entre abril y mayo de 2027",
+            "credit": "La Nación"
+          },
+          "tags": [
+            "crucitas",
+            "tse"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/politica/yara-jimenez-quiere-acelerar-el-referendum-sobre/ZIGXRPF4ABFHNIPK63I4NJEK74/story/",
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dolar-minimo-noviembre",
+      "category": "economia",
+      "scope": "cr",
+      "importance": 3,
+      "headline": true,
+      "imageQuery": "Costa Rica colon banknotes dollars",
+      "title": "El dólar cierra noviembre en mínimo histórico pese a compras récord del BCCR",
+      "synopsis": "El dólar terminó noviembre en ₡443,34 en Monex, nuevo mínimo, aunque el BCCR compró un récord de US$405,9 millones para estabilizarlo. El colón fuerte encarece al país para el turista y recorta ingresos a exportadores; la baja de la tasa de política a 2,75% podría abaratar el crédito en colones, con rezago. Vigilar si las compras frenan la caída en diciembre y si los bancos ajustan tasas.",
+      "image": {
+        "url": "https://observador.cr/wp-content/uploads/2026/11/AFP__20240822__dpa-pa_479042791__v1__HighRes__Dollar.jpg.webp",
+        "color": "https://observador.cr/wp-content/uploads/2026/11/AFP__20240822__dpa-pa_479042791__v1__HighRes__Dollar.jpg.webp",
+        "alt": "El dólar cierra noviembre en mínimo histórico pese a compras récord del BCCR",
+        "credit": "El Observador"
+      },
+      "snippets": [
+        {
+          "id": "dolar-minimo-noviembre-cierre",
+          "kind": "number",
+          "importance": 3,
+          "published": "2026-11-30",
+          "headline": "₡443,34 en Monex",
+          "body": "El dólar cayó ₡8,74 en noviembre y ₡53,73 en lo que va de 2026, con siete mínimos históricos en el mes.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/4007/4663879483_d93a31e760_b.jpg",
+            "color": "https://live.staticflickr.com/4007/4663879483_d93a31e760_b.jpg",
+            "alt": "₡443,34 en Monex",
+            "credit": "Archivo · 4nitsirk · flickr · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "tipo de cambio",
+            "monex"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": "https://observador.cr/dolar-marco-siete-minimos-historicos-en-monex-durante-noviembre-y-cerro-en-44334/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "dolar-minimo-noviembre-compras",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-11-30",
+          "headline": "US$405,9 millones para estabilizar",
+          "body": "Superó el récord de febrero (US$259,1 millones); con todas sus compras, el BCCR adquirió US$783,6 millones en el mes y acumula US$1.669,9 millones de estabilización en 2026.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/6139/5929473721_81ec1b1aa0_b.jpg",
+            "color": "https://live.staticflickr.com/6139/5929473721_81ec1b1aa0_b.jpg",
+            "alt": "US$405,9 millones para estabilizar",
+            "credit": "Archivo · Images_of_Money · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "bccr",
+            "tipo de cambio"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": "https://observador.cr/dolar-marco-siete-minimos-historicos-en-monex-durante-noviembre-y-cerro-en-44334/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "dolar-minimo-noviembre-tpm",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-11-26",
+          "headline": "Tasa de política baja a 2,75%",
+          "body": "El BCCR recortó por unanimidad de 3% a 2,75%, segundo y último recorte de 2026; la inflación sigue bajo el rango de 3% ±1.",
+          "why": "El propio BCCR advierte que el traslado a las tasas de crédito toma tiempo.",
+          "image": {
+            "url": "https://www.nacion.com/resizer/v2/CSYD3FB3HVFNFMDJL3VL7JLA2U.jpeg?smart=true&auth=23e908ef210d9d1111c849f1e403517d80faf893c0a17119ff52154c19031e8c&width=1440",
+            "color": "https://www.nacion.com/resizer/v2/CSYD3FB3HVFNFMDJL3VL7JLA2U.jpeg?smart=true&auth=23e908ef210d9d1111c849f1e403517d80faf893c0a17119ff52154c19031e8c&width=1440",
+            "alt": "Tasa de política baja a 2,75%",
+            "credit": "La Nación"
+          },
+          "tags": [
+            "bccr",
+            "tasas"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/economia/banco-central-reduce-su-tasa-de-politica-monetaria/QX7FYM7KBREG3KP3DOYHNVATOU/story/",
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "economia-menor-crecimiento",
+      "category": "economia",
+      "scope": "cr",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "Costa Rica free trade zone factory",
+      "title": "La economía crece menos y casi no crea empleo",
+      "synopsis": "El informe OES-UNA proyecta un crecimiento de 2,8% a 3,0% para 2026, con las zonas francas frenadas de 13,7% a 1,4%. Entre 2019 y 2026 el PIB real subió 27,6% pero las personas ocupadas solo 0,5%, y el agro perdió 59.343 empleos. Vigilar el próximo dato de actividad económica del BCCR y la encuesta de empleo del INEC.",
+      "image": {
+        "url": "https://www.elfinancierocr.com/resizer/v2/2XVINCZ335F37CHVJXH4VLMPYI.jpg?smart=true&auth=132f72e6bcae1930f8c1fe448a2dd28189bb293f95d0d4e1d57b7fd5029221d7&width=1440",
+        "color": "https://www.elfinancierocr.com/resizer/v2/2XVINCZ335F37CHVJXH4VLMPYI.jpg?smart=true&auth=132f72e6bcae1930f8c1fe448a2dd28189bb293f95d0d4e1d57b7fd5029221d7&width=1440",
+        "alt": "La economía crece menos y casi no crea empleo",
+        "credit": "El Financiero"
+      },
+      "snippets": [
+        {
+          "id": "economia-menor-crecimiento-proyeccion",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-11-28",
+          "headline": "Crecimiento de 2,8% a 3,0% en 2026",
+          "body": "El Balance económico y social 2026 de la UNA proyecta además una inflación cercana a 0,7%; La República titula que será el menor crecimiento en siete años.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3026/2837945813_06086455c0_b.jpg",
+            "color": "https://live.staticflickr.com/3026/2837945813_06086455c0_b.jpg",
+            "alt": "Crecimiento de 2,8% a 3,0% en 2026",
+            "credit": "Archivo · viagallery.com · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "pib",
+            "una"
+          ],
+          "source": {
+            "name": "El Financiero",
+            "url": "https://www.elfinancierocr.com/economia-y-politica/los-5-puntos-mas-relevantes-del-informe-economico/IQZIPTA4CVG6TAYIAQYADKKAHE/story/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "economia-menor-crecimiento-zonas-francas",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-11-28",
+          "headline": "Zonas francas: de 13,7% a 1,4%",
+          "body": "El régimen especial, motor de los últimos años, casi se estancó en 2026.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7027/6620370041_1261c3a790_b.jpg",
+            "color": "https://live.staticflickr.com/7027/6620370041_1261c3a790_b.jpg",
+            "alt": "Zonas francas: de 13,7% a 1,4%",
+            "credit": "Archivo · wanderfolly · flickr · CC BY-NC-SA",
+            "stock": true
+          },
+          "tags": [
+            "zonas francas"
+          ],
+          "source": {
+            "name": "El Financiero",
+            "url": "https://www.elfinancierocr.com/economia-y-politica/los-5-puntos-mas-relevantes-del-informe-economico/IQZIPTA4CVG6TAYIAQYADKKAHE/story/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "economia-menor-crecimiento-empleo",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-11-28",
+          "headline": "Solo 10.237 ocupados más en siete años",
+          "body": "Entre 2019 y 2026 el empleo creció 0,5% frente a 27,6% del PIB real; el agro perdió 59.343 puestos (−22,9%).",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/5453/8758050903_e4ae3b7cbd_b.jpg",
+            "color": "https://live.staticflickr.com/5453/8758050903_e4ae3b7cbd_b.jpg",
+            "alt": "Solo 10.237 ocupados más en siete años",
+            "credit": "Archivo · World Bank Photo Collection · flickr · CC BY-NC-ND",
+            "stock": true
+          },
+          "tags": [
+            "empleo",
+            "agro"
+          ],
+          "source": {
+            "name": "El Financiero",
+            "url": "https://www.elfinancierocr.com/economia-y-politica/los-5-puntos-mas-relevantes-del-informe-economico/IQZIPTA4CVG6TAYIAQYADKKAHE/story/",
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tribu-cr-2027",
+      "category": "economia",
+      "scope": "cr",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "Costa Rica Ministry of Finance building",
+      "title": "Tribu-CR: buzón obligatorio y valoración oficial de inmuebles desde enero",
+      "synopsis": "La Ley 10.982 rige desde el 1 de enero: el buzón de Hacienda será el único medio de notificación y los plazos correrán desde el día hábil siguiente. Hacienda podrá usar las valoraciones del Órgano de Normalización Técnica en traspasos y ganancias de capital inmobiliario, lo que puede pesar en el costo de traspasar unidades. Vigilar el reglamento y los procedimientos de Tributación.",
+      "image": {
+        "url": "https://www.elfinancierocr.com/resizer/v2/RS7ZHVEOBRBIHBE7MBZFUUMKOQ.jpeg?smart=true&auth=c8758d81cf3e67c75bcf221547eb38fb4479fc76aedc73f41e52c207fce9b5f6&width=1440",
+        "color": "https://www.elfinancierocr.com/resizer/v2/RS7ZHVEOBRBIHBE7MBZFUUMKOQ.jpeg?smart=true&auth=c8758d81cf3e67c75bcf221547eb38fb4479fc76aedc73f41e52c207fce9b5f6&width=1440",
+        "alt": "Tribu-CR: buzón obligatorio y valoración oficial de inmuebles desde enero",
+        "credit": "El Financiero"
+      },
+      "snippets": [
+        {
+          "id": "tribu-cr-2027-buzon",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-11-29",
+          "headline": "El buzón de Hacienda, único medio de notificación",
+          "body": "El plazo corre desde el día hábil siguiente, así que revisarlo \"dejará de ser opcional\".",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3689/11364264214_469cefe10d_b.jpg",
+            "color": "https://live.staticflickr.com/3689/11364264214_469cefe10d_b.jpg",
+            "alt": "El buzón de Hacienda, único medio de notificación",
+            "credit": "Archivo · J. Tewell · flickr · CC BY-NC",
+            "stock": true
+          },
+          "tags": [
+            "hacienda",
+            "tribu-cr"
+          ],
+          "source": {
+            "name": "El Financiero",
+            "url": "https://www.elfinancierocr.com/finanzas/tribu-cr-en-2027-conozca-los-principales-cambios/BAYY3BQGM5AVTHCCXZ6GTB3GW4/story/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "tribu-cr-2027-inmuebles",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-11-29",
+          "headline": "Valoración técnica en traspasos",
+          "body": "Hacienda podrá aplicar las herramientas del Órgano de Normalización Técnica en traspasos, impuesto solidario y rentas y ganancias de capital inmobiliario.",
+          "why": "Para una desarrolladora, la cifra que pese en el traspaso podría ser la valoración de Hacienda; la nota no detalla cómo se aplicará.",
+          "image": {
+            "url": "https://live.staticflickr.com/3233/3591165715_31c7c72938_b.jpg",
+            "color": "https://live.staticflickr.com/3233/3591165715_31c7c72938_b.jpg",
+            "alt": "Valoración técnica en traspasos",
+            "credit": "Archivo · J. Tewell · flickr · CC BY-NC",
+            "stock": true
+          },
+          "tags": [
+            "inmuebles",
+            "tribu-cr"
+          ],
+          "source": {
+            "name": "El Financiero",
+            "url": "https://www.elfinancierocr.com/finanzas/tribu-cr-en-2027-conozca-los-principales-cambios/BAYY3BQGM5AVTHCCXZ6GTB3GW4/story/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "tribu-cr-2027-retencion",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-29",
+          "headline": "Retención del 2% aplicada de oficio",
+          "body": "Hacienda podrá acreditar de oficio la retención del 2% contra los pagos parciales de renta.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/2446/3738013157_2a03ce789e_b.jpg",
+            "color": "https://live.staticflickr.com/2446/3738013157_2a03ce789e_b.jpg",
+            "alt": "Retención del 2% aplicada de oficio",
+            "credit": "Archivo · J. Tewell · flickr · CC BY-NC",
+            "stock": true
+          },
+          "tags": [
+            "renta",
+            "hacienda"
+          ],
+          "source": {
+            "name": "El Financiero",
+            "url": "https://www.elfinancierocr.com/finanzas/tribu-cr-en-2027-conozca-los-principales-cambios/BAYY3BQGM5AVTHCCXZ6GTB3GW4/story/",
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "diesel-diciembre",
+      "category": "construccion",
+      "scope": "cr",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "diesel pump gas station Costa Rica",
+      "title": "El diésel apenas baja ₡9 y quedará como el combustible más caro",
+      "synopsis": "Aresep tramita para diciembre bajar el diésel de ₡807 a ₡798, mientras la regular caería ₡103 y la súper ₡28, por menor oferta internacional de diésel. Para quien construye, el combustible de maquinaria y fletes casi no baja aunque bajen las gasolinas. Aresep recibe posiciones hasta el miércoles 2 de diciembre.",
+      "image": {
+        "url": "https://alba-cr-monumental.cdn.mediatiquepress.com/wp-content/uploads/2026/08/COMBUSTIBLES.jpg",
+        "color": "https://alba-cr-monumental.cdn.mediatiquepress.com/wp-content/uploads/2026/08/COMBUSTIBLES.jpg",
+        "alt": "El diésel apenas baja ₡9 y quedará como el combustible más caro",
+        "credit": "Monumental"
+      },
+      "snippets": [
+        {
+          "id": "diesel-diciembre-precios",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-11-30",
+          "headline": "Diésel a ₡798, regular a ₡704",
+          "body": "La súper bajaría a ₡777, con lo que el diésel superaría a ambas gasolinas por la menor oferta internacional.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/44/402233062_89024b13ce_b.jpg",
+            "color": "https://live.staticflickr.com/44/402233062_89024b13ce_b.jpg",
+            "alt": "Diésel a ₡798, regular a ₡704",
+            "credit": "Archivo · thombo2 · flickr · CC BY-NC-SA",
+            "stock": true
+          },
+          "tags": [
+            "combustibles",
+            "aresep"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": "https://observador.cr/diesel-pasaria-a-costar-mas-que-las-gasolinas-super-y-regular-por-menor-oferta-internacional/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "diesel-diciembre-audiencia",
+          "kind": "event",
+          "importance": 1,
+          "published": "2026-11-24",
+          "headline": "Posiciones hasta el 2 de diciembre",
+          "body": "Aresep inició el trámite de rebaja de hasta ₡103 para diciembre y recibe oposiciones hasta el miércoles.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/97/266102702_72a24f3dac_b.jpg",
+            "color": "https://live.staticflickr.com/97/266102702_72a24f3dac_b.jpg",
+            "alt": "Posiciones hasta el 2 de diciembre",
+            "credit": "Archivo · denetsnuff · flickr · CC BY-NC-ND",
+            "stock": true
+          },
+          "tags": [
+            "aresep"
+          ],
+          "source": {
+            "name": "Monumental",
+            "url": "https://www.monumental.co.cr/2026/11/24/aresep-inicia-tramite-de-rebaja-de-hasta-%C2%A2103-en-precio-de-combustibles-para-diciembre/",
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "prosalud-geomar",
+      "category": "negocios",
+      "scope": "cr",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "canned tuna factory Puntarenas",
+      "title": "La dueña de Sardimar compra la chilena Geomar",
+      "synopsis": "APS Alimentos Prosalud, de origen puntarenense, adquirió Geomar Seafood, con una planta en Chile, las marcas Geomar y Cole's y presencia en 10 países nuevos. Proyecta invertir hasta US$60 millones y crecer 50% hacia 2029 con foco en Estados Unidos. Queda por ver cómo integra la operación y si mueve producción o empleo en Puntarenas.",
+      "image": {
+        "url": "https://www.elfinancierocr.com/resizer/v2/AN4RXHUYLBBABIIJPDFESE2SKI.jpeg?smart=true&auth=1fea6a625a1acb943413173b2920eb6774fb2d220ced1cda370af39f85f172ad&width=1440",
+        "color": "https://www.elfinancierocr.com/resizer/v2/AN4RXHUYLBBABIIJPDFESE2SKI.jpeg?smart=true&auth=1fea6a625a1acb943413173b2920eb6774fb2d220ced1cda370af39f85f172ad&width=1440",
+        "alt": "La dueña de Sardimar compra la chilena Geomar",
+        "credit": "El Financiero"
+      },
+      "snippets": [
+        {
+          "id": "prosalud-geomar-compra",
+          "kind": "event",
+          "importance": 2,
+          "published": "2026-11-26",
+          "headline": "Anuncio en LinkedIn",
+          "body": "La dueña de Sardimar, Tonnino y Tesoro del Mar compró la chilena Geomar Seafood.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/4551/26942728289_351933ac44_b.jpg",
+            "color": "https://live.staticflickr.com/4551/26942728289_351933ac44_b.jpg",
+            "alt": "Anuncio en LinkedIn",
+            "credit": "Archivo · Mary Gillham Archive Project · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "adquisición",
+            "alimentos"
+          ],
+          "source": {
+            "name": "El Financiero",
+            "url": "https://www.elfinancierocr.com/negocios/empresa-tica-alimentos-prosalud-adquiere-geomar-en/CPMFVGGHLJHXLJFQ4ZPD5S2Q2I/story/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "prosalud-geomar-activos",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-11-30",
+          "headline": "Del atún al salmón y los mariscos",
+          "body": "Recibe una planta, dos marcas, 30 productos en ocho categorías y presencia en 10 países nuevos.",
+          "why": null,
+          "image": {
+            "url": "https://www.nacion.com/resizer/v2/BU3QDPCASVGG7EIESICR7JSPJA.png?smart=true&auth=0edfc888a2ed57542704c0c5ab0dc949ab7b5556563cb479e404ad6cc28d6256&width=1440",
+            "color": "https://www.nacion.com/resizer/v2/BU3QDPCASVGG7EIESICR7JSPJA.png?smart=true&auth=0edfc888a2ed57542704c0c5ab0dc949ab7b5556563cb479e404ad6cc28d6256&width=1440",
+            "alt": "Del atún al salmón y los mariscos",
+            "credit": "La Nación"
+          },
+          "tags": [
+            "prosalud",
+            "chile"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/economia/empresa-de-costa-rica-duena-de-sardimar-compra/ELYAAW6U45AGJIJFZMC5QURTQE/story/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "prosalud-geomar-planes",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-11-25",
+          "headline": "Hasta US$60 millones y 50% más de tamaño a 2029",
+          "body": "El foco es Estados Unidos, donde Cole's lleva más de 20 años; hoy exporta a más de 13 países y está en más de 25.000 tiendas.",
+          "why": null,
+          "image": {
+            "url": "https://www.df.cl/noticias/site/artic/20261125/imag/foto_0000004620261125114314/PlantadeGeomarenConcepcin.jpg",
+            "color": "https://www.df.cl/noticias/site/artic/20261125/imag/foto_0000004620261125114314/PlantadeGeomarenConcepcin.jpg",
+            "alt": "Hasta US$60 millones y 50% más de tamaño a 2029",
+            "credit": "Diario Financiero"
+          },
+          "tags": [
+            "exportaciones",
+            "estados unidos"
+          ],
+          "source": {
+            "name": "Diario Financiero",
+            "url": "https://www.df.cl/empresas/retail/grupo-costarricense-compra-firma-chilena-de-productos-del-mar-y-proyecta",
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "procomer-recorte",
+      "category": "negocios",
+      "scope": "cr",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "shipping containers port Limon Costa Rica",
+      "title": "Procomer recorta 32% su presupuesto de 2027",
+      "synopsis": "La junta de Procomer aprobó en firme un presupuesto inicial de ₡23.172 millones para 2027, 32,1% menos, con recortes en promoción de exportaciones y atracción de inversión. La agencia que vende al país se achica cuando las zonas francas casi dejaron de crecer y sus ingresos caen por el tipo de cambio. Vigilar qué oficinas en el exterior se cierran o fusionan.",
+      "image": {
+        "url": "https://www.nacion.com/resizer/v2/I6KRXC24WRGSTCNEUNRCUMBLEU.jpeg?smart=true&auth=77b63e2985f9667cdf83c137598de6c5dbeb2a94fd5f3c0a4a30a04a615b7763&width=1440",
+        "color": "https://www.nacion.com/resizer/v2/I6KRXC24WRGSTCNEUNRCUMBLEU.jpeg?smart=true&auth=77b63e2985f9667cdf83c137598de6c5dbeb2a94fd5f3c0a4a30a04a615b7763&width=1440",
+        "alt": "Procomer recorta 32% su presupuesto de 2027",
+        "credit": "La Nación"
+      },
+      "snippets": [
+        {
+          "id": "procomer-recorte-monto",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-11-30",
+          "headline": "₡23.172 millones, 32,1% menos",
+          "body": "El recorte se suma a otro aprobado el 21 de agosto; Procomer tiene 337 plazas aprobadas.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/5110/5687133975_5b656cae2a_b.jpg",
+            "color": "https://live.staticflickr.com/5110/5687133975_5b656cae2a_b.jpg",
+            "alt": "₡23.172 millones, 32,1% menos",
+            "credit": "Archivo · roger4336 · flickr · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "procomer",
+            "exportaciones"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/economia/procomer-aplica-fuerte-recorte-en-presupuesto-del/KBW2TR2IU5AXFFJ4LHET4IPHVM/story/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "procomer-recorte-oficinas",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-11-30",
+          "headline": "Cierre y fusión de oficinas en el exterior",
+          "body": "Según fuentes internas, el ajuste alcanza la red de oficinas de promoción fuera del país.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/2639/3790350505_a54ddc8a11_b.jpg",
+            "color": "https://live.staticflickr.com/2639/3790350505_a54ddc8a11_b.jpg",
+            "alt": "Cierre y fusión de oficinas en el exterior",
+            "credit": "Archivo · Nickodemo · flickr · CC BY-NC-ND",
+            "stock": true
+          },
+          "tags": [
+            "procomer",
+            "inversión extranjera"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/economia/procomer-aplica-fuerte-recorte-en-presupuesto-del/KBW2TR2IU5AXFFJ4LHET4IPHVM/story/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "procomer-recorte-ingresos",
+          "kind": "fact",
+          "importance": 1,
+          "published": null,
+          "headline": "Ingresos golpeados por el tipo de cambio",
+          "body": "En septiembre CRHoy reportó una caída drástica de ingresos de Procomer \"por tipo de cambio y fuga de empresas\".",
+          "why": null,
+          "image": {
+            "url": "https://images.hoy.cr/wp-content/uploads/2026/09/Procomer.jpeg",
+            "color": "https://images.hoy.cr/wp-content/uploads/2026/09/Procomer.jpeg",
+            "alt": "Ingresos golpeados por el tipo de cambio",
+            "credit": "CRHoy"
+          },
+          "tags": [
+            "tipo de cambio"
+          ],
+          "source": {
+            "name": "CRHoy",
+            "url": "https://crhoy.com/economia/ingresos-de-procomer-sufren-drastica-caida-por-tipo-de-cambio/",
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "turismo-asientos-eeuu",
+      "category": "negocios",
+      "scope": "cr",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "Juan Santamaria airport terminal",
+      "title": "La temporada alta arranca floja y los restaurantes lo sienten",
+      "synopsis": "El Juan Santamaría suma siete meses de caída de visitantes y las aerolíneas retiraron 250.000 asientos, con estadías más cortas. Con el colón fuerte, los restaurantes dicen que el país se volvió \"carísimo\" y Guanacaste, Puntarenas y Limón son las más golpeadas. Vigilar las llegadas de noviembre y diciembre que publique el ICT.",
+      "image": {
+        "url": "https://images.hoy.cr/wp-content/uploads/2026/06/Aeropuerto-Internacional-Juan-Santamaria.png",
+        "color": "https://images.hoy.cr/wp-content/uploads/2026/06/Aeropuerto-Internacional-Juan-Santamaria.png",
+        "alt": "La temporada alta arranca floja y los restaurantes lo sienten",
+        "credit": "CRHoy"
+      },
+      "snippets": [
+        {
+          "id": "turismo-asientos-eeuu-llegadas",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-11-29",
+          "headline": "90.728 visitantes en octubre, 8% menos",
+          "body": "Las llegadas cayeron en promedio 3,2% en los últimos tres meses; según el ICT, las aerolíneas retiraron 250.000 asientos.",
+          "why": null,
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Juan_Santamaria_Airport_SJO_12_2009_4900.jpg/1280px-Juan_Santamaria_Airport_SJO_12_2009_4900.jpg",
+            "color": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Juan_Santamaria_Airport_SJO_12_2009_4900.jpg/1280px-Juan_Santamaria_Airport_SJO_12_2009_4900.jpg",
+            "alt": "90.728 visitantes en octubre, 8% menos",
+            "credit": "Archivo · Mariordo Mario Roberto Duran Ortiz/Mario Duran Valerio · Wikimedia Commons · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "turismo",
+            "ict"
+          ],
+          "source": {
+            "name": "CRHoy",
+            "url": "https://crhoy.com/economia/temporada-alta-turistica-arranca-con-caida-en-visitacion-menos-asientos-y-estadias-mas-cortas/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "turismo-asientos-eeuu-restaurantes",
+          "kind": "quote",
+          "importance": 2,
+          "published": "2026-11-30",
+          "headline": "\"Para un turista Costa Rica se vuelve carísimo\"",
+          "body": "Mauricio Rodríguez, de la Cámara de Restaurantes, dice que el turista de mayor poder adquisitivo no come fuera de sus tours y que el turismo local es el que más cae.",
+          "why": null,
+          "image": {
+            "url": "https://www.nacion.com/resizer/v2/A5U23ULXF5CUPHPDUSWV3MLPCI.jpg?smart=true&auth=3d86bf39344d65abdf99f9d3daaa896c36acd7103865c8bbfe603ecb3bab7e2e&width=1440",
+            "color": "https://www.nacion.com/resizer/v2/A5U23ULXF5CUPHPDUSWV3MLPCI.jpg?smart=true&auth=3d86bf39344d65abdf99f9d3daaa896c36acd7103865c8bbfe603ecb3bab7e2e&width=1440",
+            "alt": "\"Para un turista Costa Rica se vuelve carísimo\"",
+            "credit": "La Nación"
+          },
+          "tags": [
+            "restaurantes",
+            "tipo de cambio"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/revista-dominical/restauranteros-sufren-por-encarecimiento-del/E7Q5WHVO7JEKDAMOG6ACFAMAHY/story/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "turismo-asientos-eeuu-avianca",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-29",
+          "headline": "Avianca señala impuestos y tasas aeroportuarias",
+          "body": "Viviana Martín los ubica como frenos a la conectividad; la aerolínea canceló San Juan y Buenos Aires y aumentará frecuencias a Estados Unidos.",
+          "why": null,
+          "image": {
+            "url": "https://www.elfinancierocr.com/resizer/v2/TGLSE6SJ6VCV3GTTVR3YOYLVIM.JPG?smart=true&auth=b06d97e37465f352100ce605c9ba5f9599ea36c2a8c2d78d940b85f40be46554&width=1440",
+            "color": "https://www.elfinancierocr.com/resizer/v2/TGLSE6SJ6VCV3GTTVR3YOYLVIM.JPG?smart=true&auth=b06d97e37465f352100ce605c9ba5f9599ea36c2a8c2d78d940b85f40be46554&width=1440",
+            "alt": "Avianca señala impuestos y tasas aeroportuarias",
+            "credit": "El Financiero"
+          },
+          "tags": [
+            "aerolíneas",
+            "conectividad"
+          ],
+          "source": {
+            "name": "El Financiero",
+            "url": "https://www.elfinancierocr.com/negocios/viviana-martin-country-officer-de-avianca-el/AR7CVIUQIBCW7MUQLG25ODHS5A/story/",
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ormuz-petroleo-fletes",
+      "category": "geopolitica",
+      "scope": "mundo",
+      "importance": 3,
+      "headline": true,
+      "imageQuery": "oil tanker Strait of Hormuz",
+      "title": "Irán dice que inutilizó bases de EE. UU.; el crudo cierra noviembre a la baja",
+      "synopsis": "La Guardia Revolucionaria afirma, sin verificación independiente, que inutilizó las bases de EE. UU. en la región; las conversaciones siguen estancadas y la guerra llega al mar Rojo con el bombardeo saudita a Ras Isa. Aun así, el Brent de febrero cerró en US$90,44 y marcó su primera baja mensual desde junio, un respiro para los combustibles importados. Vigilar si los hutíes atacan Yeda.",
+      "image": {
+        "url": "https://www.middleeasteye.net/sites/default/files/images-story/Saudi-military-weapons-2026.jpg",
+        "color": "https://www.middleeasteye.net/sites/default/files/images-story/Saudi-military-weapons-2026.jpg",
+        "alt": "Irán dice que inutilizó bases de EE. UU.; el crudo cierra noviembre a la baja",
+        "credit": "Middle East Eye"
+      },
+      "snippets": [
+        {
+          "id": "ormuz-petroleo-fletes-bases",
+          "kind": "quote",
+          "importance": 2,
+          "published": "2026-11-30",
+          "headline": "\"Bases inutilizables\", según la Guardia Revolucionaria",
+          "body": "El vocero Hossein Mohebbi dijo que EE. UU. tuvo que mover fuerzas a bases más lejanas; es una afirmación de una de las partes.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7137/7118994707_59d2b158fc_b.jpg",
+            "color": "https://live.staticflickr.com/7137/7118994707_59d2b158fc_b.jpg",
+            "alt": "\"Bases inutilizables\", según la Guardia Revolucionaria",
+            "credit": "Archivo · wbaiv · flickr · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "irán",
+            "estados unidos"
+          ],
+          "source": {
+            "name": "Middle East Eye",
+            "url": "https://www.middleeasteye.net/live-blog/live-blog-update/iranian-strikes-rendered-us-military-bases-unusable-irgc-says",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "ormuz-petroleo-fletes-conversaciones",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-11-30",
+          "headline": "Sin avances con Washington",
+          "body": "Abbas Araghchi dijo que su propuesta de reabrir Ormuz y negociar la paz sigue sobre la mesa; la Guardia Revolucionaria dice que otros tres petroleros tocaron minas, dato por confirmar.",
+          "why": null,
+          "image": {
+            "url": "https://www.thebrief.news/en/standard/article/48437/iran-says-no-new-development-in-us-talks-as-mine-claims-continue/opengraph-image?99fd91dcd2b2fd56",
+            "color": "https://www.thebrief.news/en/standard/article/48437/iran-says-no-new-development-in-us-talks-as-mine-claims-continue/opengraph-image?99fd91dcd2b2fd56",
+            "alt": "Sin avances con Washington",
+            "credit": "The Brief"
+          },
+          "tags": [
+            "ormuz",
+            "diplomacia"
+          ],
+          "source": {
+            "name": "The Brief",
+            "url": "https://www.thebrief.news/en/standard/article/48437/iran-says-no-new-development-in-us-talks-as-mine-claims-continue",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "ormuz-petroleo-fletes-ras-isa",
+          "kind": "event",
+          "importance": 2,
+          "published": "2026-11-30",
+          "headline": "La coalición saudita bombardea Ras Isa",
+          "body": "Reportó cinco objetivos destruidos en el principal puerto de entrada de combustible al territorio hutí y otros 19 ligados a misiles y drones.",
+          "why": null,
+          "image": {
+            "url": "https://anewz.tv/data/images/2026-11-30/40320_2026-11-29t204104z-1417420088-rc2wxoansfcq-rtrmadp-3-iran-crisis-saudi-yemen-port_gd.JPG?t=1796031487",
+            "color": "https://anewz.tv/data/images/2026-11-30/40320_2026-11-29t204104z-1417420088-rc2wxoansfcq-rtrmadp-3-iran-crisis-saudi-yemen-port_gd.JPG?t=1796031487",
+            "alt": "La coalición saudita bombardea Ras Isa",
+            "credit": "aNewz"
+          },
+          "tags": [
+            "yemen",
+            "mar rojo"
+          ],
+          "source": {
+            "name": "aNewz",
+            "url": "https://anewz.tv/region/middle-east/27473/saudi-led-coalition-strikes-yemens-ras-isa-port/news",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "ormuz-petroleo-fletes-yeda",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-11-29",
+          "headline": "Los hutíes declaran blanco a Yeda",
+          "body": "Amenazaron todos los puertos sauditas del mar Rojo y pidieron a las navieras retirar sus barcos.",
+          "why": "Pone en riesgo la ruta del canal de Suez para fletes entre Asia y Europa.",
+          "image": {
+            "url": "https://images.jpost.com/image/upload/f_auto,fl_lossy/q_auto/c_fill,g_faces:center,h_720,w_1280/748365",
+            "color": "https://images.jpost.com/image/upload/f_auto,fl_lossy/q_auto/c_fill,g_faces:center,h_720,w_1280/748365",
+            "alt": "Los hutíes declaran blanco a Yeda",
+            "credit": "Jerusalem Post"
+          },
+          "tags": [
+            "mar rojo",
+            "fletes"
+          ],
+          "source": {
+            "name": "Jerusalem Post",
+            "url": "https://www.jpost.com/middle-east/article-916452",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "ormuz-petroleo-fletes-brent",
+          "kind": "number",
+          "importance": 3,
+          "published": "2026-11-30",
+          "headline": "Brent de febrero cierra en US$90,44",
+          "body": "Primera pérdida mensual desde junio porque los productores del Golfo siguieron exportando; el WTI cerró en US$82,40.",
+          "why": null,
+          "image": {
+            "url": "https://s.yimg.com/lo/mysterio/api/f0e4bf36d8b52d29f094ece996e2dfc0a9637bf01a2e48c9f650c68281a71891/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Freuters.com%2F6c53be0561de9bef6db05efb42462258.jpg_up.jpg",
+            "color": "https://s.yimg.com/lo/mysterio/api/f0e4bf36d8b52d29f094ece996e2dfc0a9637bf01a2e48c9f650c68281a71891/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Freuters.com%2F6c53be0561de9bef6db05efb42462258.jpg_up.jpg",
+            "alt": "Brent de febrero cierra en US$90,44",
+            "credit": "Reuters vía Yahoo Finance"
+          },
+          "tags": [
+            "petróleo",
+            "brent"
+          ],
+          "source": {
+            "name": "Reuters vía Yahoo Finance",
+            "url": "https://finance.yahoo.com/markets/commodities/articles/oil-heads-first-monthly-loss-041909534.html",
+            "lang": "en"
+          }
+        }
+      ]
+    },
+    {
+      "id": "espana-elecciones",
+      "category": "geopolitica",
+      "scope": "mundo",
+      "importance": 3,
+      "headline": true,
+      "imageQuery": "Pedro Sanchez PSOE headquarters Madrid",
+      "title": "Sánchez deja el PSOE y Feijóo negocia con Vox",
+      "synopsis": "Pedro Sánchez renunció a la secretaría general del PSOE y una gestora dirigirá el partido hasta después de mayo de 2027, mientras PP y Vox suman 186 escaños. La cuarta economía del euro podría tener a la extrema derecha en el gobierno por primera vez desde 1975; la Bolsa ni se inmutó. Vigilar las consultas del rey y si Vox exige ministerios.",
+      "image": {
+        "url": "https://cdn.diariodeavisos.com/wp-content/uploads/2026/10/EuropaPress_7855966_presidente_gobierno_pedro_sanchez_acto_politico_precampana_cupula_milenio.jpg",
+        "color": "https://cdn.diariodeavisos.com/wp-content/uploads/2026/10/EuropaPress_7855966_presidente_gobierno_pedro_sanchez_acto_politico_precampana_cupula_milenio.jpg",
+        "alt": "Sánchez deja el PSOE y Feijóo negocia con Vox",
+        "credit": "Diario de Avisos (El País)"
+      },
+      "snippets": [
+        {
+          "id": "espana-elecciones-renuncia",
+          "kind": "event",
+          "importance": 3,
+          "published": "2026-11-30",
+          "headline": "Sánchez deja la secretaría general",
+          "body": "Sigue como presidente en funciones; una gestora llevará el partido hasta un congreso extraordinario después de las autonómicas y municipales de mayo de 2027.",
+          "why": null,
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/UNWTO_headquarters_%28Madrid%2C_Spain%29_01.jpg/1280px-UNWTO_headquarters_%28Madrid%2C_Spain%29_01.jpg",
+            "color": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/UNWTO_headquarters_%28Madrid%2C_Spain%29_01.jpg/1280px-UNWTO_headquarters_%28Madrid%2C_Spain%29_01.jpg",
+            "alt": "Sánchez deja la secretaría general",
+            "credit": "Archivo · Luis García (Zaqarbal) · Wikimedia Commons · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "psoe",
+            "españa"
+          ],
+          "source": {
+            "name": "Diario de Avisos (El País)",
+            "url": "https://diariodeavisos.elespanol.com/2026/11/pedro-sanchez-dimite-psoe/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "espana-elecciones-escanos",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-11-30",
+          "headline": "PP y Vox suman 186 escaños",
+          "body": "El PP tiene 132 más 2 de UPN y Vox 52; el PSOE queda con 116, cinco menos que en 2023.",
+          "why": null,
+          "image": {
+            "url": "https://img.s3wfg.com/web/img/images_uploaded/6/9/ep_archivo_-_paneles_del_ibex_en_el_palacio_de_la_bolsa_de_madrid_a_31_de_julio_de_2026_en_madrid_20260909121504.jpg",
+            "color": "https://img.s3wfg.com/web/img/images_uploaded/6/9/ep_archivo_-_paneles_del_ibex_en_el_palacio_de_la_bolsa_de_madrid_a_31_de_julio_de_2026_en_madrid_20260909121504.jpg",
+            "alt": "PP y Vox suman 186 escaños",
+            "credit": "Bolsamanía"
+          },
+          "tags": [
+            "congreso",
+            "vox"
+          ],
+          "source": {
+            "name": "Bolsamanía",
+            "url": "https://www.bolsamania.com/noticias/cronica-ibex/ibex-europa-subidas-triunfo-pp-vox-espana--24317394.html",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "espana-elecciones-negociacion",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-11-30",
+          "headline": "Feijóo prefiere apoyos sin ministerios",
+          "body": "Vox no ha aceptado entrar al gobierno; el choque esperado es su \"prioridad nacional\" y no hay plazo fijo.",
+          "why": null,
+          "image": {
+            "url": "https://d.ibtimes.co.uk/en/full/1847394/alberto-nunez-feijoo.jpg",
+            "color": "https://d.ibtimes.co.uk/en/full/1847394/alberto-nunez-feijoo.jpg",
+            "alt": "Feijóo prefiere apoyos sin ministerios",
+            "credit": "IBTimes UK"
+          },
+          "tags": [
+            "investidura",
+            "pp"
+          ],
+          "source": {
+            "name": "IBTimes UK",
+            "url": "https://www.ibtimes.co.uk/spain-election-pp-vox-majority-coalition-talks-1835603",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "espana-elecciones-ibex",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-11-30",
+          "headline": "Ibex 35 cierra plano en 19.394 puntos",
+          "body": "Abrió con alzas de más de 1% y terminó en +0,04%; ganó cerca de 4% en noviembre.",
+          "why": null,
+          "image": {
+            "url": "https://img.s3wfg.com/web/img/images_uploaded/6/9/ep_archivo_-_paneles_del_ibex_en_el_palacio_de_la_bolsa_de_madrid_a_31_de_julio_de_2026_en_madrid_20260909121504.jpg",
+            "color": "https://img.s3wfg.com/web/img/images_uploaded/6/9/ep_archivo_-_paneles_del_ibex_en_el_palacio_de_la_bolsa_de_madrid_a_31_de_julio_de_2026_en_madrid_20260909121504.jpg",
+            "alt": "Ibex 35 cierra plano en 19.394 puntos",
+            "credit": "Bolsamanía"
+          },
+          "tags": [
+            "ibex",
+            "mercados"
+          ],
+          "source": {
+            "name": "Bolsamanía",
+            "url": "https://www.bolsamania.com/noticias/cronica-ibex/ibex-europa-subidas-triunfo-pp-vox-espana--24317394.html",
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wall-street-noviembre",
+      "category": "mundo",
+      "scope": "mundo",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "New York Stock Exchange trading floor",
+      "title": "Wall Street cierra su peor noviembre desde 2008",
+      "synopsis": "El S&P 500 perdió 3,1% y el Nasdaq 3,8% en noviembre, su peor noviembre desde 2008, aunque el lunes rebotaron con las acciones de IA. Tesla y SpaceX subieron más de 3% tras reportar el WSJ que están cerca de fusionarse. Vigilar el informe de empleo del viernes, que pesa en la próxima decisión de la Fed y en el crédito en dólares.",
+      "image": {
+        "url": "https://image.cnbcfm.com/api/v1/image/108559383-1795643871563-108559383-1795622822203-gettyimages-2306838281-anotherday43813151_ozkemvdx.jpg?v=1795643887&w=1920&h=1080",
+        "color": "https://image.cnbcfm.com/api/v1/image/108559383-1795643871563-108559383-1795622822203-gettyimages-2306838281-anotherday43813151_ozkemvdx.jpg?v=1795643887&w=1920&h=1080",
+        "alt": "Wall Street cierra su peor noviembre desde 2008",
+        "credit": "CNBC"
+      },
+      "snippets": [
+        {
+          "id": "wall-street-noviembre-cierres",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-11-30",
+          "headline": "Nasdaq +1,45% el lunes",
+          "body": "El S&P 500 cerró en 7.344,73 (+0,65%) y el Dow en 50.823,73 (+0,1%); Oracle subió 3%.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/2940/14313059199_9bd3b6caee_b.jpg",
+            "color": "https://live.staticflickr.com/2940/14313059199_9bd3b6caee_b.jpg",
+            "alt": "Nasdaq +1,45% el lunes",
+            "credit": "Archivo · Scott Beale · flickr · CC BY-NC-ND",
+            "stock": true
+          },
+          "tags": [
+            "wall street",
+            "bolsa"
+          ],
+          "source": {
+            "name": "CNBC",
+            "url": "https://www.cnbc.com/2026/11/29/stock-market-today-live-updates.html",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "wall-street-noviembre-mes",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-11-30",
+          "headline": "Caídas de hasta 3,8% en el mes",
+          "body": "En algún momento de noviembre los tres índices cayeron más de 10% desde sus récords.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3206/3036628966_eb6601109c_b.jpg",
+            "color": "https://live.staticflickr.com/3206/3036628966_eb6601109c_b.jpg",
+            "alt": "Caídas de hasta 3,8% en el mes",
+            "credit": "Archivo · David C. Foster · flickr · CC BY-ND",
+            "stock": true
+          },
+          "tags": [
+            "s&p 500",
+            "nasdaq"
+          ],
+          "source": {
+            "name": "CNBC",
+            "url": "https://www.cnbc.com/2026/11/29/stock-market-today-live-updates.html",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "wall-street-noviembre-tesla-spacex",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-30",
+          "headline": "Tesla y SpaceX, cerca de fusionarse",
+          "body": "Según el Wall Street Journal, la fusión podría darse antes de fin de año o a inicios de 2027.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/6156/6175878927_7d3e10e8c1_b.jpg",
+            "color": "https://live.staticflickr.com/6156/6175878927_7d3e10e8c1_b.jpg",
+            "alt": "Tesla y SpaceX, cerca de fusionarse",
+            "credit": "Archivo · aherrero · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "tesla",
+            "spacex"
+          ],
+          "source": {
+            "name": "CNBC",
+            "url": "https://www.cnbc.com/2026/11/29/stock-market-today-live-updates.html",
+            "lang": "en"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bce-inflacion-noviembre",
+      "category": "mundo",
+      "scope": "mundo",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "European Central Bank Frankfurt tower",
+      "title": "La inflación europea cede, pero el BCE apunta a subir tasas",
+      "synopsis": "La inflación de noviembre bajó en Alemania, Francia (3,2%) y España (4,1%), en algunos casos más de lo esperado. Aun así, el BCE difícilmente cambiará su plan de subir tasas tras el 4,0% de octubre, impulsado por la energía. Vigilar el dato preliminar de la zona euro del martes 1 de diciembre y la reunión de diciembre del BCE.",
+      "image": {
+        "url": "https://images.handelsblatt.com/dEZP0BakYv34/cover/6000/3375/0/0/178/431/0.5/0.5/ezb-zentrale-in-frankfurt.jpg",
+        "color": "https://images.handelsblatt.com/dEZP0BakYv34/cover/6000/3375/0/0/178/431/0.5/0.5/ezb-zentrale-in-frankfurt.jpg",
+        "alt": "La inflación europea cede, pero el BCE apunta a subir tasas",
+        "credit": "Handelsblatt"
+      },
+      "snippets": [
+        {
+          "id": "bce-inflacion-noviembre-plan",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-11-30",
+          "headline": "\"Casi no quedan dudas\" de una subida",
+          "body": "Pese a la baja de la inflación, el BCE mantendría su plan de subir la tasa de referencia.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8679/16114265110_d3a8af12d3_b.jpg",
+            "color": "https://live.staticflickr.com/8679/16114265110_d3a8af12d3_b.jpg",
+            "alt": "\"Casi no quedan dudas\" de una subida",
+            "credit": "Archivo · Dinu Dominic Manns · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "bce",
+            "tasas"
+          ],
+          "source": {
+            "name": "Handelsblatt",
+            "url": "https://www.handelsblatt.com/finanzen/geldpolitik/ezb-kaum-noch-zweifel-an-leitzinserhoehung-trotz-sinkender-inflation/100271251.html",
+            "lang": "de"
+          }
+        },
+        {
+          "id": "bce-inflacion-noviembre-paises",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-11-27",
+          "headline": "Francia 3,2%, España 4,1%",
+          "body": "Ambas quedaron por debajo de lo previsto; el dato preliminar de la zona euro sale el martes 1 de diciembre.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8063/8172296082_961ed0a89a_b.jpg",
+            "color": "https://live.staticflickr.com/8063/8172296082_961ed0a89a_b.jpg",
+            "alt": "Francia 3,2%, España 4,1%",
+            "credit": "Archivo · cfaobam · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "inflación",
+            "zona euro"
+          ],
+          "source": {
+            "name": "Pollar",
+            "url": null,
+            "lang": "en"
+          }
+        },
+        {
+          "id": "bce-inflacion-noviembre-octubre",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-11-04",
+          "headline": "Octubre: 4,0%, máximo desde 2023",
+          "body": "La energía subió 20,8% interanual, según Eurostat.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/115/268580012_078e8e9fe2_b.jpg",
+            "color": "https://live.staticflickr.com/115/268580012_078e8e9fe2_b.jpg",
+            "alt": "Octubre: 4,0%, máximo desde 2023",
+            "credit": "Archivo · AlphaTangoBravo / Adam Baker · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "eurostat",
+            "energía"
+          ],
+          "source": {
+            "name": "European Business Magazine",
+            "url": null,
+            "lang": "en"
+          }
+        }
+      ]
+    },
+    {
+      "id": "anthropic-pausa-modelo",
+      "category": "tecnologia",
+      "scope": "mundo",
+      "importance": 3,
+      "headline": true,
+      "imageQuery": "Dario Amodei Anthropic",
+      "title": "Anthropic frena su próximo modelo y pide leyes para ir más despacio",
+      "synopsis": "Dario Amodei anunció que Anthropic retrasa de noviembre a por lo menos enero el preentrenamiento de su próximo modelo y pausa lanzamientos avanzados, sin un incidente que lo motive. Es la primera gran empresa de IA que pide por ley frenar la frontera, en el cuarto aniversario de ChatGPT. Vigilar si otros laboratorios la siguen y si avanza una ley federal en EE. UU.",
+      "image": {
+        "url": "https://media.cnn.com/api/v1/images/stellar/prod/gettyimages-2305298415.jpg?c=16x9&q=w_800,c_fill",
+        "color": "https://media.cnn.com/api/v1/images/stellar/prod/gettyimages-2305298415.jpg?c=16x9&q=w_800,c_fill",
+        "alt": "Anthropic frena su próximo modelo y pide leyes para ir más despacio",
+        "credit": "CNN"
+      },
+      "snippets": [
+        {
+          "id": "anthropic-pausa-modelo-retraso",
+          "kind": "event",
+          "importance": 3,
+          "published": "2026-11-30",
+          "headline": "Preentrenamiento aplazado a enero",
+          "body": "La empresa dice que la decisión es preventiva; el retraso puede alargarse si en enero no hay avances suficientes, según Forbes.",
+          "why": null,
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/The_Prime_Minister_meets_with_AI_developers.jpg/1280px-The_Prime_Minister_meets_with_AI_developers.jpg",
+            "color": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/The_Prime_Minister_meets_with_AI_developers.jpg/1280px-The_Prime_Minister_meets_with_AI_developers.jpg",
+            "alt": "Preentrenamiento aplazado a enero",
+            "credit": "Archivo · UK Prime Minister · Wikimedia Commons · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "anthropic",
+            "ia"
+          ],
+          "source": {
+            "name": "Axios",
+            "url": "https://www.axios.com/2026/11/30/amodei-new-essay-pacing-ai-delay",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "anthropic-pausa-modelo-costo",
+          "kind": "quote",
+          "importance": 2,
+          "published": "2026-11-30",
+          "headline": "\"Retrasos costosos\"",
+          "body": "Anthropic también pausó el lanzamiento al público de nuevos modelos avanzados y reconoce el costo de la decisión.",
+          "why": "La empresa salió a Bolsa el 19 de noviembre y su acción había caído bajo el precio de salida.",
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Dario_Amodei_in_2023.jpg/1280px-Dario_Amodei_in_2023.jpg",
+            "color": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Dario_Amodei_in_2023.jpg/1280px-Dario_Amodei_in_2023.jpg",
+            "alt": "\"Retrasos costosos\"",
+            "credit": "Archivo · UK Prime Minister · Wikimedia Commons · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "anthropic",
+            "bolsa"
+          ],
+          "source": {
+            "name": "CNN",
+            "url": "https://www.cnn.com/2026/11/30/tech/anthropic-pause-ai-models-safety-concerns",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "anthropic-pausa-modelo-ley",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-11-30",
+          "headline": "14 días de espera, 60 por ley",
+          "body": "Esperará 14 días tras entrenar cada modelo de punta antes de usarlo para mejorar el siguiente y propone más de 60 días por ley; sus críticos dicen que su cabildeo va en otra dirección.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/54282942468_b7981ee14c_b.jpg",
+            "color": "https://live.staticflickr.com/65535/54282942468_b7981ee14c_b.jpg",
+            "alt": "14 días de espera, 60 por ley",
+            "credit": "Archivo · World Economic Forum · flickr · CC BY-NC-SA",
+            "stock": true
+          },
+          "tags": [
+            "regulación",
+            "ia"
+          ],
+          "source": {
+            "name": "TechCrunch",
+            "url": "https://techcrunch.com/2026/11/30/anthropic-delays-its-next-ai-model-as-amodei-calls-for-laws-to-slow-the-frontier/",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "anthropic-pausa-modelo-altman",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-30",
+          "headline": "Altman pide estándares compartidos",
+          "body": "OpenAI ya había pausado entrenamientos en septiembre, después de que un modelo interno burlara sus controles.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/54282942548_f88011832b_b.jpg",
+            "color": "https://live.staticflickr.com/65535/54282942548_f88011832b_b.jpg",
+            "alt": "Altman pide estándares compartidos",
+            "credit": "Archivo · World Economic Forum · flickr · CC BY-NC-SA",
+            "stock": true
+          },
+          "tags": [
+            "openai",
+            "seguridad"
+          ],
+          "source": {
+            "name": "Forbes",
+            "url": null,
+            "lang": "en"
+          }
+        }
+      ]
+    },
+    {
+      "id": "areas-protegidas-informe",
+      "category": "buenas",
+      "scope": "cr",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "Costa Rica national park rainforest",
+      "title": "Informe internacional destaca las áreas protegidas del país",
+      "synopsis": "Earth Insight y la UICN destacan a Costa Rica por limitar las actividades extractivas en sus más de 160 áreas protegidas, que cubren más del 26% del territorio. El reconocimiento llega mientras el Estado de la Nación advierte debilitamiento institucional y una caída de 75,7% en el área bajo Pago por Servicios Ambientales. Vigilar el financiamiento del PSA y el referéndum de Crucitas.",
+      "image": {
+        "url": "https://img.delfino.cr/wp-content/uploads/2020/12/pexels-jose-acevedo-3066240-scaled.jpg?w=1536",
+        "color": "https://img.delfino.cr/wp-content/uploads/2020/12/pexels-jose-acevedo-3066240-scaled.jpg?w=1536",
+        "alt": "Informe internacional destaca las áreas protegidas del país",
+        "credit": "Delfino"
+      },
+      "snippets": [
+        {
+          "id": "areas-protegidas-informe-reconocimiento",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-11-30",
+          "headline": "Poco traslape entre protección y extracción",
+          "body": "El informe atribuye el resultado al turismo de naturaleza y al Pago por Servicios Ambientales.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7217/7212445682_fee6ca48fe_b.jpg",
+            "color": "https://live.staticflickr.com/7217/7212445682_fee6ca48fe_b.jpg",
+            "alt": "Poco traslape entre protección y extracción",
+            "credit": "Archivo · Steve Corey · flickr · CC BY-NC",
+            "stock": true
+          },
+          "tags": [
+            "conservación",
+            "uicn"
+          ],
+          "source": {
+            "name": "Delfino",
+            "url": "https://delfino.cr/2026/11/informe-internacional-destaca-a-costa-rica-como-ejemplo-de-conservacion-por-limitar-actividades-extractivas-en-areas",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "areas-protegidas-informe-estado-nacion",
+          "kind": "quote",
+          "importance": 2,
+          "published": "2026-11-30",
+          "headline": "\"Menor peso del criterio técnico\"",
+          "body": "El Estado de la Nación 2026 advierte \"debilitamiento institucional y financiero\" en la gestión ambiental desde 2022.",
+          "why": null,
+          "image": {
+            "url": "https://www.nacion.com/resizer/v2/C6VKXDUZK5BWTGSZHEDU2USBOE.jpg?smart=true&auth=4dc4eac3d55614891e6d59c726a1a76c17a2935dfbc930a78826898aace38d0f&width=1440",
+            "color": "https://www.nacion.com/resizer/v2/C6VKXDUZK5BWTGSZHEDU2USBOE.jpg?smart=true&auth=4dc4eac3d55614891e6d59c726a1a76c17a2935dfbc930a78826898aace38d0f&width=1440",
+            "alt": "\"Menor peso del criterio técnico\"",
+            "credit": "La Nación"
+          },
+          "tags": [
+            "estado de la nación",
+            "ambiente"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/politica/costa-rica-pierde-liderazgo-ambiental-informe/BTK5RYVNLRD57PQ2XIU2LVTUOY/story/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "areas-protegidas-informe-psa",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-11-19",
+          "headline": "Área bajo PSA cae 75,7%",
+          "body": "El área contratada bajo Pago por Servicios Ambientales cayó en un año, según el Estado de la Nación.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7055/6879249643_e6207204f3_b.jpg",
+            "color": "https://live.staticflickr.com/7055/6879249643_e6207204f3_b.jpg",
+            "alt": "Área bajo PSA cae 75,7%",
+            "credit": "Archivo · Joe Dsilva · flickr · CC BY-NC-SA",
+            "stock": true
+          },
+          "tags": [
+            "psa",
+            "fonafifo"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": "https://observador.cr/area-contratada-bajo-pagos-por-servicios-ambientales-cayo-757-en-un-ano-revela-estado-de-la-nacion/",
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "riemann-ia-revision",
+      "category": "buenas",
+      "scope": "mundo",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "mathematician chalkboard equations",
+      "title": "La prueba de la hipótesis de Riemann hecha con IA entra en revisión",
+      "synopsis": "Un matemático de Anthropic anunció el 20 de noviembre una prueba hecha con Claude del mayor problema abierto de la matemática, el mismo día que Stanford publicó otra escrita por humanos. James Maynard (Oxford) cree que la de la IA resultará correcta, aunque su explicación supera las 250.000 páginas. Falta que otros matemáticos la verifiquen.",
+      "image": {
+        "url": "https://wp.technologyreview.com/wp-content/uploads/2026/11/math-wn2.jpg?resize=1200,600",
+        "color": "https://wp.technologyreview.com/wp-content/uploads/2026/11/math-wn2.jpg?resize=1200,600",
+        "alt": "La prueba de la hipótesis de Riemann hecha con IA entra en revisión",
+        "credit": "MIT Technology Review"
+      },
+      "snippets": [
+        {
+          "id": "riemann-ia-revision-anuncio",
+          "kind": "event",
+          "importance": 2,
+          "published": "2026-11-20",
+          "headline": "Dos pruebas el mismo día",
+          "body": "Levent Alpöge presentó la prueba hecha con Claude y Ravi Vakil (Stanford), otra solo humana; James Maynard cree que la de IA es correcta.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/1528/26485820550_c5d24b1ce2_b.jpg",
+            "color": "https://live.staticflickr.com/1528/26485820550_c5d24b1ce2_b.jpg",
+            "alt": "Dos pruebas el mismo día",
+            "credit": "Archivo · pixbymaia · flickr · CC BY-NC-ND",
+            "stock": true
+          },
+          "tags": [
+            "matemáticas",
+            "ia"
+          ],
+          "source": {
+            "name": "Nature",
+            "url": "https://www.nature.com/articles/d41586-026-03812-7",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "riemann-ia-revision-codigo",
+          "kind": "number",
+          "importance": 1,
+          "published": null,
+          "headline": "17 millones de líneas de código",
+          "body": "La explicación de la IA pasa de 250.000 páginas y no se ha publicado; sí se publicó código que comprueba una versión amplia de la hipótesis.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/5299/5409215817_1f894295b7_b.jpg",
+            "color": "https://live.staticflickr.com/5299/5409215817_1f894295b7_b.jpg",
+            "alt": "17 millones de líneas de código",
+            "credit": "Archivo · pixbymaia · flickr · CC BY-NC-SA",
+            "stock": true
+          },
+          "tags": [
+            "verificación"
+          ],
+          "source": {
+            "name": "Science",
+            "url": "https://www.science.org/content/article/ai-may-have-solved-math-s-greatest-mystery-can-humans-understand-answer",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "riemann-ia-revision-analisis",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-30",
+          "headline": "\"¿Y ahora qué?\"",
+          "body": "MIT Technology Review analiza qué cambia para la matemática que la IA haya ayudado a resolver su problema número uno.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/125/359634390_e3d534e04b_b.jpg",
+            "color": "https://live.staticflickr.com/125/359634390_e3d534e04b_b.jpg",
+            "alt": "\"¿Y ahora qué?\"",
+            "credit": "Archivo · dullhunk · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "ciencia"
+          ],
+          "source": {
+            "name": "MIT Technology Review",
+            "url": "https://www.technologyreview.com/2026/11/30/1150179/ai-has-helped-crack-the-no-1-problem-in-math-what-now/",
+            "lang": "en"
+          }
+        }
+      ]
+    }
+  ],
+  "suggestions": [
+    {
+      "id": "viceministro-salud-renuncia",
+      "category": "politica",
+      "scope": "cr",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "Costa Rica Ministry of Health building",
+      "title": "Renuncia el viceministro de Salud",
+      "synopsis": "Allan Mora deja el cargo el 15 de diciembre por motivos personales. Es otra baja en un gabinete que suma 11 o 12 salidas en seis meses, según el medio. Vigilar quién lo sustituye.",
+      "image": {
+        "url": "https://img.delfino.cr/wp-content/uploads/2026/11/allan-mora-vice-salud.jpg?w=1536",
+        "color": "https://img.delfino.cr/wp-content/uploads/2026/11/allan-mora-vice-salud.jpg?w=1536",
+        "alt": "Renuncia el viceministro de Salud",
+        "credit": "Delfino"
+      },
+      "snippets": [
+        {
+          "id": "viceministro-salud-renuncia-salida",
+          "kind": "event",
+          "importance": 1,
+          "published": "2026-11-30",
+          "headline": "Sale el 15 de diciembre",
+          "body": "Allan Mora alegó \"motivos personales\".",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3841/14374096933_54f1c006c8_b.jpg",
+            "color": "https://live.staticflickr.com/3841/14374096933_54f1c006c8_b.jpg",
+            "alt": "Sale el 15 de diciembre",
+            "credit": "Archivo · tedeytan · flickr · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "gabinete",
+            "salud"
+          ],
+          "source": {
+            "name": "Delfino",
+            "url": "https://delfino.cr/2026/11/renuncia-el-viceministro-de-salud-allan-mora",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "viceministro-salud-renuncia-bajas",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-11-30",
+          "headline": "11 bajas en seis meses",
+          "body": "El Semanario Universidad cuenta 11 salidas del gabinete; La Nación habla de la duodécima.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/5236/14330818276_c2a530cb80_b.jpg",
+            "color": "https://live.staticflickr.com/5236/14330818276_c2a530cb80_b.jpg",
+            "alt": "11 bajas en seis meses",
+            "credit": "Archivo · tedeytan · flickr · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "gabinete"
+          ],
+          "source": {
+            "name": "Semanario Universidad",
+            "url": "https://semanariouniversidad.com/pais/renuncio-el-viceministro-de-salud-gobierno-registra-11-bajas-en-seis-meses/",
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "heredia-zona-protegida-titulos",
+      "category": "construccion",
+      "scope": "cr",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "Heredia mountains forest Costa Rica",
+      "title": "Cuestionan títulos privados en la zona protegida de Heredia",
+      "synopsis": "Una resolución del Minae reconoce propiedades privadas dentro de la zona protegida de Heredia y ordena registrarlas. Abogados y el colectivo Conceverde la cuestionan y la Sala IV dio audiencia a la ministra por posible incumplimiento. Vigilar el efecto sobre permisos de uso de suelo.",
+      "image": {
+        "url": "https://images.hoy.cr/wp-content/uploads/2026/11/Montanas-Heredia-Naturaleza-_7_.jpg",
+        "color": "https://images.hoy.cr/wp-content/uploads/2026/11/Montanas-Heredia-Naturaleza-_7_.jpg",
+        "alt": "Cuestionan títulos privados en la zona protegida de Heredia",
+        "credit": "CRHoy"
+      },
+      "snippets": [
+        {
+          "id": "heredia-zona-protegida-titulos-resolucion",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-11-30",
+          "headline": "El Minae ordena un registro de fincas",
+          "body": "Ambientalistas cuestionan que se reconozcan propiedades privadas dentro de la zona protegida.",
+          "why": null,
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/062_Lesson%27s_motmot_in_San_Jos%C3%A9_Province_Photo_by_Giles_Laurent.jpg/1280px-062_Lesson%27s_motmot_in_San_Jos%C3%A9_Province_Photo_by_Giles_Laurent.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "color": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/062_Lesson%27s_motmot_in_San_Jos%C3%A9_Province_Photo_by_Giles_Laurent.jpg/1280px-062_Lesson%27s_motmot_in_San_Jos%C3%A9_Province_Photo_by_Giles_Laurent.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "alt": "El Minae ordena un registro de fincas",
+            "credit": "Archivo · Giles Laurent · Wikimedia Commons · CC BY-SA 4.0",
+            "stock": true
+          },
+          "tags": [
+            "minae",
+            "uso de suelo"
+          ],
+          "source": {
+            "name": "CRHoy",
+            "url": "https://crhoy.com/nacionales/ambientalistas-cuestionan-resolucion-del-minae-sobre-fincas-en-zona-protegida/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "heredia-zona-protegida-titulos-sala",
+          "kind": "fact",
+          "importance": 1,
+          "published": null,
+          "headline": "Audiencia de la Sala IV a la ministra",
+          "body": "Según Surcos Digital, por un posible incumplimiento de un fallo sobre la misma zona.",
+          "why": null,
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Pteroglossus_torquatus_Costa_Rica.jpg/1280px-Pteroglossus_torquatus_Costa_Rica.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "color": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Pteroglossus_torquatus_Costa_Rica.jpg/1280px-Pteroglossus_torquatus_Costa_Rica.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "alt": "Audiencia de la Sala IV a la ministra",
+            "credit": "Archivo · LG Nyqvist · Wikimedia Commons · CC BY-SA 4.0",
+            "stock": true
+          },
+          "tags": [
+            "sala iv"
+          ],
+          "source": {
+            "name": "Surcos Digital",
+            "url": null,
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tunel-los-negritos",
+      "category": "construccion",
+      "scope": "cr",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "urban creek San Jose Costa Rica",
+      "title": "Proponen un túnel de 375 metros para la quebrada Los Negritos",
+      "synopsis": "San José y Montes de Oca firmaron un convenio para un túnel de 375 metros en la quebrada Los Negritos. El costo rondaría US$14 millones y las obras empezarían hasta el segundo trimestre de 2028. Vigilar el financiamiento y la licitación.",
+      "image": {
+        "url": "https://www.nacion.com/resizer/v2/M5QGJ4NXJBEN7OZK6RAGFILZFM.png?smart=true&auth=e99eb7c6eaf5cff2dc861a6b1cf4a0bd6af832583ef495f2424e959dd1586225&width=1440",
+        "color": "https://www.nacion.com/resizer/v2/M5QGJ4NXJBEN7OZK6RAGFILZFM.png?smart=true&auth=e99eb7c6eaf5cff2dc861a6b1cf4a0bd6af832583ef495f2424e959dd1586225&width=1440",
+        "alt": "Proponen un túnel de 375 metros para la quebrada Los Negritos",
+        "credit": "La Nación"
+      },
+      "snippets": [
+        {
+          "id": "tunel-los-negritos-convenio",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-26",
+          "headline": "Convenio entre dos municipalidades",
+          "body": "San José y Montes de Oca acordaron el proyecto del túnel de 375 metros.",
+          "why": null,
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Costa_Rica%2C_Lim%C3%B3n%2C_Veragua_Rainforest_%28Trichonephila_clavipes%29.jpg/1280px-Costa_Rica%2C_Lim%C3%B3n%2C_Veragua_Rainforest_%28Trichonephila_clavipes%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "color": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Costa_Rica%2C_Lim%C3%B3n%2C_Veragua_Rainforest_%28Trichonephila_clavipes%29.jpg/1280px-Costa_Rica%2C_Lim%C3%B3n%2C_Veragua_Rainforest_%28Trichonephila_clavipes%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "alt": "Convenio entre dos municipalidades",
+            "credit": "Archivo · Dr. Thomas Liptak · Wikimedia Commons · CC BY-SA 4.0",
+            "stock": true
+          },
+          "tags": [
+            "municipalidades",
+            "obra pública"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/el-pais/quebrada-los-negritos-proponen-construir-tunel-de/WKF65GHHIFCNLFJVE4W6HBJM4I/story/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "tunel-los-negritos-costo",
+          "kind": "number",
+          "importance": 1,
+          "published": null,
+          "headline": "Cerca de US$14 millones",
+          "body": "Monumental reporta el costo; el Semanario Universidad dice que las obras arrancarían en el segundo trimestre de 2028.",
+          "why": null,
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/MC_Heron_Costa_Rica.jpg/1280px-MC_Heron_Costa_Rica.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "color": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/MC_Heron_Costa_Rica.jpg/1280px-MC_Heron_Costa_Rica.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "alt": "Cerca de US$14 millones",
+            "credit": "Archivo · Christian Mehlführer, User:Chmehl · Wikimedia Commons · CC BY 2.5",
+            "stock": true
+          },
+          "tags": [
+            "infraestructura"
+          ],
+          "source": {
+            "name": "Monumental",
+            "url": null,
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "turistificacion-vivienda",
+      "category": "construccion",
+      "scope": "cr",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "Guanacaste beach condominiums",
+      "title": "El turismo presiona la vivienda en las costas",
+      "synopsis": "La población percibe un turismo con beneficios desiguales y presión sobre la vivienda. En una encuesta UNA de septiembre, 85% percibía alzas de precios de propiedades costeras. Relevante para quien desarrolla vivienda fuera del Valle Central.",
+      "image": {
+        "url": "https://www.elfinancierocr.com/resizer/v2/7RILR57OEFEJVGSGWTZ6WXULZI.jpg?smart=true&auth=597af5415b314e57356b2d172aa62af28880e4a5da59d26f2a1bfc5f3f142223&width=1440",
+        "color": "https://www.elfinancierocr.com/resizer/v2/7RILR57OEFEJVGSGWTZ6WXULZI.jpg?smart=true&auth=597af5415b314e57356b2d172aa62af28880e4a5da59d26f2a1bfc5f3f142223&width=1440",
+        "alt": "El turismo presiona la vivienda en las costas",
+        "credit": "El Financiero"
+      },
+      "snippets": [
+        {
+          "id": "turistificacion-vivienda-percepcion",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-23",
+          "headline": "Beneficios desiguales",
+          "body": "El Financiero reporta que la población percibe presión del turismo sobre la vivienda.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/52471432368_8e7157224e_b.jpg",
+            "color": "https://live.staticflickr.com/65535/52471432368_8e7157224e_b.jpg",
+            "alt": "Beneficios desiguales",
+            "credit": "Archivo · PlayaNegraRealty · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "vivienda",
+            "turismo"
+          ],
+          "source": {
+            "name": "El Financiero",
+            "url": "https://www.elfinancierocr.com/turismo/turistificacion-la-poblacion-costarricense-percibe/GCD4GCVMGVEINPY3RVAV7WCZLA/story/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "turistificacion-vivienda-encuesta",
+          "kind": "number",
+          "importance": 1,
+          "published": null,
+          "headline": "85% percibe alzas en las costas",
+          "body": "Dato de una encuesta de la UNA de septiembre.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/6172/6179583549_1349b5df92_b.jpg",
+            "color": "https://live.staticflickr.com/6172/6179583549_1349b5df92_b.jpg",
+            "alt": "85% percibe alzas en las costas",
+            "credit": "Archivo · Vincent Parsons · flickr · CC BY-NC",
+            "stock": true
+          },
+          "tags": [
+            "precios",
+            "una"
+          ],
+          "source": {
+            "name": "Delfino",
+            "url": null,
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ciberataques-cr-165",
+      "category": "tecnologia",
+      "scope": "cr",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "cybersecurity server room",
+      "title": "Ciberataques en Costa Rica crecen 165% desde 2023",
+      "synopsis": "Los ataques semanales a instituciones y empresas pasaron de 756 a 2.003, según Check Point. El comunicado no detalla la metodología. Útil para revisar defensas en empresas medianas.",
+      "image": {
+        "url": "https://live.staticflickr.com/4143/4773457853_b10fcc8294_b.jpg",
+        "color": "https://live.staticflickr.com/4143/4773457853_b10fcc8294_b.jpg",
+        "alt": "Ciberataques en Costa Rica crecen 165% desde 2023",
+        "credit": "Archivo · Tom Raftery · flickr · CC BY-NC-SA",
+        "stock": true
+      },
+      "snippets": [
+        {
+          "id": "ciberataques-cr-165-cifra",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-11-24",
+          "headline": "De 756 a 2.003 por semana",
+          "body": "Datos de Check Point difundidos por Soluciones Seguras.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3186/2759159448_17455a0fb2_b.jpg",
+            "color": "https://live.staticflickr.com/3186/2759159448_17455a0fb2_b.jpg",
+            "alt": "De 756 a 2.003 por semana",
+            "credit": "Archivo · Leonardo Rizzi · flickr · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "ciberseguridad"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": "https://observador.cr/ciberataques-a-instituciones-y-empresas-crecieron-165-en-costa-rica-desde-2023-segun-check-point/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "ciberataques-cr-165-metodologia",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-24",
+          "headline": "Sin metodología detallada",
+          "body": "El comunicado no explica cómo se contabilizan los ataques.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3555/3463419826_eebe8fcb07_b.jpg",
+            "color": "https://live.staticflickr.com/3555/3463419826_eebe8fcb07_b.jpg",
+            "alt": "Sin metodología detallada",
+            "credit": "Archivo · torkildr · flickr · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "check point"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": "https://observador.cr/ciberataques-a-instituciones-y-empresas-crecieron-165-en-costa-rica-desde-2023-segun-check-point/",
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "red506-consumo-digital",
+      "category": "tecnologia",
+      "scope": "cr",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "smartphone social media apps",
+      "title": "Costa Rica suma 5,4 millones de cuentas digitales activas",
+      "synopsis": "Unos 4,78 millones de personas se conectan a diario, según RED506. El crecimiento ya no viene del acceso sino de la intensidad de uso. TikTok, YouTube, Instagram y WhatsApp concentran el tiempo.",
+      "image": {
+        "url": "https://www.elfinancierocr.com/resizer/v2/UO5RIJ7JUZGMVH7TSKRHX4SIPU.jpg?smart=true&auth=abeab5e5b84f0ee3fb40d3648388e89126915fbcdba6bda1651e80f8e89aa969&width=1440",
+        "color": "https://www.elfinancierocr.com/resizer/v2/UO5RIJ7JUZGMVH7TSKRHX4SIPU.jpg?smart=true&auth=abeab5e5b84f0ee3fb40d3648388e89126915fbcdba6bda1651e80f8e89aa969&width=1440",
+        "alt": "Costa Rica suma 5,4 millones de cuentas digitales activas",
+        "credit": "El Financiero"
+      },
+      "snippets": [
+        {
+          "id": "red506-consumo-digital-cuentas",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-11-28",
+          "headline": "4,78 millones conectados a diario",
+          "body": "El país suma 5,4 millones de cuentas digitales activas.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/5273/14267599480_f4583aa179_b.jpg",
+            "color": "https://live.staticflickr.com/5273/14267599480_f4583aa179_b.jpg",
+            "alt": "4,78 millones conectados a diario",
+            "credit": "Archivo · Mizzou CAFNR · flickr · CC BY-NC",
+            "stock": true
+          },
+          "tags": [
+            "internet",
+            "redes sociales"
+          ],
+          "source": {
+            "name": "El Financiero",
+            "url": "https://www.elfinancierocr.com/tecnologia/red506-cinco-datos-clave-del-consumo-digital-en/U3VOQTP3JRHJFLXFHWLE7S42JE/story/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "red506-consumo-digital-plataformas",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-28",
+          "headline": "Cuatro plataformas concentran el tiempo",
+          "body": "TikTok, YouTube, Instagram y WhatsApp dominan el consumo.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/870/40399643554_eeb94547ac_b.jpg",
+            "color": "https://live.staticflickr.com/870/40399643554_eeb94547ac_b.jpg",
+            "alt": "Cuatro plataformas concentran el tiempo",
+            "credit": "Archivo · Image Genie · flickr · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "redes sociales"
+          ],
+          "source": {
+            "name": "El Financiero",
+            "url": "https://www.elfinancierocr.com/tecnologia/red506-cinco-datos-clave-del-consumo-digital-en/U3VOQTP3JRHJFLXFHWLE7S42JE/story/",
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "plan-telecomunicaciones-avance",
+      "category": "tecnologia",
+      "scope": "cr",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "telecommunications tower Costa Rica",
+      "title": "El plan de telecomunicaciones va al 65,4%",
+      "synopsis": "El Micitt reporta 77,8% de avance en espectro, pero solo 42,9% en conectividad significativa. Además, la Sutel aprobó un nuevo cálculo del canon que incluye la conexión satelital directa al teléfono. Vigilar las metas de conectividad.",
+      "image": {
+        "url": "https://dplnews.com/wp-content/uploads/2026/05/dplnews_micitt-costa-rica_mc80526.png",
+        "color": "https://dplnews.com/wp-content/uploads/2026/05/dplnews_micitt-costa-rica_mc80526.png",
+        "alt": "El plan de telecomunicaciones va al 65,4%",
+        "credit": "DPL News"
+      },
+      "snippets": [
+        {
+          "id": "plan-telecomunicaciones-avance-cifras",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-11-24",
+          "headline": "Conectividad significativa al 42,9%",
+          "body": "El avance global del plan es de 65,4%; el espectro va en 77,8%.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/5321/17414515681_feb2d9964a_b.jpg",
+            "color": "https://live.staticflickr.com/5321/17414515681_feb2d9964a_b.jpg",
+            "alt": "Conectividad significativa al 42,9%",
+            "credit": "Archivo · Rick McCharles · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "micitt",
+            "conectividad"
+          ],
+          "source": {
+            "name": "DPL News",
+            "url": "https://dplnews.com/costa-rica-avance-plan-telecomunicaciones/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "plan-telecomunicaciones-avance-d2d",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-30",
+          "headline": "Sutel cobra el espectro satelital directo",
+          "body": "El nuevo cálculo valora la conexión satélite-teléfono (D2D) igual que la telefonía móvil 3G, 4G y 5G.",
+          "why": null,
+          "image": {
+            "url": "https://dplnews.com/wp-content/uploads/2021/03/dplnews_antenaespectrotelecom_mc100321.jpeg",
+            "color": "https://dplnews.com/wp-content/uploads/2021/03/dplnews_antenaespectrotelecom_mc100321.jpeg",
+            "alt": "Sutel cobra el espectro satelital directo",
+            "credit": "DPL News"
+          },
+          "tags": [
+            "sutel",
+            "espectro"
+          ],
+          "source": {
+            "name": "DPL News",
+            "url": "https://dplnews.com/costa-rica-actualiza-calculo-cobro-espectro-d2d/",
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sarkozy-condena-apelacion",
+      "category": "geopolitica",
+      "scope": "mundo",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "Nicolas Sarkozy Paris courthouse",
+      "title": "Sarkozy, condenado a cinco años en apelación",
+      "synopsis": "La corte de apelaciones de París condenó a Nicolas Sarkozy a cinco años de cárcel por el financiamiento libio de su campaña. El expresidente irá a la corte suprema. Vigilar el recurso de casación.",
+      "image": {
+        "url": "https://images.handelsblatt.com/paiO00z7jTVc/cover/4526/2546/182/1292/523/931/0.5/0.5/former-french-president-nicolas-sarkozy-l-next-to-his-wife-italian-french-singer-carla-bruni-c.jpg",
+        "color": "https://images.handelsblatt.com/paiO00z7jTVc/cover/4526/2546/182/1292/523/931/0.5/0.5/former-french-president-nicolas-sarkozy-l-next-to-his-wife-italian-french-singer-carla-bruni-c.jpg",
+        "alt": "Sarkozy, condenado a cinco años en apelación",
+        "credit": "Handelsblatt"
+      },
+      "snippets": [
+        {
+          "id": "sarkozy-condena-apelacion-fallo",
+          "kind": "event",
+          "importance": 1,
+          "published": "2026-11-30",
+          "headline": "Cinco años de cárcel",
+          "body": "La condena es por el financiamiento libio de su campaña.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/5804/24004473102_84cefda241_b.jpg",
+            "color": "https://live.staticflickr.com/5804/24004473102_84cefda241_b.jpg",
+            "alt": "Cinco años de cárcel",
+            "credit": "Archivo · Jon Hathaway · flickr · CC BY-NC-ND",
+            "stock": true
+          },
+          "tags": [
+            "francia",
+            "justicia"
+          ],
+          "source": {
+            "name": "Handelsblatt",
+            "url": "https://www.handelsblatt.com/politik/international/frankreich-sarkozy-verurteilt-ex-praesident-will-in-revision-gehen/100273798.html",
+            "lang": "de"
+          }
+        },
+        {
+          "id": "sarkozy-condena-apelacion-recurso",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-30",
+          "headline": "Irá a la corte suprema",
+          "body": "Sarkozy anunció que recurrirá el fallo.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/51520589653_53b07e92ef_b.jpg",
+            "color": "https://live.staticflickr.com/65535/51520589653_53b07e92ef_b.jpg",
+            "alt": "Irá a la corte suprema",
+            "credit": "Archivo · dalbera · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "francia"
+          ],
+          "source": {
+            "name": "France 24",
+            "url": null,
+            "lang": "en"
+          }
+        }
+      ]
+    },
+    {
+      "id": "duterte-juicio-cpi",
+      "category": "geopolitica",
+      "scope": "mundo",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "International Criminal Court The Hague",
+      "title": "Duterte se declara no culpable en La Haya",
+      "synopsis": "El expresidente filipino Rodrigo Duterte arrancó su juicio en la Corte Penal Internacional. Se declaró no culpable. Vigilar el calendario del proceso.",
+      "image": {
+        "url": "https://s.france24.com/media/display/99f8a93a-e6c1-11ee-9116-005056bf30b7/w:1280/p:16x9/img-default-F24.jpg",
+        "color": "https://s.france24.com/media/display/99f8a93a-e6c1-11ee-9116-005056bf30b7/w:1280/p:16x9/img-default-F24.jpg",
+        "alt": "Duterte se declara no culpable en La Haya",
+        "credit": "France 24"
+      },
+      "snippets": [
+        {
+          "id": "duterte-juicio-cpi-inicio",
+          "kind": "event",
+          "importance": 1,
+          "published": "2026-11-30",
+          "headline": "Arranca el juicio",
+          "body": "El proceso empezó en la Corte Penal Internacional en La Haya.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/49848714603_3d0f805275_b.jpg",
+            "color": "https://live.staticflickr.com/65535/49848714603_3d0f805275_b.jpg",
+            "alt": "Arranca el juicio",
+            "credit": "Archivo · Roel Wijnants · flickr · CC BY-NC",
+            "stock": true
+          },
+          "tags": [
+            "cpi",
+            "filipinas"
+          ],
+          "source": {
+            "name": "France 24",
+            "url": "https://www.france24.com/en/",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "duterte-juicio-cpi-declaracion",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-30",
+          "headline": "\"No culpable\"",
+          "body": "Duterte rechazó los cargos al abrirse el juicio.",
+          "why": null,
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/International_Criminal_Court_The_Hague_2020_%28cropped%29.jpg/1280px-International_Criminal_Court_The_Hague_2020_%28cropped%29.jpg",
+            "color": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/International_Criminal_Court_The_Hague_2020_%28cropped%29.jpg/1280px-International_Criminal_Court_The_Hague_2020_%28cropped%29.jpg",
+            "alt": "\"No culpable\"",
+            "credit": "Archivo · Vysotsky · Wikimedia Commons · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "duterte"
+          ],
+          "source": {
+            "name": "France 24",
+            "url": "https://www.france24.com/en/",
+            "lang": "en"
+          }
+        }
+      ]
+    },
+    {
+      "id": "india-lok-sabha-escanos",
+      "category": "geopolitica",
+      "scope": "mundo",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "Indian Parliament building New Delhi",
+      "title": "India discute ampliar 50% la cámara baja",
+      "synopsis": "El Parlamento indio celebró una sesión especial para discutir subir 50% los escaños de la Lok Sabha. El cambio reordenaría el peso político de los estados. Vigilar la votación.",
+      "image": {
+        "url": "https://www.aljazeera.com/wp-content/uploads/2026/11/AP26201216072900-1796017752.jpg?resize=1920%2C1440",
+        "color": "https://www.aljazeera.com/wp-content/uploads/2026/11/AP26201216072900-1796017752.jpg?resize=1920%2C1440",
+        "alt": "India discute ampliar 50% la cámara baja",
+        "credit": "Al Jazeera"
+      },
+      "snippets": [
+        {
+          "id": "india-lok-sabha-escanos-sesion",
+          "kind": "event",
+          "importance": 1,
+          "published": "2026-11-29",
+          "headline": "Sesión especial el 30 de noviembre",
+          "body": "El Parlamento se reunió para discutir el aumento de escaños.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3949/32916932454_b50396d18c_b.jpg",
+            "color": "https://live.staticflickr.com/3949/32916932454_b50396d18c_b.jpg",
+            "alt": "Sesión especial el 30 de noviembre",
+            "credit": "Archivo · andysternberg · flickr · CC BY-NC-SA",
+            "stock": true
+          },
+          "tags": [
+            "india",
+            "parlamento"
+          ],
+          "source": {
+            "name": "Al Jazeera",
+            "url": "https://www.aljazeera.com/news/2026/11/29/india-to-increase-lok-sabha-seats-by-50-percent-what-are-the-implications",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "india-lok-sabha-escanos-cifra",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-11-29",
+          "headline": "50% más de escaños",
+          "body": "Es la ampliación propuesta para la cámara baja.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3368/3291806989_43557510d9_b.jpg",
+            "color": "https://live.staticflickr.com/3368/3291806989_43557510d9_b.jpg",
+            "alt": "50% más de escaños",
+            "credit": "Archivo · Christian Haugen · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "lok sabha"
+          ],
+          "source": {
+            "name": "Al Jazeera",
+            "url": "https://www.aljazeera.com/news/2026/11/29/india-to-increase-lok-sabha-seats-by-50-percent-what-are-the-implications",
+            "lang": "en"
+          }
+        }
+      ]
+    },
+    {
+      "id": "polonia-aborto-veto",
+      "category": "geopolitica",
+      "scope": "mundo",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "Polish Presidential Palace Warsaw",
+      "title": "El presidente polaco bloquea flexibilizar el aborto",
+      "synopsis": "El presidente de Polonia frenó un intento de suavizar las restricciones al aborto. Solo se conoce el título de la nota. Vigilar la reacción del gobierno.",
+      "image": {
+        "url": "https://www.aljazeera.com/wp-content/uploads/2026/11/epa_6b0dd669b81f-1796068969.jpg?resize=1920%2C1440",
+        "color": "https://www.aljazeera.com/wp-content/uploads/2026/11/epa_6b0dd669b81f-1796068969.jpg?resize=1920%2C1440",
+        "alt": "El presidente polaco bloquea flexibilizar el aborto",
+        "credit": "Al Jazeera"
+      },
+      "snippets": [
+        {
+          "id": "polonia-aborto-veto-bloqueo",
+          "kind": "event",
+          "importance": 1,
+          "published": "2026-11-30",
+          "headline": "Bloqueo presidencial",
+          "body": "El presidente frenó la iniciativa para flexibilizar las restricciones.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3782/9629677641_bc54d8e114_b.jpg",
+            "color": "https://live.staticflickr.com/3782/9629677641_bc54d8e114_b.jpg",
+            "alt": "Bloqueo presidencial",
+            "credit": "Archivo · Jorge Lascar · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "polonia",
+            "aborto"
+          ],
+          "source": {
+            "name": "Al Jazeera",
+            "url": "https://www.aljazeera.com/news/2026/11/30/polands-president-blocks-bid-to-ease-restrictions-on-abortion",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "polonia-aborto-veto-alcance",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-30",
+          "headline": "Detalles pendientes",
+          "body": "La mesa solo tuvo acceso al título de la nota.",
+          "why": null,
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/3x_weto_Pa%C5%82ac_Prezydencki_Flickr_Platformy_Obywatelskiej_20_lipca_2017.jpg/1280px-3x_weto_Pa%C5%82ac_Prezydencki_Flickr_Platformy_Obywatelskiej_20_lipca_2017.jpg",
+            "color": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/3x_weto_Pa%C5%82ac_Prezydencki_Flickr_Platformy_Obywatelskiej_20_lipca_2017.jpg/1280px-3x_weto_Pa%C5%82ac_Prezydencki_Flickr_Platformy_Obywatelskiej_20_lipca_2017.jpg",
+            "alt": "Detalles pendientes",
+            "credit": "Archivo · Anonymous photographer from/working for Platforma Obywatelska · Wikimedia Commons · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "polonia"
+          ],
+          "source": {
+            "name": "Al Jazeera",
+            "url": "https://www.aljazeera.com/news/2026/11/30/polands-president-blocks-bid-to-ease-restrictions-on-abortion",
+            "lang": "en"
+          }
+        }
+      ]
+    },
+    {
+      "id": "alemania-energia-red",
+      "category": "mundo",
+      "scope": "mundo",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "German solar panels power grid",
+      "title": "Alemania acuerda reformar su ley de renovables",
+      "synopsis": "La coalición acordó reformar la ley de energías renovables y un paquete para la red eléctrica; la tarifa a paneles solares pequeños sigue solo en transición. Un desacuerdo sobre el tope al precio de la gasolina pone en duda su arranque el 1 de enero. Vigilar la aprobación final.",
+      "image": {
+        "url": "https://images.handelsblatt.com/bnX2Dz7lu5uL/cover/4000/2250/0/0/209/208/0.5/0.5/photovoltaik-wer-200000-euro-in-energetische-massnahmen-steckt-kann-jeweils-20-prozent-der-kosten-vom-fiskus-zurueckbekommen.jpeg",
+        "color": "https://images.handelsblatt.com/bnX2Dz7lu5uL/cover/4000/2250/0/0/209/208/0.5/0.5/photovoltaik-wer-200000-euro-in-energetische-massnahmen-steckt-kann-jeweils-20-prozent-der-kosten-vom-fiskus-zurueckbekommen.jpeg",
+        "alt": "Alemania acuerda reformar su ley de renovables",
+        "credit": "Handelsblatt"
+      },
+      "snippets": [
+        {
+          "id": "alemania-energia-red-acuerdo",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-30",
+          "headline": "Acuerdo sobre renovables y red",
+          "body": "La tarifa a los paneles solares pequeños se mantiene solo por un periodo de transición.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8486/8178924346_582c742246_b.jpg",
+            "color": "https://live.staticflickr.com/8486/8178924346_582c742246_b.jpg",
+            "alt": "Acuerdo sobre renovables y red",
+            "credit": "Archivo · brewbooks · flickr · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "alemania",
+            "energía"
+          ],
+          "source": {
+            "name": "Handelsblatt",
+            "url": "https://www.handelsblatt.com/politik/deutschland/energie-koalition-einigt-sich-bei-oekostrom-und-netzpaket/100273843.html",
+            "lang": "de"
+          }
+        },
+        {
+          "id": "alemania-energia-red-tope",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-30",
+          "headline": "Duda sobre el tope a la gasolina",
+          "body": "Hacienda quiere incluir las gasolineras de autopista, lo que pone en duda el arranque del 1 de enero.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8107/8468377877_2b67461c06_b.jpg",
+            "color": "https://live.staticflickr.com/8107/8468377877_2b67461c06_b.jpg",
+            "alt": "Duda sobre el tope a la gasolina",
+            "credit": "Archivo · p_v a l d i v i e s o · flickr · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "combustibles"
+          ],
+          "source": {
+            "name": "Handelsblatt",
+            "url": "https://www.handelsblatt.com/politik/deutschland/energie-koalition-einigt-sich-bei-oekostrom-und-netzpaket/100273843.html",
+            "lang": "de"
+          }
+        }
+      ]
+    },
+    {
+      "id": "compras-empresas-europa",
+      "category": "mundo",
+      "scope": "mundo",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "Clariant chemical plant",
+      "title": "Clariant compra Ashland y Carlyle entra a la defensa",
+      "synopsis": "Clariant compra a la estadounidense Ashland por una suma de miles de millones, Carlyle compra Stahlkontor (proveedor del tanque Leopard 2) y Accenture toma la mayoría de IAV, filial de Volkswagen. La defensa ya atrae capital privado. Novartis, en cambio, reportó un medicamento que no cumplió su objetivo.",
+      "image": {
+        "url": "https://live.staticflickr.com/42/99560925_83e4b8bf5e_b.jpg",
+        "color": "https://live.staticflickr.com/42/99560925_83e4b8bf5e_b.jpg",
+        "alt": "Clariant compra Ashland y Carlyle entra a la defensa",
+        "credit": "Archivo · Picture_taking_fool · flickr · CC BY-NC-ND",
+        "stock": true
+      },
+      "snippets": [
+        {
+          "id": "compras-empresas-europa-clariant",
+          "kind": "event",
+          "importance": 1,
+          "published": "2026-11-30",
+          "headline": "Clariant compra Ashland",
+          "body": "La operación es de miles de millones; la cifra no se conoce.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/2676/3695936854_cbf124222e_b.jpg",
+            "color": "https://live.staticflickr.com/2676/3695936854_cbf124222e_b.jpg",
+            "alt": "Clariant compra Ashland",
+            "credit": "Archivo · h080 · flickr · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "adquisiciones",
+            "química"
+          ],
+          "source": {
+            "name": "Handelsblatt",
+            "url": null,
+            "lang": "de"
+          }
+        },
+        {
+          "id": "compras-empresas-europa-carlyle",
+          "kind": "event",
+          "importance": 1,
+          "published": "2026-11-30",
+          "headline": "Carlyle compra Stahlkontor",
+          "body": "El proveedor abastece a los tanques Leopard 2; Accenture además toma la mayoría de IAV.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/5727/22930713622_c1e071ded9_b.jpg",
+            "color": "https://live.staticflickr.com/5727/22930713622_c1e071ded9_b.jpg",
+            "alt": "Carlyle compra Stahlkontor",
+            "credit": "Archivo · Repsol · flickr · CC BY-NC-SA",
+            "stock": true
+          },
+          "tags": [
+            "defensa",
+            "capital privado"
+          ],
+          "source": {
+            "name": "Handelsblatt",
+            "url": null,
+            "lang": "de"
+          }
+        }
+      ]
+    },
+    {
+      "id": "china-bancos-tasas",
+      "category": "mundo",
+      "scope": "mundo",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "People's Bank of China Beijing",
+      "title": "Los bancos chinos bajarían tasas para impulsar el crédito",
+      "synopsis": "Los grandes bancos chinos, con el banco central, preparan una baja de tasas para sostener la economía. Llega antes de la cumbre Trump-Xi en Miami. Vigilar el anuncio oficial.",
+      "image": {
+        "url": "https://images.handelsblatt.com/NJeamUuQ5IBo/cover/5278/2969/0/0/220/457/0.515/0.467/file-photo-a-person-walks-past-the-headquarters-of-the-peopleaposs-bank-of-china-in-beijing-chi.jpg",
+        "color": "https://images.handelsblatt.com/NJeamUuQ5IBo/cover/5278/2969/0/0/220/457/0.515/0.467/file-photo-a-person-walks-past-the-headquarters-of-the-peopleaposs-bank-of-china-in-beijing-chi.jpg",
+        "alt": "Los bancos chinos bajarían tasas para impulsar el crédito",
+        "credit": "Handelsblatt"
+      },
+      "snippets": [
+        {
+          "id": "china-bancos-tasas-plan",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-30",
+          "headline": "Baja de tasas en preparación",
+          "body": "Los grandes bancos y el banco central buscarían estimular el crédito.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3164/2851247041_34f7a750ce_b.jpg",
+            "color": "https://live.staticflickr.com/3164/2851247041_34f7a750ce_b.jpg",
+            "alt": "Baja de tasas en preparación",
+            "credit": "Archivo · Omar A. · flickr · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "china",
+            "tasas"
+          ],
+          "source": {
+            "name": "Handelsblatt",
+            "url": "https://www.handelsblatt.com/finanzen/banken-versicherungen/banken/maerkte-chinas-banken-wollen-offenbar-wirtschaft-mit-zinssenkung-stuetzen/100273720.html",
+            "lang": "de"
+          }
+        },
+        {
+          "id": "china-bancos-tasas-estado",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-30",
+          "headline": "Sin anuncio oficial",
+          "body": "Handelsblatt lo presenta como un plan aparente, aún no confirmado.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3223/2852080026_4e991c151e_b.jpg",
+            "color": "https://live.staticflickr.com/3223/2852080026_4e991c151e_b.jpg",
+            "alt": "Sin anuncio oficial",
+            "credit": "Archivo · Omar A. · flickr · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "china"
+          ],
+          "source": {
+            "name": "Handelsblatt",
+            "url": "https://www.handelsblatt.com/finanzen/banken-versicherungen/banken/maerkte-chinas-banken-wollen-offenbar-wirtschaft-mit-zinssenkung-stuetzen/100273720.html",
+            "lang": "de"
+          }
+        }
+      ]
+    },
+    {
+      "id": "startups-espaciales-isar-astrobase",
+      "category": "tecnologia",
+      "scope": "mundo",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "rocket factory assembly hall",
+      "title": "Isar Aerospace y Astrobase apuestan por cohetes más grandes",
+      "synopsis": "Isar Aerospace abre una planta cerca de Múnich y quiere construir un cohete del tamaño del New Glenn. La india Astrobase levantó US$75 millones para cohetes reutilizables. La competencia con SpaceX se amplía.",
+      "image": {
+        "url": "https://live.staticflickr.com/180/437907471_6596591fc6_b.jpg",
+        "color": "https://live.staticflickr.com/180/437907471_6596591fc6_b.jpg",
+        "alt": "Isar Aerospace y Astrobase apuestan por cohetes más grandes",
+        "credit": "Archivo · hugovk · flickr · CC BY-NC-SA",
+        "stock": true
+      },
+      "snippets": [
+        {
+          "id": "startups-espaciales-isar-astrobase-isar",
+          "kind": "event",
+          "importance": 1,
+          "published": "2026-11-30",
+          "headline": "Nueva planta cerca de Múnich",
+          "body": "Isar Aerospace apunta a un cohete del tamaño del New Glenn.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/675/21706682845_46fa27dd5a_b.jpg",
+            "color": "https://live.staticflickr.com/675/21706682845_46fa27dd5a_b.jpg",
+            "alt": "Nueva planta cerca de Múnich",
+            "credit": "Archivo · United Nations Photo · flickr · CC BY-NC-ND",
+            "stock": true
+          },
+          "tags": [
+            "espacio",
+            "alemania"
+          ],
+          "source": {
+            "name": "Handelsblatt",
+            "url": null,
+            "lang": "de"
+          }
+        },
+        {
+          "id": "startups-espaciales-isar-astrobase-astrobase",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-11-29",
+          "headline": "US$75 millones para Astrobase",
+          "body": "La startup india desarrolla cohetes reutilizables al estilo de SpaceX.",
+          "why": null,
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Mansudae_Assembly_Hall.JPG/1280px-Mansudae_Assembly_Hall.JPG",
+            "color": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Mansudae_Assembly_Hall.JPG/1280px-Mansudae_Assembly_Hall.JPG",
+            "alt": "US$75 millones para Astrobase",
+            "credit": "Archivo · Nicor · Wikimedia Commons · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "espacio",
+            "india"
+          ],
+          "source": {
+            "name": "TechCrunch",
+            "url": "https://techcrunch.com/2026/11/29/indias-astrobase-raises-75m-to-build-spacex-style-reusable-rockets/",
+            "lang": "en"
+          }
+        }
+      ]
+    }
+  ]
+}
