@@ -782,6 +782,14 @@ html.axis-ask-native .axis-gate .ok .instalar, html.axis-ask-hello .axis-gate .o
   --mm-halo: rgba(242, 194, 27, 0.28);          /* the glow round Master Mode's finger of light */
   --mac-shade: rgba(0, 0, 0, 0.38);
   --mac-letters: brightness(0.18);
+  /* (eva02's trial) the UI as a CRT shows it: a cell of the screen's mask (a triad of stripes, red, green, blue, and a
+     dark line under it: three points across, so a phone's fine screen still shows it), how strongly each stripe tints,
+     the line, and the colours fringing the letters as a CRT's beams miss each other by a little */
+  --crt-cell: 3px;
+  --crt-r: #ff2a1f; --crt-g: #2cff3c; --crt-b: #2f63ff; --crt-mask: 0.9;
+  --crt-scan: #b3ada0;
+  --crt-shift: 0.6px; --crt-blur: 0.4px;
+  --crt-fringe-r: rgba(255, 46, 46, 0.5); --crt-fringe-b: rgba(36, 104, 255, 0.5);
   --mac-stripes: repeating-linear-gradient(to bottom, var(--mac-ink) 0 2px, transparent 2px 4px);
   --crt-ink: var(--mac-ink);
   --key-line: var(--mac-ink);
@@ -1142,3 +1150,28 @@ html.axis-ask-native .axis-gate .ok .instalar, html.axis-ask-hello .axis-gate .o
 .axis .bk-a .bk-btn { border: 2px solid var(--bk-ink); border-radius: 8px; background: var(--bk-paper); box-shadow: 0 3px 0 var(--bk-ink); transition: transform 0.06s ease, box-shadow 0.06s ease; }
 .axis .bk-a .bk-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--bk-ink); }
 .axis .bk-a .bk-num { border-radius: 8px; background: var(--bk-ink); }
+
+/* (eva02's trial, 1 Dec) The UI as a CRT shows it, on the ottoman and in Controls first (Marcos: "Not all the ui yet"):
+   over each of them, the screen's mask, a triad of red, green and blue stripes a cell wide with a dark line under every
+   row of cells, multiplied in, so paper reads as lit phosphor and ink as dark; the letters soft at their edges, fringed
+   red to one side and blue to the other where the beams miss each other a little. Canvases with their own paper (the line
+   at the top right, the bee) take the same mask as they are drawn (crtMask in the scene). */
+.axis.crtv .ctl-sheet, .axis.crtv .os-card, .axis.crtv .os-fab, .axis.crtv .update-toast {
+  --mac-letters: brightness(0.18) blur(var(--crt-blur)) drop-shadow(var(--crt-shift) 0 0 var(--crt-fringe-r)) drop-shadow(calc(var(--crt-shift) * -1) 0 0 var(--crt-fringe-b));
+}
+.axis.crtv .ctl-sheet::before, .axis.crtv .os-card::before, .axis.crtv .os-fab::before, .axis.crtv .update-toast::before,
+.axis.crtv .ctl-sheet::after, .axis.crtv .os-card::after, .axis.crtv .os-fab::after, .axis.crtv .update-toast::after {
+  content: ''; position: absolute; inset: 0; z-index: 20; border-radius: inherit; pointer-events: none;
+}
+/* the triad, laid over (lit paper takes its colour and stays lit; ink shows dim coloured dots, as the screen's dark does) */
+.axis.crtv .ctl-sheet::before, .axis.crtv .os-card::before, .axis.crtv .os-fab::before, .axis.crtv .update-toast::before {
+  mix-blend-mode: overlay; opacity: var(--crt-mask);
+  background: repeating-linear-gradient(to right, var(--crt-r) 0 calc(var(--crt-cell) / 3), var(--crt-g) calc(var(--crt-cell) / 3) calc(var(--crt-cell) * 2 / 3), var(--crt-b) calc(var(--crt-cell) * 2 / 3) var(--crt-cell));
+}
+/* and the dark line under every row of cells, multiplied in */
+.axis.crtv .ctl-sheet::after, .axis.crtv .os-card::after, .axis.crtv .os-fab::after, .axis.crtv .update-toast::after {
+  mix-blend-mode: multiply;
+  background: repeating-linear-gradient(to bottom, transparent 0 calc(var(--crt-cell) * 0.67), var(--crt-scan) calc(var(--crt-cell) * 0.67) var(--crt-cell));
+}
+.axis.crtv .update-toast { text-shadow: var(--crt-shift) 0 0 var(--crt-fringe-r), calc(var(--crt-shift) * -1) 0 0 var(--crt-fringe-b); }
+.axis.crtv .hud, .axis.crtv .bee canvas { filter: blur(var(--crt-blur)) drop-shadow(var(--crt-shift) 0 0 var(--crt-fringe-r)) drop-shadow(calc(var(--crt-shift) * -1) 0 0 var(--crt-fringe-b)); }
