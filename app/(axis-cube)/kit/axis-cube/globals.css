@@ -296,19 +296,23 @@ html:has(.axis-loader:not(.out)), html:has(.axis-loader:not(.out)) body { backgr
 }
 .axis .os-key:active, .axis .os-key.on { background: var(--mac-ink); transform: translateY(2px); box-shadow: 0 1px 0 var(--mac-ink); }
 .axis.mac .log .os-key:active canvas, .axis.mac .log .os-key.on canvas, .axis .os-key:active canvas { filter: none; }
-/* CONTROLS and AUDIO: sheets as the list of changes is, a setting each: its name, then minus, its bar of twenty, plus */
+/* CONTROLS and AUDIO: sheets as the list of changes is, a setting each: its name, then minus, its bar of twenty, plus.
+   One gap between every thing on a sheet; the bars' keys, the roll's window and the language's key are all one height
+   (44), RESET a size smaller (Marcos, 1 Dec: "same margin between elements", "Reset can be smaller") */
 .axis .os-body { padding: 0 2px; }
-.axis .os-sheet .ctl { margin: 0 0 30px; }
+.axis .os-sheet .os-body { display: flex; flex-direction: column; gap: 26px; padding-bottom: 6px; }
+.axis .os-sheet .ctl { margin: 0; }
 .axis .os-sheet .ctl-head { display: block; margin: 0 2px 12px; }
 .axis .os-sheet .ctl-line { display: grid; grid-template-columns: 48px minmax(0, 1fr) 48px; gap: 12px; align-items: center; }
 .axis .os-sheet .ctl-meter { display: block; width: 100%; height: 26px; }
-.axis .os-sheet .ctl-reset { margin: 4px auto 0; min-width: 110px; padding: 0 20px; box-sizing: border-box; }   /* as wide as OK */
-.axis .os-sheet .ctl-lang { margin: 14px auto 10px; }   /* the language (eva02's trial): under the roll's card, clear of it and of RESET */
+.axis .os-sheet .ctl-reset { align-self: center; margin: 0; min-width: 110px; padding: 0 20px; box-sizing: border-box; }   /* as wide as OK */
+.axis .os-sheet .ctl-small { align-self: center; height: 34px; margin: 0; padding: 0 16px; box-sizing: border-box; }
+.axis .os-sheet .ctl-lang { align-self: stretch; margin: 0; }   /* the language (eva02's trial): as wide as the roll's window over it */
 /* DISABLE ROLL (3.3.1): a window under the bars, on a lip as How to Play's cards are; its name, an (i), and an old slide
    switch at the right. The (i) opens it downward onto How to Play's card for the roll. Corners by harmonics: the
-   switch 6 in the window's 12 (a gap of 14), its knob 3 in the switch's 6 (a gap of 5); the drawing's 4, as in How to Play */
-.axis .roll-card { margin: 0 0 30px; border: 2px solid var(--mac-ink); border-radius: 12px; background: var(--mac-paper); box-shadow: 0 4px 0 var(--mac-ink); }
-.axis .roll-row { display: flex; align-items: center; gap: 10px; padding: 12px; }
+   switch 6 in the window's 12 (a gap of 6), its knob 3 in the switch's 6 (a gap of 5); the drawing's 4, as in How to Play */
+.axis .roll-card { margin: 0; border: 2px solid var(--mac-ink); border-radius: 12px; background: var(--mac-paper); box-shadow: 0 3px 0 var(--mac-ink); }   /* on a key's lip */
+.axis .roll-row { display: flex; align-items: center; gap: 10px; min-height: 40px; box-sizing: border-box; padding: 4px 4px 4px 12px; }   /* 44 with its line, as a key: the switch 4 in from the window's edge all round but the name's */
 .axis .roll-name { display: block; flex: none; }
 .axis .roll-name canvas { display: block; }
 .axis .roll-name .two { display: none; gap: 6px; }
