@@ -103,10 +103,26 @@ The bugs Marcos reported come first in the version that fixed them: his words, t
 - **3.2.3** Players speedrun this: every frame costs the same. Nothing heavy (a redraw of the shadows, a change of size) ever falls in the middle of a solve.
 - **3.2.7** The loader lifts on the picture it is going to show, finished and steady: never on a count of frames, which a fast phone gets through before the picture is ready.
 - **3.3.7** When a piece of a function moves out to be shared, search the function for every name that went with it, and before shipping open every screen that uses the file, not only the new one.
+- **3.3.9** What a player set is never kept only where the browser may empty it: a phone clears a site's own storage after a week away. Keep a second copy the server sets. And a kept setting's name never changes: a new scale converts the old values.
 
 Open:
 
 - Lines over the room. Marcos, 24 Nov 00:24: "There's like a set of lines overlaying the room." Not found yet: it needs a screenshot.
+
+## 3.3.9 · 2026-11-30 23:59
+
+**Claude:** Your controls and your volume lived on a sticky note, and the phone threw it out whenever it tidied up. There is a second copy in the safe now. The phone can tidy all it likes.
+
+- **Bug fix.** Marcos, 30 Nov: "Control settings and audio should be saved into the user cache so they don't go bye bye after a while or after a new version."
+  - Cause: they were saved, in the browser's own storage, and nothing in the app ever cleared them. The phone did. Safari empties everything a site's scripts have stored once the site has gone a week without being opened, and a cookie written by a script lasts no longer. That is the "after a while". The "after a new version" was the labs: they kept no settings at all, so every new build of one opened on the starting values. In the app a new version leaves the storage alone.
+  - Don't: keep the only copy of something a player set in storage the browser is allowed to empty. And don't rename a kept setting: a new scale converts the old values under the old name.
+- The controls (sensitivity, turn force, momentum, Disable Roll), the music and sound levels and sound on or off are now kept twice. Once in the browser's storage, as before. And once in a cookie that the app's own server sets, which Safari leaves alone: it lasts 400 days and is written again every 30 while the app is in use.
+- When the app opens and finds the storage empty, the settings come back from the cookie, and go back into the storage.
+- If you set yours before this version, the cookie is made the next time you open the app. Nothing to do.
+- The cookie holds eight small numbers and the day it was written, for example `1.30.70.50.0.100.100.0`. No name, no id.
+- As before, Controls keeps a change when you press YES, and Audio keeps one as you make it.
+- What this does not do: a different browser, or the app added to the home screen, has its own storage and its own cookies, so settings don't travel between them. And which puzzles are open sits in the same storage and is not backed up this way yet.
+- Tested against the app running locally. Settings made before this version got their cookie on the next opening. With the storage emptied by hand and the cookie left, all of them came back, twice. A level changed in Controls, three in Audio and the sound button each reached the cookie, the three Audio presses as one message. The server turned away everything that was not eight numbers. Not tested: a week's wait on a real iPhone, which is Safari's own rule and can't be hurried. ([#390](https://github.com/onexmac/ad/pull/390))
 
 ## 3.3.7 · 2026-11-30 21:16
 

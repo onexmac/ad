@@ -5,6 +5,7 @@ import { useVvvInset } from "@/components/vvv/inset";
 import { gateUp, leaveGate, onGate } from "@/lib/axis-cube/gate";
 import { LOADER_HTML } from "@/lib/axis-cube/loader";
 import { pixelPath } from "@/lib/axis-cube/glyph";
+import { keptMuted } from "@/lib/axis-cube/prefs";
 import { makeSound, type AxisSound } from "@/lib/axis-cube/sound";
 
 type Look = "a" | "b" | "c";
@@ -99,7 +100,7 @@ export function Stage({ look = "a", version = "" }: { look?: Look; version?: str
   const voice = useRef<AxisSound | null>(null);
   useEffect(() => {
     const made = (voice.current = makeSound());
-    try { if (localStorage.getItem("axis-cube-muted") === "1") made.mute(true); } catch { /* sound on */ }   // turned off at the couch's lower left last time: off from the welcome on
+    if (keptMuted()) made.mute(true);                    // turned off last time: off from the welcome on
     return () => { made.dispose(); if (voice.current === made) voice.current = null; };
   }, []);
   // The screen's button was pressed. Its tap is the touch that lets the page make sound (the page's first script
@@ -128,7 +129,7 @@ export function Stage({ look = "a", version = "" }: { look?: Look; version?: str
     import("@/lib/axis-cube/scene").then(({ mountAxisCube }) => {
       if (gone || !host.current) return;
       if (location.search.includes("fresh=")) history.replaceState(null, "", location.pathname);   // reloaded past the kept copy for a new version: the address clean again
-      stop = mountAxisCube(host.current, { look, version, latest: `${SCOPE}/version`, changelog: `${SCOPE}/changelog?v=${version}`, scores: `${SCOPE}/scores`, telemetry: `${SCOPE}/telemetry`, loader: loader.current ?? undefined, onShown: () => { keepForNextTime(); document.querySelector('meta[name="theme-color"]')?.setAttribute("content", BARS_ROOM); }, sound: voice.current ?? undefined, hold: gateUp });
+      stop = mountAxisCube(host.current, { look, version, latest: `${SCOPE}/version`, changelog: `${SCOPE}/changelog?v=${version}`, scores: `${SCOPE}/scores`, telemetry: `${SCOPE}/telemetry`, prefs: `${SCOPE}/prefs`, loader: loader.current ?? undefined, onShown: () => { keepForNextTime(); document.querySelector('meta[name="theme-color"]')?.setAttribute("content", BARS_ROOM); }, sound: voice.current ?? undefined, hold: gateUp });
     });
     return () => { gone = true; stop?.(); };
   }, [look, version]);
