@@ -859,6 +859,16 @@ html.axis-ask-native .axis-gate .ok .instalar, html.axis-ask-hello .axis-gate .o
 }
 .axis .update-toast.on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
 .axis .update-toast canvas { display: block; flex: none; image-rendering: pixelated; }
+/* in (eva02's for now): it drops in on a spring, a little past its place and back, as it fades up */
+.axis .update-toast.on { animation: axis-toast-in 0.62s linear backwards; }
+@keyframes axis-toast-in {
+  0% { opacity: 0; transform: translate(-50%, -24px) scale(0.94); }
+  16% { opacity: 1; transform: translate(-50%, 4px) scale(1.02); }
+  32% { transform: translate(-50%, -2.2px) scale(0.992); }
+  50% { transform: translate(-50%, 1px) scale(1.004); }
+  68% { transform: translate(-50%, -0.4px) scale(0.999); }
+  100% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
 /* a tap (3.2.8): pressed, it sinks; let go, the room fades to black behind it, it bounces back as its arrow turns, then
    it fades into the black too, and the reload comes after */
 .axis .update-toast.press { transform: translate(-50%, 0) scale(0.9); transition: transform 0.14s cubic-bezier(0.2, 0.8, 0.3, 1); }
@@ -881,7 +891,7 @@ html.axis-ask-native .axis-gate .ok .instalar, html.axis-ask-hello .axis-gate .o
 @keyframes axis-reload-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) {
   .axis .update-toast { transition: opacity 0.2s ease; transform: translate(-50%, 0); }
-  .axis .update-toast.press, .axis .update-toast.going, .axis .update-toast.going canvas { animation: none; transform: translate(-50%, 0); }
+  .axis .update-toast.on, .axis .update-toast.press, .axis .update-toast.going, .axis .update-toast.going canvas { animation: none; transform: translate(-50%, 0); }
   .axis .update-toast.going canvas { transform: none; }
 }
 /* the bee's thanks: after a report, a small box at the lower middle in the hints' letters, for a moment (clear of the bee's corner either way) */
