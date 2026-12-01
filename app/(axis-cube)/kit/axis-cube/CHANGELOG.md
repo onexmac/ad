@@ -109,7 +109,7 @@ Open:
 
 ## 3.3.6 · 2026-11-30 21:04
 
-**Claude:** Liked the version flaps so much you wanted them on tap? Close: on hold. Press and hold the Cube OS button and it plays the whole board again, any time you like.
+**Claude:** New cool useless little nugget: hold the Cube OS button. No extra lives, no secret level, just the version number doing a little dance. You're welcome.
 
 Asked by Marcos, 30 Nov: "Because I like the version fab hint. Can we have it appear if we long press the fab button?"
 
