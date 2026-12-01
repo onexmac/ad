@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "year": 2026,
+  "week": 49,
+  "date": "2026-11-30",
+  "updatedAt": "2026-12-01T04:00:48.736Z",
+  "isSample": false,
+  "items": [
+    {
+      "id": "zzz-3-5-agents",
+      "franchise": "zzz",
+      "kind": "character",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Version 3.5 adds S-Rank agents Cecilia and Hugie",
+      "dek": "HoYoverse confirms two S-Rank agents for 3.5, a Wind Support and an Ice Rupture. Worth planning pulls, but there is no official date yet.",
+      "body": [
+        "HoYoverse has confirmed two new S-Rank agents for version 3.5, which Dot Esports calls the first Zenless Zone Zero update of 2027. Cecilia Lorei, stage name \"Lady Cersea\", is a Wind Support from the Angels of Delusion. Players first met her in that faction's story in version 2.6. Hugie Hermond is an Ice Rupture agent and a reporter for the Ridu Times. She is the first playable character from that faction and had only been mentioned before, in an Inter-Knot post added in 3.3.",
+        "There is no official release date. Game8's character table lists both agents for January 22, 2027, but cites no HoYoverse source. Dot Esports expects Hugie's banner in the second half of 3.5, which it says is scheduled for early February 2027, without giving a source. Game8 guesses that Cecilia runs in Phase 1 and Hugie in Phase 2 because Cecilia was teased first. Treat all of these as expectations.",
+        "Watch for HoYoverse's own teaser posts and the 3.5 livestream, which should confirm dates and banner order. A widely shared post saying \"you\" will be playable in 3.5 comes from a parody account and is a joke."
+      ],
+      "date": "2026-11-30",
+      "tags": [
+        "agents",
+        "version 3.5",
+        "banners"
+      ],
+      "source": "Dot Esports",
+      "url": "https://dotesports.com/zzz/news/cecilia-hugie-3-5"
+    }
+  ],
+  "suggestions": []
+}
