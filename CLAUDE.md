@@ -12,7 +12,7 @@
 - Deploys happen through Vercel's GitHub integration on push to `main`. Do not
   deploy with the Vercel CLI or a token.
 - Publishing mode, `dummy` or `unison` (Eva lingo; they replaced `sim` and
-  `launch`). Before the first build of a session that works on an app, if
+  the old `launch` mode). Before the first build of a session that works on an app, if
   Marcos hasn't said, ask him once: dummy or unison? Suggest `dummy` for a new
   app and `unison` for one already live, more so when the session comes from
   desktop (`get_session` origin `desktop_app`).
@@ -20,7 +20,7 @@
     stays out): every iteration is shown in the chat as Claude artifacts
     (Artifact tool): the app's labs, eva01 and eva02, built from the
     branch as it stands, or the app itself when it has no labs. Nothing
-    reaches magi0s until he types `unison` or `push all`.
+    reaches magi0s until he says `unison` or `Hasshin!` (below).
   - `unison` (the two pilots in perfect sync, episode 9): both at once. Every
     iteration ships to `main` (branch → PR → merge, without waiting to be
     asked) and is shown as an artifact built from the same commit; he gets the
@@ -52,6 +52,12 @@
     its version in a quiet place and opens the list of changes from it, read
     from the same file. The whole system, with the shared reader
     (`lib/changelog.ts`) and how an app shows it: `docs/changelog.md`.
+  - **Hasshin!** (also **launch** or **push**; Marcos, 1 Dec): not a mode, a
+    one-time push of a lab to live. He names the Eva to release (`Hasshin!
+    eva01`), or, when the conversation makes it obvious, says just Hasshin!,
+    launch or push. That lab's state goes to `main` (branch → PR → merge,
+    with its changelog entries), the app's artifact is rebuilt from the same
+    commit, and he gets both links. The mode stays as it was afterwards.
   - He can set it in his first message (`eva dummy …`, `eva unison …`) and
     switch any time by typing the word; `unison` mid-session also ships what
     is there now.
@@ -120,9 +126,8 @@
     ready can be checked before it ships. Its own start (a shortcut to the
     thing being checked) stays in it.
   - **dock**: eva01 → eva02. What is ready moves over.
-  - **push all**: eva02 → the app. One push to `main`, and its changelog
-    entry, usually a version Marcos names. Bench tools and eva02's own
-    start stay behind.
+  - **Hasshin!**: a lab → the app (above), usually eva02, or whichever Eva
+    he names. Bench tools and a lab's own start stay behind.
   - The Cubes is the worked case (Side-B, then the Sidecar, were eva01's
     old names):
     `node scripts/axis-cube/artifact/build.mjs <out> a eva01|eva02`.
