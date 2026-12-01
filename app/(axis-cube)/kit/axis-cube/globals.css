@@ -241,6 +241,8 @@ html:has(.axis-loader:not(.out)), html:has(.axis-loader:not(.out)) body { backgr
   border: 2px solid var(--mac-ink); border-radius: 50%; background: var(--bee-yellow); box-shadow: 0 0 0 3px var(--mm-halo), 0 4px 10px var(--mac-shade);
 }
 .axis.master.play .mm-ghost.on { display: block; }
+.axis .mm-ghost.tap { z-index: 7; }                    /* the keys' tour: the finger presses the card's keys, over them */
+.axis .mm-key.press { transform: translateY(1px); background: var(--mac-rule); }
 /* the list of lessons: out of the number's key, to the card's left; the scene sizes it as it opens (down, then out to
    the left), its rows at their full size against its upper right, so it uncovers them */
 .axis .mm-pick-wrap { position: absolute; inset: 0; z-index: 5; border-radius: inherit; pointer-events: none; }
