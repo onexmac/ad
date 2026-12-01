@@ -169,6 +169,11 @@ html:has(.axis-loader:not(.out)), html:has(.axis-loader:not(.out)) body { backgr
 .axis .os-fab { border-bottom-right-radius: max(16px, calc(var(--vvv-radius) - 14px)) max(16px, calc(var(--vvv-radius) - 12px)); }
 .axis .os-fab:active, .axis .os-fab[aria-expanded="true"] { transform: translateY(2px); box-shadow: 0 1px 0 var(--mac-ink), 0 4px 10px var(--mac-shade); }
 .axis.play .os-fab, .axis.crt .os-fab, .axis.sheet-up .os-fab { opacity: 0; pointer-events: none; }
+/* a new version (eva01's for now): the button widens to the left, the cube riding out with its left edge, and the
+   version comes up on flaps in the room it leaves (the scene sizes it) */
+.axis .os-fab.flap { overflow: hidden; }
+.axis .os-fab.flap .os-fab-cube { position: absolute; left: var(--fab-cube-l); top: var(--fab-cube-t); }
+.axis .os-fab .os-fab-ver { position: absolute; right: var(--fab-ver-r); top: 50%; margin-top: -7px; }
 .axis.os-fab-on > .mute, .axis.os-fab-on > .ver { display: none; }   /* in the menu now */
 .axis .os-wrap { position: absolute; inset: 0; z-index: 3; border-radius: inherit; pointer-events: none; }
 .axis .os-wrap.open { pointer-events: auto; }
