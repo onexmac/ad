@@ -26,10 +26,10 @@
     asked) and is shown as an artifact built from the same commit; he gets the
     portal link, `https://magi0s.vercel.app/<section>/<slug>`, and the
     artifact's.
-  - Links at the end: links to a published app or an artifact close the
-    message, after the explanation, with nothing after them, not even a short
-    note; the active Evas' one-liners go just above them. The full rule is in
-    `onexmac/magi`'s `CLAUDE.md` ("Links al final").
+  - Links at the end: what Marcos gets closes the message, with nothing after
+    it; the active Evas' one-liners go just above. An artifact is given as its
+    card (the Artifact publish call, last in the turn), never as a typed link.
+    The full rule is in `onexmac/magi`'s `CLAUDE.md` ("Links al final").
   - Changelog (an Eva rule): every app keeps a `CHANGELOG.md` in its folder
     (The Cubes: `app/(axis-cube)/kit/axis-cube/CHANGELOG.md`). Its first push
     to Vercel is 0.1.0; every push after it that changes the app adds an entry
