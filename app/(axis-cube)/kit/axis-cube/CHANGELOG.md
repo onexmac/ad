@@ -101,10 +101,44 @@ The bugs Marcos reported come first in the version that fixed them: his words, t
 - **3.1.6** A lens effect is checked at every size it takes, not only its widest; and what the player looks at (the cubes) is kept in focus.
 - **3.2.2** A shadow map that isn't redrawn must not hold anything that moves; and a shadow on a cube is soft, as a real sun's is.
 - **3.2.3** Players speedrun this: every frame costs the same. Nothing heavy (a redraw of the shadows, a change of size) ever falls in the middle of a solve.
+- **3.2.7** The loader lifts on the picture it is going to show, finished and steady: never on a count of frames, which a fast phone gets through before the picture is ready.
 
 Open:
 
 - Lines over the room. Marcos, 24 Nov 00:24: "There's like a set of lines overlaying the room." Not found yet: it needs a screenshot.
+
+## 3.3.1 · 2026-11-30 19:40
+
+**Claude:** New in the options menu: DISABLE ROLL. For thumbs that wander right of the line and send the cube rolling. Flip it ON and every slide up or down just tips the cube. The manual's page on rolling now ships inside the switch too, in case you forget what you turned off.
+
+Asked by Marcos, 30 Nov: "Add on controls settings a card that says "Disable Roll" with a (i) icon and a On/Off old school switch. Pressing the info icon expands the card to show the Roll animation and explanation below it like you see it in the how to play".
+
+- In Cube OS, Controls has a new card under the three bars: DISABLE ROLL, an (i), and an old slide switch at the right. OFF, the knob sits in ink at the left beside the word OFF. ON, the switch fills with ink, ON shows in paper, and the knob springs to the right.
+- With it ON, a slide up or down right of the line tips the cube over, as a slide left of the line does, instead of rolling it about its front face. It is OFF to start with. SAVE? keeps it along with the bars, and RESET turns it back off.
+- A tap on the (i) fills it with ink and opens the card downward onto How to Play's card for the roll: the drawing playing, its keys and its words. Another tap folds it away, and it is folded again whenever Controls is left.
+- On a narrow phone (under 370 points across) the name takes two lines, so the switch keeps its place inside the card.
+- Tested in a browser: the same slide right of the line rolled the cube with the switch OFF and tipped it with the switch ON. The card fits a 320-point screen. ([#PR](https://github.com/onexmac/ad/pull/PR))
+
+## 3.2.8 · 2026-11-30 19:40
+
+**Claude:** The reload button used to cut to the new version like a cartridge pulled out mid-game. Now the lights go down first, the button clicks, the arrow spins, and the box fades into the dark before anything happens. Much more civilised.
+
+Asked by Marcos, 30 Nov: "Also on tapping the reload before we trigger the call fade out the background, bounce the toast as pressed and have the icon spin, and then the toast fades out into black so it doesn't look as run over."
+
+- Pressed, the box sinks a little. When it's let go, the room fades to black behind it, the box springs back with a bounce, and its arrow makes a turn. Then the box fades into the black too, and only then does the reload come, about 0.9 s after the tap. The new version opens on its own black loading screen, so it all reads as one fade.
+- Tested in a browser: the press, the bounce, the spin, the black, the fade and the reload came in that order. ([#PR](https://github.com/onexmac/ad/pull/PR))
+
+## 3.2.7 · 2026-11-30 19:40
+
+**Claude:** The loading bar was finishing before the room was ready, so you got to watch the stagehands set the scenery up. The curtain now stays down until they've gone home.
+
+- **Bug fix.** Marcos, 30 Nov: "Dunno if it's something of the artifact (I haven't seen it in magi), but the loading bar happens too fast and I get to see render bumps in the ottoman."
+  - Cause: the loader lifted after twenty frames whether or not the room's still had been taken, and on a phone that is a third of a second. So the room could show drawn live, and then the still swapped in under the player's eyes: a bump on the ottoman. A frame that changed size as it opened made a still be taken again, too. And just after loading, as the world's fives came in, the iCube's screen was redrawn and the still was taken again over four heavy frames.
+  - Don't: lift a loader on a count of frames, or before the picture it is going to show is finished.
+- The loader lifts only once the still has been taken and drawn on for eight frames (the first frames over it cost more), and How to Play's pages are in. If the room never comes to rest, it lifts anyway 2.5 s after the room was ready, and within nine seconds of opening, as before.
+- Behind the welcome screen the still is taken too, so the room comes in at once after Start.
+- A redraw with the room at rest (the screen, as the fives come in) takes the still again in one frame, not four.
+- Tested in a browser: the loader lifted only after the still had been drawn on for eight frames, and a redraw of the screen took the still again in a single frame. ([#PR](https://github.com/onexmac/ad/pull/PR))
 
 ## 3.2.5 · 2026-11-30 19:05
 

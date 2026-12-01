@@ -204,7 +204,7 @@ html:has(.axis-loader:not(.out)), html:has(.axis-loader:not(.out)) body { backgr
 .axis .os-sheet .ctl-line { display: grid; grid-template-columns: 48px minmax(0, 1fr) 48px; gap: 12px; align-items: center; }
 .axis .os-sheet .ctl-meter { display: block; width: 100%; height: 26px; }
 .axis .os-sheet .ctl-reset { margin: 4px auto 0; min-width: 110px; padding: 0 20px; box-sizing: border-box; }   /* as wide as OK */
-/* DISABLE ROLL (3.2.6): a window under the bars, on a lip as How to Play's cards are; its name, an (i), and an old slide
+/* DISABLE ROLL (3.3.1): a window under the bars, on a lip as How to Play's cards are; its name, an (i), and an old slide
    switch at the right. The (i) opens it downward onto How to Play's card for the roll. Corners by harmonics: the
    switch 6 in the window's 12 (a gap of 14), its knob 3 in the switch's 6 (a gap of 5); the drawing's 4, as in How to Play */
 .axis .roll-card { margin: 0 0 30px; border: 2px solid var(--mac-ink); border-radius: 12px; background: var(--mac-paper); box-shadow: 0 4px 0 var(--mac-ink); }
@@ -854,7 +854,7 @@ html.axis-ask-native .axis-gate .ok .instalar, html.axis-ask-hello .axis-gate .o
 }
 .axis .update-toast.on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
 .axis .update-toast canvas { display: block; flex: none; image-rendering: pixelated; }
-/* a tap (3.2.6): pressed, it sinks; let go, the room fades to black behind it, it bounces back as its arrow turns, then
+/* a tap (3.2.8): pressed, it sinks; let go, the room fades to black behind it, it bounces back as its arrow turns, then
    it fades into the black too, and the reload comes after */
 .axis .update-toast.press { transform: translate(-50%, 0) scale(0.9); transition: transform 0.14s cubic-bezier(0.2, 0.8, 0.3, 1); }
 .axis .update-toast.going { z-index: 9; animation: axis-toast-bounce 0.6s linear both; }
