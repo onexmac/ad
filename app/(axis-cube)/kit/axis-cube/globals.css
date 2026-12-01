@@ -1155,11 +1155,12 @@ html.axis-ask-native .axis-gate .ok .instalar, html.axis-ask-hello .axis-gate .o
 .axis .bk-a .bk-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--bk-ink); }
 .axis .bk-a .bk-num { border-radius: 8px; background: var(--bk-ink); }
 
-/* (eva02's trial, 1 Dec) The UI as a CRT shows it, on the ottoman and in Controls first (Marcos: "Not all the ui yet";
-   "smoother whilst keeping the old school pixel design, clearer, not blurrier"): the letters, icons and frames are drawn
-   smooth from their pixels by the scene (crtSmooth, pxFrame), and over each box, the screen's faint lines, one under
-   every row of pixels, multiplied in. No softening, no fringes, no stripes of colour: they blurred it. */
-.axis.crtv .ctl-sheet::after, .axis.crtv .os-card::after, .axis.crtv .os-fab::after, .axis.crtv .update-toast::after {
+/* (eva02's trial, 1 Dec) The UI as a CRT shows it, all of Cube OS (Marcos: "smoother whilst keeping the old school
+   pixel design, clearer, not blurrier"; "Let's push the crtv effect on all cube os"): the letters, icons and frames are
+   drawn smooth from their pixels by the scene (crtSmooth, pxFrame), and over each surface, the screen's faint lines,
+   one under every row of pixels, multiplied in. No softening, no fringes, no stripes of colour: they blurred it. */
+.axis.crtv .log::after, .axis.crtv .os-card::after, .axis.crtv .os-fab::after, .axis.crtv .update-toast::after,
+.axis.crtv .sit-card::after, .axis.crtv .kb::after, .axis.crtv .confirm::after, .axis.crtv .entry-line::after, .axis.crtv .bee-thanks::after, .axis.crtv .cube-tip::after {
   content: ''; position: absolute; inset: 0; z-index: 20; border-radius: inherit; pointer-events: none; mix-blend-mode: multiply;
   background: repeating-linear-gradient(to bottom, transparent 0 calc(var(--crt-cell) * 0.67), var(--crt-scan) calc(var(--crt-cell) * 0.67) var(--crt-cell));
 }
@@ -1174,18 +1175,37 @@ html.axis-ask-native .axis-gate .ok .instalar, html.axis-ask-hello .axis-gate .o
 .axis.crtv .sw-knob { --px-line: var(--mac-ink); --px-fill: var(--mac-ink); --px-fill-on: var(--mac-paper); --px-lip: 0; --px-lip-on: 0; }
 .axis.crtv .update-toast { --px-line: var(--crt-ink); --px-fill: var(--confirm-bg); --px-fill-on: var(--confirm-bg); --px-lip: 0; --px-lip-on: 0; }
 .axis.crtv .os-fab { --px-fill-on: var(--mac-paper); --px-soft: 0 8px 18px var(--mac-shade); --px-soft-on: 0 4px 10px var(--mac-shade); }   /* (pressed, it only sinks onto its lip: it stays paper) */
+/* (all of Cube OS) the sheets' OK, the keyboard's keys (END inked, and the other way round when pressed), the cards
+   that ask and tell (YES and OK with their rings), the notes, the name tags, How to Play's cards and keys */
+.axis.crtv .log-close, .axis.crtv .key, .axis.crtv .confirm-row button { --px-line: var(--mac-ink); --px-fill: var(--mac-paper); --px-lip: 2; --px-fill-on: var(--mac-ink); --px-lip-on: 1; }
+.axis.crtv .key.end { --px-fill: var(--mac-ink); --px-fill-on: var(--mac-paper); }
+.axis.crtv .confirm-row .confirm-yes { --px-ring: 1 2; outline: none !important; }
+.axis.crtv .sit-ok { --px-line: var(--crt-ink); --px-fill: var(--crt-ink); --px-lip: 2; --px-fill-on: var(--mac-paper); --px-lip-on: 1; --px-ring: 1 2; outline: none !important; }
+.axis.crtv .kb, .axis.crtv .confirm, .axis.crtv .entry-line, .axis.crtv .sit-card { --px-line: var(--mac-ink); --px-fill: var(--mac-paper); --px-lip: 0; --px-soft: 0 10px 28px var(--mac-shade); }
+.axis.crtv .sit-card { --px-line: var(--crt-ink); --px-fill: var(--confirm-bg); }
+.axis.crtv .confirm-head { --px-line: var(--mac-ink); --px-fill: var(--mac-ink); --px-lip: 0; }
+.axis.crtv .log-es-note, .axis.crtv .bee-thanks, .axis.crtv .cube-tip { --px-line: var(--crt-ink); --px-fill: var(--confirm-bg); --px-lip: 0; }
+.axis.crtv .log-es-note { --px-fill: transparent; }
+.axis.crtv .bk-card, .axis.crtv .bk-hero { --px-line: var(--bk-ink); --px-fill: var(--bk-paper); --px-lip: 2; }
+.axis.crtv .bk-hero, .axis.crtv .bk-anim { --px-fill: var(--bk-panel); }
+.axis.crtv .bk-anim, .axis.crtv .bk-tab { --px-line: var(--bk-ink); --px-lip: 0; }
+.axis.crtv .bk-tab { --px-fill: var(--bk-paper); }
+.axis.crtv .bk-key { --px-line: var(--bk-ink); --px-fill: var(--bk-paper); --px-lip: 1; }
+.axis.crtv .bk-btn { --px-line: var(--bk-ink); --px-fill: var(--bk-paper); --px-lip: 2; --px-lip-on: 1; }
 .axis.crtv .os-card, .axis.crtv .os-alert { --px-soft: 0 14px 32px var(--mac-shade); }
 .axis.crtv .pxf {
   border-color: transparent !important; background: transparent !important; box-shadow: var(--px-soft, none) !important;
   border-image: var(--pf) var(--pf-slice) fill / var(--pf-width) / var(--pf-out) stretch !important;
 }
 .axis.crtv .os-key.pxf:active, .axis.crtv .os-key.pxf.on, .axis.crtv .os-fab.pxf:active, .axis.crtv .os-fab.pxf[aria-expanded="true"],
-.axis.crtv .roll-switch.pxf.on, .axis.crtv .roll-switch.on .sw-knob.pxf {
+.axis.crtv .roll-switch.pxf.on, .axis.crtv .roll-switch.on .sw-knob.pxf, .axis.crtv .log-close.pxf:active, .axis.crtv .key.pxf:active,
+.axis.crtv .confirm-row button.pxf:active, .axis.crtv .sit-ok.pxf:active, .axis.crtv .bk-btn.pxf:active {
   border-image: var(--pf-on) var(--pf-on-slice) fill / var(--pf-on-width) / var(--pf-on-out) stretch !important;
   box-shadow: var(--px-soft-on, var(--px-soft, none)) !important;
 }
 /* the screen's mask over a framed box: over its line too, and cut to its stepped corners */
-.axis.crtv .os-fab.pxf::after, .axis.crtv .update-toast.pxf::after {
+.axis.crtv .os-fab.pxf::after, .axis.crtv .update-toast.pxf::after, .axis.crtv .sit-card.pxf::after, .axis.crtv .kb.pxf::after, .axis.crtv .confirm.pxf::after,
+.axis.crtv .entry-line.pxf::after, .axis.crtv .bee-thanks.pxf::after, .axis.crtv .cube-tip.pxf::after {
   inset: calc(var(--pf-bw) * -1); border-radius: 0;
   -webkit-mask-box-image: var(--pf) var(--pf-slice) fill / var(--pf-width) / var(--pf-out) stretch;
 }
