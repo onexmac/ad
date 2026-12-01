@@ -119,7 +119,7 @@ Asked by Marcos, 30 Nov: "After loading and after (dunno when are you sure we ar
 - It comes once the room is up and running at full speed: two seconds after the black starts to lift, and twenty frames in a row without a jolt (six seconds at most).
 - It is quiet: no sound and no buzz, since nothing has been touched yet. A tap on the button, a puzzle picked up, the iCube or a sheet put it away at once. A first visit shows nothing, and neither does a version already seen.
 - Which one tells of a new version: one found while the app loads is loaded there and then, and the button flaps it in. One found at a later check, with the app already running, gets the box at the top. Never both at once: the box waits for the flaps, and flaps that would start with a newer version waiting don't play.
-- Tested in a browser: the button went from 56 to 148 points and back, V3.3.1 came up on flaps, and the pixel flip went out and back in its steps. In the app's own build it played for a phone that had seen 3.3.1, and not for a first visit or a version already seen. ([#PR](https://github.com/onexmac/ad/pull/PR))
+- Tested in a browser: the button went from 56 to 148 points and back, V3.3.1 came up on flaps, and the pixel flip went out and back in its steps. In the app's own build it played for a phone that had seen 3.3.1, and not for a first visit or a version already seen. ([#387](https://github.com/onexmac/ad/pull/387))
 
 ## 3.3.2 · 2026-11-30 20:42
 
@@ -128,7 +128,7 @@ Asked by Marcos, 30 Nov: "After loading and after (dunno when are you sure we ar
 Asked by Marcos, 30 Nov: "Let's have the toast springy fade in."
 
 - The box at the top drops in from 24 points above and a touch smaller, fades up within the first tenth of a second, goes a little past its place and settles, all in about 0.6 s. It still leaves with a plain fade. With reduced motion it simply appears.
-- Tested in a browser: it came in from 24 points above, overshot by about 2, and settled in about 0.6 s. ([#PR](https://github.com/onexmac/ad/pull/PR))
+- Tested in a browser: it came in from 24 points above, overshot by about 2, and settled in about 0.6 s. ([#387](https://github.com/onexmac/ad/pull/387))
 
 ## 3.3.1 · 2026-11-30 19:40
 
