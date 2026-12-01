@@ -320,12 +320,12 @@ html:has(.axis-loader:not(.out)), html:has(.axis-loader:not(.out)) body { backgr
 .axis .os-sheet .ctl-reset { align-self: center; margin: 0; min-width: 110px; padding: 0 20px; box-sizing: border-box; }   /* as wide as OK */
 .axis .os-sheet .ctl-small { align-self: center; height: 34px; margin: 0; padding: 0 16px; box-sizing: border-box; }
 .axis .os-sheet .ctl-lang { align-self: stretch; height: 60px; margin: 0; border-radius: 16px; }   /* the language (eva02's trial): the roll's window over it, its size and corners */
-/* (eva02) the language changed where it stands: every touch held off while it turns; across the key, a pill that grows
-   as the other language comes in and draws off to the right as its words flap in (6 in from the key's 2 px line, in a
-   key rounded 16: a pill's own round ends, past what harmonics asks) */
+/* (eva02) the language changed where it stands: every touch held off while it turns; in the key's middle, the loading
+   screen's own bar (.axis-loader .bar: the same line, track and fill, the rules shared below), growing out from the
+   left as the other language comes in and drawing off to the right as its words flap in */
 .axis .os-sheet .ctl-lang { position: relative; overflow: hidden; }
 .axis .ctl-lang canvas { position: relative; }
-.axis .lang-pill { position: absolute; inset: 6px; z-index: 1; border-radius: 22px; background: var(--mac-ink); clip-path: inset(0 100% 0 0 round 22px); pointer-events: none; }
+.axis .lang-pill { z-index: 1; clip-path: inset(-2px 100% -2px 0 round 6px); pointer-events: none; }
 .axis .lang-shield { position: absolute; inset: 0; z-index: 60; display: none; border-radius: inherit; }
 .axis.lang-busy .lang-shield { display: block; }
 /* DISABLE ROLL (3.3.1): a window under the bars, on a lip as How to Play's cards are; its name, an (i), and an old slide
@@ -650,17 +650,18 @@ html:has(.axis-loader.framed), html:has(.axis-loader.framed) body { background: 
 .axis-loader .p.left { transform: rotateY(-90deg) translateZ(calc(var(--edge) / 2)); }
 .axis-loader .p.top { transform: rotateX(90deg) translateZ(calc(var(--edge) / 2)); }
 .axis-loader .p.bottom { transform: rotateX(-90deg) translateZ(calc(var(--edge) / 2)); }
-.axis-loader .bar {
+.axis-loader .bar, .axis .lang-pill {                   /* the loading bar: one design, on the loading screen and in the language key (Marcos, 1 Dec) */
   position: absolute; left: 50%; top: 75%; transform: translate(-50%, -50%);
   box-sizing: border-box; display: block; width: min(48vw, 200px); height: 12px; padding: 2px;
   border: 1.5px solid var(--load-ink); border-radius: 6px;
 }
-.axis-loader .track { display: block; height: 100%; border-radius: 2.5px; overflow: hidden; }
-.axis-loader .track i {
+.axis .lang-pill { top: 50%; }                          /* (in the key: its middle) */
+.axis-loader .track, .axis .lang-pill .track { display: block; height: 100%; border-radius: 2.5px; overflow: hidden; }
+.axis-loader .track i, .axis .lang-pill .track i {
   display: block; height: 100%; border-radius: 2.5px; background: var(--load-ink);
   transform: translateX(-100%);
-  animation: axis-load 14s cubic-bezier(0.08, 0.72, 0.12, 1) forwards;
 }
+.axis-loader .track i { animation: axis-load 14s cubic-bezier(0.08, 0.72, 0.12, 1) forwards; }
 @keyframes axis-load { to { transform: translateX(-8%); } }
 /* The cube keeps turning under "reduce motion" too: it is small, it is the sign that the app is loading, and a
    still one reads as the app having stopped. */
