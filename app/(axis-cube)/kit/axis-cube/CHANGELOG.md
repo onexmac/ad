@@ -122,7 +122,7 @@ Asked by Marcos, 1 Dec: "Can we try on eva02 modeling the iCube into an ICM (Int
 - The monitor sits toward the unit's right end, so with a cube in hand its screen stays inside the frame.
 - A tap on it, the hold and the close-up work as they did; the tap finds the whole machine.
 - How to Play: the three cards that showed the iCube draw the ICM now, and the words say ICM.
-- Tested in a browser in all three looks, from the room, with a cube in hand and close up on the screen, and How to Play's three cards. No errors. ([#PR](https://github.com/onexmac/ad/pull/PR))
+- Tested in a browser in all three looks, from the room, with a cube in hand and close up on the screen, and How to Play's three cards. No errors. ([#391](https://github.com/onexmac/ad/pull/391))
 
 ## 3.3.9 · 2026-11-30 23:59
 
