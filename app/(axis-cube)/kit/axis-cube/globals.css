@@ -303,6 +303,7 @@ html:has(.axis-loader:not(.out)), html:has(.axis-loader:not(.out)) body { backgr
 .axis .os-sheet .ctl-line { display: grid; grid-template-columns: 48px minmax(0, 1fr) 48px; gap: 12px; align-items: center; }
 .axis .os-sheet .ctl-meter { display: block; width: 100%; height: 26px; }
 .axis .os-sheet .ctl-reset { margin: 4px auto 0; min-width: 110px; padding: 0 20px; box-sizing: border-box; }   /* as wide as OK */
+.axis .os-sheet .ctl-lang { margin: 14px auto 10px; }   /* the language (eva02's trial): under the roll's card, clear of it and of RESET */
 /* DISABLE ROLL (3.3.1): a window under the bars, on a lip as How to Play's cards are; its name, an (i), and an old slide
    switch at the right. The (i) opens it downward onto How to Play's card for the roll. Corners by harmonics: the
    switch 6 in the window's 12 (a gap of 14), its knob 3 in the switch's 6 (a gap of 5); the drawing's 4, as in How to Play */
@@ -375,6 +376,9 @@ html:has(.axis-loader:not(.out)), html:has(.axis-loader:not(.out)) body { backgr
    fold opens from no height to its own (a one-row grid going from 0fr to 1fr), so nothing jumps */
 .axis .rel { padding: 22px 0 calc(18px + 1lh); border-top: 1px dashed var(--key-line); }   /* a blank line after each version */
 .axis .log-body > .rel:first-child { border-top: 0; padding-top: 4px; }
+/* in Spanish (eva02's trial): the bitácora stays in English, and a box at its top owns up to it */
+.axis .log-es-note { margin: 0 0 18px; padding: 10px 12px; border: 2px solid var(--crt-ink); border-radius: 10px; }
+.axis .log-body > .log-es-note + .rel { border-top: 0; padding-top: 4px; }
 .axis .rel h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 0 0 14px; font-size: inherit; font-weight: inherit; }
 .axis .rel h3 .num { padding: 0 0.3em; background: var(--crt-ink); color: var(--log-bg); }
 .axis .rel b { display: block; margin-bottom: 5px; font-weight: inherit; }
@@ -656,6 +660,10 @@ html.axis-ask:not(.axis-ask-hello) .axis-loader .c, html.axis-ask:not(.axis-ask-
 html.axis-ask .axis-gate { background: transparent; }
 .axis-gate .mark { display: none; }
 .axis-loader .bar { transition: opacity 0.2s ease; }
+/* a change of language (eva02's trial): the loader comes back over the room, its paper first and then its dark things
+   (the cube, the bar), and goes the other way round, its paper last */
+.axis-loader.swap .cube, .axis-loader.swap .bar { transition: opacity 0.32s ease; }
+.axis-loader.swap.dim .cube, .axis-loader.swap.dim .bar { opacity: 0; }
 html.axis-ask .axis-loader .bar { opacity: 0; }
 .axis-gate .mark {
   position: absolute; left: 50%; top: 50%;
