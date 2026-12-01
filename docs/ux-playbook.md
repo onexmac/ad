@@ -20,8 +20,9 @@ matched; when they differ, Updatr is the newer and better-tested one.
     the app itself when it has none); nothing reaches magi0s.
   - `unison`: each iteration goes straight to `main` and to the chat as an
     artifact, and the reply carries both links. A mode, not a one-time thing.
-  - `Hasshin!` (or launch, or push), with the Eva to release (`Hasshin! eva01`)
-    unless it is obvious: a one-time push of that lab to live.
+  - Besides the two modes, Marcos's command `Hasshin!` (or launch, or push),
+    with the Eva to release (`Hasshin! eva01`) unless it is obvious: a one-time
+    push of that lab to live.
   - Either way, the app's only home is `https://magi0s.vercel.app/<section>/<slug>`.
     Never send a Vercel branch preview (it sits behind a login).
 - **The artifact is built from the repo's own code** (see

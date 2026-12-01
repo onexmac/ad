@@ -11,8 +11,8 @@
   create or suggest new repositories for apps.
 - Deploys happen through Vercel's GitHub integration on push to `main`. Do not
   deploy with the Vercel CLI or a token.
-- Publishing mode, `dummy` or `unison` (Eva lingo; they replaced `sim` and
-  the old `launch` mode). Before the first build of a session that works on an app, if
+- Publishing mode: only two, `dummy` or `unison` (Eva lingo; they replaced
+  `sim` and the old `launch` mode). Before the first build of a session that works on an app, if
   Marcos hasn't said, ask him once: dummy or unison? Suggest `dummy` for a new
   app and `unison` for one already live, more so when the session comes from
   desktop (`get_session` origin `desktop_app`).
@@ -52,8 +52,8 @@
     its version in a quiet place and opens the list of changes from it, read
     from the same file. The whole system, with the shared reader
     (`lib/changelog.ts`) and how an app shows it: `docs/changelog.md`.
-  - **Hasshin!** (also **launch** or **push**; Marcos, 1 Dec): not a mode, a
-    one-time push of a lab to live. He names the Eva to release (`Hasshin!
+  - **Hasshin!** (also **launch** or **push**; Marcos, 1 Dec): not a mode or
+    a rule but his command, a one-time push of a lab to live. He names the Eva to release (`Hasshin!
     eva01`), or, when the conversation makes it obvious, says just Hasshin!,
     launch or push. That lab's state goes to `main` (branch → PR → merge,
     with its changelog entries), the app's artifact is rebuilt from the same
