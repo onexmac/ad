@@ -116,7 +116,7 @@ Asked by Marcos, 30 Nov: "Because I like the version fab hint. Can we have it ap
 - Hold the Cube OS button for about half a second and the version flaps in on the button, with the cube's pixel flip, just as it does after an update. After four seconds it closes as usual. A buzz says the hold took.
 - Letting go after a long press opens no menu. A tap opens the menu as before, and a tap while the version is showing puts it away and opens the menu.
 - A slide of more than 10 points while holding is not a long press. Holding while the version is already showing does nothing more. The browser's own long-press menu is kept off the button.
-- Tested in a browser: a 0.7 s press played the flaps and letting go opened no menu, and a tap afterwards opened the menu. ([#PR](https://github.com/onexmac/ad/pull/PR))
+- Tested in a browser: a 0.7 s press played the flaps and letting go opened no menu, and a tap afterwards opened the menu. ([#388](https://github.com/onexmac/ad/pull/388))
 
 ## 3.3.5 · 2026-11-30 20:42
 
