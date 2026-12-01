@@ -107,6 +107,17 @@ Open:
 
 - Lines over the room. Marcos, 24 Nov 00:24: "There's like a set of lines overlaying the room." Not found yet: it needs a screenshot.
 
+## 3.3.6 · 2026-11-30 21:04
+
+**Claude:** Liked the version flaps so much you wanted them on tap? Close: on hold. Press and hold the Cube OS button and it plays the whole board again, any time you like.
+
+Asked by Marcos, 30 Nov: "Because I like the version fab hint. Can we have it appear if we long press the fab button?"
+
+- Hold the Cube OS button for about half a second and the version flaps in on the button, with the cube's pixel flip, just as it does after an update. After four seconds it closes as usual. A buzz says the hold took.
+- Letting go after a long press opens no menu. A tap opens the menu as before, and a tap while the version is showing puts it away and opens the menu.
+- A slide of more than 10 points while holding is not a long press. Holding while the version is already showing does nothing more. The browser's own long-press menu is kept off the button.
+- Tested in a browser: a 0.7 s press played the flaps and letting go opened no menu, and a tap afterwards opened the menu. ([#388](https://github.com/onexmac/ad/pull/388))
+
 ## 3.3.5 · 2026-11-30 20:42
 
 **Claude:** Patch day now has a little ceremony. Open The Cubes on a version you haven't played yet, and once the room is up and running the Cube OS button slides open like a departures board. The new number clatters in on split flaps while the pixel cube turns itself inside out. Then it all folds away. No sound, because nobody likes a noisy board at that hour.
