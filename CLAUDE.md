@@ -18,7 +18,7 @@
   desktop (`get_session` origin `desktop_app`).
   - `dummy` (the Dummy System: the Eva runs on a recorded pilot, the real one
     stays out): every iteration is shown in the chat as Claude artifacts
-    (Artifact tool): the app's labs, Sidecar and Sidebar, built from the
+    (Artifact tool): the app's labs, eva01 and eva02, built from the
     branch as it stands, or the app itself when it has no labs. Nothing
     reaches magi0s until he types `unison` or `push all`.
   - `unison` (the two pilots in perfect sync, episode 9): both at once. Every
@@ -108,24 +108,27 @@
   centre lies between the box's middle and the
   ink's centre of mass, set a touch above the frame's middle. When Marcos says
   core, this is it (playbook, Principles 8; Noticss's icon is the worked case).
-- **Sidecar** and **Sidebar** (Eva lingo): an app's two labs, builds for
-  trying things before they reach the app. Each is shown as an artifact (the
-  `dummy` way, whatever the mode), never on magi0s, and a change that touches
-  only a lab gets no changelog entry.
-  - **Sidecar**: the workshop. New work starts here, with whatever bench tools
+- **eva01** and **eva02** (Eva lingo; once the Sidecar and the Sidebar,
+  Marcos, 1 Dec): an app's labs, builds for trying things before they reach
+  the app. Each is shown as an artifact (the `dummy` way, whatever the mode),
+  never on magi0s, and a change that touches only a lab gets no changelog
+  entry. Build one lab an iteration, the one the work is in, never both for
+  nothing. More labs, when an app needs them: eva00, eva04, eva08 (Mari's).
+  - **eva01**: the workshop. New work starts here, with whatever bench tools
     it needs to be tried, and those tools never leave it.
-  - **Sidebar**: the next release, played as the app plays it, so what is
+  - **eva02**: the next release, played as the app plays it, so what is
     ready can be checked before it ships. Its own start (a shortcut to the
     thing being checked) stays in it.
-  - **dock**: Sidecar → Sidebar. What is ready moves over.
-  - **push all**: Sidebar → the app. One push to `main`, and its changelog
-    entry, usually a version Marcos names. Bench tools and the Sidebar's own
+  - **dock**: eva01 → eva02. What is ready moves over.
+  - **push all**: eva02 → the app. One push to `main`, and its changelog
+    entry, usually a version Marcos names. Bench tools and eva02's own
     start stay behind.
-  - The Cubes is the worked case (Side-B was the Sidecar's old name):
-    `node scripts/axis-cube/artifact/build.mjs <out> a sidecar|sidebar`.
+  - The Cubes is the worked case (Side-B, then the Sidecar, were eva01's
+    old names):
+    `node scripts/axis-cube/artifact/build.mjs <out> a eva01|eva02`.
     Both open as the app does, on the ottoman with nothing up (no How to
-    Play, no high score). In the Sidecar a tap on the floor drops the next
-    puzzle; the Sidebar has every puzzle open.
+    Play, no high score). In eva01 a tap on the floor drops the next
+    puzzle; eva02 has every puzzle open.
 - **dogma** (Eva lingo; Central Dogma, where NERV keeps what matters): when
   Marcos writes dogma as an order (alone, or opening or closing a message)
   with a new rule, guideline, lesson or system to put in place, or about what
