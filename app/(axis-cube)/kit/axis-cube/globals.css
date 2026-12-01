@@ -315,7 +315,7 @@ html:has(.axis-loader:not(.out)), html:has(.axis-loader:not(.out)) body { backgr
 .axis .roll-row { display: flex; align-items: center; gap: 10px; min-height: 40px; box-sizing: border-box; padding: 4px 4px 4px 12px; }   /* 44 with its line, as a key: the switch 4 in from the window's edge all round but the name's */
 .axis .roll-name { display: block; flex: none; }
 .axis .roll-name canvas { display: block; }
-.axis .roll-name .two { display: none; gap: 6px; }
+.axis .roll-name .two { display: none; gap: 4px; }   /* (two lines of 14 and 4 between: still 44 with the window's line) */
 @media (max-width: 369px) { .axis .roll-name .one { display: none; } .axis .roll-name .two { display: grid; } }   /* a narrow phone: on two lines */
 .axis .roll-info {
   position: relative; flex: none; display: grid; place-items: center; width: 30px; height: 30px; margin: 0 auto 0 0; padding: 0; border: 0; background: none; cursor: pointer;
