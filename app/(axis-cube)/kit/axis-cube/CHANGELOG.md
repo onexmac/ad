@@ -116,7 +116,7 @@ Open:
   - Cause: in 3.3.1, to show How to Play's card for the roll inside Controls, the way the booklet reads its colours moved out into a shared piece. One line further down the booklet's build still called a small helper that had gone with it. So the first tap began building the booklet and stopped there with an error, and nothing opened. The second tap found the half-built booklet and opened it, blank.
   - Don't: move a piece out of a function without searching the rest of it for every name that went too. And before shipping, open every screen that uses the file, not only the new one that was being tested (3.3.1's tests opened the roll card in Controls, never How to Play itself).
 - That line reads its colour on its own again. How to Play opens on the first tap, every page and card in it.
-- Tested in a browser: the build that was live threw the error on the first tap and opened nothing. With the fix it opened on the first tap, all 13 pages and 32 cards, with no errors. ([#PR](https://github.com/onexmac/ad/pull/PR))
+- Tested in a browser: the build that was live threw the error on the first tap and opened nothing. With the fix it opened on the first tap, all 13 pages and 32 cards, with no errors. ([#389](https://github.com/onexmac/ad/pull/389))
 
 ## 3.3.6 · 2026-11-30 21:04
 
