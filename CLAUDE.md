@@ -11,16 +11,16 @@
   create or suggest new repositories for apps.
 - Deploys happen through Vercel's GitHub integration on push to `main`. Do not
   deploy with the Vercel CLI or a token.
-- Publishing mode, `dummy` or `unison` (Eva lingo; they replaced `sim` and
-  `launch`). Before the first build of a session that works on an app, if
+- Publishing mode: only two, `dummy` or `unison` (Eva lingo; they replaced
+  `sim` and the old `launch` mode). Before the first build of a session that works on an app, if
   Marcos hasn't said, ask him once: dummy or unison? Suggest `dummy` for a new
   app and `unison` for one already live, more so when the session comes from
   desktop (`get_session` origin `desktop_app`).
   - `dummy` (the Dummy System: the Eva runs on a recorded pilot, the real one
     stays out): every iteration is shown in the chat as Claude artifacts
-    (Artifact tool): the app's labs, Sidecar and Sidebar, built from the
+    (Artifact tool): the app's labs, eva01 and eva02, built from the
     branch as it stands, or the app itself when it has no labs. Nothing
-    reaches magi0s until he types `unison` or `push all`.
+    reaches magi0s until he says `unison` or `Hasshin!` (below).
   - `unison` (the two pilots in perfect sync, episode 9): both at once. Every
     iteration ships to `main` (branch → PR → merge, without waiting to be
     asked) and is shown as an artifact built from the same commit; he gets the
@@ -52,6 +52,12 @@
     its version in a quiet place and opens the list of changes from it, read
     from the same file. The whole system, with the shared reader
     (`lib/changelog.ts`) and how an app shows it: `docs/changelog.md`.
+  - **Hasshin!** (also **launch** or **push**; Marcos, 1 Dec): not a mode or
+    a rule but his command, a one-time push of a lab to live. He names the Eva to release (`Hasshin!
+    eva01`), or, when the conversation makes it obvious, says just Hasshin!,
+    launch or push. That lab's state goes to `main` (branch → PR → merge,
+    with its changelog entries), the app's artifact is rebuilt from the same
+    commit, and he gets both links. The mode stays as it was afterwards.
   - He can set it in his first message (`eva dummy …`, `eva unison …`) and
     switch any time by typing the word; `unison` mid-session also ships what
     is there now.
@@ -108,24 +114,26 @@
   centre lies between the box's middle and the
   ink's centre of mass, set a touch above the frame's middle. When Marcos says
   core, this is it (playbook, Principles 8; Noticss's icon is the worked case).
-- **Sidecar** and **Sidebar** (Eva lingo): an app's two labs, builds for
-  trying things before they reach the app. Each is shown as an artifact (the
-  `dummy` way, whatever the mode), never on magi0s, and a change that touches
-  only a lab gets no changelog entry.
-  - **Sidecar**: the workshop. New work starts here, with whatever bench tools
+- **eva01** and **eva02** (Eva lingo; once the Sidecar and the Sidebar,
+  Marcos, 1 Dec): an app's labs, builds for trying things before they reach
+  the app. Each is shown as an artifact (the `dummy` way, whatever the mode),
+  never on magi0s, and a change that touches only a lab gets no changelog
+  entry. Build one lab an iteration, the one the work is in, never both for
+  nothing. More labs, when an app needs them: eva00, eva04, eva08 (Mari's).
+  - **eva01**: the workshop. New work starts here, with whatever bench tools
     it needs to be tried, and those tools never leave it.
-  - **Sidebar**: the next release, played as the app plays it, so what is
+  - **eva02**: the next release, played as the app plays it, so what is
     ready can be checked before it ships. Its own start (a shortcut to the
     thing being checked) stays in it.
-  - **dock**: Sidecar → Sidebar. What is ready moves over.
-  - **push all**: Sidebar → the app. One push to `main`, and its changelog
-    entry, usually a version Marcos names. Bench tools and the Sidebar's own
-    start stay behind.
-  - The Cubes is the worked case (Side-B was the Sidecar's old name):
-    `node scripts/axis-cube/artifact/build.mjs <out> a sidecar|sidebar`.
+  - **dock**: eva01 → eva02. What is ready moves over.
+  - **Hasshin!**: a lab → the app (above), usually eva02, or whichever Eva
+    he names. Bench tools and a lab's own start stay behind.
+  - The Cubes is the worked case (Side-B, then the Sidecar, were eva01's
+    old names):
+    `node scripts/axis-cube/artifact/build.mjs <out> a eva01|eva02`.
     Both open as the app does, on the ottoman with nothing up (no How to
-    Play, no high score). In the Sidecar a tap on the floor drops the next
-    puzzle; the Sidebar has every puzzle open.
+    Play, no high score). In eva01 a tap on the floor drops the next
+    puzzle; eva02 has every puzzle open.
 - **dogma** (Eva lingo; Central Dogma, where NERV keeps what matters): when
   Marcos writes dogma as an order (alone, or opening or closing a message)
   with a new rule, guideline, lesson or system to put in place, or about what

@@ -106,6 +106,19 @@ Open:
 
 - Lines over the room. Marcos, 24 Nov 00:24: "There's like a set of lines overlaying the room." Not found yet: it needs a screenshot.
 
+## 3.2.5 · 2026-11-30 19:05
+
+**Claude:** The Cubes now phones home on its own to ask about a newer build. A copy left open on your home screen used to sit on old code until it was swiped away for good, like a cartridge nobody ever took out of the console. Now a little Cube OS box drops in from the top, and one tap loads the patch.
+
+Asked by Marcos, 30 Nov: "Can the browser check if there's a new version after the user comes back? If the user doesn't force quit the app there's no way for them to update it. A recycle circular reload icon on a hint box cube os style would be awesome if it can pop above as a toast to tell make the user reload the app." On when it asks: "If the app is at the loading screen the first thing it does is check for a new version. If the app isn't at the loading screen, please have a delay for the check, that way it doesn't crowd the app launch, most likely the user will be playing mid game. I don't want it to feel slowed down because of a server check that should happen in the background. That's why the toast has to come from the top, not at the bottom (that's where the controls live)." And: "Let's keep it at 6s the check."
+
+- On opening, the first thing the app does, behind the loading screen, is ask the site which version is current. If a newer one is out and the room isn't up yet, the app reloads straight into it, skipping the copy kept on the phone. It does this once per version, so a stale answer can't send it round in circles.
+- Coming back to the app (from another app, or with the phone woken up), it waits six seconds and then asks in the background. Most likely a game is under way, so nothing about the return waits on the network. It asks at most once every twenty seconds, and not at all while it is put away.
+- If a newer version is out, a small Cube OS box drops in from the top, clear of the controls at the bottom. It shows a pixel reload arrow, drawn by hand on a grid of 16, and "New version" with its number, then "Tap to reload". It comes in quietly, with no sound and no buzz. It shows in the room and over a game, but not in the iCube's close-up or over a sheet. A tap loads the new version.
+- The site gives its version at `/kit/axis-cube/version`, set when it is built, so each deploy answers with its own.
+- This starts with this version. A copy at 3.2.3 or older has no check, so it needs one last close to get here.
+- Tested in a browser on the app's own build, with the site's answer faked as newer. On opening, the app reloaded into it once and didn't loop. On coming back, the box dropped in from the top six seconds later. ([#385](https://github.com/onexmac/ad/pull/385))
+
 ## 3.2.3 · 2026-11-30 18:46
 
 **Claude:** The heaviest frames used to land right in the middle of your solve, like a pothole in the fast lane. They've been moved to the parking lot.
