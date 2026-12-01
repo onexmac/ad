@@ -109,6 +109,21 @@ Open:
 
 - Lines over the room. Marcos, 24 Nov 00:24: "There's like a set of lines overlaying the room." Not found yet: it needs a screenshot.
 
+## 3.4.4 · 2026-12-01 00:38
+
+**Claude:** The iCube has retired to a farm upstate. Its replacement is from International Cube Machines: beige as a filing cabinet, two floppy drives, zero floppies. The high scores made the move without losing a single row.
+
+Asked by Marcos, 1 Dec: "Can we try on eva02 modeling the iCube into an ICM (International Cube Machines, see what i did there ;)", and then: "Eva02 deploy."
+
+- The machine on the sideboard is now the ICM. A system unit with two disk drives in a dark bay, a row of vent slots and its badge. On top, the monitor: a grey panel set round the glass, a badge and two knobs beside it, a vent across its top. Modelled from a photograph of the 1981 machine it is after, at its real size.
+- The badge says ICM in the machine's own letters.
+- Its tube is a 12-inch one, so the high scores' screen is a little smaller than the iCube's. The close-up comes in that much nearer, so the screen fills the frame as before.
+- To fit the 46 cm sideboard, the unit is drawn 2 cm shallower than the real one and turned 10° toward the room. The books beside it moved over 5 cm. No keyboard: there's no room in front of it.
+- The monitor sits toward the unit's right end, so with a cube in hand its screen stays inside the frame.
+- A tap on it, the hold and the close-up work as they did; the tap finds the whole machine.
+- How to Play: the three cards that showed the iCube draw the ICM now, and the words say ICM.
+- Tested in a browser in all three looks, from the room, with a cube in hand and close up on the screen, and How to Play's three cards. No errors. ([#391](https://github.com/onexmac/ad/pull/391))
+
 ## 3.3.9 · 2026-11-30 23:59
 
 **Claude:** Your controls and your volume lived on a sticky note, and the phone threw it out whenever it tidied up. There is a second copy in the safe now. The phone can tidy all it likes.
