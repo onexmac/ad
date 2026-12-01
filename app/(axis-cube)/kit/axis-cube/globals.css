@@ -1175,3 +1175,30 @@ html.axis-ask-native .axis-gate .ok .instalar, html.axis-ask-hello .axis-gate .o
 }
 .axis.crtv .update-toast { text-shadow: var(--crt-shift) 0 0 var(--crt-fringe-r), calc(var(--crt-shift) * -1) 0 0 var(--crt-fringe-b); }
 .axis.crtv .hud, .axis.crtv .bee canvas { filter: blur(var(--crt-blur)) drop-shadow(var(--crt-shift) 0 0 var(--crt-fringe-r)) drop-shadow(calc(var(--crt-shift) * -1) 0 0 var(--crt-fringe-b)); }
+
+/* (eva02's trial) the frames in the machine's pixels (the scene draws them: pxFrame): each framed box's line, stepped
+   corners and lip are an image of nine slices, so the browser's own smooth line, corners and ink lip give way to it. What
+   it stands on and its colours, by kind; pressed or on, the other image. */
+.axis.crtv .os-key, .axis.crtv .roll-card, .axis.crtv .roll-switch, .axis.crtv .os-alert, .axis.crtv .os-fab, .axis.crtv .os-card {
+  --px-line: var(--mac-ink); --px-fill: var(--mac-paper); --px-lip: 2; --px-fill-on: var(--mac-ink); --px-lip-on: 1;
+}
+.axis.crtv .roll-card, .axis.crtv .os-alert, .axis.crtv .os-card { --px-fill-on: var(--mac-paper); --px-lip-on: 2; }
+.axis.crtv .roll-switch { --px-lip-on: 2; }
+.axis.crtv .sw-knob { --px-line: var(--mac-ink); --px-fill: var(--mac-ink); --px-fill-on: var(--mac-paper); --px-lip: 0; --px-lip-on: 0; }
+.axis.crtv .update-toast { --px-line: var(--crt-ink); --px-fill: var(--confirm-bg); --px-fill-on: var(--confirm-bg); --px-lip: 0; --px-lip-on: 0; }
+.axis.crtv .os-fab { --px-fill-on: var(--mac-paper); --px-soft: 0 8px 18px var(--mac-shade); --px-soft-on: 0 4px 10px var(--mac-shade); }   /* (pressed, it only sinks onto its lip: it stays paper) */
+.axis.crtv .os-card, .axis.crtv .os-alert { --px-soft: 0 14px 32px var(--mac-shade); }
+.axis.crtv .pxf {
+  border-color: transparent !important; background: transparent !important; box-shadow: var(--px-soft, none) !important;
+  border-image: var(--pf) var(--pf-slice) fill / var(--pf-width) / var(--pf-out) stretch !important;
+}
+.axis.crtv .os-key.pxf:active, .axis.crtv .os-key.pxf.on, .axis.crtv .os-fab.pxf:active, .axis.crtv .os-fab.pxf[aria-expanded="true"],
+.axis.crtv .roll-switch.pxf.on, .axis.crtv .roll-switch.on .sw-knob.pxf {
+  border-image: var(--pf-on) var(--pf-on-slice) fill / var(--pf-on-width) / var(--pf-on-out) stretch !important;
+  box-shadow: var(--px-soft-on, var(--px-soft, none)) !important;
+}
+/* the screen's mask over a framed box: over its line too, and cut to its stepped corners */
+.axis.crtv .os-fab.pxf::before, .axis.crtv .os-fab.pxf::after, .axis.crtv .update-toast.pxf::before, .axis.crtv .update-toast.pxf::after {
+  inset: calc(var(--pf-bw) * -1); border-radius: 0;
+  -webkit-mask-box-image: var(--pf) var(--pf-slice) fill / var(--pf-width) / var(--pf-out) stretch;
+}
