@@ -228,7 +228,7 @@ html:has(.axis-loader:not(.out)), html:has(.axis-loader:not(.out)) body { backgr
 .axis .mm-row.on .mm-row-n, .axis .mm-row:active .mm-row-n { color: var(--mac-paper); }
 .axis.master.crt .mm-card, .axis.master.crt .mm-panel, .axis.master.crt .mm-ghost, .axis.master.crt .mm-pick-wrap,
 .axis.master.sheet-up .mm-card, .axis.master.sheet-up .mm-panel, .axis.master.sheet-up .mm-ghost, .axis.master.sheet-up .mm-pick-wrap { display: none; }
-.axis.master .bench-fps { display: none; }                 /* the lab's readout gives its corner up to the words */
+.axis.master .bench { display: none; }                 /* the lab's readout gives its corner up to the words */
 /* a new version (3.3.5): the button widens to the left, the cube riding out with its left edge, and the
    version comes up on flaps in the room it leaves (the scene sizes it) */
 .axis .os-fab.flap { overflow: hidden; }
@@ -905,11 +905,18 @@ html.axis-ask-native .axis-gate .ok .instalar, html.axis-ask-hello .axis-gate .o
 @keyframes bee-flash { 0%, 100% { opacity: 1; } 30% { opacity: 0.35; } 60% { opacity: 1; } 80% { opacity: 0.6; } }
 @keyframes bee-wiggle { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-12deg); } 40% { transform: rotate(10deg); } 60% { transform: rotate(-7deg); } 80% { transform: rotate(4deg); } }
 @media (prefers-reduced-motion: reduce) { .axis .bee.done canvas { animation: none; } }
-/* the labs' readout (Sidecar and Sidebar trials, 3.1.7): frames a second and how the room is drawn; a tap switches it */
-.axis .bench-fps {
-  position: absolute; left: 12px; top: 124px; z-index: 4; padding: 5px 9px; border: 2px solid var(--mac-ink); border-radius: 8px;   /* under the bee's corner and the update box, clear of the line at the top right */
-  background: var(--mac-paper); color: var(--mac-ink); font: 11px/1.35 ui-monospace, "SF Mono", Menlo, monospace; white-space: pre; text-align: center; cursor: pointer; -webkit-tap-highlight-color: transparent;
+/* the labs' readout (Sidecar and Sidebar trials, 3.1.7): frames a second and how the room is drawn; a tap switches it.
+   Beside it, a line of what is inside the lab. The readout keeps the width of its longest words, so the line beside it
+   stays put as they change; on a narrow phone the line takes two. */
+.axis .bench {
+  position: absolute; left: 12px; right: 12px; top: 124px; z-index: 4; display: flex; align-items: stretch; gap: 6px; pointer-events: none;   /* under the bee's corner and the update box, clear of the line at the top right */
 }
+.axis .bench-fps, .axis .bench-note {
+  padding: 5px 9px; border: 2px solid var(--mac-ink); border-radius: 8px;
+  background: var(--mac-paper); color: var(--mac-ink); font: 11px/1.35 ui-monospace, "SF Mono", Menlo, monospace;
+}
+.axis .bench-fps { flex: none; box-sizing: content-box; min-width: 21ch; white-space: pre; text-align: center; cursor: pointer; pointer-events: auto; -webkit-tap-highlight-color: transparent; }
+.axis .bench-note { flex: 0 1 auto; min-width: 0; display: flex; align-items: center; text-align: left; }
 /* A new version (3.2.4): a box of Cube OS's dropping in from the top, under the line at the top right and the bee (the
    controls live at the bottom), in the hints' letters, a pixel reload arrow beside them; a tap reloads. */
 .axis .update-toast {
@@ -979,8 +986,8 @@ html.axis-ask-native .axis-gate .ok .instalar, html.axis-ask-hello .axis-gate .o
    goes a section up or down. Its look is A, Cube OS's own (Marcos's pick of three): a set of tokens, which the drawings
    read too, and its dress for the pieces. First what any look would share. */
 .axis .bk {
-  /* in the drawings whatever the look: the ottoman, the glove's old colours, the iCube, the dark of a pause, the stickers */
-  --bk-leather: #9a5b38; --bk-wood: #5f3f2b; --bk-glove: #fffdf8; --bk-glove-shade: #c9d9e6; --bk-bondi: #86b6c3; --bk-screen: #ebe4d1;
+  /* in the drawings whatever the look: the ottoman, the glove's old colours, the ICM, the dark of a pause, the stickers */
+  --bk-leather: #9a5b38; --bk-wood: #5f3f2b; --bk-glove: #fffdf8; --bk-glove-shade: #c9d9e6; --bk-icm-case: #d6cfbd; --bk-icm-bezel: #a29e93; --bk-screen: #ebe4d1;
   --bk-veil: rgba(28, 22, 18, 0.78); --bk-white: #ffffff;
   --bk-s-u: #e8c34a; --bk-s-d: #f6f0df; --bk-s-f: #c84f3a; --bk-s-b: #e38a3b; --bk-s-r: #4e7eae; --bk-s-l: #5c9a69;
   background-color: var(--bk-paper); color: var(--bk-ink); outline: none;
