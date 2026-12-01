@@ -122,7 +122,7 @@ Open:
 - The cookie holds eight small numbers and the day it was written, for example `1.30.70.50.0.100.100.0`. No name, no id.
 - As before, Controls keeps a change when you press YES, and Audio keeps one as you make it.
 - What this does not do: a different browser, or the app added to the home screen, has its own storage and its own cookies, so settings don't travel between them. And which puzzles are open sits in the same storage and is not backed up this way yet.
-- Tested against the app running locally. Settings made before this version got their cookie on the next opening. With the storage emptied by hand and the cookie left, all of them came back, twice. A level changed in Controls, three in Audio and the sound button each reached the cookie, the three Audio presses as one message. The server turned away everything that was not eight numbers. Not tested: a week's wait on a real iPhone, which is Safari's own rule and can't be hurried. ([#PR](https://github.com/onexmac/ad/pull/PR))
+- Tested against the app running locally. Settings made before this version got their cookie on the next opening. With the storage emptied by hand and the cookie left, all of them came back, twice. A level changed in Controls, three in Audio and the sound button each reached the cookie, the three Audio presses as one message. The server turned away everything that was not eight numbers. Not tested: a week's wait on a real iPhone, which is Safari's own rule and can't be hurried. ([#390](https://github.com/onexmac/ad/pull/390))
 
 ## 3.3.7 · 2026-11-30 21:16
 
