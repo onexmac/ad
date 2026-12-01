@@ -207,12 +207,15 @@ html:has(.axis-loader:not(.out)), html:has(.axis-loader:not(.out)) body { backgr
 .axis .mm-panel.big { z-index: 5; padding: 8px 14px 12px; line-height: 1.35; pointer-events: auto; }   /* (big, it keeps beside the card too: it comes out of the (i), never over it) */
 .axis .mm-panel.big .mm-goal { gap: 14px; margin: 4px 0 10px; }
 .axis .mm-panel.big .mm-goal-t { font-size: 19px; line-height: 1.3; }
-.axis .mm-panel:not(.big) .mm-side, .axis .mm-panel:not(.big) .mm-go-foot { display: none; }
+.axis .mm-panel:not(.big) .mm-side { display: none; }
 .axis .mm-panel.sq .mm-title { margin-bottom: 6px; white-space: nowrap; }
 .axis .mm-panel.sq .mm-goal { margin: 0; }
 .axis .mm-title { margin: 0 0 6px; padding: 0 0 5px; border-bottom: 2px solid var(--mac-ink); text-transform: uppercase; letter-spacing: 0.04em; }
 .axis .mm-text { margin: 0; }
 .axis .mm-foot { margin: 6px 0 0; color: var(--mac-dim); text-transform: uppercase; letter-spacing: 0.04em; }
+/* the move in hand, by name (its line kept even when empty, so the box does not jump as the dot comes and goes) */
+.axis .mm-move { min-height: 1.3em; margin: 6px 0 0; text-transform: uppercase; letter-spacing: 0.04em; }
+.axis .mm-move + .mm-foot { margin-top: 0; }
 .axis .mm-foot:empty { display: none; }
 /* the lesson's goal, under its name: a face of the cube as the lesson leaves it, and the goal in a line */
 .axis .mm-goal { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; }
@@ -227,15 +230,23 @@ html:has(.axis-loader:not(.out)), html:has(.axis-loader:not(.out)) body { backgr
 .axis .mm-card.stepping .mm-steps { height: 88px; }
 .axis .mm-card.stepping .mm-steps > .mm-key:first-child::before { content: ''; position: absolute; left: 10px; right: 10px; top: -1px; height: 2px; background: var(--mac-rule); }
 @media (prefers-reduced-motion: reduce) { .axis .mm-steps { transition: none; } }
-/* the box, big: play stands where an OK would, a bar along its foot filling as long as an average reader takes */
-.axis .mm-go-foot { display: flex; justify-content: center; margin-top: 12px; padding-top: 12px; border-top: 2px solid var(--mac-ink); }
-.axis .mm-go { position: relative; width: 96px; }
-.axis .mm-go canvas { display: block; filter: var(--mac-letters); }
-.axis .mm-go-bar { position: absolute; left: 16px; right: 16px; bottom: 5px; height: 3px; border-radius: 2px; background: var(--mac-ink); transform: scaleX(0); transform-origin: left; }   /* well in from the key's corners: its own round ends */
-.axis .mm-go-bar[hidden] { display: none; }
-.axis .mm-go:active .mm-go-bar { background: var(--mac-paper); }
-/* a short screen: the cube sits right under the top, so the box keeps to the lesson and the next move */
-@media (max-height: 640px) { .axis .mm-panel:not(.big) .mm-text { display: none; } .axis .mm-title { margin-bottom: 0; } .axis .mm-foot { margin-top: 6px; } }
+/* the box's own keys, there only when there is something to press: back and on between its pages (it never grows down
+   over the cube: what does not fit goes to a next page), and OK where it waits for the player (play on a brief: that
+   starts the show). The rest of the box lets a touch through to the cube; these take it. Rounded 7: the box's 14 less
+   the 14 between their edges and its own, held at half of it (harmonics). */
+.axis .mm-keys { display: flex; align-items: center; gap: 8px; margin-top: 8px; pointer-events: auto; }
+.axis .mm-pager { display: flex; align-items: center; gap: 6px; }
+.axis .mm-pager[hidden], .axis .mm-go[hidden] { display: none; }
+.axis .mm-keys .os-key { height: 34px; padding: 0; border-radius: 7px; display: grid; place-items: center; box-shadow: 0 3px 0 var(--mac-ink); }
+.axis .mm-keys .os-key:active { box-shadow: 0 1px 0 var(--mac-ink); }
+.axis .mm-pg { width: 34px; }
+.axis .mm-pg canvas, .axis .mm-go canvas { display: block; filter: var(--mac-letters); }
+.axis .mm-pg:active canvas, .axis .mm-go:active canvas { filter: none; }
+.axis .mm-pg:disabled { cursor: default; }
+.axis .mm-pg:disabled canvas { opacity: 0.3; }
+.axis .mm-pg-n { min-width: 3ch; text-align: center; color: var(--mac-dim); }
+.axis .mm-keys .mm-go { min-width: 76px; margin-left: auto; }   /* the key that moves things on, always at the box's lower right */
+.axis .mm-go.play .mm-go-ok, .axis .mm-go:not(.play) > canvas:first-child { display: none; }
 .axis .mm-ghost {
   position: absolute; left: 0; top: 0; z-index: 3; width: 30px; height: 30px; box-sizing: border-box; display: none; pointer-events: none; opacity: 0;
   border: 2px solid var(--mac-ink); border-radius: 50%; background: var(--bee-yellow); box-shadow: 0 0 0 3px var(--mm-halo), 0 4px 10px var(--mac-shade);
