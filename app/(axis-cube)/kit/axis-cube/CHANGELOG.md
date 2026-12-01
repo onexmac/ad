@@ -117,7 +117,7 @@ Asked by Marcos, 30 Nov: "Can the browser check if there's a new version after t
 - If a newer version is out, a small Cube OS box drops in from the top, clear of the controls at the bottom. It shows a pixel reload arrow, drawn by hand on a grid of 16, and "New version" with its number, then "Tap to reload". It comes in quietly, with no sound and no buzz. It shows in the room and over a game, but not in the iCube's close-up or over a sheet. A tap loads the new version.
 - The site gives its version at `/kit/axis-cube/version`, set when it is built, so each deploy answers with its own.
 - This starts with this version. A copy at 3.2.3 or older has no check, so it needs one last close to get here.
-- Tested in a browser on the app's own build, with the site's answer faked as newer. On opening, the app reloaded into it once and didn't loop. On coming back, the box dropped in from the top six seconds later.
+- Tested in a browser on the app's own build, with the site's answer faked as newer. On opening, the app reloaded into it once and didn't loop. On coming back, the box dropped in from the top six seconds later. ([#385](https://github.com/onexmac/ad/pull/385))
 
 ## 3.2.3 · 2026-11-30 18:46
 
