@@ -482,6 +482,13 @@ html:has(.axis-loader:not(.out)), html:has(.axis-loader:not(.out)) body { backgr
   background: var(--load-ground); transition: opacity 0.6s ease;
 }
 .axis-loader[hidden] { display: none; }
+/* in the artifacts (scripts/axis-cube/artifact/build.mjs), whose viewer colours its bars from the page late: the loader
+   in the room's frame, black round it, so every state is black at the edges */
+.axis-loader.framed {
+  top: calc(env(safe-area-inset-top, 0px) + var(--vvv-gutter)); bottom: calc(env(safe-area-inset-bottom, 0px) + var(--vvv-gutter));
+  left: env(safe-area-inset-left, 0px); right: env(safe-area-inset-right, 0px); border-radius: var(--vvv-radius); overflow: hidden;
+}
+html:has(.axis-loader.framed), html:has(.axis-loader.framed) body { background: var(--vvv-ground); }
 .axis-loader.out { opacity: 0; pointer-events: none; }
 .axis-loader .cube {
   --edge: var(--cube-edge);
