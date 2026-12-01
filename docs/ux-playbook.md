@@ -76,13 +76,36 @@ matched; when they differ, Updatr is the newer and better-tested one.
      release past the mark commits.
    - In Updatr: the top of the issue pulls down the calendar of past editions,
      and the bottom pulls the next issue.
-5. **One picture, one element.**
+5. **One thing, one element** (it began as one picture, one element; Marcos,
+   1 Dec: "you keep cheating making two elements when there's ought to be
+   one").
    - An image is a single `<img>`. Black and white is a CSS filter on that same
      element.
    - Opening, lifting and closing carry the live element between its tile, a
      flight layer and the article (`lib/updatr/carrier.ts`).
    - Never cross-fade two copies for an effect: it glitches on any size
      change. That was the first complaint, and the reason for this design.
+   - The same goes for anything that turns into something else: a card that
+     grows into a dialog, a hint that becomes the next hint, a key that
+     becomes a bar. It is one element changing, never a second one shown on
+     top, shrunk into the first and swapped out at the end. The change, in
+     order: the lines that change flap out (a line that stays put stays put),
+     the element takes its new shape (FLIP: measure, apply, animate width and
+     height from the old rect on a spring, `overflow: hidden` while it
+     moves), what it keeps (a face, an icon) is carried from its old place
+     and size to its new ones with a transform, and the new lines flap in.
+   - A neighbour that needs its room pushes it: the element narrows, gives up
+     what no longer fits (flap out) and keeps the essentials, then takes them
+     back when the room is free. Its height is held while its words go, so it
+     never grows taller on the way to getting smaller.
+   - A list that grows does it as one piece too: its rows are as wide as the
+     list at every frame (a lit row grows with it, padding on both sides),
+     never full-size rows uncovered by a mask, which crops them.
+   - Worked case: The Cubes' Master Mode box (`morph`, `spec`, `apply` and the
+     list's `pickFrame` in `lib/axis-cube/scene.js`): small beside the card,
+     big for the first-time card and each lesson's brief, narrowed by the
+     list of lessons. In the keys' tour the list pushes nothing and shows at
+     a fifth (its names at a tenth), so the box explaining it reads through.
 6. **Taps open on the native click.**
    - Never open on pointerup. A touch that only stops a fling sends
      pointerdown/up but no click, so pointerup-based opening fires on every

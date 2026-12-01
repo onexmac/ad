@@ -99,6 +99,14 @@
   Springs and haptics: `lib/histok/springs.ts`, `lib/histok/haptic.ts`;
   Updatr's gesture pieces: `lib/updatr/flight.ts`, `lib/updatr/carrier.ts`,
   `components/updatr/` (`Detail`, `HoldImage`, `SnapStrip`, `BottomBar`).
+- **One thing, one element** (Marcos, 1 Dec: "you keep cheating making two
+  elements when there's ought to be one"): whatever turns into something else
+  (a box into a dialog, a hint into the next one, a list growing) is the same
+  element changing: changed lines flap out, it takes its new shape on a
+  spring, what it keeps is carried to its new place, the new lines flap in.
+  Never a second element laid over it to fake the change. A neighbour that
+  needs room pushes it and it gives up what no longer fits (playbook,
+  Principles 5; The Cubes' Master Mode box is the worked case).
 - **vvv** = vintage vignette viewport: the page as a rounded frame on a black
   screen, scrolling inside itself, black beyond (status bar, Safari's bar,
   corners, bounce). Use `components/vvv/Vvv.tsx`; how-to and don'ts in
