@@ -955,6 +955,8 @@ html.axis-ask-native .axis-gate .ok .instalar, html.axis-ask-hello .axis-gate .o
 .axis.bee-tr:not(.play) .bee, .axis.bee-tr.crt .bee { left: auto; right: 10px; opacity: 1; pointer-events: auto; }
 .axis.bee-tr:not(.play) .bee-dot, .axis.bee-tr.crt .bee-dot { opacity: 1; }
 .axis.bee-tr:not(.play) .hud, .axis.bee-tr.crt .hud { right: 67px; }
+/* (eva01) in Master Mode the upper left is the lesson's box: the bee gives it up (and its dot) while the teaching cube is in hand */
+.axis.master.play:not(.crt) .bee, .axis.master.play:not(.crt) .bee-dot { opacity: 0; pointer-events: none; }
 .axis .bee canvas { display: block; image-rendering: pixelated; }
 /* the dot: at the bee's home, under it (small enough to hide behind its black middle), seen once the bee is up */
 .axis .bee-dot {
