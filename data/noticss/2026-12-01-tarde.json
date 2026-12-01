@@ -1,0 +1,2819 @@
+{
+  "schemaVersion": 7,
+  "date": "2026-12-01",
+  "slot": "tarde",
+  "number": 13,
+  "generatedAt": "2026-12-01T10:25:12.038Z",
+  "isSample": false,
+  "weather": {
+    "place": "Cartago",
+    "tempC": 18,
+    "maxC": 21,
+    "minC": 17,
+    "code": 55,
+    "condition": "llovizna",
+    "glyph": "rain",
+    "cloudCover": 100,
+    "rainProb": 90,
+    "sunrise": "05:37",
+    "sunset": "17:12",
+    "rainHours": [
+      20,
+      20,
+      20,
+      24,
+      39,
+      60,
+      75,
+      81,
+      81,
+      82,
+      85,
+      89,
+      90,
+      89,
+      85,
+      78,
+      65,
+      48,
+      33,
+      22,
+      14,
+      8,
+      4,
+      3
+    ],
+    "sky": [
+      "#223451",
+      "#4c5d7e",
+      "#838ca2",
+      "#c1b7ad",
+      "#e3c49e"
+    ],
+    "source": {
+      "name": "Open-Meteo",
+      "url": "https://open-meteo.com/",
+      "lang": null
+    }
+  },
+  "indicators": [
+    {
+      "id": "usd_crc",
+      "label": "Dólar",
+      "value": "₡447,41",
+      "delta": 1.11,
+      "unit": "CRC",
+      "note": "venta · BCCR",
+      "series": [
+        446.3,
+        447.41
+      ],
+      "seriesNote": "Tipo de cambio de referencia de venta del BCCR: 25-nov (CalcularYa) y 30-nov-2026 (La Nación); faltan los días intermedios"
+    },
+    {
+      "id": "tba",
+      "label": "Tasa Básica",
+      "value": "3,56 %",
+      "delta": 0,
+      "unit": "%",
+      "note": "BCCR",
+      "series": [
+        3.59,
+        3.56,
+        3.56,
+        3.56
+      ],
+      "seriesNote": "Comunicados del BCCR: 10-set, 12-nov, 19-nov y 26-nov de 2026"
+    },
+    {
+      "id": "contenedor",
+      "label": "Contenedor",
+      "value": "US$4.032",
+      "delta": -144,
+      "unit": "USD/40ft",
+      "note": "Drewry WCI",
+      "series": [
+        4429,
+        4176,
+        4032
+      ],
+      "seriesNote": "Drewry WCI: 29-oct, 19-nov y 26-nov de 2026; faltan semanas intermedias"
+    },
+    {
+      "id": "cemento",
+      "label": "Cemento",
+      "value": null,
+      "delta": null,
+      "unit": "índice",
+      "note": "INEC",
+      "series": null,
+      "seriesNote": null
+    },
+    {
+      "id": "acero",
+      "label": "Varilla",
+      "value": null,
+      "delta": null,
+      "unit": "índice",
+      "note": "INEC",
+      "series": null,
+      "seriesNote": null
+    }
+  ],
+  "subjects": [
+    {
+      "id": "presupuesto-2027-segundo-debate",
+      "category": "politica",
+      "scope": "cr",
+      "importance": 3,
+      "headline": true,
+      "imageQuery": "Costa Rica Legislative Assembly building",
+      "title": "Yara Jiménez define mañana qué presupuesto rige en 2027",
+      "synopsis": "El Plenario rechazó el presupuesto 2027 por 38 votos a 15, y la presidenta legislativa, Yara Jiménez, resolverá el miércoles 2 cuál de tres textos se publica. La decisión fija el gasto del Estado y puede reabrir el choque con la Sala IV, que ya anuló normas del proyecto. Hay que vigilar si el texto elegido trae recortes anulados y cómo reaccionan la Corte y las universidades.",
+      "image": {
+        "url": "https://images.hoy.cr/wp-content/uploads/2026/11/Carlos-Zamora-magistrado.jpg",
+        "color": "https://images.hoy.cr/wp-content/uploads/2026/11/Carlos-Zamora-magistrado.jpg",
+        "alt": "Yara Jiménez define mañana qué presupuesto rige en 2027",
+        "credit": "CRHoy"
+      },
+      "snippets": [
+        {
+          "id": "presupuesto-2027-segundo-debate-votacion",
+          "kind": "number",
+          "importance": 3,
+          "published": "2026-11-30",
+          "headline": "Rechazo 38 a 15",
+          "body": "El domingo 29, el Plenario rechazó el presupuesto en segundo debate con 38 votos en contra y 15 a favor. Solo el PLN lo apoyó.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/1091/747112184_04d21fb9ce_b.jpg",
+            "color": "https://live.staticflickr.com/1091/747112184_04d21fb9ce_b.jpg",
+            "alt": "Rechazo 38 a 15",
+            "credit": "Archivo · dungodung · flickr · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "presupuesto",
+            "asamblea"
+          ],
+          "source": {
+            "name": "CRHoy",
+            "url": "https://crhoy.com/nacionales/proyecto-de-presupuesto-enviado-por-el-ejecutivo-regiria-en-2027-sin-recortes-inconstitucionales/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "presupuesto-2027-segundo-debate-tres-textos",
+          "kind": "event",
+          "importance": 3,
+          "published": "2026-11-30",
+          "headline": "Resolución el miércoles 2",
+          "body": "Jiménez dirá cuál texto se tiene por aprobado: el proyecto del Ejecutivo del 1 de setiembre, el aprobado en primer debate el 5 de noviembre o el rechazado en segundo debate.",
+          "why": "La Constitución obliga a aprobar el presupuesto antes del 30 de noviembre, pero no dice qué pasa si se rechaza.",
+          "image": {
+            "url": "https://live.staticflickr.com/3955/15283738440_fd37e82eeb_b.jpg",
+            "color": "https://live.staticflickr.com/3955/15283738440_fd37e82eeb_b.jpg",
+            "alt": "Resolución el miércoles 2",
+            "credit": "Archivo · NASAKennedy · nasa · CC BY-NC",
+            "stock": true
+          },
+          "tags": [
+            "presupuesto",
+            "asamblea"
+          ],
+          "source": {
+            "name": "Semanario Universidad",
+            "url": "https://semanariouniversidad.com/sin-categoria/yara-jimenez-debera-comerse-la-bronca-y-definir-el-miercoles-cual-de-tres-versiones-del-presupuesto-de-2027-se-publicara/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "presupuesto-2027-segundo-debate-zamora",
+          "kind": "quote",
+          "importance": 2,
+          "published": "2026-11-30",
+          "headline": "Magistrado Zamora: rige el texto de setiembre",
+          "body": "Carlos Zamora sostiene que rige el proyecto original sin las normas anuladas, porque la Asamblea no puede, «por virtud de un voto negativo», anular lo que dijo la Sala.",
+          "why": null,
+          "image": {
+            "url": "https://teletica-static.ray.media/Files/Sizes/2026/11/30/rechazo-del-presupuesto-nacional-2027-deja-incertidumbre-sobre-el_678933628_760x520.jpg",
+            "color": "https://teletica-static.ray.media/Files/Sizes/2026/11/30/rechazo-del-presupuesto-nacional-2027-deja-incertidumbre-sobre-el_678933628_760x520.jpg",
+            "alt": "Magistrado Zamora: rige el texto de setiembre",
+            "credit": "Teletica"
+          },
+          "tags": [
+            "sala iv",
+            "presupuesto"
+          ],
+          "source": {
+            "name": "Teletica",
+            "url": "https://teletica.com/politica/que-pasara-con-el-presupuesto-2027-tras-el-rechazo-de-la-asamblea-legislativa_422104",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "presupuesto-2027-segundo-debate-monto",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-11-30",
+          "headline": "₡12,4 billones, 3,17% menos",
+          "body": "El plan original de Hacienda era de ₡12,4 billones, ₡392.839 millones menos que el de 2026.",
+          "why": null,
+          "image": {
+            "url": "https://teletica-static.ray.media/Files/Sizes/2026/11/30/rechazo-del-presupuesto-nacional-2027-deja-incertidumbre-sobre-el_678933628_760x520.jpg",
+            "color": "https://teletica-static.ray.media/Files/Sizes/2026/11/30/rechazo-del-presupuesto-nacional-2027-deja-incertidumbre-sobre-el_678933628_760x520.jpg",
+            "alt": "₡12,4 billones, 3,17% menos",
+            "credit": "Teletica"
+          },
+          "tags": [
+            "hacienda",
+            "presupuesto"
+          ],
+          "source": {
+            "name": "Teletica",
+            "url": "https://teletica.com/politica/que-pasara-con-el-presupuesto-2027-tras-el-rechazo-de-la-asamblea-legislativa_422104",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "presupuesto-2027-segundo-debate-oficialismo",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-30",
+          "headline": "Pueblo Soberano espera al miércoles",
+          "body": "La bancada oficialista, de 31 diputados, se reserva su interpretación hasta la resolución de la presidencia legislativa.",
+          "why": null,
+          "image": {
+            "url": "https://teletica-static.ray.media/Files/Sizes/2026/11/30/rechazo-del-presupuesto-nacional-2027-deja-incertidumbre-sobre-el_678933628_760x520.jpg",
+            "color": "https://teletica-static.ray.media/Files/Sizes/2026/11/30/rechazo-del-presupuesto-nacional-2027-deja-incertidumbre-sobre-el_678933628_760x520.jpg",
+            "alt": "Pueblo Soberano espera al miércoles",
+            "credit": "Teletica"
+          },
+          "tags": [
+            "pueblo soberano"
+          ],
+          "source": {
+            "name": "Teletica",
+            "url": "https://teletica.com/politica/que-pasara-con-el-presupuesto-2027-tras-el-rechazo-de-la-asamblea-legislativa_422104",
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "planton-hartazgo",
+      "category": "politica",
+      "scope": "cr",
+      "importance": 2,
+      "headline": true,
+      "imageQuery": "Parque Nacional San José Costa Rica protest",
+      "title": "Segundo Plantón del Hartazgo, hoy en el Parque Nacional",
+      "synopsis": "«Que Suene el Pueblo» convoca hoy, de 10 a. m. a 8 p. m., el segundo Plantón del Hartazgo en San José, con 64 organizaciones y los expresidentes Miguel Ángel Rodríguez y Luis Guillermo Solís. Cae el Día de la Abolición del Ejército y un día antes de que se defina el presupuesto, con reclamos por la CCSS, la educación y la libertad de prensa. Falta saber cuánta gente llegó y si el Gobierno responde.",
+      "image": {
+        "url": "https://www.diarioextra.com/wp-content/uploads/social-images/1515553-aaf3bb27b8bb63c2868be3c6bfce64b5b2e78b24b4b884a35466ccd94e6403d4.jpg",
+        "color": "https://www.diarioextra.com/wp-content/uploads/social-images/1515553-aaf3bb27b8bb63c2868be3c6bfce64b5b2e78b24b4b884a35466ccd94e6403d4.jpg",
+        "alt": "Segundo Plantón del Hartazgo, hoy en el Parque Nacional",
+        "credit": "Diario Extra"
+      },
+      "snippets": [
+        {
+          "id": "planton-hartazgo-participantes",
+          "kind": "fact",
+          "importance": 3,
+          "published": "2026-12-01",
+          "headline": "Dos expresidentes confirmados",
+          "body": "Miguel Ángel Rodríguez, Luis Guillermo Solís y la exvicepresidenta Elizabeth Odio confirmaron participación. Los reclamos: libertad de prensa, instituciones, CCSS y educación pública.",
+          "why": "Figuras de signos distintos le dan peso político más allá de los sindicatos.",
+          "image": {
+            "url": "https://live.staticflickr.com/63/203663198_f68b146756_b.jpg",
+            "color": "https://live.staticflickr.com/63/203663198_f68b146756_b.jpg",
+            "alt": "Dos expresidentes confirmados",
+            "credit": "Archivo · northern green pixie · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "protesta",
+            "gobierno"
+          ],
+          "source": {
+            "name": "Diario Extra",
+            "url": "https://diarioextra.com/noticia/planton-reunira-reclamos-contra-el-gobierno-hoy-en-san-jose/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "planton-hartazgo-organizaciones",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-12-01",
+          "headline": "64 organizaciones",
+          "body": "Diario Extra y CRC 891 cuentan 64 organizaciones confirmadas para el plantón.",
+          "why": null,
+          "image": {
+            "url": "https://crc891.com/wp-content/uploads/2026/11/1234-14-700x394-1.jpg",
+            "color": "https://crc891.com/wp-content/uploads/2026/11/1234-14-700x394-1.jpg",
+            "alt": "64 organizaciones",
+            "credit": "CRC 891"
+          },
+          "tags": [
+            "protesta"
+          ],
+          "source": {
+            "name": "CRC 891",
+            "url": "https://crc891.com/nacionales/dia-de-la-abolicion-del-ejercito-reunira-a-64-organizaciones-en-el-planton-del-hartazgo",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "planton-hartazgo-marcha",
+          "kind": "event",
+          "importance": 1,
+          "published": "2026-12-01",
+          "headline": "Marcha desde La Merced a las 9 a. m.",
+          "body": "CRHoy reporta una marcha previa desde el parque La Merced, con reclamos contra recortes en salud, cultura, pensiones, empleo y seguridad.",
+          "why": null,
+          "image": {
+            "url": "https://images.hoy.cr/wp-content/uploads/2026/08/planton-123.jpeg",
+            "color": "https://images.hoy.cr/wp-content/uploads/2026/08/planton-123.jpeg",
+            "alt": "Marcha desde La Merced a las 9 a. m.",
+            "credit": "CRHoy"
+          },
+          "tags": [
+            "protesta",
+            "san josé"
+          ],
+          "source": {
+            "name": "CRHoy",
+            "url": "https://crhoy.com/nacionales/este-martes-es-la-marcha-del-hartazgo-contra-recortes-en-educacion-salud-y-cultura/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "planton-hartazgo-efe",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-01",
+          "headline": "El cable internacional",
+          "body": "EFE encuadra el aniversario 78 de la abolición del Ejército «en medio de actos oficiales del Gobierno y protestas» contra la presidenta Laura Fernández.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/2100/2115863127_61fbf10383_b.jpg",
+            "color": "https://live.staticflickr.com/2100/2115863127_61fbf10383_b.jpg",
+            "alt": "El cable internacional",
+            "credit": "Archivo · Emilia Tjernström [Arriving at the horizon] · flickr · CC BY-NC-SA",
+            "stock": true
+          },
+          "tags": [
+            "abolición del ejército"
+          ],
+          "source": {
+            "name": "Infobae (EFE)",
+            "url": null,
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "grynspan-onu",
+      "category": "politica",
+      "scope": "cr",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "Rebeca Grynspan United Nations",
+      "title": "Grynspan lidera en la ONU, pero dos vetos la frenan",
+      "synopsis": "En el décimo sondeo del Consejo de Seguridad, Rebeca Grynspan obtuvo 11 votos a favor y 4 en contra, dos de países con veto. Es la única de ocho aspirantes sobre el umbral de nueve votos, pero no gana si esos vetos se mantienen, y el mandato de Guterres vence el 31 de diciembre. Hay que vigilar la reunión de los cinco permanentes y el caso Albanese, que la Cancillería separa de la candidatura.",
+      "image": {
+        "url": "https://www.nacion.com/resizer/v2/JCLZ37GDQVEF3NCZHGDRRODJVE.jpg?smart=true&auth=e825736a9b218b96df7b380e57b52fe01dc2b2d6bed14d2352e319806eaa1986&width=1440",
+        "color": "https://www.nacion.com/resizer/v2/JCLZ37GDQVEF3NCZHGDRRODJVE.jpg?smart=true&auth=e825736a9b218b96df7b380e57b52fe01dc2b2d6bed14d2352e319806eaa1986&width=1440",
+        "alt": "Grynspan lidera en la ONU, pero dos vetos la frenan",
+        "credit": "La Nación"
+      },
+      "snippets": [
+        {
+          "id": "grynspan-onu-sondeo",
+          "kind": "number",
+          "importance": 3,
+          "published": "2026-11-30",
+          "headline": "11 a favor, 4 en contra",
+          "body": "Tres de los cinco miembros permanentes la apoyaron; dos de los votos en contra son de países con veto.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/4777/39895746905_99f7f59852_b.jpg",
+            "color": "https://live.staticflickr.com/4777/39895746905_99f7f59852_b.jpg",
+            "alt": "11 a favor, 4 en contra",
+            "credit": "Archivo · UN Women Gallery · flickr · CC BY-NC-ND",
+            "stock": true
+          },
+          "tags": [
+            "onu",
+            "grynspan"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://nacion.com/politica/ventaja-de-rebeca-grynspan-en-sondeos-no-impide/FUP5UDLBERCQTNIYSIUJF4W3MU/story/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "grynspan-onu-umbral",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-11-30",
+          "headline": "Única sobre el umbral",
+          "body": "Es la única de ocho aspirantes que supera los nueve votos necesarios. Los cinco permanentes se reunirían este martes.",
+          "why": null,
+          "image": {
+            "url": "https://img.delfino.cr/wp-content/uploads/2026/05/UN71137123__ME26558_.jpg?w=1536",
+            "color": "https://img.delfino.cr/wp-content/uploads/2026/05/UN71137123__ME26558_.jpg?w=1536",
+            "alt": "Única sobre el umbral",
+            "credit": "Delfino"
+          },
+          "tags": [
+            "onu",
+            "consejo de seguridad"
+          ],
+          "source": {
+            "name": "Delfino",
+            "url": "https://delfino.cr/2026/11/rebeca-grynspan-vuelve-a-recibir-dos-votos-en-contra-de-paises-con-poder-de-veto",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "grynspan-onu-anterior",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-11-30",
+          "headline": "El 20 de noviembre: 10-4-1",
+          "body": "En el sondeo anterior tuvo 10 votos a favor, 4 en contra y 1 sin opinión.",
+          "why": null,
+          "image": {
+            "url": "https://images.hoy.cr/wp-content/uploads/2026/04/Rebeca-Grynspan-UN.jpg",
+            "color": "https://images.hoy.cr/wp-content/uploads/2026/04/Rebeca-Grynspan-UN.jpg",
+            "alt": "El 20 de noviembre: 10-4-1",
+            "credit": "CRHoy"
+          },
+          "tags": [
+            "onu"
+          ],
+          "source": {
+            "name": "CRHoy",
+            "url": "https://crhoy.com/mundo/rebeca-grynspan-lidera-carrera-para-dirigir-la-onu-pero-no-logra-consenso/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "grynspan-onu-albanese",
+          "kind": "quote",
+          "importance": 2,
+          "published": "2026-11-30",
+          "headline": "Cancillería: «asuntos de distinta naturaleza»",
+          "body": "La Cancillería separó la candidatura de la negativa de ingreso a Francesca Albanese, relatora de la ONU que venía a recibir un honoris causa de la UCR.",
+          "why": "El caso Albanese abre un frente diplomático incómodo en plena carrera.",
+          "image": {
+            "url": "https://live.staticflickr.com/4795/38980419440_fe55156a68_b.jpg",
+            "color": "https://live.staticflickr.com/4795/38980419440_fe55156a68_b.jpg",
+            "alt": "Cancillería: «asuntos de distinta naturaleza»",
+            "credit": "Archivo · UN Women Gallery · flickr · CC BY-NC-ND",
+            "stock": true
+          },
+          "tags": [
+            "albanese",
+            "cancillería"
+          ],
+          "source": {
+            "name": "AmeliaRueda.com",
+            "url": null,
+            "lang": "es"
+          }
+        },
+        {
+          "id": "grynspan-onu-brasil",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-01",
+          "headline": "Brasil condena el trato a Albanese",
+          "body": "La Cancillería brasileña condenó que Migración le negara la entrada el 26 de noviembre alegando una alerta internacional.",
+          "why": null,
+          "image": {
+            "url": "https://images.hoy.cr/wp-content/uploads/2026/11/Francesca-Albanese-6.jpg",
+            "color": "https://images.hoy.cr/wp-content/uploads/2026/11/Francesca-Albanese-6.jpg",
+            "alt": "Brasil condena el trato a Albanese",
+            "credit": "CRHoy"
+          },
+          "tags": [
+            "albanese",
+            "brasil"
+          ],
+          "source": {
+            "name": "CRHoy",
+            "url": "https://crhoy.com/mundo/cancilleria-brasilena-condena-trato-de-costa-rica-a-francesca-albanese/",
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "consumo-diciembre",
+      "category": "negocios",
+      "scope": "cr",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "Costa Rica shopping mall Christmas",
+      "title": "Aguinaldo el viernes y ofertas de Black Friday que no lo eran",
+      "synopsis": "Hacienda paga el aguinaldo público el viernes 4 y el privado vence el 20 de diciembre, en un mes cuyo consumo supera en 32% al de un mes promedio, según BAC. Pero el consumo de los hogares se frena y El Financiero halló ofertas de Black Friday que repetían precios previos. Hay que vigilar las ventas de la primera quincena y el operativo de Hacienda.",
+      "image": {
+        "url": "https://img.delfino.cr/wp-content/uploads/2026/01/100321_Dinero_full.jpg?w=1536",
+        "color": "https://img.delfino.cr/wp-content/uploads/2026/01/100321_Dinero_full.jpg?w=1536",
+        "alt": "Aguinaldo el viernes y ofertas de Black Friday que no lo eran",
+        "credit": "Delfino"
+      },
+      "snippets": [
+        {
+          "id": "consumo-diciembre-aguinaldo-publico",
+          "kind": "event",
+          "importance": 3,
+          "published": "2026-11-30",
+          "headline": "Aguinaldo público el 4 de diciembre",
+          "body": "Hacienda pagará el aguinaldo del sector público el viernes 4 de diciembre.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/713/23067864850_c440f2af2c_b.jpg",
+            "color": "https://live.staticflickr.com/713/23067864850_c440f2af2c_b.jpg",
+            "alt": "Aguinaldo público el 4 de diciembre",
+            "credit": "Archivo · Sardonic G · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "aguinaldo",
+            "hacienda"
+          ],
+          "source": {
+            "name": "Delfino",
+            "url": "https://delfino.cr/2026/11/hacienda-pagara-aguinaldo-del-sector-publico-el-4-de-diciembre",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "consumo-diciembre-aguinaldo-privado",
+          "kind": "event",
+          "importance": 2,
+          "published": "2026-12-01",
+          "headline": "Privado, a más tardar el 20",
+          "body": "El aguinaldo del sector privado debe pagarse a más tardar el 20 de diciembre; el período de cálculo cerró el 30 de noviembre.",
+          "why": null,
+          "image": {
+            "url": "https://www.nacion.com/resizer/v2/CN5W7OKIOFDANN5I7GORITCPSE.jpg?smart=true&auth=5c7b2330449a5d7663db99cb963ac852e85621686f6aeb190426d111c6f0f7b8&width=1440",
+            "color": "https://www.nacion.com/resizer/v2/CN5W7OKIOFDANN5I7GORITCPSE.jpg?smart=true&auth=5c7b2330449a5d7663db99cb963ac852e85621686f6aeb190426d111c6f0f7b8&width=1440",
+            "alt": "Privado, a más tardar el 20",
+            "credit": "La Nación"
+          },
+          "tags": [
+            "aguinaldo",
+            "empresas"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://nacion.com/economia/calcule-cuanto-recibira-de-aguinaldo-en-2026-con/5RX45KDRARACRI36OEURJ6MYCI/story/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "consumo-diciembre-bac",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-11-27",
+          "headline": "Diciembre, 32% sobre un mes promedio",
+          "body": "Según el Índice de Consumo BAC, es el efecto más alto de la región: El Salvador 22%, Honduras y Nicaragua 13%.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/759/23337520696_6607229603_b.jpg",
+            "color": "https://live.staticflickr.com/759/23337520696_6607229603_b.jpg",
+            "alt": "Diciembre, 32% sobre un mes promedio",
+            "credit": "Archivo · Sardonic G · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "consumo",
+            "bac"
+          ],
+          "source": {
+            "name": "El Financiero",
+            "url": null,
+            "lang": "es"
+          }
+        },
+        {
+          "id": "consumo-diciembre-desaceleracion",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-11-27",
+          "headline": "Consumo de hogares, 2,06%",
+          "body": "Creció 2,06% interanual en el tercer trimestre, contra 2,56% en el segundo. El BCCR bajó su proyección de consumo privado 2026 de 3,5% a 2,9%.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/666/22736505663_185f6f6680_b.jpg",
+            "color": "https://live.staticflickr.com/666/22736505663_185f6f6680_b.jpg",
+            "alt": "Consumo de hogares, 2,06%",
+            "credit": "Archivo · Sardonic G · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "consumo",
+            "bccr"
+          ],
+          "source": {
+            "name": "El Financiero",
+            "url": null,
+            "lang": "es"
+          }
+        },
+        {
+          "id": "consumo-diciembre-iphone",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-30",
+          "headline": "Ofertas repetidas",
+          "body": "En Cyber Monday, los precios del iPhone 17 y 18 repitieron las ofertas del Black Friday y de meses anteriores.",
+          "why": null,
+          "image": {
+            "url": "https://www.elfinancierocr.com/resizer/v2/INEWDAYBONAM5GEUXZMDPQWLK4.png?smart=true&auth=53e61154b69fd748bf356c5fa5c415cb6f8e63a7d120dc6cf232095317424ed2&width=1440",
+            "color": "https://www.elfinancierocr.com/resizer/v2/INEWDAYBONAM5GEUXZMDPQWLK4.png?smart=true&auth=53e61154b69fd748bf356c5fa5c415cb6f8e63a7d120dc6cf232095317424ed2&width=1440",
+            "alt": "Ofertas repetidas",
+            "credit": "El Financiero"
+          },
+          "tags": [
+            "black friday",
+            "precios"
+          ],
+          "source": {
+            "name": "El Financiero",
+            "url": "https://elfinancierocr.com/negocios/iphone-17-y-18-en-costa-rica-ni-black-friday-ni/RPQ6KXZVLNDETHTEJOJTTMWJ7U/story/",
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ar-holdings-planilla",
+      "category": "negocios",
+      "scope": "cr",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "Subway restaurant storefront",
+      "title": "AR Holdings casi duplica su planilla en un año",
+      "synopsis": "El grupo restaurantero pasó de unos 1.600 a cerca de 3.000 colaboradores, con unos 120 restaurantes y 82 locales de Subway. Es una expansión agresiva en un año de consumo flojo, apostada al cliente local de la GAM. Para 2027 alista un nuevo Olive Garden, un nuevo P.F. Chang's y una marca gastronómica propia.",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Subway_restaurant_storefront%2C_Saratoga_Shopping_Center.jpg",
+        "color": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Subway_restaurant_storefront%2C_Saratoga_Shopping_Center.jpg",
+        "alt": "AR Holdings casi duplica su planilla en un año",
+        "credit": "Archivo · Ser Amantio di Nicolao · Wikimedia Commons · CC BY-SA",
+        "stock": true
+      },
+      "snippets": [
+        {
+          "id": "ar-holdings-planilla-empleo",
+          "kind": "number",
+          "importance": 3,
+          "published": "2026-11-29",
+          "headline": "De 1.600 a 3.000 empleos",
+          "body": "El director general, Antonio Burgos, dice que el grupo cerrará 2026 con cerca de 3.000 colaboradores, incluida la operación de Subway.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/224/489124877_0c4a3df58c_b.jpg",
+            "color": "https://live.staticflickr.com/224/489124877_0c4a3df58c_b.jpg",
+            "alt": "De 1.600 a 3.000 empleos",
+            "credit": "Archivo · wallyg · flickr · CC BY-NC-ND",
+            "stock": true
+          },
+          "tags": [
+            "empleo",
+            "restaurantes"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": null,
+            "lang": "es"
+          }
+        },
+        {
+          "id": "ar-holdings-planilla-subway",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-11-29",
+          "headline": "82 locales de Subway",
+          "body": "Con Subway opera unos 120 restaurantes; Dunkin' llegó a 17 o 18 locales en unos dos años.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3144/2284439861_0722e27bdb_b.jpg",
+            "color": "https://live.staticflickr.com/3144/2284439861_0722e27bdb_b.jpg",
+            "alt": "82 locales de Subway",
+            "credit": "Archivo · J. Good · flickr · CC BY-NC-SA",
+            "stock": true
+          },
+          "tags": [
+            "subway",
+            "franquicias"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": null,
+            "lang": "es"
+          }
+        },
+        {
+          "id": "ar-holdings-planilla-2027",
+          "kind": "event",
+          "importance": 1,
+          "published": "2026-11-29",
+          "headline": "Aperturas en 2027",
+          "body": "Prepara un nuevo Olive Garden, un nuevo P.F. Chang's y una marca gastronómica nueva.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7476/16243362985_47cfffcfd7_b.jpg",
+            "color": "https://live.staticflickr.com/7476/16243362985_47cfffcfd7_b.jpg",
+            "alt": "Aperturas en 2027",
+            "credit": "Archivo · wwward0 · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "expansión"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": null,
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "turismo-asientos-eeuu",
+      "category": "negocios",
+      "scope": "cr",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "Avianca airplane airport",
+      "title": "Avianca: el reto es sostener rutas, no abrirlas",
+      "synopsis": "Viviana Martín, de Avianca Costa Rica, atribuye la falta de conectividad aérea al combustible caro, la escasez global de aviones y el peso de tasas e impuestos en el tiquete. Explica desde la industria por qué la temporada alta arranca con pocos asientos: el freno es de costos, no de demanda. Hay que ver si Gobierno y sector turismo abren la discusión sobre tasas aeroportuarias.",
+      "image": {
+        "url": "https://www.elfinancierocr.com/resizer/v2/TGLSE6SJ6VCV3GTTVR3YOYLVIM.JPG?smart=true&auth=b06d97e37465f352100ce605c9ba5f9599ea36c2a8c2d78d940b85f40be46554&width=1440",
+        "color": "https://www.elfinancierocr.com/resizer/v2/TGLSE6SJ6VCV3GTTVR3YOYLVIM.JPG?smart=true&auth=b06d97e37465f352100ce605c9ba5f9599ea36c2a8c2d78d940b85f40be46554&width=1440",
+        "alt": "Avianca: el reto es sostener rutas, no abrirlas",
+        "credit": "El Financiero"
+      },
+      "snippets": [
+        {
+          "id": "turismo-asientos-eeuu-frenos",
+          "kind": "quote",
+          "importance": 3,
+          "published": "2026-11-29",
+          "headline": "«El desafío no es abrir rutas, sino mantenerlas»",
+          "body": "Martín señala el combustible más caro, la menor disponibilidad de aviones y los cargos aeroportuarios e impuestos locales en el tiquete.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7192/6948829641_8d167a8b76_b.jpg",
+            "color": "https://live.staticflickr.com/7192/6948829641_8d167a8b76_b.jpg",
+            "alt": "«El desafío no es abrir rutas, sino mantenerlas»",
+            "credit": "Archivo · *Iván Erre Jota* · flickr · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "aviación",
+            "turismo"
+          ],
+          "source": {
+            "name": "El Financiero",
+            "url": "https://elfinancierocr.com/negocios/viviana-martin-country-officer-de-avianca-el/AR7CVIUQIBCW7MUQLG25ODHS5A/story/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "turismo-asientos-eeuu-carga",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-11-29",
+          "headline": "Carga: de 3 a 5 frecuencias",
+          "body": "Avianca Cargo subió sus frecuencias semanales y mueve en promedio 200 toneladas por semana.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8357/8413080126_2ef7e66b6d_b.jpg",
+            "color": "https://live.staticflickr.com/8357/8413080126_2ef7e66b6d_b.jpg",
+            "alt": "Carga: de 3 a 5 frecuencias",
+            "credit": "Archivo · Joao Carlos Medau · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "carga aérea"
+          ],
+          "source": {
+            "name": "El Financiero",
+            "url": "https://elfinancierocr.com/negocios/viviana-martin-country-officer-de-avianca-el/AR7CVIUQIBCW7MUQLG25ODHS5A/story/",
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "inclusion-financiera-93",
+      "category": "economia",
+      "scope": "cr",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "Costa Rica bank customer mobile payment",
+      "title": "El 93% de los mayores de 15 años ya tiene cuenta",
+      "synopsis": "Un estudio de investigadores del BCCR, con datos del Sinpe a diciembre de 2025, halla que el 93% de las personas de 15 años o más tiene cuenta, frente a 65% en 2014. El rezago está en los menores: solo 18% tiene cuenta, y la inclusión de la madre pesa más que la del padre en la de los hijos. Entre quienes no tienen cuenta, 42% dice no necesitarla.",
+      "image": {
+        "url": "https://www.diarioextra.com/wp-content/uploads/social-images/1515707-057e1848bb4e8f872d52570a73ed353b5891d7e78a0efdf69893528a22b6c1d9.jpg",
+        "color": "https://www.diarioextra.com/wp-content/uploads/social-images/1515707-057e1848bb4e8f872d52570a73ed353b5891d7e78a0efdf69893528a22b6c1d9.jpg",
+        "alt": "El 93% de los mayores de 15 años ya tiene cuenta",
+        "credit": "Diario Extra"
+      },
+      "snippets": [
+        {
+          "id": "inclusion-financiera-93-cifra",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-12-01",
+          "headline": "De 65% a 93% desde 2014",
+          "body": "El estudio usa el Padrón Único de Cuentas del Sinpe a diciembre de 2025.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/5100/5468249710_0a2618cb51_b.jpg",
+            "color": "https://live.staticflickr.com/5100/5468249710_0a2618cb51_b.jpg",
+            "alt": "De 65% a 93% desde 2014",
+            "credit": "Archivo · Per Olof Forsberg · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "bccr",
+            "inclusión financiera"
+          ],
+          "source": {
+            "name": "Diario Extra",
+            "url": "https://diarioextra.com/noticia/inclusion-financiera-alcanza-al-93-de-los-costarricenses/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "inclusion-financiera-93-menores",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-12-01",
+          "headline": "Solo 18% de los menores",
+          "body": "Apenas el 18% de los menores de 15 años tiene cuenta; la inclusión de la madre se asocia más con la de los hijos que la del padre.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/4107/5001243353_cb12d24230_b.jpg",
+            "color": "https://live.staticflickr.com/4107/5001243353_cb12d24230_b.jpg",
+            "alt": "Solo 18% de los menores",
+            "credit": "Archivo · Global X · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "inclusión financiera"
+          ],
+          "source": {
+            "name": "Diario Extra",
+            "url": "https://diarioextra.com/noticia/inclusion-financiera-alcanza-al-93-de-los-costarricenses/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "inclusion-financiera-93-razones",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-12-01",
+          "headline": "Por qué no tienen cuenta",
+          "body": "Entre quienes no la tienen, 42% dice que no la necesita y 31% que no tiene ingresos.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7025/6521999691_e376fe8158_b.jpg",
+            "color": "https://live.staticflickr.com/7025/6521999691_e376fe8158_b.jpg",
+            "alt": "Por qué no tienen cuenta",
+            "credit": "Archivo · Håkan Dahlström · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "inclusión financiera"
+          ],
+          "source": {
+            "name": "Prensa Mercosur",
+            "url": null,
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nvidia-huang-congreso",
+      "category": "tecnologia",
+      "scope": "mundo",
+      "importance": 3,
+      "headline": true,
+      "imageQuery": "Jensen Huang Nvidia",
+      "title": "Jensen Huang comparece ante el Congreso por el caso Megaspeed",
+      "synopsis": "Huang empieza hoy comparecencias ante legisladores que investigan su relación con una exejecutiva de Megaspeed, acusada de ayudar a firmas chinas a conseguir chips de Nvidia, y su regreso al cargo con apoyo de Trump. La víspera, Nvidia endureció sus controles de exportación. La audiencia pública del jueves en el Senado puede derivar en controles más duros decididos por el Congreso.",
+      "image": {
+        "url": "https://bostonglobe-prod.cdn.arcpublishing.com/resizer/v2/25IMEIYYTJTLL5HWFJAUBFLS6A.jpg?auth=341a31777ca08b45131733b63bb8acf71ff222328302fb8d86913b2a345eb62c&width=1440",
+        "color": "https://bostonglobe-prod.cdn.arcpublishing.com/resizer/v2/25IMEIYYTJTLL5HWFJAUBFLS6A.jpg?auth=341a31777ca08b45131733b63bb8acf71ff222328302fb8d86913b2a345eb62c&width=1440",
+        "alt": "Jensen Huang comparece ante el Congreso por el caso Megaspeed",
+        "credit": "AP vía The Boston Globe"
+      },
+      "snippets": [
+        {
+          "id": "nvidia-huang-congreso-audiencias",
+          "kind": "event",
+          "importance": 3,
+          "published": "2026-12-01",
+          "headline": "Audiencia pública el jueves",
+          "body": "Tras sesiones de hoy, Huang comparecerá el jueves ante la Comisión Bancaria del Senado.",
+          "why": null,
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Jensen_Huang_-_Nvidia_Keynote_-_CES_2025_Las_Vegas_%281%29.jpg/1280px-Jensen_Huang_-_Nvidia_Keynote_-_CES_2025_Las_Vegas_%281%29.jpg",
+            "color": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Jensen_Huang_-_Nvidia_Keynote_-_CES_2025_Las_Vegas_%281%29.jpg/1280px-Jensen_Huang_-_Nvidia_Keynote_-_CES_2025_Las_Vegas_%281%29.jpg",
+            "alt": "Audiencia pública el jueves",
+            "credit": "Archivo · Pronoia · Wikimedia Commons · CC0",
+            "stock": true
+          },
+          "tags": [
+            "nvidia",
+            "congreso"
+          ],
+          "source": {
+            "name": "AP vía The Boston Globe",
+            "url": "https://www.bostonglobe.com/2026/12/01/nation/nvidia-jensen-huang-congress-hearing/",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "nvidia-huang-congreso-megaspeed",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-11-30",
+          "headline": "Megaspeed, cliente bajo sospecha",
+          "body": "La empresa de Singapur está acusada de ayudar a firmas chinas con restricciones a conseguir chips de IA de Nvidia.",
+          "why": null,
+          "image": {
+            "url": "https://image.cnbcfm.com/api/v1/image/108558512-1795538318621-108558512-17955382272025-12-03t204335z_757741984_rc269iain83y_rtrmadp_0_nvidia-huang-congress.jpg?v=1795991064&w=1920&h=1080",
+            "color": "https://image.cnbcfm.com/api/v1/image/108558512-1795538318621-108558512-17955382272025-12-03t204335z_757741984_rc269iain83y_rtrmadp_0_nvidia-huang-congress.jpg?v=1795991064&w=1920&h=1080",
+            "alt": "Megaspeed, cliente bajo sospecha",
+            "credit": "CNBC"
+          },
+          "tags": [
+            "nvidia",
+            "china"
+          ],
+          "source": {
+            "name": "CNBC",
+            "url": "https://www.cnbc.com/2026/11/30/jensen-huang-congress-hearings-nvidia-china.html",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "nvidia-huang-congreso-himes",
+          "kind": "quote",
+          "importance": 2,
+          "published": "2026-11-30",
+          "headline": "Himes: «decisión imprudente»",
+          "body": "El demócrata Jim Himes dijo que traer de vuelta a Huang fue imprudente y que Nvidia aún le debe respuestas al Congreso.",
+          "why": null,
+          "image": {
+            "url": "https://image.cnbcfm.com/api/v1/image/108558512-1795538318621-108558512-17955382272025-12-03t204335z_757741984_rc269iain83y_rtrmadp_0_nvidia-huang-congress.jpg?v=1795991064&w=1920&h=1080",
+            "color": "https://image.cnbcfm.com/api/v1/image/108558512-1795538318621-108558512-17955382272025-12-03t204335z_757741984_rc269iain83y_rtrmadp_0_nvidia-huang-congress.jpg?v=1795991064&w=1920&h=1080",
+            "alt": "Himes: «decisión imprudente»",
+            "credit": "CNBC"
+          },
+          "tags": [
+            "congreso"
+          ],
+          "source": {
+            "name": "CNBC",
+            "url": "https://www.cnbc.com/2026/11/30/jensen-huang-congress-hearings-nvidia-china.html",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "nvidia-huang-congreso-controles",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-12-01",
+          "headline": "Nvidia endurece controles",
+          "body": "El lunes amplió sus programas de seguridad nacional y cumplimiento de exportaciones para vigilar cómo se venden y usan sus chips.",
+          "why": null,
+          "image": {
+            "url": "https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYTU4Zjc4MmUwLWVjZjMtMTFmMS1iZjQ2LThmMTIyOWM0OWE3YS5qcGc=",
+            "color": "https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYTU4Zjc4MmUwLWVjZjMtMTFmMS1iZjQ2LThmMTIyOWM0OWE3YS5qcGc=",
+            "alt": "Nvidia endurece controles",
+            "credit": "ANI vía The Tribune"
+          },
+          "tags": [
+            "exportaciones",
+            "chips"
+          ],
+          "source": {
+            "name": "ANI vía The Tribune",
+            "url": "https://www.tribuneindia.com/news/ai-chip-export/nvidia-tightens-ai-chip-export-controls-a-day-before-huangs-congress-testimony",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "nvidia-huang-congreso-shum",
+          "kind": "quote",
+          "importance": 1,
+          "published": "2026-12-01",
+          "headline": "Otra lectura",
+          "body": "El autor Desmond Shum dijo a Handelsblatt que «podría ser que Jensen Huang no sea la víctima».",
+          "why": null,
+          "image": {
+            "url": "https://images.handelsblatt.com/ULYhRQzZRnN4/cover/2560/1440/0/0/0/0/0.5/0.5/desmond-shum-ueber-jensen-huan.jpg",
+            "color": "https://images.handelsblatt.com/ULYhRQzZRnN4/cover/2560/1440/0/0/0/0/0.5/0.5/desmond-shum-ueber-jensen-huan.jpg",
+            "alt": "Otra lectura",
+            "credit": "Handelsblatt"
+          },
+          "tags": [
+            "nvidia"
+          ],
+          "source": {
+            "name": "Handelsblatt",
+            "url": "https://www.handelsblatt.com/politik/international/nvidia-es-koennte-sein-dass-nicht-jensen-huang-das-opfer-ist/100272860.html",
+            "lang": "de"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ormuz-petroleo-fletes",
+      "category": "geopolitica",
+      "scope": "mundo",
+      "importance": 3,
+      "headline": true,
+      "imageQuery": "oil tanker Strait of Hormuz",
+      "title": "El Brent vuelve sobre US$92 sin avances entre Irán y EE. UU.",
+      "synopsis": "Tras la baja de noviembre, el Brent superó los US$92 por barril después de nuevos ataques en Medio Oriente, mientras Teherán dice que no hay avances en las conversaciones con Washington. El crudo, y con él combustibles y fletes, sigue atado a lo que pase en el estrecho. Hay que vigilar si el Brent se sostiene sobre US$90 y cualquier señal de que se reanude el diálogo.",
+      "image": {
+        "url": "https://www.aljazeera.com/wp-content/uploads/2026/11/reuters_6af173f2-1794208754_27fd78-1796057540.jpg?resize=1920%2C1440",
+        "color": "https://www.aljazeera.com/wp-content/uploads/2026/11/reuters_6af173f2-1794208754_27fd78-1796057540.jpg?resize=1920%2C1440",
+        "alt": "El Brent vuelve sobre US$92 sin avances entre Irán y EE. UU.",
+        "credit": "Al Jazeera"
+      },
+      "snippets": [
+        {
+          "id": "ormuz-petroleo-fletes-brent",
+          "kind": "number",
+          "importance": 3,
+          "published": "2026-12-01",
+          "headline": "Brent sobre US$92",
+          "body": "El crudo rebotó tras la última ronda de ataques en Medio Oriente. A las 05:45 UTC, Handelsblatt lo marcaba en 91,82, con alza de 1,29%.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7137/7118994707_59d2b158fc_b.jpg",
+            "color": "https://live.staticflickr.com/7137/7118994707_59d2b158fc_b.jpg",
+            "alt": "Brent sobre US$92",
+            "credit": "Archivo · wbaiv · flickr · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "petróleo",
+            "brent"
+          ],
+          "source": {
+            "name": "Bloomberg",
+            "url": "https://www.bloomberg.com/news/articles/2026-11-30/stock-market-today-dow-s-p-live-updates",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "ormuz-petroleo-fletes-conversaciones",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-11-30",
+          "headline": "Teherán: sin avances",
+          "body": "Irán dice que no hay progreso en las conversaciones con EE. UU.; también afirma que las bases estadounidenses en la región quedaron inutilizables.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8297/7775151552_df66fbe4b7_b.jpg",
+            "color": "https://live.staticflickr.com/8297/7775151552_df66fbe4b7_b.jpg",
+            "alt": "Teherán: sin avances",
+            "credit": "Archivo · DVIDSHUB · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "irán",
+            "eeuu"
+          ],
+          "source": {
+            "name": "Al Jazeera",
+            "url": "https://www.aljazeera.com/news/liveblog/2026/11/30/iran-war-live-tehran-says-no-progress-in-us-talks-yemens-ras-isa-hit",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "ormuz-petroleo-fletes-poder",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-30",
+          "headline": "Reorganización en Irán",
+          "body": "Se crean cargos en el consejo de seguridad y se reorganiza el Ministerio de Inteligencia, lo que apunta a una concentración de poder en el líder supremo.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8293/7775140748_69c281c2d7_b.jpg",
+            "color": "https://live.staticflickr.com/8293/7775140748_69c281c2d7_b.jpg",
+            "alt": "Reorganización en Irán",
+            "credit": "Archivo · DVIDSHUB · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "irán"
+          ],
+          "source": {
+            "name": "Al Jazeera",
+            "url": "https://www.aljazeera.com/news/liveblog/2026/11/30/iran-war-live-tehran-says-no-progress-in-us-talks-yemens-ras-isa-hit",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "ormuz-petroleo-fletes-flujo",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-12-01",
+          "headline": "Flujo al 54%",
+          "body": "La agencia siria SANA dice que el paso de crudo por el estrecho ronda el 54% del nivel previo a la guerra; no está contrastado con una agencia occidental.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/53584651771_abdfc513b7_b.jpg",
+            "color": "https://live.staticflickr.com/65535/53584651771_abdfc513b7_b.jpg",
+            "alt": "Flujo al 54%",
+            "credit": "Archivo · rocbolt · flickr · CC BY-NC",
+            "stock": true
+          },
+          "tags": [
+            "ormuz"
+          ],
+          "source": {
+            "name": "SANA",
+            "url": null,
+            "lang": "en"
+          }
+        }
+      ]
+    },
+    {
+      "id": "espana-elecciones",
+      "category": "geopolitica",
+      "scope": "mundo",
+      "importance": 3,
+      "headline": true,
+      "imageQuery": "Alberto Núñez Feijóo Partido Popular",
+      "title": "El PP negocia con Vox una investidura para enero",
+      "synopsis": "Con casi todo escrutado, PP (134) y Vox (52) superan juntos la mayoría de 176, y el PP busca un pacto «muy detallado» con Vox y una investidura a mediados de enero. Por primera vez desde la dictadura, la extrema derecha podría entrar o condicionar el gobierno de la cuarta economía del euro. Hay que vigilar si Vox exige ministerios; el PSOE descartó facilitar la investidura.",
+      "image": {
+        "url": "https://www.aljazeera.com/wp-content/uploads/2026/11/reuters_6b0cd850-1796003920.jpg?resize=1200%2C675",
+        "color": "https://www.aljazeera.com/wp-content/uploads/2026/11/reuters_6b0cd850-1796003920.jpg?resize=1200%2C675",
+        "alt": "El PP negocia con Vox una investidura para enero",
+        "credit": "Al Jazeera"
+      },
+      "snippets": [
+        {
+          "id": "espana-elecciones-escanos",
+          "kind": "number",
+          "importance": 3,
+          "published": "2026-11-30",
+          "headline": "PP 134, Vox 52",
+          "body": "Vox suma 19 escaños más que hace cuatro años y queda como partido bisagra.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/52457993821_55d1516e91_b.jpg",
+            "color": "https://live.staticflickr.com/65535/52457993821_55d1516e91_b.jpg",
+            "alt": "PP 134, Vox 52",
+            "credit": "Archivo · Partido Popular de Cantabria · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "españa",
+            "vox"
+          ],
+          "source": {
+            "name": "Al Jazeera",
+            "url": "https://www.aljazeera.com/news/2026/11/30/spain-swings-right-as-vox-comes-within-reach-of-power",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "espana-elecciones-manfredi",
+          "kind": "quote",
+          "importance": 2,
+          "published": "2026-11-30",
+          "headline": "¿Ministerios para Vox?",
+          "body": "El profesor Juan Luis Manfredi: «la pregunta ya no es si Vox tendrá influencia, sino si tendrá ministerios».",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/6103/6230100346_4731e3be27_b.jpg",
+            "color": "https://live.staticflickr.com/6103/6230100346_4731e3be27_b.jpg",
+            "alt": "¿Ministerios para Vox?",
+            "credit": "Archivo · Partido Popular de Galicia · flickr · CC BY-ND",
+            "stock": true
+          },
+          "tags": [
+            "vox"
+          ],
+          "source": {
+            "name": "Al Jazeera",
+            "url": "https://www.aljazeera.com/news/2026/11/30/spain-swings-right-as-vox-comes-within-reach-of-power",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "espana-elecciones-negociadores",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-01",
+          "headline": "Los negociadores del PP",
+          "body": "Negociarán Miguel Tellado y Marta Varela; Feijóo y Abascal solo han intercambiado mensajes.",
+          "why": null,
+          "image": {
+            "url": "https://theobjective.com/wp-content/uploads/2026/11/lee-gratis-3-20.jpg",
+            "color": "https://theobjective.com/wp-content/uploads/2026/11/lee-gratis-3-20.jpg",
+            "alt": "Los negociadores del PP",
+            "credit": "The Objective"
+          },
+          "tags": [
+            "pp",
+            "investidura"
+          ],
+          "source": {
+            "name": "The Objective",
+            "url": "https://theobjective.com/espana/politica/2026-12-01/feijoo-investidura-vox-negociacion/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "espana-elecciones-psoe",
+          "kind": "quote",
+          "importance": 2,
+          "published": "2026-12-01",
+          "headline": "Narbona: «imposible»",
+          "body": "La presidenta del PSOE, Cristina Narbona, descartó que el partido facilite la investidura de Feijóo.",
+          "why": null,
+          "image": {
+            "url": "https://www.infobae.com/resizer/v2/XOUOFAICLFBXZHKSAUV335LPBE.png?auth=592d2b1111b9900b266ef8b9ecda1e9d588bdbd4aceb3f140425a87b4d2c5d47&smart=true&width=1200&height=630&quality=85",
+            "color": "https://www.infobae.com/resizer/v2/XOUOFAICLFBXZHKSAUV335LPBE.png?auth=592d2b1111b9900b266ef8b9ecda1e9d588bdbd4aceb3f140425a87b4d2c5d47&smart=true&width=1200&height=630&quality=85",
+            "alt": "Narbona: «imposible»",
+            "credit": "Infobae"
+          },
+          "tags": [
+            "psoe"
+          ],
+          "source": {
+            "name": "Infobae",
+            "url": "https://www.infobae.com/espana/2026/12/01/ni-pp-ni-vox-tienen-prisa-por-sentarse-a-negociar-mientras-el-psoe-descarta-facilitar-la-investidura-de-feijoo-es-un-debate-que-no-existe/",
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wall-street-noviembre",
+      "category": "mundo",
+      "scope": "mundo",
+      "importance": 3,
+      "headline": true,
+      "imageQuery": "Federal Reserve building Washington",
+      "title": "Mercados esperan alza de la Fed; el cobre se hunde 13%",
+      "synopsis": "Los mercados dan por hecha una subida de la Fed el 9 de diciembre, de 3,75–4,00% a 4,00–4,25%, mientras el cobre cerró su peor mes desde 2011. Para una constructora, el cobre es insumo de cableado y plomería, y la Fed marca el costo del dinero en dólares. Antes de la decisión hay que leer el ISM de manufactura de hoy y el empleo del viernes.",
+      "image": {
+        "url": "https://i0.wp.com/www.share-talk.com/wp-content/uploads/2026/11/182abb14-cee9-4e0b-8857-38a6f5cea2af-1.webp?fit=1500%2C812&#038;quality=80&#038;ssl=1",
+        "color": "https://i0.wp.com/www.share-talk.com/wp-content/uploads/2026/11/182abb14-cee9-4e0b-8857-38a6f5cea2af-1.webp?fit=1500%2C812&#038;quality=80&#038;ssl=1",
+        "alt": "Mercados esperan alza de la Fed; el cobre se hunde 13%",
+        "credit": "Share Talk"
+      },
+      "snippets": [
+        {
+          "id": "wall-street-noviembre-fed",
+          "kind": "event",
+          "importance": 3,
+          "published": "2026-12-01",
+          "headline": "Fed decide el 9 de diciembre",
+          "body": "Los mercados de dinero descuentan una subida; un agregador marcaba 100% de probabilidad. El dato viene de corredurías, no de la Fed.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7108/8163999595_b67a007124_b.jpg",
+            "color": "https://live.staticflickr.com/7108/8163999595_b67a007124_b.jpg",
+            "alt": "Fed decide el 9 de diciembre",
+            "credit": "Archivo · Boston Public Library · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "fed",
+            "tasas"
+          ],
+          "source": {
+            "name": "Tickmill",
+            "url": null,
+            "lang": "en"
+          }
+        },
+        {
+          "id": "wall-street-noviembre-cobre",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-12-01",
+          "headline": "Cobre, peor mes desde 2011",
+          "body": "El contrato a tres meses en Londres caía más de 13% en noviembre; el oro perdió 6,7% en el mes.",
+          "why": "El cobre entra directo en cableado y plomería.",
+          "image": {
+            "url": "https://live.staticflickr.com/8347/8164032436_68b8194c34_b.jpg",
+            "color": "https://live.staticflickr.com/8347/8164032436_68b8194c34_b.jpg",
+            "alt": "Cobre, peor mes desde 2011",
+            "credit": "Archivo · Boston Public Library · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "cobre",
+            "materias primas"
+          ],
+          "source": {
+            "name": "Share Talk",
+            "url": "https://www.share-talk.com/what-happened-overnight-tuesday-1st-december-2026/",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "wall-street-noviembre-sp500",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-12-01",
+          "headline": "S&P 500 sube 0,65%",
+          "body": "El lunes cerró en 7.344,73; el Nasdaq subió 1,45% y el Dow 0,10%.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3749/9220839016_caa632a983_b.jpg",
+            "color": "https://live.staticflickr.com/3749/9220839016_caa632a983_b.jpg",
+            "alt": "S&P 500 sube 0,65%",
+            "credit": "Archivo · Yortw · flickr · CC BY-NC",
+            "stock": true
+          },
+          "tags": [
+            "bolsa"
+          ],
+          "source": {
+            "name": "Share Talk",
+            "url": "https://www.share-talk.com/what-happened-overnight-tuesday-1st-december-2026/",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "wall-street-noviembre-dolar",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-01",
+          "headline": "Dólar en máximos desde marzo de 2025",
+          "body": "El índice del dólar cerró noviembre en su nivel más alto desde marzo de 2025.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/54025458178_91e146251b_b.jpg",
+            "color": "https://live.staticflickr.com/65535/54025458178_91e146251b_b.jpg",
+            "alt": "Dólar en máximos desde marzo de 2025",
+            "credit": "Archivo · Federalreserve · flickr · dominio público",
+            "stock": true
+          },
+          "tags": [
+            "dólar"
+          ],
+          "source": {
+            "name": "Newsquawk",
+            "url": null,
+            "lang": "en"
+          }
+        }
+      ]
+    },
+    {
+      "id": "eeuu-aviso-china",
+      "category": "geopolitica",
+      "scope": "mundo",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "Shanghai skyline business district",
+      "title": "EE. UU. advierte a sus empresas sobre el riesgo de operar en China",
+      "synopsis": "Washington publicó un aviso que habla de un «deterioro significativo» del clima de inversión en China por decretos que permiten embargar activos, prohibir salidas del país y anular patentes de chips. Pekín respondió con «firme oposición». Junto con el caso Nvidia, muestra a las dos potencias cerrándose las cadenas de tecnología; hay que vigilar represalias y salidas de empresas.",
+      "image": {
+        "url": "https://media-cldnry.s-nbcnews.com/image/upload/t_nbcnews-fp-1200-630,f_auto,q_auto:best/rockcms/2026-09/260925-us-china-9-rs-3befbe.jpg",
+        "color": "https://media-cldnry.s-nbcnews.com/image/upload/t_nbcnews-fp-1200-630,f_auto,q_auto:best/rockcms/2026-09/260925-us-china-9-rs-3befbe.jpg",
+        "alt": "EE. UU. advierte a sus empresas sobre el riesgo de operar en China",
+        "credit": "NBC News"
+      },
+      "snippets": [
+        {
+          "id": "eeuu-aviso-china-aviso",
+          "kind": "fact",
+          "importance": 3,
+          "published": "2026-11-30",
+          "headline": "Aviso a las empresas",
+          "body": "El aviso dice que a las firmas les cuesta cada vez más cumplir la ley de EE. UU. sin chocar con la china.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/4116/4889577149_682058e71a_b.jpg",
+            "color": "https://live.staticflickr.com/4116/4889577149_682058e71a_b.jpg",
+            "alt": "Aviso a las empresas",
+            "credit": "Archivo · bsterling · flickr · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "china",
+            "eeuu"
+          ],
+          "source": {
+            "name": "NBC News",
+            "url": "https://www.nbcnews.com/world/asia/trump-administration-issues-new-warning-us-companies-risks-china-rcna612143",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "eeuu-aviso-china-decretos",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-11-30",
+          "headline": "Los decretos señalados",
+          "body": "Normas que impedirían sacar cadenas de suministro de China, embargos de activos, prohibiciones de salida y anulación de propiedad intelectual de semiconductores.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3779/9223813763_1435d469b4_b.jpg",
+            "color": "https://live.staticflickr.com/3779/9223813763_1435d469b4_b.jpg",
+            "alt": "Los decretos señalados",
+            "credit": "Archivo · `James Wheeler · flickr · CC BY-NC-SA",
+            "stock": true
+          },
+          "tags": [
+            "cadenas de suministro"
+          ],
+          "source": {
+            "name": "NBC News",
+            "url": "https://www.nbcnews.com/world/asia/trump-administration-issues-new-warning-us-companies-risks-china-rcna612143",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "eeuu-aviso-china-respuesta",
+          "kind": "quote",
+          "importance": 2,
+          "published": "2026-12-01",
+          "headline": "Pekín: «firme oposición»",
+          "body": "La cancillería china calificó de «irrazonables» las acusaciones.",
+          "why": null,
+          "image": {
+            "url": "https://static.srpcdigital.com/styles/1200x600/public/2026-12/1897775.jpeg.webp?VersionId=cdkQO46rfLk7mDY.upg0aRBpbz3VemoK",
+            "color": "https://static.srpcdigital.com/styles/1200x600/public/2026-12/1897775.jpeg.webp?VersionId=cdkQO46rfLk7mDY.upg0aRBpbz3VemoK",
+            "alt": "Pekín: «firme oposición»",
+            "credit": "Asharq Al-Awsat"
+          },
+          "tags": [
+            "china"
+          ],
+          "source": {
+            "name": "Asharq Al-Awsat",
+            "url": "https://english.aawsat.com/business/5347642-us-issues-advisory-saying-china-riskier-business",
+            "lang": "en"
+          }
+        }
+      ]
+    },
+    {
+      "id": "anthropic-cifrado-poscuantico",
+      "category": "tecnologia",
+      "scope": "mundo",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "Anthropic headquarters San Francisco",
+      "title": "Claude halla fallas teóricas en el cifrado poscuántico",
+      "synopsis": "Anthropic informó que versiones no publicadas de Claude encontraron debilidades en el cifrado basado en retículas, pensado para resistir computadoras cuánticas, aunque no afecta a RSA ni amenaza hoy los sistemas. Importa porque esos estándares son la base de la seguridad futura de internet y la banca. Hay que vigilar si el NIST se pronuncia sobre los algoritmos afectados.",
+      "image": {
+        "url": "https://npr.brightspotcdn.com/dims3/default/strip/false/crop/1024x576+0+107/resize/1400/quality/85/format/webp/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2Fff%2Fa5%2F6f950459473bb52ab423428ce6eb%2Fgettyimages-2307043789.jpg",
+        "color": "https://npr.brightspotcdn.com/dims3/default/strip/false/crop/1024x576+0+107/resize/1400/quality/85/format/webp/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2Fff%2Fa5%2F6f950459473bb52ab423428ce6eb%2Fgettyimages-2307043789.jpg",
+        "alt": "Claude halla fallas teóricas en el cifrado poscuántico",
+        "credit": "NPR"
+      },
+      "snippets": [
+        {
+          "id": "anthropic-cifrado-poscuantico-anuncio",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-11-30",
+          "headline": "Sin amenaza inmediata",
+          "body": "Anthropic dijo que las fallas en algunos estándares avanzados no amenazan los sistemas actuales.",
+          "why": null,
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Secretary_of_State_Peter_Kyle_visits_Anthropic_in_San_Francisco._%2854098999333%29.jpg/1280px-Secretary_of_State_Peter_Kyle_visits_Anthropic_in_San_Francisco._%2854098999333%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "color": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Secretary_of_State_Peter_Kyle_visits_Anthropic_in_San_Francisco._%2854098999333%29.jpg/1280px-Secretary_of_State_Peter_Kyle_visits_Anthropic_in_San_Francisco._%2854098999333%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "alt": "Sin amenaza inmediata",
+            "credit": "Archivo · Department for Science, Innovation and Technology · Wikimedia Commons · CC BY 2.0",
+            "stock": true
+          },
+          "tags": [
+            "anthropic",
+            "ciberseguridad"
+          ],
+          "source": {
+            "name": "Bloomberg",
+            "url": "https://www.bloomberg.com/news/articles/2026-11-30/anthropic-says-cryptography-findings-don-t-threaten-systems",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "anthropic-cifrado-poscuantico-alcance",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-11-30",
+          "headline": "Solo cifrado de retículas",
+          "body": "Los hallazgos no tocan métodos comunes como RSA; el informático del MIT Vinod Vaikuntanathan elogió el trabajo.",
+          "why": null,
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Secretary_of_State_Peter_Kyle_visits_Anthropic_in_San_Francisco._%2854099081629%29.jpg/1280px-Secretary_of_State_Peter_Kyle_visits_Anthropic_in_San_Francisco._%2854099081629%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "color": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Secretary_of_State_Peter_Kyle_visits_Anthropic_in_San_Francisco._%2854099081629%29.jpg/1280px-Secretary_of_State_Peter_Kyle_visits_Anthropic_in_San_Francisco._%2854099081629%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "alt": "Solo cifrado de retículas",
+            "credit": "Archivo · Department for Science, Innovation and Technology · Wikimedia Commons · CC BY 2.0",
+            "stock": true
+          },
+          "tags": [
+            "criptografía"
+          ],
+          "source": {
+            "name": "NPR",
+            "url": "https://www.npr.org/2026/11/30/nx-s1-6058206/anthropic-ai-lattice-advanced-encryption",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "anthropic-cifrado-poscuantico-articulos",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-12-01",
+          "headline": "Cuatro artículos",
+          "body": "Anthropic compartió los resultados antes con criptógrafos independientes y con el gobierno de EE. UU.",
+          "why": null,
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Slack_offices%2C_Howard_Street%2C_San_Francisco_%28viewed_from_the_south-west%2C_January_2020%29.jpg/1280px-Slack_offices%2C_Howard_Street%2C_San_Francisco_%28viewed_from_the_south-west%2C_January_2020%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "color": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Slack_offices%2C_Howard_Street%2C_San_Francisco_%28viewed_from_the_south-west%2C_January_2020%29.jpg/1280px-Slack_offices%2C_Howard_Street%2C_San_Francisco_%28viewed_from_the_south-west%2C_January_2020%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "alt": "Cuatro artículos",
+            "credit": "Archivo · HaeB · Wikimedia Commons · CC BY-SA 4.0",
+            "stock": true
+          },
+          "tags": [
+            "anthropic"
+          ],
+          "source": {
+            "name": "Forbes vía Yahoo",
+            "url": null,
+            "lang": "en"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lvmh-louis-vuitton",
+      "category": "mundo",
+      "scope": "mundo",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "Louis Vuitton store Paris",
+      "title": "LVMH cambia al jefe de Louis Vuitton",
+      "synopsis": "LVMH nombró a Damien Bertrand director ejecutivo de Louis Vuitton desde el 1 de enero, en lugar de Pietro Beccari, que sigue como presidente de la marca. El relevo llega con la demanda china a la baja y las acciones del grupo con una caída cercana a 40% este año. Hay que vigilar más cambios en la cúpula y los resultados de enero.",
+      "image": {
+        "url": "https://live.staticflickr.com/3270/2577823641_ff2748f9d6_b.jpg",
+        "color": "https://live.staticflickr.com/3270/2577823641_ff2748f9d6_b.jpg",
+        "alt": "LVMH cambia al jefe de Louis Vuitton",
+        "credit": "Archivo · camera_shy_gal · flickr · CC BY-NC-SA",
+        "stock": true
+      },
+      "snippets": [
+        {
+          "id": "lvmh-louis-vuitton-relevo",
+          "kind": "event",
+          "importance": 2,
+          "published": "2026-11-30",
+          "headline": "Bertrand asume el 1 de enero",
+          "body": "Era director ejecutivo adjunto desde junio del año pasado y reemplaza a Pietro Beccari.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8517/8431549639_0183420b64_b.jpg",
+            "color": "https://live.staticflickr.com/8517/8431549639_0183420b64_b.jpg",
+            "alt": "Bertrand asume el 1 de enero",
+            "credit": "Archivo · Eva Rinaldi Celebrity Photographer · flickr · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "lvmh",
+            "lujo"
+          ],
+          "source": {
+            "name": "Bloomberg",
+            "url": "https://www.bloomberg.com/news/articles/2026-11-30/lvmh-appoints-deputy-damien-bertrand-as-louis-vuitton-s-ceo",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "lvmh-louis-vuitton-acciones",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-12-01",
+          "headline": "Acciones, cerca de -40%",
+          "body": "Las acciones de LVMH han perdido cerca de 40% en el año.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8470/8431553269_300e0873b1_b.jpg",
+            "color": "https://live.staticflickr.com/8470/8431553269_300e0873b1_b.jpg",
+            "alt": "Acciones, cerca de -40%",
+            "credit": "Archivo · Eva Rinaldi Celebrity Photographer · flickr · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "lvmh",
+            "bolsa"
+          ],
+          "source": {
+            "name": "Handelsblatt",
+            "url": null,
+            "lang": "de"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mamografias-montes-de-oca",
+      "category": "buenas",
+      "scope": "cr",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "mammography clinic",
+      "title": "Montes de Oca ofrecerá 490 mamografías gratis",
+      "synopsis": "La Municipalidad de Montes de Oca ofrecerá 490 mamografías gratuitas, con requisitos e inscripción previa. Acerca un examen clave para detectar a tiempo el cáncer de mama. Solo se conoce el titular: conviene confirmar fechas y requisitos antes de inscribirse.",
+      "image": {
+        "url": "https://live.staticflickr.com/65535/51743483692_b072b30e08_b.jpg",
+        "color": "https://live.staticflickr.com/65535/51743483692_b072b30e08_b.jpg",
+        "alt": "Montes de Oca ofrecerá 490 mamografías gratis",
+        "credit": "Archivo · NavyMedicine · flickr · dominio público",
+        "stock": true
+      },
+      "snippets": [
+        {
+          "id": "mamografias-montes-de-oca-cupos",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-11-30",
+          "headline": "490 mamografías",
+          "body": "La municipalidad ofrecerá 490 mamografías sin costo.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7191/6859197435_b92e448787_b.jpg",
+            "color": "https://live.staticflickr.com/7191/6859197435_b92e448787_b.jpg",
+            "alt": "490 mamografías",
+            "credit": "Archivo · Topeka & Shawnee County Public Library · flickr · CC BY-NC-SA",
+            "stock": true
+          },
+          "tags": [
+            "salud",
+            "montes de oca"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": null,
+            "lang": "es"
+          }
+        },
+        {
+          "id": "mamografias-montes-de-oca-inscripcion",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-30",
+          "headline": "Con inscripción",
+          "body": "El acceso tiene requisitos e inscripción previa.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7187/6872400725_2e27191cb7_b.jpg",
+            "color": "https://live.staticflickr.com/7187/6872400725_2e27191cb7_b.jpg",
+            "alt": "Con inscripción",
+            "credit": "Archivo · Topeka & Shawnee County Public Library · flickr · CC BY-NC-SA",
+            "stock": true
+          },
+          "tags": [
+            "salud"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": null,
+            "lang": "es"
+          }
+        }
+      ]
+    }
+  ],
+  "suggestions": [
+    {
+      "id": "bccr-tpm-275",
+      "category": "economia",
+      "scope": "cr",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "Banco Central de Costa Rica building",
+      "title": "El BCCR baja la tasa de política a 2,75%",
+      "synopsis": "El 26 de noviembre, por unanimidad, el BCCR bajó la tasa de política monetaria de 3% a 2,75%, tras cuatro meses sin cambios. Es un nivel no visto desde 2022, con inflación interanual de 0,55% en octubre. El efecto en hipotecas en colones tarda en transmitirse.",
+      "image": {
+        "url": "https://live.staticflickr.com/65535/49379185908_8073cdd83b_b.jpg",
+        "color": "https://live.staticflickr.com/65535/49379185908_8073cdd83b_b.jpg",
+        "alt": "El BCCR baja la tasa de política a 2,75%",
+        "credit": "Archivo · HBarrison · flickr · CC BY-NC-SA",
+        "stock": true
+      },
+      "snippets": [
+        {
+          "id": "bccr-tpm-275-recorte",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-11-26",
+          "headline": "De 3% a 2,75%",
+          "body": "La Junta Directiva decidió por unanimidad, después de cuatro meses sin cambios.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/49379844252_c89e1b5f16_b.jpg",
+            "color": "https://live.staticflickr.com/65535/49379844252_c89e1b5f16_b.jpg",
+            "alt": "De 3% a 2,75%",
+            "credit": "Archivo · HBarrison · flickr · CC BY-NC-SA",
+            "stock": true
+          },
+          "tags": [
+            "bccr",
+            "tasas"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": null,
+            "lang": "es"
+          }
+        },
+        {
+          "id": "bccr-tpm-275-ultimo",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-27",
+          "headline": "Último ajuste del año",
+          "body": "Teletica indica que es el último ajuste de 2026.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/49379843297_c5b5ac73c6_b.jpg",
+            "color": "https://live.staticflickr.com/65535/49379843297_c5b5ac73c6_b.jpg",
+            "alt": "Último ajuste del año",
+            "credit": "Archivo · HBarrison · flickr · CC BY-NC-SA",
+            "stock": true
+          },
+          "tags": [
+            "bccr"
+          ],
+          "source": {
+            "name": "Teletica",
+            "url": null,
+            "lang": "es"
+          }
+        },
+        {
+          "id": "bccr-tpm-275-inflacion",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-11-27",
+          "headline": "Inflación de 0,55%",
+          "body": "La inflación interanual de octubre fue de 0,55%.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/49379844992_582bb8dc03_b.jpg",
+            "color": "https://live.staticflickr.com/65535/49379844992_582bb8dc03_b.jpg",
+            "alt": "Inflación de 0,55%",
+            "credit": "Archivo · HBarrison · flickr · CC BY-NC-SA",
+            "stock": true
+          },
+          "tags": [
+            "inflación"
+          ],
+          "source": {
+            "name": "Infobae",
+            "url": null,
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "imae-materiales-construccion",
+      "category": "construccion",
+      "scope": "cr",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "construction materials hardware store",
+      "title": "Acelera la venta de materiales de construcción",
+      "synopsis": "Según el IMAE del BCCR, el comercio creció 2,9% interanual en setiembre de 2026, y dentro de él los materiales de construcción aceleraron de 2,4% a 3,3%. Es una señal de actividad en obra mientras se frenan electrodomésticos y hogar. Hay que ver si se sostiene en los datos de octubre.",
+      "image": {
+        "url": "https://live.staticflickr.com/559/19301685854_d9c03472fa_b.jpg",
+        "color": "https://live.staticflickr.com/559/19301685854_d9c03472fa_b.jpg",
+        "alt": "Acelera la venta de materiales de construcción",
+        "credit": "Archivo · NASA's Marshall Space Flight Center · nasa · CC BY-NC",
+        "stock": true
+      },
+      "snippets": [
+        {
+          "id": "imae-materiales-construccion-materiales",
+          "kind": "number",
+          "importance": 2,
+          "published": null,
+          "headline": "Materiales: de 2,4% a 3,3%",
+          "body": "La venta de materiales de construcción aceleró en setiembre.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/6042/6273505499_8b7500b010_b.jpg",
+            "color": "https://live.staticflickr.com/6042/6273505499_8b7500b010_b.jpg",
+            "alt": "Materiales: de 2,4% a 3,3%",
+            "credit": "Archivo · thejaymo · flickr · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "construcción",
+            "imae"
+          ],
+          "source": {
+            "name": "El Financiero",
+            "url": null,
+            "lang": "es"
+          }
+        },
+        {
+          "id": "imae-materiales-construccion-hogar",
+          "kind": "number",
+          "importance": 1,
+          "published": null,
+          "headline": "Hogar se frena a 3%",
+          "body": "Electrodomésticos y productos para el hogar bajaron de 6,1% a 3%; el comercio total creció 2,9%.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3319/3275780282_0cc7d419b7_b.jpg",
+            "color": "https://live.staticflickr.com/3319/3275780282_0cc7d419b7_b.jpg",
+            "alt": "Hogar se frena a 3%",
+            "credit": "Archivo · A.Davey · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "comercio"
+          ],
+          "source": {
+            "name": "El Financiero",
+            "url": null,
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tunel-los-negritos",
+      "category": "construccion",
+      "scope": "cr",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "urban stream tunnel construction",
+      "title": "Túnel de 375 metros para la quebrada Los Negritos",
+      "synopsis": "San José y Montes de Oca firmaron un convenio para un túnel de unos 375 metros en la quebrada Los Negritos, con costo cercano a $14 millones. Buscarán financiamiento en 2027. Quieren iniciar obras en el segundo trimestre de 2028.",
+      "image": {
+        "url": "https://live.staticflickr.com/2428/3800326301_c4d3433c9b_b.jpg",
+        "color": "https://live.staticflickr.com/2428/3800326301_c4d3433c9b_b.jpg",
+        "alt": "Túnel de 375 metros para la quebrada Los Negritos",
+        "credit": "Archivo · Ostrosky Photos · flickr · CC BY-NC-ND",
+        "stock": true
+      },
+      "snippets": [
+        {
+          "id": "tunel-los-negritos-costo",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-11-25",
+          "headline": "Unos $14 millones",
+          "body": "El túnel mediría cerca de 375 metros.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8460/8040587556_9c55140605_b.jpg",
+            "color": "https://live.staticflickr.com/8460/8040587556_9c55140605_b.jpg",
+            "alt": "Unos $14 millones",
+            "credit": "Archivo · Ping Foo · flickr · CC BY-NC-SA",
+            "stock": true
+          },
+          "tags": [
+            "infraestructura",
+            "municipalidades"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": null,
+            "lang": "es"
+          }
+        },
+        {
+          "id": "tunel-los-negritos-plazo",
+          "kind": "event",
+          "importance": 1,
+          "published": "2026-11-26",
+          "headline": "Obras desde 2028",
+          "body": "El financiamiento se buscará en 2027 y la construcción iniciaría en el segundo trimestre de 2028.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/53687601456_149760dff0_b.jpg",
+            "color": "https://live.staticflickr.com/65535/53687601456_149760dff0_b.jpg",
+            "alt": "Obras desde 2028",
+            "credit": "Archivo · Ted's photos - Stand with Ukraine · flickr · CC BY-NC-SA",
+            "stock": true
+          },
+          "tags": [
+            "infraestructura"
+          ],
+          "source": {
+            "name": "Teletica",
+            "url": null,
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "manufactura-jovenes-retencion",
+      "category": "negocios",
+      "scope": "cr",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "factory workers Costa Rica",
+      "title": "El reto en manufactura es retener a los jóvenes",
+      "synopsis": "Un estudio de la Cámara de Industrias dice que con los trabajadores de 18 a 28 años en la GAM el problema ya no es contratar, sino retener. Los puntos críticos son los primeros meses, horarios que chocan con el estudio y el trato de las jefaturas. Útil para cualquier empresa con planilla joven.",
+      "image": {
+        "url": "https://live.staticflickr.com/128/355033310_1768054903_b.jpg",
+        "color": "https://live.staticflickr.com/128/355033310_1768054903_b.jpg",
+        "alt": "El reto en manufactura es retener a los jóvenes",
+        "credit": "Archivo · Garret Voight · flickr · CC BY-NC",
+        "stock": true
+      },
+      "snippets": [
+        {
+          "id": "manufactura-jovenes-retencion-estudio",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-27",
+          "headline": "De contratar a retener",
+          "body": "El estudio se enfoca en trabajadores de 18 a 28 años en la manufactura de la GAM.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3035/3001203196_c029522a48_b.jpg",
+            "color": "https://live.staticflickr.com/3035/3001203196_c029522a48_b.jpg",
+            "alt": "De contratar a retener",
+            "credit": "Archivo · JetPunk.com · flickr · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "empleo",
+            "industria"
+          ],
+          "source": {
+            "name": "El Financiero",
+            "url": null,
+            "lang": "es"
+          }
+        },
+        {
+          "id": "manufactura-jovenes-retencion-puntos",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-27",
+          "headline": "Tres puntos críticos",
+          "body": "Los primeros meses, los horarios que chocan con el estudio y el trato de las jefaturas.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/44/402233062_89024b13ce_b.jpg",
+            "color": "https://live.staticflickr.com/44/402233062_89024b13ce_b.jpg",
+            "alt": "Tres puntos críticos",
+            "credit": "Archivo · thombo2 · flickr · CC BY-NC-SA",
+            "stock": true
+          },
+          "tags": [
+            "recursos humanos"
+          ],
+          "source": {
+            "name": "El Financiero",
+            "url": null,
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "turismo-presion-vivienda",
+      "category": "negocios",
+      "scope": "cr",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "Guanacaste beach town housing",
+      "title": "Turismo con beneficios desiguales y presión en vivienda",
+      "synopsis": "El Financiero titula que la población percibe un turismo de beneficios desiguales y con presión sobre la vivienda. Puede tocar a desarrolladores si trae datos de precios o alquileres. Solo se conoce el titular: hay que leer la nota.",
+      "image": {
+        "url": "https://live.staticflickr.com/7307/9253665547_4c4fa5dbb5_b.jpg",
+        "color": "https://live.staticflickr.com/7307/9253665547_4c4fa5dbb5_b.jpg",
+        "alt": "Turismo con beneficios desiguales y presión en vivienda",
+        "credit": "Archivo · The JR James Archive, University of Sheffield · flickr · CC BY-NC",
+        "stock": true
+      },
+      "snippets": [
+        {
+          "id": "turismo-presion-vivienda-percepcion",
+          "kind": "fact",
+          "importance": 1,
+          "published": null,
+          "headline": "Beneficios desiguales",
+          "body": "La población percibe que los beneficios del turismo se reparten de forma desigual.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/18/68237274_fccfb3d17e_b.jpg",
+            "color": "https://live.staticflickr.com/18/68237274_fccfb3d17e_b.jpg",
+            "alt": "Beneficios desiguales",
+            "credit": "Archivo · stevecadman · flickr · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "turismo"
+          ],
+          "source": {
+            "name": "El Financiero",
+            "url": null,
+            "lang": "es"
+          }
+        },
+        {
+          "id": "turismo-presion-vivienda-vivienda",
+          "kind": "fact",
+          "importance": 1,
+          "published": null,
+          "headline": "Presión sobre la vivienda",
+          "body": "El titular señala presión del turismo sobre la vivienda.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3944/15363598849_f155e564cf_b.jpg",
+            "color": "https://live.staticflickr.com/3944/15363598849_f155e564cf_b.jpg",
+            "alt": "Presión sobre la vivienda",
+            "credit": "Archivo · inkknife_2000 (11.5 million views) · flickr · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "vivienda"
+          ],
+          "source": {
+            "name": "El Financiero",
+            "url": null,
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "extraordinarias-pocos-proyectos",
+      "category": "politica",
+      "scope": "cr",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "Costa Rica legislative plenary session",
+      "title": "Solo cinco leyes en el primer mes de extraordinarias",
+      "synopsis": "El primer mes de sesiones extraordinarias dejó solo cinco proyectos votados en segundo debate. Muestra un Congreso trabado, que el Ejecutivo controla en agenda. Solo se conoce el titular.",
+      "image": {
+        "url": "https://live.staticflickr.com/65535/52428713485_dbb5f30173_b.jpg",
+        "color": "https://live.staticflickr.com/65535/52428713485_dbb5f30173_b.jpg",
+        "alt": "Solo cinco leyes en el primer mes de extraordinarias",
+        "credit": "Archivo · International Monetary Fund · flickr · CC BY-NC-ND",
+        "stock": true
+      },
+      "snippets": [
+        {
+          "id": "extraordinarias-pocos-proyectos-cifra",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-11-30",
+          "headline": "Cinco proyectos",
+          "body": "Son los aprobados en segundo debate en el primer mes de extraordinarias.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/52195080493_f7bf4b49df_b.jpg",
+            "color": "https://live.staticflickr.com/65535/52195080493_f7bf4b49df_b.jpg",
+            "alt": "Cinco proyectos",
+            "credit": "Archivo · European Parliament · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "asamblea"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": null,
+            "lang": "es"
+          }
+        },
+        {
+          "id": "extraordinarias-pocos-proyectos-periodo",
+          "kind": "event",
+          "importance": 1,
+          "published": "2026-11-30",
+          "headline": "Primer mes de extraordinarias",
+          "body": "El balance cubre el primer mes del período en que el Ejecutivo fija la agenda.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/446/32400790835_17d7819bab_b.jpg",
+            "color": "https://live.staticflickr.com/446/32400790835_17d7819bab_b.jpg",
+            "alt": "Primer mes de extraordinarias",
+            "credit": "Archivo · European Parliament · flickr · CC BY-NC-ND",
+            "stock": true
+          },
+          "tags": [
+            "asamblea"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": null,
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "refugio-esperas-30-meses",
+      "category": "politica",
+      "scope": "cr",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "migration office queue Costa Rica",
+      "title": "Hasta 30 meses de espera para pedir refugio",
+      "synopsis": "Un informe de una ONG señala esperas de hasta 30 meses para solicitar refugio en Costa Rica. Revela un rezago institucional en Migración. Falta conocer el detalle del informe.",
+      "image": {
+        "url": "https://live.staticflickr.com/97/266102702_72a24f3dac_b.jpg",
+        "color": "https://live.staticflickr.com/97/266102702_72a24f3dac_b.jpg",
+        "alt": "Hasta 30 meses de espera para pedir refugio",
+        "credit": "Archivo · denetsnuff · flickr · CC BY-NC-ND",
+        "stock": true
+      },
+      "snippets": [
+        {
+          "id": "refugio-esperas-30-meses-cifra",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-11-30",
+          "headline": "30 meses",
+          "body": "Es la espera máxima reportada para iniciar una solicitud de refugio.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/2639/3790350505_a54ddc8a11_b.jpg",
+            "color": "https://live.staticflickr.com/2639/3790350505_a54ddc8a11_b.jpg",
+            "alt": "30 meses",
+            "credit": "Archivo · Nickodemo · flickr · CC BY-NC-ND",
+            "stock": true
+          },
+          "tags": [
+            "migración",
+            "refugio"
+          ],
+          "source": {
+            "name": "Delfino",
+            "url": null,
+            "lang": "es"
+          }
+        },
+        {
+          "id": "refugio-esperas-30-meses-fuente",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-30",
+          "headline": "Informe de una ONG",
+          "body": "El dato viene de un informe de una organización no gubernamental.",
+          "why": null,
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/062_Lesson%27s_motmot_in_San_Jos%C3%A9_Province_Photo_by_Giles_Laurent.jpg/1280px-062_Lesson%27s_motmot_in_San_Jos%C3%A9_Province_Photo_by_Giles_Laurent.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "color": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/062_Lesson%27s_motmot_in_San_Jos%C3%A9_Province_Photo_by_Giles_Laurent.jpg/1280px-062_Lesson%27s_motmot_in_San_Jos%C3%A9_Province_Photo_by_Giles_Laurent.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "alt": "Informe de una ONG",
+            "credit": "Archivo · Giles Laurent · Wikimedia Commons · CC BY-SA 4.0",
+            "stock": true
+          },
+          "tags": [
+            "migración"
+          ],
+          "source": {
+            "name": "Delfino",
+            "url": null,
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "clima-gasto-hogares",
+      "category": "economia",
+      "scope": "cr",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "flooded street Costa Rica rain",
+      "title": "El clima extremo mueve el gasto de los hogares",
+      "synopsis": "El BCCR señala que los eventos climáticos extremos cambian el gasto de los hogares. Pueden causar fluctuaciones de corto plazo en los indicadores económicos. Conviene tenerlo en cuenta al leer datos mensuales.",
+      "image": {
+        "url": "https://live.staticflickr.com/22/30106979_cca8e6fcf1_b.jpg",
+        "color": "https://live.staticflickr.com/22/30106979_cca8e6fcf1_b.jpg",
+        "alt": "El clima extremo mueve el gasto de los hogares",
+        "credit": "Archivo · kneague · flickr · CC BY-NC-ND",
+        "stock": true
+      },
+      "snippets": [
+        {
+          "id": "clima-gasto-hogares-bccr",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-30",
+          "headline": "Clima y consumo",
+          "body": "Según el BCCR, los eventos extremos modifican los patrones de gasto.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/1916/44522467774_5ba28c7d6c_b.jpg",
+            "color": "https://live.staticflickr.com/1916/44522467774_5ba28c7d6c_b.jpg",
+            "alt": "Clima y consumo",
+            "credit": "Archivo · Rajesh_India · flickr · CC BY-NC-ND",
+            "stock": true
+          },
+          "tags": [
+            "bccr",
+            "clima"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": null,
+            "lang": "es"
+          }
+        },
+        {
+          "id": "clima-gasto-hogares-indicadores",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-30",
+          "headline": "Ruido en indicadores",
+          "body": "Pueden provocar fluctuaciones de corto plazo en los indicadores.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/245/528875577_5495825091_b.jpg",
+            "color": "https://live.staticflickr.com/245/528875577_5495825091_b.jpg",
+            "alt": "Ruido en indicadores",
+            "credit": "Archivo · drjohnrx · flickr · CC BY-NC-ND",
+            "stock": true
+          },
+          "tags": [
+            "indicadores"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": null,
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "estonia-frontera-rusia",
+      "category": "geopolitica",
+      "scope": "mundo",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "Narva border crossing Estonia Russia",
+      "title": "Estonia cierra su frontera con Rusia por seis meses",
+      "synopsis": "Estonia cerró sus pasos terrestres con Rusia al menos seis meses tras un presunto intento de incendio en una fábrica de drones que atribuye al ejército ruso. Profundiza la tensión en el flanco este de la OTAN. Los pasos no reabrieron el 1 de diciembre.",
+      "image": {
+        "url": "https://www.aljazeera.com/wp-content/uploads/2026/11/2026-11-30T165754Z_1627395782_RC2BYOAQBMV9_RTRMADP_3_UKRAINE-CRISIS-ESTONIA-RUSSIA-1796099329.jpg?resize=1920%2C1440",
+        "color": "https://www.aljazeera.com/wp-content/uploads/2026/11/2026-11-30T165754Z_1627395782_RC2BYOAQBMV9_RTRMADP_3_UKRAINE-CRISIS-ESTONIA-RUSSIA-1796099329.jpg?resize=1920%2C1440",
+        "alt": "Estonia cierra su frontera con Rusia por seis meses",
+        "credit": "Al Jazeera"
+      },
+      "snippets": [
+        {
+          "id": "estonia-frontera-rusia-motivo",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-11-30",
+          "headline": "Fábrica de drones",
+          "body": "Tallin atribuye al ejército ruso un intento de incendio en una fábrica de drones.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/47961521897_cbb437e076_b.jpg",
+            "color": "https://live.staticflickr.com/65535/47961521897_cbb437e076_b.jpg",
+            "alt": "Fábrica de drones",
+            "credit": "Archivo · philstephenrichards · flickr · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "estonia",
+            "rusia"
+          ],
+          "source": {
+            "name": "Al Jazeera",
+            "url": "https://www.aljazeera.com/news/2026/11/30/estonia-prepares-to-close-russian-border-crossings-deepening-rift",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "estonia-frontera-rusia-cierre",
+          "kind": "event",
+          "importance": 1,
+          "published": "2026-12-01",
+          "headline": "Sin reapertura",
+          "body": "Los pasos fronterizos no reabrieron el 1 de diciembre.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/53946502885_d0abe741fd_b.jpg",
+            "color": "https://live.staticflickr.com/65535/53946502885_d0abe741fd_b.jpg",
+            "alt": "Sin reapertura",
+            "credit": "Archivo · Miss Sunalee · flickr · CC BY-NC-ND",
+            "stock": true
+          },
+          "tags": [
+            "frontera"
+          ],
+          "source": {
+            "name": "Meduza",
+            "url": null,
+            "lang": "en"
+          }
+        }
+      ]
+    },
+    {
+      "id": "banco-mundial-defensa",
+      "category": "geopolitica",
+      "scope": "mundo",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "Luxembourg signing ceremony",
+      "title": "Nace un banco de defensa con poco capital",
+      "synopsis": "Nueve países firmaron en Luxemburgo la carta fundacional de un banco de defensa impulsado por Canadá, que aspira a movilizar €100.000 millones. Por ahora tiene algo más de €4.000 millones comprometidos, frente a una meta de €20.000 millones de capital pagado. Hay que ver si se suman más socios.",
+      "image": {
+        "url": "https://live.staticflickr.com/4207/34350793473_3c5f57fa48_b.jpg",
+        "color": "https://live.staticflickr.com/4207/34350793473_3c5f57fa48_b.jpg",
+        "alt": "Nace un banco de defensa con poco capital",
+        "credit": "Archivo · Organisation for Economic Co-operation and Develop · flickr · CC BY-NC",
+        "stock": true
+      },
+      "snippets": [
+        {
+          "id": "banco-mundial-defensa-firma",
+          "kind": "event",
+          "importance": 1,
+          "published": "2026-11-30",
+          "headline": "Nueve países firman",
+          "body": "La iniciativa canadiense quiere reunir unos €100.000 millones.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/1625/24623333946_db939b99be_b.jpg",
+            "color": "https://live.staticflickr.com/1625/24623333946_db939b99be_b.jpg",
+            "alt": "Nueve países firman",
+            "credit": "Archivo · Organisation for Economic Co-operation and Develop · flickr · CC BY-NC",
+            "stock": true
+          },
+          "tags": [
+            "defensa"
+          ],
+          "source": {
+            "name": "Reuters vía Investing.com",
+            "url": null,
+            "lang": "en"
+          }
+        },
+        {
+          "id": "banco-mundial-defensa-capital",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-11-30",
+          "headline": "€4.000 millones de €20.000",
+          "body": "Es lo comprometido frente a la meta de capital pagado; Grecia aportó €121 millones.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/5200/5834448152_19b0d3c9c4_b.jpg",
+            "color": "https://live.staticflickr.com/5200/5834448152_19b0d3c9c4_b.jpg",
+            "alt": "€4.000 millones de €20.000",
+            "credit": "Archivo · United Nations Development Programme · flickr · CC BY-NC-ND",
+            "stock": true
+          },
+          "tags": [
+            "defensa",
+            "finanzas"
+          ],
+          "source": {
+            "name": "Reuters vía Investing.com",
+            "url": null,
+            "lang": "en"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rusia-activos-europeos",
+      "category": "mundo",
+      "scope": "mundo",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "Kremlin Moscow",
+      "title": "Rusia toma activos de más empresas europeas",
+      "synopsis": "Un texto del Kremlin afecta a una empresa francesa y al grupo belga Ontex, y otras tres europeas están en la mira, según Les Echos. Eleva el riesgo para firmas europeas que siguen en Rusia. Falta confirmar el nombre de la empresa francesa.",
+      "image": {
+        "url": "https://live.staticflickr.com/65535/51892018377_a858e0185f_b.jpg",
+        "color": "https://live.staticflickr.com/65535/51892018377_a858e0185f_b.jpg",
+        "alt": "Rusia toma activos de más empresas europeas",
+        "credit": "Archivo · szeke · flickr · CC BY-SA",
+        "stock": true
+      },
+      "snippets": [
+        {
+          "id": "rusia-activos-europeos-ontex",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-01",
+          "headline": "Ontex, afectada",
+          "body": "El texto del Kremlin alcanza al grupo belga Ontex y a una empresa francesa.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/51899805969_15e4cd98c5_b.jpg",
+            "color": "https://live.staticflickr.com/65535/51899805969_15e4cd98c5_b.jpg",
+            "alt": "Ontex, afectada",
+            "credit": "Archivo · szeke · flickr · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "rusia",
+            "empresas"
+          ],
+          "source": {
+            "name": "Presse-citron (cita a Les Echos)",
+            "url": null,
+            "lang": "fr"
+          }
+        },
+        {
+          "id": "rusia-activos-europeos-otras",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-12-01",
+          "headline": "Tres más en la mira",
+          "body": "Otras tres empresas europeas podrían seguir.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/51898020660_e83ff24978_b.jpg",
+            "color": "https://live.staticflickr.com/65535/51898020660_e83ff24978_b.jpg",
+            "alt": "Tres más en la mira",
+            "credit": "Archivo · szeke · flickr · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "rusia"
+          ],
+          "source": {
+            "name": "Presse-citron (cita a Les Echos)",
+            "url": null,
+            "lang": "fr"
+          }
+        }
+      ]
+    },
+    {
+      "id": "totalenergies-enerparc",
+      "category": "mundo",
+      "scope": "mundo",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "solar park Germany",
+      "title": "TotalEnergies mira a Enerparc; Alemania ajusta el tope a la gasolina",
+      "synopsis": "TotalEnergies estaría interesada en Enerparc, operadora alemana de parques solares en insolvencia, que tendría otras ofertas. Además, Finanzas quiere que el tope a la gasolina previsto desde el 1 de enero cubra las gasolineras de autopista. Hay que ver quién se queda con Enerparc.",
+      "image": {
+        "url": "https://live.staticflickr.com/6002/6197284308_24fa1ef270_b.jpg",
+        "color": "https://live.staticflickr.com/6002/6197284308_24fa1ef270_b.jpg",
+        "alt": "TotalEnergies mira a Enerparc; Alemania ajusta el tope a la gasolina",
+        "credit": "Archivo · quinet · flickr · CC BY",
+        "stock": true
+      },
+      "snippets": [
+        {
+          "id": "totalenergies-enerparc-interes",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-01",
+          "headline": "Interés en Enerparc",
+          "body": "TotalEnergies evalúa comprar la operadora solar en insolvencia; no sería la única oferta.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3795/12538625503_0b4a1c88bc_b.jpg",
+            "color": "https://live.staticflickr.com/3795/12538625503_0b4a1c88bc_b.jpg",
+            "alt": "Interés en Enerparc",
+            "credit": "Archivo · Daniel Mennerich · flickr · CC BY-NC-ND",
+            "stock": true
+          },
+          "tags": [
+            "energía",
+            "alemania"
+          ],
+          "source": {
+            "name": "Handelsblatt",
+            "url": null,
+            "lang": "de"
+          }
+        },
+        {
+          "id": "totalenergies-enerparc-gasolina",
+          "kind": "event",
+          "importance": 1,
+          "published": "2026-12-01",
+          "headline": "Tope desde el 1 de enero",
+          "body": "Finanzas quiere extender el tope al precio de la gasolina a las estaciones de autopista.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/2806/12716509953_ca5cee5d1c_b.jpg",
+            "color": "https://live.staticflickr.com/2806/12716509953_ca5cee5d1c_b.jpg",
+            "alt": "Tope desde el 1 de enero",
+            "credit": "Archivo · Daniel Mennerich · flickr · CC BY-NC-ND",
+            "stock": true
+          },
+          "tags": [
+            "combustibles"
+          ],
+          "source": {
+            "name": "Handelsblatt",
+            "url": null,
+            "lang": "de"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bolivia-diesel-huelga",
+      "category": "geopolitica",
+      "scope": "mundo",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "Bolivia soldiers La Paz street",
+      "title": "Bolivia despliega al ejército por huelga contra el diésel",
+      "synopsis": "Bolivia desplegó al ejército en todo el país ante una huelga contra el alza del diésel. Es la crisis latinoamericana más visible del día. Solo se conoce el titular.",
+      "image": {
+        "url": "https://www.aljazeera.com/wp-content/uploads/2026/11/reuters_6b0dac0e-1796058126.jpg?resize=1920%2C1440",
+        "color": "https://www.aljazeera.com/wp-content/uploads/2026/11/reuters_6b0dac0e-1796058126.jpg?resize=1920%2C1440",
+        "alt": "Bolivia despliega al ejército por huelga contra el diésel",
+        "credit": "Al Jazeera"
+      },
+      "snippets": [
+        {
+          "id": "bolivia-diesel-huelga-despliegue",
+          "kind": "event",
+          "importance": 1,
+          "published": "2026-11-30",
+          "headline": "Ejército en todo el país",
+          "body": "El despliegue responde a una huelga nacional.",
+          "why": null,
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Obelisco_-_centro.jpg/1280px-Obelisco_-_centro.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "color": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Obelisco_-_centro.jpg/1280px-Obelisco_-_centro.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "alt": "Ejército en todo el país",
+            "credit": "Archivo · Yolipy · Wikimedia Commons · CC BY-SA 4.0",
+            "stock": true
+          },
+          "tags": [
+            "bolivia"
+          ],
+          "source": {
+            "name": "Al Jazeera",
+            "url": "https://www.aljazeera.com/news/2026/11/30/bolivia-deploys-army-nationwide-amid-strike-over-diesel-price-hike",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "bolivia-diesel-huelga-motivo",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-30",
+          "headline": "Alza del diésel",
+          "body": "La protesta es contra el aumento del precio del diésel.",
+          "why": null,
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Obelisco_con_estatua_al_soldado_desconocido_por_Mapperros.jpg/1280px-Obelisco_con_estatua_al_soldado_desconocido_por_Mapperros.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "color": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Obelisco_con_estatua_al_soldado_desconocido_por_Mapperros.jpg/1280px-Obelisco_con_estatua_al_soldado_desconocido_por_Mapperros.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "alt": "Alza del diésel",
+            "credit": "Archivo · Seudodata · Wikimedia Commons · CC BY-SA 4.0",
+            "stock": true
+          },
+          "tags": [
+            "combustibles"
+          ],
+          "source": {
+            "name": "Al Jazeera",
+            "url": "https://www.aljazeera.com/news/2026/11/30/bolivia-deploys-army-nationwide-amid-strike-over-diesel-price-hike",
+            "lang": "en"
+          }
+        }
+      ]
+    },
+    {
+      "id": "eeuu-ataque-lancha-caribe",
+      "category": "geopolitica",
+      "scope": "mundo",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "speedboat Caribbean sea",
+      "title": "Otro ataque de EE. UU. contra una lancha deja seis muertos",
+      "synopsis": "El ejército de EE. UU. informó otro ataque contra una lancha de presuntos contrabandistas, con seis muertos. Un resumen que cita a The Hill eleva a 250 los muertos en la región del Caribe. Falta la ubicación exacta y una fuente primaria.",
+      "image": {
+        "url": "https://live.staticflickr.com/4252/34154925353_6b3bf87cd9_b.jpg",
+        "color": "https://live.staticflickr.com/4252/34154925353_6b3bf87cd9_b.jpg",
+        "alt": "Otro ataque de EE. UU. contra una lancha deja seis muertos",
+        "credit": "Archivo · ER's Eyes - Our planet is beautiful. · flickr · CC BY-NC-SA",
+        "stock": true
+      },
+      "snippets": [
+        {
+          "id": "eeuu-ataque-lancha-caribe-muertos",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-12-01",
+          "headline": "Seis muertos",
+          "body": "Según el ejército estadounidense, citado por Handelsblatt.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/491/33143859975_3373381ba8_b.jpg",
+            "color": "https://live.staticflickr.com/491/33143859975_3373381ba8_b.jpg",
+            "alt": "Seis muertos",
+            "credit": "Archivo · Prayitno / Thank you for (12 millions +) view · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "eeuu",
+            "caribe"
+          ],
+          "source": {
+            "name": "Handelsblatt",
+            "url": null,
+            "lang": "de"
+          }
+        },
+        {
+          "id": "eeuu-ataque-lancha-caribe-total",
+          "kind": "number",
+          "importance": 1,
+          "published": null,
+          "headline": "250 en total",
+          "body": "Un resumen de ua.news que cita a The Hill habla de 250 muertos en la región.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/2719/4248129346_bda21b57e1_b.jpg",
+            "color": "https://live.staticflickr.com/2719/4248129346_bda21b57e1_b.jpg",
+            "alt": "250 en total",
+            "credit": "Archivo · roger4336 · flickr · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "caribe"
+          ],
+          "source": {
+            "name": "ua.news",
+            "url": null,
+            "lang": "en"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spacex-starlink-iran",
+      "category": "tecnologia",
+      "scope": "mundo",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "Starlink satellite dish",
+      "title": "SpaceX niega que Irán usara Starlink contra EE. UU.",
+      "synopsis": "SpaceX negó reportes de que el ejército iraní usó Starlink en operaciones contra EE. UU. El caso muestra cómo la infraestructura satelital privada queda en medio de la guerra. Hay que ver si surgen pruebas o restricciones nuevas.",
+      "image": {
+        "url": "https://live.staticflickr.com/65535/52164695182_396871f4b3_b.jpg",
+        "color": "https://live.staticflickr.com/65535/52164695182_396871f4b3_b.jpg",
+        "alt": "SpaceX niega que Irán usara Starlink contra EE. UU.",
+        "credit": "Archivo · jurvetson · flickr · CC BY",
+        "stock": true
+      },
+      "snippets": [
+        {
+          "id": "spacex-starlink-iran-negacion",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-29",
+          "headline": "SpaceX lo niega",
+          "body": "La empresa rechazó que Irán usara su servicio con fines militares contra EE. UU.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/52584735524_6c539b1f65_b.jpg",
+            "color": "https://live.staticflickr.com/65535/52584735524_6c539b1f65_b.jpg",
+            "alt": "SpaceX lo niega",
+            "credit": "Archivo · MikoFox · flickr · CC BY-NC-SA",
+            "stock": true
+          },
+          "tags": [
+            "spacex",
+            "irán"
+          ],
+          "source": {
+            "name": "TechCrunch",
+            "url": "https://techcrunch.com/2026/11/29/iran-reportedly-used-starlink-in-military-operations-against-u-s/",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "spacex-starlink-iran-reportes",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-29",
+          "headline": "Los reportes",
+          "body": "Informes señalaban uso de Starlink en operaciones militares iraníes.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/54444431050_1dae6afc67_b.jpg",
+            "color": "https://live.staticflickr.com/65535/54444431050_1dae6afc67_b.jpg",
+            "alt": "Los reportes",
+            "credit": "Archivo · 紅色死神 · flickr · CC BY-NC-SA",
+            "stock": true
+          },
+          "tags": [
+            "starlink"
+          ],
+          "source": {
+            "name": "TechCrunch",
+            "url": "https://techcrunch.com/2026/11/29/iran-reportedly-used-starlink-in-military-operations-against-u-s/",
+            "lang": "en"
+          }
+        }
+      ]
+    },
+    {
+      "id": "openai-contrademanda-apple",
+      "category": "tecnologia",
+      "scope": "mundo",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "Apple Park Cupertino",
+      "title": "OpenAI contrademanda a Apple",
+      "synopsis": "OpenAI presentó una contrademanda que acusa a Apple de presionar ilegalmente a proveedores. Escala el pleito entre dos gigantes de la tecnología de consumo. Hay que seguir la respuesta de Apple.",
+      "image": {
+        "url": "https://live.staticflickr.com/4364/36351332196_20e59e4a55_b.jpg",
+        "color": "https://live.staticflickr.com/4364/36351332196_20e59e4a55_b.jpg",
+        "alt": "OpenAI contrademanda a Apple",
+        "credit": "Archivo · michaelestigoy · flickr · CC BY-NC",
+        "stock": true
+      },
+      "snippets": [
+        {
+          "id": "openai-contrademanda-apple-acusacion",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-28",
+          "headline": "Presión a proveedores",
+          "body": "OpenAI acusa a Apple de presionar de forma ilegal a proveedores.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/4201/34537232080_d24d125ea8_b.jpg",
+            "color": "https://live.staticflickr.com/4201/34537232080_d24d125ea8_b.jpg",
+            "alt": "Presión a proveedores",
+            "credit": "Archivo · MarkGregory007 · flickr · CC BY-NC-SA",
+            "stock": true
+          },
+          "tags": [
+            "openai",
+            "apple"
+          ],
+          "source": {
+            "name": "TechCrunch",
+            "url": "https://techcrunch.com/2026/11/28/openais-new-countersuit-accuses-apple-of-unlawfully-pressuring-vendors/",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "openai-contrademanda-apple-tipo",
+          "kind": "event",
+          "importance": 1,
+          "published": "2026-11-28",
+          "headline": "Es una contrademanda",
+          "body": "La acción responde a un litigio previo entre ambas empresas.",
+          "why": null,
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Apple-Park_Cupertino_1254.jpg",
+            "color": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Apple-Park_Cupertino_1254.jpg",
+            "alt": "Es una contrademanda",
+            "credit": "Archivo · Mr. 889977 · Wikimedia Commons · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "tribunales"
+          ],
+          "source": {
+            "name": "TechCrunch",
+            "url": "https://techcrunch.com/2026/11/28/openais-new-countersuit-accuses-apple-of-unlawfully-pressuring-vendors/",
+            "lang": "en"
+          }
+        }
+      ]
+    }
+  ]
+}
