@@ -107,6 +107,29 @@ Open:
 
 - Lines over the room. Marcos, 24 Nov 00:24: "There's like a set of lines overlaying the room." Not found yet: it needs a screenshot.
 
+## 3.3.5 · 2026-11-30 20:42
+
+**Claude:** Patch day now has a little ceremony. Open The Cubes on a version you haven't played yet, and once the room is up and running the Cube OS button slides open like a departures board. The new number clatters in on split flaps while the pixel cube turns itself inside out. Then it all folds away. No sound, because nobody likes a noisy board at that hour.
+
+Asked by Marcos, 30 Nov: "After loading and after (dunno when are you sure we are peak performance? 2 seconds?) have the cube on the fab move to the left to split flap in the version number when the loading detected a new version change, if no new version the cube stays in place, the container card should expand to accommodate this." Then: "The pixel cube, instead of rolling it as to goes to the left can we turn fill off on the squares one by one an end with the hollow one filled (so in the end it'll be inverted)", "Now it happens too fast, and it should revert back as the cars shrinks", "When the cube goes back the shrink should follow the speed of the split flap (not the pixel flip, pixel flip speed is fine)", and "on the fab once the last filled pixel face goes hollow at the same time the first pixel hollow goes filled (so it looks like it was pushed there). And when shrinking it does the exact same pixel flips but in reverse so it gets back to the initial design." And on which one tells of a new version: "New version hint cannot happen at the same time as the version fab indication." and "If the app detected while loading and it loads the newest version then it goes into the fab. If it picked up at check because the app didn't need to load up then it toasts".
+
+- On a version this phone hasn't opened before, the Cube OS button widens to the left on a spring. The cube rides out with its left edge, and in the space it leaves the version (V3.3.5) comes up on split flaps (Eva lingo: it flaps in). Each character starts turning once the cube has passed it.
+- As it goes, the cube pixel flips (Eva lingo), a step every 0.2 s. Bottom right goes hollow, then bottom left. Then, in one step, top left goes hollow as the hollow top right fills, so the fill looks pushed across.
+- After four seconds the flaps turn blank, left to right, and the button closes at the flaps' own pace, the cube passing each character just as it has gone blank. The cube runs the same steps in reverse, at its own pace, back to how it began.
+- It comes once the room is up and running at full speed: two seconds after the black starts to lift, and twenty frames in a row without a jolt (six seconds at most).
+- It is quiet: no sound and no buzz, since nothing has been touched yet. A tap on the button, a puzzle picked up, the iCube or a sheet put it away at once. A first visit shows nothing, and neither does a version already seen.
+- Which one tells of a new version: one found while the app loads is loaded there and then, and the button flaps it in. One found at a later check, with the app already running, gets the box at the top. Never both at once: the box waits for the flaps, and flaps that would start with a newer version waiting don't play.
+- Tested in a browser: the button went from 56 to 148 points and back, V3.3.1 came up on flaps, and the pixel flip went out and back in its steps. In the app's own build it played for a phone that had seen 3.3.1, and not for a first visit or a version already seen. ([#PR](https://github.com/onexmac/ad/pull/PR))
+
+## 3.3.2 · 2026-11-30 20:42
+
+**Claude:** The new-version box now arrives with a bit of bounce, as if it had been dropped onto the screen from just above.
+
+Asked by Marcos, 30 Nov: "Let's have the toast springy fade in."
+
+- The box at the top drops in from 24 points above and a touch smaller, fades up within the first tenth of a second, goes a little past its place and settles, all in about 0.6 s. It still leaves with a plain fade. With reduced motion it simply appears.
+- Tested in a browser: it came in from 24 points above, overshot by about 2, and settled in about 0.6 s. ([#PR](https://github.com/onexmac/ad/pull/PR))
+
 ## 3.3.1 · 2026-11-30 19:40
 
 **Claude:** New in the options menu: DISABLE ROLL. For thumbs that wander right of the line and send the cube rolling. Flip it ON and every slide up or down just tips the cube. The manual's page on rolling now ships inside the switch too, in case you forget what you turned off.

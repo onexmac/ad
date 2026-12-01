@@ -169,7 +169,7 @@ html:has(.axis-loader:not(.out)), html:has(.axis-loader:not(.out)) body { backgr
 .axis .os-fab { border-bottom-right-radius: max(16px, calc(var(--vvv-radius) - 14px)) max(16px, calc(var(--vvv-radius) - 12px)); }
 .axis .os-fab:active, .axis .os-fab[aria-expanded="true"] { transform: translateY(2px); box-shadow: 0 1px 0 var(--mac-ink), 0 4px 10px var(--mac-shade); }
 .axis.play .os-fab, .axis.crt .os-fab, .axis.sheet-up .os-fab { opacity: 0; pointer-events: none; }
-/* a new version (eva01's for now): the button widens to the left, the cube riding out with its left edge, and the
+/* a new version (3.3.5): the button widens to the left, the cube riding out with its left edge, and the
    version comes up on flaps in the room it leaves (the scene sizes it) */
 .axis .os-fab.flap { overflow: hidden; }
 .axis .os-fab.flap .os-fab-cube { position: absolute; left: var(--fab-cube-l); top: var(--fab-cube-t); }
@@ -859,7 +859,7 @@ html.axis-ask-native .axis-gate .ok .instalar, html.axis-ask-hello .axis-gate .o
 }
 .axis .update-toast.on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
 .axis .update-toast canvas { display: block; flex: none; image-rendering: pixelated; }
-/* in (eva02's for now): it drops in on a spring, a little past its place and back, as it fades up */
+/* in (3.3.2): it drops in on a spring, a little past its place and back, as it fades up */
 .axis .update-toast.on { animation: axis-toast-in 0.62s linear backwards; }
 @keyframes axis-toast-in {
   0% { opacity: 0; transform: translate(-50%, -24px) scale(0.94); }
