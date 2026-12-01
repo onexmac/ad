@@ -102,14 +102,25 @@ The bugs Marcos reported come first in the version that fixed them: his words, t
 - **3.2.2** A shadow map that isn't redrawn must not hold anything that moves; and a shadow on a cube is soft, as a real sun's is.
 - **3.2.3** Players speedrun this: every frame costs the same. Nothing heavy (a redraw of the shadows, a change of size) ever falls in the middle of a solve.
 - **3.2.7** The loader lifts on the picture it is going to show, finished and steady: never on a count of frames, which a fast phone gets through before the picture is ready.
+- **3.3.7** When a piece of a function moves out to be shared, search the function for every name that went with it, and before shipping open every screen that uses the file, not only the new one.
 
 Open:
 
 - Lines over the room. Marcos, 24 Nov 00:24: "There's like a set of lines overlaying the room." Not found yet: it needs a screenshot.
 
+## 3.3.7 · 2026-11-30 21:16
+
+**Claude:** How to Play was playing hard to get: the first tap got the cold shoulder, and the second got a manual with nothing printed in it. It opens properly, on the first page, on the first tap again.
+
+- **Bug fix.** Marcos, 30 Nov: "There's a new bug, on the fab the how to play doesn't register the first touch, the second it does but opens the card blank"
+  - Cause: in 3.3.1, to show How to Play's card for the roll inside Controls, the way the booklet reads its colours moved out into a shared piece. One line further down the booklet's build still called a small helper that had gone with it. So the first tap began building the booklet and stopped there with an error, and nothing opened. The second tap found the half-built booklet and opened it, blank.
+  - Don't: move a piece out of a function without searching the rest of it for every name that went too. And before shipping, open every screen that uses the file, not only the new one that was being tested (3.3.1's tests opened the roll card in Controls, never How to Play itself).
+- That line reads its colour on its own again. How to Play opens on the first tap, every page and card in it.
+- Tested in a browser: the build that was live threw the error on the first tap and opened nothing. With the fix it opened on the first tap, all 13 pages and 32 cards, with no errors. ([#389](https://github.com/onexmac/ad/pull/389))
+
 ## 3.3.6 · 2026-11-30 21:04
 
-**Claude:** Liked the version flaps so much you wanted them on tap? Close: on hold. Press and hold the Cube OS button and it plays the whole board again, any time you like.
+**Claude:** New cool useless little nugget: hold the Cube OS button. No extra lives, no secret level, just the version number doing a little dance. You're welcome.
 
 Asked by Marcos, 30 Nov: "Because I like the version fab hint. Can we have it appear if we long press the fab button?"
 
