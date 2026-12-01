@@ -99,10 +99,55 @@ The bugs Marcos reported come first in the version that fixed them: his words, t
 - **3.1.3** Give up sharpness only for what it buys: a smaller picture that doesn't bring a steady rate is worse on both counts. Check the telemetry's resolution per phone, not only its frame times.
 - **3.1.4** A blur behind something sharp never eats into its edge: the mix of sharp and blurred is judged by the nearest depth, and only what is nearer spills.
 - **3.1.6** A lens effect is checked at every size it takes, not only its widest; and what the player looks at (the cubes) is kept in focus.
+- **3.2.2** A shadow map that isn't redrawn must not hold anything that moves; and a shadow on a cube is soft, as a real sun's is.
+- **3.2.3** Players speedrun this: every frame costs the same. Nothing heavy (a redraw of the shadows, a change of size) ever falls in the middle of a solve.
 
 Open:
 
 - Lines over the room. Marcos, 24 Nov 00:24: "There's like a set of lines overlaying the room." Not found yet: it needs a screenshot.
+
+## 3.2.3 · 2026-11-30 18:46
+
+**Claude:** The heaviest frames used to land right in the middle of your solve, like a pothole in the fast lane. They've been moved to the parking lot.
+
+Asked by Marcos, 30 Nov: "The idea is not to see rendering bumps on the app. Performance optimization. Players are speed running this. We need to be design around that." And, on the two spikes: "Let fix them both."
+
+- A flip, a clack, a hold, a mix or a solve's jump no longer redraws the shadow maps. They used to be redrawn every other frame for six frames after each one, so the heaviest frames fell exactly while the player was solving.
+- When the app does want to change the picture's size, it waits until the player is back at the ottoman with nothing in hand. The same goes for its switch to drawing every other frame on a 120 Hz screen. Never mid-solve.
+- Tested in a browser: a change of size asked for in the middle of six clacks waited, and was taken up once the cube was put down. ([#384](https://github.com/onexmac/ad/pull/384))
+
+## 3.2.2 · 2026-11-30 18:46
+
+**Claude:** The cube was getting shadowed by a ghost of itself from three turns ago. The ghost has been let go, and the sunlight through the blinds now lands on the cube with soft edges, the way real sunlight does.
+
+- **Bug fix.** Marcos, 30 Nov: "Also on the cube shadows pre apply some blur (to the shadow and by default don't calculate it in app) so the shadow lines that hit the cube look more real. Right now it feels buggy because it's a sharp shadow."
+  - Cause: since the shadow maps stopped being redrawn while a cube is played (3.2.3), the puzzle in hand still cast into them at the turn it was last drawn. A flip later, that old shadow of itself fell across its own faces in hard dark lines. And the shadows' kind of softening didn't take a radius, so the blinds' stripes ended in hard steps.
+  - Don't: keep anything that moves in a shadow map that isn't redrawn. And never leave a shadow on a cube razor-sharp.
+- The puzzle in hand casts no shadow. The maps hold the room alone, drawn once, and again only as a cube leaves the ottoman or comes back.
+- Shadows are softened as they're read: the blinds' stripes on a cube have soft edges, with nothing extra worked out each frame.
+- Tested in the Sidebar: the cube in hand casts no shadow, and its faces are clean in the sun's stripes. ([#384](https://github.com/onexmac/ad/pull/384))
+
+## 3.2.0 · 2026-11-30 18:46
+
+**Claude:** We stopped repainting the living room sixty times a second. It's a photograph now, taken while the app loads, with your cube floating in front of it live and sharp. The room didn't notice. Your frame rate did.
+
+Asked by Marcos, 30 Nov: "If we fake it? Pre-render the blur of the ottoman that way we don't have to use engine on it. And same with the background […] So that way we don't spend resources rendering live. Image looks sharper and game plays smoother." Then: "Mind that there shouldn't be blur at all on the cubes." And: "The initial loading should start the render so it doesn't do the render quality bumps that is doing right now, when it start it should look as sharp as possible."
+
+- The room is drawn once, whole, lens and all, as a still: behind the loading screen, so the first frame anyone sees is already it, and again whenever the camera comes to rest somewhere new. Each frame then draws only the cube in hand over it, with its own glow (the rim of light on its edges), plus the dust and the grain, so the picture stays alive. With no cube in hand, nothing in 3D is drawn at all.
+- The lens never blurs the ottoman or a cube: only the room behind the ottoman goes soft.
+- The camera's slow drift is off, so a live frame (picking up, putting down, the iCube) and the still line up exactly.
+- The picture's size is set once, at its best (full on an iPhone), and never changes during a visit.
+- Tried in the Sidebar first, against a second approach in the Sidecar (the room drawn live with a plain Gaussian blur, which stays there). In a software renderer, the still ran about 8 times faster with a cube in hand and about 25 times faster on the ottoman. ([#384](https://github.com/onexmac/ad/pull/384))
+
+## 3.1.7 · 2026-11-30 18:46
+
+**Claude:** The iCube's screen used to hold on like a clingy screensaver. Now a tap anywhere off it lets you go.
+
+Asked by Marcos, 30 Nov: "Tapping away from the iCube should bring back the room. Fix at both places"
+
+- With the screen up close, a single tap off the screen (the iCube's shell, the darkened room round it) brings the room back. Taps on the screen are still Cube OS's, and while initials are going in nothing closes it.
+- Before, a tap off the screen did nothing: Cube OS kept it, and only a double tap or a slide took the room back.
+- Tested: a tap on the screen kept it up; a tap off it brought the room back. ([#384](https://github.com/onexmac/ad/pull/384))
 
 ## 3.1.6 · 2026-11-30 16:04
 

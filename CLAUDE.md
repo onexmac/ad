@@ -123,9 +123,9 @@
     start stay behind.
   - The Cubes is the worked case (Side-B was the Sidecar's old name):
     `node scripts/axis-cube/artifact/build.mjs <out> a sidecar|sidebar`.
-    The Sidecar opens on How to Play and the Axis Cube's last turn; a tap on
-    the floor drops the next puzzle. The Sidebar opens on the 2×2 in hand,
-    mixed, with every puzzle open.
+    Both open as the app does, on the ottoman with nothing up (no How to
+    Play, no high score). In the Sidecar a tap on the floor drops the next
+    puzzle; the Sidebar has every puzzle open.
 - **dogma** (Eva lingo; Central Dogma, where NERV keeps what matters): when
   Marcos writes dogma as an order (alone, or opening or closing a message)
   with a new rule, guideline, lesson or system to put in place, or about what
