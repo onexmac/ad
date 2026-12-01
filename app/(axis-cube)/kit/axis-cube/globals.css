@@ -209,6 +209,14 @@ html:has(.axis-loader:not(.out)), html:has(.axis-loader:not(.out)) body { backgr
 .axis .mm-panel.big .mm-goal-t { font-size: 19px; line-height: 1.3; }
 .axis .mm-panel:not(.big) .mm-side { display: none; }
 .axis .mm-panel.sq .mm-title { margin-bottom: 6px; white-space: nowrap; }
+/* short on room (the cube high on a short screen), so its words keep three lines at least: the big card's goal at the
+   words' size and its face small (tight1), then the goal said in its words and no face (tight2); a step's box gives up
+   its goal's line (tight1), then the line of how it stands (tight2): the title says the lesson, the keys how it stands */
+.axis .mm-panel.big.tight1 .mm-goal { gap: 8px; margin: 0 0 6px; }
+.axis .mm-panel.big.tight1 .mm-goal-t { font-size: 14px; line-height: 1.3; }
+.axis .mm-panel.big.tight1 .mm-side { display: none; }
+.axis .mm-panel.tight2 .mm-goal, .axis .mm-panel:not(.big).tight1 .mm-goal { display: none; }
+.axis .mm-panel:not(.big).tight2 .mm-foot { display: none; }
 .axis .mm-panel.sq .mm-goal { margin: 0; }
 .axis .mm-title { margin: 0 0 6px; padding: 0 0 5px; border-bottom: 2px solid var(--mac-ink); text-transform: uppercase; letter-spacing: 0.04em; }
 .axis .mm-text { margin: 0; }
