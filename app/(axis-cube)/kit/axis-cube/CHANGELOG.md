@@ -117,7 +117,7 @@ Asked by Marcos, 30 Nov: "Add on controls settings a card that says "Disable Rol
 - With it ON, a slide up or down right of the line tips the cube over, as a slide left of the line does, instead of rolling it about its front face. It is OFF to start with. SAVE? keeps it along with the bars, and RESET turns it back off.
 - A tap on the (i) fills it with ink and opens the card downward onto How to Play's card for the roll: the drawing playing, its keys and its words. Another tap folds it away, and it is folded again whenever Controls is left.
 - On a narrow phone (under 370 points across) the name takes two lines, so the switch keeps its place inside the card.
-- Tested in a browser: the same slide right of the line rolled the cube with the switch OFF and tipped it with the switch ON. The card fits a 320-point screen. ([#PR](https://github.com/onexmac/ad/pull/PR))
+- Tested in a browser: the same slide right of the line rolled the cube with the switch OFF and tipped it with the switch ON. The card fits a 320-point screen. ([#386](https://github.com/onexmac/ad/pull/386))
 
 ## 3.2.8 · 2026-11-30 19:40
 
@@ -126,7 +126,7 @@ Asked by Marcos, 30 Nov: "Add on controls settings a card that says "Disable Rol
 Asked by Marcos, 30 Nov: "Also on tapping the reload before we trigger the call fade out the background, bounce the toast as pressed and have the icon spin, and then the toast fades out into black so it doesn't look as run over."
 
 - Pressed, the box sinks a little. When it's let go, the room fades to black behind it, the box springs back with a bounce, and its arrow makes a turn. Then the box fades into the black too, and only then does the reload come, about 0.9 s after the tap. The new version opens on its own black loading screen, so it all reads as one fade.
-- Tested in a browser: the press, the bounce, the spin, the black, the fade and the reload came in that order. ([#PR](https://github.com/onexmac/ad/pull/PR))
+- Tested in a browser: the press, the bounce, the spin, the black, the fade and the reload came in that order. ([#386](https://github.com/onexmac/ad/pull/386))
 
 ## 3.2.7 · 2026-11-30 19:40
 
@@ -138,7 +138,7 @@ Asked by Marcos, 30 Nov: "Also on tapping the reload before we trigger the call 
 - The loader lifts only once the still has been taken and drawn on for eight frames (the first frames over it cost more), and How to Play's pages are in. If the room never comes to rest, it lifts anyway 2.5 s after the room was ready, and within nine seconds of opening, as before.
 - Behind the welcome screen the still is taken too, so the room comes in at once after Start.
 - A redraw with the room at rest (the screen, as the fives come in) takes the still again in one frame, not four.
-- Tested in a browser: the loader lifted only after the still had been drawn on for eight frames, and a redraw of the screen took the still again in a single frame. ([#PR](https://github.com/onexmac/ad/pull/PR))
+- Tested in a browser: the loader lifted only after the still had been drawn on for eight frames, and a redraw of the screen took the still again in a single frame. ([#386](https://github.com/onexmac/ad/pull/386))
 
 ## 3.2.5 · 2026-11-30 19:05
 
