@@ -297,7 +297,7 @@ const END_CLIP = `inset(0 round 0 0 ${RU}px ${RU}px)`;
  * end, as between storylines) or a tap on the ring goes there. Like the black
  * between a storyline's cards, with more room: a screen instead of 120 px.
  * Going back past Titulares, the paper rounds to the last section through
- * the same black, shown vertically (PaperB, "round").
+ * the same black, coming in from the left (PaperB, "round").
  */
 export function SectionEnd({
   next,
@@ -315,7 +315,7 @@ export function SectionEnd({
   /** Under the ring: what the second move is. */
   cue?: string;
   /** Which way the next section comes from. */
-  arrow?: "down" | "up";
+  arrow?: "down" | "left";
 }) {
   return (
     <div data-section-end className="flex flex-col items-center justify-center bg-black px-8 text-center text-night-ink" style={{ height: h }}>
