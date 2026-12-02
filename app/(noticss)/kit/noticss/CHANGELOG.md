@@ -27,6 +27,46 @@ Each entry gives the date and time in Costa Rica, the commit, and the pull reque
 
 Open: none on record.
 
+## 1.1.9 · 2026-12-02 09:28
+
+**Claude:** Titulares now has a back door. Swipe back on it and the page drops away, a black curtain comes down with the last section's name on it, and one more swipe brings that section down from above. Sideways finger, vertical show.
+
+Asked by Marcos, 2 Dec: "Hagamos el mismo sistema pero vertical entre la primera sección y la última", then: "vertical cuando hago swipe horizontal hacia atrás en el primero es la interacción que diseñamos pero visualizado verticalmente por slide horizontal"
+
+- A swipe back (to the right) on Titulares, on its cover or on its tray when the tray is at its start, now goes round to the last section, the way a section's end goes on to the next (1.1.6), shown vertically. Before, Titulares only stretched back and nothing came.
+  - The first swipe: Titulares slides down as the finger goes, taking the frame's rounded corners (44 px) at its head as it leaves the top, and a screen of black comes down after it. In the black, the last section: "Última sección", its name in the titles' face, its lead story, a hollow ring with an arrow up and "Desliza otra vez". Past a third of the screen (or on a flick) it carries on to the black and stops there; short of that it springs back.
+  - The second swipe (right, or down): the black goes on down and the last section comes down from above it, its foot rounded as the frame's. Past a third of the way it lands there; short of that, back to the black. A tap on the ring does the same.
+  - On the black, a swipe left (or up) goes back to Titulares.
+- Going on past the last section (to the left) still rounds to Titulares sideways, as before. ([#395](https://github.com/onexmac/ad/pull/395))
+
+## 1.1.7 · 2026-12-02 09:11
+
+**Claude:** The paper now speaks to you as tú. "Sigue bajando", "Suelta para ir a Mundo", "Toca una nota": one voice everywhere, where it used to switch between usted and vos depending on the screen.
+
+Asked by Marcos, 2 Dec: "Sigue bajando."
+
+- The hints and labels of B are in tú, where they were in usted (and the sections overview in voseo):
+  - at a section's end and at the foot of every note, "Sigue bajando" (was "Siga bajando");
+  - the pulls: "Sigue hacia …" / "Suelta para ir a …", "Sigue para la siguiente" / "Suelta para seguir", and on past the tray's ends "Sigue a …", "Vuelve a …", "Suelta: …";
+  - a storyline's page: "Toca una nota, o sigue bajando.";
+  - Siguiendo: "Todavía no sigues ningún tema." and "Toca el marcador al leer una historia…"; the bookmark's note "Ya no lo sigues";
+  - a suggestion's mark: "Sugerida · por tu interés en …";
+  - the sections overview: "Arrastra para reacomodar, toca para ir." (was "Arrastrá…, tocá…").
+- A, the old layout at /kit/noticss/a, is unchanged. ([#394](https://github.com/onexmac/ad/pull/394))
+
+## 1.1.6 · 2026-12-02 09:07
+
+**Claude:** The end of a section is now a real place. Read past the last article and it lets go into black, where the next section waits with its name and its lead story. Slide once more and you are there. No more accidental section-hopping.
+
+Asked by Marcos, 2 Dec: "Sliding down of the last article of a section should require a double slide one to release the article and into a black screen that suggest and hints the next section if you slide again (similar ui to the in between same topic articles but with more separation)."
+
+- Past a section's last card, its scroll goes on into a whole screen of black: the card ends with the frame's rounded corners (44 px), as a storyline's cards do, and then a screen's height of black, where the black between two cards of a storyline is 120 px.
+- In the black, the next section: "Siguiente sección" (or "De vuelta al principio" past the last section, back to Titulares), its name in the titles' face, its lead story in italic, and a hollow ring with an arrow down over "Siga bajando".
+- The first slide is just the scroll: it lets the article go into the black. The second is a fresh push on past the end, against friction as between storylines (120 px): the pill says "Siga hacia Mundo", then "Suelte para ir a Mundo", and letting go folds the page back into its tray as the paper moves on to that section. A tap on the ring does the same.
+- While you pull, the black holds still; between storylines the page still gives way to the next one rising.
+- Before, a section's last page simply ended: a push past it did nothing ("Fin de la sección").
+- Closing any page from mid-scroll now rewinds it to its top as it shrinks, as a storyline already did, so the tray never shows the black. ([#393](https://github.com/onexmac/ad/pull/393))
+
 ## 1.1.4 · 2026-11-30 09:03
 
 **Claude:** The home button between a storyline's cards now carries Marcos's own house from AD Visual: small, round-roofed, with an arched door. Much cozier than the line drawing it replaces (we checked; the line drawing agreed).

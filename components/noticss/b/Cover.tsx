@@ -141,9 +141,9 @@ function Following({ section, index, count, photoX }: { section: SectionDef; ind
             <span className="grid h-12 w-12 place-items-center rounded-full bg-paper/10">
               <Bookmark on={false} size="20px" />
             </span>
-            <p className="mt-4 text-[20px] leading-[1.25]">Todavía no sigue ningún tema.</p>
+            <p className="mt-4 text-[20px] leading-[1.25]">Todavía no sigues ningún tema.</p>
             <p className="mt-2 text-[15px] italic leading-[1.4] text-paper/70">
-              Toque el marcador al leer una historia: su tema queda aquí, con lo de hoy primero y lo de ediciones anteriores después.
+              Toca el marcador al leer una historia: su tema queda aquí, con lo de hoy primero y lo de ediciones anteriores después.
             </p>
           </div>
         )}
@@ -183,7 +183,7 @@ function CoverPhoto({ image, photoX, filter }: { image: { src: string; alt: stri
  * little smaller when it would not fit ("Construcción", "Geopolítica"). Titles
  * of two words wrap between them.
  */
-function SectionTitle({ name, className }: { name: string; className: string }) {
+export function SectionTitle({ name, className }: { name: string; className: string }) {
   const el = useRef<HTMLHeadingElement>(null);
   const one = !/\s/.test(name.trim());
   useLayoutEffect(() => {
