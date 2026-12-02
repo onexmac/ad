@@ -129,10 +129,7 @@ export function Stage({ look = "a", version = "" }: { look?: Look; version?: str
     import("@/lib/axis-cube/scene").then(({ mountAxisCube }) => {
       if (gone || !host.current) return;
       if (location.search.includes("fresh=")) history.replaceState(null, "", location.pathname);   // reloaded past the kept copy for a new version: the address clean again
-      const opts: Parameters<typeof mountAxisCube>[1] = { look, version, latest: `${SCOPE}/version`, changelog: `${SCOPE}/changelog?v=${version}`, scores: `${SCOPE}/scores`, telemetry: `${SCOPE}/telemetry`, prefs: `${SCOPE}/prefs`, loader: loader.current ?? undefined, onShown: () => { keepForNextTime(); document.querySelector('meta[name="theme-color"]')?.setAttribute("content", BARS_ROOM); }, sound: voice.current ?? undefined, hold: gateUp };
-      stop = mountAxisCube(host.current, opts);
-      // a change of language (Controls): the scene taken down and made again, the puzzles as they were
-      opts!.relaunch = () => { stop?.(); if (host.current) stop = mountAxisCube(host.current, opts); };
+      stop = mountAxisCube(host.current, { look, version, latest: `${SCOPE}/version`, changelog: `${SCOPE}/changelog?v=${version}`, scores: `${SCOPE}/scores`, telemetry: `${SCOPE}/telemetry`, prefs: `${SCOPE}/prefs`, loader: loader.current ?? undefined, onShown: () => { keepForNextTime(); document.querySelector('meta[name="theme-color"]')?.setAttribute("content", BARS_ROOM); }, sound: voice.current ?? undefined, hold: gateUp });
     });
     return () => { gone = true; stop?.(); };
   }, [look, version]);

@@ -963,7 +963,7 @@ html.axis-ask-native .axis-gate .ok .instalar, html.axis-ask-hello .axis-gate .o
 .axis.play:not(.crt) .bee { opacity: 1; pointer-events: auto; }
 .axis .bee.lifted { z-index: 6; filter: none; }   /* up in its window, over it; the corner keeps only the dot */
 /* (the labs) on the ottoman and with the ICM on, the bee is out too, at the same upper left as in hand, the line (INSERT
-   CUBE, BACK) left where it was (Marcos, 2 Dec: "It has to be on the upper left on the screens where she lives not upper right") */
+   CUBE, BACK) left where it was (Marcos, 1 Dec: "It has to be on the upper left on the screens where she lives not upper right") */
 .axis.bee-out:not(.play) .bee, .axis.bee-out.crt .bee { opacity: 1; pointer-events: auto; }
 .axis.bee-out:not(.play) .bee-dot, .axis.bee-out.crt .bee-dot { opacity: 1; }
 /* (eva01) in Master Mode the upper left is the lesson's box: the bee gives it up (and its dot) while the teaching cube is in hand */

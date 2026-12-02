@@ -150,10 +150,11 @@
     he names. Bench tools and a lab's own start stay behind.
   - The Cubes is the worked case (Side-B, then the Sidecar, were eva01's
     old names):
-    `node scripts/axis-cube/artifact/build.mjs <out> a eva01|eva02`.
+    `node scripts/axis-cube/artifact/build.mjs <out> a eva01|eva04`.
     Both open as the app does, on the ottoman with nothing up (no How to
     Play, no high score). In eva01 a tap on the floor drops the next
-    puzzle; eva02 has every puzzle open.
+    puzzle; eva04 (the old eva02, parked with the CRT trial since 1 Dec,
+    shown only when Marcos asks) has every puzzle open.
 - **dogma** (Eva lingo; Central Dogma, where NERV keeps what matters): when
   Marcos writes dogma as an order (alone, or opening or closing a message)
   with a new rule, guideline, lesson or system to put in place, or about what

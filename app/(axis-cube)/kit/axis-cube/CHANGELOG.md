@@ -109,6 +109,83 @@ Open:
 
 - Lines over the room. Marcos, 24 Nov 00:24: "There's like a set of lines overlaying the room." Not found yet: it needs a screenshot.
 
+## 3.5.0 · 2026-12-01 20:58
+
+**Claude:** ¡Los Cubos ya hablan español! Del de acá, con vos: tocá MI HABLO ESPANHOL en Controles y todo cambia ahí mismo, sin recargar. La bitácora se queda en inglés, por razones de presupuesto.
+
+Lo pidió Marcos, 1 dic: "Here's a big one, but not as big as the current one. Have under controls below the roll doable button a new button that says: mi hablo espanhol. If pressed it changes the ui and all text in Spanish. Except the changelog, if player goes there to the bitácora, a rounded boxed containing a funny message of how much time and tokens making all the changelog in Spanish it was going to be, besides we all know you won't read all our mumblings. Once pressed the language message while in Spanish mode the button will read: I'm a gringo. Pressing that brings back the Spanish ui. Take note of how long would it take for this to happen in app, if it is too much let's fade in a loading bar screen (white bg then dark elements, and same once done but inverted so white bg fades last). Let's try this on eva02. Eva01 is busy with master cube."
+
+Lo pidió Marcos, 1 dic: "Mmm let's do one thing let's try to keep the current cube os, add some opacity to the other controls, disable all motions and flap out right the text as we grow a loading pill and the shrink to right the new language flaps in for left to right and enable the rest of the controls."
+
+Lo pidió Marcos, 1 dic: "Push the language and the tiny fixes we talked. Crtv won't get push, nor the master mode for now. Let's try to settle alll those fixes and have the last for this batch be the new language in 3.5.0. That release note should come in Spanish of course ;)"
+
+- En Controles, debajo de la ventana de DISABLE ROLL, hay una tecla nueva: MI HABLO ESPANHOL. Tocala y todo lo que la app muestra pasa al español de Costa Rica, con vos: la línea de arriba a la derecha, el botón de Cube OS y su menú, Controles, Audio, Cómo Jugar con sus trece páginas y todas sus tarjetas, la pantalla de la ICM con sus récords e iniciales, la abeja y sus avisos, y el aviso de versión nueva. En español la tecla dice I'M A GRINGO, y te devuelve al inglés. Mide lo mismo que la ventana de DISABLE ROLL: 60 de alto y esquina 16.
+- El cambio pasa donde estás, sin recargar y sin cerrar nada:
+  - Controles se queda abierto, como lo dejaste. Lo demás se atenúa y no responde mientras tanto.
+  - Las letras de la tecla salen volteándose, de izquierda a derecha, como en el tablero de una estación.
+  - A lo ancho de la tecla crece la misma barrita de la pantalla de carga (su línea, su riel y su relleno), que se llena mientras llega el otro idioma y se recoge hacia la derecha.
+  - Las palabras nuevas entran volteándose de izquierda a derecha, y todo vuelve a responder.
+  - Decir todo otra vez toma unos 6 ms en un navegador. La primera vez, el español se baja aparte (14 KB comprimido) mientras corre la barrita.
+- Las letras de la máquina aprendieron tildes: Á É Í Ó Ú Ü Ñ ¿ ¡, en mayúscula y en minúscula, en la pantalla, en las teclas y en la fuente de Cube OS.
+- La bitácora se queda en inglés, y lo confiesa: arriba de la lista, una cajita calcula cuántos miles de tokens y cuántos minutos de máquina costaría traducirla, sacados del largo de la lista misma. Esta entrada es la excepción.
+- El idioma se guarda como los controles y el audio: en el navegador y en la cookie que pone el servidor (la cookie pasa a su formato 2, con el idioma; una del formato 1 se sigue leyendo, en inglés). La app abre en el idioma en que la dejaste.
+- Se quedan en inglés, a propósito: los nombres de los cubos, OK, TOP 10 y Cube OS.
+- Salió en el mismo push que la 3.4.6, la 3.4.7, la 3.4.8 y la 3.4.9.
+- Probado en un navegador, con la app como se publica: del inglés al español y de vuelta, desde Controles. Controles siguió abierto; la línea de arriba, el menú de Cube OS, Controles y esta bitácora salieron en español, con la cajita arriba; el idioma quedó guardado. Sin errores. ([#PRNUM](https://github.com/onexmac/ad/pull/PRNUM))
+
+## 3.4.9 · 2026-12-01 20:58
+
+**Claude:** There's a new cube on the floor, between the Discman and the calculator. It has clearly been through a lot, and doesn't want to talk about it yet: tap it and it just shuffles its feet.
+
+Asked by Marcos, 1 Dec: "Just bring me the worn cube and if the user taps on it it jiggles like the other ones when you tap insert cube, just that for now."
+
+- A ninth 3×3 lies on the rug between the Discman and the calculator, mixed, and old: its plastic gone dull and scuffed lighter at the edges, its stickers faded, chipped, torn and scratched. It sits in the ottoman's shadow, a little hidden, with a thin rim of the lamp's light along it.
+- A tap jiggles it: the same little hop and wiggle the cubes on the ottoman give when INSERT CUBE is tapped, with the same tick and buzz. That is all it does for now. It doesn't come up into the light, and holding it doesn't tell its name.
+- INSERT CUBE's shake leaves it out: it is not a place to go yet.
+- It shipped in the same push as 3.4.6 to 3.4.8 and 3.5.0.
+- Tested in a browser: a tap on it jiggled it and brought nothing up; held and let go, the same, and no name. INSERT CUBE shook the cubes on the ottoman and left it alone. In eva01 it still comes up and teaches. No errors. ([#PRNUM](https://github.com/onexmac/ad/pull/PRNUM))
+
+## 3.4.8 · 2026-12-01 20:58
+
+**Claude:** The bee used to clock out whenever you put the cube down. She's on full time now: on the ottoman and up close on the ICM too, in the corner she keeps when a cube is in hand.
+
+Asked by Marcos, 1 Dec: "On the upper right of the ottoman screen and while the icm are on the bee should be on the top right corner."
+
+Asked by Marcos, 1 Dec: "What's with the bee? It has to be on the upper left on the screens where she lives not upper right."
+
+- The bee is out on the ottoman and with the ICM on, not only with a cube in hand. She is always at the upper left, where she sits in hand, with her dot under her.
+- Holding her reports a bug from there just as it does in hand: two seconds, until her ring closes.
+- INSERT CUBE and BACK stay where they were, at the top right. (In the labs she tried the top right first, as asked, and moved back to the left.)
+- It shipped in the same push as 3.4.6, 3.4.7, 3.4.9 and 3.5.0.
+- Tested in a browser: on the ottoman, up close on the ICM and with a cube in hand she sat in the same place, a full hold made a report each time (the first with its question), and a tap only showed the ring's hint. No errors. ([#PRNUM](https://github.com/onexmac/ad/pull/PRNUM))
+
+## 3.4.7 · 2026-12-01 20:58
+
+**Claude:** RESET in Controls used to act first and never ask. It has learnt some manners.
+
+Asked by Marcos, 1 Dec: "Reset in controls should have a confirmation"
+
+- RESET in Controls asks first, in the little window SAVE? uses: RESET?, with YES and NOP. YES puts the bars and the roll's switch back as they came; NOP leaves them as they are.
+- With nothing changed from how they came, there is nothing to ask: RESET refuses, with the refusal's sound and buzz.
+- As before, a reset is only kept when Controls is closed with YES to SAVE?.
+- It shipped in the same push as 3.4.6, 3.4.8, 3.4.9 and 3.5.0.
+- Tested in a browser: with nothing changed, RESET asked nothing. With the roll's switch turned on, it asked RESET?, and YES turned the switch off again. No errors. ([#PRNUM](https://github.com/onexmac/ad/pull/PRNUM))
+
+## 3.4.6 · 2026-12-01 20:58
+
+**Claude:** Controls had three sizes of button and margins that couldn't agree on anything. They went on a team-building retreat: one gap, one height, and RESET came back a size smaller.
+
+Asked by Marcos, 1 Dec: "Also fix the controls, same margin between elements. Looks ugly the ui, 3 different button sizes as well. Reset can be smaller. But the other two and the sliders should have the same height"
+
+Asked by Marcos, 1 Dec: "No roll  should be a higher, let's make the on/off switch the same size as the -/+ buttons, and the mi hablo the same as no roll then"
+
+- One gap between everything on the Controls sheet, 26 points. Before, it was 30 under each bar and the roll's window, and 4 over RESET.
+- The roll's switch is now a key's size, as the bars' − and +: 44 high (it was 32), with their line, their lip and their corner (8). Its knob grew with it, and OFF and ON sit centred on the side the knob isn't on.
+- The roll's window is 60 high with its line, the switch 6 in from its edge all round, and its corner 16: the switch's 8 plus the gap between them (harmonics).
+- RESET is a size smaller than the keys above it: 34 high, in OK's letters.
+- It shipped in the same push as 3.4.7 to 3.4.9 and 3.5.0.
+- Tested in a browser 390 points wide, in English and in Spanish: the three bars 70 high, the roll's window 60, the language key 60 and RESET 34, every one 26 from the next. No errors. ([#PRNUM](https://github.com/onexmac/ad/pull/PRNUM))
+
 ## 3.4.4 · 2026-12-01 00:38
 
 **Claude:** The iCube has retired to a farm upstate. Its replacement is from International Cube Machines: beige as a filing cabinet, two floppy drives, zero floppies. The high scores made the move without losing a single row.
