@@ -25,8 +25,26 @@ Each entry gives the date and time in Costa Rica, the commit, and the pull reque
 - **1.0.9** Don't move between the cards of one storyline with the move that goes to the next storyline: inside a storyline the cards never overlap and never need a pull; they run on in one scroll, black between them.
 - **1.1.1** Don't leave the loader on the page's own colour when the page changes colour as it wakes: it gets a ground of its own, and its mark and bar fade before the ground does.
 - **1.2.0** Don't turn a sideways gesture into a vertical motion: "a vertical design" is the black's own layout (its content stacked), and the black comes from where the swipe leads; movement follows the finger's axis.
+- **1.2.5** Don't build the way round as a mode laid over the paper: the sections are a ring with no end, and the black between the last section and Titulares is a stop on it like any section, drawn before anyone reaches it, reading the finger's way at every moment.
 
 Open: none on record.
+
+## 1.2.5 · 2026-12-02 11:05
+
+**Claude:** The sections are now a merry-go-round. Keep swiping and the paper never ends: the last section, the black, Titulares, around again, either way, forever. The black is already there before you arrive, and it watches your finger: change your mind mid-swipe and its words flip over like a station board to say where you're really headed.
+
+- **Bug fix.** Marcos, 2 Dec: "Casi. Esto es un carrusel. Pre cargado viene el hint, yo puedo dar vueltas infinitas entre secciones. No tiene fin. Y debe ser capaz de detectar de que lado viene el usuario, si voy de un lado e inmediatamente me devuelvo debería notarlo y mostrar el cambio en el hint"
+  - Cause: 1.2.0 and 1.2.3 built the way round as a mode of its own laid over the paper. The black appeared only once the swipe had begun, it took its words from where that swipe started, and it kept them however the finger moved after.
+  - Don't: build the way round as a mode. The sections are a ring, and the black is one stop on it, like a section.
+- The sections run in a ring with no end. After the last section comes one stop of black, then Titulares, then on round again; going back from Titulares, the same black, then the last section. Every step is the same swipe a section takes (a third of the width, or a flick), on the cover or on the tray at its end, and it goes round as many times as you like.
+- The black is drawn with the sections beside it, before you reach it, with its hint already set: from the last section it says "Fin de la edición" with Titulares and its top story; from Titulares, "Última sección" with the last section's name and lead.
+- The black reads the finger's way at every moment, on the sections beside it and on the black itself. Turn back mid-swipe, or arrive from one side and swipe back the other way, and the hint turns too: the same words change in place, flapping out and in letter by letter like a split-flap board (no sound), and the arrow in the ring turns round. Going on it reads "Fin de la edición · Titulares", arrow right; going back, "Última sección · Buenas noticias", arrow left.
+- A tap on the ring goes the way the hint points.
+- The section's edge that faces the black rounds its corners as it moves off (44 px at the bottom, as the frame's; at the top they grow in from square to 44 px). The top corners now round at the screen's top: before, they rounded above it, out of sight.
+- At the end of the last section's last article, the black still says "Fin de la edición", and the pull goes straight through the black to Titulares.
+- On the black the section dots show none lit, the A/B switch steps aside, and the top of the screen reads black.
+- Back past Titulares, or on past the last section, the tray's pill says "Última sección" or "Fin de la edición" (before, it named Titulares going on and nothing going back).
+- ([#400](https://github.com/onexmac/ad/pull/400))
 
 ## 1.2.3 · 2026-12-02 10:26
 
