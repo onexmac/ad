@@ -37,7 +37,7 @@ Asked by Marcos, 2 Dec: "Hagamos el mismo sistema pero vertical entre la primera
   - The first swipe: Titulares slides down as the finger goes, taking the frame's rounded corners (44 px) at its head as it leaves the top, and a screen of black comes down after it. In the black, the last section: "Última sección", its name in the titles' face, its lead story, a hollow ring with an arrow up and "Desliza otra vez". Past a third of the screen (or on a flick) it carries on to the black and stops there; short of that it springs back.
   - The second swipe (right, or down): the black goes on down and the last section comes down from above it, its foot rounded as the frame's. Past a third of the way it lands there; short of that, back to the black. A tap on the ring does the same.
   - On the black, a swipe left (or up) goes back to Titulares.
-- Going on past the last section (to the left) still rounds to Titulares sideways, as before. ([#PR](https://github.com/onexmac/ad/pull/PR))
+- Going on past the last section (to the left) still rounds to Titulares sideways, as before. ([#395](https://github.com/onexmac/ad/pull/395))
 
 ## 1.1.7 · 2026-12-02 09:11
 
