@@ -27,6 +27,19 @@ Each entry gives the date and time in Costa Rica, the commit, and the pull reque
 
 Open: none on record.
 
+## 1.1.6 · 2026-12-02 09:07
+
+**Claude:** The end of a section is now a real place. Read past the last article and it lets go into black, where the next section waits with its name and its lead story. Slide once more and you are there. No more accidental section-hopping.
+
+Asked by Marcos, 2 Dec: "Sliding down of the last article of a section should require a double slide one to release the article and into a black screen that suggest and hints the next section if you slide again (similar ui to the in between same topic articles but with more separation)."
+
+- Past a section's last card, its scroll goes on into a whole screen of black: the card ends with the frame's rounded corners (44 px), as a storyline's cards do, and then a screen's height of black, where the black between two cards of a storyline is 120 px.
+- In the black, the next section: "Siguiente sección" (or "De vuelta al principio" past the last section, back to Titulares), its name in the titles' face, its lead story in italic, and a hollow ring with an arrow down over "Siga bajando".
+- The first slide is just the scroll: it lets the article go into the black. The second is a fresh push on past the end, against friction as between storylines (120 px): the pill says "Siga hacia Mundo", then "Suelte para ir a Mundo", and letting go folds the page back into its tray as the paper moves on to that section. A tap on the ring does the same.
+- While you pull, the black holds still; between storylines the page still gives way to the next one rising.
+- Before, a section's last page simply ended: a push past it did nothing ("Fin de la sección").
+- Closing any page from mid-scroll now rewinds it to its top as it shrinks, as a storyline already did, so the tray never shows the black. ([#393](https://github.com/onexmac/ad/pull/393))
+
 ## 1.1.4 · 2026-11-30 09:03
 
 **Claude:** The home button between a storyline's cards now carries Marcos's own house from AD Visual: small, round-roofed, with an arched door. Much cozier than the line drawing it replaces (we checked; the line drawing agreed).
