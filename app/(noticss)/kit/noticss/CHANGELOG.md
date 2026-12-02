@@ -40,7 +40,7 @@ Asked by Marcos, 2 Dec: "Sigue bajando."
   - Siguiendo: "Todavía no sigues ningún tema." and "Toca el marcador al leer una historia…"; the bookmark's note "Ya no lo sigues";
   - a suggestion's mark: "Sugerida · por tu interés en …";
   - the sections overview: "Arrastra para reacomodar, toca para ir." (was "Arrastrá…, tocá…").
-- A, the old layout at /kit/noticss/a, is unchanged. ([#PR](https://github.com/onexmac/ad/pull/PR))
+- A, the old layout at /kit/noticss/a, is unchanged. ([#394](https://github.com/onexmac/ad/pull/394))
 
 ## 1.1.6 · 2026-12-02 09:07
 
