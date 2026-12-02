@@ -126,15 +126,17 @@ export function PaperB({ editions }: { editions: Edition[] }) {
   const secRef = useRef(0);
   const secX = useMemo(() => motionValue(0), []);
   /**
-   * Back past Titulares, round to the last section: a swipe back (to the
-   * right) on Titulares, shown vertically. One value for the whole way (px):
-   * up to a screen, Titulares slides down and its black comes down after it,
-   * the last section hinted in it; a second swipe carries on to two screens,
-   * the black going down and the last section coming down from above it (the
-   * paper has turned to the last section by then, out of sight:
-   * `roundSwitched`). Marcos, 2 Dec: "cuando hago swipe horizontal hacia atrás
-   * en el primero es la interacción que diseñamos pero visualizado
-   * verticalmente".
+   * Back past Titulares, round to the last section: the black between two
+   * cards of a storyline turned 90 degrees. A swipe back (to the right) on
+   * Titulares slides it right, and a screen of black comes in from the left
+   * after it, the last section hinted in it (its content stacked as ever);
+   * a second swipe carries on, the black going right and the last section
+   * coming in from the left. All of it sideways, gesture and motion. One
+   * value for the whole way (px, 0 to two screens' width); the paper turns to
+   * the last section behind the black, out of sight (`roundSwitched`).
+   * Marcos, 2 Dec: "The black system comes form the left on main, it's a
+   * vertical design, everything else, element movement and gesture is
+   * horizontal."
    */
   const rv = useMemo(() => motionValue(0), []);
   const roundSwitched = useMemo(() => motionValue(0), []);
@@ -403,7 +405,7 @@ export function PaperB({ editions }: { editions: Edition[] }) {
 
   /* ---------- back past Titulares, round to the last section (shown vertically) ---------- */
 
-  /** Out of sight behind the black, the paper turns to the last section, which waits above it. */
+  /** Out of sight behind the black, the paper turns to the last section, which waits to its left. */
   const switchRound = () => {
     const last = sections.length - 1;
     roundSwitched.set(1);
@@ -419,13 +421,13 @@ export function PaperB({ editions }: { editions: Edition[] }) {
     secX.jump(0);
     setRound(2);
   };
-  /** On to the last section: the black goes down and the last section comes down after it. */
+  /** On to the last section: the black goes on to the right and the last section comes in from the left after it. */
   const finishRound = (v = 0) => {
     if (!roundSwitched.get()) switchRound();
     haptic.complete();
     roundAnim.current?.stop();
     setRound(1);
-    roundAnim.current = animate(rv, 2 * H(), {
+    roundAnim.current = animate(rv, 2 * W(), {
       ...SECTION,
       velocity: v,
       onComplete: () => {
@@ -437,19 +439,19 @@ export function PaperB({ editions }: { editions: Edition[] }) {
   };
   /** Let go on the way: on to the black (or on to the last section, past the second mark), or back. `vd`: the finger's speed along the way (px/s, + onward). */
   const settleRound = (switched: boolean, vd = 0, fromBlack = false) => {
-    const H0 = H();
+    const W0 = W();
     // Where the finger was taking it (a flick carries on), as iOS projects a scroll.
     const proj = rv.get() + vd * 0.22;
     roundAnim.current?.stop();
     if (switched) {
-      if (proj > 1.35 * H0) return finishRound(vd);
-      roundAnim.current = animate(rv, H0, { ...SETTLE, velocity: vd, onComplete: unswitchRound });
+      if (proj > 1.35 * W0) return finishRound(vd);
+      roundAnim.current = animate(rv, W0, { ...SETTLE, velocity: vd, onComplete: unswitchRound });
       return;
     }
     // On: past a third of the way (or flicked there); from the black, back past a third brings Titulares back.
-    const on = proj > H0 * (fromBlack ? 0.65 : 0.35);
+    const on = proj > W0 * (fromBlack ? 0.65 : 0.35);
     if (on) haptic.select();
-    roundAnim.current = animate(rv, on ? H0 : 0, {
+    roundAnim.current = animate(rv, on ? W0 : 0, {
       ...SECTION,
       velocity: vd,
       onComplete: () => setRound(on ? 2 : 0),
@@ -654,8 +656,6 @@ export function PaperB({ editions }: { editions: Edition[] }) {
       toSection: boolean;
       /** Round to the last section: this swipe is the second one (the paper has turned to it behind the black). */
       roundSwitch: boolean;
-      /** Round to the last section: the axis the finger drives it on (a swipe back, or on the black either way). */
-      roundAxis: "x" | "y";
       samples: { x: number; y: number; t: number }[];
       last: { x: number; y: number; t: number };
       id: number | "mouse";
@@ -773,7 +773,6 @@ export function PaperB({ editions }: { editions: Edition[] }) {
         armed: false,
         toSection: false,
         roundSwitch: false,
-        roundAxis: "x",
         samples: [{ x, y, t: now }],
         last: { x, y, t: now },
         id,
@@ -834,12 +833,14 @@ export function PaperB({ editions }: { editions: Edition[] }) {
           return false;
         }
         if (g.zone === "round") {
-          // On the black: a swipe back (right) or down carries on to the last section; left or up goes back to Titulares.
+          // On the black: a swipe back (right) carries on to the last section, left goes back to Titulares; up and down do nothing.
+          if (Math.abs(dy) > Math.abs(dx)) {
+            g.mode = "held";
+            return true;
+          }
           g.mode = "round";
-          g.roundAxis = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
           setRound(1);
-          const d = g.roundAxis === "x" ? dx : dy;
-          if (d > 0 && !roundSwitched.get() && rv.get() > H() * 0.98) switchRound();
+          if (dx > 0 && !roundSwitched.get() && rv.get() > W() * 0.98) switchRound();
           g.roundSwitch = roundSwitched.get() > 0;
           g.base = rv.get();
         } else if (
@@ -852,7 +853,6 @@ export function PaperB({ editions }: { editions: Edition[] }) {
           (g.zone === "cover" || (g.zone === "tray" && g.pBase <= 0 && t.posC.get() < 0.01))
         ) {
           g.mode = "round";
-          g.roundAxis = "x";
           g.roundSwitch = false;
           g.base = rv.get();
           setRound(1);
@@ -912,11 +912,11 @@ export function PaperB({ editions }: { editions: Edition[] }) {
       const w = W();
       const h = H();
       if (g.mode === "round") {
-        let v = g.base + (g.roundAxis === "x" ? dx : dy);
+        let v = g.base + dx;
         // The first swipe stops at the black (a second one goes on); the second can't go back past it.
-        if (g.roundSwitch) v = v < h ? h - rubber(h - v, h) * 0.25 : Math.min(v, 2 * h);
+        if (g.roundSwitch) v = v < w ? w - rubber(w - v, w) * 0.25 : Math.min(v, 2 * w);
         else {
-          if (v > h) v = h + rubber(v - h, h) * 0.25;
+          if (v > w) v = w + rubber(v - w, w) * 0.25;
           if (v < 0) v = 0;
         }
         rv.set(v);
@@ -1049,7 +1049,7 @@ export function PaperB({ editions }: { editions: Edition[] }) {
       // First, everything this gesture stopped and will not drive goes back to rest.
       settleRest(gg);
       if (gg.mode === "native" || gg.mode === "held") return;
-      if (gg.mode === "round") return settleRound(gg.roundSwitch, cancelled ? 0 : gg.roundAxis === "x" ? vx : vy, gg.base > H() * 0.98);
+      if (gg.mode === "round") return settleRound(gg.roundSwitch, cancelled ? 0 : vx, gg.base > W() * 0.98);
 
       if (gg.mode === "none") {
         const tap = !cancelled && !gg.stopped && !gg.onControl && dist < 10 && quick;
@@ -1438,18 +1438,24 @@ export function PaperB({ editions }: { editions: Edition[] }) {
     setEdIndex(i);
   };
 
-  // On the way round to the last section it waits mounted, ready to come down after the black.
+  // On the way round to the last section it waits mounted, ready to come in after the black.
   const near = (i: number) => Math.abs(i - sec) <= 1 || (i === sections.length - 1 && round > 0);
-  // Round to the last section: the sections ride down as one; the black comes down after them, a screen above.
-  const secY = useTransform(() => (roundSwitched.get() ? rv.get() - 2 * Hm.get() : rv.get()));
-  const roundY = useTransform(() => rv.get() - Hm.get());
-  // Sliding, the sections meet the black as a card does: Titulares' head takes the frame's corners as it leaves the top
-  // (vvt: no top curve at rest), and the last section comes down with the frame's corners at its foot, where they sit.
+  // Round to the last section: the sections ride right as one; the black comes in after them, a screen to their left.
+  const secRX = useTransform(() => (roundSwitched.get() ? rv.get() - 2 * Wm.get() : rv.get()));
+  const roundX = useTransform(() => rv.get() - Wm.get());
+  // Sliding, the sections meet the black as a card does, turned on its side: the edge that faces the black takes the
+  // frame's corners (44 px; at its top, which is square at rest (vvt), they grow in from 0 and flatten as it lands).
   const secClip = useTransform(() => {
     const v = rv.get();
     if (v < 0.5) return "none";
-    const top = roundSwitched.get() ? 0 : Math.min(FRAME_R, v);
-    return `inset(0 round ${top}px ${top}px ${FRAME_R}px ${FRAME_R}px)`;
+    const R = FRAME_R;
+    if (roundSwitched.get()) {
+      // The last section coming in from the left: its right edge meets the black.
+      const tr = Math.max(0, Math.min(R, 2 * Wm.get() - v));
+      return `inset(0 round 0px ${tr}px ${R}px ${R}px)`;
+    }
+    // Titulares going right: its left edge meets the black.
+    return `inset(0 round ${Math.min(R, v)}px 0px ${R}px ${R}px)`;
   });
   /** What the black hints at, going back past Titulares: the last section. */
   const backEnd = useMemo((): SectionNext | null => {
@@ -1538,7 +1544,7 @@ export function PaperB({ editions }: { editions: Edition[] }) {
       >
         {/* Going round, black behind the sections: their corners open onto it, not onto the frame's own colour. */}
         {round > 0 ? <div aria-hidden className="absolute inset-0 bg-black" /> : null}
-        <motion.div className="absolute inset-0" style={{ y: secY, clipPath: secClip, WebkitClipPath: secClip }}>
+        <motion.div className="absolute inset-0" style={{ x: secRX, clipPath: secClip, WebkitClipPath: secClip }}>
         {sections.map((s, i) =>
           near(i) ? (
             <SectionScreen
@@ -1595,10 +1601,10 @@ export function PaperB({ editions }: { editions: Edition[] }) {
         ) : null}
         </motion.div>
 
-        {/* Back past Titulares: the black, coming down after it, the last section hinted in it */}
+        {/* Back past Titulares: the black, coming in from the left after it, the last section hinted in it */}
         {round > 0 && backEnd ? (
-          <motion.div className="absolute inset-0 z-[15]" style={{ y: roundY }}>
-            <SectionEnd next={backEnd} h="100%" onNext={() => finishRound()} label="Última sección" cue="Desliza otra vez" arrow="up" />
+          <motion.div className="absolute inset-0 z-[15]" style={{ x: roundX }}>
+            <SectionEnd next={backEnd} h="100%" onNext={() => finishRound()} label="Última sección" cue="Desliza otra vez" arrow="left" />
           </motion.div>
         ) : null}
 
