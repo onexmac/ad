@@ -27,6 +27,21 @@ Each entry gives the date and time in Costa Rica, the commit, and the pull reque
 
 Open: none on record.
 
+## 1.1.7 · 2026-12-02 09:11
+
+**Claude:** The paper now speaks to you as tú. "Sigue bajando", "Suelta para ir a Mundo", "Toca una nota": one voice everywhere, where it used to switch between usted and vos depending on the screen.
+
+Asked by Marcos, 2 Dec: "Sigue bajando."
+
+- The hints and labels of B are in tú, where they were in usted (and the sections overview in voseo):
+  - at a section's end and at the foot of every note, "Sigue bajando" (was "Siga bajando");
+  - the pulls: "Sigue hacia …" / "Suelta para ir a …", "Sigue para la siguiente" / "Suelta para seguir", and on past the tray's ends "Sigue a …", "Vuelve a …", "Suelta: …";
+  - a storyline's page: "Toca una nota, o sigue bajando.";
+  - Siguiendo: "Todavía no sigues ningún tema." and "Toca el marcador al leer una historia…"; the bookmark's note "Ya no lo sigues";
+  - a suggestion's mark: "Sugerida · por tu interés en …";
+  - the sections overview: "Arrastra para reacomodar, toca para ir." (was "Arrastrá…, tocá…").
+- A, the old layout at /kit/noticss/a, is unchanged. ([#394](https://github.com/onexmac/ad/pull/394))
+
 ## 1.1.6 · 2026-12-02 09:07
 
 **Claude:** The end of a section is now a real place. Read past the last article and it lets go into black, where the next section waits with its name and its lead story. Slide once more and you are there. No more accidental section-hopping.
