@@ -44,7 +44,7 @@
         {
           "slug": "eukaryote",
           "name": "Eukaryote",
-          "description": "Ensayo: el filtro de Fermi está atrás, en la eucariogénesis, con una línea de tiempo del Big Bang a hoy",
+          "description": "Ensayo: la eucariogénesis como el filtro de Fermi, con una línea de tiempo del Big Bang a hoy",
           "code": "app/(eukaryote)/kit/eukaryote"
         }
       ]

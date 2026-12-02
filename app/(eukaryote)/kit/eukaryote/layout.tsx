@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "El filtro está atrás",
+  title: "Eukaryote",
   description:
     "Análisis probabilístico de la capacidad de los organismos para atravesar el filtro ferminológico mediante la eucariogénesis.",
   appleWebApp: { capable: true, statusBarStyle: "black-translucent", title: "Eukaryote" },

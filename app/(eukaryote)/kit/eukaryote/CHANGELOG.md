@@ -3,7 +3,7 @@
 Eukaryote lives at [/kit/eukaryote](https://magi0s.vercel.app/kit/eukaryote): Marcos's essay, in the form of a
 journal offprint, on where the Fermi filter sits ("Análisis probabilístico de la capacidad de los organismos para
 atravesar el filtro ferminológico mediante la eucariogénesis"), with its interactive timeline. It began as his
-artifact, "El filtro está atrás", written on a walk on 2 Dec 2026.
+artifact, written on a walk on 2 Dec 2026. Its only name is Eukaryote: the artifact's old title appears nowhere.
 
 ## How versions are numbered
 
@@ -25,9 +25,23 @@ not to do.
 
 ## Bugs Marcos reported
 
-None yet.
+- **0.1.1** The app is Eukaryote: never bring back the artifact's old title (tab, metadata, listing, artifact or
+  this file), nor a paraphrase of it.
 
 Open: none.
+
+## 0.1.1 · 2026-12-02 13:42
+
+**Claude:** New name on the spine: the paper answers only to Eukaryote now, in the tab, the listing and the offprint alike.
+
+- **Bug fix.** Marcos, 2 Dec: "No quiero que diga en ningún lugar [el título viejo del artifact]"
+  - His words, with the old title left out, as he asked.
+  - Cause: the port kept the artifact's own title for the page's title, the artifact's title and the changelog's first lines, and the portal listing paraphrased it.
+  - Don't: carry an artifact's title into the app when Marcos names the app something else.
+
+- The page's title (the browser tab and the home-screen name) is Eukaryote; the artifact build's title too.
+- The Kit listing reads "Ensayo: la eucariogénesis como el filtro de Fermi, con una línea de tiempo del Big Bang a hoy".
+- The head of this file no longer quotes the old title.
 
 ## 0.1.0 · 2026-12-02 13:33
 
