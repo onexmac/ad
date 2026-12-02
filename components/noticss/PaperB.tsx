@@ -148,6 +148,22 @@ export function PaperB({ editions }: { editions: Edition[] }) {
     setRoundState(v);
   };
   const roundAnim = useRef<{ stop: () => void } | null>(null);
+  /**
+   * Which way round: 1, back past Titulares to the last section (right: the
+   * black comes in from the left, hinting the last section); -1, on past the
+   * last section to Titulares (left: the black comes in from the right, saying
+   * the edition ends and Titulares follows). Marcos, 2 Dec: "si vengo de
+   * última sección me da hint del main y que termina. Si vengo de main me da
+   * hint de buenas noticias".
+   */
+  const roundDirV = useMemo(() => motionValue(1), []);
+  const roundDirRef = useRef<1 | -1>(1);
+  const [roundDir, setRoundDirState] = useState<1 | -1>(1);
+  const setRoundDir = (d: 1 | -1) => {
+    roundDirRef.current = d;
+    roundDirV.set(d);
+    setRoundDirState(d);
+  };
   // One tray per section, kept across rebuilds of the section list (the
   // followed section changes its cards; its tray keeps its motion).
   const [trayCache] = useState(() => new Map<string, Tray>());
@@ -403,25 +419,26 @@ export function PaperB({ editions }: { editions: Edition[] }) {
     t.run(t.p, 0, { ...COLLAPSE, velocity: vp }, () => toTop(o.sec, o.at));
   };
 
-  /* ---------- back past Titulares, round to the last section (shown vertically) ---------- */
+  /* ---------- round between Titulares and the last section, through the black (sideways) ---------- */
 
-  /** Out of sight behind the black, the paper turns to the last section, which waits to its left. */
-  const switchRound = () => {
-    const last = sections.length - 1;
-    roundSwitched.set(1);
-    secRef.current = last;
-    setSec(last);
-    secX.jump(-last * W());
+  /** Turn the paper to a section at once, behind the black. */
+  const jumpTo = (i: number) => {
+    secRef.current = i;
+    setSec(i);
+    secX.jump(-i * W());
   };
-  /** The second swipe given up: back to Titulares, still behind the black. */
+  /** Out of sight behind the black, the paper turns to where the swipe leads (the last section, or Titulares). */
+  const switchRound = () => {
+    roundSwitched.set(1);
+    jumpTo(roundDirRef.current > 0 ? sections.length - 1 : 0);
+  };
+  /** The second swipe given up: back to where it started, still behind the black. */
   const unswitchRound = () => {
     roundSwitched.set(0);
-    secRef.current = 0;
-    setSec(0);
-    secX.jump(0);
+    jumpTo(roundDirRef.current > 0 ? 0 : sections.length - 1);
     setRound(2);
   };
-  /** On to the last section: the black goes on to the right and the last section comes in from the left after it. */
+  /** On through the black: it goes on the way the swipe went, and the section it hinted comes in after it. */
   const finishRound = (v = 0) => {
     if (!roundSwitched.get()) switchRound();
     haptic.complete();
@@ -832,27 +849,31 @@ export function PaperB({ editions }: { editions: Edition[] }) {
           g.mode = "native";
           return false;
         }
+        const lastSec = sections.length - 1;
         if (g.zone === "round") {
-          // On the black: a swipe back (right) carries on to the last section, left goes back to Titulares; up and down do nothing.
+          // On the black: on the way it was going carries on, the other way goes back; up and down do nothing.
           if (Math.abs(dy) > Math.abs(dx)) {
             g.mode = "held";
             return true;
           }
           g.mode = "round";
           setRound(1);
-          if (dx > 0 && !roundSwitched.get() && rv.get() > W() * 0.98) switchRound();
+          if (roundDirRef.current * dx > 0 && !roundSwitched.get() && rv.get() > W() * 0.98) switchRound();
           g.roundSwitch = roundSwitched.get() > 0;
           g.base = rv.get();
         } else if (
-          // A swipe back (right) on Titulares, on its cover or with its tray at the start: round to the last section.
+          // Round between Titulares and the last section, on the cover or with the tray at its edge: a swipe back (right)
+          // on Titulares, or on (left) past the last section.
           Math.abs(dx) > Math.abs(dy) &&
-          dx > 0 &&
-          s === 0 &&
-          sections.length > 1 &&
-          Math.abs(secX.get()) < 0.5 &&
-          (g.zone === "cover" || (g.zone === "tray" && g.pBase <= 0 && t.posC.get() < 0.01))
+          lastSec > 0 &&
+          Math.abs(secX.get() + s * W()) < 0.5 &&
+          ((dx > 0 && s === 0 && (g.zone === "cover" || (g.zone === "tray" && g.pBase <= 0 && t.posC.get() < 0.01))) ||
+            (dx < 0 &&
+              s === lastSec &&
+              (g.zone === "cover" || (g.zone === "tray" && g.pBase <= 0 && t.posC.get() > maxPos(t.slots) - 0.01))))
         ) {
           g.mode = "round";
+          setRoundDir(dx > 0 ? 1 : -1);
           g.roundSwitch = false;
           g.base = rv.get();
           setRound(1);
@@ -912,7 +933,7 @@ export function PaperB({ editions }: { editions: Edition[] }) {
       const w = W();
       const h = H();
       if (g.mode === "round") {
-        let v = g.base + dx;
+        let v = g.base + roundDirRef.current * dx;
         // The first swipe stops at the black (a second one goes on); the second can't go back past it.
         if (g.roundSwitch) v = v < w ? w - rubber(w - v, w) * 0.25 : Math.min(v, 2 * w);
         else {
@@ -1049,7 +1070,7 @@ export function PaperB({ editions }: { editions: Edition[] }) {
       // First, everything this gesture stopped and will not drive goes back to rest.
       settleRest(gg);
       if (gg.mode === "native" || gg.mode === "held") return;
-      if (gg.mode === "round") return settleRound(gg.roundSwitch, cancelled ? 0 : vx, gg.base > W() * 0.98);
+      if (gg.mode === "round") return settleRound(gg.roundSwitch, cancelled ? 0 : roundDirRef.current * vx, gg.base > W() * 0.98);
 
       if (gg.mode === "none") {
         const tap = !cancelled && !gg.stopped && !gg.onControl && dist < 10 && quick;
@@ -1438,31 +1459,33 @@ export function PaperB({ editions }: { editions: Edition[] }) {
     setEdIndex(i);
   };
 
-  // On the way round to the last section it waits mounted, ready to come in after the black.
-  const near = (i: number) => Math.abs(i - sec) <= 1 || (i === sections.length - 1 && round > 0);
-  // Round to the last section: the sections ride right as one; the black comes in after them, a screen to their left.
-  const secRX = useTransform(() => (roundSwitched.get() ? rv.get() - 2 * Wm.get() : rv.get()));
-  const roundX = useTransform(() => rv.get() - Wm.get());
+  // Going round, the section it leads to waits mounted, ready to come in after the black.
+  const near = (i: number) =>
+    Math.abs(i - sec) <= 1 || (round > 0 && i === (roundDir > 0 ? sections.length - 1 : 0));
+  // Going round, the sections ride sideways as one, the way the swipe goes; the black comes in after them, a screen behind.
+  const secRX = useTransform(() => roundDirV.get() * (roundSwitched.get() ? rv.get() - 2 * Wm.get() : rv.get()));
+  const roundX = useTransform(() => roundDirV.get() * (rv.get() - Wm.get()));
   // Sliding, the sections meet the black as a card does, turned on its side: the edge that faces the black takes the
   // frame's corners (44 px; at its top, which is square at rest (vvt), they grow in from 0 and flatten as it lands).
   const secClip = useTransform(() => {
     const v = rv.get();
     if (v < 0.5) return "none";
     const R = FRAME_R;
-    if (roundSwitched.get()) {
-      // The last section coming in from the left: its right edge meets the black.
-      const tr = Math.max(0, Math.min(R, 2 * Wm.get() - v));
-      return `inset(0 round 0px ${tr}px ${R}px ${R}px)`;
-    }
-    // Titulares going right: its left edge meets the black.
-    return `inset(0 round ${Math.min(R, v)}px 0px ${R}px ${R}px)`;
+    const leaving = Math.min(R, v);
+    const arriving = Math.max(0, Math.min(R, 2 * Wm.get() - v));
+    // Right (back past Titulares): the leaving section's left edge, then the arriving one's right edge; left, the other way round.
+    const leftEdge = roundDirV.get() > 0 ? !roundSwitched.get() : !!roundSwitched.get();
+    const t = roundSwitched.get() ? arriving : leaving;
+    return leftEdge ? `inset(0 round ${t}px 0px ${R}px ${R}px)` : `inset(0 round 0px ${t}px ${R}px ${R}px)`;
   });
-  /** What the black hints at, going back past Titulares: the last section. */
-  const backEnd = useMemo((): SectionNext | null => {
+  /** What the black hints at going round: back past Titulares, the last section; on past the last, Titulares (the end). */
+  const roundEnds = useMemo((): { back: SectionNext; on: SectionNext } | null => {
     if (sections.length < 2) return null;
-    const n = sections[sections.length - 1];
-    const first = n.cards.find((c) => c.type === "subject");
-    return { name: n.name, lead: n.lead?.title ?? (first && first.type === "subject" ? first.subject.title : null), round: false };
+    const hint = (n: SectionDef, round: boolean): SectionNext => {
+      const first = n.cards.find((c) => c.type === "subject");
+      return { name: n.name, lead: n.lead?.title ?? (first && first.type === "subject" ? first.subject.title : null), round };
+    };
+    return { back: hint(sections[sections.length - 1], false), on: hint(sections[0], true) };
   }, [sections]);
   const openCard = open ? sections[open.sec].cards[open.at] : null;
   // The bookmark follows the story's topic (its storyline), from any of its pages.
@@ -1601,10 +1624,14 @@ export function PaperB({ editions }: { editions: Edition[] }) {
         ) : null}
         </motion.div>
 
-        {/* Back past Titulares: the black, coming in from the left after it, the last section hinted in it */}
-        {round > 0 && backEnd ? (
+        {/* Round between Titulares and the last section: the black, coming in after the section it leaves, hinting the one ahead */}
+        {round > 0 && roundEnds ? (
           <motion.div className="absolute inset-0 z-[15]" style={{ x: roundX }}>
-            <SectionEnd next={backEnd} h="100%" onNext={() => finishRound()} label="Última sección" cue="Desliza otra vez" arrow="left" />
+            {roundDir > 0 ? (
+              <SectionEnd next={roundEnds.back} h="100%" onNext={() => finishRound()} label="Última sección" cue="Desliza otra vez" arrow="left" />
+            ) : (
+              <SectionEnd next={roundEnds.on} h="100%" onNext={() => finishRound()} cue="Desliza otra vez" arrow="right" />
+            )}
           </motion.div>
         ) : null}
 

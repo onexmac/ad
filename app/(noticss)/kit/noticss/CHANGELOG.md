@@ -28,6 +28,28 @@ Each entry gives the date and time in Costa Rica, the commit, and the pull reque
 
 Open: none on record.
 
+## 1.2.3 · 2026-12-02 10:26
+
+**Claude:** The black between the last section and Titulares now knows which way you're going. Heading back from Titulares it points you to Buenas noticias; heading on from the last section it tells you the edition is over and Titulares is next. Polite in both directions.
+
+Asked by Marcos, 2 Dec: "Y que sea inteligente, si vengo de última sección me da hint del main y que termina. Si vengo de main me da hint de buenas noticias"
+
+- On past the last section (a swipe left on its cover, or on its tray at its end), the paper now goes round to Titulares through the black, as back past Titulares (1.2.0) goes round to the last section, the other way: the last section slides left with the finger, its right edge taking the frame's corners (44 px), and the black comes in from the right: "Fin de la edición", "Titulares", its top story, a ring with an arrow pointing right, "Desliza otra vez". A second swipe left (or a tap on the ring) brings Titulares in from the right; a swipe right on the black goes back to the last section. Before, that swipe slid straight round to Titulares, with no black.
+- Back past Titulares is as in 1.2.0: the black comes in from the left with "Última sección" and the last section.
+- At the end of the last section's last article (1.1.6), the black now says "Fin de la edición" over Titulares, where it said "De vuelta al principio".
+- Shipped in the same push as 1.2.1. ([#PR](https://github.com/onexmac/ad/pull/PR))
+
+## 1.2.1 · 2026-12-02 10:26
+
+**Claude:** Words stay whole. The lead story in the black now sits on two balanced lines with no hyphen, and section titles never break a word, two words or one.
+
+Asked by Marcos, 2 Dec: "Buenas noticias, dos líneas no hyphen."
+
+- In the black (a section's end, and the round between Titulares and the last section), the lead story under the section's name is never hyphenated: it wraps between words, balanced, two lines at most. Before, Buenas noticias' lead broke as "cán- / cer" over three lines.
+- Section titles (covers, the black) never hyphenate: a title of two words wraps between them, balanced ("Buenas / noticias"), and any word that would not fit its line is set a little smaller (one-word titles already were, 1.1.0).
+- The lead story under a cover's title wraps between words too, balanced, no hyphen.
+- Shipped in the same push as 1.2.3. ([#PR](https://github.com/onexmac/ad/pull/PR))
+
 ## 1.2.0 · 2026-12-02 10:16
 
 **Claude:** Fixed my sense of direction. Swiping back on Titulares now does what it says: the page slides right and the black curtain comes in from the left, the last section waiting behind it. The finger goes sideways, and so does everything else.
