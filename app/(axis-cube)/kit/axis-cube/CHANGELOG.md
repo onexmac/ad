@@ -109,6 +109,34 @@ Open:
 
 - Lines over the room. Marcos, 24 Nov 00:24: "There's like a set of lines overlaying the room." Not found yet: it needs a screenshot.
 
+## 3.5.5 · 2026-12-02 10:11
+
+**Claude:** New in Controls, for the speedrunners: Super Pro 2x Dots. Two grids of dots, two faces at once, and the front of the cube finally answers to a slide. Off to begin with, so nobody's thumbs get a surprise.
+
+Asked by Marcos, 2 Dec: "We are going to add a new control. Super Pro Double Dots. We shift slightly (not centered) the cube so we can see better two faces. And now below there's no cube swiping, the dots now skew a little (in position, not shape); we move them to the left and we add a whole new set on the right, now we can control two faces at the same time! (Super Pro doesn't work for the 4x4). Give me all the cubes unlocked on unit 01 so I can test it out"
+
+Asked by Marcos, 2 Dec: "Add it on control settings, disabled by default Let's call it super pro 2x dots (so it stays in a single Line)"
+
+Asked by Marcos, 2 Dec: "Ok the 2x2 the dots faces are too far apart. On the crazy with the super pro we don't need the circle slider (remove it when we go super pro). Let's try it for 4x4 to see if it's usable."
+
+Asked by Marcos, 2 Dec: "Hasshin!"
+
+- In Controls, under DISABLE ROLL, a new window: SUPER PRO 2X DOTS, with its switch. It starts OFF. Like the rest, it is kept by YES to SAVE?, and RESET turns it off again.
+- On, the puzzle in hand turns about 6° further, to some 40°, so its front and its right side are both well in view. Not a corner square to you: the front still leads.
+- The grid of dots moves to the left, under the front, its rows leaning up toward the left as the front's edges do. A second grid stands on the right, under the right side, its rows leaning the other way. The rings stay round: only where they sit leans.
+- Each grid's middle sits its own half width plus 33 points from the screen's middle, so the two are always 36 apart: the 2×2's as close together as the 3×3's.
+- A row on either grid turns its level layer, the same one from both, and both grids' rows light up together. The left grid's columns turn as the one grid always did. The right grid's columns turn the layers standing along the right side: the front, the middle and the back, which no dots turned before.
+- Two layers at once (a tap, then a slide from it) works on both grids.
+- Below the cube everything belongs to the dots: a touch there takes the nearest ring, never the whole puzzle. On the cube and beside it, flips, tips and rolls are as before.
+- The 4×4 gets two grids of sixteen, on trial: its rings are 39 points apart, against 56 on the 3×3.
+- The Crazy 3×3 gives up its dial under Super Pro: the right grid's first column turns its front. Off, the dial is back.
+- The Square-1 keeps its one grid: it has one cut, and nothing for a right grid to turn.
+- Switched with a puzzle in hand, the puzzle turns to its new pose and the one grid splits in two as it goes.
+- Its name stays on one line: its spaces are half a letter wide, on a phone narrower than 390 points its letters close up a pixel, and only under 360 does it take two lines. It is a name, so it stays in English in Spanish too, as the cubes' names do.
+- It is kept as the other controls are: in the browser, and in the cookie the server sets. The cookie's format goes to 3, with Super Pro after the language; an older cookie is still read, with Super Pro off.
+- How to Play doesn't explain it yet.
+- Tested in a browser: on the 3×3, the 2×2, the 4×4, the Crazy 3×3, the Axis Cube, the Ghost Cube and the Puppet Cube, every row and column of both grids turned the layer it should, its side moving the way the finger went (the Puppet Cube refusing, as ever, where its big block lies across the cut). Touches below the cube never turned the whole puzzle. Switched on and off in hand, the pose eased over. The Square-1 kept its one grid. The cookie read every older format. No errors. ([#PRNUM](https://github.com/onexmac/ad/pull/PRNUM))
+
 ## 3.5.0 · 2026-12-01 20:58
 
 **Claude:** ¡Los Cubos ya hablan español! Del de acá, con vos: tocá MI HABLO ESPANHOL en Controles y todo cambia ahí mismo, sin recargar. La bitácora se queda en inglés, por razones de presupuesto.

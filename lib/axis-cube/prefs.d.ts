@@ -1,5 +1,5 @@
 /** The Cubes' settings, kept for the player: see prefs.js for where and why. */
-export interface AxisPrefs { sens: number; force: number; mom: number; noRoll: boolean; music: number; sfx: number; muted: boolean; lang: "en" | "es"; day: number }
+export interface AxisPrefs { sens: number; force: number; mom: number; noRoll: boolean; music: number; sfx: number; muted: boolean; lang: "en" | "es"; pro: boolean; day: number }
 export const PREF_KEYS: { ctl: string; aud: string; mute: string; lang: string };
 export const PREF_COOKIE: string;
 /** The settings a cookie's value (or what the app sends) holds, or null if it is not one. */
