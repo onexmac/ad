@@ -37,4 +37,4 @@ Asked by Marcos, 2 Dec: "this on magi0s as Eukaryote"
 
 - The artifact moved into the portal as it stood: the same text, tables, references and both figures, in Source Serif 4 and Instrument Sans, dark by default.
 - Figure 1 (the timeline: drag, pinch, Ctrl + wheel, double tap, the zoom meter, the seven spans and Play) runs from `lib/eukaryote/figure.js`; its Cube OS letters now load from The Cubes' font file instead of a copy inside the page.
-- The version sits at the foot, next to the byline; a tap opens this list in a Cube OS sheet that closes by a pull down, a slide right, a push past its end or its key.
+- The version sits at the foot, next to the byline; a tap opens this list in a Cube OS sheet that closes by a pull down, a slide right, a push past its end or its key. ([#401](https://github.com/onexmac/ad/pull/401))
