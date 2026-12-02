@@ -318,9 +318,11 @@ html:has(.axis-loader:not(.out)), html:has(.axis-loader:not(.out)) body { backgr
 .axis.mac .log .os-key:active canvas, .axis.mac .log .os-key.on canvas, .axis .os-key:active canvas { filter: none; }
 /* CONTROLS and AUDIO: sheets as the list of changes is, a setting each: its name, then minus, its bar of twenty, plus.
    One gap between every thing on a sheet; the bars' keys, the roll's window and the language's key are all one height
-   (44), RESET a size smaller (Marcos, 1 Dec: "same margin between elements", "Reset can be smaller") */
+   (44), RESET a size smaller (Marcos, 1 Dec: "same margin between elements", "Reset can be smaller"). The gap 40, room to
+   breathe, the sheet scrolling where it runs past the screen (Marcos, 2 Dec: "Have more padding between the control
+   settings. It's ok if user has to scroll for the reset") */
 .axis .os-body { padding: 0 2px; }
-.axis .os-sheet .os-body { display: flex; flex-direction: column; gap: 26px; padding-bottom: 6px; }
+.axis .os-sheet .os-body { display: flex; flex-direction: column; gap: 40px; padding-bottom: 20px; }
 .axis .os-sheet .ctl { margin: 0; }
 .axis .os-sheet .ctl-head { display: block; margin: 0 2px 12px; }
 .axis .os-sheet .ctl-line { display: grid; grid-template-columns: 48px minmax(0, 1fr) 48px; gap: 12px; align-items: center; }
