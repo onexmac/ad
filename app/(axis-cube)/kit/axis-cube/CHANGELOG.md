@@ -131,7 +131,7 @@ Lo pidió Marcos, 1 dic: "Push the language and the tiny fixes we talked. Crtv w
 - El idioma se guarda como los controles y el audio: en el navegador y en la cookie que pone el servidor (la cookie pasa a su formato 2, con el idioma; una del formato 1 se sigue leyendo, en inglés). La app abre en el idioma en que la dejaste.
 - Se quedan en inglés, a propósito: los nombres de los cubos, OK, TOP 10 y Cube OS.
 - Salió en el mismo push que la 3.4.6, la 3.4.7, la 3.4.8 y la 3.4.9.
-- Probado en un navegador, con la app como se publica: del inglés al español y de vuelta, desde Controles. Controles siguió abierto; la línea de arriba, el menú de Cube OS, Controles y esta bitácora salieron en español, con la cajita arriba; el idioma quedó guardado. Sin errores. ([#PRNUM](https://github.com/onexmac/ad/pull/PRNUM))
+- Probado en un navegador, con la app como se publica: del inglés al español y de vuelta, desde Controles. Controles siguió abierto; la línea de arriba, el menú de Cube OS, Controles y esta bitácora salieron en español, con la cajita arriba; el idioma quedó guardado. Sin errores. ([#392](https://github.com/onexmac/ad/pull/392))
 
 ## 3.4.9 · 2026-12-01 20:58
 
@@ -143,7 +143,7 @@ Asked by Marcos, 1 Dec: "Just bring me the worn cube and if the user taps on it 
 - A tap jiggles it: the same little hop and wiggle the cubes on the ottoman give when INSERT CUBE is tapped, with the same tick and buzz. That is all it does for now. It doesn't come up into the light, and holding it doesn't tell its name.
 - INSERT CUBE's shake leaves it out: it is not a place to go yet.
 - It shipped in the same push as 3.4.6 to 3.4.8 and 3.5.0.
-- Tested in a browser: a tap on it jiggled it and brought nothing up; held and let go, the same, and no name. INSERT CUBE shook the cubes on the ottoman and left it alone. In eva01 it still comes up and teaches. No errors. ([#PRNUM](https://github.com/onexmac/ad/pull/PRNUM))
+- Tested in a browser: a tap on it jiggled it and brought nothing up; held and let go, the same, and no name. INSERT CUBE shook the cubes on the ottoman and left it alone. In eva01 it still comes up and teaches. No errors. ([#392](https://github.com/onexmac/ad/pull/392))
 
 ## 3.4.8 · 2026-12-01 20:58
 
@@ -157,7 +157,7 @@ Asked by Marcos, 1 Dec: "What's with the bee? It has to be on the upper left on 
 - Holding her reports a bug from there just as it does in hand: two seconds, until her ring closes.
 - INSERT CUBE and BACK stay where they were, at the top right. (In the labs she tried the top right first, as asked, and moved back to the left.)
 - It shipped in the same push as 3.4.6, 3.4.7, 3.4.9 and 3.5.0.
-- Tested in a browser: on the ottoman, up close on the ICM and with a cube in hand she sat in the same place, a full hold made a report each time (the first with its question), and a tap only showed the ring's hint. No errors. ([#PRNUM](https://github.com/onexmac/ad/pull/PRNUM))
+- Tested in a browser: on the ottoman, up close on the ICM and with a cube in hand she sat in the same place, a full hold made a report each time (the first with its question), and a tap only showed the ring's hint. No errors. ([#392](https://github.com/onexmac/ad/pull/392))
 
 ## 3.4.7 · 2026-12-01 20:58
 
@@ -169,7 +169,7 @@ Asked by Marcos, 1 Dec: "Reset in controls should have a confirmation"
 - With nothing changed from how they came, there is nothing to ask: RESET refuses, with the refusal's sound and buzz.
 - As before, a reset is only kept when Controls is closed with YES to SAVE?.
 - It shipped in the same push as 3.4.6, 3.4.8, 3.4.9 and 3.5.0.
-- Tested in a browser: with nothing changed, RESET asked nothing. With the roll's switch turned on, it asked RESET?, and YES turned the switch off again. No errors. ([#PRNUM](https://github.com/onexmac/ad/pull/PRNUM))
+- Tested in a browser: with nothing changed, RESET asked nothing. With the roll's switch turned on, it asked RESET?, and YES turned the switch off again. No errors. ([#392](https://github.com/onexmac/ad/pull/392))
 
 ## 3.4.6 · 2026-12-01 20:58
 
@@ -184,7 +184,7 @@ Asked by Marcos, 1 Dec: "No roll  should be a higher, let's make the on/off swit
 - The roll's window is 60 high with its line, the switch 6 in from its edge all round, and its corner 16: the switch's 8 plus the gap between them (harmonics).
 - RESET is a size smaller than the keys above it: 34 high, in OK's letters.
 - It shipped in the same push as 3.4.7 to 3.4.9 and 3.5.0.
-- Tested in a browser 390 points wide, in English and in Spanish: the three bars 70 high, the roll's window 60, the language key 60 and RESET 34, every one 26 from the next. No errors. ([#PRNUM](https://github.com/onexmac/ad/pull/PRNUM))
+- Tested in a browser 390 points wide, in English and in Spanish: the three bars 70 high, the roll's window 60, the language key 60 and RESET 34, every one 26 from the next. No errors. ([#392](https://github.com/onexmac/ad/pull/392))
 
 ## 3.4.4 · 2026-12-01 00:38
 
