@@ -27,6 +27,18 @@ Each entry gives the date and time in Costa Rica, the commit, and the pull reque
 
 Open: none on record.
 
+## 1.1.9 · 2026-12-02 09:28
+
+**Claude:** Titulares now has a back door. Swipe back on it and the page drops away, a black curtain comes down with the last section's name on it, and one more swipe brings that section down from above. Sideways finger, vertical show.
+
+Asked by Marcos, 2 Dec: "Hagamos el mismo sistema pero vertical entre la primera sección y la última", then: "vertical cuando hago swipe horizontal hacia atrás en el primero es la interacción que diseñamos pero visualizado verticalmente por slide horizontal"
+
+- A swipe back (to the right) on Titulares, on its cover or on its tray when the tray is at its start, now goes round to the last section, the way a section's end goes on to the next (1.1.6), shown vertically. Before, Titulares only stretched back and nothing came.
+  - The first swipe: Titulares slides down as the finger goes, taking the frame's rounded corners (44 px) at its head as it leaves the top, and a screen of black comes down after it. In the black, the last section: "Última sección", its name in the titles' face, its lead story, a hollow ring with an arrow up and "Desliza otra vez". Past a third of the screen (or on a flick) it carries on to the black and stops there; short of that it springs back.
+  - The second swipe (right, or down): the black goes on down and the last section comes down from above it, its foot rounded as the frame's. Past a third of the way it lands there; short of that, back to the black. A tap on the ring does the same.
+  - On the black, a swipe left (or up) goes back to Titulares.
+- Going on past the last section (to the left) still rounds to Titulares sideways, as before. ([#PR](https://github.com/onexmac/ad/pull/PR))
+
 ## 1.1.7 · 2026-12-02 09:11
 
 **Claude:** The paper now speaks to you as tú. "Sigue bajando", "Suelta para ir a Mundo", "Toca una nota": one voice everywhere, where it used to switch between usted and vos depending on the screen.

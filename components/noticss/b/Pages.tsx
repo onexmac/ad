@@ -296,11 +296,30 @@ const END_CLIP = `inset(0 round 0 0 ${RU}px ${RU}px)`;
  * titles' face and its lead story. A second slide (a fresh push on past the
  * end, as between storylines) or a tap on the ring goes there. Like the black
  * between a storyline's cards, with more room: a screen instead of 120 px.
+ * Going back past Titulares, the paper rounds to the last section through
+ * the same black, shown vertically (PaperB, "round").
  */
-function SectionEnd({ next, h, onNext }: { next: SectionNext; h: number; onNext?: () => void }) {
+export function SectionEnd({
+  next,
+  h,
+  onNext,
+  label,
+  cue = "Sigue bajando",
+  arrow = "down",
+}: {
+  next: SectionNext;
+  h: number | string;
+  onNext?: () => void;
+  /** Over the name; by default "Siguiente sección" (or "De vuelta al principio"). */
+  label?: string;
+  /** Under the ring: what the second move is. */
+  cue?: string;
+  /** Which way the next section comes from. */
+  arrow?: "down" | "up";
+}) {
   return (
     <div data-section-end className="flex flex-col items-center justify-center bg-black px-8 text-center text-night-ink" style={{ height: h }}>
-      <p className="mono text-night-soft">{next.round ? "De vuelta al principio" : "Siguiente sección"}</p>
+      <p className="mono text-night-soft">{label ?? (next.round ? "De vuelta al principio" : "Siguiente sección")}</p>
       <SectionTitle name={next.name} className="mt-3 w-full font-display text-[56px] leading-[0.95] tracking-[-0.02em]" />
       {next.lead ? <p className="mt-4 max-w-[28ch] text-[17px] italic leading-[1.3] text-night-soft">{next.lead}</p> : null}
       <button
@@ -309,9 +328,9 @@ function SectionEnd({ next, h, onNext }: { next: SectionNext; h: number; onNext?
         onClick={onNext}
         className="mt-10 grid h-12 w-12 place-items-center rounded-full border-[1.5px] border-night-ink text-[18px] text-night-ink active:bg-night-ink/15"
       >
-        <Arrow dir="down" weight={1.6} />
+        <Arrow dir={arrow} weight={1.6} />
       </button>
-      <p className="mono mt-3 text-night-soft">Sigue bajando</p>
+      <p className="mono mt-3 text-night-soft">{cue}</p>
     </div>
   );
 }
