@@ -311,7 +311,7 @@ function SectionEnd({ next, h, onNext }: { next: SectionNext; h: number; onNext?
       >
         <Arrow dir="down" weight={1.6} />
       </button>
-      <p className="mono mt-3 text-night-soft">Siga bajando</p>
+      <p className="mono mt-3 text-night-soft">Sigue bajando</p>
     </div>
   );
 }
@@ -392,7 +392,7 @@ function SuggestedMark({ suggested, onPhoto }: { suggested: Suggested; onPhoto: 
   return (
     <p className={`mono mb-2 flex items-center gap-2 ${onPhoto ? "text-paper" : "text-accent"}`}>
       <span className={`inline-block h-[7px] w-[7px] rounded-full ${onPhoto ? "bg-paper" : "bg-accent"}`} />
-      Sugerida · {suggested.reason ? `por su interés en ${suggested.reason}` : "para explorar"}
+      Sugerida · {suggested.reason ? `por tu interés en ${suggested.reason}` : "para explorar"}
     </p>
   );
 }
@@ -472,7 +472,7 @@ function SubjectPage({
             {more.count} {more.count === 1 ? "nota más" : "notas más"} en {more.section}
           </p>
         ) : null}
-        <p className="mt-6 text-[15px] italic text-ink-soft">Toque una nota, o siga bajando.</p>
+        <p className="mt-6 text-[15px] italic text-ink-soft">Toca una nota, o sigue bajando.</p>
       </div>
     </div>
   );
@@ -551,7 +551,7 @@ function NotePage({
         {next ? (
           <div className="mt-12 border-t border-rule-soft pt-4">
             <p className="mono flex items-center gap-2 text-ink-soft">
-              Siga bajando <Arrow dir="down" />
+              Sigue bajando <Arrow dir="down" />
             </p>
             <p className="mt-1 text-[17px] italic leading-snug text-ink-soft">{next}</p>
           </div>

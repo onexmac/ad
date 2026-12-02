@@ -1472,12 +1472,12 @@ export function PaperB({ editions }: { editions: Edition[] }) {
           <span className={`rounded-full px-4 py-2 text-[14px] italic shadow-[0_6px_18px_rgba(0,0,0,.25)] ${endArmed ? "bg-accent text-paper" : "bg-paper text-ink"}`}>
             {endSection
               ? endArmed
-                ? `Suelte para ir a ${endSection}`
-                : `Siga hacia ${endSection}`
+                ? `Suelta para ir a ${endSection}`
+                : `Sigue hacia ${endSection}`
               : endNext
                 ? endArmed
-                  ? "Suelte para seguir"
-                  : "Siga para la siguiente"
+                  ? "Suelta para seguir"
+                  : "Sigue para la siguiente"
                 : "Fin de la sección"}
           </span>
         </motion.div>
@@ -1489,7 +1489,7 @@ export function PaperB({ editions }: { editions: Edition[] }) {
             style={{ y: sideY, x: sideX, opacity: sideO }}
           >
             <span className={`rounded-full px-4 py-2 text-[14px] italic shadow-[0_6px_18px_rgba(0,0,0,.25)] ${sideArmed ? "bg-accent text-paper" : "bg-paper text-ink"}`}>
-              {sideArmed ? `Suelte: ${sideNext}` : sideDir === 1 ? `Siga a ${sideNext}` : `Vuelva a ${sideNext}`}
+              {sideArmed ? `Suelta: ${sideNext}` : sideDir === 1 ? `Sigue a ${sideNext}` : `Vuelve a ${sideNext}`}
             </span>
           </motion.div>
         ) : null}
@@ -1563,7 +1563,7 @@ export function PaperB({ editions }: { editions: Edition[] }) {
                   nudge(`f:${topic.id}`, "follow", on, featuresOf(topic));
                   if (on) haptic.complete();
                   else haptic.select();
-                  setNote({ key: Date.now(), text: on ? "Siguiendo este tema" : "Ya no lo sigue" });
+                  setNote({ key: Date.now(), text: on ? "Siguiendo este tema" : "Ya no lo sigues" });
                 }}
                 animate={{ scale: [1, followed ? 1.14 : 0.9, 1] }}
                 transition={{ duration: 0.32, ease: [0.2, 0, 0, 1] }}

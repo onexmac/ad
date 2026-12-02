@@ -150,7 +150,7 @@ export function SectionsOverview({
     >
       <header className="px-4 pb-3 pt-[calc(var(--sat)+22px)]">
         <p className="mono text-night-soft">Secciones</p>
-        <p className="mt-1 text-[22px] italic leading-[1.15]">Arrastrá para reacomodar, tocá para ir.</p>
+        <p className="mt-1 text-[22px] italic leading-[1.15]">Arrastra para reacomodar, toca para ir.</p>
       </header>
 
       <div ref={grid} className="relative mx-4 min-h-0 flex-1">
