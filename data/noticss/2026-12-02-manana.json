@@ -1,0 +1,2579 @@
+{
+  "schemaVersion": 7,
+  "date": "2026-12-02",
+  "slot": "manana",
+  "number": 14,
+  "generatedAt": "2026-12-02T09:38:54.150Z",
+  "isSample": false,
+  "weather": null,
+  "indicators": [
+    {
+      "id": "usd_crc",
+      "label": "Dólar",
+      "value": "₡445,39",
+      "delta": -2.02,
+      "unit": "CRC",
+      "note": "venta · BCCR",
+      "series": [
+        447.41,
+        445.39
+      ],
+      "seriesNote": "Venta de referencia: 29/11/2026 (Acontecer) y 1/12/2026 (La Nación); fuentes distintas, comparación indicativa"
+    },
+    {
+      "id": "tba",
+      "label": "Tasa Básica",
+      "value": "3,56 %",
+      "delta": 0,
+      "unit": "%",
+      "note": "BCCR",
+      "series": [
+        3.59,
+        3.58,
+        3.56,
+        3.55,
+        3.56,
+        3.56,
+        3.56
+      ],
+      "seriesNote": "Comunicados del BCCR, 10/9 a 26/11/2026 (el 3,55 % tiene fecha no identificada entre octubre y el 12/11)"
+    },
+    {
+      "id": "contenedor",
+      "label": "Contenedor",
+      "value": "$4.032",
+      "delta": null,
+      "unit": "USD/40ft",
+      "note": "Drewry WCI",
+      "series": [
+        4434,
+        4429,
+        4032
+      ],
+      "seriesNote": "Drewry WCI: 1/10, 29/10 y 26/11/2026"
+    },
+    {
+      "id": "cemento",
+      "label": "Cemento",
+      "value": null,
+      "delta": null,
+      "unit": "índice",
+      "note": "INEC",
+      "series": null,
+      "seriesNote": null
+    },
+    {
+      "id": "acero",
+      "label": "Varilla",
+      "value": null,
+      "delta": null,
+      "unit": "índice",
+      "note": "INEC",
+      "series": null,
+      "seriesNote": null
+    }
+  ],
+  "subjects": [
+    {
+      "id": "presupuesto-2027-segundo-debate",
+      "category": "politica",
+      "scope": "cr",
+      "importance": 3,
+      "headline": true,
+      "imageQuery": "Costa Rica Legislative Assembly plenary",
+      "title": "Yara Jiménez define hoy qué presupuesto rige en 2027",
+      "synopsis": "La presidenta legislativa Yara Jiménez debe resolver hoy cuál de tres textos se tiene por aprobado, luego de que el plenario rechazara el presupuesto 2027 por 38 votos contra 15. La disputa es si el rechazo revive los recortes al FEES y las normas sobre el Poder Judicial que la Sala IV anuló; la presidenta de la Corte dice que no. Vigilar el texto que se publique en La Gaceta y si el caso vuelve a la Sala IV.",
+      "image": {
+        "url": "https://img.delfino.cr/wp-content/uploads/2026/11/yara-jimenez.jpg?w=1536",
+        "color": "https://img.delfino.cr/wp-content/uploads/2026/11/yara-jimenez.jpg?w=1536",
+        "alt": "Yara Jiménez define hoy qué presupuesto rige en 2027",
+        "credit": "Delfino"
+      },
+      "snippets": [
+        {
+          "id": "presupuesto-2027-segundo-debate-votacion",
+          "kind": "number",
+          "importance": 3,
+          "published": "2026-12-01",
+          "headline": "Rechazo por 38 votos contra 15",
+          "body": "El domingo 29 de noviembre el plenario rechazó el presupuesto en segundo debate. Los 29 diputados presentes de Pueblo Soberano votaron contra el plan de su propio gobierno; solo el PLN votó a favor.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7733/17208301764_44456ab232_b.jpg",
+            "color": "https://live.staticflickr.com/7733/17208301764_44456ab232_b.jpg",
+            "alt": "Rechazo por 38 votos contra 15",
+            "credit": "Archivo · US Mission Geneva · flickr · CC BY-ND",
+            "stock": true
+          },
+          "tags": [
+            "presupuesto",
+            "asamblea"
+          ],
+          "source": {
+            "name": "Delfino",
+            "url": "https://delfino.cr/2026/12/dona-yara-la-papa-caliente-y-la-lengua-del-jaguar",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "presupuesto-2027-segundo-debate-resolucion",
+          "kind": "event",
+          "importance": 3,
+          "published": "2026-12-01",
+          "headline": "Resolución este miércoles",
+          "body": "Jiménez emitirá hoy la resolución que define qué texto se tiene por aprobado y se envía a publicar; debe escoger entre tres versiones.",
+          "why": null,
+          "image": {
+            "url": "https://alba-cr-monumental.cdn.mediatiquepress.com/wp-content/uploads/2026/07/Salon-de-sesiones-Asamblea-Legislativa-Costa-Rica.jpg",
+            "color": "https://alba-cr-monumental.cdn.mediatiquepress.com/wp-content/uploads/2026/07/Salon-de-sesiones-Asamblea-Legislativa-Costa-Rica.jpg",
+            "alt": "Resolución este miércoles",
+            "credit": "Monumental"
+          },
+          "tags": [
+            "presupuesto",
+            "yara jiménez"
+          ],
+          "source": {
+            "name": "Monumental",
+            "url": "https://monumental.co.cr/2026/12/01/diputados-conoceran-este-miercoles-resolucion-sobre-el-presupuesto-nacional-2027",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "presupuesto-2027-segundo-debate-lecturas",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-11-30",
+          "headline": "Dos lecturas jurídicas opuestas",
+          "body": "Otto Guevara sostiene que rige sin cambios el plan del Ejecutivo, con los recortes al FEES. CRHoy explica que ese texto no puede recuperar lo que la Sala IV declaró inconstitucional.",
+          "why": "De la interpretación depende cuánto reciben las universidades y el Poder Judicial en 2027.",
+          "image": {
+            "url": "https://www.larepublica.net/media-library/image.png?id=68803527&width=1200&height=600&coordinates=0%2C14%2C0%2C14",
+            "color": "https://www.larepublica.net/media-library/image.png?id=68803527&width=1200&height=600&coordinates=0%2C14%2C0%2C14",
+            "alt": "Dos lecturas jurídicas opuestas",
+            "credit": "La República"
+          },
+          "tags": [
+            "fees",
+            "sala iv"
+          ],
+          "source": {
+            "name": "La República",
+            "url": "https://larepublica.net/que-pasara-con-el-presupuesto-de-2027-tras-el-rechazo-en-segundo-debate-es-una-jugada-maestra-segun-otto-guevara",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "presupuesto-2027-segundo-debate-corte",
+          "kind": "quote",
+          "importance": 2,
+          "published": null,
+          "headline": "La presidenta de la Corte da por zanjada la disputa",
+          "body": "Patricia Vargas: \"Pretender otra cosa sería atentar contra el ordenamiento jurídico\". Varios magistrados advierten que rechazar el presupuesto no borra los fallos de la Sala.",
+          "why": null,
+          "image": {
+            "url": "https://www.nacion.com/resizer/v2/N5367VO7FFEETH77SZK66FPHH4.JPG?smart=true&auth=71dc760ac7a89852bb1a1a30cc39b73450b477c1f753856e03ef8bf61124d21c&width=1440",
+            "color": "https://www.nacion.com/resizer/v2/N5367VO7FFEETH77SZK66FPHH4.JPG?smart=true&auth=71dc760ac7a89852bb1a1a30cc39b73450b477c1f753856e03ef8bf61124d21c&width=1440",
+            "alt": "La presidenta de la Corte da por zanjada la disputa",
+            "credit": "La Nación"
+          },
+          "tags": [
+            "corte",
+            "poder judicial"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/politica/patricia-vargas-presidenta-de-la-corte-da-por/CCL4SB44J5EFHD2G3ZVNV2A7DI/story/",
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "boquete-contratos-urgencia",
+      "category": "politica",
+      "scope": "cr",
+      "importance": 3,
+      "headline": true,
+      "imageQuery": "water tanker trucks port",
+      "title": "Boquete: US$86 millones en contratos con el AyA y el ICE",
+      "synopsis": "Boquete Projects Managements, empresa panameña inscrita en Sicop en marzo, obtuvo cuatro contratos por más de US$86 millones: tres de cisternas con el AyA por urgencia, sin refrendo de la Contraloría, y un parque solar de US$78,34 millones con el ICE. El primer contrato va atrasado y aun así recibió dos más. Vigilar si la Contraloría o la Asamblea investigan y si llegan las cisternas pendientes.",
+      "image": {
+        "url": "https://www.nacion.com/resizer/v2/VOGQ2QUTNVBBTMCBYL5ZGZB6KI.png?smart=true&auth=c577f6c5eba2d5c74251c79664d627a485bfdaa7d16346f03951b67ade01a5cf&width=1440",
+        "color": "https://www.nacion.com/resizer/v2/VOGQ2QUTNVBBTMCBYL5ZGZB6KI.png?smart=true&auth=c577f6c5eba2d5c74251c79664d627a485bfdaa7d16346f03951b67ade01a5cf&width=1440",
+        "alt": "Boquete: US$86 millones en contratos con el AyA y el ICE",
+        "credit": "La Nación"
+      },
+      "snippets": [
+        {
+          "id": "boquete-contratos-urgencia-monto",
+          "kind": "number",
+          "importance": 3,
+          "published": "2026-12-02",
+          "headline": "Cuatro adjudicaciones por más de US$86 millones",
+          "body": "Tres contratos con el AyA suman más de US$8 millones por 41 camiones cisterna; el del ICE es de US$78,34 millones para diseñar, construir y mantener un parque fotovoltaico en Puntarenas.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/2599/3907709793_c0228efbbd_b.jpg",
+            "color": "https://live.staticflickr.com/2599/3907709793_c0228efbbd_b.jpg",
+            "alt": "Cuatro adjudicaciones por más de US$86 millones",
+            "credit": "Archivo · Timothy Wildey · flickr · CC BY-NC",
+            "stock": true
+          },
+          "tags": [
+            "contratación pública",
+            "aya",
+            "ice"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/economia/empresa-panamena-boquete-obtiene-contratos/6IV6ZHZAGZGT7D2XGECHX6ABZU/story/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "boquete-contratos-urgencia-controles",
+          "kind": "fact",
+          "importance": 3,
+          "published": "2026-12-02",
+          "headline": "Sin refrendo y con una sola oferente",
+          "body": "Los contratos del AyA se tramitaron como urgencia por el artículo 66 de la Ley General de Contratación Pública, que elimina el refrendo de la Contraloría. En dos, Boquete fue la única invitada.",
+          "why": "Son montos grandes adjudicados por vías que esquivan la revisión previa del órgano contralor.",
+          "image": {
+            "url": "https://live.staticflickr.com/2521/3907712677_3332fc87fe_b.jpg",
+            "color": "https://live.staticflickr.com/2521/3907712677_3332fc87fe_b.jpg",
+            "alt": "Sin refrendo y con una sola oferente",
+            "credit": "Archivo · Timothy Wildey · flickr · CC BY-NC",
+            "stock": true
+          },
+          "tags": [
+            "contraloría",
+            "urgencia"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/economia/empresa-panamena-boquete-obtiene-contratos/6IV6ZHZAGZGT7D2XGECHX6ABZU/story/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "boquete-contratos-urgencia-atraso",
+          "kind": "event",
+          "importance": 2,
+          "published": "2026-12-02",
+          "headline": "Primeras cisternas, 106 días después",
+          "body": "El primer contrato, de US$4,06 millones por 16 cisternas, se firmó el 24 de junio. Las primeras seis llegaron a Moín el 23 de noviembre; el AyA rechazó dos prórrogas pero adjudicó dos contratos más.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8745/17328277585_5277c9acae_b.jpg",
+            "color": "https://live.staticflickr.com/8745/17328277585_5277c9acae_b.jpg",
+            "alt": "Primeras cisternas, 106 días después",
+            "credit": "Archivo · Terry Kearney · flickr · CC BY-NC",
+            "stock": true
+          },
+          "tags": [
+            "aya",
+            "cisternas"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/economia/empresa-panamena-boquete-obtiene-contratos/6IV6ZHZAGZGT7D2XGECHX6ABZU/story/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "boquete-contratos-urgencia-ice",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-12-02",
+          "headline": "El ICE adjudicó pese a una denuncia",
+          "body": "El ICE adjudicó el 21 de agosto al consorcio de Boquete con la china Zhejiang Industrial Equipment Installation Group, dos días después de una denuncia por datos falsos de experiencia. Dijo no poder verificar hechos en China.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3492/3924434487_9db65e3327_b.jpg",
+            "color": "https://live.staticflickr.com/3492/3924434487_9db65e3327_b.jpg",
+            "alt": "El ICE adjudicó pese a una denuncia",
+            "credit": "Archivo · Timothy Wildey · flickr · CC BY-NC",
+            "stock": true
+          },
+          "tags": [
+            "ice",
+            "energía solar"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/economia/empresa-panamena-boquete-obtiene-contratos/6IV6ZHZAGZGT7D2XGECHX6ABZU/story/",
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "crucitas-referendum",
+      "category": "politica",
+      "scope": "cr",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "Crucitas San Carlos gold mine",
+      "title": "Crucitas entra a la Asamblea camino a un referéndum",
+      "synopsis": "El gobierno presentó el proyecto para convocar un referéndum que permitiría la minería metálica a cielo abierto en Cutris de San Carlos. Hacen falta 29 votos, los mismos que tiene Pueblo Soberano, y la meta es votar antes de mayo; sería el segundo referéndum en la historia del país. Vigilar el trámite en comisión, el costo de la consulta y la posición del TSE.",
+      "image": {
+        "url": "https://images.hoy.cr/wp-content/uploads/2026/11/Yara-Jimenez-y-Alexander-Barrantes.jpg",
+        "color": "https://images.hoy.cr/wp-content/uploads/2026/11/Yara-Jimenez-y-Alexander-Barrantes.jpg",
+        "alt": "Crucitas entra a la Asamblea camino a un referéndum",
+        "credit": "CRHoy"
+      },
+      "snippets": [
+        {
+          "id": "crucitas-referendum-presentacion",
+          "kind": "event",
+          "importance": 2,
+          "published": "2026-11-30",
+          "headline": "Proyecto presentado el lunes",
+          "body": "Yara Jiménez y el viceministro de la Presidencia, Alejandro Barrantes, presentaron el proyecto para convocar el referéndum, convocado en sesiones extraordinarias.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3224/3152951160_f905e77083_b.jpg",
+            "color": "https://live.staticflickr.com/3224/3152951160_f905e77083_b.jpg",
+            "alt": "Proyecto presentado el lunes",
+            "credit": "Archivo · Uncle Kick-Kick · flickr · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "crucitas",
+            "minería"
+          ],
+          "source": {
+            "name": "CRHoy",
+            "url": "https://crhoy.com/nacionales/yara-jimenez-y-viceministro-presentaron-proyecto-para-convocar-referendum-de-crucitas",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "crucitas-referendum-votos",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-12-02",
+          "headline": "Se necesitan 29 votos",
+          "body": "La Asamblea requiere al menos 29 votos para autorizar la consulta, que sería el segundo referéndum del país.",
+          "why": "Pueblo Soberano tiene 29 diputados, así que podría autorizarla casi por su cuenta.",
+          "image": {
+            "url": "https://live.staticflickr.com/1344/1146955572_29271b529f_b.jpg",
+            "color": "https://live.staticflickr.com/1344/1146955572_29271b529f_b.jpg",
+            "alt": "Se necesitan 29 votos",
+            "credit": "Archivo · Maurizio Costanzo - mavik2007 · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "referéndum",
+            "asamblea"
+          ],
+          "source": {
+            "name": "Infobae",
+            "url": null,
+            "lang": "es"
+          }
+        },
+        {
+          "id": "crucitas-referendum-plazo",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-01",
+          "headline": "Meta: votar antes de mayo",
+          "body": "El objetivo es llevar la consulta a las urnas antes de mayo; el Frente Amplio no se opone a la consulta.",
+          "why": null,
+          "image": {
+            "url": "https://www.larepublica.net/media-library/image.png?id=68806160&width=1200&height=600&coordinates=0%2C14%2C0%2C14",
+            "color": "https://www.larepublica.net/media-library/image.png?id=68806160&width=1200&height=600&coordinates=0%2C14%2C0%2C14",
+            "alt": "Meta: votar antes de mayo",
+            "credit": "La República"
+          },
+          "tags": [
+            "referéndum",
+            "tse"
+          ],
+          "source": {
+            "name": "La República",
+            "url": "https://larepublica.net/referendum-de-crucitas-inicia-camino-con-la-meta-de-ir-a-votaciones-antes-de-mayo",
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "grynspan-onu",
+      "category": "politica",
+      "scope": "cr",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "United Nations Security Council chamber",
+      "title": "Espinosa se retira y Grynspan suma apoyos tras diez rondas",
+      "synopsis": "La ecuatoriana María Fernanda Espinosa retiró su candidatura y la elección del secretario general de la ONU va diez rondas sin ganador, con Rebeca Grynspan sumando apoyos. Al mismo tiempo el gobierno negó la entrada a la relatora Francesca Albanese y dejó de apoyar dos resoluciones sobre Israel, algo que la ONU lamentó. Vigilar la próxima ronda en el Consejo de Seguridad y si cambia algún veto.",
+      "image": {
+        "url": "https://www.nacion.com/resizer/v2/UDTGH3BB7RFOTGTN3XH6JSEL2Y.jpg?smart=true&auth=fb137e5c9ce71d35fa884ff5e05c3af62371fd57a9f1d77f095349822525cc2f&width=1440",
+        "color": "https://www.nacion.com/resizer/v2/UDTGH3BB7RFOTGTN3XH6JSEL2Y.jpg?smart=true&auth=fb137e5c9ce71d35fa884ff5e05c3af62371fd57a9f1d77f095349822525cc2f&width=1440",
+        "alt": "Espinosa se retira y Grynspan suma apoyos tras diez rondas",
+        "credit": "La Nación"
+      },
+      "snippets": [
+        {
+          "id": "grynspan-onu-espinosa",
+          "kind": "event",
+          "importance": 2,
+          "published": null,
+          "headline": "Espinosa retira su candidatura",
+          "body": "La ecuatoriana María Fernanda Espinosa se bajó de la carrera por la Secretaría General de la ONU.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8023/7457005936_9acc0f7a23_b.jpg",
+            "color": "https://live.staticflickr.com/8023/7457005936_9acc0f7a23_b.jpg",
+            "alt": "Espinosa retira su candidatura",
+            "credit": "Archivo · michellerlee · flickr · CC BY-NC-ND",
+            "stock": true
+          },
+          "tags": [
+            "onu",
+            "grynspan"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/el-mundo/nuevo-giro-en-la-carrera-por-la-onu-maria-fernanda/ETAC6TABIJHGBDBKUR27RY3VZY/story/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "grynspan-onu-rondas",
+          "kind": "number",
+          "importance": 2,
+          "published": null,
+          "headline": "Diez rondas sin ganador",
+          "body": "Grynspan suma apoyos y la elección ya iguala la más larga, la de 1996.",
+          "why": null,
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/1/1b/United_Nations_Security_Council_chamber_in_2000.jpg",
+            "color": "https://upload.wikimedia.org/wikipedia/commons/1/1b/United_Nations_Security_Council_chamber_in_2000.jpg",
+            "alt": "Diez rondas sin ganador",
+            "credit": "Archivo · Joseolgon · Wikimedia Commons · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "onu",
+            "consejo de seguridad"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": null,
+            "lang": "es"
+          }
+        },
+        {
+          "id": "grynspan-onu-israel",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-12-01",
+          "headline": "Costa Rica deja de apoyar resoluciones sobre Israel",
+          "body": "El país dejó de respaldar dos resoluciones de la ONU que exigen a Israel retirarse de Palestina y de Siria.",
+          "why": null,
+          "image": {
+            "url": "https://img.delfino.cr/wp-content/uploads/2019/03/Casa-Amarilla-1024x577.jpg?w=1536",
+            "color": "https://img.delfino.cr/wp-content/uploads/2019/03/Casa-Amarilla-1024x577.jpg?w=1536",
+            "alt": "Costa Rica deja de apoyar resoluciones sobre Israel",
+            "credit": "Delfino"
+          },
+          "tags": [
+            "política exterior",
+            "israel"
+          ],
+          "source": {
+            "name": "Delfino",
+            "url": "https://delfino.cr/2026/12/costa-rica-deja-de-apoyar-dos-resoluciones-de-la-onu-que-exigen-a-israel-retirarse-de-palestina-y-siria",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "grynspan-onu-cancilleria",
+          "kind": "fact",
+          "importance": 1,
+          "published": null,
+          "headline": "Cancillería descarta efecto del caso Albanese",
+          "body": "La Cancillería defiende su compromiso con la ONU y afirma que negar la entrada a Albanese no afecta la candidatura de Grynspan; Laura Chinchilla lo calificó de \"una barbaridad\".",
+          "why": null,
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/United_Nations_Security_Council.jpg/1280px-United_Nations_Security_Council.jpg",
+            "color": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/United_Nations_Security_Council.jpg/1280px-United_Nations_Security_Council.jpg",
+            "alt": "Cancillería descarta efecto del caso Albanese",
+            "credit": "Archivo · Patrick Gruban · Wikimedia Commons · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "albanese",
+            "cancillería"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": null,
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dolar-minimo-historico",
+      "category": "economia",
+      "scope": "cr",
+      "importance": 3,
+      "headline": true,
+      "imageQuery": "Costa Rican colon banknotes dollars",
+      "title": "El dólar cierra noviembre en ¢443,34, mínimo histórico",
+      "synopsis": "El dólar terminó noviembre en ¢443,34 en Monex, tras marcar siete mínimos históricos, pese a que el BCCR compró US$405,9 millones, el monto mensual más alto desde 2006. Entran más dólares de los que el mercado demanda: golpea a exportadores y turismo, y abarata insumos importados. Vigilar si la presión sigue con aguinaldos y temporada alta, y si los bancos trasladan la rebaja de la tasa de política monetaria.",
+      "image": {
+        "url": "https://observador.cr/wp-content/uploads/2026/11/AFP__20240822__dpa-pa_479042791__v1__HighRes__Dollar.jpg.webp",
+        "color": "https://observador.cr/wp-content/uploads/2026/11/AFP__20240822__dpa-pa_479042791__v1__HighRes__Dollar.jpg.webp",
+        "alt": "El dólar cierra noviembre en ¢443,34, mínimo histórico",
+        "credit": "El Observador"
+      },
+      "snippets": [
+        {
+          "id": "dolar-minimo-historico-cierre",
+          "kind": "number",
+          "importance": 3,
+          "published": "2026-12-01",
+          "headline": "¢443,34 al cierre del mes",
+          "body": "El dólar bajó ¢8,74 en noviembre en Monex y marcó siete mínimos históricos.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/4007/4663879483_d93a31e760_b.jpg",
+            "color": "https://live.staticflickr.com/4007/4663879483_d93a31e760_b.jpg",
+            "alt": "¢443,34 al cierre del mes",
+            "credit": "Archivo · 4nitsirk · flickr · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "tipo de cambio",
+            "monex"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": "https://observador.cr/dolar-marco-siete-minimos-historicos-en-monex-durante-noviembre-y-cerro-en-44334",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "dolar-minimo-historico-bccr",
+          "kind": "number",
+          "importance": 2,
+          "published": null,
+          "headline": "Compras récord del Banco Central",
+          "body": "Hacia el 27 de noviembre, las compras de estabilización del BCCR sumaban US$405,9 millones en el mes, el mayor monto mensual desde octubre de 2006.",
+          "why": "Ni siquiera esas compras frenan la apreciación del colón.",
+          "image": {
+            "url": "https://live.staticflickr.com/6139/5929473721_81ec1b1aa0_b.jpg",
+            "color": "https://live.staticflickr.com/6139/5929473721_81ec1b1aa0_b.jpg",
+            "alt": "Compras récord del Banco Central",
+            "credit": "Archivo · Images_of_Money · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "bccr",
+            "estabilización"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": null,
+            "lang": "es"
+          }
+        },
+        {
+          "id": "dolar-minimo-historico-oferta",
+          "kind": "fact",
+          "importance": 1,
+          "published": null,
+          "headline": "La oferta crece más que la demanda",
+          "body": "La oferta diaria de dólares creció US$18,5 millones en 2026; la demanda también subió, pero no la compensó.",
+          "why": null,
+          "image": {
+            "url": "https://www.nacion.com/resizer/v2/BHMNGK3IFJHNNJGPQH4HPQ5SXU.jpg?smart=true&auth=5b579a377a525f0cbe5c6a6abc67c3ee3cf42d0343403b4730b36d0e55cf1ce8&width=1440",
+            "color": "https://www.nacion.com/resizer/v2/BHMNGK3IFJHNNJGPQH4HPQ5SXU.jpg?smart=true&auth=5b579a377a525f0cbe5c6a6abc67c3ee3cf42d0343403b4730b36d0e55cf1ce8&width=1440",
+            "alt": "La oferta crece más que la demanda",
+            "credit": "La Nación"
+          },
+          "tags": [
+            "mercado cambiario"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/economia/oferta-diaria-de-dolares-en-el-mercado-cambiario/HPVDZS2CXBB2LGYSIIJOK5CTHA/story/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "dolar-minimo-historico-tpm",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-26",
+          "headline": "Tasa de política monetaria en 2,75 %",
+          "body": "El BCCR bajó por unanimidad la tasa de política monetaria de 3 % a 2,75 %, vigente desde el 27 de noviembre.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/6147/6032188905_4cb7f5ebc9_b.jpg",
+            "color": "https://live.staticflickr.com/6147/6032188905_4cb7f5ebc9_b.jpg",
+            "alt": "Tasa de política monetaria en 2,75 %",
+            "credit": "Archivo · Images_of_Money · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "bccr",
+            "tasas"
+          ],
+          "source": {
+            "name": "Delfino",
+            "url": null,
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "procomer-recorte-2027",
+      "category": "negocios",
+      "scope": "cr",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "Costa Rica export containers port Moin",
+      "title": "Procomer pierde fondos para promover exportaciones e inversión",
+      "synopsis": "Procomer tendrá en 2027 una millonaria reducción en sus programas para promover exportaciones y atraer inversión extranjera directa, según La Nación. Es el primer efecto concreto del presupuesto 2027 sobre la herramienta con que el país atrae empresas, en un año de colón fuerte. Vigilar si el recorte se mantiene con la resolución legislativa de hoy y las cifras exactas.",
+      "image": {
+        "url": "https://www.nacion.com/resizer/v2/I6KRXC24WRGSTCNEUNRCUMBLEU.jpeg?smart=true&auth=77b63e2985f9667cdf83c137598de6c5dbeb2a94fd5f3c0a4a30a04a615b7763&width=1440",
+        "color": "https://www.nacion.com/resizer/v2/I6KRXC24WRGSTCNEUNRCUMBLEU.jpeg?smart=true&auth=77b63e2985f9667cdf83c137598de6c5dbeb2a94fd5f3c0a4a30a04a615b7763&width=1440",
+        "alt": "Procomer pierde fondos para promover exportaciones e inversión",
+        "credit": "La Nación"
+      },
+      "snippets": [
+        {
+          "id": "procomer-recorte-2027-recorte",
+          "kind": "fact",
+          "importance": 2,
+          "published": null,
+          "headline": "\"Duro recorte\" a la promoción",
+          "body": "El presupuesto 2027 de Procomer reduce los programas de promoción de exportaciones y de atracción de inversión extranjera directa; no se conocen aún las cifras.",
+          "why": "Toca el instrumento que trae empresas de zona franca y abre mercados a exportadores.",
+          "image": {
+            "url": "https://live.staticflickr.com/7406/8898122849_c28d4e2e0c_b.jpg",
+            "color": "https://live.staticflickr.com/7406/8898122849_c28d4e2e0c_b.jpg",
+            "alt": "\"Duro recorte\" a la promoción",
+            "credit": "Archivo · reporter.com · flickr · CC BY-ND",
+            "stock": true
+          },
+          "tags": [
+            "procomer",
+            "exportaciones",
+            "ied"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/economia/procomer-aplica-fuerte-recorte-en-presupuesto-del/KBW2TR2IU5AXFFJ4LHET4IPHVM/story/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "procomer-recorte-2027-resolucion",
+          "kind": "event",
+          "importance": 1,
+          "published": "2026-12-01",
+          "headline": "Depende del texto que se tenga por aprobado",
+          "body": "La presidencia legislativa resuelve hoy qué versión del presupuesto 2027 se publica, lo que definirá el alcance final de los recortes.",
+          "why": null,
+          "image": {
+            "url": "https://alba-cr-monumental.cdn.mediatiquepress.com/wp-content/uploads/2026/07/Salon-de-sesiones-Asamblea-Legislativa-Costa-Rica.jpg",
+            "color": "https://alba-cr-monumental.cdn.mediatiquepress.com/wp-content/uploads/2026/07/Salon-de-sesiones-Asamblea-Legislativa-Costa-Rica.jpg",
+            "alt": "Depende del texto que se tenga por aprobado",
+            "credit": "Monumental"
+          },
+          "tags": [
+            "presupuesto"
+          ],
+          "source": {
+            "name": "Monumental",
+            "url": "https://monumental.co.cr/2026/12/01/diputados-conoceran-este-miercoles-resolucion-sobre-el-presupuesto-nacional-2027",
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "la-condesa-hilton",
+      "category": "negocios",
+      "scope": "cr",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "mountain hotel Heredia Costa Rica",
+      "title": "La Condesa reabre en Heredia con marca Hilton",
+      "synopsis": "El antiguo hotel La Condesa, en San Rafael de Heredia, reabrió con capital costarricense de Montara bajo la marca Tapestry Collection by Hilton, con 97 habitaciones. Es el debut de esa marca en Centroamérica y una apuesta por turismo de varias noches fuera de la playa. Vigilar tarifas, ocupación y si Montara suma más propiedades.",
+      "image": {
+        "url": "https://www.elfinancierocr.com/resizer/v2/OJZPHOQ4TJANJL75M75CN5MTLY.JPG?smart=true&auth=b31e32262a6273c314767ed172fc6344cbbeecc47ece08badf2e7ebcb044d7d8&width=1440",
+        "color": "https://www.elfinancierocr.com/resizer/v2/OJZPHOQ4TJANJL75M75CN5MTLY.JPG?smart=true&auth=b31e32262a6273c314767ed172fc6344cbbeecc47ece08badf2e7ebcb044d7d8&width=1440",
+        "alt": "La Condesa reabre en Heredia con marca Hilton",
+        "credit": "El Financiero"
+      },
+      "snippets": [
+        {
+          "id": "la-condesa-hilton-reapertura",
+          "kind": "number",
+          "importance": 1,
+          "published": null,
+          "headline": "97 habitaciones con Tapestry Collection",
+          "body": "Montara reabrió el antiguo La Condesa con inversión costarricense y busca convertirlo en destino de varias noches.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8100/8547961462_9be3e452a4_b.jpg",
+            "color": "https://live.staticflickr.com/8100/8547961462_9be3e452a4_b.jpg",
+            "alt": "97 habitaciones con Tapestry Collection",
+            "credit": "Archivo · scumdogsteev · flickr · CC BY-NC-SA",
+            "stock": true
+          },
+          "tags": [
+            "hotelería",
+            "turismo"
+          ],
+          "source": {
+            "name": "El Financiero",
+            "url": "https://www.elfinancierocr.com/negocios/el-antiguo-hotel-la-condesa-reabre-con-nueva/V7P5HNLRUFGEDADJMLTF33R3SY/story/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "la-condesa-hilton-debut",
+          "kind": "fact",
+          "importance": 1,
+          "published": null,
+          "headline": "Primera Tapestry de Centroamérica",
+          "body": "Es la primera vez que la marca Tapestry Collection by Hilton opera en la región.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8515/8546862827_27013d3e02_b.jpg",
+            "color": "https://live.staticflickr.com/8515/8546862827_27013d3e02_b.jpg",
+            "alt": "Primera Tapestry de Centroamérica",
+            "credit": "Archivo · scumdogsteev · flickr · CC BY-NC-SA",
+            "stock": true
+          },
+          "tags": [
+            "hilton"
+          ],
+          "source": {
+            "name": "El Financiero",
+            "url": "https://www.elfinancierocr.com/negocios/el-antiguo-hotel-la-condesa-reabre-con-nueva/V7P5HNLRUFGEDADJMLTF33R3SY/story/",
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ruta-32-lluvias",
+      "category": "construccion",
+      "scope": "cr",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "Braulio Carrillo highway landslide",
+      "title": "Derrumbes cierran por horas la ruta 32 y siguen las lluvias",
+      "synopsis": "Derrumbes en el Zurquí cerraron la ruta 32, el corredor de carga hacia Moín, en la madrugada del 1 de diciembre; el MOPT la reabrió antes del mediodía. La CNE mantiene alerta verde en tres regiones por el empuje frío n.º 6, con lluvias hasta el fin de semana. Para obra a la intemperie en Cartago conviene planificar la semana con lluvia y vigilar nuevos cierres.",
+      "image": {
+        "url": "https://images.hoy.cr/wp-content/uploads/2026/07/ruta-32-cierre4.jpeg",
+        "color": "https://images.hoy.cr/wp-content/uploads/2026/07/ruta-32-cierre4.jpeg",
+        "alt": "Derrumbes cierran por horas la ruta 32 y siguen las lluvias",
+        "credit": "CRHoy"
+      },
+      "snippets": [
+        {
+          "id": "ruta-32-lluvias-cierre",
+          "kind": "event",
+          "importance": 1,
+          "published": "2026-12-01",
+          "headline": "Cierre en la madrugada",
+          "body": "Los derrumbes en el Zurquí obligaron a cerrar la ruta 32 el 1 de diciembre.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/5600/15405323396_56fa0d7999_b.jpg",
+            "color": "https://live.staticflickr.com/5600/15405323396_56fa0d7999_b.jpg",
+            "alt": "Cierre en la madrugada",
+            "credit": "Archivo · RobiNZ · flickr · CC BY-NC",
+            "stock": true
+          },
+          "tags": [
+            "ruta 32",
+            "mopt"
+          ],
+          "source": {
+            "name": "CRHoy",
+            "url": "https://crhoy.com/nacionales/derrumbes-obligan-a-cerrar-la-ruta-32",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "ruta-32-lluvias-reapertura",
+          "kind": "event",
+          "importance": 1,
+          "published": "2026-12-01",
+          "headline": "Paso habilitado antes de las 11:29 a. m.",
+          "body": "El MOPT reabrió la vía tras limpiar el derrumbe, por lo que el efecto en fletes fue puntual.",
+          "why": null,
+          "image": {
+            "url": "https://images.hoy.cr/wp-content/uploads/2026/10/Tunel-Zurqui.png",
+            "color": "https://images.hoy.cr/wp-content/uploads/2026/10/Tunel-Zurqui.png",
+            "alt": "Paso habilitado antes de las 11:29 a. m.",
+            "credit": "CRHoy"
+          },
+          "tags": [
+            "ruta 32",
+            "fletes"
+          ],
+          "source": {
+            "name": "CRHoy",
+            "url": "https://crhoy.com/nacionales/abren-paso-por-la-ruta-32-tras-derrumbe",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "ruta-32-lluvias-alerta",
+          "kind": "fact",
+          "importance": 1,
+          "published": null,
+          "headline": "Alerta verde y ráfagas de 75 km/h",
+          "body": "La CNE declaró alerta verde en tres regiones y para hoy se pronostican ráfagas de hasta 75 km/h.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3931/15241143720_7bd7c640c3_b.jpg",
+            "color": "https://live.staticflickr.com/3931/15241143720_7bd7c640c3_b.jpg",
+            "alt": "Alerta verde y ráfagas de 75 km/h",
+            "credit": "Archivo · RobiNZ · flickr · CC BY-NC",
+            "stock": true
+          },
+          "tags": [
+            "clima",
+            "cne"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": null,
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "buffett-muere",
+      "category": "mundo",
+      "scope": "mundo",
+      "importance": 3,
+      "headline": true,
+      "imageQuery": "Warren Buffett Berkshire Hathaway meeting",
+      "title": "Muere Warren Buffett a los 96 años",
+      "synopsis": "Berkshire Hathaway confirmó la muerte de Warren Buffett el 1 de diciembre, a los 96 años, con una fortuna de más de US$150.000 millones. El golpe al mercado debería ser limitado porque la sucesión ya estaba hecha: Greg Abel es CEO y Howard Buffett preside la junta. Vigilar la cotización de Berkshire y qué pasa con sus acciones y con las fundaciones familiares.",
+      "image": {
+        "url": "https://i.abcnewsfe.com/a/2e0ab20a-c662-4d5a-96ca-4d15aa4da3cc/warren-buffett-gty-jt-261201_1796167148580_hpMain_16x9.jpg?w=1600",
+        "color": "https://i.abcnewsfe.com/a/2e0ab20a-c662-4d5a-96ca-4d15aa4da3cc/warren-buffett-gty-jt-261201_1796167148580_hpMain_16x9.jpg?w=1600",
+        "alt": "Muere Warren Buffett a los 96 años",
+        "credit": "ABC News"
+      },
+      "snippets": [
+        {
+          "id": "buffett-muere-confirmacion",
+          "kind": "event",
+          "importance": 3,
+          "published": "2026-12-01",
+          "headline": "Berkshire confirma la muerte",
+          "body": "Buffett murió el martes 1 de diciembre \"en paz\", según la empresa. Presidía Berkshire desde 1970.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3550/3503138140_5d38c7563c_b.jpg",
+            "color": "https://live.staticflickr.com/3550/3503138140_5d38c7563c_b.jpg",
+            "alt": "Berkshire confirma la muerte",
+            "credit": "Archivo · mikebeuselinck · flickr · CC BY-NC-SA",
+            "stock": true
+          },
+          "tags": [
+            "buffett",
+            "berkshire"
+          ],
+          "source": {
+            "name": "ABC News",
+            "url": "https://abcnews.com/US/warren-buffett-legendary-investor-philanthropist-dies-age-96/story?id=138581758",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "buffett-muere-sucesion",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-12-01",
+          "headline": "Sucesión ya resuelta",
+          "body": "Dejó de ser CEO el 31 de diciembre de 2025 y la presidencia en septiembre; lo sucedió su hijo Howard Buffett.",
+          "why": "Por eso se espera más impacto simbólico que de mercado.",
+          "image": {
+            "url": "https://www.aljazeera.com/wp-content/uploads/2026/01/AP25179737754453-1767247985_8b4a02-1767668259.jpg?resize=1200%2C630&quality=80",
+            "color": "https://www.aljazeera.com/wp-content/uploads/2026/01/AP25179737754453-1767247985_8b4a02-1767668259.jpg?resize=1200%2C630&quality=80",
+            "alt": "Sucesión ya resuelta",
+            "credit": "Al Jazeera"
+          },
+          "tags": [
+            "sucesión"
+          ],
+          "source": {
+            "name": "Al Jazeera",
+            "url": "https://www.aljazeera.com/news/2026/12/1/warren-buffett-legendary-us-businessman-passes-away-at-age-96",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "buffett-muere-fortuna",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-12-02",
+          "headline": "US$160.000 millones por repartir",
+          "body": "Handelsblatt pregunta cómo se donan US$160.000 millones en ocho años; este año Buffett dejó de donar a la Fundación Gates y pasó a las cuatro fundaciones de su familia.",
+          "why": null,
+          "image": {
+            "url": "https://images.handelsblatt.com/lrnvaZlBLjkT/cover/2924/1645/0/0/69/513/0.525/0.426/the-children-of-warren-buffett-susie-buffett-center-howard-buffett-left-and-peter-buffett-pose.jpeg",
+            "color": "https://images.handelsblatt.com/lrnvaZlBLjkT/cover/2924/1645/0/0/69/513/0.525/0.426/the-children-of-warren-buffett-susie-buffett-center-howard-buffett-left-and-peter-buffett-pose.jpeg",
+            "alt": "US$160.000 millones por repartir",
+            "credit": "Handelsblatt"
+          },
+          "tags": [
+            "filantropía"
+          ],
+          "source": {
+            "name": "Handelsblatt",
+            "url": "https://www.handelsblatt.com/finanzen/maerkte/aktien/nach-buffetts-tod-wie-spendet-man-160-milliarden-dollar-in-acht-jahren/100274281.html",
+            "lang": "de"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ormuz-petroleo-fletes",
+      "category": "geopolitica",
+      "scope": "mundo",
+      "importance": 3,
+      "headline": true,
+      "imageQuery": "oil tanker Strait of Hormuz",
+      "title": "Trump descarta un acuerdo con Irán y el Brent ronda US$95",
+      "synopsis": "Trump dijo que ya no busca un acuerdo con Irán, amplió las sanciones financieras y energéticas, y los hutíes atacaron una planta de gas saudí. El Brent llegó a US$95,01, 51,6 % más que hace un año, lo que con el tiempo encarece combustibles, asfalto y fletes. Vigilar la mediación de Qatar, nuevos ataques a infraestructura energética y si Israel ataca antes de cambiar de gobierno.",
+      "image": {
+        "url": "https://www.freemalaysiatoday.com/cdn-cgi/image/quality=75,format=auto,fit=cover,dpr=1,width=1200,height=630,gravity=center/https://media.freemalaysiatoday.com/v3/2026/10/9a4060ed-c0b2-4760-a843-aa20f8b0a1fe-AFP__20261003__D26C29N__v3__HighRes__SaudiYemenIranUsIsraelWar_1_cropped_1.webp",
+        "color": "https://www.freemalaysiatoday.com/cdn-cgi/image/quality=75,format=auto,fit=cover,dpr=1,width=1200,height=630,gravity=center/https://media.freemalaysiatoday.com/v3/2026/10/9a4060ed-c0b2-4760-a843-aa20f8b0a1fe-AFP__20261003__D26C29N__v3__HighRes__SaudiYemenIranUsIsraelWar_1_cropped_1.webp",
+        "alt": "Trump descarta un acuerdo con Irán y el Brent ronda US$95",
+        "credit": "Free Malaysia Today (Reuters)"
+      },
+      "snippets": [
+        {
+          "id": "ormuz-petroleo-fletes-trump",
+          "kind": "quote",
+          "importance": 3,
+          "published": "2026-12-01",
+          "headline": "\"No buscamos un acuerdo\"",
+          "body": "Trump: \"No buscamos un acuerdo de ninguna forma\". Dijo querer un fin de la guerra a largo plazo y que no busca un cambio de liderazgo en Irán.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7137/7118994707_59d2b158fc_b.jpg",
+            "color": "https://live.staticflickr.com/7137/7118994707_59d2b158fc_b.jpg",
+            "alt": "\"No buscamos un acuerdo\"",
+            "credit": "Archivo · wbaiv · flickr · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "irán",
+            "trump"
+          ],
+          "source": {
+            "name": "US News (Reuters)",
+            "url": "https://www.usnews.com/news/top-news/articles/2026-12-01/trump-says-us-is-not-looking-for-an-agreement-with-iran",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "ormuz-petroleo-fletes-brent",
+          "kind": "number",
+          "importance": 3,
+          "published": "2026-12-02",
+          "headline": "Brent en US$95,01",
+          "body": "Subió 0,23 % en el día; cae 8,29 % en el mes pero sigue 51,6 % por encima de hace un año. El WTI ronda US$86–87.",
+          "why": "El costo de combustibles y fletes en Costa Rica sigue esa referencia con rezago.",
+          "image": {
+            "url": "https://live.staticflickr.com/8297/7775151552_df66fbe4b7_b.jpg",
+            "color": "https://live.staticflickr.com/8297/7775151552_df66fbe4b7_b.jpg",
+            "alt": "Brent en US$95,01",
+            "credit": "Archivo · DVIDSHUB · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "petróleo",
+            "brent"
+          ],
+          "source": {
+            "name": "Trading Economics",
+            "url": "https://tradingeconomics.com/commodity/brent-crude-oil",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "ormuz-petroleo-fletes-huties",
+          "kind": "event",
+          "importance": 2,
+          "published": "2026-12-01",
+          "headline": "Drones hutíes contra planta de gas saudí",
+          "body": "La coalición liderada por Arabia Saudita dijo que el 30 de noviembre drones hutíes atacaron una planta de gas en Khamis Mushait y causaron un incendio limitado.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8293/7775140748_69c281c2d7_b.jpg",
+            "color": "https://live.staticflickr.com/8293/7775140748_69c281c2d7_b.jpg",
+            "alt": "Drones hutíes contra planta de gas saudí",
+            "credit": "Archivo · DVIDSHUB · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "arabia saudita",
+            "hutíes"
+          ],
+          "source": {
+            "name": "Free Malaysia Today (Reuters)",
+            "url": "https://www.freemalaysiatoday.com/category/world/2026/12/01/saudi-led-coalition-says-yemen-s-houthis-attacked-gas-facility",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "ormuz-petroleo-fletes-sanciones",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-12-01",
+          "headline": "Más sanciones y el rial en mínimo",
+          "body": "Trump amplió sanciones al sector financiero y a las exportaciones de energía de Irán; la moneda iraní tocó otro mínimo y Qatar intenta revivir las conversaciones.",
+          "why": null,
+          "image": {
+            "url": "https://assets3.cbsnewsstatic.com/hub/i/r/2026/12/01/9b9ece4b-337a-44f3-ad69-2d3b59a49291/thumbnail/1200x630/3828a09cdaf1bcbcbb357c3fe4c7591f/gettyimages-2305852710.jpg",
+            "color": "https://assets3.cbsnewsstatic.com/hub/i/r/2026/12/01/9b9ece4b-337a-44f3-ad69-2d3b59a49291/thumbnail/1200x630/3828a09cdaf1bcbcbb357c3fe4c7591f/gettyimages-2305852710.jpg",
+            "alt": "Más sanciones y el rial en mínimo",
+            "credit": "CBS News"
+          },
+          "tags": [
+            "sanciones",
+            "qatar"
+          ],
+          "source": {
+            "name": "CBS News",
+            "url": "https://cbsnews.com/live-updates/iran-war-us-trump-strikes-economy",
+            "lang": "en"
+          }
+        }
+      ]
+    },
+    {
+      "id": "schumer-senado-mayoria",
+      "category": "geopolitica",
+      "scope": "mundo",
+      "importance": 2,
+      "headline": true,
+      "imageQuery": "Chuck Schumer US Capitol",
+      "title": "Schumer liderará la nueva mayoría demócrata en el Senado",
+      "synopsis": "Los senadores demócratas eligieron a Chuck Schumer como líder de la mayoría por 38 votos contra 12 frente a Chris Van Hollen, en la primera elección disputada por el cargo en décadas. Desde enero Trump gobernará con el Senado en manos de la oposición, lo que pesa en nombramientos, presupuesto y comercio. Vigilar la agenda demócrata en aranceles y en la guerra con Irán.",
+      "image": {
+        "url": "https://assets2.cbsnewsstatic.com/hub/i/r/2026/12/01/59d486b3-d9c0-4096-86fb-3388187d7f10/thumbnail/1200x630/b108521afd93cafa49cbbc043096ab19/gettyimages-2307687365.jpg",
+        "color": "https://assets2.cbsnewsstatic.com/hub/i/r/2026/12/01/59d486b3-d9c0-4096-86fb-3388187d7f10/thumbnail/1200x630/b108521afd93cafa49cbbc043096ab19/gettyimages-2307687365.jpg",
+        "alt": "Schumer liderará la nueva mayoría demócrata en el Senado",
+        "credit": "CBS News"
+      },
+      "snippets": [
+        {
+          "id": "schumer-senado-mayoria-voto",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-12-01",
+          "headline": "38 votos contra 12",
+          "body": "En votación secreta, Schumer derrotó a Chris Van Hollen para ser líder de la mayoría en el próximo Congreso.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8440/8007311581_94c8373974_b.jpg",
+            "color": "https://live.staticflickr.com/8440/8007311581_94c8373974_b.jpg",
+            "alt": "38 votos contra 12",
+            "credit": "Archivo · SpeakerBoehner · flickr · CC BY-NC",
+            "stock": true
+          },
+          "tags": [
+            "senado",
+            "demócratas"
+          ],
+          "source": {
+            "name": "CBS News",
+            "url": "https://www.cbsnews.com/news/chuck-schumer-senate-majority-leader-democrats-chris-van-hollen/",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "schumer-senado-mayoria-disputa",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-12-01",
+          "headline": "Primera disputa en décadas",
+          "body": "Fue la primera elección competida por ese cargo en décadas; los demócratas toman la mayoría de la cámara alta.",
+          "why": "Un Senado opositor puede frenar nombramientos y condicionar la política comercial de Trump.",
+          "image": {
+            "url": "https://npr.brightspotcdn.com/dims3/default/strip/false/crop/8256x4644+0+0/resize/1400/quality/85/format/webp/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2F29%2F7c%2F0c6e12474bce85eeb0a1f2f65bfb%2Fgettyimages-2307206335.jpg",
+            "color": "https://npr.brightspotcdn.com/dims3/default/strip/false/crop/8256x4644+0+0/resize/1400/quality/85/format/webp/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2F29%2F7c%2F0c6e12474bce85eeb0a1f2f65bfb%2Fgettyimages-2307206335.jpg",
+            "alt": "Primera disputa en décadas",
+            "credit": "NPR"
+          },
+          "tags": [
+            "congreso",
+            "eeuu"
+          ],
+          "source": {
+            "name": "NPR",
+            "url": "https://www.npr.org/2026/12/01/nx-s1-6058069/democrats-majority-leader-vote-chuck-schumer-chris-van-hollen",
+            "lang": "en"
+          }
+        }
+      ]
+    },
+    {
+      "id": "eisenkot-coalicion-israel",
+      "category": "geopolitica",
+      "scope": "mundo",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "Gadi Eisenkot Knesset",
+      "title": "Eisenkot pacta con Bennett y Lapid para sacar a Netanyahu",
+      "synopsis": "El partido Yashar de Gadi Eisenkot firmó coalición con Beyachad, de Bennett y Lapid, y ya suma acuerdos con tres partidos; busca también a Ra'am. Herzog le dio hasta el domingo 6 de diciembre, con prórroga posible de 14 días, y el cambio de gobierno influye en la guerra con Irán y en Gaza. Vigilar si forma gobierno a tiempo o pide prórroga.",
+      "image": {
+        "url": "https://images.euronews.com/articles/stories/10/01/56/36/1200x675_cmsv2_9cd178ef-9d12-5221-aa80-a921a3feecab-10015636.jpg",
+        "color": "https://images.euronews.com/articles/stories/10/01/56/36/1200x675_cmsv2_9cd178ef-9d12-5221-aa80-a921a3feecab-10015636.jpg",
+        "alt": "Eisenkot pacta con Bennett y Lapid para sacar a Netanyahu",
+        "credit": "Euronews"
+      },
+      "snippets": [
+        {
+          "id": "eisenkot-coalicion-israel-acuerdo",
+          "kind": "event",
+          "importance": 2,
+          "published": "2026-12-01",
+          "headline": "Acuerdo con Beyachad",
+          "body": "Yashar firmó un acuerdo de coalición con el partido de Naftali Bennett y Yair Lapid; Eisenkot prometió cumplir el plazo.",
+          "why": null,
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Gadi_Eisenkot_%28R_H_3639%29.jpg/1280px-Gadi_Eisenkot_%28R_H_3639%29.jpg",
+            "color": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Gadi_Eisenkot_%28R_H_3639%29.jpg/1280px-Gadi_Eisenkot_%28R_H_3639%29.jpg",
+            "alt": "Acuerdo con Beyachad",
+            "credit": "Archivo · Ronen Horesh · Wikimedia Commons · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "israel",
+            "coalición"
+          ],
+          "source": {
+            "name": "Euronews",
+            "url": "https://www.euronews.com/2026/12/01/israels-gadi-eisenkot-agrees-coalition-deal-with-key-partners-his-yashar-party-says",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "eisenkot-coalicion-israel-plazo",
+          "kind": "event",
+          "importance": 2,
+          "published": "2026-12-01",
+          "headline": "Plazo hasta el 6 de diciembre",
+          "body": "El presidente Herzog le dio hasta el domingo para formar gobierno, con una posible prórroga de 14 días.",
+          "why": null,
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Gadi_Eisenkot_%28R_H_3639%29.jpg/1280px-Gadi_Eisenkot_%28R_H_3639%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "color": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Gadi_Eisenkot_%28R_H_3639%29.jpg/1280px-Gadi_Eisenkot_%28R_H_3639%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "alt": "Plazo hasta el 6 de diciembre",
+            "credit": "Archivo · Ronen Horesh · Wikimedia Commons · CC BY-SA 4.0",
+            "stock": true
+          },
+          "tags": [
+            "herzog",
+            "netanyahu"
+          ],
+          "source": {
+            "name": "Euronews",
+            "url": "https://www.euronews.com/2026/12/01/israels-gadi-eisenkot-agrees-coalition-deal-with-key-partners-his-yashar-party-says",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "eisenkot-coalicion-israel-escanos",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-12-01",
+          "headline": "Tres socios y Ra'am en la mira",
+          "body": "Tiene acuerdos con Yisrael Beiteinu (7 escaños), los Demócratas de Yair Golan (8) y B'Yachad (12), y busca al partido de mayoría árabe Ra'am.",
+          "why": null,
+          "image": {
+            "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/AP26312566035248-1796135456.jpg?resize=1920%2C1440",
+            "color": "https://www.aljazeera.com/wp-content/uploads/2026/12/AP26312566035248-1796135456.jpg?resize=1920%2C1440",
+            "alt": "Tres socios y Ra'am en la mira",
+            "credit": "Al Jazeera"
+          },
+          "tags": [
+            "knesset"
+          ],
+          "source": {
+            "name": "Al Jazeera",
+            "url": "https://www.aljazeera.com/news/2026/12/1/eisenkot-inks-deal-with-bennett-can-he-form-a-government-now",
+            "lang": "en"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ford-colonia",
+      "category": "mundo",
+      "scope": "mundo",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "Ford Cologne Niehl factory",
+      "title": "Ford dejará de fabricar autos en Colonia tras casi un siglo",
+      "synopsis": "Ford dejará de producir vehículos en su planta de Colonia-Niehl en junio de 2028, con unos 2.300 empleos afectados y cargos de hasta US$2.200 millones; la producción se concentrará en Rumanía y España. Es otra señal de la pérdida de competitividad industrial de Alemania por costos, en plena crisis de gas. Vigilar la respuesta de Berlín e IG Metall y si otros fabricantes siguen el camino.",
+      "image": {
+        "url": "https://image.cnbcfm.com/api/v1/image/108065656-1732110532687-gettyimages-2185099372-20090101241120-99-93138.jpeg?v=1736371123&w=1920&h=1080",
+        "color": "https://image.cnbcfm.com/api/v1/image/108065656-1732110532687-gettyimages-2185099372-20090101241120-99-93138.jpeg?v=1736371123&w=1920&h=1080",
+        "alt": "Ford dejará de fabricar autos en Colonia tras casi un siglo",
+        "credit": "CNBC"
+      },
+      "snippets": [
+        {
+          "id": "ford-colonia-cierre",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-12-01",
+          "headline": "Fin de producción en junio de 2028",
+          "body": "La planta dejará de hacer vehículos y seguirá con componentes y repuestos; afecta a unos 2.300 empleos.",
+          "why": null,
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Ford-Werke_K%C3%B6ln-Niehl-41064.jpg/1280px-Ford-Werke_K%C3%B6ln-Niehl-41064.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "color": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Ford-Werke_K%C3%B6ln-Niehl-41064.jpg/1280px-Ford-Werke_K%C3%B6ln-Niehl-41064.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "alt": "Fin de producción en junio de 2028",
+            "credit": "Archivo · Raimond Spekking · Wikimedia Commons · CC BY-SA 4.0",
+            "stock": true
+          },
+          "tags": [
+            "ford",
+            "alemania",
+            "empleo"
+          ],
+          "source": {
+            "name": "Ford",
+            "url": "https://www.fromtheroad.ford.com/us/en/articles/2026/cologne-vehicle-production-announcement",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "ford-colonia-cargos",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-12-01",
+          "headline": "Cargos de hasta US$2.200 millones",
+          "body": "Ford dijo que no encontró una vía viable para hacer rentable la planta, que fabrica dos modelos eléctricos.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3206/3036628966_eb6601109c_b.jpg",
+            "color": "https://live.staticflickr.com/3206/3036628966_eb6601109c_b.jpg",
+            "alt": "Cargos de hasta US$2.200 millones",
+            "credit": "Archivo · David C. Foster · flickr · CC BY-ND",
+            "stock": true
+          },
+          "tags": [
+            "autos eléctricos"
+          ],
+          "source": {
+            "name": "CNBC",
+            "url": "https://cnbc.com/2026/12/01/ford-stops-car-production-in-germany-after-nearly-a-century-.html",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "ford-colonia-editorial",
+          "kind": "quote",
+          "importance": 1,
+          "published": "2026-12-02",
+          "headline": "\"No será el último gran recorte\"",
+          "body": "El editorial de Handelsblatt advierte que Ford no será el último gran recorte en la industria automotriz alemana.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8214/8395153413_6b4d8e4a32_b.jpg",
+            "color": "https://live.staticflickr.com/8214/8395153413_6b4d8e4a32_b.jpg",
+            "alt": "\"No será el último gran recorte\"",
+            "credit": "Archivo · Loodogs · flickr · CC BY-NC-ND",
+            "stock": true
+          },
+          "tags": [
+            "industria automotriz"
+          ],
+          "source": {
+            "name": "Handelsblatt",
+            "url": null,
+            "lang": "de"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wall-street-noviembre",
+      "category": "mundo",
+      "scope": "mundo",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "New York Stock Exchange trading floor",
+      "title": "Wall Street rebota con la IA y el mercado da por segura una subida de la Fed",
+      "synopsis": "Tras un mal noviembre, el Nasdaq subió 1,3 % y el S&P 500 0,8 % el 1 de diciembre, impulsados por acciones de IA, mientras el bitcoin vive su peor crisis en cuatro años. Los futuros dan por segura una subida de la Fed el 9 de diciembre, lo que suele encarecer el crédito en dólares. Vigilar el informe de empleo de EE. UU. y la reunión del 8 y 9 de diciembre.",
+      "image": {
+        "url": "https://image.cnbcfm.com/api/v1/image/108556540-17951897842026-11-20t154510z_724308925_rc2proaof0e8_rtrmadp_0_usa-stocks.jpeg?v=1795189801&w=1920&h=1080",
+        "color": "https://image.cnbcfm.com/api/v1/image/108556540-17951897842026-11-20t154510z_724308925_rc2proaof0e8_rtrmadp_0_usa-stocks.jpeg?v=1795189801&w=1920&h=1080",
+        "alt": "Wall Street rebota con la IA y el mercado da por segura una subida de la Fed",
+        "credit": "CNBC"
+      },
+      "snippets": [
+        {
+          "id": "wall-street-noviembre-rebote",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-12-01",
+          "headline": "Nasdaq +1,3 %, S&P 500 +0,8 %",
+          "body": "El Dow sumó 0,2 % y el S&P 500 cerró en 7.405 puntos, con el impulso de las acciones ligadas a la IA.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/2940/14313059199_9bd3b6caee_b.jpg",
+            "color": "https://live.staticflickr.com/2940/14313059199_9bd3b6caee_b.jpg",
+            "alt": "Nasdaq +1,3 %, S&P 500 +0,8 %",
+            "credit": "Archivo · Scott Beale · flickr · CC BY-NC-ND",
+            "stock": true
+          },
+          "tags": [
+            "bolsa",
+            "ia"
+          ],
+          "source": {
+            "name": "CNBC",
+            "url": "https://www.cnbc.com/2026/12/01/stock-market-today-live-updates.html",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "wall-street-noviembre-fed",
+          "kind": "number",
+          "importance": 3,
+          "published": null,
+          "headline": "95,9 % para un alza de un cuarto de punto",
+          "body": "CME FedWatch da 95,9 % a una subida de 0,25 puntos el 9 de diciembre y 4,1 % a medio punto; la tasa está entre 3,75 % y 4 %.",
+          "why": "Una Fed más restrictiva encarece el financiamiento en dólares, también para empresas y desarrolladores locales.",
+          "image": {
+            "url": "https://s.yimg.com/lo/mysterio/api/835edd857f9a3ef8f9e568ae218297fcab49c51f8ff25324c9f515acd5ea14d9/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fcfo_dive_422%2F6a91aaec9a3f44a180db2b29cdb1db11",
+            "color": "https://s.yimg.com/lo/mysterio/api/835edd857f9a3ef8f9e568ae218297fcab49c51f8ff25324c9f515acd5ea14d9/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fcfo_dive_422%2F6a91aaec9a3f44a180db2b29cdb1db11",
+            "alt": "95,9 % para un alza de un cuarto de punto",
+            "credit": "Yahoo Finance"
+          },
+          "tags": [
+            "fed",
+            "tasas"
+          ],
+          "source": {
+            "name": "Yahoo Finance",
+            "url": "https://finance.yahoo.com/economy/policy/articles/odds-fed-hike-benchmark-rate-205043128.html",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "wall-street-noviembre-bitcoin",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-01",
+          "headline": "Bitcoin en su peor mes desde 2022",
+          "body": "El bitcoin atraviesa su peor crisis en más de cuatro años; un experto teme que caiga hasta US$47.000.",
+          "why": null,
+          "image": {
+            "url": "https://images.handelsblatt.com/aQM5X-j79mK4/cover/2560/1440/0/0/0/0/0.5/0.5/bitcoin-montage.jpg",
+            "color": "https://images.handelsblatt.com/aQM5X-j79mK4/cover/2560/1440/0/0/0/0/0.5/0.5/bitcoin-montage.jpg",
+            "alt": "Bitcoin en su peor mes desde 2022",
+            "credit": "Handelsblatt"
+          },
+          "tags": [
+            "bitcoin",
+            "criptomonedas"
+          ],
+          "source": {
+            "name": "Handelsblatt",
+            "url": "https://www.handelsblatt.com/finanzen/maerkte/devisen-rohstoffe/kryptomarkt-bitcoin-in-der-abwaertsspirale-schwaechster-monat-seit-2022/100273801.html",
+            "lang": "de"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nvidia-huang-congreso",
+      "category": "tecnologia",
+      "scope": "mundo",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "Jensen Huang congressional hearing",
+      "title": "Huang declara 11 horas y Trump evalúa entrar al capital de Nvidia",
+      "synopsis": "Jensen Huang negó ante el Congreso, en una audiencia de 11 horas, haber revelado secretos por su relación con una presunta espía, y la acción subió. Trump evalúa una participación del Estado en Nvidia y la empresa estudia cambios profundos en su junta y endurece el control de sus chips. Vigilar la segunda audiencia de la semana y cualquier anuncio formal sobre la participación estatal.",
+      "image": {
+        "url": "https://images.handelsblatt.com/91FRZy4AQAIa/cover/1883/1059/0/0/98/98/0.5/0.5/nvidia-ceo-jensen-huang-arrives-for-a-closed-door-interview-with-members-of-the-house-foreign-affair.jpg",
+        "color": "https://images.handelsblatt.com/91FRZy4AQAIa/cover/1883/1059/0/0/98/98/0.5/0.5/nvidia-ceo-jensen-huang-arrives-for-a-closed-door-interview-with-members-of-the-house-foreign-affair.jpg",
+        "alt": "Huang declara 11 horas y Trump evalúa entrar al capital de Nvidia",
+        "credit": "Handelsblatt"
+      },
+      "snippets": [
+        {
+          "id": "nvidia-huang-congreso-audiencia",
+          "kind": "event",
+          "importance": 2,
+          "published": "2026-12-02",
+          "headline": "Audiencia de 11 horas",
+          "body": "Huang rechazó haber revelado secretos; Handelsblatt tituló \"ceguera deliberada\". Fue la primera de dos comparecencias esta semana.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8286/7644463450_83391fd8cf_b.jpg",
+            "color": "https://live.staticflickr.com/8286/7644463450_83391fd8cf_b.jpg",
+            "alt": "Audiencia de 11 horas",
+            "credit": "Archivo · NRCgov · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "nvidia",
+            "congreso"
+          ],
+          "source": {
+            "name": "Handelsblatt",
+            "url": "https://www.handelsblatt.com/technik/it-internet/nvidia-was-jensen-huang-bei-der-11-stunden-anhoerung-gesagt-hat/100274287.html",
+            "lang": "de"
+          }
+        },
+        {
+          "id": "nvidia-huang-congreso-estado",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-12-02",
+          "headline": "Trump considera una participación estatal",
+          "body": "Según la página en vivo de Handelsblatt, el gobierno estudia tomar una participación en Nvidia.",
+          "why": "Pasaría de un problema personal de Huang a una cuestión de control del Estado sobre la mayor empresa de chips.",
+          "image": {
+            "url": "https://images.handelsblatt.com/BDa1ojd4jcA8/cover/3914/2202/0/0/0/407/0.528/0.397/trump-und-erdogan.jpg",
+            "color": "https://images.handelsblatt.com/BDa1ojd4jcA8/cover/3914/2202/0/0/0/407/0.528/0.397/trump-und-erdogan.jpg",
+            "alt": "Trump considera una participación estatal",
+            "credit": "Handelsblatt"
+          },
+          "tags": [
+            "trump",
+            "nvidia"
+          ],
+          "source": {
+            "name": "Handelsblatt",
+            "url": "https://www.handelsblatt.com/politik/international/usa-usa-und-tuerkei-einigung-im-streit-um-russische-raketenabwehrsysteme/29669594.html",
+            "lang": "de"
+          }
+        },
+        {
+          "id": "nvidia-huang-congreso-junta",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-30",
+          "headline": "Cambios en la junta y controles de chips",
+          "body": "Nvidia estudiaría cambios profundos en su junta directiva y endurece el control de sus chips con nuevas contrataciones y requisitos de rastreo.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8446/7748548364_a38d416449_b.jpg",
+            "color": "https://live.staticflickr.com/8446/7748548364_a38d416449_b.jpg",
+            "alt": "Cambios en la junta y controles de chips",
+            "credit": "Archivo · NRCgov · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "gobierno corporativo",
+            "chips"
+          ],
+          "source": {
+            "name": "TechCrunch",
+            "url": "https://techcrunch.com/2026/11/30/nvidia-is-reportedly-considering-sweeping-changes-to-its-board-following-the-jensen-huang-crisis/",
+            "lang": "en"
+          }
+        }
+      ]
+    },
+    {
+      "id": "deepmind-cancer-ia",
+      "category": "buenas",
+      "scope": "mundo",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "cancer research laboratory cells microscope",
+      "title": "Un modelo de DeepMind contra el cáncer pasa su primera prueba de laboratorio",
+      "synopsis": "Google DeepMind publicó un modelo que predice cómo responden las células humanas a ciertos fármacos, y los primeros resultados de laboratorio dan esperanza. La prudencia aplica: el CEO de Novartis estima que la IA podría acortar el desarrollo de un fármaco de 12 a 8 años, no curar el cáncer en una década. Vigilar la revisión de pares y una validación independiente.",
+      "image": {
+        "url": "https://images.handelsblatt.com/BhMnl8p-0IZ2/cover/2000/1125/0/0/0/208/0.493/0.375/sundar-pichai.jpg",
+        "color": "https://images.handelsblatt.com/BhMnl8p-0IZ2/cover/2000/1125/0/0/0/208/0.493/0.375/sundar-pichai.jpg",
+        "alt": "Un modelo de DeepMind contra el cáncer pasa su primera prueba de laboratorio",
+        "credit": "Handelsblatt"
+      },
+      "snippets": [
+        {
+          "id": "deepmind-cancer-ia-modelo",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-02",
+          "headline": "Predice la respuesta celular a fármacos",
+          "body": "El modelo de Google DeepMind superó su primera prueba de laboratorio, según Handelsblatt.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3466/3838005246_0325105ea6_b.jpg",
+            "color": "https://live.staticflickr.com/3466/3838005246_0325105ea6_b.jpg",
+            "alt": "Predice la respuesta celular a fármacos",
+            "credit": "Archivo · Argonne National Laboratory · flickr · CC BY-NC-SA",
+            "stock": true
+          },
+          "tags": [
+            "ia",
+            "cáncer",
+            "salud"
+          ],
+          "source": {
+            "name": "Handelsblatt",
+            "url": "https://www.handelsblatt.com/technik/it-internet/kuenstliche-intelligenz-googles-krebs-ki-besteht-ersten-labortest/100274291.html",
+            "lang": "de"
+          }
+        },
+        {
+          "id": "deepmind-cancer-ia-novartis",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-11-30",
+          "headline": "De 12 a 8 años por fármaco",
+          "body": "El CEO de Novartis dice que la IA no curará el cáncer en diez años, pero podría acortar el desarrollo de un fármaco de 12 a 8 años.",
+          "why": null,
+          "image": {
+            "url": "https://wp.technologyreview.com/wp-content/uploads/2026/11/math-wn2.jpg?resize=1200,600",
+            "color": "https://wp.technologyreview.com/wp-content/uploads/2026/11/math-wn2.jpg?resize=1200,600",
+            "alt": "De 12 a 8 años por fármaco",
+            "credit": "MIT Technology Review"
+          },
+          "tags": [
+            "farmacéutica"
+          ],
+          "source": {
+            "name": "MIT Technology Review",
+            "url": "https://www.technologyreview.com/2026/11/30/1150179/ai-has-helped-crack-the-no-1-problem-in-math-what-now/",
+            "lang": "en"
+          }
+        }
+      ]
+    }
+  ],
+  "suggestions": [
+    {
+      "id": "estado-nacion-desafios",
+      "category": "economia",
+      "scope": "cr",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "San Jose Costa Rica skyline",
+      "title": "Estado de la Nación: cinco desafíos que frenan la competitividad",
+      "synopsis": "El informe Estado de la Nación señala cinco desafíos estructurales que frenan la competitividad del país. El Financiero agrega que el crimen organizado gana peso en la economía. Vigilar qué propuestas del informe recoge la agenda legislativa.",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/San_Jose_Costa_Rica_Skyline%2C_December_2023.png/1280px-San_Jose_Costa_Rica_Skyline%2C_December_2023.png",
+        "color": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/San_Jose_Costa_Rica_Skyline%2C_December_2023.png/1280px-San_Jose_Costa_Rica_Skyline%2C_December_2023.png",
+        "alt": "Estado de la Nación: cinco desafíos que frenan la competitividad",
+        "credit": "Archivo · Spicypepper999 · Wikimedia Commons · CC0",
+        "stock": true
+      },
+      "snippets": [
+        {
+          "id": "estado-nacion-desafios-informe",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-01",
+          "headline": "Cinco desafíos estructurales",
+          "body": "El Estado de la Nación identifica cinco problemas de fondo que limitan la competitividad.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/40697743473_500e1a00c3_b.jpg",
+            "color": "https://live.staticflickr.com/65535/40697743473_500e1a00c3_b.jpg",
+            "alt": "Cinco desafíos estructurales",
+            "credit": "Archivo · guillermogg · flickr · CC BY-NC-SA",
+            "stock": true
+          },
+          "tags": [
+            "competitividad"
+          ],
+          "source": {
+            "name": "La República",
+            "url": null,
+            "lang": "es"
+          }
+        },
+        {
+          "id": "estado-nacion-desafios-crimen",
+          "kind": "fact",
+          "importance": 1,
+          "published": null,
+          "headline": "El crimen organizado gana peso",
+          "body": "Un podcast de El Financiero sostiene que el crimen organizado tiene un peso creciente en la economía.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/40697734203_a3a26f3f9c_b.jpg",
+            "color": "https://live.staticflickr.com/65535/40697734203_a3a26f3f9c_b.jpg",
+            "alt": "El crimen organizado gana peso",
+            "credit": "Archivo · guillermogg · flickr · CC BY-NC-SA",
+            "stock": true
+          },
+          "tags": [
+            "seguridad",
+            "economía"
+          ],
+          "source": {
+            "name": "El Financiero",
+            "url": null,
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "extraordinarias-primer-mes",
+      "category": "politica",
+      "scope": "cr",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "Costa Rica Legislative Assembly building",
+      "title": "Primer mes de extraordinarias: cinco leyes en segundo debate",
+      "synopsis": "El primer mes de sesiones extraordinarias dejó solo cinco proyectos votados en segundo debate. El Ejecutivo controla la agenda en este periodo e incluyó el referéndum de Crucitas. Vigilar qué proyectos prioriza en diciembre.",
+      "image": {
+        "url": "https://observador.cr/wp-content/uploads/2026/06/Visita-Crucitas_Presidente-Rodrigo-Chaves_Foto-Julieth-Mendez_16-7-2022-49-scaled-1.jpg.webp",
+        "color": "https://observador.cr/wp-content/uploads/2026/06/Visita-Crucitas_Presidente-Rodrigo-Chaves_Foto-Julieth-Mendez_16-7-2022-49-scaled-1.jpg.webp",
+        "alt": "Primer mes de extraordinarias: cinco leyes en segundo debate",
+        "credit": "El Observador"
+      },
+      "snippets": [
+        {
+          "id": "extraordinarias-primer-mes-cinco",
+          "kind": "number",
+          "importance": 1,
+          "published": null,
+          "headline": "Cinco proyectos aprobados",
+          "body": "Solo cinco proyectos se votaron en segundo debate durante el primer mes de extraordinarias.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/1091/747112184_04d21fb9ce_b.jpg",
+            "color": "https://live.staticflickr.com/1091/747112184_04d21fb9ce_b.jpg",
+            "alt": "Cinco proyectos aprobados",
+            "credit": "Archivo · dungodung · flickr · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "asamblea"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": null,
+            "lang": "es"
+          }
+        },
+        {
+          "id": "extraordinarias-primer-mes-crucitas",
+          "kind": "fact",
+          "importance": 1,
+          "published": null,
+          "headline": "Crucitas entra a la agenda",
+          "body": "El gobierno convocó en extraordinarias el proyecto para llevar Crucitas a referéndum.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3955/15283738440_fd37e82eeb_b.jpg",
+            "color": "https://live.staticflickr.com/3955/15283738440_fd37e82eeb_b.jpg",
+            "alt": "Crucitas entra a la agenda",
+            "credit": "Archivo · NASAKennedy · nasa · CC BY-NC",
+            "stock": true
+          },
+          "tags": [
+            "crucitas"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": "https://observador.cr/gobierno-envia-al-congreso-iniciativa-para-llevar-crucitas-a-referendum",
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pgr-vincenti",
+      "category": "politica",
+      "scope": "cr",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "Procuraduria General Costa Rica",
+      "title": "La PGR defiende un nombramiento ligado al caso Vincenti",
+      "synopsis": "La Procuraduría defiende el nombramiento de una funcionaria ligada a los cuestionamientos contra el procurador suspendido Iván Vincenti. La presidenta lo denunció penalmente y lo suspendió el 25 de noviembre. Vigilar el avance de la denuncia y quién conduce la PGR.",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Procuraduria_CR_2.JPG/1280px-Procuraduria_CR_2.JPG",
+        "color": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Procuraduria_CR_2.JPG/1280px-Procuraduria_CR_2.JPG",
+        "alt": "La PGR defiende un nombramiento ligado al caso Vincenti",
+        "credit": "Archivo · Antonio Solera · Wikimedia Commons · CC BY",
+        "stock": true
+      },
+      "snippets": [
+        {
+          "id": "pgr-vincenti-nombramiento",
+          "kind": "fact",
+          "importance": 1,
+          "published": null,
+          "headline": "PGR respalda el nombramiento",
+          "body": "La Procuraduría defiende la designación de una funcionaria vinculada a los cuestionamientos contra Vincenti.",
+          "why": null,
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Procuraduria_CR.JPG/1280px-Procuraduria_CR.JPG",
+            "color": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Procuraduria_CR.JPG/1280px-Procuraduria_CR.JPG",
+            "alt": "PGR respalda el nombramiento",
+            "credit": "Archivo · Antonio Solera · Wikimedia Commons · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "pgr"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": null,
+            "lang": "es"
+          }
+        },
+        {
+          "id": "pgr-vincenti-suspension",
+          "kind": "event",
+          "importance": 1,
+          "published": null,
+          "headline": "Suspendido el 25 de noviembre",
+          "body": "La presidenta denunció penalmente y suspendió al procurador Iván Vincenti.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3035/3001203196_c029522a48_b.jpg",
+            "color": "https://live.staticflickr.com/3035/3001203196_c029522a48_b.jpg",
+            "alt": "Suspendido el 25 de noviembre",
+            "credit": "Archivo · JetPunk.com · flickr · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "vincenti"
+          ],
+          "source": {
+            "name": "La República",
+            "url": null,
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sala-iv-rocio-alfaro",
+      "category": "politica",
+      "scope": "cr",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "Costa Rica Supreme Court building",
+      "title": "Sala IV abre caso por presunto desacato en nombramiento de Rocío Alfaro",
+      "synopsis": "La Sala IV tramitará como caso nuevo una denuncia sindical por presunto desacato del Consejo de Gobierno en el nombramiento de Rocío Alfaro. Se suma a la tensión entre el Ejecutivo y el Poder Judicial esta semana. Vigilar el plazo que la Sala fije al Consejo.",
+      "image": {
+        "url": "https://live.staticflickr.com/4851/44881487835_5063d1cff4_b.jpg",
+        "color": "https://live.staticflickr.com/4851/44881487835_5063d1cff4_b.jpg",
+        "alt": "Sala IV abre caso por presunto desacato en nombramiento de Rocío Alfaro",
+        "credit": "Archivo · WIPO | OMPI · flickr · CC BY-NC-ND",
+        "stock": true
+      },
+      "snippets": [
+        {
+          "id": "sala-iv-rocio-alfaro-denuncia",
+          "kind": "fact",
+          "importance": 1,
+          "published": null,
+          "headline": "Denuncia sindical por desacato",
+          "body": "Un sindicato acusa al Consejo de Gobierno de desacatar a la Sala en el nombramiento de Rocío Alfaro.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/4839/45070832524_673255f013_b.jpg",
+            "color": "https://live.staticflickr.com/4839/45070832524_673255f013_b.jpg",
+            "alt": "Denuncia sindical por desacato",
+            "credit": "Archivo · WIPO | OMPI · flickr · CC BY-NC-ND",
+            "stock": true
+          },
+          "tags": [
+            "sala iv"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": null,
+            "lang": "es"
+          }
+        },
+        {
+          "id": "sala-iv-rocio-alfaro-tramite",
+          "kind": "event",
+          "importance": 1,
+          "published": null,
+          "headline": "Se tramita como caso nuevo",
+          "body": "La Sala decidió abrir un expediente propio para la denuncia.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/49380029787_c1ddd55857_b.jpg",
+            "color": "https://live.staticflickr.com/65535/49380029787_c1ddd55857_b.jpg",
+            "alt": "Se tramita como caso nuevo",
+            "credit": "Archivo · HBarrison · flickr · CC BY-NC-SA",
+            "stock": true
+          },
+          "tags": [
+            "consejo de gobierno"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": null,
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "uber-didi-regulacion",
+      "category": "tecnologia",
+      "scope": "cr",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "ride hailing app smartphone car",
+      "title": "Las siete reglas del proyecto para regular Uber y DiDi",
+      "synopsis": "CRHoy resume las siete normas del proyecto de ley que busca regular las plataformas de transporte como Uber y DiDi. La regulación toca a miles de conductores y usuarios. Vigilar su trámite en comisión.",
+      "image": {
+        "url": "https://images.hoy.cr/wp-content/uploads/2026/09/Uber-Taxi-en-Costa-Rica.png",
+        "color": "https://images.hoy.cr/wp-content/uploads/2026/09/Uber-Taxi-en-Costa-Rica.png",
+        "alt": "Las siete reglas del proyecto para regular Uber y DiDi",
+        "credit": "CRHoy"
+      },
+      "snippets": [
+        {
+          "id": "uber-didi-regulacion-normas",
+          "kind": "number",
+          "importance": 1,
+          "published": null,
+          "headline": "Siete normas clave",
+          "body": "El proyecto establece siete reglas para el servicio de transporte por plataformas.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/5794/23554207726_86bcbcc4d2_b.jpg",
+            "color": "https://live.staticflickr.com/5794/23554207726_86bcbcc4d2_b.jpg",
+            "alt": "Siete normas clave",
+            "credit": "Archivo · Majiscup Paper Cup 紙コップ美術館 · flickr · CC BY-NC-ND",
+            "stock": true
+          },
+          "tags": [
+            "plataformas",
+            "transporte"
+          ],
+          "source": {
+            "name": "CRHoy",
+            "url": "https://crhoy.com/nacionales/siete-normas-del-proyecto-que-pretende-regular-el-servicio-de-uber-o-didi",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "uber-didi-regulacion-alcance",
+          "kind": "fact",
+          "importance": 1,
+          "published": null,
+          "headline": "Uber y DiDi, en la mira",
+          "body": "La iniciativa busca dar un marco legal al servicio que prestan estas aplicaciones.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/5666/23081609439_987ac0de1d_b.jpg",
+            "color": "https://live.staticflickr.com/5666/23081609439_987ac0de1d_b.jpg",
+            "alt": "Uber y DiDi, en la mira",
+            "credit": "Archivo · sybersquad · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "uber",
+            "didi"
+          ],
+          "source": {
+            "name": "CRHoy",
+            "url": "https://crhoy.com/nacionales/siete-normas-del-proyecto-que-pretende-regular-el-servicio-de-uber-o-didi",
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "diesel-diciembre",
+      "category": "construccion",
+      "scope": "cr",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "diesel pump gas station",
+      "title": "El diésel costaría más que las gasolinas en diciembre",
+      "synopsis": "Aresep propone bajar el diésel apenas ¢9 por litro en diciembre, por lo que pasaría a costar más que las gasolinas. Para maquinaria y fletes es la rebaja que menos alivia. Vigilar la fijación final de Aresep.",
+      "image": {
+        "url": "https://live.staticflickr.com/5109/5671314402_9b456ac95e_b.jpg",
+        "color": "https://live.staticflickr.com/5109/5671314402_9b456ac95e_b.jpg",
+        "alt": "El diésel costaría más que las gasolinas en diciembre",
+        "credit": "Archivo · Grand Canyon NPS · flickr · CC BY",
+        "stock": true
+      },
+      "snippets": [
+        {
+          "id": "diesel-diciembre-rebaja",
+          "kind": "number",
+          "importance": 2,
+          "published": null,
+          "headline": "Rebaja de ¢9 por litro",
+          "body": "Es la propuesta de Aresep para el diésel en diciembre.",
+          "why": "El diésel mueve maquinaria pesada y camiones de carga.",
+          "image": {
+            "url": "https://live.staticflickr.com/5350/6944743088_0b3b75c97c_b.jpg",
+            "color": "https://live.staticflickr.com/5350/6944743088_0b3b75c97c_b.jpg",
+            "alt": "Rebaja de ¢9 por litro",
+            "credit": "Archivo · alicethewhale · flickr · CC BY-NC-SA",
+            "stock": true
+          },
+          "tags": [
+            "aresep",
+            "combustibles"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": null,
+            "lang": "es"
+          }
+        },
+        {
+          "id": "diesel-diciembre-gasolinas",
+          "kind": "fact",
+          "importance": 1,
+          "published": null,
+          "headline": "Más caro que las gasolinas",
+          "body": "Con esa rebaja menor, el diésel superaría el precio de las gasolinas.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/5028/5670746057_f389f6cec9_b.jpg",
+            "color": "https://live.staticflickr.com/5028/5670746057_f389f6cec9_b.jpg",
+            "alt": "Más caro que las gasolinas",
+            "credit": "Archivo · Grand Canyon NPS · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "diésel"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": null,
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "requisitos-financieros-2027",
+      "category": "negocios",
+      "scope": "cr",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "accountant office financial documents",
+      "title": "Siete requisitos financieros para empresas desde enero de 2027",
+      "synopsis": "El Financiero lista siete requisitos financieros que las empresas deberán cumplir desde enero de 2027, y Hacienda cambia sus notificaciones. Toca a contabilidad y cumplimiento de cualquier empresa. Revisar la lista antes del cierre fiscal.",
+      "image": {
+        "url": "https://live.staticflickr.com/5268/5856725357_8e7ba685c8_b.jpg",
+        "color": "https://live.staticflickr.com/5268/5856725357_8e7ba685c8_b.jpg",
+        "alt": "Siete requisitos financieros para empresas desde enero de 2027",
+        "credit": "Archivo · Images_of_Money · flickr · CC BY",
+        "stock": true
+      },
+      "snippets": [
+        {
+          "id": "requisitos-financieros-2027-lista",
+          "kind": "number",
+          "importance": 1,
+          "published": null,
+          "headline": "Siete requisitos nuevos",
+          "body": "Las empresas deben cumplir siete requisitos financieros a partir de enero de 2027.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/4103/5068187854_42401bc31f_b.jpg",
+            "color": "https://live.staticflickr.com/4103/5068187854_42401bc31f_b.jpg",
+            "alt": "Siete requisitos nuevos",
+            "credit": "Archivo · Minibe09 · flickr · CC BY-NC",
+            "stock": true
+          },
+          "tags": [
+            "cumplimiento",
+            "empresas"
+          ],
+          "source": {
+            "name": "El Financiero",
+            "url": null,
+            "lang": "es"
+          }
+        },
+        {
+          "id": "requisitos-financieros-2027-hacienda",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-24",
+          "headline": "Cambian las notificaciones de Hacienda",
+          "body": "Hacienda modifica la forma de notificar a los contribuyentes.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/4150/4964468959_ba2035875f_b.jpg",
+            "color": "https://live.staticflickr.com/4150/4964468959_ba2035875f_b.jpg",
+            "alt": "Cambian las notificaciones de Hacienda",
+            "credit": "Archivo · 666isMONEY ☮ ♥ & ☠ · flickr · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "hacienda"
+          ],
+          "source": {
+            "name": "La República",
+            "url": null,
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pollen-keepers-alas",
+      "category": "buenas",
+      "scope": "cr",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "honey jars beekeeper Costa Rica",
+      "title": "Pollen Keepers gana Emprendedora ALAS con miel rastreable",
+      "synopsis": "El emprendimiento Pollen Keepers ganó el concurso Emprendedora ALAS con miel cuyo origen se puede rastrear. Es una apuesta por trazabilidad en un producto agrícola de alto valor. Vigilar si escala a exportación.",
+      "image": {
+        "url": "https://live.staticflickr.com/44/402233062_89024b13ce_b.jpg",
+        "color": "https://live.staticflickr.com/44/402233062_89024b13ce_b.jpg",
+        "alt": "Pollen Keepers gana Emprendedora ALAS con miel rastreable",
+        "credit": "Archivo · thombo2 · flickr · CC BY-NC-SA",
+        "stock": true
+      },
+      "snippets": [
+        {
+          "id": "pollen-keepers-alas-premio",
+          "kind": "event",
+          "importance": 1,
+          "published": null,
+          "headline": "Gana Emprendedora ALAS",
+          "body": "Pollen Keepers se llevó el concurso de emprendimiento femenino.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/97/266102702_72a24f3dac_b.jpg",
+            "color": "https://live.staticflickr.com/97/266102702_72a24f3dac_b.jpg",
+            "alt": "Gana Emprendedora ALAS",
+            "credit": "Archivo · denetsnuff · flickr · CC BY-NC-ND",
+            "stock": true
+          },
+          "tags": [
+            "emprendimiento"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": null,
+            "lang": "es"
+          }
+        },
+        {
+          "id": "pollen-keepers-alas-miel",
+          "kind": "fact",
+          "importance": 1,
+          "published": null,
+          "headline": "Miel con origen rastreable",
+          "body": "La propuesta permite conocer de dónde viene cada producto.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/2639/3790350505_a54ddc8a11_b.jpg",
+            "color": "https://live.staticflickr.com/2639/3790350505_a54ddc8a11_b.jpg",
+            "alt": "Miel con origen rastreable",
+            "credit": "Archivo · Nickodemo · flickr · CC BY-NC-ND",
+            "stock": true
+          },
+          "tags": [
+            "miel",
+            "trazabilidad"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": null,
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "aranceles-seccion-301",
+      "category": "geopolitica",
+      "scope": "mundo",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "shipping containers port cranes",
+      "title": "EE. UU. propone aranceles a China, la UE y otras 12 economías",
+      "synopsis": "EE. UU. propone nuevos aranceles por exceso de capacidad industrial, con base en la Sección 301, luego de que la Corte Suprema limitara el uso de la ley IEEPA. Las cifras difieren entre fuentes y deben confirmarse en el aviso oficial. Vigilar las audiencias: pedidos al 7/12, comentarios al 30/12 y audiencia pública el 14/1/2027.",
+      "image": {
+        "url": "https://www.forvismazars.us/getmedia/c93453bb-18c8-44d6-a2bf-b524e8538735/868348942-landscape-large.jpg?width=1920&height=1080&ext=.jpg",
+        "color": "https://www.forvismazars.us/getmedia/c93453bb-18c8-44d6-a2bf-b524e8538735/868348942-landscape-large.jpg?width=1920&height=1080&ext=.jpg",
+        "alt": "EE. UU. propone aranceles a China, la UE y otras 12 economías",
+        "credit": "Forvis Mazars"
+      },
+      "snippets": [
+        {
+          "id": "aranceles-seccion-301-propuesta",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-12-01",
+          "headline": "Hasta 40 % para China",
+          "body": "Una fuente habla de hasta 40 % para China y de 20 % a 35 % para los demás; otra, de hasta 20 % adicional. Las cifras no coinciden.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/2455/3539418255_abbc3f0396_b.jpg",
+            "color": "https://live.staticflickr.com/2455/3539418255_abbc3f0396_b.jpg",
+            "alt": "Hasta 40 % para China",
+            "credit": "Archivo · wirralwater · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "aranceles",
+            "comercio"
+          ],
+          "source": {
+            "name": "Forvis Mazars",
+            "url": "https://www.forvismazars.us/forsights/2026/12/from-the-hill-december-1-2026",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "aranceles-seccion-301-plazos",
+          "kind": "event",
+          "importance": 1,
+          "published": "2026-11-25",
+          "headline": "Audiencia pública el 14 de enero",
+          "body": "El 7/12 vence el plazo para pedir audiencia y el 30/12 el de comentarios escritos.",
+          "why": null,
+          "image": {
+            "url": "https://worldwidelogisticsltd.com/wp-content/uploads/2026/11/us-china-trade-measures-january-2027-1.jpg",
+            "color": "https://worldwidelogisticsltd.com/wp-content/uploads/2026/11/us-china-trade-measures-january-2027-1.jpg",
+            "alt": "Audiencia pública el 14 de enero",
+            "credit": "Worldwide Logistics"
+          },
+          "tags": [
+            "sección 301"
+          ],
+          "source": {
+            "name": "Worldwide Logistics",
+            "url": "https://worldwidelogisticsltd.com/2026/11/25/us-tariff-proposals-china-eu-november-2026/",
+            "lang": "en"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bce-tasas-diciembre",
+      "category": "mundo",
+      "scope": "mundo",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "European Central Bank Frankfurt tower",
+      "title": "El BCE subiría tasas el 17 de diciembre",
+      "synopsis": "Las actas de octubre del BCE ya veían inevitable una subida, y se espera que la tasa de depósito pase de 2,50 % a 2,75 % el 17 de diciembre. La inflación de la eurozona fue de 4,0 % en octubre, empujada por la energía. Vigilar la decisión y el tono sobre 2027.",
+      "image": {
+        "url": "https://generalassets.eu/assets/img/og/ecb-decision-december-2026-en.jpg",
+        "color": "https://generalassets.eu/assets/img/og/ecb-decision-december-2026-en.jpg",
+        "alt": "El BCE subiría tasas el 17 de diciembre",
+        "credit": "General Assets"
+      },
+      "snippets": [
+        {
+          "id": "bce-tasas-diciembre-tasa",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-11-30",
+          "headline": "De 2,50 % a 2,75 %",
+          "body": "El mercado espera ese aumento de la tasa de depósito.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8679/16114265110_d3a8af12d3_b.jpg",
+            "color": "https://live.staticflickr.com/8679/16114265110_d3a8af12d3_b.jpg",
+            "alt": "De 2,50 % a 2,75 %",
+            "credit": "Archivo · Dinu Dominic Manns · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "bce",
+            "tasas"
+          ],
+          "source": {
+            "name": "General Assets",
+            "url": "https://generalassets.eu/insights/ecb-decision-december-2026",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "bce-tasas-diciembre-inflacion",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-11-27",
+          "headline": "Inflación de 4,0 %",
+          "body": "La inflación de la eurozona llegó a 4,0 % en octubre por los precios de la energía.",
+          "why": null,
+          "image": {
+            "url": "https://www.eunews.it/wp-content/uploads/2023/09/Imagoeconomica_375702-1024x768.jpg",
+            "color": "https://www.eunews.it/wp-content/uploads/2023/09/Imagoeconomica_375702-1024x768.jpg",
+            "alt": "Inflación de 4,0 %",
+            "credit": "Eunews"
+          },
+          "tags": [
+            "inflación",
+            "eurozona"
+          ],
+          "source": {
+            "name": "Eunews",
+            "url": "https://www.eunews.it/en/2026/11/27/the-ecb-set-to-raise-interest-rates-in-december/",
+            "lang": "en"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bmw-multa-aranceles",
+      "category": "mundo",
+      "scope": "mundo",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "BMW car factory",
+      "title": "BMW paga casi US$24 millones por evadir aranceles en EE. UU.",
+      "synopsis": "BMW pagará casi US$24 millones a la justicia estadounidense por declarar México como origen de piezas con aluminio chino. Muestra que EE. UU. persigue el origen real de los insumos. Relevante para quien exporta a ese mercado con componentes de terceros países.",
+      "image": {
+        "url": "https://images.handelsblatt.com/m0w3XHRXSeZV/cover/6000/3375/0/0/320/305/0.5/0.5/produktionsvorstand-milan-nedeljkovic-im-neuen-bmw-group-werk-in-debrecen-ungarn.-09-2025.jpg",
+        "color": "https://images.handelsblatt.com/m0w3XHRXSeZV/cover/6000/3375/0/0/320/305/0.5/0.5/produktionsvorstand-milan-nedeljkovic-im-neuen-bmw-group-werk-in-debrecen-ungarn.-09-2025.jpg",
+        "alt": "BMW paga casi US$24 millones por evadir aranceles en EE. UU.",
+        "credit": "Handelsblatt"
+      },
+      "snippets": [
+        {
+          "id": "bmw-multa-aranceles-monto",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-12-02",
+          "headline": "Casi US$24 millones",
+          "body": "Es el monto que BMW paga al Departamento de Justicia.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/5552/14927443766_8844fe6d96_b.jpg",
+            "color": "https://live.staticflickr.com/5552/14927443766_8844fe6d96_b.jpg",
+            "alt": "Casi US$24 millones",
+            "credit": "Archivo · Neil. Moralee · flickr · CC BY-NC-ND",
+            "stock": true
+          },
+          "tags": [
+            "bmw",
+            "aranceles"
+          ],
+          "source": {
+            "name": "Handelsblatt",
+            "url": "https://www.handelsblatt.com/mobilitaet/motor/autobauer-us-justizministerium-bmw-zahlt-knapp-24-millionen-dollar-strafe-wegen-umgangener-zoelle/100274285.html",
+            "lang": "de"
+          }
+        },
+        {
+          "id": "bmw-multa-aranceles-origen",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-02",
+          "headline": "Aluminio chino no declarado",
+          "body": "Declaró México como origen de piezas sin informar que contenían aluminio chino.",
+          "why": "Las reglas de origen pesan tanto como la tarifa.",
+          "image": {
+            "url": "https://live.staticflickr.com/8258/8612001823_ef2d558f8e_b.jpg",
+            "color": "https://live.staticflickr.com/8258/8612001823_ef2d558f8e_b.jpg",
+            "alt": "Aluminio chino no declarado",
+            "credit": "Archivo · antonychammond · flickr · CC BY-NC-SA",
+            "stock": true
+          },
+          "tags": [
+            "reglas de origen"
+          ],
+          "source": {
+            "name": "Handelsblatt",
+            "url": "https://www.handelsblatt.com/mobilitaet/motor/autobauer-us-justizministerium-bmw-zahlt-knapp-24-millionen-dollar-strafe-wegen-umgangener-zoelle/100274285.html",
+            "lang": "de"
+          }
+        }
+      ]
+    },
+    {
+      "id": "india-crecimiento-modi",
+      "category": "geopolitica",
+      "scope": "mundo",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "Narendra Modi speech",
+      "title": "India crece 7,9 %, pero Modi culpa a las empresas por el empleo",
+      "synopsis": "La economía india creció 7,9 %, pero el primer ministro Narendra Modi criticó a la industria por no generar suficiente empleo. El auge no se traduce en puestos de trabajo. Vigilar si el gobierno presiona con nuevas políticas industriales.",
+      "image": {
+        "url": "https://images.handelsblatt.com/vrxAwSJz8TaR/cover/4366/2456/0/0/228/227/0.5/0.5/indias-prime-minister-narendra-modi-speaks-during-the-meeting-of-the-leaders-of-the-quad-in-manila.jpg",
+        "color": "https://images.handelsblatt.com/vrxAwSJz8TaR/cover/4366/2456/0/0/228/227/0.5/0.5/indias-prime-minister-narendra-modi-speaks-during-the-meeting-of-the-leaders-of-the-quad-in-manila.jpg",
+        "alt": "India crece 7,9 %, pero Modi culpa a las empresas por el empleo",
+        "credit": "Handelsblatt"
+      },
+      "snippets": [
+        {
+          "id": "india-crecimiento-modi-pib",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-12-02",
+          "headline": "Crecimiento de 7,9 %",
+          "body": "India mantiene uno de los ritmos más altos entre las grandes economías.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7383/11914916054_4f5244e448_b.jpg",
+            "color": "https://live.staticflickr.com/7383/11914916054_4f5244e448_b.jpg",
+            "alt": "Crecimiento de 7,9 %",
+            "credit": "Archivo · joegoauk73 · flickr · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "india",
+            "pib"
+          ],
+          "source": {
+            "name": "Handelsblatt",
+            "url": "https://www.handelsblatt.com/politik/international/indien-die-wirtschaft-boomt-dennoch-kritisiert-premier-modi-die-industrie/100273970.html",
+            "lang": "de"
+          }
+        },
+        {
+          "id": "india-crecimiento-modi-critica",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-02",
+          "headline": "Modi critica a la industria",
+          "body": "El primer ministro culpa a las empresas por la falta de empleo.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3749/14070309447_d99e87b07c_b.jpg",
+            "color": "https://live.staticflickr.com/3749/14070309447_d99e87b07c_b.jpg",
+            "alt": "Modi critica a la industria",
+            "credit": "Archivo · joegoauk73 · flickr · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "empleo"
+          ],
+          "source": {
+            "name": "Handelsblatt",
+            "url": "https://www.handelsblatt.com/politik/international/indien-die-wirtschaft-boomt-dennoch-kritisiert-premier-modi-die-industrie/100273970.html",
+            "lang": "de"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ucrania-ataque-kiev",
+      "category": "geopolitica",
+      "scope": "mundo",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "Kyiv air raid damage",
+      "title": "Ataque ruso sobre Kiev deja cinco muertos",
+      "synopsis": "Un ataque ruso con cuatro misiles balísticos y 36 de crucero dejó cinco muertos y decenas de heridos en Kiev, según Zelenski. El Kremlin espera otra ronda de conversaciones con Ucrania y EE. UU. antes de fin de año, sin fecha. Vigilar si se concreta la ronda.",
+      "image": {
+        "url": "https://images.handelsblatt.com/QbYWW9lrQGg0/cover/1280/720/0/0/0/0/0.5/0.5/.jpg",
+        "color": "https://images.handelsblatt.com/QbYWW9lrQGg0/cover/1280/720/0/0/0/0/0.5/0.5/.jpg",
+        "alt": "Ataque ruso sobre Kiev deja cinco muertos",
+        "credit": "Handelsblatt"
+      },
+      "snippets": [
+        {
+          "id": "ucrania-ataque-kiev-ataque",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-12-02",
+          "headline": "40 misiles y cinco muertos",
+          "body": "Rusia usó cuatro misiles balísticos y 36 de crucero, según Zelenski.",
+          "why": null,
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/6/65/Kyiv_Metro_during_air_alert%2C_2023-12-29_%2803%29.jpg",
+            "color": "https://upload.wikimedia.org/wikipedia/commons/6/65/Kyiv_Metro_during_air_alert%2C_2023-12-29_%2803%29.jpg",
+            "alt": "40 misiles y cinco muertos",
+            "credit": "Archivo · Kyiv City State Administration · Wikimedia Commons · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "ucrania",
+            "rusia"
+          ],
+          "source": {
+            "name": "Handelsblatt",
+            "url": "https://www.handelsblatt.com/video/politik/fuenf-tote-und-dutzende-verletzte-nach-russischen-angriffen-auf-kiew/100274218.html",
+            "lang": "de"
+          }
+        },
+        {
+          "id": "ucrania-ataque-kiev-dialogo",
+          "kind": "event",
+          "importance": 1,
+          "published": "2026-11-30",
+          "headline": "Nueva ronda antes de fin de año",
+          "body": "Moscú espera conversaciones entre Ucrania, EE. UU. y Rusia antes de que termine el año, aún sin fecha.",
+          "why": null,
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Shelter_in_a_metro_station_during_Russian_invasion%2C_Kyiv%2C_15_March_2022.jpg/1280px-Shelter_in_a_metro_station_during_Russian_invasion%2C_Kyiv%2C_15_March_2022.jpg",
+            "color": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Shelter_in_a_metro_station_during_Russian_invasion%2C_Kyiv%2C_15_March_2022.jpg/1280px-Shelter_in_a_metro_station_during_Russian_invasion%2C_Kyiv%2C_15_March_2022.jpg",
+            "alt": "Nueva ronda antes de fin de año",
+            "credit": "Archivo · Kyiv City State Administration · Wikimedia Commons · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "negociación"
+          ],
+          "source": {
+            "name": "New Voice of Ukraine",
+            "url": "https://english.nv.ua/nation/ukraine-us-russia-peace-talks-moscow-expects-new-round-by-year-end-50663696.html",
+            "lang": "en"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ia-hipotesis-riemann",
+      "category": "tecnologia",
+      "scope": "mundo",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "mathematician chalkboard equations",
+      "title": "La IA ayudó a resolver la hipótesis de Riemann",
+      "synopsis": "Levent Alpöge, matemático de Anthropic, usó Claude para resolver la hipótesis de Riemann, el problema abierto más famoso de las matemáticas. Timothy Gowers lo llamó un momento asombroso. Vigilar la verificación formal de la comunidad matemática.",
+      "image": {
+        "url": "https://wp.technologyreview.com/wp-content/uploads/2026/11/math-wn2.jpg?resize=1200,600",
+        "color": "https://wp.technologyreview.com/wp-content/uploads/2026/11/math-wn2.jpg?resize=1200,600",
+        "alt": "La IA ayudó a resolver la hipótesis de Riemann",
+        "credit": "MIT Technology Review"
+      },
+      "snippets": [
+        {
+          "id": "ia-hipotesis-riemann-claude",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-30",
+          "headline": "Claude como herramienta",
+          "body": "Alpöge usó el modelo de Anthropic para atacar la hipótesis.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/1528/26485820550_c5d24b1ce2_b.jpg",
+            "color": "https://live.staticflickr.com/1528/26485820550_c5d24b1ce2_b.jpg",
+            "alt": "Claude como herramienta",
+            "credit": "Archivo · pixbymaia · flickr · CC BY-NC-ND",
+            "stock": true
+          },
+          "tags": [
+            "ia",
+            "matemáticas"
+          ],
+          "source": {
+            "name": "MIT Technology Review",
+            "url": "https://www.technologyreview.com/2026/11/30/1150179/ai-has-helped-crack-the-no-1-problem-in-math-what-now/",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "ia-hipotesis-riemann-gowers",
+          "kind": "quote",
+          "importance": 1,
+          "published": "2026-11-30",
+          "headline": "\"Un momento asombroso\"",
+          "body": "El medallista Fields Timothy Gowers lo calificó de \"un momento asombroso en la historia de las matemáticas\".",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/5299/5409215817_1f894295b7_b.jpg",
+            "color": "https://live.staticflickr.com/5299/5409215817_1f894295b7_b.jpg",
+            "alt": "\"Un momento asombroso\"",
+            "credit": "Archivo · pixbymaia · flickr · CC BY-NC-SA",
+            "stock": true
+          },
+          "tags": [
+            "riemann"
+          ],
+          "source": {
+            "name": "MIT Technology Review",
+            "url": "https://www.technologyreview.com/2026/11/30/1150179/ai-has-helped-crack-the-no-1-problem-in-math-what-now/",
+            "lang": "en"
+          }
+        }
+      ]
+    },
+    {
+      "id": "alemania-jubilacion-63",
+      "category": "geopolitica",
+      "scope": "mundo",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "Bundestag Berlin",
+      "title": "Alemania pacta reformar la jubilación a los 63",
+      "synopsis": "La Unión y el SPD acordaron un compromiso para reformar la llamada jubilación a los 63, y los economistas lo critican. Llega mientras la industria alemana pierde competitividad. Vigilar el costo fiscal de la reforma.",
+      "image": {
+        "url": "https://images.handelsblatt.com/j-ylXYBQ453C/cover/2560/1440/0/0/0/0/0.5/0.5/rente-einigung.jpg",
+        "color": "https://images.handelsblatt.com/j-ylXYBQ453C/cover/2560/1440/0/0/0/0/0.5/0.5/rente-einigung.jpg",
+        "alt": "Alemania pacta reformar la jubilación a los 63",
+        "credit": "Handelsblatt"
+      },
+      "snippets": [
+        {
+          "id": "alemania-jubilacion-63-pacto",
+          "kind": "event",
+          "importance": 1,
+          "published": "2026-12-01",
+          "headline": "Compromiso entre la Unión y el SPD",
+          "body": "La coalición de gobierno acordó cambios a la jubilación anticipada a los 63 años.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/2906/14315534191_0737f3446a_b.jpg",
+            "color": "https://live.staticflickr.com/2906/14315534191_0737f3446a_b.jpg",
+            "alt": "Compromiso entre la Unión y el SPD",
+            "credit": "Archivo · e'lemint · flickr · CC BY-NC-SA",
+            "stock": true
+          },
+          "tags": [
+            "alemania",
+            "pensiones"
+          ],
+          "source": {
+            "name": "Handelsblatt",
+            "url": "https://www.handelsblatt.com/politik/deutschland/rente-union-und-spd-einigen-sich-auf-kompromiss-bei-rente-mit-63/100274052.html",
+            "lang": "de"
+          }
+        },
+        {
+          "id": "alemania-jubilacion-63-critica",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-01",
+          "headline": "Críticas de economistas",
+          "body": "Los economistas cuestionan el acuerdo alcanzado.",
+          "why": null,
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Bundestag%2C_Berlin_%28Ank_Kumar%29_13.jpg/1280px-Bundestag%2C_Berlin_%28Ank_Kumar%29_13.jpg",
+            "color": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Bundestag%2C_Berlin_%28Ank_Kumar%29_13.jpg/1280px-Bundestag%2C_Berlin_%28Ank_Kumar%29_13.jpg",
+            "alt": "Críticas de economistas",
+            "credit": "Archivo · Ank Kumar · Wikimedia Commons · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "reforma"
+          ],
+          "source": {
+            "name": "Handelsblatt",
+            "url": "https://www.handelsblatt.com/politik/deutschland/rente-union-und-spd-einigen-sich-auf-kompromiss-bei-rente-mit-63/100274052.html",
+            "lang": "de"
+          }
+        }
+      ]
+    }
+  ]
+}
