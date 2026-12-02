@@ -40,6 +40,12 @@
           "name": "MAQ02",
           "description": "Una mezcladora autocargable como ítem de un inventario de PS2: girala, cargala y mezclala",
           "code": "app/(maq02)/kit/maq02"
+        },
+        {
+          "slug": "eukaryote",
+          "name": "Eukaryote",
+          "description": "Ensayo: el filtro de Fermi está atrás, en la eucariogénesis, con una línea de tiempo del Big Bang a hoy",
+          "code": "app/(eukaryote)/kit/eukaryote"
         }
       ]
     },
