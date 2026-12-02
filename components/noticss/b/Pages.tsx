@@ -297,7 +297,7 @@ const END_CLIP = `inset(0 round 0 0 ${RU}px ${RU}px)`;
  * end, as between storylines) or a tap on the ring goes there. Like the black
  * between a storyline's cards, with more room: a screen instead of 120 px.
  * Going back past Titulares, the paper rounds to the last section through
- * the same black, shown vertically (PaperB, "round").
+ * the same black, coming in from the left (PaperB, "round").
  */
 export function SectionEnd({
   next,
@@ -310,18 +310,21 @@ export function SectionEnd({
   next: SectionNext;
   h: number | string;
   onNext?: () => void;
-  /** Over the name; by default "Siguiente sección" (or "De vuelta al principio"). */
+  /** Over the name; by default "Siguiente sección" (or, past the last section, "Fin de la edición"). */
   label?: string;
   /** Under the ring: what the second move is. */
   cue?: string;
   /** Which way the next section comes from. */
-  arrow?: "down" | "up";
+  arrow?: "down" | "left" | "right";
 }) {
   return (
     <div data-section-end className="flex flex-col items-center justify-center bg-black px-8 text-center text-night-ink" style={{ height: h }}>
-      <p className="mono text-night-soft">{label ?? (next.round ? "De vuelta al principio" : "Siguiente sección")}</p>
+      <p className="mono text-night-soft">{label ?? (next.round ? "Fin de la edición" : "Siguiente sección")}</p>
       <SectionTitle name={next.name} className="mt-3 w-full font-display text-[56px] leading-[0.95] tracking-[-0.02em]" />
-      {next.lead ? <p className="mt-4 max-w-[28ch] text-[17px] italic leading-[1.3] text-night-soft">{next.lead}</p> : null}
+      {/* Its lead story: two lines at most, balanced, never broken by a hyphen. */}
+      {next.lead ? (
+        <p className="mt-4 line-clamp-2 max-w-[30ch] text-[17px] italic leading-[1.3] text-night-soft [hyphens:manual] [text-wrap:balance]">{next.lead}</p>
+      ) : null}
       <button
         type="button"
         aria-label={`Ir a ${next.name}`}

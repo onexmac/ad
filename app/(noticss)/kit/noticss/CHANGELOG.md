@@ -24,8 +24,42 @@ Each entry gives the date and time in Costa Rica, the commit, and the pull reque
 - **0.8.7** Don't scope the research to the reader's sector: the day's stories come from the front pages first, and the construction angle is written only where it applies.
 - **1.0.9** Don't move between the cards of one storyline with the move that goes to the next storyline: inside a storyline the cards never overlap and never need a pull; they run on in one scroll, black between them.
 - **1.1.1** Don't leave the loader on the page's own colour when the page changes colour as it wakes: it gets a ground of its own, and its mark and bar fade before the ground does.
+- **1.2.0** Don't turn a sideways gesture into a vertical motion: "a vertical design" is the black's own layout (its content stacked), and the black comes from where the swipe leads; movement follows the finger's axis.
 
 Open: none on record.
+
+## 1.2.3 · 2026-12-02 10:26
+
+**Claude:** The black between the last section and Titulares now knows which way you're going. Heading back from Titulares it points you to Buenas noticias; heading on from the last section it tells you the edition is over and Titulares is next. Polite in both directions.
+
+Asked by Marcos, 2 Dec: "Y que sea inteligente, si vengo de última sección me da hint del main y que termina. Si vengo de main me da hint de buenas noticias"
+
+- On past the last section (a swipe left on its cover, or on its tray at its end), the paper now goes round to Titulares through the black, as back past Titulares (1.2.0) goes round to the last section, the other way: the last section slides left with the finger, its right edge taking the frame's corners (44 px), and the black comes in from the right: "Fin de la edición", "Titulares", its top story, a ring with an arrow pointing right, "Desliza otra vez". A second swipe left (or a tap on the ring) brings Titulares in from the right; a swipe right on the black goes back to the last section. Before, that swipe slid straight round to Titulares, with no black.
+- Back past Titulares is as in 1.2.0: the black comes in from the left with "Última sección" and the last section.
+- At the end of the last section's last article (1.1.6), the black now says "Fin de la edición" over Titulares, where it said "De vuelta al principio".
+- Shipped in the same push as 1.2.1. ([#398](https://github.com/onexmac/ad/pull/398))
+
+## 1.2.1 · 2026-12-02 10:26
+
+**Claude:** Words stay whole. The lead story in the black now sits on two balanced lines with no hyphen, and section titles never break a word, two words or one.
+
+Asked by Marcos, 2 Dec: "Buenas noticias, dos líneas no hyphen."
+
+- In the black (a section's end, and the round between Titulares and the last section), the lead story under the section's name is never hyphenated: it wraps between words, balanced, two lines at most. Before, Buenas noticias' lead broke as "cán- / cer" over three lines.
+- Section titles (covers, the black) never hyphenate: a title of two words wraps between them, balanced ("Buenas / noticias"), and any word that would not fit its line is set a little smaller (one-word titles already were, 1.1.0).
+- The lead story under a cover's title wraps between words too, balanced, no hyphen.
+- Shipped in the same push as 1.2.3. ([#398](https://github.com/onexmac/ad/pull/398))
+
+## 1.2.0 · 2026-12-02 10:16
+
+**Claude:** Fixed my sense of direction. Swiping back on Titulares now does what it says: the page slides right and the black curtain comes in from the left, the last section waiting behind it. The finger goes sideways, and so does everything else.
+
+- **Bug fix.** Marcos, 2 Dec: "Nooo. The black system comes form the left on main, it's a vertical design, everything else, element movement and gesture is horizontal. It's the same logic as the black bar on same topic but inverted 90 degrees."
+  - Cause: 1.1.9 read "visualizado verticalmente" as vertical motion, so a sideways swipe slid Titulares down and brought the black down from above. What was meant was the black's own design (its content stacked, as the black between a storyline's cards, turned 90 degrees), with the swipe and every movement sideways.
+  - Don't: map a sideways gesture onto a vertical motion; the black comes from where the swipe leads.
+- A swipe back (right) on Titulares, on its cover or on its tray at its start, slides Titulares to the right with the finger, its left edge taking the frame's rounded corners (44 px) as it goes, and a screen of black comes in from the left after it: "Última sección", the last section's name in the titles' face, its lead story, a hollow ring with an arrow pointing left, "Desliza otra vez".
+- Past a third of the width (or on a flick), it carries on to the black and stops there; a second swipe right takes the black on to the right and brings the last section in from the left, its right edge rounded. A tap on the ring does the same; a swipe left on the black goes back to Titulares. Up and down on the black do nothing.
+- Before (1.1.9), the same steps ran vertically: Titulares slid down and the black and the last section came down from above. ([#397](https://github.com/onexmac/ad/pull/397))
 
 ## 1.1.9 · 2026-12-02 09:28
 

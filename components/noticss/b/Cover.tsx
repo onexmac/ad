@@ -81,7 +81,7 @@ export function Cover({
       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,.55)_0%,rgba(0,0,0,.05)_32%,rgba(0,0,0,.1)_45%,rgba(0,0,0,.82)_62%,rgba(0,0,0,.92)_100%)]" />
       <div className="absolute inset-x-0 top-[calc(54px+var(--sat))] px-5">
         <SectionTitle name={section.name} className="font-display text-[19vw] leading-[0.9] tracking-[-0.02em] min-[520px]:text-[98px]" />
-        {lead ? <p className="mt-4 max-w-[30ch] text-[21px] leading-[1.18]">{lead.title}</p> : null}
+        {lead ? <p className="mt-4 max-w-[30ch] text-[21px] leading-[1.18] [hyphens:manual] [text-wrap:balance]">{lead.title}</p> : null}
         {lead?.image?.credit ? <p className="mt-2 text-[12px] italic text-paper/60">Foto: {lead.image.credit}</p> : null}
       </div>
       <SectionLabel name={section.name} sub={`${section.cards.length} páginas`} index={index} count={count} />
@@ -178,17 +178,17 @@ function CoverPhoto({ image, photoX, filter }: { image: { src: string; alt: stri
 }
 
 /**
- * A section's title, in the display cut (near the wordmark). A one-word title
- * stays one word, as the wordmark does: never broken by a hyphen, it is set a
- * little smaller when it would not fit ("Construcción", "Geopolítica"). Titles
- * of two words wrap between them.
+ * A section's title, in the display cut (near the wordmark). Never broken by a
+ * hyphen, as the wordmark is not: a one-word title stays on one line, and one
+ * of two words wraps between them ("Buenas / noticias"); either is set a
+ * little smaller when a word would not fit its line ("Construcción").
  */
 export function SectionTitle({ name, className }: { name: string; className: string }) {
   const el = useRef<HTMLHeadingElement>(null);
   const one = !/\s/.test(name.trim());
   useLayoutEffect(() => {
     const h = el.current;
-    if (!h || !one) return;
+    if (!h) return;
     const fit = () => {
       h.style.fontSize = "";
       const need = h.scrollWidth;
@@ -203,7 +203,7 @@ export function SectionTitle({ name, className }: { name: string; className: str
     return () => ro.disconnect();
   }, [name, one]);
   return (
-    <h2 ref={el} className={`${className} ${one ? "whitespace-nowrap [hyphens:manual]" : ""}`}>
+    <h2 ref={el} className={`${className} [hyphens:manual] ${one ? "whitespace-nowrap" : "[text-wrap:balance]"}`}>
       {name}
     </h2>
   );
