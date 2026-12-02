@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef, type ReactNode } from "react";
 import { motion, type MotionValue } from "motion/react";
 import { slotName, type Edition } from "@/data/noticss/types";
 import { dayMonth, longDate, weekday } from "@/lib/noticss/format";
@@ -183,7 +183,7 @@ function CoverPhoto({ image, photoX, filter }: { image: { src: string; alt: stri
  * of two words wraps between them ("Buenas / noticias"); either is set a
  * little smaller when a word would not fit its line ("Construcción").
  */
-export function SectionTitle({ name, className }: { name: string; className: string }) {
+export function SectionTitle({ name, className, children }: { name: string; className: string; children?: ReactNode }) {
   const el = useRef<HTMLHeadingElement>(null);
   const one = !/\s/.test(name.trim());
   useLayoutEffect(() => {
@@ -204,7 +204,7 @@ export function SectionTitle({ name, className }: { name: string; className: str
   }, [name, one]);
   return (
     <h2 ref={el} className={`${className} [hyphens:manual] ${one ? "whitespace-nowrap" : "[text-wrap:balance]"}`}>
-      {name}
+      {children ?? name}
     </h2>
   );
 }
