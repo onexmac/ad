@@ -6,6 +6,7 @@ import { dayMonth, longDate, shortDate } from "@/lib/noticss/format";
 import { Arrow } from "@/components/updatr/Arrow";
 import { SourceLine } from "../Article";
 import { ShotGround, useShot } from "./Shot";
+import { SectionTitle } from "./Cover";
 import { Delta, Sparkline } from "../Figures";
 import { RU, type Card, type Suggested, type Tray } from "./model";
 
@@ -25,6 +26,8 @@ export const Page = memo(function Page({
   light,
   next,
   onPick,
+  end = null,
+  onNextSection,
 }: {
   card: Card;
   edition: Edition;
@@ -34,6 +37,9 @@ export const Page = memo(function Page({
   light: boolean;
   next: string | null;
   onPick: Pick;
+  /** The section's last page: past it, the black and the next section (SectionEnd). */
+  end?: SectionNext | null;
+  onNextSection?: () => void;
 }) {
   const scroller = useRef<HTMLDivElement>(null);
   const photo = useRef<HTMLDivElement>(null);
@@ -56,9 +62,19 @@ export const Page = memo(function Page({
       ref={scroller}
       data-page={id}
       onScroll={onScroll}
-      className={`no-scrollbar h-full w-full overscroll-none ${live ? "pointer-events-auto overflow-y-auto" : "pointer-events-none overflow-hidden"}`}
+      className={`no-scrollbar h-full w-full overscroll-none ${end ? "relative bg-black" : ""} ${live ? "pointer-events-auto overflow-y-auto" : "pointer-events-none overflow-hidden"}`}
     >
-      <PageBody card={card} edition={edition} photo={photo} h={h} id={id} next={next} onPick={onPick} />
+      {end ? (
+        <>
+          {/* The section's last card: rounded where it meets the black. */}
+          <div className={`relative ${card.type === "figures" ? "bg-paper" : "bg-ground"}`} style={{ minHeight: h, clipPath: END_CLIP, WebkitClipPath: END_CLIP }}>
+            <PageBody card={card} edition={edition} photo={photo} h={h} id={id} next={next} onPick={onPick} flow />
+          </div>
+          <SectionEnd next={end} h={h} onNext={onNextSection} />
+        </>
+      ) : (
+        <PageBody card={card} edition={edition} photo={photo} h={h} id={id} next={next} onPick={onPick} />
+      )}
     </div>
   );
 });
@@ -163,6 +179,8 @@ export const StackFlow = memo(function StackFlow({
   onPick,
   onAt,
   onHome,
+  end = null,
+  onNextSection,
 }: {
   /** The section's cards; the storyline runs from front to last. */
   cards: Card[];
@@ -179,6 +197,9 @@ export const StackFlow = memo(function StackFlow({
   /** The card in view changed (while being read). */
   onAt: (card: number) => void;
   onHome: () => void;
+  /** The section's last storyline: past its last card, the black and the next section (SectionEnd). */
+  end?: SectionNext | null;
+  onNextSection?: () => void;
 }) {
   const scroller = useRef<HTMLDivElement>(null);
   const members = useRef<(HTMLDivElement | null)[]>([]);
@@ -240,7 +261,8 @@ export const StackFlow = memo(function StackFlow({
         const c = cards[i];
         const nx = cards[i + 1];
         // Each its own card: rounded where it meets the black (Safari clips a moving photo only by a clip path).
-        const clip = `inset(0 round ${r(j > 0)}px ${r(j > 0)}px ${r(j < n - 1)}px ${r(j < n - 1)}px)`;
+        const tail = j < n - 1 || !!end;
+        const clip = `inset(0 round ${r(j > 0)}px ${r(j > 0)}px ${r(tail)}px ${r(tail)}px)`;
         return (
           <Fragment key={c.id}>
             {j > 0 ? <StackGap onHome={onHome} /> : null}
@@ -252,14 +274,47 @@ export const StackFlow = memo(function StackFlow({
               className="relative bg-ground"
               style={{ minHeight: j === n - 1 ? h : undefined, clipPath: clip, WebkitClipPath: clip }}
             >
-              <PageBody card={c} edition={edition} photo={photos[j]} h={h} id={`${sec}-${i}`} next={nx ? titleOf(nx) : null} onPick={onPick} flow={j < n - 1} />
+              <PageBody card={c} edition={edition} photo={photos[j]} h={h} id={`${sec}-${i}`} next={nx ? titleOf(nx) : null} onPick={onPick} flow={tail} />
             </div>
           </Fragment>
         );
       })}
+      {end ? <SectionEnd next={end} h={h} onNext={onNextSection} /> : null}
     </div>
   );
 });
+
+/** What comes after a section's last storyline: the next section (round: back to Titulares). */
+export type SectionNext = { name: string; lead: string | null; round: boolean };
+
+/** The section's last card meets the black with the frame's corners, as a storyline's cards do. */
+const END_CLIP = `inset(0 round 0 0 ${RU}px ${RU}px)`;
+
+/**
+ * Past a section's last card, a whole screen of black: one slide lets the
+ * article go into it, and in it the next section is hinted, its name in the
+ * titles' face and its lead story. A second slide (a fresh push on past the
+ * end, as between storylines) or a tap on the ring goes there. Like the black
+ * between a storyline's cards, with more room: a screen instead of 120 px.
+ */
+function SectionEnd({ next, h, onNext }: { next: SectionNext; h: number; onNext?: () => void }) {
+  return (
+    <div data-section-end className="flex flex-col items-center justify-center bg-black px-8 text-center text-night-ink" style={{ height: h }}>
+      <p className="mono text-night-soft">{next.round ? "De vuelta al principio" : "Siguiente sección"}</p>
+      <SectionTitle name={next.name} className="mt-3 w-full font-display text-[56px] leading-[0.95] tracking-[-0.02em]" />
+      {next.lead ? <p className="mt-4 max-w-[28ch] text-[17px] italic leading-[1.3] text-night-soft">{next.lead}</p> : null}
+      <button
+        type="button"
+        aria-label={`Ir a ${next.name}`}
+        onClick={onNext}
+        className="mt-10 grid h-12 w-12 place-items-center rounded-full border-[1.5px] border-night-ink text-[18px] text-night-ink active:bg-night-ink/15"
+      >
+        <Arrow dir="down" weight={1.6} />
+      </button>
+      <p className="mono mt-3 text-night-soft">Siga bajando</p>
+    </div>
+  );
+}
 
 /**
  * The home icon, as Marcos drew it in AD Visual (Graveyard, the "Home" component of its nav bars): a small

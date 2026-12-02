@@ -183,7 +183,7 @@ function CoverPhoto({ image, photoX, filter }: { image: { src: string; alt: stri
  * little smaller when it would not fit ("Construcción", "Geopolítica"). Titles
  * of two words wrap between them.
  */
-function SectionTitle({ name, className }: { name: string; className: string }) {
+export function SectionTitle({ name, className }: { name: string; className: string }) {
   const el = useRef<HTMLHeadingElement>(null);
   const one = !/\s/.test(name.trim());
   useLayoutEffect(() => {
