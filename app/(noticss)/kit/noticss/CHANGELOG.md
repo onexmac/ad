@@ -44,6 +44,7 @@ Open: none on record.
 - At the end of the last section's last article, the black still says "Fin de la edición", and the pull goes straight through the black to Titulares.
 - On the black the section dots show none lit, the A/B switch steps aside, and the top of the screen reads black.
 - Back past Titulares, or on past the last section, the tray's pill says "Última sección" or "Fin de la edición" (before, it named Titulares going on and nothing going back).
+- ([#400](https://github.com/onexmac/ad/pull/400))
 
 ## 1.2.3 · 2026-12-02 10:26
 
