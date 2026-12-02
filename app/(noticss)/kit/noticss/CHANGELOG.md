@@ -37,7 +37,7 @@ Open: none on record.
   - Don't: map a sideways gesture onto a vertical motion; the black comes from where the swipe leads.
 - A swipe back (right) on Titulares, on its cover or on its tray at its start, slides Titulares to the right with the finger, its left edge taking the frame's rounded corners (44 px) as it goes, and a screen of black comes in from the left after it: "Última sección", the last section's name in the titles' face, its lead story, a hollow ring with an arrow pointing left, "Desliza otra vez".
 - Past a third of the width (or on a flick), it carries on to the black and stops there; a second swipe right takes the black on to the right and brings the last section in from the left, its right edge rounded. A tap on the ring does the same; a swipe left on the black goes back to Titulares. Up and down on the black do nothing.
-- Before (1.1.9), the same steps ran vertically: Titulares slid down and the black and the last section came down from above. ([#PR](https://github.com/onexmac/ad/pull/PR))
+- Before (1.1.9), the same steps ran vertically: Titulares slid down and the black and the last section came down from above. ([#397](https://github.com/onexmac/ad/pull/397))
 
 ## 1.1.9 · 2026-12-02 09:28
 
