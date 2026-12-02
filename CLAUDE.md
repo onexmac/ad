@@ -26,10 +26,10 @@
     asked) and is shown as an artifact built from the same commit; he gets the
     portal link, `https://magi0s.vercel.app/<section>/<slug>`, and the
     artifact's.
-  - Links at the end: links to a published app or an artifact go at the end
-    of the message, after the explanation, never at the top, so Marcos doesn't
-    scroll up after each push. Not necessarily the literal last line; a short
-    note after them is fine.
+  - Links at the end: what Marcos gets closes the message, with nothing after
+    it; the active Evas' one-liners go just above. An artifact is given as its
+    card (the Artifact publish call, last in the turn), never as a typed link.
+    The full rule is in `onexmac/magi`'s `CLAUDE.md` ("Links al final").
   - Changelog (an Eva rule): every app keeps a `CHANGELOG.md` in its folder
     (The Cubes: `app/(axis-cube)/kit/axis-cube/CHANGELOG.md`). Its first push
     to Vercel is 0.1.0; every push after it that changes the app adds an entry
@@ -99,6 +99,14 @@
   Springs and haptics: `lib/histok/springs.ts`, `lib/histok/haptic.ts`;
   Updatr's gesture pieces: `lib/updatr/flight.ts`, `lib/updatr/carrier.ts`,
   `components/updatr/` (`Detail`, `HoldImage`, `SnapStrip`, `BottomBar`).
+- **One thing, one element** (Marcos, 1 Dec: "you keep cheating making two
+  elements when there's ought to be one"): whatever turns into something else
+  (a box into a dialog, a hint into the next one, a list growing) is the same
+  element changing: changed lines flap out, it takes its new shape on a
+  spring, what it keeps is carried to its new place, the new lines flap in.
+  Never a second element laid over it to fake the change. A neighbour that
+  needs room pushes it and it gives up what no longer fits (playbook,
+  Principles 5; The Cubes' Master Mode box is the worked case).
 - **vvv** = vintage vignette viewport: the page as a rounded frame on a black
   screen, scrolling inside itself, black beyond (status bar, Safari's bar,
   corners, bounce). Use `components/vvv/Vvv.tsx`; how-to and don'ts in
@@ -142,10 +150,11 @@
     he names. Bench tools and a lab's own start stay behind.
   - The Cubes is the worked case (Side-B, then the Sidecar, were eva01's
     old names):
-    `node scripts/axis-cube/artifact/build.mjs <out> a eva01|eva02`.
+    `node scripts/axis-cube/artifact/build.mjs <out> a eva01|eva04`.
     Both open as the app does, on the ottoman with nothing up (no How to
     Play, no high score). In eva01 a tap on the floor drops the next
-    puzzle; eva02 has every puzzle open.
+    puzzle; eva04 (the old eva02, parked with the CRT trial since 1 Dec,
+    shown only when Marcos asks) has every puzzle open.
 - **dogma** (Eva lingo; Central Dogma, where NERV keeps what matters): when
   Marcos writes dogma as an order (alone, or opening or closing a message)
   with a new rule, guideline, lesson or system to put in place, or about what

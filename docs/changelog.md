@@ -51,6 +51,7 @@ Asked by Marcos, 25 Nov 21:50: "his words, when the push is an ask and not a fix
 - A bug Marcos reported comes **first** in the entry of the push that fixes it: his words, the cause, and a `Don't:`. Its lesson goes into the list at the top.
 - **One entry per change.** When one push carries several changes (asks from several messages, or one message with several asks), each gets its own entry and version, in order, and says it shipped in the same push as the others. Bundling them hides what changed when.
 - Plain sentences, no jargon, short lines; nested points for the detail.
+- An entry is in English, unless Marcos asks for one in another language (The Cubes 3.5.0, the Spanish one, in Spanish). Then its marks are in that language too, and the app reads them: `Lo pidió Marcos, 1 Dec: "..."` and `- **Bicho arreglado.** Marcos, ...`. His words stay as he wrote them.
 
 ## In the app
 
