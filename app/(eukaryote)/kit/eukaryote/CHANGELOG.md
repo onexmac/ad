@@ -41,7 +41,7 @@ Open: none.
 
 - The page's title (the browser tab and the home-screen name) is Eukaryote; the artifact build's title too.
 - The Kit listing reads "Ensayo: la eucariogénesis como el filtro de Fermi, con una línea de tiempo del Big Bang a hoy".
-- The head of this file no longer quotes the old title.
+- The head of this file no longer quotes the old title. ([#402](https://github.com/onexmac/ad/pull/402))
 
 ## 0.1.0 · 2026-12-02 13:33
 
