@@ -346,6 +346,8 @@ html:has(.axis-loader:not(.out)), html:has(.axis-loader:not(.out)) body { backgr
 .axis .roll-name canvas { display: block; }
 .axis .roll-name .two { display: none; gap: 4px; }   /* (two lines of 14 and 4 between: still 44 with the window's line) */
 @media (max-width: 369px) { .axis .roll-name .one { display: none; } .axis .roll-name .two { display: grid; } }   /* a narrow phone: on two lines */
+.axis .pro-card .roll-name .two { display: grid; }   /* (eva01) SUPER PRO / DOUBLE DOTS: always on two lines, the switch at the right */
+.axis .pro-card .roll-name { flex: 1 1 auto; }
 .axis .roll-info {
   position: relative; flex: none; display: grid; place-items: center; width: 30px; height: 30px; margin: 0 auto 0 0; padding: 0; border: 0; background: none; cursor: pointer;
   touch-action: manipulation; -webkit-tap-highlight-color: transparent;
@@ -586,6 +588,19 @@ html:has(.axis-loader:not(.out)), html:has(.axis-loader:not(.out)) body { backgr
 .axis .dot[data-c="2"] { left: calc(50% + var(--arm)); }
 /* the 2×2: only the four corners, drawn closer together */
 .axis.two .pad { --arm: clamp(30px, 4.4vh, 42px); }
+/* Super Pro Double Dots (eva01): each ring's row and column as numbers (-1, 0, 1), so a grid can lean. On, the grid
+   moves left, under the front, its rows leaning up toward the left as the front's do; a second grid (.dr) stands on
+   the right, under the right side, leaning the other way. The rings keep their shape: only where they sit leans. */
+.axis .dot[data-r="0"] { --rr: -1; } .axis .dot[data-r="1"] { --rr: 0; } .axis .dot[data-r="2"] { --rr: 1; }
+.axis .dot[data-c="0"] { --cc: -1; } .axis .dot[data-c="1"] { --cc: 0; } .axis .dot[data-c="2"] { --cc: 1; }
+.axis .dot.dr { visibility: hidden; }
+.axis.pro .pad { --parm: calc(var(--arm) * 0.8); --lean: calc(var(--parm) * 0.24); }
+.axis.pro .dot:not(.d4) { left: calc(27% + var(--cc) * var(--parm)); top: calc(81.5% + var(--rr) * var(--parm) + var(--cc) * var(--lean)); }
+.axis.pro .dot.dr { visibility: visible; left: calc(73% + var(--cc) * var(--parm)); top: calc(81.5% + var(--rr) * var(--parm) - var(--cc) * var(--lean)); }
+/* switched with a puzzle in hand: the one grid splits in two, each half going to its side and leaning as it goes, as
+   the puzzle turns to its new pose (one grid becoming two, never a second laid over it) */
+.axis.pro-moving .dot:not(.d4) { transition: left 0.42s cubic-bezier(0.3, 1.25, 0.5, 1), top 0.42s cubic-bezier(0.3, 1.25, 0.5, 1), transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease, opacity 0.3s ease; }
+.axis.pro .dial { left: 27%; width: calc(var(--parm) * 1.24); height: calc(var(--parm) * 1.24); }
 .axis.two .dot[data-r="1"], .axis.two .dot[data-c="1"] { opacity: 0; }
 /* the Square-1 (the Sidebar lab): two columns and three rows, the columns drawn closer together */
 .axis.sq-grid .dot[data-c="1"] { opacity: 0; }
