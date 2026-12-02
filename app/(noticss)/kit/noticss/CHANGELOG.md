@@ -38,7 +38,7 @@ Asked by Marcos, 2 Dec: "Sliding down of the last article of a section should re
 - The first slide is just the scroll: it lets the article go into the black. The second is a fresh push on past the end, against friction as between storylines (120 px): the pill says "Siga hacia Mundo", then "Suelte para ir a Mundo", and letting go folds the page back into its tray as the paper moves on to that section. A tap on the ring does the same.
 - While you pull, the black holds still; between storylines the page still gives way to the next one rising.
 - Before, a section's last page simply ended: a push past it did nothing ("Fin de la sección").
-- Closing any page from mid-scroll now rewinds it to its top as it shrinks, as a storyline already did, so the tray never shows the black. ([#PR](https://github.com/onexmac/ad/pull/PR))
+- Closing any page from mid-scroll now rewinds it to its top as it shrinks, as a storyline already did, so the tray never shows the black. ([#393](https://github.com/onexmac/ad/pull/393))
 
 ## 1.1.4 · 2026-11-30 09:03
 
