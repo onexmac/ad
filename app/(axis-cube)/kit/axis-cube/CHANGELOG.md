@@ -135,7 +135,7 @@ Asked by Marcos, 2 Dec: "Hasshin!"
 - Its name stays on one line: its spaces are half a letter wide, on a phone narrower than 390 points its letters close up a pixel, and only under 360 does it take two lines. It is a name, so it stays in English in Spanish too, as the cubes' names do.
 - It is kept as the other controls are: in the browser, and in the cookie the server sets. The cookie's format goes to 3, with Super Pro after the language; an older cookie is still read, with Super Pro off.
 - How to Play doesn't explain it yet.
-- Tested in a browser: on the 3×3, the 2×2, the 4×4, the Crazy 3×3, the Axis Cube, the Ghost Cube and the Puppet Cube, every row and column of both grids turned the layer it should, its side moving the way the finger went (the Puppet Cube refusing, as ever, where its big block lies across the cut). Touches below the cube never turned the whole puzzle. Switched on and off in hand, the pose eased over. The Square-1 kept its one grid. The cookie read every older format. No errors. ([#PRNUM](https://github.com/onexmac/ad/pull/PRNUM))
+- Tested in a browser: on the 3×3, the 2×2, the 4×4, the Crazy 3×3, the Axis Cube, the Ghost Cube and the Puppet Cube, every row and column of both grids turned the layer it should, its side moving the way the finger went (the Puppet Cube refusing, as ever, where its big block lies across the cut). Touches below the cube never turned the whole puzzle. Switched on and off in hand, the pose eased over. The Square-1 kept its one grid. The cookie read every older format. No errors. ([#396](https://github.com/onexmac/ad/pull/396))
 
 ## 3.5.0 · 2026-12-01 20:58
 
