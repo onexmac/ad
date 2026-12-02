@@ -37,7 +37,7 @@ Asked by Marcos, 2 Dec: "Y que sea inteligente, si vengo de última sección me 
 - On past the last section (a swipe left on its cover, or on its tray at its end), the paper now goes round to Titulares through the black, as back past Titulares (1.2.0) goes round to the last section, the other way: the last section slides left with the finger, its right edge taking the frame's corners (44 px), and the black comes in from the right: "Fin de la edición", "Titulares", its top story, a ring with an arrow pointing right, "Desliza otra vez". A second swipe left (or a tap on the ring) brings Titulares in from the right; a swipe right on the black goes back to the last section. Before, that swipe slid straight round to Titulares, with no black.
 - Back past Titulares is as in 1.2.0: the black comes in from the left with "Última sección" and the last section.
 - At the end of the last section's last article (1.1.6), the black now says "Fin de la edición" over Titulares, where it said "De vuelta al principio".
-- Shipped in the same push as 1.2.1. ([#PR](https://github.com/onexmac/ad/pull/PR))
+- Shipped in the same push as 1.2.1. ([#398](https://github.com/onexmac/ad/pull/398))
 
 ## 1.2.1 · 2026-12-02 10:26
 
@@ -48,7 +48,7 @@ Asked by Marcos, 2 Dec: "Buenas noticias, dos líneas no hyphen."
 - In the black (a section's end, and the round between Titulares and the last section), the lead story under the section's name is never hyphenated: it wraps between words, balanced, two lines at most. Before, Buenas noticias' lead broke as "cán- / cer" over three lines.
 - Section titles (covers, the black) never hyphenate: a title of two words wraps between them, balanced ("Buenas / noticias"), and any word that would not fit its line is set a little smaller (one-word titles already were, 1.1.0).
 - The lead story under a cover's title wraps between words too, balanced, no hyphen.
-- Shipped in the same push as 1.2.3. ([#PR](https://github.com/onexmac/ad/pull/PR))
+- Shipped in the same push as 1.2.3. ([#398](https://github.com/onexmac/ad/pull/398))
 
 ## 1.2.0 · 2026-12-02 10:16
 
