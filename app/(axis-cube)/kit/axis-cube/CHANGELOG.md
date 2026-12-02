@@ -109,6 +109,16 @@ Open:
 
 - Lines over the room. Marcos, 24 Nov 00:24: "There's like a set of lines overlaying the room." Not found yet: it needs a screenshot.
 
+## 3.5.6 · 2026-12-02 10:44
+
+**Claude:** Controls got a bigger apartment. Same furniture, more room between it; on a small phone RESET now lives just down the hall, one short scroll away.
+
+Asked by Marcos, 2 Dec: "Have more padding between the control settings. It's ok if user has to scroll for the reset. Not e"
+
+- Everything on the Controls sheet stands 40 points from the next: the three bars, DISABLE ROLL, SUPER PRO 2X DOTS, the language key and RESET. It was 26. Audio, the same sheet, gets the same.
+- Where the sheet runs past the screen, it scrolls, as the list of changes does, under the line over OK. On a phone 390 by 844 RESET sits 14 points below it; on one 375 by 667, about 190. There are 20 points under RESET, so it never ends against the line.
+- Tested in a browser at both sizes: every gap 40, the sheet scrolling to RESET. No errors. ([#PRNUM](https://github.com/onexmac/ad/pull/PRNUM))
+
 ## 3.5.5 · 2026-12-02 10:11
 
 **Claude:** New in Controls, for the speedrunners: Super Pro 2x Dots. Two grids of dots, two faces at once, and the front of the cube finally answers to a slide. Off to begin with, so nobody's thumbs get a surprise.
