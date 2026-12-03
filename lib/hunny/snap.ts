@@ -25,11 +25,37 @@ export type SnapSpec = {
   /** the band of the column this page shows (the page's cut above and below), in column px */
   from: number;
   to: number;
-  /** the paper */
+  /** the paper, and its grain if it has one: a tile whose px are device px, laid from the sheet's top left corner */
   bg: string;
+  grain?: HTMLCanvasElement | null;
   /** things outside the column that belong to the sheet (the page count), with the words they carry on this page */
   extras?: SnapExtra[];
 };
+
+let gridAt = 0;
+let grid = 1;
+/**
+ * The grid a line of text is painted on, in CSS px. A browser rounds a baseline to a whole pixel of its own layout:
+ * a device pixel on a real screen, where layout runs in device pixels (Chromium) or text is snapped to them (WebKit,
+ * from its source, not measured here). Chromium under an emulated screen density (DevTools' device mode, a test
+ * browser) lays out in CSS px and rounds to those, three device pixels at a time: measured, lines 30.4 px apart come
+ * out 90, 93, 90, 90, 93 device px apart. That case is told by its layout: positions come in 64ths of a CSS px.
+ */
+function textGrid(dpr: number) {
+  if (gridAt === dpr) return grid;
+  gridAt = dpr;
+  grid = 1 / dpr;
+  // Chromium, by two things only it has (a headless one has no window.chrome)
+  if (dpr > 1 && ("chrome" in window || "webkitRequestFileSystem" in window)) {
+    const el = document.createElement("i");
+    el.style.cssText = "position:fixed;left:0;top:0.4px;width:1px;height:1px;visibility:hidden;pointer-events:none";
+    document.body.append(el);
+    const q = el.getBoundingClientRect().top * 64;
+    el.remove();
+    if (Math.abs(q - Math.round(q)) < 0.01) grid = 1;
+  }
+  return grid;
+}
 
 type Tint = { c: HTMLCanvasElement; w: number; h: number };
 const pictures = new Map<string, HTMLImageElement>();
@@ -96,9 +122,22 @@ export function paintPage(s: SnapSpec, into?: HTMLCanvasElement): HTMLCanvasElem
   ctx.globalCompositeOperation = "source-over";
   ctx.fillStyle = s.bg;
   ctx.fillRect(0, 0, W, H);
+  const tooth = s.grain ? ctx.createPattern(s.grain, "repeat") : null;
+  if (tooth) {
+    ctx.fillStyle = tooth;
+    ctx.fillRect(0, 0, W, H);
+  }
   ctx.setTransform(k, 0, 0, k, 0, 0);
   ctx.textBaseline = "alphabetic";
   ctx.textAlign = "left";
+  // a canvas left on "auto" sets its type for speed, without the kerning and the fine outlines the page's text has
+  // (measured on Newsreader: the hairlines came out heavier); asked for legibility, it sets it as the page does
+  const fine = "textRendering" in (ctx as object);
+  /** Set the face. Chromium forgets the text rendering when the font changes, so it is asked for again each time. */
+  const setFont = (font: string) => {
+    ctx.font = font;
+    if (fine) ctx.textRendering = "optimizeLegibility";
+  };
   const spaced = "letterSpacing" in (ctx as object);
 
   // viewport → sheet
@@ -106,7 +145,9 @@ export function paintPage(s: SnapSpec, into?: HTMLCanvasElement): HTMLCanvasElem
   const dy = -s.colTop - s.scroll;
   const bandT = s.from - s.scroll;
   const bandB = s.to - s.scroll;
-  const snapY = (y: number) => Math.round(y * k) / k;
+  // layout leaves a baseline between two pixels and the browser paints it on the nearest whole one
+  const g = textGrid(k);
+  const snapY = (y: number) => Math.floor(y / g + 0.5) * g;
 
   const styles = new Map<Element, CSSStyleDeclaration>();
   const cs = (el: Element) => {
@@ -119,7 +160,7 @@ export function paintPage(s: SnapSpec, into?: HTMLCanvasElement): HTMLCanvasElem
     const font = `${st.fontStyle} ${st.fontWeight} ${st.fontSize} ${st.fontFamily}`;
     let f = faces.get(font);
     if (!f) {
-      ctx.font = font;
+      setFont(font);
       const m = ctx.measureText("Hg");
       f = { font, asc: m.fontBoundingBoxAscent ?? m.actualBoundingBoxAscent, desc: m.fontBoundingBoxDescent ?? m.actualBoundingBoxDescent };
       faces.set(font, f);
@@ -134,10 +175,10 @@ export function paintPage(s: SnapSpec, into?: HTMLCanvasElement): HTMLCanvasElem
   const draw = (str: string, r: DOMRect, f: Face, color: string, ls: number) => {
     if (!str) return;
     const x = r.left + dx;
-    // browsers lay a line out on its font's ascent and descent rounded to whole px, and the run's box is those two
+    // a line is laid out on its font's ascent and descent rounded to whole px, and the run's box is those two
     const A = Math.round(f.asc);
     const y = snapY(r.top + dy + (r.height - (A + Math.round(f.desc))) / 2 + A);
-    ctx.font = f.font;
+    setFont(f.font);
     ctx.fillStyle = color;
     if (!ls) return ctx.fillText(str, x, y);
     if (spaced) {
@@ -189,7 +230,10 @@ export function paintPage(s: SnapSpec, into?: HTMLCanvasElement): HTMLCanvasElem
       const parts: Part[] = [];
       for (let i = a; i < b; ) {
         const step = data.codePointAt(i)! > 0xffff ? 2 : 1;
-        const r = boxes(node, i, i + step)[0];
+        // a letter beside a break the browser hyphenated answers with two boxes, its own and the hyphen's: before the
+        // break the hyphen's comes second, on the same line; after it, first, back on the line above
+        const lr = boxes(node, i, i + step);
+        const r = lr.length > 1 && lr[lr.length - 1].top > lr[0].top + 2 ? lr[lr.length - 1] : lr[0];
         if (r) {
           const big = capLeft && r.height > (f.asc + f.desc) * 1.5;
           const last = parts[parts.length - 1];

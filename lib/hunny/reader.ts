@@ -12,6 +12,7 @@ import { rubber, Spring, SPRINGS, Tracker } from "./spring";
 import { renderQuote } from "./quote";
 import { foldAt, foldX, PageCurl, pulled, rgb, solveU, type Paper } from "./curl";
 import { paintPage, picturesReady, preloadPictures } from "./snap";
+import { GRAIN, grainTile } from "./grain";
 
 /** `changelog` rides in the page in an artifact; on the site it is fetched from `logUrl` when the list is opened. */
 export type HunnyData = { books: Book[]; base: string; version?: string; changelog?: string; logUrl?: string };
@@ -671,9 +672,36 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     if (stillPlease()) return false;
     if (!curl) {
       curl = new PageCurl();
+      curl.grain(grain);
       read.insertBefore(curl.canvas, pullText);
     }
     return curl.ok;
+  }
+  // The paper's grain (grain.ts): a light page has a little tooth, a dark one none. Its strength is the theme's
+  // --grain; the tile is made once for it and handed to the page as its background, to the pictures of the pages and
+  // to the back of the turning sheet, so it is one paper in all three.
+  let grain: HTMLCanvasElement | null = null;
+  let grainK = -1;
+  let grainUrl = "";
+  const grainDpr = () => Math.min(3, window.devicePixelRatio || 1);
+  function paperGrain() {
+    const k = parseFloat(getComputedStyle(root).getPropertyValue("--grain")) || 0;
+    if (k === grainK) return;
+    grainK = k;
+    const put = (tile: HTMLCanvasElement | null, url: string) => {
+      if (grainUrl) URL.revokeObjectURL(grainUrl);
+      grainUrl = url;
+      grain = tile;
+      read.style.setProperty("--grain-img", url ? `url("${url}")` : "none");
+      read.style.setProperty("--grain-size", `${GRAIN / grainDpr()}px`);
+      curl?.grain(tile);
+      staleSnaps();
+    };
+    if (!k) return put(null, "");
+    const tile = grainTile(k);
+    tile.toBlob((b) => {
+      if (b && grainK === k) put(tile, URL.createObjectURL(b));
+    });
   }
   /** The paper's colours for the sheet, from the theme's own tokens. */
   function paperOf(): Paper {
@@ -711,10 +739,12 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
         left: sr.left,
         top: sr.top,
         colTop: pageTop(),
-        scroll: Math.max(0, pg[n].S - PAD_T),
+        // the browser keeps a scroll on whole device pixels: the page that is up says where it really is
+        scroll: n === pn ? scroller.scrollTop : Math.round(Math.max(0, pg[n].S - PAD_T) * devicePixelRatio) / devicePixelRatio,
         from: pg[n].A,
         to: pg[n].B,
         bg,
+        grain,
         extras: [{ el: count, text: `${n + 1} / ${pg.length}` }],
       },
       scratch,
@@ -746,6 +776,12 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   const flipS = new Spring(0, (u) => {
     const f = flip;
     if (!f || !curl || !paper) return;
+    if (f.commit !== undefined) {
+      // let go: the turn is over once the sheet is out of sight past the binding, or as good as flat; the spring's
+      // long last breath is not worth waiting for
+      const flat = f.dir > 0 ? !f.commit : f.commit;
+      if (flat ? u < 0.004 : u > 0.98) return landFlip(f);
+    }
     curl.draw(f.key, foldAt(u, tilt, scroller.clientWidth, scroller.clientHeight, curlR()), paper);
   });
   function clearSheet() {
@@ -1056,7 +1092,8 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       }
       if (lock !== "x" && lock !== "y") return;
       const u = lock === "x" ? uFor(dx) : dir > 0 ? clamp(-dy / reach, 0, 1) : 1 - clamp(dy / reach, 0, 1);
-      tr.add(u * 1000, 0);
+      // the turn's own speed for the spring, the finger's for telling a flick
+      tr.add(u * 1000, lock === "x" ? dx : dy);
       flipS.jump(u);
     });
     const up = (e: PointerEvent, cancel = false) => {
@@ -1066,9 +1103,13 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       if (lock === "edge" && !cancel && far > 48) edge(dir);
       if (lock === "plain" && !cancel && far > 36) turn(dir);
       if (lock !== "x" && lock !== "y") return;
-      const v = tr.velocity().x; // of u, per second
-      const u = flipS.x;
-      const commit = !cancel && (dir > 0 ? u > 0.2 || v > 0.45 : u < 0.8 || v < -0.45);
+      const tv = tr.velocity();
+      const v = tv.x; // of u, per second
+      // a flick the turn's way finishes it and one against it takes it back; a slow release goes by how far the
+      // finger has carried the paper
+      const pull = -(lock === "x" ? e.clientX - x0 : e.clientY - y0) * dir;
+      const speed = -tv.y * dir; // px per ms
+      const commit = !cancel && (speed > 0.3 || (speed > -0.3 && pull > 84));
       if (commit) haptic.select();
       endFlip(commit, v);
     };
@@ -1753,6 +1794,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
         if (S.theme === x) return;
         S.theme = x;
         root.dataset.theme = x;
+        paperGrain();
         // the colours take half a second to arrive: the pages' pictures are made again once they have
         setTimeout(staleSnaps, 620);
         sws.forEach((s, k) => s.classList.toggle("on", THEMES[k] === x));
@@ -2552,6 +2594,8 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   cleanups.push(() => window.removeEventListener("resize", onResize));
 
   // ---------- start ----------
+  paperGrain();
+  cleanups.push(() => grainUrl && URL.revokeObjectURL(grainUrl));
   renderLibrary();
   readX.jump(1);
   if (store.open && ids.includes(store.open)) openBook(store.open, true);

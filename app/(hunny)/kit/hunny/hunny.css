@@ -41,6 +41,8 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
   --curl-rim: color-mix(in srgb, var(--bg) 66%, #000);
   --curl-cast: .26;
   --curl-ghost: .1;
+  /* the paper's grain: the most a fleck of it darkens the page (lib/hunny/grain.ts). 0 is a plain paper. */
+  --grain: 0;
   position: fixed; inset: 0; background: #000; color: var(--ink);
   font-family: var(--ui);
   transition: --bg .5s ease, --ink .5s ease, --mute .5s ease, --line .5s ease, --accent .5s ease, --surf .5s ease, --ground .5s ease, --hi .5s ease;
@@ -63,6 +65,7 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 .hb[data-theme="hunny"] { --hi: rgba(255, 204, 36, .6); }
 .hb[data-theme="wood"], .hb[data-theme="night"] { --hi: rgba(245, 214, 78, .3); }
 /* on the dark grounds the paper's other side is the lighter one, and its shadows need more weight to show */
+.hb[data-theme="paper"], .hb[data-theme="hunny"] { --grain: .03; }
 .hb[data-theme="wood"], .hb[data-theme="night"] { --curl-back: color-mix(in srgb, var(--bg) 91%, #fff); --curl-lit: color-mix(in srgb, var(--bg) 78%, #fff); --curl-dim: color-mix(in srgb, var(--bg) 72%, #000); --curl-rim: color-mix(in srgb, var(--bg) 55%, #000); --curl-cast: .55; --curl-ghost: .12; }
 .hb[data-face="news"] { --face: "Newsreader", Georgia, serif; }
 .hb[data-face="garamond"] { --face: "EB Garamond", Garamond, Georgia, serif; }
@@ -82,7 +85,7 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
   overflow-y: auto; overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch; background: var(--lib-bg); color: var(--ink); scrollbar-width: none; }
 .hb-lib::-webkit-scrollbar, .hb-scroll::-webkit-scrollbar { display: none; }
 /* clip, not hidden (the frame too): focus on a key the dock has tucked below the edge must not scroll the reader up to it */
-.hb-read { background: var(--bg); z-index: 3; box-shadow: -1px 0 0 rgba(0,0,0,.12); overflow: clip; }
+.hb-read { background: var(--grain-img, none) 0 0 / var(--grain-size, 128px) repeat var(--bg); z-index: 3; box-shadow: -1px 0 0 rgba(0,0,0,.12); overflow: clip; }
 
 /* ---------- library ---------- */
 /* the two books side by side, both whole on a phone (Marcos, 3 Dec: "tiene que poder verse side to side"), and each
@@ -224,7 +227,7 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 .snap-marks i { position: absolute; left: 0; width: 1px; height: 1px; scroll-snap-align: start; scroll-snap-stop: always; }
 .hb[data-mode="snap"] .hb-scroll { scroll-snap-type: y mandatory; }
 /* a rest puts a line 22 px under the top edge; this keeps the foot of the line before it out of that margin */
-.hb[data-mode="snap"] .hb-read::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 20px; z-index: 2; pointer-events: none; background: linear-gradient(to bottom, var(--bg) 10px, color-mix(in srgb, var(--bg) 0%, transparent)); }
+.hb[data-mode="snap"] .hb-read::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 20px; z-index: 2; pointer-events: none; background: var(--grain-img, none) 0 0 / var(--grain-size, 128px) repeat var(--bg); -webkit-mask-image: linear-gradient(to bottom, #000 10px, transparent); mask-image: linear-gradient(to bottom, #000 10px, transparent); }
 .hb[data-mode="pages"] .hb-scroll { overflow: hidden; touch-action: none; }
 .hb[data-mode="pages"] .hb-page { padding: 56px 42px 120vh; }
 .hb[data-mode="pages"] .pg-end { margin: 0; border-top: 0; padding-top: 20vh; }

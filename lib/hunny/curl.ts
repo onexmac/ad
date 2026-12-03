@@ -4,7 +4,10 @@
 // the surface, and the lifted paper throws its shadow on the page below and on its own flat part.
 //
 // One canvas, one context, kept for as long as the reader lives. A sheet px is a CSS px; the page beneath is the real
-// DOM, seen through wherever the sheet is not.
+// DOM, seen through wherever the sheet is not. The GPU side goes through OGL (Renderer, Program, Mesh, Geometry,
+// Texture): the bend and the light are these shaders.
+
+import { Geometry, Mesh, Program, Renderer, Texture, Transform, type OGLRenderingContext } from "ogl";
 
 export type Fold = { nx: number; ny: number; m: number; r: number };
 export type Paper = { paper: number[]; back: number[]; lit: number[]; dim: number[]; rim: number[]; cast: number; ghost: number };
@@ -83,6 +86,9 @@ uniform vec3 uDim;
 uniform vec3 uRim;
 uniform float uCast;
 uniform float uGhost;
+uniform sampler2D uGrain;
+uniform float uGrainOn;
+uniform vec2 uGrainScale;
 varying vec2 vUv;
 varying vec2 vP;
 varying float vD;
@@ -115,6 +121,8 @@ void main() {
     c += (uLit - uBack) * exp(-pow((th - 0.74 * PI) / 0.34, 2.0));
     c = mix(c, uDim, 0.35 * clamp((vD - PI * uR) / (uSize.x * 0.9), 0.0, 1.0));
     c += (tex - uPaper) * uGhost;
+    // the same grain on this side of the paper (the picture's own is on the face, and too faint through it)
+    c *= 1.0 - uGrainOn * texture2D(uGrain, vUv * uGrainScale).a;
   }
   gl_FragColor = vec4(c, 1.0);
 }`;
@@ -177,30 +185,35 @@ void main() {
 const COLS = 128;
 const ROWS = 40;
 
+type Kit = {
+  renderer: Renderer;
+  gl: OGLRenderingContext;
+  scene: Transform;
+  sheet: Program;
+  shadow: Program;
+  blank: Texture;
+  grain: Texture;
+};
+
 export class PageCurl {
   readonly canvas: HTMLCanvasElement;
   /** false when there is no WebGL here, or its context is lost for now */
   ok = false;
-  private gl: WebGLRenderingContext | null = null;
-  private sheet: WebGLProgram | null = null;
-  private shadow: WebGLProgram | null = null;
-  private grid: WebGLBuffer | null = null;
-  private index: WebGLBuffer | null = null;
-  private quad: WebGLBuffer | null = null;
-  private count = 0;
-  private tex = new Map<string, WebGLTexture>();
+  private kit: Kit | null = null;
+  private tex = new Map<string, Texture>();
   private w = 0;
   private h = 0;
-  private aniso: { ext: EXT_texture_filter_anisotropic; max: number } | null = null;
-  private uni = new Map<WebGLProgram, Map<string, WebGLUniformLocation | null>>();
+  private grainSrc: HTMLCanvasElement | null = null;
 
   constructor(private dprCap = 3) {
     this.canvas = document.createElement("canvas");
     this.canvas.className = "pg-curl";
     this.canvas.setAttribute("aria-hidden", "true");
+    // OGL leaves a lost context to its user: the pictures go with it, and everything is made again when it is back
     this.canvas.addEventListener("webglcontextlost", (e) => {
       e.preventDefault();
       this.ok = false;
+      this.kit = null;
       this.tex.clear();
     });
     this.canvas.addEventListener("webglcontextrestored", () => this.init());
@@ -208,39 +221,53 @@ export class PageCurl {
   }
 
   private init() {
-    const attrs: WebGLContextAttributes = { alpha: true, premultipliedAlpha: true, antialias: true, depth: true, stencil: false, preserveDrawingBuffer: false };
-    let gl: WebGLRenderingContext | null = null;
-    try {
-      gl = (this.canvas.getContext("webgl2", attrs) as WebGLRenderingContext | null) ?? this.canvas.getContext("webgl", attrs);
-    } catch {
-      gl = null;
-    }
-    this.gl = gl;
-    this.uni.clear();
+    this.kit = null;
     this.tex.clear();
-    if (!gl) return (this.ok = false);
-    const build = (vs: string, fs: string) => {
-      const p = gl!.createProgram()!;
-      for (const [type, src] of [[gl!.VERTEX_SHADER, vs], [gl!.FRAGMENT_SHADER, fs]] as const) {
-        const sh = gl!.createShader(type)!;
-        gl!.shaderSource(sh, src);
-        gl!.compileShader(sh);
-        if (!gl!.getShaderParameter(sh, gl!.COMPILE_STATUS)) throw new Error(gl!.getShaderInfoLog(sh) || "shader");
-        gl!.attachShader(p, sh);
-      }
-      gl!.bindAttribLocation(p, 0, "aPos");
-      gl!.linkProgram(p);
-      if (!gl!.getProgramParameter(p, gl!.LINK_STATUS)) throw new Error(gl!.getProgramInfoLog(p) || "link");
-      return p;
-    };
+    this.ok = false;
+    let renderer: Renderer;
     try {
-      this.sheet = build(VERT, FRAG);
-      this.shadow = build(SHADOW_VERT, SHADOW_FRAG);
-    } catch (e) {
-      console.warn("hunny: page curl off,", e);
-      return (this.ok = false);
+      // a context of our own first: OGL's Renderer throws on a machine with no WebGL, after logging an error
+      const probe = { alpha: true, depth: true, stencil: false, antialias: true, premultipliedAlpha: true, preserveDrawingBuffer: false, powerPreference: "default" as const };
+      if (!this.canvas.getContext("webgl2", probe) && !this.canvas.getContext("webgl", probe)) return false;
+      renderer = new Renderer({ canvas: this.canvas, width: 1, height: 1, dpr: 1, alpha: true, depth: true, stencil: false, antialias: true, premultipliedAlpha: true });
+    } catch {
+      return false;
     }
-    // the sheet as a grid, finer across the fold than along it
+    const gl = renderer.gl;
+    if (!gl || gl.isContextLost()) return false;
+    const fold = { value: [1, 0, 0] };
+    const size = { value: [1, 1] };
+    const r = { value: 30 };
+    const cast = { value: 0 };
+    const blank = new Texture(gl, { generateMipmaps: false, minFilter: gl.LINEAR, flipY: false });
+    // the paper's grain, for the back of the sheet: one tile, repeated (a power of two, so WebGL 1 repeats it too)
+    const grain = new Texture(gl, { wrapS: gl.REPEAT, wrapT: gl.REPEAT, minFilter: gl.LINEAR_MIPMAP_LINEAR, flipY: false });
+    const sheet = new Program(gl, {
+      vertex: VERT,
+      fragment: FRAG,
+      cullFace: false,
+      uniforms: {
+        uTex: { value: blank },
+        uGrain: { value: grain },
+        uGrainOn: { value: 0 },
+        uGrainScale: { value: [1, 1] },
+        uSize: size,
+        uFold: fold,
+        uR: r,
+        uPaper: { value: [1, 1, 1] },
+        uBack: { value: [1, 1, 1] },
+        uLit: { value: [1, 1, 1] },
+        uDim: { value: [1, 1, 1] },
+        uRim: { value: [1, 1, 1] },
+        uCast: cast,
+        uGhost: { value: 0 },
+      },
+    });
+    // the shadow is black let through by its alpha, on a canvas that keeps its colours multiplied
+    const shadow = new Program(gl, { vertex: SHADOW_VERT, fragment: SHADOW_FRAG, cullFace: false, depthTest: false, depthWrite: false, transparent: true, uniforms: { uSize: size, uFold: fold, uR: r, uCast: cast } });
+    shadow.setBlendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+
+    // the sheet as a grid: finer across, where it bends
     const pts = new Float32Array((COLS + 1) * (ROWS + 1) * 2);
     let i = 0;
     for (let y = 0; y <= ROWS; y++)
@@ -261,22 +288,14 @@ export class PageCurl {
         idx[i++] = b;
         idx[i++] = b + 1;
       }
-    this.count = idx.length;
-    this.grid = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, this.grid);
-    gl.bufferData(gl.ARRAY_BUFFER, pts, gl.STATIC_DRAW);
-    this.index = gl.createBuffer();
-    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, this.index);
-    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idx, gl.STATIC_DRAW);
-    this.quad = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, this.quad);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW);
-    const ext = gl.getExtension("EXT_texture_filter_anisotropic");
-    this.aniso = ext ? { ext, max: gl.getParameter(ext.MAX_TEXTURE_MAX_ANISOTROPY_EXT) as number } : null;
-    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
-    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+    const scene = new Transform();
+    // drawn in this order, the shadow first: the sheet lies over it
+    new Mesh(gl, { geometry: new Geometry(gl, { aPos: { size: 2, data: new Float32Array([0, 0, 0, 1, 1, 0, 1, 1]) } }), program: shadow, mode: gl.TRIANGLE_STRIP, frustumCulled: false }).setParent(scene);
+    new Mesh(gl, { geometry: new Geometry(gl, { aPos: { size: 2, data: pts }, index: { data: idx } }), program: sheet, frustumCulled: false }).setParent(scene);
+    this.kit = { renderer, gl, scene, sheet, shadow, blank, grain };
     this.ok = true;
     if (this.w) this.size(this.w, this.h);
+    if (this.grainSrc) this.grain(this.grainSrc);
     return true;
   }
 
@@ -288,11 +307,26 @@ export class PageCurl {
   size(w: number, h: number) {
     this.w = w;
     this.h = h;
+    const k = this.kit;
+    if (!k) return;
     const W = Math.round(w * this.dpr);
     const H = Math.round(h * this.dpr);
     if (this.canvas.width !== W || this.canvas.height !== H) {
-      this.canvas.width = W;
-      this.canvas.height = H;
+      k.renderer.setSize(W, H);
+      // setSize writes the size into the canvas's style too: the stylesheet lays this one out
+      this.canvas.style.width = this.canvas.style.height = "";
+    }
+  }
+
+  /** The paper's grain as a tile (grain.ts), or null for a plain paper: it shows on the back of the sheet. */
+  grain(tile: HTMLCanvasElement | null) {
+    this.grainSrc = tile;
+    const k = this.kit;
+    if (!k) return;
+    k.sheet.uniforms.uGrainOn.value = tile ? 1 : 0;
+    if (tile && k.grain.image !== tile) {
+      k.grain.image = tile;
+      k.grain.needsUpdate = true;
     }
   }
 
@@ -302,99 +336,60 @@ export class PageCurl {
 
   /** Hand a painted page to the sheet. At most `keep` pictures are held; the oldest goes. */
   load(key: string, src: HTMLCanvasElement, keep = 2) {
-    const gl = this.gl;
-    if (!gl || !this.ok) return false;
+    const k = this.kit;
+    if (!k || !this.ok) return false;
+    const gl = k.gl;
     while (this.tex.size >= keep && !this.tex.has(key)) {
       const old = this.tex.keys().next().value as string;
-      gl.deleteTexture(this.tex.get(old)!);
+      gl.deleteTexture(this.tex.get(old)!.texture);
       this.tex.delete(old);
     }
-    const t = this.tex.get(key) ?? gl.createTexture()!;
-    gl.bindTexture(gl.TEXTURE_2D, t);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src);
-    const two = typeof WebGL2RenderingContext !== "undefined" && gl instanceof WebGL2RenderingContext;
-    // a bent page is seen edge-on near the top of the roll: mipmaps keep its lines from breaking up (WebGL 2 makes
-    // them at any size; WebGL 1 only at powers of two, so there it stays plain)
-    if (two) gl.generateMipmap(gl.TEXTURE_2D);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, two ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    if (this.aniso && two) gl.texParameterf(gl.TEXTURE_2D, this.aniso.ext.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, this.aniso.max));
+    // a bent page is seen edge-on near the top of the roll: mipmaps keep its lines from breaking up there (OGL makes
+    // them on WebGL 2, and drops them itself on WebGL 1, where a page is not a power of two)
+    const t = this.tex.get(key) ?? new Texture(gl, { minFilter: gl.LINEAR_MIPMAP_LINEAR, flipY: false, anisotropy: 8 });
+    t.image = src;
+    t.needsUpdate = true;
+    // now, not at the next frame: the canvas it comes from is painted over for the next page
+    t.update(0);
     this.tex.delete(key);
     this.tex.set(key, t);
     return true;
   }
 
   drop() {
-    const gl = this.gl;
-    if (gl) for (const t of this.tex.values()) gl.deleteTexture(t);
+    const k = this.kit;
+    if (k) for (const t of this.tex.values()) k.gl.deleteTexture(t.texture);
     this.tex.clear();
-  }
-
-  private u(p: WebGLProgram, name: string) {
-    let m = this.uni.get(p);
-    if (!m) this.uni.set(p, (m = new Map()));
-    if (!m.has(name)) m.set(name, this.gl!.getUniformLocation(p, name));
-    return m.get(name)!;
   }
 
   /** One frame of the turn. */
   draw(key: string, f: Fold, c: Paper) {
-    const gl = this.gl;
+    const k = this.kit;
     const t = this.tex.get(key);
-    if (!gl || !this.ok || !t || !this.sheet || !this.shadow) return false;
-    gl.viewport(0, 0, this.canvas.width, this.canvas.height);
-    gl.clearColor(0, 0, 0, 0);
-    gl.clearDepth(1);
-    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    gl.enableVertexAttribArray(0);
-
-    // the shadow on the page beneath
-    gl.disable(gl.DEPTH_TEST);
-    gl.enable(gl.BLEND);
-    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-    gl.useProgram(this.shadow);
-    gl.uniform2f(this.u(this.shadow, "uSize"), this.w, this.h);
-    gl.uniform3f(this.u(this.shadow, "uFold"), f.nx, f.ny, f.m);
-    gl.uniform1f(this.u(this.shadow, "uR"), f.r);
-    gl.uniform1f(this.u(this.shadow, "uCast"), c.cast);
-    gl.bindBuffer(gl.ARRAY_BUFFER, this.quad);
-    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-
-    // the sheet
-    gl.disable(gl.BLEND);
-    gl.enable(gl.DEPTH_TEST);
-    gl.depthFunc(gl.LEQUAL);
-    gl.useProgram(this.sheet);
-    const s = this.sheet;
-    gl.uniform2f(this.u(s, "uSize"), this.w, this.h);
-    gl.uniform3f(this.u(s, "uFold"), f.nx, f.ny, f.m);
-    gl.uniform1f(this.u(s, "uR"), f.r);
-    gl.uniform3fv(this.u(s, "uPaper"), c.paper);
-    gl.uniform3fv(this.u(s, "uBack"), c.back);
-    gl.uniform3fv(this.u(s, "uLit"), c.lit);
-    gl.uniform3fv(this.u(s, "uDim"), c.dim);
-    gl.uniform3fv(this.u(s, "uRim"), c.rim);
-    gl.uniform1f(this.u(s, "uCast"), c.cast);
-    gl.uniform1f(this.u(s, "uGhost"), c.ghost);
-    gl.activeTexture(gl.TEXTURE0);
-    gl.bindTexture(gl.TEXTURE_2D, t);
-    gl.uniform1i(this.u(s, "uTex"), 0);
-    gl.bindBuffer(gl.ARRAY_BUFFER, this.grid);
-    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, this.index);
-    gl.drawElements(gl.TRIANGLES, this.count, gl.UNSIGNED_SHORT, 0);
+    if (!k || !this.ok || !t) return false;
+    const u = k.sheet.uniforms;
+    u.uTex.value = t;
+    u.uSize.value = [this.w, this.h];
+    u.uFold.value = [f.nx, f.ny, f.m];
+    u.uR.value = f.r;
+    u.uPaper.value = c.paper;
+    u.uBack.value = c.back;
+    u.uLit.value = c.lit;
+    u.uDim.value = c.dim;
+    u.uRim.value = c.rim;
+    u.uCast.value = c.cast;
+    u.uGhost.value = c.ghost;
+    const g = k.grain.image as HTMLCanvasElement | undefined;
+    if (g) u.uGrainScale.value = [this.canvas.width / g.width, this.canvas.height / g.height];
+    k.renderer.render({ scene: k.scene, sort: false, frustumCull: false });
     return true;
   }
 
   /** An empty frame: nothing of the sheet shows. */
   clear() {
-    const gl = this.gl;
-    if (!gl || !this.ok) return;
-    gl.clearColor(0, 0, 0, 0);
-    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    const k = this.kit;
+    if (!k || !this.ok) return;
+    k.gl.clear(k.gl.COLOR_BUFFER_BIT | k.gl.DEPTH_BUFFER_BIT);
   }
 }
 
