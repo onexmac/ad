@@ -32,16 +32,15 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
   --lib-bg: #1d2731; --lib-panel: #27333f; --lib-ink: #e4e9ee; --lib-mute: #8794a2; --lib-line: #364452; --lib-key: #33414f;
   /* the page swatches in Settings */
   --sw-paper: #fbf8f1; --sw-hunny: #f4e8ca; --sw-wood: #1d3128; --sw-night: #121214;
-  /* a turning page: the paper's other side, the light and shade round its curl, the shadow it throws */
-  --curl-back: color-mix(in srgb, var(--bg) 93%, #000);
-  --curl-lit: color-mix(in srgb, var(--bg) 97%, #fff);
-  --curl-dim: color-mix(in srgb, var(--bg) 83%, #000);
-  --curl-rim: color-mix(in srgb, var(--bg) 64%, #000);
-  --curl-far: color-mix(in srgb, var(--bg) 82%, #000);
-  --curl-shade: rgba(0, 0, 0, .05);
-  --curl-crease: rgba(0, 0, 0, .16);
-  --curl-cast: rgba(0, 0, 0, .3);
-  --curl-under: rgba(0, 0, 0, .26);
+  /* a turning page (lib/hunny/curl.ts reads these): the paper's other side, the paper where the light catches the
+     roll and where it turns from it, the dark at the roll's rim; how strong a shadow the lifted paper throws (0 to 1)
+     and how much of the page shows through its back */
+  --curl-back: color-mix(in srgb, var(--bg) 94%, #000);
+  --curl-lit: color-mix(in srgb, var(--bg) 60%, #fff);
+  --curl-dim: color-mix(in srgb, var(--bg) 80%, #000);
+  --curl-rim: color-mix(in srgb, var(--bg) 66%, #000);
+  --curl-cast: .26;
+  --curl-ghost: .1;
   position: fixed; inset: 0; background: #000; color: var(--ink);
   font-family: var(--ui);
   transition: --bg .5s ease, --ink .5s ease, --mute .5s ease, --line .5s ease, --accent .5s ease, --surf .5s ease, --ground .5s ease, --hi .5s ease;
@@ -64,7 +63,7 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 .hb[data-theme="hunny"] { --hi: rgba(255, 204, 36, .6); }
 .hb[data-theme="wood"], .hb[data-theme="night"] { --hi: rgba(245, 214, 78, .3); }
 /* on the dark grounds the paper's other side is the lighter one, and its shadows need more weight to show */
-.hb[data-theme="wood"], .hb[data-theme="night"] { --curl-back: color-mix(in srgb, var(--bg) 90%, #fff); --curl-lit: color-mix(in srgb, var(--bg) 80%, #fff); --curl-dim: color-mix(in srgb, var(--bg) 96%, #fff); --curl-rim: color-mix(in srgb, var(--bg) 70%, #000); --curl-far: color-mix(in srgb, var(--bg) 95%, #fff); --curl-shade: rgba(0, 0, 0, .16); --curl-crease: rgba(0, 0, 0, .4); --curl-cast: rgba(0, 0, 0, .6); --curl-under: rgba(0, 0, 0, .5); }
+.hb[data-theme="wood"], .hb[data-theme="night"] { --curl-back: color-mix(in srgb, var(--bg) 91%, #fff); --curl-lit: color-mix(in srgb, var(--bg) 78%, #fff); --curl-dim: color-mix(in srgb, var(--bg) 72%, #000); --curl-rim: color-mix(in srgb, var(--bg) 55%, #000); --curl-cast: .55; --curl-ghost: .12; }
 .hb[data-face="news"] { --face: "Newsreader", Georgia, serif; }
 .hb[data-face="garamond"] { --face: "EB Garamond", Garamond, Georgia, serif; }
 .hb[data-face="literata"] { --face: "Literata", Georgia, serif; }
@@ -231,26 +230,11 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 .hb[data-mode="pages"] .pg-end { margin: 0; border-top: 0; padding-top: 20vh; }
 .pg-count { position: absolute; left: 0; right: 0; bottom: 30px; z-index: 2; display: none; text-align: center; font: 500 10px/1 var(--ui); letter-spacing: .16em; color: var(--mute); font-variant-numeric: tabular-nums; pointer-events: none; }
 .hb[data-mode="pages"] .pg-count { display: block; }
-/* the turning sheet. Its face is cut at the fold; the paper past the fold shows its other side coming up over a
-   roll: dark at the roll's rim, lit where it comes over the top, in shade again towards its lifted edge. --ga, --gp,
-   --gr and --gd (reader.ts) are the fold's direction, its place along a gradient laid that way, the roll's radius and
-   the paper at its rim. The other side is drawn at 0.4 of its length, so a distance seen is 2.5 of it here. */
-.pg-sheet { position: absolute; inset: 0; z-index: 4; display: none; overflow: hidden; pointer-events: none; user-select: none; -webkit-user-select: none; }
-.pg-sheet.on { display: block; }
-.pg-front { position: absolute; inset: 0; background: var(--bg); }
-.pg-sheet-in { position: absolute; inset: 0; overflow: hidden; }
-.pg-lit { position: absolute; inset: 0; background: linear-gradient(var(--ga, 180deg), transparent calc(var(--gp, 0px) - 90px), var(--curl-shade) calc(var(--gp, 0px) - 16px), var(--curl-crease) var(--gp, 0px)); }
-.pg-back { position: absolute; inset: 0; transform-origin: 0 0; filter: drop-shadow(0 0 7px var(--curl-cast)); will-change: transform; }
-.pg-back i { --at: calc(var(--gp, 0px) + var(--gd, 0px)); --u: calc(var(--gr, 0px) * 2.5); position: absolute; inset: 0; background: linear-gradient(var(--ga, 180deg),
-  var(--curl-rim) var(--at),
-  var(--curl-dim) calc(var(--at) + var(--u) * .3),
-  var(--curl-back) calc(var(--at) + var(--u) * .62),
-  var(--curl-lit) calc(var(--at) + var(--u) * 1),
-  var(--curl-back) calc(var(--at) + var(--u) * 1.7),
-  var(--curl-far) calc(var(--at) + var(--u) * 1.7 + 360px)); }
-/* the shadow the roll throws on the page under it */
-.pg-under { position: absolute; inset: 0; z-index: 3; display: none; pointer-events: none; background: linear-gradient(var(--ga, 180deg), transparent calc(var(--gp, 0px) + var(--gr, 0px) * .4), var(--curl-under) calc(var(--gp, 0px) + var(--gr, 0px)), transparent calc(var(--gp, 0px) + var(--gr, 0px) * 1.9 + 12px)); }
-.pg-under.on { display: block; }
+/* the turning sheet (lib/hunny/curl.ts): a canvas over the page for the length of a turn, showing the leaving page
+   bent as paper; the page beneath is the real text. It sits under the ribbon and the dock. */
+.pg-curl { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 4; display: none; pointer-events: none; }
+.pg-curl.on { display: block; }
+.pg-probe { position: absolute; width: 0; height: 0; visibility: hidden; pointer-events: none; }
 
 /* ---------- the dock: the bar that grows into every panel ---------- */
 .hb-dock { position: absolute; left: 8px; right: 8px; bottom: 8px; z-index: 8; border-radius: 20px; background: var(--surf); box-shadow: 0 0 0 1px var(--line), 0 10px 34px rgba(0, 0, 0, .10); overflow: hidden; will-change: transform; touch-action: none; max-width: 560px; margin: 0 auto; }

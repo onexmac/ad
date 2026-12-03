@@ -10,6 +10,8 @@
 import type { Block, Book, Lang, Unit } from "./book";
 import { rubber, Spring, SPRINGS, Tracker } from "./spring";
 import { renderQuote } from "./quote";
+import { foldAt, foldX, PageCurl, pulled, rgb, solveU, type Paper } from "./curl";
+import { paintPage, picturesReady, preloadPictures } from "./snap";
 
 /** `changelog` rides in the page in an artifact; on the site it is fetched from `logUrl` when the list is opened. */
 export type HunnyData = { books: Book[]; base: string; version?: string; changelog?: string; logUrl?: string };
@@ -276,9 +278,9 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       const pos = store.pos[id];
       const u = pos ? b.units.find((x) => x.id === pos.u) : undefined;
       const ui = u ? b.units.indexOf(u) : -1;
-      // Hunny's cover carries Sanders, from his own sheet (Marcos, 3 Dec: "sanders not Winnie"); it is not a picture in the text
+      // Hunny's cover carries Sanders walking with Mica, from their sheet (Marcos, 3 Dec: "sanders not Winnie", then "Use this one"); it is not a picture in the text
       const art = id === "hunny" ? "h-cover" : "illus61";
-      const pic = id === "hunny" ? ({ w: 413, h: 700 } as Block) : picOf(b, art);
+      const pic = id === "hunny" ? ({ w: 470, h: 469 } as Block) : picOf(b, art);
       const vol = `${t().vol} ${["I", "II", "III"][ids.indexOf(id)]}`;
       // the book as a thing: its boards, the pages between them, a cloth cover stamped with its title; under it, your place
       card.innerHTML = `<div class="bk"><i class="bk-pages"></i><div class="bk-cover"><div class="bk-plate">
@@ -346,16 +348,9 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   dock.append(panel, cut, bar);
   const sel = h("div", "hb-sel");
   const count = h("div", "pg-count");
-  const under = h("div", "pg-under");
-  // the turning sheet: its face (a copy of the page, for the length of the turn) and the paper's other side
-  const sheet = h("div", "pg-sheet");
-  const front = h("div", "pg-front");
-  const sheetIn = h("div", "pg-sheet-in");
-  front.append(sheetIn, h("i", "pg-lit"));
-  const back = h("div", "pg-back", "<i></i>");
-  const backIn = back.firstElementChild as HTMLElement;
-  sheet.append(front, back);
-  read.append(scroller, count, under, sheet, pullText, rib, dock, sel);
+  // for reading a colour token as the browser resolves it (the turning sheet's paper, curl.ts)
+  const probe = h("i", "pg-probe");
+  read.append(scroller, count, probe, pullText, rib, dock, sel);
   const barT = mid.querySelector(".bar-t") as HTMLElement;
   const barS = mid.querySelector(".bar-s") as HTMLElement;
   const barP = mid.querySelector(".bar-p i") as HTMLElement;
@@ -491,7 +486,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
 
   // ---------- three ways through a chapter: scroll, snap, pages ----------
   // Scroll is the plain one. Snap is the same scroll coming to rest a screen at a time. Pages lays the chapter out in
-  // pages and turns them like a reporter's notepad, each one lifting over the top edge.
+  // pages and turns them as a book's: each one peels from its outer edge and goes over to the left.
   //
   // All three read the same column of text. `pieces()` measures what must never be cut: each line of each paragraph,
   // each drawing, the heading. A rest in Snap is a piece's top. A page is a run of whole pieces, shown by scrolling
@@ -633,6 +628,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     else page.style.clipPath = "";
     layoutSnap();
     restore(a);
+    staleSnaps();
   }
   function setMode(m: Mode) {
     if (S.mode === m) return;
@@ -652,119 +648,148 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     syncRibbon(true);
   }
 
-  // the turn: the page being left is carried on a sheet of its own (a copy, for the length of the turn) while the real
-  // text is already the page underneath. The sheet curls as paper does: a fold travels up it from the foot, the paper
-  // past the fold rolls over a cylinder and its other side comes up over the roll, rising towards the eye, so what
-  // shows of it is short (CURL_K of its length): a roll with a lip, never a flat sheet laid on the words. `u` is how
-  // far the fold has gone: 0 the sheet lying flat, 1 the whole of it rolled off over the top edge.
-  const CURL_R = 46; // the roll's radius, once there is paper enough to make it
-  const CURL_K = 0.4; // how much of the paper past the roll shows, seen as steeply as it rises
-  let tilt = -0.14; // the fold's slope at the start, in radians: the corner nearer the finger lifts first
-  let flip: { dir: 1 | -1; from: number; to: number; commit?: boolean } | null = null;
-  /** The part of a w × h sheet on one side of a line through (px, py) with normal n: `side` 1 keeps what lies `off` or
-   *  more along n, -1 what lies short of it. As a clip-path. */
-  const cutSheet = (w: number, hh: number, px: number, py: number, nx: number, ny: number, off: number, side: 1 | -1) => {
-    const pts = [[0, 0], [w, 0], [w, hh], [0, hh]];
-    const d = (q: number[]) => ((q[0] - px) * nx + (q[1] - py) * ny - off) * side;
-    const out: string[] = [];
-    for (let i = 0; i < 4; i++) {
-      const A = pts[i];
-      const B = pts[(i + 1) % 4];
-      const da = d(A);
-      const db = d(B);
-      if (da >= 0) out.push(`${A[0].toFixed(1)}px ${A[1].toFixed(1)}px`);
-      if (da >= 0 !== db >= 0) {
-        const k = da / (da - db);
-        out.push(`${(A[0] + (B[0] - A[0]) * k).toFixed(1)}px ${(A[1] + (B[1] - A[1]) * k).toFixed(1)}px`);
-      }
+  // the turn. The page being left is painted once into a picture (snap.ts) and carried on a sheet of WebGL (curl.ts)
+  // while the real text is already the page underneath. The sheet bends as paper does: everything past a fold line
+  // is wrapped round a small cylinder, so the lines of text bend with it, go over the top and lie on the back. `u` is
+  // how far the turn has gone: 0 the sheet lying flat, 1 the whole of it gone over the binding at the left.
+  //
+  // The pictures are made when a page comes to rest, not when a finger lands: this page (to turn on) and the one
+  // before (to turn back to), so the first frame of a turn costs nothing.
+  const EDGE_BACK = 28; // the strip at the left that belongs to the swipe back to the shelf, not to a page
+  const curlR = () => clamp(scroller.clientWidth * 0.085, 26, 40); // a gentle bend
+  let curl: PageCurl | null = null;
+  let tilt = 0.14; // the fold's lean at the start, in radians: the corner nearer the finger lifts first
+  let flip: { dir: 1 | -1; from: number; to: number; key: string; commit?: boolean } | null = null;
+  let paper: Paper | null = null;
+  let snapGen = 0;
+  let snapBg = "";
+  let curlT = 0;
+  const scratch = typeof document !== "undefined" ? document.createElement("canvas") : null;
+  const stillPlease = () => !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  /** Is there a sheet to turn? Without WebGL, or for a reader who asked for less motion, a page changes with a slide. */
+  function curlOn() {
+    if (stillPlease()) return false;
+    if (!curl) {
+      curl = new PageCurl();
+      read.insertBefore(curl.canvas, pullText);
     }
-    return out.length > 2 ? `polygon(${out.join(",")})` : "inset(50%)";
-  };
-  const flipS = new Spring(0, (u) => {
-    const w = scroller.clientWidth;
-    const hh = scroller.clientHeight;
-    const uu = clamp(u, 0, 1);
-    // the fold: it leaves from the foot's corner on the finger's side and squares up as it nears the binding
-    const a = tilt * (1 - uu);
-    const nx = -Math.sin(a);
-    const ny = Math.cos(a);
-    const px = a < 0 ? w : 0;
-    const py = lerp(hh, -CURL_R * 1.5, uu);
-    // how much paper is past the fold, at most; a roll needs half a turn of it (π r)
-    const past = Math.max(0, (w - px) * nx + (hh - py) * ny, -px * nx + (hh - py) * ny);
-    const r = Math.min(CURL_R, past / Math.PI);
-    const d0 = (Math.PI / 2) * r; // the paper at the roll's silhouette: a quarter turn past the fold
-    if (past < 0.5) {
-      front.style.clipPath = "";
-      back.style.visibility = under.style.visibility = "hidden";
-      return;
-    }
-    back.style.visibility = under.style.visibility = "";
-    // the face shows up to the fold, or up to the lip while the lip is still short of it
-    front.style.clipPath = cutSheet(w, hh, px, py, nx, ny, Math.max(0, r - CURL_K * (past - d0)), -1);
-    // the other side of the paper: everything past the silhouette, turned over and drawn short. Paper `d` past the fold
-    // shows at r − K (d − d0): the silhouette r beyond the fold, the rest coming back over it
-    backIn.style.clipPath = cutSheet(w, hh, px, py, nx, ny, d0, 1);
-    const k1 = 1 + CURL_K;
-    const m = k1 * (px * nx + py * ny) + r + CURL_K * d0;
-    back.style.transform = `matrix(${1 - k1 * nx * nx},${-k1 * nx * ny},${-k1 * nx * ny},${1 - k1 * ny * ny},${m * nx},${m * ny})`;
-    // the shading runs across the fold: where the fold sits on a gradient laid along n over the whole sheet
-    const g = (w * Math.abs(nx) + hh * Math.abs(ny)) / 2 + (px - w / 2) * nx + (py - hh / 2) * ny;
-    for (const el of [sheet, under]) {
-      el.style.setProperty("--ga", `${((Math.atan2(nx, -ny) * 180) / Math.PI).toFixed(2)}deg`);
-      el.style.setProperty("--gp", `${g.toFixed(1)}px`);
-      el.style.setProperty("--gr", `${r.toFixed(1)}px`);
-      el.style.setProperty("--gd", `${d0.toFixed(1)}px`);
-    }
-  });
-  function sheetOf(n: number) {
-    sheetIn.innerHTML = "";
-    const c = page.cloneNode(true) as HTMLElement;
-    c.style.transform = "";
-    c.style.opacity = "";
-    c.style.clipPath = clipOf(n);
-    c.querySelector(".snap-marks")?.remove();
-    sheetIn.appendChild(c);
-    sheet.classList.add("on");
-    under.classList.add("on");
-    sheetIn.scrollTop = Math.max(0, pg[n].S - PAD_T);
+    return curl.ok;
   }
+  /** The paper's colours for the sheet, from the theme's own tokens. */
+  function paperOf(): Paper {
+    const col = (v: string) => {
+      probe.style.color = `var(${v})`;
+      return rgb(getComputedStyle(probe).color);
+    };
+    const st = getComputedStyle(root);
+    const num = (v: string, d: number) => {
+      const n = parseFloat(st.getPropertyValue(v));
+      return Number.isFinite(n) ? n : d;
+    };
+    return { paper: col("--bg"), back: col("--curl-back"), lit: col("--curl-lit"), dim: col("--curl-dim"), rim: col("--curl-rim"), cast: num("--curl-cast", 0.3), ghost: num("--curl-ghost", 0.1) };
+  }
+  /** Page n as a picture on the sheet: painted now unless it is already there. */
+  function snapOf(n: number): string | null {
+    if (!curl?.ok || !unit || !pg[n] || !scratch) return null;
+    const bg = getComputedStyle(read).backgroundColor;
+    if (bg !== snapBg) {
+      // the paper changed under the pictures (a theme on its way in)
+      snapBg = bg;
+      snapGen++;
+      curl.drop();
+    }
+    const key = `${unit.id}|${n}|${snapGen}`;
+    if (curl.has(key)) return key;
+    const sr = scroller.getBoundingClientRect();
+    curl.size(scroller.clientWidth, scroller.clientHeight);
+    paintPage(
+      {
+        page,
+        w: scroller.clientWidth,
+        h: scroller.clientHeight,
+        dpr: curl.dpr,
+        left: sr.left,
+        top: sr.top,
+        colTop: pageTop(),
+        scroll: Math.max(0, pg[n].S - PAD_T),
+        from: pg[n].A,
+        to: pg[n].B,
+        bg,
+        extras: [{ el: count, text: `${n + 1} / ${pg.length}` }],
+      },
+      scratch,
+    );
+    return curl.load(key, scratch, 3) ? key : null;
+  }
+  /** The words or their look changed: the pictures are of what was. */
+  function staleSnaps() {
+    snapGen++;
+    curl?.drop();
+    queueSnap();
+  }
+  /** When the page has come to rest, paint it and the one before, each in an idle moment of its own. */
+  function queueSnap() {
+    clearTimeout(curlT);
+    if (S.mode !== "pages" || !unit) return;
+    curlT = window.setTimeout(() => {
+      if (S.mode !== "pages" || !unit || going || flip || !book || readX.x > 0.5 || !curlOn()) return;
+      if (!picturesReady(page)) return void preloadPictures(page).then(queueSnap);
+      const idle: (f: () => void) => void = (window as unknown as { requestIdleCallback?: (f: () => void) => void }).requestIdleCallback?.bind(window) ?? ((f) => setTimeout(f, 0));
+      const calm = () => S.mode === "pages" && !!unit && !going && !flip;
+      idle(() => {
+        if (!calm()) return;
+        snapOf(pn);
+        if (pn > 0) idle(() => calm() && snapOf(pn - 1));
+      });
+    }, 160);
+  }
+  const flipS = new Spring(0, (u) => {
+    const f = flip;
+    if (!f || !curl || !paper) return;
+    curl.draw(f.key, foldAt(u, tilt, scroller.clientWidth, scroller.clientHeight, curlR()), paper);
+  });
   function clearSheet() {
     flip = null;
-    sheet.classList.remove("on");
-    under.classList.remove("on");
-    front.style.clipPath = "";
-    sheetIn.innerHTML = "";
+    curl?.canvas.classList.remove("on");
   }
-  /** Forward: the sheet is this page, lifting off the next. Back: the sheet is the page before, coming down over this one. */
-  function startFlip(to: number): boolean {
+  /** Forward: the sheet is this page, peeling off the next. Back: the sheet is the page before, coming over this one.
+   *  "" when there is no such page; "slid" when there is no sheet to turn and the page simply changed. */
+  function startFlip(to: number): "" | "flip" | "slid" {
     finishFlip();
-    if (S.mode !== "pages" || to < 0 || to >= pg.length || to === pn) return false;
+    if (S.mode !== "pages" || to < 0 || to >= pg.length || to === pn) return "";
     const from = pn;
-    if (to > pn) {
-      sheetOf(pn);
+    const dir = to > pn ? 1 : -1;
+    const key = curlOn() ? snapOf(dir > 0 ? pn : to) : null;
+    if (!key) {
       setPage(to);
-      flipS.jump(0);
-      flip = { dir: 1, from, to };
-    } else {
-      sheetOf(to);
-      flipS.jump(1);
-      flip = { dir: -1, from, to };
+      page.animate?.(
+        stillPlease() ? [{ opacity: 0.4 }, { opacity: 1 }] : [{ opacity: 0, transform: `translate3d(${dir * 22}px,0,0)` }, { opacity: 1, transform: "translate3d(0,0,0)" }],
+        { duration: 170, easing: "ease-out" },
+      );
+      turned(dir);
+      return "slid";
     }
-    return true;
+    paper = paperOf();
+    flip = { dir, from, to, key };
+    curl!.canvas.classList.add("on");
+    // the sheet goes down and the page beneath it changes in the same frame
+    flipS.jump(dir > 0 ? 0 : 1);
+    if (dir > 0) setPage(to);
+    return "flip";
   }
   const landFlip = (f: NonNullable<typeof flip>) => {
     if (f.dir > 0 && !f.commit) setPage(f.from);
     if (f.dir < 0 && f.commit) setPage(f.to);
     clearSheet();
     if (f.commit) turned(f.dir);
+    else queueSnap();
   };
   function endFlip(commit: boolean, velocity = 0) {
     const f = flip;
     if (!f) return;
     f.commit = commit;
     const flat = f.dir > 0 ? !commit : commit; // does the sheet end lying flat?
-    flipS.to(flat ? 0 : 1, { ...SPRINGS.flip, velocity, rest: 0.004 }, () => flip === f && landFlip(f));
+    flipS.to(flat ? 0 : 1, { ...SPRINGS.flip, velocity, rest: 0.002 }, () => flip === f && landFlip(f));
   }
   function finishFlip() {
     const f = flip;
@@ -779,27 +804,30 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     syncRibbon();
     clearTimeout(posT);
     posT = window.setTimeout(savePos, 300);
+    queueSnap();
   }
-  /** The fold's slope for a finger at `x` of the page's width (0 to 1): the corner on its side lifts first. */
-  const tiltAt = (x: number) => {
-    const k = clamp(x * 2 - 1, -1, 1);
-    return -(k < 0 ? -1 : 1) * (0.1 + 0.16 * Math.abs(k));
+  /** The fold's lean for a finger at `y` of the page's height (0 to 1): it peels from the corner on the finger's side. */
+  const tiltAt = (y: number) => {
+    const k = clamp(y * 2 - 1, -1, 1);
+    return (k < 0 ? -1 : 1) * (0.07 + 0.25 * Math.abs(k));
   };
   /** Past the last page is the next chapter; before the first, the end of the one before. */
   function edge(dir: 1 | -1) {
     const n = book && unit ? book.units[book.units.indexOf(unit) + dir] : undefined;
     if (n) go(n, dir, 0, null, dir < 0);
   }
-  function turn(dir: 1 | -1, x = 0.72) {
+  function turn(dir: 1 | -1, y = 0.78) {
     if (going || !book || !unit || S.mode !== "pages") return;
     finishFlip();
-    tilt = tiltAt(x);
-    if (!startFlip(pn + dir)) return edge(dir);
+    tilt = tiltAt(y);
+    const how = startFlip(pn + dir);
+    if (!how) return edge(dir);
     haptic.select();
-    endFlip(true);
+    if (how === "flip") endFlip(true);
   }
   function flipTo(n: number) {
-    if (startFlip(n)) endFlip(true);
+    tilt = tiltAt(0.78);
+    if (startFlip(n) === "flip") endFlip(true);
   }
 
   // ---------- going between units ----------
@@ -819,6 +847,8 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     else if (dir < 0) scroller.scrollTop = scroller.scrollHeight;
     updateBar();
     syncRibbon(true);
+    void preloadPictures(page);
+    staleSnaps();
   }
   function go(u: Unit, dir: number, from = 0, at: { i: number; f: number } | null = null, atEnd = false) {
     if (going) return;
@@ -948,28 +978,47 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     if (paneId) return closePane();
     if (S.mode === "pages") {
       if (turnMoved) return;
-      // a tap low on the page turns it, a tap high turns back; the middle is the dock's
+      // as in a book: a tap at the right edge turns the page, one at the left turns back; the middle is the dock's
       const r = scroller.getBoundingClientRect();
       const y = (e.clientY - r.top) / r.height;
       const x = (e.clientX - r.left) / r.width;
-      if (y > 0.66) return turn(1, x);
-      if (y < 0.33) return turn(-1, x);
+      if (x > 0.7) return turn(1, y);
+      if (x < 0.3) return turn(-1, y);
     }
     showDock(dockHidden);
   });
 
   // ---------- pages: the finger turns the page ----------
-  // Up curls this page off from its foot, the fold running ahead of the finger; down brings the one before back over
-  // it. Let go past a third, or with a flick, and it goes; otherwise it falls back.
+  // As a book's: drawn to the left, this page peels from its right edge and the paper's edge stays under the finger;
+  // drawn to the right, the one before comes over from the left, its roll under the finger. (Up and down do the same
+  // two things, for a thumb that scrolls.) Let go past a fifth of the way, or with a flick, and it goes; otherwise
+  // it falls back. The strip at the left edge is the swipe back to the shelf.
   let turnMoved = false;
   {
     let id = -1;
     let x0 = 0;
     let y0 = 0;
-    let lock: "" | "y" | "edge" | "no" = "";
+    let lock: "" | "x" | "y" | "edge" | "plain" | "no" = "";
     let dir: 1 | -1 = 1;
     let reach = 1;
+    let row = 0; // the finger's height on the sheet
     const tr = new Tracker();
+    /** How far the turn is for a finger `dx` from where it landed: forward, the paper's edge follows the finger;
+     *  back, the roll does. */
+    const uFor = (dx: number) => {
+      const w = scroller.clientWidth;
+      const hh = scroller.clientHeight;
+      const r = curlR();
+      if (dir > 0) {
+        const want = Math.max(0, -dx);
+        return solveU((u) => {
+          const f = foldAt(u, tilt, w, hh, r);
+          return pulled(w * f.nx + row * f.ny - f.m, r) * f.nx >= want;
+        });
+      }
+      const want = Math.max(0, dx) * 1.15;
+      return solveU((u) => foldX(foldAt(u, tilt, w, hh, r), row) + 1.3 * r <= want);
+    };
     scroller.addEventListener("pointerdown", (e) => {
       turnMoved = false;
       if (S.mode !== "pages" || e.pointerType === "mouse" || id !== -1 || going || flying) return;
@@ -986,39 +1035,42 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       if (!lock) {
         if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
         const sl = window.getSelection();
-        if (Math.abs(dy) <= Math.abs(dx) || (sl && !sl.isCollapsed) || going) {
+        const sr = scroller.getBoundingClientRect();
+        const across = Math.abs(dx) > Math.abs(dy);
+        if ((sl && !sl.isCollapsed) || going || (across && dx > 0 && x0 - sr.left < EDGE_BACK)) {
           lock = "no";
           return;
         }
-        dir = dy < 0 ? 1 : -1;
+        dir = (across ? dx < 0 : dy < 0) ? 1 : -1;
         turnMoved = true;
         hideSel();
-        const H = scroller.clientHeight;
-        // forward, the finger's way to the top edge is the whole turn; back, a little over half the page's height
-        // lays the returning page flat
-        const sr = scroller.getBoundingClientRect();
-        reach = dir > 0 ? Math.max(140, y0 - sr.top) : H * 0.55;
-        tilt = tiltAt((x0 - sr.left) / sr.width);
-        lock = startFlip(pn + dir) ? "y" : "edge";
+        row = y0 - sr.top;
+        tilt = tiltAt(row / sr.height);
+        // up and down: forward, the finger's way to the top edge is the whole turn; back, a little over half the height
+        reach = dir > 0 ? Math.max(140, y0 - sr.top) : scroller.clientHeight * 0.55;
+        if (!curlOn()) lock = "plain";
+        else lock = startFlip(pn + dir) === "flip" ? (across ? "x" : "y") : "edge";
         try {
           scroller.setPointerCapture(id);
         } catch {}
       }
-      if (lock !== "y") return;
-      tr.add(0, e.clientY);
-      flipS.jump(dir > 0 ? clamp(-dy / reach, 0, 1) : 1 - clamp(dy / reach, 0, 1));
+      if (lock !== "x" && lock !== "y") return;
+      const u = lock === "x" ? uFor(dx) : dir > 0 ? clamp(-dy / reach, 0, 1) : 1 - clamp(dy / reach, 0, 1);
+      tr.add(u * 1000, 0);
+      flipS.jump(u);
     });
     const up = (e: PointerEvent, cancel = false) => {
       if (e.pointerId !== id) return;
       id = -1;
-      const dy = e.clientY - y0;
-      if (lock === "edge" && !cancel && dy * -dir > 48) edge(dir);
-      if (lock !== "y") return;
-      const v = tr.velocity().y; // px/ms, down is positive
+      const far = Math.max(Math.abs(e.clientX - x0), Math.abs(e.clientY - y0));
+      if (lock === "edge" && !cancel && far > 48) edge(dir);
+      if (lock === "plain" && !cancel && far > 36) turn(dir);
+      if (lock !== "x" && lock !== "y") return;
+      const v = tr.velocity().x; // of u, per second
       const u = flipS.x;
-      const commit = !cancel && (dir > 0 ? u > 0.3 || v < -0.4 : u < 0.7 || v > 0.4);
+      const commit = !cancel && (dir > 0 ? u > 0.2 || v > 0.45 : u < 0.8 || v < -0.45);
       if (commit) haptic.select();
-      endFlip(commit, (-v * 1000) / reach);
+      endFlip(commit, v);
     };
     scroller.addEventListener("pointerup", (e) => up(e));
     scroller.addEventListener("pointercancel", (e) => up(e, true));
@@ -1179,7 +1231,9 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       if (!lock) {
         if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
         const s = window.getSelection();
-        if (dx > 0 && Math.abs(dx) > Math.abs(dy) * 1.2 && !(s && !s.isCollapsed) && !pulling) {
+        // in Pages a swipe to the right turns back a page; the way back to the shelf is the strip at the left edge
+        const page0 = S.mode !== "pages" || x0 - read.getBoundingClientRect().left < EDGE_BACK;
+        if (dx > 0 && page0 && Math.abs(dx) > Math.abs(dy) * 1.2 && !(s && !s.isCollapsed) && !pulling) {
           lock = "x";
           readX.stop();
           hideSel();
@@ -1699,6 +1753,8 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
         if (S.theme === x) return;
         S.theme = x;
         root.dataset.theme = x;
+        // the colours take half a second to arrive: the pages' pictures are made again once they have
+        setTimeout(staleSnaps, 620);
         sws.forEach((s, k) => s.classList.toggle("on", THEMES[k] === x));
         haptic.select();
         save();
@@ -1945,6 +2001,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     window.getSelection()?.removeAllRanges();
     hideSel();
     wrapHigh(hh, true);
+    staleSnaps();
     haptic.complete();
   }
   function removeHigh(id: string) {
@@ -1956,6 +2013,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       m.remove();
       (p as HTMLElement).normalize?.();
     });
+    staleSnaps();
     haptic.select();
   }
   function showHighMenu(mk: HTMLElement) {
