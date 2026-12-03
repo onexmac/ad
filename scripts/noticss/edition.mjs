@@ -10,7 +10,7 @@
  *
  * Options: --slot manana|tarde (default: by the hour in Costa Rica), --date YYYY-MM-DD.
  *
- * Steps: the brief (the model, or --from) → tidy → photos → the sky → number
+ * Steps: what readers lean toward (taste.mjs, for the suggestions) → the brief (the model, or --from) → tidy → photos → the sky → number
  * → data/noticss/<date>-<slot>.json, checked against the schema → the
  * manifest (data/noticss/index.ts), which lists the newest editions for the app.
  * Run twice a day by .github/workflows/noticss.yml.
@@ -125,7 +125,8 @@ async function main() {
       return;
     }
     const { generate } = await import("./generate.mjs");
-    brief = await generate({ date, slot, previous });
+    const { readersTaste } = await import("./taste.mjs");
+    brief = await generate({ date, slot, previous, taste: await readersTaste() });
   }
 
   const { brief: clean, problems } = tidy(brief);

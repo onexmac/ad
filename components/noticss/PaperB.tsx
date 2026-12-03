@@ -22,6 +22,7 @@ import { darken, hexToRgb, topTone } from "@/lib/noticss/tone";
 import { Page, Peek, StackFlow, titleOf, type SectionNext } from "./b/Pages";
 import { RingBlack } from "./b/Ring";
 import { useFollowing } from "@/lib/noticss/following";
+import { useReaderSync } from "@/lib/noticss/sync";
 import { Bookmark } from "@/components/updatr/Bookmark";
 import {
   BOTTOM,
@@ -94,6 +95,8 @@ export function PaperB({ paper: first, source = webSource }: { paper: Paper; sou
   // Followed topics: the section is rebuilt from them only while no page is
   // open (a page never changes under the finger).
   const following = useFollowing();
+  // Likes, topics and order, in step with the reader's other devices (1.3.0).
+  useReaderSync(!!source.live);
   const [snap, setSnap] = useState<string[]>(following.ids);
   if (!open && snap !== following.ids) setSnap(following.ids);
   // The reader's taste picks a share of every section. It is read once per
@@ -1576,6 +1579,7 @@ export function PaperB({ paper: first, source = webSource }: { paper: Paper; sou
               sections={sections}
               current={sections[sec]?.id ?? ""}
               defaultOrder={baseSections.slice(1).map((s) => s.id)}
+              devices={!!source.live}
               onDone={finishOverview}
             />
           ) : null}

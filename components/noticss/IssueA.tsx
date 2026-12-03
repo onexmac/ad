@@ -8,6 +8,7 @@ import { categoryName, categoryOrder, kindName, type Category, type Edition, typ
 import type { Franchise, Item } from "@/data/updatr/types";
 import { editionKey, notesOf, type Paper } from "@/lib/noticss/editions";
 import { webSource, type PaperSource } from "@/lib/noticss/source";
+import { useReaderSync } from "@/lib/noticss/sync";
 import { dayMonth, longDate, pad, shortDate, spell, weekday } from "@/lib/noticss/format";
 import { HoldImage, type OpenFrom } from "@/components/updatr/HoldImage";
 import { Detail } from "@/components/updatr/Detail";
@@ -132,6 +133,8 @@ export function IssueA({ paper: first, source = webSource }: { paper: Paper; sou
   const ed = paper.edition;
   const editions = paper.index;
   const pickRef = useRef("");
+  // Likes and topics, in step with the reader's other devices (1.3.0).
+  useReaderSync(!!source.live);
   const issue = useMemo(() => compose(ed), [ed]);
   const all = useMemo(() => notesOf(ed), [ed]);
   const opener = useOpener();
