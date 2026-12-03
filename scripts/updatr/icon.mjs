@@ -5,8 +5,9 @@
  * tokens in the route's globals.css).
  *
  * It is the app's arrow, only larger: the same path, the same weight for its
- * size, square caps, a mitred corner. Small, on the upper right (Marcos,
- * 3 Dec: "Smaller the icon, towards the upper right. On the upper right."):
+ * size, square caps, a mitred corner. On the upper right (Marcos, 3 Dec:
+ * "Smaller the icon, towards the upper right. On the upper right."), then
+ * sized up from there: 32% was too small, 43% still small, 48% the one.
  * - Size: its inked box spans SIZE of the square.
  * - Place: the head's corner sits INSET in from the top edge and as far in
  *   from the right one, so the shaft lies on the square's diagonal, pointing
@@ -35,7 +36,7 @@ const W = Number(arrows.match(/\bARROW_WEIGHT\s*=\s*([\d.]+)/)?.[1]);
 if (!ARROW || !W) throw new Error("icon: lib/updatr/arrows.ts no longer holds the out arrow and its weight");
 
 const S = 1024; // the canvas
-const SIZE = 0.32; // the arrow's inked box, as a share of the square
+const SIZE = 0.48; // the arrow's inked box, as a share of the square
 const INSET = 0.17; // from the top and right edges to the head's corner, as a share of the square
 
 // The app's own colours: the first definition of a token in the stylesheet is the app's look.
