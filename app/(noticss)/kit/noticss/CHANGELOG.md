@@ -27,8 +27,30 @@ Each entry gives the date and time in Costa Rica, the commit, and the pull reque
 - **1.2.0** Don't turn a sideways gesture into a vertical motion: "a vertical design" is the black's own layout (its content stacked), and the black comes from where the swipe leads; movement follows the finger's axis.
 - **1.2.5** Don't build the way round as a mode laid over the paper: the sections are a ring with no end, and the black between the last section and Titulares is a stop on it like any section, drawn before anyone reaches it, reading the finger's way at every moment.
 - **1.3.4** Don't show a photo at the size its site gives it: a phone keeps every picture on the page decoded at its own size (4 bytes a pixel), whatever size it is shown at, and iOS ends the tab when they add up. Ask for the size it is shown at; count pixels, not bytes.
+- **1.3.5** Don't say the date more than once on the main: the cover's line is the date; the chip says the edition's number and slot, and a card or a note shows a date only when it is from another day.
 
 Open: none on record.
+
+## 1.3.6 · 2026-12-03 10:15
+
+**Claude:** The weather gets three tries now. Two mornings running, a single dropped connection to the forecast left the cover reading "sin pronóstico" all day.
+
+Found while fixing 1.3.5 (this morning's cover had no weather).
+
+- The pipeline asks Open-Meteo up to three times, 10 and then 20 seconds apart, before it gives up on the weather; the log says why each try failed. The morning editions of 2 and 3 December went out without it ("fetch failed", one try).
+- Shipped in the same push as 1.3.5. ([#411](https://github.com/onexmac/ad/pull/411))
+
+## 1.3.5 · 2026-12-03 10:15
+
+**Claude:** One date on the cover. It used to tell you it was the 3rd of December three times before the first headline, in case you missed it; now it says so once.
+
+Reported by Marcos, 3 Dec: "El main sigue tienendo 3 fechas."
+
+- The cause: the cover said the date in its line under the masthead ("Jueves 3 de diciembre de 2026"), again in the edition chip ("Nº 16 · 3 dic · mañana"), and again at the foot of every card ("5 notas · 3 dic · Foto: …"). On a tall screen a fourth line over the masthead ("Nº 16 · Jueves · mañana") repeated the chip.
+- Now the line under the masthead is the date. The chip says "Nº 16 · mañana"; only on a short screen, where that line steps aside for the weather, does the chip carry the date ("Nº 16 · 3 dic · mañana"), so there is always exactly one. The line over the masthead is gone.
+- Cards no longer carry the date. A storyline from an earlier edition still says "De la edición del …", and a note shows its date only when it was published on another day than the edition's. "Cifras" no longer repeats the date either.
+- The editions list in the chip's dropdown keeps each edition's date: that is where they tell editions apart.
+- Checked on screens 600, 659 and 852 points tall: one date on the cover at each. ([#411](https://github.com/onexmac/ad/pull/411))
 
 ## 1.3.4 · 2026-12-03 08:20
 

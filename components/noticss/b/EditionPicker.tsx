@@ -40,6 +40,21 @@ const HANDOFF = 0.85;
 const label = (e: EditionRef) =>
   `Nº ${e.number} · ${e.slot ? `${shortDate(e.date)} · ${slotName[e.slot]}` : dayMonth(e.date)}`;
 
+/**
+ * The chip: the edition's number and its slot. Its date is the cover's line
+ * above it (one date on the page, 1.3.5); only a short screen, which hides
+ * that line, shows it here.
+ */
+function ChipLabel({ e }: { e: EditionRef }) {
+  return (
+    <span>
+      {`Nº ${e.number}`}
+      <span className="hidden [@media(max-height:640px)]:inline">{` · ${e.slot ? shortDate(e.date) : dayMonth(e.date)}`}</span>
+      {e.slot ? ` · ${slotName[e.slot]}` : ""}
+    </span>
+  );
+}
+
 function Chevron({ className = "" }: { className?: string }) {
   return (
     <svg
@@ -249,7 +264,7 @@ export function EditionPicker({
         }}
         className="flex items-center gap-2 rounded-full bg-paper px-3 py-[6px] text-[13px] italic text-ink"
       >
-        {label(current)}
+        <ChipLabel e={current} />
         <Chevron className="text-ink-soft" />
       </button>
 
@@ -279,7 +294,7 @@ export function EditionPicker({
                   onClick={() => !slid() && close()}
                   className="flex w-full items-center gap-2 whitespace-nowrap px-3 py-[6px] text-left text-[13px] italic"
                 >
-                  {label(current)}
+                  <ChipLabel e={current} />
                   <motion.span
                     style={{ rotate: turn }}
                     className="inline-flex text-ink-soft"
