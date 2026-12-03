@@ -34,7 +34,7 @@ export const firstLook: Look = LAB === "eva02" ? "noir" : LAB === "eva01" ? BENC
 
 /** Each look's tones, by page id; a page not listed is `base`. */
 export const TONES: Record<Look, Record<string, Tone>> = {
-  paper: { dossier: "inverse", "dossier-strip": "inverse", "for-you": "inverse", briefs: "alt" },
+  paper: { dossier: "inverse", "dossier-strip": "inverse", trailers: "inverse", "for-you": "inverse", briefs: "alt" },
   noir: {
     contents: "inverse",
     note: "accent",

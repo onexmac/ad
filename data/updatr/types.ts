@@ -12,6 +12,20 @@ export type Franchise = {
   watching: string;
 };
 
+/**
+ * A story's video on YouTube, as YouTube answered for it when the edition was
+ * written (scripts/updatr/video.mjs): a Short is the tall kind.
+ */
+export type Video = {
+  id: string;
+  kind: "video" | "short";
+  title?: string;
+  /** The channel. */
+  by?: string;
+  /** A still, on YouTube's image host. */
+  thumb?: string;
+};
+
 export type Item = {
   id: string;
   franchise: string;
@@ -29,6 +43,8 @@ export type Item = {
   source: string;
   url?: string;
   image?: string;
+  /** Its trailer, showcase or Short: played in the article, in the picture's place. */
+  video?: Video;
   /** True for placeholder entries invented for the prototype. */
   mock?: boolean;
   /** 3 changes what the reader does this week, 2 worth knowing, 1 context. */

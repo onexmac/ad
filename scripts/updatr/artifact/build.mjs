@@ -12,6 +12,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import * as esbuild from "esbuild";
 import postcss from "postcss";
 import tailwind from "@tailwindcss/postcss";
@@ -37,13 +38,15 @@ const urls = [
   ...new Set(
     editionFiles.flatMap((f) => {
       const ed = JSON.parse(fs.readFileSync(path.join(ROOT, "data/updatr", f), "utf8"));
-      return [...ed.items, ...ed.suggestions, ...(ed.next ?? [])].map((e) => e.image).filter(Boolean);
+      // Every picture a page shows: an entry's own, a poster's, and a video's still.
+      return [...ed.items, ...ed.suggestions, ...(ed.next ?? [])].flatMap((e) => [e.image, e.video?.thumb]).filter(Boolean);
     }),
   ),
 ];
 const map = {};
-urls.forEach((u, n) => {
-  const file = `img/${String(n).padStart(2, "0")}.jpg`;
+urls.forEach((u) => {
+  // Named by its address, so a new picture never renames the ones already published.
+  const file = `img/${createHash("sha1").update(u).digest("hex").slice(0, 10)}.jpg`;
   try {
     execFileSync("python3", [
       "-c",

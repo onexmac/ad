@@ -72,7 +72,14 @@
       ],
       "source": "HoYoverse",
       "url": "https://zenless.hoyoverse.com/en-us/news/167559",
-      "image": "https://clan.akamai.steamstatic.com/images/46096005/b0ad9d562ae08b67dee2750b1abb0c0b615f733d.png"
+      "image": "https://clan.akamai.steamstatic.com/images/46096005/b0ad9d562ae08b67dee2750b1abb0c0b615f733d.png",
+      "video": {
+        "id": "vqBMHTrV6t8",
+        "kind": "short",
+        "title": "Zenless Zone Zero Version 3.4 \"The Finality of the Day\" Is Now Live!",
+        "by": "Zenless Zone Zero",
+        "thumb": "https://i.ytimg.com/vi/vqBMHTrV6t8/oar2.jpg"
+      }
     },
     {
       "id": "sb-bayonetta-costumes",
@@ -93,7 +100,14 @@
       ],
       "source": "Siliconera",
       "url": "https://www.siliconera.com/stellar-blade-bayonetta-crossover-costumes-released/",
-      "image": "https://www.siliconera.com/wp-content/uploads/2026/11/stellar-blade-secret-bayonetta-costume-revealed.jpg"
+      "image": "https://www.siliconera.com/wp-content/uploads/2026/11/stellar-blade-secret-bayonetta-costume-revealed.jpg",
+      "video": {
+        "id": "AToyS3S0SBs",
+        "kind": "video",
+        "title": "Stellar Blade - Official Bayonetta Collaboration Trailer",
+        "by": "GameTrailers",
+        "thumb": "https://i.ytimg.com/vi/AToyS3S0SBs/maxresdefault.jpg"
+      }
     },
     {
       "id": "zzz-3-5-agents",

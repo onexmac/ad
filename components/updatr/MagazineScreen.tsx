@@ -6,9 +6,9 @@ import { springs } from "@/lib/histok/springs";
 import { haptic } from "@/lib/histok/haptic";
 import { kindLabel, kindOrder, type Franchise, type Item, type Kind } from "@/data/updatr/types";
 import { SNAPSHOT, countdown, daysFrom, dot, pad, spell } from "@/lib/updatr/format";
-import { buildIssue } from "@/lib/updatr/issue";
+import { buildIssue, stillOf } from "@/lib/updatr/issue";
 import { HoldImage, type OpenFrom } from "./HoldImage";
-import { Detail } from "./Detail";
+import { Detail, PlayGlyph } from "./Detail";
 import { Row } from "./GridScreen";
 import { VariantSwitch } from "./VariantSwitch";
 import { SnapStrip } from "./SnapStrip";
@@ -28,6 +28,8 @@ import { Watching } from "./Watching";
 import { Arrow } from "./Arrow";
 import { GROW_SPRING, Grow } from "./Grow";
 import { Page, snapOff, usePageProgress, useSnapPages } from "./Pages";
+import { SyncBlock } from "./SyncBlock";
+import { useSyncLifecycle } from "@/lib/updatr/sync";
 
 /* ---------- navigation ---------- */
 
@@ -299,6 +301,8 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
   const opener = useOpener();
   // Page by page: the document snaps to each page while the magazine is up.
   useSnapPages();
+  // The reader is shared between their devices (lib/updatr/sync.ts).
+  useSyncLifecycle();
   const { opened } = opener;
   const [where, setWhere] = useState({ section: "Cover", tab: "issue", folio: "01" });
   const [filter, setFilter] = useState<Kind | "all">("all");
@@ -862,6 +866,113 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
     });
   }
 
+  // Trailers: the stories with a video, each shown by the video's still. Two
+  // wide ones share a page; a Short stands tall on its own. A tap opens the
+  // article with the video starting in the picture's place.
+  const trailerPages: Item[][] = [];
+  for (const item of issue.trailers) {
+    const last = trailerPages[trailerPages.length - 1];
+    if (item.video?.kind !== "short" && last?.length === 1 && last[0].video?.kind !== "short") last.push(item);
+    else trailerPages.push([item]);
+  }
+  const trailerKey = (item: Item) => `m-trailer-${item.id}`;
+  const watch = (item: Item) => ({
+    ...fly(item, trailerKey(item)),
+    onOpen: (from: OpenFrom) => opener.open(item.id, { key: trailerKey(item), ...from }, "a", true),
+  });
+  /** On a still: this one plays. It leaves with the picture. */
+  const playMark = (item: Item) => (
+    <span
+      aria-hidden
+      className="tone-accent pointer-events-none absolute bottom-0 left-0 grid h-10 w-10 place-items-center transition-opacity duration-150"
+      style={{ opacity: opener.isAway(trailerKey(item)) ? 0 : 1 }}
+    >
+      <PlayGlyph size={14} />
+    </span>
+  );
+  const trailerLine = (item: Item) => (
+    <>
+      {byId[item.franchise]?.code} — {item.video?.kind === "short" ? "Short" : "Video"}
+      {item.video?.by ? <span className="text-ink-faint"> · {item.video.by}</span> : null}
+    </>
+  );
+  trailerPages.forEach((chunk, pi) => {
+    const first = chunk[0];
+    const tall = first.video?.kind === "short";
+    specs.push({
+      id: pi === 0 ? "trailers" : `trailers-${pi + 1}`,
+      name: "Trailers",
+      tab: "latest",
+      render: (folio) => (
+        <div className="flex h-full flex-col pb-[92px] pt-[calc(28px+var(--sat))]">
+          <div className="px-5">
+            <Folio n={folio} label="Trailers" right={`${pad(pi + 1)} / ${pad(trailerPages.length)}`} />
+          </div>
+          {tall ? (
+            // A Short: the still at its own height, its words in the margin.
+            <div className="my-auto px-5">
+              <div className="grid grid-cols-[62%_minmax(0,1fr)] gap-4">
+                <Rise className="relative" from={0.9}>
+                  <HoldImage src={stillOf(first)} alt={first.title} caption={cap(first)} fallbackTitle={first.title} ratio="9 / 16" {...watch(first)} />
+                  {playMark(first)}
+                </Rise>
+                <div className="mono flex flex-col justify-between text-ink-soft">
+                  <Reveal>
+                    <span className="block text-accent">Short</span>
+                    <span className="mt-1 block">{byId[first.franchise]?.code}</span>
+                    <span className="block">{dot(first.date)}</span>
+                  </Reveal>
+                  <Reveal delay={0.04}>
+                    <span className="block text-ink-faint">YouTube</span>
+                    <span className="mt-1 block break-words text-ink">{first.video?.by}</span>
+                  </Reveal>
+                </div>
+              </div>
+              <Reveal delay={0.08}>
+                <button type="button" onClick={() => opener.openFromKey(first.id, trailerKey(first), "a", true)} className="mt-4 block text-left">
+                  <span className="line-clamp-2 text-[21px] font-medium leading-[1.08] tracking-[-0.03em]">{first.title}</span>
+                </button>
+              </Reveal>
+            </div>
+          ) : chunk.length === 1 ? (
+            // One wide video: its title, the still across the page, then what it is.
+            <div className="my-auto">
+              <Reveal className="px-5">
+                <button type="button" onClick={() => opener.openFromKey(first.id, trailerKey(first), "a", true)} className="block text-left">
+                  <span className="u-title line-clamp-4 text-[34px] font-medium leading-[1.02] tracking-[-0.035em]">{first.title}</span>
+                </button>
+              </Reveal>
+              <Rise className="relative mt-5" from={0.92}>
+                <HoldImage src={stillOf(first)} alt={first.title} caption={cap(first)} fallbackTitle={first.title} ratio="16 / 9" {...watch(first)} />
+                {playMark(first)}
+              </Rise>
+              <Reveal className="px-5" delay={0.04}>
+                <p className="mono mt-3 truncate text-ink-soft">{trailerLine(first)}</p>
+                <p className="mt-2 line-clamp-3 text-[15px] leading-[1.4] text-ink/80">{first.dek}</p>
+              </Reveal>
+            </div>
+          ) : (
+            // Two wide videos, one to each side.
+            <div className="mt-5 flex min-h-0 flex-1 flex-col gap-5">
+              {chunk.map((item, i) => (
+                <div key={item.id} className={`flex min-h-0 flex-1 flex-col ${i === 0 ? "pr-12" : "pl-12"}`}>
+                  <Rise className="relative min-h-0 flex-1" from={0.9}>
+                    <HoldImage src={stillOf(item)} alt={item.title} caption={cap(item)} fallbackTitle={item.title} ratio="auto" style={fullBleed} {...watch(item)} />
+                    {playMark(item)}
+                  </Rise>
+                  <button type="button" onClick={() => opener.openFromKey(item.id, trailerKey(item), "a", true)} className={`mt-2 block text-left ${i === 0 ? "pl-5" : "pr-5"}`}>
+                    <span className="mono block truncate text-ink-soft">{trailerLine(item)}</span>
+                    <span className="mt-1 line-clamp-2 text-[17px] font-medium leading-[1.12] tracking-[-0.02em]">{item.title}</span>
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      ),
+    });
+  });
+
   // For you: what the reader's taste picked, big, on a dark strip.
   if (issue.forYou.length) {
     specs.push({
@@ -1167,6 +1278,7 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
             ))}
           </div>
         </div>
+        <SyncBlock />
         <p className="u-num u-issue mt-auto pt-12 text-[19vw] font-bold leading-[0.8] tracking-[-0.07em] text-ink/10 min-[520px]:text-[98px]">Nº{issueNo}</p>
         <div className="mt-8">
           <VariantSwitch current="m" />
@@ -1183,6 +1295,7 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
     issue.pair.length && { label: "Wardrobe", title: issue.pair.map((p) => byId[p.franchise]?.name).join(" & "), anchor: "pair" },
     issue.spotlight && { label: "Spotlight", title: issue.spotlight.title, anchor: "spotlight" },
     issue.grid.length && { label: "Latest", title: `${spell(issue.grid.length)} things that moved`, anchor: "latest" },
+    issue.trailers.length && { label: "Trailers", title: `${spell(issue.trailers.length)} to watch`, anchor: "trailers" },
     issue.forYou.length && { label: "For you", title: `${spell(issue.forYou.length)} picks from your taste`, anchor: "for-you" },
     (issue.duo.length || issue.mosaic.length) && {
       label: "Gallery",
@@ -1283,6 +1396,7 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
           onClosed={opener.closed}
           like={(say) => <ItemLike item={openItem} say={say} />}
           onFollowChange={(on) => nudge(openItem, "follow", on)}
+          play={opened.play}
           position={`${pad(Math.max(1, issue.all.findIndex((i) => i.id === openItem.id) + 1))} / ${pad(issue.all.length)}`}
         />
       ) : null}

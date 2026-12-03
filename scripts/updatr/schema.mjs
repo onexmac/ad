@@ -12,6 +12,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { parseYouTube } from "./video.mjs";
 import { z } from "zod";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
@@ -40,6 +41,8 @@ export const Entry = z.object({
   /** Other pages on the same story: where a picture is looked for when the source has none. */
   also: z.array(z.string()),
   image: z.string().nullable(),
+  /** The story's video on YouTube (its URL), when the notes have one. */
+  video: z.string().nullable(),
 });
 
 /** The followed games (the posters at the top are theirs; film, books, TV and the radar have none). */
@@ -102,6 +105,10 @@ export const Stored = z.object({
   source: z.string(),
   url: z.string().optional(),
   image: z.string().optional(),
+  /** Checked against YouTube (scripts/updatr/video.mjs). */
+  video: z
+    .object({ id: z.string(), kind: z.enum(["video", "short"]), title: z.string().optional(), by: z.string().optional(), thumb: z.string().optional() })
+    .optional(),
   mock: z.boolean().optional(),
 });
 
@@ -131,7 +138,7 @@ const slug = (s) =>
 /** Model entry → stored entry (nulls dropped). */
 export function store(e) {
   const out = { ...e };
-  for (const k of ["when", "url", "image"]) if (out[k] == null) delete out[k];
+  for (const k of ["when", "url", "image", "video"]) if (out[k] == null) delete out[k];
   if (!out.tags?.length) delete out.tags;
   // Kept for the picture search, then left out of the file (Stored has no such field).
   if (!out.also?.length) delete out.also;
@@ -161,6 +168,8 @@ export function tidy(brief) {
     tags: e.tags.map((t) => t.toLowerCase().trim()).filter(Boolean).slice(0, 3),
     also: [...new Set((e.also ?? []).filter((u) => /^https?:\/\//.test(u) && u !== e.url))].slice(0, 3),
     image: null,
+    // Kept as the URL here; checked against YouTube, and stored as what it is, when the edition is written.
+    video: e.video && parseYouTube(e.video) ? e.video : null,
   });
   // An entry nobody can check is not published: without a source page it is
   // dropped here, so an earlier, sourced version of the same story stays.

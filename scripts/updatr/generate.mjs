@@ -18,18 +18,24 @@ const BETAS = ["server-side-fallback-2026-07-01"];
 
 const followed = FRANCHISES.filter((f) => f.id !== "radar");
 
-const RESEARCH = ({ date, label, days, known, bare = [] }) => `Today is ${date}. You are updating ${label} of Updatr, a magazine-style tracker for one reader. It follows these, each for something specific:
+/** What the reader said in the app (scripts/updatr/reader.mjs), as a paragraph of the brief. */
+const TASTE = (taste) =>
+  taste
+    ? `What this reader has said in the app, newest first.${taste.more.length ? `\nMore like these:\n${taste.more.map((t) => `- ${t}`).join("\n")}` : ""}${taste.less.length ? `\nLess like these:\n${taste.less.map((t) => `- ${t}`).join("\n")}` : ""}${taste.following.length ? `\nFollowing (they want to hear when these move):\n${taste.following.map((t) => `- ${t}`).join("\n")}` : ""}\nUse it to choose the WIDER NET (lean toward what they asked for more of, away from what they turned down, and still bring a few things outside it) and to judge what matters to them. It never removes or shortens news about a followed game.\n\n`
+    : "";
+
+const RESEARCH = ({ date, label, days, known, bare = [], taste = null }) => `Today is ${date}. You are updating ${label} of Updatr, a magazine-style tracker for one reader. It follows these, each for something specific:
 ${followed.map((f) => `- ${f.name}${f.studio !== "—" ? ` (${f.studio})` : ""}: ${f.watching}.`).join("\n")}
 
 Film, Books and TV are categories: there, look for notable releases close to the reader's games (science fiction, action, anime, video game adaptations), not everything that came out.
 
 Search the last ${days} days. Prefer official sources (patch notes, studio and publisher blogs, official channels and store pages), then reputable games press. For each game: new or upcoming updates and seasons, collabs, skins and outfits, new characters or agents, events, and every release or start date you can source. Say explicitly when a game had nothing new.
 
-${known.length ? `Already in the tracker (id, title, date):\n${known.map((k) => `- [${k.id}] ${k.title}${k.when ? ` (${k.when})` : ""}`).join("\n")}\nBring one of these back only if something changed (a new date, a reveal, a release), and say what changed.\n\n` : ""}Organise the notes BY STORY: one concrete thing (a season, a collab, a skin bundle, a release). For each: a specific working title, the franchise, the facts with their dates, the release or start date if any, the source (name and URL), the source's publish date, and up to three OTHER pages about the same story (other outlets, the official post, the store or video page): the magazine shows a picture for every story, taken from these pages, so prefer pages that carry the story's key art or a screenshot.
+${known.length ? `Already in the tracker (id, title, date):\n${known.map((k) => `- [${k.id}] ${k.title}${k.when ? ` (${k.when})` : ""}`).join("\n")}\nBring one of these back only if something changed (a new date, a reveal, a release), and say what changed.\n\n` : ""}Organise the notes BY STORY: one concrete thing (a season, a collab, a skin bundle, a release). For each: a specific working title, the franchise, the facts with their dates, the release or start date if any, the source (name and URL), the source's publish date, and up to three OTHER pages about the same story (other outlets, the official post, the store or video page): the magazine shows a picture for every story, taken from these pages, so prefer pages that carry the story's key art or a screenshot. If the story has a video on YouTube (its trailer, showcase or Short, from the studio's or publisher's own channel first, else a reputable outlet's upload of the official one), give its exact URL, only as a source or a search gave it: never build or guess one.
 
 ${bare.length ? `These stories are in the tracker without a picture (their page has none). For each, find up to three other pages about the same story (the official post, other outlets, the store or video page) that carry its key art or a screenshot:\n${bare.map((b) => `- [${b.id}] ${b.title} (${b.url})`).join("\n")}\n\n` : ""}For each followed GAME (not Film, Books or TV), its NEXT season or major update: its name and what it brings; whether its date is official (from the studio or publisher), an estimate (say whose) or not announced at all; the date, and the exact time it goes live with its time zone when a source gives it; and in a few words what is live now. Never estimate a date yourself: report another's estimate as one, or say it is not announced.
 
-Separately, a WIDER NET of 6 to 10 stories for suggestions: games, collabs and releases this reader would likely follow, given the list (live-service shooters, character-action and gacha action games, their collabs and outfits, game adaptations on screen). Each sourced the same way.
+${TASTE(taste)}Separately, a WIDER NET of 6 to 10 stories for suggestions: games, collabs and releases this reader would likely follow, given the list (live-service shooters, character-action and gacha action games, their collabs and outfits, game adaptations on screen). Each sourced the same way.
 
 Rules: only what the sources support; every story needs the URL of the page it comes from (a story without one is not published); never estimate a date; if a value is missing, say so. Separate fact from opinion. Return prose notes, organised by story. No JSON.`;
 
@@ -53,6 +59,7 @@ Rules:
 - "tags": 1 to 3, lowercase.
 - "source": the outlet or channel's name. "url": the exact page the facts come from. REQUIRED: a story without a URL is dropped, so leave out any story you cannot link to a page.
 - "also": up to 3 other pages from the notes about the same story (exact URLs, never invented), [] if none. The picture is looked for there when the source page has none.
+- "video": the story's YouTube URL from the notes (a watch, youtu.be or shorts link), else null. Never invent one.
 - "image": always null (photos are found later).
 - "next": one per followed game (${GAMES.join(", ")}), its next season or major update. "label": short ("Season 2", "Version 3.5", or the update's name). "name": what it brings, short, or null. "state": "dated" if the studio or publisher gave the date, "expected" for someone else's estimate, "tba" if nothing is announced. "at": "YYYY-MM-DD" as announced, or an ISO instant in UTC ("2027-01-13T03:00:00Z") only when a source gives the time with its zone; null when there is no day. "window": for an estimate without a day ("Late January"), else null. "now": what is live now, at most 22 characters ("3.4 is live", "S1 Reloaded live"). "source", "url" (the page), "also" (up to 3 other pages about it, with key art if possible).
 - "pictures": ${bare.length ? `for each of these ids that the notes found other pages for (${bare.map((b) => b.id).join(", ")}), {"id", "also": up to 3 exact URLs from the notes}` : "[]"}. Never invent a URL.
