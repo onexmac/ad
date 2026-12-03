@@ -18,7 +18,9 @@ import { useEdgeSquish } from "./useEdgeSquish";
 import { PullReadout, ReloadScreen, useBottomPull, useEdgePull } from "./Reload";
 import { ItemLike } from "./ItemLike";
 import { PressLike } from "./PressLike";
-import { Poster, orderNext } from "./NextUp";
+import { Poster, demoNext, orderNext, type Look } from "./NextUp";
+import { LAB } from "@/lib/updatr/lab";
+import type { NextUp } from "@/data/updatr/types";
 import { catalog, fetchLatest, LATEST_URL, newer, type Edition } from "@/lib/updatr/editions";
 import { markSeen, nudge, pickSuggestions, useFrozenTaste } from "@/lib/updatr/taste";
 import { Editions, EditionsReadout } from "./Editions";
@@ -109,6 +111,14 @@ function Marquee({ items }: { items: string[] }) {
   );
 }
 
+/** eva01's bench: the four remixes of the posters. */
+const BENCH: { look: Look; label: string }[] = [
+  { look: "polymer", label: "A Polymer" },
+  { look: "concert", label: "B Concert" },
+  { look: "collage", label: "C Collage" },
+  { look: "hud", label: "D HUD" },
+];
+
 /* ---------- screen ---------- */
 
 export function MagazineScreen({ editions: initial, franchises }: { editions: Edition[]; franchises: Franchise[] }) {
@@ -146,6 +156,12 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
   // update (an earlier edition's when the newest has none). Their pictures are
   // kept out of the rest of the issue.
   const posters = useMemo(() => orderNext(eds.find((e) => e.next.length)?.next ?? [], newest.date), [eds, newest.date]);
+  // The labs: eva02 is black and white with red; eva01 tries four remixes and
+  // made-up dates from its bench; the app and eva00 wear each game's look.
+  const [benchLook, setBenchLook] = useState<Look>("polymer");
+  const [demo, setDemo] = useState<NextUp[] | null>(null);
+  const look: Look = LAB === "eva02" ? "mono" : LAB === "eva01" ? benchLook : "brand";
+  const shownPosters = demo ?? posters;
   const issue = useMemo(
     () => buildIssue(items, franchises, posters.map((p) => p.image).filter(Boolean) as string[]),
     [items, franchises, posters],
@@ -273,11 +289,29 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
                 label="Next up"
                 fraction={0.62}
                 gap={10}
-                cards={posters.map((n) => (
-                  <Poster key={n.franchise} n={n} franchise={byId[n.franchise]} />
+                cards={shownPosters.map((n) => (
+                  <Poster key={n.franchise} n={n} franchise={byId[n.franchise]} look={look} />
                 ))}
               />
             </div>
+            {LAB === "eva01" ? (
+              <div className="mono mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 px-5 text-[10px]">
+                <span className="text-ink-faint">Bench</span>
+                {BENCH.map((b) => (
+                  <button
+                    key={b.look}
+                    type="button"
+                    onClick={() => setBenchLook(b.look)}
+                    className={benchLook === b.look ? "text-ink underline underline-offset-4" : "text-ink-soft"}
+                  >
+                    {b.label}
+                  </button>
+                ))}
+                <button type="button" onClick={() => setDemo((d) => (d ? null : demoNext(posters, Date.now())))} className={demo ? "text-accent" : "text-ink-soft"}>
+                  Demo dates
+                </button>
+              </div>
+            ) : null}
           </>
         ) : null}
         <div className="mt-auto">

@@ -24,6 +24,14 @@
   --sb-navy: #061331;
   --tfd-amber: #f2a93b;
   --tfd-night: #0b0c10;
+
+  /* The labs' remixes (lib/updatr/lab.ts). */
+  --lab-red: #ff3b1d;
+  --lab-cream: #efe8d8;
+  --lab-paper: #f3f4f2;
+  --lab-grey: #cacac8;
+  --lab-hud: #0c0d0c;
+  --lab-green: #b6ff1a;
 }
 
 @theme inline {
@@ -50,6 +58,14 @@
   --font-poster-anton: var(--font-anton);
   --font-poster-archivo: var(--font-archivo);
   --font-poster-michroma: var(--font-michroma);
+  --font-poster-chakra: var(--font-chakra);
+  --font-poster-condensed: var(--font-condensed);
+  --color-lab-red: var(--lab-red);
+  --color-lab-cream: var(--lab-cream);
+  --color-lab-paper: var(--lab-paper);
+  --color-lab-grey: var(--lab-grey);
+  --color-lab-hud: var(--lab-hud);
+  --color-lab-green: var(--lab-green);
 }
 
 html,
@@ -140,5 +156,22 @@ html.updatr-snap.updatr-snap-off {
   text-shadow:
     0 0 10px color-mix(in srgb, var(--sb-cyan) 70%, transparent),
     0 0 24px color-mix(in srgb, var(--sb-cyan) 40%, transparent);
+}
+
+/* Concert (eva01 B): one picture, shown through three tall strips of
+   different heights, like the John Williams poster: a mask, never copies. */
+.concert-strips {
+  -webkit-mask-image: linear-gradient(#000, #000), linear-gradient(#000, #000), linear-gradient(#000, #000);
+  mask-image: linear-gradient(#000, #000), linear-gradient(#000, #000), linear-gradient(#000, #000);
+  -webkit-mask-size: 31% 74%, 32% 100%, 31% 86%;
+  mask-size: 31% 74%, 32% 100%, 31% 86%;
+  -webkit-mask-position: 0% 100%, 50% 0%, 100% 30%;
+  mask-position: 0% 100%, 50% 0%, 100% 30%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+/* HUD (eva01 D): a fine scan over the picture. */
+.hud-scan {
+  background: repeating-linear-gradient(0deg, color-mix(in srgb, var(--lab-hud) 55%, transparent) 0 1px, transparent 1px 3px);
 }
 
