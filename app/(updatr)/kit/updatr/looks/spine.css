@@ -1,1 +1,264 @@
-/* The spine look (lib/updatr/lab.ts): its faces and pieces. Colours are the tokens in globals.css. */
+/*
+ * The spine look (lib/updatr/lab.ts, eva02): an editorial column. A band runs
+ * down the left edge of every page and carries what numbers it (the wordmark
+ * on the cover, a page's folio, a date), stacked a character a line. Beside
+ * it: heavy condensed capitals running into a thin weight, dates as small
+ * superscripts, pills, tiles. Colours are the tokens in globals.css.
+ */
+[data-theme="spine"] {
+  --font-display: var(--font-archivo);
+  /* The band's width, and from the band to the words. */
+  --sp-w: 56px;
+  --sp-gap: 16px;
+}
+
+/* The face: Archivo at its narrowest, in capitals. Heavy, or thin. */
+[data-theme="spine"] .sp-face {
+  font-family: var(--font-archivo), "Arial Narrow", sans-serif;
+  font-stretch: 62%;
+  font-weight: 900;
+  line-height: 0.88;
+  letter-spacing: -0.012em;
+  text-transform: uppercase;
+}
+[data-theme="spine"] .sp-heavy {
+  font-weight: 900;
+}
+[data-theme="spine"] .sp-thin {
+  font-weight: 200;
+  letter-spacing: 0;
+}
+
+/* The band. What it carries is cut out of it: the page's own ground. */
+[data-theme="spine"] .sp-spine {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  z-index: 1;
+  width: var(--sp-w);
+  background: var(--sp-band, var(--accent));
+  color: var(--sp-ink, var(--ground));
+  pointer-events: none;
+}
+/* On a page whose ground is the accent, the band is the ink. */
+[data-theme="spine"] .tone-accent {
+  --sp-band: var(--ink);
+}
+[data-theme="spine"] :is(.sp-digits, .sp-mast) {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(18px + var(--sat));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--font-archivo), "Arial Narrow", sans-serif;
+  font-stretch: 62%;
+  font-weight: 900;
+  font-size: 104px;
+  line-height: 0.8;
+  text-transform: uppercase;
+}
+/* The wordmark, a letter a line, from the top of the band to the bar. */
+[data-theme="spine"] .sp-mast {
+  bottom: 104px;
+  justify-content: space-between;
+  font-size: min(104px, 13.2svh);
+}
+[data-theme="spine"] .sp-spine-note {
+  position: absolute;
+  left: 50%;
+  bottom: 106px;
+  writing-mode: vertical-rl;
+  transform: translateX(-50%) rotate(180deg);
+  white-space: nowrap;
+}
+/* A rule along the band's inner edge: the dates' page reads as a timeline. */
+[data-theme="spine"] .sp-ticks {
+  position: absolute;
+  inset-block: 0;
+  right: 0;
+  width: 9px;
+  background: repeating-linear-gradient(to bottom, currentColor 0 1px, transparent 1px 10px);
+  opacity: 0.55;
+}
+/* A date on the band: the day over the month. */
+[data-theme="spine"] .sp-date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: var(--sp-w);
+  color: var(--sp-ink, var(--ground));
+  font-family: var(--font-archivo), "Arial Narrow", sans-serif;
+  font-stretch: 62%;
+  font-weight: 900;
+  font-size: 50px;
+  line-height: 0.84;
+}
+
+/* The column beside the band. */
+[data-theme="spine"] .sp-col {
+  margin-left: var(--sp-w);
+}
+[data-theme="spine"] .sp-inset {
+  margin-left: var(--sp-gap);
+  margin-right: 20px;
+}
+[data-theme="spine"] .sp-pad {
+  padding-left: var(--sp-gap);
+  padding-right: 20px;
+}
+/* A page's head: the name over a hairline, and what the page is. */
+[data-theme="spine"] .sp-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 20px 0 var(--sp-gap);
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--rule);
+}
+
+/* Small things: a date set as a superscript, a pill, a line of small print up a picture's edge. */
+[data-theme="spine"] .sp-sup {
+  flex: none;
+  align-self: flex-start;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  /* Its place is its line's top, not a shift of its own. */
+  position: static;
+  vertical-align: top;
+}
+[data-theme="spine"] .sp-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+[data-theme="spine"] .sp-pill-solid {
+  border-color: transparent;
+  background: var(--ink);
+  color: var(--ground);
+}
+[data-theme="spine"] .sp-vert {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  white-space: nowrap;
+}
+
+/* A paper's line: its title and its date, the same folded and unfolded. */
+[data-theme="spine"] .sp-row {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  padding: 0 20px 0 var(--sp-gap);
+  border-top: 1px solid var(--rule-soft);
+}
+[data-theme="spine"] .sp-row .sp-sup {
+  margin-top: 8px;
+}
+/* A tile on the deeper blue-grey, whatever the page's tone. */
+[data-theme="spine"] .sp-steel {
+  background: var(--steel-deep);
+}
+
+/* Tiles: squares edge to edge, a hairline between them. */
+[data-theme="spine"] .sp-tiles-box {
+  container-type: inline-size;
+}
+[data-theme="spine"] .sp-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+  gap: 1px;
+  height: 100%;
+  /* Square while the page has the height; shorter rather than cut when it has not. */
+  max-height: calc(100cqw / 3 * var(--sp-rows, 5) + 4px);
+  background: var(--rule-soft);
+}
+[data-theme="spine"] .sp-tile {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--ground);
+  color: var(--ink);
+}
+[data-theme="spine"] .sp-letter {
+  display: grid;
+  place-items: center;
+  font-family: var(--font-archivo), "Arial Narrow", sans-serif;
+  font-stretch: 62%;
+  font-weight: 900;
+  font-size: min(84px, 21cqw);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+/* A numeral drawn tall and thin. */
+[data-theme="spine"] .sp-tall {
+  display: block;
+  font-family: var(--font-archivo), "Arial Narrow", sans-serif;
+  font-stretch: 62%;
+  font-weight: 200;
+  line-height: 0.8;
+  transform: scaleY(2.75);
+  transform-origin: 0 0;
+}
+
+/* The pages every look shares (Watching, the archive, the colophon) and the
+   article: the same words in this look's face, and the band, thin. */
+[data-theme="spine"] :is(.u-mast, .u-h, .u-title, .u-sub, .u-num, .u-statement, .u-fig, .u-card) {
+  font-family: var(--font-archivo), "Arial Narrow", sans-serif;
+  font-stretch: 62%;
+  font-weight: 900;
+  letter-spacing: -0.012em;
+  text-transform: uppercase;
+}
+[data-theme="spine"] .u-h {
+  font-size: 54px;
+  line-height: 0.86;
+}
+[data-theme="spine"] .u-title {
+  font-size: 40px;
+  line-height: 0.9;
+}
+[data-theme="spine"] .u-sub {
+  font-size: 27px;
+  line-height: 0.94;
+}
+[data-theme="spine"] .u-statement {
+  font-size: 46px;
+  line-height: 0.9;
+}
+[data-theme="spine"] .u-fig {
+  font-size: 30px;
+}
+[data-theme="spine"] .u-card {
+  font-size: 28px;
+  line-height: 0.92;
+}
+[data-theme="spine"] .u-issue {
+  font-weight: 200;
+}
+[data-theme="spine"] :is(#watching, #archive, #colophon)::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 6px;
+  background: var(--accent);
+}
