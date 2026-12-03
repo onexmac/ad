@@ -750,6 +750,8 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     hideSel();
     haptic.select();
     const out = dir > 0 ? -60 : 60;
+    // after a pull the page is still where the finger left it: the slide out starts there, not back at rest
+    if (from) pageY.jump(from);
     pageY.to(from + out, SPRINGS.snappy);
     pageO.to(0, { stiffness: 500, damping: 40 }, () => {
       showUnit(u, at, atEnd ? -1 : 0);
