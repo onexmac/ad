@@ -29,6 +29,44 @@ Each entry gives the date and time in Costa Rica, the commit, and the pull reque
 
 Open: none on record.
 
+## 1.2.8 · 2026-12-03 05:14
+
+**Claude:** Editions now go live without rebuilding the portal. The pipeline drops each new edition into a database, the portal marks its pages out of date, and the next reader gets the fresh paper. Only Noticss's own workflow is let in, and it carries no key: GitHub vouches for it each run.
+
+Asked by Marcos, 3 Dec: "Let's do all, including redis"
+
+- The pipeline sends each new edition to the store (Upstash Redis, the portal's database) at `/kit/noticss/store`, which keeps it with the list of every edition and marks the pages out of date at once; the workflow then asks for the pages once, so the first reader finds them made. Before, every edition was a commit that rebuilt the whole portal.
+- Only the Noticss workflow on `main` can publish. The portal checks the token GitHub signs for that run (OpenID Connect) against GitHub's published keys: this repository and its number, the branch, the workflow file, the audience and the expiry. No key is stored anywhere (not in the repo, Vercel or Actions). Checked with a good token and nine bad ones: a fork, another branch, another workflow, another audience, expired, forged, an unknown key, tampered, none.
+- The editions in git stay the archive and the fallback. The pages read the store first, and the files for any edition the store lacks or when it can't be reached. A commit that only touches `data/noticss` no longer builds the portal (`scripts/vercel-ignore.sh`, set in `vercel.json`). When the store doesn't take an edition, the workflow writes `[deploy]` in its commit and the portal builds as before.
+- The store keeps every edition; the edition picker still lists the newest 14.
+- A new input for the workflow, `publish: yes`, sends every edition on disk to the store (the first time, or to mend it).
+- Shipped in the same push as 1.2.6 and 1.2.7. ([#404](https://github.com/onexmac/ad/pull/404))
+
+## 1.2.7 · 2026-12-03 05:14
+
+**Claude:** Photos now arrive at the size the phone shows them. A 2 MB phone snapshot that hoy.cr shared as its preview now comes in at 138 KB, and nobody can tell.
+
+Asked by Marcos, 3 Dec: "Let's do all, including redis"
+
+- Cards, the peeks behind them and the sections overview's tiles ask Flickr for its 640 px rendition and Wikimedia Commons for 500 px. A page that opens asks for the large one on the same image; the browser keeps the small one up until the large one is in, so nothing blinks.
+- The pipeline takes a WordPress site's own smaller rendition of its preview photo: the widest up to 1280 px that the article page lists or, when the page lists none, the 1024 or 768 px sizes WordPress makes of every upload, named from the original's own width and height (read from its first bytes). Every link is checked to answer with an image. Nothing is copied or hosted here.
+- The editions already published got the same: 122 photos across 13 editions.
+- Photos on the first screen, on an iPhone: 4.3 MB before, 1.7 MB now.
+- Shipped in the same push as 1.2.6 and 1.2.8. ([#404](https://github.com/onexmac/ad/pull/404))
+
+## 1.2.6 · 2026-12-03 05:14
+
+**Claude:** Noticss stopped carrying the whole week in its pockets. The page brings today's edition and nothing else; an older one comes when you pick it.
+
+Asked by Marcos, 3 Dec: "Let's look into how optimize performance." Then: "Let's do all, including redis"
+
+- The page carries only the edition it opens with, plus the pool its suggestions draw from (6 earlier editions, 2 notes each), put together on the server. Before, all 14 editions were in the page twice: in its HTML and in a 960 KB script.
+- An earlier edition, picked from Titulares' chip in B or the colofón in A, is fetched when picked (`/kit/noticss/editions/<key>`), made once and kept until the next edition.
+- Siguiendo's earlier versions of a followed storyline come from `/kit/noticss/storylines`, only for the storylines followed.
+- The A/B switch no longer fetches the other layout ahead of time (two 195 KB requests on every visit).
+- The page: 1.33 MB before, 825 KB now (141 KB compressed); no script carries an edition.
+- Shipped in the same push as 1.2.7 and 1.2.8. ([#404](https://github.com/onexmac/ad/pull/404))
+
 ## 1.2.5 · 2026-12-02 11:05
 
 **Claude:** The sections are now a merry-go-round. Keep swiping and the paper never ends: the last section, the black, Titulares, around again, either way, forever. The black is already there before you arrive, and it watches your finger: change your mind mid-swipe and its words flip over like a station board to say where you're really headed.
