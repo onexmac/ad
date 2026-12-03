@@ -17,7 +17,8 @@ export type HunnyData = { books: Book[]; base: string; version?: string; changel
 type FaceId = "news" | "garamond" | "literata" | "inter";
 type ThemeId = "paper" | "hunny" | "wood" | "night";
 type Mode = "scroll" | "snap" | "pages";
-type Settings = { size: number; face: FaceId; lead: number; theme: ThemeId; lang: Lang; mode: Mode };
+/** `picked`: the reading mode was chosen by hand. Until it is, the mode is the default, whatever was stored. */
+type Settings = { size: number; face: FaceId; lead: number; theme: ThemeId; lang: Lang; mode: Mode; picked?: 1 };
 type Pos = { u: string; i: number; f: number };
 type Mark = { id: string; book: string; u: string; i: number; t: number };
 type High = { id: string; book: string; lang: Lang; u: string; a: { i: number; o: number }; b: { i: number; o: number }; text: string; t: number };
@@ -31,12 +32,8 @@ const FACES: { id: FaceId; name: string; css: string }[] = [
   { id: "literata", name: "Literata", css: '"Literata"' },
   { id: "inter", name: "Inter", css: '"Inter"' },
 ];
-const THEMES: { id: ThemeId; bg: string; ink: string }[] = [
-  { id: "paper", bg: "#fbf8f1", ink: "#1d1a16" },
-  { id: "hunny", bg: "#f4e8ca", ink: "#2a2015" },
-  { id: "wood", bg: "#1d3128", ink: "#e8e3d3" },
-  { id: "night", bg: "#121214", ink: "#d9d7d1" },
-];
+// their colours are tokens in hunny.css (--sw-paper …), not here
+const THEMES: ThemeId[] = ["paper", "hunny", "wood", "night"];
 
 const T = {
   en: {
@@ -82,15 +79,16 @@ const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const uid = () => Math.random().toString(36).slice(2, 10);
 
 const ICON = {
-  toc: `<svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"><path d="M4 6h14M4 11h14M4 16h9"/></svg>`,
+  toc: `<svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M3.5 6.5h15M9.5 11h9M3.5 15.5h15"/></svg>`,
   aa: `<svg width="24" height="22" viewBox="0 0 24 22" fill="currentColor"><text x="0" y="17" font-family="Bodoni Moda, Georgia, serif" font-size="13">A</text><text x="9" y="17" font-family="Bodoni Moda, Georgia, serif" font-size="19">A</text></svg>`,
-  mark: `<svg width="18" height="22" viewBox="0 0 18 22" fill="none"><path d="M3.75 2.75h10.5v16.5L9 15.2l-5.25 4.05z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter"/><path class="bm-fill" d="M3.75 2.75h10.5v16.5L9 15.2l-5.25 4.05z" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.5"/></svg>`,
+  mark: `<svg width="18" height="22" viewBox="0 0 18 22" fill="none"><path d="M3.75 2.75h10.5v16.5L9 15.2l-5.25 4.05z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter"/><path class="bm-fill" d="M3.75 2.75h10.5v16.5L9 15.2l-5.25 4.05z" stroke-width="1.5"/></svg>`,
   back: `<svg width="10" height="14" viewBox="0 0 10 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"><path d="M7.5 1.5L2.5 7l5 5.5"/></svg>`,
-  down: `<svg width="18" height="22" viewBox="0 0 18 22" fill="none" stroke="var(--accent)" stroke-width="1.3" stroke-linecap="square"><path d="M9 2v17M3 13l6 6 6-6"/></svg>`,
+  down: `<svg width="18" height="22" viewBox="0 0 18 22" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="square"><path d="M9 2v17M3 13l6 6 6-6"/></svg>`,
   x: `<svg width="12" height="12" viewBox="0 0 12 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"><path d="M2 2l8 8M10 2l-8 8"/></svg>`,
   hi: `<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 13h10" stroke-linecap="square"/><path d="M5 10.5l1.2-3.6L11 2.1l2.4 2.4-4.8 4.8z" stroke-linejoin="miter"/></svg>`,
   qt: `<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M2 12.5V9.2C2 6.1 3.4 4.2 6.3 3.5l.5 1.2C5.2 5.3 4.5 6.4 4.5 8H7v4.5zm7 0V9.2c0-3.1 1.4-5 4.3-5.7l.5 1.2c-1.6.6-2.3 1.7-2.3 3.3H14v4.5z"/></svg>`,
   cp: `<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="5.5" y="5.5" width="8" height="8"/><path d="M10.5 3.5v-1h-8v8h1" stroke-linecap="square"/></svg>`,
+  bin: `<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 4.5h11M6 4.5v-2h4v2M4 4.5l.6 9h6.8l.6-9M6.6 7v4M9.4 7v4" stroke-linecap="square"/></svg>`,
   lead: (n: number) =>
     `<svg width="18" height="14" viewBox="0 0 18 14" stroke="currentColor" stroke-width="1.4" stroke-linecap="square">${[0, 1, 2]
       .map((k) => `<path d="M2 ${7 + (k - 1) * (2.5 + n * 1.6)}h14"/>`)
@@ -124,12 +122,15 @@ const haptic = { select: tick, complete: () => (tick(), setTimeout(tick, 90)) };
 
 function loadStore(): Store {
   const lang: Lang = (typeof navigator !== "undefined" && navigator.language?.startsWith("es")) ? "es" : "en";
-  const def: Store = { s: { size: 19, face: "news", lead: 1, theme: "paper", lang, mode: "scroll" }, pos: {}, marks: [], highs: [] };
+  const def: Store = { s: { size: 19, face: "news", lead: 1, theme: "paper", lang, mode: "snap" }, pos: {}, marks: [], highs: [] };
   try {
     const raw = localStorage.getItem(KEY);
     if (!raw) return def;
     const st = JSON.parse(raw) as Store;
-    return { ...def, ...st, s: { ...def.s, ...st.s } };
+    const s = { ...def.s, ...st.s };
+    // Snap is where a reader starts. A "scroll" stored before that was never a choice, only the old default.
+    if (!s.picked) s.mode = def.s.mode;
+    return { ...def, ...st, s };
   } catch {
     return def;
   }
@@ -231,7 +232,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   const root = h("div", "hb");
   root.dataset.theme = S.theme;
   root.dataset.face = S.face;
-  if (!["scroll", "snap", "pages"].includes(S.mode)) S.mode = "scroll";
+  if (!["scroll", "snap", "pages"].includes(S.mode)) S.mode = "snap";
   root.dataset.mode = S.mode;
   root.style.setProperty("--fs", `${S.size}px`);
   root.style.setProperty("--lh", `${LEADS[S.lead]}`);
@@ -271,18 +272,23 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       const b = bookOf(id);
       const card = h("button", "lib-card");
       card.type = "button";
+      card.dataset.book = id;
       const pos = store.pos[id];
       const u = pos ? b.units.find((x) => x.id === pos.u) : undefined;
       const ui = u ? b.units.indexOf(u) : -1;
       const art = id === "hunny" ? "illus62" : "illus61";
       const pic = picOf(b, art);
-      card.innerHTML = `<div class="lib-kicker">${t().vol} ${["I", "II", "III"][ids.indexOf(id)]}</div>
-        <div class="lib-art">${pic ? `<span class="ink" style="--src:url('${data.base}${art}.webp');aspect-ratio:${pic.w}/${pic.h}"></span>` : ""}</div>
-        <h2 class="lib-title">${b.title}</h2>
-        <p class="lib-sub">${id === "hunny" ? t().hunnySub : t().poohSub}</p>
-        <div class="lib-by">${id === "hunny" ? t().hunnyBy : t().poohBy}</div>
-        <div class="lib-go"><div class="lib-where">${u ? `<b>${Math.round((ui / b.units.length) * 100)}%</b> ${u.kicker || u.title}` : "&nbsp;"}</div><span class="lib-btn">${u ? t().cont : t().begin}</span></div>
-        <i class="lib-prog" style="width:${u ? ((ui + 0.5) / b.units.length) * 100 : 0}%"></i>`;
+      const vol = `${t().vol} ${["I", "II", "III"][ids.indexOf(id)]}`;
+      // the book as a thing: its boards, the pages between them, a cloth cover stamped with its title; under it, your place
+      card.innerHTML = `<div class="bk"><i class="bk-pages"></i><div class="bk-cover"><div class="bk-plate">
+          <div class="lib-art">${pic ? `<span class="ink" style="--src:url('${data.base}${art}.webp');aspect-ratio:${pic.w}/${pic.h}"></span>` : ""}</div>
+          <h2 class="lib-title">${b.title}</h2>
+          <p class="lib-sub">${id === "hunny" ? t().hunnySub : t().poohSub}</p>
+          <div class="lib-by">${id === "hunny" ? t().hunnyBy : t().poohBy}</div>
+        </div></div></div>
+        <div class="lib-go"><div class="lib-where">${u ? `<b>${Math.round((ui / b.units.length) * 100)}%</b> ${u.kicker || u.title}` : vol}</div>
+        <i class="lib-prog"><i style="width:${u ? ((ui + 0.5) / b.units.length) * 100 : 0}%"></i></i>
+        <span class="lib-btn">${u ? t().cont : t().begin}</span></div>`;
       card.onclick = () => openBook(id);
       inner.appendChild(card);
     }
@@ -321,8 +327,8 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   const scroller = h("div", "hb-scroll");
   const page = h("div", "hb-page");
   scroller.appendChild(page);
-  const pullPill = h("div", "hb-pull");
-  const rib = h("div", "hb-rib", `<i class="body"></i><div class="tip"><i class="front"></i><i class="back"></i></div>`);
+  const pullText = h("div", "hb-pull");
+  const rib = h("div", "hb-rib", `<i class="body"></i>`);
   const dock = h("div", "hb-dock");
   const panel = h("div", "hb-panel");
   const cut = h("div", "hb-cut");
@@ -340,10 +346,15 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   const sel = h("div", "hb-sel");
   const count = h("div", "pg-count");
   const under = h("div", "pg-under");
+  // the turning sheet: its face (a copy of the page, for the length of the turn) and the paper's other side
   const sheet = h("div", "pg-sheet");
+  const front = h("div", "pg-front");
   const sheetIn = h("div", "pg-sheet-in");
-  sheet.appendChild(sheetIn);
-  read.append(scroller, count, under, sheet, pullPill, rib, dock, sel);
+  front.append(sheetIn, h("i", "pg-lit"));
+  const back = h("div", "pg-back", "<i></i>");
+  const backIn = back.firstElementChild as HTMLElement;
+  sheet.append(front, back);
+  read.append(scroller, count, under, sheet, pullText, rib, dock, sel);
   const barT = mid.querySelector(".bar-t") as HTMLElement;
   const barS = mid.querySelector(".bar-s") as HTMLElement;
   const barP = mid.querySelector(".bar-p i") as HTMLElement;
@@ -363,6 +374,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
 
   function openBook(id: string, instant = false) {
     book = bookOf(id);
+    root.dataset.book = id; // the book's own colour is the reader's accent
     store.open = id;
     save();
     const pos = store.pos[id];
@@ -412,7 +424,13 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     let headPic: HTMLElement | null = null;
     if (blocks[0]?.k === "img") headPic = blockHtml(blocks.shift()!, false, true);
     if (headPic) page.appendChild(headPic);
-    head.innerHTML = `${u.kicker ? `<div class="pg-kicker">${u.kicker}</div>` : ""}<h1 class="pg-title">${u.title}</h1><i class="pg-orn"></i>`;
+    // a short title is the headline under its kicker; a long one ("In Which We Are Introduced to…") reads as a
+    // lead-in under "Chapter One"
+    const long = !!u.kicker && u.title.length > 44;
+    if (long) head.classList.add("long");
+    head.innerHTML = long
+      ? `<h1 class="pg-title">${u.kicker}</h1><p class="pg-lead">${u.title}</p>`
+      : `${u.kicker ? `<div class="pg-kicker">${u.kicker}</div>` : ""}<h1 class="pg-title">${u.title}</h1>`;
     page.appendChild(head);
     const text = h("div", "pg-text");
     text.lang = book!.lang;
@@ -624,6 +642,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     snapOn = true;
     scroller.style.scrollSnapType = "";
     S.mode = m;
+    S.picked = 1;
     root.dataset.mode = m;
     save();
     relayout(a);
@@ -632,21 +651,64 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     syncRibbon(true);
   }
 
-  // the turn: the page being left is carried on a sheet of its own (a copy, for the length of the turn) hinged at the
-  // top edge, while the real text is already the page underneath. `u` is how far it has lifted: 0 flat, 1 edge-on.
-  const PERSP = 3200;
+  // the turn: the page being left is carried on a sheet of its own (a copy, for the length of the turn) while the real
+  // text is already the page underneath. The sheet curls as paper does: a fold travels up it from the foot, the paper
+  // past the fold rolls over a cylinder and lies on its back above it. `u` is how far the fold has gone: 0 the sheet
+  // lying flat, 1 the whole of it rolled off over the top edge.
+  const CURL_R = 30; // the roll's radius, once there is paper enough to make it
+  let tilt = -0.14; // the fold's slope at the start, in radians: the corner nearer the finger lifts first
   let flip: { dir: 1 | -1; from: number; to: number; commit?: boolean } | null = null;
+  /** The part of a w × h sheet on one side of a line through (px, py) with normal n: `side` 1 keeps what lies `off` or
+   *  more along n, -1 what lies short of it. As a clip-path. */
+  const cutSheet = (w: number, hh: number, px: number, py: number, nx: number, ny: number, off: number, side: 1 | -1) => {
+    const pts = [[0, 0], [w, 0], [w, hh], [0, hh]];
+    const d = (q: number[]) => ((q[0] - px) * nx + (q[1] - py) * ny - off) * side;
+    const out: string[] = [];
+    for (let i = 0; i < 4; i++) {
+      const A = pts[i];
+      const B = pts[(i + 1) % 4];
+      const da = d(A);
+      const db = d(B);
+      if (da >= 0) out.push(`${A[0].toFixed(1)}px ${A[1].toFixed(1)}px`);
+      if (da >= 0 !== db >= 0) {
+        const k = da / (da - db);
+        out.push(`${(A[0] + (B[0] - A[0]) * k).toFixed(1)}px ${(A[1] + (B[1] - A[1]) * k).toFixed(1)}px`);
+      }
+    }
+    return out.length > 2 ? `polygon(${out.join(",")})` : "inset(50%)";
+  };
   const flipS = new Spring(0, (u) => {
-    const H = scroller.clientHeight;
-    const c = clamp(1 - u, 0, 1);
-    const th = Math.acos(c);
-    sheet.style.transform = `perspective(${PERSP}px) rotateX(${((th * 180) / Math.PI).toFixed(2)}deg)`;
-    sheet.style.setProperty("--sh", `${(u * 0.1).toFixed(3)}`);
-    // its shadow on the page under it: thin and dark while it is close, wide and faint as it lifts away
-    const edge = (H * c * PERSP) / (PERSP - H * Math.sin(th));
-    under.style.transform = `translate3d(0,${edge.toFixed(1)}px,0)`;
-    under.style.height = `${(14 + 110 * u).toFixed(0)}px`;
-    under.style.opacity = `${(clamp(u * 10, 0, 1) * clamp(2.4 * (1 - u), 0, 1)).toFixed(3)}`;
+    const w = scroller.clientWidth;
+    const hh = scroller.clientHeight;
+    const uu = clamp(u, 0, 1);
+    // the fold: it leaves from the foot's corner on the finger's side and squares up as it nears the binding
+    const a = tilt * (1 - uu);
+    const nx = -Math.sin(a);
+    const ny = Math.cos(a);
+    const px = a < 0 ? w : 0;
+    const py = lerp(hh, -CURL_R * 1.5, uu);
+    // how much paper is past the fold, at most; a roll needs half a turn of it (π r)
+    const past = Math.max(0, (w - px) * nx + (hh - py) * ny, -px * nx + (hh - py) * ny);
+    const r = Math.min(CURL_R, past / Math.PI);
+    if (past < 0.5) {
+      front.style.clipPath = "";
+      back.style.visibility = under.style.visibility = "hidden";
+      return;
+    }
+    back.style.visibility = under.style.visibility = "";
+    front.style.clipPath = cutSheet(w, hh, px, py, nx, ny, 0, -1);
+    // the other side of the paper: what lies past the roll, turned over about the roll's middle (half a turn, π r / 2
+    // on); the roll itself shows as far as its silhouette, r beyond the fold
+    backIn.style.clipPath = cutSheet(w, hh, px, py, nx, ny, (Math.PI - 1) * r, 1);
+    const m = 2 * (px * nx + py * ny + (Math.PI * r) / 2);
+    back.style.transform = `matrix(${1 - 2 * nx * nx},${-2 * nx * ny},${-2 * nx * ny},${1 - 2 * ny * ny},${m * nx},${m * ny})`;
+    // the shading runs across the fold: where the fold sits on a gradient laid along n over the whole sheet
+    const g = (w * Math.abs(nx) + hh * Math.abs(ny)) / 2 + (px - w / 2) * nx + (py - hh / 2) * ny;
+    for (const el of [sheet, under]) {
+      el.style.setProperty("--ga", `${((Math.atan2(nx, -ny) * 180) / Math.PI).toFixed(2)}deg`);
+      el.style.setProperty("--gp", `${g.toFixed(1)}px`);
+      el.style.setProperty("--gr", `${r.toFixed(1)}px`);
+    }
   });
   function sheetOf(n: number) {
     sheetIn.innerHTML = "";
@@ -664,6 +726,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     flip = null;
     sheet.classList.remove("on");
     under.classList.remove("on");
+    front.style.clipPath = "";
     sheetIn.innerHTML = "";
   }
   /** Forward: the sheet is this page, lifting off the next. Back: the sheet is the page before, coming down over this one. */
@@ -710,14 +773,20 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     clearTimeout(posT);
     posT = window.setTimeout(savePos, 300);
   }
+  /** The fold's slope for a finger at `x` of the page's width (0 to 1): the corner on its side lifts first. */
+  const tiltAt = (x: number) => {
+    const k = clamp(x * 2 - 1, -1, 1);
+    return -(k < 0 ? -1 : 1) * (0.1 + 0.16 * Math.abs(k));
+  };
   /** Past the last page is the next chapter; before the first, the end of the one before. */
   function edge(dir: 1 | -1) {
     const n = book && unit ? book.units[book.units.indexOf(unit) + dir] : undefined;
     if (n) go(n, dir, 0, null, dir < 0);
   }
-  function turn(dir: 1 | -1) {
+  function turn(dir: 1 | -1, x = 0.72) {
     if (going || !book || !unit || S.mode !== "pages") return;
     finishFlip();
+    tilt = tiltAt(x);
     if (!startFlip(pn + dir)) return edge(dir);
     haptic.select();
     endFlip(true);
@@ -875,31 +944,17 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       // a tap low on the page turns it, a tap high turns back; the middle is the dock's
       const r = scroller.getBoundingClientRect();
       const y = (e.clientY - r.top) / r.height;
-      if (y > 0.66) return turn(1);
-      if (y < 0.33) return turn(-1);
+      const x = (e.clientX - r.left) / r.width;
+      if (y > 0.66) return turn(1, x);
+      if (y < 0.33) return turn(-1, x);
     }
     showDock(dockHidden);
   });
 
   // ---------- pages: the finger turns the page ----------
-  // Up lifts this page over the top edge, the place under the finger staying under it; down brings the one before
-  // back over it. Let go past a third, or with a flick, and it goes; otherwise it falls back.
+  // Up curls this page off from its foot, the fold running ahead of the finger; down brings the one before back over
+  // it. Let go past a third, or with a flick, and it goes; otherwise it falls back.
   let turnMoved = false;
-  /** How far the sheet has lifted when the spot the finger took, `d` px below the hinge, shows at `r` of that. Seen in
-   *  perspective a lifting page also comes nearer, so the plain answer (cos θ = r) lags the finger; this is the true
-   *  one, eased in over the first sixth so the page starts from flat. */
-  const liftFor = (d: number, r: number) => {
-    const plain = Math.acos(r);
-    let lo = Math.asin(Math.min(1, d / PERSP));
-    let hi = Math.PI / 2;
-    for (let k = 0; k < 18; k++) {
-      const m = (lo + hi) / 2;
-      if ((Math.cos(m) * PERSP) / (PERSP - d * Math.sin(m)) > r) lo = m;
-      else hi = m;
-    }
-    const e = clamp((1 - r) / 0.16, 0, 1);
-    return 1 - Math.cos(plain + (lo - plain) * e * e * (3 - 2 * e));
-  };
   {
     let id = -1;
     let x0 = 0;
@@ -932,9 +987,11 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
         turnMoved = true;
         hideSel();
         const H = scroller.clientHeight;
-        // forward, the page turns about the top edge with the finger's own spot as the handle; back, a little over
-        // half the page's height lays the returning page flat
-        reach = dir > 0 ? Math.max(140, y0 - scroller.getBoundingClientRect().top) : H * 0.55;
+        // forward, the finger's way to the top edge is the whole turn; back, a little over half the page's height
+        // lays the returning page flat
+        const sr = scroller.getBoundingClientRect();
+        reach = dir > 0 ? Math.max(140, y0 - sr.top) : H * 0.55;
+        tilt = tiltAt((x0 - sr.left) / sr.width);
         lock = startFlip(pn + dir) ? "y" : "edge";
         try {
           scroller.setPointerCapture(id);
@@ -942,7 +999,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       }
       if (lock !== "y") return;
       tr.add(0, e.clientY);
-      flipS.jump(dir > 0 ? liftFor(reach, clamp(1 + dy / reach, 0, 1)) : 1 - clamp(dy / reach, 0, 1));
+      flipS.jump(dir > 0 ? clamp(-dy / reach, 0, 1) : 1 - clamp(dy / reach, 0, 1));
     });
     const up = (e: PointerEvent, cancel = false) => {
       if (e.pointerId !== id) return;
@@ -983,18 +1040,30 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     let lift = 0;
     let fresh = false;
     const tr = new Tracker();
+    // The page's lift that arms it: about 105 px of finger past the end (rubber(105, 170)), not the 300 it took.
+    const ARM = 52;
     const label = (u: Unit | undefined, past: boolean) => {
       if (!u) return "";
-      const name = u.kicker || u.title;
-      return mode > 0 ? `${past ? t().relNext : t().pushNext} ${name}` : `${past ? t().relPrev : t().pullPrev} ${name}`;
+      const say = mode > 0 ? (past ? t().relNext : t().pushNext) : past ? t().relPrev : t().pullPrev;
+      return `${say} <b>${u.kicker || u.title}</b>`;
     };
     const neighbour = () => (book && unit ? book.units[book.units.indexOf(unit) + mode] : undefined);
+    // one line of words, no chrome: it comes in on a spring as the page lifts and is reset, the same line, when the
+    // pull arms
+    let shown = false;
+    let words = "";
+    let side: 1 | -1 = 1;
+    const po = new Spring(0, (o) => (pullText.style.opacity = `${clamp(o, 0, 1).toFixed(3)}`));
+    const show = (on: boolean) => {
+      if (on === shown) return;
+      shown = on;
+      po.to(on ? 1 : 0, on ? SPRINGS.soft : SPRINGS.snappy);
+    };
     const paint = () => {
-      page.style.transform = lift ? `translate3d(0,${-mode * lift}px,0)` : "";
-      const o = clamp(lift / 50, 0, 1);
-      pullPill.style.opacity = `${o}`;
-      const yy = mode > 0 ? frame.clientHeight - (dock.offsetHeight + 34) - lift * 0.35 - 30 : 20 + lift * 0.35;
-      pullPill.style.top = `${yy}px`;
+      page.style.transform = lift ? `translate3d(0,${-(mode || side) * lift}px,0)` : "";
+      // under the foot of the chapter, half way to the dock; over its head, in the margin the pull opens
+      const y = (mode || side) > 0 ? frame.clientHeight - dock.offsetHeight - 72 - lift * 0.2 : 26 + lift * 0.4;
+      pullText.style.transform = `translate3d(0,${y.toFixed(1)}px,0)`;
     };
     const ls = new Spring(0, (v) => {
       lift = v;
@@ -1029,20 +1098,29 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
           if (!neighbour()) return (mode = 0), (fresh = false);
           if (!e.cancelable) return (mode = 0), (fresh = false);
           pulling = true;
+          side = mode;
           ls.stop();
           armed = false;
-          pullPill.classList.remove("armed");
+          pullText.classList.remove("armed");
+          words = "";
         }
         e.preventDefault();
         tr.add(0, dy);
         ls.jump(rubber(Math.abs(dy), 170));
-        const past = lift >= 112;
+        const past = lift >= ARM;
         if (past !== armed) {
           armed = past;
-          pullPill.classList.toggle("armed", past);
+          pullText.classList.toggle("armed", past);
           if (past) haptic.select();
+          // the same line, set again: it dips and comes back on its spring with the new words
+          if (shown) {
+            po.jump(0.3);
+            po.to(1, SPRINGS.lively);
+          }
         }
-        pullPill.textContent = label(neighbour(), past);
+        const w = label(neighbour(), past);
+        if (w !== words) pullText.innerHTML = words = w;
+        show(lift > 8);
       },
       { passive: false },
     );
@@ -1052,8 +1130,8 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       const m = mode;
       mode = 0;
       pulling = false;
+      show(false);
       if (armed && n) {
-        pullPill.style.opacity = "0";
         ls.stop();
         lift = 0;
         go(n, m, -m * ls.x, null, m < 0);
@@ -1066,6 +1144,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       mode = 0;
       pulling = false;
       armed = false;
+      show(false);
       ls.to(0, SPRINGS.snappy);
     });
   }
@@ -1138,30 +1217,14 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   }
 
   // ---------- the ribbon ----------
-  const ribY = new Spring(-70, (y) => (rib.style.transform = `translateY(${y}px)`));
-  const tip = rib.querySelector(".tip") as HTMLElement;
-  const ribF = new Spring(-172, (a) => (tip.style.transform = `rotateX(${a}deg)`));
+  // One piece of ribbon in the left margin, hung from the top edge. It is drawn down from behind the edge and drawn
+  // back up; nothing folds, so nothing can be caught half folded (on a phone the old folding foot showed its back).
+  const RIB_UP = -66;
+  const ribY = new Spring(RIB_UP, (y) => (rib.style.transform = `translate3d(0,${y.toFixed(2)}px,0)`));
   let ribShown: Mark | null = null;
-  let foldT = 0;
   function ribbonTo(show: boolean, instant = false) {
-    clearTimeout(foldT);
-    // at rest the ribbon is one piece (the body carries its own swallowtail); the tip is a part only while it folds
-    rib.classList.toggle("rest", show && instant);
-    if (instant) {
-      ribY.jump(show ? 0 : -70);
-      ribF.jump(show ? 0 : -172);
-      return;
-    }
-    if (show) {
-      // the body drops in, then its end falls flat onto the page
-      ribF.jump(-172);
-      ribY.to(0, SPRINGS.ribbon);
-      foldT = window.setTimeout(() => ribF.to(0, SPRINGS.fold, () => ribShown && rib.classList.add("rest")), 120);
-    } else {
-      // its end lifts and folds back first, then the ribbon is drawn up
-      ribF.to(-172, { stiffness: 520, damping: 34 });
-      foldT = window.setTimeout(() => ribY.to(-70, SPRINGS.snappy), 110);
-    }
+    if (instant) return ribY.jump(show ? 0 : RIB_UP);
+    ribY.to(show ? 0 : RIB_UP, show ? SPRINGS.ribbon : SPRINGS.snappy);
   }
   function visibleMark(): Mark | null {
     if (!book || !unit) return null;
@@ -1229,7 +1292,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     panel.style.height = `${Math.max(0, v)}px`;
     cut.style.opacity = `${clamp(v / 40, 0, 1)}`;
   });
-  const maxPane = () => Math.round(frame.clientHeight * 0.74) - 56;
+  const maxPane = () => Math.round(frame.clientHeight * 0.8) - 56;
   function openPane(id: "toc" | "set" | "quote", build: () => HTMLElement) {
     hideSel();
     showDock(true);
@@ -1558,37 +1621,19 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     // typeface
     const r2 = h("div", "pn-row");
     const faces = h("div", "faces");
-    const ul = h("i", "ul");
-    const ulX = new Spring(0, (x) => (ul.style.left = `${x}px`));
-    const ulW = new Spring(0, (w) => (ul.style.width = `${w}px`));
     const fbtn = FACES.map((f) => {
-      const b = h("button", `face${S.face === f.id ? " on" : ""}`, `<b style="font-family:${f.css}">Aa</b><small>${f.name}</small>`);
+      const b = h("button", `face${S.face === f.id ? " on" : ""}`, `<b style='font-family:${f.css}'>Aa</b><small>${f.name}</small>`);
       b.type = "button";
       b.onclick = () => setFace(f.id);
       faces.appendChild(b);
       return b;
     });
-    faces.appendChild(ul);
-    const placeUl = (anim: boolean) => {
-      const b = fbtn[FACES.findIndex((f) => f.id === S.face)];
-      const w = 26;
-      const x = b.offsetLeft + (b.offsetWidth - w) / 2;
-      if (anim) {
-        ulX.to(x, SPRINGS.lively);
-        ulW.to(w, SPRINGS.lively);
-      } else {
-        ulX.jump(x);
-        ulW.jump(w);
-      }
-      fbtn.forEach((bb, k) => bb.classList.toggle("on", FACES[k].id === S.face));
-    };
-    faces.dataset.place = "1";
-    faces.addEventListener("place", () => requestAnimationFrame(() => placeUl(false)));
+    const placeUl = () => fbtn.forEach((bb, k) => bb.classList.toggle("on", FACES[k].id === S.face));
     const setFace = (f: FaceId) => {
       if (f === S.face) return;
       haptic.select();
       S.face = f;
-      placeUl(true);
+      placeUl();
       // the words dip, change face and come back, with the line you are on held still
       page.classList.add("swap");
       setTimeout(() => {
@@ -1602,11 +1647,11 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
         save();
       }, 150);
     };
-    r2.append(h("div", "pn-lab", t().face), faces);
+    r2.append(faces);
     el.appendChild(r2);
 
     // spacing
-    const r3 = h("div", "pn-row");
+    const r3 = h("div", "pn-col");
     const lead = segmented(
       [0, 1, 2].map((n) => ({ v: `${n}`, html: ICON.lead(n) })),
       `${S.lead}`,
@@ -1619,7 +1664,6 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     lead.el.dataset.place = "1";
     lead.el.addEventListener("place", () => requestAnimationFrame(lead.place));
     r3.append(h("div", "pn-lab", t().lead), lead.el);
-    el.appendChild(r3);
 
     // how the chapter moves: a plain scroll, a scroll that rests screen by screen, or pages turned like a notepad
     const r6 = h("div", "pn-row");
@@ -1635,33 +1679,30 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     md.el.dataset.place = "1";
     md.el.addEventListener("place", () => requestAnimationFrame(md.place));
     r6.append(h("div", "pn-lab", t().mode), md.el);
-    el.appendChild(r6);
 
-    // page
+    // the page's colour: plain circles, a ring on the one in use
     const r4 = h("div", "pn-row");
     const th4 = h("div", "themes");
-    const names = h("div", "sw-name");
     const sws = THEMES.map((x) => {
-      const b = h("button", `sw${S.theme === x.id ? " on" : ""}`, `<i style="background:${x.bg};color:${x.ink}">Aa</i><span class="ring"></span>`);
+      const b = h("button", `sw${S.theme === x ? " on" : ""}`, `<i></i><span class="ring"></span>`);
       b.type = "button";
-      b.setAttribute("aria-label", t().themes[x.id]);
+      b.dataset.t = x;
+      b.setAttribute("aria-label", t().themes[x]);
       b.onclick = () => {
-        if (S.theme === x.id) return;
-        S.theme = x.id;
-        root.dataset.theme = x.id;
-        sws.forEach((s, k) => s.classList.toggle("on", THEMES[k].id === x.id));
+        if (S.theme === x) return;
+        S.theme = x;
+        root.dataset.theme = x;
+        sws.forEach((s, k) => s.classList.toggle("on", THEMES[k] === x));
         haptic.select();
         save();
       };
       th4.appendChild(b);
-      names.appendChild(h("span", "", t().themes[x.id]));
       return b;
     });
-    r4.append(h("div", "pn-lab", t().theme), th4, names);
-    el.appendChild(r4);
+    r4.append(th4);
 
     // language
-    const r5 = h("div", "pn-row");
+    const r5 = h("div", "pn-col");
     const lang = segmented(
       [
         { v: "en", html: "English" },
@@ -1673,7 +1714,10 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     lang.el.dataset.place = "1";
     lang.el.addEventListener("place", () => requestAnimationFrame(lang.place));
     r5.append(h("div", "pn-lab", t().lang), lang.el);
-    el.appendChild(r5);
+    // the sheet, top to bottom: size, face, page; then how it reads, and spacing beside language
+    const two = h("div", "pn-row two");
+    two.append(r3, r5);
+    el.append(r4, r6, two);
     return wrap;
   }
 
@@ -1771,17 +1815,18 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     const w = sel.offsetWidth;
     let x = r.left + r.width / 2 - fr.left - w / 2;
     x = clamp(x, 10, fr.width - w - 10);
-    let y = r.bottom - fr.top + 16;
-    if (y + 52 > fr.height - (dockHidden ? 20 : dock.offsetHeight + 20)) y = r.top - fr.top - 64;
+    let y = r.bottom - fr.top + 10;
+    if (y + 52 > fr.height - (dockHidden ? 20 : dock.offsetHeight + 20)) y = r.top - fr.top - 58;
     y = clamp(y, 12, fr.height - 60);
     sel.style.left = `${x}px`;
     sel.style.top = `${y}px`;
   }
-  function showSel(buttons: { html: string; on: () => void }[], rect?: DOMRect) {
+  function showSel(buttons: { html: string; label: string; on: () => void }[], rect?: DOMRect) {
     sel.innerHTML = "";
     for (const b of buttons) {
       const el = h("button", "", b.html);
       el.type = "button";
+      el.setAttribute("aria-label", b.label);
       el.addEventListener("pointerdown", (e) => e.preventDefault()); // keep the selection
       el.onclick = (e) => {
         e.stopPropagation();
@@ -1817,9 +1862,9 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       selMode = "new";
       showSel(
         [
-          { html: `${ICON.hi}<span>${t().highlight}</span>`, on: () => addHigh(s) },
-          { html: `${ICON.qt}<span>${t().quote}</span>`, on: () => (window.getSelection()?.removeAllRanges(), openQuote(s.text, unit!)) },
-          { html: `${ICON.cp}`, on: () => copy(s.text) },
+          { html: ICON.hi, label: t().highlight, on: () => addHigh(s) },
+          { html: ICON.qt, label: t().quote, on: () => (window.getSelection()?.removeAllRanges(), openQuote(s.text, unit!)) },
+          { html: ICON.cp, label: t().copy, on: () => copy(s.text) },
         ],
         s.rect,
       );
@@ -1913,8 +1958,9 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     selMode = "mark";
     selMark = mk;
     showSel([
-      { html: `${ICON.qt}<span>${t().quote}</span>`, on: () => (hideSel(), openQuote(hh.text, unit!)) },
-      { html: `${ICON.x}<span>${t().remove}</span>`, on: () => (hideSel(), removeHigh(id)) },
+      { html: ICON.qt, label: t().quote, on: () => (hideSel(), openQuote(hh.text, unit!)) },
+      { html: ICON.cp, label: t().copy, on: () => copy(hh.text) },
+      { html: ICON.bin, label: t().remove, on: () => (hideSel(), removeHigh(id)) },
     ]);
     haptic.select();
   }
