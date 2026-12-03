@@ -667,7 +667,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   // The pictures are made when a page comes to rest, not when a finger lands: this page (to turn on) and the one
   // before (to turn back to), so the first frame of a turn costs nothing.
   const EDGE_BACK = 28; // the strip at the left that belongs to the swipe back to the shelf, not to a page
-  const curlR = () => clamp(scroller.clientWidth * 0.085, 26, 40); // a gentle bend
+  const curlR = () => clamp(scroller.clientHeight * 0.2, 110, 180); // a wide bend: the whole lifted page curves, not its tip
   let curl: PageCurl | null = null;
   let tilt = 0.14; // the fold's lean at the start, in radians: the foot's corner nearer the finger lifts first
   let flip: { dir: 1 | -1; from: number; to: number; key: string; commit?: boolean } | null = null;
@@ -855,7 +855,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   /** The fold's lean for a finger at `x` of the page's width (0 to 1): it peels from the corner on the finger's side. */
   const tiltAt = (x: number) => {
     const k = clamp(x * 2 - 1, -1, 1);
-    return (k < 0 ? -1 : 1) * (0.07 + 0.25 * Math.abs(k));
+    return (k < 0 ? -1 : 1) * (0.02 + 0.09 * Math.abs(k)); // a slight lean: the whole foot lifts, not one corner
   };
   /** Past the last page is the next chapter; before the first, the end of the one before. */
   function edge(dir: 1 | -1) {
@@ -1059,11 +1059,14 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
         const want = Math.max(0, -dy);
         return solveU((u) => {
           const f = foldAt(u, tilt, w, hh, r);
-          return pulled(col * f.nx + hh * f.ny - f.m, r) * f.ny >= want;
+          return pulled(col * f.nx + hh * f.ny - f.m, f.r) * f.ny >= want;
         });
       }
       const want = Math.max(0, dy) * 1.15;
-      return solveU((u) => foldY(foldAt(u, tilt, w, hh, r), col) + 1.3 * r <= want);
+      return solveU((u) => {
+        const f = foldAt(u, tilt, w, hh, r);
+        return foldY(f, col) + 1.3 * f.r <= want;
+      });
     };
     scroller.addEventListener("pointerdown", (e) => {
       turnMoved = false;

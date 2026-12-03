@@ -1,7 +1,10 @@
-// The turning page. The leaving page is a picture (snap.ts) on a sheet of WebGL, and the sheet is bent, not faked:
-// a grid of the page, and everything past a fold line is wrapped round a cylinder, so the lines of text bend with the
-// paper, go over the top and come to lie on the back, read through it mirrored and faint. The light is worked out from
-// the surface, and the lifted paper throws its shadow on the page below and on its own flat part.
+// The turning page. The leaving page is a picture (snap.ts) on a sheet of WebGL, and the sheet is bent in space, not
+// faked: a grid of the page, and everything past a fold line is wrapped round a wide cylinder, so the whole lifted
+// part of the page is one long bend, as paper held by its edge is (Marcos, 3 Dec: "the paper should bend not only
+// from the tip, and bend the text with it like natural paper. Can we 3d it?"). It is seen from an eye above the
+// page, so the paper that rises comes toward the reader and its lines of text curve and grow with it, go over the
+// top and come to lie on the back, read through it mirrored and faint. The light is worked out from the surface, and
+// the lifted paper throws its shadow on the page below and on its own flat part.
 //
 // One canvas, one context, kept for as long as the reader lives. A sheet px is a CSS px; the page beneath is the real
 // DOM, seen through wherever the sheet is not. The GPU side goes through OGL (Renderer, Program, Mesh, Geometry,
@@ -21,13 +24,15 @@ export const pulled = (d: number, r: number) => (d <= 0 ? 0 : d < PI * r ? d - r
  *  upward, as a writing pad's does (Marcos, 3 Dec: "Page turn gotta be vertical"): it peels from its foot and goes
  *  over the head. `tilt` is the fold's lean at the start, in radians, positive when the right-hand corner lifts
  *  first: it peels from a corner and squares up as it nears the binding. */
-export function foldAt(u: number, tilt: number, w: number, h: number, r: number): Fold {
+export function foldAt(u: number, tilt: number, w: number, h: number, r0: number): Fold {
   const k = Math.min(1, Math.max(0, u));
   const a = tilt * Math.pow(1 - k, 1.3);
   const nx = Math.sin(a);
   const ny = Math.cos(a);
   const far = h * ny + Math.max(0, w * nx); // the fold only touching the sheet's farthest corner
-  return { nx, ny, m: far + (-1.3 * r - far) * k, r };
+  // the bend is widest as the page lifts and tightens as it goes over
+  const r = r0 * (1 - 0.35 * k);
+  return { nx, ny, m: far + (-1.3 * r0 * 0.65 - far) * k, r };
 }
 
 /** Where the fold crosses the column `x`. */
@@ -50,6 +55,7 @@ attribute vec2 aPos;
 uniform vec2 uSize;
 uniform vec3 uFold;
 uniform float uR;
+uniform vec3 uEye;
 varying vec2 vUv;
 varying vec2 vP;
 varying float vD;
@@ -72,7 +78,12 @@ void main() {
   vUv = aPos;
   vP = p;
   vD = d;
-  gl_Position = vec4(q.x / uSize.x * 2.0 - 1.0, 1.0 - q.y / uSize.y * 2.0, -q.z / (2.0 * uR + 1.0) * 0.9, 1.0);
+  // seen from the eye: uEye.xy is the point of the page it is over, uEye.z its height above the page. What rises
+  // comes nearer and grows; w carries the nearness, so the page's picture is laid on in true perspective.
+  float wv = (uEye.z - q.z) / uEye.z;
+  vec2 s = uEye.xy + (q.xy - uEye.xy) / wv;
+  vec2 clip = vec2(s.x / uSize.x * 2.0 - 1.0, 1.0 - s.y / uSize.y * 2.0);
+  gl_Position = vec4(clip * wv, -q.z / (2.0 * uR + 1.0) * 0.9 * wv, wv);
 }`;
 
 const FRAG = `
@@ -107,15 +118,12 @@ void main() {
     // the face: as it rises it turns from the light
     float turn = 1.0 - cos(th);
     c = tex + (mix(uPaper, uDim, turn * turn * 0.85 + turn * 0.15) - uPaper);
-    if (vD <= 0.0) {
-      // the paper that has gone over hangs above this part: its shadow, soft past its edge
-      vec2 m = vP + uFold.xy * (PI * uR - 2.0 * vD) + vec2(-0.12, 0.2) * uR;
-      float sd = box(m);
-      float sh = uCast * (1.0 - smoothstep(-0.25 * uR, 0.85 * uR, sd));
-      // and the dark of the crease, close under the roll
-      sh = max(sh, uCast * 0.55 * exp(vD / (uR * 0.5)) * step(box(vP + uFold.xy * (0.5 * PI * uR - vD)), 0.0));
-      c *= 1.0 - sh;
-    }
+    // the paper that has gone over hangs above this part, the flat of it and the rise alike (the same sheet, met
+    // again a half turn on), nearer as the rise climbs to it: its shadow, soft past its edge, softer from higher.
+    // One rule on both sides of the fold, so no line shows where the page leaves the flat.
+    float gap = uR * max(cos(th), 0.25);
+    vec2 m = vP + uFold.xy * (PI * uR - 2.0 * vD) + vec2(-0.12, 0.2) * gap;
+    c *= 1.0 - uCast * (1.0 - smoothstep(-0.2 * gap, 0.6 * gap, box(m)));
   } else {
     // the other side of the paper: dark at the rim of the roll, lit as it comes over the top, plain where it lies
     float f = -cos(th);
@@ -179,8 +187,8 @@ void main() {
     float edge = uR * sin(dq / uR);
     float z = uR * (1.0 - cos(dq / uR));
     float lift = clamp(z / uR, 0.0, 1.0);
-    float spread = 10.0 + 1.5 * uR * lift;
-    a = uCast * 1.15 * sqrt(lift) * (1.0 - smoothstep(-0.3 * uR, spread, s - edge));
+    float spread = 10.0 + 0.9 * uR * lift;
+    a = uCast * sqrt(lift) * (1.0 - smoothstep(-0.3 * uR, spread, s - edge));
     a *= a > 0.0 ? 1.0 : 0.0;
   }
   gl_FragColor = vec4(0.0, 0.0, 0.0, a);
@@ -258,6 +266,7 @@ export class PageCurl {
         uSize: size,
         uFold: fold,
         uR: r,
+        uEye: { value: [0, 0, 1000] },
         uPaper: { value: [1, 1, 1] },
         uBack: { value: [1, 1, 1] },
         uLit: { value: [1, 1, 1] },
@@ -376,6 +385,8 @@ export class PageCurl {
     u.uSize.value = [this.w, this.h];
     u.uFold.value = [f.nx, f.ny, f.m];
     u.uR.value = f.r;
+    // the eye is over the middle of the page, a little more than two pages' height above it
+    u.uEye.value = [this.w / 2, this.h / 2, this.h * 2.2];
     u.uPaper.value = c.paper;
     u.uBack.value = c.back;
     u.uLit.value = c.lit;
