@@ -15,8 +15,8 @@ export function loadShelf(dir = path.join(process.cwd(), "data/hunny")): Book[] 
     if (!fs.existsSync(p)) return;
     books.push(withPictures(parseBook(id, lang, fs.readFileSync(p, "utf8"), meta), pics));
   };
-  add("hunny", "en", "hunny.en.md", { subtitle: "with The Lay of Fangorn", author: "S. S." });
-  add("hunny", "es", "hunny.es.md", { subtitle: "con El Cantar de Fangorn", author: "S. S." });
+  add("hunny", "en", "hunny.en.md", { subtitle: "with The Lay of Fangorn", author: "M. Navarro" });
+  add("hunny", "es", "hunny.es.md", { subtitle: "con El Cantar de Fangorn", author: "M. Navarro" });
   add("pooh", "en", "pooh.en.md", { subtitle: "Decorations by E. H. Shepard", author: "A. A. Milne" });
   add("pooh", "es", "pooh.es.md", { subtitle: "Dibujos de E. H. Shepard", author: "A. A. Milne" });
   return books;

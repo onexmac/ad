@@ -19,11 +19,21 @@ The second and third numbers are single digits and roll over like an odometer (1
 
 ## Bugs Marcos reported
 
-None yet.
+- **0.1.3** The Book of Hunny is by M. Navarro. Sallie (S. S.) is its narrator and lives inside the book; never sign the book, a card or a quote with her name.
 
 Open: none.
 
 The Book of Hunny's text is copied here from `onexmac/magi` (`books_of_hunny/hunny.md` and `miel.md`), with Marcos's yes (3 Dec). `magi` stays the source: when the book changes there, copy it again, leaving out the author's working note.
+
+## 0.1.3 · 2026-12-03 07:45
+
+**Claude:** The Book of Hunny now carries its author's name, M. Navarro, on its card and on every quote card. Sallie keeps her place in the story, where she was always happiest.
+
+- **Bug fix.** Marcos, 3 Dec: "I'm the real author. Sallie goes inside the book." Then, for the byline: "M. Navarro".
+  - Cause: the byline was taken from the book's own signature, "S. S.", which is Sallie's, the narrator's.
+  - Don't: sign the book with a character's name. The narrator's initials belong to the text, not to the library card or the quote card.
+
+- The library card's byline reads M. NAVARRO in English and Spanish, and the quote cards of The Book of Hunny end "chapter · M. Navarro" (they had no author before). ([#409](https://github.com/onexmac/ad/pull/409))
 
 ## 0.1.2 · 2026-12-03 07:06
 
