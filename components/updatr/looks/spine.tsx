@@ -41,6 +41,8 @@ function lines(text: string, max: number, most: number): string[] {
     if (last !== undefined && `${last} ${w}`.length <= max) out[out.length - 1] = `${last} ${w}`;
     else out.push(w);
   }
+  const stray = out[out.length - 1];
+  if (out.length > 1 && stray.length <= 2 && out.length <= most) out.splice(-2, 2, `${out[out.length - 2]} ${stray}`);
   if (out.length <= most) return out;
   const kept = out.slice(0, most);
   kept[most - 1] = `${kept[most - 1].replace(/[\s.,:;–—-]+$/, "")}…`;
@@ -59,7 +61,7 @@ function HT({ text, heavy, className = "" }: { text: string; heavy?: number; cla
   const n = heavy ?? Math.max(1, Math.min(3, Math.ceil(words.length * 0.4)));
   const rest = words.slice(n).join(" ");
   return (
-    <span className={`sp-face block ${className}`}>
+    <span className={`sp-face ${className.includes("line-clamp") ? "" : "block"} ${className}`}>
       {words.slice(0, n).join(" ")}
       {rest ? <span className="sp-thin"> {rest}</span> : null}
     </span>
@@ -120,7 +122,7 @@ function PosterPaper({ n, franchise, open }: { n: NextUp; franchise?: Franchise;
   return (
     <div className="absolute inset-0 flex flex-col">
       <div className="sp-row" style={{ height: BAND }}>
-        <span className="sp-face min-w-0 truncate py-1 text-[24px]">
+        <span className="sp-face min-w-0 truncate py-1 text-[20px]">
           {n.label}
           <span className="sp-thin"> {game}</span>
         </span>
@@ -521,7 +523,7 @@ export function spinePages(ctx: Ctx): Spec[] {
               </p>
               <p className="sp-face text-[40px]">
                 {lines(sp.title, 12, 5).map((l, i) => (
-                  <span key={i} className="block whitespace-nowrap" style={{ paddingLeft: i % 3 === 1 ? "1.5em" : i % 3 === 2 ? "0.5em" : 0 }}>
+                  <span key={i} className="block whitespace-nowrap" style={{ paddingLeft: l.length > 11 ? 0 : i % 3 === 1 ? (l.length > 9 ? "0.75em" : "1.5em") : i % 3 === 2 ? "0.5em" : 0 }}>
                     {l}
                   </span>
                 ))}
@@ -663,8 +665,9 @@ export function spinePages(ctx: Ctx): Spec[] {
           ) : (
             <div className="mt-4 flex min-h-0 flex-1 flex-col gap-4">
               {part.map((item) => (
-                <div key={item.id} className="flex min-h-0 flex-1 flex-col">
-                  <div className="relative min-h-0 flex-1">
+                // Two share the page's height; one keeps the video's own shape.
+                <div key={item.id} className={`flex min-h-0 flex-col ${part.length > 1 ? "flex-1" : ""}`}>
+                  <div className={`relative ${part.length > 1 ? "min-h-0 flex-1" : "aspect-video shrink-0"}`}>
                     <Pic ctx={ctx} item={item} k={tk(item)} still play />
                     {play(item)}
                   </div>
@@ -781,6 +784,7 @@ export function spinePages(ctx: Ctx): Spec[] {
 
   // Briefs: what has no picture, as numbered rows on the accent.
   chunk(issue.briefs, 5).forEach((part, pi, all) => {
+    const roomy = part.length <= 2;
     latestPages.push({
       id: pi === 0 ? "briefs" : `briefs-${pi + 1}`,
       name: "Briefs",
@@ -791,7 +795,7 @@ export function spinePages(ctx: Ctx): Spec[] {
         <Sheet n={folio} label="Briefs" right={all.length > 1 ? `${pi + 1} / ${all.length}` : pad(issue.briefs.length)}>
           <ol className="sp-inset flex min-h-0 flex-1 flex-col">
             {part.map((item, i) => (
-              <li key={item.id} className="flex max-h-[104px] min-h-0 flex-1 border-b border-rule-soft">
+              <li key={item.id} className={`flex min-h-0 flex-1 border-b border-rule-soft ${roomy ? "max-h-[196px]" : "max-h-[104px]"}`}>
                 {/* Tap opens it; a long press pops the like fan where the finger is. */}
                 <PressLike item={item} onOpen={() => ctx.open(item)} className="grid w-full grid-cols-[34px_minmax(0,1fr)] items-center gap-1 text-left">
                   {(verdict) => (
@@ -804,7 +808,8 @@ export function spinePages(ctx: Ctx): Spec[] {
                           {verdict === "like" ? " · More" : verdict === "dislike" ? " · Less" : ""}
                           {item.mock ? " · Sample" : ""}
                         </span>
-                        <HT text={item.title} className="mt-1 line-clamp-2 text-[20px]" />
+                        <HT text={item.title} className={`mt-1 ${roomy ? "line-clamp-3 text-[28px]" : "line-clamp-2 text-[20px]"}`} />
+                        {roomy ? <span className="mt-2 line-clamp-3 text-[13px] leading-[1.4]">{item.dek}</span> : null}
                       </span>
                     </>
                   )}
@@ -851,7 +856,7 @@ export function spinePages(ctx: Ctx): Spec[] {
             }}
             className="sp-inset mt-4 flex min-h-0 flex-1 flex-col justify-between text-left"
           >
-            <span className="sp-face line-clamp-4 block text-[40px]">{w.slice(0, cut).join(" ")}</span>
+            <span className="sp-face line-clamp-4 text-[40px]">{w.slice(0, cut).join(" ")}</span>
             <span className="relative grid grid-cols-4 gap-[6px]">
               <span aria-hidden className="absolute inset-x-[-16px] top-[38%] h-px bg-rule" />
               {tiles.map(([n, label], i) => (
@@ -862,7 +867,7 @@ export function spinePages(ctx: Ctx): Spec[] {
               ))}
             </span>
             <span>
-              <span className="sp-face sp-thin line-clamp-4 block text-[40px]">{w.slice(cut).join(" ")}</span>
+              <span className="sp-face sp-thin line-clamp-4 text-[40px]">{w.slice(cut).join(" ")}</span>
               <span className="mono mt-3 flex justify-between">
                 <span className="text-ink-soft">{kindLabel[next.kind]}</span>
                 <span>
@@ -877,13 +882,15 @@ export function spinePages(ctx: Ctx): Spec[] {
   }
 
   // Coming up: the band as a timeline. Each date sits on it, the day over the month, with what it is beside it.
-  chunk(issue.coming.slice(0, 10), 5).forEach((part, pi, all) => {
+  const ahead = issue.coming.filter((i) => daysFrom(i.when!) > 0);
+  const running = issue.coming.filter((i) => daysFrom(i.when!) <= 0).reverse();
+  chunk([...ahead, ...running].slice(0, 10), 5).forEach((part, pi, all) => {
     const more = issue.coming.length - 10;
     datePages.push({
       id: pi === 0 ? "calendar" : `calendar-${pi + 1}`,
       name: "Calendar",
       tab: "dates",
-      entry: pi === 0 && !issue.next ? { label: "Dates", title: `${spell(issue.coming.length)} dates ahead` } : undefined,
+      entry: pi === 0 && !issue.next ? { label: "Dates", title: `${spell(issue.coming.length)} on the calendar` } : undefined,
       render: (folio) => (
         <div className="relative h-full">
           <Spine>
@@ -892,8 +899,15 @@ export function spinePages(ctx: Ctx): Spec[] {
           <div className="flex h-full flex-col pb-[92px] pt-[calc(22px+var(--sat))]">
             <div className="sp-col">
               <Head label="Coming up" right={`P.${folio}`} />
-              <div className="sp-inset mt-4">
-                <HT text={`${spell(issue.coming.length)} dates ahead`} heavy={1} className="text-[38px]" />
+              <div className="sp-inset mt-4 flex items-end justify-between gap-3">
+                <p className="sp-face text-[38px]">
+                  <span className="block">{spell(issue.coming.length)}</span>
+                  <span className="sp-thin block">dates</span>
+                </p>
+                <p className="mono pb-[3px] text-right text-ink-soft">
+                  <span className="block">{pad(ahead.length)} ahead</span>
+                  <span className="block">{pad(running.length)} live</span>
+                </p>
               </div>
             </div>
             <ol className="mt-3 flex min-h-0 flex-1 flex-col">
