@@ -49,3 +49,29 @@ export const kindLabel: Record<Kind, string> = {
 };
 
 export const kindOrder: Kind[] = ["game", "collab", "skin", "character", "movie", "book", "tv"];
+
+/**
+ * What comes next for a followed game: its next season or major update, as
+ * the sources give it. `at` is a date (YYYY-MM-DD, as announced) or, when a
+ * source gives the time, an ISO instant in UTC. An estimate says so; nothing
+ * is guessed: a game with nothing announced is `tba`, and `now` says what is
+ * live meanwhile.
+ */
+export type NextUp = {
+  franchise: string;
+  /** "Season 2", "Version 3.5", "December update". */
+  label: string;
+  /** Its name, or what it brings, when known. */
+  name?: string;
+  /** dated: official; expected: an estimate; tba: not announced. */
+  state: "dated" | "expected" | "tba";
+  at?: string;
+  /** For an estimate without a day: "Late January". */
+  window?: string;
+  /** What is live now. */
+  now?: string;
+  source: string;
+  url?: string;
+  image?: string;
+};
+

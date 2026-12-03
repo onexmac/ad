@@ -124,6 +124,40 @@ async function attachShots(entries) {
   return out;
 }
 
+/**
+ * The posters at the top: today's word on each game's next season or update
+ * over the edition's, game by game (a game the research said nothing about
+ * keeps its poster). A poster keeps its picture while its season stays the
+ * same; a new one takes the share image of its page or of its other pages,
+ * never one an entry already shows, and else keeps the game's last picture.
+ */
+async function nextUp(fresh, old, entries) {
+  const before = new Map(old.map((n) => [n.franchise, n]));
+  const inUse = new Set(entries.map((e) => e.image).filter(Boolean));
+  const out = new Map(before);
+  for (const n of fresh) {
+    const prev = before.get(n.franchise);
+    let image = prev && prev.label === n.label ? prev.image : undefined;
+    if (!image) {
+      for (const u of [n.url, ...n.also].filter(Boolean)) {
+        const im = await shareImage(u);
+        if (im && !inUse.has(im) && !/logo|favicon|placeholder/i.test(im)) {
+          image = im;
+          break;
+        }
+      }
+    }
+    image ??= prev?.image;
+    const stored = { franchise: n.franchise, label: n.label, state: n.state, source: n.source };
+    for (const k of ["name", "at", "window", "now", "url"]) if (n[k]) stored[k] = n[k];
+    if (image) stored.image = image;
+    out.set(n.franchise, stored);
+  }
+  const list = [...out.values()];
+  console.log(`next up: ${list.map((n) => `${n.franchise} ${n.label} (${n.state}${n.at ? ` ${n.at}` : n.window ? ` ${n.window}` : ""})`).join("; ") || "none"}`);
+  return list;
+}
+
 /** New entries over old ones by id (a photo already found is kept), newest first. */
 function merge(old, fresh, cap = Infinity) {
   const prev = new Map(old.map((e) => [e.id, e]));
@@ -162,6 +196,8 @@ async function main() {
     const raw = JSON.parse(await fs.readFile(path.resolve(from), "utf8"));
     // Briefs written before these fields existed.
     raw.pictures ??= [];
+    raw.next ??= [];
+    for (const n of raw.next) n.also ??= [];
     for (const e of [...raw.items, ...raw.suggestions]) e.also ??= [];
     brief = Brief.parse(raw);
   } else {
@@ -188,6 +224,7 @@ async function main() {
   const itemIds = new Set(items.map((e) => e.id));
   const suggestions = withPages(merge(current?.suggestions ?? [], withOld(clean.suggestions).map(store), POOL).filter((e) => !itemIds.has(e.id)));
   const shot = await attachShots([...items, ...suggestions]);
+  const next = await nextUp(clean.next, current?.next ?? previous?.next ?? [], shot);
 
   const edition = Edition.parse({
     schemaVersion: 1,
@@ -198,6 +235,7 @@ async function main() {
     isSample: false,
     items: shot.slice(0, items.length).map(store),
     suggestions: shot.slice(items.length).map(store),
+    next,
   });
   await fs.writeFile(path.join(DATA, file), JSON.stringify(edition, null, 2) + "\n");
   console.log(

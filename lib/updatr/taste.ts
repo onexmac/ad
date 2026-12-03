@@ -44,7 +44,7 @@ const plain = (s: string) =>
   s
     .toLowerCase()
     .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "");
+    .replace(/[\u0300-\u036f]/g, "");
 
 /** Content words of a title, cut to a crude stem so "skins" and "skin" meet. */
 function words(text: string): string[] {

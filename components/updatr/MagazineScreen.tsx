@@ -18,6 +18,7 @@ import { useEdgeSquish } from "./useEdgeSquish";
 import { PullReadout, ReloadScreen, useBottomPull, useEdgePull } from "./Reload";
 import { ItemLike } from "./ItemLike";
 import { PressLike } from "./PressLike";
+import { Poster, orderNext } from "./NextUp";
 import { catalog, fetchLatest, LATEST_URL, newer, type Edition } from "@/lib/updatr/editions";
 import { markSeen, nudge, pickSuggestions, useFrozenTaste } from "@/lib/updatr/taste";
 import { Editions, EditionsReadout } from "./Editions";
@@ -141,7 +142,14 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
   }, [eds, ed, taste]);
   const items = useMemo(() => [...ed.items, ...suggested], [ed, suggested]);
   const everything = useMemo(() => catalog(eds), [eds]);
-  const issue = useMemo(() => buildIssue(items, franchises), [items, franchises]);
+  // The posters at the top: the newest word on each game's next season or
+  // update (an earlier edition's when the newest has none). Their pictures are
+  // kept out of the rest of the issue.
+  const posters = useMemo(() => orderNext(eds.find((e) => e.next.length)?.next ?? [], newest.date), [eds, newest.date]);
+  const issue = useMemo(
+    () => buildIssue(items, franchises, posters.map((p) => p.image).filter(Boolean) as string[]),
+    [items, franchises, posters],
+  );
   const opener = useOpener();
   // Page by page: the document snaps to each page while the magazine is up.
   useSnapPages();
@@ -229,12 +237,13 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
   const own = ed.items.length;
   const fullBleed = { position: "absolute", inset: 0, height: "100%" } as const;
 
-  // 01 Cover: the wordmark, then the cover picture to the foot of the page.
+  // 01 Next up: the wordmark, then a poster for each followed game's next
+  // season or update, in that game's own look.
   specs.push({
     id: "top",
-    name: "Cover",
+    name: "Next up",
     tab: "issue",
-    render: () => (
+    render: (folio) => (
       <div className="flex h-full flex-col">
         <div className="px-5 pt-[calc(18px+var(--sat))]">
           <div className="mono flex justify-between text-ink-soft">
@@ -254,29 +263,52 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
             Updatr
           </motion.h1>
         </div>
-        {issue.cover ? (
-          <div className="relative mt-5 min-h-0 flex-1">
-            <HoldImage
-              src={issue.cover.image}
-              alt={issue.cover.title}
-              caption={cap(issue.cover)}
-              fallbackTitle={issue.cover.title}
-              ratio="auto"
-              style={fullBleed}
-              {...fly(issue.cover, `m-cover-${issue.cover.id}`)}
-            />
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/80 to-transparent px-5 pb-5 pt-24 text-paper">
-              <p className="mono text-paper/70">Cover — {byId[issue.cover.franchise]?.name}</p>
-              <p className="mt-2 text-[34px] font-bold uppercase leading-[0.9] tracking-[-0.04em]">{issue.cover.title}</p>
+        {posters.length ? (
+          <>
+            <div className="mt-5 px-5">
+              <Folio n={folio} label="Next up" right={`${pad(posters.length)} games`} />
             </div>
-          </div>
-        ) : (
-          <div className="flex-1" />
-        )}
-        <Marquee items={issue.coming.map((i) => `${byId[i.franchise]?.code} ${i.title} — ${countdown(i.when!)}`)} />
+            <div className="mt-3">
+              <SnapStrip
+                label="Next up"
+                fraction={0.62}
+                gap={10}
+                cards={posters.map((n) => (
+                  <Poster key={n.franchise} n={n} franchise={byId[n.franchise]} />
+                ))}
+              />
+            </div>
+          </>
+        ) : null}
+        <div className="mt-auto">
+          <Marquee items={issue.coming.map((i) => `${byId[i.franchise]?.code} ${i.title} — ${countdown(i.when!)}`)} />
+        </div>
       </div>
     ),
   });
+
+  // 02 Cover: the cover story's picture, the whole page.
+  if (issue.cover) {
+    const c = issue.cover;
+    specs.push({
+      id: "cover",
+      name: "Cover",
+      tab: "issue",
+      className: "bg-ink",
+      render: (folio) => (
+        <div className="relative h-full">
+          <HoldImage src={c.image} alt={c.title} caption={cap(c)} fallbackTitle={c.title} ratio="auto" style={fullBleed} {...fly(c, `m-cover-${c.id}`)} />
+          <div className="pointer-events-none absolute inset-x-0 top-0 bg-gradient-to-b from-ink/70 to-transparent px-5 pb-16 pt-[calc(28px+var(--sat))]">
+            <Folio n={folio} label="Cover" right={byId[c.franchise]?.code} dark />
+          </div>
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/90 via-ink/55 to-transparent px-5 pb-[96px] pt-36 text-paper">
+            <p className="mono text-paper/70">Cover — {byId[c.franchise]?.name}</p>
+            <p className="mt-2 text-[36px] font-bold uppercase leading-[0.9] tracking-[-0.04em]">{c.title}</p>
+          </div>
+        </div>
+      ),
+    });
+  }
 
   // 02 Contents.
   specs.push({

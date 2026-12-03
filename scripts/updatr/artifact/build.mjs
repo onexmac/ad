@@ -24,7 +24,7 @@ const urls = [
   ...new Set(
     editionFiles.flatMap((f) => {
       const ed = JSON.parse(fs.readFileSync(path.join(ROOT, "data/updatr", f), "utf8"));
-      return [...ed.items, ...ed.suggestions].map((e) => e.image).filter(Boolean);
+      return [...ed.items, ...ed.suggestions, ...(ed.next ?? [])].map((e) => e.image).filter(Boolean);
     }),
   ),
 ];
@@ -65,15 +65,16 @@ const cssIn = `@import "${path.join(ROOT, "app/(updatr)/kit/updatr/globals.css")
 const css = (await postcss([tailwind({ base: ROOT })]).process(cssIn, { from: path.join(HERE, "style.css") })).css;
 
 // 4. Page.
-const page = `<title>Updatr</title>
+const page = `<meta charset="utf-8">
+<title>Updatr</title>
 <meta name="theme-color" content="#edebe6">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Anton&family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Michroma&display=swap">
 <style>
 :root { color-scheme: light; }
 html, body { background: #edebe6; color: #0b0b0b; }
 body { margin: 0; }
 ${css.replace(/<\/style/g, "<\\/style")}
-:root { --font-geist-sans: "Geist", "Helvetica Neue", Arial, sans-serif; --font-geist-mono: "Geist Mono", ui-monospace, monospace; }
+:root { --font-geist-sans: "Geist", "Helvetica Neue", Arial, sans-serif; --font-geist-mono: "Geist Mono", ui-monospace, monospace; --font-anton: "Anton", Impact, sans-serif; --font-archivo: "Archivo", "Helvetica Neue", sans-serif; --font-michroma: "Michroma", sans-serif; }
 </style>
 <div id="root" data-app></div>
 <script>${js.outputFiles[0].text.replace(/<\/script/g, "<\\/script")}</script>

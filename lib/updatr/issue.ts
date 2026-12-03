@@ -34,13 +34,14 @@ export type Issue = {
 const byNewest = (a: Item, b: Item) => (b.date ?? "").localeCompare(a.date ?? "");
 const MAX_BRIEFS = 4;
 
-export function buildIssue(items: Item[], franchises: Franchise[]): Issue {
+/** `reserved`: pictures already on the page elsewhere (the posters at the top), so no entry repeats one. */
+export function buildIssue(items: Item[], franchises: Franchise[], reserved: string[] = []): Issue {
   const all = [...items].sort(byNewest);
   const pool = all;
   const used = new Set<string>();
   // Pictures already on a page: sources often share one share image (a
   // studio's news pages, say), and the issue never shows a picture twice.
-  const shown = new Set<string>();
+  const shown = new Set<string>(reserved);
   const take = (i?: Item) => {
     if (i) {
       used.add(i.id);

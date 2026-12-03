@@ -12,6 +12,18 @@
   --accent: #e2533b;
   --sat: env(safe-area-inset-top, 0px);
   --sab: env(safe-area-inset-bottom, 0px);
+
+  /* The games' own colours, read off their key art, for the posters at the top. */
+  --tf-red: #e5243b;
+  --tf-cyan: #3fd2e3;
+  --cod-gold: #f2c230;
+  --cod-night: #0e0f0c;
+  --zzz-mint: #a6ebcf;
+  --zzz-black: #0a0a0a;
+  --sb-cyan: #63dcff;
+  --sb-navy: #061331;
+  --tfd-amber: #f2a93b;
+  --tfd-night: #0b0c10;
 }
 
 @theme inline {
@@ -25,6 +37,19 @@
   --color-accent: var(--accent);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --color-tf-red: var(--tf-red);
+  --color-tf-cyan: var(--tf-cyan);
+  --color-cod-gold: var(--cod-gold);
+  --color-cod-night: var(--cod-night);
+  --color-zzz-mint: var(--zzz-mint);
+  --color-zzz-black: var(--zzz-black);
+  --color-sb-cyan: var(--sb-cyan);
+  --color-sb-navy: var(--sb-navy);
+  --color-tfd-amber: var(--tfd-amber);
+  --color-tfd-night: var(--tfd-night);
+  --font-poster-anton: var(--font-anton);
+  --font-poster-archivo: var(--font-archivo);
+  --font-poster-michroma: var(--font-michroma);
 }
 
 html,
@@ -103,3 +128,17 @@ html.updatr-snap {
 html.updatr-snap.updatr-snap-off {
   scroll-snap-type: none;
 }
+
+/* Posters at the top (components/updatr/NextUp.tsx): Zenless Zone Zero's
+   corner stripes, and the cyan glow of Stellar Blade's logo. */
+.zzz-stripes {
+  background: repeating-linear-gradient(135deg, var(--zzz-mint) 0 6px, transparent 6px 12px);
+  clip-path: polygon(100% 0, 100% 100%, 0 0);
+  opacity: 0.9;
+}
+.sb-glow {
+  text-shadow:
+    0 0 10px color-mix(in srgb, var(--sb-cyan) 70%, transparent),
+    0 0 24px color-mix(in srgb, var(--sb-cyan) 40%, transparent);
+}
+
