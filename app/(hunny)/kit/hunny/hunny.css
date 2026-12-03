@@ -33,14 +33,15 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
   /* the page swatches in Settings */
   --sw-paper: #fbf8f1; --sw-hunny: #f4e8ca; --sw-wood: #1d3128; --sw-night: #121214;
   /* a turning page: the paper's other side, the light and shade round its curl, the shadow it throws */
-  --curl-back: color-mix(in srgb, var(--bg) 97%, #808080);
-  --curl-far: color-mix(in srgb, var(--bg) 92%, #000);
-  --curl-lit: color-mix(in srgb, var(--bg) 94%, #fff);
-  --curl-dim: color-mix(in srgb, var(--bg) 86%, #000);
-  --curl-rim: color-mix(in srgb, var(--bg) 70%, #000);
-  --curl-shade: rgba(0, 0, 0, .09);
+  --curl-back: color-mix(in srgb, var(--bg) 93%, #000);
+  --curl-lit: color-mix(in srgb, var(--bg) 97%, #fff);
+  --curl-dim: color-mix(in srgb, var(--bg) 83%, #000);
+  --curl-rim: color-mix(in srgb, var(--bg) 64%, #000);
+  --curl-far: color-mix(in srgb, var(--bg) 82%, #000);
+  --curl-shade: rgba(0, 0, 0, .05);
+  --curl-crease: rgba(0, 0, 0, .16);
   --curl-cast: rgba(0, 0, 0, .3);
-  --curl-under: rgba(0, 0, 0, .22);
+  --curl-under: rgba(0, 0, 0, .26);
   position: fixed; inset: 0; background: #000; color: var(--ink);
   font-family: var(--ui);
   transition: --bg .5s ease, --ink .5s ease, --mute .5s ease, --line .5s ease, --accent .5s ease, --surf .5s ease, --ground .5s ease, --hi .5s ease;
@@ -62,6 +63,8 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 .hb[data-theme="paper"] { --hi: rgba(255, 222, 62, .62); }
 .hb[data-theme="hunny"] { --hi: rgba(255, 204, 36, .6); }
 .hb[data-theme="wood"], .hb[data-theme="night"] { --hi: rgba(245, 214, 78, .3); }
+/* on the dark grounds the paper's other side is the lighter one, and its shadows need more weight to show */
+.hb[data-theme="wood"], .hb[data-theme="night"] { --curl-back: color-mix(in srgb, var(--bg) 90%, #fff); --curl-lit: color-mix(in srgb, var(--bg) 80%, #fff); --curl-dim: color-mix(in srgb, var(--bg) 96%, #fff); --curl-rim: color-mix(in srgb, var(--bg) 70%, #000); --curl-far: color-mix(in srgb, var(--bg) 95%, #fff); --curl-shade: rgba(0, 0, 0, .16); --curl-crease: rgba(0, 0, 0, .4); --curl-cast: rgba(0, 0, 0, .6); --curl-under: rgba(0, 0, 0, .5); }
 .hb[data-face="news"] { --face: "Newsreader", Georgia, serif; }
 .hb[data-face="garamond"] { --face: "EB Garamond", Garamond, Georgia, serif; }
 .hb[data-face="literata"] { --face: "Literata", Georgia, serif; }
@@ -162,7 +165,7 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 
 /* ---------- the page ---------- */
 .hb-scroll { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y; scrollbar-width: none; }
-.hb-page { position: relative; box-sizing: border-box; max-width: calc(34em + 64px); margin: 0 auto; padding: 84px 32px 150px; font-family: var(--face); font-size: var(--fs); line-height: var(--lh); color: var(--ink); will-change: transform, opacity; }
+.hb-page { position: relative; box-sizing: border-box; max-width: calc(34em + 84px); margin: 0 auto; padding: 84px 42px 150px; font-family: var(--face); font-size: var(--fs); line-height: var(--lh); color: var(--ink); will-change: transform, opacity; }
 .hb-page.swap { transition: opacity .16s ease, filter .16s ease; opacity: .12; filter: blur(1.5px); }
 /* a chapter opens ranged left: its kicker in small capitals, its title in the book's colour, then the words */
 .pg-head { margin: 0 0 1.7em; }
@@ -209,15 +212,13 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 .hb-pull.armed, .hb-pull.armed b { color: var(--accent); }
 
 /* ---------- the ribbon ---------- */
-/* One piece of ribbon in one flat colour, hanging from the top edge in the left margin, clear of every word (the
-   margin is 32: 18 + 10 + 4). Its foot is a V cut out of that one piece (Marcos, 3 Dec: "still has that weird
+/* One piece of ribbon in one flat colour, hanging from the top edge where the edge is straight: it starts a pixel
+   past the frame's corner (28), and the page's margin is wide enough to hold it clear of every word (42: 29 + 9 + 4). Its foot is a V cut out of that one piece (Marcos, 3 Dec: "still has that weird
    overlay": the old foot was a second, folding part, and its darker back showed on a phone). Nothing is laid on it:
-   no second part, no shade, no sheen. It hangs as far right as the margin lets it, where the frame's corner (28) has
-   all but run out: the edge it comes out from under is 1.9 px lower at its left side than at its right, not the 8 it
-   was at left 8. Fully past the corner it would lie over the first letters of every line. */
-.hb-rib { position: absolute; top: 0; left: 18px; width: 10px; height: 46px; z-index: 6; cursor: pointer; transform: translate3d(0, -66px, 0); will-change: transform; }
-.hb-rib::after { content: ""; position: absolute; inset: 0 -12px -10px -14px; }
-.hb-rib .body { position: absolute; left: 0; right: 0; top: -30px; bottom: 0; background: var(--accent); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 5px), 0 100%); }
+   no second part, no shade, no sheen. */
+.hb-rib { position: absolute; top: 0; left: 29px; width: 9px; height: 46px; z-index: 6; cursor: pointer; transform: translate3d(0, -66px, 0); will-change: transform; }
+.hb-rib::after { content: ""; position: absolute; inset: 0 -4px -10px -24px; }
+.hb-rib .body { position: absolute; left: 0; right: 0; top: -30px; bottom: 0; background: var(--accent); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 4.5px), 0 100%); }
 
 /* ---------- snap and pages ---------- */
 .snap-marks { position: absolute; inset: 0; pointer-events: none; }
@@ -226,27 +227,29 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 /* a rest puts a line 22 px under the top edge; this keeps the foot of the line before it out of that margin */
 .hb[data-mode="snap"] .hb-read::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 20px; z-index: 2; pointer-events: none; background: linear-gradient(to bottom, var(--bg) 10px, color-mix(in srgb, var(--bg) 0%, transparent)); }
 .hb[data-mode="pages"] .hb-scroll { overflow: hidden; touch-action: none; }
-.hb[data-mode="pages"] .hb-page { padding: 56px 32px 120vh; }
+.hb[data-mode="pages"] .hb-page { padding: 56px 42px 120vh; }
 .hb[data-mode="pages"] .pg-end { margin: 0; border-top: 0; padding-top: 20vh; }
 .pg-count { position: absolute; left: 0; right: 0; bottom: 30px; z-index: 2; display: none; text-align: center; font: 500 10px/1 var(--ui); letter-spacing: .16em; color: var(--mute); font-variant-numeric: tabular-nums; pointer-events: none; }
 .hb[data-mode="pages"] .pg-count { display: block; }
-/* the turning sheet. Its face is cut at the fold; the paper past the fold shows its other side, rolled over a
-   cylinder: dark at the roll's rim, lit where it comes over the top, then flat. --ga, --gp and --gr (reader.ts) are
-   the fold's direction, its place along a gradient laid that way, and the roll's radius. */
+/* the turning sheet. Its face is cut at the fold; the paper past the fold shows its other side coming up over a
+   roll: dark at the roll's rim, lit where it comes over the top, in shade again towards its lifted edge. --ga, --gp,
+   --gr and --gd (reader.ts) are the fold's direction, its place along a gradient laid that way, the roll's radius and
+   the paper at its rim. The other side is drawn at 0.4 of its length, so a distance seen is 2.5 of it here. */
 .pg-sheet { position: absolute; inset: 0; z-index: 4; display: none; overflow: hidden; pointer-events: none; user-select: none; -webkit-user-select: none; }
 .pg-sheet.on { display: block; }
 .pg-front { position: absolute; inset: 0; background: var(--bg); }
 .pg-sheet-in { position: absolute; inset: 0; overflow: hidden; }
-.pg-lit { position: absolute; inset: 0; background: linear-gradient(var(--ga, 180deg), transparent calc(var(--gp, 0px) - 64px), var(--curl-shade) var(--gp, 0px)); }
-.pg-back { position: absolute; inset: 0; transform-origin: 0 0; filter: drop-shadow(0 0 9px var(--curl-cast)); will-change: transform; }
-.pg-back i { position: absolute; inset: 0; background: linear-gradient(var(--ga, 180deg),
-  var(--curl-rim) calc(var(--gp, 0px) + var(--gr, 0px) * 2.14),
-  var(--curl-dim) calc(var(--gp, 0px) + var(--gr, 0px) * 2.5),
-  var(--curl-lit) calc(var(--gp, 0px) + var(--gr, 0px) * 3.1),
-  var(--curl-back) calc(var(--gp, 0px) + var(--gr, 0px) * 4.4),
-  var(--curl-far) calc(var(--gp, 0px) + var(--gr, 0px) * 4.4 + 520px)); }
+.pg-lit { position: absolute; inset: 0; background: linear-gradient(var(--ga, 180deg), transparent calc(var(--gp, 0px) - 90px), var(--curl-shade) calc(var(--gp, 0px) - 16px), var(--curl-crease) var(--gp, 0px)); }
+.pg-back { position: absolute; inset: 0; transform-origin: 0 0; filter: drop-shadow(0 0 7px var(--curl-cast)); will-change: transform; }
+.pg-back i { --at: calc(var(--gp, 0px) + var(--gd, 0px)); --u: calc(var(--gr, 0px) * 2.5); position: absolute; inset: 0; background: linear-gradient(var(--ga, 180deg),
+  var(--curl-rim) var(--at),
+  var(--curl-dim) calc(var(--at) + var(--u) * .3),
+  var(--curl-back) calc(var(--at) + var(--u) * .62),
+  var(--curl-lit) calc(var(--at) + var(--u) * 1),
+  var(--curl-back) calc(var(--at) + var(--u) * 1.7),
+  var(--curl-far) calc(var(--at) + var(--u) * 1.7 + 360px)); }
 /* the shadow the roll throws on the page under it */
-.pg-under { position: absolute; inset: 0; z-index: 3; display: none; pointer-events: none; background: linear-gradient(var(--ga, 180deg), transparent calc(var(--gp, 0px) + var(--gr, 0px) * .4), var(--curl-under) calc(var(--gp, 0px) + var(--gr, 0px)), transparent calc(var(--gp, 0px) + var(--gr, 0px) * 2.2 + 10px)); }
+.pg-under { position: absolute; inset: 0; z-index: 3; display: none; pointer-events: none; background: linear-gradient(var(--ga, 180deg), transparent calc(var(--gp, 0px) + var(--gr, 0px) * .4), var(--curl-under) calc(var(--gp, 0px) + var(--gr, 0px)), transparent calc(var(--gp, 0px) + var(--gr, 0px) * 1.9 + 12px)); }
 .pg-under.on { display: block; }
 
 /* ---------- the dock: the bar that grows into every panel ---------- */

@@ -653,9 +653,11 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
 
   // the turn: the page being left is carried on a sheet of its own (a copy, for the length of the turn) while the real
   // text is already the page underneath. The sheet curls as paper does: a fold travels up it from the foot, the paper
-  // past the fold rolls over a cylinder and lies on its back above it. `u` is how far the fold has gone: 0 the sheet
-  // lying flat, 1 the whole of it rolled off over the top edge.
-  const CURL_R = 30; // the roll's radius, once there is paper enough to make it
+  // past the fold rolls over a cylinder and its other side comes up over the roll, rising towards the eye, so what
+  // shows of it is short (CURL_K of its length): a roll with a lip, never a flat sheet laid on the words. `u` is how
+  // far the fold has gone: 0 the sheet lying flat, 1 the whole of it rolled off over the top edge.
+  const CURL_R = 46; // the roll's radius, once there is paper enough to make it
+  const CURL_K = 0.4; // how much of the paper past the roll shows, seen as steeply as it rises
   let tilt = -0.14; // the fold's slope at the start, in radians: the corner nearer the finger lifts first
   let flip: { dir: 1 | -1; from: number; to: number; commit?: boolean } | null = null;
   /** The part of a w × h sheet on one side of a line through (px, py) with normal n: `side` 1 keeps what lies `off` or
@@ -690,24 +692,28 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     // how much paper is past the fold, at most; a roll needs half a turn of it (π r)
     const past = Math.max(0, (w - px) * nx + (hh - py) * ny, -px * nx + (hh - py) * ny);
     const r = Math.min(CURL_R, past / Math.PI);
+    const d0 = (Math.PI / 2) * r; // the paper at the roll's silhouette: a quarter turn past the fold
     if (past < 0.5) {
       front.style.clipPath = "";
       back.style.visibility = under.style.visibility = "hidden";
       return;
     }
     back.style.visibility = under.style.visibility = "";
-    front.style.clipPath = cutSheet(w, hh, px, py, nx, ny, 0, -1);
-    // the other side of the paper: what lies past the roll, turned over about the roll's middle (half a turn, π r / 2
-    // on); the roll itself shows as far as its silhouette, r beyond the fold
-    backIn.style.clipPath = cutSheet(w, hh, px, py, nx, ny, (Math.PI - 1) * r, 1);
-    const m = 2 * (px * nx + py * ny + (Math.PI * r) / 2);
-    back.style.transform = `matrix(${1 - 2 * nx * nx},${-2 * nx * ny},${-2 * nx * ny},${1 - 2 * ny * ny},${m * nx},${m * ny})`;
+    // the face shows up to the fold, or up to the lip while the lip is still short of it
+    front.style.clipPath = cutSheet(w, hh, px, py, nx, ny, Math.max(0, r - CURL_K * (past - d0)), -1);
+    // the other side of the paper: everything past the silhouette, turned over and drawn short. Paper `d` past the fold
+    // shows at r − K (d − d0): the silhouette r beyond the fold, the rest coming back over it
+    backIn.style.clipPath = cutSheet(w, hh, px, py, nx, ny, d0, 1);
+    const k1 = 1 + CURL_K;
+    const m = k1 * (px * nx + py * ny) + r + CURL_K * d0;
+    back.style.transform = `matrix(${1 - k1 * nx * nx},${-k1 * nx * ny},${-k1 * nx * ny},${1 - k1 * ny * ny},${m * nx},${m * ny})`;
     // the shading runs across the fold: where the fold sits on a gradient laid along n over the whole sheet
     const g = (w * Math.abs(nx) + hh * Math.abs(ny)) / 2 + (px - w / 2) * nx + (py - hh / 2) * ny;
     for (const el of [sheet, under]) {
       el.style.setProperty("--ga", `${((Math.atan2(nx, -ny) * 180) / Math.PI).toFixed(2)}deg`);
       el.style.setProperty("--gp", `${g.toFixed(1)}px`);
       el.style.setProperty("--gr", `${r.toFixed(1)}px`);
+      el.style.setProperty("--gd", `${d0.toFixed(1)}px`);
     }
   });
   function sheetOf(n: number) {
