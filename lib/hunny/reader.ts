@@ -276,8 +276,9 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       const pos = store.pos[id];
       const u = pos ? b.units.find((x) => x.id === pos.u) : undefined;
       const ui = u ? b.units.indexOf(u) : -1;
-      const art = id === "hunny" ? "illus62" : "illus61";
-      const pic = picOf(b, art);
+      // Hunny's cover carries Sanders, from his own sheet (Marcos, 3 Dec: "sanders not Winnie"); it is not a picture in the text
+      const art = id === "hunny" ? "h-cover" : "illus61";
+      const pic = id === "hunny" ? ({ w: 413, h: 700 } as Block) : picOf(b, art);
       const vol = `${t().vol} ${["I", "II", "III"][ids.indexOf(id)]}`;
       // the book as a thing: its boards, the pages between them, a cloth cover stamped with its title; under it, your place
       card.innerHTML = `<div class="bk"><i class="bk-pages"></i><div class="bk-cover"><div class="bk-plate">

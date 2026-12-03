@@ -47,6 +47,7 @@ const fonts = /const FONTS =\s*"([^"]+)"/.exec(layout)[1];
 // only the drawings the shelf uses travel with it
 const used = new Set(["illus61", "illus62"]);
 for (const b of books) for (const u of b.units) for (const bl of u.blocks) if (bl.k === "img") used.add(bl.src);
+used.add("h-cover"); // the cover of The Book of Hunny, which is not a picture in the text
 fs.mkdirSync(path.join(out, "img"), { recursive: true });
 for (const s of used) fs.copyFileSync(path.join(root, "public/kit/hunny/img", `${s}.webp`), path.join(out, "img", `${s}.webp`));
 
