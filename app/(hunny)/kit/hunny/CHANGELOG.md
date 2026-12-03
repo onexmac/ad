@@ -23,7 +23,17 @@ None yet.
 
 Open: none.
 
-Not a bug, a gate: The Book of Hunny's text lives in `onexmac/magi`, not here. Until Marcos says yes to it on the exact diff, the site shows Winnie-the-Pooh alone; the artifact build carries both.
+The Book of Hunny's text is copied here from `onexmac/magi` (`books_of_hunny/hunny.md` and `miel.md`), with Marcos's yes (3 Dec). `magi` stays the source: when the book changes there, copy it again, leaving out the author's working note.
+
+## 0.1.2 · 2026-12-03 07:06
+
+**Claude:** The Book of Hunny is on the shelf. Book I, in English and in Spanish, with the Lay of Fangorn bound after it; Pooh moves over to Book II, which he says is fine as long as there is hunny.
+
+Asked by Marcos, 3 Dec: "And my book?" Then: "Publish"
+
+- The Book of Hunny and Los Libros de la Miel join the site: 13 chapters, the note before beginning and the Lay of Fangorn in three parts, with the 18 Shepard drawings chosen for them and the map first. ([#407](https://github.com/onexmac/ad/pull/407))
+- The text is copied as it stands in `magi`, less one line: the author's working note under the first heading.
+- Until now the site had Pooh alone; the lab had both.
 
 ## 0.1.0 · 2026-12-03 06:17
 
