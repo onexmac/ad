@@ -1,0 +1,15 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import type { Book } from "@/lib/hunny/book";
+import { mountHunny } from "@/lib/hunny/reader";
+
+/** The reader is plain DOM on its own springs (lib/hunny/reader.ts); React only gives it a place to live. */
+export function Reader({ books }: { books: Book[] }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!ref.current) return;
+    return mountHunny(ref.current, { books, base: "/kit/hunny/img/" });
+  }, [books]);
+  return <div ref={ref} />;
+}

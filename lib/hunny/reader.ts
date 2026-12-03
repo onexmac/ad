@@ -1,0 +1,1835 @@
+// Hunny, the reader. Plain DOM and our own springs, so every motion can be held by a finger and handed back on
+// release. Mounted by the app's page and by the artifact build alike.
+//
+//   library  ─ tap a book ─▶  reader (slides in from the right; a right swipe takes it back)
+//   reader:  one unit (a note, a chapter, a part) at a time; push past its end for the next, pull past its top for the
+//            one before. The dock at the bottom is one element: its bar grows into Contents, Settings and Share.
+//   ribbon:  a bookmark hangs from the top of the page while its paragraph is on screen, and folds as it comes and goes.
+//   select:  native selection, then Highlight / Quote / Copy. A quote becomes a picture to share.
+
+import type { Block, Book, Lang, Unit } from "./book";
+import { rubber, Spring, SPRINGS, Tracker } from "./spring";
+import { renderQuote } from "./quote";
+
+export type HunnyData = { books: Book[]; base: string; version?: string; changelog?: string };
+
+type FaceId = "news" | "garamond" | "literata" | "inter";
+type ThemeId = "paper" | "hunny" | "wood" | "night";
+type Settings = { size: number; face: FaceId; lead: number; theme: ThemeId; lang: Lang };
+type Pos = { u: string; i: number; f: number };
+type Mark = { id: string; book: string; u: string; i: number; t: number };
+type High = { id: string; book: string; lang: Lang; u: string; a: { i: number; o: number }; b: { i: number; o: number }; text: string; t: number };
+type Store = { s: Settings; pos: Record<string, Pos>; marks: Mark[]; highs: High[]; open?: string };
+
+const KEY = "hunny:v1";
+const LEADS = [1.42, 1.6, 1.82];
+const FACES: { id: FaceId; name: string; css: string }[] = [
+  { id: "news", name: "Newsreader", css: '"Newsreader"' },
+  { id: "garamond", name: "Garamond", css: '"EB Garamond"' },
+  { id: "literata", name: "Literata", css: '"Literata"' },
+  { id: "inter", name: "Inter", css: '"Inter"' },
+];
+const THEMES: { id: ThemeId; bg: string; ink: string }[] = [
+  { id: "paper", bg: "#fbf8f1", ink: "#1d1a16" },
+  { id: "hunny", bg: "#f4e8ca", ink: "#2a2015" },
+  { id: "wood", bg: "#1d3128", ink: "#e8e3d3" },
+  { id: "night", bg: "#121214", ink: "#d9d7d1" },
+];
+
+const T = {
+  en: {
+    begin: "Begin", cont: "Continue", contents: "Contents", settings: "Settings", share: "Share a quote",
+    marks: "Bookmarks", highs: "Highlights", library: "Library", size: "Size", face: "Typeface", lead: "Spacing",
+    theme: "Page", lang: "Language", map: "The Map", mapHint: "Tap to open the map", noMarks: "No bookmarks yet. The ribbon key keeps your place, and the ribbon shows when you come back to it.",
+    noHighs: "Nothing highlighted yet. Hold a word and drag, then choose Highlight.", next: "Next", end: "The End",
+    back: "Back to the library", pushNext: "Keep pushing for", relNext: "Let go for", pullPrev: "Keep pulling for", relPrev: "Let go for",
+    highlight: "Highlight", quote: "Quote", copy: "Copy", remove: "Remove", copied: "Copied", marked: "Bookmarked", unmarked: "Bookmark removed",
+    wide: "Wide", square: "Square", shareBtn: "Share", save: "Save", hold: "Or hold the picture to keep it.", left: "min left", end2: "Read", vol: "Book",
+    themes: { paper: "Paper", hunny: "Hunny", wood: "Wood", night: "Night" }, books: "Two books from the Wood",
+    pages: "Chapter", start: "Start", lay: "Bound after it", es: "Español", en: "English", tapMap: "Pinch or double-tap to look closer",
+    hunnySub: "with The Lay of Fangorn", hunnyBy: "S. S.", poohSub: "Decorations by E. H. Shepard", poohBy: "A. A. Milne · 1926",
+    note: "Shepard's drawings and the map are from the 1926 edition.",
+  },
+  es: {
+    begin: "Empezar", cont: "Seguir", contents: "Índice", settings: "Ajustes", share: "Compartir una cita",
+    marks: "Marcadores", highs: "Subrayados", library: "Biblioteca", size: "Tamaño", face: "Letra", lead: "Interlineado",
+    theme: "Página", lang: "Idioma", map: "El Mapa", mapHint: "Tocá para abrir el mapa", noMarks: "Todavía no hay marcadores. La tecla de la cinta guarda tu lugar, y la cinta aparece cuando volvés a él.",
+    noHighs: "Todavía no hay nada subrayado. Mantené el dedo en una palabra y arrastrá, después elegí Subrayar.", next: "Sigue", end: "Fin",
+    back: "Volver a la biblioteca", pushNext: "Seguí empujando para", relNext: "Soltá para", pullPrev: "Seguí jalando para", relPrev: "Soltá para",
+    highlight: "Subrayar", quote: "Citar", copy: "Copiar", remove: "Quitar", copied: "Copiado", marked: "Marcado", unmarked: "Marcador quitado",
+    wide: "Ancha", square: "Cuadrada", shareBtn: "Compartir", save: "Guardar", hold: "O mantené el dedo en la imagen para guardarla.", left: "min", end2: "Leído", vol: "Libro",
+    themes: { paper: "Papel", hunny: "Hunny", wood: "Bosque", night: "Noche" }, books: "Dos libros del Bosque",
+    pages: "Capítulo", start: "Inicio", lay: "Encuadernado después", es: "Español", en: "English", tapMap: "Pellizcá o tocá dos veces para acercarte",
+    hunnySub: "con El Cantar de Fangorn", hunnyBy: "S. S.", poohSub: "Dibujos de E. H. Shepard", poohBy: "A. A. Milne · 1926",
+    note: "Los dibujos de Shepard y el mapa son de la edición de 1926.",
+  },
+};
+
+// ---------- small things ----------
+
+function h<K extends keyof HTMLElementTagNameMap>(tag: K, cls = "", html = ""): HTMLElementTagNameMap[K] {
+  const el = document.createElement(tag);
+  if (cls) el.className = cls;
+  if (html) el.innerHTML = html;
+  return el;
+}
+const clamp = (x: number, a: number, b: number) => Math.max(a, Math.min(b, x));
+const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+const uid = () => Math.random().toString(36).slice(2, 10);
+
+const ICON = {
+  toc: `<svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"><path d="M4 6h14M4 11h14M4 16h9"/></svg>`,
+  aa: `<svg width="24" height="22" viewBox="0 0 24 22" fill="currentColor"><text x="0" y="17" font-family="Bodoni Moda, Georgia, serif" font-size="13">A</text><text x="9" y="17" font-family="Bodoni Moda, Georgia, serif" font-size="19">A</text></svg>`,
+  mark: `<svg width="18" height="22" viewBox="0 0 18 22" fill="none"><path d="M3.75 2.75h10.5v16.5L9 15.2l-5.25 4.05z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter"/><path class="bm-fill" d="M3.75 2.75h10.5v16.5L9 15.2l-5.25 4.05z" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.5"/></svg>`,
+  back: `<svg width="10" height="14" viewBox="0 0 10 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"><path d="M7.5 1.5L2.5 7l5 5.5"/></svg>`,
+  down: `<svg width="18" height="22" viewBox="0 0 18 22" fill="none" stroke="var(--accent)" stroke-width="1.3" stroke-linecap="square"><path d="M9 2v17M3 13l6 6 6-6"/></svg>`,
+  x: `<svg width="12" height="12" viewBox="0 0 12 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"><path d="M2 2l8 8M10 2l-8 8"/></svg>`,
+  hi: `<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 13h10" stroke-linecap="square"/><path d="M5 10.5l1.2-3.6L11 2.1l2.4 2.4-4.8 4.8z" stroke-linejoin="miter"/></svg>`,
+  qt: `<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M2 12.5V9.2C2 6.1 3.4 4.2 6.3 3.5l.5 1.2C5.2 5.3 4.5 6.4 4.5 8H7v4.5zm7 0V9.2c0-3.1 1.4-5 4.3-5.7l.5 1.2c-1.6.6-2.3 1.7-2.3 3.3H14v4.5z"/></svg>`,
+  cp: `<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="5.5" y="5.5" width="8" height="8"/><path d="M10.5 3.5v-1h-8v8h1" stroke-linecap="square"/></svg>`,
+  lead: (n: number) =>
+    `<svg width="18" height="14" viewBox="0 0 18 14" stroke="currentColor" stroke-width="1.4" stroke-linecap="square">${[0, 1, 2]
+      .map((k) => `<path d="M2 ${7 + (k - 1) * (2.5 + n * 1.6)}h14"/>`)
+      .join("")}</svg>`,
+  ribbon: `<svg width="18" height="24" viewBox="0 0 18 24" fill="currentColor"><path d="M3 1h12v21l-6-4.6L3 22z"/></svg>`,
+};
+
+// iOS has no vibration: a hidden switch gives its tick (lib/histok/haptic.ts, inlined so the page needs nothing else)
+let sw: HTMLLabelElement | null = null;
+function tick() {
+  if (typeof navigator !== "undefined" && "vibrate" in navigator) {
+    try {
+      navigator.vibrate(6);
+    } catch {}
+    return;
+  }
+  if (!sw) {
+    sw = document.createElement("label");
+    const i = document.createElement("input");
+    i.type = "checkbox";
+    i.setAttribute("switch", "");
+    i.tabIndex = -1;
+    sw.appendChild(i);
+    sw.setAttribute("aria-hidden", "true");
+    sw.style.cssText = "position:fixed;left:-100px;top:-100px;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none";
+    document.body.appendChild(sw);
+  }
+  sw.click();
+}
+const haptic = { select: tick, complete: () => (tick(), setTimeout(tick, 90)) };
+
+function loadStore(): Store {
+  const lang: Lang = (typeof navigator !== "undefined" && navigator.language?.startsWith("es")) ? "es" : "en";
+  const def: Store = { s: { size: 19, face: "news", lead: 1, theme: "paper", lang }, pos: {}, marks: [], highs: [] };
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (!raw) return def;
+    const st = JSON.parse(raw) as Store;
+    return { ...def, ...st, s: { ...def.s, ...st.s } };
+  } catch {
+    return def;
+  }
+}
+
+// ---------- the frame (vvs), measured as components/vvv/inset.ts does ----------
+
+function frameInsets(root: HTMLElement, gutter = 6) {
+  const probe = h("div");
+  probe.style.cssText = "position:fixed;left:0;top:0;width:0;visibility:hidden;pointer-events:none;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)";
+  const vh = ["100lvh", "100svh", "100dvh"].map((v) => {
+    const el = h("div");
+    el.style.cssText = `position:fixed;left:0;top:0;width:0;height:${v};visibility:hidden;pointer-events:none`;
+    document.body.appendChild(el);
+    return el;
+  });
+  document.body.appendChild(probe);
+  const measure = () => {
+    const cs = getComputedStyle(probe);
+    const sat = parseFloat(cs.paddingTop) || 0;
+    const sab = parseFloat(cs.paddingBottom) || 0;
+    const L = vh[0].getBoundingClientRect().height;
+    const seen = window.visualViewport?.height ?? window.innerHeight;
+    const bar = Math.max(0, L - vh[1].getBoundingClientRect().height, L - vh[2].getBoundingClientRect().height, L - seen);
+    root.style.setProperty("--ft", `${Math.round(sat + gutter)}px`);
+    root.style.setProperty("--fb", `${Math.round(Math.max(bar, sab) + gutter)}px`);
+  };
+  measure();
+  window.addEventListener("resize", measure);
+  window.visualViewport?.addEventListener("resize", measure);
+  return () => {
+    window.removeEventListener("resize", measure);
+    window.visualViewport?.removeEventListener("resize", measure);
+    [probe, ...vh].forEach((e) => e.remove());
+  };
+}
+
+// ---------- segmented control with a sliding pill ----------
+
+function segmented(items: { v: string; html: string }[], value: string, on: (v: string) => void) {
+  const el = h("div", "seg");
+  const pill = h("i", "pill");
+  el.appendChild(pill);
+  const btns = items.map((it) => {
+    const b = h("button", "", it.html);
+    b.type = "button";
+    b.onclick = () => {
+      if (cur === it.v) return;
+      set(it.v, true);
+      haptic.select();
+      on(it.v);
+    };
+    el.appendChild(b);
+    return b;
+  });
+  let cur = value;
+  const sx = new Spring(0, (x) => (pill.style.transform = `translateX(${x}px)`));
+  const sw = new Spring(0, (w) => (pill.style.width = `${w}px`));
+  const place = (anim: boolean) => {
+    const i = items.findIndex((x) => x.v === cur);
+    const b = btns[i];
+    if (!b || !b.offsetWidth) return;
+    const x = b.offsetLeft - 3;
+    if (anim) {
+      sx.to(x, SPRINGS.bouncy);
+      sw.to(b.offsetWidth, SPRINGS.bouncy);
+    } else {
+      sx.jump(x);
+      sw.jump(b.offsetWidth);
+    }
+    btns.forEach((bb, k) => bb.classList.toggle("on", k === i));
+  };
+  pill.style.left = "3px";
+  const set = (v: string, anim = false) => {
+    cur = v;
+    place(anim);
+  };
+  return { el, set, place: () => place(false) };
+}
+
+// ---------- the reader ----------
+
+export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
+  const store = loadStore();
+  let saveT = 0;
+  const save = () => {
+    clearTimeout(saveT);
+    saveT = window.setTimeout(() => {
+      try {
+        localStorage.setItem(KEY, JSON.stringify(store));
+      } catch {}
+    }, 250);
+  };
+  const S = store.s;
+  const t = () => T[S.lang];
+  const bookOf = (id: string, lang = S.lang) => data.books.find((b) => b.id === id && b.lang === lang) ?? data.books.find((b) => b.id === id)!;
+  const ids = [...new Set(data.books.map((b) => b.id))];
+
+  const root = h("div", "hb");
+  root.dataset.theme = S.theme;
+  root.dataset.face = S.face;
+  root.style.setProperty("--fs", `${S.size}px`);
+  root.style.setProperty("--lh", `${LEADS[S.lead]}`);
+  host.appendChild(root);
+  const cleanups: (() => void)[] = [];
+  cleanups.push(frameInsets(root));
+  document.documentElement.lang = S.lang;
+
+  const frame = h("div", "hb-frame");
+  root.appendChild(frame);
+  const lib = h("div", "hb-screen hb-lib");
+  const shade = h("div", "hb-shade");
+  const read = h("div", "hb-screen hb-read");
+  const fly = h("div", "hb-fly");
+  const toast = h("div", "hb-toast");
+  frame.append(lib, shade, read, fly, toast);
+  const W = () => frame.clientWidth;
+
+  // ---------- toast ----------
+  const toastY = new Spring(-80, (y) => (toast.style.transform = `translate(-50%, ${y}px)`));
+  let toastT = 0;
+  const say = (s: string) => {
+    toast.textContent = s;
+    toastY.to(16, SPRINGS.bouncy);
+    clearTimeout(toastT);
+    toastT = window.setTimeout(() => toastY.to(-80, SPRINGS.snappy), 1400);
+  };
+
+  // ---------- library ----------
+  function renderLibrary() {
+    lib.innerHTML = "";
+    const inner = h("div", "lib-in");
+    const top = h("div", "lib-top");
+    top.append(h("span", "lib-mark", "Hunny"), h("span", "lib-count", t().books));
+    inner.appendChild(top);
+    for (const id of ids) {
+      const b = bookOf(id);
+      const card = h("button", "lib-card");
+      card.type = "button";
+      const pos = store.pos[id];
+      const u = pos ? b.units.find((x) => x.id === pos.u) : undefined;
+      const ui = u ? b.units.indexOf(u) : -1;
+      const art = id === "hunny" ? "illus62" : "illus61";
+      const pic = picOf(b, art);
+      card.innerHTML = `<div class="lib-kicker">${t().vol} ${id === "hunny" ? "I" : "II"}</div>
+        <div class="lib-art">${pic ? `<span class="ink" style="--src:url('${data.base}${art}.webp');aspect-ratio:${pic.w}/${pic.h}"></span>` : ""}</div>
+        <h2 class="lib-title">${b.title}</h2>
+        <p class="lib-sub">${id === "hunny" ? t().hunnySub : t().poohSub}</p>
+        <div class="lib-by">${id === "hunny" ? t().hunnyBy : t().poohBy}</div>
+        <div class="lib-go"><div class="lib-where"><small>${u ? Math.round(((ui + (pos?.f ?? 0)) / b.units.length) * 100) + "%" : ""}</small>${u ? u.kicker || u.title : ""}</div><span class="lib-btn">${u ? t().cont : t().begin}</span></div>
+        <i class="lib-prog" style="width:${u ? ((ui + 0.5) / b.units.length) * 100 : 0}%"></i>`;
+      card.onclick = () => openBook(id);
+      inner.appendChild(card);
+    }
+    const foot = h("div", "lib-foot");
+    foot.appendChild(h("span", "lab", t().lang));
+    const seg = segmented(
+      [
+        { v: "en", html: "English" },
+        { v: "es", html: "Español" },
+      ],
+      S.lang,
+      (v) => setLang(v as Lang),
+    );
+    seg.el.style.width = "200px";
+    foot.appendChild(seg.el);
+    inner.appendChild(foot);
+    inner.appendChild(h("p", "lib-note", t().note + (data.version ? ` v${data.version}` : "")));
+    lib.appendChild(inner);
+    requestAnimationFrame(seg.place);
+  }
+  const picOf = (b: Book, src: string) => {
+    for (const u of b.units) for (const bl of u.blocks) if (bl.k === "img" && bl.src === src) return bl;
+    // the cover art may not sit in the text; fall back to a nominal size
+    return { w: 360, h: 420 } as Block;
+  };
+
+  // ---------- reader structure ----------
+  const scroller = h("div", "hb-scroll");
+  const page = h("div", "hb-page");
+  scroller.appendChild(page);
+  const pullPill = h("div", "hb-pull");
+  const rib = h("div", "hb-rib", `<i class="body"></i><div class="tip"><i class="front"></i><i class="back"></i></div>`);
+  const dock = h("div", "hb-dock");
+  const panel = h("div", "hb-panel");
+  const cut = h("div", "hb-cut");
+  const bar = h("div", "hb-bar");
+  const kToc = h("button", "key", ICON.toc);
+  const mid = h("div", "bar-mid", `<div class="bar-t"></div><div class="bar-s"></div><div class="bar-p"><i></i></div>`);
+  const kAa = h("button", "key", ICON.aa);
+  const kMark = h("button", "key", ICON.mark);
+  [kToc, kAa, kMark].forEach((k) => (k.type = "button"));
+  kToc.setAttribute("aria-label", "Contents");
+  kAa.setAttribute("aria-label", "Settings");
+  kMark.setAttribute("aria-label", "Bookmark");
+  bar.append(kToc, mid, kAa, kMark);
+  dock.append(panel, cut, bar);
+  const sel = h("div", "hb-sel");
+  read.append(scroller, pullPill, rib, dock, sel);
+  const barT = mid.querySelector(".bar-t") as HTMLElement;
+  const barS = mid.querySelector(".bar-s") as HTMLElement;
+  const barP = mid.querySelector(".bar-p i") as HTMLElement;
+
+  let book: Book | null = null;
+  let unit: Unit | null = null;
+  let blockEls: HTMLElement[] = [];
+
+  // ---------- screens: library ⇄ reader ----------
+  const readX = new Spring(1, (x) => {
+    const w = W();
+    read.style.transform = `translate3d(${x * w}px,0,0)`;
+    lib.style.transform = `translate3d(${(x - 1) * w * 0.28}px,0,0)`;
+    shade.style.opacity = `${(1 - x) * 0.28}`;
+    read.style.visibility = x >= 0.999 ? "hidden" : "visible";
+  });
+
+  function openBook(id: string, instant = false) {
+    book = bookOf(id);
+    store.open = id;
+    save();
+    const pos = store.pos[id];
+    const u = (pos && book.units.find((x) => x.id === pos.u)) || book.units[0];
+    const at = pos && pos.u === u.id ? { i: pos.i, f: pos.f } : null;
+    showUnit(u, at, 0);
+    if (at) document.fonts?.ready.then(() => unit?.id === u.id && restore({ u: u.id, ...at }));
+    haptic.select();
+    if (instant) readX.jump(0);
+    else readX.to(0, SPRINGS.settle);
+  }
+  function closeBook(velocity = 0) {
+    closePane();
+    hideSel();
+    store.open = undefined;
+    save();
+    renderLibrary();
+    readX.to(1, { ...SPRINGS.settle, velocity }, () => {
+      book = null;
+    });
+  }
+
+  // ---------- rendering a unit ----------
+  function blockHtml(b: Block, first: boolean, head: boolean): HTMLElement {
+    if (b.k === "img") {
+      const f = h("figure", `ill${head ? " head" : ""}${b.map ? " map" : ""}`);
+      const maxW = b.map ? 2000 : Math.round((b.w ?? 400) / 1.35);
+      f.innerHTML = `<div class="box" style="aspect-ratio:${b.w}/${b.h};width:min(100%,${maxW}px)"><span class="ink" style="--src:url('${data.base}${b.src}.webp')"></span></div>${b.map ? `<figcaption>${t().mapHint}</figcaption>` : ""}`;
+      f.dataset.w = `${b.w}`;
+      f.dataset.h = `${b.h}`;
+      if (b.map) f.dataset.map = "1";
+      return f;
+    }
+    if (b.k === "hr") return h("div", "hr", "<i></i><i></i><i></i>");
+    const tag = b.k === "p" ? "p" : "div";
+    const el = h(tag as "div", b.k === "p" ? (first ? "first" : "") : b.k, b.html ?? "");
+    el.dataset.i = `${b.i}`;
+    return el;
+  }
+
+  function renderUnit(u: Unit) {
+    page.innerHTML = "";
+    const blocks = [...u.blocks];
+    // a map at the very start is the frontispiece: before the heading
+    if (blocks[0]?.k === "img" && blocks[0].map) page.appendChild(blockHtml(blocks.shift()!, false, false));
+    const head = h("header", "pg-head");
+    let headPic: HTMLElement | null = null;
+    if (blocks[0]?.k === "img") headPic = blockHtml(blocks.shift()!, false, true);
+    if (headPic) page.appendChild(headPic);
+    head.innerHTML = `${u.kicker ? `<div class="pg-kicker">${u.kicker}</div>` : ""}<h1 class="pg-title">${u.title}</h1><i class="pg-orn"></i>`;
+    page.appendChild(head);
+    const text = h("div", "pg-text");
+    text.lang = book!.lang;
+    let firstDone = false;
+    for (const b of blocks) {
+      const first = !firstDone && b.k === "p";
+      if (first) firstDone = true;
+      text.appendChild(blockHtml(b, first, false));
+    }
+    page.appendChild(text);
+    // what comes next
+    const n = book!.units.indexOf(u);
+    const next = book!.units[n + 1];
+    const end = h("div", "pg-end");
+    end.innerHTML = next
+      ? `<small>${t().next}</small><b>${next.kicker || next.title}</b>${next.kicker ? `<span>${next.title}</span>` : ""}${ICON.down}`
+      : `<small>${t().end}</small><b>${book!.title}</b><span>${t().back}</span>`;
+    end.onclick = () => (next ? go(next, 1) : closeBook());
+    page.appendChild(end);
+    blockEls = [...text.querySelectorAll<HTMLElement>("[data-i]")];
+    applyHighs();
+  }
+
+  // ---------- anchoring: the line you are reading stays put while the type changes ----------
+  const topOf = (el: Element) => el.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
+  function capture(): Pos | null {
+    if (!unit) return null;
+    const y = scroller.scrollTop + 4;
+    for (const el of blockEls) {
+      const top = topOf(el);
+      const hh = el.offsetHeight || 1;
+      if (top + hh > y) return { u: unit.id, i: +el.dataset.i!, f: clamp((y - top) / hh, -2, 1) };
+    }
+    return null;
+  }
+  function restore(p: Pos | null) {
+    if (!p) return;
+    const el = blockEls.find((e) => +e.dataset.i! === p.i);
+    if (!el) return;
+    scroller.scrollTop = topOf(el) + p.f * el.offsetHeight - 4;
+  }
+
+  // ---------- going between units ----------
+  const pageY = new Spring(0, (y) => (page.style.transform = y ? `translate3d(0,${y}px,0)` : ""));
+  const pageO = new Spring(1, (o) => (page.style.opacity = `${o}`));
+  let going = false;
+  function showUnit(u: Unit, at: { i: number; f: number } | null, dir: number) {
+    unit = u;
+    renderUnit(u);
+    scroller.scrollTop = 0;
+    if (at) restore({ u: u.id, ...at });
+    else if (dir < 0) scroller.scrollTop = scroller.scrollHeight;
+    updateBar();
+    syncRibbon(true);
+  }
+  function go(u: Unit, dir: number, from = 0, at: { i: number; f: number } | null = null, atEnd = false) {
+    if (going) return;
+    going = true;
+    hideSel();
+    haptic.select();
+    const out = dir > 0 ? -60 : 60;
+    pageY.to(from + out, SPRINGS.snappy);
+    pageO.to(0, { stiffness: 500, damping: 40 }, () => {
+      showUnit(u, at, atEnd ? -1 : 0);
+      pageY.jump(-out * 0.8);
+      pageY.to(0, SPRINGS.soft);
+      pageO.to(1, SPRINGS.soft, () => (going = false));
+      savePos();
+    });
+  }
+  function jumpTo(u: Unit, i: number | null) {
+    closePane();
+    if (unit && u.id === unit.id && i !== null) {
+      const el = blockEls.find((e) => +e.dataset.i! === i);
+      if (el) {
+        scroller.scrollTo({ top: topOf(el) - frame.clientHeight * 0.22, behavior: "smooth" });
+        flash(el);
+      }
+      return;
+    }
+    const n = book!.units.indexOf(u) - (unit ? book!.units.indexOf(unit) : 0);
+    go(u, n >= 0 ? 1 : -1, 0, i !== null ? { i, f: -0.6 } : null);
+    if (i !== null) setTimeout(() => flash(blockEls.find((e) => +e.dataset.i! === i)), 420);
+  }
+  const flash = (el?: HTMLElement) => {
+    if (!el) return;
+    el.classList.remove("flash");
+    void el.offsetWidth;
+    el.classList.add("flash");
+  };
+
+  // ---------- the bar ----------
+  function progress() {
+    const max = scroller.scrollHeight - scroller.clientHeight;
+    return max > 0 ? clamp(scroller.scrollTop / max, 0, 1) : 1;
+  }
+  let lastBar = "";
+  function updateBar() {
+    if (!unit || !book) return;
+    const p = progress();
+    barP.style.width = `${p * 100}%`;
+    if (paneId) return;
+    const left = Math.max(1, Math.round((unit.words * (1 - p)) / 230));
+    const s = `${unit.kicker || book.title}|${unit.title}|${left}`;
+    if (s === lastBar) return;
+    lastBar = s;
+    barT.textContent = unit.title;
+    const mins = p > 0.985 ? t().end2 : `${left} ${t().left}`;
+    barS.textContent = unit.kicker ? `${unit.kicker} · ${mins}` : mins;
+  }
+  function savePos() {
+    if (!book) return;
+    const p = capture();
+    if (p) store.pos[book.id] = p;
+    save();
+  }
+
+  // ---------- scrolling: progress, the dock tucks away going down and comes back going up ----------
+  const dockY = new Spring(0, (y) => (dock.style.transform = `translate3d(${dockX.x}px,${y}px,0)`));
+  const dockX = new Spring(0, (x) => (dock.style.transform = `translate3d(${x}px,${dockY.x}px,0)`));
+  let lastY = 0;
+  let dockHidden = false;
+  const showDock = (show: boolean) => {
+    if (show === !dockHidden) return;
+    dockHidden = !show;
+    dockY.to(show ? 0 : dock.offsetHeight + 20, show ? SPRINGS.bouncy : SPRINGS.snappy);
+  };
+  let rafScroll = 0;
+  scroller.addEventListener(
+    "scroll",
+    () => {
+      if (rafScroll) return;
+      rafScroll = requestAnimationFrame(() => {
+        rafScroll = 0;
+        const y = scroller.scrollTop;
+        if (!paneId && !pulling) {
+          if (y > lastY + 6 && y > 80) showDock(false);
+          else if (y < lastY - 10 || y < 40) showDock(true);
+          if (scroller.scrollHeight - y - scroller.clientHeight < 40) showDock(true);
+        }
+        lastY = y;
+        updateBar();
+        syncRibbon();
+        if (selOn) placeSel();
+        clearTimeout(posT);
+        posT = window.setTimeout(savePos, 300);
+      });
+    },
+    { passive: true },
+  );
+  let posT = 0;
+
+  // a tap on the page brings the dock back or puts it away; never when it ends a fling, a selection or a link
+  let downAt = 0;
+  let downScroll = 0;
+  scroller.addEventListener("pointerdown", () => {
+    downAt = performance.now();
+    downScroll = scroller.scrollTop;
+  });
+  scroller.addEventListener("click", (e) => {
+    const tgt = e.target as HTMLElement;
+    if (performance.now() - downAt > 400 || Math.abs(scroller.scrollTop - downScroll) > 2) return;
+    const fig = tgt.closest(".ill") as HTMLElement | null;
+    if (fig) return openPicture(fig);
+    const mk = tgt.closest("mark") as HTMLElement | null;
+    if (mk) return showHighMenu(mk);
+    if (tgt.closest(".pg-end")) return;
+    const s = window.getSelection();
+    if (s && !s.isCollapsed) return;
+    if (selOn) return hideSel();
+    if (paneId) return closePane();
+    showDock(dockHidden);
+  });
+
+  // ---------- pulls past either end ----------
+  let pulling = false;
+  {
+    let y0 = 0;
+    let x0 = 0;
+    let mode: 0 | 1 | -1 = 0; // 1: past the end (next), -1: past the top (previous)
+    let armed = false;
+    let lift = 0;
+    let fresh = false;
+    const tr = new Tracker();
+    const label = (u: Unit | undefined, past: boolean) => {
+      if (!u) return "";
+      const name = u.kicker || u.title;
+      return mode > 0 ? `${past ? t().relNext : t().pushNext} ${name}` : `${past ? t().relPrev : t().pullPrev} ${name}`;
+    };
+    const neighbour = () => (book && unit ? book.units[book.units.indexOf(unit) + mode] : undefined);
+    const paint = () => {
+      page.style.transform = lift ? `translate3d(0,${-mode * lift}px,0)` : "";
+      const o = clamp(lift / 50, 0, 1);
+      pullPill.style.opacity = `${o}`;
+      const yy = mode > 0 ? frame.clientHeight - (dock.offsetHeight + 34) - lift * 0.35 - 30 : 20 + lift * 0.35;
+      pullPill.style.top = `${yy}px`;
+    };
+    const ls = new Spring(0, (v) => {
+      lift = v;
+      paint();
+    });
+    scroller.addEventListener(
+      "touchstart",
+      (e) => {
+        if (e.touches.length > 1 || going) return (fresh = false);
+        const max = scroller.scrollHeight - scroller.clientHeight;
+        const y = scroller.scrollTop;
+        fresh = y >= max - 2 || y <= 0;
+        y0 = e.touches[0].clientY;
+        x0 = e.touches[0].clientX;
+        mode = 0;
+        tr.reset();
+      },
+      { passive: true },
+    );
+    scroller.addEventListener(
+      "touchmove",
+      (e) => {
+        if (!fresh || e.touches.length > 1) return;
+        const dy = e.touches[0].clientY - y0;
+        const dx = e.touches[0].clientX - x0;
+        if (!mode) {
+          if (Math.abs(dy) < 6 || Math.abs(dx) > Math.abs(dy)) return;
+          const max = scroller.scrollHeight - scroller.clientHeight;
+          if (dy < 0 && scroller.scrollTop >= max - 2) mode = 1;
+          else if (dy > 0 && scroller.scrollTop <= 0) mode = -1;
+          else return (fresh = false);
+          if (!neighbour()) return (mode = 0), (fresh = false);
+          if (!e.cancelable) return (mode = 0), (fresh = false);
+          pulling = true;
+          ls.stop();
+          armed = false;
+          pullPill.classList.remove("armed");
+        }
+        e.preventDefault();
+        tr.add(0, dy);
+        ls.jump(rubber(Math.abs(dy), 170));
+        const past = lift >= 112;
+        if (past !== armed) {
+          armed = past;
+          pullPill.classList.toggle("armed", past);
+          if (past) haptic.select();
+        }
+        pullPill.textContent = label(neighbour(), past);
+      },
+      { passive: false },
+    );
+    const end = () => {
+      if (!mode) return;
+      const n = neighbour();
+      const m = mode;
+      mode = 0;
+      pulling = false;
+      if (armed && n) {
+        pullPill.style.opacity = "0";
+        ls.stop();
+        lift = 0;
+        go(n, m, -m * ls.x, null, m < 0);
+      } else ls.to(0, SPRINGS.bouncy);
+      armed = false;
+    };
+    scroller.addEventListener("touchend", end);
+    scroller.addEventListener("touchcancel", () => {
+      if (!mode) return;
+      mode = 0;
+      pulling = false;
+      armed = false;
+      ls.to(0, SPRINGS.snappy);
+    });
+  }
+
+  // ---------- back swipe: the reader slides off to the right, back to the library ----------
+  {
+    let id = -1;
+    let x0 = 0;
+    let y0 = 0;
+    let lock: "" | "x" | "y" = "";
+    const tr = new Tracker();
+    read.addEventListener("pointerdown", (e) => {
+      if (e.pointerType === "mouse" || id !== -1 || flying) return;
+      if ((e.target as HTMLElement).closest(".hb-dock,.hb-sel,.hb-rib")) return;
+      id = e.pointerId;
+      x0 = e.clientX;
+      y0 = e.clientY;
+      lock = "";
+      tr.reset();
+    });
+    read.addEventListener("pointermove", (e) => {
+      if (e.pointerId !== id) return;
+      const dx = e.clientX - x0;
+      const dy = e.clientY - y0;
+      if (!lock) {
+        if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
+        const s = window.getSelection();
+        if (dx > 0 && Math.abs(dx) > Math.abs(dy) * 1.2 && !(s && !s.isCollapsed) && !pulling) {
+          lock = "x";
+          readX.stop();
+          hideSel();
+          try {
+            read.setPointerCapture(id);
+          } catch {}
+        } else {
+          lock = "y";
+          return;
+        }
+      }
+      if (lock !== "x") return;
+      tr.add(e.clientX, 0);
+      readX.jump(Math.max(0, dx) / W());
+    });
+    const up = (e: PointerEvent) => {
+      if (e.pointerId !== id) return;
+      id = -1;
+      if (lock !== "x") return;
+      const v = tr.velocity().x;
+      const x = readX.x;
+      if (x > 0.34 || v > 0.52) {
+        haptic.select();
+        closeBook((v * 1000) / W());
+      } else readX.to(0, { ...SPRINGS.snappy, velocity: (v * 1000) / W() });
+    };
+    read.addEventListener("pointerup", up);
+    read.addEventListener("pointercancel", (e) => {
+      if (e.pointerId !== id) return;
+      id = -1;
+      if (lock === "x") readX.to(0, SPRINGS.snappy);
+    });
+    // Safari's own back swipe would leave the app: guard the left edge (not on buttons)
+    read.addEventListener(
+      "touchstart",
+      (e) => {
+        const x = e.touches[0].clientX;
+        if (x < 24 && !(e.target as HTMLElement).closest("button,a")) e.preventDefault();
+      },
+      { passive: false },
+    );
+  }
+
+  // ---------- the ribbon ----------
+  const ribY = new Spring(-70, (y) => (rib.style.transform = `translateY(${y}px)`));
+  const tip = rib.querySelector(".tip") as HTMLElement;
+  const ribF = new Spring(-172, (a) => (tip.style.transform = `rotateX(${a}deg)`));
+  let ribShown: Mark | null = null;
+  let foldT = 0;
+  function ribbonTo(show: boolean, instant = false) {
+    clearTimeout(foldT);
+    if (instant) {
+      ribY.jump(show ? 0 : -70);
+      ribF.jump(show ? 0 : -172);
+      return;
+    }
+    if (show) {
+      // the body drops in, then its end falls flat onto the page
+      ribF.jump(-172);
+      ribY.to(0, SPRINGS.ribbon);
+      foldT = window.setTimeout(() => ribF.to(0, SPRINGS.fold), 120);
+    } else {
+      // its end lifts and folds back first, then the ribbon is drawn up
+      ribF.to(-172, { stiffness: 520, damping: 34 });
+      foldT = window.setTimeout(() => ribY.to(-70, SPRINGS.snappy), 110);
+    }
+  }
+  function visibleMark(): Mark | null {
+    if (!book || !unit) return null;
+    const top = scroller.scrollTop;
+    const bottom = top + scroller.clientHeight - 60;
+    for (const m of store.marks) {
+      if (m.book !== book.id || m.u !== unit.id) continue;
+      const el = blockEls.find((e) => +e.dataset.i! === m.i);
+      if (!el) continue;
+      const y = topOf(el);
+      if (y + el.offsetHeight > top + 30 && y < bottom) return m;
+    }
+    return null;
+  }
+  function syncRibbon(instant = false) {
+    const m = visibleMark();
+    kMark.classList.toggle("marked", !!m);
+    if (!!m === !!ribShown) {
+      ribShown = m;
+      return;
+    }
+    ribShown = m;
+    ribbonTo(!!m, instant);
+  }
+  function toggleMark() {
+    if (!book || !unit) return;
+    const m = visibleMark();
+    if (m) {
+      store.marks = store.marks.filter((x) => x.id !== m.id);
+      haptic.select();
+      say(t().unmarked);
+    } else {
+      const p = capture();
+      if (!p) return;
+      let i = p.i;
+      if (p.f > 0.55) {
+        const nx = blockEls.find((e) => +e.dataset.i! > i);
+        if (nx) i = +nx.dataset.i!;
+      }
+      store.marks.push({ id: uid(), book: book.id, u: unit.id, i, t: Date.now() });
+      haptic.complete();
+    }
+    save();
+    syncRibbon();
+  }
+  kMark.onclick = toggleMark;
+  rib.addEventListener("click", () => ribShown && toggleMark());
+
+  // ---------- the dock grows into its panes ----------
+  let paneId: "" | "toc" | "set" | "quote" = "";
+  let paneEl: HTMLElement | null = null;
+  const panelH = new Spring(0, (v) => {
+    panel.style.height = `${Math.max(0, v)}px`;
+    cut.style.opacity = `${clamp(v / 40, 0, 1)}`;
+  });
+  const maxPane = () => Math.round(frame.clientHeight * 0.74) - 56;
+  function openPane(id: "toc" | "set" | "quote", build: () => HTMLElement) {
+    hideSel();
+    showDock(true);
+    const old = paneEl;
+    const el = h("div", "hb-pane on");
+    el.appendChild(build());
+    panel.appendChild(el);
+    const sc = el.querySelector(".sc") as HTMLElement | null;
+    if (sc) sc.style.maxHeight = `${maxPane() - 80}px`;
+    const target = Math.min(el.offsetHeight, maxPane());
+    el.style.height = `${target}px`;
+    paneEl = el;
+    paneId = id;
+    [kToc, kAa].forEach((k) => k.classList.remove("on"));
+    (id === "toc" ? kToc : id === "set" ? kAa : null)?.classList.add("on");
+    barT.textContent = id === "toc" ? t().contents : id === "set" ? t().settings : t().share;
+    barS.textContent = book?.title ?? "";
+    lastBar = "";
+    // the old pane fades as the new one rises into the space the panel is growing to
+    if (old) {
+      old.classList.remove("on");
+      const os = new Spring(1, (v) => (old.style.opacity = `${v}`));
+      os.to(0, { stiffness: 600, damping: 40 }, () => old.remove());
+    }
+    const o = new Spring(0, (v) => {
+      el.style.opacity = `${v}`;
+      el.style.transform = `translateY(${(1 - v) * 14}px)`;
+    });
+    setTimeout(() => o.to(1, SPRINGS.soft), old ? 90 : 60);
+    panelH.to(target, SPRINGS.bouncy);
+    haptic.select();
+    el.querySelectorAll<HTMLElement>("[data-place]").forEach((p) => p.dispatchEvent(new Event("place")));
+  }
+  function closePane(velocity = 0) {
+    if (!paneId) return;
+    paneId = "";
+    [kToc, kAa].forEach((k) => k.classList.remove("on"));
+    const el = paneEl;
+    paneEl = null;
+    if (el) {
+      el.classList.remove("on");
+      const os = new Spring(1, (v) => (el.style.opacity = `${v}`));
+      os.to(0, { stiffness: 700, damping: 44 });
+    }
+    panelH.to(0, { ...SPRINGS.snappy, velocity }, () => el?.remove());
+    lastBar = "";
+    updateBar();
+  }
+  kToc.onclick = () => (paneId === "toc" ? closePane() : openPane("toc", buildToc));
+  kAa.onclick = () => (paneId === "set" ? closePane() : openPane("set", buildSettings));
+  mid.onclick = () => (paneId ? closePane() : openPane("toc", buildToc));
+
+  // pull the panel down, or slide it to the right, to fold it back into the bar
+  {
+    let id = -1;
+    let x0 = 0;
+    let y0 = 0;
+    let h0 = 0;
+    let lock: "" | "x" | "y" = "";
+    const tr = new Tracker();
+    panel.addEventListener("pointerdown", (e) => {
+      if (!paneId || id !== -1) return;
+      const sc = (e.target as HTMLElement).closest(".sc") as HTMLElement | null;
+      if ((e.target as HTMLElement).closest(".slider")) return;
+      id = e.pointerId;
+      x0 = e.clientX;
+      y0 = e.clientY;
+      h0 = panelH.x;
+      lock = "";
+      tr.reset();
+      (panel as HTMLElement & { _sc?: HTMLElement | null })._sc = sc;
+    });
+    panel.addEventListener("pointermove", (e) => {
+      if (e.pointerId !== id) return;
+      const dx = e.clientX - x0;
+      const dy = e.clientY - y0;
+      if (!lock) {
+        if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+        const sc = (panel as HTMLElement & { _sc?: HTMLElement | null })._sc;
+        if (Math.abs(dy) > Math.abs(dx) && dy > 0 && (!sc || sc.scrollTop <= 0)) lock = "y";
+        else if (dx > 0 && Math.abs(dx) > Math.abs(dy) * 1.3) lock = "x";
+        else {
+          id = -1;
+          return;
+        }
+        try {
+          panel.setPointerCapture(id);
+        } catch {}
+        panelH.stop();
+      }
+      tr.add(e.clientX, e.clientY);
+      if (lock === "y") panelH.jump(h0 - Math.max(0, dy));
+      else dockX.jump(Math.max(0, dx) * 0.9);
+    });
+    const up = (e: PointerEvent) => {
+      if (e.pointerId !== id) return;
+      id = -1;
+      const v = tr.velocity();
+      if (lock === "y") {
+        if (h0 - panelH.x > 80 || v.y > 0.5) closePane(-v.y * 1000);
+        else panelH.to(h0, SPRINGS.bouncy);
+      } else if (lock === "x") {
+        if (dockX.x > dock.offsetWidth * 0.3 || v.x > 0.5) {
+          closePane();
+          haptic.select();
+        }
+        dockX.to(0, { ...SPRINGS.bouncy, velocity: v.x * 1000 });
+      }
+      lock = "";
+    };
+    panel.addEventListener("pointerup", up);
+    panel.addEventListener("pointercancel", (e) => {
+      if (e.pointerId !== id) return;
+      id = -1;
+      panelH.to(h0, SPRINGS.snappy);
+      dockX.to(0, SPRINGS.snappy);
+    });
+  }
+
+  // ---------- contents ----------
+  let tocTab: "toc" | "marks" | "highs" = "toc";
+  function buildToc(): HTMLElement {
+    const b = book!;
+    const el = h("div", "pn");
+    const head = h("div", "pn-h");
+    const lnk = h("button", "lnk", `${ICON.back}<span>${t().library}</span>`);
+    lnk.onclick = () => closeBook();
+    head.append(h("div", "toc-book", b.title), lnk);
+    el.appendChild(head);
+    const seg = segmented(
+      [
+        { v: "toc", html: t().contents },
+        { v: "marks", html: t().marks },
+        { v: "highs", html: t().highs },
+      ],
+      tocTab,
+      (v) => {
+        tocTab = v as typeof tocTab;
+        fill();
+      },
+    );
+    seg.el.dataset.place = "1";
+    seg.el.addEventListener("place", () => requestAnimationFrame(seg.place));
+    el.appendChild(seg.el);
+    const list = h("div", "toc sc");
+    el.appendChild(list);
+    const fill = () => {
+      list.innerHTML = "";
+      list.scrollTop = 0;
+      if (tocTab === "toc") {
+        const mapAt = b.units.find((u) => u.blocks.some((x) => x.k === "img" && x.map));
+        if (mapAt) {
+          const r = h("button", "row", `<span class="k"></span><span class="tt">${t().map}</span>`);
+          r.onclick = () => {
+            closePane();
+            const go2 = () => {
+              const fig = page.querySelector<HTMLElement>(".ill.map");
+              if (fig) openPicture(fig);
+            };
+            if (unit?.id === mapAt.id) {
+              scroller.scrollTo({ top: 0, behavior: "smooth" });
+              setTimeout(go2, 350);
+            } else {
+              go(mapAt, -1);
+              setTimeout(go2, 700);
+            }
+          };
+          list.appendChild(r);
+        }
+        let grp = "";
+        b.units.forEach((u) => {
+          if (u.group !== grp) {
+            if (u.group === "lay") list.appendChild(h("div", "toc-g", t().lay));
+            grp = u.group;
+          }
+          const k = /^c\d+$/.test(u.id) ? u.id.slice(1) : /^p\d+$/.test(u.id) ? ["I", "II", "III", "IV"][+u.id.slice(1) - 1] : "";
+          const r = h("button", `row${unit?.id === u.id ? " now" : ""}`, `<span class="k">${k}</span><span class="tt">${u.title}</span>${unit?.id === u.id ? '<i class="dot"></i>' : ""}`);
+          r.onclick = () => jumpTo(u, null);
+          list.appendChild(r);
+        });
+      } else if (tocTab === "marks") {
+        const ms = store.marks.filter((m) => m.book === b.id).sort((x, y) => order(x.u, x.i) - order(y.u, y.i));
+        if (!ms.length) list.appendChild(h("div", "empty", `${ICON.ribbon}${t().noMarks}`));
+        for (const m of ms) {
+          const u = b.units.find((x) => x.id === m.u);
+          if (!u) continue;
+          const bl = u.blocks.find((x) => x.i === m.i);
+          const snip = (bl?.html ?? "").replace(/<[^>]+>/g, " ").slice(0, 110);
+          const r = h("div", "row", `<span class="k" style="color:var(--accent)">${ICON.ribbon}</span><span class="tt">${snip}…<small>${u.kicker || u.title}</small></span>`);
+          const x = h("button", "x", ICON.x);
+          x.onclick = (e) => {
+            e.stopPropagation();
+            store.marks = store.marks.filter((q) => q.id !== m.id);
+            save();
+            syncRibbon();
+            haptic.select();
+            fill();
+          };
+          r.appendChild(x);
+          r.onclick = () => jumpTo(u, m.i);
+          list.appendChild(r);
+        }
+      } else {
+        const hs = store.highs.filter((m) => m.book === b.id && m.lang === b.lang).sort((x, y) => order(x.u, x.a.i) - order(y.u, y.a.i));
+        if (!hs.length) list.appendChild(h("div", "empty", `${ICON.hi.replace('width="16" height="16"', 'width="22" height="22"')}${t().noHighs}`));
+        for (const m of hs) {
+          const u = b.units.find((x) => x.id === m.u);
+          if (!u) continue;
+          const r = h("div", "row q", `<span class="tt">${esc(m.text.slice(0, 160))}${m.text.length > 160 ? "…" : ""}<small>${u.kicker || u.title}</small></span>`);
+          const s = h("button", "x", ICON.qt);
+          s.onclick = (e) => {
+            e.stopPropagation();
+            openQuote(m.text, u);
+          };
+          const x = h("button", "x", ICON.x);
+          x.onclick = (e) => {
+            e.stopPropagation();
+            removeHigh(m.id);
+            fill();
+          };
+          r.append(s, x);
+          r.onclick = () => jumpTo(u, m.a.i);
+          list.appendChild(r);
+        }
+      }
+    };
+    fill();
+    return el;
+  }
+  const order = (u: string, i: number) => (book ? book.units.findIndex((x) => x.id === u) * 10000 + i : 0);
+  const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+
+  // ---------- settings ----------
+  // every change keeps the line you're reading where it is
+  const sizeS = new Spring(S.size, (v) => {
+    const a = capture();
+    root.style.setProperty("--fs", `${v.toFixed(2)}px`);
+    restore(a);
+  });
+  const leadS = new Spring(LEADS[S.lead], (v) => {
+    const a = capture();
+    root.style.setProperty("--lh", `${v.toFixed(3)}`);
+    restore(a);
+  });
+  function buildSettings(): HTMLElement {
+    const wrap = h("div", "pn");
+    wrap.appendChild(h("div", "pn-h", `<span class="pn-t">${t().settings}</span>`));
+    const el = h("div", "sc");
+    wrap.appendChild(el);
+    // size
+    const r1 = h("div", "pn-row");
+    const size = h("div", "size", `<span class="a1">Aa</span><div class="slider"><i class="tr"></i><i class="fl"></i><i class="th"></i></div><span class="a2">Aa</span>`);
+    r1.appendChild(size);
+    el.appendChild(r1);
+    const sl = size.querySelector(".slider") as HTMLElement;
+    const fl = sl.querySelector(".fl") as HTMLElement;
+    const th = sl.querySelector(".th") as HTMLElement;
+    const MIN = 14;
+    const MAX = 27;
+    const thS = new Spring(1, (s) => (th.style.transform = `scale(${s})`));
+    const paint = (v: number) => {
+      const p = (v - MIN) / (MAX - MIN);
+      fl.style.width = `${p * 100}%`;
+      th.style.left = `${p * 100}%`;
+    };
+    paint(S.size);
+    let sid = -1;
+    let lastStep = Math.round(S.size);
+    const at = (x: number) => {
+      const r = sl.getBoundingClientRect();
+      return MIN + clamp((x - r.left) / r.width, 0, 1) * (MAX - MIN);
+    };
+    sl.addEventListener("pointerdown", (e) => {
+      sid = e.pointerId;
+      sl.setPointerCapture(sid);
+      thS.to(1.25, SPRINGS.bouncy);
+      const v = at(e.clientX);
+      S.size = v;
+      paint(v);
+      sizeS.to(v, { stiffness: 260, damping: 28 });
+    });
+    sl.addEventListener("pointermove", (e) => {
+      if (e.pointerId !== sid) return;
+      const v = at(e.clientX);
+      S.size = v;
+      paint(v);
+      sizeS.to(v, { stiffness: 260, damping: 28 });
+      if (Math.round(v) !== lastStep) {
+        lastStep = Math.round(v);
+        haptic.select();
+      }
+    });
+    const rel = (e: PointerEvent) => {
+      if (e.pointerId !== sid) return;
+      sid = -1;
+      thS.to(1, SPRINGS.bouncy);
+      S.size = Math.round(S.size * 2) / 2;
+      paint(S.size);
+      sizeS.to(S.size, SPRINGS.soft);
+      save();
+    };
+    sl.addEventListener("pointerup", rel);
+    sl.addEventListener("pointercancel", rel);
+
+    // typeface
+    const r2 = h("div", "pn-row");
+    const faces = h("div", "faces");
+    const ul = h("i", "ul");
+    const ulX = new Spring(0, (x) => (ul.style.left = `${x}px`));
+    const ulW = new Spring(0, (w) => (ul.style.width = `${w}px`));
+    const fbtn = FACES.map((f) => {
+      const b = h("button", `face${S.face === f.id ? " on" : ""}`, `<b style="font-family:${f.css}">Aa</b><small>${f.name}</small>`);
+      b.type = "button";
+      b.onclick = () => setFace(f.id);
+      faces.appendChild(b);
+      return b;
+    });
+    faces.appendChild(ul);
+    const placeUl = (anim: boolean) => {
+      const b = fbtn[FACES.findIndex((f) => f.id === S.face)];
+      const w = 26;
+      const x = b.offsetLeft + (b.offsetWidth - w) / 2;
+      if (anim) {
+        ulX.to(x, SPRINGS.bouncy);
+        ulW.to(w, SPRINGS.bouncy);
+      } else {
+        ulX.jump(x);
+        ulW.jump(w);
+      }
+      fbtn.forEach((bb, k) => bb.classList.toggle("on", FACES[k].id === S.face));
+    };
+    faces.dataset.place = "1";
+    faces.addEventListener("place", () => requestAnimationFrame(() => placeUl(false)));
+    const setFace = (f: FaceId) => {
+      if (f === S.face) return;
+      haptic.select();
+      S.face = f;
+      placeUl(true);
+      // the words dip, change face and come back, with the line you are on held still
+      page.classList.add("swap");
+      setTimeout(() => {
+        const a = capture();
+        root.dataset.face = f;
+        restore(a);
+        requestAnimationFrame(() => {
+          restore(a);
+          page.classList.remove("swap");
+        });
+        save();
+      }, 150);
+    };
+    r2.append(h("div", "pn-lab", t().face), faces);
+    el.appendChild(r2);
+
+    // spacing
+    const r3 = h("div", "pn-row");
+    const lead = segmented(
+      [0, 1, 2].map((n) => ({ v: `${n}`, html: ICON.lead(n) })),
+      `${S.lead}`,
+      (v) => {
+        S.lead = +v;
+        leadS.to(LEADS[S.lead], { stiffness: 200, damping: 26 });
+        save();
+      },
+    );
+    lead.el.dataset.place = "1";
+    lead.el.addEventListener("place", () => requestAnimationFrame(lead.place));
+    r3.append(h("div", "pn-lab", t().lead), lead.el);
+    el.appendChild(r3);
+
+    // page
+    const r4 = h("div", "pn-row");
+    const th4 = h("div", "themes");
+    const names = h("div", "sw-name");
+    const sws = THEMES.map((x) => {
+      const b = h("button", `sw${S.theme === x.id ? " on" : ""}`, `<i style="background:${x.bg};color:${x.ink}">Aa</i><span class="ring"></span>`);
+      b.type = "button";
+      b.setAttribute("aria-label", t().themes[x.id]);
+      b.onclick = () => {
+        if (S.theme === x.id) return;
+        S.theme = x.id;
+        root.dataset.theme = x.id;
+        sws.forEach((s, k) => s.classList.toggle("on", THEMES[k].id === x.id));
+        haptic.select();
+        save();
+      };
+      th4.appendChild(b);
+      names.appendChild(h("span", "", t().themes[x.id]));
+      return b;
+    });
+    r4.append(h("div", "pn-lab", t().theme), th4, names);
+    el.appendChild(r4);
+
+    // language
+    const r5 = h("div", "pn-row");
+    const lang = segmented(
+      [
+        { v: "en", html: "English" },
+        { v: "es", html: "Español" },
+      ],
+      S.lang,
+      (v) => setLang(v as Lang),
+    );
+    lang.el.dataset.place = "1";
+    lang.el.addEventListener("place", () => requestAnimationFrame(lang.place));
+    r5.append(h("div", "pn-lab", t().lang), lang.el);
+    el.appendChild(r5);
+    return wrap;
+  }
+
+  function setLang(l: Lang) {
+    if (S.lang === l) return;
+    S.lang = l;
+    document.documentElement.lang = l;
+    save();
+    renderLibrary();
+    if (!book || !unit) return;
+    const a = capture();
+    const id = unit.id;
+    page.classList.add("swap");
+    setTimeout(() => {
+      book = bookOf(book!.id, l);
+      unit = book.units.find((u) => u.id === id) ?? book.units[0];
+      renderUnit(unit);
+      restore(a);
+      requestAnimationFrame(() => {
+        restore(a);
+        page.classList.remove("swap");
+        updateBar();
+        syncRibbon(true);
+      });
+      if (paneId === "set") {
+        barT.textContent = t().settings;
+      }
+    }, 160);
+  }
+
+  // ---------- selection: highlight, quote, copy ----------
+  let selOn = false;
+  let selMode: "new" | "mark" = "new";
+  let selMark: HTMLElement | null = null;
+  const selS = new Spring(0, (v) => {
+    sel.style.opacity = `${clamp(v, 0, 1)}`;
+    sel.style.transform = `scale(${0.86 + 0.14 * v})`;
+  });
+  function offsetIn(block: HTMLElement, node: Node, off: number): number {
+    let n = 0;
+    const w = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
+    let cur: Node | null;
+    while ((cur = w.nextNode())) {
+      if (cur === node) return n + off;
+      n += cur.textContent?.length ?? 0;
+    }
+    // the boundary is an element: count the text before its child at `off`
+    if (node.nodeType === 1 && block.contains(node)) {
+      const child = node.childNodes[off];
+      let m = 0;
+      const w2 = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
+      while ((cur = w2.nextNode())) {
+        if (child && (child === cur || child.contains(cur))) return m;
+        if (child && child.compareDocumentPosition(cur) & Node.DOCUMENT_POSITION_FOLLOWING) return m;
+        m += cur.textContent?.length ?? 0;
+      }
+      return m;
+    }
+    return n;
+  }
+  function selection(): { a: { i: number; o: number }; b: { i: number; o: number }; text: string; rect: DOMRect } | null {
+    const s = window.getSelection();
+    if (!s || s.isCollapsed || !s.rangeCount) return null;
+    const r = s.getRangeAt(0);
+    const bk = (n: Node) => (n.nodeType === 1 ? (n as Element) : n.parentElement)?.closest<HTMLElement>(".pg-text [data-i]") ?? null;
+    let A = bk(r.startContainer);
+    let B = bk(r.endContainer);
+    if (!A || !B) return null;
+    const ao = offsetIn(A, r.startContainer, r.startOffset);
+    let bo = offsetIn(B, r.endContainer, r.endOffset);
+    if (+A.dataset.i! > +B.dataset.i!) [A, B] = [B, A];
+    if (bo === 0 && A !== B) {
+      // a selection that ends at the very start of a block belongs to the one before
+      const prev = blockEls[blockEls.indexOf(B) - 1];
+      if (prev) {
+        B = prev;
+        bo = prev.textContent?.length ?? 0;
+      }
+    }
+    const text = s.toString().replace(/\s+/g, " ").trim();
+    if (!text) return null;
+    return { a: { i: +A.dataset.i!, o: ao }, b: { i: +B.dataset.i!, o: bo }, text, rect: r.getBoundingClientRect() };
+  }
+  function placeSel(rect?: DOMRect) {
+    const fr = frame.getBoundingClientRect();
+    let r = rect;
+    if (!r) {
+      if (selMode === "mark" && selMark) r = selMark.getBoundingClientRect();
+      else {
+        const s = window.getSelection();
+        if (!s || !s.rangeCount) return;
+        r = s.getRangeAt(0).getBoundingClientRect();
+      }
+    }
+    const w = sel.offsetWidth;
+    let x = r.left + r.width / 2 - fr.left - w / 2;
+    x = clamp(x, 10, fr.width - w - 10);
+    let y = r.bottom - fr.top + 16;
+    if (y + 52 > fr.height - (dockHidden ? 20 : dock.offsetHeight + 20)) y = r.top - fr.top - 64;
+    y = clamp(y, 12, fr.height - 60);
+    sel.style.left = `${x}px`;
+    sel.style.top = `${y}px`;
+  }
+  function showSel(buttons: { html: string; on: () => void }[], rect?: DOMRect) {
+    sel.innerHTML = "";
+    for (const b of buttons) {
+      const el = h("button", "", b.html);
+      el.type = "button";
+      el.addEventListener("pointerdown", (e) => e.preventDefault()); // keep the selection
+      el.onclick = (e) => {
+        e.stopPropagation();
+        b.on();
+      };
+      sel.appendChild(el);
+    }
+    sel.classList.add("on");
+    placeSel(rect);
+    if (!selOn) {
+      selS.jump(0);
+      selS.to(1, SPRINGS.bouncy);
+    }
+    selOn = true;
+  }
+  function hideSel() {
+    if (!selOn) return;
+    selOn = false;
+    sel.classList.remove("on");
+    selS.to(0, { stiffness: 600, damping: 40 });
+    selMark = null;
+  }
+  let selT = 0;
+  const onSelChange = () => {
+    clearTimeout(selT);
+    selT = window.setTimeout(() => {
+      if (!book || readX.x > 0.5) return;
+      const s = selection();
+      if (!s) {
+        if (selMode === "new") hideSel();
+        return;
+      }
+      selMode = "new";
+      showSel(
+        [
+          { html: `${ICON.hi}<span>${t().highlight}</span>`, on: () => addHigh(s) },
+          { html: `${ICON.qt}<span>${t().quote}</span>`, on: () => (window.getSelection()?.removeAllRanges(), openQuote(s.text, unit!)) },
+          { html: `${ICON.cp}`, on: () => copy(s.text) },
+        ],
+        s.rect,
+      );
+    }, 180);
+  };
+  document.addEventListener("selectionchange", onSelChange);
+  cleanups.push(() => document.removeEventListener("selectionchange", onSelChange));
+
+  function copy(text: string) {
+    const done = () => {
+      say(t().copied);
+      haptic.select();
+    };
+    window.getSelection()?.removeAllRanges();
+    hideSel();
+    try {
+      navigator.clipboard.writeText(text).then(done, () => fallback());
+    } catch {
+      fallback();
+    }
+    function fallback() {
+      const ta = h("textarea");
+      ta.value = text;
+      ta.style.cssText = "position:fixed;opacity:0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+      } catch {}
+      ta.remove();
+      done();
+    }
+  }
+
+  function wrapHigh(hh: High, fresh = false) {
+    for (const el of blockEls) {
+      const i = +el.dataset.i!;
+      if (i < hh.a.i || i > hh.b.i) continue;
+      const s = i === hh.a.i ? hh.a.o : 0;
+      const e = i === hh.b.i ? hh.b.o : Infinity;
+      let n = 0;
+      const nodes: Text[] = [];
+      const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      let cur: Node | null;
+      while ((cur = w.nextNode())) nodes.push(cur as Text);
+      for (const node of nodes) {
+        const len = node.length;
+        const from = Math.max(s - n, 0);
+        const to = Math.min(e - n, len);
+        n += len;
+        if (to <= 0 || from >= len || from >= to) continue;
+        let target = node;
+        if (from > 0) target = target.splitText(from);
+        if (to - from < target.length) target.splitText(to - from);
+        const mk = h("mark");
+        mk.dataset.h = hh.id;
+        if (fresh) mk.className = "fresh";
+        target.parentNode!.insertBefore(mk, target);
+        mk.appendChild(target);
+      }
+    }
+  }
+  function applyHighs() {
+    if (!book || !unit) return;
+    for (const hh of store.highs) if (hh.book === book.id && hh.lang === book.lang && hh.u === unit.id) wrapHigh(hh);
+  }
+  function addHigh(s: NonNullable<ReturnType<typeof selection>>) {
+    const hh: High = { id: uid(), book: book!.id, lang: book!.lang, u: unit!.id, a: s.a, b: s.b, text: s.text, t: Date.now() };
+    store.highs.push(hh);
+    save();
+    window.getSelection()?.removeAllRanges();
+    hideSel();
+    wrapHigh(hh, true);
+    haptic.complete();
+  }
+  function removeHigh(id: string) {
+    store.highs = store.highs.filter((x) => x.id !== id);
+    save();
+    page.querySelectorAll<HTMLElement>(`mark[data-h="${id}"]`).forEach((m) => {
+      const p = m.parentNode!;
+      while (m.firstChild) p.insertBefore(m.firstChild, m);
+      m.remove();
+      (p as HTMLElement).normalize?.();
+    });
+    haptic.select();
+  }
+  function showHighMenu(mk: HTMLElement) {
+    const id = mk.dataset.h!;
+    const hh = store.highs.find((x) => x.id === id);
+    if (!hh) return;
+    selMode = "mark";
+    selMark = mk;
+    showSel([
+      { html: `${ICON.qt}<span>${t().quote}</span>`, on: () => (hideSel(), openQuote(hh.text, unit!)) },
+      { html: `${ICON.x}<span>${t().remove}</span>`, on: () => (hideSel(), removeHigh(id)) },
+    ]);
+    haptic.select();
+  }
+
+  // ---------- a quote as a picture ----------
+  let qShape: "wide" | "square" = "square";
+  function openQuote(text: string, u: Unit) {
+    const b = book!;
+    const cs = getComputedStyle(root);
+    const face = FACES.find((f) => f.id === S.face)!.css;
+    const spec = () => ({
+      text,
+      book: b.title,
+      where: [u.kicker, u.title].filter(Boolean).join(" · "),
+      author: b.id === "pooh" ? "A. A. Milne" : "",
+      face,
+      display: '"Bodoni Moda"',
+      ui: '"Inter"',
+      theme: { bg: cs.getPropertyValue("--bg").trim(), ink: cs.getPropertyValue("--ink").trim(), mute: cs.getPropertyValue("--mute").trim(), accent: cs.getPropertyValue("--accent").trim() },
+      shape: qShape,
+    });
+    let blob: Blob | null = null;
+    const build = () => {
+      const el = h("div", "pn");
+      el.appendChild(h("div", "pn-h", `<span class="pn-t">${t().share}</span>`));
+      const img = h("img", "qt-img");
+      img.alt = text;
+      img.style.aspectRatio = qShape === "wide" ? "16/9" : "1/1";
+      const seg = segmented(
+        [
+          { v: "wide", html: t().wide },
+          { v: "square", html: t().square },
+        ],
+        qShape,
+        (v) => {
+          qShape = v as typeof qShape;
+          const from = img.getBoundingClientRect().height;
+          img.style.aspectRatio = qShape === "wide" ? "16/9" : "1/1";
+          const to = img.getBoundingClientRect().height;
+          // the panel grows or shrinks with the picture, on a spring
+          panelH.to(panelH.target + (to - from), SPRINGS.bouncy);
+          if (paneEl) paneEl.style.height = `${panelH.target}px`;
+          draw();
+        },
+      );
+      seg.el.dataset.place = "1";
+      seg.el.addEventListener("place", () => requestAnimationFrame(seg.place));
+      const acts = h("div", "qt-acts");
+      const share = h("button", "btn pri", t().shareBtn);
+      const dl = h("button", "btn", t().save);
+      acts.append(dl, share);
+      const hint = h("p", "qt-hint", "");
+      const sc = h("div", "sc");
+      sc.append(img, seg.el, acts, hint);
+      el.append(sc);
+      const draw = async () => {
+        const cv = await renderQuote(spec());
+        blob = await new Promise<Blob | null>((res) => cv.toBlob(res, "image/png"));
+        img.src = cv.toDataURL("image/png");
+      };
+      draw();
+      const file = () => (blob ? new File([blob], `hunny-quote.png`, { type: "image/png" }) : null);
+      share.onclick = async () => {
+        const f = file();
+        try {
+          if (f && navigator.canShare?.({ files: [f] })) {
+            await navigator.share({ files: [f], title: b.title });
+            haptic.complete();
+            return;
+          }
+        } catch (e) {
+          if ((e as Error).name === "AbortError") return;
+        }
+        save2();
+      };
+      const save2 = () => {
+        try {
+          const a = h("a");
+          a.href = img.src;
+          a.download = "hunny-quote.png";
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+        } catch {}
+        hint.textContent = t().hold;
+      };
+      dl.onclick = save2;
+      return el;
+    };
+    openPane("quote", build);
+  }
+
+  // ---------- pictures: the drawing itself flies up to fill the page, and home again ----------
+  let flying = false;
+  function openPicture(fig: HTMLElement) {
+    const box = fig.querySelector(".box") as HTMLElement;
+    const ink = box.querySelector(".ink") as HTMLElement;
+    if (!ink || flying) return;
+    flying = true;
+    hideSel();
+    const fr = frame.getBoundingClientRect();
+    const r0 = box.getBoundingClientRect();
+    const isMap = !!fig.dataset.map;
+    const aw = +fig.dataset.w!;
+    const ah = +fig.dataset.h!;
+    // the open size: as big as fits, a margin round it
+    const m = isMap ? 10 : 28;
+    const k = Math.min((fr.width - 2 * m) / aw, (fr.height - 2 * m - 40) / ah);
+    const tw = aw * k;
+    const th = ah * k;
+    const tx = (fr.width - tw) / 2;
+    const ty = (fr.height - th) / 2 - 10;
+    // carry the element: same node, now in the flight layer
+    box.style.height = `${r0.height}px`;
+    const own = ink.getAttribute("style") ?? ""; // it carries its drawing (--src): put back as it was
+    fly.appendChild(ink);
+    ink.style.left = "0";
+    ink.style.top = "0";
+    ink.style.transformOrigin = "0 0";
+    const cap = h("div", "fly-cap", isMap ? t().tapMap : "");
+    fly.appendChild(cap);
+    fly.classList.add("on");
+    const home = () => {
+      const r = box.getBoundingClientRect();
+      return { x: r.left - fr.left, y: r.top - fr.top, s: r.width / tw };
+    };
+    let z = 1;
+    let px = 0;
+    let py = 0;
+    let drag = 0; // a pull to close, in px
+    let dragX = 0;
+    const paint = () => {
+      const hm = home();
+      const p = op.x;
+      const s = lerp(hm.s, 1, p) * z * (1 - Math.min(0.25, Math.abs(drag) / 1600 + dragX / 1600));
+      const x = lerp(hm.x, tx, p) + px * p + dragX;
+      const y = lerp(hm.y, ty, p) + py * p + drag;
+      ink.style.transform = `translate3d(${x}px,${y}px,0) scale(${s})`;
+      const fade = p * (1 - Math.min(1, (Math.abs(drag) + dragX) / 400));
+      fly.style.opacity = `${fade}`;
+      cap.style.opacity = `${clamp(p * 2 - 1, 0, 1) * (z > 1.05 ? 0 : 1)}`;
+    };
+    // the drawing is laid out at its open size and scaled; the box keeps its place in the text
+    ink.style.width = `${tw}px`;
+    ink.style.height = `${th}px`;
+    const op = new Spring(0, paint);
+    op.to(1, { stiffness: 170, damping: 21 });
+    haptic.select();
+
+    const ptrs = new Map<number, { x: number; y: number }>();
+    let start: { d: number; z: number; mx: number; my: number; px: number; py: number } | null = null;
+    let one: { x: number; y: number; px: number; py: number; lock: "" | "y" | "x" | "pan" } | null = null;
+    let lastTap = 0;
+    const tr = new Tracker();
+    const zs = new Spring(1, (v) => {
+      z = v;
+      paint();
+    });
+    const pxs = new Spring(0, (v) => {
+      px = v;
+      paint();
+    });
+    const pys = new Spring(0, (v) => {
+      py = v;
+      paint();
+    });
+    const ds = new Spring(0, (v) => {
+      drag = v;
+      paint();
+    });
+    const dxs = new Spring(0, (v) => {
+      dragX = v;
+      paint();
+    });
+    const bound = () => {
+      // keep the zoomed drawing covering what it can
+      const mx = Math.max(0, (tw * z - fr.width) / 2 + 20);
+      const my = Math.max(0, (th * z - fr.height) / 2 + 20);
+      const cx = -(tw * (z - 1)) / 2;
+      const cy = -(th * (z - 1)) / 2;
+      pxs.to(clamp(px, cx - mx, cx + mx), SPRINGS.snappy);
+      pys.to(clamp(py, cy - my, cy + my), SPRINGS.snappy);
+    };
+    const zoomAt = (nz: number, fx: number, fy: number) => {
+      // keep the point under the finger still: it sits at (fx, fy) in the frame
+      const ox = tx + px;
+      const oy = ty + py;
+      const lx = (fx - ox) / z;
+      const ly = (fy - oy) / z;
+      px = fx - tx - lx * nz;
+      py = fy - ty - ly * nz;
+      z = nz;
+    };
+    const close = (vy = 0) => {
+      fly.removeEventListener("pointerdown", down);
+      fly.removeEventListener("pointermove", move);
+      fly.removeEventListener("pointerup", up);
+      fly.removeEventListener("pointercancel", up);
+      fly.classList.remove("on");
+      zs.to(1, SPRINGS.snappy);
+      pxs.to(0, SPRINGS.snappy);
+      pys.to(0, SPRINGS.snappy);
+      ds.to(0, SPRINGS.snappy);
+      dxs.to(0, SPRINGS.snappy);
+      op.to(0, { stiffness: 210, damping: 25, velocity: -Math.abs(vy) }, () => {
+        box.appendChild(ink);
+        ink.setAttribute("style", own);
+        box.style.height = "";
+        fly.style.opacity = "0";
+        cap.remove();
+        flying = false;
+      });
+    };
+    const down = (e: PointerEvent) => {
+      ptrs.set(e.pointerId, { x: e.clientX - fr.left, y: e.clientY - fr.top });
+      try {
+        fly.setPointerCapture(e.pointerId);
+      } catch {}
+      tr.reset();
+      if (ptrs.size === 2) {
+        const [a, b] = [...ptrs.values()];
+        start = { d: Math.hypot(a.x - b.x, a.y - b.y), z, mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2, px, py };
+        one = null;
+        [zs, pxs, pys].forEach((s) => s.stop());
+      } else if (ptrs.size === 1) {
+        one = { x: e.clientX - fr.left, y: e.clientY - fr.top, px, py, lock: "" };
+      }
+    };
+    const move = (e: PointerEvent) => {
+      if (!ptrs.has(e.pointerId)) return;
+      const p = { x: e.clientX - fr.left, y: e.clientY - fr.top };
+      ptrs.set(e.pointerId, p);
+      if (ptrs.size === 2 && start) {
+        const [a, b] = [...ptrs.values()];
+        const d = Math.hypot(a.x - b.x, a.y - b.y);
+        const mx = (a.x + b.x) / 2;
+        const my = (a.y + b.y) / 2;
+        let nz = (start.z * d) / start.d;
+        nz = nz < 1 ? 1 - rubber(1 - nz, 0.4) : nz > 5 ? 5 + rubber(nz - 5, 1) : nz;
+        px = start.px;
+        py = start.py;
+        z = start.z;
+        zoomAt(nz, start.mx, start.my);
+        px += mx - start.mx;
+        py += my - start.my;
+        paint();
+        return;
+      }
+      if (!one) return;
+      const dx = p.x - one.x;
+      const dy = p.y - one.y;
+      if (!one.lock) {
+        if (Math.hypot(dx, dy) < 8) return;
+        one.lock = z > 1.05 ? "pan" : Math.abs(dy) > Math.abs(dx) ? "y" : dx > 0 ? "x" : "pan";
+        if (one.lock === "pan" && z <= 1.05) one.lock = "y";
+      }
+      tr.add(p.x, p.y);
+      if (one.lock === "pan") {
+        pxs.jump(one.px + dx);
+        pys.jump(one.py + dy);
+      } else if (one.lock === "y") ds.jump(dy);
+      else dxs.jump(Math.max(0, dx));
+    };
+    const up = (e: PointerEvent) => {
+      if (!ptrs.has(e.pointerId)) return;
+      ptrs.delete(e.pointerId);
+      if (start && ptrs.size < 2) {
+        start = null;
+        if (z < 1) {
+          zs.to(1, SPRINGS.bouncy);
+          pxs.to(0, SPRINGS.bouncy);
+          pys.to(0, SPRINGS.bouncy);
+        } else if (z > 5) {
+          zs.to(5, SPRINGS.bouncy);
+        }
+        setTimeout(bound, 10);
+        const rest = [...ptrs.entries()][0];
+        one = rest ? { x: rest[1].x, y: rest[1].y, px, py, lock: "pan" } : null;
+        return;
+      }
+      if (!one) return;
+      const v = tr.velocity();
+      const o = one;
+      one = null;
+      if (!o.lock) {
+        // a tap: double tap zooms (in at the tap, out to fit), a single tap on a plain drawing closes it
+        const now = performance.now();
+        if (now - lastTap < 300) {
+          lastTap = 0;
+          clearTimeout(tapT);
+          const nz = z > 1.05 ? 1 : 2.6;
+          const fx = o.x;
+          const fy = o.y;
+          const z0 = z;
+          const px0 = px;
+          const py0 = py;
+          zoomAt(nz, fx, fy);
+          const ptx = nz === 1 ? 0 : px;
+          const pty = nz === 1 ? 0 : py;
+          z = z0;
+          px = px0;
+          py = py0;
+          zs.to(nz, SPRINGS.soft);
+          pxs.to(ptx, SPRINGS.soft);
+          pys.to(pty, SPRINGS.soft, bound);
+          haptic.select();
+        } else {
+          lastTap = now;
+          tapT = window.setTimeout(() => {
+            if (z <= 1.05) close();
+          }, 300);
+        }
+        return;
+      }
+      if (o.lock === "pan") {
+        pxs.to(px + v.x * 140, { ...SPRINGS.settle });
+        pys.to(py + v.y * 140, { ...SPRINGS.settle }, bound);
+        setTimeout(bound, 260);
+      } else if (o.lock === "y") {
+        if (Math.abs(drag) > 110 || Math.abs(v.y) > 0.6) close(v.y * 1000);
+        else ds.to(0, SPRINGS.bouncy);
+      } else {
+        if (dragX > fr.width * 0.3 || v.x > 0.5) close(v.x * 1000);
+        else dxs.to(0, SPRINGS.bouncy);
+      }
+    };
+    let tapT = 0;
+    fly.addEventListener("pointerdown", down);
+    fly.addEventListener("pointermove", move);
+    fly.addEventListener("pointerup", up);
+    fly.addEventListener("pointercancel", up);
+    const esc = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && flying) {
+        close();
+        window.removeEventListener("keydown", esc);
+      }
+    };
+    window.addEventListener("keydown", esc);
+  }
+
+  // ---------- keys ----------
+  const onKey = (e: KeyboardEvent) => {
+    if (e.key !== "Escape" || flying) return;
+    if (selOn) return hideSel();
+    if (paneId) return closePane();
+    if (book) closeBook();
+  };
+  window.addEventListener("keydown", onKey);
+  cleanups.push(() => window.removeEventListener("keydown", onKey));
+  const onHide = () => savePos();
+  window.addEventListener("pagehide", onHide);
+  cleanups.push(() => window.removeEventListener("pagehide", onHide));
+  const onResize = () => {
+    if (!book) readX.jump(1);
+    else readX.jump(readX.x);
+    if (paneEl) {
+      const target = Math.min(paneEl.scrollHeight, maxPane());
+      panelH.jump(target);
+    }
+  };
+  window.addEventListener("resize", onResize);
+  cleanups.push(() => window.removeEventListener("resize", onResize));
+
+  // ---------- start ----------
+  renderLibrary();
+  readX.jump(1);
+  if (store.open && ids.includes(store.open)) openBook(store.open, true);
+
+  return () => {
+    savePos();
+    cleanups.forEach((c) => c());
+    root.remove();
+  };
+}
