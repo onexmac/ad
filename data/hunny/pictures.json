@@ -1,7 +1,8 @@
-[{"book":"hunny","unit":"note","at":0,"src":"map","w":650,"h":499,"map":true},
+[
+{"book":"hunny","unit":"note","at":0,"src":"h-map","w":2000,"h":1534,"map":true},
 {"book":"pooh","unit":"note","at":0,"src":"map","w":650,"h":499,"map":true},
 {"book":"hunny","unit":"note","at":0,"src":"illus59","w":213,"h":300},
-{"book":"hunny","unit":"c1","at":0,"src":"illus15","w":595,"h":300},
+{"book":"hunny","unit":"c1","at":0,"src":"h-c1","w":1100,"h":633},
 {"book":"hunny","unit":"c2","at":0,"src":"illus62","w":368,"h":300},
 {"book":"hunny","unit":"c3","at":0,"src":"illus11","w":650,"h":198},
 {"book":"hunny","unit":"c4","at":0,"src":"illus48","w":393,"h":300},
@@ -14,9 +15,9 @@
 {"book":"hunny","unit":"c11","at":0,"src":"illus3","w":549,"h":500},
 {"book":"hunny","unit":"c12","at":0,"src":"illus82","w":650,"h":225},
 {"book":"hunny","unit":"c13","at":0,"src":"illus56","w":201,"h":300},
-{"book":"hunny","unit":"lay","at":0,"src":"illus91","w":416,"h":500},
-{"book":"hunny","unit":"p1","at":0,"src":"illus100","w":384,"h":300},
-{"book":"hunny","unit":"p2","at":0,"src":"illus102","w":646,"h":500},
+{"book":"hunny","unit":"lay","at":0,"src":"h-lay","w":838,"h":1100},
+{"book":"hunny","unit":"p1","at":0,"src":"h-p1","w":1100,"h":783},
+{"book":"hunny","unit":"p2","at":0,"src":"h-p2","w":1100,"h":816},
 {"book":"hunny","unit":"p3","at":0,"src":"illus89","w":354,"h":500},
 {"book":"pooh","unit":"c1","at":0,"src":"illus2","w":339,"h":500},
 {"book":"pooh","unit":"c1","at":19,"src":"illus3","w":549,"h":500},
@@ -129,4 +130,5 @@
 {"book":"pooh","unit":"c10","at":42,"src":"illus110","w":650,"h":401},
 {"book":"pooh","unit":"c10","at":60,"src":"illus111","w":484,"h":300},
 {"book":"pooh","unit":"c10","at":67,"src":"illus112","w":552,"h":300},
-{"book":"pooh","unit":"c10","at":9999,"src":"illus113","w":345,"h":500}]
+{"book":"pooh","unit":"c10","at":9999,"src":"illus113","w":345,"h":500}
+]
