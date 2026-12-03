@@ -11,7 +11,8 @@ import type { Block, Book, Lang, Unit } from "./book";
 import { rubber, Spring, SPRINGS, Tracker } from "./spring";
 import { renderQuote } from "./quote";
 
-export type HunnyData = { books: Book[]; base: string; version?: string; changelog?: string };
+/** `changelog` rides in the page in an artifact; on the site it is fetched from `logUrl` when the list is opened. */
+export type HunnyData = { books: Book[]; base: string; version?: string; changelog?: string; logUrl?: string };
 
 type FaceId = "news" | "garamond" | "literata" | "inter";
 type ThemeId = "paper" | "hunny" | "wood" | "night";
@@ -48,7 +49,7 @@ const T = {
     themes: { paper: "Paper", hunny: "Hunny", wood: "Wood", night: "Night" }, books: "Two books from the Wood",
     pages: "Chapter", start: "Start", lay: "Bound after it", es: "Español", en: "English", tapMap: "Pinch or double-tap to look closer",
     hunnySub: "with The Lay of Fangorn", hunnyBy: "S. S.", poohSub: "Decorations by E. H. Shepard", poohBy: "A. A. Milne · 1926",
-    note: "Shepard's drawings and the map are from the 1926 edition.",
+    note: "Shepard's drawings and the map are from the 1926 edition.", changes: "Changes", close: "Close", asked: "Marcos", bug: "Marcos, a bug",
   },
   es: {
     begin: "Empezar", cont: "Seguir", contents: "Índice", settings: "Ajustes", share: "Compartir una cita",
@@ -61,7 +62,7 @@ const T = {
     themes: { paper: "Papel", hunny: "Hunny", wood: "Bosque", night: "Noche" }, books: "Dos libros del Bosque",
     pages: "Capítulo", start: "Inicio", lay: "Encuadernado después", es: "Español", en: "English", tapMap: "Pellizcá o tocá dos veces para acercarte",
     hunnySub: "con El Cantar de Fangorn", hunnyBy: "S. S.", poohSub: "Dibujos de E. H. Shepard", poohBy: "A. A. Milne · 1926",
-    note: "Los dibujos de Shepard y el mapa son de la edición de 1926.",
+    note: "Los dibujos de Shepard y el mapa son de la edición de 1926.", changes: "Cambios", close: "Cerrar", asked: "Marcos", bug: "Marcos, un bicho",
   },
 };
 
@@ -259,7 +260,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     lib.innerHTML = "";
     const inner = h("div", "lib-in");
     const top = h("div", "lib-top");
-    top.append(h("span", "lib-mark", "Hunny"), h("span", "lib-count", t().books));
+    top.append(h("span", "lib-mark", "Hunny"), h("span", "lib-count", ids.length > 1 ? t().books : ""));
     inner.appendChild(top);
     for (const id of ids) {
       const b = bookOf(id);
@@ -270,7 +271,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       const ui = u ? b.units.indexOf(u) : -1;
       const art = id === "hunny" ? "illus62" : "illus61";
       const pic = picOf(b, art);
-      card.innerHTML = `<div class="lib-kicker">${t().vol} ${id === "hunny" ? "I" : "II"}</div>
+      card.innerHTML = `<div class="lib-kicker">${t().vol} ${["I", "II", "III"][ids.indexOf(id)]}</div>
         <div class="lib-art">${pic ? `<span class="ink" style="--src:url('${data.base}${art}.webp');aspect-ratio:${pic.w}/${pic.h}"></span>` : ""}</div>
         <h2 class="lib-title">${b.title}</h2>
         <p class="lib-sub">${id === "hunny" ? t().hunnySub : t().poohSub}</p>
@@ -293,7 +294,15 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     seg.el.style.width = "200px";
     foot.appendChild(seg.el);
     inner.appendChild(foot);
-    inner.appendChild(h("p", "lib-note", t().note + (data.version ? ` v${data.version}` : "")));
+    const note = h("p", "lib-note", t().note);
+    if (data.version) {
+      // the version, quiet, at the foot; a tap opens the list of changes
+      const ver = h("button", "lib-ver", `v${data.version}`);
+      ver.type = "button";
+      ver.onclick = openLog;
+      note.appendChild(ver);
+    }
+    inner.appendChild(note);
     lib.appendChild(inner);
     requestAnimationFrame(seg.place);
   }
@@ -1799,9 +1808,157 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     window.addEventListener("keydown", esc);
   }
 
+  // ---------- changes: the version's list, newest first ----------
+  // Claude's line is the output; a tap unfolds what Marcos said above it, in grey. The sheet closes like every
+  // overlay: a pull down from its top, a slide to the right, a push on past its end, Escape, or the key at its foot.
+  type LogEntry = { v: string; date: string; out: string; input: string; bug: boolean };
+  function parseLog(md: string): LogEntry[] {
+    const out: LogEntry[] = [];
+    const parts = md.split(/^## (?=\d+\.\d+\.\d+ · )/m).slice(1);
+    for (const p of parts) {
+      const m = /^(\d+\.\d+\.\d+) · (.+)$/m.exec(p);
+      if (!m) continue;
+      const line = /\*\*Claude:\*\*\s*(.+)/.exec(p)?.[1] ?? "";
+      const bug = /^- \*\*(?:Bug fix|Bicho arreglado)\.\*\*\s*(.+)$/m.exec(p);
+      const ask = /^(?:Asked by|Lo pidió) Marcos,?\s*(.+)$/m.exec(p);
+      out.push({ v: m[1], date: m[2].trim(), out: line, input: (bug?.[1] ?? ask?.[1] ?? "").trim(), bug: !!bug });
+    }
+    return out;
+  }
+  const logEl = h("div", "hb-log");
+  const logSc = h("div", "lg-sc");
+  const logList = h("div", "lg-list");
+  const logFoot = h("div", "lg-foot");
+  const logClose = h("button", "lg-close");
+  logClose.type = "button";
+  logFoot.appendChild(logClose);
+  logSc.appendChild(logList);
+  logEl.append(logSc, logFoot);
+  frame.appendChild(logEl);
+  let logOpen = false;
+  let logText: string | null = data.changelog ?? null;
+  let lx = 0;
+  let ly = 1; // 0 open, 1 below the frame
+  const paintLog = () => {
+    const H = frame.clientHeight;
+    logEl.style.transform = `translate3d(${lx}px, ${ly * H}px, 0)`;
+    logEl.style.visibility = ly >= 0.999 && lx === 0 ? "hidden" : "visible";
+    shade.style.opacity = `${Math.max(0, 0.5 * (1 - ly) * (1 - Math.min(1, lx / W())))}`;
+  };
+  const logYS = new Spring(1, (v) => ((ly = v), paintLog()));
+  const logXS = new Spring(0, (v) => ((lx = v), paintLog()));
+  paintLog();
+  function fillLog() {
+    logClose.textContent = t().close;
+    logList.innerHTML = "";
+    logList.appendChild(h("div", "lg-h", `<span class="pn-t">${t().changes}</span><span class="lg-v">Hunny ${data.version ?? ""}</span>`));
+    const items = parseLog(logText ?? "");
+    items.forEach((e, n) => {
+      const it = h("div", "lg-it");
+      it.innerHTML = `<div class="lg-k">${e.v}${n === 0 ? `<small>${e.date}</small>` : ""}</div>`;
+      const body = h("button", "lg-b");
+      body.type = "button";
+      const inp = h("div", "lg-in");
+      inp.innerHTML = e.input ? `<span class="lg-who">${e.bug ? t().bug : t().asked}</span>${esc(e.input)}` : "";
+      const o = h("div", "lg-out", esc(e.out));
+      body.append(inp, o);
+      if (e.input) {
+        body.onclick = () => {
+          const open = !it.classList.contains("open");
+          const from = body.offsetHeight;
+          it.classList.toggle("open", open);
+          const to = body.offsetHeight;
+          // the line is pushed down as the words come in above it, on a spring
+          const sp = new Spring(from, (x) => (body.style.height = `${x}px`));
+          sp.to(to, SPRINGS.soft, () => (body.style.height = ""));
+          haptic.select();
+        };
+      } else body.disabled = true;
+      it.appendChild(body);
+      logList.appendChild(it);
+    });
+  }
+  async function openLog() {
+    if (logOpen) return;
+    if (logText === null && data.logUrl) {
+      try {
+        logText = await (await fetch(data.logUrl)).text();
+      } catch {
+        return say("Offline");
+      }
+    }
+    logOpen = true;
+    fillLog();
+    logSc.scrollTop = 0;
+    logXS.jump(0);
+    logEl.style.pointerEvents = "auto";
+    logYS.to(0, SPRINGS.settle);
+    haptic.select();
+  }
+  function closeLog(vy = 0, vx = 0) {
+    if (!logOpen) return;
+    logOpen = false;
+    logEl.style.pointerEvents = "none";
+    if (vx > 0 || lx > 0) logXS.to(W(), { ...SPRINGS.settle, velocity: vx * 1000 }, () => (logYS.jump(1), logXS.jump(0)));
+    else logYS.to(1, { ...SPRINGS.settle, velocity: (vy * 1000) / frame.clientHeight });
+  }
+  logClose.onclick = () => closeLog();
+  {
+    // one finger: down from the top, right from anywhere, or up past the end
+    let sx = 0, sy = 0, mode: "" | "down" | "right" | "past" | "no" = "", atTop = false, atEnd = false;
+    const tr = new Tracker();
+    const H = () => frame.clientHeight;
+    logEl.addEventListener("touchstart", (e) => {
+      const p = e.touches[0];
+      sx = p.clientX; sy = p.clientY; mode = "";
+      atTop = logSc.scrollTop <= 0;
+      atEnd = logSc.scrollTop + logSc.clientHeight >= logSc.scrollHeight - 1;
+      tr.reset(); tr.add(sx, sy);
+    }, { passive: true });
+    logEl.addEventListener("touchmove", (e) => {
+      if (e.touches.length > 1) return;
+      const p = e.touches[0];
+      const dx = p.clientX - sx, dy = p.clientY - sy;
+      tr.add(p.clientX, p.clientY);
+      if (!mode) {
+        if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+        if (dx > 0 && Math.abs(dx) > Math.abs(dy) * 1.2) mode = "right";
+        else if (dy > 0 && atTop && Math.abs(dy) > Math.abs(dx)) mode = "down";
+        else if (dy < 0 && atEnd && Math.abs(dy) > Math.abs(dx)) mode = "past";
+        else mode = "no";
+      }
+      if (mode === "no") return;
+      e.preventDefault();
+      if (mode === "right") logXS.jump(Math.max(0, dx));
+      else if (mode === "down") logYS.jump(Math.max(0, dy) / H());
+      else logSc.style.transform = `translateY(${-rubber(Math.max(0, -dy), 120)}px)`;
+    }, { passive: false });
+    const end = (e: TouchEvent) => {
+      const v = tr.velocity();
+      const p = e.changedTouches[0];
+      const dx = p.clientX - sx, dy = p.clientY - sy;
+      if (mode === "right") {
+        if (dx > W() * 0.34 || v.x > 0.5) closeLog(0, Math.max(v.x, 0.3));
+        else logXS.to(0, { ...SPRINGS.snappy, velocity: v.x * 1000 });
+      } else if (mode === "down") {
+        if (dy > H() * 0.22 || v.y > 0.5) closeLog(Math.max(v.y, 0.3));
+        else logYS.to(0, { ...SPRINGS.snappy, velocity: (v.y * 1000) / H() });
+      } else if (mode === "past") {
+        const pulled = rubber(Math.max(0, -dy), 120);
+        const sc = new Spring(-pulled, (y) => (logSc.style.transform = y ? `translateY(${y}px)` : ""));
+        sc.to(0, SPRINGS.snappy);
+        if (pulled > 72) closeLog();
+      }
+      mode = "";
+    };
+    logEl.addEventListener("touchend", end);
+    logEl.addEventListener("touchcancel", end);
+  }
+
   // ---------- keys ----------
   const onKey = (e: KeyboardEvent) => {
     if (e.key !== "Escape" || flying) return;
+    if (logOpen) return closeLog();
     if (selOn) return hideSel();
     if (paneId) return closePane();
     if (book) closeBook();

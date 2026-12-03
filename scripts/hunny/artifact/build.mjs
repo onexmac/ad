@@ -50,7 +50,10 @@ for (const b of books) for (const u of b.units) for (const bl of u.blocks) if (b
 fs.mkdirSync(path.join(out, "img"), { recursive: true });
 for (const s of used) fs.copyFileSync(path.join(root, "public/kit/hunny/img", `${s}.webp`), path.join(out, "img", `${s}.webp`));
 
-const payload = JSON.stringify({ books, base: "img/" }).replace(/</g, "\\u003c");
+// the app's changelog rides in the page, so its version opens the same list as on the site
+const changelog = fs.readFileSync("app/(hunny)/kit/hunny/CHANGELOG.md", "utf8");
+const version = /^## (\d+\.\d+\.\d+) ·/m.exec(changelog)?.[1] ?? "";
+const payload = JSON.stringify({ books, base: "img/", version, changelog }).replace(/</g, "\\u003c");
 const html = `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000"><title>Hunny</title>
