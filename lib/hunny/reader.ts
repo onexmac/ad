@@ -87,7 +87,7 @@ const ICON = {
   mark: `<svg width="18" height="22" viewBox="0 0 18 22" fill="none"><path d="M3.75 2.75h10.5v16.5L9 15.2l-5.25 4.05z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter"/><path class="bm-fill" d="M3.75 2.75h10.5v16.5L9 15.2l-5.25 4.05z" stroke-width="1.5"/></svg>`,
   back: `<svg width="10" height="14" viewBox="0 0 10 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"><path d="M7.5 1.5L2.5 7l5 5.5"/></svg>`,
   // the way back to the shelf: a small cottage with a round door (Marcos, 3 Dec: "Cute home icon here")
-  home: `<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2.4 8.6L9 2.6l6.6 6"/><path d="M4.4 7.4v8.1h9.2V7.4"/><path d="M7.6 15.5v-3.1a1.4 1.4 0 0 1 2.8 0v3.1"/><path d="M12.7 5.8V3.5"/></svg>`,
+  home: `<svg width="22" height="22" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2.4 8.6L9 2.6l6.6 6"/><path d="M4.4 7.4v8.1h9.2V7.4"/><path d="M7.6 15.5v-3.1a1.4 1.4 0 0 1 2.8 0v3.1"/><path d="M12.7 5.8V3.5"/></svg>`,
   down: `<svg width="18" height="22" viewBox="0 0 18 22" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="square"><path d="M9 2v17M3 13l6 6 6-6"/></svg>`,
   x: `<svg width="12" height="12" viewBox="0 0 12 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"><path d="M2 2l8 8M10 2l-8 8"/></svg>`,
   hi: `<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 13h10" stroke-linecap="square"/><path d="M5 10.5l1.2-3.6L11 2.1l2.4 2.4-4.8 4.8z" stroke-linejoin="miter"/></svg>`,
@@ -1542,7 +1542,9 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     const b = book!;
     const el = h("div", "pn");
     const head = h("div", "pn-h");
-    const lnk = h("button", "lnk", `${ICON.home}<span>${t().library}</span>`);
+    // the cottage alone, no word beside it (Marcos, 3 Dec: "the icon for the library lives alone no text"); the word is its label for a screen reader
+    const lnk = h("button", "lnk", ICON.home);
+    lnk.setAttribute("aria-label", t().library);
     lnk.onclick = () => closeBook();
     head.append(h("div", "toc-book", b.title), lnk);
     el.appendChild(head);
