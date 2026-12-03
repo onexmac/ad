@@ -609,7 +609,7 @@ export function HoldImage({
             position: "absolute",
             inset: 0,
             overflow: "hidden",
-            background: empty ? "var(--rule-soft)" : "var(--ink)",
+            background: empty ? "var(--rule-soft)" : "var(--slot, var(--ink))",
             transition: "background-color 200ms ease-out",
           }}
         >

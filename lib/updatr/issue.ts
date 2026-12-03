@@ -10,6 +10,10 @@ import { daysFrom } from "./format";
  * (the cover, the feature, the dossier, the pair, Latest, a spotlight, the
  * duo, the mosaic, or the reader's own strip); briefs are only what has no
  * picture, four at most. The rest is in the archive.
+ *
+ * Trailers is an index too: every story with a video, shown by the video's
+ * still (another picture than its own, so nothing repeats). A story whose
+ * only picture is that still is shown there and nowhere else.
  */
 export type Issue = {
   cover?: Item;
@@ -23,6 +27,8 @@ export type Issue = {
   duo: Item[];
   /** One tall picture and two squares. */
   mosaic: Item[];
+  /** Stories with a video (a trailer or a Short), shown by the video's still. */
+  trailers: Item[];
   /** What the reader's taste picked (suggestions), on a strip of big cards. */
   forYou: Item[];
   next?: Item;
@@ -33,14 +39,19 @@ export type Issue = {
 
 const byNewest = (a: Item, b: Item) => (b.date ?? "").localeCompare(a.date ?? "");
 const MAX_BRIEFS = 4;
+const MAX_TRAILERS = 6;
 
-export function buildIssue(items: Item[], franchises: Franchise[]): Issue {
+/** The picture a story is shown by on the Trailers page: its video's still, else its own. */
+export const stillOf = (i: Item) => i.video?.thumb ?? i.image;
+
+/** `reserved`: pictures already on the page elsewhere (the posters at the top), so no entry repeats one. */
+export function buildIssue(items: Item[], franchises: Franchise[], reserved: string[] = []): Issue {
   const all = [...items].sort(byNewest);
   const pool = all;
   const used = new Set<string>();
   // Pictures already on a page: sources often share one share image (a
   // studio's news pages, say), and the issue never shows a picture twice.
-  const shown = new Set<string>();
+  const shown = new Set<string>(reserved);
   const take = (i?: Item) => {
     if (i) {
       used.add(i.id);
@@ -82,6 +93,19 @@ export function buildIssue(items: Item[], franchises: Franchise[]): Issue {
 
   // Feature: the newest collab outside the dossier, else the newest story left.
   const feature = take(free((i) => i.kind === "collab" && leading(i))[0] ?? free(leading)[0]);
+
+  // Trailers: every story with a video and a still to show it by, the week's
+  // own first. The still is a picture on the page, so it counts as shown; a
+  // story with no other picture is taken here, so it never repeats it.
+  const trailers: Item[] = [];
+  for (const i of [...pool.filter((x) => !!x.video && !x.suggested), ...pool.filter((x) => !!x.video && !!x.suggested)]) {
+    if (trailers.length >= MAX_TRAILERS) break;
+    const still = stillOf(i);
+    if (i.mock || !still || shown.has(still)) continue;
+    trailers.push(i);
+    shown.add(still);
+    if (!used.has(i.id) && (!i.image || i.image === still)) take(i);
+  }
 
   // The reader's own strip: the suggestions with a picture, best first.
   const forYou = pick((i) => pictured(i) && !!i.suggested, 8);
@@ -133,6 +157,7 @@ export function buildIssue(items: Item[], franchises: Franchise[]): Issue {
     spotlight,
     duo: duo.length === 2 ? duo : [],
     mosaic: mosaic.length === 3 ? mosaic : [],
+    trailers,
     forYou,
     next,
     coming,

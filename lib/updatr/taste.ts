@@ -3,6 +3,8 @@
 import { useSyncExternalStore } from "react";
 import { kindLabel, type Item, type Kind } from "@/data/updatr/types";
 import franchiseList from "@/data/updatr/franchises.json";
+import { localChange } from "./changed";
+import type { Mark, Source } from "./syncState";
 
 /*
  * Taste: what the reader likes, learned on this device. The same model as
@@ -17,8 +19,9 @@ import franchiseList from "@/data/updatr/franchises.json";
  * like, plus a bonus for what the model has not seen yet, so it keeps
  * exploring instead of narrowing to one game.
  *
- * Kept in localStorage for now (one device). The log is plain data, so a
- * server can take it over later without changing the model.
+ * Kept in localStorage, and shared between the reader's devices through the
+ * server (lib/updatr/sync.ts): the log is plain data, and a verdict taken
+ * back leaves a mark with its time so the taking back travels too.
  */
 
 const KEY = "updatr.taste.v1";
@@ -27,8 +30,11 @@ const MAX_EVENTS = 2000;
 
 export type Verdict = "like" | "dislike";
 
-type Event = { id: string; at: number; label: 0 | 1; weight: number; source: "verdict" | "follow" | "read"; features: string[] };
-type State = { events: Event[] };
+type Event = { id: string; at: number; label: 0 | 1; weight: number; source: Source; features: string[] };
+/** `gone`: when an entry of the log was taken back, by "<id>|<source>". */
+type State = { events: Event[]; gone?: Record<string, number> };
+const MAX_GONE = 1000;
+const keyOf = (id: string, source: Source) => `${id}|${source}`;
 
 const names = Object.fromEntries((franchiseList as { id: string; name: string }[]).map((f) => [f.id, f.name]));
 
@@ -44,7 +50,7 @@ const plain = (s: string) =>
   s
     .toLowerCase()
     .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "");
+    .replace(/[\u0300-\u036f]/g, "");
 
 /** Content words of a title, cut to a crude stem so "skins" and "skin" meet. */
 function words(text: string): string[] {
@@ -158,7 +164,11 @@ function load(): State {
 }
 
 function save(next: State) {
-  state = { events: next.events.slice(-MAX_EVENTS) };
+  const gone = Object.entries(next.gone ?? {});
+  state = {
+    events: next.events.slice(-MAX_EVENTS),
+    gone: Object.fromEntries(gone.length > MAX_GONE ? gone.sort((a, b) => b[1] - a[1]).slice(0, MAX_GONE) : gone),
+  };
   try {
     window.localStorage.setItem(KEY, JSON.stringify(state));
   } catch {}
@@ -181,16 +191,54 @@ function subscribe(l: () => void) {
 
 /** Sets (or, with null, takes back) the reader's verdict on an entry. */
 export function setVerdict(item: Item, verdict: Verdict | null) {
-  const events = load().events.filter((e) => !(e.id === item.id && e.source === "verdict"));
-  if (verdict) events.push({ id: item.id, at: Date.now(), label: verdict === "like" ? 1 : 0, weight: 1, source: "verdict", features: featuresOf(item) });
-  save({ events });
+  put(item, "verdict", verdict ? { label: verdict === "like" ? 1 : 0, weight: 1 } : null);
+}
+
+/** Writes (or, with null, takes back) one entry of the log, and tells the sync a change was made here. */
+function put(item: Item, source: Source, what: { label: 0 | 1; weight: number } | null) {
+  const st = load();
+  const key = keyOf(item.id, source);
+  const had = st.events.some((e) => e.id === item.id && e.source === source);
+  if (!what && !had) return;
+  const events = st.events.filter((e) => !(e.id === item.id && e.source === source));
+  const gone = { ...st.gone };
+  if (what) {
+    events.push({ id: item.id, at: Date.now(), ...what, source, features: featuresOf(item) });
+    delete gone[key];
+  } else gone[key] = Date.now();
+  save({ events, gone });
+  localChange();
 }
 
 /** A weaker signal: a followed entry (0.6), or one read for a while (0.3). Once per entry. */
 export function nudge(item: Item, source: "follow" | "read", on: boolean) {
-  const events = load().events.filter((e) => !(e.id === item.id && e.source === source));
-  if (on) events.push({ id: item.id, at: Date.now(), label: 1, weight: source === "follow" ? 0.6 : 0.3, source, features: featuresOf(item) });
-  save({ events });
+  // Read once is read: the same entry read again says nothing new.
+  if (on && source === "read" && load().events.some((e) => e.id === item.id && e.source === "read")) return;
+  put(item, source, on ? { label: 1, weight: source === "follow" ? 0.6 : 0.3 } : null);
+}
+
+/* ---------- for the sync ---------- */
+
+/** The log as the devices share it (lib/updatr/syncState.ts). */
+export function tasteMarks(): Record<string, Mark> {
+  const st = load();
+  const out: Record<string, Mark> = {};
+  for (const [k, at] of Object.entries(st.gone ?? {})) out[k] = { at, gone: true };
+  for (const e of st.events) out[keyOf(e.id, e.source)] = { at: e.at, label: e.label, weight: e.weight, features: e.features };
+  return out;
+}
+
+/** Takes the shared log as this device's own (what the server and this device agreed on). */
+export function setTasteMarks(marks: Record<string, Mark>) {
+  const events: Event[] = [];
+  const gone: Record<string, number> = {};
+  for (const [k, m] of Object.entries(marks)) {
+    const cut = k.lastIndexOf("|");
+    if (m.gone) gone[k] = m.at;
+    else events.push({ id: k.slice(0, cut), source: k.slice(cut + 1) as Source, at: m.at, label: m.label, weight: m.weight, features: m.features });
+  }
+  // The model reads the log oldest to newest.
+  save({ events: events.sort((a, b) => a.at - b.at), gone });
 }
 
 export function verdictOf(id: string): Verdict | null {
@@ -224,6 +272,16 @@ export function markSeen(id: string) {
   s.add(id);
   try {
     window.localStorage.setItem(SEEN_KEY, JSON.stringify([...s].slice(-1500)));
+  } catch {}
+  localChange();
+}
+
+/** For the sync: what was opened, oldest first; and taking the shared list as this device's own. */
+export const seenList = () => [...seenSet()];
+export function setSeen(ids: string[]) {
+  seenIds = new Set(ids.slice(-1500));
+  try {
+    window.localStorage.setItem(SEEN_KEY, JSON.stringify([...seenIds]));
   } catch {}
 }
 

@@ -72,7 +72,14 @@
       ],
       "source": "HoYoverse",
       "url": "https://zenless.hoyoverse.com/en-us/news/167559",
-      "image": "https://clan.akamai.steamstatic.com/images/46096005/b0ad9d562ae08b67dee2750b1abb0c0b615f733d.png"
+      "image": "https://clan.akamai.steamstatic.com/images/46096005/b0ad9d562ae08b67dee2750b1abb0c0b615f733d.png",
+      "video": {
+        "id": "vqBMHTrV6t8",
+        "kind": "short",
+        "title": "Zenless Zone Zero Version 3.4 \"The Finality of the Day\" Is Now Live!",
+        "by": "Zenless Zone Zero",
+        "thumb": "https://i.ytimg.com/vi/vqBMHTrV6t8/oar2.jpg"
+      }
     },
     {
       "id": "sb-bayonetta-costumes",
@@ -93,7 +100,14 @@
       ],
       "source": "Siliconera",
       "url": "https://www.siliconera.com/stellar-blade-bayonetta-crossover-costumes-released/",
-      "image": "https://www.siliconera.com/wp-content/uploads/2026/11/stellar-blade-secret-bayonetta-costume-revealed.jpg"
+      "image": "https://www.siliconera.com/wp-content/uploads/2026/11/stellar-blade-secret-bayonetta-costume-revealed.jpg",
+      "video": {
+        "id": "AToyS3S0SBs",
+        "kind": "video",
+        "title": "Stellar Blade - Official Bayonetta Collaboration Trailer",
+        "by": "GameTrailers",
+        "thumb": "https://i.ytimg.com/vi/AToyS3S0SBs/maxresdefault.jpg"
+      }
     },
     {
       "id": "zzz-3-5-agents",
@@ -119,5 +133,59 @@
       "image": "https://gamespace.com/wp-content/uploads/2026/11/Zenless-Zone-Zero-Announced-Two-New-Characters-Cecilia-Hugie.jpg"
     }
   ],
-  "suggestions": []
+  "suggestions": [],
+  "next": [
+    {
+      "franchise": "zzz",
+      "label": "Version 3.5",
+      "name": "Cecilia & Hugie",
+      "state": "expected",
+      "at": "2027-01-13",
+      "now": "3.4 is live",
+      "source": "Dot Esports and UpdateCountdown (estimates)",
+      "url": "https://dotesports.com/zzz/news/cecilia-hugie-3-5",
+      "image": "https://gamespace.com/wp-content/uploads/2026/11/Zenless-Zone-Zero-Announced-Two-New-Characters-Cecilia-Hugie.jpg"
+    },
+    {
+      "franchise": "cod",
+      "label": "Season 2",
+      "name": "Ranked Play",
+      "state": "expected",
+      "window": "Late January",
+      "now": "S1 Reloaded live",
+      "source": "Timesaver (a projection; Activision has not dated it)",
+      "url": "https://timesaver.gg/blog/warzone-season-2-release-date",
+      "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/mw4/meta/MW4_LP_Meta.webp"
+    },
+    {
+      "franchise": "descendant",
+      "label": "Colosseum",
+      "name": "A PvEvP mode, the December update",
+      "state": "expected",
+      "window": "December",
+      "now": "S4, Ep. 2 is live",
+      "source": "KeenGamer roadmap (a month, no day)",
+      "url": "https://www.keengamer.com/articles/guides/the-first-descendant-2026-roadmap-july-december-updates/",
+      "image": "https://clan.akamai.steamstatic.com/images/42627465/a7addca602506ab5fcf1f4034e1409698eb42b7f.png"
+    },
+    {
+      "franchise": "finals",
+      "label": "Season 13",
+      "state": "tba",
+      "now": "Season 12, PRIME TIME",
+      "source": "Embark Studios",
+      "url": "https://www.reachthefinals.com/",
+      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2073850/library_600x900_2x.jpg"
+    },
+    {
+      "franchise": "stellar",
+      "label": "Blood Rain",
+      "name": "The sequel",
+      "state": "tba",
+      "now": "Bayonetta outfits",
+      "source": "HappyGamer",
+      "url": "https://happygamer.com/shift-up-handmade-from-start-to-finish-ai-policy-177052/",
+      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3489700/library_600x900_2x.jpg"
+    }
+  ]
 }

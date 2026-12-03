@@ -21,6 +21,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { Brief, Edition, store, tidy } from "./schema.mjs";
 import { shareImage } from "../noticss/shots.mjs";
+import { checkVideo } from "./video.mjs";
+import { readerTaste } from "./reader.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const DATA = path.join(ROOT, "data/updatr");
@@ -124,11 +126,67 @@ async function attachShots(entries) {
   return out;
 }
 
+/**
+ * Each entry's video, checked against YouTube: a URL becomes what YouTube says
+ * it is (id, video or Short, title, channel, a still), or is dropped. An entry
+ * with a video and no photo takes the video's still as its picture.
+ */
+async function attachVideos(entries) {
+  const urls = [...new Set(entries.map((e) => e.video).filter((v) => typeof v === "string"))];
+  const checked = new Map(await Promise.all(urls.map(async (u) => [u, await checkVideo(u)])));
+  let kept = 0;
+  const out = entries.map((e) => {
+    if (typeof e.video !== "string") return e;
+    const video = checked.get(e.video);
+    const rest = { ...e };
+    delete rest.video;
+    if (!video) return rest;
+    kept++;
+    return { ...rest, video, image: rest.image ?? video.thumb ?? null };
+  });
+  if (urls.length) console.log(`videos: ${kept} of ${urls.length} check out on YouTube`);
+  return out;
+}
+
+/**
+ * The posters at the top: today's word on each game's next season or update
+ * over the edition's, game by game (a game the research said nothing about
+ * keeps its poster). A poster keeps its picture while its season stays the
+ * same; a new one takes the share image of its page or of its other pages,
+ * never one an entry already shows, and else keeps the game's last picture.
+ */
+async function nextUp(fresh, old, entries) {
+  const before = new Map(old.map((n) => [n.franchise, n]));
+  const inUse = new Set(entries.map((e) => e.image).filter(Boolean));
+  const out = new Map(before);
+  for (const n of fresh) {
+    const prev = before.get(n.franchise);
+    let image = prev && prev.label === n.label ? prev.image : undefined;
+    if (!image) {
+      for (const u of [n.url, ...n.also].filter(Boolean)) {
+        const im = await shareImage(u);
+        if (im && !inUse.has(im) && !/logo|favicon|placeholder/i.test(im)) {
+          image = im;
+          break;
+        }
+      }
+    }
+    image ??= prev?.image;
+    const stored = { franchise: n.franchise, label: n.label, state: n.state, source: n.source };
+    for (const k of ["name", "at", "window", "now", "url"]) if (n[k]) stored[k] = n[k];
+    if (image) stored.image = image;
+    out.set(n.franchise, stored);
+  }
+  const list = [...out.values()];
+  console.log(`next up: ${list.map((n) => `${n.franchise} ${n.label} (${n.state}${n.at ? ` ${n.at}` : n.window ? ` ${n.window}` : ""})`).join("; ") || "none"}`);
+  return list;
+}
+
 /** New entries over old ones by id (a photo already found is kept), newest first. */
 function merge(old, fresh, cap = Infinity) {
   const prev = new Map(old.map((e) => [e.id, e]));
   const ids = new Set(fresh.map((e) => e.id));
-  const merged = fresh.map((e) => ({ ...e, image: e.image ?? prev.get(e.id)?.image ?? null }));
+  const merged = fresh.map((e) => ({ ...e, image: e.image ?? prev.get(e.id)?.image ?? null, video: e.video ?? prev.get(e.id)?.video ?? null }));
   return [...merged, ...old.filter((e) => !ids.has(e.id))].slice(0, cap);
 }
 
@@ -162,7 +220,12 @@ async function main() {
     const raw = JSON.parse(await fs.readFile(path.resolve(from), "utf8"));
     // Briefs written before these fields existed.
     raw.pictures ??= [];
-    for (const e of [...raw.items, ...raw.suggestions]) e.also ??= [];
+    raw.next ??= [];
+    for (const n of raw.next) n.also ??= [];
+    for (const e of [...raw.items, ...raw.suggestions]) {
+      e.also ??= [];
+      e.video ??= null;
+    }
     brief = Brief.parse(raw);
   } else {
     if (!process.env.ANTHROPIC_API_KEY && !process.env.ANTHROPIC_AUTH_TOKEN) {
@@ -170,7 +233,9 @@ async function main() {
       return;
     }
     const { generate } = await import("./generate.mjs");
-    brief = await generate({ date, label, days, known, bare });
+    // First thing: the run's token is only good for a few minutes.
+    const taste = await readerTaste(before.map((e) => e.raw));
+    brief = await generate({ date, label, days, known, bare, taste });
   }
 
   const { brief: clean, problems } = tidy(brief);
@@ -187,7 +252,8 @@ async function main() {
   const items = withPages(merge(current?.items ?? [], withOld(clean.items).map(store)));
   const itemIds = new Set(items.map((e) => e.id));
   const suggestions = withPages(merge(current?.suggestions ?? [], withOld(clean.suggestions).map(store), POOL).filter((e) => !itemIds.has(e.id)));
-  const shot = await attachShots([...items, ...suggestions]);
+  const shot = await attachShots(await attachVideos([...items, ...suggestions]));
+  const next = await nextUp(clean.next, current?.next ?? previous?.next ?? [], shot);
 
   const edition = Edition.parse({
     schemaVersion: 1,
@@ -198,6 +264,7 @@ async function main() {
     isSample: false,
     items: shot.slice(0, items.length).map(store),
     suggestions: shot.slice(items.length).map(store),
+    next,
   });
   await fs.writeFile(path.join(DATA, file), JSON.stringify(edition, null, 2) + "\n");
   console.log(

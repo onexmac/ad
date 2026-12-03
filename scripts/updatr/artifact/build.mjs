@@ -3,12 +3,16 @@
 // images downloaded and resized next to it (artifacts can't hotlink images).
 //
 //   npm i --no-save esbuild@0.24.2      (once per session)
-//   node scripts/updatr/artifact/build.mjs <outDir>
+//   node scripts/updatr/artifact/build.mjs <outDir> [eva00|eva01|eva02]
 //
-// Then publish <outDir>/updatr.html with the files in <outDir>/img/.
+// Then publish <outDir>/updatr.html (or updatr-<lab>.html) with the files in
+// <outDir>/img/. A lab (lib/updatr/lab.ts) is the whole app in another look:
+// eva00 the app's own, eva01 the workshop (two looks and demo dates on a
+// bench), eva02 black, white and one red.
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import * as esbuild from "esbuild";
 import postcss from "postcss";
 import tailwind from "@tailwindcss/postcss";
@@ -16,6 +20,16 @@ import tailwind from "@tailwindcss/postcss";
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../../..");
 const HERE = path.join(ROOT, "scripts/updatr/artifact");
 const OUT = path.resolve(process.argv[2] ?? "updatr-artifact");
+const LAB = process.argv[3] ?? "";
+if (LAB && !["eva00", "eva01", "eva02"].includes(LAB)) {
+  console.error(`no lab called ${LAB}: eva00, eva01 or eva02`);
+  process.exit(1);
+}
+const NAME = LAB ? `updatr-${LAB}.html` : "updatr.html";
+// The look a lab opens in (lib/updatr/lab.ts), set before the first paint, and its ground for the viewer's bars.
+const LOOK = { eva01: "polymer", eva02: "noir" }[LAB] ?? "paper";
+const GROUND = { paper: "#edebe6", noir: "#0c0c0c", polymer: "#f2f3f1" }[LOOK];
+const TITLE = LAB ? `Updatr ${LAB}` : "Updatr";
 fs.mkdirSync(path.join(OUT, "img"), { recursive: true });
 
 // 1. Images: download every hotlinked image, resize to 1200px (needs ImageMagick or python3+Pillow).
@@ -24,13 +38,15 @@ const urls = [
   ...new Set(
     editionFiles.flatMap((f) => {
       const ed = JSON.parse(fs.readFileSync(path.join(ROOT, "data/updatr", f), "utf8"));
-      return [...ed.items, ...ed.suggestions].map((e) => e.image).filter(Boolean);
+      // Every picture a page shows: an entry's own, a poster's, and a video's still.
+      return [...ed.items, ...ed.suggestions, ...(ed.next ?? [])].flatMap((e) => [e.image, e.video?.thumb]).filter(Boolean);
     }),
   ),
 ];
 const map = {};
-urls.forEach((u, n) => {
-  const file = `img/${String(n).padStart(2, "0")}.jpg`;
+urls.forEach((u) => {
+  // Named by its address, so a new picture never renames the ones already published.
+  const file = `img/${createHash("sha1").update(u).digest("hex").slice(0, 10)}.jpg`;
   try {
     execFileSync("python3", [
       "-c",
@@ -55,7 +71,7 @@ const js = await esbuild.build({
   format: "iife",
   target: "es2020",
   jsx: "automatic",
-  define: { "process.env.NODE_ENV": '"production"' },
+  define: { "process.env.NODE_ENV": '"production"', ...(LAB ? { __UPDATR_LAB__: JSON.stringify(LAB) } : {}) },
   alias: { "next/link": path.join(HERE, "link.tsx"), "@": ROOT, "updatr-images": imagesJson },
   nodePaths: [path.join(ROOT, "node_modules")],
 });
@@ -65,18 +81,20 @@ const cssIn = `@import "${path.join(ROOT, "app/(updatr)/kit/updatr/globals.css")
 const css = (await postcss([tailwind({ base: ROOT })]).process(cssIn, { from: path.join(HERE, "style.css") })).css;
 
 // 4. Page.
-const page = `<title>Updatr</title>
-<meta name="theme-color" content="#edebe6">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+const page = `<meta charset="utf-8">
+<title>${TITLE}</title>
+<meta name="theme-color" content="${GROUND}">
+<script>document.documentElement.dataset.theme=${JSON.stringify(LOOK)}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Anton&family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Michroma&family=Chakra+Petch:wght@600;700&display=swap">
 <style>
 :root { color-scheme: light; }
-html, body { background: #edebe6; color: #0b0b0b; }
+html, body { background: ${GROUND}; }
 body { margin: 0; }
 ${css.replace(/<\/style/g, "<\\/style")}
-:root { --font-geist-sans: "Geist", "Helvetica Neue", Arial, sans-serif; --font-geist-mono: "Geist Mono", ui-monospace, monospace; }
+:root { --font-geist-sans: "Geist", "Helvetica Neue", Arial, sans-serif; --font-geist-mono: "Geist Mono", ui-monospace, monospace; --font-anton: "Anton", Impact, sans-serif; --font-archivo: "Archivo", "Helvetica Neue", sans-serif; --font-michroma: "Michroma", sans-serif; --font-chakra: "Chakra Petch", sans-serif; }
 </style>
 <div id="root" data-app></div>
 <script>${js.outputFiles[0].text.replace(/<\/script/g, "<\\/script")}</script>
 `;
-fs.writeFileSync(path.join(OUT, "updatr.html"), page);
-console.log(`ok: ${path.join(OUT, "updatr.html")} + ${Object.keys(map).length} images`);
+fs.writeFileSync(path.join(OUT, NAME), page);
+console.log(`ok: ${path.join(OUT, NAME)} + ${Object.keys(map).length} images`);

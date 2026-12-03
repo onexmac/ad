@@ -12,6 +12,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { parseYouTube } from "./video.mjs";
 import { z } from "zod";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
@@ -40,6 +41,40 @@ export const Entry = z.object({
   /** Other pages on the same story: where a picture is looked for when the source has none. */
   also: z.array(z.string()),
   image: z.string().nullable(),
+  /** The story's video on YouTube (its URL), when the notes have one. */
+  video: z.string().nullable(),
+});
+
+/** The followed games (the posters at the top are theirs; film, books, TV and the radar have none). */
+export const GAMES = FRANCHISES.filter((f) => !["film", "books", "tv", "radar"].includes(f.id)).map((f) => f.id);
+
+/** A game's next season or major update, as the model writes it. */
+export const NextModel = z.object({
+  franchise: z.enum(GAMES),
+  label: z.string(),
+  name: z.string().nullable(),
+  state: z.enum(["dated", "expected", "tba"]),
+  /** YYYY-MM-DD as announced, or an ISO instant in UTC when a source gives the time. */
+  at: z.string().nullable(),
+  window: z.string().nullable(),
+  now: z.string().nullable(),
+  source: z.string(),
+  url: z.string().nullable(),
+  also: z.array(z.string()),
+});
+
+/** As stored in the edition (the app's NextUp). */
+export const StoredNext = z.object({
+  franchise: z.string(),
+  label: z.string(),
+  name: z.string().optional(),
+  state: z.enum(["dated", "expected", "tba"]),
+  at: z.string().optional(),
+  window: z.string().optional(),
+  now: z.string().optional(),
+  source: z.string(),
+  url: z.string().optional(),
+  image: z.string().optional(),
 });
 
 /**
@@ -51,6 +86,7 @@ export const Brief = z.object({
   items: z.array(Entry),
   suggestions: z.array(Entry),
   pictures: z.array(z.object({ id: z.string(), also: z.array(z.string()) })),
+  next: z.array(NextModel),
 });
 
 /** An entry as stored: empty fields left out, the app's Item shape. */
@@ -69,6 +105,10 @@ export const Stored = z.object({
   source: z.string(),
   url: z.string().optional(),
   image: z.string().optional(),
+  /** Checked against YouTube (scripts/updatr/video.mjs). */
+  video: z
+    .object({ id: z.string(), kind: z.enum(["video", "short"]), title: z.string().optional(), by: z.string().optional(), thumb: z.string().optional() })
+    .optional(),
   mock: z.boolean().optional(),
 });
 
@@ -83,6 +123,7 @@ export const Edition = z.object({
   isSample: z.boolean(),
   items: z.array(Stored),
   suggestions: z.array(Stored),
+  next: z.array(StoredNext).optional(),
 });
 
 const slug = (s) =>
@@ -97,7 +138,7 @@ const slug = (s) =>
 /** Model entry → stored entry (nulls dropped). */
 export function store(e) {
   const out = { ...e };
-  for (const k of ["when", "url", "image"]) if (out[k] == null) delete out[k];
+  for (const k of ["when", "url", "image", "video"]) if (out[k] == null) delete out[k];
   if (!out.tags?.length) delete out.tags;
   // Kept for the picture search, then left out of the file (Stored has no such field).
   if (!out.also?.length) delete out.also;
@@ -127,6 +168,8 @@ export function tidy(brief) {
     tags: e.tags.map((t) => t.toLowerCase().trim()).filter(Boolean).slice(0, 3),
     also: [...new Set((e.also ?? []).filter((u) => /^https?:\/\//.test(u) && u !== e.url))].slice(0, 3),
     image: null,
+    // Kept as the URL here; checked against YouTube, and stored as what it is, when the edition is written.
+    video: e.video && parseYouTube(e.video) ? e.video : null,
   });
   // An entry nobody can check is not published: without a source page it is
   // dropped here, so an earlier, sourced version of the same story stays.
@@ -146,5 +189,24 @@ export function tidy(brief) {
   const pictures = (brief.pictures ?? [])
     .map((p) => ({ id: slug(p.id), also: [...new Set(p.also.filter((u) => /^https?:\/\//.test(u)))].slice(0, 3) }))
     .filter((p) => p.also.length);
-  return { brief: { items, suggestions, pictures }, problems };
+  // Posters: one per game, a date only in a form the app reads, and a short "now".
+  const DAY = /^\d{4}-\d{2}-\d{2}$/;
+  const INSTANT = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?Z$/;
+  const seenGame = new Set();
+  const next = (brief.next ?? [])
+    .filter((n) => !seenGame.has(n.franchise) && seenGame.add(n.franchise))
+    .map((n) => {
+      const at = n.at && (DAY.test(n.at) || INSTANT.test(n.at)) ? n.at : null;
+      if (n.at && !at) problems.push(`next ${n.franchise}: unreadable date "${n.at}", dropped`);
+      const state = n.state !== "tba" && !at && !n.window ? "tba" : n.state;
+      return {
+        ...n,
+        state,
+        at,
+        now: n.now ? n.now.slice(0, 28) : null,
+        url: n.url && /^https?:\/\//.test(n.url) ? n.url : null,
+        also: [...new Set(n.also.filter((u) => /^https?:\/\//.test(u)))].slice(0, 3),
+      };
+    });
+  return { brief: { items, suggestions, pictures, next }, problems };
 }
