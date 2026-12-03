@@ -9,6 +9,7 @@ import type { Franchise, Item } from "@/data/updatr/types";
 import { editionKey, notesOf, type Paper } from "@/lib/noticss/editions";
 import { webSource, type PaperSource } from "@/lib/noticss/source";
 import { useReaderSync } from "@/lib/noticss/sync";
+import { crumb, useTelemetry } from "@/lib/noticss/telemetry";
 import { dayMonth, longDate, pad, shortDate, spell, weekday } from "@/lib/noticss/format";
 import { HoldImage, type OpenFrom } from "@/components/updatr/HoldImage";
 import { Detail } from "@/components/updatr/Detail";
@@ -135,6 +136,9 @@ export function IssueA({ paper: first, source = webSource }: { paper: Paper; sou
   const pickRef = useRef("");
   // Likes and topics, in step with the reader's other devices (1.3.0).
   useReaderSync(!!source.live);
+  // What happened before a reload the browser forced (1.3.2).
+  useTelemetry(!!source.live);
+  useEffect(() => crumb(`A · Nº ${ed.number}`), [ed.number]);
   const issue = useMemo(() => compose(ed), [ed]);
   const all = useMemo(() => notesOf(ed), [ed]);
   const opener = useOpener();

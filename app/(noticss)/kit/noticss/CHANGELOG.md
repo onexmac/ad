@@ -29,6 +29,21 @@ Each entry gives the date and time in Costa Rica, the commit, and the pull reque
 
 Open: none on record.
 
+## 1.3.2 · 2026-12-03 07:40
+
+**Claude:** Noticss now keeps a flight recorder. When the phone pulls the plug on the page and Safari opens it again, the next load says so: how long the page ran, whether it was in view, what it was holding and the last things you did. Nothing reloads the page on purpose; now we'll know who did.
+
+Asked by Marcos, 3 Dec: "Something happens that the app self reloads after a while. Feels like it crashes. Do we have telemetry?"
+
+- There was none. Nothing in the app reloads the page: a page that reloads by itself is the browser's doing. iOS ends a tab's process when it uses too much memory, in view or in the background, and Safari opens the page again; no event fires as it goes.
+- So the page keeps a running note in the tab (sessionStorage, which outlives the process): a heartbeat every 5 s while in view, whether it is in view and since when it isn't, how many elements and photos it holds, the memory those photos take decoded (width × height × 4), the most seen, and the last 25 things the reader did (edition, section, the card open, the overview). A page that leaves normally marks the note clean. The next load in the same tab that finds a note not clean reports it as "killed", with all of that, how long it ran and how long it was gone.
+- Errors the page throws and promises that fail are reported as they happen, with their stack, up to five a load.
+- Reports go to `/kit/noticss/telemetry`, kept in Upstash (the newest 500) and in the function's log. No reader id and nothing typed: the device (browser, screen, home-screen app or not), the app's state and the crumbs. Sending is limited per address.
+- Only the Noticss workflow reads them: run it with `report: yes` and it prints them in its log, newest first, and makes no edition. Same GitHub token as 1.2.8; anyone else gets a 401.
+- Off in the artifact, which has no portal to send to.
+- Checked against a stand-in Upstash: a page ended mid-read came back as "killed · in view · ran 10s · back after 4s", with 1217 elements, 38 photos and 94 MB of photo pixels; a normal reload sent nothing; a thrown error came with its stack.
+- What the emulated iPhone showed while looking for it: no leak in the page's own memory (elements, listeners and heap flat over four laps of the ring), but decoded photos at 54 MB on arrival and 80 to 170 MB after visiting sections. That points at iOS ending the tab for memory; the reports will say. ([#408](https://github.com/onexmac/ad/pull/408))
+
 ## 1.3.1 · 2026-12-03 05:28
 
 **Claude:** The paper now reads its readers back. Twice a day, before the desks go out, the pipeline asks the portal what readers have been liking, and the wider net of suggestions leans that way. The front page doesn't budge: the news is the news.

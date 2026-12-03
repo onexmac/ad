@@ -494,6 +494,21 @@ changelog.
   it is the worked case of one element with flapping lines:
   `components/noticss/b/Devices.tsx`.
 
+## When the page reloads by itself (Noticss 1.3.2)
+
+- **The browser did it, not the app.** iOS ends a tab's process when it uses
+  too much memory, in view or not, and Safari opens the page again. No event
+  fires, so nothing can be sent as it goes.
+- **Keep a note the next load can read.** A heartbeat in sessionStorage (it
+  outlives the process): in view or not, elements, photos and their decoded
+  memory (width × height × 4), crumbs of what the reader did. `pagehide` marks
+  it clean; a load that finds it not clean reports "killed".
+  `lib/noticss/telemetry.ts`, posted to `/kit/noticss/telemetry`, read only by
+  the app's workflow with its GitHub token (`report: yes`).
+- **Count photo pixels, not bytes.** A 138 KB JPEG of 1280 × 960 is 5 MB
+  decoded; twenty of them mounted at once is what iOS weighs. Emulation shows
+  the count but not the kill: test the limit on a real phone.
+
 ## vvv: the vintage vignette viewport (`/`, `/ad`, `/kit`)
 
 **vvv** (vintage vignette viewport) is what Marcos calls the page as a rounded

@@ -23,6 +23,9 @@ on:
       publish:
         description: "yes: no new edition; send every edition on disk to the store (the first time, or to mend it)"
         required: false
+      report:
+        description: "yes: no new edition; print what the app reported (pages the browser ended, errors)"
+        required: false
 
 concurrency:
   group: noticss-edition
@@ -65,7 +68,9 @@ jobs:
           SCHEDULE: ${{ github.event.schedule }}
           PHOTOS: ${{ inputs.photos }}
           PUBLISH: ${{ inputs.publish }}
+          REPORT: ${{ inputs.report }}
         run: |
+          if [ "$REPORT" = "yes" ]; then node scripts/noticss/report.mjs; exit 0; fi
           if [ "$PUBLISH" = "yes" ]; then exit 0; fi
           if [ "$PHOTOS" = "yes" ]; then
             node scripts/noticss/edition.mjs --photos
