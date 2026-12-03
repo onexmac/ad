@@ -23,6 +23,7 @@ import { Page, Peek, StackFlow, titleOf, type SectionNext } from "./b/Pages";
 import { RingBlack } from "./b/Ring";
 import { useFollowing } from "@/lib/noticss/following";
 import { useReaderSync } from "@/lib/noticss/sync";
+import { crumb, useTelemetry } from "@/lib/noticss/telemetry";
 import { Bookmark } from "@/components/updatr/Bookmark";
 import {
   BOTTOM,
@@ -97,6 +98,8 @@ export function PaperB({ paper: first, source = webSource }: { paper: Paper; sou
   const following = useFollowing();
   // Likes, topics and order, in step with the reader's other devices (1.3.0).
   useReaderSync(!!source.live);
+  // What happened before a reload the browser forced (1.3.2).
+  useTelemetry(!!source.live);
   const [snap, setSnap] = useState<string[]>(following.ids);
   if (!open && snap !== following.ids) setSnap(following.ids);
   // The reader's taste picks a share of every section. It is read once per
@@ -148,6 +151,9 @@ export function PaperB({ paper: first, source = webSource }: { paper: Paper; sou
     setOverviewState(v);
   };
   const [sec, setSec] = useState(0);
+  // Where the reader is, as one line kept with the telemetry each time it changes.
+  const where = `Nº ${ed.number} · ${sections[sec]?.id ?? sec}${open ? ` · open ${sections[open.sec]?.id ?? open.sec} card ${open.card}` : ""}${overview ? " · overview" : ""}`;
+  useEffect(() => crumb(where), [where]);
   const secRef = useRef(0);
   const secX = useMemo(() => motionValue(0), []);
   // One tray per section, kept across rebuilds of the section list (the
