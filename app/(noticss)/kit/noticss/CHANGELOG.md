@@ -26,8 +26,22 @@ Each entry gives the date and time in Costa Rica, the commit, and the pull reque
 - **1.1.1** Don't leave the loader on the page's own colour when the page changes colour as it wakes: it gets a ground of its own, and its mark and bar fade before the ground does.
 - **1.2.0** Don't turn a sideways gesture into a vertical motion: "a vertical design" is the black's own layout (its content stacked), and the black comes from where the swipe leads; movement follows the finger's axis.
 - **1.2.5** Don't build the way round as a mode laid over the paper: the sections are a ring with no end, and the black between the last section and Titulares is a stop on it like any section, drawn before anyone reaches it, reading the finger's way at every moment.
+- **1.3.4** Don't show a photo at the size its site gives it: a phone keeps every picture on the page decoded at its own size (4 bytes a pixel), whatever size it is shown at, and iOS ends the tab when they add up. Ask for the size it is shown at; count pixels, not bytes.
 
 Open: none on record.
+
+## 1.3.4 · 2026-12-03 08:20
+
+**Claude:** Found the leak, and it was in plain sight: every photo arrived at full size. One section cover was a 5000-pixel original that took 56 MB of the phone's memory to show at the width of a phone. The portal now shrinks each photo to the size it's shown at, once, and the CDN keeps it.
+
+Reported by Marcos, 3 Dec: "Something happens that the app self reloads after a while. Feels like it crashes." Then, at 7:43, a screenshot of Safari: "Ocurrió un problema varias veces en magi0s.vercel.app/kit/noticss".
+
+- **The cause.** That page is Safari giving up after the tab's process ended three times in a row. iOS ends it when the page holds too much memory, and photos are most of it: a phone keeps every picture on the page decoded at its own size, 4 bytes a pixel, whatever size it is shown at. Most news sites give their photos only at full size (1440 to 2400 px wide; wmo.int, 5000), and a card shows them 157 points wide. On the live app, an emulated iPhone 15 Pro held 72 MB of decoded photos on arrival and 262 MB six swipes in, with a single cover at 56 MB; 1.2.7 had only made WordPress, Flickr and Commons photos smaller.
+- **The fix.** The portal makes each photo the size it is shown at: about twice the screen's points over its place, never bigger than the original. A card on the tray, a peek or a tile gets up to 300 × 560 px; an open page or the gallery, 660 × 1240; a section's cover, 1160 × 1100. A 2400 px photo on a card is now 840 px; the 5000 px cover, about 1960. The server sends each edition's photo links through its own resizer (`/kit/noticss/photo`), signed, and the resizer makes only links the portal signed, so it is no open proxy. Vercel's CDN keeps each size once made. Flickr and Wikimedia Commons keep making their own sizes.
+- A photo already no bigger than its place goes out as it came when that is lighter; a site that won't give its photo to the portal sends the browser to the photo itself, as before.
+- **Measured** on the same edition and the same six swipes: decoded photos on arrival 54 → 28 MB; six swipes in, 232 → 125 MB.
+- **What not to do:** don't judge a photo's weight by its file size. A 140 KB JPEG of 1440 × 960 is 5.5 MB on the phone. Count pixels, at the size each place needs.
+- **Still to watch:** each page near the view is also its own layer for the phone's compositor, and those weigh about as much as the photos did. If the page still goes down, 1.3.2's reports will show how much it held and where the reader was.
 
 ## 1.3.2 · 2026-12-03 07:40
 

@@ -508,6 +508,13 @@ changelog.
 - **Count photo pixels, not bytes.** A 138 KB JPEG of 1280 × 960 is 5 MB
   decoded; twenty of them mounted at once is what iOS weighs. Emulation shows
   the count but not the kill: test the limit on a real phone.
+- **Ask for the size each place needs** (Noticss 1.3.4). News sites give
+  photos at full size; the portal makes them the size they are shown at, about
+  2× the points of their place, once, kept by the CDN
+  (`app/(noticss)/kit/noticss/photo/route.ts`, sharp). It only takes links the
+  server signed (`lib/noticss/sign.ts`), so it is no open proxy. A header with
+  a character outside Latin-1 (an arrow) makes `new Response` throw: keep
+  headers ASCII.
 
 ## vvv: the vintage vignette viewport (`/`, `/ad`, `/kit`)
 

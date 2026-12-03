@@ -1,5 +1,6 @@
 "use client";
 
+import { photoAt } from "@/lib/noticss/photo";
 import { useLayoutEffect, useRef, type ReactNode } from "react";
 import { motion, type MotionValue } from "motion/react";
 import { slotName, type Edition } from "@/data/noticss/types";
@@ -166,7 +167,7 @@ function CoverPhoto({ image, photoX, filter }: { image: { src: string; alt: stri
       <ShotGround state={shotState} at="50% 47%" size={0.22} max={104} />
       <motion.img
         ref={shotRef}
-        src={image.src}
+        src={photoAt(image.src, "cover")}
         alt={shotFailed ? "" : image.alt}
         draggable={false}
         onLoad={shotLoad}

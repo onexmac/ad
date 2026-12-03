@@ -1,6 +1,7 @@
 import { kvCachedGet, kvLive } from "@/lib/upstash";
 import { archiveIndex, archiveRaw } from "./archive";
 import { paperFrom, POOL_EDITIONS, storylinesFrom, type Earlier, type EntryRef, type Paper, type RawEdition } from "./editions";
+import { signPhotos } from "./sign";
 
 /*
  * Where the server reads editions (1.2.6). The pipeline publishes each edition
@@ -78,7 +79,8 @@ export async function paperOf(key?: string): Promise<Paper | null> {
   if (at < 0 || !index[at]) return null;
   // The edition and the ones its pool draws from (two more in case one is missing).
   const raws = await rawsOf(index.slice(at, at + 1 + POOL_EDITIONS + 2));
-  return paperFrom(index, (k) => raws.get(k) ?? null, index[at].key);
+  // Its photos through the portal's resizer (lib/noticss/sign.ts, 1.3.4).
+  return signPhotos(paperFrom(index, (k) => raws.get(k) ?? null, index[at].key));
 }
 
 /** Followed storylines' latest versions before an edition. */
@@ -87,5 +89,5 @@ export async function storylinesOf(ids: string[], before: string): Promise<Earli
   const at = index.findIndex((e) => e.key === before);
   if (at < 0 || !ids.length) return {};
   const raws = await rawsOf(index.slice(at + 1, at + 1 + STORYLINE_REACH));
-  return storylinesFrom(index, (k) => raws.get(k) ?? null, ids, before);
+  return signPhotos(storylinesFrom(index, (k) => raws.get(k) ?? null, ids, before));
 }
