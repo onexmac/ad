@@ -33,7 +33,7 @@ The Book of Hunny's text is copied here from `onexmac/magi` (`books_of_hunny/hun
   - Cause: the byline was taken from the book's own signature, "S. S.", which is Sallie's, the narrator's.
   - Don't: sign the book with a character's name. The narrator's initials belong to the text, not to the library card or the quote card.
 
-- The library card's byline reads M. NAVARRO in English and Spanish, and the quote cards of The Book of Hunny end "chapter · M. Navarro" (they had no author before). ([#408](https://github.com/onexmac/ad/pull/408))
+- The library card's byline reads M. NAVARRO in English and Spanish, and the quote cards of The Book of Hunny end "chapter · M. Navarro" (they had no author before). ([#409](https://github.com/onexmac/ad/pull/409))
 
 ## 0.1.2 · 2026-12-03 07:06
 
