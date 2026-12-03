@@ -38,7 +38,7 @@ Open: none on record.
 Found while fixing 1.3.5 (this morning's cover had no weather).
 
 - The pipeline asks Open-Meteo up to three times, 10 and then 20 seconds apart, before it gives up on the weather; the log says why each try failed. The morning editions of 2 and 3 December went out without it ("fetch failed", one try).
-- Shipped in the same push as 1.3.5.
+- Shipped in the same push as 1.3.5. ([#411](https://github.com/onexmac/ad/pull/411))
 
 ## 1.3.5 · 2026-12-03 10:15
 
@@ -50,7 +50,7 @@ Reported by Marcos, 3 Dec: "El main sigue tienendo 3 fechas."
 - Now the line under the masthead is the date. The chip says "Nº 16 · mañana"; only on a short screen, where that line steps aside for the weather, does the chip carry the date ("Nº 16 · 3 dic · mañana"), so there is always exactly one. The line over the masthead is gone.
 - Cards no longer carry the date. A storyline from an earlier edition still says "De la edición del …", and a note shows its date only when it was published on another day than the edition's. "Cifras" no longer repeats the date either.
 - The editions list in the chip's dropdown keeps each edition's date: that is where they tell editions apart.
-- Checked on screens 600, 659 and 852 points tall: one date on the cover at each.
+- Checked on screens 600, 659 and 852 points tall: one date on the cover at each. ([#411](https://github.com/onexmac/ad/pull/411))
 
 ## 1.3.4 · 2026-12-03 08:20
 
