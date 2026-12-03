@@ -17,19 +17,21 @@ const PI = Math.PI;
 /** How far a point of the sheet, `d` past the fold, has come back along the page: 0 where it lies flat. */
 export const pulled = (d: number, r: number) => (d <= 0 ? 0 : d < PI * r ? d - r * Math.sin(d / r) : 2 * d - PI * r);
 
-/** The fold for a turn `u` of the way (0 flat, 1 gone over the binding at the left), on a w × h sheet. `tilt` is the
- *  fold's lean at the start, in radians: it peels from a corner and squares up as it nears the binding. */
+/** The fold for a turn `u` of the way (0 flat, 1 gone over the binding at the top), on a w × h sheet. The page turns
+ *  upward, as a writing pad's does (Marcos, 3 Dec: "Page turn gotta be vertical"): it peels from its foot and goes
+ *  over the head. `tilt` is the fold's lean at the start, in radians, positive when the right-hand corner lifts
+ *  first: it peels from a corner and squares up as it nears the binding. */
 export function foldAt(u: number, tilt: number, w: number, h: number, r: number): Fold {
   const k = Math.min(1, Math.max(0, u));
   const a = tilt * Math.pow(1 - k, 1.3);
-  const nx = Math.cos(a);
-  const ny = Math.sin(a);
-  const far = w * nx + Math.max(0, h * ny); // the fold only touching the sheet's farthest corner
+  const nx = Math.sin(a);
+  const ny = Math.cos(a);
+  const far = h * ny + Math.max(0, w * nx); // the fold only touching the sheet's farthest corner
   return { nx, ny, m: far + (-1.3 * r - far) * k, r };
 }
 
-/** Where the fold crosses the row `y`. */
-export const foldX = (f: Fold, y: number) => (f.m - y * f.ny) / f.nx;
+/** Where the fold crosses the column `x`. */
+export const foldY = (f: Fold, x: number) => (f.m - x * f.nx) / f.ny;
 
 /** A value of u by halving: `more(u)` says whether u has gone far enough. */
 export function solveU(more: (u: number) => boolean) {
@@ -119,7 +121,7 @@ void main() {
     float f = -cos(th);
     c = mix(uRim, uBack, smoothstep(0.0, 0.9, f));
     c += (uLit - uBack) * exp(-pow((th - 0.74 * PI) / 0.34, 2.0));
-    c = mix(c, uDim, 0.35 * clamp((vD - PI * uR) / (uSize.x * 0.9), 0.0, 1.0));
+    c = mix(c, uDim, 0.35 * clamp((vD - PI * uR) / (uSize.y * 0.9), 0.0, 1.0));
     c += (tex - uPaper) * uGhost;
     // the same grain on this side of the paper (the picture's own is on the face, and too faint through it)
     c *= 1.0 - uGrainOn * texture2D(uGrain, vUv * uGrainScale).a;
@@ -156,6 +158,8 @@ void main() {
     float b = (uSize.x - q0.x) / n.x;
     tIn = max(tIn, min(a, b));
     tOut = min(tOut, max(a, b));
+  } else if (q0.x < 0.0 || q0.x > uSize.x) {
+    tOut = -1.0e5;
   }
   if (abs(n.y) > 1.0e-4) {
     float a = (0.0 - q0.y) / n.y;
@@ -182,8 +186,8 @@ void main() {
   gl_FragColor = vec4(0.0, 0.0, 0.0, a);
 }`;
 
-const COLS = 128;
-const ROWS = 40;
+const COLS = 40;
+const ROWS = 160;
 
 type Kit = {
   renderer: Renderer;
@@ -267,7 +271,7 @@ export class PageCurl {
     const shadow = new Program(gl, { vertex: SHADOW_VERT, fragment: SHADOW_FRAG, cullFace: false, depthTest: false, depthWrite: false, transparent: true, uniforms: { uSize: size, uFold: fold, uR: r, uCast: cast } });
     shadow.setBlendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
 
-    // the sheet as a grid: finer across, where it bends
+    // the sheet as a grid: finer down it, where it bends
     const pts = new Float32Array((COLS + 1) * (ROWS + 1) * 2);
     let i = 0;
     for (let y = 0; y <= ROWS; y++)

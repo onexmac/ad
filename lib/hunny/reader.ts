@@ -10,7 +10,7 @@
 import type { Block, Book, Lang, Unit } from "./book";
 import { rubber, Spring, SPRINGS, Tracker } from "./spring";
 import { renderQuote } from "./quote";
-import { foldAt, foldX, PageCurl, pulled, rgb, solveU, type Paper } from "./curl";
+import { foldAt, foldY, PageCurl, pulled, rgb, solveU, type Paper } from "./curl";
 import { paintPage, picturesReady, preloadPictures } from "./snap";
 import { GRAIN, grainTile } from "./grain";
 
@@ -490,7 +490,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
 
   // ---------- three ways through a chapter: scroll, snap, pages ----------
   // Scroll is the plain one. Snap is the same scroll coming to rest a screen at a time. Pages lays the chapter out in
-  // pages and turns them as a book's: each one peels from its outer edge and goes over to the left.
+  // pages and turns them as a writing pad's: each one peels from its foot and goes over the top.
   //
   // All three read the same column of text. `pieces()` measures what must never be cut: each line of each paragraph,
   // each drawing, the heading. A rest in Snap is a piece's top. A page is a run of whole pieces, shown by scrolling
@@ -662,14 +662,14 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   // the turn. The page being left is painted once into a picture (snap.ts) and carried on a sheet of WebGL (curl.ts)
   // while the real text is already the page underneath. The sheet bends as paper does: everything past a fold line
   // is wrapped round a small cylinder, so the lines of text bend with it, go over the top and lie on the back. `u` is
-  // how far the turn has gone: 0 the sheet lying flat, 1 the whole of it gone over the binding at the left.
+  // how far the turn has gone: 0 the sheet lying flat, 1 the whole of it gone over the binding at the top.
   //
   // The pictures are made when a page comes to rest, not when a finger lands: this page (to turn on) and the one
   // before (to turn back to), so the first frame of a turn costs nothing.
   const EDGE_BACK = 28; // the strip at the left that belongs to the swipe back to the shelf, not to a page
   const curlR = () => clamp(scroller.clientWidth * 0.085, 26, 40); // a gentle bend
   let curl: PageCurl | null = null;
-  let tilt = 0.14; // the fold's lean at the start, in radians: the corner nearer the finger lifts first
+  let tilt = 0.14; // the fold's lean at the start, in radians: the foot's corner nearer the finger lifts first
   let flip: { dir: 1 | -1; from: number; to: number; key: string; commit?: boolean } | null = null;
   let paper: Paper | null = null;
   let snapGen = 0;
@@ -809,7 +809,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     if (!key) {
       setPage(to);
       page.animate?.(
-        stillPlease() ? [{ opacity: 0.4 }, { opacity: 1 }] : [{ opacity: 0, transform: `translate3d(${dir * 22}px,0,0)` }, { opacity: 1, transform: "translate3d(0,0,0)" }],
+        stillPlease() ? [{ opacity: 0.4 }, { opacity: 1 }] : [{ opacity: 0, transform: `translate3d(0,${dir * 22}px,0)` }, { opacity: 1, transform: "translate3d(0,0,0)" }],
         { duration: 170, easing: "ease-out" },
       );
       turned(dir);
@@ -852,9 +852,9 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     posT = window.setTimeout(savePos, 300);
     queueSnap();
   }
-  /** The fold's lean for a finger at `y` of the page's height (0 to 1): it peels from the corner on the finger's side. */
-  const tiltAt = (y: number) => {
-    const k = clamp(y * 2 - 1, -1, 1);
+  /** The fold's lean for a finger at `x` of the page's width (0 to 1): it peels from the corner on the finger's side. */
+  const tiltAt = (x: number) => {
+    const k = clamp(x * 2 - 1, -1, 1);
     return (k < 0 ? -1 : 1) * (0.07 + 0.25 * Math.abs(k));
   };
   /** Past the last page is the next chapter; before the first, the end of the one before. */
@@ -862,10 +862,10 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     const n = book && unit ? book.units[book.units.indexOf(unit) + dir] : undefined;
     if (n) go(n, dir, 0, null, dir < 0);
   }
-  function turn(dir: 1 | -1, y = 0.78) {
+  function turn(dir: 1 | -1, x = 0.78) {
     if (going || !book || !unit || S.mode !== "pages") return;
     finishFlip();
-    tilt = tiltAt(y);
+    tilt = tiltAt(x);
     const how = startFlip(pn + dir);
     if (!how) return edge(dir);
     haptic.select();
@@ -1026,19 +1026,19 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       if (turnMoved) return;
       // as in a book: a tap at the right edge turns the page, one at the left turns back; the middle is the dock's
       const r = scroller.getBoundingClientRect();
-      const y = (e.clientY - r.top) / r.height;
       const x = (e.clientX - r.left) / r.width;
-      if (x > 0.7) return turn(1, y);
-      if (x < 0.3) return turn(-1, y);
+      if (x > 0.7) return turn(1, x);
+      if (x < 0.3) return turn(-1, x);
     }
     showDock(dockHidden);
   });
 
   // ---------- pages: the finger turns the page ----------
-  // As a book's: drawn to the left, this page peels from its right edge and the paper's edge stays under the finger;
-  // drawn to the right, the one before comes over from the left, its roll under the finger. (Up and down do the same
-  // two things, for a thumb that scrolls.) Let go past a fifth of the way, or with a flick, and it goes; otherwise
-  // it falls back. The strip at the left edge is the swipe back to the shelf.
+  // As a writing pad's (Marcos, 3 Dec: "Page turn gotta be vertical"): drawn upward, this page peels from its foot
+  // and the paper's edge stays under the finger; drawn downward, the one before comes over from the top, its roll
+  // under the finger. (Left and right do the same two things, for a thumb that swipes.) Let go past a fifth of the
+  // way, or with a flick, and it goes; otherwise it falls back. The strip at the left edge is the swipe back to the
+  // shelf.
   let turnMoved = false;
   {
     let id = -1;
@@ -1047,23 +1047,23 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     let lock: "" | "x" | "y" | "edge" | "plain" | "no" = "";
     let dir: 1 | -1 = 1;
     let reach = 1;
-    let row = 0; // the finger's height on the sheet
+    let col = 0; // the finger's place across the sheet
     const tr = new Tracker();
-    /** How far the turn is for a finger `dx` from where it landed: forward, the paper's edge follows the finger;
+    /** How far the turn is for a finger `dy` from where it landed: forward, the paper's edge follows the finger;
      *  back, the roll does. */
-    const uFor = (dx: number) => {
+    const uFor = (dy: number) => {
       const w = scroller.clientWidth;
       const hh = scroller.clientHeight;
       const r = curlR();
       if (dir > 0) {
-        const want = Math.max(0, -dx);
+        const want = Math.max(0, -dy);
         return solveU((u) => {
           const f = foldAt(u, tilt, w, hh, r);
-          return pulled(w * f.nx + row * f.ny - f.m, r) * f.nx >= want;
+          return pulled(col * f.nx + hh * f.ny - f.m, r) * f.ny >= want;
         });
       }
-      const want = Math.max(0, dx) * 1.15;
-      return solveU((u) => foldX(foldAt(u, tilt, w, hh, r), row) + 1.3 * r <= want);
+      const want = Math.max(0, dy) * 1.15;
+      return solveU((u) => foldY(foldAt(u, tilt, w, hh, r), col) + 1.3 * r <= want);
     };
     scroller.addEventListener("pointerdown", (e) => {
       turnMoved = false;
@@ -1090,10 +1090,10 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
         dir = (across ? dx < 0 : dy < 0) ? 1 : -1;
         turnMoved = true;
         hideSel();
-        row = y0 - sr.top;
-        tilt = tiltAt(row / sr.height);
-        // up and down: forward, the finger's way to the top edge is the whole turn; back, a little over half the height
-        reach = dir > 0 ? Math.max(140, y0 - sr.top) : scroller.clientHeight * 0.55;
+        col = x0 - sr.left;
+        tilt = tiltAt(col / sr.width);
+        // left and right: forward, the finger's way to the left edge is the whole turn; back, a little over half the width
+        reach = dir > 0 ? Math.max(140, x0 - sr.left) : scroller.clientWidth * 0.55;
         if (!curlOn()) lock = "plain";
         else lock = startFlip(pn + dir) === "flip" ? (across ? "x" : "y") : "edge";
         try {
@@ -1101,7 +1101,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
         } catch {}
       }
       if (lock !== "x" && lock !== "y") return;
-      const u = lock === "x" ? uFor(dx) : dir > 0 ? clamp(-dy / reach, 0, 1) : 1 - clamp(dy / reach, 0, 1);
+      const u = lock === "y" ? uFor(dy) : dir > 0 ? clamp(-dx / reach, 0, 1) : 1 - clamp(dx / reach, 0, 1);
       // the turn's own speed for the spring, the finger's for telling a flick
       tr.add(u * 1000, lock === "x" ? dx : dy);
       flipS.jump(u);
