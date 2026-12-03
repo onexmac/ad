@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@import "./looks/hyperion.css";
+@import "./looks/spine.css";
 
 /*
  * Updatr. Technical minimalism: one ground, one ink, hairlines, one accent.
@@ -20,6 +22,9 @@
   /* Over a photograph, whatever the look. */
   --scrim: #0b0b0b;
   --on-scrim: #f5f3ef;
+  /* The dark blue-greys: a raised surface, and a deeper one. */
+  --steel: #2b333d;
+  --steel-deep: #1c2128;
 
   /* Tones. */
   --inv-ground: #0b0b0b;
@@ -68,6 +73,8 @@
   --color-accent: var(--accent);
   --color-scrim: var(--scrim);
   --color-on-scrim: var(--on-scrim);
+  --color-steel: var(--steel);
+  --color-steel-deep: var(--steel-deep);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
@@ -326,6 +333,29 @@ html.updatr-snap.updatr-snap-off {
   line-height: 1.08;
 }
 
+/* One or two briefs on a page take its width, and are set larger. */
+.u-briefs-wide .u-brief-title {
+  font-size: 24px;
+  line-height: 1.08;
+}
+.u-briefs-wide .u-brief-body {
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 1.45;
+  -webkit-line-clamp: 6;
+}
+
+/* A poster's picture inside a paper (components/updatr/looks/kit.tsx): it fills its box, black and white. */
+.paper-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+  filter: grayscale(1) contrast(1.12);
+}
+
 /* Words that each look sets in its own voice. In the app's look they are as
    their own classes say. */
 .u-folio {
@@ -336,27 +366,30 @@ html.updatr-snap.updatr-snap-off {
 }
 
 /* ============================================================
- * eva02 · noir: black, white and one red. Heavy condensed capitals,
- * flat blocks, pictures in black and white.
+ * The labs' looks (lib/updatr/lab.ts): noir, hyperion and spine. One set of
+ * colours for the three and no more: black, white, dark blue-greys and the
+ * red. Pictures are black and white.
  * ============================================================ */
-[data-theme="noir"] {
+[data-theme="noir"],
+[data-theme="hyperion"],
+[data-theme="spine"] {
   --base-ground: #0c0c0c;
-  --base-paper: #191918;
+  --base-paper: #15191e;
   --base-ink: #f2efe8;
   --base-ink-soft: rgba(242, 239, 232, 0.62);
   --base-ink-faint: rgba(242, 239, 232, 0.38);
   --base-rule-soft: rgba(242, 239, 232, 0.2);
   --base-accent: #ff3b1d;
-  --slot: #1d1d1c;
+  --slot: #1a1f25;
   --inv-ground: #e8e4da;
   --inv-paper: #f4f1e9;
   --inv-ink: #0c0c0c;
-  --inv-ink-soft: #5d5a53;
-  --inv-ink-faint: #99958b;
+  --inv-ink-soft: #49525c;
+  --inv-ink-faint: #8a9199;
   --inv-rule-soft: rgba(12, 12, 12, 0.16);
   --inv-accent: #ee3210;
-  --alt-ground: #191918;
-  --alt-paper: #232322;
+  --alt-ground: #1c2128;
+  --alt-paper: #262d36;
   --alt-ink-soft: rgba(242, 239, 232, 0.62);
   --alt-ink-faint: rgba(242, 239, 232, 0.38);
   --acc-ground: #ff3b1d;
@@ -366,8 +399,26 @@ html.updatr-snap.updatr-snap-off {
   --acc-ink-faint: rgba(12, 12, 12, 0.5);
   --acc-rule-soft: rgba(12, 12, 12, 0.3);
   --acc-accent: #f2efe8;
-  --font-display: var(--font-anton);
+  --steel: #2b333d;
+  --steel-deep: #1c2128;
   color-scheme: dark;
+}
+/* In these looks a poster is the UI's own: no game colours. */
+:is([data-theme="noir"], [data-theme="hyperion"], [data-theme="spine"]) .poster[data-brand] {
+  --p-ground: var(--scrim);
+  --p-accent: var(--accent);
+  font-stretch: normal;
+  font-style: normal;
+}
+:is([data-theme="noir"], [data-theme="hyperion"], [data-theme="spine"]) .poster-art {
+  filter: grayscale(1) contrast(1.12);
+}
+
+/* ============================================================
+ * eva00 · noir: heavy condensed capitals and flat blocks.
+ * ============================================================ */
+[data-theme="noir"] {
+  --font-display: var(--font-anton);
 }
 [data-theme="noir"] :is(.u-mast, .u-h, .u-title, .u-sub, .u-num, .u-statement, .u-fig, .u-card) {
   font-family: var(--font-display), Impact, sans-serif;
@@ -411,215 +462,11 @@ html.updatr-snap.updatr-snap-off {
   color: var(--scrim);
 }
 [data-theme="noir"] .poster[data-brand] {
-  --p-ground: var(--scrim);
-  --p-accent: var(--accent);
   --p-font: var(--font-anton);
   --p-label: 13cqw;
   --p-date: 23cqw;
   font-weight: 400;
-  font-stretch: normal;
-  font-style: normal;
 }
 [data-theme="noir"] .poster[data-brand] .poster-text {
   line-height: 0.92;
-}
-[data-theme="noir"] .poster-art {
-  filter: grayscale(1) contrast(1.12);
-}
-
-/* ============================================================
- * eva01 A · polymer: white paper, black ink, no colour. Squared
- * capitals, hairlines, numerals as big as the page; pictures framed.
- * ============================================================ */
-[data-theme="polymer"] {
-  --base-ground: #f2f3f1;
-  --base-paper: #fbfcfa;
-  --base-ink: #111111;
-  --base-ink-soft: #5b5c59;
-  --base-ink-faint: #a1a29e;
-  --base-rule-soft: rgba(17, 17, 17, 0.2);
-  --base-accent: #111111;
-  --slot: #d6d7d3;
-  --inv-ground: #111111;
-  --inv-paper: #1f1f1e;
-  --inv-ink: #f2f3f1;
-  --inv-ink-soft: rgba(242, 243, 241, 0.62);
-  --inv-ink-faint: rgba(242, 243, 241, 0.38);
-  --inv-rule-soft: rgba(242, 243, 241, 0.26);
-  --inv-accent: #f2f3f1;
-  --alt-ground: #c9cac7;
-  --alt-paper: #d6d7d4;
-  --alt-ink-soft: #4a4b48;
-  --alt-ink-faint: #7f807c;
-  --acc-ground: #111111;
-  --acc-paper: #1f1f1e;
-  --acc-ink: #f2f3f1;
-  --acc-ink-soft: rgba(242, 243, 241, 0.62);
-  --acc-ink-faint: rgba(242, 243, 241, 0.38);
-  --acc-rule-soft: rgba(242, 243, 241, 0.26);
-  --acc-accent: #f2f3f1;
-  --font-display: var(--font-chakra);
-}
-[data-theme="polymer"] :is(.u-mast, .u-h, .u-title, .u-sub, .u-num, .u-statement, .u-fig, .u-card) {
-  font-family: var(--font-display), sans-serif;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  text-transform: uppercase;
-}
-[data-theme="polymer"] .u-mast {
-  font-size: min(21.5vw, 112px);
-  line-height: 0.84;
-}
-[data-theme="polymer"] .u-h {
-  font-size: 36px;
-  line-height: 0.96;
-}
-[data-theme="polymer"] .u-title {
-  font-size: 30px;
-  line-height: 1;
-}
-[data-theme="polymer"] .u-sub {
-  font-size: 21px;
-  line-height: 1.04;
-}
-[data-theme="polymer"] .u-statement {
-  font-size: 34px;
-  line-height: 1.02;
-}
-[data-theme="polymer"] .u-card {
-  font-size: 22px;
-  line-height: 1;
-}
-[data-theme="polymer"] .u-issue {
-  font-size: min(32vw, 168px);
-  line-height: 0.78;
-  color: var(--ink);
-}
-[data-theme="polymer"] .u-folio {
-  border-bottom: 1px solid var(--rule);
-  padding-bottom: 7px;
-}
-[data-theme="polymer"] .poster[data-brand] {
-  --p-ground: var(--paper);
-  --p-ink: var(--ink);
-  --p-accent: var(--ink);
-  --p-font: var(--font-chakra);
-  --p-date: 13.5cqw;
-  border: 1px solid var(--rule);
-  font-weight: 700;
-  font-stretch: normal;
-  font-style: normal;
-}
-[data-theme="polymer"] .poster-art {
-  height: 76%;
-  filter: grayscale(1) contrast(1.05);
-}
-[data-theme="polymer"] .poster[data-brand] .poster-text {
-  top: 76%;
-  justify-content: center;
-  gap: 2.4cqw;
-  border-top: 1px solid var(--rule);
-  padding: 0 6cqw;
-  background: var(--paper);
-  line-height: 0.95;
-}
-[data-theme="polymer"] .poster-label {
-  font-family: var(--font-geist-mono), ui-monospace, monospace;
-  font-size: 4.8cqw;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  color: var(--ink-soft);
-}
-
-/* ============================================================
- * eva01 B · hyperion: near black, a wide technical face, one
- * signal green for what is dated.
- * ============================================================ */
-[data-theme="hyperion"] {
-  --base-ground: #0a0b0a;
-  --base-paper: #151715;
-  --base-ink: #e4e7e1;
-  --base-ink-soft: rgba(228, 231, 225, 0.6);
-  --base-ink-faint: rgba(228, 231, 225, 0.36);
-  --base-rule-soft: rgba(228, 231, 225, 0.18);
-  --base-accent: #b6ff1a;
-  --slot: #181a18;
-  --inv-ground: #a3a6a1;
-  --inv-paper: #b4b7b2;
-  --inv-ink: #0a0b0a;
-  --inv-ink-soft: rgba(10, 11, 10, 0.7);
-  --inv-ink-faint: rgba(10, 11, 10, 0.46);
-  --inv-rule-soft: rgba(10, 11, 10, 0.26);
-  --inv-accent: #0a0b0a;
-  --alt-ground: #151715;
-  --alt-paper: #1e211e;
-  --alt-ink-soft: rgba(228, 231, 225, 0.6);
-  --alt-ink-faint: rgba(228, 231, 225, 0.36);
-  --acc-ground: #b6ff1a;
-  --acc-paper: #c8ff52;
-  --acc-ink: #0a0b0a;
-  --acc-ink-soft: rgba(10, 11, 10, 0.72);
-  --acc-ink-faint: rgba(10, 11, 10, 0.5);
-  --acc-rule-soft: rgba(10, 11, 10, 0.3);
-  --acc-accent: #0a0b0a;
-  --font-display: var(--font-michroma);
-  color-scheme: dark;
-}
-[data-theme="hyperion"] :is(.u-mast, .u-h, .u-title, .u-sub, .u-num, .u-statement, .u-fig, .u-card) {
-  font-family: var(--font-display), sans-serif;
-  font-weight: 400;
-  letter-spacing: 0;
-  text-transform: uppercase;
-}
-[data-theme="hyperion"] .u-mast {
-  font-size: min(13.4vw, 70px);
-  line-height: 0.9;
-  color: var(--accent);
-}
-[data-theme="hyperion"] .u-h {
-  font-size: 25px;
-  line-height: 1.05;
-}
-[data-theme="hyperion"] .u-title {
-  font-size: 22px;
-  line-height: 1.14;
-}
-[data-theme="hyperion"] .u-sub {
-  font-size: 16px;
-  line-height: 1.2;
-}
-[data-theme="hyperion"] .u-statement {
-  font-size: 23px;
-  line-height: 1.22;
-}
-[data-theme="hyperion"] .u-fig {
-  font-size: 19px;
-}
-[data-theme="hyperion"] .u-card {
-  font-size: 16px;
-  line-height: 1.15;
-}
-[data-theme="hyperion"] .u-num-xl {
-  font-size: min(34vw, 180px);
-}
-[data-theme="hyperion"] .u-marquee {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: var(--scrim);
-}
-[data-theme="hyperion"] .poster[data-brand] {
-  --p-ground: var(--scrim);
-  --p-accent: var(--accent);
-  --p-font: var(--font-michroma);
-  --p-label: 6.8cqw;
-  --p-date: 10.5cqw;
-  font-weight: 400;
-  font-stretch: normal;
-  font-style: normal;
-}
-[data-theme="hyperion"] .poster[data-brand] .poster-text {
-  line-height: 1.1;
-}
-[data-theme="hyperion"] .poster-art {
-  filter: grayscale(1) contrast(1.1) brightness(0.86);
 }

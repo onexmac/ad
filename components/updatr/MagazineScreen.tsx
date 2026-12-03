@@ -19,7 +19,11 @@ import { PullReadout, ReloadScreen, useBottomPull, useEdgePull } from "./Reload"
 import { ItemLike } from "./ItemLike";
 import { PressLike } from "./PressLike";
 import { Poster, demoNext, orderNext } from "./NextUp";
-import { BENCH, LAB, LEADS, TONES, firstLook, type LeadKind, type Look } from "@/lib/updatr/lab";
+import { LAB, LEADS, TONES, firstLook, type LeadKind } from "@/lib/updatr/lab";
+import type { Ctx, Spec } from "./looks/kit";
+import { NoirDates, NoirNextUp, NoirPapers } from "./looks/noir";
+import { hyperionPages } from "./looks/hyperion";
+import { spinePages } from "./looks/spine";
 import type { NextUp } from "@/data/updatr/types";
 import { catalog, fetchLatest, LATEST_URL, newer, type Edition } from "@/lib/updatr/editions";
 import { markSeen, nudge, pickSuggestions, useFrozenTaste } from "@/lib/updatr/taste";
@@ -250,7 +254,12 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
   // can bring a newer one in from the server without a reload.
   const [eds, setEds] = useState(initial);
   const newest = eds[0];
-  const [view, setView] = useState({ year: newest.year, week: newest.week });
+  const [view, setView] = useState(() => {
+    // A lab's own start: `?week=48` opens on that issue, to check a fuller week.
+    const week = LAB !== "app" && typeof location !== "undefined" ? Number(new URLSearchParams(location.search).get("week")) : 0;
+    const at = (week && initial.find((e) => e.week === week)) || newest;
+    return { year: at.year, week: at.week };
+  });
   const ed = eds.find((e) => e.year === view.year && e.week === view.week) ?? newest;
   const issueNo = ed.week;
   // What the fetch screen is doing: checking the server, or opening a past issue.
@@ -279,9 +288,11 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
   // update (an earlier edition's when the newest has none). Their pictures are
   // kept out of the rest of the issue.
   const posters = useMemo(() => orderNext(eds.find((e) => e.next.length)?.next ?? [], newest.date), [eds, newest.date]);
-  // The look (lib/updatr/lab.ts): the app's own, or a lab's. eva01 switches
-  // its looks, and tries made-up dates, from its bench.
-  const [look, setLook] = useState<Look>(firstLook);
+  // The look (lib/updatr/lab.ts): the app's own, or a lab's. eva01, the
+  // workshop, can try made-up dates on the posters (its colophon).
+  const look = firstLook;
+  // The app's own look keeps its strips; a lab's look reads top to bottom.
+  const vertical = look !== "paper";
   const [demo, setDemo] = useState<NextUp[] | null>(null);
   const shownPosters = demo ?? posters;
   useEffect(() => {
@@ -293,7 +304,10 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
   }, [look]);
   const leads = LEADS[look];
   const pageTone = (id: string) => TONES[look][id.replace(/-\d+$/, "")] ?? "base";
-  const toneOf = (id: string) => (pageTone(id) === "base" ? "" : `tone-${pageTone(id)}`);
+  const toneOf = (p: Spec) => {
+    const tone = p.tone ?? pageTone(p.id);
+    return tone === "base" ? "" : `tone-${tone}`;
+  };
   const issue = useMemo(
     () => buildIssue(items, franchises, posters.map((p) => p.image).filter(Boolean) as string[]),
     [items, franchises, posters],
@@ -382,45 +396,73 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
 
   // The issue as pages, in reading order. Each is one screen; the folio is its
   // place in the issue (the contents and the home square read it from here).
-  type Spec = { id: string; name: string; tab: string; tall?: boolean; className?: string; render: (folio: string) => ReactNode };
   const specs: Spec[] = [];
+  // What every look ends on: Watching, the archive and the colophon.
+  const tail: Spec[] = [];
+  // What a look with pages of its own is handed (components/updatr/looks/kit.tsx).
+  const ctx: Ctx = {
+    issue,
+    items,
+    franchises,
+    byId,
+    posters: shownPosters,
+    issueNo,
+    own: ed.items.length,
+    suggested: suggested.length,
+    worlds,
+    open: (item, key, opts) =>
+      key ? opener.openFromKey(item.id, key, opts?.variant ?? "a", opts?.play ?? false) : opener.open(item.id, undefined, opts?.variant ?? "a", opts?.play ?? false),
+    fly: (item, key, opts) => ({
+      flightKey: key,
+      away: opener.isAway(key),
+      onOpen: (from: OpenFrom) => opener.open(item.id, { key, ...from }, opts?.variant ?? "a", opts?.play ?? false),
+      like: item.mock ? undefined : item,
+    }),
+    away: (key) => opener.isAway(key),
+    cap,
+    toc: () => contents.map((c) => ({ ...c, folio: folioOf[c.anchor] })),
+    go: springScrollTo,
+  };
   const own = ed.items.length;
   const fullBleed = { position: "absolute", inset: 0, height: "100%" } as const;
   // A page whose picture runs to its edges sits on the scrim until the picture is in.
   const onPicture = (kind: LeadKind) => (kind === "scrim" || kind === "panel" || kind === "bar" ? "bg-scrim" : "");
 
-  // 01 Next up: the wordmark, then a poster for each followed game's next
-  // season or update, in that game's own look.
+  // 01 Next up: the wordmark, then each followed game's next season or
+  // update. The issue's date is the edition picker's to say, not the cover's.
   specs.push({
     id: "top",
     name: "Next up",
     tab: "issue",
     render: (folio) => (
-      <div className="flex h-full flex-col">
-        <div className="px-5 pt-[calc(18px+var(--sat))]">
-          <div className="mono flex justify-between text-ink-soft">
+      <div className={`flex h-full flex-col pt-[calc(28px+var(--sat))] ${vertical ? "pb-[92px]" : ""}`}>
+        <div className="px-5">
+          <div className="mono flex items-center justify-between text-ink-soft">
             <span className="flex items-center gap-2">
-              <span className="block h-[8px] w-[8px] bg-ink" />
+              <span className="block h-[8px] w-[8px] bg-accent" />
               Issue {issueNo}
             </span>
-            <span>{dot(SNAPSHOT)}</span>
-            <span>{pad(items.length)} entries</span>
+            <span>{vertical && posters.length ? `Next up — ${pad(posters.length)} games` : `${pad(items.length)} entries`}</span>
           </div>
           <motion.h1
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={springs.settling}
-            className="u-mast mt-3 text-[22vw] font-bold leading-[0.8] tracking-[-0.07em] min-[520px]:text-[112px]"
+            className="u-mast mt-5 text-[22vw] font-bold leading-[0.8] tracking-[-0.07em] min-[520px]:text-[112px]"
           >
             Updatr
           </motion.h1>
         </div>
         {posters.length ? (
-          <>
-            <div className="mt-5 px-5">
-              <Folio n={folio} label="Next up" right={`${pad(posters.length)} games`} />
+          vertical ? (
+            <div className="mt-7 flex min-h-0 flex-1 flex-col">
+              <NoirNextUp posters={shownPosters} byId={byId} />
             </div>
-            <div className="mt-3">
+          ) : (
+            <>
+              <div className="mt-7 px-5 pb-3">
+                <Folio n={folio} label="Next up" right={`${pad(posters.length)} games`} />
+              </div>
               <SnapStrip
                 label="Next up"
                 fraction={0.6}
@@ -429,30 +471,14 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
                   <Poster key={n.franchise} n={n} franchise={byId[n.franchise]} />
                 ))}
               />
-            </div>
-            {LAB === "eva01" ? (
-              <div className="mono mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 px-5 text-[10px]">
-                <span className="text-ink-faint">Bench</span>
-                {BENCH.map((b) => (
-                  <button
-                    key={b.look}
-                    type="button"
-                    onClick={() => setLook(b.look)}
-                    className={look === b.look ? "text-ink underline underline-offset-4" : "text-ink-soft"}
-                  >
-                    {b.label}
-                  </button>
-                ))}
-                <button type="button" onClick={() => setDemo((d) => (d ? null : demoNext(posters, Date.now())))} className={demo ? "text-ink underline underline-offset-4" : "text-ink-soft"}>
-                  Demo dates
-                </button>
-              </div>
-            ) : null}
-          </>
+            </>
+          )
         ) : null}
-        <div className="mt-auto">
-          <Marquee items={issue.coming.map((i) => `${byId[i.franchise]?.code} ${i.title} — ${countdown(i.when!)}`)} />
-        </div>
+        {vertical ? null : (
+          <div className="mt-auto">
+            <Marquee items={issue.coming.map((i) => `${byId[i.franchise]?.code} ${i.title} — ${countdown(i.when!)}`)} />
+          </div>
+        )}
       </div>
     ),
   });
@@ -495,9 +521,9 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
             <span className="mono text-ink-soft">{pad(contents.length)}</span>
           </div>
         </Reveal>
-        <ol>
+        <ol className="flex min-h-0 flex-1 flex-col">
           {contents.map((c, i) => (
-            <Reveal key={c.anchor} delay={i * 0.04} y={14}>
+            <Reveal key={c.anchor} delay={i * 0.04} y={14} className="flex max-h-[52px] min-h-0 flex-1 flex-col">
               <motion.a
                 href={`#${c.anchor}`}
                 whileTap={{ scale: 0.98, x: 4 }}
@@ -507,7 +533,7 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
                   haptic.select();
                   springScrollTo(c.anchor);
                 }}
-                className="grid grid-cols-[44px_84px_1fr] items-baseline gap-2 border-b border-rule-soft py-[10px]"
+                className="grid min-h-0 flex-1 grid-cols-[44px_84px_1fr] items-center gap-2 border-b border-rule-soft"
               >
                 <span className="mono text-accent">P.{folioOf[c.anchor]}</span>
                 <span className="mono text-ink-soft">{c.label}</span>
@@ -527,7 +553,7 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
     tab: "issue",
     render: (folio) => (
       <div className="flex h-full flex-col px-5 pb-[92px] pt-[calc(28px+var(--sat))]">
-        <Folio n={folio} label="Note" right={dot(SNAPSHOT)} />
+        <Folio n={folio} label="Note" right={`Nº${issueNo}`} />
         <div className="my-auto">
           <Reveal>
             <p className="u-statement text-[40px] leading-[1.02] tracking-[-0.04em]">
@@ -659,26 +685,32 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
           <div className="px-5">
             <Folio n={folio} label={`Dossier — ${d.franchise.code}`} right={`${pad(d.items.length)}`} />
           </div>
-          <div className="my-auto">
-            <SnapStrip
-              label={`${d.franchise.name} dossier`}
-                            fraction={0.8}
-              cards={d.items.map((item, i) => (
-                <article key={item.id}>
-                  <div className="relative">
-                    <HoldImage src={item.image} alt={item.title} caption={cap(item)} fallbackTitle={item.title} ratio="4 / 5" {...fly(item, `m-dossier-${item.id}`, "b")} />
-                    <span className="pointer-events-none absolute -bottom-6 right-2 u-num text-[88px] font-bold leading-none tracking-[-0.06em] text-on-scrim mix-blend-difference">
-                      {pad(i + 1)}
-                    </span>
-                  </div>
-                  <p className="mono mt-8 text-ink-soft">
-                    {kindLabel[item.kind]} — {item.when && item.status !== "out" ? countdown(item.when) : dot(item.date)}
-                  </p>
-                  <h3 className="mt-2 line-clamp-2 text-[22px] font-medium leading-[1.08] tracking-[-0.025em]">{item.title}</h3>
-                </article>
-              ))}
-            />
-          </div>
+          {vertical ? (
+            <div className="mt-4 flex min-h-0 flex-1 flex-col">
+              <NoirPapers ctx={ctx} items={d.items} label={`${d.franchise.name} dossier`} keyOf={(item) => `m-dossier-${item.id}`} variant="b" />
+            </div>
+          ) : (
+            <div className="my-auto">
+              <SnapStrip
+                label={`${d.franchise.name} dossier`}
+                              fraction={0.8}
+                cards={d.items.map((item, i) => (
+                  <article key={item.id}>
+                    <div className="relative">
+                      <HoldImage src={item.image} alt={item.title} caption={cap(item)} fallbackTitle={item.title} ratio="4 / 5" {...fly(item, `m-dossier-${item.id}`, "b")} />
+                      <span className="pointer-events-none absolute -bottom-6 right-2 u-num text-[88px] font-bold leading-none tracking-[-0.06em] text-on-scrim mix-blend-difference">
+                        {pad(i + 1)}
+                      </span>
+                    </div>
+                    <p className="mono mt-8 text-ink-soft">
+                      {kindLabel[item.kind]} — {item.when && item.status !== "out" ? countdown(item.when) : dot(item.date)}
+                    </p>
+                    <h3 className="mt-2 line-clamp-2 text-[22px] font-medium leading-[1.08] tracking-[-0.025em]">{item.title}</h3>
+                  </article>
+                ))}
+              />
+            </div>
+          )}
         </div>
       ),
     });
@@ -973,42 +1005,61 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
     });
   });
 
-  // For you: what the reader's taste picked, big, on a dark strip.
-  if (issue.forYou.length) {
+  // For you: what the reader's taste picked, big: on a dark strip in the
+  // app's look, five papers a page in a lab's.
+  const youPages: Item[][] = [];
+  if (!vertical && issue.forYou.length) youPages.push(issue.forYou);
+  else for (let i = 0; i < issue.forYou.length; i += 5) youPages.push(issue.forYou.slice(i, i + 5));
+  youPages.forEach((chunk, pi) => {
     specs.push({
-      id: "for-you",
+      id: pi === 0 ? "for-you" : `for-you-${pi + 1}`,
       name: "For you",
       tab: "latest",
       render: (folio) => (
         <div className="flex h-full flex-col pb-[84px] pt-[calc(28px+var(--sat))]">
           <div className="px-5">
-            <Folio n={folio} label="For you" right={`${pad(issue.forYou.length)} picks`} />
-            <Reveal>
-              <h2 className="u-h mt-4 text-[40px] font-normal uppercase leading-none tracking-[-0.05em]">For you</h2>
-              <p className="mt-2 text-[14px] leading-[1.35] text-ink-soft">Picked from what you like and follow. Hold a picture to say more or less.</p>
-            </Reveal>
+            <Folio n={folio} label="For you" right={youPages.length > 1 ? `${pad(pi * 5 + 1)}–${pad(pi * 5 + chunk.length)} / ${pad(issue.forYou.length)}` : `${pad(issue.forYou.length)} picks`} />
+            {pi === 0 ? (
+              <Reveal>
+                <h2 className="u-h mt-4 text-[40px] font-normal uppercase leading-none tracking-[-0.05em]">For you</h2>
+                <p className="mt-2 text-[14px] leading-[1.35] text-ink-soft">Picked from what you like and follow. Hold a picture to say more or less.</p>
+              </Reveal>
+            ) : null}
           </div>
-          <div className="my-auto">
-            <SnapStrip
-              label="For you"
-                            fraction={0.72}
-              cards={issue.forYou.map((item) => (
-                <article key={item.id}>
-                  <HoldImage src={item.image} alt={item.title} caption={cap(item)} fallbackTitle={item.title} ratio="4 / 5" {...fly(item, `m-you-${item.id}`)} />
-                  <p className="mono mt-3 truncate text-accent">
-                    {item.suggested ? `Suggested${item.suggested.reason ? ` · ${item.suggested.reason}` : ""}` : `Also this week · ${byId[item.franchise]?.code ?? ""}`}
-                  </p>
-                  <button type="button" onClick={() => opener.openFromKey(item.id, `m-you-${item.id}`)} className="mt-1 block text-left">
-                    <span className="line-clamp-2 text-[19px] font-medium leading-[1.1] tracking-[-0.025em]">{item.title}</span>
-                  </button>
-                </article>
-              ))}
-            />
-          </div>
+          {vertical ? (
+            <div className="mt-4 flex min-h-0 flex-1 flex-col">
+              <NoirPapers
+                ctx={ctx}
+                items={chunk}
+                from={pi * 5}
+                label="For you"
+                keyOf={(item) => `m-you-${item.id}`}
+                noteOf={(item) => (item.suggested ? `Suggested${item.suggested.reason ? ` · ${item.suggested.reason}` : ""}` : `Also this week · ${byId[item.franchise]?.code ?? ""}`)}
+              />
+            </div>
+          ) : (
+            <div className="my-auto">
+              <SnapStrip
+                label="For you"
+                              fraction={0.72}
+                cards={issue.forYou.map((item) => (
+                  <article key={item.id}>
+                    <HoldImage src={item.image} alt={item.title} caption={cap(item)} fallbackTitle={item.title} ratio="4 / 5" {...fly(item, `m-you-${item.id}`)} />
+                    <p className="mono mt-3 truncate text-accent">
+                      {item.suggested ? `Suggested${item.suggested.reason ? ` · ${item.suggested.reason}` : ""}` : `Also this week · ${byId[item.franchise]?.code ?? ""}`}
+                    </p>
+                    <button type="button" onClick={() => opener.openFromKey(item.id, `m-you-${item.id}`)} className="mt-1 block text-left">
+                      <span className="line-clamp-2 text-[19px] font-medium leading-[1.1] tracking-[-0.025em]">{item.title}</span>
+                    </button>
+                  </article>
+                ))}
+              />
+            </div>
+          )}
         </div>
       ),
     });
-  }
+  });
 
   // Duo: two big landscape pictures, one to each side.
   if (issue.duo.length === 2) {
@@ -1092,9 +1143,14 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
             <h2 className="u-h text-[40px] font-normal uppercase leading-none tracking-[-0.05em]">Briefs</h2>
             <span className="mono text-ink-soft">{pad(issue.briefs.length)}</span>
           </div>
-          <div className="mt-5 grid min-h-0 flex-1 grid-cols-2 grid-rows-2 gap-x-5 gap-y-4">
+          <div className={`mt-5 grid min-h-0 flex-1 grid-rows-2 gap-x-5 gap-y-4 ${chunk.length > 2 ? "grid-cols-2" : "u-briefs-wide grid-cols-1"}`}>
             {chunk.map((item, i) => (
-              <Grow key={item.id} lag={i % 2} y={12} className={`min-h-0 overflow-hidden ${i % 2 === 0 ? "border-r border-rule-soft pr-5" : ""}`}>
+              <Grow
+                key={item.id}
+                lag={i % 2}
+                y={12}
+                className={`min-h-0 overflow-hidden ${chunk.length <= 2 ? (i === 0 && chunk.length === 2 ? "border-b border-rule-soft pb-4" : "") : i % 2 === 0 ? "border-r border-rule-soft pr-5" : ""}`}
+              >
                 {/* Tap opens it; a long press pops the like fan where the finger is. */}
                 <PressLike item={item} onOpen={() => opener.open(item.id)} className="block w-full text-left">
                   {(verdict) => (
@@ -1104,8 +1160,8 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
                         {item.suggested ? <span className="text-accent"> · Suggested</span> : null}
                         {verdict === "like" ? <span className="text-accent"> · More</span> : verdict === "dislike" ? <span className="text-ink-faint"> · Less</span> : null}
                       </span>
-                      <span className="mt-1 line-clamp-3 text-[16px] font-medium leading-[1.12] tracking-[-0.02em]">{item.title}</span>
-                      <span className="mt-1 line-clamp-5 text-[13px] leading-[1.42] text-ink/75">{item.body[0]}</span>
+                      <span className="u-brief-title mt-1 line-clamp-3 text-[16px] font-medium leading-[1.12] tracking-[-0.02em]">{item.title}</span>
+                      <span className="u-brief-body mt-1 line-clamp-5 text-[13px] leading-[1.42] text-ink/75">{item.body[0]}</span>
                       {item.mock ? <span className="mono mt-1 block text-ink-faint">Sample</span> : null}
                     </>
                   )}
@@ -1136,50 +1192,54 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
       render: (folio) => (
         <div className="flex h-full flex-col pb-[92px] pt-[calc(28px+var(--sat))]">
           <div className="px-5">
-            <Folio n={folio} label="Coming up" right={`${pad(issue.coming.length)} dates`} />
+            <Folio n={folio} label="Coming up" right={vertical && issue.coming.length > 6 ? `06 / ${pad(issue.coming.length)} dates` : `${pad(issue.coming.length)} dates`} />
             <Reveal>
               <h2 className="u-h mt-4 text-[40px] font-normal uppercase leading-none tracking-[-0.05em]">Coming up</h2>
             </Reveal>
           </div>
-          <div className="my-auto">
-            <SnapStrip
-              label="Coming up"
-              fraction={0.7}
-              gap={12}
-              cards={issue.coming.map((item, i) => (
-                <motion.button
-                  key={item.id}
-                  type="button"
-                  whileTap={{ scale: 0.96 }}
-                  transition={springs.popping}
-                  onClick={() => {
-                    haptic.select();
-                    opener.open(item.id, undefined, "b");
-                  }}
-                  className={`flex aspect-[3/4] w-full flex-col justify-between p-4 text-left ${i % 3 === 1 ? "border border-ink bg-paper text-ink" : pageTone("calendar") === "inverse" ? "tone-base" : "tone-inverse"}`}
-                >
-                  <span className="mono flex justify-between opacity-70">
-                    <span>{byId[item.franchise]?.code}</span>
-                    <span className="text-accent">{countdown(item.when!)}</span>
-                  </span>
-                  <span className="u-card text-[26px] font-bold uppercase leading-[0.92] tracking-[-0.035em]">{item.title}</span>
-                  <span className="grid grid-cols-[44px_1fr] gap-y-[2px] text-[12px] leading-tight opacity-80">
-                    <span className="opacity-60">Date</span>
-                    <span>{dot(item.when)}</span>
-                    <span className="opacity-60">Type</span>
-                    <span>{kindLabel[item.kind]}</span>
-                  </span>
-                </motion.button>
-              ))}
-            />
-          </div>
+          {vertical ? (
+            <NoirDates ctx={ctx} items={issue.coming} />
+          ) : (
+            <div className="my-auto">
+              <SnapStrip
+                label="Coming up"
+                fraction={0.7}
+                gap={12}
+                cards={issue.coming.map((item, i) => (
+                  <motion.button
+                    key={item.id}
+                    type="button"
+                    whileTap={{ scale: 0.96 }}
+                    transition={springs.popping}
+                    onClick={() => {
+                      haptic.select();
+                      opener.open(item.id, undefined, "b");
+                    }}
+                    className={`flex aspect-[3/4] w-full flex-col justify-between p-4 text-left ${i % 3 === 1 ? "border border-ink bg-paper text-ink" : pageTone("calendar") === "inverse" ? "tone-base" : "tone-inverse"}`}
+                  >
+                    <span className="mono flex justify-between opacity-70">
+                      <span>{byId[item.franchise]?.code}</span>
+                      <span className="text-accent">{countdown(item.when!)}</span>
+                    </span>
+                    <span className="u-card text-[26px] font-bold uppercase leading-[0.92] tracking-[-0.035em]">{item.title}</span>
+                    <span className="grid grid-cols-[44px_1fr] gap-y-[2px] text-[12px] leading-tight opacity-80">
+                      <span className="opacity-60">Date</span>
+                      <span>{dot(item.when)}</span>
+                      <span className="opacity-60">Type</span>
+                      <span>{kindLabel[item.kind]}</span>
+                    </span>
+                  </motion.button>
+                ))}
+              />
+            </div>
+          )}
         </div>
       ),
     });
   }
 
   // Watching and the archive run as long as they need, paged a screen at a time.
-  specs.push({
+  tail.push({
     id: "watching",
     name: "Watching",
     tab: "watch",
@@ -1190,7 +1250,7 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
       </div>
     ),
   });
-  specs.push({
+  tail.push({
     id: "archive",
     name: "All entries",
     tab: "archive",
@@ -1201,7 +1261,7 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
           <Folio n={folio} label="Archive" right={`${pad(archive.length)} entries`} />
           <h2 className="u-h mt-4 text-[30px] font-normal leading-none tracking-[-0.04em]">— Archive</h2>
         </div>
-        <nav className="no-scrollbar mt-6 flex gap-5 overflow-x-auto px-5" aria-label="Filter">
+        <nav className={`mt-6 flex gap-x-5 px-5 ${vertical ? "flex-wrap gap-y-2" : "no-scrollbar overflow-x-auto"}`} aria-label="Filter">
           {(["all", ...kindOrder] as (Kind | "all")[]).map((k) => {
             const n = k === "all" ? items.length : counts[k] ?? 0;
             const active = filter === k;
@@ -1212,7 +1272,7 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
                 onClick={(e) => {
                   haptic.select();
                   setFilter(k);
-                  e.currentTarget.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+                  if (!vertical) e.currentTarget.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
                 }}
                 className="relative shrink-0 pb-2"
               >
@@ -1256,7 +1316,7 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
   });
 
   // Colophon: what the issue follows, and the issue number.
-  specs.push({
+  tail.push({
     id: "colophon",
     name: "Colophon",
     tab: "archive",
@@ -1283,13 +1343,22 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
         <div className="mt-8">
           <VariantSwitch current="m" />
         </div>
+        {LAB === "eva01" ? (
+          // The workshop's bench: made-up dates, to see each state of a poster's date.
+          <button type="button" onClick={() => setDemo((d) => (d ? null : demoNext(posters, Date.now())))} className="mono mt-4 self-start text-ink-soft">
+            Bench · Demo dates {demo ? "on" : "off"}
+          </button>
+        ) : null}
         <p className="mono mt-6 text-ink-faint">Prototype · snapshot {dot(SNAPSHOT)} · images belong to their publishers</p>
       </footer>
     ),
   });
 
-  const folioOf: Record<string, string> = Object.fromEntries(specs.map((s, i) => [s.id, pad(i + 1)]));
-  const contents = [
+  // A look with pages of its own brings them; every look ends on the same three.
+  const custom = look === "hyperion" ? hyperionPages(ctx) : look === "spine" ? spinePages(ctx) : null;
+  const pages = [...(custom ?? specs), ...tail];
+  const folioOf: Record<string, string> = Object.fromEntries(pages.map((s, i) => [s.id, pad(i + 1)]));
+  const classicContents = [
     issue.feature && { label: "Feature", title: issue.feature.title, anchor: "feature" },
     issue.dossier && { label: "Dossier", title: `${issue.dossier.franchise.name}, in collabs`, anchor: "dossier" },
     issue.pair.length && { label: "Wardrobe", title: issue.pair.map((p) => byId[p.franchise]?.name).join(" & "), anchor: "pair" },
@@ -1311,6 +1380,13 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
     { label: "Watching", title: "The dates you follow", anchor: "watching" },
     { label: "Archive", title: `All ${items.length} entries`, anchor: "archive" },
   ].filter(Boolean) as { label: string; title: string; anchor: string }[];
+  const contents = custom
+    ? [
+        ...custom.filter((p) => p.entry).map((p) => ({ ...p.entry!, anchor: p.id })),
+        { label: "Watching", title: "The dates you follow", anchor: "watching" },
+        { label: "Archive", title: `All ${items.length} entries`, anchor: "archive" },
+      ]
+    : classicContents;
 
   return (
     <LayoutGroup>
@@ -1321,8 +1397,8 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
         className="mx-auto w-full max-w-[520px] overflow-x-clip bg-ground"
         style={{ scale: bounce, transformOrigin: bounceOrigin, y: pageY }}
       >
-        {specs.map((s) => (
-          <Page key={s.id} id={s.id} name={s.name} tab={s.tab} folio={folioOf[s.id]} tall={s.tall} className={`${toneOf(s.id)} ${s.className ?? ""}`}>
+        {pages.map((s) => (
+          <Page key={s.id} id={s.id} name={s.name} tab={s.tab} folio={folioOf[s.id]} tall={s.tall} className={`${toneOf(s)} ${s.className ?? ""}`}>
             {s.render(folioOf[s.id])}
           </Page>
         ))}

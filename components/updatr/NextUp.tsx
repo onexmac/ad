@@ -39,7 +39,7 @@ function subscribe(l: () => void) {
   };
 }
 /** The current minute, on the device; null on the server. */
-function useNow(): number | null {
+export function useNow(): number | null {
   return useSyncExternalStore(subscribe, () => Math.floor(Date.now() / 60_000) * 60_000, () => null);
 }
 

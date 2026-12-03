@@ -6,9 +6,9 @@
 //   node scripts/updatr/artifact/build.mjs <outDir> [eva00|eva01|eva02]
 //
 // Then publish <outDir>/updatr.html (or updatr-<lab>.html) with the files in
-// <outDir>/img/. A lab (lib/updatr/lab.ts) is the whole app in another look:
-// eva00 the app's own, eva01 the workshop (two looks and demo dates on a
-// bench), eva02 black, white and one red.
+// <outDir>/img/. A lab (lib/updatr/lab.ts) is the whole app in another look,
+// all three in black, white, dark blue-greys and one red: eva00 noir (the
+// app's pages), eva01 hyperion and eva02 spine (pages of their own).
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
@@ -27,8 +27,8 @@ if (LAB && !["eva00", "eva01", "eva02"].includes(LAB)) {
 }
 const NAME = LAB ? `updatr-${LAB}.html` : "updatr.html";
 // The look a lab opens in (lib/updatr/lab.ts), set before the first paint, and its ground for the viewer's bars.
-const LOOK = { eva01: "polymer", eva02: "noir" }[LAB] ?? "paper";
-const GROUND = { paper: "#edebe6", noir: "#0c0c0c", polymer: "#f2f3f1" }[LOOK];
+const LOOK = { eva00: "noir", eva01: "hyperion", eva02: "spine" }[LAB] ?? "paper";
+const GROUND = LOOK === "paper" ? "#edebe6" : "#0c0c0c";
 const TITLE = LAB ? `Updatr ${LAB}` : "Updatr";
 fs.mkdirSync(path.join(OUT, "img"), { recursive: true });
 
@@ -47,6 +47,11 @@ const map = {};
 urls.forEach((u) => {
   // Named by its address, so a new picture never renames the ones already published.
   const file = `img/${createHash("sha1").update(u).digest("hex").slice(0, 10)}.jpg`;
+  // Already there from an earlier build into this folder: a picture's address is its name, so it is the same picture.
+  if (fs.existsSync(path.join(OUT, file))) {
+    map[u] = file;
+    return;
+  }
   try {
     execFileSync("python3", [
       "-c",
@@ -85,7 +90,7 @@ const page = `<meta charset="utf-8">
 <title>${TITLE}</title>
 <meta name="theme-color" content="${GROUND}">
 <script>document.documentElement.dataset.theme=${JSON.stringify(LOOK)}</script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Anton&family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Michroma&family=Chakra+Petch:wght@600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@400;500&family=Anton&family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Michroma&family=Chakra+Petch:wght@600;700&display=swap">
 <style>
 :root { color-scheme: light; }
 html, body { background: ${GROUND}; }
