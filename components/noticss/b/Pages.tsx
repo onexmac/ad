@@ -107,7 +107,7 @@ function PageBody({
   /** Another card of its storyline follows (the black between them clears the buttons, not the page). */
   flow?: boolean;
 }) {
-  if (card.type === "figures") return <FiguresPage indicators={card.indicators} edition={edition} />;
+  if (card.type === "figures") return <FiguresPage indicators={card.indicators} />;
   if (card.type === "subject")
     return (
       <SubjectPage
@@ -472,7 +472,7 @@ function SubjectPage({
           </h2>
           <p className={`mt-4 text-[13px] italic ${subject.image ? "text-paper/70" : "text-ink-soft"}`}>
             {earlier ? `De la edición del ${dayMonth(edition.date)} · ` : ""}
-            {subject.notes.length + (more?.count ?? 0)} {subject.notes.length + (more?.count ?? 0) === 1 ? "nota" : "notas"} · {shortDate(edition.date)}
+            {subject.notes.length + (more?.count ?? 0)} {subject.notes.length + (more?.count ?? 0) === 1 ? "nota" : "notas"}
             {subject.image?.credit ? ` · Foto: ${subject.image.credit}` : ""}
           </p>
         </div>
@@ -551,7 +551,9 @@ function NotePage({
       <div className="relative bg-ground px-6 pt-6">
         {suggested ? <SuggestedMark suggested={suggested} onPhoto={false} /> : null}
         <p className="mono text-accent">
-          {categoryName[subject.category]} · {kindName[note.kind]} · {shortDate(note.published)}
+          {categoryName[subject.category]} · {kindName[note.kind]}
+          {/* Its date only when it is not the edition's day (the cover has that one). */}
+          {note.published && note.published.slice(0, 10) !== edition.date ? ` · ${shortDate(note.published)}` : ""}
         </p>
         <h2
           className={`mt-3 text-[36px] leading-[1.02] tracking-[-0.012em] ${note.corrected ? "line-through decoration-accent/70 decoration-1" : ""}`}
@@ -600,10 +602,10 @@ function NotePage({
   );
 }
 
-function FiguresPage({ indicators, edition }: { indicators: Indicator[]; edition: Edition }) {
+function FiguresPage({ indicators }: { indicators: Indicator[] }) {
   return (
     <div className="min-h-full bg-paper px-6 pb-[calc(120px+var(--sab))] pt-[calc(4rem+var(--sat))]">
-      <p className="mono text-accent">Cifras · {shortDate(edition.date)}</p>
+      <p className="mono text-accent">Cifras</p>
       <h2 className="mt-3 text-[52px] italic leading-[0.95] tracking-[-0.02em]" style={{ fontVariationSettings: '"opsz" 72' }}>
         Los números del día
       </h2>
