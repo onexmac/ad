@@ -42,7 +42,7 @@ Asked by Marcos, 3 Dec: "Something happens that the app self reloads after a whi
 - Only the Noticss workflow reads them: run it with `report: yes` and it prints them in its log, newest first, and makes no edition. Same GitHub token as 1.2.8; anyone else gets a 401.
 - Off in the artifact, which has no portal to send to.
 - Checked against a stand-in Upstash: a page ended mid-read came back as "killed · in view · ran 10s · back after 4s", with 1217 elements, 38 photos and 94 MB of photo pixels; a normal reload sent nothing; a thrown error came with its stack.
-- What the emulated iPhone showed while looking for it: no leak in the page's own memory (elements, listeners and heap flat over four laps of the ring), but decoded photos at 54 MB on arrival and 80 to 170 MB after visiting sections. That points at iOS ending the tab for memory; the reports will say.
+- What the emulated iPhone showed while looking for it: no leak in the page's own memory (elements, listeners and heap flat over four laps of the ring), but decoded photos at 54 MB on arrival and 80 to 170 MB after visiting sections. That points at iOS ending the tab for memory; the reports will say. ([#408](https://github.com/onexmac/ad/pull/408))
 
 ## 1.3.1 · 2026-12-03 05:28
 
