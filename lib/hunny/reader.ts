@@ -48,7 +48,7 @@ const T = {
     wide: "Wide", square: "Square", shareBtn: "Share", save: "Save", hold: "Or hold the picture to keep it.", left: "min left", end2: "Read", vol: "Book",
     themes: { paper: "Paper", hunny: "Hunny", wood: "Wood", night: "Night" }, books: "Two books from the Wood",
     pages: "Chapter", start: "Start", lay: "Bound after it", es: "Español", en: "English", tapMap: "Pinch or double-tap to look closer",
-    hunnySub: "with The Lay of Fangorn", hunnyBy: "S. S.", poohSub: "Decorations by E. H. Shepard", poohBy: "A. A. Milne · 1926",
+    hunnySub: "with The Lay of Fangorn", hunnyBy: "M. Navarro", poohSub: "Decorations by E. H. Shepard", poohBy: "A. A. Milne · 1926",
     note: "Shepard's drawings and the map are from the 1926 edition.", changes: "Changes", close: "Close", asked: "Marcos", bug: "Marcos, a bug",
   },
   es: {
@@ -61,7 +61,7 @@ const T = {
     wide: "Ancha", square: "Cuadrada", shareBtn: "Compartir", save: "Guardar", hold: "O mantené el dedo en la imagen para guardarla.", left: "min", end2: "Leído", vol: "Libro",
     themes: { paper: "Papel", hunny: "Hunny", wood: "Bosque", night: "Noche" }, books: "Dos libros del Bosque",
     pages: "Capítulo", start: "Inicio", lay: "Encuadernado después", es: "Español", en: "English", tapMap: "Pellizcá o tocá dos veces para acercarte",
-    hunnySub: "con El Cantar de Fangorn", hunnyBy: "S. S.", poohSub: "Dibujos de E. H. Shepard", poohBy: "A. A. Milne · 1926",
+    hunnySub: "con El Cantar de Fangorn", hunnyBy: "M. Navarro", poohSub: "Dibujos de E. H. Shepard", poohBy: "A. A. Milne · 1926",
     note: "Los dibujos de Shepard y el mapa son de la edición de 1926.", changes: "Cambios", close: "Cerrar", asked: "Marcos", bug: "Marcos, un bicho",
   },
 };
@@ -1482,7 +1482,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       text,
       book: b.title,
       where: [u.kicker, u.title].filter(Boolean).join(" · "),
-      author: b.id === "pooh" ? "A. A. Milne" : "",
+      author: b.author,
       face,
       display: '"Bodoni Moda"',
       ui: '"Inter"',
