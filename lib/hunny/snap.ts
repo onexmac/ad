@@ -85,29 +85,28 @@ export const picturesReady = (page: HTMLElement) =>
     return !!im && im.complete && im.naturalWidth > 0;
   });
 
-/** A drawing in one ink, at the size it is drawn: the picture's own outline filled with the colour. */
-function tinted(src: string, color: string, dw: number, dh: number): Tint | null {
+/** A drawing in one ink, at its own size: the picture's outline filled with the colour. The page scales it once. */
+function tinted(src: string, color: string): Tint | null {
   const im = pictures.get(src);
   if (!im || !im.complete || !im.naturalWidth) return null;
-  const key = `${src}|${color}|${dw}x${dh}`;
+  const key = `${src}|${color}`;
   let t = tints.get(key);
   if (t) return t;
   const c = document.createElement("canvas");
-  c.width = Math.max(1, dw);
-  c.height = Math.max(1, dh);
+  c.width = im.naturalWidth;
+  c.height = im.naturalHeight;
   const x = c.getContext("2d")!;
-  x.imageSmoothingQuality = "high";
-  x.drawImage(im, 0, 0, c.width, c.height);
+  x.drawImage(im, 0, 0);
   x.globalCompositeOperation = "source-in";
   x.fillStyle = color;
   x.fillRect(0, 0, c.width, c.height);
   t = { c, w: c.width, h: c.height };
-  if (tints.size > 24) tints.delete(tints.keys().next().value as string);
+  if (tints.size > 12) tints.delete(tints.keys().next().value as string);
   tints.set(key, t);
   return t;
 }
 
-type Face = { font: string; asc: number; desc: number };
+type Face = { font: string; asc: number; desc: number; /** the face set at another size and scaled back: see face() */ big: string; scale: number };
 const LETTER = /\p{L}/u;
 
 export function paintPage(s: SnapSpec, into?: HTMLCanvasElement): HTMLCanvasElement {
@@ -158,12 +157,26 @@ export function paintPage(s: SnapSpec, into?: HTMLCanvasElement): HTMLCanvasElem
   const faces = new Map<string, Face>();
   const face = (st: CSSStyleDeclaration): Face => {
     const font = `${st.fontStyle} ${st.fontWeight} ${st.fontSize} ${st.fontFamily}`;
-    let f = faces.get(font);
+    const fvs = st.fontVariationSettings || "";
+    const key = `${font}|${fvs}`;
+    let f = faces.get(key);
     if (!f) {
       setFont(font);
       const m = ctx.measureText("Hg");
-      f = { font, asc: m.fontBoundingBoxAscent ?? m.actualBoundingBoxAscent, desc: m.fontBoundingBoxDescent ?? m.actualBoundingBoxDescent };
-      faces.set(font, f);
+      // An optical size set by hand (the titles, the raised first letter). A canvas has no word for it, but its
+      // automatic one follows the size of the type: so the type is set at the size that gives that cut, and scaled
+      // back to its own. Its line is still measured at its own size.
+      const o = /["']opsz["']\s+([\d.]+)/.exec(fvs);
+      const size = parseFloat(st.fontSize);
+      const cut = o && size > 0 && Math.abs(+o[1] - size) > 0.5 ? +o[1] : 0;
+      f = {
+        font,
+        asc: m.fontBoundingBoxAscent ?? m.actualBoundingBoxAscent,
+        desc: m.fontBoundingBoxDescent ?? m.actualBoundingBoxDescent,
+        big: cut ? `${st.fontStyle} ${st.fontWeight} ${cut}px ${st.fontFamily}` : font,
+        scale: cut ? size / cut : 1,
+      };
+      faces.set(key, f);
     }
     return f;
   };
@@ -178,8 +191,16 @@ export function paintPage(s: SnapSpec, into?: HTMLCanvasElement): HTMLCanvasElem
     // a line is laid out on its font's ascent and descent rounded to whole px, and the run's box is those two
     const A = Math.round(f.asc);
     const y = snapY(r.top + dy + (r.height - (A + Math.round(f.desc))) / 2 + A);
-    setFont(f.font);
     ctx.fillStyle = color;
+    if (f.scale === 1) return run(str, x, y, f.font, ls);
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(f.scale, f.scale);
+    run(str, 0, 0, f.big, ls / f.scale);
+    ctx.restore();
+  };
+  const run = (str: string, x: number, y: number, font: string, ls: number) => {
+    setFont(font);
     if (!ls) return ctx.fillText(str, x, y);
     if (spaced) {
       (ctx as unknown as { letterSpacing: string }).letterSpacing = `${ls}px`;
@@ -192,6 +213,11 @@ export function paintPage(s: SnapSpec, into?: HTMLCanvasElement): HTMLCanvasElem
       ctx.fillText(ch, cx, y);
       cx += ctx.measureText(ch).width + ls;
     }
+  };
+  /** The hyphen the browser put at a break: the true one if the face has it, else the keyboard's, told by its width. */
+  const hyphenOf = (f: Face, w: number) => {
+    setFont(f.font);
+    return Math.abs(ctx.measureText("\u2010").width - w) < Math.abs(ctx.measureText("-").width - w) ? "\u2010" : "-";
   };
   const boxes = (node: Text, a: number, b: number) => {
     range.setStart(node, a);
@@ -226,21 +252,23 @@ export function paintPage(s: SnapSpec, into?: HTMLCanvasElement): HTMLCanvasElem
         continue;
       }
       // a word in more than one box: broken over two lines, or the paragraph's raised first letter. Go by letter.
-      type Part = { a: number; b: number; r: DOMRect; big: boolean };
+      type Part = { a: number; b: number; r: DOMRect; big: boolean; hy?: DOMRect };
       const parts: Part[] = [];
       for (let i = a; i < b; ) {
         const step = data.codePointAt(i)! > 0xffff ? 2 : 1;
         // a letter beside a break the browser hyphenated answers with two boxes, its own and the hyphen's: before the
         // break the hyphen's comes second, on the same line; after it, first, back on the line above
         const lr = boxes(node, i, i + step);
-        const r = lr.length > 1 && lr[lr.length - 1].top > lr[0].top + 2 ? lr[lr.length - 1] : lr[0];
+        const after = lr.length > 1 && lr[lr.length - 1].top > lr[0].top + 2;
+        const r = after ? lr[lr.length - 1] : lr[0];
         if (r) {
           const big = capLeft && r.height > (f.asc + f.desc) * 1.5;
-          const last = parts[parts.length - 1];
+          let last = parts[parts.length - 1];
           if (last && last.big === big && Math.abs(last.r.top - r.top) < 2) {
             last.b = i + step;
             last.r = new DOMRect(last.r.left, last.r.top, r.right - last.r.left, last.r.height);
-          } else parts.push({ a: i, b: i + step, r, big });
+          } else parts.push((last = { a: i, b: i + step, r, big }));
+          if (lr.length > 1 && !after) last.hy = lr[1];
         }
         i += step;
       }
@@ -252,8 +280,13 @@ export function paintPage(s: SnapSpec, into?: HTMLCanvasElement): HTMLCanvasElem
           const fl = getComputedStyle(cap, "::first-letter");
           return draw(str, p.r, face(fl), fl.color, 0);
         }
-        // broken by the browser's own hyphenation: it drew a hyphen that is not in the text
+        // broken by the browser's own hyphenation: it drew a hyphen that is not in the text. It goes where the
+        // browser says it put it; a browser that does not say gets one set after the last letter
         const next = parts[n + 1];
+        if (p.hy) {
+          draw(str, p.r, f, st.color, ls);
+          return draw(hyphenOf(f, p.hy.width), p.hy, f, st.color, 0);
+        }
         if (hyph && next && !next.big && next.r.top > p.r.top + 2 && LETTER.test(str.slice(-1)) && LETTER.test(data.slice(next.a, next.a + 1))) str += "-";
         draw(str, p.r, f, st.color, ls);
       });
@@ -286,8 +319,13 @@ export function paintPage(s: SnapSpec, into?: HTMLCanvasElement): HTMLCanvasElem
     const sc = Math.min(r.width / nw, r.height / nh); // mask: center / contain
     const w = nw * sc;
     const hh = nh * sc;
-    const t = tinted(srcOf(ink), cs(ink).backgroundColor, Math.round(w * k), Math.round(hh * k));
-    if (t) ctx.drawImage(t.c, r.left + dx + (r.width - w) / 2, r.top + dy + (r.height - hh) / 2, w, hh);
+    const t = tinted(srcOf(ink), cs(ink).backgroundColor);
+    if (t) {
+      // where the mask puts it, between pixels and all, in one scaling as the browser does its own
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "medium";
+      ctx.drawImage(t.c, r.left + dx + (r.width - w) / 2, r.top + dy + (r.height - hh) / 2, w, hh);
+    }
     const capn = fig.querySelector("figcaption");
     if (capn) walk(capn);
   }
