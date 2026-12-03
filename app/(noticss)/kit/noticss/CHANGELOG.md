@@ -38,7 +38,7 @@ Asked by Marcos, 3 Dec: "Let's do all, including redis"
 - Before writing the brief, the workflow asks the portal for what readers lean toward (`/kit/noticss/store/taste`): every like, follow and long read over the last two months, against every "menos así", added up by lens, Costa Rica or the world, tag and outlet. It gets totals only: no reader, no story, no id. Only the Noticss workflow on `main` can ask (the same GitHub token as 1.2.8).
 - Both research desks read it for their wider net of suggestions (more of what readers like, little of what they marked down, and always two or three outside those topics, to discover), and the step that writes the brief picks the suggestions the same way. The day's storylines and Titulares don't change for it.
 - It steers nothing until there are at least five examples to go on, and an edition is made as before if the portal can't be reached. The workflow's log prints what it read.
-- Shipped in the same push as 1.3.0.
+- Shipped in the same push as 1.3.0. ([#405](https://github.com/onexmac/ad/pull/405))
 
 ## 1.3.0 · 2026-12-03 05:28
 
@@ -52,7 +52,7 @@ Asked by Marcos, 3 Dec: "Let's do all, including redis"
 - Linking: at the foot of the sections overview (press and hold a section's title), a box reads "Dispositivos · solo este", with Dar código and Usar código. Dar código turns the same box into a code of six letters and digits (none that can be mistaken for another: no 0/O, 1/I/L), good for ten minutes and one use, with Cerrar and Copiar. Usar código turns it into a field; the sixth letter links at once. The lines flap to their new words, the box takes its new height on a spring, and its two buttons stay the same two buttons, their words flapping too. Once linked, both devices read "Vinculado · lo mismo en los dos", and the device that gave the code notices within three seconds.
 - A wrong or spent code reads "Ese código no sirve o ya venció". Asking for codes and trying them is limited per address.
 - Checked with two emulated iPhones and a stand-in Upstash: A's like, followed topic and order reached B; B's like reached A; B unfollowing reached A; a third device with a made-up code was turned away. Not yet tried on two real phones.
-- Shipped in the same push as 1.3.1.
+- Shipped in the same push as 1.3.1. ([#405](https://github.com/onexmac/ad/pull/405))
 
 ## 1.2.8 · 2026-12-03 05:14
 
