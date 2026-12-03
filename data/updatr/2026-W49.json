@@ -2,33 +2,255 @@
   "schemaVersion": 1,
   "year": 2026,
   "week": 49,
-  "date": "2026-12-02",
-  "updatedAt": "2026-12-02T11:56:23.863Z",
+  "date": "2026-12-03",
+  "updatedAt": "2026-12-03T16:01:05.831Z",
   "isSample": false,
   "items": [
+    {
+      "id": "tf-12-6-anniversary-bundle",
+      "franchise": "finals",
+      "kind": "skin",
+      "status": "out",
+      "importance": 3,
+      "title": "Update 12.6.0 brings back the Anniversary Bundle",
+      "dek": "The 3rd Anniversary Bundle is out today with three Legendary weapon skins and 1,150 Multibucks, listed at $9.99 on US Steam.",
+      "body": [
+        "Embark's Update 12.6.0 patch notes are dated December 3, 2026. They open by naming NTMR as the TGM26 champions. The update brings back the yearly Anniversary Bundle, this time the 3rd Anniversary Bundle.",
+        "The bundle has 3 Legendary weapon skins, 1 Rare sticker and 1,150 Multibucks. ConsolePCGaming says the skins are for the Sledgehammer, XP-54 and FAMAS. SteamRaw lists it at $9.99 on US Steam, and the Steam store page gives a release date of December 3."
+      ],
+      "date": "2026-12-03",
+      "when": "2026-12-03",
+      "tags": [
+        "patch",
+        "bundle",
+        "anniversary"
+      ],
+      "source": "Embark Studios",
+      "url": "https://www.reachthefinals.com/patchnotes/12-60",
+      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/5561360/c8651840d7cff70ee692ebf0cf5604ad88a274fd/capsule_616x353.jpg?t=1796291886"
+    },
+    {
+      "id": "tf-gladius-operandis-set",
+      "franchise": "finals",
+      "kind": "skin",
+      "status": "live",
+      "importance": 2,
+      "title": "Gladius Operandis Set hits the Store, cosmetics sale to Dec 17",
+      "dek": "A new Store set arrives with 12.6.0, and a sale on six featured cosmetic sets runs until December 17.",
+      "body": [
+        "The 12.6.0 patch notes list a new Store set, the \"Gladius Operandis\" Set, available from December 3. FPSNews has a French translation of the notes. Its contents and price have not been given.",
+        "ConsolePCGaming reports a sale on six featured cosmetic sets that runs until December 17, 2026. It doesn't say which sets are included. Embark also says it is \"already gearing up for the upcoming week\", but it hasn't announced anything specific."
+      ],
+      "date": "2026-12-03",
+      "when": "2026-12-03",
+      "tags": [
+        "store",
+        "sale",
+        "cosmetics"
+      ],
+      "source": "FPSNews",
+      "url": "https://www.fpsnews.net/the-finals/patch-notes/the-finals-12-6-0-notes-de-mise-a-jour-completes/",
+      "image": "https://www.fpsnews.net/media/the-finals-igdb-capture-sc15vr0-1200x675.jpg"
+    },
+    {
+      "id": "tf-tgm26-event-pass",
+      "franchise": "finals",
+      "kind": "game",
+      "status": "live",
+      "importance": 3,
+      "title": "TGM26 Event Pass disappears today",
+      "dek": "Embark said the TGM26 event pass goes away on December 3, so today is the last chance to finish it.",
+      "body": [
+        "Embark's Steam post, published around November 21, said the TGM26 event pass would disappear on December 3. That date is today.",
+        "If you still have rewards to claim on the pass, finish them today. NTMR were named TGM26 champions in the 12.6.0 notes."
+      ],
+      "date": null,
+      "when": "2026-12-03",
+      "tags": [
+        "event pass",
+        "tgm26",
+        "last chance"
+      ],
+      "source": "Steam (Embark Studios)",
+      "url": "https://store.steampowered.com/news/app/2073850/view/703285469074424492",
+      "image": "https://cdn.idcgames.com/storage/image/1486/tgm26-event-pass-the-finals/default.jpg"
+    },
+    {
+      "id": "tfd-colosseum-a",
+      "franchise": "descendant",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 3,
+      "title": "Colosseum-A, the first PvEvP mode, launches December 10",
+      "dek": "A free asymmetric mode in which one player can become a Colossus and invade the other team's battlefield.",
+      "body": [
+        "Colosseum-A is The First Descendant's first asymmetric PvEvP mode. Teams of three fight the Vulgus on their own battlefields, and one player can turn into a Colossus to invade the other team's. The tagline is \"Don't just fight the Colossus. Be the Colossus.\"",
+        "It launches free on December 10, 2026 for PS5, Xbox Series X|S and PC. Pro-Gamer says it was first shown on the second-half 2026 roadmap and follows Monet's debut on November 17. The date comes from games press and a trailer on PlayStation's YouTube channel; a Nexon post wasn't found."
+      ],
+      "date": "2026-12-02",
+      "when": "2026-12-10",
+      "tags": [
+        "new mode",
+        "pvevp",
+        "free"
+      ],
+      "source": "Pro-Gamer.gg",
+      "url": "https://pro-gamer.gg/the-first-descendant-colosseum-a-pvevp-mode-release-date-trailer/",
+      "image": "https://pro-gamer.gg/wp-content/uploads/2026/12/tfd_colosseum_a_gg-1024x576.webp"
+    },
+    {
+      "id": "tfd-descendants-weekend",
+      "franchise": "descendant",
+      "kind": "game",
+      "status": "live",
+      "importance": 2,
+      "title": "Nexon's notes list a Descendant's Weekend boost through Dec 9",
+      "dek": "Nexon's revised 1.4.9 notes give a 30% Descendant EXP boost window of Dec 2 to Dec 9 PST, later than the Dec 6 end tracked earlier.",
+      "body": [
+        "Nexon's revised 1.4.9 patch notes on Steam list a Descendant's Weekend window from December 2, 23:00 to December 9, 22:59 PST, with a 30% Descendant EXP boost.",
+        "An earlier report gave December 6 as the end of the boosts. It isn't clear whether this is a second run or a correction. The notes were revised on November 16, so check the in-game notice for the exact window."
+      ],
+      "date": "2026-11-16",
+      "when": "2026-12-02",
+      "tags": [
+        "exp boost",
+        "event"
+      ],
+      "source": "Steam (Nexon)",
+      "url": "https://store.steampowered.com/news/app/2074920/view/713417933269763498",
+      "image": "https://clan.akamai.steamstatic.com/images/42627465/377cbe7f2dcfb4d66a21de01c26f91f97cfa82ef.jpg"
+    },
+    {
+      "id": "cod-war-on-christmas-pass",
+      "franchise": "cod",
+      "kind": "character",
+      "status": "live",
+      "importance": 3,
+      "title": "War on Christmas Event Pass unlocks the Klaus Operator",
+      "dek": "The Season 1 Reloaded event pass is how you get Klaus, not the Mrs. Klaus bundle. It is live now and earns XP across MP, DMZ and Warzone.",
+      "body": [
+        "The \"War on Christmas\" Event Pass started on December 2 at 9 AM PT. Buying the Premium track unlocks the Klaus Operator. It also includes a \"Santa's Six\" operator skin and blueprints for the Blixem shotgun and the Fire Warning rifle. The free track has the \"Black Coal\" skin, the JAK 12 and ZLR Talonhawk base weapons and an M16 Burst attachment.",
+        "The pass earns XP from Multiplayer, DMZ and Warzone, and no end date has been given. TheClick says the Mrs. Klaus bundle does not unlock Klaus; that bundle still has no date. Dexerto lists the holiday events: snowballs in Hajin from Dec 2, the tiny maps Stairway and Hallway from Dec 4, and Seasonal Supply Crates from Dec 16."
+      ],
+      "date": "2026-12-02",
+      "when": "2026-12-02",
+      "tags": [
+        "event pass",
+        "operator",
+        "holiday"
+      ],
+      "source": "Call of Duty blog",
+      "url": "https://www.callofduty.com/blog/2026/12/call-of-duty-modern-warfare-4-warzone-season-1-reloaded-announcement",
+      "image": "https://media.dexerto.com/media/mw4%20season%201%20reloaded.png?width=1200&quality=75&format=auto"
+    },
+    {
+      "id": "cod-s1-bp-bonus-rewards",
+      "franchise": "cod",
+      "kind": "skin",
+      "status": "live",
+      "importance": 2,
+      "title": "Season 1 Battle Pass Bonus Rewards add eight operator skins",
+      "dek": "Owners who finished all 100 tiers can now earn eight more operator skins, in any order.",
+      "body": [
+        "From December 2, players who bought the Season 1 Battle Pass and finished all 100 tiers can earn eight more operator skins, in any order.",
+        "The skins are Blix \"Drenched\", Velikan \"Megalith\", Min-Hee \"Duskfall\", Oh-Ji \"Tracker\", Simone \"Frontline\", Luca \"Coldsnap\", Valen \"Coldshot\" and Dallas \"High Ground\"."
+      ],
+      "date": "2026-12-02",
+      "when": "2026-12-02",
+      "tags": [
+        "battle pass",
+        "operator skins"
+      ],
+      "source": "Call of Duty blog",
+      "url": "https://www.callofduty.com/blog/2026/12/call-of-duty-modern-warfare-4-warzone-season-1-reloaded-announcement"
+    },
+    {
+      "id": "cod-s1-reloaded-bundles",
+      "franchise": "cod",
+      "kind": "character",
+      "status": "live",
+      "importance": 2,
+      "title": "Reloaded store bundles: new Gunther operator and Valen \"Snow Queen\"",
+      "dek": "Season 1 Reloaded store bundles include the new operator Gunther and Valen's \"Snow Queen\". Prices and dates for each bundle aren't out yet.",
+      "body": [
+        "Activision lists these Season 1 Reloaded store bundles: Gunther \"Dread Demon\" (Gunther is a new operator, unlocked with the full bundle), Valen \"Snow Queen\", the False Light Bundle with Dunn \"Drowner\" for fighting at sea, and Kal \"Blank Slate\".",
+        "Kal's bundle adds a Han 86 Mastercraft blueprint, a DMZ Survival Kit, an extra Active Duty Operator Slot, a DMZ+ Prestige Trait and a Signature skin variant with adaptive camo. There are also \"CDL – Home\" and \"CDL – Away\" skins for the CDL operators. Activision hasn't given bundle names (except False Light), prices or store dates."
+      ],
+      "date": "2026-12-02",
+      "tags": [
+        "store",
+        "bundles",
+        "operator"
+      ],
+      "source": "Call of Duty blog",
+      "url": "https://www.callofduty.com/blog/2026/12/call-of-duty-modern-warfare-4-warzone-season-1-reloaded-announcement"
+    },
+    {
+      "id": "cod-mw4-free-trial",
+      "franchise": "cod",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Modern Warfare 4 free trial runs December 18–21",
+      "dek": "Two campaign missions, some Multiplayer playlists and all of DMZ will be free to play for four days.",
+      "body": [
+        "Modern Warfare 4 gets a free trial from December 18 to December 21, 2026. It includes the first two campaign missions, some Multiplayer playlists and all of DMZ.",
+        "IG News says it starts and ends at 6:00 p.m. GMT. It's a good chance to bring friends in for DMZ before buying."
+      ],
+      "date": "2026-12-02",
+      "when": "2026-12-18",
+      "tags": [
+        "free trial",
+        "dmz"
+      ],
+      "source": "IG News",
+      "url": "https://news.instant-gaming.com/en/articles/23298-call-of-duty-modern-warfare-4-will-get-season-1-reloaded-on-december-2-and-a-free-trial-starting-december-18",
+      "image": "https://gaming-cdn.com/images/news/articles/23298/cover/call-of-duty-modern-warfare-4-will-get-season-1-reloaded-on-december-2-and-a-free-trial-starting-december-18-cover6b0f36cadcde2.jpg"
+    },
     {
       "id": "cod-s1-reloaded",
       "franchise": "cod",
       "kind": "game",
       "status": "live",
-      "importance": 3,
-      "title": "Season 1 Reloaded is live: two maps, DMZ PvE toggle and a holiday event",
-      "dek": "MW4 and Warzone's mid-season update is live with Ministry and Overflow maps, a PvE toggle in DMZ and the Stay Frosty snowball mode.",
+      "importance": 2,
+      "title": "DMZ adds the Deathstalker helicopter boss until December 15",
+      "dek": "Season 1 Reloaded's DMZ schedule: an armoured helicopter boss runs Dec 3–15, then Resupply Run \"X01\" from Dec 15.",
       "body": [
-        "Season 1 Reloaded went live December 2 at 9 AM PT / 12 PM ET / 5 PM BST on all platforms. It adds two 6v6 maps, Ministry (a Paris embassy) and Overflow (a South Korean rocket factory). Specialist mode returns, Stay Frosty is a limited-time snowball mode, and GameSpot reports two new paid weapons. Finishing all 100 tiers of the Season 1 pass unlocks eight extra Operator skins.",
-        "DMZ gets a PvE toggle; one summary says the PvE-only lobby is limited to Hajin. The DMZ schedule: Threat Briefing: Deathstalker Dec 3–15, Christmas Truce from Dec 7, seasonal Contraband from Dec 11, and Resupply Run: X01 Dec 15 – Jan 5.",
-        "The holiday event \"The War on Christmas\" has free and premium Event Pass tracks, with a Klaus Operator reported on the premium track. Its date is only \"later this month\". New store bundles include the Gunther Tracer Pack and a False Light bundle for Dunn. A free trial on Dec 18–21 is reported by one secondary source only and is unconfirmed."
+        "Dexerto's Season 1 Reloaded schedule lists the DMZ Threat Briefing \"Deathstalker\", an armoured helicopter boss, from December 3 to December 15.",
+        "Resupply Run \"X01\" follows from December 15 to January 5."
       ],
       "date": null,
-      "when": "2026-12-02",
+      "when": "2026-12-03",
       "tags": [
-        "season update",
         "dmz",
-        "holiday event"
+        "boss",
+        "schedule"
       ],
-      "source": "Call of Duty official blog",
-      "url": "https://www.callofduty.com/blog/2026/12/call-of-duty-modern-warfare-4-warzone-season-1-reloaded-announcement",
+      "source": "Dexerto",
+      "url": "https://www.dexerto.com/wikis/modern-warfare-4/season-1-reloaded-update/",
       "image": "https://image.u4n.com/article/202611/1902/3507/ooGOtPwa6v4mnicuL1wEE8odMg0a5XDkPpxxtBVT.webp"
+    },
+    {
+      "id": "zzz-34-extras",
+      "franchise": "zzz",
+      "kind": "game",
+      "status": "out",
+      "importance": 1,
+      "title": "Version 3.4 extras: Sunbringer outfit, new Bangboo and Drive Discs",
+      "dek": "Smaller 3.4 additions: a Sunbringer outfit, the Sleepwalkerboo and Pom-Pom Bangboo, moving wallpapers and two Drive Disc sets.",
+      "body": [
+        "HoYoverse's 3.4 launch release lists new outfits for Robin and Sunbringer; the name of Sunbringer's outfit isn't given. New Bangboo are Sleepwalkerboo (S-Rank) and Pom-Pom (A-Rank). Events include \"Special Visitor\", \"Filmgoer Thank-You Gift\" and \"Starbound Rendezvous\".",
+        "The 3.4 notes add moving wallpapers for Sunbringer, Robin and Kafka, and the Drive Discs \"Monument of the Star\" and \"Bloodwing Nocturne\". HoYoverse's Steam post lists event windows of Dec 9 – Jan 4, Dec 14–19, Dec 16 – Jan 4 and Dec 23 – Jan 12 (server time), without saying which events they belong to."
+      ],
+      "date": "2026-12-02",
+      "tags": [
+        "version 3.4",
+        "bangboo",
+        "drive discs"
+      ],
+      "source": "GameSpace",
+      "url": "https://gamespace.com/all-articles/news/zenless-zone-zero-version-3-4-the-finality-of-the-day-is-available-now/",
+      "image": "https://gamespace.com/wp-content/uploads/2026/12/Zenless-Zone-Zero-Version-3.-The-Finality-of-the-Day-is-Available-Now-1024x576.jpg"
     },
     {
       "id": "cod-mrs-klaus-ultra",
