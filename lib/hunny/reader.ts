@@ -1459,11 +1459,8 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     [kToc, kAa].forEach((k) => k.classList.remove("on"));
     const el = paneEl;
     paneEl = null;
-    if (el) {
-      el.classList.remove("on");
-      const os = new Spring(1, (v) => (el.style.opacity = `${v}`));
-      os.to(0, { stiffness: 700, damping: 44 });
-    }
+    // the pane keeps everything it has and goes down into the bar with the card: nothing fades on the way
+    el?.classList.remove("on");
     panelH.to(0, { ...SPRINGS.snappy, velocity }, () => el?.remove());
     lastBar = "";
     updateBar();

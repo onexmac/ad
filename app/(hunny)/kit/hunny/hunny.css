@@ -242,7 +242,12 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 /* ---------- the dock: the bar that grows into every panel ---------- */
 .hb-dock { position: absolute; left: 8px; right: 8px; bottom: 8px; z-index: 8; border-radius: 20px; background: var(--surf); box-shadow: 0 0 0 1px var(--line), 0 10px 34px rgba(0, 0, 0, .10); overflow: hidden; will-change: transform; touch-action: none; max-width: 560px; margin: 0 auto; }
 .hb-panel { position: relative; height: 0; overflow: hidden; }
-.hb-pane { position: absolute; left: 0; right: 0; bottom: 0; opacity: 0; pointer-events: none; }
+/* a pane hangs from the card's top edge, so as the card closes it goes down into the bar with everything on it, and comes
+   up out of the bar the same way (Marcos, 3 Dec: "the card should sink in with all its elements into the footer") */
+.hb-pane { position: absolute; left: 0; right: 0; top: 0; opacity: 0; pointer-events: none; }
+/* the handle: what to pull to send the card back down */
+.hb-dock { --grab: color-mix(in srgb, var(--ink) 20%, transparent); }
+.hb-pane::before { content: ""; position: absolute; top: 8px; left: 50%; width: 36px; height: 4px; margin-left: -18px; border-radius: 2px; background: var(--grab); }
 .hb-pane.on { pointer-events: auto; }
 .hb-pane .sc { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; touch-action: pan-y; }
 .hb-pane .sc::-webkit-scrollbar { display: none; }
@@ -261,7 +266,7 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 .key.marked .bm-fill { clip-path: inset(0 0 0 0); }
 
 /* panes */
-.pn { padding: 20px 20px 14px; }
+.pn { padding: 26px 20px 14px; }
 .pn-h { display: flex; align-items: center; justify-content: space-between; margin: 0 0 14px; min-height: 20px; }
 .pn-h > .pn-t:only-child { margin: 0 auto; }
 .pn-row.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
