@@ -479,6 +479,21 @@ changelog.
   (`scripts/vercel-ignore.sh`). A GitHub workflow proves itself with GitHub's
   own signed token (`lib/noticss/oidc.ts`): no secret to keep.
 
+## A reader across devices (Noticss 1.3.0)
+
+- **Local first, synced behind.** Every store keeps working from
+  localStorage, instantly; a sync module trades one document with the portal
+  in the background (on arrival, on coming back into view, 1.5 s after a
+  change). `lib/noticss/sync.ts`, `lib/noticss/reader.ts`.
+- **Merge item by item, latest wins, removals kept as marks.** Keep the last
+  agreed copy (the shadow) to tell a removal made here from an item that
+  arrived from elsewhere. Unit-test the merge (symmetric, idempotent).
+- **No accounts for one reader's devices.** A random id in an httpOnly
+  cookie, and a short code (an alphabet with no look-alikes, ten minutes, one
+  use, rate-limited) that hands the id to the next device. The box that does
+  it is the worked case of one element with flapping lines:
+  `components/noticss/b/Devices.tsx`.
+
 ## vvv: the vintage vignette viewport (`/`, `/ad`, `/kit`)
 
 **vvv** (vintage vignette viewport) is what Marcos calls the page as a rounded

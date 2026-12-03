@@ -15,20 +15,10 @@
  */
 import path from "node:path";
 import { onDisk } from "./disk.mjs";
+import { PORTAL, token } from "./portal.mjs";
 
-const PORTAL = (process.env.NOTICSS_PORTAL || "https://magi0s.vercel.app").replace(/\/$/, "");
-const AUDIENCE = "magi0s-noticss";
 /** Under Vercel's 4.5 MB for a request's body. */
 const BATCH_BYTES = 3_000_000;
-
-async function token() {
-  const url = process.env.ACTIONS_ID_TOKEN_REQUEST_URL;
-  const bearer = process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN;
-  if (!url || !bearer) throw new Error("no GitHub token: this runs in the workflow, which needs `id-token: write`");
-  const res = await fetch(`${url}&audience=${AUDIENCE}`, { headers: { authorization: `bearer ${bearer}` } });
-  if (!res.ok) throw new Error(`GitHub token: ${res.status}`);
-  return (await res.json()).value;
-}
 
 async function post(editions) {
   for (let i = 1; ; i++) {

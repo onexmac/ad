@@ -53,7 +53,7 @@ export function makeWatching(key: string, seed: string[]) {
     };
   }
 
-  return function useWatchingStore() {
+  function useWatchingStore() {
     const list = useSyncExternalStore(subscribe, load, () => EMPTY);
     return {
       ids: list,
@@ -67,7 +67,9 @@ export function makeWatching(key: string, seed: string[]) {
         return on;
       },
     };
-  };
+  }
+  // Outside React too (Noticss's sync reads and replaces the list).
+  return Object.assign(useWatchingStore, { read: load, write: save, subscribe });
 }
 
 export const useWatching = makeWatching(KEY, SEED);

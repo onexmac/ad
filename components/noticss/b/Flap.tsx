@@ -26,7 +26,7 @@ const IN_SPAN = 140;
 
 type Run = { from: string; to: string; t0: number; out: number[]; start: number[]; spins: string[][]; end: number };
 
-function plan(from: string, to: string, t0: number): Run {
+function plan(from: string, to: string, t0: number, flaps = FLAPS): Run {
   const outStep = Math.min(18, OUT_SPAN / Math.max(1, from.length));
   const inStep = Math.min(16, IN_SPAN / Math.max(1, to.length));
   const out = [...from].map((_, i) => i * outStep);
@@ -35,7 +35,7 @@ function plan(from: string, to: string, t0: number): Run {
   const spins = [...to].map((ch) => {
     if (ch === " ") return [];
     const n = TURNS_MIN + Math.floor(Math.random() * (TURNS_MAX - TURNS_MIN + 1));
-    return Array.from({ length: n }, () => FLAPS[Math.floor(Math.random() * FLAPS.length)]);
+    return Array.from({ length: n }, () => flaps[Math.floor(Math.random() * flaps.length)]);
   });
   const end = Math.max(outEnd, ...start.map((s, i) => s + spins[i].length * TURN)) + TURN;
   return { from, to, t0, out, start, spins, end };
@@ -55,7 +55,18 @@ function frame(r: Run, t: number): { words: string; glyphs: string[] } {
   };
 }
 
-export function FlapText({ text, className = "", as: Tag = "span" }: { text: string; className?: string; as?: ElementType }) {
+export function FlapText({
+  text,
+  className = "",
+  as: Tag = "span",
+  flaps,
+}: {
+  text: string;
+  className?: string;
+  as?: ElementType;
+  /** What the letters turn through on the way (default: lower-case letters; a code turns through its own alphabet). */
+  flaps?: string;
+}) {
   const [view, setView] = useState<{ words: string; glyphs: string[] | null }>({ words: text, glyphs: null });
   const shown = useRef(text);
   const raf = useRef(0);
@@ -67,7 +78,7 @@ export function FlapText({ text, className = "", as: Tag = "span" }: { text: str
       raf.current = requestAnimationFrame(() => setView({ words: text, glyphs: null }));
       return () => cancelAnimationFrame(raf.current);
     }
-    const run = plan(shown.current, text, performance.now());
+    const run = plan(shown.current, text, performance.now(), flaps);
     shown.current = text;
     const step = (now: number) => {
       const t = now - run.t0;
@@ -77,7 +88,7 @@ export function FlapText({ text, className = "", as: Tag = "span" }: { text: str
     };
     raf.current = requestAnimationFrame(step);
     return () => cancelAnimationFrame(raf.current);
-  }, [text]);
+  }, [text, flaps]);
 
   if (!view.glyphs) return <Tag className={className}>{view.words}</Tag>;
   // Turning: each word unbreakable, each letter holding its own width under the one turning over it.

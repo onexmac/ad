@@ -9,6 +9,8 @@ import type { Earlier, Paper } from "./editions";
  * (cached by the CDN); in the artifact, from the files it carries.
  */
 export type PaperSource = {
+  /** True on the web: the portal is there, so the reader's devices can be kept in step (1.3.0). */
+  live?: boolean;
   paper: (key: string) => Promise<Paper>;
   storylines: (ids: string[], before: string) => Promise<Earlier>;
 };
@@ -32,6 +34,7 @@ async function json<T>(url: string): Promise<T> {
 }
 
 export const webSource: PaperSource = {
+  live: true,
   paper: (key) => once(`p:${key}`, () => json<Paper>(`/kit/noticss/editions/${key}`)),
   storylines: (ids, before) => {
     const list = [...ids].sort();

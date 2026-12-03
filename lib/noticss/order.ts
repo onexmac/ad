@@ -8,7 +8,7 @@ import { useSyncExternalStore } from "react";
  * follow this order. A section the order does not know yet (a new lens) keeps
  * its default place, right after the one it follows by default.
  *
- * Kept in this browser only (localStorage): a convenience, not shared state.
+ * Kept in localStorage; the reader's devices share it (lib/noticss/sync.ts, 1.3.0).
  */
 
 const KEY = "noticss.sectionOrder";
@@ -36,6 +36,15 @@ export function saveSectionOrder(ids: string[] | null) {
     // Private mode or blocked storage: the order holds for this visit only.
   }
   listeners.forEach((l) => l());
+}
+
+/** For the sync: the order as saved, and a call on each change. */
+export const readSectionOrder = (): string[] | null => (typeof window === "undefined" ? null : read());
+export function onSectionOrder(l: () => void) {
+  listeners.add(l);
+  return () => {
+    listeners.delete(l);
+  };
 }
 
 export function useSectionOrder(): string[] | null {

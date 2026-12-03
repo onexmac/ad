@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { categoryName, type Note, type Subject } from "@/data/noticss/types";
+import { MAX_SEEN, MAX_TASTE, type TasteEvent } from "./reader";
 
 /*
  * Taste: a small model of what the reader likes, learned on this device.
@@ -15,17 +16,16 @@ import { categoryName, type Note, type Subject } from "@/data/noticss/types";
  * is the chance the reader likes it, plus a bonus for what the model has not
  * seen yet, so suggestions keep exploring instead of narrowing to one topic.
  *
- * Kept in localStorage for now (one device). The log is plain data, so a
- * server can take it over later without changing the model.
+ * Kept in localStorage, where the model reads it at once; the reader's
+ * devices share it through lib/noticss/sync.ts (1.3.0).
  */
 
 const KEY = "noticss.taste.v1";
-const MAX_EVENTS = 2000;
+const MAX_EVENTS = MAX_TASTE;
 
 export type Verdict = "like" | "dislike";
 
-/** One labelled example. Explicit verdicts weigh 1; implicit signals less. */
-type Event = { id: string; at: number; label: 0 | 1; weight: number; source: "verdict" | "follow" | "read"; features: string[] };
+type Event = TasteEvent;
 type State = { events: Event[] };
 
 /* ---------- features ---------- */
@@ -159,6 +159,20 @@ function subscribe(l: () => void) {
   };
 }
 
+/* ---------- for the sync (lib/noticss/sync.ts) ---------- */
+
+/** The log as it stands, oldest first. */
+export const tasteEvents = (): readonly Event[] => load().events;
+/** The log as merged with the reader's other devices. */
+export const replaceTasteEvents = (events: Event[]) => save({ events });
+/** Called on every change to the log. */
+export const onTaste = (l: () => void) => {
+  listeners.add(l);
+  return () => {
+    listeners.delete(l);
+  };
+};
+
 /** Sets (or, with null, takes back) the reader's verdict on a story. */
 export function setVerdict(id: string, verdict: Verdict | null, features: string[]) {
   const events = load().events.filter((e) => !(e.id === id && e.source === "verdict"));
@@ -243,9 +257,20 @@ export function markSeen(subjectId: string) {
   const s = seenSet();
   if (s.has(subjectId)) return;
   s.add(subjectId);
+  writeSeen([...s]);
+}
+
+function writeSeen(list: string[]) {
   try {
-    window.localStorage.setItem(SEEN, JSON.stringify([...s].slice(-1500)));
+    window.localStorage.setItem(SEEN, JSON.stringify(list.slice(-MAX_SEEN)));
   } catch {}
+}
+
+/** For the sync: the storylines opened, and the list as merged with the other devices. */
+export const seenList = (): string[] => [...seenSet()];
+export function replaceSeen(list: string[]) {
+  seenIds = new Set(list);
+  writeSeen(list);
 }
 
 /* ---------- a frozen view, for building sections ---------- */

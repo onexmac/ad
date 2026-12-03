@@ -6,6 +6,7 @@ import { haptic } from "@/lib/histok/haptic";
 import { springs } from "@/lib/histok/springs";
 import type { SectionDef } from "./model";
 import { photoAt } from "@/lib/noticss/photo";
+import { DevicesBox } from "./Devices";
 
 /*
  * The sections overview: a press and hold on any section's title opens every
@@ -16,6 +17,7 @@ import { photoAt } from "@/lib/noticss/photo";
  *
  * It closes like every overlay: a pull down, a slide to the right, Listo at
  * the bottom, or Escape. The order is the reader's (lib/noticss/order.ts).
+ * At its foot, the box that links another device (b/Devices.tsx, 1.3.0).
  */
 
 const GAP = 10;
@@ -45,6 +47,7 @@ export function SectionsOverview({
   sections,
   current,
   defaultOrder,
+  devices = false,
   onDone,
 }: {
   /** In the reader's order; the first one (Titulares) is pinned. */
@@ -52,6 +55,8 @@ export function SectionsOverview({
   current: string;
   /** The ids, Titulares excluded, in the paper's own order. */
   defaultOrder: string[];
+  /** Show the box that links another device (on the web, not in the artifact). */
+  devices?: boolean;
   /** order: the ids, Titulares excluded (null: the paper's own order); go: a section to go to. */
   onDone: (order: string[] | null, go?: string) => void;
 }) {
@@ -176,6 +181,8 @@ export function SectionsOverview({
             })
           : null}
       </div>
+
+      {devices ? <DevicesBox /> : null}
 
       {/* The bar: a hairline marks where the sheet ends. */}
       <div className="mt-3 flex items-center gap-3 border-t border-night-line px-4 pb-[calc(var(--sab)+14px)] pt-3">
