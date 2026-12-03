@@ -83,7 +83,7 @@ const uid = () => Math.random().toString(36).slice(2, 10);
 
 const ICON = {
   toc: `<svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M3.5 6.5h15M9.5 11h9M3.5 15.5h15"/></svg>`,
-  aa: `<svg width="24" height="22" viewBox="0 0 24 22" fill="currentColor"><text x="0" y="17" font-family="Bodoni Moda, Georgia, serif" font-size="13">A</text><text x="9" y="17" font-family="Bodoni Moda, Georgia, serif" font-size="19">A</text></svg>`,
+  aa: `<svg width="24" height="22" viewBox="0 0 24 22" fill="currentColor"><text x="0" y="17" font-family="Bodoni Moda, Georgia, serif" font-weight="600" font-size="13">A</text><text x="9" y="17" font-family="Bodoni Moda, Georgia, serif" font-weight="600" font-size="19">A</text></svg>`,
   mark: `<svg width="18" height="22" viewBox="0 0 18 22" fill="none"><path d="M3.75 2.75h10.5v16.5L9 15.2l-5.25 4.05z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter"/><path class="bm-fill" d="M3.75 2.75h10.5v16.5L9 15.2l-5.25 4.05z" stroke-width="1.5"/></svg>`,
   back: `<svg width="10" height="14" viewBox="0 0 10 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"><path d="M7.5 1.5L2.5 7l5 5.5"/></svg>`,
   // the way back to the shelf: a small cottage with a round door (Marcos, 3 Dec: "Cute home icon here")
@@ -347,7 +347,8 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   kToc.setAttribute("aria-label", "Contents");
   kAa.setAttribute("aria-label", "Settings");
   kMark.setAttribute("aria-label", "Bookmark");
-  bar.append(kMark, kAa, mid, kToc);
+  // Marcos, 3 Dec: "Move the bookmark icon next to the burger": Aa, the title, then the bookmark and the burger together
+  bar.append(kAa, mid, kMark, kToc);
   dock.append(panel, cut, bar);
   const sel = h("div", "hb-sel");
   const count = h("div", "pg-count");
