@@ -1,17 +1,22 @@
 import type { Category, Edition, Indicator, Note, Picture, Subject, Weather } from "@/data/noticss/types";
-import { rawEditions } from "@/data/noticss/index";
 
 /*
  * The raw edition files: Circa's schema (v5) for the first two, v6 since
  * (morning and afternoon editions, with a suggestion pool), written by
  * scripts/noticss/edition.mjs and listed in data/noticss/index.ts. This maps
- * them to the app's shape.
+ * them to the app's shape, and makes the paper a page carries: one edition,
+ * the earlier storylines its suggestions are drawn from, and the list of
+ * editions (1.2.6: before, every page carried every edition, four times).
+ *
+ * Pure: no data is imported here, so the client can use it. The editions
+ * themselves come from the server (lib/noticss/store.ts) or, in the artifact,
+ * from the files (lib/noticss/archive.ts).
  */
 
 type RawImage = { url: string; color?: string | null; alt: string; credit: string | null } | null | undefined;
 type RawNote = Omit<Note, "image" | "corrected" | "why"> & { image: RawImage; corrected?: string | null; why: string | null };
 type RawSubject = Omit<Subject, "image" | "notes" | "scope" | "headline"> & { image?: RawImage; scope?: "cr" | "mundo"; headline?: boolean; snippets: RawNote[] };
-type RawEdition = {
+export type RawEdition = {
   date: string;
   suggestions?: RawSubject[];
   weather?: (Weather & Record<string, unknown>) | null;
@@ -83,23 +88,103 @@ function edition(raw: RawEdition, number: number, slot: Edition["slot"]): Editio
   };
 }
 
-/** Newest first. Nº counts from the first edition (Circa started on 6 Sept). */
-export const editions: Edition[] = rawEditions.map((e) => edition(e.raw as unknown as RawEdition, e.number, e.slot as Edition["slot"]));
+/** An edition from its raw file. Nº counts from the first edition (Circa started on 6 Sept). */
+export function editionOf(raw: RawEdition, number: number, slot: Edition["slot"]): Edition {
+  return edition(raw, number, slot);
+}
 
 /** An edition's identity: two can share a date (morning and afternoon). */
 export const editionKey = (ed: Pick<Edition, "date" | "slot">) => (ed.slot ? `${ed.date}-${ed.slot}` : ed.date);
+
+/** An edition as the list of editions shows it, and as a card from an earlier edition carries it. */
+export type EditionRef = Pick<Edition, "date" | "slot" | "number">;
+/** An edition in the list, with its key. */
+export type EntryRef = EditionRef & { key: string };
+/** A storyline from an earlier edition the reader's taste may pick, `age` editions back. */
+export type PoolItem = { subject: Subject; from: EditionRef; age: number };
+/** The latest earlier version of followed storylines, by storyline id. */
+export type Earlier = Record<string, { subject: Subject; from: EditionRef }>;
+/** What a page of the paper carries: one edition, the earlier storylines its suggestions are drawn from, and every edition's ref, newest first. */
+export type Paper = { edition: Edition; pool: PoolItem[]; index: EntryRef[] };
+
+/** How many earlier editions the suggestions draw from, and how many notes a suggestion brings (components/noticss/b/model.ts). */
+/** How many editions the picker lists (a week, twice a day), as before the store kept every one. */
+export const SHELF = 14;
+export const POOL_EDITIONS = 6;
+export const POOL_NOTES = 2;
+
+export const refOf = (e: EntryRef): EditionRef => ({ date: e.date, slot: e.slot, number: e.number });
+
+/**
+ * The paper for one edition. `raw(key)` gives an edition's raw file (null if
+ * there is none); `index` lists them all, newest first. The pool is the
+ * storylines of the POOL_EDITIONS editions before it (each storyline once, its
+ * latest version, minus today's), each cut to the notes a suggestion shows.
+ */
+export function paperFrom(index: EntryRef[], raw: (key: string) => RawEdition | null, key?: string): Paper | null {
+  const list = [...index].sort((a, b) => b.number - a.number);
+  const at = key ? list.findIndex((e) => e.key === key) : 0;
+  const me = list[at];
+  const r = me && raw(me.key);
+  if (!me || !r) return null;
+  const ed = edition(r, me.number, me.slot);
+  const today = new Set(ed.subjects.map((s) => s.id));
+  const seen = new Set<string>();
+  const pool: PoolItem[] = [];
+  let age = 0;
+  for (const e of list.slice(at + 1)) {
+    if (age >= POOL_EDITIONS) break;
+    const o = raw(e.key);
+    if (!o) continue;
+    age++;
+    const older = edition(o, e.number, e.slot);
+    for (const s of [...older.subjects, ...older.suggestions]) {
+      if (today.has(s.id) || seen.has(s.id)) continue;
+      seen.add(s.id);
+      pool.push({ subject: s.notes.length > POOL_NOTES ? { ...s, notes: s.notes.slice(0, POOL_NOTES) } : s, from: refOf(e), age });
+    }
+  }
+  return { edition: ed, pool, index: list.slice(0, Math.max(SHELF, at + 1)) };
+}
+
+/** The latest version, before the edition `before`, of each storyline in `ids` (whole: a followed topic shows every note). */
+export function storylinesFrom(index: EntryRef[], raw: (key: string) => RawEdition | null, ids: string[], before: string): Earlier {
+  const list = [...index].sort((a, b) => b.number - a.number);
+  const at = list.findIndex((e) => e.key === before);
+  const want = new Set(ids);
+  const out: Earlier = {};
+  for (const e of at < 0 ? [] : list.slice(at + 1)) {
+    if (!want.size) break;
+    const o = raw(e.key);
+    if (!o) continue;
+    for (const s of o.subjects) {
+      if (!want.has(s.id)) continue;
+      want.delete(s.id);
+      const [one] = subjectsOf([s]);
+      out[s.id] = { subject: one, from: refOf(e) };
+    }
+  }
+  return out;
+}
 
 /** Every note of an edition with the subject it belongs to, in edition order. */
 export function notesOf(ed: Edition) {
   return ed.subjects.flatMap((s) => s.notes.map((n) => ({ note: n, subject: s })));
 }
 
-/** Rewrites every photo path (the artifact serves them from a relative folder). */
-export function rebase(list: Edition[], to: string): Edition[] {
+/** Rewrites a storyline's photo paths (the artifact serves them from a relative folder). */
+export function rebaseSubject(s: Subject, to: string): Subject {
   const fix = (p: Picture | null) => (p ? { ...p, src: p.src.replace(SHOTS, to) } : p);
-  return list.map((ed) => ({
-    ...ed,
-    subjects: ed.subjects.map((s) => ({ ...s, image: fix(s.image), notes: s.notes.map((n) => ({ ...n, image: fix(n.image) })) })),
-    suggestions: ed.suggestions.map((s) => ({ ...s, image: fix(s.image), notes: s.notes.map((n) => ({ ...n, image: fix(n.image) })) })),
-  }));
+  return { ...s, image: fix(s.image), notes: s.notes.map((n) => ({ ...n, image: fix(n.image) })) };
+}
+
+/** Rewrites every photo path of a paper (the artifact serves them from a relative folder). */
+export function rebase(paper: Paper, to: string): Paper {
+  const subject = (s: Subject) => rebaseSubject(s, to);
+  const ed = paper.edition;
+  return {
+    ...paper,
+    edition: { ...ed, subjects: ed.subjects.map(subject), suggestions: ed.suggestions.map(subject) },
+    pool: paper.pool.map((p) => ({ ...p, subject: subject(p.subject) })),
+  };
 }

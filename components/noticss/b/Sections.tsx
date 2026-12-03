@@ -5,6 +5,7 @@ import { animate, motion, useMotionValue } from "motion/react";
 import { haptic } from "@/lib/histok/haptic";
 import { springs } from "@/lib/histok/springs";
 import type { SectionDef } from "./model";
+import { photoAt } from "@/lib/noticss/photo";
 
 /*
  * The sections overview: a press and hold on any section's title opens every
@@ -294,7 +295,7 @@ function SectionTile({
         >
           {tile.image ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={tile.image} alt="" draggable={false} referrerPolicy="no-referrer" className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-70" />
+            <img src={photoAt(tile.image, "card")} alt="" draggable={false} decoding="async" referrerPolicy="no-referrer" className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-70" />
           ) : null}
           <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-night via-night/55 to-night/10" />
           <div className="pointer-events-none absolute inset-x-3 bottom-[10px]">

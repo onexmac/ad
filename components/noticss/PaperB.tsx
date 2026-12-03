@@ -12,7 +12,8 @@ import { Cover } from "./b/Cover";
 import { Gallery } from "./b/Gallery";
 import { TopFill, type FillMode } from "./b/TopFill";
 import { useVvvInset } from "@/components/vvv/inset";
-import { editionKey } from "@/lib/noticss/editions";
+import { editionKey, type Earlier, type EntryRef, type Paper } from "@/lib/noticss/editions";
+import { webSource, type PaperSource } from "@/lib/noticss/source";
 import { featuresOf, itemId, markSeen, nudge, setVerdict, useFrozenTaste, useTaste, verdictOf, type Verdict } from "@/lib/noticss/taste";
 import { LikeFan, type Fan } from "./b/LikeFan";
 import { SectionsOverview } from "./b/Sections";
@@ -79,9 +80,11 @@ const FRAME_R = RU;
 /** How far B runs up behind Safari's status bar (more than any status bar is tall). */
 const BLEED = 80;
 
-export function PaperB({ editions }: { editions: Edition[] }) {
-  const [edIndex, setEdIndex] = useState(0);
-  const ed = editions[edIndex];
+export function PaperB({ paper: first, source = webSource }: { paper: Paper; source?: PaperSource }) {
+  // The page brings one edition (1.2.6); an earlier one is loaded when picked.
+  const [paper, setPaper] = useState(first);
+  const ed = paper.edition;
+  const editions = paper.index;
   const [open, setOpenState] = useState<Open | null>(null);
   const openRef = useRef<Open | null>(null);
   const setOpen = (o: Open | null) => {
@@ -97,7 +100,8 @@ export function PaperB({ editions }: { editions: Edition[] }) {
   // edition and visit (a verdict counts from the next one), so cards never
   // reshuffle under the finger.
   const taste = useFrozenTaste(editionKey(ed));
-  const baseSections = useMemo(() => sectionsOf(ed, editions, snap, taste ?? undefined), [ed, editions, snap, taste]);
+  const earlier = useEarlier(ed, snap, source);
+  const baseSections = useMemo(() => sectionsOf(ed, paper.pool, snap, taste ?? undefined, earlier), [ed, paper.pool, snap, taste, earlier]);
   // The reader's own order (the sections overview): Titulares first, the rest as arranged.
   const savedOrder = useSectionOrder();
   const sections = useMemo(() => orderSections(baseSections, savedOrder), [baseSections, savedOrder]);
@@ -1345,8 +1349,23 @@ export function PaperB({ editions }: { editions: Edition[] }) {
     if (go) haptic.select();
   };
 
+  /** The edition the reader last picked: a slower answer for an earlier pick is dropped. */
+  const pickRef = useRef("");
   const pickEdition = (i: number) => {
-    if (i === edIndex) return;
+    const want = editions[i];
+    if (!want || want.key === editionKey(ed)) return;
+    haptic.select();
+    pickRef.current = want.key;
+    source
+      .paper(want.key)
+      .then((p) => {
+        if (pickRef.current === want.key) turnTo(p);
+      })
+      .catch(() => {
+        if (pickRef.current === want.key) setNote({ key: Date.now(), text: "No se pudo abrir esa edición" });
+      });
+  };
+  const turnTo = (p: Paper) => {
     haptic.complete();
     setPlace(0);
     setWrapping(0);
@@ -1360,7 +1379,7 @@ export function PaperB({ editions }: { editions: Edition[] }) {
     setSideArmed(false);
     setKeep([]);
     setOpen(null);
-    setEdIndex(i);
+    setPaper(p);
   };
 
   const near = (i: number) => Math.abs(i - place) <= 1;
@@ -1778,7 +1797,7 @@ function SectionScreen({
   /** What the section's end hints at (the next section), shown past its last storyline. */
   end: SectionNext | null;
   onNextSection: () => void;
-  editions: Edition[];
+  editions: EntryRef[];
   onEdition: (i: number) => void;
   /** Where the screen's top is, down from the section's (the bleed above it): the facing edge's top corner rounds there. */
   cut?: number;
@@ -2045,3 +2064,37 @@ const RowCard = memo(function RowCard({
     </motion.div>
   );
 });
+
+/**
+ * Followed storylines the edition at hand does not carry: their latest earlier
+ * versions, loaded from the server (1.2.6). What was loaded for this edition
+ * stays while a new follow loads, so Siguiendo never empties in between.
+ */
+function useEarlier(ed: Edition, follows: string[], source: PaperSource): Earlier {
+  const key = editionKey(ed);
+  const missing = useMemo(() => follows.filter((id) => !ed.subjects.some((s) => s.id === id)), [follows, ed]);
+  const [got, setGot] = useState<{ key: string; map: Earlier; asked: string[] }>({ key, map: {}, asked: [] });
+  // Each id is asked for once per edition (one the archive does not have stays unasked after).
+  const ask = missing.filter((id) => !(got.key === key && got.asked.includes(id))).join(",");
+  useEffect(() => {
+    if (!ask) return;
+    let live = true;
+    const ids = ask.split(",");
+    source
+      .storylines(ids, key)
+      .then((m) => {
+        if (live)
+          setGot((g) => {
+            const same = g.key === key;
+            return { key, map: { ...(same ? g.map : {}), ...m }, asked: [...(same ? g.asked : []), ...ids] };
+          });
+      })
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, [ask, key, source]);
+  return got.key === key ? got.map : EMPTY_EARLIER;
+}
+
+const EMPTY_EARLIER: Earlier = {};

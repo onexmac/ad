@@ -10,8 +10,8 @@ import {
   type AnimationPlaybackControls,
 } from "motion/react";
 import { haptic } from "@/lib/histok/haptic";
-import { slotName, type Edition } from "@/data/noticss/types";
-import { editionKey } from "@/lib/noticss/editions";
+import { slotName } from "@/data/noticss/types";
+import { editionKey, type EditionRef, type EntryRef } from "@/lib/noticss/editions";
 import { dayMonth, shortDate, weekday } from "@/lib/noticss/format";
 
 /*
@@ -37,7 +37,7 @@ const SHUT = { type: "spring", stiffness: 900, damping: 60 } as const;
 /** The second move starts when the first is this far along. */
 const HANDOFF = 0.85;
 
-const label = (e: Edition) =>
+const label = (e: EditionRef) =>
   `Nº ${e.number} · ${e.slot ? `${shortDate(e.date)} · ${slotName[e.slot]}` : dayMonth(e.date)}`;
 
 function Chevron({ className = "" }: { className?: string }) {
@@ -66,8 +66,8 @@ export function EditionPicker({
   current,
   onPick,
 }: {
-  editions: Edition[];
-  current: Edition;
+  editions: EntryRef[];
+  current: EditionRef;
   onPick: (i: number) => void;
 }) {
   const [phase, setPhase] = useState<"closed" | "open" | "closing">("closed");

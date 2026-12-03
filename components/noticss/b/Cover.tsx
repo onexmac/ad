@@ -6,6 +6,7 @@ import { slotName, type Edition } from "@/data/noticss/types";
 import { dayMonth, longDate, weekday } from "@/lib/noticss/format";
 import { RainStrip } from "../Figures";
 import { EditionPicker } from "./EditionPicker";
+import type { EntryRef } from "@/lib/noticss/editions";
 import { ShotGround, useShot } from "./Shot";
 import { Masthead } from "../Masthead";
 import { Bookmark } from "@/components/updatr/Bookmark";
@@ -27,7 +28,7 @@ export function Cover({
   edition: Edition;
   photoX: MotionValue<number>;
   /** Titulares carries the edition switch. */
-  editions?: Edition[];
+  editions?: EntryRef[];
   onEdition?: (i: number) => void;
 }) {
   const w = edition.weather;

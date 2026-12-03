@@ -456,6 +456,29 @@ More traps found here:
 - **Don't promote a layer for a motion that changes scale.** Chromium keeps
   the small raster and blurs the text.
 
+## Weight: what a page carries (Noticss 1.2.6 to 1.2.8)
+
+Measured on an emulated iPhone before and after; the numbers are in Noticss's
+changelog.
+
+- **A page carries what its first screen needs.** Data for other views (older
+  editions, other layouts) is fetched when asked for, from a route made once
+  and kept (`revalidate`, a cache tag). Never import a data folder into a
+  client component: the bundler puts all of it in a script. A `Link` to a
+  heavy page gets `prefetch={false}`.
+- **Photos at the size shown, from the host's own renditions.** Flickr's
+  letter sizes, Commons' `thumb/<w>px-`, WordPress's `-<w>x<h>` files (the
+  article's srcset, or the sizes WordPress always makes). The small one on a
+  card, the large one on the same `<img>` when it opens (the browser keeps the
+  old one up until the new one is in). Nothing copied into the repo.
+  `lib/noticss/photo.ts`, `scripts/noticss/shots.mjs`.
+- **Content that arrives on a schedule doesn't need a deploy.** It goes to the
+  portal's Upstash database through a route that marks the pages out of date
+  (`revalidateTag(tag, { expire: 0 })`), the files in git stay the archive and
+  the fallback, and a commit that only touches them skips the build
+  (`scripts/vercel-ignore.sh`). A GitHub workflow proves itself with GitHub's
+  own signed token (`lib/noticss/oidc.ts`): no secret to keep.
+
 ## vvv: the vintage vignette viewport (`/`, `/ad`, `/kit`)
 
 **vvv** (vintage vignette viewport) is what Marcos calls the page as a rounded

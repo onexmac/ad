@@ -1,7 +1,9 @@
 "use client";
 
-import { Fragment, createRef, memo, useEffect, useLayoutEffect, useMemo, useRef, type RefObject } from "react";
+import { Fragment, createContext, createRef, memo, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { categoryName, kindName, translatedFrom, type Edition, type Indicator, type Note, type Subject } from "@/data/noticss/types";
+import type { EditionRef } from "@/lib/noticss/editions";
+import { photoAt, type PhotoSize } from "@/lib/noticss/photo";
 import { dayMonth, longDate, shortDate } from "@/lib/noticss/format";
 import { Arrow } from "@/components/updatr/Arrow";
 import { SourceLine } from "../Article";
@@ -58,26 +60,31 @@ export const Page = memo(function Page({
     );
   }
   return (
-    <div
-      ref={scroller}
-      data-page={id}
-      onScroll={onScroll}
-      className={`no-scrollbar h-full w-full overscroll-none ${end ? "relative bg-black" : ""} ${live ? "pointer-events-auto overflow-y-auto" : "pointer-events-none overflow-hidden"}`}
-    >
-      {end ? (
-        <>
-          {/* The section's last card: rounded where it meets the black. */}
-          <div className={`relative ${card.type === "figures" ? "bg-paper" : "bg-ground"}`} style={{ minHeight: h, clipPath: END_CLIP, WebkitClipPath: END_CLIP }}>
-            <PageBody card={card} edition={edition} photo={photo} h={h} id={id} next={next} onPick={onPick} flow />
-          </div>
-          <SectionEnd next={end} h={h} onNext={onNextSection} />
-        </>
-      ) : (
-        <PageBody card={card} edition={edition} photo={photo} h={h} id={id} next={next} onPick={onPick} />
-      )}
-    </div>
+    <Sized.Provider value={live ? "page" : "card"}>
+      <div
+        ref={scroller}
+        data-page={id}
+        onScroll={onScroll}
+        className={`no-scrollbar h-full w-full overscroll-none ${end ? "relative bg-black" : ""} ${live ? "pointer-events-auto overflow-y-auto" : "pointer-events-none overflow-hidden"}`}
+      >
+        {end ? (
+          <>
+            {/* The section's last card: rounded where it meets the black. */}
+            <div className={`relative ${card.type === "figures" ? "bg-paper" : "bg-ground"}`} style={{ minHeight: h, clipPath: END_CLIP, WebkitClipPath: END_CLIP }}>
+              <PageBody card={card} edition={edition} photo={photo} h={h} id={id} next={next} onPick={onPick} flow />
+            </div>
+            <SectionEnd next={end} h={h} onNext={onNextSection} />
+          </>
+        ) : (
+          <PageBody card={card} edition={edition} photo={photo} h={h} id={id} next={next} onPick={onPick} />
+        )}
+      </div>
+    </Sized.Provider>
   );
 });
+
+/** The size a card's photos are shown at: a card on the tray (small), or open (large). */
+const Sized = createContext<PhotoSize>("card");
 
 /** What a page shows: a storyline's page, one of its notes, or the day's numbers. */
 function PageBody({
@@ -136,8 +143,9 @@ export const Peek = memo(function Peek({ card, light }: { card: Card; light: boo
             // eslint-disable-next-line @next/next/no-img-element
             <img
               ref={shotRef}
-              src={img.src}
+              src={photoAt(img.src, "card")}
               alt=""
+              decoding="async"
               draggable={false}
               onLoad={shotLoad}
               onError={shotError}
@@ -250,37 +258,39 @@ export const StackFlow = memo(function StackFlow({
   }
   const r = (on: boolean) => (on ? RU : 0);
   return (
-    <div
-      ref={scroller}
-      data-page={`${sec}-${front}`}
-      onScroll={onScroll}
-      className={`no-scrollbar relative h-full w-full overscroll-none bg-black ${live ? "pointer-events-auto overflow-y-auto" : "pointer-events-none overflow-hidden"}`}
-    >
-      {Array.from({ length: n }, (_, j) => {
-        const i = front + j;
-        const c = cards[i];
-        const nx = cards[i + 1];
-        // Each its own card: rounded where it meets the black (Safari clips a moving photo only by a clip path).
-        const tail = j < n - 1 || !!end;
-        const clip = `inset(0 round ${r(j > 0)}px ${r(j > 0)}px ${r(tail)}px ${r(tail)}px)`;
-        return (
-          <Fragment key={c.id}>
-            {j > 0 ? <StackGap onHome={onHome} /> : null}
-            <div
-              ref={(el) => {
-                members.current[j] = el;
-              }}
-              data-member={i}
-              className="relative bg-ground"
-              style={{ minHeight: j === n - 1 ? h : undefined, clipPath: clip, WebkitClipPath: clip }}
-            >
-              <PageBody card={c} edition={edition} photo={photos[j]} h={h} id={`${sec}-${i}`} next={nx ? titleOf(nx) : null} onPick={onPick} flow={tail} />
-            </div>
-          </Fragment>
-        );
-      })}
-      {end ? <SectionEnd next={end} h={h} onNext={onNextSection} /> : null}
-    </div>
+    <Sized.Provider value={live ? "page" : "card"}>
+      <div
+        ref={scroller}
+        data-page={`${sec}-${front}`}
+        onScroll={onScroll}
+        className={`no-scrollbar relative h-full w-full overscroll-none bg-black ${live ? "pointer-events-auto overflow-y-auto" : "pointer-events-none overflow-hidden"}`}
+      >
+        {Array.from({ length: n }, (_, j) => {
+          const i = front + j;
+          const c = cards[i];
+          const nx = cards[i + 1];
+          // Each its own card: rounded where it meets the black (Safari clips a moving photo only by a clip path).
+          const tail = j < n - 1 || !!end;
+          const clip = `inset(0 round ${r(j > 0)}px ${r(j > 0)}px ${r(tail)}px ${r(tail)}px)`;
+          return (
+            <Fragment key={c.id}>
+              {j > 0 ? <StackGap onHome={onHome} /> : null}
+              <div
+                ref={(el) => {
+                  members.current[j] = el;
+                }}
+                data-member={i}
+                className="relative bg-ground"
+                style={{ minHeight: j === n - 1 ? h : undefined, clipPath: clip, WebkitClipPath: clip }}
+              >
+                <PageBody card={c} edition={edition} photo={photos[j]} h={h} id={`${sec}-${i}`} next={nx ? titleOf(nx) : null} onPick={onPick} flow={tail} />
+              </div>
+            </Fragment>
+          );
+        })}
+        {end ? <SectionEnd next={end} h={h} onNext={onNextSection} /> : null}
+      </div>
+    </Sized.Provider>
   );
 });
 
@@ -388,6 +398,10 @@ function Media({
   markAt?: string;
 }) {
   const { bind: shotRef, state: shotState, ready: shotReady, failed: shotFailed, onLoad: shotLoad, onError: shotError, imgClass: shotClass } = useShot(src);
+  // Small on the tray; once its card opens, the large one on the same element (kept after: it is in by then).
+  const size = useContext(Sized);
+  const [big, setBig] = useState(size === "page");
+  if (size === "page" && !big) setBig(true);
   return (
     <div data-head className="relative overflow-hidden" style={{ height: h }}>
       <ShotGround state={shotState} at={markAt} />
@@ -396,8 +410,9 @@ function Media({
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           ref={shotRef}
-          src={src}
+          src={photoAt(src, big ? "page" : "card")}
           alt={shotFailed ? "" : alt}
+          decoding="async"
           draggable={false}
           onLoad={shotLoad}
           onError={shotError}
@@ -434,7 +449,7 @@ function SubjectPage({
   subject: Subject;
   suggested?: Suggested;
   more?: { count: number; section: string };
-  edition: Edition;
+  edition: EditionRef;
   earlier: boolean;
   photo: RefObject<HTMLDivElement | null>;
   h: number;
@@ -514,7 +529,7 @@ function NotePage({
   note: Note;
   suggested?: Suggested;
   subject: Subject;
-  edition: Edition;
+  edition: EditionRef;
   photo: RefObject<HTMLDivElement | null>;
   h: number;
   id: string;
