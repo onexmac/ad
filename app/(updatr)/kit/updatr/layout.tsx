@@ -24,9 +24,8 @@ const archivo = localFont({
   declarations: [{ prop: "font-stretch", value: "62% 125%" }],
 });
 const michroma = localFont({ src: "../../../../node_modules/@fontsource/michroma/files/michroma-latin-400-normal.woff2", weight: "400" });
-// The labs' remixes (lib/updatr/lab.ts): Chakra Petch's squared numerals, Roboto Condensed.
+// eva01's polymer look (lib/updatr/lab.ts): Chakra Petch's squared capitals.
 const chakra = localFont({ src: "../../../../node_modules/@fontsource/chakra-petch/files/chakra-petch-latin-700-normal.woff2", weight: "700" });
-const condensed = localFont({ src: "../../../../node_modules/@fontsource-variable/roboto-condensed/files/roboto-condensed-latin-wght-normal.woff2", weight: "100 900" });
 
 export const metadata: Metadata = {
   title: "Updatr",
@@ -55,7 +54,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         "--font-archivo": [archivo, "Archivo Variable"],
         "--font-michroma": [michroma, "Michroma"],
         "--font-chakra": [chakra, "Chakra Petch"],
-        "--font-condensed": [condensed, "Roboto Condensed Variable"],
       })}
     >
       <body data-app className="min-h-full">

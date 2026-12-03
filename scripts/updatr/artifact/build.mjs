@@ -6,9 +6,9 @@
 //   node scripts/updatr/artifact/build.mjs <outDir> [eva00|eva01|eva02]
 //
 // Then publish <outDir>/updatr.html (or updatr-<lab>.html) with the files in
-// <outDir>/img/. A lab (lib/updatr/lab.ts) is the app with its posters in
-// that lab's look: eva00 each game's own, eva01 four remixes and demo dates
-// on a bench, eva02 black and white with red accents.
+// <outDir>/img/. A lab (lib/updatr/lab.ts) is the whole app in another look:
+// eva00 the app's own, eva01 the workshop (two looks and demo dates on a
+// bench), eva02 black, white and one red.
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
@@ -25,6 +25,9 @@ if (LAB && !["eva00", "eva01", "eva02"].includes(LAB)) {
   process.exit(1);
 }
 const NAME = LAB ? `updatr-${LAB}.html` : "updatr.html";
+// The look a lab opens in (lib/updatr/lab.ts), set before the first paint, and its ground for the viewer's bars.
+const LOOK = { eva01: "polymer", eva02: "noir" }[LAB] ?? "paper";
+const GROUND = { paper: "#edebe6", noir: "#0c0c0c", polymer: "#f2f3f1" }[LOOK];
 const TITLE = LAB ? `Updatr ${LAB}` : "Updatr";
 fs.mkdirSync(path.join(OUT, "img"), { recursive: true });
 
@@ -77,14 +80,15 @@ const css = (await postcss([tailwind({ base: ROOT })]).process(cssIn, { from: pa
 // 4. Page.
 const page = `<meta charset="utf-8">
 <title>${TITLE}</title>
-<meta name="theme-color" content="#edebe6">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Anton&family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Michroma&family=Chakra+Petch:wght@600;700&family=Roboto+Condensed:wght@400..900&display=swap">
+<meta name="theme-color" content="${GROUND}">
+<script>document.documentElement.dataset.theme=${JSON.stringify(LOOK)}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Anton&family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Michroma&family=Chakra+Petch:wght@600;700&display=swap">
 <style>
 :root { color-scheme: light; }
-html, body { background: #edebe6; color: #0b0b0b; }
+html, body { background: ${GROUND}; }
 body { margin: 0; }
 ${css.replace(/<\/style/g, "<\\/style")}
-:root { --font-geist-sans: "Geist", "Helvetica Neue", Arial, sans-serif; --font-geist-mono: "Geist Mono", ui-monospace, monospace; --font-anton: "Anton", Impact, sans-serif; --font-archivo: "Archivo", "Helvetica Neue", sans-serif; --font-michroma: "Michroma", sans-serif; --font-chakra: "Chakra Petch", sans-serif; --font-condensed: "Roboto Condensed", "Arial Narrow", sans-serif; }
+:root { --font-geist-sans: "Geist", "Helvetica Neue", Arial, sans-serif; --font-geist-mono: "Geist Mono", ui-monospace, monospace; --font-anton: "Anton", Impact, sans-serif; --font-archivo: "Archivo", "Helvetica Neue", sans-serif; --font-michroma: "Michroma", sans-serif; --font-chakra: "Chakra Petch", sans-serif; }
 </style>
 <div id="root" data-app></div>
 <script>${js.outputFiles[0].text.replace(/<\/script/g, "<\\/script")}</script>

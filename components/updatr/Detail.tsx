@@ -656,7 +656,7 @@ export function Detail({
           initial={{ opacity: 0, scale: 1.04 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={springs.expanding}
-          className="absolute inset-0 overflow-hidden bg-ink"
+          className="absolute inset-0 overflow-hidden bg-[var(--slot,var(--ink))]"
         >
           {ownImage ? (
             // eslint-disable-next-line @next/next/no-img-element
@@ -722,7 +722,7 @@ export function Detail({
                   ) : null}
                 </Cascade>
                 <Cascade i={2}>
-                  <h2 className="mt-3 text-[34px] font-medium leading-[1.02] tracking-[-0.035em]">{item.title}</h2>
+                  <h2 className="u-title mt-3 text-[34px] font-medium leading-[1.02] tracking-[-0.035em]">{item.title}</h2>
                 </Cascade>
                 <Cascade i={3}>
                   <p className="mt-5 text-[19px] leading-[1.35] tracking-[-0.01em]">{item.dek}</p>
@@ -760,7 +760,7 @@ export function Detail({
                       Suggested{item.suggested.reason ? ` · ${item.suggested.reason}` : ""}
                     </p>
                   ) : null}
-                  <h2 className="text-[40px] font-bold uppercase leading-[0.9] tracking-[-0.04em]">{item.title}</h2>
+                  <h2 className="u-title text-[40px] font-bold uppercase leading-[0.9] tracking-[-0.04em]">{item.title}</h2>
                 </Cascade>
                 <Cascade i={2}>
                   <p className="mt-7 text-[13px] font-medium uppercase tracking-[0.02em]">
