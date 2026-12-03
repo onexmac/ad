@@ -5,15 +5,12 @@
  * tokens in the route's globals.css).
  *
  * It is the app's arrow, only larger: the same path, the same weight for its
- * size, square caps, a mitred corner. Placing it:
+ * size, square caps, a mitred corner. Small, on the upper right (Marcos,
+ * 3 Dec: "Smaller the icon, towards the upper right. On the upper right."):
  * - Size: its inked box spans SIZE of the square.
- * - Core (playbook, Principles 8): its head outweighs its tail, so its centre
- *   is taken between its box's middle and its ink's centre of mass (CORE of
- *   the way), which moves the arrow toward its tail.
- * - That point sits a touch past the square's middle, up and right alike
- *   (LIFT): the arrow and the square are both symmetric about the diagonal,
- *   so the shaft stays on it and the head's corner keeps the same distance
- *   from the top edge as from the right one.
+ * - Place: the head's corner sits INSET in from the top edge and as far in
+ *   from the right one, so the shaft lies on the square's diagonal, pointing
+ *   out of the corner it sits in.
  *
  *   node scripts/updatr/icon.mjs
  *
@@ -38,9 +35,8 @@ const W = Number(arrows.match(/\bARROW_WEIGHT\s*=\s*([\d.]+)/)?.[1]);
 if (!ARROW || !W) throw new Error("icon: lib/updatr/arrows.ts no longer holds the out arrow and its weight");
 
 const S = 1024; // the canvas
-const SIZE = 0.54; // the arrow's inked box, as a share of the square
-const CORE = 0.5; // from its box's middle (0) to its ink's centre of mass (1)
-const LIFT = 0.01; // past the square's middle, along the diagonal
+const SIZE = 0.32; // the arrow's inked box, as a share of the square
+const INSET = 0.17; // from the top and right edges to the head's corner, as a share of the square
 
 // The app's own colours: the first definition of a token in the stylesheet is the app's look.
 const css = await fs.readFile(path.join(OUT, "globals.css"), "utf8");
@@ -56,29 +52,18 @@ const INK = token(arg("ink", "base-ink"));
 // The cut: a shaft from its tail to its tip, and a head of two bars meeting in a corner.
 const cut = ARROW.match(/^M([\d.]+) ([\d.]+)L([\d.]+) ([\d.]+)M([\d.]+) ([\d.]+)H([\d.]+)V([\d.]+)$/);
 if (!cut) throw new Error("icon: the out arrow is no longer a shaft and a right-angle head; redo the measuring below");
-const [tailX, tailY, tipX, tipY, headX, headY, cornerX, headEnd] = cut.slice(1).map(Number);
+const [tailX, tailY, , , , headY, cornerX] = cut.slice(1).map(Number);
 
 // Its ink. A square cap carries each end half a weight further: along a bar for the head,
 // along the diagonal for the shaft (d on each axis), whose end is as wide again across.
+// The head's corner is the box's top right.
 const h = W / 2;
 const d = h / Math.SQRT2;
 const box = { x0: tailX - 2 * d, y0: headY - h, x1: cornerX + h, y1: tailY + 2 * d };
-const span = box.x1 - box.x0;
-const mid = { x: (box.x0 + box.x1) / 2, y: (box.y0 + box.y1) / 2 };
-// Three bars, each weighed by its length (they share a weight). Near enough: the shaft's tip
-// under the head's corner is counted twice.
-const bars = [
-  { length: Math.hypot(tipX - tailX + 2 * d, tipY - tailY - 2 * d), x: (tailX + tipX) / 2, y: (tailY + tipY) / 2 },
-  { length: cornerX - headX + 2 * h, x: (headX + cornerX) / 2, y: headY },
-  { length: headEnd - headY, x: cornerX, y: (headY + headEnd) / 2 + h },
-];
-const all = bars.reduce((sum, b) => sum + b.length, 0);
-const mass = { x: bars.reduce((sum, b) => sum + b.length * b.x, 0) / all, y: bars.reduce((sum, b) => sum + b.length * b.y, 0) / all };
-const core = { x: mid.x + (mass.x - mid.x) * CORE, y: mid.y + (mass.y - mid.y) * CORE };
 
-const k = (S * SIZE) / span;
-const x = S / 2 + S * LIFT - core.x * k;
-const y = S / 2 - S * LIFT - core.y * k;
+const k = (S * SIZE) / (box.x1 - box.x0);
+const x = S - S * INSET - box.x1 * k;
+const y = S * INSET - box.y0 * k;
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${S} ${S}">
   <rect width="${S}" height="${S}" fill="${GROUND}"/>
