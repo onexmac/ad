@@ -41,7 +41,7 @@ Reported by Marcos, 3 Dec: "Something happens that the app self reloads after a 
 - A photo already no bigger than its place goes out as it came when that is lighter; a site that won't give its photo to the portal sends the browser to the photo itself, as before.
 - **Measured** on the same edition and the same six swipes: decoded photos on arrival 54 → 28 MB; six swipes in, 232 → 125 MB.
 - **What not to do:** don't judge a photo's weight by its file size. A 140 KB JPEG of 1440 × 960 is 5.5 MB on the phone. Count pixels, at the size each place needs.
-- **Still to watch:** each page near the view is also its own layer for the phone's compositor, and those weigh about as much as the photos did. If the page still goes down, 1.3.2's reports will show how much it held and where the reader was.
+- **Still to watch:** each page near the view is also its own layer for the phone's compositor, and those weigh about as much as the photos did. If the page still goes down, 1.3.2's reports will show how much it held and where the reader was. ([#410](https://github.com/onexmac/ad/pull/410))
 
 ## 1.3.2 · 2026-12-03 07:40
 
