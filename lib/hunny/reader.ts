@@ -4,12 +4,13 @@
 //   library  ─ tap a book ─▶  reader (slides in from the right; a right swipe takes it back)
 //   reader:  one unit (a note, a chapter, a part) at a time; push past its end for the next, pull past its top for the
 //            one before. The dock at the bottom is one element: its bar grows into Contents, Settings and Share.
-//   ribbon:  a bookmark hangs from the top of the page while its paragraph is on screen, and folds as it comes and goes.
+//   ribbon:  a bookmark hangs from the top of the page while its paragraph is on screen: cloth, dropped and drawn back.
 //   select:  native selection, then Highlight / Quote / Copy. A quote becomes a picture to share.
 
 import { FRONT, type Block, type Book, type Lang, type Unit } from "./book";
 import { rubber, Spring, SPRINGS, Tracker } from "./spring";
 import { Flap } from "./flap";
+import { Ribbon } from "./ribbon";
 import { renderQuote } from "./quote";
 import { foldAt, foldY, PageCurl, pulled, rgb, solveU, type Paper } from "./curl";
 import { paintPage, picturesReady, preloadPictures, warmPictures } from "./snap";
@@ -354,7 +355,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   const cardPage = h("div", "hb-page");
   cardScroll.appendChild(cardPage);
   card.appendChild(cardScroll);
-  const rib = h("div", "hb-rib", `<i class="body"></i>`);
+  const rib = h("div", "hb-rib");
   const dock = h("div", "hb-dock");
   const panel = h("div", "hb-panel");
   const cut = h("div", "hb-cut");
@@ -1314,6 +1315,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   // back as it shuts.
   const GG_GAP = 10; // between the box and the words
   let gaugeOpen = false;
+  let gaugeHeld = false; // a finger is opening it: its width is the finger's, not a spring's
   let gaugeT = 0;
   let ggTipOn = false;
   let ggFull = 0; // the box's words at their full width
@@ -1357,14 +1359,15 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     fLeft.set(unit.id === FRONT ? "" : p > 0.985 ? t().doneCh : t().leftCh(minsLeft(p)), uncovered);
     fTip.set(ggTipOn ? t().turnHint : "", uncovered);
     measureGauge();
-    gw.to(ggFull, opening ? SPRINGS.box : SPRINGS.lively);
+    if (!gaugeHeld) gw.to(ggFull, opening ? SPRINGS.box : SPRINGS.lively);
   }
-  /** Open or shut the box. `tip`: with the line that says which way a page turns. `ms`: how long it stays (0: until
-   *  told). */
-  function showGauge(on: boolean, o: { tip?: boolean; ms?: number } = {}) {
+  /** Open or shut the box. `tip`: with the line that says which way a page turns. `held`: for a finger, which opens
+   *  it as far as it slides and shuts it by letting go; otherwise it springs open and shuts itself after five
+   *  seconds. */
+  function showGauge(on: boolean, o: { tip?: boolean; held?: boolean } = {}) {
     clearTimeout(gaugeT);
-    const ms = o.ms ?? 5000;
-    if (on && ms) gaugeT = window.setTimeout(() => showGauge(false), ms);
+    gaugeHeld = on && !!o.held;
+    if (on && !gaugeHeld) gaugeT = window.setTimeout(() => showGauge(false), 5000);
     if (on === gaugeOpen && (!on || !!o.tip === ggTipOn)) return;
     const was = gaugeOpen;
     gaugeOpen = on;
@@ -1489,13 +1492,15 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   //
   // A page does not turn sideways. A finger that slides it left or right (Marcos, 3 Dec: "the user gets the text
   // with resistance pushed to the side") moves the words that way against friction. Sliding left, the gauge's box
-  // grows in the room the words leave, with the page and the time left in the chapter; on a book's first page it
-  // also says which way a page turns. A finger that keeps pushing draws the ribbon down from the top right (Marcos,
-  // 3 Dec: "if the user keeps pushing the book mark starts to appear from the top right"), or up and away on a page
-  // that has one; let go with it all the way and the page is marked, or unmarked. Whenever the finger lets go, the
-  // box shuts and the words go back (Marcos, 3 Dec: "The hint should go back as the user release"). Sliding right
-  // there is no room for the box, so there is only the friction. The strip at the left edge is the swipe back to the
-  // shelf.
+  // grows as far as the finger has slid (Marcos, 3 Dec: "there should be feel a gradual grow based on user slide"),
+  // pushing the words ahead of it, with the page and the time left in the chapter coming up letter by letter as its
+  // edge passes them; on a book's first page it also says which way a page turns. Once the box is open, a finger
+  // that keeps pushing draws the ribbon over the top edge at the right (Marcos, 3 Dec: "if the user keeps pushing
+  // the book mark starts to appear from the top right"), or lifts it off a page that has one; let go with it all the
+  // way and it is dropped, and the page marked, or taken back, and the page unmarked. Whenever the finger lets go,
+  // the box shuts and the words go back (Marcos, 3 Dec: "The hint should go back as the user release"). Sliding
+  // right there is no room for the box, so there is only the friction. The strip at the left edge is the swipe back
+  // to the shelf.
   let turnMoved = false;
   {
     let id = -1;
@@ -1505,10 +1510,13 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     let dir: 1 | -1 = 1;
     let col = 0; // the finger's place across the sheet
     const tr = new Tracker();
-    const SIDE_MAX = 150; // the most a finger can push the words aside
-    const RIB_FROM = 70; // how far the finger has gone when the ribbon starts to move, and when it is all the way
-    const RIB_FULL = 170;
+    const SIDE_MAX = 150; // the most a finger can push the words aside by itself
+    const RIB_GAP = 12; // past the box's last of the way, before the ribbon starts to move
+    const RIB_RUN = 84; // and how much further for all of it
     let sideLeft = false; // the slide is to the left: the box is open for it
+    let driven = false; // the box's width is this finger's (not when it was already open, from a tap)
+    let boxRun = 96; // how far a finger slides to open the box all the way
+    let boxFull = false;
     let ribCan = false; // this page has a place to mark, or a mark
     let ribArmed = false;
     const firstPage = () => !!book && unit === book.units[0] && pn === 0;
@@ -1575,23 +1583,39 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       }
       if (lock === "side") {
         const d = e.clientX - x0;
-        fx = Math.sign(d) * rubber(Math.abs(d), SIDE_MAX);
-        tr.add(fx, 0);
+        const far = Math.abs(d);
         // the box is for a slide to the left; a finger that comes back across to the right shuts it
         if (d < 0 !== sideLeft) {
           sideLeft = d < 0;
-          if (sideLeft) haptic.select();
-          showGauge(sideLeft, { tip: firstPage(), ms: 0 });
+          driven = sideLeft && !gaugeOpen;
+          showGauge(sideLeft, { tip: firstPage(), held: true });
+          // a wider box takes a longer slide, so the words never run ahead of the finger
+          boxRun = clamp(ggPush / 0.85, 96, 150);
+          boxFull = false;
         }
+        if (sideLeft && driven) {
+          // the box opens with the slide and pushes the words; past its last of the way they give a little more
+          const k = clamp(far / boxRun, 0, 1);
+          fx = -Math.max(rubber(far, SIDE_MAX), k * ggPush + rubber(Math.max(0, far - boxRun), 70));
+          gw.jump(k * ggFull);
+          if (k >= 1 !== boxFull) {
+            boxFull = k >= 1;
+            if (boxFull) haptic.select();
+          }
+        } else {
+          fx = Math.sign(d) * rubber(far, SIDE_MAX);
+          paintAside();
+        }
+        tr.add(fx, 0);
         if (ribCan) {
-          const r = clamp((-d - RIB_FROM) / (RIB_FULL - RIB_FROM), 0, 1);
+          const r = sideLeft ? clamp((far - boxRun - RIB_GAP) / RIB_RUN, 0, 1) : 0;
           pullRibbon(r);
           if (r >= 1 !== ribArmed) {
             ribArmed = r >= 1;
             if (ribArmed) haptic.select();
           }
         }
-        return paintAside();
+        return;
       }
       if (lock !== "y") return;
       const u = uFor(dy);
@@ -1865,16 +1889,11 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   }
 
   // ---------- the ribbon ----------
-  // One piece of ribbon in the right margin (Marcos, 3 Dec: "from the top right (yes let's put it there)"), hung
-  // from the top edge. It is drawn down from behind the edge and drawn back up; nothing folds, so nothing can be
-  // caught half folded (on a phone the old folding foot showed its back).
-  const RIB_UP = -66;
-  const ribY = new Spring(RIB_UP, (y) => (rib.style.transform = `translate3d(0,${y.toFixed(2)}px,0)`));
+  // A strip of cloth in the right margin (Marcos, 3 Dec: "from the top right (yes let's put it there)"), hung from
+  // the top edge: it comes over the edge and is dropped, and is drawn back up over it (ribbon.ts).
+  const ribbon = new Ribbon(rib, stillPlease);
   let ribShown: Mark | null = null;
-  function ribbonTo(show: boolean, instant = false) {
-    if (instant) return ribY.jump(show ? 0 : RIB_UP);
-    ribY.to(show ? 0 : RIB_UP, show ? SPRINGS.ribbon : SPRINGS.snappy);
-  }
+  const ribbonTo = (show: boolean, instant = false) => ribbon.show(show, instant);
   function visibleMark(): Mark | null {
     if (!book || !unit) return null;
     const paged = S.mode === "pages";
@@ -1936,7 +1955,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   /** The ribbon under a finger that keeps pushing a page aside (above): `r` of the way to where letting go changes
    *  it. On a page without a mark it comes down; on one that has a mark it goes up and away. */
   function pullRibbon(r: number) {
-    ribY.jump(RIB_UP * (ribShown ? r : 1 - r));
+    ribbon.pull(r);
   }
   /** The finger let go: `take`, and the page is marked or unmarked; otherwise the ribbon goes back to how it was. */
   function dropRibbon(take: boolean) {

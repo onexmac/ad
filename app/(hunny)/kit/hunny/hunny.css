@@ -255,13 +255,17 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 .hb-card .hb-scroll { overflow: hidden; }
 
 /* ---------- the ribbon ---------- */
-/* One piece of ribbon in one flat colour, hanging from the top edge where the edge is straight: it starts a pixel
-   past the frame's corner (28), and the page's margin is wide enough to hold it clear of every word (42: 29 + 9 + 4). Its foot is a V cut out of that one piece (Marcos, 3 Dec: "still has that weird
-   overlay": the old foot was a second, folding part, and its darker back showed on a phone). Nothing is laid on it:
-   no second part, no shade, no sheen. */
-.hb-rib { position: absolute; top: 0; right: 29px; width: 9px; height: 46px; z-index: 6; cursor: pointer; transform: translate3d(0, -66px, 0); will-change: transform; }
+/* The ribbon (lib/hunny/ribbon.ts): a strip of cloth in one flat colour, hanging from the top edge where the edge is
+   straight: it starts a pixel past the frame's corner (28), and the page's margin is wide enough to hold it clear of
+   every word (42: 29 + 9 + 4). It is cut into six lengths, each hinged to the one above and turned in depth, so it
+   comes over the edge, falls and sways as cloth; the last has the V cut out of its foot. Nothing is laid on it: no
+   second part, no shade, no sheen, the same colour on its back (Marcos, 3 Dec: "plain orange good, no showdown
+   good"). */
+.hb-rib { position: absolute; top: 0; right: 29px; width: 9px; height: 48px; z-index: 6; cursor: pointer; perspective: 110px; perspective-origin: 50% 0; visibility: hidden; }
 .hb-rib::after { content: ""; position: absolute; inset: 0 -24px -10px -4px; }
-.hb-rib .body { position: absolute; left: 0; right: 0; top: -30px; bottom: 0; background: var(--accent); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 4.5px), 0 100%); }
+.rb { position: absolute; left: 0; right: 0; top: calc(100% - .5px); height: 8.5px; background: var(--accent); transform-origin: 50% 0; transform-style: preserve-3d; }
+.hb-rib > .rb { top: 0; }
+.rb.foot { clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 4.5px), 0 100%); }
 
 /* ---------- snap and pages ---------- */
 .snap-marks { position: absolute; inset: 0; pointer-events: none; }
