@@ -2,14 +2,15 @@
 // "the most common highlights have an orange wiggly underline mark those most saved quotes").
 //
 // The Book of Hunny's first readers are ten imagined ones, each played by an agent that read the whole book and
-// highlighted it as that reader would: data/hunny/readers.json keeps who they are and everything each one saved,
-// and scripts/hunny/popular.mjs counts them into data/hunny/popular.json, the passages saved by the most of them.
+// highlighted it as that reader would: readers.json in the book's folder (data/hunny/books/hunny) keeps who they
+// are and everything each one saved, and scripts/hunny/popular.mjs counts them into the popular.json beside it,
+// the passages saved by the most of them. Any book may have a popular.json of its own.
 //
 // A passage is kept as its words, not as positions, so the book can be edited: here it is looked up in the text it
 // belongs to, and one whose words are no longer there is simply not shown.
-import type { Block, Book } from "./book";
+import type { Block, Book } from "./book.ts";
 
-/** A passage as data/hunny/popular.json keeps it: its unit and text block (the same in both languages), how many
+/** A passage as a book's popular.json keeps it: its unit and text block (the same in both languages), how many
  *  readers saved it and who, and its words in each language. */
 export type PopularQuote = { u: string; i: number; n: number; by: string[]; en: string; es: string };
 /** A passage placed in one book: characters `a` to `b` of text block `i` of unit `u`, as the page counts them. */

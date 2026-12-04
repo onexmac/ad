@@ -145,3 +145,148 @@ export class Flap {
     this.raf = requestAnimationFrame(step);
   }
 }
+
+/**
+ * Words that give way at their right edge (Marcos, 4 Dec: "slide (fades flap out the text) to show a copy and a
+ * remove button"): a neighbour takes room from the right, and each letter standing in that room turns to blank,
+ * through one other letter, as a board's does; when the room is given back the letters turn in again. Nothing
+ * moves and nothing wraps again: the words keep their places, and only what no longer fits is gone.
+ *
+ * The words that room can reach are cut into the board's cells when it is first taken, and are plain text again
+ * once all of it is back.
+ */
+export class FlapEdge {
+  private cells: { face: HTMLElement; ch: string; gap: number; out: boolean; at: number; spin: string }[] = [];
+  private plain: string | null = null;
+  private raf = 0;
+  private taken = 0;
+  /** `reach`: the most room that will ever be taken, in px. */
+  constructor(
+    private el: HTMLElement,
+    private still: () => boolean,
+    private reach = Infinity,
+  ) {}
+
+  /** Take `w` px from the element's right edge (0 gives it all back). */
+  take(w: number) {
+    this.taken = Math.max(0, w);
+    if (!this.cells.length) {
+      if (!this.taken) return;
+      this.build();
+    }
+    const now = performance.now();
+    let busy = false;
+    for (const c of this.cells) {
+      const out = c.gap < this.taken;
+      if (out !== c.out) {
+        c.out = out;
+        c.at = now;
+        c.spin = FLAPS[Math.floor(Math.random() * FLAPS.length)];
+      }
+      if (c.at >= 0) busy = true;
+    }
+    if (busy) this.run();
+    else if (!this.taken) this.rest();
+  }
+
+  /** Plain text again, at once. */
+  rest() {
+    cancelAnimationFrame(this.raf);
+    this.raf = 0;
+    this.taken = 0;
+    if (this.plain !== null) this.el.innerHTML = this.plain;
+    this.plain = null;
+    this.cells = [];
+  }
+
+  /** Cut the words within `reach` of the right edge into cells, and nothing else: the lines are broken where
+   *  they broke as plain text and kept from wrapping again, and every word the room cannot touch stays the text
+   *  it was, so not a letter of it moves when the cut is made (cells lose the kerning between them). */
+  private build() {
+    this.plain = this.el.innerHTML;
+    const right = this.el.getBoundingClientRect().right;
+    const texts: Text[] = [];
+    const w = document.createTreeWalker(this.el, NodeFilter.SHOW_TEXT);
+    let n: Node | null;
+    while ((n = w.nextNode())) texts.push(n as Text);
+    const made: { el: HTMLElement; face: HTMLElement; ch: string }[] = [];
+    const rg = document.createRange();
+    for (const t of texts) {
+      // where each word stands as plain text
+      const parts = (t.data ?? "").split(/(\s+)/);
+      const at: ({ top: number; right: number } | null)[] = [];
+      let off = 0;
+      for (const part of parts) {
+        if (part && !/^\s+$/.test(part)) {
+          rg.setStart(t, off);
+          rg.setEnd(t, off + part.length);
+          const r = rg.getClientRects()[0] ?? rg.getBoundingClientRect();
+          at.push({ top: r.top, right: rg.getBoundingClientRect().right });
+        } else at.push(null);
+        off += part.length;
+      }
+      const line = document.createElement("span");
+      line.className = "fl-l";
+      let buf = "";
+      const flush = () => {
+        if (buf) line.appendChild(document.createTextNode(buf));
+        buf = "";
+      };
+      let top: number | null = null;
+      parts.forEach((part, k) => {
+        if (!part) return;
+        const here = at[k];
+        if (!here) {
+          // the space a line was broken at is that break, said outright
+          const next = at[k + 1];
+          if (top !== null && next && next.top > top + 2) {
+            flush();
+            line.appendChild(document.createElement("br"));
+          } else buf += part;
+          return;
+        }
+        top = here.top;
+        if (right - here.right > this.reach) return void (buf += part);
+        flush();
+        const run = document.createElement("span");
+        run.className = "fl-w";
+        for (const ch of part) {
+          const el = document.createElement("span");
+          el.className = "fl";
+          const hold = document.createElement("span");
+          hold.textContent = ch;
+          const face = document.createElement("i");
+          face.textContent = ch;
+          el.append(hold, face);
+          run.appendChild(el);
+          made.push({ el, face, ch });
+        }
+        line.appendChild(run);
+      });
+      flush();
+      t.replaceWith(line);
+    }
+    this.cells = made.map((m) => ({ face: m.face, ch: m.ch, gap: right - m.el.getBoundingClientRect().right, out: false, at: -1, spin: "" }));
+  }
+
+  private run() {
+    if (this.raf) return;
+    const step = (now: number) => {
+      this.raf = 0;
+      let busy = false;
+      for (const c of this.cells) {
+        if (c.at < 0) continue;
+        if (this.still() || now - c.at >= TURN) {
+          c.face.textContent = c.out ? "" : c.ch;
+          c.at = -1;
+        } else {
+          c.face.textContent = c.ch === c.ch.toUpperCase() ? c.spin.toUpperCase() : c.spin;
+          busy = true;
+        }
+      }
+      if (busy) this.raf = requestAnimationFrame(step);
+      else if (!this.taken) this.rest();
+    };
+    this.raf = requestAnimationFrame(step);
+  }
+}

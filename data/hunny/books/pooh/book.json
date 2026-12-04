@@ -1,0 +1,31 @@
+{
+  "order": 2,
+  "author": "A. A. Milne",
+  "year": "1926",
+  "publisher": "Methuen & Co. Ltd.",
+  "cover": { "cloth": "crimson", "foil": "gold", "art": { "src": "illus61", "w": 323, "h": 300 } },
+  "editions": {
+    "en": {
+      "subtitle": "Decorations by E. H. Shepard",
+      "place": "London",
+      "note": "Shepard's drawings and the map are from the 1926 edition.",
+      "dedication": {
+        "to": "To Her",
+        "lines": ["Hand in hand we come", "Christopher Robin and I", "To lay this book in your lap.", "Say you’re surprised?", "Say you like it?", "Say it’s just what you wanted?", "Because it’s yours—", "Because we love you."]
+      },
+      "source": "Project Gutenberg #67098 (the 1926 first edition).",
+      "rights": "Public domain in the United States since 2022 (published 1926)."
+    },
+    "es": {
+      "subtitle": "Dibujos de E. H. Shepard",
+      "place": "Londres",
+      "note": "Los dibujos de Shepard y el mapa son de la edición de 1926.",
+      "dedication": {
+        "to": "A Ella",
+        "lines": ["De la mano venimos", "Christopher Robin y yo", "a poner este libro en tu regazo.", "¿Dirás que te sorprende?", "¿Dirás que te gusta?", "¿Dirás que es justo lo que querías?", "Porque es tuyo—", "porque te queremos."]
+      },
+      "source": "Translated for this app from the English edition here, paragraph for paragraph.",
+      "rights": "Ours: a new translation of a public-domain text."
+    }
+  }
+}
