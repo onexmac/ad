@@ -15,6 +15,7 @@ import type { Popular } from "./popular";
 import { rubber, Spring, SPRINGS, Tracker } from "./spring";
 import { Flap, FlapEdge } from "./flap";
 import { Ribbon } from "./ribbon";
+import { shelfDrag } from "./shelf";
 import { renderQuote } from "./quote";
 import { foldAt, foldY, PageCurl, pulled, rgb, solveU, type Paper } from "./curl";
 import { paintPage, picturesReady, preloadPictures, warmPictures } from "./snap";
@@ -46,7 +47,10 @@ type High = { id: string; book: string; lang: Lang; u: string; a: { i: number; o
  *  one language the app was in). `speed`: the words read and the time they took, by language (the reading speed).
  *  `id`: this install's random name, sent with its reading speeds and with nothing else. `seen`: what has been
  *  shown once and is not shown again (`rows`: how a kept row gives up its keys). */
-type Store = { v?: number; s: Settings; pos: Record<string, Pos>; marks: Mark[]; highs: High[]; open?: string; speed?: Record<string, { w: number; ms: number }>; id?: string; seen?: { rows?: boolean } };
+/** One of the reader's own sections of the shelf. `hand`: its books lie as the reader put them; until then the one
+ *  opened last lies first. The first of them is "My bookshelf"; a book in none of them is in the library. */
+type Shelf = { id: string; name?: string; books: string[]; hand?: boolean };
+type Store = { v?: number; s: Settings; pos: Record<string, Pos>; marks: Mark[]; highs: High[]; open?: string; speed?: Record<string, { w: number; ms: number }>; id?: string; seen?: { rows?: boolean }; shelves?: Shelf[]; lib?: string[] };
 /** An edition's name where things go by edition (the popular quotes): the book and its language. */
 const edKey = (b: { id: string; lang: Lang }) => `${b.id}:${b.lang}`;
 /** A language in its own name, as the language setting shows it. */
@@ -80,6 +84,8 @@ const T = {
     mode: "Reading", mScroll: "Scroll", mSnap: "Snap", mPages: "Pages", pop: "Popular quotes", lang: "Language",
     page: "Page", leftCh: (n: number) => `${n} min left`, doneCh: "End of the chapter", turnHint: "Swipe up\nto turn the page", front: "Title page", by: "by", where: "Where you are",
     firstPub: (y: string, who: string) => `First published in ${y} by ${who}`,
+    mine: "My bookshelf", theLib: "The library", newShelf: "A new shelf", nameIt: "Name this shelf",
+    noneMine: "The books you open come to lie here.", noneLib: "Every book is on your shelves.", noneOwn: "Nothing on this shelf.",
   },
   es: {
     contents: "Índice", settings: "Ajustes", share: "Compartir una cita",
@@ -97,6 +103,8 @@ const T = {
     mode: "Lectura", mScroll: "Continuo", mSnap: "Pantallas", mPages: "Páginas", pop: "Citas populares", lang: "Idioma",
     page: "Página", leftCh: (n: number) => `faltan ${n} min`, doneCh: "Fin del capítulo", turnHint: "Deslizá hacia arriba\npara pasar la página", front: "Portada", by: "por", where: "Dónde vas",
     firstPub: (y: string, who: string) => `Publicado por primera vez en ${y} por ${who}`,
+    mine: "Mi estante", theLib: "La biblioteca", newShelf: "Un estante nuevo", nameIt: "Ponele nombre",
+    noneMine: "Los libros que abrís vienen a quedar acá.", noneLib: "Todos los libros están en tus estantes.", noneOwn: "Nada en este estante.",
   },
 };
 
@@ -386,42 +394,69 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   };
 
   // ---------- library ----------
-  // Every edition is on the shelf (Marcos, 4 Dec: "put all books on the main, with a dark bluegray wiggly line with
-  // language (English Spanish) as line separator between both versions"): each language's books side by side under
-  // a wiggly line that says which, the device's language first.
-  function renderLibrary() {
-    lib.innerHTML = "";
-    const inner = h("div", "lib-in");
-    const top = h("div", "lib-top");
-    top.append(h("span", "lib-mark", "Hunny"), h("span", "lib-count", ids.length > 1 ? t().books(ids.length) : ""));
-    inner.appendChild(top);
-    // one of each book, in the language the books are read in (Marcos, 4 Dec: "Can we have the language as a Aa
-    // feature instead of different book"); a book that has no edition in it lies there in the one it has
-    const shelfEl = h("div", "lib-shelf");
-    for (const id of ids) {
-      const b = ed(id);
-      if (!b) continue;
-      const lang = b.lang;
-      const card = h("button", "lib-card");
-      card.type = "button";
-      card.dataset.book = id;
-      card.dataset.lang = lang;
-      // its binding: the cloth and the foil it names, whose colours are the stylesheet's (hunny.css, "the binder's cloths")
-      card.dataset.cloth = b.cover.cloth;
-      card.dataset.foil = b.cover.foil;
-      const pos = store.pos[id];
-      const u = pos ? b.units.find((x) => x.id === pos.u) : undefined;
-      const ui = u ? b.units.indexOf(u) : -1;
-      // the drawing stamped on the cover is the book's own (book.json, `cover.art`), and need not be a picture in
-      // its text: The Book of Hunny's is Sanders walking with Mica, from their sheet (Marcos, 3 Dec: "sanders not
-      // Winnie", then "Use this one")
-      const art = b.cover.art;
-      const vol = `${t().vol} ${roman(ids.indexOf(id) + 1)}`;
-      // the book as a thing: its boards, the pages between them, a cloth cover stamped with its title (in the
-      // edition's own language); under it, your place. No button: the book is what is tapped (Marcos, 4 Dec: "on
-      // main remove the continue button")
-      // (each face of it is its own plane: hunny.css, "THE BOOK")
-      card.innerHTML = `<div class="bk" lang="${lang}"><i class="bk-sh"></i>
+  // The shelf is in sections (Marcos, 4 Dec: "The ui will have two sections (no longer languages, remember?) up is:
+  // my bookshelf ; below: the library ; opening a book sends it to my bookshelf, I can long press to drag and drop
+  // between sections, by default the most recent goes on top unless the user dragged them, we can drag it into a new
+  // section"). The reader's sections are kept in the store, My bookshelf first; the library is every book that is in
+  // none of them, in the order the books came in unless the reader has laid them otherwise.
+  const shelves = () => {
+    const all = (store.shelves ??= [{ id: "mine", books: [] }]);
+    if (!all.length) all.push({ id: "mine", books: [] });
+    return all;
+  };
+  if (!store.shelves) {
+    // a reader from before the sections: the books they have a place in are theirs, the open one first
+    shelves()[0].books = ids.filter((id) => store.pos[id]).sort((x, y) => +(y === store.open) - +(x === store.open));
+  }
+  const known = (list: string[]) => [...new Set(list)].filter((id) => ids.includes(id));
+  const shelved = () => new Set(shelves().flatMap((sh) => sh.books));
+  const libIds = () => {
+    const on = shelved();
+    const rest = ids.filter((id) => !on.has(id));
+    const laid = known(store.lib ?? []).filter((id) => !on.has(id));
+    return [...laid, ...rest.filter((id) => !laid.includes(id))];
+  };
+  /** A book has been opened: from the library it goes to the top of My bookshelf; on a shelf nobody has arranged it
+   *  goes to the top of that. Says whether the shelf changed. */
+  function shelve(id: string) {
+    const all = shelves();
+    const at = all.find((sh) => sh.books.includes(id));
+    if (!at) all[0].books.unshift(id);
+    else if (!at.hand && at.books[0] !== id) at.books = [id, ...at.books.filter((x) => x !== id)];
+    else return false;
+    return true;
+  }
+  let shelfStale = false; // the shelf's books are not where the store says: put right while a book covers it
+  const tidyShelf = () => {
+    if (!shelfStale) return;
+    shelfStale = false;
+    renderLibrary();
+  };
+
+  /** A book as a thing on the shelf: its boards, the pages between them, a cloth cover stamped with its title; under
+   *  it, your place. */
+  function cardOf(id: string) {
+    const b = ed(id)!;
+    const lang = b.lang;
+    const card = h("button", "lib-card");
+    card.type = "button";
+    card.dataset.book = id;
+    card.dataset.lang = lang;
+    // its binding: the cloth and the foil it names, whose colours are the stylesheet's (hunny.css, "the binder's cloths")
+    card.dataset.cloth = b.cover.cloth;
+    card.dataset.foil = b.cover.foil;
+    const pos = store.pos[id];
+    const u = pos ? b.units.find((x) => x.id === pos.u) : undefined;
+    const ui = u ? b.units.indexOf(u) : -1;
+    // the drawing stamped on the cover is the book's own (book.json, `cover.art`), and need not be a picture in
+    // its text: The Book of Hunny's is Sanders walking with Mica, from their sheet (Marcos, 3 Dec: "sanders not
+    // Winnie", then "Use this one")
+    const art = b.cover.art;
+    const vol = `${t().vol} ${roman(ids.indexOf(id) + 1)}`;
+    // the title is in the edition's own language. No button: the book is what is tapped (Marcos, 4 Dec: "on main
+    // remove the continue button")
+    // (each face of it is its own plane: hunny.css, "THE BOOK")
+    card.innerHTML = `<div class="bk" lang="${lang}"><i class="bk-sh"></i>
       <div class="bk-body"><i class="bk-back"></i><i class="bk-back-r"></i><i class="bk-back-b"></i><i class="bk-pg-t"></i><i class="bk-pg-l"></i><i class="bk-pg-r"></i><i class="bk-pg-b"></i></div>
       <div class="bk-leaf"><i class="bk-in"></i><i class="bk-bd-l"></i><i class="bk-bd-r"></i><i class="bk-bd-b"></i><div class="bk-cover"><div class="bk-plate">
         <div class="lib-art">${art ? `<span class="ink" data-src="${addr(art.src)}" style="aspect-ratio:${art.w}/${art.h}"></span>` : ""}</div>
@@ -431,11 +466,64 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       </div></div></div></div>
       <div class="lib-go"><div class="lib-where">${u ? `<b>${Math.round((ui / b.units.length) * 100)}%</b> ${u.kicker || u.title}` : vol}</div>
       <i class="lib-prog"><i style="width:${u ? ((ui + 0.5) / b.units.length) * 100 : 0}%"></i></i></div>`;
-      card.onclick = () => openBook(id, false, card);
-      drawInks(card);
-      shelfEl.appendChild(card);
-    }
-    inner.appendChild(shelfEl);
+    card.onclick = () => openBook(id, false, card);
+    drawInks(card);
+    return card;
+  }
+  /** A section: its name, a wave to the edge, and its books. `own`: one the reader made, whose name is theirs to
+   *  write. A section with no books says what comes to lie in it. */
+  function secOf(key: string, name: string, books: string[], none: string, own?: Shelf) {
+    const sec = h("section", "lib-sec");
+    sec.dataset.sec = key;
+    const head = h("div", "lib-sh");
+    if (own) {
+      // the name is written where it is read: the field is as wide as its words (the span under it is their measure)
+      const lab = h("label", "lib-name");
+      const size = h("span");
+      const field = h("input");
+      field.type = "text";
+      field.maxLength = 32;
+      field.placeholder = t().nameIt;
+      field.setAttribute("aria-label", t().nameIt);
+      field.enterKeyHint = "done";
+      field.value = name;
+      const fit = () => (size.textContent = field.value || field.placeholder);
+      fit();
+      field.oninput = fit;
+      field.onchange = () => {
+        own.name = field.value.trim() || undefined;
+        save();
+      };
+      field.onkeydown = (e) => {
+        if (e.key === "Enter") field.blur();
+      };
+      lab.append(size, field);
+      head.appendChild(lab);
+    } else head.appendChild(h("span", "", name));
+    head.appendChild(h("i"));
+    const shelfEl = h("div", "lib-shelf");
+    shelfEl.appendChild(h("p", "lib-none", none));
+    for (const id of books) shelfEl.appendChild(cardOf(id));
+    shelfEl.classList.toggle("none", !books.length);
+    sec.append(head, shelfEl);
+    return sec;
+  }
+  function renderLibrary() {
+    const y = lib.scrollTop;
+    lib.innerHTML = "";
+    const inner = h("div", "lib-in");
+    const top = h("div", "lib-top");
+    top.append(h("span", "lib-mark", "Hunny"), h("span", "lib-count", ids.length > 1 ? t().books(ids.length) : ""));
+    inner.appendChild(top);
+    // one of each book, in the language the books are read in (Marcos, 4 Dec: "Can we have the language as a Aa
+    // feature instead of different book"); a book that has no edition in it lies there in the one it has
+    shelves().forEach((sh, i) => {
+      inner.appendChild(secOf(sh.id, i ? (sh.name ?? "") : t().mine, known(sh.books), i ? t().noneOwn : t().noneMine, i ? sh : undefined));
+    });
+    // between the reader's sections and the library: where a book is let go to start a section of its own. It is
+    // always there, so nothing moves when a book is lifted; it only shows then.
+    inner.appendChild(h("div", "lib-new", `<span>${t().newShelf}</span>`));
+    inner.appendChild(secOf("lib", t().theLib, libIds(), t().noneLib));
     // at the foot: what the books on the shelf say of themselves (whose drawings, whose translation), each once
     const note = h("p", "lib-note", [...new Set(ids.map((id) => ed(id)?.note).filter(Boolean))].join(" "));
     if (data.version) {
@@ -447,7 +535,70 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     }
     inner.appendChild(note);
     lib.appendChild(inner);
+    lib.scrollTop = y;
   }
+  // A book is held, lifted, and let go somewhere else (shelf.ts). The books are moved where they stand, and the
+  // order is written down from the shelf as it then is.
+  cleanups.push(
+    shelfDrag({
+      scroller: lib,
+      card: ".lib-card",
+      section: ".lib-shelf",
+      zone: ".lib-sec",
+      fresh: ".lib-new",
+      also: ".lib-sh, .lib-none, .lib-new, .lib-note",
+      inset: { bottom: 84 }, // the dock
+      can: () => shelf && !paneId && !opening,
+      onLift: () => haptic.select(),
+      onHover(gap) {
+        lib.querySelectorAll(".over").forEach((el) => el.classList.remove("over"));
+        if (gap?.kind === "new") lib.querySelector(".lib-new")?.classList.add("over");
+        else if (gap) gap.section.classList.add("over");
+        if (gap) haptic.select();
+      },
+      onDrop(card, gap) {
+        const id = card.dataset.book!;
+        const from = card.closest<HTMLElement>(".lib-sec");
+        let to: HTMLElement;
+        if (gap.kind === "new") {
+          // the only book of a section the reader made, let go on the strip: it has its section already
+          if (from && from.dataset.sec !== "mine" && from.dataset.sec !== "lib" && from.querySelectorAll(".lib-card").length === 1) return;
+          const sh: Shelf = { id: `s${Date.now().toString(36)}`, books: [id], hand: true };
+          shelves().push(sh);
+          to = secOf(sh.id, "", [], t().noneOwn, sh);
+          to.classList.add("fresh");
+          lib.querySelector(".lib-new")!.before(to);
+          to.querySelector(".lib-shelf")!.appendChild(card);
+        } else {
+          to = gap.section.closest<HTMLElement>(".lib-sec")!;
+          const rest = [...gap.section.querySelectorAll<HTMLElement>(".lib-card")].filter((c) => c !== card);
+          gap.section.insertBefore(card, rest[gap.index] ?? null);
+        }
+        // the order, read off the shelf: the section it was let go in is now as the reader laid it
+        const all = shelves();
+        for (const sec of lib.querySelectorAll<HTMLElement>(".lib-sec")) {
+          const books = [...sec.querySelectorAll<HTMLElement>(".lib-card")].map((c) => c.dataset.book!);
+          sec.querySelector(".lib-shelf")!.classList.toggle("none", !books.length);
+          const key = sec.dataset.sec!;
+          if (key === "lib") {
+            if (sec === to) store.lib = books;
+            continue;
+          }
+          const sh = all.find((x) => x.id === key);
+          if (!sh) continue;
+          // (a book the shelf has no edition of stays written where it was)
+          sh.books = [...books, ...sh.books.filter((x) => !ids.includes(x))];
+          if (sec === to) sh.hand = true;
+          // a section the reader made, with nothing left in it, goes
+          if (key !== "mine" && !books.length) {
+            all.splice(all.indexOf(sh), 1);
+            sec.remove();
+          }
+        }
+        save();
+      },
+    }),
+  );
   const roman = (n: number) => ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"][n] ?? `${n}`;
 
   // ---------- reader structure ----------
@@ -524,6 +675,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     root.dataset.book = b.id;
     root.dataset.cloth = b.cover.cloth; // the cloth it is bound in colours the reader's accent
     store.open = id;
+    if (shelve(id)) shelfStale = true;
     save();
     atShelf(false);
     const pos = to ? { u: to.u, ...landAt(to.i) } : store.pos[id];
@@ -534,9 +686,11 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     warmBook(book, u);
     if (!keep) haptic.select();
     let wait = instant ? 320 : 1150; // the cover's swing
-    if (instant) readX.jump(0);
-    else if (!from || stillPlease() || !openCover(from)) {
-      readX.to(0, SPRINGS.settle);
+    if (instant) {
+      readX.jump(0);
+      tidyShelf();
+    } else if (!from || stillPlease() || !openCover(from)) {
+      readX.to(0, SPRINGS.settle, tidyShelf);
       wait = 520;
     }
     // opened at a bookmark or a highlight: its paragraph shows itself once the page is the screen
@@ -649,6 +803,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       back();
       readX.jump(0);
       opening = false;
+      tidyShelf(); // the book is the screen: the shelf under it is laid as it now is
       if (relayLater) relayout();
       else queueSnap();
       relayLater = false;
@@ -2904,9 +3059,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       if (paneId) fBarS.set(shelfSub());
       lib.classList.add("swap");
       langT = window.setTimeout(() => {
-        const y = lib.scrollTop;
         renderLibrary();
-        lib.scrollTop = y;
         void lib.offsetHeight; // the new covers start out dipped, so that they come up
         lib.classList.remove("swap");
       }, 160);
