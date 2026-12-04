@@ -21,11 +21,11 @@ const add = (id, lang, file, meta) => {
   books.push(withPictures(parseBook(id, lang, fs.readFileSync(file, "utf8"), meta), pics));
 };
 if (hunnyDir) {
-  add("hunny", "en", path.join(hunnyDir, "hunny.md"), { subtitle: "with The Lay of Fangorn", author: "M. Navarro" });
-  add("hunny", "es", path.join(hunnyDir, "miel.md"), { subtitle: "con El Cantar de Fangorn", author: "M. Navarro" });
+  add("hunny", "en", path.join(hunnyDir, "hunny.md"), { subtitle: "with The Lay of Fangorn", author: "M. Navarro", publisher: "Adelante Libros", year: "2026" });
+  add("hunny", "es", path.join(hunnyDir, "miel.md"), { subtitle: "con El Cantar de Fangorn", author: "M. Navarro", publisher: "Adelante Libros", year: "2026" });
 }
-add("pooh", "en", path.join(data, "pooh.en.md"), { subtitle: "Decorations by E. H. Shepard", author: "A. A. Milne" });
-add("pooh", "es", path.join(data, "pooh.es.md"), { subtitle: "Dibujos de E. H. Shepard", author: "A. A. Milne" });
+add("pooh", "en", path.join(data, "pooh.en.md"), { subtitle: "Decorations by E. H. Shepard", author: "A. A. Milne", publisher: "Methuen & Co. Ltd.", place: "London", year: "1926" });
+add("pooh", "es", path.join(data, "pooh.es.md"), { subtitle: "Dibujos de E. H. Shepard", author: "A. A. Milne", publisher: "Methuen & Co. Ltd.", place: "Londres", year: "1926" });
 
 const bundle = await esbuild.build({
   stdin: {

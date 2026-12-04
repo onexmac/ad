@@ -7,15 +7,16 @@
 //   ribbon:  a bookmark hangs from the top of the page while its paragraph is on screen, and folds as it comes and goes.
 //   select:  native selection, then Highlight / Quote / Copy. A quote becomes a picture to share.
 
-import type { Block, Book, Lang, Unit } from "./book";
+import { FRONT, type Block, type Book, type Lang, type Unit } from "./book";
 import { rubber, Spring, SPRINGS, Tracker } from "./spring";
 import { renderQuote } from "./quote";
 import { foldAt, foldY, PageCurl, pulled, rgb, solveU, type Paper } from "./curl";
 import { paintPage, picturesReady, preloadPictures, warmPictures } from "./snap";
 import { GRAIN, grainTile } from "./grain";
 
-/** `changelog` rides in the page in an artifact; on the site it is fetched from `logUrl` when the list is opened. */
-export type HunnyData = { books: Book[]; base: string; version?: string; changelog?: string; logUrl?: string };
+/** `changelog` rides in the page in an artifact; on the site it is fetched from `logUrl` when the list is opened.
+ *  `paceUrl` is where reading speeds are sent (pace/route.ts); without it, as in an artifact, they stay on the device. */
+export type HunnyData = { books: Book[]; base: string; version?: string; changelog?: string; logUrl?: string; paceUrl?: string };
 
 type FaceId = "news" | "garamond" | "literata" | "inter";
 type ThemeId = "paper" | "hunny" | "wood" | "night";
@@ -25,7 +26,9 @@ type Settings = { size: number; face: FaceId; lead: number; theme: ThemeId; lang
 type Pos = { u: string; i: number; f: number };
 type Mark = { id: string; book: string; u: string; i: number; t: number };
 type High = { id: string; book: string; lang: Lang; u: string; a: { i: number; o: number }; b: { i: number; o: number }; text: string; t: number };
-type Store = { s: Settings; pos: Record<string, Pos>; marks: Mark[]; highs: High[]; open?: string };
+/** `speed`: the words read and the time they took, by language (the reading speed). `id`: this install's random name,
+ *  sent with its reading speeds and with nothing else. */
+type Store = { s: Settings; pos: Record<string, Pos>; marks: Mark[]; highs: High[]; open?: string; speed?: Record<string, { w: number; ms: number }>; id?: string };
 
 const KEY = "hunny:v1";
 const LEADS = [1.42, 1.6, 1.82];
@@ -49,9 +52,12 @@ const T = {
     wide: "Wide", square: "Square", shareBtn: "Share", save: "Save", hold: "Or hold the picture to keep it.", left: "min left", end2: "Read", vol: "Book",
     themes: { paper: "Paper", hunny: "Hunny", wood: "Wood", night: "Night" }, books: "Two books from the Wood",
     pages: "Chapter", start: "Start", lay: "Bound after it", es: "Español", en: "English", tapMap: "Pinch or double-tap to look closer",
-    hunnySub: "with The Lay of Fangorn", hunnyBy: "M. Navarro", poohSub: "Decorations by E. H. Shepard", poohBy: "A. A. Milne · 1926",
+    hunnySub: "with The Lay of Fangorn", hunnyBy: "M. Navarro · 2026", poohSub: "Decorations by E. H. Shepard", poohBy: "A. A. Milne · 1926",
     note: "Shepard's drawings and the map are from the 1926 edition.", changes: "Changes", close: "Close", asked: "Marcos", bug: "Marcos, a bug",
     mode: "Reading", mScroll: "Scroll", mSnap: "Snap", mPages: "Pages",
+    page: "Page", leftCh: "min left in the chapter", doneCh: "End of the chapter", front: "Title page", by: "by", where: "Where you are",
+    firstPub: (y: string, who: string) => `First published in ${y} by ${who}`, toHer: "To Her",
+    ded: ["Hand in hand we come", "Christopher Robin and I", "To lay this book in your lap.", "Say you’re surprised?", "Say you like it?", "Say it’s just what you wanted?", "Because it’s yours—", "Because we love you."],
   },
   es: {
     begin: "Empezar", cont: "Seguir", contents: "Índice", settings: "Ajustes", share: "Compartir una cita",
@@ -63,9 +69,12 @@ const T = {
     wide: "Ancha", square: "Cuadrada", shareBtn: "Compartir", save: "Guardar", hold: "O mantené el dedo en la imagen para guardarla.", left: "min", end2: "Leído", vol: "Libro",
     themes: { paper: "Papel", hunny: "Hunny", wood: "Bosque", night: "Noche" }, books: "Dos libros del Bosque",
     pages: "Capítulo", start: "Inicio", lay: "Encuadernado después", es: "Español", en: "English", tapMap: "Pellizcá o tocá dos veces para acercarte",
-    hunnySub: "con El Cantar de Fangorn", hunnyBy: "M. Navarro", poohSub: "Dibujos de E. H. Shepard", poohBy: "A. A. Milne · 1926",
+    hunnySub: "con El Cantar de Fangorn", hunnyBy: "M. Navarro · 2026", poohSub: "Dibujos de E. H. Shepard", poohBy: "A. A. Milne · 1926",
     note: "Los dibujos de Shepard y el mapa son de la edición de 1926.", changes: "Cambios", close: "Cerrar", asked: "Marcos", bug: "Marcos, un bicho",
     mode: "Lectura", mScroll: "Continuo", mSnap: "Pantallas", mPages: "Páginas",
+    page: "Página", leftCh: "min para terminar el capítulo", doneCh: "Fin del capítulo", front: "Portada", by: "por", where: "Dónde vas",
+    firstPub: (y: string, who: string) => `Publicado por primera vez en ${y} por ${who}`, toHer: "A Ella",
+    ded: ["De la mano venimos", "Christopher Robin y yo", "a poner este libro en tu regazo.", "¿Dirás que te sorprende?", "¿Dirás que te gusta?", "¿Dirás que es justo lo que querías?", "Porque es tuyo—", "porque te queremos."],
   },
 };
 
@@ -253,7 +262,9 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   const read = h("div", "hb-screen hb-read");
   const fly = h("div", "hb-fly");
   const toast = h("div", "hb-toast");
-  frame.append(lib, shade, read, fly, toast);
+  // where a book's cover is carried while it opens: over the reader, seen in depth
+  const lift = h("div", "hb-lift");
+  frame.append(lib, shade, read, lift, fly, toast);
   const W = () => frame.clientWidth;
 
   // ---------- toast ----------
@@ -295,7 +306,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
         <div class="lib-go"><div class="lib-where">${u ? `<b>${Math.round((ui / b.units.length) * 100)}%</b> ${u.kicker || u.title}` : vol}</div>
         <i class="lib-prog"><i style="width:${u ? ((ui + 0.5) / b.units.length) * 100 : 0}%"></i></i>
         <span class="lib-btn">${u ? t().cont : t().begin}</span></div>`;
-      card.onclick = () => openBook(id);
+      card.onclick = () => openBook(id, false, card);
       inner.appendChild(card);
     }
     const foot = h("div", "lib-foot");
@@ -345,7 +356,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   const cut = h("div", "hb-cut");
   const bar = h("div", "hb-bar");
   const kToc = h("button", "key", ICON.toc);
-  const mid = h("div", "bar-mid", `<div class="bar-t"></div><div class="bar-s"></div><div class="bar-p"><i></i></div>`);
+  const mid = h("div", "bar-mid", `<div class="bar-t"></div><div class="bar-s"></div>`);
   const kAa = h("button", "key", ICON.aa);
   const kMark = h("button", "key", ICON.mark);
   [kToc, kAa, kMark].forEach((k) => (k.type = "button"));
@@ -356,13 +367,19 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   bar.append(kAa, mid, kMark, kToc);
   dock.append(panel, cut, bar);
   const sel = h("div", "hb-sel");
-  const count = h("div", "pg-count");
+  // how far through the chapter, as a short upright line at the page's lower right (Marcos, 4 Dec: "put it vertically
+  // on the page on the lower right"); tapped, it opens into the printed page and the time left in the chapter
+  const gauge = h("button", "hb-gauge", `<span class="gg-t"><span><b></b><small></small></span></span><span class="gg-bar"><i></i></span>`);
+  gauge.type = "button";
   // for reading a colour token as the browser resolves it (the turning sheet's paper, curl.ts)
   const probe = h("i", "pg-probe");
-  read.append(scroller, count, probe, card, rib, dock, sel);
+  read.append(scroller, probe, card, gauge, rib, dock, sel);
   const barT = mid.querySelector(".bar-t") as HTMLElement;
   const barS = mid.querySelector(".bar-s") as HTMLElement;
-  const barP = mid.querySelector(".bar-p i") as HTMLElement;
+  const ggFill = gauge.querySelector(".gg-bar i") as HTMLElement;
+  const ggText = gauge.querySelector(".gg-t") as HTMLElement;
+  const ggPage = gauge.querySelector("b") as HTMLElement;
+  const ggLeft = gauge.querySelector("small") as HTMLElement;
 
   let book: Book | null = null;
   let unit: Unit | null = null;
@@ -377,7 +394,8 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     read.style.visibility = x >= 0.999 ? "hidden" : "visible";
   });
 
-  function openBook(id: string, instant = false) {
+  function openBook(id: string, instant = false, from?: HTMLElement) {
+    if (opening) return;
     book = bookOf(id);
     root.dataset.book = id; // the book's own colour is the reader's accent
     store.open = id;
@@ -387,10 +405,102 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     const at = pos && pos.u === u.id ? { i: pos.i, f: pos.f } : null;
     showUnit(u, at, 0);
     if (at) document.fonts?.ready.then(() => unit?.id === u.id && relayout({ u: u.id, ...at }));
+    warmBook(book, u);
     haptic.select();
     if (instant) readX.jump(0);
-    else readX.to(0, SPRINGS.settle);
+    else if (!from || stillPlease() || !openCover(from)) readX.to(0, SPRINGS.settle);
   }
+
+  // ---------- a book opens ----------
+  // Marcos, 4 Dec: "the user picks a book it should open up 3d animated into the first page". The book comes up off
+  // the shelf toward the reader and its cover swings open on its hinge, round past the edge-on and away to the left,
+  // showing its lining; under it is the page, the reader itself, the size of the book and growing with it until it
+  // is the screen. One spring carries all of it. The cover is the shelf's own cover, carried: it leaves its book for
+  // the turn and is put back on it when the page has covered the shelf.
+  let opening = false;
+  let relayLater = false;
+  let op: { x: number; y: number; w: number; h: number; W: number; H: number; lid: HTMLElement; leaf: HTMLElement } | null = null;
+  const openS = new Spring(0, (k) => {
+    const o = op;
+    if (!o) return;
+    const e = clamp(k, 0, 1);
+    const x = o.x * (1 - e);
+    const y = o.y * (1 - e);
+    const w = o.w + (o.W - o.w) * e;
+    const hh = o.h + (o.H - o.h) * e;
+    // the page: scaled to cover the book, and cut to it
+    const sc = Math.max(w / o.W, hh / o.H);
+    const cutX = Math.max(0, (o.W * sc - w) / 2 / sc);
+    const cutB = Math.max(0, (o.H * sc - hh) / sc);
+    read.style.transform = `translate3d(${(x - cutX * sc).toFixed(2)}px,${y.toFixed(2)}px,0) scale(${sc.toFixed(4)})`;
+    read.style.clipPath = `inset(0 ${cutX.toFixed(2)}px ${cutB.toFixed(2)}px ${cutX.toFixed(2)}px round ${(3 / sc).toFixed(2)}px)`;
+    shade.style.opacity = `${(e * 0.28).toFixed(3)}`;
+    // it is a page of the book until it is nearly the screen: the reader's keys come in last
+    dock.style.opacity = gauge.style.opacity = clamp((e - 0.7) / 0.3, 0, 1).toFixed(3);
+    // the cover: on the book as it grows, open all the way by two thirds of the way there
+    o.lid.style.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) scale(${(hh / o.h).toFixed(4)})`;
+    const a = clamp(e / 0.66, 0, 1);
+    o.leaf.style.transform = `rotateY(${(-176 * a * a * (3 - 2 * a)).toFixed(2)}deg)`;
+  });
+  function openCover(cardEl: HTMLElement): boolean {
+    const bk = cardEl.querySelector<HTMLElement>(".bk");
+    const cover = cardEl.querySelector<HTMLElement>(".bk-cover");
+    if (!bk || !cover) return false;
+    const fr = frame.getBoundingClientRect();
+    const r = cover.getBoundingClientRect();
+    if (!r.width || !fr.width) return false;
+    opening = true;
+    const lid = h("div", "bk-lid");
+    const leaf = h("div", "bk-leaf");
+    lid.style.cssText = `width:${bk.offsetWidth}px;height:${r.height}px`;
+    leaf.style.cssText = `width:${r.width}px;height:${r.height}px`;
+    leaf.append(cover, h("i", "bk-in"));
+    lid.appendChild(leaf);
+    lift.dataset.book = cardEl.dataset.book ?? "";
+    lift.appendChild(lid);
+    op = { x: r.left - fr.left, y: r.top - fr.top, w: r.width, h: r.height, W: fr.width, H: fr.height, lid, leaf };
+    read.style.transformOrigin = "0 0";
+    read.style.visibility = "visible";
+    openS.jump(0);
+    openS.to(1, { stiffness: 62, damping: 17, rest: 0.002 }, () => {
+      bk.appendChild(cover);
+      lid.remove();
+      op = null;
+      read.style.transformOrigin = read.style.clipPath = dock.style.opacity = gauge.style.opacity = "";
+      readX.jump(0);
+      opening = false;
+      if (relayLater) relayout();
+      else queueSnap();
+      relayLater = false;
+    });
+    return true;
+  }
+
+  // ---------- the drawings, ahead of the reading ----------
+  // Marcos, 4 Dec: "Preload images please". When a book is opened all its drawings are fetched, the chapter being read
+  // first and then outward from it, a chapter every little while so the page being read is never kept waiting. On
+  // the shelf, each book's first pages are fetched too, so a book opens with its pictures in place.
+  let warmT = 0;
+  function warmBook(b: Book, from: Unit) {
+    clearTimeout(warmT);
+    const at = b.units.indexOf(from);
+    const order = b.units.map((u, i) => ({ u, d: Math.abs(i - at) + (i < at ? 0.5 : 0) })).sort((x, y) => x.d - y.d);
+    let k = 0;
+    const step = () => {
+      if (book !== b || k >= order.length) return;
+      warmUnit(order[k++].u);
+      warmT = window.setTimeout(step, 150);
+    };
+    step();
+  }
+  const warmShelf = () => {
+    for (const id of ids) {
+      const b = bookOf(id);
+      warmPictures([`${data.base}${id === "hunny" ? "h-cover" : "illus61"}.webp`]);
+      b.units.slice(0, 3).forEach(warmUnit);
+    }
+  };
+  cleanups.push(() => clearTimeout(warmT));
   function closeBook(velocity = 0) {
     closePane();
     hideSel();
@@ -423,6 +533,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   /** A unit's column of words and drawings, built into `page`: the reader's own, or the card a chapter comes in on. */
   function buildUnit(u: Unit, page: HTMLElement) {
     page.innerHTML = "";
+    if (u.id === FRONT) return buildFront(page);
     const blocks = [...u.blocks];
     // a map at the very start is the frontispiece: before the heading
     if (blocks[0]?.k === "img" && blocks[0].map) page.appendChild(blockHtml(blocks.shift()!, false, false));
@@ -458,6 +569,46 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     end.onclick = () => (next ? (S.mode === "pages" ? turn(1) : over(1)) : closeBook());
     page.appendChild(end);
     highsIn(u, [...text.querySelectorAll<HTMLElement>("[data-i]")]);
+  }
+  /** A book's front pages (Marcos, 4 Dec: "Milne has more pages before the illustrations I want that too for my
+   *  book"): the half-title, the title page with its publisher and year, the imprint, a dedication where the book has
+   *  one, and the contents with the page each chapter begins on. Each is a leaf: a page to itself in Pages. */
+  function buildFront(page: HTMLElement) {
+    const b = book!;
+    const leaf = (cls: string, html: string) => page.appendChild(h("section", `leaf ${cls}`, html));
+    leaf("half", `<div class="lf-half">${b.title}</div>`);
+    leaf(
+      "tp",
+      `<div><h1 class="pg-title lf-title">${b.title}</h1><p class="lf-sub">${b.subtitle}</p><p class="lf-by"><small>${t().by}</small>${b.author}</p></div>
+       <div class="lf-imp"><b>${b.publisher}</b><span>${[b.place, b.year].filter(Boolean).join(" · ")}</span></div>`,
+    );
+    const who = [b.publisher, b.place].filter(Boolean).join(", ");
+    leaf(
+      "imp",
+      b.id === "pooh"
+        ? `<p>${t().firstPub(b.year, who)}</p><p>${t().note}</p>`
+        : `<p>${b.title}<br><em>${b.subtitle}</em></p><p>${t().firstPub(b.year, who)}</p><p>© ${b.year} ${b.author}</p>`,
+    );
+    if (b.id === "pooh") leaf("ded", `<div class="lf-ded"><b>${t().toHer}</b>${t().ded.map((l) => `<span>${l}</span>`).join("")}</div>`);
+    const toc = leaf("toc", `<h2 class="lf-h">${t().contents}</h2>`);
+    let grp = "book";
+    for (const u of b.units) {
+      if (u.id === FRONT) continue;
+      if (u.group !== grp) {
+        grp = u.group;
+        if (u.group === "lay") toc.appendChild(h("div", "lf-g", t().lay));
+      }
+      const r = h("button", "lf-row", `<span class="tt">${u.kicker ? `<small>${u.kicker}</small>` : ""}${u.title}</span><span class="n">${printedOf(u, 0)}</span>`);
+      r.type = "button";
+      r.onclick = (e) => {
+        // in Pages the right edge of every page turns it, this one too: a row is tapped anywhere else
+        const sr = scroller.getBoundingClientRect();
+        if (S.mode === "pages" && (e.clientX - sr.left) / sr.width > 0.7) return;
+        e.stopPropagation();
+        jumpTo(u, null);
+      };
+      toc.appendChild(r);
+    }
   }
   /** Show a unit in the reader's column: built now, or handed over already built (`from`: the card it came in on,
    *  whose very words and drawings become the page). */
@@ -530,6 +681,12 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     const range = document.createRange();
     for (const el of Array.from(page.children)) {
       if (el === snapBox) continue;
+      if (el.classList.contains("leaf")) {
+        // a front page is a page to itself; the contents run on, a row at a time, for as many pages as they need
+        if (!el.classList.contains("toc")) whole(el, { brk: true });
+        else Array.from(el.children).forEach((r, k) => whole(r, k ? {} : { brk: true, keep: true }));
+        continue;
+      }
       if (el.classList.contains("pg-end")) whole(el, { brk: true });
       else if (el.classList.contains("pg-head")) whole(el, { keep: true });
       else if (!el.classList.contains("pg-text")) whole(el);
@@ -609,6 +766,8 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   }
 
   // -- pages
+  /** A front page is as tall as a page of words: the screen less a page's margins. */
+  const sizeLeaves = () => read.style.setProperty("--page-h", `${Math.max(240, scroller.clientHeight - PAD_T - PAD_B)}px`);
   function paginate() {
     const ps = pieces();
     const avail = scroller.clientHeight - PAD_T - PAD_B;
@@ -629,22 +788,27 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     for (let n = pg.length - 1; n > 0; n--) if (pg[n].A <= y + 1) return n;
     return 0;
   };
-  /** The last page of words: the end card has the very last page to itself. */
-  const lastWords = () => Math.max(0, pg.length - 2);
+  /** The last page of words: the end card, where there is one, has the very last page to itself. */
+  const lastWords = () => Math.max(0, pg.length - (page.querySelector(".pg-end") ? 2 : 1));
   function setPage(n: number) {
     pn = clamp(n, 0, pg.length - 1);
     page.style.clipPath = clipOf(pn);
     scroller.scrollTop = Math.max(0, pg[pn].S - PAD_T);
-    count.textContent = `${pn + 1} / ${pg.length}`;
+    scroller.dataset.page = `${pn + 1} / ${pg.length}`; // the page of the chapter, for whoever inspects the reader
   }
   /** After anything that moved the words (type, face, language, the window, a late font): lay out again, same place. */
   function relayout(a: Pos | null = capture()) {
     if (!unit) return;
+    // while a book is opening the page is drawn small: nothing on it can be measured until it is the screen
+    if (opening) return void (relayLater = true);
     finishFlip();
+    sizeLeaves();
     if (S.mode === "pages") paginate();
     else page.style.clipPath = "";
     layoutSnap();
-    restore(a);
+    // the front pages have no words to hold a place by: the page they were on stays
+    if (a) restore(a);
+    else if (S.mode === "pages") setPage(pn);
     staleSnaps();
   }
   // Going to another way of reading and back must land where it began. A rest in Snap starts up to a screen above
@@ -771,7 +935,6 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
         to: pg[n].B,
         bg,
         grain,
-        extras: [{ el: count, text: `${n + 1} / ${pg.length}` }],
       },
       scratch,
     );
@@ -779,6 +942,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   }
   /** The words or their look changed: the pictures are of what was. */
   function staleSnaps() {
+    wordMap = null;
     snapGen++;
     curl?.drop(keepSnaps);
     queueSnap();
@@ -916,6 +1080,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     if (dir > 0 && !paneId) showDock(false);
     updateBar();
     syncRibbon();
+    pace();
     clearTimeout(posT);
     posT = window.setTimeout(savePos, 300);
     queueSnap();
@@ -947,6 +1112,8 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   function showUnit(u: Unit, at: { i: number; f: number } | null, dir: number, from?: HTMLElement) {
     finishFlip();
     unit = u;
+    mark = null;
+    sizeLeaves();
     renderUnit(u, from);
     page.style.clipPath = "";
     scroller.scrollTop = 0;
@@ -1010,16 +1177,137 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   function updateBar() {
     if (!unit || !book) return;
     const p = progress();
-    barP.style.width = `${p * 100}%`;
-    if (paneId) return;
-    const left = Math.max(1, Math.round((unit.words * (1 - p)) / 230));
-    const s = `${unit.kicker || book.title}|${unit.title}|${left}`;
+    ggFill.style.height = `${(unit.id === FRONT ? 0 : p) * 100}%`;
+    const left = minsLeft(p);
+    const s = `${unit.kicker || book.title}|${unit.title}|${left}|${printedOf(unit, p)}`;
     if (s === lastBar) return;
     lastBar = s;
+    ggPage.textContent = `${t().page} ${printedOf(unit, p)}`;
+    ggLeft.textContent = unit.id === FRONT ? "" : p > 0.985 ? t().doneCh : `${left} ${t().leftCh}`;
+    if (gaugeOpen) gk.to(1, SPRINGS.lively); // the words changed under it: its width follows
+    if (paneId) return;
     barT.textContent = unit.title;
-    const mins = p > 0.985 ? t().end2 : `${left} ${t().left}`;
+    const mins = unit.id === FRONT ? t().front : p > 0.985 ? t().end2 : `${left} ${t().left}`;
     barS.textContent = unit.kicker ? `${unit.kicker} · ${mins}` : mins;
   }
+
+  // ---------- the printed page, the reading speed, the time left ----------
+  // The printed page is where this place would fall in a printed copy set as the 1926 Winnie-the-Pooh was: its
+  // 158 pages hold about 148 words each, drawings and all, so the number does not move with the type's size. The
+  // front pages are numbered in roman, as a book's are.
+  const WPP = 148;
+  const DEF_WPM = 230; // until this reader's own speed is known
+  const ROMAN = ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii"];
+  function printedOf(u: Unit, p: number): string {
+    if (u.id === FRONT) {
+      const n = S.mode === "pages" && unit === u ? pn : Math.round(p * 4);
+      return ROMAN[clamp(n, 0, ROMAN.length - 1)];
+    }
+    let before = 0;
+    for (const x of book!.units) {
+      if (x === u) break;
+      before += x.words;
+    }
+    return `${1 + Math.floor((before + u.words * clamp(p, 0, 1)) / WPP)}`;
+  }
+  /** Words a minute, in the language being read: this reader's own once a minute of reading has been timed. */
+  const wpm = () => {
+    const sp = store.speed?.[S.lang];
+    return sp && sp.ms >= 60000 ? clamp((sp.w / sp.ms) * 60000, 80, 600) : DEF_WPM;
+  };
+  const minsLeft = (p: number) => Math.max(1, Math.round((unit!.words * (1 - p)) / wpm()));
+  // How many of the unit's words lie above a height of the column: each block's words, spread down its own height.
+  let wordMap: { top: number; h: number; w0: number; w: number }[] | null = null;
+  function wordsAbove(y: number) {
+    if (!wordMap) {
+      let acc = 0;
+      wordMap = blockEls.map((el) => {
+        const w = (el.textContent || "").split(/\s+/).filter(Boolean).length;
+        const r = { top: topOf(el), h: el.offsetHeight || 1, w0: acc, w };
+        acc += w;
+        return r;
+      });
+    }
+    let n = 0;
+    for (const b of wordMap) {
+      if (b.top >= y) break;
+      n = b.w0 + b.w * clamp((y - b.top) / b.h, 0, 1);
+    }
+    return n;
+  }
+  // The speed is timed over stretches of forward reading: from a mark, at least 20 seconds and 40 words on, the
+  // words passed over the time they took. A stretch is thrown away, and a new mark set, when the reader goes back,
+  // changes chapter, leaves the page or is away for two and a half minutes, or when it comes out slower than 60 words a
+  // minute or faster than 650 (that is leafing, not reading). What is kept adds to the reader's own speed here, and is
+  // queued for pace/route.ts, where the speeds of all readers are gathered (Marcos, 4 Dec: "we need it to train data
+  // on reading speed").
+  type PaceRec = { b: string; l: string; u: string; w: number; ms: number; m: string; s: number; f: string; ld: number; cw: number; at: number };
+  let mark: { u: string; t: number; w: number; last: number } | null = null;
+  const paceQ: PaceRec[] = [];
+  function pace() {
+    if (!unit || !book || unit.id === FRONT || document.hidden || readX.x > 0.5) return void (mark = null);
+    const now = Date.now();
+    const w = wordsAbove(S.mode === "pages" ? (pg[pn]?.S ?? 0) : scroller.scrollTop);
+    if (!mark || mark.u !== unit.id || w < mark.w - 2 || now - mark.last > 150000) return void (mark = { u: unit.id, t: now, w, last: now });
+    mark.last = now;
+    const dt = now - mark.t;
+    const dw = w - mark.w;
+    if (dt < 20000 || dw < 40) return;
+    const v = (dw / dt) * 60000;
+    mark = { u: unit.id, t: now, w, last: now };
+    if (v < 60 || v > 650) return;
+    const sp = ((store.speed ??= {})[S.lang] ??= { w: 0, ms: 0 });
+    sp.w += dw;
+    sp.ms += dt;
+    // the last forty minutes or so count: an older speed fades as new reading comes in
+    if (sp.ms > 2.4e6) {
+      sp.w /= 2;
+      sp.ms /= 2;
+    }
+    save();
+    paceQ.push({ b: book.id, l: book.lang, u: unit.id, w: Math.round(dw), ms: dt, m: S.mode, s: S.size, f: S.face, ld: S.lead, cw: Math.round(page.clientWidth), at: now });
+    if (paceQ.length >= 12) sendPace();
+    lastBar = "";
+    updateBar();
+  }
+  function sendPace() {
+    if (!data.paceUrl || !paceQ.length) return;
+    const body = JSON.stringify({ id: (store.id ??= uid() + uid()), v: data.version || "", w: frame.clientWidth, h: frame.clientHeight, r: paceQ.splice(0) });
+    save();
+    try {
+      if (!navigator.sendBeacon?.(data.paceUrl, body)) void fetch(data.paceUrl, { method: "POST", body, keepalive: true }).catch(() => undefined);
+    } catch {}
+  }
+  const onVis = () => {
+    mark = null;
+    if (document.hidden) sendPace();
+  };
+  document.addEventListener("visibilitychange", onVis);
+  cleanups.push(() => document.removeEventListener("visibilitychange", onVis));
+
+  // ---------- the gauge opens into where you are ----------
+  let gaugeOpen = false;
+  let gaugeT = 0;
+  const gk = new Spring(0, (k) => {
+    gauge.style.setProperty("--gk", clamp(k, 0, 1).toFixed(3));
+    ggText.style.width = `${(Math.max(0, k) * (ggText.firstElementChild as HTMLElement).offsetWidth).toFixed(1)}px`;
+  });
+  function showGauge(on: boolean) {
+    clearTimeout(gaugeT);
+    if (on === gaugeOpen) return;
+    gaugeOpen = on;
+    gauge.setAttribute("aria-expanded", `${on}`);
+    gk.to(on ? 1 : 0, on ? SPRINGS.lively : SPRINGS.snappy);
+    if (on) gaugeT = window.setTimeout(() => showGauge(false), 5000);
+  }
+  gauge.setAttribute("aria-label", t().where);
+  gauge.onclick = () => {
+    haptic.select();
+    lastBar = "";
+    updateBar();
+    showGauge(!gaugeOpen);
+  };
+
   function savePos() {
     if (!book) return;
     const p = capture();
@@ -1058,6 +1346,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
         lastY = y;
         updateBar();
         syncRibbon();
+        if (S.mode !== "pages") pace();
         if (selOn) placeSel();
         clearTimeout(posT);
         posT = window.setTimeout(savePos, 300);
@@ -1367,8 +1656,8 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     let lock: "" | "x" | "y" = "";
     const tr = new Tracker();
     read.addEventListener("pointerdown", (e) => {
-      if (e.pointerType === "mouse" || id !== -1 || flying) return;
-      if ((e.target as HTMLElement).closest(".hb-dock,.hb-sel,.hb-rib")) return;
+      if (e.pointerType === "mouse" || id !== -1 || flying || opening) return;
+      if ((e.target as HTMLElement).closest(".hb-dock,.hb-sel,.hb-rib,.hb-gauge")) return;
       id = e.pointerId;
       x0 = e.clientX;
       y0 = e.clientY;
@@ -1697,7 +1986,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
             grp = u.group;
           }
           const k = /^c\d+$/.test(u.id) ? u.id.slice(1) : /^p\d+$/.test(u.id) ? ["I", "II", "III", "IV"][+u.id.slice(1) - 1] : "";
-          const r = h("button", `row${unit?.id === u.id ? " now" : ""}`, `<span class="k">${k}</span><span class="tt">${u.title}</span>${unit?.id === u.id ? '<i class="dot"></i>' : ""}`);
+          const r = h("button", `row${unit?.id === u.id ? " now" : ""}`, `<span class="k">${k}</span><span class="tt">${u.id === FRONT ? t().front : u.title}</span>${unit?.id === u.id ? '<i class="dot"></i>' : ""}`);
           r.onclick = () => jumpTo(u, null);
           list.appendChild(r);
         });
@@ -2688,7 +2977,10 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   cleanups.push(() => document.fonts?.removeEventListener?.("loadingdone", onFonts));
   window.addEventListener("keydown", onKey);
   cleanups.push(() => window.removeEventListener("keydown", onKey));
-  const onHide = () => savePos();
+  const onHide = () => {
+    savePos();
+    sendPace();
+  };
   window.addEventListener("pagehide", onHide);
   cleanups.push(() => window.removeEventListener("pagehide", onHide));
   const onResize = () => {
@@ -2709,6 +3001,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   renderLibrary();
   readX.jump(1);
   if (store.open && ids.includes(store.open)) openBook(store.open, true);
+  window.setTimeout(warmShelf, 400);
 
   return () => {
     savePos();

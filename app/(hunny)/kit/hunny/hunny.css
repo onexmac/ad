@@ -90,22 +90,23 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 /* ---------- library ---------- */
 /* the two books side by side, both whole on a phone (Marcos, 3 Dec: "tiene que poder verse side to side"), and each
    a book (Marcos, 3 Dec: "Gotta feel like a book"): two boards, the pages between, a cloth cover stamped in foil */
-.lib-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-content: start; gap: 6px 18px; padding: 6px; min-height: 100%; box-sizing: border-box; max-width: 720px; margin: 0 auto; }
+.lib-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr auto; gap: 6px 18px; padding: 6px; min-height: 100%; box-sizing: border-box; max-width: 720px; margin: 0 auto; }
 .lib-top, .lib-foot, .lib-note { grid-column: 1 / -1; }
 .lib-in > .lib-card:only-of-type { grid-column: 1 / -1; max-width: 300px; justify-self: center; width: 100%; }
 .lib-top { padding: 30px 14px 16px; display: flex; justify-content: space-between; align-items: baseline; }
 .lib-mark { font: 600 11px/1 var(--ui); letter-spacing: .22em; color: var(--ink); text-transform: uppercase; }
 .lib-count { font: 500 11px/1 var(--ui); letter-spacing: .14em; color: var(--mute); text-transform: uppercase; }
+/* a book's cloth and foil: on its card, and on its cover while that is carried open (.hb-lift) */
+.lib-card, .hb-lift { --cloth: #7d7468; --cloth-hi: #8f867a; --cloth-lo: #5c554c; --foil: #f3ecdc; --foil-hi: #ffffff; --foil-lo: #d8cfbc; --edge: #efe6d2; --edge-lo: #cfc3a8; }
 .lib-card {
-  --cloth: #7d7468; --cloth-hi: #8f867a; --cloth-lo: #5c554c; --foil: #f3ecdc; --foil-hi: #ffffff; --foil-lo: #d8cfbc; --edge: #efe6d2; --edge-lo: #cfc3a8;
   position: relative; padding: 0 0 18px; cursor: pointer; display: flex; flex-direction: column; color: var(--ink); text-align: left;
   border: 0; background: none; font: inherit; min-width: 0; transition: transform .5s cubic-bezier(.22, 1, .36, 1);
 }
 .lib-card:first-of-type { margin-left: 12px; }
 .lib-card:last-of-type { margin-right: 12px; }
 .lib-card:only-of-type { margin: 0; }
-.lib-card[data-book="pooh"] { --cloth: #97192b; --cloth-hi: #b22438; --cloth-lo: #68101c; --foil: #e3bd5f; --foil-hi: #fbeeb4; --foil-lo: #b3842a; }
-.lib-card[data-book="hunny"] { --cloth: #e2930e; --cloth-hi: #f2aa2a; --cloth-lo: #a86505; --foil: #fffaf0; --foil-hi: #ffffff; --foil-lo: #f4e6c8; }
+.lib-card[data-book="pooh"], .hb-lift[data-book="pooh"] { --cloth: #97192b; --cloth-hi: #b22438; --cloth-lo: #68101c; --foil: #e3bd5f; --foil-hi: #fbeeb4; --foil-lo: #b3842a; }
+.lib-card[data-book="hunny"], .hb-lift[data-book="hunny"] { --cloth: #e2930e; --cloth-hi: #f2aa2a; --cloth-lo: #a86505; --foil: #fffaf0; --foil-hi: #ffffff; --foil-lo: #f4e6c8; }
 .lib-card:active { transform: scale(.975); transition-duration: .12s; }
 /* the book, seen a little from its fore-edge: the back board and the pages show 6 px to the right and below */
 .bk { position: relative; aspect-ratio: 2 / 3; container-type: inline-size; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .35)) drop-shadow(0 16px 18px rgba(0, 0, 0, .4)); }
@@ -137,7 +138,17 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 .lib-prog { display: block; height: 2px; border-radius: 1px; background: var(--line); overflow: hidden; }
 .lib-prog i { display: block; height: 100%; width: 0; border-radius: 1px; background: var(--cloth); transition: width .6s ease; }
 .lib-btn { height: 36px; border-radius: 18px; background: var(--ink); color: var(--lib-bg); font: 600 12.5px/36px var(--ui); letter-spacing: .02em; text-align: center; }
-.lib-foot { border-radius: 22px; background: var(--bg); padding: 14px 14px 14px 20px; display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+/* the foot of the shelf is at the foot of the screen (Marcos, 4 Dec: "main footer should be a footer not mid way"):
+   the row above it takes whatever height is left */
+.lib-foot { border-radius: 22px; background: var(--bg); padding: 14px 14px 14px 20px; display: flex; align-items: center; gap: 12px; margin-top: 12px; align-self: end; }
+/* a book opening: its cover, carried over the reader and swung open in depth (reader.ts, "a book opens") */
+.hb-lift { position: absolute; inset: 0; z-index: 4; pointer-events: none; perspective: 1500px; perspective-origin: 50% 45%; }
+.bk-lid { position: absolute; left: 0; top: 0; container-type: inline-size; transform-origin: 0 0; transform-style: preserve-3d; will-change: transform; }
+.bk-leaf { position: absolute; left: 0; top: 0; transform-origin: 0 50%; transform-style: preserve-3d; will-change: transform; }
+.bk-leaf > .bk-cover { inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+/* the cover's lining: the paper pasted inside the board, darker toward the hinge */
+.bk-in { position: absolute; inset: 0; border-radius: 4px 2px 2px 4px; transform: rotateY(180deg); backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  background: linear-gradient(to left, rgba(0, 0, 0, .22), transparent 12%), var(--edge); box-shadow: inset 0 0 0 3px var(--cloth); }
 .lib-foot .lab { flex: 1; font: 500 10.5px/1.5 var(--ui); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
 .lib-ver { font: 500 10.5px/1 var(--ui); letter-spacing: .1em; color: var(--mute); background: none; border: 0; padding: 10px 8px; margin: -10px 0 -10px 4px; cursor: pointer; font-style: normal; font-variant-numeric: tabular-nums; }
 .lib-ver:active { color: var(--accent); }
@@ -173,6 +184,32 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 .pg-head { margin: 0 0 1.7em; }
 .pg-kicker { font: 500 .66em/1 var(--face); letter-spacing: .2em; text-transform: uppercase; color: var(--ink); margin: 0 0 1.4em; }
 .pg-title { font: 500 1.7em/1.08 var(--display); text-transform: uppercase; color: var(--accent); margin: 0; max-width: 12em; text-wrap: balance; letter-spacing: .012em; font-variation-settings: "opsz" 40; }
+/* a book's front pages (reader.ts, buildFront): each a leaf the height of a page of words */
+.leaf { box-sizing: border-box; min-height: var(--page-h, 70vh); display: flex; flex-direction: column; align-items: center; text-align: center; }
+.leaf + .leaf { margin-top: 72px; }
+.leaf.half { justify-content: center; padding-bottom: 22%; }
+.lf-half { font: 500 .74em/1.5 var(--face); letter-spacing: .3em; text-transform: uppercase; text-wrap: balance; }
+.leaf.tp { justify-content: space-between; padding: 14% 0 5%; }
+.lf-title { font-size: 2.15em; max-width: 9em; margin: 0 auto; }
+.lf-sub { font: italic 400 1.05em/1.35 var(--face); margin: 1.1em 0 0; text-wrap: balance; }
+.lf-by { font: 500 .74em/1.5 var(--face); letter-spacing: .2em; text-transform: uppercase; margin: 3.2em 0 0; }
+.lf-by small { display: block; font: italic 400 1.15em/1.5 var(--face); letter-spacing: 0; text-transform: none; color: var(--mute); margin-bottom: .5em; }
+.lf-imp b { display: block; font: 500 .74em/1.5 var(--face); letter-spacing: .24em; text-transform: uppercase; }
+.lf-imp span { display: block; margin-top: .5em; font: 500 .66em/1.5 var(--face); letter-spacing: .24em; text-transform: uppercase; color: var(--mute); }
+.leaf.imp { justify-content: flex-end; padding-bottom: 8%; font-size: .78em; line-height: 1.6; color: var(--mute); }
+.leaf.imp p { margin: 0 0 1.1em; max-width: 22em; text-wrap: balance; }
+.leaf.ded { justify-content: center; padding-bottom: 12%; }
+.lf-ded { font: 500 .7em/2.1 var(--face); letter-spacing: .16em; text-transform: uppercase; }
+.lf-ded b { display: block; font-weight: 500; margin-bottom: 1.2em; }
+.lf-ded span { display: block; }
+.leaf.toc { align-items: stretch; text-align: left; min-height: 0; }
+.lf-h { font: 500 .74em/1.5 var(--face); letter-spacing: .3em; text-transform: uppercase; text-align: center; margin: 0; padding: 0 0 2.2em; }
+.lf-g { font: 500 .62em/1.5 var(--face); letter-spacing: .24em; text-transform: uppercase; color: var(--mute); text-align: center; padding: 2.2em 0 .8em; }
+.lf-row { display: flex; align-items: baseline; gap: 14px; width: 100%; padding: .62em 0; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; line-height: 1.3; text-align: left; cursor: pointer; }
+.lf-row .tt { flex: 1; min-width: 0; text-wrap: balance; }
+.lf-row .tt small { display: block; font: 500 .62em/1.6 var(--face); letter-spacing: .2em; text-transform: uppercase; color: var(--mute); }
+.lf-row .n { flex: none; font-variant-numeric: tabular-nums; color: var(--mute); font-size: .86em; }
+.lf-row:active { color: var(--accent); }
 .pg-lead { font: 600 1em/1.45 var(--face); margin: 1.15em 0 0; text-wrap: pretty; }
 .pg-text p { margin: 0; text-indent: 1.3em; hyphens: auto; -webkit-hyphens: auto; text-align: left; }
 .pg-text p.first, .pg-text .hr + p, .pg-text .h + p, .pg-text .ill + p, .pg-text .v + p, .pg-text .q + p, .pg-text .n + p { text-indent: 0; }
@@ -235,8 +272,18 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 .hb[data-mode="pages"] .hb-scroll { overflow: hidden; touch-action: none; }
 .hb[data-mode="pages"] .hb-page { padding: 56px 42px 120vh; }
 .hb[data-mode="pages"] .pg-end { margin: 0; border-top: 0; padding-top: 20vh; }
-.pg-count { position: absolute; left: 0; right: 0; bottom: 30px; z-index: 2; display: none; text-align: center; font: 500 10px/1 var(--ui); letter-spacing: .16em; color: var(--mute); font-variant-numeric: tabular-nums; pointer-events: none; }
-.hb[data-mode="pages"] .pg-count { display: block; }
+/* how far through the chapter: a short upright line in the page's right margin, low down. Tapped, the same element
+   opens leftward into a plate with the printed page and the time left (--gk: 0 shut, 1 open). The plate's corner is
+   drawn from the frame's: 28 − 8 = 20 */
+.hb-gauge { position: absolute; right: 8px; bottom: 96px; z-index: 6; height: 76px; padding: 0 15px 0 16px; border: 0; margin: 0; background: none; display: flex; align-items: center; justify-content: flex-end; border-radius: 20px; cursor: pointer; color: var(--ink); font: inherit; -webkit-tap-highlight-color: transparent; }
+.hb-gauge::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--surf); box-shadow: 0 0 0 1px var(--line), 0 8px 24px rgba(0, 0, 0, .12); opacity: var(--gk, 0); }
+.gg-bar { position: relative; flex: none; width: 2px; height: 48px; border-radius: 1px; background: var(--line); overflow: hidden; }
+.gg-bar i { position: absolute; left: 0; top: 0; width: 100%; height: 0; border-radius: 1px; background: var(--accent); }
+.gg-t { position: relative; flex: none; width: 0; overflow: hidden; opacity: var(--gk, 0); }
+.gg-t > span { display: block; width: max-content; padding-right: 14px; text-align: right; white-space: nowrap; }
+.gg-t b { display: block; font: 600 13px/1.2 var(--ui); font-variant-numeric: tabular-nums; }
+.gg-t small { display: block; margin-top: 4px; font: 500 10.5px/1.2 var(--ui); letter-spacing: .03em; color: var(--mute); font-variant-numeric: tabular-nums; }
+.gg-t small:empty { display: none; }
 /* the turning sheet (lib/hunny/curl.ts): a canvas over the page for the length of a turn, showing the leaving page
    bent as paper; the page beneath is the real text. It sits under the ribbon and the dock. */
 .pg-curl { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 4; display: none; pointer-events: none; }
@@ -264,8 +311,6 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 .bar-mid { flex: 1; min-width: 0; text-align: center; padding: 0 6px; cursor: pointer; }
 .bar-t { font: 400 15px/1.2 var(--display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variation-settings: "opsz" 24; }
 .bar-s { font: 500 10px/1.5 var(--ui); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.bar-p { height: 2px; margin: 5px auto 0; max-width: 120px; background: var(--line); border-radius: 1px; overflow: hidden; }
-.bar-p i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 1px; }
 .bm-fill { fill: var(--accent); stroke: var(--accent); transition: clip-path .45s cubic-bezier(.22, 1, .36, 1); clip-path: inset(0 0 100% 0); }
 .key.marked .bm-fill { clip-path: inset(0 0 0 0); }
 
