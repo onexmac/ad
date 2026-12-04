@@ -78,6 +78,18 @@ export function preloadPictures(page: HTMLElement): Promise<void> {
   return Promise.all(waits).then(() => undefined);
 }
 
+/** The same for drawings that are not on the page yet: the chapter next door, before a turn goes into it. */
+export function warmPictures(srcs: string[]) {
+  for (const src of srcs) {
+    if (!src || pictures.has(src)) continue;
+    const im = new Image();
+    im.decoding = "async";
+    im.src = src;
+    pictures.set(src, im);
+    void im.decode().catch(() => undefined);
+  }
+}
+
 /** Are this column's drawings in hand? */
 export const picturesReady = (page: HTMLElement) =>
   Array.from(page.querySelectorAll<HTMLElement>(".ill .ink")).every((ink) => {

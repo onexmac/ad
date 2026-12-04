@@ -209,9 +209,13 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 
 /* past either end: one line of serif, no box round it. It comes in on a spring as the page lifts (reader.ts) and
    takes the book's colour when letting go will turn the chapter */
-.hb-pull { position: absolute; left: 24px; right: 24px; top: 0; z-index: 5; text-align: center; font: italic 400 17px/1.3 var(--serif); color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0; pointer-events: none; transition: color .25s ease; will-change: transform, opacity; }
-.hb-pull b { font-weight: 400; color: var(--ink); transition: color .25s ease; }
-.hb-pull.armed, .hb-pull.armed b { color: var(--accent); }
+/* the chapter next door, coming over this one as a card (reader.ts, "past either end"). It is the reader's own paper,
+   the size of the reader, moved by its transform; its leading corners are the frame's (harmonics: it runs edge to edge,
+   no gap, so its curve is the frame's own and is lost in it when the card has landed) */
+.hb-card { position: absolute; inset: 0; z-index: 7; visibility: hidden; pointer-events: none; overflow: hidden; overflow: clip; background: var(--grain-img, none) 0 0 / var(--grain-size, 128px) repeat var(--bg); box-shadow: 0 0 0 1px var(--line), 0 0 34px rgba(0, 0, 0, .12); will-change: transform; }
+.hb-card.up { border-radius: var(--frame-r) var(--frame-r) 0 0; }
+.hb-card.down { border-radius: 0 0 var(--frame-r) var(--frame-r); }
+.hb-card .hb-scroll { overflow: hidden; }
 
 /* ---------- the ribbon ---------- */
 /* One piece of ribbon in one flat colour, hanging from the top edge where the edge is straight: it starts a pixel
@@ -227,7 +231,7 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 .snap-marks i { position: absolute; left: 0; width: 1px; height: 1px; scroll-snap-align: start; scroll-snap-stop: always; }
 .hb[data-mode="snap"] .hb-scroll { scroll-snap-type: y mandatory; }
 /* a rest puts a line 22 px under the top edge; this keeps the foot of the line before it out of that margin */
-.hb[data-mode="snap"] .hb-read::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 20px; z-index: 2; pointer-events: none; background: var(--grain-img, none) 0 0 / var(--grain-size, 128px) repeat var(--bg); -webkit-mask-image: linear-gradient(to bottom, #000 10px, transparent); mask-image: linear-gradient(to bottom, #000 10px, transparent); }
+.hb[data-mode="snap"] .hb-read::before, .hb[data-mode="snap"] .hb-card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 20px; z-index: 2; pointer-events: none; background: var(--grain-img, none) 0 0 / var(--grain-size, 128px) repeat var(--bg); -webkit-mask-image: linear-gradient(to bottom, #000 10px, transparent); mask-image: linear-gradient(to bottom, #000 10px, transparent); }
 .hb[data-mode="pages"] .hb-scroll { overflow: hidden; touch-action: none; }
 .hb[data-mode="pages"] .hb-page { padding: 56px 42px 120vh; }
 .hb[data-mode="pages"] .pg-end { margin: 0; border-top: 0; padding-top: 20vh; }

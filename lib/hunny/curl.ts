@@ -201,6 +201,8 @@ type Kit = {
   renderer: Renderer;
   gl: OGLRenderingContext;
   scene: Transform;
+  /** the sheet's mesh alone: a page drawn flat under the turning one */
+  page: Mesh;
   sheet: Program;
   shadow: Program;
   blank: Texture;
@@ -304,8 +306,9 @@ export class PageCurl {
     const scene = new Transform();
     // drawn in this order, the shadow first: the sheet lies over it
     new Mesh(gl, { geometry: new Geometry(gl, { aPos: { size: 2, data: new Float32Array([0, 0, 0, 1, 1, 0, 1, 1]) } }), program: shadow, mode: gl.TRIANGLE_STRIP, frustumCulled: false }).setParent(scene);
-    new Mesh(gl, { geometry: new Geometry(gl, { aPos: { size: 2, data: pts }, index: { data: idx } }), program: sheet, frustumCulled: false }).setParent(scene);
-    this.kit = { renderer, gl, scene, sheet, shadow, blank, grain };
+    const page = new Mesh(gl, { geometry: new Geometry(gl, { aPos: { size: 2, data: pts }, index: { data: idx } }), program: sheet, frustumCulled: false });
+    page.setParent(scene);
+    this.kit = { renderer, gl, scene, page, sheet, shadow, blank, grain };
     this.ok = true;
     if (this.w) this.size(this.w, this.h);
     if (this.grainSrc) this.grain(this.grainSrc);
@@ -369,22 +372,25 @@ export class PageCurl {
     return true;
   }
 
-  drop() {
+  /** Let the pictures go, all but the ones named: a turn in hand keeps its own. */
+  drop(keep: string[] = []) {
     const k = this.kit;
-    if (k) for (const t of this.tex.values()) k.gl.deleteTexture(t.texture);
-    this.tex.clear();
+    for (const [key, t] of [...this.tex]) {
+      if (keep.includes(key)) continue;
+      k?.gl.deleteTexture(t.texture);
+      this.tex.delete(key);
+    }
   }
 
-  /** One frame of the turn. */
-  draw(key: string, f: Fold, c: Paper) {
+  /** One frame of the turn. `under` is a page lying flat beneath the sheet, for when the page that is really there
+   *  is not the one the sheet lifts from: turning back into the chapter before, where the words underneath have
+   *  already been changed for the page that is coming over. */
+  draw(key: string, f: Fold, c: Paper, under?: string) {
     const k = this.kit;
     const t = this.tex.get(key);
     if (!k || !this.ok || !t) return false;
     const u = k.sheet.uniforms;
-    u.uTex.value = t;
     u.uSize.value = [this.w, this.h];
-    u.uFold.value = [f.nx, f.ny, f.m];
-    u.uR.value = f.r;
     // the eye is over the middle of the page, a little more than two pages' height above it
     u.uEye.value = [this.w / 2, this.h / 2, this.h * 2.2];
     u.uPaper.value = c.paper;
@@ -392,11 +398,25 @@ export class PageCurl {
     u.uLit.value = c.lit;
     u.uDim.value = c.dim;
     u.uRim.value = c.rim;
-    u.uCast.value = c.cast;
     u.uGhost.value = c.ghost;
     const g = k.grain.image as HTMLCanvasElement | undefined;
     if (g) u.uGrainScale.value = [this.canvas.width / g.width, this.canvas.height / g.height];
-    k.renderer.render({ scene: k.scene, sort: false, frustumCull: false });
+    const below = under ? this.tex.get(under) : undefined;
+    if (below) {
+      // the same sheet with its fold far off the page: flat, unlit, nothing over it
+      u.uTex.value = below;
+      u.uFold.value = [0, 1, 1e6];
+      u.uR.value = f.r;
+      u.uCast.value = 0;
+      k.renderer.render({ scene: k.page, sort: false, frustumCull: false });
+      // it lies exactly where the sheet's flat part does: the sheet is drawn over it, not tested against it
+      k.gl.clear(k.gl.DEPTH_BUFFER_BIT);
+    }
+    u.uTex.value = t;
+    u.uFold.value = [f.nx, f.ny, f.m];
+    u.uR.value = f.r;
+    u.uCast.value = c.cast;
+    k.renderer.render({ scene: k.scene, sort: false, frustumCull: false, clear: !below });
     return true;
   }
 

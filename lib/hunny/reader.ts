@@ -11,7 +11,7 @@ import type { Block, Book, Lang, Unit } from "./book";
 import { rubber, Spring, SPRINGS, Tracker } from "./spring";
 import { renderQuote } from "./quote";
 import { foldAt, foldY, PageCurl, pulled, rgb, solveU, type Paper } from "./curl";
-import { paintPage, picturesReady, preloadPictures } from "./snap";
+import { paintPage, picturesReady, preloadPictures, warmPictures } from "./snap";
 import { GRAIN, grainTile } from "./grain";
 
 /** `changelog` rides in the page in an artifact; on the site it is fetched from `logUrl` when the list is opened. */
@@ -44,7 +44,7 @@ const T = {
     marks: "Bookmarks", highs: "Highlights", library: "Library", size: "Size", face: "Typeface", lead: "Spacing",
     theme: "Page", lang: "Language", map: "The Map", mapHint: "Tap to open the map", noMarks: "No bookmarks yet. The ribbon key keeps your place, and the ribbon shows when you come back to it.",
     noHighs: "Nothing highlighted yet. Hold a word and drag, then choose Highlight.", next: "Next", end: "The End",
-    back: "Back to the library", pushNext: "Keep pushing for", relNext: "Let go for", pullPrev: "Keep pulling for", relPrev: "Let go for",
+    back: "Back to the library",
     highlight: "Highlight", quote: "Quote", copy: "Copy", remove: "Remove", copied: "Copied", marked: "Bookmarked", unmarked: "Bookmark removed",
     wide: "Wide", square: "Square", shareBtn: "Share", save: "Save", hold: "Or hold the picture to keep it.", left: "min left", end2: "Read", vol: "Book",
     themes: { paper: "Paper", hunny: "Hunny", wood: "Wood", night: "Night" }, books: "Two books from the Wood",
@@ -58,7 +58,7 @@ const T = {
     marks: "Marcadores", highs: "Subrayados", library: "Biblioteca", size: "Tamaño", face: "Letra", lead: "Interlineado",
     theme: "Página", lang: "Idioma", map: "El Mapa", mapHint: "Tocá para abrir el mapa", noMarks: "Todavía no hay marcadores. La tecla de la cinta guarda tu lugar, y la cinta aparece cuando volvés a él.",
     noHighs: "Todavía no hay nada subrayado. Mantené el dedo en una palabra y arrastrá, después elegí Subrayar.", next: "Sigue", end: "Fin",
-    back: "Volver a la biblioteca", pushNext: "Seguí empujando para", relNext: "Soltá para", pullPrev: "Seguí jalando para", relPrev: "Soltá para",
+    back: "Volver a la biblioteca",
     highlight: "Subrayar", quote: "Citar", copy: "Copiar", remove: "Quitar", copied: "Copiado", marked: "Marcado", unmarked: "Marcador quitado",
     wide: "Ancha", square: "Cuadrada", shareBtn: "Compartir", save: "Guardar", hold: "O mantené el dedo en la imagen para guardarla.", left: "min", end2: "Leído", vol: "Libro",
     themes: { paper: "Papel", hunny: "Hunny", wood: "Bosque", night: "Noche" }, books: "Dos libros del Bosque",
@@ -333,7 +333,12 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   const scroller = h("div", "hb-scroll");
   const page = h("div", "hb-page");
   scroller.appendChild(page);
-  const pullText = h("div", "hb-pull");
+  // the chapter next door, on the card it comes in on: a column like the reader's own, laid out as it will lie
+  const card = h("div", "hb-card");
+  const cardScroll = h("div", "hb-scroll");
+  const cardPage = h("div", "hb-page");
+  cardScroll.appendChild(cardPage);
+  card.appendChild(cardScroll);
   const rib = h("div", "hb-rib", `<i class="body"></i>`);
   const dock = h("div", "hb-dock");
   const panel = h("div", "hb-panel");
@@ -354,7 +359,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   const count = h("div", "pg-count");
   // for reading a colour token as the browser resolves it (the turning sheet's paper, curl.ts)
   const probe = h("i", "pg-probe");
-  read.append(scroller, count, probe, pullText, rib, dock, sel);
+  read.append(scroller, count, probe, card, rib, dock, sel);
   const barT = mid.querySelector(".bar-t") as HTMLElement;
   const barS = mid.querySelector(".bar-s") as HTMLElement;
   const barP = mid.querySelector(".bar-p i") as HTMLElement;
@@ -415,7 +420,8 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     return el;
   }
 
-  function renderUnit(u: Unit) {
+  /** A unit's column of words and drawings, built into `page`: the reader's own, or the card a chapter comes in on. */
+  function buildUnit(u: Unit, page: HTMLElement) {
     page.innerHTML = "";
     const blocks = [...u.blocks];
     // a map at the very start is the frontispiece: before the heading
@@ -448,10 +454,17 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     end.innerHTML = next
       ? `<small>${t().next}</small><b>${next.kicker || next.title}</b>${next.kicker ? `<span>${next.title}</span>` : ""}${ICON.down}`
       : `<small>${t().end}</small><b>${book!.title}</b><span>${t().back}</span>`;
-    end.onclick = () => (next ? go(next, 1) : closeBook());
+    // the next chapter comes as every chapter does here: on a turned page, or as a card over this one
+    end.onclick = () => (next ? (S.mode === "pages" ? turn(1) : over(1)) : closeBook());
     page.appendChild(end);
-    blockEls = [...text.querySelectorAll<HTMLElement>("[data-i]")];
-    applyHighs();
+    highsIn(u, [...text.querySelectorAll<HTMLElement>("[data-i]")]);
+  }
+  /** Show a unit in the reader's column: built now, or handed over already built (`from`: the card it came in on,
+   *  whose very words and drawings become the page). */
+  function renderUnit(u: Unit, from?: HTMLElement) {
+    if (from) page.replaceChildren(...Array.from(from.childNodes));
+    else buildUnit(u, page);
+    blockEls = [...page.querySelectorAll<HTMLElement>(".pg-text [data-i]")];
   }
 
   // ---------- anchoring: the line you are reading stays put while the type changes ----------
@@ -670,7 +683,10 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   const curlR = () => clamp(scroller.clientHeight * 0.2, 110, 180); // a wide bend: the whole lifted page curves, not its tip
   let curl: PageCurl | null = null;
   let tilt = 0.14; // the fold's lean at the start, in radians: the foot's corner nearer the finger lifts first
-  let flip: { dir: 1 | -1; from: number; to: number; key: string; commit?: boolean } | null = null;
+  // `under` and `back` are a turn across two chapters (edgeFlip): the picture lying beneath the sheet, and where the
+  // turn began, to go back to if it is let fall
+  let flip: { dir: 1 | -1; from: number; to: number; key: string; commit?: boolean; under?: string; back?: { unit: Unit; pn: number } } | null = null;
+  let keepSnaps: string[] = []; // the pictures a turn in hand is made of: not to be dropped with the rest
   let paper: Paper | null = null;
   let snapGen = 0;
   let snapBg = "";
@@ -683,7 +699,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     if (!curl) {
       curl = new PageCurl();
       curl.grain(grain);
-      read.insertBefore(curl.canvas, pullText);
+      read.insertBefore(curl.canvas, card);
     }
     return curl.ok;
   }
@@ -734,7 +750,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       // the paper changed under the pictures (a theme on its way in)
       snapBg = bg;
       snapGen++;
-      curl.drop();
+      curl.drop(keepSnaps);
     }
     const key = `${unit.id}|${n}|${snapGen}`;
     if (curl.has(key)) return key;
@@ -764,7 +780,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   /** The words or their look changed: the pictures are of what was. */
   function staleSnaps() {
     snapGen++;
-    curl?.drop();
+    curl?.drop(keepSnaps);
     queueSnap();
   }
   /** When the page has come to rest, paint it and the one before, each in an idle moment of its own. */
@@ -780,6 +796,8 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
         if (!calm()) return;
         snapOf(pn);
         if (pn > 0) idle(() => calm() && snapOf(pn - 1));
+        // on a chapter's first page, the turn back goes into the chapter before: have its drawings in hand
+        else warmUnit(book!.units[book!.units.indexOf(unit!) - 1]);
       });
     }, 160);
   }
@@ -792,8 +810,17 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       const flat = f.dir > 0 ? !f.commit : f.commit;
       if (flat ? u < 0.004 : u > 0.98) return landFlip(f);
     }
-    curl.draw(f.key, foldAt(u, tilt, scroller.clientWidth, scroller.clientHeight, curlR()), paper);
+    curl.draw(f.key, foldAt(u, tilt, scroller.clientWidth, scroller.clientHeight, curlR()), paper, f.under);
   });
+  const warmUnit = (u?: Unit) => u && warmPictures(u.blocks.filter((b) => b.k === "img").map((b) => `${data.base}${b.src}.webp`));
+  /** No sheet to turn (no WebGL, or less motion asked for): the page has simply changed, with a breath of a fade. */
+  function plainChange(dir: number) {
+    page.animate?.(
+      stillPlease() ? [{ opacity: 0.4 }, { opacity: 1 }] : [{ opacity: 0, transform: `translate3d(0,${dir * 22}px,0)` }, { opacity: 1, transform: "translate3d(0,0,0)" }],
+      { duration: 170, easing: "ease-out" },
+    );
+    turned(dir);
+  }
   function clearSheet() {
     flip = null;
     curl?.canvas.classList.remove("on");
@@ -808,11 +835,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     const key = curlOn() ? snapOf(dir > 0 ? pn : to) : null;
     if (!key) {
       setPage(to);
-      page.animate?.(
-        stillPlease() ? [{ opacity: 0.4 }, { opacity: 1 }] : [{ opacity: 0, transform: `translate3d(0,${dir * 22}px,0)` }, { opacity: 1, transform: "translate3d(0,0,0)" }],
-        { duration: 170, easing: "ease-out" },
-      );
-      turned(dir);
+      plainChange(dir);
       return "slid";
     }
     paper = paperOf();
@@ -823,7 +846,52 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     if (dir > 0) setPage(to);
     return "flip";
   }
+  /** The turn at a chapter's edge (Marcos, 4 Dec: "When page turn the chapters don't need the slide function"): the
+   *  last page of a chapter turns onto the first of the next, and the first turns back onto the last of the one
+   *  before, as any page does. The column holds one chapter, so it is changed for the other at once, under the sheet.
+   *  Forward the sheet is the page being left, and that is all. Back, the sheet is the page coming over, so the page
+   *  being left has to stay in sight beneath it: its picture lies flat under the sheet (`under`) until the turn lands. */
+  function edgeFlip(dir: 1 | -1): "" | "flip" | "slid" {
+    finishFlip();
+    const here = unit;
+    const n = book && here ? book.units[book.units.indexOf(here) + dir] : undefined;
+    if (!n || !here || S.mode !== "pages") return "";
+    const from = pn;
+    hideSel();
+    const left = curlOn() ? snapOf(pn) : null;
+    keepSnaps = left ? [left] : [];
+    showUnit(n, null, dir);
+    let key = left;
+    if (left && dir < 0) {
+      key = picturesReady(page) ? snapOf(pn) : null;
+      if (key) keepSnaps.push(key);
+    }
+    if (!key) {
+      keepSnaps = [];
+      plainChange(dir);
+      return "slid";
+    }
+    paper = paperOf();
+    flip = { dir, from, to: pn, key, under: dir < 0 ? left! : undefined, back: { unit: here, pn: from } };
+    curl!.canvas.classList.add("on");
+    flipS.jump(dir > 0 ? 0 : 1);
+    return "flip";
+  }
   const landFlip = (f: NonNullable<typeof flip>) => {
+    if (f.back) {
+      keepSnaps = [];
+      // cut short before it was let go (the type changed, another chapter was asked for): it stays where it was going
+      if (f.commit === false) {
+        // let fall: the chapter it began in goes back under the sheet, and only then does the sheet go
+        flip = null;
+        showUnit(f.back.unit, null, f.dir > 0 ? -1 : 0);
+        if (pn !== f.back.pn) setPage(f.back.pn);
+        clearSheet();
+        return;
+      }
+      clearSheet();
+      return turned(f.dir);
+    }
     if (f.dir > 0 && !f.commit) setPage(f.from);
     if (f.dir < 0 && f.commit) setPage(f.to);
     clearSheet();
@@ -857,17 +925,13 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     const k = clamp(x * 2 - 1, -1, 1);
     return (k < 0 ? -1 : 1) * (0.02 + 0.09 * Math.abs(k)); // a slight lean: the whole foot lifts, not one corner
   };
-  /** Past the last page is the next chapter; before the first, the end of the one before. */
-  function edge(dir: 1 | -1) {
-    const n = book && unit ? book.units[book.units.indexOf(unit) + dir] : undefined;
-    if (n) go(n, dir, 0, null, dir < 0);
-  }
   function turn(dir: 1 | -1, x = 0.78) {
     if (going || !book || !unit || S.mode !== "pages") return;
     finishFlip();
     tilt = tiltAt(x);
-    const how = startFlip(pn + dir);
-    if (!how) return edge(dir);
+    // past the last page is the next chapter; before the first, the end of the one before
+    const how = startFlip(pn + dir) || edgeFlip(dir);
+    if (!how) return;
     haptic.select();
     if (how === "flip") endFlip(true);
   }
@@ -880,10 +944,10 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   const pageY = new Spring(0, (y) => (page.style.transform = y ? `translate3d(0,${y}px,0)` : ""));
   const pageO = new Spring(1, (o) => (page.style.opacity = `${o}`));
   let going = false;
-  function showUnit(u: Unit, at: { i: number; f: number } | null, dir: number) {
-    unit = u;
+  function showUnit(u: Unit, at: { i: number; f: number } | null, dir: number, from?: HTMLElement) {
     finishFlip();
-    renderUnit(u);
+    unit = u;
+    renderUnit(u, from);
     page.style.clipPath = "";
     scroller.scrollTop = 0;
     if (S.mode === "pages") paginate();
@@ -1044,7 +1108,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     let id = -1;
     let x0 = 0;
     let y0 = 0;
-    let lock: "" | "x" | "y" | "edge" | "plain" | "no" = "";
+    let lock: "" | "x" | "y" | "plain" | "no" = "";
     let dir: 1 | -1 = 1;
     let reach = 1;
     let col = 0; // the finger's place across the sheet
@@ -1098,7 +1162,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
         // left and right: forward, the finger's way to the left edge is the whole turn; back, a little over half the width
         reach = dir > 0 ? Math.max(140, x0 - sr.left) : scroller.clientWidth * 0.55;
         if (!curlOn()) lock = "plain";
-        else lock = startFlip(pn + dir) === "flip" ? (across ? "x" : "y") : "edge";
+        else lock = (startFlip(pn + dir) || edgeFlip(dir)) === "flip" ? (across ? "x" : "y") : "no";
         try {
           scroller.setPointerCapture(id);
         } catch {}
@@ -1113,7 +1177,6 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       if (e.pointerId !== id) return;
       id = -1;
       const far = Math.max(Math.abs(e.clientX - x0), Math.abs(e.clientY - y0));
-      if (lock === "edge" && !cancel && far > 48) edge(dir);
       if (lock === "plain" && !cancel && far > 36) turn(dir);
       if (lock !== "x" && lock !== "y") return;
       const tv = tr.velocity();
@@ -1143,49 +1206,95 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     );
   }
 
-  // ---------- pulls past either end ----------
+  // ---------- past either end: the chapter next door comes over as a card ----------
+  // Marcos, 4 Dec: "for the slide can we slide in the next chapter like if it was a card we are pulling over?" In
+  // Scroll and Snap, a finger that goes on past a chapter's end draws the next one up over it from the foot of the
+  // screen, and one that goes on past its top draws the one before down from the head, at its last lines. The card is
+  // under the finger, one for one. Let go past the mark, or with a flick, and it comes the rest of the way and is the
+  // page; short of it, it goes back. It is the chapter itself, not a picture of it: the very words and drawings on
+  // the card are handed to the reader's column when it lands (showUnit's `from`), so nothing is drawn twice.
   let pulling = false;
+  let over: (m: 1 | -1) => void = () => {};
   {
     let y0 = 0;
     let x0 = 0;
     let mode: 0 | 1 | -1 = 0; // 1: past the end (next), -1: past the top (previous)
+    let side: 1 | -1 = 1; // the edge the card is on, kept while it springs
     let armed = false;
-    let lift = 0;
+    let lift = 0; // how much of the card is in
     let fresh = false;
+    let dockWas = false;
     const tr = new Tracker();
-    // The page's lift that arms it: about 105 px of finger past the end (rubber(105, 170)), not the 300 it took.
-    const ARM = 52;
-    const label = (u: Unit | undefined, past: boolean) => {
-      if (!u) return "";
-      const say = mode > 0 ? (past ? t().relNext : t().pushNext) : past ? t().relPrev : t().pullPrev;
-      return `${say} <b>${u.kicker || u.title}</b>`;
-    };
-    const neighbour = () => (book && unit ? book.units[book.units.indexOf(unit) + mode] : undefined);
-    // one line of words, no chrome: it comes in on a spring as the page lifts and is reset, the same line, when the
-    // pull arms
-    let shown = false;
-    let words = "";
-    let side: 1 | -1 = 1;
-    const po = new Spring(0, (o) => (pullText.style.opacity = `${clamp(o, 0, 1).toFixed(3)}`));
-    const show = (on: boolean) => {
-      if (on === shown) return;
-      shown = on;
-      po.to(on ? 1 : 0, on ? SPRINGS.soft : SPRINGS.snappy);
-    };
+    const H = () => read.clientHeight;
+    const mark = () => Math.min(140, H() * 0.2);
+    const neighbour = (m: number) => (book && unit ? book.units[book.units.indexOf(unit) + m] : undefined);
     const paint = () => {
-      page.style.transform = lift ? `translate3d(0,${-(mode || side) * lift}px,0)` : "";
-      // under the foot of the chapter, half way to the dock; over its head, in the margin the pull opens
-      const y = (mode || side) > 0 ? frame.clientHeight - dock.offsetHeight - 72 - lift * 0.2 : 26 + lift * 0.4;
-      pullText.style.transform = `translate3d(0,${y.toFixed(1)}px,0)`;
+      const hh = H();
+      const k = clamp(lift / hh, 0, 1);
+      card.style.transform = `translate3d(0,${(side * (hh - Math.min(lift, hh))).toFixed(1)}px,0)`;
+      // the chapter being left gives way a little the card's way, and dims as it is covered: more once the card
+      // has caught (the one sign of the mark, with the tick)
+      page.style.transform = lift ? `translate3d(0,${(-side * lift * 0.16).toFixed(1)}px,0)` : "";
+      page.style.opacity = lift ? (1 - 0.45 * k - 0.25 * caught.x * (1 - k)).toFixed(3) : "";
     };
+    const caught = new Spring(0, () => paint());
     const ls = new Spring(0, (v) => {
       lift = v;
       paint();
     });
+    const open = (n: Unit, m: 1 | -1) => {
+      side = m;
+      buildUnit(n, cardPage);
+      card.className = `hb-card ${m > 0 ? "up" : "down"}`;
+      card.style.visibility = "visible";
+      cardScroll.scrollTop = m < 0 ? cardScroll.scrollHeight : 0;
+      caught.jump(0);
+      armed = false;
+    };
+    const shut = () => {
+      card.style.visibility = "hidden";
+      cardPage.innerHTML = "";
+      caught.jump(0);
+      ls.jump(0);
+    };
+    /** The card comes the rest of the way and becomes the page. */
+    const land = (n: Unit, m: 1 | -1, velocity = 0) => {
+      going = true;
+      hideSel();
+      const done = () => {
+        showUnit(n, null, m < 0 ? -1 : 0, cardPage);
+        shut();
+        going = false;
+        lastY = scroller.scrollTop;
+        showDock(true);
+        savePos();
+      };
+      if (stillPlease()) {
+        done();
+        return void page.animate?.([{ opacity: 0.4 }, { opacity: 1 }], { duration: 170, easing: "ease-out" });
+      }
+      caught.to(1, SPRINGS.soft);
+      ls.to(H(), { ...SPRINGS.soft, velocity, rest: 0.5 }, done);
+    };
+    const back = (quick = false) => {
+      caught.to(0, SPRINGS.snappy);
+      if (dockWas) showDock(true);
+      ls.to(0, quick ? SPRINGS.snappy : SPRINGS.lively, shut);
+    };
+    /** Without a finger: the card comes over by itself (a tap on the foot of a chapter). */
+    over = (m) => {
+      const n = neighbour(m);
+      if (!n || going || mode || S.mode === "pages") return;
+      haptic.select();
+      ls.stop();
+      open(n, m);
+      ls.jump(0);
+      land(n, m);
+    };
     scroller.addEventListener(
       "touchstart",
       (e) => {
-        if (e.touches.length > 1 || going || S.mode === "pages") return (fresh = false);
+        if (e.touches.length > 1 || going || paneId || S.mode === "pages") return (fresh = false);
         const max = scroller.scrollHeight - scroller.clientHeight;
         const y = scroller.scrollTop;
         fresh = y >= max - 2 || y <= 0;
@@ -1205,61 +1314,49 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
         if (!mode) {
           if (Math.abs(dy) < 6 || Math.abs(dx) > Math.abs(dy)) return;
           const max = scroller.scrollHeight - scroller.clientHeight;
-          if (dy < 0 && scroller.scrollTop >= max - 2) mode = 1;
-          else if (dy > 0 && scroller.scrollTop <= 0) mode = -1;
+          let m: 1 | -1;
+          if (dy < 0 && scroller.scrollTop >= max - 2) m = 1;
+          else if (dy > 0 && scroller.scrollTop <= 0) m = -1;
           else return (fresh = false);
-          if (!neighbour()) return (mode = 0), (fresh = false);
-          if (!e.cancelable) return (mode = 0), (fresh = false);
+          const n = neighbour(m);
+          if (!n || !e.cancelable) return (fresh = false);
+          mode = m;
           pulling = true;
-          side = mode;
           ls.stop();
-          armed = false;
-          pullText.classList.remove("armed");
-          words = "";
+          hideSel();
+          open(n, m);
+          // the bar stands where the card comes up: it steps down out of its way
+          dockWas = m > 0 && !dockHidden;
+          if (dockWas) showDock(false);
         }
         e.preventDefault();
         tr.add(0, dy);
-        ls.jump(rubber(Math.abs(dy), 170));
-        const past = lift >= ARM;
+        ls.jump(Math.max(0, -mode * dy));
+        const past = lift >= mark();
         if (past !== armed) {
           armed = past;
-          pullText.classList.toggle("armed", past);
+          caught.to(past ? 1 : 0, SPRINGS.lively);
           if (past) haptic.select();
-          // the same line, set again: it dips and comes back on its spring with the new words
-          if (shown) {
-            po.jump(0.3);
-            po.to(1, SPRINGS.lively);
-          }
         }
-        const w = label(neighbour(), past);
-        if (w !== words) pullText.innerHTML = words = w;
-        show(lift > 8);
       },
       { passive: false },
     );
-    const end = () => {
+    const end = (cancel = false) => {
       if (!mode) return;
-      const n = neighbour();
       const m = mode;
+      const n = neighbour(m);
       mode = 0;
       pulling = false;
-      show(false);
-      if (armed && n) {
-        ls.stop();
-        lift = 0;
-        go(n, m, -m * ls.x, null, m < 0);
-      } else ls.to(0, SPRINGS.lively);
+      const v = -m * tr.velocity().y; // the card's way, px per ms
+      // a flick the card's way brings it in and one against it sends it back; a slow release goes by the mark
+      if (n && !cancel && (v > 0.4 || (v > -0.3 && armed))) {
+        if (!armed) haptic.select();
+        land(n, m, v * 1000);
+      } else back(cancel);
       armed = false;
     };
-    scroller.addEventListener("touchend", end);
-    scroller.addEventListener("touchcancel", () => {
-      if (!mode) return;
-      mode = 0;
-      pulling = false;
-      armed = false;
-      show(false);
-      ls.to(0, SPRINGS.snappy);
-    });
+    scroller.addEventListener("touchend", () => end());
+    scroller.addEventListener("touchcancel", () => end(true));
   }
 
   // ---------- back swipe: the reader slides off to the right, back to the library ----------
@@ -2016,8 +2113,8 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     }
   }
 
-  function wrapHigh(hh: High, fresh = false) {
-    for (const el of blockEls) {
+  function wrapHigh(hh: High, fresh = false, els = blockEls) {
+    for (const el of els) {
       const i = +el.dataset.i!;
       if (i < hh.a.i || i > hh.b.i) continue;
       const s = i === hh.a.i ? hh.a.o : 0;
@@ -2044,9 +2141,10 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       }
     }
   }
-  function applyHighs() {
-    if (!book || !unit) return;
-    for (const hh of store.highs) if (hh.book === book.id && hh.lang === book.lang && hh.u === unit.id) wrapHigh(hh);
+  /** A unit's highlights, marked in its blocks as they are built. */
+  function highsIn(u: Unit, els: HTMLElement[]) {
+    if (!book) return;
+    for (const hh of store.highs) if (hh.book === book.id && hh.lang === book.lang && hh.u === u.id) wrapHigh(hh, false, els);
   }
   function addHigh(s: NonNullable<ReturnType<typeof selection>>) {
     const hh: High = { id: uid(), book: book!.id, lang: book!.lang, u: unit!.id, a: s.a, b: s.b, text: s.text, t: Date.now() };
