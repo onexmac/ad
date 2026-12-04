@@ -2,8 +2,9 @@
    VOICE: a children's classic set by a careful typesetter; quiet, warm, never cute.
    PICTURE: the page in a rounded frame on black (vvs); Shepard's line drawings in the page's own ink.
    TYPE: Bodoni Moda for titles and drop caps; the reader's face for the text (Newsreader by default); Inter for labels.
-   COLOUR: four grounds (paper, hunny, wood, night), one ink each, as tokens below. The accent is the book's own:
-           crimson for Winnie-the-Pooh (gold on its cover), honey orange for The Book of Hunny (silver on its cover).
+   COLOUR: four grounds (paper, hunny, wood, night), one ink each, as tokens below. The accent is the book's own,
+           from the cloth it is bound in: crimson for Winnie-the-Pooh (gold on its cover), honey orange for The
+           Book of Hunny (silver on its cover). A book names its cloth and foil; the colours are tokens here.
            The shelf is dark blue-grey, the books lying on it as books, one of each, in the language they are read in.
    LAYOUT: one chapter at a time, a 34em measure with plenty of air; everything you touch sits at the bottom. */
 
@@ -54,15 +55,40 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 .hb[data-theme="hunny"] { --bg: #f4e8ca; --ink: #2a2015; --mute: #7f6b4d; --line: #e0cfa4; --accent: #a5531a; --surf: #fbf3dd; --ground: #e6d6ae; --hi: rgba(212, 136, 18, .26); color-scheme: light; }
 .hb[data-theme="wood"] { --bg: #1d3128; --ink: #e8e3d3; --mute: #98a89c; --line: #2f4739; --accent: #e3b04b; --surf: #243b30; --ground: #15241d; --hi: rgba(227, 176, 75, .26); color-scheme: dark; }
 .hb[data-theme="night"] { --bg: #121214; --ink: #d9d7d1; --mute: #86847e; --line: #29292d; --accent: #e0a64a; --surf: #1c1c1f; --ground: #0a0a0b; --hi: rgba(224, 166, 74, .24); color-scheme: dark; }
-/* the book in hand colours the accent: honey orange for Hunny, crimson for Pooh, each tuned to its ground */
-.hb[data-book="hunny"][data-theme="paper"] { --accent: #c9790a; }
-.hb[data-book="hunny"][data-theme="hunny"] { --accent: #b86a06; }
-.hb[data-book="hunny"][data-theme="wood"] { --accent: #f0b03c; }
-.hb[data-book="hunny"][data-theme="night"] { --accent: #e9a233; }
-.hb[data-book="pooh"][data-theme="paper"] { --accent: #a81c2e; }
-.hb[data-book="pooh"][data-theme="hunny"] { --accent: #9c1a2a; }
-.hb[data-book="pooh"][data-theme="wood"] { --accent: #f08f8a; }
-.hb[data-book="pooh"][data-theme="night"] { --accent: #e4606c; }
+/* the book in hand colours the accent: the cloth it is bound in (below, "the binder's cloths"), tuned to each
+   ground. A cloth with no line here leaves the ground's own accent. */
+.hb[data-cloth="honey"][data-theme="paper"] { --accent: #c9790a; }
+.hb[data-cloth="honey"][data-theme="hunny"] { --accent: #b86a06; }
+.hb[data-cloth="honey"][data-theme="wood"] { --accent: #f0b03c; }
+.hb[data-cloth="honey"][data-theme="night"] { --accent: #e9a233; }
+.hb[data-cloth="crimson"][data-theme="paper"] { --accent: #a81c2e; }
+.hb[data-cloth="crimson"][data-theme="hunny"] { --accent: #9c1a2a; }
+.hb[data-cloth="crimson"][data-theme="wood"] { --accent: #f08f8a; }
+.hb[data-cloth="crimson"][data-theme="night"] { --accent: #e4606c; }
+.hb[data-cloth="forest"][data-theme="paper"] { --accent: #1f6b45; }
+.hb[data-cloth="forest"][data-theme="hunny"] { --accent: #1b5e3c; }
+.hb[data-cloth="forest"][data-theme="wood"] { --accent: #8fd6a8; }
+.hb[data-cloth="forest"][data-theme="night"] { --accent: #6cc391; }
+.hb[data-cloth="navy"][data-theme="paper"] { --accent: #24508f; }
+.hb[data-cloth="navy"][data-theme="hunny"] { --accent: #1f4680; }
+.hb[data-cloth="navy"][data-theme="wood"] { --accent: #9dbcf0; }
+.hb[data-cloth="navy"][data-theme="night"] { --accent: #7ea6e8; }
+.hb[data-cloth="plum"][data-theme="paper"] { --accent: #7a3a7d; }
+.hb[data-cloth="plum"][data-theme="hunny"] { --accent: #6f3372; }
+.hb[data-cloth="plum"][data-theme="wood"] { --accent: #dba6de; }
+.hb[data-cloth="plum"][data-theme="night"] { --accent: #c88fcc; }
+.hb[data-cloth="teal"][data-theme="paper"] { --accent: #17727c; }
+.hb[data-cloth="teal"][data-theme="hunny"] { --accent: #136670; }
+.hb[data-cloth="teal"][data-theme="wood"] { --accent: #86d3da; }
+.hb[data-cloth="teal"][data-theme="night"] { --accent: #63c0c9; }
+.hb[data-cloth="slate"][data-theme="paper"] { --accent: #4a5a6b; }
+.hb[data-cloth="slate"][data-theme="hunny"] { --accent: #435262; }
+.hb[data-cloth="slate"][data-theme="wood"] { --accent: #b4c4d4; }
+.hb[data-cloth="slate"][data-theme="night"] { --accent: #9db0c3; }
+.hb[data-cloth="tan"][data-theme="paper"] { --accent: #8a6328; }
+.hb[data-cloth="tan"][data-theme="hunny"] { --accent: #7d5820; }
+.hb[data-cloth="tan"][data-theme="wood"] { --accent: #dcbb8a; }
+.hb[data-cloth="tan"][data-theme="night"] { --accent: #cfa76e; }
 /* a marker's yellow, whatever the book */
 .hb[data-theme="paper"] { --hi: rgba(255, 222, 62, .62); }
 .hb[data-theme="hunny"] { --hi: rgba(255, 204, 36, .6); }
@@ -113,8 +139,25 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 .lib-top { padding: 30px 12px 22px; display: flex; justify-content: space-between; align-items: baseline; }
 .lib-mark { font: 600 11px/1 var(--ui); letter-spacing: .22em; color: var(--ink); text-transform: uppercase; }
 .lib-count { font: 500 11px/1 var(--ui); letter-spacing: .14em; color: var(--mute); text-transform: uppercase; }
-/* a book's cloth and foil: on its card, and on its cover while that is carried open (.hb-lift) */
+/* a book's cloth and foil: on its card, and on its cover while that is carried open (.hb-lift). A book names them
+   in its manifest (data/hunny/books/<id>/book.json, `cover`), and their colours are here and nowhere else.
+   THE BINDER'S CLOTHS: linen (what a book that names none is bound in), honey, crimson, forest, navy, plum, teal,
+   slate, tan. Each is the cloth, its lit side and its shaded side; the reader's accent for it is above.
+   THE FOILS: cream (the plain one), gold, silver, copper, and ink for a pale cloth. Each is the foil, its glint and
+   its shade. A new cloth or foil is a line here (and four accents above), never a colour in a book's folder. */
 .lib-card, .hb-lift { --cloth: #7d7468; --cloth-hi: #8f867a; --cloth-lo: #5c554c; --foil: #f3ecdc; --foil-hi: #ffffff; --foil-lo: #d8cfbc; --edge: #efe6d2; --edge-lo: #cfc3a8; }
+[data-cloth="honey"] { --cloth: #e2930e; --cloth-hi: #f2aa2a; --cloth-lo: #a86505; }
+[data-cloth="crimson"] { --cloth: #97192b; --cloth-hi: #b22438; --cloth-lo: #68101c; }
+[data-cloth="forest"] { --cloth: #1f5a3c; --cloth-hi: #2a7250; --cloth-lo: #123b27; }
+[data-cloth="navy"] { --cloth: #1f3a68; --cloth-hi: #2b4d85; --cloth-lo: #132546; }
+[data-cloth="plum"] { --cloth: #5d2a5e; --cloth-hi: #763a77; --cloth-lo: #3d1a3e; }
+[data-cloth="teal"] { --cloth: #17616a; --cloth-hi: #207c86; --cloth-lo: #0d4047; }
+[data-cloth="slate"] { --cloth: #3f4b57; --cloth-hi: #53616f; --cloth-lo: #29323b; }
+[data-cloth="tan"] { --cloth: #b08a5a; --cloth-hi: #c6a274; --cloth-lo: #7f6039; }
+[data-foil="gold"] { --foil: #e3bd5f; --foil-hi: #fbeeb4; --foil-lo: #b3842a; }
+[data-foil="silver"] { --foil: #e9ecf0; --foil-hi: #ffffff; --foil-lo: #a3acb7; }
+[data-foil="copper"] { --foil: #df9a6c; --foil-hi: #f8d3b6; --foil-lo: #a9622f; }
+[data-foil="ink"] { --foil: #2a211a; --foil-hi: #4d4034; --foil-lo: #120d09; }
 .lib-card {
   position: relative; padding: 0 0 18px; cursor: pointer; display: flex; flex-direction: column; color: var(--ink); text-align: left;
   border: 0; background: none; font: inherit; min-width: 0; transition: transform .5s cubic-bezier(.22, 1, .36, 1);
@@ -122,8 +165,6 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 .lib-card:first-of-type { margin-left: 12px; }
 .lib-card:last-of-type { margin-right: 12px; }
 .lib-card:only-of-type { margin: 0; }
-.lib-card[data-book="pooh"], .hb-lift[data-book="pooh"] { --cloth: #97192b; --cloth-hi: #b22438; --cloth-lo: #68101c; --foil: #e3bd5f; --foil-hi: #fbeeb4; --foil-lo: #b3842a; }
-.lib-card[data-book="hunny"], .hb-lift[data-book="hunny"] { --cloth: #e2930e; --cloth-hi: #f2aa2a; --cloth-lo: #a86505; --foil: #e9ecf0; --foil-hi: #ffffff; --foil-lo: #a3acb7; }
 .lib-card:active { transform: scale(.975); transition-duration: .12s; }
 /* the shelf changes language: each cover's stamping, and the place under it, dips and comes back in the other */
 .bk-plate, .lib-go { transition: opacity .16s ease; }

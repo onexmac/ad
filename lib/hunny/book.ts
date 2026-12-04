@@ -1,4 +1,6 @@
-// Hunny's books, from their markdown into units (a note, a chapter, a part) and blocks. The same shape for every book:
+// Hunny's books, from their markdown into units (a note, a chapter, a part) and blocks. The types here are what the
+// reader is given, and so the line between the two halves of the app: the books (data/hunny/books, this parser,
+// load.ts) and the reader (reader.ts, hunny.css). How a book is added: data/hunny/README.md. The same shape for every book:
 // `# Chapter One` + `### *subtitle*`, `## A NOTE`, `# Part One`, `## I. Of …` inside a part, `---` between scenes,
 // `| ` verse lines, `> ` signs, `*(…)*` a page's own aside. Runs where the site is built (and in the artifact's build),
 // never in the browser. No imports, so node can run it as it is.
@@ -15,13 +17,51 @@ export type Unit = {
   blocks: Block[];
   words: number;
 };
-/** `publisher`, `place` and `year` are the book's imprint, set on its title page. */
-export type Book = { id: string; lang: Lang; title: string; subtitle: string; author: string; publisher: string; place: string; year: string; units: Unit[] };
-export type BookMeta = { subtitle: string; author: string; publisher: string; place?: string; year: string };
+/** A book's binding: the name of its cloth and of its foil (the reader's stylesheet has the colours, and tunes the
+ *  reader's accent to the cloth), and the drawing stamped on it, if it has one. */
+export type Cover = { cloth: string; foil: string; art?: { src: string; w: number; h: number } };
+/** A dedication page: who it is to, and its lines. */
+export type Dedication = { to: string; lines: string[] };
+/** One edition of a book: the book in one language. `order` is its place on the shelf. `publisher`, `place` and
+ *  `year` are its imprint, set on its title page; `note` is a line for the imprint page (whose drawings, whose
+ *  translation); `copyright`, when the book is still in it, is set there too. */
+export type Book = {
+  id: string;
+  lang: Lang;
+  order: number;
+  title: string;
+  subtitle: string;
+  author: string;
+  publisher: string;
+  place: string;
+  year: string;
+  cover: Cover;
+  note?: string;
+  copyright?: string;
+  dedication?: Dedication;
+  units: Unit[];
+};
+/** What a book's manifest says of an edition (data/hunny/books/<id>/book.json). `title` is for a book whose
+ *  markdown has none worth keeping (the first `# ` line is the title otherwise). */
+export type BookMeta = {
+  title?: string;
+  subtitle: string;
+  author: string;
+  publisher: string;
+  place?: string;
+  year: string;
+  order?: number;
+  cover?: Cover;
+  note?: string;
+  copyright?: string;
+  dedication?: Dedication;
+};
 /** The unit that is a book's front pages (half-title, title page, imprint, contents): it has no text of its own, the
  *  reader sets it from the book's title and imprint. */
 export const FRONT = "title";
-export type Picture = { book: string; unit: string; at: number; src: string; w: number; h: number; map?: boolean };
+/** A picture's place in a book (data/hunny/books/<id>/pictures.json): before text block `at` of `unit`. `src` is
+ *  its file's name in the book's own folder of pictures, without the folder or the `.webp`. */
+export type Picture = { unit: string; at: number; src: string; w: number; h: number; map?: boolean };
 
 const KNOWN: Record<string, string> = {
   "THE BOOK OF HUNNY": "The Book of Hunny",
@@ -59,7 +99,23 @@ const wordsIn = (html: string) => plain(html).split(/\s+/).filter(Boolean).lengt
 
 export function parseBook(id: string, lang: Lang, md: string, meta: BookMeta): Book {
   const lines = md.replace(/\r/g, "").split("\n");
-  const book: Book = { id, lang, title: "", subtitle: meta.subtitle, author: meta.author, publisher: meta.publisher, place: meta.place ?? "", year: meta.year, units: [] };
+  const book: Book = {
+    id,
+    lang,
+    order: meta.order ?? 0,
+    title: "",
+    subtitle: meta.subtitle,
+    author: meta.author,
+    publisher: meta.publisher,
+    place: meta.place ?? "",
+    year: meta.year,
+    // a book that names no binding is bound in plain linen, stamped in cream
+    cover: meta.cover ?? { cloth: "linen", foil: "cream" },
+    note: meta.note,
+    copyright: meta.copyright,
+    dedication: meta.dedication,
+    units: [],
+  };
   let unit: Unit | null = null;
   let group: Unit["group"] = "book";
   let chapters = 0;
@@ -156,18 +212,20 @@ export function parseBook(id: string, lang: Lang, md: string, meta: BookMeta): B
       u.words += wordsIn(b.html ?? "");
     }
   }
+  if (meta.title) book.title = meta.title;
   // the pages a book has before its words begin
   book.units.unshift({ id: FRONT, group: "book", kicker: "", title: book.title, blocks: [], words: 0 });
   return book;
 }
 
-/** Lays a book's pictures in, before the text block they belong to (or at the end of the unit, when `at` runs past it). */
+/** Lays a book's pictures in, before the text block they belong to (or at the end of the unit, when `at` runs past
+ *  it). A block's `src` is the picture's path under the app's pictures: the book's folder, then its name. */
 export function withPictures(book: Book, pictures: Picture[]): Book {
-  for (const pic of pictures.filter((p) => p.book === book.id)) {
+  for (const pic of pictures) {
     const u = book.units.find((x) => x.id === pic.unit);
     if (!u) continue;
     const idx = u.blocks.findIndex((b) => b.i === pic.at);
-    const block: Block = { k: "img", src: pic.src, w: pic.w, h: pic.h, map: pic.map };
+    const block: Block = { k: "img", src: `${book.id}/${pic.src}`, w: pic.w, h: pic.h, map: pic.map };
     if (idx < 0) u.blocks.push(block);
     else u.blocks.splice(idx, 0, block);
   }

@@ -2,8 +2,8 @@
 //
 //   node scripts/hunny/popular.mjs [least]
 //
-// Reads data/hunny/readers.json (the ten imagined readers and every passage each one highlighted) and writes
-// data/hunny/popular.json: the passages saved by at least `least` of them (5: half the readers), which the app
+// Reads data/hunny/books/hunny/readers.json (the ten imagined readers and every passage each one highlighted) and
+// writes the popular.json beside it: the passages saved by at least `least` of them (5: half the readers), which the app
 // underlines (lib/hunny/popular.ts).
 //
 // A highlight counts for a sentence when it covers most of it. Sentences side by side that enough readers saved
@@ -16,10 +16,10 @@ import path from "node:path";
 import { parseBook } from "../../lib/hunny/book.ts";
 import { words } from "../../lib/hunny/popular.ts";
 
-const dir = path.join(process.cwd(), "data/hunny");
+const dir = path.join(process.cwd(), "data/hunny/books/hunny");
 const least = +(process.argv[2] ?? 5);
 const meta = { subtitle: "", author: "", publisher: "", year: "" };
-const book = (lang) => parseBook("hunny", lang, fs.readFileSync(path.join(dir, `hunny.${lang}.md`), "utf8"), meta);
+const book = (lang) => parseBook("hunny", lang, fs.readFileSync(path.join(dir, `${lang}.md`), "utf8"), meta);
 const textOf = (b) => Object.fromEntries(b.units.flatMap((u) => u.blocks.filter((x) => x.i !== undefined).map((x) => [`${u.id}:${x.i}`, words(x)])));
 const en = textOf(book("en"));
 const es = textOf(book("es"));

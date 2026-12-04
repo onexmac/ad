@@ -68,16 +68,14 @@ const T = {
     back: "Back to the library",
     highlight: "Highlight", quote: "Quote", copy: "Copy", remove: "Remove", copied: "Copied", marked: "Bookmarked", unmarked: "Bookmark removed",
     wide: "Wide", square: "Square", shareBtn: "Share", save: "Save", hold: "Or hold the picture to keep it.", left: "min left", end2: "Read", vol: "Book",
-    themes: { paper: "Paper", hunny: "Hunny", wood: "Wood", night: "Night" }, books: "Two books from the Wood",
+    themes: { paper: "Paper", hunny: "Hunny", wood: "Wood", night: "Night" }, books: (n: number) => (n === 2 ? "Two books from the Wood" : `${n} books`),
     pages: "Chapter", start: "Start", lay: "Bound after it", tapMap: "Pinch or double-tap to look closer",
     langs: { en: "English", es: "Spanish" }, markKey: "Bookmark", popHigh: "Popular highlight",
     noMarksLib: "No bookmarks yet. In a book, the ribbon key keeps your place.", noHighsLib: "Nothing highlighted yet. In a book, hold a word and drag, then choose Highlight.",
-    hunnySub: "with The Lay of Fangorn", hunnyBy: "M. Navarro · 2026", poohSub: "Decorations by E. H. Shepard", poohBy: "A. A. Milne · 1926",
-    note: "Shepard's drawings and the map are from the 1926 edition.", changes: "Changes", close: "Close", asked: "Marcos", bug: "Marcos, a bug",
+    changes: "Changes", close: "Close", asked: "Marcos", bug: "Marcos, a bug",
     mode: "Reading", mScroll: "Scroll", mSnap: "Snap", mPages: "Pages", pop: "Popular quotes", lang: "Language",
     page: "Page", leftCh: (n: number) => `${n} min left`, doneCh: "End of the chapter", turnHint: "Swipe up\nto turn the page", front: "Title page", by: "by", where: "Where you are",
-    firstPub: (y: string, who: string) => `First published in ${y} by ${who}`, toHer: "To Her",
-    ded: ["Hand in hand we come", "Christopher Robin and I", "To lay this book in your lap.", "Say you’re surprised?", "Say you like it?", "Say it’s just what you wanted?", "Because it’s yours—", "Because we love you."],
+    firstPub: (y: string, who: string) => `First published in ${y} by ${who}`,
   },
   es: {
     contents: "Índice", settings: "Ajustes", share: "Compartir una cita",
@@ -87,16 +85,14 @@ const T = {
     back: "Volver a la biblioteca",
     highlight: "Subrayar", quote: "Citar", copy: "Copiar", remove: "Quitar", copied: "Copiado", marked: "Marcado", unmarked: "Marcador quitado",
     wide: "Ancha", square: "Cuadrada", shareBtn: "Compartir", save: "Guardar", hold: "O mantené el dedo en la imagen para guardarla.", left: "min", end2: "Leído", vol: "Libro",
-    themes: { paper: "Papel", hunny: "Hunny", wood: "Bosque", night: "Noche" }, books: "Dos libros del Bosque",
+    themes: { paper: "Papel", hunny: "Hunny", wood: "Bosque", night: "Noche" }, books: (n: number) => (n === 2 ? "Dos libros del Bosque" : `${n} libros`),
     pages: "Capítulo", start: "Inicio", lay: "Encuadernado después", tapMap: "Pellizcá o tocá dos veces para acercarte",
     langs: { en: "Inglés", es: "Español" }, markKey: "Marcador", popHigh: "Subrayado popular",
     noMarksLib: "Todavía no hay marcadores. En un libro, la tecla de la cinta guarda tu lugar.", noHighsLib: "Todavía no hay nada subrayado. En un libro, mantené el dedo en una palabra y arrastrá, después elegí Subrayar.",
-    hunnySub: "con El Cantar de Fangorn", hunnyBy: "M. Navarro · 2026", poohSub: "Dibujos de E. H. Shepard", poohBy: "A. A. Milne · 1926",
-    note: "Los dibujos de Shepard y el mapa son de la edición de 1926.", changes: "Cambios", close: "Cerrar", asked: "Marcos", bug: "Marcos, un bicho",
+    changes: "Cambios", close: "Cerrar", asked: "Marcos", bug: "Marcos, un bicho",
     mode: "Lectura", mScroll: "Continuo", mSnap: "Pantallas", mPages: "Páginas", pop: "Citas populares", lang: "Idioma",
     page: "Página", leftCh: (n: number) => `faltan ${n} min`, doneCh: "Fin del capítulo", turnHint: "Deslizá hacia arriba\npara pasar la página", front: "Portada", by: "por", where: "Dónde vas",
-    firstPub: (y: string, who: string) => `Publicado por primera vez en ${y} por ${who}`, toHer: "A Ella",
-    ded: ["De la mano venimos", "Christopher Robin y yo", "a poner este libro en tu regazo.", "¿Dirás que te sorprende?", "¿Dirás que te gusta?", "¿Dirás que es justo lo que querías?", "Porque es tuyo—", "porque te queremos."],
+    firstPub: (y: string, who: string) => `Publicado por primera vez en ${y} por ${who}`,
   },
 };
 
@@ -388,7 +384,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     lib.innerHTML = "";
     const inner = h("div", "lib-in");
     const top = h("div", "lib-top");
-    top.append(h("span", "lib-mark", "Hunny"), h("span", "lib-count", ids.length > 1 ? t().books : ""));
+    top.append(h("span", "lib-mark", "Hunny"), h("span", "lib-count", ids.length > 1 ? t().books(ids.length) : ""));
     inner.appendChild(top);
     // one of each book, in the language the books are read in (Marcos, 4 Dec: "Can we have the language as a Aa
     // feature instead of different book"); a book that has no edition in it lies there in the one it has
@@ -401,22 +397,25 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       card.type = "button";
       card.dataset.book = id;
       card.dataset.lang = lang;
+      // its binding: the cloth and the foil it names, whose colours are the stylesheet's (hunny.css, "the binder's cloths")
+      card.dataset.cloth = b.cover.cloth;
+      card.dataset.foil = b.cover.foil;
       const pos = store.pos[id];
       const u = pos ? b.units.find((x) => x.id === pos.u) : undefined;
       const ui = u ? b.units.indexOf(u) : -1;
-      // Hunny's cover carries Sanders walking with Mica, from their sheet (Marcos, 3 Dec: "sanders not Winnie", then "Use this one"); it is not a picture in the text
-      const art = id === "hunny" ? "h-cover" : "illus61";
-      const pic = id === "hunny" ? ({ w: 470, h: 469 } as Block) : picOf(b, art);
-      const vol = `${t().vol} ${["I", "II", "III"][ids.indexOf(id)]}`;
+      // the drawing stamped on the cover is the book's own (book.json, `cover.art`), and need not be a picture in
+      // its text: The Book of Hunny's is Sanders walking with Mica, from their sheet (Marcos, 3 Dec: "sanders not
+      // Winnie", then "Use this one")
+      const art = b.cover.art;
+      const vol = `${t().vol} ${roman(ids.indexOf(id) + 1)}`;
       // the book as a thing: its boards, the pages between them, a cloth cover stamped with its title (in the
       // edition's own language); under it, your place. No button: the book is what is tapped (Marcos, 4 Dec: "on
       // main remove the continue button")
-      const own = T[lang];
       card.innerHTML = `<div class="bk" lang="${lang}"><i class="bk-pages"></i><div class="bk-cover"><div class="bk-plate">
-        <div class="lib-art">${pic ? `<span class="ink" style="--src:url('${data.base}${art}.webp');aspect-ratio:${pic.w}/${pic.h}"></span>` : ""}</div>
+        <div class="lib-art">${art ? `<span class="ink" style="--src:url('${data.base}${art.src}.webp');aspect-ratio:${art.w}/${art.h}"></span>` : ""}</div>
         <h2 class="lib-title">${b.title}</h2>
-        <p class="lib-sub">${id === "hunny" ? own.hunnySub : own.poohSub}</p>
-        <div class="lib-by">${id === "hunny" ? own.hunnyBy : own.poohBy}</div>
+        ${b.subtitle ? `<p class="lib-sub">${b.subtitle}</p>` : ""}
+        <div class="lib-by">${b.author} · ${b.year}</div>
       </div></div></div>
       <div class="lib-go"><div class="lib-where">${u ? `<b>${Math.round((ui / b.units.length) * 100)}%</b> ${u.kicker || u.title}` : vol}</div>
       <i class="lib-prog"><i style="width:${u ? ((ui + 0.5) / b.units.length) * 100 : 0}%"></i></i></div>`;
@@ -424,7 +423,8 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       shelfEl.appendChild(card);
     }
     inner.appendChild(shelfEl);
-    const note = h("p", "lib-note", t().note);
+    // at the foot: what the books on the shelf say of themselves (whose drawings, whose translation), each once
+    const note = h("p", "lib-note", [...new Set(ids.map((id) => ed(id)?.note).filter(Boolean))].join(" "));
     if (data.version) {
       // the version, quiet, at the foot; a tap opens the list of changes
       const ver = h("button", "lib-ver", `v${data.version}`);
@@ -435,11 +435,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     inner.appendChild(note);
     lib.appendChild(inner);
   }
-  const picOf = (b: Book, src: string) => {
-    for (const u of b.units) for (const bl of u.blocks) if (bl.k === "img" && bl.src === src) return bl;
-    // the cover art may not sit in the text; fall back to a nominal size
-    return { w: 360, h: 420 } as Block;
-  };
+  const roman = (n: number) => ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"][n] ?? `${n}`;
 
   // ---------- reader structure ----------
   const scroller = h("div", "hb-scroll");
@@ -512,7 +508,8 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     if (!keep) closePane();
     if (book && book !== b && !shelf) savePos();
     book = b;
-    root.dataset.book = b.id; // the book's own colour is the reader's accent
+    root.dataset.book = b.id;
+    root.dataset.cloth = b.cover.cloth; // the cloth it is bound in colours the reader's accent
     store.open = id;
     save();
     atShelf(false);
@@ -580,6 +577,8 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     leaf.append(cover, h("i", "bk-in"));
     lid.appendChild(leaf);
     lift.dataset.book = cardEl.dataset.book ?? "";
+    lift.dataset.cloth = cardEl.dataset.cloth ?? "";
+    lift.dataset.foil = cardEl.dataset.foil ?? "";
     lid.lang = cardEl.dataset.lang ?? "";
     lift.appendChild(lid);
     op = { x: r.left - fr.left, y: r.top - fr.top, w: r.width, h: r.height, W: fr.width, H: fr.height, lid, leaf };
@@ -620,8 +619,9 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   }
   const warmShelf = () => {
     for (const id of ids) {
-      warmPictures([`${data.base}${id === "hunny" ? "h-cover" : "illus61"}.webp`]);
-      ed(id)?.units.slice(0, 3).forEach(warmUnit);
+      const b = ed(id);
+      if (b?.cover.art) warmPictures([`${data.base}${b.cover.art.src}.webp`]);
+      b?.units.slice(0, 3).forEach(warmUnit);
     }
   };
   cleanups.push(() => clearTimeout(warmT));
@@ -711,13 +711,17 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
        <div class="lf-imp"><b>${b.publisher}</b><span>${[b.place, b.year].filter(Boolean).join(" · ")}</span></div>`,
     );
     const who = [b.publisher, b.place].filter(Boolean).join(", ");
+    // the imprint: a book still in copyright says its name and whose it is; any book says where it was first
+    // published, and what its manifest notes of the edition (whose drawings, whose translation)
     leaf(
       "imp",
-      b.id === "pooh"
-        ? `<p>${tb().firstPub(b.year, who)}</p><p>${tb().note}</p>`
-        : `<p>${b.title}<br><em>${b.subtitle}</em></p><p>${tb().firstPub(b.year, who)}</p><p>© ${b.year} ${b.author}</p>`,
+      [b.copyright ? `${b.title}${b.subtitle ? `<br><em>${b.subtitle}</em>` : ""}` : "", tb().firstPub(b.year, who), b.note ?? "", b.copyright ?? ""]
+        .filter(Boolean)
+        .map((x) => `<p>${x}</p>`)
+        .join(""),
     );
-    if (b.id === "pooh") leaf("ded", `<div class="lf-ded"><b>${tb().toHer}</b>${tb().ded.map((l) => `<span>${l}</span>`).join("")}</div>`);
+    const ded = b.dedication;
+    if (ded) leaf("ded", `<div class="lf-ded"><b>${ded.to}</b>${ded.lines.map((l) => `<span>${l}</span>`).join("")}</div>`);
     const toc = leaf("toc", `<h2 class="lf-h">${tb().contents}</h2>`);
     let grp = "book";
     for (const u of b.units) {
@@ -1666,6 +1670,8 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     let x0 = 0;
     let y0 = 0;
     let lock: "" | "y" | "side" | "plain" | "no" = "";
+    let t0 = 0; // when the finger landed
+    let hadSel = false; // words were selected already when it did
     let dir: 1 | -1 = 1;
     let col = 0; // the finger's place across the sheet
     const tr = new Tracker();
@@ -1698,12 +1704,27 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
         return foldY(f, col) + 1.3 * f.r <= want;
       });
     };
+    const selected = () => {
+      const sl = window.getSelection();
+      return !!sl && !sl.isCollapsed;
+    };
     scroller.addEventListener("pointerdown", (e) => {
       turnMoved = false;
-      if (S.mode !== "pages" || e.pointerType === "mouse" || id !== -1 || going || flying) return;
+      if (S.mode !== "pages" || e.pointerType === "mouse") return;
+      if (id !== -1) {
+        // Marcos, 4 Dec: "There's a bug that doesn't let the user flip the pages". A finger still on the books
+        // whose end never came: a phone that takes a long press for its own selection need not say the touch is
+        // over, and with it still held here no later touch could turn a page, until the app was opened again. A
+        // second finger is not the first one of a touch; a first one is, so the old touch is over.
+        if (!e.isPrimary) return;
+        up({ pointerId: id, clientX: x0, clientY: y0 } as PointerEvent, true);
+      }
+      if (going || flying) return;
       id = e.pointerId;
       x0 = e.clientX;
       y0 = e.clientY;
+      t0 = performance.now();
+      hadSel = selected();
       lock = "";
       tr.reset();
     });
@@ -1713,13 +1734,17 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       const dy = e.clientY - y0;
       if (!lock) {
         if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
-        const sl = window.getSelection();
         const sr = scroller.getBoundingClientRect();
         const across = Math.abs(dx) > Math.abs(dy);
-        if ((sl && !sl.isCollapsed) || going || (across && dx > 0 && x0 - sr.left < EDGE_BACK)) {
+        // words being selected by this very finger (a hold, then a drag) are not a turn. Words selected before it
+        // landed do not stop one: a swipe lets them go and turns the page, where it used to do nothing at all
+        // for as long as the selection stood.
+        const selecting = selected() && (!hadSel || performance.now() - t0 > 350);
+        if (selecting || going || (across && dx > 0 && x0 - sr.left < EDGE_BACK)) {
           lock = "no";
           return;
         }
+        if (hadSel) window.getSelection()?.removeAllRanges();
         turnMoved = true;
         hideSel();
         if (across) {
@@ -2835,6 +2860,10 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     if (!text) return null;
     return { a: { i: +A.dataset.i!, o: ao }, b: { i: +B.dataset.i!, o: bo }, text, rect: r.getBoundingClientRect() };
   }
+  // a touch screen has a selection menu of its own; with a mouse there is none, and the card stays by the words
+  const OWN_MENU = typeof matchMedia === "function" && matchMedia("(pointer: coarse)").matches;
+  const MENU = 84; // what that menu takes under a selection: the handle's ball, a gap, the menu, a gap
+  const HEAD = 14; // the card's place from the frame's top, when it is at the head of the page
   function placeSel(rect?: DOMRect) {
     const fr = frame.getBoundingClientRect();
     let r = rect;
@@ -2847,11 +2876,30 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       }
     }
     const w = sel.offsetWidth;
+    const floor = fr.height - (dockHidden ? 20 : dock.offsetHeight + 20);
+    if (selMode === "new" && OWN_MENU) {
+      // Marcos, 4 Dec (a bug): "The highlight has a conflict with the iOS text highlighting, it overlaps but not
+      // always". A phone lays its own menu (Copy, Look Up, Translate) against the selection: over it, or under it
+      // when the selection is too near the top, which a page cannot ask about. The card used to sit just under
+      // the selection, where that menu goes in the second case. So on a touch screen it keeps away from both
+      // places: at the foot of the page, over the dock, and at the head of the page only when the selection
+      // reaches down to where it would sit.
+      const hh = sel.offsetHeight || 46;
+      const low = floor - hh;
+      const below = low - (r.bottom - fr.top); // clear room under the selection, were the card at the foot
+      const above = r.top - fr.top - (HEAD + hh); // and over it, were the card at the head
+      const foot = below >= MENU || below >= above;
+      sel.style.transformOrigin = foot ? "50% 100%" : "50% 0";
+      sel.style.left = `${(fr.width - w) / 2}px`;
+      sel.style.top = `${foot ? low : HEAD}px`;
+      return;
+    }
     let x = r.left + r.width / 2 - fr.left - w / 2;
     x = clamp(x, 10, fr.width - w - 10);
     let y = r.bottom - fr.top + 10;
-    if (y + 52 > fr.height - (dockHidden ? 20 : dock.offsetHeight + 20)) y = r.top - fr.top - 58;
+    if (y + 52 > floor) y = r.top - fr.top - 58;
     y = clamp(y, 12, fr.height - 60);
+    sel.style.transformOrigin = "";
     sel.style.left = `${x}px`;
     sel.style.top = `${y}px`;
   }
