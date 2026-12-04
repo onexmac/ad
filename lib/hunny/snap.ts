@@ -338,8 +338,6 @@ export function paintPage(s: SnapSpec, into?: HTMLCanvasElement): HTMLCanvasElem
       ctx.imageSmoothingQuality = "medium";
       ctx.drawImage(t.c, r.left + dx + (r.width - w) / 2, r.top + dy + (r.height - hh) / 2, w, hh);
     }
-    const capn = fig.querySelector("figcaption");
-    if (capn) walk(capn);
   }
 
   const touches = (el: Element) => {

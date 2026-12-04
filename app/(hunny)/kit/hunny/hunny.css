@@ -235,7 +235,6 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 .ill .box .ink { position: absolute; inset: 0; }
 .ill.head { margin: 0 auto 2.2em; }
 .ill.map { margin: 0 -14px 2.6em; }
-.ill figcaption { margin-top: .9em; font: 500 10.5px/1.4 var(--ui); letter-spacing: .18em; text-transform: uppercase; color: var(--mute); }
 
 /* the end of a unit: what comes next */
 .pg-end { margin: 4em 0 0; padding: 2.2em 0 0; border-top: 1px solid var(--line); text-align: center; cursor: pointer; }

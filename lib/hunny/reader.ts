@@ -49,7 +49,7 @@ const T = {
   en: {
     begin: "Begin", cont: "Continue", contents: "Contents", settings: "Settings", share: "Share a quote",
     marks: "Bookmarks", highs: "Highlights", library: "Library", size: "Size", face: "Typeface", lead: "Spacing",
-    theme: "Page", lang: "Language", map: "The Map", mapHint: "Tap to open the map", noMarks: "No bookmarks yet. The ribbon key keeps your place, and the ribbon shows when you come back to it.",
+    theme: "Page", lang: "Language", map: "The Map", noMarks: "No bookmarks yet. The ribbon key keeps your place, and the ribbon shows when you come back to it.",
     noHighs: "Nothing highlighted yet. Hold a word and drag, then choose Highlight.", next: "Next", end: "The End",
     back: "Back to the library",
     highlight: "Highlight", quote: "Quote", copy: "Copy", remove: "Remove", copied: "Copied", marked: "Bookmarked", unmarked: "Bookmark removed",
@@ -66,7 +66,7 @@ const T = {
   es: {
     begin: "Empezar", cont: "Seguir", contents: "Índice", settings: "Ajustes", share: "Compartir una cita",
     marks: "Marcadores", highs: "Subrayados", library: "Biblioteca", size: "Tamaño", face: "Letra", lead: "Interlineado",
-    theme: "Página", lang: "Idioma", map: "El Mapa", mapHint: "Tocá para abrir el mapa", noMarks: "Todavía no hay marcadores. La tecla de la cinta guarda tu lugar, y la cinta aparece cuando volvés a él.",
+    theme: "Página", lang: "Idioma", map: "El Mapa", noMarks: "Todavía no hay marcadores. La tecla de la cinta guarda tu lugar, y la cinta aparece cuando volvés a él.",
     noHighs: "Todavía no hay nada subrayado. Mantené el dedo en una palabra y arrastrá, después elegí Subrayar.", next: "Sigue", end: "Fin",
     back: "Volver a la biblioteca",
     highlight: "Subrayar", quote: "Citar", copy: "Copiar", remove: "Quitar", copied: "Copiado", marked: "Marcado", unmarked: "Marcador quitado",
@@ -527,7 +527,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     if (b.k === "img") {
       const f = h("figure", `ill${head ? " head" : ""}${b.map ? " map" : ""}`);
       const maxW = b.map ? 2000 : Math.round((b.w ?? 400) / 1.35);
-      f.innerHTML = `<div class="box" style="aspect-ratio:${b.w}/${b.h};width:min(100%,${maxW}px)"><span class="ink" style="--src:url('${data.base}${b.src}.webp')"></span></div>${b.map ? `<figcaption>${t().mapHint}</figcaption>` : ""}`;
+      f.innerHTML = `<div class="box" style="aspect-ratio:${b.w}/${b.h};width:min(100%,${maxW}px)"><span class="ink" style="--src:url('${data.base}${b.src}.webp')"></span></div>`;
       f.dataset.w = `${b.w}`;
       f.dataset.h = `${b.h}`;
       if (b.map) f.dataset.map = "1";
