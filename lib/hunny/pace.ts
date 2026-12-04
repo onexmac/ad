@@ -1,5 +1,5 @@
 /**
- * Hunny's reading speeds, gathered to learn from (Marcos, 4 Dec: "we need it to train data on reading speed").
+ * Hunny's reading speeds, gathered to learn from (Marcos, 3 Dec: "we need it to train data on reading speed").
  *
  * The reader (lib/hunny/reader.ts, pace) times stretches of forward reading and sends them in batches to
  * pace/route.ts. Each stretch is one record: the book, its language and chapter, the words passed and the

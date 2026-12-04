@@ -15,7 +15,7 @@ export function loadShelf(dir = path.join(process.cwd(), "data/hunny")): Book[] 
     if (!fs.existsSync(p)) return;
     books.push(withPictures(parseBook(id, lang, fs.readFileSync(p, "utf8"), meta), pics));
   };
-  // Adelante Libros is The Book of Hunny's publisher, 2026 its year (Marcos, 4 Dec); Winnie-the-Pooh's first was
+  // Adelante Libros is The Book of Hunny's publisher, 2026 its year (Marcos, 3 Dec); Winnie-the-Pooh's first was
   // Methuen & Co., London, 1926
   add("hunny", "en", "hunny.en.md", { subtitle: "with The Lay of Fangorn", author: "M. Navarro", publisher: "Adelante Libros", year: "2026" });
   add("hunny", "es", "hunny.es.md", { subtitle: "con El Cantar de Fangorn", author: "M. Navarro", publisher: "Adelante Libros", year: "2026" });

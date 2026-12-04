@@ -367,7 +367,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   bar.append(kAa, mid, kMark, kToc);
   dock.append(panel, cut, bar);
   const sel = h("div", "hb-sel");
-  // how far through the chapter, as a short upright line at the page's lower right (Marcos, 4 Dec: "put it vertically
+  // how far through the chapter, as a short upright line at the page's lower right (Marcos, 3 Dec: "put it vertically
   // on the page on the lower right"); tapped, it opens into the printed page and the time left in the chapter
   const gauge = h("button", "hb-gauge", `<span class="gg-t"><span><b></b><small></small></span></span><span class="gg-bar"><i></i></span>`);
   gauge.type = "button";
@@ -412,7 +412,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   }
 
   // ---------- a book opens ----------
-  // Marcos, 4 Dec: "the user picks a book it should open up 3d animated into the first page". The book comes up off
+  // Marcos, 3 Dec: "the user picks a book it should open up 3d animated into the first page". The book comes up off
   // the shelf toward the reader and its cover swings open on its hinge, round past the edge-on and away to the left,
   // showing its lining; under it is the page, the reader itself, the size of the book and growing with it until it
   // is the screen. One spring carries all of it. The cover is the shelf's own cover, carried: it leaves its book for
@@ -477,7 +477,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   }
 
   // ---------- the drawings, ahead of the reading ----------
-  // Marcos, 4 Dec: "Preload images please". When a book is opened all its drawings are fetched, the chapter being read
+  // Marcos, 3 Dec: "Preload images please". When a book is opened all its drawings are fetched, the chapter being read
   // first and then outward from it, a chapter every little while so the page being read is never kept waiting. On
   // the shelf, each book's first pages are fetched too, so a book opens with its pictures in place.
   let warmT = 0;
@@ -570,7 +570,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     page.appendChild(end);
     highsIn(u, [...text.querySelectorAll<HTMLElement>("[data-i]")]);
   }
-  /** A book's front pages (Marcos, 4 Dec: "Milne has more pages before the illustrations I want that too for my
+  /** A book's front pages (Marcos, 3 Dec: "Milne has more pages before the illustrations I want that too for my
    *  book"): the half-title, the title page with its publisher and year, the imprint, a dedication where the book has
    *  one, and the contents with the page each chapter begins on. Each is a leaf: a page to itself in Pages. */
   function buildFront(page: HTMLElement) {
@@ -1010,7 +1010,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     if (dir > 0) setPage(to);
     return "flip";
   }
-  /** The turn at a chapter's edge (Marcos, 4 Dec: "When page turn the chapters don't need the slide function"): the
+  /** The turn at a chapter's edge (Marcos, 3 Dec: "When page turn the chapters don't need the slide function"): the
    *  last page of a chapter turns onto the first of the next, and the first turns back onto the last of the one
    *  before, as any page does. The column holds one chapter, so it is changed for the other at once, under the sheet.
    *  Forward the sheet is the page being left, and that is all. Back, the sheet is the page coming over, so the page
@@ -1239,7 +1239,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   // words passed over the time they took. A stretch is thrown away, and a new mark set, when the reader goes back,
   // changes chapter, leaves the page or is away for two and a half minutes, or when it comes out slower than 60 words a
   // minute or faster than 650 (that is leafing, not reading). What is kept adds to the reader's own speed here, and is
-  // queued for pace/route.ts, where the speeds of all readers are gathered (Marcos, 4 Dec: "we need it to train data
+  // queued for pace/route.ts, where the speeds of all readers are gathered (Marcos, 3 Dec: "we need it to train data
   // on reading speed").
   type PaceRec = { b: string; l: string; u: string; w: number; ms: number; m: string; s: number; f: string; ld: number; cw: number; at: number };
   let mark: { u: string; t: number; w: number; last: number } | null = null;
@@ -1496,7 +1496,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   }
 
   // ---------- past either end: the chapter next door comes over as a card ----------
-  // Marcos, 4 Dec: "for the slide can we slide in the next chapter like if it was a card we are pulling over?" In
+  // Marcos, 3 Dec: "for the slide can we slide in the next chapter like if it was a card we are pulling over?" In
   // Scroll and Snap, a finger that goes on past a chapter's end draws the next one up over it from the foot of the
   // screen, and one that goes on past its top draws the one before down from the head, at its last lines. The card is
   // under the finger, one for one. Let go past the mark, or with a flick, and it comes the rest of the way and is the

@@ -138,7 +138,7 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 .lib-prog { display: block; height: 2px; border-radius: 1px; background: var(--line); overflow: hidden; }
 .lib-prog i { display: block; height: 100%; width: 0; border-radius: 1px; background: var(--cloth); transition: width .6s ease; }
 .lib-btn { height: 36px; border-radius: 18px; background: var(--ink); color: var(--lib-bg); font: 600 12.5px/36px var(--ui); letter-spacing: .02em; text-align: center; }
-/* the foot of the shelf is at the foot of the screen (Marcos, 4 Dec: "main footer should be a footer not mid way"):
+/* the foot of the shelf is at the foot of the screen (Marcos, 3 Dec: "main footer should be a footer not mid way"):
    the row above it takes whatever height is left */
 .lib-foot { border-radius: 22px; background: var(--bg); padding: 14px 14px 14px 20px; display: flex; align-items: center; gap: 12px; margin-top: 12px; align-self: end; }
 /* a book opening: its cover, carried over the reader and swung open in depth (reader.ts, "a book opens") */
