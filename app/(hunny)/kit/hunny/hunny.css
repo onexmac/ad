@@ -351,7 +351,10 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 /* Shepard's drawings: one element per picture, drawn in the page's own ink through its own outline */
 .ill { position: relative; margin: 1.6em auto; text-align: center; cursor: zoom-in; }
 .ill .box { position: relative; margin: 0 auto; }
-.ink { display: block; width: 100%; height: 100%; background: var(--ink); -webkit-mask: var(--src) center / contain no-repeat; mask: var(--src) center / contain no-repeat; }
+/* a drawing is its outline filled with ink. Until it is in hand (pictures.ts) it has no --src and shows nothing:
+   without one the mask would be no mask at all, and the place a block of ink */
+.ink { display: block; width: 100%; height: 100%; background: var(--ink); -webkit-mask: var(--src, linear-gradient(transparent, transparent)) center / contain no-repeat; mask: var(--src, linear-gradient(transparent, transparent)) center / contain no-repeat; }
+.ink.wait { opacity: 0; }
 .ill .box .ink { position: absolute; inset: 0; }
 .ill.head { margin: 0 auto 2.2em; }
 .ill.map { margin: 0 -14px 2.6em; }

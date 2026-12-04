@@ -7,6 +7,8 @@
 // Why not a general DOM snapshot: HTML-in-Canvas is a Chrome trial and not on an iPhone, and an SVG foreignObject
 // loses the web fonts in Safari. The reader owns its text, so it can paint it.
 
+import { picture as decoded, pictureNow } from "./pictures";
+
 export type SnapExtra = { el: HTMLElement; text: string };
 export type SnapSpec = {
   /** the column of text (.hb-page) */
@@ -58,49 +60,29 @@ function textGrid(dpr: number) {
 }
 
 type Tint = { c: HTMLCanvasElement; w: number; h: number };
-const pictures = new Map<string, HTMLImageElement>();
 const tints = new Map<string, Tint>();
 
-const srcOf = (ink: HTMLElement) => /url\(\s*['"]?([^'")]+)['"]?\s*\)/.exec(ink.style.getPropertyValue("--src") || "")?.[1] ?? "";
+/** A drawing's address, as the reader wrote it on its element. What it is drawn from may be a blob (pictures.ts). */
+const srcOf = (ink: HTMLElement) => ink.dataset.src ?? "";
 
-/** Load the drawings of a column ahead of the first turn: a page is painted in one go and cannot wait for a picture. */
+/** Have the drawings of a column decoded ahead of the first turn: a page is painted in one go and cannot wait. */
 export function preloadPictures(page: HTMLElement): Promise<void> {
-  const waits: Promise<unknown>[] = [];
-  page.querySelectorAll<HTMLElement>(".ill .ink").forEach((ink) => {
-    const src = srcOf(ink);
-    if (!src || pictures.has(src)) return;
-    const im = new Image();
-    im.decoding = "async";
-    im.src = src;
-    pictures.set(src, im);
-    waits.push(im.decode().catch(() => undefined));
-  });
+  const waits = Array.from(page.querySelectorAll<HTMLElement>(".ill .ink"), (ink) => (srcOf(ink) ? decoded(srcOf(ink)) : null));
   return Promise.all(waits).then(() => undefined);
 }
 
 /** The same for drawings that are not on the page yet: the chapter next door, before a turn goes into it. */
 export function warmPictures(srcs: string[]) {
-  for (const src of srcs) {
-    if (!src || pictures.has(src)) continue;
-    const im = new Image();
-    im.decoding = "async";
-    im.src = src;
-    pictures.set(src, im);
-    void im.decode().catch(() => undefined);
-  }
+  for (const src of srcs) if (src) void decoded(src);
 }
 
-/** Are this column's drawings in hand? */
-export const picturesReady = (page: HTMLElement) =>
-  Array.from(page.querySelectorAll<HTMLElement>(".ill .ink")).every((ink) => {
-    const im = pictures.get(srcOf(ink));
-    return !!im && im.complete && im.naturalWidth > 0;
-  });
+/** Are this column's drawings in hand, decoded? */
+export const picturesReady = (page: HTMLElement) => Array.from(page.querySelectorAll<HTMLElement>(".ill .ink")).every((ink) => !!pictureNow(srcOf(ink)));
 
 /** A drawing in one ink, at its own size: the picture's outline filled with the colour. The page scales it once. */
 function tinted(src: string, color: string): Tint | null {
-  const im = pictures.get(src);
-  if (!im || !im.complete || !im.naturalWidth) return null;
+  const im = pictureNow(src);
+  if (!im) return null;
   const key = `${src}|${color}`;
   let t = tints.get(key);
   if (t) return t;
