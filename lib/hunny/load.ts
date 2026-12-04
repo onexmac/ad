@@ -1,3 +1,4 @@
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { parseBook, withPictures, type Book, type BookMeta, type Cover, type Dedication, type Lang, type Picture } from "./book.ts";
@@ -103,4 +104,27 @@ export function loadPopular(books: Book[], dir = BOOKS): Popular {
     if (fs.existsSync(p)) byBook[id] = json<{ quotes: PopularQuote[] }>(p).quotes;
   }
   return shelfPopular(books, byBook);
+}
+
+/** Where the drawings are: public/kit/hunny/img/<id>/<name>.webp. */
+export const PICTURES = path.join(process.cwd(), "public/kit/hunny/img");
+
+/**
+ * Each drawing's version, by its name ("pooh/c1"): the start of a hash of its file. The site asks for a drawing by
+ * its address and this (`?v=`), so an address never names two drawings: the server can tell the browser to keep it
+ * for good (next.config.ts) and the reader can keep it on the device (pictures.ts), and a drawing redrawn is asked
+ * for anew.
+ */
+export function pictureStamps(books: Book[], dir = PICTURES): Record<string, string> {
+  const stamps: Record<string, string> = {};
+  const stamp = (src?: string) => {
+    if (!src || stamps[src]) return;
+    const file = path.join(dir, `${src}.webp`);
+    if (fs.existsSync(file)) stamps[src] = crypto.createHash("sha1").update(fs.readFileSync(file)).digest("hex").slice(0, 10);
+  };
+  for (const b of books) {
+    stamp(b.cover.art?.src);
+    for (const u of b.units) for (const bl of u.blocks) if (bl.k === "img") stamp(bl.src);
+  }
+  return stamps;
 }

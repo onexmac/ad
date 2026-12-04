@@ -3,17 +3,25 @@
 // before"; and: "plain orange good, no showdown good"). No shade, no sheen, no darker back: the depth is all in how
 // it moves.
 //
-// It is kept rolled up behind the top edge, and it unrolls down the page (Marcos, 3 Dec: "I wish it sort of uncurl
-// itself into the page, not just drop"). It is one strip cut into short lengths, each hinged to the one above (nested
-// elements, each turned about its own top edge; hunny.css gives the strip its perspective). Rolled, every joint is
-// bent, tighter toward the foot, which is the roll's heart. Unrolling is a front that runs down the strip from the
-// edge: a joint the front has passed opens flat on its own spring, so the roll comes over the edge, runs down the
-// page laying the cloth behind it and getting smaller, and the foot turns over last and lands (a joint cannot open
-// past flat, into the paper: it bounces off it a little). Taken back, it rolls up from the foot and goes over the edge.
+// It is fastened at the page's top edge, and it is paid out over that edge foot first (Marcos, 3 Dec: "I wish it sort
+// of uncurl itself into the page, not just drop"). It is one strip cut into short lengths, each hinged to the one
+// above (nested elements, each turned about its own top edge; hunny.css gives the strip its perspective). What has
+// not come over the edge yet is not drawn at all: a length is as tall as what of it is out, so the strip grows out
+// of the edge, and its lower half comes curled toward the reader, the way cloth lies that has been rolled. As the
+// cloth runs out the curl opens onto the page, the foot last (a joint cannot open past flat, into the paper: it
+// bounces off it a little). Taken back, it is drawn up into the edge and its foot curls again.
+//
+// Its top never moves and nothing of it is ever above the edge. Marcos, 4 Dec: "there's the end of the bookmark
+// visible at the top that's a bug"; the mend then was cloth carried on above the edge, hidden by the page's frame,
+// and it did not hold: "I still see a bit of the end rectangle of the bookmark when it drops", "on the top the
+// rectangle from where it came overshoot itself". It was a roll kept above the edge and brought down over it, with
+// ten px of cloth above the hinge: all of it out of sight only for as long as the frame cut it off. So now there is
+// nothing up there to cut off: no roll waiting above, no cloth past the hinge, nothing slid down from behind the
+// edge. The strip begins at the edge and is only ever drawn below it.
 //
 // It drops quickly, and bounces (Marcos, 4 Dec: "the book mark drops a bit faster and it bounces a little and swings
-// before settling into position"): when the cloth runs out at the foot it springs back up a few px, rolling the foot
-// part way up again, and falls back with a smaller bounce; the jolt of that landing is what sets it swinging.
+// before settling into position"): when the cloth runs out it is caught by the edge, springs back up a few px, its
+// foot curling a little again, and falls back with a smaller bounce; the jolt of that landing sets it swinging.
 //
 // And it swings (Marcos, 4 Dec: "should have a little sideways movement, like curl and swing"). Let go, it is pushed
 // a little to one side, the landing pushes it further, and it hangs from the edge as a pendulum. Pushed hard and held
@@ -21,11 +29,11 @@
 // swing but it doesn't sway after the first few swings"): the first swing is as wide as it was, the next is under
 // half of it, and by the third it is still. Cloth, not a rod:
 // each length follows the one above it a moment late, so the strip bends into a soft S as it goes across and the
-// foot arrives last. Only what has been laid flat bends this way; the roll rides the end of it whole.
+// foot arrives last. Only what lies flat bends this way; what is still curled rides the end of it whole.
 //
-// The cloth carries on over the edge it hangs from (hunny.css, .hb-rib > .rb::before): a strip that ended at the edge
-// showed its cut end, tilted, every time it swung (Marcos, 4 Dec: "there's the end of the bookmark visible at the
-// top that's a bug").
+// It is fastened, not pinned: the length at the edge hangs straight, and the swing comes into the cloth over the
+// first few lengths below it (RAMP), the way a ribbon glued into a book's spine bends away from it. So its top end
+// is never tilted, and there is no cut end to show.
 //
 // And it feels the phone (Marcos, 4 Dec: "it gotta behave like a fabric bookmark on a 45 angle book where there's
 // some small movement but not much based on the accelerometer of the phone"). A ribbon lying on a page held at a
@@ -39,18 +47,17 @@ const N = 11; // ten lengths and the foot
 const L = (N - 1) * UNIT + FOOT;
 const LEN = Array.from({ length: N }, (_, i) => (i === N - 1 ? FOOT : UNIT));
 const AT = LEN.map((_, i) => i * UNIT); // where each length starts, along the strip
-const CORE = 3.4; // px: the roll's radius at its heart
-const PLY = 2.2; // how fast the roll thickens with what is wound on it: what makes it shrink as it pays out
-const EYE = 52; // px: hunny.css's perspective on .hb-rib. Close, so the roll stands wider than the strip it lays: all that shows it is a roll, in one flat colour
-const PEEK = 0.26; // of a finger's push: the roll coming over the edge, before any of it unrolls
-const HELD = 0.5; // how much of the strip a finger can unroll, or roll back up, before letting go does the rest
+const RAMP = 12; // px below the edge over which the swing comes into the cloth: at the edge it hangs straight
+const EYE = 52; // px: hunny.css's perspective on .hb-rib. Close, so the curled foot stands wider than the strip above it: all that shows it is curled, in one flat colour
+const HELD = 0.5; // how much of the strip a finger can bring over the edge, or draw back up, before letting go does the rest
+const OPEN = 0.45; // of the strip: the last of it to come over the edge, in which the curl opens
 const DROP = 900; // px a second, each second: how hard it falls once over the edge (the whole length in a fifth of a second)
 const DROP_V = 140; // px a second: the push it is let go with
-const BOUNCE = 0.4; // of its speed, back up, when the cloth runs out: the foot rolls back up about four px, then lands
+const BOUNCE = 0.4; // of its speed, back up, when the cloth runs out: it hops back about four px, then lands
 const SWING = 150; // the pendulum it hangs as: its pull back to plumb (a swing takes half a second)
 const SWING_C = 6.4; // and what the paper takes from it: each swing under half the one before, still by the third
-const KICK = 50; // degrees a second: the push across when it is let go
-const JOLT = 205; // degrees a second: the push across the landing gives it, the same way (about seven px at the foot)
+const KICK = 58; // degrees a second: the push across when it is let go
+const JOLT = 236; // degrees a second: the push across the landing gives it, the same way (about seven px at the foot)
 const GIVE = 0.26; // of the way to straight down, when the phone is rolled: the paper holds the rest
 const LEAN = 7; // degrees: the most it leans, however the phone is held
 const STICK = 0.3; // degrees: what the pull must change by before cloth shifts on paper
@@ -61,36 +68,35 @@ const APPLE = typeof navigator !== "undefined" && (/iP(hone|ad|od)/.test(navigat
 const FOLLOW = 46; // a second: how closely a length follows the one above
 const RAD = Math.PI / 180;
 const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
-/** Each joint's bend while it is rolled, in degrees: a length over the roll's radius there. */
-const CURL = AT.map((s, i) => Math.min(100, (i === N - 1 ? (UNIT + FOOT) / 2 : UNIT) / Math.sqrt(CORE * CORE + ((L - s) * PLY) / Math.PI) / RAD));
+/** Each joint's bend while the strip is kept, in degrees: none in its upper half, more toward the foot, fifty in
+ *  all. Past sixty or so the foot is seen end on and its V is gone: the end would be a plain edge again. */
+const CURL = [0, 0, 0, 0, 0, 4, 6, 8, 9, 10, 13];
 
-/** How far below its top the strip shows, in px on the screen, with these bends and the eye level with `eye` px
- *  down it. */
-function low(b: number[], eye: number) {
+/** How far below the edge the strip shows, in px on the screen: these bends, these lengths out, and the eye level
+ *  with `eye` px down it. */
+function low(b: number[], len: number[], eye: number) {
   let y = 0;
   let z = 0;
   let at = 0;
   let most = 0;
   for (let i = 0; i < N; i++) {
     at += b[i] * RAD;
-    y += LEN[i] * Math.cos(at);
-    z += LEN[i] * Math.sin(at);
+    y += len[i] * Math.cos(at);
+    z += len[i] * Math.sin(at);
     most = Math.max(most, eye + ((y - eye) * EYE) / (EYE - Math.min(z, EYE - 1)));
   }
   return most;
 }
-const HIDE = low(CURL, 0) + 2; // px up, behind the edge, where the whole roll is out of sight
 
 export class Ribbon {
   /** Is it hanging (or on its way to)? */
   on = false;
   private segs: HTMLElement[] = [];
   private b = CURL.slice(); // each joint's bend, degrees: flat at 0
+  private hid = new Array<boolean>(N).fill(false); // which lengths are not painted: not over the edge yet
   private v = new Array<number>(N).fill(0);
-  private u = 0; // how much of the strip is unrolled, px from the edge
+  private u = 0; // how much of the strip has come over the edge, px
   private uV = 0;
-  private lift = 1; // how far behind the edge the roll still is, 1 to 0
-  private liftV = 0;
   private sway = 0; // the swing across where it hangs from the edge, degrees
   private swayV = 0;
   private z = new Array<number>(N).fill(0); // each length's lean across, degrees: the one above's, a moment late
@@ -123,21 +129,15 @@ export class Ribbon {
   }
 
   /** Under a finger that keeps pushing: `r` (0 to 1) of the way to where letting go changes it. Not hanging, the
-   *  roll comes over the edge and starts down the page; hanging, it rolls up from the foot. */
+   *  foot comes over the edge and down the page; hanging, it is drawn back up. */
   pull(r: number) {
     this.held = true;
-    if (this.on) {
-      this.lift = 0;
-      this.u = L * (1 - r * HELD);
-    } else {
-      this.lift = 1 - clamp01(r / PEEK);
-      this.u = L * HELD * clamp01((r - PEEK) / (1 - PEEK));
-    }
-    this.uV = this.liftV = 0;
+    this.u = this.on ? L * (1 - r * HELD) : L * HELD * clamp01(r);
+    this.uV = 0;
     this.run();
   }
 
-  /** Let it unroll to hang (true), or roll it up and take it back over the edge (false). */
+  /** Let it drop to hang (true), or draw it back up over the edge (false). */
   show(on: boolean, instant = false) {
     this.on = on;
     this.held = false;
@@ -149,7 +149,7 @@ export class Ribbon {
       this.flip = -this.flip;
       this.swayV += this.flip * KICK;
     } else if (!on && this.u > 0) {
-      // taken back: it sways the other way as it is wound up
+      // taken back: it sways the other way as it is drawn up
       this.flip = -this.flip;
       this.swayV += this.flip * KICK * 0.45;
     }
@@ -217,8 +217,7 @@ export class Ribbon {
     cancelAnimationFrame(this.raf);
     this.raf = 0;
     this.u = this.on ? L : 0;
-    this.lift = this.on ? 0 : 1;
-    this.uV = this.liftV = this.swayV = 0;
+    this.uV = this.swayV = 0;
     this.sway = this.on ? this.plumb : 0;
     for (let i = 0; i < N; i++) this.b[i] = this.target(i);
     this.v.fill(0);
@@ -226,9 +225,9 @@ export class Ribbon {
     this.paint();
   }
 
-  /** A joint's rest: rolled while the front is above it, flat once the front has run its length. */
+  /** A joint's rest: curled while the strip is still coming over the edge, flat once all of it has. */
   private target(i: number) {
-    return CURL[i] * clamp01((AT[i] - this.u) / LEN[i] + 1);
+    return CURL[i] * clamp01((L - this.u) / (L * OPEN));
   }
 
   private run() {
@@ -246,28 +245,24 @@ export class Ribbon {
         const s = Math.min(1 / 240, dt);
         dt -= s;
         if (!this.held) {
-          let liftTo = 0;
           if (this.on) {
-            // unrolling is a fall: once it is over the edge the roll runs down the page, gathering speed
-            if (this.lift < 0.45 && (this.u < L || this.uV < 0)) {
+            // dropping is a fall: over the edge it runs down the page, gathering speed
+            if (this.u < L || this.uV < 0) {
               this.uV += (DROP - 1.2 * this.uV) * s;
               this.u = Math.min(L, this.u + this.uV * s);
               if (this.u >= L) {
-                // the cloth runs out: it springs back up a little and falls again, and the first landing jolts it
-                // across, the way it was already going
+                // the cloth runs out: the edge catches it, it springs back up a little and falls again, and the
+                // first landing jolts it across, the way it was already going
                 if (!this.landed) this.swayV += this.flip * JOLT;
                 this.landed = true;
                 this.uV = this.uV > 40 ? -this.uV * BOUNCE : 0;
               }
             }
           } else {
-            // rolling it back up is a pull; with all of it wound, it goes over the edge
+            // taking it back is a pull, up over the edge
             this.uV += (-330 * this.u - 34 * this.uV) * s;
             this.u = Math.max(0, this.u + this.uV * s);
-            if (this.u < UNIT) liftTo = 1;
           }
-          this.liftV += (-900 * (this.lift - liftTo) - 58 * this.liftV) * s;
-          this.lift += this.liftV * s;
         }
         for (let i = 0; i < N; i++) {
           // the lower a joint, the slower it answers: the foot is the last to turn over
@@ -287,8 +282,7 @@ export class Ribbon {
         for (let i = 0; i < N; i++) this.z[i] += (FOLLOW * ((i ? this.z[i - 1] : this.sway) - this.z[i])) * s;
       }
       const uTo = this.on ? L : 0;
-      const liftTo = this.on ? 0 : 1;
-      if (!this.held && (Math.abs(this.u - uTo) > 0.05 || Math.abs(this.lift - liftTo) > 0.004 || Math.abs(this.liftV) > 0.02)) busy = true;
+      if (!this.held && (Math.abs(this.u - uTo) > 0.05 || Math.abs(this.uV) > 2)) busy = true;
       if (Math.abs(this.sway - this.plumb) > 0.05 || Math.abs(this.swayV) > 0.5 || Math.abs(this.z[N - 1] - this.sway) > 0.05) busy = true;
       for (let i = 0; i < N; i++) if (Math.abs(this.b[i] - this.target(i)) > 0.08 || Math.abs(this.v[i]) > 1) busy = true;
       if (busy) {
@@ -299,22 +293,50 @@ export class Ribbon {
     this.raf = requestAnimationFrame(tick);
   }
 
+  /** What of each length has come over the edge, in px: the foot first, the length at the edge last. */
+  private out() {
+    const up = L - this.u; // px of the strip that has not come over the edge
+    return LEN.map((len, i) => Math.min(len, Math.max(0, AT[i] + len - up)));
+  }
+
+  /** How far down the page the foot's tip is, with these lengths out. */
+  private tip(len: number[]) {
+    let at = 0;
+    let y = 0;
+    for (let i = 0; i < N; i++) {
+      at += this.b[i] * RAD;
+      y += len[i] * Math.cos(at);
+    }
+    return y;
+  }
+
   private paint() {
-    const up = clamp01(this.lift);
-    this.el.style.visibility = up >= 0.995 ? "hidden" : "visible";
-    // the eye stays level with the roll, so the roll swells where it is instead of sliding down the page
-    this.el.style.perspectiveOrigin = `50% ${(this.u - up * HIDE).toFixed(1)}px`;
+    const up = L - this.u;
+    const len = this.out();
+    this.el.style.visibility = this.u <= 0.05 ? "hidden" : "visible";
+    // the eye stays level with the foot, so the curl swells where it is instead of reaching down the page
+    this.el.style.perspectiveOrigin = `50% ${this.tip(len).toFixed(1)}px`;
+    let above = 0; // the lean of the length above, degrees
     this.segs.forEach((s, i) => {
-      const bend = `rotateX(${this.b[i].toFixed(2)}deg)`;
-      // where it hangs from, the whole strip leans; below, a length leans past the one above only once it lies flat
-      const lean = i ? (this.z[i] - this.z[i - 1]) * (1 - clamp01(this.b[i] / CURL[i])) : this.z[0];
-      const across = Math.abs(lean) > 0.004 ? `rotateZ(${lean.toFixed(2)}deg) ` : "";
-      s.style.transform = i ? across + bend : `translate3d(0,${(-up * HIDE).toFixed(2)}px,0) ${across}${bend}`;
+      // a length is as tall as what of it is out (and the px it laps under the one above: hunny.css); one that
+      // has not come over the edge at all is not painted, or the ten of them would be a line along the edge
+      s.style.height = `${(len[i] + 1).toFixed(2)}px`;
+      const hid = len[i] <= 0;
+      if (hid !== this.hid[i]) s.style.background = (this.hid[i] = hid) ? "none" : "";
+      // at the edge the cloth hangs straight; the swing comes into it over the first lengths below. And a length
+      // leans past the one above only once it lies flat
+      const lean = this.z[i] * clamp01((AT[i] - up) / RAMP);
+      const kink = (lean - above) * (1 - clamp01(CURL[i] ? this.b[i] / CURL[i] : 0));
+      above += kink;
+      const across = Math.abs(kink) > 0.004 ? `rotateZ(${kink.toFixed(2)}deg) ` : "";
+      const bend = Math.abs(this.b[i]) > 0.004 ? `rotateX(${this.b[i].toFixed(2)}deg)` : "";
+      s.style.transform = across + bend || "none";
     });
   }
 
   /** How far below the top edge the strip shows, in px, as it is drawn now (for whoever inspects it). */
   get reach() {
-    return Math.max(0, low(this.b, this.u) - clamp01(this.lift) * HIDE);
+    const len = this.out();
+    return Math.max(0, low(this.b, len, this.tip(len)));
   }
 }

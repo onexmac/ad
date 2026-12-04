@@ -18,11 +18,14 @@ import { Ribbon } from "./ribbon";
 import { renderQuote } from "./quote";
 import { foldAt, foldY, PageCurl, pulled, rgb, solveU, type Paper } from "./curl";
 import { paintPage, picturesReady, preloadPictures, warmPictures } from "./snap";
+import { ahead, hold, inHand, keepOnDevice, onlyDecoded } from "./pictures";
 import { GRAIN, grainTile } from "./grain";
 
 /** `changelog` rides in the page in an artifact; on the site it is fetched from `logUrl` when the list is opened.
- *  `paceUrl` is where reading speeds are sent (pace/route.ts); without it, as in an artifact, they stay on the device. */
-export type HunnyData = { books: Book[]; popular?: Popular; base: string; version?: string; changelog?: string; logUrl?: string; paceUrl?: string };
+ *  `paceUrl` is where reading speeds are sent (pace/route.ts); without it, as in an artifact, they stay on the device.
+ *  `stamps`: each drawing's version, by its name ("pooh/c1": a hash of its file, load.ts). With them a drawing's
+ *  address says which drawing it is, and the drawings are kept on the device (pictures.ts); without, in hand only. */
+export type HunnyData = { books: Book[]; popular?: Popular; base: string; stamps?: Record<string, string>; version?: string; changelog?: string; logUrl?: string; paceUrl?: string };
 
 type FaceId = "news" | "garamond" | "literata" | "inter";
 type ThemeId = "paper" | "hunny" | "wood" | "night";
@@ -335,6 +338,10 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   if (!S.lang || !langs.includes(S.lang)) S.lang = langs[0];
   /** A book as it is read now: its edition in the language set, or, when it has none, in the one it has. */
   const ed = (id: string) => data.books.find((b) => b.id === id && b.lang === S.lang) ?? data.books.find((b) => b.id === id);
+  /** Where a drawing is fetched from: its file, and its version where the shelf came with them. */
+  const addr = (src: string) => `${data.base}${src}.webp${data.stamps?.[src] ? `?v=${data.stamps[src]}` : ""}`;
+  /** A book's drawings, in reading order (its cover's first). The editions of a book share them. */
+  const addrsOf = (b: Book) => [...(b.cover.art ? [addr(b.cover.art.src)] : []), ...b.units.flatMap((u) => u.blocks.filter((x) => x.k === "img").map((x) => addr(x.src!)))];
   /** A book's editions, the one being read first. */
   const edsOf = (id: string) => [ed(id), ...data.books.filter((b) => b.id === id && b !== ed(id))].filter((b): b is Book => !!b);
   // the line under "Library" in the dock: the language the shelf is in, in its own name
@@ -417,7 +424,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       card.innerHTML = `<div class="bk" lang="${lang}"><i class="bk-sh"></i>
       <div class="bk-body"><i class="bk-back"></i><i class="bk-back-r"></i><i class="bk-back-b"></i><i class="bk-pg-t"></i><i class="bk-pg-l"></i><i class="bk-pg-r"></i><i class="bk-pg-b"></i></div>
       <div class="bk-leaf"><i class="bk-in"></i><i class="bk-bd-l"></i><i class="bk-bd-r"></i><i class="bk-bd-b"></i><div class="bk-cover"><div class="bk-plate">
-        <div class="lib-art">${art ? `<span class="ink" style="--src:url('${data.base}${art.src}.webp');aspect-ratio:${art.w}/${art.h}"></span>` : ""}</div>
+        <div class="lib-art">${art ? `<span class="ink" data-src="${addr(art.src)}" style="aspect-ratio:${art.w}/${art.h}"></span>` : ""}</div>
         <h2 class="lib-title">${b.title}</h2>
         ${b.subtitle ? `<i class="lib-orn"></i><p class="lib-sub">${b.subtitle}</p>` : ""}
         <div class="lib-by">${b.author} · ${b.year}</div>
@@ -425,6 +432,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       <div class="lib-go"><div class="lib-where">${u ? `<b>${Math.round((ui / b.units.length) * 100)}%</b> ${u.kicker || u.title}` : vol}</div>
       <i class="lib-prog"><i style="width:${u ? ((ui + 0.5) / b.units.length) * 100 : 0}%"></i></i></div>`;
       card.onclick = () => openBook(id, false, card);
+      drawInks(card);
       shelfEl.appendChild(card);
     }
     inner.appendChild(shelfEl);
@@ -595,16 +603,17 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     lid.style.setProperty("--cast", (Math.max(0, Math.cos(rad)) * clamp(deg / 6, 0, 1)).toFixed(3));
     lid.style.setProperty("--reach", Math.max(0.05, Math.cos(rad)).toFixed(3));
   });
-  function openCover(cardEl: HTMLElement): boolean {
+  /** Take a card's book up off the shelf into the two layers it is carried in, about the page: its body under,
+   *  its front board over. Says how to put it back, or nothing where it cannot be taken. */
+  function takeUp(cardEl: HTMLElement): (() => void) | null {
     const bk = cardEl.querySelector<HTMLElement>(".bk");
     const body = bk?.querySelector<HTMLElement>(".bk-body");
     const leaf = bk?.querySelector<HTMLElement>(".bk-leaf");
     const cover = leaf?.querySelector<HTMLElement>(".bk-cover");
-    if (!bk || !body || !leaf || !cover) return false;
+    if (!bk || !body || !leaf || !cover) return null;
     const fr = frame.getBoundingClientRect();
     const r = cover.getBoundingClientRect();
-    if (!r.width || !fr.width) return false;
-    opening = true;
+    if (!r.width || !fr.width) return null;
     const size = `width:${leaf.offsetWidth}px;height:${leaf.offsetHeight}px`;
     const lidOf = (layer: HTMLElement, ...parts: HTMLElement[]) => {
       const lid = h("div", "bk-lid");
@@ -622,14 +631,22 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     op = { x: r.left - fr.left, y: r.top - fr.top, w: r.width, h: r.height, W: fr.width, H: fr.height, lids, leaf };
     read.style.transformOrigin = "0 0";
     read.style.visibility = "visible";
-    openS.jump(0);
-    openS.to(1, { stiffness: 62, damping: 17, rest: 0.002 }, () => {
+    return () => {
       bk.append(body, leaf);
       bk.classList.remove("up");
       leaf.style.transform = "";
       for (const lid of lids) lid.remove();
       op = null;
       read.style.transformOrigin = read.style.clipPath = gauge.style.opacity = "";
+    };
+  }
+  function openCover(cardEl: HTMLElement): boolean {
+    const back = takeUp(cardEl);
+    if (!back) return false;
+    opening = true;
+    openS.jump(0);
+    openS.to(1, { stiffness: 62, damping: 17, rest: 0.002 }, () => {
+      back();
       readX.jump(0);
       opening = false;
       if (relayLater) relayout();
@@ -639,14 +656,60 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     });
     return true;
   }
+  // And it closes the way it opened (Marcos, 4 Dec: "When pressing the home button the book should close itself
+  // back into place"): the same spring run back. The page draws down to the book's size where the book lies on the
+  // shelf, its front board comes over the top and shuts on it, and the book lies down as it lay. A book that is
+  // not in sight on the shelf is brought into sight first, behind the page.
+  function closeCover(cardEl: HTMLElement, done: () => void): boolean {
+    // the shelf, where it lies when no book is open: the open reader holds it a little aside
+    lib.style.transform = "translate3d(0,0,0)";
+    const fr = lib.getBoundingClientRect();
+    const cr = cardEl.getBoundingClientRect();
+    if (cr.top < fr.top + 12) lib.scrollTop += cr.top - fr.top - 12;
+    else if (cr.bottom > fr.bottom - 84) lib.scrollTop += cr.bottom - (fr.bottom - 84); // the dock is the shelf's foot
+    const back = takeUp(cardEl);
+    if (!back) {
+      readX.jump(readX.x);
+      return false;
+    }
+    opening = true;
+    openS.jump(1);
+    openS.to(0, { stiffness: 78, damping: 18.5, rest: 0.002 }, () => {
+      back();
+      readX.jump(1);
+      opening = false;
+      relayLater = false;
+      done();
+    });
+    return true;
+  }
 
   // ---------- the drawings, ahead of the reading ----------
-  // Marcos, 3 Dec: "Preload images please". When a book is opened all its drawings are fetched, the chapter being read
-  // first and then outward from it, a chapter every little while so the page being read is never kept waiting. On
-  // the shelf, each book's first pages are fetched too, so a book opens with its pictures in place.
+  // Marcos, 3 Dec: "Preload images please"; 4 Dec: "find a way to preload the images onto the books. Can we have
+  // memory not just cache? And if loading is required fade in the image, don't blast it at once". The drawings are
+  // the reader's to keep (pictures.ts): fetched once, held in the page's memory and, on the site, on the device.
+  //   on the shelf   every cover, then each book's first pages. The rest of a book waits until it is picked.
+  //   in a book      all its drawings decoded for the page turn, the chapter being read first and then outward
+  //                  from it, a chapter every little while so the page being read is never kept waiting.
+  /** Put each drawing in its place: at once when it is in hand; when it has to be fetched its place stays empty
+   *  and it comes up gently when it is there. */
+  function drawInks(within: ParentNode) {
+    within.querySelectorAll<HTMLElement>(".ink[data-src]").forEach((ink) => {
+      const a = ink.dataset.src!;
+      const url = inHand(a);
+      if (url) return void ink.style.setProperty("--src", `url("${url}")`);
+      ink.classList.add("wait");
+      void hold(a).then((u) => {
+        ink.style.setProperty("--src", `url("${u}")`);
+        ink.classList.remove("wait");
+        ink.animate?.([{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: "ease-out" });
+      });
+    });
+  }
   let warmT = 0;
   function warmBook(b: Book, from: Unit) {
     clearTimeout(warmT);
+    onlyDecoded(new Set(addrsOf(b))); // the last book's decoded pictures are let go; their bytes stay
     const at = b.units.indexOf(from);
     const order = b.units.map((u, i) => ({ u, d: Math.abs(i - at) + (i < at ? 0.5 : 0) })).sort((x, y) => x.d - y.d);
     let k = 0;
@@ -657,25 +720,34 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     };
     step();
   }
+  /** On the shelf: every cover, and each book's first pages. No more of a book is fetched until it is picked
+   *  (Marcos, 4 Dec: "the books cannot be download at once, cascade load the covers ... and the first few pages, so
+   *  if the user picks the book we start downloading the rest in the background"); `warmBook` does the rest. */
   const warmShelf = () => {
-    for (const id of ids) {
-      const b = ed(id);
-      if (b?.cover.art) warmPictures([`${data.base}${b.cover.art.src}.webp`]);
-      b?.units.slice(0, 3).forEach(warmUnit);
-    }
+    const all = ids.map(ed).filter((b): b is Book => !!b);
+    const pages = (b: Book) => b.units.slice(0, 3).flatMap((u) => u.blocks.filter((x) => x.k === "img").map((x) => addr(x.src!)));
+    ahead(all.flatMap((b) => (b.cover.art ? [addr(b.cover.art.src)] : [])));
+    ahead(all.flatMap(pages));
   };
   cleanups.push(() => clearTimeout(warmT));
-  function closeBook(velocity = 0) {
+  /** Back to the shelf. The book closes into its place there; `slide`: the page is going off to the side under a
+   *  finger, and carries on that way. */
+  function closeBook(velocity = 0, slide = false) {
+    if (opening) return;
     closePane();
     hideSel();
     showGauge(false);
+    const id = book?.id;
     store.open = undefined;
     save();
     renderLibrary();
     atShelf(true);
-    readX.to(1, { ...SPRINGS.settle, velocity }, () => {
+    const gone = () => {
       book = null;
-    });
+    };
+    const cardEl = !slide && id && !stillPlease() ? lib.querySelector<HTMLElement>(`.lib-card[data-book="${id}"]`) : null;
+    if (cardEl && closeCover(cardEl, gone)) return;
+    readX.to(1, { ...SPRINGS.settle, velocity }, gone);
   }
 
   // ---------- rendering a unit ----------
@@ -683,7 +755,8 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     if (b.k === "img") {
       const f = h("figure", `ill${head ? " head" : ""}${b.map ? " map" : ""}`);
       const maxW = b.map ? 2000 : Math.round((b.w ?? 400) / 1.35);
-      f.innerHTML = `<div class="box" style="aspect-ratio:${b.w}/${b.h};width:min(100%,${maxW}px)"><span class="ink" style="--src:url('${data.base}${b.src}.webp')"></span></div>`;
+      f.innerHTML = `<div class="box" style="aspect-ratio:${b.w}/${b.h};width:min(100%,${maxW}px)"><span class="ink" data-src="${addr(b.src!)}"></span></div>`;
+      drawInks(f);
       f.dataset.w = `${b.w}`;
       f.dataset.h = `${b.h}`;
       if (b.map) f.dataset.map = "1";
@@ -1156,7 +1229,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     }
     curl.draw(f.key, foldAt(u, tilt, scroller.clientWidth, scroller.clientHeight, curlR()), paper, f.under);
   });
-  const warmUnit = (u?: Unit) => u && warmPictures(u.blocks.filter((b) => b.k === "img").map((b) => `${data.base}${b.src}.webp`));
+  const warmUnit = (u?: Unit) => u && warmPictures(u.blocks.filter((b) => b.k === "img").map((b) => addr(b.src!)));
   /** No sheet to turn (no WebGL, or less motion asked for): the page has simply changed, with a breath of a fade. */
   function plainChange(dir: number) {
     page.animate?.(
@@ -2093,7 +2166,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       const x = readX.x;
       if (x > 0.34 || v > 0.52) {
         haptic.select();
-        closeBook((v * 1000) / W());
+        closeBook((v * 1000) / W(), true);
       } else readX.to(0, { ...SPRINGS.snappy, velocity: (v * 1000) / W() });
     };
     read.addEventListener("pointerup", up);
@@ -3457,7 +3530,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   function openPicture(fig: HTMLElement) {
     const box = fig.querySelector(".box") as HTMLElement;
     const ink = box.querySelector(".ink") as HTMLElement;
-    if (!ink || flying) return;
+    if (!ink || flying || ink.classList.contains("wait")) return; // a drawing that is not there yet has nothing to fly
     flying = true;
     hideSel();
     const fr = frame.getBoundingClientRect();
@@ -3889,6 +3962,8 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   cleanups.push(() => window.removeEventListener("resize", onResize));
 
   // ---------- start ----------
+  // the drawings are kept on the device where their addresses say which drawings they are
+  if (data.stamps) keepOnDevice(data.books.flatMap(addrsOf));
   paperGrain();
   cleanups.push(() => grainUrl && URL.revokeObjectURL(grainUrl));
   renderLibrary();

@@ -145,6 +145,10 @@ It cuts the picture to its ink, brings its long side down to 2000 px and prints 
 picture comes before, counted from 0 (`0`: the chapter's head, `9999`: its end).
 One list serves every language. `"map": true` marks a map, which opens large.
 
+The reader keeps every drawing once it has it, in memory and on the device (`lib/hunny/pictures.ts`), and the
+site serves it to be kept for good. It can, because a drawing is asked for by its name and a hash of its file:
+redraw one under the same name and readers get the new one by themselves. Nothing to do for a book.
+
 Only drawings whose rights are as clear as the text's: the original edition's illustrator, long in the public
 domain, or made for this app. Say whose they are in `note`.
 

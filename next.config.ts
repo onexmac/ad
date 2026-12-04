@@ -34,6 +34,18 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [...externalRedirects, ...movedRedirects];
   },
+  async headers() {
+    return [
+      {
+        // Hunny asks for a drawing by its address and its version (?v=<hash of the file>, lib/hunny/load.ts), so
+        // such an address never names two drawings: the browser keeps it for good and does not ask again. Without
+        // the version the file is served as any other, checked with the server on every use.
+        source: "/kit/hunny/img/:path*",
+        has: [{ type: "query", key: "v" }],
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
+    ];
+  },
 };
 
 export default nextConfig;
