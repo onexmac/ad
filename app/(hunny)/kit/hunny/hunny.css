@@ -130,23 +130,24 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 .lib-card[data-book="pooh"], .hb-lift[data-book="pooh"] { --cloth: #97192b; --cloth-hi: #b22438; --cloth-lo: #68101c; --foil: #e3bd5f; --foil-hi: #fbeeb4; --foil-lo: #b3842a; }
 .lib-card[data-book="hunny"], .hb-lift[data-book="hunny"] { --cloth: #e2930e; --cloth-hi: #f2aa2a; --cloth-lo: #a86505; --foil: #fffaf0; --foil-hi: #ffffff; --foil-lo: #f4e6c8; }
 .lib-card:active { transform: scale(.975); transition-duration: .12s; }
-/* the book, seen a little from its fore-edge: the back board and the pages show 6 px to the right and below */
+/* the book, seen a little from its fore-edge: the back board and the pages show 6 px to the right and below. It is
+   bound at the top, as a notepad is, so it opens upward the way its pages turn (reader.ts, "a book opens") */
 .bk { position: relative; aspect-ratio: 2 / 3; container-type: inline-size; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .35)) drop-shadow(0 16px 18px rgba(0, 0, 0, .4)); }
-.bk::before { content: ""; position: absolute; inset: 6px 0 0 6px; border-radius: 2px 4px 4px 2px; background: var(--cloth-lo); }
-.bk-pages { position: absolute; inset: 4px 2px 2px 8px; border-radius: 1px 2px 2px 1px; background:
+.bk::before { content: ""; position: absolute; inset: 6px 0 0 6px; border-radius: 2px 2px 4px 4px; background: var(--cloth-lo); }
+.bk-pages { position: absolute; inset: 4px 2px 2px 8px; border-radius: 1px 1px 2px 2px; background:
   linear-gradient(to left, rgba(0, 0, 0, .16), transparent 5px),
   repeating-linear-gradient(to left, var(--edge) 0 1px, var(--edge-lo) 1px 1.5px) right / 6px 100% no-repeat,
   repeating-linear-gradient(to top, var(--edge) 0 1px, var(--edge-lo) 1px 1.5px); }
-.bk-cover { position: absolute; inset: 0 6px 6px 0; border-radius: 2px 4px 4px 2px; overflow: hidden; display: flex; background:
-  /* the hinge: the spine's round, then the groove where the board swings */
-  linear-gradient(to right, rgba(0, 0, 0, .34), rgba(255, 255, 255, .1) 3.5px, rgba(0, 0, 0, .1) 8px, rgba(0, 0, 0, .34) 10px, rgba(255, 255, 255, .13) 11.5px, transparent 14px),
+.bk-cover { position: absolute; inset: 0 6px 6px 0; border-radius: 2px 2px 4px 4px; overflow: hidden; display: flex; background:
+  /* the hinge, along the top: the binding's round, then the groove where the board swings */
+  linear-gradient(to bottom, rgba(0, 0, 0, .34), rgba(255, 255, 255, .1) 3.5px, rgba(0, 0, 0, .1) 8px, rgba(0, 0, 0, .34) 10px, rgba(255, 255, 255, .13) 11.5px, transparent 14px),
   /* the cloth's weave */
   repeating-linear-gradient(0deg, rgba(0, 0, 0, .07) 0 1px, transparent 1px 2px),
   repeating-linear-gradient(90deg, rgba(255, 255, 255, .05) 0 1px, transparent 1px 2px),
   linear-gradient(140deg, var(--cloth-hi), var(--cloth) 46%, var(--cloth-lo));
   box-shadow: inset 0 0 0 .5px rgba(0, 0, 0, .25), inset -1px -1px 0 rgba(0, 0, 0, .18), inset 0 1px 0 rgba(255, 255, 255, .16); }
 /* the stamped panel: a foil rule, and everything set inside it */
-.bk-plate { flex: 1; min-width: 0; margin: 6.5cqi 6.5cqi 6.5cqi 13.5cqi; padding: 7cqi 5cqi 6cqi; border: 1px solid color-mix(in srgb, var(--foil) 62%, transparent); border-radius: 1px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.bk-plate { flex: 1; min-width: 0; margin: 13.5cqi 6.5cqi 6.5cqi; padding: 7cqi 5cqi 6cqi; border: 1px solid color-mix(in srgb, var(--foil) 62%, transparent); border-radius: 1px; display: flex; flex-direction: column; align-items: center; text-align: center; }
 .lib-art { display: flex; align-items: center; justify-content: center; height: 40cqi; flex: none; }
 .lib-art .ink { height: 100%; width: auto; max-width: 100%; background: linear-gradient(160deg, var(--foil-hi), var(--foil) 45%, var(--foil-lo) 70%, var(--foil-hi)); }
 .lib-title { font: 600 11.2cqi/1.02 var(--display); letter-spacing: .012em; text-transform: uppercase; margin: auto 0 0; padding-top: 5cqi; font-variation-settings: "opsz" 8; text-wrap: balance; overflow-wrap: normal; hyphens: none;
@@ -162,11 +163,11 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 /* a book opening: its cover, carried over the reader and swung open in depth (reader.ts, "a book opens") */
 .hb-lift { position: absolute; inset: 0; z-index: 4; pointer-events: none; perspective: 1500px; perspective-origin: 50% 45%; }
 .bk-lid { position: absolute; left: 0; top: 0; container-type: inline-size; transform-origin: 0 0; transform-style: preserve-3d; will-change: transform; }
-.bk-leaf { position: absolute; left: 0; top: 0; transform-origin: 0 50%; transform-style: preserve-3d; will-change: transform; }
+.bk-leaf { position: absolute; left: 0; top: 0; transform-origin: 50% 0; transform-style: preserve-3d; will-change: transform; }
 .bk-leaf > .bk-cover { inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-/* the cover's lining: the paper pasted inside the board, darker toward the hinge */
-.bk-in { position: absolute; inset: 0; border-radius: 4px 2px 2px 4px; transform: rotateY(180deg); backface-visibility: hidden; -webkit-backface-visibility: hidden;
-  background: linear-gradient(to left, rgba(0, 0, 0, .22), transparent 12%), var(--edge); box-shadow: inset 0 0 0 3px var(--cloth); }
+/* the cover's lining: the paper pasted inside the board, darker toward the hinge (its foot, once flipped over the top) */
+.bk-in { position: absolute; inset: 0; border-radius: 4px 4px 2px 2px; transform: rotateX(180deg); backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  background: linear-gradient(to top, rgba(0, 0, 0, .22), transparent 12%), var(--edge); box-shadow: inset 0 0 0 3px var(--cloth); }
 .lib-ver { font: 500 10.5px/1 var(--ui); letter-spacing: .1em; color: var(--mute); background: none; border: 0; padding: 10px 8px; margin: -10px 0 -10px 4px; cursor: pointer; font-style: normal; font-variant-numeric: tabular-nums; }
 .lib-ver:active { color: var(--accent); }
 

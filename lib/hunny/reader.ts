@@ -507,9 +507,10 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
 
   // ---------- a book opens ----------
   // Marcos, 3 Dec: "the user picks a book it should open up 3d animated into the first page". The book comes up off
-  // the shelf toward the reader and its cover swings open on its hinge, round past the edge-on and away to the left,
-  // showing its lining; under it is the page, the reader itself, the size of the book and growing with it until it
-  // is the screen. One spring carries all of it. The cover is the shelf's own cover, carried: it leaves its book for
+  // the shelf toward the reader and its cover flips up on its hinge at the top, as a notepad's does (Marcos, 4 Dec:
+  // "have the books open like a notepad so it hints at how the pages fold"): toward the reader, past the edge-on and
+  // over the top, showing its lining, the way a page turns in Pages. Under it is the page, the reader itself, the
+  // size of the book and growing with it until it is the screen. One spring carries all of it. The cover is the shelf's own cover, carried: it leaves its book for
   // the turn and is put back on it when the page has covered the shelf.
   let opening = false;
   let relayLater = false;
@@ -534,7 +535,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     // the cover: on the book as it grows, open all the way by two thirds of the way there
     o.lid.style.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) scale(${(hh / o.h).toFixed(4)})`;
     const a = clamp(e / 0.66, 0, 1);
-    o.leaf.style.transform = `rotateY(${(-176 * a * a * (3 - 2 * a)).toFixed(2)}deg)`;
+    o.leaf.style.transform = `rotateX(${(176 * a * a * (3 - 2 * a)).toFixed(2)}deg)`;
   });
   function openCover(cardEl: HTMLElement): boolean {
     const bk = cardEl.querySelector<HTMLElement>(".bk");
