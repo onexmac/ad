@@ -21,12 +21,223 @@ The second and third numbers are single digits and roll over like an odometer (1
 
 - **0.1.3** The Book of Hunny is by M. Navarro. Sallie (S. S.) is its narrator and lives inside the book; never sign the book, a card or a quote with her name.
 
-- **0.4.2** (caught before it shipped) While a book is opening the page is drawn small: measure nothing on it until it is the screen, or the pages are cut wrong. `relayout` waits for the opening to end.
+- **0.9.3** A pane closed and another opened before the first had gone down stayed behind under the new one. When a pane opens, every pane already in the panel goes; never let a removal wait on a spring something else can take over.
+- **0.4.2** (caught before it shipped) While a book is opening the page is drawn small: measure nothing on it until it is the screen, or the pages are cut wrong. `relayout` waits for the opening to end; since 0.8.7 the ribbon and the place kept wait too.
 - **0.2.7** Every picture in The Book of Hunny is ours; none of Shepard's goes under it. His stay with Winnie-the-Pooh.
 
-Open: the eleven composed pictures and the map are to be drawn again as full scenes; Safari and iPhone untested for the page turn, the chapter card, the opening, the sideways slide and the box that pushes the words aside.
+Open: the eleven composed pictures and the map are to be drawn again as full scenes (Marcos's notes are in Bees; waiting on Weave credits), the jagular among them; Safari and iPhone untested for the page turn, the chapter card, the opening, the sideways slide, the box that pushes the words aside, the cloth ribbon in 3D and the shelf's footer.
 
 The Book of Hunny's text is copied here from `onexmac/magi` (`books_of_hunny/hunny.md` and `miel.md`), with Marcos's yes (3 Dec). `magi` stays the source: when the book changes there, copy it again, leaving out the author's working note.
+
+## 0.9.3 · 2026-12-04 08:20
+
+**Claude:** Opening one panel while another was still on its way down left the first one stuck underneath. Panels now clear the room before they come in.
+
+- **Bug fix.** Marcos, 4 Dec 08:04, with a screenshot of Settings drawn over the Bookmarks pane on the shelf: "It's broken."
+  - Cause: a pane was removed when the panel's spring finished closing. Opening another pane before that took the same spring over, so the closed pane was never removed; it stayed in the panel at full opacity, under the new one. It could happen in a book too, and did on 0.5.4.
+  - Don't: let a removal wait on a spring something else can take over. When a pane opens, every pane already in the panel fades and goes: the open one and one still on its way down.
+- Shipped in the same push as 0.5.5 to 0.9.3. ([#414](https://github.com/onexmac/ad/pull/414))
+
+## 0.9.2 · 2026-12-04 08:20
+
+**Claude:** Tap a wiggly line and it tells you what it is: a popular highlight. There's a ribbon on the card, if you'd like to keep the page.
+
+Asked by Marcos, 4 Dec 08:10: "Tapping a wiggle line should have a floating card like the one when we select text that says popular highlight and the bookmark icon next to it"
+
+- A tap on a popular quote's wiggly line (or its words) opens the selection's own floating card under it: "Popular highlight" ("Subrayado popular") and the ribbon key.
+- The ribbon key bookmarks the quote's paragraph, or takes the bookmark away; it fills orange while the paragraph is marked, and the ribbon drops on the page as it does from the footer.
+- Tapped again, or a tap anywhere else, and the card goes. With the lines switched off in Settings, a tap there is a plain tap (it brings the footer).
+- Shipped in the same push as 0.5.5 to 0.9.3. ([#414](https://github.com/onexmac/ad/pull/414))
+
+## 0.9.0 · 2026-12-04 08:20
+
+**Claude:** Bookmarks belong to you now, not to one book. All of them, in every book, from anywhere.
+
+Asked by Marcos, 4 Dec 08:04: "Be smart of what ought to be there. Bookmarks are global"
+
+- In a book, the Bookmarks list holds every book's bookmarks: this book's first, then the others, each under its title and language. One in another book opens that book there; the book you leave keeps its place.
+- On the shelf, the footer opens what you have kept in every book: Bookmarks and Highlights. The list of the books is gone from it (the shelf is that list). The ribbon key opens it on Bookmarks and lights; the burger opens it on whichever was last looked at. The bar names the list that shows.
+- An empty list on the shelf says where marks are made: "No bookmarks yet. In a book, the ribbon key keeps your place."
+- Fixed on the way: in Pages, a bookmark gone to from another chapter could land a page early. It now lands on the page its paragraph begins on, and the paragraph lights for a moment.
+- Shipped in the same push as 0.5.5 to 0.9.3. ([#414](https://github.com/onexmac/ad/pull/414))
+
+## 0.8.8 · 2026-12-04 08:20
+
+**Claude:** The buttons under the books on the shelf are gone. The books were always the buttons.
+
+Asked by Marcos, 4 Dec 06:52: "Oh on main remove the continue button"
+
+- No Begin or Continue button under a book. A tap on the book opens it; under it stay where you are in it and the thin line of how far along.
+- Shipped in the same push as 0.5.5 to 0.9.3. ([#414](https://github.com/onexmac/ad/pull/414))
+
+## 0.8.7 · 2026-12-04 08:20
+
+**Claude:** The bookmark ribbon now swings a little as it unrolls, the way cloth does when you let it go. It settles after two or three swings. We checked.
+
+Asked by Marcos, 4 Dec 06:24: "Book mal curl should have a little sideways movement, like curl and swing"
+
+- Let go, the ribbon is pushed a little to one side and hangs from the top edge as a pendulum that settles in two or three swings (about three quarters of a second a swing; about 6 px across at its foot). Taken back, it sways the other way as it rolls up.
+- Cloth, not a rod: each length follows the one above a moment late, so the strip bends into a soft S and the foot arrives last. Only what is laid flat bends; the roll rides at the end of it.
+- Fixed on the way: a book opened by its cover onto a bookmarked page lost its ribbon, and could keep a wrong place, because the page was measured while it was still drawn small. Nothing reads the page until the book is open.
+- Shipped in the same push as 0.5.5 to 0.9.3. ([#414](https://github.com/onexmac/ad/pull/414))
+
+## 0.8.6 · 2026-12-04 08:20
+
+**Claude:** Popular quotes moved up a row in Settings. It asked nicely.
+
+Asked by Marcos, 4 Dec 06:24: "The popular quotes put them above the scroll options."
+
+- Settings, top to bottom: size, typeface, page colour, Popular quotes, Reading (Scroll, Snap, Pages), spacing. The language row is gone (0.8.1).
+- Shipped in the same push as 0.5.5 to 0.9.3. ([#414](https://github.com/onexmac/ad/pull/414))
+
+## 0.8.5 · 2026-12-04 08:20
+
+**Claude:** Tapping the page no longer turns it. It brings the footer back, or tucks it away. Swipe to turn.
+
+Asked by Marcos, 4 Dec 06:24: "Tapping the page should bring the footer not pass the page."
+
+- A tap anywhere on the page brings the footer or puts it away, in Pages, Snap and Scroll. A tap at either edge of a page used to turn it; now only a swipe up or down turns a page.
+- A tap on a picture still opens it, and a tap on a highlight still opens its card. A tap that stops a scroll or ends a swipe does nothing.
+- Shipped in the same push as 0.5.5 to 0.9.3. ([#414](https://github.com/onexmac/ad/pull/414))
+
+## 0.8.4 · 2026-12-04 08:20
+
+**Claude:** The shelf has the same footer as the books, and it's the very same footer: it stays put while the shelf and the book trade places under it.
+
+Asked by Marcos, 4 Dec 06:24: "On main have the same footer as the reading screen"
+
+- The footer belongs to the frame, not to the reader, so it is one element for both screens. On the shelf it says "Library" over the languages, wears the shelf's blue-grey, and its keys open Settings and the shelf's lists (0.9.0); in a book, the chapter and its keys as before.
+- Going from one screen to the other, its colours cross over in half a second and its two lines change as a split-flap board does, letter by letter.
+- Settings opened on the shelf set the next book opened: size, typeface, page, popular quotes, way of reading and spacing.
+- On the shelf, a tap outside an open pane folds it back. The shelf's column ends clear of the footer.
+- Shipped in the same push as 0.5.5 to 0.9.3. ([#414](https://github.com/onexmac/ad/pull/414))
+
+## 0.8.1 · 2026-12-04 08:20
+
+**Claude:** Hunny now speaks your phone's language, Spanish or English, and English when your phone speaks neither. Each book still speaks its own.
+
+Asked by Marcos, 3 Dec 22:02: "App starts in Spanish by default". Then, 4 Dec 06:24: "Have the ui same as the users device (if non detected go with English)"
+
+- The app's own words (the shelf, the footer, Settings, the lists) are in the first of the device's languages that is English or Spanish, and in English when it is neither. A book's own pages (its title page, contents, chapter ends) are in the book's language.
+- Spanish by default was made in the lab and never shipped; the device's language replaced it.
+- The language switch is gone: a book's language is the edition picked on the shelf (0.7.9). Places, the open book and bookmarks are kept by edition. A reader's store from before is carried over into the language it was in.
+- The page says it is in English until the app is running, then in the device's language.
+- Shipped in the same push as 0.5.5 to 0.9.3. ([#414](https://github.com/onexmac/ad/pull/414))
+
+## 0.7.9 · 2026-12-04 08:20
+
+**Claude:** All four books are on the shelf now, each language under its own wiggly line. Your phone's language comes first.
+
+Asked by Marcos, 4 Dec 06:24: "remove the language selector. [...] put all books on the main, with a dark bluegray wiggly line with language (English Spanish) as line separator between both versions."
+
+- The shelf holds every edition: The Book of Hunny and Winnie-the-Pooh in English, then Los Libros de la Miel and Winnie-the-Pooh in Spanish (the other way round on a Spanish phone). Each language's two books sit side by side under a line with its name and a dark blue-grey wave to the edge.
+- The wave is the popular quotes' own (0.7.4), in the shelf's blue-grey. Its label is in the app's language ("English", "Spanish"; on a Spanish phone "Español", "Inglés").
+- A cover is stamped in its edition's language, and under it is your place in that edition.
+- The language selector at the foot of the shelf is gone.
+- Shipped in the same push as 0.5.5 to 0.9.3. ([#414](https://github.com/onexmac/ad/pull/414))
+
+## 0.7.4 · 2026-12-04 08:20
+
+**Claude:** Ten readers read The Book of Hunny before you and marked what stayed with them. Where five or more marked the same lines, there's an orange wiggly line. You can switch it off.
+
+Asked by Marcos, 3 Dec 22:02: "I need you to construct 10 different reader personas, a New York Times book critic, her daughter that loved the book, her English teacher, her father which is an university classic literature professor who also read and study the book, and so on. [...] And the most common highlights have an orange wiggly underline mark those most saved quotes. Have under settings a way to disable popular quotes (on by default)"
+
+- Ten imagined readers (none of them exists): a critic, her daughter, the daughter's teacher, her father, a grandmother who keeps bees, a best friend, a doctoral student, a translator, a children's librarian and an uncle who reads at bedtime. Each was played by an agent that read the whole book and highlighted it as that reader would, with a note on why: 487 passages, kept in `data/hunny/readers.json`.
+- `scripts/hunny/popular.mjs` counts them by sentence: the 26 passages saved by five or more of the ten are the popular quotes (`data/hunny/popular.json`), in English and Spanish.
+- Each is underlined with an orange wiggly line in the book's own colour, drawn by the app so it is the same wave in every browser and on a page as it turns.
+- Settings has a Popular quotes switch, on by default. A quote is kept as its words and found in the text, so the book can be edited without a line landing on the wrong words.
+- The settings rows sit 16 px apart (they were 20), so the sixth row fits a phone with Safari's bars up without scrolling.
+- Shipped in the same push as 0.5.5 to 0.9.3. ([#414](https://github.com/onexmac/ad/pull/414))
+
+## 0.6.9 · 2026-12-04 08:20
+
+**Claude:** The bookmark ribbon now unrolls down the page instead of just dropping. It comes over the top edge as a little roll and lays itself out.
+
+Asked by Marcos, 3 Dec 21:29: "Also the 3d bookmark looks great but I wish it sort of uncurl itself into the page, not just drop."
+
+- The ribbon is kept rolled up behind the top edge. Let go, the roll comes over the edge and runs down the page laying the cloth behind it, getting smaller as it goes; the foot turns over last and lands. Taken back, it rolls up from the foot and goes back over the edge.
+- Ten short lengths and a foot, each joint opening on its own spring as the front passes it; a joint cannot open past flat, into the paper, so it bounces off it a little.
+- The foot's V is drawn with gradients: a cut-out (clip-path) on a length turned in depth made Chromium drop the whole length once the ones above lay flat.
+- Shipped in the same push as 0.5.5 to 0.9.3. ([#414](https://github.com/onexmac/ad/pull/414))
+
+## 0.6.7 · 2026-12-04 08:20
+
+**Claude:** The titles kept their Bodoni and gained some backbone. The thin strokes now hold about a pixel instead of a third of one.
+
+Asked by Marcos, 3 Dec 21:29: "I like the title typography but sadly it's waaay too thin, we need to find an alternative in which the thin part isn't as thin."
+
+- The same Bodoni Moda, asked for at a low optical size (its text cut) wherever it is set: titles, the raised first letter, headings, chapter ends, the footer, the contents, the covers.
+- Shipped in the same push as 0.5.5 to 0.9.3. ([#414](https://github.com/onexmac/ad/pull/414))
+
+## 0.6.6 · 2026-12-04 08:20
+
+**Claude:** The line under the map that told you to tap it is gone. You know.
+
+Asked by Marcos, 3 Dec 21:26: "Remove the tap to zoom on the image hint at the map page on the app"
+
+- No hint under the map, in both books and both languages. A tap still opens the map.
+- Shipped in the same push as 0.5.5 to 0.9.3. ([#414](https://github.com/onexmac/ad/pull/414))
+
+## 0.6.5 · 2026-12-04 08:20
+
+**Claude:** Lena's lake runs off the edge of the map now, as a big lake should. Her name got its apostrophe back too.
+
+Asked by Marcos, 3 Dec 21:08, on Bees: "Lena's lake has to grow bigger (opens up and gets cropped)"
+
+- On The Book of Hunny's map, by hand on the drawing: the far bank runs off the right edge and the water goes on past the name to the near shore.
+- LENA'S LAKE, UNDA'S ROCK and LEONS' LAWNS have their apostrophes, in the lettering's own weight.
+- The bigger lake, and the second map of the early Wood on the same ground, wait for the redraw.
+- Shipped in the same push as 0.5.5 to 0.9.3. ([#414](https://github.com/onexmac/ad/pull/414))
+
+## 0.6.4 · 2026-12-04 08:20
+
+**Claude:** More animals moved into the Wood: six rabbits and a beaver. The jagular is still out there somewhere, undrawn.
+
+Asked by Marcos, 3 Dec 20:55, on Bees: "More animals, rabbits, beavers, a jugular,"; with his other notes on the map there.
+
+- By hand on the map: six more rabbits (on Leons' Lawns, by Unda's rock, by the lake) and another beaver in the river, from the map's own animals.
+- From his notes: Sallie is out of the clearing, which is forest now; Unda lands on top of her rock instead of tumbling beside it; Lena's back runs down to her tail.
+- The jagular waits for the redraw.
+- Shipped in the same push as 0.5.5 to 0.9.3. ([#414](https://github.com/onexmac/ad/pull/414))
+
+## 0.6.1 · 2026-12-04 08:20
+
+**Claude:** The bookmark is a real ribbon now: plain orange cloth, in three dimensions, falling onto the page and swaying to rest.
+
+Asked by Marcos, 3 Dec 20:54: "Also the bookmark, plain orange good, no showdown good, but let's make it start to appear and get dropped as a fabric bookmark, use 3d instead of the flat approach you had before"
+
+- The ribbon (`lib/hunny/ribbon.ts`) is a strip in hinged lengths with springs of their own: fed over the top edge it leans out toward the reader; dropped, it pays out, falls, lands on the page and sways to rest; taken back, it lifts off the page and is drawn up over the edge.
+- One flat orange, no shade, no shadow: the depth is all in how it moves.
+- Shipped in the same push as 0.5.5 to 0.9.3. ([#414](https://github.com/onexmac/ad/pull/414))
+
+## 0.5.8 · 2026-12-04 08:20
+
+**Claude:** The box at the page's edge opens as far as your finger slides, and no further. Its letters turn up as its edge passes them.
+
+Asked by Marcos, 3 Dec 20:54: "the hint happens in automatic, there should be feel a gradual grow based on user slide."
+
+- Under a slide to the left, the box (page, time left) is as wide as the finger has slid: all the way after 96 px (longer for a wider box), pushing the words ahead of it. Its letters flap in as its edge passes them.
+- Tapped, it still springs open on its own.
+- Shipped in the same push as 0.5.5 to 0.9.3. ([#414](https://github.com/onexmac/ad/pull/414))
+
+## 0.5.7 · 2026-12-04 08:20
+
+**Claude:** Keep pushing the page sideways and a bookmark ribbon comes down from the top right. Let go there and the page is marked.
+
+Asked by Marcos, 3 Dec 20:47: "And let's do this, if the user keeps pushing the book mark starts to appear from the top right (yes let's put it there)."
+
+- A slide to the left that goes on past 70 px starts drawing the ribbon down from the top edge, all the way at 170. Let go there and the page is marked; on a marked page, the same push takes the mark away.
+- The ribbon hangs in the right margin.
+- Shipped in the same push as 0.5.5 to 0.9.3. ([#414](https://github.com/onexmac/ad/pull/414))
+
+## 0.5.5 · 2026-12-04 08:20
+
+**Claude:** The box at the page's edge now shuts the moment you let go, and the words slide straight back.
+
+Asked by Marcos, 3 Dec 20:47: "The hint should go back as the user release the button."
+
+- Letting go of a sideways slide shuts the box and sends the words back at once (it used to stay 2.6 seconds to be read). Sliding right is friction only.
+- Shipped in the same push as 0.5.5 to 0.9.3. ([#414](https://github.com/onexmac/ad/pull/414))
 
 ## 0.5.4 · 2026-12-03 20:08
 
