@@ -1,0 +1,2780 @@
+{
+  "schemaVersion": 7,
+  "date": "2026-12-04",
+  "slot": "tarde",
+  "number": 18,
+  "generatedAt": "2026-12-04T11:01:20.420Z",
+  "isSample": false,
+  "weather": {
+    "place": "Cartago",
+    "tempC": 17,
+    "maxC": 22,
+    "minC": 17,
+    "code": 45,
+    "condition": "neblina",
+    "glyph": "cloud",
+    "cloudCover": 96,
+    "rainProb": 82,
+    "sunrise": "05:38",
+    "sunset": "17:13",
+    "rainHours": [
+      35,
+      30,
+      22,
+      16,
+      12,
+      10,
+      8,
+      5,
+      3,
+      6,
+      18,
+      35,
+      51,
+      66,
+      79,
+      82,
+      68,
+      44,
+      24,
+      13,
+      6,
+      2,
+      1,
+      2
+    ],
+    "sky": [
+      "#21385a",
+      "#4c6287",
+      "#8592aa",
+      "#c6bcb0",
+      "#e6c59e"
+    ],
+    "source": {
+      "name": "Open-Meteo",
+      "url": "https://open-meteo.com/",
+      "lang": null
+    }
+  },
+  "indicators": [
+    {
+      "id": "usd_crc",
+      "label": "Dólar",
+      "value": "₡445,01",
+      "delta": null,
+      "unit": "CRC",
+      "note": "venta · BCCR",
+      "series": null,
+      "seriesNote": null
+    },
+    {
+      "id": "tba",
+      "label": "Tasa Básica",
+      "value": "3,56 %",
+      "delta": 0,
+      "unit": "%",
+      "note": "BCCR",
+      "series": [
+        3.59,
+        3.56,
+        3.55,
+        3.56,
+        3.56,
+        3.56,
+        3.56
+      ],
+      "seriesNote": "Comunicados del BCCR por fecha de vigencia: 10 set, 1 oct, 5 nov, 12 nov, 19 nov, 26 nov y 3 dic de 2026 (faltan semanas intermedias)"
+    },
+    {
+      "id": "contenedor",
+      "label": "Contenedor",
+      "value": "US$4.308",
+      "delta": 276,
+      "unit": "USD/40ft",
+      "note": "Drewry WCI",
+      "series": [
+        4585,
+        4032,
+        4308
+      ],
+      "seriesNote": "Drewry WCI: 22 oct (según ShipUniverse), 26 nov y 3 dic de 2026; faltan semanas intermedias"
+    },
+    {
+      "id": "cemento",
+      "label": "Cemento",
+      "value": null,
+      "delta": null,
+      "unit": "índice",
+      "note": "INEC",
+      "series": null,
+      "seriesNote": null
+    },
+    {
+      "id": "acero",
+      "label": "Varilla",
+      "value": null,
+      "delta": null,
+      "unit": "índice",
+      "note": "INEC",
+      "series": null,
+      "seriesNote": null
+    }
+  ],
+  "subjects": [
+    {
+      "id": "presupuesto-2027-segundo-debate",
+      "category": "politica",
+      "scope": "cr",
+      "importance": 3,
+      "headline": true,
+      "imageQuery": "Costa Rica Legislative Assembly building",
+      "title": "Presupuesto 2027: el PLN lleva el pleito a la Sala IV y a la Fiscalía",
+      "synopsis": "El PLN pidió a la Sala IV una cautelar urgente contra el acuerdo con que Pueblo Soberano impuso el presupuesto 2027 de ₡12,4 billones, y anunció una denuncia penal contra Yara Jiménez. El conflicto pasó de los diputados a los tribunales y alcanza a quien ejecuta el gasto en Hacienda. Vigilar si la Sala admite la cautelar, si la denuncia se presentó y si Hacienda publica la versión oficialista.",
+      "image": {
+        "url": "https://www.nacion.com/resizer/v2/NYSXRFIN3BEQ7IALYFCEKBSAXA.JPG?smart=true&auth=88314fc47db5ff9c27382e6c4b3d4acdc94564861316c35d967c63c6f4fd650a&width=1440",
+        "color": "https://www.nacion.com/resizer/v2/NYSXRFIN3BEQ7IALYFCEKBSAXA.JPG?smart=true&auth=88314fc47db5ff9c27382e6c4b3d4acdc94564861316c35d967c63c6f4fd650a&width=1440",
+        "alt": "Presupuesto 2027: el PLN lleva el pleito a la Sala IV y a la Fiscalía",
+        "credit": "La Nación"
+      },
+      "snippets": [
+        {
+          "id": "presupuesto-2027-segundo-debate-cautelar",
+          "kind": "event",
+          "importance": 3,
+          "published": "2026-12-03",
+          "headline": "PLN pide cautelar «de extrema urgencia»",
+          "body": "El PLN pidió a la Sala Constitucional una medida cautelar «provisionalísima y de extrema urgencia» para suspender el acuerdo del 2 de diciembre. Ese día, Pueblo Soberano impuso su versión del presupuesto 2027 mediante una moción de orden.",
+          "why": "Si la Sala la admite, el presupuesto oficialista quedaría en suspenso.",
+          "image": {
+            "url": "https://live.staticflickr.com/1091/747112184_04d21fb9ce_b.jpg",
+            "color": "https://live.staticflickr.com/1091/747112184_04d21fb9ce_b.jpg",
+            "alt": "PLN pide cautelar «de extrema urgencia»",
+            "credit": "Archivo · dungodung · flickr · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "sala iv",
+            "presupuesto",
+            "pln"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/politica/pln-denunciara-a-yara-jimenez-por-supuesto/I64HPTQLQRCZXBCXNCWQY3XKEU/story/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "presupuesto-2027-segundo-debate-denuncia",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-12-04",
+          "headline": "Denuncia contra Yara Jiménez es por el extraordinario de 2026",
+          "body": "El PLN acusa a la presidenta de la Asamblea de prevaricato, desobediencia, abuso de autoridad e incumplimiento de deberes por la resolución del 26 de noviembre sobre el expediente 25.803. Ese presupuesto se dio por aprobado con 29 votos, aunque la Sala IV había advertido que requería 38. No está confirmado que la denuncia se haya presentado.",
+          "why": "La denuncia no se refiere al presupuesto de 2027, aunque ambos casos se mezclan en el debate.",
+          "image": {
+            "url": "https://img.delfino.cr/wp-content/uploads/2026/12/patricia-vargas.jpg?w=1536",
+            "color": "https://img.delfino.cr/wp-content/uploads/2026/12/patricia-vargas.jpg?w=1536",
+            "alt": "Denuncia contra Yara Jiménez es por el extraordinario de 2026",
+            "credit": "Delfino"
+          },
+          "tags": [
+            "fiscalía",
+            "asamblea"
+          ],
+          "source": {
+            "name": "Delfino",
+            "url": "https://delfino.cr/2026/12/patricia-vargas-le-cobra-la-palabra-al-ejecutivo-y-el-pln-lleva-el-pleito-a-la-sala-iv-y-a-la-fiscalia",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "presupuesto-2027-segundo-debate-frente-amplio",
+          "kind": "event",
+          "importance": 2,
+          "published": "2026-12-03",
+          "headline": "Frente Amplio presenta amparo contra Hacienda",
+          "body": "El Frente Amplio anunció un recurso de amparo contra Hacienda y el Ejecutivo porque el extraordinario de 2026 se publicó sin los cambios que ordenó la Sala IV. También pedirá una cautelar sobre los funcionarios que lo ejecuten y anunció acciones penales por el presupuesto de 2027.",
+          "why": null,
+          "image": {
+            "url": "https://www.nacion.com/resizer/v2/VXWDUQI5XRG47P7PB6JHGQUZYA.JPG?smart=true&auth=245413b29c829c9e82b1535d3152144e7acf2589baa7ac3e5eddb9809578db9e&width=1440",
+            "color": "https://www.nacion.com/resizer/v2/VXWDUQI5XRG47P7PB6JHGQUZYA.JPG?smart=true&auth=245413b29c829c9e82b1535d3152144e7acf2589baa7ac3e5eddb9809578db9e&width=1440",
+            "alt": "Frente Amplio presenta amparo contra Hacienda",
+            "credit": "La Nación"
+          },
+          "tags": [
+            "frente amplio",
+            "hacienda"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/politica/frente-amplio-anuncia-amparo-contra-hacienda-y/GBVR5GHZ7JCEVNP4GNDN2WHXUQ/story/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "presupuesto-2027-segundo-debate-monto",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-11-30",
+          "headline": "₡12,4 billones, 37,7% con deuda nueva",
+          "body": "El presupuesto de 2027 suma ₡12,4 billones, frente a ₡12,8 billones en 2026. El 37,7% se financiaría con deuda nueva.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3955/15283738440_fd37e82eeb_b.jpg",
+            "color": "https://live.staticflickr.com/3955/15283738440_fd37e82eeb_b.jpg",
+            "alt": "₡12,4 billones, 37,7% con deuda nueva",
+            "credit": "Archivo · NASAKennedy · nasa · CC BY-NC",
+            "stock": true
+          },
+          "tags": [
+            "deuda",
+            "presupuesto"
+          ],
+          "source": {
+            "name": "El Financiero",
+            "url": null,
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ocde-crecimiento-costa-rica",
+      "category": "economia",
+      "scope": "cr",
+      "importance": 3,
+      "headline": true,
+      "imageQuery": "San José Costa Rica skyline",
+      "title": "La OCDE recorta a 3% el crecimiento de Costa Rica en 2026",
+      "synopsis": "La OCDE bajó su proyección de 2026 a 3%, desde 3,5% en junio, por debajo del 3,2% del BCCR, con las zonas francas creciendo apenas 0,6%. Para 2027 prevé 3,2% y cuenta con que la construcción se mantenga robusta, pero ve deterioro fiscal y una deuda de 62,4% del PIB en 2028. Vigilar la próxima revisión del BCCR y si el pleito por presupuesto y eurobonos empeora ese panorama.",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/San_Jos%C3%A9_Uno.jpg/1280px-San_Jos%C3%A9_Uno.jpg",
+        "color": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/San_Jos%C3%A9_Uno.jpg/1280px-San_Jos%C3%A9_Uno.jpg",
+        "alt": "La OCDE recorta a 3% el crecimiento de Costa Rica en 2026",
+        "credit": "Archivo · Tico73 · Wikimedia Commons · CC BY-SA",
+        "stock": true
+      },
+      "snippets": [
+        {
+          "id": "ocde-crecimiento-costa-rica-recorte",
+          "kind": "number",
+          "importance": 3,
+          "published": "2026-12-04",
+          "headline": "De 4,2% a 3% en un año",
+          "body": "La OCDE proyecta 3% de crecimiento para 2026. En junio había estimado 3,5% y en diciembre de 2025, 4,2%. El BCCR proyecta 3,2%.",
+          "why": null,
+          "image": {
+            "url": "https://pd.w.org/2026/10/9566ad25ba72106b3.56040015-2048x1236.jpg",
+            "color": "https://pd.w.org/2026/10/9566ad25ba72106b3.56040015-2048x1236.jpg",
+            "alt": "De 4,2% a 3% en un año",
+            "credit": "Archivo · Nelson Rodriguez · wordpress · CC0",
+            "stock": true
+          },
+          "tags": [
+            "ocde",
+            "crecimiento"
+          ],
+          "source": {
+            "name": "Infobae (EFE)",
+            "url": "https://www.infobae.com/america/agencias/2026/12/04/la-ocde-reduce-al-3-la-proyeccion-de-crecimiento-economico-de-costa-rica-para-2026/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "ocde-crecimiento-costa-rica-zonas-francas",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-12-04",
+          "headline": "Zonas francas crecen solo 0,6%",
+          "body": "El IMAE creció 2,4% interanual a setiembre, pero el régimen especial de zonas francas apenas avanzó 0,6%.",
+          "why": "Refuerza el estudio del Cinpe-UNA que vincula el tipo de cambio con despidos en multinacionales.",
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Downtown_San_Jos%C3%A9_City_%28Costa_Rica%29.jpg/1280px-Downtown_San_Jos%C3%A9_City_%28Costa_Rica%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "color": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Downtown_San_Jos%C3%A9_City_%28Costa_Rica%29.jpg/1280px-Downtown_San_Jos%C3%A9_City_%28Costa_Rica%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "alt": "Zonas francas crecen solo 0,6%",
+            "credit": "Archivo · Unknown authorUnknown author · Wikimedia Commons · CC0",
+            "stock": true
+          },
+          "tags": [
+            "zonas francas",
+            "imae"
+          ],
+          "source": {
+            "name": "Infobae (EFE)",
+            "url": "https://www.infobae.com/america/agencias/2026/12/04/la-ocde-reduce-al-3-la-proyeccion-de-crecimiento-economico-de-costa-rica-para-2026/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "ocde-crecimiento-costa-rica-construccion",
+          "kind": "quote",
+          "importance": 2,
+          "published": "2026-12-04",
+          "headline": "Recuperación de 2027 depende de la construcción",
+          "body": "La OCDE prevé 3,2% en 2027 y 3,4% en 2028, con una inversión privada más fuerte desde el segundo semestre de 2027 si baja la incertidumbre global y «la inversión en construcción se mantenga robusta».",
+          "why": null,
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/San_Jose_Costa_Rica_Skyline%2C_December_2023.png/1280px-San_Jose_Costa_Rica_Skyline%2C_December_2023.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "color": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/San_Jose_Costa_Rica_Skyline%2C_December_2023.png/1280px-San_Jose_Costa_Rica_Skyline%2C_December_2023.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "alt": "Recuperación de 2027 depende de la construcción",
+            "credit": "Archivo · Spicypepper999 · Wikimedia Commons · CC0",
+            "stock": true
+          },
+          "tags": [
+            "construcción",
+            "inversión"
+          ],
+          "source": {
+            "name": "Infobae (EFE)",
+            "url": "https://www.infobae.com/america/agencias/2026/12/04/la-ocde-reduce-al-3-la-proyeccion-de-crecimiento-economico-de-costa-rica-para-2026/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "ocde-crecimiento-costa-rica-deuda",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-12-04",
+          "headline": "Deuda de 62,4% del PIB en 2028",
+          "body": "El organismo ve «recientes señales de deterioro fiscal» y pide cumplir estrictamente la regla fiscal. Espera una inflación menor a 3% en 2027 y 2028, pese a las presiones de El Niño.",
+          "why": null,
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/San_Jos%C3%A9_Uno.jpg/1280px-San_Jos%C3%A9_Uno.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "color": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/San_Jos%C3%A9_Uno.jpg/1280px-San_Jos%C3%A9_Uno.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "alt": "Deuda de 62,4% del PIB en 2028",
+            "credit": "Archivo · Tico73 · Wikimedia Commons · CC BY-SA 4.0",
+            "stock": true
+          },
+          "tags": [
+            "fiscal",
+            "deuda"
+          ],
+          "source": {
+            "name": "Infobae (EFE)",
+            "url": "https://www.infobae.com/america/agencias/2026/12/04/la-ocde-reduce-al-3-la-proyeccion-de-crecimiento-economico-de-costa-rica-para-2026/",
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "eurobonos-amcham-8000",
+      "category": "economia",
+      "scope": "cr",
+      "importance": 3,
+      "headline": true,
+      "imageQuery": "Costa Rica Legislative Assembly plenary",
+      "title": "Eurobonos: AmCham propone $8.000 millones y el PLN pide acuerdo por escrito",
+      "synopsis": "El proyecto de $13.500 millones en nueve años llegó al plenario solo con votos de Pueblo Soberano y necesita 38; AmCham plantea un punto medio de $8.000 millones en seis años. El PLN condiciona su apoyo a un acuerdo escrito que incluye ₡30.000 millones del presupuesto 2027, lo que amarra ambas disputas. Vigilar si el oficialismo acepta recortar el monto o el plazo y cuándo llega a primer debate.",
+      "image": {
+        "url": "https://www.larepublica.net/media-library/laura-fernandez-defiende-reglas-que-congelan-c-30-mil-millones-para-el-poder-judicial-en-2027.png?id=68819258&width=1200&height=600&coordinates=0%2C14%2C0%2C14",
+        "color": "https://www.larepublica.net/media-library/laura-fernandez-defiende-reglas-que-congelan-c-30-mil-millones-para-el-poder-judicial-en-2027.png?id=68819258&width=1200&height=600&coordinates=0%2C14%2C0%2C14",
+        "alt": "Eurobonos: AmCham propone $8.000 millones y el PLN pide acuerdo por escrito",
+        "credit": "La República"
+      },
+      "snippets": [
+        {
+          "id": "eurobonos-amcham-8000-dictamen",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-12-03",
+          "headline": "Dictamen solo con votos oficialistas",
+          "body": "La Comisión de Hacendarios aprobó el miércoles 2 el proyecto que autoriza $13.500 millones en nueve años, unos $1.500 millones por año. En el plenario requiere 38 votos.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7733/17208301764_44456ab232_b.jpg",
+            "color": "https://live.staticflickr.com/7733/17208301764_44456ab232_b.jpg",
+            "alt": "Dictamen solo con votos oficialistas",
+            "credit": "Archivo · US Mission Geneva · flickr · CC BY-ND",
+            "stock": true
+          },
+          "tags": [
+            "eurobonos",
+            "asamblea"
+          ],
+          "source": {
+            "name": "La República",
+            "url": "https://www.larepublica.net/eurobonos-por-13-500-millones-avanzan-al-plenario-con-un-panorama-incierto-por-oposicion-del-frente-amplio-y-pln/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "eurobonos-amcham-8000-pln",
+          "kind": "fact",
+          "importance": 3,
+          "published": "2026-12-04",
+          "headline": "PLN exige acuerdo escrito",
+          "body": "PLN, Frente Amplio, PUSC y Coalición Agenda Ciudadana no apoyan el monto de $13.500 millones. Una de las condiciones del PLN son las normas que condicionaban ₡30.000 millones en el presupuesto 2027.",
+          "why": "Los eurobonos se convierten en moneda de cambio dentro del pleito por el presupuesto.",
+          "image": {
+            "url": "https://observador.cr/wp-content/uploads/2026/06/HACENDARIOS202612-1024x682.jpg.webp",
+            "color": "https://observador.cr/wp-content/uploads/2026/06/HACENDARIOS202612-1024x682.jpg.webp",
+            "alt": "PLN exige acuerdo escrito",
+            "credit": "El Observador"
+          },
+          "tags": [
+            "pln",
+            "eurobonos"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": "https://observador.cr/pln-solo-avanzara-con-eurobonos-si-hay-acuerdo-por-escrito-confirman-que-no-apoyaran-monto-de-13-500-millones/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "eurobonos-amcham-8000-propuesta",
+          "kind": "number",
+          "importance": 3,
+          "published": "2026-12-04",
+          "headline": "AmCham ve margen para $8.000 millones en seis años",
+          "body": "Con cifras de Hacienda, AmCham recuerda que entre 2027 y 2031 vencen $10.400 millones de deuda en dólares, mientras el proyecto permitiría colocar como máximo $7.500 millones en ese periodo. Sostiene que, si sustituyen deuda en dólares, los recursos no presionarían el tipo de cambio.",
+          "why": null,
+          "image": {
+            "url": "https://observador.cr/wp-content/uploads/2019/10/finanzas-eurobonos-grafico-calc-cuentas-1024x768.jpg.webp",
+            "color": "https://observador.cr/wp-content/uploads/2019/10/finanzas-eurobonos-grafico-calc-cuentas-1024x768.jpg.webp",
+            "alt": "AmCham ve margen para $8.000 millones en seis años",
+            "credit": "El Observador"
+          },
+          "tags": [
+            "amcham",
+            "deuda"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": "https://observador.cr/amcham-plantea-8-000-millones-como-posible-acuerdo-para-autorizar-eurobonos/",
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "combustibles-rebaja-diciembre",
+      "category": "construccion",
+      "scope": "cr",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "gas station fuel pump Costa Rica",
+      "title": "Aresep rebaja la gasolina regular ₡103, pero el diésel solo ₡9",
+      "synopsis": "La Aresep aprobó rebajas por litro de ₡103 en regular (12,76%), ₡28 en súper y apenas ₡9 en diésel, por menores costos internacionales y un dólar más bajo. El alivio es para los carros, no para la maquinaria ni los fletes, que usan diésel. Rige un día después de su publicación en La Gaceta; vigilar esa fecha y el ajuste de enero.",
+      "image": {
+        "url": "https://www.nacion.com/resizer/v2/J22FKYITKVFVJOOGGT3UI6SBJ4.png?smart=true&auth=31969245ec2e981eb9f56786856598c845c816e35ed5f39dff39cd1655b86c46&width=1440",
+        "color": "https://www.nacion.com/resizer/v2/J22FKYITKVFVJOOGGT3UI6SBJ4.png?smart=true&auth=31969245ec2e981eb9f56786856598c845c816e35ed5f39dff39cd1655b86c46&width=1440",
+        "alt": "Aresep rebaja la gasolina regular ₡103, pero el diésel solo ₡9",
+        "credit": "La Nación"
+      },
+      "snippets": [
+        {
+          "id": "combustibles-rebaja-diciembre-tarifas",
+          "kind": "number",
+          "importance": 3,
+          "published": "2026-12-03",
+          "headline": "Regular −12,76%, diésel −1,12%",
+          "body": "La gasolina regular baja ₡103 por litro (12,76%), la súper ₡28 (3,48%) y el diésel ₡9 (1,12%).",
+          "why": "Para obras y transporte de materiales, el costo del combustible casi no cambia.",
+          "image": {
+            "url": "https://live.staticflickr.com/3035/3001203196_c029522a48_b.jpg",
+            "color": "https://live.staticflickr.com/3035/3001203196_c029522a48_b.jpg",
+            "alt": "Regular −12,76%, diésel −1,12%",
+            "credit": "Archivo · JetPunk.com · flickr · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "aresep",
+            "combustibles"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/el-pais/aresep-aprueba-rebaja-de-hasta-103-por-litro-en/FSAUNYAYMRCLNNQZWF4JLLHQ7A/story/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "combustibles-rebaja-diciembre-diesel",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-12-03",
+          "headline": "Recope paga más por el diésel",
+          "body": "Recope paga ₡515,84 por litro de diésel y ₡378,64 por litro de súper, lo que explica por qué el diésel sigue más caro.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/44/402233062_89024b13ce_b.jpg",
+            "color": "https://live.staticflickr.com/44/402233062_89024b13ce_b.jpg",
+            "alt": "Recope paga más por el diésel",
+            "credit": "Archivo · thombo2 · flickr · CC BY-NC-SA",
+            "stock": true
+          },
+          "tags": [
+            "recope",
+            "diésel"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/el-pais/aresep-aprueba-rebaja-de-hasta-103-por-litro-en/FSAUNYAYMRCLNNQZWF4JLLHQ7A/story/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "combustibles-rebaja-diciembre-tanque",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-12-03",
+          "headline": "Llenar 40 litros cuesta ₡28.160",
+          "body": "Un tanque de 40 litros de regular pasa de ₡32.280 a ₡28.160. Hace un mes, la Aresep había subido los precios hasta ₡89.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/97/266102702_72a24f3dac_b.jpg",
+            "color": "https://live.staticflickr.com/97/266102702_72a24f3dac_b.jpg",
+            "alt": "Llenar 40 litros cuesta ₡28.160",
+            "credit": "Archivo · denetsnuff · flickr · CC BY-NC-ND",
+            "stock": true
+          },
+          "tags": [
+            "consumo"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/el-pais/aresep-aprueba-rebaja-de-hasta-103-por-litro-en/FSAUNYAYMRCLNNQZWF4JLLHQ7A/story/",
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "grupo-ag-varilla-arcelormittal",
+      "category": "negocios",
+      "scope": "cr",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "steel rebar bundles",
+      "title": "Grupo AG compra la única planta de varilla del país",
+      "synopsis": "El guatemalteco Grupo AG adquirió las operaciones de varilla y techos de ArcelorMittal en Costa Rica, incluida la planta de Pococí, que opera desde 1962 con 207 trabajadores. El único productor local de un insumo básico de la obra cambia de dueño, y cerca del 65% de su producción ya se exporta a la región. Vigilar precios, distribución y condiciones a clientes durante la «transición gradual».",
+      "image": {
+        "url": "https://www.nacion.com/resizer/v2/7XFHJTOEEFEMTKCK7I6BXKUZE4.jpeg?smart=true&auth=202490c8be7f0b296e53a9db15892341e3705cf08ce2d386f1d156ee7f1bd906&width=1440",
+        "color": "https://www.nacion.com/resizer/v2/7XFHJTOEEFEMTKCK7I6BXKUZE4.jpeg?smart=true&auth=202490c8be7f0b296e53a9db15892341e3705cf08ce2d386f1d156ee7f1bd906&width=1440",
+        "alt": "Grupo AG compra la única planta de varilla del país",
+        "credit": "La Nación"
+      },
+      "snippets": [
+        {
+          "id": "grupo-ag-varilla-arcelormittal-compra",
+          "kind": "fact",
+          "importance": 3,
+          "published": "2026-12-03",
+          "headline": "ArcelorMittal vende su negocio en Costa Rica",
+          "body": "Grupo AG compró las operaciones de varilla y techos de ArcelorMittal en el país. La multinacional había informado a sus inversionistas que empezó a vender ese negocio en el primer semestre de 2026.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/23/33547085_bb8647d265_b.jpg",
+            "color": "https://live.staticflickr.com/23/33547085_bb8647d265_b.jpg",
+            "alt": "ArcelorMittal vende su negocio en Costa Rica",
+            "credit": "Archivo · Sanandreas · flickr · CC BY-NC-SA",
+            "stock": true
+          },
+          "tags": [
+            "acero",
+            "adquisición"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/economia/grupo-centroamericano-adquiere-operaciones-de/RHDMKBIRVNDZ7KKUCCG23XJF44/story/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "grupo-ag-varilla-arcelormittal-planta",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-12-03",
+          "headline": "207 trabajadores pasan al nuevo dueño",
+          "body": "La planta de Anita Grande de Jiménez, en Pococí, conserva a sus 207 trabajadores y vende cerca del 65% de su producción en Centroamérica y el Caribe. El grupo promete mantener producción, abastecimiento y atención a clientes.",
+          "why": null,
+          "image": {
+            "url": "https://img.delfino.cr/wp-content/uploads/2026/12/fotos-prensa-grupo-ag2.jpg?w=1536",
+            "color": "https://img.delfino.cr/wp-content/uploads/2026/12/fotos-prensa-grupo-ag2.jpg?w=1536",
+            "alt": "207 trabajadores pasan al nuevo dueño",
+            "credit": "Delfino"
+          },
+          "tags": [
+            "pococí",
+            "empleo"
+          ],
+          "source": {
+            "name": "Delfino",
+            "url": "https://delfino.cr/2026/12/grupo-ag-adquiere-la-operacion-que-integra-la-unica-productora-de-varilla-de-acero-en-costa-rica-y-da-continuidad-a-su",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "grupo-ag-varilla-arcelormittal-inversion",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-12-02",
+          "headline": "Inversión de US$70 millones",
+          "body": "Medios guatemaltecos hablan de una inversión de US$70 millones. Según el director ejecutivo Rodrigo Gabriel, el grupo lleva cerca de US$100 millones invertidos en Costa Rica desde 2025, cuando compró BIA Alambres.",
+          "why": "Las fuentes no dicen nada sobre precios ni condiciones comerciales.",
+          "image": {
+            "url": "https://live.staticflickr.com/22/33547064_56c1bfab7d_b.jpg",
+            "color": "https://live.staticflickr.com/22/33547064_56c1bfab7d_b.jpg",
+            "alt": "Inversión de US$70 millones",
+            "credit": "Archivo · Sanandreas · flickr · CC BY-NC-SA",
+            "stock": true
+          },
+          "tags": [
+            "inversión",
+            "guatemala"
+          ],
+          "source": {
+            "name": "Prensa Libre",
+            "url": null,
+            "lang": "es"
+          }
+        },
+        {
+          "id": "grupo-ag-varilla-arcelormittal-china",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-02",
+          "headline": "Alerta por el acero chino",
+          "body": "Según La Hora, el grupo advirtió sobre la competencia del acero chino en la región.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3788/10030069755_8cda435dae_b.jpg",
+            "color": "https://live.staticflickr.com/3788/10030069755_8cda435dae_b.jpg",
+            "alt": "Alerta por el acero chino",
+            "credit": "Archivo · jball359 · flickr · CC BY-NC-ND",
+            "stock": true
+          },
+          "tags": [
+            "china",
+            "acero"
+          ],
+          "source": {
+            "name": "La Hora",
+            "url": null,
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "comercio-crecimiento-courier",
+      "category": "negocios",
+      "scope": "cr",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "courier packages delivery warehouse",
+      "title": "El comercio crece 2,9% y las compras por courier casi se duplican",
+      "synopsis": "La actividad comercial creció 2,9% interanual a setiembre y la Cámara de Comercio proyecta 3,3% para 2027 y ventas 5% mayores en noviembre y diciembre. Las declaraciones por courier subieron 96% y su valor promedio cayó a $9 por línea, lo que resta ventas al comercio local y abre riesgo de evasión. Vigilar si se endurecen los controles aduaneros y la regulación de plataformas digitales.",
+      "image": {
+        "url": "https://observador.cr/wp-content/uploads/2020/01/P1170316-1024x576.jpg.webp",
+        "color": "https://observador.cr/wp-content/uploads/2020/01/P1170316-1024x576.jpg.webp",
+        "alt": "El comercio crece 2,9% y las compras por courier casi se duplican",
+        "credit": "El Observador"
+      },
+      "snippets": [
+        {
+          "id": "comercio-crecimiento-courier-crecimiento",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-12-04",
+          "headline": "Comercio crece 2,9%",
+          "body": "La actividad comercial creció 2,9% interanual a setiembre, según el IMAE. La Cámara de Comercio estima 3,3% para 2027 y 5% más en ventas de fin de año; son proyecciones, no resultados.",
+          "why": null,
+          "image": {
+            "url": "https://svgsilh.com/png/30528-3f51b5.png",
+            "color": "https://svgsilh.com/png/30528-3f51b5.png",
+            "alt": "Comercio crece 2,9%",
+            "credit": "Archivo · svgsilh · CC0",
+            "stock": true
+          },
+          "tags": [
+            "comercio",
+            "imae"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": "https://observador.cr/comercio-en-costa-rica-crece-29-y-proyecta-expansion-del-33-para-2027/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "comercio-crecimiento-courier-courier",
+          "kind": "number",
+          "importance": 3,
+          "published": "2026-12-04",
+          "headline": "Courier: +96% en declaraciones",
+          "body": "Las declaraciones por entrega rápida subieron 96% entre enero y octubre, con un valor promedio de $9 por línea, frente a $63 en 2019. La Cámara advierte riesgo de subvaloración y evasión.",
+          "why": "Más consumidores compran directo al exterior, con costo para el comercio local y el fisco.",
+          "image": {
+            "url": "https://live.staticflickr.com/3507/3276560707_1388660158_b.jpg",
+            "color": "https://live.staticflickr.com/3507/3276560707_1388660158_b.jpg",
+            "alt": "Courier: +96% en declaraciones",
+            "credit": "Archivo · Nick Saltmarsh · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "courier",
+            "comercio electrónico"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": "https://observador.cr/comercio-en-costa-rica-crece-29-y-proyecta-expansion-del-33-para-2027/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "comercio-crecimiento-courier-patronos",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-12-03",
+          "headline": "859 patronos más",
+          "body": "El comercio suma 859 patronos más que hace un año (+4%) y reúne el 26% de las empresas privadas inscritas en la CCSS. La Nación reporta 9.659 empleos formales más; El Observador da otra cifra con metodología distinta.",
+          "why": null,
+          "image": {
+            "url": "https://www.nacion.com/resizer/v2/EWNQVBCLOBBK3ELHUOK6HQ3VC4.jpg?smart=true&auth=843a31f5238383b57793fa656c68f514c9122308eb5c304b65f61e14e1eb4832&width=1440",
+            "color": "https://www.nacion.com/resizer/v2/EWNQVBCLOBBK3ELHUOK6HQ3VC4.jpg?smart=true&auth=843a31f5238383b57793fa656c68f514c9122308eb5c304b65f61e14e1eb4832&width=1440",
+            "alt": "859 patronos más",
+            "credit": "La Nación"
+          },
+          "tags": [
+            "empleo",
+            "ccss"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/economia/que-espera-el-comercio-costarricense-para-2027-y/V7VWFB63WVC4NAUG66GWQM2IXU/story/",
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dolar-minimo-monex",
+      "category": "economia",
+      "scope": "cr",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "US dollar banknotes counting",
+      "title": "Los bancos ya venden el dólar por debajo de ₡450",
+      "synopsis": "BCR y Banco Nacional venden el dólar a ₡448 y el Popular a ₡449, mientras la referencia de venta del BCCR del 3 de diciembre fue ₡445,01. En el año la divisa bajó ₡54,60, un 11%, lo que presiona a exportadores, zonas francas y turismo, que cobran en dólares y pagan en colones. Vigilar el cierre de Monex de hoy, que aún no está disponible.",
+      "image": {
+        "url": "https://observador.cr/wp-content/uploads/2021/02/P2250561-1024x768.jpg.webp",
+        "color": "https://observador.cr/wp-content/uploads/2021/02/P2250561-1024x768.jpg.webp",
+        "alt": "Los bancos ya venden el dólar por debajo de ₡450",
+        "credit": "El Observador"
+      },
+      "snippets": [
+        {
+          "id": "dolar-minimo-monex-bancos",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-12-03",
+          "headline": "Bancos públicos a ₡448 y ₡449",
+          "body": "BCR y Banco Nacional venden a ₡448 y el Banco Popular a ₡449, con ₡14 de diferencia entre compra y venta. Entre los privados, Cathay vende a ₡447,7 y BAC e Improsa a ₡449.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/4916/45920006191_44621ee48b_b.jpg",
+            "color": "https://live.staticflickr.com/4916/45920006191_44621ee48b_b.jpg",
+            "alt": "Bancos públicos a ₡448 y ₡449",
+            "credit": "Archivo · RegDpoGi · flickr · CC BY-NC",
+            "stock": true
+          },
+          "tags": [
+            "tipo de cambio",
+            "bancos"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": "https://observador.cr/bancos-publicos-ya-venden-el-dolar-por-debajo-de-450/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "dolar-minimo-monex-referencia",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-12-03",
+          "headline": "Referencia BCCR: ₡445,01",
+          "body": "El tipo de cambio de referencia del BCCR del 3 de diciembre fue ₡440,51 en compra y ₡445,01 en venta.",
+          "why": null,
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/US_Navy_040616-N-4973G-031_Disbursing_Clerk_2nd_Class_Danielle_King_of_Newport_News%2C_Va.%2C_electronically_counts_money_in_the_disbursing_office_aboard_USS_John_C._Stennis_%28CVN_74%29.jpg/1280px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "color": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/US_Navy_040616-N-4973G-031_Disbursing_Clerk_2nd_Class_Danielle_King_of_Newport_News%2C_Va.%2C_electronically_counts_money_in_the_disbursing_office_aboard_USS_John_C._Stennis_%28CVN_74%29.jpg/1280px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "alt": "Referencia BCCR: ₡445,01",
+            "credit": "Archivo · U.S. Navy photo by Photographer's Mate Airman Apprentice Leah Gaines · Wikimedia Commons · Public domain",
+            "stock": true
+          },
+          "tags": [
+            "bccr"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": "https://observador.cr/bancos-publicos-ya-venden-el-dolar-por-debajo-de-450/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "dolar-minimo-monex-anual",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-12-03",
+          "headline": "−11% en el año",
+          "body": "En lo que va del año, el dólar ha bajado ₡54,60, un 11%.",
+          "why": "El turismo y las multinacionales atribuyen parte de su pérdida de competitividad a esta caída.",
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/US_Navy_040616-N-4973G-031_Disbursing_Clerk_2nd_Class_Danielle_King_of_Newport_News%2C_Va.%2C_electronically_counts_money_in_the_disbursing_office_aboard_USS_John_C._Stennis_%28CVN_74%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+            "color": "https://upload.wikimedia.org/wikipedia/commons/b/bf/US_Navy_040616-N-4973G-031_Disbursing_Clerk_2nd_Class_Danielle_King_of_Newport_News%2C_Va.%2C_electronically_counts_money_in_the_disbursing_office_aboard_USS_John_C._Stennis_%28CVN_74%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+            "alt": "−11% en el año",
+            "credit": "Archivo · U.S. Navy photo by Photographer's Mate Airman Apprentice Leah Gaines · Wikimedia Commons · Public domain",
+            "stock": true
+          },
+          "tags": [
+            "colón",
+            "exportaciones"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": "https://observador.cr/bancos-publicos-ya-venden-el-dolar-por-debajo-de-450/",
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "openai-ingresos-venta-ia",
+      "category": "mundo",
+      "scope": "mundo",
+      "importance": 3,
+      "headline": true,
+      "imageQuery": "Nasdaq MarketSite Times Square",
+      "title": "Un informe sobre los ingresos de OpenAI hunde las acciones ligadas a la IA",
+      "synopsis": "Según The Wall Street Journal, OpenAI cerró noviembre con $50.000 millones de ingresos anualizados, cerca de 20% bajo su meta, por el debut flojo de GPT-6.2. Los futuros del Nasdaq 100 caían 2,2% y el Kospi 4,6%, señal de que el mercado duda de que la IA rinda lo prometido. Es un reporte de prensa, no un dato oficial: vigilar el cierre de Wall Street y si OpenAI responde.",
+      "image": {
+        "url": "https://assets.bwbx.io/images/users/iqjWHBFdfxIU/iw5ZKdsYfkQE/v0/1200x800.jpg",
+        "color": "https://assets.bwbx.io/images/users/iqjWHBFdfxIU/iw5ZKdsYfkQE/v0/1200x800.jpg",
+        "alt": "Un informe sobre los ingresos de OpenAI hunde las acciones ligadas a la IA",
+        "credit": "Bloomberg"
+      },
+      "snippets": [
+        {
+          "id": "openai-ingresos-venta-ia-ingresos",
+          "kind": "number",
+          "importance": 3,
+          "published": "2026-12-04",
+          "headline": "$50.000 millones, 20% bajo la meta",
+          "body": "OpenAI cerró noviembre con $50.000 millones de ingresos anualizados, cerca de 20% por debajo de su meta interna y casi igual que dos meses antes. El Journal atribuye buena parte del frenazo al debut flojo de GPT-6.2.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/4865/45153009185_68c5f7ea52_b.jpg",
+            "color": "https://live.staticflickr.com/4865/45153009185_68c5f7ea52_b.jpg",
+            "alt": "$50.000 millones, 20% bajo la meta",
+            "credit": "Archivo · NASA HQ PHOTO · nasa · CC BY-NC-ND",
+            "stock": true
+          },
+          "tags": [
+            "openai",
+            "inteligencia artificial"
+          ],
+          "source": {
+            "name": "Bloomberg",
+            "url": "https://www.bloomberg.com/news/articles/2026-12-04/openai-is-falling-behind-internal-revenue-target-wsj-says",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "openai-ingresos-venta-ia-futuros",
+          "kind": "number",
+          "importance": 3,
+          "published": "2026-12-04",
+          "headline": "Futuros del Nasdaq 100: −2,2%",
+          "body": "A las 8:36 de Londres, los futuros del Nasdaq 100 caían 2,2%, los del S&P 500 1% y los del Dow 0,4%. El índice MSCI de Asia-Pacífico bajó 2,1%.",
+          "why": null,
+          "image": {
+            "url": "https://www.swissinfo.ch/eng/wp-content/uploads/swissinfo-theme/swi-fallback-featured-image.jpg?ver=1790698611",
+            "color": "https://www.swissinfo.ch/eng/wp-content/uploads/swissinfo-theme/swi-fallback-featured-image.jpg?ver=1790698611",
+            "alt": "Futuros del Nasdaq 100: −2,2%",
+            "credit": "Bloomberg (vía Swissinfo)"
+          },
+          "tags": [
+            "bolsa",
+            "wall street"
+          ],
+          "source": {
+            "name": "Bloomberg (vía Swissinfo)",
+            "url": "https://www.swissinfo.ch/eng/stocks-slide-as-openai-report-revives-payoff-fears:-markets-wrap/92485213",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "openai-ingresos-venta-ia-asia",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-12-04",
+          "headline": "Kospi −4,6%, Nikkei −2,6%",
+          "body": "En Asia, el Kospi coreano cayó 4,6% y el Nikkei 2,6%. El jueves, Wall Street había cerrado casi sin cambios.",
+          "why": null,
+          "image": {
+            "url": "https://image.cnbcfm.com/api/v1/image/108556478-1795186653493-108556478-1795186592615-gettyimages-2305474808-US_STOCKS.jpg?v=1795186665&w=1920&h=1080",
+            "color": "https://image.cnbcfm.com/api/v1/image/108556478-1795186653493-108556478-1795186592615-gettyimages-2305474808-US_STOCKS.jpg?v=1795186665&w=1920&h=1080",
+            "alt": "Kospi −4,6%, Nikkei −2,6%",
+            "credit": "CNBC"
+          },
+          "tags": [
+            "asia",
+            "bolsa"
+          ],
+          "source": {
+            "name": "CNBC",
+            "url": "https://www.cnbc.com/2026/12/03/stock-market-today-live-updates.html",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "openai-ingresos-venta-ia-rodda",
+          "kind": "quote",
+          "importance": 1,
+          "published": "2026-12-04",
+          "headline": "«Hace eco de esos temores»",
+          "body": "Kyle Rodda, analista de Capital.com, dijo que el informe hace eco de los temores de una monetización de la IA más débil de lo esperado.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/4907/44248795710_dfe040cfa1_b.jpg",
+            "color": "https://live.staticflickr.com/4907/44248795710_dfe040cfa1_b.jpg",
+            "alt": "«Hace eco de esos temores»",
+            "credit": "Archivo · NASA HQ PHOTO · nasa · CC BY-NC-ND",
+            "stock": true
+          },
+          "tags": [
+            "mercados"
+          ],
+          "source": {
+            "name": "Bloomberg (vía Yahoo Finance)",
+            "url": "https://ca.finance.yahoo.com/news/openai-falling-behind-internal-revenue-041201719.html",
+            "lang": "en"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ocde-perspectivas-mundiales",
+      "category": "mundo",
+      "scope": "mundo",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "OECD headquarters Paris",
+      "title": "La OCDE sube a 3,2% el crecimiento mundial, pero alerta por la deuda de la IA",
+      "synopsis": "La OCDE elevó su proyección mundial de 2026 a 3,2%, desde 2,9% en setiembre, con EE. UU. en 2,5% y la zona euro en 1%. Advierte que la deuda y la financiación circular de la IA podrían amplificar una corrección que restaría 0,7 puntos al crecimiento en 2027. Un mundo que aguanta el choque energético sostiene la demanda externa de Costa Rica; vigilar si la venta de acciones de IA se profundiza.",
+      "image": {
+        "url": "https://estaticos.unitel.bo/news-portlet/getogimage/bb6f5fbc-33bb-45e0-a87b-e51d4c3701bd.jpg",
+        "color": "https://estaticos.unitel.bo/news-portlet/getogimage/bb6f5fbc-33bb-45e0-a87b-e51d4c3701bd.jpg",
+        "alt": "La OCDE sube a 3,2% el crecimiento mundial, pero alerta por la deuda de la IA",
+        "credit": "AFP (vía Unitel)"
+      },
+      "snippets": [
+        {
+          "id": "ocde-perspectivas-mundiales-global",
+          "kind": "number",
+          "importance": 3,
+          "published": "2026-12-04",
+          "headline": "Mundo: 3,2% en 2026",
+          "body": "La OCDE proyecta 3,2% de crecimiento mundial en 2026, frente al 2,9% de setiembre, y 3,3% en 2027. Dice que la economía aguanta el choque energético mejor de lo esperado.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/4187/35573317256_1859d15e19_b.jpg",
+            "color": "https://live.staticflickr.com/4187/35573317256_1859d15e19_b.jpg",
+            "alt": "Mundo: 3,2% en 2026",
+            "credit": "Archivo · OECDtax · flickr · CC BY-NC-SA",
+            "stock": true
+          },
+          "tags": [
+            "ocde",
+            "crecimiento"
+          ],
+          "source": {
+            "name": "AFP (vía Unitel)",
+            "url": "https://unitel.bo/noticias/agencias/la-economia-mundial-aguanta-el-choque-energetico-pero-la-resistencia-se-erosiona-segun-la-ocde-FM25299941",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "ocde-perspectivas-mundiales-paises",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-12-04",
+          "headline": "EE. UU. 2,5%, zona euro 1%, China 4,6%",
+          "body": "Para 2026, la OCDE prevé 2,5% en Estados Unidos (antes 2,2%), 1% en la zona euro, 4,6% en China y 0,9% en Japón.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/48287913711_3e93d75748_b.jpg",
+            "color": "https://live.staticflickr.com/65535/48287913711_3e93d75748_b.jpg",
+            "alt": "EE. UU. 2,5%, zona euro 1%, China 4,6%",
+            "credit": "Archivo · Organisation for Economic Co-operation and Develop · flickr · CC BY-NC",
+            "stock": true
+          },
+          "tags": [
+            "estados unidos",
+            "europa"
+          ],
+          "source": {
+            "name": "FXStreet",
+            "url": "https://www.fxstreet.com/news/oecd-raises-2026-world-gdp-growth-forecast-to-32-202612041024",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "ocde-perspectivas-mundiales-riesgo-ia",
+          "kind": "fact",
+          "importance": 3,
+          "published": "2026-12-04",
+          "headline": "La deuda de la IA, riesgo principal",
+          "body": "Los seguros contra impago de las grandes tecnológicas de IA se encarecieron. Si la inversión rinde menos de lo esperado, la deuda y la financiación circular podrían amplificar una corrección y restar 0,7 puntos al crecimiento mundial en 2027.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/48288012962_6eff18db90_b.jpg",
+            "color": "https://live.staticflickr.com/65535/48288012962_6eff18db90_b.jpg",
+            "alt": "La deuda de la IA, riesgo principal",
+            "credit": "Archivo · Organisation for Economic Co-operation and Develop · flickr · CC BY-NC",
+            "stock": true
+          },
+          "tags": [
+            "inteligencia artificial",
+            "deuda"
+          ],
+          "source": {
+            "name": "PANews",
+            "url": "https://panews.io/articles/01a24093-e7d6-74a4-82fa-cfefb406ec7e",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "ocde-perspectivas-mundiales-digital",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-04",
+          "headline": "Inversión digital supera la burbuja de internet",
+          "body": "Según la OCDE, en EE. UU. la inversión en el sector digital, como parte del PIB, ya superó con creces el nivel de la burbuja de internet.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/48288012927_665807c3cc_b.jpg",
+            "color": "https://live.staticflickr.com/65535/48288012927_665807c3cc_b.jpg",
+            "alt": "Inversión digital supera la burbuja de internet",
+            "credit": "Archivo · Organisation for Economic Co-operation and Develop · flickr · CC BY-NC",
+            "stock": true
+          },
+          "tags": [
+            "inversión"
+          ],
+          "source": {
+            "name": "AFP (vía Unitel)",
+            "url": "https://unitel.bo/noticias/agencias/la-economia-mundial-aguanta-el-choque-energetico-pero-la-resistencia-se-erosiona-segun-la-ocde-FM25299941",
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ormuz-petroleo-fletes",
+      "category": "geopolitica",
+      "scope": "mundo",
+      "importance": 3,
+      "headline": true,
+      "imageQuery": "oil tanker Strait of Hormuz",
+      "title": "Irán dice que tres petroleros chocaron con minas en Ormuz; el crudo sigue bajando",
+      "synopsis": "La Guardia Revolucionaria afirma que tres petroleros tocaron minas cerca de Musandam, sin verificación independiente, y Arabia Saudita interceptó otro misil sobre Riad. Aun así, el Brent bajó a $92,10 porque subieron los inventarios de EE. UU.: el mercado pesa más la oferta que la guerra. Vigilar si navieras o aseguradoras confirman daños, clave para los fletes y combustibles que paga Costa Rica.",
+      "image": {
+        "url": "https://media.telanganatoday.com/wp-content/uploads/2026/12/ship-tanker-768x450.jpg",
+        "color": "https://media.telanganatoday.com/wp-content/uploads/2026/12/ship-tanker-768x450.jpg",
+        "alt": "Irán dice que tres petroleros chocaron con minas en Ormuz; el crudo sigue bajando",
+        "credit": "Telangana Today"
+      },
+      "snippets": [
+        {
+          "id": "ormuz-petroleo-fletes-minas",
+          "kind": "fact",
+          "importance": 3,
+          "published": "2026-12-04",
+          "headline": "Tres petroleros contra minas, según Irán",
+          "body": "La Guardia Revolucionaria dice que tres petroleros chocaron con minas desde la noche del jueves, dos al norte de Khasab y uno frente a Musandam, y que otros dos volvieron al Golfo. Lo informó la televisión estatal iraní, sin verificación independiente.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7137/7118994707_59d2b158fc_b.jpg",
+            "color": "https://live.staticflickr.com/7137/7118994707_59d2b158fc_b.jpg",
+            "alt": "Tres petroleros contra minas, según Irán",
+            "credit": "Archivo · wbaiv · flickr · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "ormuz",
+            "irán"
+          ],
+          "source": {
+            "name": "Al Arabiya",
+            "url": "https://english.alarabiya.net/News/middle-east/2026/12/04/iran-s-irgc-says-three-oil-tankers-hit-naval-mines-in-strait-of-hormuz",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "ormuz-petroleo-fletes-versiones",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-04",
+          "headline": "La versión iraní cambió con las horas",
+          "body": "Una primera versión de la agencia Tasnim hablaba de un solo petrolero dañado y dos que se devolvieron tras entrar en zona prohibida con la identificación apagada.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8297/7775151552_df66fbe4b7_b.jpg",
+            "color": "https://live.staticflickr.com/8297/7775151552_df66fbe4b7_b.jpg",
+            "alt": "La versión iraní cambió con las horas",
+            "credit": "Archivo · DVIDSHUB · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "propaganda"
+          ],
+          "source": {
+            "name": "Telangana Today",
+            "url": "https://telanganatoday.com/tanker-trying-to-leave-strait-of-hormuz-explodes-after-hitting-sea-mine-irans-irgc",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "ormuz-petroleo-fletes-riad",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-12-04",
+          "headline": "150 barcos atacados este año",
+          "body": "La coalición saudita interceptó un misil de crucero contra Riad por segundo día. Según Al Jazeera, el jefe de la ONU dice que al menos 150 barcos comerciales han sido atacados este año en la región.",
+          "why": null,
+          "image": {
+            "url": "https://www.aljazeera.com/wp-content/uploads/2026/11/afp_6b04413d1eea-1795440957.jpg?resize=1920%2C1440",
+            "color": "https://www.aljazeera.com/wp-content/uploads/2026/11/afp_6b04413d1eea-1795440957.jpg?resize=1920%2C1440",
+            "alt": "150 barcos atacados este año",
+            "credit": "Al Jazeera"
+          },
+          "tags": [
+            "arabia saudita",
+            "hutíes"
+          ],
+          "source": {
+            "name": "Al Jazeera",
+            "url": "https://www.aljazeera.com/news/liveblog/2026/12/4/iran-war-live-tehran-claims-more-tankers-hitting-sea-mines-in-hormuz",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "ormuz-petroleo-fletes-crudo",
+          "kind": "number",
+          "importance": 3,
+          "published": "2026-12-04",
+          "headline": "Brent a $92,10",
+          "body": "El Brent bajó 84 centavos (−0,9%), a $92,10, y el WTI 78 centavos, a $83,58, tras caer 2,5% y 3% el día anterior. La causa: más inventarios de crudo y combustibles en EE. UU., según la EIA.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8293/7775140748_69c281c2d7_b.jpg",
+            "color": "https://live.staticflickr.com/8293/7775140748_69c281c2d7_b.jpg",
+            "alt": "Brent a $92,10",
+            "credit": "Archivo · DVIDSHUB · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "petróleo",
+            "brent"
+          ],
+          "source": {
+            "name": "Reuters (vía The Daily Guardian)",
+            "url": "https://thedailyguardian.com/business/oil-extends-decline-as-rising-us-supply-offsets-middle-east-disruptions-2-780653/",
+            "lang": "en"
+          }
+        }
+      ]
+    },
+    {
+      "id": "venezuela-edmundo-gonzalez",
+      "category": "geopolitica",
+      "scope": "mundo",
+      "importance": 2,
+      "headline": true,
+      "imageQuery": "Edmundo González Urrutia",
+      "title": "Edmundo González regresa a Venezuela tras dos años de exilio",
+      "synopsis": "El opositor anunció su regreso desde España y el 5 de diciembre hará su primer acto público con María Corina Machado, en la peregrinación a la Virgen de Coromoto, para impulsar la convocatoria de elecciones. Es una pieza clave de la transición tras el arresto de Nicolás Maduro en enero. Vigilar el acto del sábado y si se fija fecha electoral.",
+      "image": {
+        "url": "https://assets.proceso.com.mx/social/384832-41f58f541f.jpg",
+        "color": "https://assets.proceso.com.mx/social/384832-41f58f541f.jpg",
+        "alt": "Edmundo González regresa a Venezuela tras dos años de exilio",
+        "credit": "Proceso (Europa Press)"
+      },
+      "snippets": [
+        {
+          "id": "venezuela-edmundo-gonzalez-anuncio",
+          "kind": "quote",
+          "importance": 2,
+          "published": "2026-12-03",
+          "headline": "«Una democracia que se consolide»",
+          "body": "González dijo que ya hay condiciones para trabajar en «una democracia que se consolide y perdure en el tiempo». Machado había vuelto el 25 de octubre.",
+          "why": null,
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/4/48/Edmundo_Gonz%C3%A1lez_Urrutia.jpg",
+            "color": "https://upload.wikimedia.org/wikipedia/commons/4/48/Edmundo_Gonz%C3%A1lez_Urrutia.jpg",
+            "alt": "«Una democracia que se consolide»",
+            "credit": "Archivo · Cristianm3ndoza · Wikimedia Commons · CC0",
+            "stock": true
+          },
+          "tags": [
+            "venezuela",
+            "oposición"
+          ],
+          "source": {
+            "name": "Proceso (Europa Press)",
+            "url": "https://www.proceso.com.mx/internacional/2026/12/3/edmundo-gonzalez-anuncia-su-regreso-a-venezuela-384832.html",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "venezuela-edmundo-gonzalez-acto",
+          "kind": "event",
+          "importance": 2,
+          "published": "2026-12-04",
+          "headline": "Acto conjunto el 5 de diciembre",
+          "body": "González y Machado harán su primer acto público juntos el 5 de diciembre, durante la peregrinación a la Virgen de Coromoto, para impulsar las elecciones. González había salido del país el 7 de setiembre de 2024.",
+          "why": null,
+          "image": {
+            "url": "https://s3.elespanol.com/k/imgp/cms/elespanol/11417561.jpg?p=f:jpeg/w:1706/h:960&h=VnOF89sh",
+            "color": "https://s3.elespanol.com/k/imgp/cms/elespanol/11417561.jpg?p=f:jpeg/w:1706/h:960&h=VnOF89sh",
+            "alt": "Acto conjunto el 5 de diciembre",
+            "credit": "El Español"
+          },
+          "tags": [
+            "elecciones",
+            "machado"
+          ],
+          "source": {
+            "name": "El Español",
+            "url": "https://www.elespanol.com/mundo/america/20261204/edmundo-gonzalez-regresa-venezuela-anos-exiliado-impulsar-junto-machado-convocatoria-elecciones/1003744482939_0.html",
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fed-subida-tasas-diciembre",
+      "category": "mundo",
+      "scope": "mundo",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "Federal Reserve building Washington",
+      "title": "El empleo de noviembre, última pieza antes de la Fed del 9 de diciembre",
+      "synopsis": "El consenso esperaba 86.000 empleos en noviembre, frente a 165.000 en octubre, con desempleo en 4,1% y salarios subiendo 3% contra una inflación de 3,8%. El dato pesa en la reunión del 9 de diciembre, donde el mercado descontaría una subida de al menos 0,25 puntos que encarecería el crédito en dólares. Vigilar el dato real, publicado esta mañana y aún no incorporado.",
+      "image": {
+        "url": "https://image.cnbcfm.com/api/v1/image/108561027-1796071026298-gettyimages-2307115851-CYBER_MONDAY_2026.jpeg?v=1796071069&w=1920&h=1080",
+        "color": "https://image.cnbcfm.com/api/v1/image/108561027-1796071026298-gettyimages-2307115851-CYBER_MONDAY_2026.jpeg?v=1796071069&w=1920&h=1080",
+        "alt": "El empleo de noviembre, última pieza antes de la Fed del 9 de diciembre",
+        "credit": "CNBC"
+      },
+      "snippets": [
+        {
+          "id": "fed-subida-tasas-diciembre-consenso",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-12-03",
+          "headline": "Se esperaban 86.000 empleos",
+          "body": "El consenso de Dow Jones esperaba 86.000 empleos nuevos en noviembre, frente a 165.000 en octubre, con desempleo estable en 4,1%.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7108/8163999595_b67a007124_b.jpg",
+            "color": "https://live.staticflickr.com/7108/8163999595_b67a007124_b.jpg",
+            "alt": "Se esperaban 86.000 empleos",
+            "credit": "Archivo · Boston Public Library · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "empleo",
+            "estados unidos"
+          ],
+          "source": {
+            "name": "CNBC",
+            "url": "https://www.cnbc.com/2026/12/03/jobs-report-november-2026-expectation.html",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "fed-subida-tasas-diciembre-salarios",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-12-03",
+          "headline": "Salarios por debajo de la inflación",
+          "body": "Se esperaba un alza salarial de 0,3% mensual y 3% anual, por debajo de una inflación de 3,8%.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8347/8164032436_68b8194c34_b.jpg",
+            "color": "https://live.staticflickr.com/8347/8164032436_68b8194c34_b.jpg",
+            "alt": "Salarios por debajo de la inflación",
+            "credit": "Archivo · Boston Public Library · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "salarios",
+            "inflación"
+          ],
+          "source": {
+            "name": "CNBC",
+            "url": "https://www.cnbc.com/2026/12/03/jobs-report-november-2026-expectation.html",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "fed-subida-tasas-diciembre-subida",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-12-04",
+          "headline": "Mercado descontaría subida de 0,25",
+          "body": "Según la corredora NordFX, el mercado da por descontada una subida de al menos 0,25 puntos el 9 de diciembre.",
+          "why": "Fuente débil; falta confirmarlo con CME o Reuters.",
+          "image": {
+            "url": "https://nordfx.com/storage/images/og.jpg",
+            "color": "https://nordfx.com/storage/images/og.jpg",
+            "alt": "Mercado descontaría subida de 0,25",
+            "credit": "NordFX"
+          },
+          "tags": [
+            "fed",
+            "tasas"
+          ],
+          "source": {
+            "name": "NordFX",
+            "url": "https://nordfx.com/market-news/market-pulse-december-04-2026",
+            "lang": "en"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nvidia-huang-congreso",
+      "category": "tecnologia",
+      "scope": "mundo",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "Jensen Huang Nvidia",
+      "title": "Trump respalda que el Congreso investigue a Jensen Huang",
+      "synopsis": "Trump apoyó que el Congreso investigue al jefe de Nvidia y la senadora Elizabeth Warren dijo que Huang mintió y debe ser procesado. La presión política cae sobre la empresa central del auge de la IA, el mismo día en que el sector se desploma en bolsa. Vigilar si el caso deriva en una acusación formal; aún no está claro si la audiencia duró tres u once horas.",
+      "image": {
+        "url": "https://techcrunch.com/wp-content/uploads/2026/11/GettyImages-2297774940.jpg?resize=1200,832",
+        "color": "https://techcrunch.com/wp-content/uploads/2026/11/GettyImages-2297774940.jpg?resize=1200,832",
+        "alt": "Trump respalda que el Congreso investigue a Jensen Huang",
+        "credit": "TechCrunch"
+      },
+      "snippets": [
+        {
+          "id": "nvidia-huang-congreso-trump",
+          "kind": "event",
+          "importance": 3,
+          "published": "2026-12-03",
+          "headline": "Trump apoya la investigación",
+          "body": "El presidente Trump respaldó que el Congreso investigue a Jensen Huang tras su comparecencia.",
+          "why": null,
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Jensen_Huang_-_Nvidia_Keynote_-_CES_2025_Las_Vegas_%281%29.jpg/1280px-Jensen_Huang_-_Nvidia_Keynote_-_CES_2025_Las_Vegas_%281%29.jpg",
+            "color": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Jensen_Huang_-_Nvidia_Keynote_-_CES_2025_Las_Vegas_%281%29.jpg/1280px-Jensen_Huang_-_Nvidia_Keynote_-_CES_2025_Las_Vegas_%281%29.jpg",
+            "alt": "Trump apoya la investigación",
+            "credit": "Archivo · Pronoia · Wikimedia Commons · CC0",
+            "stock": true
+          },
+          "tags": [
+            "nvidia",
+            "trump"
+          ],
+          "source": {
+            "name": "TechCrunch",
+            "url": "https://techcrunch.com/2026/12/03/trump-backs-congressional-investigation-into-nvidia-ceo-jensen-huang/",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "nvidia-huang-congreso-warren",
+          "kind": "quote",
+          "importance": 2,
+          "published": "2026-12-03",
+          "headline": "Warren: Huang «mintió al Congreso»",
+          "body": "La senadora Elizabeth Warren dijo que Huang mintió al Congreso y que debe ser procesado.",
+          "why": null,
+          "image": {
+            "url": "https://techcrunch.com/wp-content/uploads/2026/12/Elizabeth-Warren-Nvidia-hearings.png?resize=1200,731",
+            "color": "https://techcrunch.com/wp-content/uploads/2026/12/Elizabeth-Warren-Nvidia-hearings.png?resize=1200,731",
+            "alt": "Warren: Huang «mintió al Congreso»",
+            "credit": "TechCrunch"
+          },
+          "tags": [
+            "warren",
+            "senado"
+          ],
+          "source": {
+            "name": "TechCrunch",
+            "url": "https://techcrunch.com/2026/12/03/jensen-huang-lied-to-congress-and-should-be-prosecuted-warren-says/",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "nvidia-huang-congreso-memoria",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-04",
+          "headline": "«Ceguera deliberada»",
+          "body": "Handelsblatt cuenta que Huang alegó muchas lagunas de memoria y que el abogado jefe de Nvidia fue muy directo. El diario habla de once horas de audiencia; Bloomberg, de tres.",
+          "why": null,
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Jensen_Huang_Nvidia_Keynote_CES_2025.jpg/1280px-Jensen_Huang_Nvidia_Keynote_CES_2025.jpg",
+            "color": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Jensen_Huang_Nvidia_Keynote_CES_2025.jpg/1280px-Jensen_Huang_Nvidia_Keynote_CES_2025.jpg",
+            "alt": "«Ceguera deliberada»",
+            "credit": "Archivo · Joseph Zadeh · Wikimedia Commons · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "audiencia"
+          ],
+          "source": {
+            "name": "Handelsblatt",
+            "url": "https://www.handelsblatt.com/",
+            "lang": "de"
+          }
+        }
+      ]
+    },
+    {
+      "id": "unicredit-commerzbank",
+      "category": "mundo",
+      "scope": "mundo",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "Commerzbank tower Frankfurt",
+      "title": "Unicredit pide destituir a toda la directiva de Commerzbank",
+      "synopsis": "Unicredit quiere que la junta extraordinaria de accionistas vote la desconfianza contra todos los directivos de Commerzbank, que lo llama una «escalada innecesaria». Es la principal pelea bancaria de Europa y medirá hasta dónde llega la consolidación del sector. Vigilar la fecha de la junta y los acuerdos de salida que, según fuentes internas, ya se negocian.",
+      "image": {
+        "url": "https://live.staticflickr.com/3606/3398593718_1c39e17a97_b.jpg",
+        "color": "https://live.staticflickr.com/3606/3398593718_1c39e17a97_b.jpg",
+        "alt": "Unicredit pide destituir a toda la directiva de Commerzbank",
+        "credit": "Archivo · bildesheim · flickr · CC BY",
+        "stock": true
+      },
+      "snippets": [
+        {
+          "id": "unicredit-commerzbank-voto",
+          "kind": "event",
+          "importance": 2,
+          "published": null,
+          "headline": "Voto de desconfianza en junta extraordinaria",
+          "body": "Unicredit quiere que la junta extraordinaria vote la desconfianza contra todos los miembros de la directiva de Commerzbank.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8596/16410726866_0327b09f72_b.jpg",
+            "color": "https://live.staticflickr.com/8596/16410726866_0327b09f72_b.jpg",
+            "alt": "Voto de desconfianza en junta extraordinaria",
+            "credit": "Archivo · blumenbiene · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "banca",
+            "alemania"
+          ],
+          "source": {
+            "name": "Handelsblatt",
+            "url": "https://www.handelsblatt.com/",
+            "lang": "de"
+          }
+        },
+        {
+          "id": "unicredit-commerzbank-respuesta",
+          "kind": "quote",
+          "importance": 1,
+          "published": null,
+          "headline": "«Escalada innecesaria»",
+          "body": "Commerzbank calificó la maniobra como una «escalada innecesaria». Según fuentes internas, ya se negocian acuerdos de salida para los directivos.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/5470/8825301854_91c7128cd7_b.jpg",
+            "color": "https://live.staticflickr.com/5470/8825301854_91c7128cd7_b.jpg",
+            "alt": "«Escalada innecesaria»",
+            "credit": "Archivo · volker-kannacher · flickr · CC BY-ND",
+            "stock": true
+          },
+          "tags": [
+            "commerzbank"
+          ],
+          "source": {
+            "name": "Handelsblatt",
+            "url": "https://www.handelsblatt.com/",
+            "lang": "de"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rusia-embajada-alemana-kiev",
+      "category": "geopolitica",
+      "scope": "mundo",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "Kyiv city damaged building",
+      "title": "Ucrania: EE. UU. consulta con Europa y Rubio duda de Moscú",
+      "synopsis": "EE. UU. consulta con Berlín, Londres y París mientras Marco Rubio duda de que Rusia negocie en serio, y Kiev denuncia 40 ataques a instalaciones de energía en tres días. Handelsblatt describe como un dron, no un misil, el impacto cerca de la embajada alemana en Kiev, lo que obliga a precisar lo publicado ayer. Vigilar las consultas occidentales y la respuesta a la flota fantasma rusa.",
+      "image": {
+        "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/reuters_6b122baa-1796352938.jpg?resize=1920%2C1440",
+        "color": "https://www.aljazeera.com/wp-content/uploads/2026/12/reuters_6b122baa-1796352938.jpg?resize=1920%2C1440",
+        "alt": "Ucrania: EE. UU. consulta con Europa y Rubio duda de Moscú",
+        "credit": "Al Jazeera"
+      },
+      "snippets": [
+        {
+          "id": "rusia-embajada-alemana-kiev-rubio",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-12-04",
+          "headline": "Rubio duda de Rusia",
+          "body": "EE. UU. consulta con representantes de Berlín, Londres y París. Según fuentes internas, Marco Rubio duda de que Rusia vaya en serio en las conversaciones.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/6002/5972646230_610a0896d3_b.jpg",
+            "color": "https://live.staticflickr.com/6002/5972646230_610a0896d3_b.jpg",
+            "alt": "Rubio duda de Rusia",
+            "credit": "Archivo · Anosmia · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "ucrania",
+            "diplomacia"
+          ],
+          "source": {
+            "name": "Handelsblatt",
+            "url": "https://www.handelsblatt.com/",
+            "lang": "de"
+          }
+        },
+        {
+          "id": "rusia-embajada-alemana-kiev-energia",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-12-04",
+          "headline": "40 ataques a la red energética",
+          "body": "Ucrania dice que Rusia atacó instalaciones de energía 40 veces en tres días.",
+          "why": null,
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Government_Building_in_Kyiv_after_Russian_attack%2C_2025-09-07_%2802%29.jpg",
+            "color": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Government_Building_in_Kyiv_after_Russian_attack%2C_2025-09-07_%2802%29.jpg",
+            "alt": "40 ataques a la red energética",
+            "credit": "Archivo · State Emergency Service of Ukraine · Wikimedia Commons · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "energía"
+          ],
+          "source": {
+            "name": "Handelsblatt",
+            "url": "https://www.handelsblatt.com/",
+            "lang": "de"
+          }
+        },
+        {
+          "id": "rusia-embajada-alemana-kiev-dron",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-12-04",
+          "headline": "Fue un dron, según Handelsblatt",
+          "body": "Handelsblatt habla de un impacto de dron cerca de la embajada alemana en Kiev; Boris Pistorius respondió con un mensaje a Putin.",
+          "why": "La edición anterior habló de un misil; queda por verificar.",
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Destructions_in_Kyiv_after_Russian_attack%2C_2024-01-02_%2835%29.webp",
+            "color": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Destructions_in_Kyiv_after_Russian_attack%2C_2024-01-02_%2835%29.webp",
+            "alt": "Fue un dron, según Handelsblatt",
+            "credit": "Archivo · Main Directorate of the State Emergency Service of Ukraine in Kyiv · Wikimedia Commons · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "alemania",
+            "corrección"
+          ],
+          "source": {
+            "name": "Handelsblatt",
+            "url": "https://www.handelsblatt.com/",
+            "lang": "de"
+          }
+        },
+        {
+          "id": "rusia-embajada-alemana-kiev-periodista",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-04",
+          "headline": "Moscú amenaza con represalias",
+          "body": "Rusia advirtió que tomará medidas recíprocas si EE. UU. no libera a un periodista de un medio estatal ruso.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/6025/5972633070_27297f62e1_b.jpg",
+            "color": "https://live.staticflickr.com/6025/5972633070_27297f62e1_b.jpg",
+            "alt": "Moscú amenaza con represalias",
+            "credit": "Archivo · Anosmia · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "rusia",
+            "estados unidos"
+          ],
+          "source": {
+            "name": "Al Jazeera",
+            "url": "https://www.aljazeera.com/news/2026/12/4/russia-warns-of-reciprocal-action-unless-us-frees-state-run-reporter",
+            "lang": "en"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vacuna-ebola-congo",
+      "category": "buenas",
+      "scope": "mundo",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "vaccine vial health worker Congo",
+      "title": "Prueban una nueva vacuna contra el ébola en el Congo",
+      "synopsis": "Una nueva vacuna contra el ébola está en prueba en la República Democrática del Congo, según Al Jazeera. Es un avance frente a una enfermedad con brotes recurrentes, aunque el propio medio pregunta si será una solución definitiva. Vigilar los resultados de los ensayos antes de darla por eficaz.",
+      "image": {
+        "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/AFP__20261130__D93E79N__v1__MidRes__DrcongoHealthVirusEbolaVaccine-1796295677_801015-1796299446.jpg?resize=1200%2C630&quality=80",
+        "color": "https://www.aljazeera.com/wp-content/uploads/2026/12/AFP__20261130__D93E79N__v1__MidRes__DrcongoHealthVirusEbolaVaccine-1796295677_801015-1796299446.jpg?resize=1200%2C630&quality=80",
+        "alt": "Prueban una nueva vacuna contra el ébola en el Congo",
+        "credit": "Al Jazeera"
+      },
+      "snippets": [
+        {
+          "id": "vacuna-ebola-congo-prueba",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-12-03",
+          "headline": "Vacuna en fase de prueba",
+          "body": "Una nueva vacuna contra el ébola se está probando en la República Democrática del Congo.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/49989144108_be684589e6_b.jpg",
+            "color": "https://live.staticflickr.com/65535/49989144108_be684589e6_b.jpg",
+            "alt": "Vacuna en fase de prueba",
+            "credit": "Archivo · World Bank Photo Collection · flickr · CC BY-NC-ND",
+            "stock": true
+          },
+          "tags": [
+            "salud",
+            "ébola"
+          ],
+          "source": {
+            "name": "Al Jazeera",
+            "url": "https://www.aljazeera.com/news/2026/12/3/new-ebola-vaccine-now-being-tested-in-drc-is-it-a-silver-bullet",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "vacuna-ebola-congo-cautela",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-03",
+          "headline": "¿Solución definitiva?",
+          "body": "El propio titular de Al Jazeera plantea si la vacuna será una solución definitiva; aún no hay resultados publicados.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/49989665761_b94593ba38_b.jpg",
+            "color": "https://live.staticflickr.com/65535/49989665761_b94593ba38_b.jpg",
+            "alt": "¿Solución definitiva?",
+            "credit": "Archivo · World Bank Photo Collection · flickr · CC BY-NC-ND",
+            "stock": true
+          },
+          "tags": [
+            "vacunas"
+          ],
+          "source": {
+            "name": "Al Jazeera",
+            "url": "https://www.aljazeera.com/news/2026/12/3/new-ebola-vaccine-now-being-tested-in-drc-is-it-a-silver-bullet",
+            "lang": "en"
+          }
+        }
+      ]
+    }
+  ],
+  "suggestions": [
+    {
+      "id": "moodys-credito-vivienda",
+      "category": "construccion",
+      "scope": "cr",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "residential construction Costa Rica",
+      "title": "Moody's liga el estancamiento del crédito de vivienda al colón fuerte",
+      "synopsis": "Según El Observador, Moody's considera que la apreciación del colón explicaría parte del estancamiento del crédito inmobiliario. Toca de lleno a desarrolladores y constructores de vivienda, en un año en que el dólar cayó 11%. Hay que leer la nota completa antes de usarla.",
+      "image": {
+        "url": "https://observador.cr/wp-content/uploads/2021/02/P2250561-1024x768.jpg.webp",
+        "color": "https://observador.cr/wp-content/uploads/2021/02/P2250561-1024x768.jpg.webp",
+        "alt": "Moody's liga el estancamiento del crédito de vivienda al colón fuerte",
+        "credit": "El Observador"
+      },
+      "snippets": [
+        {
+          "id": "moodys-credito-vivienda-colon",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-12-03",
+          "headline": "Colón fuerte frena el crédito",
+          "body": "Moody's atribuye parte del estancamiento del crédito para vivienda a la apreciación del colón. Solo se conoce el titular.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/2639/3790350505_a54ddc8a11_b.jpg",
+            "color": "https://live.staticflickr.com/2639/3790350505_a54ddc8a11_b.jpg",
+            "alt": "Colón fuerte frena el crédito",
+            "credit": "Archivo · Nickodemo · flickr · CC BY-NC-ND",
+            "stock": true
+          },
+          "tags": [
+            "vivienda",
+            "crédito"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": null,
+            "lang": "es"
+          }
+        },
+        {
+          "id": "moodys-credito-vivienda-dolar",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-12-03",
+          "headline": "Dólar −11% en el año",
+          "body": "El dólar ha bajado ₡54,60 en el año, un 11%.",
+          "why": null,
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/062_Lesson%27s_motmot_in_San_Jos%C3%A9_Province_Photo_by_Giles_Laurent.jpg/1280px-062_Lesson%27s_motmot_in_San_Jos%C3%A9_Province_Photo_by_Giles_Laurent.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "color": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/062_Lesson%27s_motmot_in_San_Jos%C3%A9_Province_Photo_by_Giles_Laurent.jpg/1280px-062_Lesson%27s_motmot_in_San_Jos%C3%A9_Province_Photo_by_Giles_Laurent.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "alt": "Dólar −11% en el año",
+            "credit": "Archivo · Giles Laurent · Wikimedia Commons · CC BY-SA 4.0",
+            "stock": true
+          },
+          "tags": [
+            "tipo de cambio"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": "https://observador.cr/bancos-publicos-ya-venden-el-dolar-por-debajo-de-450/",
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "factura-electrica-alza-18",
+      "category": "construccion",
+      "scope": "cr",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "electricity meter power lines",
+      "title": "La factura eléctrica podría subir hasta 18%",
+      "synopsis": "La República advierte que la factura eléctrica podría subir hasta 18% por El Niño y el uso de combustibles para generar. Pesa en costos de hogares, comercios y obras. Vigilar la solicitud tarifaria ante la Aresep.",
+      "image": {
+        "url": "https://live.staticflickr.com/3652/3649518180_a3c3fe78ba_b.jpg",
+        "color": "https://live.staticflickr.com/3652/3649518180_a3c3fe78ba_b.jpg",
+        "alt": "La factura eléctrica podría subir hasta 18%",
+        "credit": "Archivo · Nicholas_T · flickr · CC BY",
+        "stock": true
+      },
+      "snippets": [
+        {
+          "id": "factura-electrica-alza-18-monto",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-12-03",
+          "headline": "Hasta 18% más",
+          "body": "La factura eléctrica podría subir hasta 18% por El Niño y la gasolina usada en generación. Solo titular.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/45/137646867_3bc58168b8_b.jpg",
+            "color": "https://live.staticflickr.com/45/137646867_3bc58168b8_b.jpg",
+            "alt": "Hasta 18% más",
+            "credit": "Archivo · Michael McDonough · flickr · CC BY-NC-ND",
+            "stock": true
+          },
+          "tags": [
+            "electricidad",
+            "tarifas"
+          ],
+          "source": {
+            "name": "La República",
+            "url": null,
+            "lang": "es"
+          }
+        },
+        {
+          "id": "factura-electrica-alza-18-nino",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-03",
+          "headline": "El Niño más intenso registrado",
+          "body": "CRHoy tituló que la ONU considera a este El Niño el más intenso registrado.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/6101/6328451733_c99033420a_b.jpg",
+            "color": "https://live.staticflickr.com/6101/6328451733_c99033420a_b.jpg",
+            "alt": "El Niño más intenso registrado",
+            "credit": "Archivo · TORCH MAGAZINE · flickr · CC BY-NC",
+            "stock": true
+          },
+          "tags": [
+            "el niño",
+            "clima"
+          ],
+          "source": {
+            "name": "CRHoy",
+            "url": null,
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "turistificacion-vivienda",
+      "category": "negocios",
+      "scope": "cr",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "Jaco beach Costa Rica",
+      "title": "El turismo presiona la vivienda, según la percepción ciudadana",
+      "synopsis": "El Financiero reporta que la población percibe beneficios desiguales del turismo y presión sobre la vivienda. El Observador tituló que Jacó suma vivienda a su oferta turística. Útil para desarrolladores en zonas costeras.",
+      "image": {
+        "url": "https://live.staticflickr.com/5209/5359732525_83e7083a70_b.jpg",
+        "color": "https://live.staticflickr.com/5209/5359732525_83e7083a70_b.jpg",
+        "alt": "El turismo presiona la vivienda, según la percepción ciudadana",
+        "credit": "Archivo · AVID Vines · flickr · CC BY",
+        "stock": true
+      },
+      "snippets": [
+        {
+          "id": "turistificacion-vivienda-percepcion",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-03",
+          "headline": "Beneficios desiguales",
+          "body": "La población percibe que el turismo deja beneficios desiguales y presiona la vivienda. Solo titular.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/194/483168528_fd606630e4_b.jpg",
+            "color": "https://live.staticflickr.com/194/483168528_fd606630e4_b.jpg",
+            "alt": "Beneficios desiguales",
+            "credit": "Archivo · Chrissy Olson · flickr · CC BY-ND",
+            "stock": true
+          },
+          "tags": [
+            "turismo",
+            "vivienda"
+          ],
+          "source": {
+            "name": "El Financiero",
+            "url": null,
+            "lang": "es"
+          }
+        },
+        {
+          "id": "turistificacion-vivienda-jaco",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-03",
+          "headline": "Jacó suma vivienda",
+          "body": "Jacó incorpora vivienda a su oferta turística, según un titular de El Observador.",
+          "why": null,
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Jaco_beach_Costa_Rica_2013-05-24_08-09.JPG/1280px-Jaco_beach_Costa_Rica_2013-05-24_08-09.JPG",
+            "color": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Jaco_beach_Costa_Rica_2013-05-24_08-09.JPG/1280px-Jaco_beach_Costa_Rica_2013-05-24_08-09.JPG",
+            "alt": "Jacó suma vivienda",
+            "credit": "Archivo · User:Adu Costa Rica · Wikimedia Commons · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "jacó"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": null,
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "confianza-consumidor-52-8",
+      "category": "economia",
+      "scope": "cr",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "shoppers mall San José",
+      "title": "La confianza del consumidor cae a 52,8 puntos",
+      "synopsis": "El Financiero y El Observador reportan una caída de la confianza del consumidor a 52,8 puntos y un pesimismo creciente. Anticipa un consumo más cauto en la temporada alta de ventas. Vigilar si se refleja en las ventas de fin de año.",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Mall_of_San_Juan_grand_court.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "color": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Mall_of_San_Juan_grand_court.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "alt": "La confianza del consumidor cae a 52,8 puntos",
+        "credit": "Archivo · Madrican · Wikimedia Commons · CC BY-SA 3.0",
+        "stock": true
+      },
+      "snippets": [
+        {
+          "id": "confianza-consumidor-52-8-indice",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-12-03",
+          "headline": "52,8 puntos",
+          "body": "La confianza del consumidor cayó a 52,8 puntos. Solo titular.",
+          "why": null,
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/The_Mall_of_San_Juan_%2802%29.jpg/1280px-The_Mall_of_San_Juan_%2802%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "color": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/The_Mall_of_San_Juan_%2802%29.jpg/1280px-The_Mall_of_San_Juan_%2802%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "alt": "52,8 puntos",
+            "credit": "Archivo · Moebiusuibeom-en · Wikimedia Commons · CC BY-SA 4.0",
+            "stock": true
+          },
+          "tags": [
+            "consumo"
+          ],
+          "source": {
+            "name": "El Financiero",
+            "url": null,
+            "lang": "es"
+          }
+        },
+        {
+          "id": "confianza-consumidor-52-8-pesimismo",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-03",
+          "headline": "Pesimismo creciente",
+          "body": "El Observador describe un pesimismo creciente entre los consumidores.",
+          "why": null,
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/The_Mall_of_San_Juan_%2803%29.jpg/1280px-The_Mall_of_San_Juan_%2803%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "color": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/The_Mall_of_San_Juan_%2803%29.jpg/1280px-The_Mall_of_San_Juan_%2803%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "alt": "Pesimismo creciente",
+            "credit": "Archivo · Moebiusuibeom-en · Wikimedia Commons · CC BY-SA 4.0",
+            "stock": true
+          },
+          "tags": [
+            "expectativas"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": null,
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ar-holdings-3000-empleados",
+      "category": "negocios",
+      "scope": "cr",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "fast food restaurant franchise",
+      "title": "AR Holdings se acerca a 3.000 empleados",
+      "synopsis": "El Observador reporta que AR Holdings se acerca a 3.000 empleados y abrirá más Subway, Dunkin', Olive Garden y P.F. Chang's. Popeyes abre su octavo local. Señal de expansión en restaurantes pese a la cautela del consumidor.",
+      "image": {
+        "url": "https://live.staticflickr.com/2457/3863658645_3d55e940f9_b.jpg",
+        "color": "https://live.staticflickr.com/2457/3863658645_3d55e940f9_b.jpg",
+        "alt": "AR Holdings se acerca a 3.000 empleados",
+        "credit": "Archivo · AaronC's Photos · flickr · CC BY-SA",
+        "stock": true
+      },
+      "snippets": [
+        {
+          "id": "ar-holdings-3000-empleados-plan",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-12-03",
+          "headline": "Casi 3.000 empleados",
+          "body": "AR Holdings se acerca a 3.000 empleados y planea más locales de Subway, Dunkin', Olive Garden y P.F. Chang's.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3450/3828849163_781997a58a_b.jpg",
+            "color": "https://live.staticflickr.com/3450/3828849163_781997a58a_b.jpg",
+            "alt": "Casi 3.000 empleados",
+            "credit": "Archivo · Travis S. · flickr · CC BY-NC",
+            "stock": true
+          },
+          "tags": [
+            "restaurantes",
+            "empleo"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": null,
+            "lang": "es"
+          }
+        },
+        {
+          "id": "ar-holdings-3000-empleados-popeyes",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-03",
+          "headline": "Popeyes abre su octavo local",
+          "body": "Popeyes abre su octavo restaurante en el país.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/31/153064350_b5f63ea6fb_b.jpg",
+            "color": "https://live.staticflickr.com/31/153064350_b5f63ea6fb_b.jpg",
+            "alt": "Popeyes abre su octavo local",
+            "credit": "Archivo · wallyg · flickr · CC BY-NC-ND",
+            "stock": true
+          },
+          "tags": [
+            "franquicias"
+          ],
+          "source": {
+            "name": "El Financiero",
+            "url": null,
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ccss-servicios-privados",
+      "category": "negocios",
+      "scope": "cr",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "hospital operating room surgery",
+      "title": "La CCSS valora contratar 106.669 servicios médicos privados",
+      "synopsis": "La CCSS analiza contratar hasta 106.669 servicios a proveedores privados, como gastroscopias y cirugías de cataratas y hernias. Abre negocio para clínicas privadas y busca reducir listas de espera. Vigilar la decisión de la Junta Directiva.",
+      "image": {
+        "url": "https://live.staticflickr.com/96/235190557_42b7652b43_b.jpg",
+        "color": "https://live.staticflickr.com/96/235190557_42b7652b43_b.jpg",
+        "alt": "La CCSS valora contratar 106.669 servicios médicos privados",
+        "credit": "Archivo · Frenkieb · flickr · CC BY",
+        "stock": true
+      },
+      "snippets": [
+        {
+          "id": "ccss-servicios-privados-cifra",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-12-03",
+          "headline": "Hasta 106.669 servicios",
+          "body": "La CCSS valora contratar hasta 106.669 servicios médicos privados. Solo titular.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7210/6802069536_af3db4ae60_b.jpg",
+            "color": "https://live.staticflickr.com/7210/6802069536_af3db4ae60_b.jpg",
+            "alt": "Hasta 106.669 servicios",
+            "credit": "Archivo · Ruhrfisch · flickr · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "ccss",
+            "salud"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": null,
+            "lang": "es"
+          }
+        },
+        {
+          "id": "ccss-servicios-privados-tipos",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-03",
+          "headline": "Gastroscopias y cirugías",
+          "body": "Incluiría gastroscopias y cirugías de cataratas y de hernias.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/105/309535777_0a137f4316_b.jpg",
+            "color": "https://live.staticflickr.com/105/309535777_0a137f4316_b.jpg",
+            "alt": "Gastroscopias y cirugías",
+            "credit": "Archivo · filmmaker in japan · flickr · CC BY-NC-ND",
+            "stock": true
+          },
+          "tags": [
+            "listas de espera"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": null,
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "micitt-base-datos-filtrada",
+      "category": "tecnologia",
+      "scope": "cr",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "cybersecurity data breach server",
+      "title": "El Micitt deberá aclarar documentos sobre una base de datos filtrada",
+      "synopsis": "CRHoy tituló que el Micitt deberá aclarar documentos relacionados con una base de datos filtrada. Toca la ciberseguridad del gobierno digital tras los ataques de años anteriores. Falta leer la nota para saber quién lo ordenó y el alcance.",
+      "image": {
+        "url": "https://live.staticflickr.com/723/22414691769_1eb4cc9de9_b.jpg",
+        "color": "https://live.staticflickr.com/723/22414691769_1eb4cc9de9_b.jpg",
+        "alt": "El Micitt deberá aclarar documentos sobre una base de datos filtrada",
+        "credit": "Archivo · infomatique · flickr · CC BY-SA",
+        "stock": true
+      },
+      "snippets": [
+        {
+          "id": "micitt-base-datos-filtrada-orden",
+          "kind": "event",
+          "importance": 1,
+          "published": "2026-12-03",
+          "headline": "Micitt deberá aclarar",
+          "body": "El Micitt deberá aclarar documentos sobre una base de datos filtrada. Solo titular.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/595/22780873436_8dddc1fbeb_b.jpg",
+            "color": "https://live.staticflickr.com/595/22780873436_8dddc1fbeb_b.jpg",
+            "alt": "Micitt deberá aclarar",
+            "credit": "Archivo · infomatique · flickr · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "ciberseguridad",
+            "micitt"
+          ],
+          "source": {
+            "name": "CRHoy",
+            "url": null,
+            "lang": "es"
+          }
+        },
+        {
+          "id": "micitt-base-datos-filtrada-pendiente",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-03",
+          "headline": "Detalles pendientes",
+          "body": "No se conoce aún quién ordenó la aclaración ni el alcance de la filtración.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/698/22388506118_0768187e8d_b.jpg",
+            "color": "https://live.staticflickr.com/698/22388506118_0768187e8d_b.jpg",
+            "alt": "Detalles pendientes",
+            "credit": "Archivo · infomatique · flickr · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "gobierno digital"
+          ],
+          "source": {
+            "name": "CRHoy",
+            "url": null,
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "encuesta-ucr-gestion-economica",
+      "category": "politica",
+      "scope": "cr",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "University of Costa Rica campus",
+      "title": "Crece la percepción negativa sobre la gestión económica de Laura Fernández",
+      "synopsis": "Una encuesta de la UCR muestra un aumento de la percepción negativa sobre la gestión económica del gobierno de Laura Fernández. La Nación suma un análisis de los sondeos del CIEP sobre los límites de su popularidad. Contexto para leer el pleito por presupuesto y eurobonos.",
+      "image": {
+        "url": "https://live.staticflickr.com/3841/14437784985_31dc42c3b1_b.jpg",
+        "color": "https://live.staticflickr.com/3841/14437784985_31dc42c3b1_b.jpg",
+        "alt": "Crece la percepción negativa sobre la gestión económica de Laura Fernández",
+        "credit": "Archivo · Illinois Springfield · flickr · CC BY-NC-ND",
+        "stock": true
+      },
+      "snippets": [
+        {
+          "id": "encuesta-ucr-gestion-economica-percepcion",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-03",
+          "headline": "Crece la percepción negativa",
+          "body": "La encuesta de la UCR registra más percepción negativa sobre la gestión económica. Solo titular.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/5695/21813669806_00459ea886_b.jpg",
+            "color": "https://live.staticflickr.com/5695/21813669806_00459ea886_b.jpg",
+            "alt": "Crece la percepción negativa",
+            "credit": "Archivo · United Nations Development Programme · flickr · CC BY-NC-ND",
+            "stock": true
+          },
+          "tags": [
+            "encuestas",
+            "gobierno"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": null,
+            "lang": "es"
+          }
+        },
+        {
+          "id": "encuesta-ucr-gestion-economica-ciep",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-03",
+          "headline": "Límites de la popularidad",
+          "body": "Un análisis de las encuestas del CIEP examina los límites de la popularidad de la presidenta.",
+          "why": null,
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Biblioteca-Carlos-Monge-UCR.JPG/1280px-Biblioteca-Carlos-Monge-UCR.JPG",
+            "color": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Biblioteca-Carlos-Monge-UCR.JPG/1280px-Biblioteca-Carlos-Monge-UCR.JPG",
+            "alt": "Límites de la popularidad",
+            "credit": "Archivo · Sairen42 · Wikimedia Commons · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "ciep"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": null,
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "autos-europeos-bolsa",
+      "category": "mundo",
+      "scope": "mundo",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "car factory assembly line Germany",
+      "title": "Las automotrices europeas pierden €223.000 millones en bolsa",
+      "synopsis": "El sector automotor europeo perdió más de €223.000 millones en valor bursátil desde abril de 2024 y va hacia su tercer año seguido por debajo del mercado. Algunos inversionistas creen que ya tocó fondo. Vigilar si el rebote se materializa.",
+      "image": {
+        "url": "https://assets.bwbx.io/images/users/iqjWHBFdfxIU/iFouskBVV5Vw/v1/1200x800.jpg",
+        "color": "https://assets.bwbx.io/images/users/iqjWHBFdfxIU/iFouskBVV5Vw/v1/1200x800.jpg",
+        "alt": "Las automotrices europeas pierden €223.000 millones en bolsa",
+        "credit": "Bloomberg"
+      },
+      "snippets": [
+        {
+          "id": "autos-europeos-bolsa-perdida",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-12-04",
+          "headline": "€223.000 millones menos",
+          "body": "Las automotrices europeas perdieron más de €223.000 millones en bolsa desde abril de 2024.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7464/15234195103_98f2227458_b.jpg",
+            "color": "https://live.staticflickr.com/7464/15234195103_98f2227458_b.jpg",
+            "alt": "€223.000 millones menos",
+            "credit": "Archivo · Aero7MY · flickr · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "autos",
+            "europa"
+          ],
+          "source": {
+            "name": "Bloomberg",
+            "url": "https://www.bloomberg.com/news/articles/2026-12-04/investors-see-bottom-for-european-autos-after-rout-taking-stock",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "autos-europeos-bolsa-tercer-ano",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-04",
+          "headline": "Tercer año bajo el mercado",
+          "body": "El sector va camino de su tercer año consecutivo con peor desempeño que el mercado.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7535/15667837959_10fb7c3b71_b.jpg",
+            "color": "https://live.staticflickr.com/7535/15667837959_10fb7c3b71_b.jpg",
+            "alt": "Tercer año bajo el mercado",
+            "credit": "Archivo · Aero7MY · flickr · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "bolsa"
+          ],
+          "source": {
+            "name": "Bloomberg",
+            "url": "https://www.bloomberg.com/news/articles/2026-12-04/investors-see-bottom-for-european-autos-after-rout-taking-stock",
+            "lang": "en"
+          }
+        }
+      ]
+    },
+    {
+      "id": "grifols-salida-ceo",
+      "category": "mundo",
+      "scope": "mundo",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "Grifols headquarters Barcelona",
+      "title": "Grifols cae 16% en la semana tras la salida de su CEO",
+      "synopsis": "La acción de Grifols cae 16% en la semana, su peor desde 2024, tras la salida abrupta de su director ejecutivo. Reabre dudas sobre la gobernanza de la farmacéutica española. Vigilar el nombramiento del sucesor.",
+      "image": {
+        "url": "https://assets.bwbx.io/images/users/iqjWHBFdfxIU/iFUYKZVnQiOY/v1/1200x800.jpg",
+        "color": "https://assets.bwbx.io/images/users/iqjWHBFdfxIU/iFUYKZVnQiOY/v1/1200x800.jpg",
+        "alt": "Grifols cae 16% en la semana tras la salida de su CEO",
+        "credit": "Bloomberg"
+      },
+      "snippets": [
+        {
+          "id": "grifols-salida-ceo-caida",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-12-04",
+          "headline": "−16% en la semana",
+          "body": "La acción de Grifols cae 16% en la semana, rumbo a su peor semana desde 2024.",
+          "why": null,
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Processed-6E7B8DF9-BFD7-4993-8C91-6F92C08FC9FD.jpg/1280px-Processed-6E7B8DF9-BFD7-4993-8C91-6F92C08FC9FD.jpg",
+            "color": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Processed-6E7B8DF9-BFD7-4993-8C91-6F92C08FC9FD.jpg/1280px-Processed-6E7B8DF9-BFD7-4993-8C91-6F92C08FC9FD.jpg",
+            "alt": "−16% en la semana",
+            "credit": "Archivo · Rod Doors · Wikimedia Commons · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "grifols",
+            "españa"
+          ],
+          "source": {
+            "name": "Bloomberg",
+            "url": "https://www.bloomberg.com/news/articles/2026-12-04/grifols-set-for-worst-week-since-2024-as-ceo-exit-raises-concern",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "grifols-salida-ceo-salida",
+          "kind": "event",
+          "importance": 1,
+          "published": "2026-12-04",
+          "headline": "Salida abrupta del CEO",
+          "body": "La salida repentina del director ejecutivo genera preocupación entre los inversionistas.",
+          "why": null,
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Processed-6E7B8DF9-BFD7-4993-8C91-6F92C08FC9FD.jpg/1280px-Processed-6E7B8DF9-BFD7-4993-8C91-6F92C08FC9FD.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "color": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Processed-6E7B8DF9-BFD7-4993-8C91-6F92C08FC9FD.jpg/1280px-Processed-6E7B8DF9-BFD7-4993-8C91-6F92C08FC9FD.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "alt": "Salida abrupta del CEO",
+            "credit": "Archivo · Rod Doors · Wikimedia Commons · CC BY-SA 4.0",
+            "stock": true
+          },
+          "tags": [
+            "gobernanza"
+          ],
+          "source": {
+            "name": "Bloomberg",
+            "url": "https://www.bloomberg.com/news/articles/2026-12-04/grifols-set-for-worst-week-since-2024-as-ceo-exit-raises-concern",
+            "lang": "en"
+          }
+        }
+      ]
+    },
+    {
+      "id": "evonik-vivawest",
+      "category": "mundo",
+      "scope": "mundo",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "apartment buildings Ruhr Germany",
+      "title": "Evonik vende su último 15% de Vivawest por €460 millones",
+      "synopsis": "El grupo químico Evonik vende su última participación del 15% en la empresa de vivienda Vivawest por €460 millones. Completa su salida del negocio inmobiliario residencial. Solo se conoce la entradilla.",
+      "image": {
+        "url": "https://live.staticflickr.com/3520/3463984860_110b9675f8_b.jpg",
+        "color": "https://live.staticflickr.com/3520/3463984860_110b9675f8_b.jpg",
+        "alt": "Evonik vende su último 15% de Vivawest por €460 millones",
+        "credit": "Archivo · seier+seier · flickr · CC BY",
+        "stock": true
+      },
+      "snippets": [
+        {
+          "id": "evonik-vivawest-venta",
+          "kind": "number",
+          "importance": 1,
+          "published": null,
+          "headline": "€460 millones",
+          "body": "Evonik vende su último 15% de Vivawest por €460 millones.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/50278816813_73b3629202_b.jpg",
+            "color": "https://live.staticflickr.com/65535/50278816813_73b3629202_b.jpg",
+            "alt": "€460 millones",
+            "credit": "Archivo · Rutger van der Maar · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "vivienda",
+            "alemania"
+          ],
+          "source": {
+            "name": "Handelsblatt",
+            "url": "https://www.handelsblatt.com/",
+            "lang": "de"
+          }
+        },
+        {
+          "id": "evonik-vivawest-salida",
+          "kind": "fact",
+          "importance": 1,
+          "published": null,
+          "headline": "Salida del negocio de vivienda",
+          "body": "Con la venta, Evonik deja su participación en la empresa de vivienda.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/53471768499_02c1bf56fb_b.jpg",
+            "color": "https://live.staticflickr.com/65535/53471768499_02c1bf56fb_b.jpg",
+            "alt": "Salida del negocio de vivienda",
+            "credit": "Archivo · Rutger van der Maar · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "evonik"
+          ],
+          "source": {
+            "name": "Handelsblatt",
+            "url": "https://www.handelsblatt.com/",
+            "lang": "de"
+          }
+        }
+      ]
+    },
+    {
+      "id": "galeria-almacenes-reconversion",
+      "category": "mundo",
+      "scope": "mundo",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "Kaufhof department store Düsseldorf",
+      "title": "Una familia alemana reconvierte almacenes Galeria abandonados",
+      "synopsis": "Una familia alemana compra edificios de Galeria vacíos, incluido el Kaufhof de Düsseldorf, para darles nuevos usos. Es la nota más leída de Handelsblatt y un caso de reconversión útil para desarrolladores. Vigilar qué usos se definen.",
+      "image": {
+        "url": "https://live.staticflickr.com/4834/46373294541_f5c992a181_b.jpg",
+        "color": "https://live.staticflickr.com/4834/46373294541_f5c992a181_b.jpg",
+        "alt": "Una familia alemana reconvierte almacenes Galeria abandonados",
+        "credit": "Archivo · harry_nl · flickr · CC BY-NC-SA",
+        "stock": true
+      },
+      "snippets": [
+        {
+          "id": "galeria-almacenes-reconversion-kaufhof",
+          "kind": "fact",
+          "importance": 1,
+          "published": null,
+          "headline": "Kaufhof Düsseldorf incluido",
+          "body": "Una familia alemana convierte almacenes Galeria abandonados en espacios con nuevos usos, entre ellos el Kaufhof de Düsseldorf.",
+          "why": null,
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/D%C3%BCsseldorf_%C2%B7_K%C3%B6nigsallee_%C2%B7_Galeria_Kaufhof_%C2%B7_2019-08-28_by_GraphyArchy_00583.jpg/1280px-D%C3%BCsseldorf_%C2%B7_K%C3%B6nigsallee_%C2%B7_Galeria_Kaufhof_%C2%B7_2019-08-28_by_GraphyArchy_00583.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "color": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/D%C3%BCsseldorf_%C2%B7_K%C3%B6nigsallee_%C2%B7_Galeria_Kaufhof_%C2%B7_2019-08-28_by_GraphyArchy_00583.jpg/1280px-D%C3%BCsseldorf_%C2%B7_K%C3%B6nigsallee_%C2%B7_Galeria_Kaufhof_%C2%B7_2019-08-28_by_GraphyArchy_00583.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "alt": "Kaufhof Düsseldorf incluido",
+            "credit": "Archivo · GraphyArchy · Wikimedia Commons · CC BY-SA 4.0",
+            "stock": true
+          },
+          "tags": [
+            "inmobiliario",
+            "reconversión"
+          ],
+          "source": {
+            "name": "Handelsblatt",
+            "url": "https://www.handelsblatt.com/",
+            "lang": "de"
+          }
+        },
+        {
+          "id": "galeria-almacenes-reconversion-lectura",
+          "kind": "fact",
+          "importance": 1,
+          "published": null,
+          "headline": "La más leída del día",
+          "body": "Es la nota más leída en la portada de Handelsblatt.",
+          "why": null,
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/9/93/PP_Store_D%C3%BCsseldorf.jpg",
+            "color": "https://upload.wikimedia.org/wikipedia/commons/9/93/PP_Store_D%C3%BCsseldorf.jpg",
+            "alt": "La más leída del día",
+            "credit": "Archivo · Philipp Plein International AG · Wikimedia Commons · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "comercio minorista"
+          ],
+          "source": {
+            "name": "Handelsblatt",
+            "url": "https://www.handelsblatt.com/",
+            "lang": "de"
+          }
+        }
+      ]
+    },
+    {
+      "id": "asml-ley-match",
+      "category": "geopolitica",
+      "scope": "mundo",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "ASML headquarters Veldhoven",
+      "title": "Países Bajos rechaza la presión de EE. UU. sobre ASML",
+      "synopsis": "EE. UU. presiona a los Países Bajos, mediante la ley MATCH, para restringir más las ventas de ASML a China. El ministro de Comercio neerlandés respondió que EE. UU. «no es el jefe de Veldhoven». Es un nuevo frente en la guerra de chips; vigilar si Washington aplica sanciones.",
+      "image": {
+        "url": "https://heise.cloudimg.io/v7/_www-heise-de_/imgs/18/5/2/0/9/1/3/4/shutterstock_2233154229-af2ee877bf3fd140.jpg?func=bound&height=1200&org_if_sml=1&q=85&width=1200",
+        "color": "https://heise.cloudimg.io/v7/_www-heise-de_/imgs/18/5/2/0/9/1/3/4/shutterstock_2233154229-af2ee877bf3fd140.jpg?func=bound&height=1200&org_if_sml=1&q=85&width=1200",
+        "alt": "Países Bajos rechaza la presión de EE. UU. sobre ASML",
+        "credit": "heise"
+      },
+      "snippets": [
+        {
+          "id": "asml-ley-match-presion",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-11-27",
+          "headline": "Ley MATCH apunta a ASML",
+          "body": "EE. UU. busca restringir más las ventas de ASML a China con la ley MATCH.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/53407428578_11a5ff4346_b.jpg",
+            "color": "https://live.staticflickr.com/65535/53407428578_11a5ff4346_b.jpg",
+            "alt": "Ley MATCH apunta a ASML",
+            "credit": "Archivo · KOREA.NET - Official page of the Republic of Korea · flickr · CC BY-NC-SA",
+            "stock": true
+          },
+          "tags": [
+            "chips",
+            "china"
+          ],
+          "source": {
+            "name": "heise",
+            "url": "https://www.heise.de/en/news/Match-Act-Netherlands-vows-to-oppose-new-U-S-sanctions-on-ASML-11540028.html",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "asml-ley-match-ministro",
+          "kind": "quote",
+          "importance": 1,
+          "published": "2026-11-27",
+          "headline": "«No es el jefe de Veldhoven»",
+          "body": "El ministro de Comercio neerlandés dijo que EE. UU. no es el jefe de Veldhoven, la ciudad sede de ASML.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/53407683250_5e7c518214_b.jpg",
+            "color": "https://live.staticflickr.com/65535/53407683250_5e7c518214_b.jpg",
+            "alt": "«No es el jefe de Veldhoven»",
+            "credit": "Archivo · KOREA.NET - Official page of the Republic of Korea · flickr · CC BY-NC-SA",
+            "stock": true
+          },
+          "tags": [
+            "países bajos"
+          ],
+          "source": {
+            "name": "heise",
+            "url": "https://www.heise.de/en/news/Match-Act-Netherlands-vows-to-oppose-new-U-S-sanctions-on-ASML-11540028.html",
+            "lang": "en"
+          }
+        }
+      ]
+    },
+    {
+      "id": "japon-cazas-china",
+      "category": "geopolitica",
+      "scope": "mundo",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "Japan Air Self-Defense Force fighter jet",
+      "title": "Japón hace despegar cazas por patrullas aéreas chinas",
+      "synopsis": "Japón hizo despegar cazas en respuesta a patrullas aéreas de China, según Handelsblatt. Suma tensión en el este de Asia. Solo se conoce el titular.",
+      "image": {
+        "url": "https://live.staticflickr.com/8507/8480299172_18c1afb3ed_b.jpg",
+        "color": "https://live.staticflickr.com/8507/8480299172_18c1afb3ed_b.jpg",
+        "alt": "Japón hace despegar cazas por patrullas aéreas chinas",
+        "credit": "Archivo · DVIDSHUB · flickr · CC BY",
+        "stock": true
+      },
+      "snippets": [
+        {
+          "id": "japon-cazas-china-despegue",
+          "kind": "event",
+          "importance": 1,
+          "published": "2026-12-04",
+          "headline": "Cazas japoneses despegan",
+          "body": "Japón hizo despegar cazas tras patrullas aéreas chinas. Solo titular.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/4328/36267063956_27473f0297_b.jpg",
+            "color": "https://live.staticflickr.com/4328/36267063956_27473f0297_b.jpg",
+            "alt": "Cazas japoneses despegan",
+            "credit": "Archivo · U.S. Department of Defense Current Photos · flickr · dominio público",
+            "stock": true
+          },
+          "tags": [
+            "japón",
+            "china"
+          ],
+          "source": {
+            "name": "Handelsblatt",
+            "url": "https://www.handelsblatt.com/",
+            "lang": "de"
+          }
+        },
+        {
+          "id": "japon-cazas-china-hora",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-04",
+          "headline": "Publicado a la 01:26",
+          "body": "Handelsblatt lo publicó el 4 de diciembre a la 01:26.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/4304/35914316850_20eb6e6922_b.jpg",
+            "color": "https://live.staticflickr.com/4304/35914316850_20eb6e6922_b.jpg",
+            "alt": "Publicado a la 01:26",
+            "credit": "Archivo · U.S. Department of Defense Current Photos · flickr · dominio público",
+            "stock": true
+          },
+          "tags": [
+            "asia"
+          ],
+          "source": {
+            "name": "Handelsblatt",
+            "url": "https://www.handelsblatt.com/",
+            "lang": "de"
+          }
+        }
+      ]
+    },
+    {
+      "id": "amazon-blue-origin-lanzamientos",
+      "category": "tecnologia",
+      "scope": "mundo",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "Blue Origin New Glenn rocket",
+      "title": "Amazon contrata 120 lanzamientos con Blue Origin",
+      "synopsis": "Amazon contrató 120 lanzamientos de cohetes con Blue Origin para su red de internet satelital. Acelera la competencia con Starlink, que ya opera en Costa Rica. Vigilar el calendario de despliegue.",
+      "image": {
+        "url": "https://live.staticflickr.com/1905/43422878840_76cda238fd_b.jpg",
+        "color": "https://live.staticflickr.com/1905/43422878840_76cda238fd_b.jpg",
+        "alt": "Amazon contrata 120 lanzamientos con Blue Origin",
+        "credit": "Archivo · jurvetson · flickr · CC BY",
+        "stock": true
+      },
+      "snippets": [
+        {
+          "id": "amazon-blue-origin-lanzamientos-contrato",
+          "kind": "number",
+          "importance": 1,
+          "published": null,
+          "headline": "120 lanzamientos",
+          "body": "Amazon contrata 120 lanzamientos con Blue Origin para su internet satelital.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/52298959575_ab865f8617_b.jpg",
+            "color": "https://live.staticflickr.com/65535/52298959575_ab865f8617_b.jpg",
+            "alt": "120 lanzamientos",
+            "credit": "Archivo · Cityswift - Ireland · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "amazon",
+            "satélites"
+          ],
+          "source": {
+            "name": "Handelsblatt",
+            "url": "https://www.handelsblatt.com/",
+            "lang": "de"
+          }
+        },
+        {
+          "id": "amazon-blue-origin-lanzamientos-objetivo",
+          "kind": "fact",
+          "importance": 1,
+          "published": null,
+          "headline": "Para internet satelital",
+          "body": "Los lanzamientos servirán para desplegar la constelación de internet satelital de Amazon.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8001/29350547990_64dd5a9161_b.jpg",
+            "color": "https://live.staticflickr.com/8001/29350547990_64dd5a9161_b.jpg",
+            "alt": "Para internet satelital",
+            "credit": "Archivo · Kevin M. Gill · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "internet"
+          ],
+          "source": {
+            "name": "Handelsblatt",
+            "url": "https://www.handelsblatt.com/",
+            "lang": "de"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rosebank-aplazamiento",
+      "category": "mundo",
+      "scope": "mundo",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "North Sea oil platform",
+      "title": "Reino Unido aplaza a 2027 la decisión sobre Rosebank",
+      "synopsis": "El Reino Unido pospuso a 2027 la decisión sobre el yacimiento petrolero de Rosebank, en el mar del Norte. Mantiene la incertidumbre sobre la producción energética británica en plena crisis por Ormuz. Vigilar la reacción de la industria.",
+      "image": {
+        "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/getty_6b11628772-1796301447.jpg?resize=1920%2C1440",
+        "color": "https://www.aljazeera.com/wp-content/uploads/2026/12/getty_6b11628772-1796301447.jpg?resize=1920%2C1440",
+        "alt": "Reino Unido aplaza a 2027 la decisión sobre Rosebank",
+        "credit": "Al Jazeera"
+      },
+      "snippets": [
+        {
+          "id": "rosebank-aplazamiento-decision",
+          "kind": "event",
+          "importance": 1,
+          "published": "2026-12-04",
+          "headline": "Decisión pasa a 2027",
+          "body": "La decisión británica sobre Rosebank se aplaza a 2027.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/2007/3718266321_637ce818d1_b.jpg",
+            "color": "https://live.staticflickr.com/2007/3718266321_637ce818d1_b.jpg",
+            "alt": "Decisión pasa a 2027",
+            "credit": "Archivo · brewbooks · flickr · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "petróleo",
+            "reino unido"
+          ],
+          "source": {
+            "name": "Al Jazeera",
+            "url": "https://www.aljazeera.com/news/2026/12/4/why-is-burnham-pushing-a-call-on-uks-rosebank-oil-field-back-to-2027",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "rosebank-aplazamiento-burnham",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-04",
+          "headline": "Burnham empuja el aplazamiento",
+          "body": "Al Jazeera atribuye a Burnham la decisión de posponer el tema.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/2425/3718266239_f93564d07d_b.jpg",
+            "color": "https://live.staticflickr.com/2425/3718266239_f93564d07d_b.jpg",
+            "alt": "Burnham empuja el aplazamiento",
+            "credit": "Archivo · brewbooks · flickr · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "energía"
+          ],
+          "source": {
+            "name": "Al Jazeera",
+            "url": "https://www.aljazeera.com/news/2026/12/4/why-is-burnham-pushing-a-call-on-uks-rosebank-oil-field-back-to-2027",
+            "lang": "en"
+          }
+        }
+      ]
+    }
+  ]
+}
