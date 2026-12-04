@@ -10,6 +10,11 @@
 // edge: a joint the front has passed opens flat on its own spring, so the roll comes over the edge, runs down the
 // page laying the cloth behind it and getting smaller, and the foot turns over last and lands (a joint cannot open
 // past flat, into the paper: it bounces off it a little). Taken back, it rolls up from the foot and goes over the edge.
+//
+// And it swings (Marcos, 4 Dec: "should have a little sideways movement, like curl and swing"). Let go, it is pushed
+// a little to one side, and hangs from the edge as a pendulum that settles in two or three swings. Cloth, not a rod:
+// each length follows the one above it a moment late, so the strip bends into a soft S as it goes across and the
+// foot arrives last. Only what has been laid flat bends this way; the roll rides the end of it whole.
 
 const UNIT = 4; // px, a length of the strip: hunny.css's .rb
 const FOOT = 8; // px, the last one, with the V cut out of it: .rb.foot
@@ -22,6 +27,10 @@ const PLY = 2.2; // how fast the roll thickens with what is wound on it: what ma
 const EYE = 52; // px: hunny.css's perspective on .hb-rib. Close, so the roll stands wider than the strip it lays: all that shows it is a roll, in one flat colour
 const PEEK = 0.26; // of a finger's push: the roll coming over the edge, before any of it unrolls
 const HELD = 0.5; // how much of the strip a finger can unroll, or roll back up, before letting go does the rest
+const SWING = 70; // the pendulum it hangs as: its pull back to plumb (a swing takes three quarters of a second)
+const SWING_C = 3.2; // and how soon it settles: two or three swings
+const KICK = 80; // degrees a second: the push across when it is let go (about six px at the foot)
+const FOLLOW = 46; // a second: how closely a length follows the one above
 const RAD = Math.PI / 180;
 const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
 /** Each joint's bend while it is rolled, in degrees: a length over the roll's radius there. */
@@ -54,8 +63,9 @@ export class Ribbon {
   private uV = 0;
   private lift = 1; // how far behind the edge the roll still is, 1 to 0
   private liftV = 0;
-  private sway = 0; // a little swing across, degrees
+  private sway = 0; // the swing across where it hangs from the edge, degrees
   private swayV = 0;
+  private z = new Array<number>(N).fill(0); // each length's lean across, degrees: the one above's, a moment late
   private held = false; // a finger has it: the roll is where the finger puts it
   private raf = 0;
   private last = 0;
@@ -100,7 +110,11 @@ export class Ribbon {
       // let go: a little push, and a swing across as it runs
       this.uV = Math.max(this.uV, 70);
       this.flip = -this.flip;
-      this.swayV += this.flip * 46;
+      this.swayV += this.flip * KICK;
+    } else if (!on && this.u > 0) {
+      // taken back: it sways the other way as it is wound up
+      this.flip = -this.flip;
+      this.swayV += this.flip * KICK * 0.45;
     }
     this.run();
   }
@@ -114,6 +128,7 @@ export class Ribbon {
     this.uV = this.liftV = this.sway = this.swayV = 0;
     for (let i = 0; i < N; i++) this.b[i] = this.target(i);
     this.v.fill(0);
+    this.z.fill(0);
     this.paint();
   }
 
@@ -166,13 +181,15 @@ export class Ribbon {
             this.v[i] = -this.v[i] * 0.14;
           }
         }
-        this.swayV += (-80 * this.sway - 5 * this.swayV) * s;
+        this.swayV += (-SWING * this.sway - SWING_C * this.swayV) * s;
         this.sway += this.swayV * s;
+        // the cloth follows down its length, each a moment after the one above
+        for (let i = 0; i < N; i++) this.z[i] += (FOLLOW * ((i ? this.z[i - 1] : this.sway) - this.z[i])) * s;
       }
       const uTo = this.on ? L : 0;
       const liftTo = this.on ? 0 : 1;
       if (!this.held && (Math.abs(this.u - uTo) > 0.05 || Math.abs(this.lift - liftTo) > 0.004 || Math.abs(this.liftV) > 0.02)) busy = true;
-      if (Math.abs(this.sway) > 0.05 || Math.abs(this.swayV) > 0.5) busy = true;
+      if (Math.abs(this.sway) > 0.05 || Math.abs(this.swayV) > 0.5 || Math.abs(this.z[N - 1] - this.sway) > 0.05) busy = true;
       for (let i = 0; i < N; i++) if (Math.abs(this.b[i] - this.target(i)) > 0.08 || Math.abs(this.v[i]) > 1) busy = true;
       if (busy) {
         this.paint();
@@ -189,7 +206,10 @@ export class Ribbon {
     this.el.style.perspectiveOrigin = `50% ${(this.u - up * HIDE).toFixed(1)}px`;
     this.segs.forEach((s, i) => {
       const bend = `rotateX(${this.b[i].toFixed(2)}deg)`;
-      s.style.transform = i ? bend : `translate3d(0,${(-up * HIDE).toFixed(2)}px,0) rotateZ(${this.sway.toFixed(2)}deg) ${bend}`;
+      // where it hangs from, the whole strip leans; below, a length leans past the one above only once it lies flat
+      const lean = i ? (this.z[i] - this.z[i - 1]) * (1 - clamp01(this.b[i] / CURL[i])) : this.z[0];
+      const across = Math.abs(lean) > 0.004 ? `rotateZ(${lean.toFixed(2)}deg) ` : "";
+      s.style.transform = i ? across + bend : `translate3d(0,${(-up * HIDE).toFixed(2)}px,0) ${across}${bend}`;
     });
   }
 

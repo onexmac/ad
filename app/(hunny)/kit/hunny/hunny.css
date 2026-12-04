@@ -4,7 +4,7 @@
    TYPE: Bodoni Moda for titles and drop caps; the reader's face for the text (Newsreader by default); Inter for labels.
    COLOUR: four grounds (paper, hunny, wood, night), one ink each, as tokens below. The accent is the book's own:
            crimson for Winnie-the-Pooh (gold on its cover), honey orange for The Book of Hunny (white on its cover).
-           The shelf is dark blue-grey, the two books lying on it as books.
+           The shelf is dark blue-grey, the books lying on it as books, each language's under its wiggly line.
    LAYOUT: one chapter at a time, a 34em measure with plenty of air; everything you touch sits at the bottom. */
 
 @property --bg { syntax: "<color>"; inherits: true; initial-value: #fbf8f1; }
@@ -32,7 +32,7 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
   --frame-r: 28px;
   --serif: "Newsreader", Georgia, serif;
   /* the shelf */
-  --lib-bg: #1d2731; --lib-panel: #27333f; --lib-ink: #e4e9ee; --lib-mute: #8794a2; --lib-line: #364452; --lib-key: #33414f;
+  --lib-bg: #1d2731; --lib-panel: #27333f; --lib-ink: #e4e9ee; --lib-mute: #8794a2; --lib-line: #364452; --lib-key: #33414f; --lib-wave: #51657b;
   /* the page swatches in Settings */
   --sw-paper: #fbf8f1; --sw-hunny: #f4e8ca; --sw-wood: #1d3128; --sw-night: #121214;
   /* a turning page (lib/hunny/curl.ts reads these): the paper's other side, the paper where the light catches the
@@ -71,6 +71,8 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 /* a switch's knob: white on a light page, a warm white on a dark one */
 .hb[data-theme="paper"], .hb[data-theme="hunny"] { --knob: #fff; --knob-shade: rgba(0, 0, 0, .2); }
 .hb[data-theme="wood"], .hb[data-theme="night"] { --knob: #f3efe6; --knob-shade: rgba(0, 0, 0, .4); }
+/* on the shelf a switch that is on is light, so its knob is the shelf's dark */
+.hb-dock[data-at="lib"] { --knob: var(--lib-bg); --knob-shade: rgba(0, 0, 0, .4); }
 .hb[data-theme="paper"], .hb[data-theme="hunny"] { --grain: .03; }
 .hb[data-theme="wood"], .hb[data-theme="night"] { --curl-back: color-mix(in srgb, var(--bg) 91%, #fff); --curl-lit: color-mix(in srgb, var(--bg) 78%, #fff); --curl-dim: color-mix(in srgb, var(--bg) 72%, #000); --curl-rim: color-mix(in srgb, var(--bg) 55%, #000); --curl-cast: .55; --curl-ghost: .12; }
 .hb[data-face="news"] { --face: "Newsreader", Georgia, serif; }
@@ -94,12 +96,21 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 .hb-read { background: var(--grain-img, none) 0 0 / var(--grain-size, 128px) repeat var(--bg); z-index: 3; box-shadow: -1px 0 0 rgba(0,0,0,.12); overflow: clip; }
 
 /* ---------- library ---------- */
-/* the two books side by side, both whole on a phone (Marcos, 3 Dec: "tiene que poder verse side to side"), and each
-   a book (Marcos, 3 Dec: "Gotta feel like a book"): two boards, the pages between, a cloth cover stamped in foil */
-.lib-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr auto; gap: 6px 18px; padding: 6px; min-height: 100%; box-sizing: border-box; max-width: 720px; margin: 0 auto; }
-.lib-top, .lib-foot, .lib-note { grid-column: 1 / -1; }
-.lib-in > .lib-card:only-of-type { grid-column: 1 / -1; max-width: 300px; justify-self: center; width: 100%; }
-.lib-top { padding: 30px 14px 16px; display: flex; justify-content: space-between; align-items: baseline; }
+/* a language's two books side by side, both whole on a phone (Marcos, 3 Dec: "tiene que poder verse side to side"),
+   and each a book (Marcos, 3 Dec: "Gotta feel like a book"): two boards, the pages between, a cloth cover stamped in
+   foil. Every edition is here, each language's row under a wiggly line that names it (Marcos, 4 Dec). The column
+   ends clear of the dock, which is the shelf's footer too: 8 above the frame's edge, 56 tall, and air over it. */
+.lib-in { display: flex; flex-direction: column; padding: 6px 6px 84px; min-height: 100%; box-sizing: border-box; max-width: 720px; margin: 0 auto; }
+.lib-shelf { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px 18px; }
+.lib-shelf > .lib-card:only-of-type { grid-column: 1 / -1; max-width: 300px; justify-self: center; width: 100%; }
+/* the top line and the languages' lines run from the books' left edge to their right one (12 in, as the cards are) */
+.lib-top { padding: 30px 12px 8px; display: flex; justify-content: space-between; align-items: baseline; }
+/* the line between the languages: the language's name, then a dark blue-grey wave to the edge (the popular quotes'
+   wave, below, in the shelf's colour) */
+.lib-sep { display: flex; align-items: center; gap: 12px; padding: 22px 12px 20px; }
+.lib-shelf + .lib-sep { padding-top: 14px; }
+.lib-sep span { flex: none; font: 600 10.5px/1 var(--ui); letter-spacing: .22em; text-transform: uppercase; color: var(--mute); }
+.lib-sep i { flex: 1; min-width: 0; font-size: 26px; height: calc(2 * var(--pop-a) + var(--pop-w)); --pop-c: var(--lib-wave); }
 .lib-mark { font: 600 11px/1 var(--ui); letter-spacing: .22em; color: var(--ink); text-transform: uppercase; }
 .lib-count { font: 500 11px/1 var(--ui); letter-spacing: .14em; color: var(--mute); text-transform: uppercase; }
 /* a book's cloth and foil: on its card, and on its cover while that is carried open (.hb-lift) */
@@ -144,9 +155,6 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 .lib-prog { display: block; height: 2px; border-radius: 1px; background: var(--line); overflow: hidden; }
 .lib-prog i { display: block; height: 100%; width: 0; border-radius: 1px; background: var(--cloth); transition: width .6s ease; }
 .lib-btn { height: 36px; border-radius: 18px; background: var(--ink); color: var(--lib-bg); font: 600 12.5px/36px var(--ui); letter-spacing: .02em; text-align: center; }
-/* the foot of the shelf is at the foot of the screen (Marcos, 3 Dec: "main footer should be a footer not mid way"):
-   the row above it takes whatever height is left */
-.lib-foot { border-radius: 22px; background: var(--bg); padding: 14px 14px 14px 20px; display: flex; align-items: center; gap: 12px; margin-top: 12px; align-self: end; }
 /* a book opening: its cover, carried over the reader and swung open in depth (reader.ts, "a book opens") */
 .hb-lift { position: absolute; inset: 0; z-index: 4; pointer-events: none; perspective: 1500px; perspective-origin: 50% 45%; }
 .bk-lid { position: absolute; left: 0; top: 0; container-type: inline-size; transform-origin: 0 0; transform-style: preserve-3d; will-change: transform; }
@@ -155,7 +163,6 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 /* the cover's lining: the paper pasted inside the board, darker toward the hinge */
 .bk-in { position: absolute; inset: 0; border-radius: 4px 2px 2px 4px; transform: rotateY(180deg); backface-visibility: hidden; -webkit-backface-visibility: hidden;
   background: linear-gradient(to left, rgba(0, 0, 0, .22), transparent 12%), var(--edge); box-shadow: inset 0 0 0 3px var(--cloth); }
-.lib-foot .lab { flex: 1; font: 500 10.5px/1.5 var(--ui); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
 .lib-ver { font: 500 10.5px/1 var(--ui); letter-spacing: .1em; color: var(--mute); background: none; border: 0; padding: 10px 8px; margin: -10px 0 -10px 4px; cursor: pointer; font-style: normal; font-variant-numeric: tabular-nums; }
 .lib-ver:active { color: var(--accent); }
 
@@ -180,7 +187,8 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 .lg-foot { flex: none; padding: 12px; border-top: 1px solid var(--line); }
 .lg-close { width: 100%; height: 44px; border-radius: 22px; border: 0; background: color-mix(in srgb, var(--ink) 7%, transparent); color: var(--ink); font: 600 14px/44px var(--ui); cursor: pointer; }
 .lg-close:active { transform: scale(.98); }
-.lib-note { margin: 0; padding: 8px 20px 22px; font: italic 400 13px/1.5 var(--face); color: var(--mute); }
+/* the shelf's last line sits at the foot of the screen when the books leave room: it takes what height is left above it */
+.lib-note { margin: auto 0 0; padding: 20px 20px 8px; font: italic 400 13px/1.5 var(--face); color: var(--mute); }
 
 /* ---------- the page ---------- */
 .hb-scroll { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y; scrollbar-width: none; }
@@ -235,9 +243,10 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
    every browser and on the page-turn's picture of the page (snap.ts reads these three lengths): two rows of rings,
    the top halves and the bottom halves, half a wave apart. --pop-p: a wave's length; --pop-a: how far it swings
    from its middle; --pop-w: the pen; --pop-r: the rings' radius, (p²/16 + a²) / 2a. */
-.pg-text u.pop { text-decoration: none; text-decoration-color: var(--accent); --pop-p: .44em; --pop-a: .07em; --pop-w: .066em; --pop-r: .121em; --pop-e: .016em;
-  --pop-ring: transparent calc(var(--pop-r) - var(--pop-w) / 2 - var(--pop-e)), var(--accent) calc(var(--pop-r) - var(--pop-w) / 2 + var(--pop-e)), var(--accent) calc(var(--pop-r) + var(--pop-w) / 2 - var(--pop-e)), transparent calc(var(--pop-r) + var(--pop-w) / 2 + var(--pop-e));
-  padding-bottom: .16em; -webkit-box-decoration-break: clone; box-decoration-break: clone;
+.pg-text u.pop { text-decoration: none; text-decoration-color: var(--accent); --pop-c: var(--accent); padding-bottom: .16em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+/* the wave itself, along the foot of its box in --pop-c: under a popular quote, and between the shelf's languages */
+.pg-text u.pop, .lib-sep i { --pop-p: .44em; --pop-a: .07em; --pop-w: .066em; --pop-r: .121em; --pop-e: .016em;
+  --pop-ring: transparent calc(var(--pop-r) - var(--pop-w) / 2 - var(--pop-e)), var(--pop-c) calc(var(--pop-r) - var(--pop-w) / 2 + var(--pop-e)), var(--pop-c) calc(var(--pop-r) + var(--pop-w) / 2 - var(--pop-e)), transparent calc(var(--pop-r) + var(--pop-w) / 2 + var(--pop-e));
   background:
     radial-gradient(circle at 50% calc(var(--pop-w) / 2 + var(--pop-r)), var(--pop-ring)) calc(var(--pop-p) / -4) calc(100% - var(--pop-a) - var(--pop-w) / 2) / var(--pop-p) calc(var(--pop-a) + var(--pop-w) / 2) repeat-x,
     radial-gradient(circle at 50% calc(var(--pop-a) - var(--pop-r)), var(--pop-ring)) calc(var(--pop-p) / 4) 100% / var(--pop-p) calc(var(--pop-a) + var(--pop-w) / 2) repeat-x; }
@@ -325,7 +334,13 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 .pg-probe { position: absolute; width: 0; height: 0; visibility: hidden; pointer-events: none; }
 
 /* ---------- the dock: the bar that grows into every panel ---------- */
-.hb-dock { position: absolute; left: 8px; right: 8px; bottom: 8px; z-index: 8; border-radius: 20px; background: var(--surf); box-shadow: 0 0 0 1px var(--line), 0 10px 34px rgba(0, 0, 0, .10); overflow: hidden; will-change: transform; touch-action: none; max-width: 560px; margin: 0 auto; }
+/* It is the frame's, over both screens: the reader's footer and the shelf's are the one element (8 in from the
+   frame, so its corners are the frame's 28 less 8). On the shelf it wears the shelf's colours; while it goes from
+   one screen to the other (.shift, for that moment only) its colours cross over. */
+.hb-dock { position: absolute; left: 8px; right: 8px; bottom: 8px; z-index: 8; border-radius: 20px; background: var(--surf); color: var(--ink); box-shadow: 0 0 0 1px var(--line), 0 10px 34px rgba(0, 0, 0, .10); overflow: hidden; will-change: transform; touch-action: none; max-width: 560px; margin: 0 auto; }
+/* (its hairlines are the wave's blue-grey there: the shelf's own line colour is too near the dock's to mark a cut) */
+.hb-dock[data-at="lib"] { --bg: var(--lib-panel); --ink: var(--lib-ink); --mute: var(--lib-mute); --line: var(--lib-wave); --surf: var(--lib-key); --accent: var(--lib-ink); --ground: var(--lib-bg); color-scheme: dark; }
+.hb-dock.shift { transition: --bg .5s ease, --ink .5s ease, --mute .5s ease, --line .5s ease, --accent .5s ease, --surf .5s ease, --ground .5s ease; }
 .hb-panel { position: relative; height: 0; overflow: hidden; }
 /* a pane hangs from the card's top edge, so as the card closes it goes down into the bar with everything on it, and comes
    up out of the bar the same way (Marcos, 3 Dec: "the card should sink in with all its elements into the footer") */
@@ -352,7 +367,6 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 .pn { padding: 26px 20px 14px; }
 .pn-h { display: flex; align-items: center; justify-content: space-between; margin: 0 0 14px; min-height: 20px; }
 .pn-h > .pn-t:only-child { margin: 0 auto; }
-.pn-row.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .pn-t { font: 600 10.5px/1 var(--ui); letter-spacing: .24em; text-transform: uppercase; color: var(--ink); }
 /* six rows since the popular-quotes switch: 16 between rows and 10 under a label, so the sheet still fits a phone
    with Safari's bars up without scrolling */
@@ -408,6 +422,7 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 .row { display: flex; align-items: center; gap: 14px; width: 100%; border: 0; background: none; text-align: left; color: var(--ink); padding: 11px 20px; cursor: pointer; font: inherit; }
 .row:active { background: color-mix(in srgb, var(--ink) 5%, transparent); }
 .row .k { width: 30px; flex: none; font: 500 11px/1 var(--ui); letter-spacing: .06em; color: var(--mute); font-variant-numeric: tabular-nums; }
+.row .k.rib { color: var(--accent); }
 .row .tt { flex: 1; min-width: 0; font: 400 16px/1.3 var(--face); }
 .row .tt small { display: block; font: italic 400 13px/1.4 var(--face); color: var(--mute); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .row.now .tt { color: var(--accent); }
@@ -441,7 +456,8 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 
 @media (min-width: 700px) {
   .hb-page { padding-top: 110px; }
-  .lib-in { gap: 6px 40px; }
+  .lib-shelf { gap: 6px 40px; }
+  .lib-top, .lib-sep { padding-left: 60px; padding-right: 60px; }
   .lib-card:first-of-type { margin-left: 60px; }
   .lib-card:last-of-type { margin-right: 60px; }
   .lib-where { font-size: 10.5px; }

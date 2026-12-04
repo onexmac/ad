@@ -1,9 +1,12 @@
 // Hunny, the reader. Plain DOM and our own springs, so every motion can be held by a finger and handed back on
 // release. Mounted by the app's page and by the artifact build alike.
 //
-//   library  ─ tap a book ─▶  reader (slides in from the right; a right swipe takes it back)
+//   library  ─ tap a book ─▶  reader (its cover swings open; a right swipe takes it back). Every edition is on the
+//            shelf, each language's books under its own line; the app's own words follow the device's language.
 //   reader:  one unit (a note, a chapter, a part) at a time; push past its end for the next, pull past its top for the
-//            one before. The dock at the bottom is one element: its bar grows into Contents, Settings and Share.
+//            one before.
+//   dock:    the footer of both screens, one element: its bar grows into Contents, Settings and Share in a book, and
+//            into the shelf's books, bookmarks and highlights on the shelf.
 //   ribbon:  a bookmark hangs from the top of the page while its paragraph is on screen: cloth, dropped and drawn back.
 //   select:  native selection, then Highlight / Quote / Copy. A quote becomes a picture to share.
 
@@ -25,16 +28,20 @@ type FaceId = "news" | "garamond" | "literata" | "inter";
 type ThemeId = "paper" | "hunny" | "wood" | "night";
 type Mode = "scroll" | "snap" | "pages";
 /** `picked`: the reading mode was chosen by hand, and under which default (PICKED). Until it is, the mode is the
- *  default, whatever was stored. `said`: the language was chosen by hand; until it is, the app is in Spanish.
- *  `pop`: the book's popular quotes are underlined (popular.ts). */
-type Settings = { size: number; face: FaceId; lead: number; theme: ThemeId; lang: Lang; said?: boolean; mode: Mode; picked?: number; pop: boolean };
+ *  default, whatever was stored. `pop`: the book's popular quotes are underlined (popular.ts). No language: the app
+ *  speaks the device's (deviceLang), and a book's is the edition picked on the shelf. */
+type Settings = { size: number; face: FaceId; lead: number; theme: ThemeId; mode: Mode; picked?: number; pop: boolean };
 const PICKED = 2; // 1: chosen while Snap was the default
 type Pos = { u: string; i: number; f: number };
-type Mark = { id: string; book: string; u: string; i: number; t: number };
+/** A bookmark belongs to one edition of a book (`book` and `lang`), as a highlight does. */
+type Mark = { id: string; book: string; lang: Lang; u: string; i: number; t: number };
 type High = { id: string; book: string; lang: Lang; u: string; a: { i: number; o: number }; b: { i: number; o: number }; text: string; t: number };
-/** `speed`: the words read and the time they took, by language (the reading speed). `id`: this install's random name,
- *  sent with its reading speeds and with nothing else. */
-type Store = { s: Settings; pos: Record<string, Pos>; marks: Mark[]; highs: High[]; open?: string; speed?: Record<string, { w: number; ms: number }>; id?: string };
+/** `pos` and `open` go by edition ("hunny:es"); `v` 2 says so (before it they went by book, in the one language the
+ *  app was in). `speed`: the words read and the time they took, by language (the reading speed). `id`: this
+ *  install's random name, sent with its reading speeds and with nothing else. */
+type Store = { v?: number; s: Settings; pos: Record<string, Pos>; marks: Mark[]; highs: High[]; open?: string; speed?: Record<string, { w: number; ms: number }>; id?: string };
+/** An edition's name in the store: the book and its language. */
+const edKey = (b: { id: string; lang: Lang }) => `${b.id}:${b.lang}`;
 
 const KEY = "hunny:v1";
 const LEADS = [1.42, 1.6, 1.82];
@@ -51,13 +58,14 @@ const T = {
   en: {
     begin: "Begin", cont: "Continue", contents: "Contents", settings: "Settings", share: "Share a quote",
     marks: "Bookmarks", highs: "Highlights", library: "Library", size: "Size", face: "Typeface", lead: "Spacing",
-    theme: "Page", lang: "Language", map: "The Map", noMarks: "No bookmarks yet. The ribbon key keeps your place, and the ribbon shows when you come back to it.",
+    theme: "Page", map: "The Map", noMarks: "No bookmarks yet. The ribbon key keeps your place, and the ribbon shows when you come back to it.",
     noHighs: "Nothing highlighted yet. Hold a word and drag, then choose Highlight.", next: "Next", end: "The End",
     back: "Back to the library",
     highlight: "Highlight", quote: "Quote", copy: "Copy", remove: "Remove", copied: "Copied", marked: "Bookmarked", unmarked: "Bookmark removed",
     wide: "Wide", square: "Square", shareBtn: "Share", save: "Save", hold: "Or hold the picture to keep it.", left: "min left", end2: "Read", vol: "Book",
     themes: { paper: "Paper", hunny: "Hunny", wood: "Wood", night: "Night" }, books: "Two books from the Wood",
-    pages: "Chapter", start: "Start", lay: "Bound after it", es: "Español", en: "English", tapMap: "Pinch or double-tap to look closer",
+    pages: "Chapter", start: "Start", lay: "Bound after it", tapMap: "Pinch or double-tap to look closer",
+    langs: { en: "English", es: "Spanish" }, shelfBooks: "Books", markKey: "Bookmark",
     hunnySub: "with The Lay of Fangorn", hunnyBy: "M. Navarro · 2026", poohSub: "Decorations by E. H. Shepard", poohBy: "A. A. Milne · 1926",
     note: "Shepard's drawings and the map are from the 1926 edition.", changes: "Changes", close: "Close", asked: "Marcos", bug: "Marcos, a bug",
     mode: "Reading", mScroll: "Scroll", mSnap: "Snap", mPages: "Pages", pop: "Popular quotes",
@@ -68,13 +76,14 @@ const T = {
   es: {
     begin: "Empezar", cont: "Seguir", contents: "Índice", settings: "Ajustes", share: "Compartir una cita",
     marks: "Marcadores", highs: "Subrayados", library: "Biblioteca", size: "Tamaño", face: "Letra", lead: "Interlineado",
-    theme: "Página", lang: "Idioma", map: "El Mapa", noMarks: "Todavía no hay marcadores. La tecla de la cinta guarda tu lugar, y la cinta aparece cuando volvés a él.",
+    theme: "Página", map: "El Mapa", noMarks: "Todavía no hay marcadores. La tecla de la cinta guarda tu lugar, y la cinta aparece cuando volvés a él.",
     noHighs: "Todavía no hay nada subrayado. Mantené el dedo en una palabra y arrastrá, después elegí Subrayar.", next: "Sigue", end: "Fin",
     back: "Volver a la biblioteca",
     highlight: "Subrayar", quote: "Citar", copy: "Copiar", remove: "Quitar", copied: "Copiado", marked: "Marcado", unmarked: "Marcador quitado",
     wide: "Ancha", square: "Cuadrada", shareBtn: "Compartir", save: "Guardar", hold: "O mantené el dedo en la imagen para guardarla.", left: "min", end2: "Leído", vol: "Libro",
     themes: { paper: "Papel", hunny: "Hunny", wood: "Bosque", night: "Noche" }, books: "Dos libros del Bosque",
-    pages: "Capítulo", start: "Inicio", lay: "Encuadernado después", es: "Español", en: "English", tapMap: "Pellizcá o tocá dos veces para acercarte",
+    pages: "Capítulo", start: "Inicio", lay: "Encuadernado después", tapMap: "Pellizcá o tocá dos veces para acercarte",
+    langs: { en: "Inglés", es: "Español" }, shelfBooks: "Libros", markKey: "Marcador",
     hunnySub: "con El Cantar de Fangorn", hunnyBy: "M. Navarro · 2026", poohSub: "Dibujos de E. H. Shepard", poohBy: "A. A. Milne · 1926",
     note: "Los dibujos de Shepard y el mapa son de la edición de 1926.", changes: "Cambios", close: "Cerrar", asked: "Marcos", bug: "Marcos, un bicho",
     mode: "Lectura", mScroll: "Continuo", mSnap: "Pantallas", mPages: "Páginas", pop: "Citas populares",
@@ -140,8 +149,19 @@ function tick() {
 }
 const haptic = { select: tick, complete: () => (tick(), setTimeout(tick, 90)) };
 
+/** The app speaks the device's language (Marcos, 4 Dec: "Have the ui same as the users device (if non detected go
+ *  with English)"): the first of the device's languages that is one of ours, and English when none is. */
+function deviceLang(): Lang {
+  const said = typeof navigator === "undefined" ? [] : navigator.languages?.length ? navigator.languages : [navigator.language];
+  for (const l of said) {
+    const two = (l || "").slice(0, 2).toLowerCase();
+    if (two === "en" || two === "es") return two;
+  }
+  return "en";
+}
+
 function loadStore(): Store {
-  const def: Store = { s: { size: 19, face: "news", lead: 1, theme: "paper", lang: "es", mode: "pages", pop: true }, pos: {}, marks: [], highs: [] };
+  const def: Store = { v: 2, s: { size: 19, face: "news", lead: 1, theme: "paper", mode: "pages", pop: true }, pos: {}, marks: [], highs: [] };
   try {
     const raw = localStorage.getItem(KEY);
     if (!raw) return def;
@@ -150,11 +170,19 @@ function loadStore(): Store {
     // Pages is where a reader starts (Marcos, 3 Dec: "pagination by default"). A way of reading stored before that
     // was chosen against another default, or never chosen: it starts over from this one, once.
     if (s.picked !== PICKED) s.mode = def.s.mode;
-    // Spanish is where the app starts, whatever the device speaks (Marcos, 3 Dec: "App starts in Spanish by
-    // default"). A language stored before that was the device's, not a choice: it gives way to Spanish until one is
-    // chosen by hand, and that one is kept.
-    if (!s.said) s.lang = def.s.lang;
-    return { ...def, ...st, s };
+    const out: Store = { ...def, ...st, s, v: 2 };
+    if (st.v !== 2) {
+      // A store from before the shelf held every edition: the app was in one language then, and every place, mark
+      // and open book in it belongs to that language's edition.
+      const was = s as Settings & { lang?: string; said?: boolean };
+      const lang: Lang = was.lang === "en" || was.lang === "es" ? was.lang : deviceLang();
+      delete was.lang;
+      delete was.said;
+      out.pos = Object.fromEntries(Object.entries(st.pos ?? {}).map(([k, v]) => [k.includes(":") ? k : `${k}:${lang}`, v]));
+      out.marks = (st.marks ?? []).map((m) => ({ ...m, lang: m.lang ?? lang }));
+      if (st.open && !st.open.includes(":")) out.open = `${st.open}:${lang}`;
+    }
+    return out;
   } catch {
     return def;
   }
@@ -275,9 +303,15 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     }, 250);
   };
   const S = store.s;
-  const t = () => T[S.lang];
-  const bookOf = (id: string, lang = S.lang) => data.books.find((b) => b.id === id && b.lang === lang) ?? data.books.find((b) => b.id === id)!;
+  // the app's own words are in the device's language; a book's pages are in the book's (`tb`)
+  const UI = deviceLang();
+  const t = () => T[UI];
+  const tb = () => T[book?.lang ?? UI];
+  const edOf = (key: string) => data.books.find((b) => edKey(b) === key);
   const ids = [...new Set(data.books.map((b) => b.id))];
+  // the shelf's languages, the device's first; and the line under "Library" in the dock, which names them
+  const langs = ([UI, UI === "en" ? "es" : "en"] as Lang[]).filter((l) => data.books.some((b) => b.lang === l));
+  const shelfSub = langs.map((l) => t().langs[l]).join(" · ");
 
   const root = h("div", "hb");
   root.dataset.theme = S.theme;
@@ -290,7 +324,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   host.appendChild(root);
   const cleanups: (() => void)[] = [];
   cleanups.push(frameInsets(root));
-  document.documentElement.lang = S.lang;
+  document.documentElement.lang = UI;
 
   const frame = h("div", "hb-frame");
   root.appendChild(frame);
@@ -303,6 +337,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   const lift = h("div", "hb-lift");
   frame.append(lib, shade, read, lift, fly, toast);
   const W = () => frame.clientWidth;
+  const stillPlease = () => !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
   // ---------- toast ----------
   const toastY = new Spring(-80, (y) => (toast.style.transform = `translate(-50%, ${y}px)`));
@@ -315,50 +350,52 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   };
 
   // ---------- library ----------
+  // Every edition is on the shelf (Marcos, 4 Dec: "put all books on the main, with a dark bluegray wiggly line with
+  // language (English Spanish) as line separator between both versions"): each language's books side by side under
+  // a wiggly line that says which, the device's language first.
   function renderLibrary() {
     lib.innerHTML = "";
     const inner = h("div", "lib-in");
     const top = h("div", "lib-top");
     top.append(h("span", "lib-mark", "Hunny"), h("span", "lib-count", ids.length > 1 ? t().books : ""));
     inner.appendChild(top);
-    for (const id of ids) {
-      const b = bookOf(id);
-      const card = h("button", "lib-card");
-      card.type = "button";
-      card.dataset.book = id;
-      const pos = store.pos[id];
-      const u = pos ? b.units.find((x) => x.id === pos.u) : undefined;
-      const ui = u ? b.units.indexOf(u) : -1;
-      // Hunny's cover carries Sanders walking with Mica, from their sheet (Marcos, 3 Dec: "sanders not Winnie", then "Use this one"); it is not a picture in the text
-      const art = id === "hunny" ? "h-cover" : "illus61";
-      const pic = id === "hunny" ? ({ w: 470, h: 469 } as Block) : picOf(b, art);
-      const vol = `${t().vol} ${["I", "II", "III"][ids.indexOf(id)]}`;
-      // the book as a thing: its boards, the pages between them, a cloth cover stamped with its title; under it, your place
-      card.innerHTML = `<div class="bk"><i class="bk-pages"></i><div class="bk-cover"><div class="bk-plate">
+    for (const lang of langs) {
+      const sep = h("div", "lib-sep", `<span>${t().langs[lang]}</span><i></i>`);
+      sep.setAttribute("role", "heading");
+      sep.setAttribute("aria-level", "2");
+      const shelf = h("div", "lib-shelf");
+      for (const id of ids) {
+        const b = data.books.find((x) => x.id === id && x.lang === lang);
+        if (!b) continue;
+        const key = edKey(b);
+        const card = h("button", "lib-card");
+        card.type = "button";
+        card.dataset.book = id;
+        card.dataset.lang = lang;
+        const pos = store.pos[key];
+        const u = pos ? b.units.find((x) => x.id === pos.u) : undefined;
+        const ui = u ? b.units.indexOf(u) : -1;
+        // Hunny's cover carries Sanders walking with Mica, from their sheet (Marcos, 3 Dec: "sanders not Winnie", then "Use this one"); it is not a picture in the text
+        const art = id === "hunny" ? "h-cover" : "illus61";
+        const pic = id === "hunny" ? ({ w: 470, h: 469 } as Block) : picOf(b, art);
+        const vol = `${t().vol} ${["I", "II", "III"][ids.indexOf(id)]}`;
+        // the book as a thing: its boards, the pages between them, a cloth cover stamped with its title (in the
+        // edition's own language); under it, your place
+        const own = T[lang];
+        card.innerHTML = `<div class="bk" lang="${lang}"><i class="bk-pages"></i><div class="bk-cover"><div class="bk-plate">
           <div class="lib-art">${pic ? `<span class="ink" style="--src:url('${data.base}${art}.webp');aspect-ratio:${pic.w}/${pic.h}"></span>` : ""}</div>
           <h2 class="lib-title">${b.title}</h2>
-          <p class="lib-sub">${id === "hunny" ? t().hunnySub : t().poohSub}</p>
-          <div class="lib-by">${id === "hunny" ? t().hunnyBy : t().poohBy}</div>
+          <p class="lib-sub">${id === "hunny" ? own.hunnySub : own.poohSub}</p>
+          <div class="lib-by">${id === "hunny" ? own.hunnyBy : own.poohBy}</div>
         </div></div></div>
         <div class="lib-go"><div class="lib-where">${u ? `<b>${Math.round((ui / b.units.length) * 100)}%</b> ${u.kicker || u.title}` : vol}</div>
         <i class="lib-prog"><i style="width:${u ? ((ui + 0.5) / b.units.length) * 100 : 0}%"></i></i>
         <span class="lib-btn">${u ? t().cont : t().begin}</span></div>`;
-      card.onclick = () => openBook(id, false, card);
-      inner.appendChild(card);
+        card.onclick = () => openBook(key, false, card);
+        shelf.appendChild(card);
+      }
+      inner.append(sep, shelf);
     }
-    const foot = h("div", "lib-foot");
-    foot.appendChild(h("span", "lab", t().lang));
-    const seg = segmented(
-      [
-        { v: "en", html: "English" },
-        { v: "es", html: "Español" },
-      ],
-      S.lang,
-      (v) => setLang(v as Lang),
-    );
-    seg.el.style.width = "190px";
-    foot.appendChild(seg.el);
-    inner.appendChild(foot);
     const note = h("p", "lib-note", t().note);
     if (data.version) {
       // the version, quiet, at the foot; a tap opens the list of changes
@@ -369,7 +406,6 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     }
     inner.appendChild(note);
     lib.appendChild(inner);
-    requestAnimationFrame(seg.place);
   }
   const picOf = (b: Book, src: string) => {
     for (const u of b.units) for (const bl of u.blocks) if (bl.k === "img" && bl.src === src) return bl;
@@ -397,9 +433,6 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   const kAa = h("button", "key", ICON.aa);
   const kMark = h("button", "key", ICON.mark);
   [kToc, kAa, kMark].forEach((k) => (k.type = "button"));
-  kToc.setAttribute("aria-label", "Contents");
-  kAa.setAttribute("aria-label", "Settings");
-  kMark.setAttribute("aria-label", "Bookmark");
   // the title at the left, then the three keys together (Marcos, 3 Dec: "Mueve el título del footer hacia la
   // izquierda y la Aa next to the bookmark"): Aa, the bookmark, the burger
   bar.append(mid, kAa, kMark, kToc);
@@ -412,9 +445,16 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   gauge.type = "button";
   // for reading a colour token as the browser resolves it (the turning sheet's paper, curl.ts)
   const probe = h("i", "pg-probe");
-  read.append(scroller, probe, card, gauge, rib, dock, sel);
+  read.append(scroller, probe, card, gauge, rib, sel);
+  // The dock belongs to the frame, not to the reader: it is the shelf's footer too (Marcos, 4 Dec: "On main have the
+  // same footer as the reading screen"), the same element, staying where it is while the screens change under it.
+  frame.insertBefore(dock, fly);
   const barT = mid.querySelector(".bar-t") as HTMLElement;
   const barS = mid.querySelector(".bar-s") as HTMLElement;
+  const fBarT = new Flap(barT, stillPlease);
+  const fBarS = new Flap(barS, stillPlease);
+  // which screen the dock is the footer of: the shelf, or a book
+  let shelf = true;
   const ggFill = gauge.querySelector(".gg-bar i") as HTMLElement;
   const ggText = gauge.querySelector(".gg-t") as HTMLElement;
   const ggPage = gauge.querySelector("b") as HTMLElement;
@@ -435,21 +475,31 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     read.style.visibility = x >= 0.999 ? "hidden" : "visible";
   });
 
-  function openBook(id: string, instant = false, from?: HTMLElement) {
-    if (opening) return;
-    book = bookOf(id);
-    root.dataset.book = id; // the book's own colour is the reader's accent
-    store.open = id;
+  /** Open an edition ("hunny:es") where it was left, or at `to`: one of its bookmarks or highlights. */
+  function openBook(key: string, instant = false, from?: HTMLElement, to?: { u: string; i: number }) {
+    const b = edOf(key);
+    if (opening || !b) return;
+    closePane();
+    book = b;
+    root.dataset.book = b.id; // the book's own colour is the reader's accent
+    store.open = key;
     save();
-    const pos = store.pos[id];
+    atShelf(false);
+    const pos = to ? { u: to.u, ...landAt(to.i) } : store.pos[key];
     const u = (pos && book.units.find((x) => x.id === pos.u)) || book.units[0];
     const at = pos && pos.u === u.id ? { i: pos.i, f: pos.f } : null;
     showUnit(u, at, 0);
     if (at) document.fonts?.ready.then(() => unit?.id === u.id && relayout({ u: u.id, ...at }));
     warmBook(book, u);
     haptic.select();
+    let wait = 1150; // the cover's swing
     if (instant) readX.jump(0);
-    else if (!from || stillPlease() || !openCover(from)) readX.to(0, SPRINGS.settle);
+    else if (!from || stillPlease() || !openCover(from)) {
+      readX.to(0, SPRINGS.settle);
+      wait = 520;
+    }
+    // opened at a bookmark or a highlight: its paragraph shows itself once the page is the screen
+    if (to) setTimeout(() => book === b && unit?.id === to.u && flash(blockEls.find((e) => +e.dataset.i! === to.i)), wait);
   }
 
   // ---------- a book opens ----------
@@ -476,8 +526,8 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     read.style.transform = `translate3d(${(x - cutX * sc).toFixed(2)}px,${y.toFixed(2)}px,0) scale(${sc.toFixed(4)})`;
     read.style.clipPath = `inset(0 ${cutX.toFixed(2)}px ${cutB.toFixed(2)}px ${cutX.toFixed(2)}px round ${(3 / sc).toFixed(2)}px)`;
     shade.style.opacity = `${(e * 0.28).toFixed(3)}`;
-    // it is a page of the book until it is nearly the screen: the reader's keys come in last
-    dock.style.opacity = gauge.style.opacity = clamp((e - 0.7) / 0.3, 0, 1).toFixed(3);
+    // it is a page of the book until it is nearly the screen: the reader's gauge comes in last
+    gauge.style.opacity = clamp((e - 0.7) / 0.3, 0, 1).toFixed(3);
     // the cover: on the book as it grows, open all the way by two thirds of the way there
     o.lid.style.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) scale(${(hh / o.h).toFixed(4)})`;
     const a = clamp(e / 0.66, 0, 1);
@@ -498,6 +548,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     leaf.append(cover, h("i", "bk-in"));
     lid.appendChild(leaf);
     lift.dataset.book = cardEl.dataset.book ?? "";
+    lid.lang = cardEl.dataset.lang ?? "";
     lift.appendChild(lid);
     op = { x: r.left - fr.left, y: r.top - fr.top, w: r.width, h: r.height, W: fr.width, H: fr.height, lid, leaf };
     read.style.transformOrigin = "0 0";
@@ -507,12 +558,13 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       bk.appendChild(cover);
       lid.remove();
       op = null;
-      read.style.transformOrigin = read.style.clipPath = dock.style.opacity = gauge.style.opacity = "";
+      read.style.transformOrigin = read.style.clipPath = gauge.style.opacity = "";
       readX.jump(0);
       opening = false;
       if (relayLater) relayout();
       else queueSnap();
       relayLater = false;
+      syncRibbon();
     });
     return true;
   }
@@ -535,9 +587,8 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     step();
   }
   const warmShelf = () => {
-    for (const id of ids) {
-      const b = bookOf(id);
-      warmPictures([`${data.base}${id === "hunny" ? "h-cover" : "illus61"}.webp`]);
+    for (const b of data.books) {
+      warmPictures([`${data.base}${b.id === "hunny" ? "h-cover" : "illus61"}.webp`]);
       b.units.slice(0, 3).forEach(warmUnit);
     }
   };
@@ -549,6 +600,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     store.open = undefined;
     save();
     renderLibrary();
+    atShelf(true);
     readX.to(1, { ...SPRINGS.settle, velocity }, () => {
       book = null;
     });
@@ -605,8 +657,8 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     const next = book!.units[n + 1];
     const end = h("div", "pg-end");
     end.innerHTML = next
-      ? `<small>${t().next}</small><b>${next.kicker || next.title}</b>${next.kicker ? `<span>${next.title}</span>` : ""}${ICON.down}`
-      : `<small>${t().end}</small><b>${book!.title}</b><span>${t().back}</span>`;
+      ? `<small>${tb().next}</small><b>${next.kicker || next.title}</b>${next.kicker ? `<span>${next.title}</span>` : ""}${ICON.down}`
+      : `<small>${tb().end}</small><b>${book!.title}</b><span>${tb().back}</span>`;
     // the next chapter comes as every chapter does here: on a turned page, or as a card over this one
     end.onclick = () => (next ? (S.mode === "pages" ? turn(1) : over(1)) : closeBook());
     page.appendChild(end);
@@ -623,31 +675,28 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     leaf("half", `<div class="lf-half">${b.title}</div>`);
     leaf(
       "tp",
-      `<div><h1 class="pg-title lf-title">${b.title}</h1><p class="lf-sub">${b.subtitle}</p><p class="lf-by"><small>${t().by}</small>${b.author}</p></div>
+      `<div><h1 class="pg-title lf-title">${b.title}</h1><p class="lf-sub">${b.subtitle}</p><p class="lf-by"><small>${tb().by}</small>${b.author}</p></div>
        <div class="lf-imp"><b>${b.publisher}</b><span>${[b.place, b.year].filter(Boolean).join(" · ")}</span></div>`,
     );
     const who = [b.publisher, b.place].filter(Boolean).join(", ");
     leaf(
       "imp",
       b.id === "pooh"
-        ? `<p>${t().firstPub(b.year, who)}</p><p>${t().note}</p>`
-        : `<p>${b.title}<br><em>${b.subtitle}</em></p><p>${t().firstPub(b.year, who)}</p><p>© ${b.year} ${b.author}</p>`,
+        ? `<p>${tb().firstPub(b.year, who)}</p><p>${tb().note}</p>`
+        : `<p>${b.title}<br><em>${b.subtitle}</em></p><p>${tb().firstPub(b.year, who)}</p><p>© ${b.year} ${b.author}</p>`,
     );
-    if (b.id === "pooh") leaf("ded", `<div class="lf-ded"><b>${t().toHer}</b>${t().ded.map((l) => `<span>${l}</span>`).join("")}</div>`);
-    const toc = leaf("toc", `<h2 class="lf-h">${t().contents}</h2>`);
+    if (b.id === "pooh") leaf("ded", `<div class="lf-ded"><b>${tb().toHer}</b>${tb().ded.map((l) => `<span>${l}</span>`).join("")}</div>`);
+    const toc = leaf("toc", `<h2 class="lf-h">${tb().contents}</h2>`);
     let grp = "book";
     for (const u of b.units) {
       if (u.id === FRONT) continue;
       if (u.group !== grp) {
         grp = u.group;
-        if (u.group === "lay") toc.appendChild(h("div", "lf-g", t().lay));
+        if (u.group === "lay") toc.appendChild(h("div", "lf-g", tb().lay));
       }
       const r = h("button", "lf-row", `<span class="tt">${u.kicker ? `<small>${u.kicker}</small>` : ""}${u.title}</span><span class="n">${printedOf(u, 0)}</span>`);
       r.type = "button";
       r.onclick = (e) => {
-        // in Pages the right edge of every page turns it, this one too: a row is tapped anywhere else
-        const sr = scroller.getBoundingClientRect();
-        if (S.mode === "pages" && (e.clientX - sr.left) / sr.width > 0.7) return;
         e.stopPropagation();
         jumpTo(u, null);
       };
@@ -668,7 +717,8 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   const topOf = (el: Element) => el.getBoundingClientRect().top - pageTop();
   /** Where the reading is: a block and how far into it (0 to 1). Above the first block, -1 to -2: how far up the lead-in. */
   function capture(): Pos | null {
-    if (!unit) return null;
+    // (while a book is opening the page is drawn small, and a place read off it then would be another place)
+    if (!unit || opening) return null;
     const y = S.mode === "pages" ? (pg[pn]?.S ?? 0) + 2 : scroller.scrollTop + 4;
     for (const el of blockEls) {
       const top = topOf(el);
@@ -862,6 +912,12 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   let modeHold: { pos: Pos; top: number; pn: number } | null = null;
   function setMode(m: Mode) {
     if (S.mode === m) return;
+    if (shelf) {
+      S.mode = m;
+      S.picked = PICKED;
+      root.dataset.mode = m;
+      return save();
+    }
     held = null;
     finishFlip();
     const h0 = modeHold;
@@ -903,7 +959,6 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   let snapBg = "";
   let curlT = 0;
   const scratch = typeof document !== "undefined" ? document.createElement("canvas") : null;
-  const stillPlease = () => !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
   /** Is there a sheet to turn? Without WebGL, or for a reader who asked for less motion, a page changes with a slide. */
   function curlOn() {
     if (stillPlease()) return false;
@@ -1202,6 +1257,9 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       savePos();
     });
   }
+  /** Where to land for a paragraph gone to by name (a bookmark, a highlight): in pages, the page it begins on (a
+   *  place just inside it; one above it can be the page before); in a scroll, with some air over it. */
+  const landAt = (i: number) => ({ i, f: S.mode === "pages" ? 0.02 : -0.6 });
   function jumpTo(u: Unit, i: number | null) {
     closePane();
     if (unit && u.id === unit.id && i !== null) {
@@ -1215,7 +1273,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       return;
     }
     const n = book!.units.indexOf(u) - (unit ? book!.units.indexOf(unit) : 0);
-    go(u, n >= 0 ? 1 : -1, 0, i !== null ? { i, f: -0.6 } : null);
+    go(u, n >= 0 ? 1 : -1, 0, i !== null ? landAt(i) : null);
     if (i !== null) setTimeout(() => flash(blockEls.find((e) => +e.dataset.i! === i)), 420);
   }
   const flash = (el?: HTMLElement) => {
@@ -1233,6 +1291,14 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   }
   let lastBar = "";
   function updateBar() {
+    if (shelf) {
+      // on the shelf the bar says where you are, as it does in a book
+      if (!paneId) {
+        fBarT.set(t().library);
+        fBarS.set(shelfSub);
+      }
+      return;
+    }
     if (!unit || !book) return;
     const p = progress();
     ggFill.style.height = `${(unit.id === FRONT ? 0 : p) * 100}%`;
@@ -1242,9 +1308,9 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     lastBar = s;
     fillGauge();
     if (paneId) return;
-    barT.textContent = unit.title;
-    const mins = unit.id === FRONT ? t().front : p > 0.985 ? t().end2 : `${left} ${t().left}`;
-    barS.textContent = unit.kicker ? `${unit.kicker} · ${mins}` : mins;
+    fBarT.set(unit.title);
+    const mins = unit.id === FRONT ? tb().front : p > 0.985 ? t().end2 : `${left} ${t().left}`;
+    fBarS.set(unit.kicker ? `${unit.kicker} · ${mins}` : mins);
   }
 
   // ---------- the printed page, the reading speed, the time left ----------
@@ -1268,7 +1334,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   }
   /** Words a minute, in the language being read: this reader's own once a minute of reading has been timed. */
   const wpm = () => {
-    const sp = store.speed?.[S.lang];
+    const sp = store.speed?.[book?.lang ?? UI];
     return sp && sp.ms >= 60000 ? clamp((sp.w / sp.ms) * 60000, 80, 600) : DEF_WPM;
   };
   const minsLeft = (p: number) => Math.max(1, Math.round((unit!.words * (1 - p)) / wpm()));
@@ -1312,7 +1378,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     const v = (dw / dt) * 60000;
     mark = { u: unit.id, t: now, w, last: now };
     if (v < 60 || v > 650) return;
-    const sp = ((store.speed ??= {})[S.lang] ??= { w: 0, ms: 0 });
+    const sp = ((store.speed ??= {})[book.lang] ??= { w: 0, ms: 0 });
     sp.w += dw;
     sp.ms += dt;
     // the last forty minutes or so count: an older speed fades as new reading comes in
@@ -1444,7 +1510,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   function savePos() {
     if (!book) return;
     const p = capture();
-    if (p) store.pos[book.id] = p;
+    if (p) store.pos[edKey(book)] = p;
     save();
   }
 
@@ -1458,6 +1524,30 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     dockHidden = !show;
     dockY.to(show ? 0 : dock.offsetHeight + 20, show ? SPRINGS.lively : SPRINGS.snappy);
   };
+  // One dock, two screens. On the shelf it wears the shelf's colours and its keys open the shelf's things; in a book,
+  // the page's colours and the book's things. Going from one to the other it is the same element changing: its
+  // colours cross over and its two lines flap to the new words (flap.ts).
+  let shiftT = 0;
+  function atShelf(on: boolean) {
+    const first = !dock.dataset.at;
+    if (shelf === on && !first) return;
+    shelf = on;
+    if (!first && !stillPlease()) {
+      dock.classList.add("shift");
+      clearTimeout(shiftT);
+      shiftT = window.setTimeout(() => dock.classList.remove("shift"), 700);
+    }
+    dock.dataset.at = on ? "lib" : "read";
+    kToc.setAttribute("aria-label", on ? t().library : t().contents);
+    kAa.setAttribute("aria-label", t().settings);
+    kMark.setAttribute("aria-label", on ? t().marks : t().markKey);
+    lastBar = "";
+    if (!on) return;
+    kMark.classList.remove("marked");
+    showDock(true);
+    updateBar();
+  }
+  cleanups.push(() => clearTimeout(shiftT));
   let rafScroll = 0;
   scroller.addEventListener(
     "scroll",
@@ -1489,7 +1579,9 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   );
   let posT = 0;
 
-  // a tap on the page brings the dock back or puts it away; never when it ends a fling, a selection or a link
+  // a tap on the page brings the dock back or puts it away, anywhere on it and in every way of reading: a tap never
+  // turns a page (Marcos, 4 Dec: "Tapping the page should bring the footer not pass the page"). Never when it ends a
+  // fling, a selection or a link.
   let downAt = 0;
   let downScroll = 0;
   scroller.addEventListener("pointerdown", () => {
@@ -1508,14 +1600,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     if (s && !s.isCollapsed) return;
     if (selOn) return hideSel();
     if (paneId) return closePane();
-    if (S.mode === "pages") {
-      if (turnMoved) return;
-      // as in a book: a tap at the right edge turns the page, one at the left turns back; the middle is the dock's
-      const r = scroller.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width;
-      if (x > 0.7) return turn(1, x);
-      if (x < 0.3) return turn(-1, x);
-    }
+    if (S.mode === "pages" && turnMoved) return;
     showDock(dockHidden);
   });
 
@@ -1934,7 +2019,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     const top = paged ? (pg[pn]?.A ?? 0) : scroller.scrollTop;
     const bottom = paged ? (pg[pn]?.B ?? 0) : top + scroller.clientHeight - 60;
     for (const m of store.marks) {
-      if (m.book !== book.id || m.u !== unit.id) continue;
+      if (m.book !== book.id || m.lang !== book.lang || m.u !== unit.id) continue;
       const el = blockEls.find((e) => +e.dataset.i! === m.i);
       if (!el) continue;
       const y = topOf(el);
@@ -1945,8 +2030,11 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     return null;
   }
   function syncRibbon(instant = false) {
+    // not while a book is opening: its page is drawn small then and cannot be measured, so a bookmarked page read
+    // as having none and lost its ribbon. It is looked at again when the page is the screen.
+    if (opening) return;
     const m = visibleMark();
-    kMark.classList.toggle("marked", !!m);
+    kMark.classList.toggle("marked", !!m && !shelf);
     if (!!m === !!ribShown) {
       ribShown = m;
       return;
@@ -1974,7 +2062,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
         const nx = blockEls.find((e) => +e.dataset.i! > i);
         if (nx) i = +nx.dataset.i!;
       }
-      if (!store.marks.some((x) => x.book === book!.id && x.u === unit!.id && x.i === i)) store.marks.push({ id: uid(), book: book.id, u: unit.id, i, t: Date.now() });
+      if (!store.marks.some((x) => x.book === book!.id && x.lang === book!.lang && x.u === unit!.id && x.i === i)) store.marks.push({ id: uid(), book: book.id, lang: book.lang, u: unit.id, i, t: Date.now() });
       haptic.complete();
       save();
       syncRibbon();
@@ -1984,7 +2072,13 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     save();
     syncRibbon();
   }
-  kMark.onclick = toggleMark;
+  // in a book the ribbon key marks the page; on the shelf it opens every book's bookmarks
+  kMark.onclick = () => {
+    if (!shelf) return toggleMark();
+    if (paneId === "lib" && shelfTab === "marks") return closePane();
+    shelfTab = "marks";
+    openPane("lib", buildShelf);
+  };
   rib.addEventListener("click", () => ribShown && toggleMark());
   /** The ribbon under a finger that keeps pushing a page aside (above): `r` of the way to where letting go changes
    *  it. On a page without a mark it comes down; on one that has a mark it goes up and away. */
@@ -1999,14 +2093,14 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   }
 
   // ---------- the dock grows into its panes ----------
-  let paneId: "" | "toc" | "set" | "quote" = "";
+  let paneId: "" | "toc" | "set" | "quote" | "lib" = "";
   let paneEl: HTMLElement | null = null;
   const panelH = new Spring(0, (v) => {
     panel.style.height = `${Math.max(0, v)}px`;
     cut.style.opacity = `${clamp(v / 40, 0, 1)}`;
   });
   const maxPane = () => Math.round(frame.clientHeight * 0.8) - 56;
-  function openPane(id: "toc" | "set" | "quote", build: () => HTMLElement) {
+  function openPane(id: "toc" | "set" | "quote" | "lib", build: () => HTMLElement) {
     hideSel();
     showDock(true);
     const old = paneEl;
@@ -2020,9 +2114,9 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     paneEl = el;
     paneId = id;
     [kToc, kAa].forEach((k) => k.classList.remove("on"));
-    (id === "toc" ? kToc : id === "set" ? kAa : null)?.classList.add("on");
-    barT.textContent = id === "toc" ? t().contents : id === "set" ? t().settings : t().share;
-    barS.textContent = book?.title ?? "";
+    (id === "toc" || id === "lib" ? kToc : id === "set" ? kAa : null)?.classList.add("on");
+    fBarT.set(id === "toc" ? t().contents : id === "lib" ? t().library : id === "set" ? t().settings : t().share);
+    fBarS.set(shelf ? shelfSub : (book?.title ?? ""));
     lastBar = "";
     // the old pane fades as the new one rises into the space the panel is growing to
     if (old) {
@@ -2066,9 +2160,22 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     lastBar = "";
     updateBar();
   }
-  kToc.onclick = () => (paneId === "toc" ? closePane() : openPane("toc", buildToc));
+  // the burger and the bar's own words open what the screen holds: a book's contents, or the shelf's
+  const openList = () => (shelf ? openPane("lib", buildShelf) : openPane("toc", buildToc));
+  kToc.onclick = () => (paneId === "toc" || paneId === "lib" ? closePane() : openList());
   kAa.onclick = () => (paneId === "set" ? closePane() : openPane("set", buildSettings));
-  mid.onclick = () => (paneId ? closePane() : openPane("toc", buildToc));
+  mid.onclick = () => (paneId ? closePane() : openList());
+  // on the shelf, a tap outside an open pane folds it back, as a tap on the page does in a book
+  lib.addEventListener(
+    "click",
+    (e) => {
+      if (!paneId) return;
+      e.stopPropagation();
+      e.preventDefault();
+      closePane();
+    },
+    true,
+  );
 
   // pull the panel down, or slide it to the right, to fold it back into the bar
   {
@@ -2173,7 +2280,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       if (tocTab === "toc") {
         const mapAt = b.units.find((u) => u.blocks.some((x) => x.k === "img" && x.map));
         if (mapAt) {
-          const r = h("button", "row", `<span class="k"></span><span class="tt">${t().map}</span>`);
+          const r = h("button", "row", `<span class="k"></span><span class="tt">${tb().map}</span>`);
           r.onclick = () => {
             closePane();
             const go2 = () => {
@@ -2194,64 +2301,147 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
         let grp = "";
         b.units.forEach((u) => {
           if (u.group !== grp) {
-            if (u.group === "lay") list.appendChild(h("div", "toc-g", t().lay));
+            if (u.group === "lay") list.appendChild(h("div", "toc-g", tb().lay));
             grp = u.group;
           }
           const k = /^c\d+$/.test(u.id) ? u.id.slice(1) : /^p\d+$/.test(u.id) ? ["I", "II", "III", "IV"][+u.id.slice(1) - 1] : "";
-          const r = h("button", `row${unit?.id === u.id ? " now" : ""}`, `<span class="k">${k}</span><span class="tt">${u.id === FRONT ? t().front : u.title}</span>${unit?.id === u.id ? '<i class="dot"></i>' : ""}`);
+          const r = h("button", `row${unit?.id === u.id ? " now" : ""}`, `<span class="k">${k}</span><span class="tt">${u.id === FRONT ? tb().front : u.title}</span>${unit?.id === u.id ? '<i class="dot"></i>' : ""}`);
           r.onclick = () => jumpTo(u, null);
           list.appendChild(r);
         });
       } else if (tocTab === "marks") {
-        const ms = store.marks.filter((m) => m.book === b.id).sort((x, y) => order(x.u, x.i) - order(y.u, y.i));
-        if (!ms.length) list.appendChild(h("div", "empty", `${ICON.ribbon}${t().noMarks}`));
-        for (const m of ms) {
-          const u = b.units.find((x) => x.id === m.u);
-          if (!u) continue;
-          const bl = u.blocks.find((x) => x.i === m.i);
-          const snip = (bl?.html ?? "").replace(/<[^>]+>/g, " ").slice(0, 110);
-          const r = h("div", "row", `<span class="k" style="color:var(--accent)">${ICON.ribbon}</span><span class="tt">${snip}…<small>${u.kicker || u.title}</small></span>`);
-          const x = h("button", "x", ICON.x);
-          x.onclick = (e) => {
-            e.stopPropagation();
-            store.marks = store.marks.filter((q) => q.id !== m.id);
-            save();
-            syncRibbon();
-            haptic.select();
-            fill();
-          };
-          r.appendChild(x);
-          r.onclick = () => jumpTo(u, m.i);
-          list.appendChild(r);
-        }
-      } else {
-        const hs = store.highs.filter((m) => m.book === b.id && m.lang === b.lang).sort((x, y) => order(x.u, x.a.i) - order(y.u, y.a.i));
-        if (!hs.length) list.appendChild(h("div", "empty", `${ICON.hi.replace('width="16" height="16"', 'width="22" height="22"')}${t().noHighs}`));
-        for (const m of hs) {
-          const u = b.units.find((x) => x.id === m.u);
-          if (!u) continue;
-          const r = h("div", "row q", `<span class="tt">${esc(m.text.slice(0, 160))}${m.text.length > 160 ? "…" : ""}<small>${u.kicker || u.title}</small></span>`);
-          const s = h("button", "x", ICON.qt);
-          s.onclick = (e) => {
-            e.stopPropagation();
-            openQuote(m.text, u);
-          };
-          const x = h("button", "x", ICON.x);
-          x.onclick = (e) => {
-            e.stopPropagation();
-            removeHigh(m.id);
-            fill();
-          };
-          r.append(s, x);
-          r.onclick = () => jumpTo(u, m.a.i);
-          list.appendChild(r);
-        }
-      }
+        if (!markRows(list, b, jumpTo, fill)) list.appendChild(h("div", "empty", `${ICON.ribbon}${t().noMarks}`));
+      } else if (!highRows(list, b, jumpTo, fill, true)) list.appendChild(h("div", "empty", `${ICON.hi.replace('width="16" height="16"', 'width="22" height="22"')}${t().noHighs}`));
     };
     fill();
     return el;
   }
-  const order = (u: string, i: number) => (book ? book.units.findIndex((x) => x.id === u) * 10000 + i : 0);
+  const order = (b: Book, u: string, i: number) => b.units.findIndex((x) => x.id === u) * 10000 + i;
+  /** An edition's bookmarks as rows in `list`, in the book's order; a tap goes to one (`to`), its x takes it away.
+   *  Says how many there were. */
+  function markRows(list: HTMLElement, b: Book, to: (u: Unit, i: number) => void, again: () => void): number {
+    const ms = store.marks.filter((m) => m.book === b.id && m.lang === b.lang).sort((x, y) => order(b, x.u, x.i) - order(b, y.u, y.i));
+    let n = 0;
+    for (const m of ms) {
+      const u = b.units.find((x) => x.id === m.u);
+      if (!u) continue;
+      n++;
+      const bl = u.blocks.find((x) => x.i === m.i);
+      const snip = (bl?.html ?? "").replace(/<[^>]+>/g, " ").slice(0, 110);
+      const r = h("div", "row", `<span class="k rib">${ICON.ribbon}</span><span class="tt" lang="${b.lang}">${snip}…<small>${u.kicker || u.title}</small></span>`);
+      const x = h("button", "x", ICON.x);
+      x.setAttribute("aria-label", t().remove);
+      x.onclick = (e) => {
+        e.stopPropagation();
+        store.marks = store.marks.filter((q) => q.id !== m.id);
+        save();
+        syncRibbon();
+        haptic.select();
+        again();
+      };
+      r.appendChild(x);
+      r.onclick = () => to(u, m.i);
+      list.appendChild(r);
+    }
+    return n;
+  }
+  /** An edition's highlights, the same way; `share` adds the key that makes one a picture (in the book it is from). */
+  function highRows(list: HTMLElement, b: Book, to: (u: Unit, i: number) => void, again: () => void, share: boolean): number {
+    const hs = store.highs.filter((m) => m.book === b.id && m.lang === b.lang).sort((x, y) => order(b, x.u, x.a.i) - order(b, y.u, y.a.i));
+    let n = 0;
+    for (const m of hs) {
+      const u = b.units.find((x) => x.id === m.u);
+      if (!u) continue;
+      n++;
+      const r = h("div", "row q", `<span class="tt" lang="${b.lang}">${esc(m.text.slice(0, 160))}${m.text.length > 160 ? "…" : ""}<small>${u.kicker || u.title}</small></span>`);
+      if (share) {
+        const q = h("button", "x", ICON.qt);
+        q.setAttribute("aria-label", t().quote);
+        q.onclick = (e) => {
+          e.stopPropagation();
+          openQuote(m.text, u);
+        };
+        r.appendChild(q);
+      }
+      const x = h("button", "x", ICON.x);
+      x.setAttribute("aria-label", t().remove);
+      x.onclick = (e) => {
+        e.stopPropagation();
+        removeHigh(m.id);
+        again();
+      };
+      r.appendChild(x);
+      r.onclick = () => to(u, m.a.i);
+      list.appendChild(r);
+    }
+    return n;
+  }
+
+  // ---------- the shelf's pane ----------
+  // What the burger opens on the shelf: every edition, and every bookmark and highlight kept in any of them, each
+  // under its book. A row opens the book there.
+  let shelfTab: "books" | "marks" | "highs" = "books";
+  function buildShelf(): HTMLElement {
+    const el = h("div", "pn");
+    el.appendChild(h("div", "pn-h", `<span class="pn-t">${t().library}</span>`));
+    const seg = segmented(
+      [
+        { v: "books", html: t().shelfBooks },
+        { v: "marks", html: t().marks },
+        { v: "highs", html: t().highs },
+      ],
+      shelfTab,
+      (v) => {
+        shelfTab = v as typeof shelfTab;
+        fill();
+        cascade(Array.from(list.children), 0, 30);
+      },
+    );
+    seg.el.dataset.place = "1";
+    seg.el.addEventListener("place", () => requestAnimationFrame(seg.place));
+    el.appendChild(seg.el);
+    const list = h("div", "toc sc");
+    el.appendChild(list);
+    const eds = langs.flatMap((l) => ids.map((id) => data.books.find((b) => b.id === id && b.lang === l)).filter((b): b is Book => !!b));
+    // a book opens from its own place on the shelf when that is in sight, and slides in when it is not
+    const open = (b: Book, to?: { u: string; i: number }) => {
+      const cardEl = lib.querySelector<HTMLElement>(`.lib-card[data-book="${b.id}"][data-lang="${b.lang}"]`);
+      const r = cardEl?.getBoundingClientRect();
+      const fr = frame.getBoundingClientRect();
+      const seen = !!r && r.top >= fr.top && r.bottom <= fr.bottom;
+      openBook(edKey(b), false, seen ? cardEl! : undefined, to);
+    };
+    const fill = () => {
+      list.innerHTML = "";
+      list.scrollTop = 0;
+      if (shelfTab === "books") {
+        for (const l of langs) {
+          list.appendChild(h("div", "toc-g", t().langs[l]));
+          eds.filter((b) => b.lang === l).forEach((b) => {
+            const pos = store.pos[edKey(b)];
+            const u = pos ? b.units.find((x) => x.id === pos.u) : undefined;
+            const where = u ? `${Math.round((b.units.indexOf(u) / b.units.length) * 100)}% · ${u.kicker || u.title}` : b.author;
+            const r = h("button", "row", `<span class="k">${["I", "II", "III"][ids.indexOf(b.id)]}</span><span class="tt" lang="${b.lang}">${b.title}<small>${where}</small></span>`);
+            r.onclick = () => open(b);
+            list.appendChild(r);
+          });
+        }
+        return;
+      }
+      let n = 0;
+      for (const b of eds) {
+        const group = h("div", "toc-g", `${b.title} · ${t().langs[b.lang]}`);
+        list.appendChild(group);
+        const to = (u: Unit, i: number) => open(b, { u: u.id, i });
+        const k = shelfTab === "marks" ? markRows(list, b, to, fill) : highRows(list, b, to, fill, false);
+        if (!k) group.remove();
+        n += k;
+      }
+      if (!n) list.appendChild(h("div", "empty", shelfTab === "marks" ? `${ICON.ribbon}${t().noMarks}` : `${ICON.hi.replace('width="16" height="16"', 'width="22" height="22"')}${t().noHighs}`));
+    };
+    fill();
+    return el;
+  }
   const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 
   // ---------- settings ----------
@@ -2260,6 +2450,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   let held: Pos | null = null;
   let heldT = 0;
   const retype = (apply: () => void) => {
+    if (shelf) return apply();
     snapSoon();
     const a = (held ??= capture());
     clearTimeout(heldT);
@@ -2346,6 +2537,10 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       haptic.select();
       S.face = f;
       placeUl();
+      if (shelf) {
+        root.dataset.face = f;
+        return save();
+      }
       // the words dip, change face and come back, with the line you are on held still
       page.classList.add("swap");
       setTimeout(() => {
@@ -2363,7 +2558,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     el.appendChild(r2);
 
     // spacing
-    const r3 = h("div", "pn-col");
+    const r3 = h("div", "pn-row");
     const lead = segmented(
       [0, 1, 2].map((n) => ({ v: `${n}`, html: ICON.lead(n) })),
       `${S.lead}`,
@@ -2416,19 +2611,6 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     });
     r4.append(th4);
 
-    // language
-    const r5 = h("div", "pn-col");
-    const lang = segmented(
-      [
-        { v: "en", html: "English" },
-        { v: "es", html: "Español" },
-      ],
-      S.lang,
-      (v) => setLang(v as Lang),
-    );
-    lang.el.dataset.place = "1";
-    lang.el.addEventListener("place", () => requestAnimationFrame(lang.place));
-    r5.append(h("div", "pn-lab", t().lang), lang.el);
     // popular quotes (popular.ts): the wiggly line under what most readers saved, drawn or not (Marcos, 3 Dec:
     // "Have under settings a way to disable popular quotes (on by default)")
     const r7 = h("div", "pn-row onoff");
@@ -2441,39 +2623,11 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
         staleSnaps();
       }),
     );
-    // the sheet, top to bottom: size, face, page; then how it reads, spacing beside language, and popular quotes
-    const two = h("div", "pn-row two");
-    two.append(r3, r5);
-    el.append(r4, r6, two, r7);
+    // the sheet, top to bottom: size, face, page; then popular quotes, above how it reads (Marcos, 4 Dec: "The
+    // popular quotes put them above the scroll options"), and spacing. No language here: the app speaks the
+    // device's, and a book's language is the edition picked on the shelf.
+    el.append(r4, r7, r6, r3);
     return wrap;
-  }
-
-  function setLang(l: Lang) {
-    if (S.lang === l) return;
-    S.lang = l;
-    S.said = true;
-    document.documentElement.lang = l;
-    save();
-    renderLibrary();
-    if (!book || !unit) return;
-    const a = capture();
-    const id = unit.id;
-    page.classList.add("swap");
-    setTimeout(() => {
-      book = bookOf(book!.id, l);
-      unit = book.units.find((u) => u.id === id) ?? book.units[0];
-      renderUnit(unit);
-      relayout(a);
-      requestAnimationFrame(() => {
-        relayout(a);
-        page.classList.remove("swap");
-        updateBar();
-        syncRibbon(true);
-      });
-      if (paneId === "set") {
-        barT.textContent = t().settings;
-      }
-    }, 160);
   }
 
   // ---------- selection: highlight, quote, copy ----------
@@ -3269,7 +3423,8 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   cleanups.push(() => grainUrl && URL.revokeObjectURL(grainUrl));
   renderLibrary();
   readX.jump(1);
-  if (store.open && ids.includes(store.open)) openBook(store.open, true);
+  atShelf(true);
+  if (store.open && edOf(store.open)) openBook(store.open, true);
   window.setTimeout(warmShelf, 400);
 
   return () => {
