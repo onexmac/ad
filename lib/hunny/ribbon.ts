@@ -3,33 +3,60 @@
 // before"; and: "plain orange good, no showdown good"). No shade, no sheen, no darker back: the depth is all in how
 // it moves.
 //
-// It is one strip cut into a few lengths, each hinged to the one above (nested elements, each turned about its own
-// top edge; hunny.css gives the strip its perspective). It lies behind the top edge and is fed over it: what has come
-// over leans out toward the reader, drooping more the longer it gets, as cloth does. Let fall, the rest pays out and
-// every length swings down on its own spring, the lower ones slower, so a wave runs down it; it lands on the page (a
-// length cannot swing into the paper: it bounces off it a little) and sways to rest. Taken back, it lifts off the
-// page and is drawn up over the edge.
+// It is kept rolled up behind the top edge, and it unrolls down the page (Marcos, 3 Dec: "I wish it sort of uncurl
+// itself into the page, not just drop"). It is one strip cut into short lengths, each hinged to the one above (nested
+// elements, each turned about its own top edge; hunny.css gives the strip its perspective). Rolled, every joint is
+// bent, tighter toward the foot, which is the roll's heart. Unrolling is a front that runs down the strip from the
+// edge: a joint the front has passed opens flat on its own spring, so the roll comes over the edge, runs down the
+// page laying the cloth behind it and getting smaller, and the foot turns over last and lands (a joint cannot open
+// past flat, into the paper: it bounces off it a little). Taken back, it rolls up from the foot and goes over the edge.
 
-const N = 6; // lengths
-const H = 8; // px each: hunny.css's .rb
-const L = N * H;
-const LEAN = 64; // degrees out from the page, where the strip comes over the edge
-const HELD = 0.62; // how much of it a finger can draw over before it is let fall
+const UNIT = 4; // px, a length of the strip: hunny.css's .rb
+const FOOT = 8; // px, the last one, with the V cut out of it: .rb.foot
+const N = 11; // ten lengths and the foot
+const L = (N - 1) * UNIT + FOOT;
+const LEN = Array.from({ length: N }, (_, i) => (i === N - 1 ? FOOT : UNIT));
+const AT = LEN.map((_, i) => i * UNIT); // where each length starts, along the strip
+const CORE = 3.4; // px: the roll's radius at its heart
+const PLY = 2.2; // how fast the roll thickens with what is wound on it: what makes it shrink as it pays out
+const EYE = 52; // px: hunny.css's perspective on .hb-rib. Close, so the roll stands wider than the strip it lays: all that shows it is a roll, in one flat colour
+const PEEK = 0.26; // of a finger's push: the roll coming over the edge, before any of it unrolls
+const HELD = 0.5; // how much of the strip a finger can unroll, or roll back up, before letting go does the rest
 const RAD = Math.PI / 180;
+const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
+/** Each joint's bend while it is rolled, in degrees: a length over the roll's radius there. */
+const CURL = AT.map((s, i) => Math.min(100, (i === N - 1 ? (UNIT + FOOT) / 2 : UNIT) / Math.sqrt(CORE * CORE + ((L - s) * PLY) / Math.PI) / RAD));
+
+/** How far below its top the strip shows, in px on the screen, with these bends and the eye level with `eye` px
+ *  down it. */
+function low(b: number[], eye: number) {
+  let y = 0;
+  let z = 0;
+  let at = 0;
+  let most = 0;
+  for (let i = 0; i < N; i++) {
+    at += b[i] * RAD;
+    y += LEN[i] * Math.cos(at);
+    z += LEN[i] * Math.sin(at);
+    most = Math.max(most, eye + ((y - eye) * EYE) / (EYE - Math.min(z, EYE - 1)));
+  }
+  return most;
+}
+const HIDE = low(CURL, 0) + 2; // px up, behind the edge, where the whole roll is out of sight
 
 export class Ribbon {
   /** Is it hanging (or on its way to)? */
   on = false;
   private segs: HTMLElement[] = [];
-  private a = new Array<number>(N).fill(0); // each length's angle out from the page, degrees
+  private b = CURL.slice(); // each joint's bend, degrees: flat at 0
   private v = new Array<number>(N).fill(0);
-  private feed = 0; // how much of the strip is over the edge, 0 to 1
-  private feedV = 0;
-  private feedTo = 0;
-  private lean = 0; // how much of LEAN the part over the edge is asked to keep
+  private u = 0; // how much of the strip is unrolled, px from the edge
+  private uV = 0;
+  private lift = 1; // how far behind the edge the roll still is, 1 to 0
+  private liftV = 0;
   private sway = 0; // a little swing across, degrees
   private swayV = 0;
-  private held = false; // a finger has it: the feed is the finger's
+  private held = false; // a finger has it: the roll is where the finger puts it
   private raf = 0;
   private last = 0;
   private flip = 1;
@@ -49,51 +76,55 @@ export class Ribbon {
     this.paint();
   }
 
-  /** Under a finger that keeps pushing: `r` (0 to 1) of the way to where letting go changes it. Not hanging, it
-   *  comes over the edge, leaning out; hanging, it lifts off the page and starts back up. */
+  /** Under a finger that keeps pushing: `r` (0 to 1) of the way to where letting go changes it. Not hanging, the
+   *  roll comes over the edge and starts down the page; hanging, it rolls up from the foot. */
   pull(r: number) {
     this.held = true;
-    this.feed = this.feedTo = this.on ? 1 - r * (1 - HELD) : r * HELD;
-    this.feedV = 0;
-    this.lean = this.on ? Math.min(1, r * 1.6) : r > 0 ? 1 : 0;
+    if (this.on) {
+      this.lift = 0;
+      this.u = L * (1 - r * HELD);
+    } else {
+      this.lift = 1 - clamp01(r / PEEK);
+      this.u = L * HELD * clamp01((r - PEEK) / (1 - PEEK));
+    }
+    this.uV = this.liftV = 0;
     this.run();
   }
 
-  /** Let it fall to hang (true), or take it back over the edge (false). */
+  /** Let it unroll to hang (true), or roll it up and take it back over the edge (false). */
   show(on: boolean, instant = false) {
-    const from = this.feed;
     this.on = on;
     this.held = false;
-    this.feedTo = on ? 1 : 0;
-    this.lean = on ? 0 : 1;
-    if (instant || this.still()) {
-      cancelAnimationFrame(this.raf);
-      this.raf = 0;
-      this.feed = this.feedTo;
-      this.feedV = this.sway = this.swayV = 0;
-      this.a.fill(0);
-      this.v.fill(0);
-      return this.paint();
-    }
-    if (on) {
-      // dropped from behind the edge with nothing in hand: it comes over leaning, as if tossed
-      if (from < 0.02) this.a.fill(LEAN);
+    if (instant || this.still()) return this.rest();
+    if (on && this.u < L) {
+      // let go: a little push, and a swing across as it runs
+      this.uV = Math.max(this.uV, 70);
       this.flip = -this.flip;
-      this.swayV += this.flip * 70;
+      this.swayV += this.flip * 46;
     }
     this.run();
   }
 
-  /** Each length's rest, for where the strip is: straight while it is still behind the edge, leaning once over it,
-   *  less the further down the strip it is. */
+  /** Where it ends up, at once. */
+  private rest() {
+    cancelAnimationFrame(this.raf);
+    this.raf = 0;
+    this.u = this.on ? L : 0;
+    this.lift = this.on ? 0 : 1;
+    this.uV = this.liftV = this.sway = this.swayV = 0;
+    for (let i = 0; i < N; i++) this.b[i] = this.target(i);
+    this.v.fill(0);
+    this.paint();
+  }
+
+  /** A joint's rest: rolled while the front is above it, flat once the front has run its length. */
   private target(i: number) {
-    const out = Math.min(1, Math.max(0, ((i + 1) * H - (1 - this.feed) * L) / H));
-    return this.lean * LEAN * out * (1 - 0.55 * (i / (N - 1)));
+    return CURL[i] * clamp01((AT[i] - this.u) / LEN[i] + 1);
   }
 
   private run() {
     if (this.still()) {
-      for (let i = 0; i < N; i++) this.a[i] = this.target(i);
+      for (let i = 0; i < N; i++) this.b[i] = this.target(i);
       return this.paint();
     }
     if (this.raf) return;
@@ -106,56 +137,64 @@ export class Ribbon {
         const s = Math.min(1 / 240, dt);
         dt -= s;
         if (!this.held) {
-          // paying out is a fall; drawing back up is a pull
-          const k = this.feedTo ? 150 : 420;
-          const c = this.feedTo ? 21 : 36;
-          this.feedV += (-k * (this.feed - this.feedTo) - c * this.feedV) * s;
-          this.feed += this.feedV * s;
+          let liftTo = 0;
+          if (this.on) {
+            // unrolling is a fall: once it is over the edge the roll runs down the page, gathering speed
+            if (this.lift < 0.45 && this.u < L) {
+              this.uV += (440 - 1.2 * this.uV) * s;
+              this.u = Math.min(L, this.u + this.uV * s);
+              if (this.u >= L) this.uV = 0;
+            }
+          } else {
+            // rolling it back up is a pull; with all of it wound, it goes over the edge
+            this.uV += (-330 * this.u - 34 * this.uV) * s;
+            this.u = Math.max(0, this.u + this.uV * s);
+            if (this.u < UNIT) liftTo = 1;
+          }
+          this.liftV += (-520 * (this.lift - liftTo) - 44 * this.liftV) * s;
+          this.lift += this.liftV * s;
         }
         for (let i = 0; i < N; i++) {
-          // the lower a length, the slower it answers: the wave down the cloth
-          const k = 210 - 26 * i;
-          const c = 2 * 0.3 * Math.sqrt(k);
-          this.v[i] += (-k * (this.a[i] - this.target(i)) - c * this.v[i]) * s;
-          this.a[i] += this.v[i] * s;
+          // the lower a joint, the slower it answers: the foot is the last to turn over
+          const k = 1500 - 110 * i;
+          const c = 2 * (0.4 + 0.03 * i) * Math.sqrt(k);
+          this.v[i] += (-k * (this.b[i] - this.target(i)) - c * this.v[i]) * s;
+          this.b[i] += this.v[i] * s;
           // the page is in the way
-          if (this.a[i] < 0) {
-            this.a[i] = 0;
-            this.v[i] = -this.v[i] * 0.35;
+          if (this.b[i] < 0) {
+            this.b[i] = 0;
+            this.v[i] = -this.v[i] * 0.14;
           }
         }
         this.swayV += (-80 * this.sway - 5 * this.swayV) * s;
         this.sway += this.swayV * s;
       }
-      if (Math.abs(this.feed - this.feedTo) > 0.002 || Math.abs(this.feedV) > 0.02 || Math.abs(this.sway) > 0.05 || Math.abs(this.swayV) > 0.5) busy = true;
-      for (let i = 0; i < N; i++) if (Math.abs(this.a[i] - this.target(i)) > 0.08 || Math.abs(this.v[i]) > 1) busy = true;
-      if (!busy) {
-        this.feed = this.feedTo;
-        this.feedV = this.sway = this.swayV = 0;
-        for (let i = 0; i < N; i++) {
-          this.a[i] = this.target(i);
-          this.v[i] = 0;
-        }
-      }
-      this.paint();
-      this.raf = busy ? requestAnimationFrame(tick) : 0;
+      const uTo = this.on ? L : 0;
+      const liftTo = this.on ? 0 : 1;
+      if (!this.held && (Math.abs(this.u - uTo) > 0.05 || Math.abs(this.lift - liftTo) > 0.004 || Math.abs(this.liftV) > 0.02)) busy = true;
+      if (Math.abs(this.sway) > 0.05 || Math.abs(this.swayV) > 0.5) busy = true;
+      for (let i = 0; i < N; i++) if (Math.abs(this.b[i] - this.target(i)) > 0.08 || Math.abs(this.v[i]) > 1) busy = true;
+      if (busy) {
+        this.paint();
+        this.raf = requestAnimationFrame(tick);
+      } else this.rest();
     };
     this.raf = requestAnimationFrame(tick);
   }
 
   private paint() {
-    const f = Math.min(1.02, Math.max(0, this.feed));
-    this.el.style.visibility = f <= 0.001 ? "hidden" : "visible";
+    const up = clamp01(this.lift);
+    this.el.style.visibility = up >= 0.995 ? "hidden" : "visible";
+    // the eye stays level with the roll, so the roll swells where it is instead of sliding down the page
+    this.el.style.perspectiveOrigin = `50% ${(this.u - up * HIDE).toFixed(1)}px`;
     this.segs.forEach((s, i) => {
-      const bend = `rotateX(${(this.a[i] - (i ? this.a[i - 1] : 0)).toFixed(2)}deg)`;
-      s.style.transform = i ? bend : `translate3d(0,${(-(1 - f) * L).toFixed(2)}px,0) rotateZ(${this.sway.toFixed(2)}deg) ${bend}`;
+      const bend = `rotateX(${this.b[i].toFixed(2)}deg)`;
+      s.style.transform = i ? bend : `translate3d(0,${(-up * HIDE).toFixed(2)}px,0) rotateZ(${this.sway.toFixed(2)}deg) ${bend}`;
     });
   }
 
-  /** How far below the top edge the strip's foot shows, in px, as it is drawn now (for whoever inspects it). */
+  /** How far below the top edge the strip shows, in px, as it is drawn now (for whoever inspects it). */
   get reach() {
-    let y = -(1 - Math.min(1, Math.max(0, this.feed))) * L;
-    for (let i = 0; i < N; i++) y += H * Math.cos(this.a[i] * RAD);
-    return y;
+    return Math.max(0, low(this.b, this.u) - clamp01(this.lift) * HIDE);
   }
 }

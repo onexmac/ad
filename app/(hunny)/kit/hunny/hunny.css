@@ -21,6 +21,9 @@ html, body { margin: 0; height: 100%; background: #000; overscroll-behavior: non
 body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
 
 .hb {
+  /* Bodoni Moda at its text cut: every rule that sets it asks for a low optical size, where the thin strokes hold
+     about a pixel at the size it is set (Marcos, 3 Dec: "I like the title typography but sadly it's waaay too thin").
+     The page's snapshot (lib/hunny/snap.ts) reads the same setting. */
   --display: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
   --ui: "Inter", system-ui, -apple-system, sans-serif;
   --face: "Newsreader", Georgia, serif;
@@ -127,7 +130,7 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 .bk-plate { flex: 1; min-width: 0; margin: 6.5cqi 6.5cqi 6.5cqi 13.5cqi; padding: 7cqi 5cqi 6cqi; border: 1px solid color-mix(in srgb, var(--foil) 62%, transparent); border-radius: 1px; display: flex; flex-direction: column; align-items: center; text-align: center; }
 .lib-art { display: flex; align-items: center; justify-content: center; height: 40cqi; flex: none; }
 .lib-art .ink { height: 100%; width: auto; max-width: 100%; background: linear-gradient(160deg, var(--foil-hi), var(--foil) 45%, var(--foil-lo) 70%, var(--foil-hi)); }
-.lib-title { font: 600 11.2cqi/1.02 var(--display); letter-spacing: .012em; text-transform: uppercase; margin: auto 0 0; padding-top: 5cqi; font-variation-settings: "opsz" 14; text-wrap: balance; overflow-wrap: normal; hyphens: none;
+.lib-title { font: 600 11.2cqi/1.02 var(--display); letter-spacing: .012em; text-transform: uppercase; margin: auto 0 0; padding-top: 5cqi; font-variation-settings: "opsz" 8; text-wrap: balance; overflow-wrap: normal; hyphens: none;
   color: var(--foil); background: linear-gradient(168deg, var(--foil-hi), var(--foil) 38%, var(--foil-lo) 62%, var(--foil-hi) 88%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 .6px 0 rgba(0, 0, 0, .3)); }
 .lib-sub { font: italic 400 6.6cqi/1.25 var(--serif); color: color-mix(in srgb, var(--foil) 86%, transparent); margin: 4cqi 0 0; text-wrap: balance; }
 .lib-by { margin: auto 0 0; padding-top: 5cqi; font: 600 4.5cqi/1.2 var(--ui); letter-spacing: .16em; text-transform: uppercase; color: var(--foil); white-space: nowrap; }
@@ -183,14 +186,14 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 /* a chapter opens ranged left: its kicker in small capitals, its title in the book's colour, then the words */
 .pg-head { margin: 0 0 1.7em; }
 .pg-kicker { font: 500 .66em/1 var(--face); letter-spacing: .2em; text-transform: uppercase; color: var(--ink); margin: 0 0 1.4em; }
-.pg-title { font: 500 1.7em/1.08 var(--display); text-transform: uppercase; color: var(--accent); margin: 0; max-width: 12em; text-wrap: balance; letter-spacing: .012em; font-variation-settings: "opsz" 40; }
+.pg-title { font: 500 1.7em/1.08 var(--display); text-transform: uppercase; color: var(--accent); margin: 0; max-width: 12em; text-wrap: balance; letter-spacing: .008em; font-variation-settings: "opsz" 9; }
 /* a book's front pages (reader.ts, buildFront): each a leaf the height of a page of words */
 .leaf { box-sizing: border-box; min-height: var(--page-h, 70vh); display: flex; flex-direction: column; align-items: center; text-align: center; }
 .leaf + .leaf { margin-top: 72px; }
 .leaf.half { justify-content: center; padding-bottom: 22%; }
 .lf-half { font: 500 .74em/1.5 var(--face); letter-spacing: .3em; text-transform: uppercase; text-wrap: balance; }
 .leaf.tp { justify-content: space-between; padding: 14% 0 5%; }
-.lf-title { font-size: 2.15em; max-width: 9em; margin: 0 auto; }
+.lf-title { font-size: 2.15em; max-width: 9em; margin: 0 auto; font-variation-settings: "opsz" 11; }
 .lf-sub { font: italic 400 1.05em/1.35 var(--face); margin: 1.1em 0 0; text-wrap: balance; }
 .lf-by { font: 500 .74em/1.5 var(--face); letter-spacing: .2em; text-transform: uppercase; margin: 3.2em 0 0; }
 .lf-by small { display: block; font: italic 400 1.15em/1.5 var(--face); letter-spacing: 0; text-transform: none; color: var(--mute); margin-bottom: .5em; }
@@ -213,12 +216,12 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 .pg-lead { font: 600 1em/1.45 var(--face); margin: 1.15em 0 0; text-wrap: pretty; }
 .pg-text p { margin: 0; text-indent: 1.3em; hyphens: auto; -webkit-hyphens: auto; text-align: left; }
 .pg-text p.first, .pg-text .hr + p, .pg-text .h + p, .pg-text .ill + p, .pg-text .v + p, .pg-text .q + p, .pg-text .n + p { text-indent: 0; }
-.pg-text p.first::first-letter { float: left; font-family: var(--display); font-size: 3.55em; line-height: .86; padding: .04em .09em 0 0; color: var(--accent); font-variation-settings: "opsz" 96; }
+.pg-text p.first::first-letter { float: left; font-family: var(--display); font-size: 3.55em; line-height: .86; padding: .04em .09em 0 0; color: var(--accent); font-variation-settings: "opsz" 20; }
 .pg-text .v { margin: 1em 0 1em 1.4em; font-style: italic; line-height: 1.5; }
 .pg-text .q { margin: 1.2em 0; text-align: center; font: 600 .74em/1.6 var(--ui); letter-spacing: .14em; text-transform: uppercase; }
 .pg-text .q strong { font-weight: 600; }
 .pg-text .n { margin: 1.4em 0; text-align: center; font-style: italic; color: var(--mute); }
-.pg-text .h { margin: 2.4em 0 1.1em; text-align: center; font: 400 1.22em/1.25 var(--display); font-variation-settings: "opsz" 36; text-wrap: balance; }
+.pg-text .h { margin: 2.4em 0 1.1em; text-align: center; font: 400 1.22em/1.25 var(--display); font-variation-settings: "opsz" 9; text-wrap: balance; }
 .pg-text .hr { height: 1.6em; margin: 1.2em 0; display: flex; justify-content: center; align-items: center; gap: .9em; }
 .pg-text .hr i { width: 3px; height: 3px; border-radius: 50%; background: var(--mute); }
 .pg-text mark { background: var(--hi); color: inherit; border-radius: 1px; padding: .14em 0; -webkit-box-decoration-break: clone; box-decoration-break: clone; cursor: pointer; transition: background .3s ease; }
@@ -239,7 +242,7 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 /* the end of a unit: what comes next */
 .pg-end { margin: 4em 0 0; padding: 2.2em 0 0; border-top: 1px solid var(--line); text-align: center; cursor: pointer; }
 .pg-end small { display: block; font: 600 10.5px/1 var(--ui); letter-spacing: .24em; text-transform: uppercase; color: var(--accent); }
-.pg-end b { display: block; font: 400 1.35em/1.2 var(--display); margin: .7em auto 0; max-width: 14em; text-wrap: balance; font-weight: 400; }
+.pg-end b { display: block; font: 400 1.35em/1.2 var(--display); font-variation-settings: "opsz" 9; margin: .7em auto 0; max-width: 14em; text-wrap: balance; font-weight: 400; }
 .pg-end span { display: block; margin-top: .5em; font: italic 400 .85em/1.4 var(--face); color: var(--mute); }
 .pg-end svg { margin: 1.4em auto 0; display: block; color: var(--accent); }
 
@@ -256,15 +259,19 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 /* ---------- the ribbon ---------- */
 /* The ribbon (lib/hunny/ribbon.ts): a strip of cloth in one flat colour, hanging from the top edge where the edge is
    straight: it starts a pixel past the frame's corner (28), and the page's margin is wide enough to hold it clear of
-   every word (42: 29 + 9 + 4). It is cut into six lengths, each hinged to the one above and turned in depth, so it
-   comes over the edge, falls and sways as cloth; the last has the V cut out of its foot. Nothing is laid on it: no
-   second part, no shade, no sheen, the same colour on its back (Marcos, 3 Dec: "plain orange good, no showdown
-   good"). */
-.hb-rib { position: absolute; top: 0; right: 29px; width: 9px; height: 48px; z-index: 6; cursor: pointer; perspective: 110px; perspective-origin: 50% 0; visibility: hidden; }
+   every word (42: 29 + 9 + 4). It is cut into ten short lengths and a foot, each hinged to the one above and turned
+   in depth, so it is kept rolled up behind the edge and unrolls down the page as cloth; the foot has the V cut out
+   of it. Nothing is laid on it: no second part, no shade, no sheen, the same colour on its back (Marcos, 3 Dec:
+   "plain orange good, no showdown good"). */
+.hb-rib { position: absolute; top: 0; right: 29px; width: 9px; height: 48px; z-index: 6; cursor: pointer; perspective: 52px; perspective-origin: 50% 0; visibility: hidden; }
 .hb-rib::after { content: ""; position: absolute; inset: 0 -24px -10px -4px; }
-.rb { position: absolute; left: 0; right: 0; top: calc(100% - .5px); height: 8.5px; background: var(--accent); transform-origin: 50% 0; transform-style: preserve-3d; }
+.rb { position: absolute; left: 0; right: 0; top: calc(100% - .5px); height: 4.5px; background: var(--accent); transform-origin: 50% 0; transform-style: preserve-3d; }
 .hb-rib > .rb { top: 0; }
-.rb.foot { clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 4.5px), 0 100%); }
+/* the V is drawn, not cut: a clip-path on a length turned in depth drops the whole length in Chromium once the ones above lie flat */
+.rb.foot { height: 8.5px; background:
+  linear-gradient(var(--accent), var(--accent)) 0 0 / 100% calc(100% - 4.5px) no-repeat,
+  linear-gradient(to bottom right, var(--accent) calc(50% - .08px), transparent calc(50% + .08px)) 0 100% / 50% 4.5px no-repeat,
+  linear-gradient(to bottom left, var(--accent) calc(50% - .08px), transparent calc(50% + .08px)) 100% 100% / 50% 4.5px no-repeat; }
 
 /* ---------- snap and pages ---------- */
 .snap-marks { position: absolute; inset: 0; pointer-events: none; }
@@ -321,7 +328,7 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 .key.on { background: color-mix(in srgb, var(--ink) 8%, transparent); }
 .key svg { display: block; }
 .bar-mid { flex: 1; min-width: 0; text-align: left; padding: 0 8px 0 12px; cursor: pointer; }
-.bar-t { font: 400 15px/1.2 var(--display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variation-settings: "opsz" 24; }
+.bar-t { font: 400 15px/1.2 var(--display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variation-settings: "opsz" 7; }
 .bar-s { font: 500 10px/1.5 var(--ui); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .bm-fill { fill: var(--accent); stroke: var(--accent); transition: clip-path .45s cubic-bezier(.22, 1, .36, 1); clip-path: inset(0 0 100% 0); }
 .key.marked .bm-fill { clip-path: inset(0 0 0 0); }
@@ -366,7 +373,7 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 .sw.on .ring { transform: scale(1); opacity: 1; }
 
 /* contents */
-.toc-book { font: 400 20px/1.15 var(--display); font-variation-settings: "opsz" 36; }
+.toc-book { font: 400 20px/1.15 var(--display); font-variation-settings: "opsz" 8; }
 /* the way back to the shelf: the cottage alone, a 44 px target that takes no more room in its row than the icon */
 .lnk { border: 0; background: none; color: var(--accent); width: 44px; height: 44px; margin: -12px -11px -12px 0; padding: 0; cursor: pointer; display: grid; place-items: center; }
 .toc { margin: 16px -20px 0; padding: 0 0 8px; }
