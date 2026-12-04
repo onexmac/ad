@@ -259,8 +259,8 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
    past the frame's corner (28), and the page's margin is wide enough to hold it clear of every word (42: 29 + 9 + 4). Its foot is a V cut out of that one piece (Marcos, 3 Dec: "still has that weird
    overlay": the old foot was a second, folding part, and its darker back showed on a phone). Nothing is laid on it:
    no second part, no shade, no sheen. */
-.hb-rib { position: absolute; top: 0; left: 29px; width: 9px; height: 46px; z-index: 6; cursor: pointer; transform: translate3d(0, -66px, 0); will-change: transform; }
-.hb-rib::after { content: ""; position: absolute; inset: 0 -4px -10px -24px; }
+.hb-rib { position: absolute; top: 0; right: 29px; width: 9px; height: 46px; z-index: 6; cursor: pointer; transform: translate3d(0, -66px, 0); will-change: transform; }
+.hb-rib::after { content: ""; position: absolute; inset: 0 -24px -10px -4px; }
 .hb-rib .body { position: absolute; left: 0; right: 0; top: -30px; bottom: 0; background: var(--accent); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 4.5px), 0 100%); }
 
 /* ---------- snap and pages ---------- */
