@@ -9,6 +9,7 @@
 
 import { FRONT, type Block, type Book, type Lang, type Unit } from "./book";
 import { rubber, Spring, SPRINGS, Tracker } from "./spring";
+import { Flap } from "./flap";
 import { renderQuote } from "./quote";
 import { foldAt, foldY, PageCurl, pulled, rgb, solveU, type Paper } from "./curl";
 import { paintPage, picturesReady, preloadPictures, warmPictures } from "./snap";
@@ -21,8 +22,10 @@ export type HunnyData = { books: Book[]; base: string; version?: string; changel
 type FaceId = "news" | "garamond" | "literata" | "inter";
 type ThemeId = "paper" | "hunny" | "wood" | "night";
 type Mode = "scroll" | "snap" | "pages";
-/** `picked`: the reading mode was chosen by hand. Until it is, the mode is the default, whatever was stored. */
-type Settings = { size: number; face: FaceId; lead: number; theme: ThemeId; lang: Lang; mode: Mode; picked?: 1 };
+/** `picked`: the reading mode was chosen by hand, and under which default (PICKED). Until it is, the mode is the
+ *  default, whatever was stored. */
+type Settings = { size: number; face: FaceId; lead: number; theme: ThemeId; lang: Lang; mode: Mode; picked?: number };
+const PICKED = 2; // 1: chosen while Snap was the default
 type Pos = { u: string; i: number; f: number };
 type Mark = { id: string; book: string; u: string; i: number; t: number };
 type High = { id: string; book: string; lang: Lang; u: string; a: { i: number; o: number }; b: { i: number; o: number }; text: string; t: number };
@@ -55,7 +58,7 @@ const T = {
     hunnySub: "with The Lay of Fangorn", hunnyBy: "M. Navarro · 2026", poohSub: "Decorations by E. H. Shepard", poohBy: "A. A. Milne · 1926",
     note: "Shepard's drawings and the map are from the 1926 edition.", changes: "Changes", close: "Close", asked: "Marcos", bug: "Marcos, a bug",
     mode: "Reading", mScroll: "Scroll", mSnap: "Snap", mPages: "Pages",
-    page: "Page", leftCh: "min left in the chapter", doneCh: "End of the chapter", front: "Title page", by: "by", where: "Where you are",
+    page: "Page", leftCh: (n: number) => `${n} min left`, doneCh: "End of the chapter", turnHint: "Swipe up\nto turn the page", front: "Title page", by: "by", where: "Where you are",
     firstPub: (y: string, who: string) => `First published in ${y} by ${who}`, toHer: "To Her",
     ded: ["Hand in hand we come", "Christopher Robin and I", "To lay this book in your lap.", "Say you’re surprised?", "Say you like it?", "Say it’s just what you wanted?", "Because it’s yours—", "Because we love you."],
   },
@@ -72,7 +75,7 @@ const T = {
     hunnySub: "con El Cantar de Fangorn", hunnyBy: "M. Navarro · 2026", poohSub: "Dibujos de E. H. Shepard", poohBy: "A. A. Milne · 1926",
     note: "Los dibujos de Shepard y el mapa son de la edición de 1926.", changes: "Cambios", close: "Cerrar", asked: "Marcos", bug: "Marcos, un bicho",
     mode: "Lectura", mScroll: "Continuo", mSnap: "Pantallas", mPages: "Páginas",
-    page: "Página", leftCh: "min para terminar el capítulo", doneCh: "Fin del capítulo", front: "Portada", by: "por", where: "Dónde vas",
+    page: "Página", leftCh: (n: number) => `faltan ${n} min`, doneCh: "Fin del capítulo", turnHint: "Deslizá hacia arriba\npara pasar la página", front: "Portada", by: "por", where: "Dónde vas",
     firstPub: (y: string, who: string) => `Publicado por primera vez en ${y} por ${who}`, toHer: "A Ella",
     ded: ["De la mano venimos", "Christopher Robin y yo", "a poner este libro en tu regazo.", "¿Dirás que te sorprende?", "¿Dirás que te gusta?", "¿Dirás que es justo lo que querías?", "Porque es tuyo—", "porque te queremos."],
   },
@@ -136,14 +139,15 @@ const haptic = { select: tick, complete: () => (tick(), setTimeout(tick, 90)) };
 
 function loadStore(): Store {
   const lang: Lang = (typeof navigator !== "undefined" && navigator.language?.startsWith("es")) ? "es" : "en";
-  const def: Store = { s: { size: 19, face: "news", lead: 1, theme: "paper", lang, mode: "snap" }, pos: {}, marks: [], highs: [] };
+  const def: Store = { s: { size: 19, face: "news", lead: 1, theme: "paper", lang, mode: "pages" }, pos: {}, marks: [], highs: [] };
   try {
     const raw = localStorage.getItem(KEY);
     if (!raw) return def;
     const st = JSON.parse(raw) as Store;
     const s = { ...def.s, ...st.s };
-    // Snap is where a reader starts. A "scroll" stored before that was never a choice, only the old default.
-    if (!s.picked) s.mode = def.s.mode;
+    // Pages is where a reader starts (Marcos, 4 Dec: "pagination by default"). A way of reading stored before that
+    // was chosen against another default, or never chosen: it starts over from this one, once.
+    if (s.picked !== PICKED) s.mode = def.s.mode;
     return { ...def, ...st, s };
   } catch {
     return def;
@@ -363,13 +367,15 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   kToc.setAttribute("aria-label", "Contents");
   kAa.setAttribute("aria-label", "Settings");
   kMark.setAttribute("aria-label", "Bookmark");
-  // Marcos, 3 Dec: "Move the bookmark icon next to the burger": Aa, the title, then the bookmark and the burger together
-  bar.append(kAa, mid, kMark, kToc);
+  // the title at the left, then the three keys together (Marcos, 4 Dec: "Mueve el título del footer hacia la
+  // izquierda y la Aa next to the bookmark"): Aa, the bookmark, the burger
+  bar.append(mid, kAa, kMark, kToc);
   dock.append(panel, cut, bar);
   const sel = h("div", "hb-sel");
   // how far through the chapter, as a short upright line at the page's lower right (Marcos, 3 Dec: "put it vertically
-  // on the page on the lower right"); tapped, it opens into the printed page and the time left in the chapter
-  const gauge = h("button", "hb-gauge", `<span class="gg-t"><span><b></b><small></small></span></span><span class="gg-bar"><i></i></span>`);
+  // on the page on the lower right"); it opens into a box with the printed page, the time left in the chapter and,
+  // on a book's first page, which way a page turns
+  const gauge = h("button", "hb-gauge", `<span class="gg-t"><span><b></b><small></small><em></em></span></span><span class="gg-bar"><i></i></span>`);
   gauge.type = "button";
   // for reading a colour token as the browser resolves it (the turning sheet's paper, curl.ts)
   const probe = h("i", "pg-probe");
@@ -380,6 +386,8 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   const ggText = gauge.querySelector(".gg-t") as HTMLElement;
   const ggPage = gauge.querySelector("b") as HTMLElement;
   const ggLeft = gauge.querySelector("small") as HTMLElement;
+  const ggTip = gauge.querySelector("em") as HTMLElement;
+  const ggIn = ggText.firstElementChild as HTMLElement;
 
   let book: Book | null = null;
   let unit: Unit | null = null;
@@ -504,6 +512,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   function closeBook(velocity = 0) {
     closePane();
     hideSel();
+    showGauge(false);
     store.open = undefined;
     save();
     renderLibrary();
@@ -810,6 +819,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     if (a) restore(a);
     else if (S.mode === "pages") setPage(pn);
     staleSnaps();
+    if (gaugeOpen) fillGauge(); // the column's margins may have moved: what the box needs of it follows
   }
   // Going to another way of reading and back must land where it began. A rest in Snap starts up to a screen above
   // the line a page began on, so reading the place off the screen at every change walked it back a page: while the
@@ -826,7 +836,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     snapOn = true;
     scroller.style.scrollSnapType = "";
     S.mode = m;
-    S.picked = 1;
+    S.picked = PICKED;
     root.dataset.mode = m;
     save();
     relayout(a);
@@ -849,7 +859,9 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   let tilt = 0.14; // the fold's lean at the start, in radians: the foot's corner nearer the finger lifts first
   // `under` and `back` are a turn across two chapters (edgeFlip): the picture lying beneath the sheet, and where the
   // turn began, to go back to if it is let fall
-  let flip: { dir: 1 | -1; from: number; to: number; key: string; commit?: boolean; under?: string; back?: { unit: Unit; pn: number } } | null = null;
+  // `as`: how far aside the column stood in the sheet's picture (the gauge's box was open), to come back from if the
+  // turn is let fall
+  let flip: { dir: 1 | -1; from: number; to: number; key: string; commit?: boolean; under?: string; back?: { unit: Unit; pn: number }; as?: number } | null = null;
   let keepSnaps: string[] = []; // the pictures a turn in hand is made of: not to be dropped with the rest
   let paper: Paper | null = null;
   let snapGen = 0;
@@ -906,8 +918,9 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     };
     return { paper: col("--bg"), back: col("--curl-back"), lit: col("--curl-lit"), dim: col("--curl-dim"), rim: col("--curl-rim"), cast: num("--curl-cast", 0.3), ghost: num("--curl-ghost", 0.1) };
   }
-  /** Page n as a picture on the sheet: painted now unless it is already there. */
-  function snapOf(n: number): string | null {
+  /** Page n as a picture on the sheet: painted now unless it is already there. `as`: with the column standing that
+   *  far aside, as the box has it (a picture for this one turn); otherwise where it rests, wherever it stands now. */
+  function snapOf(n: number, as = 0): string | null {
     if (!curl?.ok || !unit || !pg[n] || !scratch) return null;
     const bg = getComputedStyle(read).backgroundColor;
     if (bg !== snapBg) {
@@ -916,7 +929,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       snapGen++;
       curl.drop(keepSnaps);
     }
-    const key = `${unit.id}|${n}|${snapGen}`;
+    const key = `${unit.id}|${n}|${snapGen}${as ? `|${as}` : ""}`;
     if (curl.has(key)) return key;
     const sr = scroller.getBoundingClientRect();
     curl.size(scroller.clientWidth, scroller.clientHeight);
@@ -926,7 +939,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
         w: scroller.clientWidth,
         h: scroller.clientHeight,
         dpr: curl.dpr,
-        left: sr.left,
+        left: sr.left + asideX() - as,
         top: sr.top,
         colTop: pageTop(),
         // the browser keeps a scroll on whole device pixels: the page that is up says where it really is
@@ -996,18 +1009,24 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     if (S.mode !== "pages" || to < 0 || to >= pg.length || to === pn) return "";
     const from = pn;
     const dir = to > pn ? 1 : -1;
-    const key = curlOn() ? snapOf(dir > 0 ? pn : to) : null;
+    // forward, the sheet is this page as it stands, aside if the box has it so; back, the page before as it rests
+    const as = dir > 0 ? Math.round(asideX()) : 0;
+    const key = curlOn() ? snapOf(dir > 0 ? pn : to, as) : null;
     if (!key) {
+      showGauge(false);
       setPage(to);
       plainChange(dir);
       return "slid";
     }
     paper = paperOf();
-    flip = { dir, from, to, key };
+    flip = { dir, from, to, key, as };
     curl!.canvas.classList.add("on");
     // the sheet goes down and the page beneath it changes in the same frame
     flipS.jump(dir > 0 ? 0 : 1);
-    if (dir > 0) setPage(to);
+    if (dir > 0) {
+      lieFlat();
+      setPage(to);
+    } else showGauge(false); // the page being covered goes back to its place as the box shuts
     return "flip";
   }
   /** The turn at a chapter's edge (Marcos, 3 Dec: "When page turn the chapters don't need the slide function"): the
@@ -1022,8 +1041,10 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     if (!n || !here || S.mode !== "pages") return "";
     const from = pn;
     hideSel();
-    const left = curlOn() ? snapOf(pn) : null;
+    const as = Math.round(asideX());
+    const left = curlOn() ? snapOf(pn, as) : null;
     keepSnaps = left ? [left] : [];
+    lieFlat();
     showUnit(n, null, dir);
     let key = left;
     if (left && dir < 0) {
@@ -1036,7 +1057,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       return "slid";
     }
     paper = paperOf();
-    flip = { dir, from, to: pn, key, under: dir < 0 ? left! : undefined, back: { unit: here, pn: from } };
+    flip = { dir, from, to: pn, key, under: dir < 0 ? left! : undefined, back: { unit: here, pn: from }, as };
     curl!.canvas.classList.add("on");
     flipS.jump(dir > 0 ? 0 : 1);
     return "flip";
@@ -1051,6 +1072,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
         showUnit(f.back.unit, null, f.dir > 0 ? -1 : 0);
         if (pn !== f.back.pn) setPage(f.back.pn);
         clearSheet();
+        fromAside(f.as ?? 0);
         return;
       }
       clearSheet();
@@ -1059,6 +1081,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     if (f.dir > 0 && !f.commit) setPage(f.from);
     if (f.dir < 0 && f.commit) setPage(f.to);
     clearSheet();
+    if (f.dir > 0 && !f.commit) fromAside(f.as ?? 0);
     if (f.commit) turned(f.dir);
     else queueSnap();
   };
@@ -1182,9 +1205,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     const s = `${unit.kicker || book.title}|${unit.title}|${left}|${printedOf(unit, p)}`;
     if (s === lastBar) return;
     lastBar = s;
-    ggPage.textContent = `${t().page} ${printedOf(unit, p)}`;
-    ggLeft.textContent = unit.id === FRONT ? "" : p > 0.985 ? t().doneCh : `${left} ${t().leftCh}`;
-    if (gaugeOpen) gk.to(1, SPRINGS.lively); // the words changed under it: its width follows
+    fillGauge();
     if (paneId) return;
     barT.textContent = unit.title;
     const mins = unit.id === FRONT ? t().front : p > 0.985 ? t().end2 : `${left} ${t().left}`;
@@ -1286,25 +1307,100 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   cleanups.push(() => document.removeEventListener("visibilitychange", onVis));
 
   // ---------- the gauge opens into where you are ----------
+  // Tapped, or when a finger slides a page sideways (below), the line opens leftward into a box, on a spring with
+  // some life in it: the printed page and, greyed under it, the time left in the chapter, come up on flaps as the
+  // box's edge passes each letter's place. The box and the words are neighbours (Marcos, 4 Dec: "mind the status bar
+  // and the text"): it never lies over them. What it needs of the column's room it pushes aside, and it gives it
+  // back as it shuts.
+  const GG_GAP = 10; // between the box and the words
   let gaugeOpen = false;
   let gaugeT = 0;
-  const gk = new Spring(0, (k) => {
-    gauge.style.setProperty("--gk", clamp(k, 0, 1).toFixed(3));
-    ggText.style.width = `${(Math.max(0, k) * (ggText.firstElementChild as HTMLElement).offsetWidth).toFixed(1)}px`;
+  let ggTipOn = false;
+  let ggFull = 0; // the box's words at their full width
+  let ggPush = 0; // how far the box, fully open, reaches into the column
+  let flat = false; // a sheet has gone down over the column: the box no longer holds it aside
+  let fx: number | null = null; // a finger's own push on the column, while it is down
+  const fPage = new Flap(ggPage, stillPlease);
+  const fLeft = new Flap(ggLeft, stillPlease);
+  const fTip = new Flap(ggTip, stillPlease);
+  // the words stand still and the box's left edge draws back off them: a letter's place is in sight once it has
+  const uncovered = (c: HTMLElement) => c.offsetLeft >= -1;
+  function measureGauge() {
+    ggFull = ggIn.offsetWidth;
+    const chrome = gauge.offsetWidth - ggText.offsetWidth;
+    const right = read.clientWidth - gauge.offsetLeft - gauge.offsetWidth;
+    const edge = (scroller.clientWidth - page.offsetWidth) / 2 + (parseFloat(getComputedStyle(page).paddingRight) || 0);
+    ggPush = Math.max(0, ggFull + chrome + right + GG_GAP - edge);
+  }
+  /** Where the column stands, to the side of where it rests. */
+  const asideX = () => parseFloat(page.style.translate) || 0;
+  const boxPush = () => (flat || !ggFull ? 0 : (Math.max(0, gw.x) / ggFull) * ggPush);
+  // The column's place across the page is its own property (`translate`), so it never meets the transforms the
+  // turns and the chapter card write. A finger pushing left goes as far as it pushes or as the box needs, whichever
+  // is more; pushing right, it moves the column from where the box has it.
+  function paintAside() {
+    const b = boxPush();
+    const x = fx === null ? push.x - b : fx < 0 ? Math.min(fx, -b) : fx - b;
+    page.style.translate = Math.abs(x) > 0.05 ? `${x.toFixed(1)}px 0` : "";
+  }
+  const push = new Spring(0, paintAside); // what is left of a finger's push once it has let go
+  const gw = new Spring(0, (w) => {
+    ggText.style.width = `${Math.max(0, w).toFixed(1)}px`;
+    gauge.style.setProperty("--gk", clamp(ggFull ? w / ggFull : 0, 0, 1).toFixed(3));
+    paintAside();
   });
-  function showGauge(on: boolean) {
+  /** The box's words as they stand now; its width follows them. */
+  function fillGauge(opening = false) {
+    if (!unit || !book || !gaugeOpen) return;
+    const p = progress();
+    fPage.set(`${t().page} ${printedOf(unit, p)}`, uncovered);
+    fLeft.set(unit.id === FRONT ? "" : p > 0.985 ? t().doneCh : t().leftCh(minsLeft(p)), uncovered);
+    fTip.set(ggTipOn ? t().turnHint : "", uncovered);
+    measureGauge();
+    gw.to(ggFull, opening ? SPRINGS.box : SPRINGS.lively);
+  }
+  /** Open or shut the box. `tip`: with the line that says which way a page turns. `ms`: how long it stays (0: until
+   *  told). */
+  function showGauge(on: boolean, o: { tip?: boolean; ms?: number } = {}) {
     clearTimeout(gaugeT);
-    if (on === gaugeOpen) return;
+    const ms = o.ms ?? 5000;
+    if (on && ms) gaugeT = window.setTimeout(() => showGauge(false), ms);
+    if (on === gaugeOpen && (!on || !!o.tip === ggTipOn)) return;
+    const was = gaugeOpen;
     gaugeOpen = on;
+    ggTipOn = on && !!o.tip;
     gauge.setAttribute("aria-expanded", `${on}`);
-    gk.to(on ? 1 : 0, on ? SPRINGS.lively : SPRINGS.snappy);
-    if (on) gaugeT = window.setTimeout(() => showGauge(false), 5000);
+    if (on) {
+      flat = false;
+      return fillGauge(!was);
+    }
+    for (const f of [fPage, fLeft, fTip]) f.clear();
+    gw.to(0, SPRINGS.snappy, () => {
+      for (const f of [fPage, fLeft, fTip]) f.wipe();
+      flat = false;
+      paintAside();
+    });
+  }
+  /** A sheet is about to cover the column: it goes to where it rests at once, under the sheet, and the box shuts. */
+  function lieFlat() {
+    fx = null;
+    push.jump(0);
+    if (gaugeOpen || gw.x > 0) {
+      flat = true;
+      showGauge(false);
+    }
+    paintAside();
+  }
+  /** A sheet that showed the column standing aside has gone and left it where it rests: it comes back from there. */
+  function fromAside(x: number) {
+    if (!x) return;
+    flat = false;
+    push.jump(x + boxPush());
+    push.to(0, SPRINGS.snappy);
   }
   gauge.setAttribute("aria-label", t().where);
   gauge.onclick = () => {
     haptic.select();
-    lastBar = "";
-    updateBar();
     showGauge(!gaugeOpen);
   };
 
@@ -1389,19 +1485,25 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   // ---------- pages: the finger turns the page ----------
   // As a writing pad's (Marcos, 3 Dec: "Page turn gotta be vertical"): drawn upward, this page peels from its foot
   // and the paper's edge stays under the finger; drawn downward, the one before comes over from the top, its roll
-  // under the finger. (Left and right do the same two things, for a thumb that swipes.) Let go past a fifth of the
-  // way, or with a flick, and it goes; otherwise it falls back. The strip at the left edge is the swipe back to the
-  // shelf.
+  // under the finger. Let go past a fifth of the way, or with a flick, and it goes; otherwise it falls back.
+  //
+  // A page does not turn sideways. A finger that slides it left or right (Marcos, 4 Dec: "the user gets the text
+  // with resistance pushed to the side") moves the words that way against friction, and the gauge's box opens with
+  // the page and the time left in the chapter; on a book's first page the box also says which way a page turns.
+  // Sliding left, the box grows in the room the words leave; sliding right there is no room until the finger lets
+  // go, so it opens then. It stays a moment, the words standing beside it, and then both go back. The strip at the
+  // left edge is the swipe back to the shelf.
   let turnMoved = false;
   {
     let id = -1;
     let x0 = 0;
     let y0 = 0;
-    let lock: "" | "x" | "y" | "plain" | "no" = "";
+    let lock: "" | "y" | "side" | "plain" | "no" = "";
     let dir: 1 | -1 = 1;
-    let reach = 1;
     let col = 0; // the finger's place across the sheet
     const tr = new Tracker();
+    const SIDE_MAX = 150; // the most a finger can push the words aside
+    const firstPage = () => !!book && unit === book.units[0] && pn === 0;
     /** How far the turn is for a finger `dy` from where it landed: forward, the paper's edge follows the finger;
      *  back, the roll does. */
     const uFor = (dy: number) => {
@@ -1443,36 +1545,60 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
           lock = "no";
           return;
         }
-        dir = (across ? dx < 0 : dy < 0) ? 1 : -1;
         turnMoved = true;
         hideSel();
-        col = x0 - sr.left;
-        tilt = tiltAt(col / sr.width);
-        // left and right: forward, the finger's way to the left edge is the whole turn; back, a little over half the width
-        reach = dir > 0 ? Math.max(140, x0 - sr.left) : scroller.clientWidth * 0.55;
-        if (!curlOn()) lock = "plain";
-        else lock = (startFlip(pn + dir) || edgeFlip(dir)) === "flip" ? (across ? "x" : "y") : "no";
+        if (across) {
+          lock = "side";
+          finishFlip();
+          push.jump(0); // the finger has the column now, from where the box has it
+          if (dx < 0) {
+            haptic.select();
+            showGauge(true, { tip: firstPage(), ms: 0 });
+          }
+        } else {
+          dir = dy < 0 ? 1 : -1;
+          col = x0 - sr.left;
+          tilt = tiltAt(col / sr.width);
+          if (!curlOn()) lock = "plain";
+          else lock = (startFlip(pn + dir) || edgeFlip(dir)) === "flip" ? "y" : "no";
+        }
         try {
           scroller.setPointerCapture(id);
         } catch {}
       }
-      if (lock !== "x" && lock !== "y") return;
-      const u = lock === "y" ? uFor(dy) : dir > 0 ? clamp(-dx / reach, 0, 1) : 1 - clamp(dx / reach, 0, 1);
+      if (lock === "side") {
+        const d = e.clientX - x0;
+        fx = Math.sign(d) * rubber(Math.abs(d), SIDE_MAX);
+        tr.add(fx, 0);
+        return paintAside();
+      }
+      if (lock !== "y") return;
+      const u = uFor(dy);
       // the turn's own speed for the spring, the finger's for telling a flick
-      tr.add(u * 1000, lock === "x" ? dx : dy);
+      tr.add(u * 1000, dy);
       flipS.jump(u);
     });
     const up = (e: PointerEvent, cancel = false) => {
       if (e.pointerId !== id) return;
       id = -1;
-      const far = Math.max(Math.abs(e.clientX - x0), Math.abs(e.clientY - y0));
-      if (lock === "plain" && !cancel && far > 36) turn(dir);
-      if (lock !== "x" && lock !== "y") return;
+      if (lock === "side") {
+        // let go: what the finger added to the box's push springs away, and the box stays a moment to be read
+        const x = asideX();
+        const right = (fx ?? 0) > 0;
+        fx = null;
+        push.jump(x + boxPush());
+        push.to(0, { ...SPRINGS.lively, velocity: tr.velocity().x * 1000 });
+        if (right && !cancel) haptic.select();
+        const tip = firstPage();
+        return showGauge(true, { tip, ms: tip ? 4200 : 2600 });
+      }
+      if (lock === "plain" && !cancel && Math.abs(e.clientY - y0) > 36) turn(dir);
+      if (lock !== "y") return;
       const tv = tr.velocity();
       const v = tv.x; // of u, per second
       // a flick the turn's way finishes it and one against it takes it back; a slow release goes by how far the
       // finger has carried the paper
-      const pull = -(lock === "x" ? e.clientX - x0 : e.clientY - y0) * dir;
+      const pull = -(e.clientY - y0) * dir;
       const speed = -tv.y * dir; // px per ms
       const commit = !cancel && (speed > 0.3 || (speed > -0.3 && pull > 84));
       if (commit) haptic.select();
@@ -1671,7 +1797,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       if (!lock) {
         if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
         const s = window.getSelection();
-        // in Pages a swipe to the right turns back a page; the way back to the shelf is the strip at the left edge
+        // in Pages a slide to the right pushes the words aside; the way back to the shelf is the strip at the left edge
         const page0 = S.mode !== "pages" || x0 - read.getBoundingClientRect().left < EDGE_BACK;
         if (dx > 0 && page0 && Math.abs(dx) > Math.abs(dy) * 1.2 && !(s && !s.isCollapsed) && !pulling) {
           lock = "x";
