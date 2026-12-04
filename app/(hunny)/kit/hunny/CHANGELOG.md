@@ -21,10 +21,11 @@ The second and third numbers are single digits and roll over like an odometer (1
 
 - **0.1.3** The Book of Hunny is by M. Navarro. Sallie (S. S.) is its narrator and lives inside the book; never sign the book, a card or a quote with her name.
 
+- **1.3.4** A figure set small on a map is only its outline: Unda in her tumbling pose read as a hawk. Pick the pose whose outline is the creature, and look at it at the size a phone shows the whole map.
+- **1.3.3** Never hide part of a moving thing behind a clip (this replaces 1.0.2's lesson, which did exactly that): the ribbon's roll and the cloth past its hinge showed above the page's edge on the phone. What must not be seen is not drawn. And fix the end Marcos names, not the one that looks likelier.
 - **1.1.7** A row given a full width and its own padding is wider than its list unless it is `box-sizing: border-box`: the remove key at its end sat off the screen. Check a key where it is drawn (`elementFromPoint`), not only that it is in the page.
 - **1.1.6** A touch may never end: the phone takes a long press for its own selection and tells the page nothing. Never let a gesture wait on a touch's end; a new first touch starts clean.
 - **1.1.5** On a touch screen the phone puts its own menu beside a selection, above or below as it likes. Nothing of ours floats there: the selection's card sits at the page's foot, or its head when the selection is low.
-- **1.0.2** Whatever hangs from an edge carries on past it, out of sight beyond the clip: a ribbon that ended at the edge showed its cut end whenever it swung.
 - **0.9.3** A pane closed and another opened before the first had gone down stayed behind under the new one. When a pane opens, every pane already in the panel goes; never let a removal wait on a spring something else can take over.
 - **0.4.2** (caught before it shipped) While a book is opening the page is drawn small: measure nothing on it until it is the screen, or the pages are cut wrong. `relayout` waits for the opening to end; since 0.8.7 the ribbon and the place kept wait too.
 - **0.2.7** Every picture in The Book of Hunny is ours; none of Shepard's goes under it. His stay with Winnie-the-Pooh.
@@ -32,6 +33,59 @@ The second and third numbers are single digits and roll over like an odometer (1
 Open: the eleven composed pictures and the map are to be drawn again as full scenes, once the bears are redesigned (Sanders first; the rounds and Marcos's notes are in Bees); on the maps the jagulars' place is named, not drawn. Not tried on an iPhone yet: the page turn, the chapter card, the book opening in depth, the sideways slide, the box that pushes the words aside, the cloth ribbon and its lean with the phone, the shelf's footer, where the selection's card sits against the phone's own menu, and the copy on a kept row's long press. Not looked at yet: the six cloths no book wears, and the copper and ink foils.
 
 The Book of Hunny's text is copied here from `onexmac/magi` (`books_of_hunny/hunny.md` and `miel.md`), with Marcos's yes (3 Dec). `magi` stays the source: when the book changes there, copy it again, leaving out the author's working note.
+
+## 1.3.6 · 2026-12-04 16:22
+
+**Claude:** Going home used to slide the page off sideways, which is how you leave a pamphlet. The book now shuts: page down, cover over, back on the shelf where it was.
+
+Asked by Marcos, 4 Dec 16:14: "When pressing the home button the book should close itself back into place"
+
+- The home key (in the contents' head) closes the book the way it opened, run back: the page draws down to the book's size where the book lies on the shelf, its front board comes over the top and shuts on it, and the book lies down as it lay.
+- If the book is not in sight on the shelf, the shelf is moved behind the page first so that it is.
+- The last page's key that ends a book, and Escape, close it the same way. A swipe from the left edge still slides the page off under the finger.
+- With motion reduced in the phone's settings, the page slides as before.
+- Checked in Chromium, frame by frame, and that the book opens again from where it lies. Not tried on an iPhone yet.
+- Shipped in the same push as 1.3.1 to 1.3.6. ([#418](https://github.com/onexmac/ad/pull/418))
+
+## 1.3.4 · 2026-12-04 16:22
+
+**Claude:** Unda had been standing on her rock looking like a small hawk. She is a duck again, neck, tuft, bill and all.
+
+- **Bug fix.** Marcos, 4 Dec 13:59: "And fix the map. Poor Unda."
+  - Cause: she was put on the map by hand from her sheet in the pose where she tumbles with her wings out, at about sixty px tall. At that size the neck and the bill were gone, and what was left was a bird with spread wings: a hawk.
+  - Don't: set a figure on a map in a pose that only reads large. At map size a creature is its outline: pick the pose whose outline is the creature, and look at it at the size a phone shows the whole map.
+- She is her sheet's walking duck in profile now, standing on top of her rock, about a hundred px tall, her line thickened to the map's. Nothing else on the map changed.
+- Still owed on the maps: the early map as the same land with the same forest and no beavers' dam, and both drawn again by the model as two maps of one land.
+- Shipped in the same push as 1.3.1 to 1.3.6. ([#418](https://github.com/onexmac/ad/pull/418))
+
+## 1.3.3 · 2026-12-04 16:22
+
+**Claude:** The ribbon kept a little of itself above the page's edge and trusted the frame to hide it. The frame was not to be trusted. Nothing of the ribbon lives up there any more.
+
+- **Bug fix.** Marcos, 4 Dec 13:46, on 1.2.8: "I still see a bit of the end rectangle of the bookmark when it drops?" And 13:58, after a first fix that changed the wrong end: "The v cut wasn't the issue on the top the rectangle from where it came overshoot itself"
+  - Cause: the ribbon was a roll kept above the page's top edge and brought down over it, with ten px of cloth carried on past its hinge (the fix of 1.0.2). All of that was out of sight only for as long as the page's rounded frame cut it off, and while the ribbon moves in depth the frame does not always cut it off on the phone. In Chromium it always did: this was never seen here, only reasoned out, and the first fix (the V foot coming first) answered a question nobody asked.
+  - Don't: hide part of a moving thing behind a clip. If it must not be seen, it must not be drawn. And when Marcos names the end that is wrong, fix that end.
+- The ribbon is fastened at the edge now and grows out of it: each length is as tall as what of it has come over, so nothing is ever drawn above the edge and its top never moves. Its foot leads, its lower half comes curled toward the reader and opens as the cloth runs out; it still bounces, swings and leans with the phone.
+- The roll that ran down the page is gone with this: a roll has to come from above the edge. Say so if you want it back, and it will be built to come from the edge itself.
+- At the edge the cloth hangs straight and the swing comes into it a few px below, as a ribbon glued into a spine bends: no tilted cut end.
+- The foot's V is drawn in one piece. A band over two triangles showed a hairline where they met while the foot was curled.
+- Filmed slowed sixteen times at three times the size, 73 frames of drop, rest and take-back: nothing above the edge, no gap under it, no hairline. Not seen on an iPhone yet, which is the only place the bug ever showed.
+- Shipped in the same push as 1.3.1 to 1.3.6. ([#418](https://github.com/onexmac/ad/pull/418))
+
+## 1.3.1 · 2026-12-04 16:22
+
+**Claude:** The drawings are now kept, not merely cached: once a picture has arrived it stays in the reader's hand, and on the phone for next time. The ones still on their way come up gently instead of landing all at once.
+
+Asked by Marcos, 4 Dec 13:12: "Dunno why but images sometimes take a lot to load on hunny. But can you find a way to preload the images onto the books. Can we have memory not just cache? And if loading is required fade in the image, don't blast it at once" And 13:46: "Now the books cannot be download at once, cascade load the covers (have leather bound plain placeholders), and the first few pages, so if the user picks the book we start downloading the rest in the background"
+
+- A drawing is fetched once and held in the page's memory for as long as the app is open: going back to a page, a chapter or the shelf asks the network for nothing.
+- On the site it is also kept on the phone, so the next visit reads it from there. Each drawing is asked for by its name and a mark of its file, so one that is redrawn is fetched afresh and the old one is thrown out.
+- A drawing that has to be fetched leaves its place empty and fades in over a third of a second when it is there. A cover does the same.
+- What is fetched without being asked: every cover, then each book's first three chapters' drawings. The rest of a book comes in the background once it is opened, the chapter being read first.
+- Why they were slow: the site told the browser to check every drawing again on each visit, and the page turn decoded each one a second time.
+- Not done yet from the second ask: plain bound placeholders while a cover is on its way, and the books' words arriving in parts (the page still carries every book's text). That is the next piece of work.
+- Checked in Chromium with every drawing slowed, with the phone's store switched off, and on a second visit with the network cut. Not tried on an iPhone yet, nor the keeping header on Vercel until this is live.
+- Shipped in the same push as 1.3.1 to 1.3.6. ([#418](https://github.com/onexmac/ad/pull/418))
 
 ## 1.2.8 · 2026-12-04 13:06
 
