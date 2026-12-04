@@ -65,7 +65,8 @@ const T = {
     wide: "Wide", square: "Square", shareBtn: "Share", save: "Save", hold: "Or hold the picture to keep it.", left: "min left", end2: "Read", vol: "Book",
     themes: { paper: "Paper", hunny: "Hunny", wood: "Wood", night: "Night" }, books: "Two books from the Wood",
     pages: "Chapter", start: "Start", lay: "Bound after it", tapMap: "Pinch or double-tap to look closer",
-    langs: { en: "English", es: "Spanish" }, shelfBooks: "Books", markKey: "Bookmark",
+    langs: { en: "English", es: "Spanish" }, markKey: "Bookmark",
+    noMarksLib: "No bookmarks yet. In a book, the ribbon key keeps your place.", noHighsLib: "Nothing highlighted yet. In a book, hold a word and drag, then choose Highlight.",
     hunnySub: "with The Lay of Fangorn", hunnyBy: "M. Navarro · 2026", poohSub: "Decorations by E. H. Shepard", poohBy: "A. A. Milne · 1926",
     note: "Shepard's drawings and the map are from the 1926 edition.", changes: "Changes", close: "Close", asked: "Marcos", bug: "Marcos, a bug",
     mode: "Reading", mScroll: "Scroll", mSnap: "Snap", mPages: "Pages", pop: "Popular quotes",
@@ -83,7 +84,8 @@ const T = {
     wide: "Ancha", square: "Cuadrada", shareBtn: "Compartir", save: "Guardar", hold: "O mantené el dedo en la imagen para guardarla.", left: "min", end2: "Leído", vol: "Libro",
     themes: { paper: "Papel", hunny: "Hunny", wood: "Bosque", night: "Noche" }, books: "Dos libros del Bosque",
     pages: "Capítulo", start: "Inicio", lay: "Encuadernado después", tapMap: "Pellizcá o tocá dos veces para acercarte",
-    langs: { en: "Inglés", es: "Español" }, shelfBooks: "Libros", markKey: "Marcador",
+    langs: { en: "Inglés", es: "Español" }, markKey: "Marcador",
+    noMarksLib: "Todavía no hay marcadores. En un libro, la tecla de la cinta guarda tu lugar.", noHighsLib: "Todavía no hay nada subrayado. En un libro, mantené el dedo en una palabra y arrastrá, después elegí Subrayar.",
     hunnySub: "con El Cantar de Fangorn", hunnyBy: "M. Navarro · 2026", poohSub: "Dibujos de E. H. Shepard", poohBy: "A. A. Milne · 1926",
     note: "Los dibujos de Shepard y el mapa son de la edición de 1926.", changes: "Cambios", close: "Cerrar", asked: "Marcos", bug: "Marcos, un bicho",
     mode: "Lectura", mScroll: "Continuo", mSnap: "Pantallas", mPages: "Páginas", pop: "Citas populares",
@@ -480,6 +482,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     const b = edOf(key);
     if (opening || !b) return;
     closePane();
+    if (book && book !== b && !shelf) savePos();
     book = b;
     root.dataset.book = b.id; // the book's own colour is the reader's accent
     store.open = key;
@@ -492,7 +495,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     if (at) document.fonts?.ready.then(() => unit?.id === u.id && relayout({ u: u.id, ...at }));
     warmBook(book, u);
     haptic.select();
-    let wait = 1150; // the cover's swing
+    let wait = instant ? 320 : 1150; // the cover's swing
     if (instant) readX.jump(0);
     else if (!from || stillPlease() || !openCover(from)) {
       readX.to(0, SPRINGS.settle);
@@ -2103,7 +2106,10 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   function openPane(id: "toc" | "set" | "quote" | "lib", build: () => HTMLElement) {
     hideSel();
     showDock(true);
-    const old = paneEl;
+    // Every pane already in the panel goes: the open one, and one still on its way down. A pane closed and another
+    // opened before it had gone stayed behind for good, under the new one (Marcos, 4 Dec: "It's broken"): its
+    // removal waited on the panel's spring, and the new pane's opening took that spring over.
+    const olds = Array.from(panel.children) as HTMLElement[];
     const el = h("div", "hb-pane on");
     el.appendChild(build());
     panel.appendChild(el);
@@ -2113,23 +2119,30 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     el.style.height = `${target}px`;
     paneEl = el;
     paneId = id;
-    [kToc, kAa].forEach((k) => k.classList.remove("on"));
-    (id === "toc" || id === "lib" ? kToc : id === "set" ? kAa : null)?.classList.add("on");
-    fBarT.set(id === "toc" ? t().contents : id === "lib" ? t().library : id === "set" ? t().settings : t().share);
+    keyOn(id);
+    fBarT.set(id === "toc" ? t().contents : id === "lib" ? shelfName() : id === "set" ? t().settings : t().share);
     fBarS.set(shelf ? shelfSub : (book?.title ?? ""));
     lastBar = "";
     // the old pane fades as the new one rises into the space the panel is growing to
-    if (old) {
+    for (const old of olds) {
+      if (old.dataset.gone) continue;
+      old.dataset.gone = "1";
       old.classList.remove("on");
-      const os = new Spring(1, (v) => (old.style.opacity = `${v}`));
+      const os = new Spring(parseFloat(old.style.opacity) || 1, (v) => (old.style.opacity = `${v}`));
       os.to(0, { stiffness: 600, damping: 40 }, () => old.remove());
     }
     // its rows arrive one after another as the panel grows
     el.style.opacity = "1";
-    cascade(paneRows(el), old ? 110 : 50);
+    cascade(paneRows(el), olds.length ? 110 : 50);
     panelH.to(target, SPRINGS.lively);
     haptic.select();
     el.querySelectorAll<HTMLElement>("[data-place]").forEach((p) => p.dispatchEvent(new Event("place")));
+  }
+  /** The key whose pane is open is lit: on the shelf, the ribbon key for the bookmarks and the burger for the
+   *  highlights. */
+  function keyOn(id: typeof paneId) {
+    const k = id === "toc" ? kToc : id === "set" ? kAa : id === "lib" ? (shelfTab === "marks" ? kMark : kToc) : null;
+    [kToc, kAa, kMark].forEach((x) => x.classList.toggle("on", x === k));
   }
   /** Rows arriving in a cascade: each fades in as it rises a few px, a beat after the one above. */
   function cascade(items: Element[], base = 0, step = 40) {
@@ -2151,7 +2164,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   function closePane(velocity = 0) {
     if (!paneId) return;
     paneId = "";
-    [kToc, kAa].forEach((k) => k.classList.remove("on"));
+    keyOn("");
     const el = paneEl;
     paneEl = null;
     // the pane keeps everything it has and goes down into the bar with the card: nothing fades on the way
@@ -2310,7 +2323,8 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
           list.appendChild(r);
         });
       } else if (tocTab === "marks") {
-        if (!markRows(list, b, jumpTo, fill)) list.appendChild(h("div", "empty", `${ICON.ribbon}${t().noMarks}`));
+        // every bookmark, whatever book it is in (Marcos, 4 Dec: "Bookmarks are global"): this book's first
+        if (!allMarks(list, b, fill)) list.appendChild(h("div", "empty", `${ICON.ribbon}${t().noMarks}`));
       } else if (!highRows(list, b, jumpTo, fill, true)) list.appendChild(h("div", "empty", `${ICON.hi.replace('width="16" height="16"', 'width="22" height="22"')}${t().noHighs}`));
     };
     fill();
@@ -2377,22 +2391,64 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     return n;
   }
 
+  /** Every edition, in the shelf's order (the device's language first), with `first` ahead of the rest. */
+  const editions = (first?: Book | null) => {
+    const all = langs.flatMap((l) => ids.map((id) => data.books.find((b) => b.id === id && b.lang === l)).filter((b): b is Book => !!b));
+    return first ? [first, ...all.filter((b) => b !== first)] : all;
+  };
+  /** Go to a kept place (a bookmark, a highlight): in the book being read, there; in another edition, that book
+   *  opens there. From the shelf a book opens out of its own place when that is in sight, and slides in when not. */
+  function goKept(b: Book, u: Unit, i: number) {
+    if (!shelf && book === b) return jumpTo(u, i);
+    const to = { u: u.id, i };
+    if (!shelf) {
+      // another book from inside one: the page dips, and comes back as the other book's
+      closePane();
+      page.classList.add("swap");
+      return void setTimeout(() => {
+        openBook(edKey(b), true, undefined, to);
+        requestAnimationFrame(() => page.classList.remove("swap"));
+      }, 160);
+    }
+    const cardEl = lib.querySelector<HTMLElement>(`.lib-card[data-book="${b.id}"][data-lang="${b.lang}"]`);
+    const r = cardEl?.getBoundingClientRect();
+    const fr = frame.getBoundingClientRect();
+    const seen = !!r && r.top >= fr.top && r.bottom <= fr.bottom;
+    openBook(edKey(b), false, seen ? cardEl! : undefined, to);
+  }
+  /** Every bookmark, under the book and language it is in, `first`'s edition first. Says how many there were. */
+  function allMarks(list: HTMLElement, first: Book | null, again: () => void): number {
+    let n = 0;
+    for (const b of editions(first)) {
+      const group = h("div", "toc-g", `${b.title} · ${t().langs[b.lang]}`);
+      list.appendChild(group);
+      const k = markRows(list, b, (u, i) => goKept(b, u, i), again);
+      if (!k) group.remove();
+      n += k;
+    }
+    return n;
+  }
+
   // ---------- the shelf's pane ----------
-  // What the burger opens on the shelf: every edition, and every bookmark and highlight kept in any of them, each
-  // under its book. A row opens the book there.
-  let shelfTab: "books" | "marks" | "highs" = "books";
+  // What the shelf's footer opens besides Settings: everything kept, in every book. The ribbon key opens it on the
+  // bookmarks, the burger on whichever was last looked at. No list of the books: the shelf is that list.
+  let shelfTab: "marks" | "highs" = "marks";
+  const shelfName = () => (shelfTab === "marks" ? t().marks : t().highs);
   function buildShelf(): HTMLElement {
     const el = h("div", "pn");
     el.appendChild(h("div", "pn-h", `<span class="pn-t">${t().library}</span>`));
     const seg = segmented(
       [
-        { v: "books", html: t().shelfBooks },
         { v: "marks", html: t().marks },
         { v: "highs", html: t().highs },
       ],
       shelfTab,
       (v) => {
         shelfTab = v as typeof shelfTab;
+        if (paneId === "lib") {
+          fBarT.set(shelfName());
+          keyOn("lib");
+        }
         fill();
         cascade(Array.from(list.children), 0, 30);
       },
@@ -2402,42 +2458,22 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     el.appendChild(seg.el);
     const list = h("div", "toc sc");
     el.appendChild(list);
-    const eds = langs.flatMap((l) => ids.map((id) => data.books.find((b) => b.id === id && b.lang === l)).filter((b): b is Book => !!b));
-    // a book opens from its own place on the shelf when that is in sight, and slides in when it is not
-    const open = (b: Book, to?: { u: string; i: number }) => {
-      const cardEl = lib.querySelector<HTMLElement>(`.lib-card[data-book="${b.id}"][data-lang="${b.lang}"]`);
-      const r = cardEl?.getBoundingClientRect();
-      const fr = frame.getBoundingClientRect();
-      const seen = !!r && r.top >= fr.top && r.bottom <= fr.bottom;
-      openBook(edKey(b), false, seen ? cardEl! : undefined, to);
-    };
     const fill = () => {
       list.innerHTML = "";
       list.scrollTop = 0;
-      if (shelfTab === "books") {
-        for (const l of langs) {
-          list.appendChild(h("div", "toc-g", t().langs[l]));
-          eds.filter((b) => b.lang === l).forEach((b) => {
-            const pos = store.pos[edKey(b)];
-            const u = pos ? b.units.find((x) => x.id === pos.u) : undefined;
-            const where = u ? `${Math.round((b.units.indexOf(u) / b.units.length) * 100)}% · ${u.kicker || u.title}` : b.author;
-            const r = h("button", "row", `<span class="k">${["I", "II", "III"][ids.indexOf(b.id)]}</span><span class="tt" lang="${b.lang}">${b.title}<small>${where}</small></span>`);
-            r.onclick = () => open(b);
-            list.appendChild(r);
-          });
-        }
+      if (shelfTab === "marks") {
+        if (!allMarks(list, null, fill)) list.appendChild(h("div", "empty", `${ICON.ribbon}${t().noMarksLib}`));
         return;
       }
       let n = 0;
-      for (const b of eds) {
+      for (const b of editions()) {
         const group = h("div", "toc-g", `${b.title} · ${t().langs[b.lang]}`);
         list.appendChild(group);
-        const to = (u: Unit, i: number) => open(b, { u: u.id, i });
-        const k = shelfTab === "marks" ? markRows(list, b, to, fill) : highRows(list, b, to, fill, false);
+        const k = highRows(list, b, (u, i) => goKept(b, u, i), fill, false);
         if (!k) group.remove();
         n += k;
       }
-      if (!n) list.appendChild(h("div", "empty", shelfTab === "marks" ? `${ICON.ribbon}${t().noMarks}` : `${ICON.hi.replace('width="16" height="16"', 'width="22" height="22"')}${t().noHighs}`));
+      if (!n) list.appendChild(h("div", "empty", `${ICON.hi.replace('width="16" height="16"', 'width="22" height="22"')}${t().noHighsLib}`));
     };
     fill();
     return el;
