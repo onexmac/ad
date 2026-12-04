@@ -154,7 +154,6 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 .lib-where b { font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
 .lib-prog { display: block; height: 2px; border-radius: 1px; background: var(--line); overflow: hidden; }
 .lib-prog i { display: block; height: 100%; width: 0; border-radius: 1px; background: var(--cloth); transition: width .6s ease; }
-.lib-btn { height: 36px; border-radius: 18px; background: var(--ink); color: var(--lib-bg); font: 600 12.5px/36px var(--ui); letter-spacing: .02em; text-align: center; }
 /* a book opening: its cover, carried over the reader and swung open in depth (reader.ts, "a book opens") */
 .hb-lift { position: absolute; inset: 0; z-index: 4; pointer-events: none; perspective: 1500px; perspective-origin: 50% 45%; }
 .bk-lid { position: absolute; left: 0; top: 0; container-type: inline-size; transform-origin: 0 0; transform-style: preserve-3d; will-change: transform; }
@@ -461,6 +460,5 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
   .lib-card:first-of-type { margin-left: 60px; }
   .lib-card:last-of-type { margin-right: 60px; }
   .lib-where { font-size: 10.5px; }
-  .lib-btn { height: 40px; border-radius: 20px; line-height: 40px; }
 }
 @media (prefers-reduced-motion: reduce) { .hb * { transition-duration: 0s !important; animation: none !important; } }

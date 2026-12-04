@@ -56,7 +56,7 @@ const THEMES: ThemeId[] = ["paper", "hunny", "wood", "night"];
 
 const T = {
   en: {
-    begin: "Begin", cont: "Continue", contents: "Contents", settings: "Settings", share: "Share a quote",
+    contents: "Contents", settings: "Settings", share: "Share a quote",
     marks: "Bookmarks", highs: "Highlights", library: "Library", size: "Size", face: "Typeface", lead: "Spacing",
     theme: "Page", map: "The Map", noMarks: "No bookmarks yet. The ribbon key keeps your place, and the ribbon shows when you come back to it.",
     noHighs: "Nothing highlighted yet. Hold a word and drag, then choose Highlight.", next: "Next", end: "The End",
@@ -74,7 +74,7 @@ const T = {
     ded: ["Hand in hand we come", "Christopher Robin and I", "To lay this book in your lap.", "Say you’re surprised?", "Say you like it?", "Say it’s just what you wanted?", "Because it’s yours—", "Because we love you."],
   },
   es: {
-    begin: "Empezar", cont: "Seguir", contents: "Índice", settings: "Ajustes", share: "Compartir una cita",
+    contents: "Índice", settings: "Ajustes", share: "Compartir una cita",
     marks: "Marcadores", highs: "Subrayados", library: "Biblioteca", size: "Tamaño", face: "Letra", lead: "Interlineado",
     theme: "Página", map: "El Mapa", noMarks: "Todavía no hay marcadores. La tecla de la cinta guarda tu lugar, y la cinta aparece cuando volvés a él.",
     noHighs: "Todavía no hay nada subrayado. Mantené el dedo en una palabra y arrastrá, después elegí Subrayar.", next: "Sigue", end: "Fin",
@@ -380,7 +380,8 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
         const pic = id === "hunny" ? ({ w: 470, h: 469 } as Block) : picOf(b, art);
         const vol = `${t().vol} ${["I", "II", "III"][ids.indexOf(id)]}`;
         // the book as a thing: its boards, the pages between them, a cloth cover stamped with its title (in the
-        // edition's own language); under it, your place
+        // edition's own language); under it, your place. No button: the book is what is tapped (Marcos, 4 Dec: "on
+        // main remove the continue button")
         const own = T[lang];
         card.innerHTML = `<div class="bk" lang="${lang}"><i class="bk-pages"></i><div class="bk-cover"><div class="bk-plate">
           <div class="lib-art">${pic ? `<span class="ink" style="--src:url('${data.base}${art}.webp');aspect-ratio:${pic.w}/${pic.h}"></span>` : ""}</div>
@@ -389,8 +390,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
           <div class="lib-by">${id === "hunny" ? own.hunnyBy : own.poohBy}</div>
         </div></div></div>
         <div class="lib-go"><div class="lib-where">${u ? `<b>${Math.round((ui / b.units.length) * 100)}%</b> ${u.kicker || u.title}` : vol}</div>
-        <i class="lib-prog"><i style="width:${u ? ((ui + 0.5) / b.units.length) * 100 : 0}%"></i></i>
-        <span class="lib-btn">${u ? t().cont : t().begin}</span></div>`;
+        <i class="lib-prog"><i style="width:${u ? ((ui + 0.5) / b.units.length) * 100 : 0}%"></i></i></div>`;
         card.onclick = () => openBook(key, false, card);
         shelf.appendChild(card);
       }
