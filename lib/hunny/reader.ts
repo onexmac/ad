@@ -267,8 +267,8 @@ function segmented(items: { v: string; html: string }[], value: string, on: (v: 
 
 // ---------- a switch: on or off, its knob on a spring ----------
 
-function switcher(on: boolean, label: string, change: (on: boolean) => void) {
-  const el = h("button", "tog", "<i></i>");
+function switcher(on: boolean, label: string, change: (on: boolean) => void, cls = "") {
+  const el = h("button", `tog${cls ? ` ${cls}` : ""}`, "<i></i>");
   el.type = "button";
   el.setAttribute("role", "switch");
   el.setAttribute("aria-label", label);
@@ -430,7 +430,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   const panel = h("div", "hb-panel");
   const cut = h("div", "hb-cut");
   const bar = h("div", "hb-bar");
-  const kToc = h("button", "key", ICON.toc);
+  const kToc = h("button", "key burger", ICON.toc);
   const mid = h("div", "bar-mid", `<div class="bar-t"></div><div class="bar-s"></div>`);
   const kAa = h("button", "key", ICON.aa);
   const kMark = h("button", "key", ICON.mark);
@@ -1541,7 +1541,12 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       shiftT = window.setTimeout(() => dock.classList.remove("shift"), 700);
     }
     dock.dataset.at = on ? "lib" : "read";
-    kToc.setAttribute("aria-label", on ? t().library : t().contents);
+    // no burger on the shelf (Marcos, 4 Dec: "Can we remove the burger menu on main"): the shelf is the list of the
+    // books, and the ribbon key opens what is kept in them. It folds away and Aa and the ribbon key close up on the
+    // right; in a book it opens back out (hunny.css, .key.burger)
+    kToc.setAttribute("aria-label", t().contents);
+    kToc.toggleAttribute("aria-hidden", on);
+    kToc.tabIndex = on ? -1 : 0;
     kAa.setAttribute("aria-label", t().settings);
     kMark.setAttribute("aria-label", on ? t().marks : t().markKey);
     lastBar = "";
@@ -2078,10 +2083,11 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     save();
     syncRibbon();
   }
-  // in a book the ribbon key marks the page; on the shelf it opens every book's bookmarks
+  // in a book the ribbon key marks the page; on the shelf it opens what is kept in every book, on the bookmarks, and
+  // shuts it again from either tab
   kMark.onclick = () => {
     if (!shelf) return toggleMark();
-    if (paneId === "lib" && shelfTab === "marks") return closePane();
+    if (paneId === "lib") return closePane();
     shelfTab = "marks";
     openPane("lib", buildShelf);
   };
@@ -2141,10 +2147,9 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     haptic.select();
     el.querySelectorAll<HTMLElement>("[data-place]").forEach((p) => p.dispatchEvent(new Event("place")));
   }
-  /** The key whose pane is open is lit: on the shelf, the ribbon key for the bookmarks and the burger for the
-   *  highlights. */
+  /** The key whose pane is open is lit: on the shelf, the ribbon key for what is kept, on either tab. */
   function keyOn(id: typeof paneId) {
-    const k = id === "toc" ? kToc : id === "set" ? kAa : id === "lib" ? (shelfTab === "marks" ? kMark : kToc) : null;
+    const k = id === "toc" ? kToc : id === "set" ? kAa : id === "lib" ? kMark : null;
     [kToc, kAa, kMark].forEach((x) => x.classList.toggle("on", x === k));
   }
   /** Rows arriving in a cascade: each fades in as it rises a few px, a beat after the one above. */
@@ -2176,9 +2181,9 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     lastBar = "";
     updateBar();
   }
-  // the burger and the bar's own words open what the screen holds: a book's contents, or the shelf's
+  // the bar's own words open what the screen holds: a book's contents (as the burger does), or what the shelf keeps
   const openList = () => (shelf ? openPane("lib", buildShelf) : openPane("toc", buildToc));
-  kToc.onclick = () => (paneId === "toc" || paneId === "lib" ? closePane() : openList());
+  kToc.onclick = () => (shelf ? undefined : paneId === "toc" ? closePane() : openList());
   kAa.onclick = () => (paneId === "set" ? closePane() : openPane("set", buildSettings));
   mid.onclick = () => (paneId ? closePane() : openList());
   // on the shelf, a tap outside an open pane folds it back, as a tap on the page does in a book
@@ -2652,15 +2657,23 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
 
     // popular quotes (popular.ts): the wiggly line under what most readers saved, drawn or not (Marcos, 3 Dec:
     // "Have under settings a way to disable popular quotes (on by default)")
+    // Its name wears the wave it switches, in honey, and the switch is honey behind a light knob, on the shelf and in
+    // either book (Marcos, 4 Dec: "regardless of the view mode the popular highlight setting should have wiggly
+    // underline (to reinforce what it is) and the io button be orange in the bg not the dot")
     const r7 = h("div", "pn-row onoff");
     r7.append(
-      h("div", "pn-lab", t().pop),
-      switcher(S.pop, t().pop, (on) => {
-        S.pop = on;
-        root.dataset.pop = on ? "1" : "0";
-        save();
-        staleSnaps();
-      }),
+      h("div", "pn-lab", `<span class="pop-lab">${t().pop}<i></i></span>`),
+      switcher(
+        S.pop,
+        t().pop,
+        (on) => {
+          S.pop = on;
+          root.dataset.pop = on ? "1" : "0";
+          save();
+          staleSnaps();
+        },
+        "pop",
+      ),
     );
     // the sheet, top to bottom: size, face, page; then popular quotes, above how it reads (Marcos, 4 Dec: "The
     // popular quotes put them above the scroll options"), and spacing. No language here: the app speaks the

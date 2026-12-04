@@ -71,8 +71,13 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 /* a switch's knob: white on a light page, a warm white on a dark one */
 .hb[data-theme="paper"], .hb[data-theme="hunny"] { --knob: #fff; --knob-shade: rgba(0, 0, 0, .2); }
 .hb[data-theme="wood"], .hb[data-theme="night"] { --knob: #f3efe6; --knob-shade: rgba(0, 0, 0, .4); }
-/* on the shelf a switch that is on is light, so its knob is the shelf's dark */
-.hb-dock[data-at="lib"] { --knob: var(--lib-bg); --knob-shade: rgba(0, 0, 0, .4); }
+/* honey: the popular quotes' own orange, the same in either book; on the shelf the one that reads on its blue-grey */
+.hb[data-theme="paper"] { --honey: #c9790a; }
+.hb[data-theme="hunny"] { --honey: #b86a06; }
+.hb[data-theme="wood"] { --honey: #f0b03c; }
+.hb[data-theme="night"] { --honey: #e9a233; }
+/* on the shelf a switch's knob is a cool white on the shelf's ground */
+.hb-dock[data-at="lib"] { --knob: #f4f6f8; --knob-shade: rgba(0, 0, 0, .4); --honey: #e9a233; }
 .hb[data-theme="paper"], .hb[data-theme="hunny"] { --grain: .03; }
 .hb[data-theme="wood"], .hb[data-theme="night"] { --curl-back: color-mix(in srgb, var(--bg) 91%, #fff); --curl-lit: color-mix(in srgb, var(--bg) 78%, #fff); --curl-dim: color-mix(in srgb, var(--bg) 72%, #000); --curl-rim: color-mix(in srgb, var(--bg) 55%, #000); --curl-cast: .55; --curl-ghost: .12; }
 .hb[data-face="news"] { --face: "Newsreader", Georgia, serif; }
@@ -244,7 +249,7 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
    from its middle; --pop-w: the pen; --pop-r: the rings' radius, (p²/16 + a²) / 2a. */
 .pg-text u.pop { text-decoration: none; text-decoration-color: var(--accent); --pop-c: var(--accent); padding-bottom: .16em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 /* the wave itself, along the foot of its box in --pop-c: under a popular quote, and between the shelf's languages */
-.pg-text u.pop, .lib-sep i { --pop-p: .44em; --pop-a: .07em; --pop-w: .066em; --pop-r: .121em; --pop-e: .016em;
+.pg-text u.pop, .lib-sep i, .pop-lab i { --pop-p: .44em; --pop-a: .07em; --pop-w: .066em; --pop-r: .121em; --pop-e: .016em;
   --pop-ring: transparent calc(var(--pop-r) - var(--pop-w) / 2 - var(--pop-e)), var(--pop-c) calc(var(--pop-r) - var(--pop-w) / 2 + var(--pop-e)), var(--pop-c) calc(var(--pop-r) + var(--pop-w) / 2 - var(--pop-e)), transparent calc(var(--pop-r) + var(--pop-w) / 2 + var(--pop-e));
   background:
     radial-gradient(circle at 50% calc(var(--pop-w) / 2 + var(--pop-r)), var(--pop-ring)) calc(var(--pop-p) / -4) calc(100% - var(--pop-a) - var(--pop-w) / 2) / var(--pop-p) calc(var(--pop-a) + var(--pop-w) / 2) repeat-x,
@@ -355,6 +360,11 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 .key { position: relative; flex: none; width: 44px; height: 44px; border-radius: 22px; border: 0; background: transparent; color: var(--ink); display: grid; place-items: center; cursor: pointer; padding: 0; transition: background .25s ease, transform .4s cubic-bezier(.3, 1.1, .5, 1); }
 .key:active { transform: scale(.9); transition-duration: .1s; }
 .key.on { background: color-mix(in srgb, var(--ink) 8%, transparent); }
+/* the burger is the book's: on the shelf it folds to nothing and the keys beside it close up on the right; while the
+   dock changes screens (.shift) it does so on the same half second as the colours */
+.key.burger { overflow: hidden; }
+.hb-dock[data-at="lib"] .key.burger { width: 0; margin-left: -2px; opacity: 0; transform: scale(.5); pointer-events: none; }
+.hb-dock.shift .key.burger { transition: width .5s cubic-bezier(.3, 1.1, .5, 1), margin .5s cubic-bezier(.3, 1.1, .5, 1), opacity .3s ease, transform .5s cubic-bezier(.3, 1.1, .5, 1); }
 .key svg { display: block; }
 .bar-mid { flex: 1; min-width: 0; text-align: left; padding: 0 8px 0 12px; cursor: pointer; }
 .bar-t { font: 400 15px/1.2 var(--display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variation-settings: "opsz" 7; }
@@ -400,6 +410,10 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 /* its touch area, 44 px tall: more above than below, where the sheet ends */
 .tog::after { content: ""; position: absolute; inset: -10px -6px -4px; }
 .tog.on { background: var(--accent); }
+.tog.pop.on { background: var(--honey); }
+/* the setting's name underlined with the wave it switches, drawn at a page's size, from its first letter to its last */
+.pop-lab { position: relative; display: inline-block; }
+.pop-lab i { position: absolute; left: 0; right: .18em; top: calc(100% + 3px); font-size: 17px; height: calc(2 * var(--pop-a) + var(--pop-w)); --pop-c: var(--honey); }
 .tog i { position: absolute; left: 3px; top: 3px; width: 24px; height: 24px; border-radius: 12px; background: var(--knob); box-shadow: 0 1px 3px var(--knob-shade); }
 
 .themes { display: flex; justify-content: space-between; padding: 0 6px; }
