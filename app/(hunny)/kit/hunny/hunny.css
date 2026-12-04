@@ -3,8 +3,8 @@
    PICTURE: the page in a rounded frame on black (vvs); Shepard's line drawings in the page's own ink.
    TYPE: Bodoni Moda for titles and drop caps; the reader's face for the text (Newsreader by default); Inter for labels.
    COLOUR: four grounds (paper, hunny, wood, night), one ink each, as tokens below. The accent is the book's own:
-           crimson for Winnie-the-Pooh (gold on its cover), honey orange for The Book of Hunny (white on its cover).
-           The shelf is dark blue-grey, the books lying on it as books, each language's under its wiggly line.
+           crimson for Winnie-the-Pooh (gold on its cover), honey orange for The Book of Hunny (silver on its cover).
+           The shelf is dark blue-grey, the books lying on it as books, one of each, in the language they are read in.
    LAYOUT: one chapter at a time, a 34em measure with plenty of air; everything you touch sits at the bottom. */
 
 @property --bg { syntax: "<color>"; inherits: true; initial-value: #fbf8f1; }
@@ -101,21 +101,16 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 .hb-read { background: var(--grain-img, none) 0 0 / var(--grain-size, 128px) repeat var(--bg); z-index: 3; box-shadow: -1px 0 0 rgba(0,0,0,.12); overflow: clip; }
 
 /* ---------- library ---------- */
-/* a language's two books side by side, both whole on a phone (Marcos, 3 Dec: "tiene que poder verse side to side"),
+/* the books side by side, two whole on a phone (Marcos, 3 Dec: "tiene que poder verse side to side"),
    and each a book (Marcos, 3 Dec: "Gotta feel like a book"): two boards, the pages between, a cloth cover stamped in
-   foil. Every edition is here, each language's row under a wiggly line that names it (Marcos, 4 Dec). The column
+   foil. One of each book, in the language the books are read in, which is a setting on the Aa sheet (Marcos, 4 Dec:
+   "Can we have the language as a Aa feature instead of different book"). The column
    ends clear of the dock, which is the shelf's footer too: 8 above the frame's edge, 56 tall, and air over it. */
 .lib-in { display: flex; flex-direction: column; padding: 6px 6px 84px; min-height: 100%; box-sizing: border-box; max-width: 720px; margin: 0 auto; }
 .lib-shelf { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px 18px; }
 .lib-shelf > .lib-card:only-of-type { grid-column: 1 / -1; max-width: 300px; justify-self: center; width: 100%; }
-/* the top line and the languages' lines run from the books' left edge to their right one (12 in, as the cards are) */
-.lib-top { padding: 30px 12px 8px; display: flex; justify-content: space-between; align-items: baseline; }
-/* the line between the languages: the language's name, then a dark blue-grey wave to the edge (the popular quotes'
-   wave, below, in the shelf's colour) */
-.lib-sep { display: flex; align-items: center; gap: 12px; padding: 22px 12px 20px; }
-.lib-shelf + .lib-sep { padding-top: 14px; }
-.lib-sep span { flex: none; font: 600 10.5px/1 var(--ui); letter-spacing: .22em; text-transform: uppercase; color: var(--mute); }
-.lib-sep i { flex: 1; min-width: 0; font-size: 26px; height: calc(2 * var(--pop-a) + var(--pop-w)); --pop-c: var(--lib-wave); }
+/* the top line runs from the books' left edge to their right one (12 in, as the cards are) */
+.lib-top { padding: 30px 12px 22px; display: flex; justify-content: space-between; align-items: baseline; }
 .lib-mark { font: 600 11px/1 var(--ui); letter-spacing: .22em; color: var(--ink); text-transform: uppercase; }
 .lib-count { font: 500 11px/1 var(--ui); letter-spacing: .14em; color: var(--mute); text-transform: uppercase; }
 /* a book's cloth and foil: on its card, and on its cover while that is carried open (.hb-lift) */
@@ -128,8 +123,11 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 .lib-card:last-of-type { margin-right: 12px; }
 .lib-card:only-of-type { margin: 0; }
 .lib-card[data-book="pooh"], .hb-lift[data-book="pooh"] { --cloth: #97192b; --cloth-hi: #b22438; --cloth-lo: #68101c; --foil: #e3bd5f; --foil-hi: #fbeeb4; --foil-lo: #b3842a; }
-.lib-card[data-book="hunny"], .hb-lift[data-book="hunny"] { --cloth: #e2930e; --cloth-hi: #f2aa2a; --cloth-lo: #a86505; --foil: #fffaf0; --foil-hi: #ffffff; --foil-lo: #f4e6c8; }
+.lib-card[data-book="hunny"], .hb-lift[data-book="hunny"] { --cloth: #e2930e; --cloth-hi: #f2aa2a; --cloth-lo: #a86505; --foil: #e9ecf0; --foil-hi: #ffffff; --foil-lo: #a3acb7; }
 .lib-card:active { transform: scale(.975); transition-duration: .12s; }
+/* the shelf changes language: each cover's stamping, and the place under it, dips and comes back in the other */
+.bk-plate, .lib-go { transition: opacity .16s ease; }
+.hb-lib.swap .bk-plate, .hb-lib.swap .lib-go { opacity: 0; }
 /* the book, seen a little from its fore-edge: the back board and the pages show 6 px to the right and below. It is
    bound at the top, as a notepad is, so it opens upward the way its pages turn (reader.ts, "a book opens") */
 .bk { position: relative; aspect-ratio: 2 / 3; container-type: inline-size; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .35)) drop-shadow(0 16px 18px rgba(0, 0, 0, .4)); }
@@ -250,7 +248,7 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
    from its middle; --pop-w: the pen; --pop-r: the rings' radius, (p²/16 + a²) / 2a. */
 .pg-text u.pop { text-decoration: none; text-decoration-color: var(--accent); --pop-c: var(--accent); padding-bottom: .16em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 /* the wave itself, along the foot of its box in --pop-c: under a popular quote, and between the shelf's languages */
-.pg-text u.pop, .lib-sep i, .pop-lab i { --pop-p: .44em; --pop-a: .07em; --pop-w: .066em; --pop-r: .121em; --pop-e: .016em;
+.pg-text u.pop, .pop-lab i { --pop-p: .44em; --pop-a: .07em; --pop-w: .066em; --pop-r: .121em; --pop-e: .016em;
   --pop-ring: transparent calc(var(--pop-r) - var(--pop-w) / 2 - var(--pop-e)), var(--pop-c) calc(var(--pop-r) - var(--pop-w) / 2 + var(--pop-e)), var(--pop-c) calc(var(--pop-r) + var(--pop-w) / 2 - var(--pop-e)), transparent calc(var(--pop-r) + var(--pop-w) / 2 + var(--pop-e));
   background:
     radial-gradient(circle at 50% calc(var(--pop-w) / 2 + var(--pop-r)), var(--pop-ring)) calc(var(--pop-p) / -4) calc(100% - var(--pop-a) - var(--pop-w) / 2) / var(--pop-p) calc(var(--pop-a) + var(--pop-w) / 2) repeat-x,
@@ -296,6 +294,9 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 .hb-rib::after { content: ""; position: absolute; inset: 0 -24px -10px -4px; }
 .rb { position: absolute; left: 0; right: 0; top: calc(100% - .5px); height: 4.5px; background: var(--accent); transform-origin: 50% 0; transform-style: preserve-3d; }
 .hb-rib > .rb { top: 0; }
+/* the cloth carries on over the edge it hangs from, out of sight past the page's clip: a strip that ended at the edge
+   showed its cut end, tilted, whenever it swung (Marcos, 4 Dec: "there's the end of the bookmark visible at the top") */
+.hb-rib > .rb::before { content: ""; position: absolute; left: 0; right: 0; bottom: calc(100% - .5px); height: 10px; background: var(--accent); }
 /* the V is drawn, not cut: a clip-path on a length turned in depth drops the whole length in Chromium once the ones above lie flat */
 .rb.foot { height: 8.5px; background:
   linear-gradient(var(--accent), var(--accent)) 0 0 / 100% calc(100% - 4.5px) no-repeat,
@@ -407,6 +408,11 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
    48 - 24 - 2 x 3 = 18 px (reader.ts, switcher) */
 .pn-row.onoff { display: flex; align-items: center; justify-content: space-between; }
 .pn-row.onoff .pn-lab { margin: 0; }
+/* a short choice beside its name (spacing, language): the keys only as wide as what they say */
+.pn-row.side { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.pn-row.side .pn-lab { margin: 0; }
+.pn-row.side .seg { flex: none; }
+.pn-row.side .seg button { flex: none; padding: 0 18px; }
 .tog { position: relative; flex: none; width: 48px; height: 30px; border: 0; border-radius: 15px; padding: 0; cursor: pointer; background: color-mix(in srgb, var(--ink) 14%, transparent); transition: background .25s ease; }
 /* its touch area, 44 px tall: more above than below, where the sheet ends */
 .tog::after { content: ""; position: absolute; inset: -10px -6px -4px; }
@@ -473,7 +479,7 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 @media (min-width: 700px) {
   .hb-page { padding-top: 110px; }
   .lib-shelf { gap: 6px 40px; }
-  .lib-top, .lib-sep { padding-left: 60px; padding-right: 60px; }
+  .lib-top { padding-left: 60px; padding-right: 60px; }
   .lib-card:first-of-type { margin-left: 60px; }
   .lib-card:last-of-type { margin-right: 60px; }
   .lib-where { font-size: 10.5px; }
