@@ -11,8 +11,13 @@
 // page laying the cloth behind it and getting smaller, and the foot turns over last and lands (a joint cannot open
 // past flat, into the paper: it bounces off it a little). Taken back, it rolls up from the foot and goes over the edge.
 //
+// It drops quickly, and bounces (Marcos, 4 Dec: "the book mark drops a bit faster and it bounces a little and swings
+// before settling into position"): when the cloth runs out at the foot it springs back up a few px, rolling the foot
+// part way up again, and falls back with a smaller bounce; the jolt of that landing is what sets it swinging.
+//
 // And it swings (Marcos, 4 Dec: "should have a little sideways movement, like curl and swing"). Let go, it is pushed
-// a little to one side, and hangs from the edge as a pendulum that settles in two or three swings. Cloth, not a rod:
+// a little to one side, the landing pushes it further, and it hangs from the edge as a pendulum that settles in
+// three swings. Cloth, not a rod:
 // each length follows the one above it a moment late, so the strip bends into a soft S as it goes across and the
 // foot arrives last. Only what has been laid flat bends this way; the roll rides the end of it whole.
 
@@ -27,9 +32,13 @@ const PLY = 2.2; // how fast the roll thickens with what is wound on it: what ma
 const EYE = 52; // px: hunny.css's perspective on .hb-rib. Close, so the roll stands wider than the strip it lays: all that shows it is a roll, in one flat colour
 const PEEK = 0.26; // of a finger's push: the roll coming over the edge, before any of it unrolls
 const HELD = 0.5; // how much of the strip a finger can unroll, or roll back up, before letting go does the rest
+const DROP = 900; // px a second, each second: how hard it falls once over the edge (the whole length in a fifth of a second)
+const DROP_V = 140; // px a second: the push it is let go with
+const BOUNCE = 0.4; // of its speed, back up, when the cloth runs out: the foot rolls back up about four px, then lands
 const SWING = 70; // the pendulum it hangs as: its pull back to plumb (a swing takes three quarters of a second)
-const SWING_C = 3.2; // and how soon it settles: two or three swings
-const KICK = 80; // degrees a second: the push across when it is let go (about six px at the foot)
+const SWING_C = 2.6; // and how soon it settles: three swings
+const KICK = 30; // degrees a second: the push across when it is let go
+const JOLT = 100; // degrees a second: the push across the landing gives it, the same way (about seven px at the foot)
 const FOLLOW = 46; // a second: how closely a length follows the one above
 const RAD = Math.PI / 180;
 const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
@@ -67,6 +76,7 @@ export class Ribbon {
   private swayV = 0;
   private z = new Array<number>(N).fill(0); // each length's lean across, degrees: the one above's, a moment late
   private held = false; // a finger has it: the roll is where the finger puts it
+  private landed = false; // the cloth has run out once since it was let go: the jolt is given once
   private raf = 0;
   private last = 0;
   private flip = 1;
@@ -107,8 +117,9 @@ export class Ribbon {
     this.held = false;
     if (instant || this.still()) return this.rest();
     if (on && this.u < L) {
-      // let go: a little push, and a swing across as it runs
-      this.uV = Math.max(this.uV, 70);
+      // let go: a push down, and a little one across as it runs
+      this.uV = Math.max(this.uV, DROP_V);
+      this.landed = false;
       this.flip = -this.flip;
       this.swayV += this.flip * KICK;
     } else if (!on && this.u > 0) {
@@ -155,10 +166,16 @@ export class Ribbon {
           let liftTo = 0;
           if (this.on) {
             // unrolling is a fall: once it is over the edge the roll runs down the page, gathering speed
-            if (this.lift < 0.45 && this.u < L) {
-              this.uV += (440 - 1.2 * this.uV) * s;
+            if (this.lift < 0.45 && (this.u < L || this.uV < 0)) {
+              this.uV += (DROP - 1.2 * this.uV) * s;
               this.u = Math.min(L, this.u + this.uV * s);
-              if (this.u >= L) this.uV = 0;
+              if (this.u >= L) {
+                // the cloth runs out: it springs back up a little and falls again, and the first landing jolts it
+                // across, the way it was already going
+                if (!this.landed) this.swayV += this.flip * JOLT;
+                this.landed = true;
+                this.uV = this.uV > 40 ? -this.uV * BOUNCE : 0;
+              }
             }
           } else {
             // rolling it back up is a pull; with all of it wound, it goes over the edge
@@ -166,19 +183,19 @@ export class Ribbon {
             this.u = Math.max(0, this.u + this.uV * s);
             if (this.u < UNIT) liftTo = 1;
           }
-          this.liftV += (-520 * (this.lift - liftTo) - 44 * this.liftV) * s;
+          this.liftV += (-900 * (this.lift - liftTo) - 58 * this.liftV) * s;
           this.lift += this.liftV * s;
         }
         for (let i = 0; i < N; i++) {
           // the lower a joint, the slower it answers: the foot is the last to turn over
-          const k = 1500 - 110 * i;
+          const k = 3200 - 200 * i;
           const c = 2 * (0.4 + 0.03 * i) * Math.sqrt(k);
           this.v[i] += (-k * (this.b[i] - this.target(i)) - c * this.v[i]) * s;
           this.b[i] += this.v[i] * s;
           // the page is in the way
           if (this.b[i] < 0) {
             this.b[i] = 0;
-            this.v[i] = -this.v[i] * 0.14;
+            this.v[i] = -this.v[i] * 0.3;
           }
         }
         this.swayV += (-SWING * this.sway - SWING_C * this.swayV) * s;
