@@ -65,7 +65,7 @@ const T = {
     wide: "Wide", square: "Square", shareBtn: "Share", save: "Save", hold: "Or hold the picture to keep it.", left: "min left", end2: "Read", vol: "Book",
     themes: { paper: "Paper", hunny: "Hunny", wood: "Wood", night: "Night" }, books: "Two books from the Wood",
     pages: "Chapter", start: "Start", lay: "Bound after it", tapMap: "Pinch or double-tap to look closer",
-    langs: { en: "English", es: "Spanish" }, markKey: "Bookmark",
+    langs: { en: "English", es: "Spanish" }, markKey: "Bookmark", popHigh: "Popular highlight",
     noMarksLib: "No bookmarks yet. In a book, the ribbon key keeps your place.", noHighsLib: "Nothing highlighted yet. In a book, hold a word and drag, then choose Highlight.",
     hunnySub: "with The Lay of Fangorn", hunnyBy: "M. Navarro · 2026", poohSub: "Decorations by E. H. Shepard", poohBy: "A. A. Milne · 1926",
     note: "Shepard's drawings and the map are from the 1926 edition.", changes: "Changes", close: "Close", asked: "Marcos", bug: "Marcos, a bug",
@@ -84,7 +84,7 @@ const T = {
     wide: "Ancha", square: "Cuadrada", shareBtn: "Compartir", save: "Guardar", hold: "O mantené el dedo en la imagen para guardarla.", left: "min", end2: "Leído", vol: "Libro",
     themes: { paper: "Papel", hunny: "Hunny", wood: "Bosque", night: "Noche" }, books: "Dos libros del Bosque",
     pages: "Capítulo", start: "Inicio", lay: "Encuadernado después", tapMap: "Pellizcá o tocá dos veces para acercarte",
-    langs: { en: "Inglés", es: "Español" }, markKey: "Marcador",
+    langs: { en: "Inglés", es: "Español" }, markKey: "Marcador", popHigh: "Subrayado popular",
     noMarksLib: "Todavía no hay marcadores. En un libro, la tecla de la cinta guarda tu lugar.", noHighsLib: "Todavía no hay nada subrayado. En un libro, mantené el dedo en una palabra y arrastrá, después elegí Subrayar.",
     hunnySub: "con El Cantar de Fangorn", hunnyBy: "M. Navarro · 2026", poohSub: "Dibujos de E. H. Shepard", poohBy: "A. A. Milne · 1926",
     note: "Los dibujos de Shepard y el mapa son de la edición de 1926.", changes: "Cambios", close: "Cerrar", asked: "Marcos", bug: "Marcos, un bicho",
@@ -1601,6 +1601,9 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     if (tgt.closest(".pg-end")) return;
     const s = window.getSelection();
     if (s && !s.isCollapsed) return;
+    // a popular quote's wiggly line, where it is drawn: its card (tapped again, it goes)
+    const pp = S.pop && !paneId && !(S.mode === "pages" && turnMoved) ? (tgt.closest("u.pop") as HTMLElement | null) : null;
+    if (pp) return selOn && selMark === pp ? hideSel() : showPopMenu(pp);
     if (selOn) return hideSel();
     if (paneId) return closePane();
     if (S.mode === "pages" && turnMoved) return;
@@ -2739,10 +2742,13 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     sel.style.left = `${x}px`;
     sel.style.top = `${y}px`;
   }
-  function showSel(buttons: { html: string; label: string; on: () => void }[], rect?: DOMRect) {
+  /** The floating card, with these keys; `tag`, words at its left that say what was tapped. A key can come back
+   *  `on` (drawn lit, as the ribbon key is when its page is marked). */
+  function showSel(buttons: { html: string; label: string; on: () => void; lit?: boolean }[], rect?: DOMRect, tag = "") {
     sel.innerHTML = "";
+    if (tag) sel.appendChild(h("span", "tag", tag));
     for (const b of buttons) {
-      const el = h("button", "", b.html);
+      const el = h("button", b.lit ? "marked" : "", b.html);
       el.type = "button";
       el.setAttribute("aria-label", b.label);
       el.addEventListener("pointerdown", (e) => e.preventDefault()); // keep the selection
@@ -2914,6 +2920,39 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       (p as HTMLElement).normalize?.();
     });
     staleSnaps();
+    haptic.select();
+  }
+  // A popular quote, tapped (Marcos, 4 Dec: "Tapping a wiggle line should have a floating card like the one when we
+  // select text that says popular highlight and the bookmark icon next to it"): the card says what the line is,
+  // and its ribbon key bookmarks the quote's paragraph, or takes the bookmark away; the key fills while it is marked.
+  function showPopMenu(pp: HTMLElement) {
+    const blk = pp.closest<HTMLElement>("[data-i]");
+    if (!book || !unit || !blk) return;
+    const i = +blk.dataset.i!;
+    const b = book;
+    const u = unit;
+    const markOf = () => store.marks.find((m) => m.book === b.id && m.lang === b.lang && m.u === u.id && m.i === i);
+    selMode = "mark";
+    selMark = pp;
+    const key = {
+      html: ICON.mark,
+      label: t().markKey,
+      lit: !!markOf(),
+      on: () => {
+        const m = markOf();
+        if (m) {
+          store.marks = store.marks.filter((x) => x !== m);
+          haptic.select();
+        } else {
+          store.marks.push({ id: uid(), book: b.id, lang: b.lang, u: u.id, i, t: Date.now() });
+          haptic.complete();
+        }
+        save();
+        syncRibbon();
+        sel.querySelector("button")?.classList.toggle("marked", !m);
+      },
+    };
+    showSel([key], undefined, t().popHigh);
     haptic.select();
   }
   function showHighMenu(mk: HTMLElement) {

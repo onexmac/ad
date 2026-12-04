@@ -360,7 +360,7 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 .bar-t { font: 400 15px/1.2 var(--display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variation-settings: "opsz" 7; }
 .bar-s { font: 500 10px/1.5 var(--ui); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .bm-fill { fill: var(--accent); stroke: var(--accent); transition: clip-path .45s cubic-bezier(.22, 1, .36, 1); clip-path: inset(0 0 100% 0); }
-.key.marked .bm-fill { clip-path: inset(0 0 0 0); }
+.key.marked .bm-fill, .hb-sel .marked .bm-fill { clip-path: inset(0 0 0 0); }
 
 /* panes */
 .pn { padding: 26px 20px 14px; }
@@ -444,6 +444,8 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 .hb-sel.on { pointer-events: auto; }
 .hb-sel button { width: 50px; height: 38px; padding: 0; border: 0; border-radius: 10px; background: none; color: inherit; display: grid; place-items: center; cursor: pointer; }
 .hb-sel button:active { background: color-mix(in srgb, var(--ink) 9%, transparent); }
+/* the words a card can carry at its left (a popular quote's: "Popular highlight"), level with its keys */
+.hb-sel .tag { padding: 0 4px 0 12px; font: 500 13px/38px var(--ui); letter-spacing: .01em; white-space: nowrap; }
 
 /* pictures in flight and open */
 .hb-fly { position: absolute; inset: 0; z-index: 12; background: var(--bg); opacity: 0; pointer-events: none; touch-action: none; }
