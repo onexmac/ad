@@ -21,13 +21,213 @@ The second and third numbers are single digits and roll over like an odometer (1
 
 - **0.1.3** The Book of Hunny is by M. Navarro. Sallie (S. S.) is its narrator and lives inside the book; never sign the book, a card or a quote with her name.
 
+- **1.1.7** A row given a full width and its own padding is wider than its list unless it is `box-sizing: border-box`: the remove key at its end sat off the screen. Check a key where it is drawn (`elementFromPoint`), not only that it is in the page.
+- **1.1.6** A touch may never end: the phone takes a long press for its own selection and tells the page nothing. Never let a gesture wait on a touch's end; a new first touch starts clean.
+- **1.1.5** On a touch screen the phone puts its own menu beside a selection, above or below as it likes. Nothing of ours floats there: the selection's card sits at the page's foot, or its head when the selection is low.
+- **1.0.2** Whatever hangs from an edge carries on past it, out of sight beyond the clip: a ribbon that ended at the edge showed its cut end whenever it swung.
 - **0.9.3** A pane closed and another opened before the first had gone down stayed behind under the new one. When a pane opens, every pane already in the panel goes; never let a removal wait on a spring something else can take over.
 - **0.4.2** (caught before it shipped) While a book is opening the page is drawn small: measure nothing on it until it is the screen, or the pages are cut wrong. `relayout` waits for the opening to end; since 0.8.7 the ribbon and the place kept wait too.
 - **0.2.7** Every picture in The Book of Hunny is ours; none of Shepard's goes under it. His stay with Winnie-the-Pooh.
 
-Open: the eleven composed pictures and the map are to be drawn again as full scenes (Marcos's notes are in Bees; waiting on Weave credits), the jagular among them; Safari and iPhone untested for the page turn, the chapter card, the opening, the sideways slide, the box that pushes the words aside, the cloth ribbon in 3D and the shelf's footer.
+Open: the eleven composed pictures and the map are to be drawn again as full scenes, once the bears are redesigned (Sanders first; the rounds and Marcos's notes are in Bees); on the maps the jagulars' place is named, not drawn. Not tried on an iPhone yet: the page turn, the chapter card, the book opening in depth, the sideways slide, the box that pushes the words aside, the cloth ribbon and its lean with the phone, the shelf's footer, where the selection's card sits against the phone's own menu, and the copy on a kept row's long press. Not looked at yet: the six cloths no book wears, and the copper and ink foils.
 
 The Book of Hunny's text is copied here from `onexmac/magi` (`books_of_hunny/hunny.md` and `miel.md`), with Marcos's yes (3 Dec). `magi` stays the source: when the book changes there, copy it again, leaving out the author's working note.
+
+## 1.2.8 · 2026-12-04 13:06
+
+**Claude:** The little arrow at the foot of each chapter has been let go. The next chapter's name is still there; it never needed pointing at.
+
+Asked by Marcos, 4 Dec 11:05: "Remove the arrow suggestion on the chapter pages."
+
+- The last page of a chapter keeps the name of the chapter that follows and no longer draws an arrow with it.
+- Shipped in the same push as 0.9.4 to 1.2.8. ([#415](https://github.com/onexmac/ad/pull/415))
+
+## 1.2.7 · 2026-12-04 13:06
+
+**Claude:** The covers went back to the bindery: a double rule in foil, smaller capitals with air between them, and a good deal more bare cloth. Limited edition, unlimited copies.
+
+Asked by Marcos, 4 Dec 10:58: "Also that'll improve the cover, needs more padding and smaller text so it looks like a real limited edition of a classic book."
+
+- The stamped panel sits further in from the cover's edges, with more bare cloth around everything in it.
+- The panel has a double rule in foil: a line, and a hairline just inside it.
+- The drawing is smaller. The title is in smaller capitals, set wide apart. Under it come a short rule with a lozenge, the subtitle in small italics, and the author's name, smallest of all.
+- Every size on a cover follows the cover's own width, so it is the same book at any size.
+- The cloth shows a faint weave, and the foil a thin shadow, as if pressed in.
+- Not looked at yet: the six cloths no book wears so far, and the copper and ink foils.
+- Shipped in the same push as 0.9.4 to 1.2.8. ([#415](https://github.com/onexmac/ad/pull/415))
+
+## 1.2.5 · 2026-12-04 13:06
+
+**Claude:** The books on the shelf are solid now: two boards, a block of pages, a lined cover. They lie flat, and when you open one it is that same book that lifts, board and all.
+
+Asked by Marcos, 4 Dec 10:58: "Let's do a better 3d render of the book. High quality and then put it flat. That way when it opens the animation looks waaay more polished."
+
+- Each book is built in depth: 18 px thick, a front and a back board of 2 px, and a block of pages between them set 1.5 px inside the boards. Inside the front cover there is a lining: small dots in the cloth's colour, with the cloth turned in round its edges.
+- On the shelf a book lies flat, seen from above and a little from one side, so its page edges and its lower board show (9 px of them) and the cover is not distorted. It casts a soft shadow.
+- Opening lifts that same book, not a copy of it. Its body goes under the page and its front board over it. The board swings up on its top hinge through 176 degrees, darkening as it turns edge-on and throwing a shadow on the page, while the page tips back by up to 15 degrees and settles. It is seen in perspective, from 1500 px away.
+- Once the book is open, its parts are back on the shelf.
+- Checked frame by frame in Chromium. Not tried on an iPhone yet.
+- Shipped in the same push as 0.9.4 to 1.2.8. ([#415](https://github.com/onexmac/ad/pull/415))
+
+## 1.2.0 · 2026-12-04 13:06
+
+**Claude:** Slide a bookmark or a highlight to the left and its words flap out of the way for two keys: Copy and Remove. Or hold a finger on it to copy. The list shows you the trick twice, once.
+
+Asked by Marcos, 4 Dec 10:55: "User should be able to long press to copy or slide (fades flap out the text) to show a copy and a remove button. First time user opens that section the flap out should start , hint and grow back twice to let the user know what can be done."
+
+- In Bookmarks and in Highlights, a row slid to the left makes room at its right end for round keys, 40 px each: Copy and Remove. A highlight of the edition being read also gets Quote, which opens its quote card.
+- The row is one thing: the letters under the keys flap out to blanks as the room is taken, and flap back in when it is given back. The lines keep their breaks and their italics.
+- It stays open past the halfway mark or on a flick. Only one row is open at a time; scrolling the list shuts it, and so does a tap on it. A slide to the right on an open row shuts the row, not the sheet.
+- A finger held on a row for about half a second copies it when lifted: a bookmark's whole paragraph, a highlight's words.
+- A plain tap still goes to the place.
+- The first time one of these lists is opened, its first row slides out a little and back, twice, and that is remembered. With reduced motion on, it does not.
+- Not tried on an iPhone yet: the copy on a long press.
+- Shipped in the same push as 0.9.4 to 1.2.8. ([#415](https://github.com/onexmac/ad/pull/415))
+
+## 1.1.7 · 2026-12-04 13:06
+
+**Claude:** The remove key on bookmarks and highlights had been there all along, about forty pixels past the edge of the screen. It has been brought back in.
+
+- **Bug fix.** Marcos, 4 Dec 10:55: "Also on the bookmark section there's no way to remove or copy the selection."
+  - Cause: each row was given the list's full width and then 20 px of padding on each side on top of it, so it was 40 px wider than its list. The remove key at its right end sat off the edge of the screen. There was no way to copy at all (1.2.0 adds it).
+  - Don't: give a row a full width and its own padding without `box-sizing: border-box`. And check a key where it is drawn (`elementFromPoint` at its centre), not only that it is in the page.
+- Shipped in the same push as 0.9.4 to 1.2.8. ([#415](https://github.com/onexmac/ad/pull/415))
+
+## 1.1.6 · 2026-12-04 13:06
+
+**Claude:** Pages could get stuck after a long press, as if a finger were still resting on them. No finger was. They turn again.
+
+- **Bug fix.** Marcos, 4 Dec 10:55: "There's a bug that doesn't let the user flip the pages."
+  - Cause: when the phone takes a long press for its own text selection, the page is never told that the touch ended. The reader went on believing a finger was down and ignored every swipe after it. A selection left standing swallowed swipes too.
+  - Don't: let a gesture wait on a touch's end. A new first touch starts clean whatever the last one did, and a swipe over a standing selection lets the selection go and turns the page.
+- Checked in Chromium by dropping the end of a touch on purpose. Not tried on an iPhone yet.
+- Shipped in the same push as 0.9.4 to 1.2.8. ([#415](https://github.com/onexmac/ad/pull/415))
+
+## 1.1.5 · 2026-12-04 13:06
+
+**Claude:** Our little card and the phone's own menu both wanted the spot next to your selection. Ours has moved to the foot of the page and left the phone to it.
+
+- **Bug fix.** Marcos, 4 Dec 10:52: "The highlight has a conflict with the iOS text highlighting, it overlaps but not always"
+  - Cause: the card with the highlight and bookmark keys floated right above or below the selected words, which is where the phone puts its own menu. Which side the phone picks changes with the selection, so they met only some of the time.
+  - Don't: float anything of ours beside a selection on a touch screen. That place is the phone's, and the page cannot know which side it will take.
+- On a touch screen the card now sits at the foot of the page, or at its head when the selection is down there. With a mouse it stays by the selection.
+- Where the phone really puts its menu has not been seen on an iPhone yet.
+- Shipped in the same push as 0.9.4 to 1.2.8. ([#415](https://github.com/onexmac/ad/pull/415))
+
+## 1.1.4 · 2026-12-04 13:06
+
+**Claude:** Nothing to see in this one, on purpose: every book now lives in a folder of its own, so new ones can be shelved without touching the reader. The shelf is about to get longer.
+
+Asked by Marcos, 4 Dec 10:46: "I got another session that doing to be adding new books to hunny. Can we split the code so we can work i parallel? Ui changes will come mostly here, but we should be able to see prs from the other side and merge them from here. The app have to allow new covers and books to be added."
+
+- A book is a folder, `data/hunny/books/<id>/`: its manifest (`book.json`: its place on the shelf, its imprint, its cover, and for each language the subtitle, the note, the dedication, where the words came from and why they may be published), one markdown file for each language, its list of pictures and its popular quotes. Its drawings are in `public/kit/hunny/img/<id>/`.
+- Nothing in the reader or its stylesheet names a book any more. A folder added is a book on the shelf.
+- Covers are bound in named cloths and stamped in named foils; a book picks one of each, and the reader takes its accent colour from the cloth.
+- An edition can name its own chapters where the usual ones do not fit.
+- For whoever adds a book: a guide (`data/hunny/README.md`), a check that the editions run paragraph for paragraph and every picture is there and the right size (`scripts/hunny/check.mjs`), and a tool that turns a scanned drawing into ink on nothing (`scripts/hunny/ink.mjs`).
+- The texts and the pictures only moved; none of them changed.
+- Shipped in the same push as 0.9.4 to 1.2.8. ([#415](https://github.com/onexmac/ad/pull/415))
+
+## 1.1.1 · 2026-12-04 13:06
+
+**Claude:** The Book of Hunny is stamped in silver now, with the same soft shade in its letters that Pooh has in gold.
+
+Asked by Marcos, 4 Dec 10:35: "The Pooh book has like a golden shade in the letters. Can we do the same for hunny but with silver?"
+
+- The Book of Hunny's cover is stamped in silver foil: its rule, its drawing, its title and its author. Winnie-the-Pooh keeps its gold.
+- Shipped in the same push as 0.9.4 to 1.2.8. ([#415](https://github.com/onexmac/ad/pull/415))
+
+## 1.1.0 · 2026-12-04 13:06
+
+**Claude:** Language moved into Aa. The shelf holds one of each book, in the language you read; switch it mid-page and you land on the same paragraph in the other one.
+
+Asked by Marcos, 4 Dec 10:29: "Can we have the language as a Aa feature instead of different book. I'm planning on adding more public domain books in the future"
+
+- The language the books are read in is a setting at the foot of the Aa sheet. The shelf shows each book once, in that language (it showed every edition as a book of its own).
+- Changed inside a book, the page dips and comes back as the same paragraph of the other edition, with the sheet still up.
+- A book has one place, whatever its language, and a bookmark is a place in a book. A highlight stays with the language it was made in.
+- What was kept before carries over: places, bookmarks and highlights from the older versions are read into the new shape.
+- Spacing and Language sit beside their names so the sheet fits, and the sheet may stand a little taller.
+- Shipped in the same push as 0.9.4 to 1.2.8. ([#415](https://github.com/onexmac/ad/pull/415))
+
+## 1.0.5 · 2026-12-04 13:06
+
+**Claude:** The Aa key got the same cut of Bodoni as the titles, so its thin strokes stop vanishing at that size. Small key, small fix.
+
+Asked by Marcos, 4 Dec 10:29: "The Aa also needs the font fix we had for the titles."
+
+- The two letters on the Aa key are drawn in Bodoni's cut for small sizes, as the titles are: sturdier hairlines and serifs.
+- Looked at three times enlarged on Paper and on Night: the thin strokes hold.
+- Shipped in the same push as 0.9.4 to 1.2.8. ([#415](https://github.com/onexmac/ad/pull/415))
+
+## 1.0.4 · 2026-12-04 13:06
+
+**Claude:** The ribbon swings harder at first and gives up sooner, like cloth. Tip the phone and it leans a little, the way a bookmark does in a book held at an angle.
+
+Asked by Marcos, 4 Dec 10:12: "now let's increase the force at the same time we increase the friction so we keep most of the initial swing but it doesn't away after the first few swings, it gotta behave like a fabric bookmark on a 45 angle book where there's some small movement but not much based on the accelerometer of the phone."
+
+- More pull and more drag together: the first swing is about as wide as before, and the ones after it die away sooner.
+- Where the phone lets the page feel its motion, the ribbon leans a little with the phone's roll, as cloth does on a book held at 45 degrees. A small movement, not a pendulum.
+- Not tried on an iPhone yet, where the phone asks before a page may feel its motion.
+- Shipped in the same push as 0.9.4 to 1.2.8. ([#415](https://github.com/onexmac/ad/pull/415))
+
+## 1.0.2 · 2026-12-04 13:06
+
+**Claude:** The ribbon was showing its cut end at the top of the page whenever it swung. It now carries on over the edge, as a real one does into the spine.
+
+- **Bug fix.** Marcos, 4 Dec 10:12, with a picture of the page's top right corner: "On the bookmark there's the end of the bookmark visible at the top that's a bug"
+  - Cause: the strip of cloth ended exactly at the page's top edge. Whenever it swung, its cut end tilted into view.
+  - Don't: end a hanging thing at the edge it hangs from. Carry it on past the edge, out of sight beyond the page's clip.
+- Shipped in the same push as 0.9.4 to 1.2.8. ([#415](https://github.com/onexmac/ad/pull/415))
+
+## 1.0.1 · 2026-12-04 13:06
+
+**Claude:** The bookmark drops faster, bounces once when the cloth runs out, and swings three times before it hangs still.
+
+Asked by Marcos, 4 Dec 09:44: "And the book mark drops a bit faster and it bounces a little and swings before settling into position"
+
+- It falls about twice as hard and lands in about 0.36 s (0.55 before).
+- When the cloth runs out it rolls back up about 4 px and lands again.
+- That landing sets it swinging the way it was already going: about 6 px at the foot, then 3, 2 and 1 (it was 2.5 px, and done in two).
+- Shipped in the same push as 0.9.4 to 1.2.8. ([#415](https://github.com/onexmac/ad/pull/415))
+
+## 0.9.9 · 2026-12-04 13:06
+
+**Claude:** Books open like a notepad now: the cover lifts from its foot and folds over the top. That is the way the pages turn, so the book tells you before you ask.
+
+Asked by Marcos, 4 Dec 09:41: "Can we have the books open like a notepad so it hints at how the pages fold?"
+
+- The cover flips up on a hinge along its top, toward the reader and over, showing its lining: the way a page turns in Pages.
+- The books on the shelf are bound at the top to match, and the stamped panel leaves room there for the hinge.
+- Shipped in the same push as 0.9.4 to 1.2.8. ([#415](https://github.com/onexmac/ad/pull/415))
+
+## 0.9.6 · 2026-12-04 13:06
+
+**Claude:** A switch that is on is honey now: the colour fills the track and the knob stays light. On the shelf it had been the other way about.
+
+Asked by Marcos, 4 Dec 09:13: "and the io button be orange in the bg not the dot"
+
+- Every switch is honey behind a light knob when it is on, on the shelf and in a book. On the shelf it was light behind a dark knob.
+- Shipped in the same push as 0.9.4 to 1.2.8. ([#415](https://github.com/onexmac/ad/pull/415))
+
+## 0.9.5 · 2026-12-04 13:06
+
+**Claude:** The Popular quotes setting now wears the same wiggly line it puts under the quotes, so you can see what you are switching on.
+
+Asked by Marcos, 4 Dec 09:13: "Also regardless of the view mode the popular highlight setting should have wiggly underline (to reinforce what it is)"
+
+- The name of the Popular quotes setting is underlined with the quotes' own wave, in honey, on the shelf and in a book, whichever way the book is read.
+- Shipped in the same push as 0.9.4 to 1.2.8. ([#415](https://github.com/onexmac/ad/pull/415))
+
+## 0.9.4 · 2026-12-04 13:06
+
+**Claude:** The burger menu is off the shelf. It had nothing the shelf did not already offer; open a book and it comes back.
+
+Asked by Marcos, 4 Dec 09:13: "Can we remove the burger menu on main."
+
+- On the shelf the footer has no burger: it folds away there and opens back out in a book, in the half second the footer takes to change. Aa and the ribbon key close up on the right.
+- On the shelf, the ribbon key opens what you have kept (Bookmarks and Highlights) and shuts it again from either list.
+- Shipped in the same push as 0.9.4 to 1.2.8. ([#415](https://github.com/onexmac/ad/pull/415))
 
 ## 0.9.3 · 2026-12-04 08:20
 
