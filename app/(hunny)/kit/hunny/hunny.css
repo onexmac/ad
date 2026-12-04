@@ -376,24 +376,25 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 .hb-card .hb-scroll { overflow: hidden; }
 
 /* ---------- the ribbon ---------- */
-/* The ribbon (lib/hunny/ribbon.ts): a strip of cloth in one flat colour, hanging from the top edge where the edge is
+/* The ribbon (lib/hunny/ribbon.ts): a strip of cloth in one flat colour, fastened at the top edge where the edge is
    straight: it starts a pixel past the frame's corner (28), and the page's margin is wide enough to hold it clear of
    every word (42: 29 + 9 + 4). It is cut into ten short lengths and a foot, each hinged to the one above and turned
-   in depth, so it is kept rolled up behind the edge and unrolls down the page as cloth; the foot has the V cut out
-   of it. Nothing is laid on it: no second part, no shade, no sheen, the same colour on its back (Marcos, 3 Dec:
-   "plain orange good, no showdown good"). */
+   in depth; the foot has the V cut out of it. Nothing is laid on it: no second part, no shade, no sheen, the same
+   colour on its back (Marcos, 3 Dec: "plain orange good, no showdown good").
+   It begins at the edge and nothing of it is ever above the edge (Marcos, 4 Dec: "on the top the rectangle from where
+   it came overshoot itself"): no cloth past the hinge, nothing waiting up there for the frame to cut off. A length is
+   as tall as what of it has come over the edge (ribbon.ts sets each one's height), so the strip grows out of the edge. */
 .hb-rib { position: absolute; top: 0; right: 29px; width: 9px; height: 48px; z-index: 6; cursor: pointer; perspective: 52px; perspective-origin: 50% 0; visibility: hidden; }
 .hb-rib::after { content: ""; position: absolute; inset: 0 -24px -10px -4px; }
-.rb { position: absolute; left: 0; right: 0; top: calc(100% - .5px); height: 4.5px; background: var(--accent); transform-origin: 50% 0; transform-style: preserve-3d; }
+/* each length laps a px under the one above: two edges that only met would show the paper between them as a hairline
+   whenever they fall between pixels, which is all the time it is moving */
+.rb { position: absolute; left: 0; right: 0; top: calc(100% - 1px); height: 5px; background: var(--accent); transform-origin: 50% 0; transform-style: preserve-3d; }
 .hb-rib > .rb { top: 0; }
-/* the cloth carries on over the edge it hangs from, out of sight past the page's clip: a strip that ended at the edge
-   showed its cut end, tilted, whenever it swung (Marcos, 4 Dec: "there's the end of the bookmark visible at the top") */
-.hb-rib > .rb::before { content: ""; position: absolute; left: 0; right: 0; bottom: calc(100% - .5px); height: 10px; background: var(--accent); }
-/* the V is drawn, not cut: a clip-path on a length turned in depth drops the whole length in Chromium once the ones above lie flat */
-.rb.foot { height: 8.5px; background:
-  linear-gradient(var(--accent), var(--accent)) 0 0 / 100% calc(100% - 4.5px) no-repeat,
-  linear-gradient(to bottom right, var(--accent) calc(50% - .08px), transparent calc(50% + .08px)) 0 100% / 50% 4.5px no-repeat,
-  linear-gradient(to bottom left, var(--accent) calc(50% - .08px), transparent calc(50% + .08px)) 100% 100% / 50% 4.5px no-repeat; }
+/* the V is drawn, not cut, and in one piece: a clip-path or a mask on a length turned in depth is drawn soft or not at
+   all in Chromium, and a band with two triangles under it shows the line where they meet while the foot is curled.
+   One sweep about the notch's point: the quarter turn that points down the page is left out. The point is 4.5 px up
+   from the foot's end, so while the foot is still coming over the edge only its two tips show. */
+.rb.foot { height: 9px; background: conic-gradient(from 135deg at 50% calc(100% - 4.5px), transparent 90deg, var(--accent) 0); }
 
 /* ---------- snap and pages ---------- */
 .snap-marks { position: absolute; inset: 0; pointer-events: none; }
