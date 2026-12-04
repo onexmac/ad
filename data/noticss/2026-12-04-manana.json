@@ -1,0 +1,2943 @@
+{
+  "schemaVersion": 7,
+  "date": "2026-12-04",
+  "slot": "manana",
+  "number": 19,
+  "generatedAt": "2026-12-04T20:08:49.506Z",
+  "isSample": false,
+  "weather": {
+    "place": "Cartago",
+    "tempC": 20,
+    "maxC": 23,
+    "minC": 16,
+    "code": 53,
+    "condition": "llovizna",
+    "glyph": "rain",
+    "cloudCover": 95,
+    "rainProb": 47,
+    "sunrise": "05:38",
+    "sunset": "17:13",
+    "rainHours": [
+      8,
+      9,
+      10,
+      12,
+      15,
+      18,
+      20,
+      18,
+      14,
+      12,
+      14,
+      18,
+      24,
+      33,
+      43,
+      47,
+      41,
+      30,
+      20,
+      13,
+      8,
+      4,
+      3,
+      3
+    ],
+    "sky": [
+      "#2b4263",
+      "#587394",
+      "#90a4b9",
+      "#c7ccca",
+      "#eadac2"
+    ],
+    "source": {
+      "name": "Open-Meteo",
+      "url": "https://open-meteo.com/",
+      "lang": null
+    }
+  },
+  "indicators": [
+    {
+      "id": "usd_crc",
+      "label": "Dólar",
+      "value": "₡444,44",
+      "delta": -0.57,
+      "unit": "CRC",
+      "note": "venta · BCCR",
+      "series": [
+        454.65,
+        454.41,
+        453.34,
+        452.13,
+        452.13,
+        452.13,
+        451.02,
+        445.39,
+        445.39,
+        445.01,
+        444.44
+      ],
+      "seriesNote": "Venta de referencia BCCR del 4 nov al 4 dic de 2026 (Banco General y La Nación); sin datos entre el 11 y el 30 de noviembre"
+    },
+    {
+      "id": "tba",
+      "label": "Tasa Básica",
+      "value": "3,56 %",
+      "delta": 0,
+      "unit": "%",
+      "note": "BCCR",
+      "series": [
+        3.59,
+        3.56,
+        3.57,
+        3.55,
+        3.56,
+        3.56,
+        3.56,
+        3.56
+      ],
+      "seriesNote": "Comunicados del BCCR por fecha de vigencia, 10 set al 3 dic de 2026; el dato del 15 oct viene del blog de Alegra"
+    },
+    {
+      "id": "contenedor",
+      "label": "Contenedor",
+      "value": "$4.308",
+      "delta": 276,
+      "unit": "USD/40ft",
+      "note": "Drewry WCI",
+      "series": [
+        4351,
+        4485,
+        4176,
+        4032,
+        4308
+      ],
+      "seriesNote": "Semanas 41, 42 y 47 (Shipping Telegraph), 26 nov y 3 dic de 2026 (Drewry)"
+    },
+    {
+      "id": "cemento",
+      "label": "Cemento",
+      "value": null,
+      "delta": null,
+      "unit": "índice",
+      "note": "INEC",
+      "series": null,
+      "seriesNote": null
+    },
+    {
+      "id": "acero",
+      "label": "Varilla",
+      "value": null,
+      "delta": null,
+      "unit": "índice",
+      "note": "INEC",
+      "series": null,
+      "seriesNote": null
+    }
+  ],
+  "subjects": [
+    {
+      "id": "presupuesto-2027-segundo-debate",
+      "category": "politica",
+      "scope": "cr",
+      "importance": 3,
+      "headline": true,
+      "imageQuery": "Costa Rica Legislative Assembly building",
+      "title": "Empresarios y Frente Amplio escalan el pleito del presupuesto 2027",
+      "synopsis": "UCCAEP y la Cámara de Industrias condenaron el desacato de Pueblo Soberano a la Sala IV, y el Frente Amplio anunció un amparo y acciones penales contra Hacienda. El texto del PPSO ya está en Casa Presidencial y el conflicto pasa a ser de seguridad jurídica, algo que pesa en la inversión. Falta ver si el Ejecutivo lo publica y cómo resuelve la Sala IV la cautelar del PLN.",
+      "image": {
+        "url": "https://www.larepublica.net/media-library/image.png?id=68825614&width=1200&height=600&coordinates=0%2C14%2C0%2C14",
+        "color": "https://www.larepublica.net/media-library/image.png?id=68825614&width=1200&height=600&coordinates=0%2C14%2C0%2C14",
+        "alt": "Empresarios y Frente Amplio escalan el pleito del presupuesto 2027",
+        "credit": "La República"
+      },
+      "snippets": [
+        {
+          "id": "presupuesto-2027-segundo-debate-uccaep",
+          "kind": "fact",
+          "importance": 3,
+          "published": "2026-12-04",
+          "headline": "Los gremios condenan el desacato",
+          "body": "UCCAEP y la Cámara de Industrias pidieron proteger la seguridad jurídica y condenaron que Pueblo Soberano no cumpla las órdenes de la Sala IV. Hablan de un «escenario inédito».",
+          "why": "El conflicto deja de ser solo partidario y entra en el cálculo de riesgo de quienes invierten.",
+          "image": {
+            "url": "https://live.staticflickr.com/1091/747112184_04d21fb9ce_b.jpg",
+            "color": "https://live.staticflickr.com/1091/747112184_04d21fb9ce_b.jpg",
+            "alt": "Los gremios condenan el desacato",
+            "credit": "Archivo · dungodung · flickr · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "presupuesto",
+            "sala iv",
+            "uccaep"
+          ],
+          "source": {
+            "name": "La República",
+            "url": "https://www.larepublica.net/uccaep-pide-proteger-seguridad-juridica-y-condena-desacato-de-pueblo-soberano-a-sala-iv/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "presupuesto-2027-segundo-debate-frente-amplio",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-12-04",
+          "headline": "Frente Amplio va contra Hacienda",
+          "body": "La bancada anunció un recurso de amparo y acciones penales por supuesto desacato a resoluciones de la Sala IV sobre los presupuestos de 2026 y 2027.",
+          "why": null,
+          "image": {
+            "url": "https://www.nacion.com/resizer/v2/VXWDUQI5XRG47P7PB6JHGQUZYA.JPG?smart=true&auth=245413b29c829c9e82b1535d3152144e7acf2589baa7ac3e5eddb9809578db9e&width=1440",
+            "color": "https://www.nacion.com/resizer/v2/VXWDUQI5XRG47P7PB6JHGQUZYA.JPG?smart=true&auth=245413b29c829c9e82b1535d3152144e7acf2589baa7ac3e5eddb9809578db9e&width=1440",
+            "alt": "Frente Amplio va contra Hacienda",
+            "credit": "La Nación"
+          },
+          "tags": [
+            "presupuesto",
+            "frente amplio",
+            "hacienda"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/politica/frente-amplio-anuncia-amparo-contra-hacienda-y/GBVR5GHZ7JCEVNP4GNDN2WHXUQ/story/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "presupuesto-2027-segundo-debate-envio",
+          "kind": "event",
+          "importance": 3,
+          "published": "2026-12-04",
+          "headline": "El texto ya está en Casa Presidencial",
+          "body": "La presidenta legislativa Yara Jiménez envió el miércoles la versión impuesta por el PPSO, tres horas antes de que el plenario votara la moción del PLN.",
+          "why": "El próximo paso le toca al Ejecutivo: publicar o no esa versión.",
+          "image": {
+            "url": "https://www.nacion.com/resizer/v2/DEKQECTGZNFCFK54YX3XFEP774.jpeg?smart=true&auth=05a1b97fc3adce92ac5d2a184d686baba039991b570c0af773dc5977120573a9&width=1440",
+            "color": "https://www.nacion.com/resizer/v2/DEKQECTGZNFCFK54YX3XFEP774.jpeg?smart=true&auth=05a1b97fc3adce92ac5d2a184d686baba039991b570c0af773dc5977120573a9&width=1440",
+            "alt": "El texto ya está en Casa Presidencial",
+            "credit": "La Nación"
+          },
+          "tags": [
+            "presupuesto",
+            "asamblea legislativa"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/politica/yara-jimenez-envio-version-del-presupuesto-2027/DK55UPJHPNACXLVTEH6F674PHI/story/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "presupuesto-2027-segundo-debate-abogados",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-12-04",
+          "headline": "Costo internacional del desacato",
+          "body": "Abogados consultados por CRHoy advierten que el desacato proyecta a Costa Rica como un Estado menos confiable fuera del país.",
+          "why": null,
+          "image": {
+            "url": "https://images.hoy.cr/wp-content/uploads/2026/11/Asamblea-y-Sala-1024x576.png",
+            "color": "https://images.hoy.cr/wp-content/uploads/2026/11/Asamblea-y-Sala-1024x576.png",
+            "alt": "Costo internacional del desacato",
+            "credit": "CRHoy"
+          },
+          "tags": [
+            "seguridad jurídica",
+            "presupuesto"
+          ],
+          "source": {
+            "name": "CRHoy",
+            "url": "https://www.crhoy.com/nacionales/especialistas-advierten-inseguridad-juridica-por-manejo-del-presupuesto-2027/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "presupuesto-2027-segundo-debate-vargas",
+          "kind": "quote",
+          "importance": 2,
+          "published": "2026-12-03",
+          "headline": "La presidenta de la Corte advierte",
+          "body": "Patricia Vargas: «Desacatar una resolución judicial es irrespetar la Constitución, ignorar la separación de poderes y poner en riesgo la seguridad jurídica de este país».",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3955/15283738440_fd37e82eeb_b.jpg",
+            "color": "https://live.staticflickr.com/3955/15283738440_fd37e82eeb_b.jpg",
+            "alt": "La presidenta de la Corte advierte",
+            "credit": "Archivo · NASAKennedy · nasa · CC BY-NC",
+            "stock": true
+          },
+          "tags": [
+            "poder judicial",
+            "sala iv"
+          ],
+          "source": {
+            "name": "Observador",
+            "url": null,
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "boquete-projects-bicsa",
+      "category": "negocios",
+      "scope": "cr",
+      "importance": 3,
+      "headline": true,
+      "imageQuery": "solar panel farm Costa Rica",
+      "title": "Banco del BCR y el BN ofreció financiar todo un contrato de Boquete con el ICE",
+      "synopsis": "Bicsa, propiedad del BCR y el BN, dio a Boquete Projects una carta para financiar hasta $84,8 millones del parque solar Las Delicias, que el ICE le adjudicó por $78 millones pese a una denuncia sobre su experiencia. El caso expone cómo verifican ICE y AyA a los oferentes y cuándo se justifica contratar por urgencia. Hay que ver si intervienen la Contraloría o una comisión legislativa.",
+      "image": {
+        "url": "https://www.nacion.com/resizer/v2/XRCUWPSYU5HZBM62DGPKIYF6EY.png?smart=true&auth=5f9f9c0f24749ea8436341d6a0420c41bfca0daf08bca01bec0b076e2224e3e7&width=1440",
+        "color": "https://www.nacion.com/resizer/v2/XRCUWPSYU5HZBM62DGPKIYF6EY.png?smart=true&auth=5f9f9c0f24749ea8436341d6a0420c41bfca0daf08bca01bec0b076e2224e3e7&width=1440",
+        "alt": "Banco del BCR y el BN ofreció financiar todo un contrato de Boquete con el ICE",
+        "credit": "La Nación"
+      },
+      "snippets": [
+        {
+          "id": "boquete-projects-bicsa-carta",
+          "kind": "number",
+          "importance": 3,
+          "published": "2026-12-04",
+          "headline": "Hasta $84,8 millones",
+          "body": "Seis semanas después de inscribirse Boquete en Sicop, Bicsa le dio una carta de intención para financiar el 100% del proyecto si ganaba. La firmó Lourdes Sánchez, gerenta de negocios de Bicsa en Panamá.",
+          "why": "Es un banco de capital estatal respaldando a una empresa sin oficina ni empleados en el país.",
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Alajuela_Costa_Rica_garden_tub_May_2018.png/1280px-Alajuela_Costa_Rica_garden_tub_May_2018.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "color": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Alajuela_Costa_Rica_garden_tub_May_2018.png/1280px-Alajuela_Costa_Rica_garden_tub_May_2018.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "alt": "Hasta $84,8 millones",
+            "credit": "Archivo · Asdfjrjjj · Wikimedia Commons · CC BY-SA 4.0",
+            "stock": true
+          },
+          "tags": [
+            "bicsa",
+            "ice",
+            "compras públicas"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/economia/bicsa-propiedad-del-bcr-y-bn-ofrecio-a-empresa/UEH75LS3ERHP5EI42O26J36QMQ/story/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "boquete-projects-bicsa-respuesta",
+          "kind": "quote",
+          "importance": 2,
+          "published": "2026-12-04",
+          "headline": "Bicsa: no hay crédito formalizado",
+          "body": "El banco dice que la carta «no constituye una aprobación crediticia formal» y que «a la fecha, Bicsa no ha formalizado contrato de crédito alguno»; habla de un posible factoraje sobre facturas de avance de obra.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3035/3001203196_c029522a48_b.jpg",
+            "color": "https://live.staticflickr.com/3035/3001203196_c029522a48_b.jpg",
+            "alt": "Bicsa: no hay crédito formalizado",
+            "credit": "Archivo · JetPunk.com · flickr · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "bicsa",
+            "banca estatal"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/economia/bicsa-propiedad-del-bcr-y-bn-ofrecio-a-empresa/UEH75LS3ERHP5EI42O26J36QMQ/story/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "boquete-projects-bicsa-ice",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-12-04",
+          "headline": "Adjudicado dos días después de una denuncia",
+          "body": "El ICE adjudicó el 21 de agosto el parque solar Las Delicias, en Montes de Oro, al consorcio de Boquete con la china Zhejiang Industrial Equipment Installation Group por $76,08 millones de obra y $2,26 millones de mantenimiento. Dos días antes había recibido una denuncia por presuntos datos falsos sobre su experiencia.",
+          "why": "El ICE dice que no tenía herramientas para verificar hechos ocurridos en China.",
+          "image": {
+            "url": "https://live.staticflickr.com/44/402233062_89024b13ce_b.jpg",
+            "color": "https://live.staticflickr.com/44/402233062_89024b13ce_b.jpg",
+            "alt": "Adjudicado dos días después de una denuncia",
+            "credit": "Archivo · thombo2 · flickr · CC BY-NC-SA",
+            "stock": true
+          },
+          "tags": [
+            "ice",
+            "licitaciones"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/economia/bicsa-propiedad-del-bcr-y-bn-ofrecio-a-empresa/UEH75LS3ERHP5EI42O26J36QMQ/story/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "boquete-projects-bicsa-contratos",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-12-04",
+          "headline": "$86 millones en ocho meses",
+          "body": "Boquete ganó cuatro contratos con AyA e ICE por $86 millones (₡38.000 millones) sin oficina ni empleados registrados en Costa Rica. En dos fue la única empresa invitada.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/97/266102702_72a24f3dac_b.jpg",
+            "color": "https://live.staticflickr.com/97/266102702_72a24f3dac_b.jpg",
+            "alt": "$86 millones en ocho meses",
+            "credit": "Archivo · denetsnuff · flickr · CC BY-NC-ND",
+            "stock": true
+          },
+          "tags": [
+            "aya",
+            "ice",
+            "compras públicas"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": null,
+            "lang": "es"
+          }
+        },
+        {
+          "id": "boquete-projects-bicsa-cisternas",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-02",
+          "headline": "Cisternas con 106 días de atraso",
+          "body": "La primera entrega de camiones cisterna al AyA tardó 106 días; aun así, la institución le adjudicó dos contratos más pese a la oposición de su Dirección Jurídica a una prórroga.",
+          "why": null,
+          "image": {
+            "url": "https://ticotimes.net/wp-content/uploads/2026/08/water-aya-1068x713.jpeg",
+            "color": "https://ticotimes.net/wp-content/uploads/2026/08/water-aya-1068x713.jpeg",
+            "alt": "Cisternas con 106 días de atraso",
+            "credit": "The Tico Times"
+          },
+          "tags": [
+            "aya",
+            "cisternas"
+          ],
+          "source": {
+            "name": "The Tico Times",
+            "url": "https://ticotimes.net/2026/12/02/panamanian-firm-86-million-costa-rica-contracts",
+            "lang": "en"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tarifas-electricas-2027",
+      "category": "economia",
+      "scope": "cr",
+      "importance": 2,
+      "headline": true,
+      "imageQuery": "electric power lines Costa Rica",
+      "title": "La luz con el ICE subiría cerca de 8% en 2027",
+      "synopsis": "Aresep propone alzas preliminares de cerca de 8% para clientes del ICE y 5,56% para los de la CNFL, frente al 14,15% y 11,26% que pedía el ICE por el gasto en combustibles. La tarifa pesa en la operación de las empresas y en el costo de vida; en Cartago importa la cifra de JASEC, que aún no aparece. Vienen la audiencia pública y la resolución final, que regiría desde el 1 de enero.",
+      "image": {
+        "url": "https://img.delfino.cr/wp-content/uploads/2026/05/kmarius-electric-5286594_1920-1024x683.jpg",
+        "color": "https://img.delfino.cr/wp-content/uploads/2026/05/kmarius-electric-5286594_1920-1024x683.jpg",
+        "alt": "La luz con el ICE subiría cerca de 8% en 2027",
+        "credit": "Delfino"
+      },
+      "snippets": [
+        {
+          "id": "tarifas-electricas-2027-cifras",
+          "kind": "number",
+          "importance": 3,
+          "published": "2026-12-04",
+          "headline": "8% ICE, 5,56% CNFL",
+          "body": "Aresep anunció las cifras preliminares de ajuste tarifario para 2027: alrededor de 8% para los clientes del ICE y 5,56% para los de la CNFL.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/5186/5675661758_aab5a462fa_b.jpg",
+            "color": "https://live.staticflickr.com/5186/5675661758_aab5a462fa_b.jpg",
+            "alt": "8% ICE, 5,56% CNFL",
+            "credit": "Archivo · roger4336 · flickr · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "aresep",
+            "electricidad",
+            "tarifas"
+          ],
+          "source": {
+            "name": "Delfino",
+            "url": "https://delfino.cr/2026/12/aresep-propone-aumento-del-8-en-tarifas-electricas-del-ice-y-del-5-en-las-de-la-cnfl-para-2027",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "tarifas-electricas-2027-ice-pedia",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-12-04",
+          "headline": "Aresep recortó la proyección térmica",
+          "body": "Con sus estimaciones, el ICE habría subido 14,15% y 11,26%. Aresep redujo en 40% la generación con combustibles que proyectaba y estima más ingresos por exportar electricidad.",
+          "why": null,
+          "image": {
+            "url": "https://www.elfinancierocr.com/resizer/v2/6U6ARHJQWFFCHG6OBSNEOW4DFA.jpg?smart=true&auth=482b5f7c5b0303ce91bad90ff08ba7b49de80559bdf33f68556244e2ca5d35bd&width=1440",
+            "color": "https://www.elfinancierocr.com/resizer/v2/6U6ARHJQWFFCHG6OBSNEOW4DFA.jpg?smart=true&auth=482b5f7c5b0303ce91bad90ff08ba7b49de80559bdf33f68556244e2ca5d35bd&width=1440",
+            "alt": "Aresep recortó la proyección térmica",
+            "credit": "El Financiero"
+          },
+          "tags": [
+            "ice",
+            "generación térmica"
+          ],
+          "source": {
+            "name": "El Financiero",
+            "url": "https://www.elfinancierocr.com/economia-y-politica/tarifa-electrica-del-ice-subiria-cerca-de-8-y-la/O5HOZAL5ANC3DBPXVJ7UJWUSUM/story/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "tarifas-electricas-2027-combustibles",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-12-03",
+          "headline": "Más de ₡64.000 millones en combustibles",
+          "body": "El ICE proyecta gastar más de ₡64.000 millones en combustibles para generar electricidad el próximo año.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/2635/4221135356_ff080eb308_b.jpg",
+            "color": "https://live.staticflickr.com/2635/4221135356_ff080eb308_b.jpg",
+            "alt": "Más de ₡64.000 millones en combustibles",
+            "credit": "Archivo · roger4336 · flickr · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "ice",
+            "combustibles"
+          ],
+          "source": {
+            "name": "Monumental",
+            "url": null,
+            "lang": "es"
+          }
+        },
+        {
+          "id": "tarifas-electricas-2027-rebajas",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-04",
+          "headline": "Algunas distribuidoras bajarían",
+          "body": "Algunas distribuidoras tendrían pequeñas rebajas; Monumental menciona a la ESPH y a Coopelesca. La cifra de JASEC no se conoce aún.",
+          "why": "JASEC es la distribuidora de Cartago.",
+          "image": {
+            "url": "https://www.elfinancierocr.com/resizer/v2/6U6ARHJQWFFCHG6OBSNEOW4DFA.jpg?smart=true&auth=482b5f7c5b0303ce91bad90ff08ba7b49de80559bdf33f68556244e2ca5d35bd&width=1440",
+            "color": "https://www.elfinancierocr.com/resizer/v2/6U6ARHJQWFFCHG6OBSNEOW4DFA.jpg?smart=true&auth=482b5f7c5b0303ce91bad90ff08ba7b49de80559bdf33f68556244e2ca5d35bd&width=1440",
+            "alt": "Algunas distribuidoras bajarían",
+            "credit": "El Financiero"
+          },
+          "tags": [
+            "distribuidoras",
+            "jasec"
+          ],
+          "source": {
+            "name": "El Financiero",
+            "url": "https://www.elfinancierocr.com/economia-y-politica/tarifa-electrica-del-ice-subiria-cerca-de-8-y-la/O5HOZAL5ANC3DBPXVJ7UJWUSUM/story/",
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "aguinaldo-privado-2026",
+      "category": "negocios",
+      "scope": "cr",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "Costa Rican colones banknotes",
+      "title": "Sector privado pagará unos ₡872.000 millones de aguinaldo",
+      "synopsis": "UCCAEP estima que el sector privado pagará ₡871.911 millones de aguinaldo a cerca de 1,21 millones de asalariados asegurados ante la CCSS. Es la mayor inyección de liquidez a los hogares del cierre de año y llega con la confianza del consumidor en su punto más bajo de 2026. Los patronos tienen hasta el 20 de diciembre para pagarlo.",
+      "image": {
+        "url": "https://www.nacion.com/resizer/v2/VLJAHNHOIBBIDLGRW5RUFDRQRE.jpg?smart=true&auth=674a3d31b853e2ec7eda9c7be163b533c3bada60360ae082eac64dc721a144e6&width=1440",
+        "color": "https://www.nacion.com/resizer/v2/VLJAHNHOIBBIDLGRW5RUFDRQRE.jpg?smart=true&auth=674a3d31b853e2ec7eda9c7be163b533c3bada60360ae082eac64dc721a144e6&width=1440",
+        "alt": "Sector privado pagará unos ₡872.000 millones de aguinaldo",
+        "credit": "La Nación"
+      },
+      "snippets": [
+        {
+          "id": "aguinaldo-privado-2026-monto",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-12-03",
+          "headline": "₡871.911 millones",
+          "body": "UCCAEP calcula el aguinaldo privado con datos de la CCSS, que registra cerca de 1,21 millones de asalariados privados asegurados.",
+          "why": "Puede pesar en compras, primas y abonos de diciembre, aunque ninguna fuente lo cuantifica.",
+          "image": {
+            "url": "https://live.staticflickr.com/8508/8446059580_4bb92d7873_b.jpg",
+            "color": "https://live.staticflickr.com/8508/8446059580_4bb92d7873_b.jpg",
+            "alt": "₡871.911 millones",
+            "credit": "Archivo · wallygrom · flickr · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "aguinaldo",
+            "consumo",
+            "uccaep"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/economia/sector-privado-pagara-872000-millones-de-aguinaldo/QYWEZEG62NBB3EM4BNNUJEEKKQ/story/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "aguinaldo-privado-2026-plazo",
+          "kind": "event",
+          "importance": 2,
+          "published": "2026-12-04",
+          "headline": "Plazo: 20 de diciembre",
+          "body": "Los patronos tienen hasta el 20 de diciembre para pagar el aguinaldo.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/53632145814_98156ac52d_b.jpg",
+            "color": "https://live.staticflickr.com/65535/53632145814_98156ac52d_b.jpg",
+            "alt": "Plazo: 20 de diciembre",
+            "credit": "Archivo · Juhele_CZ · flickr · CC0",
+            "stock": true
+          },
+          "tags": [
+            "aguinaldo",
+            "patronos"
+          ],
+          "source": {
+            "name": "Observador",
+            "url": null,
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "uber-didi-proyecto-23736",
+      "category": "negocios",
+      "scope": "cr",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "ride hailing app smartphone car",
+      "title": "Uber y DiDi advierten que el proyecto 23.736 duplicaría tarifas",
+      "synopsis": "Uber y DiDi dicen que el proyecto 23.736, impulsado por el Gobierno, podría duplicar las tarifas por su fórmula de ganancia mínima por kilómetro, mientras taxistas y Canatrans piden aprobarlo. Afecta un mercado de consumo masivo y el ingreso de unos 110.000 socios conductores, según Uber. Hay que seguir el trámite en comisión y las mociones sobre la tarifa mínima.",
+      "image": {
+        "url": "https://www.larepublica.net/media-library/image.png?id=68825750&width=1200&height=600&coordinates=0%2C14%2C0%2C14",
+        "color": "https://www.larepublica.net/media-library/image.png?id=68825750&width=1200&height=600&coordinates=0%2C14%2C0%2C14",
+        "alt": "Uber y DiDi advierten que el proyecto 23.736 duplicaría tarifas",
+        "credit": "La República"
+      },
+      "snippets": [
+        {
+          "id": "uber-didi-proyecto-23736-tarifas",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-12-04",
+          "headline": "Tarifas podrían duplicarse",
+          "body": "Uber y DiDi advierten que el proyecto 23.736 podría duplicar las tarifas para los usuarios; Uber basa la cifra en simulaciones de la fórmula de ganancia mínima por kilómetro.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/5794/23554207726_86bcbcc4d2_b.jpg",
+            "color": "https://live.staticflickr.com/5794/23554207726_86bcbcc4d2_b.jpg",
+            "alt": "Tarifas podrían duplicarse",
+            "credit": "Archivo · Majiscup Paper Cup 紙コップ美術館 · flickr · CC BY-NC-ND",
+            "stock": true
+          },
+          "tags": [
+            "plataformas",
+            "transporte",
+            "regulación"
+          ],
+          "source": {
+            "name": "La República",
+            "url": "https://www.larepublica.net/tarifas-de-uber-y-didi-podrian-duplicarse-si-se-aprueba-proyecto-de-ley/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "uber-didi-proyecto-23736-demanda",
+          "kind": "number",
+          "importance": 1,
+          "published": null,
+          "headline": "Caída de 40% en la demanda",
+          "body": "La gerente de Uber en Costa Rica, Laura Santillán, proyectó una caída de cerca de 40% en la demanda y dijo que hay 110.000 socios conductores en la plataforma.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/5666/23081609439_987ac0de1d_b.jpg",
+            "color": "https://live.staticflickr.com/5666/23081609439_987ac0de1d_b.jpg",
+            "alt": "Caída de 40% en la demanda",
+            "credit": "Archivo · sybersquad · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "uber",
+            "empleo"
+          ],
+          "source": {
+            "name": "DPL News",
+            "url": null,
+            "lang": "es"
+          }
+        },
+        {
+          "id": "uber-didi-proyecto-23736-gobierno",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-04",
+          "headline": "Fernández defiende el proyecto",
+          "body": "La presidenta Laura Fernández defendió la iniciativa y dijo que se trabaja desde hace tres años; La Nación señala que restringiría a las plataformas recoger pasajeros en aeropuertos.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/5142/5601654995_3e6e756776_b.jpg",
+            "color": "https://live.staticflickr.com/5142/5601654995_3e6e756776_b.jpg",
+            "alt": "Fernández defiende el proyecto",
+            "credit": "Archivo · Phil Roeder · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "gobierno",
+            "aeropuertos"
+          ],
+          "source": {
+            "name": "La República",
+            "url": "https://www.larepublica.net/tarifas-de-uber-y-didi-podrian-duplicarse-si-se-aprueba-proyecto-de-ley/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "uber-didi-proyecto-23736-taxistas",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-04",
+          "headline": "Taxistas piden aprobarlo",
+          "body": "Canatrans y la Comisión Nacional de Organizaciones de Taxistas piden a los diputados aprobar el proyecto, que el Gobierno no retiró de las sesiones extraordinarias.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/5586/14852731881_cb4bb263e8_b.jpg",
+            "color": "https://live.staticflickr.com/5586/14852731881_cb4bb263e8_b.jpg",
+            "alt": "Taxistas piden aprobarlo",
+            "credit": "Archivo · TheodoreWLee · flickr · CC BY-NC-ND",
+            "stock": true
+          },
+          "tags": [
+            "taxistas",
+            "canatrans"
+          ],
+          "source": {
+            "name": "Observador",
+            "url": null,
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cinpe-una-empleo-construccion",
+      "category": "economia",
+      "scope": "cr",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "construction workers building site Costa Rica",
+      "title": "CINPE-UNA: la construcción fue el único sector que sumó empleo",
+      "synopsis": "El III Informe Macroeconómico del CINPE-UNA ubica el crecimiento del IMAE en 2,4% a setiembre, frenado por las zonas francas, y cuenta 16.816 ocupados menos en ocho sectores. La construcción fue el único que creó puestos, aunque es una medición universitaria y no una cifra oficial del INEC. Lo próximo es la Encuesta Continua de Empleo y el IMAE de octubre.",
+      "image": {
+        "url": "https://www.nacion.com/resizer/v2/46FUZBZ74REZVNYZIJNLNMWWCU.jpg?smart=true&auth=85d70cf00e2f2a0440e2dcfced410dde49895ab27ba2038a35bb8a93d77d061e&width=1440",
+        "color": "https://www.nacion.com/resizer/v2/46FUZBZ74REZVNYZIJNLNMWWCU.jpg?smart=true&auth=85d70cf00e2f2a0440e2dcfced410dde49895ab27ba2038a35bb8a93d77d061e&width=1440",
+        "alt": "CINPE-UNA: la construcción fue el único sector que sumó empleo",
+        "credit": "La Nación"
+      },
+      "snippets": [
+        {
+          "id": "cinpe-una-empleo-construccion-imae",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-12-03",
+          "headline": "IMAE crece 2,4%",
+          "body": "El informe atribuye el menor crecimiento a setiembre sobre todo al enfriamiento de las zonas francas.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/2639/3790350505_a54ddc8a11_b.jpg",
+            "color": "https://live.staticflickr.com/2639/3790350505_a54ddc8a11_b.jpg",
+            "alt": "IMAE crece 2,4%",
+            "credit": "Archivo · Nickodemo · flickr · CC BY-NC-ND",
+            "stock": true
+          },
+          "tags": [
+            "imae",
+            "zonas francas"
+          ],
+          "source": {
+            "name": "Semanario Universidad",
+            "url": null,
+            "lang": "es"
+          }
+        },
+        {
+          "id": "cinpe-una-empleo-construccion-empleo",
+          "kind": "number",
+          "importance": 3,
+          "published": "2026-12-03",
+          "headline": "16.816 ocupados menos",
+          "body": "En ocho sectores analizados se perdieron 16.816 personas ocupadas; el único sector donde se crearon puestos fue la construcción.",
+          "why": null,
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/062_Lesson%27s_motmot_in_San_Jos%C3%A9_Province_Photo_by_Giles_Laurent.jpg/1280px-062_Lesson%27s_motmot_in_San_Jos%C3%A9_Province_Photo_by_Giles_Laurent.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "color": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/062_Lesson%27s_motmot_in_San_Jos%C3%A9_Province_Photo_by_Giles_Laurent.jpg/1280px-062_Lesson%27s_motmot_in_San_Jos%C3%A9_Province_Photo_by_Giles_Laurent.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "alt": "16.816 ocupados menos",
+            "credit": "Archivo · Giles Laurent · Wikimedia Commons · CC BY-SA 4.0",
+            "stock": true
+          },
+          "tags": [
+            "empleo",
+            "construcción"
+          ],
+          "source": {
+            "name": "Semanario Universidad",
+            "url": null,
+            "lang": "es"
+          }
+        },
+        {
+          "id": "cinpe-una-empleo-construccion-otoya",
+          "kind": "quote",
+          "importance": 2,
+          "published": "2026-12-03",
+          "headline": "Pérdida de competitividad",
+          "body": "Marco Otoya, director del CINPE: «Estamos perdiendo competitividad a nivel internacional. El tipo de cambio ha hecho que para las empresas ligadas al sector externo se encarezca la producción en Costa Rica».",
+          "why": null,
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Pteroglossus_torquatus_Costa_Rica.jpg/1280px-Pteroglossus_torquatus_Costa_Rica.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "color": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Pteroglossus_torquatus_Costa_Rica.jpg/1280px-Pteroglossus_torquatus_Costa_Rica.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "alt": "Pérdida de competitividad",
+            "credit": "Archivo · LG Nyqvist · Wikimedia Commons · CC BY-SA 4.0",
+            "stock": true
+          },
+          "tags": [
+            "tipo de cambio",
+            "multinacionales"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/economia/una-identifica-seis-causas-detras-de-los-despidos/C7GMA5PGMZFJPKYSOYMCJACZMA/story/",
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ruta-27-ampliacion",
+      "category": "construccion",
+      "scope": "cr",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "highway toll plaza Costa Rica",
+      "title": "Supervisor de la Ruta 27 duda de que se haga la ampliación",
+      "synopsis": "Enrique Soler, de la supervisora Getinsa, dijo a la Comisión de Ingreso y Gasto Público que duda de que Globalvía amplíe la Ruta 27 y propuso redactar ya el cartel de la próxima concesión. Sin salida en el contrato actual, que vence en 2033, la ampliación de la principal vía al Pacífico se iría más allá de esa fecha. Hay que ver qué responden el MOPT y los diputados.",
+      "image": {
+        "url": "https://www.nacion.com/resizer/v2/B7VVPOHAQNDQHB2DPZDIV3SCF4.JPG?smart=true&auth=2dc4f4d4b1db6ba17578f77dcee11988764223d72d4e013280e4e23920e2c0fa&width=1440",
+        "color": "https://www.nacion.com/resizer/v2/B7VVPOHAQNDQHB2DPZDIV3SCF4.JPG?smart=true&auth=2dc4f4d4b1db6ba17578f77dcee11988764223d72d4e013280e4e23920e2c0fa&width=1440",
+        "alt": "Supervisor de la Ruta 27 duda de que se haga la ampliación",
+        "credit": "La Nación"
+      },
+      "snippets": [
+        {
+          "id": "ruta-27-ampliacion-soler",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-12-03",
+          "headline": "Globalvía sin interés",
+          "body": "Soler dijo que Globalvía no tiene interés en ampliar y que desde 2015 los informes de Getinsa indicaban que ya se cumplían las condiciones del contrato para hacerlo.",
+          "why": null,
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Costa_Rica%2C_Lim%C3%B3n%2C_Veragua_Rainforest_%28Trichonephila_clavipes%29.jpg/1280px-Costa_Rica%2C_Lim%C3%B3n%2C_Veragua_Rainforest_%28Trichonephila_clavipes%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "color": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Costa_Rica%2C_Lim%C3%B3n%2C_Veragua_Rainforest_%28Trichonephila_clavipes%29.jpg/1280px-Costa_Rica%2C_Lim%C3%B3n%2C_Veragua_Rainforest_%28Trichonephila_clavipes%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "alt": "Globalvía sin interés",
+            "credit": "Archivo · Dr. Thomas Liptak · Wikimedia Commons · CC BY-SA 4.0",
+            "stock": true
+          },
+          "tags": [
+            "ruta 27",
+            "globalvía",
+            "concesiones"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/el-pais/supervisor-de-ruta-27-duda-de-que-la-ampliacion-de/RVKAJLX5RZBENGTL3P4QQ5TILI/story/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "ruta-27-ampliacion-cartel",
+          "kind": "quote",
+          "importance": 2,
+          "published": "2026-12-03",
+          "headline": "Un contrato del siglo pasado",
+          "body": "Soler recomendó empezar el cartel de la siguiente concesión porque la ampliación del contrato actual «se pensó el siglo pasado, en 1998».",
+          "why": null,
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/MC_Heron_Costa_Rica.jpg/1280px-MC_Heron_Costa_Rica.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "color": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/MC_Heron_Costa_Rica.jpg/1280px-MC_Heron_Costa_Rica.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "alt": "Un contrato del siglo pasado",
+            "credit": "Archivo · Christian Mehlführer, User:Chmehl · Wikimedia Commons · CC BY 2.5",
+            "stock": true
+          },
+          "tags": [
+            "ruta 27",
+            "infraestructura"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/el-pais/supervisor-de-ruta-27-duda-de-que-la-ampliacion-de/RVKAJLX5RZBENGTL3P4QQ5TILI/story/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "ruta-27-ampliacion-mopt",
+          "kind": "fact",
+          "importance": 1,
+          "published": null,
+          "headline": "Sin extensión de la concesión",
+          "body": "El MOPT ya había descartado extender la concesión de Globalvía, que vence en 2033; el CFIA considera prioritaria la ampliación.",
+          "why": null,
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Costa_Rica%2C_Lim%C3%B3n%2C_Veragua_Rainforest_%28Etlingera_elatior%29.jpg/1280px-Costa_Rica%2C_Lim%C3%B3n%2C_Veragua_Rainforest_%28Etlingera_elatior%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "color": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Costa_Rica%2C_Lim%C3%B3n%2C_Veragua_Rainforest_%28Etlingera_elatior%29.jpg/1280px-Costa_Rica%2C_Lim%C3%B3n%2C_Veragua_Rainforest_%28Etlingera_elatior%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "alt": "Sin extensión de la concesión",
+            "credit": "Archivo · Dr. Thomas Liptak · Wikimedia Commons · CC BY-SA 4.0",
+            "stock": true
+          },
+          "tags": [
+            "mopt",
+            "cfia"
+          ],
+          "source": {
+            "name": "CRHoy",
+            "url": null,
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fed-subida-tasas-diciembre",
+      "category": "mundo",
+      "scope": "mundo",
+      "importance": 3,
+      "headline": true,
+      "imageQuery": "Federal Reserve building Washington",
+      "title": "EE. UU. perdió 6.000 empleos en noviembre antes de la Fed",
+      "synopsis": "Las nóminas de EE. UU. cayeron 6.000 en noviembre, contra +86.000 esperados, y el desempleo bajó a 4,0% solo porque menos gente busca trabajo. La Fed llega a una subida casi dada con el empleo frenando, la inflación en 3,8% y el bono a 10 años en 5%, lo que encarece la deuda en dólares, incluida la costarricense. La Fed decide el miércoles 9 de diciembre.",
+      "image": {
+        "url": "https://image.cnbcfm.com/api/v1/image/108149299-1747916799052-gettyimages-2212776125-jr_18412_7rmp1ycq.jpeg?v=1796327689&w=1920&h=1080",
+        "color": "https://image.cnbcfm.com/api/v1/image/108149299-1747916799052-gettyimages-2212776125-jr_18412_7rmp1ycq.jpeg?v=1796327689&w=1920&h=1080",
+        "alt": "EE. UU. perdió 6.000 empleos en noviembre antes de la Fed",
+        "credit": "CNBC"
+      },
+      "snippets": [
+        {
+          "id": "fed-subida-tasas-diciembre-nominas",
+          "kind": "number",
+          "importance": 3,
+          "published": "2026-12-04",
+          "headline": "−6.000 empleos",
+          "body": "Las nóminas no agrícolas cayeron 6.000 puestos frente a +86.000 esperados; setiembre se revisó a apenas +3.000 y el promedio de tres meses quedó en 47.000.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7108/8163999595_b67a007124_b.jpg",
+            "color": "https://live.staticflickr.com/7108/8163999595_b67a007124_b.jpg",
+            "alt": "−6.000 empleos",
+            "credit": "Archivo · Boston Public Library · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "empleo",
+            "estados unidos"
+          ],
+          "source": {
+            "name": "CNBC",
+            "url": "https://www.cnbc.com/2026/12/04/jobs-report-november-2026-.html",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "fed-subida-tasas-diciembre-participacion",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-12-04",
+          "headline": "Menos gente busca trabajo",
+          "body": "La participación laboral bajó de 61,9% a 61,8%, lo que explica que el desempleo cayera a 4,0% pese a la pérdida de empleos.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8347/8164032436_68b8194c34_b.jpg",
+            "color": "https://live.staticflickr.com/8347/8164032436_68b8194c34_b.jpg",
+            "alt": "Menos gente busca trabajo",
+            "credit": "Archivo · Boston Public Library · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "desempleo",
+            "mercado laboral"
+          ],
+          "source": {
+            "name": "FXStreet",
+            "url": null,
+            "lang": "en"
+          }
+        },
+        {
+          "id": "fed-subida-tasas-diciembre-bonos",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-12-04",
+          "headline": "Bono a 10 años en 5%",
+          "body": "El rendimiento a 2 años bajó 10 puntos básicos, a 4,78%, y el de 10 años bajó 9, a 5%, mientras los inversionistas recortan apuestas a nuevas subidas.",
+          "why": "El costo del dinero en dólares marca el precio de los eurobonos que discute Costa Rica.",
+          "image": {
+            "url": "https://live.staticflickr.com/3749/9220839016_caa632a983_b.jpg",
+            "color": "https://live.staticflickr.com/3749/9220839016_caa632a983_b.jpg",
+            "alt": "Bono a 10 años en 5%",
+            "credit": "Archivo · Yortw · flickr · CC BY-NC",
+            "stock": true
+          },
+          "tags": [
+            "bonos",
+            "tasas"
+          ],
+          "source": {
+            "name": "Bloomberg",
+            "url": null,
+            "lang": "en"
+          }
+        },
+        {
+          "id": "fed-subida-tasas-diciembre-decision",
+          "kind": "event",
+          "importance": 2,
+          "published": "2026-12-03",
+          "headline": "Fed decide el 9 de diciembre",
+          "body": "Antes del dato se esperaba una subida de un cuarto de punto; la inflación está en 3,8% y lleva cinco años y medio sobre la meta.",
+          "why": null,
+          "image": {
+            "url": "https://image.cnbcfm.com/api/v1/image/108561027-1796386608813-108561027-1796071026298-gettyimages-2307115851-CYBER_MONDAY_2026.jpg?v=1796386621&w=1920&h=1080",
+            "color": "https://image.cnbcfm.com/api/v1/image/108561027-1796386608813-108561027-1796071026298-gettyimages-2307115851-CYBER_MONDAY_2026.jpg?v=1796386621&w=1920&h=1080",
+            "alt": "Fed decide el 9 de diciembre",
+            "credit": "CNBC"
+          },
+          "tags": [
+            "fed",
+            "inflación"
+          ],
+          "source": {
+            "name": "CNBC",
+            "url": "https://www.cnbc.com/2026/12/03/jobs-report-november-2026-expectation.html",
+            "lang": "en"
+          }
+        }
+      ]
+    },
+    {
+      "id": "openai-ingresos-venta-ia",
+      "category": "mundo",
+      "scope": "mundo",
+      "importance": 3,
+      "headline": true,
+      "imageQuery": "Nvidia headquarters Santa Clara",
+      "title": "Nvidia cae cerca de 8% y la venta de IA arrastra a los mercados",
+      "synopsis": "Nvidia cayó cerca de 8% tras informar Semafor que retrasará de nuevo su 10-Q, y el Nasdaq 100 perdía 2,5% por la duda sobre los ingresos de OpenAI, estancados en unos $50.000 millones anualizados. La venta llegó a bitcoin, bonos y metales como cobre y aluminio, insumos de construcción, aunque es un movimiento de un día. Falta conocer los cierres y la fecha del 10-Q.",
+      "image": {
+        "url": "https://live.staticflickr.com/85/242259195_79b9bfc64e_b.jpg",
+        "color": "https://live.staticflickr.com/85/242259195_79b9bfc64e_b.jpg",
+        "alt": "Nvidia cae cerca de 8% y la venta de IA arrastra a los mercados",
+        "credit": "Archivo · wili_hybrid · flickr · CC BY-NC",
+        "stock": true
+      },
+      "snippets": [
+        {
+          "id": "openai-ingresos-venta-ia-openai",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-12-04",
+          "headline": "OpenAI, estancada en $50.000 millones",
+          "body": "Según el WSJ, OpenAI cerró noviembre con un ritmo de ingresos anualizado de unos $50.000 millones, casi igual que hace dos meses y 20% por debajo de su meta interna.",
+          "why": null,
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/NVIDIA_Headquarters.jpg/1280px-NVIDIA_Headquarters.jpg",
+            "color": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/NVIDIA_Headquarters.jpg/1280px-NVIDIA_Headquarters.jpg",
+            "alt": "OpenAI, estancada en $50.000 millones",
+            "credit": "Archivo · Coolcaesar · Wikimedia Commons · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "openai",
+            "inteligencia artificial"
+          ],
+          "source": {
+            "name": "Yahoo Finance",
+            "url": null,
+            "lang": "en"
+          }
+        },
+        {
+          "id": "openai-ingresos-venta-ia-10q",
+          "kind": "fact",
+          "importance": 3,
+          "published": "2026-12-04",
+          "headline": "Nvidia retrasa otra vez su 10-Q",
+          "body": "Nvidia suele presentar el informe trimestral ante el regulador bursátil el mismo día de sus resultados y esta vez no lo hará. La acción cotizaba 39% por debajo de su récord de $239,24 del 23 de octubre.",
+          "why": null,
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Nvidiaheadquarters.jpg/1280px-Nvidiaheadquarters.jpg",
+            "color": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Nvidiaheadquarters.jpg/1280px-Nvidiaheadquarters.jpg",
+            "alt": "Nvidia retrasa otra vez su 10-Q",
+            "credit": "Archivo · Coolcaesar at English Wikipedia · Wikimedia Commons · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "nvidia",
+            "bolsa"
+          ],
+          "source": {
+            "name": "Dimsum Daily",
+            "url": null,
+            "lang": "en"
+          }
+        },
+        {
+          "id": "openai-ingresos-venta-ia-indices",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-12-04",
+          "headline": "Nasdaq 100 −2,5%",
+          "body": "A las 10:06 de Nueva York, el Nasdaq 100 perdía 2,5% y el S&P 500, 1,2%; Nvidia, AMD y Broadcom caían cerca de 8% cada una.",
+          "why": null,
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Nvidia_campus_aerial.jpg",
+            "color": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Nvidia_campus_aerial.jpg",
+            "alt": "Nasdaq 100 −2,5%",
+            "credit": "Archivo · Dicklyon · Wikimedia Commons · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "nasdaq",
+            "chips"
+          ],
+          "source": {
+            "name": "Bloomberg",
+            "url": null,
+            "lang": "en"
+          }
+        },
+        {
+          "id": "openai-ingresos-venta-ia-metales",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-04",
+          "headline": "Caen cobre y aluminio",
+          "body": "Del cobre al aluminio, los metales industriales bajaron y cortaron un buen arranque de diciembre.",
+          "why": "Son insumos de construcción, aunque por ahora es la caída de un solo día.",
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/2788-2888_San_Tomas_Expwy.jpg/1280px-2788-2888_San_Tomas_Expwy.jpg",
+            "color": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/2788-2888_San_Tomas_Expwy.jpg/1280px-2788-2888_San_Tomas_Expwy.jpg",
+            "alt": "Caen cobre y aluminio",
+            "credit": "Archivo · Coolcaesar · Wikimedia Commons · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "metales",
+            "materias primas"
+          ],
+          "source": {
+            "name": "Bloomberg",
+            "url": null,
+            "lang": "en"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nvidia-huang-congreso",
+      "category": "tecnologia",
+      "scope": "mundo",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "Jensen Huang Senate hearing",
+      "title": "Warren pide procesar a Jensen Huang tras su audiencia en el Senado",
+      "synopsis": "Ante el Comité de Banca del Senado, Jensen Huang admitió que chips de Nvidia podrían haber llegado de contrabando a China y culpó a fugas en la cadena de suministro. Elizabeth Warren dice que mintió al Congreso y Trump marca límites a su apoyo, lo que suma presión sobre la empresa. Hay que ver si el caso pasa al Departamento de Justicia.",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/66/Jensen_Huang_testifying_before_the_COMMITTEE_ON_BANKING%2C_HOUSING%2C_AND_URBAN_AFFAIRS_%283_December_2026%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "color": "https://upload.wikimedia.org/wikipedia/commons/6/66/Jensen_Huang_testifying_before_the_COMMITTEE_ON_BANKING%2C_HOUSING%2C_AND_URBAN_AFFAIRS_%283_December_2026%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "alt": "Warren pide procesar a Jensen Huang tras su audiencia en el Senado",
+        "credit": "Archivo · U.S. Senate COMMITTEE ON BANKING, HOUSING, AND URBAN AFFAIRS · Wikimedia Commons · Public domain",
+        "stock": true
+      },
+      "snippets": [
+        {
+          "id": "nvidia-huang-congreso-audiencia",
+          "kind": "event",
+          "importance": 2,
+          "published": "2026-12-03",
+          "headline": "Audiencia sobre controles de exportación",
+          "body": "Huang compareció ante el Comité de Banca del Senado en medio de una investigación de ambos partidos sobre el desvío de chips a China.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8012/7644975914_628c4ed932_b.jpg",
+            "color": "https://live.staticflickr.com/8012/7644975914_628c4ed932_b.jpg",
+            "alt": "Audiencia sobre controles de exportación",
+            "credit": "Archivo · NASA HQ PHOTO · nasa · CC BY-NC-ND",
+            "stock": true
+          },
+          "tags": [
+            "nvidia",
+            "china",
+            "exportaciones"
+          ],
+          "source": {
+            "name": "Al Jazeera",
+            "url": null,
+            "lang": "en"
+          }
+        },
+        {
+          "id": "nvidia-huang-congreso-contrabando",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-12-04",
+          "headline": "Huang admite posible contrabando",
+          "body": "Huang reconoció que chips de Nvidia podrían haber entrado de contrabando a China y lo atribuyó a fugas en la cadena de suministro.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8167/7644976906_ff67edcc06_b.jpg",
+            "color": "https://live.staticflickr.com/8167/7644976906_ff67edcc06_b.jpg",
+            "alt": "Huang admite posible contrabando",
+            "credit": "Archivo · NASA HQ PHOTO · nasa · CC BY-NC-ND",
+            "stock": true
+          },
+          "tags": [
+            "nvidia",
+            "contrabando"
+          ],
+          "source": {
+            "name": "BBC Mundo (vía La Nación)",
+            "url": null,
+            "lang": "es"
+          }
+        },
+        {
+          "id": "nvidia-huang-congreso-warren",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-12-03",
+          "headline": "Warren: mintió al Congreso",
+          "body": "La senadora Elizabeth Warren dice que Huang mintió al Congreso y que debería ser procesado.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/48308419551_3464a7f79e_b.jpg",
+            "color": "https://live.staticflickr.com/65535/48308419551_3464a7f79e_b.jpg",
+            "alt": "Warren: mintió al Congreso",
+            "credit": "Archivo · NASA HQ PHOTO · nasa · CC BY-NC-ND",
+            "stock": true
+          },
+          "tags": [
+            "warren",
+            "senado"
+          ],
+          "source": {
+            "name": "TechCrunch",
+            "url": null,
+            "lang": "en"
+          }
+        },
+        {
+          "id": "nvidia-huang-congreso-trump",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-04",
+          "headline": "Trump toma distancia",
+          "body": "Trump marca límites a su apoyo a Huang; según AP, el presidente visitará una fábrica de chips en Arizona.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8166/7644979622_4d9f6bb563_b.jpg",
+            "color": "https://live.staticflickr.com/8166/7644979622_4d9f6bb563_b.jpg",
+            "alt": "Trump toma distancia",
+            "credit": "Archivo · NASA HQ PHOTO · nasa · CC BY-NC-ND",
+            "stock": true
+          },
+          "tags": [
+            "trump",
+            "nvidia"
+          ],
+          "source": {
+            "name": "Handelsblatt",
+            "url": null,
+            "lang": "de"
+          }
+        }
+      ]
+    },
+    {
+      "id": "unicredit-commerzbank",
+      "category": "mundo",
+      "scope": "mundo",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "Commerzbank tower Frankfurt",
+      "title": "Unicredit pide votar la salida de toda la directiva de Commerzbank",
+      "synopsis": "Unicredit sumó a la junta extraordinaria de Commerzbank una moción para retirar la confianza a los siete miembros de la directiva, que el banco alemán llama una escalada innecesaria. Según fuentes internas, ya se negocian acuerdos de salida, señal de que el control de Unicredit avanza. Falta conocer la fecha de la junta.",
+      "image": {
+        "url": "https://live.staticflickr.com/3606/3398593718_1c39e17a97_b.jpg",
+        "color": "https://live.staticflickr.com/3606/3398593718_1c39e17a97_b.jpg",
+        "alt": "Unicredit pide votar la salida de toda la directiva de Commerzbank",
+        "credit": "Archivo · bildesheim · flickr · CC BY",
+        "stock": true
+      },
+      "snippets": [
+        {
+          "id": "unicredit-commerzbank-mocion",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-12-04",
+          "headline": "Moción contra siete directivos",
+          "body": "Unicredit agregó a la junta extraordinaria una moción para retirar la confianza a los siete miembros de la directiva de Commerzbank.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8596/16410726866_0327b09f72_b.jpg",
+            "color": "https://live.staticflickr.com/8596/16410726866_0327b09f72_b.jpg",
+            "alt": "Moción contra siete directivos",
+            "credit": "Archivo · blumenbiene · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "unicredit",
+            "commerzbank",
+            "banca europea"
+          ],
+          "source": {
+            "name": "Handelsblatt",
+            "url": null,
+            "lang": "de"
+          }
+        },
+        {
+          "id": "unicredit-commerzbank-escalada",
+          "kind": "quote",
+          "importance": 1,
+          "published": "2026-12-04",
+          "headline": "«Escalada innecesaria»",
+          "body": "Commerzbank calificó la moción de «unnötige Eskalation» (escalada innecesaria).",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/5470/8825301854_91c7128cd7_b.jpg",
+            "color": "https://live.staticflickr.com/5470/8825301854_91c7128cd7_b.jpg",
+            "alt": "«Escalada innecesaria»",
+            "credit": "Archivo · volker-kannacher · flickr · CC BY-ND",
+            "stock": true
+          },
+          "tags": [
+            "commerzbank"
+          ],
+          "source": {
+            "name": "Handelsblatt",
+            "url": null,
+            "lang": "de"
+          }
+        },
+        {
+          "id": "unicredit-commerzbank-salidas",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-12-04",
+          "headline": "Ya se negocian salidas",
+          "body": "Según fuentes internas, ya se negocian acuerdos de salida con los directivos.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/51410351408_9c0ddf2cc7_b.jpg",
+            "color": "https://live.staticflickr.com/65535/51410351408_9c0ddf2cc7_b.jpg",
+            "alt": "Ya se negocian salidas",
+            "credit": "Archivo · iss0iss0 · flickr · CC BY-NC-SA",
+            "stock": true
+          },
+          "tags": [
+            "commerzbank",
+            "directiva"
+          ],
+          "source": {
+            "name": "Handelsblatt",
+            "url": null,
+            "lang": "de"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ormuz-petroleo-fletes",
+      "category": "geopolitica",
+      "scope": "mundo",
+      "importance": 3,
+      "headline": true,
+      "imageQuery": "oil tanker Strait of Hormuz",
+      "title": "Irán habla de más petroleros con minas en Ormuz",
+      "synopsis": "Teherán afirma que más petroleros chocaron con minas en Ormuz y Arabia Saudita interceptó un misil hutí sobre Riad por segundo día, mientras el Brent rondaba $92,55. El riesgo es la amenaza iraní de atacar la infraestructura energética del Golfo, que podría revertir la baja del crudo y encarecer combustibles y fletes. También hay que seguir Líbano, donde Hezbolá convocó protestas.",
+      "image": {
+        "url": "https://live.staticflickr.com/7137/7118994707_59d2b158fc_b.jpg",
+        "color": "https://live.staticflickr.com/7137/7118994707_59d2b158fc_b.jpg",
+        "alt": "Irán habla de más petroleros con minas en Ormuz",
+        "credit": "Archivo · wbaiv · flickr · CC BY-SA",
+        "stock": true
+      },
+      "snippets": [
+        {
+          "id": "ormuz-petroleo-fletes-minas",
+          "kind": "fact",
+          "importance": 3,
+          "published": "2026-12-04",
+          "headline": "Más petroleros con minas",
+          "body": "Teherán dice que más petroleros chocaron con minas en Ormuz, no solo los tres ya contados. Al Jazeera mapeó unos 150 ataques a barcos en el estrecho y el Golfo.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8297/7775151552_df66fbe4b7_b.jpg",
+            "color": "https://live.staticflickr.com/8297/7775151552_df66fbe4b7_b.jpg",
+            "alt": "Más petroleros con minas",
+            "credit": "Archivo · DVIDSHUB · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "irán",
+            "ormuz",
+            "petróleo"
+          ],
+          "source": {
+            "name": "Al Jazeera",
+            "url": null,
+            "lang": "en"
+          }
+        },
+        {
+          "id": "ormuz-petroleo-fletes-riad",
+          "kind": "event",
+          "importance": 2,
+          "published": "2026-12-04",
+          "headline": "Misil hutí sobre Riad",
+          "body": "Arabia Saudita interceptó un misil hutí sobre Riad por segundo día seguido; hay combates en Taiz, Yemen.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8293/7775140748_69c281c2d7_b.jpg",
+            "color": "https://live.staticflickr.com/8293/7775140748_69c281c2d7_b.jpg",
+            "alt": "Misil hutí sobre Riad",
+            "credit": "Archivo · DVIDSHUB · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "hutíes",
+            "arabia saudita"
+          ],
+          "source": {
+            "name": "Al Jazeera",
+            "url": null,
+            "lang": "en"
+          }
+        },
+        {
+          "id": "ormuz-petroleo-fletes-brent",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-12-04",
+          "headline": "Brent en $92,55",
+          "body": "El Brent estaba en $92,55 (−0,38%) a las 06:45 UTC; Al Jazeera atribuye la baja a la mayor producción de EE. UU.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/53584651771_abdfc513b7_b.jpg",
+            "color": "https://live.staticflickr.com/65535/53584651771_abdfc513b7_b.jpg",
+            "alt": "Brent en $92,55",
+            "credit": "Archivo · rocbolt · flickr · CC BY-NC",
+            "stock": true
+          },
+          "tags": [
+            "brent",
+            "crudo"
+          ],
+          "source": {
+            "name": "Handelsblatt",
+            "url": null,
+            "lang": "de"
+          }
+        },
+        {
+          "id": "ormuz-petroleo-fletes-amenaza",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-12-03",
+          "headline": "Irán amenaza la energía del Golfo",
+          "body": "Teherán amenaza con atacar centros de energía de la región si lo atacan; Trump dijo que EE. UU. le está «dando una paliza» a Irán.",
+          "why": "Es lo que podría cambiar la tendencia a la baja del crudo.",
+          "image": {
+            "url": "https://live.staticflickr.com/65535/53584975164_42aec9f93a_b.jpg",
+            "color": "https://live.staticflickr.com/65535/53584975164_42aec9f93a_b.jpg",
+            "alt": "Irán amenaza la energía del Golfo",
+            "credit": "Archivo · rocbolt · flickr · CC BY-NC",
+            "stock": true
+          },
+          "tags": [
+            "irán",
+            "energía"
+          ],
+          "source": {
+            "name": "Al Jazeera",
+            "url": null,
+            "lang": "en"
+          }
+        },
+        {
+          "id": "ormuz-petroleo-fletes-libano",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-04",
+          "headline": "Hezbolá llama a protestas",
+          "body": "Hezbolá convocó protestas en todo Líbano en respuesta al primer paso firme del gobierno para desarmarlo.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/53584975369_2d3cf9abd1_b.jpg",
+            "color": "https://live.staticflickr.com/65535/53584975369_2d3cf9abd1_b.jpg",
+            "alt": "Hezbolá llama a protestas",
+            "credit": "Archivo · rocbolt · flickr · CC BY-NC",
+            "stock": true
+          },
+          "tags": [
+            "líbano",
+            "hezbolá"
+          ],
+          "source": {
+            "name": "EFE (Swissinfo)",
+            "url": null,
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rusia-flota-fantasma",
+      "category": "geopolitica",
+      "scope": "mundo",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "oil tanker Baltic Sea",
+      "title": "Europa endurece el cerco a la flota fantasma de Rusia",
+      "synopsis": "Francia y Reino Unido reúnen en París a ministros aliados para frenar la flota que Rusia usa para eludir sanciones, y Moscú los acusa de planear un bloqueo de Kaliningrado y Crimea. Es un nuevo frente de presión sobre los ingresos petroleros rusos, aunque Berlín frena por un choque entre dos ministros. Hay que ver qué medidas salen de París y cómo responde Moscú.",
+      "image": {
+        "url": "https://live.staticflickr.com/3713/9372113505_131cbd8448_b.jpg",
+        "color": "https://live.staticflickr.com/3713/9372113505_131cbd8448_b.jpg",
+        "alt": "Europa endurece el cerco a la flota fantasma de Rusia",
+        "credit": "Archivo · HBarrison · flickr · CC BY-NC-SA",
+        "stock": true
+      },
+      "snippets": [
+        {
+          "id": "rusia-flota-fantasma-paris",
+          "kind": "event",
+          "importance": 2,
+          "published": "2026-12-04",
+          "headline": "Reunión de ministros en París",
+          "body": "Francia y Reino Unido reúnen a ministros de países aliados para frenar la flota que Rusia usa para eludir sanciones; Rusia los acusa de planear un bloqueo de Kaliningrado y Crimea.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7412/9372109967_d8c10bb10b_b.jpg",
+            "color": "https://live.staticflickr.com/7412/9372109967_d8c10bb10b_b.jpg",
+            "alt": "Reunión de ministros en París",
+            "credit": "Archivo · HBarrison · flickr · CC BY-NC-SA",
+            "stock": true
+          },
+          "tags": [
+            "rusia",
+            "sanciones",
+            "flota fantasma"
+          ],
+          "source": {
+            "name": "EFE (Swissinfo)",
+            "url": null,
+            "lang": "es"
+          }
+        },
+        {
+          "id": "rusia-flota-fantasma-berlin",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-04",
+          "headline": "Berlín frena",
+          "body": "Occidente quiere actuar con más dureza contra la flota, pero en Alemania dos ministros se bloquean entre sí.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/4433/36475606303_3b358ce3ff_b.jpg",
+            "color": "https://live.staticflickr.com/4433/36475606303_3b358ce3ff_b.jpg",
+            "alt": "Berlín frena",
+            "credit": "Archivo · ЕгорЖуравлёв · flickr · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "alemania",
+            "sanciones"
+          ],
+          "source": {
+            "name": "Handelsblatt",
+            "url": null,
+            "lang": "de"
+          }
+        },
+        {
+          "id": "rusia-flota-fantasma-energia",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-12-04",
+          "headline": "40 ataques en tres días",
+          "body": "Según Ucrania, Rusia atacó instalaciones de energía 40 veces en tres días.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/434/32242611841_418ee562f2_b.jpg",
+            "color": "https://live.staticflickr.com/434/32242611841_418ee562f2_b.jpg",
+            "alt": "40 ataques en tres días",
+            "credit": "Archivo · GRIDArendal · flickr · CC BY-NC-SA",
+            "stock": true
+          },
+          "tags": [
+            "ucrania",
+            "energía"
+          ],
+          "source": {
+            "name": "Handelsblatt",
+            "url": null,
+            "lang": "de"
+          }
+        },
+        {
+          "id": "rusia-flota-fantasma-visas",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-04",
+          "headline": "Más restricciones de visas",
+          "body": "Ministros de la Unión Europea acordaron endurecer aún más las visas para ciudadanos rusos.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/480/31985760110_8a3a5dcc2d_b.jpg",
+            "color": "https://live.staticflickr.com/480/31985760110_8a3a5dcc2d_b.jpg",
+            "alt": "Más restricciones de visas",
+            "credit": "Archivo · GRIDArendal · flickr · CC BY-NC-SA",
+            "stock": true
+          },
+          "tags": [
+            "unión europea",
+            "visas"
+          ],
+          "source": {
+            "name": "The Standard",
+            "url": null,
+            "lang": "en"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ciberseguridad-ia-cuantica",
+      "category": "tecnologia",
+      "scope": "mundo",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "quantum computer laboratory",
+      "title": "IA y computación cuántica encienden alertas de ciberseguridad",
+      "synopsis": "La NSA y varias tecnológicas advirtieron de riesgos de seguridad por los avances en IA y computación cuántica, y eso inquietó a los inversionistas en criptomonedas. Rumanía ya migra a cifrado resistente a computadoras cuánticas, dentro del calendario europeo 2026–2030, una tarea que alcanzará a bancos y empresas. Conviene seguir qué calendarios de migración adoptan otros gobiernos.",
+      "image": {
+        "url": "https://live.staticflickr.com/4623/40086966251_d58416cb5e_b.jpg",
+        "color": "https://live.staticflickr.com/4623/40086966251_d58416cb5e_b.jpg",
+        "alt": "IA y computación cuántica encienden alertas de ciberseguridad",
+        "credit": "Archivo · jurvetson · flickr · CC BY",
+        "stock": true
+      },
+      "snippets": [
+        {
+          "id": "ciberseguridad-ia-cuantica-nsa",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-12-04",
+          "headline": "Advertencia de la NSA",
+          "body": "La NSA y varias tecnológicas advirtieron de riesgos por los avances en IA y computación cuántica, lo que puso nerviosos a los inversionistas en criptomonedas.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/224/509811220_38a821692f_b.jpg",
+            "color": "https://live.staticflickr.com/224/509811220_38a821692f_b.jpg",
+            "alt": "Advertencia de la NSA",
+            "credit": "Archivo · fatllama · flickr · CC BY-NC-SA",
+            "stock": true
+          },
+          "tags": [
+            "ciberseguridad",
+            "computación cuántica",
+            "criptomonedas"
+          ],
+          "source": {
+            "name": "Handelsblatt",
+            "url": null,
+            "lang": "de"
+          }
+        },
+        {
+          "id": "ciberseguridad-ia-cuantica-rumania",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-04",
+          "headline": "Rumanía cambia su cifrado",
+          "body": "Rumanía empezó a migrar a estándares de cifrado resistentes a computadoras cuánticas, a tiempo para el calendario europeo 2026–2030.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/51960830733_83efec3a42_b.jpg",
+            "color": "https://live.staticflickr.com/65535/51960830733_83efec3a42_b.jpg",
+            "alt": "Rumanía cambia su cifrado",
+            "credit": "Archivo · SandiaLabs · flickr · CC BY-NC-ND",
+            "stock": true
+          },
+          "tags": [
+            "cifrado",
+            "unión europea"
+          ],
+          "source": {
+            "name": "Reuters (vía Yahoo)",
+            "url": null,
+            "lang": "en"
+          }
+        },
+        {
+          "id": "ciberseguridad-ia-cuantica-anthropic",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-01",
+          "headline": "Menos grave de lo que parece",
+          "body": "MIT Technology Review sostiene que el avance en criptografía atribuido a Anthropic es menos grave de lo que parece.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3126/3241549018_fb784eecbb_b.jpg",
+            "color": "https://live.staticflickr.com/3126/3241549018_fb784eecbb_b.jpg",
+            "alt": "Menos grave de lo que parece",
+            "credit": "Archivo · fatllama · flickr · CC BY-NC-SA",
+            "stock": true
+          },
+          "tags": [
+            "anthropic",
+            "criptografía"
+          ],
+          "source": {
+            "name": "MIT Technology Review",
+            "url": null,
+            "lang": "en"
+          }
+        },
+        {
+          "id": "ciberseguridad-ia-cuantica-bsi",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-04",
+          "headline": "Ciberataques a escala masiva",
+          "body": "La presidenta de la oficina federal alemana de seguridad informática (BSI) dijo que la IA vuelve los ciberataques un negocio masivo.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3395/3199053730_e55ce694fc_b.jpg",
+            "color": "https://live.staticflickr.com/3395/3199053730_e55ce694fc_b.jpg",
+            "alt": "Ciberataques a escala masiva",
+            "credit": "Archivo · fatllama · flickr · CC BY-NC-SA",
+            "stock": true
+          },
+          "tags": [
+            "alemania",
+            "ciberataques"
+          ],
+          "source": {
+            "name": "Handelsblatt",
+            "url": null,
+            "lang": "de"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cruzrojista-bribri-ginebra",
+      "category": "buenas",
+      "scope": "cr",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "Red Cross volunteer Costa Rica",
+      "title": "Cruzrojista bribri recibe reconocimiento humanitario en Ginebra",
+      "synopsis": "Una cruzrojista indígena bribri recibió un reconocimiento humanitario internacional en Ginebra, según Delfino. Pone en un escenario mundial el trabajo voluntario de una comunidad indígena costarricense. Los detalles del premio y de su labor están por confirmar en el texto completo.",
+      "image": {
+        "url": "https://img.delfino.cr/wp-content/uploads/2026/12/cruzrojista-indigena-bribri-recibe-reconocimiento-humanitari-4.jpg?w=1536",
+        "color": "https://img.delfino.cr/wp-content/uploads/2026/12/cruzrojista-indigena-bribri-recibe-reconocimiento-humanitari-4.jpg?w=1536",
+        "alt": "Cruzrojista bribri recibe reconocimiento humanitario en Ginebra",
+        "credit": "Delfino"
+      },
+      "snippets": [
+        {
+          "id": "cruzrojista-bribri-ginebra-premio",
+          "kind": "event",
+          "importance": 1,
+          "published": "2026-12-04",
+          "headline": "Premio humanitario en Ginebra",
+          "body": "Una cruzrojista indígena bribri recibió un reconocimiento humanitario internacional en Ginebra.",
+          "why": null,
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Phalacrocorax_brasilianus_%28Costa_Rica%29.jpg/1280px-Phalacrocorax_brasilianus_%28Costa_Rica%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "color": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Phalacrocorax_brasilianus_%28Costa_Rica%29.jpg/1280px-Phalacrocorax_brasilianus_%28Costa_Rica%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "alt": "Premio humanitario en Ginebra",
+            "credit": "Archivo · Hans Hillewaert · Wikimedia Commons · CC BY-SA 3.0",
+            "stock": true
+          },
+          "tags": [
+            "cruz roja",
+            "bribri",
+            "reconocimiento"
+          ],
+          "source": {
+            "name": "Delfino",
+            "url": "https://delfino.cr/2026/12/cruzrojista-indigena-bribri-recibe-reconocimiento-humanitario-internacional-en-ginebra",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "cruzrojista-bribri-ginebra-portada",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-04",
+          "headline": "En la portada de Delfino",
+          "body": "La nota se publicó a las 10:03 a.m. del 4 de diciembre y apareció en la portada del medio.",
+          "why": null,
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Costa_Rican_skipper_%28Halotus_rica%29.jpg/1280px-Costa_Rican_skipper_%28Halotus_rica%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "color": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Costa_Rican_skipper_%28Halotus_rica%29.jpg/1280px-Costa_Rican_skipper_%28Halotus_rica%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "alt": "En la portada de Delfino",
+            "credit": "Archivo · Charles J. Sharp · Wikimedia Commons · CC BY-SA 4.0",
+            "stock": true
+          },
+          "tags": [
+            "pueblos indígenas"
+          ],
+          "source": {
+            "name": "Delfino",
+            "url": "https://delfino.cr/2026/12/cruzrojista-indigena-bribri-recibe-reconocimiento-humanitario-internacional-en-ginebra",
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "codornices-gaza",
+      "category": "buenas",
+      "scope": "mundo",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "quail farm family Gaza",
+      "title": "Familias de Gaza crían codornices para ganarse la vida",
+      "synopsis": "Familias de Gaza crían codornices de 400 a 500 gramos para venderlas en mercados locales, según Al Jazeera. Es una comunidad que se organiza para sostener un ingreso en medio de la guerra. Conviene seguir si el despliegue de la fuerza de paz que se prepara abre más espacio a la economía local.",
+      "image": {
+        "url": "https://live.staticflickr.com/5588/14783131707_72f459a24e_b.jpg",
+        "color": "https://live.staticflickr.com/5588/14783131707_72f459a24e_b.jpg",
+        "alt": "Familias de Gaza crían codornices para ganarse la vida",
+        "credit": "Archivo · USAID_IMAGES · flickr · CC BY-NC",
+        "stock": true
+      },
+      "snippets": [
+        {
+          "id": "codornices-gaza-crianza",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-04",
+          "headline": "Codornices para el mercado local",
+          "body": "Las familias crían codornices de 400 a 500 gramos y las venden en mercados locales.",
+          "why": null,
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Holy_Family_Church_in_Gaza.jpg/1280px-Holy_Family_Church_in_Gaza.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "color": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Holy_Family_Church_in_Gaza.jpg/1280px-Holy_Family_Church_in_Gaza.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "alt": "Codornices para el mercado local",
+            "credit": "Archivo · Dan Palraz · Wikimedia Commons · CC BY-SA 4.0",
+            "stock": true
+          },
+          "tags": [
+            "gaza",
+            "emprendimiento"
+          ],
+          "source": {
+            "name": "Al Jazeera",
+            "url": null,
+            "lang": "en"
+          }
+        },
+        {
+          "id": "codornices-gaza-fuerza-paz",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-04",
+          "headline": "Se prepara una fuerza de paz",
+          "body": "Una fuerza de paz para Gaza se prepara para desplegarse.",
+          "why": null,
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Holy_Family_Church_in_Gaza_City_%28Catholic_Church%29_-_interior.jpg/1280px-Holy_Family_Church_in_Gaza_City_%28Catholic_Church%29_-_interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "color": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Holy_Family_Church_in_Gaza_City_%28Catholic_Church%29_-_interior.jpg/1280px-Holy_Family_Church_in_Gaza_City_%28Catholic_Church%29_-_interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "alt": "Se prepara una fuerza de paz",
+            "credit": "Archivo · Dan Palraz · Wikimedia Commons · CC BY-SA 4.0",
+            "stock": true
+          },
+          "tags": [
+            "gaza",
+            "fuerza de paz"
+          ],
+          "source": {
+            "name": "Handelsblatt",
+            "url": null,
+            "lang": "de"
+          }
+        }
+      ]
+    }
+  ],
+  "suggestions": [
+    {
+      "id": "arajet-san-jose-punta-cana",
+      "category": "negocios",
+      "scope": "cr",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "Juan Santamaria airport airplane",
+      "title": "Arajet abrirá la ruta San José–Punta Cana",
+      "synopsis": "Arajet empezará a volar entre el Juan Santamaría y Punta Cana el 30 de abril de 2027. Suma conectividad turística y de negocios con el Caribe. Hay que ver la demanda y las tarifas de lanzamiento.",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/TACA_airplanes_SJO_04_2005.jpg/1280px-TACA_airplanes_SJO_04_2005.jpg",
+        "color": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/TACA_airplanes_SJO_04_2005.jpg/1280px-TACA_airplanes_SJO_04_2005.jpg",
+        "alt": "Arajet abrirá la ruta San José–Punta Cana",
+        "credit": "Archivo · Mariordo · Wikimedia Commons · CC BY",
+        "stock": true
+      },
+      "snippets": [
+        {
+          "id": "arajet-san-jose-punta-cana-inicio",
+          "kind": "event",
+          "importance": 1,
+          "published": "2026-12-03",
+          "headline": "Desde el 30 de abril de 2027",
+          "body": "La ruta arranca el 30 de abril de 2027 desde el aeropuerto Juan Santamaría.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/4029/5158525174_4e8a9ae57b_b.jpg",
+            "color": "https://live.staticflickr.com/4029/5158525174_4e8a9ae57b_b.jpg",
+            "alt": "Desde el 30 de abril de 2027",
+            "credit": "Archivo · NOAA Photo Library · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "aviación",
+            "turismo"
+          ],
+          "source": {
+            "name": "El Financiero",
+            "url": null,
+            "lang": "es"
+          }
+        },
+        {
+          "id": "arajet-san-jose-punta-cana-vuelos",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-03",
+          "headline": "Dos vuelos semanales",
+          "body": "Serán dos vuelos semanales en Boeing 737 MAX 8.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3885/14632718595_a2ba24b314_b.jpg",
+            "color": "https://live.staticflickr.com/3885/14632718595_a2ba24b314_b.jpg",
+            "alt": "Dos vuelos semanales",
+            "credit": "Archivo · Bernal Saborio G. (berkuspic) · flickr · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "arajet"
+          ],
+          "source": {
+            "name": "Revista Summa",
+            "url": null,
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "banco-popular-junta-temporal",
+      "category": "negocios",
+      "scope": "cr",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "Banco Popular Costa Rica branch",
+      "title": "Banco Popular completa una junta directiva temporal",
+      "synopsis": "El Banco Popular tiene una junta temporal presidida por José Eduardo Alvarado, del sector cooperativo, con tres miembros nombrados por el Ejecutivo. Regirá hasta que la Asamblea de Trabajadores elija a sus representantes definitivos. Falta explicar por qué se nombró una junta temporal.",
+      "image": {
+        "url": "https://live.staticflickr.com/3926/14735713696_0cc1531b6f_b.jpg",
+        "color": "https://live.staticflickr.com/3926/14735713696_0cc1531b6f_b.jpg",
+        "alt": "Banco Popular completa una junta directiva temporal",
+        "credit": "Archivo · Ted's photos - For Me & You · flickr · CC BY-NC-SA",
+        "stock": true
+      },
+      "snippets": [
+        {
+          "id": "banco-popular-junta-temporal-presidente",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-12-04",
+          "headline": "Alvarado preside",
+          "body": "José Eduardo Alvarado, del sector cooperativo, preside la junta; la vicepresidenta es Lucía Fernández.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/2940/14778516013_6ca5c66f05_b.jpg",
+            "color": "https://live.staticflickr.com/2940/14778516013_6ca5c66f05_b.jpg",
+            "alt": "Alvarado preside",
+            "credit": "Archivo · Ted's photos - For Me & You · flickr · CC BY-NC-SA",
+            "stock": true
+          },
+          "tags": [
+            "banco popular",
+            "banca"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": null,
+            "lang": "es"
+          }
+        },
+        {
+          "id": "banco-popular-junta-temporal-ejecutivo",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-04",
+          "headline": "Tres nombrados por el Ejecutivo",
+          "body": "El Ejecutivo nombró a Lucía Fernández, Eduardo Navarro y Martín Robles; la junta es temporal hasta que la Asamblea de Trabajadores elija a los definitivos.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3904/15314993766_8162483da3_b.jpg",
+            "color": "https://live.staticflickr.com/3904/15314993766_8162483da3_b.jpg",
+            "alt": "Tres nombrados por el Ejecutivo",
+            "credit": "Archivo · Chris Jimenez - Take Me To The Wild · flickr · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "banco popular",
+            "gobierno"
+          ],
+          "source": {
+            "name": "CRHoy",
+            "url": null,
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "premios-el-financiero-2026",
+      "category": "negocios",
+      "scope": "cr",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "business award ceremony stage",
+      "title": "Aeris, Café Britt y Mission InBox, premiados por El Financiero",
+      "synopsis": "El Financiero eligió a Ricardo Hernández, de Aeris, como Empresario del Año y a Gabriela Muñoz, de Café Britt, como Empresaria del Año. Mission InBox fue la Pyme del Año. Son referentes de gestión empresarial costarricense.",
+      "image": {
+        "url": "https://live.staticflickr.com/6023/5880159052_5e6645d888_b.jpg",
+        "color": "https://live.staticflickr.com/6023/5880159052_5e6645d888_b.jpg",
+        "alt": "Aeris, Café Britt y Mission InBox, premiados por El Financiero",
+        "credit": "Archivo · Kevin Krejci · flickr · CC BY",
+        "stock": true
+      },
+      "snippets": [
+        {
+          "id": "premios-el-financiero-2026-hernandez",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-02",
+          "headline": "Empresario del Año: Aeris",
+          "body": "Ricardo Hernández dirige Aeris, la empresa que opera el aeropuerto Juan Santamaría.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/1961/44172466474_59b79de1bc_b.jpg",
+            "color": "https://live.staticflickr.com/1961/44172466474_59b79de1bc_b.jpg",
+            "alt": "Empresario del Año: Aeris",
+            "credit": "Archivo · UN Women Gallery · flickr · CC BY-NC-ND",
+            "stock": true
+          },
+          "tags": [
+            "premios",
+            "aeris"
+          ],
+          "source": {
+            "name": "El Financiero",
+            "url": null,
+            "lang": "es"
+          }
+        },
+        {
+          "id": "premios-el-financiero-2026-munoz",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-12-02",
+          "headline": "Café Britt sostiene a 715 familias",
+          "body": "Gabriela Muñoz, Empresaria del Año, lidera Café Britt, que sostiene a 715 familias en Costa Rica, Colombia, Perú y Chile.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/1903/44172466804_86123aec57_b.jpg",
+            "color": "https://live.staticflickr.com/1903/44172466804_86123aec57_b.jpg",
+            "alt": "Café Britt sostiene a 715 familias",
+            "credit": "Archivo · UN Women Gallery · flickr · CC BY-NC-ND",
+            "stock": true
+          },
+          "tags": [
+            "café britt"
+          ],
+          "source": {
+            "name": "El Financiero",
+            "url": null,
+            "lang": "es"
+          }
+        },
+        {
+          "id": "premios-el-financiero-2026-pyme",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-02",
+          "headline": "Pyme del Año: Mission InBox",
+          "body": "Según el titular, Mission InBox compró a su competidor.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/1912/44172466734_b4115c234b_b.jpg",
+            "color": "https://live.staticflickr.com/1912/44172466734_b4115c234b_b.jpg",
+            "alt": "Pyme del Año: Mission InBox",
+            "credit": "Archivo · UN Women Gallery · flickr · CC BY-NC-ND",
+            "stock": true
+          },
+          "tags": [
+            "pymes"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": null,
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "confianza-consumidor-ucr",
+      "category": "economia",
+      "scope": "cr",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "shoppers supermarket Costa Rica",
+      "title": "Confianza del consumidor cae a su nivel más bajo de 2026",
+      "synopsis": "La confianza del consumidor bajó a 52,8 puntos desde 55,9 en agosto, según la Escuela de Estadística de la UCR. Es el nivel más bajo del año y llega justo antes del gasto de fin de año. Hay que ver si el aguinaldo compensa el ánimo.",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Supermercado_chino_SJO.jpg/1280px-Supermercado_chino_SJO.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "color": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Supermercado_chino_SJO.jpg/1280px-Supermercado_chino_SJO.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "alt": "Confianza del consumidor cae a su nivel más bajo de 2026",
+        "credit": "Archivo · Aleat88 · Wikimedia Commons · CC BY-SA 4.0",
+        "stock": true
+      },
+      "snippets": [
+        {
+          "id": "confianza-consumidor-ucr-indice",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-12-02",
+          "headline": "52,8 puntos",
+          "body": "El índice bajó desde 55,9 en agosto y es el más bajo de 2026.",
+          "why": null,
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Lesson%27s_motmot_%28Momotus_lessonii_lessonii%29.jpg/1280px-Lesson%27s_motmot_%28Momotus_lessonii_lessonii%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "color": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Lesson%27s_motmot_%28Momotus_lessonii_lessonii%29.jpg/1280px-Lesson%27s_motmot_%28Momotus_lessonii_lessonii%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "alt": "52,8 puntos",
+            "credit": "Archivo · Charles J. Sharp · Wikimedia Commons · CC BY-SA 4.0",
+            "stock": true
+          },
+          "tags": [
+            "consumo",
+            "ucr"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": null,
+            "lang": "es"
+          }
+        },
+        {
+          "id": "confianza-consumidor-ucr-gobierno",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-03",
+          "headline": "Pesan las opiniones negativas",
+          "body": "Las opiniones negativas sobre la gestión económica del Gobierno superan a las positivas.",
+          "why": null,
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Costa_Rica_1897_20_Colones_%28proof%29.jpg/1280px-Costa_Rica_1897_20_Colones_%28proof%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "color": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Costa_Rica_1897_20_Colones_%28proof%29.jpg/1280px-Costa_Rica_1897_20_Colones_%28proof%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "alt": "Pesan las opiniones negativas",
+            "credit": "Archivo · Costa Rica (coin), National Numismatic Collection (image) · Wikimedia Commons · Public domain",
+            "stock": true
+          },
+          "tags": [
+            "gobierno",
+            "encuesta"
+          ],
+          "source": {
+            "name": "Observador",
+            "url": null,
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hogares-mas-pequenos",
+      "category": "economia",
+      "scope": "cr",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "residential neighborhood Costa Rica houses",
+      "title": "Hogares más pequeños y de más edad cambian la demanda",
+      "synopsis": "Daniel Ortiz, de Cefsa, señaló que en 36 años la población se duplicó y los hogares se triplicaron, con menos personas por vivienda y jefes de hogar diez años mayores. Describe hacia dónde va la demanda de vivienda. Conviene revisar tamaños y precios de producto.",
+      "image": {
+        "url": "https://live.staticflickr.com/3915/14326410489_3f234b0268_b.jpg",
+        "color": "https://live.staticflickr.com/3915/14326410489_3f234b0268_b.jpg",
+        "alt": "Hogares más pequeños y de más edad cambian la demanda",
+        "credit": "Archivo · GoingLikeSixty.com · flickr · CC BY-ND",
+        "stock": true
+      },
+      "snippets": [
+        {
+          "id": "hogares-mas-pequenos-cifras",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-12-04",
+          "headline": "Hogares triplicados",
+          "body": "La población se duplicó en 36 años mientras los hogares se triplicaron; el jefe de hogar es diez años mayor.",
+          "why": "Más hogares con menos personas significa demanda de viviendas más pequeñas.",
+          "image": {
+            "url": "https://live.staticflickr.com/3876/14326430938_36cf06ea8e_b.jpg",
+            "color": "https://live.staticflickr.com/3876/14326430938_36cf06ea8e_b.jpg",
+            "alt": "Hogares triplicados",
+            "credit": "Archivo · GoingLikeSixty.com · flickr · CC BY-ND",
+            "stock": true
+          },
+          "tags": [
+            "vivienda",
+            "demografía"
+          ],
+          "source": {
+            "name": "El Financiero",
+            "url": null,
+            "lang": "es"
+          }
+        },
+        {
+          "id": "hogares-mas-pequenos-ortiz",
+          "kind": "quote",
+          "importance": 1,
+          "published": "2026-12-04",
+          "headline": "Cambia la forma de vender",
+          "body": "Daniel Ortiz: «Con menos ingresos por hogar y consumidores de más edad, cambia la forma de vender».",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3885/14326414759_78caaffcf3_b.jpg",
+            "color": "https://live.staticflickr.com/3885/14326414759_78caaffcf3_b.jpg",
+            "alt": "Cambia la forma de vender",
+            "credit": "Archivo · GoingLikeSixty.com · flickr · CC BY-ND",
+            "stock": true
+          },
+          "tags": [
+            "consumo",
+            "cefsa"
+          ],
+          "source": {
+            "name": "El Financiero",
+            "url": null,
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bid-centro-historico-san-jose",
+      "category": "construccion",
+      "scope": "cr",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "San Jose Costa Rica downtown historic",
+      "title": "BID presta $25 millones a San José para su centro histórico",
+      "synopsis": "El BID prestará $25 millones a la Municipalidad de San José para un programa de $34 millones en el centro histórico, sin garantía del Estado. Es su primera operación de este tipo fuera de Colombia. El esquema podría interesar a otras municipalidades.",
+      "image": {
+        "url": "https://live.staticflickr.com/3852/14678377072_d8bf19f041_b.jpg",
+        "color": "https://live.staticflickr.com/3852/14678377072_d8bf19f041_b.jpg",
+        "alt": "BID presta $25 millones a San José para su centro histórico",
+        "credit": "Archivo · Onasill ~ Bill - Thank You · flickr · CC BY-NC-SA",
+        "stock": true
+      },
+      "snippets": [
+        {
+          "id": "bid-centro-historico-san-jose-monto",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-12-03",
+          "headline": "$25 millones del BID",
+          "body": "El programa cuesta $34 millones; la Municipalidad pone $9 millones.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/51288451820_cc93f8f7ee_b.jpg",
+            "color": "https://live.staticflickr.com/65535/51288451820_cc93f8f7ee_b.jpg",
+            "alt": "$25 millones del BID",
+            "credit": "Archivo · Onasill - Bill Badzo - 149 Million Views - Thank Y · flickr · CC BY-NC-SA",
+            "stock": true
+          },
+          "tags": [
+            "bid",
+            "municipalidades"
+          ],
+          "source": {
+            "name": "El Financiero",
+            "url": null,
+            "lang": "es"
+          }
+        },
+        {
+          "id": "bid-centro-historico-san-jose-esquema",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-03",
+          "headline": "Sin garantía del Estado",
+          "body": "Es un préstamo directo a un municipio, la primera operación de su tipo del BID fuera de Colombia.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8048/8126020588_f2cb9b3b9f_b.jpg",
+            "color": "https://live.staticflickr.com/8048/8126020588_f2cb9b3b9f_b.jpg",
+            "alt": "Sin garantía del Estado",
+            "credit": "Archivo · Onasill ~ Bill - Thank You · flickr · CC BY-NC-SA",
+            "stock": true
+          },
+          "tags": [
+            "financiamiento",
+            "san josé"
+          ],
+          "source": {
+            "name": "Delfino",
+            "url": null,
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "alajuela-relleno-turrucares",
+      "category": "politica",
+      "scope": "cr",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "landfill garbage trucks",
+      "title": "Alajuela no acepta la oferta de Chaves sobre el relleno de Turrúcares",
+      "synopsis": "El Concejo de Alajuela no aceptó la oferta de Rodrigo Chaves sobre el relleno sanitario de Turrúcares, según los titulares. El tema apareció en dos portadas. Falta confirmar el contenido de la oferta.",
+      "image": {
+        "url": "https://live.staticflickr.com/7169/6668707369_b03222e459_b.jpg",
+        "color": "https://live.staticflickr.com/7169/6668707369_b03222e459_b.jpg",
+        "alt": "Alajuela no acepta la oferta de Chaves sobre el relleno de Turrúcares",
+        "credit": "Archivo · World Bank Photo Collection · flickr · CC BY-NC-ND",
+        "stock": true
+      },
+      "snippets": [
+        {
+          "id": "alajuela-relleno-turrucares-concejo",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-04",
+          "headline": "El Concejo dice no",
+          "body": "El Concejo de Alajuela no acepta la oferta de Rodrigo Chaves sobre el relleno sanitario de Turrúcares (solo titular).",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/196/484219968_accdf67469_b.jpg",
+            "color": "https://live.staticflickr.com/196/484219968_accdf67469_b.jpg",
+            "alt": "El Concejo dice no",
+            "credit": "Archivo · Redwin Law · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "alajuela",
+            "residuos"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": null,
+            "lang": "es"
+          }
+        },
+        {
+          "id": "alajuela-relleno-turrucares-portadas",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-04",
+          "headline": "En dos portadas",
+          "body": "La historia aparece en las portadas de La Nación y Observador.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3215/2658284469_9020ecdc93_b.jpg",
+            "color": "https://live.staticflickr.com/3215/2658284469_9020ecdc93_b.jpg",
+            "alt": "En dos portadas",
+            "credit": "Archivo · World Bank Photo Collection · flickr · CC BY-NC-ND",
+            "stock": true
+          },
+          "tags": [
+            "política municipal"
+          ],
+          "source": {
+            "name": "Observador",
+            "url": null,
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "costa-rica-destino-2027",
+      "category": "negocios",
+      "scope": "cr",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "Monteverde cloud forest bridge",
+      "title": "Costa Rica, Destino del Año 2027 de Travel + Leisure",
+      "synopsis": "Travel + Leisure en Español eligió a Costa Rica como Destino del Año 2027, según un titular del Observador. Llega mientras el sector en Monteverde dice sentir la presión del dólar bajo, los combustibles caros y las presas. Falta leer ambas notas completas.",
+      "image": {
+        "url": "https://live.staticflickr.com/3524/4053084592_845c1b9dd4_b.jpg",
+        "color": "https://live.staticflickr.com/3524/4053084592_845c1b9dd4_b.jpg",
+        "alt": "Costa Rica, Destino del Año 2027 de Travel + Leisure",
+        "credit": "Archivo · atxryan · flickr · CC BY-NC-SA",
+        "stock": true
+      },
+      "snippets": [
+        {
+          "id": "costa-rica-destino-2027-premio",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-04",
+          "headline": "Destino del Año 2027",
+          "body": "Costa Rica fue elegida Destino del Año 2027 por Travel + Leisure en Español (solo titular).",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/2422/4053082676_9aa6412426_b.jpg",
+            "color": "https://live.staticflickr.com/2422/4053082676_9aa6412426_b.jpg",
+            "alt": "Destino del Año 2027",
+            "credit": "Archivo · atxryan · flickr · CC BY-NC-SA",
+            "stock": true
+          },
+          "tags": [
+            "turismo"
+          ],
+          "source": {
+            "name": "Observador",
+            "url": null,
+            "lang": "es"
+          }
+        },
+        {
+          "id": "costa-rica-destino-2027-monteverde",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-04",
+          "headline": "Presión en Monteverde",
+          "body": "El sector turístico de Monteverde dice sentir la presión del dólar bajo, los combustibles caros y las presas (solo titular).",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/2718/4052335385_9d0f94d1c1_b.jpg",
+            "color": "https://live.staticflickr.com/2718/4052335385_9d0f94d1c1_b.jpg",
+            "alt": "Presión en Monteverde",
+            "credit": "Archivo · atxryan · flickr · CC BY-NC-SA",
+            "stock": true
+          },
+          "tags": [
+            "monteverde",
+            "tipo de cambio"
+          ],
+          "source": {
+            "name": "Observador",
+            "url": null,
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "trump-ley-energia",
+      "category": "geopolitica",
+      "scope": "mundo",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "White House bill signing",
+      "title": "Trump firma una ley para acelerar proyectos de energía",
+      "synopsis": "Trump firmó una ley para acelerar proyectos de energía en EE. UU., según Handelsblatt. Llega cuando los demócratas tienen su mayor fuerza en la Cámara de Representantes desde 1990. Falta conocer el nombre y el contenido de la ley.",
+      "image": {
+        "url": "https://live.staticflickr.com/4134/4818901496_20b055f902_b.jpg",
+        "color": "https://live.staticflickr.com/4134/4818901496_20b055f902_b.jpg",
+        "alt": "Trump firma una ley para acelerar proyectos de energía",
+        "credit": "Archivo · Common_Cause · flickr · CC BY-NC",
+        "stock": true
+      },
+      "snippets": [
+        {
+          "id": "trump-ley-energia-firma",
+          "kind": "event",
+          "importance": 1,
+          "published": "2026-12-04",
+          "headline": "Ley para agilizar energía",
+          "body": "Trump firma una ley para acelerar proyectos de energía.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/4134/4818280507_f2db396fdf_b.jpg",
+            "color": "https://live.staticflickr.com/4134/4818280507_f2db396fdf_b.jpg",
+            "alt": "Ley para agilizar energía",
+            "credit": "Archivo · Common_Cause · flickr · CC BY-NC",
+            "stock": true
+          },
+          "tags": [
+            "energía",
+            "estados unidos"
+          ],
+          "source": {
+            "name": "Handelsblatt",
+            "url": null,
+            "lang": "de"
+          }
+        },
+        {
+          "id": "trump-ley-energia-camara",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-04",
+          "headline": "Demócratas, en su punto más fuerte",
+          "body": "Los demócratas tienen su mayor fuerza en la Cámara de Representantes desde 1990.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/4099/4818280441_64bdea405d_b.jpg",
+            "color": "https://live.staticflickr.com/4099/4818280441_64bdea405d_b.jpg",
+            "alt": "Demócratas, en su punto más fuerte",
+            "credit": "Archivo · Common_Cause · flickr · CC BY-NC",
+            "stock": true
+          },
+          "tags": [
+            "congreso"
+          ],
+          "source": {
+            "name": "Handelsblatt",
+            "url": null,
+            "lang": "de"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bolton-condena",
+      "category": "geopolitica",
+      "scope": "mundo",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "John Bolton courthouse",
+      "title": "John Bolton, condenado a seis meses de cárcel",
+      "synopsis": "John Bolton, exasesor de seguridad nacional de Trump, fue condenado a seis meses de cárcel por manejar mal información clasificada. Coincide con 63 indultos y conmutaciones otorgados por Trump. Hay que ver si apela.",
+      "image": {
+        "url": "https://live.staticflickr.com/8113/8669772381_4dbae67eab_b.jpg",
+        "color": "https://live.staticflickr.com/8113/8669772381_4dbae67eab_b.jpg",
+        "alt": "John Bolton, condenado a seis meses de cárcel",
+        "credit": "Archivo · www78 · flickr · CC BY-NC-SA",
+        "stock": true
+      },
+      "snippets": [
+        {
+          "id": "bolton-condena-sentencia",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-04",
+          "headline": "Seis meses de cárcel",
+          "body": "Bolton fue condenado por manejar mal información clasificada.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/254/518618383_09667b1ab0_b.jpg",
+            "color": "https://live.staticflickr.com/254/518618383_09667b1ab0_b.jpg",
+            "alt": "Seis meses de cárcel",
+            "credit": "Archivo · Terry Wha · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "justicia",
+            "estados unidos"
+          ],
+          "source": {
+            "name": "AP",
+            "url": null,
+            "lang": "en"
+          }
+        },
+        {
+          "id": "bolton-condena-indultos",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-12-04",
+          "headline": "63 indultos",
+          "body": "La Casa Blanca dice que Trump otorgó 63 indultos y conmutaciones de pena.",
+          "why": null,
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Old_Courthouse%2C_Bolton-by-Bowland_01.jpg/1280px-Old_Courthouse%2C_Bolton-by-Bowland_01.jpg",
+            "color": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Old_Courthouse%2C_Bolton-by-Bowland_01.jpg/1280px-Old_Courthouse%2C_Bolton-by-Bowland_01.jpg",
+            "alt": "63 indultos",
+            "credit": "Archivo · Dave.Dunford · Wikimedia Commons · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "trump",
+            "indultos"
+          ],
+          "source": {
+            "name": "Al Jazeera",
+            "url": null,
+            "lang": "en"
+          }
+        }
+      ]
+    },
+    {
+      "id": "avioneta-la-habana",
+      "category": "geopolitica",
+      "scope": "mundo",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "Havana skyline small plane",
+      "title": "Avioneta lanza volantes sobre La Habana",
+      "synopsis": "Una avioneta lanzó sobre La Habana volantes que piden la independencia del pueblo cubano. Las autoridades lo condenaron como una violación del espacio aéreo. Hay que ver si escala la tensión con EE. UU.",
+      "image": {
+        "url": "https://live.staticflickr.com/7334/9578791943_48ed5a782c_b.jpg",
+        "color": "https://live.staticflickr.com/7334/9578791943_48ed5a782c_b.jpg",
+        "alt": "Avioneta lanza volantes sobre La Habana",
+        "credit": "Archivo · Scott 97006 · flickr · CC BY",
+        "stock": true
+      },
+      "snippets": [
+        {
+          "id": "avioneta-la-habana-volantes",
+          "kind": "event",
+          "importance": 1,
+          "published": "2026-12-04",
+          "headline": "Volantes sobre La Habana",
+          "body": "Una avioneta lanzó volantes que piden la «independencia del pueblo cubano».",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/5134/14041735351_527865f5aa_b.jpg",
+            "color": "https://live.staticflickr.com/5134/14041735351_527865f5aa_b.jpg",
+            "alt": "Volantes sobre La Habana",
+            "credit": "Archivo · nan palmero · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "cuba"
+          ],
+          "source": {
+            "name": "Reuters",
+            "url": null,
+            "lang": "en"
+          }
+        },
+        {
+          "id": "avioneta-la-habana-condena",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-04",
+          "headline": "Cuba lo condena",
+          "body": "Las autoridades cubanas lo condenaron como una violación del espacio aéreo.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/4043/5123649003_2719f263c1_b.jpg",
+            "color": "https://live.staticflickr.com/4043/5123649003_2719f263c1_b.jpg",
+            "alt": "Cuba lo condena",
+            "credit": "Archivo · Horia Varlan · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "cuba",
+            "espacio aéreo"
+          ],
+          "source": {
+            "name": "Reuters",
+            "url": null,
+            "lang": "en"
+          }
+        }
+      ]
+    },
+    {
+      "id": "asml-paises-bajos",
+      "category": "geopolitica",
+      "scope": "mundo",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "ASML headquarters Veldhoven",
+      "title": "Países Bajos rechazan los planes de EE. UU. sobre ASML",
+      "synopsis": "Los Países Bajos rechazan los planes de EE. UU. de prohibir operaciones de ASML, clave en las máquinas para fabricar chips, y los califican de extremadamente imprudentes. Es un roce entre aliados en la pugna tecnológica con China. Hay que ver la respuesta de Washington.",
+      "image": {
+        "url": "https://live.staticflickr.com/65535/53407428578_11a5ff4346_b.jpg",
+        "color": "https://live.staticflickr.com/65535/53407428578_11a5ff4346_b.jpg",
+        "alt": "Países Bajos rechazan los planes de EE. UU. sobre ASML",
+        "credit": "Archivo · KOREA.NET - Official page of the Republic of Korea · flickr · CC BY-NC-SA",
+        "stock": true
+      },
+      "snippets": [
+        {
+          "id": "asml-paises-bajos-rechazo",
+          "kind": "quote",
+          "importance": 2,
+          "published": "2026-12-04",
+          "headline": "«Extremadamente imprudente»",
+          "body": "El titular cita la frase «Extrem unklug» para describir los planes de EE. UU. sobre ASML.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/53407683250_5e7c518214_b.jpg",
+            "color": "https://live.staticflickr.com/65535/53407683250_5e7c518214_b.jpg",
+            "alt": "«Extremadamente imprudente»",
+            "credit": "Archivo · KOREA.NET - Official page of the Republic of Korea · flickr · CC BY-NC-SA",
+            "stock": true
+          },
+          "tags": [
+            "asml",
+            "chips"
+          ],
+          "source": {
+            "name": "Handelsblatt",
+            "url": null,
+            "lang": "de"
+          }
+        },
+        {
+          "id": "asml-paises-bajos-japon",
+          "kind": "event",
+          "importance": 1,
+          "published": "2026-12-04",
+          "headline": "Japón despega cazas",
+          "body": "Japón hizo despegar cazas tras patrullas aéreas chinas.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/53407575104_3041a26085_b.jpg",
+            "color": "https://live.staticflickr.com/65535/53407575104_3041a26085_b.jpg",
+            "alt": "Japón despega cazas",
+            "credit": "Archivo · KOREA.NET - Official page of the Republic of Korea · flickr · CC BY-NC-SA",
+            "stock": true
+          },
+          "tags": [
+            "japón",
+            "china"
+          ],
+          "source": {
+            "name": "Handelsblatt",
+            "url": null,
+            "lang": "de"
+          }
+        }
+      ]
+    },
+    {
+      "id": "alemania-gnl-ola-frio",
+      "category": "mundo",
+      "scope": "mundo",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "LNG tanker German port",
+      "title": "Alemania recibe gas licuado ante el frío y reservas bajas",
+      "synopsis": "Llegan tanqueros de gas natural licuado a Alemania por la ola de frío y las reservas bajas, y el precio de la electricidad tuvo un pico excepcional el jueves. Presiona costos de la industria europea. Hay que seguir el nivel de las reservas.",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Ship_Gammagas_%282%29.jpg/1280px-Ship_Gammagas_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "color": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Ship_Gammagas_%282%29.jpg/1280px-Ship_Gammagas_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "alt": "Alemania recibe gas licuado ante el frío y reservas bajas",
+        "credit": "Archivo · Tvabutzku1234 · Wikimedia Commons · CC0",
+        "stock": true
+      },
+      "snippets": [
+        {
+          "id": "alemania-gnl-ola-frio-tanqueros",
+          "kind": "fact",
+          "importance": 1,
+          "published": null,
+          "headline": "Llegan tanqueros de GNL",
+          "body": "Tanqueros de gas natural licuado llegan a Alemania por la ola de frío y las reservas bajas.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7574/16022034871_357ff77120_b.jpg",
+            "color": "https://live.staticflickr.com/7574/16022034871_357ff77120_b.jpg",
+            "alt": "Llegan tanqueros de GNL",
+            "credit": "Archivo · neverything · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "gas",
+            "alemania"
+          ],
+          "source": {
+            "name": "WirtschaftsWoche",
+            "url": null,
+            "lang": "de"
+          }
+        },
+        {
+          "id": "alemania-gnl-ola-frio-electricidad",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-04",
+          "headline": "Pico en la electricidad",
+          "body": "El precio de la electricidad tuvo un pico excepcional el jueves.",
+          "why": null,
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/St_Germans_%2C_Port_Eliot_Estate_-_geograph.org.uk_-_5479961.jpg/1280px-St_Germans_%2C_Port_Eliot_Estate_-_geograph.org.uk_-_5479961.jpg",
+            "color": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/St_Germans_%2C_Port_Eliot_Estate_-_geograph.org.uk_-_5479961.jpg/1280px-St_Germans_%2C_Port_Eliot_Estate_-_geograph.org.uk_-_5479961.jpg",
+            "alt": "Pico en la electricidad",
+            "credit": "Archivo · Lewis Clarke · Wikimedia Commons · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "electricidad",
+            "europa"
+          ],
+          "source": {
+            "name": "Handelsblatt",
+            "url": null,
+            "lang": "de"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vivienda-ciudad-del-cabo",
+      "category": "mundo",
+      "scope": "mundo",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "Cape Town residential houses",
+      "title": "Ciudad del Cabo: la vivienda se aleja de sus residentes",
+      "synopsis": "En Ciudad del Cabo, la subida de precios y el alquiler de corto plazo dejan la vivienda fuera del alcance de los residentes. Es un caso que dialoga con el debate sobre alquiler turístico en Costa Rica. Conviene ver qué medidas toma la ciudad.",
+      "image": {
+        "url": "https://live.staticflickr.com/7077/7346260460_4d060c9bbe_b.jpg",
+        "color": "https://live.staticflickr.com/7077/7346260460_4d060c9bbe_b.jpg",
+        "alt": "Ciudad del Cabo: la vivienda se aleja de sus residentes",
+        "credit": "Archivo · Tobyotter · flickr · CC BY",
+        "stock": true
+      },
+      "snippets": [
+        {
+          "id": "vivienda-ciudad-del-cabo-precios",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-03",
+          "headline": "Precios fuera de alcance",
+          "body": "La subida de precios deja la vivienda fuera del alcance de los residentes de Ciudad del Cabo.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/31/39391085_3dfc6f7649_b.jpg",
+            "color": "https://live.staticflickr.com/31/39391085_3dfc6f7649_b.jpg",
+            "alt": "Precios fuera de alcance",
+            "credit": "Archivo · tiarescott · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "vivienda",
+            "sudáfrica"
+          ],
+          "source": {
+            "name": "Al Jazeera",
+            "url": null,
+            "lang": "en"
+          }
+        },
+        {
+          "id": "vivienda-ciudad-del-cabo-alquiler",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-03",
+          "headline": "Presión del alquiler corto",
+          "body": "El alquiler de corto plazo es uno de los factores que encarecen la vivienda en la ciudad.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/1155/553333548_682e2df6fa_b.jpg",
+            "color": "https://live.staticflickr.com/1155/553333548_682e2df6fa_b.jpg",
+            "alt": "Presión del alquiler corto",
+            "credit": "Archivo · Tips For Travellers · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "alquiler"
+          ],
+          "source": {
+            "name": "Al Jazeera",
+            "url": null,
+            "lang": "en"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sarov-incendio-nuclear",
+      "category": "geopolitica",
+      "scope": "mundo",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "Sarov Russia nuclear research center",
+      "title": "Incendio en el principal centro nuclear de Rusia deja cinco muertos",
+      "synopsis": "Una emergencia con incendio en Sarov, el principal centro de investigación nuclear de Rusia, dejó cinco muertos. Es un incidente en una instalación estratégica. Falta saber si hubo fuga radiactiva.",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Rustam_Minnikhanov_in_Sarov_Nuclear_Center_%282017-04-06%29_07.jpg/1280px-Rustam_Minnikhanov_in_Sarov_Nuclear_Center_%282017-04-06%29_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "color": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Rustam_Minnikhanov_in_Sarov_Nuclear_Center_%282017-04-06%29_07.jpg/1280px-Rustam_Minnikhanov_in_Sarov_Nuclear_Center_%282017-04-06%29_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "alt": "Incendio en el principal centro nuclear de Rusia deja cinco muertos",
+        "credit": "Archivo · tatarstan.ru · Wikimedia Commons · CC BY 4.0",
+        "stock": true
+      },
+      "snippets": [
+        {
+          "id": "sarov-incendio-nuclear-muertos",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-12-04",
+          "headline": "Cinco muertos",
+          "body": "Una emergencia con incendio en Sarov dejó cinco muertos.",
+          "why": null,
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Rustam_Minnikhanov_in_Sarov_Nuclear_Center_%282017-04-06%29_06.jpg/1280px-Rustam_Minnikhanov_in_Sarov_Nuclear_Center_%282017-04-06%29_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "color": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Rustam_Minnikhanov_in_Sarov_Nuclear_Center_%282017-04-06%29_06.jpg/1280px-Rustam_Minnikhanov_in_Sarov_Nuclear_Center_%282017-04-06%29_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "alt": "Cinco muertos",
+            "credit": "Archivo · tatarstan.ru · Wikimedia Commons · CC BY 4.0",
+            "stock": true
+          },
+          "tags": [
+            "rusia",
+            "nuclear"
+          ],
+          "source": {
+            "name": "AP",
+            "url": null,
+            "lang": "en"
+          }
+        },
+        {
+          "id": "sarov-incendio-nuclear-centro",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-04",
+          "headline": "Centro estratégico",
+          "body": "Sarov es el principal centro de investigación nuclear de Rusia.",
+          "why": null,
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Rustam_Minnikhanov_in_Sarov_Nuclear_Center_%282017-04-06%29_04.jpg/1280px-Rustam_Minnikhanov_in_Sarov_Nuclear_Center_%282017-04-06%29_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "color": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Rustam_Minnikhanov_in_Sarov_Nuclear_Center_%282017-04-06%29_04.jpg/1280px-Rustam_Minnikhanov_in_Sarov_Nuclear_Center_%282017-04-06%29_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "alt": "Centro estratégico",
+            "credit": "Archivo · tatarstan.ru · Wikimedia Commons · CC BY 4.0",
+            "stock": true
+          },
+          "tags": [
+            "sarov"
+          ],
+          "source": {
+            "name": "AP",
+            "url": null,
+            "lang": "en"
+          }
+        }
+      ]
+    }
+  ]
+}

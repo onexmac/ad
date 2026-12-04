@@ -183,6 +183,14 @@
   a padded rim, taken back with a negative margin. Check edges and corners in
   3× screenshots, cropped and enlarged, before shipping (playbook, "Layout and
   chrome" and "How Marcos works").
+- **Zero jerks** (Eva lingo; Marcos, 4 Dec): nothing on screen jumps. A row
+  whose status sends it to another section gets one-tap keys (both off is
+  undecided), never a dropdown. It stays put for 2 s showing its new state, then shrinks out on a
+  spring and grows in at its new place. The screen never jumps: the element at
+  the middle of the viewport is the anchor, held on every frame and after
+  every re-render, whatever moves above or below it; a row that opens holds
+  itself and grows down. When Marcos says zero jerks, this is it (playbook,
+  "Patterns", Zero jerks).
 - Motion across a screen change: a motion value reaches the element a frame
   late, but a scroll jump paints at once, so hide anything before the jump
   and write its transform straight to the element; bound `layout` animations

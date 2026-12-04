@@ -2,31 +2,53 @@
   "schemaVersion": 1,
   "year": 2026,
   "week": 49,
-  "date": "2026-12-03",
-  "updatedAt": "2026-12-03T16:01:05.831Z",
+  "date": "2026-12-04",
+  "updatedAt": "2026-12-04T21:35:58.620Z",
   "isSample": false,
   "items": [
+    {
+      "id": "tfd-colosseum-a",
+      "franchise": "descendant",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 3,
+      "title": "Colosseum-A gameplay trailer: \"Be the Colossus\"",
+      "dek": "Nexon's first gameplay look at the free 3v3 PvEvP mode, which is still on track to launch December 10.",
+      "body": [
+        "Nexon released an official gameplay trailer for Colosseum-A on December 2, on both PlayStation's and Xbox's YouTube channels. The mode still launches on December 10, 2026.",
+        "Colosseum-A is a PvEvP mode. Two teams of three fight waves of enemies, the Vulgus, on separate battlefields. Players can turn into a Colossus and invade the other team's battlefield. Pro-Gamer reports the mode is free for all players on PS5, Xbox Series X|S and PC.",
+        "What to watch: HappyGamer notes that the trailer doesn't explain how you become the Colossus or how a round is won. Expect those details closer to launch."
+      ],
+      "date": "2026-12-03",
+      "when": "2026-12-10",
+      "tags": [
+        "pvevp",
+        "trailer",
+        "new mode"
+      ],
+      "source": "HappyGamer",
+      "url": "https://happygamer.com/the-first-descendant-colosseum-a-pvevp-december-10-191389/",
+      "image": "https://pro-gamer.gg/wp-content/uploads/2026/12/tfd_colosseum_a_gg-1024x576.webp"
+    },
     {
       "id": "tf-12-6-anniversary-bundle",
       "franchise": "finals",
       "kind": "skin",
-      "status": "out",
-      "importance": 3,
-      "title": "Update 12.6.0 brings back the Anniversary Bundle",
-      "dek": "The 3rd Anniversary Bundle is out today with three Legendary weapon skins and 1,150 Multibucks, listed at $9.99 on US Steam.",
+      "status": "live",
+      "importance": 2,
+      "title": "Embark announces the 3rd Anniversary Bundle",
+      "dek": "Embark confirms the 3rd Anniversary Bundle as The Finals is about to turn \"one year older\". It arrived with update 12.6.0.",
       "body": [
-        "Embark's Update 12.6.0 patch notes are dated December 3, 2026. They open by naming NTMR as the TGM26 champions. The update brings back the yearly Anniversary Bundle, this time the 3rd Anniversary Bundle.",
-        "The bundle has 3 Legendary weapon skins, 1 Rare sticker and 1,150 Multibucks. ConsolePCGaming says the skins are for the Sledgehammer, XP-54 and FAMAS. SteamRaw lists it at $9.99 on US Steam, and the Steam store page gives a release date of December 3."
+        "Embark's post on X on December 3 says the game will soon turn \"one year older\" and announces the 3rd Anniversary Bundle. The post came the same day as update 12.6.0.",
+        "There's nothing new beyond the bundle itself. No date has been set for Season 13. Fan-site end dates for Season 12 (PRIME TIME) are estimates, not Embark announcements."
       ],
       "date": "2026-12-03",
-      "when": "2026-12-03",
       "tags": [
-        "patch",
-        "bundle",
-        "anniversary"
+        "anniversary",
+        "bundle"
       ],
-      "source": "Embark Studios",
-      "url": "https://www.reachthefinals.com/patchnotes/12-60",
+      "source": "THE FINALS on X",
+      "url": "https://x.com/reachthefinals/status/2128428898652164331",
       "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/5561360/c8651840d7cff70ee692ebf0cf5604ad88a274fd/capsule_616x353.jpg?t=1796291886"
     },
     {
@@ -74,29 +96,6 @@
       "source": "Steam (Embark Studios)",
       "url": "https://store.steampowered.com/news/app/2073850/view/703285469074424492",
       "image": "https://cdn.idcgames.com/storage/image/1486/tgm26-event-pass-the-finals/default.jpg"
-    },
-    {
-      "id": "tfd-colosseum-a",
-      "franchise": "descendant",
-      "kind": "game",
-      "status": "upcoming",
-      "importance": 3,
-      "title": "Colosseum-A, the first PvEvP mode, launches December 10",
-      "dek": "A free asymmetric mode in which one player can become a Colossus and invade the other team's battlefield.",
-      "body": [
-        "Colosseum-A is The First Descendant's first asymmetric PvEvP mode. Teams of three fight the Vulgus on their own battlefields, and one player can turn into a Colossus to invade the other team's. The tagline is \"Don't just fight the Colossus. Be the Colossus.\"",
-        "It launches free on December 10, 2026 for PS5, Xbox Series X|S and PC. Pro-Gamer says it was first shown on the second-half 2026 roadmap and follows Monet's debut on November 17. The date comes from games press and a trailer on PlayStation's YouTube channel; a Nexon post wasn't found."
-      ],
-      "date": "2026-12-02",
-      "when": "2026-12-10",
-      "tags": [
-        "new mode",
-        "pvevp",
-        "free"
-      ],
-      "source": "Pro-Gamer.gg",
-      "url": "https://pro-gamer.gg/the-first-descendant-colosseum-a-pvevp-mode-release-date-trailer/",
-      "image": "https://pro-gamer.gg/wp-content/uploads/2026/12/tfd_colosseum_a_gg-1024x576.webp"
     },
     {
       "id": "tfd-descendants-weekend",
@@ -162,7 +161,8 @@
         "operator skins"
       ],
       "source": "Call of Duty blog",
-      "url": "https://www.callofduty.com/blog/2026/12/call-of-duty-modern-warfare-4-warzone-season-1-reloaded-announcement"
+      "url": "https://www.callofduty.com/blog/2026/12/call-of-duty-modern-warfare-4-warzone-season-1-reloaded-announcement",
+      "image": "https://dmzmap.com/images/operator-helicopter-snow-1600.webp"
     },
     {
       "id": "cod-s1-reloaded-bundles",
@@ -183,7 +183,8 @@
         "operator"
       ],
       "source": "Call of Duty blog",
-      "url": "https://www.callofduty.com/blog/2026/12/call-of-duty-modern-warfare-4-warzone-season-1-reloaded-announcement"
+      "url": "https://www.callofduty.com/blog/2026/12/call-of-duty-modern-warfare-4-warzone-season-1-reloaded-announcement",
+      "image": "https://igamemag.com/wp-content/uploads/2026/12/mw4-season-1-reloaded-snowball-fight-1024x576.webp"
     },
     {
       "id": "cod-mw4-free-trial",
@@ -341,5 +342,71 @@
       "image": "https://gamespace.com/wp-content/uploads/2026/11/Zenless-Zone-Zero-Announced-Two-New-Characters-Cecilia-Hugie.jpg"
     }
   ],
-  "suggestions": []
+  "suggestions": [
+    {
+      "id": "radar-arc-raiders-game-pass",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 3,
+      "title": "ARC Raiders surprise-drops on Xbox Game Pass",
+      "dek": "Embark's other shooter is now on Game Pass, so fans of The Finals can try the same studio's extraction game at no extra cost.",
+      "body": [
+        "ARC Raiders, from Embark Studios (the team behind The Finals), became available on December 3, 2026 on Game Pass Ultimate, Game Pass Premium and PC Game Pass. It wasn't on Microsoft's announced list of December additions.",
+        "PPC Land reports that Nexon, Embark's owner, says the game has sold more than 17 million copies. A free event called Flickering Flames runs until December 28."
+      ],
+      "date": "2026-12-03",
+      "when": "2026-12-03",
+      "tags": [
+        "game pass",
+        "embark"
+      ],
+      "source": "Neowin",
+      "url": "https://www.neowin.net/news/arc-raiders-surprise-drops-on-xbox-game-pass-ahead-of-new-pve-mode/",
+      "image": "https://ppc.land/content/images/2026/12/arc-raiders-xbox-game-pass-17-million-sold-embark-nexon-store-counter-to-members-lounge.jpg"
+    },
+    {
+      "id": "radar-arc-raiders-ceasefire",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "ARC Raiders \"Ceasefire\" brings back PvE-only matches on December 8",
+      "dek": "A free rotating map condition where other players can't fight you returns for good, which makes Embark's shooter easier to get into.",
+      "body": [
+        "Ceasefire is a free rotating \"map condition\", Embark's term for a match setting that changes between maps. In these matches other players can't fight you. It returns for good on December 8, 2026.",
+        "Vice adds that some Ceasefire matches may have fewer players, and that players can't body-block each other. Update 2.8.0 on December 1 also added new colour versions of the Rachetta outfit to the store."
+      ],
+      "date": "2026-12-01",
+      "when": "2026-12-08",
+      "tags": [
+        "pve",
+        "embark"
+      ],
+      "source": "Beebom",
+      "url": "https://beebom.com/arc-raiders-ceasefire-pve-mode-announced/",
+      "image": "https://static.beebom.com/wp-content/uploads/2026/12/ARC-Raiders-PVE-Returns.jpg"
+    },
+    {
+      "id": "radar-game-awards-2026",
+      "franchise": "radar",
+      "kind": "tv",
+      "status": "upcoming",
+      "importance": 1,
+      "title": "The Game Awards on December 10, with ARC Raiders up for Best Ongoing Game",
+      "dek": "The year's biggest reveal show is next week. Nothing is confirmed for your games, but surprise announcements are common there.",
+      "body": [
+        "The Game Awards ceremony is set for December 10, 2026 at the Peacock Theater in Los Angeles. ARC Raiders, from Embark Studios, was nominated for Best Ongoing Game on November 17.",
+        "Big reveals usually happen at the show, but none has been confirmed for the franchises you follow."
+      ],
+      "date": null,
+      "when": "2026-12-10",
+      "tags": [
+        "awards",
+        "showcase"
+      ],
+      "source": "PPC Land",
+      "url": "https://ppc.land/arc-raiders-sold-17-million-copies-then-joined-game-pass/"
+    }
+  ]
 }
