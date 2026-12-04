@@ -8,6 +8,7 @@
 //   select:  native selection, then Highlight / Quote / Copy. A quote becomes a picture to share.
 
 import { FRONT, type Block, type Book, type Lang, type Unit } from "./book";
+import type { Popular } from "./popular";
 import { rubber, Spring, SPRINGS, Tracker } from "./spring";
 import { Flap } from "./flap";
 import { Ribbon } from "./ribbon";
@@ -18,14 +19,15 @@ import { GRAIN, grainTile } from "./grain";
 
 /** `changelog` rides in the page in an artifact; on the site it is fetched from `logUrl` when the list is opened.
  *  `paceUrl` is where reading speeds are sent (pace/route.ts); without it, as in an artifact, they stay on the device. */
-export type HunnyData = { books: Book[]; base: string; version?: string; changelog?: string; logUrl?: string; paceUrl?: string };
+export type HunnyData = { books: Book[]; popular?: Popular; base: string; version?: string; changelog?: string; logUrl?: string; paceUrl?: string };
 
 type FaceId = "news" | "garamond" | "literata" | "inter";
 type ThemeId = "paper" | "hunny" | "wood" | "night";
 type Mode = "scroll" | "snap" | "pages";
 /** `picked`: the reading mode was chosen by hand, and under which default (PICKED). Until it is, the mode is the
- *  default, whatever was stored. */
-type Settings = { size: number; face: FaceId; lead: number; theme: ThemeId; lang: Lang; mode: Mode; picked?: number };
+ *  default, whatever was stored. `said`: the language was chosen by hand; until it is, the app is in Spanish.
+ *  `pop`: the book's popular quotes are underlined (popular.ts). */
+type Settings = { size: number; face: FaceId; lead: number; theme: ThemeId; lang: Lang; said?: boolean; mode: Mode; picked?: number; pop: boolean };
 const PICKED = 2; // 1: chosen while Snap was the default
 type Pos = { u: string; i: number; f: number };
 type Mark = { id: string; book: string; u: string; i: number; t: number };
@@ -58,7 +60,7 @@ const T = {
     pages: "Chapter", start: "Start", lay: "Bound after it", es: "Español", en: "English", tapMap: "Pinch or double-tap to look closer",
     hunnySub: "with The Lay of Fangorn", hunnyBy: "M. Navarro · 2026", poohSub: "Decorations by E. H. Shepard", poohBy: "A. A. Milne · 1926",
     note: "Shepard's drawings and the map are from the 1926 edition.", changes: "Changes", close: "Close", asked: "Marcos", bug: "Marcos, a bug",
-    mode: "Reading", mScroll: "Scroll", mSnap: "Snap", mPages: "Pages",
+    mode: "Reading", mScroll: "Scroll", mSnap: "Snap", mPages: "Pages", pop: "Popular quotes",
     page: "Page", leftCh: (n: number) => `${n} min left`, doneCh: "End of the chapter", turnHint: "Swipe up\nto turn the page", front: "Title page", by: "by", where: "Where you are",
     firstPub: (y: string, who: string) => `First published in ${y} by ${who}`, toHer: "To Her",
     ded: ["Hand in hand we come", "Christopher Robin and I", "To lay this book in your lap.", "Say you’re surprised?", "Say you like it?", "Say it’s just what you wanted?", "Because it’s yours—", "Because we love you."],
@@ -75,7 +77,7 @@ const T = {
     pages: "Capítulo", start: "Inicio", lay: "Encuadernado después", es: "Español", en: "English", tapMap: "Pellizcá o tocá dos veces para acercarte",
     hunnySub: "con El Cantar de Fangorn", hunnyBy: "M. Navarro · 2026", poohSub: "Dibujos de E. H. Shepard", poohBy: "A. A. Milne · 1926",
     note: "Los dibujos de Shepard y el mapa son de la edición de 1926.", changes: "Cambios", close: "Cerrar", asked: "Marcos", bug: "Marcos, un bicho",
-    mode: "Lectura", mScroll: "Continuo", mSnap: "Pantallas", mPages: "Páginas",
+    mode: "Lectura", mScroll: "Continuo", mSnap: "Pantallas", mPages: "Páginas", pop: "Citas populares",
     page: "Página", leftCh: (n: number) => `faltan ${n} min`, doneCh: "Fin del capítulo", turnHint: "Deslizá hacia arriba\npara pasar la página", front: "Portada", by: "por", where: "Dónde vas",
     firstPub: (y: string, who: string) => `Publicado por primera vez en ${y} por ${who}`, toHer: "A Ella",
     ded: ["De la mano venimos", "Christopher Robin y yo", "a poner este libro en tu regazo.", "¿Dirás que te sorprende?", "¿Dirás que te gusta?", "¿Dirás que es justo lo que querías?", "Porque es tuyo—", "porque te queremos."],
@@ -139,8 +141,7 @@ function tick() {
 const haptic = { select: tick, complete: () => (tick(), setTimeout(tick, 90)) };
 
 function loadStore(): Store {
-  const lang: Lang = (typeof navigator !== "undefined" && navigator.language?.startsWith("es")) ? "es" : "en";
-  const def: Store = { s: { size: 19, face: "news", lead: 1, theme: "paper", lang, mode: "pages" }, pos: {}, marks: [], highs: [] };
+  const def: Store = { s: { size: 19, face: "news", lead: 1, theme: "paper", lang: "es", mode: "pages", pop: true }, pos: {}, marks: [], highs: [] };
   try {
     const raw = localStorage.getItem(KEY);
     if (!raw) return def;
@@ -149,6 +150,10 @@ function loadStore(): Store {
     // Pages is where a reader starts (Marcos, 3 Dec: "pagination by default"). A way of reading stored before that
     // was chosen against another default, or never chosen: it starts over from this one, once.
     if (s.picked !== PICKED) s.mode = def.s.mode;
+    // Spanish is where the app starts, whatever the device speaks (Marcos, 3 Dec: "App starts in Spanish by
+    // default"). A language stored before that was the device's, not a choice: it gives way to Spanish until one is
+    // chosen by hand, and that one is kept.
+    if (!s.said) s.lang = def.s.lang;
     return { ...def, ...st, s };
   } catch {
     return def;
@@ -230,6 +235,32 @@ function segmented(items: { v: string; html: string }[], value: string, on: (v: 
   return { el, set, place: () => place(false) };
 }
 
+// ---------- a switch: on or off, its knob on a spring ----------
+
+function switcher(on: boolean, label: string, change: (on: boolean) => void) {
+  const el = h("button", "tog", "<i></i>");
+  el.type = "button";
+  el.setAttribute("role", "switch");
+  el.setAttribute("aria-label", label);
+  const knob = el.firstElementChild as HTMLElement;
+  // the knob's run: the track's width less the knob and the rim either side of it (hunny.css, .tog)
+  const x = new Spring(on ? 1 : 0, (v) => (knob.style.transform = `translateX(${(v * 18).toFixed(2)}px)`));
+  const paint = () => {
+    el.classList.toggle("on", on);
+    el.setAttribute("aria-checked", `${on}`);
+  };
+  paint();
+  x.jump(on ? 1 : 0);
+  el.onclick = () => {
+    on = !on;
+    paint();
+    x.to(on ? 1 : 0, SPRINGS.lively);
+    haptic.select();
+    change(on);
+  };
+  return el;
+}
+
 // ---------- the reader ----------
 
 export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
@@ -253,6 +284,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   root.dataset.face = S.face;
   if (!["scroll", "snap", "pages"].includes(S.mode)) S.mode = "snap";
   root.dataset.mode = S.mode;
+  root.dataset.pop = S.pop ? "1" : "0";
   root.style.setProperty("--fs", `${S.size}px`);
   root.style.setProperty("--lh", `${LEADS[S.lead]}`);
   host.appendChild(root);
@@ -578,7 +610,9 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     // the next chapter comes as every chapter does here: on a turned page, or as a card over this one
     end.onclick = () => (next ? (S.mode === "pages" ? turn(1) : over(1)) : closeBook());
     page.appendChild(end);
-    highsIn(u, [...text.querySelectorAll<HTMLElement>("[data-i]")]);
+    const els = [...text.querySelectorAll<HTMLElement>("[data-i]")];
+    popsIn(u, els);
+    highsIn(u, els);
   }
   /** A book's front pages (Marcos, 3 Dec: "Milne has more pages before the illustrations I want that too for my
    *  book"): the half-title, the title page with its publisher and year, the imprint, a dedication where the book has
@@ -2395,16 +2429,29 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     lang.el.dataset.place = "1";
     lang.el.addEventListener("place", () => requestAnimationFrame(lang.place));
     r5.append(h("div", "pn-lab", t().lang), lang.el);
-    // the sheet, top to bottom: size, face, page; then how it reads, and spacing beside language
+    // popular quotes (popular.ts): the wiggly line under what most readers saved, drawn or not (Marcos, 3 Dec:
+    // "Have under settings a way to disable popular quotes (on by default)")
+    const r7 = h("div", "pn-row onoff");
+    r7.append(
+      h("div", "pn-lab", t().pop),
+      switcher(S.pop, t().pop, (on) => {
+        S.pop = on;
+        root.dataset.pop = on ? "1" : "0";
+        save();
+        staleSnaps();
+      }),
+    );
+    // the sheet, top to bottom: size, face, page; then how it reads, spacing beside language, and popular quotes
     const two = h("div", "pn-row two");
     two.append(r3, r5);
-    el.append(r4, r6, two);
+    el.append(r4, r6, two, r7);
     return wrap;
   }
 
   function setLang(l: Lang) {
     if (S.lang === l) return;
     S.lang = l;
+    S.said = true;
     document.documentElement.lang = l;
     save();
     renderLibrary();
@@ -2580,22 +2627,28 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     }
   }
 
+  /** A block's text nodes in order, each with where it starts in the block's characters. */
+  function textsOf(el: HTMLElement) {
+    const out: { node: Text; at: number }[] = [];
+    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    let n = 0;
+    let cur: Node | null;
+    while ((cur = w.nextNode())) {
+      out.push({ node: cur as Text, at: n });
+      n += (cur as Text).length;
+    }
+    return out;
+  }
   function wrapHigh(hh: High, fresh = false, els = blockEls) {
     for (const el of els) {
       const i = +el.dataset.i!;
       if (i < hh.a.i || i > hh.b.i) continue;
       const s = i === hh.a.i ? hh.a.o : 0;
       const e = i === hh.b.i ? hh.b.o : Infinity;
-      let n = 0;
-      const nodes: Text[] = [];
-      const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-      let cur: Node | null;
-      while ((cur = w.nextNode())) nodes.push(cur as Text);
-      for (const node of nodes) {
+      for (const { node, at } of textsOf(el)) {
         const len = node.length;
-        const from = Math.max(s - n, 0);
-        const to = Math.min(e - n, len);
-        n += len;
+        const from = Math.max(s - at, 0);
+        const to = Math.min(e - at, len);
         if (to <= 0 || from >= len || from >= to) continue;
         let target = node;
         if (from > 0) target = target.splitText(from);
@@ -2605,6 +2658,44 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
         if (fresh) mk.className = "fresh";
         target.parentNode!.insertBefore(mk, target);
         mk.appendChild(target);
+      }
+    }
+  }
+  /** A unit's popular quotes (popular.ts), each put in one <u class="pop"> as its blocks are built: one element a
+   *  quote, whatever italics it holds, so the wiggly line under it (hunny.css) runs unbroken. They are there
+   *  whether or not they show: the Settings switch only draws the line or not. */
+  function popsIn(u: Unit, els: HTMLElement[]) {
+    if (!book) return;
+    for (const q of data.popular?.[`${book.id}:${book.lang}`] ?? []) {
+      if (q.u !== u.id) continue;
+      const el = els.find((e) => +e.dataset.i! === q.i);
+      if (!el) continue;
+      const texts = textsOf(el);
+      const from = texts.find((t) => q.a >= t.at && q.a < t.at + t.node.length);
+      const to = texts.find((t) => q.b > t.at && q.b <= t.at + t.node.length);
+      if (!from || !to) continue;
+      const r = document.createRange();
+      r.setStart(from.node, q.a - from.at);
+      r.setEnd(to.node, q.b - to.at);
+      // a quote that begins or ends with an italic takes the whole italic in
+      for (let n: Node = from.node; q.a === from.at && n.parentNode !== el && n === n.parentNode!.firstChild; n = n.parentNode!) r.setStartBefore(n.parentNode!);
+      for (let n: Node = to.node; q.b === to.at + to.node.length && n.parentNode !== el && n === n.parentNode!.lastChild; n = n.parentNode!) r.setEndAfter(n.parentNode!);
+      try {
+        r.surroundContents(h("u", "pop"));
+      } catch {
+        // it begins or ends halfway through an italic, so it cannot be one element: each run of its words is
+        // marked instead, and the line starts again at each
+        for (const { node, at } of texts) {
+          const a = Math.max(q.a - at, 0);
+          const b = Math.min(q.b - at, node.length);
+          if (a >= b) continue;
+          let target = node;
+          if (a > 0) target = target.splitText(a);
+          if (b - a < target.length) target.splitText(b - a);
+          const u2 = h("u", "pop");
+          target.parentNode!.insertBefore(u2, target);
+          u2.appendChild(target);
+        }
       }
     }
   }

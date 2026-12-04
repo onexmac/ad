@@ -3,12 +3,13 @@
 //
 //   node scripts/hunny/artifact/build.mjs <outDir> [hunnyDir]
 //
-// hunnyDir: a folder with hunny.md and miel.md (The Book of Hunny, in Marcos's private repo). The text is read from
-// there at build time and never copied into this repo. Without it the artifact carries Winnie-the-Pooh alone.
+// hunnyDir: a folder with hunny.md and miel.md (The Book of Hunny as it stands in Marcos's private repo, which may
+// be ahead of the copy in data/hunny). Without it the artifact carries Winnie-the-Pooh alone.
 import fs from "node:fs";
 import path from "node:path";
 import * as esbuild from "esbuild";
 import { parseBook, withPictures } from "../../../lib/hunny/book.ts";
+import { shelfPopular } from "../../../lib/hunny/popular.ts";
 
 const root = process.cwd();
 const out = process.argv[2] || "out-hunny";
@@ -51,13 +52,17 @@ used.add("h-cover"); // the cover of The Book of Hunny, which is not a picture i
 fs.mkdirSync(path.join(out, "img"), { recursive: true });
 for (const s of used) fs.copyFileSync(path.join(root, "public/kit/hunny/img", `${s}.webp`), path.join(out, "img", `${s}.webp`));
 
+// the popular quotes, placed in the books as the site places them (lib/hunny/load.ts)
+const popFile = path.join(data, "popular.json");
+const popular = fs.existsSync(popFile) ? shelfPopular(books, { hunny: JSON.parse(fs.readFileSync(popFile, "utf8")).quotes }) : {};
+
 // the app's changelog rides in the page, so its version opens the same list as on the site
 const changelog = fs.readFileSync("app/(hunny)/kit/hunny/CHANGELOG.md", "utf8");
 const version = /^## (\d+\.\d+\.\d+) ·/m.exec(changelog)?.[1] ?? "";
 // the lab says it is the lab, beside the version, so it is never taken for the site
-const payload = JSON.stringify({ books, base: "img/", version: version && `${version} · eva01`, changelog }).replace(/</g, "\\u003c");
+const payload = JSON.stringify({ books, popular, base: "img/", version: version && `${version} · eva01`, changelog }).replace(/</g, "\\u003c");
 const html = `<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000"><title>Hunny</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="${fonts}">

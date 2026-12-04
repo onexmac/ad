@@ -1,7 +1,8 @@
 import { readChangelog } from "@/lib/changelog";
-import { loadShelf } from "@/lib/hunny/load";
+import { loadPopular, loadShelf } from "@/lib/hunny/load";
 import { Reader } from "./Reader";
 
 export default function Page() {
-  return <Reader books={loadShelf()} version={readChangelog("app/(hunny)/kit/hunny").version} />;
+  const books = loadShelf();
+  return <Reader books={books} popular={loadPopular(books)} version={readChangelog("app/(hunny)/kit/hunny").version} />;
 }

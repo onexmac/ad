@@ -305,8 +305,44 @@ export function paintPage(s: SnapSpec, into?: HTMLCanvasElement): HTMLCanvasElem
     }
   }
 
+  /** A popular quote's wiggly line, as hunny.css draws it under .pg-text u.pop: the same rings' arcs, an upper and
+   *  a lower by turns, begun again at the left of each line the quote runs over. */
+  function wave(u: Element) {
+    const st = cs(u);
+    if (st.backgroundImage === "none") return; // switched off in Settings
+    const em = parseFloat(st.fontSize);
+    const len = (name: string) => parseFloat(st.getPropertyValue(name)) * em;
+    const P = len("--pop-p");
+    const a = len("--pop-a");
+    const w = len("--pop-w");
+    const r = len("--pop-r");
+    if (!(P > 0 && r >= P / 4 && w > 0)) return;
+    const half = Math.asin(P / 4 / r);
+    ctx.strokeStyle = st.textDecorationColor;
+    ctx.lineWidth = w;
+    for (const q of Array.from(u.getClientRects())) {
+      if (!inBand(q)) continue;
+      const x0 = q.left + dx;
+      const mid = q.bottom + dy - a - w / 2;
+      ctx.save();
+      // one arc joins the next without a corner, but drawn as a mitre the join throws a spike: joined round
+      ctx.lineJoin = "round";
+      ctx.beginPath();
+      ctx.rect(x0, mid - a - w, q.width, 2 * (a + w));
+      ctx.clip();
+      ctx.beginPath();
+      for (let x = x0; x < x0 + q.width; x += P) {
+        ctx.arc(x + P / 4, mid + r - a, r, -Math.PI / 2 - half, -Math.PI / 2 + half);
+        ctx.arc(x + (3 * P) / 4, mid - r + a, r, Math.PI / 2 + half, Math.PI / 2 - half, true);
+      }
+      ctx.stroke();
+      ctx.restore();
+    }
+  }
+
   function walk(rootEl: Element) {
-    // the bars first (highlights), so the words lie on them
+    // the popular quotes' lines first, then the bars (highlights), as the page lays them; the words lie on both
+    rootEl.querySelectorAll("u.pop").forEach(wave);
     rootEl.querySelectorAll("mark").forEach((mk) => {
       const st = cs(mk);
       ctx.fillStyle = st.backgroundColor;
