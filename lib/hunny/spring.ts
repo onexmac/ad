@@ -4,13 +4,16 @@
 
 export type SpringOpts = { stiffness?: number; damping?: number; mass?: number; velocity?: number; rest?: number };
 
+// Calm by rule (Marcos, 3 Dec: "muy bouncy"): the damping ratio, damping / (2·√stiffness), stays at 0.8 to 0.9, so
+// things arrive and stop; only the ribbon keeps a hint of life (about 0.72).
 export const SPRINGS = {
-  snappy: { stiffness: 440, damping: 30 },
+  snappy: { stiffness: 440, damping: 36 },
   soft: { stiffness: 220, damping: 26 },
-  bouncy: { stiffness: 380, damping: 20 },
+  lively: { stiffness: 380, damping: 33 },
   settle: { stiffness: 160, damping: 22 },
-  ribbon: { stiffness: 300, damping: 17 },
-  fold: { stiffness: 260, damping: 19 },
+  ribbon: { stiffness: 300, damping: 25 },
+  fold: { stiffness: 260, damping: 23 },
+  flip: { stiffness: 170, damping: 23 },
 } as const;
 
 export class Spring {

@@ -2,7 +2,9 @@
    VOICE: a children's classic set by a careful typesetter; quiet, warm, never cute.
    PICTURE: the page in a rounded frame on black (vvs); Shepard's line drawings in the page's own ink.
    TYPE: Bodoni Moda for titles and drop caps; the reader's face for the text (Newsreader by default); Inter for labels.
-   COLOUR: four grounds (paper, hunny, wood, night), one ink, one honey accent each, as tokens below.
+   COLOUR: four grounds (paper, hunny, wood, night), one ink each, as tokens below. The accent is the book's own:
+           crimson for Winnie-the-Pooh (gold on its cover), honey orange for The Book of Hunny (white on its cover).
+           The shelf is dark blue-grey, the two books lying on it as books.
    LAYOUT: one chapter at a time, a 34em measure with plenty of air; everything you touch sits at the bottom. */
 
 @property --bg { syntax: "<color>"; inherits: true; initial-value: #fbf8f1; }
@@ -25,6 +27,22 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
   --fs: 19px;
   --lh: 1.6;
   --frame-r: 28px;
+  --serif: "Newsreader", Georgia, serif;
+  /* the shelf */
+  --lib-bg: #1d2731; --lib-panel: #27333f; --lib-ink: #e4e9ee; --lib-mute: #8794a2; --lib-line: #364452; --lib-key: #33414f;
+  /* the page swatches in Settings */
+  --sw-paper: #fbf8f1; --sw-hunny: #f4e8ca; --sw-wood: #1d3128; --sw-night: #121214;
+  /* a turning page (lib/hunny/curl.ts reads these): the paper's other side, the paper where the light catches the
+     roll and where it turns from it, the dark at the roll's rim; how strong a shadow the lifted paper throws (0 to 1)
+     and how much of the page shows through its back */
+  --curl-back: color-mix(in srgb, var(--bg) 94%, #000);
+  --curl-lit: color-mix(in srgb, var(--bg) 60%, #fff);
+  --curl-dim: color-mix(in srgb, var(--bg) 80%, #000);
+  --curl-rim: color-mix(in srgb, var(--bg) 66%, #000);
+  --curl-cast: .26;
+  --curl-ghost: .1;
+  /* the paper's grain: the most a fleck of it darkens the page (lib/hunny/grain.ts). 0 is a plain paper. */
+  --grain: 0;
   position: fixed; inset: 0; background: #000; color: var(--ink);
   font-family: var(--ui);
   transition: --bg .5s ease, --ink .5s ease, --mute .5s ease, --line .5s ease, --accent .5s ease, --surf .5s ease, --ground .5s ease, --hi .5s ease;
@@ -33,6 +51,22 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 .hb[data-theme="hunny"] { --bg: #f4e8ca; --ink: #2a2015; --mute: #7f6b4d; --line: #e0cfa4; --accent: #a5531a; --surf: #fbf3dd; --ground: #e6d6ae; --hi: rgba(212, 136, 18, .26); color-scheme: light; }
 .hb[data-theme="wood"] { --bg: #1d3128; --ink: #e8e3d3; --mute: #98a89c; --line: #2f4739; --accent: #e3b04b; --surf: #243b30; --ground: #15241d; --hi: rgba(227, 176, 75, .26); color-scheme: dark; }
 .hb[data-theme="night"] { --bg: #121214; --ink: #d9d7d1; --mute: #86847e; --line: #29292d; --accent: #e0a64a; --surf: #1c1c1f; --ground: #0a0a0b; --hi: rgba(224, 166, 74, .24); color-scheme: dark; }
+/* the book in hand colours the accent: honey orange for Hunny, crimson for Pooh, each tuned to its ground */
+.hb[data-book="hunny"][data-theme="paper"] { --accent: #c9790a; }
+.hb[data-book="hunny"][data-theme="hunny"] { --accent: #b86a06; }
+.hb[data-book="hunny"][data-theme="wood"] { --accent: #f0b03c; }
+.hb[data-book="hunny"][data-theme="night"] { --accent: #e9a233; }
+.hb[data-book="pooh"][data-theme="paper"] { --accent: #a81c2e; }
+.hb[data-book="pooh"][data-theme="hunny"] { --accent: #9c1a2a; }
+.hb[data-book="pooh"][data-theme="wood"] { --accent: #f08f8a; }
+.hb[data-book="pooh"][data-theme="night"] { --accent: #e4606c; }
+/* a marker's yellow, whatever the book */
+.hb[data-theme="paper"] { --hi: rgba(255, 222, 62, .62); }
+.hb[data-theme="hunny"] { --hi: rgba(255, 204, 36, .6); }
+.hb[data-theme="wood"], .hb[data-theme="night"] { --hi: rgba(245, 214, 78, .3); }
+/* on the dark grounds the paper's other side is the lighter one, and its shadows need more weight to show */
+.hb[data-theme="paper"], .hb[data-theme="hunny"] { --grain: .03; }
+.hb[data-theme="wood"], .hb[data-theme="night"] { --curl-back: color-mix(in srgb, var(--bg) 91%, #fff); --curl-lit: color-mix(in srgb, var(--bg) 78%, #fff); --curl-dim: color-mix(in srgb, var(--bg) 72%, #000); --curl-rim: color-mix(in srgb, var(--bg) 55%, #000); --curl-cast: .55; --curl-ghost: .12; }
 .hb[data-face="news"] { --face: "Newsreader", Georgia, serif; }
 .hb[data-face="garamond"] { --face: "EB Garamond", Garamond, Georgia, serif; }
 .hb[data-face="literata"] { --face: "Literata", Georgia, serif; }
@@ -41,39 +75,80 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 /* the frame (vvs): the page in a rounded window, black beyond */
 .hb-frame {
   position: absolute; left: 6px; right: 6px; top: var(--ft, 6px); bottom: var(--fb, 6px);
-  border-radius: var(--frame-r); clip-path: inset(0 round var(--frame-r)); overflow: hidden;
+  border-radius: var(--frame-r); clip-path: inset(0 round var(--frame-r)); overflow: hidden; overflow: clip;
   background: var(--ground); isolation: isolate;
 }
 .hb-screen { position: absolute; inset: 0; will-change: transform; }
 .hb-shade { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; z-index: 2; }
-.hb-lib { overflow-y: auto; overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch; background: var(--ground); scrollbar-width: none; }
+/* the shelf keeps its own colours whatever the page's theme: everything in it reads them through the usual names */
+.hb-lib { --bg: var(--lib-panel); --ink: var(--lib-ink); --mute: var(--lib-mute); --line: var(--lib-line); --surf: var(--lib-key); --accent: var(--lib-ink);
+  overflow-y: auto; overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch; background: var(--lib-bg); color: var(--ink); scrollbar-width: none; }
 .hb-lib::-webkit-scrollbar, .hb-scroll::-webkit-scrollbar { display: none; }
-.hb-read { background: var(--bg); z-index: 3; box-shadow: -1px 0 0 rgba(0,0,0,.12); }
+/* clip, not hidden (the frame too): focus on a key the dock has tucked below the edge must not scroll the reader up to it */
+.hb-read { background: var(--grain-img, none) 0 0 / var(--grain-size, 128px) repeat var(--bg); z-index: 3; box-shadow: -1px 0 0 rgba(0,0,0,.12); overflow: clip; }
 
 /* ---------- library ---------- */
-.lib-in { display: flex; flex-direction: column; gap: 6px; padding: 6px; min-height: 100%; box-sizing: border-box; }
-.lib-top { padding: 30px 26px 10px; display: flex; justify-content: space-between; align-items: baseline; }
-.lib-mark { font: 600 11px/1 var(--ui); letter-spacing: .22em; color: var(--accent); text-transform: uppercase; }
+/* the two books side by side, both whole on a phone (Marcos, 3 Dec: "tiene que poder verse side to side"), and each
+   a book (Marcos, 3 Dec: "Gotta feel like a book"): two boards, the pages between, a cloth cover stamped in foil */
+.lib-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr auto; gap: 6px 18px; padding: 6px; min-height: 100%; box-sizing: border-box; max-width: 720px; margin: 0 auto; }
+.lib-top, .lib-foot, .lib-note { grid-column: 1 / -1; }
+.lib-in > .lib-card:only-of-type { grid-column: 1 / -1; max-width: 300px; justify-self: center; width: 100%; }
+.lib-top { padding: 30px 14px 16px; display: flex; justify-content: space-between; align-items: baseline; }
+.lib-mark { font: 600 11px/1 var(--ui); letter-spacing: .22em; color: var(--ink); text-transform: uppercase; }
 .lib-count { font: 500 11px/1 var(--ui); letter-spacing: .14em; color: var(--mute); text-transform: uppercase; }
+/* a book's cloth and foil: on its card, and on its cover while that is carried open (.hb-lift) */
+.lib-card, .hb-lift { --cloth: #7d7468; --cloth-hi: #8f867a; --cloth-lo: #5c554c; --foil: #f3ecdc; --foil-hi: #ffffff; --foil-lo: #d8cfbc; --edge: #efe6d2; --edge-lo: #cfc3a8; }
 .lib-card {
-  position: relative; border-radius: 22px; background: var(--bg); padding: 30px 26px 24px; cursor: pointer;
-  display: flex; flex-direction: column; min-height: 400px; overflow: hidden; color: var(--ink); text-align: left;
-  border: 0; font: inherit; transition: transform .5s cubic-bezier(.34, 1.4, .64, 1);
+  position: relative; padding: 0 0 18px; cursor: pointer; display: flex; flex-direction: column; color: var(--ink); text-align: left;
+  border: 0; background: none; font: inherit; min-width: 0; transition: transform .5s cubic-bezier(.22, 1, .36, 1);
 }
-.lib-card:active { transform: scale(.985); transition-duration: .12s; }
-.lib-kicker { font: 600 10.5px/1 var(--ui); letter-spacing: .22em; text-transform: uppercase; color: var(--accent); }
-.lib-art { flex: 1; display: flex; align-items: center; justify-content: center; padding: 18px 0 8px; min-height: 170px; }
-.lib-art .ink { width: min(62%, 230px); }
-.lib-title { font: 400 44px/.94 var(--display); letter-spacing: -.01em; text-transform: uppercase; margin: 0; font-variation-settings: "opsz" 96; text-wrap: balance; }
-.lib-sub { font: italic 400 18px/1.3 var(--face); color: var(--mute); margin: 10px 0 0; }
-.lib-by { display: flex; align-items: center; gap: 12px; margin: 16px 0 0; font: 500 11px/1 var(--ui); letter-spacing: .18em; text-transform: uppercase; color: var(--mute); }
-.lib-by::before { content: ""; width: 28px; height: 1px; background: var(--accent); }
-.lib-go { display: flex; align-items: center; gap: 14px; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); }
-.lib-where { flex: 1; min-width: 0; font: 400 15px/1.3 var(--face); color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.lib-where small { display: block; font: 500 10.5px/1.6 var(--ui); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
-.lib-btn { flex: none; height: 40px; padding: 0 18px; border-radius: 20px; background: var(--ink); color: var(--bg); font: 600 13px/40px var(--ui); letter-spacing: .02em; }
-.lib-prog { position: absolute; left: 0; bottom: 0; height: 2px; background: var(--accent); width: 0; transition: width .6s ease; }
-.lib-foot { border-radius: 22px; background: var(--bg); padding: 18px 18px 18px 24px; display: flex; align-items: center; gap: 12px; }
+.lib-card:first-of-type { margin-left: 12px; }
+.lib-card:last-of-type { margin-right: 12px; }
+.lib-card:only-of-type { margin: 0; }
+.lib-card[data-book="pooh"], .hb-lift[data-book="pooh"] { --cloth: #97192b; --cloth-hi: #b22438; --cloth-lo: #68101c; --foil: #e3bd5f; --foil-hi: #fbeeb4; --foil-lo: #b3842a; }
+.lib-card[data-book="hunny"], .hb-lift[data-book="hunny"] { --cloth: #e2930e; --cloth-hi: #f2aa2a; --cloth-lo: #a86505; --foil: #fffaf0; --foil-hi: #ffffff; --foil-lo: #f4e6c8; }
+.lib-card:active { transform: scale(.975); transition-duration: .12s; }
+/* the book, seen a little from its fore-edge: the back board and the pages show 6 px to the right and below */
+.bk { position: relative; aspect-ratio: 2 / 3; container-type: inline-size; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .35)) drop-shadow(0 16px 18px rgba(0, 0, 0, .4)); }
+.bk::before { content: ""; position: absolute; inset: 6px 0 0 6px; border-radius: 2px 4px 4px 2px; background: var(--cloth-lo); }
+.bk-pages { position: absolute; inset: 4px 2px 2px 8px; border-radius: 1px 2px 2px 1px; background:
+  linear-gradient(to left, rgba(0, 0, 0, .16), transparent 5px),
+  repeating-linear-gradient(to left, var(--edge) 0 1px, var(--edge-lo) 1px 1.5px) right / 6px 100% no-repeat,
+  repeating-linear-gradient(to top, var(--edge) 0 1px, var(--edge-lo) 1px 1.5px); }
+.bk-cover { position: absolute; inset: 0 6px 6px 0; border-radius: 2px 4px 4px 2px; overflow: hidden; display: flex; background:
+  /* the hinge: the spine's round, then the groove where the board swings */
+  linear-gradient(to right, rgba(0, 0, 0, .34), rgba(255, 255, 255, .1) 3.5px, rgba(0, 0, 0, .1) 8px, rgba(0, 0, 0, .34) 10px, rgba(255, 255, 255, .13) 11.5px, transparent 14px),
+  /* the cloth's weave */
+  repeating-linear-gradient(0deg, rgba(0, 0, 0, .07) 0 1px, transparent 1px 2px),
+  repeating-linear-gradient(90deg, rgba(255, 255, 255, .05) 0 1px, transparent 1px 2px),
+  linear-gradient(140deg, var(--cloth-hi), var(--cloth) 46%, var(--cloth-lo));
+  box-shadow: inset 0 0 0 .5px rgba(0, 0, 0, .25), inset -1px -1px 0 rgba(0, 0, 0, .18), inset 0 1px 0 rgba(255, 255, 255, .16); }
+/* the stamped panel: a foil rule, and everything set inside it */
+.bk-plate { flex: 1; min-width: 0; margin: 6.5cqi 6.5cqi 6.5cqi 13.5cqi; padding: 7cqi 5cqi 6cqi; border: 1px solid color-mix(in srgb, var(--foil) 62%, transparent); border-radius: 1px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.lib-art { display: flex; align-items: center; justify-content: center; height: 40cqi; flex: none; }
+.lib-art .ink { height: 100%; width: auto; max-width: 100%; background: linear-gradient(160deg, var(--foil-hi), var(--foil) 45%, var(--foil-lo) 70%, var(--foil-hi)); }
+.lib-title { font: 600 11.2cqi/1.02 var(--display); letter-spacing: .012em; text-transform: uppercase; margin: auto 0 0; padding-top: 5cqi; font-variation-settings: "opsz" 14; text-wrap: balance; overflow-wrap: normal; hyphens: none;
+  color: var(--foil); background: linear-gradient(168deg, var(--foil-hi), var(--foil) 38%, var(--foil-lo) 62%, var(--foil-hi) 88%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 .6px 0 rgba(0, 0, 0, .3)); }
+.lib-sub { font: italic 400 6.6cqi/1.25 var(--serif); color: color-mix(in srgb, var(--foil) 86%, transparent); margin: 4cqi 0 0; text-wrap: balance; }
+.lib-by { margin: auto 0 0; padding-top: 5cqi; font: 600 4.5cqi/1.2 var(--ui); letter-spacing: .16em; text-transform: uppercase; color: var(--foil); white-space: nowrap; }
+/* under the book: where you are in it */
+.lib-go { display: flex; flex-direction: column; gap: 10px; padding: 18px 6px 0 0; }
+.lib-where { min-width: 0; font: 500 9.5px/1.3 var(--ui); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lib-where b { font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+.lib-prog { display: block; height: 2px; border-radius: 1px; background: var(--line); overflow: hidden; }
+.lib-prog i { display: block; height: 100%; width: 0; border-radius: 1px; background: var(--cloth); transition: width .6s ease; }
+.lib-btn { height: 36px; border-radius: 18px; background: var(--ink); color: var(--lib-bg); font: 600 12.5px/36px var(--ui); letter-spacing: .02em; text-align: center; }
+/* the foot of the shelf is at the foot of the screen (Marcos, 3 Dec: "main footer should be a footer not mid way"):
+   the row above it takes whatever height is left */
+.lib-foot { border-radius: 22px; background: var(--bg); padding: 14px 14px 14px 20px; display: flex; align-items: center; gap: 12px; margin-top: 12px; align-self: end; }
+/* a book opening: its cover, carried over the reader and swung open in depth (reader.ts, "a book opens") */
+.hb-lift { position: absolute; inset: 0; z-index: 4; pointer-events: none; perspective: 1500px; perspective-origin: 50% 45%; }
+.bk-lid { position: absolute; left: 0; top: 0; container-type: inline-size; transform-origin: 0 0; transform-style: preserve-3d; will-change: transform; }
+.bk-leaf { position: absolute; left: 0; top: 0; transform-origin: 0 50%; transform-style: preserve-3d; will-change: transform; }
+.bk-leaf > .bk-cover { inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+/* the cover's lining: the paper pasted inside the board, darker toward the hinge */
+.bk-in { position: absolute; inset: 0; border-radius: 4px 2px 2px 4px; transform: rotateY(180deg); backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  background: linear-gradient(to left, rgba(0, 0, 0, .22), transparent 12%), var(--edge); box-shadow: inset 0 0 0 3px var(--cloth); }
 .lib-foot .lab { flex: 1; font: 500 10.5px/1.5 var(--ui); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
 .lib-ver { font: 500 10.5px/1 var(--ui); letter-spacing: .1em; color: var(--mute); background: none; border: 0; padding: 10px 8px; margin: -10px 0 -10px 4px; cursor: pointer; font-style: normal; font-variant-numeric: tabular-nums; }
 .lib-ver:active { color: var(--accent); }
@@ -99,16 +174,43 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 .lg-foot { flex: none; padding: 12px; border-top: 1px solid var(--line); }
 .lg-close { width: 100%; height: 44px; border-radius: 22px; border: 0; background: color-mix(in srgb, var(--ink) 7%, transparent); color: var(--ink); font: 600 14px/44px var(--ui); cursor: pointer; }
 .lg-close:active { transform: scale(.98); }
-.lib-note { padding: 4px 26px 22px; font: italic 400 13px/1.5 var(--face); color: var(--mute); }
+.lib-note { margin: 0; padding: 8px 20px 22px; font: italic 400 13px/1.5 var(--face); color: var(--mute); }
 
 /* ---------- the page ---------- */
 .hb-scroll { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y; scrollbar-width: none; }
-.hb-page { position: relative; box-sizing: border-box; max-width: calc(34em + 56px); margin: 0 auto; padding: 84px 30px 150px; font-family: var(--face); font-size: var(--fs); line-height: var(--lh); color: var(--ink); will-change: transform, opacity; }
+.hb-page { position: relative; box-sizing: border-box; max-width: calc(34em + 84px); margin: 0 auto; padding: 84px 42px 150px; font-family: var(--face); font-size: var(--fs); line-height: var(--lh); color: var(--ink); will-change: transform, opacity; }
 .hb-page.swap { transition: opacity .16s ease, filter .16s ease; opacity: .12; filter: blur(1.5px); }
-.pg-head { text-align: center; margin: 0 0 2.6em; }
-.pg-kicker { font: 600 11px/1 var(--ui); letter-spacing: .24em; text-transform: uppercase; color: var(--accent); margin: 0 0 18px; }
-.pg-title { font: 400 1.75em/1.12 var(--display); margin: 0 auto; max-width: 13em; text-wrap: balance; letter-spacing: -.005em; font-variation-settings: "opsz" 48; }
-.pg-orn { display: block; width: 32px; height: 1px; background: var(--accent); margin: 26px auto 0; }
+/* a chapter opens ranged left: its kicker in small capitals, its title in the book's colour, then the words */
+.pg-head { margin: 0 0 1.7em; }
+.pg-kicker { font: 500 .66em/1 var(--face); letter-spacing: .2em; text-transform: uppercase; color: var(--ink); margin: 0 0 1.4em; }
+.pg-title { font: 500 1.7em/1.08 var(--display); text-transform: uppercase; color: var(--accent); margin: 0; max-width: 12em; text-wrap: balance; letter-spacing: .012em; font-variation-settings: "opsz" 40; }
+/* a book's front pages (reader.ts, buildFront): each a leaf the height of a page of words */
+.leaf { box-sizing: border-box; min-height: var(--page-h, 70vh); display: flex; flex-direction: column; align-items: center; text-align: center; }
+.leaf + .leaf { margin-top: 72px; }
+.leaf.half { justify-content: center; padding-bottom: 22%; }
+.lf-half { font: 500 .74em/1.5 var(--face); letter-spacing: .3em; text-transform: uppercase; text-wrap: balance; }
+.leaf.tp { justify-content: space-between; padding: 14% 0 5%; }
+.lf-title { font-size: 2.15em; max-width: 9em; margin: 0 auto; }
+.lf-sub { font: italic 400 1.05em/1.35 var(--face); margin: 1.1em 0 0; text-wrap: balance; }
+.lf-by { font: 500 .74em/1.5 var(--face); letter-spacing: .2em; text-transform: uppercase; margin: 3.2em 0 0; }
+.lf-by small { display: block; font: italic 400 1.15em/1.5 var(--face); letter-spacing: 0; text-transform: none; color: var(--mute); margin-bottom: .5em; }
+.lf-imp b { display: block; font: 500 .74em/1.5 var(--face); letter-spacing: .24em; text-transform: uppercase; }
+.lf-imp span { display: block; margin-top: .5em; font: 500 .66em/1.5 var(--face); letter-spacing: .24em; text-transform: uppercase; color: var(--mute); }
+.leaf.imp { justify-content: flex-end; padding-bottom: 8%; font-size: .78em; line-height: 1.6; color: var(--mute); }
+.leaf.imp p { margin: 0 0 1.1em; max-width: 22em; text-wrap: balance; }
+.leaf.ded { justify-content: center; padding-bottom: 12%; }
+.lf-ded { font: 500 .7em/2.1 var(--face); letter-spacing: .16em; text-transform: uppercase; }
+.lf-ded b { display: block; font-weight: 500; margin-bottom: 1.2em; }
+.lf-ded span { display: block; }
+.leaf.toc { align-items: stretch; text-align: left; min-height: 0; }
+.lf-h { font: 500 .74em/1.5 var(--face); letter-spacing: .3em; text-transform: uppercase; text-align: center; margin: 0; padding: 0 0 2.2em; }
+.lf-g { font: 500 .62em/1.5 var(--face); letter-spacing: .24em; text-transform: uppercase; color: var(--mute); text-align: center; padding: 2.2em 0 .8em; }
+.lf-row { display: flex; align-items: baseline; gap: 14px; width: 100%; padding: .62em 0; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; line-height: 1.3; text-align: left; cursor: pointer; }
+.lf-row .tt { flex: 1; min-width: 0; text-wrap: balance; }
+.lf-row .tt small { display: block; font: 500 .62em/1.6 var(--face); letter-spacing: .2em; text-transform: uppercase; color: var(--mute); }
+.lf-row .n { flex: none; font-variant-numeric: tabular-nums; color: var(--mute); font-size: .86em; }
+.lf-row:active { color: var(--accent); }
+.pg-lead { font: 600 1em/1.45 var(--face); margin: 1.15em 0 0; text-wrap: pretty; }
 .pg-text p { margin: 0; text-indent: 1.3em; hyphens: auto; -webkit-hyphens: auto; text-align: left; }
 .pg-text p.first, .pg-text .hr + p, .pg-text .h + p, .pg-text .ill + p, .pg-text .v + p, .pg-text .q + p, .pg-text .n + p { text-indent: 0; }
 .pg-text p.first::first-letter { float: left; font-family: var(--display); font-size: 3.55em; line-height: .86; padding: .04em .09em 0 0; color: var(--accent); font-variation-settings: "opsz" 96; }
@@ -119,9 +221,9 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 .pg-text .h { margin: 2.4em 0 1.1em; text-align: center; font: 400 1.22em/1.25 var(--display); font-variation-settings: "opsz" 36; text-wrap: balance; }
 .pg-text .hr { height: 1.6em; margin: 1.2em 0; display: flex; justify-content: center; align-items: center; gap: .9em; }
 .pg-text .hr i { width: 3px; height: 3px; border-radius: 50%; background: var(--mute); }
-.pg-text mark { background: var(--hi); color: inherit; border-radius: 2px; box-shadow: 0 0 0 1px var(--hi); cursor: pointer; transition: background .3s ease; }
+.pg-text mark { background: var(--hi); color: inherit; border-radius: 1px; padding: .14em 0; -webkit-box-decoration-break: clone; box-decoration-break: clone; cursor: pointer; transition: background .3s ease; }
 .pg-text mark.fresh { animation: hb-mark .6s ease-out; }
-@keyframes hb-mark { from { background: transparent; box-shadow: none; } }
+@keyframes hb-mark { from { background: transparent; } }
 .pg-text p.flash { animation: hb-flash 1.6s ease-out; }
 @keyframes hb-flash { 0%, 30% { background: var(--hi); } 100% { background: transparent; } }
 ::selection { background: color-mix(in srgb, var(--accent) 28%, transparent); }
@@ -140,47 +242,85 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 .pg-end small { display: block; font: 600 10.5px/1 var(--ui); letter-spacing: .24em; text-transform: uppercase; color: var(--accent); }
 .pg-end b { display: block; font: 400 1.35em/1.2 var(--display); margin: .7em auto 0; max-width: 14em; text-wrap: balance; font-weight: 400; }
 .pg-end span { display: block; margin-top: .5em; font: italic 400 .85em/1.4 var(--face); color: var(--mute); }
-.pg-end svg { margin: 1.4em auto 0; display: block; }
+.pg-end svg { margin: 1.4em auto 0; display: block; color: var(--accent); }
 
-/* the pull pill at either end */
-.hb-pull { position: absolute; left: 50%; z-index: 5; transform: translate(-50%, 0); padding: 0 16px; height: 34px; border-radius: 17px; background: var(--surf); color: var(--mute); border: 1px solid var(--line); font: 500 12px/32px var(--ui); white-space: nowrap; opacity: 0; pointer-events: none; transition: color .2s, background .2s, border-color .2s; }
-.hb-pull.armed { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+/* past either end: one line of serif, no box round it. It comes in on a spring as the page lifts (reader.ts) and
+   takes the book's colour when letting go will turn the chapter */
+/* the chapter next door, coming over this one as a card (reader.ts, "past either end"). It is the reader's own paper,
+   the size of the reader, moved by its transform; its leading corners are the frame's (harmonics: it runs edge to edge,
+   no gap, so its curve is the frame's own and is lost in it when the card has landed) */
+.hb-card { position: absolute; inset: 0; z-index: 7; visibility: hidden; pointer-events: none; overflow: hidden; overflow: clip; background: var(--grain-img, none) 0 0 / var(--grain-size, 128px) repeat var(--bg); box-shadow: 0 0 0 1px var(--line), 0 0 34px rgba(0, 0, 0, .12); will-change: transform; }
+.hb-card.up { border-radius: var(--frame-r) var(--frame-r) 0 0; }
+.hb-card.down { border-radius: 0 0 var(--frame-r) var(--frame-r); }
+.hb-card .hb-scroll { overflow: hidden; }
 
 /* ---------- the ribbon ---------- */
-.hb-rib { position: absolute; top: 0; right: 34px; width: 20px; height: 62px; z-index: 6; perspective: 260px; cursor: pointer; transform: translateY(-70px); }
-.hb-rib::after { content: ""; position: absolute; inset: -14px -14px -10px; }
-.hb-rib .body { position: absolute; left: 0; right: 0; top: -30px; height: 78px; background: var(--accent); }
-.hb-rib .tip { position: absolute; left: 0; right: 0; top: 48px; height: 13px; transform-origin: 50% 0; transform-style: preserve-3d; }
-.hb-rib .tip i { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 38%, 0 100%); }
-.hb-rib .tip .front { background: var(--accent); }
-.hb-rib .tip .back { background: color-mix(in srgb, var(--accent) 72%, #000); transform: rotateX(180deg); clip-path: polygon(0 0, 100% 0, 100% 62%, 50% 0, 0 62%); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 38%, 0 100%); }
+/* One piece of ribbon in one flat colour, hanging from the top edge where the edge is straight: it starts a pixel
+   past the frame's corner (28), and the page's margin is wide enough to hold it clear of every word (42: 29 + 9 + 4). Its foot is a V cut out of that one piece (Marcos, 3 Dec: "still has that weird
+   overlay": the old foot was a second, folding part, and its darker back showed on a phone). Nothing is laid on it:
+   no second part, no shade, no sheen. */
+.hb-rib { position: absolute; top: 0; left: 29px; width: 9px; height: 46px; z-index: 6; cursor: pointer; transform: translate3d(0, -66px, 0); will-change: transform; }
+.hb-rib::after { content: ""; position: absolute; inset: 0 -4px -10px -24px; }
+.hb-rib .body { position: absolute; left: 0; right: 0; top: -30px; bottom: 0; background: var(--accent); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 4.5px), 0 100%); }
+
+/* ---------- snap and pages ---------- */
+.snap-marks { position: absolute; inset: 0; pointer-events: none; }
+.snap-marks i { position: absolute; left: 0; width: 1px; height: 1px; scroll-snap-align: start; scroll-snap-stop: always; }
+.hb[data-mode="snap"] .hb-scroll { scroll-snap-type: y mandatory; }
+/* a rest puts a line 22 px under the top edge; this keeps the foot of the line before it out of that margin */
+.hb[data-mode="snap"] .hb-read::before, .hb[data-mode="snap"] .hb-card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 20px; z-index: 2; pointer-events: none; background: var(--grain-img, none) 0 0 / var(--grain-size, 128px) repeat var(--bg); -webkit-mask-image: linear-gradient(to bottom, #000 10px, transparent); mask-image: linear-gradient(to bottom, #000 10px, transparent); }
+.hb[data-mode="pages"] .hb-scroll { overflow: hidden; touch-action: none; }
+.hb[data-mode="pages"] .hb-page { padding: 56px 42px 120vh; }
+.hb[data-mode="pages"] .pg-end { margin: 0; border-top: 0; padding-top: 20vh; }
+/* how far through the chapter: a short upright line in the page's right margin, low down. Tapped, the same element
+   opens leftward into a plate with the printed page and the time left (--gk: 0 shut, 1 open). The plate's corner is
+   drawn from the frame's: 28 − 8 = 20 */
+.hb-gauge { position: absolute; right: 8px; bottom: 96px; z-index: 6; height: 76px; padding: 0 15px 0 16px; border: 0; margin: 0; background: none; display: flex; align-items: center; justify-content: flex-end; border-radius: 20px; cursor: pointer; color: var(--ink); font: inherit; -webkit-tap-highlight-color: transparent; }
+.hb-gauge::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--surf); box-shadow: 0 0 0 1px var(--line), 0 8px 24px rgba(0, 0, 0, .12); opacity: var(--gk, 0); }
+.gg-bar { position: relative; flex: none; width: 2px; height: 48px; border-radius: 1px; background: var(--line); overflow: hidden; }
+.gg-bar i { position: absolute; left: 0; top: 0; width: 100%; height: 0; border-radius: 1px; background: var(--accent); }
+.gg-t { position: relative; flex: none; width: 0; overflow: hidden; opacity: var(--gk, 0); }
+.gg-t > span { display: block; width: max-content; padding-right: 14px; text-align: right; white-space: nowrap; }
+.gg-t b { display: block; font: 600 13px/1.2 var(--ui); font-variant-numeric: tabular-nums; }
+.gg-t small { display: block; margin-top: 4px; font: 500 10.5px/1.2 var(--ui); letter-spacing: .03em; color: var(--mute); font-variant-numeric: tabular-nums; }
+.gg-t small:empty { display: none; }
+/* the turning sheet (lib/hunny/curl.ts): a canvas over the page for the length of a turn, showing the leaving page
+   bent as paper; the page beneath is the real text. It sits under the ribbon and the dock. */
+.pg-curl { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 4; display: none; pointer-events: none; }
+.pg-curl.on { display: block; }
+.pg-probe { position: absolute; width: 0; height: 0; visibility: hidden; pointer-events: none; }
 
 /* ---------- the dock: the bar that grows into every panel ---------- */
 .hb-dock { position: absolute; left: 8px; right: 8px; bottom: 8px; z-index: 8; border-radius: 20px; background: var(--surf); box-shadow: 0 0 0 1px var(--line), 0 10px 34px rgba(0, 0, 0, .10); overflow: hidden; will-change: transform; touch-action: none; max-width: 560px; margin: 0 auto; }
 .hb-panel { position: relative; height: 0; overflow: hidden; }
-.hb-pane { position: absolute; left: 0; right: 0; bottom: 0; opacity: 0; pointer-events: none; }
+/* a pane hangs from the card's top edge, so as the card closes it goes down into the bar with everything on it, and comes
+   up out of the bar the same way (Marcos, 3 Dec: "the card should sink in with all its elements into the footer") */
+.hb-pane { position: absolute; left: 0; right: 0; top: 0; opacity: 0; pointer-events: none; }
+/* the handle: what to pull to send the card back down */
+.hb-dock { --grab: color-mix(in srgb, var(--ink) 20%, transparent); }
+.hb-pane::before { content: ""; position: absolute; top: 8px; left: 50%; width: 36px; height: 4px; margin-left: -18px; border-radius: 2px; background: var(--grab); }
 .hb-pane.on { pointer-events: auto; }
 .hb-pane .sc { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; touch-action: pan-y; }
 .hb-pane .sc::-webkit-scrollbar { display: none; }
 .hb-cut { height: 1px; margin: 0 18px; background: var(--line); opacity: 0; }
 .hb-bar { display: flex; align-items: center; height: 56px; padding: 0 8px; gap: 2px; }
-.key { position: relative; flex: none; width: 44px; height: 44px; border-radius: 22px; border: 0; background: transparent; color: var(--ink); display: grid; place-items: center; cursor: pointer; padding: 0; transition: background .25s ease, transform .4s cubic-bezier(.34, 1.56, .64, 1); }
+.key { position: relative; flex: none; width: 44px; height: 44px; border-radius: 22px; border: 0; background: transparent; color: var(--ink); display: grid; place-items: center; cursor: pointer; padding: 0; transition: background .25s ease, transform .4s cubic-bezier(.3, 1.1, .5, 1); }
 .key:active { transform: scale(.9); transition-duration: .1s; }
 .key.on { background: color-mix(in srgb, var(--ink) 8%, transparent); }
 .key svg { display: block; }
 .bar-mid { flex: 1; min-width: 0; text-align: center; padding: 0 6px; cursor: pointer; }
 .bar-t { font: 400 15px/1.2 var(--display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variation-settings: "opsz" 24; }
 .bar-s { font: 500 10px/1.5 var(--ui); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.bar-p { height: 2px; margin: 5px auto 0; max-width: 120px; background: var(--line); border-radius: 1px; overflow: hidden; }
-.bar-p i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 1px; }
-.bm-fill { transition: clip-path .45s cubic-bezier(.34, 1.3, .64, 1); clip-path: inset(0 0 100% 0); }
+.bm-fill { fill: var(--accent); stroke: var(--accent); transition: clip-path .45s cubic-bezier(.22, 1, .36, 1); clip-path: inset(0 0 100% 0); }
 .key.marked .bm-fill { clip-path: inset(0 0 0 0); }
 
 /* panes */
-.pn { padding: 22px 20px 16px; }
-.pn-h { display: flex; align-items: center; justify-content: space-between; margin: 0 0 18px; min-height: 24px; }
-.pn-t { font: 600 10.5px/1 var(--ui); letter-spacing: .24em; text-transform: uppercase; color: var(--mute); }
-.pn-row { margin: 0 0 22px; }
+.pn { padding: 26px 20px 14px; }
+.pn-h { display: flex; align-items: center; justify-content: space-between; margin: 0 0 14px; min-height: 20px; }
+.pn-h > .pn-t:only-child { margin: 0 auto; }
+.pn-row.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pn-t { font: 600 10.5px/1 var(--ui); letter-spacing: .24em; text-transform: uppercase; color: var(--ink); }
+.pn-row { margin: 0 0 20px; }
 .pn-row:last-child { margin-bottom: 6px; }
 .pn-lab { font: 500 10px/1 var(--ui); letter-spacing: .18em; text-transform: uppercase; color: var(--mute); margin: 0 0 12px; }
 
@@ -193,28 +333,30 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 .slider .th { position: absolute; top: 6px; width: 24px; height: 24px; margin-left: -12px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--surf); }
 
 .faces { display: grid; grid-template-columns: repeat(4, 1fr); position: relative; }
-.face { border: 0; background: none; color: var(--ink); padding: 6px 0 12px; cursor: pointer; transition: color .3s ease; }
+.face { border: 0; background: none; color: var(--ink); padding: 2px 0 4px; cursor: pointer; transition: color .3s ease; }
 .face b { display: block; font-size: 26px; line-height: 1.1; font-weight: 400; }
 .face small { display: block; margin-top: 6px; font: 500 10px/1 var(--ui); letter-spacing: .06em; color: var(--mute); transition: color .3s ease; }
 .face.on, .face.on small { color: var(--accent); }
-.faces .ul { position: absolute; bottom: 0; height: 2px; border-radius: 1px; background: var(--accent); }
 
 .seg { position: relative; display: flex; height: 40px; border-radius: 20px; background: color-mix(in srgb, var(--ink) 6%, transparent); padding: 3px; box-sizing: border-box; }
 .seg button { position: relative; z-index: 1; flex: 1; border: 0; background: none; color: var(--mute); font: 500 13px/34px var(--ui); cursor: pointer; transition: color .25s ease; display: flex; align-items: center; justify-content: center; gap: 6px; }
 .seg button.on { color: var(--ink); }
 .seg .pill { position: absolute; top: 3px; bottom: 3px; border-radius: 17px; background: var(--surf); box-shadow: 0 1px 3px rgba(0, 0, 0, .1), 0 0 0 1px var(--line); }
 
-.themes { display: flex; justify-content: space-between; }
-.sw { position: relative; width: 52px; height: 52px; border: 0; border-radius: 50%; padding: 0; cursor: pointer; background: none; }
-.sw i { position: absolute; inset: 6px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .12); display: grid; place-items: center; font: 400 15px/1 var(--display); }
-.sw .ring { position: absolute; inset: 0; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--accent); transform: scale(.7); opacity: 0; transition: transform .5s cubic-bezier(.34, 1.56, .64, 1), opacity .25s ease; }
+.themes { display: flex; justify-content: space-between; padding: 0 6px; }
+.sw { position: relative; width: 56px; height: 56px; border: 0; border-radius: 50%; padding: 0; cursor: pointer; background: none; }
+.sw i { position: absolute; inset: 7px; border-radius: 50%; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 16%, transparent); }
+.sw[data-t="paper"] i { background: var(--sw-paper); }
+.sw[data-t="hunny"] i { background: var(--sw-hunny); }
+.sw[data-t="wood"] i { background: var(--sw-wood); }
+.sw[data-t="night"] i { background: var(--sw-night); }
+.sw .ring { position: absolute; inset: 0; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--accent); transform: scale(.7); opacity: 0; transition: transform .5s cubic-bezier(.3, 1.1, .5, 1), opacity .25s ease; }
 .sw.on .ring { transform: scale(1); opacity: 1; }
-.sw-name { display: flex; justify-content: space-between; margin-top: 8px; }
-.sw-name span { width: 52px; text-align: center; font: 500 10px/1 var(--ui); letter-spacing: .06em; color: var(--mute); }
 
 /* contents */
 .toc-book { font: 400 20px/1.15 var(--display); font-variation-settings: "opsz" 36; }
-.lnk { border: 0; background: none; color: var(--accent); font: 600 12px/1 var(--ui); letter-spacing: .04em; padding: 8px 0 8px 10px; cursor: pointer; display: flex; align-items: center; gap: 4px; }
+/* the way back to the shelf: the cottage alone, a 44 px target that takes no more room in its row than the icon */
+.lnk { border: 0; background: none; color: var(--accent); width: 44px; height: 44px; margin: -12px -11px -12px 0; padding: 0; cursor: pointer; display: grid; place-items: center; }
 .toc { margin: 16px -20px 0; padding: 0 0 8px; }
 .toc-g { padding: 18px 20px 6px; font: 600 10px/1 var(--ui); letter-spacing: .24em; text-transform: uppercase; color: var(--accent); }
 .row { display: flex; align-items: center; gap: 14px; width: 100%; border: 0; background: none; text-align: left; color: var(--ink); padding: 11px 20px; cursor: pointer; font: inherit; }
@@ -232,16 +374,16 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 /* quote */
 .qt-img { display: block; width: 100%; border-radius: 12px; background: #000; margin: 0 0 16px; -webkit-touch-callout: default; }
 .qt-acts { display: flex; gap: 8px; margin-top: 14px; }
-.btn { flex: 1; height: 44px; border-radius: 22px; border: 0; font: 600 14px/44px var(--ui); cursor: pointer; background: color-mix(in srgb, var(--ink) 7%, transparent); color: var(--ink); transition: transform .4s cubic-bezier(.34, 1.56, .64, 1); }
+.btn { flex: 1; height: 44px; border-radius: 22px; border: 0; font: 600 14px/44px var(--ui); cursor: pointer; background: color-mix(in srgb, var(--ink) 7%, transparent); color: var(--ink); transition: transform .4s cubic-bezier(.3, 1.1, .5, 1); }
 .btn:active { transform: scale(.96); transition-duration: .1s; }
 .btn.pri { background: var(--ink); color: var(--bg); }
 .qt-hint { margin: 10px 0 0; text-align: center; font: italic 400 13px/1.4 var(--face); color: var(--mute); min-height: 1.4em; }
 
-/* the selection toolbar */
-.hb-sel { position: absolute; z-index: 9; display: flex; gap: 2px; padding: 4px; border-radius: 18px; background: var(--ink); color: var(--bg); box-shadow: 0 8px 28px rgba(0, 0, 0, .22); transform-origin: 50% 0; opacity: 0; pointer-events: none; }
+/* what to do with the words in hand: a small bar of keys under them, no words on it. 14 px corners, 4 px in, keys 10. */
+.hb-sel { position: absolute; z-index: 9; display: flex; gap: 2px; padding: 4px; border-radius: 14px; background: var(--surf); color: var(--ink); box-shadow: 0 0 0 1px var(--line), 0 8px 24px rgba(0, 0, 0, .14); transform-origin: 50% 0; opacity: 0; pointer-events: none; }
 .hb-sel.on { pointer-events: auto; }
-.hb-sel button { height: 40px; min-width: 40px; padding: 0 12px; border: 0; border-radius: 14px; background: none; color: inherit; font: 600 12.5px/40px var(--ui); display: flex; align-items: center; gap: 7px; cursor: pointer; }
-.hb-sel button:active { background: color-mix(in srgb, var(--bg) 16%, transparent); }
+.hb-sel button { width: 50px; height: 38px; padding: 0; border: 0; border-radius: 10px; background: none; color: inherit; display: grid; place-items: center; cursor: pointer; }
+.hb-sel button:active { background: color-mix(in srgb, var(--ink) 9%, transparent); }
 
 /* pictures in flight and open */
 .hb-fly { position: absolute; inset: 0; z-index: 12; background: var(--bg); opacity: 0; pointer-events: none; touch-action: none; }
@@ -253,8 +395,10 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 
 @media (min-width: 700px) {
   .hb-page { padding-top: 110px; }
-  .lib-in { display: grid; grid-template-columns: 1fr 1fr; align-content: start; }
-  .lib-top, .lib-foot, .lib-note { grid-column: 1 / -1; }
-  .lib-card { min-height: 520px; }
+  .lib-in { gap: 6px 40px; }
+  .lib-card:first-of-type { margin-left: 60px; }
+  .lib-card:last-of-type { margin-right: 60px; }
+  .lib-where { font-size: 10.5px; }
+  .lib-btn { height: 40px; border-radius: 20px; line-height: 40px; }
 }
 @media (prefers-reduced-motion: reduce) { .hb * { transition-duration: 0s !important; animation: none !important; } }

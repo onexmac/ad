@@ -15,7 +15,12 @@ export type Unit = {
   blocks: Block[];
   words: number;
 };
-export type Book = { id: string; lang: Lang; title: string; subtitle: string; author: string; units: Unit[] };
+/** `publisher`, `place` and `year` are the book's imprint, set on its title page. */
+export type Book = { id: string; lang: Lang; title: string; subtitle: string; author: string; publisher: string; place: string; year: string; units: Unit[] };
+export type BookMeta = { subtitle: string; author: string; publisher: string; place?: string; year: string };
+/** The unit that is a book's front pages (half-title, title page, imprint, contents): it has no text of its own, the
+ *  reader sets it from the book's title and imprint. */
+export const FRONT = "title";
 export type Picture = { book: string; unit: string; at: number; src: string; w: number; h: number; map?: boolean };
 
 const KNOWN: Record<string, string> = {
@@ -52,9 +57,9 @@ export function inline(s: string): string {
 const plain = (html: string) => html.replace(/<[^>]+>/g, "");
 const wordsIn = (html: string) => plain(html).split(/\s+/).filter(Boolean).length;
 
-export function parseBook(id: string, lang: Lang, md: string, meta: { subtitle: string; author: string }): Book {
+export function parseBook(id: string, lang: Lang, md: string, meta: BookMeta): Book {
   const lines = md.replace(/\r/g, "").split("\n");
-  const book: Book = { id, lang, title: "", subtitle: meta.subtitle, author: meta.author, units: [] };
+  const book: Book = { id, lang, title: "", subtitle: meta.subtitle, author: meta.author, publisher: meta.publisher, place: meta.place ?? "", year: meta.year, units: [] };
   let unit: Unit | null = null;
   let group: Unit["group"] = "book";
   let chapters = 0;
@@ -151,6 +156,8 @@ export function parseBook(id: string, lang: Lang, md: string, meta: { subtitle: 
       u.words += wordsIn(b.html ?? "");
     }
   }
+  // the pages a book has before its words begin
+  book.units.unshift({ id: FRONT, group: "book", kicker: "", title: book.title, blocks: [], words: 0 });
   return book;
 }
 

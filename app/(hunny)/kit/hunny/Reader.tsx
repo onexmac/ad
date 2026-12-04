@@ -9,7 +9,7 @@ export function Reader({ books, version }: { books: Book[]; version: string }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!ref.current) return;
-    return mountHunny(ref.current, { books, base: "/kit/hunny/img/", version, logUrl: "/kit/hunny/changelog" });
+    return mountHunny(ref.current, { books, base: "/kit/hunny/img/", version, logUrl: "/kit/hunny/changelog", paceUrl: "/kit/hunny/pace" });
   }, [books, version]);
   return <div ref={ref} />;
 }
