@@ -42,9 +42,12 @@ export type Book = {
   units: Unit[];
 };
 /** What a book's manifest says of an edition (data/hunny/books/<id>/book.json). `title` is for a book whose
- *  markdown has none worth keeping (the first `# ` line is the title otherwise). */
+ *  markdown has none worth keeping (the first `# ` line is the title otherwise). `titles` says how a heading set
+ *  in capitals is to be written ("A NOTE ON THE TEXT": "A Note on the Text"): without it, its first letter stays
+ *  a capital and the rest are lowered. */
 export type BookMeta = {
   title?: string;
+  titles?: Record<string, string>;
   subtitle: string;
   author: string;
   publisher: string;
@@ -74,7 +77,7 @@ const KNOWN: Record<string, string> = {
   INTRODUCTION: "Introduction",
   INTRODUCCIÓN: "Introducción",
 };
-const titleOf = (s: string) => KNOWN[s] ?? s.charAt(0) + s.slice(1).toLowerCase();
+const known = (s: string) => KNOWN[s] ?? s.charAt(0) + s.slice(1).toLowerCase();
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
@@ -116,6 +119,7 @@ export function parseBook(id: string, lang: Lang, md: string, meta: BookMeta): B
     dedication: meta.dedication,
     units: [],
   };
+  const titleOf = (s: string) => meta.titles?.[s] ?? known(s);
   let unit: Unit | null = null;
   let group: Unit["group"] = "book";
   let chapters = 0;

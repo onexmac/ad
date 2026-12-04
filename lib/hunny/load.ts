@@ -20,7 +20,7 @@ export const BOOKS = path.join(process.cwd(), "data/hunny/books");
 /** What a book's manifest says of one language. `file` is its markdown (`<lang>.md` when not said). `source` and
  *  `rights` are for whoever reviews the book, not for the reader: where the words came from and why they may be
  *  published here. Whatever the manifest says for the whole book, an edition may say again for itself. */
-type EditionJson = Partial<Omit<BookJson, "editions" | "order" | "cover">> & { file?: string; title?: string; subtitle?: string; source: string; rights: string };
+export type EditionJson = Partial<Omit<BookJson, "editions" | "order" | "cover">> & { file?: string; title?: string; titles?: Record<string, string>; subtitle?: string; source: string; rights: string };
 /** A book's manifest (data/hunny/books/<id>/book.json). */
 export type BookJson = {
   order: number;
@@ -76,6 +76,7 @@ export function loadShelf(dir = BOOKS, over: Record<string, string> = {}, only?:
       need(fs.existsSync(file), `no text for "${lang}" (${path.basename(file)})`);
       const meta: BookMeta = {
         title: e.title,
+        titles: e.titles,
         subtitle: e.subtitle ?? "",
         author: e.author ?? m.author,
         publisher: e.publisher ?? m.publisher,
