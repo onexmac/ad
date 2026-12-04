@@ -24,9 +24,64 @@ The second and third numbers are single digits and roll over like an odometer (1
 - **0.4.2** (caught before it shipped) While a book is opening the page is drawn small: measure nothing on it until it is the screen, or the pages are cut wrong. `relayout` waits for the opening to end.
 - **0.2.7** Every picture in The Book of Hunny is ours; none of Shepard's goes under it. His stay with Winnie-the-Pooh.
 
-Open: the eleven composed pictures and the map are to be drawn again as full scenes; Safari and iPhone untested for the page turn, the chapter card and the opening.
+Open: the eleven composed pictures and the map are to be drawn again as full scenes; Safari and iPhone untested for the page turn, the chapter card, the opening, the sideways slide and the box that pushes the words aside.
 
 The Book of Hunny's text is copied here from `onexmac/magi` (`books_of_hunny/hunny.md` and `miel.md`), with Marcos's yes (3 Dec). `magi` stays the source: when the book changes there, copy it again, leaving out the author's working note.
+
+## 0.5.4 · 2026-12-03 20:08
+
+**Claude:** New readers who try to turn the first page sideways are now told, politely and on flaps, that pages here go up.
+
+Asked by Marcos, 3 Dec: "But on the first page user also gets a hint to scroll down to change page."
+
+- On a book's first page, the box that opens on a sideways slide carries a third line: "Swipe up to turn the page" ("Deslizá hacia arriba para pasar la página"). Only there. ([#413](https://github.com/onexmac/ad/pull/413))
+- Shipped in the same push as 0.4.7 to 0.5.4.
+
+## 0.5.3 · 2026-12-03 20:08
+
+**Claude:** Pages no longer turn sideways. Push one and it pushes back, and the margin line pops open to tell you where you are, one clattering letter at a time. Silently clattering.
+
+Asked by Marcos, 3 Dec: "now if the user slides on the first page to turn the page the user gets the text with resistance pushed to the side when the at happens a box springy grows with flap in text with the page number and below a bit grayed out the time left in the chapter (that always happens)."
+
+- In Pages, a finger that slides the page left or right moves the words that way against friction (150 px at the very most). It does not turn the page: a page turns upward or downward, or with a tap at either edge.
+- The margin line opens into its box on a spring with some life in it (one overshoot and home): the printed page and, greyed under it, the time left in the chapter. On every page.
+- The words come up as a split-flap board shows them (flap in, `lib/hunny/flap.ts`): each letter turns through a few others and lands, starting once the box's edge has drawn back off its place; shutting, each turns to blank, left to right.
+- Sliding left, the box grows in the room the words leave. Sliding right there is no room while the finger pushes, so it opens when the finger lets go.
+- Let go, and the box stays 2.6 seconds (4.2 with the first page's line), the words standing beside it; then both go back.
+- A turn begun while the box is open carries the words on the sheet as they stood, aside; if the turn is let fall, they come back from there.
+- The time left reads "8 min left" ("faltan 8 min"), short, so the box is narrow.
+- The 28 px strip at the left edge is still the swipe back to the shelf.
+- Shipped in the same push as 0.4.7 to 0.5.4.
+
+## 0.5.0 · 2026-12-03 20:08
+
+**Claude:** The box and the words have agreed to stop standing on each other. The box asks for room; the words give it, and get it back.
+
+Asked by Marcos, 3 Dec: "and on any one mind the status bar and the text"
+
+- The margin line's box never lies over the words. What it needs of the column's room it pushes aside (about 73 px on a phone), and gives back as it shuts. In Pages, Scroll and Snap, also when the line is tapped.
+- On a screen wide enough for the box to fit in the margin, nothing moves.
+- The column's place across the page is its own property (`translate`), apart from the transforms the page turn and the chapter card write.
+- Shipped in the same push as 0.4.7 to 0.5.4.
+
+## 0.4.8 · 2026-12-03 20:08
+
+**Claude:** Pages is now where everyone starts. If you had chosen another way of reading, you get to choose it once more. Sorry; it was the only way to be sure.
+
+Asked by Marcos, 3 Dec: "Ahora pagination by default"
+
+- A new reader starts in Pages (it was Snap).
+- A way of reading stored before this version starts over from Pages, once; one chosen from now on is kept.
+- Shipped in the same push as 0.4.7 to 0.5.4.
+
+## 0.4.7 · 2026-12-03 20:08
+
+**Claude:** The bar's title moved to the left and the three keys moved in together on the right. Nobody was hurt.
+
+Asked by Marcos, 3 Dec: "Mueve el título del footer hacia la izquierda y la Aa next to the bookmark."
+
+- The bar reads: the chapter's title and time at the left, then Aa, the bookmark and the contents key together.
+- Shipped in the same push as 0.4.7 to 0.5.4.
 
 ## 0.4.6 · 2026-12-03 19:26
 

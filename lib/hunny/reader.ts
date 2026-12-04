@@ -145,7 +145,7 @@ function loadStore(): Store {
     if (!raw) return def;
     const st = JSON.parse(raw) as Store;
     const s = { ...def.s, ...st.s };
-    // Pages is where a reader starts (Marcos, 4 Dec: "pagination by default"). A way of reading stored before that
+    // Pages is where a reader starts (Marcos, 3 Dec: "pagination by default"). A way of reading stored before that
     // was chosen against another default, or never chosen: it starts over from this one, once.
     if (s.picked !== PICKED) s.mode = def.s.mode;
     return { ...def, ...st, s };
@@ -367,7 +367,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   kToc.setAttribute("aria-label", "Contents");
   kAa.setAttribute("aria-label", "Settings");
   kMark.setAttribute("aria-label", "Bookmark");
-  // the title at the left, then the three keys together (Marcos, 4 Dec: "Mueve el título del footer hacia la
+  // the title at the left, then the three keys together (Marcos, 3 Dec: "Mueve el título del footer hacia la
   // izquierda y la Aa next to the bookmark"): Aa, the bookmark, the burger
   bar.append(mid, kAa, kMark, kToc);
   dock.append(panel, cut, bar);
@@ -1309,7 +1309,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   // ---------- the gauge opens into where you are ----------
   // Tapped, or when a finger slides a page sideways (below), the line opens leftward into a box, on a spring with
   // some life in it: the printed page and, greyed under it, the time left in the chapter, come up on flaps as the
-  // box's edge passes each letter's place. The box and the words are neighbours (Marcos, 4 Dec: "mind the status bar
+  // box's edge passes each letter's place. The box and the words are neighbours (Marcos, 3 Dec: "mind the status bar
   // and the text"): it never lies over them. What it needs of the column's room it pushes aside, and it gives it
   // back as it shuts.
   const GG_GAP = 10; // between the box and the words
@@ -1487,7 +1487,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   // and the paper's edge stays under the finger; drawn downward, the one before comes over from the top, its roll
   // under the finger. Let go past a fifth of the way, or with a flick, and it goes; otherwise it falls back.
   //
-  // A page does not turn sideways. A finger that slides it left or right (Marcos, 4 Dec: "the user gets the text
+  // A page does not turn sideways. A finger that slides it left or right (Marcos, 3 Dec: "the user gets the text
   // with resistance pushed to the side") moves the words that way against friction, and the gauge's box opens with
   // the page and the time left in the chapter; on a book's first page the box also says which way a page turns.
   // Sliding left, the box grows in the room the words leave; sliding right there is no room until the finger lets
