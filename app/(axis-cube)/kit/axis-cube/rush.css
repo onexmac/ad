@@ -1,0 +1,155 @@
+/* Rush Mode (eva01): the one place in The Cubes that goes full colour, on purpose. The rest of the app is paper and
+   ink; this is a 90s arcade cabinet laid over the room: chunky outlined letters, candy colours, stars, TIME EXTENDED!
+   The letters are the app's own 5 by 7 ones, drawn by lib/axis-cube/rush-ui.js on canvases an arcade pixel at a time
+   (one arcade pixel is 2 points) and shown with hard edges. Everything here is only laid out and moved: a move is one
+   animation on one element, transform and opacity, so the compositor runs it while the scene is busy.
+   Tokens first: every colour Rush uses is named once here, and the canvases read the same names. */
+.axis {
+  /* the dark that holds a letter together */
+  --rush-ink: #1c0e42;                 /* every outline */
+  --rush-shade: #0b0522;               /* the hard shadow under it */
+  --rush-white: #ffffff;               /* the highlight on a top edge, the outer rim, the flash */
+  /* the candy families: -hi, the colour itself and -lo are a letter's face from top to bottom; -side is its thickness */
+  --rush-gold-hi: #fff6a8; --rush-gold: #ffd21f; --rush-gold-lo: #ff9a0a; --rush-gold-side: #d6400a;
+  --rush-red-hi: #ffc9a8; --rush-red: #ff3d4f; --rush-red-lo: #c9103d; --rush-red-side: #7a0b3a;
+  --rush-orange-hi: #ffe0a3; --rush-orange: #ff9d1c; --rush-orange-lo: #f25a16; --rush-orange-side: #a32c0e;
+  --rush-pink-hi: #ffd6ee; --rush-pink: #ff6cbd; --rush-pink-lo: #e61f93; --rush-pink-side: #8c1269;
+  --rush-ice-hi: #e2fdff; --rush-ice: #52e4ff; --rush-ice-lo: #1f93ff; --rush-ice-side: #1b3fb8;
+  --rush-lime-hi: #f1ffa6; --rush-lime: #a5ee22; --rush-lime-lo: #22bd4b; --rush-lime-side: #0b7a40;
+  --rush-purple-hi: #ead1ff; --rush-purple: #b06bff; --rush-purple-lo: #6d27e6; --rush-purple-side: #3b139e;
+  --rush-milk-hi: #ffffff; --rush-milk: #fff7e0; --rush-milk-lo: #ffcfe8; --rush-milk-side: #7a3fd0;
+  /* the cards: a night sky and the rays turning in it; the dark over the room behind a card; a soft shadow */
+  --rush-night: #2a1270;
+  --rush-night-hi: #3a1b95;
+  --rush-veil: rgba(16, 7, 46, 0.72);
+  --rush-drop: rgba(5, 2, 18, 0.5);
+}
+
+/* While Rush is on, the app's own corners step aside: the clock and the stage take them. They keep their place in the
+   layout (the scene measures the bee), they are only not seen and not touched. */
+.axis.rush .hud, .axis.rush .bee, .axis.rush .bee-dot { visibility: hidden; }
+
+/* The root: over the room, under nothing of Rush's. Nothing in it takes a touch but a key. */
+.rush-root { position: absolute; inset: 0; z-index: 5; display: none; border-radius: inherit; pointer-events: none; }
+.rush-root.rush-on { display: block; }
+.rush-root canvas { position: absolute; display: block; pointer-events: none; image-rendering: -webkit-optimize-contrast; image-rendering: crisp-edges; image-rendering: pixelated; }
+/* a word: its box is the letters' faces alone, so it is centred on them; the outline and the shadow hang outside */
+.rush-w { position: relative; flex: none; }
+.rush-l { position: absolute; top: 0; }
+.rush-lines { display: flex; flex-direction: column; align-items: center; }
+
+/* the dark behind a card */
+.rush-veil { position: absolute; inset: 0; border-radius: inherit; background: var(--rush-veil); opacity: 0; transition: opacity 0.25s linear; }
+.rush-root.rush-veiled .rush-veil { opacity: 1; }
+
+/* The HUD. Top left, the stage and under it its goal; top right, TIME and the clock, the star. Once a stage is being
+   played none of it moves or flashes, but the clock when it is time to hurry. */
+.rush-hud { position: absolute; inset: 0; opacity: 0; transition: opacity 0.2s linear; }
+.rush-root.rush-hud-on .rush-hud { opacity: 1; }
+.rush-stage { position: absolute; left: 16px; top: 14px; transform-origin: 0 0; }
+.rush-goal { position: absolute; left: 16px; top: 38px; opacity: 0; transition: opacity 0.2s linear; }
+.rush-root.rush-goal-on .rush-goal { opacity: 1; transition-delay: 0.25s; }
+.rush-clock { position: absolute; right: 18px; top: 14px; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.rush-clock-beat { transform-origin: 100% 0; }
+.rush-root.rush-hot .rush-clock-beat { animation: rush-beat 0.5s cubic-bezier(0.2, 0.7, 0.3, 1) infinite; }
+@keyframes rush-beat { 0% { transform: scale(1); } 18% { transform: scale(1.14); } 60%, 100% { transform: scale(1); } }
+
+/* What comes and goes: each thing is put where it belongs by an outer box (.rush-at), and moved by the one inside */
+.rush-fx { position: absolute; inset: 0; }
+.rush-at { position: absolute; left: 0; top: 0; }
+.rush-pop { animation: rush-pop 0.36s cubic-bezier(0.3, 0.6, 0.4, 1) both; }
+.rush-pop.rush-leave, .rush-rise.rush-leave { animation: rush-out 0.18s ease-in both; }
+.rush-word { animation: rush-word var(--rush-t, 0.7s) linear both; }
+.rush-blink { animation: rush-blink 0.24s steps(1, end) infinite; }
+.rush-blink-5 { animation: rush-blink 0.24s steps(1, end) 5; }
+.rush-blink-slow { animation: rush-blink 1s steps(1, end) infinite; }
+.rush-slide { animation: rush-slide 1.5s linear both; }
+.rush-slam { animation: rush-slam 0.5s cubic-bezier(0.3, 0.6, 0.4, 1) both; }
+.rush-flash { position: absolute; inset: 0; border-radius: inherit; background: var(--rush-white); opacity: 0; animation: rush-flash 0.28s ease-out both; }
+@keyframes rush-pop { 0% { transform: scale(0.2); opacity: 0; } 55% { transform: scale(1.16); opacity: 1; } 78% { transform: scale(0.95); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+@keyframes rush-out { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(1.3); opacity: 0; } }
+@keyframes rush-word { 0% { transform: scale(0.2); opacity: 0; } 18% { transform: scale(1.2); opacity: 1; } 28% { transform: scale(0.94); opacity: 1; } 36% { transform: scale(1); opacity: 1; } 84% { transform: scale(1); opacity: 1; } 100% { transform: scale(1.5); opacity: 0; } }
+@keyframes rush-blink { 0% { opacity: 1; } 68% { opacity: 0; } }
+@keyframes rush-slide { 0% { transform: translateX(var(--rush-far, 400px)); } 14% { transform: translateX(-10px); } 20%, 80% { transform: translateX(0); } 100% { transform: translateX(calc(0px - var(--rush-far, 400px))); } }
+@keyframes rush-slam { 0% { transform: scale(2.8); opacity: 0; } 45% { transform: scale(0.9); opacity: 1; } 70% { transform: scale(1.06); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+@keyframes rush-flash { 0% { opacity: 0.55; } 100% { opacity: 0; } }
+/* a star thrown out of a word, and one that only twinkles where it is */
+.rush-star { position: absolute; left: 0; top: 0; animation: rush-fly 0.7s cubic-bezier(0.15, 0.6, 0.3, 1) both; }
+.rush-twinkle { position: absolute; animation: rush-twinkle 0.9s ease-in-out infinite alternate; }
+@keyframes rush-fly { 0% { transform: translate(0, 0) scale(0.3) rotate(0deg); opacity: 1; } 70% { opacity: 1; } 100% { transform: translate(var(--rush-dx, 0px), var(--rush-dy, 0px)) scale(1) rotate(var(--rush-turn, 90deg)); opacity: 0; } }
+@keyframes rush-twinkle { 0% { transform: scale(0.45); opacity: 0.35; } 100% { transform: scale(1); opacity: 1; } }
+/* +20: it pops where the stage was made, then flies to the clock on a curve (across on one box, up on another) and
+   lands under the digits, never on them */
+.rush-fly-x { animation: rush-fly-x 0.55s cubic-bezier(0.5, 0, 0.9, 0.6) 0.4s both; }
+.rush-fly-y { animation: rush-fly-y 0.55s cubic-bezier(0.1, 0.5, 0.4, 1) 0.4s both; }
+.rush-bonus { animation: rush-bonus 1s linear both; }
+@keyframes rush-fly-x { 100% { transform: translateX(var(--rush-dx, 0px)); } }
+@keyframes rush-fly-y { 100% { transform: translateY(var(--rush-dy, 0px)); } }
+@keyframes rush-bonus { 0% { transform: scale(0.2); opacity: 0; } 12% { transform: scale(1.25); opacity: 1; } 20%, 40% { transform: scale(1); opacity: 1; } 92% { transform: scale(0.5); opacity: 1; } 100% { transform: scale(0.45); opacity: 0; } }
+/* THINK...: its dots come up one after another while the cube mixes */
+.rush-dot-1 { animation: rush-dot-1 1.2s steps(1, end) infinite; }
+.rush-dot-2 { animation: rush-dot-2 1.2s steps(1, end) infinite; }
+.rush-dot-3 { animation: rush-dot-3 1.2s steps(1, end) infinite; }
+@keyframes rush-dot-1 { 0% { opacity: 0; } 20% { opacity: 1; } }
+@keyframes rush-dot-2 { 0% { opacity: 0; } 40% { opacity: 1; } }
+@keyframes rush-dot-3 { 0% { opacity: 0; } 60% { opacity: 1; } }
+
+/* The cards: the title, the results. Centred, and only their keys take a touch. A card's line is 3, so what it clips
+   is rounded 24 - 3; the bands inside are drawn by the browser from that same corner. */
+.rush-sheet { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 16px; box-sizing: border-box; }
+.rush-card {
+  position: relative; box-sizing: border-box; width: min(100%, 340px); padding: 24px 16px 16px;
+  display: flex; flex-direction: column; align-items: center;
+  border: 3px solid var(--rush-ink); border-radius: 24px; background: var(--rush-night);
+  box-shadow: 0 5px 0 var(--rush-ink), 0 18px 40px var(--rush-drop);
+}
+.rush-card-bg { position: absolute; inset: 0; border-radius: 21px; overflow: hidden; }
+.rush-card-rim { position: absolute; inset: 0; border-radius: 21px; box-shadow: inset 0 0 0 2px var(--rush-gold), inset 0 0 0 4px var(--rush-ink); }
+.rush-card > .rush-w, .rush-card > .rush-lines, .rush-card > .rush-row, .rush-card > .rush-grid, .rush-card > .rush-key, .rush-card > .rush-logo, .rush-card > .rush-rule { position: relative; }
+.rush-rise { animation: rush-rise 0.42s cubic-bezier(0.3, 0.6, 0.4, 1) both; }
+.rush-wait { opacity: 0; }
+@keyframes rush-rise { 0% { transform: translateY(46px) scale(0.86); opacity: 0; } 60% { transform: translateY(-6px) scale(1.03); opacity: 1; } 100% { transform: translateY(0) scale(1); opacity: 1; } }
+/* the rays: two tones of the night turning slowly behind the name. On the screen that says Rush is beaten they are
+   candy and fill the frame, so they do not turn (a layer that size is too much to carry): a second set, a ray along,
+   flicks on and off over the first */
+.rush-rays { position: absolute; left: 50%; top: 34%; width: 580px; height: 580px; margin: -290px 0 0 -290px; border-radius: 50%; background: repeating-conic-gradient(var(--rush-night-hi) 0deg 10deg, var(--rush-night) 10deg 20deg); animation: rush-spin 28s linear infinite; }
+.rush-rays-beat { position: absolute; inset: 0; background: repeating-conic-gradient(from 0deg at 50% 42%, var(--rush-pink) 0deg 9deg, var(--rush-pink-lo) 9deg 18deg); }
+.rush-rays-flip { position: absolute; inset: 0; background: repeating-conic-gradient(from 9deg at 50% 42%, var(--rush-pink) 0deg 9deg, var(--rush-pink-lo) 9deg 18deg); animation: rush-flip 0.5s steps(1, end) infinite; }
+@keyframes rush-flip { 0% { opacity: 1; } 50% { opacity: 0; } }
+@keyframes rush-spin { 100% { transform: rotate(360deg); } }
+/* RUSH, hopping a letter at a time, and the rest of the name under or over it */
+.rush-logo { display: flex; flex-direction: column; align-items: center; gap: 12px; margin: 6px 0 22px; }
+.rush-hop { animation: rush-hop 1.4s cubic-bezier(0.3, 0, 0.3, 1) infinite; }
+@keyframes rush-hop { 0%, 30%, 100% { transform: translateY(0); } 12% { transform: translateY(-10px); } 22% { transform: translateY(2px); } }
+/* a line of the card: a name, a dotted leader, a number */
+.rush-row { display: flex; align-items: center; align-self: stretch; gap: 10px; min-height: 34px; padding: 0 6px; }
+.rush-row-mid { justify-content: center; align-self: center; }
+.rush-lead { flex: 1; height: 2px; background: repeating-linear-gradient(90deg, var(--rush-purple) 0 2px, transparent 2px 6px); }
+.rush-rule { align-self: stretch; height: 2px; margin: 8px 6px 12px; background: var(--rush-purple-lo); }
+/* the time each stage took: its number and its seconds, three across */
+.rush-grid { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; align-self: stretch; gap: 8px 10px; padding: 0 6px; }
+.rush-cell { display: flex; align-items: center; gap: 6px; height: 14px; }
+/* A key: the arcade twin of Cube OS's button (a 2 line, a 3 lip, pressed 2 down). On a card it runs the card's width,
+   19 in from its edge all round (the line and the padding), so its corner is the card's 24 drawn in: never under half. */
+.rush-key {
+  position: relative; display: grid; place-items: center; align-self: stretch; box-sizing: border-box; height: 56px; margin: 18px 0 3px; padding: 0;
+  border: 2px solid var(--rush-ink); border-radius: 12px; cursor: pointer; pointer-events: auto; outline: none; appearance: none; -webkit-appearance: none;
+  box-shadow: inset 0 2px 0 var(--rush-white), 0 3px 0 var(--rush-ink), 0 8px 18px var(--rush-drop);
+  transition: transform 0.06s ease; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.rush-key:active { transform: translateY(2px); box-shadow: inset 0 2px 0 var(--rush-white), 0 1px 0 var(--rush-ink), 0 4px 10px var(--rush-drop); }
+.rush-key:focus-visible { outline: 2px solid var(--rush-white); outline-offset: 3px; }
+.rush-key-go { background: linear-gradient(var(--rush-lime-hi) 0 4px, var(--rush-lime) 4px 50%, var(--rush-lime-lo) 50% calc(100% - 6px), var(--rush-lime-side) calc(100% - 6px)); }
+.rush-key-ok { background: linear-gradient(var(--rush-ice-hi) 0 4px, var(--rush-ice) 4px 50%, var(--rush-ice-lo) 50% calc(100% - 6px), var(--rush-ice-side) calc(100% - 6px)); }
+.rush-wait .rush-key, .rush-leave .rush-key { pointer-events: none; }
+/* TIME'S UP!: it lands in the middle of the screen, then goes up to sit over the card: the same words, carried */
+.rush-crown { position: relative; flex: none; }
+.rush-crown-move { position: absolute; }
+
+/* Rush beaten: stars coming down the whole screen */
+.rush-rain { position: absolute; top: -40px; animation: rush-rain 2s linear infinite; }
+@keyframes rush-rain { 0% { transform: translateY(0) rotate(0deg); } 100% { transform: translateY(var(--rush-fall, 900px)) rotate(var(--rush-turn, 360deg)); } }
+
+/* Asked to keep still (opts.reduceMotion, or the system's own setting): things appear and go, with no travel and no flashing */
+.rush-root.rush-still *, .rush-root.rush-still { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) { .rush-root, .rush-root * { animation: none !important; transition: none !important; } }

@@ -102,7 +102,8 @@ matched; when they differ, Updatr is the newer and better-tested one.
      list at every frame (a lit row grows with it, padding on both sides),
      never full-size rows uncovered by a mask, which crops them.
    - Worked case: The Cubes' Master Mode box (`morph`, `spec`, `apply` and the
-     list's `pickFrame` in `lib/axis-cube/scene.js`): small beside the card,
+     list's `pickFrame` in `lib/axis-cube/scene.js` as it stood in `main` at
+     3.5.6, `af5a97e`; Master Mode left the tree on 4 Dec): small beside the card,
      big for the first-time card and each lesson's brief, narrowed by the
      list of lessons. In the keys' tour the list pushes nothing and shows at
      a fifth (its names at a tenth), so the box explaining it reads through.

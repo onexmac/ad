@@ -106,7 +106,8 @@
   spring, what it keeps is carried to its new place, the new lines flap in.
   Never a second element laid over it to fake the change. A neighbour that
   needs room pushes it and it gives up what no longer fits (playbook,
-  Principles 5; The Cubes' Master Mode box is the worked case).
+  Principles 5; The Cubes' Master Mode box is the worked case, kept in
+  `main` at 3.5.6, `af5a97e`, the last build with Master Mode).
 - **vvv** = vintage vignette viewport: the page as a rounded frame on a black
   screen, scrolling inside itself, black beyond (status bar, Safari's bar,
   corners, bounce). Use `components/vvv/Vvv.tsx`; how-to and don'ts in
@@ -152,9 +153,10 @@
     old names):
     `node scripts/axis-cube/artifact/build.mjs <out> a eva01|eva04`.
     Both open as the app does, on the ottoman with nothing up (no How to
-    Play, no high score). In eva01 a tap on the floor drops the next
-    puzzle; eva04 (the old eva02, parked with the CRT trial since 1 Dec,
-    shown only when Marcos asks) has every puzzle open.
+    Play, no high score), with every puzzle open. In eva01 the worn
+    cube on the floor is Rush Mode (4 Dec; Master Mode, which it was, left
+    the tree then); eva04 (the old eva02, parked with the CRT trial since
+    1 Dec) is shown only when Marcos asks.
 - **dogma** (Eva lingo; Central Dogma, where NERV keeps what matters): when
   Marcos writes dogma as an order (alone, or opening or closing a message)
   with a new rule, guideline, lesson or system to put in place, or about what

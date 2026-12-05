@@ -44,7 +44,8 @@ const js = await esbuild.build({
 });
 // the stylesheet, with the Cube OS font in it (the app serves it from public/; the artifact has no such path)
 const cubeOs = fs.readFileSync(path.join(ROOT, "public/kit/axis-cube/cube-os.otf")).toString("base64");
-const css = fs.readFileSync(path.join(ROOT, "app/(axis-cube)/kit/axis-cube/globals.css"), "utf8")
+// (and Rush Mode's own sheet after it, as the layout imports the two)
+const css = ["globals.css", "rush.css"].map((f) => fs.readFileSync(path.join(ROOT, "app/(axis-cube)/kit/axis-cube", f), "utf8")).join("\n")
   .replace('url("/kit/axis-cube/cube-os.otf")', `url("data:font/otf;base64,${cubeOs}")`);
 // the changelog goes into the page whole: the version shows at the bottom right, and a tap lists the changes. A lab is
 // a snippet, not the app (docs/changelog.md): it shows no version of its own. It carries the app's for Cube OS's menu,

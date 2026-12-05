@@ -6,6 +6,8 @@ export interface AxisSound {
   ready(waitForTouch?: boolean): void;
   /** Whether the audio's clock moves: a sound made now is heard now. */
   ticking(): boolean;
+  /** What Rush Mode's music and stings play through: the context once there is one, the two buses, the clock. */
+  rushKit(): import('./rush-sound').RushKit;
   select(): void;
   pick(puzzle?: string): void;
   drop(): void;

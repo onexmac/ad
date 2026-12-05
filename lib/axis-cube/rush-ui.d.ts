@@ -1,0 +1,56 @@
+/** A stage of a run, as lib/axis-cube/rush.js's stageAt() gives it: the interface reads only these. */
+export interface RushStage {
+  /** The stage's number, from 1: shown as STAGE 03. */
+  n: number;
+  /** What is announced between stages: 'ONE FACE!' | 'TWO FACES!' | 'THINK...'. */
+  say: string;
+  /** The HUD's small label, always: 'ONE FACE' | 'TWO FACES' | 'THREE FACES' | 'WHOLE CUBE'. */
+  goal: string;
+}
+
+/** How a run ended, as run.result() gives it. */
+export interface RushResult {
+  cleared: number;
+  bestStreak: number;
+  reached?: number;
+  beaten?: boolean;
+  elapsed?: number;
+  /** The time each stage took, in seconds; the one the clock ran out on is 'timeup'. */
+  log: Array<{ n: number; cube?: string; faces?: number; took: number; how: "clear" | "timeup" }>;
+  /** Whether this run is a record. Left out, it is one when it cleared more than the best the title card was told of. */
+  record?: boolean;
+}
+
+export interface RushUI {
+  /** The title card: RUSH MODE, the best run on this device (stages cleared, or null), a START key (onStart). */
+  title(o?: { best?: number | null }): void;
+  /** Between stages, the clock stopped: STAGE 03 and stage.say, big, while the cube mixes. */
+  intro(stage: RushStage): void;
+  /** START! (about 0.7 s, then gone); the HUD is live: clock, stage label, goal. */
+  go(stage: RushStage): void;
+  /** Every frame, with clockText(run.time). It writes to the page only when the text (or its colour) changes. */
+  clock(text: string, hurry?: boolean): void;
+  /** A stage made: the word of praise pops, TIME EXTENDED!, and "+20" flies to the clock. */
+  clear(o: { bonus: number; praise: string; streak: number }): void;
+  /** HURRY UP! once, the clock red and beating; off: back to calm. */
+  hurry(on: boolean): void;
+  /** TIME'S UP! and then the results card, with an OK key (onDone). */
+  over(result: RushResult): void;
+  /** YOU BEAT RUSH MODE!: the whole screen for about three seconds, then it lifts by itself. */
+  beat(): void;
+  /** Everything off, nothing left waiting. Any method shows it again. */
+  hide(): void;
+  /** Off, and everything it added to the page taken away. */
+  dispose(): void;
+  /** The one element it put in the host. */
+  readonly el: HTMLElement;
+}
+
+/**
+ * The 90s arcade HUD of Rush Mode, inside `host` (the app's frame, .axis). Words pass through `tr`; with
+ * `reduceMotion` things appear and go without travel or flashing. Only its keys take touches. Styles: rush.css.
+ */
+export function makeRushUI(
+  host: HTMLElement,
+  opts?: { tr?: (s: string) => string; reduceMotion?: boolean; onStart?: () => void; onDone?: () => void },
+): RushUI;
