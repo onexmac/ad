@@ -5,7 +5,7 @@
 //
 //   node scripts/hunny/artifact/build.mjs <outDir> [hunnyDir]
 //
-// What is published: hunny.html (as index.html), and everything in img/ and books/.
+// What is published: hunny.html (as index.html), book3d.js, and everything in img/ and books/.
 //
 // hunnyDir: a folder with hunny.md and miel.md (The Book of Hunny as it stands in Marcos's private repo, which may
 // be ahead of the copy in data/hunny/books/hunny). Without it the artifact leaves The Book of Hunny out.
@@ -23,6 +23,8 @@ const books = loadShelf(
   (id) => id !== "hunny" || !!hunnyDir,
 );
 
+// The books in depth (lib/hunny/book3d.ts, with three) are a file of their own beside the page, fetched once the
+// shelf is up, as the site's chunk is: the reader's `import("./book3d")` is left for the browser to make.
 const bundle = await esbuild.build({
   stdin: {
     contents: `import { mountHunny } from "./lib/hunny/reader.ts";\nmountHunny(document.getElementById("hunny"), window.HUNNY);`,
@@ -34,8 +36,12 @@ const bundle = await esbuild.build({
   format: "iife",
   target: "es2020",
   minify: true,
+  plugins: [{ name: "book3d", setup: (b) => b.onResolve({ filter: /^\.\/book3d$/ }, () => ({ path: "./book3d.js", external: true })) }],
 });
 const js = bundle.outputFiles[0].text;
+const deep = await esbuild.build({ entryPoints: [path.join(root, "lib/hunny/book3d.ts")], bundle: true, write: false, format: "esm", target: "es2020", minify: true });
+fs.mkdirSync(out, { recursive: true });
+fs.writeFileSync(path.join(out, "book3d.js"), deep.outputFiles[0].text);
 const css = fs.readFileSync(path.join(root, "app/(hunny)/kit/hunny/hunny.css"), "utf8");
 const layout = fs.readFileSync(path.join(root, "app/(hunny)/kit/hunny/layout.tsx"), "utf8");
 const fonts = /const FONTS =\s*"([^"]+)"/.exec(layout)[1];
@@ -65,7 +71,8 @@ for (const f of files) fs.writeFileSync(path.join(out, "books", f.name), f.body)
 const changelog = fs.readFileSync("app/(hunny)/kit/hunny/CHANGELOG.md", "utf8");
 const version = /^## (\d+\.\d+\.\d+) ·/m.exec(changelog)?.[1] ?? "";
 // the lab says it is the lab, beside the version, so it is never taken for the site
-const payload = JSON.stringify({ shelf, base: "img/", version: version && `${version} · eva01`, changelog }).replace(/</g, "\\u003c");
+// and its bench tools are on (the turntable: book3d.ts)
+const payload = JSON.stringify({ shelf, base: "img/", version: version && `${version} · eva01`, changelog, bench: true }).replace(/</g, "\\u003c");
 const html = `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000"><title>Hunny</title>
@@ -76,5 +83,6 @@ const html = `<!DOCTYPE html>
 <script>${js}</script>
 </body></html>`;
 fs.writeFileSync(path.join(out, "hunny.html"), html);
+console.log(path.join(out, "book3d.js"), (deep.outputFiles[0].text.length / 1024).toFixed(0) + " KB (fetched after the shelf is up)");
 console.log(path.join(out, "hunny.html"), (html.length / 1024).toFixed(0) + " KB,", used.size, "drawings,", books.map((b) => `${b.id}/${b.lang}`).join(" "));
 for (const f of files) console.log(" ", path.join(out, "books", f.name), (f.body.length / 1024).toFixed(0) + " KB");

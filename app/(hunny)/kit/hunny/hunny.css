@@ -121,7 +121,7 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 .hb-shade { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; z-index: 2; }
 /* the shelf keeps its own colours whatever the page's theme: everything in it reads them through the usual names */
 .hb-lib { --bg: var(--lib-panel); --ink: var(--lib-ink); --mute: var(--lib-mute); --line: var(--lib-line); --surf: var(--lib-key); --accent: var(--lib-ink);
-  overflow-y: auto; overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch; background: var(--lib-bg); color: var(--ink); scrollbar-width: none; }
+  overflow-y: auto; overflow-x: hidden; overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch; background: var(--lib-bg); color: var(--ink); scrollbar-width: none; }
 .hb-lib::-webkit-scrollbar, .hb-scroll::-webkit-scrollbar { display: none; }
 /* clip, not hidden (the frame too): focus on a key the dock has tucked below the edge must not scroll the reader up to it */
 .hb-read { background: var(--grain-img, none) 0 0 / var(--grain-size, 128px) repeat var(--bg); z-index: 3; box-shadow: -1px 0 0 rgba(0,0,0,.12); overflow: clip; }
@@ -312,6 +312,21 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 .lib-where b { font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
 .lib-prog { display: block; height: 2px; border-radius: 1px; background: var(--line); overflow: hidden; }
 .lib-prog i { display: block; height: 100%; width: 0; border-radius: 1px; background: var(--cloth); transition: width .6s ease; }
+/* THE BOOK, IN DEPTH (lib/hunny/book3d.ts; Marcos, 5 Dec: "For the books let's do a 3d render, honest to god 3d
+   render. Let me move it around."). Once three has come each book is rendered, and its picture lies on its card
+   (.b3), reaching past the book for its shadow and for the book as it turns: it fades in over the painted book, which
+   then goes (still laid out, since its plate is what is measured and read aloud). A book being turned is over its
+   neighbours. In flight its painted parts are carried unseen and it is drawn about the page (.b3-fly). The lab's
+   turntable is a sheet over the frame in the shelf's own ground. */
+.b3 { position: absolute; left: 0; top: 0; pointer-events: none; opacity: 0; transition: opacity .35s ease; }
+.lib-card.b3on > .b3 { opacity: 1; }
+.lib-card.b3on > .bk { opacity: 0; transition: opacity 0s .35s; }
+.lib-card.b3turn { z-index: 4; }
+.hb-lift.b3fly > .bk-lid { opacity: 0; }
+.b3-fly { position: absolute; left: 0; top: 0; pointer-events: none; }
+.b3-table { position: absolute; inset: 0; z-index: 30; touch-action: none; cursor: grab; }
+.b3-table::before { content: ""; position: absolute; inset: 0; background: var(--lib-bg); opacity: calc(var(--e, 0) * .92); }
+.b3-table canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 /* a book opening: its parts carried into the reader and seen in depth (reader.ts, "a book opens"). The reader's
    page is the book's top leaf, so the book is in two layers about it: the body under the page, the board over it */
 .hb-lift { position: absolute; inset: 0; z-index: 4; pointer-events: none; perspective: 1500px; perspective-origin: 50% 45%; }
