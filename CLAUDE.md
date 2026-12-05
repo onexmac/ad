@@ -151,12 +151,14 @@
     he names. Bench tools and a lab's own start stay behind.
   - The Cubes is the worked case (Side-B, then the Sidecar, were eva01's
     old names):
-    `node scripts/axis-cube/artifact/build.mjs <out> a eva01|eva04`.
-    Both open as the app does, on the ottoman with nothing up (no How to
+    `node scripts/axis-cube/artifact/build.mjs <out> a eva01|eva02|eva04`.
+    They open as the app does, on the ottoman with nothing up (no How to
     Play, no high score), with every puzzle open. In eva01 the worn
     cube on the floor is Rush Mode (4 Dec; Master Mode, which it was, left
-    the tree then); eva04 (the old eva02, parked with the CRT trial since
-    1 Dec) is shown only when Marcos asks.
+    the tree then); eva02 (5 Dec) is eva01 with Rush's cheat: a tap on
+    the cube, the next stage; on the dots, the one before. eva04 (the old
+    eva02, parked with the CRT trial since 1 Dec) is shown only when
+    Marcos asks.
 - **dogma** (Eva lingo; Central Dogma, where NERV keeps what matters): when
   Marcos writes dogma as an order (alone, or opening or closing a message)
   with a new rule, guideline, lesson or system to put in place, or about what

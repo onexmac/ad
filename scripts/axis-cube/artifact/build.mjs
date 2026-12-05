@@ -2,7 +2,7 @@
 // the app's own scene module and stylesheet, bundled with three.js.
 //
 //   npm i --no-save esbuild@0.24.2      (once per session)
-//   node scripts/axis-cube/artifact/build.mjs <outDir> [a|b|c] [eva01|eva04|amber]
+//   node scripts/axis-cube/artifact/build.mjs <outDir> [a|b|c] [eva01|eva02|eva04|amber]
 //
 // Then publish <outDir>/axis-cube.html with the files in <outDir>/tex/ (photo textures from public/).
 // The second argument picks the look (a analogue, the default; b brush; c classic) and, for b and c,
@@ -10,7 +10,8 @@
 // A third argument builds a lab, a version for trying something before it reaches the app (Eva lingo, in the repo's
 // CLAUDE.md): eva01 (once the Sidecar), the workshop with its bench, is axis-cube-eva01.html, "eva01"; eva04 (once the
 // Sidebar, then eva02; parked there on 1 Dec with the CRT trial, shown only when Marcos asks for it), played as the app
-// plays it (nothing kept, every puzzle open), is axis-cube-eva04.html, "eva04"; amber, the old high-score snippet in the
+// plays it (nothing kept, every puzzle open), is axis-cube-eva04.html, "eva04"; eva02 (5 Dec), eva01 with Rush's cheat
+// (a tap on the cube, the next stage; on the dots, the one before), is axis-cube-eva02.html, "eva02"; amber, the old high-score snippet in the
 // screen's amber, is axis-cube-amber.html, "Amber". The old names, sidecar and sidebar, still build the same labs.
 import fs from "node:fs";
 import path from "node:path";
@@ -24,12 +25,12 @@ fs.mkdirSync(path.join(OUT, "tex"), { recursive: true });
 const TEX = path.join(ROOT, "public/kit/axis-cube/tex");
 for (const f of fs.readdirSync(TEX)) if (f.endsWith(".jpg")) fs.copyFileSync(path.join(TEX, f), path.join(OUT, "tex", f));
 const LOOK = ["a", "b", "c"].includes(process.argv[3]) ? process.argv[3] : "a";
-const ALIAS = { eva01: "sidecar", eva04: "sidebar", sidecar: "sidecar", sidebar: "sidebar", amber: "amber" };   // the scene's own ids are still sidecar and sidebar
-if (process.argv[4] && !ALIAS[process.argv[4]]) { console.error(`no lab called ${process.argv[4]}: eva01, eva04 or amber`); process.exit(1); }
+const ALIAS = { eva01: "sidecar", eva02: "eva02", eva04: "sidebar", sidecar: "sidecar", sidebar: "sidebar", amber: "amber" };   // the scene's own ids are still sidecar and sidebar
+if (process.argv[4] && !ALIAS[process.argv[4]]) { console.error(`no lab called ${process.argv[4]}: eva01, eva02, eva04 or amber`); process.exit(1); }
 const LAB = ALIAS[process.argv[4]] || "";
-const EVA = { sidecar: "eva01", sidebar: "eva04", amber: "amber" }[LAB] || "";
+const EVA = { sidecar: "eva01", eva02: "eva02", sidebar: "eva04", amber: "amber" }[LAB] || "";
 const NAME = (LOOK === "a" ? "axis-cube" : `axis-cube-${LOOK}`) + (EVA ? `-${EVA}` : "") + ".html";
-const TITLE = LAB ? { sidebar: "eva04", sidecar: "eva01", amber: "Amber" }[LAB] : { a: "The Cubes", b: "The Cubes B", c: "The Cubes C" }[LOOK];
+const TITLE = LAB ? { sidebar: "eva04", sidecar: "eva01", eva02: "eva02", amber: "Amber" }[LAB] : { a: "The Cubes", b: "The Cubes B", c: "The Cubes C" }[LOOK];
 
 
 const js = await esbuild.build({

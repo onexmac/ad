@@ -72,6 +72,8 @@ export interface RushRun {
   made(): boolean;
   /** 'cleared' -> 'intro' on the next stage. */
   next(): boolean;
+  /** A bench's (eva02's cheat): in 'play', straight to stage j (0-based), forward or back; neither made nor lost. */
+  goto(j: number): boolean;
   /** Any state but 'over' -> 'over'. */
   quit(): boolean;
   result(): RushResult;
