@@ -538,7 +538,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     card.dataset.book = id;
     // (each face of it is its own plane: hunny.css, "THE BOOK")
     card.innerHTML = `<div class="bk"><i class="bk-sh"></i>
-      <div class="bk-body"><i class="bk-back"></i><i class="bk-back-r"></i><i class="bk-back-b"></i><i class="bk-pg-t"></i><i class="bk-pg-l"></i><i class="bk-pg-r"></i><i class="bk-pg-b"></i></div>
+      <div class="bk-body"><i class="bk-head"></i><i class="bk-back"></i><i class="bk-back-r"></i><i class="bk-back-b"></i><i class="bk-pg-t"></i><i class="bk-pg-l"></i><i class="bk-pg-r"></i><i class="bk-pg-b"></i></div>
       <div class="bk-leaf"><i class="bk-in"></i><i class="bk-bd-l"></i><i class="bk-bd-r"></i><i class="bk-bd-b"></i><div class="bk-cover"><div class="bk-plate"></div></div></div></div>
       <div class="lib-go"><div class="lib-where">&nbsp;</div><i class="lib-prog"><i></i></i></div>`;
     card.onclick = () => pick(id, card);
@@ -588,6 +588,8 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   function pick(id: string, card: HTMLElement) {
     if (ed(id)) {
       wanted = "";
+      // a book still lying in calf opens as itself
+      dueOut(card, false);
       return openBook(id, false, card);
     }
     haptic.select();
@@ -600,21 +602,76 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       if (now && shelf && !paneId && !opening && !logOpen) openBook(id, false, now);
     });
   }
-  /** A head has arrived. On the shelf its book takes its cloth and its stamping: the same book, never another laid
-   *  over it. The cloth crosses over and the stamping comes up (hunny.css, "A BOOK ARRIVES"). */
+  /** A head has arrived. On the shelf its book is bound (its cloth, its plate) but keeps lying in calf until it
+   *  arrives whole (`dueOut`). */
   function headIn(b: Book) {
     if (ed(b.id) === b) {
-      const card = lib.querySelector<HTMLElement>(`.lib-card.plain[data-book="${b.id}"]`);
+      const card = lib.querySelector<HTMLElement>(`.lib-card.plain:not(.due)[data-book="${b.id}"]`);
       if (card) {
-        card.classList.add("struck");
-        card.classList.remove("plain");
         bind(card, b);
-        fronts.lay(card, true);
-        window.setTimeout(() => card.classList.remove("struck"), 1200);
+        card.classList.add("due");
+        fronts.lay(card);
         if (!bringing) footNote();
       }
     }
     keptAgain(b);
+  }
+  // ---------- a book arrives whole ----------
+  // Marcos, 5 Dec: "Book placeholder stays until the book fully loads, right now the cover looks pixelated. Once it
+  // loads the book shakes in its place to have the new cover." It was struck as soon as its head came, before the
+  // stamping's own cuts and its drawing were in (so struck again as each came: the words moved, the drawing popped
+  // in), and then the book in depth faded in over the painted one, never quite the same. Now a book whose head is in
+  // stays in calf, `due`, until it is whole (cover.ts: the cuts are in, or will not come, and its drawing is in hand),
+  // and then changes once: where the books are drawn in depth, the rendered book takes over from the calf, with its
+  // own cloth and its stamping coming up (book3d.ts), and the painted face is made the same underneath it, unseen;
+  // where they are not (no WebGL 2, or the book in depth is late), the painted one is struck, the cloth crossing over
+  // and the stamping coming up (hunny.css, "A BOOK ARRIVES"). The same book, never another laid over it.
+  const LATE = 4000; // how long a whole book waits for its depth before it is painted
+  const lates = new Map<HTMLElement, number>();
+  function dueOut(card: HTMLElement, painted: boolean) {
+    clearTimeout(lates.get(card));
+    lates.delete(card);
+    if (!card.classList.contains("due")) return;
+    card.classList.remove("due", "plain");
+    card.classList.add("struck");
+    fronts.lay(card, painted);
+    window.setTimeout(() => card.classList.remove("struck"), 1200);
+  }
+  /** Will the books be drawn in depth? (until it is known they will not) */
+  let deepNone = false;
+  const deepComing = () => !deepNone;
+  cleanups.push(
+    fronts.watch(
+      (i) => {
+        const card = i.card;
+        if (!i.whole || !card.classList.contains("due") || lates.has(card)) return;
+        if (!deepComing()) return dueOut(card, true);
+        lates.set(
+          card,
+          window.setTimeout(() => dueOut(card, true), LATE),
+        );
+      },
+      () => {},
+    ),
+    () => lates.forEach((t) => clearTimeout(t)),
+  );
+  /** The book in depth has taken over this card: a due book is let out under it, unseen, once it is all there
+   *  (hunny.css: .b3 fades in over .35 s). */
+  function deepShown(card: HTMLElement) {
+    if (!card.classList.contains("due")) return;
+    clearTimeout(lates.get(card));
+    lates.set(
+      card,
+      window.setTimeout(() => dueOut(card, false), 400),
+    );
+  }
+  /** The books will not be drawn in depth: every book waiting for it is painted now, as it is whole. */
+  function noDeep() {
+    deepNone = true;
+    for (const card of lib.querySelectorAll<HTMLElement>(".lib-card.due")) {
+      if (lates.has(card)) dueOut(card, true);
+      else fronts.lay(card);
+    }
   }
   /** The shelf's books come one after another, in the order they lie: My bookshelf and the reader's other
    *  sections, then the library. With each head its cover's drawing is fetched (`bind`), then its first pages'.
@@ -4599,13 +4656,13 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     const seen = dock.dataset.at === "lib" && getComputedStyle(lib).visibility === "visible" && !opening;
     if (!seen) return void deepLater(400);
     inSight ||= performance.now();
-    if (lib.querySelector(".lib-card.plain") && performance.now() - inSight < 3000) return void deepLater(250);
+    if (lib.querySelector(".lib-card.plain:not(.due)") && performance.now() - inSight < 3000) return void deepLater(250);
     const go = () => {
       if (deepGone) return;
       import("./book3d")
         .then((m) => {
           if (deepGone) return;
-          deep = m.shelf3d({ frame, scroller: lib, fronts, bench: !!data.bench, start: data.start, can: () => shelf && !paneId && !opening && !logOpen });
+          deep = m.shelf3d({ frame, scroller: lib, fronts, bench: !!data.bench, start: data.start, can: () => shelf && !paneId && !opening && !logOpen, shown: deepShown, lost: noDeep });
           if (!deep) noDepth();
         })
         .catch(noDepth);
@@ -4616,6 +4673,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   }
   // Bookish says so when this device cannot draw the books in depth, since that is all it is for
   function noDepth() {
+    noDeep();
     if (!data.start || deepGone || frame.querySelector(".b3-none")) return;
     const p = document.createElement("p");
     p.className = "b3-none";

@@ -200,6 +200,9 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 @property --cloth { syntax: "<color>"; inherits: true; initial-value: #7d7468; }
 @property --cloth-hi { syntax: "<color>"; inherits: true; initial-value: #8f867a; }
 @property --cloth-lo { syntax: "<color>"; inherits: true; initial-value: #5c554c; }
+/* a book whose head is in still lies in calf until it is whole (reader.ts, "a book arrives whole": `due`): it is
+   bound already, so its own cloth is named on it, and the calf is kept here until it is let out */
+.lib-card.plain { --cloth: #6b4a33; --cloth-hi: #84603f; --cloth-lo: #432c1c; }
 .lib-card.plain .bk-plate, .lib-card.plain .lib-go { opacity: 0; }
 .lib-card.struck:not(.lifted) { transition: transform .5s cubic-bezier(.22, 1, .36, 1), --cloth .7s ease, --cloth-hi .7s ease, --cloth-lo .7s ease; }
 .lib-card.struck .bk-plate, .lib-card.struck .lib-go { transition: opacity .6s ease .2s; }
@@ -262,6 +265,11 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
   var(--leaves-y) 0 0 / 100% 100%,
   linear-gradient(to bottom, var(--edge-deep), var(--edge-dim) 42%, var(--edge-dim) 74%, var(--edge-deep)); }
 .bk-pg-t { inset: 0 var(--q) var(--q); transform: translateZ(calc(-1 * var(--b))); background: var(--edge); }
+/* the binding at the head: the cloth round the top of the block, standing a hair above the boards (as the book in
+   depth has it: book3d.ts, "spine", its crown), square at its ends, so it is seen in the notches the boards' round
+   top corners leave. It stays with the block when the board swings. A book rendered in depth lies over its painted
+   one with the same outline, so the one taking the other's place does not move. */
+.bk-head { left: 0; right: 0; top: -1px; height: 4px; transform: translateZ(calc(-1 * var(--b) - .5px)); background: linear-gradient(to bottom, var(--cloth-lo), var(--cloth-hi) 1px); }
 .lib-card, .hb-lift {
   --leaves-x: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='240' preserveAspectRatio='none' viewBox='0 0 14 120'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95 .012' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .16  0 0 0 0 .1  0 0 0 0 .03  0 0 0 1.5 -.5'/%3E%3C/filter%3E%3Crect width='14' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
   --leaves-y: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='28' preserveAspectRatio='none' viewBox='0 0 120 14'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .95' numOctaves='2' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 .16  0 0 0 0 .1  0 0 0 0 .03  0 0 0 1.5 -.5'/%3E%3C/filter%3E%3Crect width='120' height='14' filter='url(%23n)'/%3E%3C/svg%3E"); }

@@ -87,6 +87,10 @@ export type Shelf3DOpts = {
   can(): boolean; // whether a book may be turned or taken now
   bench?: boolean; // eva01: the turntable
   start?: string; // Bookish: this book goes up onto the turntable as soon as it is drawn, and a tap lifts a book there
+  /** A card now shows its book in depth (reader.ts lets a book still lying in calf out under it). */
+  shown?(card: HTMLElement): void;
+  /** The books are no longer drawn in depth (the context was lost): the painted ones are what there is. */
+  lost?(): void;
 };
 
 // ---------- the light ----------
@@ -514,6 +518,7 @@ type Book = {
   ps: Spring;
   turning: boolean;
   ready: boolean; // it has been drawn: its card shows it
+  arrive: boolean; // it has just arrived on the shelf: its stamping comes up slowly, as a struck book's does
   away: boolean; // it is in flight or on the turntable: its card does not show it
 };
 
@@ -734,6 +739,7 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
       ps: null as unknown as Spring,
       turning: false,
       ready: false,
+      arrive: false,
       away: false,
     };
     b.ys = new Spring(0, (v) => ((b.yaw = v), need(b)));
@@ -840,7 +846,10 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
       b.card = i.card;
       // the book's one canvas goes with it to its new card, showing what it showed
       i.card.appendChild(b.view);
-      if (b.ready && !lost) i.card.classList.add("b3on");
+      if (b.ready && !lost) {
+        i.card.classList.add("b3on");
+        o.shown?.(i.card);
+      }
     }
     b.info = i;
     jobs.set(b, (jobs.get(b) ?? false) || struck);
@@ -912,10 +921,11 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
       }
       if (b.dipAt) {
         const to = dipped ? 0 : 1;
-        const t = (now - b.dipAt) / (b.dipFrom === 0 && to === 1 && b.crossAt ? 600 : 160);
+        const t = (now - b.dipAt) / (b.dipFrom === 0 && to === 1 && (b.crossAt || b.arrive) ? 600 : 160);
         b.stampUp = t <= 0 ? b.dipFrom : b.dipFrom + (to - b.dipFrom) * ease(t);
         if (t >= 1) {
           b.dipAt = 0;
+          b.arrive = false;
           b.stampUp = to;
         } else more = true;
         dirty.add(b);
@@ -1265,12 +1275,24 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
       }
       sh = { rt, at: new Matrix4().makeTranslation(W / 2, -H / 2, z).multiply(new Matrix4().makeScale(W, H, 1)), o: 1 };
     }
+    // a book is shown in depth only as it is to stay: not in calf, and with nothing still to come on its cover
+    // (cover.ts, `whole`). Until then the painted calf is what lies there (reader.ts, "a book arrives whole").
+    const takes = !b.ready && !i.plain && i.whole;
+    // the rendered book takes over from the painted one in the same pose (hunny.css: the one fades in, then the
+    // other goes). One that was still lying in calf has just arrived: its cloth comes in over the calf, and its
+    // stamping comes up a moment after, as a painted book's does when it is struck
+    if (takes && card.classList.contains("due") && !quiet()) {
+      b.arrive = true;
+      b.dipFrom = 0;
+      b.stampUp = 0;
+      b.dipAt = performance.now() + 250;
+    }
     render(b, b.pen, W, H, k, proj, model, "all", sh);
-    if (!b.ready) {
+    if (takes) {
       b.ready = true;
-      // the rendered book takes over from the painted one in the same pose (hunny.css: the one fades in, then the
-      // other goes)
+      if (b.arrive) need(b);
       card.classList.add("b3on");
+      o.shown?.(card);
       // Bookish's own start: the book it is about goes straight up onto the turntable
       if (o.start && !started && card.dataset.book === o.start) {
         started = true;
@@ -1716,6 +1738,7 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
     lost = true;
     // the painted books are under them, as they were
     for (const b of books.values()) b.card?.classList.remove("b3on");
+    o.lost?.();
   };
   glc.addEventListener("webglcontextlost", onLost);
   const unwatch = o.fronts.watch(onCover, onDip);
