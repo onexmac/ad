@@ -36,7 +36,7 @@ import { GRAIN, grainTile } from "./grain";
 // `bench`: the lab's (eva01) bench tools are on (the turntable, book3d.ts); never on the site
 // `start`: Bookish, a lab page of its own: this book goes up onto the turntable once it is drawn in depth
 // `replay`: eva02's own start: a tap on the shelf away from any book lets the books on screen arrive again
-export type HunnyData = { shelf: ShelfBook[]; base: string; fonts?: string; keep?: boolean; version?: string; changelog?: string; logUrl?: string; paceUrl?: string; bench?: boolean; start?: string; replay?: boolean };
+export type HunnyData = { shelf: ShelfBook[]; base: string; fonts?: string; keep?: boolean; version?: string; changelog?: string; logUrl?: string; paceUrl?: string; bench?: boolean; start?: string; replay?: boolean; place?: Record<string, { u: string; i: number }> };
 
 type FaceId = "news" | "garamond" | "literata" | "inter";
 type ThemeId = "paper" | "hunny" | "wood" | "night";
@@ -340,6 +340,10 @@ function switcher(on: boolean, label: string, change: (on: boolean) => void, cls
 
 export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   const store = loadStore();
+  // a lab's own start (eva01, eva02): a book that has no place yet lies open where the thing being checked shows, so
+  // its first opening passes its pages (Marcos, 5 Dec: "You didn't do the multiple page flip when the book is
+  // halfway": a fresh lab had kept no place, and a book with none opens at its start)
+  for (const [id, at] of Object.entries(data.place ?? {})) if (!store.pos[id]) store.pos[id] = { u: at.u, i: at.i, f: 0 };
   let saveT = 0;
   const save = () => {
     clearTimeout(saveT);
@@ -542,7 +546,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     card.innerHTML = `<div class="bk"><i class="bk-sh"></i>
       <div class="bk-body"><i class="bk-head"></i><i class="bk-back"></i><i class="bk-back-r"></i><i class="bk-back-b"></i><i class="bk-pg-t"></i><i class="bk-pg-l"></i><i class="bk-pg-r"></i><i class="bk-pg-b"></i></div>
       <div class="bk-leaf"><i class="bk-in"></i><i class="bk-bd-l"></i><i class="bk-bd-r"></i><i class="bk-bd-b"></i><div class="bk-cover"><div class="bk-plate"></div></div></div></div>
-      <div class="lib-go"><div class="lib-where">&nbsp;</div><i class="lib-prog"><i></i></i></div>`;
+      <div class="lib-go"><div class="lib-book">&nbsp;</div><div class="lib-where">&nbsp;</div><i class="lib-prog"><i></i></i></div>`;
     card.onclick = () => pick(id, card);
     const b = ed(id);
     if (b) bind(card, b);
@@ -580,6 +584,11 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
         <h2 class="lib-title">${b.title}</h2>
         ${b.subtitle ? `<i class="lib-orn"></i><p class="lib-sub">${b.subtitle}</p>` : ""}
         <div class="lib-by">${b.author} · ${b.year}</div>`;
+    // under the book its name, in its edition's language, and then your place in it (Marcos, 5 Dec: "Name of the book
+    // has to be below the book then progress")
+    const name = card.querySelector<HTMLElement>(".lib-book")!;
+    name.textContent = b.title;
+    name.lang = b.lang;
     card.querySelector(".lib-where")!.innerHTML = u ? `<b>${Math.round((ui / b.units.length) * 100)}%</b> ${u.kicker || u.title}` : vol;
     card.querySelector<HTMLElement>(".lib-prog i")!.style.width = `${u ? ((ui + 0.5) / b.units.length) * 100 : 0}%`;
     drawInks(card);

@@ -6,6 +6,8 @@
 //   node scripts/hunny/artifact/build.mjs <outDir> [hunnyDir] [bookish|eva02]
 //
 // Without a lab named it is eva01, the workshop, with its bench tools on (the turntable).
+// eva01 and eva02 start with The Book of Hunny open halfway, at Chapter Nine, where it has no place yet, so its first
+// opening passes its pages (reader.ts, `place`).
 // bookish: Bookish, a lab page of its own for the books in depth: the same build, titled Bookish, opening with The
 // Book of Hunny up on the turntable (a tap on a shelf book lifts it there instead of opening it).
 // eva02: the next release, played as the app plays it (no bench tools), with its own start: a tap on the shelf away
@@ -86,7 +88,7 @@ const version = /^## (\d+\.\d+\.\d+) ·/m.exec(changelog)?.[1] ?? "";
 // the lab says it is the lab, beside the version, so it is never taken for the site
 // and its bench tools are on (the turntable: book3d.ts)
 const labName = { eva01: "eva01", bookish: "Bookish", eva02: "eva02" }[lab];
-const payload = JSON.stringify({ shelf, base: "img/", fonts: "fonts/", version: version && `${version} · ${labName}`, changelog, bench: lab !== "eva02", ...(bookish ? { start: "hunny" } : {}), ...(lab === "eva02" ? { replay: true } : {}) }).replace(/</g, "\\u003c");
+const payload = JSON.stringify({ shelf, base: "img/", fonts: "fonts/", version: version && `${version} · ${labName}`, changelog, bench: lab !== "eva02", ...(bookish ? { start: "hunny" } : {}), ...(lab === "eva02" ? { replay: true } : {}), ...(bookish ? {} : { place: { hunny: { u: "c9", i: 3 } } }) }).replace(/</g, "\\u003c");
 const html = `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000"><title>${bookish ? "Bookish" : lab === "eva02" ? "Hunny eva02" : "Hunny"}</title>
