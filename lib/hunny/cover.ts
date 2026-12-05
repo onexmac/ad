@@ -18,8 +18,8 @@
 
 import { picture, pictureNow } from "./pictures";
 
-type RGB = [number, number, number];
-type Binding = { key: string; leather: boolean; cloth: RGB; hi: RGB; lo: RGB; foil: RGB; foilHi: RGB; foilLo: RGB };
+export type RGB = [number, number, number];
+export type Binding = { key: string; leather: boolean; cloth: RGB; hi: RGB; lo: RGB; foil: RGB; foilHi: RGB; foilLo: RGB; edge: RGB; edgeLo: RGB; edgeDim: RGB; edgeDeep: RGB };
 
 /** What is stamped on a cover, in the cover's own px: glyphs (each where the page laid it), ruled boxes, the
  *  drawing, the ornament. `a`: how much foil (a fine rule takes less). */
@@ -31,7 +31,7 @@ type Op =
 
 /** The ground a cover is painted on: its heights (the weave, the hinge, the edges) and how each pixel takes the
  *  dye. Made once for a size and a material. */
-type Ground = { W: number; H: number; h: Float32Array; tint: Float32Array };
+export type Ground = { W: number; H: number; h: Float32Array; tint: Float32Array };
 
 type Face = {
   id: string;
@@ -51,6 +51,9 @@ type Face = {
   dipAt: number; // when the stamping began to dip or come back (0: not)
   dipFrom: number;
   tries: number;
+  ops: Op[] | null; // what is stamped on it, as last measured
+  b: Binding | null;
+  r: number; // its foot corners' radius
 };
 
 // the light: from the upper left, and above (x right, y down, z toward the reader)
@@ -527,12 +530,35 @@ function maskOf(ops: Op[], W: number, H: number, s: number): { data: Uint8Clampe
 }
 
 // ---------- the covers on the shelf ----------
+/** A cover as the book in depth takes it (book3d.ts): its size, its binding's colours (the stylesheet's, 0 to 255)
+ *  and the two maps it is made from, at any scale: the ground's heights and dye, and where the foil is. The maps
+ *  are made here, where the page's layout and its drawings are. */
+export type CoverInfo = {
+  id: string;
+  card: HTMLElement;
+  w: number;
+  h: number;
+  r: number; // the foot corners' radius
+  plain: boolean; // lying in calf until its book arrives
+  leather: boolean;
+  binding: string; // "<cloth>|<foil>", as the book names them
+  colors: Pick<Binding, "cloth" | "hi" | "lo" | "foil" | "foilHi" | "foilLo" | "edge" | "edgeLo" | "edgeDim" | "edgeDeep">;
+  key: string; // changes whenever the size, the binding or the stamping does
+  /** The ground at `s` px of map to a px of cover (cached; shared with the painting at the same scale). */
+  ground(s: number): Ground;
+  /** Where the foil is, one byte a px at `s` (the alpha of an RGBA mask), or nothing where nothing is stamped. */
+  stamp(s: number): Uint8ClampedArray | null;
+};
+
 export type Covers = {
   /** This card's cover is to be painted (it was made, or its book has arrived: `struck`, the cloth crosses over
    *  and the stamping comes up). */
   lay(card: HTMLElement, struck?: boolean): void;
   /** The stamping dips (the shelf is changing language) and comes back. */
   dip(on: boolean): void;
+  /** Hear of every cover as it is laid or changes (`struck`: its book has just arrived), and of the dip. What is on
+   *  the shelf already is told at once. Says how to stop. */
+  watch(cover: (f: CoverInfo, struck: boolean) => void, dip: (on: boolean) => void): () => void;
   drop(): void;
 };
 
@@ -545,6 +571,35 @@ export function covers(root: HTMLElement): Covers {
   let dipped = false;
   let raf = 0;
   let dead = false;
+  const watchers = new Set<{ cover: (f: CoverInfo, struck: boolean) => void; dip: (on: boolean) => void }>();
+  /** What the book in depth is told of a face. */
+  function infoOf(f: Face): CoverInfo | null {
+    const card = f.card;
+    const b = f.b;
+    if (!card || !b || !f.w) return null;
+    const plain = card.classList.contains("plain");
+    const { w, h, r } = f;
+    const ops = plain ? null : f.ops;
+    return {
+      id: f.id,
+      card,
+      w,
+      h,
+      r,
+      plain,
+      leather: b.leather,
+      binding: b.key,
+      colors: b,
+      key: `${w.toFixed(2)}x${h.toFixed(2)}|${b.key}|${plain ? "plain" : f.key}`,
+      ground: (s) => groundOf(w, h, s, b.leather, r),
+      stamp: (s) => (ops && ops.length ? (maskOf(ops, Math.round(w * s), Math.round(h * s), s)?.data ?? null) : null),
+    };
+  }
+  function tell(f: Face, struck: boolean) {
+    if (!watchers.size) return;
+    const i = infoOf(f);
+    if (i) for (const w of watchers) w.cover(i, struck);
+  }
   const scale = () => clamp(Math.round(window.devicePixelRatio || 1), 2, 3);
 
   // the binder's colours are the stylesheet's: a swatch that wears the cloth and the foil, and is asked
@@ -564,7 +619,20 @@ export function covers(root: HTMLElement): Covers {
       swatch.style.color = `var(${name})`;
       return rgbOf(getComputedStyle(swatch).color);
     };
-    b = { key, leather: cloth === "calf", cloth: read("--cloth"), hi: read("--cloth-hi"), lo: read("--cloth-lo"), foil: read("--foil"), foilHi: read("--foil-hi"), foilLo: read("--foil-lo") };
+    b = {
+      key,
+      leather: cloth === "calf",
+      cloth: read("--cloth"),
+      hi: read("--cloth-hi"),
+      lo: read("--cloth-lo"),
+      foil: read("--foil"),
+      foilHi: read("--foil-hi"),
+      foilLo: read("--foil-lo"),
+      edge: read("--edge"),
+      edgeLo: read("--edge-lo"),
+      edgeDim: read("--edge-dim"),
+      edgeDeep: read("--edge-deep"),
+    };
     bindings.set(key, b);
     return b;
   }
@@ -707,6 +775,9 @@ export function covers(root: HTMLElement): Covers {
     const cross = struck && !!was && !sized && was !== plain.canvas;
     f.w = w;
     f.h = h;
+    f.r = r;
+    f.b = b;
+    if (ops || isPlain) f.ops = ops;
     f.bound = b.key;
     f.key = key;
     f.plain = plain.canvas;
@@ -734,6 +805,7 @@ export function covers(root: HTMLElement): Covers {
     }
     show(f);
     if (!moving(f) && f.ks === 1) f.full = null;
+    tell(f, struck);
   }
 
   const ro =
@@ -771,7 +843,7 @@ export function covers(root: HTMLElement): Covers {
         const canvas = document.createElement("canvas");
         canvas.className = "bk-face";
         canvas.setAttribute("aria-hidden", "true");
-        f = { id, canvas, card: null, cover: null, w: 0, h: 0, bound: "", key: "", from: null, plain: null, full: null, kc: 1, ks: 0, at: 0, dipAt: 0, dipFrom: 0, tries: 0 };
+        f = { id, canvas, card: null, cover: null, w: 0, h: 0, bound: "", key: "", from: null, plain: null, full: null, kc: 1, ks: 0, at: 0, dipAt: 0, dipFrom: 0, tries: 0, ops: null, b: null, r: 0 };
         faces.set(id, f);
       }
       if (f.cover !== cover) {
@@ -798,10 +870,12 @@ export function covers(root: HTMLElement): Covers {
       f.card = card;
       if (cover.isConnected) paint(f, struck);
       else if (!ro) requestAnimationFrame(() => paint(f!, struck));
+      tell(f, struck);
     },
     dip(on) {
       if (dipped === on) return;
       dipped = on;
+      for (const w of watchers) w.dip(on);
       const now = performance.now();
       for (const f of faces.values()) {
         if (!f.cover?.isConnected || !f.plain || f.card?.classList.contains("plain")) continue;
@@ -815,8 +889,19 @@ export function covers(root: HTMLElement): Covers {
       }
       run();
     },
+    watch(cover, dip) {
+      const w = { cover, dip };
+      watchers.add(w);
+      if (dipped) dip(true);
+      for (const f of faces.values()) {
+        const i = f.cover?.isConnected ? infoOf(f) : null;
+        if (i) cover(i, false);
+      }
+      return () => void watchers.delete(w);
+    },
     drop() {
       dead = true;
+      watchers.clear();
       cancelAnimationFrame(raf);
       ro?.disconnect();
       document.fonts?.removeEventListener?.("loadingdone", onFonts);

@@ -22,6 +22,7 @@ import { renderQuote } from "./quote";
 import { foldAt, foldY, PageCurl, pulled, rgb, solveU, type Paper } from "./curl";
 import { paintPage, picturesReady, preloadPictures, warmPictures } from "./snap";
 import { covers } from "./cover";
+import type { Flight, Shelf3D } from "./book3d";
 import { ahead, hold, inHand, keepOnDevice, onlyDecoded, onlyOnDevice, text } from "./pictures";
 import { GRAIN, grainTile } from "./grain";
 
@@ -31,7 +32,8 @@ import { GRAIN, grainTile } from "./grain";
  *  fetched is kept on the device too (pictures.ts); without it, as in an artifact, in hand only.
  *  `changelog` rides in the page in an artifact; on the site it is fetched from `logUrl` when the list is opened.
  *  `paceUrl` is where reading speeds are sent (pace/route.ts); without it, as in an artifact, they stay on the device. */
-export type HunnyData = { shelf: ShelfBook[]; base: string; keep?: boolean; version?: string; changelog?: string; logUrl?: string; paceUrl?: string };
+// `bench`: the lab's (eva01) bench tools are on (the turntable, book3d.ts); never on the site
+export type HunnyData = { shelf: ShelfBook[]; base: string; keep?: boolean; version?: string; changelog?: string; logUrl?: string; paceUrl?: string; bench?: boolean };
 
 type FaceId = "news" | "garamond" | "literata" | "inter";
 type ThemeId = "paper" | "hunny" | "wood" | "night";
@@ -473,6 +475,8 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   // the books' covers, painted (cover.ts): one canvas a book, lit as one surface, its stamping in the cloth
   const fronts = covers(root);
   cleanups.push(fronts.drop);
+  // the books in depth (book3d.ts), once they have come: see "the books in depth", at the start
+  let deep: Shelf3D | null = null;
 
   // ---------- toast ----------
   const toastY = new Spring(-80, (y) => (toast.style.transform = `translate(-50%, ${y}px)`));
@@ -896,7 +900,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   let opening = false;
   let relayLater = false;
   const DEPTH = 1500; // .hb-lift's perspective, which the page is given by hand: it is not in that layer
-  let op: { x: number; y: number; w: number; h: number; W: number; H: number; lids: HTMLElement[]; leaf: HTMLElement } | null = null;
+  let op: { x: number; y: number; w: number; h: number; W: number; H: number; lids: HTMLElement[]; leaf: HTMLElement; fl: Flight | null } | null = null;
   const openS = new Spring(0, (k) => {
     const o = op;
     if (!o) return;
@@ -941,6 +945,8 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     lid.style.setProperty("--dim", Math.sin(rad).toFixed(3));
     lid.style.setProperty("--cast", (Math.max(0, Math.cos(rad)) * clamp(deg / 6, 0, 1)).toFixed(3));
     lid.style.setProperty("--reach", Math.max(0.05, Math.cos(rad)).toFixed(3));
+    // the book in depth, where its parts would be (book3d.ts): the same pose, drawn about the page
+    o.fl?.frame({ e, x, y, w, h: hh, ow: o.w, oh: o.h, W: o.W, H: o.H, tip, lay, deg });
   });
   /** Take a card's book up off the shelf into the two layers it is carried in, about the page: its body under,
    *  its front board over. Says how to put it back, or nothing where it cannot be taken. */
@@ -967,7 +973,10 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     };
     const lids = [lidOf(liftUnder, body), lidOf(lift, h("i", "bk-cast"), leaf)];
     bk.classList.add("up");
-    op = { x: r.left - fr.left, y: r.top - fr.top, w: r.width, h: r.height, W: fr.width, H: fr.height, lids, leaf };
+    // a book rendered in depth is carried rendered: its painted parts go along unseen (hunny.css `.hb-lift.b3fly`)
+    const fl = deep?.fly(cardEl, liftUnder, lift) ?? null;
+    if (fl) for (const l of [liftUnder, lift]) l.classList.add("b3fly");
+    op = { x: r.left - fr.left, y: r.top - fr.top, w: r.width, h: r.height, W: fr.width, H: fr.height, lids, leaf, fl };
     read.style.transformOrigin = "0 0";
     read.style.visibility = "visible";
     return () => {
@@ -975,6 +984,8 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       bk.classList.remove("up");
       leaf.style.transform = "";
       for (const lid of lids) lid.remove();
+      fl?.end();
+      for (const l of [liftUnder, lift]) l.classList.remove("b3fly");
       op = null;
       read.style.transformOrigin = read.style.clipPath = gauge.style.opacity = "";
     };
@@ -4532,6 +4543,43 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       start(b);
     });
   }
+
+  // ---------- the books in depth ----------
+  // Marcos, 5 Dec: "For the books let's do a 3d render, honest to god 3d render. Let me move it around." The
+  // renderer and three are a chunk of their own (book3d.ts): the painted covers show first, and each book in depth
+  // takes over from its painted one in the same pose. It is sent for once the shelf is in sight and its books have
+  // arrived (or 3 s after it came into sight, for a book that cannot be had), in a quiet moment: never while a book
+  // left open is being brought back, nor while the books are coming. Where there is no WebGL 2 the painted books stay.
+  let deepGone = false;
+  let deepT = 0;
+  let inSight = 0;
+  const deepLater = (ms: number) => (deepT = window.setTimeout(deepWhen, ms));
+  function deepWhen() {
+    if (deepGone) return;
+    const seen = dock.dataset.at === "lib" && getComputedStyle(lib).visibility === "visible" && !opening;
+    if (!seen) return void deepLater(400);
+    inSight ||= performance.now();
+    if (lib.querySelector(".lib-card.plain") && performance.now() - inSight < 3000) return void deepLater(250);
+    const go = () => {
+      if (deepGone) return;
+      import("./book3d")
+        .then((m) => {
+          if (deepGone) return;
+          deep = m.shelf3d({ frame, scroller: lib, fronts, bench: !!data.bench, can: () => shelf && !paneId && !opening && !logOpen });
+        })
+        .catch(() => {});
+    };
+    const idle = (window as Window & { requestIdleCallback?: (f: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
+    if (idle) idle(go, { timeout: 800 });
+    else deepT = window.setTimeout(go, 200);
+  }
+  deepLater(150);
+  cleanups.push(() => {
+    deepGone = true;
+    clearTimeout(deepT);
+    deep?.drop();
+    deep = null;
+  });
 
   return () => {
     savePos();
