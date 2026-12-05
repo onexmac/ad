@@ -10,7 +10,7 @@ export function Reader({ shelf, version }: { shelf: ShelfBook[]; version: string
   useEffect(() => {
     if (!ref.current) return;
     // (every address the site gives carries its file's version: the books and the drawings are kept on the device)
-    return mountHunny(ref.current, { shelf, base: "/kit/hunny/img/", keep: true, version, logUrl: "/kit/hunny/changelog", paceUrl: "/kit/hunny/pace" });
+    return mountHunny(ref.current, { shelf, base: "/kit/hunny/img/", fonts: "/kit/hunny/fonts/", keep: true, version, logUrl: "/kit/hunny/changelog", paceUrl: "/kit/hunny/pace" });
   }, [shelf, version]);
   return <div ref={ref} />;
 }

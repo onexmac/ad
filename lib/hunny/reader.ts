@@ -34,7 +34,7 @@ import { GRAIN, grainTile } from "./grain";
  *  `paceUrl` is where reading speeds are sent (pace/route.ts); without it, as in an artifact, they stay on the device. */
 // `bench`: the lab's (eva01) bench tools are on (the turntable, book3d.ts); never on the site
 // `start`: Bookish, a lab page of its own: this book goes up onto the turntable once it is drawn in depth
-export type HunnyData = { shelf: ShelfBook[]; base: string; keep?: boolean; version?: string; changelog?: string; logUrl?: string; paceUrl?: string; bench?: boolean; start?: string };
+export type HunnyData = { shelf: ShelfBook[]; base: string; fonts?: string; keep?: boolean; version?: string; changelog?: string; logUrl?: string; paceUrl?: string; bench?: boolean; start?: string };
 
 type FaceId = "news" | "garamond" | "literata" | "inter";
 type ThemeId = "paper" | "hunny" | "wood" | "night";
@@ -474,7 +474,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   const W = () => frame.clientWidth;
   const stillPlease = () => !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
   // the books' covers, painted (cover.ts): one canvas a book, lit as one surface, its stamping in the cloth
-  const fronts = covers(root);
+  const fronts = covers(root, data.fonts);
   cleanups.push(fronts.drop);
   // the books in depth (book3d.ts), once they have come: see "the books in depth", at the start
   let deep: Shelf3D | null = null;

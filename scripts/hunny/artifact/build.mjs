@@ -8,7 +8,7 @@
 // bookish: Bookish, a lab page of its own for the books in depth: the same build, titled Bookish, opening with The
 // Book of Hunny up on the turntable (a tap on a shelf book lifts it there instead of opening it).
 //
-// What is published: hunny.html (as index.html), book3d.js, and everything in img/ and books/.
+// What is published: hunny.html (as index.html), book3d.js, and everything in img/, books/ and fonts/.
 //
 // hunnyDir: a folder with hunny.md and miel.md (The Book of Hunny as it stands in Marcos's private repo, which may
 // be ahead of the copy in data/hunny/books/hunny). Without it the artifact leaves The Book of Hunny out.
@@ -63,6 +63,11 @@ for (const s of used) {
   fs.copyFileSync(path.join(root, "public/kit/hunny/img", `${s}.webp`), to);
 }
 
+// the cuts the covers' stamping is struck from (lib/hunny/cover.ts, "the type the stamping is struck from")
+fs.rmSync(path.join(out, "fonts"), { recursive: true, force: true });
+fs.mkdirSync(path.join(out, "fonts"), { recursive: true });
+for (const f of fs.readdirSync(path.join(root, "public/kit/hunny/fonts"))) fs.copyFileSync(path.join(root, "public/kit/hunny/fonts", f), path.join(out, "fonts", f));
+
 // the books in parts, with their popular quotes placed in them as the site places them. An artifact's files have
 // no version in their addresses (so no stamps for the drawings either): the reader asks each time whether a part
 // has changed, and keeps nothing on the device.
@@ -76,7 +81,7 @@ const changelog = fs.readFileSync("app/(hunny)/kit/hunny/CHANGELOG.md", "utf8");
 const version = /^## (\d+\.\d+\.\d+) ·/m.exec(changelog)?.[1] ?? "";
 // the lab says it is the lab, beside the version, so it is never taken for the site
 // and its bench tools are on (the turntable: book3d.ts)
-const payload = JSON.stringify({ shelf, base: "img/", version: version && `${version} · ${bookish ? "Bookish" : "eva01"}`, changelog, bench: true, ...(bookish ? { start: "hunny" } : {}) }).replace(/</g, "\\u003c");
+const payload = JSON.stringify({ shelf, base: "img/", fonts: "fonts/", version: version && `${version} · ${bookish ? "Bookish" : "eva01"}`, changelog, bench: true, ...(bookish ? { start: "hunny" } : {}) }).replace(/</g, "\\u003c");
 const html = `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000"><title>${bookish ? "Bookish" : "Hunny"}</title>

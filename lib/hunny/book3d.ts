@@ -499,7 +499,7 @@ type Book = {
   was: Bind | null; // the one it is crossing from
   stampKey: string;
   stampTex: DataTexture | null;
-  stampAt: number; // px of foil map to a px of cover: MAP on the shelf, finer on the turntable (`fine`)
+  stampAt: number; // px of foil map to a px of cover: SHELF on the shelf, finer on the turntable
   crossAt: number;
   dipAt: number;
   dipFrom: number;
@@ -533,7 +533,10 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
   renderer.setClearColor(0x000000, 0);
   renderer.autoClear = false;
   const quiet = () => !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-  const K = () => Math.min(2, window.devicePixelRatio || 1);
+  // drawn at the screen's own density, a phone's 3× too (Marcos, 5 Dec: "The text in the book still doesn't look
+  // sharp": at 2× and stretched to 3× it was soft), and the stamping from a map of two texels to each of its pixels
+  const K = () => Math.min(3, window.devicePixelRatio || 1);
+  const SHELF = () => Math.min(6, Math.max(MAP, Math.ceil(2 * K())));
 
   const scene = new Scene();
   const tune = TUNE;
@@ -711,7 +714,7 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
       was: null,
       stampKey: "",
       stampTex: null,
-      stampAt: MAP,
+      stampAt: SHELF(),
       crossAt: 0,
       dipAt: 0,
       dipFrom: 0,
@@ -1338,15 +1341,15 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
     el.appendChild(cv);
     o.frame.appendChild(el);
     // the turntable is drawn at the screen's own density (a phone's 3×), and its stamping from a map as fine as the
-    // book is large there (Marcos, 5 Dec: "can we improve the quality of the text? It looks choppy"): a texel of
-    // foil to about a pixel and a half of screen at its first size, so the letters' edges are drawn, not blown up
+    // book is large there (Marcos, 5 Dec: "can we improve the quality of the text? It looks choppy"): two texels
+    // of foil to a pixel of screen at its first size, so the letters' edges are drawn, not blown up
     const k = Math.min(3, window.devicePixelRatio || 1);
     cv.width = Math.round(fr.width * k);
     cv.height = Math.round(fr.height * k);
     if (b.info) {
       const i = b.info;
       const big = Math.min((fr.width * 0.66) / i.w, (fr.height * 0.52) / i.h);
-      stampOf(b, i, Math.max(MAP, Math.min(10, Math.ceil(big * k * 1.6), Math.floor(4096 / Math.max(i.w, i.h)))));
+      stampOf(b, i, Math.max(MAP, Math.min(10, Math.ceil(big * k * 2), Math.floor(4096 / Math.max(i.w, i.h)))));
     }
     b.away = true;
     b.view.style.visibility = "hidden";
@@ -1408,7 +1411,7 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
       if (tb.es.moving) return;
       tb.el.remove();
       // back on the shelf its stamping is drawn from the shelf's map again
-      if (tb.b.info) stampOf(tb.b, tb.b.info, MAP);
+      if (tb.b.info) stampOf(tb.b, tb.b.info, SHELF());
       tb.b.away = false;
       tb.b.view.style.visibility = "";
       table = null;

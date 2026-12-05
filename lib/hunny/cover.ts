@@ -24,7 +24,7 @@ export type Binding = { key: string; leather: boolean; cloth: RGB; hi: RGB; lo: 
 /** What is stamped on a cover, in the cover's own px: glyphs (each where the page laid it), ruled boxes, the
  *  drawing, the ornament. `a`: how much foil (a fine rule takes less). */
 type Op =
-  | { k: "t"; font: string; z: number; a: number; g: [string, number, number, number][] } // a word: its text, where it starts, its line, and how wide the page set it (0: a spaced letter, set as it comes)
+  | { k: "t"; font: string; z: number; a: number; face: Cut | ""; size: number; g: [string, number, number, number][] } // a word: its text, where it starts, its line, and how wide the page set it (0: a spaced letter, set as it comes)
   | { k: "r"; x: number; y: number; w: number; h: number; lw: number; a: number }
   | { k: "i"; src: string; x: number; y: number; w: number; h: number; a: number }
   | { k: "o"; x: number; y: number; w: number; h: number; lw: number; d: number; a: number };
@@ -462,12 +462,44 @@ function measure(cover: HTMLElement, w: number, h: number): Op[] | null {
         k: "t",
         font: `${cs.fontStyle} ${cs.fontWeight} ${at}px ${cs.fontFamily}`,
         z: size / at,
+        face: el.classList.contains("lib-title") ? "title" : el.classList.contains("lib-sub") ? "sub" : el.classList.contains("lib-by") ? "by" : "",
+        size,
         a: alphaOf(cs.color) * (parseFloat(cs.opacity) || 1),
         g: g.map(([c, x, y, wd]) => [c, +X(x).toFixed(2), +Y(y + baseDrop).toFixed(2), +(wd * kx).toFixed(2)]),
       });
     }
   }
   return ops;
+}
+
+// ---------- the type the stamping is struck from ----------
+// Marcos, 5 Dec, on an iPhone: "The text in the book still doesn't look sharp." A canvas sets type its own way: Safari
+// draws a variable face at the size it is asked for, in its own cut of the axes, and at the 7 or 8 px a cover's words
+// are set in it rounds and thins them. So the stamping is struck from fixed cuts of the covers' faces, the very cuts
+// the page sets (Bodoni Moda SemiBold at optical size 8 for the title, Newsreader Italic at 8 for the line under it,
+// Inter SemiBold for the author), each set at BIG px and drawn down to size: the same letters in every browser, as
+// sharp as the map they are drawn into. They come as bytes (fetch, then FontFace), so they load wherever the page's
+// own files do (public/kit/hunny/fonts/, with their licence).
+export type Cut = "title" | "sub" | "by";
+const CUT_FAMILY = "hunny-stamp-";
+const BIG = 96;
+let cutsIn = false;
+let cutsAsked: Promise<boolean> | null = null;
+/** Fetch the cuts once, from `base`. Says whether they are in. */
+export function cuts(base: string): Promise<boolean> {
+  cutsAsked ??= Promise.all(
+    (["title", "sub", "by"] as Cut[]).map(async (c) => {
+      const r = await fetch(`${base}stamp-${c}.woff2`);
+      if (!r.ok) throw new Error(`stamp-${c}: ${r.status}`);
+      const face = new FontFace(`${CUT_FAMILY}${c}`, await r.arrayBuffer());
+      await face.load();
+      document.fonts.add(face);
+    }),
+  ).then(
+    () => (cutsIn = true),
+    () => false,
+  );
+  return cutsAsked;
 }
 
 /** The stamping as a mask: every op drawn solid, as much foil as it takes. Says whether a drawing was missing. */
@@ -517,15 +549,19 @@ function maskOf(ops: Op[], W: number, H: number, s: number): { data: Uint8Clampe
       ctx.closePath();
       ctx.fill();
     } else {
-      ctx.font = o.font;
+      // the type is struck from its fixed cut where it has come (`cuts`), set large and drawn down to size; else
+      // from the page's own face at the size it is set in
+      const cut = o.face && cutsIn ? o.face : "";
+      const z = cut ? o.size / BIG : o.z;
+      ctx.font = cut ? `${BIG}px "${CUT_FAMILY}${cut}"` : o.font;
       ctx.textBaseline = "alphabetic";
       ctx.textAlign = "left";
       for (const [ch, x, y, wd] of o.g) {
         // a word is drawn as wide as the page set it: a canvas can measure a face a little apart from the page
         // (Safari's ran "of" into "Fangorn", Marcos, 5 Dec), and the spaces between words are the page's
-        const cw = wd ? ctx.measureText(ch).width * o.z : 0;
+        const cw = wd ? ctx.measureText(ch).width * z : 0;
         const fit = cw > 0 ? clamp(wd / cw, 0.85, 1.15) : 1;
-        ctx.setTransform(s * o.z * fit, 0, 0, s * o.z, x * s, y * s);
+        ctx.setTransform(s * z * fit, 0, 0, s * z, x * s, y * s);
         ctx.fillText(ch, 0, 0);
       }
     }
@@ -566,7 +602,7 @@ export type Covers = {
   drop(): void;
 };
 
-export function covers(root: HTMLElement): Covers {
+export function covers(root: HTMLElement, fonts?: string): Covers {
   const faces = new Map<string, Face>();
   const byCover = new Map<Element, Face>();
   const grounds = new Map<string, Ground>();
@@ -752,7 +788,7 @@ export function covers(root: HTMLElement): Covers {
     const was = f.plain;
     const plain = plainOf(w, h, s, b, r);
     let ops: Op[] | null = null;
-    let key = `${W}x${H}|${b.key}|`;
+    let key = `${W}x${H}|${b.key}|${cutsIn ? "cut" : ""}|`;
     if (!isPlain) {
       ops = measure(cover, w, h);
       if (!ops) {
@@ -828,6 +864,8 @@ export function covers(root: HTMLElement): Covers {
   const onFonts = () => window.setTimeout(all, 0);
   document.fonts?.addEventListener?.("loadingdone", onFonts);
   void document.fonts?.ready.then(onFonts);
+  // and the stamping's own cuts: once they are in, every cover is struck again from them
+  if (fonts && typeof FontFace === "function") void cuts(fonts).then((ok) => ok && !dead && onFonts());
   // the screen changes (another display, a zoom): the covers are painted again at its pixels
   let dpr = window.devicePixelRatio;
   const onResize = () => {
