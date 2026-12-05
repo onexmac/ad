@@ -594,6 +594,9 @@ export type CoverInfo = {
   ground(s: number): Ground;
   /** Where the foil is, one byte a px at `s` (the alpha of an RGBA mask), or nothing where nothing is stamped. */
   stamp(s: number): Uint8ClampedArray | null;
+  /** The same book as it lies until it has arrived: in calf, nothing stamped (the book in depth comes in as that,
+   *  and turns into this). */
+  calf(): CoverInfo;
 };
 
 export type Covers = {
@@ -642,7 +645,28 @@ export function covers(root: HTMLElement, fonts?: string): Covers {
       key: `${w.toFixed(2)}x${h.toFixed(2)}|${b.key}|${plain ? "plain" : f.key}`,
       ground: (s) => groundOf(w, h, s, b.leather, r),
       stamp: (s) => (ops && ops.length ? (maskOf(ops, Math.round(w * s), Math.round(h * s), s)?.data ?? null) : null),
+      calf: () => calfOf(f.id, card, w, h, r),
     };
+  }
+  function calfOf(id: string, card: HTMLElement, w: number, h: number, r: number): CoverInfo {
+    const c = bindingOf("calf", "");
+    const i: CoverInfo = {
+      id,
+      card,
+      w,
+      h,
+      r,
+      plain: true,
+      whole: true,
+      leather: c.leather,
+      binding: c.key,
+      colors: c,
+      key: `${w.toFixed(2)}x${h.toFixed(2)}|${c.key}|plain`,
+      ground: (s) => groundOf(w, h, s, c.leather, r),
+      stamp: () => null,
+      calf: () => i,
+    };
+    return i;
   }
   function tell(f: Face, struck: boolean) {
     if (!watchers.size) return;

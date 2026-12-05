@@ -34,7 +34,8 @@ import { GRAIN, grainTile } from "./grain";
  *  `paceUrl` is where reading speeds are sent (pace/route.ts); without it, as in an artifact, they stay on the device. */
 // `bench`: the lab's (eva01) bench tools are on (the turntable, book3d.ts); never on the site
 // `start`: Bookish, a lab page of its own: this book goes up onto the turntable once it is drawn in depth
-export type HunnyData = { shelf: ShelfBook[]; base: string; fonts?: string; keep?: boolean; version?: string; changelog?: string; logUrl?: string; paceUrl?: string; bench?: boolean; start?: string };
+// `replay`: eva02's own start: a tap on the shelf away from any book lets the books on screen arrive again
+export type HunnyData = { shelf: ShelfBook[]; base: string; fonts?: string; keep?: boolean; version?: string; changelog?: string; logUrl?: string; paceUrl?: string; bench?: boolean; start?: string; replay?: boolean };
 
 type FaceId = "news" | "garamond" | "literata" | "inter";
 type ThemeId = "paper" | "hunny" | "wood" | "night";
@@ -620,14 +621,16 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   // Marcos, 5 Dec: "Book placeholder stays until the book fully loads, right now the cover looks pixelated. Once it
   // loads the book shakes in its place to have the new cover." It was struck as soon as its head came, before the
   // stamping's own cuts and its drawing were in (so struck again as each came: the words moved, the drawing popped
-  // in), and then the book in depth faded in over the painted one, never quite the same. Now a book whose head is in
-  // stays in calf, `due`, until it is whole (cover.ts: the cuts are in, or will not come, and its drawing is in hand),
-  // and then changes once: where the books are drawn in depth, the rendered book takes over from the calf, with its
-  // own cloth and its stamping coming up (book3d.ts), and the painted face is made the same underneath it, unseen;
-  // where they are not (no WebGL 2, or the book in depth is late), the painted one is struck, the cloth crossing over
-  // and the stamping coming up (hunny.css, "A BOOK ARRIVES"). The same book, never another laid over it.
+  // in). Now a book whose head is in stays in calf, `due`, until it is whole (cover.ts: the cuts are in, or will not
+  // come, and its drawing is in hand), and then it arrives, once: it shivers in its place and comes out of it in its
+  // own cloth, its stamping coming up (Marcos: "I want to see the shake to change cover. Magical (no sparks)").
+  // Where the books are drawn in depth, the rendered book comes in as the calf and arrives (book3d.ts, "a book
+  // arrives"), and the painted face is made the same underneath it, unseen; where they are not (no WebGL 2, or the
+  // book in depth is late), the painted one is struck and shivers (hunny.css, "A BOOK ARRIVES"). The same book,
+  // never another laid over it.
   const LATE = 4000; // how long a whole book waits for its depth before it is painted
   const lates = new Map<HTMLElement, number>();
+  const replays = new Set<HTMLElement>(); // painted books laid back in calf to arrive again (eva02, below)
   function dueOut(card: HTMLElement, painted: boolean) {
     clearTimeout(lates.get(card));
     lates.delete(card);
@@ -635,7 +638,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     card.classList.remove("due", "plain");
     card.classList.add("struck");
     fronts.lay(card, painted);
-    window.setTimeout(() => card.classList.remove("struck"), 1200);
+    window.setTimeout(() => card.classList.remove("struck"), 1600);
   }
   /** Will the books be drawn in depth? (until it is known they will not) */
   let deepNone = false;
@@ -644,7 +647,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     fronts.watch(
       (i) => {
         const card = i.card;
-        if (!i.whole || !card.classList.contains("due") || lates.has(card)) return;
+        if (!i.whole || !card.classList.contains("due") || lates.has(card) || replays.has(card)) return;
         if (!deepComing()) return dueOut(card, true);
         lates.set(
           card,
@@ -655,6 +658,32 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     ),
     () => lates.forEach((t) => clearTimeout(t)),
   );
+  // eva02's own start (Marcos, 5 Dec: "tap away from the book to trigger the loading to see how it looks"): a tap on
+  // the shelf away from any book lays the books on screen back in calf, and after the moment a page takes to come,
+  // they arrive again one after another, as they do when it comes (book3d.ts `again`; painted, struck again)
+  if (data.replay) {
+    const again = (e: MouseEvent) => {
+      if (!shelf || paneId || opening || logOpen) return;
+      if ((e.target as HTMLElement).closest(".lib-card, button, a, input, label")) return;
+      const fr = lib.getBoundingClientRect();
+      let n = 0;
+      for (const card of lib.querySelectorAll<HTMLElement>(".lib-card")) {
+        const r = card.getBoundingClientRect();
+        if (r.bottom < fr.top || r.top > fr.bottom || card.classList.contains("due") || card.classList.contains("plain") || replays.has(card)) continue;
+        const wait = 900 + 170 * n++;
+        if (deep?.again(card, wait)) continue;
+        replays.add(card);
+        card.classList.add("plain", "due");
+        fronts.lay(card);
+        window.setTimeout(() => {
+          replays.delete(card);
+          dueOut(card, true);
+        }, wait);
+      }
+    };
+    lib.addEventListener("click", again);
+    cleanups.push(() => lib.removeEventListener("click", again));
+  }
   /** The book in depth has taken over this card: a due book is let out under it, unseen, once it is all there
    *  (hunny.css: .b3 fades in over .35 s). */
   function deepShown(card: HTMLElement) {

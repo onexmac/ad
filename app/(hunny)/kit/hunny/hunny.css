@@ -206,6 +206,24 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 .lib-card.plain .bk-plate, .lib-card.plain .lib-go { opacity: 0; }
 .lib-card.struck:not(.lifted) { transition: transform .5s cubic-bezier(.22, 1, .36, 1), --cloth .7s ease, --cloth-hi .7s ease, --cloth-lo .7s ease; }
 .lib-card.struck .bk-plate, .lib-card.struck .lib-go { transition: opacity .6s ease .2s; }
+/* and as it changes it shivers where it lies, rises a little, and settles (Marcos, 5 Dec: "I want to see the shake
+   to change cover. Magical (no sparks)"); the book in depth does the same, with its cloth blooming out through the
+   calf (book3d.ts, "a book arrives") */
+.lib-card.struck:not(.b3on) > .bk { animation: hb-arrive 1.5s linear both; }
+@keyframes hb-arrive {
+  0% { transform: none; }
+  5% { transform: translateY(-1px) rotate(1.1deg); }
+  11% { transform: translateY(-2px) scale(1.008) rotate(-2.2deg); }
+  18% { transform: translateY(-3px) scale(1.012) rotate(2.4deg); }
+  25% { transform: translateY(-3px) scale(1.012) rotate(-2deg); }
+  32% { transform: translateY(-3px) scale(1.012) rotate(1.5deg); }
+  39% { transform: translateY(-3px) scale(1.012) rotate(-1deg); }
+  46% { transform: translateY(-3px) scale(1.012) rotate(.5deg); }
+  57% { transform: translateY(-3px) scale(1.012); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  82% { transform: none; animation-timing-function: ease-out; }
+  90% { transform: translateY(-.5px); animation-timing-function: ease-in; }
+  100% { transform: none; }
+}
 /* the book that was open is on its way back (reader.ts, "start"): the page's bare paper is the screen until it is
    in, so the shelf does not show and go */
 .hb.boot .hb-lib, .hb.boot .hb-dock, .hb.boot .hb-shade { visibility: hidden; }
