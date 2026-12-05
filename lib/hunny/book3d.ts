@@ -11,7 +11,7 @@
 // (`.b3`), which goes with the book from card to card as the shelf is laid again. Nothing is drawn while nothing
 // changes. This file and three come after the page, in their own chunk, sent for once the shelf is in sight and its
 // books are in (reader.ts): until a book is ready its painted cover shows, and the rendered one takes over in the
-// same pose (the shelf's oblique drawing, hunny.css "THE BOOK", is this camera's at rest). Where there is no WebGL 2
+// same pose (straight on, as hunny.css "THE BOOK" lays it). Where there is no WebGL 2
 // the painted books stay, and a machine too slow to draw a book's flight has the painted flight.
 //
 // It moves: a sideways drag turns a book on the shelf (and a flick spins it) until it springs back; opening one swings
@@ -69,7 +69,6 @@ export type FlightPose = {
   W: number; // the frame
   H: number;
   tip: number; // degrees the book is tipped toward the reader
-  lay: number; // how much of the shelf's oblique drawing is left
   deg: number; // degrees the front board has swung
 };
 export type Flight = { frame(p: FlightPose): void; end(): void };
@@ -457,17 +456,15 @@ type Tune = { sun: number; floor: number; horizon: number; sky: number; front: n
 const TUNE: Tune = { sun: 2.4, floor: 0.2, horizon: 0.1, sky: 0.2, front: 2.0, key: 3, rim: 5, sheen: 0.15, n: 1.0, pd: 1.3, imp: 0.5, foilR: 0.22, fw: 12, fh: 8, deep: 0.6, spec: 0.3 };
 
 // ---------- the camera ----------
-// The world is the screen's, in px, y up: a place on it is drawn where it lies, obliquely by `lay` (what is deeper
-// stands that much of its depth to the right and below: the shelf's drawing, hunny.css "THE BOOK") and in perspective
-// by `p` (0 none, 1 a viewer `d` px off) about a point. The oblique is taken in the book's own frame `a`, as the
-// stylesheet takes it, so that what the page and the board show in flight is where the page is.
+// The world is the screen's, in px, y up: a place on it is drawn where it lies, and in perspective by `p` (0 none, 1
+// a viewer `d` px off) about a point. A book lying on the shelf is seen straight on, its front true and nothing of
+// its pages showing, as a book faced square is (Marcos, 5 Dec: "you cannot see the pages when is presented up
+// front, you were forcing the perspective. I don't need to see pages"); its depth shows when it is turned.
 const F = new Matrix4().makeScale(1, -1, 1);
-function view(out: Matrix4, W: number, H: number, cx: number, cy: number, p: number, d: number, lay: number, a: Matrix4) {
+function view(out: Matrix4, W: number, H: number, cx: number, cy: number, p: number, d: number) {
   const ndc = new Matrix4().set(2 / W, 0, 0, -1, 0, 2 / H, 0, 1, 0, 0, -1 / ZR, 0, 0, 0, 0, 1);
   const per = new Matrix4().set(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, -p / d, 1);
-  const sh = new Matrix4().set(1, 0, -lay, 0, 0, 1, lay, 0, 0, 0, 1, 0, 0, 0, 0, 1);
-  const q = new Matrix4().multiplyMatrices(a, sh).multiply(new Matrix4().copy(a).invert());
-  out.copy(ndc).multiply(new Matrix4().makeTranslation(cx, cy, 0)).multiply(per).multiply(new Matrix4().makeTranslation(-cx, -cy, 0)).multiply(q);
+  out.copy(ndc).multiply(new Matrix4().makeTranslation(cx, cy, 0)).multiply(per).multiply(new Matrix4().makeTranslation(-cx, -cy, 0));
   return out;
 }
 /** A transform of the stylesheet's (y down) as the world's (y up). */
@@ -502,6 +499,7 @@ type Book = {
   was: Bind | null; // the one it is crossing from
   stampKey: string;
   stampTex: DataTexture | null;
+  stampAt: number; // px of foil map to a px of cover: MAP on the shelf, finer on the turntable (`fine`)
   crossAt: number;
   dipAt: number;
   dipFrom: number;
@@ -713,6 +711,7 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
       was: null,
       stampKey: "",
       stampTex: null,
+      stampAt: MAP,
       crossAt: 0,
       dipAt: 0,
       dipFrom: 0,
@@ -778,13 +777,14 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
     b.cloth.sheenColor.lerpColors(from.sheen, to.sheen, k).multiplyScalar(from.shine + (to.shine - from.shine) * k);
     b.cloth.roughness = from.rough + (to.rough - from.rough) * k;
   }
-  function stampOf(b: Book, i: CoverInfo) {
-    const key = i.key;
+  function stampOf(b: Book, i: CoverInfo, at = b.stampAt) {
+    const key = `${i.key}|${at}`;
     if (b.stampKey === key) return;
     b.stampKey = key;
-    const data = i.stamp(MAP);
-    const W = Math.round(i.w * MAP);
-    const H = Math.round(i.h * MAP);
+    b.stampAt = at;
+    const data = i.stamp(at);
+    const W = Math.round(i.w * at);
+    const H = Math.round(i.h * at);
     b.stampTex?.dispose();
     b.stampTex = null;
     if (data) {
@@ -800,7 +800,9 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
       b.stampTex = t;
     }
     b.u.tStamp.value = b.stampTex ?? blank;
-    b.u.uPx.value.set(1 / W, 1 / H);
+    // the bed's walls and the die's impression reach as far on the cover at any scale of the map (MAP's px): a finer
+    // map only draws the edges finer
+    b.u.uPx.value.set(1 / Math.round(i.w * MAP), 1 / Math.round(i.h * MAP));
     const foil = i.binding.split("|")[1] ?? "";
     b.u.uF.value.copy(lin(i.colors.foil));
     // a pigment foil (ink, for a pale cloth) is not metal; the metals are a little rough, gold most
@@ -1137,7 +1139,7 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
 
   // ---------- on the shelf ----------
   const proj = new Matrix4();
-  /** The book on its card: as it lies (the shelf's oblique drawing) or turned in the hand. */
+  /** The book on its card: as it lies (straight on) or turned in the hand. */
   function onCard(b: Book) {
     const card = b.card;
     const bk = card?.querySelector<HTMLElement>(".bk");
@@ -1169,7 +1171,7 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
     model.multiply(new Matrix4().makeRotationX((b.pitch * Math.PI) / 180));
     model.multiply(new Matrix4().makeRotationY((b.yaw * Math.PI) / 180));
     model.multiply(new Matrix4().makeTranslation(-i.w / 2, i.h / 2, T / 2));
-    view(proj, W, H, cx, cy, s, 900, 0.5 * (1 - s), model);
+    view(proj, W, H, cx, cy, s, 900);
     // its shadow: the one every book at rest of its size throws, or its own while it is turned
     const z = -T - 0.02;
     let sh: Shadow;
@@ -1335,9 +1337,17 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
     const cv = document.createElement("canvas");
     el.appendChild(cv);
     o.frame.appendChild(el);
-    const k = K();
+    // the turntable is drawn at the screen's own density (a phone's 3×), and its stamping from a map as fine as the
+    // book is large there (Marcos, 5 Dec: "can we improve the quality of the text? It looks choppy"): a texel of
+    // foil to about a pixel and a half of screen at its first size, so the letters' edges are drawn, not blown up
+    const k = Math.min(3, window.devicePixelRatio || 1);
     cv.width = Math.round(fr.width * k);
     cv.height = Math.round(fr.height * k);
+    if (b.info) {
+      const i = b.info;
+      const big = Math.min((fr.width * 0.66) / i.w, (fr.height * 0.52) / i.h);
+      stampOf(b, i, Math.max(MAP, Math.min(10, Math.ceil(big * k * 1.6), Math.floor(4096 / Math.max(i.w, i.h)))));
+    }
     b.away = true;
     b.view.style.visibility = "hidden";
     const tb: Table = {
@@ -1386,8 +1396,7 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
     model.multiply(new Matrix4().makeScale(sc, sc, sc));
     model.multiply(new Matrix4().makeRotationFromQuaternion(q));
     model.multiply(new Matrix4().makeTranslation(-i.w / 2, i.h / 2, T / 2));
-    const q4 = clamp(e / 0.25, 0, 1);
-    view(proj, W, H, cx, cy, smooth(e / 0.3), 1400, 0.5 * (1 - smooth(q4)), model);
+    view(proj, W, H, cx, cy, smooth(e / 0.3), 1400);
     tb.el.style.setProperty("--e", (e * (1 - Math.min(1, Math.hypot(tb.dx, tb.dy) / 400))).toFixed(3));
     render(b, tb.pen, W, H, k, proj, model, "all", null);
   }
@@ -1398,6 +1407,8 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
     const home = () => {
       if (tb.es.moving) return;
       tb.el.remove();
+      // back on the shelf its stamping is drawn from the shelf's map again
+      if (tb.b.info) stampOf(tb.b, tb.b.info, MAP);
       tb.b.away = false;
       tb.b.view.style.visibility = "";
       table = null;
@@ -1598,8 +1609,8 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
         const cm = b.cast.material as ShaderMaterial;
         cm.uniforms.uCast.value = Math.max(0, Math.cos(rad)) * clamp(p.deg / 6, 0, 1);
         cm.uniforms.uReach.value = Math.max(0.05, Math.cos(rad));
-        // the perspective comes in over the first moments (the shelf has none), as the oblique goes
-        view(proj, W, H, W / 2, -H * 0.45, smooth(p.e / 0.12), 1500, p.lay, a);
+        // the perspective comes in over the first moments (the shelf has none)
+        view(proj, W, H, W / 2, -H * 0.45, smooth(p.e / 0.12), 1500);
         const sh = rt ? { rt, at: shAt, o: 1 - smooth(p.e / 0.18) } : null;
         render(b, lo, W, H, k, proj, a, "body", sh);
         render(b, hi, W, H, k, proj, a, "board", null);

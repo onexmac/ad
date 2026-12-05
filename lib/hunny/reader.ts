@@ -893,7 +893,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   // "have the books open like a notepad so it hints at how the pages fold"): toward the reader, past the edge-on and
   // over the top, showing its lining, the way a page turns in Pages.
   // It is the shelf's own book that is carried, every face of it (Marcos, 4 Dec: "a better 3d render of the book ...
-  // That way when it opens the animation looks waaay more polished"): it squares up from the way it lay, tips its
+  // That way when it opens the animation looks waaay more polished"): it comes up off the shelf, tips its
   // foot toward the reader as a book does in the hand, so the block of pages shows under it, and comes level again
   // as it becomes the screen. The reader's page is its top leaf, turned and tipped with it: so the book is in two
   // layers about the page, its body under and its front board over. The board darkens as it goes edge-on and its
@@ -926,12 +926,9 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     shade.style.opacity = `${(e * 0.28).toFixed(3)}`;
     // it is a page of the book until it is nearly the screen: the reader's gauge comes in last
     gauge.style.opacity = clamp((e - 0.7) / 0.3, 0, 1).toFixed(3);
-    // the book: where the page is, as deep as it has grown, and no longer drawn the way it lay (the shelf shows
-    // depth to the right and below; in the hand it is seen as it is) by a quarter of the way
-    const q = clamp(e / 0.25, 0, 1);
-    const lay = 0.5 * (1 - q * q * (3 - 2 * q));
+    // the book: where the page is, as deep as it has grown
     const sy = hh / o.h;
-    const body = `${turn} translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) scale3d(${(w / o.w).toFixed(4)},${sy.toFixed(4)},${sy.toFixed(4)}) matrix3d(1,0,0,0,0,1,0,0,${(-lay).toFixed(4)},${(-lay).toFixed(4)},1,0,0,0,0,1)`;
+    const body = `${turn} translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) scale3d(${(w / o.w).toFixed(4)},${sy.toFixed(4)},${sy.toFixed(4)})`;
     for (const lid of o.lids) {
       lid.style.transform = body;
       lid.style.setProperty("--up", e.toFixed(3));
@@ -947,7 +944,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     lid.style.setProperty("--cast", (Math.max(0, Math.cos(rad)) * clamp(deg / 6, 0, 1)).toFixed(3));
     lid.style.setProperty("--reach", Math.max(0.05, Math.cos(rad)).toFixed(3));
     // the book in depth, where its parts would be (book3d.ts): the same pose, drawn about the page
-    o.fl?.frame({ e, x, y, w, h: hh, ow: o.w, oh: o.h, W: o.W, H: o.H, tip, lay, deg });
+    o.fl?.frame({ e, x, y, w, h: hh, ow: o.w, oh: o.h, W: o.W, H: o.H, tip, deg });
   });
   /** Take a card's book up off the shelf into the two layers it is carried in, about the page: its body under,
    *  its front board over. Says how to put it back, or nothing where it cannot be taken. */

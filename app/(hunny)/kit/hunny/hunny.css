@@ -218,12 +218,13 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 /* THE BOOK. A thing in depth, not a picture of one (Marcos, 4 Dec: "a better 3d render of the book. High quality
    and then put it flat. That way when it opens the animation looks waaay more polished"): two boards 2 px thick,
    the block of pages between them, 18 px in all (a book this size is about that thick), each face its own plane. On the shelf it lies flat and is seen
-   as a draughtsman draws depth without tilting the front: what is deeper stands half its depth to the right and
-   below (the matrix: x and y each take −½ z), so the cover is true and 9 px of the book show past it (--D). When it is
-   opened the same parts are carried into the reader and seen in perspective (reader.ts, "a book opens").
+   straight on, its front true and nothing of its pages showing, as a book faced square is (Marcos, 5 Dec: "you
+   cannot see the pages when is presented up front, you were forcing the perspective. I don't need to see pages"):
+   its depth is in its light and its shadow, and shows when it is turned. When it is opened the same parts are
+   carried into the reader and seen in perspective (reader.ts, "a book opens").
    It is bound at the top, as a notepad is, so it opens upward the way its pages turn. */
-.bk, .bk-lid { --T: 18px; --b: 2px; --q: 2.5px; --pg: calc(var(--T) - 2 * var(--b)); --D: calc(var(--T) / 2); }
-.bk { position: relative; aspect-ratio: 2 / 3; transform-style: preserve-3d; transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, -.5, -.5, 1, 0, 0, 0, 0, 1); }
+.bk, .bk-lid { --T: 18px; --b: 2px; --q: 2.5px; --pg: calc(var(--T) - 2 * var(--b)); }
+.bk { position: relative; aspect-ratio: 2 / 3; transform-style: preserve-3d; }
 /* ONE LIGHT (Marcos, 5 Dec: "The books have been constructed to look 3d and you can tell"). The light is at the
    upper left and above, the same that the cover is painted under (lib/hunny/cover.ts). So the two sides of the
    book that are seen, its right and its foot, are turned from it: the leaves there are paper in shade, deepest
@@ -231,10 +232,10 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
    the cloth's dark side. The shadow lies to the lower right, tight where the book touches the shelf and soft
    beyond (and under the book itself, where the back board's rounded corner leaves a gap). The boards stand out
    past the leaves all round (--q), as a bound book's do. */
-.bk-sh { position: absolute; inset: 0 var(--D) var(--D) 0; border-radius: 3px 3px 5px 5px; transform: translateZ(calc(-1 * var(--T))); background: rgba(0, 0, 0, .6); box-shadow: 0 0 1.5px rgba(0, 0, 0, .7), 1px 1.5px 2.5px rgba(0, 0, 0, .55), 4px 7px 10px rgba(0, 0, 0, .36), 9px 16px 28px rgba(0, 0, 0, .3); transition: opacity .3s ease; }
+.bk-sh { position: absolute; inset: 0; border-radius: 3px 3px 5px 5px; transform: translateZ(calc(-1 * var(--T))); background: rgba(0, 0, 0, .6); box-shadow: 0 0 1.5px rgba(0, 0, 0, .7), 1px 1.5px 2.5px rgba(0, 0, 0, .55), 4px 7px 10px rgba(0, 0, 0, .36), 9px 16px 28px rgba(0, 0, 0, .3); transition: opacity .3s ease; }
 .bk.up .bk-sh { opacity: 0; }
 /* the two halves, each the size of a board: the body (back board and pages) and the leaf (front board), which swings */
-.bk-body, .bk-leaf { position: absolute; inset: 0 var(--D) var(--D) 0; transform-style: preserve-3d; }
+.bk-body, .bk-leaf { position: absolute; inset: 0; transform-style: preserve-3d; }
 .bk-lid > .bk-body, .bk-lid > .bk-leaf { inset: 0; }
 .bk-leaf { transform-origin: 50% 0; will-change: transform; }
 .bk-body > i, .bk-leaf > i { position: absolute; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
@@ -307,7 +308,7 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 .lib-sub { font: italic 400 4.7cqi/1.3 var(--serif); color: color-mix(in srgb, var(--foil) 88%, transparent); margin: 3.4cqi 0 0; text-wrap: balance; }
 .lib-by { margin: auto 0 0; padding: 5cqi 0 0 .24em; font: 600 3.5cqi/1.2 var(--ui); letter-spacing: .24em; text-transform: uppercase; color: var(--foil); white-space: nowrap; }
 /* under the book: where you are in it */
-.lib-go { display: flex; flex-direction: column; gap: 10px; padding: 18px 6px 0 0; }
+.lib-go { display: flex; flex-direction: column; gap: 10px; padding: 18px 0 0; }
 .lib-where { min-width: 0; font: 500 9.5px/1.3 var(--ui); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .lib-where b { font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
 .lib-prog { display: block; height: 2px; border-radius: 1px; background: var(--line); overflow: hidden; }

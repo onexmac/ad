@@ -24,7 +24,7 @@ export type Binding = { key: string; leather: boolean; cloth: RGB; hi: RGB; lo: 
 /** What is stamped on a cover, in the cover's own px: glyphs (each where the page laid it), ruled boxes, the
  *  drawing, the ornament. `a`: how much foil (a fine rule takes less). */
 type Op =
-  | { k: "t"; font: string; z: number; a: number; g: [string, number, number][] }
+  | { k: "t"; font: string; z: number; a: number; g: [string, number, number, number][] } // a word: its text, where it starts, its line, and how wide the page set it (0: a spaced letter, set as it comes)
   | { k: "r"; x: number; y: number; w: number; h: number; lw: number; a: number }
   | { k: "i"; src: string; x: number; y: number; w: number; h: number; a: number }
   | { k: "o"; x: number; y: number; w: number; h: number; lw: number; d: number; a: number };
@@ -395,19 +395,19 @@ function measure(cover: HTMLElement, w: number, h: number): Op[] | null {
   const range = document.createRange();
   for (const el of plate.querySelectorAll<HTMLElement>(".lib-title, .lib-sub, .lib-by")) {
     const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-    const runs: { cs: CSSStyleDeclaration; g: [string, number, number][] }[] = [];
+    const runs: { cs: CSSStyleDeclaration; g: [string, number, number, number][] }[] = [];
     for (let node = walk.nextNode() as Text | null; node; node = walk.nextNode() as Text | null) {
       const cs = getComputedStyle(node.parentElement!);
       const upper = cs.textTransform === "uppercase";
       const spaced = px(cs.letterSpacing) !== 0;
-      const g: [string, number, number][] = [];
+      const g: [string, number, number, number][] = [];
       const text = node.data;
       let word = "";
       let wx = 0;
       let wy = 0;
       let wr = 0;
       const put = () => {
-        if (word) g.push([word, wx, wy]);
+        if (word) g.push([word, wx, wy, spaced ? 0 : wr - wx]);
         word = "";
       };
       for (let i = 0; i < text.length; ) {
@@ -463,7 +463,7 @@ function measure(cover: HTMLElement, w: number, h: number): Op[] | null {
         font: `${cs.fontStyle} ${cs.fontWeight} ${at}px ${cs.fontFamily}`,
         z: size / at,
         a: alphaOf(cs.color) * (parseFloat(cs.opacity) || 1),
-        g: g.map(([c, x, y]) => [c, +X(x).toFixed(2), +Y(y + baseDrop).toFixed(2)]),
+        g: g.map(([c, x, y, wd]) => [c, +X(x).toFixed(2), +Y(y + baseDrop).toFixed(2), +(wd * kx).toFixed(2)]),
       });
     }
   }
@@ -520,8 +520,12 @@ function maskOf(ops: Op[], W: number, H: number, s: number): { data: Uint8Clampe
       ctx.font = o.font;
       ctx.textBaseline = "alphabetic";
       ctx.textAlign = "left";
-      for (const [ch, x, y] of o.g) {
-        ctx.setTransform(s * o.z, 0, 0, s * o.z, x * s, y * s);
+      for (const [ch, x, y, wd] of o.g) {
+        // a word is drawn as wide as the page set it: a canvas can measure a face a little apart from the page
+        // (Safari's ran "of" into "Fangorn", Marcos, 5 Dec), and the spaces between words are the page's
+        const cw = wd ? ctx.measureText(ch).width * o.z : 0;
+        const fit = cw > 0 ? clamp(wd / cw, 0.85, 1.15) : 1;
+        ctx.setTransform(s * o.z * fit, 0, 0, s * o.z, x * s, y * s);
         ctx.fillText(ch, 0, 0);
       }
     }
