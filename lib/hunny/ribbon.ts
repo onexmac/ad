@@ -35,6 +35,11 @@
 // first few lengths below it (RAMP), the way a ribbon glued into a book's spine bends away from it. So its top end
 // is never tilted, and there is no cut end to show.
 //
+// Under a finger it is hollow, its outline alone, and it fills fast (most of the way in a tenth of a second) once
+// letting go would mark the page (Marcos, 5 Dec: "The bookmark should be hollow and fade in fill fast to let the user
+// know when he passes the threshold for the bookmark trigger"). Lifting a mark off, it is full and empties at that
+// point. Back under it, it goes back. Hanging, it is always full.
+//
 // And it feels the phone (Marcos, 4 Dec: "it gotta behave like a fabric bookmark on a 45 angle book where there's
 // some small movement but not much based on the accelerometer of the phone"). A ribbon lying on a page held at a
 // slant is pulled down the page, and held by the paper: roll the phone and it leans a little toward the low side,
@@ -66,6 +71,7 @@ const G = 9.81;
 /** An iPhone or an iPad (which calls itself a Mac, with a touch screen). */
 const APPLE = typeof navigator !== "undefined" && (/iP(hone|ad|od)/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1));
 const FOLLOW = 46; // a second: how closely a length follows the one above
+const FILL_T = 0.035; // s: how fast it fills or empties at the threshold (most of the way in a tenth of a second)
 const RAD = Math.PI / 180;
 const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
 /** Each joint's bend while the strip is kept, in degrees: none in its upper half, more toward the foot, fifty in
@@ -110,6 +116,9 @@ export class Ribbon {
   private raf = 0;
   private last = 0;
   private flip = 1;
+  private fill = 1; // how full the cloth is drawn: 0 its outline alone (hunny.css's --rf)
+  private fillTo = 1;
+  private fillShown = -1;
 
   constructor(
     private el: HTMLElement,
@@ -131,6 +140,11 @@ export class Ribbon {
   /** Under a finger that keeps pushing: `r` (0 to 1) of the way to where letting go changes it. Not hanging, the
    *  foot comes over the edge and down the page; hanging, it is drawn back up. */
   pull(r: number) {
+    // hollow under the finger, full once letting go would mark the page; on a marked page it is full until letting go
+    // would take the mark off, and empties there. A new pull starts as it should look, without a fade.
+    const past = r >= 1;
+    this.fillTo = this.on ? (past ? 0 : 1) : past ? 1 : 0;
+    if (!this.held) this.fill = this.fillTo;
     this.held = true;
     this.u = this.on ? L * (1 - r * HELD) : L * HELD * clamp01(r);
     this.uV = 0;
@@ -141,6 +155,12 @@ export class Ribbon {
   show(on: boolean, instant = false) {
     this.on = on;
     this.held = false;
+    // hanging, it is full; one that comes down by itself (a marked page come to) is full from the start. Drawn back
+    // up, it stays as it was: hollow after a pull that let it go, full when its page is left.
+    if (on) {
+      this.fillTo = 1;
+      if (this.u <= 0.05) this.fill = 1;
+    }
     if (instant || this.still()) return this.rest();
     if (on && this.u < L) {
       // let go: a push down, and a little one across as it runs
@@ -218,6 +238,7 @@ export class Ribbon {
     this.raf = 0;
     this.u = this.on ? L : 0;
     this.uV = this.swayV = 0;
+    this.fill = this.fillTo;
     this.sway = this.on ? this.plumb : 0;
     for (let i = 0; i < N; i++) this.b[i] = this.target(i);
     this.v.fill(0);
@@ -233,6 +254,7 @@ export class Ribbon {
   private run() {
     if (this.still()) {
       for (let i = 0; i < N; i++) this.b[i] = this.target(i);
+      this.fill = this.fillTo;
       return this.paint();
     }
     if (this.raf) return;
@@ -276,6 +298,7 @@ export class Ribbon {
             this.v[i] = -this.v[i] * 0.3;
           }
         }
+        this.fill += (this.fillTo - this.fill) * (1 - Math.exp(-s / FILL_T));
         this.swayV += (-SWING * (this.sway - this.plumb) - SWING_C * this.swayV) * s;
         this.sway += this.swayV * s;
         // the cloth follows down its length, each a moment after the one above
@@ -285,6 +308,7 @@ export class Ribbon {
       if (!this.held && (Math.abs(this.u - uTo) > 0.05 || Math.abs(this.uV) > 2)) busy = true;
       if (Math.abs(this.sway - this.plumb) > 0.05 || Math.abs(this.swayV) > 0.5 || Math.abs(this.z[N - 1] - this.sway) > 0.05) busy = true;
       for (let i = 0; i < N; i++) if (Math.abs(this.b[i] - this.target(i)) > 0.08 || Math.abs(this.v[i]) > 1) busy = true;
+      if (Math.abs(this.fill - this.fillTo) > 0.004) busy = true;
       if (busy) {
         this.paint();
         this.raf = requestAnimationFrame(tick);
@@ -314,6 +338,8 @@ export class Ribbon {
     const up = L - this.u;
     const len = this.out();
     this.el.style.visibility = this.u <= 0.05 ? "hidden" : "visible";
+    const f = Math.round(this.fill * 1000) / 1000;
+    if (f !== this.fillShown) this.el.style.setProperty("--rf", String((this.fillShown = f)));
     // the eye stays level with the foot, so the curl swells where it is instead of reaching down the page
     this.el.style.perspectiveOrigin = `50% ${this.tip(len).toFixed(1)}px`;
     let above = 0; // the lean of the length above, degrees
@@ -322,7 +348,7 @@ export class Ribbon {
       // has not come over the edge at all is not painted, or the ten of them would be a line along the edge
       s.style.height = `${(len[i] + 1).toFixed(2)}px`;
       const hid = len[i] <= 0;
-      if (hid !== this.hid[i]) s.style.background = (this.hid[i] = hid) ? "none" : "";
+      if (hid !== this.hid[i]) s.classList.toggle("off", (this.hid[i] = hid));
       // at the edge the cloth hangs straight; the swing comes into it over the first lengths below. And a length
       // leans past the one above only once it lies flat
       const lean = this.z[i] * clamp01((AT[i] - up) / RAMP);

@@ -530,17 +530,31 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
    It begins at the edge and nothing of it is ever above the edge (Marcos, 4 Dec: "on the top the rectangle from where
    it came overshoot itself"): no cloth past the hinge, nothing waiting up there for the frame to cut off. A length is
    as tall as what of it has come over the edge (ribbon.ts sets each one's height), so the strip grows out of the edge. */
-.hb-rib { position: absolute; top: 0; right: 29px; width: 9px; height: 48px; z-index: 6; cursor: pointer; perspective: 52px; perspective-origin: 50% 0; visibility: hidden; }
+/* Under a finger it is hollow, its outline alone, and it fills fast once letting go would mark the page (Marcos, 5 Dec:
+   "The bookmark should be hollow and fade in fill fast to let the user know when he passes the threshold for the
+   bookmark trigger"); lifting a mark off, it empties at that point instead. --rf is how full it is, 0 to 1 (ribbon.ts).
+   The hollow is the paper's own colour, not see-through: the lengths lap, and a see-through fill would show each lap
+   as a line while it fills. */
+.hb-rib { position: absolute; top: 0; right: 29px; width: 9px; height: 48px; z-index: 6; cursor: pointer; perspective: 52px; perspective-origin: 50% 0; visibility: hidden;
+  --rib-fill: color-mix(in srgb, var(--accent) calc(var(--rf, 1) * 100%), var(--bg)); --rib-line: 1.25px; }
 .hb-rib::after { content: ""; position: absolute; inset: 0 -24px -10px -4px; }
 /* each length laps a px under the one above: two edges that only met would show the paper between them as a hairline
-   whenever they fall between pixels, which is all the time it is moving */
-.rb { position: absolute; left: 0; right: 0; top: calc(100% - 1px); height: 5px; background: var(--accent); transform-origin: 50% 0; transform-style: preserve-3d; }
+   whenever they fall between pixels, which is all the time it is moving. Its sides are drawn on every length, so
+   hollow it is two lines down the page */
+.rb { position: absolute; left: 0; right: 0; top: calc(100% - 1px); height: 5px; background: var(--rib-fill); transform-origin: 50% 0; transform-style: preserve-3d;
+  box-shadow: inset var(--rib-line) 0 0 var(--accent), inset calc(-1 * var(--rib-line)) 0 0 var(--accent); }
 .hb-rib > .rb { top: 0; }
 /* the V is drawn, not cut, and in one piece: a clip-path or a mask on a length turned in depth is drawn soft or not at
    all in Chromium, and a band with two triangles under it shows the line where they meet while the foot is curled.
    One sweep about the notch's point: the quarter turn that points down the page is left out. The point is 4.5 px up
-   from the foot's end, so while the foot is still coming over the edge only its two tips show. */
-.rb.foot { height: 9px; background: conic-gradient(from 135deg at 50% calc(100% - 4.5px), transparent 90deg, var(--accent) 0); }
+   from the foot's end, so while the foot is still coming over the edge only its two tips show. The two edges of the
+   V are lines of their own, on the cloth's side of the cut, so the hollow foot keeps its notch. */
+.rb.foot { height: 9px; background:
+  linear-gradient(to bottom right, transparent calc(50% - var(--rib-line)), var(--accent) 0 50%, transparent 0) left bottom / 4.5px 4.5px no-repeat,
+  linear-gradient(to bottom left, transparent calc(50% - var(--rib-line)), var(--accent) 0 50%, transparent 0) right bottom / 4.5px 4.5px no-repeat,
+  conic-gradient(from 135deg at 50% calc(100% - 4.5px), transparent 90deg, var(--rib-fill) 0); }
+/* a length not over the edge yet is not drawn at all, or the ten of them would be a line along the edge */
+.rb.off { background: none; box-shadow: none; }
 
 /* ---------- snap and pages ---------- */
 .snap-marks { position: absolute; inset: 0; pointer-events: none; }
