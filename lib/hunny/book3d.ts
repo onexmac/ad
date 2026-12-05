@@ -100,6 +100,9 @@ export type Shelf3DOpts = {
   shown?(card: HTMLElement): void;
   /** The books are no longer drawn in depth (the context was lost): the painted ones are what there is. */
   lost?(): void;
+  /** How much of what a tap on this card's book shows is in hand, 0 to 1: its arrival is held short of three
+   *  quarters of the way until it is all there (`arrival`). Without it a book arrives in one go. */
+  inside?(card: HTMLElement): number;
 };
 
 // ---------- the light ----------
@@ -555,6 +558,9 @@ type Book = {
   ready: boolean; // it has been drawn: its card shows it
   arrive: boolean; // it has just arrived on the shelf: its stamping comes up slowly, as a struck book's does
   arriveAt: number; // when it began to arrive (shelf.ts time), 0 when it is not arriving: see `arrival`
+  arriveT: number; // how far into its arrival it is, ms: as far as the time since `arriveAt`, or as its inside allows
+  arriveLast: number; // when that was last moved on
+  holdK: number; // 0 to 1: how far it has settled into waiting for its inside (its soft shiver while it waits)
   crossed: boolean; // in its arrival, its cloth has begun to cross over the calf
   crossDur: number; // ms the cloth takes to cross over
   away: boolean; // it is in flight or on the turntable: its card does not show it
@@ -799,6 +805,9 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
       ready: false,
       arrive: false,
       arriveAt: 0,
+      arriveT: 0,
+      arriveLast: 0,
+      holdK: 0,
       crossed: false,
       crossDur: 700,
       away: false,
@@ -1005,7 +1014,7 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
     if (jobs.size) more = true;
     for (const b of books.values()) {
       if (b.arriveAt) {
-        const t = now - b.arriveAt;
+        const t = onward(b, now);
         // its cloth blooms through the calf a moment into the shiver, and its stamping comes up as it ends
         if (t >= ARRIVE.cross && !b.crossed && b.info) {
           b.crossed = true;
@@ -1021,7 +1030,8 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
         dirty.add(b);
       }
       if (b.crossAt) {
-        const t = now - b.crossAt;
+        // an arriving book's cloth blooms on its arrival's clock, so it spreads as its inside comes in
+        const t = b.arriveAt && b.u.uBloom.value ? b.arriveT - ARRIVE.cross : now - b.crossAt;
         const k = b.u.uBloom.value ? t / b.crossDur : ease(t / b.crossDur);
         b.u.uK.value = b.ub.uK.value = Math.min(1, k);
         tone(b);
@@ -1033,7 +1043,8 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
       }
       if (b.dipAt) {
         const to = dipped ? 0 : 1;
-        const t = (now - b.dipAt) / (b.dipFrom === 0 && to === 1 && (b.crossAt || b.arrive) ? 600 : 160);
+        // and its stamping comes up on that clock too
+        const t = b.arrive && b.arriveAt ? (b.arriveT - ARRIVE.stamp) / 600 : (now - b.dipAt) / (b.dipFrom === 0 && to === 1 && (b.crossAt || b.arrive) ? 600 : 160);
         b.stampUp = t <= 0 ? b.dipFrom : b.dipFrom + (to - b.dipFrom) * ease(t);
         if (t >= 1) {
           b.dipAt = 0;
@@ -1356,15 +1367,41 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
   // (FRAG_COLOR, uBloom); its stamping comes up into the cloth; and it settles back onto the shelf with a small
   // second touch. Nothing is thrown off it. ms from the start:
   const ARRIVE = { cross: 260, stamp: 820, all: 1500 };
+  // It is also what a book's loading looks like (Marcos, 5 Dec: "the book magical reveal should work as a loading
+  // indication (75% of the animation is actually 100% so when that reaches the book finish revealing. That includes
+  // HD cover, and the inner pages so that doesn't load on tap"). It arrives only once its cover is whole, and its
+  // arrival keeps its own clock: free up to its rise, then let on toward three quarters of the way as its inside
+  // comes in (`o.inside`: the rest of its words, the drawings of the place it opens at), never faster than time and
+  // never back; all of it in, it plays on to the end. Held, it hovers with a soft shiver, its cloth as far through
+  // the calf as its inside is in; with everything already in hand it arrives in one go, as it always did.
+  const FREE = 420; // ms of the arrival that need nothing: it wakes, rises, and its cloth shows as a small ring
+  const HOLD = 0.75 * ARRIVE.all; // where it is with all of its inside in hand but the last of it
+  const SOFT = 0.3; // the shiver while it waits, of its full
+  /** Move an arriving book's clock on to `now`, as far as its inside lets it. Says where it is (ms, below 0 before
+   *  it begins). */
+  function onward(b: Book, now: number) {
+    if (now < b.arriveAt) return now - b.arriveAt;
+    const dt = Math.min(100, now - (b.arriveLast || b.arriveAt));
+    b.arriveLast = now;
+    const p = b.card && o.inside ? clamp(o.inside(b.card), 0, 1) : 1;
+    const lim = p >= 1 ? Infinity : FREE + (HOLD - FREE) * p;
+    b.arriveT = Math.max(b.arriveT, Math.min(b.arriveT + dt, lim));
+    const held = p < 1 && b.arriveT >= lim - 1;
+    b.holdK += ((held ? 1 : 0) - b.holdK) * (1 - Math.exp(-dt / 160));
+    return b.arriveT;
+  }
   /** Where an arriving book is in its shiver and its rise, `now`: degrees about the view and about its upright,
    *  and how far up (0 to 1). */
   function arrival(b: Book, now: number) {
-    const t = b.arriveAt ? (now - b.arriveAt) / 1000 : -1;
+    const t = b.arriveAt && now >= b.arriveAt ? b.arriveT / 1000 : -1;
     if (t < 0 || t > ARRIVE.all / 1000) return { roll: 0, yaw: 0, up: 0 };
-    // the shiver builds for a fifth of a second and is gone by .9
-    const env = t < 0.2 ? smooth(t / 0.2) : 1 - smooth((t - 0.2) / 0.7);
-    const roll = 2.4 * Math.sin(2 * Math.PI * 7.5 * t) * env;
-    const yaw = 3.2 * Math.sin(2 * Math.PI * 5 * t + 1.3) * env;
+    // the shiver builds for a fifth of a second and is gone by .9; while it waits it settles to a soft one. It goes
+    // on the time since it began, not its clock, so held it does not stop still.
+    const full = t < 0.2 ? smooth(t / 0.2) : 1 - smooth((t - 0.2) / 0.7);
+    const env = full + (SOFT - full) * b.holdK;
+    const tr = (now - b.arriveAt) / 1000;
+    const roll = 2.4 * Math.sin(2 * Math.PI * 7.5 * tr) * env;
+    const yaw = 3.2 * Math.sin(2 * Math.PI * 5 * tr + 1.3) * env;
     // up off the shelf, held while it changes, down again, and a last small touch
     const x = (t - 0.85) / 0.65;
     const up = t < 0.3 ? smooth(t / 0.3) : x < 0 ? 1 : x < 0.62 ? 1 - smooth(x / 0.62) : 0.1 * Math.sin((Math.PI * (x - 0.62)) / 0.38);
@@ -1378,6 +1415,9 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
     b.arrive = false;
     b.crossed = false;
     b.arriveAt = at;
+    b.arriveT = 0;
+    b.arriveLast = 0;
+    b.holdK = 0;
     need(b);
   }
 

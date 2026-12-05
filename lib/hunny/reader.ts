@@ -35,8 +35,10 @@ import { GRAIN, grainTile } from "./grain";
  *  `paceUrl` is where reading speeds are sent (pace/route.ts); without it, as in an artifact, they stay on the device. */
 // `bench`: the lab's (eva01) bench tools are on (the turntable, book3d.ts); never on the site
 // `start`: Bookish, a lab page of its own: this book goes up onto the turntable once it is drawn in depth
-// `replay`: eva02's own start: a tap on the shelf away from any book lets the books on screen arrive again
-export type HunnyData = { shelf: ShelfBook[]; base: string; fonts?: string; keep?: boolean; version?: string; changelog?: string; logUrl?: string; paceUrl?: string; bench?: boolean; start?: string; replay?: boolean; place?: Record<string, { u: string; i: number }> };
+// `replay`: a lab's own start (eva01, eva02): a tap on the shelf away from any book lets the books on screen arrive
+// again. `slow`: eva01's bench: as they do, the network is acted out as a slow one, so an arrival is seen held while
+// a book's inside comes in (`inside`)
+export type HunnyData = { shelf: ShelfBook[]; base: string; fonts?: string; keep?: boolean; version?: string; changelog?: string; logUrl?: string; paceUrl?: string; bench?: boolean; start?: string; replay?: boolean; slow?: boolean; place?: Record<string, { u: string; i: number }> };
 
 type FaceId = "news" | "garamond" | "literata" | "inter";
 type ThemeId = "paper" | "hunny" | "wood" | "night";
@@ -627,8 +629,81 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
         fronts.lay(card);
         if (!bringing) footNote();
       }
+      void bringInside(b);
     }
     keptAgain(b);
+  }
+  // ---------- a book's inside, before it arrives ----------
+  // Marcos, 5 Dec: "the book magical reveal should work as a loading indication (75% of the animation is actually
+  // 100% so when that reaches the book finish revealing. That includes HD cover, and the inner pages so that doesn't
+  // load on tap." What a tap on a book shows is brought with it, behind its head: the rest of its words and the
+  // drawings of the chapter it opens at (and of the first chapter's opening, which its opening passes). Its arrival
+  // waits on them: drawn in depth, it is held short of three quarters of the way until they are in (book3d.ts,
+  // "a book arrives"); painted, it lies in calf until they are. One book's inside after another's, in the shelf's
+  // order. What could not be had is not waited on: the book arrives, and asks for it again when it is opened.
+  const insides = new Map<string, Promise<void>>(); // by edKey
+  const restMissed = new Set<string>(); // editions whose rest did not come this time
+  let insideQ: Promise<unknown> = Promise.resolve();
+  /** A unit's drawings that stand before its first words (a map, the picture over its heading). */
+  const leadOf = (u: Unit): Block[] => {
+    if (u.late) return (u.pics ?? []).slice(0, u.lead ?? 0);
+    const out: Block[] = [];
+    for (const x of u.blocks) {
+      if (x.k !== "img") break;
+      out.push(x);
+    }
+    return out;
+  };
+  /** The drawings a tap on this book shows: at its place, those that stand before the chapter's first words, or all
+   *  the chapter's when the place is further in; and the first chapter's opening when its opening passes it. */
+  function innerAddrs(b: Book) {
+    const pos = store.pos[b.id];
+    const ui = Math.max(0, pos ? b.units.findIndex((x) => x.id === pos.u) : 0);
+    const u = b.units[ui];
+    const ci = b.units.findIndex((x, i) => i > 0 && !!x.kicker);
+    const into = !!pos && pos.u === u.id && pos.i > 0;
+    const here = into ? drawings(u) : leadOf(u);
+    const passed = ci > 0 && (ui > ci || (ui === ci && into)) ? leadOf(b.units[ci]) : [];
+    return [...new Set([...here, ...passed].map((x) => addr(x.src!)))];
+  }
+  function bringInside(b: Book): Promise<void> {
+    const key = edKey(b);
+    let p = insides.get(key);
+    if (!p) {
+      p = insideQ.then(() =>
+        Promise.all([
+          needRest(b).then((whole) => {
+            if (!whole) restMissed.add(key);
+          }),
+          ...innerAddrs(b).map((a) => hold(a)),
+        ]).then(() => {}),
+      );
+      insideQ = p;
+      insides.set(key, p);
+    }
+    return p;
+  }
+  // eva01's bench (`data.slow`): a book arriving again is given a slow inside, its three parts coming in over 2.6 s
+  const slowAt = new Map<HTMLElement, number>();
+  const SLOW = [700, 1500, 2600];
+  /** How much of what a tap on this card's book shows is in hand, 0 to 1. */
+  function inside(card: HTMLElement): number {
+    const t0 = slowAt.get(card);
+    if (t0 !== undefined) {
+      const n = SLOW.filter((ms) => performance.now() - t0 >= ms).length;
+      if (n < SLOW.length) return n / SLOW.length;
+      slowAt.delete(card);
+    }
+    const b = ed(card.dataset.book ?? "");
+    if (!b) return 0;
+    const got = [!partial(b) || restMissed.has(edKey(b)), ...innerAddrs(b).map((a) => !!inHand(a))];
+    return got.filter(Boolean).length / got.length;
+  }
+  /** Once this card's book's inside is in hand (at once if it is, or the book is not). */
+  function afterInside(card: HTMLElement, go: () => void) {
+    const b = ed(card.dataset.book ?? "");
+    if (!b) return go();
+    void bringInside(b).then(go);
   }
   // ---------- a book arrives whole ----------
   // Marcos, 5 Dec: "Book placeholder stays until the book fully loads, right now the cover looks pixelated. Once it
@@ -661,17 +736,18 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       (i) => {
         const card = i.card;
         if (!i.whole || !card.classList.contains("due") || lates.has(card) || replays.has(card)) return;
-        if (!deepComing()) return dueOut(card, true);
+        if (!deepComing()) return afterInside(card, () => dueOut(card, true));
         lates.set(
           card,
-          window.setTimeout(() => dueOut(card, true), LATE),
+          window.setTimeout(() => afterInside(card, () => dueOut(card, true)), LATE),
         );
       },
       () => {},
     ),
     () => lates.forEach((t) => clearTimeout(t)),
   );
-  // eva02's own start (Marcos, 5 Dec: "tap away from the book to trigger the loading to see how it looks"): a tap on
+  // a lab's own start, eva02's first and now eva01's too (Marcos, 5 Dec: "tap away from the book to trigger the
+  // loading to see how it looks"; in eva01 the network is acted out as a slow one, `slowAt`): a tap on
   // the shelf away from any book lays the books on screen back in calf, and after the moment a page takes to come,
   // they arrive again one after another, as they do when it comes (book3d.ts `again`; painted, struck again)
   if (data.replay) {
@@ -684,6 +760,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
         const r = card.getBoundingClientRect();
         if (r.bottom < fr.top || r.top > fr.bottom || card.classList.contains("due") || card.classList.contains("plain") || replays.has(card)) continue;
         const wait = 900 + 170 * n++;
+        if (data.slow) slowAt.set(card, performance.now() + wait);
         if (deep?.again(card, wait)) continue;
         replays.add(card);
         card.classList.add("plain", "due");
@@ -711,7 +788,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   function noDeep() {
     deepNone = true;
     for (const card of lib.querySelectorAll<HTMLElement>(".lib-card.due")) {
-      if (lates.has(card)) dueOut(card, true);
+      if (lates.has(card)) afterInside(card, () => dueOut(card, true));
       else fronts.lay(card);
     }
   }
@@ -4865,7 +4942,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       import("./book3d")
         .then((m) => {
           if (deepGone) return;
-          deep = m.shelf3d({ frame, scroller: lib, fronts, bench: !!data.bench, start: data.start, can: () => shelf && !paneId && !opening && !logOpen, shown: deepShown, lost: noDeep });
+          deep = m.shelf3d({ frame, scroller: lib, fronts, bench: !!data.bench, start: data.start, can: () => shelf && !paneId && !opening && !logOpen, shown: deepShown, lost: noDeep, inside });
           if (!deep) noDepth();
         })
         .catch(noDepth);
