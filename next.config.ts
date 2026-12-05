@@ -44,6 +44,12 @@ const nextConfig: NextConfig = {
         has: [{ type: "query", key: "v" }],
         headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
       },
+      {
+        // The same for a book's two parts (lib/hunny/parts.ts): the page names each by its file and its version.
+        source: "/kit/hunny/books/:path*",
+        has: [{ type: "query", key: "v" }],
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
     ];
   },
 };

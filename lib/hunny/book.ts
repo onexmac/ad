@@ -16,6 +16,12 @@ export type Unit = {
   title: string;
   blocks: Block[];
   words: number;
+  /** Only on the reader's side, where a book comes in two parts (parts.ts): the unit's words have not arrived.
+   *  Until they do `blocks` is empty, `pics` are its drawings in order, and the first `lead` of them stand before
+   *  its first words (a map before the heading, the picture over it). */
+  late?: boolean;
+  pics?: Block[];
+  lead?: number;
 };
 /** A book's binding: the name of its cloth and of its foil (the reader's stylesheet has the colours, and tunes the
  *  reader's accent to the cloth), and the drawing stamped on it, if it has one. */

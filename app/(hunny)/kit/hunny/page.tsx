@@ -1,8 +1,9 @@
 import { readChangelog } from "@/lib/changelog";
-import { loadPopular, loadShelf, pictureStamps } from "@/lib/hunny/load";
+import { siteShelf } from "@/lib/hunny/load";
 import { Reader } from "./Reader";
 
+// The page carries the shelf's catalogue and none of the books' words: each edition is fetched in two parts
+// (lib/hunny/parts.ts), served by books/[part]/route.ts.
 export default function Page() {
-  const books = loadShelf();
-  return <Reader books={books} popular={loadPopular(books)} stamps={pictureStamps(books)} version={readChangelog("app/(hunny)/kit/hunny").version} />;
+  return <Reader shelf={siteShelf().shelf} version={readChangelog("app/(hunny)/kit/hunny").version} />;
 }
