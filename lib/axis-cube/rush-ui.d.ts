@@ -47,7 +47,7 @@ export interface RushUI {
 }
 
 /**
- * The cartridge HUD of Rush Mode (slanted sunset letters, green katakana, halftone starbursts, poster panels), inside
+ * The cartridge HUD of Rush Mode, all in pixels (Jersey 10 at whole pixels, green katakana, square-halftone starbursts in sprite frames, panels with corners in steps), inside
  * `host` (the app's frame, .axis). Words pass through `tr`; with `reduceMotion` things appear and go without travel or
  * flashing. Only its keys take touches. Styles and faces: rush.css.
  */

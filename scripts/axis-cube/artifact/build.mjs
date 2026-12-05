@@ -49,6 +49,7 @@ const woff2 = (f) => `url("data:font/woff2;base64,${fs.readFileSync(path.join(RO
 const css = ["globals.css", "rush.css"].map((f) => fs.readFileSync(path.join(ROOT, "app/(axis-cube)/kit/axis-cube", f), "utf8")).join("\n")
   .replace('url("/kit/axis-cube/cube-os.otf")', `url("data:font/otf;base64,${cubeOs}")`)
   .replace('url("/kit/axis-cube/rush-jersey.woff2")', woff2("rush-jersey.woff2"))
+  .replace('url("/kit/axis-cube/rush-silk.woff2")', woff2("rush-silk.woff2"))
   .replace('url("/kit/axis-cube/rush-kana.woff2")', woff2("rush-kana.woff2"));
 // the changelog goes into the page whole: the version shows at the bottom right, and a tap lists the changes. A lab is
 // a snippet, not the app (docs/changelog.md): it shows no version of its own. It carries the app's for Cube OS's menu,
