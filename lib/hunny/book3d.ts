@@ -93,6 +93,10 @@ export type Shelf3DOpts = {
   can(): boolean; // whether a book may be turned or taken now
   bench?: boolean; // eva01: the turntable
   start?: string; // Bookish: this book goes up onto the turntable as soon as it is drawn, and a tap lifts a book there
+  /** A card now shows its book in depth (reader.ts lets a book still lying in calf out under it). */
+  shown?(card: HTMLElement): void;
+  /** The books are no longer drawn in depth (the context was lost): the painted ones are what there is. */
+  lost?(): void;
 };
 
 // ---------- the light ----------
@@ -294,23 +298,29 @@ vec2 b3slope;
 const FRAG_COLOR = /* glsl */ `
 {
   vec4 g = mix(texture2D(tG0, vCov), texture2D(tG1, vCov), uK);
+  // the foil's edge from the map as it is, so the type stays sharp; its bed, the bed's walls and the impression
+  // from the map softened (two levels down its chain), as a die strikes a fine drawing: the cloth goes down over a
+  // shoulder, and a hatching finer than the foil can hold is not struck as a speckle of walls (Marcos, 5 Dec: "when
+  // the image cover appeared it looked pixelated")
   float m = texture2D(tStamp, vCov).r;
-  float l = texture2D(tStamp, vCov - vec2(uPx.x, 0.)).r;
-  float r = texture2D(tStamp, vCov + vec2(uPx.x, 0.)).r;
-  float u = texture2D(tStamp, vCov - vec2(0., uPx.y)).r;
-  float d = texture2D(tStamp, vCov + vec2(0., uPx.y)).r;
-  float bed = (2. * m + l + r + u + d) / 6. * uS;
+  float mb = texture2D(tStamp, vCov, 2.).r;
+  vec2 q = uPx * 2.;
+  float l = texture2D(tStamp, vCov - vec2(q.x, 0.), 2.).r;
+  float r = texture2D(tStamp, vCov + vec2(q.x, 0.), 2.).r;
+  float u = texture2D(tStamp, vCov - vec2(0., q.y), 2.).r;
+  float d = texture2D(tStamp, vCov + vec2(0., q.y), 2.).r;
+  float bed = (2. * mb + l + r + u + d) / 6. * uS;
   b3foil = smoothstep(.12, .7, m) * uS;
   vec2 s = (g.rg - .502) * 4.016;
-  s *= 1. - .55 * bed;
-  s -= uDepth * vec2(r - l, d - u) * .5 * uS;
+  s *= 1. - .85 * bed;
+  s -= uDepth * vec2(r - l, d - u) * .2 * uS;
   b3slope = s;
   // the impression: the die crushes the cloth about what it strikes, darker the nearer
   float near = 0.;
   for (int i = 0; i < 8; i++) {
     float a = float(i) * .7854;
     vec2 o = vec2(cos(a), sin(a)) * uPx;
-    near += texture2D(tStamp, vCov + o * 2.).r + texture2D(tStamp, vCov + o * 4.5).r * .6;
+    near += texture2D(tStamp, vCov + o * 2., 1.5).r + texture2D(tStamp, vCov + o * 4.5, 1.5).r * .6;
   }
   near = clamp(near / 9., 0., 1.) * uS * (1. - b3foil);
   float tint = .6 + .8 * g.b;
@@ -521,6 +531,7 @@ type Book = {
   ps: Spring;
   turning: boolean;
   ready: boolean; // it has been drawn: its card shows it
+  arrive: boolean; // it has just arrived on the shelf: its stamping comes up slowly, as a struck book's does
   away: boolean; // it is in flight or on the turntable: its card does not show it
 };
 
@@ -760,6 +771,7 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
       ps: null as unknown as Spring,
       turning: false,
       ready: false,
+      arrive: false,
       away: false,
     };
     b.ys = new Spring(0, (v) => ((b.yaw = v), need(b)));
@@ -866,7 +878,10 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
       b.card = i.card;
       // the book's one canvas goes with it to its new card, showing what it showed
       i.card.appendChild(b.view);
-      if (b.ready && !lost) i.card.classList.add("b3on");
+      if (b.ready && !lost) {
+        i.card.classList.add("b3on");
+        o.shown?.(i.card);
+      }
     }
     b.info = i;
     jobs.set(b, (jobs.get(b) ?? false) || struck);
@@ -938,10 +953,11 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
       }
       if (b.dipAt) {
         const to = dipped ? 0 : 1;
-        const t = (now - b.dipAt) / (b.dipFrom === 0 && to === 1 && b.crossAt ? 600 : 160);
+        const t = (now - b.dipAt) / (b.dipFrom === 0 && to === 1 && (b.crossAt || b.arrive) ? 600 : 160);
         b.stampUp = t <= 0 ? b.dipFrom : b.dipFrom + (to - b.dipFrom) * ease(t);
         if (t >= 1) {
           b.dipAt = 0;
+          b.arrive = false;
           b.stampUp = to;
         } else more = true;
         dirty.add(b);
@@ -1304,12 +1320,24 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
       }
       sh = { rt, at: new Matrix4().makeTranslation(W / 2, -H / 2, z).multiply(new Matrix4().makeScale(W, H, 1)), o: 1 };
     }
+    // a book is shown in depth only as it is to stay: not in calf, and with nothing still to come on its cover
+    // (cover.ts, `whole`). Until then the painted calf is what lies there (reader.ts, "a book arrives whole").
+    const takes = !b.ready && !i.plain && i.whole;
+    // the rendered book takes over from the painted one in the same pose (hunny.css: the one fades in, then the
+    // other goes). One that was still lying in calf has just arrived: its cloth comes in over the calf, and its
+    // stamping comes up a moment after, as a painted book's does when it is struck
+    if (takes && card.classList.contains("due") && !quiet()) {
+      b.arrive = true;
+      b.dipFrom = 0;
+      b.stampUp = 0;
+      b.dipAt = performance.now() + 250;
+    }
     render(b, b.pen, W, H, k, proj, model, "all", sh);
-    if (!b.ready) {
+    if (takes) {
       b.ready = true;
-      // the rendered book takes over from the painted one in the same pose (hunny.css: the one fades in, then the
-      // other goes)
+      if (b.arrive) need(b);
       card.classList.add("b3on");
+      o.shown?.(card);
       // Bookish's own start: the book it is about goes straight up onto the turntable
       if (o.start && !started && card.dataset.book === o.start) {
         started = true;
@@ -1818,6 +1846,7 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
     lost = true;
     // the painted books are under them, as they were
     for (const b of books.values()) b.card?.classList.remove("b3on");
+    o.lost?.();
   };
   glc.addEventListener("webglcontextlost", onLost);
   const unwatch = o.fronts.watch(onCover, onDip);

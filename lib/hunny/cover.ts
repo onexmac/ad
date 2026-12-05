@@ -52,8 +52,10 @@ type Face = {
   dipFrom: number;
   tries: number;
   ops: Op[] | null; // what is stamped on it, as last measured
-  b: Binding | null;
+  b: Binding | null; // the binding the book in depth is told of: its own, even while the painted face is still calf
   r: number; // its foot corners' radius
+  due: boolean; // its book is in but it still lies in calf (reader.ts, "a book arrives whole")
+  whole: boolean; // nothing it shows is still to come: the stamping's cuts have come (or will not) and its drawing is in hand
 };
 
 // the light: from the upper left, and above (x right, y down, z toward the reader)
@@ -484,6 +486,7 @@ export type Cut = "title" | "sub" | "by";
 const CUT_FAMILY = "hunny-stamp-";
 const BIG = 96;
 let cutsIn = false;
+let cutsDone = false; // the cuts have come, or it is known they will not
 let cutsAsked: Promise<boolean> | null = null;
 /** Fetch the cuts once, from `base`. Says whether they are in. */
 export function cuts(base: string): Promise<boolean> {
@@ -496,8 +499,8 @@ export function cuts(base: string): Promise<boolean> {
       document.fonts.add(face);
     }),
   ).then(
-    () => (cutsIn = true),
-    () => false,
+    () => (cutsDone = cutsIn = true),
+    () => !(cutsDone = true),
   );
   return cutsAsked;
 }
@@ -580,6 +583,9 @@ export type CoverInfo = {
   h: number;
   r: number; // the foot corners' radius
   plain: boolean; // lying in calf until its book arrives
+  /** Nothing it shows is still to come: its stamping is struck from the cuts with its drawing in hand (a plain
+   *  cover is always whole). Until it is, the book in depth does not take over (book3d.ts). */
+  whole: boolean;
   leather: boolean;
   binding: string; // "<cloth>|<foil>", as the book names them
   colors: Pick<Binding, "cloth" | "hi" | "lo" | "foil" | "foilHi" | "foilLo" | "edge" | "edgeLo" | "edgeDim" | "edgeDeep">;
@@ -617,7 +623,9 @@ export function covers(root: HTMLElement, fonts?: string): Covers {
     const card = f.card;
     const b = f.b;
     if (!card || !b || !f.w) return null;
-    const plain = card.classList.contains("plain");
+    // a book that is in but still lies in calf (due) is told of as it will be: the book in depth makes it ready
+    // while the painted face keeps the calf
+    const plain = card.classList.contains("plain") && !f.due;
     const { w, h, r } = f;
     const ops = plain ? null : f.ops;
     return {
@@ -627,6 +635,7 @@ export function covers(root: HTMLElement, fonts?: string): Covers {
       h,
       r,
       plain,
+      whole: plain || (!!ops && f.whole),
       leather: b.leather,
       binding: b.key,
       colors: b,
@@ -782,14 +791,18 @@ export function covers(root: HTMLElement, fonts?: string): Covers {
     const W = Math.round(w * s);
     const H = Math.round(h * s);
     const r = px(cs.borderBottomRightRadius);
-    const b = bindingOf(card.dataset.cloth ?? "", card.dataset.foil ?? "");
     const isPlain = card.classList.contains("plain");
+    // due: the book is in (its binding and its plate are on the card) but the face keeps the calf until it is
+    // whole and drawn in depth, or painted in one crossing (reader.ts, "a book arrives whole")
+    const due = isPlain && card.classList.contains("due");
+    const b = bindingOf(card.dataset.cloth ?? "", card.dataset.foil ?? "");
+    const shown = due ? bindingOf("calf", "") : b;
     const sized = f.canvas.width !== W || f.canvas.height !== H;
     const was = f.plain;
-    const plain = plainOf(w, h, s, b, r);
+    const plain = plainOf(w, h, s, shown, r);
     let ops: Op[] | null = null;
     let key = `${W}x${H}|${b.key}|${cutsIn ? "cut" : ""}|`;
-    if (!isPlain) {
+    if (!isPlain || due) {
       ops = measure(cover, w, h);
       if (!ops) {
         // it cannot be read while it is turned or in the hand: again in a moment, a few times
@@ -798,13 +811,17 @@ export function covers(root: HTMLElement, fonts?: string): Covers {
       } else key += JSON.stringify(ops) + (ops.some((o) => o.k === "i" && !pictureNow(o.src)) ? "|-" : "");
     }
     if (ops) f.tries = 0;
-    if (!sized && key === f.key && f.bound === b.key && !struck) return;
+    const lacking = (ops ?? []).filter((o): o is Extract<Op, { k: "i" }> => o.k === "i" && !pictureNow(o.src));
+    const whole = (cutsDone || !fonts || typeof FontFace !== "function") && document.fonts?.status !== "loading" && !lacking.length;
+    if (!sized && key === f.key && f.bound === shown.key && f.due === due && f.whole === whole && !struck) return;
     if (sized) {
       f.canvas.width = W;
       f.canvas.height = H;
     }
     let full: HTMLCanvasElement | null = null;
-    if (ops) {
+    // a due book's drawing is fetched while it waits, and its face measured again with it
+    if (due) for (const o of lacking) void picture(o.src).then((im) => im && f.card === card && paint(f));
+    if (ops && !isPlain) {
       const m = maskOf(ops, W, H, s);
       if (m) {
         full = canvasOf(paintStamped(groundOf(w, h, s, b.leather, r), b, plain.img, m.data, s));
@@ -817,8 +834,10 @@ export function covers(root: HTMLElement, fonts?: string): Covers {
     f.h = h;
     f.r = r;
     f.b = b;
+    f.due = due;
+    f.whole = whole;
     if (ops || isPlain) f.ops = ops;
-    f.bound = b.key;
+    f.bound = shown.key;
     f.key = key;
     f.plain = plain.canvas;
     f.full = full;
@@ -885,7 +904,7 @@ export function covers(root: HTMLElement, fonts?: string): Covers {
         const canvas = document.createElement("canvas");
         canvas.className = "bk-face";
         canvas.setAttribute("aria-hidden", "true");
-        f = { id, canvas, card: null, cover: null, w: 0, h: 0, bound: "", key: "", from: null, plain: null, full: null, kc: 1, ks: 0, at: 0, dipAt: 0, dipFrom: 0, tries: 0, ops: null, b: null, r: 0 };
+        f = { id, canvas, card: null, cover: null, w: 0, h: 0, bound: "", key: "", from: null, plain: null, full: null, kc: 1, ks: 0, at: 0, dipAt: 0, dipFrom: 0, tries: 0, ops: null, b: null, r: 0, due: false, whole: false };
         faces.set(id, f);
       }
       if (f.cover !== cover) {
