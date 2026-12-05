@@ -292,23 +292,29 @@ vec2 b3slope;
 const FRAG_COLOR = /* glsl */ `
 {
   vec4 g = mix(texture2D(tG0, vCov), texture2D(tG1, vCov), uK);
+  // the foil's edge from the map as it is, so the type stays sharp; its bed, the bed's walls and the impression
+  // from the map softened (two levels down its chain), as a die strikes a fine drawing: the cloth goes down over a
+  // shoulder, and a hatching finer than the foil can hold is not struck as a speckle of walls (Marcos, 5 Dec: "when
+  // the image cover appeared it looked pixelated")
   float m = texture2D(tStamp, vCov).r;
-  float l = texture2D(tStamp, vCov - vec2(uPx.x, 0.)).r;
-  float r = texture2D(tStamp, vCov + vec2(uPx.x, 0.)).r;
-  float u = texture2D(tStamp, vCov - vec2(0., uPx.y)).r;
-  float d = texture2D(tStamp, vCov + vec2(0., uPx.y)).r;
-  float bed = (2. * m + l + r + u + d) / 6. * uS;
+  float mb = texture2D(tStamp, vCov, 2.).r;
+  vec2 q = uPx * 2.;
+  float l = texture2D(tStamp, vCov - vec2(q.x, 0.), 2.).r;
+  float r = texture2D(tStamp, vCov + vec2(q.x, 0.), 2.).r;
+  float u = texture2D(tStamp, vCov - vec2(0., q.y), 2.).r;
+  float d = texture2D(tStamp, vCov + vec2(0., q.y), 2.).r;
+  float bed = (2. * mb + l + r + u + d) / 6. * uS;
   b3foil = smoothstep(.12, .7, m) * uS;
   vec2 s = (g.rg - .502) * 4.016;
-  s *= 1. - .55 * bed;
-  s -= uDepth * vec2(r - l, d - u) * .5 * uS;
+  s *= 1. - .85 * bed;
+  s -= uDepth * vec2(r - l, d - u) * .2 * uS;
   b3slope = s;
   // the impression: the die crushes the cloth about what it strikes, darker the nearer
   float near = 0.;
   for (int i = 0; i < 8; i++) {
     float a = float(i) * .7854;
     vec2 o = vec2(cos(a), sin(a)) * uPx;
-    near += texture2D(tStamp, vCov + o * 2.).r + texture2D(tStamp, vCov + o * 4.5).r * .6;
+    near += texture2D(tStamp, vCov + o * 2., 1.5).r + texture2D(tStamp, vCov + o * 4.5, 1.5).r * .6;
   }
   near = clamp(near / 9., 0., 1.) * uS * (1. - b3foil);
   float tint = .6 + .8 * g.b;
