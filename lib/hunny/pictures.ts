@@ -1,5 +1,6 @@
 // The drawings, kept. Marcos, 4 Dec: "images sometimes take a lot to load on hunny… Can we have memory not just
 // cache? And if loading is required fade in the image, don't blast it at once."
+// (A book's words are fetched through the same store: `text`, below.)
 //
 // A drawing is fetched once and then held by the reader itself, not left to the browser's cache:
 //
@@ -37,15 +38,20 @@ const soon = <T, U>(p: Promise<T>, or: U, ms = 1500) =>
     );
   });
 
-/** Keep the drawings on the device too. `live`: every address the shelf uses now; whatever else is stored goes. */
-export function keepOnDevice(live: string[]) {
+/** Keep what is fetched on the device too. */
+export function keepOnDevice() {
   if (device) return;
   try {
     if (typeof caches === "undefined") return;
     device = soon(caches.open(SHELF), null);
   } catch {
-    return; // a private window, a frame without storage
+    // a private window, a frame without storage
   }
+}
+/** `live`: every address the shelf uses now; whatever else is stored on the device goes. The reader says so once
+ *  it knows them all (a book's drawings are named in its head, which comes after the page: reader.ts). */
+export function onlyOnDevice(live: string[]) {
+  if (!device) return;
   const want = new Set(live.map((a) => new URL(a, location.href).href));
   void device
     .then(async (c) => {
@@ -55,16 +61,22 @@ export function keepOnDevice(live: string[]) {
     .catch(() => undefined);
 }
 
-async function bytes(addr: string): Promise<Blob> {
+/** `fresh`: ask the server whether the file has changed, whatever the browser has kept of it (an address with no
+ *  version in it may name a newer file than the one kept). */
+async function bytes(addr: string, fresh = false): Promise<Blob> {
   const c = device ? await device : null;
   const hit = c ? await soon(c.match(addr), undefined) : undefined;
   if (hit) return hit.blob();
-  const res = await fetch(addr);
+  const res = await fetch(addr, fresh ? { cache: "no-cache" } : undefined);
   if (!res.ok) throw new Error(`${res.status}`);
   // a full device is not the reader's trouble: the drawing is in hand all the same
   if (c) void c.put(addr, res.clone()).catch(() => undefined);
   return res.blob();
 }
+
+/** A book's words come the same way (reader.ts, "the books, in parts"): read from the device where they are kept
+ *  there, else fetched, and kept. Unlike a drawing they have no other way in: this fails when they cannot be had. */
+export const text = (addr: string, fresh = false) => bytes(addr, fresh).then((b) => b.text());
 
 const loaded = (src: string) =>
   new Promise<HTMLImageElement | null>((done) => {

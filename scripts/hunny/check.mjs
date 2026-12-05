@@ -7,18 +7,22 @@
 // It reads the shelf as the site does (lib/hunny/load.ts), so whatever stops the site's build stops this first,
 // with the book's name on it. Then, for each book: its manifest (order, cloth and foil by name, source and rights
 // for every edition), its editions against each other (the same units, the same number of text blocks in each:
-// places, bookmarks and the change of language all go by that), and its pictures (the file, its size, its place).
+// places, bookmarks and the change of language all go by that), its pictures (the file, its size, its place), and
+// the two parts each edition goes out to the reader in (lib/hunny/parts.ts): put together again they are the book.
 // Ends with a count; an error makes the exit code 1. How a book is added: data/hunny/README.md.
 import fs from "node:fs";
 import path from "node:path";
 import sharp from "sharp";
 import { BOOKS, bookIds, loadPopular, loadShelf, manifestOf } from "../../lib/hunny/load.ts";
+import { firstPages, join, split } from "../../lib/hunny/parts.ts";
 
 const root = process.cwd();
 const IMG = path.join(root, "public/kit/hunny/img");
 const css = fs.readFileSync(path.join(root, "app/(hunny)/kit/hunny/hunny.css"), "utf8");
 const named = (attr) => new Set([...css.matchAll(new RegExp(`^\\[data-${attr}="([a-z]+)"\\] \\{`, "gm"))].map((m) => m[1]));
 const CLOTHS = named("cloth").add("linen");
+// (calf is no book's cloth: it is what every book wears on the shelf until it has arrived)
+CLOTHS.delete("calf");
 const FOILS = named("foil").add("cream");
 
 const only = process.argv.slice(2);
@@ -126,15 +130,40 @@ for (const id of ids) {
   }
   if (fs.existsSync(dir)) for (const f of fs.readdirSync(dir)) if (!usedFiles.has(f)) warn(id, `public/kit/hunny/img/${id}/${f} is not used`);
   // the popular quotes, when it has them: each placed in a paragraph that is there
+  let popular = {};
   try {
-    loadPopular(eds);
+    popular = loadPopular(eds);
   } catch (e) {
     err(id, `popular.json: ${e.message}`);
+  }
+  // the two parts an edition goes out in: the head (what the shelf shows of it, its contents, its first pages'
+  // words), fetched for every book on the shelf, and the rest, fetched when the book is picked. Through the files
+  // and together again they are the book as it was read here, and every quote is in one part or the other.
+  const kb = (s) => `${Math.round(Buffer.byteLength(s) / 1024)} KB`;
+  const sizes = [];
+  for (const b of eds) {
+    const whole = JSON.stringify(b.units);
+    const pop = popular[`${b.id}:${b.lang}`] ?? [];
+    const cut = split(b, pop);
+    const [head, rest] = [JSON.stringify(cut.head), JSON.stringify(cut.rest)];
+    const back = JSON.parse(head);
+    const late = back.book.units.filter((u) => u.late);
+    if (late.some((u) => u.blocks.length)) err(id, `${b.lang}: its head carries words of a unit that is in its rest`);
+    join(back.book, JSON.parse(rest));
+    if (back.book.units.some((u) => u.late)) err(id, `${b.lang}: a unit's words are in neither part`);
+    // (what a unit waited with, the list of its drawings, is the reader's and not the book's)
+    for (const u of back.book.units) for (const k of ["late", "pics", "lead"]) delete u[k];
+    if (JSON.stringify(back.book.units) !== whole) err(id, `${b.lang}: split in two and put together again it is not the same book (lib/hunny/parts.ts)`);
+    if (cut.head.pop.length + cut.rest.pop.length !== pop.length) err(id, `${b.lang}: a popular quote is in neither part`);
+    if (Buffer.byteLength(head) > 120 * 1024)
+      warn(id, `${b.lang}: its head is ${kb(head)} (${firstPages(b)} units through "${b.units[firstPages(b) - 1].kicker || b.units[firstPages(b) - 1].title}"): every reader fetches it with the shelf, whether or not they open the book`);
+    sizes.push(`${b.lang} ${kb(head)} + ${kb(rest)}`);
   }
   const words = eds.map((b) => `${b.lang} ${b.units.length - 1} units, ${b.units.reduce((n, u) => n + u.words, 0).toLocaleString("en")} words`).join(" · ");
   // asked for by name, a book also says its units: their ids are what pictures.json places a drawing by
   if (only.length) console.log(`units  ${id}: ${a.units.map((u) => `${u.id}(${text(u).length})`).join(" ")}`);
   console.log(`read   ${id}: "${a.title}" · ${words} · ${pics.length} pictures · ${manifestOf(id).cover.cloth} and ${manifestOf(id).cover.foil}`);
+  console.log(`parts  ${id}: ${sizes.join(" · ")} (head + rest)`);
 }
 console.log(`\n${ids.length} book${ids.length === 1 ? "" : "s"}, ${errors} error${errors === 1 ? "" : "s"}, ${warns} warning${warns === 1 ? "" : "s"}`);
 process.exit(errors ? 1 : 0);

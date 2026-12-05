@@ -10,6 +10,9 @@ Nothing in the reader names a book. A folder added here is a book on the shelf, 
 its contents, its place kept, and both languages under the Aa key. So books and reader can be worked on at the
 same time, by different sessions, without touching the same file.
 
+What crosses the line is in `lib/hunny/book.ts` (the shape of a book) and `lib/hunny/parts.ts` (how one is sent:
+"How a book reaches the reader", below).
+
 ## A book is a folder
 
 ```
@@ -152,10 +155,31 @@ redraw one under the same name and readers get the new one by themselves. Nothin
 Only drawings whose rights are as clear as the text's: the original edition's illustrator, long in the public
 domain, or made for this app. Say whose they are in `note`.
 
+## How a book reaches the reader
+
+Not whole, and not with the page. The page carries only the shelf's list: each book's id, in order, its languages
+and where its files are. Each edition then goes out as two files (`lib/hunny/parts.ts`):
+
+- its **head**: the binding, the imprint, the contents (every unit's title, its length and the drawings it has)
+  and the words of its **first pages**: the front matter through the first chapter. The reader fetches the heads
+  one after another when the shelf opens, the reader's own shelf first; until a book's head is in, it stands on
+  the shelf as a plain book bound in calf.
+- its **rest**: the words of every unit after those, fetched when the book is picked.
+
+Both are made where the site is built, from this folder, and served at
+`/kit/hunny/books/<id>.<lang>.head.json` and `…rest.json` with a hash of the file in the address, so they are kept
+for good like the drawings and a book changed is fetched anew. Nothing is generated into the repository and there
+is nothing to do for a book: a folder here is still all it takes.
+
+What it asks of a book: its first pages are what every reader fetches with the shelf, opened or not. The first
+unit with a kicker (`# Chapter One`) ends them, four units at the most; a book with no chapters gives its first
+three units. `check.mjs` says how large each part is (`parts  <id>: en 26 KB + 141 KB`) and warns when a head is
+heavy: a long introduction before chapter one is the usual reason.
+
 ## Before the pull request
 
 ```
-node scripts/hunny/check.mjs <id>     the book is whole and its editions agree
+node scripts/hunny/check.mjs <id>     the book is whole, its editions agree, its two parts make it again
 npx tsc --noEmit -p .                 if the parser was touched
 npx next build                        the site still builds
 ```

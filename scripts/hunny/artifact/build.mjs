@@ -1,14 +1,18 @@
 // Hunny as a Claude artifact, built from the app's own code: the reader bundled with esbuild, its stylesheet, the
-// shelf read as the site reads it (lib/hunny/load.ts), the drawings as files beside the page.
+// shelf read as the site reads it (lib/hunny/load.ts), the drawings as files beside the page. The books are files
+// beside it too, in two parts an edition as on the site (lib/hunny/parts.ts): the page carries only their list and
+// fetches them from books/.
 //
 //   node scripts/hunny/artifact/build.mjs <outDir> [hunnyDir]
+//
+// What is published: hunny.html (as index.html), and everything in img/ and books/.
 //
 // hunnyDir: a folder with hunny.md and miel.md (The Book of Hunny as it stands in Marcos's private repo, which may
 // be ahead of the copy in data/hunny/books/hunny). Without it the artifact leaves The Book of Hunny out.
 import fs from "node:fs";
 import path from "node:path";
 import * as esbuild from "esbuild";
-import { loadPopular, loadShelf } from "../../../lib/hunny/load.ts";
+import { loadPopular, loadShelf, shelfParts } from "../../../lib/hunny/load.ts";
 
 const root = process.cwd();
 const out = process.argv[2] || "out-hunny";
@@ -49,14 +53,19 @@ for (const s of used) {
   fs.copyFileSync(path.join(root, "public/kit/hunny/img", `${s}.webp`), to);
 }
 
-// the popular quotes, placed in the books as the site places them
-const popular = loadPopular(books);
+// the books in parts, with their popular quotes placed in them as the site places them. An artifact's files have
+// no version in their addresses (so no stamps for the drawings either): the reader asks each time whether a part
+// has changed, and keeps nothing on the device.
+const { shelf, files } = shelfParts(books, loadPopular(books), {}, "books/", false);
+fs.rmSync(path.join(out, "books"), { recursive: true, force: true });
+fs.mkdirSync(path.join(out, "books"), { recursive: true });
+for (const f of files) fs.writeFileSync(path.join(out, "books", f.name), f.body);
 
 // the app's changelog rides in the page, so its version opens the same list as on the site
 const changelog = fs.readFileSync("app/(hunny)/kit/hunny/CHANGELOG.md", "utf8");
 const version = /^## (\d+\.\d+\.\d+) ·/m.exec(changelog)?.[1] ?? "";
 // the lab says it is the lab, beside the version, so it is never taken for the site
-const payload = JSON.stringify({ books, popular, base: "img/", version: version && `${version} · eva01`, changelog }).replace(/</g, "\\u003c");
+const payload = JSON.stringify({ shelf, base: "img/", version: version && `${version} · eva01`, changelog }).replace(/</g, "\\u003c");
 const html = `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000"><title>Hunny</title>
@@ -68,3 +77,4 @@ const html = `<!DOCTYPE html>
 </body></html>`;
 fs.writeFileSync(path.join(out, "hunny.html"), html);
 console.log(path.join(out, "hunny.html"), (html.length / 1024).toFixed(0) + " KB,", used.size, "drawings,", books.map((b) => `${b.id}/${b.lang}`).join(" "));
+for (const f of files) console.log(" ", path.join(out, "books", f.name), (f.body.length / 1024).toFixed(0) + " KB");

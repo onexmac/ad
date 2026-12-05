@@ -1,8 +1,9 @@
 // Hunny, the reader. Plain DOM and our own springs, so every motion can be held by a finger and handed back on
 // release. Mounted by the app's page and by the artifact build alike.
 //
-//   library  ─ tap a book ─▶  reader (its cover swings open; a right swipe takes it back). Every edition is on the
-//            shelf, each language's books under its own line; the app's own words follow the device's language.
+//   library  ─ tap a book ─▶  reader (its cover swings open; a right swipe takes it back). One of each book, in
+//            the language set; the app's own words follow the device's language. The books come in parts: the page
+//            has only their list (below, "the books, in parts").
 //   reader:  one unit (a note, a chapter, a part) at a time; push past its end for the next, pull past its top for the
 //            one before.
 //   dock:    the footer of both screens, one element: its bar grows into Contents, Settings and Share in a book, and
@@ -11,7 +12,8 @@
 //   select:  native selection, then Highlight / Quote / Copy. A quote becomes a picture to share.
 
 import { FRONT, type Block, type Book, type Lang, type Unit } from "./book";
-import type { Popular } from "./popular";
+import { drawings, join, partial, type Head, type Rest, type ShelfBook } from "./parts";
+import type { Pop } from "./popular";
 import { rubber, Spring, SPRINGS, Tracker } from "./spring";
 import { Flap, FlapEdge } from "./flap";
 import { Ribbon } from "./ribbon";
@@ -19,14 +21,16 @@ import { shelfDrag } from "./shelf";
 import { renderQuote } from "./quote";
 import { foldAt, foldY, PageCurl, pulled, rgb, solveU, type Paper } from "./curl";
 import { paintPage, picturesReady, preloadPictures, warmPictures } from "./snap";
-import { ahead, hold, inHand, keepOnDevice, onlyDecoded } from "./pictures";
+import { ahead, hold, inHand, keepOnDevice, onlyDecoded, onlyOnDevice, text } from "./pictures";
 import { GRAIN, grainTile } from "./grain";
 
-/** `changelog` rides in the page in an artifact; on the site it is fetched from `logUrl` when the list is opened.
- *  `paceUrl` is where reading speeds are sent (pace/route.ts); without it, as in an artifact, they stay on the device.
- *  `stamps`: each drawing's version, by its name ("pooh/c1": a hash of its file, load.ts). With them a drawing's
- *  address says which drawing it is, and the drawings are kept on the device (pictures.ts); without, in hand only. */
-export type HunnyData = { books: Book[]; popular?: Popular; base: string; stamps?: Record<string, string>; version?: string; changelog?: string; logUrl?: string; paceUrl?: string };
+/** `shelf`: the catalogue, the books' list and where each edition's two parts are fetched from (parts.ts); the page
+ *  carries none of their words. `base`: where the drawings are.
+ *  `keep`: every address given here says which file it is (the site's carry a hash of the file, `?v=`), so what is
+ *  fetched is kept on the device too (pictures.ts); without it, as in an artifact, in hand only.
+ *  `changelog` rides in the page in an artifact; on the site it is fetched from `logUrl` when the list is opened.
+ *  `paceUrl` is where reading speeds are sent (pace/route.ts); without it, as in an artifact, they stay on the device. */
+export type HunnyData = { shelf: ShelfBook[]; base: string; keep?: boolean; version?: string; changelog?: string; logUrl?: string; paceUrl?: string };
 
 type FaceId = "news" | "garamond" | "literata" | "inter";
 type ThemeId = "paper" | "hunny" | "wood" | "night";
@@ -86,6 +90,8 @@ const T = {
     firstPub: (y: string, who: string) => `First published in ${y} by ${who}`,
     mine: "My bookshelf", theLib: "The library", newShelf: "A new shelf", nameIt: "Name this shelf",
     noneMine: "The books you open come to lie here.", noneLib: "Every book is on your shelves.", noneOwn: "Nothing on this shelf.",
+    coming: "This book is on its way", noBook: "This book could not be fetched. Try again in a moment.",
+    noRest: "The rest of this book did not arrive. Tap here to ask for it again.",
   },
   es: {
     contents: "Índice", settings: "Ajustes", share: "Compartir una cita",
@@ -105,6 +111,8 @@ const T = {
     firstPub: (y: string, who: string) => `Publicado por primera vez en ${y} por ${who}`,
     mine: "Mi estante", theLib: "La biblioteca", newShelf: "Un estante nuevo", nameIt: "Ponele nombre",
     noneMine: "Los libros que abrís vienen a quedar acá.", noneLib: "Todos los libros están en tus estantes.", noneOwn: "Nada en este estante.",
+    coming: "Este libro está en camino", noBook: "No se pudo traer este libro. Probá de nuevo en un momento.",
+    noRest: "El resto del libro no llegó. Tocá acá para pedirlo de nuevo.",
   },
 };
 
@@ -340,18 +348,97 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   const UI = deviceLang();
   const t = () => T[UI];
   const tb = () => T[book?.lang ?? UI];
-  const ids = [...new Set(data.books.map((b) => b.id))];
+  const ids = data.shelf.map((b) => b.id);
+  const partsOf = (id: string, lang?: Lang) => (lang ? data.shelf.find((b) => b.id === id)?.eds[lang] : undefined);
   // the languages there are books in, the device's first; the one they are read in is a setting (the Aa sheet)
-  const langs = ([UI, UI === "en" ? "es" : "en"] as Lang[]).filter((l) => data.books.some((b) => b.lang === l));
+  const langs = ([UI, UI === "en" ? "es" : "en"] as Lang[]).filter((l) => data.shelf.some((b) => b.eds[l]));
   if (!S.lang || !langs.includes(S.lang)) S.lang = langs[0];
-  /** A book as it is read now: its edition in the language set, or, when it has none, in the one it has. */
-  const ed = (id: string) => data.books.find((b) => b.id === id && b.lang === S.lang) ?? data.books.find((b) => b.id === id);
-  /** Where a drawing is fetched from: its file, and its version where the shelf came with them. */
-  const addr = (src: string) => `${data.base}${src}.webp${data.stamps?.[src] ? `?v=${data.stamps[src]}` : ""}`;
+
+  // ---------- the books, in parts ----------
+  // Marcos, 4 Dec: "the books cannot be download at once, cascade load the covers (have leather bound plain
+  // placeholders), and the first few pages, so if the user picks the book we start downloading the rest in the
+  // background". The page comes with the list of the books and none of their words (parts.ts). Each edition is
+  // fetched in two parts:
+  //   its head   when the shelf is shown, one book after another, My bookshelf first and then the library
+  //              (`bringBooks`, below). Until it is in, the book lies on the shelf plainly bound. With it the book has
+  //              its cloth, its stamping, its contents and its first pages, and can be opened.
+  //   its rest   when the book is picked (`openBook`). A chapter whose words have not arrived shows its heading
+  //              and waits (`buildUnit`); they come in under it (`wordsIn`).
+  // A part that could not be fetched is asked for again when it is next wanted; nothing here throws.
+  const have = new Map<string, Book>(); // the editions in hand, by edKey: whole, or their first pages with the rest to come
+  const pops = new Map<string, Pop[]>(); // their popular passages, as far as they have arrived
+  const stamps: Record<string, string> = {}; // each drawing's version, by its name ("pooh/c1"), as the heads give them
+  const heads = new Map<string, Promise<Book | null>>(); // on their way
+  const rests = new Map<string, Promise<boolean>>();
+  const part = <P>(at: string): Promise<P> => text(at, !data.keep).then((json) => JSON.parse(json) as P);
+  /** The language a book is read in now: the one set, or, when the book has no edition in it, the one it has. */
+  const langOf = (id: string): Lang | undefined => (partsOf(id, S.lang) ? S.lang : (["en", "es"] as Lang[]).find((l) => partsOf(id, l)));
+  /** A book as it is read now, once it is in hand: its edition in the language set, or, when it has none, in the
+   *  one it has. */
+  const ed = (id: string) => have.get(`${id}:${langOf(id)}`);
+  /** An edition's head: in hand, or fetched now. Null when it could not be had. */
+  function needHead(id: string, lang = langOf(id)): Promise<Book | null> {
+    const key = `${id}:${lang}`;
+    const got = have.get(key);
+    const at = partsOf(id, lang);
+    if (got || !at) return Promise.resolve(got ?? null);
+    let p = heads.get(key);
+    if (!p) {
+      p = part<Head>(at.head).then(
+        (hd) => {
+          heads.delete(key);
+          if (!Array.isArray(hd?.book?.units)) return null; // not a head: as good as not had
+          Object.assign(stamps, hd.stamps);
+          pops.set(key, hd.pop ?? []);
+          have.set(key, hd.book);
+          headIn(hd.book);
+          return hd.book;
+        },
+        () => {
+          heads.delete(key);
+          return null;
+        },
+      );
+      heads.set(key, p);
+    }
+    return p;
+  }
+  /** The rest of an edition: in hand, or fetched now. Says whether the book is whole. */
+  function needRest(b: Book): Promise<boolean> {
+    const key = edKey(b);
+    const at = partsOf(b.id, b.lang);
+    if (!partial(b) || !at) return Promise.resolve(!partial(b));
+    let p = rests.get(key);
+    if (!p) {
+      p = part<Rest>(at.rest).then(
+        (r) => {
+          rests.delete(key);
+          if (r?.units) {
+            join(b, r);
+            pops.set(key, [...(pops.get(key) ?? []), ...(r.pop ?? [])]);
+          }
+          if (partial(b)) restOut(b);
+          else restIn(b);
+          return !partial(b);
+        },
+        () => {
+          rests.delete(key);
+          restOut(b);
+          return false;
+        },
+      );
+      rests.set(key, p);
+    }
+    return p;
+  }
+  /** Where a drawing is fetched from: its file, and its version where its book's head gave one. */
+  const addr = (src: string) => `${data.base}${src}.webp${stamps[src] ? `?v=${stamps[src]}` : ""}`;
+  /** A unit's drawings' addresses, in order: known from the book's head, before its words are in. */
+  const addrsIn = (u: Unit) => drawings(u).map((x) => addr(x.src!));
   /** A book's drawings, in reading order (its cover's first). The editions of a book share them. */
-  const addrsOf = (b: Book) => [...(b.cover.art ? [addr(b.cover.art.src)] : []), ...b.units.flatMap((u) => u.blocks.filter((x) => x.k === "img").map((x) => addr(x.src!)))];
-  /** A book's editions, the one being read first. */
-  const edsOf = (id: string) => [ed(id), ...data.books.filter((b) => b.id === id && b !== ed(id))].filter((b): b is Book => !!b);
+  const addrsOf = (b: Book) => [...(b.cover.art ? [addr(b.cover.art.src)] : []), ...b.units.flatMap(addrsIn)];
+  /** A book's editions in hand, the one being read first. */
+  const edsOf = (id: string) => [ed(id), ...langs.map((l) => have.get(`${id}:${l}`)).filter((b) => b !== ed(id))].filter((b): b is Book => !!b);
   // the line under "Library" in the dock: the language the shelf is in, in its own name
   const shelfSub = () => OWN[S.lang ?? UI];
 
@@ -434,17 +521,37 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   };
 
   /** A book as a thing on the shelf: its boards, the pages between them, a cloth cover stamped with its title; under
-   *  it, your place. */
+   *  it, your place. A book whose head has not arrived lies there plainly bound, in calf with nothing stamped on it:
+   *  the same book, which takes its cloth and its stamping when it comes (`bind`). */
   function cardOf(id: string) {
-    const b = ed(id)!;
-    const lang = b.lang;
     const card = h("button", "lib-card");
     card.type = "button";
     card.dataset.book = id;
-    card.dataset.lang = lang;
+    // (each face of it is its own plane: hunny.css, "THE BOOK")
+    card.innerHTML = `<div class="bk"><i class="bk-sh"></i>
+      <div class="bk-body"><i class="bk-back"></i><i class="bk-back-r"></i><i class="bk-back-b"></i><i class="bk-pg-t"></i><i class="bk-pg-l"></i><i class="bk-pg-r"></i><i class="bk-pg-b"></i></div>
+      <div class="bk-leaf"><i class="bk-in"></i><i class="bk-bd-l"></i><i class="bk-bd-r"></i><i class="bk-bd-b"></i><div class="bk-cover"><div class="bk-plate"></div></div></div></div>
+      <div class="lib-go"><div class="lib-where">&nbsp;</div><i class="lib-prog"><i></i></i></div>`;
+    card.onclick = () => pick(id, card);
+    const b = ed(id);
+    if (b) bind(card, b);
+    else {
+      card.classList.add("plain");
+      card.dataset.cloth = "calf";
+      card.setAttribute("aria-busy", "true");
+      card.setAttribute("aria-label", t().coming);
+    }
+    return card;
+  }
+  /** The card is this book: its cloth and foil, what is stamped on its cover, and under it your place. */
+  function bind(card: HTMLElement, b: Book) {
+    const id = b.id;
+    card.dataset.lang = b.lang;
     // its binding: the cloth and the foil it names, whose colours are the stylesheet's (hunny.css, "the binder's cloths")
     card.dataset.cloth = b.cover.cloth;
     card.dataset.foil = b.cover.foil;
+    card.removeAttribute("aria-busy");
+    card.removeAttribute("aria-label");
     const pos = store.pos[id];
     const u = pos ? b.units.find((x) => x.id === pos.u) : undefined;
     const ui = u ? b.units.indexOf(u) : -1;
@@ -455,21 +562,77 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     const vol = `${t().vol} ${roman(ids.indexOf(id) + 1)}`;
     // the title is in the edition's own language. No button: the book is what is tapped (Marcos, 4 Dec: "on main
     // remove the continue button")
-    // (each face of it is its own plane: hunny.css, "THE BOOK")
-    card.innerHTML = `<div class="bk" lang="${lang}"><i class="bk-sh"></i>
-      <div class="bk-body"><i class="bk-back"></i><i class="bk-back-r"></i><i class="bk-back-b"></i><i class="bk-pg-t"></i><i class="bk-pg-l"></i><i class="bk-pg-r"></i><i class="bk-pg-b"></i></div>
-      <div class="bk-leaf"><i class="bk-in"></i><i class="bk-bd-l"></i><i class="bk-bd-r"></i><i class="bk-bd-b"></i><div class="bk-cover"><div class="bk-plate">
+    card.querySelector<HTMLElement>(".bk")!.lang = b.lang;
+    card.querySelector(".bk-plate")!.innerHTML = `
         <div class="lib-art">${art ? `<span class="ink" data-src="${addr(art.src)}" style="aspect-ratio:${art.w}/${art.h}"></span>` : ""}</div>
         <h2 class="lib-title">${b.title}</h2>
         ${b.subtitle ? `<i class="lib-orn"></i><p class="lib-sub">${b.subtitle}</p>` : ""}
-        <div class="lib-by">${b.author} · ${b.year}</div>
-      </div></div></div></div>
-      <div class="lib-go"><div class="lib-where">${u ? `<b>${Math.round((ui / b.units.length) * 100)}%</b> ${u.kicker || u.title}` : vol}</div>
-      <i class="lib-prog"><i style="width:${u ? ((ui + 0.5) / b.units.length) * 100 : 0}%"></i></i></div>`;
-    card.onclick = () => openBook(id, false, card);
+        <div class="lib-by">${b.author} · ${b.year}</div>`;
+    card.querySelector(".lib-where")!.innerHTML = u ? `<b>${Math.round((ui / b.units.length) * 100)}%</b> ${u.kicker || u.title}` : vol;
+    card.querySelector<HTMLElement>(".lib-prog i")!.style.width = `${u ? ((ui + 0.5) / b.units.length) * 100 : 0}%`;
     drawInks(card);
-    return card;
   }
+  /** A book is tapped. One that is in hand opens. One that has not arrived is asked for now, ahead of the others,
+   *  and opens when it comes if the reader is still there and has not turned to something else. */
+  let wanted = "";
+  function pick(id: string, card: HTMLElement) {
+    if (ed(id)) {
+      wanted = "";
+      return openBook(id, false, card);
+    }
+    haptic.select();
+    wanted = id;
+    void needHead(id).then((b) => {
+      if (wanted !== id) return;
+      wanted = "";
+      if (!b) return say(t().noBook);
+      const now = lib.querySelector<HTMLElement>(`.lib-card[data-book="${id}"]`);
+      if (now && shelf && !paneId && !opening && !logOpen) openBook(id, false, now);
+    });
+  }
+  /** A head has arrived. On the shelf its book takes its cloth and its stamping: the same book, never another laid
+   *  over it. The cloth crosses over and the stamping comes up (hunny.css, "A BOOK ARRIVES"). */
+  function headIn(b: Book) {
+    if (ed(b.id) === b) {
+      const card = lib.querySelector<HTMLElement>(`.lib-card.plain[data-book="${b.id}"]`);
+      if (card) {
+        card.classList.add("struck");
+        card.classList.remove("plain");
+        bind(card, b);
+        window.setTimeout(() => card.classList.remove("struck"), 1200);
+        if (!bringing) footNote();
+      }
+    }
+    keptAgain(b);
+  }
+  /** The shelf's books come one after another, in the order they lie: My bookshelf and the reader's other
+   *  sections, then the library. With each head its cover's drawing is fetched (`bind`), then its first pages'.
+   *  No more of a book is fetched until it is picked; `warmBook` does the rest. */
+  let bringing = false;
+  async function bringBooks() {
+    if (bringing) return;
+    bringing = true;
+    const missed = new Set<string>();
+    for (;;) {
+      const id = [...shelves().flatMap((sh) => known(sh.books)), ...libIds()].find((x) => !ed(x) && !missed.has(x));
+      if (!id) break;
+      const b = await needHead(id);
+      if (!b) missed.add(id);
+      else ahead(b.units.filter((u) => !u.late).flatMap(addrsIn));
+    }
+    bringing = false;
+    footNote();
+    // every book is in hand, so every drawing's address is known: what else the device keeps is of books and
+    // drawings that are no longer these, and goes
+    if (!missed.size && data.keep) onlyOnDevice([...data.shelf.flatMap((x) => Object.values(x.eds).flatMap((e) => [e.head, e.rest])), ...ids.flatMap((id) => (ed(id) ? addrsOf(ed(id)!) : []))]);
+  }
+  // a book that could not be fetched is tried again when the network is back
+  const onOnline = () => {
+    void bringBooks();
+    if (book && partial(book)) void needRest(book);
+  };
+  window.addEventListener("online", onOnline);
+  cleanups.push(() => window.removeEventListener("online", onOnline));
   /** A section: its name, a wave to the edge, and its books. `own`: one the reader made, whose name is theirs to
    *  write. A section with no books says what comes to lie in it. */
   function secOf(key: string, name: string, books: string[], none: string, own?: Shelf) {
@@ -525,7 +688,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     inner.appendChild(h("div", "lib-new", `<span>${t().newShelf}</span>`));
     inner.appendChild(secOf("lib", t().theLib, libIds(), t().noneLib));
     // at the foot: what the books on the shelf say of themselves (whose drawings, whose translation), each once
-    const note = h("p", "lib-note", [...new Set(ids.map((id) => ed(id)?.note).filter(Boolean))].join(" "));
+    const note = h("p", "lib-note", "<span></span>");
     if (data.version) {
       // the version, quiet, at the foot; a tap opens the list of changes
       const ver = h("button", "lib-ver", `v${data.version}`);
@@ -535,7 +698,17 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     }
     inner.appendChild(note);
     lib.appendChild(inner);
+    footNote(true);
     lib.scrollTop = y;
+  }
+  /** The foot's line says what the books in hand say of themselves. It is written when the shelf is laid, and once
+   *  more when the books have come (not at each one: the line would grow under the reader's eye), fading in. */
+  function footNote(laid = false) {
+    const said = lib.querySelector<HTMLElement>(".lib-note span");
+    const now = [...new Set(ids.map((id) => ed(id)?.note).filter(Boolean))].join(" ");
+    if (!said || said.textContent === now) return;
+    said.textContent = now;
+    if (!laid && !stillPlease()) said.animate?.([{ opacity: 0 }, { opacity: 1 }], { duration: 420, easing: "ease-out" });
   }
   // A book is held, lifted, and let go somewhere else (shelf.ts). The books are moved where they stand, and the
   // order is written down from the shelf as it then is.
@@ -549,7 +722,10 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       also: ".lib-sh, .lib-none, .lib-new, .lib-note",
       inset: { bottom: 84 }, // the dock
       can: () => shelf && !paneId && !opening,
-      onLift: () => haptic.select(),
+      onLift: () => {
+        wanted = ""; // a book that was tapped before it had arrived is not opened under a held one
+        haptic.select();
+      },
       onHover(gap) {
         lib.querySelectorAll(".over").forEach((el) => el.classList.remove("over"));
         if (gap?.kind === "new") lib.querySelector(".lib-new")?.classList.add("over");
@@ -682,7 +858,9 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     const u = (pos && book.units.find((x) => x.id === pos.u)) || book.units[0];
     const at = pos && pos.u === u.id ? { i: pos.i, f: pos.f } : null;
     showUnit(u, at, 0);
-    if (at) document.fonts?.ready.then(() => unit?.id === u.id && relayout({ u: u.id, ...at }));
+    if (at) document.fonts?.ready.then(() => unit?.id === u.id && !u.late && relayout({ u: u.id, ...at }));
+    // picked: the rest of it starts on its way, behind the page (the books, in parts)
+    void needRest(b);
     warmBook(book, u);
     if (!keep) haptic.select();
     let wait = instant ? 320 : 1150; // the cover's swing
@@ -693,8 +871,9 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       readX.to(0, SPRINGS.settle, tidyShelf);
       wait = 520;
     }
-    // opened at a bookmark or a highlight: its paragraph shows itself once the page is the screen
-    if (to) setTimeout(() => book === b && unit?.id === to.u && flash(blockEls.find((e) => +e.dataset.i! === to.i)), wait);
+    // opened at a bookmark or a highlight: its paragraph shows itself once the page is the screen (and its words
+    // are in: `wordsIn`)
+    if (to) flashSoon(to.u, to.i, wait);
   }
 
   // ---------- a book opens ----------
@@ -843,7 +1022,8 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   // Marcos, 3 Dec: "Preload images please"; 4 Dec: "find a way to preload the images onto the books. Can we have
   // memory not just cache? And if loading is required fade in the image, don't blast it at once". The drawings are
   // the reader's to keep (pictures.ts): fetched once, held in the page's memory and, on the site, on the device.
-  //   on the shelf   every cover, then each book's first pages. The rest of a book waits until it is picked.
+  //   on the shelf   each book's cover, then its first pages, as its head arrives (`bringBooks`). The rest of a book
+  //                  waits until it is picked.
   //   in a book      all its drawings decoded for the page turn, the chapter being read first and then outward
   //                  from it, a chapter every little while so the page being read is never kept waiting.
   /** Put each drawing in its place: at once when it is in hand; when it has to be fetched its place stays empty
@@ -875,15 +1055,6 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     };
     step();
   }
-  /** On the shelf: every cover, and each book's first pages. No more of a book is fetched until it is picked
-   *  (Marcos, 4 Dec: "the books cannot be download at once, cascade load the covers ... and the first few pages, so
-   *  if the user picks the book we start downloading the rest in the background"); `warmBook` does the rest. */
-  const warmShelf = () => {
-    const all = ids.map(ed).filter((b): b is Book => !!b);
-    const pages = (b: Book) => b.units.slice(0, 3).flatMap((u) => u.blocks.filter((x) => x.k === "img").map((x) => addr(x.src!)));
-    ahead(all.flatMap((b) => (b.cover.art ? [addr(b.cover.art.src)] : [])));
-    ahead(all.flatMap(pages));
-  };
   cleanups.push(() => clearTimeout(warmT));
   /** Back to the shelf. The book closes into its place there; `slide`: the page is going off to the side under a
    *  finger, and carries on that way. */
@@ -896,6 +1067,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     store.open = undefined;
     save();
     renderLibrary();
+    void bringBooks(); // (the language may have changed under the book: the shelf's books in it are asked for)
     atShelf(true);
     const gone = () => {
       book = null;
@@ -924,16 +1096,22 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     return el;
   }
 
-  /** A unit's column of words and drawings, built into `page`: the reader's own, or the card a chapter comes in on. */
+  /** A unit's column of words and drawings, built into `page`: the reader's own, or the card a chapter comes in on.
+   *  A unit whose words have not arrived (the books, in parts) is built as far as it is known, and as it will be:
+   *  what stands above its heading, the heading, the drawings that stand before its first words, and where those
+   *  words begin three dots that wait, keeping the room of its first lines. Its words come in there when they
+   *  arrive (`wordsIn`), so nothing that is on the page moves, and in Pages nothing changes its page. */
   function buildUnit(u: Unit, page: HTMLElement) {
     page.innerHTML = "";
     if (u.id === FRONT) return buildFront(page);
-    const blocks = [...u.blocks];
+    // what stands before the first words: of a unit still to come, the head says which drawings those are
+    const top = u.late ? (u.pics ?? []).slice(0, u.lead ?? 0) : u.blocks;
+    let used = 0;
     // a map at the very start is the frontispiece: before the heading
-    if (blocks[0]?.k === "img" && blocks[0].map) page.appendChild(blockHtml(blocks.shift()!, false, false));
+    if (top[used]?.k === "img" && top[used].map) page.appendChild(blockHtml(top[used++], false, false));
     const head = h("header", "pg-head");
     let headPic: HTMLElement | null = null;
-    if (blocks[0]?.k === "img") headPic = blockHtml(blocks.shift()!, false, true);
+    if (top[used]?.k === "img") headPic = blockHtml(top[used++], false, true);
     if (headPic) page.appendChild(headPic);
     // a short title is the headline under its kicker; a long one ("In Which We Are Introduced to…") reads as a
     // lead-in under "Chapter One"
@@ -945,13 +1123,62 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     page.appendChild(head);
     const text = h("div", "pg-text");
     text.lang = book!.lang;
+    text.dataset.from = `${used}`;
+    page.appendChild(text);
+    if (!u.late) return fillUnit(u, page, text);
+    text.classList.add("late");
+    for (const b of top.slice(used)) text.appendChild(blockHtml(b, false, false));
+    text.dataset.from = `${top.length}`;
+    waiting(text, true);
+    void needRest(book!);
+  }
+  const WAITS = ":scope > .wait, :scope > .wait-no";
+  /** The place of words that are on their way: three dots, breathing; or, when they could not be fetched, a line
+   *  that says so and asks again when it is tapped. Either keeps the room the chapter's first lines will take (the
+   *  lines beside its drop cap, which a page never parts: `pieces`), so a page laid out while it waits is the page
+   *  the words come to. */
+  function waiting(text: HTMLElement, coming: boolean) {
+    text.querySelector(WAITS)?.remove();
+    const room = (el: HTMLElement) => {
+      text.appendChild(el);
+      // measured off a paragraph set as the first one is, and kept in ems so it follows the type's size
+      const probe = h("p", "first", "Xx xx xxx xxxx xx xxx xxxxx xx xxxx xxx xx xxxxx xxx xx xxxx xxx xxxxx xx xxx xxxx xx xxx xxxxx xx xxxx xxx xx xxxxx xxx xx xxxx");
+      probe.style.visibility = "hidden";
+      text.appendChild(probe);
+      const box = probe.getBoundingClientRect();
+      // (a page drawn small, as while its book opens, measures small: `k` is by how much)
+      const k = probe.offsetHeight ? box.height / probe.offsetHeight : 0;
+      const fs = (parseFloat(getComputedStyle(probe).fontSize) || 19) * k;
+      const range = document.createRange();
+      range.selectNodeContents(probe);
+      let foot = box.top;
+      for (const r of Array.from(range.getClientRects())) if (r.width > 0 && r.height > 0 && r.top < box.top + fs * 3.1) foot = Math.max(foot, r.bottom);
+      probe.remove();
+      if (fs && foot > box.top) el.style.minHeight = `${((foot - box.top) / fs).toFixed(3)}em`;
+    };
+    if (coming) return room(h("div", "hr wait", "<i></i><i></i><i></i>"));
+    const no = h("div", "n wait-no", tb().noRest);
+    no.setAttribute("role", "button");
+    no.onclick = (e) => {
+      e.stopPropagation();
+      if (!book) return;
+      haptic.select();
+      waiting(text, true);
+      void needRest(book);
+    };
+    room(no);
+  }
+  /** A unit's words and drawings into its column, after the heading, and under them what comes next. */
+  function fillUnit(u: Unit, page: HTMLElement, text: HTMLElement) {
+    // (a column that was waiting has its first drawings in it already: they stay, the dots go)
+    text.classList.remove("late");
+    text.querySelector(WAITS)?.remove();
     let firstDone = false;
-    for (const b of blocks) {
+    for (const b of u.blocks.slice(+(text.dataset.from ?? 0))) {
       const first = !firstDone && b.k === "p";
       if (first) firstDone = true;
       text.appendChild(blockHtml(b, first, false));
     }
-    page.appendChild(text);
     // what comes next
     const n = book!.units.indexOf(u);
     const next = book!.units[n + 1];
@@ -967,6 +1194,91 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     popsIn(u, els);
     highsIn(u, els);
   }
+  // ---------- words that arrive after their page ----------
+  // The chapter on the page was built before its words came. `lateAt`: where in it the reader was going (their
+  // place, a bookmark), kept until there are words to find it by; `lateDir`: it was come to from the chapter after,
+  // so its end is where to be.
+  let lateAt: { i: number; f: number } | null = null;
+  let lateDir = 0;
+  let lateT = 0;
+  let lateDip = false;
+  let flashAt: { u: string; i: number } | null = null;
+  let flashT = 0;
+  /** A paragraph shows itself (it was gone to by name) once the page has landed, `ms` on, and its words are in. */
+  function flashSoon(u: string, i: number, ms: number) {
+    clearTimeout(flashT);
+    flashAt = { u, i };
+    flashT = window.setTimeout(() => {
+      const f = flashAt;
+      if (!f || unit?.id !== f.u || unit.late) return; // not there yet: `wordsIn` shows it
+      flashAt = null;
+      flash(blockEls.find((e) => +e.dataset.i! === f.i));
+    }, ms);
+  }
+  /** The rest of a book has arrived. If the chapter on the page was waiting for its words, they come in under its
+   *  heading, which stays where it is. A reader who was going to a place further into it (their own, a bookmark)
+   *  is taken there: the page dips first, and comes back at the place, so nothing is seen to jump. Not under a page
+   *  that is turning or a chapter on its way: once that has landed. */
+  function wordsIn() {
+    clearTimeout(lateT);
+    const text = page.querySelector<HTMLElement>(":scope > .pg-text.late");
+    const undip = () => {
+      if (!lateDip) return;
+      lateDip = false;
+      requestAnimationFrame(() => page.classList.remove("swap"));
+    };
+    if (!book || !unit || unit.late || !text) return undip();
+    if (flip || going || pulling || opening) return void (lateT = window.setTimeout(wordsIn, 140));
+    if (!lateDip && !stillPlease() && (lateDir < 0 || (lateAt && (lateAt.i > 0 || lateAt.f > -2)))) {
+      lateDip = true;
+      page.classList.add("swap");
+      return void (lateT = window.setTimeout(wordsIn, 160));
+    }
+    const dipped = lateDip;
+    const u = unit;
+    const had = text.children.length - 1; // its first drawings, which are there already
+    fillUnit(u, page, text);
+    blockEls = [...page.querySelectorAll<HTMLElement>(".pg-text [data-i]")];
+    const at = lateAt;
+    const dir = lateDir;
+    lateAt = null;
+    lateDir = 0;
+    mark = null; // (the reading speed's stretch: these words were not read)
+    relayout(at ? { u: u.id, ...at } : null);
+    if (!at && dir < 0) {
+      if (S.mode === "pages") setPage(lastWords());
+      else scroller.scrollTop = scroller.scrollHeight;
+    }
+    lastY = scroller.scrollTop;
+    lastBar = "";
+    updateBar();
+    syncRibbon(true);
+    void preloadPictures(page);
+    undip();
+    // the words come up where the dots were (those in sight: the first of them)
+    if (!dipped && !stillPlease()) for (const el of Array.from(text.children).slice(had, had + 16)) el.animate?.([{ opacity: 0 }, { opacity: 1 }], { duration: 420, easing: "ease-out" });
+    const f = flashAt;
+    if (f && f.u === u.id) {
+      flashAt = null;
+      clearTimeout(flashT);
+      flashT = window.setTimeout(() => unit === u && flash(blockEls.find((e) => +e.dataset.i! === f.i)), 460);
+    }
+  }
+  /** The rest of `b` is in. */
+  function restIn(b: Book) {
+    if (book === b) wordsIn();
+    keptAgain(b);
+  }
+  /** The rest of `b` could not be fetched: a page waiting for it says so, quietly, where its words would be. */
+  function restOut(b: Book) {
+    if (book !== b) return;
+    for (const text of read.querySelectorAll<HTMLElement>(".pg-text.late")) waiting(text, false);
+    if (S.mode === "pages" && unit?.late && !flip && !going && !opening) relayout(null);
+  }
+  cleanups.push(() => {
+    clearTimeout(lateT);
+    clearTimeout(flashT);
+  });
   /** A book's front pages (Marcos, 3 Dec: "Milne has more pages before the illustrations I want that too for my
    *  book"): the half-title, the title page with its publisher and year, the imprint, a dedication where the book has
    *  one, and the contents with the page each chapter begins on. Each is a leaf: a page to itself in Pages. */
@@ -1013,6 +1325,9 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   function renderUnit(u: Unit, from?: HTMLElement) {
     if (from) page.replaceChildren(...Array.from(from.childNodes));
     else buildUnit(u, page);
+    // (a card built while its chapter's words were still on their way, which have come since)
+    const late = page.querySelector<HTMLElement>(":scope > .pg-text.late");
+    if (late && !u.late) fillUnit(u, page, late);
     blockEls = [...page.querySelectorAll<HTMLElement>(".pg-text [data-i]")];
   }
 
@@ -1384,7 +1699,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     }
     curl.draw(f.key, foldAt(u, tilt, scroller.clientWidth, scroller.clientHeight, curlR()), paper, f.under);
   });
-  const warmUnit = (u?: Unit) => u && warmPictures(u.blocks.filter((b) => b.k === "img").map((b) => addr(b.src!)));
+  const warmUnit = (u?: Unit) => u && warmPictures(addrsIn(u));
   /** No sheet to turn (no WebGL, or less motion asked for): the page has simply changed, with a breath of a fade. */
   function plainChange(dir: number) {
     page.animate?.(
@@ -1531,6 +1846,9 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     finishFlip();
     unit = u;
     mark = null;
+    // a unit whose words are still on their way: where to be in it once they are in (`wordsIn`)
+    lateAt = u.late ? at : null;
+    lateDir = u.late ? dir : 0;
     sizeLeaves();
     renderUnit(u, from);
     page.style.clipPath = "";
@@ -1579,7 +1897,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     }
     const n = book!.units.indexOf(u) - (unit ? book!.units.indexOf(unit) : 0);
     go(u, n >= 0 ? 1 : -1, 0, i !== null ? landAt(i) : null);
-    if (i !== null) setTimeout(() => flash(blockEls.find((e) => +e.dataset.i! === i)), 420);
+    if (i !== null) flashSoon(u.id, i, 420);
   }
   const flash = (el?: HTMLElement) => {
     if (!el) return;
@@ -1814,7 +2132,9 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
 
   function savePos() {
     if (!book) return;
-    const p = capture();
+    // a chapter still waiting for its words has no line to hold a place by: the place is the one being gone to in
+    // it, or its top
+    const p = capture() ?? (unit?.late ? { u: unit.id, i: lateAt?.i ?? 0, f: lateAt?.f ?? -2 } : null);
     if (p) store.pos[book.id] = p;
     save();
   }
@@ -2506,6 +2826,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   function closePane(velocity = 0) {
     if (!paneId) return;
     paneId = "";
+    keptFill = null;
     keyOn("");
     const el = paneEl;
     paneEl = null;
@@ -2601,6 +2922,17 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
 
   // ---------- contents ----------
   let tocTab: "toc" | "marks" | "highs" = "toc";
+  // A list of what is kept (bookmarks, highlights) may be up before every book it speaks of is in hand: it asks for
+  // the parts it lacks (`allMarks`, `markRows`, `allHighs`), and is written again, where it stands, when one comes.
+  let keptFill: (() => void) | null = null;
+  function keptAgain(b: Book) {
+    const list = paneEl?.querySelector<HTMLElement>(".toc.sc");
+    if (!keptFill || !list || (paneId === "toc" ? tocTab === "toc" : paneId !== "lib") || rowOpen) return;
+    if (!store.marks.some((m) => m.book === b.id) && !store.highs.some((m) => m.book === b.id)) return;
+    const y = list.scrollTop;
+    keptFill();
+    list.scrollTop = y;
+  }
   function buildToc(): HTMLElement {
     const b = book!;
     const el = h("div", "pn");
@@ -2633,7 +2965,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       list.innerHTML = "";
       list.scrollTop = 0;
       if (tocTab === "toc") {
-        const mapAt = b.units.find((u) => u.blocks.some((x) => x.k === "img" && x.map));
+        const mapAt = b.units.find((u) => drawings(u).some((x) => x.map));
         if (mapAt) {
           const r = h("button", "row", `<span class="k"></span><span class="tt">${tb().map}</span>`);
           r.onclick = () => {
@@ -2669,6 +3001,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
         if (!allMarks(list, b, fill)) list.appendChild(h("div", "empty", `${ICON.ribbon}${t().noMarks}`));
       } else if (!allHighs(list, b.id, false, fill, true)) list.appendChild(h("div", "empty", `${ICON.hi.replace('width="16" height="16"', 'width="22" height="22"')}${t().noHighs}`));
     };
+    keptFill = fill;
     fill();
     return el;
   }
@@ -2811,7 +3144,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       } else if (held && !cancel) {
         // the copy is made as the finger lifts: a phone lets a page write to the clipboard only then
         moved = true;
-        copy(words());
+        if (words()) copy(words());
       }
       lock = "";
     };
@@ -2869,6 +3202,9 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       const u = b.units.find((x) => x.id === m.u);
       if (!u) continue;
       n++;
+      // a bookmark in a chapter whose words are still to come is its chapter's name for now; they are asked for,
+      // and the row says its paragraph when they are in (`keptAgain`)
+      if (u.late) void needRest(b);
       const bl = u.blocks.find((x) => x.i === m.i);
       const snip = (bl?.html ?? "").replace(/<[^>]+>/g, " ").slice(0, 110);
       const r = h("div", "row kept", `<span class="k rib">${ICON.ribbon}</span><span class="tt" lang="${b.lang}">${snip}…<small>${u.kicker || u.title}</small></span>`);
@@ -2878,7 +3214,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
         list,
         r,
         [
-          { html: ICON.cp, label: t().copy, on: () => copy(words()) },
+          { html: ICON.cp, label: t().copy, on: () => (words() ? copy(words()) : say(t().coming)) },
           {
             html: ICON.bin,
             label: t().remove,
@@ -2957,6 +3293,8 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   /** Every bookmark, under the book it is in, `first` first. Says how many there were. */
   function allMarks(list: HTMLElement, first: Book | null, again: () => void): number {
     let n = 0;
+    // (a book with bookmarks that is not in hand yet is asked for; the list is written again when it comes)
+    for (const id of ids) if (!ed(id) && store.marks.some((m) => m.book === id)) void needHead(id);
     for (const b of shown(first)) {
       const group = h("div", "toc-g", b.title);
       list.appendChild(group);
@@ -2970,6 +3308,8 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
    *  another (a highlight is of words, so it stays in the language it was made in). Says how many there were. */
   function allHighs(list: HTMLElement, id: string, title: boolean, again: () => void, share: boolean): number {
     let n = 0;
+    // (an edition with highlights that is not in hand yet is asked for; the list is written again when it comes)
+    for (const l of langs) if (!have.has(`${id}:${l}`) && store.highs.some((m) => m.book === id && m.lang === l)) void needHead(id, l);
     for (const b of edsOf(id)) {
       const mine = b === ed(id);
       const name = title ? (mine ? b.title : `${b.title} · ${t().langs[b.lang]}`) : mine ? "" : t().langs[b.lang];
@@ -3023,6 +3363,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       for (const id of ids) n += allHighs(list, id, true, fill, false);
       if (!n) list.appendChild(h("div", "empty", `${ICON.hi.replace('width="16" height="16"', 'width="22" height="22"')}${t().noHighsLib}`));
     };
+    keptFill = fill;
     fill();
     return el;
   }
@@ -3049,32 +3390,62 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
    *  as the same paragraph of the other edition (the editions run paragraph for paragraph), under the sheet, which
    *  stays up. Every book keeps its place: a place is in a book, not in an edition. */
   let langT = 0;
+  let langWait = 0;
+  let langN = 0; // the last change asked for is the one that lands
   function setLang(l: Lang) {
     if (l === S.lang) return;
     if (!shelf) savePos();
     S.lang = l;
     save();
     clearTimeout(langT);
+    clearTimeout(langWait);
+    const turn = ++langN;
     if (shelf || !book) {
       if (paneId) fBarS.set(shelfSub());
-      lib.classList.add("swap");
-      langT = window.setTimeout(() => {
-        renderLibrary();
-        void lib.offsetHeight; // the new covers start out dipped, so that they come up
-        lib.classList.remove("swap");
-      }, 160);
+      // The covers are stamped again once the books are in hand in that language (the books, in parts), so the
+      // shelf goes from one language to the other and not by way of plain bindings. A moment is waited for them
+      // and no more: a book slower than that lies plainly bound until it comes.
+      let done = false;
+      const swap = () => {
+        if (done || turn !== langN) return;
+        done = true;
+        clearTimeout(langWait);
+        lib.classList.add("swap");
+        langT = window.setTimeout(() => {
+          renderLibrary();
+          void lib.offsetHeight; // the new covers start out dipped, so that they come up
+          lib.classList.remove("swap");
+          void bringBooks();
+        }, 160);
+      };
+      const lack = ids.filter((id) => !ed(id));
+      if (!lack.length) return swap();
+      void Promise.all(lack.map((id) => needHead(id))).then(swap);
+      langWait = window.setTimeout(swap, 1500);
       return;
     }
     const id = book.id;
-    if (ed(id) === book) return;
-    page.classList.add("swap");
-    langT = window.setTimeout(() => {
-      openBook(id, true, undefined, undefined, true);
-      if (paneId) fBarS.set(book?.title ?? "");
-      requestAnimationFrame(() => page.classList.remove("swap"));
-    }, 160);
+    const from = book;
+    if (langOf(id) === from.lang) return; // this book has no edition in it
+    // In a book: the other edition's head is fetched, and its rest too when the place is past its first pages; then
+    // the page dips and comes back as the same paragraph of it.
+    void needHead(id).then(async (b) => {
+      const here = unit;
+      if (b && here && b.units.find((x) => x.id === here.id)?.late) await needRest(b);
+      if (turn !== langN || book !== from || shelf) return;
+      if (!b) return say(t().noBook);
+      page.classList.add("swap");
+      langT = window.setTimeout(() => {
+        openBook(id, true, undefined, undefined, true);
+        if (paneId) fBarS.set(book?.title ?? "");
+        requestAnimationFrame(() => page.classList.remove("swap"));
+      }, 160);
+    });
   }
-  cleanups.push(() => clearTimeout(langT));
+  cleanups.push(() => {
+    clearTimeout(langT);
+    clearTimeout(langWait);
+  });
   function buildSettings(): HTMLElement {
     const wrap = h("div", "pn");
     wrap.appendChild(h("div", "pn-h", `<span class="pn-t">${t().settings}</span>`));
@@ -3249,7 +3620,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     // different book"): each in its own name. On the shelf it is the shelf's; in a book it is offered when that
     // book has more than one.
     const r8 = h("div", "pn-row side");
-    const speaks = shelf || !book ? langs : langs.filter((l) => data.books.some((b) => b.id === book!.id && b.lang === l));
+    const speaks = shelf || !book ? langs : langs.filter((l) => partsOf(book!.id, l));
     if (speaks.length > 1) {
       const lg = segmented(
         speaks.map((l) => ({ v: l, html: `<span lang="${l}">${OWN[l]}</span>` })),
@@ -3483,7 +3854,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
    *  whether or not they show: the Settings switch only draws the line or not. */
   function popsIn(u: Unit, els: HTMLElement[]) {
     if (!book) return;
-    for (const q of data.popular?.[edKey(book)] ?? []) {
+    for (const q of pops.get(edKey(book)) ?? []) {
       if (q.u !== u.id) continue;
       const el = els.find((e) => +e.dataset.i! === q.i);
       if (!el) continue;
@@ -4115,15 +4486,44 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   cleanups.push(() => window.removeEventListener("resize", onResize));
 
   // ---------- start ----------
-  // the drawings are kept on the device where their addresses say which drawings they are
-  if (data.stamps) keepOnDevice(data.books.flatMap(addrsOf));
+  // what is fetched is kept on the device where its address says which file it is
+  if (data.keep) keepOnDevice();
   paperGrain();
   cleanups.push(() => grainUrl && URL.revokeObjectURL(grainUrl));
   renderLibrary();
-  readX.jump(1);
-  atShelf(true);
-  if (store.open && ed(store.open)) openBook(store.open, true);
-  window.setTimeout(warmShelf, 400);
+  const last = store.open && langOf(store.open) ? store.open : "";
+  if (!last) {
+    readX.jump(1);
+    atShelf(true);
+    void bringBooks();
+  } else {
+    // The book that was open comes back open. Its head is fetched first, ahead of the shelf's, and its rest too
+    // when the place kept in it is past its first pages; until then the screen is the page's own paper, bare, so
+    // the shelf does not show and go. If the book is slow (four seconds) or cannot be had, it is the shelf after all.
+    root.classList.add("boot");
+    readX.jump(0);
+    let done = false;
+    let bootT = 0;
+    const start = (b: Book | null) => {
+      if (done) return;
+      done = true;
+      clearTimeout(bootT);
+      root.classList.remove("boot");
+      if (b) openBook(last, true);
+      else {
+        atShelf(true);
+        readX.to(1, SPRINGS.settle);
+      }
+      void bringBooks();
+    };
+    bootT = window.setTimeout(() => start(ed(last) ?? null), 4000);
+    cleanups.push(() => clearTimeout(bootT));
+    void needHead(last).then(async (b) => {
+      const at = store.pos[last];
+      if (b && at && b.units.find((u) => u.id === at.u)?.late) await needRest(b);
+      start(b);
+    });
+  }
 
   return () => {
     savePos();

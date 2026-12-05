@@ -173,7 +173,8 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 /* a book's cloth and foil: on its card, and on its cover while that is carried open (.hb-lift). A book names them
    in its manifest (data/hunny/books/<id>/book.json, `cover`), and their colours are here and nowhere else.
    THE BINDER'S CLOTHS: linen (what a book that names none is bound in), honey, crimson, forest, navy, plum, teal,
-   slate, tan. Each is the cloth, its lit side and its shaded side; the reader's accent for it is above.
+   slate, tan. Each is the cloth, its lit side and its shaded side; the reader's accent for it is above. And calf,
+   which no book names: the plain binding a book lies in until it has arrived (below, "A BOOK ARRIVES").
    THE FOILS: cream (the plain one), gold, silver, copper, and ink for a pale cloth. Each is the foil, its glint and
    its shade. A new cloth or foil is a line here (and four accents above), never a colour in a book's folder. */
 .lib-card, .hb-lift { --cloth: #7d7468; --cloth-hi: #8f867a; --cloth-lo: #5c554c; --foil: #f3ecdc; --foil-hi: #ffffff; --foil-lo: #d8cfbc; --edge: #efe6d2; --edge-lo: #cfc3a8; }
@@ -185,10 +186,27 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 [data-cloth="teal"] { --cloth: #17616a; --cloth-hi: #207c86; --cloth-lo: #0d4047; }
 [data-cloth="slate"] { --cloth: #3f4b57; --cloth-hi: #53616f; --cloth-lo: #29323b; }
 [data-cloth="tan"] { --cloth: #b08a5a; --cloth-hi: #c6a274; --cloth-lo: #7f6039; }
+[data-cloth="calf"] { --cloth: #6b4a33; --cloth-hi: #84603f; --cloth-lo: #432c1c; }
 [data-foil="gold"] { --foil: #e3bd5f; --foil-hi: #fbeeb4; --foil-lo: #b3842a; }
 [data-foil="silver"] { --foil: #e9ecf0; --foil-hi: #ffffff; --foil-lo: #a3acb7; }
 [data-foil="copper"] { --foil: #df9a6c; --foil-hi: #f8d3b6; --foil-lo: #a9622f; }
 [data-foil="ink"] { --foil: #2a211a; --foil-hi: #4d4034; --foil-lo: #120d09; }
+/* A BOOK ARRIVES (reader.ts, "the books, in parts"; Marcos, 4 Dec: "cascade load the covers (have leather bound
+   plain placeholders)"). The page comes with the list of the books and not the books. Until a book's head is in,
+   it lies on the shelf plainly bound: calf, nothing stamped on it, nothing under it. When it comes it is the same
+   book that changes, never another laid over it: the leather crosses over to the book's own cloth (a cloth's three
+   colours are registered as colours so that they can be crossed between) and the stamping, and the place under
+   it, come up. */
+@property --cloth { syntax: "<color>"; inherits: true; initial-value: #7d7468; }
+@property --cloth-hi { syntax: "<color>"; inherits: true; initial-value: #8f867a; }
+@property --cloth-lo { syntax: "<color>"; inherits: true; initial-value: #5c554c; }
+.lib-card.plain .bk-plate, .lib-card.plain .lib-go { opacity: 0; }
+.lib-card.struck:not(.lifted) { transition: transform .5s cubic-bezier(.22, 1, .36, 1), --cloth .7s ease, --cloth-hi .7s ease, --cloth-lo .7s ease; }
+.lib-card.struck .bk-plate, .lib-card.struck .lib-go { transition: opacity .6s ease .2s; }
+/* the book that was open is on its way back (reader.ts, "start"): the page's bare paper is the screen until it is
+   in, so the shelf does not show and go */
+.hb.boot .hb-lib, .hb.boot .hb-dock, .hb.boot .hb-shade { visibility: hidden; }
+.hb.boot .hb-read { pointer-events: none; }
 .lib-card {
   position: relative; padding: 0 0 18px; cursor: pointer; display: flex; flex-direction: column; color: var(--ink); text-align: left;
   border: 0; background: none; font: inherit; min-width: 0; transition: transform .5s cubic-bezier(.22, 1, .36, 1);
@@ -356,6 +374,15 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 .pg-text .h { margin: 2.4em 0 1.1em; text-align: center; font: 400 1.22em/1.25 var(--display); font-variation-settings: "opsz" 9; text-wrap: balance; }
 .pg-text .hr { height: 1.6em; margin: 1.2em 0; display: flex; justify-content: center; align-items: center; gap: .9em; }
 .pg-text .hr i { width: 3px; height: 3px; border-radius: 50%; background: var(--mute); }
+/* a chapter whose words are on their way (reader.ts, `buildUnit`): the three dots that part two scenes, breathing
+   one after another where its first words will begin; or, when the words could not be fetched, a line that says so.
+   Either keeps the room of the chapter's first lines (reader.ts measures it; this height is for when it cannot) */
+.pg-text .hr.wait { justify-content: flex-start; align-items: flex-start; box-sizing: border-box; height: auto; min-height: 3.2em; margin: 0; padding-top: .75em; }
+.pg-text .hr.wait i { animation: hb-wait 1.5s ease-in-out infinite; }
+.pg-text .hr.wait i:nth-child(2) { animation-delay: .2s; }
+.pg-text .hr.wait i:nth-child(3) { animation-delay: .4s; }
+@keyframes hb-wait { 0%, 70%, 100% { opacity: .25; } 35% { opacity: 1; } }
+.pg-text .wait-no { min-height: 3.2em; margin: 0; text-align: left; cursor: pointer; }
 .pg-text mark { background: var(--hi); color: inherit; border-radius: 1px; padding: .14em 0; -webkit-box-decoration-break: clone; box-decoration-break: clone; cursor: pointer; transition: background .3s ease; }
 .pg-text mark.fresh { animation: hb-mark .6s ease-out; }
 @keyframes hb-mark { from { background: transparent; } }

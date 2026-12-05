@@ -2,6 +2,7 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { parseBook, withPictures, type Book, type BookMeta, type Cover, type Dedication, type Lang, type Picture } from "./book.ts";
+import { split, type ShelfBook } from "./parts.ts";
 import { shelfPopular, type Popular, type PopularQuote } from "./popular.ts";
 
 /**
@@ -12,6 +13,9 @@ import { shelfPopular, type Popular, type PopularQuote } from "./popular.ts";
  * a markdown file for each language, `pictures.json` and `popular.json` when it has them. Its drawings are in
  * public/kit/hunny/img/<id>/. Nothing here or in the reader names a book: a folder added is a book on the shelf.
  * How to add one, and what the reader needs of it: data/hunny/README.md.
+ *
+ * The reader is not handed the books whole: the page carries a catalogue, and each edition goes out in two files
+ * (parts.ts; `shelfParts` below makes them, `siteShelf` is the site's).
  *
  * The Book of Hunny is Marcos's and lives in his private repo: its files here are a copy made with his yes (3 Dec),
  * and a new copy needs it again.
@@ -120,11 +124,50 @@ export function pictureStamps(books: Book[], dir = PICTURES): Record<string, str
   const stamp = (src?: string) => {
     if (!src || stamps[src]) return;
     const file = path.join(dir, `${src}.webp`);
-    if (fs.existsSync(file)) stamps[src] = crypto.createHash("sha1").update(fs.readFileSync(file)).digest("hex").slice(0, 10);
+    if (fs.existsSync(file)) stamps[src] = hashOf(fs.readFileSync(file));
   };
   for (const b of books) {
     stamp(b.cover.art?.src);
     for (const u of b.units) for (const bl of u.blocks) if (bl.k === "img") stamp(bl.src);
   }
   return stamps;
+}
+
+/** A file of the shelf in parts: an edition's head or its rest, as JSON. */
+export type PartFile = { name: string; body: string };
+const hashOf = (body: string | Buffer) => crypto.createHash("sha1").update(body).digest("hex").slice(0, 10);
+
+/**
+ * The shelf in parts (parts.ts): the catalogue the page carries, and the files it names, two an edition
+ * (`<id>.<lang>.head.json`, `<id>.<lang>.rest.json`). `at` is where the files are served from. `versioned`: each
+ * address carries the start of a hash of its file (`?v=`), as a drawing's does, so it never names two files and
+ * can be kept for good; without, the reader asks the server each time whether the file has changed.
+ */
+export function shelfParts(books: Book[], popular: Popular, stamps: Record<string, string>, at: string, versioned = true): { shelf: ShelfBook[]; files: PartFile[] } {
+  const shelf: ShelfBook[] = [];
+  const files: PartFile[] = [];
+  for (const b of books) {
+    let entry = shelf.find((x) => x.id === b.id);
+    if (!entry) shelf.push((entry = { id: b.id, eds: {} }));
+    const { head, rest } = split(b, popular[`${b.id}:${b.lang}`], stamps);
+    const file = (part: string, data: unknown) => {
+      const f = { name: `${b.id}.${b.lang}.${part}.json`, body: JSON.stringify(data) };
+      files.push(f);
+      return `${at}${f.name}${versioned ? `?v=${hashOf(f.body)}` : ""}`;
+    };
+    entry.eds[b.lang] = { head: file("head", head), rest: file("rest", rest) };
+  }
+  return { shelf, files };
+}
+
+/** Where the site serves the parts: app/(hunny)/kit/hunny/books/[part]/route.ts, a file each, made with the site. */
+export const PARTS_AT = "/kit/hunny/books/";
+let site: ReturnType<typeof shelfParts> | null = null;
+/** The site's shelf in parts, made once for a build: the page takes its catalogue and the route serves its files. */
+export function siteShelf() {
+  if (!site) {
+    const books = loadShelf();
+    site = shelfParts(books, loadPopular(books), pictureStamps(books), PARTS_AT);
+  }
+  return site;
 }
