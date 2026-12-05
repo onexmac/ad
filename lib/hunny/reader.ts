@@ -629,7 +629,8 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
         fronts.lay(card);
         if (!bringing) footNote();
       }
-      void bringInside(b);
+      // and once it is in, the pages its opening passes are made ("made ahead")
+      void bringInside(b).then(aheadSoon);
     }
     keptAgain(b);
   }
@@ -887,6 +888,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     lib.appendChild(inner);
     footNote(true);
     lib.scrollTop = y;
+    aheadSoon();
   }
   /** The foot's line says what the books in hand say of themselves. It is written when the shelf is laid, and once
    *  more when the books have come (not at each one: the line would grow under the reader's eye), fading in. */
@@ -1234,11 +1236,14 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     const b = book!;
     const ui = b.units.indexOf(u);
     if (ui < 1) return { plan: planOf(0, 0), masters: [], face: [] };
+    // painted at the screen's own density (Marcos, 5 Dec, at 3×: "choppy"): the title page and the first chapter's
+    // opening are read as they turn; the rest riffle by, and are painted at 2×
     const dpr = window.devicePixelRatio || 1;
+    const sharp = Math.min(3, dpr);
     const pages: { fill: (p: HTMLElement) => void; dpr: number }[] = [];
     // the title page, alone on its sheet
     pages.push({
-      dpr: Math.min(2, dpr),
+      dpr: sharp,
       fill: (p) => {
         buildFront(p);
         for (const el of [...p.children]) if (!el.classList.contains("tp")) el.remove();
@@ -1247,7 +1252,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     // the first chapter's opening, when the place is past it or further into it
     const ci = b.units.findIndex((x, i) => i > 0 && !!x.kicker);
     const c1 = ci > 0 && !b.units[ci].late ? b.units[ci] : null;
-    if (c1 && (ui > ci || (ui === ci && (at?.i ?? 0) > 0))) pages.push({ dpr: Math.min(2, dpr), fill: (p) => buildSlice(c1, 0, p) });
+    if (c1 && (ui > ci || (ui === ci && (at?.i ?? 0) > 0))) pages.push({ dpr: sharp, fill: (p) => buildSlice(c1, 0, p) });
     const real = pages.length;
     // then the rest, riffled: more of them the further in the place is
     const frac = at && u.blocks.length ? clamp(at.i / u.blocks.length, 0, 1) : 0;
@@ -1268,7 +1273,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     const M = Math.min(4, R, along.length);
     for (let m = 0; m < M; m++) {
       const { u: x, i } = along[Math.floor(((m + 0.5) * along.length) / M)];
-      pages.push({ dpr: Math.min(1.5, dpr), fill: (p) => buildSlice(x, i, p) });
+      pages.push({ dpr: Math.min(2, dpr), fill: (p) => buildSlice(x, i, p) });
     }
     const plan = planOf(real, R);
     const face = plan.sheets.map((_, j) => (j < real ? j : M ? real + ((j - real) % M) : null));
@@ -1278,8 +1283,8 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   }
   /** Take a card's book up off the shelf into the two layers it is carried in, about the page: its body under,
    *  its front board over, and between the board and the page the blank leaf and whatever sheets it passes (`pass`).
-   *  Says how to put it back, or nothing where it cannot be taken. */
-  function takeUp(cardEl: HTMLElement, pass: Pass | null, open = true): (() => void) | null {
+   *  Says how to put it back, or nothing where it cannot be taken. `made`: its pages, painted ahead ("made ahead"). */
+  function takeUp(cardEl: HTMLElement, pass: Pass | null, open = true, made: Faces | null = null): (() => void) | null {
     const bk = cardEl.querySelector<HTMLElement>(".bk");
     const body = bk?.querySelector<HTMLElement>(".bk-body");
     const leaf = bk?.querySelector<HTMLElement>(".bk-leaf");
@@ -1311,7 +1316,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     bk.classList.add("up");
     // their pages, painted as the reader's are, on its paper
     const bg = getComputedStyle(read).backgroundColor;
-    const faces = pass?.masters.length ? new Faces(frame, read.style.getPropertyValue("--page-h"), pass.masters, { bg, grain, foot: PAD_B }, !open) : null;
+    const faces = made ?? (pass?.masters.length ? new Faces(frame, read.style.getPropertyValue("--page-h"), pass.masters, { bg, grain, foot: PAD_B }, !open) : null);
     // a book rendered in depth is carried rendered: its painted parts go along unseen (hunny.css `.hb-lift.b3fly`)
     const pages = sheets.length ? { n: sheets.length, paper: bg, face: (j: number) => (face[j] === null || !faces ? null : faces.canvas(face[j]!)) } : undefined;
     const fl = deep?.fly(cardEl, liftUnder, lift, pages) ?? null;
@@ -1334,9 +1339,13 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   /** Open the book off its card to the place it is opening at (`u`, `at`). Says how long that takes, or 0 where it
    *  cannot be taken up. */
   function openCover(cardEl: HTMLElement, u: Unit, at: { i: number; f: number } | null): number {
-    const pass = passing(u, at);
-    const back = takeUp(cardEl, pass);
-    if (!back) return 0;
+    const made = takeAhead(book!, u, at);
+    const pass = made?.pass ?? passing(u, at);
+    const back = takeUp(cardEl, pass, true, made?.faces);
+    if (!back) {
+      made?.faces.drop();
+      return 0;
+    }
     opening = true;
     openS.jump(0);
     openS.to(1, pass.plan.ms, () => {
@@ -1382,6 +1391,94 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     });
     return true;
   }
+
+  // ---------- a book's opening, made ahead ----------
+  // Marcos, 5 Dec: "Once it loads everything has to be smooth and crystal clear." The pages a book passes as it opens
+  // (`passing`) are made while it lies on the shelf, one an idle moment, at the screen's own density: a tap only
+  // carries them, and nothing is laid out or painted while the book is in flight. For one book, the one likeliest to
+  // be opened (the first on the shelf read past its start), once its inside is in; made again when what they would
+  // show changes (the place, the settings, the screen), and taken by the opening only if they are still that.
+  type Ahead = { key: string; pass: Pass; faces: Faces; tries: number; waits: number };
+  let primed: Ahead | null = null;
+  let soonT = 0;
+  const later = (f: () => void) => {
+    const idle = (window as Window & { requestIdleCallback?: (f: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
+    return idle ? idle(f, { timeout: 400 }) : window.setTimeout(f, 60);
+  };
+  /** Where a tap on this book opens it (as `openBook`). */
+  function placeOf(b: Book) {
+    const pos = store.pos[b.id];
+    const u = (pos && b.units.find((x) => x.id === pos.u)) || b.units[0];
+    return { u, at: pos && pos.u === u.id ? { i: pos.i, f: pos.f } : null };
+  }
+  function aheadKey(b: Book, u: Unit, at: { i: number } | null) {
+    sizeLeaves();
+    return [edKey(b), partial(b) ? "part" : "whole", u.id, at?.i ?? -1, JSON.stringify(store.s), grain ? 1 : 0, frame.clientWidth, frame.clientHeight, window.devicePixelRatio || 1, read.style.getPropertyValue("--page-h")].join("|");
+  }
+  function dropAhead() {
+    clearTimeout(soonT);
+    primed?.faces.drop();
+    primed = null;
+  }
+  /** Soon, in an idle moment: the shelf has changed, or a book's inside has come. */
+  function aheadSoon() {
+    clearTimeout(soonT);
+    soonT = window.setTimeout(() => later(makeAhead), 500);
+  }
+  function makeAhead() {
+    if (!shelf || opening || paneId || stillPlease()) return;
+    const card = [...lib.querySelectorAll<HTMLElement>(".lib-card[data-book]")].find((c) => {
+      const b = ed(c.dataset.book!);
+      return !!b && placeOf(b).u !== b.units[0];
+    });
+    const b = card ? ed(card.dataset.book!) : null;
+    if (!b) return dropAhead();
+    const { u, at } = placeOf(b);
+    const key = aheadKey(b, u, at);
+    if (primed?.key !== key) {
+      dropAhead();
+      // built as the opening builds them, as though the book were open (`book`, its accent), and given back
+      const was = book;
+      const cloth = root.dataset.cloth;
+      try {
+        book = b;
+        root.dataset.cloth = b.cover.cloth;
+        const accent = getComputedStyle(root).getPropertyValue("--accent").trim();
+        const pass = passing(u, at);
+        if (!pass.masters.length) return;
+        const bg = getComputedStyle(read).backgroundColor;
+        primed = { key, pass, tries: 0, waits: 0, faces: new Faces(frame, read.style.getPropertyValue("--page-h"), pass.masters, { bg, grain, foot: PAD_B }, false, accent) };
+      } finally {
+        book = was;
+        if (cloth === undefined) delete root.dataset.cloth;
+        else root.dataset.cloth = cloth;
+      }
+    }
+    // a page an idle moment, and none while a book on the shelf is moving (arriving, turning): one whose drawings
+    // will not come is painted without them after a while
+    const a = primed!;
+    const step = () => {
+      if (primed !== a || a.faces.done || opening || !shelf) return;
+      if ((deep && !deep.calm()) || lib.querySelector(".lib-card.due")) {
+        if (++a.waits < 300) later(step);
+        return;
+      }
+      if (a.faces.ahead(++a.tries > 40)) later(step);
+    };
+    if (!a.faces.done) later(step);
+  }
+  /** The pages made ahead for this book at this place, if they are still what its opening would make: the opening's
+   *  to keep from here. */
+  function takeAhead(b: Book, u: Unit, at: { i: number } | null): Ahead | null {
+    const a = primed;
+    clearTimeout(soonT);
+    if (!a) return null;
+    primed = null;
+    if (a.key === aheadKey(b, u, at)) return a;
+    a.faces.drop();
+    return null;
+  }
+  cleanups.push(dropAhead);
 
   // ---------- the drawings, ahead of the reading ----------
   // Marcos, 3 Dec: "Preload images please"; 4 Dec: "find a way to preload the images onto the books. Can we have
@@ -1436,6 +1533,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     atShelf(true);
     const gone = () => {
       book = null;
+      aheadSoon();
     };
     const cardEl = !slide && id && !stillPlease() ? lib.querySelector<HTMLElement>(`.lib-card[data-book="${id}"]`) : null;
     if (cardEl && closeCover(cardEl, gone)) return;

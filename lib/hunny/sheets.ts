@@ -60,6 +60,8 @@ export class Faces {
     private paper: { bg: string; grain: HTMLCanvasElement | null; foot: number },
     /** shutting: the clock runs back, so the last page is wanted first, and each is painted as soon as it can be */
     private back = false,
+    /** the book's accent, for pages made while another book (or none) is open (reader.ts, "made ahead") */
+    accent = "",
   ) {
     this.cvs = masters.map(() => null);
     this.urls = masters.map(() => undefined);
@@ -68,6 +70,7 @@ export class Faces {
       el.className = "hb-scroll hb-ghost";
       el.setAttribute("aria-hidden", "true");
       if (pageH) el.style.setProperty("--page-h", pageH);
+      if (accent) el.style.setProperty("--accent", accent);
       const page = document.createElement("div");
       page.className = "hb-page";
       el.appendChild(page);
@@ -108,6 +111,25 @@ export class Faces {
     if (!m || !el || this.dead || (!this.back && e < m.due - 350)) return false;
     const page = el.firstElementChild as HTMLElement;
     if (!this.back && !picturesReady(page) && e < m.due - 150) return false;
+    return this.paint(i);
+  }
+  /** Paint the next page now, ahead of any opening (reader.ts, "made ahead"): once its drawings are in, or anyway
+   *  (`force`). Says whether any page is left to paint. */
+  ahead(force: boolean): boolean {
+    const el = this.hosts[this.next];
+    if (this.dead || !el) return false;
+    // and each as a picture too, for the painted flight
+    if ((force || picturesReady(el.firstElementChild as HTMLElement)) && this.paint(this.next)) this.url(this.next - 1);
+    return this.next < this.masters.length;
+  }
+  get done() {
+    return !this.dead && this.next >= this.masters.length;
+  }
+  /** Paint master `i`, in its turn. Not before its column is laid out. */
+  private paint(i: number): boolean {
+    const m = this.masters[i];
+    const el = this.hosts[i]!;
+    const page = el.firstElementChild as HTMLElement;
     const r = el.getBoundingClientRect();
     const pr = page.getBoundingClientRect();
     const w = el.clientWidth;

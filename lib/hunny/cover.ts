@@ -311,7 +311,8 @@ function paintStamped(g: Ground, b: Binding, plain: ImageData, mask: Uint8Clampe
   pass(t0, bed, W, H, W, 1);
   const depth = 0.3 * s;
   const hs = new Float32Array(n);
-  for (let i = 0; i < n; i++) hs[i] = h[i] * (1 - 0.5 * bed[i]) - depth * bed[i];
+  // the weave pressed flat under the foil itself (book3d.ts: no thread left to glint along a thin rule)
+  for (let i = 0; i < n; i++) hs[i] = h[i] * (1 - 0.5 * bed[i]) * (1 - 0.96 * m0[i]) - depth * bed[i];
   const img = new ImageData(new Uint8ClampedArray(plain.data), W, H);
   const d = img.data;
   const base = wash(b, W, H);
@@ -334,10 +335,10 @@ function paintStamped(g: Ground, b: Binding, plain: ImageData, mask: Uint8Clampe
       let bb = col[2] * m;
       if (a > 0.004) {
         // the foil: what it shows is the room, brightest in a band across the title, and every small slope of it
-        // (the weave under it, the walls of its bed) throws that off
+        // (the walls of its bed) throws that off; no grain of its own, which at a phone's 3× reads as a ragged edge
         const v = y / H + 0.3 * (x / W);
         const room = 0.64 + 0.13 * Math.cos(2 * Math.PI * (v - 0.72) * 1.35) + 0.26 * (sky((x / W) * 5, (y / H) * 7) - 0.5);
-        const f = room + 1.35 * (l - 1) + (hash(x, y, 9) - 0.5) * 0.1;
+        const f = room + 1.35 * (l - 1);
         for (let c = 0; c < 3; c++) {
           const lo = b.foilLo[c] * 0.72;
           const fo = f <= 0 ? lo : f < 0.5 ? lo + (b.foil[c] - lo) * (f / 0.5) : f < 1 ? b.foil[c] + (b.foilHi[c] - b.foil[c]) * ((f - 0.5) / 0.5) : b.foilHi[c];
