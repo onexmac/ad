@@ -36,6 +36,18 @@ Open: from Marcos's notes on Bees of 5 Dec, still to be drawn: Lena's barbels in
 
 The Book of Hunny's text is copied here from `onexmac/magi` (`books_of_hunny/hunny.md` and `miel.md`), with Marcos's yes (3 Dec). `magi` stays the source: when the book changes there, copy it again, leaving out the author's working note.
 
+## 1.6.6 · 2026-12-05 13:00
+
+**Claude:** The bee has stopped being porcelain and grown a coat. It is the same bee in the same place on the same honey, only now it looks like it would sneeze if you blew on it.
+
+Asked by Marcos, 5 Dec 12:57: "Can we retry the bee from the icon but instead of shiny, fluffy hair rendered, like illumination dr. Seuss. Same shape tho." And 12:59, picking between two tries: "Seuss"
+
+- The icon's bee is fur now, drawn on Weave as an edit of the 1.6.5 icon: shaggy and soft in the spirit of Dr. Seuss, a tuft on its head, its three black bands and its eye where they were, its wings still white. The honey round it is untouched.
+- The other try, short plush fur, was not picked. The sting is lost in the shaggy coat.
+- As in 1.6.5, the picture inside the tile is the drawing as it came; only the white beyond its corners is filled with the honey beside it.
+- Remove Hunny from the home screen and add it again to see it there: the phone keeps the icon it saved.
+- Shipped on its own.
+
 ## 1.6.5 · 2026-12-05 12:51
 
 **Claude:** The bee that went out in 1.6.4 had been to the cleaners on the way: wings gone grey, stripes gone soft. This is the bee Marcos picked, exactly as drawn.
