@@ -12,7 +12,6 @@ export interface RushStage {
   n: number;
   /** Which time round the ladder: 0 the first. */
   loop: number;
-  lap: 1 | 2 | 3 | 4;
   cube: RushCube;
   /** How many faces it keeps (6: whole). */
   faces: RushFaces;
