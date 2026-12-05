@@ -21,6 +21,7 @@ import { shelfDrag } from "./shelf";
 import { renderQuote } from "./quote";
 import { foldAt, foldY, PageCurl, pulled, rgb, solveU, type Paper } from "./curl";
 import { paintPage, picturesReady, preloadPictures, warmPictures } from "./snap";
+import { covers } from "./cover";
 import { ahead, hold, inHand, keepOnDevice, onlyDecoded, onlyOnDevice, text } from "./pictures";
 import { GRAIN, grainTile } from "./grain";
 
@@ -469,6 +470,9 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   frame.append(lib, shade, liftUnder, read, lift, fly, toast);
   const W = () => frame.clientWidth;
   const stillPlease = () => !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  // the books' covers, painted (cover.ts): one canvas a book, lit as one surface, its stamping in the cloth
+  const fronts = covers(root);
+  cleanups.push(fronts.drop);
 
   // ---------- toast ----------
   const toastY = new Spring(-80, (y) => (toast.style.transform = `translate(-50%, ${y}px)`));
@@ -541,6 +545,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       card.setAttribute("aria-busy", "true");
       card.setAttribute("aria-label", t().coming);
     }
+    fronts.lay(card); // its cover, painted (cover.ts): the book's one canvas, which comes to this card
     return card;
   }
   /** The card is this book: its cloth and foil, what is stamped on its cover, and under it your place. */
@@ -599,6 +604,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
         card.classList.add("struck");
         card.classList.remove("plain");
         bind(card, b);
+        fronts.lay(card, true);
         window.setTimeout(() => card.classList.remove("struck"), 1200);
         if (!bringing) footNote();
       }
@@ -3411,10 +3417,12 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
         done = true;
         clearTimeout(langWait);
         lib.classList.add("swap");
+        fronts.dip(true);
         langT = window.setTimeout(() => {
           renderLibrary();
           void lib.offsetHeight; // the new covers start out dipped, so that they come up
           lib.classList.remove("swap");
+          fronts.dip(false);
           void bringBooks();
         }, 160);
       };

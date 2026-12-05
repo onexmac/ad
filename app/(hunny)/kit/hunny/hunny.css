@@ -177,7 +177,7 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
    which no book names: the plain binding a book lies in until it has arrived (below, "A BOOK ARRIVES").
    THE FOILS: cream (the plain one), gold, silver, copper, and ink for a pale cloth. Each is the foil, its glint and
    its shade. A new cloth or foil is a line here (and four accents above), never a colour in a book's folder. */
-.lib-card, .hb-lift { --cloth: #7d7468; --cloth-hi: #8f867a; --cloth-lo: #5c554c; --foil: #f3ecdc; --foil-hi: #ffffff; --foil-lo: #d8cfbc; --edge: #efe6d2; --edge-lo: #cfc3a8; }
+.lib-card, .hb-lift, .bk-swatch { --cloth: #7d7468; --cloth-hi: #8f867a; --cloth-lo: #5c554c; --foil: #f3ecdc; --foil-hi: #ffffff; --foil-lo: #d8cfbc; --edge: #efe6d2; --edge-lo: #cfc3a8; --edge-dim: #c3b697; --edge-deep: #8e8166; }
 [data-cloth="honey"] { --cloth: #e2930e; --cloth-hi: #f2aa2a; --cloth-lo: #a86505; }
 [data-cloth="crimson"] { --cloth: #97192b; --cloth-hi: #b22438; --cloth-lo: #68101c; }
 [data-cloth="forest"] { --cloth: #1f5a3c; --cloth-hi: #2a7250; --cloth-lo: #123b27; }
@@ -222,35 +222,54 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
    below (the matrix: x and y each take −½ z), so the cover is true and 9 px of the book show past it (--D). When it is
    opened the same parts are carried into the reader and seen in perspective (reader.ts, "a book opens").
    It is bound at the top, as a notepad is, so it opens upward the way its pages turn. */
-.bk, .bk-lid { --T: 18px; --b: 2px; --q: 1.5px; --pg: calc(var(--T) - 2 * var(--b)); --D: calc(var(--T) / 2); }
+.bk, .bk-lid { --T: 18px; --b: 2px; --q: 2.5px; --pg: calc(var(--T) - 2 * var(--b)); --D: calc(var(--T) / 2); }
 .bk { position: relative; aspect-ratio: 2 / 3; transform-style: preserve-3d; transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, -.5, -.5, 1, 0, 0, 0, 0, 1); }
-/* its shadow on the shelf, under the back board: tight where it touches, soft beyond. It stays when the book is lifted, and fades */
-.bk-sh { position: absolute; inset: 0 var(--D) var(--D) 0; border-radius: 3px 3px 5px 5px; transform: translateZ(calc(-1 * var(--T))); box-shadow: 1px 2px 2px rgba(0, 0, 0, .5), 3px 9px 14px rgba(0, 0, 0, .38), 6px 22px 30px rgba(0, 0, 0, .3); transition: opacity .3s ease; }
+/* ONE LIGHT (Marcos, 5 Dec: "The books have been constructed to look 3d and you can tell"). The light is at the
+   upper left and above, the same that the cover is painted under (lib/hunny/cover.ts). So the two sides of the
+   book that are seen, its right and its foot, are turned from it: the leaves there are paper in shade, deepest
+   under the board that overhangs them and again where they meet the board they lie on, and the boards' edges are
+   the cloth's dark side. The shadow lies to the lower right, tight where the book touches the shelf and soft
+   beyond (and under the book itself, where the back board's rounded corner leaves a gap). The boards stand out
+   past the leaves all round (--q), as a bound book's do. */
+.bk-sh { position: absolute; inset: 0 var(--D) var(--D) 0; border-radius: 3px 3px 5px 5px; transform: translateZ(calc(-1 * var(--T))); background: rgba(0, 0, 0, .6); box-shadow: 0 0 1.5px rgba(0, 0, 0, .7), 1px 1.5px 2.5px rgba(0, 0, 0, .55), 4px 7px 10px rgba(0, 0, 0, .36), 9px 16px 28px rgba(0, 0, 0, .3); transition: opacity .3s ease; }
 .bk.up .bk-sh { opacity: 0; }
 /* the two halves, each the size of a board: the body (back board and pages) and the leaf (front board), which swings */
 .bk-body, .bk-leaf { position: absolute; inset: 0 var(--D) var(--D) 0; transform-style: preserve-3d; }
 .bk-lid > .bk-body, .bk-lid > .bk-leaf { inset: 0; }
 .bk-leaf { transform-origin: 50% 0; will-change: transform; }
 .bk-body > i, .bk-leaf > i { position: absolute; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-/* the back board: its inside face (the ledge the pages leave), and its two edges that can be seen */
-.bk-back { inset: 0; border-radius: 2px 2px 4px 4px; transform: translateZ(calc(var(--b) - var(--T))); background: linear-gradient(140deg, var(--cloth), var(--cloth-lo) 70%); box-shadow: inset 0 0 0 .5px rgba(0, 0, 0, .3), 0 calc(var(--up, 0) * 26px) calc(var(--up, 0) * 34px) rgba(0, 0, 0, calc(var(--up, 0) * .5)); }
-.bk-back-r { left: 100%; top: 1px; bottom: 2px; width: var(--b); transform-origin: 0 50%; transform: translateZ(calc(var(--b) - var(--T))) rotateY(90deg); background: var(--cloth-lo); }
-.bk-back-b { top: 100%; left: 1px; right: 2px; height: var(--b); transform-origin: 50% 0; transform: translateZ(calc(var(--b) - var(--T))) rotateX(-90deg); background: linear-gradient(rgba(0, 0, 0, .25), rgba(0, 0, 0, .25)), var(--cloth-lo); }
-/* the pages: the block's three open sides, ruled the way a block of leaves is, and the top leaf */
-.bk-pg-r, .bk-pg-l { top: 0; bottom: var(--q); width: var(--pg); background:
-  linear-gradient(to right, rgba(0, 0, 0, .2), transparent 22%, transparent 70%, rgba(0, 0, 0, .14)),
-  repeating-linear-gradient(90deg, var(--edge) 0 .7px, var(--edge-lo) .7px 1.1px); }
-.bk-pg-r { left: calc(100% - var(--q)); transform-origin: 0 50%; transform: translateZ(calc(-1 * var(--b))) rotateY(90deg); }
-.bk-pg-l { right: calc(100% - var(--q)); transform-origin: 100% 50%; transform: translateZ(calc(-1 * var(--b))) rotateY(-90deg); }
-.bk-pg-b { top: calc(100% - var(--q)); left: var(--q); right: var(--q); height: var(--pg); transform-origin: 50% 0; transform: translateZ(calc(-1 * var(--b))) rotateX(-90deg); background:
-  linear-gradient(to bottom, rgba(0, 0, 0, .26), rgba(0, 0, 0, .06) 24%, rgba(0, 0, 0, .06) 70%, rgba(0, 0, 0, .2)),
-  repeating-linear-gradient(0deg, var(--edge) 0 .7px, var(--edge-lo) .7px 1.1px); }
+/* the back board: its inside face (the ledge the pages leave, in their shade while the book lies shut and in the
+   light once it is in the hand: --up), and its two edges that can be seen */
+.bk-back { inset: 0; border-radius: 2px 2px 3px 3px; transform: translateZ(calc(var(--b) - var(--T))); background: linear-gradient(rgba(0, 0, 0, calc(.5 - var(--up, 0) * .5)), rgba(0, 0, 0, calc(.5 - var(--up, 0) * .5))), linear-gradient(140deg, var(--cloth), var(--cloth-lo) 70%); box-shadow: inset 0 0 0 .5px rgba(0, 0, 0, .3), 0 calc(var(--up, 0) * 26px) calc(var(--up, 0) * 34px) rgba(0, 0, 0, calc(var(--up, 0) * .5)); }
+.bk-back-r { left: 100%; top: 1px; bottom: 1.5px; width: var(--b); transform-origin: 0 50%; transform: translateZ(calc(var(--b) - var(--T))) rotateY(90deg); background: linear-gradient(rgba(0, 0, 0, .46), rgba(0, 0, 0, .46)), var(--cloth-lo); }
+.bk-back-b { top: 100%; left: 1px; right: 1.5px; height: var(--b); transform-origin: 50% 0; transform: translateZ(calc(var(--b) - var(--T))) rotateX(-90deg); background: linear-gradient(rgba(0, 0, 0, .58), rgba(0, 0, 0, .58)), var(--cloth-lo); }
+/* the pages: the block's three open sides and the top leaf. A side is paper in shade (--edge-dim, --edge-deep),
+   the leaves ruled on it unevenly, as a block of leaves is (--leaves: a noise that runs one way, drawn once); at
+   the head the binding's cloth comes round the block. The foot is turned further from the light than the fore-edge,
+   so it is the darker of the two; it runs a hair past the corner so no seam opens between them. */
+.bk-pg-r, .bk-pg-l { top: 0; bottom: var(--q); width: var(--pg); }
+.bk-pg-r { left: calc(100% - var(--q)); transform-origin: 0 50%; transform: translateZ(calc(-1 * var(--b))) rotateY(90deg); background:
+  linear-gradient(to bottom, var(--cloth-lo) 0 3.5px, rgba(0, 0, 0, .34) 3.5px, transparent 8px),
+  var(--leaves-x) 0 0 / 100% 100%,
+  linear-gradient(to right, var(--edge-deep), var(--edge-dim) 42%, var(--edge-dim) 74%, var(--edge-deep)); }
+.bk-pg-l { right: calc(100% - var(--q)); transform-origin: 100% 50%; transform: translateZ(calc(-1 * var(--b))) rotateY(-90deg); background:
+  linear-gradient(to bottom, var(--cloth) 0 3.5px, rgba(0, 0, 0, .2) 3.5px, transparent 8px),
+  var(--leaves-x) 0 0 / 100% 100%,
+  linear-gradient(to left, var(--edge-lo), var(--edge) 42%, var(--edge) 74%, var(--edge-lo)); }
+.bk-pg-b { top: calc(100% - var(--q)); left: var(--q); right: calc(var(--q) - .6px); height: var(--pg); transform-origin: 50% 0; transform: translateZ(calc(-1 * var(--b))) rotateX(-90deg); background:
+  linear-gradient(rgba(0, 0, 0, calc(.24 - var(--up, 0) * .24)), rgba(0, 0, 0, calc(.24 - var(--up, 0) * .24))),
+  var(--leaves-y) 0 0 / 100% 100%,
+  linear-gradient(to bottom, var(--edge-deep), var(--edge-dim) 42%, var(--edge-dim) 74%, var(--edge-deep)); }
 .bk-pg-t { inset: 0 var(--q) var(--q); transform: translateZ(calc(-1 * var(--b))); background: var(--edge); }
+.lib-card, .hb-lift {
+  --leaves-x: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='240' preserveAspectRatio='none' viewBox='0 0 14 120'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95 .012' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .16  0 0 0 0 .1  0 0 0 0 .03  0 0 0 1.5 -.5'/%3E%3C/filter%3E%3Crect width='14' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+  --leaves-y: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='28' preserveAspectRatio='none' viewBox='0 0 120 14'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .95' numOctaves='2' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 .16  0 0 0 0 .1  0 0 0 0 .03  0 0 0 1.5 -.5'/%3E%3C/filter%3E%3Crect width='120' height='14' filter='url(%23n)'/%3E%3C/svg%3E"); }
 /* the front board: its cloth face, its edges, and the paper pasted inside it */
-.bk-bd-r, .bk-bd-l { top: 1px; bottom: 2px; width: var(--b); background: linear-gradient(to right, var(--cloth-hi), var(--cloth-lo)); }
-.bk-bd-r { left: 100%; transform-origin: 0 50%; transform: rotateY(90deg); }
-.bk-bd-l { right: 100%; transform-origin: 100% 50%; transform: rotateY(-90deg); }
-.bk-bd-b { top: 100%; left: 1px; right: 2px; height: var(--b); transform-origin: 50% 0; transform: rotateX(-90deg); background: linear-gradient(to bottom, var(--cloth), var(--cloth-lo)); }
+/* its edges are the cloth's dark side, turned from the light; the left one, seen only in the hand, is lit */
+.bk-bd-r, .bk-bd-l { top: 1.5px; bottom: 3px; width: var(--b); }
+.bk-bd-r { left: 100%; transform-origin: 0 50%; transform: rotateY(90deg); background: linear-gradient(to right, var(--cloth-lo), color-mix(in srgb, var(--cloth-lo) 66%, #000)); }
+.bk-bd-l { right: 100%; transform-origin: 100% 50%; transform: rotateY(-90deg); background: linear-gradient(to left, var(--cloth-hi), var(--cloth)); }
+.bk-bd-b { top: 100%; left: 1.5px; right: 3px; height: var(--b); transform-origin: 50% 0; transform: rotateX(-90deg); background: linear-gradient(to bottom, var(--cloth-lo), color-mix(in srgb, var(--cloth-lo) 56%, #000)); }
 .bk-cover { position: absolute; inset: 0; border-radius: 2px 2px 4px 4px; overflow: hidden; display: flex; container-type: inline-size; backface-visibility: hidden; -webkit-backface-visibility: hidden; background:
   /* the hinge, along the top: the binding's round, then the groove where the board swings */
   linear-gradient(to bottom, rgba(0, 0, 0, .34), rgba(255, 255, 255, .1) 3.5px, rgba(0, 0, 0, .1) 8px, rgba(0, 0, 0, .34) 10px, rgba(255, 255, 255, .13) 11.5px, transparent 14px),
@@ -263,6 +282,13 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
   linear-gradient(140deg, var(--cloth-hi), var(--cloth) 46%, var(--cloth-lo));
   box-shadow: inset 0 0 0 .5px rgba(0, 0, 0, .25), inset -1px -1px 0 rgba(0, 0, 0, .18), inset 0 1px 0 rgba(255, 255, 255, .16), inset 1px 0 0 rgba(255, 255, 255, .08); }
 .lib-card, .hb-lift { --slub: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7 .16' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .22 -.07'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E"); }
+/* THE COVER, PAINTED (lib/hunny/cover.ts). The cloth above is what a cover wears until its canvas is painted, and
+   where there is no canvas to paint on. The canvas is the cover as one lit surface: the weave, the hinge, the
+   board's edges and the stamping pressed into the cloth. The plate under it is still laid out, since it is what
+   is measured to paint from and what is read aloud, but it is no longer painted. */
+.bk-face { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+.bk-cover.lit { box-shadow: none; }
+.bk-cover.lit > .bk-plate, .lib-card.plain .bk-cover.lit > .bk-plate, .lib-card.struck .bk-cover.lit > .bk-plate { opacity: 0; transition: none; }
 /* the board as it swings: it darkens going edge-on to the light (--th: 0 shut, 1 open flat) */
 .bk-cover::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: #000; opacity: calc(var(--dim, 0) * .5); }
 /* THE STAMPING. A fine edition's cover: a double foil rule well in from the edges, the device small above the
