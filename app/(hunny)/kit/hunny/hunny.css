@@ -337,6 +337,10 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 .bk-lid { position: absolute; left: 0; top: 0; transform-origin: 0 0; transform-style: preserve-3d; will-change: transform; }
 /* the board's shadow on the page under it: all of the page while the board is nearly shut, drawn back to the hinge as it rises */
 .bk-cast { position: absolute; inset: 0; transform: translateZ(calc(.4px - var(--b))); pointer-events: none; background: linear-gradient(to bottom, rgba(0, 0, 0, .5), rgba(0, 0, 0, .28) calc(var(--reach, 1) * 55%), transparent calc(var(--reach, 1) * 100%)); opacity: var(--cast, 0); }
+/* the blank leaf over the first page, under the board's shadow, until it goes over the top after the board (reader.ts,
+   "a book opens"). Painted, it turns flat on its hinge; in depth it rolls away from its corner (book3d.ts `curl`) */
+.bk-flyleaf { position: absolute; inset: 0; transform-origin: 50% 0; pointer-events: none; border-radius: 0 0 2px 2px; background: linear-gradient(to bottom, var(--edge-lo), var(--edge) 5%); }
+.bk-flyleaf::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: #000; opacity: calc(var(--dim, 0) * .22); }
 /* the cover's lining: the paper pasted inside the board, a small diaper in the cloth's colour printed on it, the
    cloth turned in round its edges, darker toward the hinge (its foot, once flipped over the top) */
 .bk-leaf > .bk-in { inset: 0; border-radius: 4px 4px 2px 2px; transform: translateZ(calc(-1 * var(--b))) rotateX(180deg); background:

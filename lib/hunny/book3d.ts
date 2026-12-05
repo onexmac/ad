@@ -68,8 +68,10 @@ export type FlightPose = {
   oh: number;
   W: number; // the frame
   H: number;
-  tip: number; // degrees the book is tipped toward the reader
+  tip: number; // degrees the book is tipped about its middle, its foot toward the reader
+  yaw: number; // and turned about its middle, to the side
   deg: number; // degrees the front board has swung
+  curl: number; // how far the blank leaf under the board has rolled away over the top, 0 to 1
 };
 export type Flight = { frame(p: FlightPose): void; end(): void };
 export type Shelf3D = {
@@ -485,6 +487,8 @@ type Book = {
   body: Group;
   leaf: Group;
   cast: Mesh;
+  fly: Mesh; // the blank leaf over the first page, seen only as the book opens
+  flyAt: number; // how far it is rolled now
   front: Mesh;
   backB: Mesh;
   pages: Mesh;
@@ -568,6 +572,7 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
   const linings = new Map<string, CanvasTexture>();
   let leaves: MeshStandardMaterial | null = null;
   let paper: MeshStandardMaterial | null = null;
+  let flyPaper: MeshStandardMaterial | null = null;
   function geoOf(w: number, h: number, r: number) {
     const key = `${w.toFixed(2)}x${h.toFixed(2)}`;
     let g = geos.get(key);
@@ -680,6 +685,8 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
     const cast = new Mesh(new BufferGeometry(), castM);
     cast.position.z = -B + 0.05;
     cast.renderOrder = 1;
+    const fly = new Mesh(new BufferGeometry());
+    fly.visible = false;
     const front = new Mesh(new BufferGeometry(), [cover, lining, cloth]);
     const backB = new Mesh(new BufferGeometry(), [backM, lining, cloth]);
     backB.rotation.y = Math.PI;
@@ -687,7 +694,7 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
     const spineM = new Mesh(new BufferGeometry(), cloth);
     body.add(backB, pages, spineM);
     leaf.add(front);
-    root.add(body, leaf, cast);
+    root.add(body, leaf, cast, fly);
     root.traverse((m) => (m.frustumCulled = false));
     const b: Book = {
       id,
@@ -700,6 +707,8 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
       body,
       leaf,
       cast,
+      fly,
+      flyAt: -1,
       front,
       backB,
       pages,
@@ -748,7 +757,15 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
     if (!leaves) {
       leaves = leavesMat(lin(i.colors.edge), lin(i.colors.edgeDeep), T - 2 * B);
       paper = new MeshStandardMaterial({ color: lin(i.colors.edge), roughness: 0.9, envMapIntensity: 0.9 });
+      // the blank leaf: both its faces, and under the board's shadow, which lies on it
+      flyPaper = new MeshStandardMaterial({ color: lin(i.colors.edge), roughness: 0.92, envMapIntensity: 0.9, side: DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 2 });
     }
+    b.fly.geometry.dispose();
+    b.fly.geometry = new PlaneGeometry(i.w, i.h, 14, 48);
+    b.fly.geometry.translate(i.w / 2, -i.h / 2, 0);
+    b.fly.userData.rest = Float32Array.from(b.fly.geometry.attributes.position.array as ArrayLike<number>);
+    b.fly.material = flyPaper!;
+    b.flyAt = -1;
     b.pages.material = [leaves, leaves, b.cloth, leaves, paper!, paper!];
   }
   /** Wear a binding: at once, or crossing over to it (the book has arrived: the calf to its cloth, as cover.ts). */
@@ -947,7 +964,11 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
     if (parallel)
       steps.push(() => {
         scene.add(b.root);
+        // the parts only seen in flight too (the blank leaf, the board's shadow), or the first book to open waits
+        // for them
+        b.fly.visible = b.cast.visible = true;
         const ready = Promise.all([renderer.compileAsync(scene, cam), renderer.compileAsync(shelfScene, cam), renderer.compileAsync(quadScene, cam)]);
+        b.fly.visible = b.cast.visible = false;
         scene.remove(b.root);
         ready.then(done, done);
       });
@@ -958,9 +979,12 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
       for (const m of meshes)
         steps.push(() => {
           const home = m.parent;
+          const seen = m.visible;
+          m.visible = true;
           one.add(m);
           renderer.compile(one, cam, scene);
           home?.add(m);
+          m.visible = seen;
         });
       steps.push(() => {
         const m = new Mesh(b.front.geometry, caster);
@@ -1015,6 +1039,53 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
     if (behind || !Number.isFinite(x0 + y0 + x1 + y1)) return [0, 0, vw, vh];
     return [clamp(Math.floor(x0), 0, vw), clamp(Math.floor(y0), 0, vh), clamp(Math.ceil(x1), 0, vw), clamp(Math.ceil(y1), 0, vh)];
   }
+  /** Roll the blank leaf `f` of the way off the page, as a hand turns a page by its corner: it lifts at the foot's
+   *  outer corner first, over a roll that sweeps up the page to the hinge, squaring as it goes, past which the leaf
+   *  lies turned over the top. The roll tightens on the way, so the leaf ends flat over the board, a hair above its
+   *  lining. In the book's own px: x from 0 to w, s down the page from the hinge (y = −s), z toward the reader. */
+  function curl(b: Book, f: number) {
+    if (Math.abs(b.flyAt - f) < 1e-4 || !b.info) return;
+    b.flyAt = f;
+    const { w, h } = b.info;
+    const rest = b.fly.userData.rest as Float32Array;
+    const pos = b.fly.geometry.attributes.position;
+    const z0 = -B + 0.02;
+    const a = 0.5 * (1 - f); // the roll's slant: the outer corner leads, squaring to the hinge
+    const nx = Math.sin(a);
+    const ns = Math.cos(a);
+    const d = w * nx + (1 - f) * h * ns; // where the roll is: past the foot's corner, to the hinge
+    const R = Math.max(0.4, h * (0.004 + 0.16 * (1 - f)));
+    const Rz = Math.max(R, B + 0.2); // never lower than the board it lies on once over
+    for (let k = 0; k < pos.count; k++) {
+      const x = rest[k * 3];
+      const s = -rest[k * 3 + 1];
+      const dl = x * nx + s * ns - d;
+      if (dl <= 0) {
+        pos.setXYZ(k, x, -s, z0);
+        continue;
+      }
+      const px = x - dl * nx;
+      const ps = s - dl * ns;
+      const u = dl / R;
+      let X: number;
+      let S: number;
+      let Z: number;
+      if (u <= Math.PI) {
+        X = px + nx * R * Math.sin(u);
+        S = ps + ns * R * Math.sin(u);
+        Z = z0 + Rz * (1 - Math.cos(u));
+      } else {
+        X = px - nx * (dl - Math.PI * R);
+        S = ps - ns * (dl - Math.PI * R);
+        Z = z0 + 2 * Rz;
+      }
+      // over the top it lies on the board, which is not quite flat there (reader.ts swings it to 176°)
+      if (S < 0) Z += -S * 0.08;
+      pos.setXYZ(k, X, -S, Z);
+    }
+    pos.needsUpdate = true;
+    b.fly.geometry.computeVertexNormals();
+  }
   /** Render this book as it is posed: into `pen`, a W × H px world (y up, its origin the canvas's top-left) at `k`
    *  device px a px. `part`: all of it, or only its body (with its shadow) or its board (with the board's shadow on
    *  the page), for the two layers about the page in flight. */
@@ -1046,6 +1117,7 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
     b.body.visible = part !== "board";
     b.leaf.visible = part !== "body";
     b.cast.visible = part === "board" && b.cast.userData.on === true;
+    b.fly.visible = part === "board" && b.fly.userData.on === true;
     scene.add(b.root);
     if (shadow && part !== "board") {
       plane.visible = true;
@@ -1116,7 +1188,7 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
     b.root.matrix.copy(model);
     b.root.matrixWorldNeedsUpdate = true;
     b.body.visible = b.leaf.visible = true;
-    b.cast.visible = false;
+    b.cast.visible = b.fly.visible = false;
     plane.visible = false;
     scene.add(b.root);
     scene.overrideMaterial = caster;
@@ -1602,6 +1674,7 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
           new Matrix4()
             .makeTranslation(cx, cy, 0)
             .multiply(new Matrix4().makeRotationX((p.tip * Math.PI) / 180))
+            .multiply(new Matrix4().makeRotationY((p.yaw * Math.PI) / 180))
             .multiply(new Matrix4().makeTranslation(-cx, -cy, 0))
             .multiply(new Matrix4().makeTranslation(p.x, p.y, 0))
             .multiply(new Matrix4().makeScale(p.w / p.ow, sy, sy)),
@@ -1612,6 +1685,9 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
         const cm = b.cast.material as ShaderMaterial;
         cm.uniforms.uCast.value = Math.max(0, Math.cos(rad)) * clamp(p.deg / 6, 0, 1);
         cm.uniforms.uReach.value = Math.max(0.05, Math.cos(rad));
+        // the blank leaf over the page, until it has rolled away
+        b.fly.userData.on = p.curl < 1;
+        curl(b, p.curl);
         // the perspective comes in over the first moments (the shelf has none)
         view(proj, W, H, W / 2, -H * 0.45, smooth(p.e / 0.12), 1500);
         const sh = rt ? { rt, at: shAt, o: 1 - smooth(p.e / 0.18) } : null;
@@ -1625,6 +1701,7 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
         }
         b.leaf.rotation.x = 0;
         b.cast.userData.on = false;
+        b.fly.userData.on = false;
         b.away = false;
         b.view.style.visibility = "";
         need(b);

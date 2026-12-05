@@ -14,7 +14,7 @@
 import { FRONT, type Block, type Book, type Lang, type Unit } from "./book";
 import { drawings, join, partial, type Head, type Rest, type ShelfBook } from "./parts";
 import type { Pop } from "./popular";
-import { rubber, Spring, SPRINGS, Tracker } from "./spring";
+import { Clock, rubber, Spring, SPRINGS, Tracker } from "./spring";
 import { Flap, FlapEdge } from "./flap";
 import { Ribbon } from "./ribbon";
 import { shelfDrag } from "./shelf";
@@ -893,58 +893,98 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   // "have the books open like a notepad so it hints at how the pages fold"): toward the reader, past the edge-on and
   // over the top, showing its lining, the way a page turns in Pages.
   // It is the shelf's own book that is carried, every face of it (Marcos, 4 Dec: "a better 3d render of the book ...
-  // That way when it opens the animation looks waaay more polished"): it comes up off the shelf, tips its
-  // foot toward the reader as a book does in the hand, so the block of pages shows under it, and comes level again
-  // as it becomes the screen. The reader's page is its top leaf, turned and tipped with it: so the book is in two
-  // layers about the page, its body under and its front board over. The board darkens as it goes edge-on and its
-  // shadow draws back up the page. One spring carries all of it, and the parts are put back on the shelf after.
+  // That way when it opens the animation looks waaay more polished"). The reader's page is its top leaf, turned and
+  // tipped with it: so the book is in two layers about the page, its body under and its front board over. The board
+  // darkens as it goes edge-on and its shadow draws back up the page.
+  // And it is told as a storybook opens in a picture house (Marcos, 5 Dec: "can we be more Disney book when opening
+  // it? More flair in its movmement, may be moving the top part up first then start to rotate it as we open the
+  // cover, and pass the first blank page curling away as we get closer to the open book ui view"), in three beats
+  // on one clock, each part eased on its own stretch of it (`beats`):
+  //   lift    the book rises off the shelf, its head tipped up toward the reader and its cover just lifting;
+  //   open    it turns, its foot coming round toward the reader and a little to the side, as the cover swings up
+  //           over the top and a touch past before it settles;
+  //   go in   the blank leaf under the cover curls up from its corner and rolls away over the top while the page it
+  //           lay on comes up to be the screen, square and level.
+  // Shutting runs the same clock back, quicker. The parts are put back on the shelf after.
   let opening = false;
   let relayLater = false;
   const DEPTH = 1500; // .hb-lift's perspective, which the page is given by hand: it is not in that layer
-  let op: { x: number; y: number; w: number; h: number; W: number; H: number; lids: HTMLElement[]; leaf: HTMLElement; fl: Flight | null } | null = null;
-  const openS = new Spring(0, (k) => {
+  const OPEN_MS = 1650;
+  const SHUT_MS = 1150;
+  let op: { x: number; y: number; w: number; h: number; W: number; H: number; lids: HTMLElement[]; leaf: HTMLElement; fly: HTMLElement; fl: Flight | null } | null = null;
+  const seg = (t: number, a: number, b: number) => clamp((t - a) / (b - a), 0, 1);
+  const easeOut = (u: number) => 1 - (1 - u) ** 3;
+  const easeInOut = (u: number) => (u < 0.5 ? 4 * u * u * u : 1 - (-2 * u + 2) ** 3 / 2);
+  const easeSine = (u: number) => (1 - Math.cos(Math.PI * u)) / 2;
+  /** Where each part of the book is at `t` of the clock. */
+  function beats(t: number) {
+    const lift = easeOut(seg(t, 0, 0.2));
+    const go = easeInOut(seg(t, 0.36, 1)); // into the page: the book grows to the screen
+    const level = easeInOut(seg(t, 0.62, 1)); // and comes square to it
+    const turn = easeInOut(seg(t, 0.18, 0.72));
+    return {
+      lift,
+      go,
+      travel: 0.1 * lift + 0.9 * go,
+      // the head up toward the reader as it rises, then the foot round toward the reader as it opens, then level
+      tip: (-8 * lift * (1 - turn) + 15 * turn) * (1 - level),
+      // and a turn to the side and back while the cover goes over
+      yaw: -13 * Math.sin(Math.PI * seg(t, 0.16, 0.94)),
+      // the cover lifts with the book, then swings over the top, out flat, and settles back a touch
+      deg: Math.max(9 * lift, 180 * easeSine(seg(t, 0.12, 0.6)) - 4 * easeInOut(seg(t, 0.56, 0.76))),
+      curl: easeInOut(seg(t, 0.44, 0.9)),
+      shade: 0.28 * easeInOut(seg(t, 0, 0.6)),
+      gauge: seg(t, 0.86, 1),
+    };
+  }
+  const openS = new Clock(0, (k) => {
     const o = op;
     if (!o) return;
-    const e = clamp(k, 0, 1);
-    const x = o.x * (1 - e);
-    const y = o.y * (1 - e);
-    const w = o.w + (o.W - o.w) * e;
-    const hh = o.h + (o.H - o.h) * e;
+    const t = clamp(k, 0, 1);
+    const B = beats(t);
+    // where the page is: from the book's place on the shelf to the screen, risen and a little larger on the way
+    const bw = o.w + (o.W - o.w) * B.travel;
+    const bh = o.h + (o.H - o.h) * B.travel;
+    const up = B.lift * (1 - B.go);
+    const g = 1 + 0.1 * up;
+    const w = bw * g;
+    const hh = bh * g;
+    const x = o.x * (1 - B.travel) - (w - bw) / 2;
+    const y = o.y * (1 - B.travel) - (hh - bh) / 2 - 28 * up;
     // the page: scaled to cover the book, and cut to it
     const sc = Math.max(w / o.W, hh / o.H);
     const cutX = Math.max(0, (o.W * sc - w) / 2 / sc);
     const cutB = Math.max(0, (o.H * sc - hh) / sc);
-    // the book in the hand: its foot tipped toward the reader on the way up, level at both ends
-    const tip = 15 * Math.sin(Math.PI * Math.pow(e, 0.8));
+    const { tip, yaw, deg, curl } = B;
     const cx = x + w / 2;
     const cy = y + hh / 2;
-    const turn = `translate3d(${cx.toFixed(2)}px,${cy.toFixed(2)}px,0) rotateX(${tip.toFixed(2)}deg) translate3d(${(-cx).toFixed(2)}px,${(-cy).toFixed(2)}px,0)`;
+    const turn = `translate3d(${cx.toFixed(2)}px,${cy.toFixed(2)}px,0) rotateX(${tip.toFixed(2)}deg) rotateY(${yaw.toFixed(2)}deg) translate3d(${(-cx).toFixed(2)}px,${(-cy).toFixed(2)}px,0)`;
     const px = o.W / 2;
     const py = o.H * 0.45;
     read.style.transform = `translate3d(${px}px,${py}px,0) perspective(${DEPTH}px) translate3d(${-px}px,${-py}px,0) ${turn} translate3d(${(x - cutX * sc).toFixed(2)}px,${y.toFixed(2)}px,0) scale(${sc.toFixed(4)})`;
     read.style.clipPath = `inset(0 ${cutX.toFixed(2)}px ${cutB.toFixed(2)}px ${cutX.toFixed(2)}px round ${(3 / sc).toFixed(2)}px)`;
-    shade.style.opacity = `${(e * 0.28).toFixed(3)}`;
+    shade.style.opacity = B.shade.toFixed(3);
     // it is a page of the book until it is nearly the screen: the reader's gauge comes in last
-    gauge.style.opacity = clamp((e - 0.7) / 0.3, 0, 1).toFixed(3);
+    gauge.style.opacity = B.gauge.toFixed(3);
     // the book: where the page is, as deep as it has grown
     const sy = hh / o.h;
     const body = `${turn} translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) scale3d(${(w / o.w).toFixed(4)},${sy.toFixed(4)},${sy.toFixed(4)})`;
     for (const lid of o.lids) {
       lid.style.transform = body;
-      lid.style.setProperty("--up", e.toFixed(3));
+      lid.style.setProperty("--up", t.toFixed(3));
     }
-    // the front board: open all the way by two thirds of the way there
-    const a = clamp(e / 0.66, 0, 1);
-    const deg = 176 * a * a * (3 - 2 * a);
     const rad = (deg * Math.PI) / 180;
     o.leaf.style.transform = `rotateX(${deg.toFixed(2)}deg)`;
+    // the blank leaf, painted: it goes over flat (the book in depth curls it)
+    o.fly.style.transform = `translateZ(calc(.2px - var(--b))) rotateX(${(180 * curl).toFixed(2)}deg)`;
+    o.fly.style.setProperty("--dim", Math.sin(Math.PI * curl).toFixed(3));
     const lid = o.lids[1];
     // edge-on to the light it is dark, on either face; and its shadow is all of the page until it rises off it
-    lid.style.setProperty("--dim", Math.sin(rad).toFixed(3));
+    lid.style.setProperty("--dim", Math.abs(Math.sin(rad)).toFixed(3));
     lid.style.setProperty("--cast", (Math.max(0, Math.cos(rad)) * clamp(deg / 6, 0, 1)).toFixed(3));
     lid.style.setProperty("--reach", Math.max(0.05, Math.cos(rad)).toFixed(3));
     // the book in depth, where its parts would be (book3d.ts): the same pose, drawn about the page
-    o.fl?.frame({ e, x, y, w, h: hh, ow: o.w, oh: o.h, W: o.W, H: o.H, tip, deg });
+    o.fl?.frame({ e: t, x, y, w, h: hh, ow: o.w, oh: o.h, W: o.W, H: o.H, tip, yaw, deg, curl });
   });
   /** Take a card's book up off the shelf into the two layers it is carried in, about the page: its body under,
    *  its front board over. Says how to put it back, or nothing where it cannot be taken. */
@@ -969,12 +1009,14 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       layer.appendChild(lid);
       return lid;
     };
-    const lids = [lidOf(liftUnder, body), lidOf(lift, h("i", "bk-cast"), leaf)];
+    // the blank leaf the cover lies on, over the first page until it curls away
+    const fly = h("i", "bk-flyleaf");
+    const lids = [lidOf(liftUnder, body), lidOf(lift, h("i", "bk-cast"), fly, leaf)];
     bk.classList.add("up");
     // a book rendered in depth is carried rendered: its painted parts go along unseen (hunny.css `.hb-lift.b3fly`)
     const fl = deep?.fly(cardEl, liftUnder, lift) ?? null;
     if (fl) for (const l of [liftUnder, lift]) l.classList.add("b3fly");
-    op = { x: r.left - fr.left, y: r.top - fr.top, w: r.width, h: r.height, W: fr.width, H: fr.height, lids, leaf, fl };
+    op = { x: r.left - fr.left, y: r.top - fr.top, w: r.width, h: r.height, W: fr.width, H: fr.height, lids, leaf, fly, fl };
     read.style.transformOrigin = "0 0";
     read.style.visibility = "visible";
     return () => {
@@ -993,7 +1035,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     if (!back) return false;
     opening = true;
     openS.jump(0);
-    openS.to(1, { stiffness: 62, damping: 17, rest: 0.002 }, () => {
+    openS.to(1, OPEN_MS, () => {
       back();
       readX.jump(0);
       opening = false;
@@ -1023,7 +1065,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     }
     opening = true;
     openS.jump(1);
-    openS.to(0, { stiffness: 78, damping: 18.5, rest: 0.002 }, () => {
+    openS.to(0, SHUT_MS, () => {
       back();
       readX.jump(1);
       opening = false;

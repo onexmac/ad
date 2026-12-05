@@ -94,6 +94,67 @@ export class Spring {
   };
 }
 
+/** A clock on one number, 0 to 1 and back, run at an even pace over a set time: the thread a choreographed
+ *  movement is hung on, each of its parts eased on its own stretch of it (reader.ts, "a book opens"). Same face as a
+ *  Spring: `jump` holds it, `to` runs it there over `ms`. With motion reduced it is there at once. */
+export class Clock {
+  x: number;
+  target: number;
+  private raf = 0;
+  private last = 0;
+  private rate = 0;
+  private done?: () => void;
+  constructor(
+    x: number,
+    private cb: (x: number) => void,
+  ) {
+    this.x = x;
+    this.target = x;
+  }
+  get moving() {
+    return this.raf !== 0;
+  }
+  jump(x: number) {
+    this.stop();
+    this.x = this.target = x;
+    this.cb(x);
+  }
+  stop() {
+    if (this.raf) cancelAnimationFrame(this.raf);
+    this.raf = 0;
+  }
+  to(target: number, ms: number, done?: () => void) {
+    this.target = target;
+    this.rate = 1 / Math.max(1, ms);
+    this.done = done;
+    if (typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+      this.jump(target);
+      done?.();
+      return this;
+    }
+    if (!this.raf) {
+      this.last = performance.now();
+      this.raf = requestAnimationFrame(this.tick);
+    }
+    return this;
+  }
+  private tick = (now: number) => {
+    const dt = Math.min(48, now - this.last);
+    this.last = now;
+    const step = dt * this.rate;
+    this.x = Math.abs(this.target - this.x) <= step ? this.target : this.x + Math.sign(this.target - this.x) * step;
+    this.cb(this.x);
+    if (this.x === this.target) {
+      this.raf = 0;
+      const d = this.done;
+      this.done = undefined;
+      d?.();
+      return;
+    }
+    this.raf = requestAnimationFrame(this.tick);
+  };
+}
+
 /** Velocity from a finger's recent samples, in px/ms. A finger that rested more than 80 ms has none. */
 export class Tracker {
   private s: { t: number; x: number; y: number }[] = [];
