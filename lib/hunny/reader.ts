@@ -23,6 +23,7 @@ import { foldAt, foldY, PageCurl, pulled, rgb, solveU, type Paper } from "./curl
 import { paintPage, picturesReady, preloadPictures, warmPictures } from "./snap";
 import { covers } from "./cover";
 import type { Flight, Shelf3D } from "./book3d";
+import { Faces, planOf, shown as sheetShown, type Master, type Plan } from "./sheets";
 import { ahead, hold, inHand, keepOnDevice, onlyDecoded, onlyOnDevice, text } from "./pictures";
 import { GRAIN, grainTile } from "./grain";
 
@@ -874,11 +875,14 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     void needRest(b);
     warmBook(book, u);
     if (!keep) haptic.select();
-    let wait = instant ? 320 : 1150; // the cover's swing
+    let wait = 320;
+    // the book opening, as long as it takes to come to the place (the sheets it passes on the way)
+    const ms = instant || !from || stillPlease() ? 0 : openCover(from, u, at);
     if (instant) {
       readX.jump(0);
       tidyShelf();
-    } else if (!from || stillPlease() || !openCover(from)) {
+    } else if (ms) wait = ms - 500;
+    else {
       readX.to(0, SPRINGS.settle, tidyShelf);
       wait = 520;
     }
@@ -896,61 +900,89 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   // That way when it opens the animation looks waaay more polished"). The reader's page is its top leaf, turned and
   // tipped with it: so the book is in two layers about the page, its body under and its front board over. The board
   // darkens as it goes edge-on and its shadow draws back up the page.
-  // And it is told as a storybook opens in a picture house (Marcos, 5 Dec: "can we be more Disney book when opening
-  // it? More flair in its movmement, may be moving the top part up first then start to rotate it as we open the
-  // cover, and pass the first blank page curling away as we get closer to the open book ui view"), in three beats
-  // on one clock, each part eased on its own stretch of it (`beats`):
-  //   lift    the book rises off the shelf, its head tipped up toward the reader and its cover just lifting;
-  //   open    it turns, its foot coming round toward the reader and a little to the side, as the cover swings up
-  //           over the top and a touch past before it settles;
-  //   go in   the blank leaf under the cover curls up from its corner and rolls away over the top while the page it
-  //           lay on comes up to be the screen, square and level.
-  // Shutting runs the same clock back, quicker. The parts are put back on the shelf after.
+  // It is told as a storybook opens in a picture house (Marcos, 5 Dec: "can we be more Disney book when opening it?
+  // More flair in its movmement, may be moving the top part up first then start to rotate it as we open the cover,
+  // and pass the first blank page curling away as we get closer to the open book ui view"), and in one motion
+  // (Marcos, 5 Dec: "it gotta be a single fluid motion, right now it looks robotic up down flip, clear steps"):
+  // nothing waits for anything else. Every part has its own stretch of the one clock, eased in and out of it, and the
+  // stretches overlap (`beats`):
+  //   the book   rises off the shelf and comes toward the reader in one arc, its head tipping up as it lifts and its
+  //              foot coming round as it turns a little to the side and back, and comes up square to be the screen
+  //              as the last of the rest lands;
+  //   the cover  swings over the top while it travels;
+  //   the leaf   the blank leaf under it curls up from its corner and rolls away over the top;
+  //   the sheets a book opened past its start passes its pages on the way to the place (Marcos, 5 Dec: "if the book is
+  //              halfway pass more pages to get to where we are"; sheets.ts): the title page and the first chapter's
+  //              opening turn slowly enough to be read for a moment, then the rest riffle by, more the further in.
+  // Shutting runs the plain opening back, quicker. The parts are put back on the shelf after.
   let opening = false;
   let relayLater = false;
   const DEPTH = 1500; // .hb-lift's perspective, which the page is given by hand: it is not in that layer
-  const OPEN_MS = 1650;
   const SHUT_MS = 1150;
-  let op: { x: number; y: number; w: number; h: number; W: number; H: number; lids: HTMLElement[]; leaf: HTMLElement; fly: HTMLElement; fl: Flight | null } | null = null;
+  /** What a book passes on its way open: the timings, the pages on its sheets, and which of those each sheet carries
+   *  (by its place in `masters`; null, plain paper). */
+  type Pass = { plan: Plan; masters: Master[]; face: (number | null)[] };
+  type Op = {
+    x: number;
+    y: number;
+    w: number;
+    h: number;
+    W: number;
+    H: number;
+    lids: HTMLElement[];
+    leaf: HTMLElement;
+    fly: HTMLElement;
+    fl: Flight | null;
+    plan: Plan;
+    /** the sheets, painted (hunny.css `.bk-sheet`), top first; their pages; and the frames the clock has drawn */
+    sheets: HTMLElement[];
+    face: (number | null)[];
+    faces: Faces | null;
+    n: number;
+    /** opening (not shutting) */
+    open: boolean;
+  };
+  let op: Op | null = null;
   const seg = (t: number, a: number, b: number) => clamp((t - a) / (b - a), 0, 1);
-  const easeOut = (u: number) => 1 - (1 - u) ** 3;
-  const easeInOut = (u: number) => (u < 0.5 ? 4 * u * u * u : 1 - (-2 * u + 2) ** 3 / 2);
   const easeSine = (u: number) => (1 - Math.cos(Math.PI * u)) / 2;
-  /** Where each part of the book is at `t` of the clock. */
-  function beats(t: number) {
-    const lift = easeOut(seg(t, 0, 0.2));
-    const go = easeInOut(seg(t, 0.36, 1)); // into the page: the book grows to the screen
-    const level = easeInOut(seg(t, 0.62, 1)); // and comes square to it
-    const turn = easeInOut(seg(t, 0.18, 0.72));
+  /** Up and back down again over 0 to 1, starting and ending at rest. */
+  const hump = (u: number) => Math.sin(Math.PI * easeSine(u));
+  /** Where each part of the book is at `t` of the clock (`P`, when each moves, in ms). */
+  function beats(t: number, P: Plan) {
+    const e = clamp(t, 0, 1) * P.ms;
+    const T = P.ms;
+    const span = (w: [number, number]) => easeSine(seg(e, w[0], w[1]));
     return {
-      lift,
-      go,
-      travel: 0.1 * lift + 0.9 * go,
+      e,
+      // from its place on the shelf to the screen, the whole time; with sheets to pass, most of the way while the first
+      // of them turn, so they are seen
+      travel: easeSine(clamp(t, 0, 1) ** P.k),
+      // risen off the shelf and a little larger, on the way
+      up: hump(seg(e, 0, Math.min(T, 1150))),
       // the head up toward the reader as it rises, then the foot round toward the reader as it opens, then level
-      tip: (-8 * lift * (1 - turn) + 15 * turn) * (1 - level),
+      tip: -7 * hump(seg(e, 0, 640)) + 13 * hump(seg(e, 220, T)),
       // and a turn to the side and back while the cover goes over
-      yaw: -13 * Math.sin(Math.PI * seg(t, 0.16, 0.94)),
-      // the cover lifts with the book, then swings over the top, out flat, and settles back a touch
-      deg: Math.max(9 * lift, 180 * easeSine(seg(t, 0.12, 0.6)) - 4 * easeInOut(seg(t, 0.56, 0.76))),
-      curl: easeInOut(seg(t, 0.44, 0.9)),
-      shade: 0.28 * easeInOut(seg(t, 0, 0.6)),
-      gauge: seg(t, 0.86, 1),
+      yaw: -11 * hump(seg(e, 60, T)),
+      deg: 176 * span(P.cover),
+      curl: span(P.fly),
+      sheets: P.sheets.map(span),
+      shade: 0.28 * easeSine(seg(e, 0, 0.6 * T)),
+      gauge: seg(e, T - 220, T),
     };
   }
   const openS = new Clock(0, (k) => {
     const o = op;
     if (!o) return;
     const t = clamp(k, 0, 1);
-    const B = beats(t);
+    const B = beats(t, o.plan);
     // where the page is: from the book's place on the shelf to the screen, risen and a little larger on the way
     const bw = o.w + (o.W - o.w) * B.travel;
     const bh = o.h + (o.H - o.h) * B.travel;
-    const up = B.lift * (1 - B.go);
-    const g = 1 + 0.1 * up;
+    const g = 1 + 0.1 * B.up;
     const w = bw * g;
     const hh = bh * g;
     const x = o.x * (1 - B.travel) - (w - bw) / 2;
-    const y = o.y * (1 - B.travel) - (hh - bh) / 2 - 28 * up;
+    const y = o.y * (1 - B.travel) - (hh - bh) / 2 - 28 * B.up;
     // the page: scaled to cover the book, and cut to it
     const sc = Math.max(w / o.W, hh / o.H);
     const cutX = Math.max(0, (o.W * sc - w) / 2 / sc);
@@ -967,28 +999,112 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     // it is a page of the book until it is nearly the screen: the reader's gauge comes in last
     gauge.style.opacity = B.gauge.toFixed(3);
     // the book: where the page is, as deep as it has grown
+    const sx = w / o.w;
     const sy = hh / o.h;
-    const body = `${turn} translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) scale3d(${(w / o.w).toFixed(4)},${sy.toFixed(4)},${sy.toFixed(4)})`;
+    const body = `${turn} translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) scale3d(${sx.toFixed(4)},${sy.toFixed(4)},${sy.toFixed(4)})`;
     for (const lid of o.lids) {
       lid.style.transform = body;
       lid.style.setProperty("--up", t.toFixed(3));
     }
     const rad = (deg * Math.PI) / 180;
     o.leaf.style.transform = `rotateX(${deg.toFixed(2)}deg)`;
-    // the blank leaf, painted: it goes over flat (the book in depth curls it)
-    o.fly.style.transform = `translateZ(calc(.2px - var(--b))) rotateX(${(180 * curl).toFixed(2)}deg)`;
+    // the blank leaf, painted: it goes over flat (the book in depth curls it), to lie on the lining just short of it
+    o.fly.style.transform = `translateZ(calc(.2px - var(--b))) rotateX(${(175 * curl).toFixed(2)}deg)`;
     o.fly.style.setProperty("--dim", Math.sin(Math.PI * curl).toFixed(3));
     const lid = o.lids[1];
     // edge-on to the light it is dark, on either face; and its shadow is all of the page until it rises off it
     lid.style.setProperty("--dim", Math.abs(Math.sin(rad)).toFixed(3));
     lid.style.setProperty("--cast", (Math.max(0, Math.cos(rad)) * clamp(deg / 6, 0, 1)).toFixed(3));
     lid.style.setProperty("--reach", Math.max(0.05, Math.cos(rad)).toFixed(3));
+    // the sheets' pages are painted while it travels, one a frame, after the first few frames (book3d.ts judges by
+    // those whether this machine draws the flight in depth)
+    if (++o.n > 8) o.faces?.step(B.e);
+    if (o.sheets.length) sheetsAt(o, B.sheets, curl, sc / sx, sc / sy, cutX, cutB);
     // the book in depth, where its parts would be (book3d.ts): the same pose, drawn about the page
-    o.fl?.frame({ e: t, x, y, w, h: hh, ow: o.w, oh: o.h, W: o.W, H: o.H, tip, yaw, deg, curl });
+    o.fl?.frame({ ms: B.e, x, y, w, h: hh, ow: o.w, oh: o.h, W: o.W, H: o.H, tip, yaw, deg, curl, sheets: B.sheets });
   });
+  /** The painted sheets as the book turns them (`s`, how far each is over; `over`, the blank leaf over them), each with
+   *  its page on its face as the page itself shows it: `kx`, `ky` the page's scale in the book's, `cx`, `cb` where it is
+   *  cut (hunny.css `.bk-sheet`). */
+  function sheetsAt(o: Op, s: number[], over: number, kx: number, ky: number, cx: number, cb: number) {
+    const lid = o.lids[1];
+    lid.style.setProperty("--kx", kx.toFixed(5));
+    lid.style.setProperty("--ky", ky.toFixed(5));
+    lid.style.setProperty("--cx", cx.toFixed(2));
+    lid.style.setProperty("--cb", cb.toFixed(2));
+    // the painted flight is the one seen: its sheets' pages are made into pictures for it, each as soon as it is
+    // painted, so it is in hand by the time its sheet shows
+    const seen = !lift.classList.contains("b3fly");
+    o.sheets.forEach((el, j) => {
+      const m = o.face[j];
+      if (seen && m !== null && !el.dataset.face) {
+        const url = o.faces?.url(m);
+        if (url) {
+          (el.firstElementChild as HTMLElement).style.backgroundImage = `url("${url}")`;
+          el.dataset.face = "1";
+        }
+      }
+      const on = sheetShown(s, j, over);
+      el.style.visibility = on ? "visible" : "hidden";
+      if (!on) return;
+      const v = s[j];
+      // lying, each under the one before; gone over, each over it, and a touch less far, so they fan on the lining
+      const dz = (v < 0.5 ? -0.08 : 0.08) * (j + 1);
+      el.style.transform = `translateZ(calc(.2px - var(--b) + ${dz.toFixed(2)}px)) rotateX(${(v * (174.5 - 0.3 * j)).toFixed(2)}deg)`;
+      el.style.setProperty("--dim", Math.sin(Math.PI * v).toFixed(3));
+    });
+  }
+  /** What a book passes on its way open to `u` (at `at`): from its title page on, unless that is where it opens. */
+  function passing(u: Unit, at: { i: number; f: number } | null): Pass {
+    const b = book!;
+    const ui = b.units.indexOf(u);
+    if (ui < 1) return { plan: planOf(0, 0), masters: [], face: [] };
+    const dpr = window.devicePixelRatio || 1;
+    const pages: { fill: (p: HTMLElement) => void; dpr: number }[] = [];
+    // the title page, alone on its sheet
+    pages.push({
+      dpr: Math.min(2, dpr),
+      fill: (p) => {
+        buildFront(p);
+        for (const el of [...p.children]) if (!el.classList.contains("tp")) el.remove();
+      },
+    });
+    // the first chapter's opening, when the place is past it or further into it
+    const ci = b.units.findIndex((x, i) => i > 0 && !!x.kicker);
+    const c1 = ci > 0 && !b.units[ci].late ? b.units[ci] : null;
+    if (c1 && (ui > ci || (ui === ci && (at?.i ?? 0) > 0))) pages.push({ dpr: Math.min(2, dpr), fill: (p) => buildSlice(c1, 0, p) });
+    const real = pages.length;
+    // then the rest, riffled: more of them the further in the place is
+    const frac = at && u.blocks.length ? clamp(at.i / u.blocks.length, 0, 1) : 0;
+    const R = ui >= 2 ? Math.min(14, Math.round(3 + (11 * (ui + frac)) / Math.max(1, b.units.length - 1))) : 0;
+    // with a few pages on them, over again, from what lies between the last sheet read and the place, in the book's
+    // order (what has not arrived yet is not there); or, where nothing does, from what is nearest
+    const along: { u: Unit; i: number }[] = [];
+    const gather = (upTo: boolean) => {
+      for (let k = real > 1 ? ci : 1; k <= ui; k++) {
+        const x = b.units[k];
+        if (x.late) continue;
+        const to = k < ui || !upTo ? x.blocks.length : Math.min(x.blocks.length, at?.i ?? 0);
+        for (let i = x === c1 && real > 1 ? 2 : 1; i < to; i++) if (x.blocks[i].k === "p") along.push({ u: x, i });
+      }
+    };
+    gather(true);
+    if (!along.length) gather(false);
+    const M = Math.min(4, R, along.length);
+    for (let m = 0; m < M; m++) {
+      const { u: x, i } = along[Math.floor(((m + 0.5) * along.length) / M)];
+      pages.push({ dpr: Math.min(1.5, dpr), fill: (p) => buildSlice(x, i, p) });
+    }
+    const plan = planOf(real, R);
+    const face = plan.sheets.map((_, j) => (j < real ? j : M ? real + ((j - real) % M) : null));
+    // each page is wanted when its sheet first shows: when what lies over it begins to lift
+    const due = (m: number) => Math.min(...face.map((f, j) => (f === m ? (j ? plan.sheets[j - 1][0] : plan.fly[0]) : Infinity)));
+    return { plan, masters: pages.map((p, m) => ({ ...p, due: due(m) })), face };
+  }
   /** Take a card's book up off the shelf into the two layers it is carried in, about the page: its body under,
-   *  its front board over. Says how to put it back, or nothing where it cannot be taken. */
-  function takeUp(cardEl: HTMLElement): (() => void) | null {
+   *  its front board over, and between the board and the page the blank leaf and whatever sheets it passes (`pass`).
+   *  Says how to put it back, or nothing where it cannot be taken. */
+  function takeUp(cardEl: HTMLElement, pass: Pass | null): (() => void) | null {
     const bk = cardEl.querySelector<HTMLElement>(".bk");
     const body = bk?.querySelector<HTMLElement>(".bk-body");
     const leaf = bk?.querySelector<HTMLElement>(".bk-leaf");
@@ -1009,14 +1125,23 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       layer.appendChild(lid);
       return lid;
     };
-    // the blank leaf the cover lies on, over the first page until it curls away
+    // the blank leaf the cover lies on, over the first page until it curls away; under it the sheets, top first
     const fly = h("i", "bk-flyleaf");
-    const lids = [lidOf(liftUnder, body), lidOf(lift, h("i", "bk-cast"), fly, leaf)];
+    const face = pass?.face ?? [];
+    const sheets = face.map(() => h("i", "bk-sheet", "<i></i>"));
+    const lids = [lidOf(liftUnder, body), lidOf(lift, h("i", "bk-cast"), ...[...sheets].reverse(), fly, leaf)];
+    // (the pictures on the sheets are of the whole screen's page)
+    lids[1].style.setProperty("--fw", `${fr.width}`);
+    lids[1].style.setProperty("--fh", `${fr.height}`);
     bk.classList.add("up");
+    // their pages, painted as the reader's are, on its paper
+    const bg = getComputedStyle(read).backgroundColor;
+    const faces = pass?.masters.length ? new Faces(frame, read.style.getPropertyValue("--page-h"), pass.masters, { bg, grain, foot: PAD_B }) : null;
     // a book rendered in depth is carried rendered: its painted parts go along unseen (hunny.css `.hb-lift.b3fly`)
-    const fl = deep?.fly(cardEl, liftUnder, lift) ?? null;
+    const pages = sheets.length ? { n: sheets.length, paper: bg, face: (j: number) => (face[j] === null || !faces ? null : faces.canvas(face[j]!)) } : undefined;
+    const fl = deep?.fly(cardEl, liftUnder, lift, pages) ?? null;
     if (fl) for (const l of [liftUnder, lift]) l.classList.add("b3fly");
-    op = { x: r.left - fr.left, y: r.top - fr.top, w: r.width, h: r.height, W: fr.width, H: fr.height, lids, leaf, fly, fl };
+    op = { x: r.left - fr.left, y: r.top - fr.top, w: r.width, h: r.height, W: fr.width, H: fr.height, lids, leaf, fly, fl, plan: pass?.plan ?? planOf(0, 0), sheets, face, faces, n: 0, open: !!pass };
     read.style.transformOrigin = "0 0";
     read.style.visibility = "visible";
     return () => {
@@ -1025,17 +1150,21 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       leaf.style.transform = "";
       for (const lid of lids) lid.remove();
       fl?.end();
+      faces?.drop();
       for (const l of [liftUnder, lift]) l.classList.remove("b3fly");
       op = null;
       read.style.transformOrigin = read.style.clipPath = gauge.style.opacity = "";
     };
   }
-  function openCover(cardEl: HTMLElement): boolean {
-    const back = takeUp(cardEl);
-    if (!back) return false;
+  /** Open the book off its card to the place it is opening at (`u`, `at`). Says how long that takes, or 0 where it
+   *  cannot be taken up. */
+  function openCover(cardEl: HTMLElement, u: Unit, at: { i: number; f: number } | null): number {
+    const pass = passing(u, at);
+    const back = takeUp(cardEl, pass);
+    if (!back) return 0;
     opening = true;
     openS.jump(0);
-    openS.to(1, OPEN_MS, () => {
+    openS.to(1, pass.plan.ms, () => {
       back();
       readX.jump(0);
       opening = false;
@@ -1045,10 +1174,10 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       relayLater = false;
       syncRibbon();
     });
-    return true;
+    return pass.plan.ms;
   }
   // And it closes the way it opened (Marcos, 4 Dec: "When pressing the home button the book should close itself
-  // back into place"): the same spring run back. The page draws down to the book's size where the book lies on the
+  // back into place"): the plain opening run back. The page draws down to the book's size where the book lies on the
   // shelf, its front board comes over the top and shuts on it, and the book lies down as it lay. A book that is
   // not in sight on the shelf is brought into sight first, behind the page.
   function closeCover(cardEl: HTMLElement, done: () => void): boolean {
@@ -1058,7 +1187,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     const cr = cardEl.getBoundingClientRect();
     if (cr.top < fr.top + 12) lib.scrollTop += cr.top - fr.top - 12;
     else if (cr.bottom > fr.bottom - 84) lib.scrollTop += cr.bottom - (fr.bottom - 84); // the dock is the shelf's foot
-    const back = takeUp(cardEl);
+    const back = takeUp(cardEl, null);
     if (!back) {
       readX.jump(readX.x);
       return false;
@@ -1163,6 +1292,21 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     if (u.id === FRONT) return buildFront(page);
     // what stands before the first words: of a unit still to come, the head says which drawings those are
     const top = u.late ? (u.pics ?? []).slice(0, u.lead ?? 0) : u.blocks;
+    const used = buildHead(u, top, page);
+    const text = h("div", "pg-text");
+    text.lang = book!.lang;
+    text.dataset.from = `${used}`;
+    page.appendChild(text);
+    if (!u.late) return fillUnit(u, page, text);
+    text.classList.add("late");
+    for (const b of top.slice(used)) text.appendChild(blockHtml(b, false, false));
+    text.dataset.from = `${top.length}`;
+    waiting(text, true);
+    void needRest(book!);
+  }
+  /** What stands above a unit's first words, into `page`: a map that is its frontispiece, its head drawing, its
+   *  heading. `top`: the blocks it starts with. Says how many of them it took. */
+  function buildHead(u: Unit, top: Block[], page: HTMLElement): number {
     let used = 0;
     // a map at the very start is the frontispiece: before the heading
     if (top[used]?.k === "img" && top[used].map) page.appendChild(blockHtml(top[used++], false, false));
@@ -1178,16 +1322,21 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       ? `<h1 class="pg-title">${u.kicker}</h1><p class="pg-lead">${u.title}</p>`
       : `${u.kicker ? `<div class="pg-kicker">${u.kicker}</div>` : ""}<h1 class="pg-title">${u.title}</h1>`;
     page.appendChild(head);
+    return used;
+  }
+  /** A page's worth of a unit from its block `from`, for a sheet the book passes as it opens (sheets.ts): with its
+   *  heading when that is where it starts. */
+  function buildSlice(u: Unit, from: number, page: HTMLElement) {
+    const at = from || buildHead(u, u.blocks, page);
     const text = h("div", "pg-text");
     text.lang = book!.lang;
-    text.dataset.from = `${used}`;
     page.appendChild(text);
-    if (!u.late) return fillUnit(u, page, text);
-    text.classList.add("late");
-    for (const b of top.slice(used)) text.appendChild(blockHtml(b, false, false));
-    text.dataset.from = `${top.length}`;
-    waiting(text, true);
-    void needRest(book!);
+    let firstDone = from > 0;
+    for (const b of u.blocks.slice(at, at + 14)) {
+      const first = !firstDone && b.k === "p";
+      if (first) firstDone = true;
+      text.appendChild(blockHtml(b, first, false));
+    }
   }
   const WAITS = ":scope > .wait, :scope > .wait-no";
   /** The place of words that are on their way: three dots, breathing; or, when they could not be fetched, a line
@@ -1275,7 +1424,9 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   /** The rest of a book has arrived. If the chapter on the page was waiting for its words, they come in under its
    *  heading, which stays where it is. A reader who was going to a place further into it (their own, a bookmark)
    *  is taken there: the page dips first, and comes back at the place, so nothing is seen to jump. Not under a page
-   *  that is turning or a chapter on its way: once that has landed. */
+   *  that is turning or a chapter on its way: once that has landed. A book opening takes them in on its way, under
+   *  the sheets it turns, so it lands on the words and not on the dots before them (only once it is well under way:
+   *  book3d.ts judges by its first frames whether this machine can draw it in depth). */
   function wordsIn() {
     clearTimeout(lateT);
     const text = page.querySelector<HTMLElement>(":scope > .pg-text.late");
@@ -1285,8 +1436,9 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       requestAnimationFrame(() => page.classList.remove("swap"));
     };
     if (!book || !unit || unit.late || !text) return undip();
-    if (flip || going || pulling || opening) return void (lateT = window.setTimeout(wordsIn, 140));
-    if (!lateDip && !stillPlease() && (lateDir < 0 || (lateAt && (lateAt.i > 0 || lateAt.f > -2)))) {
+    const under = opening && !!op?.open && op.n > 8;
+    if (flip || going || pulling || (opening && !under)) return void (lateT = window.setTimeout(wordsIn, 140));
+    if (!under && !lateDip && !stillPlease() && (lateDir < 0 || (lateAt && (lateAt.i > 0 || lateAt.f > -2)))) {
       lateDip = true;
       page.classList.add("swap");
       return void (lateT = window.setTimeout(wordsIn, 160));
@@ -1570,8 +1722,13 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   /** After anything that moved the words (type, face, language, the window, a late font): lay out again, same place. */
   function relayout(a: Pos | null = capture()) {
     if (!unit) return;
-    // while a book is opening the page is drawn small: nothing on it can be measured until it is the screen
-    if (opening) return void (relayLater = true);
+    // While a book is opening its page is drawn small and turned, and nothing on it can be measured as it is drawn.
+    // Given the place to keep (a font come in as the book flies), it is laid out at once, the page taken out of its
+    // flight for the moment and put back before anything is drawn: so the book lands on the page as it will be
+    // read, where the page used to shift and gain a line as it landed. Without one, it waits for the landing.
+    if (opening && !a) return void (relayLater = true);
+    const flight = opening ? read.style.transform : null;
+    if (flight !== null) read.style.transform = "none";
     finishFlip();
     sizeLeaves();
     if (S.mode === "pages") paginate();
@@ -1582,6 +1739,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     else if (S.mode === "pages") setPage(pn);
     staleSnaps();
     if (gaugeOpen) fillGauge(); // the column's margins may have moved: what the box needs of it follows
+    if (flight !== null) read.style.transform = flight;
   }
   // Going to another way of reading and back must land where it began. A rest in Snap starts up to a screen above
   // the line a page began on, so reading the place off the screen at every change walked it back a page: while the

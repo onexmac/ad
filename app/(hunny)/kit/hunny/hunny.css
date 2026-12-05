@@ -341,6 +341,13 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
    "a book opens"). Painted, it turns flat on its hinge; in depth it rolls away from its corner (book3d.ts `curl`) */
 .bk-flyleaf { position: absolute; inset: 0; transform-origin: 50% 0; pointer-events: none; border-radius: 0 0 2px 2px; background: linear-gradient(to bottom, var(--edge-lo), var(--edge) 5%); }
 .bk-flyleaf::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: #000; opacity: calc(var(--dim, 0) * .22); }
+/* the sheets under it when a book opens past its start (sheets.ts), the reader's paper: on the face its page, a
+   picture of the page as wide and tall as the screen, laid as the page itself shows it (scaled to the book's size and
+   cut as the page is: --kx --ky --cx --cb, reader.ts `sheetsAt`), plain behind. They turn flat on the hinge, as the
+   blank leaf does */
+.bk-sheet { position: absolute; inset: 0; transform-origin: 50% 0; transform-style: preserve-3d; pointer-events: none; visibility: hidden; border-radius: 0 0 2px 2px; background: var(--bg); }
+.bk-sheet > i { position: absolute; left: 0; top: 0; width: calc(var(--fw) * 1px); height: calc(var(--fh) * 1px); transform-origin: 0 0; transform: translateZ(.05px) scale(var(--kx, 1), var(--ky, 1)) translateX(calc(var(--cx, 0) * -1px)); clip-path: inset(0 calc(var(--cx, 0) * 1px) calc(var(--cb, 0) * 1px) calc(var(--cx, 0) * 1px)); background: var(--bg) 0 0 / 100% 100% no-repeat; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.bk-sheet::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: #000; opacity: calc(var(--dim, 0) * .22); transform: translateZ(.1px); }
 /* the cover's lining: the paper pasted inside the board, a small diaper in the cloth's colour printed on it, the
    cloth turned in round its edges, darker toward the hinge (its foot, once flipped over the top) */
 .bk-leaf > .bk-in { inset: 0; border-radius: 4px 4px 2px 2px; transform: translateZ(calc(-1 * var(--b))) rotateX(180deg); background:
@@ -379,6 +386,9 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 
 /* ---------- the page ---------- */
 .hb-scroll { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y; scrollbar-width: none; }
+/* a page laid out of sight to be painted onto a sheet a book passes as it opens (sheets.ts): unseen, but there (the
+   painter skips what is hidden) */
+.hb-scroll.hb-ghost { overflow: hidden; opacity: 0; pointer-events: none; z-index: -1; }
 .hb-page { position: relative; box-sizing: border-box; max-width: calc(34em + 84px); margin: 0 auto; padding: 84px 42px 150px; font-family: var(--face); font-size: var(--fs); line-height: var(--lh); color: var(--ink); will-change: transform, opacity; }
 .hb-page.swap { transition: opacity .16s ease, filter .16s ease; opacity: .12; filter: blur(1.5px); }
 /* a chapter opens ranged left: its kicker in small capitals, its title in the book's colour, then the words */
