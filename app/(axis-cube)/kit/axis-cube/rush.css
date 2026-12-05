@@ -1,64 +1,150 @@
 /* Rush Mode (eva01): the one place in The Cubes that goes full colour, on purpose. The rest of the app is paper and
-   ink; this is a 90s arcade cabinet laid over the room: chunky outlined letters, candy colours, stars, TIME EXTENDED!
-   The letters are the app's own 5 by 7 ones, drawn by lib/axis-cube/rush-ui.js on canvases an arcade pixel at a time
-   (one arcade pixel is 2 points) and shown with hard edges. Everything here is only laid out and moved: a move is one
-   animation on one element, transform and opacity, so the compositor runs it while the scene is busy.
-   Tokens first: every colour Rush uses is named once here, and the canvases read the same names. */
+   ink; this is a cartridge's title screen and its poster laid over the room (I · Cartridge, Marcos's pick, 5 Dec):
+   slanted pixel letters in sunset bands cut by scanlines, their call in green katakana, halftone starbursts turning
+   behind, the HUD in green poster panels with a tag on their top line. lib/axis-cube/rush-ui.js puts the elements up;
+   here they are drawn and moved. A move is one animation on one element, transform and opacity where it can be, so the
+   compositor runs it while the scene is busy.
+   Tokens first: every colour Rush uses is named once here. */
 .axis {
-  /* the dark that holds a letter together */
-  --rush-ink: #1c0e42;                 /* every outline */
-  --rush-shade: #0b0522;               /* the hard shadow under it */
-  --rush-white: #ffffff;               /* the highlight on a top edge, the outer rim, the flash */
-  /* the candy families: -hi, the colour itself and -lo are a letter's face from top to bottom; -side is its thickness */
-  --rush-gold-hi: #fff6a8; --rush-gold: #ffd21f; --rush-gold-lo: #ff9a0a; --rush-gold-side: #d6400a;
-  --rush-red-hi: #ffc9a8; --rush-red: #ff3d4f; --rush-red-lo: #c9103d; --rush-red-side: #7a0b3a;
-  --rush-orange-hi: #ffe0a3; --rush-orange: #ff9d1c; --rush-orange-lo: #f25a16; --rush-orange-side: #a32c0e;
-  --rush-pink-hi: #ffd6ee; --rush-pink: #ff6cbd; --rush-pink-lo: #e61f93; --rush-pink-side: #8c1269;
-  --rush-ice-hi: #e2fdff; --rush-ice: #52e4ff; --rush-ice-lo: #1f93ff; --rush-ice-side: #1b3fb8;
-  --rush-lime-hi: #f1ffa6; --rush-lime: #a5ee22; --rush-lime-lo: #22bd4b; --rush-lime-side: #0b7a40;
-  --rush-purple-hi: #ead1ff; --rush-purple: #b06bff; --rush-purple-lo: #6d27e6; --rush-purple-side: #3b139e;
-  --rush-milk-hi: #ffffff; --rush-milk: #fff7e0; --rush-milk-lo: #ffcfe8; --rush-milk-side: #7a3fd0;
-  /* the cards: a night sky and the rays turning in it; the dark over the room behind a card; a soft shadow */
-  --rush-night: #2a1270;
-  --rush-night-hi: #3a1b95;
-  --rush-veil: rgba(16, 7, 46, 0.72);
-  --rush-drop: rgba(5, 2, 18, 0.5);
+  /* a word's face, top to bottom (sunset), and the same when time runs out (hot) */
+  --rush-sun-1: #fff6a0; --rush-sun-2: #ffd23a; --rush-sun-3: #ff8a1a; --rush-sun-4: #e8400a;
+  --rush-hot-1: #ffd0d8; --rush-hot-2: #ff6a8a; --rush-hot-3: #ff1a4a; --rush-hot-4: #a0002a;
+  --rush-side: #5a1000;                          /* a word's thickness, down and to the right */
+  --rush-side-deep: #2a0600;                     /* and the line that holds it */
+  --rush-split-red: rgba(255, 0, 72, 0.9);       /* the edges of a picture on an old set */
+  --rush-split-blue: rgba(0, 150, 255, 0.9);
+  --rush-white: #ffffff;                         /* the shine through a word, the flash */
+  /* the poster: green panels and tags, gold, cream small print, red when time runs out */
+  --rush-green: #3cff8a; --rush-green-glow: rgba(60, 255, 138, 0.7); --rush-green-ink: #06120a;
+  --rush-gold: #ffd23a; --rush-gold-glow: rgba(255, 210, 58, 0.7);
+  --rush-red: #ff1a4a; --rush-red-glow: rgba(255, 26, 74, 0.8); --rush-red-edge: rgba(255, 26, 74, 0.65);
+  --rush-cream: #f2e6c0;
+  --rush-panel: rgba(6, 14, 10, 0.82); --rush-key: rgba(6, 14, 10, 0.9);
+  /* the starbursts: halftone dots on a dark wine */
+  --rush-dot: #ff3a6a; --rush-wine: #3a0a1a;
+  /* the dark over the room behind a card */
+  --rush-veil: rgba(0, 0, 0, 0.74);
 }
+
+/* The two faces, the app's own (public/kit/axis-cube), cut down to what Rush says. Both OFL. */
+@font-face { font-family: "Rush Jersey"; src: url("/kit/axis-cube/rush-jersey.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "Rush Kana"; src: url("/kit/axis-cube/rush-kana.woff2") format("woff2"); font-display: block; }
 
 /* While Rush is on, the app's own corners step aside: the clock and the stage take them. They keep their place in the
    layout (the scene measures the bee), they are only not seen and not touched. */
 .axis.rush .hud, .axis.rush .bee, .axis.rush .bee-dot { visibility: hidden; }
 
 /* The root: over the room, under nothing of Rush's. Nothing in it takes a touch but a key. */
-.rush-root { position: absolute; inset: 0; z-index: 5; display: none; border-radius: inherit; pointer-events: none; }
+.rush-root { position: absolute; inset: 0; z-index: 5; display: none; border-radius: inherit; pointer-events: none; font-family: "Rush Jersey", monospace; }
 .rush-root.rush-on { display: block; }
-.rush-root canvas { position: absolute; display: block; pointer-events: none; image-rendering: -webkit-optimize-contrast; image-rendering: crisp-edges; image-rendering: pixelated; }
-/* a word: its box is the letters' faces alone, so it is centred on them; the outline and the shadow hang outside */
-.rush-w { position: relative; flex: none; }
-.rush-l { position: absolute; top: 0; }
-.rush-lines { display: flex; flex-direction: column; align-items: center; }
+
+/* A word: .rush-w > .rush-sp (the red and blue split, and its jump) > .rush-ex (the slant and the thickness) >
+   .rush-t (the face: the bands, cut by scanlines, a shine passing). The box is 1em tall with the capitals in its
+   middle 61% (Jersey's): the bands are set on the capitals, and an accent above them still has its colour. */
+.rush-w {
+  position: relative; flex: none; line-height: 1; white-space: pre;
+  --rush-b1: var(--rush-sun-1); --rush-b2: var(--rush-sun-2); --rush-b3: var(--rush-sun-3); --rush-b4: var(--rush-sun-4);
+}
+.rush-w.rush-hot { --rush-b1: var(--rush-hot-1); --rush-b2: var(--rush-hot-2); --rush-b3: var(--rush-hot-3); --rush-b4: var(--rush-hot-4); }
+.rush-sp { display: block; filter: drop-shadow(-2px 0 var(--rush-split-red)) drop-shadow(2px 0 var(--rush-split-blue)); animation: rush-gl 3.2s steps(1, end) infinite; }
+.rush-ex { display: block; transform: skewX(-10deg); filter: drop-shadow(3px 3px 0 var(--rush-side)) drop-shadow(1px 1px 0 var(--rush-side-deep)); }
+.rush-t {
+  display: block; color: transparent; -webkit-background-clip: text; background-clip: text; background-repeat: no-repeat;
+  background-image: linear-gradient(180deg, var(--rush-b1) 0 35%, var(--rush-b2) 35% 49%, var(--rush-b3) 49% 64%, var(--rush-b4) 64%);
+  /* the scanlines: 4 points of letter, 2 of nothing (a mask: black is only "shown") */
+  -webkit-mask-image: repeating-linear-gradient(180deg, #000 0 4px, transparent 4px 6px); mask-image: repeating-linear-gradient(180deg, #000 0 4px, transparent 4px 6px);
+}
+.rush-shine .rush-t {
+  background-image: linear-gradient(105deg, transparent 45%, var(--rush-white) 45% 51%, transparent 51%),
+    linear-gradient(180deg, var(--rush-b1) 0 35%, var(--rush-b2) 35% 49%, var(--rush-b3) 49% 64%, var(--rush-b4) 64%);
+  background-size: 250% 100%, 100% 100%; animation: rush-sh 3.2s linear infinite;
+}
+@keyframes rush-gl { 0%, 86%, 93%, 100% { transform: none; } 87% { transform: translateX(-4px); } 89% { transform: translateX(3px); } 91% { transform: translateX(-1px); } }
+@keyframes rush-sh { 0%, 25% { background-position: 95% 0, 0 0; } 60%, 100% { background-position: 0% 0, 0 0; } }
+/* a word's call in katakana, over it */
+/* (a hard dark line under it, so it reads over a starburst's dots) */
+.rush-kana { font-family: "Rush Kana", monospace; line-height: 1.1; white-space: nowrap; color: var(--rush-green); text-shadow: 0 2px 0 var(--rush-wine), 0 0 6px var(--rush-green-glow); }
+.rush-kana.rush-hot { color: var(--rush-hot-1); text-shadow: 0 2px 0 var(--rush-wine), 0 0 6px var(--rush-red-glow); }
+/* a block: the call and the lines, centred on one another, a starburst behind; lines stacked a little into each other */
+.rush-block { position: relative; display: flex; flex-direction: column; align-items: center; }
+.rush-lines { position: relative; display: flex; flex-direction: column; align-items: center; }
+.rush-lines > .rush-kana { margin-bottom: 4px; }
+.rush-lines > .rush-w + .rush-w, .rush-lines > .rush-dots + .rush-w, .rush-lines > .rush-w + .rush-dots { margin-top: -0.12em; }
+.rush-dots { display: flex; align-items: flex-end; }
+/* a starburst: a square and a diamond in stairs, halftone, turning. Centred on what holds it. */
+.rush-burst { position: absolute; left: 50%; top: 50%; --rush-dotc: var(--rush-dot); }
+.rush-burst.rush-gold, .rush-burst.rush-hot { --rush-dotc: var(--rush-gold); }
+.rush-turn { position: absolute; inset: 0; animation: rush-spin 9s linear infinite; }
+.rush-burst.rush-hot .rush-turn { animation-duration: 2s; }
+.rush-ht { position: absolute; background: radial-gradient(circle, var(--rush-dotc, var(--rush-dot)) 0 38%, transparent 42%) 0 0 / 8px 8px, var(--rush-wine); }
+.rush-burst.rush-solid .rush-ht { background: var(--rush-gold); }
+.rush-burst.rush-solid .rush-turn { animation-duration: 3s; }
+@keyframes rush-spin { 100% { transform: rotate(360deg); } }
+/* a pill: small words on a shape of their own */
+.rush-pill { padding: 1px 10px 2px; border-radius: 6px; font-size: 24px; line-height: 1.1; letter-spacing: 1px; white-space: nowrap; background: var(--rush-green); color: var(--rush-green-ink); }
+.rush-pill-gold { background: var(--rush-gold); color: var(--rush-wine); }
+.rush-plain { font-size: 26px; line-height: 1; white-space: nowrap; color: var(--rush-cream); }
 
 /* the dark behind a card */
 .rush-veil { position: absolute; inset: 0; border-radius: inherit; background: var(--rush-veil); opacity: 0; transition: opacity 0.25s linear; }
 .rush-root.rush-veiled .rush-veil { opacity: 1; }
 
-/* The HUD. Top left, the stage and under it its goal; top right, TIME and the clock, the star. Once a stage is being
-   played none of it moves or flashes, but the clock when it is time to hurry. */
-.rush-hud { position: absolute; inset: 0; opacity: 0; transition: opacity 0.2s linear; }
+/* The HUD: two poster panels, 14 in from the frame's sides and 28 down, their tags on their top line, out of the
+   frame's corners (32 across). Their outer corners are the frame's drawn in by those gaps. Once a stage is being
+   played nothing in them moves but the stage's small diamond, and the clock when it is time to hurry. */
+.rush-hud { position: absolute; inset: 0; border-radius: inherit; opacity: 0; transition: opacity 0.2s linear; }
 .rush-root.rush-hud-on .rush-hud { opacity: 1; }
-.rush-stage { position: absolute; left: 16px; top: 14px; transform-origin: 0 0; }
-.rush-goal { position: absolute; left: 16px; top: 38px; opacity: 0; transition: opacity 0.2s linear; }
-.rush-root.rush-goal-on .rush-goal { opacity: 1; transition-delay: 0.25s; }
-.rush-clock { position: absolute; right: 18px; top: 14px; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
-.rush-clock-beat { transform-origin: 100% 0; }
+.rush-panel { position: absolute; top: 28px; height: 82px; box-sizing: border-box; border: 3px solid var(--rush-green); border-radius: 16px; background: var(--rush-panel); }
+.rush-panel-l {
+  left: 14px; display: flex; align-items: center; gap: 8px; padding: 6px 14px 0 10px;
+  border-top-left-radius: max(16px, calc(var(--vvv-radius) - 14px)) max(16px, calc(var(--vvv-radius) - 28px));
+  opacity: 0; transition: opacity 0.2s linear;
+}
+.rush-root.rush-goal-on .rush-panel-l { opacity: 1; transition-delay: 0.25s; }
+.rush-panel-r {
+  right: 14px; width: 150px; display: grid; place-items: center; padding-top: 4px;
+  border-top-right-radius: max(16px, calc(var(--vvv-radius) - 14px)) max(16px, calc(var(--vvv-radius) - 28px));
+  transition: opacity 0.2s linear;
+}
+.rush-root.rush-hud-on:not(.rush-goal-on) .rush-panel-r { opacity: 0.45; }
+.rush-root.rush-narrow .rush-panel-r { width: 118px; }
+.rush-tag { position: absolute; top: -14px; left: 15px; padding: 1px 8px 2px; border-radius: 6px; font-size: 20px; line-height: 1.1; letter-spacing: 1px; white-space: nowrap; background: var(--rush-green); color: var(--rush-green-ink); }
+/* the stage's: a small diamond turning, the goal's call and the goal */
+.rush-pdia { position: relative; flex: none; width: 44px; height: 44px; }
+.rush-root.rush-narrow .rush-pdia { width: 36px; height: 36px; }
+.rush-pdia .rush-turn { animation-duration: 6s; }
+.rush-pdia .rush-ht { inset: 0; }
+.rush-goal { display: flex; flex-direction: column; }
+.rush-goal-t { line-height: 1.1; white-space: nowrap; color: var(--rush-gold); }
+/* STAGE 03: one element, a tag on the panel's line while a stage is played, a big word over the cube between them */
+.rush-stage { position: absolute; left: 32px; top: 17px; transform-origin: 0 0; }
+.rush-stage .rush-w { padding: 0.1em 0.4em 0.15em; letter-spacing: 0.05em; }
+.rush-stage.rush-tagged { border-radius: 6px; background: var(--rush-green); animation: rush-tag 0.24s cubic-bezier(0.3, 1.5, 0.5, 1); }
+.rush-tagged .rush-sp, .rush-tagged .rush-ex { filter: none; transform: none; animation: none; }
+.rush-tagged .rush-t { background: none; color: var(--rush-green-ink); -webkit-mask-image: none; mask-image: none; }
+@keyframes rush-tag { 0% { transform: scale(1.25); } 100% { transform: scale(1); } }
+/* the clock: calm while there is time (no jump, no shine); out of it, red, beating and jumping */
+.rush-clock-beat { transform-origin: 50% 50%; }
+.rush-clock .rush-sp { animation: none; }
+.rush-root.rush-hot .rush-clock .rush-sp { animation: rush-gl 1.6s steps(1, end) infinite; }
 .rush-root.rush-hot .rush-clock-beat { animation: rush-beat 0.5s cubic-bezier(0.2, 0.7, 0.3, 1) infinite; }
+.rush-root.rush-hot .rush-panel-r { border-color: var(--rush-red); box-shadow: 0 0 20px var(--rush-red-glow); }
+.rush-root.rush-hot .rush-panel-r .rush-tag { background: var(--rush-red); color: var(--rush-white); }
+.rush-root.rush-hot .rush-pdia .rush-turn { animation-duration: 2s; }
+.rush-panel-r.rush-plus { animation: rush-plus 0.6s ease-out; }
 @keyframes rush-beat { 0% { transform: scale(1); } 18% { transform: scale(1.14); } 60%, 100% { transform: scale(1); } }
+@keyframes rush-plus { 0% { border-color: var(--rush-gold); box-shadow: 0 0 18px var(--rush-gold-glow); } 100% { border-color: var(--rush-green); box-shadow: none; } }
+/* and the red at the frame's edge */
+.rush-alarm { position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 70px var(--rush-red-edge); opacity: 0; transition: opacity 0.3s linear; }
+.rush-root.rush-hot .rush-alarm { opacity: 1; animation: rush-alarm 0.5s ease-in-out infinite alternate; }
+@keyframes rush-alarm { 0% { opacity: 1; } 100% { opacity: 0.55; } }
 
 /* What comes and goes: each thing is put where it belongs by an outer box (.rush-at), and moved by the one inside */
-.rush-fx { position: absolute; inset: 0; }
+.rush-fx { position: absolute; inset: 0; border-radius: inherit; }
 .rush-at { position: absolute; left: 0; top: 0; }
+.rush-across { display: flex; justify-content: center; }
 .rush-pop { animation: rush-pop 0.36s cubic-bezier(0.3, 0.6, 0.4, 1) both; }
-.rush-pop.rush-leave, .rush-rise.rush-leave { animation: rush-out 0.18s ease-in both; }
+.rush-pop.rush-leave, .rush-rise.rush-leave, .rush-word.rush-leave { animation: rush-out 0.18s ease-in both; }
 .rush-word { animation: rush-word var(--rush-t, 0.7s) linear both; }
 .rush-blink { animation: rush-blink 0.24s steps(1, end) infinite; }
 .rush-blink-5 { animation: rush-blink 0.24s steps(1, end) 5; }
@@ -73,16 +159,20 @@
 @keyframes rush-slide { 0% { transform: translateX(var(--rush-far, 400px)); } 14% { transform: translateX(-10px); } 20%, 80% { transform: translateX(0); } 100% { transform: translateX(calc(0px - var(--rush-far, 400px))); } }
 @keyframes rush-slam { 0% { transform: scale(2.8); opacity: 0; } 45% { transform: scale(0.9); opacity: 1; } 70% { transform: scale(1.06); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
 @keyframes rush-flash { 0% { opacity: 0.55; } 100% { opacity: 0; } }
-/* a star thrown out of a word, and one that only twinkles where it is */
-.rush-star { position: absolute; left: 0; top: 0; animation: rush-fly 0.7s cubic-bezier(0.15, 0.6, 0.3, 1) both; }
-.rush-twinkle { position: absolute; animation: rush-twinkle 0.9s ease-in-out infinite alternate; }
+/* a chip thrown out of a word: a small diamond in stairs, turning as it flies */
+.rush-chip { position: absolute; animation: rush-fly 0.7s cubic-bezier(0.15, 0.6, 0.3, 1) both; }
+.rush-chip-gold { background: var(--rush-gold); }
+.rush-chip-green { background: var(--rush-green); }
+.rush-chip-pink { background: var(--rush-dot); }
+.rush-chip-cream { background: var(--rush-cream); }
 @keyframes rush-fly { 0% { transform: translate(0, 0) scale(0.3) rotate(0deg); opacity: 1; } 70% { opacity: 1; } 100% { transform: translate(var(--rush-dx, 0px), var(--rush-dy, 0px)) scale(1) rotate(var(--rush-turn, 90deg)); opacity: 0; } }
-@keyframes rush-twinkle { 0% { transform: scale(0.45); opacity: 0.35; } 100% { transform: scale(1); opacity: 1; } }
 /* +20: it pops where the stage was made, then flies to the clock on a curve (across on one box, up on another) and
-   lands under the digits, never on them */
+   lands under its panel, never on the digits */
 .rush-fly-x { animation: rush-fly-x 0.55s cubic-bezier(0.5, 0, 0.9, 0.6) 0.4s both; }
 .rush-fly-y { animation: rush-fly-y 0.55s cubic-bezier(0.1, 0.5, 0.4, 1) 0.4s both; }
 .rush-bonus { animation: rush-bonus 1s linear both; }
+.rush-badge { position: relative; }
+.rush-badge-t { position: absolute; inset: 0; display: grid; place-items: center; font-size: 40px; line-height: 1; color: var(--rush-wine); }
 @keyframes rush-fly-x { 100% { transform: translateX(var(--rush-dx, 0px)); } }
 @keyframes rush-fly-y { 100% { transform: translateY(var(--rush-dy, 0px)); } }
 @keyframes rush-bonus { 0% { transform: scale(0.2); opacity: 0; } 12% { transform: scale(1.25); opacity: 1; } 20%, 40% { transform: scale(1); opacity: 1; } 92% { transform: scale(0.5); opacity: 1; } 100% { transform: scale(0.45); opacity: 0; } }
@@ -94,61 +184,51 @@
 @keyframes rush-dot-2 { 0% { opacity: 0; } 40% { opacity: 1; } }
 @keyframes rush-dot-3 { 0% { opacity: 0; } 60% { opacity: 1; } }
 
-/* The cards: the title, the results. Centred, and only their keys take a touch. A card's line is 3, so what it clips
-   is rounded 24 - 3; the bands inside are drawn by the browser from that same corner. */
-.rush-sheet { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 16px; box-sizing: border-box; }
-.rush-card {
-  position: relative; box-sizing: border-box; width: min(100%, 340px); padding: 24px 16px 16px;
-  display: flex; flex-direction: column; align-items: center;
-  border: 3px solid var(--rush-ink); border-radius: 24px; background: var(--rush-night);
-  box-shadow: 0 5px 0 var(--rush-ink), 0 18px 40px var(--rush-drop);
-}
-.rush-card-bg { position: absolute; inset: 0; border-radius: 21px; overflow: hidden; }
-.rush-card-rim { position: absolute; inset: 0; border-radius: 21px; box-shadow: inset 0 0 0 2px var(--rush-gold), inset 0 0 0 4px var(--rush-ink); }
-.rush-card > .rush-w, .rush-card > .rush-lines, .rush-card > .rush-row, .rush-card > .rush-grid, .rush-card > .rush-key, .rush-card > .rush-logo, .rush-card > .rush-rule { position: relative; }
+/* The title and the results: centred, and only their keys take a touch */
+.rush-sheet { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 16px; box-sizing: border-box; }
+.rush-title { display: flex; flex-direction: column; align-items: center; gap: 22px; }
+.rush-title > .rush-block { margin-bottom: 18px; }
+.rush-hops { display: flex; }
+.rush-hop { animation: rush-hop 1.4s cubic-bezier(0.3, 0, 0.3, 1) infinite; }
+@keyframes rush-hop { 0%, 30%, 100% { transform: translateY(0); } 12% { transform: translateY(-10px); } 22% { transform: translateY(2px); } }
+.rush-best { font-size: 22px; letter-spacing: 3px; }
 .rush-rise { animation: rush-rise 0.42s cubic-bezier(0.3, 0.6, 0.4, 1) both; }
 .rush-wait { opacity: 0; }
 @keyframes rush-rise { 0% { transform: translateY(46px) scale(0.86); opacity: 0; } 60% { transform: translateY(-6px) scale(1.03); opacity: 1; } 100% { transform: translateY(0) scale(1); opacity: 1; } }
-/* the rays: two tones of the night turning slowly behind the name. On the screen that says Rush is beaten they are
-   candy and fill the frame, so they do not turn (a layer that size is too much to carry): a second set, a ray along,
-   flicks on and off over the first */
-.rush-rays { position: absolute; left: 50%; top: 34%; width: 580px; height: 580px; margin: -290px 0 0 -290px; border-radius: 50%; background: repeating-conic-gradient(var(--rush-night-hi) 0deg 10deg, var(--rush-night) 10deg 20deg); animation: rush-spin 28s linear infinite; }
-.rush-rays-beat { position: absolute; inset: 0; background: repeating-conic-gradient(from 0deg at 50% 42%, var(--rush-pink) 0deg 9deg, var(--rush-pink-lo) 9deg 18deg); }
-.rush-rays-flip { position: absolute; inset: 0; background: repeating-conic-gradient(from 9deg at 50% 42%, var(--rush-pink) 0deg 9deg, var(--rush-pink-lo) 9deg 18deg); animation: rush-flip 0.5s steps(1, end) infinite; }
-@keyframes rush-flip { 0% { opacity: 1; } 50% { opacity: 0; } }
-@keyframes rush-spin { 100% { transform: rotate(360deg); } }
-/* RUSH, hopping a letter at a time, and the rest of the name under or over it */
-.rush-logo { display: flex; flex-direction: column; align-items: center; gap: 12px; margin: 6px 0 22px; }
-.rush-hop { animation: rush-hop 1.4s cubic-bezier(0.3, 0, 0.3, 1) infinite; }
-@keyframes rush-hop { 0%, 30%, 100% { transform: translateY(0); } 12% { transform: translateY(-10px); } 22% { transform: translateY(2px); } }
-/* a line of the card: a name, a dotted leader, a number */
-.rush-row { display: flex; align-items: center; align-self: stretch; gap: 10px; min-height: 34px; padding: 0 6px; }
-.rush-row-mid { justify-content: center; align-self: center; }
-.rush-lead { flex: 1; height: 2px; background: repeating-linear-gradient(90deg, var(--rush-purple) 0 2px, transparent 2px 6px); }
-.rush-rule { align-self: stretch; height: 2px; margin: 8px 6px 12px; background: var(--rush-purple-lo); }
+/* the results: a poster panel with RESULT on its tag. Its corners are its own: it stands 16 or more in from the frame
+   on every side, far enough from the frame's corners. */
+.rush-card {
+  position: relative; box-sizing: border-box; width: min(100%, 330px); padding: 26px 22px 20px;
+  display: flex; flex-direction: column; gap: 12px;
+  border: 3px solid var(--rush-green); border-radius: 16px; background: var(--rush-panel);
+}
+.rush-row { display: flex; align-items: center; gap: 8px; }
+.rush-row-mid { flex-direction: column; gap: 2px; align-self: center; }
+.rush-lead { flex: 1; align-self: center; height: 0; border-bottom: 3px dotted var(--rush-green); }
+.rush-rule { height: 0; border-top: 2px solid var(--rush-green); opacity: 0.5; margin: 2px 0; }
 /* the time each stage took: its number and its seconds, three across */
-.rush-grid { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; align-self: stretch; gap: 8px 10px; padding: 0 6px; }
-.rush-cell { display: flex; align-items: center; gap: 6px; height: 14px; }
-/* A key: the arcade twin of Cube OS's button (a 2 line, a 3 lip, pressed 2 down). On a card it runs the card's width,
-   19 in from its edge all round (the line and the padding), so its corner is the card's 24 drawn in: never under half. */
+.rush-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px 10px; }
+.rush-cell { display: flex; align-items: baseline; gap: 6px; font-size: 20px; line-height: 1; }
+.rush-cell-n { color: var(--rush-green); }
+.rush-cell-t { color: var(--rush-cream); }
+.rush-cell-out { color: var(--rush-hot-2); }
+/* A key: a dark plate in a green line, a gold triangle blinking, the word in the letters. Its own corners: on the
+   title nothing is round it, and on the card it is centred, far from the card's corners. */
 .rush-key {
-  position: relative; display: grid; place-items: center; align-self: stretch; box-sizing: border-box; height: 56px; margin: 18px 0 3px; padding: 0;
-  border: 2px solid var(--rush-ink); border-radius: 12px; cursor: pointer; pointer-events: auto; outline: none; appearance: none; -webkit-appearance: none;
-  box-shadow: inset 0 2px 0 var(--rush-white), 0 3px 0 var(--rush-ink), 0 8px 18px var(--rush-drop);
+  position: relative; display: flex; align-items: center; justify-content: center; gap: 12px; box-sizing: border-box;
+  min-width: 220px; height: 60px; margin: 0; padding: 0 24px; align-self: center;
+  border: 3px solid var(--rush-green); border-radius: 12px; background: var(--rush-key); color: inherit; font: inherit;
+  cursor: pointer; pointer-events: auto; outline: none; appearance: none; -webkit-appearance: none;
   transition: transform 0.06s ease; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
 }
-.rush-key:active { transform: translateY(2px); box-shadow: inset 0 2px 0 var(--rush-white), 0 1px 0 var(--rush-ink), 0 4px 10px var(--rush-drop); }
-.rush-key:focus-visible { outline: 2px solid var(--rush-white); outline-offset: 3px; }
-.rush-key-go { background: linear-gradient(var(--rush-lime-hi) 0 4px, var(--rush-lime) 4px 50%, var(--rush-lime-lo) 50% calc(100% - 6px), var(--rush-lime-side) calc(100% - 6px)); }
-.rush-key-ok { background: linear-gradient(var(--rush-ice-hi) 0 4px, var(--rush-ice) 4px 50%, var(--rush-ice-lo) 50% calc(100% - 6px), var(--rush-ice-side) calc(100% - 6px)); }
+.rush-key:active { transform: translateY(2px); }
+.rush-key:focus-visible { outline: 2px solid var(--rush-gold); outline-offset: 3px; }
+.rush-key-ok { min-width: 170px; height: 56px; border-radius: 10px; margin-top: 6px; }
+.rush-tri { flex: none; width: 0; height: 0; border-top: 10px solid transparent; border-bottom: 10px solid transparent; border-left: 14px solid var(--rush-gold); }
 .rush-wait .rush-key, .rush-leave .rush-key { pointer-events: none; }
 /* TIME'S UP!: it lands in the middle of the screen, then goes up to sit over the card: the same words, carried */
 .rush-crown { position: relative; flex: none; }
-.rush-crown-move { position: absolute; }
-
-/* Rush beaten: stars coming down the whole screen */
-.rush-rain { position: absolute; top: -40px; animation: rush-rain 2s linear infinite; }
-@keyframes rush-rain { 0% { transform: translateY(0) rotate(0deg); } 100% { transform: translateY(var(--rush-fall, 900px)) rotate(var(--rush-turn, 360deg)); } }
+.rush-crown-move { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
 
 /* Asked to keep still (opts.reduceMotion, or the system's own setting): things appear and go, with no travel and no flashing */
 .rush-root.rush-still *, .rush-root.rush-still { animation: none !important; transition: none !important; }

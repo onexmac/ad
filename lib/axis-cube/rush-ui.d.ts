@@ -22,7 +22,7 @@ export interface RushResult {
 }
 
 export interface RushUI {
-  /** The title card: RUSH MODE, the best run on this device (stages cleared, or null), a START key (onStart). */
+  /** The title: RUSH MODE on its starburst, the best run on this device (stages cleared, or null), a START key (onStart). */
   title(o?: { best?: number | null }): void;
   /** Between stages, the clock stopped: STAGE 03 and stage.say, big, while the cube mixes. */
   intro(stage: RushStage): void;
@@ -34,7 +34,7 @@ export interface RushUI {
   clear(o: { bonus: number; praise: string; streak: number }): void;
   /** HURRY UP! once, the clock red and beating; off: back to calm. */
   hurry(on: boolean): void;
-  /** TIME'S UP! and then the results card, with an OK key (onDone). */
+  /** TIME'S UP! and then the results panel, with an OK key (onDone). */
   over(result: RushResult): void;
   /** YOU BEAT RUSH MODE!: the whole screen for about three seconds, then it lifts by itself. */
   beat(): void;
@@ -47,8 +47,9 @@ export interface RushUI {
 }
 
 /**
- * The 90s arcade HUD of Rush Mode, inside `host` (the app's frame, .axis). Words pass through `tr`; with
- * `reduceMotion` things appear and go without travel or flashing. Only its keys take touches. Styles: rush.css.
+ * The cartridge HUD of Rush Mode (slanted sunset letters, green katakana, halftone starbursts, poster panels), inside
+ * `host` (the app's frame, .axis). Words pass through `tr`; with `reduceMotion` things appear and go without travel or
+ * flashing. Only its keys take touches. Styles and faces: rush.css.
  */
 export function makeRushUI(
   host: HTMLElement,
