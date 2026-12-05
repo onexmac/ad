@@ -47,7 +47,9 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
   --curl-ghost: .1;
   /* the paper's grain: the most a fleck of it darkens the page (lib/hunny/grain.ts). 0 is a plain paper. */
   --grain: 0;
-  position: fixed; inset: 0; background: #000; color: var(--ink);
+  /* the ground is as tall as the largest viewport, as components/vvv's is: the frame's bottom (--fb, Safari's bar
+     or the home indicator, plus the gutter) is measured from there, so the bar is counted once */
+  position: fixed; left: 0; right: 0; top: 0; height: 100vh; height: 100lvh; background: #000; color: var(--ink);
   font-family: var(--ui);
   transition: --bg .5s ease, --ink .5s ease, --mute .5s ease, --line .5s ease, --accent .5s ease, --surf .5s ease, --ground .5s ease, --hi .5s ease;
 }
@@ -111,12 +113,15 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 .hb[data-face="literata"] { --face: "Literata", Georgia, serif; }
 .hb[data-face="inter"] { --face: "Inter", system-ui, sans-serif; }
 
-/* the frame (vvs): the page in a rounded window, black beyond */
+/* the frame (vvs): the page in a rounded window, black beyond. Across, it fills a phone (as The Cubes' does); on
+   anything wider it keeps the gutter at the sides too (Marcos, 5 Dec: "Why the book vvv looks smaller than the
+   cubes one?") */
 .hb-frame {
-  position: absolute; left: 6px; right: 6px; top: var(--ft, 6px); bottom: var(--fb, 6px);
+  position: absolute; left: 0; right: 0; top: var(--ft, 6px); bottom: var(--fb, 6px);
   border-radius: var(--frame-r); clip-path: inset(0 round var(--frame-r)); overflow: hidden; overflow: clip;
   background: var(--ground); isolation: isolate;
 }
+@media (min-width: 600px) { .hb-frame { left: 6px; right: 6px; } }
 .hb-screen { position: absolute; inset: 0; will-change: transform; }
 .hb-shade { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; z-index: 2; }
 /* the shelf keeps its own colours whatever the page's theme: everything in it reads them through the usual names */
