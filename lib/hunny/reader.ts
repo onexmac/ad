@@ -340,10 +340,13 @@ function switcher(on: boolean, label: string, change: (on: boolean) => void, cls
 
 export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   const store = loadStore();
-  // a lab's own start (eva01, eva02): a book that has no place yet lies open where the thing being checked shows, so
-  // its first opening passes its pages (Marcos, 5 Dec: "You didn't do the multiple page flip when the book is
-  // halfway": a fresh lab had kept no place, and a book with none opens at its start)
-  for (const [id, at] of Object.entries(data.place ?? {})) if (!store.pos[id]) store.pos[id] = { u: at.u, i: at.i, f: 0 };
+  // a lab's own start (eva01, eva02): a book with no place yet, or one still at its front, lies open where the thing
+  // being checked shows, so its first opening passes its pages (Marcos, 5 Dec: "You didn't do the multiple page flip
+  // when the book is halfway": the lab had kept no place past the front, and a book there opens at its start)
+  for (const [id, at] of Object.entries(data.place ?? {})) {
+    const was = store.pos[id];
+    if (!was || was.u === FRONT || was.u === "note") store.pos[id] = { u: at.u, i: at.i, f: 0 };
+  }
   let saveT = 0;
   const save = () => {
     clearTimeout(saveT);
