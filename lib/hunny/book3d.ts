@@ -85,6 +85,7 @@ export type Shelf3DOpts = {
   fronts: Covers;
   can(): boolean; // whether a book may be turned or taken now
   bench?: boolean; // eva01: the turntable
+  start?: string; // Bookish: this book goes up onto the turntable as soon as it is drawn, and a tap lifts a book there
 };
 
 // ---------- the light ----------
@@ -515,6 +516,7 @@ type Book = {
 };
 
 export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
+  let started = false; // Bookish: its book has been put on the turntable once
   // ---------- the context ----------
   const glc = document.createElement("canvas");
   let renderer: WebGLRenderer;
@@ -1192,6 +1194,11 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
       // the rendered book takes over from the painted one in the same pose (hunny.css: the one fades in, then the
       // other goes)
       card.classList.add("b3on");
+      // Bookish's own start: the book it is about goes straight up onto the turntable
+      if (o.start && !started && card.dataset.book === o.start) {
+        started = true;
+        requestAnimationFrame(() => toTable(b));
+      }
     }
   }
 
@@ -1294,8 +1301,8 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
       e.stopPropagation();
       return;
     }
-    // eva01's bench: an option-click takes a book off the shelf onto the turntable
-    if (o.bench && e.altKey) {
+    // eva01's bench: an option-click takes a book off the shelf onto the turntable (in Bookish, any tap)
+    if (o.bench && (e.altKey || o.start)) {
       const b = bookOf((e.target as HTMLElement).closest(".lib-card"));
       if (b?.ready && o.can()) {
         e.preventDefault();

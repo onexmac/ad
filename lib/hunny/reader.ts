@@ -33,7 +33,8 @@ import { GRAIN, grainTile } from "./grain";
  *  `changelog` rides in the page in an artifact; on the site it is fetched from `logUrl` when the list is opened.
  *  `paceUrl` is where reading speeds are sent (pace/route.ts); without it, as in an artifact, they stay on the device. */
 // `bench`: the lab's (eva01) bench tools are on (the turntable, book3d.ts); never on the site
-export type HunnyData = { shelf: ShelfBook[]; base: string; keep?: boolean; version?: string; changelog?: string; logUrl?: string; paceUrl?: string; bench?: boolean };
+// `start`: Bookish, a lab page of its own: this book goes up onto the turntable once it is drawn in depth
+export type HunnyData = { shelf: ShelfBook[]; base: string; keep?: boolean; version?: string; changelog?: string; logUrl?: string; paceUrl?: string; bench?: boolean; start?: string };
 
 type FaceId = "news" | "garamond" | "literata" | "inter";
 type ThemeId = "paper" | "hunny" | "wood" | "night";
@@ -4565,13 +4566,22 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       import("./book3d")
         .then((m) => {
           if (deepGone) return;
-          deep = m.shelf3d({ frame, scroller: lib, fronts, bench: !!data.bench, can: () => shelf && !paneId && !opening && !logOpen });
+          deep = m.shelf3d({ frame, scroller: lib, fronts, bench: !!data.bench, start: data.start, can: () => shelf && !paneId && !opening && !logOpen });
+          if (!deep) noDepth();
         })
-        .catch(() => {});
+        .catch(noDepth);
     };
     const idle = (window as Window & { requestIdleCallback?: (f: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
     if (idle) idle(go, { timeout: 800 });
     else deepT = window.setTimeout(go, 200);
+  }
+  // Bookish says so when this device cannot draw the books in depth, since that is all it is for
+  function noDepth() {
+    if (!data.start || deepGone || frame.querySelector(".b3-none")) return;
+    const p = document.createElement("p");
+    p.className = "b3-none";
+    p.textContent = "This device can’t draw the book in 3D (no WebGL 2): the painted covers stay.";
+    frame.appendChild(p);
   }
   deepLater(150);
   cleanups.push(() => {

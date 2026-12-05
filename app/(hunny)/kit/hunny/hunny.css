@@ -327,6 +327,8 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 .b3-table { position: absolute; inset: 0; z-index: 30; touch-action: none; cursor: grab; }
 .b3-table::before { content: ""; position: absolute; inset: 0; background: var(--lib-bg); opacity: calc(var(--e, 0) * .92); }
 .b3-table canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* Bookish, when the device cannot draw in depth */
+.b3-none { position: absolute; left: 24px; right: 24px; bottom: 104px; z-index: 31; margin: 0; text-align: center; pointer-events: none; font: 500 10.5px/1.5 var(--ui); letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
 /* a book opening: its parts carried into the reader and seen in depth (reader.ts, "a book opens"). The reader's
    page is the book's top leaf, so the book is in two layers about it: the body under the page, the board over it */
 .hb-lift { position: absolute; inset: 0; z-index: 4; pointer-events: none; perspective: 1500px; perspective-origin: 50% 45%; }

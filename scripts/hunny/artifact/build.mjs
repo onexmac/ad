@@ -3,7 +3,10 @@
 // beside it too, in two parts an edition as on the site (lib/hunny/parts.ts): the page carries only their list and
 // fetches them from books/.
 //
-//   node scripts/hunny/artifact/build.mjs <outDir> [hunnyDir]
+//   node scripts/hunny/artifact/build.mjs <outDir> [hunnyDir] [bookish]
+//
+// bookish: Bookish, a lab page of its own for the books in depth: the same build, titled Bookish, opening with The
+// Book of Hunny up on the turntable (a tap on a shelf book lifts it there instead of opening it).
 //
 // What is published: hunny.html (as index.html), book3d.js, and everything in img/ and books/.
 //
@@ -17,6 +20,7 @@ import { loadPopular, loadShelf, shelfParts } from "../../../lib/hunny/load.ts";
 const root = process.cwd();
 const out = process.argv[2] || "out-hunny";
 const hunnyDir = process.argv[3];
+const bookish = process.argv[4] === "bookish";
 const books = loadShelf(
   undefined,
   hunnyDir ? { "hunny:en": path.join(hunnyDir, "hunny.md"), "hunny:es": path.join(hunnyDir, "miel.md") } : {},
@@ -72,10 +76,10 @@ const changelog = fs.readFileSync("app/(hunny)/kit/hunny/CHANGELOG.md", "utf8");
 const version = /^## (\d+\.\d+\.\d+) ·/m.exec(changelog)?.[1] ?? "";
 // the lab says it is the lab, beside the version, so it is never taken for the site
 // and its bench tools are on (the turntable: book3d.ts)
-const payload = JSON.stringify({ shelf, base: "img/", version: version && `${version} · eva01`, changelog, bench: true }).replace(/</g, "\\u003c");
+const payload = JSON.stringify({ shelf, base: "img/", version: version && `${version} · ${bookish ? "Bookish" : "eva01"}`, changelog, bench: true, ...(bookish ? { start: "hunny" } : {}) }).replace(/</g, "\\u003c");
 const html = `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#000000"><title>Hunny</title>
+<meta name="theme-color" content="#000000"><title>${bookish ? "Bookish" : "Hunny"}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="${fonts}">
 <style>${css}</style></head><body><div id="hunny"></div>
