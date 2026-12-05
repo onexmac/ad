@@ -547,12 +547,15 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 /* the V is drawn, not cut, and in one piece: a clip-path or a mask on a length turned in depth is drawn soft or not at
    all in Chromium, and a band with two triangles under it shows the line where they meet while the foot is curled.
    One sweep about the notch's point: the quarter turn that points down the page is left out. The point is 4.5 px up
-   from the foot's end, so while the foot is still coming over the edge only its two tips show. The two edges of the
-   V are lines of their own, on the cloth's side of the cut, so the hollow foot keeps its notch. */
-.rb.foot { height: 9px; background:
-  linear-gradient(to bottom right, transparent calc(50% - var(--rib-line)), var(--accent) 0 50%, transparent 0) left bottom / 4.5px 4.5px no-repeat,
-  linear-gradient(to bottom left, transparent calc(50% - var(--rib-line)), var(--accent) 0 50%, transparent 0) right bottom / 4.5px 4.5px no-repeat,
-  conic-gradient(from 135deg at 50% calc(100% - 4.5px), transparent 90deg, var(--rib-fill) 0); }
+   from the foot's end, so while the foot is still coming over the edge only its two tips show. Its outline is the
+   same sweep twice: the foot's shape in the accent, then a smaller copy in the fill laid inside it, its sides in by a
+   line and its point up by a line across the slant, so the line runs even round the V. (5 Dec, "This is not right":
+   the V's edges had been two strips of their own, which met at the point and read as a flat bar once the foot
+   curled.) */
+.rb.foot { height: 9px; box-shadow: none; background:
+  conic-gradient(from 135deg at 50% calc(100% - 4.5px - var(--rib-line) * 1.4142), transparent 90deg, var(--rib-fill) 0)
+    center top / calc(100% - 2 * var(--rib-line)) 100% no-repeat,
+  conic-gradient(from 135deg at 50% calc(100% - 4.5px), transparent 90deg, var(--accent) 0); }
 /* a length not over the edge yet is not drawn at all, or the ten of them would be a line along the edge */
 .rb.off { background: none; box-shadow: none; }
 
