@@ -58,6 +58,8 @@ export class Faces {
     pageH: string,
     private masters: Master[],
     private paper: { bg: string; grain: HTMLCanvasElement | null; foot: number },
+    /** shutting: the clock runs back, so the last page is wanted first, and each is painted as soon as it can be */
+    private back = false,
   ) {
     this.cvs = masters.map(() => null);
     this.urls = masters.map(() => undefined);
@@ -97,15 +99,15 @@ export class Faces {
     return this.urls[i] ?? null;
   }
   /** Paint the next page if its time has come, `e` ms into the opening: a while before its sheet shows, so the work
-   *  is spread over the flight. A page whose drawings are still on their way waits for them while it can. Says
+   *  is spread over the flight (shutting, the last first, one a frame). A page whose drawings are still on their way waits for them while it can. Says
    *  whether it painted. */
   step(e: number): boolean {
-    const i = this.next;
+    const i = this.back ? this.masters.length - 1 - this.next : this.next;
     const m = this.masters[i];
     const el = this.hosts[i];
-    if (!m || !el || this.dead || e < m.due - 350) return false;
+    if (!m || !el || this.dead || (!this.back && e < m.due - 350)) return false;
     const page = el.firstElementChild as HTMLElement;
-    if (!picturesReady(page) && e < m.due - 150) return false;
+    if (!this.back && !picturesReady(page) && e < m.due - 150) return false;
     const r = el.getBoundingClientRect();
     const pr = page.getBoundingClientRect();
     const w = el.clientWidth;

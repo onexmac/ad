@@ -900,6 +900,36 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
     b.u.uFoilR.value = foil === "ink" ? 0.42 : foil === "gold" ? 0.32 : 0.27;
   }
 
+  // ---------- the screen's density ----------
+  // A book at rest is drawn only when something about it changes, at the screen's density as it is then. In the app
+  // the page can be laid out, and its books drawn, before its view is at the phone's 3× (Marcos, 5 Dec, on an
+  // iPhone: the cover soft all over after it arrived, cloth, type and drawing alike, and sharp once the book had
+  // been opened and put back): so when the density changes every book is drawn again at it, its stamping struck
+  // again from a map as fine as it now needs.
+  let dens = K();
+  function sharpen() {
+    const k = K();
+    if (k === dens || dead || lost) return;
+    dens = k;
+    for (const b of books.values()) {
+      if (b.info && table?.b !== b) stampOf(b, b.info, SHELF());
+      need(b);
+    }
+  }
+  let densQ: MediaQueryList | null = null;
+  const onDens = () => {
+    densQ?.removeEventListener?.("change", onDens);
+    densQ = window.matchMedia?.(`(resolution: ${window.devicePixelRatio || 1}dppx)`) ?? null;
+    densQ?.addEventListener?.("change", onDens);
+    sharpen();
+  };
+  onDens();
+  const onSeen = () => document.visibilityState === "visible" && sharpen();
+  window.addEventListener("resize", sharpen);
+  document.addEventListener("visibilitychange", onSeen);
+  // and a look once a second, since a change of density need not be told of at all (it was not in testing)
+  const densT = window.setInterval(sharpen, 1000);
+
   // ---------- the cover's news (cover.ts) ----------
   const jobs = new Map<Book, boolean>(); // books to be made again, and whether they were struck
   let dipped = false;
@@ -1030,6 +1060,7 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
       if (first) warmUp(first);
     }
     if (more) run();
+    else sharpen();
   }
   // The programs a book is drawn with are made before the first is drawn, and where the browser can make them off
   // the page's thread (KHR_parallel_shader_compile) they are: the shelf is not held up while they are. Until then
@@ -1953,6 +1984,10 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
         table = null;
       }
       window.removeEventListener("keydown", onKey);
+      window.removeEventListener("resize", sharpen);
+      document.removeEventListener("visibilitychange", onSeen);
+      densQ?.removeEventListener?.("change", onDens);
+      clearInterval(densT);
       sc.removeEventListener("touchstart", ts);
       sc.removeEventListener("touchmove", tm);
       sc.removeEventListener("touchend", te);

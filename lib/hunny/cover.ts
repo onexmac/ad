@@ -917,6 +917,18 @@ export function covers(root: HTMLElement, fonts?: string): Covers {
     all();
   };
   window.addEventListener("resize", onResize);
+  // a density can change with no resize told of (in the app, a page laid out before its view is at the phone's 3×)
+  let densQ: MediaQueryList | null = null;
+  const onDens = () => {
+    densQ?.removeEventListener?.("change", onDens);
+    densQ = window.matchMedia?.(`(resolution: ${window.devicePixelRatio || 1}dppx)`) ?? null;
+    densQ?.addEventListener?.("change", onDens);
+    onResize();
+  };
+  onDens();
+  const onSeen = () => document.visibilityState === "visible" && onResize();
+  document.addEventListener("visibilitychange", onSeen);
+  const densT = window.setInterval(onResize, 1000);
 
   return {
     lay(card, struck = false) {
@@ -991,6 +1003,9 @@ export function covers(root: HTMLElement, fonts?: string): Covers {
       ro?.disconnect();
       document.fonts?.removeEventListener?.("loadingdone", onFonts);
       window.removeEventListener("resize", onResize);
+      document.removeEventListener("visibilitychange", onSeen);
+      densQ?.removeEventListener?.("change", onDens);
+      clearInterval(densT);
       swatch.remove();
       faces.clear();
       byCover.clear();

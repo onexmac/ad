@@ -23,7 +23,7 @@ import { foldAt, foldY, PageCurl, pulled, rgb, solveU, type Paper } from "./curl
 import { paintPage, picturesReady, preloadPictures, warmPictures } from "./snap";
 import { covers } from "./cover";
 import type { Flight, Shelf3D } from "./book3d";
-import { Faces, planOf, shown as sheetShown, type Master, type Plan } from "./sheets";
+import { BASE_MS, Faces, planOf, shown as sheetShown, type Master, type Plan } from "./sheets";
 import { ahead, hold, inHand, keepOnDevice, onlyDecoded, onlyOnDevice, text } from "./pictures";
 import { GRAIN, grainTile } from "./grain";
 
@@ -1202,7 +1202,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   /** Take a card's book up off the shelf into the two layers it is carried in, about the page: its body under,
    *  its front board over, and between the board and the page the blank leaf and whatever sheets it passes (`pass`).
    *  Says how to put it back, or nothing where it cannot be taken. */
-  function takeUp(cardEl: HTMLElement, pass: Pass | null): (() => void) | null {
+  function takeUp(cardEl: HTMLElement, pass: Pass | null, open = true): (() => void) | null {
     const bk = cardEl.querySelector<HTMLElement>(".bk");
     const body = bk?.querySelector<HTMLElement>(".bk-body");
     const leaf = bk?.querySelector<HTMLElement>(".bk-leaf");
@@ -1234,12 +1234,12 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     bk.classList.add("up");
     // their pages, painted as the reader's are, on its paper
     const bg = getComputedStyle(read).backgroundColor;
-    const faces = pass?.masters.length ? new Faces(frame, read.style.getPropertyValue("--page-h"), pass.masters, { bg, grain, foot: PAD_B }) : null;
+    const faces = pass?.masters.length ? new Faces(frame, read.style.getPropertyValue("--page-h"), pass.masters, { bg, grain, foot: PAD_B }, !open) : null;
     // a book rendered in depth is carried rendered: its painted parts go along unseen (hunny.css `.hb-lift.b3fly`)
     const pages = sheets.length ? { n: sheets.length, paper: bg, face: (j: number) => (face[j] === null || !faces ? null : faces.canvas(face[j]!)) } : undefined;
     const fl = deep?.fly(cardEl, liftUnder, lift, pages) ?? null;
     if (fl) for (const l of [liftUnder, lift]) l.classList.add("b3fly");
-    op = { x: r.left - fr.left, y: r.top - fr.top, w: r.width, h: r.height, W: fr.width, H: fr.height, lids, leaf, fly, fl, plan: pass?.plan ?? planOf(0, 0), sheets, face, faces, n: 0, open: !!pass };
+    op = { x: r.left - fr.left, y: r.top - fr.top, w: r.width, h: r.height, W: fr.width, H: fr.height, lids, leaf, fly, fl, plan: pass?.plan ?? planOf(0, 0), sheets, face, faces, n: 0, open };
     read.style.transformOrigin = "0 0";
     read.style.visibility = "visible";
     return () => {
@@ -1275,9 +1275,10 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     return pass.plan.ms;
   }
   // And it closes the way it opened (Marcos, 4 Dec: "When pressing the home button the book should close itself
-  // back into place"): the plain opening run back. The page draws down to the book's size where the book lies on the
-  // shelf, its front board comes over the top and shuts on it, and the book lies down as it lay. A book that is
-  // not in sight on the shelf is brought into sight first, behind the page.
+  // back into place"): the opening run back, a little quicker. The page draws down to the book's size where the book
+  // lies on the shelf, the sheets it passed opening are turned back over it, the same ones (Marcos, 5 Dec: "When it
+  // goes down doesn't flip the same amount of pages"), its front board comes over the top and shuts on it, and the
+  // book lies down as it lay. A book that is not in sight on the shelf is brought into sight first, behind the page.
   function closeCover(cardEl: HTMLElement, done: () => void): boolean {
     // the shelf, where it lies when no book is open: the open reader holds it a little aside
     lib.style.transform = "translate3d(0,0,0)";
@@ -1285,14 +1286,17 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     const cr = cardEl.getBoundingClientRect();
     if (cr.top < fr.top + 12) lib.scrollTop += cr.top - fr.top - 12;
     else if (cr.bottom > fr.bottom - 84) lib.scrollTop += cr.bottom - (fr.bottom - 84); // the dock is the shelf's foot
-    const back = takeUp(cardEl, null);
+    // what it passes is what it would pass opening at this place
+    const p = book && unit && !unit.late ? capture() : null;
+    const pass = book && unit ? passing(unit, p && p.u === unit.id ? { i: p.i, f: p.f } : null) : null;
+    const back = takeUp(cardEl, pass, false);
     if (!back) {
       readX.jump(readX.x);
       return false;
     }
     opening = true;
     openS.jump(1);
-    openS.to(0, SHUT_MS, () => {
+    openS.to(0, pass ? Math.round((pass.plan.ms * SHUT_MS) / BASE_MS) : SHUT_MS, () => {
       back();
       readX.jump(1);
       opening = false;
