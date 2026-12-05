@@ -21,6 +21,7 @@ The second and third numbers are single digits and roll over like an odometer (1
 
 - **0.1.3** The Book of Hunny is by M. Navarro. Sallie (S. S.) is its narrator and lives inside the book; never sign the book, a card or a quote with her name.
 
+- **1.6.5** Never pick what lies outside a picture by colour: the picture has pale and grey of its own. Take it by place, and compare with the original at full size before shipping.
 - **1.6.0** Never pose an object to prove it has depth: its depth goes in its light and shadow, and its sides show when the reader turns it. Text drawn into a canvas is drawn at the screen's own density from fixed cuts, never from a variable face at a small size. Fix sharpness on the phone, where Marcos sees it.
 - **1.3.4** A figure set small on a map is only its outline: Unda in her tumbling pose read as a hawk. Pick the pose whose outline is the creature, and look at it at the size a phone shows the whole map.
 - **1.3.3** Never hide part of a moving thing behind a clip (this replaces 1.0.2's lesson, which did exactly that): the ribbon's roll and the cloth past its hinge showed above the page's edge on the phone. What must not be seen is not drawn. And fix the end Marcos names, not the one that looks likelier.
@@ -34,6 +35,16 @@ The second and third numbers are single digits and roll over like an odometer (1
 Open: from Marcos's notes on Bees of 5 Dec, still to be drawn: Lena's barbels in One read as food; in Two the sapling, of the same kind as the other trees, bent in a U with the cub hanging upside down; in Seven a smaller, cuter, roomier frog and a bigger cub; in Nine old Sanders comfy, the pot between his legs and honey halfway up in his paw; the map with the lake a little smaller in the later years (still running off to the right), no supper with Mu, trees grown round Unda's rock and more animals among the brandas; Mica smaller on the first-age map; the bridge scene (not in the book yet) with Lena watching from the water. Twelve waits for Marcos's pick of the band of bears. On the maps the jagulars' place is named, not drawn. Not tried on an iPhone yet: the 3D books and turning them, the storybook opening, the stamping's sharpness, the sections and moving books between them, the books arriving in parts, the page turn, the chapter card, the sideways slide, the box that pushes the words aside, the cloth ribbon and its lean with the phone, the shelf's footer, where the selection's card sits against the phone's own menu, and the copy on a kept row's long press. Not looked at yet: the six cloths no book wears, and the copper and ink foils.
 
 The Book of Hunny's text is copied here from `onexmac/magi` (`books_of_hunny/hunny.md` and `miel.md`), with Marcos's yes (3 Dec). `magi` stays the source: when the book changes there, copy it again, leaving out the author's working note.
+
+## 1.6.5 · 2026-12-05 12:51
+
+**Claude:** The bee that went out in 1.6.4 had been to the cleaners on the way: wings gone grey, stripes gone soft. This is the bee Marcos picked, exactly as drawn.
+
+- **Bug fix.** Marcos, 5 Dec, with the picture he chose beside it: "This is sharper than the one you pushed for"
+  - Cause: to finish the white corners round the honey tile, every pale or grey pixel was taken for the paper and filled with blurred honey. The bee's white wings, its black bands and eye, and the honey's white highlights are pale or grey too, so they were filled as well.
+  - Don't: pick out what lies outside a picture by its colour. Take it by place, what is joined to the picture's edge, and compare the result with the original at full size before it ships.
+- The icon is now Marcos's picture untouched inside the tile; only the white outside its corners is filled with the honey beside it. The home-screen icon is that full square, and the browser's is the same picture rounded.
+- Shipped on its own. Remove Hunny from the home screen and add it again to see it there: the phone keeps the icon it saved.
 
 ## 1.6.4 · 2026-12-05 11:37
 
