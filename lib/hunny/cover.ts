@@ -948,6 +948,10 @@ export function covers(root: HTMLElement, fonts?: string): Covers {
       const cover = card.querySelector<HTMLElement>(".bk-cover");
       if (dead || !id || !cover) return;
       let f = faces.get(id);
+      // a card that is not on the page never takes the book from the one that is: a card the shelf was laid again
+      // without would carry the one canvas off with it, and leave the card on the shelf bare (reader.ts `dueOut`).
+      // (A card being made is not on the page yet either, but by then the card it replaces has gone.)
+      if (f?.card && f.card !== card && f.card.isConnected && !card.isConnected) return;
       if (!f) {
         const canvas = document.createElement("canvas");
         canvas.className = "bk-face";

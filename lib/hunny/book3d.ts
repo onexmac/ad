@@ -994,6 +994,8 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
   let dipped = false;
   function onCover(i: CoverInfo, struck: boolean) {
     const b = books.get(i.id) ?? make(i.id);
+    // (never off a card on the page onto one that is not: cover.ts `lay`)
+    if (b.card && b.card !== i.card && b.card.isConnected && !i.card.isConnected) return;
     if (b.card !== i.card) {
       b.card?.classList.remove("b3on", "b3turn");
       b.card = i.card;

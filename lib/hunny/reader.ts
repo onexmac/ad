@@ -746,10 +746,15 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   const LATE = 4000; // how long a whole book waits for its depth before it is painted
   const lates = new Map<HTMLElement, number>();
   const replays = new Set<HTMLElement>(); // painted books laid back in calf to arrive again (eva02, below)
+  // Only a card on the shelf is let out. A card the shelf was laid again without (a book closed, the language
+  // changed) is not the book any more, and the one laid in its place looks after itself: letting the old one out
+  // took the book's one canvas, painted and in depth, off the shelf with it (Marcos, 6 Dec, coming back to the shelf
+  // from the book the app had opened on, both books there in bare cloth: "Once the covers are loaded they should
+  // exists in memory").
   function dueOut(card: HTMLElement, painted: boolean) {
     clearTimeout(lates.get(card));
     lates.delete(card);
-    if (!card.classList.contains("due")) return;
+    if (!card.isConnected || !card.classList.contains("due")) return;
     card.classList.remove("due", "plain");
     card.classList.add("struck");
     fronts.lay(card, painted);
@@ -760,6 +765,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   const STRIKE = 1950 + 140;
   let strikeFree = 0;
   function strikeOut(card: HTMLElement) {
+    if (!card.isConnected) return; // (and holds up no other book's turn: `dueOut`)
     const now = performance.now();
     const at = Math.max(now, strikeFree);
     strikeFree = at + STRIKE;
