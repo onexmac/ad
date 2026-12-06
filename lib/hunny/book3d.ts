@@ -90,6 +90,8 @@ export type Shelf3D = {
   /** Nothing is moving on the shelf in depth: no book arriving, turning or on the turntable (reader.ts makes the
    *  opening's pages ahead then). */
   calm(): boolean;
+  /** eva01's bench: the drawing surface as asked for and as the browser gave it, and the density drawn at. */
+  stats(): string;
   drop(): void;
 };
 export type Shelf3DOpts = {
@@ -2059,6 +2061,10 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
   const unwatch = o.fronts.watch(onCover, onDip);
   return {
     fly,
+    stats() {
+      const gl = renderer.getContext();
+      return `gl ${glc.width}×${glc.height} buf ${gl.drawingBufferWidth}×${gl.drawingBufferHeight} k ${K()}${lost ? " lost" : ""}`;
+    },
     calm() {
       if (table) return false;
       for (const b of books.values()) if (b.arriveAt || b.crossAt || b.dipAt || b.away || b.ys.moving || b.ps.moving) return false;
