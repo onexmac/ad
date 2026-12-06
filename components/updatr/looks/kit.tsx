@@ -118,8 +118,8 @@ export function usePosterWhen(n: NextUp): When {
 
 /* ---------- papers ---------- */
 
-/** Unfolding: a visible settle, a touch past and back. */
-const UNFOLD = { type: "spring", stiffness: 210, damping: 24, mass: 0.9 } as const;
+/** Unfolding: a visible settle, a touch past and back. A sheet of plates reflows on it too. */
+export const UNFOLD = { type: "spring", stiffness: 210, damping: 24, mass: 0.9 } as const;
 
 export type Paper = {
   key: string;

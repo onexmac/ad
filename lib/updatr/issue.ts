@@ -11,7 +11,7 @@ import { daysFrom } from "./format";
  * duo, the mosaic, or the reader's own strip); briefs are only what has no
  * picture, four at most. The rest is in the archive.
  *
- * Trailers is an index too: every story with a video, shown by the video's
+ * Trailers is an index too (in the looks that keep it): every story with a video, shown by the video's
  * still (another picture than its own, so nothing repeats). A story whose
  * only picture is that still is shown there and nowhere else. The week's
  * trailers from the channels (`reels`: IGN, Xbox, Nintendo, PlayStation and
@@ -35,6 +35,18 @@ export type Issue = {
   trailers: Item[];
   /** The rest of the other half (plain video games the reader's taste picked), on a strip of big cards. */
   forYou: Item[];
+  /**
+   * The week as one run, for a look that has no pages of picks: every pictured
+   * story the leads left (the grid, the duo, the mosaic, the picks), the
+   * reader's own and the other half one for one.
+   */
+  week: Item[];
+  /**
+   * What is only a video, for a look where a story's video plays from the
+   * story itself: the channels' trailers, and a story whose one picture is its
+   * video's still. (`trailers` is the index of every video.)
+   */
+  reels: Item[];
   next?: Item;
   coming: Item[];
   briefs: Item[];
@@ -189,6 +201,18 @@ export function buildIssue(items: Item[], franchises: Franchise[], reserved: str
     .sort((a, b) => (b.importance ?? 1) - (a.importance ?? 1))
     .slice(0, MAX_BRIEFS);
 
+  // The run: what the pages of pictures and the strip hold, as one list, a
+  // story of the reader's own and one of the other half in turn.
+  const run = [...grid, ...(duo.length === 2 ? duo : []), ...(mosaic.length === 3 ? mosaic : []), ...forYou];
+  const mine = run.filter((i) => !i.suggested);
+  const theirs = run.filter((i) => !!i.suggested);
+  const week: Item[] = [];
+  for (let k = 0; k < Math.max(mine.length, theirs.length); k++) for (const i of [mine[k], theirs[k]]) if (i) week.push(i);
+
+  // Only a video: not a story with a page of its own.
+  const placed = new Set([cover, feature, ...(dossierOk ? dossierItems : []), ...pair, spotlight, ...week].filter(Boolean).map((i) => i!.id));
+  const onlyVideo = trailers.filter((i) => isReel(i) || !placed.has(i.id));
+
   return {
     cover,
     feature,
@@ -200,6 +224,8 @@ export function buildIssue(items: Item[], franchises: Franchise[], reserved: str
     mosaic: mosaic.length === 3 ? mosaic : [],
     trailers,
     forYou,
+    week,
+    reels: onlyVideo,
     next,
     coming,
     briefs,

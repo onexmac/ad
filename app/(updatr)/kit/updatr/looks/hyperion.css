@@ -245,13 +245,16 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) calc(var(--hy-label) + var(--hy-margin) + var(--hy-gutter));
 }
-/* A light block that bites into a picture's left edge, a drop under the rail. */
+/* A light block that bites into a picture's left edge, a drop under the rail; a video's key stands under it. */
 [data-theme="hyperion"] .hy-bite {
   position: absolute;
   top: calc(var(--hy-u) * 7 + var(--sat) + var(--hy-rail) + var(--hy-drop));
   left: 0;
-  display: block;
   width: 76%;
+}
+[data-theme="hyperion"] .hy-bite-block {
+  display: block;
+  width: 100%;
   padding: var(--hy-drop) var(--hy-margin);
 }
 
@@ -300,15 +303,78 @@
   pointer-events: none;
   transition: opacity 150ms ease-out;
 }
-/* A plate's words, at its foot: a gutter in from its edges; a plate across the page keeps the page's margin. */
-[data-theme="hyperion"] .hy-words {
+/*
+ * A sheet of plates (hyperion.tsx, Sheet): a grid whose tracks the look moves
+ * toward the open plate, so its size is the container the captions measure.
+ */
+[data-theme="hyperion"] .hy-sheet {
+  display: grid;
+  flex: 1 1 0;
+  min-height: 0;
+  gap: var(--hy-seam);
+  container-type: size;
+}
+/*
+ * A plate's foot: its caption, and under it, while the plate stands back, a
+ * shade as tall as the caption and a little more, so the words read on any
+ * picture whatever the plate's height. The picture itself is dimmed a touch
+ * (hy-dim), so the open plate is the lit one.
+ */
+[data-theme="hyperion"] .hy-plate-foot {
   position: absolute;
-  inset: auto var(--hy-gutter) var(--hy-gutter);
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+[data-theme="hyperion"] .hy-plate-foot::before {
+  position: absolute;
+  inset: calc(var(--hy-u) * -14) 0 0;
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--scrim) 84%, transparent),
+    color-mix(in srgb, var(--scrim) 58%, transparent) calc(100% - var(--hy-u) * 14),
+    transparent
+  );
+  content: "";
+  opacity: 0;
+  transition: opacity 200ms ease-out;
+}
+[data-theme="hyperion"] .hy-plate-back::before {
+  opacity: 1;
+}
+[data-theme="hyperion"] .hy-dim {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--scrim) 18%, transparent);
+  transition: opacity 200ms ease-out;
+}
+/*
+ * A plate's caption: as wide as the plate at its narrowest (--plate-cap, from
+ * the sheet), so its lines never break anew while the plate changes shape. A
+ * plate that runs across the page keeps a paper's.
+ */
+[data-theme="hyperion"] .hy-plate-cap {
+  position: relative;
+  width: var(--plate-cap);
+}
+[data-theme="hyperion"] .hy-plate-cap-wide {
+  width: 64cqw;
+}
+/* Its words: on the shade while the plate is closed, on the accent when it is the open one. */
+[data-theme="hyperion"] .hy-plate-words {
   display: block;
+  width: 100%;
+  padding: var(--hy-gutter);
+  text-align: left;
+  transition:
+    background-color 200ms ease-out,
+    color 200ms ease-out;
+}
+[data-theme="hyperion"] .hy-plate-words:not(.tone-accent) {
   color: var(--on-scrim);
 }
-[data-theme="hyperion"] .hy-words-wide {
-  inset: auto var(--hy-margin) var(--hy-drop);
+[data-theme="hyperion"] .hy-plate-cap-wide .hy-plate-words {
+  padding-left: var(--hy-margin);
 }
 /* Under a title set on a picture: dark from the foot, so the words read on any picture. */
 [data-theme="hyperion"] .hy-shade {
@@ -321,6 +387,7 @@
     transparent 66%
   );
   pointer-events: none;
+  transition: opacity 200ms ease-out;
 }
 /* Under a lead's title, which stands taller, and its rail: dark to the title's head, and at the page's. */
 [data-theme="hyperion"] .hy-shade-deep {
@@ -377,36 +444,34 @@
   border-bottom-width: 1px;
   border-left-width: 1px;
 }
-/* Small print in a picture's upper left corner, on its veil. */
-[data-theme="hyperion"] .hy-corner {
-  position: absolute;
-  top: var(--hy-drop);
-  left: var(--hy-margin);
-  max-width: 78%;
-  color: var(--on-scrim);
-  font-family: var(--font-geist-mono), ui-monospace, monospace;
-  font-size: var(--hy-2);
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  line-height: calc(var(--hy-u) * 4);
-  text-transform: uppercase;
-  pointer-events: none;
-}
-/* A video's mark, in its still's lower left corner. */
-[data-theme="hyperion"] .hy-play {
-  position: absolute;
-  bottom: 0;
-  left: 0;
+/*
+ * A video's key (hyperion.tsx, PlayKey): a square of the accent, as tall as a
+ * bar, that opens the story playing. It abuts what names the story: it stands
+ * on a paper's or a plate's caption, in a picture's lower left corner over
+ * the block under it, or at the head of a bar.
+ */
+[data-theme="hyperion"] .hy-key {
   display: grid;
+  flex: none;
   place-items: center;
   width: calc(var(--hy-u) * 11);
   height: calc(var(--hy-u) * 11);
-  pointer-events: none;
   transition: opacity 150ms ease-out;
 }
-/* A plate sheet of three: one across the page, two under it. */
-[data-theme="hyperion"] .hy-sheet-3 {
-  grid-template-rows: minmax(0, 1.3fr) minmax(0, 1fr);
+[data-theme="hyperion"] .hy-key-paper {
+  position: absolute;
+  bottom: var(--paper-band);
+  left: 0;
+}
+[data-theme="hyperion"] .hy-key-plate {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+}
+[data-theme="hyperion"] .hy-key-foot {
+  position: absolute;
+  bottom: 0;
+  left: 0;
 }
 /* A date's own picture, at the end of its row: as wide as the list's first column and its margins. */
 [data-theme="hyperion"] .hy-date-pic {
@@ -442,12 +507,13 @@
   margin-bottom: var(--hy-u);
   color: var(--p-ink);
 }
-/* For you's status line (hyperion.tsx, ForYouPage): a small square, then the open paper's genre. */
-[data-theme="hyperion"] .hy-genre {
+/* A page's status line (hyperion.tsx, Status): a small square, then what the open thing is; a drop above the page's things. */
+[data-theme="hyperion"] .hy-status {
   display: flex;
   align-items: center;
   gap: calc(var(--hy-u) * 2);
   min-height: calc(var(--hy-u) * 8);
+  padding-bottom: var(--hy-drop);
   color: var(--ink);
 }
 /* The square blinks twice, in steps, when the genre changes. */
