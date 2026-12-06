@@ -476,3 +476,15 @@ html.updatr-snap.updatr-snap-off {
 :is([data-theme="noir"], [data-theme="hyperion"]) .poster[data-brand] .poster-text {
   line-height: 0.92;
 }
+
+/* A reader who chose another cut than the first (components/updatr/CutGuard.tsx):
+   the issue is held back until it wears theirs, and never for long. */
+html[data-cut="wait"] main {
+  visibility: hidden;
+  animation: cut-through 0s 1.5s forwards;
+}
+@keyframes cut-through {
+  to {
+    visibility: visible;
+  }
+}

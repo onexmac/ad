@@ -44,6 +44,9 @@ function subscribe(l: () => void) {
   };
 }
 
+/** Whether `look` is the reader's own cut: once it is on, the page held back for it (CutGuard) is let through. */
+export const cutSettled = (look: Look) => look === snapshot();
+
 /** The look the issue wears and the way to change it. The page arrives in the first cut and takes the reader's own before anything is painted. */
 export function useCut(): [Look, (look: Look) => void] {
   return [useSyncExternalStore(subscribe, snapshot, () => firstLook), pick];

@@ -26,7 +26,7 @@ import { hyperionPages } from "./looks/hyperion";
 import { spinePages } from "./looks/spine";
 import { glossPages } from "./looks/gloss";
 import { reelPages } from "./looks/reel";
-import { CutSwitch, HAS_CUTS, useCut } from "./CutSwitch";
+import { cutSettled, CutSwitch, HAS_CUTS, useCut } from "./CutSwitch";
 import type { NextUp } from "@/data/updatr/types";
 import { catalog, fetchLatest, LATEST_URL, newer, type Edition } from "@/lib/updatr/editions";
 import { BEYOND, markSeen, nudge, pickSuggestions, useFrozenTaste } from "@/lib/updatr/taste";
@@ -310,6 +310,8 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
   useLayoutEffect(() => {
     const root = document.documentElement;
     root.dataset.theme = look;
+    // A page held back for the reader's cut (CutGuard) shows once it wears it.
+    if (cutSettled(look)) delete root.dataset.cut;
     return () => {
       delete root.dataset.theme;
     };
