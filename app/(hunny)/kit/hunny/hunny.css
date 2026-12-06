@@ -14,7 +14,6 @@
 @property --line { syntax: "<color>"; inherits: true; initial-value: #e7e0d3; }
 @property --accent { syntax: "<color>"; inherits: true; initial-value: #b9621d; }
 @property --surf { syntax: "<color>"; inherits: true; initial-value: #ffffff; }
-@property --ground { syntax: "<color>"; inherits: true; initial-value: #ece6da; }
 @property --hi { syntax: "<color>"; inherits: true; initial-value: rgba(242, 194, 27, 0.34); }
 
 :root { color-scheme: light; }
@@ -53,12 +52,12 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
      or the home indicator, plus the gutter) is measured from there, so the bar is counted once */
   position: fixed; left: 0; right: 0; top: 0; height: 100vh; height: 100lvh; background: #000; color: var(--ink);
   font-family: var(--ui);
-  transition: --bg .5s ease, --ink .5s ease, --mute .5s ease, --line .5s ease, --accent .5s ease, --surf .5s ease, --ground .5s ease, --hi .5s ease;
+  transition: --bg .5s ease, --ink .5s ease, --mute .5s ease, --line .5s ease, --accent .5s ease, --surf .5s ease, --hi .5s ease;
 }
-.hb[data-theme="paper"] { --bg: #fbf8f1; --ink: #1d1a16; --mute: #857c6f; --line: #e7e0d3; --accent: #b9621d; --surf: #ffffff; --ground: #ece6da; --hi: rgba(242, 194, 27, .34); color-scheme: light; }
-.hb[data-theme="hunny"] { --bg: #f4e8ca; --ink: #2a2015; --mute: #7f6b4d; --line: #e0cfa4; --accent: #a5531a; --surf: #fbf3dd; --ground: #e6d6ae; --hi: rgba(212, 136, 18, .26); color-scheme: light; }
-.hb[data-theme="wood"] { --bg: #1d3128; --ink: #e8e3d3; --mute: #98a89c; --line: #2f4739; --accent: #e3b04b; --surf: #243b30; --ground: #15241d; --hi: rgba(227, 176, 75, .26); color-scheme: dark; }
-.hb[data-theme="night"] { --bg: #121214; --ink: #d9d7d1; --mute: #86847e; --line: #29292d; --accent: #e0a64a; --surf: #1c1c1f; --ground: #0a0a0b; --hi: rgba(224, 166, 74, .24); color-scheme: dark; }
+.hb[data-theme="paper"] { --bg: #fbf8f1; --ink: #1d1a16; --mute: #857c6f; --line: #e7e0d3; --accent: #b9621d; --surf: #ffffff; --hi: rgba(242, 194, 27, .34); color-scheme: light; }
+.hb[data-theme="hunny"] { --bg: #f4e8ca; --ink: #2a2015; --mute: #7f6b4d; --line: #e0cfa4; --accent: #a5531a; --surf: #fbf3dd; --hi: rgba(212, 136, 18, .26); color-scheme: light; }
+.hb[data-theme="wood"] { --bg: #1d3128; --ink: #e8e3d3; --mute: #98a89c; --line: #2f4739; --accent: #e3b04b; --surf: #243b30; --hi: rgba(227, 176, 75, .26); color-scheme: dark; }
+.hb[data-theme="night"] { --bg: #121214; --ink: #d9d7d1; --mute: #86847e; --line: #29292d; --accent: #e0a64a; --surf: #1c1c1f; --hi: rgba(224, 166, 74, .24); color-scheme: dark; }
 /* the book in hand colours the accent: the cloth it is bound in (below, "the binder's cloths"), tuned to each
    ground. A cloth with no line here leaves the ground's own accent. */
 .hb[data-cloth="honey"][data-theme="paper"] { --accent: #c9790a; }
@@ -125,11 +124,12 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 
 /* the frame (vvs): the page in a rounded window, black beyond. Across, it fills a phone (as The Cubes' does); on
    anything wider it keeps the gutter at the sides too (Marcos, 5 Dec: "Why the book vvv looks smaller than the
-   cubes one?") */
+   cubes one?"). Its ground is the shelf's felt, the only screen that ever lets it show: the shelf bouncing at its
+   top or its foot shows more shelf, not paper (Marcos, 6 Dec: "Bg should keep going, same at the very bottom") */
 .hb-frame {
   position: absolute; left: 0; right: 0; top: var(--ft, 6px); bottom: var(--fb, 6px);
   border-radius: var(--frame-r); clip-path: inset(0 round var(--frame-r)); overflow: hidden; overflow: clip;
-  background: var(--ground); isolation: isolate;
+  background: var(--lib-felt), var(--lib-bg); background-blend-mode: overlay, normal; isolation: isolate;
 }
 @media (min-width: 600px) { .hb-frame { left: 6px; right: 6px; } }
 .hb-screen { position: absolute; inset: 0; will-change: transform; }
@@ -658,8 +658,8 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
    one screen to the other (.shift, for that moment only) its colours cross over. */
 .hb-dock { position: absolute; left: 8px; right: 8px; bottom: 8px; z-index: 8; border-radius: 20px; background: var(--surf); color: var(--ink); box-shadow: 0 0 0 1px var(--line), 0 10px 34px rgba(0, 0, 0, .10); overflow: hidden; will-change: transform; touch-action: none; max-width: 560px; margin: 0 auto; }
 /* (its hairlines are the wave's blue-grey there: the shelf's own line colour is too near the dock's to mark a cut) */
-.hb-dock[data-at="lib"] { --bg: var(--lib-panel); --ink: var(--lib-ink); --mute: var(--lib-mute); --line: var(--lib-wave); --surf: var(--lib-key); --accent: var(--lib-ink); --ground: var(--lib-bg); color-scheme: dark; }
-.hb-dock.shift { transition: --bg .5s ease, --ink .5s ease, --mute .5s ease, --line .5s ease, --accent .5s ease, --surf .5s ease, --ground .5s ease; }
+.hb-dock[data-at="lib"] { --bg: var(--lib-panel); --ink: var(--lib-ink); --mute: var(--lib-mute); --line: var(--lib-wave); --surf: var(--lib-key); --accent: var(--lib-ink); color-scheme: dark; }
+.hb-dock.shift { transition: --bg .5s ease, --ink .5s ease, --mute .5s ease, --line .5s ease, --accent .5s ease, --surf .5s ease; }
 .hb-panel { position: relative; height: 0; overflow: hidden; }
 /* a pane hangs from the card's top edge, so as the card closes it goes down into the bar with everything on it, and comes
    up out of the bar the same way (Marcos, 3 Dec: "the card should sink in with all its elements into the footer") */
