@@ -62,7 +62,7 @@ export interface RushUI {
  */
 export function makeRushUI(
   host: HTMLElement,
-  opts?: { tr?: (s: string) => string; reduceMotion?: boolean; sign?: 'neon' | 'stripes' | 'tiles' | 'stack' | 'marquee'; onStart?: () => void; onDone?: () => void;
+  opts?: { tr?: (s: string) => string; reduceMotion?: boolean; sign?: 'card' | 'neon' | 'stripes' | 'tiles' | 'stack' | 'marquee'; onStart?: () => void; onDone?: () => void;
     /** The clock's panel tapped: pause, if a stage is being played. */
     onPause?: () => void; onContinue?: () => void; onQuit?: () => void },
 ): RushUI;
