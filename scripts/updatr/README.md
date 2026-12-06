@@ -10,6 +10,7 @@ releases instead of storylines.
 | Brief | `generate.mjs` | Researches the followed franchises with web search, then writes the brief as structured output: 6–14 entries for the week and 8–14 suggestions: plain video games news beyond the list, about as many as the entries. Default model `claude-opus-5-5`; the repository variable `UPDATR_MODEL` changes it. |
 | Tidy | `schema.mjs` | Unique, slugged ids; importance 1–3; no suggestion repeating an entry. An entry keeps its id across days and weeks, which is how a followed release is found again. Release dates only when a source gives them. |
 | Merge | `edition.mjs` | Same id: the story moved on, replace it (keeping its photo). New id: add it. Suggestions keep the newest 28. |
+| Trailers | `channels.mjs` | The week's trailers from the YouTube channels in `data/updatr/channels.json` (IGN, Xbox, Nintendo, PlayStation), read from each channel's public feed (no key, no model). The same trailer on several channels is told by its title without the channel's dressing and shown once; whose upload shows goes in turns (the channel the week has shown least, a draw between equals), so no channel is favoured. A trailer on one channel only needs 100,000 views; one a story already carries is not added. They are suggestions with ids `trl-…`, 12 a week at most, counted apart from the 28. |
 | Photos | `edition.mjs` | The share image (og:image) of each entry's source page, via Noticss's `shareImage`, linked, not copied. Generic share cards are dropped. |
 | Write | `edition.mjs` | `data/updatr/<year>-W<week>.json`, checked against the schema; the manifest `data/updatr/index.ts` (the newest 12); and `public/kit/updatr/latest.json`, which the app fetches when the reader pulls past the bottom of the issue. |
 
@@ -22,6 +23,7 @@ Run by hand:
 node scripts/updatr/edition.mjs                      # needs ANTHROPIC_API_KEY
 node scripts/updatr/edition.mjs --from brief.json    # a brief written elsewhere, same shape
 node scripts/updatr/edition.mjs --manifest           # rebuild the manifest and latest.json only
+node scripts/updatr/channels.mjs --days 7            # what the channels would add, without writing
 ```
 
 Without `ANTHROPIC_API_KEY` the scheduled run changes nothing. The key is the

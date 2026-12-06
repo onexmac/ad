@@ -7,10 +7,12 @@
  *   node scripts/updatr/edition.mjs --manifest      only rebuild the list the app loads
  *
  * Options: --date YYYY-MM-DD (default: today in Costa Rica), --days N (how far
- * back to search; default 2 when the week already has an edition, else 7).
+ * back to search; default 2 when the week already has an edition, else 7),
+ * --no-channels (leave the channels' trailers as the edition has them).
  *
  * Steps: the brief (the model, or --from) → tidy → merge into the week's
- * file (same id: the story moved on, replace it; new id: add it) → photos
+ * file (same id: the story moved on, replace it; new id: add it) → the
+ * channels' trailers, each once (scripts/updatr/channels.mjs) → photos
  * → data/updatr/<year>-W<week>.json, checked against the schema → the
  * manifest (data/updatr/index.ts) and public/kit/updatr/latest.json, which
  * the app checks when the reader pulls past the bottom of the issue.
@@ -22,6 +24,7 @@ import { fileURLToPath } from "node:url";
 import { Brief, Edition, store, tidy } from "./schema.mjs";
 import { shareImage } from "../noticss/shots.mjs";
 import { checkVideo } from "./video.mjs";
+import { channelTrailers, isReel } from "./channels.mjs";
 import { readerTaste } from "./reader.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
@@ -29,7 +32,7 @@ const DATA = path.join(ROOT, "data/updatr");
 const LATEST = path.join(ROOT, "public/kit/updatr/latest.json");
 /** How many weekly editions the app carries. */
 const KEEP = 12;
-/** How many suggestions a week keeps (newest first): enough for half an issue. */
+/** How many suggestions a week keeps (newest first): enough for half an issue. The channels' trailers are counted apart (channels.mjs). */
 const POOL = 28;
 
 const arg = (name) => {
@@ -251,8 +254,22 @@ async function main() {
   const withPages = (list) => list.map((e) => (!e.image && morePages.has(e.id) ? { ...e, also: [...(e.also ?? []), ...morePages.get(e.id)] } : e));
   const items = withPages(merge(current?.items ?? [], withOld(clean.items).map(store)));
   const itemIds = new Set(items.map((e) => e.id));
-  const suggestions = withPages(merge(current?.suggestions ?? [], withOld(clean.suggestions).map(store), POOL).filter((e) => !itemIds.has(e.id)));
-  const shot = await attachShots(await attachVideos([...items, ...suggestions]));
+  // The other half is the research's stories and, counted apart, the channels' trailers.
+  const pool = current?.suggestions ?? [];
+  const stories = withPages(merge(pool.filter((e) => !isReel(e)), withOld(clean.suggestions).map(store), POOL).filter((e) => !itemIds.has(e.id)));
+  const told = await attachVideos([...items, ...stories]);
+  const kept = pool.filter(isReel);
+  // A trailer a story already carries (this week's or last week's) is not added again.
+  const shown = [...told, ...(previous?.items ?? []), ...(previous?.suggestions ?? [])];
+  let reels = kept;
+  if (!flag("no-channels")) {
+    try {
+      reels = await channelTrailers({ date, days, kept, stories: shown });
+    } catch (err) {
+      console.warn(`channels: skipped (${err instanceof Error ? err.message : err})`);
+    }
+  }
+  const shot = await attachShots([...told, ...reels]);
   const next = await nextUp(clean.next, current?.next ?? previous?.next ?? [], shot);
 
   const edition = Edition.parse({
@@ -269,7 +286,7 @@ async function main() {
   await fs.writeFile(path.join(DATA, file), JSON.stringify(edition, null, 2) + "\n");
   console.log(
     `wrote ${file}: Nº${week}, ${edition.items.length} entries (${clean.items.length} new or updated), ` +
-      `${edition.suggestions.length} suggestions`,
+      `${edition.suggestions.length} suggestions (${edition.suggestions.filter(isReel).length} of them the channels' trailers)`,
   );
   await writeManifest();
 }
