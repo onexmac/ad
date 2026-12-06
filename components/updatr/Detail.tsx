@@ -26,7 +26,7 @@ import {
   type Rect,
 } from "@/lib/updatr/flight";
 import type { Carrier } from "@/lib/updatr/carrier";
-import { LAB } from "@/lib/updatr/lab";
+import { PREVIEW } from "@/lib/updatr/lab";
 import { Arrow } from "./Arrow";
 import { Bookmark } from "./Bookmark";
 
@@ -205,7 +205,7 @@ export function Detail({
   // is, so its way home is the same. A lab's preview cannot hold YouTube's
   // player (it has no network of its own): there the key opens YouTube.
   const video = skin ? undefined : item.video;
-  const inPlace = LAB === "app";
+  const inPlace = !PREVIEW;
   const [started, setStarted] = useState(play && !!video && inPlace);
   const baseRatio = variant === "a" ? 1 : 4 / 5;
   // A Short is 9:16; the box stops at 3:4 so it never outgrows the screen.
@@ -656,7 +656,8 @@ export function Detail({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pullY, swipeX]);
 
-  const meta = `${franchise.code} — ${kindLabel[item.kind]} — ${dot(item.date)}`;
+  // What it is and when; a story with no date says only what it is.
+  const meta = [franchise.code, kindLabel[item.kind], item.date ? dot(item.date) : null].filter(Boolean).join(" — ");
   const status = item.status === "upcoming" ? "Upcoming" : item.status === "live" ? "Live now" : "Out";
   const source = skin ? skin.source?.url ?? null : item.url && !item.mock ? item.url : null;
 
@@ -769,7 +770,7 @@ export function Detail({
                   <Row k="Studio" v={franchise.studio} />
                   <Row k="Type" v={kindLabel[item.kind]} />
                   <Row k="Status" v={status} />
-                  <Row k="Published" v={`${dot(item.date)} · ${relative(item.date)}`} />
+                  <Row k="Published" v={item.date ? `${dot(item.date)} · ${relative(item.date)}` : relative(item.date)} />
                   {item.when ? <Row k="Starts" v={`${dot(item.when)} · ${countdown(item.when)}`} accent /> : null}
                   <Row k="Source" v={item.source} />
                   {video ? <Row k="Video" v={`${video.by ?? "YouTube"}${video.by ? " · YouTube" : ""}`} /> : null}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, LayoutGroup, animate, motion, useScroll, useSpring, useTransform } from "motion/react";
 import { springs } from "@/lib/histok/springs";
 import { haptic } from "@/lib/histok/haptic";
@@ -295,11 +295,13 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
   // The look (lib/updatr/lab.ts): the app's own, or a lab's. eva01, the
   // workshop, can try made-up dates on the posters (its colophon).
   const look = firstLook;
-  // The app's own look keeps its strips; a lab's look reads top to bottom.
+  // The light look kept its strips; the others read top to bottom.
   const vertical = look !== "paper";
   const [demo, setDemo] = useState<NextUp[] | null>(null);
   const shownPosters = demo ?? posters;
-  useEffect(() => {
+  // The page arrives wearing the look (the layout). Coming back from an older
+  // layout it goes on before the paint, and it comes off for them on the way out.
+  useLayoutEffect(() => {
     const root = document.documentElement;
     root.dataset.theme = look;
     return () => {

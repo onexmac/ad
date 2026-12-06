@@ -10,6 +10,7 @@ import "@fontsource-variable/archivo/standard.css";
 import "@fontsource-variable/archivo/standard-italic.css";
 import "@fontsource/michroma/index.css";
 import { fontVars } from "@/lib/fonts";
+import { firstLook } from "@/lib/updatr/lab";
 import "./globals.css";
 
 const geistSans = localFont({ src: "../../../../node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2", weight: "100 900" });
@@ -30,7 +31,7 @@ const chakra = localFont({ src: "../../../../node_modules/@fontsource/chakra-pet
 export const metadata: Metadata = {
   title: "Updatr",
   description: "Lo que sigo: juegos, collabs, skins, personajes, cine, libros y series.",
-  appleWebApp: { capable: true, statusBarStyle: "default", title: "Updatr" },
+  appleWebApp: { capable: true, statusBarStyle: "black", title: "Updatr" },
 };
 
 export const viewport: Viewport = {
@@ -38,14 +39,19 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 1,
   viewportFit: "cover",
-  themeColor: "#edebe6",
-  colorScheme: "light",
+  // The look's ground (--base-ground in globals.css): a meta tag can't read a token.
+  themeColor: "#0c0c0c",
+  colorScheme: "dark",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
+    // The app's look, from the first byte: nothing repaints as the page wakes. The two older layouts take it
+    // off for themselves (components/updatr/PaperLook.tsx), hence no warning when the attribute has gone.
     <html
       lang="en"
+      data-theme={firstLook}
+      suppressHydrationWarning
       className="h-full antialiased"
       style={fontVars({
         "--font-geist-sans": [geistSans, "Geist Variable"],

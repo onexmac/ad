@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 /**
  * Updatr's app icon: the house arrow's up-right cut (lib/updatr/arrows.ts, the
- * one on every link that leaves the app), in the app's ink on its accent (the
- * tokens in the route's globals.css).
+ * one on every link that leaves the app), in the colours of the app's accent
+ * blocks: their ink on their ground (the look's tokens in the route's
+ * globals.css).
  *
  * It is the app's arrow, only larger: the same path, the same weight for its
  * size, square caps, a mitred corner. On the upper right (Marcos, 3 Dec:
@@ -18,7 +19,7 @@
  * Writes icon.svg (the source) and, rendered by Playwright's Chromium,
  * icon.png (512) and apple-icon.png (180) next to the route's page, where
  * Next.js serves them as its icons. `--ground=<token> --ink=<token>` draws it
- * in other tokens (say --ground=base-ink --ink=base-accent).
+ * in other tokens (say --ground=base-ground --ink=base-accent).
  */
 import fs from "node:fs/promises";
 import path from "node:path";
@@ -39,16 +40,19 @@ const S = 1024; // the canvas
 const SIZE = 0.48; // the arrow's inked box, as a share of the square
 const INSET = 0.17; // from the top and right edges to the head's corner, as a share of the square
 
-// The app's own colours: the first definition of a token in the stylesheet is the app's look.
+// The app's own colours: its look's block in the stylesheet (lib/updatr/lab.ts: hyperion).
 const css = await fs.readFile(path.join(OUT, "globals.css"), "utf8");
+const at = css.indexOf('[data-theme="hyperion"]');
+if (at < 0) throw new Error("icon: globals.css no longer holds the hyperion look's tokens");
+const look = css.slice(at, css.indexOf("}", at));
 const token = (name) => {
-  const m = css.match(new RegExp(`--${name}:\\s*(#[0-9a-fA-F]{3,8})\\b`));
-  if (!m) throw new Error(`icon: no --${name} with a hex value in globals.css`);
+  const m = look.match(new RegExp(`--${name}:\\s*(#[0-9a-fA-F]{3,8})\\b`));
+  if (!m) throw new Error(`icon: the look has no --${name} with a hex value in globals.css`);
   return m[1];
 };
 const arg = (name, otherwise) => process.argv.find((a) => a.startsWith(`--${name}=`))?.split("=")[1] ?? otherwise;
-const GROUND = token(arg("ground", "base-accent"));
-const INK = token(arg("ink", "base-ink"));
+const GROUND = token(arg("ground", "acc-ground"));
+const INK = token(arg("ink", "acc-ink"));
 
 // The cut: a shaft from its tail to its tip, and a head of two bars meeting in a corner.
 const cut = ARROW.match(/^M([\d.]+) ([\d.]+)L([\d.]+) ([\d.]+)M([\d.]+) ([\d.]+)H([\d.]+)V([\d.]+)$/);

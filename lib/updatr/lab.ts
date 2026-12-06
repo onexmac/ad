@@ -3,24 +3,29 @@
  * repo's CLAUDE.md), built as an artifact with `node scripts/updatr/artifact/
  * build.mjs <out> eva00|eva01|eva02`, which defines __UPDATR_LAB__.
  *
- * The app's own look is `paper`. The labs try three others, all in one set of
- * colours and no more (Marcos, 3 Dec: "the blacks, whites, dark blue grays
- * and the red accent we have") and all read top to bottom, with nothing that
- * scrolls sideways:
- * - eva00 · noir: the app's pages in heavy condensed capitals and flat blocks;
- * - eva01 · hyperion: its own pages, noir's voice (heavy capitals, flat blocks
- *   of the accent) on a technical sheet's furniture (numbered tabs, rails,
- *   brackets), with the pictures leading (Marcos, 6 Dec: "a mix between 00
- *   and 01 but more image heavy");
+ * The app's own look is `hyperion`, the one eva01 worked out (Marcos, 6 Dec:
+ * "Can we apply it to the app?"). It was `paper`, the light look, which the
+ * two older layouts (A, the grid, and B, the index) still wear and no issue
+ * does. The looks are all in one set of colours and no more (Marcos, 3 Dec:
+ * "the blacks, whites, dark blue grays and the red accent we have") and all
+ * read top to bottom, with nothing that scrolls sideways:
+ * - eva00 · noir: the old issue's pages in heavy condensed capitals and flat
+ *   blocks;
+ * - the app and eva01 · hyperion: its own pages, noir's voice (heavy capitals,
+ *   flat blocks of the accent) on a technical sheet's furniture (numbered
+ *   tabs, rails, brackets), with the pictures leading (Marcos, 6 Dec: "a mix
+ *   between 00 and 01 but more image heavy"). eva01 is the app plus the
+ *   workshop's bench;
  * - eva02 · spine: its own pages, an editorial column (a band down the page,
  *   heavy condensed capitals running into a thin weight, tiles).
  *
  * A look is other values for the tokens and another face for the words
- * (globals.css and its looks/ folder). noir keeps the app's pages
+ * (globals.css and its looks/ folder). noir keeps the old issue's pages
  * (MagazineScreen); hyperion and spine bring their own
  * (components/updatr/looks/).
  */
 declare const __UPDATR_LAB__: string | undefined;
+declare const __UPDATR_PREVIEW__: boolean | undefined;
 
 export type Lab = "app" | "eva00" | "eva01" | "eva02";
 export type Look = "paper" | "noir" | "hyperion" | "spine";
@@ -31,7 +36,14 @@ export type LeadKind = "scrim" | "panel" | "block" | "bar" | "plate";
 
 export const LAB: Lab = typeof __UPDATR_LAB__ === "string" ? (__UPDATR_LAB__ as Lab) : "app";
 
-export const firstLook: Look = LAB === "eva00" ? "noir" : LAB === "eva01" ? "hyperion" : LAB === "eva02" ? "spine" : "paper";
+/**
+ * Built as a page for the chat (the artifact build defines it), a lab or the
+ * app itself: there is no server behind it and a video can't play inside it,
+ * so sync says it is off and a play key opens YouTube.
+ */
+export const PREVIEW = LAB !== "app" || typeof __UPDATR_PREVIEW__ !== "undefined";
+
+export const firstLook: Look = LAB === "eva00" ? "noir" : LAB === "eva02" ? "spine" : "hyperion";
 
 /** The tones of the app's pages in each look that uses them, by page id; a page not listed is `base`. */
 export const TONES: Record<Look, Record<string, Tone>> = {

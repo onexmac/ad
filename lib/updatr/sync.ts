@@ -2,7 +2,7 @@
 
 import { useEffect, useSyncExternalStore } from "react";
 import { CHANGED } from "./changed";
-import { LAB } from "./lab";
+import { PREVIEW } from "./lab";
 import { clean, merge, same, type SyncState } from "./syncState";
 import { seenList, setSeen, setTasteMarks, tasteMarks } from "./taste";
 import { useWatching } from "./watch";
@@ -40,7 +40,7 @@ export type SyncStatus =
   | { kind: "ok"; at: number; reader: boolean }
   | { kind: "error"; at?: number; reader?: boolean };
 
-let status: SyncStatus = LAB === "app" ? { kind: "busy" } : { kind: "preview" };
+let status: SyncStatus = PREVIEW ? { kind: "preview" } : { kind: "busy" };
 const listeners = new Set<() => void>();
 const set = (next: SyncStatus) => {
   status = next;
@@ -127,7 +127,7 @@ async function exchange(keepalive: boolean) {
 
 /** Exchange now. One at a time: a call during one asks for another right after it. */
 export function syncNow(keepalive = false): Promise<void> {
-  if (LAB !== "app") return Promise.resolve();
+  if (PREVIEW) return Promise.resolve();
   if (inFlight) {
     again = true;
     return inFlight;
@@ -179,7 +179,7 @@ function takePairLink() {
 /** Keeps the reader in step while the app is up. Mounted once, by the magazine. */
 export function useSyncLifecycle() {
   useEffect(() => {
-    if (LAB !== "app") return;
+    if (PREVIEW) return;
     takePairLink();
     void syncNow();
     let timer: ReturnType<typeof setTimeout> | undefined;

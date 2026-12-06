@@ -6,9 +6,9 @@
 //   node scripts/updatr/artifact/build.mjs <outDir> [eva00|eva01|eva02]
 //
 // Then publish <outDir>/updatr.html (or updatr-<lab>.html) with the files in
-// <outDir>/img/. A lab (lib/updatr/lab.ts) is the whole app in another look,
-// all three in black, white, dark blue-greys and one red: eva00 noir (the
-// app's pages), eva01 hyperion and eva02 spine (pages of their own).
+// <outDir>/img/. A lab (lib/updatr/lab.ts) is the whole app, all in black,
+// white, dark blue-greys and one red: eva01 is the app's own look (hyperion)
+// with the workshop's bench, eva00 (noir) and eva02 (spine) are other looks.
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
@@ -26,9 +26,9 @@ if (LAB && !["eva00", "eva01", "eva02"].includes(LAB)) {
   process.exit(1);
 }
 const NAME = LAB ? `updatr-${LAB}.html` : "updatr.html";
-// The look a lab opens in (lib/updatr/lab.ts), set before the first paint, and its ground for the viewer's bars.
-const LOOK = { eva00: "noir", eva01: "hyperion", eva02: "spine" }[LAB] ?? "paper";
-const GROUND = LOOK === "paper" ? "#edebe6" : "#0c0c0c";
+// The look it opens in (lib/updatr/lab.ts), set before the first paint, and its ground for the viewer's bars.
+const LOOK = { eva00: "noir", eva02: "spine" }[LAB] ?? "hyperion";
+const GROUND = "#0c0c0c";
 const TITLE = LAB ? `Updatr ${LAB}` : "Updatr";
 fs.mkdirSync(path.join(OUT, "img"), { recursive: true });
 
@@ -76,7 +76,8 @@ const js = await esbuild.build({
   format: "iife",
   target: "es2020",
   jsx: "automatic",
-  define: { "process.env.NODE_ENV": '"production"', ...(LAB ? { __UPDATR_LAB__: JSON.stringify(LAB) } : {}) },
+  // A page for the chat has no server and can't play a video inside itself (lib/updatr/lab.ts: PREVIEW).
+  define: { "process.env.NODE_ENV": '"production"', __UPDATR_PREVIEW__: "true", ...(LAB ? { __UPDATR_LAB__: JSON.stringify(LAB) } : {}) },
   alias: { "next/link": path.join(HERE, "link.tsx"), "@": ROOT, "updatr-images": imagesJson },
   nodePaths: [path.join(ROOT, "node_modules")],
 });
@@ -92,7 +93,7 @@ const page = `<meta charset="utf-8">
 <script>document.documentElement.dataset.theme=${JSON.stringify(LOOK)}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@400;500&family=Anton&family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Michroma&family=Chakra+Petch:wght@600;700&display=swap">
 <style>
-:root { color-scheme: light; }
+:root { color-scheme: dark; }
 html, body { background: ${GROUND}; }
 body { margin: 0; }
 ${css.replace(/<\/style/g, "<\\/style")}
