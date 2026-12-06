@@ -1,38 +1,113 @@
 /*
  * eva01 · hyperion (lib/updatr/lab.ts): noir's voice on the technical sheet's
  * furniture, with the pictures leading. Titles are heavy condensed capitals,
- * set on the picture or on a flat block that abuts it; the small print keeps
- * the wide face and the mono, the numbered tabs, the hairlines that end in a
- * small square, the brackets. Its pages are
- * components/updatr/looks/hyperion.tsx; the colours are the tokens in
- * globals.css, as each page's tone re-scopes them.
+ * set on the picture or on a flat block that abuts it; the small print is
+ * mono; a rail heads every page; brackets, hairlines that end in a small
+ * square. Its pages are components/updatr/looks/hyperion.tsx; the colours are
+ * the tokens in globals.css, as each page's tone re-scopes them.
+ *
+ * Set by the book: every size is a step of one scale and every distance a
+ * multiple of one unit, both written here and used through the classes below.
  */
 
-/* Faces. */
+[data-theme="hyperion"] {
+  /* Type: eight steps (from 16 up, each about 1.3 times the last). */
+  --hy-1: 10px; /* furniture only: a ring's numeral, a fact's key */
+  --hy-2: 11px; /* small print: every caption line */
+  --hy-3: 13px; /* reading text; a tab's numerals */
+  --hy-4: 16px; /* a title among several */
+  --hy-5: 20px;
+  --hy-6: 26px;
+  --hy-7: 34px; /* a page's one title */
+  --hy-8: 46px; /* the cover's */
+  /* Display: the wordmark and the count are as wide as the page lets them be. */
+  --hy-mast: min(31.5vw, 164px);
+  --hy-count: min(36vw, 148px);
+
+  /* Space: one unit; a margin, a gutter, a seam between blocks that abut. */
+  --hy-u: 4px;
+  --hy-margin: calc(var(--hy-u) * 5);
+  --hy-gutter: calc(var(--hy-u) * 3);
+  --hy-seam: var(--hy-u);
+  /* The first column of a list (a day, a folio's tab): its words start a gutter past it, on every page. */
+  --hy-label: calc(var(--hy-u) * 12);
+  /* A page's rail, and the distance from it to what the page holds. */
+  --hy-rail: calc(var(--hy-u) * 6);
+  --hy-drop: calc(var(--hy-u) * 4);
+  /* What the bottom bar covers. */
+  --hy-foot: calc(var(--hy-u) * 23);
+}
+
+/* ---------- type ---------- */
+
+[data-theme="hyperion"] .hy-t1 {
+  font-size: var(--hy-1);
+}
+[data-theme="hyperion"] .hy-t2 {
+  font-size: var(--hy-2);
+}
+[data-theme="hyperion"] .hy-t3 {
+  font-size: var(--hy-3);
+}
+[data-theme="hyperion"] .hy-t4 {
+  font-size: var(--hy-4);
+}
+[data-theme="hyperion"] .hy-t5 {
+  font-size: var(--hy-5);
+}
+[data-theme="hyperion"] .hy-t6 {
+  font-size: var(--hy-6);
+}
+[data-theme="hyperion"] .hy-t7 {
+  font-size: var(--hy-7);
+}
+[data-theme="hyperion"] .hy-t8 {
+  font-size: var(--hy-8);
+}
+
 [data-theme="hyperion"] .hy-wide {
   font-family: var(--font-michroma), sans-serif;
   font-weight: 400;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.02em;
   line-height: 1.14;
   text-transform: uppercase;
 }
-/* Small print clamped to the lines its cell has room for (the count is measured: Fill, in the look). */
-[data-theme="hyperion"] .hy-lines {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-/* Every title: heavy condensed capitals. */
+/* Every title: heavy condensed capitals, its lines balanced. Leading sits on the unit. */
 [data-theme="hyperion"] .hy-caps {
   font-family: var(--font-anton), Impact, sans-serif;
   font-weight: 400;
   letter-spacing: 0;
   line-height: 0.94;
   text-transform: uppercase;
+  text-wrap-style: balance;
+}
+[data-theme="hyperion"] .hy-caps.hy-t4 {
+  letter-spacing: 0.012em;
+  line-height: calc(var(--hy-u) * 4);
+}
+[data-theme="hyperion"] .hy-caps.hy-t5 {
+  line-height: calc(var(--hy-u) * 5);
+}
+[data-theme="hyperion"] .hy-caps.hy-t6 {
+  line-height: calc(var(--hy-u) * 6);
+}
+[data-theme="hyperion"] .hy-caps.hy-t7 {
+  line-height: calc(var(--hy-u) * 8);
+}
+[data-theme="hyperion"] .hy-caps.hy-t8 {
+  line-height: calc(var(--hy-u) * 11);
 }
 [data-theme="hyperion"] .hy-mast {
-  font-size: min(31.5vw, 164px);
+  font-size: var(--hy-mast);
   line-height: 0.8;
+}
+/* The next date's count, as large as its block gives it. */
+[data-theme="hyperion"] .hy-count {
+  font-size: var(--hy-count);
+  line-height: 0.8;
+}
+[data-theme="hyperion"] .hy-count-long {
+  font-size: calc(var(--hy-count) * 0.76);
 }
 /* A tab's numerals: Archivo at its widest. */
 [data-theme="hyperion"] .hy-num {
@@ -44,37 +119,106 @@
   line-height: 0.9;
   text-transform: uppercase;
 }
-/* The next date's count, as large as its block gives it. */
-[data-theme="hyperion"] .hy-count {
-  font-size: min(36vw, 150px);
-  line-height: 0.8;
+/*
+ * The caption line, the same everywhere: CODE — Kind · when, in mono small
+ * print with a little tracking, one line of four units. What opens an article
+ * ends it with the drawn arrow.
+ */
+[data-theme="hyperion"] .hy-kick,
+[data-theme="hyperion"] .hy-note {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: var(--hy-2);
+  letter-spacing: 0.06em;
+  line-height: calc(var(--hy-u) * 4);
+  text-transform: uppercase;
 }
-[data-theme="hyperion"] .hy-count-long {
-  font-size: min(27vw, 116px);
+[data-theme="hyperion"] .hy-kick {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(var(--hy-u) * 2);
+}
+/* With a hairline in it, the line's parts sit on its middle. */
+[data-theme="hyperion"] .hy-kick-rule {
+  align-items: center;
+}
+[data-theme="hyperion"] .hy-kick > svg {
+  margin-top: 3px;
+}
+/* A caption line and a credit beside it: with no room for both on the line, the credit is left out whole. */
+[data-theme="hyperion"] .hy-kick-pair {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: var(--hy-gutter);
+  height: calc(var(--hy-u) * 4);
+  overflow: hidden;
+}
+[data-theme="hyperion"] .hy-note {
+  color: var(--ink-soft);
+}
+/* Reading text. */
+[data-theme="hyperion"] .hy-body {
+  font-size: var(--hy-3);
+  line-height: calc(var(--hy-u) * 5);
+}
+/* Small print clamped to the lines its cell has room for (the count is measured: Fill, in the look). */
+[data-theme="hyperion"] .hy-lines {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
-/* A page's head: its number in a dashed ring, its name, a hairline to a small square. */
+/* ---------- the page ---------- */
+
+/* A page: a column that stops where the bottom bar starts. */
+[data-theme="hyperion"] .hy-page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding-bottom: var(--hy-foot);
+}
+/* Its head starts in the same place on every page, on a ground or on a picture. */
+[data-theme="hyperion"] .hy-head {
+  padding-top: calc(var(--hy-u) * 7 + var(--sat));
+  padding-right: var(--hy-margin);
+  padding-left: var(--hy-margin);
+}
+[data-theme="hyperion"] .hy-head-on {
+  position: absolute;
+  inset: 0 0 auto;
+}
+/* The rail: the page's number in a dashed ring, its name, a hairline to a small square, what it carries. */
 [data-theme="hyperion"] .hy-rail {
   display: flex;
   align-items: center;
-  gap: 10px;
-  min-height: 24px;
+  gap: var(--hy-gutter);
+  height: var(--hy-rail);
+  margin-bottom: var(--hy-drop);
+}
+/* On a picture it is drawn in the scrim's ink. */
+[data-theme="hyperion"] .hy-rail-on {
+  --ink-soft: color-mix(in srgb, var(--on-scrim) 78%, transparent);
+  --rule-soft: color-mix(in srgb, var(--on-scrim) 42%, transparent);
+  color: var(--on-scrim);
+}
+/* On the first page it stops short of the upper right corner, which the cut's keys hold. */
+[data-theme="hyperion"] .hy-rail-short {
+  margin-right: calc(var(--hy-u) * 25);
 }
 [data-theme="hyperion"] .hy-folio {
   display: grid;
   flex: none;
   place-items: center;
-  width: 24px;
-  height: 24px;
+  width: var(--hy-rail);
+  height: var(--hy-rail);
   border: 1px dashed var(--ink-soft);
   border-radius: 50%;
-  font-size: 9px;
+  font-size: var(--hy-1);
   letter-spacing: 0;
 }
 [data-theme="hyperion"] .hy-line {
   position: relative;
   flex: 1 1 0;
-  min-width: 14px;
+  min-width: calc(var(--hy-u) * 4);
   height: 1px;
   background: var(--rule-soft);
 }
@@ -88,40 +232,44 @@
   border: 1px solid var(--ink-soft);
   background: var(--ground);
 }
+[data-theme="hyperion"] .hy-rail-on .hy-line::after {
+  background: none;
+}
+/* Words at the foot of a picture that is the page: a drop above the bottom bar. */
+[data-theme="hyperion"] .hy-foot {
+  position: absolute;
+  inset: auto var(--hy-margin) calc(var(--hy-foot) + var(--hy-drop));
+}
+/* A block that runs under the bottom bar keeps its words a drop above it. */
+[data-theme="hyperion"] .hy-pad-foot {
+  padding-bottom: calc(var(--hy-foot) + var(--hy-drop));
+}
+/* Two blocks that abut under a picture: the title's, and a column as wide as a list's first one. */
+[data-theme="hyperion"] .hy-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) calc(var(--hy-label) + var(--hy-margin) + var(--hy-gutter));
+}
+/* A light block that bites into a picture's left edge, a drop under the rail. */
+[data-theme="hyperion"] .hy-bite {
+  position: absolute;
+  top: calc(var(--hy-u) * 7 + var(--sat) + var(--hy-rail) + var(--hy-drop));
+  left: 0;
+  display: block;
+  width: 76%;
+  padding: var(--hy-drop) var(--hy-margin);
+}
 
-/* A numbered tab; the open paper's is solid. */
+/* ---------- tabs, captions, pictures ---------- */
+
+/* A tab: a page's folio in the contents, as wide as a list's first column. */
 [data-theme="hyperion"] .hy-tab {
   display: grid;
   flex: none;
   place-items: center;
-  min-width: 34px;
-  height: 30px;
-  padding: 0 6px;
+  width: var(--hy-label);
+  height: calc(var(--hy-u) * 7);
   border: 1px solid var(--rule-soft);
-  font-size: 14px;
-  transition:
-    background-color 200ms ease-out,
-    border-color 200ms ease-out,
-    color 200ms ease-out;
-}
-[data-theme="hyperion"] .hy-tab-on {
-  border-color: var(--ink);
-  background: var(--ink);
-  color: var(--ground);
-}
-/* A tab on a picture, in its upper left corner. */
-[data-theme="hyperion"] .hy-tab-pic {
-  position: absolute;
-  top: 0;
-  left: 0;
-  display: grid;
-  place-items: center;
-  min-width: 34px;
-  height: 28px;
-  padding: 0 6px;
-  background: var(--scrim);
-  color: var(--on-scrim);
-  font-size: 13px;
+  font-size: var(--hy-3);
 }
 
 /*
@@ -135,9 +283,8 @@
   left: 0;
   display: flex;
   align-items: center;
-  gap: 10px;
   width: 64%;
-  padding: 0 12px 0 20px;
+  padding: 0 var(--hy-gutter) 0 var(--hy-margin);
   background: var(--ground);
   color: var(--ink);
   text-align: left;
@@ -157,43 +304,57 @@
   pointer-events: none;
   transition: opacity 150ms ease-out;
 }
-/* Under a title set on a picture: dark from the foot, a touch at the head. */
+/* A plate's words, at its foot: a gutter in from its edges; a plate across the page keeps the page's margin. */
+[data-theme="hyperion"] .hy-words {
+  position: absolute;
+  inset: auto var(--hy-gutter) var(--hy-gutter);
+  display: block;
+  color: var(--on-scrim);
+}
+[data-theme="hyperion"] .hy-words-wide {
+  inset: auto var(--hy-margin) var(--hy-drop);
+}
+/* Under a title set on a picture: dark from the foot, so the words read on any picture. */
 [data-theme="hyperion"] .hy-shade {
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(to top, color-mix(in srgb, var(--scrim) 90%, transparent), color-mix(in srgb, var(--scrim) 64%, transparent) 34%, transparent 62%),
-    linear-gradient(to bottom, color-mix(in srgb, var(--scrim) 50%, transparent), transparent 22%);
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--scrim) 92%, transparent),
+    color-mix(in srgb, var(--scrim) 72%, transparent) 36%,
+    transparent 66%
+  );
   pointer-events: none;
 }
-/* Under a lead's title, which stands taller: dark to the title's head. */
+/* Under a lead's title, which stands taller, and its rail: dark to the title's head, and at the page's. */
 [data-theme="hyperion"] .hy-shade-deep {
   background:
     linear-gradient(to top, color-mix(in srgb, var(--scrim) 92%, transparent) 16%, color-mix(in srgb, var(--scrim) 80%, transparent) 48%, transparent 76%),
-    linear-gradient(to bottom, color-mix(in srgb, var(--scrim) 50%, transparent), transparent 18%);
+    linear-gradient(to bottom, color-mix(in srgb, var(--scrim) 62%, transparent), transparent 22%);
 }
-/* Under the small print in a picture's corners, so it reads on any picture. */
+/* Under a rail or the small print in a picture's corner. */
 [data-theme="hyperion"] .hy-veil {
   position: absolute;
   inset: 0;
   background: linear-gradient(
     to bottom,
-    color-mix(in srgb, var(--scrim) 62%, transparent),
-    transparent 34%
+    color-mix(in srgb, var(--scrim) 80%, transparent),
+    color-mix(in srgb, var(--scrim) 66%, transparent) 12%,
+    transparent 36%
   );
   pointer-events: none;
 }
 /* Brackets in a picture's corners. */
 [data-theme="hyperion"] .hy-brackets {
   position: absolute;
-  inset: 8px;
+  inset: calc(var(--hy-u) * 2);
   pointer-events: none;
   transition: opacity 150ms ease-out;
 }
 [data-theme="hyperion"] .hy-brackets i {
   position: absolute;
-  width: 12px;
-  height: 12px;
+  width: var(--hy-gutter);
+  height: var(--hy-gutter);
   border: 0 solid var(--on-scrim);
 }
 [data-theme="hyperion"] .hy-brackets i:nth-child(1) {
@@ -220,15 +381,18 @@
   border-bottom-width: 1px;
   border-left-width: 1px;
 }
+/* Small print in a picture's upper left corner, on its veil. */
 [data-theme="hyperion"] .hy-corner {
   position: absolute;
+  top: var(--hy-drop);
+  left: var(--hy-margin);
   max-width: 78%;
   color: var(--on-scrim);
   font-family: var(--font-geist-mono), ui-monospace, monospace;
-  font-size: 10px;
+  font-size: var(--hy-2);
   font-weight: 500;
   letter-spacing: 0.06em;
-  line-height: 1.35;
+  line-height: calc(var(--hy-u) * 4);
   text-transform: uppercase;
   pointer-events: none;
 }
@@ -239,23 +403,33 @@
   left: 0;
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  width: calc(var(--hy-u) * 11);
+  height: calc(var(--hy-u) * 11);
   pointer-events: none;
   transition: opacity 150ms ease-out;
 }
-
-/* A small square: a bullet. */
-[data-theme="hyperion"] .hy-sq {
-  display: block;
-  flex: none;
-  width: 7px;
-  height: 7px;
-  background: currentColor;
+/* A plate sheet of three: one across the page, two under it. */
+[data-theme="hyperion"] .hy-sheet-3 {
+  grid-template-rows: minmax(0, 1.3fr) minmax(0, 1fr);
 }
-/* A boxed stamp. */
-[data-theme="hyperion"] .hy-stamp {
-  display: inline-block;
-  padding: 3px 6px;
-  border: 1.5px solid currentColor;
+/* A date's own picture, at the end of its row: as wide as the list's first column and its margins. */
+[data-theme="hyperion"] .hy-date-pic {
+  position: relative;
+  flex: none;
+  width: calc(var(--hy-label) + var(--hy-margin) + var(--hy-gutter));
+}
+/* A list's two columns: its first (a day), a gutter, its words. */
+[data-theme="hyperion"] .hy-row {
+  display: grid;
+  grid-template-columns: var(--hy-label) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--hy-gutter);
+  min-width: 0;
+  flex: 1 1 0;
+  padding-left: var(--hy-margin);
+  text-align: left;
+}
+/* The same two columns in the right half of a page, a gutter in from the middle. */
+[data-theme="hyperion"] .hy-row-in {
+  padding-left: var(--hy-gutter);
 }
