@@ -1,0 +1,693 @@
+/* Hunny: an e-reader for The Book of Hunny and Winnie-the-Pooh.
+   VOICE: a children's classic set by a careful typesetter; quiet, warm, never cute.
+   PICTURE: the page in a rounded frame on black (vvs); Shepard's line drawings in the page's own ink.
+   TYPE: Bodoni Moda for titles and drop caps; the reader's face for the text (Newsreader by default); Inter for labels.
+   COLOUR: four grounds (paper, hunny, wood, night), one ink each, as tokens below. The accent is the book's own,
+           from the cloth it is bound in: crimson for Winnie-the-Pooh (gold on its cover), honey orange for The
+           Book of Hunny (silver on its cover). A book names its cloth and foil; the colours are tokens here.
+           The shelf is dark blue-grey, the books lying on it as books, one of each, in the language they are read in.
+   LAYOUT: one chapter at a time, a 34em measure with plenty of air; everything you touch sits at the bottom. */
+
+@property --bg { syntax: "<color>"; inherits: true; initial-value: #fbf8f1; }
+@property --ink { syntax: "<color>"; inherits: true; initial-value: #1d1a16; }
+@property --mute { syntax: "<color>"; inherits: true; initial-value: #857c6f; }
+@property --line { syntax: "<color>"; inherits: true; initial-value: #e7e0d3; }
+@property --accent { syntax: "<color>"; inherits: true; initial-value: #b9621d; }
+@property --surf { syntax: "<color>"; inherits: true; initial-value: #ffffff; }
+@property --ground { syntax: "<color>"; inherits: true; initial-value: #ece6da; }
+@property --hi { syntax: "<color>"; inherits: true; initial-value: rgba(242, 194, 27, 0.34); }
+
+:root { color-scheme: light; }
+html, body { margin: 0; height: 100%; background: #000; overscroll-behavior: none; overflow: hidden; }
+body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+
+.hb {
+  /* Bodoni Moda at its text cut: every rule that sets it asks for a low optical size, where the thin strokes hold
+     about a pixel at the size it is set (Marcos, 3 Dec: "I like the title typography but sadly it's waaay too thin").
+     The page's snapshot (lib/hunny/snap.ts) reads the same setting. */
+  --display: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
+  --ui: "Inter", system-ui, -apple-system, sans-serif;
+  --face: "Newsreader", Georgia, serif;
+  --fs: 19px;
+  --lh: 1.6;
+  --frame-r: 28px;
+  --serif: "Newsreader", Georgia, serif;
+  /* the shelf */
+  --lib-bg: #1d2731; --lib-panel: #27333f; --lib-ink: #e4e9ee; --lib-mute: #8794a2; --lib-line: #364452; --lib-key: #33414f; --lib-wave: #51657b;
+  /* the page swatches in Settings */
+  --sw-paper: #fbf8f1; --sw-hunny: #f4e8ca; --sw-wood: #1d3128; --sw-night: #121214;
+  /* a turning page (lib/hunny/curl.ts reads these): the paper's other side, the paper where the light catches the
+     roll and where it turns from it, the dark at the roll's rim; how strong a shadow the lifted paper throws (0 to 1)
+     and how much of the page shows through its back */
+  --curl-back: color-mix(in srgb, var(--bg) 94%, #000);
+  --curl-lit: color-mix(in srgb, var(--bg) 60%, #fff);
+  --curl-dim: color-mix(in srgb, var(--bg) 80%, #000);
+  --curl-rim: color-mix(in srgb, var(--bg) 66%, #000);
+  --curl-cast: .26;
+  --curl-ghost: .1;
+  /* the paper's grain: the most a fleck of it darkens the page (lib/hunny/grain.ts). 0 is a plain paper. */
+  --grain: 0;
+  position: fixed; inset: 0; background: #000; color: var(--ink);
+  font-family: var(--ui);
+  transition: --bg .5s ease, --ink .5s ease, --mute .5s ease, --line .5s ease, --accent .5s ease, --surf .5s ease, --ground .5s ease, --hi .5s ease;
+}
+.hb[data-theme="paper"] { --bg: #fbf8f1; --ink: #1d1a16; --mute: #857c6f; --line: #e7e0d3; --accent: #b9621d; --surf: #ffffff; --ground: #ece6da; --hi: rgba(242, 194, 27, .34); color-scheme: light; }
+.hb[data-theme="hunny"] { --bg: #f4e8ca; --ink: #2a2015; --mute: #7f6b4d; --line: #e0cfa4; --accent: #a5531a; --surf: #fbf3dd; --ground: #e6d6ae; --hi: rgba(212, 136, 18, .26); color-scheme: light; }
+.hb[data-theme="wood"] { --bg: #1d3128; --ink: #e8e3d3; --mute: #98a89c; --line: #2f4739; --accent: #e3b04b; --surf: #243b30; --ground: #15241d; --hi: rgba(227, 176, 75, .26); color-scheme: dark; }
+.hb[data-theme="night"] { --bg: #121214; --ink: #d9d7d1; --mute: #86847e; --line: #29292d; --accent: #e0a64a; --surf: #1c1c1f; --ground: #0a0a0b; --hi: rgba(224, 166, 74, .24); color-scheme: dark; }
+/* the book in hand colours the accent: the cloth it is bound in (below, "the binder's cloths"), tuned to each
+   ground. A cloth with no line here leaves the ground's own accent. */
+.hb[data-cloth="honey"][data-theme="paper"] { --accent: #c9790a; }
+.hb[data-cloth="honey"][data-theme="hunny"] { --accent: #b86a06; }
+.hb[data-cloth="honey"][data-theme="wood"] { --accent: #f0b03c; }
+.hb[data-cloth="honey"][data-theme="night"] { --accent: #e9a233; }
+.hb[data-cloth="crimson"][data-theme="paper"] { --accent: #a81c2e; }
+.hb[data-cloth="crimson"][data-theme="hunny"] { --accent: #9c1a2a; }
+.hb[data-cloth="crimson"][data-theme="wood"] { --accent: #f08f8a; }
+.hb[data-cloth="crimson"][data-theme="night"] { --accent: #e4606c; }
+.hb[data-cloth="forest"][data-theme="paper"] { --accent: #1f6b45; }
+.hb[data-cloth="forest"][data-theme="hunny"] { --accent: #1b5e3c; }
+.hb[data-cloth="forest"][data-theme="wood"] { --accent: #8fd6a8; }
+.hb[data-cloth="forest"][data-theme="night"] { --accent: #6cc391; }
+.hb[data-cloth="navy"][data-theme="paper"] { --accent: #24508f; }
+.hb[data-cloth="navy"][data-theme="hunny"] { --accent: #1f4680; }
+.hb[data-cloth="navy"][data-theme="wood"] { --accent: #9dbcf0; }
+.hb[data-cloth="navy"][data-theme="night"] { --accent: #7ea6e8; }
+.hb[data-cloth="plum"][data-theme="paper"] { --accent: #7a3a7d; }
+.hb[data-cloth="plum"][data-theme="hunny"] { --accent: #6f3372; }
+.hb[data-cloth="plum"][data-theme="wood"] { --accent: #dba6de; }
+.hb[data-cloth="plum"][data-theme="night"] { --accent: #c88fcc; }
+.hb[data-cloth="teal"][data-theme="paper"] { --accent: #17727c; }
+.hb[data-cloth="teal"][data-theme="hunny"] { --accent: #136670; }
+.hb[data-cloth="teal"][data-theme="wood"] { --accent: #86d3da; }
+.hb[data-cloth="teal"][data-theme="night"] { --accent: #63c0c9; }
+.hb[data-cloth="slate"][data-theme="paper"] { --accent: #4a5a6b; }
+.hb[data-cloth="slate"][data-theme="hunny"] { --accent: #435262; }
+.hb[data-cloth="slate"][data-theme="wood"] { --accent: #b4c4d4; }
+.hb[data-cloth="slate"][data-theme="night"] { --accent: #9db0c3; }
+.hb[data-cloth="tan"][data-theme="paper"] { --accent: #8a6328; }
+.hb[data-cloth="tan"][data-theme="hunny"] { --accent: #7d5820; }
+.hb[data-cloth="tan"][data-theme="wood"] { --accent: #dcbb8a; }
+.hb[data-cloth="tan"][data-theme="night"] { --accent: #cfa76e; }
+/* a marker's yellow, whatever the book */
+.hb[data-theme="paper"] { --hi: rgba(255, 222, 62, .62); }
+.hb[data-theme="hunny"] { --hi: rgba(255, 204, 36, .6); }
+.hb[data-theme="wood"], .hb[data-theme="night"] { --hi: rgba(245, 214, 78, .3); }
+/* on the dark grounds the paper's other side is the lighter one, and its shadows need more weight to show */
+/* a switch's knob: white on a light page, a warm white on a dark one */
+.hb[data-theme="paper"], .hb[data-theme="hunny"] { --knob: #fff; --knob-shade: rgba(0, 0, 0, .2); }
+.hb[data-theme="wood"], .hb[data-theme="night"] { --knob: #f3efe6; --knob-shade: rgba(0, 0, 0, .4); }
+/* honey: the popular quotes' own orange, the same in either book; on the shelf the one that reads on its blue-grey */
+.hb[data-theme="paper"] { --honey: #c9790a; }
+.hb[data-theme="hunny"] { --honey: #b86a06; }
+.hb[data-theme="wood"] { --honey: #f0b03c; }
+.hb[data-theme="night"] { --honey: #e9a233; }
+/* on the shelf a switch's knob is a cool white on the shelf's ground */
+.hb-dock[data-at="lib"] { --knob: #f4f6f8; --knob-shade: rgba(0, 0, 0, .4); --honey: #e9a233; }
+.hb[data-theme="paper"], .hb[data-theme="hunny"] { --grain: .03; }
+.hb[data-theme="wood"], .hb[data-theme="night"] { --curl-back: color-mix(in srgb, var(--bg) 91%, #fff); --curl-lit: color-mix(in srgb, var(--bg) 78%, #fff); --curl-dim: color-mix(in srgb, var(--bg) 72%, #000); --curl-rim: color-mix(in srgb, var(--bg) 55%, #000); --curl-cast: .55; --curl-ghost: .12; }
+.hb[data-face="news"] { --face: "Newsreader", Georgia, serif; }
+.hb[data-face="garamond"] { --face: "EB Garamond", Garamond, Georgia, serif; }
+.hb[data-face="literata"] { --face: "Literata", Georgia, serif; }
+.hb[data-face="inter"] { --face: "Inter", system-ui, sans-serif; }
+
+/* the frame (vvs): the page in a rounded window, black beyond */
+.hb-frame {
+  position: absolute; left: 6px; right: 6px; top: var(--ft, 6px); bottom: var(--fb, 6px);
+  border-radius: var(--frame-r); clip-path: inset(0 round var(--frame-r)); overflow: hidden; overflow: clip;
+  background: var(--ground); isolation: isolate;
+}
+.hb-screen { position: absolute; inset: 0; will-change: transform; }
+.hb-shade { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; z-index: 2; }
+/* the shelf keeps its own colours whatever the page's theme: everything in it reads them through the usual names */
+.hb-lib { --bg: var(--lib-panel); --ink: var(--lib-ink); --mute: var(--lib-mute); --line: var(--lib-line); --surf: var(--lib-key); --accent: var(--lib-ink);
+  overflow-y: auto; overflow-x: hidden; overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch; background: var(--lib-bg); color: var(--ink); scrollbar-width: none; }
+.hb-lib::-webkit-scrollbar, .hb-scroll::-webkit-scrollbar { display: none; }
+/* clip, not hidden (the frame too): focus on a key the dock has tucked below the edge must not scroll the reader up to it */
+.hb-read { background: var(--grain-img, none) 0 0 / var(--grain-size, 128px) repeat var(--bg); z-index: 3; box-shadow: -1px 0 0 rgba(0,0,0,.12); overflow: clip; }
+
+/* ---------- library ---------- */
+/* the books side by side, two whole on a phone (Marcos, 3 Dec: "tiene que poder verse side to side"),
+   and each a book (Marcos, 3 Dec: "Gotta feel like a book"): two boards, the pages between, a cloth cover stamped in
+   foil. One of each book, in the language the books are read in, which is a setting on the Aa sheet (Marcos, 4 Dec:
+   "Can we have the language as a Aa feature instead of different book"). The column
+   ends clear of the dock, which is the shelf's footer too: 8 above the frame's edge, 56 tall, and air over it. */
+.lib-in { display: flex; flex-direction: column; padding: 6px 6px 84px; min-height: 100%; box-sizing: border-box; max-width: 720px; margin: 0 auto; }
+/* THE SECTIONS (Marcos, 4 Dec: "up is: my bookshelf ; below: the library ... we can drag it into a new section").
+   Each is its name, a dark blue-grey wave to the edge (the popular quotes' wave, below, in the shelf's colour) and
+   its books, two to a row and always the same size, so a book is the same book wherever it is put. */
+.lib-sec { display: flex; flex-direction: column; }
+.lib-sh { display: flex; align-items: center; gap: 12px; padding: 8px 12px 20px; }
+.lib-sh > span, .lib-name { flex: none; font: 600 10.5px/1 var(--ui); letter-spacing: .22em; text-transform: uppercase; color: var(--mute); }
+.lib-sh i { flex: 1; min-width: 0; font-size: 26px; height: calc(2 * var(--pop-a) + var(--pop-w)); --pop-c: var(--lib-wave); }
+/* a section of the reader's own: its name is a field, as wide as its words (the span is their measure) */
+.lib-name { display: inline-grid; align-items: center; max-width: 70%; margin: -10px 0; }
+.lib-name > * { grid-area: 1 / 1; min-width: 0; font: inherit; letter-spacing: inherit; text-transform: inherit; padding: 10px 0; }
+.lib-name span { visibility: hidden; white-space: pre; overflow: hidden; }
+.lib-name input { width: 100%; border: 0; border-radius: 0; background: none; color: var(--ink); outline: none; -webkit-user-select: text; user-select: text; caret-color: var(--ink); }
+.lib-name input::placeholder { color: var(--mute); opacity: 1; }
+.lib-sec.fresh .lib-sh { animation: lib-fresh .4s ease both; }
+@keyframes lib-fresh { from { opacity: 0; } }
+.lib-shelf { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px 18px; padding: 0 12px; }
+/* a section with no books says what comes to lie in it, and takes a book let go on it */
+.lib-none { display: none; grid-column: 1 / -1; margin: 0; padding: 0 0 10px; font: italic 400 13px/1.5 var(--face); color: var(--mute); transition: color .2s ease; }
+.lib-shelf.none .lib-none { display: block; }
+.lib-shelf.over .lib-none { color: var(--ink); }
+/* where a book is let go to start a section: between the reader's sections and the library, always there (nothing
+   moves when a book is lifted) and seen only while one is up */
+.lib-new { height: 42px; margin: 0 12px 10px; border: 1px dashed transparent; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+  font: 600 10.5px/1 var(--ui); letter-spacing: .22em; text-transform: uppercase; color: transparent; transition: border-color .25s ease, color .25s ease, background-color .25s ease; }
+.hb-lib.dragging .lib-new { border-color: var(--lib-wave); color: var(--mute); }
+.hb-lib.dragging .lib-new.over { border-color: var(--ink); color: var(--ink); background-color: var(--lib-panel); }
+/* HOLDING A BOOK (lib/hunny/shelf.ts). A finger that rests on a book lifts it: nothing on the shelf is selected or
+   called out meanwhile, and the shelf still scrolls under a finger that moves. The lifted book is over the others
+   and throws a longer shadow the higher it is (--up, 0 to 1). */
+.hb-lib { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.lib-card { touch-action: pan-y; -webkit-user-drag: none; }
+.lib-card.lifted { z-index: 5; transition: none; filter: drop-shadow(0 calc(var(--up, 0) * 16px) calc(var(--up, 0) * 14px) rgba(0, 0, 0, calc(var(--up, 0) * .42))); }
+.lib-card.lifted .lib-go { opacity: calc(1 - var(--up, 0)); }
+/* the top line runs from the books' left edge to their right one (12 in, as the cards are) */
+.lib-top { padding: 30px 12px 22px; display: flex; justify-content: space-between; align-items: baseline; }
+.lib-mark { font: 600 11px/1 var(--ui); letter-spacing: .22em; color: var(--ink); text-transform: uppercase; }
+.lib-count { font: 500 11px/1 var(--ui); letter-spacing: .14em; color: var(--mute); text-transform: uppercase; }
+/* a book's cloth and foil: on its card, and on its cover while that is carried open (.hb-lift). A book names them
+   in its manifest (data/hunny/books/<id>/book.json, `cover`), and their colours are here and nowhere else.
+   THE BINDER'S CLOTHS: linen (what a book that names none is bound in), honey, crimson, forest, navy, plum, teal,
+   slate, tan. Each is the cloth, its lit side and its shaded side; the reader's accent for it is above. And calf,
+   which no book names: the plain binding a book lies in until it has arrived (below, "A BOOK ARRIVES").
+   THE FOILS: cream (the plain one), gold, silver, copper, and ink for a pale cloth. Each is the foil, its glint and
+   its shade. A new cloth or foil is a line here (and four accents above), never a colour in a book's folder. */
+.lib-card, .hb-lift, .bk-swatch { --cloth: #7d7468; --cloth-hi: #8f867a; --cloth-lo: #5c554c; --foil: #f3ecdc; --foil-hi: #ffffff; --foil-lo: #d8cfbc; --edge: #efe6d2; --edge-lo: #cfc3a8; --edge-dim: #c3b697; --edge-deep: #8e8166; }
+[data-cloth="honey"] { --cloth: #e2930e; --cloth-hi: #f2aa2a; --cloth-lo: #a86505; }
+[data-cloth="crimson"] { --cloth: #97192b; --cloth-hi: #b22438; --cloth-lo: #68101c; }
+[data-cloth="forest"] { --cloth: #1f5a3c; --cloth-hi: #2a7250; --cloth-lo: #123b27; }
+[data-cloth="navy"] { --cloth: #1f3a68; --cloth-hi: #2b4d85; --cloth-lo: #132546; }
+[data-cloth="plum"] { --cloth: #5d2a5e; --cloth-hi: #763a77; --cloth-lo: #3d1a3e; }
+[data-cloth="teal"] { --cloth: #17616a; --cloth-hi: #207c86; --cloth-lo: #0d4047; }
+[data-cloth="slate"] { --cloth: #3f4b57; --cloth-hi: #53616f; --cloth-lo: #29323b; }
+[data-cloth="tan"] { --cloth: #b08a5a; --cloth-hi: #c6a274; --cloth-lo: #7f6039; }
+[data-cloth="calf"] { --cloth: #6b4a33; --cloth-hi: #84603f; --cloth-lo: #432c1c; }
+[data-foil="gold"] { --foil: #e3bd5f; --foil-hi: #fbeeb4; --foil-lo: #b3842a; }
+[data-foil="silver"] { --foil: #e9ecf0; --foil-hi: #ffffff; --foil-lo: #a3acb7; }
+[data-foil="copper"] { --foil: #df9a6c; --foil-hi: #f8d3b6; --foil-lo: #a9622f; }
+[data-foil="ink"] { --foil: #2a211a; --foil-hi: #4d4034; --foil-lo: #120d09; }
+/* A BOOK ARRIVES (reader.ts, "the books, in parts"; Marcos, 4 Dec: "cascade load the covers (have leather bound
+   plain placeholders)"). The page comes with the list of the books and not the books. Until a book's head is in,
+   it lies on the shelf plainly bound: calf, nothing stamped on it, nothing under it. When it comes it is the same
+   book that changes, never another laid over it: the leather crosses over to the book's own cloth (a cloth's three
+   colours are registered as colours so that they can be crossed between) and the stamping, and the place under
+   it, come up. */
+@property --cloth { syntax: "<color>"; inherits: true; initial-value: #7d7468; }
+@property --cloth-hi { syntax: "<color>"; inherits: true; initial-value: #8f867a; }
+@property --cloth-lo { syntax: "<color>"; inherits: true; initial-value: #5c554c; }
+.lib-card.plain .bk-plate, .lib-card.plain .lib-go { opacity: 0; }
+.lib-card.struck:not(.lifted) { transition: transform .5s cubic-bezier(.22, 1, .36, 1), --cloth .7s ease, --cloth-hi .7s ease, --cloth-lo .7s ease; }
+.lib-card.struck .bk-plate, .lib-card.struck .lib-go { transition: opacity .6s ease .2s; }
+/* the book that was open is on its way back (reader.ts, "start"): the page's bare paper is the screen until it is
+   in, so the shelf does not show and go */
+.hb.boot .hb-lib, .hb.boot .hb-dock, .hb.boot .hb-shade { visibility: hidden; }
+.hb.boot .hb-read { pointer-events: none; }
+.lib-card {
+  position: relative; padding: 0 0 18px; cursor: pointer; display: flex; flex-direction: column; color: var(--ink); text-align: left;
+  border: 0; background: none; font: inherit; min-width: 0; transition: transform .5s cubic-bezier(.22, 1, .36, 1);
+}
+.lib-card:active { transform: scale(.975); transition-duration: .12s; }
+/* the shelf changes language: each cover's stamping, and the place under it, dips and comes back in the other */
+.bk-plate, .lib-go { transition: opacity .16s ease; }
+.hb-lib.swap .bk-plate, .hb-lib.swap .lib-go { opacity: 0; }
+/* THE BOOK. A thing in depth, not a picture of one (Marcos, 4 Dec: "a better 3d render of the book. High quality
+   and then put it flat. That way when it opens the animation looks waaay more polished"): two boards 2 px thick,
+   the block of pages between them, 18 px in all (a book this size is about that thick), each face its own plane. On the shelf it lies flat and is seen
+   straight on, its front true and nothing of its pages showing, as a book faced square is (Marcos, 5 Dec: "you
+   cannot see the pages when is presented up front, you were forcing the perspective. I don't need to see pages"):
+   its depth is in its light and its shadow, and shows when it is turned. When it is opened the same parts are
+   carried into the reader and seen in perspective (reader.ts, "a book opens").
+   It is bound at the top, as a notepad is, so it opens upward the way its pages turn. */
+.bk, .bk-lid { --T: 18px; --b: 2px; --q: 2.5px; --pg: calc(var(--T) - 2 * var(--b)); }
+.bk { position: relative; aspect-ratio: 2 / 3; transform-style: preserve-3d; }
+/* ONE LIGHT (Marcos, 5 Dec: "The books have been constructed to look 3d and you can tell"). The light is at the
+   upper left and above, the same that the cover is painted under (lib/hunny/cover.ts). So the two sides of the
+   book that are seen, its right and its foot, are turned from it: the leaves there are paper in shade, deepest
+   under the board that overhangs them and again where they meet the board they lie on, and the boards' edges are
+   the cloth's dark side. The shadow lies to the lower right, tight where the book touches the shelf and soft
+   beyond (and under the book itself, where the back board's rounded corner leaves a gap). The boards stand out
+   past the leaves all round (--q), as a bound book's do. */
+.bk-sh { position: absolute; inset: 0; border-radius: 3px 3px 5px 5px; transform: translateZ(calc(-1 * var(--T))); background: rgba(0, 0, 0, .6); box-shadow: 0 0 1.5px rgba(0, 0, 0, .7), 1px 1.5px 2.5px rgba(0, 0, 0, .55), 4px 7px 10px rgba(0, 0, 0, .36), 9px 16px 28px rgba(0, 0, 0, .3); transition: opacity .3s ease; }
+.bk.up .bk-sh { opacity: 0; }
+/* the two halves, each the size of a board: the body (back board and pages) and the leaf (front board), which swings */
+.bk-body, .bk-leaf { position: absolute; inset: 0; transform-style: preserve-3d; }
+.bk-lid > .bk-body, .bk-lid > .bk-leaf { inset: 0; }
+.bk-leaf { transform-origin: 50% 0; will-change: transform; }
+.bk-body > i, .bk-leaf > i { position: absolute; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+/* the back board: its inside face (the ledge the pages leave, in their shade while the book lies shut and in the
+   light once it is in the hand: --up), and its two edges that can be seen */
+.bk-back { inset: 0; border-radius: 2px 2px 3px 3px; transform: translateZ(calc(var(--b) - var(--T))); background: linear-gradient(rgba(0, 0, 0, calc(.5 - var(--up, 0) * .5)), rgba(0, 0, 0, calc(.5 - var(--up, 0) * .5))), linear-gradient(140deg, var(--cloth), var(--cloth-lo) 70%); box-shadow: inset 0 0 0 .5px rgba(0, 0, 0, .3), 0 calc(var(--up, 0) * 26px) calc(var(--up, 0) * 34px) rgba(0, 0, 0, calc(var(--up, 0) * .5)); }
+.bk-back-r { left: 100%; top: 1px; bottom: 1.5px; width: var(--b); transform-origin: 0 50%; transform: translateZ(calc(var(--b) - var(--T))) rotateY(90deg); background: linear-gradient(rgba(0, 0, 0, .46), rgba(0, 0, 0, .46)), var(--cloth-lo); }
+.bk-back-b { top: 100%; left: 1px; right: 1.5px; height: var(--b); transform-origin: 50% 0; transform: translateZ(calc(var(--b) - var(--T))) rotateX(-90deg); background: linear-gradient(rgba(0, 0, 0, .58), rgba(0, 0, 0, .58)), var(--cloth-lo); }
+/* the pages: the block's three open sides and the top leaf. A side is paper in shade (--edge-dim, --edge-deep),
+   the leaves ruled on it unevenly, as a block of leaves is (--leaves: a noise that runs one way, drawn once); at
+   the head the binding's cloth comes round the block. The foot is turned further from the light than the fore-edge,
+   so it is the darker of the two; it runs a hair past the corner so no seam opens between them. */
+.bk-pg-r, .bk-pg-l { top: 0; bottom: var(--q); width: var(--pg); }
+.bk-pg-r { left: calc(100% - var(--q)); transform-origin: 0 50%; transform: translateZ(calc(-1 * var(--b))) rotateY(90deg); background:
+  linear-gradient(to bottom, var(--cloth-lo) 0 3.5px, rgba(0, 0, 0, .34) 3.5px, transparent 8px),
+  var(--leaves-x) 0 0 / 100% 100%,
+  linear-gradient(to right, var(--edge-deep), var(--edge-dim) 42%, var(--edge-dim) 74%, var(--edge-deep)); }
+.bk-pg-l { right: calc(100% - var(--q)); transform-origin: 100% 50%; transform: translateZ(calc(-1 * var(--b))) rotateY(-90deg); background:
+  linear-gradient(to bottom, var(--cloth) 0 3.5px, rgba(0, 0, 0, .2) 3.5px, transparent 8px),
+  var(--leaves-x) 0 0 / 100% 100%,
+  linear-gradient(to left, var(--edge-lo), var(--edge) 42%, var(--edge) 74%, var(--edge-lo)); }
+.bk-pg-b { top: calc(100% - var(--q)); left: var(--q); right: calc(var(--q) - .6px); height: var(--pg); transform-origin: 50% 0; transform: translateZ(calc(-1 * var(--b))) rotateX(-90deg); background:
+  linear-gradient(rgba(0, 0, 0, calc(.24 - var(--up, 0) * .24)), rgba(0, 0, 0, calc(.24 - var(--up, 0) * .24))),
+  var(--leaves-y) 0 0 / 100% 100%,
+  linear-gradient(to bottom, var(--edge-deep), var(--edge-dim) 42%, var(--edge-dim) 74%, var(--edge-deep)); }
+.bk-pg-t { inset: 0 var(--q) var(--q); transform: translateZ(calc(-1 * var(--b))); background: var(--edge); }
+.lib-card, .hb-lift {
+  --leaves-x: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='240' preserveAspectRatio='none' viewBox='0 0 14 120'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95 .012' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .16  0 0 0 0 .1  0 0 0 0 .03  0 0 0 1.5 -.5'/%3E%3C/filter%3E%3Crect width='14' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+  --leaves-y: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='28' preserveAspectRatio='none' viewBox='0 0 120 14'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .95' numOctaves='2' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 .16  0 0 0 0 .1  0 0 0 0 .03  0 0 0 1.5 -.5'/%3E%3C/filter%3E%3Crect width='120' height='14' filter='url(%23n)'/%3E%3C/svg%3E"); }
+/* the front board: its cloth face, its edges, and the paper pasted inside it */
+/* its edges are the cloth's dark side, turned from the light; the left one, seen only in the hand, is lit */
+.bk-bd-r, .bk-bd-l { top: 1.5px; bottom: 3px; width: var(--b); }
+.bk-bd-r { left: 100%; transform-origin: 0 50%; transform: rotateY(90deg); background: linear-gradient(to right, var(--cloth-lo), color-mix(in srgb, var(--cloth-lo) 66%, #000)); }
+.bk-bd-l { right: 100%; transform-origin: 100% 50%; transform: rotateY(-90deg); background: linear-gradient(to left, var(--cloth-hi), var(--cloth)); }
+.bk-bd-b { top: 100%; left: 1.5px; right: 3px; height: var(--b); transform-origin: 50% 0; transform: rotateX(-90deg); background: linear-gradient(to bottom, var(--cloth-lo), color-mix(in srgb, var(--cloth-lo) 56%, #000)); }
+.bk-cover { position: absolute; inset: 0; border-radius: 2px 2px 4px 4px; overflow: hidden; display: flex; container-type: inline-size; backface-visibility: hidden; -webkit-backface-visibility: hidden; background:
+  /* the hinge, along the top: the binding's round, then the groove where the board swings */
+  linear-gradient(to bottom, rgba(0, 0, 0, .34), rgba(255, 255, 255, .1) 3.5px, rgba(0, 0, 0, .1) 8px, rgba(0, 0, 0, .34) 10px, rgba(255, 255, 255, .13) 11.5px, transparent 14px),
+  /* the cloth: its slubs (a noise, drawn once), then its weave */
+  var(--slub) 0 0 / 120px 120px,
+  repeating-linear-gradient(0deg, rgba(0, 0, 0, .07) 0 1px, transparent 1px 2px),
+  repeating-linear-gradient(90deg, rgba(255, 255, 255, .05) 0 1px, transparent 1px 2px),
+  /* the light, from the upper left, falling off toward the foot */
+  radial-gradient(120% 90% at 22% 12%, rgba(255, 255, 255, .13), transparent 60%),
+  linear-gradient(140deg, var(--cloth-hi), var(--cloth) 46%, var(--cloth-lo));
+  box-shadow: inset 0 0 0 .5px rgba(0, 0, 0, .25), inset -1px -1px 0 rgba(0, 0, 0, .18), inset 0 1px 0 rgba(255, 255, 255, .16), inset 1px 0 0 rgba(255, 255, 255, .08); }
+.lib-card, .hb-lift { --slub: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7 .16' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .22 -.07'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E"); }
+/* THE COVER, PAINTED (lib/hunny/cover.ts). The cloth above is what a cover wears until its canvas is painted, and
+   where there is no canvas to paint on. The canvas is the cover as one lit surface: the weave, the hinge, the
+   board's edges and the stamping pressed into the cloth. The plate under it is still laid out, since it is what
+   is measured to paint from and what is read aloud, but it is no longer painted. */
+.bk-face { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+.bk-cover.lit { box-shadow: none; }
+.bk-cover.lit > .bk-plate, .lib-card.plain .bk-cover.lit > .bk-plate, .lib-card.struck .bk-cover.lit > .bk-plate { opacity: 0; transition: none; }
+/* the board as it swings: it darkens going edge-on to the light (--th: 0 shut, 1 open flat) */
+.bk-cover::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: #000; opacity: calc(var(--dim, 0) * .5); }
+/* THE STAMPING. A fine edition's cover: a double foil rule well in from the edges, the device small above the
+   title, the title in spaced capitals no larger than it need be, and cloth left bare around all of it (Marcos,
+   4 Dec: "needs more padding and smaller text so it looks like a real limited edition of a classic book") */
+.bk-plate { position: relative; flex: 1; min-width: 0; margin: 12cqi 7cqi 7cqi; padding: 9cqi 8cqi 7cqi; border: 1px solid color-mix(in srgb, var(--foil) 70%, transparent); border-radius: 1px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.bk-plate::before { content: ""; position: absolute; inset: 1.7cqi; border: .5px solid color-mix(in srgb, var(--foil) 46%, transparent); pointer-events: none; }
+.lib-art { display: flex; align-items: center; justify-content: center; height: 30cqi; flex: none; margin-top: 6cqi; }
+.lib-art .ink { height: 100%; width: auto; max-width: 100%; background: linear-gradient(160deg, var(--foil-hi), var(--foil) 45%, var(--foil-lo) 70%, var(--foil-hi)); }
+.lib-title { font: 600 7.7cqi/1.2 var(--display); letter-spacing: .1em; margin: auto 0 0; text-transform: uppercase; padding: 6cqi 0 0 .1em; font-variation-settings: "opsz" 8; text-wrap: balance; overflow-wrap: normal; hyphens: none;
+  color: var(--foil); background: linear-gradient(168deg, var(--foil-hi), var(--foil) 38%, var(--foil-lo) 62%, var(--foil-hi) 88%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 .5px .3px rgba(0, 0, 0, .42)); }
+/* a short rule with a lozenge on it, between the title and what is said under it */
+.lib-orn { flex: none; width: 15cqi; height: 2.4cqi; margin: 4.2cqi 0 0; position: relative; }
+.lib-orn::before { content: ""; position: absolute; left: 0; right: 0; top: calc(50% - .5px); height: 1px; opacity: .75; background: linear-gradient(to right, transparent, var(--foil) 30%, var(--foil) 70%, transparent); }
+.lib-orn::after { content: ""; position: absolute; left: 50%; top: 50%; width: 1.7cqi; height: 1.7cqi; background: var(--foil); transform: translate(-50%, -50%) rotate(45deg); }
+.lib-sub { font: italic 400 4.7cqi/1.3 var(--serif); color: color-mix(in srgb, var(--foil) 88%, transparent); margin: 3.4cqi 0 0; text-wrap: balance; }
+.lib-by { margin: auto 0 0; padding: 5cqi 0 0 .24em; font: 600 3.5cqi/1.2 var(--ui); letter-spacing: .24em; text-transform: uppercase; color: var(--foil); white-space: nowrap; }
+/* under the book: where you are in it */
+.lib-go { display: flex; flex-direction: column; gap: 10px; padding: 18px 0 0; }
+.lib-where { min-width: 0; font: 500 9.5px/1.3 var(--ui); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lib-where b { font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+.lib-prog { display: block; height: 2px; border-radius: 1px; background: var(--line); overflow: hidden; }
+.lib-prog i { display: block; height: 100%; width: 0; border-radius: 1px; background: var(--cloth); transition: width .6s ease; }
+/* THE BOOK, IN DEPTH (lib/hunny/book3d.ts; Marcos, 5 Dec: "For the books let's do a 3d render, honest to god 3d
+   render. Let me move it around."). Once three has come each book is rendered, and its picture lies on its card
+   (.b3), reaching past the book for its shadow and for the book as it turns: it fades in over the painted book, which
+   then goes (still laid out, since its plate is what is measured and read aloud). A book being turned is over its
+   neighbours. In flight its painted parts are carried unseen and it is drawn about the page (.b3-fly). The lab's
+   turntable is a sheet over the frame in the shelf's own ground. */
+.b3 { position: absolute; left: 0; top: 0; pointer-events: none; opacity: 0; transition: opacity .35s ease; }
+.lib-card.b3on > .b3 { opacity: 1; }
+.lib-card.b3on > .bk { opacity: 0; transition: opacity 0s .35s; }
+.lib-card.b3turn { z-index: 4; }
+.hb-lift.b3fly > .bk-lid { opacity: 0; }
+.b3-fly { position: absolute; left: 0; top: 0; pointer-events: none; }
+.b3-table { position: absolute; inset: 0; z-index: 30; touch-action: none; cursor: grab; }
+.b3-table::before { content: ""; position: absolute; inset: 0; background: var(--lib-bg); opacity: calc(var(--e, 0) * .92); }
+.b3-table canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* Bookish, when the device cannot draw in depth */
+.b3-none { position: absolute; left: 24px; right: 24px; bottom: 104px; z-index: 31; margin: 0; text-align: center; pointer-events: none; font: 500 10.5px/1.5 var(--ui); letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
+/* a book opening: its parts carried into the reader and seen in depth (reader.ts, "a book opens"). The reader's
+   page is the book's top leaf, so the book is in two layers about it: the body under the page, the board over it */
+.hb-lift { position: absolute; inset: 0; z-index: 4; pointer-events: none; perspective: 1500px; perspective-origin: 50% 45%; }
+.hb-lift.under { z-index: 2; }
+.bk-lid { position: absolute; left: 0; top: 0; transform-origin: 0 0; transform-style: preserve-3d; will-change: transform; }
+/* the board's shadow on the page under it: all of the page while the board is nearly shut, drawn back to the hinge as it rises */
+.bk-cast { position: absolute; inset: 0; transform: translateZ(calc(.4px - var(--b))); pointer-events: none; background: linear-gradient(to bottom, rgba(0, 0, 0, .5), rgba(0, 0, 0, .28) calc(var(--reach, 1) * 55%), transparent calc(var(--reach, 1) * 100%)); opacity: var(--cast, 0); }
+/* the blank leaf over the first page, under the board's shadow, until it goes over the top after the board (reader.ts,
+   "a book opens"). Painted, it turns flat on its hinge; in depth it rolls away from its corner (book3d.ts `curl`) */
+.bk-flyleaf { position: absolute; inset: 0; transform-origin: 50% 0; pointer-events: none; border-radius: 0 0 2px 2px; background: linear-gradient(to bottom, var(--edge-lo), var(--edge) 5%); }
+.bk-flyleaf::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: #000; opacity: calc(var(--dim, 0) * .22); }
+/* the cover's lining: the paper pasted inside the board, a small diaper in the cloth's colour printed on it, the
+   cloth turned in round its edges, darker toward the hinge (its foot, once flipped over the top) */
+.bk-leaf > .bk-in { inset: 0; border-radius: 4px 4px 2px 2px; transform: translateZ(calc(-1 * var(--b))) rotateX(180deg); background:
+  linear-gradient(to top, rgba(0, 0, 0, .3), transparent 16%),
+  radial-gradient(circle, color-mix(in srgb, var(--cloth) 34%, transparent) 0 .7px, transparent 1px) 0 0 / 7px 7px,
+  radial-gradient(circle, color-mix(in srgb, var(--cloth) 34%, transparent) 0 .7px, transparent 1px) 3.5px 3.5px / 7px 7px,
+  var(--edge);
+  box-shadow: inset 0 0 0 3px var(--cloth), inset 0 0 0 3.5px rgba(0, 0, 0, .25); }
+.bk-in::after { content: ""; position: absolute; inset: 0; background: #000; opacity: calc(var(--dim, 0) * .26); }
+.lib-ver { font: 500 10.5px/1 var(--ui); letter-spacing: .1em; color: var(--mute); background: none; border: 0; padding: 10px 8px; margin: -10px 0 -10px 4px; cursor: pointer; font-style: normal; font-variant-numeric: tabular-nums; }
+.lib-ver:active { color: var(--accent); }
+
+/* changes: a sheet inside the frame, 6 px in, its corners drawn from the frame's (28 − 6 = 22) */
+.hb-log { position: absolute; left: 6px; right: 6px; top: 56px; bottom: 6px; z-index: 11; border-radius: 22px; background: var(--surf); box-shadow: 0 0 0 1px var(--line); display: flex; flex-direction: column; overflow: hidden; visibility: hidden; pointer-events: none; will-change: transform; max-width: 620px; margin: 0 auto; }
+.lg-sc { flex: 1; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+.lg-sc::-webkit-scrollbar { display: none; }
+.lg-list { padding: 26px 24px 12px; }
+.lg-h { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 18px; }
+.lg-v { font: 500 10.5px/1 var(--ui); letter-spacing: .14em; color: var(--mute); text-transform: uppercase; }
+.lg-it { display: grid; grid-template-columns: 64px 1fr; gap: 12px; padding: 16px 0; border-top: 1px solid var(--line); }
+.lg-k { font: 600 12px/1.7 var(--ui); font-variant-numeric: tabular-nums; color: var(--accent); }
+.lg-k small { display: block; font: 500 10px/1.4 var(--ui); color: var(--mute); letter-spacing: .02em; }
+.lg-b { display: block; text-align: left; border: 0; background: none; padding: 0; margin: 0; color: var(--ink); cursor: pointer; overflow: hidden; }
+.lg-b:disabled { cursor: default; }
+.lg-out { font: 400 16px/1.5 var(--face); }
+.lg-in { font: italic 400 14.5px/1.5 var(--face); color: var(--mute); display: none; padding-bottom: 10px; opacity: 0; }
+.lg-who { display: block; font: 600 10px/1.6 var(--ui); font-style: normal; letter-spacing: .16em; text-transform: uppercase; }
+.lg-it.open .lg-in { display: block; animation: lg-in .35s ease forwards; }
+.lg-it.open .lg-out::before { content: "Claude"; display: block; font: 600 10px/1.6 var(--ui); letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
+@keyframes lg-in { to { opacity: 1; } }
+.lg-foot { flex: none; padding: 12px; border-top: 1px solid var(--line); }
+.lg-close { width: 100%; height: 44px; border-radius: 22px; border: 0; background: color-mix(in srgb, var(--ink) 7%, transparent); color: var(--ink); font: 600 14px/44px var(--ui); cursor: pointer; }
+.lg-close:active { transform: scale(.98); }
+/* the shelf's last line sits at the foot of the screen when the books leave room: it takes what height is left above it */
+.lib-note { margin: auto 0 0; padding: 20px 20px 8px; font: italic 400 13px/1.5 var(--face); color: var(--mute); }
+
+/* ---------- the page ---------- */
+.hb-scroll { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y; scrollbar-width: none; }
+.hb-page { position: relative; box-sizing: border-box; max-width: calc(34em + 84px); margin: 0 auto; padding: 84px 42px 150px; font-family: var(--face); font-size: var(--fs); line-height: var(--lh); color: var(--ink); will-change: transform, opacity; }
+.hb-page.swap { transition: opacity .16s ease, filter .16s ease; opacity: .12; filter: blur(1.5px); }
+/* a chapter opens ranged left: its kicker in small capitals, its title in the book's colour, then the words */
+.pg-head { margin: 0 0 1.7em; }
+.pg-kicker { font: 500 .66em/1 var(--face); letter-spacing: .2em; text-transform: uppercase; color: var(--ink); margin: 0 0 1.4em; }
+.pg-title { font: 500 1.7em/1.08 var(--display); text-transform: uppercase; color: var(--accent); margin: 0; max-width: 12em; text-wrap: balance; letter-spacing: .008em; font-variation-settings: "opsz" 9; }
+/* a book's front pages (reader.ts, buildFront): each a leaf the height of a page of words */
+.leaf { box-sizing: border-box; min-height: var(--page-h, 70vh); display: flex; flex-direction: column; align-items: center; text-align: center; }
+.leaf + .leaf { margin-top: 72px; }
+.leaf.half { justify-content: center; padding-bottom: 22%; }
+.lf-half { font: 500 .74em/1.5 var(--face); letter-spacing: .3em; text-transform: uppercase; text-wrap: balance; }
+.leaf.tp { justify-content: space-between; padding: 14% 0 5%; }
+.lf-title { font-size: 2.15em; max-width: 9em; margin: 0 auto; font-variation-settings: "opsz" 11; }
+.lf-sub { font: italic 400 1.05em/1.35 var(--face); margin: 1.1em 0 0; text-wrap: balance; }
+.lf-by { font: 500 .74em/1.5 var(--face); letter-spacing: .2em; text-transform: uppercase; margin: 3.2em 0 0; }
+.lf-by small { display: block; font: italic 400 1.15em/1.5 var(--face); letter-spacing: 0; text-transform: none; color: var(--mute); margin-bottom: .5em; }
+.lf-imp b { display: block; font: 500 .74em/1.5 var(--face); letter-spacing: .24em; text-transform: uppercase; }
+.lf-imp span { display: block; margin-top: .5em; font: 500 .66em/1.5 var(--face); letter-spacing: .24em; text-transform: uppercase; color: var(--mute); }
+.leaf.imp { justify-content: flex-end; padding-bottom: 8%; font-size: .78em; line-height: 1.6; color: var(--mute); }
+.leaf.imp p { margin: 0 0 1.1em; max-width: 22em; text-wrap: balance; }
+.leaf.ded { justify-content: center; padding-bottom: 12%; }
+.lf-ded { font: 500 .7em/2.1 var(--face); letter-spacing: .16em; text-transform: uppercase; }
+.lf-ded b { display: block; font-weight: 500; margin-bottom: 1.2em; }
+.lf-ded span { display: block; }
+.leaf.toc { align-items: stretch; text-align: left; min-height: 0; }
+.lf-h { font: 500 .74em/1.5 var(--face); letter-spacing: .3em; text-transform: uppercase; text-align: center; margin: 0; padding: 0 0 2.2em; }
+.lf-g { font: 500 .62em/1.5 var(--face); letter-spacing: .24em; text-transform: uppercase; color: var(--mute); text-align: center; padding: 2.2em 0 .8em; }
+.lf-row { display: flex; align-items: baseline; gap: 14px; width: 100%; padding: .62em 0; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; line-height: 1.3; text-align: left; cursor: pointer; }
+.lf-row .tt { flex: 1; min-width: 0; text-wrap: balance; }
+.lf-row .tt small { display: block; font: 500 .62em/1.6 var(--face); letter-spacing: .2em; text-transform: uppercase; color: var(--mute); }
+.lf-row .n { flex: none; font-variant-numeric: tabular-nums; color: var(--mute); font-size: .86em; }
+.lf-row:active { color: var(--accent); }
+.pg-lead { font: 600 1em/1.45 var(--face); margin: 1.15em 0 0; text-wrap: pretty; }
+.pg-text p { margin: 0; text-indent: 1.3em; hyphens: auto; -webkit-hyphens: auto; text-align: left; }
+.pg-text p.first, .pg-text .hr + p, .pg-text .h + p, .pg-text .ill + p, .pg-text .v + p, .pg-text .q + p, .pg-text .n + p { text-indent: 0; }
+.pg-text p.first::first-letter { float: left; font-family: var(--display); font-size: 3.55em; line-height: .86; padding: .04em .09em 0 0; color: var(--accent); font-variation-settings: "opsz" 20; }
+.pg-text .v { margin: 1em 0 1em 1.4em; font-style: italic; line-height: 1.5; }
+.pg-text .q { margin: 1.2em 0; text-align: center; font: 600 .74em/1.6 var(--ui); letter-spacing: .14em; text-transform: uppercase; }
+.pg-text .q strong { font-weight: 600; }
+.pg-text .n { margin: 1.4em 0; text-align: center; font-style: italic; color: var(--mute); }
+.pg-text .h { margin: 2.4em 0 1.1em; text-align: center; font: 400 1.22em/1.25 var(--display); font-variation-settings: "opsz" 9; text-wrap: balance; }
+.pg-text .hr { height: 1.6em; margin: 1.2em 0; display: flex; justify-content: center; align-items: center; gap: .9em; }
+.pg-text .hr i { width: 3px; height: 3px; border-radius: 50%; background: var(--mute); }
+/* a chapter whose words are on their way (reader.ts, `buildUnit`): the three dots that part two scenes, breathing
+   one after another where its first words will begin; or, when the words could not be fetched, a line that says so.
+   Either keeps the room of the chapter's first lines (reader.ts measures it; this height is for when it cannot) */
+.pg-text .hr.wait { justify-content: flex-start; align-items: flex-start; box-sizing: border-box; height: auto; min-height: 3.2em; margin: 0; padding-top: .75em; }
+.pg-text .hr.wait i { animation: hb-wait 1.5s ease-in-out infinite; }
+.pg-text .hr.wait i:nth-child(2) { animation-delay: .2s; }
+.pg-text .hr.wait i:nth-child(3) { animation-delay: .4s; }
+@keyframes hb-wait { 0%, 70%, 100% { opacity: .25; } 35% { opacity: 1; } }
+.pg-text .wait-no { min-height: 3.2em; margin: 0; text-align: left; cursor: pointer; }
+.pg-text mark { background: var(--hi); color: inherit; border-radius: 1px; padding: .14em 0; -webkit-box-decoration-break: clone; box-decoration-break: clone; cursor: pointer; transition: background .3s ease; }
+.pg-text mark.fresh { animation: hb-mark .6s ease-out; }
+@keyframes hb-mark { from { background: transparent; } }
+/* A popular quote (lib/hunny/popular.ts): an orange wiggly line under it (Marcos, 3 Dec: "the most common highlights
+   have an orange wiggly underline"). The line is drawn, not the browser's wavy underline, so it is the same wave in
+   every browser and on the page-turn's picture of the page (snap.ts reads these three lengths): two rows of rings,
+   the top halves and the bottom halves, half a wave apart. --pop-p: a wave's length; --pop-a: how far it swings
+   from its middle; --pop-w: the pen; --pop-r: the rings' radius, (p²/16 + a²) / 2a. */
+.pg-text u.pop { text-decoration: none; text-decoration-color: var(--accent); --pop-c: var(--accent); padding-bottom: .16em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+/* the wave itself, along the foot of its box in --pop-c: under a popular quote, and between the shelf's languages */
+.pg-text u.pop, .lib-sh i, .pop-lab i { --pop-p: .44em; --pop-a: .07em; --pop-w: .066em; --pop-r: .121em; --pop-e: .016em;
+  --pop-ring: transparent calc(var(--pop-r) - var(--pop-w) / 2 - var(--pop-e)), var(--pop-c) calc(var(--pop-r) - var(--pop-w) / 2 + var(--pop-e)), var(--pop-c) calc(var(--pop-r) + var(--pop-w) / 2 - var(--pop-e)), transparent calc(var(--pop-r) + var(--pop-w) / 2 + var(--pop-e));
+  background:
+    radial-gradient(circle at 50% calc(var(--pop-w) / 2 + var(--pop-r)), var(--pop-ring)) calc(var(--pop-p) / -4) calc(100% - var(--pop-a) - var(--pop-w) / 2) / var(--pop-p) calc(var(--pop-a) + var(--pop-w) / 2) repeat-x,
+    radial-gradient(circle at 50% calc(var(--pop-a) - var(--pop-r)), var(--pop-ring)) calc(var(--pop-p) / 4) 100% / var(--pop-p) calc(var(--pop-a) + var(--pop-w) / 2) repeat-x; }
+.hb[data-pop="0"] .pg-text u.pop { background: none; }
+.pg-text p.flash { animation: hb-flash 1.6s ease-out; }
+@keyframes hb-flash { 0%, 30% { background: var(--hi); } 100% { background: transparent; } }
+::selection { background: color-mix(in srgb, var(--accent) 28%, transparent); }
+
+/* Shepard's drawings: one element per picture, drawn in the page's own ink through its own outline */
+.ill { position: relative; margin: 1.6em auto; text-align: center; cursor: zoom-in; }
+.ill .box { position: relative; margin: 0 auto; }
+/* a drawing is its outline filled with ink. Until it is in hand (pictures.ts) it has no --src and shows nothing:
+   without one the mask would be no mask at all, and the place a block of ink */
+.ink { display: block; width: 100%; height: 100%; background: var(--ink); -webkit-mask: var(--src, linear-gradient(transparent, transparent)) center / contain no-repeat; mask: var(--src, linear-gradient(transparent, transparent)) center / contain no-repeat; }
+.ink.wait { opacity: 0; }
+.ill .box .ink { position: absolute; inset: 0; }
+.ill.head { margin: 0 auto 2.2em; }
+.ill.map { margin: 0 -14px 2.6em; }
+
+/* the end of a unit: what comes next */
+.pg-end { margin: 4em 0 0; padding: 2.2em 0 0; border-top: 1px solid var(--line); text-align: center; cursor: pointer; }
+.pg-end small { display: block; font: 600 10.5px/1 var(--ui); letter-spacing: .24em; text-transform: uppercase; color: var(--accent); }
+.pg-end b { display: block; font: 400 1.35em/1.2 var(--display); font-variation-settings: "opsz" 9; margin: .7em auto 0; max-width: 14em; text-wrap: balance; font-weight: 400; }
+.pg-end span { display: block; margin-top: .5em; font: italic 400 .85em/1.4 var(--face); color: var(--mute); }
+
+/* past either end: one line of serif, no box round it. It comes in on a spring as the page lifts (reader.ts) and
+   takes the book's colour when letting go will turn the chapter */
+/* the chapter next door, coming over this one as a card (reader.ts, "past either end"). It is the reader's own paper,
+   the size of the reader, moved by its transform; its leading corners are the frame's (harmonics: it runs edge to edge,
+   no gap, so its curve is the frame's own and is lost in it when the card has landed) */
+.hb-card { position: absolute; inset: 0; z-index: 7; visibility: hidden; pointer-events: none; overflow: hidden; overflow: clip; background: var(--grain-img, none) 0 0 / var(--grain-size, 128px) repeat var(--bg); box-shadow: 0 0 0 1px var(--line), 0 0 34px rgba(0, 0, 0, .12); will-change: transform; }
+.hb-card.up { border-radius: var(--frame-r) var(--frame-r) 0 0; }
+.hb-card.down { border-radius: 0 0 var(--frame-r) var(--frame-r); }
+.hb-card .hb-scroll { overflow: hidden; }
+
+/* ---------- the ribbon ---------- */
+/* The ribbon (lib/hunny/ribbon.ts): a strip of cloth in one flat colour, fastened at the top edge where the edge is
+   straight: it starts a pixel past the frame's corner (28), and the page's margin is wide enough to hold it clear of
+   every word (42: 29 + 9 + 4). It is cut into ten short lengths and a foot, each hinged to the one above and turned
+   in depth; the foot has the V cut out of it. Nothing is laid on it: no second part, no shade, no sheen, the same
+   colour on its back (Marcos, 3 Dec: "plain orange good, no showdown good").
+   It begins at the edge and nothing of it is ever above the edge (Marcos, 4 Dec: "on the top the rectangle from where
+   it came overshoot itself"): no cloth past the hinge, nothing waiting up there for the frame to cut off. A length is
+   as tall as what of it has come over the edge (ribbon.ts sets each one's height), so the strip grows out of the edge. */
+.hb-rib { position: absolute; top: 0; right: 29px; width: 9px; height: 48px; z-index: 6; cursor: pointer; perspective: 52px; perspective-origin: 50% 0; visibility: hidden; }
+.hb-rib::after { content: ""; position: absolute; inset: 0 -24px -10px -4px; }
+/* each length laps a px under the one above: two edges that only met would show the paper between them as a hairline
+   whenever they fall between pixels, which is all the time it is moving */
+.rb { position: absolute; left: 0; right: 0; top: calc(100% - 1px); height: 5px; background: var(--accent); transform-origin: 50% 0; transform-style: preserve-3d; }
+.hb-rib > .rb { top: 0; }
+/* the V is drawn, not cut, and in one piece: a clip-path or a mask on a length turned in depth is drawn soft or not at
+   all in Chromium, and a band with two triangles under it shows the line where they meet while the foot is curled.
+   One sweep about the notch's point: the quarter turn that points down the page is left out. The point is 4.5 px up
+   from the foot's end, so while the foot is still coming over the edge only its two tips show. */
+.rb.foot { height: 9px; background: conic-gradient(from 135deg at 50% calc(100% - 4.5px), transparent 90deg, var(--accent) 0); }
+
+/* ---------- snap and pages ---------- */
+.snap-marks { position: absolute; inset: 0; pointer-events: none; }
+.snap-marks i { position: absolute; left: 0; width: 1px; height: 1px; scroll-snap-align: start; scroll-snap-stop: always; }
+.hb[data-mode="snap"] .hb-scroll { scroll-snap-type: y mandatory; }
+/* a rest puts a line 22 px under the top edge; this keeps the foot of the line before it out of that margin */
+.hb[data-mode="snap"] .hb-read::before, .hb[data-mode="snap"] .hb-card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 20px; z-index: 2; pointer-events: none; background: var(--grain-img, none) 0 0 / var(--grain-size, 128px) repeat var(--bg); -webkit-mask-image: linear-gradient(to bottom, #000 10px, transparent); mask-image: linear-gradient(to bottom, #000 10px, transparent); }
+.hb[data-mode="pages"] .hb-scroll { overflow: hidden; touch-action: none; }
+.hb[data-mode="pages"] .hb-page { padding: 56px 42px 120vh; }
+.hb[data-mode="pages"] .pg-end { margin: 0; border-top: 0; padding-top: 20vh; }
+/* how far through the chapter: a short upright line in the page's right margin, low down. Tapped, or when a page is
+   slid sideways, the same element opens leftward into a box with the printed page and the time left (--gk: 0 shut,
+   1 open), and the column stands aside for it (reader.ts, "the gauge opens"). The box's corner is drawn from the
+   frame's: 28 − 8 = 20 */
+.hb-gauge { position: absolute; right: 8px; bottom: 96px; z-index: 6; height: 76px; padding: 0 15px 0 16px; border: 0; margin: 0; background: none; display: flex; align-items: center; justify-content: flex-end; border-radius: 20px; cursor: pointer; color: var(--ink); font: inherit; -webkit-tap-highlight-color: transparent; }
+.hb-gauge::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--surf); box-shadow: 0 0 0 1px var(--line), 0 8px 24px rgba(0, 0, 0, .12); opacity: var(--gk, 0); }
+.gg-bar { position: relative; flex: none; width: 2px; height: 48px; border-radius: 1px; background: var(--line); overflow: hidden; }
+.gg-bar i { position: absolute; left: 0; top: 0; width: 100%; height: 0; border-radius: 1px; background: var(--accent); }
+/* the words keep their place against the line while the box's left edge draws back off them */
+.gg-t { position: relative; flex: none; width: 0; overflow: hidden; opacity: var(--gk, 0); display: flex; justify-content: flex-end; }
+.gg-t > span { flex: none; display: block; width: max-content; padding-right: 14px; text-align: right; white-space: nowrap; }
+.gg-t b { display: block; font: 600 13px/1.2 var(--ui); font-variant-numeric: tabular-nums; }
+.gg-t small { display: block; margin-top: 4px; font: 500 10.5px/1.2 var(--ui); letter-spacing: .03em; color: var(--mute); font-variant-numeric: tabular-nums; }
+.gg-t small:empty, .gg-t em:empty { display: none; }
+/* which way a page turns, on a book's first page: set in two lines, so the box stays narrow */
+.gg-t em { display: block; margin-top: 5px; white-space: pre-line; font: 500 10.5px/1.25 var(--ui); letter-spacing: .02em; }
+/* flap in (lib/hunny/flap.ts): a letter's place is held by the one it lands on; the turning one is drawn over it */
+.fl-w { white-space: nowrap; }
+/* a text cut for FlapEdge: its lines are broken outright (br) where they broke before, and do not wrap again */
+.fl-l { white-space: nowrap; }
+.fl-l .fl > i { font-style: inherit; }
+.fl { position: relative; display: inline-block; overflow-x: clip; }
+.fl > span { visibility: hidden; }
+.fl > i { position: absolute; inset: 0; text-align: center; font-style: normal; }
+/* the turning sheet (lib/hunny/curl.ts): a canvas over the page for the length of a turn, showing the leaving page
+   bent as paper; the page beneath is the real text. It sits under the ribbon and the dock. */
+.pg-curl { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 4; display: none; pointer-events: none; }
+.pg-curl.on { display: block; }
+.pg-probe { position: absolute; width: 0; height: 0; visibility: hidden; pointer-events: none; }
+
+/* ---------- the dock: the bar that grows into every panel ---------- */
+/* It is the frame's, over both screens: the reader's footer and the shelf's are the one element (8 in from the
+   frame, so its corners are the frame's 28 less 8). On the shelf it wears the shelf's colours; while it goes from
+   one screen to the other (.shift, for that moment only) its colours cross over. */
+.hb-dock { position: absolute; left: 8px; right: 8px; bottom: 8px; z-index: 8; border-radius: 20px; background: var(--surf); color: var(--ink); box-shadow: 0 0 0 1px var(--line), 0 10px 34px rgba(0, 0, 0, .10); overflow: hidden; will-change: transform; touch-action: none; max-width: 560px; margin: 0 auto; }
+/* (its hairlines are the wave's blue-grey there: the shelf's own line colour is too near the dock's to mark a cut) */
+.hb-dock[data-at="lib"] { --bg: var(--lib-panel); --ink: var(--lib-ink); --mute: var(--lib-mute); --line: var(--lib-wave); --surf: var(--lib-key); --accent: var(--lib-ink); --ground: var(--lib-bg); color-scheme: dark; }
+.hb-dock.shift { transition: --bg .5s ease, --ink .5s ease, --mute .5s ease, --line .5s ease, --accent .5s ease, --surf .5s ease, --ground .5s ease; }
+.hb-panel { position: relative; height: 0; overflow: hidden; }
+/* a pane hangs from the card's top edge, so as the card closes it goes down into the bar with everything on it, and comes
+   up out of the bar the same way (Marcos, 3 Dec: "the card should sink in with all its elements into the footer") */
+.hb-pane { position: absolute; left: 0; right: 0; top: 0; opacity: 0; pointer-events: none; }
+/* the handle: what to pull to send the card back down */
+.hb-dock { --grab: color-mix(in srgb, var(--ink) 20%, transparent); }
+.hb-pane::before { content: ""; position: absolute; top: 8px; left: 50%; width: 36px; height: 4px; margin-left: -18px; border-radius: 2px; background: var(--grab); }
+.hb-pane.on { pointer-events: auto; }
+.hb-pane .sc { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; touch-action: pan-y; }
+.hb-pane .sc::-webkit-scrollbar { display: none; }
+.hb-cut { height: 1px; margin: 0 18px; background: var(--line); opacity: 0; }
+.hb-bar { display: flex; align-items: center; height: 56px; padding: 0 8px; gap: 2px; }
+.key { position: relative; flex: none; width: 44px; height: 44px; border-radius: 22px; border: 0; background: transparent; color: var(--ink); display: grid; place-items: center; cursor: pointer; padding: 0; transition: background .25s ease, transform .4s cubic-bezier(.3, 1.1, .5, 1); }
+.key:active { transform: scale(.9); transition-duration: .1s; }
+.key.on { background: color-mix(in srgb, var(--ink) 8%, transparent); }
+/* the burger is the book's: on the shelf it folds to nothing and the keys beside it close up on the right; while the
+   dock changes screens (.shift) it does so on the same half second as the colours */
+.key.burger { overflow: hidden; }
+.hb-dock[data-at="lib"] .key.burger { width: 0; margin-left: -2px; opacity: 0; transform: scale(.5); pointer-events: none; }
+.hb-dock.shift .key.burger { transition: width .5s cubic-bezier(.3, 1.1, .5, 1), margin .5s cubic-bezier(.3, 1.1, .5, 1), opacity .3s ease, transform .5s cubic-bezier(.3, 1.1, .5, 1); }
+.key svg { display: block; }
+.bar-mid { flex: 1; min-width: 0; text-align: left; padding: 0 8px 0 12px; cursor: pointer; }
+.bar-t { font: 400 15px/1.2 var(--display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variation-settings: "opsz" 7; }
+.bar-s { font: 500 10px/1.5 var(--ui); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bm-fill { fill: var(--accent); stroke: var(--accent); transition: clip-path .45s cubic-bezier(.22, 1, .36, 1); clip-path: inset(0 0 100% 0); }
+.key.marked .bm-fill, .hb-sel .marked .bm-fill { clip-path: inset(0 0 0 0); }
+
+/* panes */
+.pn { padding: 26px 20px 14px; }
+.pn-h { display: flex; align-items: center; justify-content: space-between; margin: 0 0 14px; min-height: 20px; }
+.pn-h > .pn-t:only-child { margin: 0 auto; }
+.pn-t { font: 600 10.5px/1 var(--ui); letter-spacing: .24em; text-transform: uppercase; color: var(--ink); }
+/* six rows since the popular-quotes switch: 16 between rows and 10 under a label, so the sheet still fits a phone
+   with Safari's bars up without scrolling */
+.pn-row { margin: 0 0 16px; }
+.pn-row:last-child { margin-bottom: 6px; }
+.pn-lab { font: 500 10px/1 var(--ui); letter-spacing: .18em; text-transform: uppercase; color: var(--mute); margin: 0 0 10px; }
+
+.size { display: flex; align-items: center; gap: 14px; }
+.size .a1 { font: 400 15px/1 var(--face); }
+.size .a2 { font: 400 27px/1 var(--face); }
+.slider { position: relative; flex: 1; height: 36px; touch-action: none; cursor: pointer; }
+.slider .tr { position: absolute; left: 0; right: 0; top: 17px; height: 2px; border-radius: 1px; background: var(--line); }
+.slider .fl { position: absolute; left: 0; top: 17px; height: 2px; border-radius: 1px; background: var(--accent); }
+.slider .th { position: absolute; top: 6px; width: 24px; height: 24px; margin-left: -12px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--surf); }
+
+.faces { display: grid; grid-template-columns: repeat(4, 1fr); position: relative; }
+.face { border: 0; background: none; color: var(--ink); padding: 2px 0 4px; cursor: pointer; transition: color .3s ease; }
+.face b { display: block; font-size: 26px; line-height: 1.1; font-weight: 400; }
+.face small { display: block; margin-top: 6px; font: 500 10px/1 var(--ui); letter-spacing: .06em; color: var(--mute); transition: color .3s ease; }
+.face.on, .face.on small { color: var(--accent); }
+
+.seg { position: relative; display: flex; height: 40px; border-radius: 20px; background: color-mix(in srgb, var(--ink) 6%, transparent); padding: 3px; box-sizing: border-box; }
+.seg button { position: relative; z-index: 1; flex: 1; border: 0; background: none; color: var(--mute); font: 500 13px/34px var(--ui); cursor: pointer; transition: color .25s ease; display: flex; align-items: center; justify-content: center; gap: 6px; }
+.seg button.on { color: var(--ink); }
+.seg .pill { position: absolute; top: 3px; bottom: 3px; border-radius: 17px; background: var(--surf); box-shadow: 0 1px 3px rgba(0, 0, 0, .1), 0 0 0 1px var(--line); }
+
+/* a switch (popular quotes): the knob's corner is the track's drawn in by the rim, 15 - 3 = 12, and it runs
+   48 - 24 - 2 x 3 = 18 px (reader.ts, switcher) */
+.pn-row.onoff { display: flex; align-items: center; justify-content: space-between; }
+.pn-row.onoff .pn-lab { margin: 0; }
+/* a short choice beside its name (spacing, language): the keys only as wide as what they say */
+.pn-row.side { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.pn-row.side .pn-lab { margin: 0; }
+.pn-row.side .seg { flex: none; }
+.pn-row.side .seg button { flex: none; padding: 0 18px; }
+.tog { position: relative; flex: none; width: 48px; height: 30px; border: 0; border-radius: 15px; padding: 0; cursor: pointer; background: color-mix(in srgb, var(--ink) 14%, transparent); transition: background .25s ease; }
+/* its touch area, 44 px tall: more above than below, where the sheet ends */
+.tog::after { content: ""; position: absolute; inset: -10px -6px -4px; }
+.tog.on { background: var(--accent); }
+.tog.pop.on { background: var(--honey); }
+/* the setting's name underlined with the wave it switches, drawn at a page's size, from its first letter to its last */
+.pop-lab { position: relative; display: inline-block; }
+.pop-lab i { position: absolute; left: 0; right: .18em; top: calc(100% + 3px); font-size: 17px; height: calc(2 * var(--pop-a) + var(--pop-w)); --pop-c: var(--honey); }
+.tog i { position: absolute; left: 3px; top: 3px; width: 24px; height: 24px; border-radius: 12px; background: var(--knob); box-shadow: 0 1px 3px var(--knob-shade); }
+
+.themes { display: flex; justify-content: space-between; padding: 0 6px; }
+.sw { position: relative; width: 56px; height: 56px; border: 0; border-radius: 50%; padding: 0; cursor: pointer; background: none; }
+.sw i { position: absolute; inset: 7px; border-radius: 50%; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 16%, transparent); }
+.sw[data-t="paper"] i { background: var(--sw-paper); }
+.sw[data-t="hunny"] i { background: var(--sw-hunny); }
+.sw[data-t="wood"] i { background: var(--sw-wood); }
+.sw[data-t="night"] i { background: var(--sw-night); }
+.sw .ring { position: absolute; inset: 0; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--accent); transform: scale(.7); opacity: 0; transition: transform .5s cubic-bezier(.3, 1.1, .5, 1), opacity .25s ease; }
+.sw.on .ring { transform: scale(1); opacity: 1; }
+
+/* contents */
+.toc-book { font: 400 20px/1.15 var(--display); font-variation-settings: "opsz" 8; }
+/* the way back to the shelf: the cottage alone, a 44 px target that takes no more room in its row than the icon */
+.lnk { border: 0; background: none; color: var(--accent); width: 44px; height: 44px; margin: -12px -11px -12px 0; padding: 0; cursor: pointer; display: grid; place-items: center; }
+.toc { margin: 16px -20px 0; padding: 0 0 8px; }
+.toc-g { padding: 18px 20px 6px; font: 600 10px/1 var(--ui); letter-spacing: .24em; text-transform: uppercase; color: var(--accent); }
+/* border-box: a row that is a div (a kept one) is as wide as its list, not 40 px wider with its last key cut off */
+.row { box-sizing: border-box; display: flex; align-items: center; gap: 14px; width: 100%; border: 0; background: none; text-align: left; color: var(--ink); padding: 11px 20px; cursor: pointer; font: inherit; }
+.row:active { background: color-mix(in srgb, var(--ink) 5%, transparent); }
+.row .k { width: 30px; flex: none; font: 500 11px/1 var(--ui); letter-spacing: .06em; color: var(--mute); font-variant-numeric: tabular-nums; }
+.row .k.rib { color: var(--accent); }
+.row .tt { flex: 1; min-width: 0; font: 400 16px/1.3 var(--face); }
+.row .tt small { display: block; font: italic 400 13px/1.4 var(--face); color: var(--mute); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row.now .tt { color: var(--accent); }
+.row .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex: none; }
+/* a kept row (a bookmark, a highlight): slid left, its keys come in at its right edge and the words standing there
+   turn to blank (reader.ts, keptRow). It is not selected by a held finger: that copies it. */
+.row.kept { position: relative; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: pan-y; }
+.row.kept.held { background: color-mix(in srgb, var(--ink) 8%, transparent); }
+.row .acts { position: absolute; right: 14px; top: 0; bottom: 0; display: flex; align-items: center; gap: 6px; visibility: hidden; }
+.row .act { flex: none; width: 40px; height: 40px; border-radius: 20px; border: 0; padding: 0; background: color-mix(in srgb, var(--ink) 7%, transparent); color: var(--ink); display: grid; place-items: center; cursor: pointer; opacity: 0; }
+.row .act:active { background: color-mix(in srgb, var(--ink) 14%, transparent); }
+.row:not(.open) .act { pointer-events: none; }
+.row.q .tt { border-left: 2px solid var(--accent); padding-left: 12px; font-style: italic; }
+.empty { padding: 26px 24px 30px; text-align: center; font: italic 400 15px/1.5 var(--face); color: var(--mute); }
+.empty svg { display: block; margin: 0 auto 12px; color: var(--accent); }
+
+/* quote */
+.qt-img { display: block; width: 100%; border-radius: 12px; background: #000; margin: 0 0 16px; -webkit-touch-callout: default; }
+.qt-acts { display: flex; gap: 8px; margin-top: 14px; }
+.btn { flex: 1; height: 44px; border-radius: 22px; border: 0; font: 600 14px/44px var(--ui); cursor: pointer; background: color-mix(in srgb, var(--ink) 7%, transparent); color: var(--ink); transition: transform .4s cubic-bezier(.3, 1.1, .5, 1); }
+.btn:active { transform: scale(.96); transition-duration: .1s; }
+.btn.pri { background: var(--ink); color: var(--bg); }
+.qt-hint { margin: 10px 0 0; text-align: center; font: italic 400 13px/1.4 var(--face); color: var(--mute); min-height: 1.4em; }
+
+/* what to do with the words in hand: a small bar of keys under them, no words on it. 14 px corners, 4 px in, keys 10. */
+.hb-sel { position: absolute; z-index: 9; display: flex; gap: 2px; padding: 4px; border-radius: 14px; background: var(--surf); color: var(--ink); box-shadow: 0 0 0 1px var(--line), 0 8px 24px rgba(0, 0, 0, .14); transform-origin: 50% 0; opacity: 0; pointer-events: none; }
+.hb-sel.on { pointer-events: auto; }
+.hb-sel button { width: 50px; height: 38px; padding: 0; border: 0; border-radius: 10px; background: none; color: inherit; display: grid; place-items: center; cursor: pointer; }
+.hb-sel button:active { background: color-mix(in srgb, var(--ink) 9%, transparent); }
+/* the words a card can carry at its left (a popular quote's: "Popular highlight"), level with its keys */
+.hb-sel .tag { padding: 0 4px 0 12px; font: 500 13px/38px var(--ui); letter-spacing: .01em; white-space: nowrap; }
+
+/* pictures in flight and open */
+.hb-fly { position: absolute; inset: 0; z-index: 12; background: var(--bg); opacity: 0; pointer-events: none; touch-action: none; }
+.hb-fly.on { pointer-events: auto; }
+.hb-fly .ink { position: absolute; transform-origin: 0 0; will-change: transform; }
+.fly-cap { position: absolute; left: 0; right: 0; bottom: 22px; text-align: center; font: 500 10.5px/1.4 var(--ui); letter-spacing: .18em; text-transform: uppercase; color: var(--mute); pointer-events: none; }
+
+.hb-toast { position: absolute; left: 50%; top: 18px; z-index: 13; transform: translate(-50%, -80px); padding: 0 16px; height: 36px; border-radius: 18px; background: var(--ink); color: var(--bg); font: 500 12.5px/36px var(--ui); white-space: nowrap; pointer-events: none; }
+
+@media (min-width: 700px) {
+  .hb-page { padding-top: 110px; }
+  .lib-shelf { gap: 6px 40px; padding: 0 60px; }
+  .lib-top, .lib-sh { padding-left: 60px; padding-right: 60px; }
+  .lib-new { margin-left: 60px; margin-right: 60px; }
+  .lib-where { font-size: 10.5px; }
+}
+@media (prefers-reduced-motion: reduce) { .hb * { transition-duration: 0s !important; animation: none !important; } }

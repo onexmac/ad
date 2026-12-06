@@ -35,6 +35,8 @@ export function AbSwitch({ current, hidden = false, tone = "light" }: { current:
           <Link
             key={v.id}
             href={v.href}
+            // Switching is rare: neither version is fetched ahead (each brings its own edition's data, 1.2.6).
+            prefetch={false}
             onClick={() => haptic.select()}
             aria-current={active ? "page" : undefined}
             aria-label={`Versión ${v.id.toUpperCase()}`}

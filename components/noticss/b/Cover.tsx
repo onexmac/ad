@@ -1,11 +1,13 @@
 "use client";
 
-import { useLayoutEffect, useRef } from "react";
+import { photoAt } from "@/lib/noticss/photo";
+import { useLayoutEffect, useRef, type ReactNode } from "react";
 import { motion, type MotionValue } from "motion/react";
-import { slotName, type Edition } from "@/data/noticss/types";
-import { dayMonth, longDate, weekday } from "@/lib/noticss/format";
+import type { Edition } from "@/data/noticss/types";
+import { dayMonth, longDate } from "@/lib/noticss/format";
 import { RainStrip } from "../Figures";
 import { EditionPicker } from "./EditionPicker";
+import type { EntryRef } from "@/lib/noticss/editions";
 import { ShotGround, useShot } from "./Shot";
 import { Masthead } from "../Masthead";
 import { Bookmark } from "@/components/updatr/Bookmark";
@@ -27,7 +29,7 @@ export function Cover({
   edition: Edition;
   photoX: MotionValue<number>;
   /** Titulares carries the edition switch. */
-  editions?: Edition[];
+  editions?: EntryRef[];
   onEdition?: (i: number) => void;
 }) {
   const w = edition.weather;
@@ -40,11 +42,7 @@ export function Cover({
           className="absolute inset-x-0 top-[calc(46px+var(--sat))] flex flex-col overflow-hidden px-5"
           style={{ bottom: `calc(${S} * 100% + ${BOTTOM + 40}px + var(--sab))` }}
         >
-          {/* On a short screen this line gives its room to the rain: the edition chip says the same. */}
-          <p className="mono text-paper/80 [@media(max-height:700px)]:hidden">
-            Nº {edition.number} · {weekday(edition.date)}
-            {edition.slot ? ` · ${slotName[edition.slot]}` : ""}
-          </p>
+          {/* One date on the cover (1.3.5): this line. The chip under it says the edition's number and slot. */}
           <h1 className="mt-1 text-[19vw] italic leading-[0.86] tracking-[-0.03em] text-paper min-[520px]:text-[98px] [@media(max-height:620px)]:text-[15vw]" style={{ fontVariationSettings: '"opsz" 72' }}>
             <Masthead />
           </h1>
@@ -165,7 +163,7 @@ function CoverPhoto({ image, photoX, filter }: { image: { src: string; alt: stri
       <ShotGround state={shotState} at="50% 47%" size={0.22} max={104} />
       <motion.img
         ref={shotRef}
-        src={image.src}
+        src={photoAt(image.src, "cover")}
         alt={shotFailed ? "" : image.alt}
         draggable={false}
         onLoad={shotLoad}
@@ -183,7 +181,7 @@ function CoverPhoto({ image, photoX, filter }: { image: { src: string; alt: stri
  * of two words wraps between them ("Buenas / noticias"); either is set a
  * little smaller when a word would not fit its line ("Construcción").
  */
-export function SectionTitle({ name, className }: { name: string; className: string }) {
+export function SectionTitle({ name, className, children }: { name: string; className: string; children?: ReactNode }) {
   const el = useRef<HTMLHeadingElement>(null);
   const one = !/\s/.test(name.trim());
   useLayoutEffect(() => {
@@ -204,7 +202,7 @@ export function SectionTitle({ name, className }: { name: string; className: str
   }, [name, one]);
   return (
     <h2 ref={el} className={`${className} [hyphens:manual] ${one ? "whitespace-nowrap" : "[text-wrap:balance]"}`}>
-      {name}
+      {children ?? name}
     </h2>
   );
 }

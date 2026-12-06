@@ -56,12 +56,29 @@ export function skyOf(slot, gloom) {
 const hhmm = (iso) => (iso ? iso.slice(11, 16) : null);
 const round = (n) => (typeof n === "number" ? Math.round(n) : null);
 
+/**
+ * The forecast, asked up to three times (1.3.5): two morning runs in a row lost
+ * it to one failed request ("fetch failed") and the cover went without weather.
+ */
+async function forecast() {
+  for (let i = 1; ; i++) {
+    try {
+      const res = await fetch(URL, { signal: AbortSignal.timeout(15000) });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return await res.json();
+    } catch (err) {
+      const why = err instanceof Error ? `${err.message}${err.cause instanceof Error ? ` (${err.cause.message})` : ""}` : String(err);
+      if (i >= 3) throw new Error(why);
+      console.warn(`weather: ${why}; again in ${i * 10} s`);
+      await new Promise((r) => setTimeout(r, i * 10_000));
+    }
+  }
+}
+
 /** Today's weather for the edition, or null when the forecast is unreachable. */
 export async function weather(slot) {
   try {
-    const res = await fetch(URL, { signal: AbortSignal.timeout(15000) });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const d = await res.json();
+    const d = await forecast();
     const code = d.current?.weather_code ?? null;
     const [condition, glyph, gloom] = reading(code);
     const cloud = d.current?.cloud_cover ?? null;

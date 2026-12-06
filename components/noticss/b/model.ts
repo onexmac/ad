@@ -1,5 +1,6 @@
 import { animate, motionValue, type MotionValue } from "motion/react";
 import { categoryName, categoryOrder, type Category, type Edition, type Indicator, type Note, type Subject } from "@/data/noticss/types";
+import type { Earlier, EditionRef, PoolItem } from "@/lib/noticss/editions";
 
 /** iOS's deceleration: a fling travels about half a second's worth of its speed. */
 export const GLIDE = { power: 0.5 };
@@ -74,8 +75,8 @@ export const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b
  */
 export type Suggested = { reason: string | null };
 export type Card =
-  | { type: "subject"; id: string; subject: Subject; from?: Edition; suggested?: Suggested; more?: { count: number; section: string } }
-  | { type: "note"; id: string; subject: Subject; note: Note; from?: Edition; suggested?: Suggested }
+  | { type: "subject"; id: string; subject: Subject; from?: EditionRef; suggested?: Suggested; more?: { count: number; section: string } }
+  | { type: "note"; id: string; subject: Subject; note: Note; from?: EditionRef; suggested?: Suggested }
   | { type: "figures"; id: string; indicators: Indicator[] };
 
 export type SectionDef = {
@@ -116,7 +117,7 @@ export function stacksOf(cards: Card[]): Stacks {
 /** Media a card shows at its top: photos today, vertical shorts later. */
 export type Media = { card: number; kind: "image"; src: string; alt: string; kicker: string; title: string; credit: string | null };
 
-const storyCards = (prefix: string, subs: Subject[], from?: Edition, suggested?: Suggested, notes = Infinity) =>
+const storyCards = (prefix: string, subs: Subject[], from?: EditionRef, suggested?: Suggested, notes = Infinity) =>
   subs.flatMap((whole): Card[] => {
     // A suggestion brings its first notes; its page lists only those.
     const s = whole.notes.length > notes ? { ...whole, notes: whole.notes.slice(0, notes) } : whole;
@@ -149,34 +150,29 @@ export type Taste = {
   seen: (s: Subject) => boolean;
 };
 
-type Candidate = { subject: Subject; from?: Edition; score: number; reason: string | null };
+type Candidate = { subject: Subject; from?: EditionRef; score: number; reason: string | null };
 
 /**
  * Every storyline the reader could be shown instead: this edition's pool, then
- * earlier editions' storylines and pools, minus what today already carries.
+ * earlier editions' storylines and pools (the paper's pool, made on the server:
+ * lib/noticss/editions.ts, paperFrom), minus what today already carries.
  * Scored by taste (the chance of a like, a bonus for the unexplored, a touch
  * of the editors' importance), older ones discounted.
  */
-function candidatesOf(ed: Edition, editions: Edition[], taste?: Taste): Candidate[] {
+function candidatesOf(ed: Edition, pool: PoolItem[], taste?: Taste): Candidate[] {
   const today = new Set(ed.subjects.map((s) => s.id));
   const taken = new Set<string>();
   const out: Candidate[] = [];
-  const older = editions.filter((e) => e !== ed && (e.date < ed.date || (e.date === ed.date && e.number < ed.number)));
-  const sources: { list: Subject[]; from?: Edition; age: number }[] = [
-    { list: ed.suggestions, age: 0 },
-    ...older.slice(0, 6).map((e, i) => ({ list: [...e.subjects, ...e.suggestions], from: e, age: i + 1 })),
-  ];
-  for (const { list, from, age } of sources) {
-    for (const s of list) {
-      if (today.has(s.id) || taken.has(s.id)) continue;
-      if (taste?.disliked(s)) continue;
-      taken.add(s.id);
-      const f = taste?.features(s) ?? [];
-      const like = taste ? taste.chance(f) : 0.5;
-      const explore = taste ? 0.22 * taste.novelty(f) : 0;
-      const score = like + explore + 0.04 * s.importance - 0.06 * age - (taste?.seen(s) ? 0.3 : 0);
-      out.push({ subject: s, from, score, reason: taste ? taste.reasonOf(f) : null });
-    }
+  const sources: { subject: Subject; from?: EditionRef; age: number }[] = [...ed.suggestions.map((subject) => ({ subject, age: 0 })), ...pool];
+  for (const { subject: s, from, age } of sources) {
+    if (today.has(s.id) || taken.has(s.id)) continue;
+    if (taste?.disliked(s)) continue;
+    taken.add(s.id);
+    const f = taste?.features(s) ?? [];
+    const like = taste ? taste.chance(f) : 0.5;
+    const explore = taste ? 0.22 * taste.novelty(f) : 0;
+    const score = like + explore + 0.04 * s.importance - 0.06 * age - (taste?.seen(s) ? 0.3 : 0);
+    out.push({ subject: s, from, score, reason: taste ? taste.reasonOf(f) : null });
   }
   return out.sort((a, b) => b.score - a.score);
 }
@@ -220,10 +216,10 @@ function withSuggestions(prefix: string, blocks: Card[][], pool: Candidate[], ta
 
 /**
  * Followed topics, newest follow first: today's version of each storyline
- * when today's edition carries it, else its latest earlier version.
+ * when today's edition carries it, else its latest earlier version (loaded
+ * from the server: `earlier`).
  */
-function followingOf(ed: Edition, editions: Edition[], follows: string[], pool: Candidate[] = []): SectionDef {
-  const older = editions.filter((e) => e.date < ed.date || (e.date === ed.date && e.number < ed.number)).sort((a, b) => b.number - a.number);
+function followingOf(ed: Edition, earlier: Earlier, follows: string[], pool: Candidate[] = []): SectionDef {
   const blocks: Card[][] = [];
   let current = 0;
   let previous = 0;
@@ -234,11 +230,10 @@ function followingOf(ed: Edition, editions: Edition[], follows: string[], pool: 
       blocks.push(storyCards("sig", [now]));
       continue;
     }
-    const before = older.find((e) => e.subjects.some((s) => s.id === id));
-    const s = before?.subjects.find((x) => x.id === id);
-    if (before && s) {
+    const before = earlier[id];
+    if (before) {
       previous++;
-      blocks.push(storyCards(`sig-${before.number}`, [s], before));
+      blocks.push(storyCards(`sig-${before.from.number}`, [before.subject], before.from));
     }
   }
   // Once something is followed, a share of the section is what the reader
@@ -248,8 +243,8 @@ function followingOf(ed: Edition, editions: Edition[], follows: string[], pool: 
   return { id: "siguiendo", name: "Siguiendo", kind: "siguiendo", cards, current, previous };
 }
 
-export function sectionsOf(ed: Edition, editions: Edition[] = [ed], follows: string[] = [], taste?: Taste): SectionDef[] {
-  const pool = candidatesOf(ed, editions, taste);
+export function sectionsOf(ed: Edition, pool: PoolItem[] = [], follows: string[] = [], taste?: Taste, earlier: Earlier = {}): SectionDef[] {
+  const candidates = candidatesOf(ed, pool, taste);
   // Each storyline is suggested in one place only: Titulares takes the best,
   // each section the best of its own lens that Titulares did not take.
   const used = new Set<string>();
@@ -281,7 +276,7 @@ export function sectionsOf(ed: Edition, editions: Edition[] = [ed], follows: str
       ...notes.map((n): Card => ({ type: "note", id: `hoy-${n.id}`, subject: s, note: n })),
     ];
   };
-  const hoyCards = withSuggestions("hoy", front.map(highlight), take(pool), [{ type: "figures", id: "hoy-cifras", indicators: ed.indicators }]);
+  const hoyCards = withSuggestions("hoy", front.map(highlight), take(candidates), [{ type: "figures", id: "hoy-cifras", indicators: ed.indicators }]);
   mark(hoyCards);
   const hoy: SectionDef = { id: "hoy", name: "Titulares", kind: "hoy", cards: hoyCards };
   const cats = categoryOrder
@@ -291,7 +286,7 @@ export function sectionsOf(ed: Edition, editions: Edition[] = [ed], follows: str
         // A lens whose stories all went to the suggestion pool today still
         // gets its section (the paper still ends on Buenas noticias): the best
         // of them, marked as suggested.
-        const good = take(pool).filter((x) => x.subject.category === c).slice(0, FROM_POOL);
+        const good = take(candidates).filter((x) => x.subject.category === c).slice(0, FROM_POOL);
         if (!good.length) return null;
         const cards = good.flatMap((x) => storyCards(`${c}-sug${x.from ? `-${x.from.number}` : ""}`, [x.subject], x.from, { reason: x.reason }));
         mark(cards);
@@ -306,8 +301,8 @@ export function sectionsOf(ed: Edition, editions: Edition[] = [ed], follows: str
         })
         .filter((b) => b.length);
       if (!blocks.length) return null;
-      const own = take(pool).filter((x) => x.subject.category === c);
-      const cards = withSuggestions(c, blocks, own.length ? own : pool.filter((x) => x.subject.category === c));
+      const own = take(candidates).filter((x) => x.subject.category === c);
+      const cards = withSuggestions(c, blocks, own.length ? own : candidates.filter((x) => x.subject.category === c));
       mark(cards);
       const lead = all.find((s) => !onFront.has(s.id) && s.image) ?? all.find((s) => s.image) ?? all[0];
       return { id: c, name: categoryName[c], kind: c, lead, cards };
@@ -315,7 +310,7 @@ export function sectionsOf(ed: Edition, editions: Edition[] = [ed], follows: str
     .filter(Boolean) as SectionDef[];
   // Buenas noticias closes the paper, after Siguiendo.
   const good = cats.filter((c) => c.kind === "buenas");
-  return [hoy, ...cats.filter((c) => c.kind !== "buenas"), followingOf(ed, editions, follows, take(pool)), ...good];
+  return [hoy, ...cats.filter((c) => c.kind !== "buenas"), followingOf(ed, earlier, follows, take(candidates)), ...good];
 }
 
 export function mediaOf(section: SectionDef): Media[] {

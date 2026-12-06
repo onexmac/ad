@@ -20,13 +20,23 @@ on:
       photos:
         description: "yes: no new edition; find photos for whatever the editions already published lack"
         required: false
+      publish:
+        description: "yes: no new edition; send every edition on disk to the store (the first time, or to mend it)"
+        required: false
+      report:
+        description: "yes: no new edition; print what the app reported (pages the browser ended, errors)"
+        required: false
 
 concurrency:
   group: noticss-edition
   cancel-in-progress: false
 
+# id-token: the run may ask GitHub for a signed token naming it, which is
+# how the portal knows a publish comes from this workflow on main
+# (lib/noticss/oidc.ts). No key is kept anywhere for it.
 permissions:
   contents: write
+  id-token: write
 
 jobs:
   edition:
@@ -57,7 +67,11 @@ jobs:
           # (a morning run starting after noon is still the morning edition).
           SCHEDULE: ${{ github.event.schedule }}
           PHOTOS: ${{ inputs.photos }}
+          PUBLISH: ${{ inputs.publish }}
+          REPORT: ${{ inputs.report }}
         run: |
+          if [ "$REPORT" = "yes" ]; then node scripts/noticss/report.mjs; exit 0; fi
+          if [ "$PUBLISH" = "yes" ]; then exit 0; fi
           if [ "$PHOTOS" = "yes" ]; then
             node scripts/noticss/edition.mjs --photos
             exit 0
@@ -85,16 +99,43 @@ jobs:
         if: steps.diff.outputs.changed == 'true'
         run: npx next build
 
-      - name: Publish
+      # Live without a deploy (1.2.8): the editions go to the store (Upstash,
+      # through the portal), which marks the pages out of date at once. If the
+      # store does not take them, the commit below asks Vercel to build
+      # (`[deploy]`), and the edition reaches readers the old way.
+      - name: Send to the store
+        id: store
+        if: steps.diff.outputs.changed == 'true' || inputs.publish == 'yes'
+        env:
+          PUBLISH: ${{ inputs.publish }}
+        run: |
+          if [ "$PUBLISH" = "yes" ]; then
+            set -- --all
+          else
+            set -- $(git diff --cached --name-only -- 'data/noticss/*.json')
+          fi
+          if node scripts/noticss/publish.mjs "$@"; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            [ "$PUBLISH" != "yes" ]
+          fi
+
+      # In git, the editions are the archive (and the fallback). A commit that
+      # touches only data/noticss does not deploy (scripts/vercel-ignore.sh),
+      # unless the store failed.
+      - name: Commit
         if: steps.diff.outputs.changed == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           name=$(git diff --cached --name-only -- 'data/noticss/*.json' | head -1 | xargs -r basename -s .json)
+          deploy=""
+          if [ "${{ steps.store.outputs.ok }}" != "true" ]; then deploy=" [deploy]"; fi
           if [ "${{ inputs.photos }}" = "yes" ]; then
-            git commit -q -m "Noticss: photos for the editions already published"
+            git commit -q -m "Noticss: photos for the editions already published$deploy"
           else
-            git commit -q -m "Noticss: edition ${name:-update}"
+            git commit -q -m "Noticss: edition ${name:-update}$deploy"
           fi
           for i in 1 2 3; do
             git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0

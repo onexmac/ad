@@ -6,23 +6,22 @@
  *   node scripts/noticss/edition.mjs --from b.json   use a brief written elsewhere (same shape as the model's)
  *   node scripts/noticss/edition.mjs --manifest      only rebuild the list the app loads
  *   node scripts/noticss/edition.mjs --photos        searched photos for whatever the editions carried still lacks
+ *   node scripts/noticss/edition.mjs --shrink        WordPress originals swapped for their smaller renditions
  *
  * Options: --slot manana|tarde (default: by the hour in Costa Rica), --date YYYY-MM-DD.
  *
- * Steps: the brief (the model, or --from) → tidy → photos → the sky → number
+ * Steps: what readers lean toward (taste.mjs, for the suggestions) → the brief (the model, or --from) → tidy → photos → the sky → number
  * → data/noticss/<date>-<slot>.json, checked against the schema → the
  * manifest (data/noticss/index.ts), which lists the newest editions for the app.
  * Run twice a day by .github/workflows/noticss.yml.
  */
 import fs from "node:fs/promises";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 import { Brief, Edition, INDICATORS, SLOTS, tidy } from "./schema.mjs";
 import { attachShots, fillMissing } from "./shots.mjs";
 import { weather } from "./weather.mjs";
+import { DATA, onDisk } from "./disk.mjs";
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-const DATA = path.join(ROOT, "data/noticss");
 /** How many editions the app carries (a week, twice a day). */
 const KEEP = 14;
 
@@ -36,25 +35,6 @@ const flag = (name) => process.argv.includes(`--${name}`);
 function crNow() {
   const d = new Date(Date.now() - 6 * 3600 * 1000);
   return { date: d.toISOString().slice(0, 10), hour: d.getUTCHours() };
-}
-
-const FILE = /^(\d{4}-\d{2}-\d{2})(?:-(manana|tarde))?\.json$/;
-const order = (slot) => (slot === "tarde" ? 2 : slot === "manana" ? 1 : 0);
-
-/** Every edition on disk, oldest first, with the number each one carries or is given. */
-async function onDisk() {
-  const files = (await fs.readdir(DATA)).filter((f) => FILE.test(f));
-  const list = await Promise.all(
-    files.map(async (file) => {
-      const [, date, slot] = file.match(FILE);
-      const raw = JSON.parse(await fs.readFile(path.join(DATA, file), "utf8"));
-      return { file, date, slot: slot ?? null, raw };
-    }),
-  );
-  list.sort((a, b) => a.date.localeCompare(b.date) || order(a.slot) - order(b.slot));
-  let n = 0;
-  for (const e of list) e.number = n = typeof e.raw.number === "number" ? e.raw.number : n + 1;
-  return list;
 }
 
 async function writeManifest() {
@@ -100,9 +80,25 @@ async function photos() {
   }
 }
 
+/** For editions already made: each WordPress original swapped for its smaller rendition (1.2.7). */
+async function shrink() {
+  const { shrinkShots } = await import("./shots.mjs");
+  const list = (await onDisk()).reverse().slice(0, KEEP);
+  for (const e of list) {
+    const subs = e.raw.subjects;
+    const sugs = e.raw.suggestions ?? [];
+    const { subjects: all, shrunk } = await shrinkShots([...subs, ...sugs]);
+    if (!shrunk) continue;
+    const raw = { ...e.raw, subjects: all.slice(0, subs.length), ...(e.raw.suggestions ? { suggestions: all.slice(subs.length) } : {}) };
+    await fs.writeFile(path.join(DATA, e.file), JSON.stringify(raw, null, 2) + "\n");
+    console.log(`shrink: ${e.file}: ${shrunk} photos at the size a phone shows`);
+  }
+}
+
 async function main() {
   if (flag("manifest")) return writeManifest();
   if (flag("photos")) return photos();
+  if (flag("shrink")) return shrink();
 
   const now = crNow();
   const date = arg("date") || now.date;
@@ -129,7 +125,8 @@ async function main() {
       return;
     }
     const { generate } = await import("./generate.mjs");
-    brief = await generate({ date, slot, previous });
+    const { readersTaste } = await import("./taste.mjs");
+    brief = await generate({ date, slot, previous, taste: await readersTaste() });
   }
 
   const { brief: clean, problems } = tidy(brief);

@@ -121,6 +121,16 @@ body {
   font-feature-settings: "kern", "lnum", "tnum";
 }
 
+/* A linking code (the sections overview, 1.3.0): the labels' face, large and spaced, figures lining. */
+.nx-code {
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.2em;
+  font-feature-settings: "kern", "lnum", "tnum";
+}
+
 .justify {
   text-align: justify;
   text-justify: inter-word;

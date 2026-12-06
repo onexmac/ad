@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { editions } from "@/lib/noticss/editions";
+import { notFound } from "next/navigation";
+import { paperOf } from "@/lib/noticss/store";
 import { PaperB } from "@/components/noticss/PaperB";
 import { NoticssLoading } from "@/components/loading/apps";
 
@@ -20,10 +21,17 @@ export const viewport: Viewport = {
   colorScheme: "light",
 };
 
-export default function Page() {
+// Static, refreshed when the pipeline publishes an edition (lib/noticss/store.ts), and hourly at most otherwise.
+export const revalidate = 3600;
+
+export default async function Page() {
+  // The latest edition only, with the storylines its suggestions draw from;
+  // an earlier one loads when the reader picks it (1.2.6).
+  const paper = await paperOf();
+  if (!paper) notFound();
   return (
     <>
-      <PaperB editions={editions} />
+      <PaperB paper={paper} />
       <NoticssLoading />
     </>
   );
