@@ -62,7 +62,7 @@ type High = { id: string; book: string; lang: Lang; u: string; a: { i: number; o
 /** One of the reader's own sections of the shelf. `hand`: its books lie as the reader put them; until then the one
  *  opened last lies first. The first of them is "My bookshelf"; a book in none of them is in the library. */
 type Shelf = { id: string; name?: string; books: string[]; hand?: boolean };
-type Store = { v?: number; s: Settings; pos: Record<string, Pos>; marks: Mark[]; highs: High[]; open?: string; speed?: Record<string, { w: number; ms: number }>; id?: string; seen?: { rows?: boolean }; shelves?: Shelf[]; lib?: string[]; started?: boolean; done?: Record<string, true>; bed?: string; bedOnce?: true; view?: "grid" | "list" };
+type Store = { v?: number; s: Settings; pos: Record<string, Pos>; marks: Mark[]; highs: High[]; open?: string; speed?: Record<string, { w: number; ms: number }>; id?: string; seen?: { rows?: boolean }; shelves?: Shelf[]; lib?: string[]; started?: boolean; startLaid?: string[]; done?: Record<string, true>; bed?: string; bedOnce?: true; view?: "grid" | "list" };
 /** An edition's name where things go by edition (the popular quotes): the book and its language. */
 const edKey = (b: { id: string; lang: Lang }) => `${b.id}:${b.lang}`;
 /** A language in its own name, as the language setting shows it. */
@@ -531,10 +531,19 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   // The books that start on My bookshelf (book.json `start`; Marcos, 6 Dec: "Only the two Pooh books start in the
   // shelf. Mine first by default (it can be moved of course, it just starts there)"), in the shelf's order, laid
   // there once for each reader: one moved away stays away, and a reader who had books there keeps theirs first.
-  if (!store.started) {
-    store.started = true;
+  // A book given `start` later is laid there once too, for a reader whose shelf was laid before it (Peter and Wendy;
+  // Marcos, 6 Dec: "Move Peter Pan to the bookshelf"): `startLaid` keeps which have been, and a reader from before
+  // it had the two that started then.
+  {
+    const laid = new Set(store.startLaid ?? (store.started ? ["hunny", "pooh"] : []));
+    const fresh = data.shelf.filter((b) => b.start && !laid.has(b.id)).map((b) => b.id);
     const on = shelved();
-    shelves()[0].books.push(...data.shelf.filter((b) => b.start && !on.has(b.id)).map((b) => b.id));
+    shelves()[0].books.push(...fresh.filter((id) => !on.has(id)));
+    if (fresh.length || !store.startLaid) {
+      store.started = true;
+      store.startLaid = [...laid, ...fresh];
+      save(); // kept now, or a book moved off the shelf before anything else is saved would come back
+    }
   }
   if (!store.bedOnce) {
     // the first time: the book open, or else the first on My bookshelf, goes to the bedside
