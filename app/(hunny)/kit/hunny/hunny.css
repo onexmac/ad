@@ -35,8 +35,6 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
   /* the shelf */
   /* the shelf lies on felt, as a pool table's (Marcos, 6 Dec: "subtle"): fine grey fibres, laid over the ground in overlay */
   --lib-felt: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='f' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .62' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 .55'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23f)'/%3E%3C/svg%3E");
-  /* the launch: the black the icon grows on, and the honey under its picture until that is in */
-  --launch-bg: #000; --launch-honey: #cc8848;
   --lib-bg: #1d2731; --lib-panel: #27333f; --lib-ink: #e4e9ee; --lib-mute: #8794a2; --lib-line: #364452; --lib-key: #33414f; --lib-wave: #51657b;
   /* the page swatches in Settings */
   --sw-paper: #fbf8f1; --sw-hunny: #f4e8ca; --sw-wood: #1d3128; --sw-night: #121214;
@@ -135,10 +133,6 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 }
 @media (min-width: 600px) { .hb-frame { left: 6px; right: 6px; } }
 .hb-screen { position: absolute; inset: 0; will-change: transform; }
-/* THE APP GROWS FROM ITS ICON (reader.ts): under everything, black, with the icon in the middle growing to fill the
-   frame; what the app opens on then comes up over it */
-.hb-launch { position: absolute; inset: 0; background: var(--launch-bg); pointer-events: none; }
-.hb-launch i { position: absolute; left: 50%; top: 50%; width: 60px; height: 60px; border-radius: 13.4px; transform: translate(-50%, -50%); background: var(--launch-honey) center / cover no-repeat; }
 .hb-shade { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; z-index: 2; }
 /* the shelf keeps its own colours whatever the page's theme: everything in it reads them through the usual names */
 .hb-lib { --bg: var(--lib-panel); --ink: var(--lib-ink); --mute: var(--lib-mute); --line: var(--lib-line); --surf: var(--lib-key); --accent: var(--lib-ink);
