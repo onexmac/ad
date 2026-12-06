@@ -59,6 +59,10 @@
 @font-face { font-family: "Rush Jersey"; src: url("/kit/axis-cube/rush-jersey.woff2") format("woff2"); font-display: block; }
 @font-face { font-family: "Rush Silk"; src: url("/kit/axis-cube/rush-silk.woff2") format("woff2"); font-display: block; }
 @font-face { font-family: "Rush Kana"; src: url("/kit/axis-cube/rush-kana.woff2") format("woff2"); font-display: block; }
+/* and the loop's sign's two: Jacquarda Bastarda 9 (a pixel cursive; a pixel is 80/1040 em, so 26px draws it in
+   pixels of two points and 52px of four) and Silkscreen Bold (a pixel is an eighth of an em: 32px, four points) */
+@font-face { font-family: "Rush Script"; src: url("/kit/axis-cube/rush-script.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "Rush Block"; src: url("/kit/axis-cube/rush-block.woff2") format("woff2"); font-display: block; }
 
 /* While Rush is on, the app's own corners step aside: the clock and the stage take them. They keep their place in the
    layout (the scene measures the bee), they are only not seen and not touched. */
@@ -277,20 +281,24 @@
   76% { box-shadow: 4px 0 0 var(--rush-cr-2), -4px 0 0 var(--rush-cr-2), 0 4px 0 var(--rush-cr-2), 0 -4px 0 var(--rush-cr-2); }
   90% { box-shadow: none; } 100% { background: transparent; box-shadow: none; }
 }
-/* Candy Cane (21-25; mint every second loop): the rings in stripes a pixel step on the slant, two pixels of the red,
-   two of the white, the tile drawn by rush-ui.js from these tokens (--rush-cane-d) and stepped a pixel along every
-   tenth of a second, so the stripes go round as a barber's pole does; white checker glow; peppermint words */
+/* Candy Cane (21-25; mint every second loop): the rings and the pixel round them in fat stripes on the slant, four
+   pixels of the red and four of the white (a tile drawn by rush-ui.js from these tokens, --rush-cane-d), stepped a
+   pixel along every tenth of a second, so the stripes go round as a barber's pole does; peppermint words */
 .rush-root.rush-candy { --rush-green: var(--rush-candy); --rush-green-ink: var(--rush-candy-ink); --rush-panel: var(--rush-candy-panel); --rush-cc: var(--rush-candy);
   --rush-cn-1: var(--rush-candy-1); --rush-cn-2: var(--rush-candy-2); --rush-cn-3: var(--rush-candy-3); --rush-cn-4: var(--rush-candy-4); --rush-cn-side: var(--rush-candy-side); }
 .rush-root.rush-mint { --rush-green: var(--rush-mint); --rush-green-ink: var(--rush-mint-ink); --rush-panel: var(--rush-mint-panel); --rush-cc: var(--rush-mint);
   --rush-cn-1: var(--rush-mint-1); --rush-cn-2: var(--rush-mint-2); --rush-cn-3: var(--rush-mint-3); --rush-cn-4: var(--rush-mint-4); --rush-cn-side: var(--rush-mint-side); }
-.rush-root:is(.rush-candy, .rush-mint) .rush-ring { background: var(--rush-cane-d, none) 0 0 / 16px 16px repeat, var(--rush-cc); animation: rush-cane 0.4s steps(4, end) infinite; }
-.rush-root:is(.rush-candy, .rush-mint) .rush-panel-r > .rush-ring { animation-direction: reverse; }
-.rush-root:is(.rush-candy, .rush-mint) .rush-glow { --rush-gc: var(--rush-candy-w); opacity: 0.6; animation: rush-breathe 1.2s steps(1, end) infinite; }
+.rush-root:is(.rush-candy, .rush-mint) .rush-ring { background: var(--rush-cane-d, none) 0 0 / 32px 32px repeat, var(--rush-cc); animation: rush-cane 0.8s steps(8, end) infinite; }
+.rush-root:is(.rush-candy, .rush-mint) .rush-glow { background: var(--rush-cane-d, none) 4px 4px / 32px 32px repeat, var(--rush-cc); opacity: 1; animation: rush-cane-o 0.8s steps(8, end) infinite; }
+.rush-root:is(.rush-candy, .rush-mint) .rush-panel-r > :is(.rush-ring, .rush-glow) { animation-direction: reverse; }
+/* (a bonus's gold, and the red of the last seconds, still glow as they do in every colour) */
+.rush-root:is(.rush-candy, .rush-mint) .rush-panel-r.rush-plus > .rush-glow,
+.rush-root:is(.rush-candy, .rush-mint).rush-hot .rush-panel-r > .rush-glow { background: conic-gradient(var(--rush-gc) 25%, transparent 0 50%, var(--rush-gc) 0 75%, transparent 0) 0 0 / 8px 8px; }
 .rush-root:is(.rush-candy, .rush-mint) .rush-w:not(.rush-hot) { --rush-b1: var(--rush-cn-1); --rush-b2: var(--rush-cn-2); --rush-b3: var(--rush-cn-3); --rush-b4: var(--rush-cn-4); --rush-sd: var(--rush-cn-side); }
 .rush-root:is(.rush-candy, .rush-mint) .rush-goal-t { color: var(--rush-candy-w); }
 .rush-root:is(.rush-candy, .rush-mint).rush-hot .rush-panel-r > .rush-ring { background: var(--rush-red); animation: none; }
-@keyframes rush-cane { 0% { background-position: 0 0, 0 0; } 100% { background-position: 16px 0, 0 0; } }
+@keyframes rush-cane { 0% { background-position: 0 0, 0 0; } 100% { background-position: 32px 0, 0 0; } }
+@keyframes rush-cane-o { 0% { background-position: 4px 4px, 0 0; } 100% { background-position: 36px 4px, 0 0; } }
 /* gold as a bonus lands wins over every colour's own ring (after them all, and as particular as the most particular) */
 .rush-root .rush-panel.rush-panel-r.rush-plus > .rush-ring { animation: rush-plus-ring 0.6s steps(1, end); }
 /* a spark: a white pixel throwing out a cross, then a star, then gone; or a short zigzag of an arc */
@@ -438,19 +446,63 @@
    bands in its colour), and a pole of bulbs down their side running to an arrow. Unlit, a box is its tube's grey;
    it buzzes on in sprite steps, and one keeps flickering as a tired tube does. */
 .rush-sign { position: relative; display: flex; flex-direction: column; align-items: stretch; gap: 8px; margin: 0 auto; }
-.rush-sign-top { position: relative; display: flex; justify-content: center; padding: 32px 16px 36px; }
-.rush-root .rush-sign .rush-sign-tag { z-index: 2; left: 16px; background: var(--rush-gold); color: var(--rush-wine); }   /* (over the starburst) */
+.rush-sign-top { position: relative; display: flex; justify-content: center; padding: 36px 16px 36px; }
+/* the call's plaque, hung crooked: a step of a pixel up every three letters, gold on wine */
+.rush-plaque { position: absolute; z-index: 2; top: -8px; left: 12px; display: flex; align-items: flex-start; }
+.rush-plaque-s { padding: 4px 0; background: var(--rush-gold); color: var(--rush-wine); white-space: pre; box-shadow: 0 4px 0 var(--rush-wine); }
+.rush-plaque-s:first-child { padding-left: 8px; }
+.rush-plaque-s:last-child { padding-right: 8px; }
 .rush-sign-cap { position: relative; z-index: 1; align-self: center; margin-top: -32px; padding: 12px 20px 8px; }
 .rush-sign-body { display: flex; align-items: stretch; gap: 8px; }
 .rush-sign-left { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
-.rush-sign-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.rush-sign-box { position: relative; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px 12px 8px; }
-.rush-sign-foot { position: relative; display: flex; align-items: center; justify-content: center; gap: 12px; padding: 12px 16px 8px; }
+/* two rows of a narrow box and a wide one, the other way round in the second, as a motel's sign is pieced together */
+.rush-sign-row { display: flex; gap: 8px; }
+.rush-sign-box { position: relative; flex: 2 1 0; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px 12px 8px; }
+.rush-sign-box.rush-wide { flex: 3 1 0; }
+.rush-sign-box .rush-small.rush-wrap { white-space: normal; line-height: 20px; }
+.rush-sign-foot { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 16px 12px; }
+.rush-sign-next { display: flex; align-items: center; gap: 12px; }
 .rush-sign-pole { flex: none; width: 28px; display: flex; flex-direction: column; align-items: center; }
 .rush-pole-bar { position: relative; align-self: stretch; flex: 1; min-height: 96px; }
 .rush-pole-head { position: relative; flex: none; width: 36px; height: 24px; margin-top: 4px; }
 .rush-pole-o { position: absolute; inset: 0; background: var(--nb); }
 .rush-pole-i { position: absolute; background: var(--rush-fire); }
+/* tube letters: Silkscreen Bold in pixels of four, a white core with the tube's colour a pixel round it and a dark
+   one under it, as a bent glass tube lit */
+.rush-tube {
+  position: relative; font-family: "Rush Block", monospace; font-size: 32px; line-height: 32px; white-space: pre; color: var(--rush-white);
+  text-shadow: 4px 0 var(--nb), -4px 0 var(--nb), 0 4px var(--nb), 0 -4px var(--nb), 4px 8px var(--nb-side), 0 8px var(--nb-side), -4px 8px var(--nb-side);
+  padding: 4px 4px 8px;
+}
+/* bulb letters: Silkscreen Bold in pixels of --bp (an eighth of an em), every pixel a round bulb, on a board of dead
+   ones a bulb wider all round; the lit ones white every third column, stepping along as a marquee's chase. The line
+   (5.76 pixels) puts the baseline on the sixth row, so the figures' five rows sit on the board's rows 1 to 5 */
+.rush-bulb {
+  --bp: 7px; position: relative; font-family: "Rush Block", monospace; font-size: calc(var(--bp) * 8); line-height: calc(var(--bp) * 5.76);
+  height: calc(var(--bp) * 7); white-space: pre; color: transparent;
+  background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.1) 0 calc(var(--bp) * 0.3), transparent calc(var(--bp) * 0.3 + 0.5px)) 0 0 / var(--bp) var(--bp);
+}
+.rush-bulb::after {
+  content: attr(data-t); position: absolute; left: 0; top: 0; color: transparent;
+  background: linear-gradient(90deg, var(--rush-white) 0 var(--bp), var(--nb) 0 calc(var(--bp) * 3)) 0 0 / calc(var(--bp) * 3) 100%;
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-mask: radial-gradient(circle at 50% 50%, #000 0 calc(var(--bp) * 0.42), transparent calc(var(--bp) * 0.42 + 0.5px)) 0 0 / var(--bp) var(--bp);
+  mask: radial-gradient(circle at 50% 50%, #000 0 calc(var(--bp) * 0.42), transparent calc(var(--bp) * 0.42 + 0.5px)) 0 0 / var(--bp) var(--bp);
+}
+.rush-nb:not(.rush-dark) .rush-bulb::after { animation: rush-marquee 0.6s steps(3, end) infinite; }
+@keyframes rush-marquee { 0% { background-position: 0 0; } 100% { background-position: calc(var(--bp) * 3) 0; } }
+/* the cursive: lowercase as it is written, a pixel of two points (next up…: of four, its letters bobbing in turn) */
+.rush-script { font-family: "Rush Script", serif; font-size: 26px; line-height: 26px; white-space: pre; color: var(--nb); }
+.rush-script > span { display: inline-block; }
+.rush-script-big { font-size: 52px; line-height: 52px; color: var(--rush-white); text-shadow: 4px 4px var(--nb-side); }
+.rush-script-big > span { animation: rush-bob 1.1s steps(1, end) infinite; }
+@keyframes rush-bob { 0%, 40%, 100% { transform: none; } 10%, 20% { transform: translateY(-4px); } }
+/* a short screen: no call, the letters a size down */
+.rush-sign.rush-compact .rush-sign-top { padding-top: 28px; padding-bottom: 32px; }
+.rush-sign.rush-compact .rush-sign-box { padding: 8px 8px 4px; gap: 4px; }
+.rush-sign.rush-compact .rush-bulb { --bp: 5px; }
+.rush-sign.rush-compact .rush-script-big { font-size: 26px; line-height: 26px; text-shadow: 2px 2px var(--nb-side); }
+.rush-sign.rush-compact .rush-tube { font-size: 24px; line-height: 24px; }
 /* the bulbs: a pixel square every four pixels, one in three lit white, the lit ones stepping down the pole */
 .rush-bulbs {
   position: absolute; top: 16px; bottom: 16px; left: 50%; width: 8px; margin-left: -4px;
@@ -467,7 +519,8 @@
 .rush-nb-orange { --nb: var(--rush-neon-orange); --nb-1: var(--rush-sun-1); --nb-2: var(--rush-sun-2); --nb-3: var(--rush-sun-3); --nb-4: var(--rush-sun-4); --nb-side: var(--rush-side); }
 .rush-root .rush-sign :is(.rush-nb, .rush-pole-bar) > .rush-fill { background: var(--rush-neon-panel); }
 .rush-root .rush-sign :is(.rush-nb, .rush-pole-bar) > .rush-ring { background: var(--nb); animation: none; }
-.rush-root .rush-sign :is(.rush-nb, .rush-pole-bar) > .rush-glow { --rush-gc: var(--nb); opacity: 0.9; animation: none; }
+.rush-root .rush-sign :is(.rush-nb, .rush-pole-bar) > .rush-glow { --rush-gc: var(--nb); opacity: 0.9; animation: none;
+  background: conic-gradient(var(--rush-gc) 25%, transparent 0 50%, var(--rush-gc) 0 75%, transparent 0) 0 0 / 8px 8px; }
 .rush-root .rush-sign .rush-nb .rush-w:not(.rush-hot) { --rush-b1: var(--nb-1); --rush-b2: var(--nb-2); --rush-b3: var(--nb-3); --rush-b4: var(--nb-4); --rush-sd: var(--nb-side); }
 .rush-nb-t { color: var(--nb); letter-spacing: 1px; }
 .rush-nb.rush-dark { filter: grayscale(1) brightness(0.32); }
