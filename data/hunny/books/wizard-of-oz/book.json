@@ -27,6 +27,21 @@
       },
       "source": "Project Gutenberg #55 (the text). The drawings from Project Gutenberg #43936, scans of the 1900 George M. Hill first edition (checked against Internet Archive wonderfulwizardo00baumiala, the UCLA copy of the 1900 edition).",
       "rights": "Public domain in the United States (published 1900)."
+    },
+    "es": {
+      "title": "El maravilloso Mago de Oz",
+      "subtitle": "Dibujos de W. W. Denslow",
+      "place": "Chicago y Nueva York",
+      "note": "Los dibujos de Denslow son de la primera edición de 1900, solo en su línea (la edición los imprimió en color).",
+      "dedication": {
+        "to": "Este libro está dedicado a mi buena amiga y compañera",
+        "lines": [
+          "Mi Esposa",
+          "L.F.B."
+        ]
+      },
+      "source": "Translated for this app from the English edition here, paragraph for paragraph.",
+      "rights": "Ours: a new translation of a public-domain text."
     }
   }
 }
