@@ -52,8 +52,10 @@ type Face = {
   dipFrom: number;
   tries: number;
   ops: Op[] | null; // what is stamped on it, as last measured
-  b: Binding | null;
+  b: Binding | null; // the binding the book in depth is told of: its own, even while the painted face is still calf
   r: number; // its foot corners' radius
+  due: boolean; // its book is in but it still lies in calf (reader.ts, "a book arrives whole")
+  whole: boolean; // nothing it shows is still to come: the stamping's cuts have come (or will not) and its drawing is in hand
 };
 
 // the light: from the upper left, and above (x right, y down, z toward the reader)
@@ -238,13 +240,21 @@ function wash(b: Binding, W: number, H: number) {
   const dx = Math.sin((140 * Math.PI) / 180);
   const dy = -Math.cos((140 * Math.PI) / 180);
   const len = Math.abs(W * dx) + Math.abs(H * dy);
+  // calf is drawn as the book in depth lies in it (book3d.ts): an even skin under a soft light, so the painted one
+  // that stands in for it before that is drawn is not another book (Marcos, 5 Dec: "the placeholder book is
+  // different than the magically loading one")
+  const span = b.leather ? 0.28 : 1;
+  const g0 = b.leather ? 0.04 : 0.13;
+  const warm = b.leather ? [1.045, 1, 1.03] : [1, 1, 1]; // the light the book in depth is lit by
   return (x: number, y: number, out: Float32Array) => {
     const t = clamp(((x - W / 2) * dx + (y - H / 2) * dy) / len + 0.5, 0, 1);
     const e = Math.hypot((x / W - 0.22) / 1.2, (y / H - 0.12) / 0.9);
-    const glow = e < 0.6 ? 0.13 * (1 - e / 0.6) : 0;
+    const glow = e < 0.6 ? g0 * (1 - e / 0.6) : 0;
     for (let c = 0; c < 3; c++) {
-      const v = t < 0.46 ? b.hi[c] + (b.cloth[c] - b.hi[c]) * (t / 0.46) : b.cloth[c] + (b.lo[c] - b.cloth[c]) * ((t - 0.46) / 0.54);
-      out[c] = v + (255 - v) * glow;
+      const hi = b.cloth[c] + (b.hi[c] - b.cloth[c]) * span;
+      const lo = b.cloth[c] + (b.lo[c] - b.cloth[c]) * span;
+      const v = t < 0.46 ? hi + (b.cloth[c] - hi) * (t / 0.46) : b.cloth[c] + (lo - b.cloth[c]) * ((t - 0.46) / 0.54);
+      out[c] = (v + (255 - v) * glow) * warm[c];
     }
   };
 }
@@ -264,16 +274,18 @@ function paintPlain(g: Ground, b: Binding): ImageData {
   const base = wash(b, W, H);
   const col = new Float32Array(3);
   const gr = new Float32Array(2);
-  const soft = b.leather ? 0.95 : 0.8;
+  // calf as the book in depth lights it: its pebble a little softer than a cloth's weave, its dye more even
+  const soft = b.leather ? 0.5 : 0.8;
+  const dye = b.leather ? 0.45 : 1;
   for (let y = 0; y < H; y++) {
     for (let x = 0; x < W; x++) {
       const i = y * W + x;
       slope(h, W, H, x, y, gr);
       const l = lit(gr[0], gr[1]);
-      let m = clamp(1 + soft * (l - 1), 0.4, 1.7) * tint[i];
+      let m = clamp(1 + soft * (l - 1), 0.4, 1.7) * (1 + dye * (tint[i] - 1));
       base(x, y, col);
       // calf has a little shine where it faces the light
-      const sheen = b.leather && l > 1.04 ? Math.min(0.14, (l - 1.04) * 0.5) : 0;
+      const sheen = b.leather && l > 1.04 ? Math.min(0.05, (l - 1.04) * 0.2) : 0;
       m += (hash(x, y, 3) - 0.5) * 0.012;
       d[i * 4] = col[0] * m + (255 - col[0] * m) * sheen;
       d[i * 4 + 1] = col[1] * m + (255 - col[1] * m) * sheen;
@@ -309,14 +321,16 @@ function paintStamped(g: Ground, b: Binding, plain: ImageData, mask: Uint8Clampe
   pass(t0, bed, W, H, W, 1);
   const depth = 0.3 * s;
   const hs = new Float32Array(n);
-  for (let i = 0; i < n; i++) hs[i] = h[i] * (1 - 0.5 * bed[i]) - depth * bed[i];
+  // the weave pressed flat under the foil itself (book3d.ts: no thread left to glint along a thin rule)
+  for (let i = 0; i < n; i++) hs[i] = h[i] * (1 - 0.5 * bed[i]) * (1 - 0.96 * m0[i]) - depth * bed[i];
   const img = new ImageData(new Uint8ClampedArray(plain.data), W, H);
   const d = img.data;
   const base = wash(b, W, H);
   const sky = field(8, 10, 21); // the room the foil shows is not even
   const col = new Float32Array(3);
   const gr = new Float32Array(2);
-  const soft = b.leather ? 0.95 : 0.8;
+  const soft = b.leather ? 0.5 : 0.8;
+  const dye = b.leather ? 0.45 : 1; // as `paintPlain`
   for (let y = 0; y < H; y++) {
     for (let x = 0; x < W; x++) {
       const i = y * W + x;
@@ -325,17 +339,17 @@ function paintStamped(g: Ground, b: Binding, plain: ImageData, mask: Uint8Clampe
       const l = lit(gr[0], gr[1]);
       const a = m0[i];
       // the cloth here, lit on its new slope (the shoulder going down into the bed, and coming up out of it)
-      const m = clamp(1 + soft * (l - 1), 0.34, 1.7) * tint[i] * (1 - 0.1 * bed[i] * (1 - a));
+      const m = clamp(1 + soft * (l - 1), 0.34, 1.7) * (1 + dye * (tint[i] - 1)) * (1 - 0.1 * bed[i] * (1 - a));
       base(x, y, col);
       let r = col[0] * m;
       let gg = col[1] * m;
       let bb = col[2] * m;
       if (a > 0.004) {
         // the foil: what it shows is the room, brightest in a band across the title, and every small slope of it
-        // (the weave under it, the walls of its bed) throws that off
+        // (the walls of its bed) throws that off; no grain of its own, which at a phone's 3× reads as a ragged edge
         const v = y / H + 0.3 * (x / W);
         const room = 0.64 + 0.13 * Math.cos(2 * Math.PI * (v - 0.72) * 1.35) + 0.26 * (sky((x / W) * 5, (y / H) * 7) - 0.5);
-        const f = room + 1.35 * (l - 1) + (hash(x, y, 9) - 0.5) * 0.1;
+        const f = room + 1.35 * (l - 1);
         for (let c = 0; c < 3; c++) {
           const lo = b.foilLo[c] * 0.72;
           const fo = f <= 0 ? lo : f < 0.5 ? lo + (b.foil[c] - lo) * (f / 0.5) : f < 1 ? b.foil[c] + (b.foilHi[c] - b.foil[c]) * ((f - 0.5) / 0.5) : b.foilHi[c];
@@ -484,6 +498,7 @@ export type Cut = "title" | "sub" | "by";
 const CUT_FAMILY = "hunny-stamp-";
 const BIG = 96;
 let cutsIn = false;
+let cutsDone = false; // the cuts have come, or it is known they will not
 let cutsAsked: Promise<boolean> | null = null;
 /** Fetch the cuts once, from `base`. Says whether they are in. */
 export function cuts(base: string): Promise<boolean> {
@@ -496,8 +511,8 @@ export function cuts(base: string): Promise<boolean> {
       document.fonts.add(face);
     }),
   ).then(
-    () => (cutsIn = true),
-    () => false,
+    () => (cutsDone = cutsIn = true),
+    () => !(cutsDone = true),
   );
   return cutsAsked;
 }
@@ -580,6 +595,9 @@ export type CoverInfo = {
   h: number;
   r: number; // the foot corners' radius
   plain: boolean; // lying in calf until its book arrives
+  /** Nothing it shows is still to come: its stamping is struck from the cuts with its drawing in hand (a plain
+   *  cover is always whole). Until it is, the book in depth does not take over (book3d.ts). */
+  whole: boolean;
   leather: boolean;
   binding: string; // "<cloth>|<foil>", as the book names them
   colors: Pick<Binding, "cloth" | "hi" | "lo" | "foil" | "foilHi" | "foilLo" | "edge" | "edgeLo" | "edgeDim" | "edgeDeep">;
@@ -588,6 +606,9 @@ export type CoverInfo = {
   ground(s: number): Ground;
   /** Where the foil is, one byte a px at `s` (the alpha of an RGBA mask), or nothing where nothing is stamped. */
   stamp(s: number): Uint8ClampedArray | null;
+  /** The same book as it lies until it has arrived: in calf, nothing stamped (the book in depth comes in as that,
+   *  and turns into this). */
+  calf(): CoverInfo;
 };
 
 export type Covers = {
@@ -617,7 +638,9 @@ export function covers(root: HTMLElement, fonts?: string): Covers {
     const card = f.card;
     const b = f.b;
     if (!card || !b || !f.w) return null;
-    const plain = card.classList.contains("plain");
+    // a book that is in but still lies in calf (due) is told of as it will be: the book in depth makes it ready
+    // while the painted face keeps the calf
+    const plain = card.classList.contains("plain") && !f.due;
     const { w, h, r } = f;
     const ops = plain ? null : f.ops;
     return {
@@ -627,13 +650,35 @@ export function covers(root: HTMLElement, fonts?: string): Covers {
       h,
       r,
       plain,
+      whole: plain || (!!ops && f.whole),
       leather: b.leather,
       binding: b.key,
       colors: b,
       key: `${w.toFixed(2)}x${h.toFixed(2)}|${b.key}|${plain ? "plain" : f.key}`,
       ground: (s) => groundOf(w, h, s, b.leather, r),
       stamp: (s) => (ops && ops.length ? (maskOf(ops, Math.round(w * s), Math.round(h * s), s)?.data ?? null) : null),
+      calf: () => calfOf(f.id, card, w, h, r),
     };
+  }
+  function calfOf(id: string, card: HTMLElement, w: number, h: number, r: number): CoverInfo {
+    const c = bindingOf("calf", "");
+    const i: CoverInfo = {
+      id,
+      card,
+      w,
+      h,
+      r,
+      plain: true,
+      whole: true,
+      leather: c.leather,
+      binding: c.key,
+      colors: c,
+      key: `${w.toFixed(2)}x${h.toFixed(2)}|${c.key}|plain`,
+      ground: (s) => groundOf(w, h, s, c.leather, r),
+      stamp: () => null,
+      calf: () => i,
+    };
+    return i;
   }
   function tell(f: Face, struck: boolean) {
     if (!watchers.size) return;
@@ -782,14 +827,18 @@ export function covers(root: HTMLElement, fonts?: string): Covers {
     const W = Math.round(w * s);
     const H = Math.round(h * s);
     const r = px(cs.borderBottomRightRadius);
-    const b = bindingOf(card.dataset.cloth ?? "", card.dataset.foil ?? "");
     const isPlain = card.classList.contains("plain");
+    // due: the book is in (its binding and its plate are on the card) but the face keeps the calf until it is
+    // whole and drawn in depth, or painted in one crossing (reader.ts, "a book arrives whole")
+    const due = isPlain && card.classList.contains("due");
+    const b = bindingOf(card.dataset.cloth ?? "", card.dataset.foil ?? "");
+    const shown = due ? bindingOf("calf", "") : b;
     const sized = f.canvas.width !== W || f.canvas.height !== H;
     const was = f.plain;
-    const plain = plainOf(w, h, s, b, r);
+    const plain = plainOf(w, h, s, shown, r);
     let ops: Op[] | null = null;
     let key = `${W}x${H}|${b.key}|${cutsIn ? "cut" : ""}|`;
-    if (!isPlain) {
+    if (!isPlain || due) {
       ops = measure(cover, w, h);
       if (!ops) {
         // it cannot be read while it is turned or in the hand: again in a moment, a few times
@@ -798,13 +847,17 @@ export function covers(root: HTMLElement, fonts?: string): Covers {
       } else key += JSON.stringify(ops) + (ops.some((o) => o.k === "i" && !pictureNow(o.src)) ? "|-" : "");
     }
     if (ops) f.tries = 0;
-    if (!sized && key === f.key && f.bound === b.key && !struck) return;
+    const lacking = (ops ?? []).filter((o): o is Extract<Op, { k: "i" }> => o.k === "i" && !pictureNow(o.src));
+    const whole = (cutsDone || !fonts || typeof FontFace !== "function") && document.fonts?.status !== "loading" && !lacking.length;
+    if (!sized && key === f.key && f.bound === shown.key && f.due === due && f.whole === whole && !struck) return;
     if (sized) {
       f.canvas.width = W;
       f.canvas.height = H;
     }
     let full: HTMLCanvasElement | null = null;
-    if (ops) {
+    // a due book's drawing is fetched while it waits, and its face measured again with it
+    if (due) for (const o of lacking) void picture(o.src).then((im) => im && f.card === card && paint(f));
+    if (ops && !isPlain) {
       const m = maskOf(ops, W, H, s);
       if (m) {
         full = canvasOf(paintStamped(groundOf(w, h, s, b.leather, r), b, plain.img, m.data, s));
@@ -817,8 +870,10 @@ export function covers(root: HTMLElement, fonts?: string): Covers {
     f.h = h;
     f.r = r;
     f.b = b;
+    f.due = due;
+    f.whole = whole;
     if (ops || isPlain) f.ops = ops;
-    f.bound = b.key;
+    f.bound = shown.key;
     f.key = key;
     f.plain = plain.canvas;
     f.full = full;
@@ -874,6 +929,18 @@ export function covers(root: HTMLElement, fonts?: string): Covers {
     all();
   };
   window.addEventListener("resize", onResize);
+  // a density can change with no resize told of (in the app, a page laid out before its view is at the phone's 3×)
+  let densQ: MediaQueryList | null = null;
+  const onDens = () => {
+    densQ?.removeEventListener?.("change", onDens);
+    densQ = window.matchMedia?.(`(resolution: ${window.devicePixelRatio || 1}dppx)`) ?? null;
+    densQ?.addEventListener?.("change", onDens);
+    onResize();
+  };
+  onDens();
+  const onSeen = () => document.visibilityState === "visible" && onResize();
+  document.addEventListener("visibilitychange", onSeen);
+  const densT = window.setInterval(onResize, 1000);
 
   return {
     lay(card, struck = false) {
@@ -881,11 +948,15 @@ export function covers(root: HTMLElement, fonts?: string): Covers {
       const cover = card.querySelector<HTMLElement>(".bk-cover");
       if (dead || !id || !cover) return;
       let f = faces.get(id);
+      // a card that is not on the page never takes the book from the one that is: a card the shelf was laid again
+      // without would carry the one canvas off with it, and leave the card on the shelf bare (reader.ts `dueOut`).
+      // (A card being made is not on the page yet either, but by then the card it replaces has gone.)
+      if (f?.card && f.card !== card && f.card.isConnected && !card.isConnected) return;
       if (!f) {
         const canvas = document.createElement("canvas");
         canvas.className = "bk-face";
         canvas.setAttribute("aria-hidden", "true");
-        f = { id, canvas, card: null, cover: null, w: 0, h: 0, bound: "", key: "", from: null, plain: null, full: null, kc: 1, ks: 0, at: 0, dipAt: 0, dipFrom: 0, tries: 0, ops: null, b: null, r: 0 };
+        f = { id, canvas, card: null, cover: null, w: 0, h: 0, bound: "", key: "", from: null, plain: null, full: null, kc: 1, ks: 0, at: 0, dipAt: 0, dipFrom: 0, tries: 0, ops: null, b: null, r: 0, due: false, whole: false };
         faces.set(id, f);
       }
       if (f.cover !== cover) {
@@ -948,6 +1019,9 @@ export function covers(root: HTMLElement, fonts?: string): Covers {
       ro?.disconnect();
       document.fonts?.removeEventListener?.("loadingdone", onFonts);
       window.removeEventListener("resize", onResize);
+      document.removeEventListener("visibilitychange", onSeen);
+      densQ?.removeEventListener?.("change", onDens);
+      clearInterval(densT);
       swatch.remove();
       faces.clear();
       byCover.clear();

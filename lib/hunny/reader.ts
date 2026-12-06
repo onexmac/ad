@@ -23,6 +23,7 @@ import { foldAt, foldY, PageCurl, pulled, rgb, solveU, type Paper } from "./curl
 import { paintPage, picturesReady, preloadPictures, warmPictures } from "./snap";
 import { covers } from "./cover";
 import type { Flight, Shelf3D } from "./book3d";
+import { BASE_MS, Faces, planOf, shown as sheetShown, type Master, type Plan } from "./sheets";
 import { ahead, hold, inHand, keepOnDevice, onlyDecoded, onlyOnDevice, text } from "./pictures";
 import { GRAIN, grainTile } from "./grain";
 
@@ -34,7 +35,10 @@ import { GRAIN, grainTile } from "./grain";
  *  `paceUrl` is where reading speeds are sent (pace/route.ts); without it, as in an artifact, they stay on the device. */
 // `bench`: the lab's (eva01) bench tools are on (the turntable, book3d.ts); never on the site
 // `start`: Bookish, a lab page of its own: this book goes up onto the turntable once it is drawn in depth
-export type HunnyData = { shelf: ShelfBook[]; base: string; fonts?: string; keep?: boolean; version?: string; changelog?: string; logUrl?: string; paceUrl?: string; bench?: boolean; start?: string };
+// `replay`: a lab's own start (eva01, eva02): a tap on the shelf away from any book lets the books on screen arrive
+// again. `slow`: eva01's bench: as they do, the network is acted out as a slow one, so an arrival is seen held while
+// a book's inside comes in (`inside`)
+export type HunnyData = { shelf: ShelfBook[]; base: string; fonts?: string; keep?: boolean; version?: string; changelog?: string; logUrl?: string; paceUrl?: string; bench?: boolean; start?: string; replay?: boolean; slow?: boolean; probe?: boolean; place?: Record<string, { u: string; i: number }> };
 
 type FaceId = "news" | "garamond" | "literata" | "inter";
 type ThemeId = "paper" | "hunny" | "wood" | "night";
@@ -338,6 +342,13 @@ function switcher(on: boolean, label: string, change: (on: boolean) => void, cls
 
 export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   const store = loadStore();
+  // a lab's own start (eva01, eva02): a book with no place yet, or one still at its front, lies open where the thing
+  // being checked shows, so its first opening passes its pages (Marcos, 5 Dec: "You didn't do the multiple page flip
+  // when the book is halfway": the lab had kept no place past the front, and a book there opens at its start)
+  for (const [id, at] of Object.entries(data.place ?? {})) {
+    const was = store.pos[id];
+    if (!was || was.u === FRONT || was.u === "note") store.pos[id] = { u: at.u, i: at.i, f: 0 };
+  }
   let saveT = 0;
   const save = () => {
     clearTimeout(saveT);
@@ -538,9 +549,9 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     card.dataset.book = id;
     // (each face of it is its own plane: hunny.css, "THE BOOK")
     card.innerHTML = `<div class="bk"><i class="bk-sh"></i>
-      <div class="bk-body"><i class="bk-back"></i><i class="bk-back-r"></i><i class="bk-back-b"></i><i class="bk-pg-t"></i><i class="bk-pg-l"></i><i class="bk-pg-r"></i><i class="bk-pg-b"></i></div>
+      <div class="bk-body"><i class="bk-head"></i><i class="bk-back"></i><i class="bk-back-r"></i><i class="bk-back-b"></i><i class="bk-pg-t"></i><i class="bk-pg-l"></i><i class="bk-pg-r"></i><i class="bk-pg-b"></i></div>
       <div class="bk-leaf"><i class="bk-in"></i><i class="bk-bd-l"></i><i class="bk-bd-r"></i><i class="bk-bd-b"></i><div class="bk-cover"><div class="bk-plate"></div></div></div></div>
-      <div class="lib-go"><div class="lib-where">&nbsp;</div><i class="lib-prog"><i></i></i></div>`;
+      <div class="lib-go"><div class="lib-book">&nbsp;</div><div class="lib-where">&nbsp;</div><i class="lib-prog"><i></i></i></div>`;
     card.onclick = () => pick(id, card);
     const b = ed(id);
     if (b) bind(card, b);
@@ -578,6 +589,11 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
         <h2 class="lib-title">${b.title}</h2>
         ${b.subtitle ? `<i class="lib-orn"></i><p class="lib-sub">${b.subtitle}</p>` : ""}
         <div class="lib-by">${b.author} · ${b.year}</div>`;
+    // under the book its name, in its edition's language, and then your place in it (Marcos, 5 Dec: "Name of the book
+    // has to be below the book then progress")
+    const name = card.querySelector<HTMLElement>(".lib-book")!;
+    name.textContent = b.title;
+    name.lang = b.lang;
     card.querySelector(".lib-where")!.innerHTML = u ? `<b>${Math.round((ui / b.units.length) * 100)}%</b> ${u.kicker || u.title}` : vol;
     card.querySelector<HTMLElement>(".lib-prog i")!.style.width = `${u ? ((ui + 0.5) / b.units.length) * 100 : 0}%`;
     drawInks(card);
@@ -588,6 +604,8 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   function pick(id: string, card: HTMLElement) {
     if (ed(id)) {
       wanted = "";
+      // a book still lying in calf opens as itself
+      dueOut(card, false);
       return openBook(id, false, card);
     }
     haptic.select();
@@ -600,21 +618,255 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       if (now && shelf && !paneId && !opening && !logOpen) openBook(id, false, now);
     });
   }
-  /** A head has arrived. On the shelf its book takes its cloth and its stamping: the same book, never another laid
-   *  over it. The cloth crosses over and the stamping comes up (hunny.css, "A BOOK ARRIVES"). */
+  /** A head has arrived. On the shelf its book is bound (its cloth, its plate) but keeps lying in calf until it
+   *  arrives whole (`dueOut`). */
   function headIn(b: Book) {
     if (ed(b.id) === b) {
-      const card = lib.querySelector<HTMLElement>(`.lib-card.plain[data-book="${b.id}"]`);
+      const card = lib.querySelector<HTMLElement>(`.lib-card.plain:not(.due)[data-book="${b.id}"]`);
       if (card) {
-        card.classList.add("struck");
-        card.classList.remove("plain");
         bind(card, b);
-        fronts.lay(card, true);
-        window.setTimeout(() => card.classList.remove("struck"), 1200);
+        card.classList.add("due");
+        fronts.lay(card);
         if (!bringing) footNote();
       }
+      // and once it is in, the pages its opening passes are made ("made ahead")
+      void bringInside(b).then(aheadSoon);
     }
     keptAgain(b);
+  }
+  // ---------- a book's inside, before it arrives ----------
+  // Marcos, 5 Dec: "the book magical reveal should work as a loading indication (75% of the animation is actually
+  // 100% so when that reaches the book finish revealing. That includes HD cover, and the inner pages so that doesn't
+  // load on tap." What a tap on a book shows is brought with it, behind its head: the rest of its words and the
+  // drawings of the chapter it opens at (and of the first chapter's opening, which its opening passes). Its arrival
+  // waits on them: drawn in depth, it is held short of three quarters of the way until they are in (book3d.ts,
+  // "a book arrives"); painted, it lies in calf until they are. One book's inside after another's, in the shelf's
+  // order. What could not be had is not waited on: the book arrives, and asks for it again when it is opened.
+  const insides = new Map<string, Promise<void>>(); // by edKey
+  const restMissed = new Set<string>(); // editions whose rest did not come this time
+  let insideQ: Promise<unknown> = Promise.resolve();
+  /** A unit's drawings that stand before its first words (a map, the picture over its heading). */
+  const leadOf = (u: Unit): Block[] => {
+    if (u.late) return (u.pics ?? []).slice(0, u.lead ?? 0);
+    const out: Block[] = [];
+    for (const x of u.blocks) {
+      if (x.k !== "img") break;
+      out.push(x);
+    }
+    return out;
+  };
+  /** The drawings a tap on this book shows: at its place, those that stand before the chapter's first words, or all
+   *  the chapter's when the place is further in; and the first chapter's opening when its opening passes it. */
+  function innerAddrs(b: Book) {
+    const pos = store.pos[b.id];
+    const ui = Math.max(0, pos ? b.units.findIndex((x) => x.id === pos.u) : 0);
+    const u = b.units[ui];
+    const ci = b.units.findIndex((x, i) => i > 0 && !!x.kicker);
+    const into = !!pos && pos.u === u.id && pos.i > 0;
+    const here = into ? drawings(u) : leadOf(u);
+    const passed = ci > 0 && (ui > ci || (ui === ci && into)) ? leadOf(b.units[ci]) : [];
+    return [...new Set([...here, ...passed].map((x) => addr(x.src!)))];
+  }
+  function bringInside(b: Book): Promise<void> {
+    const key = edKey(b);
+    let p = insides.get(key);
+    if (!p) {
+      p = insideQ.then(() =>
+        Promise.all([
+          needRest(b).then((whole) => {
+            if (!whole) restMissed.add(key);
+          }),
+          ...innerAddrs(b).map((a) => hold(a)),
+        ]).then(() => {}),
+      );
+      insideQ = p;
+      insides.set(key, p);
+    }
+    return p;
+  }
+  // eva01's bench (`data.slow`): a book arriving again is given a slow inside, its three parts coming in over 2.6 s
+  // from when it begins to arrive (it is first asked then: book3d.ts asks only once a book is arriving)
+  const slowAt = new Map<HTMLElement, number>();
+  const SLOW = [700, 1500, 2600];
+  /** How much of what a tap on this card's book shows is in hand, 0 to 1. */
+  function inside(card: HTMLElement): number {
+    let t0 = slowAt.get(card);
+    if (t0 === -1) slowAt.set(card, (t0 = performance.now()));
+    if (t0 !== undefined) {
+      const n = SLOW.filter((ms) => performance.now() - t0 >= ms).length;
+      if (n < SLOW.length) return n / SLOW.length;
+      slowAt.delete(card);
+    }
+    const b = ed(card.dataset.book ?? "");
+    if (!b) return 0;
+    void bringFonts();
+    // and what its opening is made of, so that once it is down a tap has nothing to wait on: the pages it passes,
+    // painted (`aheadOf`, counted as the parts of them that are done), and the faces its words are set in
+    const got = [!partial(b) || restMissed.has(edKey(b)), ...innerAddrs(b).map((a) => !!inHand(a)), fontsIn];
+    return (got.filter(Boolean).length + aheadOf(b)) / (got.length + 1);
+  }
+  /** Once this card's book's inside is in hand, its pages made ahead and its faces in (at once if they are, or the
+   *  book is not). */
+  function afterInside(card: HTMLElement, go: () => void) {
+    const b = ed(card.dataset.book ?? "");
+    if (!b) return go();
+    const t0 = performance.now();
+    const made = () => (aheadOf(b) >= 1 || performance.now() - t0 > 9000 ? go() : void window.setTimeout(made, 120));
+    void Promise.all([bringInside(b), bringFonts()]).then(made);
+  }
+  // Marcos, 5 Dec: "everything that needs to load smooth and sharp should happen at the reveal". The reading faces
+  // come from Google's fonts and each is fetched the first time words are set in it, which on the shelf is never:
+  // the first page opened would be laid out in a stand-in and laid out again when its face came. They are asked for
+  // as the first book arrives, the one being read in and the titles' (`--display`), and the arrival waits on them.
+  let fontsIn = false;
+  let fontsAsked: Promise<void> | null = null;
+  function bringFonts(): Promise<void> {
+    if (!fontsAsked) {
+      const css = getComputedStyle(root);
+      const face = css.getPropertyValue("--face").trim() || '"Newsreader"';
+      const display = css.getPropertyValue("--display").trim() || '"Bodoni Moda"';
+      const want = [`400 19px ${face}`, `italic 400 19px ${face}`, `600 19px ${face}`, `400 40px ${display}`];
+      fontsAsked = Promise.all(want.map((f) => document.fonts?.load(f).catch(() => []))).then(() => {
+        fontsIn = true;
+      });
+    }
+    return fontsAsked;
+  }
+  // ---------- a book arrives whole ----------
+  // Marcos, 5 Dec: "Book placeholder stays until the book fully loads, right now the cover looks pixelated. Once it
+  // loads the book shakes in its place to have the new cover." It was struck as soon as its head came, before the
+  // stamping's own cuts and its drawing were in (so struck again as each came: the words moved, the drawing popped
+  // in). Now a book whose head is in stays in calf, `due`, until it is whole (cover.ts: the cuts are in, or will not
+  // come, and its drawing is in hand), and then it arrives, once: it shivers in its place and comes out of it in its
+  // own cloth, its stamping coming up (Marcos: "I want to see the shake to change cover. Magical (no sparks)").
+  // Where the books are drawn in depth, the rendered book comes in as the calf and arrives (book3d.ts, "a book
+  // arrives"), and the painted face is made the same underneath it, unseen; where they are not (no WebGL 2, or the
+  // book in depth is late), the painted one is struck and shivers (hunny.css, "A BOOK ARRIVES"). The same book,
+  // never another laid over it.
+  const LATE = 4000; // how long a whole book waits for its depth before it is painted
+  const lates = new Map<HTMLElement, number>();
+  const replays = new Set<HTMLElement>(); // painted books laid back in calf to arrive again (eva02, below)
+  // Only a card on the shelf is let out. A card the shelf was laid again without (a book closed, the language
+  // changed) is not the book any more, and the one laid in its place looks after itself: letting the old one out
+  // took the book's one canvas, painted and in depth, off the shelf with it (Marcos, 5 Dec, coming back to the shelf
+  // from the book the app had opened on, both books there in bare cloth: "Once the covers are loaded they should
+  // exists in memory").
+  function dueOut(card: HTMLElement, painted: boolean) {
+    clearTimeout(lates.get(card));
+    lates.delete(card);
+    if (!card.isConnected || !card.classList.contains("due")) return;
+    card.classList.remove("due", "plain");
+    card.classList.add("struck");
+    fronts.lay(card, painted);
+    window.setTimeout(() => card.classList.remove("struck"), 1600);
+  }
+  // Marcos, 5 Dec: "cascade the books so no book loads at the same time". Painted, as in depth (book3d.ts `lineUp`),
+  // one book is struck at a time, each once the one before has settled (hunny.css, hb-arrive).
+  const STRIKE = 1950 + 140;
+  let strikeFree = 0;
+  function strikeOut(card: HTMLElement) {
+    if (!card.isConnected) return; // (and holds up no other book's turn: `dueOut`)
+    const now = performance.now();
+    const at = Math.max(now, strikeFree);
+    strikeFree = at + STRIKE;
+    window.setTimeout(() => dueOut(card, true), at - now);
+  }
+  /** Will the books be drawn in depth? (until it is known they will not) */
+  let deepNone = false;
+  const deepComing = () => !deepNone;
+  cleanups.push(
+    fronts.watch(
+      (i) => {
+        const card = i.card;
+        if (!i.whole || !card.classList.contains("due") || lates.has(card) || replays.has(card)) return;
+        if (!deepComing()) return afterInside(card, () => strikeOut(card));
+        // (a book already lying in depth arrives in its line, however long that takes)
+        lates.set(
+          card,
+          window.setTimeout(() => {
+            if (!card.classList.contains("b3on")) afterInside(card, () => strikeOut(card));
+          }, LATE),
+        );
+      },
+      () => {},
+    ),
+    () => lates.forEach((t) => clearTimeout(t)),
+  );
+  // a lab's own start, eva02's first and now eva01's too (Marcos, 5 Dec: "tap away from the book to trigger the
+  // loading to see how it looks"; in eva01 the network is acted out as a slow one, `slowAt`): a tap on
+  // the shelf away from any book lays the books on screen back in calf, and after the moment a page takes to come,
+  // they arrive again one after another, as they do when it comes (book3d.ts `again`; painted, struck again)
+  if (data.replay) {
+    const again = (e: MouseEvent) => {
+      if (!shelf || paneId || opening || logOpen) return;
+      if ((e.target as HTMLElement).closest(".lib-card, button, a, input, label")) return;
+      const fr = lib.getBoundingClientRect();
+      for (const card of lib.querySelectorAll<HTMLElement>(".lib-card")) {
+        const r = card.getBoundingClientRect();
+        if (r.bottom < fr.top || r.top > fr.bottom || card.classList.contains("due") || card.classList.contains("plain") || replays.has(card)) continue;
+        const wait = 900;
+        if (data.slow) slowAt.set(card, -1);
+        // in depth they go into its line and come one after another (book3d.ts `again`)
+        if (deep?.again(card, wait)) continue;
+        if (data.slow) slowAt.delete(card);
+        replays.add(card);
+        card.classList.add("plain", "due");
+        fronts.lay(card);
+        window.setTimeout(() => {
+          replays.delete(card);
+          strikeOut(card);
+        }, wait);
+      }
+    };
+    lib.addEventListener("click", again);
+    cleanups.push(() => lib.removeEventListener("click", again));
+  }
+  // eva01's bench, `data.probe`: what this screen tells the page, and how finely each book on the shelf is drawn for
+  // it, in px of canvas to a px of the page (Marcos, 5 Dec, from his iPhone: "Does this look sharp to you?": the
+  // cover soft beside the page's own text, and drawn finely in testing). Read off the phone, not guessed at.
+  if (data.probe) {
+    const probe = h("div", "hb-probe");
+    frame.appendChild(probe);
+    const ratio = (c: HTMLCanvasElement | null) => (c && c.offsetWidth ? (c.width / c.offsetWidth).toFixed(2) + "×" : "–");
+    const look = () => {
+      probe.hidden = !shelf;
+      if (!shelf) return;
+      const vv = window.visualViewport;
+      const books = [...lib.querySelectorAll<HTMLElement>(".lib-card[data-book]")].map((c) => {
+        const deepOn = c.classList.contains("b3on");
+        return `${c.dataset.book} ${deepOn ? "3d " + ratio(c.querySelector<HTMLCanvasElement>("canvas.b3")) : "painted"} face ${ratio(c.querySelector<HTMLCanvasElement>(".bk-face"))}`;
+      });
+      probe.textContent = [
+        `dpr ${window.devicePixelRatio} · zoom ${vv ? vv.scale.toFixed(2) : "–"} · ${window.innerWidth}×${window.innerHeight} · screen ${screen.width}×${screen.height} · 3dppx ${window.matchMedia?.("(resolution: 3dppx)").matches ? "yes" : "no"}`,
+        books.join(" · "),
+        deep ? deep.stats() : deepNone ? "no depth" : "depth coming",
+      ].join("\n");
+    };
+    // (first once the app is laid out: `shelf` is not yet)
+    const t = window.setInterval(look, 1000);
+    window.setTimeout(look, 0);
+    cleanups.push(() => {
+      clearInterval(t);
+      probe.remove();
+    });
+  }
+  /** The book in depth has taken over this card: a due book is let out under it, unseen, once it is all there
+   *  (hunny.css: .b3 fades in over .35 s). */
+  function deepShown(card: HTMLElement) {
+    if (!card.classList.contains("due")) return;
+    clearTimeout(lates.get(card));
+    lates.set(
+      card,
+      window.setTimeout(() => dueOut(card, false), 400),
+    );
+  }
+  /** The books will not be drawn in depth: every book waiting for it is painted now, as it is whole. */
+  function noDeep() {
+    deepNone = true;
+    for (const card of lib.querySelectorAll<HTMLElement>(".lib-card.due")) {
+      if (lates.has(card)) afterInside(card, () => strikeOut(card));
+      else fronts.lay(card);
+    }
   }
   /** The shelf's books come one after another, in the order they lie: My bookshelf and the reader's other
    *  sections, then the library. With each head its cover's drawing is fetched (`bind`), then its first pages'.
@@ -711,6 +963,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     lib.appendChild(inner);
     footNote(true);
     lib.scrollTop = y;
+    aheadSoon();
   }
   /** The foot's line says what the books in hand say of themselves. It is written when the shelf is laid, and once
    *  more when the books have come (not at each one: the line would grow under the reader's eye), fading in. */
@@ -874,11 +1127,14 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     void needRest(b);
     warmBook(book, u);
     if (!keep) haptic.select();
-    let wait = instant ? 320 : 1150; // the cover's swing
+    let wait = 320;
+    // the book opening, as long as it takes to come to the place (the sheets it passes on the way)
+    const ms = instant || !from || stillPlease() ? 0 : openCover(from, u, at);
     if (instant) {
       readX.jump(0);
       tidyShelf();
-    } else if (!from || stillPlease() || !openCover(from)) {
+    } else if (ms) wait = ms - 500;
+    else {
       readX.to(0, SPRINGS.settle, tidyShelf);
       wait = 520;
     }
@@ -896,61 +1152,89 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   // That way when it opens the animation looks waaay more polished"). The reader's page is its top leaf, turned and
   // tipped with it: so the book is in two layers about the page, its body under and its front board over. The board
   // darkens as it goes edge-on and its shadow draws back up the page.
-  // And it is told as a storybook opens in a picture house (Marcos, 5 Dec: "can we be more Disney book when opening
-  // it? More flair in its movmement, may be moving the top part up first then start to rotate it as we open the
-  // cover, and pass the first blank page curling away as we get closer to the open book ui view"), in three beats
-  // on one clock, each part eased on its own stretch of it (`beats`):
-  //   lift    the book rises off the shelf, its head tipped up toward the reader and its cover just lifting;
-  //   open    it turns, its foot coming round toward the reader and a little to the side, as the cover swings up
-  //           over the top and a touch past before it settles;
-  //   go in   the blank leaf under the cover curls up from its corner and rolls away over the top while the page it
-  //           lay on comes up to be the screen, square and level.
-  // Shutting runs the same clock back, quicker. The parts are put back on the shelf after.
+  // It is told as a storybook opens in a picture house (Marcos, 5 Dec: "can we be more Disney book when opening it?
+  // More flair in its movmement, may be moving the top part up first then start to rotate it as we open the cover,
+  // and pass the first blank page curling away as we get closer to the open book ui view"), and in one motion
+  // (Marcos, 5 Dec: "it gotta be a single fluid motion, right now it looks robotic up down flip, clear steps"):
+  // nothing waits for anything else. Every part has its own stretch of the one clock, eased in and out of it, and the
+  // stretches overlap (`beats`):
+  //   the book   rises off the shelf and comes toward the reader in one arc, its head tipping up as it lifts and its
+  //              foot coming round as it turns a little to the side and back, and comes up square to be the screen
+  //              as the last of the rest lands;
+  //   the cover  swings over the top while it travels;
+  //   the leaf   the blank leaf under it curls up from its corner and rolls away over the top;
+  //   the sheets a book opened past its start passes its pages on the way to the place (Marcos, 5 Dec: "if the book is
+  //              halfway pass more pages to get to where we are"; sheets.ts): the title page and the first chapter's
+  //              opening turn slowly enough to be read for a moment, then the rest riffle by, more the further in.
+  // Shutting runs the plain opening back, quicker. The parts are put back on the shelf after.
   let opening = false;
   let relayLater = false;
   const DEPTH = 1500; // .hb-lift's perspective, which the page is given by hand: it is not in that layer
-  const OPEN_MS = 1650;
   const SHUT_MS = 1150;
-  let op: { x: number; y: number; w: number; h: number; W: number; H: number; lids: HTMLElement[]; leaf: HTMLElement; fly: HTMLElement; fl: Flight | null } | null = null;
+  /** What a book passes on its way open: the timings, the pages on its sheets, and which of those each sheet carries
+   *  (by its place in `masters`; null, plain paper). */
+  type Pass = { plan: Plan; masters: Master[]; face: (number | null)[] };
+  type Op = {
+    x: number;
+    y: number;
+    w: number;
+    h: number;
+    W: number;
+    H: number;
+    lids: HTMLElement[];
+    leaf: HTMLElement;
+    fly: HTMLElement;
+    fl: Flight | null;
+    plan: Plan;
+    /** the sheets, painted (hunny.css `.bk-sheet`), top first; their pages; and the frames the clock has drawn */
+    sheets: HTMLElement[];
+    face: (number | null)[];
+    faces: Faces | null;
+    n: number;
+    /** opening (not shutting) */
+    open: boolean;
+  };
+  let op: Op | null = null;
   const seg = (t: number, a: number, b: number) => clamp((t - a) / (b - a), 0, 1);
-  const easeOut = (u: number) => 1 - (1 - u) ** 3;
-  const easeInOut = (u: number) => (u < 0.5 ? 4 * u * u * u : 1 - (-2 * u + 2) ** 3 / 2);
   const easeSine = (u: number) => (1 - Math.cos(Math.PI * u)) / 2;
-  /** Where each part of the book is at `t` of the clock. */
-  function beats(t: number) {
-    const lift = easeOut(seg(t, 0, 0.2));
-    const go = easeInOut(seg(t, 0.36, 1)); // into the page: the book grows to the screen
-    const level = easeInOut(seg(t, 0.62, 1)); // and comes square to it
-    const turn = easeInOut(seg(t, 0.18, 0.72));
+  /** Up and back down again over 0 to 1, starting and ending at rest. */
+  const hump = (u: number) => Math.sin(Math.PI * easeSine(u));
+  /** Where each part of the book is at `t` of the clock (`P`, when each moves, in ms). */
+  function beats(t: number, P: Plan) {
+    const e = clamp(t, 0, 1) * P.ms;
+    const T = P.ms;
+    const span = (w: [number, number]) => easeSine(seg(e, w[0], w[1]));
     return {
-      lift,
-      go,
-      travel: 0.1 * lift + 0.9 * go,
+      e,
+      // from its place on the shelf to the screen, the whole time; with sheets to pass, most of the way while the first
+      // of them turn, so they are seen
+      travel: easeSine(clamp(t, 0, 1) ** P.k),
+      // risen off the shelf and a little larger, on the way
+      up: hump(seg(e, 0, Math.min(T, 1150))),
       // the head up toward the reader as it rises, then the foot round toward the reader as it opens, then level
-      tip: (-8 * lift * (1 - turn) + 15 * turn) * (1 - level),
+      tip: -7 * hump(seg(e, 0, 640)) + 13 * hump(seg(e, 220, T)),
       // and a turn to the side and back while the cover goes over
-      yaw: -13 * Math.sin(Math.PI * seg(t, 0.16, 0.94)),
-      // the cover lifts with the book, then swings over the top, out flat, and settles back a touch
-      deg: Math.max(9 * lift, 180 * easeSine(seg(t, 0.12, 0.6)) - 4 * easeInOut(seg(t, 0.56, 0.76))),
-      curl: easeInOut(seg(t, 0.44, 0.9)),
-      shade: 0.28 * easeInOut(seg(t, 0, 0.6)),
-      gauge: seg(t, 0.86, 1),
+      yaw: -11 * hump(seg(e, 60, T)),
+      deg: 176 * span(P.cover),
+      curl: span(P.fly),
+      sheets: P.sheets.map(span),
+      shade: 0.28 * easeSine(seg(e, 0, 0.6 * T)),
+      gauge: seg(e, T - 220, T),
     };
   }
   const openS = new Clock(0, (k) => {
     const o = op;
     if (!o) return;
     const t = clamp(k, 0, 1);
-    const B = beats(t);
+    const B = beats(t, o.plan);
     // where the page is: from the book's place on the shelf to the screen, risen and a little larger on the way
     const bw = o.w + (o.W - o.w) * B.travel;
     const bh = o.h + (o.H - o.h) * B.travel;
-    const up = B.lift * (1 - B.go);
-    const g = 1 + 0.1 * up;
+    const g = 1 + 0.1 * B.up;
     const w = bw * g;
     const hh = bh * g;
     const x = o.x * (1 - B.travel) - (w - bw) / 2;
-    const y = o.y * (1 - B.travel) - (hh - bh) / 2 - 28 * up;
+    const y = o.y * (1 - B.travel) - (hh - bh) / 2 - 28 * B.up;
     // the page: scaled to cover the book, and cut to it
     const sc = Math.max(w / o.W, hh / o.H);
     const cutX = Math.max(0, (o.W * sc - w) / 2 / sc);
@@ -967,28 +1251,115 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     // it is a page of the book until it is nearly the screen: the reader's gauge comes in last
     gauge.style.opacity = B.gauge.toFixed(3);
     // the book: where the page is, as deep as it has grown
+    const sx = w / o.w;
     const sy = hh / o.h;
-    const body = `${turn} translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) scale3d(${(w / o.w).toFixed(4)},${sy.toFixed(4)},${sy.toFixed(4)})`;
+    const body = `${turn} translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) scale3d(${sx.toFixed(4)},${sy.toFixed(4)},${sy.toFixed(4)})`;
     for (const lid of o.lids) {
       lid.style.transform = body;
       lid.style.setProperty("--up", t.toFixed(3));
     }
     const rad = (deg * Math.PI) / 180;
     o.leaf.style.transform = `rotateX(${deg.toFixed(2)}deg)`;
-    // the blank leaf, painted: it goes over flat (the book in depth curls it)
-    o.fly.style.transform = `translateZ(calc(.2px - var(--b))) rotateX(${(180 * curl).toFixed(2)}deg)`;
+    // the blank leaf, painted: it goes over flat (the book in depth curls it), to lie on the lining just short of it
+    o.fly.style.transform = `translateZ(calc(.2px - var(--b))) rotateX(${(175 * curl).toFixed(2)}deg)`;
     o.fly.style.setProperty("--dim", Math.sin(Math.PI * curl).toFixed(3));
     const lid = o.lids[1];
     // edge-on to the light it is dark, on either face; and its shadow is all of the page until it rises off it
     lid.style.setProperty("--dim", Math.abs(Math.sin(rad)).toFixed(3));
     lid.style.setProperty("--cast", (Math.max(0, Math.cos(rad)) * clamp(deg / 6, 0, 1)).toFixed(3));
     lid.style.setProperty("--reach", Math.max(0.05, Math.cos(rad)).toFixed(3));
+    // the sheets' pages are painted while it travels, one a frame, after the first few frames (book3d.ts judges by
+    // those whether this machine draws the flight in depth)
+    if (++o.n > 8) o.faces?.step(B.e);
+    if (o.sheets.length) sheetsAt(o, B.sheets, curl, sc / sx, sc / sy, cutX, cutB);
     // the book in depth, where its parts would be (book3d.ts): the same pose, drawn about the page
-    o.fl?.frame({ e: t, x, y, w, h: hh, ow: o.w, oh: o.h, W: o.W, H: o.H, tip, yaw, deg, curl });
+    o.fl?.frame({ ms: B.e, x, y, w, h: hh, ow: o.w, oh: o.h, W: o.W, H: o.H, tip, yaw, deg, curl, sheets: B.sheets });
   });
+  /** The painted sheets as the book turns them (`s`, how far each is over; `over`, the blank leaf over them), each with
+   *  its page on its face as the page itself shows it: `kx`, `ky` the page's scale in the book's, `cx`, `cb` where it is
+   *  cut (hunny.css `.bk-sheet`). */
+  function sheetsAt(o: Op, s: number[], over: number, kx: number, ky: number, cx: number, cb: number) {
+    const lid = o.lids[1];
+    lid.style.setProperty("--kx", kx.toFixed(5));
+    lid.style.setProperty("--ky", ky.toFixed(5));
+    lid.style.setProperty("--cx", cx.toFixed(2));
+    lid.style.setProperty("--cb", cb.toFixed(2));
+    // the painted flight is the one seen: its sheets' pages are made into pictures for it, each as soon as it is
+    // painted, so it is in hand by the time its sheet shows
+    const seen = !lift.classList.contains("b3fly");
+    o.sheets.forEach((el, j) => {
+      const m = o.face[j];
+      if (seen && m !== null && !el.dataset.face) {
+        const url = o.faces?.url(m);
+        if (url) {
+          (el.firstElementChild as HTMLElement).style.backgroundImage = `url("${url}")`;
+          el.dataset.face = "1";
+        }
+      }
+      const on = sheetShown(s, j, over);
+      el.style.visibility = on ? "visible" : "hidden";
+      if (!on) return;
+      const v = s[j];
+      // lying, each under the one before; gone over, each over it, and a touch less far, so they fan on the lining
+      const dz = (v < 0.5 ? -0.08 : 0.08) * (j + 1);
+      el.style.transform = `translateZ(calc(.2px - var(--b) + ${dz.toFixed(2)}px)) rotateX(${(v * (174.5 - 0.3 * j)).toFixed(2)}deg)`;
+      el.style.setProperty("--dim", Math.sin(Math.PI * v).toFixed(3));
+    });
+  }
+  /** What a book passes on its way open to `u` (at `at`): from its title page on, unless that is where it opens. */
+  function passing(u: Unit, at: { i: number; f: number } | null): Pass {
+    const b = book!;
+    const ui = b.units.indexOf(u);
+    if (ui < 1) return { plan: planOf(0, 0), masters: [], face: [] };
+    // painted at the screen's own density (Marcos, 5 Dec, at 3×: "choppy"): the title page and the first chapter's
+    // opening are read as they turn; the rest riffle by, and are painted at 2×
+    const dpr = window.devicePixelRatio || 1;
+    const sharp = Math.min(3, dpr);
+    const pages: { fill: (p: HTMLElement) => void; dpr: number }[] = [];
+    // the title page, alone on its sheet
+    pages.push({
+      dpr: sharp,
+      fill: (p) => {
+        buildFront(p);
+        for (const el of [...p.children]) if (!el.classList.contains("tp")) el.remove();
+      },
+    });
+    // the first chapter's opening, when the place is past it or further into it
+    const ci = b.units.findIndex((x, i) => i > 0 && !!x.kicker);
+    const c1 = ci > 0 && !b.units[ci].late ? b.units[ci] : null;
+    if (c1 && (ui > ci || (ui === ci && (at?.i ?? 0) > 0))) pages.push({ dpr: sharp, fill: (p) => buildSlice(c1, 0, p) });
+    const real = pages.length;
+    // then the rest, riffled: more of them the further in the place is
+    const frac = at && u.blocks.length ? clamp(at.i / u.blocks.length, 0, 1) : 0;
+    const R = ui >= 2 ? Math.min(14, Math.round(3 + (11 * (ui + frac)) / Math.max(1, b.units.length - 1))) : 0;
+    // with a few pages on them, over again, from what lies between the last sheet read and the place, in the book's
+    // order (what has not arrived yet is not there); or, where nothing does, from what is nearest
+    const along: { u: Unit; i: number }[] = [];
+    const gather = (upTo: boolean) => {
+      for (let k = real > 1 ? ci : 1; k <= ui; k++) {
+        const x = b.units[k];
+        if (x.late) continue;
+        const to = k < ui || !upTo ? x.blocks.length : Math.min(x.blocks.length, at?.i ?? 0);
+        for (let i = x === c1 && real > 1 ? 2 : 1; i < to; i++) if (x.blocks[i].k === "p") along.push({ u: x, i });
+      }
+    };
+    gather(true);
+    if (!along.length) gather(false);
+    const M = Math.min(4, R, along.length);
+    for (let m = 0; m < M; m++) {
+      const { u: x, i } = along[Math.floor(((m + 0.5) * along.length) / M)];
+      pages.push({ dpr: Math.min(2, dpr), fill: (p) => buildSlice(x, i, p) });
+    }
+    const plan = planOf(real, R);
+    const face = plan.sheets.map((_, j) => (j < real ? j : M ? real + ((j - real) % M) : null));
+    // each page is wanted when its sheet first shows: when what lies over it begins to lift
+    const due = (m: number) => Math.min(...face.map((f, j) => (f === m ? (j ? plan.sheets[j - 1][0] : plan.fly[0]) : Infinity)));
+    return { plan, masters: pages.map((p, m) => ({ ...p, due: due(m) })), face };
+  }
   /** Take a card's book up off the shelf into the two layers it is carried in, about the page: its body under,
-   *  its front board over. Says how to put it back, or nothing where it cannot be taken. */
-  function takeUp(cardEl: HTMLElement): (() => void) | null {
+   *  its front board over, and between the board and the page the blank leaf and whatever sheets it passes (`pass`).
+   *  Says how to put it back, or nothing where it cannot be taken. `made`: its pages, painted ahead ("made ahead"). */
+  function takeUp(cardEl: HTMLElement, pass: Pass | null, open = true, made: Faces | null = null): (() => void) | null {
     const bk = cardEl.querySelector<HTMLElement>(".bk");
     const body = bk?.querySelector<HTMLElement>(".bk-body");
     const leaf = bk?.querySelector<HTMLElement>(".bk-leaf");
@@ -1009,14 +1380,23 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       layer.appendChild(lid);
       return lid;
     };
-    // the blank leaf the cover lies on, over the first page until it curls away
+    // the blank leaf the cover lies on, over the first page until it curls away; under it the sheets, top first
     const fly = h("i", "bk-flyleaf");
-    const lids = [lidOf(liftUnder, body), lidOf(lift, h("i", "bk-cast"), fly, leaf)];
+    const face = pass?.face ?? [];
+    const sheets = face.map(() => h("i", "bk-sheet", "<i></i>"));
+    const lids = [lidOf(liftUnder, body), lidOf(lift, h("i", "bk-cast"), ...[...sheets].reverse(), fly, leaf)];
+    // (the pictures on the sheets are of the whole screen's page)
+    lids[1].style.setProperty("--fw", `${fr.width}`);
+    lids[1].style.setProperty("--fh", `${fr.height}`);
     bk.classList.add("up");
+    // their pages, painted as the reader's are, on its paper
+    const bg = getComputedStyle(read).backgroundColor;
+    const faces = made ?? (pass?.masters.length ? new Faces(frame, read.style.getPropertyValue("--page-h"), pass.masters, { bg, grain, foot: PAD_B }, !open) : null);
     // a book rendered in depth is carried rendered: its painted parts go along unseen (hunny.css `.hb-lift.b3fly`)
-    const fl = deep?.fly(cardEl, liftUnder, lift) ?? null;
+    const pages = sheets.length ? { n: sheets.length, paper: bg, face: (j: number) => (face[j] === null || !faces ? null : faces.canvas(face[j]!)) } : undefined;
+    const fl = deep?.fly(cardEl, liftUnder, lift, pages) ?? null;
     if (fl) for (const l of [liftUnder, lift]) l.classList.add("b3fly");
-    op = { x: r.left - fr.left, y: r.top - fr.top, w: r.width, h: r.height, W: fr.width, H: fr.height, lids, leaf, fly, fl };
+    op = { x: r.left - fr.left, y: r.top - fr.top, w: r.width, h: r.height, W: fr.width, H: fr.height, lids, leaf, fly, fl, plan: pass?.plan ?? planOf(0, 0), sheets, face, faces, n: 0, open };
     read.style.transformOrigin = "0 0";
     read.style.visibility = "visible";
     return () => {
@@ -1025,17 +1405,25 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       leaf.style.transform = "";
       for (const lid of lids) lid.remove();
       fl?.end();
+      faces?.drop();
       for (const l of [liftUnder, lift]) l.classList.remove("b3fly");
       op = null;
       read.style.transformOrigin = read.style.clipPath = gauge.style.opacity = "";
     };
   }
-  function openCover(cardEl: HTMLElement): boolean {
-    const back = takeUp(cardEl);
-    if (!back) return false;
+  /** Open the book off its card to the place it is opening at (`u`, `at`). Says how long that takes, or 0 where it
+   *  cannot be taken up. */
+  function openCover(cardEl: HTMLElement, u: Unit, at: { i: number; f: number } | null): number {
+    const made = takeAhead(book!, u, at);
+    const pass = made?.pass ?? passing(u, at);
+    const back = takeUp(cardEl, pass, true, made?.faces);
+    if (!back) {
+      made?.faces.drop();
+      return 0;
+    }
     opening = true;
     openS.jump(0);
-    openS.to(1, OPEN_MS, () => {
+    openS.to(1, pass.plan.ms, () => {
       back();
       readX.jump(0);
       opening = false;
@@ -1045,12 +1433,13 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       relayLater = false;
       syncRibbon();
     });
-    return true;
+    return pass.plan.ms;
   }
   // And it closes the way it opened (Marcos, 4 Dec: "When pressing the home button the book should close itself
-  // back into place"): the same spring run back. The page draws down to the book's size where the book lies on the
-  // shelf, its front board comes over the top and shuts on it, and the book lies down as it lay. A book that is
-  // not in sight on the shelf is brought into sight first, behind the page.
+  // back into place"): the opening run back, a little quicker. The page draws down to the book's size where the book
+  // lies on the shelf, the sheets it passed opening are turned back over it, the same ones (Marcos, 5 Dec: "When it
+  // goes down doesn't flip the same amount of pages"), its front board comes over the top and shuts on it, and the
+  // book lies down as it lay. A book that is not in sight on the shelf is brought into sight first, behind the page.
   function closeCover(cardEl: HTMLElement, done: () => void): boolean {
     // the shelf, where it lies when no book is open: the open reader holds it a little aside
     lib.style.transform = "translate3d(0,0,0)";
@@ -1058,14 +1447,17 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     const cr = cardEl.getBoundingClientRect();
     if (cr.top < fr.top + 12) lib.scrollTop += cr.top - fr.top - 12;
     else if (cr.bottom > fr.bottom - 84) lib.scrollTop += cr.bottom - (fr.bottom - 84); // the dock is the shelf's foot
-    const back = takeUp(cardEl);
+    // what it passes is what it would pass opening at this place
+    const p = book && unit && !unit.late ? capture() : null;
+    const pass = book && unit ? passing(unit, p && p.u === unit.id ? { i: p.i, f: p.f } : null) : null;
+    const back = takeUp(cardEl, pass, false);
     if (!back) {
       readX.jump(readX.x);
       return false;
     }
     opening = true;
     openS.jump(1);
-    openS.to(0, SHUT_MS, () => {
+    openS.to(0, pass ? Math.round((pass.plan.ms * SHUT_MS) / BASE_MS) : SHUT_MS, () => {
       back();
       readX.jump(1);
       opening = false;
@@ -1074,6 +1466,115 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     });
     return true;
   }
+
+  // ---------- a book's opening, made ahead ----------
+  // Marcos, 5 Dec: "Once it loads everything has to be smooth and crystal clear." The pages a book passes as it opens
+  // (`passing`) are made while it lies on the shelf, one an idle moment, at the screen's own density: a tap only
+  // carries them, and nothing is laid out or painted while the book is in flight. For one book, the one likeliest to
+  // be opened (the first on the shelf read past its start), once its inside is in; made again when what they would
+  // show changes (the place, the settings, the screen), and taken by the opening only if they are still that.
+  type Ahead = { key: string; id: string; pass: Pass; faces: Faces; tries: number; waits: number };
+  let primed: Ahead | null = null;
+  // Marcos, 5 Dec: "everything that needs to load smooth and sharp should happen at the reveal so the user once it
+  // downloads the book it feels snappy". They are made while it arrives, as it hovers waiting on them (book3d.ts
+  // `still`: nothing else is moving, and it hardly is), and its arrival waits on them (`inside`).
+  const aheadNone = new Set<string>(); // books whose opening has nothing to make ahead, or it could not be made: not waited on
+  /** The card of the book whose opening is made ahead: the first on the shelf read past its start. */
+  const aheadCard = () =>
+    [...lib.querySelectorAll<HTMLElement>(".lib-card[data-book]")].find((c) => {
+      const b = ed(c.dataset.book!);
+      return !!b && placeOf(b).u !== b.units[0];
+    });
+  /** How far this book's opening is made ahead, 0 to 1 (1: it is not the one made ahead, or has nothing to make). */
+  function aheadOf(b: Book): number {
+    if (aheadNone.has(b.id) || aheadCard()?.dataset.book !== b.id) return 1;
+    const a = primed;
+    if (!a || a.id !== b.id) return 0;
+    return a.faces.done ? 1 : a.faces.painted / Math.max(1, a.faces.count);
+  }
+  /** Work that costs a frame may be done now for this card's book: nothing on the shelf is moving but it, waiting. */
+  const stillFor = (card: HTMLElement | undefined) =>
+    deep ? !!card && deep.still(card) : !lib.querySelector(".lib-card.struck");
+  let soonT = 0;
+  const later = (f: () => void) => {
+    const idle = (window as Window & { requestIdleCallback?: (f: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
+    return idle ? idle(f, { timeout: 400 }) : window.setTimeout(f, 60);
+  };
+  /** Where a tap on this book opens it (as `openBook`). */
+  function placeOf(b: Book) {
+    const pos = store.pos[b.id];
+    const u = (pos && b.units.find((x) => x.id === pos.u)) || b.units[0];
+    return { u, at: pos && pos.u === u.id ? { i: pos.i, f: pos.f } : null };
+  }
+  function aheadKey(b: Book, u: Unit, at: { i: number } | null) {
+    sizeLeaves();
+    return [edKey(b), partial(b) ? "part" : "whole", u.id, at?.i ?? -1, JSON.stringify(store.s), grain ? 1 : 0, frame.clientWidth, frame.clientHeight, window.devicePixelRatio || 1, read.style.getPropertyValue("--page-h")].join("|");
+  }
+  function dropAhead() {
+    clearTimeout(soonT);
+    primed?.faces.drop();
+    primed = null;
+  }
+  /** Soon, in an idle moment: the shelf has changed, or a book's inside has come. */
+  function aheadSoon() {
+    clearTimeout(soonT);
+    soonT = window.setTimeout(() => later(makeAhead), 500);
+  }
+  function makeAhead() {
+    if (!shelf || opening || paneId || stillPlease()) return;
+    const card = aheadCard();
+    const b = card ? ed(card.dataset.book!) : null;
+    if (!b) return dropAhead();
+    const { u, at } = placeOf(b);
+    const key = aheadKey(b, u, at);
+    if (primed?.key !== key) {
+      // its columns are laid out as they are made: not while anything moves but it, waiting (again in a while)
+      if (!stillFor(card)) return void later(makeAhead);
+      dropAhead();
+      // built as the opening builds them, as though the book were open (`book`, its accent), and given back
+      const was = book;
+      const cloth = root.dataset.cloth;
+      try {
+        book = b;
+        root.dataset.cloth = b.cover.cloth;
+        const accent = getComputedStyle(root).getPropertyValue("--accent").trim();
+        const pass = passing(u, at);
+        if (!pass.masters.length) return void aheadNone.add(b.id);
+        aheadNone.delete(b.id);
+        const bg = getComputedStyle(read).backgroundColor;
+        primed = { key, id: b.id, pass, tries: 0, waits: 0, faces: new Faces(frame, read.style.getPropertyValue("--page-h"), pass.masters, { bg, grain, foot: PAD_B }, false, accent) };
+      } finally {
+        book = was;
+        if (cloth === undefined) delete root.dataset.cloth;
+        else root.dataset.cloth = cloth;
+      }
+    }
+    // a page an idle moment, and none while a book on the shelf is moving (arriving, turning) unless it is this one
+    // hovering as it waits on them: one whose drawings will not come is painted without them after a while
+    const a = primed!;
+    const step = () => {
+      if (primed !== a || a.faces.done || opening || !shelf) return;
+      if (!stillFor(card)) {
+        if (++a.waits < 600) later(step);
+        else aheadNone.add(a.id);
+        return;
+      }
+      if (a.faces.ahead(++a.tries > 40)) later(step);
+    };
+    if (!a.faces.done) later(step);
+  }
+  /** The pages made ahead for this book at this place, if they are still what its opening would make: the opening's
+   *  to keep from here. */
+  function takeAhead(b: Book, u: Unit, at: { i: number } | null): Ahead | null {
+    const a = primed;
+    clearTimeout(soonT);
+    if (!a) return null;
+    primed = null;
+    if (a.key === aheadKey(b, u, at)) return a;
+    a.faces.drop();
+    return null;
+  }
+  cleanups.push(dropAhead);
 
   // ---------- the drawings, ahead of the reading ----------
   // Marcos, 3 Dec: "Preload images please"; 4 Dec: "find a way to preload the images onto the books. Can we have
@@ -1128,6 +1629,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     atShelf(true);
     const gone = () => {
       book = null;
+      aheadSoon();
     };
     const cardEl = !slide && id && !stillPlease() ? lib.querySelector<HTMLElement>(`.lib-card[data-book="${id}"]`) : null;
     if (cardEl && closeCover(cardEl, gone)) return;
@@ -1163,6 +1665,21 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     if (u.id === FRONT) return buildFront(page);
     // what stands before the first words: of a unit still to come, the head says which drawings those are
     const top = u.late ? (u.pics ?? []).slice(0, u.lead ?? 0) : u.blocks;
+    const used = buildHead(u, top, page);
+    const text = h("div", "pg-text");
+    text.lang = book!.lang;
+    text.dataset.from = `${used}`;
+    page.appendChild(text);
+    if (!u.late) return fillUnit(u, page, text);
+    text.classList.add("late");
+    for (const b of top.slice(used)) text.appendChild(blockHtml(b, false, false));
+    text.dataset.from = `${top.length}`;
+    waiting(text, true);
+    void needRest(book!);
+  }
+  /** What stands above a unit's first words, into `page`: a map that is its frontispiece, its head drawing, its
+   *  heading. `top`: the blocks it starts with. Says how many of them it took. */
+  function buildHead(u: Unit, top: Block[], page: HTMLElement): number {
     let used = 0;
     // a map at the very start is the frontispiece: before the heading
     if (top[used]?.k === "img" && top[used].map) page.appendChild(blockHtml(top[used++], false, false));
@@ -1178,16 +1695,21 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       ? `<h1 class="pg-title">${u.kicker}</h1><p class="pg-lead">${u.title}</p>`
       : `${u.kicker ? `<div class="pg-kicker">${u.kicker}</div>` : ""}<h1 class="pg-title">${u.title}</h1>`;
     page.appendChild(head);
+    return used;
+  }
+  /** A page's worth of a unit from its block `from`, for a sheet the book passes as it opens (sheets.ts): with its
+   *  heading when that is where it starts. */
+  function buildSlice(u: Unit, from: number, page: HTMLElement) {
+    const at = from || buildHead(u, u.blocks, page);
     const text = h("div", "pg-text");
     text.lang = book!.lang;
-    text.dataset.from = `${used}`;
     page.appendChild(text);
-    if (!u.late) return fillUnit(u, page, text);
-    text.classList.add("late");
-    for (const b of top.slice(used)) text.appendChild(blockHtml(b, false, false));
-    text.dataset.from = `${top.length}`;
-    waiting(text, true);
-    void needRest(book!);
+    let firstDone = from > 0;
+    for (const b of u.blocks.slice(at, at + 14)) {
+      const first = !firstDone && b.k === "p";
+      if (first) firstDone = true;
+      text.appendChild(blockHtml(b, first, false));
+    }
   }
   const WAITS = ":scope > .wait, :scope > .wait-no";
   /** The place of words that are on their way: three dots, breathing; or, when they could not be fetched, a line
@@ -1275,7 +1797,9 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   /** The rest of a book has arrived. If the chapter on the page was waiting for its words, they come in under its
    *  heading, which stays where it is. A reader who was going to a place further into it (their own, a bookmark)
    *  is taken there: the page dips first, and comes back at the place, so nothing is seen to jump. Not under a page
-   *  that is turning or a chapter on its way: once that has landed. */
+   *  that is turning or a chapter on its way: once that has landed. A book opening takes them in on its way, under
+   *  the sheets it turns, so it lands on the words and not on the dots before them (only once it is well under way:
+   *  book3d.ts judges by its first frames whether this machine can draw it in depth). */
   function wordsIn() {
     clearTimeout(lateT);
     const text = page.querySelector<HTMLElement>(":scope > .pg-text.late");
@@ -1285,8 +1809,9 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       requestAnimationFrame(() => page.classList.remove("swap"));
     };
     if (!book || !unit || unit.late || !text) return undip();
-    if (flip || going || pulling || opening) return void (lateT = window.setTimeout(wordsIn, 140));
-    if (!lateDip && !stillPlease() && (lateDir < 0 || (lateAt && (lateAt.i > 0 || lateAt.f > -2)))) {
+    const under = opening && !!op?.open && op.n > 8;
+    if (flip || going || pulling || (opening && !under)) return void (lateT = window.setTimeout(wordsIn, 140));
+    if (!under && !lateDip && !stillPlease() && (lateDir < 0 || (lateAt && (lateAt.i > 0 || lateAt.f > -2)))) {
       lateDip = true;
       page.classList.add("swap");
       return void (lateT = window.setTimeout(wordsIn, 160));
@@ -1547,7 +2072,9 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     while (a < ps.length) {
       let c = a;
       while (c + 1 < ps.length && !ps[c + 1].brk && ps[c + 1].b - ps[a].t <= avail) c++;
-      while (c > a && ps[c].keep && c + 1 < ps.length) c--; // a heading goes over with what it heads
+      // a heading goes over with what it heads, when the two fit on a page together; one that heads a drawing too tall
+      // to share a page (the Lay's map) stays with what stands above it, where going over would leave it alone
+      while (c > a && ps[c].keep && c + 1 < ps.length && ps[c + 1].b - ps[c].t <= avail) c--;
       out.push({ S: ps[a].t, A: a ? (ps[a - 1].b + ps[a].t) / 2 : 0, B: c + 1 < ps.length ? (ps[c].b + ps[c + 1].t) / 2 : ps[c].b + 60 });
       a = c + 1;
     }
@@ -1570,8 +2097,13 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   /** After anything that moved the words (type, face, language, the window, a late font): lay out again, same place. */
   function relayout(a: Pos | null = capture()) {
     if (!unit) return;
-    // while a book is opening the page is drawn small: nothing on it can be measured until it is the screen
-    if (opening) return void (relayLater = true);
+    // While a book is opening its page is drawn small and turned, and nothing on it can be measured as it is drawn.
+    // Given the place to keep (a font come in as the book flies), it is laid out at once, the page taken out of its
+    // flight for the moment and put back before anything is drawn: so the book lands on the page as it will be
+    // read, where the page used to shift and gain a line as it landed. Without one, it waits for the landing.
+    if (opening && !a) return void (relayLater = true);
+    const flight = opening ? read.style.transform : null;
+    if (flight !== null) read.style.transform = "none";
     finishFlip();
     sizeLeaves();
     if (S.mode === "pages") paginate();
@@ -1582,6 +2114,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     else if (S.mode === "pages") setPage(pn);
     staleSnaps();
     if (gaugeOpen) fillGauge(); // the column's margins may have moved: what the box needs of it follows
+    if (flight !== null) read.style.transform = flight;
   }
   // Going to another way of reading and back must land where it began. A rest in Snap starts up to a screen above
   // the line a page began on, so reading the place off the screen at every change walked it back a page: while the
@@ -4599,13 +5132,13 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     const seen = dock.dataset.at === "lib" && getComputedStyle(lib).visibility === "visible" && !opening;
     if (!seen) return void deepLater(400);
     inSight ||= performance.now();
-    if (lib.querySelector(".lib-card.plain") && performance.now() - inSight < 3000) return void deepLater(250);
+    if (lib.querySelector(".lib-card.plain:not(.due)") && performance.now() - inSight < 3000) return void deepLater(250);
     const go = () => {
       if (deepGone) return;
       import("./book3d")
         .then((m) => {
           if (deepGone) return;
-          deep = m.shelf3d({ frame, scroller: lib, fronts, bench: !!data.bench, start: data.start, can: () => shelf && !paneId && !opening && !logOpen });
+          deep = m.shelf3d({ frame, scroller: lib, fronts, bench: !!data.bench, start: data.start, can: () => shelf && !paneId && !opening && !logOpen, shown: deepShown, lost: noDeep, inside });
           if (!deep) noDepth();
         })
         .catch(noDepth);
@@ -4616,6 +5149,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   }
   // Bookish says so when this device cannot draw the books in depth, since that is all it is for
   function noDepth() {
+    noDeep();
     if (!data.start || deepGone || frame.querySelector(".b3-none")) return;
     const p = document.createElement("p");
     p.className = "b3-none";
