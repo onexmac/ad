@@ -307,7 +307,7 @@ export function Editions({
   const viewTo = isoDate(new Date(viewing.getTime() + 6 * DAY));
 
   return (
-    <div className="fixed inset-0 z-[45]" role="dialog" aria-modal="true" aria-label="Past editions">
+    <div className="u-framed z-[45]" role="dialog" aria-modal="true" aria-label="Past editions">
       <motion.div className="absolute inset-0 bg-scrim" style={{ opacity: veil }} />
       <motion.div
         ref={sheet}

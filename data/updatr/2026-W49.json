@@ -449,6 +449,7 @@
         "strategy",
         "launch"
       ],
+      "genre": "RTS",
       "source": "Deep Silver press release (Games Press)",
       "url": "https://www.gamespress.com/PRIORITY-SIGNAL-ALL-FORCES-TO-KRONUS-WARHAMMER-40000-DAWN-OF-WAR-IV-OU",
       "image": "https://i.ytimg.com/vi/cQlotb90gkc/maxresdefault.jpg",
@@ -480,6 +481,7 @@
         "port",
         "launch"
       ],
+      "genre": "Action RPG",
       "source": "Capcom press release (Games Press)",
       "url": "https://www.gamespress.com/Monster-Hunter-Wilds-Launches-for-Nintendo-Switch-2-Today",
       "image": "https://i.ytimg.com/vi/HV5Q0Bkyukw/maxresdefault.jpg",
@@ -511,6 +513,7 @@
         "remake",
         "launch"
       ],
+      "genre": "Platformer",
       "source": "GamesRadar+",
       "url": "https://www.gamesradar.com/games/rayman/rayman-legends-retold-review/",
       "image": "https://i.ytimg.com/vi/BMMjk0lLbKs/maxresdefault.jpg",
@@ -542,6 +545,7 @@
         "remaster",
         "launch"
       ],
+      "genre": "Stealth",
       "source": "Nightdive Studios and Atari press release (Games Press)",
       "url": "https://www.gamespress.com/Thief-The-Dark-Project-Remastered-Now-Available-On-PC-And-Consoles",
       "image": "https://i.ytimg.com/vi/if_eQVYR014/maxresdefault.jpg",
@@ -573,6 +577,7 @@
         "release-date",
         "nintendo"
       ],
+      "genre": "Platformer",
       "source": "Nintendo",
       "url": "https://www.nintendo.com/us/whatsnew/see-a-boulder-side-of-kirby-in-the-latest-trailer-for-kirby-and-the-world-beyond/",
       "image": "https://i.ytimg.com/vi/o0PrjF7u8ow/maxresdefault.jpg",
@@ -603,6 +608,7 @@
         "narrative",
         "sequel"
       ],
+      "genre": "Narrative adventure",
       "source": "AdHoc Studio",
       "url": "https://adhocstudio.com/news/dispatch-season-2-confirmed",
       "image": "https://i.ytimg.com/vi/OgO24pwJ1rU/oar2.jpg",
@@ -633,6 +639,7 @@
         "survival",
         "release-date"
       ],
+      "genre": "Survival",
       "source": "Pocketpair (Steam news)",
       "url": "https://store.steampowered.com/news/app/1623730/view/677391039676285467",
       "image": "https://i.ytimg.com/vi/3VTO804zopM/maxresdefault.jpg",
@@ -663,6 +670,7 @@
         "release-date",
         "xbox"
       ],
+      "genre": "Puzzle",
       "source": "Gematsu",
       "url": "https://www.gematsu.com/2026/12/the-talos-principle-iii-adds-xbox-series-version-launches-march-11-2027",
       "image": "https://i.ytimg.com/vi/NY58OBiBdEY/maxresdefault.jpg",
@@ -693,6 +701,7 @@
         "co-op",
         "action"
       ],
+      "genre": "Action",
       "source": "Gematsu",
       "url": "https://www.gematsu.com/2026/12/kuro-games-announces-multiplayer-action-game-burn-nor-blaze",
       "image": "https://i.ytimg.com/vi/WrzEepzATZ0/maxresdefault.jpg",
@@ -778,6 +787,7 @@
         "switch-2",
         "pokemon"
       ],
+      "genre": "Life sim",
       "source": "Nintendo",
       "url": "https://www.nintendo.com/us/whatsnew/show-a-passion-for-fashion-with-new-features-announced-for-pokemon-pokopia-expansion-pass-part-2-dazzling-decorations/",
       "image": "https://i.ytimg.com/vi/4d3AfrC_BmA/maxresdefault.jpg",
@@ -809,6 +819,7 @@
         "rgg-studio",
         "sega"
       ],
+      "genre": "Action adventure",
       "source": "Gematsu",
       "url": "https://www.gematsu.com/2026/12/stranger-than-heaven-act-3-minami-story-trailer",
       "image": "https://i.ytimg.com/vi/d8Vvxufpbp0/maxresdefault.jpg",
@@ -840,6 +851,7 @@
         "release-date",
         "rail-shooter"
       ],
+      "genre": "Rail shooter",
       "source": "Gematsu",
       "url": "https://www.gematsu.com/2026/12/panzer-dragoon-ii-zwei-remake-launches-january-21-2027-for-ps5-xbox-series-switch-2-and-pc",
       "image": "https://i.ytimg.com/vi/HMdg9Q3O2j0/maxresdefault.jpg",
@@ -890,6 +902,7 @@
         "update",
         "suit"
       ],
+      "genre": "Action adventure",
       "source": "YouTube",
       "url": "https://www.youtube.com/watch?v=KvvBXiOnzts",
       "image": "https://i.ytimg.com/vi/KvvBXiOnzts/maxresdefault.jpg",
@@ -918,6 +931,7 @@
         "trailer",
         "marvel"
       ],
+      "genre": "Action adventure",
       "source": "Variety",
       "url": "https://variety.com/2026/gaming/news/iron-man-game-trailer-release-date-1236963431/",
       "image": "https://variety.com/wp-content/uploads/2026/12/Iron-Man-video-game-2.jpg?w=1000&#038;h=563&#038;crop=1"
@@ -962,6 +976,7 @@
         "awards",
         "action"
       ],
+      "genre": "Action RPG",
       "source": "Gematsu",
       "url": "https://www.gematsu.com/2026/11/the-game-awards-2026-nominees-announced"
     },
@@ -1003,6 +1018,7 @@
         "game pass",
         "embark"
       ],
+      "genre": "Extraction shooter",
       "source": "Neowin",
       "url": "https://www.neowin.net/news/arc-raiders-surprise-drops-on-xbox-game-pass-ahead-of-new-pve-mode/",
       "image": "https://ppc.land/content/images/2026/12/arc-raiders-xbox-game-pass-17-million-sold-embark-nexon-store-counter-to-members-lounge.jpg"
@@ -1025,6 +1041,7 @@
         "pve",
         "embark"
       ],
+      "genre": "Extraction shooter",
       "source": "Beebom",
       "url": "https://beebom.com/arc-raiders-ceasefire-pve-mode-announced/",
       "image": "https://static.beebom.com/wp-content/uploads/2026/12/ARC-Raiders-PVE-Returns.jpg"
@@ -1074,6 +1091,7 @@
       "tags": [
         "trailer"
       ],
+      "genre": "Battle royale",
       "source": "PlayStation",
       "url": "https://www.youtube.com/watch?v=KSXDMsHbkgg",
       "image": "https://i.ytimg.com/vi/KSXDMsHbkgg/maxresdefault.jpg",
@@ -1104,6 +1122,7 @@
         "trailer",
         "update"
       ],
+      "genre": "Racing",
       "source": "PlayStation",
       "url": "https://www.youtube.com/watch?v=PmTO4BWAUFA",
       "image": "https://i.ytimg.com/vi/PmTO4BWAUFA/maxresdefault.jpg",
@@ -1134,6 +1153,7 @@
         "trailer",
         "gameplay"
       ],
+      "genre": "Hero shooter",
       "source": "Xbox",
       "url": "https://www.youtube.com/watch?v=sIqVNeYvJuE",
       "image": "https://i.ytimg.com/vi/sIqVNeYvJuE/maxresdefault.jpg",
@@ -1222,6 +1242,7 @@
         "trailer",
         "launch"
       ],
+      "genre": "Cozy sim",
       "source": "Xbox",
       "url": "https://www.youtube.com/watch?v=c095gB39UKk",
       "image": "https://i.ytimg.com/vi/c095gB39UKk/maxresdefault.jpg",
@@ -1252,6 +1273,7 @@
         "trailer",
         "reveal"
       ],
+      "genre": "Action adventure",
       "source": "Xbox",
       "url": "https://www.youtube.com/watch?v=gIiT8A2j4gA",
       "image": "https://i.ytimg.com/vi/gIiT8A2j4gA/maxresdefault.jpg",
@@ -1280,6 +1302,7 @@
       "tags": [
         "trailer"
       ],
+      "genre": "Action RPG",
       "source": "IGN",
       "url": "https://www.youtube.com/watch?v=XlVPR-7W524",
       "image": "https://i.ytimg.com/vi/XlVPR-7W524/maxresdefault.jpg",
@@ -1309,6 +1332,7 @@
         "trailer",
         "launch"
       ],
+      "genre": "Stealth",
       "source": "Nintendo",
       "url": "https://www.youtube.com/watch?v=8-Nl5If_2tI",
       "image": "https://i.ytimg.com/vi/8-Nl5If_2tI/maxresdefault.jpg",

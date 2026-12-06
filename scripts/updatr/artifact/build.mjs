@@ -28,7 +28,8 @@ if (LAB && !["eva00", "eva01", "eva02"].includes(LAB)) {
 const NAME = LAB ? `updatr-${LAB}.html` : "updatr.html";
 // The look it opens in (lib/updatr/lab.ts), set before the first paint, and its ground for the viewer's bars.
 const LOOK = { eva00: "noir", eva02: "spine" }[LAB] ?? "hyperion";
-const GROUND = "#0c0c0c";
+// Black: the issue is a vvt frame on a black screen (components/updatr/Frame.tsx).
+const GROUND = "#000000";
 const TITLE = LAB ? `Updatr ${LAB}` : "Updatr";
 fs.mkdirSync(path.join(OUT, "img"), { recursive: true });
 

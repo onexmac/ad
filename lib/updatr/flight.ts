@@ -5,6 +5,8 @@
  * finger can hand off to a spring mid-flight and back.
  */
 
+import { viewRect } from "./scroller";
+
 export type Rect = { x: number; y: number; w: number; h: number };
 
 /** Visual box, transforms included. */
@@ -35,8 +37,9 @@ export function lerp(a: number, b: number, t: number) {
   return a + (b - a) * t;
 }
 
+/** The part of the screen the issue shows through: the vvt frame's box (lib/updatr/scroller.ts), or the window. */
 export function viewport(): Rect {
-  return { x: 0, y: 0, w: window.innerWidth, h: window.innerHeight };
+  return viewRect();
 }
 
 /**
@@ -44,8 +47,9 @@ export function viewport(): Rect {
  * above the floating bottom bar (elements marked data-updatr-chrome).
  */
 export function openArea(): Rect {
-  const vh = window.innerHeight;
-  let top = 0;
+  const v = viewRect();
+  const vh = v.y + v.h;
+  let top = v.y;
   let bottom = vh;
   for (const el of document.querySelectorAll<HTMLElement>("[data-updatr-chrome]")) {
     const r = el.getBoundingClientRect();
@@ -55,7 +59,7 @@ export function openArea(): Rect {
     if (el.dataset.updatrChrome === "top") top = Math.max(top, r.bottom);
     else bottom = Math.min(bottom, r.top);
   }
-  return { x: 0, y: top, w: window.innerWidth, h: Math.max(0, bottom - top) };
+  return { x: v.x, y: top, w: v.w, h: Math.max(0, bottom - top) };
 }
 
 /** Share of the rect inside an area (the viewport by default), 0..1. */
@@ -84,15 +88,16 @@ export function freshVelocity(v: number, lastSampleAt: number, now = performance
 
 /** Rect of the given aspect (w/h), centred, inside the viewport's comfort zone. */
 export function centredRect(aspect: number, maxWFrac = 0.88, maxWpx = 460, maxHFrac = 0.6): Rect {
-  const vw = window.innerWidth;
-  const vh = window.innerHeight;
+  const v = viewRect();
+  const vw = v.w;
+  const vh = v.h;
   let w = Math.min(vw * maxWFrac, maxWpx);
   let h = w / aspect;
   if (h > vh * maxHFrac) {
     h = vh * maxHFrac;
     w = h * aspect;
   }
-  return { x: (vw - w) / 2, y: (vh - h) / 2 - vh * 0.04, w, h };
+  return { x: v.x + (vw - w) / 2, y: v.y + (vh - h) / 2 - vh * 0.04, w, h };
 }
 
 export function findFlightSource(key: string | undefined): HTMLElement | null {

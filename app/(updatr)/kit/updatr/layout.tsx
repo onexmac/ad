@@ -39,8 +39,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 1,
   viewportFit: "cover",
-  // The look's ground (--base-ground in globals.css): a meta tag can't read a token.
-  themeColor: "#0c0c0c",
+  // Black: the issue is a vvt frame on a black screen (components/updatr/Frame.tsx), and Safari's bars are part of the black.
+  themeColor: "#000000",
   colorScheme: "dark",
 };
 

@@ -37,7 +37,7 @@ ${bare.length ? `These stories are in the tracker without a picture (their page 
 
 ${TASTE(taste)}Separately, the OTHER HALF of the issue: 8 to 14 stories of plain video games news, about as many as the stories above. The week in games at large, on any platform, beyond this reader's list: games announced or revealed, release dates set or moved, launches, major updates and expansions, showcases and trailers, big demos and betas. Different games and studios rather than several stories on one. Not film, TV or books, nothing about a followed game (that goes above), and no business news unless it changes a release. Each sourced the same way.
 
-Rules: only what the sources support; every story needs the URL of the page it comes from (a story without one is not published); never estimate a date; if a value is missing, say so. Separate fact from opinion. Return prose notes, organised by story. No JSON.`;
+Rules: only what the sources support; every story needs the URL of the page it comes from (a story without one is not published); never estimate a date; if a value is missing, say so. Separate fact from opinion. For a story about one game outside the reader's list, note its genre as its store page or the press puts it. Return prose notes, organised by story. No JSON.`;
 
 const STRUCTURE = ({ date, label, notes, known, bare = [] }) => `Turn these notes into ${label} of Updatr, as of ${date}.
 
@@ -57,6 +57,7 @@ Rules:
 - "date": the source's publish date (YYYY-MM-DD) or null. "when": the release or start date (YYYY-MM-DD) only if a source gives it, else null.
 - "importance": 3 if it changes what the reader does this week (a release, a limited event), 2 worth knowing, 1 context.
 - "tags": 1 to 3, lowercase.
+- "genre": the game's genre in one or two words, as its store page or the press puts it ("Extraction shooter", "Action RPG", "Platformer"); null for anything that is not one game (a showcase, an award, a film, a book or a show) or when the notes don't say.
 - "source": the outlet or channel's name. "url": the exact page the facts come from. REQUIRED: a story without a URL is dropped, so leave out any story you cannot link to a page.
 - "also": up to 3 other pages from the notes about the same story (exact URLs, never invented), [] if none. The picture is looked for there when the source page has none.
 - "video": the story's YouTube URL from the notes (a watch, youtu.be or shorts link), else null. Never invent one.

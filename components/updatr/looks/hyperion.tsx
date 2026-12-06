@@ -1,7 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { motion } from "motion/react";
+import { motion, useInView } from "motion/react";
 import { springs } from "@/lib/histok/springs";
 import { haptic } from "@/lib/histok/haptic";
 import { kindLabel, type Franchise, type Item, type NextUp } from "@/data/updatr/types";
@@ -10,6 +10,9 @@ import { stillOf } from "@/lib/updatr/issue";
 import { Arrow } from "../Arrow";
 import { PlayGlyph } from "../Detail";
 import { PressLike } from "../PressLike";
+import { SnapStrip } from "../SnapStrip";
+import { useFrame } from "../Frame";
+import { FlapText } from "@/components/noticss/b/Flap";
 import { PaperStill, Papers, Pic, usePosterWhen, whenLabel, type Ctx, type Spec } from "./kit";
 
 /*
@@ -54,7 +57,8 @@ import { PaperStill, Papers, Pic, usePosterWhen, whenLabel, type Ctx, type Spec 
  * - No title is cut: each is sized for its place by its length (fit), and a
  *   page takes fewer things rather than shorter titles.
  *
- * Nothing scrolls sideways: what shares a place is Papers.
+ * Nothing scrolls sideways but the first page's posters (the old design's
+ * strip, Marcos's ask): elsewhere what shares a place is Papers.
  */
 
 /* ---------- marks ---------- */
@@ -153,9 +157,8 @@ const CLAMP = { 2: "line-clamp-2", 3: "line-clamp-3", 4: "line-clamp-4", 5: "lin
 
 /* ---------- papers ---------- */
 
-/** A folded paper is as tall as its caption: an entry's holds its line and a title of three lines, a season's its line and one. */
+/** A folded paper is as tall as its caption: its line and a title of three lines. */
 const BAND = 72;
-const POSTER = 56;
 /** The seam between papers (the sheet's unit). */
 const SEAM = 4;
 /**
@@ -178,8 +181,14 @@ function Carried({ open, children }: { open: boolean; children: ReactNode }) {
 /** The open paper's caption is the page's one block of the accent. */
 const cap = (open: boolean) => `hy-cap ${open ? "tone-accent" : ""}`;
 
-/** A followed game's next season: its key art, with what is coming and when on the caption. Unfolded, a link to the source. */
-function PosterPaper({ n, franchise, open }: { n: NextUp; franchise?: Franchise; open: boolean }) {
+/**
+ * A followed game's next season as the old design's poster box (Marcos, 6 Dec:
+ * "Add the watching dates on top like the old design"): its key art at 2:3,
+ * what is coming and when set on it, the date as large as the box allows. In
+ * this look the art is black and white and the game is named on the caption
+ * line, since its colours no longer say which one it is. A link to the source.
+ */
+function HyPoster({ n, franchise }: { n: NextUp; franchise?: Franchise }) {
   const when = usePosterWhen(n);
   const game = franchise?.name ?? n.franchise;
   const state = when.est ? "Est." : when.time ? `${when.time} CR` : n.state === "tba" ? "No date" : "Official";
@@ -188,49 +197,64 @@ function PosterPaper({ n, franchise, open }: { n: NextUp; franchise?: Franchise;
       href={n.url}
       target="_blank"
       rel="noreferrer"
-      tabIndex={open ? 0 : -1}
+      data-brand={n.franchise}
       aria-label={`${game}: ${n.label}. ${when.est ? "Expected " : ""}${when.big.toLowerCase()}${when.time ? `, at ${when.time}` : ""}.`}
-      className="absolute inset-0 block"
+      className="poster hy-poster"
     >
-      <PaperStill className="hy-still">
-        <Carried open={open}>
-          {n.image ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={n.image} alt="" draggable={false} referrerPolicy="no-referrer" decoding="async" className="paper-art" />
-          ) : null}
-        </Carried>
-        <span className="hy-veil" />
-        <span className="hy-corner">
-          {game}
-          {n.name ? ` — ${n.name}` : ""}
-        </span>
-      </PaperStill>
-      <span className={cap(open)} style={{ height: POSTER }}>
-        <span className="min-w-0 flex-1">
-          <Kick what={`${franchise?.code ?? ""} — ${state}`} arrow={open ? "out" : undefined} className={open ? "" : "text-ink-soft"} />
-          <span className="mt-1 flex items-center justify-between gap-3">
-            <span className="hy-caps hy-t5 truncate">{n.label}</span>
-            <span className="hy-caps hy-t5 shrink-0">{when.big}</span>
-          </span>
-        </span>
+      {n.image ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={n.image} alt="" draggable={false} referrerPolicy="no-referrer" decoding="async" className="poster-art" />
+      ) : (
+        <span className="poster-art poster-blank">{game}</span>
+      )}
+      <span className="poster-text">
+        <Kick what={`${franchise?.code ?? n.franchise} — ${state}`} arrow="out" />
+        <span className="poster-label">{n.label}</span>
+        <span className="poster-date">{when.big}</span>
       </span>
     </a>
   );
 }
 
-/** Next up, on the first page: one paper a game, the soonest unfolded. */
-function NextPapers({ ctx }: { ctx: Ctx }) {
+/** What a strip's counter, bar and arrows take under its cards (SnapStrip: mt-5 and a 36 px row). */
+const STRIP_FOOT = 56;
+/** The strip's side margins (SnapStrip's px-5), the page's margin. */
+const STRIP_SIDES = 40;
+
+/**
+ * Next up, on the first page: the posters in a strip that lands on a card,
+ * each as tall as what is left of the page allows. Its swipes are sideways
+ * only (pan-y passes the page's own slides through).
+ */
+function NextPosters({ ctx }: { ctx: Ctx }) {
+  const box = useRef<HTMLDivElement>(null);
+  const [fraction, setFraction] = useState(0.6);
+  useLayoutEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const fit = () => {
+      const inner = el.clientWidth - STRIP_SIDES;
+      if (inner <= 0) return;
+      // A poster is 2:3: the width whose height fills the room, within reason.
+      const f = (el.clientHeight - STRIP_FOOT) / 1.5 / inner;
+      setFraction(Math.round(Math.max(0.42, Math.min(0.72, f)) * 1000) / 1000);
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
   return (
-    <Papers
-      label="Next up"
-      band={POSTER}
-      gap={SEAM}
-      papers={ctx.posters.map((n) => ({
-        key: n.franchise,
-        name: `${ctx.byId[n.franchise]?.name ?? n.franchise}, ${n.label}`,
-        render: (open) => <PosterPaper n={n} franchise={ctx.byId[n.franchise]} open={open} />,
-      }))}
-    />
+    <div ref={box} className="mt-4 flex min-h-0 flex-1 flex-col justify-end">
+      <SnapStrip
+        label="Next up"
+        fraction={fraction}
+        gap={SEAM * 2}
+        cards={ctx.posters.map((n) => (
+          <HyPoster key={n.franchise} n={n} franchise={ctx.byId[n.franchise]} />
+        ))}
+      />
+    </div>
   );
 }
 
@@ -267,19 +291,22 @@ function ItemPapers({
   keyOf,
   noteOf,
   variant,
+  onOpen,
 }: {
   ctx: Ctx;
   items: Item[];
   label: string;
   keyOf: (item: Item) => string;
-  noteOf?: (item: Item) => string;
+  noteOf?: (item: Item) => string | undefined;
   variant?: "a" | "b";
+  onOpen?: (i: number) => void;
 }) {
   return (
     <Papers
       label={label}
       band={BAND}
       gap={SEAM}
+      onOpen={onOpen}
       papers={items.map((item) => ({
         key: item.id,
         name: item.title,
@@ -294,6 +321,49 @@ const chunk = <T,>(list: T[], n: number): T[][] => {
   for (let i = 0; i < list.length; i += n) out.push(list.slice(i, i + n));
   return out;
 };
+
+/** What a game is, for For you's line: its own genre, its franchise's, or what kind of entry it is. */
+const genreOf = (ctx: Ctx, item: Item) => item.genre ?? ctx.byId[item.franchise]?.genre ?? kindLabel[item.kind];
+
+/** What the line's letters turn through: it is set in capitals. */
+const CAPS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+/**
+ * A For you page (Marcos, 6 Dec: "the for you tells me nothing, animate that
+ * status indicator with something useful", then "genre of the games in the
+ * section below"). Under the rail, a status line: a small square and the open
+ * paper's genre, which flaps in when the page comes into view and flaps over
+ * to another's when that paper opens; the square blinks as it changes. Why
+ * each is here stays in its picture's corner, when the taste gave a reason.
+ */
+function ForYouPage({ ctx, items, folio, rail, hint }: { ctx: Ctx; items: Item[]; folio: string; rail: string; hint: boolean }) {
+  const page = useRef<HTMLDivElement>(null);
+  const seen = useInView(page, { root: useFrame(), amount: 0.5, once: true });
+  const [open, setOpen] = useState(0);
+  const genre = seen ? genreOf(ctx, items[open] ?? items[0]) : "";
+  return (
+    <div ref={page} className="hy-page">
+      <div className="hy-head">
+        <Rail n={folio} label="For you" right={rail} />
+        <p className="hy-note hy-genre pb-4">
+          <span key={genre} aria-hidden className="hy-led" />
+          <FlapText text={genre} flaps={CAPS} className="min-w-0 flex-1 truncate" />
+          {hint ? <span className="shrink-0 text-ink-soft">Hold: more / less</span> : null}
+        </p>
+      </div>
+      <div className="flex min-h-0 flex-1 flex-col">
+        <ItemPapers
+          ctx={ctx}
+          items={items}
+          label="For you"
+          keyOf={(item) => `h-you-${item.id}`}
+          noteOf={(item) => (item.suggested ? (item.suggested.reason ?? undefined) : "Also this week")}
+          onOpen={setOpen}
+        />
+      </div>
+    </div>
+  );
+}
 
 /* ---------- plates ---------- */
 
@@ -577,8 +647,8 @@ export function hyperionPages(ctx: Ctx): Spec[] {
   const dates: Spec[] = [];
 
   // 01 The first page: the issue on the rail, the wordmark across the page,
-  // and each followed game's next season as a paper. The issue's date is the
-  // edition picker's to say.
+  // and each followed game's next season as a poster box, in a strip. The
+  // issue's date is the edition picker's to say.
   front.push({
     id: "top",
     name: "Next up",
@@ -586,16 +656,12 @@ export function hyperionPages(ctx: Ctx): Spec[] {
     render: (folio) => (
       <div className="hy-page">
         <div className="hy-head">
-          <Rail n={folio} label={`Issue ${issueNo}`} />
+          <Rail n={folio} label={`Issue ${issueNo}`} right={ctx.posters.length ? `Next up — ${pad(ctx.posters.length)}` : undefined} />
           <motion.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={springs.settling} className="hy-caps hy-mast">
             Updatr
           </motion.h1>
         </div>
-        {ctx.posters.length ? (
-          <div className="mt-3 flex min-h-0 flex-1 flex-col">
-            <NextPapers ctx={ctx} />
-          </div>
-        ) : null}
+        {ctx.posters.length ? <NextPosters ctx={ctx} /> : null}
       </div>
     ),
   });
@@ -826,30 +892,15 @@ export function hyperionPages(ctx: Ctx): Spec[] {
     });
   });
 
-  // For you: what the reader's taste picked, as papers; why each is here is in its picture's corner.
+  // For you: what the reader's taste picked, as papers, under a line that
+  // says the open one's genre.
   chunk(issue.forYou, 5).forEach((group, pi, all) => {
     latest.push({
       id: pi === 0 ? "for-you" : `for-you-${pi + 1}`,
       name: "For you",
       tab: "latest",
       entry: pi === 0 ? { label: "For you", title: `${spell(issue.forYou.length)} picks from your taste` } : undefined,
-      render: (folio) => (
-        <div className="hy-page">
-          <div className="hy-head">
-            <Rail n={folio} label="For you" right={pager(pi, all.length, `${pad(issue.forYou.length)} picks`)} />
-            {pi === 0 ? <p className="hy-note pb-4">Hold a picture to say more or less.</p> : null}
-          </div>
-          <div className="flex min-h-0 flex-1 flex-col">
-            <ItemPapers
-              ctx={ctx}
-              items={group}
-              label="For you"
-              keyOf={(item) => `h-you-${item.id}`}
-              noteOf={(item) => (item.suggested ? `Suggested${item.suggested.reason ? ` · ${item.suggested.reason}` : ""}` : "Also this week")}
-            />
-          </div>
-        </div>
-      ),
+      render: (folio) => <ForYouPage ctx={ctx} items={group} folio={folio} rail={pager(pi, all.length, `${pad(issue.forYou.length)} picks`)} hint={pi === 0} />,
     });
   });
 

@@ -429,3 +429,48 @@
 [data-theme="hyperion"] .hy-row-in {
   padding-left: var(--hy-gutter);
 }
+/*
+ * The first page's poster boxes (hyperion.tsx, HyPoster): the old design's
+ * box in this look's voice, the caption line over what is coming. The box
+ * stands on the picture slot's colour, so a cut-out key art still reads as a
+ * box on the black page.
+ */
+[data-theme="hyperion"] .hy-poster[data-brand] {
+  --p-ground: var(--slot);
+}
+[data-theme="hyperion"] .hy-poster .hy-kick {
+  margin-bottom: var(--hy-u);
+  color: var(--p-ink);
+}
+/* For you's status line (hyperion.tsx, ForYouPage): a small square, then the open paper's genre. */
+[data-theme="hyperion"] .hy-genre {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--hy-u) * 2);
+  min-height: calc(var(--hy-u) * 8);
+  color: var(--ink);
+}
+/* The square blinks twice, in steps, when the genre changes. */
+[data-theme="hyperion"] .hy-led {
+  flex: none;
+  width: calc(var(--hy-u) * 1.5);
+  height: calc(var(--hy-u) * 1.5);
+  background: var(--ink);
+  animation: hy-led 480ms steps(1, end) both;
+}
+@keyframes hy-led {
+  0%,
+  50% {
+    opacity: 0;
+  }
+  25%,
+  75%,
+  100% {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-theme="hyperion"] .hy-led {
+    animation: none;
+  }
+}

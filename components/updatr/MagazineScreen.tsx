@@ -32,6 +32,8 @@ import { Watching } from "./Watching";
 import { Arrow } from "./Arrow";
 import { GROW_SPRING, Grow } from "./Grow";
 import { Page, snapOff, usePageProgress, useSnapPages } from "./Pages";
+import { Frame, FrameScope, useFrame } from "./Frame";
+import { contentY, lockScroll, scrollTarget, scrollToY, scrollTop, viewRect } from "@/lib/updatr/scroller";
 import { SyncBlock } from "./SyncBlock";
 import { useSyncLifecycle } from "@/lib/updatr/sync";
 
@@ -52,11 +54,11 @@ function springScrollTo(id: string) {
   const el = document.getElementById(id);
   if (!el) return;
   // Pages: the jump lands on the page's top, with snapping off on the way.
-  const target = id === "top" ? 0 : Math.max(0, el.getBoundingClientRect().top + window.scrollY);
+  const target = id === "top" ? 0 : Math.max(0, contentY(el));
   scrolling?.stop();
   snapOff(true);
   const done = () => snapOff(false);
-  const ctl = animate(window.scrollY, target, { ...springs.settling, onUpdate: (v) => window.scrollTo(0, v), onComplete: done });
+  const ctl = animate(scrollTop(), target, { ...springs.settling, onUpdate: (v) => scrollToY(v), onComplete: done });
   scrolling = { stop: () => (ctl.stop(), done()) };
   const stop = () => scrolling?.stop();
   window.addEventListener("wheel", stop, { once: true, passive: true });
@@ -77,7 +79,8 @@ function Reveal({ children, className, delay = 0, y = 18 }: { children: ReactNod
 /** Scroll-linked rise (Histok's card rise): grows from smaller as it comes up into view. */
 function Rise({ children, className, from = 0.84 }: { children: ReactNode; className?: string; from?: number }) {
   const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "start 58%"] });
+  const container = useFrame();
+  const { scrollYProgress } = useScroll({ container, target: ref, offset: ["start end", "start 58%"] });
   // On a page, it rises with the page's arrival.
   const page = usePageProgress();
   const source = useTransform(() => (page ? Math.max(0, Math.min(1, (page.get() - 0.25) / 0.7)) : scrollYProgress.get()));
@@ -355,7 +358,8 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
     let raf = 0;
     const read = () => {
       raf = 0;
-      const line = window.innerHeight * 0.45;
+      const view = viewRect();
+      const line = view.y + view.h * 0.45;
       const els = document.querySelectorAll<HTMLElement>("[data-section]");
       let hit: HTMLElement | null = els[0] ?? null;
       for (const el of els) if (el.getBoundingClientRect().top <= line) hit = el;
@@ -367,11 +371,12 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
       if (!raf) raf = requestAnimationFrame(read);
     };
     read();
-    window.addEventListener("scroll", onScroll, { passive: true });
+    const scroller = scrollTarget();
+    scroller.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     return () => {
       if (raf) cancelAnimationFrame(raf);
-      window.removeEventListener("scroll", onScroll);
+      scroller.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
   }, []);
@@ -386,11 +391,7 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
   const pageY = useTransform(() => topPull.lift.get() - pull.lift.get());
   useEffect(() => {
     if (!fetching && !calendar) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = prev;
-    };
+    return lockScroll();
   }, [fetching, calendar]);
 
   const worlds = new Set(items.filter((i) => !i.mock).map((i) => i.franchise)).size;
@@ -1329,7 +1330,7 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
     tab: "archive",
     tall: true,
     render: (folio) => (
-      <footer className="flex min-h-[100svh] flex-col px-5 pb-[calc(110px+var(--sab))] pt-[calc(28px+var(--sat))]">
+      <footer className="flex min-h-[var(--page-h,100svh)] flex-col px-5 pb-[calc(110px+var(--sab))] pt-[calc(28px+var(--sat))]">
         <Folio n={folio} label="Colophon" right={`Nº${issueNo}`} />
         <div className="mt-6 border-t border-ink pt-3">
           <div className="flex items-baseline justify-between">
@@ -1397,97 +1398,102 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
 
   return (
     <LayoutGroup>
-      <PullReadout raw={pull.raw} lift={pull.lift} armed={pull.armed} issueNo={issueNo} />
-      <EditionsReadout raw={topPull.raw} lift={topPull.lift} armed={topPull.armed} issueNo={issueNo} commitAt={140} />
-      <motion.main
-        key={`${ed.year}-${ed.week}`}
-        className="mx-auto w-full max-w-[520px] overflow-x-clip bg-ground"
-        style={{ scale: bounce, transformOrigin: bounceOrigin, y: pageY }}
-      >
-        {pages.map((s) => (
-          <Page key={s.id} id={s.id} name={s.name} tab={s.tab} folio={folioOf[s.id]} tall={s.tall} className={`${toneOf(s)} ${s.className ?? ""}`}>
-            {s.render(folioOf[s.id])}
-          </Page>
-        ))}
-      </motion.main>
+      <FrameScope>
+        {/* vvt: the issue in a frame on black (components/updatr/Frame.tsx); what sits over it takes the frame's box. */}
+        <Frame>
+          <PullReadout raw={pull.raw} lift={pull.lift} armed={pull.armed} issueNo={issueNo} />
+          <EditionsReadout raw={topPull.raw} lift={topPull.lift} armed={topPull.armed} issueNo={issueNo} commitAt={140} />
+          <motion.main
+            key={`${ed.year}-${ed.week}`}
+            className="mx-auto w-full max-w-[520px] overflow-x-clip bg-ground"
+            style={{ scale: bounce, transformOrigin: bounceOrigin, y: pageY }}
+          >
+            {pages.map((s) => (
+              <Page key={s.id} id={s.id} name={s.name} tab={s.tab} folio={folioOf[s.id]} tall={s.tall} className={`${toneOf(s)} ${s.className ?? ""}`}>
+                {s.render(folioOf[s.id])}
+              </Page>
+            ))}
+          </motion.main>
+        </Frame>
 
-      <BottomBar
-        tabs={TABS}
-        active={where.tab}
-        section={where.section}
-        folio={where.folio}
-        hidden={!!opened || fetching || calendar}
-        onGo={(t) => springScrollTo(t.anchor)}
-      />
-
-      {calendar ? (
-        <Editions
-          issueNo={issueNo}
-          latest={latest}
-          has={(n) => weeks.has(n)}
-          count={(n) => weeks.get(n)?.items.length ?? null}
-          onPick={(n) => setFetchTarget({ kind: "issue", week: n })}
-          onClose={() => setCalendar(false)}
+        <BottomBar
+          tabs={TABS}
+          active={where.tab}
+          section={where.section}
+          folio={where.folio}
+          hidden={!!opened || fetching || calendar}
+          onGo={(t) => springScrollTo(t.anchor)}
         />
-      ) : null}
 
-      {fetchTarget !== null ? (
-        <ReloadScreen
-          issueNo={fetchTarget.kind === "issue" ? fetchTarget.week : newest.week}
-          path={fetchTarget.kind === "latest" ? LATEST_URL : `/kit/updatr/issues/${fetchTarget.week}`}
-          run={async (signal) => {
-            if (fetchTarget.kind === "issue") return { text: `Issue ${fetchTarget.week} ready`, fresh: true };
-            // Ask the server for its newest edition; it is new if it is a
-            // later week, or this week updated since the page loaded.
-            const remote = await fetchLatest(signal);
-            pending.current = remote && newer(newest, remote) ? remote : null;
-            if (pending.current) return { text: `Issue ${remote!.week} ${remote!.week === newest.week ? "updated" : "ready"}`, fresh: true };
-            if (ed !== newest) return { text: `Latest is Nº${newest.week}`, fresh: true };
-            return { text: remote ? `Up to date · Nº${newest.week}` : "Offline · showing what's here", fresh: false };
-          }}
-          onReady={() => {
-            if (fetchTarget.kind === "issue") {
-              setView({ year: newest.year, week: fetchTarget.week });
-            } else {
-              const got = pending.current;
-              pending.current = null;
-              if (got) {
-                setEds((list) => [got, ...list.filter((e) => !(e.year === got.year && e.week === got.week))]);
-                setView({ year: got.year, week: got.week });
-              } else if (ed === newest) {
-                return; // nothing new: the page stays where it was
+        {calendar ? (
+          <Editions
+            issueNo={issueNo}
+            latest={latest}
+            has={(n) => weeks.has(n)}
+            count={(n) => weeks.get(n)?.items.length ?? null}
+            onPick={(n) => setFetchTarget({ kind: "issue", week: n })}
+            onClose={() => setCalendar(false)}
+          />
+        ) : null}
+
+        {fetchTarget !== null ? (
+          <ReloadScreen
+            issueNo={fetchTarget.kind === "issue" ? fetchTarget.week : newest.week}
+            path={fetchTarget.kind === "latest" ? LATEST_URL : `/kit/updatr/issues/${fetchTarget.week}`}
+            run={async (signal) => {
+              if (fetchTarget.kind === "issue") return { text: `Issue ${fetchTarget.week} ready`, fresh: true };
+              // Ask the server for its newest edition; it is new if it is a
+              // later week, or this week updated since the page loaded.
+              const remote = await fetchLatest(signal);
+              pending.current = remote && newer(newest, remote) ? remote : null;
+              if (pending.current) return { text: `Issue ${remote!.week} ${remote!.week === newest.week ? "updated" : "ready"}`, fresh: true };
+              if (ed !== newest) return { text: `Latest is Nº${newest.week}`, fresh: true };
+              return { text: remote ? `Up to date · Nº${newest.week}` : "Offline · showing what's here", fresh: false };
+            }}
+            onReady={() => {
+              if (fetchTarget.kind === "issue") {
+                setView({ year: newest.year, week: fetchTarget.week });
               } else {
-                setView({ year: newest.year, week: newest.week });
+                const got = pending.current;
+                pending.current = null;
+                if (got) {
+                  setEds((list) => [got, ...list.filter((e) => !(e.year === got.year && e.week === got.week))]);
+                  setView({ year: got.year, week: got.week });
+                } else if (ed === newest) {
+                  return; // nothing new: the page stays where it was
+                } else {
+                  setView({ year: newest.year, week: newest.week });
+                }
               }
-            }
-            setFilter("all");
-            window.scrollTo(0, 0);
-          }}
-          onCancel={() => {}}
-          onGone={() => setFetchTarget(null)}
-        />
-      ) : null}
+              setFilter("all");
+              scrollToY(0);
+            }}
+            onCancel={() => {}}
+            onGone={() => setFetchTarget(null)}
+          />
+        ) : null}
 
-      {openItem && opened ? (
-        <Detail
-          key={openItem.id}
-          item={openItem}
-          franchise={byId[openItem.franchise]}
-          variant={opened.variant}
-          origin={opener.origin}
-          onRelease={opener.release}
-          onClosed={opener.closed}
-          like={(say) => <ItemLike item={openItem} say={say} />}
-          onFollowChange={(on) => nudge(openItem, "follow", on)}
-          play={opened.play}
-          position={
-            // A channel's trailer is counted among the trailers, a story among the issue's.
-            isReel(openItem)
-              ? `${pad(Math.max(1, issue.trailers.findIndex((i) => i.id === openItem.id) + 1))} / ${pad(issue.trailers.length)}`
-              : `${pad(Math.max(1, issue.all.findIndex((i) => i.id === openItem.id) + 1))} / ${pad(issue.all.length)}`
-          }
-        />
-      ) : null}
+        {openItem && opened ? (
+          <Detail
+            key={openItem.id}
+            item={openItem}
+            franchise={byId[openItem.franchise]}
+            variant={opened.variant}
+            origin={opener.origin}
+            onRelease={opener.release}
+            onClosed={opener.closed}
+            like={(say) => <ItemLike item={openItem} say={say} />}
+            onFollowChange={(on) => nudge(openItem, "follow", on)}
+            play={opened.play}
+            position={
+              // A channel's trailer is counted among the trailers, a story among the issue's.
+              isReel(openItem)
+                ? `${pad(Math.max(1, issue.trailers.findIndex((i) => i.id === openItem.id) + 1))} / ${pad(issue.trailers.length)}`
+                : `${pad(Math.max(1, issue.all.findIndex((i) => i.id === openItem.id) + 1))} / ${pad(issue.all.length)}`
+            }
+          />
+        ) : null}
+      </FrameScope>
     </LayoutGroup>
   );
 }
@@ -1497,7 +1503,8 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
 function Countdown({ item, folio, franchise, onOpen }: { item: Item; folio: string; franchise?: Franchise; onOpen: () => void }) {
   const page = usePageProgress();
   const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "center center"] });
+  const container = useFrame();
+  const { scrollYProgress } = useScroll({ container, target: ref, offset: ["start end", "center center"] });
   const t = useTransform(() => (page ? Math.max(0, Math.min(1, (page.get() - 0.3) / 0.7)) : scrollYProgress.get()));
   const scale = useTransform(t, [0, 1], [0.7, 1]);
   const x = useTransform(t, [0, 1], ["12%", "0%"]);

@@ -37,6 +37,8 @@ export const Entry = z.object({
   date: day.nullable(),
   when: day.nullable(),
   tags: z.array(z.string()),
+  /** The game's genre as its store page or the press puts it; null for what is not one game. */
+  genre: z.string().nullable(),
   source: z.string(),
   url: z.string().nullable(),
   /** Other pages on the same story: where a picture is looked for when the source has none. */
@@ -103,6 +105,7 @@ export const Stored = z.object({
   date: day.nullable(),
   when: day.optional(),
   tags: z.array(z.string()).optional(),
+  genre: z.string().optional(),
   source: z.string(),
   url: z.string().optional(),
   image: z.string().optional(),
@@ -141,7 +144,7 @@ const slug = (s) =>
 /** Model entry → stored entry (nulls dropped). */
 export function store(e) {
   const out = { ...e };
-  for (const k of ["when", "url", "image", "video"]) if (out[k] == null) delete out[k];
+  for (const k of ["when", "url", "image", "video", "genre"]) if (out[k] == null) delete out[k];
   if (!out.tags?.length) delete out.tags;
   // Kept for the picture search, then left out of the file (Stored has no such field).
   if (!out.also?.length) delete out.also;
@@ -169,6 +172,8 @@ export function tidy(brief) {
     importance: Math.max(1, Math.min(3, Math.round(e.importance || 1))),
     body: e.body.filter(Boolean).slice(0, 4),
     tags: e.tags.map((t) => t.toLowerCase().trim()).filter(Boolean).slice(0, 3),
+    // One or two words, capitalised as a sentence ("Extraction shooter"), or nothing.
+    genre: e.genre?.trim() ? e.genre.trim().replace(/^./, (c) => c.toUpperCase()).slice(0, 24) : null,
     also: [...new Set((e.also ?? []).filter((u) => /^https?:\/\//.test(u) && u !== e.url))].slice(0, 3),
     image: null,
     // Kept as the URL here; checked against YouTube, and stored as what it is, when the edition is written.

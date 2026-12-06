@@ -197,13 +197,64 @@ body {
   }
 }
 
-/* The magazine snaps page by page (components/updatr/Pages.tsx); off for the
-   length of an animated jump. */
-html.updatr-snap {
+/* The magazine snaps page by page (components/updatr/Pages.tsx), on the frame
+   (or the document, where there is none); off for the length of an animated jump. */
+.updatr-snap {
   scroll-snap-type: y mandatory;
 }
-html.updatr-snap.updatr-snap-off {
+.updatr-snap.updatr-snap-off {
   scroll-snap-type: none;
+}
+
+/*
+ * vvt (components/updatr/Frame.tsx): the issue is a frame on a black screen,
+ * from the top of the screen to just above Safari's bar or the home indicator
+ * (--frame-b), its bottom corners rounded (--frame-r). Beyond it, always black:
+ * the ground, the html and body behind it, and the browser's bars (themeColor).
+ * A page is the frame's height (--page-h).
+ */
+html:has(.u-frame),
+html:has(.u-frame) body {
+  background: #000;
+}
+.u-frame-ground {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 100lvh;
+  overflow: hidden;
+  background: #000;
+}
+.u-frame {
+  position: absolute;
+  inset: 0 0 var(--frame-b, 6px);
+  margin: 0 auto;
+  max-width: 520px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  background: var(--ground);
+  border-radius: 0 0 var(--frame-r, 28px) var(--frame-r, 28px);
+  /* Safari won't clip composited children (anything moving on a transform)
+     to a scroller's radius: the clip path does. It also clips what is fixed
+     inside the frame (the pull readouts) to it. */
+  clip-path: inset(0 round 0 0 var(--frame-r, 28px) var(--frame-r, 28px));
+  /* The home indicator is out in the black: nothing inside makes room for it. */
+  --sab: 0px;
+  --page-h: calc(100lvh - var(--frame-b, 6px));
+}
+.u-frame::-webkit-scrollbar {
+  display: none;
+}
+/* What sits over the issue takes the frame's box. */
+.u-framed {
+  position: fixed;
+  inset: 0 0 var(--frame-b, 0px);
+  margin: 0 auto;
+  max-width: var(--frame-w, none);
+  clip-path: inset(0 round 0 0 var(--frame-r, 0px) var(--frame-r, 0px));
+  --sab: 0px;
 }
 
 /*

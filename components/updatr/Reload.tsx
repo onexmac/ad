@@ -6,6 +6,7 @@ import { springs } from "@/lib/histok/springs";
 import { haptic } from "@/lib/histok/haptic";
 import { CANCEL_SPRING, CLOSE_SPRING, freshVelocity, resist } from "@/lib/updatr/flight";
 import { pad } from "@/lib/updatr/format";
+import { scrollLocked, scrollMax, scrollTop } from "@/lib/updatr/scroller";
 import { Arrow } from "./Arrow";
 
 /** How far the page lifts past its end (asymptote, px). */
@@ -71,11 +72,10 @@ export function useEdgePull({
     let base = 0;
     let isArmed = false;
     let last = { y: 0, t: 0, v: 0 };
-    const max = () => Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
     // +1 when the pull runs with the finger going down (top), -1 going up (bottom).
     const sign = edge === "top" ? 1 : -1;
-    const atEnd = () => (edge === "top" ? window.scrollY <= 0 : window.scrollY >= max() - 1);
-    const blocked = () => !live.current.enabled || document.body.style.overflow === "hidden";
+    const atEnd = () => (edge === "top" ? scrollTop() <= 0 : scrollTop() >= scrollMax() - 1);
+    const blocked = () => !live.current.enabled || scrollLocked();
     const arm = (on: boolean) => {
       if (on === isArmed) return;
       isArmed = on;
@@ -203,7 +203,7 @@ export function PullReadout({
   return (
     <motion.div
       aria-hidden
-      className="pointer-events-none fixed inset-x-0 bottom-0 z-0 mx-auto w-full max-w-[520px] bg-ground pb-[calc(var(--sab)+30px)] pl-5 pr-[88px] pt-4"
+      className="pointer-events-none fixed inset-x-0 bottom-[var(--frame-b,0px)] z-0 mx-auto w-full max-w-[520px] bg-ground pb-[calc(var(--sab)+30px)] pl-5 pr-[88px] pt-4"
       style={{ opacity }}
     >
       <div className="mono flex items-center justify-between text-ink-soft">
@@ -422,7 +422,7 @@ export function ReloadScreen({
   const secs = (elapsed / 1000).toFixed(2).padStart(5, "0");
 
   return (
-    <div className="fixed inset-0 z-[45]" role="status" aria-live="polite" aria-label={`Fetching issue ${issueNo}`}>
+    <div className="u-framed z-[45]" role="status" aria-live="polite" aria-label={`Fetching issue ${issueNo}`}>
       {/* The page dims a touch behind the screen while it rises or is pulled away. */}
       <motion.div className="absolute inset-0 bg-scrim/10" style={{ opacity: veil }} />
       <motion.div

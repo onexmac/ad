@@ -5,6 +5,9 @@ import { AnimatePresence, animate, motion, useMotionValue, useScroll, useTransfo
 import { springs } from "@/lib/histok/springs";
 import { haptic } from "@/lib/histok/haptic";
 import { freshVelocity, lerp } from "@/lib/updatr/flight";
+import { harmonics } from "@/lib/harmonics";
+import { scrollTarget, scrollTop } from "@/lib/updatr/scroller";
+import { FRAME_R, useFrame } from "./Frame";
 
 export type Tab = { id: string; label: string; anchor: string };
 
@@ -20,6 +23,14 @@ const COLUMN = 520;
 const GUTTER = 3;
 /** The ink square's share of the frame at the very top of the issue. */
 const MIN_FILL = 0.16;
+/**
+ * In the vvt frame (components/updatr/Frame.tsx) the square sits INSET from
+ * the frame's lower right corner, so that corner is the frame's curve drawn
+ * inward (harmonics): 28 − 12 = 16. Its other corners stay square; the bar,
+ * once open, takes the same curve at its lower left. The ink inside follows
+ * the square's corner across the gutter and the hairline (16 − 3 − 1 = 12).
+ */
+const CORNER = harmonics(FRAME_R, INSET, 0);
 /** Histok's chrome spring. */
 const HOME_SPRING = { type: "spring" as const, stiffness: 280, damping: 30, mass: 1 };
 /** Scrolling this far with the bar open folds it back. */
@@ -61,7 +72,8 @@ export function BottomBar({
   hidden?: boolean;
   onGo: (tab: Tab) => void;
 }) {
-  const { scrollYProgress } = useScroll();
+  const frame = useFrame();
+  const { scrollYProgress } = useScroll({ container: frame });
   const box = useRef<HTMLDivElement>(null);
   const face = useRef<HTMLButtonElement>(null);
   const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
@@ -134,6 +146,14 @@ export function BottomBar({
   const folioOpacity = useTransform(open, [0, 0.35], [1, 0], { clamp: true });
   const tabsOpacity = useTransform(open, [0.6, 1], [0, 1], { clamp: true });
   const tabsY = useTransform(open, [0, 1], [10, 0], { clamp: true });
+  // In the frame: the open bar's lower left takes the frame's curve too, and
+  // the ink, wherever it reaches a rounded corner, follows it across the
+  // gutter and the hairline (never more than half its own size).
+  const leftCorner = useTransform(open, [0.4, 1], [0, CORNER], { clamp: true });
+  const inkCorner = useTransform(() => Math.min(harmonics(CORNER, gutter.get() + 1, 0), inkW.get() / 2, inkH.get() / 2));
+  const inkLeft = useTransform(() =>
+    Math.min(harmonics(leftCorner.get(), gutter.get() + 1, 0), inkH.get() / 2) * clamp01((fill.get() - 0.9) / 0.1),
+  );
   const shadow = useTransform(
     open,
     (v) => `0 18px 40px -18px rgba(11,11,11,${(0.55 * clamp01(v)).toFixed(3)})`,
@@ -186,7 +206,7 @@ export function BottomBar({
   // While open: a tap elsewhere (which then only dismisses), a scroll, or Escape folds it back.
   useEffect(() => {
     if (!isOpen) return;
-    const y0 = window.scrollY;
+    const y0 = scrollTop();
     const onDown = (e: PointerEvent) => {
       if (!box.current || box.current.contains(e.target as Node)) return;
       fold();
@@ -201,17 +221,18 @@ export function BottomBar({
       window.setTimeout(() => document.removeEventListener("click", s, true), 600);
     };
     const onScroll = () => {
-      if (!jumping.current && Math.abs(window.scrollY - y0) > SCROLL_FOLD_PX) fold();
+      if (!jumping.current && Math.abs(scrollTop() - y0) > SCROLL_FOLD_PX) fold();
     };
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") fold();
     };
+    const scroller = scrollTarget();
     document.addEventListener("pointerdown", onDown, true);
-    window.addEventListener("scroll", onScroll, { passive: true });
+    scroller.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("keydown", onKey);
     return () => {
       document.removeEventListener("pointerdown", onDown, true);
-      window.removeEventListener("scroll", onScroll);
+      scroller.removeEventListener("scroll", onScroll);
       window.removeEventListener("keydown", onKey);
       // A pending swallow is for the tap that folded the bar: it outlives the
       // open state and removes itself on that click or after its timeout.
@@ -277,7 +298,10 @@ export function BottomBar({
           className="fixed z-30 overflow-hidden"
           style={{
             right: `max(${INSET}px, calc((100% - ${COLUMN}px) / 2 + ${INSET}px))`,
-            bottom: `calc(var(--sab) + ${INSET}px)`,
+            // Above the frame's end, or the home indicator where there is no frame.
+            bottom: `calc(var(--frame-b, var(--sab)) + ${INSET}px)`,
+            borderBottomRightRadius: frame ? CORNER : 0,
+            borderBottomLeftRadius: frame ? leftCorner : 0,
             width,
             height,
             boxShadow: shadow,
@@ -350,12 +374,12 @@ export function BottomBar({
           }}
         >
           {/* Hairline frame: where the square ends. */}
-          <span aria-hidden className="pointer-events-none absolute inset-0 border border-ink" />
+          <span aria-hidden className="pointer-events-none absolute inset-0 border border-ink" style={{ borderRadius: "inherit" }} />
           {/* The ink: reading progress, then the bar itself. */}
           <motion.span
             aria-hidden
             className="pointer-events-none absolute bg-ink"
-            style={{ right: gutter, bottom: gutter, width: inkW, height: inkH }}
+            style={{ right: gutter, bottom: gutter, width: inkW, height: inkH, borderBottomRightRadius: frame ? inkCorner : 0, borderBottomLeftRadius: frame ? inkLeft : 0 }}
           />
 
           {/* Folded face: the page you are on. Tap to open. The blend sits on
@@ -389,8 +413,10 @@ export function BottomBar({
               style={{ scaleX: scrollYProgress }}
             />
             <div className="grid h-full p-[5px]" style={{ gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))` }}>
-              {tabs.map((t) => {
+              {tabs.map((t, i) => {
                 const on = t.id === current;
+                // The first and last keys sit 5 px inside the open bar's rounded corners.
+                const edge = frame ? harmonics(CORNER, 5, 0) : 0;
                 return (
                   <motion.button
                     key={t.id}
@@ -410,6 +436,7 @@ export function BottomBar({
                         layoutId="updatr-tab"
                         transition={springs.snappy}
                         className="pointer-events-none absolute inset-0 bg-paper"
+                        style={{ borderBottomLeftRadius: i === 0 ? edge : 0, borderBottomRightRadius: i === tabs.length - 1 ? edge : 0 }}
                       />
                     ) : null}
                     <span className={`mono relative ${on ? "text-ink" : "text-paper/60"}`}>{t.label}</span>

@@ -147,9 +147,12 @@ export function Papers({
   first = 0,
   className = "",
   paperClass = "",
+  onOpen,
 }: {
   papers: Paper[];
   label: string;
+  /** Told which paper unfolds, when the reader opens another. */
+  onOpen?: (i: number) => void;
   /** A folded paper's height. */
   band?: number;
   gap?: number;
@@ -189,6 +192,7 @@ export function Papers({
                 onClick={() => {
                   haptic.select();
                   setOpen(i);
+                  onOpen?.(i);
                 }}
                 className="absolute inset-0 z-[2]"
               />

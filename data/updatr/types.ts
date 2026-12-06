@@ -10,6 +10,8 @@ export type Franchise = {
   studio: string;
   /** What I watch it for, one line. */
   watching: string;
+  /** A game's genre ("Arena shooter"): For you's line says it for this one's entries. */
+  genre?: string;
 };
 
 /**
@@ -52,6 +54,8 @@ export type Item = {
   /** 3 changes what the reader does this week, 2 worth knowing, 1 context. */
   importance?: number;
   tags?: string[];
+  /** The game's genre, one or two words ("Extraction shooter"); without it, its franchise's (genreOf). */
+  genre?: string;
   /** Picked by the reader's taste from the suggestion pool or an earlier week. */
   suggested?: { reason: string | null; week?: number };
 };

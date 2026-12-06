@@ -27,6 +27,9 @@ import {
 } from "@/lib/updatr/flight";
 import type { Carrier } from "@/lib/updatr/carrier";
 import { PREVIEW } from "@/lib/updatr/lab";
+import { lockScroll } from "@/lib/updatr/scroller";
+import { harmonics } from "@/lib/harmonics";
+import { FRAME_R, useFrame } from "./Frame";
 import { Arrow } from "./Arrow";
 import { Bookmark } from "./Bookmark";
 
@@ -104,12 +107,15 @@ function Halo({
   children,
   className,
   style,
+  corner = 0,
 }: {
   onPress: () => void;
   label: string;
   children: ReactNode;
   className?: string;
   style?: React.ComponentProps<typeof motion.button>["style"];
+  /** Its lower left corner, when it sits in the frame's (harmonics); the ring around it follows. */
+  corner?: number;
 }) {
   const [down, setDown] = useState(false);
   return (
@@ -127,13 +133,14 @@ function Halo({
       animate={{ scale: down ? 0.94 : 1 }}
       transition={down ? springs.snappy : springs.popping}
       className={`pointer-events-auto relative ${className ?? ""}`}
-      style={{ WebkitTapHighlightColor: "transparent", touchAction: "manipulation", ...style }}
+      style={{ WebkitTapHighlightColor: "transparent", touchAction: "manipulation", borderBottomLeftRadius: corner, ...style }}
     >
       {children}
       <span
         aria-hidden
         className="absolute -inset-[6px] border-[6px] border-accent"
         style={{
+          borderBottomLeftRadius: corner ? corner + 6 : 0,
           opacity: down ? 1 : 0,
           transition: down ? "opacity 80ms ease-out" : "opacity 180ms ease-out 120ms",
           pointerEvents: "none",
@@ -186,6 +193,8 @@ export function Detail({
   play?: boolean;
 }) {
   const t = { ...STRINGS, ...skin?.strings };
+  // In the frame, the keys at its lower corners follow its curve: 16 px in from both edges.
+  const edge = useFrame() ? harmonics(FRAME_R, 16, 0) : 0;
   const [carried] = useState<Carrier | undefined>(() => origin?.carrier);
   // Follow this entry for updates (the bookmark in the controls).
   const watch = useWatching();
@@ -316,13 +325,12 @@ export function Detail({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Body scroll lock, released the moment an exit starts so the page under a
-  // closing article already scrolls.
-  const lockPrev = useRef<string | null>(null);
+  // The issue's scroll lock (lib/updatr/scroller.ts), released the moment an
+  // exit starts so the page under a closing article already scrolls.
+  const release = useRef<(() => void) | null>(null);
   const unlock = () => {
-    if (lockPrev.current === null) return;
-    document.body.style.overflow = lockPrev.current;
-    lockPrev.current = null;
+    release.current?.();
+    release.current = null;
   };
 
   const close = (how: Exit) => {
@@ -390,10 +398,9 @@ export function Detail({
     closeRef.current = close;
   });
 
-  // Body scroll lock + Escape.
+  // Scroll lock + Escape.
   useEffect(() => {
-    lockPrev.current = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    release.current = lockScroll();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") closeRef.current("button");
     };
@@ -719,7 +726,7 @@ export function Detail({
   return (
     <div
       // Once it is leaving, the page underneath is live again (scroll, taps).
-      className={`fixed inset-0 z-50 ${stage === "flying-home" || stage === "leaving" ? "pointer-events-none" : ""}`}
+      className={`u-framed z-50 ${stage === "flying-home" || stage === "leaving" ? "pointer-events-none" : ""}`}
       role="dialog"
       aria-modal="true"
       aria-label={item.title}
@@ -899,6 +906,7 @@ export function Detail({
             onPress={() => close("button")}
             className="grid h-12 w-12 place-items-center bg-ink text-paper"
             style={{ x: swipeX }}
+            corner={edge}
           >
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden>
               <path d="M12.5 4l-6 6 6 6" stroke="currentColor" strokeWidth="2.25" strokeLinecap="square" />
@@ -949,6 +957,7 @@ export function Detail({
                   rel="noreferrer"
                   aria-label={t.source}
                   className="pointer-events-auto grid h-12 w-12 place-items-center bg-ink text-paper"
+                  style={{ borderBottomRightRadius: edge }}
                 >
                   <Arrow dir="out" />
                 </a>
@@ -958,6 +967,7 @@ export function Detail({
                   target="_blank"
                   rel="noreferrer"
                   className="mono pointer-events-auto flex h-12 items-center gap-2 bg-ink px-4 text-paper"
+                  style={{ borderBottomRightRadius: edge }}
                 >
                   {t.source} <Arrow dir="out" />
                 </a>

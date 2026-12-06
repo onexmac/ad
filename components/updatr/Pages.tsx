@@ -2,13 +2,16 @@
 
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { useScroll, type MotionValue } from "motion/react";
+import { snapRoot, viewHeight } from "@/lib/updatr/scroller";
+import { useFrame } from "./Frame";
 
 /*
- * The magazine as pages. Every section is one screen tall (100svh, so it is
- * whole with Safari's bars out) and the page snaps to them (mandatory snap on
- * the document, turned on by useSnapPages): a flick lands on a page with the
- * browser's own momentum, and nothing else about scrolling changes, so the
- * edge pulls, the scroll-linked blocks and the strips work as before.
+ * The magazine as pages. Every section is one frame tall (the vvt frame,
+ * components/updatr/Frame.tsx: --page-h; 100svh where there is no frame) and
+ * the frame snaps to them (mandatory snap, turned on by useSnapPages): a
+ * flick lands on a page with the browser's own momentum, and nothing else
+ * about scrolling changes, so the edge pulls, the scroll-linked blocks and
+ * the strips work as before.
  *
  * A page that can run longer than a screen (Watching, the archive, the
  * colophon) is `tall`: it grows with its content and carries stops of its own,
@@ -41,7 +44,8 @@ export function Page({
   children: ReactNode;
 }) {
   const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "start start"] });
+  const container = useFrame();
+  const { scrollYProgress } = useScroll({ container, target: ref, offset: ["start end", "start start"] });
   return (
     <section
       ref={ref}
@@ -49,7 +53,7 @@ export function Page({
       data-section={name}
       data-tab={tab}
       data-folio={folio}
-      className={`relative snap-start ${tall ? "min-h-[100svh]" : "h-[100svh] overflow-clip"} ${className}`}
+      className={`relative snap-start ${tall ? "min-h-[var(--page-h,100svh)]" : "h-[var(--page-h,100svh)] overflow-clip"} ${className}`}
     >
       <PageProgress.Provider value={tall ? null : scrollYProgress}>{children}</PageProgress.Provider>
       {tall ? <Stops target={ref} /> : null}
@@ -57,18 +61,18 @@ export function Page({
   );
 }
 
-/** Extra snap stops inside a tall page: a screen apart, and one where its end meets the screen's bottom. */
+/** Extra snap stops inside a tall page: a frame apart, and one where its end meets the frame's bottom. */
 function Stops({ target }: { target: RefObject<HTMLElement | null> }) {
   const [stops, setStops] = useState<number[]>([]);
   useEffect(() => {
     const el = target.current;
     if (!el) return;
-    // 100svh in pixels: the bars-out height, which does not change as they move.
+    // A page's height in pixels: the frame's, or 100svh (the bars-out height) where there is none.
     const probe = document.createElement("div");
-    probe.style.cssText = "position:fixed;top:0;left:0;width:1px;height:100svh;visibility:hidden;pointer-events:none";
-    document.body.appendChild(probe);
+    probe.style.cssText = "position:absolute;top:0;left:0;width:1px;height:var(--page-h,100svh);visibility:hidden;pointer-events:none";
+    el.appendChild(probe);
     const measure = () => {
-      const h = probe.getBoundingClientRect().height || window.innerHeight;
+      const h = probe.getBoundingClientRect().height || viewHeight();
       const end = el.offsetHeight - h;
       const out: number[] = [];
       for (let y = h; y < end - h * 0.25; y += h) out.push(Math.round(y));
@@ -94,10 +98,10 @@ function Stops({ target }: { target: RefObject<HTMLElement | null> }) {
   );
 }
 
-/** Mandatory snap on the document while the magazine is up. */
+/** Mandatory snap on the frame (or the document) while the magazine is up. */
 export function useSnapPages() {
   useEffect(() => {
-    const root = document.documentElement;
+    const root = snapRoot();
     root.classList.add("updatr-snap");
     return () => root.classList.remove("updatr-snap", "updatr-snap-off");
   }, []);
@@ -109,5 +113,5 @@ export function useSnapPages() {
  * page, so turning it back on moves nothing.
  */
 export function snapOff(off: boolean) {
-  document.documentElement.classList.toggle("updatr-snap-off", off);
+  snapRoot().classList.toggle("updatr-snap-off", off);
 }
