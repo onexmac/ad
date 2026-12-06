@@ -62,7 +62,7 @@ type High = { id: string; book: string; lang: Lang; u: string; a: { i: number; o
 /** One of the reader's own sections of the shelf. `hand`: its books lie as the reader put them; until then the one
  *  opened last lies first. The first of them is "My bookshelf"; a book in none of them is in the library. */
 type Shelf = { id: string; name?: string; books: string[]; hand?: boolean };
-type Store = { v?: number; s: Settings; pos: Record<string, Pos>; marks: Mark[]; highs: High[]; open?: string; speed?: Record<string, { w: number; ms: number }>; id?: string; seen?: { rows?: boolean }; shelves?: Shelf[]; lib?: string[]; started?: boolean; startLaid?: string[]; done?: Record<string, true>; bed?: string; bedOnce?: true; view?: "grid" | "list" };
+type Store = { v?: number; s: Settings; pos: Record<string, Pos>; marks: Mark[]; highs: High[]; open?: string; speed?: Record<string, { w: number; ms: number }>; id?: string; seen?: { rows?: boolean }; shelves?: Shelf[]; lib?: string[]; libOf?: string; started?: boolean; startLaid?: string[]; done?: Record<string, true>; bed?: string; bedOnce?: true; view?: "grid" | "list" };
 /** An edition's name where things go by edition (the popular quotes): the book and its language. */
 const edKey = (b: { id: string; lang: Lang }) => `${b.id}:${b.lang}`;
 /** A language in its own name, as the language setting shows it. */
@@ -554,9 +554,17 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       for (const sh of shelves()) sh.books = sh.books.filter((x) => x !== first);
     }
   }
+  // The library stands in the shelf's own order (book.json `order`, the order Marcos keeps on Bookshelf), or in the
+  // one the reader dragged it into, but only while the shelf's order is still the one it was dragged against
+  // (`libOf`): when the shelf's order changes, the library takes it (Marcos, 6 Dec: "Why the books don't have the
+  // order of the bookshelf?" A library dragged before 2.7.1 had kept the old order on his phone).
   const libIds = () => {
     const on = shelved();
     const rest = ids.filter((id) => !on.has(id));
+    if (store.lib && store.libOf !== ids.join()) {
+      delete store.lib;
+      delete store.libOf;
+    }
     const laid = known(store.lib ?? []).filter((id) => !on.has(id));
     return [...laid, ...rest.filter((id) => !laid.includes(id))];
   };
@@ -1167,7 +1175,10 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
             continue;
           }
           if (key === "lib") {
-            if (sec === to) store.lib = books;
+            if (sec === to) {
+              store.lib = books;
+              store.libOf = ids.join();
+            }
             continue;
           }
           const sh = all.find((x) => x.id === key);

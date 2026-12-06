@@ -21,6 +21,7 @@ The second and third numbers are single digits and roll over like an odometer (1
 
 - **0.1.3** The Book of Hunny is by M. Navarro. Sallie (S. S.) is its narrator and lives inside the book; never sign the book, a card or a quote with her name.
 
+- **2.7.9** An order the reader dragged is kept with the shelf order it was dragged against: when the shelf's order changes, it gives way. Never let something saved on the phone outrank a change made since.
 - **2.7.2** A book's arrival never waits on another book's: they start 0.6 s apart and overlap.
 - **2.4.5** Count memory for every book on the shelf, not for one: make only what the next tap needs, decode only the chapter being read and its neighbours, and let a picture go once it is up in the GL.
 - **1.9.8** Never let a picture's edge cut a shadow: give it room for as far as it can fall while the thing moves, and look at its edges in a 3x screenshot.
@@ -41,6 +42,16 @@ The second and third numbers are single digits and roll over like an odometer (1
 Open: from Marcos's notes on Bees of 5 Dec, still to be drawn: Mica smaller on the first-age map, and the bridge scene (not in the book yet) with Lena watching from the water. Whether the first-age map's lake should be made smaller too, as the later one was, waits for Marcos, and so does whether 1.9.5's bees should be bigger. Twelve waits for Marcos's pick of the band of bears. The sixteen books of 2.4.0 went out with the choices their sessions had made, and Marcos's answers are still to come: in batch 1, the voice of the two samples, whether Panchita's later tales stay (all seven, four, or none), and Peter and Wendy's 1911 wording (as printed, with a note, or softened); in batch 2, The War of the Buttons' slurs (softened or exact), Becky's accent in A Little Princess, "Tuanis", Anne's miles or km, and Mis montañas' 1914 or modern spelling. Five of batch 1's books are in English only so far, and two in Spanish only. On the maps the jagulars' place is named, not drawn. Not tried on an iPhone yet: the shelf of eighteen books, the three shelf fixes of the last push (1.9.3's canvas put back after an arrival, 1.9.7's covers coming back from a book, 1.9.8's turned book held up), the sections and moving books between them, the page turn, the chapter card, the sideways slide, the box that pushes the words aside, the cloth ribbon, its hollow pull and its lean with the phone, the shelf's footer, where the selection's card sits against the phone's own menu, and the copy on a kept row's long press. Also not tried on an iPhone: the bedside and its library books fetched on tap, the list view, the fade-in at a hard start, the felt, the overlapped arrival, and the salmon cloth with its brick foil.
 
 The Book of Hunny's text is copied here from `onexmac/magi` (`books_of_hunny/hunny.md` and `miel.md`), with Marcos's yes (3 Dec). `magi` stays the source: when the book changes there, copy it again, leaving out the author's working note.
+
+## 2.7.9 · 2026-12-06 16:55
+
+**Claude:** The library finally stands in the order you keep on Bookshelf, even on a phone that had a book dragged around in it before.
+
+- **Bug fix.** Marcos, 6 Dec: "Why the books don't have the order of the bookshelf?"
+  - Cause: a book let go in the library wrote the whole library's order to the phone, and that order outranked the shelf's own for good, so 2.7.1's order never reached a phone where a book had been dragged in the library before it.
+  - Don't: let an order saved on the phone outrank a shelf order that changed after it was saved.
+- An order dragged in the library is kept with the shelf order it was made against, and gives way when that order changes. A drag made after that still holds.
+- ([#430](https://github.com/onexmac/ad/pull/430))
 
 ## 2.7.8 · 2026-12-06 16:45
 
