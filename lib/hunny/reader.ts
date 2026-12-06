@@ -38,7 +38,7 @@ import { GRAIN, grainTile } from "./grain";
 // `replay`: a lab's own start (eva01, eva02): a tap on the shelf away from any book lets the books on screen arrive
 // again. `slow`: eva01's bench: as they do, the network is acted out as a slow one, so an arrival is seen held while
 // a book's inside comes in (`inside`)
-export type HunnyData = { shelf: ShelfBook[]; base: string; fonts?: string; keep?: boolean; version?: string; changelog?: string; logUrl?: string; paceUrl?: string; bench?: boolean; start?: string; replay?: boolean; slow?: boolean; probe?: boolean; place?: Record<string, { u: string; i: number }> };
+export type HunnyData = { shelf: ShelfBook[]; base: string; fonts?: string; keep?: boolean; version?: string; changelog?: string; logUrl?: string; paceUrl?: string; bench?: boolean; start?: string; replay?: boolean; slow?: boolean; place?: Record<string, { u: string; i: number }> };
 
 type FaceId = "news" | "garamond" | "literata" | "inter";
 type ThemeId = "paper" | "hunny" | "wood" | "night";
@@ -838,35 +838,6 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     };
     lib.addEventListener("click", again);
     cleanups.push(() => lib.removeEventListener("click", again));
-  }
-  // eva01's bench, `data.probe`: what this screen tells the page, and how finely each book on the shelf is drawn for
-  // it, in px of canvas to a px of the page (Marcos, 5 Dec, from his iPhone: "Does this look sharp to you?": the
-  // cover soft beside the page's own text, and drawn finely in testing). Read off the phone, not guessed at.
-  if (data.probe) {
-    const probe = h("div", "hb-probe");
-    frame.appendChild(probe);
-    const ratio = (c: HTMLCanvasElement | null) => (c && c.offsetWidth ? (c.width / c.offsetWidth).toFixed(2) + "×" : "–");
-    const look = () => {
-      probe.hidden = !shelf;
-      if (!shelf) return;
-      const vv = window.visualViewport;
-      const books = [...lib.querySelectorAll<HTMLElement>(".lib-card[data-book]")].map((c) => {
-        const deepOn = c.classList.contains("b3on");
-        return `${c.dataset.book} ${deepOn ? "3d " + ratio(c.querySelector<HTMLCanvasElement>("canvas.b3")) : "painted"} face ${ratio(c.querySelector<HTMLCanvasElement>(".bk-face"))}`;
-      });
-      probe.textContent = [
-        `dpr ${window.devicePixelRatio} · zoom ${vv ? vv.scale.toFixed(2) : "–"} · ${window.innerWidth}×${window.innerHeight} · screen ${screen.width}×${screen.height} · 3dppx ${window.matchMedia?.("(resolution: 3dppx)").matches ? "yes" : "no"}`,
-        books.join(" · "),
-        deep ? deep.stats() : deepNone ? "no depth" : "depth coming",
-      ].join("\n");
-    };
-    // (first once the app is laid out: `shelf` is not yet)
-    const t = window.setInterval(look, 1000);
-    window.setTimeout(look, 0);
-    cleanups.push(() => {
-      clearInterval(t);
-      probe.remove();
-    });
   }
   /** The book in depth has taken over this card: a due book is let out under it, unseen, once it is all there
    *  (hunny.css: .b3 fades in over .35 s). */

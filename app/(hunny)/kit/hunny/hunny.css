@@ -392,8 +392,6 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 .bk-in::after { content: ""; position: absolute; inset: 0; background: #000; opacity: calc(var(--dim, 0) * .26); }
 .lib-ver { font: 500 10.5px/1 var(--ui); letter-spacing: .1em; color: var(--mute); background: none; border: 0; padding: 10px 8px; margin: -10px 0 -10px 4px; cursor: pointer; font-style: normal; font-variant-numeric: tabular-nums; }
 .lib-ver:active { color: var(--accent); }
-/* eva01's bench: the screen's density and each book's, read off the phone (reader.ts, `probe`) */
-.hb-probe { position: absolute; left: 14px; right: 14px; bottom: 104px; z-index: 9; pointer-events: none; white-space: pre-wrap; padding: 8px 10px; border-radius: 10px; background: var(--lib-panel); box-shadow: 0 0 0 1px var(--lib-line); font: 500 9.5px/1.4 ui-monospace, Menlo, monospace; color: var(--lib-ink); }
 
 /* changes: a sheet inside the frame, 6 px in, its corners drawn from the frame's (28 − 6 = 22) */
 .hb-log { position: absolute; left: 6px; right: 6px; top: 56px; bottom: 6px; z-index: 11; border-radius: 22px; background: var(--surf); box-shadow: 0 0 0 1px var(--line); display: flex; flex-direction: column; overflow: hidden; visibility: hidden; pointer-events: none; will-change: transform; max-width: 620px; margin: 0 auto; }

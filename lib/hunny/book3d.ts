@@ -96,8 +96,6 @@ export type Shelf3D = {
   /** This card's book is the one likely to be opened next (reader.ts: the one whose opening is made ahead): it is
    *  made ready to open (`fine`), and only it. */
   prime(card: HTMLElement | null): void;
-  /** eva01's bench: the drawing surface as asked for and as the browser gave it, and the density drawn at. */
-  stats(): string;
   drop(): void;
 };
 export type Shelf3DOpts = {
@@ -993,18 +991,14 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
   // back is shown afresh, as it is. So each book's picture is put back in its place, the same canvas holding the same
   // drawing (nothing is seen to go), once an arrival is over, again once the shelf is quiet after it, when the
   // screen's density changes, and when the page is seen again.
-  let relaid = 0;
   function relay() {
     if (dead || lost) return;
-    let n = 0;
     for (const b of books.values()) {
       const p = b.view.parentNode;
       if (!p || b.away || table?.b === b) continue;
       p.insertBefore(b.view, b.view.nextSibling);
       need(b);
-      n++;
     }
-    if (n) relaid++;
   }
   const onSeen = () => {
     if (document.visibilityState !== "visible") return;
@@ -2297,10 +2291,6 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
       primeCard = card;
       const b = card ? bookOf(card) : null;
       if (b?.ready && !b.arriveAt) fineSoon(b);
-    },
-    stats() {
-      const gl = renderer.getContext();
-      return `gl ${glc.width}×${glc.height} buf ${gl.drawingBufferWidth}×${gl.drawingBufferHeight} k ${K()} · put back ${relaid}${lost ? " lost" : ""}`;
     },
     calm() {
       if (table) return false;
