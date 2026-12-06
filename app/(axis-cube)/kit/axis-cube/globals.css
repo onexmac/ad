@@ -323,6 +323,14 @@ html:has(.axis-loader:not(.out)), html:has(.axis-loader:not(.out)) body { backgr
 .axis .log ul { list-style: none; }
 .axis .log li::before { content: '-'; display: inline-block; width: 2ch; margin-left: -2ch; }
 /* CLOSE, under a line across the text's width: the list scrolls under it, never into the sheet's own ground */
+/* What's New (3.5.9): the changes card's dress; a grey line over the list, then each big thing: its title on the ink
+   bar, its version in grey, its line */
+.axis .news-lede { margin: 4px 0 16px; color: var(--log-input); }
+.axis .news .rel { padding: 16px 0 18px; }
+.axis .news .news-lede + .rel { border-top: 0; padding-top: 4px; }
+.axis .news .rel h3 { margin-bottom: 10px; }
+.axis .news .rel h3 .v { flex: none; color: var(--log-input); }
+.axis .news .rel p { margin: 0; }
 .axis .log-foot { flex: none; display: flex; justify-content: center; margin: 0 18px; border-top: 2px solid var(--key-line); }
 .axis .log-close {
   margin: 10px 0 18px; padding: 12px 20px;

@@ -59,6 +59,9 @@ const changelog = fs.readFileSync(path.join(ROOT, "app/(axis-cube)/kit/axis-cube
 const version = (/^## (\d+\.\d+\.\d+) ·/m.exec(changelog) || [])[1] || "";
 const inPage = (v) => JSON.stringify(v).replace(/[<\u007f-\uffff]/g, (ch) => "\\u" + ch.charCodeAt(0).toString(16).padStart(4, "0"));   // plain ASCII in the page, whatever its encoding is taken to be
 
+// What's New (3.5.9) shows to a player back on a version they haven't opened; an artifact opens with nothing kept, as
+// a first visit would, so the app's counts that first opening as a return from long ago, and the card can be seen.
+
 // Claude's viewer takes its bars' colour from the page, late: a loader on paper to the edges and then the room on
 // black left the bars one state behind, black over the paper and paper over the room (Marcos, 1 Dec). So here the
 // loader sits in the room's frame with black round it, and the page says black: the edges are black from the first
@@ -71,7 +74,7 @@ ${css.replace(/<\/style/g, "<\\/style")}
 </style>
 <div class="axis-ground"><div id="root" class="axis"></div></div>
 <div class="axis-loader framed" id="loader" role="progressbar" aria-label="Cargando">${LOADER_HTML}</div>
-<script>window.AXIS_LOOK = "${LOOK}"; window.AXIS_LAB = "${LAB}"; window.AXIS_VERSION = ${inPage(version)}; window.AXIS_CHANGELOG = ${inPage(changelog)};</script>
+<script>window.AXIS_LOOK = "${LOOK}"; window.AXIS_LAB = "${LAB}"; window.AXIS_VERSION = ${inPage(version)}; window.AXIS_CHANGELOG = ${inPage(changelog)}; window.AXIS_NEWS_FIRST = ${!LAB};</script>
 <script>${js.outputFiles[0].text.replace(/<\/script/g, "<\\/script")}</script>
 `;
 fs.writeFileSync(path.join(OUT, NAME), page);
