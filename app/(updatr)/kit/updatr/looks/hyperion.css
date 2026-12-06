@@ -16,6 +16,12 @@
   line-height: 1.14;
   text-transform: uppercase;
 }
+/* Small print clamped to the lines its cell has room for (the count is measured: Fill, in the look). */
+[data-theme="hyperion"] .hy-lines {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
 /* Every title: heavy condensed capitals. */
 [data-theme="hyperion"] .hy-caps {
   font-family: var(--font-anton), Impact, sans-serif;

@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { motion } from "motion/react";
 import { springs } from "@/lib/histok/springs";
 import { haptic } from "@/lib/histok/haptic";
@@ -56,6 +56,35 @@ function Rail({ n, label, right }: { n: string; label: string; right?: ReactNode
       <span className="hy-line" />
       {right ? <span className="mono shrink-0 text-ink-soft">{right}</span> : null}
     </div>
+  );
+}
+
+/**
+ * Small print that takes what is left of its cell: as many whole lines as
+ * fit, the last one ending in an ellipsis, never half a line. With no room
+ * for a line it shows nothing.
+ */
+function Fill({ className = "", children }: { className?: string; children: ReactNode }) {
+  const box = useRef<HTMLSpanElement>(null);
+  const [lines, setLines] = useState<number | null>(null);
+  useLayoutEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const measure = () => {
+      const line = parseFloat(getComputedStyle(el).lineHeight);
+      if (line) setLines(Math.floor((el.clientHeight + 1) / line));
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  return (
+    <span ref={box} className={`block min-h-0 flex-1 self-stretch overflow-hidden ${className}`}>
+      <span className="hy-lines" style={{ WebkitLineClamp: lines ?? undefined, visibility: lines === 0 ? "hidden" : undefined }}>
+        {children}
+      </span>
+    </span>
   );
 }
 
@@ -796,10 +825,12 @@ export function hyperionPages(ctx: Ctx): Spec[] {
   }
 
   // Trailers: two wide stills to a page, across it; a Short stands tall beside its readings.
+  // A wide still joins the first one still alone, even with a Short between them.
   const reels: Item[][] = [];
   for (const item of issue.trailers) {
-    const last = reels[reels.length - 1];
-    if (item.video?.kind !== "short" && last?.length === 1 && last[0].video?.kind !== "short") last.push(item);
+    const wide = item.video?.kind !== "short";
+    const alone = wide ? reels.find((g) => g.length === 1 && g[0].video?.kind !== "short") : undefined;
+    if (alone) alone.push(item);
     else reels.push([item]);
   }
   reels.forEach((group, pi) => {
@@ -996,10 +1027,10 @@ export function hyperionPages(ctx: Ctx): Spec[] {
                           {verdict === "like" ? " · More" : verdict === "dislike" ? " · Less" : ""}
                         </span>
                       </span>
-                      <span className={`hy-caps mt-3 ${few ? "text-[34px]" : "text-[20px]"} ${CLAMP[4]}`}>{item.title}</span>
-                      <span className={`mt-3 text-ink-soft ${few ? "line-clamp-6 text-[14px] leading-[1.45]" : "line-clamp-5 text-[12px] leading-[1.4]"}`}>
+                      <span className={`hy-caps mt-3 shrink-0 ${few ? `text-[34px] ${CLAMP[3]}` : `text-[20px] ${CLAMP[4]}`}`}>{item.title}</span>
+                      <Fill className={`mt-3 text-ink-soft ${few ? "text-[14px] leading-[1.45]" : "text-[12px] leading-[1.4]"}`}>
                         {few ? item.body.join(" ") || item.dek : (item.body[0] ?? item.dek)}
-                      </span>
+                      </Fill>
                     </>
                   )}
                 </PressLike>
