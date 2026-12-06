@@ -13,7 +13,7 @@ import { PressLike } from "../PressLike";
 import { SnapStrip } from "../SnapStrip";
 import { useFrame } from "../Frame";
 import { FlapText } from "@/components/noticss/b/Flap";
-import { PaperStill, Papers, Pic, Rise, UNFOLD, usePosterWhen, useRise, whenLabel, type Ctx, type Spec } from "./kit";
+import { PaperStill, Papers, Pic, Piece, UNFOLD, usePiece, usePosterWhen, whenLabel, type Ctx, type Spec } from "./kit";
 
 /*
  * eva01 · hyperion: noir's voice on the technical sheet's furniture, with the
@@ -80,12 +80,14 @@ import { PaperStill, Papers, Pic, Rise, UNFOLD, usePosterWhen, useRise, whenLabe
  * Nothing scrolls sideways but the first page's posters (the old design's
  * strip, Marcos's ask): elsewhere what shares a place is Papers or a sheet.
  *
- * A page arrives as the portal's own pages do (kit.tsx, Rise; Marcos, 6 Dec):
- * each of its parts (its head, a picture, a plate, a paper, a block, a row)
- * grows into place on a spring as the page comes up, one a step behind the
- * other, and when the issue comes the parts on screen spring in at random.
- * A part is a flat thing that stands on the page's ground; parts are never
- * nested, and what abuts (a key and its block) is one part.
+ * A page builds itself (kit.tsx, pieces; Marcos, 6 Dec: "This should
+ * construct itself from right to left. Piece by piece."): what stands on it
+ * are pieces (each part of its rail, a picture, a plate, a paper, a block, a
+ * key, a row), and as the page comes up each slides into its place from the
+ * right and locks there, the right ones first, while the page before it
+ * comes apart to the left. A piece is a flat thing that stands on the page's
+ * ground. What a page's lines and grounds are stays put: only what stands on
+ * them moves.
  */
 
 /* ---------- marks ---------- */
@@ -105,14 +107,24 @@ function Brackets({ gone = false }: { gone?: boolean }) {
 /**
  * A page's head, in the same place on every page: its number in a ring, its
  * name, a hairline to a small square, what it carries. `on`: on a picture.
+ * Each is a piece of the page, so the rail builds from what it carries back
+ * to its number, the hairline drawn between them.
  */
 function Rail({ n, label, right, on = false }: { n: string; label: string; right?: ReactNode; on?: boolean }) {
   return (
     <div className={`hy-rail ${on ? "hy-rail-on" : ""}`}>
-      <span className="hy-folio mono">{n}</span>
-      <span className="hy-wide hy-t2 shrink-0">{label}</span>
-      <span className="hy-line" />
-      {right ? <span className="mono shrink-0 text-ink-soft">{right}</span> : null}
+      <Piece as="span" className="hy-folio mono">
+        {n}
+      </Piece>
+      <Piece as="span" className="hy-wide hy-t2 shrink-0">
+        {label}
+      </Piece>
+      <Piece as="span" draw className="hy-line" />
+      {right ? (
+        <Piece as="span" className="mono shrink-0 text-ink-soft">
+          {right}
+        </Piece>
+      ) : null}
     </div>
   );
 }
@@ -277,8 +289,8 @@ const STRIP_GAP = SEAM * 2;
 /** How many posters show at once: two, and half of the next. */
 const POSTERS_SHOWN = 2.5;
 
-/** The strip's counter and arrows are a part of the page too. */
-const StripFoot = ({ children }: { children: ReactNode }) => <Rise lag={4}>{children}</Rise>;
+/** The strip's counter and arrows are a piece of the page too. */
+const StripFoot = ({ children }: { children: ReactNode }) => <Piece>{children}</Piece>;
 
 /**
  * Next up, on the first page: the posters in a strip that lands on a card,
@@ -313,10 +325,10 @@ function NextPosters({ ctx }: { ctx: Ctx }) {
         fraction={fraction}
         gap={STRIP_GAP}
         Foot={StripFoot}
-        cards={ctx.posters.map((n, i) => (
-          <Rise key={n.franchise} lag={2 + Math.min(i, 2)}>
+        cards={ctx.posters.map((n) => (
+          <Piece key={n.franchise}>
             <HyPoster n={n} franchise={ctx.byId[n.franchise]} />
-          </Rise>
+          </Piece>
         ))}
       />
     </div>
@@ -358,7 +370,6 @@ function ItemPapers({
   variant,
   watch,
   onOpen,
-  rise,
 }: {
   ctx: Ctx;
   items: Item[];
@@ -367,8 +378,6 @@ function ItemPapers({
   variant?: "a" | "b";
   watch?: boolean;
   onOpen?: (i: number) => void;
-  /** The first paper's place in the page's cascade (kit.tsx, Rise). */
-  rise?: number;
 }) {
   return (
     <Papers
@@ -376,7 +385,7 @@ function ItemPapers({
       band={BAND}
       gap={SEAM}
       onOpen={onOpen}
-      rise={rise}
+      pieces
       papers={items.map((item) => ({
         key: item.id,
         name: item.title,
@@ -423,13 +432,17 @@ const CAPS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
  * indicator with something useful", then "genre of the games in the section
  * below"): a small square and what the open thing is. The words flap in when
  * the page comes into view and flap over when another thing opens; the square
- * blinks as they change. What a page adds stands at the line's end.
+ * blinks as they change. What a page adds stands at the line's end. The
+ * square and its words are one piece of the page, as wide as the words;
+ * what a page adds is another.
  */
 function Status({ text, children }: { text: string; children?: ReactNode }) {
   return (
     <p className="hy-note hy-status">
-      <span key={text} aria-hidden className="hy-led" />
-      <FlapText text={text} flaps={CAPS} className="min-w-0 flex-1 truncate" />
+      <Piece as="span" className="hy-status-what">
+        <span key={text} aria-hidden className="hy-led" />
+        <FlapText text={text} flaps={CAPS} className="min-w-0 truncate" />
+      </Piece>
       {children}
     </p>
   );
@@ -471,10 +484,16 @@ function PlatesPage({
   const { page, seen, open, setOpen } = useOpen();
   return (
     <div ref={page} className="hy-page">
-      <Rise className="hy-head">
+      <div className="hy-head">
         <Rail n={folio} label={label} right={rail} />
-        <Status text={seen ? genreOf(ctx, items[open] ?? items[0]) : ""}>{hint ? <span className="shrink-0 text-ink-soft">Hold: more / less</span> : null}</Status>
-      </Rise>
+        <Status text={seen ? genreOf(ctx, items[open] ?? items[0]) : ""}>
+          {hint ? (
+            <Piece as="span" className="shrink-0 text-ink-soft">
+              Hold: more / less
+            </Piece>
+          ) : null}
+        </Status>
+      </div>
       <Sheet ctx={ctx} items={items} keyOf={(item) => `${slot}-${item.id}`} columns={columns} onOpen={setOpen} />
     </div>
   );
@@ -489,14 +508,16 @@ function TrailersPage({ ctx, items, folio, rail }: { ctx: Ctx; items: Item[]; fo
   const now = items[open] ?? items[0];
   return (
     <div ref={page} className="hy-page">
-      <Rise className="hy-head">
+      <div className="hy-head">
         <Rail n={folio} label="Trailers" right={rail} />
         <Status text={seen ? genreOf(ctx, now) : ""}>
-          <FlapText text={seen ? (now.video?.by ?? "") : ""} flaps={CAPS} className="max-w-[55%] shrink-0 truncate text-ink-soft" />
+          <Piece as="span" className="max-w-[55%] shrink-0 truncate text-ink-soft">
+            <FlapText text={seen ? (now.video?.by ?? "") : ""} flaps={CAPS} />
+          </Piece>
         </Status>
-      </Rise>
+      </div>
       <div className="flex min-h-0 flex-1 flex-col">
-        <ItemPapers ctx={ctx} items={items} label="Trailers" keyOf={(item) => `h-trailer-${item.id}`} watch onOpen={setOpen} rise={1} />
+        <ItemPapers ctx={ctx} items={items} label="Trailers" keyOf={(item) => `h-trailer-${item.id}`} watch onOpen={setOpen} />
       </div>
     </div>
   );
@@ -533,7 +554,6 @@ function Plate({
   open,
   across = false,
   variant,
-  lag,
   onForward,
   className = "",
 }: {
@@ -543,16 +563,14 @@ function Plate({
   open: boolean;
   across?: boolean;
   variant?: "a" | "b";
-  /** Its place in the page's cascade. */
-  lag: number;
   onForward: () => void;
   className?: string;
 }) {
   const video = !!item.video;
   const box = useRef<HTMLDivElement>(null);
-  const rise = useRise(box, lag);
+  const piece = usePiece(box);
   return (
-    <motion.div ref={box} style={rise} className={`relative min-h-0 min-w-0 overflow-hidden ${className}`}>
+    <motion.div ref={box} data-piece="" style={piece} className={`relative min-h-0 min-w-0 overflow-hidden ${className}`}>
       <Pic ctx={ctx} item={item} k={k} variant={variant} />
       <div className="hy-over" style={{ opacity: ctx.away(k) ? 0 : 1 }}>
         <span className="hy-dim" style={{ opacity: open ? 0 : 1 }} />
@@ -638,7 +656,6 @@ function Sheet({
           open={n === 1 || i === open}
           across={!twoCols || (n === 3 && i === 0)}
           variant={variant}
-          lag={1 + i}
           onForward={() => forward(i)}
           className={n === 3 && i === 0 ? "col-span-2" : ""}
         />
@@ -656,7 +673,7 @@ function Contents({ ctx, folio, next }: { ctx: Ctx; folio: string; next: string 
   const alone = (i: number) => toc.length % 2 === 1 && i === toc.length - 1;
   return (
     <div className="flex h-full flex-col">
-      <Rise className="tone-accent hy-head pb-4">
+      <Piece className="tone-accent hy-head pb-4">
         <Rail n={folio} label="Status" right={`Nº${ctx.issueNo}`} />
         <p className="hy-caps hy-t7">
           {spell(ctx.items.length)} things moved across {spell(ctx.worlds)} worlds this week.
@@ -664,18 +681,22 @@ function Contents({ ctx, folio, next }: { ctx: Ctx; folio: string; next: string 
         <p className="hy-note mt-3">
           {pad(ctx.own)} followed · {pad(ctx.suggested)} on the radar · next date {next}
         </p>
-      </Rise>
+      </Piece>
       <div className="tone-inverse flex min-h-0 flex-1 flex-col pb-[var(--hy-foot)] pt-3">
-        <Rise lag={1} className="hy-rail px-5">
-          <h2 className="hy-wide hy-t2 shrink-0">Contents</h2>
-          <span className="hy-line" />
-          <span className="mono shrink-0 text-ink-soft">{pad(toc.length)} pages</span>
-        </Rise>
+        <div className="hy-rail px-5">
+          <Piece className="shrink-0">
+            <h2 className="hy-wide hy-t2">Contents</h2>
+          </Piece>
+          <Piece as="span" draw className="hy-line" />
+          <Piece as="span" className="mono shrink-0 text-ink-soft">
+            {pad(toc.length)} pages
+          </Piece>
+        </div>
         <ol className="grid min-h-0 flex-1 grid-cols-2 border-t border-rule-soft" style={{ gridTemplateRows: `repeat(${rows}, minmax(0, 1fr))` }}>
           {toc.map((c, i) => (
             <li key={c.anchor} className={`flex min-h-0 border-b border-rule-soft ${alone(i) ? "col-span-2" : i % 2 === 0 ? "border-r" : ""}`}>
-              {/* The lines stay; a row's words arrive, a row after the one above. */}
-              <Rise lag={2 + Math.floor(i / 2)} className="flex min-w-0 flex-1">
+              {/* The lines stay; a row's words are a piece. */}
+              <Piece className="flex min-w-0 flex-1">
                 <motion.a
                   href={`#${c.anchor}`}
                   whileTap={{ scale: 0.97 }}
@@ -690,7 +711,7 @@ function Contents({ ctx, folio, next }: { ctx: Ctx; folio: string; next: string 
                   <span className="hy-tab hy-num">{c.folio}</span>
                   <span className="hy-caps hy-t5 truncate">{c.label}</span>
                 </motion.a>
-              </Rise>
+              </Piece>
             </li>
           ))}
         </ol>
@@ -719,7 +740,7 @@ function Dial({ days }: { days: number }) {
 
 type Lead = { days: number; title: string; what: string; date: string; est: boolean; item?: Item; href?: string };
 
-/** The next date: its count in numerals as large as the block gives them (the page's one red thing), beside its picture when it has one of its own, its dial when not. */
+/** The next date: its count in numerals as large as the block gives them (the page's one red thing), beside its picture when it has one of its own, its dial when not. The block is a piece of the page, and so is its picture. */
 function Countdown({ ctx, lead, art }: { ctx: Ctx; lead: Lead; art: boolean }) {
   const item = lead.item;
   const k = item ? `h-next-${item.id}` : "";
@@ -750,46 +771,52 @@ function Countdown({ ctx, lead, art }: { ctx: Ctx; lead: Lead; art: boolean }) {
   if (item && art) {
     return (
       <div className="grid grid-cols-[minmax(0,1fr)_42%] gap-3">
+        <Piece className="min-w-0">
+          <motion.button
+            type="button"
+            whileTap={{ scale: 0.98 }}
+            transition={springs.popping}
+            onClick={() => {
+              haptic.select();
+              ctx.open(item, k, { variant: "b" });
+            }}
+            className="block w-full pl-5 text-left"
+          >
+            {count}
+            {body}
+          </motion.button>
+        </Piece>
+        <Piece className="relative min-h-50">
+          <Pic ctx={ctx} item={item} k={k} variant="b" />
+          <Brackets gone={ctx.away(k)} />
+        </Piece>
+      </div>
+    );
+  }
+  if (item) {
+    return (
+      <Piece>
         <motion.button
           type="button"
           whileTap={{ scale: 0.98 }}
           transition={springs.popping}
           onClick={() => {
             haptic.select();
-            ctx.open(item, k, { variant: "b" });
+            ctx.open(item, undefined, { variant: "b" });
           }}
-          className="block min-w-0 pl-5 text-left"
+          className="block w-full px-5 text-left"
         >
-          {count}
           {body}
         </motion.button>
-        <div className="relative min-h-50">
-          <Pic ctx={ctx} item={item} k={k} variant="b" />
-          <Brackets gone={ctx.away(k)} />
-        </div>
-      </div>
-    );
-  }
-  if (item) {
-    return (
-      <motion.button
-        type="button"
-        whileTap={{ scale: 0.98 }}
-        transition={springs.popping}
-        onClick={() => {
-          haptic.select();
-          ctx.open(item, undefined, { variant: "b" });
-        }}
-        className="block w-full px-5 text-left"
-      >
-        {body}
-      </motion.button>
+      </Piece>
     );
   }
   return (
-    <a href={lead.href} target="_blank" rel="noreferrer" className="block px-5">
-      {body}
-    </a>
+    <Piece>
+      <a href={lead.href} target="_blank" rel="noreferrer" className="block px-5">
+        {body}
+      </a>
+    </Piece>
   );
 }
 
@@ -797,19 +824,18 @@ function Countdown({ ctx, lead, art }: { ctx: Ctx; lead: Lead; art: boolean }) {
  * Dates as rows that share the page: the day in numerals in the list's first
  * column, then what it is, how long is left, and its picture when it has one
  * of its own. `roomy`: few rows, so each stands taller and takes a larger title.
- * `rise`: the first row's place in the page's cascade.
  */
-function DateRows({ ctx, items, roomy = false, art, rise = 1 }: { ctx: Ctx; items: Item[]; roomy?: boolean; art: (item: Item) => boolean; rise?: number }) {
+function DateRows({ ctx, items, roomy = false, art }: { ctx: Ctx; items: Item[]; roomy?: boolean; art: (item: Item) => boolean }) {
   return (
     <ol className="flex min-h-0 flex-1 flex-col border-t border-rule-soft">
-      {items.map((item, i) => {
+      {items.map((item) => {
         const [, m, d] = item.when!.split("-");
         const pic = art(item);
         const k = `h-date-${item.id}`;
         return (
           <li key={item.id} className={`flex min-h-12 flex-1 border-b border-rule-soft ${roomy ? "max-h-40" : "max-h-24"}`}>
-            {/* The lines stay; a row's words and its picture arrive, a row after the one above. */}
-            <Rise lag={rise + i} className="flex min-w-0 flex-1">
+            {/* The lines stay; a row's words are a piece, and its picture another. */}
+            <Piece className="flex min-w-0 flex-1">
               <motion.button
                 type="button"
                 whileTap={{ scale: 0.98, x: 4 }}
@@ -829,12 +855,12 @@ function DateRows({ ctx, items, roomy = false, art, rise = 1 }: { ctx: Ctx; item
                   <span className={`hy-caps mt-1 ${roomy ? "hy-t5" : "hy-t4"} ${CLAMP[3]}`}>{item.title}</span>
                 </span>
               </motion.button>
-              {pic ? (
-                <div className="hy-date-pic">
-                  <Pic ctx={ctx} item={item} k={k} variant="b" />
-                </div>
-              ) : null}
-            </Rise>
+            </Piece>
+            {pic ? (
+              <Piece className="hy-date-pic">
+                <Pic ctx={ctx} item={item} k={k} variant="b" />
+              </Piece>
+            ) : null}
           </li>
         );
       })}
@@ -860,12 +886,10 @@ export function hyperionPages(ctx: Ctx): Spec[] {
     render: (folio) => (
       <div className="hy-page">
         <div className="hy-head">
-          <Rise>
-            <Rail n={folio} label={`Issue ${issueNo}`} right={ctx.posters.length ? `Next up — ${pad(ctx.posters.length)}` : undefined} />
-          </Rise>
-          <Rise lag={1}>
+          <Rail n={folio} label={`Issue ${issueNo}`} right={ctx.posters.length ? `Next up — ${pad(ctx.posters.length)}` : undefined} />
+          <Piece>
             <h1 className="hy-caps hy-mast">Updatr</h1>
-          </Rise>
+          </Piece>
         </div>
         {ctx.posters.length ? <NextPosters ctx={ctx} /> : null}
       </div>
@@ -885,35 +909,41 @@ export function hyperionPages(ctx: Ctx): Spec[] {
       entry: { label: "Cover", title: c.title },
       render: (folio) => (
         <div className="relative h-full">
-          <Rise className="absolute inset-0">
+          <Piece className="absolute inset-0">
             <Pic ctx={ctx} item={c} k={k} />
-          </Rise>
+          </Piece>
           <div className="hy-over" style={{ opacity: ctx.away(k) ? 0 : 1 }}>
             <span className="hy-shade hy-shade-deep" />
-            <Rise lag={1} className="hy-head hy-head-on">
+            <div className="hy-head hy-head-on">
               <Rail n={folio} label="Cover" on />
-            </Rise>
+            </div>
             <div className="hy-foot text-on-scrim">
-              <Rise lag={2}>
+              <Piece>
                 <Kick what={whatOf(ctx, c)} when={whenOf(c)} className="text-on-scrim/75" />
                 <p className={`hy-caps mt-2 ${fit(c.title, 56, "hy-t8", "hy-t7")} ${CLAMP[5]}`}>{c.title}</p>
-              </Rise>
-              <Rise lag={3} className="mt-4 flex gap-1">
-                {c.video ? <PlayKey ctx={ctx} item={c} k={k} /> : null}
-                <motion.button
-                  type="button"
-                  whileTap={{ scale: 0.98 }}
-                  transition={springs.snappy}
-                  onClick={() => {
-                    haptic.select();
-                    ctx.open(c, k);
-                  }}
-                  className="tone-accent mono pointer-events-auto flex h-11 min-w-0 flex-1 items-center justify-between px-3"
-                >
-                  Read
-                  <Arrow dir="downRight" />
-                </motion.button>
-              </Rise>
+              </Piece>
+              <div className="mt-4 flex gap-1">
+                {c.video ? (
+                  <Piece className="flex-none">
+                    <PlayKey ctx={ctx} item={c} k={k} />
+                  </Piece>
+                ) : null}
+                <Piece className="flex min-w-0 flex-1">
+                  <motion.button
+                    type="button"
+                    whileTap={{ scale: 0.98 }}
+                    transition={springs.snappy}
+                    onClick={() => {
+                      haptic.select();
+                      ctx.open(c, k);
+                    }}
+                    className="tone-accent mono pointer-events-auto flex h-11 min-w-0 flex-1 items-center justify-between px-3"
+                  >
+                    Read
+                    <Arrow dir="downRight" />
+                  </motion.button>
+                </Piece>
+              </div>
             </div>
           </div>
         </div>
@@ -946,8 +976,8 @@ export function hyperionPages(ctx: Ctx): Spec[] {
   });
 
   // The feature: its picture down to two blocks that abut, its title on the
-  // accent beside the arrow. The blocks open it; a video's key stands on them
-  // and arrives with them.
+  // accent beside the arrow. The blocks open it; a video's key stands on them.
+  // The picture, each block and the key are pieces.
   if (issue.feature) {
     const f = issue.feature;
     const k = `h-feature-${f.id}`;
@@ -959,18 +989,22 @@ export function hyperionPages(ctx: Ctx): Spec[] {
       render: (folio) => (
         <div className="flex h-full flex-col">
           <div className="relative min-h-0 flex-1">
-            <Rise className="absolute inset-0">
+            <Piece className="absolute inset-0">
               <Pic ctx={ctx} item={f} k={k} />
-            </Rise>
+            </Piece>
             <div className="hy-over" style={{ opacity: ctx.away(k) ? 0 : 1 }}>
               <span className="hy-veil" />
-              <Rise lag={1} className="hy-head hy-head-on">
+              <div className="hy-head hy-head-on">
                 <Rail n={folio} label="Feature" on />
-              </Rise>
+              </div>
             </div>
           </div>
-          <Rise lag={2} className="relative">
-            {f.video ? <PlayKey ctx={ctx} item={f} k={k} className="hy-key-plate" /> : null}
+          <div className="relative">
+            {f.video ? (
+              <Piece className="hy-key-plate">
+                <PlayKey ctx={ctx} item={f} k={k} />
+              </Piece>
+            ) : null}
             <motion.button
               type="button"
               whileTap={{ scale: 0.985 }}
@@ -981,15 +1015,15 @@ export function hyperionPages(ctx: Ctx): Spec[] {
               }}
               className="hy-split w-full text-left"
             >
-              <span className="tone-accent hy-pad-foot block pl-5 pr-3 pt-4">
+              <Piece as="span" className="tone-accent hy-pad-foot block pl-5 pr-3 pt-4">
                 <Kick what={whatOf(ctx, f)} when={whenOf(f)} className="text-ink-soft" />
                 <span className={`hy-caps mt-2 ${fit(f.title, 64, "hy-t7", "hy-t6")} ${CLAMP[5]}`}>{f.title}</span>
-              </span>
-              <span className="tone-alt hy-pad-foot flex items-end justify-end pr-5">
+              </Piece>
+              <Piece as="span" className="tone-alt hy-pad-foot flex items-end justify-end pr-5">
                 <Arrow dir="downRight" weight={1.75} className="hy-t6" />
-              </span>
+              </Piece>
             </motion.button>
-          </Rise>
+          </div>
         </div>
       ),
     });
@@ -1008,20 +1042,18 @@ export function hyperionPages(ctx: Ctx): Spec[] {
         render: (folio) => (
           <div className="hy-page">
             <div className="hy-head">
-              <Rise>
-                <Rail n={folio} label="Dossier" right={pager(pi, all.length, `${pad(d.items.length)} on file`)} />
-              </Rise>
+              <Rail n={folio} label="Dossier" right={pager(pi, all.length, `${pad(d.items.length)} on file`)} />
               {pi === 0 ? (
-                <Rise lag={1}>
+                <Piece>
                   <h2 className={`hy-caps hy-t8 ${CLAMP[2]}`}>{d.franchise.name}</h2>
                   <p className="hy-note mt-2 pb-4">
                     {d.franchise.studio} — {d.franchise.watching}
                   </p>
-                </Rise>
+                </Piece>
               ) : null}
             </div>
             <div className="flex min-h-0 flex-1 flex-col">
-              <ItemPapers ctx={ctx} items={group} label={`${d.franchise.name} dossier`} keyOf={(item) => `h-dossier-${item.id}`} variant="b" rise={pi === 0 ? 2 : 1} />
+              <ItemPapers ctx={ctx} items={group} label={`${d.franchise.name} dossier`} keyOf={(item) => `h-dossier-${item.id}`} variant="b" />
             </div>
           </div>
         ),
@@ -1042,15 +1074,15 @@ export function hyperionPages(ctx: Ctx): Spec[] {
       entry: { label: "Spotlight", title: sp.title },
       render: (folio) => (
         <div className="relative h-full">
-          <Rise className="absolute inset-0">
+          <Piece className="absolute inset-0">
             <Pic ctx={ctx} item={sp} k={k} />
-          </Rise>
+          </Piece>
           <div className="hy-over" style={{ opacity: ctx.away(k) ? 0 : 1 }}>
             <span className="hy-veil" />
-            <Rise lag={1} className="hy-head hy-head-on">
+            <div className="hy-head hy-head-on">
               <Rail n={folio} label="Spotlight" on />
-            </Rise>
-            <Rise lag={2} className="hy-bite">
+            </div>
+            <Piece className="hy-bite">
               <motion.button
                 type="button"
                 whileTap={{ scale: 0.98 }}
@@ -1068,7 +1100,7 @@ export function hyperionPages(ctx: Ctx): Spec[] {
                 </span>
               </motion.button>
               {sp.video ? <PlayKey ctx={ctx} item={sp} k={k} /> : null}
-            </Rise>
+            </Piece>
           </div>
         </div>
       ),
@@ -1142,14 +1174,14 @@ export function hyperionPages(ctx: Ctx): Spec[] {
       entry: { label: "Briefs", title: `${spell(b.length)} without a picture` },
       render: (folio) => (
         <div className="hy-page">
-          <Rise className="hy-head">
+          <div className="hy-head">
             <Rail n={folio} label="Briefs" right={`${pad(b.length)} on file`} />
-          </Rise>
+          </div>
           <div className={`grid min-h-0 flex-1 border-t border-rule-soft ${grid ? "grid-cols-2" : "grid-cols-1"}`} style={{ gridTemplateRows: `repeat(${rows}, minmax(0, 1fr))` }}>
             {b.map((item, i) => (
               <div key={item.id} className={`min-h-0 overflow-hidden border-b border-rule-soft ${grid && i % 2 === 0 ? "border-r" : ""}`}>
                 {/* Tap opens it; a long press pops the like fan where the finger is. */}
-                <Rise lag={1 + i} className="h-full">
+                <Piece className="h-full">
                   <PressLike item={item} onOpen={() => ctx.open(item)} className="flex h-full w-full flex-col items-start px-5 py-4 text-left">
                     {(verdict) => (
                       <>
@@ -1165,7 +1197,7 @@ export function hyperionPages(ctx: Ctx): Spec[] {
                       </>
                     )}
                   </PressLike>
-                </Rise>
+                </Piece>
               </div>
             ))}
           </div>
@@ -1205,17 +1237,13 @@ export function hyperionPages(ctx: Ctx): Spec[] {
       entry: { label: "Dates", title: lead ? `Next: ${lead.title}` : `${spell(coming.length)} dates ahead` },
       render: (folio) => (
         <div className="hy-page">
-          <Rise className="hy-head">
+          <div className="hy-head">
             <Rail n={folio} label="Dates" right={`${pad(issue.coming.length)} on file`} />
-          </Rise>
-          {lead ? (
-            <Rise lag={1}>
-              <Countdown ctx={ctx} lead={lead} art={!!lead.item && art(lead.item)} />
-            </Rise>
-          ) : null}
+          </div>
+          {lead ? <Countdown ctx={ctx} lead={lead} art={!!lead.item && art(lead.item)} /> : null}
           {firstRows.length ? (
             <div className={`flex min-h-0 flex-1 flex-col ${lead ? "mt-4" : ""}`}>
-              <DateRows ctx={ctx} items={firstRows} roomy={!lead && firstRows.length <= 4} art={art} rise={lead ? 2 : 1} />
+              <DateRows ctx={ctx} items={firstRows} roomy={!lead && firstRows.length <= 4} art={art} />
             </div>
           ) : null}
         </div>
@@ -1229,9 +1257,9 @@ export function hyperionPages(ctx: Ctx): Spec[] {
         tone: "alt",
         render: (folio) => (
           <div className="hy-page">
-            <Rise className="hy-head">
+            <div className="hy-head">
               <Rail n={folio} label="Calendar" right={pager(pi, calendar.length, `${pad(coming.length)} dates`)} />
-            </Rise>
+            </div>
             <div className="flex min-h-0 flex-1 flex-col">
               <DateRows ctx={ctx} items={group} roomy={group.length <= 4} art={art} />
             </div>

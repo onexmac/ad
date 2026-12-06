@@ -25,6 +25,12 @@ const PageProgress = createContext<MotionValue<number> | null>(null);
 /** The progress of the page this block sits on (null outside a page, or on a tall one). */
 export const usePageProgress = () => useContext(PageProgress);
 
+/** 0 while a page stands at the top of the screen (or below it), 1 once it has gone up past it. */
+const PageLeave = createContext<MotionValue<number> | null>(null);
+
+/** How far the page this block sits on has left by the top (null outside a page, or on a tall one). */
+export const usePageLeave = () => useContext(PageLeave);
+
 export function Page({
   id,
   name,
@@ -46,6 +52,7 @@ export function Page({
   const ref = useRef<HTMLElement>(null);
   const container = useFrame();
   const { scrollYProgress } = useScroll({ container, target: ref, offset: ["start end", "start start"] });
+  const { scrollYProgress: leaving } = useScroll({ container, target: ref, offset: ["start start", "end start"] });
   return (
     <section
       ref={ref}
@@ -55,7 +62,9 @@ export function Page({
       data-folio={folio}
       className={`relative snap-start ${tall ? "min-h-[var(--page-h,100svh)]" : "h-[var(--page-h,100svh)] overflow-clip"} ${className}`}
     >
-      <PageProgress.Provider value={tall ? null : scrollYProgress}>{children}</PageProgress.Provider>
+      <PageProgress.Provider value={tall ? null : scrollYProgress}>
+        <PageLeave.Provider value={tall ? null : leaving}>{children}</PageLeave.Provider>
+      </PageProgress.Provider>
       {tall ? <Stops target={ref} /> : null}
     </section>
   );

@@ -516,6 +516,14 @@
   padding-bottom: var(--hy-drop);
   color: var(--ink);
 }
+/* The square and what the line says, as wide as the words: one piece of the page (hyperion.tsx, Status). */
+[data-theme="hyperion"] .hy-status-what {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--hy-u) * 2);
+  min-width: 0;
+  margin-right: auto;
+}
 /* The square blinks twice, in steps, when the genre changes. */
 [data-theme="hyperion"] .hy-led {
   flex: none;
