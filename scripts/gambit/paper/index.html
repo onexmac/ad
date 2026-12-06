@@ -14,6 +14,8 @@
 --paper:linear-gradient(155deg,#ffffff 0%,#f3f3f5 55%,#e1e1e5 100%);
 --glass:linear-gradient(155deg,rgba(255,255,255,.27) 0%,rgba(255,255,255,.1) 58%,rgba(255,255,255,.07) 100%);
 --sqL:#4a4a50;--sqD:#2b2b2f;
+/* kk study marks: momentum, position, controlled squares (negative space); each with its dark-square tone */
+--kkM:#f1dc80;--kkMd:#e3cd70;--kkP:#743a3f;--kkPd:#633136;--kkS:#3e4d6c;--kkSd:#33405b;
 --ff:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.3 var(--ff);overflow:hidden}
@@ -28,16 +30,20 @@ padding:max(14px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bot
 .clk{font:500 20px/1 var(--ff);font-variant-numeric:tabular-nums;transition:color .25s}
 .clk.on{color:var(--red)}
 .hand{position:relative;z-index:5;flex:1;height:100%}
-.bw{position:relative;align-self:center;width:min(100%,calc(100dvh - 420px));aspect-ratio:1;flex:none;touch-action:manipulation;cursor:pointer}
+.bw{position:relative;align-self:center;width:min(100vw,calc(100dvh - 380px),520px);aspect-ratio:1;flex:none;touch-action:manipulation;cursor:pointer}
 /* harmonics: tile inset 3 inside a 12 board -> tile corner 9, concentric */
-.sqs{position:absolute;inset:0;display:grid;grid-template:repeat(8,1fr)/repeat(8,1fr);border-radius:12px;overflow:hidden}
+.sqs{position:absolute;inset:0;display:grid;grid-template:repeat(8,1fr)/repeat(8,1fr);overflow:hidden}
+@media (min-width:521px){.sqs{border-radius:12px}}
 .sq{position:relative;background:var(--sqL);transition:background .18s}
 .sq.d{background:var(--sqD)}
-.sq.last{background:color-mix(in srgb,var(--red) 16%,transparent)}
-.sq.hint{background:color-mix(in srgb,var(--red) 38%,transparent)}
-.sq.sel{background:var(--red)}
-.sq.chk{background:radial-gradient(circle,var(--red) 0 30%,transparent 74%),var(--sqL)}
-.sq.d.chk{background:radial-gradient(circle,var(--red) 0 30%,transparent 74%),var(--sqD)}
+.sq.last{background:color-mix(in srgb,#fff 10%,var(--sqL))}.sq.d.last{background:color-mix(in srgb,#fff 9%,var(--sqD))}
+.sq.km{background:var(--kkM)}.sq.d.km{background:var(--kkMd)}
+.sq.kp{background:var(--kkP)}.sq.d.kp{background:var(--kkPd)}
+.sq.ks{background:var(--kkS)}.sq.d.ks{background:var(--kkSd)}
+/* red on the board is only for check */
+.sq.chk,.sq.d.chk{background:var(--red)}
+.sq.flash{animation:flash .9s ease-out}
+@keyframes flash{0%,45%,90%{background:var(--red)}22%,67%{background:#ffb3ad}}
 .sq.hit::after{content:"";position:absolute;inset:6%;border-radius:50%;border:3px solid var(--red)}
 .sq.go::after{content:"";position:absolute;left:39%;top:39%;width:22%;height:22%;border-radius:50%;background:var(--red)}
 .pcs{position:absolute;inset:0;pointer-events:none}
@@ -45,25 +51,36 @@ padding:max(14px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bot
 .pc svg{position:absolute;inset:5%;width:90%;height:90%;display:block;overflow:visible;filter:drop-shadow(0 2px 2px rgba(0,0,0,.45));
 transition:transform .22s cubic-bezier(.22,1.4,.36,1),filter .22s}
 .pc.sel svg{transform:translateY(-5%) scale(1.07);filter:drop-shadow(0 6px 5px rgba(0,0,0,.45))}
+.pc.sel .body{fill:url(#gR)}.pc.sel .rim{opacity:.25}.pc.sel .cut{fill:#fff;stroke:#fff}
+.pc.shake svg{animation:shake .55s cubic-bezier(.36,.07,.19,.97)}
+@keyframes shake{0%,100%{translate:0 0}15%{translate:-9% 0}35%{translate:8% 0}55%{translate:-6% 0}75%{translate:3% 0}}
 .hand .pc svg{filter:drop-shadow(0 3px 3px rgba(0,0,0,.6))}
 .none{position:absolute;left:0;top:50%;transform:translateY(-50%);font-size:13px;color:var(--mute);white-space:nowrap;transition:opacity .2s}
-.under{display:flex;align-items:baseline;justify-content:space-between;flex:none;height:28px;padding:0 4px}
+.under{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:none;height:32px;padding:0 2px}
+.ul{display:flex;align-items:center;gap:10px}
+.kk{height:30px;padding:0 13px;border:0;border-radius:15px;background:var(--key);color:var(--ink);font:600 14px/1 var(--ff);cursor:pointer;transition:background .2s,color .2s}
+.kk[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.kk:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.lg{display:none;align-items:center;gap:5px;font-size:13px;color:var(--mute);white-space:nowrap}
+.lg i{width:10px;height:10px;border-radius:3px;margin-left:5px}.lg i:first-child{margin-left:0}
+.lg .m{background:var(--kkM)}.lg .p{background:var(--kkP)}.lg .s{background:var(--kkS)}
+.under.on .lg{display:flex}.under.on #moveNo{display:none}
 .under small{font-size:14px;color:var(--mute)}
 .under b{font:500 24px/1 var(--ff);font-variant-numeric:tabular-nums}
 .under b.end{color:var(--red);font-size:20px}
 .keys{display:flex;gap:10px;flex:none}
-.k{flex:1;height:54px;border:0;border-radius:22px;background:var(--key);color:var(--ink);font:500 17px/1 var(--ff);cursor:pointer;
+.k{flex:1;height:56px;border:0;border-radius:22px;background:var(--key);color:var(--ink);font:500 17px/1 var(--ff);cursor:pointer;
 display:flex;align-items:center;justify-content:center;transition:transform .15s,opacity .2s}
-.k.round{flex:none;width:54px;border-radius:50%}
+.k.round{flex:none;width:56px;border-radius:50%}
 .k svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:square;stroke-linejoin:miter}
 .k:active{transform:scale(.96)}.k:disabled{opacity:.35;cursor:default}
 .k:focus-visible{outline:2px solid var(--red);outline-offset:2px}
-.low{display:flex;gap:12px;height:124px;flex:none}
-.low .hand{flex:1.15;align-self:center;height:72px}
+.low{display:flex;gap:12px;height:128px;flex:none}
+.low .hand{flex:1.15;align-self:center;height:78px}
 .me{flex:1;background:var(--tile);border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px}
 .me small{font-size:14px;color:var(--mute);transition:color .2s;white-space:nowrap}
 .me small.on{color:var(--red)}
-.me .clk{font-size:28px}
+.me .clk{font-size:30px}
 @media (prefers-reduced-motion:reduce){.pc,.pc svg,.sq,.k{transition:none}}
 </style>
 </head>
@@ -71,13 +88,14 @@ display:flex;align-items:center;justify-content:center;transition:transform .15s
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <linearGradient id="gP" gradientUnits="userSpaceOnUse" x1="28" y1="8" x2="72" y2="92"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f3f3f5"/><stop offset="1" stop-color="#d6d6dc"/></linearGradient>
 <linearGradient id="gG" gradientUnits="userSpaceOnUse" x1="28" y1="8" x2="72" y2="92"><stop offset="0" stop-color="#6c6c76"/><stop offset=".5" stop-color="#2c2c33"/><stop offset="1" stop-color="#101014"/></linearGradient>
-<clipPath id="cR" clipPathUnits="userSpaceOnUse"><rect x="52" y="0" width="48" height="100"/></clipPath>
-<clipPath id="cS" clipPathUnits="userSpaceOnUse"><polygon points="0,0 100,0 100,16 0,58"/></clipPath>
+<linearGradient id="gR" gradientUnits="userSpaceOnUse" x1="28" y1="8" x2="72" y2="92"><stop offset="0" stop-color="#ff7d73"/><stop offset=".5" stop-color="#ff3b30"/><stop offset="1" stop-color="#cf261c"/></linearGradient>
+<linearGradient id="gM" gradientUnits="userSpaceOnUse" x1="22" y1="6" x2="60" y2="72"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
+<mask id="mS" maskUnits="userSpaceOnUse" x="-10" y="-10" width="120" height="120"><rect x="-10" y="-10" width="120" height="120" fill="url(#gM)"/></mask>
 </defs></svg>
 <main class="app">
   <section class="opp"><div class="av g" id="oppAv"></div><div class="id"><small>Keres</small><span class="clk" id="oppClk">5:00</span></div><div class="hand" id="oppHand"></div></section>
   <section class="bw" id="board" role="grid" aria-label="Chess board"><div class="sqs" id="sqs"></div><div class="pcs" id="pcs"></div></section>
-  <section class="under"><small id="moveNo">White to move</small><b id="lastMv"></b></section>
+  <section class="under" id="under"><div class="ul"><button class="kk" id="kk" type="button" aria-pressed="false" aria-label="kk study marks">kk</button><small id="moveNo">White to move</small><span class="lg"><i class="m"></i>Momentum<i class="p"></i>Position<i class="s"></i>Control</span></div><b id="lastMv"></b></section>
   <nav class="keys">
     <button class="k" id="undo" type="button">Undo</button>
     <button class="k" id="pri" type="button">Hint</button>
@@ -95,13 +113,14 @@ const SH={p:'<circle cx="50" cy="33" r="13"/><path d="M39 50Q50 43 61 50L65 78H3
  k:'<rect x="46.5" y="8" width="7" height="20" rx="2"/><rect x="40" y="13" width="20" height="7" rx="2"/><path d="M33 34Q50 25 67 34L60 58H40Z"/><rect x="36" y="56" width="28" height="7" rx="3.5"/><path d="M40 63H60L64 78H36Z"/>'};
 const BASE='<rect x="24" y="76" width="52" height="12" rx="6"/>';
 const CUT={n:'<circle cx="47" cy="36" r="2.6"/>',b:'<path d="M53 30L46 41" stroke-width="3.2" stroke-linecap="round"/>'};
-// Paper: one gradient across the whole piece (user space, so overlapping parts never seam), a soft shade on the right.
-// Glass: a light rim drawn as one union, smoke body, a sheen across the top-left. Layers with alpha use group opacity.
+// Paper: one gradient across the whole piece (user space, so overlapping parts never seam). No cuts.
+// Glass: a light rim drawn as one union, smoke body, a soft sheen fading from the top-left (a mask, no edge).
+// Selected: the body turns red. Layers with alpha use group opacity, so they never double up where parts overlap.
 function glyph(t,s){
-  const g=SH[t]+BASE,cut=CUT[t]?'<g fill="'+(s==='w'?'#1c1c21':'#e4e4ea')+'" stroke="'+(s==='w'?'#1c1c21':'#e4e4ea')+'">'+CUT[t]+'</g>':'';
+  const g=SH[t]+BASE,c=s==='w'?'#1c1c21':'#e4e4ea',cut=CUT[t]?'<g class="cut" fill="'+c+'" stroke="'+c+'">'+CUT[t]+'</g>':'';
   return '<svg viewBox="0 0 100 100" aria-hidden="true">'+(s==='w'
-    ?'<g fill="url(#gP)">'+g+'</g><g opacity=".07" clip-path="url(#cR)"><g fill="#000">'+g+'</g></g>'
-    :'<g opacity=".5" fill="#fff" stroke="#fff" stroke-width="3.2" stroke-linejoin="round">'+g+'</g><g fill="url(#gG)">'+g+'</g><g opacity=".18" clip-path="url(#cS)"><g fill="#fff">'+g+'</g></g>')+cut+'</svg>';
+    ?'<g class="body" fill="url(#gP)">'+g+'</g>'
+    :'<g class="rim" opacity=".5" fill="#fff" stroke="#fff" stroke-width="3.2" stroke-linejoin="round">'+g+'</g><g class="body" fill="url(#gG)">'+g+'</g><g opacity=".26" mask="url(#mS)"><g fill="#fff">'+g+'</g></g>')+cut+'</svg>';
 }
 const VAL={p:1,n:3,b:3,r:5,q:9,k:0}, ORDER='pnbrq', FL='abcdefgh';
 const KN=[[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]],KG=[[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];
@@ -180,7 +199,7 @@ const sqEls=[],els=new Map(),backs={};
 for(let i=0;i<64;i++){const e=document.createElement('div');sqs.appendChild(e);sqEls.push(e);}
 for(const k of['me','opp']){const e=document.createElement('span');e.className='none';e.textContent='No captures yet';boxes[k].appendChild(e);backs[k]=e;}
 $('oppAv').innerHTML=glyph('k','b');$('meAv').innerHTML=glyph('k','w');
-let S,hist,moves,sel,opts,hint,over,clock,ticking,botT=0,busy;
+let S,hist,moves,sel,opts,hint,over,clock,ticking,botT=0,busy,kk=false,nagT=0;
 function reset(){clearTimeout(botT);uid=0;S=start();hist=[];moves=[];sel=-1;opts=[];hint=null;over=null;clock={w:300,b:300};ticking=false;busy=false;
   for(const e of els.values())e.remove();els.clear();render(false);}
 function want(){
@@ -212,8 +231,10 @@ function drawPieces(anim){
 }
 function drawSquares(){
   const L=S.last,tos=new Map(opts.map(m=>[m.t,m])),ck=!over&&inCheck(S,S.turn)?kingSq(S.b,S.turn):-1;
-  sqEls.forEach((e,i)=>{e.className='sq'+(((i>>3)+(i&7))%2?' d':'')+(L&&(L.f===i||L.t===i)?' last':'')+
-    (hint&&(hint.f===i||hint.t===i)?' hint':'')+(i===sel?' sel':'')+(i===ck?' chk':'')+(tos.has(i)?(S.b[i]?' hit':' go'):'');});
+  sqEls.forEach((e,i)=>{const p=S.b[i];
+    // kk preview, a first stand-in until we read kk: momentum = their pieces you attack, position = your pieces you defend, control = empty squares you hold
+    const mark=!kk?'':p&&p.s==='b'&&attacked(S.b,i,'w')?' km':p&&p.s==='w'&&p.t!=='k'&&attacked(S.b,i,'w')?' kp':!p&&attacked(S.b,i,'w')?' ks':'';
+    e.className='sq'+(((i>>3)+(i&7))%2?' d':'')+(mark||(L&&(L.f===i||L.t===i)?' last':''))+(i===ck?' chk':'')+(tos.has(i)?(p?' hit':' go'):'');});
 }
 const fmt=t=>t<20?t.toFixed(1):Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 function drawClocks(){$('meClk').textContent=fmt(clock.w);$('oppClk').textContent=fmt(clock.b);
@@ -227,7 +248,12 @@ function drawText(){
   lbl.classList.toggle('on',!over&&S.turn==='w');
   $('pri').textContent=over?'New game':'Hint';$('undo').disabled=!hist.length;
 }
-function render(anim=true){drawSquares();drawPieces(anim);drawClocks();drawText();}
+function render(anim=true){drawSquares();drawPieces(anim);drawClocks();drawText();
+  clearTimeout(nagT);if(!over&&S.turn==='w'&&sel<0&&inCheck(S,'w'))nagT=setTimeout(nag,4500);}
+// In check and looking elsewhere: the red square flashes and the king shakes.
+function nag(){const k=kingSq(S.b,'w');if(over||k<0||!inCheck(S,'w'))return;
+  const q=sqEls[k];q.classList.remove('flash');void q.offsetWidth;q.classList.add('flash');
+  const e=els.get(S.b[k].id);if(e){e.classList.remove('shake');void e.offsetWidth;e.classList.add('shake');}}
 function checkEnd(){if(!legal(S).length){ticking=false;
   over=inCheck(S,S.turn)?(S.turn==='w'?'Keres wins, mate':'You win, mate'):'Draw, stalemate';}}
 function play(m){const s=san(S,m);hist.push(S);S=make(S,m);moves.push(s);sel=-1;opts=[];hint=null;ticking=true;checkEnd();
@@ -236,15 +262,19 @@ function play(m){const s=san(S,m);hist.push(S);S=make(S,m);moves.push(s);sel=-1;
 function tap(i){
   if(over||busy||S.turn!=='w')return;
   const m=opts.find(o=>o.t===i);if(sel>=0&&m){play(m);return;}
-  const p=S.b[i];
-  if(p&&p.s==='w'&&i!==sel){sel=i;opts=legal(S).filter(o=>o.f===i);}else{sel=-1;opts=[];}
-  hint=null;render();
+  const p=S.b[i],chk=inCheck(S,'w'),prev=sel;
+  if(p&&p.s==='w'&&i!==sel){const o=legal(S).filter(x=>x.f===i);
+    if(chk&&!o.length){sel=-1;opts=[];render();nag();return;}
+    sel=i;opts=o;}
+  else{sel=-1;opts=[];if(chk&&i!==prev){render();nag();return;}}
+  render();
 }
 board.addEventListener('click',e=>{const r=board.getBoundingClientRect();
   const c=Math.min(7,Math.floor((e.clientX-r.left)/r.width*8)),rr=Math.min(7,Math.floor((e.clientY-r.top)/r.height*8));tap(rr*8+c);});
 $('undo').addEventListener('click',()=>{clearTimeout(botT);busy=false;if(!hist.length)return;
   do{S=hist.pop();moves.pop();}while(hist.length&&S.turn!=='w');over=null;sel=-1;opts=[];hint=null;ticking=hist.length>0;render();});
-$('pri').addEventListener('click',()=>{if(over){reset();return;}if(busy||S.turn!=='w')return;hint=choose(S);sel=-1;opts=[];render();});
+$('pri').addEventListener('click',()=>{if(over){reset();return;}if(busy||S.turn!=='w')return;const h=choose(S);if(!h)return;sel=h.f;opts=[h];render();});
+$('kk').addEventListener('click',()=>{kk=!kk;$('kk').setAttribute('aria-pressed',kk);$('under').classList.toggle('on',kk);drawSquares();});
 $('new').addEventListener('click',reset);
 const ro=new ResizeObserver(()=>{if(S)drawPieces(false);});
 ro.observe(board);ro.observe(boxes.me);ro.observe(boxes.opp);
