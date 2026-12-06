@@ -544,6 +544,12 @@
 /* the loop's end screen (rush-loop.js) takes the whole frame: the HUD's panels and the dots under it go while it is up
    (Marcos, 6 Dec: "A bug continue at the bottom": the dots showed through the dark under the card) */
 .rush-root.rush-looping .rush-hud { opacity: 0; transition: opacity 0.2s; }
+/* while it waits for CONTINUE the screen takes every touch (nothing reaches the cube under it); the key's button lies
+   over the key the screen draws, live once that is up */
+.rush-reroll.rush-hold { pointer-events: auto; touch-action: none; }
+.rush-cy-key { position: absolute; margin: 0; padding: 0; border: 0; background: none; appearance: none; -webkit-appearance: none; pointer-events: none; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.rush-cy-key.rush-live { pointer-events: auto; }
+.rush-cy-key:focus-visible { outline: 2px solid var(--rush-cy-teal); outline-offset: 4px; }
 .axis.axis:has(.rush-looping) .pad { opacity: 0; pointer-events: none; transition: opacity 0.2s; }
 .rush-nb.rush-lit { animation: rush-buzz-on 0.45s steps(1, end) both; }
 .rush-nb.rush-tired { animation: rush-tired 2.2s steps(1, end) infinite; }
