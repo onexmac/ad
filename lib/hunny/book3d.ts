@@ -126,7 +126,7 @@ const MT = 28;
 const MR = 46;
 const MB = 54;
 // and further while it is turned in the hand: held up off the shelf, its shadow falls further off and wider, and its
-// near edge comes toward the reader (Marcos, 6 Dec, of a book he turned: its shadow cut off at its canvas's edge)
+// near edge comes toward the reader (Marcos, 5 Dec, of a book he turned: its shadow cut off at its canvas's edge)
 const HL = 60;
 const HT = 60;
 const HR = 112;
@@ -967,7 +967,7 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
   };
   onDens();
   // And what the phone shows of a canvas can stay at the scale it was first shown at while the page around it is
-  // drawn again: Marcos, 6 Dec, in the Claude app on his iPhone, both covers soft after they arrived while every
+  // drawn again: Marcos, 5 Dec, in the Claude app on his iPhone, both covers soft after they arrived while every
   // canvas was at the screen's 3× (eva01's readout: the drawing was fine) and the type beside them sharp, and both
   // sharp once a book had been opened and put back, the one not opened too. A canvas taken out of the page and put
   // back is shown afresh, as it is. So each book's picture is put back in its place, the same canvas holding the same
@@ -1430,7 +1430,7 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
   }
 
   // ---------- a book arrives ----------
-  // Marcos, 5 Dec: "I want to see the shake to change cover. Magical (no sparks)"; and 6 Dec, of the shiver it was
+  // Marcos, 5 Dec: "I want to see the shake to change cover. Magical (no sparks)"; and later that day, of the shiver it was
   // given: "my hunch is that when i said shake you assume it was some sort of vibration, not a magical lift and wiggle
   // like I had it on my head". A book lies on the shelf in calf, this same book drawn in depth (`lying`: the
   // placeholder is the book, never a painted one swapped for it). When it arrives it lifts off the shelf toward the
@@ -1447,7 +1447,7 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
   // never back; all of it in, it plays on to the end. Held, it hovers, swaying softly, its cloth as far through the
   // calf as its inside is in; with everything already in hand it arrives in one go.
   //
-  // Marcos, 6 Dec: "have the magical reveal ease in, instead of stopping for the missing load, so it looks like it's
+  // Marcos, 5 Dec: "have the magical reveal ease in, instead of stopping for the missing load, so it looks like it's
   // always revealing if it gets closer to reaching a threshold, also it should start slower so it doesn't happen
   // that often". So the clock never stops at the mark its inside sets: it slows as it nears it, the nearer the
   // slower, and picks up again, smoothly, as more comes in. And it starts at under half speed, the lift and the
@@ -1549,7 +1549,7 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
     need(b);
     pump();
   }
-  // Marcos, 6 Dec: "cascade the books so no book loads at the same time". One book arrives at a time, in the order
+  // Marcos, 5 Dec: "cascade the books so no book loads at the same time". One book arrives at a time, in the order
   // they lie on the shelf; the next lifts once the one before has come down.
   const lineUp: Book[] = [];
   const GAP = 140; // ms between one book coming down and the next lifting
@@ -1619,7 +1619,7 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
     const oy = -mT;
     const cx = ox + i.w / 2;
     const cy = oy - i.h / 2;
-    // turned in the hand it is held well up off the shelf, not turned where it lies (Marcos, 6 Dec: "lets raise the
+    // turned in the hand it is held well up off the shelf, not turned where it lies (Marcos, 5 Dec: "lets raise the
     // book a little bit when it happens so it isn't still in the table")
     const model = new Matrix4().makeTranslation(cx, cy, -T / 2 + 26 * s + 30 * st);
     model.multiply(new Matrix4().makeScale(1 + 0.03 * s, 1 + 0.03 * s, 1 + 0.03 * s));
@@ -1651,7 +1651,7 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
     }
     // A book still to arrive (its head not in, `plain`, or in but not yet whole, `due`) is drawn in depth at once as
     // it lies: in calf, nothing stamped (`lying`), so the placeholder is the book that will arrive and not a painted
-    // one swapped for it (Marcos, 6 Dec: "the placeholder book is different than the magically loading one"). The
+    // one swapped for it (Marcos, 5 Dec: "the placeholder book is different than the magically loading one"). The
     // painted calf is only what shows before the book in depth can be drawn at all. A book that is all there and
     // not waiting is shown in depth as it is; one still coming in otherwise keeps its painted face until it is whole
     // (cover.ts, `whole`: no cover struck before its cuts and its drawing are in).
@@ -2021,7 +2021,7 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
   // ---------- ready to open ----------
   // Marcos, 5 Dec: "Once it loads everything has to be smooth and crystal clear." What a book's opening needs that
   // the shelf does not is made just before it arrives, as it lies still (`pump`; and again, if it has to be, in an
-  // idle moment after), never on the tap (Marcos, 6 Dec: "everything that needs to load smooth and sharp should
+  // idle moment after), never on the tap (Marcos, 5 Dec: "everything that needs to load smooth and sharp should
   // happen at the reveal so the user once it downloads the book it feels snappy"): its
   // lining as fine as the page it grows to (on the shelf it is never seen), and the drawing surface as large as the
   // flight's (it is grown to it once, which costs the frame it happens in).

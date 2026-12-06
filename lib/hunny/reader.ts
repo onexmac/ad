@@ -714,7 +714,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     const made = () => (aheadOf(b) >= 1 || performance.now() - t0 > 9000 ? go() : void window.setTimeout(made, 120));
     void Promise.all([bringInside(b), bringFonts()]).then(made);
   }
-  // Marcos, 6 Dec: "everything that needs to load smooth and sharp should happen at the reveal". The reading faces
+  // Marcos, 5 Dec: "everything that needs to load smooth and sharp should happen at the reveal". The reading faces
   // come from Google's fonts and each is fetched the first time words are set in it, which on the shelf is never:
   // the first page opened would be laid out in a stand-in and laid out again when its face came. They are asked for
   // as the first book arrives, the one being read in and the titles' (`--display`), and the arrival waits on them.
@@ -748,7 +748,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   const replays = new Set<HTMLElement>(); // painted books laid back in calf to arrive again (eva02, below)
   // Only a card on the shelf is let out. A card the shelf was laid again without (a book closed, the language
   // changed) is not the book any more, and the one laid in its place looks after itself: letting the old one out
-  // took the book's one canvas, painted and in depth, off the shelf with it (Marcos, 6 Dec, coming back to the shelf
+  // took the book's one canvas, painted and in depth, off the shelf with it (Marcos, 5 Dec, coming back to the shelf
   // from the book the app had opened on, both books there in bare cloth: "Once the covers are loaded they should
   // exists in memory").
   function dueOut(card: HTMLElement, painted: boolean) {
@@ -760,7 +760,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     fronts.lay(card, painted);
     window.setTimeout(() => card.classList.remove("struck"), 1600);
   }
-  // Marcos, 6 Dec: "cascade the books so no book loads at the same time". Painted, as in depth (book3d.ts `lineUp`),
+  // Marcos, 5 Dec: "cascade the books so no book loads at the same time". Painted, as in depth (book3d.ts `lineUp`),
   // one book is struck at a time, each once the one before has settled (hunny.css, hb-arrive).
   const STRIKE = 1950 + 140;
   let strikeFree = 0;
@@ -822,7 +822,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     cleanups.push(() => lib.removeEventListener("click", again));
   }
   // eva01's bench, `data.probe`: what this screen tells the page, and how finely each book on the shelf is drawn for
-  // it, in px of canvas to a px of the page (Marcos, 6 Dec, from his iPhone: "Does this look sharp to you?": the
+  // it, in px of canvas to a px of the page (Marcos, 5 Dec, from his iPhone: "Does this look sharp to you?": the
   // cover soft beside the page's own text, and drawn finely in testing). Read off the phone, not guessed at.
   if (data.probe) {
     const probe = h("div", "hb-probe");
@@ -1475,7 +1475,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   // show changes (the place, the settings, the screen), and taken by the opening only if they are still that.
   type Ahead = { key: string; id: string; pass: Pass; faces: Faces; tries: number; waits: number };
   let primed: Ahead | null = null;
-  // Marcos, 6 Dec: "everything that needs to load smooth and sharp should happen at the reveal so the user once it
+  // Marcos, 5 Dec: "everything that needs to load smooth and sharp should happen at the reveal so the user once it
   // downloads the book it feels snappy". They are made while it arrives, as it hovers waiting on them (book3d.ts
   // `still`: nothing else is moving, and it hardly is), and its arrival waits on them (`inside`).
   const aheadNone = new Set<string>(); // books whose opening has nothing to make ahead, or it could not be made: not waited on

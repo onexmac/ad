@@ -21,6 +21,10 @@ The second and third numbers are single digits and roll over like an odometer (1
 
 - **0.1.3** The Book of Hunny is by M. Navarro. Sallie (S. S.) is its narrator and lives inside the book; never sign the book, a card or a quote with her name.
 
+- **1.9.8** Never let a picture's edge cut a shadow: give it room for as far as it can fall while the thing moves, and look at its edges in a 3x screenshot.
+- **1.9.7** A timer can outlive the shelf it was set on. Never let one act on a card the shelf was laid again without, and never hand a book's canvas from a card on the page to one that is not.
+- **1.9.3** Sharpness is judged where Marcos looks: on the phone, right after a book arrives, not after it has been opened and put back. A canvas drawn at the screen's density can still be shown stale, so it is put back once its arrival ends; foil is pressed flat, with no weave under it; nothing a tap shows is painted on the tap.
+- **1.8.3** The ground and Safari's bar are measured from the same viewport (`components/vvv`'s 100lvh). Compare the frame with The Cubes side by side.
 - **1.6.5** Never pick what lies outside a picture by colour: the picture has pale and grey of its own. Take it by place, and compare with the original at full size before shipping.
 - **1.6.0** Never pose an object to prove it has depth: its depth goes in its light and shadow, and its sides show when the reader turns it. Text drawn into a canvas is drawn at the screen's own density from fixed cuts, never from a variable face at a small size. Fix sharpness on the phone, where Marcos sees it.
 - **1.3.4** A figure set small on a map is only its outline: Unda in her tumbling pose read as a hawk. Pick the pose whose outline is the creature, and look at it at the size a phone shows the whole map.
@@ -32,9 +36,193 @@ The second and third numbers are single digits and roll over like an odometer (1
 - **0.4.2** (caught before it shipped) While a book is opening the page is drawn small: measure nothing on it until it is the screen, or the pages are cut wrong. `relayout` waits for the opening to end; since 0.8.7 the ribbon and the place kept wait too.
 - **0.2.7** Every picture in The Book of Hunny is ours; none of Shepard's goes under it. His stay with Winnie-the-Pooh.
 
-Open: from Marcos's notes on Bees of 5 Dec, still to be drawn: Lena's barbels in One read as food; in Two the sapling, of the same kind as the other trees, bent in a U with the cub hanging upside down; in Seven a smaller, cuter, roomier frog and a bigger cub; in Nine old Sanders comfy, the pot between his legs and honey halfway up in his paw; the map with the lake a little smaller in the later years (still running off to the right), no supper with Mu, trees grown round Unda's rock and more animals among the brandas; Mica smaller on the first-age map; the bridge scene (not in the book yet) with Lena watching from the water. Twelve waits for Marcos's pick of the band of bears. On the maps the jagulars' place is named, not drawn. Not tried on an iPhone yet: the 3D books and turning them, the storybook opening, the stamping's sharpness, the sections and moving books between them, the books arriving in parts, the page turn, the chapter card, the sideways slide, the box that pushes the words aside, the cloth ribbon and its lean with the phone, the shelf's footer, where the selection's card sits against the phone's own menu, and the copy on a kept row's long press. Not looked at yet: the six cloths no book wears, and the copper and ink foils.
+Open: from Marcos's notes on Bees of 5 Dec, still to be drawn: Mica smaller on the first-age map, and the bridge scene (not in the book yet) with Lena watching from the water. Whether the first-age map's lake should be made smaller too, as the later one was, waits for Marcos, and so does whether 1.9.5's bees should be bigger. Twelve waits for Marcos's pick of the band of bears. On the maps the jagulars' place is named, not drawn. Not tried on an iPhone yet: this push's three fixes for the shelf (1.9.3's canvas put back after an arrival, 1.9.7's covers coming back from a book, 1.9.8's turned book held up), the sections and moving books between them, the page turn, the chapter card, the sideways slide, the box that pushes the words aside, the cloth ribbon, its hollow pull and its lean with the phone, the shelf's footer, where the selection's card sits against the phone's own menu, and the copy on a kept row's long press. Not looked at yet: the six cloths no book wears, and the copper and ink foils.
 
 The Book of Hunny's text is copied here from `onexmac/magi` (`books_of_hunny/hunny.md` and `miel.md`), with Marcos's yes (3 Dec). `magi` stays the source: when the book changes there, copy it again, leaving out the author's working note.
+
+## 1.9.8 · 2026-12-06 00:03
+
+**Claude:** A book you turn in your hand now comes up off the shelf to do it, and brings all of its shadow along. Previously the shadow stopped at a line nobody had drawn.
+
+- **Bug fix.** Marcos, 5 Dec 23:39, of a book he turned on the shelf, its shadow cut off: "If the user desires to flip the book m, the shadow cannot be clipped, lets raise the book a little bit when it happens so it isn't still in the "table""
+  - Cause: the shadow was cast only over the book's own canvas, which reached no further than a book at rest needs. Turned, the shadow ran past that, and the canvas's perspective drew its edge as a cut inside the picture.
+  - Don't: let a picture's edge cut a shadow. Give it room for as far as it can fall while the thing moves, and look at its edges in a 3x screenshot.
+- Turned in the hand, a book rises a further 30 px off the shelf, and its shadow falls further off, softer and a little lighter, as a held thing's does.
+- Its canvas reaches as far as that shadow can go while it is held, and goes back to its resting size once the book is down. The shadow is cast past the canvas on every side, so its edge never shows.
+- Opening a book that was just turned still lays its resting shadow where it lies.
+- Not tried on an iPhone yet.
+- Shipped in the same push as 1.6.7 to 1.9.8. ([#PR](https://github.com/onexmac/ad/pull/PR))
+
+## 1.9.7 · 2026-12-06 00:03
+
+**Claude:** Covers no longer leave with the cards that held them. They stay on the shelf, where the books are.
+
+- **Bug fix.** Marcos, 5 Dec 20:01, coming back to the shelf from the book the app had opened on, both books in bare cloth: "Thai should never happen. Once the covers are loaded they should exists in memory. This happened coming back from the book."
+  - Cause: when the app opens straight onto a book, the shelf behind it is laid while its books are still coming, and each card waits to be let out. Going back lays the shelf again with new cards, and the old cards' timers then let the old ones out: each took its book's one canvas, painted and in depth, away with it, and left the new card lit with nothing on it.
+  - Don't: let a timer act on a card the shelf was laid again without. Only a card on the shelf is let out, and a book's canvas never moves from a card on the page to one that is not.
+- The covers were never lost: they were being handed to cards no one could see.
+- Not tried on an iPhone yet.
+- Shipped in the same push as 1.6.7 to 1.9.8. ([#PR](https://github.com/onexmac/ad/pull/PR))
+
+## 1.9.6 · 2026-12-06 00:03
+
+**Claude:** The maps have been put back in the right ages. Each one now opens the part of the book that happens on it.
+
+Asked by Marcos, 5 Dec 19:33: "Before the lay of the Fangorn starts after the title, there should be the second age map."
+
+- The Lay of Fangorn now runs: its drawing, its title, the second-age map (the brandas, the tower, no Mothers), then the note on the second hand.
+- The book's opening takes the first-age map (Mica, Unda's Rock, supper with Mu, Lena's Lake), which is the age The Book of Hunny tells of.
+- Pages: a heading goes to the next page with what it heads only when the two fit on a page together. The Lay's title used to leave its drawing and stand alone on a page, because the map after it is too tall to share one.
+- Shipped in the same push as 1.6.7 to 1.9.8. ([#PR](https://github.com/onexmac/ad/pull/PR))
+
+## 1.9.5 · 2026-12-06 00:03
+
+**Claude:** Every bee in the book is the bee from the first icon now, and no two of them are doing the same thing. One is flapping so hard it has turned into a smudge, which is how bees are.
+
+Asked by Marcos, 5 Dec 18:41: "For the counting bees can we try making the bees look like the bee in the cover (the first 2d version we made. Actually do a character sheet from that one and then use it for those bees (mind that if they are too far or too small they cannot have thin line, I like that they end up looking like a black squiggle when they are too far). And actually everywhere we have bees, but (stays at it is) in the map and on the bending tree." And 18:53: "Dude bees are small. Also mixed them up, they cannot have all the wings in the same position. Some can have been flapping, mixed it up." And 18:54: "You are basically stamping the same bee everywhere"
+
+- A character sheet of the first icon's bee, drawn on Weave: 31 poses (turns, banks, dives, wings up, level, down and blurred) and a row of far bees in bold strokes.
+- Each bee in the pictures is cut from that sheet by hand, a different pose for every one, at the old bee's place and size. The far ones' lines were grown on the sheet before they were brought down, so they read as bold squiggles, never hairlines.
+- One: the sixteen counting bees, sixteen poses, one of them flapping in a blur; the bee by the mouse hovers with its wings spread. Five: three in the sky (wings level, a dive, a blur) and one on the cub's nose, wings up, facing him. Part Three's drawing: one seen from below, one from behind with its wings down.
+- Nothing else in those drawings moved: every pixel outside the bees is the same. Two (the bent tree) and the maps keep their bees, as asked.
+- The bees are where and as big as they were. If they should be bigger, say so.
+- Shipped in the same push as 1.6.7 to 1.9.8. ([#PR](https://github.com/onexmac/ad/pull/PR))
+
+## 1.9.3 · 2026-12-06 00:03
+
+**Claude:** The books are sharp when they arrive, not only after you have used them. Five separate things were smudging them, and each has been found and told off.
+
+- **Bug fix.** Marcos, 5 Dec 13:22: "right now the cover looks pixelated". 13:40: "when the image cover appeared it looked pixelated". 14:53: "Also again, look when the magic happens (pixelated), look once we use and put back the book (HD)". 17:24: "Dude. Rethink how are you working. After the book loads it still looks choppy the image . Once it loads everything has to be smooth and crystal clear". And 18:32, on his iPhone: "Funny thing is that when it unlocks looks blurry. If you open it and come back then it looks sharp."
+  - Cause, the stamping in depth: the foil's bed, its walls and the die's impression were taken from the stamping's map pixel by pixel, so a drawing's hatching, finer than a foil can hold, came out as white specks ringed in grey.
+  - Cause, the shelf: the cloth's weave went on under the foil, and as metal it caught the lamp thread by thread, so the rules, the letters' hairlines and the drawing broke into rows of glints.
+  - Cause, the density: an arrival could be painted before the phone reported its full density, and it stayed soft until the book was used.
+  - Cause, the canvas: on the phone, each book's canvas was drawn at the screen's 3x after its arrival, and the phone kept showing an older, softer copy of it until the book was opened and put back.
+  - Cause, the opening: its pages were laid out and painted on the tap, one a frame in flight, at 2x and 1.5x, with stalls of up to 360 ms.
+  - Don't: judge sharpness after the book has been used, or in a desktop browser alone. Look where Marcos looks: on the phone, right after a book arrives, in 3x crops, frame by frame.
+- The stamping in depth takes its bed, walls and impression from the map softened two levels down its chain, over a wider shoulder, with the weave flatter in the bed. The foil's own edge still comes from the map as it is, so the type stays as sharp as it was.
+- The die presses the weave flat where it strikes, in depth and on the painted cover, which also loses its foil grain.
+- The shelf's books and covers are drawn again when the screen's density changes. Density is checked on resize, on coming back to the page, on a resolution media query and once a second, since none of those is sure to fire.
+- Each book's canvas is taken out and put back in place (the same canvas and drawing, then drawn again) when its arrival ends, once the shelf is quiet after it, when the density changes and when the page is seen again.
+- The opening's pages are made ahead while the book lies on the shelf, for the book likeliest to be opened: at 3x for the title page and the first chapter's opening, 2x for the riffle. In depth, the lining is drawn as fine as the page it grows into.
+- The canvas put back in place is not tried on an iPhone yet: it is the fix for what Marcos saw there.
+- Shipped in the same push as 1.6.7 to 1.9.8. ([#PR](https://github.com/onexmac/ad/pull/PR))
+
+## 1.9.0 · 2026-12-06 00:03
+
+**Claude:** The books' arrival is now the loading bar, except it is a book and it is lovely. It takes its time when the network does and never once stops to think about it.
+
+Asked by Marcos, 5 Dec 17:10: "the book magical reveal should work as a loading indication (75% of the animation is actually 100% so when that reaches the book finish revealing. That includes HD cover, and the inner pages so that doesn't load on tap." And 19:47: "On the book covers let's have the magical reveal ease in, instead of stopping for the missing load, so it looks like it's always revealing if it gets closer to reaching a threshold, also it should start slower so it doesn't happen that often. Remember everything that needs to load smooth and sharp should happen at the reveal so the user once it downloads the book it feels snappy"
+
+- Behind each book's head now comes its inside: the rest of its words, the drawings at the place it opens (and the first chapter's opening when the opening passes it), the pages the opening passes, painted ahead, and the reading faces from Google Fonts (the face in use and the titles'). One book after another.
+- The arrival keeps its own clock: free through its first second, then let on toward three quarters as the inside comes in, the cloth blooming and the stamping rising on that clock. All in, it plays to the end; a tap then opens the book with nothing left to load.
+- It never stops at the mark: near it, it slows the closer it gets, so it creeps on and never quite reaches it, and it picks up smoothly as more comes in. It starts at a little under half speed and comes up to full over 1.4 s.
+- A book held 9 s arrives anyway. Painted books lie in calf until their inside is in.
+- Shipped in the same push as 1.6.7 to 1.9.8. ([#PR](https://github.com/onexmac/ad/pull/PR))
+
+## 1.8.5 · 2026-12-06 00:03
+
+**Claude:** The ribbon is hollow while you pull it and fills in the moment letting go would mark the page. It is a progress bar that only has one stop, and it is ours.
+
+Asked by Marcos, 5 Dec 16:32: "The bookmark should be hollow and fade in fill fast to let the user know when he passes the threshold for the bookmark trigger". And 16:48, of the hollow foot: "This is not right"
+
+- Pulled out by a slide, the ribbon is its outline alone (its sides and the two edges of its V) on the paper's own colour. It fills in about a tenth of a second once letting go would mark the page, and empties again back under the mark.
+- Lifting a mark off, it is full and empties at that point. Hanging, it is always full.
+- The fill is mixed with the paper rather than see-through, so the lapped lengths show no lines while it fills.
+- The V is outlined evenly round its notch: the foot is drawn as its shape in the accent, then a smaller copy in the fill inside it. The V's edges used to be strips of their own, which met at the point and read as a flat bar once the foot curled.
+- Shipped in the same push as 1.6.7 to 1.9.8. ([#PR](https://github.com/onexmac/ad/pull/PR))
+
+## 1.8.3 · 2026-12-06 00:03
+
+**Claude:** The frame was wearing a coat a size too small. It is The Cubes' size now, and Safari's bar is only counted once.
+
+- **Bug fix.** Marcos, 5 Dec 16:13: "Why the book vvv looks smaller than the cubes one?"
+  - Cause: the ground was set from the small viewport while the room for Safari's bar was measured from the large one, so the bar was taken off twice. And the frame kept a 6 px gutter at each side on a phone.
+  - Don't: measure the ground and the bar from two different viewports. Use `components/vvv`'s ground (100lvh) and compare with The Cubes side by side.
+- The ground is 100lvh, as `components/vvv`'s is, and the frame runs edge to edge under 600 px.
+- Shipped in the same push as 1.6.7 to 1.9.8. ([#PR](https://github.com/onexmac/ad/pull/PR))
+
+## 1.8.2 · 2026-12-06 00:03
+
+**Claude:** Books no longer pop in. The one lying there in plain calf is the one that arrives: it lifts, wiggles, blooms into its cloth and settles. One at a time, like a polite queue.
+
+Asked by Marcos, 5 Dec 13:22: "Book placeholder stays until the book fully loads, right now the cover looks pixelated. Once it loads the book shakes in its place to have the new cover." And 13:57: "I want to see the shake to change cover. Magical (no sparks)." And 19:18: "Now the placeholder book is different than the magically loading one, my hunch is that when i said shake you assume it was some sort of vibration, not a magical lift and wiggle like I had it on my head. Also cascade the books so no book loads at the same time."
+
+- A book still to come is drawn in depth at once, lying in calf with nothing stamped, and that same book is the one that arrives. It used to be a painted calf, swapped for the book in depth as it began to arrive.
+- The arrival: it lifts off the shelf toward the reader on a spring, rocks side to side up there a little over twice a second while it turns a few degrees about its upright, its cloth blooming out from the middle of the board through the calf behind a thin ring of light that is gone when it reaches the edges, its stamping coming up as the rocking dies, then it comes down with a soft touch (1.95 s).
+- One at a time: arrivals go into a line in shelf order, and the next lifts 140 ms after the one before has come down.
+- Where the book in depth cannot be drawn, the painted calf does the same, and is painted as the book in depth lights it, so the two differ by no more than a step.
+- A tap on a book still lying or arriving makes it all there at once, and it opens as itself.
+- Shipped in the same push as 1.6.7 to 1.9.8. ([#PR](https://github.com/onexmac/ad/pull/PR))
+
+## 1.7.7 · 2026-12-06 00:03
+
+**Claude:** The shelf cards read in the right order now: the book, its name, then how far you are.
+
+Asked by Marcos, 5 Dec 14:17: "On the ui. Name of the book has to be below the book then progress"
+
+- Each card is the book, its name under it in the reader's serif and the edition's language, then your place and its bar.
+- Shipped in the same push as 1.6.7 to 1.9.8. ([#PR](https://github.com/onexmac/ad/pull/PR))
+
+## 1.7.6 · 2026-12-06 00:03
+
+**Claude:** Opening a book is one motion now, not a robot doing four. And if you were halfway in, it riffles you back to your page.
+
+Asked by Marcos, 5 Dec 12:50: "The book opening two things, it gotta be a single fluid motion, right now it looks robotic up down flip, clear steps. Single fluid motion. Also if the book is halfway pass more pages to get to where we are (if you can pass the first pages (a bit visible the actual pages and then flip through the rest it'll be really cool)." And 14:53: "When it goes down doesn't flip the same amount of pages."
+
+- One clock, every part on its own overlapping stretch, eased in and out: the book lifts and comes to the screen in one arc, the cover swings while it travels, the blank leaf curls away.
+- A book opened past its start turns its real first sheets (the title page, then the first chapter's opening) slowly enough to be read, then riffles 3 to 14 sheets more the further in the place is, carrying pages from between the last sheet read and the place.
+- Shutting a book you are halfway through riffles back through the same pages, on the same plan, before the cover shuts.
+- The sheets are drawn in depth where the book is, painted otherwise. A font arriving mid-flight lays the page out at once, so the book no longer shifts and gains a line as it lands.
+- Shipped in the same push as 1.6.7 to 1.9.8. ([#PR](https://github.com/onexmac/ad/pull/PR))
+
+## 1.7.1 · 2026-12-06 00:03
+
+**Claude:** The later map has its names, a smaller lake, more trees round the rock and more animals in their burrows. The supper has been cleared away.
+
+Asked by Marcos in his notes on Bees, 5 Dec: the lake a little smaller (still running off to the right), no supper with Mu, trees grown round Unda's rock, more animals among the brandas, and the places named BURROWCRACIES and THE BIG LAKE.
+
+- The supper table and its words are gone; trees stand round the rock; there are more brandas, the eight newer ones inked to the first two's tone.
+- BURROWCRACIES (on two lines, at the rock) and THE BIG LAKE are lettered by hand in the map's own letters.
+- The lake is made smaller by hand from the map's own drawing, the forest carried in. It still runs off the right edge.
+- The first-age map keeps its names.
+- Shipped in the same push as 1.6.7 to 1.9.8. ([#PR](https://github.com/onexmac/ad/pull/PR))
+
+## 1.7.0 · 2026-12-06 00:03
+
+**Claude:** Chapter Two has a proper young tree now, bent into an arch rather than broken, and the cub hangs off its tip reaching for the bee tree. The bees are watching the front door, as the story says, so he gets round the back.
+
+Asked by Marcos on Bees, 5 Dec: "The bees like before facing away from Pooh. Like in the story." And 15:38: "The bending it's not destructive l. Have a proper tree, with branches and leaves u bend. It gotta feel smartly done. And the side on Pooh, has to be a small crack". And 16:09: "This I love this one, add the ribbon, and put him closer to the crack on the bent tree". And 16:29: "On the bent tree. Redo it, Pooh looking the other way, may be one leg stretching towards the bee tree and he ought to be bigger no?" And 16:48: "Raise Pooh a little bit on the bent tree". Then, picking among three: "This"
+
+- The young tree is a tall leafy arch, drawn on Weave along the line Marcos drew, its tip hooked on the bee tree by a small crack.
+- The cub, a third bigger, hangs from the arch's end by one paw, facing the crack, one foot planted on the bark, his ribbon at his neck with a small bow. Raised by hand a little, his paw higher on the stem.
+- The bees are back at the hive's front, facing out, away from him.
+- The patch of hatching right of the bee tree is wiped; the grass stays.
+- Shipped in the same push as 1.6.7 to 1.9.8. ([#PR](https://github.com/onexmac/ad/pull/PR))
+
+## 1.6.9 · 2026-12-06 00:03
+
+**Claude:** A round of touch-ups from Marcos's notes. The whale has her whiskers, the toad is cuter, the old bear has his pot, and a stray duck has been sent home.
+
+Asked by Marcos in his notes on Bees, 5 Dec, picture by picture (the list under Open in 1.6.6), and in the ones he marked as not done as asked.
+
+- One: Lena the whale drawn again from her character sheet: the round dome of her head with the mouth line running under it, a small eye with its brow, the wide smile, hatching on her throat, her pearls, and long wavy barbels trailing from the corner of her mouth into the water, so they no longer read as food.
+- Seven: the toad cuter and about half the size, with room round her; the cub bigger. Bufa's eye shine is gone (dots like the others), and Lena's barbels are drawn at her mouth's corner.
+- Nine: old Sanders settled back, the pot between his legs, honey in his paw.
+- Eight: the small plain duck at the table is wiped with her bowl, and the table's far edge drawn back through.
+- Shipped in the same push as 1.6.7 to 1.9.8. ([#PR](https://github.com/onexmac/ad/pull/PR))
+
+## 1.6.7 · 2026-12-06 00:03
+
+**Claude:** The honey has stopped sloshing. It lies flat now, with one slow swell under the bee, the way a pot looks once you stop stirring it.
+
+Asked by Marcos, 5 Dec 13:02: "Can we try a more liquid fluid less defined hunny. More settled". And 15:44, picking between two tries: "1 settled"
+
+- The icon's honey, drawn again on Weave as an edit of the 1.6.6 icon: it lies almost level, one wide soft swell, a soft rim, and none of the rolls that ran along the bottom. The bee is the same furry bee, line for line.
+- The other try, the same honey with its low rolls blurred, was not picked.
+- The run left a darker line and two pale streaks along the very top, where its tile met the frame. They are painted out from the honey just below them; nothing else in the picture was touched.
+- As in 1.6.5, the picture inside the tile is the drawing as it came; only the white beyond its corners is filled with the honey beside it.
+- Remove Hunny from the home screen and add it again to see it there: the phone keeps the icon it saved.
+- Shipped in the same push as 1.6.7 to 1.9.8. ([#PR](https://github.com/onexmac/ad/pull/PR))
 
 ## 1.6.6 · 2026-12-05 13:00
 

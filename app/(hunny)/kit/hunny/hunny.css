@@ -212,7 +212,7 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 .lib-card.struck:not(.lifted) { transition: transform .5s cubic-bezier(.22, 1, .36, 1), --cloth .7s ease, --cloth-hi .7s ease, --cloth-lo .7s ease; }
 .lib-card.struck .bk-plate, .lib-card.struck .lib-go { transition: opacity .6s ease .2s; }
 /* and as it changes it lifts off the shelf, wiggles up there, and comes down (Marcos, 5 Dec: "I want to see the shake
-   to change cover. Magical (no sparks)"; 6 Dec: "not some sort of vibration", "a magical lift and wiggle"); the book
+   to change cover. Magical (no sparks)"; later that day: "not some sort of vibration", "a magical lift and wiggle"); the book
    in depth does the same, with its cloth blooming out through the calf (book3d.ts, "a book arrives"). One at a time
    (reader.ts, `strikeOut`). */
 .lib-card.struck:not(.b3on) > .bk { animation: hb-arrive 1.95s linear both; }

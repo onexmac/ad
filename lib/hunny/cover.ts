@@ -241,7 +241,7 @@ function wash(b: Binding, W: number, H: number) {
   const dy = -Math.cos((140 * Math.PI) / 180);
   const len = Math.abs(W * dx) + Math.abs(H * dy);
   // calf is drawn as the book in depth lies in it (book3d.ts): an even skin under a soft light, so the painted one
-  // that stands in for it before that is drawn is not another book (Marcos, 6 Dec: "the placeholder book is
+  // that stands in for it before that is drawn is not another book (Marcos, 5 Dec: "the placeholder book is
   // different than the magically loading one")
   const span = b.leather ? 0.28 : 1;
   const g0 = b.leather ? 0.04 : 0.13;
