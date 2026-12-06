@@ -50,6 +50,9 @@
   --rush-dot: #ff3a6a; --rush-wine: #3a0a1a;
   /* the dark over the room behind a card */
   --rush-veil: rgba(0, 0, 0, 0.74);
+  /* the loop's sign (ADVANCE RE-ROLL!): a roadside motel's neons, each box its own tube on the same dark */
+  --rush-neon-pink: #ff4fa0; --rush-neon-lime: #8dff3a; --rush-neon-orange: #ff9a1f; --rush-neon-cyan: #4ff0ff;
+  --rush-neon-panel: rgba(8, 4, 14, 0.94);
 }
 
 /* The three faces, the app's own (public/kit/axis-cube), cut down to what Rush says. All OFL. */
@@ -429,6 +432,50 @@
 @keyframes rush-shake { 0% { transform: translate(8px, -4px); } 17% { transform: translate(-8px, 4px); } 33% { transform: translate(4px, 8px); } 50% { transform: translate(-4px, -8px); } 67% { transform: translate(8px, 4px); } 83% { transform: translate(-4px, 0); } 100% { transform: none; } }
 .rush-jolt { animation: rush-jolt 0.14s steps(1, end) both; }
 @keyframes rush-jolt { 0% { transform: translate(var(--rush-jx, 4px), var(--rush-jy, -4px)) scale(1.125); } 50% { transform: translate(calc(var(--rush-jx, 4px) * -1), 0) scale(0.875); } 100% { transform: none; } }
+/* The loop's sign (Marcos, 6 Dec, with a roadside motel's neon sign: "still same title art of sorts, don't go too away
+   from our style. But all info in a single badge"): the title's panel on top in the poster's colour, LOOP 02 on a
+   capsule over its foot, boxes stacked under it, each a neon of its own with its figure in the title's letters (their
+   bands in its colour), and a pole of bulbs down their side running to an arrow. Unlit, a box is its tube's grey;
+   it buzzes on in sprite steps, and one keeps flickering as a tired tube does. */
+.rush-sign { position: relative; display: flex; flex-direction: column; align-items: stretch; gap: 8px; margin: 0 auto; }
+.rush-sign-top { position: relative; display: flex; justify-content: center; padding: 32px 16px 36px; }
+.rush-root .rush-sign .rush-sign-tag { left: 16px; background: var(--rush-gold); color: var(--rush-wine); }
+.rush-sign-cap { position: relative; z-index: 1; align-self: center; margin-top: -32px; padding: 12px 20px 8px; }
+.rush-sign-body { display: flex; align-items: stretch; gap: 8px; }
+.rush-sign-left { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.rush-sign-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.rush-sign-box { position: relative; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px 12px 8px; }
+.rush-sign-foot { position: relative; display: flex; align-items: center; justify-content: center; gap: 12px; padding: 12px 16px 8px; }
+.rush-sign-pole { flex: none; width: 28px; display: flex; flex-direction: column; align-items: center; }
+.rush-pole-bar { position: relative; align-self: stretch; flex: 1; min-height: 96px; }
+.rush-pole-head { position: relative; flex: none; width: 36px; height: 24px; margin-top: 4px; }
+.rush-pole-o { position: absolute; inset: 0; background: var(--nb); }
+.rush-pole-i { position: absolute; background: var(--rush-fire); }
+/* the bulbs: a pixel square every four pixels, one in three lit white, the lit ones stepping down the pole */
+.rush-bulbs {
+  position: absolute; top: 16px; bottom: 16px; left: 50%; width: 8px; margin-left: -4px;
+  background: linear-gradient(180deg, var(--rush-white) 0 8px, transparent 0) 0 0 / 8px 48px repeat-y,
+    linear-gradient(180deg, var(--rush-gold) 0 8px, transparent 0) 0 0 / 8px 16px repeat-y;
+}
+.rush-nb:not(.rush-dark) .rush-bulbs { animation: rush-chase 0.36s steps(3, end) infinite; }
+@keyframes rush-chase { 0% { background-position: 0 0, 0 0; } 100% { background-position: 0 48px, 0 0; } }
+/* a neon's colour (--nb) and its letters' bands (--nb-1 to 4 and their line), over whatever colour the poster is in */
+.rush-nb-pink { --nb: var(--rush-neon-pink); --nb-1: var(--rush-hot-1); --nb-2: var(--rush-hot-2); --nb-3: var(--rush-hot-3); --nb-4: var(--rush-hot-4); --nb-side: var(--rush-side-hot); }
+.rush-nb-cyan { --nb: var(--rush-neon-cyan); --nb-1: var(--rush-chrome-1); --nb-2: var(--rush-chrome-2); --nb-3: var(--rush-chrome-3); --nb-4: var(--rush-chrome-4); --nb-side: var(--rush-chrome-side); }
+.rush-nb-lime { --nb: var(--rush-neon-lime); --nb-1: var(--rush-mint-1); --nb-2: var(--rush-mint-2); --nb-3: var(--rush-mint-3); --nb-4: var(--rush-mint-4); --nb-side: var(--rush-mint-side); }
+.rush-nb-volt { --nb: var(--rush-volt); --nb-1: var(--rush-gilt-1); --nb-2: var(--rush-gilt-2); --nb-3: var(--rush-gilt-3); --nb-4: var(--rush-gilt-4); --nb-side: var(--rush-gilt-side); }
+.rush-nb-orange { --nb: var(--rush-neon-orange); --nb-1: var(--rush-sun-1); --nb-2: var(--rush-sun-2); --nb-3: var(--rush-sun-3); --nb-4: var(--rush-sun-4); --nb-side: var(--rush-side); }
+.rush-root .rush-sign :is(.rush-nb, .rush-pole-bar) > .rush-fill { background: var(--rush-neon-panel); }
+.rush-root .rush-sign :is(.rush-nb, .rush-pole-bar) > .rush-ring { background: var(--nb); animation: none; }
+.rush-root .rush-sign :is(.rush-nb, .rush-pole-bar) > .rush-glow { --rush-gc: var(--nb); opacity: 0.9; animation: none; }
+.rush-root .rush-sign .rush-nb .rush-w:not(.rush-hot) { --rush-b1: var(--nb-1); --rush-b2: var(--nb-2); --rush-b3: var(--nb-3); --rush-b4: var(--nb-4); --rush-sd: var(--nb-side); }
+.rush-nb-t { color: var(--nb); letter-spacing: 1px; }
+.rush-nb.rush-dark { filter: grayscale(1) brightness(0.32); }
+.rush-nb.rush-lit { animation: rush-buzz-on 0.45s steps(1, end) both; }
+.rush-nb.rush-tired { animation: rush-tired 2.2s steps(1, end) infinite; }
+@keyframes rush-buzz-on { 0% { filter: grayscale(1) brightness(0.32); } 17% { filter: none; } 34% { filter: grayscale(1) brightness(0.32); } 50% { filter: brightness(1.6); } 67%, 100% { filter: none; } }
+@keyframes rush-tired { 0%, 78%, 84%, 92%, 100% { filter: none; } 80%, 88% { filter: grayscale(0.6) brightness(0.45); } }
+
 /* TIME'S UP!: it lands in the middle of the screen, then goes up to sit over the card: the same words, carried */
 .rush-crown { position: relative; flex: none; }
 .rush-crown-move { position: absolute; left: 0; top: 0; transform-origin: 0 0; }

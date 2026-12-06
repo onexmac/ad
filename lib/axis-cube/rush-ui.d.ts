@@ -46,7 +46,7 @@ export interface RushUI {
   unpause(): void;
   /** A loop cleared: ADVANCE RE-ROLL!, its titles mixed up, then LOOP 02 and the seconds a stage pays now (`loop`: the
    *  next loop, 0-based; `pays`). Lifts by itself; returns how long it is up, in ms. */
-  reroll(o?: { loop?: number; pays?: number }): number;
+  reroll(o?: { loop?: number; pays?: number; time?: number; cleared?: number; played?: number; next?: number }): number;
   /** Everything off, nothing left waiting. Any method shows it again. */
   hide(): void;
   /** Off, and everything it added to the page taken away. */
