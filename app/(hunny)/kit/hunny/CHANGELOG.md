@@ -47,7 +47,7 @@ The Book of Hunny's text is copied here from `onexmac/magi` (`books_of_hunny/hun
 - A book's rest of words is brought ahead with the shelf only when the reader has a place in it: a tap on it opens straight to where they are, with nothing left to load. A book not begun opens at its first pages, which come with its head, and its rest is asked for when it is opened.
 - Bringing every book's words ahead would have been about 6 MB on a first visit, for books nobody had opened. The heads of all eighteen are about 450 KB.
 - The arrival still waits on everything a tap on that book shows: for a book not begun, its cover, its first pages and their drawings.
-- Shipped in the same push as 2.4.0 to 2.4.2. ([#PR](https://github.com/onexmac/ad/pull/PR))
+- Shipped in the same push as 2.4.0 to 2.4.2. ([#427](https://github.com/onexmac/ad/pull/427))
 
 ## 2.4.1 · 2026-12-06 00:27
 
@@ -58,7 +58,7 @@ Asked by Marcos, 6 Dec 00:11: "Only the two Pooh books start in the shelf. Mine 
 - A book's manifest can say `start` (data/hunny/README.md). The books that do are laid on a new reader's My bookshelf once, in their order: The Book of Hunny, then Winnie-the-Pooh. Every other book starts in the library. Before this, My bookshelf started empty and a book came to it when it was first opened.
 - Once only: a reader who moves one of them away keeps it away, and a reader who already had books on My bookshelf keeps theirs, with the two added after them if they were not there.
 - As before, a book opened goes to the top of My bookshelf until the reader arranges it by hand.
-- Shipped in the same push as 2.4.0 to 2.4.2. ([#PR](https://github.com/onexmac/ad/pull/PR))
+- Shipped in the same push as 2.4.0 to 2.4.2. ([#427](https://github.com/onexmac/ad/pull/427))
 
 ## 2.4.0 · 2026-12-06 00:27
 
@@ -83,7 +83,7 @@ Asked by Marcos, 6 Dec 00:11: "We got two sessions translating books. Can you br
 - Each book says in its manifest where its words and drawings came from and why they may be published here. The Spanish of the English books and the English of the Spanish and French ones are new translations made for this app, block for block with the original, so a place and the language under the Aa key carry between them.
 - A book with only one edition so far lies on the shelf in the language it has, whatever the books are read in.
 - `check.mjs`: eighteen books, 0 errors. The War of the Buttons' three Book headings stand on pages of their own with no text, as the checker warns.
-- Shipped in the same push as 2.4.0 to 2.4.2. ([#PR](https://github.com/onexmac/ad/pull/PR))
+- Shipped in the same push as 2.4.0 to 2.4.2. ([#427](https://github.com/onexmac/ad/pull/427))
 
 ## 1.9.8 · 2026-12-06 00:03
 
