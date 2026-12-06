@@ -1,0 +1,17 @@
+{
+  "order": 5,
+  "author": "J. M. Barrie",
+  "year": "1911",
+  "publisher": "Hodder and Stoughton",
+  "place": "London",
+  "cover": { "cloth": "navy", "foil": "silver", "art": { "src": "cover", "w": 793, "h": 766 } },
+  "editions": {
+    "en": {
+      "title": "Peter and Wendy",
+      "subtitle": "Illustrated by F. D. Bedford",
+      "note": "Bedford's drawings are from the 1911 edition.",
+      "source": "Project Gutenberg #26654 (Peter and Wendy, the 1911 text with F. D. Bedford's illustrations, proofread by Distributed Proofreaders), checked against the 1911 Hodder and Stoughton printing on archive.org (peterwendyhodder0000unse), which it follows word for word; a dozen small slips corrected from that printing. Drawings scanned from the 1911 Charles Scribner's Sons edition, from the same plates (archive.org peterwendy00barr2).",
+      "rights": "Public domain in the United States (published 1911)."
+    }
+  }
+}

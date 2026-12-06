@@ -1,0 +1,14 @@
+[
+{"unit":"c1","at":48,"src":"shop-windows","w":820,"h":1100},
+{"unit":"c2","at":5,"src":"not-abashed","w":815,"h":1100},
+{"unit":"c4","at":14,"src":"tea-party","w":814,"h":1100},
+{"unit":"c5","at":1,"src":"circle-of-stories","w":818,"h":1100},
+{"unit":"c7","at":48,"src":"children-crowded","w":814,"h":1100},
+{"unit":"c7","at":205,"src":"she-seldom-cried","w":818,"h":1100},
+{"unit":"c9","at":20,"src":"sparrows","w":824,"h":1100},
+{"unit":"c13","at":50,"src":"beggar-girl","w":822,"h":1100},
+{"unit":"c15","at":201,"src":"miss-minchin-at-the-door","w":817,"h":1100},
+{"unit":"c15","at":251,"src":"i-am-not-dreaming","w":825,"h":1100},
+{"unit":"c16","at":111,"src":"on-her-knee","w":822,"h":1100},
+{"unit":"c19","at":9,"src":"gazing-into-the-fire","w":826,"h":1100}
+]
