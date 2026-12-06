@@ -1,0 +1,25 @@
+{
+  "order": 7,
+  "author": "Lewis Carroll",
+  "year": "1865",
+  "publisher": "Macmillan and Co.",
+  "place": "London",
+  "cover": {
+    "cloth": "crimson",
+    "foil": "cream",
+    "art": {
+      "src": "cover",
+      "w": 690,
+      "h": 900
+    }
+  },
+  "editions": {
+    "en": {
+      "title": "Alice's Adventures in Wonderland",
+      "subtitle": "With forty-two illustrations by John Tenniel",
+      "note": "Tenniel's drawings are from the 1865 edition.",
+      "source": "Project Gutenberg #11 (the Millennium Fulcrum Edition 3.0), without its two bracketed notes of lines added in later editions; the prefatory poem from the Macmillan sixth thousand of 1867 (archive.org: alicesadventu00carr, University of Toronto), checked against Project Gutenberg #28885.",
+      "rights": "Public domain in the United States (published 1865)."
+    }
+  }
+}
