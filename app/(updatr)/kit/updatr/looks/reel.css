@@ -1,1 +1,408 @@
-/* Cut C · reel (lib/updatr/lab.ts): its own classes, all under [data-theme="reel"]. */
+/*
+ * Cut C · reel (lib/updatr/lab.ts): the issue as a newsreel. One story, one
+ * frame: a lead is a frame the height of the page with its words in a lower
+ * third, lesser stories share a page as stacked frames, and what has no
+ * picture (a brief, a section's opening) is an intertitle, type alone on the
+ * ground. Its pages are components/updatr/looks/reel.tsx; the colours are the
+ * tokens in globals.css.
+ *
+ * The furniture is only this: the frame, the lower third and its strap,
+ * a slate (the section and the frame's place in it), a counter (the frame's
+ * place in the reel), the intertitle, the leader's dial. The accent is spent
+ * once a page at most: the title card's dot, the leader's numeral, a lone
+ * play key.
+ */
+
+/* The one scale. Every size on a page of this cut is one of these. */
+[data-theme="reel"] {
+  --rl-s1: 10px; /* slates, counters, small print in mono */
+  --rl-s2: 13px; /* a brief's dek, a line of the running order */
+  --rl-s3: 16px; /* a title in a third of the page, a row */
+  --rl-s4: 20px; /* a title in half the page */
+  --rl-s5: 26px; /* a lead's subtitle */
+  --rl-s6: 34px; /* an intertitle */
+  --rl-s7: min(17.6vw, 91px); /* the wordmark */
+  /* The margin every word keeps. */
+  --rl-edge: 20px;
+  /* The bar's zone at a page's foot: it rides the phone's own inset, as the bar does. */
+  --rl-bar: calc(92px + var(--sab));
+  /* The lowest a word may sit on a full frame: clear of the bar. */
+  --rl-foot: calc(var(--rl-bar) + 16px);
+  --font-display: var(--font-archivo);
+}
+
+/* ---------- faces ---------- */
+
+/* Titles: mixed case, as a subtitle is set. */
+[data-theme="reel"] .rl-title {
+  font-family: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+  font-stretch: 96%;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  line-height: 1.14;
+  /* The style alone: the shorthand would also undo a one-line title's nowrap. */
+  text-wrap-style: balance;
+}
+[data-theme="reel"] .rl-t2 {
+  font-size: var(--rl-s2);
+  letter-spacing: -0.004em;
+  line-height: 1.24;
+}
+[data-theme="reel"] .rl-t3 {
+  font-size: var(--rl-s3);
+  line-height: 1.2;
+}
+[data-theme="reel"] .rl-t4 {
+  font-size: var(--rl-s4);
+  line-height: 1.16;
+}
+[data-theme="reel"] .rl-t5 {
+  font-size: var(--rl-s5);
+  line-height: 1.12;
+  letter-spacing: -0.016em;
+}
+[data-theme="reel"] .rl-t6 {
+  font-size: var(--rl-s6);
+  line-height: 1.06;
+  letter-spacing: -0.022em;
+}
+/* A long title is drawn a little narrower, so it keeps to its lines. */
+[data-theme="reel"] .rl-tight {
+  font-stretch: 86%;
+}
+/* Slates: the face at its widest, small capitals, spaced. */
+[data-theme="reel"] .rl-slate {
+  font-family: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+  font-size: var(--rl-s1);
+  font-stretch: 125%;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+/* Counters and what a story is, where and when: mono, as a timecode. */
+[data-theme="reel"] .rl-code {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: var(--rl-s1);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+[data-theme="reel"] .rl-dek {
+  font-family: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+  font-size: var(--rl-s2);
+  font-weight: 400;
+  line-height: 1.4;
+}
+/* The wordmark, on the title card. */
+[data-theme="reel"] .rl-mast {
+  margin-left: -0.045em;
+  font-family: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+  font-size: var(--rl-s7);
+  font-stretch: 125%;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 0.8;
+  text-transform: uppercase;
+}
+/* The title card's dot. */
+[data-theme="reel"] .rl-rec {
+  display: block;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* ---------- the frame ---------- */
+
+/* Frames that share a page, edge to edge, a line of the ground between them. */
+[data-theme="reel"] .rl-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  height: 100%;
+  padding-bottom: var(--rl-bar);
+}
+[data-theme="reel"] .rl-frame {
+  --rl-tag: 10px;
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--slot);
+}
+/* The frame at the head of a page keeps its marks under the status bar. */
+[data-theme="reel"] .rl-first {
+  --rl-tag: calc(28px + var(--sat));
+}
+/* What lies on a picture leaves with it. */
+[data-theme="reel"] .rl-over {
+  position: absolute;
+  inset: 0;
+  color: var(--on-scrim);
+  pointer-events: none;
+  transition: opacity 150ms ease-out;
+}
+/* A slate or a counter: a small flat ground of its own, so it reads on any picture. */
+[data-theme="reel"] .rl-chip {
+  position: absolute;
+  top: var(--rl-tag);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 20px;
+  padding: 0 7px;
+  background: var(--scrim);
+  color: var(--on-scrim);
+  line-height: 1;
+  white-space: nowrap;
+}
+[data-theme="reel"] .rl-tl {
+  left: var(--rl-edge);
+}
+[data-theme="reel"] .rl-tr {
+  right: var(--rl-edge);
+}
+/*
+ * The lower third: a solid strap across the foot of the frame, holding what
+ * the story is and its title, as a subtitle is set. Solid, so the words read
+ * on any picture: a trailer's still has lettering baked into it, and it shows
+ * through anything lighter.
+ */
+[data-theme="reel"] .rl-third {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  padding: 11px var(--rl-edge) 14px;
+  background: var(--scrim);
+}
+[data-theme="reel"] .rl-words {
+  display: flex;
+  flex: 1 1 0%;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+/* A frame the height of the page: its picture and its strap run under the bar, its words stop above it. */
+[data-theme="reel"] .rl-lead {
+  height: 100%;
+}
+[data-theme="reel"] .rl-lead .rl-third {
+  padding-top: 16px;
+  padding-bottom: var(--rl-foot);
+}
+[data-theme="reel"] .rl-lead .rl-words {
+  gap: 6px;
+}
+/* A video's key, beside its words. */
+[data-theme="reel"] .rl-key {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+
+/* ---------- intertitles ---------- */
+
+/* Type alone on the ground, centred: the one place a left edge is given up. */
+[data-theme="reel"] .rl-inter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding-inline: var(--rl-edge);
+  text-align: center;
+}
+/* A section's opening, at the head of its first page. */
+[data-theme="reel"] .rl-opening {
+  flex: none;
+  padding-top: calc(28px + var(--sat) + 10px);
+  padding-bottom: 18px;
+}
+/* A brief: a story with no picture. */
+[data-theme="reel"] .rl-brief {
+  flex: 1 1 0%;
+  width: 100%;
+  min-height: 0;
+  padding-block: 12px;
+  border-top: 1px solid var(--rule-soft);
+}
+
+/* ---------- the title card ---------- */
+
+/* Where a poster's picture sits: the slot's colour until it loads. */
+[data-theme="reel"] .rl-still {
+  --rl-tag: 10px;
+  background: var(--slot);
+}
+/* A poster's strap: the same folded and unfolded. Folded, the paper is as tall as the strap, which covers its picture. */
+[data-theme="reel"] .rl-strap {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 var(--rl-edge);
+  background: var(--scrim);
+  color: var(--on-scrim);
+  text-align: left;
+}
+
+/* ---------- the running order ---------- */
+
+[data-theme="reel"] .rl-row {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  text-align: left;
+}
+
+/* ---------- the leader and what is coming ---------- */
+
+/* The leader: a dial, its crosshair run to the frame's edges. */
+[data-theme="reel"] .rl-leader {
+  position: relative;
+  flex: 1 1 0%;
+  min-height: 0;
+  overflow: hidden;
+  border-block: 1px solid var(--rule);
+}
+[data-theme="reel"] .rl-leader::before,
+[data-theme="reel"] .rl-leader::after {
+  content: "";
+  position: absolute;
+  background: var(--rule);
+}
+[data-theme="reel"] .rl-leader::before {
+  inset-inline: 0;
+  top: calc(50% - 0.5px);
+  height: 1px;
+}
+[data-theme="reel"] .rl-leader::after {
+  inset-block: 0;
+  left: calc(50% - 0.5px);
+  width: 1px;
+}
+[data-theme="reel"] .rl-dial {
+  position: absolute;
+  inset: 14px;
+  width: calc(100% - 28px);
+  height: calc(100% - 28px);
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 1;
+}
+/* The numeral stands on the ground, so the crosshair passes behind it. */
+[data-theme="reel"] .rl-dial-hub {
+  fill: var(--ground);
+  stroke: none;
+}
+[data-theme="reel"] .rl-dial-n {
+  fill: var(--accent);
+  stroke: none;
+  font-family: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+  font-stretch: 100%;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+[data-theme="reel"] .rl-dial-unit {
+  fill: var(--ink);
+  stroke: none;
+  font-family: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+  font-stretch: 125%;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+/* A date and what it is for: the day in numerals over its month, then the words. */
+[data-theme="reel"] .rl-coming {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  text-align: left;
+}
+[data-theme="reel"] .rl-day {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 5px;
+  width: 50px;
+}
+[data-theme="reel"] .rl-day .rl-t6 {
+  font-variant-numeric: tabular-nums;
+  line-height: 0.8;
+}
+/* Where the dates ahead end and what is live begins. */
+[data-theme="reel"] .rl-turn {
+  flex: none;
+  padding: 16px var(--rl-edge) 10px;
+  border-top: 1px solid var(--rule-soft);
+}
+/* A date with no picture of its own: a card on the ground. */
+[data-theme="reel"] .rl-card {
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 var(--rl-edge);
+  border-top: 1px solid var(--rule-soft);
+}
+
+/* ---------- the pages every look shares, and the article ---------- */
+
+/* Watching, the archive, the colophon and the article: the same words in this cut's voice. */
+[data-theme="reel"] :is(.u-mast, .u-h, .u-title, .u-sub, .u-num, .u-statement, .u-fig, .u-card) {
+  font-family: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+  font-stretch: 96%;
+  font-weight: 600;
+  letter-spacing: -0.016em;
+  text-transform: none;
+  text-wrap-style: balance;
+}
+[data-theme="reel"] .u-h {
+  font-size: var(--rl-s6);
+  line-height: 1.06;
+  letter-spacing: -0.022em;
+}
+[data-theme="reel"] .u-title {
+  font-size: var(--rl-s6);
+  line-height: 1.08;
+  letter-spacing: -0.022em;
+}
+[data-theme="reel"] .u-sub {
+  font-size: var(--rl-s4);
+  line-height: 1.16;
+}
+[data-theme="reel"] .u-statement {
+  font-size: var(--rl-s6);
+  line-height: 1.08;
+}
+[data-theme="reel"] .u-fig {
+  font-size: var(--rl-s5);
+}
+[data-theme="reel"] .u-card {
+  font-size: var(--rl-s4);
+  line-height: 1.16;
+}
+[data-theme="reel"] .u-num {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+/* The colophon's issue number: the wordmark's face. */
+[data-theme="reel"] .u-issue {
+  font-stretch: 125%;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
