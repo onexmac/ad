@@ -2,54 +2,140 @@
   "schemaVersion": 1,
   "year": 2026,
   "week": 49,
-  "date": "2026-12-04",
-  "updatedAt": "2026-12-04T21:35:58.620Z",
+  "date": "2026-12-05",
+  "updatedAt": "2026-12-05T21:25:22.741Z",
   "isSample": false,
   "items": [
+    {
+      "id": "tf-12-6-anniversary-bundle",
+      "franchise": "finals",
+      "kind": "skin",
+      "status": "out",
+      "importance": 3,
+      "title": "3rd Anniversary Bundle out: three Legendary weapon skins for $9.99",
+      "dek": "The anniversary bundle now has a date, price and contents: 3 Legendary weapon skins, a sticker and 1,150 Multibucks for $9.99.",
+      "body": [
+        "The THE FINALS 3rd Anniversary Bundle went on sale on December 3, 2026, with Update 12.6.0. The Steam store page lists 3 Legendary weapon skins, 1 Rare sticker and 1,150 Multibucks for $9.99.",
+        "Until now the bundle had only been announced, with no date. The Steam page gives the release date but no publish date. The 12.6.0 patch notes and Embark's X post are both dated December 3."
+      ],
+      "date": null,
+      "when": "2026-12-03",
+      "tags": [
+        "bundle",
+        "anniversary",
+        "cosmetics"
+      ],
+      "source": "Steam",
+      "url": "https://store.steampowered.com/app/5561360/THE_FINALS_3rd_Anniversary_Bundle/",
+      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/5561360/c8651840d7cff70ee692ebf0cf5604ad88a274fd/capsule_616x353.jpg?t=1796291886"
+    },
+    {
+      "id": "tf-anniversary-teaser",
+      "franchise": "finals",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 1,
+      "title": "Embark teases anniversary content with no date yet",
+      "dek": "Embark says THE FINALS is soon 'turning one year older'. No date or details for anniversary content have been given.",
+      "body": [
+        "In its December 3 post, Embark says the game will soon be \"turning one year older\". The post gives no date and no details about anniversary content beyond the bundle already on sale.",
+        "There is also no official end date for Season 12. A fan wiki lists February 4, 2027, and another site calls its own date an estimate. Neither is confirmed, so wait for Embark."
+      ],
+      "date": "2026-12-03",
+      "tags": [
+        "anniversary",
+        "teaser"
+      ],
+      "source": "THE FINALS on X",
+      "url": "https://x.com/reachthefinals/status/2128428898652164331",
+      "image": "https://pbs.twimg.com/card_img/2128428900183056384/5-sMfuj-?format=jpg&name=medium"
+    },
     {
       "id": "tfd-colosseum-a",
       "franchise": "descendant",
       "kind": "game",
       "status": "upcoming",
-      "importance": 3,
-      "title": "Colosseum-A gameplay trailer: \"Be the Colossus\"",
-      "dek": "Nexon's first gameplay look at the free 3v3 PvEvP mode, which is still on track to launch December 10.",
+      "importance": 2,
+      "title": "Colosseum-A still set for December 10",
+      "dek": "Nexon's trailer and December 3 coverage repeat the December 10 launch for Colosseum-A. Nothing has changed.",
       "body": [
-        "Nexon released an official gameplay trailer for Colosseum-A on December 2, on both PlayStation's and Xbox's YouTube channels. The mode still launches on December 10, 2026.",
-        "Colosseum-A is a PvEvP mode. Two teams of three fight waves of enemies, the Vulgus, on separate battlefields. Players can turn into a Colossus and invade the other team's battlefield. Pro-Gamer reports the mode is free for all players on PS5, Xbox Series X|S and PC.",
-        "What to watch: HappyGamer notes that the trailer doesn't explain how you become the Colossus or how a round is won. Expect those details closer to launch."
+        "Nexon's trailer and coverage on December 3 repeat the December 10 date for Colosseum-A in The First Descendant. The date has not changed.",
+        "One outlet adds that Colosseum-A is free on PS5, Xbox Series X|S and PC."
       ],
-      "date": "2026-12-03",
+      "date": null,
       "when": "2026-12-10",
       "tags": [
-        "pvevp",
-        "trailer",
-        "new mode"
+        "update",
+        "pvp"
       ],
-      "source": "HappyGamer",
-      "url": "https://happygamer.com/the-first-descendant-colosseum-a-pvevp-december-10-191389/",
+      "source": "The First Descendant (YouTube)",
+      "url": "https://www.youtube.com/watch?v=T40zy9eWosE",
       "image": "https://pro-gamer.gg/wp-content/uploads/2026/12/tfd_colosseum_a_gg-1024x576.webp"
     },
     {
-      "id": "tf-12-6-anniversary-bundle",
-      "franchise": "finals",
+      "id": "cod-war-on-christmas-calendar",
+      "franchise": "cod",
+      "kind": "game",
+      "status": "live",
+      "importance": 3,
+      "title": "War on Christmas calendar: two tiny maps Dec 4, Snowball Fight Dec 9",
+      "dek": "MW4 and Warzone holiday drops run through January 5. Stairway and Hallway are out now, and Snowball Fight follows on December 9.",
+      "body": [
+        "Activision's Season 1 Reloaded post confirms two tiny Multiplayer maps, Stairway and Hallway, from December 4. Happygamer's full calendar: snowballs in Hajin (Warzone) from December 2, the DMZ Christmas Truce challenge on December 7, and Stay Frosty and Snowball Fight modes on December 9.",
+        "Still to come: Seasonal Contraband in DMZ on December 11, the DMZ Resupply Run on X01 from December 15 to January 5, and seasonal supply crates in Hajin on December 16. Happygamer says Activision has not announced a date for Season 2."
+      ],
+      "date": "2026-12-04",
+      "when": "2026-12-02",
+      "tags": [
+        "event",
+        "holiday",
+        "maps"
+      ],
+      "source": "Happygamer",
+      "url": "https://happygamer.com/mw4-season-1-reloaded-schedule-192298/",
+      "image": "https://happygamer.com/wp-content/uploads/2026/12/official-call-of-duty-modern-warfare-4-screenshot-4-1024x576.jpg"
+    },
+    {
+      "id": "cod-mrs-klaus-ultra",
+      "franchise": "cod",
       "kind": "skin",
       "status": "live",
       "importance": 2,
-      "title": "Embark announces the 3rd Anniversary Bundle",
-      "dek": "Embark confirms the 3rd Anniversary Bundle as The Finals is about to turn \"one year older\". It arrived with update 12.6.0.",
+      "title": "Mrs. Klaus Ultra bundle on the official store at 2,800 CP",
+      "dek": "The official store now lists the Snow Queen Ultra skin bundle at 2,800 CP, with two blueprints, a finisher and a charm.",
       "body": [
-        "Embark's post on X on December 3 says the game will soon turn \"one year older\" and announces the 3rd Anniversary Bundle. The post came the same day as update 12.6.0.",
-        "There's nothing new beyond the bundle itself. No date has been set for Season 13. Fan-site end dates for Season 12 (PRIME TIME) are estimates, not Embark announcements."
+        "The official Call of Duty store lists the bundle at 2,800 CP. It includes the \"Snow Queen\" Ultra operator skin, the \"Sleighmaker\" Cronen Squall and \"Coal Justice\" Wz.55 Striga blueprints, the \"Prying In\" finishing move and the \"Ornamental\" charm.",
+        "A fan account, not an official source, says Snow Queen is a skin for Valen. That makes this the same bundle as the Valen \"Snow Queen\" listed with the Season 1 Reloaded bundles. The store page does not say when the bundle went on sale."
       ],
-      "date": "2026-12-03",
+      "date": null,
       "tags": [
-        "anniversary",
-        "bundle"
+        "bundle",
+        "ultra skin"
       ],
-      "source": "THE FINALS on X",
-      "url": "https://x.com/reachthefinals/status/2128428898652164331",
-      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/5561360/c8651840d7cff70ee692ebf0cf5604ad88a274fd/capsule_616x353.jpg?t=1796291886"
+      "source": "Call of Duty Store",
+      "url": "https://www.callofduty.com/en/store/bundles/7787",
+      "image": "https://gamesbeat.com/wp-content/uploads/2026/12/MW4_S1.5_MP_Overflow_01_BRANDED.jpg"
+    },
+    {
+      "id": "zzz-hsr-collab",
+      "franchise": "zzz",
+      "kind": "collab",
+      "status": "live",
+      "importance": 2,
+      "title": "Free Robin claim reportedly runs until February 24",
+      "dek": "One outlet says the free S-Rank Robin from the Honkai: Star Rail crossover can be claimed until February 24. HoYoverse hasn't confirmed this.",
+      "body": [
+        "Zero1.gg reports that Robin, the free S-Rank Agent from the Honkai: Star Rail crossover in version 3.4, can be claimed until February 24. GameSpace only says the claim period runs through versions 3.4 and 3.5.",
+        "We found no official HoYoverse date, so the February 24 end date rests on one outlet. Don't leave the claim until the last week."
+      ],
+      "date": "2026-12-05",
+      "tags": [
+        "crossover",
+        "free agent"
+      ],
+      "source": "Zero1.gg",
+      "url": "https://zero1.gg/news/zenless-zone-zero-3-4-honkai-star-rail-crossover-free-s-rank-agent",
+      "image": "https://images.genshin-builds.com/news/honkai-star-rail/hsr-x-zzz-crossover-kafka-robin-in-3-4.png"
     },
     {
       "id": "tf-gladius-operandis-set",
@@ -254,27 +340,6 @@
       "image": "https://gamespace.com/wp-content/uploads/2026/12/Zenless-Zone-Zero-Version-3.-The-Finality-of-the-Day-is-Available-Now-1024x576.jpg"
     },
     {
-      "id": "cod-mrs-klaus-ultra",
-      "franchise": "cod",
-      "kind": "skin",
-      "status": "upcoming",
-      "importance": 2,
-      "title": "Mrs. Klaus Ultra skin bundle coming during Season 1 Reloaded",
-      "dek": "A bloodstained Mrs. Klaus Ultra skin is in MW4's mid-season store line-up. No date or price yet.",
-      "body": [
-        "The Season 1 Reloaded store line-up includes a new Ultra skin bundle, Mrs. Klaus. The official blog describes her as \"fresh out of combat with bloodstains on her face.\"",
-        "There is no release date. The blog only says bundles arrive \"throughout the Mid-Season\". The price and the full item list have not been published. Watch the in-game store over the holiday weeks."
-      ],
-      "date": null,
-      "tags": [
-        "store bundle",
-        "ultra skin"
-      ],
-      "source": "Call of Duty official blog",
-      "url": "https://www.callofduty.com/blog/2026/12/call-of-duty-modern-warfare-4-warzone-season-1-reloaded-announcement",
-      "image": "https://gamesbeat.com/wp-content/uploads/2026/12/MW4_S1.5_MP_Overflow_01_BRANDED.jpg"
-    },
-    {
       "id": "zzz-34-program",
       "franchise": "zzz",
       "kind": "game",
@@ -344,6 +409,132 @@
   ],
   "suggestions": [
     {
+      "id": "radar-game-awards-2026",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "The Game Awards 2026 airs December 10",
+      "dek": "The show runs December 10 from the Peacock Theater in Los Angeles. Best Ongoing Game includes ARC Raiders and Fortnite.",
+      "body": [
+        "The Game Awards 2026 takes place on December 10 at the Peacock Theater in Los Angeles.",
+        "The Best Ongoing Game nominees are ARC Raiders, Final Fantasy XIV, Fortnite, No Man's Sky and The Witcher 3."
+      ],
+      "date": null,
+      "when": "2026-12-10",
+      "tags": [
+        "awards",
+        "event"
+      ],
+      "source": "Gematsu",
+      "url": "https://www.gematsu.com/2026/11/the-game-awards-2026-nominees-announced",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/11/TGA-26-Nominees_11-17-26-1280x720.jpg"
+    },
+    {
+      "id": "radar-wolverine-bone-claw-suit",
+      "franchise": "radar",
+      "kind": "skin",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Wolverine's December update adds the Bone Claw Animated suit",
+      "dek": "Insomniac's December update trailer for Marvel's Wolverine shows a new Bone Claw Animated suit.",
+      "body": [
+        "A December game update trailer for Marvel's Wolverine, uploaded on December 4, shows the new Bone Claw Animated suit. The video description links PlayStation's store page.",
+        "The trailer page doesn't give the update's release date."
+      ],
+      "date": "2026-12-04",
+      "tags": [
+        "update",
+        "suit"
+      ],
+      "source": "YouTube",
+      "url": "https://www.youtube.com/watch?v=KvvBXiOnzts"
+    },
+    {
+      "id": "radar-iron-man-trailer",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "EA's Iron Man gets its first trailer, aimed at 2027",
+      "dek": "EA Motive's Marvel's Iron Man has its first trailer and a planned 2027 release.",
+      "body": [
+        "EA Motive has released the first trailer for Marvel's Iron Man. Variety reports a planned 2027 release.",
+        "No exact release date has been given."
+      ],
+      "date": "2026-12-03",
+      "tags": [
+        "trailer",
+        "marvel"
+      ],
+      "source": "Variety",
+      "url": "https://variety.com/2026/gaming/news/iron-man-game-trailer-release-date-1236963431/",
+      "image": "https://variety.com/wp-content/uploads/2026/12/Iron-Man-video-game-2.jpg?w=1000&#038;h=563&#038;crop=1"
+    },
+    {
+      "id": "film-game-awards-adaptations",
+      "franchise": "film",
+      "kind": "movie",
+      "status": "upcoming",
+      "importance": 1,
+      "title": "Game adaptations among the Game Awards nominees",
+      "dek": "Edgerunners 2, Fallout Season 2, Mortal Kombat II, Resident Evil and the Mario Galaxy movie are nominated together, probably for Best Adaptation.",
+      "body": [
+        "Dexerto lists Cyberpunk: Edgerunners 2, Fallout Season 2, Mortal Kombat II, Resident Evil and The Super Mario Galaxy Movie together among The Game Awards 2026 nominees.",
+        "The category is probably Best Adaptation, but we couldn't confirm the heading. Winners are announced at the show on December 10."
+      ],
+      "date": null,
+      "when": "2026-12-10",
+      "tags": [
+        "awards",
+        "adaptation"
+      ],
+      "source": "Dexerto",
+      "url": "https://www.dexerto.com/gaming/the-game-awards-2026-3428374/",
+      "image": "https://www.dexerto.com/cdn-image/wp-content/uploads/2026/11/16/The-Game-Awards-2026-1024x576.jpg"
+    },
+    {
+      "id": "radar-phantom-blade-zero-tga",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 1,
+      "title": "Phantom Blade Zero has five Game Awards nominations",
+      "dek": "The character-action game goes into The Game Awards 2026 with five nominations.",
+      "body": [
+        "Phantom Blade Zero goes into The Game Awards 2026 with five nominations, according to Gematsu's nominee list.",
+        "Unreal Engine's nominee post also highlights the game. Results come on December 10."
+      ],
+      "date": null,
+      "when": "2026-12-10",
+      "tags": [
+        "awards",
+        "action"
+      ],
+      "source": "Gematsu",
+      "url": "https://www.gematsu.com/2026/11/the-game-awards-2026-nominees-announced"
+    },
+    {
+      "id": "radar-tga-most-anticipated",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 1,
+      "title": "Most Anticipated nominees: The Witcher 4, God of War Laufey, FFVII Revelation",
+      "dek": "The Most Anticipated Game nominees also include Resident Evil Veronica and Fable.",
+      "body": [
+        "Dexerto lists The Witcher 4, God of War Laufey, Final Fantasy VII Revelation, Resident Evil Veronica and Fable as nominees for Most Anticipated Game at The Game Awards 2026.",
+        "The winner is announced on December 10."
+      ],
+      "date": null,
+      "when": "2026-12-10",
+      "tags": [
+        "awards"
+      ],
+      "source": "Dexerto",
+      "url": "https://www.dexerto.com/gaming/the-game-awards-2026-3428374/"
+    },
+    {
       "id": "radar-arc-raiders-game-pass",
       "franchise": "radar",
       "kind": "game",
@@ -386,27 +577,6 @@
       "source": "Beebom",
       "url": "https://beebom.com/arc-raiders-ceasefire-pve-mode-announced/",
       "image": "https://static.beebom.com/wp-content/uploads/2026/12/ARC-Raiders-PVE-Returns.jpg"
-    },
-    {
-      "id": "radar-game-awards-2026",
-      "franchise": "radar",
-      "kind": "tv",
-      "status": "upcoming",
-      "importance": 1,
-      "title": "The Game Awards on December 10, with ARC Raiders up for Best Ongoing Game",
-      "dek": "The year's biggest reveal show is next week. Nothing is confirmed for your games, but surprise announcements are common there.",
-      "body": [
-        "The Game Awards ceremony is set for December 10, 2026 at the Peacock Theater in Los Angeles. ARC Raiders, from Embark Studios, was nominated for Best Ongoing Game on November 17.",
-        "Big reveals usually happen at the show, but none has been confirmed for the franchises you follow."
-      ],
-      "date": null,
-      "when": "2026-12-10",
-      "tags": [
-        "awards",
-        "showcase"
-      ],
-      "source": "PPC Land",
-      "url": "https://ppc.land/arc-raiders-sold-17-million-copies-then-joined-game-pass/"
     }
   ]
 }

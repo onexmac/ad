@@ -1,0 +1,2875 @@
+{
+  "schemaVersion": 7,
+  "date": "2026-12-05",
+  "slot": "tarde",
+  "number": 20,
+  "generatedAt": "2026-12-06T03:01:33.035Z",
+  "isSample": false,
+  "weather": {
+    "place": "Cartago",
+    "tempC": 16,
+    "maxC": 22,
+    "minC": 15,
+    "code": 45,
+    "condition": "neblina",
+    "glyph": "cloud",
+    "cloudCover": 100,
+    "rainProb": 0,
+    "sunrise": "05:39",
+    "sunset": "17:13",
+    "rainHours": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "sky": [
+      "#21385a",
+      "#4c6287",
+      "#8592aa",
+      "#c6bcb0",
+      "#e6c59e"
+    ],
+    "source": {
+      "name": "Open-Meteo",
+      "url": "https://open-meteo.com/",
+      "lang": null
+    }
+  },
+  "indicators": [
+    {
+      "id": "usd_crc",
+      "label": "Dólar",
+      "value": "₡445,26",
+      "delta": null,
+      "unit": "CRC",
+      "note": "venta · BCCR",
+      "series": null,
+      "seriesNote": null
+    },
+    {
+      "id": "tba",
+      "label": "Tasa Básica",
+      "value": "3,56 %",
+      "delta": 0,
+      "unit": "%",
+      "note": "BCCR",
+      "series": [
+        3.61,
+        3.59,
+        3.58,
+        3.56,
+        3.56,
+        3.56,
+        3.56
+      ],
+      "seriesNote": "Comunicados del BCCR: hasta el 9 set, desde el 10 set, hasta el 30 set, desde el 1 oct, 19 nov, 26 nov y 3 dic de 2026"
+    },
+    {
+      "id": "contenedor",
+      "label": "Contenedor",
+      "value": "US$4.308",
+      "delta": null,
+      "unit": "USD/40ft",
+      "note": "Drewry WCI",
+      "series": null,
+      "seriesNote": null
+    },
+    {
+      "id": "cemento",
+      "label": "Cemento",
+      "value": null,
+      "delta": null,
+      "unit": "índice",
+      "note": "INEC",
+      "series": null,
+      "seriesNote": null
+    },
+    {
+      "id": "acero",
+      "label": "Varilla",
+      "value": null,
+      "delta": null,
+      "unit": "índice",
+      "note": "INEC",
+      "series": null,
+      "seriesNote": null
+    }
+  ],
+  "subjects": [
+    {
+      "id": "presupuesto-2027-segundo-debate",
+      "category": "politica",
+      "scope": "cr",
+      "importance": 3,
+      "headline": true,
+      "imageQuery": "Costa Rica Supreme Court building San Jose",
+      "title": "Presupuesto en desacato: la oposición acude a la Sala IV y a la Fiscalía",
+      "synopsis": "El Gobierno publicó el presupuesto 2027 sin acatar a la Sala IV, y el PLN y el Frente Amplio respondieron con recursos y denuncias penales por prevaricato y desobediencia. Empresarios y la presidenta de la Corte advierten que ignorar sentencias debilita la seguridad jurídica de cualquier inversionista. Hay que vigilar si la Sala dicta una medida cautelar y con qué texto ejecuta Hacienda desde el 1 de enero.",
+      "image": {
+        "url": "https://www.nacion.com/resizer/v2/JO6WKHKSCREM7HW3EKMV545IF4.JPG?smart=true&auth=21061f9f0e017057781c1de478aed8c68bb8debc53cc70a0cfc4103eca51bb7f&width=1440",
+        "color": "https://www.nacion.com/resizer/v2/JO6WKHKSCREM7HW3EKMV545IF4.JPG?smart=true&auth=21061f9f0e017057781c1de478aed8c68bb8debc53cc70a0cfc4103eca51bb7f&width=1440",
+        "alt": "Presupuesto en desacato: la oposición acude a la Sala IV y a la Fiscalía",
+        "credit": "La Nación"
+      },
+      "snippets": [
+        {
+          "id": "presupuesto-2027-segundo-debate-magistrado",
+          "kind": "quote",
+          "importance": 3,
+          "published": "2026-12-04",
+          "headline": "Magistrado Araya: «malabarismos políticos»",
+          "body": "El magistrado Jorge Araya, de la Sala IV, dijo que «tampoco escapan al control constitucional los malabarismos políticos para desacatar» un fallo del tribunal.",
+          "why": "Anticipa que la Sala podría revisar la forma en que se publicó el presupuesto.",
+          "image": {
+            "url": "https://live.staticflickr.com/3942/32000611963_0856720189_b.jpg",
+            "color": "https://live.staticflickr.com/3942/32000611963_0856720189_b.jpg",
+            "alt": "Magistrado Araya: «malabarismos políticos»",
+            "credit": "Archivo · Gordon-Shukwit · flickr · CC BY-NC-ND",
+            "stock": true
+          },
+          "tags": [
+            "sala iv",
+            "presupuesto 2027"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/politica/magistrado-de-sala-iv-malabarismos-politicos-para/7XGRQFTSB5DRRAFKAXZ3JV2SK4/story/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "presupuesto-2027-segundo-debate-oposicion",
+          "kind": "fact",
+          "importance": 3,
+          "published": "2026-12-04",
+          "headline": "Amparo del FA y denuncia del PLN",
+          "body": "El Frente Amplio anunció un recurso de amparo con medida cautelar contra Hacienda y el Ejecutivo. El PLN denunció penalmente a la presidenta del Congreso, Yara Jiménez, por su resolución del 26 de noviembre.",
+          "why": null,
+          "image": {
+            "url": "https://www.larepublica.net/media-library/image.png?id=68829980&width=1200&height=600&coordinates=0%2C14%2C0%2C14",
+            "color": "https://www.larepublica.net/media-library/image.png?id=68829980&width=1200&height=600&coordinates=0%2C14%2C0%2C14",
+            "alt": "Amparo del FA y denuncia del PLN",
+            "credit": "La República"
+          },
+          "tags": [
+            "oposición",
+            "fiscalía"
+          ],
+          "source": {
+            "name": "La República",
+            "url": "https://www.larepublica.net/oposicion-acude-a-la-sala-iv-por-desacato-de-pueblo-soberano-a-sentencias-sobre-presupuesto-2027/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "presupuesto-2027-segundo-debate-montos",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-12-04",
+          "headline": "₡8.048 millones menos al FEES",
+          "body": "El texto vigente recorta ₡8.048 millones al FEES y condiciona ₡29.843 millones y 2.463 plazas del Poder Judicial. La moción se aprobó con 29 votos el 2 de diciembre.",
+          "why": null,
+          "image": {
+            "url": "https://www.elfinancierocr.com/resizer/v2/HVO4SLXQXFFQHH7FVIONZNPJDY.JPG?smart=true&auth=53cfc34d135965984c40caa25f96e5357f55b0642c88ed301f6ed66cbc31a758&width=1440",
+            "color": "https://www.elfinancierocr.com/resizer/v2/HVO4SLXQXFFQHH7FVIONZNPJDY.JPG?smart=true&auth=53cfc34d135965984c40caa25f96e5357f55b0642c88ed301f6ed66cbc31a758&width=1440",
+            "alt": "₡8.048 millones menos al FEES",
+            "credit": "El Financiero"
+          },
+          "tags": [
+            "fees",
+            "poder judicial"
+          ],
+          "source": {
+            "name": "El Financiero",
+            "url": "https://www.elfinancierocr.com/economia-y-politica/presidenta-de-la-corte-advierte-a-los-empresarios/KS24PJ6BEFFDBOB6SJXQB73EN4/story/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "presupuesto-2027-segundo-debate-uned",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-12-04",
+          "headline": "UNED tiene el aguinaldo, pero no fecha de pago",
+          "body": "La UNED ya tiene los ₡3.050 millones del aguinaldo, pero sin fecha de pago, y pidió al MEP adelantar el giro del FEES. Podría dejar de pagar la cuota de diciembre a la CCSS.",
+          "why": "El plazo legal del aguinaldo vence el 20 de diciembre.",
+          "image": {
+            "url": "https://www.nacion.com/resizer/v2/BULFVQKJPJA6JDUDXTBCHDKFMI.jpg?smart=true&auth=ad46d47660dc2d70f1d9fcd99e1d904aa67f6dc24e01e96f3d2b4aebc2b2fb86&width=1440",
+            "color": "https://www.nacion.com/resizer/v2/BULFVQKJPJA6JDUDXTBCHDKFMI.jpg?smart=true&auth=ad46d47660dc2d70f1d9fcd99e1d904aa67f6dc24e01e96f3d2b4aebc2b2fb86&width=1440",
+            "alt": "UNED tiene el aguinaldo, pero no fecha de pago",
+            "credit": "La Nación"
+          },
+          "tags": [
+            "uned",
+            "aguinaldo"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/el-pais/que-pasara-con-el-pago-de-aguinaldos-en-la-uned/FMBFYUVEKFG6JGFYI25IHLSF4Q/story/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "presupuesto-2027-segundo-debate-conare",
+          "kind": "event",
+          "importance": 1,
+          "published": "2026-12-05",
+          "headline": "Rodrigo Arias asume el Conare",
+          "body": "El rector de la UNED asumió la presidencia del Conare para 2027 y pidió al Gobierno y al Congreso diálogo y acuerdos plurianuales.",
+          "why": null,
+          "image": {
+            "url": "https://img.delfino.cr/wp-content/uploads/2026/12/rodrigo-arias-camacho.jpg?w=1536",
+            "color": "https://img.delfino.cr/wp-content/uploads/2026/12/rodrigo-arias-camacho.jpg?w=1536",
+            "alt": "Rodrigo Arias asume el Conare",
+            "credit": "Delfino"
+          },
+          "tags": [
+            "conare",
+            "universidades"
+          ],
+          "source": {
+            "name": "Delfino",
+            "url": "https://delfino.cr/2026/12/rodrigo-arias-asume-presidencia-del-conare-y-llama-al-gobierno-y-al-congreso-a-dialogar",
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "deficit-fiscal-octubre",
+      "category": "economia",
+      "scope": "cr",
+      "importance": 3,
+      "headline": true,
+      "imageQuery": "Ministerio de Hacienda Costa Rica building",
+      "title": "La recaudación cae al 10,2% del PIB, su nivel más bajo desde 2020",
+      "synopsis": "Entre enero y octubre los ingresos tributarios sumaron el 10,2% del PIB, el nivel más bajo para ese periodo desde 2020. Es la otra cara del déficit de 3,1%: además del gasto en intereses, la base de impuestos crece menos que la economía. Hay que vigilar el cierre fiscal de noviembre y diciembre y el efecto de las inspecciones de Hacienda en comercios.",
+      "image": {
+        "url": "https://www.nacion.com/resizer/v2/JXTYJCSZ5FFBLG3XSBWHFONYY4.jpg?smart=true&auth=f70651415b42a4cf062e5ca5673cb2273a87cb2a56a85f6e4b3835ca6e9cdddb&width=1440",
+        "color": "https://www.nacion.com/resizer/v2/JXTYJCSZ5FFBLG3XSBWHFONYY4.jpg?smart=true&auth=f70651415b42a4cf062e5ca5673cb2273a87cb2a56a85f6e4b3835ca6e9cdddb&width=1440",
+        "alt": "La recaudación cae al 10,2% del PIB, su nivel más bajo desde 2020",
+        "credit": "La Nación"
+      },
+      "snippets": [
+        {
+          "id": "deficit-fiscal-octubre-recaudacion",
+          "kind": "number",
+          "importance": 3,
+          "published": "2026-12-05",
+          "headline": "Ingresos tributarios: 10,2% del PIB",
+          "body": "Entre enero y octubre los ingresos tributarios equivalieron al 10,2% del PIB, el nivel más bajo para ese periodo desde el 9,3% de 2020.",
+          "why": null,
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Banco_de_Costa_Rica_Building_2.jpg/1280px-Banco_de_Costa_Rica_Building_2.jpg",
+            "color": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Banco_de_Costa_Rica_Building_2.jpg/1280px-Banco_de_Costa_Rica_Building_2.jpg",
+            "alt": "Ingresos tributarios: 10,2% del PIB",
+            "credit": "Archivo · Luciuskam · Wikimedia Commons · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "impuestos",
+            "finanzas públicas"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/economia/ingresos-tributarios-en-costa-rica-caen-al-nivel/MOKDOKNAAVFK5B4RVPVKGSCMXQ/story/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "deficit-fiscal-octubre-cubero",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-12-05",
+          "headline": "Crece en colones, pero menos que la economía",
+          "body": "Según el expresidente del BCCR Rodrigo Cubero, la recaudación aumenta en colones, pero a un ritmo menor que el de la economía.",
+          "why": "Por eso el déficit no cede aunque la economía crezca.",
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Banco_de_Costa_Rica_Building_1.jpg/1280px-Banco_de_Costa_Rica_Building_1.jpg",
+            "color": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Banco_de_Costa_Rica_Building_1.jpg/1280px-Banco_de_Costa_Rica_Building_1.jpg",
+            "alt": "Crece en colones, pero menos que la economía",
+            "credit": "Archivo · Luciuskam · Wikimedia Commons · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "recaudación"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/economia/ingresos-tributarios-en-costa-rica-caen-al-nivel/MOKDOKNAAVFK5B4RVPVKGSCMXQ/story/",
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dolar-minimo-historico",
+      "category": "economia",
+      "scope": "cr",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "Costa Rican colones banknotes dollars",
+      "title": "El dólar cierra una semana de mínimos históricos pese a compras récord del BCCR",
+      "synopsis": "El promedio en Monex bajó a ¢442,47 el jueves, el más bajo desde 2007, y suma 12 sesiones bajo ¢445. El colón se aprecia aunque el BCCR compra a niveles récord, y eso presiona a exportadores y al turismo. Hay que vigilar si el dinero del aguinaldo cambia la presión sobre el tipo de cambio en diciembre.",
+      "image": {
+        "url": "https://www.nacion.com/resizer/v2/RZHZ6FN6OJEDFDI7YON2UU4TWM.jpg?smart=true&auth=9082bce4019e4aef55510298d95dcce31df7e5c07cd4b499470d4ab88fd73528&width=1440",
+        "color": "https://www.nacion.com/resizer/v2/RZHZ6FN6OJEDFDI7YON2UU4TWM.jpg?smart=true&auth=9082bce4019e4aef55510298d95dcce31df7e5c07cd4b499470d4ab88fd73528&width=1440",
+        "alt": "El dólar cierra una semana de mínimos históricos pese a compras récord del BCCR",
+        "credit": "La Nación"
+      },
+      "snippets": [
+        {
+          "id": "dolar-minimo-historico-monex",
+          "kind": "number",
+          "importance": 3,
+          "published": "2026-12-05",
+          "headline": "¢442,47 en Monex",
+          "body": "El jueves 3 de diciembre el promedio en Monex fue de ¢442,47, el más bajo desde que empezó la serie del BCCR en diciembre de 2007. Ya son 12 sesiones seguidas por debajo de ¢445.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/4007/4663879483_d93a31e760_b.jpg",
+            "color": "https://live.staticflickr.com/4007/4663879483_d93a31e760_b.jpg",
+            "alt": "¢442,47 en Monex",
+            "credit": "Archivo · 4nitsirk · flickr · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "tipo de cambio",
+            "monex"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/economia/tipo-de-cambio-del-dolar-cierra-a-la-baja-en/BIL2P6JYRJFLBHKTKFWG7AHAHM/story/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "dolar-minimo-historico-compras",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-11-27",
+          "headline": "Compras récord en noviembre",
+          "body": "En noviembre el BCCR compró $405,9 millones para estabilizar el tipo de cambio, el mayor monto mensual desde octubre de 2006. En el año suma $1.669,9 millones.",
+          "why": null,
+          "image": {
+            "url": "https://observador.cr/wp-content/uploads/2026/11/AFP__20260206__giri-notitle260204_np9JP__v1__HighRes__PhotosOfDifferentCurrenciesFro-1.jpg.webp",
+            "color": "https://observador.cr/wp-content/uploads/2026/11/AFP__20260206__giri-notitle260204_np9JP__v1__HighRes__PhotosOfDifferentCurrenciesFro-1.jpg.webp",
+            "alt": "Compras récord en noviembre",
+            "credit": "Observador"
+          },
+          "tags": [
+            "bccr",
+            "intervención"
+          ],
+          "source": {
+            "name": "Observador",
+            "url": "https://observador.cr/dolar-vuelve-a-marcar-minimo-historico-mientras-banco-central-registra-record-mensual-de-intervencion/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "dolar-minimo-historico-referencia",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-12-05",
+          "headline": "Referencia: ¢445,26 la venta",
+          "body": "El tipo de cambio de referencia del BCCR para hoy es de ¢445,26 la venta y ¢438,12 la compra.",
+          "why": null,
+          "image": {
+            "url": "https://www.elfinancierocr.com/resizer/v2/GB4EISRZOVACPKTQX6VEYB5HQM.jpg?smart=true&auth=9d3d52a743c51deeecf891ebc1b86f94d20311503258a9287e62eab7e2ffc9c1&width=1440",
+            "color": "https://www.elfinancierocr.com/resizer/v2/GB4EISRZOVACPKTQX6VEYB5HQM.jpg?smart=true&auth=9d3d52a743c51deeecf891ebc1b86f94d20311503258a9287e62eab7e2ffc9c1&width=1440",
+            "alt": "Referencia: ¢445,26 la venta",
+            "credit": "El Financiero"
+          },
+          "tags": [
+            "tipo de cambio"
+          ],
+          "source": {
+            "name": "El Financiero",
+            "url": "https://elfinancierocr.com/economia-y-politica/lo-que-pasa-con-el-presupuesto-nacional-2027/JEBQ2AVHXFAOZKGH4DM5TKRAMA/story",
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "eurobonos-amcham",
+      "category": "economia",
+      "scope": "cr",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "Costa Rica Legislative Assembly plenary",
+      "title": "Eurobonos llegan al plenario y AmCham propone un acuerdo de $8.000 millones",
+      "synopsis": "El proyecto que autoriza hasta $13.500 millones en eurobonos pasó a plenario solo con votos oficialistas y necesita 38. AmCham recuerda que el país debe pagar $10.400 millones de deuda externa entre 2027 y 2031 y propone un acuerdo por $8.000 millones en seis años. Hay que vigilar si el oficialismo, con 31 diputados, negocia el monto.",
+      "image": {
+        "url": "https://www.diarioextra.com/wp-content/uploads/social-images/1516984-f3fe8af6948242d6c63dd6365b9574f5a7cb319a6f6e90cbc78b5338e2ded898.jpg",
+        "color": "https://www.diarioextra.com/wp-content/uploads/social-images/1516984-f3fe8af6948242d6c63dd6365b9574f5a7cb319a6f6e90cbc78b5338e2ded898.jpg",
+        "alt": "Eurobonos llegan al plenario y AmCham propone un acuerdo de $8.000 millones",
+        "credit": "Diario Extra"
+      },
+      "snippets": [
+        {
+          "id": "eurobonos-amcham-expediente",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-12-02",
+          "headline": "Expediente 25.363 pasa a plenario",
+          "body": "Autoriza hasta $13.500 millones en nueve colocaciones. Pasó con 6 votos de Pueblo Soberano, con el voto en contra del PLN y el Frente Amplio, y necesita 38 votos.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7733/17208301764_44456ab232_b.jpg",
+            "color": "https://live.staticflickr.com/7733/17208301764_44456ab232_b.jpg",
+            "alt": "Expediente 25.363 pasa a plenario",
+            "credit": "Archivo · US Mission Geneva · flickr · CC BY-ND",
+            "stock": true
+          },
+          "tags": [
+            "eurobonos",
+            "asamblea"
+          ],
+          "source": {
+            "name": "Diario Extra",
+            "url": "https://www.diarioextra.com/noticia/eurobonos-avanza-a-plenario-sin-acuerdo-con-la-oposicion/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "eurobonos-amcham-vencimientos",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-12-04",
+          "headline": "$10.400 millones por pagar",
+          "body": "AmCham recordó que Costa Rica debe pagar $10.400 millones de deuda externa entre 2027 y 2031.",
+          "why": null,
+          "image": {
+            "url": "https://www.larepublica.net/media-library/image.png?id=68829584&width=1200&height=600&coordinates=0%2C14%2C0%2C14",
+            "color": "https://www.larepublica.net/media-library/image.png?id=68829584&width=1200&height=600&coordinates=0%2C14%2C0%2C14",
+            "alt": "$10.400 millones por pagar",
+            "credit": "La República"
+          },
+          "tags": [
+            "deuda externa"
+          ],
+          "source": {
+            "name": "La República",
+            "url": "https://www.larepublica.net/eurobonos-amcham-advierte-a-diputados-que-costa-rica-debe-pagar-10-400-millones-entre-2027-y-2031/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "eurobonos-amcham-propuesta",
+          "kind": "quote",
+          "importance": 2,
+          "published": "2026-12-03",
+          "headline": "«Dólares que entran para pagar dólares»",
+          "body": "AmCham propuso $8.000 millones en seis años y sostuvo que son «dólares que entran para pagar dólares que el país ya debe».",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7474/26883911261_cebec590d3_b.jpg",
+            "color": "https://live.staticflickr.com/7474/26883911261_cebec590d3_b.jpg",
+            "alt": "«Dólares que entran para pagar dólares»",
+            "credit": "Archivo · The Lutheran World Federation · flickr · CC BY-NC-ND",
+            "stock": true
+          },
+          "tags": [
+            "amcham",
+            "eurobonos"
+          ],
+          "source": {
+            "name": "AmCham Costa Rica",
+            "url": "https://amcham.cr/amcham-los-eurobonos-acercan-a-costa-rica-al-grado-de-inversion-sin-presionar-el-tipo-de-cambio/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "eurobonos-amcham-fitch",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-20",
+          "headline": "Fitch subió la nota a BB+",
+          "body": "Fitch elevó la calificación del país a BB+ el 18 de noviembre, pero señaló como restricción la falta de autorización para endeudarse en el exterior.",
+          "why": null,
+          "image": {
+            "url": "https://img.delfino.cr/wp-content/uploads/2026/10/Rodrigo_Chaves-1024x479.jpg",
+            "color": "https://img.delfino.cr/wp-content/uploads/2026/10/Rodrigo_Chaves-1024x479.jpg",
+            "alt": "Fitch subió la nota a BB+",
+            "credit": "Delfino"
+          },
+          "tags": [
+            "fitch",
+            "calificación"
+          ],
+          "source": {
+            "name": "Delfino",
+            "url": "https://delfino.cr/2026/11/hacienda-pide-pronta-aprobacion-de-eurobonos-tras-mejora-crediticia-de-fitch",
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "combustibles-rebaja-diciembre",
+      "category": "economia",
+      "scope": "cr",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "gas station pump Costa Rica",
+      "title": "Combustibles: la regular baja ¢103 y el diésel apenas ¢9",
+      "synopsis": "La Aresep aprobó bajar la regular de ¢807 a ¢704 por litro, pero el diésel solo pasa de ¢807 a ¢798. El alivio llega a los hogares, mientras que fletes, maquinaria y obra, que dependen del diésel, casi no lo sienten. Hay que vigilar la publicación en La Gaceta, de la que depende la entrada en vigor.",
+      "image": {
+        "url": "https://www.elfinancierocr.com/resizer/v2/A5GE7P3JGVFXFHY36C27LHOVAE.JPG?smart=true&auth=df1fe3d93b8f65b863f13b19067d14e59f08ed4b6802e48fea1dffb87a17f7e2&width=1440",
+        "color": "https://www.elfinancierocr.com/resizer/v2/A5GE7P3JGVFXFHY36C27LHOVAE.JPG?smart=true&auth=df1fe3d93b8f65b863f13b19067d14e59f08ed4b6802e48fea1dffb87a17f7e2&width=1440",
+        "alt": "Combustibles: la regular baja ¢103 y el diésel apenas ¢9",
+        "credit": "El Financiero"
+      },
+      "snippets": [
+        {
+          "id": "combustibles-rebaja-diciembre-regular",
+          "kind": "number",
+          "importance": 3,
+          "published": "2026-12-03",
+          "headline": "Regular a ¢704",
+          "body": "La gasolina regular baja de ¢807 a ¢704 por litro (12,76%) y la súper de ¢805 a ¢777. La Aresep lo atribuye a precios internacionales y un tipo de cambio más bajos.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3035/3001203196_c029522a48_b.jpg",
+            "color": "https://live.staticflickr.com/3035/3001203196_c029522a48_b.jpg",
+            "alt": "Regular a ¢704",
+            "credit": "Archivo · JetPunk.com · flickr · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "aresep",
+            "gasolina"
+          ],
+          "source": {
+            "name": "El Financiero",
+            "url": "https://www.elfinancierocr.com/economia-y-politica/aresep-ajusta-precio-de-combustibles-gasolina/NULOXBCBHNCP3OUNKK5TZLHVEI/story/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "combustibles-rebaja-diciembre-diesel",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-12-03",
+          "headline": "Diésel solo baja 1,12%",
+          "body": "El diésel pasa de ¢807 a ¢798 por litro.",
+          "why": "Es el combustible de la maquinaria y los fletes, así que la construcción casi no recibe alivio.",
+          "image": {
+            "url": "https://www.nacion.com/resizer/v2/J22FKYITKVFVJOOGGT3UI6SBJ4.png?smart=true&auth=31969245ec2e981eb9f56786856598c845c816e35ed5f39dff39cd1655b86c46&width=1440",
+            "color": "https://www.nacion.com/resizer/v2/J22FKYITKVFVJOOGGT3UI6SBJ4.png?smart=true&auth=31969245ec2e981eb9f56786856598c845c816e35ed5f39dff39cd1655b86c46&width=1440",
+            "alt": "Diésel solo baja 1,12%",
+            "credit": "La Nación"
+          },
+          "tags": [
+            "diésel",
+            "construcción"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/el-pais/aresep-aprueba-rebaja-de-hasta-103-por-litro-en/FSAUNYAYMRCLNNQZWF4JLLHQ7A/story/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "combustibles-rebaja-diciembre-gaceta",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-03",
+          "headline": "Rige tras La Gaceta",
+          "body": "Los nuevos precios rigen desde el día siguiente a su publicación en La Gaceta; la fecha de publicación no está confirmada.",
+          "why": null,
+          "image": {
+            "url": "https://www.nacion.com/resizer/v2/J22FKYITKVFVJOOGGT3UI6SBJ4.png?smart=true&auth=31969245ec2e981eb9f56786856598c845c816e35ed5f39dff39cd1655b86c46&width=1440",
+            "color": "https://www.nacion.com/resizer/v2/J22FKYITKVFVJOOGGT3UI6SBJ4.png?smart=true&auth=31969245ec2e981eb9f56786856598c845c816e35ed5f39dff39cd1655b86c46&width=1440",
+            "alt": "Rige tras La Gaceta",
+            "credit": "La Nación"
+          },
+          "tags": [
+            "aresep"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/el-pais/aresep-aprueba-rebaja-de-hasta-103-por-litro-en/FSAUNYAYMRCLNNQZWF4JLLHQ7A/story/",
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "crucitas-referendum-embajadas",
+      "category": "politica",
+      "scope": "cr",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "illegal gold mining Crucitas Costa Rica",
+      "title": "Crucitas: choque entre embajadas de EE. UU. y China antes del voto del referéndum",
+      "synopsis": "La embajada de EE. UU. culpó a mineras chinas en Nicaragua del uso de cianuro en Crucitas, y la de China respondió que el oro nicaragüense va sobre todo a EE. UU. El pleito se cruza con el referéndum minero que impulsa el oficialismo y que entra al plenario el lunes. Hay que vigilar esa votación, para la que Pueblo Soberano tiene 31 votos, y el examen posterior del TSE.",
+      "image": {
+        "url": "https://img.delfino.cr/wp-content/uploads/2026/12/crucitas.jpg?w=1536",
+        "color": "https://img.delfino.cr/wp-content/uploads/2026/12/crucitas.jpg?w=1536",
+        "alt": "Crucitas: choque entre embajadas de EE. UU. y China antes del voto del referéndum",
+        "credit": "Delfino"
+      },
+      "snippets": [
+        {
+          "id": "crucitas-referendum-embajadas-eeuu",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-12-05",
+          "headline": "EE. UU. alerta por cianuro",
+          "body": "La embajada estadounidense atribuyó a mineras chinas del lado nicaragüense el aumento de la minería ilegal y del uso de cianuro, ahora en el cerro Conchuditas.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/44/402233062_89024b13ce_b.jpg",
+            "color": "https://live.staticflickr.com/44/402233062_89024b13ce_b.jpg",
+            "alt": "EE. UU. alerta por cianuro",
+            "credit": "Archivo · thombo2 · flickr · CC BY-NC-SA",
+            "stock": true
+          },
+          "tags": [
+            "crucitas",
+            "minería"
+          ],
+          "source": {
+            "name": "Delfino",
+            "url": "https://delfino.cr/2026/12/embajada-de-ee-uu-alerta-sobre-el-uso-de-cianuro-en-crucitas",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "crucitas-referendum-embajadas-china",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-12-04",
+          "headline": "China responde",
+          "body": "La embajada china dijo que las mineras en Nicaragua son sobre todo de capital estadounidense y latinoamericano, y que más de la mitad del oro nicaragüense de enero a octubre fue a EE. UU.",
+          "why": null,
+          "image": {
+            "url": "https://observador.cr/wp-content/uploads/2020/06/130619_Crucitas_Oro_Coligalleros_Policia_3-1024x768-1-768x576.jpg.webp",
+            "color": "https://observador.cr/wp-content/uploads/2020/06/130619_Crucitas_Oro_Coligalleros_Policia_3-1024x768-1-768x576.jpg.webp",
+            "alt": "China responde",
+            "credit": "Observador"
+          },
+          "tags": [
+            "china",
+            "diplomacia"
+          ],
+          "source": {
+            "name": "Observador",
+            "url": "https://observador.cr/china-acusa-a-estados-unidos-como-beneficiario-del-oro-producido-en-nicaragua-tras-senalamientos-por-oro-de-crucitas/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "crucitas-referendum-embajadas-votacion",
+          "kind": "event",
+          "importance": 3,
+          "published": "2026-12-02",
+          "headline": "Referéndum al plenario el lunes 7",
+          "body": "La solicitud necesita mayoría absoluta de los presentes y luego pasaría al TSE en 8 a 15 días. La consulta se estima para junio o julio de 2027, con ₡2.500 millones presupuestados.",
+          "why": null,
+          "image": {
+            "url": "https://images.hoy.cr/wp-content/uploads/2026/11/Yara-Jimenez-Fallas-1024x576.png",
+            "color": "https://images.hoy.cr/wp-content/uploads/2026/11/Yara-Jimenez-Fallas-1024x576.png",
+            "alt": "Referéndum al plenario el lunes 7",
+            "credit": "CRHoy"
+          },
+          "tags": [
+            "referéndum",
+            "tse"
+          ],
+          "source": {
+            "name": "CRHoy",
+            "url": "https://crhoy.com/nacionales/referendum-sobre-crucitas-seria-conocido-por-los-diputados-el-lunes/",
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "carretera-san-ramon",
+      "category": "construccion",
+      "scope": "cr",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "highway construction Costa Rica traffic",
+      "title": "Carretera a San Ramón: 18,2 km quedarán sin ampliar",
+      "synopsis": "El pliego de la licitación solo prevé puentes e intercambios en la sección final de 18,2 km, sin duplicar la vía. El préstamo de $770 millones aprobado en abril describía ese tramo Naranjo–San Ramón ampliado a dos carriles por sentido, lo que abre una brecha entre lo aprobado y lo que se licitará. Hay que vigilar la respuesta del MOPT, que prevé iniciar obras en el segundo semestre de 2027.",
+      "image": {
+        "url": "https://www.nacion.com/resizer/v2/SJ57OB3PXVBGLFWOPH5JPW4PUI.JPG?smart=true&auth=f1f70b968adf96e53319863ab95383997803bff23a2c5d9e2619651a23e78504&width=1440",
+        "color": "https://www.nacion.com/resizer/v2/SJ57OB3PXVBGLFWOPH5JPW4PUI.JPG?smart=true&auth=f1f70b968adf96e53319863ab95383997803bff23a2c5d9e2619651a23e78504&width=1440",
+        "alt": "Carretera a San Ramón: 18,2 km quedarán sin ampliar",
+        "credit": "La Nación"
+      },
+      "snippets": [
+        {
+          "id": "carretera-san-ramon-pliego",
+          "kind": "fact",
+          "importance": 3,
+          "published": "2026-12-05",
+          "headline": "Solo puentes e intercambios en el tramo final",
+          "body": "El pliego de condiciones contempla puentes e intercambios en la sección final de 18,2 km, pero no la duplicación de la vía.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/2063/2458020363_53e7696bdf_b.jpg",
+            "color": "https://live.staticflickr.com/2063/2458020363_53e7696bdf_b.jpg",
+            "alt": "Solo puentes e intercambios en el tramo final",
+            "credit": "Archivo · denisenicole · flickr · CC BY-ND",
+            "stock": true
+          },
+          "tags": [
+            "mopt",
+            "licitación"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/el-pais/carretera-a-san-ramon-gobierno-prometio-ampliar/TPUCNDCVQBCUDCWE6ADPPVTMTI/story/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "carretera-san-ramon-inicio",
+          "kind": "event",
+          "importance": 2,
+          "published": "2026-12-05",
+          "headline": "Orden de inicio en 2027",
+          "body": "El MOPT prevé dar la orden de inicio en el segundo semestre de 2027, empezando por La Sabana–Hospital México, con un crédito de $770 millones del BCIE y el fondo OPEP.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/136/322824956_6aa4f13c4c_b.jpg",
+            "color": "https://live.staticflickr.com/136/322824956_6aa4f13c4c_b.jpg",
+            "alt": "Orden de inicio en 2027",
+            "credit": "Archivo · Randy Son Of Robert · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "bcie",
+            "obra pública"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/el-pais/carretera-a-san-ramon-gobierno-prometio-ampliar/TPUCNDCVQBCUDCWE6ADPPVTMTI/story/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "carretera-san-ramon-prestamo",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-04-01",
+          "headline": "Lo que decía el préstamo",
+          "body": "El préstamo aprobado en abril describía el tramo 6, Naranjo–San Ramón (18,25 km), «a dos carriles en tramo continuo».",
+          "why": null,
+          "image": {
+            "url": "https://img.delfino.cr/wp-content/uploads/2026/03/Carretera-San-Jose-San-Ramon-1024x540.jpg",
+            "color": "https://img.delfino.cr/wp-content/uploads/2026/03/Carretera-San-Jose-San-Ramon-1024x540.jpg",
+            "alt": "Lo que decía el préstamo",
+            "credit": "Delfino"
+          },
+          "tags": [
+            "préstamo"
+          ],
+          "source": {
+            "name": "Delfino",
+            "url": "https://delfino.cr/2026/04/aprobados-en-segundo-debate-prestamos-por-770-millones-para-ampliacion-de-ruta-san-jose-san-ramon",
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "comercio-fin-de-ano",
+      "category": "negocios",
+      "scope": "cr",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "Christmas shopping street San Jose Costa Rica",
+      "title": "El comercio crece 2,9% y espera vender 5% más en fin de año",
+      "synopsis": "La Cámara de Comercio reporta un crecimiento del sector de 2,9% a setiembre y espera ventas 5% mayores en diciembre, con 12.000 empleos temporales. La confianza del consumidor, en cambio, bajó a 52,8 puntos en noviembre, lo que pone en duda esa meta para comercios de todo el país. Hay que vigilar las ventas de las próximas semanas y el efecto del aguinaldo.",
+      "image": {
+        "url": "https://images.hoy.cr/wp-content/uploads/2026/12/Arturo-Rosabal-1024x768.jpeg",
+        "color": "https://images.hoy.cr/wp-content/uploads/2026/12/Arturo-Rosabal-1024x768.jpeg",
+        "alt": "El comercio crece 2,9% y espera vender 5% más en fin de año",
+        "credit": "CRHoy"
+      },
+      "snippets": [
+        {
+          "id": "comercio-fin-de-ano-proyeccion",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-12-03",
+          "headline": "5% más en ventas",
+          "body": "El sector espera vender 5% más en fin de año (unos ₡40.000 millones adicionales) y generar 12.000 empleos temporales.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3031/2624935456_dfa58286ae_b.jpg",
+            "color": "https://live.staticflickr.com/3031/2624935456_dfa58286ae_b.jpg",
+            "alt": "5% más en ventas",
+            "credit": "Archivo · Uma câmera de celular na mão · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "comercio",
+            "ventas"
+          ],
+          "source": {
+            "name": "CRHoy",
+            "url": "https://crhoy.com/economia/comerciantes-proyectan-crecimiento-en-ventas-durante-fin-de-ano/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "comercio-fin-de-ano-crecimiento",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-12-03",
+          "headline": "2,9% a setiembre, 3,3% en 2027",
+          "body": "La Cámara de Comercio reporta un crecimiento de 2,9% a setiembre y proyecta 3,3% para 2027.",
+          "why": null,
+          "image": {
+            "url": "https://observador.cr/wp-content/uploads/2020/01/P1170316-1024x576.jpg.webp",
+            "color": "https://observador.cr/wp-content/uploads/2020/01/P1170316-1024x576.jpg.webp",
+            "alt": "2,9% a setiembre, 3,3% en 2027",
+            "credit": "Observador"
+          },
+          "tags": [
+            "cámara de comercio"
+          ],
+          "source": {
+            "name": "Observador",
+            "url": "https://observador.cr/comercio-en-costa-rica-crece-29-y-proyecta-expansion-del-33-para-2027/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "comercio-fin-de-ano-confianza",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-12-03",
+          "headline": "Confianza del consumidor: 52,8",
+          "body": "La confianza del consumidor bajó a 52,8 puntos en noviembre, 3,1 menos que en agosto.",
+          "why": "Contrasta con el optimismo de los comerciantes para diciembre.",
+          "image": {
+            "url": "https://observador.cr/wp-content/uploads/2020/01/P1170316-1024x576.jpg.webp",
+            "color": "https://observador.cr/wp-content/uploads/2020/01/P1170316-1024x576.jpg.webp",
+            "alt": "Confianza del consumidor: 52,8",
+            "credit": "Observador"
+          },
+          "tags": [
+            "consumo"
+          ],
+          "source": {
+            "name": "Observador",
+            "url": "https://observador.cr/comercio-en-costa-rica-crece-29-y-proyecta-expansion-del-33-para-2027/",
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "zonas-francas-aporte",
+      "category": "negocios",
+      "scope": "cr",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "free trade zone industrial park Costa Rica",
+      "title": "Zonas francas aportan más, pero rinden menos por dólar exonerado",
+      "synopsis": "El aporte de las zonas francas subió 3%, a $14.308 millones en 2025, pero cada dólar exonerado rindió $2,2 frente a $2,9 un año antes. A setiembre de 2026 el régimen creció apenas 0,6%, mientras el resto de la economía, con construcción y comercio, avanzó cerca de 3,3%. Hay que vigilar si se reabre el debate sobre el costo de las exoneraciones.",
+      "image": {
+        "url": "https://img.delfino.cr/wp-content/uploads/2026/12/procomer.jpg?w=1536",
+        "color": "https://img.delfino.cr/wp-content/uploads/2026/12/procomer.jpg?w=1536",
+        "alt": "Zonas francas aportan más, pero rinden menos por dólar exonerado",
+        "credit": "Delfino"
+      },
+      "snippets": [
+        {
+          "id": "zonas-francas-aporte-total",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-12-03",
+          "headline": "$14.308 millones en 2025",
+          "body": "El aporte total de 669 empresas de zona franca subió 3% en 2025. El aporte por dólar exonerado bajó de $2,9 a $2,2 porque las exoneraciones crecieron más rápido.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/97/266102702_72a24f3dac_b.jpg",
+            "color": "https://live.staticflickr.com/97/266102702_72a24f3dac_b.jpg",
+            "alt": "$14.308 millones en 2025",
+            "credit": "Archivo · denetsnuff · flickr · CC BY-NC-ND",
+            "stock": true
+          },
+          "tags": [
+            "procomer",
+            "zonas francas"
+          ],
+          "source": {
+            "name": "Delfino",
+            "url": "https://delfino.cr/2026/12/aporte-de-zonas-francas-por-dolar-exonerado-paso-de-2-9-en-2024-a-2-2-en-2025",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "zonas-francas-aporte-gam",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-12-04",
+          "headline": "94% del empleo, en la GAM",
+          "body": "El 94% del empleo de las zonas francas se concentra en la Gran Área Metropolitana.",
+          "why": null,
+          "image": {
+            "url": "https://observador.cr/wp-content/uploads/2025/03/Zona-Franca-La-Lima-Cartago-1024x768.jpg.webp",
+            "color": "https://observador.cr/wp-content/uploads/2025/03/Zona-Franca-La-Lima-Cartago-1024x768.jpg.webp",
+            "alt": "94% del empleo, en la GAM",
+            "credit": "Observador"
+          },
+          "tags": [
+            "empleo"
+          ],
+          "source": {
+            "name": "Observador",
+            "url": "https://observador.cr/zonas-francas-aportaron-22-por-cada-dolar-exonerado-en-2025-segun-procomer/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "zonas-francas-aporte-cinpe",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-12-03",
+          "headline": "El régimen crece 0,6%",
+          "body": "Según el Cinpe-UNA, a setiembre de 2026 el régimen de zona franca creció 0,6% y el régimen definitivo cerca de 3,3%, sostenido por construcción, servicios y comercio.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/2639/3790350505_a54ddc8a11_b.jpg",
+            "color": "https://live.staticflickr.com/2639/3790350505_a54ddc8a11_b.jpg",
+            "alt": "El régimen crece 0,6%",
+            "credit": "Archivo · Nickodemo · flickr · CC BY-NC-ND",
+            "stock": true
+          },
+          "tags": [
+            "cinpe",
+            "crecimiento"
+          ],
+          "source": {
+            "name": "Semanario Universidad",
+            "url": "https://semanariouniversidad.com/pais/procomer-estima-aporte-de-zonas-francas-en-14-308-millones-para-2025-pero-en-2026-regimen-deja-de-impulsar-economia/",
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "racsa-falla-migracion",
+      "category": "tecnologia",
+      "scope": "cr",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "Juan Santamaria airport immigration line",
+      "title": "Falla en servidores de RACSA paraliza los controles migratorios",
+      "synopsis": "Una falla de conexión con servidores de RACSA causó filas desde la madrugada en el aeropuerto Juan Santamaría y en Peñas Blancas, hasta que Migración restableció el servicio. Es la segunda caída del control migratorio en una semana, justo al arrancar la temporada navideña de viajes. Hay que vigilar la causa que reporte RACSA.",
+      "image": {
+        "url": "https://images.hoy.cr/wp-content/uploads/2026/12/Aeropuerto-1024x576.jpg",
+        "color": "https://images.hoy.cr/wp-content/uploads/2026/12/Aeropuerto-1024x576.jpg",
+        "alt": "Falla en servidores de RACSA paraliza los controles migratorios",
+        "credit": "CRHoy"
+      },
+      "snippets": [
+        {
+          "id": "racsa-falla-migracion-hoy",
+          "kind": "event",
+          "importance": 2,
+          "published": "2026-12-05",
+          "headline": "Filas en aeropuerto y fronteras",
+          "body": "Desde la madrugada, la falla con los servidores de RACSA afectó la atención en el Juan Santamaría y en las fronteras, sobre todo en Peñas Blancas. El servicio ya se restableció.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7106/7789054346_fd7d583172_b.jpg",
+            "color": "https://live.staticflickr.com/7106/7789054346_fd7d583172_b.jpg",
+            "alt": "Filas en aeropuerto y fronteras",
+            "credit": "Archivo · chicagopublicmedia · flickr · CC BY-NC",
+            "stock": true
+          },
+          "tags": [
+            "racsa",
+            "migración"
+          ],
+          "source": {
+            "name": "CRHoy",
+            "url": "https://crhoy.com/nacionales/restablecen-servidores-tras-falla-que-causo-filas-en-aeropuertos-y-fronteras/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "racsa-falla-migracion-precedente",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-29",
+          "headline": "Ya había fallado el 29 de noviembre",
+          "body": "El control migratorio cayó el 29 de noviembre por un incidente en la nube del Poder Judicial.",
+          "why": null,
+          "image": {
+            "url": "https://www.nacion.com/resizer/v2/36LERFWQNRHNJACQ6E2XIQSBSY.png?smart=true&auth=b3518b36b1e521fb49a9e5a209bfa554bde7199408b2c92826d0c370b8b071c9&width=1440",
+            "color": "https://www.nacion.com/resizer/v2/36LERFWQNRHNJACQ6E2XIQSBSY.png?smart=true&auth=b3518b36b1e521fb49a9e5a209bfa554bde7199408b2c92826d0c370b8b071c9&width=1440",
+            "alt": "Ya había fallado el 29 de noviembre",
+            "credit": "La Nación"
+          },
+          "tags": [
+            "gobierno digital"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/sucesos/falla-informatica-retrasa-salida-de-viajeros-en/77K6MSAGOJDIVMNN4G5KXSZUTY/story/",
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "refugio-la-marta-aves",
+      "category": "buenas",
+      "scope": "cr",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "resplendent quetzal Costa Rica cloud forest",
+      "title": "El refugio La Marta, en Pejivalle, alberga el 45% de las aves del país",
+      "synopsis": "El refugio La Marta, en Pejivalle de Jiménez, ha registrado 433 de las cerca de 944 especies de aves reportadas en Costa Rica, según sus propios datos. Este año logró su primer registro fotográfico del quetzal, una señal del valor de conservación de la zona cartaginesa. Hará su conteo navideño el sábado 12 de diciembre.",
+      "image": {
+        "url": "https://observador.cr/wp-content/uploads/2026/12/Refugio-de-Vida-Silvestre-La-Marta-1.jpeg.webp",
+        "color": "https://observador.cr/wp-content/uploads/2026/12/Refugio-de-Vida-Silvestre-La-Marta-1.jpeg.webp",
+        "alt": "El refugio La Marta, en Pejivalle, alberga el 45% de las aves del país",
+        "credit": "Observador"
+      },
+      "snippets": [
+        {
+          "id": "refugio-la-marta-aves-especies",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-12-05",
+          "headline": "433 especies de aves",
+          "body": "El refugio ha registrado 433 de las cerca de 944 especies de aves del país, según sus propias cifras.",
+          "why": null,
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Resplendent_Quetzal_male_-_Cloud_Forest_in_Costa_Rica.jpg",
+            "color": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Resplendent_Quetzal_male_-_Cloud_Forest_in_Costa_Rica.jpg",
+            "alt": "433 especies de aves",
+            "credit": "Archivo · Francesco Veronesi from Italy · Wikimedia Commons · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "aves",
+            "cartago"
+          ],
+          "source": {
+            "name": "Observador",
+            "url": "https://observador.cr/refugio-la-marta-alberga-45-de-las-aves-de-costa-rica-y-busca-ampliar-su-registro-en-conteo-navideno/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "refugio-la-marta-aves-conteo",
+          "kind": "event",
+          "importance": 1,
+          "published": "2026-12-05",
+          "headline": "Conteo navideño el 12 de diciembre",
+          "body": "El refugio hará su conteo navideño de aves el sábado 12 de diciembre.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/1453/26485498815_4cc515d8b1_b.jpg",
+            "color": "https://live.staticflickr.com/1453/26485498815_4cc515d8b1_b.jpg",
+            "alt": "Conteo navideño el 12 de diciembre",
+            "credit": "Archivo · fveronesi1 · flickr · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "conteo navideño"
+          ],
+          "source": {
+            "name": "Observador",
+            "url": "https://observador.cr/refugio-la-marta-alberga-45-de-las-aves-de-costa-rica-y-busca-ampliar-su-registro-en-conteo-navideno/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "refugio-la-marta-aves-quetzal",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-10-25",
+          "headline": "Primer quetzal fotografiado",
+          "body": "El refugio, de 1.518 hectáreas, logró su primer registro fotográfico del quetzal.",
+          "why": null,
+          "image": {
+            "url": "https://www.larepublica.net/media-library/quetzal.jpg?id=68525288&width=1200&height=600&coordinates=0%2C14%2C0%2C14",
+            "color": "https://www.larepublica.net/media-library/quetzal.jpg?id=68525288&width=1200&height=600&coordinates=0%2C14%2C0%2C14",
+            "alt": "Primer quetzal fotografiado",
+            "credit": "La República"
+          },
+          "tags": [
+            "quetzal"
+          ],
+          "source": {
+            "name": "La República",
+            "url": "https://www.larepublica.net/quetzal-sorprende-en-pejivalle-de-cartago/",
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "esquipulas-unesco",
+      "category": "buenas",
+      "scope": "cr",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "Santa Cruz Guanacaste traditional festival",
+      "title": "La Unesco declara patrimonio de la humanidad las fiestas de Esquipulas de Santa Cruz",
+      "synopsis": "La Unesco inscribió las fiestas al Cristo de Esquipulas de Santa Cruz, Guanacaste, en su lista de patrimonio inmaterial el 3 de diciembre en Xiamen. Es la segunda inscripción de Costa Rica en esa lista, después de la de 2005. El reconocimiento puede dar visibilidad cultural y turística a la región.",
+      "image": {
+        "url": "https://img.delfino.cr/wp-content/uploads/2026/12/04-tradicion-santo-cristo-de-esquipulas.jpg?w=1536",
+        "color": "https://img.delfino.cr/wp-content/uploads/2026/12/04-tradicion-santo-cristo-de-esquipulas.jpg?w=1536",
+        "alt": "La Unesco declara patrimonio de la humanidad las fiestas de Esquipulas de Santa Cruz",
+        "credit": "Delfino"
+      },
+      "snippets": [
+        {
+          "id": "esquipulas-unesco-inscripcion",
+          "kind": "event",
+          "importance": 2,
+          "published": "2026-12-03",
+          "headline": "Aprobado en Xiamen",
+          "body": "La Unesco aprobó el 3 de diciembre la inscripción de las fiestas de Esquipulas como patrimonio inmaterial de la humanidad.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/2200/2093192664_478f0f7f0f_b.jpg",
+            "color": "https://live.staticflickr.com/2200/2093192664_478f0f7f0f_b.jpg",
+            "alt": "Aprobado en Xiamen",
+            "credit": "Archivo · Nullumayulife · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "unesco",
+            "guanacaste"
+          ],
+          "source": {
+            "name": "Delfino",
+            "url": "https://delfino.cr/2026/12/unesco-declara-patrimonio-inmaterial-de-la-humanidad-a-fiestas-de-esquipulas",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "esquipulas-unesco-segunda",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-03",
+          "headline": "Segunda inscripción del país",
+          "body": "Es la segunda inscripción costarricense en la lista de patrimonio inmaterial, después de la de 2005.",
+          "why": null,
+          "image": {
+            "url": "https://www.abc.com.py/resizer/v2/MOAP76XDJFEHLLTLQPIEIIZQZI.jpg?auth=af21fffb866efe059006e6c98a79ad3cc96cb597e29061d022f5aafd3f78d1f5&width=770&smart=true",
+            "color": "https://www.abc.com.py/resizer/v2/MOAP76XDJFEHLLTLQPIEIIZQZI.jpg?auth=af21fffb866efe059006e6c98a79ad3cc96cb597e29061d022f5aafd3f78d1f5&width=770&smart=true",
+            "alt": "Segunda inscripción del país",
+            "credit": "EFE vía ABC Color"
+          },
+          "tags": [
+            "patrimonio"
+          ],
+          "source": {
+            "name": "EFE vía ABC Color",
+            "url": "https://www.abc.com.py/internacionales/2026/12/03/costa-rica-celebra-que-fiestas-del-cristo-de-esquipulas-sean-patrimonio-de-la-humanidad/",
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ormuz-petroleo-fletes",
+      "category": "geopolitica",
+      "scope": "mundo",
+      "importance": 3,
+      "headline": true,
+      "imageQuery": "oil tanker Strait of Hormuz",
+      "title": "Ormuz: Irán dice que ardieron cinco petroleros y EE. UU. investiga la caída de un F-16",
+      "synopsis": "La Guardia Revolucionaria iraní afirma que cinco petroleros ardieron en Ormuz, y la UKMTO reportó ataques contra buques fondeados frente a Emiratos; EE. UU. investiga si su F-16 caído fue derribado por fuego amigo. El Brent cerró el viernes en $91,63, antes de los ataques del sábado, y el combustible y los fletes dependen de esa ruta. Hay que vigilar el Brent al reabrir los futuros el domingo en la noche.",
+      "image": {
+        "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/reuters_6b148657-1796507223.jpg?resize=1920%2C1440",
+        "color": "https://www.aljazeera.com/wp-content/uploads/2026/12/reuters_6b148657-1796507223.jpg?resize=1920%2C1440",
+        "alt": "Ormuz: Irán dice que ardieron cinco petroleros y EE. UU. investiga la caída de un F-16",
+        "credit": "Al Jazeera"
+      },
+      "snippets": [
+        {
+          "id": "ormuz-petroleo-fletes-petroleros",
+          "kind": "fact",
+          "importance": 3,
+          "published": "2026-12-05",
+          "headline": "Irán: cinco petroleros en llamas",
+          "body": "La marina de la Guardia Revolucionaria dice que cinco petroleros sufrieron explosiones e incendios intensos y que usaban rutas «no autorizadas». Ninguna fuente independiente confirma la cifra.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7137/7118994707_59d2b158fc_b.jpg",
+            "color": "https://live.staticflickr.com/7137/7118994707_59d2b158fc_b.jpg",
+            "alt": "Irán: cinco petroleros en llamas",
+            "credit": "Archivo · wbaiv · flickr · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "irán",
+            "ormuz"
+          ],
+          "source": {
+            "name": "Al Jazeera",
+            "url": "https://www.aljazeera.com/news/2026/12/5/five-oil-tankers-catch-fire-in-strait-of-hormuz-irgc-navy-says",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "ormuz-petroleo-fletes-fujairah",
+          "kind": "event",
+          "importance": 2,
+          "published": "2026-12-05",
+          "headline": "Ataques frente a Fujairah",
+          "body": "La UKMTO reportó cuatro incidentes contra petroleros fondeados frente a Emiratos; en uno, tres tripulantes fueron llevados al hospital.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8297/7775151552_df66fbe4b7_b.jpg",
+            "color": "https://live.staticflickr.com/8297/7775151552_df66fbe4b7_b.jpg",
+            "alt": "Ataques frente a Fujairah",
+            "credit": "Archivo · DVIDSHUB · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "emiratos",
+            "ukmto"
+          ],
+          "source": {
+            "name": "Al Jazeera",
+            "url": "https://www.aljazeera.com/news/2026/12/5/five-oil-tankers-catch-fire-in-strait-of-hormuz-irgc-navy-says",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "ormuz-petroleo-fletes-f16",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-12-05",
+          "headline": "¿Fuego amigo contra el F-16?",
+          "body": "El F-16 cayó el viernes en el estrecho y el piloto fue rescatado. El Comando Central investiga si lo derribó fuego amigo; Irán dice que fueron sus defensas.",
+          "why": null,
+          "image": {
+            "url": "https://www.inquirer.com/resizer/v2/QUMBIVV6LGNOQ33IZK6OGFD32M.jpg?auth=3e053d3091dc2dcb419a95ef40b4917552e513760010bf92f84581f6c24d0390&width=760&height=507&smart=true",
+            "color": "https://www.inquirer.com/resizer/v2/QUMBIVV6LGNOQ33IZK6OGFD32M.jpg?auth=3e053d3091dc2dcb419a95ef40b4917552e513760010bf92f84581f6c24d0390&width=760&height=507&smart=true",
+            "alt": "¿Fuego amigo contra el F-16?",
+            "credit": "Philadelphia Inquirer"
+          },
+          "tags": [
+            "eeuu",
+            "f-16"
+          ],
+          "source": {
+            "name": "Philadelphia Inquirer",
+            "url": "https://www.inquirer.com/news/nation-world/air-force-f16-down-strait-hormuz-investigation-friendly-fire-iran-drone-20261205.html",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "ormuz-petroleo-fletes-brent",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-12-04",
+          "headline": "Brent en $91,63",
+          "body": "El Brent cerró el viernes en $91,63 por barril (−1,4% en el día y cerca de −4% en la semana); el WTI, en $83,15.",
+          "why": "Esos cierres no reflejan todavía los ataques del sábado.",
+          "image": {
+            "url": "https://image.cnbcfm.com/api/v1/image/108292480-17763467242026-04-16t133226z_1594957697_rc2gc1a3wrpj_rtrmadp_0_russia-energy-revenues.jpeg?v=1795664982&w=1920&h=1080",
+            "color": "https://image.cnbcfm.com/api/v1/image/108292480-17763467242026-04-16t133226z_1594957697_rc2gc1a3wrpj_rtrmadp_0_russia-energy-revenues.jpeg?v=1795664982&w=1920&h=1080",
+            "alt": "Brent en $91,63",
+            "credit": "CNBC"
+          },
+          "tags": [
+            "petróleo",
+            "brent"
+          ],
+          "source": {
+            "name": "CNBC",
+            "url": "https://www.cnbc.com/2026/12/04/oil-prices-brent-wti.html",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "ormuz-petroleo-fletes-pakistan",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-05",
+          "headline": "Pakistán ofrece mediar",
+          "body": "Pakistán ofreció mediar entre Irán y EE. UU. en Islamabad.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8293/7775140748_69c281c2d7_b.jpg",
+            "color": "https://live.staticflickr.com/8293/7775140748_69c281c2d7_b.jpg",
+            "alt": "Pakistán ofrece mediar",
+            "credit": "Archivo · DVIDSHUB · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "mediación"
+          ],
+          "source": {
+            "name": "Handelsblatt",
+            "url": null,
+            "lang": "de"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nvidia-informe-sec",
+      "category": "mundo",
+      "scope": "mundo",
+      "importance": 3,
+      "headline": true,
+      "imageQuery": "Nvidia headquarters Santa Clara",
+      "title": "Nvidia incumple el plazo de su informe trimestral y pierde $270.000 millones",
+      "synopsis": "Nvidia no presentó a tiempo su informe ante la SEC y reconoce «debilidades materiales» en sus controles internos, ligadas a la conducta de Jensen Huang. Su acción cayó 7,5% y arrastró a los índices, porque la empresa es el termómetro del gasto mundial en IA. Hay que vigilar si presenta el informe en el periodo de gracia de cinco días.",
+      "image": {
+        "url": "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/2026-12-04T142754Z_320372625_RC211PA0AZ9T_RTRMADP_3_BUSINESS-AI-1024x683.jpg",
+        "color": "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/2026-12-04T142754Z_320372625_RC211PA0AZ9T_RTRMADP_3_BUSINESS-AI-1024x683.jpg",
+        "alt": "Nvidia incumple el plazo de su informe trimestral y pierde $270.000 millones",
+        "credit": "AP en PBS"
+      },
+      "snippets": [
+        {
+          "id": "nvidia-informe-sec-plazo",
+          "kind": "fact",
+          "importance": 3,
+          "published": "2026-12-05",
+          "headline": "Informe fuera de plazo",
+          "body": "Nvidia no entregó su informe trimestral a la SEC y dice haber detectado «debilidades materiales» en sus controles internos, ligadas a Huang y a un exejecutivo.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/85/242259195_79b9bfc64e_b.jpg",
+            "color": "https://live.staticflickr.com/85/242259195_79b9bfc64e_b.jpg",
+            "alt": "Informe fuera de plazo",
+            "credit": "Archivo · wili_hybrid · flickr · CC BY-NC",
+            "stock": true
+          },
+          "tags": [
+            "nvidia",
+            "sec"
+          ],
+          "source": {
+            "name": "AP en PBS",
+            "url": "https://www.pbs.org/newshour/economy/nvidia-misses-sec-deadline-for-quarterly-report-as-it-investigates-ceo-jensen-huangs-affairs",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "nvidia-informe-sec-bolsa",
+          "kind": "number",
+          "importance": 3,
+          "published": "2026-12-04",
+          "headline": "−7,5% en bolsa",
+          "body": "La acción cayó 7,5% y borró unos $270.000 millones de valor. El índice mundial de MSCI perdió 1,27%.",
+          "why": null,
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/NVIDIA_Headquarters.jpg/1280px-NVIDIA_Headquarters.jpg",
+            "color": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/NVIDIA_Headquarters.jpg/1280px-NVIDIA_Headquarters.jpg",
+            "alt": "−7,5% en bolsa",
+            "credit": "Archivo · Coolcaesar · Wikimedia Commons · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "wall street"
+          ],
+          "source": {
+            "name": "Reuters",
+            "url": null,
+            "lang": "en"
+          }
+        },
+        {
+          "id": "nvidia-informe-sec-testimonio",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-12-04",
+          "headline": "138 veces «no lo recuerdo»",
+          "body": "En el testimonio a puerta cerrada ante comisiones de la Cámara de Representantes, Huang dijo «no lo recuerdo» 138 veces, según Yahoo Finance.",
+          "why": "Abogados de demandas de inversionistas ven ahí munición, según Bloomberg.",
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Nvidiaheadquarters.jpg/1280px-Nvidiaheadquarters.jpg",
+            "color": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Nvidiaheadquarters.jpg/1280px-Nvidiaheadquarters.jpg",
+            "alt": "138 veces «no lo recuerdo»",
+            "credit": "Archivo · Coolcaesar at English Wikipedia · Wikimedia Commons · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "jensen huang",
+            "congreso"
+          ],
+          "source": {
+            "name": "Yahoo Finance",
+            "url": null,
+            "lang": "en"
+          }
+        },
+        {
+          "id": "nvidia-informe-sec-exportaciones",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-12-05",
+          "headline": "También se revisan exportaciones",
+          "body": "Se investiga si hubo entregas en Taiwán que violaron los controles de exportación de EE. UU.; Nvidia promete el informe dentro de un periodo de gracia de cinco días.",
+          "why": null,
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Nvidia_campus_aerial.jpg",
+            "color": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Nvidia_campus_aerial.jpg",
+            "alt": "También se revisan exportaciones",
+            "credit": "Archivo · Dicklyon · Wikimedia Commons · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "controles de exportación"
+          ],
+          "source": {
+            "name": "Handelsblatt",
+            "url": null,
+            "lang": "de"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bitcoin-bajo-42000",
+      "category": "tecnologia",
+      "scope": "mundo",
+      "importance": 3,
+      "headline": true,
+      "imageQuery": "encryption padlock server room",
+      "title": "OpenAI y Anthropic hallan fallas en la criptografía de internet; el bitcoin rebota",
+      "synopsis": "OpenAI y Anthropic informaron que sus modelos hallaron debilidades en parte de la criptografía que protege internet, aunque dicen que no son una amenaza inmediata. El aviso explica el desplome del bitcoin y vuelve urgente migrar a cifrado poscuántico, algo que bancos y proveedores empezarán a exigir a las empresas. Hay que vigilar si el NIST acorta los plazos y si el rebote del bitcoin se sostiene el lunes.",
+      "image": {
+        "url": "https://techcrunch.com/wp-content/uploads/2026/12/GettyImages-2268988414.jpg?resize=1200,686",
+        "color": "https://techcrunch.com/wp-content/uploads/2026/12/GettyImages-2268988414.jpg?resize=1200,686",
+        "alt": "OpenAI y Anthropic hallan fallas en la criptografía de internet; el bitcoin rebota",
+        "credit": "TechCrunch"
+      },
+      "snippets": [
+        {
+          "id": "bitcoin-bajo-42000-comunicado",
+          "kind": "fact",
+          "importance": 3,
+          "published": "2026-12-05",
+          "headline": "Fallas que «siempre existieron»",
+          "body": "Ambas empresas encontraron por separado debilidades en la matemática de fondo de parte del cifrado de internet y apoyan acelerar la migración a criptografía poscuántica.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/4143/4773457853_b10fcc8294_b.jpg",
+            "color": "https://live.staticflickr.com/4143/4773457853_b10fcc8294_b.jpg",
+            "alt": "Fallas que «siempre existieron»",
+            "credit": "Archivo · Tom Raftery · flickr · CC BY-NC-SA",
+            "stock": true
+          },
+          "tags": [
+            "criptografía",
+            "ia"
+          ],
+          "source": {
+            "name": "TechCrunch",
+            "url": "https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "bitcoin-bajo-42000-nist",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-12-03",
+          "headline": "El NIST mantiene sus estándares",
+          "body": "El NIST dijo que sigue confiando en sus estándares poscuánticos tras evaluar los resultados de Anthropic y la NSA, y pidió revisar los plazos.",
+          "why": null,
+          "image": {
+            "url": "https://www.nist.gov/themes/custom/nist_www/img/homepage/nist_mark.png",
+            "color": "https://www.nist.gov/themes/custom/nist_www/img/homepage/nist_mark.png",
+            "alt": "El NIST mantiene sus estándares",
+            "credit": "NIST"
+          },
+          "tags": [
+            "nist",
+            "poscuántica"
+          ],
+          "source": {
+            "name": "NIST",
+            "url": "https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "bitcoin-bajo-42000-italia",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-12-05",
+          "headline": "Italia pide inventariar el cifrado",
+          "body": "La agencia italiana de ciberseguridad pidió a empresas y entes públicos identificar sus sistemas de cifrado y prepararse para reemplazarlos.",
+          "why": "Anticipa lo que bancos y proveedores pedirán a sus clientes empresariales.",
+          "image": {
+            "url": "https://live.staticflickr.com/3186/2759159448_17455a0fb2_b.jpg",
+            "color": "https://live.staticflickr.com/3186/2759159448_17455a0fb2_b.jpg",
+            "alt": "Italia pide inventariar el cifrado",
+            "credit": "Archivo · Leonardo Rizzi · flickr · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "ciberseguridad",
+            "italia"
+          ],
+          "source": {
+            "name": "Reuters",
+            "url": null,
+            "lang": "en"
+          }
+        },
+        {
+          "id": "bitcoin-bajo-42000-rebote",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-12-05",
+          "headline": "Bitcoin vuelve a $44.600",
+          "body": "El bitcoin rebotó desde un mínimo cercano a $41.400 hasta $44.600 tras el comunicado.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8296/7932122714_528882cf64_b.jpg",
+            "color": "https://live.staticflickr.com/8296/7932122714_528882cf64_b.jpg",
+            "alt": "Bitcoin vuelve a $44.600",
+            "credit": "Archivo · cobaltfish · flickr · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "bitcoin"
+          ],
+          "source": {
+            "name": "CoinDesk",
+            "url": "https://www.coindesk.com/markets/2026/12/05/bitcoin-rebounds-to-usd44-600-as-openai-anthropic-downplay-encryption-threat",
+            "lang": "en"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lagarde-foro-economico",
+      "category": "mundo",
+      "scope": "mundo",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "Christine Lagarde European Central Bank",
+      "title": "Lagarde deja el BCE para presidir el Foro Económico Mundial",
+      "synopsis": "La junta del Foro Económico Mundial votó por unanimidad ofrecer la presidencia a Christine Lagarde, que dejará el BCE en febrero y asumiría en la segunda mitad de marzo. El banco central europeo cambiará de presidente en pleno ciclo de alzas de tasas. Hay que vigilar la confirmación oficial del sucesor, que según Belga sería Pablo Hernández de Cos.",
+      "image": {
+        "url": "https://picturepackcdn-h33aaywmsq-ew.a.run.app/belgapicturepack:194044490:full?v=6b104cbd&m=anoaldio",
+        "color": "https://picturepackcdn-h33aaywmsq-ew.a.run.app/belgapicturepack:194044490:full?v=6b104cbd&m=anoaldio",
+        "alt": "Lagarde deja el BCE para presidir el Foro Económico Mundial",
+        "credit": "Belga"
+      },
+      "snippets": [
+        {
+          "id": "lagarde-foro-economico-nombramiento",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-12-04",
+          "headline": "Elegida por unanimidad",
+          "body": "La junta del Foro Económico Mundial votó por unanimidad ofrecerle la presidencia; asumiría en la segunda mitad de marzo.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/51595946053_12484b19e3_b.jpg",
+            "color": "https://live.staticflickr.com/65535/51595946053_12484b19e3_b.jpg",
+            "alt": "Elegida por unanimidad",
+            "credit": "Archivo · International Monetary Fund · flickr · CC BY-NC-ND",
+            "stock": true
+          },
+          "tags": [
+            "foro económico mundial",
+            "bce"
+          ],
+          "source": {
+            "name": "Belga",
+            "url": "https://belgashare.be/newsrooms/70/press-releases/39448/christine-lagarde-will-chair-world-economic-forum/",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "lagarde-foro-economico-salida",
+          "kind": "event",
+          "importance": 2,
+          "published": null,
+          "headline": "Sale el 7 de febrero",
+          "body": "Lagarde anunció a fines de octubre que dejaría el BCE el 7 de febrero, casi nueve meses antes del fin de su mandato.",
+          "why": null,
+          "image": {
+            "url": "https://static1.ara.cat/clip/62adbe6d-6527-4227-ba5c-a280bbd84aa5_facebook-aspect-ratio_default_0.jpg",
+            "color": "https://static1.ara.cat/clip/62adbe6d-6527-4227-ba5c-a280bbd84aa5_facebook-aspect-ratio_default_0.jpg",
+            "alt": "Sale el 7 de febrero",
+            "credit": "Ara"
+          },
+          "tags": [
+            "bce"
+          ],
+          "source": {
+            "name": "Ara",
+            "url": "https://en.ara.cat/economy/christine-lagarde-will-preside-over-the-world-economic-forum-after-her-departure-from-the-ecb_1_5929462.html",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "lagarde-foro-economico-sucesor",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-04",
+          "headline": "Sucesor sin confirmar",
+          "body": "Belga afirma que la sucederá el español Pablo Hernández de Cos; no hay confirmación de otra fuente.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/51595722936_ccb0342f18_b.jpg",
+            "color": "https://live.staticflickr.com/65535/51595722936_ccb0342f18_b.jpg",
+            "alt": "Sucesor sin confirmar",
+            "credit": "Archivo · International Monetary Fund · flickr · CC BY-NC-ND",
+            "stock": true
+          },
+          "tags": [
+            "sucesión"
+          ],
+          "source": {
+            "name": "Belga",
+            "url": "https://belgashare.be/newsrooms/70/press-releases/39448/christine-lagarde-will-chair-world-economic-forum/",
+            "lang": "en"
+          }
+        }
+      ]
+    }
+  ],
+  "suggestions": [
+    {
+      "id": "alajuela-relleno-turrucares",
+      "category": "politica",
+      "scope": "cr",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "landfill trucks Costa Rica",
+      "title": "Alajuela rechaza en silencio el relleno de EBI en Turrúcares",
+      "synopsis": "El plazo que dio Chaves al Concejo de Alajuela venció el 2 de diciembre sin votación, lo que equivale a un rechazo tácito del relleno sanitario. Chaves había condicionado una inversión de unos ₡6.000 millones a su apertura, y el alcalde habló de coacción. Hay que vigilar los juicios sobre los usos de suelo.",
+      "image": {
+        "url": "https://images.hoy.cr/wp-content/uploads/2026/12/Concejo-Municipal-de-Alajuela-2-12-2026-1024x475.png",
+        "color": "https://images.hoy.cr/wp-content/uploads/2026/12/Concejo-Municipal-de-Alajuela-2-12-2026-1024x475.png",
+        "alt": "Alajuela rechaza en silencio el relleno de EBI en Turrúcares",
+        "credit": "CRHoy"
+      },
+      "snippets": [
+        {
+          "id": "alajuela-relleno-turrucares-plazo",
+          "kind": "event",
+          "importance": 2,
+          "published": "2026-12-03",
+          "headline": "Vence el ultimátum sin votación",
+          "body": "El Concejo de Alajuela dejó pasar el plazo del 2 de diciembre sin votar, un rechazo tácito al relleno en Turrúcares.",
+          "why": null,
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/062_Lesson%27s_motmot_in_San_Jos%C3%A9_Province_Photo_by_Giles_Laurent.jpg/1280px-062_Lesson%27s_motmot_in_San_Jos%C3%A9_Province_Photo_by_Giles_Laurent.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "color": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/062_Lesson%27s_motmot_in_San_Jos%C3%A9_Province_Photo_by_Giles_Laurent.jpg/1280px-062_Lesson%27s_motmot_in_San_Jos%C3%A9_Province_Photo_by_Giles_Laurent.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "alt": "Vence el ultimátum sin votación",
+            "credit": "Archivo · Giles Laurent · Wikimedia Commons · CC BY-SA 4.0",
+            "stock": true
+          },
+          "tags": [
+            "alajuela",
+            "relleno sanitario"
+          ],
+          "source": {
+            "name": "CRHoy",
+            "url": "https://crhoy.com/nacionales/concejo-de-alajuela-no-acato-ultimatum-de-chaves-por-relleno-en-turrucares/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "alajuela-relleno-turrucares-alcalde",
+          "kind": "quote",
+          "importance": 1,
+          "published": "2026-12-03",
+          "headline": "Thompson habla de coacción",
+          "body": "El alcalde Roberto Thompson habló de coacción con una «indemnización de 150 millones de dólares».",
+          "why": null,
+          "image": {
+            "url": "https://www.nacion.com/resizer/v2/JRJ3UWLQTBBXNN6AHFWCDHZBRY.JPG?smart=true&auth=cf488be752dac454e68913874d401bcc9c6002cba833de3571557c10849da972&width=1440",
+            "color": "https://www.nacion.com/resizer/v2/JRJ3UWLQTBBXNN6AHFWCDHZBRY.JPG?smart=true&auth=cf488be752dac454e68913874d401bcc9c6002cba833de3571557c10849da972&width=1440",
+            "alt": "Thompson habla de coacción",
+            "credit": "La Nación"
+          },
+          "tags": [
+            "municipalidad"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/politica/concejo-municipal-de-alajuela-no-acepto-oferta-de/QGZGYWUTYBBHDB5F2NIMEVKZ2M/story/",
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hacienda-operativo-comercios",
+      "category": "economia",
+      "scope": "cr",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "electronic invoice store cashier",
+      "title": "Hacienda envía inspectores encubiertos a más de 300 comercios",
+      "synopsis": "En diciembre y enero, inspectores encubiertos verificarán la factura electrónica y el traslado del IVA en más de 300 comercios. Un control anterior halló incumplimientos en 7 de cada 10 locales, en medio de una recaudación débil. Hay que vigilar los resultados y posibles cierres.",
+      "image": {
+        "url": "https://www.diarioextra.com/wp-content/uploads/social-images/1518772-f58f52dd9f1b986d39e3091dc0fec5f5ca972b1bced6ecb1da8cec614dde05d4.jpg",
+        "color": "https://www.diarioextra.com/wp-content/uploads/social-images/1518772-f58f52dd9f1b986d39e3091dc0fec5f5ca972b1bced6ecb1da8cec614dde05d4.jpg",
+        "alt": "Hacienda envía inspectores encubiertos a más de 300 comercios",
+        "credit": "Diario Extra"
+      },
+      "snippets": [
+        {
+          "id": "hacienda-operativo-comercios-inspeccion",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-12-04",
+          "headline": "Más de 300 comercios",
+          "body": "Inspectores encubiertos revisarán factura electrónica e IVA en diciembre y enero.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/126/353391560_50f56a05af_b.jpg",
+            "color": "https://live.staticflickr.com/126/353391560_50f56a05af_b.jpg",
+            "alt": "Más de 300 comercios",
+            "credit": "Archivo · iMorpheus · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "hacienda",
+            "iva"
+          ],
+          "source": {
+            "name": "Diario Extra",
+            "url": "https://www.diarioextra.com/noticia/intensifican-operativos-de-control-tributario-en-comercios-durante-diciembre-y-enero/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "hacienda-operativo-comercios-incumplimiento",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-11-03",
+          "headline": "7 de cada 10 incumplían",
+          "body": "Un control anterior detectó incumplimientos en 7 de cada 10 locales inspeccionados.",
+          "why": null,
+          "image": {
+            "url": "https://www.nacion.com/resizer/v2/NWYI7VTVVVBEPJBYF37QMPARZU.jpeg?smart=true&auth=ca651ef22e998136ab4a0b8c74af02810753d9ac3555561009e6ddf1f7d5fe07&width=1440",
+            "color": "https://www.nacion.com/resizer/v2/NWYI7VTVVVBEPJBYF37QMPARZU.jpeg?smart=true&auth=ca651ef22e998136ab4a0b8c74af02810753d9ac3555561009e6ddf1f7d5fe07&width=1440",
+            "alt": "7 de cada 10 incumplían",
+            "credit": "La Nación"
+          },
+          "tags": [
+            "factura electrónica"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/economia/siete-de-cada-diez-comercios-inspeccionados-por/3FLT4NAVSNBQXMVI2JFRQANCOU/story/",
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bioeconomia-por-canton",
+      "category": "economia",
+      "scope": "cr",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "banana plantation Matina Limon",
+      "title": "El BCCR mide por primera vez la bioeconomía por cantón",
+      "synopsis": "La bioeconomía aportó ₡5,2 billones en 2022, el 12,2% del valor agregado, y 402.199 empleos. En Matina pesa 59,1% de la economía local y en Tarrazú 54,4%. La medición sirve para orientar políticas productivas fuera de la GAM.",
+      "image": {
+        "url": "https://img.delfino.cr/wp-content/uploads/2026/12/unnamed-10.jpg?w=1536",
+        "color": "https://img.delfino.cr/wp-content/uploads/2026/12/unnamed-10.jpg?w=1536",
+        "alt": "El BCCR mide por primera vez la bioeconomía por cantón",
+        "credit": "Delfino"
+      },
+      "snippets": [
+        {
+          "id": "bioeconomia-por-canton-total",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-12-05",
+          "headline": "12,2% del valor agregado",
+          "body": "La bioeconomía aportó ₡5,2 billones y 402.199 empleos en 2022.",
+          "why": null,
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Busto-Giovanni_Matina-1890.jpg/1280px-Busto-Giovanni_Matina-1890.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "color": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Busto-Giovanni_Matina-1890.jpg/1280px-Busto-Giovanni_Matina-1890.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "alt": "12,2% del valor agregado",
+            "credit": "Archivo · Archenzofederico · Wikimedia Commons · CC BY-SA 4.0",
+            "stock": true
+          },
+          "tags": [
+            "bccr",
+            "bioeconomía"
+          ],
+          "source": {
+            "name": "Delfino",
+            "url": "https://delfino.cr/2026/12/bccr-mide-por-primera-vez-el-peso-de-la-bioeconomia-por-canton",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "bioeconomia-por-canton-matina",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-12-05",
+          "headline": "Matina, 59,1%",
+          "body": "En Matina la bioeconomía pesa 59,1% de la economía local y en Tarrazú 54,4%.",
+          "why": null,
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Portret_van_professor_en_abt_Leo_Matina%2C_RP-P-1909-5173_%28cropped%29.jpg/1280px-Portret_van_professor_en_abt_Leo_Matina%2C_RP-P-1909-5173_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "color": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Portret_van_professor_en_abt_Leo_Matina%2C_RP-P-1909-5173_%28cropped%29.jpg/1280px-Portret_van_professor_en_abt_Leo_Matina%2C_RP-P-1909-5173_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "alt": "Matina, 59,1%",
+            "credit": "Archivo · Rijksmuseum · Wikimedia Commons · CC0",
+            "stock": true
+          },
+          "tags": [
+            "cantones"
+          ],
+          "source": {
+            "name": "Delfino",
+            "url": "https://delfino.cr/2026/12/bccr-mide-por-primera-vez-el-peso-de-la-bioeconomia-por-canton",
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ley-plataformas-uber-didi",
+      "category": "tecnologia",
+      "scope": "cr",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "Uber app smartphone taxi",
+      "title": "Uber y DiDi advierten que la ley de plataformas duplicaría tarifas",
+      "synopsis": "Uber y DiDi dicen que la fórmula de rentabilidad mínima del expediente 23.736 podría duplicar tarifas y hacer caer la demanda hasta 40%. Taxistas y Canatrans piden aprobarla. Hay que vigilar el avance del proyecto en el Congreso.",
+      "image": {
+        "url": "https://www.nacion.com/resizer/v2/T54HF33HNVC6BLRWP7RGPSARAA.png?smart=true&auth=eb968dd0e42869a7986582ab34a2dd45fa451758047a4f3f58954c8e8a5e5a8c&width=1440",
+        "color": "https://www.nacion.com/resizer/v2/T54HF33HNVC6BLRWP7RGPSARAA.png?smart=true&auth=eb968dd0e42869a7986582ab34a2dd45fa451758047a4f3f58954c8e8a5e5a8c&width=1440",
+        "alt": "Uber y DiDi advierten que la ley de plataformas duplicaría tarifas",
+        "credit": "La Nación"
+      },
+      "snippets": [
+        {
+          "id": "ley-plataformas-uber-didi-tarifas",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-12-03",
+          "headline": "Demanda podría caer 40%",
+          "body": "Las plataformas dicen que la fórmula de rentabilidad mínima podría duplicar las tarifas y reducir la demanda hasta 40%.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/1735/28898765808_4869302f1b_b.jpg",
+            "color": "https://live.staticflickr.com/1735/28898765808_4869302f1b_b.jpg",
+            "alt": "Demanda podría caer 40%",
+            "credit": "Archivo · Homedust · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "uber",
+            "didi"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/el-pais/precio-de-uber-y-didi-en-costa-rica-empresas/K3EF4BEBDZHTBDVIH7SF7B77VA/story/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "ley-plataformas-uber-didi-taxistas",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-03",
+          "headline": "Taxistas piden aprobarla",
+          "body": "Taxistas y Canatrans piden aprobar el expediente 23.736.",
+          "why": null,
+          "image": {
+            "url": "https://observador.cr/wp-content/uploads/2025/10/DiDi-1024x682.png.webp",
+            "color": "https://observador.cr/wp-content/uploads/2025/10/DiDi-1024x682.png.webp",
+            "alt": "Taxistas piden aprobarla",
+            "credit": "Observador"
+          },
+          "tags": [
+            "taxistas"
+          ],
+          "source": {
+            "name": "Observador",
+            "url": "https://observador.cr/transportistas-y-taxistas-piden-aprobar-ley-para-regular-plataformas-didi-se-suma-a-advertencias-de-uber-sobre-aumento-en-tarifas/",
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "micitt-base-datos-filtrada",
+      "category": "tecnologia",
+      "scope": "cr",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "data breach hacker laptop",
+      "title": "La Sala IV ordena al Micitt aclarar documentos sobre la base filtrada",
+      "synopsis": "Los datos de costarricenses se ofrecen en la web oscura desde el 12 de setiembre, y el Micitt confirmó que parte de una muestra de 10.000 registros era real. La Sala le dio cinco días para precisar qué documentos existen y cuáles son reservados. Hay que vigilar su respuesta.",
+      "image": {
+        "url": "https://images.hoy.cr/wp-content/uploads/2026/06/Edificio-Mira-Micitt-_10_-1024x768.jpeg",
+        "color": "https://images.hoy.cr/wp-content/uploads/2026/06/Edificio-Mira-Micitt-_10_-1024x768.jpeg",
+        "alt": "La Sala IV ordena al Micitt aclarar documentos sobre la base filtrada",
+        "credit": "CRHoy"
+      },
+      "snippets": [
+        {
+          "id": "micitt-base-datos-filtrada-orden",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-01",
+          "headline": "Cinco días para responder",
+          "body": "El Micitt debe precisar qué documentos existen sobre la filtración y cuáles son reservados.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/64/192988224_a0b3bc8359_b.jpg",
+            "color": "https://live.staticflickr.com/64/192988224_a0b3bc8359_b.jpg",
+            "alt": "Cinco días para responder",
+            "credit": "Archivo · funny strange or funny ha ha · flickr · CC BY-NC",
+            "stock": true
+          },
+          "tags": [
+            "micitt",
+            "sala iv"
+          ],
+          "source": {
+            "name": "CRHoy",
+            "url": "https://crhoy.com/tecnologia/micitt-debera-aclarar-existencia-de-documentos-sobre-base-de-datos-filtrada/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "micitt-base-datos-filtrada-muestra",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-11-30",
+          "headline": "Muestra de 10.000 registros",
+          "body": "El Micitt confirmó que parte de una muestra de 10.000 registros ofrecida en la web oscura era real.",
+          "why": null,
+          "image": {
+            "url": "https://img.delfino.cr/wp-content/uploads/2026/09/5G6A8515-1024x683.jpg",
+            "color": "https://img.delfino.cr/wp-content/uploads/2026/09/5G6A8515-1024x683.jpg",
+            "alt": "Muestra de 10.000 registros",
+            "credit": "Delfino"
+          },
+          "tags": [
+            "ciberseguridad"
+          ],
+          "source": {
+            "name": "Delfino",
+            "url": "https://delfino.cr/2026/11/sala-iv-ordena-al-micitt-aclarar-que-documentos-existen-sobre-datos-de-costarricenses-ofrecidos-en-la-dark-web",
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "liana-cutter-beca-rhodes",
+      "category": "buenas",
+      "scope": "cr",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "Oxford University campus",
+      "title": "Liana Cutter, de Quepos, gana la beca Rhodes",
+      "synopsis": "La científica de Quepos estudiará en Oxford desde octubre de 2027. Investigará tratamientos contra el cáncer de mama triple negativo, uno de los más difíciles de tratar. Es un logro poco común para una estudiante costarricense.",
+      "image": {
+        "url": "https://www.elfinancierocr.com/resizer/v2/FTSKMBVSMJHCBD3HUY6S25ORMY.jpeg?smart=true&auth=6da4818c5662103b408a5c1c41ab5926fd235b08932155bf52c33e57bc4f3bb3&width=1440",
+        "color": "https://www.elfinancierocr.com/resizer/v2/FTSKMBVSMJHCBD3HUY6S25ORMY.jpeg?smart=true&auth=6da4818c5662103b408a5c1c41ab5926fd235b08932155bf52c33e57bc4f3bb3&width=1440",
+        "alt": "Liana Cutter, de Quepos, gana la beca Rhodes",
+        "credit": "El Financiero"
+      },
+      "snippets": [
+        {
+          "id": "liana-cutter-beca-rhodes-oxford",
+          "kind": "event",
+          "importance": 1,
+          "published": "2026-12-02",
+          "headline": "A Oxford en 2027",
+          "body": "Cutter iniciará estudios en Oxford en octubre de 2027.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/36/103229712_494458eec0_b.jpg",
+            "color": "https://live.staticflickr.com/36/103229712_494458eec0_b.jpg",
+            "alt": "A Oxford en 2027",
+            "credit": "Archivo · ngupta · flickr · CC BY-NC-SA",
+            "stock": true
+          },
+          "tags": [
+            "beca rhodes"
+          ],
+          "source": {
+            "name": "El Financiero",
+            "url": "https://www.elfinancierocr.com/lab-de-ideas/liana-cutter-conozca-a-la-cientifica-de-quepos-que/FH5MFALZ5FH6LJLV34PJUDO5RU/story/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "liana-cutter-beca-rhodes-cancer",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-16",
+          "headline": "Cáncer de mama triple negativo",
+          "body": "Investigará tratamientos contra el cáncer de mama triple negativo.",
+          "why": null,
+          "image": {
+            "url": "https://observador.cr/wp-content/uploads/2026/11/Liana-Cutter-2026-11-16-at-15.30.51.jpeg.webp",
+            "color": "https://observador.cr/wp-content/uploads/2026/11/Liana-Cutter-2026-11-16-at-15.30.51.jpeg.webp",
+            "alt": "Cáncer de mama triple negativo",
+            "credit": "Observador"
+          },
+          "tags": [
+            "ciencia"
+          ],
+          "source": {
+            "name": "Observador",
+            "url": "https://observador.cr/costarricense-de-quepos-obtiene-beca-rhodes-para-investigar-el-cancer-en-oxford/",
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "boquete-projects-contratos",
+      "category": "negocios",
+      "scope": "cr",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "solar panel farm Costa Rica",
+      "title": "Bicsa ofreció financiar el 100% del contrato solar de Boquete con el ICE",
+      "synopsis": "Bicsa, banco de BCR y BN, dio a Boquete Projects una carta de intención para financiar hasta $84,8 millones de su contrato solar de $78,3 millones con el ICE. Mete a la banca pública en un contrato ya cuestionado. Hay que vigilar si la carta se convierte en crédito.",
+      "image": {
+        "url": "https://www.nacion.com/resizer/v2/C4HV7NJZ7ZBI3CMI5N23GJGTTA.jpg?smart=true&auth=d52f8751099c486ff4a4fcab1b306a59841e94f13d12698b201c08b1d55fa2bc&width=1440",
+        "color": "https://www.nacion.com/resizer/v2/C4HV7NJZ7ZBI3CMI5N23GJGTTA.jpg?smart=true&auth=d52f8751099c486ff4a4fcab1b306a59841e94f13d12698b201c08b1d55fa2bc&width=1440",
+        "alt": "Bicsa ofreció financiar el 100% del contrato solar de Boquete con el ICE",
+        "credit": "La Nación"
+      },
+      "snippets": [
+        {
+          "id": "boquete-projects-contratos-bicsa",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-12-04",
+          "headline": "Hasta $84,8 millones",
+          "body": "Bicsa ofreció financiar el 100% del contrato solar de $78,3 millones de Boquete con el ICE.",
+          "why": null,
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Alajuela_Costa_Rica_garden_tub_May_2018.png/1280px-Alajuela_Costa_Rica_garden_tub_May_2018.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "color": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Alajuela_Costa_Rica_garden_tub_May_2018.png/1280px-Alajuela_Costa_Rica_garden_tub_May_2018.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "alt": "Hasta $84,8 millones",
+            "credit": "Archivo · Asdfjrjjj · Wikimedia Commons · CC BY-SA 4.0",
+            "stock": true
+          },
+          "tags": [
+            "bicsa",
+            "ice"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/economia/bicsa-propiedad-del-bcr-y-bn-ofrecio-a-empresa/UEH75LS3ERHP5EI42O26J36QMQ/story/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "boquete-projects-contratos-duenos",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-04",
+          "headline": "Banco de BCR y BN",
+          "body": "Bicsa es propiedad del Banco de Costa Rica y del Banco Nacional.",
+          "why": null,
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Pteroglossus_torquatus_Costa_Rica.jpg/1280px-Pteroglossus_torquatus_Costa_Rica.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "color": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Pteroglossus_torquatus_Costa_Rica.jpg/1280px-Pteroglossus_torquatus_Costa_Rica.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "alt": "Banco de BCR y BN",
+            "credit": "Archivo · LG Nyqvist · Wikimedia Commons · CC BY-SA 4.0",
+            "stock": true
+          },
+          "tags": [
+            "banca pública"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/economia/bicsa-propiedad-del-bcr-y-bn-ofrecio-a-empresa/UEH75LS3ERHP5EI42O26J36QMQ/story/",
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ciudad-gobierno-deuda",
+      "category": "construccion",
+      "scope": "cr",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "government office buildings San Jose",
+      "title": "Contraloría: Ciudad Gobierno es deuda y necesita 38 votos",
+      "synopsis": "Para la Contraloría, el arrendamiento con el BCIE es una operación de crédito que requiere 38 votos; el Gobierno sostiene lo contrario. Es la tercera votación en que el oficialismo choca con ese techo. Hay que vigilar si Hacienda entrega el criterio de Contabilidad Nacional.",
+      "image": {
+        "url": "https://www.nacion.com/resizer/v2/6M5CVXSWPBCCHMTT7Q5SKSSJ7U.jpg?smart=true&auth=da5e324e3ef6564504daaad53f26061f549a8ae18804a596a9784d0c313cae80&width=1440",
+        "color": "https://www.nacion.com/resizer/v2/6M5CVXSWPBCCHMTT7Q5SKSSJ7U.jpg?smart=true&auth=da5e324e3ef6564504daaad53f26061f549a8ae18804a596a9784d0c313cae80&width=1440",
+        "alt": "Contraloría: Ciudad Gobierno es deuda y necesita 38 votos",
+        "credit": "La Nación"
+      },
+      "snippets": [
+        {
+          "id": "ciudad-gobierno-deuda-contraloria",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-12-05",
+          "headline": "Operación de crédito",
+          "body": "La Contraloría considera el arrendamiento con el BCIE como endeudamiento que exige 38 votos.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/4889/45337221505_196cbc5d2b_b.jpg",
+            "color": "https://live.staticflickr.com/4889/45337221505_196cbc5d2b_b.jpg",
+            "alt": "Operación de crédito",
+            "credit": "Archivo · Blue Mountains Library, Local Studies · flickr · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "contraloría",
+            "bcie"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/politica/por-que-ciudad-gobierno-implica-endeudamiento/QUP2EJW44RAR7LVE5AOOQ6JGDA/story/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "ciudad-gobierno-deuda-dictamen",
+          "kind": "event",
+          "importance": 1,
+          "published": "2026-11-24",
+          "headline": "Dictamen del 10 de noviembre",
+          "body": "El expediente 25.725 recibió dictamen afirmativo el 10 de noviembre.",
+          "why": null,
+          "image": {
+            "url": "https://images.hoy.cr/wp-content/uploads/2026/11/Pueblo-Soberano-1024x576.png",
+            "color": "https://images.hoy.cr/wp-content/uploads/2026/11/Pueblo-Soberano-1024x576.png",
+            "alt": "Dictamen del 10 de noviembre",
+            "credit": "CRHoy"
+          },
+          "tags": [
+            "asamblea"
+          ],
+          "source": {
+            "name": "CRHoy",
+            "url": "https://crhoy.com/nacionales/ciudad-gobierno-necesitara-38-votos-para-su-aprobacion-en-el-congreso/",
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "israel-plazo-eisenkot",
+      "category": "geopolitica",
+      "scope": "mundo",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "Knesset building Jerusalem",
+      "title": "Israel: el plazo de Eisenkot para formar gobierno vence el domingo",
+      "synopsis": "A Eisenkot le faltan 13 escaños para los 61, rechazó la rotación que ofreció Netanyahu y no pedirá prórroga. Propone un gobierno de emergencia que podría pasar con abstenciones de Judaísmo Unido de la Torá. Hay que vigilar la decisión de los rabinos y el aviso al presidente antes de la medianoche del domingo.",
+      "image": {
+        "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/reuters_6b1444fa-1796490490.jpg?resize=1200%2C675",
+        "color": "https://www.aljazeera.com/wp-content/uploads/2026/12/reuters_6b1444fa-1796490490.jpg?resize=1200%2C675",
+        "alt": "Israel: el plazo de Eisenkot para formar gobierno vence el domingo",
+        "credit": "Al Jazeera"
+      },
+      "snippets": [
+        {
+          "id": "israel-plazo-eisenkot-escanos",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-12-05",
+          "headline": "53, 48 y 19 escaños",
+          "body": "El bloque de Netanyahu tiene 53 escaños, el de Eisenkot 48 y los partidos árabes 19; se necesitan 61.",
+          "why": null,
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Knesset_Building_Jerusalem_Avney_Moreshet_c04a2732.jpg/1280px-Knesset_Building_Jerusalem_Avney_Moreshet_c04a2732.jpg",
+            "color": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Knesset_Building_Jerusalem_Avney_Moreshet_c04a2732.jpg/1280px-Knesset_Building_Jerusalem_Avney_Moreshet_c04a2732.jpg",
+            "alt": "53, 48 y 19 escaños",
+            "credit": "Archivo · Shlomo Spitzer (שלמה שפיצר) · Wikimedia Commons · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "israel",
+            "elecciones"
+          ],
+          "source": {
+            "name": "Al Jazeera",
+            "url": "https://www.aljazeera.com/news/2026/12/5/december-6-deadline-looms-for-israels-government-where-do-things-stand",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "israel-plazo-eisenkot-plan",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-12-05",
+          "headline": "Gobierno de emergencia nacional",
+          "body": "Basta con más votos a favor que en contra, así que las abstenciones ultraortodoxas podrían darle el paso.",
+          "why": null,
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Knesset_Building_Jerusalem_Avney_Moreshet_daca727e.jpg/1280px-Knesset_Building_Jerusalem_Avney_Moreshet_daca727e.jpg",
+            "color": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Knesset_Building_Jerusalem_Avney_Moreshet_daca727e.jpg/1280px-Knesset_Building_Jerusalem_Avney_Moreshet_daca727e.jpg",
+            "alt": "Gobierno de emergencia nacional",
+            "credit": "Archivo · Shlomo Spitzer (שלמה שפיצר) · Wikimedia Commons · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "eisenkot"
+          ],
+          "source": {
+            "name": "Al Jazeera",
+            "url": "https://www.aljazeera.com/news/2026/12/5/december-6-deadline-looms-for-israels-government-where-do-things-stand",
+            "lang": "en"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ucrania-negociacion-fecha",
+      "category": "geopolitica",
+      "scope": "mundo",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "Kyiv missile attack damage",
+      "title": "El Kremlin pide a Europa aclarar su posición antes de negociar",
+      "synopsis": "Moscú respondió que los europeos deben aclarar su posición antes de cambiar el formato de las negociaciones, mientras misiles rusos mataron a 2 personas en Kiev. Dieciocho Estados, ya con Alemania, quieren frenar la flota en la sombra rusa. Hay que vigilar si Moscú da una fecha.",
+      "image": {
+        "url": "https://live.staticflickr.com/65535/52503673180_0df2259b95_b.jpg",
+        "color": "https://live.staticflickr.com/65535/52503673180_0df2259b95_b.jpg",
+        "alt": "El Kremlin pide a Europa aclarar su posición antes de negociar",
+        "credit": "Archivo · President Of Ukraine · flickr · CC0",
+        "stock": true
+      },
+      "snippets": [
+        {
+          "id": "ucrania-negociacion-fecha-kremlin",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-12-05",
+          "headline": "Respuesta de Moscú",
+          "body": "El Kremlin dijo que Europa debe aclarar su posición antes de cualquier cambio de formato.",
+          "why": null,
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/Kyiv_State_Academy_of_Decorative-Applied_Arts_and_Design_after_Russian_attack%2C_2024-03-25_%2801%29.webp",
+            "color": "https://upload.wikimedia.org/wikipedia/commons/a/af/Kyiv_State_Academy_of_Decorative-Applied_Arts_and_Design_after_Russian_attack%2C_2024-03-25_%2801%29.webp",
+            "alt": "Respuesta de Moscú",
+            "credit": "Archivo · State Emergency Service of Ukraine · Wikimedia Commons · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "rusia",
+            "negociación"
+          ],
+          "source": {
+            "name": "Reuters",
+            "url": null,
+            "lang": "en"
+          }
+        },
+        {
+          "id": "ucrania-negociacion-fecha-kiev",
+          "kind": "event",
+          "importance": 1,
+          "published": "2026-12-05",
+          "headline": "2 muertos en Kiev",
+          "body": "Misiles balísticos rusos mataron a 2 personas e hirieron a 17.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/52503673230_d977a879e5_b.jpg",
+            "color": "https://live.staticflickr.com/65535/52503673230_d977a879e5_b.jpg",
+            "alt": "2 muertos en Kiev",
+            "credit": "Archivo · President Of Ukraine · flickr · CC0",
+            "stock": true
+          },
+          "tags": [
+            "kiev"
+          ],
+          "source": {
+            "name": "AP",
+            "url": null,
+            "lang": "en"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reko-diq-ataque-mina",
+      "category": "geopolitica",
+      "scope": "mundo",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "Balochistan copper mine desert",
+      "title": "Separatistas atacan la mina de cobre Reko Diq en Pakistán",
+      "synopsis": "El ataque al proyecto de Barrick dejó 8 muertos y decenas de rehenes, entre ellos dos australianos. Ocurre con el cobre en su nivel más bajo en más de un año, un insumo clave en cable y tubería. Hay que vigilar la suerte de los rehenes y si Barrick suspende obras.",
+      "image": {
+        "url": "https://live.staticflickr.com/3224/3152951160_f905e77083_b.jpg",
+        "color": "https://live.staticflickr.com/3224/3152951160_f905e77083_b.jpg",
+        "alt": "Separatistas atacan la mina de cobre Reko Diq en Pakistán",
+        "credit": "Archivo · Uncle Kick-Kick · flickr · CC BY-SA",
+        "stock": true
+      },
+      "snippets": [
+        {
+          "id": "reko-diq-ataque-mina-victimas",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-12-05",
+          "headline": "8 muertos y rehenes",
+          "body": "Murieron 3 extranjeros y 5 civiles pakistaníes; el Frente de Liberación de Baluchistán se atribuyó el ataque.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/51299500405_e099a81c07_b.jpg",
+            "color": "https://live.staticflickr.com/65535/51299500405_e099a81c07_b.jpg",
+            "alt": "8 muertos y rehenes",
+            "credit": "Archivo · Orange County Archives · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "pakistán",
+            "barrick"
+          ],
+          "source": {
+            "name": "CBC",
+            "url": "https://www.cbc.ca/news/world/pakistan-balochistan-mine-attack-barrick-9.7449456",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "reko-diq-ataque-mina-cobre",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-05",
+          "headline": "Cobre en mínimos",
+          "body": "El cobre y el oro tocaron por momentos su nivel más bajo en más de un año.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/1950/44451282134_fe8818a912_b.jpg",
+            "color": "https://live.staticflickr.com/1950/44451282134_fe8818a912_b.jpg",
+            "alt": "Cobre en mínimos",
+            "credit": "Archivo · Astro_Alex · flickr · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "cobre"
+          ],
+          "source": {
+            "name": "Handelsblatt",
+            "url": null,
+            "lang": "de"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sarov-explosion-nuclear",
+      "category": "geopolitica",
+      "scope": "mundo",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "Russian nuclear facility Sarov",
+      "title": "Explosión en Sarov, el principal centro nuclear de Rusia",
+      "synopsis": "Cinco trabajadores murieron al detonar una carga de pólvora en un taller de munición convencional. Las autoridades niegan fuga radiactiva, pero el OIEA pidió información y Berlín lo calificó de «muy preocupante». Hay que vigilar la respuesta rusa al OIEA.",
+      "image": {
+        "url": "https://live.staticflickr.com/1948/31038106488_0839df25ec_b.jpg",
+        "color": "https://live.staticflickr.com/1948/31038106488_0839df25ec_b.jpg",
+        "alt": "Explosión en Sarov, el principal centro nuclear de Rusia",
+        "credit": "Archivo · The White House · flickr · dominio público",
+        "stock": true
+      },
+      "snippets": [
+        {
+          "id": "sarov-explosion-nuclear-muertos",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-12-04",
+          "headline": "5 muertos",
+          "body": "La explosión ocurrió en un taller de munición convencional; no hubo fuga radiactiva, según las autoridades.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/1915/31075896868_6ed62c62ff_b.jpg",
+            "color": "https://live.staticflickr.com/1915/31075896868_6ed62c62ff_b.jpg",
+            "alt": "5 muertos",
+            "credit": "Archivo · The White House · flickr · dominio público",
+            "stock": true
+          },
+          "tags": [
+            "rusia",
+            "nuclear"
+          ],
+          "source": {
+            "name": "CBC",
+            "url": null,
+            "lang": "en"
+          }
+        },
+        {
+          "id": "sarov-explosion-nuclear-oiea",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-04",
+          "headline": "El OIEA pide información",
+          "body": "El OIEA solicitó datos y la cancillería alemana lo calificó de «muy preocupante».",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/1941/44912226041_ffb7412e0d_b.jpg",
+            "color": "https://live.staticflickr.com/1941/44912226041_ffb7412e0d_b.jpg",
+            "alt": "El OIEA pide información",
+            "credit": "Archivo · The White House · flickr · dominio público",
+            "stock": true
+          },
+          "tags": [
+            "oiea"
+          ],
+          "source": {
+            "name": "Washington Post",
+            "url": null,
+            "lang": "en"
+          }
+        }
+      ]
+    },
+    {
+      "id": "afd-sajonia-anhalt",
+      "category": "geopolitica",
+      "scope": "mundo",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "Magdeburg state parliament building",
+      "title": "La AfD busca su primer jefe de gobierno regional en Alemania",
+      "synopsis": "La AfD quiere elegir el martes a Ulrich Siegmund, de 36 años, como jefe de Sajonia-Anhalt. Sería la primera vez que el partido gobierna un estado alemán. Hay que vigilar la votación del martes.",
+      "image": {
+        "url": "https://live.staticflickr.com/7319/13571319903_021690894c_b.jpg",
+        "color": "https://live.staticflickr.com/7319/13571319903_021690894c_b.jpg",
+        "alt": "La AfD busca su primer jefe de gobierno regional en Alemania",
+        "credit": "Archivo · D-Stanley · flickr · CC BY",
+        "stock": true
+      },
+      "snippets": [
+        {
+          "id": "afd-sajonia-anhalt-voto",
+          "kind": "event",
+          "importance": 1,
+          "published": "2026-12-05",
+          "headline": "Votación el martes",
+          "body": "La AfD buscará elegir a Ulrich Siegmund como jefe del estado de Sajonia-Anhalt.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/5506/14243583912_c82a5c7aae_b.jpg",
+            "color": "https://live.staticflickr.com/5506/14243583912_c82a5c7aae_b.jpg",
+            "alt": "Votación el martes",
+            "credit": "Archivo · -Reji · flickr · CC BY-NC-ND",
+            "stock": true
+          },
+          "tags": [
+            "alemania",
+            "afd"
+          ],
+          "source": {
+            "name": "Reuters",
+            "url": null,
+            "lang": "en"
+          }
+        },
+        {
+          "id": "afd-sajonia-anhalt-candidato",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-05",
+          "headline": "Siegmund, 36 años",
+          "body": "Sería el primer jefe de gobierno regional de la AfD.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3718/11211744594_039e48c257_b.jpg",
+            "color": "https://live.staticflickr.com/3718/11211744594_039e48c257_b.jpg",
+            "alt": "Siegmund, 36 años",
+            "credit": "Archivo · Cost3l · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "siegmund"
+          ],
+          "source": {
+            "name": "Reuters",
+            "url": null,
+            "lang": "en"
+          }
+        }
+      ]
+    },
+    {
+      "id": "belgica-crisis-gobierno",
+      "category": "geopolitica",
+      "scope": "mundo",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "Brussels federal parliament Belgium",
+      "title": "El gobierno belga, al borde de la caída",
+      "synopsis": "El primer ministro Bart De Wever convocó a sus socios el lunes para evitar la caída de su gobierno. Bélgica alberga las instituciones de la UE. Hay que vigilar la reunión del lunes.",
+      "image": {
+        "url": "https://live.staticflickr.com/7066/6845525499_5eabf31a6c_b.jpg",
+        "color": "https://live.staticflickr.com/7066/6845525499_5eabf31a6c_b.jpg",
+        "alt": "El gobierno belga, al borde de la caída",
+        "credit": "Archivo · European Parliament · flickr · CC BY-NC-ND",
+        "stock": true
+      },
+      "snippets": [
+        {
+          "id": "belgica-crisis-gobierno-reunion",
+          "kind": "event",
+          "importance": 1,
+          "published": "2026-12-05",
+          "headline": "Reunión el lunes",
+          "body": "De Wever convocó a sus socios de coalición para evitar la ruptura.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7029/6845524991_ec0457cbd4_b.jpg",
+            "color": "https://live.staticflickr.com/7029/6845524991_ec0457cbd4_b.jpg",
+            "alt": "Reunión el lunes",
+            "credit": "Archivo · European Parliament · flickr · CC BY-NC-ND",
+            "stock": true
+          },
+          "tags": [
+            "bélgica"
+          ],
+          "source": {
+            "name": "Reuters",
+            "url": null,
+            "lang": "en"
+          }
+        },
+        {
+          "id": "belgica-crisis-gobierno-riesgo",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-05",
+          "headline": "Coalición en riesgo",
+          "body": "El gobierno belga está al borde de la caída.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8301/8000155758_65bbdb8a6c_b.jpg",
+            "color": "https://live.staticflickr.com/8301/8000155758_65bbdb8a6c_b.jpg",
+            "alt": "Coalición en riesgo",
+            "credit": "Archivo · European Parliament · flickr · CC BY-NC-ND",
+            "stock": true
+          },
+          "tags": [
+            "de wever"
+          ],
+          "source": {
+            "name": "Reuters",
+            "url": null,
+            "lang": "en"
+          }
+        }
+      ]
+    },
+    {
+      "id": "machado-caravana-venezuela",
+      "category": "geopolitica",
+      "scope": "mundo",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "Maria Corina Machado rally Venezuela",
+      "title": "Atacan con piedras la caravana de María Corina Machado",
+      "synopsis": "Lanzaron piedras y botellas a la caravana de la opositora venezolana en el occidente del país, sin heridos. La caravana siguió hacia un santuario en Portuguesa. Hay que vigilar si se repiten los ataques.",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/fb/24_June_2014_Maria_Corina_Machado_Movimiento_Estudiantil_shirt.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "color": "https://upload.wikimedia.org/wikipedia/commons/f/fb/24_June_2014_Maria_Corina_Machado_Movimiento_Estudiantil_shirt.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "alt": "Atacan con piedras la caravana de María Corina Machado",
+        "credit": "Archivo · Carlos Díaz · Wikimedia Commons · Attribution",
+        "stock": true
+      },
+      "snippets": [
+        {
+          "id": "machado-caravana-venezuela-ataque",
+          "kind": "event",
+          "importance": 1,
+          "published": "2026-12-05",
+          "headline": "Piedras y botellas",
+          "body": "La caravana fue atacada en el occidente de Venezuela; no hubo heridos, según un testigo de Reuters.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/227/523127878_70001fe178_b.jpg",
+            "color": "https://live.staticflickr.com/227/523127878_70001fe178_b.jpg",
+            "alt": "Piedras y botellas",
+            "credit": "Archivo · andresAzp · flickr · CC BY-ND",
+            "stock": true
+          },
+          "tags": [
+            "venezuela"
+          ],
+          "source": {
+            "name": "Reuters",
+            "url": null,
+            "lang": "en"
+          }
+        },
+        {
+          "id": "machado-caravana-venezuela-ruta",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-05",
+          "headline": "Rumbo a Portuguesa",
+          "body": "La caravana continuó hacia un santuario en el estado de Portuguesa.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/2601/3755006104_fb54b57562_b.jpg",
+            "color": "https://live.staticflickr.com/2601/3755006104_fb54b57562_b.jpg",
+            "alt": "Rumbo a Portuguesa",
+            "credit": "Archivo · L.C.Nøttaasen · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "machado"
+          ],
+          "source": {
+            "name": "Reuters",
+            "url": null,
+            "lang": "en"
+          }
+        }
+      ]
+    },
+    {
+      "id": "unicredit-commerzbank",
+      "category": "mundo",
+      "scope": "mundo",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "Commerzbank tower Frankfurt",
+      "title": "Commerzbank rechaza el pedido de UniCredit de renovar su consejo",
+      "synopsis": "Jens Weidmann, presidente del consejo de supervisión de Commerzbank, rechazó que todo el consejo renuncie como pide UniCredit. El banco italiano busca más control del alemán. Hay que vigilar el siguiente paso de UniCredit.",
+      "image": {
+        "url": "https://live.staticflickr.com/3606/3398593718_1c39e17a97_b.jpg",
+        "color": "https://live.staticflickr.com/3606/3398593718_1c39e17a97_b.jpg",
+        "alt": "Commerzbank rechaza el pedido de UniCredit de renovar su consejo",
+        "credit": "Archivo · bildesheim · flickr · CC BY",
+        "stock": true
+      },
+      "snippets": [
+        {
+          "id": "unicredit-commerzbank-rechazo",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-04",
+          "headline": "Weidmann dice no",
+          "body": "Weidmann rechazó la renuncia de todo el consejo de supervisión pedida por UniCredit.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8596/16410726866_0327b09f72_b.jpg",
+            "color": "https://live.staticflickr.com/8596/16410726866_0327b09f72_b.jpg",
+            "alt": "Weidmann dice no",
+            "credit": "Archivo · blumenbiene · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "commerzbank",
+            "unicredit"
+          ],
+          "source": {
+            "name": "Reuters",
+            "url": null,
+            "lang": "en"
+          }
+        },
+        {
+          "id": "unicredit-commerzbank-control",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-04",
+          "headline": "UniCredit busca más control",
+          "body": "El banco italiano presiona para ganar más control sobre Commerzbank.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/5470/8825301854_91c7128cd7_b.jpg",
+            "color": "https://live.staticflickr.com/5470/8825301854_91c7128cd7_b.jpg",
+            "alt": "UniCredit busca más control",
+            "credit": "Archivo · volker-kannacher · flickr · CC BY-ND",
+            "stock": true
+          },
+          "tags": [
+            "banca europea"
+          ],
+          "source": {
+            "name": "Handelsblatt",
+            "url": null,
+            "lang": "de"
+          }
+        }
+      ]
+    },
+    {
+      "id": "android-18-beta",
+      "category": "tecnologia",
+      "scope": "mundo",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "Google Pixel phone Android",
+      "title": "Sale la primera beta de Android 18 para los Pixel",
+      "synopsis": "Google empezó a distribuir la primera beta de Android 18 antes de lo esperado. Trae nuevos límites de memoria y herramientas de fotos. Hay que vigilar el calendario de la versión estable.",
+      "image": {
+        "url": "https://live.staticflickr.com/6062/6029364927_9383dc268d_b.jpg",
+        "color": "https://live.staticflickr.com/6062/6029364927_9383dc268d_b.jpg",
+        "alt": "Sale la primera beta de Android 18 para los Pixel",
+        "credit": "Archivo · justusbluemer · flickr · CC BY",
+        "stock": true
+      },
+      "snippets": [
+        {
+          "id": "android-18-beta-lanzamiento",
+          "kind": "event",
+          "importance": 1,
+          "published": "2026-12-05",
+          "headline": "Beta antes de lo previsto",
+          "body": "La primera beta de Android 18 llega a los teléfonos Pixel.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/5239/6953872372_0de5832ab6_b.jpg",
+            "color": "https://live.staticflickr.com/5239/6953872372_0de5832ab6_b.jpg",
+            "alt": "Beta antes de lo previsto",
+            "credit": "Archivo · IncrediblyNuming · flickr · CC BY-NC-SA",
+            "stock": true
+          },
+          "tags": [
+            "android",
+            "google"
+          ],
+          "source": {
+            "name": "The Verge",
+            "url": null,
+            "lang": "en"
+          }
+        },
+        {
+          "id": "android-18-beta-novedades",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-05",
+          "headline": "Memoria y fotos",
+          "body": "Incluye nuevos límites de memoria y herramientas de fotos.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/6196/6029363903_0e9abdceab_b.jpg",
+            "color": "https://live.staticflickr.com/6196/6029363903_0e9abdceab_b.jpg",
+            "alt": "Memoria y fotos",
+            "credit": "Archivo · justusbluemer · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "pixel"
+          ],
+          "source": {
+            "name": "Android Police",
+            "url": null,
+            "lang": "en"
+          }
+        }
+      ]
+    },
+    {
+      "id": "guayana-zoologicos-humanos",
+      "category": "buenas",
+      "scope": "mundo",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "French Guiana indigenous ceremony",
+      "title": "Restos de seis indígenas exhibidos en París vuelven a la Guayana Francesa",
+      "synopsis": "Seis indígenas kali'na y arawak expuestos en «zoológicos humanos» de París regresaron a su tierra 134 años después. Macron recibió a la delegación el 3 de diciembre y los restos fueron sepultados en su territorio ancestral. Es un paso en la reparación de la historia colonial francesa.",
+      "image": {
+        "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/reuters_6b12973b-1796380475.jpg?resize=1920%2C1440",
+        "color": "https://www.aljazeera.com/wp-content/uploads/2026/12/reuters_6b12973b-1796380475.jpg?resize=1920%2C1440",
+        "alt": "Restos de seis indígenas exhibidos en París vuelven a la Guayana Francesa",
+        "credit": "Al Jazeera"
+      },
+      "snippets": [
+        {
+          "id": "guayana-zoologicos-humanos-macron",
+          "kind": "event",
+          "importance": 1,
+          "published": "2026-12-04",
+          "headline": "Macron recibe a la delegación",
+          "body": "La delegación, encabezada por la asociación de Corinne Toka-Devilliers, fue recibida el 3 de diciembre.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8501/8392004050_aefaf380f3_b.jpg",
+            "color": "https://live.staticflickr.com/8501/8392004050_aefaf380f3_b.jpg",
+            "alt": "Macron recibe a la delegación",
+            "credit": "Archivo · ILO in Asia and the Pacific · flickr · CC BY-NC-ND",
+            "stock": true
+          },
+          "tags": [
+            "francia",
+            "restitución"
+          ],
+          "source": {
+            "name": "Al Jazeera",
+            "url": "https://www.aljazeera.com/news/2026/12/4/human-zoos-how-france-took-134-years-to-return-indigenous-people",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "guayana-zoologicos-humanos-sepultura",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-05",
+          "headline": "Sepultados en su tierra",
+          "body": "Los restos fueron sepultados en su tierra ancestral.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8053/8390920495_3745a6fce5_b.jpg",
+            "color": "https://live.staticflickr.com/8053/8390920495_3745a6fce5_b.jpg",
+            "alt": "Sepultados en su tierra",
+            "credit": "Archivo · ILO in Asia and the Pacific · flickr · CC BY-NC-ND",
+            "stock": true
+          },
+          "tags": [
+            "indígenas"
+          ],
+          "source": {
+            "name": "AP",
+            "url": null,
+            "lang": "en"
+          }
+        }
+      ]
+    }
+  ]
+}

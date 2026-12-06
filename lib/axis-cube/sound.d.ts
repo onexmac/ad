@@ -6,6 +6,8 @@ export interface AxisSound {
   ready(waitForTouch?: boolean): void;
   /** Whether the audio's clock moves: a sound made now is heard now. */
   ticking(): boolean;
+  /** What Rush Mode's music and stings play through: the context once there is one, the two buses, the clock. */
+  rushKit(): import('./rush-sound').RushKit;
   select(): void;
   pick(puzzle?: string): void;
   drop(): void;
@@ -45,7 +47,8 @@ export interface AxisSound {
   isMuted(): boolean;
   /** The music's level and the sounds', each 0..1 of what they are made at. */
   levels(music: number, sfx: number): void;
-  wobble(on: boolean): void;
+  /** The scramble or the solve: on, off. chip: Rush's version, as an old machine plays it, and quieter. */
+  wobble(on: boolean, chip?: boolean): void;
   quiet(): void;
   dispose(): void;
 }

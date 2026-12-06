@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { GATE_SCRIPT } from "@/lib/axis-cube/gate";
 import "./globals.css";
+import "./rush.css";
 
 export const metadata: Metadata = {
   title: "The Cubes",
