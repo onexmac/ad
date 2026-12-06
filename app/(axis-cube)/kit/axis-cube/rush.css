@@ -26,7 +26,7 @@
   --rush-blue: #36c4ff; --rush-blue-ink: #02101c; --rush-blue-panel: rgba(2, 12, 26, 0.92);
   --rush-volt: #f2ff1f; --rush-volt-ink: #141400; --rush-volt-panel: rgba(18, 18, 0, 0.92);
   /* and red, in flames, for the last (the flames: white at the heart, then yellow, red at the edge) */
-  --rush-fire: #ff3b1f; --rush-fire-ink: #1a0300; --rush-fire-panel: rgba(28, 4, 0, 0.92); --rush-fire-y: #ffd23a;
+  --rush-fire: #ff3b1f; --rush-fire-ink: #1a0300; --rush-fire-panel: rgba(28, 4, 0, 0.92); --rush-fire-y: #ffd23a; --rush-fire-o: #ff8a1a;
   /* and chrome from 26 on, silver that shines and glows (an 80s chrome logo: bright on top, a dark horizon across the
      middle, a light reflection under it, and star glints on its edges) */
   --rush-chrome: #d4dbe6; --rush-chrome-ink: #0e121c; --rush-chrome-panel: rgba(8, 10, 18, 0.92);
@@ -203,13 +203,18 @@
 .rush-root.rush-volt .rush-panel-r > .rush-ring { animation-delay: -0.9s; }
 .rush-root.rush-volt.rush-hot .rush-panel-r > .rush-ring { animation: none; }
 @keyframes rush-crackle { 0%, 40%, 44%, 71%, 100% { background: var(--rush-volt); } 41%, 43%, 72% { background: var(--rush-white); } }
-/* the fire stages' red (21 to 25): the panels' rings burn, red flaring yellow now and then, and rush-ui.js lights flames on
-   their top edges */
+/* the fire stages' red (21 to 25): the panels' rings burn as a gas flame does (Marcos, 6 Dec: "The red borders of the
+   fire ui should have white yellow at the bottom and waving like fire gas"): white at the bottom, then yellow, a line
+   of orange, red to the top, the yellow's edge a row of tongues in pixels drifting one way and the white's another, a
+   pixel a step, so up the sides the colours rise and fall and along the bottom the white flickers. The tongues are
+   drawn by rush-ui.js from these tokens (--rush-gas-w, --rush-gas-y), which also lights flames on the top edges. */
 .rush-root.rush-fire { --rush-green: var(--rush-fire); --rush-green-ink: var(--rush-fire-ink); --rush-panel: var(--rush-fire-panel); }
-.rush-root.rush-fire .rush-panel > .rush-ring { animation: rush-burn 0.9s steps(1, end) infinite; }
-.rush-root.rush-fire .rush-panel-r > .rush-ring { animation-delay: -0.45s; }
-.rush-root.rush-fire.rush-hot .rush-panel-r > .rush-ring { animation: none; }
-@keyframes rush-burn { 0%, 30%, 38%, 62%, 100% { background: var(--rush-fire); } 31%, 37%, 63%, 70% { background: var(--rush-fire-y); } }
+.rush-root.rush-fire .rush-panel > .rush-ring {
+  background: var(--rush-gas-w, none) 0 100% / 52px 96px repeat-x, var(--rush-gas-y, none) 0 100% / 48px 96px repeat-x, var(--rush-fire);
+  animation: rush-gas 10.9s steps(156, end) infinite;
+}
+.rush-root.rush-fire .rush-panel-r > .rush-ring { animation-delay: -5.3s; }
+@keyframes rush-gas { from { background-position: 0 100%, 0 100%; } to { background-position: -624px 100%, 624px 100%; } }   /* 13 white tiles one way, 12 yellow the other, a pixel a step */
 .rush-flame { position: absolute; width: 4px; height: 4px; pointer-events: none; }
 /* chrome, the last ones: the rings silver with their own horizon, a white glint stepping across them now and then, a
    checker of silver round them for a glow that breathes; the big words in chrome; rush-ui.js twinkles star glints on
