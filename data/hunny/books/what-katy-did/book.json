@@ -1,0 +1,39 @@
+{
+  "order": 12,
+  "author": "Susan Coolidge",
+  "year": "1872",
+  "publisher": "Roberts Brothers",
+  "place": "Boston",
+  "cover": {
+    "cloth": "teal",
+    "foil": "gold",
+    "art": {
+      "src": "cover",
+      "w": 612,
+      "h": 566
+    }
+  },
+  "editions": {
+    "en": {
+      "title": "What Katy Did",
+      "subtitle": "With Illustrations by Addie Ledyard",
+      "titles": {
+        "TO FIVE.": "To Five"
+      },
+      "note": "Addie Ledyard's drawings are from the Roberts Brothers edition (1873 printing); the katydid on the cover is the gilt stamp from that edition's cloth.",
+      "source": "Project Gutenberg #8994, checked word by word against the Roberts Brothers printing of 1873 (Internet Archive whatkatydidstory00cooliala) and corrected to it where the two differ.",
+      "rights": "Public domain in the United States (published 1872)."
+    },
+    "es": {
+      "title": "Lo que hizo Katy",
+      "subtitle": "Dibujos de Addie Ledyard",
+      "place": "Boston",
+      "titles": {
+        "A CINCO.": "A cinco"
+      },
+      "note": "Los dibujos de Addie Ledyard son de la edición de Roberts Brothers (impresión de 1873); el insecto de la tapa (un katydid) es el sello dorado de la tela de esa edición.",
+      "source": "Translated for this app from the English edition here, paragraph for paragraph.",
+      "rights": "Ours: a new translation of a public-domain text."
+    }
+  }
+}

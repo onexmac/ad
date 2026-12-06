@@ -143,6 +143,16 @@ It cuts the picture to its ink, brings its long side down to 2000 px and prints 
 ]
 ```
 
+A tonal plate (a halftone or a painting, whose paper is part of the picture) would stand on the page as a hard
+block of another paper's colour. Fade its edges out instead, so it melts into whatever the page is (Marcos, 6 Dec:
+"let's gradient out the borders"):
+
+```
+node scripts/hunny/feather.mjs public/kit/hunny/img/<id>/plate.webp      in place, after ink.mjs
+```
+
+Line drawings need nothing: their paper is already gone. Anne of Green Gables' plates are the worked case.
+
 `unit` is the unit's id (`note` for a capitals unit that opens the book, `c1`… for chapters, in order:
 `node scripts/hunny/check.mjs <id>` lists them, each with its number of text blocks); `at` is the text block the
 picture comes before, counted from 0 (`0`: the chapter's head, `9999`: its end).

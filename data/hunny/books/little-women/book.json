@@ -1,0 +1,33 @@
+{
+  "order": 16,
+  "author": "Louisa May Alcott",
+  "year": "1868",
+  "publisher": "Roberts Brothers",
+  "place": "Boston",
+  "cover": {
+    "cloth": "crimson",
+    "foil": "gold",
+    "art": {
+      "src": "cover",
+      "w": 475,
+      "h": 407
+    }
+  },
+  "editions": {
+    "en": {
+      "title": "Little Women",
+      "subtitle": "Illustrated by Frank T. Merrill",
+      "note": "The text of the illustrated edition of 1880, as Alcott revised it, with Merrill's drawings; that edition first set the two parts in one volume. The Preface is the first edition's.",
+      "source": "Project Gutenberg #37106 (the Little, Brown printing of the 1880 Roberts Brothers edition with Frank T. Merrill's drawings: Part First, chapters I–XXIII); the Preface from the first edition (Roberts Brothers, 1868; Internet Archive littlewomenormeg01alco). Drawings: Internet Archive littlewomenormeg00alco2 (the same edition).",
+      "rights": "Public domain in the United States (text published 1868, revised 1880; drawings published 1880)."
+    },
+    "es": {
+      "title": "Mujercitas",
+      "subtitle": "Ilustraciones de Frank T. Merrill",
+      "place": "Boston",
+      "note": "Los dibujos de Merrill son de la edición ilustrada de 1880, la primera que reunió las dos partes en un tomo.",
+      "source": "Translated for this app from the English edition here, paragraph for paragraph.",
+      "rights": "Ours: a new translation of a public-domain text."
+    }
+  }
+}
