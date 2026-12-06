@@ -23,7 +23,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { Brief, Edition, store, tidy } from "./schema.mjs";
 import { shareImage } from "../noticss/shots.mjs";
-import { checkVideo } from "./video.mjs";
+import { checkVideo, parseYouTube } from "./video.mjs";
 import { channelTrailers, isReel } from "./channels.mjs";
 import { readerTaste } from "./reader.mjs";
 
@@ -132,9 +132,12 @@ async function attachShots(entries) {
 /**
  * Each entry's video, checked against YouTube: a URL becomes what YouTube says
  * it is (id, video or Short, title, channel, a still), or is dropped. An entry
- * with a video and no photo takes the video's still as its picture.
+ * with a video and no photo takes the video's still as its picture. An entry
+ * sourced from a YouTube page has that page's video.
  */
-async function attachVideos(entries) {
+async function attachVideos(list) {
+  // A story whose source page is the video itself carries that video.
+  const entries = list.map((e) => (e.video == null && e.url && parseYouTube(e.url) ? { ...e, video: e.url } : e));
   const urls = [...new Set(entries.map((e) => e.video).filter((v) => typeof v === "string"))];
   const checked = new Map(await Promise.all(urls.map(async (u) => [u, await checkVideo(u)])));
   let kept = 0;

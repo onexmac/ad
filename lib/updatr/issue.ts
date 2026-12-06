@@ -13,7 +13,10 @@ import { daysFrom } from "./format";
  *
  * Trailers is an index too: every story with a video, shown by the video's
  * still (another picture than its own, so nothing repeats). A story whose
- * only picture is that still is shown there and nowhere else.
+ * only picture is that still is shown there and nowhere else. The week's
+ * trailers from the channels (`reels`: IGN, Xbox, Nintendo, PlayStation, each
+ * trailer once; scripts/updatr/channels.mjs) are shown there too and only
+ * there: they are not stories, so they sit outside the two halves.
  */
 export type Issue = {
   cover?: Item;
@@ -39,13 +42,21 @@ export type Issue = {
 
 const byNewest = (a: Item, b: Item) => (b.date ?? "").localeCompare(a.date ?? "");
 const MAX_BRIEFS = 4;
-const MAX_TRAILERS = 6;
+const MAX_TRAILERS = 12;
+/** How many of those are the channels' (the week keeps as many: TRAILERS, scripts/updatr/channels.mjs). */
+const MAX_REELS = 8;
+
+/** A trailer from one of the channels, not a story. */
+export const isReel = (i: Item) => i.reel === true;
 
 /** The picture a story is shown by on the Trailers page: its video's still, else its own. */
 export const stillOf = (i: Item) => i.video?.thumb ?? i.image;
 
-/** `reserved`: pictures already on the page elsewhere (the posters at the top), so no entry repeats one. */
-export function buildIssue(items: Item[], franchises: Franchise[], reserved: string[] = []): Issue {
+/**
+ * `reserved`: pictures already on the page elsewhere (the posters at the top), so no entry repeats one.
+ * `reels`: the channels' trailers of the week, for the Trailers pages only.
+ */
+export function buildIssue(items: Item[], franchises: Franchise[], reserved: string[] = [], reels: Item[] = []): Issue {
   const all = [...items].sort(byNewest);
   const pool = all;
   const used = new Set<string>();
@@ -120,16 +131,19 @@ export function buildIssue(items: Item[], franchises: Franchise[], reserved: str
   );
 
   // Trailers: every story with a video and a still to show it by, the week's
-  // own first. The still is a picture on the page, so it counts as shown; a
-  // story with no other picture is taken here, so it never repeats it.
+  // own first, then the channels' trailers, then the other half's stories.
+  // The still is a picture on the page, so it counts as shown; a story with no
+  // other picture is taken here, so it never repeats it.
   const trailers: Item[] = [];
-  for (const i of [...pool.filter((x) => !!x.video && !x.suggested), ...pool.filter((x) => !!x.video && !!x.suggested)]) {
+  const carried = new Set(pool.map((x) => x.video?.id).filter(Boolean));
+  const fromChannels = reels.filter((x) => !!x.video && !carried.has(x.video.id)).slice(0, MAX_REELS);
+  for (const i of [...pool.filter((x) => !!x.video && !x.suggested), ...fromChannels, ...pool.filter((x) => !!x.video && !!x.suggested)]) {
     if (trailers.length >= MAX_TRAILERS) break;
     const still = stillOf(i);
     if (i.mock || !still || shown.has(still)) continue;
     trailers.push(i);
     shown.add(still);
-    if (!used.has(i.id) && (!i.image || i.image === still)) take(i);
+    if (!isReel(i) && !used.has(i.id) && (!i.image || i.image === still)) take(i);
   }
 
   // Pair: a skin and a character, from different franchises when possible.

@@ -34,11 +34,11 @@ const DATA = path.join(ROOT, "data/updatr");
 export const CHANNELS = JSON.parse(fs.readFileSync(path.join(DATA, "channels.json"), "utf8"));
 const FRANCHISES = JSON.parse(fs.readFileSync(path.join(DATA, "franchises.json"), "utf8"));
 
-/** How many trailers a week keeps: they never push the research's stories out of the pool. */
-export const TRAILERS = 12;
+/** How many trailers a week keeps: what the Trailers pages show (MAX_REELS, lib/updatr/issue.ts). They are counted apart from the research's stories. */
+export const TRAILERS = 8;
 /** A trailer on one channel only is carried once this many have watched it; one on several always is. */
 const BAR = 100_000;
-/** From here a trailer on one channel counts as a big one (importance 2, as one on several does). */
+/** From here a trailer is a big one (importance 3; one on several channels is 2, the rest 1): the week keeps the big ones longest. */
 const BIG = 500_000;
 /** Uploads of one trailer land within days of each other. */
 const WITHIN = 72 * 3600 * 1000;
@@ -46,8 +46,8 @@ const HOUR = 3600 * 1000;
 /** Costa Rica runs on UTC-6 all year. */
 const CR = 6 * HOUR;
 
-/** Trailer ids start with this: the edition tells them from the research's stories by it. */
-export const isReel = (e) => e.id.startsWith("trl-");
+/** A channel's trailer, not a story of the research (its id starts with trl-). */
+export const isReel = (e) => e.reel === true;
 
 /* ---------- reading a feed ---------- */
 
@@ -175,13 +175,14 @@ const slug = (s) => s.replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(
 const crDay = (ms) => new Date(ms - CR).toISOString().slice(0, 10);
 const list = (names) => (names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`);
 
-/** The upload's title without the channel's dressing. */
+/** The upload's title without the channel's dressing, its parts joined one way (a channel uses bars, another hyphens). */
 export function cleanTitle(title) {
   let t = title;
   for (const tail of TAILS) t = t.replace(tail, "");
   return t
     .replace(/[™®©]/g, "")
     .replace(/\bOfficial\s+/g, "")
+    .replace(/\s+(\||-|–|—)\s+/g, " – ")
     .replace(/\s+/g, " ")
     .trim()
     .slice(0, 140);
@@ -296,6 +297,8 @@ export async function channelTrailers({ date, days, kept = [], stories = [], rea
   const ids = new Set([...kept, ...stories].map((e) => e.id));
   const out = [];
   const told = new Set();
+  /** How many have watched each trailer (its most watched upload): what ranks them when the week has too many. */
+  const heat = new Map();
   /** How many of the week's trailers each channel shows. */
   const shown = new Map();
   const count = (channel) => shown.set(channel, (shown.get(channel) ?? 0) + 1);
@@ -313,7 +316,7 @@ export async function channelTrailers({ date, days, kept = [], stories = [], rea
     }
     const views = Math.max(...real.map((m) => m.views));
     const channels = new Set(real.map((m) => m.channel)).size;
-    const big = channels > 1 || views >= BIG;
+    const weight = views >= BIG ? 3 : channels > 1 ? 2 : 1;
     if (mine.length) {
       // In the week already: its upload stays; who else has it may have grown.
       const { kept: was, channel, by } = mine[0];
@@ -321,16 +324,17 @@ export async function channelTrailers({ date, days, kept = [], stories = [], rea
       const before = was.dek.match(/the same one is on (.+)\.$/)?.[1].split(/, | and /) ?? [];
       const with_ = [...new Set([...before, ...others(real, channel)])];
       count(channel);
+      heat.set(was.id, views);
       out.push({
         ...was,
-        importance: Math.max(was.importance ?? 1, big ? 2 : 1),
+        importance: Math.max(was.importance ?? 1, weight),
         dek: dekOf(by, with_),
         body: [...was.body.slice(0, -1), credit(by, with_, was.body.length > 1)],
       });
       continue;
     }
     if (!real.some((m) => saysTrailer(m.title)) || (channels < 2 && views < BAR)) continue;
-    news.push({ real, big, first: Math.min(...real.map((m) => m.at)) });
+    news.push({ real, weight, views, first: Math.min(...real.map((m) => m.at)) });
   }
   // Kept trailers the feeds no longer reach stay as they are.
   for (const e of kept) {
@@ -341,8 +345,7 @@ export async function channelTrailers({ date, days, kept = [], stories = [], rea
   }
 
   // The new ones in the order they went up, each from the channel shown least so far.
-  let fresh = 0;
-  for (const { real, big, first } of news.sort((a, b) => a.first - b.first)) {
+  for (const { real, weight, views, first } of news.sort((a, b) => a.first - b.first)) {
     const shortest = [...real].sort((a, b) => a.key.length - b.key.length)[0];
     const base = `trl-${slug(shortest.key.join("-")) || shortest.vid.toLowerCase()}`;
     let id = base;
@@ -368,7 +371,7 @@ export async function channelTrailers({ date, days, kept = [], stories = [], rea
       franchise: franchiseOf(pick.title),
       kind: "game",
       status: "out",
-      importance: big ? 2 : 1,
+      importance: weight,
       title: cleanTitle(pick.title),
       dek: dekOf(pick.by, with_),
       body: [...words, credit(pick.by, with_, words.length > 0)],
@@ -377,16 +380,23 @@ export async function channelTrailers({ date, days, kept = [], stories = [], rea
       source: pick.by,
       url: `https://www.youtube.com/watch?v=${pick.vid}`,
       video,
+      reel: true,
     };
     if (video.thumb) entry.image = video.thumb;
-    fresh++;
+    heat.set(id, views);
     out.push(entry);
   }
 
-  // The big ones first, then the newest; the id settles the rest, so a run with nothing new writes the same file.
-  const week = out
-    .sort((a, b) => (b.importance ?? 1) - (a.importance ?? 1) || (b.date ?? "").localeCompare(a.date ?? "") || a.id.localeCompare(b.id))
-    .slice(0, TRAILERS);
+  // When the week has more than it shows: every channel keeps its best, then
+  // the big ones and the most watched fill the rest. Stored newest first.
+  const best = [...out].sort(
+    (a, b) => (b.importance ?? 1) - (a.importance ?? 1) || (heat.get(b.id) ?? 0) - (heat.get(a.id) ?? 0) || (b.date ?? "").localeCompare(a.date ?? "") || a.id.localeCompare(b.id),
+  );
+  const firsts = CHANNELS.map((c) => best.find((e) => e.source === c.name)).filter(Boolean);
+  const keep = new Set([...firsts, ...best.filter((e) => !firsts.includes(e))].slice(0, TRAILERS).map((e) => e.id));
+  const week = out.filter((e) => keep.has(e.id)).sort((a, b) => (b.date ?? "").localeCompare(a.date ?? "") || a.id.localeCompare(b.id));
+  const before = new Set(kept.map((e) => e.id));
+  const fresh = week.filter((e) => !before.has(e.id)).length;
   const shared = week.filter((e) => / too; one upload/.test(e.body.at(-1) ?? "")).length;
   const from = CHANNELS.map((c) => `${c.name} ${week.filter((e) => e.source === c.name).length}`).join(", ");
   log(

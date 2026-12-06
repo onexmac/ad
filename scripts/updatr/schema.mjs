@@ -111,6 +111,8 @@ export const Stored = z.object({
     .object({ id: z.string(), kind: z.enum(["video", "short"]), title: z.string().optional(), by: z.string().optional(), thumb: z.string().optional() })
     .optional(),
   mock: z.boolean().optional(),
+  /** A trailer from one of the channels (channels.mjs), not a story of the research. */
+  reel: z.boolean().optional(),
 });
 
 /** The whole file. */

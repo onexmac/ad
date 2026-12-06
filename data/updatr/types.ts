@@ -47,6 +47,8 @@ export type Item = {
   video?: Video;
   /** True for placeholder entries invented for the prototype. */
   mock?: boolean;
+  /** A trailer from one of the channels (scripts/updatr/channels.mjs): on the Trailers pages, outside the two halves. */
+  reel?: boolean;
   /** 3 changes what the reader does this week, 2 worth knowing, 1 context. */
   importance?: number;
   tags?: string[];
