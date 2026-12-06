@@ -53,6 +53,14 @@
   /* the loop's sign (ADVANCE RE-ROLL!): a roadside motel's neons, each box its own tube on the same dark */
   --rush-neon-pink: #ff4fa0; --rush-neon-lime: #8dff3a; --rush-neon-orange: #ff9a1f; --rush-neon-cyan: #4ff0ff;
   --rush-neon-panel: rgba(8, 4, 14, 0.94);
+  /* the loop's badge, in the finer pixels (rush-badge.js reads these): the stripes' cream plate, ink and three bars
+     (each with its light and its shade), the stack's three colours on paper, the marquee's corrugated metal */
+  --rush-bd-cream: #f6ecd2; --rush-bd-cream-2: #e6d4a6; --rush-bd-ink: #1b1716; --rush-bd-ink-2: #3a302c; --rush-bd-paper: #fff6e8;
+  --rush-bd-red: #ee3524; --rush-bd-red-hi: #ff7350; --rush-bd-red-lo: #a01a12;
+  --rush-bd-orange: #f7871f; --rush-bd-orange-hi: #ffb455; --rush-bd-orange-lo: #b2560a;
+  --rush-bd-yellow: #fdb93a; --rush-bd-yellow-hi: #ffe286; --rush-bd-yellow-lo: #b97c0c;
+  --rush-bd-violet: #8f7bff; --rush-bd-magenta: #ff3fb4; --rush-bd-sun: #ffd21f;
+  --rush-bd-metal: #23466a; --rush-bd-metal-2: #0f2038; --rush-bd-rib: #3a6690;
 }
 
 /* The three faces, the app's own (public/kit/axis-cube), cut down to what Rush says. All OFL. */
@@ -524,6 +532,9 @@
 .rush-root .rush-sign .rush-nb .rush-w:not(.rush-hot) { --rush-b1: var(--nb-1); --rush-b2: var(--nb-2); --rush-b3: var(--nb-3); --rush-b4: var(--nb-4); --rush-sd: var(--nb-side); }
 .rush-nb-t { color: var(--nb); letter-spacing: 1px; }
 .rush-nb.rush-dark { filter: grayscale(1) brightness(0.32); }
+/* the badge's canvas (rush-badge.js): the whole card in pixels of two points */
+.rush-badge-at { position: absolute; inset: 0; }
+.rush-badge { position: absolute; left: 0; top: 0; image-rendering: pixelated; }
 .rush-nb.rush-lit { animation: rush-buzz-on 0.45s steps(1, end) both; }
 .rush-nb.rush-tired { animation: rush-tired 2.2s steps(1, end) infinite; }
 @keyframes rush-buzz-on { 0% { filter: grayscale(1) brightness(0.32); } 17% { filter: none; } 34% { filter: grayscale(1) brightness(0.32); } 50% { filter: brightness(1.6); } 67%, 100% { filter: none; } }
