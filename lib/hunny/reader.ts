@@ -24,7 +24,7 @@ import { paintPage, picturesReady, preloadPictures, warmPictures } from "./snap"
 import { covers } from "./cover";
 import type { Flight, Shelf3D } from "./book3d";
 import { BASE_MS, Faces, planOf, shown as sheetShown, type Master, type Plan } from "./sheets";
-import { ahead, hold, inHand, keepOnDevice, onlyDecoded, onlyOnDevice, text } from "./pictures";
+import { ahead, hold, inHand, keepOnDevice, onlyDecoded, onlyOnDevice, text, usePacks } from "./pictures";
 import { GRAIN, grainTile } from "./grain";
 
 /** `shelf`: the catalogue, the books' list and where each edition's two parts are fetched from (parts.ts); the page
@@ -38,7 +38,7 @@ import { GRAIN, grainTile } from "./grain";
 // `replay`: a lab's own start (eva01, eva02): a tap on the shelf away from any book lets the books on screen arrive
 // again. `slow`: eva01's bench: as they do, the network is acted out as a slow one, so an arrival is seen held while
 // a book's inside comes in (`inside`)
-export type HunnyData = { shelf: ShelfBook[]; base: string; fonts?: string; keep?: boolean; version?: string; changelog?: string; logUrl?: string; paceUrl?: string; bench?: boolean; start?: string; replay?: boolean; slow?: boolean; place?: Record<string, { u: string; i: number }> };
+export type HunnyData = { shelf: ShelfBook[]; base: string; fonts?: string; keep?: boolean; version?: string; changelog?: string; logUrl?: string; paceUrl?: string; bench?: boolean; start?: string; replay?: boolean; slow?: boolean; place?: Record<string, { u: string; i: number }>; packs?: Record<string, [string, number, number]> };
 
 type FaceId = "news" | "garamond" | "literata" | "inter";
 type ThemeId = "paper" | "hunny" | "wood" | "night";
@@ -344,6 +344,7 @@ function switcher(on: boolean, label: string, change: (on: boolean) => void, cls
 
 export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   const store = loadStore();
+  if (data.packs) usePacks(data.packs); // an artifact's drawings come packed (pictures.ts, "packed")
   // a lab's own start (eva01, eva02): a book with no place yet, or one still at its front, lies open where the thing
   // being checked shows, so its first opening passes its pages (Marcos, 5 Dec: "You didn't do the multiple page flip
   // when the book is halfway": the lab had kept no place past the front, and a book there opens at its start)
