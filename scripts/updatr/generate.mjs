@@ -21,7 +21,7 @@ const followed = FRANCHISES.filter((f) => f.id !== "radar");
 /** What the reader said in the app (scripts/updatr/reader.mjs), as a paragraph of the brief. */
 const TASTE = (taste) =>
   taste
-    ? `What this reader has said in the app, newest first.${taste.more.length ? `\nMore like these:\n${taste.more.map((t) => `- ${t}`).join("\n")}` : ""}${taste.less.length ? `\nLess like these:\n${taste.less.map((t) => `- ${t}`).join("\n")}` : ""}${taste.following.length ? `\nFollowing (they want to hear when these move):\n${taste.following.map((t) => `- ${t}`).join("\n")}` : ""}\nUse it to choose the WIDER NET (lean toward what they asked for more of, away from what they turned down, and still bring a few things outside it) and to judge what matters to them. It never removes or shortens news about a followed game.\n\n`
+    ? `What this reader has said in the app, newest first.${taste.more.length ? `\nMore like these:\n${taste.more.map((t) => `- ${t}`).join("\n")}` : ""}${taste.less.length ? `\nLess like these:\n${taste.less.map((t) => `- ${t}`).join("\n")}` : ""}${taste.following.length ? `\nFollowing (they want to hear when these move):\n${taste.following.map((t) => `- ${t}`).join("\n")}` : ""}\nUse it to choose the OTHER HALF (lean toward what they asked for more of, away from what they turned down, and still bring a few things outside it) and to judge what matters to them. It never removes or shortens news about a followed game.\n\n`
     : "";
 
 const RESEARCH = ({ date, label, days, known, bare = [], taste = null }) => `Today is ${date}. You are updating ${label} of Updatr, a magazine-style tracker for one reader. It follows these, each for something specific:
@@ -35,7 +35,7 @@ ${known.length ? `Already in the tracker (id, title, date):\n${known.map((k) => 
 
 ${bare.length ? `These stories are in the tracker without a picture (their page has none). For each, find up to three other pages about the same story (the official post, other outlets, the store or video page) that carry its key art or a screenshot:\n${bare.map((b) => `- [${b.id}] ${b.title} (${b.url})`).join("\n")}\n\n` : ""}For each followed GAME (not Film, Books or TV), its NEXT season or major update: its name and what it brings; whether its date is official (from the studio or publisher), an estimate (say whose) or not announced at all; the date, and the exact time it goes live with its time zone when a source gives it; and in a few words what is live now. Never estimate a date yourself: report another's estimate as one, or say it is not announced.
 
-${TASTE(taste)}Separately, a WIDER NET of 6 to 10 stories for suggestions: games, collabs and releases this reader would likely follow, given the list (live-service shooters, character-action and gacha action games, their collabs and outfits, game adaptations on screen). Each sourced the same way.
+${TASTE(taste)}Separately, the OTHER HALF of the issue: 8 to 14 stories of plain video games news, about as many as the stories above. The week in games at large, on any platform, beyond this reader's list: games announced or revealed, release dates set or moved, launches, major updates and expansions, showcases and trailers, big demos and betas. Different games and studios rather than several stories on one. Not film, TV or books, nothing about a followed game (that goes above), and no business news unless it changes a release. Each sourced the same way.
 
 Rules: only what the sources support; every story needs the URL of the page it comes from (a story without one is not published); never estimate a date; if a value is missing, say so. Separate fact from opinion. Return prose notes, organised by story. No JSON.`;
 
@@ -46,7 +46,7 @@ ${notes}
 
 Rules:
 - "items": 6 to 14 stories for the followed franchises. ONE ITEM IS ONE STORY.
-- "suggestions": 6 to 10 stories from the wider net, same format. None repeats an item. Use franchise "radar" when it is not one of the followed ones.
+- "suggestions": 8 to 14 stories of plain video games news from the other half, about as many as the items, same format. None repeats an item. Use franchise "radar" when it is not one of the followed ones.
 - "id": short, lowercase, hyphenated, prefixed with the franchise's code in lowercase (for example "tf-season-9", "zzz-2-5-agents").${known.length ? ` If a story continues one already in the tracker, use exactly its id: ${known.map((k) => k.id).join(", ")}.` : ""}
 - "franchise": one of ${FRANCHISES.map((f) => f.id).join(", ")}.
 - "kind": one of ${KINDS.join(", ")}.

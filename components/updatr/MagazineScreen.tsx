@@ -26,7 +26,7 @@ import { hyperionPages } from "./looks/hyperion";
 import { spinePages } from "./looks/spine";
 import type { NextUp } from "@/data/updatr/types";
 import { catalog, fetchLatest, LATEST_URL, newer, type Edition } from "@/lib/updatr/editions";
-import { markSeen, nudge, pickSuggestions, useFrozenTaste } from "@/lib/updatr/taste";
+import { BEYOND, markSeen, nudge, pickSuggestions, useFrozenTaste } from "@/lib/updatr/taste";
 import { Editions, EditionsReadout } from "./Editions";
 import { Watching } from "./Watching";
 import { Arrow } from "./Arrow";
@@ -270,15 +270,19 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
   const latest = newest.week;
   const weeks = useMemo(() => new Map(eds.filter((e) => e.year === newest.year).map((e) => [e.week, e])), [eds, newest.year]);
 
-  // About a third of the issue is the reader's taste: picked from this week's
-  // suggestion pool and earlier weeks, frozen for the visit so a like never
+  // Half of the issue is what the reader follows; the other half is plain
+  // video games news, picked by their taste from this week's pool and earlier weeks, frozen for the visit so a like never
   // reshuffles the page under the finger (it counts from the next visit).
   const taste = useFrozenTaste(`${ed.year}-${ed.week}-${ed.updatedAt}`);
   const suggested = useMemo(() => {
     const older = eds.filter((e) => e.year * 100 + e.week < ed.year * 100 + ed.week).slice(0, 6);
+    // The other half is plain video games: what the research brought from
+    // beyond the list (the radar), this week's and earlier weeks' still to
+    // come. An earlier week's entry on a followed game is not part of it.
+    const beyond = (list: Item[]) => list.filter((i) => i.franchise === BEYOND);
     return pickSuggestions(
       ed.items,
-      [{ items: ed.suggestions, age: 0 }, ...older.map((e, i) => ({ items: [...e.items, ...e.suggestions], week: e.week, age: i + 1 }))],
+      [{ items: beyond(ed.suggestions), age: 0 }, ...older.map((e, i) => ({ items: beyond(e.suggestions), week: e.week, age: i + 1 }))],
       taste,
     );
   }, [eds, ed, taste]);

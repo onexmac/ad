@@ -29,8 +29,8 @@ const DATA = path.join(ROOT, "data/updatr");
 const LATEST = path.join(ROOT, "public/kit/updatr/latest.json");
 /** How many weekly editions the app carries. */
 const KEEP = 12;
-/** How many suggestions a week keeps (newest first). */
-const POOL = 16;
+/** How many suggestions a week keeps (newest first): enough for half an issue. */
+const POOL = 28;
 
 const arg = (name) => {
   const i = process.argv.indexOf(`--${name}`);

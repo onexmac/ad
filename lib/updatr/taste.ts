@@ -335,13 +335,19 @@ export function useFrozenTaste(key: string): FrozenTaste | null {
 
 /* ---------- suggestions ---------- */
 
-/** The share of the issue the reader's taste picks. */
-export const SUGGESTED_SHARE = 0.3;
+/**
+ * The share of the issue that comes from beyond what the reader follows: plain
+ * video games news, picked by their taste. Half and half (Marcos, 6 Dec:
+ * "50-50 with content I follow and plain video games"); it was 0.3.
+ */
+export const SUGGESTED_SHARE = 0.5;
+/** The franchise the research files that other half under (data/updatr/franchises.json: beyond the list). */
+export const BEYOND = "radar";
 
 /**
- * About SUGGESTED_SHARE of what the issue shows, picked from this week's
- * suggestion pool and the entries and pools of earlier weeks (minus what the
- * week already carries, and anything turned down). Scored by taste: the
+ * About SUGGESTED_SHARE of what the issue shows, picked from the pools it is
+ * given (this week's suggestions and earlier weeks'), minus what the week
+ * already carries and anything turned down. Scored by taste: the
  * chance of a like, a bonus for the unexplored, a touch of importance; older
  * weeks discounted, entries already opened pushed back. Before the model has
  * anything (or on the server), the pool's own order and importance decide.
