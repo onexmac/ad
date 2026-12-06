@@ -1,0 +1,39 @@
+{
+  "order": 6,
+  "author": "Antoine de Saint-Exupéry",
+  "year": "1943",
+  "publisher": "Reynal & Hitchcock",
+  "place": "New York",
+  "cover": {
+    "cloth": "plum",
+    "foil": "gold",
+    "art": {
+      "src": "cover",
+      "w": 801,
+      "h": 978
+    }
+  },
+  "editions": {
+    "en": {
+      "title": "The Little Prince",
+      "subtitle": "With watercolours by the author",
+      "titles": {
+        "TO LÉON WERTH": "To Léon Werth"
+      },
+      "note": "Translated from Antoine de Saint-Exupéry's French of 1943; the drawings are his own.",
+      "source": "Translated for this app, block for block, from the French text of Project Gutenberg Australia eBook 0300771h, checked word for word against a second witness, the 2008 \"Ebooks libres et gratuits\" edition (archive.org, le-petit-prince-antoine-st-ex-livre), whose paragraphs it follows. The 1943 reading of forty-four sunsets is kept throughout. The drawings are Saint-Exupéry's own, from that 2008 edition.",
+      "rights": "Ours: a new translation of a text free in Costa Rica (Saint-Exupéry died in 1944); in the US not until 2039."
+    },
+    "es": {
+      "title": "El principito",
+      "subtitle": "Con acuarelas del autor",
+      "place": "Nueva York",
+      "titles": {
+        "A LÉON WERTH": "A Léon Werth"
+      },
+      "note": "Traducido del francés de Antoine de Saint-Exupéry, 1943; los dibujos son suyos.",
+      "source": "Translated for this app, block for block, from the French text of Project Gutenberg Australia eBook 0300771h, checked word for word against a second witness, the 2008 \"Ebooks libres et gratuits\" edition (archive.org, le-petit-prince-antoine-st-ex-livre), whose paragraphs it follows. The 1943 reading of forty-four sunsets is kept throughout. The drawings are Saint-Exupéry's own, from that 2008 edition.",
+      "rights": "Ours: a new translation of a text free in Costa Rica (Saint-Exupéry died in 1944); in the US not until 2039."
+    }
+  }
+}
