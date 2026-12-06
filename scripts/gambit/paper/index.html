@@ -6,14 +6,14 @@
 <title>Gambit · Paper</title>
 <style>
 /* VOICE: a card table at night: quiet black, paper that catches the light, one red.
-   IDEA: the pieces are cards. White plays paper, black plays frosted glass; what you take, you hold in your hand.
-   PICTURE: the live board, every piece a card that slides, lifts, and flies to the hand that took it.
+   IDEA: the pieces are made of the table's materials: white pieces are paper, black pieces are smoke glass.
+   PICTURE: the live board, every piece one element that slides, lifts, and walks to the hand that took it.
    COLOUR and TYPE: black ground, white paper, smoke glass, flat graphite keys, bright red for what is selected; system type.
    LAYOUT: Keres and his hand on top, board, the last move, keys, then your hand and your tile. */
 :root{color-scheme:dark;--bg:#060608;--ink:#f5f5f7;--mute:rgba(245,245,247,.48);--red:#ff3b30;--key:#2a2a2e;--tile:#1d1d20;
 --paper:linear-gradient(155deg,#ffffff 0%,#f3f3f5 55%,#e1e1e5 100%);
 --glass:linear-gradient(155deg,rgba(255,255,255,.27) 0%,rgba(255,255,255,.1) 58%,rgba(255,255,255,.07) 100%);
---sqL:rgba(255,255,255,.055);--sqD:rgba(255,255,255,.02);
+--sqL:#4a4a50;--sqD:#2b2b2f;
 --ff:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.3 var(--ff);overflow:hidden}
@@ -22,9 +22,7 @@ padding:max(14px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bot
 .opp{display:flex;align-items:center;gap:12px;flex:none;height:48px}
 .av{width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center}
 .av svg{width:30px;height:30px;display:block}
-.av.g{background:var(--glass);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),inset 0 1px 0 rgba(255,255,255,.28);color:#fff}
-.av.p{background:var(--paper);box-shadow:inset 0 1px 0 #fff;color:#141416}
-.av .ct *{fill:var(--cut);stroke:var(--cut)}.av.g{--cut:#3a3a3f}.av.p{--cut:#eeeef1}
+.av{background:var(--key)}.av svg{width:34px;height:34px;overflow:visible;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.5))}
 .id{display:flex;flex-direction:column;gap:2px;flex:none;width:64px}
 .id small{font-size:13px;color:var(--mute)}
 .clk{font:500 20px/1 var(--ff);font-variant-numeric:tabular-nums;transition:color .25s}
@@ -37,23 +35,18 @@ padding:max(14px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bot
 .sq.d{background:var(--sqD)}
 .sq.last{background:color-mix(in srgb,var(--red) 16%,transparent)}
 .sq.hint{background:color-mix(in srgb,var(--red) 38%,transparent)}
+.sq.sel{background:var(--red)}
+.sq.chk{background:radial-gradient(circle,var(--red) 0 30%,transparent 74%),var(--sqL)}
+.sq.d.chk{background:radial-gradient(circle,var(--red) 0 30%,transparent 74%),var(--sqD)}
+.sq.hit::after{content:"";position:absolute;inset:6%;border-radius:50%;border:3px solid var(--red)}
 .sq.go::after{content:"";position:absolute;left:39%;top:39%;width:22%;height:22%;border-radius:50%;background:var(--red)}
 .pcs{position:absolute;inset:0;pointer-events:none}
-.pc{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;
-transition:transform .4s cubic-bezier(.22,1.18,.36,1),background .2s,box-shadow .2s,color .2s,opacity .25s}
-.pc svg{position:absolute;left:11%;top:11%;width:78%;height:78%;display:block;overflow:visible;transition:transform .22s cubic-bezier(.22,1.4,.36,1),left .4s cubic-bezier(.22,1.18,.36,1),top .4s cubic-bezier(.22,1.18,.36,1),width .4s cubic-bezier(.22,1.18,.36,1),height .4s cubic-bezier(.22,1.18,.36,1)}
-.hand .pc svg{left:7%;top:7%;width:46%;height:46%}
-.pc .ct *{fill:var(--cut);stroke:var(--cut);transition:fill .2s,stroke .2s}
-.cw{background:var(--paper);color:#141416;--cut:#eeeef1;box-shadow:inset 0 1px 0 #fff,0 2px 6px rgba(0,0,0,.5)}
-.cb{background:var(--glass),#1f1f23;color:#fff;--cut:#3a3a3f;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),inset 0 1px 0 rgba(255,255,255,.3),0 2px 6px rgba(0,0,0,.45)}
-.pc.sel{background:var(--red);color:#fff;--cut:var(--red);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 18px rgba(255,59,48,.35)}
-.pc.sel svg{transform:scale(1.08)}
-.pc.tgt{box-shadow:inset 0 0 0 2px var(--red),0 2px 6px rgba(0,0,0,.5)}
-.pc.chk{box-shadow:inset 0 0 0 2px var(--red),0 0 18px rgba(255,59,48,.65)}
-.hand .pc.cw{box-shadow:inset 0 1px 0 #fff,-5px 0 12px rgba(0,0,0,.22),0 3px 10px rgba(0,0,0,.5)}
-.hand .pc.cb{box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),inset 0 1px 0 rgba(255,255,255,.3),-5px 0 12px rgba(0,0,0,.3),0 3px 10px rgba(0,0,0,.45)}
-.back{position:absolute;left:0;top:0;z-index:1;background:var(--paper);box-shadow:inset 0 1px 0 #fff,0 3px 10px rgba(0,0,0,.5)}
-.back::after{content:"";position:absolute;inset:var(--gi);border-radius:var(--ri);background:repeating-linear-gradient(135deg,#141416 0 var(--sw),transparent var(--sw) var(--sp))}
+.pc{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;transition:transform .4s cubic-bezier(.22,1.18,.36,1),opacity .25s}
+.pc svg{position:absolute;inset:5%;width:90%;height:90%;display:block;overflow:visible;filter:drop-shadow(0 2px 2px rgba(0,0,0,.45));
+transition:transform .22s cubic-bezier(.22,1.4,.36,1),filter .22s}
+.pc.sel svg{transform:translateY(-5%) scale(1.07);filter:drop-shadow(0 6px 5px rgba(0,0,0,.45))}
+.hand .pc svg{filter:drop-shadow(0 3px 3px rgba(0,0,0,.6))}
+.none{position:absolute;left:0;top:50%;transform:translateY(-50%);font-size:13px;color:var(--mute);white-space:nowrap;transition:opacity .2s}
 .under{display:flex;align-items:baseline;justify-content:space-between;flex:none;height:28px;padding:0 4px}
 .under small{font-size:14px;color:var(--mute)}
 .under b{font:500 24px/1 var(--ff);font-variant-numeric:tabular-nums}
@@ -66,7 +59,7 @@ display:flex;align-items:center;justify-content:center;transition:transform .15s
 .k:active{transform:scale(.96)}.k:disabled{opacity:.35;cursor:default}
 .k:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 .low{display:flex;gap:12px;height:124px;flex:none}
-.low .hand{flex:1.15;height:auto;align-self:center;height:104px}
+.low .hand{flex:1.15;align-self:center;height:72px}
 .me{flex:1;background:var(--tile);border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px}
 .me small{font-size:14px;color:var(--mute);transition:color .2s;white-space:nowrap}
 .me small.on{color:var(--red)}
@@ -75,6 +68,12 @@ display:flex;align-items:center;justify-content:center;transition:transform .15s
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gP" gradientUnits="userSpaceOnUse" x1="28" y1="8" x2="72" y2="92"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f3f3f5"/><stop offset="1" stop-color="#d6d6dc"/></linearGradient>
+<linearGradient id="gG" gradientUnits="userSpaceOnUse" x1="28" y1="8" x2="72" y2="92"><stop offset="0" stop-color="#6c6c76"/><stop offset=".5" stop-color="#2c2c33"/><stop offset="1" stop-color="#101014"/></linearGradient>
+<clipPath id="cR" clipPathUnits="userSpaceOnUse"><rect x="52" y="0" width="48" height="100"/></clipPath>
+<clipPath id="cS" clipPathUnits="userSpaceOnUse"><polygon points="0,0 100,0 100,16 0,58"/></clipPath>
+</defs></svg>
 <main class="app">
   <section class="opp"><div class="av g" id="oppAv"></div><div class="id"><small>Keres</small><span class="clk" id="oppClk">5:00</span></div><div class="hand" id="oppHand"></div></section>
   <section class="bw" id="board" role="grid" aria-label="Chess board"><div class="sqs" id="sqs"></div><div class="pcs" id="pcs"></div></section>
@@ -96,7 +95,14 @@ const SH={p:'<circle cx="50" cy="33" r="13"/><path d="M39 50Q50 43 61 50L65 78H3
  k:'<rect x="46.5" y="8" width="7" height="20" rx="2"/><rect x="40" y="13" width="20" height="7" rx="2"/><path d="M33 34Q50 25 67 34L60 58H40Z"/><rect x="36" y="56" width="28" height="7" rx="3.5"/><path d="M40 63H60L64 78H36Z"/>'};
 const BASE='<rect x="24" y="76" width="52" height="12" rx="6"/>';
 const CUT={n:'<circle cx="47" cy="36" r="2.6"/>',b:'<path d="M53 30L46 41" stroke-width="3.2" stroke-linecap="round"/>'};
-const glyph=t=>'<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor">'+SH[t]+BASE+'</g>'+(CUT[t]?'<g class="ct">'+CUT[t]+'</g>':'')+'</svg>';
+// Paper: one gradient across the whole piece (user space, so overlapping parts never seam), a soft shade on the right.
+// Glass: a light rim drawn as one union, smoke body, a sheen across the top-left. Layers with alpha use group opacity.
+function glyph(t,s){
+  const g=SH[t]+BASE,cut=CUT[t]?'<g fill="'+(s==='w'?'#1c1c21':'#e4e4ea')+'" stroke="'+(s==='w'?'#1c1c21':'#e4e4ea')+'">'+CUT[t]+'</g>':'';
+  return '<svg viewBox="0 0 100 100" aria-hidden="true">'+(s==='w'
+    ?'<g fill="url(#gP)">'+g+'</g><g opacity=".07" clip-path="url(#cR)"><g fill="#000">'+g+'</g></g>'
+    :'<g opacity=".5" fill="#fff" stroke="#fff" stroke-width="3.2" stroke-linejoin="round">'+g+'</g><g fill="url(#gG)">'+g+'</g><g opacity=".18" clip-path="url(#cS)"><g fill="#fff">'+g+'</g></g>')+cut+'</svg>';
+}
 const VAL={p:1,n:3,b:3,r:5,q:9,k:0}, ORDER='pnbrq', FL='abcdefgh';
 const KN=[[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]],KG=[[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];
 const DI=[[-1,-1],[-1,1],[1,-1],[1,1]],OR=[[-1,0],[1,0],[0,-1],[0,1]];
@@ -167,51 +173,47 @@ function choose(st){
     if(sc>bs){bs=sc;best=m;}}
   return best;
 }
-// ---- view: every piece is one card element, carried between the board and the hands ----
+// ---- view: every piece is one element, carried between the board and the hands ----
 const $=id=>document.getElementById(id);
 const board=$('board'),sqs=$('sqs'),boxes={board:$('pcs'),me:$('meHand'),opp:$('oppHand')};
 const sqEls=[],els=new Map(),backs={};
 for(let i=0;i<64;i++){const e=document.createElement('div');sqs.appendChild(e);sqEls.push(e);}
-for(const k of['me','opp']){const e=document.createElement('div');e.className='back';boxes[k].appendChild(e);backs[k]=e;}
-$('oppAv').innerHTML=glyph('k');$('meAv').innerHTML=glyph('k');
+for(const k of['me','opp']){const e=document.createElement('span');e.className='none';e.textContent='No captures yet';boxes[k].appendChild(e);backs[k]=e;}
+$('oppAv').innerHTML=glyph('k','b');$('meAv').innerHTML=glyph('k','w');
 let S,hist,moves,sel,opts,hint,over,clock,ticking,botT=0,busy;
 function reset(){clearTimeout(botT);uid=0;S=start();hist=[];moves=[];sel=-1;opts=[];hint=null;over=null;clock={w:300,b:300};ticking=false;busy=false;
   for(const e of els.values())e.remove();els.clear();render(false);}
-function sizeBack(k){const H=boxes[k],m=H.clientHeight,e=backs[k],R=m*.24,gi=m*.12;
-  Object.assign(e.style,{width:m+'px',height:m+'px',borderRadius:R+'px'});
-  e.style.setProperty('--gi',gi+'px');e.style.setProperty('--ri',(R-gi)+'px');
-  e.style.setProperty('--sw',Math.max(1,m*.025)+'px');e.style.setProperty('--sp',Math.max(4,m*.085)+'px');}
 function want(){
-  const q=board.clientWidth/8,g=3,t=q-2*g,w=new Map();
-  S.b.forEach((p,i)=>{if(p)w.set(p.id,{p,box:'board',x:(i&7)*q+g,y:(i>>3)*q+g,s:t,r:9,z:S.last&&S.last.t===i?4:2,i});});
+  const q=board.clientWidth/8,w=new Map();
+  S.b.forEach((p,i)=>{if(p)w.set(p.id,{p,box:'board',x:(i&7)*q,y:(i>>3)*q,s:q,z:S.last&&S.last.t===i?4:2,i});});
   const caps={w:[],b:[]};for(const st of hist.concat([S]))if(st.cap)caps[other(st.turn)].push(st.cap);
-  for(const[s,k]of[['w','me'],['b','opp']]){const H=boxes[k],m=H.clientHeight,n=caps[s].length,step=n?Math.min(m*.5,(H.clientWidth-m)/n):0;
-    caps[s].forEach((p,j)=>w.set(p.id,{p,box:k,x:step*(j+1),y:0,s:m,r:m*.24,z:j+2,i:-1}));}
+  for(const[s,k]of[['w','me'],['b','opp']]){const H=boxes[k],m=H.clientHeight,n=caps[s].length,step=n>1?Math.min(m*.55,(H.clientWidth-m)/(n-1)):0;
+    backs[k].style.opacity=n?0:1;caps[s].forEach((p,j)=>w.set(p.id,{p,box:k,x:step*j,y:0,s:m,z:j+2,i:-1}));}
   return w;
 }
 const still=e=>{e.style.transition='none';requestAnimationFrame(()=>requestAnimationFrame(()=>{e.style.transition='';}));};
 function drawPieces(anim){
-  const W=want(),tos=new Map(opts.map(m=>[m.t,m])),ck=!over&&inCheck(S,S.turn)?kingSq(S.b,S.turn):-1;
+  const W=want();
   for(const[id,w]of W){
     const box=boxes[w.box],fin='translate('+w.x+'px,'+w.y+'px) scale(1)';let e=els.get(id);
     if(!e){e=document.createElement('div');e.style.opacity='0';box.appendChild(e);els.set(id,e);still(e);
       requestAnimationFrame(()=>requestAnimationFrame(()=>{e.style.opacity='';}));}
     else if(e.parentNode!==box){
       const r0=e.getBoundingClientRect();box.appendChild(e);const c=box.getBoundingClientRect();
-      e.style.transition='none';e.style.width=e.style.height=w.s+'px';e.style.borderRadius=w.r+'px';
+      e.style.transition='none';e.style.width=e.style.height=w.s+'px';
       e.style.transform='translate('+(r0.left-c.left)+'px,'+(r0.top-c.top)+'px) scale('+(r0.width/w.s)+')';
       void e.offsetWidth;e.style.transition='';
     }else if(!anim)still(e);
-    const k=w.p.s+w.p.t;if(e.dataset.k!==k){e.dataset.k=k;e.innerHTML=glyph(w.p.t);}
-    e.className='pc c'+w.p.s+(w.i>=0&&w.i===sel?' sel':'')+(w.i>=0&&tos.has(w.i)?' tgt':'')+(w.i>=0&&w.i===ck?' chk':'');
-    e.style.width=e.style.height=w.s+'px';e.style.borderRadius=w.r+'px';e.style.zIndex=w.z;e.style.transform=fin;
+    const k=w.p.s+w.p.t;if(e.dataset.k!==k){e.dataset.k=k;e.innerHTML=glyph(w.p.t,w.p.s);}
+    e.className='pc'+(w.i>=0&&w.i===sel?' sel':'');
+    e.style.width=e.style.height=w.s+'px';e.style.zIndex=w.z;e.style.transform=fin;
   }
   for(const[id,e]of els)if(!W.has(id)){e.remove();els.delete(id);}
 }
 function drawSquares(){
-  const L=S.last,tos=new Map(opts.map(m=>[m.t,m]));
+  const L=S.last,tos=new Map(opts.map(m=>[m.t,m])),ck=!over&&inCheck(S,S.turn)?kingSq(S.b,S.turn):-1;
   sqEls.forEach((e,i)=>{e.className='sq'+(((i>>3)+(i&7))%2?' d':'')+(L&&(L.f===i||L.t===i)?' last':'')+
-    (hint&&(hint.f===i||hint.t===i)?' hint':'')+(tos.has(i)&&!S.b[i]&&!tos.get(i).ep?' go':'')+(tos.has(i)&&tos.get(i).ep?' go':'');});
+    (hint&&(hint.f===i||hint.t===i)?' hint':'')+(i===sel?' sel':'')+(i===ck?' chk':'')+(tos.has(i)?(S.b[i]?' hit':' go'):'');});
 }
 const fmt=t=>t<20?t.toFixed(1):Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 function drawClocks(){$('meClk').textContent=fmt(clock.w);$('oppClk').textContent=fmt(clock.b);
@@ -244,7 +246,7 @@ $('undo').addEventListener('click',()=>{clearTimeout(botT);busy=false;if(!hist.l
   do{S=hist.pop();moves.pop();}while(hist.length&&S.turn!=='w');over=null;sel=-1;opts=[];hint=null;ticking=hist.length>0;render();});
 $('pri').addEventListener('click',()=>{if(over){reset();return;}if(busy||S.turn!=='w')return;hint=choose(S);sel=-1;opts=[];render();});
 $('new').addEventListener('click',reset);
-const ro=new ResizeObserver(()=>{sizeBack('me');sizeBack('opp');if(S)drawPieces(false);});
+const ro=new ResizeObserver(()=>{if(S)drawPieces(false);});
 ro.observe(board);ro.observe(boxes.me);ro.observe(boxes.opp);
 let prev=performance.now();
 (function tick(now){const dt=Math.min(.5,(now-prev)/1000);prev=now;
@@ -252,7 +254,7 @@ let prev=performance.now();
     if(clock[S.turn]===0){over=S.turn==='w'?'Keres wins, time':'You win, time';ticking=false;clearTimeout(botT);busy=false;render();}
     drawClocks();}
   requestAnimationFrame(tick);})(prev);
-sizeBack('me');sizeBack('opp');reset();
+reset();
 }
 </script>
 </body>
