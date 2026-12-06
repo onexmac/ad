@@ -220,9 +220,7 @@ The singers on the gate stopped suddenly.
 
 They climbed down their gate and hurried round the corner of the wood, Pooh making welcoming noises all the way.
 
-"Why, here *is* Eeyore," said Pooh, when he had finished hugging Christopher Robin, and he nudged Piglet, and Piglet nudged him, and they thought to themselves what a lovely surprise they had got ready.
-
-"Hallo, Eeyore."
+"Why, here *is* Eeyore," said Pooh, when he had finished hugging Christopher Robin, and he nudged Piglet, and Piglet nudged him, and they thought to themselves what a lovely surprise they had got ready. "Hallo, Eeyore."
 
 "Same to you, Pooh Bear, and twice on Thursdays," said Eeyore gloomily.
 
@@ -2451,7 +2449,9 @@ It was at this exciting moment that something came through the trees, and bumped
 
 "Oh, it's you," said Owl crossly.
 
-"Hallo, Eeyore!" said Rabbit. "*There* you are! Where have *you* been?" Eeyore took no notice of them.
+"Hallo, Eeyore!" said Rabbit. "*There* you are! Where have *you* been?"
+
+Eeyore took no notice of them.
 
 "Good morning, Christopher Robin," he said, brushing away Roo and Piglet, and sitting down on THE WOLERY. "Are we alone?"
 
