@@ -33,7 +33,7 @@ White Pawn (Alice) to play, and win in eleven moves.
 | 1. Alice meets R. Q.
 | 1. R. Q. to K. R.'s 4th
 
-| 2. Alice through Q.'s 3d (*by railway*) to 4th (*Tweedledum and Tweedledee*)
+| 2. Alice through Q.'s 3d (*by railway*) to Q.'s 4th (*Tweedledum and Tweedledee*)
 | 2. W. Q. to Q. B.'s 4th (*after shawl*)
 
 | 3. Alice meets W. Q. (*with shawl*)
@@ -117,21 +117,21 @@ The way Dinah washed her children's faces was this: first she held the poor thin
 
 But the black kitten had been finished with earlier in the afternoon, and so, while Alice was sitting curled up in a corner of the great arm-chair, half talking to herself and half asleep, the kitten had been having a grand game of romps with the ball of worsted Alice had been trying to wind up, and had been rolling it up and down till it had all come undone again; and there it was, spread over the hearth-rug, all knots and tangles, with the kitten running after its own tail in the middle.
 
-"Oh, you wicked little thing!" cried Alice, catching up the kitten, and giving it a little kiss to make it understand that it was in disgrace. "Really, Dinah ought to have taught you better manners! You *ought*, Dinah, you know you ought!" she added, looking reproachfully at the old cat, and speaking in as cross a voice as she could manage—and then she scrambled back into the arm-chair, taking the kitten and the worsted with her, and began winding up the ball again. But she didn't get on very fast, as she was talking all the time, sometimes to the kitten, and sometimes to herself. Kitty sat very demurely on her knee, pretending to watch the progress of the winding, and now and then putting out one paw and gently touching the ball, as if it would be glad to help, if it might.
+"Oh, you wicked little thing!" cried Alice, catching up the kitten, and giving it a little kiss to make it understand that it was in disgrace. "Really, Dinah ought to have taught you better manners! You *ought*, Dinah, you know you ought!" she added, looking reproachfully at the old cat, and speaking in as cross a voice as she could manage—and then she scrambled back into the arm-chair, taking the kitten and the worsted with her, and began winding up the ball again. But she didn't get on very fast, as she was talking all the time, sometimes to the kitten, and sometimes to herself. Kitty sat very demurely on her knee, pretending to watch the progress of the winding, and now and then putting out one paw and gently touching the ball, as if it would be glad to help if it might.
 
 "Do you know what to-morrow is, Kitty?" Alice began. "You'd have guessed if you'd been up in the window with me—only Dinah was making you tidy, so you couldn't. I was watching the boys getting in sticks for the bonfire—and it wants plenty of sticks, Kitty! Only it got so cold, and it snowed so, they had to leave off. Never mind, Kitty, we'll go and see the bonfire to-morrow." Here Alice wound two or three turns of the worsted round the kitten's neck, just to see how it would look: this led to a scramble, in which the ball rolled down upon the floor, and yards and yards of it got unwound again.
 
-"Do you know, I was so angry, Kitty," Alice went on as soon as they were comfortably settled again, "when I saw all the mischief you had been doing, I was very nearly opening the window, and putting you out into the snow! And you'd have deserved it, you little mischievous darling! What have you got to say for yourself? Now don't interrupt me!" she went on, holding up one finger. "I'm going to tell you all your faults. Number one: you squeaked twice while Dinah was washing your face this morning. Now you can't deny it, Kitty: I heard you! What's that you say?" (pretending that the kitten was speaking.) "Her paw went into your eye? Well, that's *your* fault, for keeping your eyes open—if you'd shut them tight up, it wouldn't have happened. Now don't make any more excuses, but listen! Number two: you pulled Snowdrop away by the tail just as I had put down the saucer of milk before her! What, you were thirsty, were you? How do you know she wasn't thirsty too? Now for number three: you unwound every bit of the worsted while I wasn't looking!
+"Do you know, I was so angry, Kitty," Alice went on, as soon as they were comfortably settled again, "when I saw all the mischief you had been doing, I was very nearly opening the window, and putting you out into the snow! And you'd have deserved it, you little mischievous darling! What have you got to say for yourself? Now don't interrupt me!" she went on, holding up one finger. "I'm going to tell you all your faults. Number one: you squeaked twice while Dinah was washing your face this morning. Now you can't deny it, Kitty: I heard you! What's that you say?" (pretending that the kitten was speaking.) "Her paw went into your eye? Well, that's *your* fault, for keeping your eyes open—if you'd shut them tight up, it wouldn't have happened. Now don't make any more excuses, but listen! Number two: you pulled Snowdrop away by the tail just as I had put down the saucer of milk before her! What, you were thirsty, were you? How do you know she wasn't thirsty too? Now for number three: you unwound every bit of the worsted while I wasn't looking!
 
 "That's three faults, Kitty, and you've not been punished for any of them yet. You know I'm saving up all your punishments for Wednesday week—Suppose they had saved up all *my* punishments!" she went on, talking more to herself than the kitten. "What *would* they do at the end of a year? I should be sent to prison, I suppose, when the day came. Or—let me see—suppose each punishment was to be going without a dinner: then, when the miserable day came, I should have to go without fifty dinners at once! Well, I shouldn't mind *that* much! I'd far rather go without them than eat them!
 
 "Do you hear the snow against the window-panes, Kitty? How nice and soft it sounds! Just as if some one was kissing the window all over outside. I wonder if the snow *loves* the trees and fields, that it kisses them so gently? And then it covers them up snug, you know, with a white quilt; and perhaps it says, 'Go to sleep, darlings, till the summer comes again.' And when they wake up in the summer, Kitty, they dress themselves all in green, and dance about—whenever the wind blows—oh, that's very pretty!" cried Alice, dropping the ball of worsted to clap her hands. "And I do so *wish* it was true! I'm sure the woods look sleepy in the autumn, when the leaves are getting brown.
 
-"Kitty, can you play chess? Now, don't smile, my dear, I'm asking it seriously. Because, when we were playing just now, you watched just as if you understood it: and when I said 'Check!' you purred! Well, it *was* a nice check, Kitty, and really I might have won, if it hadn't been for that nasty Knight, that came wiggling down among my pieces. Kitty, dear, let's pretend—" And here I wish I could tell you half the things Alice used to say, beginning with her favourite phrase "Let's pretend." She had had quite a long argument with her sister only the day before—all because Alice had begun with "Let's pretend we're kings and queens;" and her sister, who liked being very exact, had argued that they couldn't, because there were only two of them, and Alice had been reduced at last to say, "Well, *you* can be one of them then, and *I'll* be all the rest." And once she had really frightened her old nurse by shouting suddenly in her ear, "Nurse! Do let's pretend that I'm a hungry hyaena, and you're a bone."
+"Kitty, can you play chess? Now, don't smile, my dear, I'm asking it seriously. Because, when we were playing just now, you watched just as if you understood it: and when I said 'Check!' you purred! Well, it *was* a nice check, Kitty, and really I might have won, if it hadn't been for that nasty Knight, that came wriggling down among my pieces. Kitty, dear, let's pretend—" And here I wish I could tell you half the things Alice used to say, beginning with her favourite phrase "Let's pretend." She had had quite a long argument with her sister only the day before—all because Alice had begun with "Let's pretend we're kings and queens;" and her sister, who liked being very exact, had argued that they couldn't, because there were only two of them, and Alice had been reduced at last to say, "Well, *you* can be one of them then, and *I'll* be all the rest." And once she had really frightened her old nurse by shouting suddenly in her ear, "Nurse! Do let's pretend that I'm a hungry hyaena, and you're a bone!"
 
 But this is taking us away from Alice's speech to the kitten. "Let's pretend that you're the Red Queen, Kitty! Do you know, I think if you sat up and folded your arms, you'd look exactly like her. Now do try, there's a dear!" And Alice got the Red Queen off the table, and set it up before the kitten as a model for it to imitate: however, the thing didn't succeed, principally, Alice said, because the kitten wouldn't fold its arms properly. So, to punish it, she held it up to the Looking-glass, that it might see how sulky it was—"and if you're not good directly," she added, "I'll put you through into Looking-glass House. How would you like *that*?"
 
-"Now, if you'll only attend, Kitty, and not talk so much, I'll tell you all my ideas about Looking-glass House. First, there's the room you can see through the glass—that's just the same as our drawing room, only the things go the other way. I can see all of it when I get upon a chair—all but the bit behind the fireplace. Oh! I do so wish I could see *that* bit! I want so much to know whether they've a fire in the winter: you never *can* tell, you know, unless our fire smokes, and then smoke comes up in that room too—but that may be only pretence, just to make it look as if they had a fire. Well then, the books are something like our books, only the words go the wrong way; I know that, because I've held up one of our books to the glass, and then they hold up one in the other room.
+"Now, if you'll only attend, Kitty, and not talk so much, I'll tell you all my ideas about Looking-glass House. First, there's the room you can see through the glass—that's just the same as our drawing-room, only the things go the other way. I can see all of it when I get upon a chair—all but the bit just behind the fireplace. Oh! I do so wish I could see *that* bit! I want so much to know whether they've a fire in the winter: you never *can* tell, you know, unless our fire smokes, and then smoke comes up in that room too—but that may be only pretence, just to make it look as if they had a fire. Well then, the books are something like our books, only the words go the wrong way; I know that, because I've held up one of our books to the glass, and then they hold up one in the other room.
 
 "How would you like to live in Looking-glass House, Kitty? I wonder if they'd give you milk in there? Perhaps Looking-glass milk isn't good to drink—But oh, Kitty! now we come to the passage. You can just see a little *peep* of the passage in Looking-glass House, if you leave the door of our drawing-room wide open: and it's very like our passage as far as you can see, only you know it may be quite different on beyond. Oh, Kitty! how nice it would be if we could only get through into Looking-glass House! I'm sure it's got, oh! such beautiful things in it! Let's pretend there's a way of getting through into it, somehow, Kitty. Let's pretend the glass has got all soft like gauze, so that we can get through. Why, it's turning into a sort of mist now, I declare! It'll be easy enough to get through—" She was up on the chimney-piece while she said this, though she hardly knew how she had got there. And certainly the glass *was* beginning to melt away, just like a bright silvery mist.
 
@@ -141,17 +141,17 @@ Then she began looking about, and noticed that what could be seen from the old r
 
 "They don't keep this room so tidy as the other," Alice thought to herself, as she noticed several of the chessmen down in the hearth among the cinders: but in another moment, with a little "Oh!" of surprise, she was down on her hands and knees watching them. The chessmen were walking about, two and two!
 
-"Here are the Red King and the Red Queen," Alice said (in a whisper, for fear of frightening them), "and there are the White King and the White Queen sitting on the edge of the shovel—and here are two castles walking arm in arm—I don't think they can hear me," she went on, as she put her head closer down, "and I'm nearly sure they can't see me. I feel somehow as if I were invisible—"
+"Here are the Red King and the Red Queen," Alice said (in a whisper, for fear of frightening them), "and there are the White King and the White Queen sitting on the edge of the shovel—and here are two Castles walking arm in arm—I don't think they can hear me," she went on, as she put her head closer down, "and I'm nearly sure they can't see me. I feel somehow as if I were invisible—"
 
 Here something began squeaking on the table behind Alice, and made her turn her head just in time to see one of the White Pawns roll over and begin kicking: she watched it with great curiosity to see what would happen next.
 
-"It is the voice of my child!" the White Queen cried out as she rushed past the King, so violently that she knocked him over among the cinders. "My precious Lily! My imperial kitten!" and she began scrambling wildly up the side of the fender.
+"It is the voice of my child!" the White Queen cried out, as she rushed past the King, so violently that she knocked him over among the cinders. "My precious Lily! My imperial kitten!" and she began scrambling wildly up the side of the fender.
 
 "Imperial fiddlestick!" said the King, rubbing his nose, which had been hurt by the fall. He had a right to be a *little* annoyed with the Queen, for he was covered with ashes from head to foot.
 
 Alice was very anxious to be of use, and, as the poor little Lily was nearly screaming herself into a fit, she hastily picked up the Queen and set her on the table by the side of her noisy little daughter.
 
-The Queen gasped, and sat down: the rapid journey through the air had quite taken away her breath and for a minute or two she could do nothing but hug the little Lily in silence. As soon as she had recovered her breath a little, she called out to the White King, who was sitting sulkily among the ashes, "Mind the volcano!"
+The Queen gasped, and sat down: the rapid journey through the air had quite taken away her breath, and for a minute or two she could do nothing but hug the little Lily in silence. As soon as she had recovered her breath a little, she called out to the White King, who was sitting sulkily among the ashes, "Mind the volcano!"
 
 "What volcano?" said the King, looking up anxiously into the fire, as if he thought that was the most likely place to find one.
 
@@ -179,7 +179,7 @@ Alice looked on with great interest as the King took an enormous memorandum-book
 
 The poor King looked puzzled and unhappy, and struggled with the pencil for some time without saying anything; but Alice was too strong for him, and at last he panted out, "My dear! I really *must* get a thinner pencil. I can't manage this one a bit; it writes all manner of things that I don't intend—"
 
-"What manner of things?" said the Queen, looking over the book (in which Alice had put "*The White Knight is sliding down the poker. He balances very badly*") "That's not a memorandum of *your* feelings!"
+"What manner of things?" said the Queen, looking over the book (in which Alice had put '*The White Knight is sliding down the poker. He balances very badly*'). "That's not a memorandum of *your* feelings!"
 
 There was a book lying near Alice on the table, and while she sat watching the White King (for she was still a little anxious about him, and had the ink all ready to throw over him, in case he fainted again), she turned over the leaves, to find some part that she could read, "—for it's all in some language I don't know," she said to herself.
 
@@ -228,7 +228,7 @@ This was the poem that Alice read.
 
 "It seems very pretty," she said when she had finished it, "but it's *rather* hard to understand!" (You see she didn't like to confess, even to herself, that she couldn't make it out at all.) "Somehow it seems to fill my head with ideas—only I don't exactly know what they are! However, *somebody* killed *something*: that's clear, at any rate—"
 
-"But oh!" thought Alice, suddenly jumping up, "if I don't make haste I shall have to go back through the Looking-glass, before I've seen what the rest of the house is like! Let's have a look at the garden first!" She was out of the room in a moment, and ran down stairs—or, at least, it wasn't exactly running, but a new invention of hers for getting down stairs quickly and easily, as Alice said to herself. She just kept the tips of her fingers on the hand-rail, and floated gently down without even touching the stairs with her feet; then she floated on through the hall, and would have gone straight out at the door in the same way, if she hadn't caught hold of the door-post. She was getting a little giddy with so much floating in the air, and was rather glad to find herself walking again in the natural way.
+"But oh!" thought Alice, suddenly jumping up, "if I don't make haste I shall have to go back through the Looking-glass, before I've seen what the rest of the house is like! Let's have a look at the garden first!" She was out of the room in a moment, and ran down stairs—or, at least, it wasn't exactly running, but a new invention for getting down stairs quickly and easily, as Alice said to herself. She just kept the tips of her fingers on the hand-rail, and floated gently down without even touching the stairs with her feet; then she floated on through the hall, and would have gone straight out at the door in the same way, if she hadn't caught hold of the door-post. She was getting a little giddy with so much floating in the air, and was rather glad to find herself walking again in the natural way.
 
 # Chapter II
 ### *The Garden of Live Flowers*
@@ -249,7 +249,7 @@ However, there was the hill full in sight, so there was nothing to be done but s
 
 "We *can* talk," said the Tiger-lily: "when there's anybody worth talking to."
 
-Alice was so astonished that she could not speak for a minute: it quite seemed to take her breath away. At length, as the Tiger-lily only went on waving about, she spoke again, in a timid voice—almost in a whisper. "And can *all* the flowers talk?"
+Alice was so astonished that she couldn't speak for a minute: it quite seemed to take her breath away. At length, as the Tiger-lily only went on waving about, she spoke again, in a timid voice—almost in a whisper. "And can *all* the flowers talk?"
 
 "As well as *you* can," said the Tiger-lily. "And a great deal louder."
 
@@ -262,6 +262,8 @@ Alice didn't like being criticised, so she began asking questions. "Aren't you s
 "There's the tree in the middle," said the Rose: "what else is it good for?"
 
 "But what could it do, if any danger came?" Alice asked.
+
+"It could bark," said the Rose.
 
 "It says 'Bough-wough!'" cried a Daisy: "that's why its branches are called boughs!"
 
@@ -307,9 +309,9 @@ Alice didn't like this idea at all: so, to change the subject, she asked "Does s
 
 "Where does she wear the thorns?" Alice asked with some curiosity.
 
-"Why all round her head, of course," the Rose replied. "I was wondering *you* hadn't got some too. I thought it was the regular rule."
+"Why, all round her head, of course," the Rose replied. "I was wondering *you* hadn't got some too. I thought it was the regular rule."
 
-"She's coming!" cried the Larkspur. "I hear her footstep, thump, thump, thump, along the gravel-walk!"
+"She's coming!" cried the Larkspur. "I hear her footstep, thump, thump, along the gravel-walk!"
 
 Alice looked round eagerly, and found that it was the Red Queen. "She's grown a good deal!" was her first remark. She had indeed: when Alice first found her in the ashes, she had been only three inches high—and here she was, half a head taller than Alice herself!
 
@@ -321,7 +323,7 @@ Alice looked round eagerly, and found that it was the Red Queen. "She's grown a 
 
 This sounded nonsense to Alice, so she said nothing, but set off at once towards the Red Queen. To her surprise, she lost sight of her in a moment, and found herself walking in at the front-door again.
 
-A little provoked, she drew back, and after looking everywhere for the queen (whom she spied out at last, a long way off), she thought she would try the plan, this time, of walking in the opposite direction.
+A little provoked, she drew back, and after looking everywhere for the Queen (whom she spied out at last, a long way off), she thought she would try the plan, this time, of walking in the opposite direction.
 
 It succeeded beautifully. She had not been walking a minute before she found herself face to face with the Red Queen, and full in sight of the hill she had been so long aiming at.
 
@@ -329,7 +331,7 @@ It succeeded beautifully. She had not been walking a minute before she found her
 
 Alice attended to all these directions, and explained, as well as she could, that she had lost her way.
 
-"I don't know what you mean by *your* way," said the Queen: "all the ways about here belong to *me*—but why did you come out here at all?" she added in a kinder tone. "Curtsey while you're thinking what to say, it saves time."
+"I don't know what you mean by *your* way," said the Queen: "all the ways about here belong to *me*—but why did you come out here at all?" she added in a kinder tone. "Curtsey while you're thinking what to say. It saves time."
 
 Alice wondered a little at this, but she was too much in awe of the Queen to disbelieve it. "I'll try it when I go home," she thought to herself, "the next time I'm a little late for dinner."
 
@@ -351,11 +353,11 @@ Alice curtseyed again, as she was afraid from the Queen's tone that she was a *l
 
 For some minutes Alice stood without speaking, looking out in all directions over the country—and a most curious country it was. There were a number of tiny little brooks running straight across it from side to side, and the ground between was divided up into squares by a number of little green hedges, that reached from brook to brook.
 
-"I declare it's marked out just like a large chessboard!" Alice said at last. "There ought to be some men moving about somewhere—and so there are!" She added in a tone of delight, and her heart began to beat quick with excitement as she went on. "It's a great huge game of chess that's being played—all over the world—if this *is* the world at all, you know. Oh, what fun it is! How I *wish* I was one of them! I wouldn't mind being a Pawn, if only I might join—though of course I should *like* to be a Queen, best."
+"I declare it's marked out just like a large chess-board!" Alice said at last. "There ought to be some men moving about somewhere—and so there are!" she added in a tone of delight, and her heart began to beat quick with excitement as she went on. "It's a great huge game of chess that's being played—all over the world—if this *is* the world at all, you know. Oh, what fun it is! How I *wish* I was one of them! I wouldn't mind being a Pawn, if only I might join—though of course I should *like* to be a Queen, best."
 
 She glanced rather shyly at the real Queen as she said this, but her companion only smiled pleasantly, and said, "That's easily managed. You can be the White Queen's Pawn, if you like, as Lily's too young to play; and you're in the Second Square to begin with: when you get to the Eighth Square you'll be a Queen—" Just at this moment, somehow or other, they began to run.
 
-Alice never could quite make out, in thinking it over afterwards, how it was that they began: all she remembers is, that they were running hand in hand, and the Queen went so fast that it was all she could do to keep up with her: and still the Queen kept crying "Faster! Faster!" but Alice felt she *could not* go faster, though she had not breath left to say so.
+Alice never could quite make out, in thinking it over afterwards, how it was that they began: all she remembers is, that they were running hand in hand, and the Queen went so fast that it was all she could do to keep up with her: and still the Queen kept crying "Faster! Faster!" but Alice felt she *could not* go faster, though she had no breath left to say so.
 
 The most curious part of the thing was, that the trees and the other things round them never changed their places at all: however fast they went, they never seemed to pass anything. "I wonder if all the things move along with us?" thought poor puzzled Alice. And the Queen seemed to guess her thoughts, for she cried, "Faster! Don't try to talk!"
 
@@ -365,11 +367,11 @@ Not that Alice had any idea of doing *that*. She felt as if she would never be a
 
 "Now! Now!" cried the Queen. "Faster! Faster!" And they went so fast that at last they seemed to skim through the air, hardly touching the ground with their feet, till suddenly, just as Alice was getting quite exhausted, they stopped, and she found herself sitting on the ground, breathless and giddy.
 
-The Queen propped her up against a tree, and said kindly, "You may rest a little now."
+The Queen propped her up against a tree, and said kindly, "You may rest a little now,"
 
 Alice looked round her in great surprise. "Why, I do believe we've been under this tree the whole time! Everything's just as it was!"
 
-"Of course it is," said the Queen, "what would you have it?"
+"Of course it is," said the Queen: "what would you have it?"
 
 "Well, in *our* country," said Alice, still panting a little, "you'd generally get to somewhere else—if you ran very fast for a long time, as we've been doing."
 
@@ -397,7 +399,7 @@ At the two-yard peg she faced round, and said, "A pawn goes two squares in its f
 
 "I—I didn't know I had to make one—just then," Alice faltered out.
 
-"You *should* have said, 'It's extremely kind of you to tell me all this'—however, we'll suppose it said—the Seventh Square is all forest—however, one of the Knights will show you the way—and in the Eighth Square we shall be Queens together, and it's all feasting and fun!" Alice got up and curtseyed, and sat down again.
+"You *should* have said," the Queen went on in a tone of grave reproof, "'It's extremely kind of you to tell me all this'—however, we'll suppose it said—the Seventh Square is all forest—however, one of the Knights will show you the way—and in the Eighth Square we shall be Queens together, and it's all feasting and fun!" Alice got up and curtseyed, and sat down again.
 
 At the next peg the Queen turned again, and this time she said, "Speak in French when you can't think of the English for a thing—turn out your toes as you walk—and remember who you are!" She did not wait for Alice to curtsey this time, but walked on quickly to the next peg, where she turned for a moment to say "good-bye," and then hurried on to the last.
 
@@ -408,7 +410,7 @@ How it happened, Alice never knew, but exactly as she came to the last peg, she 
 
 Of course the first thing to do was to make a grand survey of the country she was going to travel through. "It's something very like learning geography," thought Alice, as she stood on tiptoe in hopes of being able to see a little further. "Principal rivers—there *are* none. Principal mountains—I'm on the only one, but I don't think it's got any name. Principal towns—why, what *are* those creatures, making honey down there? They can't be bees—nobody ever saw bees a mile off, you know—" and for some time she stood silent, watching one of them that was bustling about among the flowers, poking its proboscis into them, "just as if it was a regular bee," thought Alice.
 
-However, this was anything but a regular bee: in fact it was an elephant—as Alice soon found out, though the idea quite took her breath away at first. "And what enormous flowers they must be!" was her next idea. "Something like cottages with the roofs taken off, and stalks put to them—and what quantities of honey they must make! I think I'll go down and—no, I won't *just* yet," she went on, checking herself just as she was beginning to run down the hill, and trying to find some excuse for turning shy so suddenly. "It'll never do to go down among them without a good long branch to brush them away—and what fun it'll be when they ask me how I like my walk. I shall say—'Oh, I like it well enough—'" (here came the favourite little toss of the head), "'only it was so dusty and hot, and the elephants did tease so!'"
+However, this was anything but a regular bee: in fact, it was an elephant—as Alice soon found out, though the idea quite took her breath away at first. "And what enormous flowers they must be!" was her next idea. "Something like cottages with the roofs taken off, and stalks put to them—and what quantities of honey they must make! I think I'll go down and—no, I won't go *just* yet," she went on, checking herself just as she was beginning to run down the hill, and trying to find some excuse for turning shy so suddenly. "It'll never do to go down among them without a good long branch to brush them away—and what fun it'll be when they ask me how I liked my walk. I shall say—'Oh, I liked it well enough—' (here came the favourite little toss of the head), 'only it was so dusty and hot, and the elephants did tease so!'"
 
 "I think I'll go down the other way," she said after a pause: "and perhaps I may visit the elephants later on. Besides, I do so want to get into the Third Square!"
 
@@ -424,19 +426,19 @@ So with this excuse she ran down the hill and jumped over the first of the six l
 
 "Don't make excuses," said the Guard: "you should have bought one from the engine-driver." And once more the chorus of voices went on with "The man that drives the engine. Why, the smoke alone is worth a thousand pounds a puff!"
 
-Alice thought to herself, "Then there's no use in speaking." The voices didn't join in this time, as she hadn't spoken, but to her great surprise, they all *thought* in chorus (I hope you understand what *thinking in chorus* means—for I must confess that *I* don't), "Better say nothing at all. Language is worth a thousand pounds a word!"
+Alice thought to herself, "Then there's no use in speaking." The voices didn't join in this time, as she hadn't spoken, but, to her great surprise, they all *thought* in chorus (I hope you understand what *thinking in chorus* means—for I must confess that *I* don't), "Better say nothing at all. Language is worth a thousand pounds a word!"
 
-"I shall dream about a thousand pounds tonight, I know I shall!" thought Alice.
+"I shall dream about a thousand pounds to-night, I know I shall!" thought Alice.
 
 All this time the Guard was looking at her, first through a telescope, then through a microscope, and then through an opera-glass. At last he said, "You're travelling the wrong way," and shut up the window and went away.
 
-"So young a child," said the gentleman sitting opposite to her (he was dressed in white paper), "ought to know which way she's going, even if she doesn't know her own name!"
+"So young a child," said the gentleman sitting opposite to her, (he was dressed in white paper,) "ought to know which way she's going, even if she doesn't know her own name!"
 
 A Goat, that was sitting next to the gentleman in white, shut his eyes and said in a loud voice, "She ought to know her way to the ticket-office, even if she doesn't know her alphabet!"
 
-There was a Beetle sitting next to the Goat (it was a very queer carriage-full of passengers altogether), and, as the rule seemed to be that they should all speak in turn, *he* went on with "She'll have to go back from here as luggage!"
+There was a Beetle sitting next the Goat (it was a very queer carriage-full of passengers altogether), and, as the rule seemed to be that they should all speak in turn, *he* went on with "She'll have to go back from here as luggage!"
 
-Alice couldn't see who was sitting beyond the Beetle, but a hoarse voice spoke next. "Change engines—" it said, and was obliged to leave off.
+Alice couldn't see who was sitting beyond the Beetle, but a hoarse voice spoke next. "Change engines—" it said, and there it choked and was obliged to leave off.
 
 "It sounds like a horse," Alice thought to herself. And an extremely small voice, close to her ear, said, "You might make a joke on that—something about 'horse' and 'hoarse,' you know."
 
@@ -452,7 +454,7 @@ But the gentleman dressed in white paper leaned forwards and whispered in her ea
 
 "Don't tease so," said Alice, looking about in vain to see where the voice came from; "if you're so anxious to have a joke made, why don't you make one yourself?"
 
-The little voice sighed deeply: it was *very* unhappy, evidently, and Alice would have said something pitying to comfort it, "If it would only sigh like other people!" she thought. But this was such a wonderfully small sigh, that she wouldn't have heard it at all, if it hadn't come *quite* close to her ear. The consequence of this was that it tickled her ear very much, and quite took off her thoughts from the unhappiness of the poor little creature.
+The little voice sighed deeply: it was *very* unhappy, evidently, and Alice would have said something pitying to comfort it, "if it would only sigh like other people!" she thought. But this was such a wonderfully small sigh, that she wouldn't have heard it at all, if it hadn't come *quite* close to her ear. The consequence of this was that it tickled her ear very much, and quite took off her thoughts from the unhappiness of the poor little creature.
 
 "I know you are a friend," the little voice went on; "a dear friend, and an old friend. And you won't hurt me, though I *am* an insect."
 
@@ -478,11 +480,11 @@ It certainly was a *very* large Gnat: "about the size of a chicken," Alice thoug
 
 "Of course they answer to their names?" the Gnat remarked carelessly.
 
-"I never knew them to do it."
+"I never knew them do it."
 
 "What's the use of their having names," the Gnat said, "if they won't answer to them?"
 
-"No use to *them*," said Alice; "but it's useful to the people who name them, I suppose. If not, why do things have names at all?"
+"No use to *them*," said Alice; "but it's useful to the people that name them, I suppose. If not, why do things have names at all?"
 
 "I can't say," the Gnat replied. "Further on, in the wood down there, they've got no names—however, go on with your list of insects: you're wasting time."
 
@@ -494,19 +496,19 @@ It certainly was a *very* large Gnat: "about the size of a chicken," Alice thoug
 
 "Sap and sawdust," said the Gnat. "Go on with the list."
 
-Alice looked up at the Rocking-horse-fly with great interest, and made up her mind that it must have been just repainted, it looked so bright and sticky; and then she went on.
+Alice looked at the Rocking-horse-fly with great interest, and made up her mind that it must have been just repainted, it looked so bright and sticky; and then she went on.
 
 "And there's the Dragon-fly."
 
 "Look on the branch above your head," said the Gnat, "and there you'll find a snap-dragon-fly. Its body is made of plum-pudding, its wings of holly-leaves, and its head is a raisin burning in brandy."
 
-"And what does it live on?"
+"And what does it live on?" Alice asked, as before.
 
-"Frumenty and mince pie," the Gnat replied; "and it makes its nest in a Christmas box."
+"Frumenty and mince-pie," the Gnat replied; "and it makes its nest in a Christmas-box."
 
 "And then there's the Butterfly," Alice went on, after she had taken a good look at the insect with its head on fire, and had thought to herself, "I wonder if that's the reason insects are so fond of flying into candles—because they want to turn into Snap-dragon-flies!"
 
-"Crawling at your feet," said the Gnat (Alice drew her feet back in some alarm), "you may observe a Bread-and-Butterfly. Its wings are thin slices of Bread-and-butter, its body is a crust, and its head is a lump of sugar."
+"Crawling at your feet," said the Gnat (Alice drew her feet back in some alarm), "you may observe a Bread-and-butter-fly. Its wings are thin slices of bread-and-butter, its body is a crust, and its head is a lump of sugar."
 
 "And what does *it* live on?"
 
@@ -524,7 +526,7 @@ After this, Alice was silent for a minute or two, pondering. The Gnat amused its
 
 "No, indeed," Alice said, a little anxiously.
 
-"And yet I don't know," the Gnat went on in a careless tone: "only think how convenient it would be if you could manage to go home without it! For instance, if the governess wanted to call you to your lessons, she would call out 'come here—,' and there she would have to leave off, because there wouldn't be any name for her to call, and of course you wouldn't have to go, you know."
+"And yet I don't know," the Gnat went on in a careless tone: "only think how convenient it would be if you could manage to go home without it! For instance, if the governess wanted to call you to your lessons, she would call out 'Come here—,' and there she would have to leave off, because there wouldn't be any name for her to call, and of course you wouldn't have to go, you know."
 
 "That would never do, I'm sure," said Alice: "the governess would never think of excusing me lessons for that. If she couldn't remember my name, she'd call me 'Miss!' as the servants do."
 
@@ -540,11 +542,11 @@ Then came another of those melancholy little sighs, and this time the poor Gnat 
 
 She very soon came to an open field, with a wood on the other side of it: it looked much darker than the last wood, and Alice felt a *little* timid about going into it. However, on second thoughts, she made up her mind to go on: "for I certainly won't go *back*," she thought to herself, and this was the only way to the Eighth Square.
 
-"This must be the wood," she said thoughtfully to herself, "where things have no names. I wonder what'll become of *my* name when I go in? I shouldn't like to lose it at all—because they'd have to give me another, and it would be almost certain to be an ugly one. But then the fun would be trying to find the creature that had got my old name! That's just like the advertisements, you know, when people lose dogs—'*answers to the name of "Dash:" had on a brass collar*'—just fancy calling everything you met 'Alice,' till one of them answered! Only they wouldn't answer at all, if they were wise."
+"This must be the wood," she said thoughtfully to herself, "where things have no names. I wonder what'll become of *my* name when I go in? I shouldn't like to lose it at all—because they'd have to give me another, and it would be almost certain to be an ugly one. But then the fun would be, trying to find the creature that had got my old name! That's just like the advertisements, you know, when people lose dogs—'*answers to the name of "Dash:" had on a brass collar*'—just fancy calling everything you met 'Alice,' till one of them answered! Only they wouldn't answer at all, if they were wise."
 
-She was rambling on in this way when she reached the wood: it looked very cool and shady. "Well, at any rate it's a great comfort," she said as she stepped under the trees, "after being so hot, to get into the—into *what*?" she went on, rather surprised at not being able to think of the word. "I mean to get under the—under the—under *this*, you know!" putting her hand on the trunk of the tree. "What *does* it call itself, I wonder? I do believe it's got no name—why, to be sure it hasn't!"
+She was rambling on in this way when she reached the wood: it looked very cool and shady. "Well, at any rate it's a great comfort," she said as she stepped under the trees, "after being so hot, to get into the—into the—into *what*?" she went on, rather surprised at not being able to think of the word. "I mean to get under the—under the—under *this*, you know!" putting her hand on the trunk of the tree. "What *does* it call itself, I wonder? I do believe it's got no name—why, to be sure it hasn't!"
 
-She stood silent for a minute, thinking: then she suddenly began again. "Then it really *has* happened, after all! And now, who am I? I *will* remember, if I can! I'm determined to do it!" But being determined didn't help much, and all she could say, after a great deal of puzzling, was, "L, I *know* it begins with L!"
+She stood silent for a minute, thinking: then she suddenly began again. "Then it really *has* happened, after all! And now, who am I? I *will* remember, if I can! I'm determined to do it!" But being determined didn't help her much, and all she could say, after a great deal of puzzling, was, "L, I *know* it begins with L!"
 
 Just then a Fawn came wandering by: it looked at Alice with its large gentle eyes, but didn't seem at all frightened. "Here then! Here then!" Alice said, as she held out her hand and tried to stroke it; but it only started back a little, and then stood looking at her again.
 
@@ -558,26 +560,26 @@ Alice thought, but nothing came of it. "Please, would you tell me what *you* cal
 
 "I'll tell you, if you'll move a little further on," the Fawn said. "I can't remember here."
 
-So they walked on together though the wood, Alice with her arms clasped lovingly round the soft neck of the Fawn, till they came out into another open field, and here the Fawn gave a sudden bound into the air, and shook itself free from Alice's arms. "I'm a Fawn!" it cried out in a voice of delight, "and, dear me! you're a human child!" A sudden look of alarm came into its beautiful brown eyes, and in another moment it had darted away at full speed.
+So they walked on together through the wood, Alice with her arms clasped lovingly round the soft neck of the Fawn, till they came out into another open field, and here the Fawn gave a sudden bound into the air, and shook itself free from Alice's arms. "I'm a Fawn!" it cried out in a voice of delight, "and, dear me! you're a human child!" A sudden look of alarm came into its beautiful brown eyes, and in another moment it had darted away at full speed.
 
-Alice stood looking after it, almost ready to cry with vexation at having lost her dear little fellow-traveller so suddenly. "However, I know my name now." she said, "that's *some* comfort. Alice—Alice—I won't forget it again. And now, which of these finger-posts ought I to follow, I wonder?"
+Alice stood looking after it, almost ready to cry with vexation at having lost her dear little fellow-traveller so suddenly. "However, I know my name now," she said, "that's *some* comfort. Alice—Alice—I won't forget it again. And now, which of these finger-posts ought I to follow, I wonder?"
 
 It was not a very difficult question to answer, as there was only one road through the wood, and the two finger-posts both pointed along it. "I'll settle it," Alice said to herself, "when the road divides and they point different ways."
 
-But this did not seem likely to happen. She went on and on, a long way, but wherever the road divided there were sure to be two finger-posts pointing the same way, one marked "TO TWEEDLEDUM'S HOUSE" and the other "TO THE HOUSE OF TWEEDLEDEE."
+But this did not seem likely to happen. She went on and on, a long way, but wherever the road divided there were sure to be two finger-posts pointing the same way, one marked 'TO TWEEDLEDUM'S HOUSE,' and the other 'TO THE HOUSE OF TWEEDLEDEE.'
 
-"I do believe," said Alice at last, "that they live in the same house! I wonder I never thought of that before—But I can't stay there long. I'll just call and say 'how d'you do?' and ask them the way out of the wood. If I could only get to the Eighth Square before it gets dark!" So she wandered on, talking to herself as she went, till, on turning a sharp corner, she came upon two fat little men, so suddenly that she could not help starting back, but in another moment she recovered herself, feeling sure that they must be
+"I do believe," said Alice at last, "that they live in the same house! I wonder I never thought of that before—But I can't stay there long. I'll just call and say 'How d'ye do?' and ask them the way out of the wood. If I could only get to the Eighth Square before it gets dark!" So she wandered on, talking to herself as she went, till, on turning a sharp corner, she came upon two fat little men, so suddenly that she could not help starting back, but in another moment she recovered herself, feeling sure that they must be
 
 # Chapter IV
 ### *Tweedledum and Tweedledee*
 
-They were standing under a tree, each with an arm round the other's neck, and Alice knew which was which in a moment, because one of them had "DUM" embroidered on his collar, and the other "DEE." "I suppose they've each got 'TWEEDLE' round at the back of the collar," she said to herself.
+They were standing under a tree, each with an arm round the other's neck, and Alice knew which was which in a moment, because one of them had 'DUM' embroidered on his collar, and the other 'DEE.' "I suppose they've each got 'TWEEDLE' round at the back of the collar," she said to herself.
 
-They stood so still that she quite forgot they were alive, and she was just looking round to see if the word 'TWEEDLE' was written at the back of each collar, when she was startled by a voice coming from the one marked "DUM."
+They stood so still that she quite forgot they were alive, and she was just looking round to see if the word 'TWEEDLE' was written at the back of each collar, when she was startled by a voice coming from the one marked 'DUM.'
 
-"If you think we're wax-works," he said, "you ought to pay, you know. Wax-works weren't made to be looked at for nothing, nohow!"
+"If you think we're wax-works," he said, "you ought to pay, you know. Wax-works weren't made to be looked at for nothing. Nohow!"
 
-"Contrariwise," added the one marked "DEE," "if you think we're alive, you ought to speak."
+"Contrariwise," added the one marked 'DEE,' "if you think we're alive, you ought to speak."
 
 "I'm sure I'm very sorry," was all Alice could say; for the words of the old song kept ringing through her head like the ticking of a clock, and she could hardly help saying them out loud:—
 
@@ -597,7 +599,7 @@ They stood so still that she quite forgot they were alive, and she was just look
 
 "I was thinking," Alice said very politely, "which is the best way out of this wood: it's getting so dark. Would you tell me, please?"
 
-But the little men only looked at each other and grinned.
+But the fat little men only looked at each other and grinned.
 
 They looked so exactly like a couple of great schoolboys, that Alice couldn't help pointing her finger at Tweedledum, and saying "First Boy!"
 
@@ -653,7 +655,7 @@ Tweedledee smiled gently, and began again:
 | The sands were dry as dry.
 | You could not see a cloud, because
 | No cloud was in the sky:
-| No birds were flying over head—
+| No birds were flying overhead—
 | There were no birds to fly.
 
 | The Walrus and the Carpenter
@@ -675,16 +677,16 @@ Tweedledee smiled gently, and began again:
 | 'A pleasant walk, a pleasant talk,
 | Along the briny beach:
 | We cannot do with more than four,
-| To give a hand to each.'
+| To give a hand to each.
 
-| The eldest Oyster looked at him.
+| The eldest Oyster looked at him,
 | But never a word he said:
 | The eldest Oyster winked his eye,
 | And shook his heavy head—
 | Meaning to say he did not choose
 | To leave the oyster-bed.
 
-| But four young oysters hurried up,
+| But four young Oysters hurried up,
 | All eager for the treat:
 | Their coats were brushed, their faces washed,
 | Their shoes were clean and neat—
@@ -723,14 +725,14 @@ Tweedledee smiled gently, and began again:
 | 'Is what we chiefly need:
 | Pepper and vinegar besides
 | Are very good indeed—
-| Now if you're ready Oysters dear,
+| Now if you're ready, Oysters dear,
 | We can begin to feed.'
 
 | 'But not on us!' the Oysters cried,
 | Turning a little blue,
 | 'After such kindness, that would be
 | A dismal thing to do!'
-| 'The night is fine,' the Walrus said
+| 'The night is fine,' the Walrus said.
 | 'Do you admire the view?
 
 | 'It was so kind of you to come!
@@ -750,15 +752,15 @@ Tweedledee smiled gently, and began again:
 | 'I weep for you,' the Walrus said.
 | 'I deeply sympathize.'
 | With sobs and tears he sorted out
-| Those of the largest size.
-| Holding his pocket handkerchief
+| Those of the largest size,
+| Holding his pocket-handkerchief
 | Before his streaming eyes.
 
 | 'O Oysters,' said the Carpenter.
 | 'You've had a pleasant run!
 | Shall we be trotting home again?'
 | But answer came there none—
-| And that was scarcely odd, because
+| And this was scarcely odd, because
 | They'd eaten every one."
 
 "I like the Walrus best," said Alice: "because you see he was a *little* sorry for the poor oysters."
@@ -795,15 +797,15 @@ Alice said "Nobody can guess that."
 
 "I shouldn't!" Alice exclaimed indignantly. "Besides, if *I'm* only a sort of thing in his dream, what are *you*, I should like to know?"
 
-"Ditto" said Tweedledum.
+"Ditto," said Tweedledum.
 
-"Ditto, ditto" cried Tweedledee.
+"Ditto, ditto!" cried Tweedledee.
 
 He shouted this so loud that Alice couldn't help saying, "Hush! You'll be waking him, I'm afraid, if you make so much noise."
 
-"Well, it no use *your* talking about waking him," said Tweedledum, "when you're only one of the things in his dream. You know very well you're not real."
+"Well, it's no use *your* talking about waking him," said Tweedledum, "when you're only one of the things in his dream. You know very well you're not real."
 
-"I *am* real!" said Alice and began to cry.
+"I *am* real!" said Alice, and began to cry.
 
 "You won't make yourself a bit realler by crying," Tweedledee remarked: "there's nothing to cry about."
 
@@ -811,7 +813,7 @@ He shouted this so loud that Alice couldn't help saying, "Hush! You'll be waking
 
 "I hope you don't suppose those are real tears?" Tweedledum interrupted in a tone of great contempt.
 
-"I know they're talking nonsense," Alice thought to herself: "and it's foolish to cry about it." So she brushed away her tears, and went on as cheerfully as she could. "At any rate I'd better be getting out of the wood, for really it's coming on very dark. Do you think it's going to rain?"
+"I know they're talking nonsense," Alice thought to herself: "and it's foolish to cry about it." So she brushed away her tears, and went on as cheerfully as she could, "At any rate I'd better be getting out of the wood, for really it's coming on very dark. Do you think it's going to rain?"
 
 Tweedledum spread a large umbrella over himself and his brother, and looked up into it. "No, I don't think it is," he said: "at least—not under *here*. Nohow."
 
@@ -819,7 +821,7 @@ Tweedledum spread a large umbrella over himself and his brother, and looked up i
 
 "It may—if it chooses," said Tweedledee: "we've no objection. Contrariwise."
 
-"Selfish things!" thought Alice, and she was just going to say "Good-night" and leave them, when Tweedledum sprang out from under the umbrella and seized her by the wrist.
+"Selfish things!" thought Alice, and she was just going to say "Good-night" and leave them, when Tweedledum sprang out from under the umbrella, and seized her by the wrist.
 
 "Do you see *that*?" he said, in a voice choking with passion, and his eyes grew large and yellow all in a moment, as he pointed with a trembling finger at a small white thing lying under the tree.
 
@@ -837,13 +839,13 @@ All this time Tweedledee was trying his best to fold up the umbrella, with himse
 
 "I suppose so," the other sulkily replied, as he crawled out of the umbrella: "only *she* must help us to dress up, you know."
 
-So the two brothers went off hand-in-hand into the wood, and returned in a minute with their arms full of things—such as bolsters, blankets, hearth-rugs, table-cloths, dish-covers and coal-scuttles. "I hope you're a good hand at pinning and tying strings?" Tweedledum remarked. "Every one of these things has got to go on, somehow or other."
+So the two brothers went off hand-in-hand into the wood, and returned in a minute with their arms full of things—such as bolsters, blankets, hearth-rugs, table-cloths, dish-covers, and coal-scuttles. "I hope you're a good hand at pinning and tying strings?" Tweedledum remarked. "Every one of these things has got to go on, somehow or other."
 
 Alice said afterwards she had never seen such a fuss made about anything in all her life—the way those two bustled about—and the quantity of things they put on—and the trouble they gave her in tying strings and fastening buttons—"Really they'll be more like bundles of old clothes than anything else, by the time they're ready!" she said to herself, as she arranged a bolster round the neck of Tweedledee, "to keep his head from being cut off," as he said.
 
 "You know," he added very gravely, "it's one of the most serious things that can possibly happen to one in a battle—to get one's head cut off."
 
-Alice laughed aloud: but she managed to turn it into a cough, for fear of hurting his feelings.
+Alice laughed loud: but she managed to turn it into a cough, for fear of hurting his feelings.
 
 "Do I look very pale?" said Tweedledum, coming up to have his helmet tied on. (He *called* it a helmet, though it certainly looked much more like a saucepan.)
 
@@ -851,7 +853,7 @@ Alice laughed aloud: but she managed to turn it into a cough, for fear of hurtin
 
 "I'm very brave generally," he went on in a low voice: "only to-day I happen to have a headache."
 
-"And *I've* got a toothache!" said Tweedledee, who had overheard the remark. "I'm far worse off than you!"
+"And *I've* got a toothache!" said Tweedledee, who had overheard the remark. "I'm far worse than you!"
 
 "Then you'd better not fight to-day," said Alice, thinking it a good opportunity to make peace.
 
@@ -863,7 +865,7 @@ Tweedledee looked at his watch, and said "Half-past four."
 
 "Very well," the other said, rather sadly: "and *she* can watch us—only you'd better not come *very* close," he added: "I generally hit everything I can see—when I get really excited."
 
-"And *I* hit everything within reach," cried Tweedledum, "whether I can see it or not!"
+"And *I* hit every thing within reach," cried Tweedledum, "whether I can see it or not!"
 
 Alice laughed. "You must hit the *trees* pretty often, I should think," she said.
 
@@ -892,15 +894,15 @@ She caught the shawl as she spoke, and looked about for the owner: in another mo
 
 "I'm very glad I happened to be in the way," Alice said, as she helped her to put on her shawl again.
 
-The White Queen only looked at her in a helpless frightened sort of way, and kept repeating something in a whisper to herself that sounded like "bread-and-butter, bread-and-butter," and Alice felt that if there was to be any conversation at all, she must manage it herself. So she began rather timidly: "Am I addressing the White Queen?"
+The White Queen only looked at her in a helpless frightened sort of way, and kept repeating something in a whisper to herself that sounded like "Bread-and-butter, bread-and-butter," and Alice felt that if there was to be any conversation at all, she must manage it herself. So she began rather timidly: "Am I addressing the White Queen?"
 
-"Well, yes, if you call that a-dressing," The Queen said. "It isn't *my* notion of the thing, at all."
+"Well, yes, if you call that a-dressing," the Queen said. "It isn't *my* notion of the thing, at all."
 
 Alice thought it would never do to have an argument at the very beginning of their conversation, so she smiled and said, "If your Majesty will only tell me the right way to begin, I'll do it as well as I can."
 
 "But I don't want it done at all!" groaned the poor Queen. "I've been a-dressing myself for the last two hours."
 
-It would have been all the better, as it seemed to Alice, if she had got some one else to dress her, she was so dreadfully untidy. "Every single thing's crooked," Alice thought to herself, "and she's all over pins!—may I put your shawl straight for you?" she added aloud.
+It would have been all the better, as it seemed to Alice, if she had got some one else to dress her, she was so dreadfully untidy. "Every single thing's crooked," Alice thought to herself, "and she's all over pins!—May I put your shawl straight for you?" she added aloud.
 
 "I don't know what's the matter with it!" the Queen said, in a melancholy voice. "It's out of temper, I think. I've pinned it here, and I've pinned it there, but there's no pleasing it!"
 
@@ -908,7 +910,7 @@ It would have been all the better, as it seemed to Alice, if she had got some on
 
 "The brush has got entangled in it!" the Queen said with a sigh. "And I lost the comb yesterday."
 
-Alice carefully released the brush, and did her best to get the hair into order. "Come, you look rather better now!" she said, after altering most of the pins. "But really you should have a lady's maid!"
+Alice carefully released the brush, and did her best to get the hair into order. "Come, you look rather better now!" she said, after altering most of the pins. "But really you should have a lady's-maid!"
 
 "I'm sure I'll take you with pleasure!" the Queen said. "Twopence a week, and jam every other day."
 
@@ -956,7 +958,7 @@ Alice felt there was no denying *that*. "Of course it would be all the better," 
 
 "But if you *hadn't* done them," the Queen said, "that would have been better still; better, and better, and better!" Her voice went higher with each "better," till it got quite to a squeak at last.
 
-Alice was just beginning to say "There's a mistake somewhere—," when the Queen began screaming so loud that she had to leave the sentence unfinished. "Oh, oh, oh!" shouted the Queen, shaking her hand about as if she wanted to shake it off. "My finger's bleeding! Oh, oh, oh, oh!"
+Alice was just beginning to say "There's a mistake somewhere—," when the Queen began screaming, so loud that she had to leave the sentence unfinished. "Oh, oh, oh!" shouted the Queen, shaking her hand about as if she wanted to shake it off. "My finger's bleeding! Oh, oh, oh, oh!"
 
 Her screams were so exactly like the whistle of a steam-engine, that Alice had to hold both her hands over her ears.
 
@@ -1006,15 +1008,15 @@ The brooch had come undone as she spoke, and a sudden gust of wind blew the Quee
 
 ---
 
-"Oh, much better!" cried the Queen, her voice rising to a squeak as she went on. "Much be-etter! Be-etter! Be-e-e-etter! Be-e-ehh!" The last word ended in a long bleat, so like a sheep that Alice quite started.
+"Oh, much better!" cried the Queen, her voice rising into a squeak as she went on. "Much be-etter! Be-etter! Be-e-e-etter! Be-e-ehh!" The last word ended in a long bleat, so like a sheep that Alice quite started.
 
-She looked at the Queen, who seemed to have suddenly wrapped herself up in wool. Alice rubbed her eyes, and looked again. She couldn't make out what had happened at all. Was she in a shop? And was that really—was it really a *sheep* that was sitting on the other side of the counter? Rub as she could, she could make nothing more of it: she was in a little dark shop, leaning with her elbows on the counter, and opposite to her was an old Sheep, sitting in an arm-chair knitting, and every now and then leaving off to look at her through a great pair of spectacles.
+She looked at the Queen, who seemed to have suddenly wrapped herself up in wool. Alice rubbed her eyes, and looked again. She couldn't make out what had happened at all. Was she in a shop? And was that really—was it really a *sheep* that was sitting on the other side of the counter? Rub as she would, she could make nothing more of it: she was in a little dark shop, leaning with her elbows on the counter, and opposite to her was an old Sheep, sitting in an arm-chair knitting, and every now and then leaving off to look at her through a great pair of spectacles.
 
 "What is it you want to buy?" the Sheep said at last, looking up for a moment from her knitting.
 
-"I don't *quite* know yet," Alice said, very gently. "I should like to look all round me first, if I might."
+"I don't *quite* know yet," Alice said very gently. "I should like to look all round me first, if I might."
 
-"You may look in front of you, and on both sides, if you like," said the Sheep: "but you can't look *all* round you—unless you've got eyes at the back of your head."
+"You may look in front of you, and on both sides, if you like," said the Sheep; "but you can't look *all* round you—unless you've got eyes at the back of your head."
 
 But these, as it happened, Alice had *not* got: so she contented herself with turning round, looking at the shelves as she came to them.
 
@@ -1022,7 +1024,7 @@ The shop seemed to be full of all manner of curious things—but the oddest part
 
 "Things flow about so here!" she said at last in a plaintive tone, after she had spent a minute or so in vainly pursuing a large bright thing, that looked sometimes like a doll and sometimes like a work-box, and was always in the shelf next above the one she was looking at. "And this one is the most provoking of all—but I'll tell you what—" she added, as a sudden thought struck her, "I'll follow it up to the very top shelf of all. It'll puzzle it to go through the ceiling, I expect!"
 
-But even this plan failed: the "thing" went through the ceiling as quietly as possible, as if it were quite used to it.
+But even this plan failed: the 'thing' went through the ceiling as quietly as possible, as if it were quite used to it.
 
 "Are you a child or a teetotum?" the Sheep said, as she took up another pair of needles. "You'll make me giddy soon, if you go on turning round like that." She was now working with fourteen pairs at once, and Alice couldn't help looking at her in great astonishment.
 
@@ -1046,11 +1048,11 @@ This didn't sound like a remark that needed any answer, so Alice said nothing, b
 
 "In the water, of course!" said the Sheep, sticking some of the needles into her hair, as her hands were full. "Feather, I say!"
 
-"*Why* do you say 'feather' so often?" Alice asked at last, rather vexed. "I'm not a bird!"
+"*Why* do you say 'Feather' so often?" Alice asked at last, rather vexed. "I'm not a bird!"
 
 "You are," said the Sheep: "you're a little goose."
 
-This offended Alice a little, so there was no more conversation for a minute or two, while the boat glided gently on, sometimes among beds of weeds (which made the oars stick fast in the water, worse then ever), and sometimes under trees, but always with the same tall river-banks frowning over their heads.
+This offended Alice a little, so there was no more conversation for a minute or two, while the boat glided gently on, sometimes among beds of weeds (which made the oars stick fast in the water, worse than ever), and sometimes under trees, but always with the same tall river-banks frowning over their heads.
 
 "Oh, please! There are some scented rushes!" Alice cried in a sudden transport of delight. "There really are—and *such* beauties!"
 
@@ -1060,7 +1062,7 @@ This offended Alice a little, so there was no more conversation for a minute or 
 
 "How am *I* to stop it?" said the Sheep. "If you leave off rowing, it'll stop of itself."
 
-So the boat was left to drift down the stream as it would, till it glided gently in among the waving rushes. And then the little sleeves were carefully rolled up, and the little arms were plunged in elbow-deep to get the rushes a good long way down before breaking them off—and for a while Alice forgot all about the Sheep and the knitting, as she bent over the side of the boat, with just the ends of her tangled hair dipping into the water—while with bright eager eyes she caught at one bunch after another of the darling scented rushes.
+So the boat was left to drift down the stream as it would, till it glided gently in among the waving rushes. And then the little sleeves were carefully rolled up, and the little arms were plunged in elbow-deep, to get hold of the rushes a good long way down before breaking them off—and for a while Alice forgot all about the Sheep and the knitting, as she bent over the side of the boat, with just the ends of her tangled hair dipping into the water—while with bright eager eyes she caught at one bunch after another of the darling scented rushes.
 
 "I only hope the boat won't tipple over!" she said to herself. "Oh, *what* a lovely one! Only I couldn't quite reach it." And it certainly *did* seem a little provoking ("almost as if it happened on purpose," she thought) that, though she managed to pick plenty of beautiful rushes as the boat glided by, there was always a more lovely one that she couldn't reach.
 
@@ -1068,11 +1070,11 @@ So the boat was left to drift down the stream as it would, till it glided gently
 
 What mattered it to her just then that the rushes had begun to fade, and to lose all their scent and beauty, from the very moment that she picked them? Even real scented rushes, you know, last only a very little while—and these, being dream-rushes, melted away almost like snow, as they lay in heaps at her feet—but Alice hardly noticed this, there were so many other curious things to think about.
 
-They hadn't gone much farther before the blade of one of the oars got fast in the water and *wouldn't* come out again (so Alice explained it afterwards), and the consequence was that the handle of it caught her under the chin, and, in spite of a series of little shrieks of "Oh, oh, oh!" from poor Alice, it swept her straight off the seat, and down among the heap of rushes.
+They hadn't gone much farther before the blade of one of the oars got fast in the water and *wouldn't* come out again (so Alice explained it afterwards), and the consequence was that the handle of it caught her under the chin, and, in spite of a series of little shrieks of 'Oh, oh, oh!' from poor Alice, it swept her straight off the seat, and down among the heap of rushes.
 
-However, she wasn't hurt, and was soon up again: the Sheep went on with her knitting all the while, just as if nothing had happened. "That was a nice crab you caught!" she remarked, as Alice got back into her place, very much relieved to find herself still in the boat.
+However, she wasn't a bit hurt, and was soon up again: the Sheep went on with her knitting all the while, just as if nothing had happened. "That was a nice crab you caught!" she remarked, as Alice got back into her place, very much relieved to find herself still in the boat.
 
-"Was it? I didn't see it," Said Alice, peeping cautiously over the side of the boat into the dark water. "I wish it hadn't let go—I should so like to see a little crab to take home with me!" But the Sheep only laughed scornfully, and went on with her knitting.
+"Was it? I didn't see it," said Alice, peeping cautiously over the side of the boat into the dark water. "I wish it hadn't let go—I should so like a little crab to take home with me!" But the Sheep only laughed scornfully, and went on with her knitting.
 
 "Are there many crabs here?" said Alice.
 
@@ -1082,7 +1084,7 @@ However, she wasn't hurt, and was soon up again: the Sheep went on with her knit
 
 "I should like to buy an egg, please," she said timidly. "How do you sell them?"
 
-"Fivepence farthing for one—Twopence for two," the Sheep replied.
+"Fivepence farthing for one—twopence for two," the Sheep replied.
 
 "Then two are cheaper than one?" Alice said in a surprised tone, taking out her purse.
 
@@ -1107,9 +1109,9 @@ It might have been written a hundred times, easily, on that enormous face. Humpt
 
 "And how exactly like an egg he is!" she said aloud, standing with her hands ready to catch him, for she was every moment expecting him to fall.
 
-"It's *very* provoking," Humpty Dumpty said after a long silence, looking away from Alice as he spoke, "to be called an egg—*Very!*"
+"It's *very* provoking," Humpty Dumpty said after a long silence, looking away from Alice as he spoke, "to be called an egg—*very*!"
 
-"I said you *looked* like an egg, Sir," Alice gently explained. "And some eggs are very pretty, you know" she added, hoping to turn her remark into a sort of a compliment.
+"I said you *looked* like an egg, Sir," Alice gently explained. "And some eggs are very pretty, you know," she added, hoping to turn her remark into a sort of compliment.
 
 "Some people," said Humpty Dumpty, looking away from her as usual, "have no more sense than a baby!"
 
@@ -1122,11 +1124,11 @@ Alice didn't know what to say to this: it wasn't at all like conversation, she t
 
 "That last line is much too long for the poetry," she added, almost out loud, forgetting that Humpty Dumpty would hear her.
 
-"Don't stand there chattering to yourself like that," Humpty Dumpty said, looking at her for the first time, "but tell me your name and your business."
+"Don't stand chattering to yourself like that," Humpty Dumpty said, looking at her for the first time, "but tell me your name and your business."
 
 "My *name* is Alice, but—"
 
-"It's a stupid enough name!" Humpty Dumpty interrupted impatiently. "What does it mean?"
+"It's a stupid name enough!" Humpty Dumpty interrupted impatiently. "What does it mean?"
 
 "*Must* a name mean something?" Alice asked doubtfully.
 
@@ -1138,7 +1140,7 @@ Alice didn't know what to say to this: it wasn't at all like conversation, she t
 
 "Don't you think you'd be safer down on the ground?" Alice went on, not with any idea of making another riddle, but simply in her good-natured anxiety for the queer creature. "That wall is so *very* narrow!"
 
-"What tremendously easy riddles you ask!" Humpty Dumpty growled out. "Of course I don't think so! Why, if ever I *did* fall off—which there's no chance of—but *if* I did—" Here he pursed his lips and looked so solemn and grand that Alice could hardly help laughing. "*If* I did fall," he went on, "*The King has promised me—with his very own mouth*—to—to—"
+"What tremendously easy riddles you ask!" Humpty Dumpty growled out. "Of course I don't think so! Why, if ever I *did* fall off—which there's no chance of—but *if* I did—" Here he pursed up his lips, and looked so solemn and grand that Alice could hardly help laughing. "*If* I did fall," he went on, "*the King has promised me*—ah, you may turn pale, if you like! You didn't think I was going to say that, did you? *The King has promised me—with his very own mouth*—to—to—"
 
 "To send all his horses and all his men," Alice interrupted, rather unwisely.
 
@@ -1168,7 +1170,7 @@ Alice didn't want to begin another argument, so she said nothing.
 
 "I never ask advice about growing," Alice said indignantly.
 
-"Too proud?" the other inquired.
+"Too proud?" the other enquired.
 
 Alice felt even more indignant at this suggestion. "I mean," she said, "that one can't help growing older."
 
@@ -1176,7 +1178,7 @@ Alice felt even more indignant at this suggestion. "I mean," she said, "that one
 
 "What a beautiful belt you've got on!" Alice suddenly remarked.
 
-(They had had quite enough of the subject of age, she thought: and if they really were to take turns in choosing subjects, it was her turn now.) "At least," she corrected herself on second thoughts, "a beautiful cravat, I should have said—no, a belt, I mean—I beg your pardon!" she added in dismay, for Humpty Dumpty looked thoroughly offended, and she began to wish she hadn't chosen that subject. "If I only knew," she thought to herself, "which was neck and which was waist!"
+(They had had quite enough of the subject of age, she thought: and if they really were to take turns in choosing subjects, it was her turn now.) "At least," she corrected herself on second thoughts, "a beautiful cravat, I should have said—no, a belt, I mean—I beg your pardon!" she added in dismay, for Humpty Dumpty looked thoroughly offended, and she began to wish she hadn't chosen that subject. "If only I knew," she thought to herself, "which was neck and which was waist!"
 
 Evidently Humpty Dumpty was very angry, though he said nothing for a minute or two. When he *did* speak again, it was in a deep growl.
 
@@ -1240,7 +1242,7 @@ Humpty Dumpty smiled contemptuously. "Of course you don't—till I tell you. I m
 
 Alice was too much puzzled to say anything, so after a minute Humpty Dumpty began again. "They've a temper, some of them—particularly verbs, they're the proudest—adjectives you can do anything with, but not verbs—however, *I* can manage the whole lot of them! Impenetrability! That's what *I* say!"
 
-"Would you tell me, please," said Alice "what that means?"
+"Would you tell me, please," said Alice, "what that means?"
 
 "Now you talk like a reasonable child," said Humpty Dumpty, looking very much pleased. "I meant by 'impenetrability' that we've had enough of that subject, and it would be just as well if you'd mention what you mean to do next, as I suppose you don't mean to stop here all the rest of your life."
 
@@ -1256,12 +1258,12 @@ Alice was too much puzzled to say anything, so after a minute Humpty Dumpty bega
 
 "You seem very clever at explaining words, Sir," said Alice. "Would you kindly tell me the meaning of the poem called 'Jabberwocky'?"
 
-"Let's hear it," said Humpty Dumpty. "I can explain all the poems that were ever invented—and a good many that haven't been invented just yet."
+"Let's hear it," said Humpty Dumpty. "I can explain all the poems that ever were invented—and a good many that haven't been invented just yet."
 
 This sounded very hopeful, so Alice repeated the first verse:
 
 | ’Twas brillig, and the slithy toves
-| Did gyre and gimble in the wabe;
+| Did gyre and gimble in the wabe:
 | All mimsy were the borogoves,
 | And the mome raths outgrabe.
 
@@ -1275,13 +1277,13 @@ This sounded very hopeful, so Alice repeated the first verse:
 
 "Well, '*toves*' are something like badgers—they're something like lizards—and they're something like corkscrews."
 
-"They must be very curious looking creatures."
+"They must be very curious-looking creatures."
 
 "They are that," said Humpty Dumpty: "also they make their nests under sun-dials—also they live on cheese."
 
-"And what's the '*gyre*' and to '*gimble*'?"
+"And what's to '*gyre*' and to '*gimble*'?"
 
-"To '*gyre*' is to go round and round like a gyroscope. To '*gimble*' is to make holes like a gimlet."
+"To '*gyre*' is to go round and round like a gyroscope. To '*gimble*' is to make holes like a gimblet."
 
 "And '*the wabe*' is the grass-plot round a sun-dial, I suppose?" said Alice, surprised at her own ingenuity.
 
@@ -1289,7 +1291,7 @@ This sounded very hopeful, so Alice repeated the first verse:
 
 "And a long way beyond it on each side," Alice added.
 
-"Exactly so. Well, then, '*mimsy*' is 'flimsy and miserable' (there's another portmanteau for you). And a '*borogove*' is a thin shabby-looking bird with its feathers sticking out all round—something like a live mop."
+"Exactly so. Well then, '*mimsy*' is 'flimsy and miserable' (there's another portmanteau for you). And a '*borogove*' is a thin shabby-looking bird with its feathers sticking out all round—something like a live mop."
 
 "And then '*mome raths*'?" said Alice. "I'm afraid I'm giving you a great deal of trouble."
 
@@ -1297,7 +1299,7 @@ This sounded very hopeful, so Alice repeated the first verse:
 
 "And what does '*outgrabe*' mean?"
 
-"Well, '*outgrabing*' is something between bellowing and whistling, with a kind of sneeze in the middle: however, you'll hear it done, maybe—down in the wood yonder—and when you've once heard it you'll be *quite* content. Who's been repeating all that hard stuff to you?"
+"Well, '*outgribing*' is something between bellowing and whistling, with a kind of sneeze in the middle: however, you'll hear it done, maybe—down in the wood yonder—and when you've once heard it you'll be *quite* content. Who's been repeating all that hard stuff to you?"
 
 "I read it in a book," said Alice. "But I had some poetry repeated to me, much easier than that, by—Tweedledee, I think it was."
 
@@ -1399,7 +1401,7 @@ This was rather sudden, Alice thought: but, after such a *very* strong hint that
 
 "The face is what one goes by, generally," Alice remarked in a thoughtful tone.
 
-"That's just what I complain of," said Humpty Dumpty. "Your face is the same as everybody has—the two eyes, so—" (marking their places in the air with this thumb) "nose in the middle, mouth under. It's always the same. Now if you had the two eyes on the same side of the nose, for instance—or the mouth at the top—that would be *some* help."
+"That's just what I complain of," said Humpty Dumpty. "Your face is the same as everybody has—the two eyes, so—" (marking their places in the air with his thumb) "nose in the middle, mouth under. It's always the same. Now if you had the two eyes on the same side of the nose, for instance—or the mouth at the top—that would be *some* help."
 
 "It wouldn't look nice," Alice objected. But Humpty Dumpty only shut his eyes and said "Wait till you've tried."
 
@@ -1412,7 +1414,7 @@ The next moment soldiers came running through the wood, at first in twos and thr
 
 She thought that in all her life she had never seen soldiers so uncertain on their feet: they were always tripping over something or other, and whenever one went down, several more always fell over him, so that the ground was soon covered with little heaps of men.
 
-Then came the horses. Having four feet, these managed rather better than the foot-soldiers: but even *they* stumbled now and then; and it seemed to be a regular rule that, whenever a horse stumbled the rider fell off instantly. The confusion got worse every moment, and Alice was very glad to get out of the wood into an open place, where she found the White King seated on the ground, busily writing in his memorandum-book.
+Then came the horses. Having four feet, these managed rather better than the foot-soldiers: but even *they* stumbled now and then; and it seemed to be a regular rule that, whenever a horse stumbled, the rider fell off instantly. The confusion got worse every moment, and Alice was very glad to get out of the wood into an open place, where she found the White King seated on the ground, busily writing in his memorandum-book.
 
 "I've sent them all!" the King cried in a tone of delight, on seeing Alice. "Did you happen to meet any soldiers, my dear, as you came through the wood?"
 
@@ -1422,11 +1424,11 @@ Then came the horses. Having four feet, these managed rather better than the foo
 
 "I see nobody on the road," said Alice.
 
-"I only wish *I* had such eyes," the King remarked in a fretful tone. "To be able to see Nobody! And at that distance, too! Why, it's as much as *I* can do to see real people, by this light!"
+"I only wish *I* had such eyes," the King remarked in a fretful tone. "To be able to see Nobody! And at that distance too! Why, it's as much as *I* can do to see real people, by this light!"
 
-All this was lost on Alice, who was still looking intently along the road, shading her eyes with one hand. "I see somebody now!" she exclaimed at last. "But he's coming very slowly—and what curious attitudes he goes into!" (For the messenger kept skipping up and down, and wriggling like an eel, as he came along, with his great hands spread out like fans on each side.)
+All this was lost on Alice, who was still looking intently along the road, shading her eyes with one hand. "I see somebody now!" she exclaimed at last. "But he's coming very slowly—and what curious attitudes he goes into!" (For the Messenger kept skipping up and down, and wriggling like an eel, as he came along, with his great hands spread out like fans on each side.)
 
-"Not at all," said the King. "He's an Anglo-Saxon Messenger—and those are Anglo-Saxon attitudes. He only does them when he's happy. His name is Haigha." (He pronounced it so as to rhyme with "mayor.")
+"Not at all," said the King. "He's an Anglo-Saxon Messenger—and those are Anglo-Saxon attitudes. He only does them when he's happy. His name is Haigha." (He pronounced it so as to rhyme with 'mayor.')
 
 "I love my love with an H," Alice couldn't help beginning, "because he is Happy. I hate him with an H, because he is Hideous. I fed him with—with—with Ham-sandwiches and Hay. His name is Haigha, and he lives—"
 
@@ -1438,7 +1440,7 @@ All this was lost on Alice, who was still looking intently along the road, shadi
 
 "I only meant that I didn't understand," said Alice. "Why one to come and one to go?"
 
-"Didn't I tell you?" the King repeated impatiently. "I must have *two*—to fetch and carry. One to fetch, and one to carry."
+"Don't I tell you?" the King repeated impatiently. "I must have *two*—to fetch and carry. One to fetch, and one to carry."
 
 At this moment the Messenger arrived: he was far too much out of breath to say a word, and could only wave his hands about, and make the most fearful faces at the poor King.
 
@@ -1466,7 +1468,7 @@ Alice was glad to see that it revived him a good deal. "There's nothing like eat
 
 "Quite right," said the King: "this young lady saw him too. So of course Nobody walks slower than you."
 
-"I do my best," the Messenger said in a sulky tone. "I'm sure nobody walks much faster than I do!"
+"I do my best," the Messenger said in a sullen tone. "I'm sure nobody walks much faster than I do!"
 
 "He can't do that," said the King, "or else he'd have been here first. However, now you've got your breath, you may tell us what's happened in the town."
 
@@ -1476,7 +1478,7 @@ Alice was glad to see that it revived him a good deal. "There's nothing like eat
 
 "It would have to be a very tiny earthquake!" thought Alice. "Who are at it again?" she ventured to ask.
 
-"Why the Lion and the Unicorn, of course," said the King.
+"Why, the Lion and the Unicorn, of course," said the King.
 
 "Fighting for the crown?"
 
@@ -1497,11 +1499,11 @@ Alice was glad to see that it revived him a good deal. "There's nothing like eat
 
 Alice had no more breath for talking, so they trotted on in silence, till they came in sight of a great crowd, in the middle of which the Lion and Unicorn were fighting. They were in such a cloud of dust, that at first Alice could not make out which was which: but she soon managed to distinguish the Unicorn by his horn.
 
-They placed themselves close to where Hatta, the other messenger, was standing watching the fight, with a cup of tea in one hand and a piece of bread-and-butter in the other.
+They placed themselves close to where Hatta, the other Messenger, was standing watching the fight, with a cup of tea in one hand and a piece of bread-and-butter in the other.
 
 "He's only just out of prison, and he hadn't finished his tea when he was sent in," Haigha whispered to Alice: "and they only give them oyster-shells in there—so you see he's very hungry and thirsty. How are you, dear child?" he went on, putting his arm affectionately round Hatta's neck.
 
-Hatta looked round and nodded, and went on with his bread and butter.
+Hatta looked round and nodded, and went on with his bread-and-butter.
 
 "Were you happy in prison, dear child?" said Haigha.
 
@@ -1517,7 +1519,7 @@ Hatta made a desperate effort, and swallowed a large piece of bread-and-butter. 
 
 "It's waiting for ’em now," said Hatta: "this is a bit of it as I'm eating."
 
-There was a pause in the fight just then, and the Lion and the Unicorn sat down, panting, while the King called out "Ten minutes allowed for refreshments!" Haigha and Hatta set to work at once, carrying rough trays of white and brown bread. Alice took a piece to taste, but it was *very* dry.
+There was a pause in the fight just then, and the Lion and the Unicorn sat down, panting, while the King called out "Ten minutes allowed for refreshments!" Haigha and Hatta set to work at once, carrying round trays of white and brown bread. Alice took a piece to taste, but it was *very* dry.
 
 "I don't think they'll fight any more to-day," the King said to Hatta: "go and order the drums to begin." And Hatta went bounding away like a grasshopper.
 
@@ -1533,7 +1535,7 @@ At this moment the Unicorn sauntered by them, with his hands in his pockets. "I 
 
 "A little—a little," the King replied, rather nervously. "You shouldn't have run him through with your horn, you know."
 
-"It didn't hurt him," the Unicorn said carelessly, and he was going on, when his eye happened to fall upon Alice: he turned round rather instantly, and stood for some time looking at her with an air of the deepest disgust.
+"It didn't hurt him," the Unicorn said carelessly, and he was going on, when his eye happened to fall upon Alice: he turned round instantly, and stood for some time looking at her with an air of the deepest disgust.
 
 "What—is—this?" he said at last.
 
@@ -1561,7 +1563,7 @@ The Lion had joined them while this was going on: he looked very tired and sleep
 
 "Ah, what *is* it, now?" the Unicorn cried eagerly. "You'll never guess! *I* couldn't."
 
-The Lion looked at Alice wearily. "Are you animal—vegetable—or mineral?" he said, yawning at every other word.
+The Lion looked at Alice wearily. "Are you animal—or vegetable—or mineral?" he said, yawning at every other word.
 
 "It's a fabulous monster!" the Unicorn cried out, before Alice could reply.
 
@@ -1581,7 +1583,7 @@ Here the King interrupted, to prevent the quarrel going on: he was very nervous,
 
 "I'm sure I don't know," the Lion growled out as he lay down again. "There was too much dust to see anything. What a time the Monster is, cutting up that cake!"
 
-Alice had seated herself on the bank of a little brook, with the great dish on her knees, and was sawing away diligently with the knife. "It's very provoking!" she said, in reply to the Lion (she was getting quite used to being called "the Monster"). "I've cut several slices already, but they always join on again!"
+Alice had seated herself on the bank of a little brook, with the great dish on her knees, and was sawing away diligently with the knife. "It's very provoking!" she said, in reply to the Lion (she was getting quite used to being called 'the Monster'). "I've cut several slices already, but they always join on again!"
 
 "You don't know how to manage Looking-glass cakes," the Unicorn remarked. "Hand it round first, and cut it afterwards."
 
@@ -1606,7 +1608,7 @@ and had just time to see the Lion and the Unicorn rise to their feet, with angry
 
 After a while the noise seemed gradually to die away, till all was dead silence, and Alice lifted up her head in some alarm. There was no one to be seen, and her first thought was that she must have been dreaming about the Lion and the Unicorn and those queer Anglo-Saxon Messengers. However, there was the great dish still lying at her feet, on which she had tried to cut the plum-cake, "So I wasn't dreaming, after all," she said to herself, "unless—unless we're all part of the same dream. Only I do hope it's *my* dream, and not the Red King's! I don't like belonging to another person's dream," she went on in a rather complaining tone: "I've a great mind to go and wake him, and see what happens!"
 
-At this moment her thoughts were interrupted by a loud shouting of "Ahoy! Ahoy! Check!" and a Knight dressed in crimson armour came galloping down upon her, brandishing a great club. Just as he reached her, the horse stopped suddenly: "You're my prisoner!" the Knight cried, as he tumbled off his horse.
+At this moment her thoughts were interrupted by a loud shouting of "Ahoy! Ahoy! Check!" and a Knight, dressed in crimson armour, came galloping down upon her, brandishing a great club. Just as he reached her, the horse stopped suddenly: "You're my prisoner!" the Knight cried, as he tumbled off his horse.
 
 Startled as she was, Alice was more frightened for him than for herself at the moment, and watched him with some anxiety as he mounted again. As soon as he was comfortably in the saddle, he began once more "You're my—" but here another voice broke in "Ahoy! Ahoy! Check!" and Alice looked round in some surprise for the new enemy.
 
@@ -1636,7 +1638,7 @@ Another Rule of Battle, that Alice had not noticed, seemed to be that they alway
 
 "Now one can breathe more easily," said the Knight, putting back his shaggy hair with both hands, and turning his gentle face and large mild eyes to Alice. She thought she had never seen such a strange-looking soldier in all her life.
 
-He was dressed in tin armour, which seemed to fit him very badly, and he had a queer-shaped little deal box fastened across his shoulder, upside-down, and with the lid hanging open. Alice looked at it with great curiosity.
+He was dressed in tin armour, which seemed to fit him very badly, and he had a queer-shaped little deal box fastened across his shoulders, upside-down, and with the lid hanging open. Alice looked at it with great curiosity.
 
 "I see you're admiring my little box." the Knight said in a friendly tone. "It's my own invention—to keep clothes and sandwiches in. You see I carry it upside-down, so that the rain can't get in."
 
@@ -1654,19 +1656,19 @@ Alice shook her head.
 
 "I was wondering what the mouse-trap was for," said Alice. "It isn't very likely there would be any mice on the horse's back."
 
-"Not very likely, perhaps," said the Knight: "but if they *do* come, I don't choose to have them running all about."
+"Not very likely, perhaps," said the Knight; "but if they *do* come, I don't choose to have them running all about."
 
 "You see," he went on after a pause, "it's as well to be provided for *everything*. That's the reason the horse has all those anklets round his feet."
 
 "But what are they for?" Alice asked in a tone of great curiosity.
 
-"To guard against the bites of sharks," the Knight replied. "It's an invention of my own. And now help me on. I'll go with you to the end of the wood—What's the dish for?"
+"To guard against the bites of sharks," the Knight replied. "It's an invention of my own. And now help me on. I'll go with you to the end of the wood—What's that dish for?"
 
 "It's meant for plum-cake," said Alice.
 
 "We'd better take it with us," the Knight said. "It'll come in handy if we find any plum-cake. Help me to get it into this bag."
 
-This took a very long time to manage, though Alice held the bag open very carefully, because the Knight was so *very* awkward in putting in the dish: the first two or three times that he tried he fell in himself instead. "It's rather a tight fit, you see," he said, as they got it in a last; "There are so many candlesticks in the bag." And he hung it to the saddle, which was already loaded with bunches of carrots, and fire-irons, and many other things.
+This took a long time to manage, though Alice held the bag open very carefully, because the Knight was so *very* awkward in putting in the dish: the first two or three times that he tried he fell in himself instead. "It's rather a tight fit, you see," he said, as they got it in at last; "there are so many candlesticks in the bag." And he hung it to the saddle, which was already loaded with bunches of carrots, and fire-irons, and many other things.
 
 "I hope you've got your hair well fastened on?" he continued, as they set off.
 
@@ -1712,7 +1714,7 @@ He let go the bridle, and stretched out both his arms to show Alice what he mean
 
 "I'll get one," the Knight said thoughtfully to himself. "One or two—several."
 
-There was a short silence after this, and then the Knight went on again. "I'm a great hand at inventing things. Now, I daresay you noticed, that last time you picked me up, that I was looking rather thoughtful?"
+There was a short silence after this, and then the Knight went on again. "I'm a great hand at inventing things. Now, I daresay you noticed, the last time you picked me up, that I was looking rather thoughtful?"
 
 "You *were* a little grave," said Alice.
 
@@ -1720,7 +1722,7 @@ There was a short silence after this, and then the Knight went on again. "I'm a 
 
 "Very much indeed," Alice said politely.
 
-"I'll tell you how I came to think of it," said the Knight. "You see, I said to myself, 'The only difficulty is with the feet: the *head* is high enough already.' Now, first I put my head on the top of the gate—then I stand on my head—then the feet are high enough, you see—then I'm over, you see."
+"I'll tell you how I came to think of it," said the Knight. "You see, I said to myself, 'The only difficulty is with the feet: the *head* is high enough already.' Now, first I put my head on the top of the gate—then the head's high enough—then I stand on my head—then the feet are high enough, you see—then I'm over, you see."
 
 "Yes, I suppose you'd be over when that was done," Alice said thoughtfully: "but don't you think it would be rather hard?"
 
@@ -1728,9 +1730,9 @@ There was a short silence after this, and then the Knight went on again. "I'm a 
 
 He looked so vexed at the idea, that Alice changed the subject hastily. "What a curious helmet you've got!" she said cheerfully. "Is that your invention too?"
 
-The Knight looked down proudly at his helmet, which hung from the saddle. "Yes," he said, "but I've invented a better one than that—like a sugar loaf. When I used to wear it, if I fell off the horse, it always touched the ground directly. So I had a *very* little way to fall, you see—But there *was* the danger of falling *into* it, to be sure. That happened to me once—and the worst of it was, before I could get out again, the other White Knight came and put it on. He thought it was his own helmet."
+The Knight looked down proudly at his helmet, which hung from the saddle. "Yes," he said, "but I've invented a better one than that—like a sugar-loaf. When I used to wear it, if I fell off the horse, it always touched the ground directly. So I had a *very* little way to fall, you see—But there *was* the danger of falling *into* it, to be sure. That happened to me once—and the worst of it was, before I could get out again, the other White Knight came and put it on. He thought it was his own helmet."
 
-The knight looked so solemn about it that Alice did not dare to laugh. "I'm afraid you must have hurt him," she said in a trembling voice, "being on the top of his head."
+The Knight looked so solemn about it that Alice did not dare to laugh. "I'm afraid you must have hurt him," she said in a trembling voice, "being on the top of his head."
 
 "I had to kick him, of course," the Knight said, very seriously. "And then he took the helmet off again—but it took hours and hours to get me out. I was as fast as—as lightning, you know."
 
@@ -1746,7 +1748,7 @@ The Knight looked surprised at the question. "What does it matter where my body 
 
 "Now the cleverest thing of the sort that I ever did," he went on after a pause, "was inventing a new pudding during the meat-course."
 
-"In time to have it cooked for the next course?" said Alice.
+"In time to have it cooked for the next course?" said Alice. "Well, that *was* quick work, certainly!"
 
 "Well, not the *next* course," the Knight said in a slow thoughtful tone: "no, certainly not the next *course*."
 
@@ -1756,11 +1758,11 @@ The Knight looked surprised at the question. "What does it matter where my body 
 
 "What did you mean it to be made of?" Alice asked, hoping to cheer him up, for the poor Knight seemed quite low-spirited about it.
 
-"It began with blotting paper," the Knight answered with a groan.
+"It began with blotting-paper," the Knight answered with a groan.
 
 "That wouldn't be very nice, I'm afraid—"
 
-"Not very nice *alone*," he interrupted, quite eagerly: "but you've no idea what a difference it makes mixing it with other things—such as gunpowder and sealing-wax. And here I must leave you." They had just come to the end of the wood.
+"Not very nice *alone*," he interrupted, quite eagerly: "but you've no idea what a difference it makes, mixing it with other things—such as gunpowder and sealing-wax. And here I must leave you." They had just come to the end of the wood.
 
 Alice could only look puzzled: she was thinking of the pudding.
 
@@ -1768,7 +1770,7 @@ Alice could only look puzzled: she was thinking of the pudding.
 
 "Is it very long?" Alice asked, for she had heard a good deal of poetry that day.
 
-"It's long," said the Knight, "but very, *very* beautiful. Everybody that hears me sing it—either it brings the *tears* into their eyes, or else—"
+"It's long," said the Knight, "but it's very, *very* beautiful. Everybody that hears me sing it—either it brings the *tears* into their eyes, or else—"
 
 "Or else what?" said Alice, for the Knight had made a sudden pause.
 
@@ -1780,7 +1782,7 @@ Alice could only look puzzled: she was thinking of the pudding.
 
 "Then I ought to have said 'That's what the *song* is called'?" Alice corrected herself.
 
-"No, you oughtn't: that's quite another thing! The *song* is called '*Ways and Means*': but that's only what it's *called*, you know!"
+"No, you oughtn't: that's quite another thing! The *song* is called '*Ways And Means*': but that's only what it's *called*, you know!"
 
 "Well, what *is* the song, then?" said Alice, who was by this time completely bewildered.
 
@@ -1797,7 +1799,7 @@ Of all the strange things that Alice saw in her journey Through The Looking-Glas
 | I saw an aged aged man,
 | A-sitting on a gate.
 | 'Who are you, aged man?' I said,
-| 'and how is it you live?'
+| 'And how is it you live?'
 | And his answer trickled through my head
 | Like water through a sieve.
 
@@ -1816,7 +1818,7 @@ Of all the strange things that Alice saw in her journey Through The Looking-Glas
 | That they could not be seen.
 | So, having no reply to give
 | To what the old man said,
-| I cried, 'Come, tell me how you live!'
+| I cried 'Come, tell me how you live!'
 | And thumped him on the head.
 
 | His accents mild took up the tale:
@@ -1824,7 +1826,7 @@ Of all the strange things that Alice saw in her journey Through The Looking-Glas
 | And when I find a mountain-rill,
 | I set it in a blaze;
 | And thence they make a stuff they call
-| Rolands' Macassar Oil—
+| Rowlands' Macassar Oil—
 | Yet twopence-halfpenny is all
 | They give me for my toil.'
 
@@ -1865,12 +1867,12 @@ Of all the strange things that Alice saw in her journey Through The Looking-Glas
 | Might drink my noble health.
 
 | And now, if e'er by chance I put
-| My fingers into glue
+| My fingers into glue,
 | Or madly squeeze a right-hand foot
 | Into a left-hand shoe,
 | Or if I drop upon my toe
 | A very heavy weight,
-| I weep, for it reminds me so,
+| I weep, for it reminds me so
 | Of that old man I used to know—
 | Whose look was mild, whose speech was slow,
 | Whose hair was whiter than the snow,
@@ -1896,7 +1898,7 @@ So they shook hands, and then the Knight rode slowly away into the forest. "It w
 
 ---
 
-and threw herself down to rest on a lawn as soft as moss, with little flower-beds dotted about it here and there. "Oh, how glad I am to get here! And what *is* this on my head?" she exclaimed in a tone of dismay, as she put her hands up to something very heavy, and fitted tight all round her head.
+and threw herself down to rest on a lawn as soft as moss, with little flower-beds dotted about it here and there. "Oh, how glad I am to get here! And what *is* this on my head?" she exclaimed in a tone of dismay, as she put her hands up to something very heavy, that fitted tight all round her head.
 
 "But how *can* it have got there without my knowing it?" she said to herself, as she lifted it off, and set it on her lap to make out what it could possibly be.
 
@@ -1905,13 +1907,13 @@ It was a golden crown.
 # Chapter IX
 ### *Queen Alice*
 
-"Well, this *is* grand!" said Alice. "I never expected I should be a Queen so soon—and I'll tell you what it is, your majesty," she went on in a severe tone (she was always rather fond of scolding herself), "it'll never do for you to be lolling about on the grass like that! Queens have to be dignified, you know!"
+"Well, this *is* grand!" said Alice. "I never expected I should be a Queen so soon—and I'll tell you what it is, your Majesty," she went on in a severe tone (she was always rather fond of scolding herself), "it'll never do for you to be lolling about on the grass like that! Queens have to be dignified, you know!"
 
 So she got up and walked about—rather stiffly just at first, as she was afraid that the crown might come off: but she comforted herself with the thought that there was nobody to see her, "and if I really am a Queen," she said as she sat down again, "I shall be able to manage it quite well in time."
 
 Everything was happening so oddly that she didn't feel a bit surprised at finding the Red Queen and the White Queen sitting close to her, one on each side: she would have liked very much to ask them how they came there, but she feared it would not be quite civil. However, there would be no harm, she thought, in asking if the game was over. "Please, would you tell me—" she began, looking timidly at the Red Queen.
 
-"Speak when you're spoken to!" The Queen sharply interrupted her.
+"Speak when you're spoken to!" the Queen sharply interrupted her.
 
 "But if everybody obeyed that rule," said Alice, who was always ready for a little argument, "and if you only spoke when you were spoken to, and the other person always waited for *you* to begin, you see nobody would ever say anything, so that—"
 
@@ -1927,7 +1929,7 @@ The two Queens looked at each other, and the Red Queen remarked, with a little s
 
 "I'm sure I didn't mean—" Alice was beginning, but the Red Queen interrupted her impatiently.
 
-"That's just what I complain of! You *should* have meant! What do you suppose is the use of child without any meaning? Even a joke should have some meaning—and a child's more important than a joke, I hope. You couldn't deny that, even if you tried with both hands."
+"That's just what I complain of! You *should* have meant! What do you suppose is the use of a child without any meaning? Even a joke should have some meaning—and a child's more important than a joke, I hope. You couldn't deny that, even if you tried with both hands."
 
 "I don't deny things with my *hands*," Alice objected.
 
@@ -1947,7 +1949,7 @@ The White Queen smiled feebly, and said "And I invite *you*."
 
 "Manners are not taught in lessons," said Alice. "Lessons teach you to do sums, and things of that sort."
 
-"And you do Addition?" the White Queen asked. "What's one and one and one and one and one and one and one and one and one and one?"
+"Can you do Addition?" the White Queen asked. "What's one and one and one and one and one and one and one and one and one and one?"
 
 "I don't know," said Alice. "I lost count."
 
@@ -1955,7 +1957,7 @@ The White Queen smiled feebly, and said "And I invite *you*."
 
 "Nine from eight I can't, you know," Alice replied very readily: "but—"
 
-"She can't do Subtraction," said the White Queen. "Can you do Division? Divide a loaf by a knife—what's the answer to that?"
+"She can't do Substraction," said the White Queen. "Can you do Division? Divide a loaf by a knife—what's the answer to that?"
 
 "I suppose—" Alice was beginning, but the Red Queen answered for her. "Bread-and-butter, of course. Try another Subtraction sum. Take a bone from a dog: what remains?"
 
@@ -1981,13 +1983,13 @@ Alice said, as gravely as she could, "They might go different ways." But she cou
 
 "Can *you* do sums?" Alice said, turning suddenly on the White Queen, for she didn't like being found fault with so much.
 
-The Queen gasped and shut her eyes. "I can do Addition, if you give me time—but I can't do Subtraction, under *any* circumstances!"
+The Queen gasped and shut her eyes. "I can do Addition," she said, "if you give me time—but I can't do Substraction, under *any* circumstances!"
 
 "Of course you know your A B C?" said the Red Queen.
 
-"To be sure I do." said Alice.
+"To be sure I do," said Alice.
 
-"So do I," the White Queen whispered: "we'll often say it over together, dear. And I'll tell you a secret—I can read words of one letter! Isn't *that* grand! However, don't be discouraged. You'll come to it in time."
+"So do I," the White Queen whispered: "we'll often say it over together, dear. And I'll tell you a secret—I can read words of one letter! Isn't *that* grand? However, don't be discouraged. You'll come to it in time."
 
 Here the Red Queen began again. "Can you answer useful questions?" she said. "How is bread made?"
 
@@ -2023,7 +2025,7 @@ But the Red Queen drew herself up rather stiffly, and said "Queens never make ba
 
 Alice was puzzled. "In *our* country," she remarked, "there's only one day at a time."
 
-The Red Queen said, "That's a poor thin way of doing things. Now *here*, we mostly have days and nights two or three at a time, and sometimes in the winter we take as many as five nights together—for warmth, you know."
+The Red Queen said "That's a poor thin way of doing things. Now *here*, we mostly have days and nights two or three at a time, and sometimes in the winter we take as many as five nights together—for warmth, you know."
 
 "Are five nights warmer than one night, then?" Alice ventured to ask.
 
@@ -2049,7 +2051,7 @@ Alice sighed and gave it up. "It's exactly like a riddle with no answer!" she th
 
 Here the White Queen began again. "It was *such* a thunderstorm, you can't think!" ("She *never* could, you know," said the Red Queen.) "And part of the roof came off, and ever so much thunder got in—and it went rolling round the room in great lumps—and knocking over the tables and things—till I was so frightened, I couldn't remember my own name!"
 
-Alice thought to herself, "I never should *try* to remember my name in the middle of an accident! Where would be the use of it?" but she did not say this aloud, for fear of hurting the poor Queen's feeling.
+Alice thought to herself, "I never should *try* to remember my name in the middle of an accident! Where would be the use of it?" but she did not say this aloud, for fear of hurting the poor Queen's feelings.
 
 "Your Majesty must excuse her," the Red Queen said to Alice, taking one of the White Queen's hands in her own, and gently stroking it: "she means well, but she can't help saying foolish things, as a general rule."
 
@@ -2072,11 +2074,11 @@ The White Queen gave a deep sigh, and laid her head on Alice's shoulder. "I *am*
 | When the feast's over, we'll go to the ball—
 | Red Queen, and White Queen, and Alice, and all!
 
-"And now you know the words," she added, as she put her head down on Alice's other shoulder, "just sing it through to *me*. I'm getting sleepy, too." In another moment both Queens were fast asleep, and snoring loud.
+"And now you know the words," she added, as she put her head down on Alice's other shoulder, "just sing it through to *me*. I'm getting sleepy too." In another moment both Queens were fast asleep, and snoring loud.
 
 "What *am* I to do?" exclaimed Alice, looking about in great perplexity, as first one round head, and then the other, rolled down from her shoulder, and lay like a heavy lump in her lap. "I don't think it *ever* happened before, that any one had to take care of two Queens asleep at once! No, not in all the History of England—it couldn't, you know, because there never was more than one Queen at a time. Do wake up, you heavy things!" she went on in an impatient tone; but there was no answer but a gentle snoring.
 
-The snoring got more distinct every minute, and sounded more like a tune: at last she could even make out the words, and she listened so eagerly that, when the two great heads vanished from her lap, she hardly missed them.
+The snoring got more distinct every minute, and sounded more like a tune: at last she could even make out words, and she listened so eagerly that, when the two great heads suddenly vanished from her lap, she hardly missed them.
 
 She was standing before an arched doorway over which were the words QUEEN ALICE in large letters, and on each side of the arch there was a bell-handle; one was marked "Visitors' Bell," and the other "Servants' Bell."
 
@@ -2084,7 +2086,7 @@ She was standing before an arched doorway over which were the words QUEEN ALICE 
 
 Just then the door opened a little way, and a creature with a long beak put its head out for a moment and said "No admittance till the week after next!" and shut the door again with a bang.
 
-Alice knocked and rang in vain for a long time, but at last, a very old Frog, who was sitting under a tree, got up and hobbled slowly towards her: he was dressed in bright yellow, and had enormous boots on.
+Alice knocked and rang in vain for a long time, but at last a very old Frog, who was sitting under a tree, got up and hobbled slowly towards her: he was dressed in bright yellow, and had enormous boots on.
 
 "What is it, now?" the Frog said in a deep hoarse whisper.
 
@@ -2104,7 +2106,7 @@ The Frog looked at the door with his large dull eyes for a minute: then he went 
 
 "Nothing!" Alice said impatiently. "I've been knocking at it!"
 
-"Shouldn't do that—shouldn't do that—" the Frog muttered. "Vexes it, you know." Then he went up and gave the door a kick with one of his great feet. "You let *it* alone," he panted out, as he hobbled back to his tree, "and it'll let *you* alone, you know."
+"Shouldn't do that—shouldn't do that—" the Frog muttered. "Wexes it, you know." Then he went up and gave the door a kick with one of his great feet. "You let *it* alone," he panted out, as he hobbled back to his tree, "and it'll let *you* alone, you know."
 
 At this moment the door was flung open, and a shrill voice was heard singing:
 
@@ -2130,15 +2132,15 @@ Then followed a confused noise of cheering, and Alice thought to herself, "Thirt
 Then came the chorus again:—
 
 | "Then fill up the glasses with treacle and ink,
-| Or anything else that is pleasant to drink:
+| Or anything else that is pleasant to drink;
 | Mix sand with the cider, and wool with the wine—
 | And welcome Queen Alice with ninety-times-nine!"
 
-"Ninety times nine!" Alice repeated in despair, "Oh, that'll never be done! I'd better go in at once—" and there was a dead silence the moment she appeared.
+"Ninety times nine!" Alice repeated in despair. "Oh, that'll never be done! I'd better go in at once—" and in she went, and there was a dead silence the moment she appeared.
 
 Alice glanced nervously along the table, as she walked up the large hall, and noticed that there were about fifty guests, of all kinds: some were animals, some birds, and there were even a few flowers among them. "I'm glad they've come without waiting to be asked," she thought: "I should never have known who were the right people to invite!"
 
-There were three chairs at the head of the table; the Red and White Queens had already taken two of them, but the middle one was empty. Alice sat down in it, rather uncomfortable in the silence, and longing for some one to speak.
+There were three chairs at the head of the table; the Red and White Queens had already taken two of them, but the middle one was empty. Alice sat down in it, rather uncomfortable at the silence, and longing for some one to speak.
 
 At last the Red Queen began. "You've missed the soup and fish," she said. "Put on the joint!" And the waiters set a leg of mutton before Alice, who looked at it rather anxiously, as she had never had to carve a joint before.
 
@@ -2152,7 +2154,7 @@ At last the Red Queen began. "You've missed the soup and fish," she said. "Put o
 
 But the Red Queen looked sulky, and growled "Pudding—Alice; Alice—Pudding. Remove the pudding!" and the waiters took it away so quickly that Alice couldn't return its bow.
 
-However, she didn't see why the Red Queen should be the only one to give orders, so, as an experiment, she called out "Waiter! Bring back the pudding!" and there it was again in a moment like a conjuring-trick. It was so large that she couldn't help feeling a *little* shy with it, as she had been with the mutton; however, she conquered her shyness by a great effort and cut a slice and handed it to the Red Queen.
+However, she didn't see why the Red Queen should be the only one to give orders, so, as an experiment, she called out "Waiter! Bring back the pudding!" and there it was again in a moment, like a conjuring-trick. It was so large that she couldn't help feeling a *little* shy with it, as she had been with the mutton; however, she conquered her shyness by a great effort, and cut a slice and handed it to the Red Queen.
 
 "What impertinence!" said the Pudding. "I wonder how you'd like it, if I were to cut a slice out of *you*, you creature!"
 
@@ -2208,9 +2210,9 @@ In fact it was rather difficult for her to keep in her place while she made her 
 
 And then (as Alice afterwards described it) all sorts of things happened in a moment. The candles all grew up to the ceiling, looking something like a bed of rushes with fireworks at the top. As to the bottles, they each took a pair of plates, which they hastily fitted on as wings, and so, with forks for legs, went fluttering about in all directions: "and very like birds they look," Alice thought to herself, as well as she could in the dreadful confusion that was beginning.
 
-At this moment she heard a hoarse laugh at her side, and turned to see what was the matter with the White Queen; but, instead of the Queen, there was the leg of mutton sitting in the chair. "Here I am!" cried a voice from the soup tureen, and Alice turned again, just in time to see the Queen's broad good-natured face grinning at her for a moment over the edge of the tureen, before she disappeared into the soup.
+At this moment she heard a hoarse laugh at her side, and turned to see what was the matter with the White Queen; but, instead of the Queen, there was the leg of mutton sitting in the chair. "Here I am!" cried a voice from the soup-tureen, and Alice turned again, just in time to see the Queen's broad good-natured face grinning at her for a moment over the edge of the tureen, before she disappeared into the soup.
 
-There was not a moment to be lost. Already several of the guests were lying down in the dishes, and the soup ladle was walking up the table towards Alice's chair, and beckoning to her impatiently to get out of its way.
+There was not a moment to be lost. Already several of the guests were lying down in the dishes, and the soup-ladle was walking up the table towards Alice's chair, and beckoning to her impatiently to get out of its way.
 
 "I can't stand this any longer!" she cried as she jumped up and seized the table-cloth with both hands: one good pull, and plates, dishes, guests, and candles came crashing down together in a heap on the floor.
 
@@ -2233,21 +2235,21 @@ The Red Queen made no resistance whatever; only her face grew very small, and he
 # Chapter XII
 ### *Which Dreamed It?*
 
-"Your majesty shouldn't purr so loud," Alice said, rubbing her eyes, and addressing the kitten, respectfully, yet with some severity. "You woke me out of oh! such a nice dream! And you've been along with me, Kitty—all through the Looking-Glass world. Did you know it, dear?"
+"Your Red Majesty shouldn't purr so loud," Alice said, rubbing her eyes, and addressing the kitten, respectfully, yet with some severity. "You woke me out of oh! such a nice dream! And you've been along with me, Kitty—all through the Looking-Glass world. Did you know it, dear?"
 
-It is a very inconvenient habit of kittens (Alice had once made the remark) that, whatever you say to them, they *always* purr. "If they would only purr for 'yes' and mew for 'no,' or any rule of that sort," she had said, "so that one could keep up a conversation! But how *can* you talk with a person if they always say the same thing?"
+It is a very inconvenient habit of kittens (Alice had once made the remark) that, whatever you say to them, they *always* purr. "If they would only purr for 'yes,' and mew for 'no,' or any rule of that sort," she had said, "so that one could keep up a conversation! But how *can* you talk with a person if they always say the same thing?"
 
-On this occasion the kitten only purred: and it was impossible to guess whether it meant "yes" or "no."
+On this occasion the kitten only purred: and it was impossible to guess whether it meant 'yes' or 'no.'
 
 So Alice hunted among the chessmen on the table till she had found the Red Queen: then she went down on her knees on the hearth-rug, and put the kitten and the Queen to look at each other. "Now, Kitty!" she cried, clapping her hands triumphantly. "Confess that was what you turned into!"
 
 ("But it wouldn't look at it," she said, when she was explaining the thing afterwards to her sister: "it turned away its head, and pretended not to see it: but it looked a *little* ashamed of itself, so I think it *must* have been the Red Queen.")
 
-"Sit up a little more stiffly, dear!" Alice cried with a merry laugh. "And curtsey while you're thinking what to—what to purr. It saves time, remember!" And she caught it up and gave it one little kiss, "just in honour of having been a Red Queen."
+"Sit up a little more stiffly, dear!" Alice cried with a merry laugh. "And curtsey while you're thinking what to—what to purr. It saves time, remember!" And she caught it up and gave it one little kiss, "just in honour of its having been a Red Queen."
 
-"Snowdrop, my pet!" she went on, looking over her shoulder at the White Kitten, which was still patiently undergoing its toilet, "when *will* Dinah have finished with your White Majesty, I wonder? That must be the reason you were so untidy in my dream—Dinah! do you know that you're scrubbing a White Queen? Really, it's most disrespectful of you!
+"Snowdrop, my pet!" she went on, looking over her shoulder at the White Kitten, which was still patiently undergoing its toilet, "when *will* Dinah have finished with your White Majesty, I wonder? That must be the reason you were so untidy in my dream.—Dinah! Do you know that you're scrubbing a White Queen? Really, it's most disrespectful of you!
 
-"And what did *Dinah* turn to, I wonder?" she prattled on, as she settled comfortably down, with one elbow in the rug, and her chin in her hand, to watch the kittens. "Tell me, Dinah, did you turn to Humpty Dumpty? I *think* you did—however, you'd better not mention it to your friends just yet, for I'm not sure.
+"And what did *Dinah* turn to, I wonder?" she prattled on, as she settled comfortably down, with one elbow on the rug, and her chin in her hand, to watch the kittens. "Tell me, Dinah, did you turn to Humpty Dumpty? I *think* you did—however, you'd better not mention it to your friends just yet, for I'm not sure.
 
 "By the way, Kitty, if only you'd been really with me in my dream, there was one thing you *would* have enjoyed—I had such a quantity of poetry said to me, all about fishes! To-morrow morning you shall have a real treat. All the time you're eating your breakfast, I'll repeat 'The Walrus and the Carpenter' to you; and then you can make believe it's oysters, dear!
 
@@ -2259,7 +2261,7 @@ Which do *you* think it was?
 
 ## A BOAT BENEATH A SUNNY SKY
 
-| A boat beneath a sunny sky,
+| A boat, beneath a sunny sky,
 | Lingering onward dreamily
 | In an evening of July—
 
@@ -2268,7 +2270,7 @@ Which do *you* think it was?
 | Pleased a simple tale to hear—
 
 | Long has paled that sunny sky:
-| Echoes fade and memories die.
+| Echoes fade and memories die:
 | Autumn frosts have slain July.
 
 | Still she haunts me, phantomwise,
