@@ -93,6 +93,9 @@ export type Shelf3D = {
   /** Nothing on the shelf is moving but this card's book, hovering as it waits on its inside, or lying in calf
    *  (reader.ts makes the opening's pages ahead then, while they are what it waits on). */
   still(card: HTMLElement): boolean;
+  /** This card's book is the one likely to be opened next (reader.ts: the one whose opening is made ahead): it is
+   *  made ready to open (`fine`), and only it. */
+  prime(card: HTMLElement | null): void;
   /** eva01's bench: the drawing surface as asked for and as the browser gave it, and the density drawn at. */
   stats(): string;
   drop(): void;
@@ -447,9 +450,12 @@ const hex = (c: RGB) => `rgb(${c[0]},${c[1]},${c[2]})`;
 
 /** The paper pasted inside a board: a small diaper printed on it in the cloth's colour, the cloth turned in round
  *  its edges (hunny.css `.bk-in`). */
-/** The board's lining, `s` px of it to a px of cover: on the shelf it is never seen, so it is drawn small until the
- *  book is in (`fine`). */
-function liningOf(c: CoverInfo["colors"], w: number, h: number, s = Math.min(4, 1024 / h)): CanvasTexture {
+/** The board's lining, `s` px of it to a px of cover. On the shelf it is never seen, so it is drawn at the cover's
+ *  own size there; only the book about to be opened has it as fine as the page it grows to (`fine`). Once it is up
+ *  in the GL its canvas is let go (`userData.s` keeps the scale it was drawn at). Marcos, 6 Dec, on an iPhone: the
+ *  page thrown out and the shelf made again after a book was read to its end, and the app gone when it was opened
+ *  again. Every book's fine lining, made as it arrived, came to some 300 MB of canvas and texture with eighteen. */
+function liningOf(c: CoverInfo["colors"], w: number, h: number, s = 1): CanvasTexture {
   const cv = document.createElement("canvas");
   cv.width = Math.round(w * s);
   cv.height = Math.round(h * s);
@@ -477,7 +483,18 @@ function liningOf(c: CoverInfo["colors"], w: number, h: number, s = Math.min(4, 
   const t = new CanvasTexture(cv);
   t.colorSpace = SRGBColorSpace;
   t.anisotropy = 4;
+  t.userData.s = s;
+  t.onUpdate = () => letGo(t);
   return t;
+}
+/** A texture's picture is up in the GL: what it was drawn on is let go (a canvas to nothing, a map's bytes dropped).
+ *  It is never sent again: nothing here changes a texture once made, and a lost context ends the books in depth. */
+function letGo(t: Texture) {
+  const im = t.image as { width?: number; height?: number; data?: unknown } | null;
+  t.onUpdate = () => undefined;
+  if (!im) return;
+  if (typeof HTMLCanvasElement !== "undefined" && im instanceof HTMLCanvasElement) im.width = im.height = 0;
+  else if ("data" in im) im.data = null;
 }
 
 // ---------- the studio ----------
@@ -699,6 +716,8 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
     t.magFilter = LinearFilter;
     t.anisotropy = 4;
     t.needsUpdate = true;
+    const g = t;
+    t.onUpdate = () => letGo(g);
     grounds.set(key, t);
     return t;
   }
@@ -928,6 +947,7 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
       t.magFilter = LinearFilter;
       t.anisotropy = 4;
       t.needsUpdate = true;
+      t.onUpdate = () => letGo(t);
       b.stampTex = t;
     }
     b.u.tStamp.value = b.stampTex ?? blank;
@@ -1089,7 +1109,7 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
         }
         if (t >= ARRIVE.all) {
           b.arriveAt = 0;
-          fineSoon(b);
+          if (likely(b)) fineSoon(b);
           relay();
           // and the next in line lifts
           nextAt = now + GAP;
@@ -1574,8 +1594,10 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
     if (!b || !b.info || !b.card) return;
     const now = performance.now();
     // what its opening needs of the 3D shelf is made now, while it lies still and nothing else moves: the frame
-    // that costs is not one of its arrival's, and once it is down nothing is left to make (`fine`)
-    fine(b);
+    // that costs is not one of its arrival's, and once it is down nothing is left to make (`fine`). The drawing
+    // surface for every book; the fine lining only for the one likely to be opened (`prime`)
+    if (likely(b)) fine(b);
+    else grow();
     // and not before its depth has faded in over the painted one (hunny.css: .b3 fades in over .35 s)
     arriveIn(b, b.info, Math.max(now + 60, nextAt, b.readyAt + 380, b.notBefore));
     // what is under the book (its name, your place) comes up with it (reader.ts lets a due book out)
@@ -1667,7 +1689,7 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
     if (takes) {
       b.ready = true;
       b.readyAt = performance.now();
-      fineSoon(b);
+      if (likely(b)) fineSoon(b);
       if (b.arrive) need(b);
       card.classList.add("b3on");
       // what is under a lying book comes up as it arrives (`pump`)
@@ -1689,6 +1711,7 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
   type Turn = { id: number; card: HTMLElement; b: Book; x0: number; y0: number; t0: number; on: boolean; y00: number; p00: number; tr: Tracker; pinch: number };
   let turn: Turn | null = null;
   let swallow = 0;
+  let pressT = 0;
   const touchOf = (l: TouchList, id: number) => {
     for (let i = 0; i < l.length; i++) if (l[i].identifier === id) return l[i];
     return null;
@@ -1705,6 +1728,10 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
     const card = (t.target as HTMLElement)?.closest?.<HTMLElement>(".lib-card");
     const b = card ? bookOf(card) : null;
     if (!card || !b?.ready || b.away || !o.can()) return;
+    // a finger resting on a book may be the tap that opens it: it is made ready while the finger is down, before
+    // the tap is told (one that moves off is a scroll or a turn, and makes nothing)
+    clearTimeout(pressT);
+    pressT = window.setTimeout(() => turn?.b === b && !turn.on && fine(b), 70);
     turn = { id: t.identifier, card, b, x0: t.clientX, y0: t.clientY, t0: performance.now(), on: false, y00: b.yaw, p00: b.pitch, tr: new Tracker(), pinch: 0 };
   };
   const tm = (e: TouchEvent) => {
@@ -1724,6 +1751,7 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
     if (!t) return;
     const dx = t.clientX - g.x0;
     const dy = t.clientY - g.y0;
+    if (Math.hypot(dx, dy) > 6) clearTimeout(pressT);
     if (!g.on) {
       // a book lifted to be moved (shelf.ts) is not turned
       if (g.card.classList.contains("lifted")) return void (turn = null);
@@ -2026,6 +2054,20 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
   // lining as fine as the page it grows to (on the shelf it is never seen), and the drawing surface as large as the
   // flight's (it is grown to it once, which costs the frame it happens in).
   const fineT = new Map<Book, number>();
+  /** The lining that is fine now, by its key: one at a time, the rest at the shelf's own size. */
+  let fineKey = "";
+  /** The card whose book is likely to be opened next (`prime`). */
+  let primeCard: HTMLElement | null = null;
+  const likely = (b: Book) => !!b.card && b.card === primeCard;
+  /** The drawing surface as large as a flight's: grown once, which costs the frame it happens in. */
+  function grow() {
+    if (dead || lost) return;
+    const fr = o.frame.getBoundingClientRect();
+    const k = K();
+    const vw = Math.round(fr.width * k);
+    const vh = Math.round(fr.height * k);
+    if (vw && vh && (glc.width < vw || glc.height < vh)) renderer.setSize(Math.max(glc.width, vw), Math.max(glc.height, vh), false);
+  }
   function fineSoon(b: Book) {
     if (fineT.has(b) || dead) return;
     fineT.set(b, window.setTimeout(() => idle(() => fine(b)), 400));
@@ -2035,30 +2077,43 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
     if (ric) ric(f, { timeout: 600 });
     else window.setTimeout(f, 0);
   };
-  function fine(b: Book) {
-    fineT.delete(b);
-    const i = b.info;
-    if (dead || lost || !i || !b.bind || !b.card?.isConnected) return;
-    // not while it, or the shelf, is moving: again in a while
-    if (b.arriveAt || b.away || table) return fineSoon(b);
-    relay();
-    const fr = o.frame.getBoundingClientRect();
-    const k = K();
-    const vw = Math.round(fr.width * k);
-    const vh = Math.round(fr.height * k);
-    if (vw && vh && (glc.width < vw || glc.height < vh)) renderer.setSize(Math.max(glc.width, vw), Math.max(glc.height, vh), false);
-    const s = Math.min(Math.floor(4096 / Math.max(i.w, i.h)), Math.max(4, Math.ceil(k * Math.max(1, fr.width / i.w))));
-    const lkey = `${i.binding}|${i.w.toFixed(1)}`;
-    const old = linings.get(lkey);
-    if (!old || (old.image as HTMLCanvasElement).width >= Math.round(i.w * s)) return;
-    const t = liningOf(i.colors, i.w, i.h, s);
-    renderer.initTexture(t);
-    linings.set(lkey, t);
+  /** Put a new lining in the place of `old` wherever it is worn. */
+  function swapLining(key: string, old: CanvasTexture, t: CanvasTexture) {
+    linings.set(key, t);
     for (const x of books.values()) {
       for (const bd of [x.bind, x.was]) if (bd?.lining === old) bd.lining = t;
       if (x.lining.map === old) x.lining.map = t;
     }
     old.dispose();
+  }
+  /** Make this book ready to open: its lining as fine as the page it grows to, and the drawing surface as large as
+   *  the flight's (grown once, which costs the frame it happens in). The book that was fine before goes back to the
+   *  shelf's lining. `now`: on the tap, whatever is moving (the flight is about to show it). */
+  function fine(b: Book, now = false) {
+    clearTimeout(fineT.get(b));
+    fineT.delete(b);
+    const i = b.info;
+    if (dead || lost || !i || !b.bind || !b.card?.isConnected) return;
+    // not while it, or the shelf, is moving: again in a while
+    if (!now && (b.arriveAt || b.away || table)) return fineSoon(b);
+    if (!now) relay();
+    grow();
+    const fr = o.frame.getBoundingClientRect();
+    const k = K();
+    const s = Math.min(Math.floor(4096 / Math.max(i.w, i.h)), Math.max(4, Math.ceil(k * Math.max(1, fr.width / i.w))));
+    const lkey = `${i.binding}|${i.w.toFixed(1)}`;
+    const old = linings.get(lkey);
+    if (!old || (old.userData.s ?? 1) >= s) return;
+    // the one that was fine goes back to the shelf's
+    const was = fineKey !== lkey ? linings.get(fineKey) : undefined;
+    if (was) {
+      const x = [...books.values()].find((y) => y.info && `${y.info.binding}|${y.info.w.toFixed(1)}` === fineKey)?.info;
+      if (x) swapLining(fineKey, was, liningOf(x.colors, x.w, x.h));
+    }
+    const t = liningOf(i.colors, i.w, i.h, s);
+    renderer.initTexture(t);
+    fineKey = lkey;
+    swapLining(lkey, old, t);
   }
 
   function fly(card: HTMLElement, under: HTMLElement, over: HTMLElement, pages?: FlightPages): Flight | null {
@@ -2066,6 +2121,8 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
     if (!b || !b.ready || b.away || lost || !b.info || table) return null;
     // tapped while it lies in calf or is arriving, it is all there at once, and opens as itself
     arrived(b);
+    // and ready to open, if the finger on it did not give it time to be (`fine`: one book at a time is)
+    fine(b, true);
     const info = b.info;
     // the sheets it passes (sheets.ts), each a leaf like the blank one, under it in their order; their pictures are
     // carried up as they are painted, one a frame, and shared where sheets show the same page
@@ -2235,6 +2292,12 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
   const unwatch = o.fronts.watch(onCover, onDip);
   return {
     fly,
+    prime(card) {
+      if (primeCard === card) return;
+      primeCard = card;
+      const b = card ? bookOf(card) : null;
+      if (b?.ready && !b.arriveAt) fineSoon(b);
+    },
     stats() {
       const gl = renderer.getContext();
       return `gl ${glc.width}×${glc.height} buf ${gl.drawingBufferWidth}×${gl.drawingBufferHeight} k ${K()} · put back ${relaid}${lost ? " lost" : ""}`;
@@ -2281,6 +2344,7 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
       clearInterval(densT);
       for (const t of fineT.values()) clearTimeout(t);
       fineT.clear();
+      clearTimeout(pressT);
       sc.removeEventListener("touchstart", ts);
       sc.removeEventListener("touchmove", tm);
       sc.removeEventListener("touchend", te);

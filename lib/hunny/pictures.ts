@@ -15,8 +15,8 @@
 // drawing goes by its address, as it always did, and the browser's own cache is what there is.
 //
 // The page turn paints its pages into a canvas (snap.ts) and needs a drawing decoded, as an Image: `picture()`
-// makes one from what is in hand. Decoded, the shelf's drawings come to about 130 MB, so only the book being read
-// is decoded; the rest wait as bytes (4.5 MB).
+// makes one from what is in hand. Decoded, a book's drawings can come to 390 MB (The Wizard of Oz), so only those
+// near the reader's place are decoded (reader.ts `warmBook`); the rest wait as bytes.
 
 const SHELF = "hunny-pictures-v1";
 

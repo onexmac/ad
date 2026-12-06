@@ -62,7 +62,7 @@ type High = { id: string; book: string; lang: Lang; u: string; a: { i: number; o
 /** One of the reader's own sections of the shelf. `hand`: its books lie as the reader put them; until then the one
  *  opened last lies first. The first of them is "My bookshelf"; a book in none of them is in the library. */
 type Shelf = { id: string; name?: string; books: string[]; hand?: boolean };
-type Store = { v?: number; s: Settings; pos: Record<string, Pos>; marks: Mark[]; highs: High[]; open?: string; speed?: Record<string, { w: number; ms: number }>; id?: string; seen?: { rows?: boolean }; shelves?: Shelf[]; lib?: string[]; started?: boolean };
+type Store = { v?: number; s: Settings; pos: Record<string, Pos>; marks: Mark[]; highs: High[]; open?: string; speed?: Record<string, { w: number; ms: number }>; id?: string; seen?: { rows?: boolean }; shelves?: Shelf[]; lib?: string[]; started?: boolean; done?: Record<string, true> };
 /** An edition's name where things go by edition (the popular quotes): the book and its language. */
 const edKey = (b: { id: string; lang: Lang }) => `${b.id}:${b.lang}`;
 /** A language in its own name, as the language setting shows it. */
@@ -489,6 +489,8 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   cleanups.push(fronts.drop);
   // the books in depth (book3d.ts), once they have come: see "the books in depth", at the start
   let deep: Shelf3D | null = null;
+  /** The book read to its end that is being read again (`openBook`): it stops being read once past its front pages. */
+  let rereading = "";
 
   // ---------- toast ----------
   const toastY = new Spring(-80, (y) => (toast.style.transform = `translate(-50%, ${y}px)`));
@@ -596,14 +598,17 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
         <div class="lib-art">${art ? `<span class="ink" data-src="${addr(art.src)}" style="aspect-ratio:${art.w}/${art.h}"></span>` : ""}</div>
         <h2 class="lib-title">${b.title}</h2>
         ${b.subtitle ? `<i class="lib-orn"></i><p class="lib-sub">${b.subtitle}</p>` : ""}
-        <div class="lib-by">${b.author} · ${b.year}</div>`;
+        <div class="lib-by">${b.cover.author ?? b.author} · ${b.year}</div>`;
     // under the book its name, in its edition's language, and then your place in it (Marcos, 5 Dec: "Name of the book
     // has to be below the book then progress")
     const name = card.querySelector<HTMLElement>(".lib-book")!;
     name.textContent = b.title;
     name.lang = b.lang;
-    card.querySelector(".lib-where")!.innerHTML = u ? `<b>${Math.round((ui / b.units.length) * 100)}%</b> ${u.kicker || u.title}` : vol;
-    card.querySelector<HTMLElement>(".lib-prog i")!.style.width = `${u ? ((ui + 0.5) / b.units.length) * 100 : 0}%`;
+    // a book read to its end says so, its bar full, until it is begun again (Marcos, 6 Dec: "After I finished the
+    // book yes display the bar as full")
+    const done = !!store.done?.[id];
+    card.querySelector(".lib-where")!.innerHTML = done ? `<b>100%</b> ${t().end2}` : u ? `<b>${Math.round((ui / b.units.length) * 100)}%</b> ${u.kicker || u.title}` : vol;
+    card.querySelector<HTMLElement>(".lib-prog i")!.style.width = `${done ? 100 : u ? ((ui + 0.5) / b.units.length) * 100 : 0}%`;
     drawInks(card);
   }
   /** A book is tapped. One that is in hand opens. One that has not arrived is asked for now, ahead of the others,
@@ -1131,7 +1136,12 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     if (shelve(id)) shelfStale = true;
     save();
     atShelf(false);
-    const pos = to ? { u: to.u, ...landAt(to.i) } : store.pos[id];
+    // A book read to its end opens at its beginning again (Marcos, 6 Dec: "if opened again it should start from the
+    // beggining"); brought back as it was left (the app opened again on it, the language changed) it stays where it
+    // was. It is still read, its bar full on the shelf, until the reader goes past its front pages (`showUnit`).
+    const again = !keep && (!instant || !!to) && !!store.done?.[id];
+    if (again) rereading = id;
+    const pos = to ? { u: to.u, ...landAt(to.i) } : again ? null : store.pos[id];
     const u = (pos && book.units.find((x) => x.id === pos.u)) || book.units[0];
     const at = pos && pos.u === u.id ? { i: pos.i, f: pos.f } : null;
     showUnit(u, at, 0);
@@ -1515,7 +1525,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   };
   /** Where a tap on this book opens it (as `openBook`). */
   function placeOf(b: Book) {
-    const pos = store.pos[b.id];
+    const pos = store.done?.[b.id] ? undefined : store.pos[b.id];
     const u = (pos && b.units.find((x) => x.id === pos.u)) || b.units[0];
     return { u, at: pos && pos.u === u.id ? { i: pos.i, f: pos.f } : null };
   }
@@ -1533,8 +1543,12 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     clearTimeout(soonT);
     soonT = window.setTimeout(() => later(makeAhead), 500);
   }
+  /** The book likely to be opened next: the one whose opening is made ahead, else the first on the shelf. Only it is
+   *  made ready to open in depth (book3d.ts `prime`). */
+  const likelyCard = () => aheadCard() ?? lib.querySelector<HTMLElement>(".lib-card[data-book]");
   function makeAhead() {
     if (!shelf || opening || paneId || stillPlease()) return;
+    deep?.prime(likelyCard());
     const card = aheadCard();
     const b = card ? ed(card.dataset.book!) : null;
     if (!b) return dropAhead();
@@ -1595,8 +1609,11 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   // the reader's to keep (pictures.ts): fetched once, held in the page's memory and, on the site, on the device.
   //   on the shelf   each book's cover, then its first pages, as its head arrives (`bringBooks`). The rest of a book
   //                  waits until it is picked.
-  //   in a book      all its drawings decoded for the page turn, the chapter being read first and then outward
-  //                  from it, a chapter every little while so the page being read is never kept waiting.
+  //   in a book      the drawings of the chapter being read decoded for the page turn, and of the chapters either
+  //                  side of it, a chapter every little while so the page being read is never kept waiting. The
+  //                  rest wait as bytes: decoded, The Wizard of Oz's drawings alone come to 390 MB, Little Women's
+  //                  to 330 (Marcos, 6 Dec, on an iPhone: the app gone when a book read to its end was opened
+  //                  again). As the reader goes on, the window goes with them (`showUnit`).
   /** Put each drawing in its place: at once when it is in hand; when it has to be fetched its place stays empty
    *  and it comes up gently when it is there. */
   function drawInks(within: ParentNode) {
@@ -1615,13 +1632,14 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   let warmT = 0;
   function warmBook(b: Book, from: Unit) {
     clearTimeout(warmT);
-    onlyDecoded(new Set(addrsOf(b))); // the last book's decoded pictures are let go; their bytes stay
     const at = b.units.indexOf(from);
-    const order = b.units.map((u, i) => ({ u, d: Math.abs(i - at) + (i < at ? 0.5 : 0) })).sort((x, y) => x.d - y.d);
+    const near = [at, at + 1, at - 1].map((i) => b.units[i]).filter((u): u is Unit => !!u);
+    // what is decoded and not near the place is let go (another book's, chapters left behind); its bytes stay
+    onlyDecoded(new Set(near.flatMap(addrsIn)));
     let k = 0;
     const step = () => {
-      if (book !== b || k >= order.length) return;
-      warmUnit(order[k++].u);
+      if (book !== b || k >= near.length) return;
+      warmUnit(near[k++]);
       warmT = window.setTimeout(step, 150);
     };
     step();
@@ -2448,6 +2466,11 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   function showUnit(u: Unit, at: { i: number; f: number } | null, dir: number, from?: HTMLElement) {
     finishFlip();
     unit = u;
+    if (book && rereading === book.id && u.id !== FRONT) {
+      rereading = "";
+      delete store.done?.[book.id];
+      save();
+    }
     mark = null;
     // a unit whose words are still on their way: where to be in it once they are in (`wordsIn`)
     lateAt = u.late ? at : null;
@@ -2464,6 +2487,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     updateBar();
     syncRibbon(true);
     void preloadPictures(page);
+    if (book) warmBook(book, u);
     staleSnaps();
   }
   function go(u: Unit, dir: number, from = 0, at: { i: number; f: number } | null = null, atEnd = false) {
@@ -2527,6 +2551,12 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     }
     if (!unit || !book) return;
     const p = progress();
+    // at the end of its last chapter a book is read
+    if (p > 0.985 && unit === book.units[book.units.length - 1] && unit.id !== FRONT && !store.done?.[book.id]) {
+      (store.done ??= {})[book.id] = true;
+      rereading = "";
+      save();
+    }
     ggFill.style.height = `${(unit.id === FRONT ? 0 : p) * 100}%`;
     const left = minsLeft(p);
     const s = `${unit.kicker || book.title}|${unit.title}|${left}|${printedOf(unit, p)}`;
@@ -5153,6 +5183,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
           if (deepGone) return;
           deep = m.shelf3d({ frame, scroller: lib, fronts, bench: !!data.bench, start: data.start, can: () => shelf && !paneId && !opening && !logOpen, shown: deepShown, lost: noDeep, inside });
           if (!deep) noDepth();
+          else deep.prime(likelyCard());
         })
         .catch(noDepth);
     };

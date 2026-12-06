@@ -69,6 +69,8 @@ address a reader's place is kept under, so it is not changed once the book is ou
   Pick a cloth no neighbour on the shelf wears.
 - `cover.art`: the drawing stamped on the cover, a file in the book's picture folder, with its size. Small and
   simple reads best: one figure, not a scene. A cover without one is only type.
+- `cover.author`: the name stamped on the cover, where it is shorter than the title page's `author` (The Book of
+  Hunny: "M. Navarro" on the cover, "Marcos Navarro Jiménez" inside). Without it the cover has `author`.
 - `editions`: `en`, `es`, or both. For each:
   - `title`: how the title is written (otherwise the first `# ` line of the text, with only its first letter kept
     a capital). `subtitle`: the line under it on the cover and the title page.

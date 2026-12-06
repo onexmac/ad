@@ -95,7 +95,8 @@ function tinted(src: string, color: string): Tint | null {
   x.fillStyle = color;
   x.fillRect(0, 0, c.width, c.height);
   t = { c, w: c.width, h: c.height };
-  if (tints.size > 12) tints.delete(tints.keys().next().value as string);
+  // a few: a page's drawings and the next one's (each is as large as its picture, a map's 11 MB)
+  if (tints.size > 4) tints.delete(tints.keys().next().value as string);
   tints.set(key, t);
   return t;
 }
