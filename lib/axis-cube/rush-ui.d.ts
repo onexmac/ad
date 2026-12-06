@@ -4,7 +4,7 @@ export interface RushStage {
   n: number;
   /** What is announced between stages: 'ONE FACE!' | 'TWO FACES!' | 'THINK...'. */
   say: string;
-  /** The HUD's small label, always: 'ONE FACE' | 'TWO FACES' | 'THREE FACES' | 'WHOLE CUBE'. */
+  /** The HUD's small label, always: 'ONE FACE' | 'TWO FACES' | 'LAST FACE' | 'WHOLE CUBE'. */
   goal: string;
 }
 

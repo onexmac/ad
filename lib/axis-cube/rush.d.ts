@@ -1,6 +1,6 @@
 /** Rush Mode's rules: see rush.js for the game, the ladder's table and what each call does. */
 export type RushCube = "cube2" | "cube3" | "cube4" | "axis" | "puppet" | "ghost" | "crazy" | "sq1";
-export type RushFaces = 1 | 2 | 3 | 6;
+export type RushFaces = 1 | 2 | 6;
 export type RushState = "title" | "intro" | "play" | "cleared" | "over";
 export type RushPraise = "NICE!" | "GREAT!" | "AWESOME!" | "UNREAL!";
 
@@ -19,13 +19,13 @@ export interface RushStage {
   keep: number[];
   /** Ghost and sq1: no faces to lose, the goal is "back in shape". */
   shape: boolean;
-  /** Fully mixed, or this many turns from made. */
-  mix: "full" | number;
+  /** Fully mixed, made but for its top layer (the last face), or this many turns from made. */
+  mix: "full" | "last" | number;
   /** What is announced while it mixes. */
   say: "ONE FACE!" | "TWO FACES!" | "THINK...";
   /** The HUD's small label. */
-  goal: "ONE FACE" | "TWO FACES" | "THREE FACES" | "WHOLE CUBE";
-  /** The 26th of its loop. */
+  goal: "ONE FACE" | "TWO FACES" | "LAST FACE" | "WHOLE CUBE";
+  /** The last of its loop (the 23rd). */
   last: boolean;
 }
 
@@ -55,7 +55,7 @@ export interface RushRun {
   readonly cleared: number;
   readonly streak: number;
   readonly bestStreak: number;
-  /** Stage 26 of the first loop has been cleared. */
+  /** The last stage of the first loop has been cleared. */
   readonly beaten: boolean;
   /** Seconds of play in all. */
   readonly elapsed: number;
