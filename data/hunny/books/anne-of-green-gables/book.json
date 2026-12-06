@@ -1,0 +1,31 @@
+{
+  "order": 10,
+  "author": "L. M. Montgomery",
+  "year": "1908",
+  "publisher": "L. C. Page & Company",
+  "place": "Boston",
+  "cover": {
+    "cloth": "forest",
+    "foil": "gold",
+    "art": {
+      "src": "cover",
+      "w": 206,
+      "h": 600
+    }
+  },
+  "editions": {
+    "en": {
+      "title": "Anne of Green Gables",
+      "subtitle": "Illustrated by M. A. and W. A. J. Claus",
+      "note": "The plates by M. A. and W. A. J. Claus are from the 1908 L. C. Page edition.",
+      "dedication": {
+        "to": "To the memory of",
+        "lines": [
+          "My Father and Mother"
+        ]
+      },
+      "source": "Project Gutenberg #45. Plates scanned from the 1908 L. C. Page edition (Internet Archive anneofgreengable00mont_11 and cu31924013243963).",
+      "rights": "Public domain in the United States (published 1908); the Claus plates are from the same 1908 edition."
+    }
+  }
+}

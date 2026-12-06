@@ -1,0 +1,17 @@
+{
+  "order": 11,
+  "author": "Frances Hodgson Burnett",
+  "year": "1905",
+  "publisher": "Charles Scribner's Sons",
+  "place": "New York",
+  "cover": { "cloth": "plum", "foil": "silver", "art": { "src": "cover", "w": 502, "h": 441 } },
+  "editions": {
+    "en": {
+      "title": "A Little Princess",
+      "subtitle": "Illustrated by Ethel Franklin Betts",
+      "note": "Betts's sparrows are from the 1905 Scribner edition: the flock from her rooftop plate, and the bird on the cover from its binding.",
+      "source": "Project Gutenberg #37332 (the Scribner text of 1905, with its preface \"The Whole of the Story\"), checked against the Scribner edition scanned at the Internet Archive (littleprincessbe00burn, Boston Public Library). Not Project Gutenberg #146, whose text is a later, edited one.",
+      "rights": "Public domain in the United States (published 1905)."
+    }
+  }
+}
