@@ -84,8 +84,8 @@ export type Shelf3D = {
   /** Carry this card's book in depth while it opens or closes, in the two layers about the page, with the sheets it
    *  passes. Nothing where it is not rendered (the painted parts are carried then). */
   fly(card: HTMLElement, under: HTMLElement, over: HTMLElement, pages?: FlightPages): Flight | null;
-  /** eva02: lay this card's book back in calf and let it arrive again in `wait` ms. Says whether it could (only a
-   *  book drawn in depth). */
+  /** The labs' replay: lay this card's book back in calf and into the line of arrivals, to arrive again no sooner
+   *  than `wait` ms from now. Says whether it could (only a book drawn in depth). */
   again(card: HTMLElement, wait: number): boolean;
   /** Nothing is moving on the shelf in depth: no book arriving, turning or on the turntable (reader.ts makes the
    *  opening's pages ahead then). */
@@ -101,7 +101,8 @@ export type Shelf3DOpts = {
   can(): boolean; // whether a book may be turned or taken now
   bench?: boolean; // eva01: the turntable
   start?: string; // Bookish: this book goes up onto the turntable as soon as it is drawn, and a tap lifts a book there
-  /** A card now shows its book in depth (reader.ts lets a book still lying in calf out under it). */
+  /** A card now shows its book in depth as it is, or its book that lay in calf begins to arrive (reader.ts lets a
+   *  due book out under it). */
   shown?(card: HTMLElement): void;
   /** The books are no longer drawn in depth (the context was lost): the painted ones are what there is. */
   lost?(): void;
@@ -568,8 +569,12 @@ type Book = {
   arriveAt: number; // when it began to arrive (shelf.ts time), 0 when it is not arriving: see `arrival`
   arriveT: number; // how far into its arrival it is, ms: as far as the time since `arriveAt`, or as its inside allows
   arriveLast: number; // when that was last moved on
-  holdK: number; // 0 to 1: how far it has settled into waiting for its inside (its soft shiver while it waits)
+  holdK: number; // 0 to 1: how far it has settled into waiting for its inside (its soft sway while it hovers)
   crossed: boolean; // in its arrival, its cloth has begun to cross over the calf
+  lying: boolean; // it lies on the shelf in calf, drawn in depth, until it arrives: the placeholder is this book
+  queued: boolean; // it is in line to arrive (`lineUp`)
+  readyAt: number; // when its card began to show it in depth
+  notBefore: number; // it arrives no sooner than this (eva02's replay)
   crossDur: number; // ms the cloth takes to cross over
   away: boolean; // it is in flight or on the turntable: its card does not show it
 };
@@ -817,6 +822,10 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
       arriveLast: 0,
       holdK: 0,
       crossed: false,
+      lying: false,
+      queued: false,
+      readyAt: 0,
+      notBefore: 0,
       crossDur: 700,
       away: false,
     };
@@ -996,6 +1005,8 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
     dipped = on;
     const now = performance.now();
     for (const b of books.values()) {
+      // one lying in calf, or arriving, has nothing stamped to dip yet: its stamping comes with its arrival
+      if (b.lying || (b.arriveAt && !b.arrive)) continue;
       b.dipFrom = b.stampUp;
       b.dipAt = quiet() ? 0 : now;
       if (!b.dipAt) b.stampUp = on ? 0 : 1;
@@ -1008,12 +1019,12 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
     if (!i || !i.card.isConnected) return false;
     shape(b, i);
     const to = bindOf(i);
-    // a book arriving keeps its calf until its cloth is to cross over (`arrival`)
-    const holding = b.arriveAt > 0 && !b.crossed;
+    // a book lying in calf keeps it, and one arriving keeps it until its cloth is to cross over (`arrival`)
+    const holding = b.lying || (b.arriveAt > 0 && !b.crossed);
     if (!holding && (!b.bind || b.bind.key !== to.key || b.bind.ground !== to.ground)) wear(b, to, struck && !!b.bind && b.ready);
     const had = b.stampKey;
     stampOf(b, i);
-    if (struck && had !== b.stampKey && b.ready && !quiet()) {
+    if (struck && had !== b.stampKey && b.ready && !b.lying && !b.arriveAt && !quiet()) {
       // the stamping comes up a moment after the cloth begins to cross (cover.ts)
       b.dipFrom = 0;
       b.stampUp = 0;
@@ -1049,7 +1060,7 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
     for (const b of books.values()) {
       if (b.arriveAt) {
         const t = onward(b, now);
-        // its cloth blooms through the calf a moment into the shiver, and its stamping comes up as it ends
+        // its cloth blooms through the calf as it begins to wiggle, and its stamping comes up as the wiggle dies
         if (t >= ARRIVE.cross && !b.crossed && b.info) {
           b.crossed = true;
           wear(b, bindOf(b.info), true, true);
@@ -1063,6 +1074,9 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
           b.arriveAt = 0;
           fineSoon(b);
           relay();
+          // and the next in line lifts
+          nextAt = now + GAP;
+          pump();
         } else more = true;
         dirty.add(b);
       }
@@ -1397,23 +1411,27 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
   }
 
   // ---------- a book arrives ----------
-  // Marcos, 5 Dec: "I want to see the shake to change cover. Magical (no sparks)." A book comes onto the shelf as
-  // the calf it has lain in (its painted calf goes from under it unseen), and then, all in one: it shivers where it
-  // lies, as if something in it had woken, and rises a little off the shelf (its shadow drawing back and softening);
-  // its cloth blooms out from the middle of the board through the calf, the bloom's edge lit from within as it goes
-  // (FRAG_COLOR, uBloom); its stamping comes up into the cloth; and it settles back onto the shelf with a small
-  // second touch. Nothing is thrown off it. ms from the start:
-  const ARRIVE = { cross: 260, stamp: 820, all: 1500 };
+  // Marcos, 5 Dec: "I want to see the shake to change cover. Magical (no sparks)"; and 6 Dec, of the shiver it was
+  // given: "my hunch is that when i said shake you assume it was some sort of vibration, not a magical lift and wiggle
+  // like I had it on my head". A book lies on the shelf in calf, this same book drawn in depth (`lying`: the
+  // placeholder is the book, never a painted one swapped for it). When it arrives it lifts off the shelf toward the
+  // reader, its shadow drawing back and softening; up there it wiggles, rocking side to side as it turns a little
+  // about its upright, slow enough to be seen as a rock and not a buzz, while its cloth blooms out from the middle of
+  // the board through the calf (FRAG_COLOR, uBloom) and its stamping comes up into the cloth; then it comes down onto
+  // the shelf with a soft touch. Nothing is thrown off it. ms from the start:
+  const ARRIVE = { cross: 560, stamp: 1100, all: 1950 };
   // It is also what a book's loading looks like (Marcos, 5 Dec: "the book magical reveal should work as a loading
   // indication (75% of the animation is actually 100% so when that reaches the book finish revealing. That includes
   // HD cover, and the inner pages so that doesn't load on tap"). It arrives only once its cover is whole, and its
-  // arrival keeps its own clock: free up to its rise, then let on toward three quarters of the way as its inside
+  // arrival keeps its own clock: free up to its wiggle, then let on toward three quarters of the way as its inside
   // comes in (`o.inside`: the rest of its words, the drawings of the place it opens at), never faster than time and
-  // never back; all of it in, it plays on to the end. Held, it hovers with a soft shiver, its cloth as far through
-  // the calf as its inside is in; with everything already in hand it arrives in one go, as it always did.
-  const FREE = 420; // ms of the arrival that need nothing: it wakes, rises, and its cloth shows as a small ring
-  const HOLD = 0.75 * ARRIVE.all; // where it is with all of its inside in hand but the last of it
-  const SOFT = 0.3; // the shiver while it waits, of its full
+  // never back; all of it in, it plays on to the end. Held, it hovers, swaying softly, its cloth as far through the
+  // calf as its inside is in; with everything already in hand it arrives in one go.
+  const FREE = 600; // ms of the arrival that need nothing: it lifts, begins to wiggle, and its cloth shows as a ring
+  const HOLD = 0.75 * ARRIVE.all; // where it is with all of its inside in hand but the last of it: up, before it comes down
+  const SOFT = 0.4; // the wiggle while it hovers waiting, of its full
+  const WIG = 2.3; // the wiggle's rocks a second: a rock, not a shiver
+  const DOWN = 1.48; // s: where it begins to come down
   /** Move an arriving book's clock on to `now`, as far as its inside lets it. Says where it is (ms, below 0 before
    *  it begins). */
   function onward(b: Book, now: number) {
@@ -1424,25 +1442,42 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
     const lim = p >= 1 ? Infinity : FREE + (HOLD - FREE) * p;
     b.arriveT = Math.max(b.arriveT, Math.min(b.arriveT + dt, lim));
     const held = p < 1 && b.arriveT >= lim - 1;
-    b.holdK += ((held ? 1 : 0) - b.holdK) * (1 - Math.exp(-dt / 160));
+    b.holdK += ((held ? 1 : 0) - b.holdK) * (1 - Math.exp(-dt / 220));
     return b.arriveT;
   }
-  /** Where an arriving book is in its shiver and its rise, `now`: degrees about the view and about its upright,
-   *  and how far up (0 to 1). */
+  /** Out a little past 1 and back: the lift's spring. */
+  const lift = (x: number) => (x >= 1 ? 1 : 1 + 2.1 * (x - 1) ** 3 + 1.1 * (x - 1) ** 2);
+  /** Where an arriving book is in its lift and its wiggle, `now`: degrees about the view and about its upright,
+   *  and how far up (0 to 1, a little past it at the top of the lift). */
   function arrival(b: Book, now: number) {
     const t = b.arriveAt && now >= b.arriveAt ? b.arriveT / 1000 : -1;
     if (t < 0 || t > ARRIVE.all / 1000) return { roll: 0, yaw: 0, up: 0 };
-    // the shiver builds for a fifth of a second and is gone by .9; while it waits it settles to a soft one. It goes
-    // on the time since it began, not its clock, so held it does not stop still.
-    const full = t < 0.2 ? smooth(t / 0.2) : 1 - smooth((t - 0.2) / 0.7);
-    const env = full + (SOFT - full) * b.holdK;
+    // the rocking goes on the time since it began, not its clock, so held it does not stop still
     const tr = (now - b.arriveAt) / 1000;
-    const roll = 2.4 * Math.sin(2 * Math.PI * 7.5 * tr) * env;
-    const yaw = 3.2 * Math.sin(2 * Math.PI * 5 * tr + 1.3) * env;
-    // up off the shelf, held while it changes, down again, and a last small touch
-    const x = (t - 0.85) / 0.65;
-    const up = t < 0.3 ? smooth(t / 0.3) : x < 0 ? 1 : x < 0.62 ? 1 - smooth(x / 0.62) : 0.1 * Math.sin((Math.PI * (x - 0.62)) / 0.38);
-    return { roll, yaw, up };
+    // the wiggle comes in as it reaches the top and dies out before it comes down; hovering, it keeps a soft one
+    const full = smooth((t - 0.2) / 0.22) * (1 - smooth((t - 1.0) / 0.45));
+    const env = full + (SOFT - full) * b.holdK;
+    const ph = 2 * Math.PI * WIG * Math.max(0, tr - 0.2);
+    const roll = 5.5 * Math.sin(ph) * env;
+    const yaw = 4 * Math.sin(ph - Math.PI / 2) * env;
+    // up off the shelf on a spring, a slow float while it is up, down again and a last small touch
+    const x = (t - DOWN) / (ARRIVE.all / 1000 - DOWN);
+    const base = t < 0.4 ? lift(t / 0.4) : x < 0 ? 1 : x < 0.72 ? 1 - smooth(x / 0.72) : 0.07 * Math.sin((Math.PI * (x - 0.72)) / 0.28);
+    const float = 0.05 * Math.sin(2 * Math.PI * 0.8 * Math.max(0, tr - 0.4)) * smooth((t - 0.4) / 0.25) * (1 - smooth((t - DOWN + 0.2) / 0.2));
+    return { roll, yaw, up: base + float };
+  }
+  /** Lay a book on the shelf in calf, nothing stamped, to wait for its arrival (or lay it back, to arrive again). */
+  function layDown(b: Book, i: CoverInfo) {
+    wear(b, bindOf(i.calf()), false);
+    b.stampUp = 0;
+    b.dipAt = 0;
+    b.arrive = false;
+    b.crossed = false;
+    b.arriveAt = 0;
+    b.arriveT = 0;
+    b.holdK = 0;
+    b.lying = true;
+    need(b);
   }
   /** Begin a book's arrival: it lies in calf, nothing stamped, and its cloth and stamping come in `arrival`. */
   function arriveIn(b: Book, i: CoverInfo, at: number) {
@@ -1451,11 +1486,58 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
     b.dipAt = 0;
     b.arrive = false;
     b.crossed = false;
+    b.lying = false;
     b.arriveAt = at;
     b.arriveT = 0;
     b.arriveLast = 0;
     b.holdK = 0;
     need(b);
+  }
+  /** Done at once, wherever it was in lying or arriving: its own cloth and stamping, at rest (a tap opens it). */
+  function arrived(b: Book) {
+    if (!b.lying && !b.arriveAt) return;
+    const k = lineUp.indexOf(b);
+    if (k >= 0) lineUp.splice(k, 1);
+    b.queued = false;
+    b.lying = false;
+    b.arriveAt = 0;
+    b.arrive = false;
+    b.crossed = true;
+    b.holdK = 0;
+    if (b.info) wear(b, bindOf(b.info), false);
+    b.dipAt = 0;
+    b.stampUp = dipped ? 0 : 1;
+    need(b);
+    pump();
+  }
+  // Marcos, 6 Dec: "cascade the books so no book loads at the same time". One book arrives at a time, in the order
+  // they lie on the shelf; the next lifts once the one before has come down.
+  const lineUp: Book[] = [];
+  const GAP = 140; // ms between one book coming down and the next lifting
+  let nextAt = 0;
+  /** A lying book is to arrive: into the line. */
+  function due(b: Book) {
+    if (b.queued || !b.lying) return;
+    b.queued = true;
+    lineUp.push(b);
+    pump();
+  }
+  /** The next in line arrives, if none is arriving. */
+  function pump() {
+    if (dead || lost) return;
+    for (const x of books.values()) if (x.arriveAt) return;
+    lineUp.sort((a, c) => (a.card && c.card && a.card.compareDocumentPosition(c.card) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
+    let b: Book | undefined;
+    while ((b = lineUp.shift())) {
+      b.queued = false;
+      if (b.lying && b.info && b.card?.isConnected) break;
+    }
+    if (!b || !b.info || !b.card) return;
+    const now = performance.now();
+    // and not before its depth has faded in over the painted one (hunny.css: .b3 fades in over .35 s)
+    arriveIn(b, b.info, Math.max(now + 60, nextAt, b.readyAt + 380, b.notBefore));
+    // what is under the book (its name, your place) comes up with it (reader.ts lets a due book out)
+    o.shown?.(b.card);
   }
 
   // ---------- on the shelf ----------
@@ -1482,10 +1564,10 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
     b.view.style.left = `${bk.offsetLeft - ML}px`;
     b.view.style.top = `${bk.offsetTop - MT}px`;
     // turned: how far from lying as it lies (in the hand by 25°), lifted toward the reader and seen in perspective;
-    // and arriving, the shiver and the rise (`arrival`)
+    // and arriving, the lift and the wiggle (`arrival`)
     const a = arrival(b, performance.now());
     const yaw = b.yaw + a.yaw;
-    const s = Math.max(smooth(Math.max(Math.abs(yaw), Math.abs(b.pitch)) / 25), 0.32 * a.up);
+    const s = Math.max(smooth(Math.max(Math.abs(yaw), Math.abs(b.pitch)) / 25), 0.55 * a.up);
     const ox = ML;
     const oy = -MT;
     const cx = ox + i.w / 2;
@@ -1515,23 +1597,29 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
       }
       sh = { rt, at: new Matrix4().makeTranslation(W / 2, -H / 2, z).multiply(new Matrix4().makeScale(W, H, 1)), o: 1 };
     }
-    // a book is shown in depth only as it is to stay: not in calf, and with nothing still to come on its cover
-    // (cover.ts, `whole`). Until then the painted calf is what lies there (reader.ts, "a book arrives whole").
-    const takes = !b.ready && !i.plain && i.whole;
-    // the rendered book takes over from the painted one in the same pose (hunny.css: the one fades in, then the
-    // other goes). One that was still lying in calf has just arrived: it comes in as that calf, and arrives once it
-    // is there (`arrival`)
-    if (takes && !b.arriveAt && card.classList.contains("due") && !quiet()) {
-      arriveIn(b, i, performance.now() + 380);
+    // A book still to arrive (its head not in, `plain`, or in but not yet whole, `due`) is drawn in depth at once as
+    // it lies: in calf, nothing stamped (`lying`), so the placeholder is the book that will arrive and not a painted
+    // one swapped for it (Marcos, 6 Dec: "the placeholder book is different than the magically loading one"). The
+    // painted calf is only what shows before the book in depth can be drawn at all. A book that is all there and
+    // not waiting is shown in depth as it is; one still coming in otherwise keeps its painted face until it is whole
+    // (cover.ts, `whole`: no cover struck before its cuts and its drawing are in).
+    const waits = !quiet() && (i.plain || card.classList.contains("due"));
+    const takes = !b.ready && (waits || i.whole);
+    if (takes && waits && !b.lying && !b.arriveAt) {
+      layDown(b, i);
       return onCard(b);
     }
     render(b, b.pen, W, H, k, proj, model, "all", sh);
+    // one lying in calf arrives once it is whole, or once the reader has let it out (a tap, or it waited too long)
+    if (b.lying && !b.queued && !i.plain && (i.whole || !card.classList.contains("due"))) due(b);
     if (takes) {
       b.ready = true;
+      b.readyAt = performance.now();
       fineSoon(b);
       if (b.arrive) need(b);
       card.classList.add("b3on");
-      o.shown?.(card);
+      // what is under a lying book comes up as it arrives (`pump`)
+      if (!b.lying) o.shown?.(card);
       // Bookish's own start: the book it is about goes straight up onto the turntable
       if (o.start && !started && card.dataset.book === o.start) {
         started = true;
@@ -1922,6 +2010,8 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
   function fly(card: HTMLElement, under: HTMLElement, over: HTMLElement, pages?: FlightPages): Flight | null {
     const b = bookOf(card);
     if (!b || !b.ready || b.away || lost || !b.info || table) return null;
+    // tapped while it lies in calf or is arriving, it is all there at once, and opens as itself
+    arrived(b);
     const info = b.info;
     // the sheets it passes (sheets.ts), each a leaf like the blank one, under it in their order; their pictures are
     // carried up as they are painted, one a frame, and shared where sheets show the same page
@@ -2095,13 +2185,16 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
     },
     calm() {
       if (table) return false;
-      for (const b of books.values()) if (b.arriveAt || b.crossAt || b.dipAt || b.away || b.ys.moving || b.ps.moving) return false;
+      for (const b of books.values()) if (b.arriveAt || b.queued || b.crossAt || b.dipAt || b.away || b.ys.moving || b.ps.moving) return false;
       return true;
     },
     again(card, wait) {
       const b = bookOf(card);
       if (!b || !b.ready || !b.info || lost || dead || b.away || quiet()) return false;
-      arriveIn(b, b.info, performance.now() + wait);
+      // laid back in calf, and into the line: they come one after another, each once the one before is down
+      layDown(b, b.info);
+      b.notBefore = performance.now() + wait;
+      due(b);
       return true;
     },
     drop() {

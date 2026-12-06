@@ -240,13 +240,21 @@ function wash(b: Binding, W: number, H: number) {
   const dx = Math.sin((140 * Math.PI) / 180);
   const dy = -Math.cos((140 * Math.PI) / 180);
   const len = Math.abs(W * dx) + Math.abs(H * dy);
+  // calf is drawn as the book in depth lies in it (book3d.ts): an even skin under a soft light, so the painted one
+  // that stands in for it before that is drawn is not another book (Marcos, 6 Dec: "the placeholder book is
+  // different than the magically loading one")
+  const span = b.leather ? 0.28 : 1;
+  const g0 = b.leather ? 0.04 : 0.13;
+  const warm = b.leather ? [1.045, 1, 1.03] : [1, 1, 1]; // the light the book in depth is lit by
   return (x: number, y: number, out: Float32Array) => {
     const t = clamp(((x - W / 2) * dx + (y - H / 2) * dy) / len + 0.5, 0, 1);
     const e = Math.hypot((x / W - 0.22) / 1.2, (y / H - 0.12) / 0.9);
-    const glow = e < 0.6 ? 0.13 * (1 - e / 0.6) : 0;
+    const glow = e < 0.6 ? g0 * (1 - e / 0.6) : 0;
     for (let c = 0; c < 3; c++) {
-      const v = t < 0.46 ? b.hi[c] + (b.cloth[c] - b.hi[c]) * (t / 0.46) : b.cloth[c] + (b.lo[c] - b.cloth[c]) * ((t - 0.46) / 0.54);
-      out[c] = v + (255 - v) * glow;
+      const hi = b.cloth[c] + (b.hi[c] - b.cloth[c]) * span;
+      const lo = b.cloth[c] + (b.lo[c] - b.cloth[c]) * span;
+      const v = t < 0.46 ? hi + (b.cloth[c] - hi) * (t / 0.46) : b.cloth[c] + (lo - b.cloth[c]) * ((t - 0.46) / 0.54);
+      out[c] = (v + (255 - v) * glow) * warm[c];
     }
   };
 }
@@ -266,16 +274,18 @@ function paintPlain(g: Ground, b: Binding): ImageData {
   const base = wash(b, W, H);
   const col = new Float32Array(3);
   const gr = new Float32Array(2);
-  const soft = b.leather ? 0.95 : 0.8;
+  // calf as the book in depth lights it: its pebble a little softer than a cloth's weave, its dye more even
+  const soft = b.leather ? 0.5 : 0.8;
+  const dye = b.leather ? 0.45 : 1;
   for (let y = 0; y < H; y++) {
     for (let x = 0; x < W; x++) {
       const i = y * W + x;
       slope(h, W, H, x, y, gr);
       const l = lit(gr[0], gr[1]);
-      let m = clamp(1 + soft * (l - 1), 0.4, 1.7) * tint[i];
+      let m = clamp(1 + soft * (l - 1), 0.4, 1.7) * (1 + dye * (tint[i] - 1));
       base(x, y, col);
       // calf has a little shine where it faces the light
-      const sheen = b.leather && l > 1.04 ? Math.min(0.14, (l - 1.04) * 0.5) : 0;
+      const sheen = b.leather && l > 1.04 ? Math.min(0.05, (l - 1.04) * 0.2) : 0;
       m += (hash(x, y, 3) - 0.5) * 0.012;
       d[i * 4] = col[0] * m + (255 - col[0] * m) * sheen;
       d[i * 4 + 1] = col[1] * m + (255 - col[1] * m) * sheen;
@@ -319,7 +329,8 @@ function paintStamped(g: Ground, b: Binding, plain: ImageData, mask: Uint8Clampe
   const sky = field(8, 10, 21); // the room the foil shows is not even
   const col = new Float32Array(3);
   const gr = new Float32Array(2);
-  const soft = b.leather ? 0.95 : 0.8;
+  const soft = b.leather ? 0.5 : 0.8;
+  const dye = b.leather ? 0.45 : 1; // as `paintPlain`
   for (let y = 0; y < H; y++) {
     for (let x = 0; x < W; x++) {
       const i = y * W + x;
@@ -328,7 +339,7 @@ function paintStamped(g: Ground, b: Binding, plain: ImageData, mask: Uint8Clampe
       const l = lit(gr[0], gr[1]);
       const a = m0[i];
       // the cloth here, lit on its new slope (the shoulder going down into the bed, and coming up out of it)
-      const m = clamp(1 + soft * (l - 1), 0.34, 1.7) * tint[i] * (1 - 0.1 * bed[i] * (1 - a));
+      const m = clamp(1 + soft * (l - 1), 0.34, 1.7) * (1 + dye * (tint[i] - 1)) * (1 - 0.1 * bed[i] * (1 - a));
       base(x, y, col);
       let r = col[0] * m;
       let gg = col[1] * m;

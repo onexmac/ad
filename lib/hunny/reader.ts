@@ -685,11 +685,13 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     return p;
   }
   // eva01's bench (`data.slow`): a book arriving again is given a slow inside, its three parts coming in over 2.6 s
+  // from when it begins to arrive (it is first asked then: book3d.ts asks only once a book is arriving)
   const slowAt = new Map<HTMLElement, number>();
   const SLOW = [700, 1500, 2600];
   /** How much of what a tap on this card's book shows is in hand, 0 to 1. */
   function inside(card: HTMLElement): number {
-    const t0 = slowAt.get(card);
+    let t0 = slowAt.get(card);
+    if (t0 === -1) slowAt.set(card, (t0 = performance.now()));
     if (t0 !== undefined) {
       const n = SLOW.filter((ms) => performance.now() - t0 >= ms).length;
       if (n < SLOW.length) return n / SLOW.length;
@@ -729,6 +731,16 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     fronts.lay(card, painted);
     window.setTimeout(() => card.classList.remove("struck"), 1600);
   }
+  // Marcos, 6 Dec: "cascade the books so no book loads at the same time". Painted, as in depth (book3d.ts `lineUp`),
+  // one book is struck at a time, each once the one before has settled (hunny.css, hb-arrive).
+  const STRIKE = 1950 + 140;
+  let strikeFree = 0;
+  function strikeOut(card: HTMLElement) {
+    const now = performance.now();
+    const at = Math.max(now, strikeFree);
+    strikeFree = at + STRIKE;
+    window.setTimeout(() => dueOut(card, true), at - now);
+  }
   /** Will the books be drawn in depth? (until it is known they will not) */
   let deepNone = false;
   const deepComing = () => !deepNone;
@@ -737,10 +749,13 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       (i) => {
         const card = i.card;
         if (!i.whole || !card.classList.contains("due") || lates.has(card) || replays.has(card)) return;
-        if (!deepComing()) return afterInside(card, () => dueOut(card, true));
+        if (!deepComing()) return afterInside(card, () => strikeOut(card));
+        // (a book already lying in depth arrives in its line, however long that takes)
         lates.set(
           card,
-          window.setTimeout(() => afterInside(card, () => dueOut(card, true)), LATE),
+          window.setTimeout(() => {
+            if (!card.classList.contains("b3on")) afterInside(card, () => strikeOut(card));
+          }, LATE),
         );
       },
       () => {},
@@ -756,19 +771,20 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       if (!shelf || paneId || opening || logOpen) return;
       if ((e.target as HTMLElement).closest(".lib-card, button, a, input, label")) return;
       const fr = lib.getBoundingClientRect();
-      let n = 0;
       for (const card of lib.querySelectorAll<HTMLElement>(".lib-card")) {
         const r = card.getBoundingClientRect();
         if (r.bottom < fr.top || r.top > fr.bottom || card.classList.contains("due") || card.classList.contains("plain") || replays.has(card)) continue;
-        const wait = 900 + 170 * n++;
-        if (data.slow) slowAt.set(card, performance.now() + wait);
+        const wait = 900;
+        if (data.slow) slowAt.set(card, -1);
+        // in depth they go into its line and come one after another (book3d.ts `again`)
         if (deep?.again(card, wait)) continue;
+        if (data.slow) slowAt.delete(card);
         replays.add(card);
         card.classList.add("plain", "due");
         fronts.lay(card);
         window.setTimeout(() => {
           replays.delete(card);
-          dueOut(card, true);
+          strikeOut(card);
         }, wait);
       }
     };
@@ -818,7 +834,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   function noDeep() {
     deepNone = true;
     for (const card of lib.querySelectorAll<HTMLElement>(".lib-card.due")) {
-      if (lates.has(card)) afterInside(card, () => dueOut(card, true));
+      if (lates.has(card)) afterInside(card, () => strikeOut(card));
       else fronts.lay(card);
     }
   }
