@@ -1,0 +1,40 @@
+<style>
+/* c · Focus: only the board and the clocks. Keres's clock small above, yours large below, each with its captures; everything else waits in a sheet. */
+.app{--chrome:270px;gap:10px}
+.edge{display:flex;align-items:center;justify-content:space-between;gap:12px;height:40px;flex:none}
+.edge .hand{flex:1;height:30px}
+.edge .clk{font-size:22px;color:var(--mute)}.edge .clk.on{color:var(--red)}
+.edge.me{height:58px}.edge.me .hand{height:46px}.edge.me .clk{font-size:46px;color:var(--ink)}.edge.me .clk.on{color:var(--red)}
+.under{height:28px}
+.under small.on{color:var(--red)}
+.fab{align-self:center;width:60px;height:60px;border-radius:50%;border:0;background:var(--key);color:var(--ink);display:grid;place-items:center;flex:none;cursor:pointer}
+.fab svg{fill:currentColor;stroke:none}
+.scrim{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .3s}
+.sheet-open .scrim{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;max-width:430px;margin:0 auto;background:var(--tile);border-radius:28px 28px 0 0;
+padding:10px 16px max(18px,env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .4s cubic-bezier(.22,1.1,.36,1);touch-action:none}
+.sheet-open .sheet{transform:none}
+.grab{width:40px;height:5px;border-radius:3px;background:rgba(255,255,255,.22);margin:0 auto 14px}
+.sheet h2{margin:0 0 8px;font:600 17px/1.2 var(--ff)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.grid .k{width:100%}
+</style>
+<main class="app">
+  <section class="edge"><div class="hand" id="oppHand" data-none="Keres has taken nothing"></div><span class="clk" id="oppClk">5:00</span></section>
+  <section class="bw" id="board" role="grid" aria-label="Chess board"><div class="sqs" id="sqs"></div><div class="pcs" id="pcs"></div></section>
+  <section class="edge me"><div class="hand" id="meHand"></div><span class="clk" id="meClk">5:00</span></section>
+  <section class="under" id="under"><small class="off" id="meLbl">Your move</small><span class="lg"><i class="m"></i>Momentum<i class="p"></i>Position<i class="s"></i>Control</span><b id="lastMv"></b></section>
+  <button class="fab" id="more" type="button" aria-label="Game menu"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="18" cy="12" r="1.8"/></svg></button>
+  <div class="scrim" id="scrim"></div>
+  <section class="sheet" id="sheet" aria-label="Game">
+    <div class="grab"></div>
+    <h2>Moves</h2>
+    <div class="strip" id="strip"></div>
+    <div class="grid">
+      <button class="k" id="undo" type="button">Undo</button>
+      <button class="k" id="pri" type="button">Hint</button>
+      <button class="k" id="kk" type="button" aria-pressed="false">kk study</button>
+      <button class="k" id="new" type="button">New game</button>
+    </div>
+  </section>
+</main>
