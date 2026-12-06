@@ -41,8 +41,13 @@ export interface RushSound {
   clear(): void;
   /** TIME'S UP: the tune stops dead, then a falling phrase. */
   over(): void;
-  /** Rush beaten: a real fanfare, about three seconds; the tune steps aside for it. */
-  beat(): void;
+  /** Rush beaten: a real fanfare, about three seconds, `delay` seconds from now (after the announcer); the tune steps aside for it. */
+  beat(delay?: number): void;
+  /** Where the announcer's take is: an address, or the take itself as a data: URL. Fetched now, made ready (and old) once there is a context. */
+  voice(url: string): void;
+  /** The announcer says one line, `delay` seconds from now; a new line cuts the last, and the tune steps back under it.
+   *  Returns its length in seconds (0: not heard: no take yet, muted, or a still clock). */
+  say(name: "rush" | "oneFace" | "twoFaces" | "beatBeat" | "lastFace" | "wholeCube" | "think" | "start" | "extended" | "hurry" | "timesUp" | "nice" | "great" | "awesome" | "unreal" | "beaten", delay?: number): number;
   /**
    * For a test with an offline context: that many seconds of the tune, scheduled at once through the same steps
    * the timer takes. `changes` are `[seconds, hurry]` pairs, as if `hurry()` were called then; `round` and `bar`

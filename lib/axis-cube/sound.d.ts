@@ -47,7 +47,8 @@ export interface AxisSound {
   isMuted(): boolean;
   /** The music's level and the sounds', each 0..1 of what they are made at. */
   levels(music: number, sfx: number): void;
-  wobble(on: boolean): void;
+  /** The scramble or the solve: on, off. chip: Rush's version, as an old machine plays it, and quieter. */
+  wobble(on: boolean, chip?: boolean): void;
   quiet(): void;
   dispose(): void;
 }
