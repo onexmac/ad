@@ -1113,9 +1113,6 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
           b.fetch = false;
           if (likely(b)) fineSoon(b);
           relay();
-          // and the next in line lifts
-          nextAt = now + GAP;
-          pump();
         } else more = true;
         dirty.add(b);
       }
@@ -1574,11 +1571,14 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
     need(b);
     pump();
   }
-  // Marcos, 5 Dec: "cascade the books so no book loads at the same time". One book arrives at a time, in the order
-  // they lie on the shelf; the next lifts once the one before has come down.
+  // Marcos, 5 Dec: "cascade the books so no book loads at the same time"; and 6 Dec, the cascade overlapped: "once
+  // the first one starts after a 0.6s start the next one". They arrive in the order they lie on the shelf, each
+  // starting 0.6 s after the one before it started, without waiting for it to come down: several are in the air at
+  // once, each a step behind the one before.
   const lineUp: Book[] = [];
-  const GAP = 140; // ms between one book coming down and the next lifting
-  let nextAt = 0;
+  const STAGGER = 600; // ms from one book's start to the next one's
+  let lastStart = -Infinity;
+  let pumpT = 0;
   /** A lying book is to arrive: into the line. */
   function due(b: Book) {
     if (b.queued || !b.lying) return;
@@ -1586,10 +1586,14 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
     lineUp.push(b);
     pump();
   }
-  /** The next in line arrives, if none is arriving. */
+  /** The next in line starts, once its step after the last start has come (or waits for it). */
   function pump() {
     if (dead || lost) return;
-    for (const x of books.values()) if (x.arriveAt) return;
+    clearTimeout(pumpT);
+    pumpT = 0;
+    if (!lineUp.length) return;
+    const wait = lastStart + STAGGER - 60 - performance.now();
+    if (wait > 0) return void (pumpT = window.setTimeout(pump, wait));
     lineUp.sort((a, c) => (a.card && c.card && a.card.compareDocumentPosition(c.card) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
     let b: Book | undefined;
     while ((b = lineUp.shift())) {
@@ -1598,15 +1602,17 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
     }
     if (!b || !b.info || !b.card) return;
     const now = performance.now();
-    // what its opening needs of the 3D shelf is made now, while it lies still and nothing else moves: the frame
-    // that costs is not one of its arrival's, and once it is down nothing is left to make (`fine`). The drawing
-    // surface for every book; the fine lining only for the one likely to be opened (`prime`)
+    // what its opening needs of the 3D shelf is made now, as it starts (`fine`): the drawing surface for every
+    // book; the fine lining only for the one likely to be opened (`prime`)
     if (likely(b)) fine(b);
     else grow();
     // and not before its depth has faded in over the painted one (hunny.css: .b3 fades in over .35 s)
-    arriveIn(b, b.info, Math.max(now + 60, nextAt, b.readyAt + 380, b.notBefore));
+    lastStart = Math.max(now + 60, b.readyAt + 380, b.notBefore);
+    arriveIn(b, b.info, lastStart);
     // what is under the book (its name, your place) comes up with it (reader.ts lets a due book out)
     o.shown?.(b.card);
+    // and the next in line waits for its step
+    pump();
   }
 
   // ---------- on the shelf ----------
@@ -2353,6 +2359,7 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
       densQ?.removeEventListener?.("change", onDens);
       clearInterval(densT);
       for (const t of fineT.values()) clearTimeout(t);
+      clearTimeout(pumpT);
       fineT.clear();
       clearTimeout(pressT);
       sc.removeEventListener("touchstart", ts);

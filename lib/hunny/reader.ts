@@ -865,9 +865,10 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     fronts.lay(card, painted);
     window.setTimeout(() => card.classList.remove("struck"), 1600);
   }
-  // Marcos, 5 Dec: "cascade the books so no book loads at the same time". Painted, as in depth (book3d.ts `lineUp`),
-  // one book is struck at a time, each once the one before has settled (hunny.css, hb-arrive).
-  const STRIKE = 1950 + 140;
+  // Marcos, 5 Dec: "cascade the books so no book loads at the same time", overlapped on 6 Dec: "once the first one
+  // starts after a 0.6s start the next one". Painted, as in depth (book3d.ts `lineUp`), each book is struck 0.6 s
+  // after the one before it was (hunny.css, hb-arrive), so several shiver at once, each a step behind.
+  const STRIKE = 600;
   let strikeFree = 0;
   function strikeOut(card: HTMLElement) {
     if (!card.isConnected) return; // (and holds up no other book's turn: `dueOut`)
