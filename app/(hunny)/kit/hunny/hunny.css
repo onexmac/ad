@@ -95,6 +95,14 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 .hb[data-cloth="tan"][data-theme="hunny"] { --accent: #7d5820; }
 .hb[data-cloth="tan"][data-theme="wood"] { --accent: #dcbb8a; }
 .hb[data-cloth="tan"][data-theme="night"] { --accent: #cfa76e; }
+.hb[data-cloth="salmon"][data-theme="paper"] { --accent: #b0573b; }
+.hb[data-cloth="salmon"][data-theme="hunny"] { --accent: #a24f35; }
+.hb[data-cloth="salmon"][data-theme="wood"] { --accent: #f0a990; }
+.hb[data-cloth="salmon"][data-theme="night"] { --accent: #e6957b; }
+.hb[data-cloth="olive"][data-theme="paper"] { --accent: #5a6b25; }
+.hb[data-cloth="olive"][data-theme="hunny"] { --accent: #516020; }
+.hb[data-cloth="olive"][data-theme="wood"] { --accent: #c3d38c; }
+.hb[data-cloth="olive"][data-theme="night"] { --accent: #aec073; }
 /* a marker's yellow, whatever the book */
 .hb[data-theme="paper"] { --hi: rgba(255, 222, 62, .62); }
 .hb[data-theme="hunny"] { --hi: rgba(255, 204, 36, .6); }
@@ -221,9 +229,10 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 /* a book's cloth and foil: on its card, and on its cover while that is carried open (.hb-lift). A book names them
    in its manifest (data/hunny/books/<id>/book.json, `cover`), and their colours are here and nowhere else.
    THE BINDER'S CLOTHS: linen (what a book that names none is bound in), honey, crimson, forest, navy, plum, teal,
-   slate, tan. Each is the cloth, its lit side and its shaded side; the reader's accent for it is above. And calf,
+   slate, tan, salmon (The Little Prince's, as Reynal & Hitchcock bound it in 1943), olive (Peter and Wendy's, 1911). Each is the cloth, its lit side and its shaded side; the reader's accent for it is above. And calf,
    which no book names: the plain binding a book lies in until it has arrived (below, "A BOOK ARRIVES").
-   THE FOILS: cream (the plain one), gold, silver, copper, and ink for a pale cloth. Each is the foil, its glint and
+   THE FOILS: cream (the plain one), gold, silver, copper, and ink and brick (the red The Little Prince was stamped in)
+   for a pale cloth. Each is the foil, its glint and
    its shade. A new cloth or foil is a line here (and four accents above), never a colour in a book's folder. */
 .lib-card, .hb-lift, .bk-swatch { --cloth: #7d7468; --cloth-hi: #8f867a; --cloth-lo: #5c554c; --foil: #f3ecdc; --foil-hi: #ffffff; --foil-lo: #d8cfbc; --edge: #efe6d2; --edge-lo: #cfc3a8; --edge-dim: #c3b697; --edge-deep: #8e8166; }
 [data-cloth="honey"] { --cloth: #e2930e; --cloth-hi: #f2aa2a; --cloth-lo: #a86505; }
@@ -234,11 +243,14 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 [data-cloth="teal"] { --cloth: #17616a; --cloth-hi: #207c86; --cloth-lo: #0d4047; }
 [data-cloth="slate"] { --cloth: #3f4b57; --cloth-hi: #53616f; --cloth-lo: #29323b; }
 [data-cloth="tan"] { --cloth: #b08a5a; --cloth-hi: #c6a274; --cloth-lo: #7f6039; }
+[data-cloth="salmon"] { --cloth: #d4917a; --cloth-hi: #e3a690; --cloth-lo: #a5654f; }
+[data-cloth="olive"] { --cloth: #5b6633; --cloth-hi: #707d42; --cloth-lo: #3b4320; }
 [data-cloth="calf"] { --cloth: #6b4a33; --cloth-hi: #84603f; --cloth-lo: #432c1c; }
 [data-foil="gold"] { --foil: #e3bd5f; --foil-hi: #fbeeb4; --foil-lo: #b3842a; }
 [data-foil="silver"] { --foil: #e9ecf0; --foil-hi: #ffffff; --foil-lo: #a3acb7; }
 [data-foil="copper"] { --foil: #df9a6c; --foil-hi: #f8d3b6; --foil-lo: #a9622f; }
 [data-foil="ink"] { --foil: #2a211a; --foil-hi: #4d4034; --foil-lo: #120d09; }
+[data-foil="brick"] { --foil: #8a2a1e; --foil-hi: #a83c2c; --foil-lo: #5a170f; }
 /* A BOOK ARRIVES (reader.ts, "the books, in parts"; Marcos, 4 Dec: "cascade load the covers (have leather bound
    plain placeholders)"). The page comes with the list of the books and not the books. Until a book's head is in,
    it lies on the shelf plainly bound: calf, nothing stamped on it, nothing under it. When it comes it is the same
@@ -380,7 +392,10 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 .lib-orn::before { content: ""; position: absolute; left: 0; right: 0; top: calc(50% - .5px); height: 1px; opacity: .75; background: linear-gradient(to right, transparent, var(--foil) 30%, var(--foil) 70%, transparent); }
 .lib-orn::after { content: ""; position: absolute; left: 50%; top: 50%; width: 1.7cqi; height: 1.7cqi; background: var(--foil); transform: translate(-50%, -50%) rotate(45deg); }
 .lib-sub { font: italic 400 4.7cqi/1.3 var(--serif); color: color-mix(in srgb, var(--foil) 88%, transparent); margin: 3.4cqi 0 0; text-wrap: balance; }
+/* the foot in two lines, the author and the year below (Marcos, 6 Dec: "Two lines for the footer, date below") */
 .lib-by { margin: auto 0 0; padding: 5cqi 0 0 .24em; font: 600 3.5cqi/1.2 var(--ui); letter-spacing: .24em; text-transform: uppercase; color: var(--foil); white-space: nowrap; }
+.lib-by span { display: block; }
+.lib-by span + span { margin-top: 1.4cqi; }
 /* under the book: its name, then where you are in it (Marcos, 5 Dec: "Name of the book has to be below the book then
    progress") */
 .lib-go { display: flex; flex-direction: column; gap: 10px; padding: 16px 0 0; }

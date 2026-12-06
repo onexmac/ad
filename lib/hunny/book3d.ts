@@ -961,9 +961,10 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
     b.u.uPx.value.set(1 / Math.round(i.w * MAP), 1 / Math.round(i.h * MAP));
     const foil = i.binding.split("|")[1] ?? "";
     b.u.uF.value.copy(lin(i.colors.foil));
-    // a pigment foil (ink, for a pale cloth) is not metal; the metals are a little rough, gold most
-    b.u.uFoilM.value = foil === "ink" ? 0 : 1;
-    b.u.uFoilR.value = foil === "ink" ? 0.42 : foil === "gold" ? 0.32 : 0.27;
+    // a pigment foil (ink and brick, for a pale cloth) is not metal; the metals are a little rough, gold most
+    const pigment = foil === "ink" || foil === "brick";
+    b.u.uFoilM.value = pigment ? 0 : 1;
+    b.u.uFoilR.value = pigment ? 0.42 : foil === "gold" ? 0.32 : 0.27;
   }
 
   // ---------- the screen's density ----------

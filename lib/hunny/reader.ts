@@ -626,7 +626,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
         <div class="lib-art">${art ? `<span class="ink" data-src="${addr(art.src)}" style="aspect-ratio:${art.w}/${art.h}"></span>` : ""}</div>
         <h2 class="lib-title">${b.title}</h2>
         ${b.subtitle ? `<i class="lib-orn"></i><p class="lib-sub">${b.subtitle}</p>` : ""}
-        <div class="lib-by">${b.cover.author ?? b.author} · ${b.year}</div>`;
+        <div class="lib-by"><span>${b.cover.author ?? b.author}</span><span>${b.year}</span></div>`;
     // under the book its name, in its edition's language, and then your place in it (Marcos, 5 Dec: "Name of the book
     // has to be below the book then progress")
     const name = card.querySelector<HTMLElement>(".lib-book")!;
