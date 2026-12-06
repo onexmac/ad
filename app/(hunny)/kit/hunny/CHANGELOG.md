@@ -51,7 +51,7 @@ The Book of Hunny's text is copied here from `onexmac/magi` (`books_of_hunny/hun
 - Its canvas reaches as far as that shadow can go while it is held, and goes back to its resting size once the book is down. The shadow is cast past the canvas on every side, so its edge never shows.
 - Opening a book that was just turned still lays its resting shadow where it lies.
 - Not tried on an iPhone yet.
-- Shipped in the same push as 1.6.7 to 1.9.8. ([#PR](https://github.com/onexmac/ad/pull/PR))
+- Shipped in the same push as 1.6.7 to 1.9.8. ([#423](https://github.com/onexmac/ad/pull/423))
 
 ## 1.9.7 · 2026-12-06 00:03
 
@@ -62,7 +62,7 @@ The Book of Hunny's text is copied here from `onexmac/magi` (`books_of_hunny/hun
   - Don't: let a timer act on a card the shelf was laid again without. Only a card on the shelf is let out, and a book's canvas never moves from a card on the page to one that is not.
 - The covers were never lost: they were being handed to cards no one could see.
 - Not tried on an iPhone yet.
-- Shipped in the same push as 1.6.7 to 1.9.8. ([#PR](https://github.com/onexmac/ad/pull/PR))
+- Shipped in the same push as 1.6.7 to 1.9.8. ([#423](https://github.com/onexmac/ad/pull/423))
 
 ## 1.9.6 · 2026-12-06 00:03
 
@@ -73,7 +73,7 @@ Asked by Marcos, 5 Dec 19:33: "Before the lay of the Fangorn starts after the ti
 - The Lay of Fangorn now runs: its drawing, its title, the second-age map (the brandas, the tower, no Mothers), then the note on the second hand.
 - The book's opening takes the first-age map (Mica, Unda's Rock, supper with Mu, Lena's Lake), which is the age The Book of Hunny tells of.
 - Pages: a heading goes to the next page with what it heads only when the two fit on a page together. The Lay's title used to leave its drawing and stand alone on a page, because the map after it is too tall to share one.
-- Shipped in the same push as 1.6.7 to 1.9.8. ([#PR](https://github.com/onexmac/ad/pull/PR))
+- Shipped in the same push as 1.6.7 to 1.9.8. ([#423](https://github.com/onexmac/ad/pull/423))
 
 ## 1.9.5 · 2026-12-06 00:03
 
@@ -86,7 +86,7 @@ Asked by Marcos, 5 Dec 18:41: "For the counting bees can we try making the bees 
 - One: the sixteen counting bees, sixteen poses, one of them flapping in a blur; the bee by the mouse hovers with its wings spread. Five: three in the sky (wings level, a dive, a blur) and one on the cub's nose, wings up, facing him. Part Three's drawing: one seen from below, one from behind with its wings down.
 - Nothing else in those drawings moved: every pixel outside the bees is the same. Two (the bent tree) and the maps keep their bees, as asked.
 - The bees are where and as big as they were. If they should be bigger, say so.
-- Shipped in the same push as 1.6.7 to 1.9.8. ([#PR](https://github.com/onexmac/ad/pull/PR))
+- Shipped in the same push as 1.6.7 to 1.9.8. ([#423](https://github.com/onexmac/ad/pull/423))
 
 ## 1.9.3 · 2026-12-06 00:03
 
@@ -105,7 +105,7 @@ Asked by Marcos, 5 Dec 18:41: "For the counting bees can we try making the bees 
 - Each book's canvas is taken out and put back in place (the same canvas and drawing, then drawn again) when its arrival ends, once the shelf is quiet after it, when the density changes and when the page is seen again.
 - The opening's pages are made ahead while the book lies on the shelf, for the book likeliest to be opened: at 3x for the title page and the first chapter's opening, 2x for the riffle. In depth, the lining is drawn as fine as the page it grows into.
 - The canvas put back in place is not tried on an iPhone yet: it is the fix for what Marcos saw there.
-- Shipped in the same push as 1.6.7 to 1.9.8. ([#PR](https://github.com/onexmac/ad/pull/PR))
+- Shipped in the same push as 1.6.7 to 1.9.8. ([#423](https://github.com/onexmac/ad/pull/423))
 
 ## 1.9.0 · 2026-12-06 00:03
 
@@ -117,7 +117,7 @@ Asked by Marcos, 5 Dec 17:10: "the book magical reveal should work as a loading 
 - The arrival keeps its own clock: free through its first second, then let on toward three quarters as the inside comes in, the cloth blooming and the stamping rising on that clock. All in, it plays to the end; a tap then opens the book with nothing left to load.
 - It never stops at the mark: near it, it slows the closer it gets, so it creeps on and never quite reaches it, and it picks up smoothly as more comes in. It starts at a little under half speed and comes up to full over 1.4 s.
 - A book held 9 s arrives anyway. Painted books lie in calf until their inside is in.
-- Shipped in the same push as 1.6.7 to 1.9.8. ([#PR](https://github.com/onexmac/ad/pull/PR))
+- Shipped in the same push as 1.6.7 to 1.9.8. ([#423](https://github.com/onexmac/ad/pull/423))
 
 ## 1.8.5 · 2026-12-06 00:03
 
@@ -129,7 +129,7 @@ Asked by Marcos, 5 Dec 16:32: "The bookmark should be hollow and fade in fill fa
 - Lifting a mark off, it is full and empties at that point. Hanging, it is always full.
 - The fill is mixed with the paper rather than see-through, so the lapped lengths show no lines while it fills.
 - The V is outlined evenly round its notch: the foot is drawn as its shape in the accent, then a smaller copy in the fill inside it. The V's edges used to be strips of their own, which met at the point and read as a flat bar once the foot curled.
-- Shipped in the same push as 1.6.7 to 1.9.8. ([#PR](https://github.com/onexmac/ad/pull/PR))
+- Shipped in the same push as 1.6.7 to 1.9.8. ([#423](https://github.com/onexmac/ad/pull/423))
 
 ## 1.8.3 · 2026-12-06 00:03
 
@@ -139,7 +139,7 @@ Asked by Marcos, 5 Dec 16:32: "The bookmark should be hollow and fade in fill fa
   - Cause: the ground was set from the small viewport while the room for Safari's bar was measured from the large one, so the bar was taken off twice. And the frame kept a 6 px gutter at each side on a phone.
   - Don't: measure the ground and the bar from two different viewports. Use `components/vvv`'s ground (100lvh) and compare with The Cubes side by side.
 - The ground is 100lvh, as `components/vvv`'s is, and the frame runs edge to edge under 600 px.
-- Shipped in the same push as 1.6.7 to 1.9.8. ([#PR](https://github.com/onexmac/ad/pull/PR))
+- Shipped in the same push as 1.6.7 to 1.9.8. ([#423](https://github.com/onexmac/ad/pull/423))
 
 ## 1.8.2 · 2026-12-06 00:03
 
@@ -152,7 +152,7 @@ Asked by Marcos, 5 Dec 13:22: "Book placeholder stays until the book fully loads
 - One at a time: arrivals go into a line in shelf order, and the next lifts 140 ms after the one before has come down.
 - Where the book in depth cannot be drawn, the painted calf does the same, and is painted as the book in depth lights it, so the two differ by no more than a step.
 - A tap on a book still lying or arriving makes it all there at once, and it opens as itself.
-- Shipped in the same push as 1.6.7 to 1.9.8. ([#PR](https://github.com/onexmac/ad/pull/PR))
+- Shipped in the same push as 1.6.7 to 1.9.8. ([#423](https://github.com/onexmac/ad/pull/423))
 
 ## 1.7.7 · 2026-12-06 00:03
 
@@ -161,7 +161,7 @@ Asked by Marcos, 5 Dec 13:22: "Book placeholder stays until the book fully loads
 Asked by Marcos, 5 Dec 14:17: "On the ui. Name of the book has to be below the book then progress"
 
 - Each card is the book, its name under it in the reader's serif and the edition's language, then your place and its bar.
-- Shipped in the same push as 1.6.7 to 1.9.8. ([#PR](https://github.com/onexmac/ad/pull/PR))
+- Shipped in the same push as 1.6.7 to 1.9.8. ([#423](https://github.com/onexmac/ad/pull/423))
 
 ## 1.7.6 · 2026-12-06 00:03
 
@@ -173,7 +173,7 @@ Asked by Marcos, 5 Dec 12:50: "The book opening two things, it gotta be a single
 - A book opened past its start turns its real first sheets (the title page, then the first chapter's opening) slowly enough to be read, then riffles 3 to 14 sheets more the further in the place is, carrying pages from between the last sheet read and the place.
 - Shutting a book you are halfway through riffles back through the same pages, on the same plan, before the cover shuts.
 - The sheets are drawn in depth where the book is, painted otherwise. A font arriving mid-flight lays the page out at once, so the book no longer shifts and gains a line as it lands.
-- Shipped in the same push as 1.6.7 to 1.9.8. ([#PR](https://github.com/onexmac/ad/pull/PR))
+- Shipped in the same push as 1.6.7 to 1.9.8. ([#423](https://github.com/onexmac/ad/pull/423))
 
 ## 1.7.1 · 2026-12-06 00:03
 
@@ -185,7 +185,7 @@ Asked by Marcos in his notes on Bees, 5 Dec: the lake a little smaller (still ru
 - BURROWCRACIES (on two lines, at the rock) and THE BIG LAKE are lettered by hand in the map's own letters.
 - The lake is made smaller by hand from the map's own drawing, the forest carried in. It still runs off the right edge.
 - The first-age map keeps its names.
-- Shipped in the same push as 1.6.7 to 1.9.8. ([#PR](https://github.com/onexmac/ad/pull/PR))
+- Shipped in the same push as 1.6.7 to 1.9.8. ([#423](https://github.com/onexmac/ad/pull/423))
 
 ## 1.7.0 · 2026-12-06 00:03
 
@@ -197,7 +197,7 @@ Asked by Marcos on Bees, 5 Dec: "The bees like before facing away from Pooh. Lik
 - The cub, a third bigger, hangs from the arch's end by one paw, facing the crack, one foot planted on the bark, his ribbon at his neck with a small bow. Raised by hand a little, his paw higher on the stem.
 - The bees are back at the hive's front, facing out, away from him.
 - The patch of hatching right of the bee tree is wiped; the grass stays.
-- Shipped in the same push as 1.6.7 to 1.9.8. ([#PR](https://github.com/onexmac/ad/pull/PR))
+- Shipped in the same push as 1.6.7 to 1.9.8. ([#423](https://github.com/onexmac/ad/pull/423))
 
 ## 1.6.9 · 2026-12-06 00:03
 
@@ -209,7 +209,7 @@ Asked by Marcos in his notes on Bees, 5 Dec, picture by picture (the list under 
 - Seven: the toad cuter and about half the size, with room round her; the cub bigger. Bufa's eye shine is gone (dots like the others), and Lena's barbels are drawn at her mouth's corner.
 - Nine: old Sanders settled back, the pot between his legs, honey in his paw.
 - Eight: the small plain duck at the table is wiped with her bowl, and the table's far edge drawn back through.
-- Shipped in the same push as 1.6.7 to 1.9.8. ([#PR](https://github.com/onexmac/ad/pull/PR))
+- Shipped in the same push as 1.6.7 to 1.9.8. ([#423](https://github.com/onexmac/ad/pull/423))
 
 ## 1.6.7 · 2026-12-06 00:03
 
@@ -222,7 +222,7 @@ Asked by Marcos, 5 Dec 13:02: "Can we try a more liquid fluid less defined hunny
 - The run left a darker line and two pale streaks along the very top, where its tile met the frame. They are painted out from the honey just below them; nothing else in the picture was touched.
 - As in 1.6.5, the picture inside the tile is the drawing as it came; only the white beyond its corners is filled with the honey beside it.
 - Remove Hunny from the home screen and add it again to see it there: the phone keeps the icon it saved.
-- Shipped in the same push as 1.6.7 to 1.9.8. ([#PR](https://github.com/onexmac/ad/pull/PR))
+- Shipped in the same push as 1.6.7 to 1.9.8. ([#423](https://github.com/onexmac/ad/pull/423))
 
 ## 1.6.6 · 2026-12-05 13:00
 
