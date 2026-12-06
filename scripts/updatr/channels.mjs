@@ -182,11 +182,11 @@ export function cleanTitle(title) {
   return t
     .replace(/[™®©]/g, "")
     .replace(/\bOfficial\s+/g, "")
-    // The dash keeps to the end of its line (a no-break space before it).
-    .replace(/\s+(\||-|–|—)\s+/g, "\u00a0– ")
     .replace(/\s+/g, " ")
     .trim()
-    .slice(0, 140);
+    .slice(0, 140)
+    // The dash keeps to the end of its line (a no-break space before it).
+    .replace(/ (\||-|–|—) /g, "\u00a0– ");
 }
 
 /** Cuts at the end of a sentence, else of a word. */
