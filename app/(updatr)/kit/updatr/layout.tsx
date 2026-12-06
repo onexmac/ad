@@ -9,6 +9,8 @@ import "@fontsource/anton/index.css";
 import "@fontsource-variable/archivo/standard.css";
 import "@fontsource-variable/archivo/standard-italic.css";
 import "@fontsource/michroma/index.css";
+import "@fontsource-variable/bodoni-moda/opsz.css";
+import "@fontsource-variable/bodoni-moda/opsz-italic.css";
 import { fontVars } from "@/lib/fonts";
 import { firstLook } from "@/lib/updatr/lab";
 import "./globals.css";
@@ -25,6 +27,14 @@ const archivo = localFont({
   declarations: [{ prop: "font-stretch", value: "62% 125%" }],
 });
 const michroma = localFont({ src: "../../../../node_modules/@fontsource/michroma/files/michroma-latin-400-normal.woff2", weight: "400" });
+// Cut A, the glossy (lib/updatr/lab.ts): Bodoni Moda, a Didone with optical sizes, upright and italic.
+const bodoni = localFont({
+  src: [
+    { path: "../../../../node_modules/@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-opsz-normal.woff2", style: "normal" },
+    { path: "../../../../node_modules/@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-opsz-italic.woff2", style: "italic" },
+  ],
+  weight: "400 900",
+});
 // eva01's polymer look (lib/updatr/lab.ts): Chakra Petch's squared capitals.
 const chakra = localFont({ src: "../../../../node_modules/@fontsource/chakra-petch/files/chakra-petch-latin-700-normal.woff2", weight: "700" });
 
@@ -60,6 +70,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         "--font-archivo": [archivo, "Archivo Variable"],
         "--font-michroma": [michroma, "Michroma"],
         "--font-chakra": [chakra, "Chakra Petch"],
+        "--font-bodoni": [bodoni, "Bodoni Moda Variable"],
       })}
     >
       <body data-app className="min-h-full">

@@ -1,6 +1,8 @@
 @import "tailwindcss";
 @import "./looks/hyperion.css";
 @import "./looks/spine.css";
+@import "./looks/gloss.css";
+@import "./looks/reel.css";
 
 /*
  * Updatr. Technical minimalism: one ground, one ink, hairlines, one accent.
@@ -372,7 +374,9 @@ html.updatr-snap.updatr-snap-off {
  * ============================================================ */
 [data-theme="noir"],
 [data-theme="hyperion"],
-[data-theme="spine"] {
+[data-theme="spine"],
+[data-theme="gloss"],
+[data-theme="reel"] {
   --base-ground: #0c0c0c;
   --base-paper: #15191e;
   --base-ink: #f2efe8;
@@ -404,13 +408,13 @@ html.updatr-snap.updatr-snap-off {
   color-scheme: dark;
 }
 /* In these looks a poster is the UI's own: no game colours. */
-:is([data-theme="noir"], [data-theme="hyperion"], [data-theme="spine"]) .poster[data-brand] {
+:is([data-theme="noir"], [data-theme="hyperion"], [data-theme="spine"], [data-theme="gloss"], [data-theme="reel"]) .poster[data-brand] {
   --p-ground: var(--scrim);
   --p-accent: var(--accent);
   font-stretch: normal;
   font-style: normal;
 }
-:is([data-theme="noir"], [data-theme="hyperion"], [data-theme="spine"]) .poster-art {
+:is([data-theme="noir"], [data-theme="hyperion"], [data-theme="spine"], [data-theme="gloss"], [data-theme="reel"]) .poster-art {
   filter: grayscale(1) contrast(1.12);
 }
 
