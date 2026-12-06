@@ -1029,7 +1029,7 @@ function SourceLink({ item }: { item: Item }) {
       transition={springs.popping}
       className="mt-10 flex items-center justify-between border-y border-rule py-4 text-[17px] font-medium"
     >
-      <span>Read at {item.source}</span>
+      <span>{item.reel ? `Watch at ${item.source}'s channel` : `Read at ${item.source}`}</span>
       <Arrow dir="out" />
     </motion.a>
   );

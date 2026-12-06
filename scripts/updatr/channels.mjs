@@ -182,7 +182,8 @@ export function cleanTitle(title) {
   return t
     .replace(/[™®©]/g, "")
     .replace(/\bOfficial\s+/g, "")
-    .replace(/\s+(\||-|–|—)\s+/g, " – ")
+    // The dash keeps to the end of its line (a no-break space before it).
+    .replace(/\s+(\||-|–|—)\s+/g, "\u00a0– ")
     .replace(/\s+/g, " ")
     .trim()
     .slice(0, 140);

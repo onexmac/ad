@@ -1492,7 +1492,12 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
           like={(say) => <ItemLike item={openItem} say={say} />}
           onFollowChange={(on) => nudge(openItem, "follow", on)}
           play={opened.play}
-          position={`${pad(Math.max(1, issue.all.findIndex((i) => i.id === openItem.id) + 1))} / ${pad(issue.all.length)}`}
+          position={
+            // A channel's trailer is counted among the trailers, a story among the issue's.
+            isReel(openItem)
+              ? `${pad(Math.max(1, issue.trailers.findIndex((i) => i.id === openItem.id) + 1))} / ${pad(issue.trailers.length)}`
+              : `${pad(Math.max(1, issue.all.findIndex((i) => i.id === openItem.id) + 1))} / ${pad(issue.all.length)}`
+          }
         />
       ) : null}
     </LayoutGroup>
