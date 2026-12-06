@@ -1,0 +1,25 @@
+/**
+ * How a tile comes in: the squares of the portal's indices
+ * (components/tech-index/tiles.tsx) and the parts of an Updatr page
+ * (components/updatr/looks/kit.tsx, Rise) spring in the same way, one by one
+ * in a random order.
+ */
+
+/** A little overshoot on the scale. */
+export const IN_SCALE = { type: "spring", stiffness: 360, damping: 21, mass: 0.9 } as const;
+/** The fade is quick. */
+export const IN_FADE = { duration: 0.24, ease: [0.2, 0.8, 0.3, 1] } as const;
+/** The size a tile starts from. */
+export const IN_FROM = 0.86;
+/** Seconds between tiles. */
+export const IN_STEP = 0.045;
+
+/** A random order. */
+export function shuffle<T>(list: T[]): T[] {
+  const a = list.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}

@@ -13,6 +13,7 @@ import {
 } from "react";
 import { animate } from "motion/react";
 import { useVvvScroller } from "@/components/vvv/Vvv";
+import { IN_FADE, IN_FROM, IN_SCALE, IN_STEP, shuffle } from "@/lib/tiles";
 
 /**
  * Tiles: the squares of a technical-minimalism index, and how the page comes
@@ -35,11 +36,7 @@ import { useVvvScroller } from "@/components/vvv/Vvv";
 /** The pages that share the (index) root layout: a move between them is client-side. */
 const INDEX_SHELL = new Set(["/", "/ad", "/kit"]);
 
-// Coming in: a little overshoot on the scale, the fade quick.
-const IN_SCALE = { type: "spring", stiffness: 360, damping: 21, mass: 0.9 } as const;
-const IN_FADE = { duration: 0.24, ease: [0.2, 0.8, 0.3, 1] } as const;
-const IN_FROM = 0.86;
-const IN_STEP = 0.045; // s between squares
+// Coming in: lib/tiles.ts (a little overshoot on the scale, the fade quick), shared with Updatr's pages.
 
 // Going out: shrink on a spring that dips past its mark, the fade a beat behind.
 const OUT_SCALE = { type: "spring", stiffness: 420, damping: 24, mass: 0.9 } as const;
@@ -88,15 +85,6 @@ function enter(tiles: Iterable<Tile>, frame: HTMLElement | null | undefined) {
     animate(el, { opacity: [0, 1] }, { ...IN_FADE, delay });
     animate(el, { scale: [IN_FROM, 1] }, { ...IN_SCALE, delay }).then(() => show(el));
   });
-}
-
-function shuffle<T>(list: T[]): T[] {
-  const a = list.slice();
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
 }
 
 /** Holds the page's tiles; lives inside the vvv frame, whose edges decide which squares are on screen. */

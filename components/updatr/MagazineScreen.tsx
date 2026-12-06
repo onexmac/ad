@@ -20,7 +20,7 @@ import { ItemLike } from "./ItemLike";
 import { PressLike } from "./PressLike";
 import { Poster, demoNext, orderNext } from "./NextUp";
 import { LAB, LEADS, TONES, firstLook, type LeadKind } from "@/lib/updatr/lab";
-import type { Ctx, Spec } from "./looks/kit";
+import { RiseStage, type Ctx, type Spec } from "./looks/kit";
 import { NoirDates, NoirNextUp, NoirPapers } from "./looks/noir";
 import { hyperionPages } from "./looks/hyperion";
 import { spinePages } from "./looks/spine";
@@ -1410,11 +1410,14 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
             className="mx-auto w-full max-w-[520px] overflow-x-clip bg-ground"
             style={{ scale: bounce, transformOrigin: bounceOrigin, y: pageY }}
           >
-            {pages.map((s) => (
-              <Page key={s.id} id={s.id} name={s.name} tab={s.tab} folio={folioOf[s.id]} tall={s.tall} className={`${toneOf(s)} ${s.className ?? ""}`}>
-                {s.render(folioOf[s.id])}
-              </Page>
-            ))}
+            {/* The issue's parts come in with it (looks/kit.tsx, Rise): this mounts anew with each issue. */}
+            <RiseStage>
+              {pages.map((s) => (
+                <Page key={s.id} id={s.id} name={s.name} tab={s.tab} folio={folioOf[s.id]} tall={s.tall} className={`${toneOf(s)} ${s.className ?? ""}`}>
+                  {s.render(folioOf[s.id])}
+                </Page>
+              ))}
+            </RiseStage>
           </motion.main>
         </Frame>
 

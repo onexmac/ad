@@ -1,13 +1,17 @@
 "use client";
 
-import { useState, type CSSProperties, type ReactNode } from "react";
-import { motion } from "motion/react";
+import { createContext, useContext, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
+import { animate, motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
 import { haptic } from "@/lib/histok/haptic";
+import { IN_FADE, IN_FROM, IN_SCALE, IN_STEP, shuffle } from "@/lib/tiles";
 import type { Franchise, Item, NextUp } from "@/data/updatr/types";
 import { countdown, dot } from "@/lib/updatr/format";
 import { stillOf, type Issue } from "@/lib/updatr/issue";
 import type { Tone } from "@/lib/updatr/lab";
+import { scrollTarget, viewRect } from "@/lib/updatr/scroller";
+import { GROW_SPRING } from "../Grow";
 import { HoldImage, type OpenFrom } from "../HoldImage";
+import { usePageProgress } from "../Pages";
 import { useNow, whenOf, type When } from "../NextUp";
 
 /*
@@ -116,6 +120,158 @@ export function usePosterWhen(n: NextUp): When {
   return whenOf(n, useNow());
 }
 
+/* ---------- rise ---------- */
+
+/*
+ * How a page's parts arrive, as on the portal's own pages (components/tech-index;
+ * Marcos, 6 Dec: "I want that here also how on scroll there's this cascade
+ * springy growth fade in"):
+ *
+ * - On scroll, each part grows into place on a spring as its page comes up
+ *   (Grow's: a little larger, a little higher, out of a fade), each a step
+ *   behind the one before it, so a page arrives as a cascade. Scrolled back
+ *   down it shrinks back the same way. It follows the page's arrival, not the
+ *   part's own place, so a part low on the page is whole once the page has
+ *   landed.
+ * - When the issue comes (on load, and when another issue is swapped in), the
+ *   parts on screen spring in one by one, in a random order (the indices'
+ *   tiles, lib/tiles.ts); the rest are simply there.
+ *
+ * A part is hidden until its stage brings it in. Reduced motion: the parts
+ * are simply there.
+ */
+
+type Part = { el: () => HTMLElement | null; come: (delay: number) => void; show: () => void; live: () => void };
+type Stage = { add: (part: Part) => () => void };
+const StageContext = createContext<Stage | null>(null);
+
+/**
+ * Holds an issue's parts and brings them in when it comes. Mount it with the
+ * issue: another issue swapped in is another stage (the fetch's screen lifts
+ * away over it as its parts come).
+ */
+export function RiseStage({ children }: { children: ReactNode }) {
+  const parts = useRef(new Set<Part>());
+  const played = useRef(false);
+  const live = useRef(false);
+  useEffect(() => {
+    if (played.current) return;
+    // Every part has registered (children's effects run first).
+    played.current = true;
+    const all = [...parts.current];
+    const view = viewRect();
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const seen = calm
+      ? []
+      : shuffle(
+          all.filter((part) => {
+            const r = part.el()?.getBoundingClientRect();
+            return !!r && r.height > 0 && r.bottom > view.y && r.top < view.y + view.h;
+          }),
+        );
+    for (const part of all) if (!seen.includes(part)) part.show();
+    seen.forEach((part, i) => part.come(i * IN_STEP));
+    // The pages' places are measured a frame or two after they mount; until
+    // the issue first moves, every part is where it belongs. From then on a
+    // part follows its page.
+    const target = scrollTarget();
+    const go = () => {
+      live.current = true;
+      parts.current.forEach((part) => part.live());
+    };
+    target.addEventListener("scroll", go, { once: true, passive: true });
+    return () => target.removeEventListener("scroll", go);
+  }, []);
+  const stage = useMemo<Stage>(
+    () => ({
+      add(part) {
+        parts.current.add(part);
+        if (played.current) part.show();
+        if (live.current) part.live();
+        return () => void parts.current.delete(part);
+      },
+    }),
+    [],
+  );
+  return <StageContext.Provider value={stage}>{children}</StageContext.Provider>;
+}
+
+/** How far into its page's arrival a part starts to grow, and how much of the arrival it takes: each step of lag starts a little later. */
+const RISE_FROM = 0.28;
+const RISE_STEP = 0.08;
+const RISE_SPAN = 0.45;
+/** The last steps still have a stretch of the arrival to grow over. */
+const RISE_STEPS = 8;
+
+/**
+ * A part's arrival: what to spread on the motion element `ref` is on. `lag`:
+ * its place in the page's cascade. `on`: false leaves the element alone (for
+ * a piece that only sometimes is a part).
+ */
+export function useRise(ref: RefObject<HTMLElement | null>, lag = 0, { from = 0.94, lift = 18, on = true }: { from?: number; lift?: number; on?: boolean } = {}) {
+  const stage = useContext(StageContext);
+  const staged = on && !!stage;
+  const page = usePageProgress();
+  const calm = useReducedMotion();
+  const a = RISE_FROM + Math.min(lag, RISE_STEPS) * RISE_STEP;
+  const b = Math.min(1, a + RISE_SPAN);
+  // On a stage a part follows its page only once the issue has moved (RiseStage).
+  const live = useMotionValue(staged ? 0 : 1);
+  const source = useTransform(() => (on && page && !calm && live.get() ? Math.max(0, Math.min(1, (page.get() - a) / (b - a))) : 1));
+  const grown = useSpring(source, GROW_SPRING);
+  const inScale = useMotionValue(staged ? IN_FROM : 1);
+  const inFade = useMotionValue(staged ? 0 : 1);
+  useEffect(() => {
+    if (!on || !stage) return;
+    return stage.add({
+      el: () => ref.current,
+      show: () => {
+        inScale.set(1);
+        inFade.set(1);
+      },
+      come: (delay) => {
+        animate(inScale, 1, { ...IN_SCALE, delay });
+        animate(inFade, 1, { ...IN_FADE, delay });
+      },
+      live: () => {
+        live.set(1);
+        // Where its page is now, with no spring to get there: a page below the fold is not seen settling.
+        grown.jump(source.get());
+      },
+    });
+  }, [ref, on, stage, inScale, inFade, live, grown, source]);
+  const scale = useTransform(() => (from + (1 - from) * grown.get()) * inScale.get());
+  const y = useTransform(() => lift * (1 - grown.get()));
+  const opacity = useTransform(() => (0.35 + 0.65 * Math.max(0, Math.min(1, grown.get()))) * inFade.get());
+  return { scale, y, opacity, transformOrigin: "50% 100%" };
+}
+
+/** A part of a page (see above). */
+export function Rise({
+  lag,
+  from,
+  lift,
+  className,
+  style,
+  children,
+}: {
+  /** Its place in the page's cascade: each step arrives a little after the one before. */
+  lag?: number;
+  from?: number;
+  lift?: number;
+  className?: string;
+  style?: CSSProperties;
+  children: ReactNode;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const rise = useRise(ref, lag, { from, lift });
+  return (
+    <motion.div ref={ref} className={className} style={{ ...style, ...rise }}>
+      {children}
+    </motion.div>
+  );
+}
+
 /* ---------- papers ---------- */
 
 /** Unfolding: a visible settle, a touch past and back. A sheet of plates reflows on it too. */
@@ -148,11 +304,14 @@ export function Papers({
   className = "",
   paperClass = "",
   onOpen,
+  rise,
 }: {
   papers: Paper[];
   label: string;
   /** Told which paper unfolds, when the reader opens another. */
   onOpen?: (i: number) => void;
+  /** The papers are parts of their page (Rise): the first one's place in its cascade, each next one a step behind. */
+  rise?: number;
   /** A folded paper's height. */
   band?: number;
   gap?: number;
@@ -173,16 +332,7 @@ export function Papers({
       {papers.map((p, i) => {
         const on = i === open;
         return (
-          <motion.div
-            key={p.key}
-            role="listitem"
-            initial={false}
-            animate={{ flexGrow: on ? 1 : 0 }}
-            transition={UNFOLD}
-            data-open={on}
-            className={`relative min-h-0 shrink-0 overflow-hidden ${typeof paperClass === "function" ? paperClass(on, i) : paperClass}`}
-            style={{ flexBasis: band, flexGrow: on ? 1 : 0 }}
-          >
+          <PaperBox key={p.key} on={on} band={band} lag={rise === undefined ? undefined : rise + i} className={typeof paperClass === "function" ? paperClass(on, i) : paperClass}>
             {p.render(on)}
             {on ? null : (
               <button
@@ -197,10 +347,30 @@ export function Papers({
                 className="absolute inset-0 z-[2]"
               />
             )}
-          </motion.div>
+          </PaperBox>
         );
       })}
     </div>
+  );
+}
+
+/** One paper's box: its height is its share of the stack, on the spring; with a `lag` it is a part of its page too. */
+function PaperBox({ on, band, lag, className, children }: { on: boolean; band: number; lag?: number; className: string; children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const rise = useRise(ref, lag ?? 0, { on: lag !== undefined });
+  return (
+    <motion.div
+      ref={ref}
+      role="listitem"
+      initial={false}
+      animate={{ flexGrow: on ? 1 : 0 }}
+      transition={UNFOLD}
+      data-open={on}
+      className={`relative min-h-0 shrink-0 overflow-hidden ${className}`}
+      style={{ flexBasis: band, flexGrow: on ? 1 : 0, ...(lag === undefined ? null : rise) }}
+    >
+      {children}
+    </motion.div>
   );
 }
 
