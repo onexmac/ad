@@ -125,6 +125,12 @@ const ML = 28;
 const MT = 28;
 const MR = 46;
 const MB = 54;
+// and further while it is turned in the hand: held up off the shelf, its shadow falls further off and wider, and its
+// near edge comes toward the reader (Marcos, 6 Dec, of a book he turned: its shadow cut off at its canvas's edge)
+const HL = 60;
+const HT = 60;
+const HR = 112;
+const HB = 152;
 
 // ---------- the parts ----------
 type Pt = [number, number, number, number]; // x, y, and the outward normal there
@@ -575,6 +581,7 @@ type Book = {
   arriveV: number; // how fast its clock runs, of time's (`onward`)
   arriveP: number; // the most of its inside it has seen in hand in this arrival: what it goes by never goes back
   holdK: number; // 0 to 1: how far it has settled into waiting for its inside (its soft sway while it hovers)
+  held: boolean; // its canvas reaches as far as a book turned in the hand needs (HL, HT, HR, HB), not as one at rest
   crossed: boolean; // in its arrival, its cloth has begun to cross over the calf
   lying: boolean; // it lies on the shelf in calf, drawn in depth, until it arrives: the placeholder is this book
   queued: boolean; // it is in line to arrive (`lineUp`)
@@ -828,6 +835,7 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
       arriveV: 0,
       arriveP: 0,
       holdK: 0,
+      held: false,
       crossed: false,
       lying: false,
       queued: false,
@@ -1344,10 +1352,10 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
   type Shadow = { rt: WebGLRenderTarget; at: Matrix4; o: number };
   const caster = new ShaderMaterial({
     side: DoubleSide,
-    uniforms: { uMin: { value: new Vector2() }, uMax: { value: new Vector2() }, uZ: { value: 0 }, uOff: { value: new Vector2(-SUN.x / SUN.z, -SUN.y / SUN.z) }, uA: { value: new Matrix4() } },
+    uniforms: { uMin: { value: new Vector2() }, uMax: { value: new Vector2() }, uZ: { value: 0 }, uFall: { value: 90 }, uOff: { value: new Vector2(-SUN.x / SUN.z, -SUN.y / SUN.z) }, uA: { value: new Matrix4() } },
     vertexShader:
       "uniform vec2 uMin;\nuniform vec2 uMax;\nuniform float uZ;\nuniform vec2 uOff;\nuniform mat4 uA;\nvarying float vH;\nvoid main() {\n  vec4 wp = uA * modelMatrix * vec4(position, 1.);\n  float h = wp.z - uZ;\n  vH = h;\n  vec2 p = wp.xy + uOff * max(h, 0.);\n  gl_Position = vec4((p - uMin) / (uMax - uMin) * 2. - 1., clamp(h / 400., -1., 1.), 1.);\n}",
-    fragmentShader: "varying float vH;\nvoid main() { float h = max(vH, 0.); gl_FragColor = vec4(exp(-h / 2.4), clamp(1. - h / 90., 0., 1.), 0., 1.); }",
+    fragmentShader: "uniform float uFall;\nvarying float vH;\nvoid main() { float h = max(vH, 0.); gl_FragColor = vec4(exp(-h / 2.4), clamp(1. - h / uFall, 0., 1.), 0., 1.); }",
   });
   const blur = new ShaderMaterial({
     depthTest: false,
@@ -1381,8 +1389,9 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
   const rests = new Map<string, WebGLRenderTarget>();
   let live: WebGLRenderTarget | null = null;
   /** Cast this book's shadow, posed by `model`, on the shelf at depth `z` over the world's region [x0, x1] × [y0, y1],
-   *  into `rt` (sized for it, a texel to 1.5 px). */
-  function castShadow(b: Book, model: Matrix4, x0: number, x1: number, y0: number, y1: number, z: number, rt: WebGLRenderTarget) {
+   *  into `rt` (sized for it, a texel to 1.5 px). `spread`: how much softer than at rest; `fall`: how high above the
+   *  shelf a part of the book still casts. */
+  function castShadow(b: Book, model: Matrix4, x0: number, x1: number, y0: number, y1: number, z: number, rt: WebGLRenderTarget, spread = 1, fall = 90) {
     const w = Math.max(4, Math.ceil((x1 - x0) / 1.5));
     const h = Math.max(4, Math.ceil((y1 - y0) / 1.5));
     if (rt.width !== w || rt.height !== h) rt.setSize(w, h);
@@ -1390,6 +1399,7 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
     caster.uniforms.uMin.value.set(x0, y0);
     caster.uniforms.uMax.value.set(x1, y1);
     caster.uniforms.uZ.value = z;
+    caster.uniforms.uFall.value = fall;
     caster.uniforms.uA.value.identity();
     b.root.matrix.copy(model);
     b.root.matrixWorldNeedsUpdate = true;
@@ -1407,12 +1417,12 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
     scene.overrideMaterial = null;
     scene.remove(b.root);
     blur.uniforms.t.value = rt.texture;
-    blur.uniforms.uDir.value.set(1 / w, 0);
+    blur.uniforms.uDir.value.set(spread / w, 0);
     renderer.setRenderTarget(tmp);
     renderer.clear(true, true, true);
     renderer.render(quadScene, cam);
     blur.uniforms.t.value = tmp.texture;
-    blur.uniforms.uDir.value.set(0, 1 / h);
+    blur.uniforms.uDir.value.set(0, spread / h);
     renderer.setRenderTarget(rt);
     renderer.clear(true, true, true);
     renderer.render(quadScene, cam);
@@ -1583,8 +1593,17 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
     const k = K();
     const cw = bk.offsetWidth;
     const bh = bk.offsetHeight;
-    const vw = Math.round((cw + ML + MR) * k);
-    const vh = Math.round((bh + MT + MB) * k);
+    // turned: how far from lying as it lies (in the hand by 25°), lifted toward the reader and seen in perspective;
+    // and arriving, the lift and the wiggle (`arrival`). Held (turned in the hand, or still coming back to lying), its
+    // canvas reaches further, for its shadow.
+    const a = arrival(b, performance.now());
+    const yaw = b.yaw + a.yaw;
+    const st = smooth(Math.max(Math.abs(b.yaw), Math.abs(b.pitch)) / 25);
+    const held = st > 0.001 || b.ys.moving || b.ps.moving;
+    const [mL, mT, mR, mB] = held ? [HL, HT, HR, HB] : [ML, MT, MR, MB];
+    b.held = held;
+    const vw = Math.round((cw + mL + mR) * k);
+    const vh = Math.round((bh + mT + mB) * k);
     const W = vw / k;
     const H = vh / k;
     if (b.view.width !== vw || b.view.height !== vh) {
@@ -1593,18 +1612,16 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
       b.view.style.width = `${W}px`;
       b.view.style.height = `${H}px`;
     }
-    b.view.style.left = `${bk.offsetLeft - ML}px`;
-    b.view.style.top = `${bk.offsetTop - MT}px`;
-    // turned: how far from lying as it lies (in the hand by 25°), lifted toward the reader and seen in perspective;
-    // and arriving, the lift and the wiggle (`arrival`)
-    const a = arrival(b, performance.now());
-    const yaw = b.yaw + a.yaw;
+    b.view.style.left = `${bk.offsetLeft - mL}px`;
+    b.view.style.top = `${bk.offsetTop - mT}px`;
     const s = Math.max(smooth(Math.max(Math.abs(yaw), Math.abs(b.pitch)) / 25), 0.55 * a.up);
-    const ox = ML;
-    const oy = -MT;
+    const ox = mL;
+    const oy = -mT;
     const cx = ox + i.w / 2;
     const cy = oy - i.h / 2;
-    const model = new Matrix4().makeTranslation(cx, cy, -T / 2 + 26 * s);
+    // turned in the hand it is held well up off the shelf, not turned where it lies (Marcos, 6 Dec: "lets raise the
+    // book a little bit when it happens so it isn't still in the table")
+    const model = new Matrix4().makeTranslation(cx, cy, -T / 2 + 26 * s + 30 * st);
     model.multiply(new Matrix4().makeScale(1 + 0.03 * s, 1 + 0.03 * s, 1 + 0.03 * s));
     model.multiply(new Matrix4().makeRotationX((b.pitch * Math.PI) / 180));
     model.multiply(new Matrix4().makeRotationY((yaw * Math.PI) / 180));
@@ -1617,8 +1634,11 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
     const region = [-ox, W - ox, -H - oy, -oy] as const;
     if (s > 0.001) {
       live ??= new WebGLRenderTarget(4, 4, rtOpts);
-      castShadow(b, model, 0, W, -H, 0, z, live);
-      sh = { rt: live, at: new Matrix4().makeTranslation(W / 2, -H / 2, z).multiply(new Matrix4().makeScale(W, H, 1)), o: 1 - 0.45 * s };
+      // cast a little past the canvas all round, so the shadow's own edge is never inside it, however the perspective
+      // draws the shelf in; held up, it falls softer, and further before it is gone
+      const P = 24;
+      castShadow(b, model, -P, W + P, -H - P, P, z, live, 1 + 1.5 * st, 90 + 50 * st);
+      sh = { rt: live, at: new Matrix4().makeTranslation(W / 2, -H / 2, z).multiply(new Matrix4().makeScale(W + 2 * P, H + 2 * P, 1)), o: 1 - 0.45 * s + 0.15 * st };
     } else {
       const key = `${b.size}|${W}x${H}`;
       let rt = rests.get(key);
@@ -2089,9 +2109,11 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
     // the shadow it threw on the shelf stays there, and goes
     const key = [...rests.keys()].find((x) => x.startsWith(`${b.size}|`));
     const rt = key ? rests.get(key)! : null;
-    const vw = vr.width;
-    const vh = vr.height;
-    const shAt = new Matrix4().makeTranslation(vr.left - fr.left + vw / 2, -(vr.top - fr.top + vh / 2), -T - 0.02).multiply(new Matrix4().makeScale(vw, vh, 1));
+    // (over the canvas as it is at rest: one tapped while it is still coming back from being turned reaches further)
+    const [dl, dt, dr, db] = b.held ? [HL - ML, HT - MT, HR - MR, HB - MB] : [0, 0, 0, 0];
+    const vw = vr.width - dl - dr;
+    const vh = vr.height - dt - db;
+    const shAt = new Matrix4().makeTranslation(vr.left + dl - fr.left + vw / 2, -(vr.top + dt - fr.top + vh / 2), -T - 0.02).multiply(new Matrix4().makeScale(vw, vh, 1));
     // A machine that cannot draw the flight at the pace of the page (two of its first frames each more than 70 ms
     // after the one before) has the painted flight instead, which was carried along unseen for this: the book does
     // not drag the page's opening out behind it.
