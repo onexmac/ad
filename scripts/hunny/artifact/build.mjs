@@ -12,10 +12,10 @@
 // Book of Hunny up on the turntable (a tap on a shelf book lifts it there instead of opening it).
 // eva02: the next release, played as the app plays it (no bench tools), with its own start: a tap on the shelf away
 // from any book lets the books on screen arrive again (reader.ts, "a book arrives whole"). eva01 has it too, on its
-// bench as a slow network, so an arrival is seen held while the book's inside comes in (reader.ts, `slow`), and a
-// readout of the screen's density and how finely each book is drawn for it (reader.ts, `probe`).
+// bench as a slow network, so an arrival is seen held while the book's inside comes in (reader.ts, `slow`).
 //
-// What is published: hunny.html (as index.html), book3d.js, and everything in img/, books/ and fonts/.
+// What is published: hunny.html (as index.html), book3d.js, and everything in img/ (the covers, and each book's
+// pictures packed), books/ and fonts/.
 //
 // hunnyDir: a folder with hunny.md and miel.md (The Book of Hunny as it stands in Marcos's private repo, which may
 // be ahead of the copy in data/hunny/books/hunny). Without it the artifact leaves The Book of Hunny out.
@@ -58,17 +58,51 @@ const css = fs.readFileSync(path.join(root, "app/(hunny)/kit/hunny/hunny.css"), 
 const layout = fs.readFileSync(path.join(root, "app/(hunny)/kit/hunny/layout.tsx"), "utf8");
 const fonts = /const FONTS =\s*"([^"]+)"/.exec(layout)[1];
 
-// only the drawings the shelf uses travel with it: each book's pictures and the one stamped on its cover
-const used = new Set();
+// only the drawings the shelf uses travel with it: each book's pictures and the one stamped on its cover.
+// An artifact holds at most 512 files, and the drawings alone come to more (693 on 6 Dec), so a book's pictures
+// travel packed: end to end, in reading order, in files of about 1.5 MB, each drawing its slice of one
+// (lib/hunny/pictures.ts, "packed"). The covers and the icon stay files of their own: the shelf shows every cover
+// at once, and a cover in a pack would bring its book's pictures with it. (A pack is named .webp, a type an
+// artifact is sure to take; it starts as its first drawing does.)
+const PACK = 1.5 * 2 ** 20;
+const loose = new Set(["launch"]); // and the icon the app grows from as it starts (reader.ts, "the app grows from its icon")
+const inside = new Map(); // book → its pictures, in reading order
 for (const b of books) {
-  if (b.cover.art) used.add(b.cover.art.src);
-  for (const u of b.units) for (const bl of u.blocks) if (bl.k === "img") used.add(bl.src);
+  if (b.cover.art) loose.add(b.cover.art.src);
+  if (!inside.has(b.id)) inside.set(b.id, []);
+  for (const u of b.units) for (const bl of u.blocks) if (bl.k === "img") inside.get(b.id).push(bl.src);
 }
+const drawing = (s) => path.join(root, "public/kit/hunny/img", `${s}.webp`);
+const put = (rel, body) => {
+  fs.mkdirSync(path.dirname(path.join(out, rel)), { recursive: true });
+  fs.writeFileSync(path.join(out, rel), body);
+};
 fs.rmSync(path.join(out, "img"), { recursive: true, force: true });
-for (const s of used) {
-  const to = path.join(out, "img", `${s}.webp`);
-  fs.mkdirSync(path.dirname(to), { recursive: true });
-  fs.copyFileSync(path.join(root, "public/kit/hunny/img", `${s}.webp`), to);
+for (const s of loose) put(`img/${s}.webp`, fs.readFileSync(drawing(s)));
+const packs = {};
+const placed = new Set(loose);
+let packed = 0;
+for (const [id, list] of inside) {
+  let n = 1;
+  let parts = [];
+  let at = 0;
+  const flush = () => {
+    if (!parts.length) return;
+    put(`img/${id}/pack-${n++}.webp`, Buffer.concat(parts));
+    parts = [];
+    at = 0;
+  };
+  for (const s of list) {
+    if (placed.has(s)) continue;
+    placed.add(s);
+    const body = fs.readFileSync(drawing(s));
+    if (at && at + body.length > PACK) flush();
+    packs[`img/${s}.webp`] = [`img/${id}/pack-${n}.webp`, at, body.length];
+    parts.push(body);
+    at += body.length;
+    packed++;
+  }
+  flush();
 }
 
 // the cuts the covers' stamping is struck from (lib/hunny/cover.ts, "the type the stamping is struck from")
@@ -90,7 +124,7 @@ const version = /^## (\d+\.\d+\.\d+) ·/m.exec(changelog)?.[1] ?? "";
 // the lab says it is the lab, beside the version, so it is never taken for the site
 // and its bench tools are on (the turntable: book3d.ts)
 const labName = { eva01: "eva01", bookish: "Bookish", eva02: "eva02" }[lab];
-const payload = JSON.stringify({ shelf, base: "img/", fonts: "fonts/", version: version && `${version} · ${labName}`, changelog, bench: lab !== "eva02", ...(bookish ? { start: "hunny" } : {}), ...(lab === "eva02" ? { replay: true } : lab === "eva01" ? { replay: true, slow: true, probe: true } : {}), ...(bookish ? {} : { place: { hunny: { u: "c9", i: 3 } } }) }).replace(/</g, "\\u003c");
+const payload = JSON.stringify({ shelf, base: "img/", packs, fonts: "fonts/", version: version && `${version} · ${labName}`, changelog, bench: lab !== "eva02", ...(bookish ? { start: "hunny" } : {}), ...(lab === "eva02" ? { replay: true } : lab === "eva01" ? { replay: true, slow: true } : {}), ...(bookish ? {} : { place: { hunny: { u: "c9", i: 3 } } }) }).replace(/</g, "\\u003c");
 const html = `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000"><title>${bookish ? "Bookish" : lab === "eva02" ? "Hunny eva02" : "Hunny"}</title>
@@ -102,5 +136,5 @@ const html = `<!DOCTYPE html>
 </body></html>`;
 fs.writeFileSync(path.join(out, "hunny.html"), html);
 console.log(path.join(out, "book3d.js"), (deep.outputFiles[0].text.length / 1024).toFixed(0) + " KB (fetched after the shelf is up)");
-console.log(path.join(out, "hunny.html"), (html.length / 1024).toFixed(0) + " KB,", used.size, "drawings,", books.map((b) => `${b.id}/${b.lang}`).join(" "));
+console.log(path.join(out, "hunny.html"), (html.length / 1024).toFixed(0) + " KB,", loose.size, "drawings of their own and", packed, "packed,", books.map((b) => `${b.id}/${b.lang}`).join(" "));
 for (const f of files) console.log(" ", path.join(out, "books", f.name), (f.body.length / 1024).toFixed(0) + " KB");

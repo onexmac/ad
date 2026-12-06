@@ -15,8 +15,8 @@
 // drawing goes by its address, as it always did, and the browser's own cache is what there is.
 //
 // The page turn paints its pages into a canvas (snap.ts) and needs a drawing decoded, as an Image: `picture()`
-// makes one from what is in hand. Decoded, the shelf's drawings come to about 130 MB, so only the book being read
-// is decoded; the rest wait as bytes (4.5 MB).
+// makes one from what is in hand. Decoded, a book's drawings can come to 390 MB (The Wizard of Oz), so only those
+// near the reader's place are decoded (reader.ts `warmBook`); the rest wait as bytes.
 
 const SHELF = "hunny-pictures-v1";
 
@@ -61,9 +61,43 @@ export function onlyOnDevice(live: string[]) {
     .catch(() => undefined);
 }
 
+// ---------- packed ----------
+// An artifact holds at most 512 files, and the shelf's drawings alone come to more (693 on 6 Dec). There a book's
+// drawings travel packed, end to end in a few files (scripts/hunny/artifact/build.mjs), and a drawing is its slice
+// of its pack: the pack is fetched once, with the first drawing wanted from it, and kept as one blob.
+type Slice = [pack: string, at: number, n: number];
+const packed = new Map<string, Slice>();
+const packs = new Map<string, Promise<Blob>>();
+/** The packs' table: each drawing's address → its pack's address, where its bytes start in it and how many. */
+export function usePacks(table: Record<string, Slice>) {
+  for (const [a, s] of Object.entries(table)) packed.set(a, s);
+}
+function sliceOf([pack, at, n]: Slice): Promise<Blob> {
+  let p = packs.get(pack);
+  if (!p) {
+    p = fetch(pack).then((res) => {
+      if (!res.ok) throw new Error(`${res.status}`);
+      return res.blob();
+    });
+    p.catch(() => packs.delete(pack)); // asked again next time
+    packs.set(pack, p);
+  }
+  return p.then((b) => b.slice(at, at + n, "image/webp"));
+}
+/** A packed drawing has no address of its own to fall back on: where a blob cannot be drawn it goes as data. */
+const asData = (b: Blob) =>
+  new Promise<string>((done, fail) => {
+    const r = new FileReader();
+    r.onload = () => done(r.result as string);
+    r.onerror = () => fail(r.error);
+    r.readAsDataURL(b);
+  });
+
 /** `fresh`: ask the server whether the file has changed, whatever the browser has kept of it (an address with no
  *  version in it may name a newer file than the one kept). */
 async function bytes(addr: string, fresh = false): Promise<Blob> {
+  const slice = packed.get(addr);
+  if (slice) return sliceOf(slice);
   const c = device ? await device : null;
   const hit = c ? await soon(c.match(addr), undefined) : undefined;
   if (hit) return hit.blob();
@@ -96,6 +130,15 @@ async function fetched(addr: string): Promise<Kept> {
       URL.revokeObjectURL(url);
     } catch {
       // not to be had as bytes (offline, or no fetch here): by its address, below
+    }
+  }
+  if (packed.has(addr)) {
+    try {
+      const url = await asData(await bytes(addr));
+      const im = await loaded(url);
+      if (im) return { url, im };
+    } catch {
+      // its pack could not be had: nothing to draw
     }
   }
   const im = await loaded(addr);

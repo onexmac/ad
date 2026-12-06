@@ -1,12 +1,17 @@
 {
-  "order": 18,
+  "order": 4,
   "author": "Louis Pergaud",
   "year": "1912",
   "publisher": "Mercure de France",
   "place": "Paris",
   "cover": {
     "cloth": "tan",
-    "foil": "ink"
+    "foil": "ink",
+    "art": {
+      "src": "cover",
+      "w": 780,
+      "h": 469
+    }
   },
   "editions": {
     "en": {

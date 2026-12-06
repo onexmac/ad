@@ -1,10 +1,10 @@
 {
-  "order": 4,
+  "order": 18,
   "author": "Kenneth Grahame",
   "year": "1908",
   "publisher": "Methuen & Co.",
   "place": "London",
-  "cover": { "cloth": "teal", "foil": "cream" },
+  "cover": { "cloth": "teal", "foil": "cream", "art": { "src": "cover", "w": 900, "h": 688 } },
   "editions": {
     "en": {
       "title": "The Wind in the Willows",

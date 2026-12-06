@@ -1,5 +1,5 @@
 {
-  "order": 11,
+  "order": 9,
   "author": "Frances Hodgson Burnett",
   "year": "1905",
   "publisher": "Charles Scribner's Sons",
@@ -9,8 +9,8 @@
     "foil": "silver",
     "art": {
       "src": "cover",
-      "w": 502,
-      "h": 441
+      "w": 600,
+      "h": 900
     }
   },
   "editions": {

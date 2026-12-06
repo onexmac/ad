@@ -1,5 +1,5 @@
 {
-  "order": 10,
+  "order": 8,
   "author": "L. M. Montgomery",
   "year": "1908",
   "publisher": "L. C. Page & Company",
@@ -9,8 +9,8 @@
     "foil": "gold",
     "art": {
       "src": "cover",
-      "w": 206,
-      "h": 600
+      "w": 649,
+      "h": 900
     }
   },
   "editions": {

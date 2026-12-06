@@ -1,10 +1,10 @@
 {
-  "order": 9,
+  "order": 12,
   "author": "Teresa de la Parra",
   "year": "1929",
   "publisher": "Le Livre Libre",
   "place": "París",
-  "cover": { "cloth": "plum", "foil": "copper" },
+  "cover": { "cloth": "plum", "foil": "copper", "art": { "src": "cover", "w": 900, "h": 759 } },
   "editions": {
     "es": {
       "title": "Las memorias de Mamá Blanca",

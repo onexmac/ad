@@ -1,10 +1,11 @@
 {
-  "order": 5,
+  "order": 6,
+  "start": true,
   "author": "J. M. Barrie",
   "year": "1911",
   "publisher": "Hodder and Stoughton",
   "place": "London",
-  "cover": { "cloth": "navy", "foil": "silver", "art": { "src": "cover", "w": 793, "h": 766 } },
+  "cover": { "cloth": "olive", "foil": "gold", "art": { "src": "cover", "w": 504, "h": 900 } },
   "editions": {
     "en": {
       "title": "Peter and Wendy",

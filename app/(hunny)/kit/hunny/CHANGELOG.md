@@ -21,6 +21,8 @@ The second and third numbers are single digits and roll over like an odometer (1
 
 - **0.1.3** The Book of Hunny is by M. Navarro. Sallie (S. S.) is its narrator and lives inside the book; never sign the book, a card or a quote with her name.
 
+- **2.7.2** A book's arrival never waits on another book's: they start 0.6 s apart and overlap.
+- **2.4.5** Count memory for every book on the shelf, not for one: make only what the next tap needs, decode only the chapter being read and its neighbours, and let a picture go once it is up in the GL.
 - **1.9.8** Never let a picture's edge cut a shadow: give it room for as far as it can fall while the thing moves, and look at its edges in a 3x screenshot.
 - **1.9.7** A timer can outlive the shelf it was set on. Never let one act on a card the shelf was laid again without, and never hand a book's canvas from a card on the page to one that is not.
 - **1.9.3** Sharpness is judged where Marcos looks: on the phone, right after a book arrives, not after it has been opened and put back. A canvas drawn at the screen's density can still be shown stale, so it is put back once its arrival ends; foil is pressed flat, with no weave under it; nothing a tap shows is painted on the tap.
@@ -36,9 +38,195 @@ The second and third numbers are single digits and roll over like an odometer (1
 - **0.4.2** (caught before it shipped) While a book is opening the page is drawn small: measure nothing on it until it is the screen, or the pages are cut wrong. `relayout` waits for the opening to end; since 0.8.7 the ribbon and the place kept wait too.
 - **0.2.7** Every picture in The Book of Hunny is ours; none of Shepard's goes under it. His stay with Winnie-the-Pooh.
 
-Open: from Marcos's notes on Bees of 5 Dec, still to be drawn: Mica smaller on the first-age map, and the bridge scene (not in the book yet) with Lena watching from the water. Whether the first-age map's lake should be made smaller too, as the later one was, waits for Marcos, and so does whether 1.9.5's bees should be bigger. Twelve waits for Marcos's pick of the band of bears. The sixteen books of 2.4.0 went out with the choices their sessions had made, and Marcos's answers are still to come: in batch 1, the voice of the two samples, whether Panchita's later tales stay (all seven, four, or none), and Peter and Wendy's 1911 wording (as printed, with a note, or softened); in batch 2, The War of the Buttons' slurs (softened or exact), Becky's accent in A Little Princess, "Tuanis", Anne's miles or km, and Mis montañas' 1914 or modern spelling. Five of batch 1's books are in English only so far, and two in Spanish only. On the maps the jagulars' place is named, not drawn. Not tried on an iPhone yet: the shelf of eighteen books, the three shelf fixes of the last push (1.9.3's canvas put back after an arrival, 1.9.7's covers coming back from a book, 1.9.8's turned book held up), the sections and moving books between them, the page turn, the chapter card, the sideways slide, the box that pushes the words aside, the cloth ribbon, its hollow pull and its lean with the phone, the shelf's footer, where the selection's card sits against the phone's own menu, and the copy on a kept row's long press. Not looked at yet: the six cloths no book wears, and the copper and ink foils.
+Open: from Marcos's notes on Bees of 5 Dec, still to be drawn: Mica smaller on the first-age map, and the bridge scene (not in the book yet) with Lena watching from the water. Whether the first-age map's lake should be made smaller too, as the later one was, waits for Marcos, and so does whether 1.9.5's bees should be bigger. Twelve waits for Marcos's pick of the band of bears. The sixteen books of 2.4.0 went out with the choices their sessions had made, and Marcos's answers are still to come: in batch 1, the voice of the two samples, whether Panchita's later tales stay (all seven, four, or none), and Peter and Wendy's 1911 wording (as printed, with a note, or softened); in batch 2, The War of the Buttons' slurs (softened or exact), Becky's accent in A Little Princess, "Tuanis", Anne's miles or km, and Mis montañas' 1914 or modern spelling. Five of batch 1's books are in English only so far, and two in Spanish only. On the maps the jagulars' place is named, not drawn. Not tried on an iPhone yet: the shelf of eighteen books, the three shelf fixes of the last push (1.9.3's canvas put back after an arrival, 1.9.7's covers coming back from a book, 1.9.8's turned book held up), the sections and moving books between them, the page turn, the chapter card, the sideways slide, the box that pushes the words aside, the cloth ribbon, its hollow pull and its lean with the phone, the shelf's footer, where the selection's card sits against the phone's own menu, and the copy on a kept row's long press. Also not tried on an iPhone: the bedside and its library books fetched on tap, the list view, the launch from the honey icon, the felt, the overlapped arrival, and the salmon cloth with its brick foil.
 
 The Book of Hunny's text is copied here from `onexmac/magi` (`books_of_hunny/hunny.md` and `miel.md`), with Marcos's yes (3 Dec). `magi` stays the source: when the book changes there, copy it again, leaving out the author's working note.
+
+## 2.7.7 · 2026-12-06 15:53
+
+**Claude:** The Little Prince and Peter are bound as their first editions were: salmon cloth stamped in red, and olive cloth stamped in gold.
+
+Asked by Marcos, 6 Dec 15:47: "Also is that the right color for le petit prince and for Peter Pan? Thoughts?"
+
+- The Little Prince: salmon cloth stamped in brick red, as Reynal & Hitchcock bound the first edition in 1943. Brick is a pigment, not a metal, so it prints flat. Before: plum and gold.
+- Peter and Wendy: olive cloth stamped in gold, as both 1911 first editions were bound (Hodder & Stoughton and Scribner). Before: navy and silver.
+- Two new cloths, salmon and olive, and a new foil, brick.
+- Shipped in the same push as 2.4.5 to 2.7.7. ([#428](https://github.com/onexmac/ad/pull/428))
+
+## 2.7.6 · 2026-12-06 15:53
+
+**Claude:** The author and the year on every cover now take a line each, so Saint-Exupéry fits inside the frame.
+
+Asked by Marcos, 6 Dec 15:47: "Two lines for the footer, date below."
+
+- A cover's foot is two lines: the author, and the year below. Long names (Antoine de Saint-Exupéry, Frances Hodgson Burnett) ran past the frame on one line with the year.
+- Shipped in the same push as 2.4.5 to 2.7.7. ([#428](https://github.com/onexmac/ad/pull/428))
+
+## 2.7.5 · 2026-12-06 15:53
+
+**Claude:** New covers in our pen: Peter piping on a stump (no feathered cap, thank you), the Little Prince as his author drew him, Sara with Emily, and Anne arriving with her carpet-bag.
+
+Asked by Marcos, 6 Dec 14:24: "Let's do one for Peter Pan, it could be better." At 15:30: "Let's redo Peter Pan cover. And le petit prince, let's redo it same prince but isolated. A little princess let's do out take. Same for Anne of green." At 15:32: "Nooo. Let's redo in our style. Weave". Of Peter: "Peter Pan. Don't follow Disney". At 15:40: "Le petit prince has to be super close to the original petit prince"
+
+- Peter and Wendy: Peter as Barrie wrote him, barefoot, curly-headed, in skeleton leaves, piping on a tree stump with a spark of light at his ear.
+- The Little Prince: Saint-Exupéry's prince alone, without his asteroid, traced from his own drawing in pen.
+- A Little Princess: Sara in her dark frock, her doll Emily on her knee. Anne of Green Gables: Anne arriving, holding her hat on, her braids swinging, her carpet-bag in hand.
+- Shipped in the same push as 2.4.5 to 2.7.7. ([#428](https://github.com/onexmac/ad/pull/428))
+
+## 2.7.3 · 2026-12-06 15:53
+
+**Claude:** Peter and Wendy now waits on your shelf from the start, beside the bears.
+
+Asked by Marcos, 6 Dec 15:21: "Move Peter Pan to the bookshelf"
+
+- Peter and Wendy is laid on My bookshelf with The Book of Hunny and Winnie-the-Pooh for a new reader, and once for a reader whose shelf was laid before. Moved away, it stays away.
+- Shipped in the same push as 2.4.5 to 2.7.7. ([#428](https://github.com/onexmac/ad/pull/428))
+
+## 2.7.2 · 2026-12-06 15:53
+
+**Claude:** Covers no longer queue politely one at a time: each starts 0.6 s after the one before, so the whole shelf is dressed in about 8 seconds instead of 40.
+
+- **Bug fix.** Marcos, 6 Dec 15:04: "Does it take that long to load the book cover or that's because for the previous book to load?" Then at 15:18: "No, cascade the start overlapped once the first one starts after a 0.6s start the next one"
+  - Cause: each book waited for the one before to come down before it lifted, with a pause between, so the eighteenth waited about 40 s.
+  - Don't: make a book's arrival wait on another book's.
+- Each book starts its arrival 0.6 s after the last one started, in depth and painted alike, so the whole shelf is in its cloth in about 8 s.
+- Shipped in the same push as 2.4.5 to 2.7.7. ([#428](https://github.com/onexmac/ad/pull/428))
+
+## 2.7.1 · 2026-12-06 15:53
+
+**Claude:** The library now stands in the order Marcos dragged it into on the Bookshelf list.
+
+Asked by Marcos, 6 Dec 12:43, of the Bookshelf list: "And take that as a reference for which order I want"
+
+- After The Book of Hunny and Winnie-the-Pooh: The House at Pooh Corner, The War of the Buttons, The Little Prince, Peter and Wendy, Panchita, Anne of Green Gables, A Little Princess, Little Women, Good Wives, Mamá Blanca, Oz, the two Alices, the two Katys, The Wind in the Willows, Mis montañas.
+- Shipped in the same push as 2.4.5 to 2.7.7. ([#428](https://github.com/onexmac/ad/pull/428))
+
+## 2.7.0 · 2026-12-06 15:53
+
+**Claude:** Four books that came without a cover have one now: a girl on a cow, a condor on its crag, Rat rowing Mole, and a heap of buttons. Counted twice: six.
+
+Asked by Marcos, 6 Dec 12:43: "Also the books that don't have cover let's make one for them, war of the buttons let's just make it a couple of buttons of different sizes." And at 14:33: "Buttons are a few buttons different sizes. Not just two."
+
+- Pen drawings stamped in foil like the other covers: Las memorias de Mamá Blanca (the girl riding the hacienda cow), Mis montañas (the condor on its crag), The Wind in the Willows (Rat rowing Mole, the luncheon basket aboard).
+- The War of the Buttons: six old buttons of different sizes, drawn in pen.
+- Shipped in the same push as 2.4.5 to 2.7.7. ([#428](https://github.com/onexmac/ad/pull/428))
+
+## 2.6.8 · 2026-12-06 15:53
+
+**Claude:** New in the library: The Little Prince, freshly translated from the French, with Saint-Exupéry's own drawings where he put them. Grown-ups may read it too, if they are careful.
+
+Asked by Marcos, 6 Dec 13:40: "Little prince is public domain in Costa Rica", then at 13:59: "Do the Sally translation of le Petit prince"
+
+- A new translation, block for block from the French (Project Gutenberg Australia 0300771h, checked against the 2008 Ebooks libres et gratuits edition, whose paragraphs it follows): English in a British 1930s register, Spanish with voseo. The dedication to Léon Werth stays.
+- Saint-Exupéry's own 47 drawings sit where he put them, inked from the 2008 edition's images.
+- Shipped in the same push as 2.4.5 to 2.7.7. ([#428](https://github.com/onexmac/ad/pull/428))
+
+## 2.6.3 · 2026-12-06 15:53
+
+**Claude:** The bedside book has been asked to sit up a little less proudly, so you can see the shelf below it.
+
+Asked by Marcos, 6 Dec 14:05: "Main book at hunny 10% smaller, i barely see the ones below"
+
+- The bedside book goes from 0.75 to 0.675 of the shelf's width (1.35 times a shelf book), its name from 18 to 16 px, and in the list from 84 to 76 px.
+- Shipped in the same push as 2.4.5 to 2.7.7. ([#428](https://github.com/onexmac/ad/pull/428))
+
+## 2.6.2 · 2026-12-06 15:53
+
+**Claude:** Let go of the page hint and its words flap out backwards, the box chasing the last letter home.
+
+Asked by Marcos, 6 Dec 12:43: "Lifting the slide page hint should flap out the text in reverse."
+
+- When the finger lets go, the turn hint's words flap out in reverse, and the box follows the last letter back.
+- Shipped in the same push as 2.4.5 to 2.7.7. ([#428](https://github.com/onexmac/ad/pull/428))
+
+## 2.6.1 · 2026-12-06 15:53
+
+**Claude:** Every drawing at a chapter's head is now about the same height, so the chapter's first lines can sit beside it. Maps are excused.
+
+Asked by Marcos, 6 Dec 12:43: "The drawing of when we meet the cub is too tall. It should all be similar size so the chapter begginging can exists next to the illustration (maps are the exception of course)."
+
+- Every drawing but a map is held to one height, so a tall one sits with the chapter's first lines beside it.
+- Shipped in the same push as 2.4.5 to 2.7.7. ([#428](https://github.com/onexmac/ad/pull/428))
+
+## 2.6.0 · 2026-12-06 15:53
+
+**Claude:** The shelf lies on felt now, like a good table. Please do not chalk your cue.
+
+Asked by Marcos, 6 Dec 12:43: "On main let's add some texture to the bg so it feels like a pool table rug where you put your books. Not too heavy in the texture, subtle."
+
+- The shelf's background has a subtle felt texture.
+- Shipped in the same push as 2.4.5 to 2.7.7. ([#428](https://github.com/onexmac/ad/pull/428))
+
+## 2.5.9 · 2026-12-06 15:53
+
+**Claude:** A hard start now grows out of the honey icon: first everything is honey, then your shelf (or the book you left open) rises over it.
+
+Asked by Marcos, 6 Dec 12:43: "Dunno if it's possible but could we make the webapp grow from the hunny icon? First be all hunny and then bring the bookshelf on hard start, or the book itself if it's already opened."
+
+- On a hard start the screen grows from the honey icon until it is all honey, then the shelf comes up over it, or the open book if one was open.
+- Shipped in the same push as 2.4.5 to 2.7.7. ([#428](https://github.com/onexmac/ad/pull/428))
+
+## 2.5.7 · 2026-12-06 15:53
+
+**Claude:** Prefer your books as a list? The key at the top right swaps the covers for a tidy list, and back. Books opened from the list come up like a card.
+
+Asked by Marcos, 6 Dec 09:50: "On the upper right let's have instead of a book count a 3line icon (lists) that when pressed it goes 4 squares (current book view), list puts a small cover of the book on the left then to the right in two lines title autor, progress and number of printed pages. Opening animation simply bring the book from below the ui like a card, no fancy animation besides the usual springy"
+
+- The book count at the top right is now the key for the view: three lines over the covers, four squares over the list.
+- Each row in the list shows a small cover, then the name and the author, progress and printed pages.
+- A book opened from the list comes up from below as a card, on the usual spring.
+- Shipped in the same push as 2.4.5 to 2.7.7. ([#428](https://github.com/onexmac/ad/pull/428))
+
+## 2.5.4 · 2026-12-06 15:53
+
+**Claude:** The shelf has a bedside now: the book you are reading lies on top, bigger, with your shelf and the library below. Library books bring only their cover until you ask for the rest.
+
+Asked by Marcos, 6 Dec 12:43: "Let's have three sections, library, my bookshelf and on top, bedside (top most section, only the current book goes there and let's make it bigger, let's try 50% bigger so you only get a hint of more books at the bottom, books on the library only load the cover, if user taps them that moves them to my library to have the rest download it, a newer magical reveal happens (without changing the cover of course, just passing the magical line as it loads the rest of the book."
+
+- Three sections: Bedside on top, holding only the book being read, half as large again as a shelf book (made smaller in 2.6.3); then My bookshelf; then the library. Opening a book puts it at the bedside, and the one it replaces goes to the top of My bookshelf.
+- A library book brings only its cover. A tap carries it to the top of My bookshelf and brings the rest, while a line of light passes over the cover, which stays as it is.
+- Shipped in the same push as 2.4.5 to 2.7.7. ([#428](https://github.com/onexmac/ad/pull/428))
+
+## 2.4.9 · 2026-12-06 15:53
+
+**Claude:** Mi tía Panchita gets her first pictures: a girl at her aunt's feet, a cockroach in a hammock, and a rabbit hitching a ride on a vulture. Just another Tuesday in Carmen Lyra.
+
+Asked by Marcos, 6 Dec 08:45: "Can we do some mi tia Panchita illustrations? Along our lines, may be a bit more animal like so it doesn't follow the hunny books, but Shepard in spirit." And at 09:24, of the prologue's drawing: "Isolate the girl and have this as the cover of the book"
+
+- Three drawings made for this edition in our pen, the animals as real animals, each at its tale's head: the prologue (Tía Panchita rolling cigarettes, the girl at her feet), Cuento 1 (Tía Cucaracha in her hammock, Tío Conejo bursting in) and Cuento 12 (the short-eared rabbit riding a vulture into the clouds).
+- The cover: the girl, cut from the prologue by hand, stamped in ink on the linen.
+- The imprint says the drawings are new, made for this edition.
+- Shipped in the same push as 2.4.5 to 2.7.7. ([#428](https://github.com/onexmac/ad/pull/428))
+
+## 2.4.7 · 2026-12-06 15:53
+
+**Claude:** The Book of Hunny now carries its author's full name inside. The cover stays modest.
+
+Asked by Marcos, 6 Dec 08:09: "Also outside on cover a such m.navarro is ok. Inside the book: Marcos Navarro Jiménez"
+
+- "Marcos Navarro Jiménez" on the title page and the imprint. The cover keeps "M. Navarro" (book.json `cover.author`).
+- Shipped in the same push as 2.4.5 to 2.7.7. ([#428](https://github.com/onexmac/ad/pull/428))
+
+## 2.4.6 · 2026-12-06 15:53
+
+**Claude:** Read a book to the end and it says so: 100%, bar full. Open it again and it starts again at the front, like a book does.
+
+Asked by Marcos, 6 Dec 00:48: "After I finished the book yes display the bar as full. But if opened again it should start from the beggining."
+
+- A book read to its end shows 100% and a full bar on the shelf. Opened again from the shelf, it opens at its front pages, and it is in progress again once the reader turns past them.
+- Brought back as it was left (the app reopened on it, the language changed), it stays where it was.
+- Shipped in the same push as 2.4.5 to 2.7.7. ([#428](https://github.com/onexmac/ad/pull/428))
+
+## 2.4.5 · 2026-12-06 15:53
+
+**Claude:** A finished book no longer takes the whole app down with it when you open it again. Eighteen books were each keeping a fancy lining nobody was looking at. They have been asked to share.
+
+- **Bug fix.** Marcos, 6 Dec 00:48, on an iPhone: "Also when that happened, dunno if it was the cache overloaded but the covers had to load again. Also when I try to open the book again the app crashed. How are you managing the memory?"
+  - Cause: every book on the shelf made its fine board lining as it arrived. With eighteen books that came to about 300 MB of canvas and texture, and the phone let the page go (the shelf made again, its covers loaded again), then dropped it when the book was opened. A book also decoded every drawing it has as it opened (The Wizard of Oz: 390 MB).
+  - Don't: count memory for one book. Count it for every book on the shelf, make only what the next tap needs, and let a picture go once it is up in the GL.
+- Only the book likely to be opened next (or the one pressed or tapped) has its fine lining, one at a time. Every texture's source is let go once it is up in the GL.
+- An open book decodes only the chapter being read and its neighbours, and the page turn keeps four tinted drawings, not twelve.
+- Shipped in the same push as 2.4.5 to 2.7.7. ([#428](https://github.com/onexmac/ad/pull/428))
 
 ## 2.4.2 · 2026-12-06 00:27
 
