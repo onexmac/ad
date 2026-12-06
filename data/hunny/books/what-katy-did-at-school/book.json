@@ -20,6 +20,14 @@
       "note": "Addie Ledyard's drawings are from the Roberts Brothers edition (1876 printing): the four plates and the portrait of Katy from its title page.",
       "source": "Project Gutenberg #5141, checked word by word against the Roberts Brothers printing of 1876 (Internet Archive 1113867112) and corrected to it, including lines the Gutenberg text had dropped.",
       "rights": "Public domain in the United States (published 1873)."
+    },
+    "es": {
+      "title": "Lo que hizo Katy en el colegio",
+      "subtitle": "Dibujos de Addie Ledyard",
+      "place": "Boston",
+      "note": "Los dibujos de Addie Ledyard son de la edición de Roberts Brothers (impresión de 1876).",
+      "source": "Translated for this app from the English edition here, paragraph for paragraph.",
+      "rights": "Ours: a new translation of a public-domain text."
     }
   }
 }
