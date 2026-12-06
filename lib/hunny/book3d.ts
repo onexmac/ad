@@ -932,6 +932,7 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
       if (b.info && table?.b !== b) stampOf(b, b.info, SHELF());
       need(b);
     }
+    relay();
   }
   let densQ: MediaQueryList | null = null;
   const onDens = () => {
@@ -941,9 +942,34 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
     sharpen();
   };
   onDens();
-  const onSeen = () => document.visibilityState === "visible" && sharpen();
+  // And what the phone shows of a canvas can stay at the scale it was first shown at while the page around it is
+  // drawn again: Marcos, 6 Dec, in the Claude app on his iPhone, both covers soft after they arrived while every
+  // canvas was at the screen's 3× (eva01's readout: the drawing was fine) and the type beside them sharp, and both
+  // sharp once a book had been opened and put back, the one not opened too. A canvas taken out of the page and put
+  // back is shown afresh, as it is. So each book's picture is put back in its place, the same canvas holding the same
+  // drawing (nothing is seen to go), once an arrival is over, again once the shelf is quiet after it, when the
+  // screen's density changes, and when the page is seen again.
+  let relaid = 0;
+  function relay() {
+    if (dead || lost) return;
+    let n = 0;
+    for (const b of books.values()) {
+      const p = b.view.parentNode;
+      if (!p || b.away || table?.b === b) continue;
+      p.insertBefore(b.view, b.view.nextSibling);
+      need(b);
+      n++;
+    }
+    if (n) relaid++;
+  }
+  const onSeen = () => {
+    if (document.visibilityState !== "visible") return;
+    sharpen();
+    relay();
+  };
   window.addEventListener("resize", sharpen);
   document.addEventListener("visibilitychange", onSeen);
+  window.addEventListener("pageshow", onSeen);
   // and a look once a second, since a change of density need not be told of at all (it was not in testing)
   const densT = window.setInterval(sharpen, 1000);
 
@@ -1036,6 +1062,7 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
         if (t >= ARRIVE.all) {
           b.arriveAt = 0;
           fineSoon(b);
+          relay();
         } else more = true;
         dirty.add(b);
       }
@@ -1872,6 +1899,7 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
     if (dead || lost || !i || !b.bind || !b.card?.isConnected) return;
     // not while it, or the shelf, is moving: again in a while
     if (b.arriveAt || b.away || table) return fineSoon(b);
+    relay();
     const fr = o.frame.getBoundingClientRect();
     const k = K();
     const vw = Math.round(fr.width * k);
@@ -2063,7 +2091,7 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
     fly,
     stats() {
       const gl = renderer.getContext();
-      return `gl ${glc.width}×${glc.height} buf ${gl.drawingBufferWidth}×${gl.drawingBufferHeight} k ${K()}${lost ? " lost" : ""}`;
+      return `gl ${glc.width}×${glc.height} buf ${gl.drawingBufferWidth}×${gl.drawingBufferHeight} k ${K()} · put back ${relaid}${lost ? " lost" : ""}`;
     },
     calm() {
       if (table) return false;
@@ -2088,6 +2116,7 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
       window.removeEventListener("keydown", onKey);
       window.removeEventListener("resize", sharpen);
       document.removeEventListener("visibilitychange", onSeen);
+      window.removeEventListener("pageshow", onSeen);
       densQ?.removeEventListener?.("change", onDens);
       clearInterval(densT);
       for (const t of fineT.values()) clearTimeout(t);
