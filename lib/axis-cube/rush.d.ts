@@ -22,11 +22,15 @@ export interface RushStage {
   /** Fully mixed, made but for its top layer (the last face), or this many turns from made. */
   mix: "full" | "last" | number;
   /** What is announced while it mixes. */
-  say: "ONE FACE!" | "TWO FACES!" | "THINK...";
+  say: "ONE FACE!" | "TWO FACES!" | "BEAT BEAT!" | "THINK...";
   /** The HUD's small label. */
   goal: "ONE FACE" | "TWO FACES" | "LAST FACE" | "WHOLE CUBE";
-  /** The last of its loop (the 23rd). */
+  /** The last of its loop (the 27th). */
   last: boolean;
+  /** Beat Beat: its two faces (adjacent) of one colour, lit by turns on the beat; made when both sides are all colour. */
+  beat: boolean;
+  /** The HUD's colours for it: green to start, blue from the Beat Beat stages, volt (electric yellow) late. */
+  phase: "green" | "blue" | "volt";
 }
 
 /** A stage as the log keeps it, written when it ends. took: seconds of play on it. */
@@ -37,7 +41,7 @@ export interface RushResult { cleared: number; bestStreak: number; reached: numb
 
 export type RushEvent =
   | { type: "intro"; stage: RushStage }
-  | { type: "start"; stage: RushStage }
+  | { type: "start"; stage: RushStage; bonus: number }
   | { type: "hurry" }
   | { type: "calm" }
   | { type: "clear"; stage: RushStage; bonus: number; took: number; streak: number; praise: RushPraise; beat: boolean }
@@ -61,14 +65,16 @@ export interface RushRun {
   readonly elapsed: number;
   /** True from 'hurry' to 'calm': the clock in red. */
   readonly hurry: boolean;
+  /** Seconds earned and not yet paid: from a stage made to the next START, when they go into the clock. */
+  readonly owed: number;
   readonly log: readonly RushLogLine[];
   /** 'title' -> 'intro' on stage 0. */
   begin(): boolean;
-  /** 'intro' -> 'play': the mix is over. */
+  /** 'intro' -> 'play': the mix is over. What is owed goes into the clock ('start' says how much). */
   go(): boolean;
   /** In 'play' only: the clock runs dt seconds. */
   tick(dt: number): boolean;
-  /** In 'play': the goal is met. 'cleared', and the clock gets its bonus. */
+  /** In 'play': the goal is met. 'cleared', and the bonus owed, paid at the next go(). */
   made(): boolean;
   /** 'cleared' -> 'intro' on the next stage. */
   next(): boolean;

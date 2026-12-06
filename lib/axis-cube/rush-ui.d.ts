@@ -26,12 +26,15 @@ export interface RushUI {
   title(o?: { best?: number | null }): void;
   /** Between stages, the clock stopped: STAGE 03 and stage.say, big, while the cube mixes. */
   intro(stage: RushStage): void;
-  /** START! (about 0.7 s, then gone); the HUD is live: clock, stage label, goal. */
-  go(stage: RushStage): void;
+  /** START! (about 0.7 s, then gone); the HUD is live: clock, stage label, goal. With a bonus, the +20 flies into the
+   *  clock; returns the ms until it lands (0 without one), for the digits to take the seconds only then. */
+  go(stage: RushStage, o?: { bonus?: number }): number;
+  /** Near the end of the next cube's mix: TIME EXTENDED! hung from the clock's panel and +20 under it, held until go() pays it. */
+  bonus(n: number): void;
   /** Every frame, with clockText(run.time). It writes to the page only when the text (or its colour) changes. */
   clock(text: string, hurry?: boolean): void;
-  /** A stage made: the word of praise pops, TIME EXTENDED!, and "+20" flies to the clock. */
-  clear(o: { bonus: number; praise: string; streak: number }): void;
+  /** A stage made: the word of praise pops, chips thrown (its +20 comes with the next stage: bonus(), go()). */
+  clear(o: { praise: string; streak: number }): void;
   /** HURRY UP! once, the clock red and beating; off: back to calm. */
   hurry(on: boolean): void;
   /** TIME'S UP! and then the results panel, with an OK key (onDone). */

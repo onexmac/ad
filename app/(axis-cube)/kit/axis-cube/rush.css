@@ -21,6 +21,10 @@
   --rush-red: #ff1a4a;
   --rush-cream: #f2e6c0;
   --rush-panel: rgba(6, 18, 10, 0.92);
+  /* the run's later colours, which take the green's place (rush.js's markers): blue from the Beat Beat stages, then
+     electric yellow */
+  --rush-blue: #36c4ff; --rush-blue-ink: #02101c; --rush-blue-panel: rgba(2, 12, 26, 0.92);
+  --rush-volt: #f2ff1f; --rush-volt-ink: #141400; --rush-volt-panel: rgba(18, 18, 0, 0.92);
   /* the starbursts: square halftone dots on a dark wine */
   --rush-dot: #ff3a6a; --rush-wine: #3a0a1a;
   /* the dark over the room behind a card */
@@ -115,7 +119,6 @@
 .rush-sprite-b { animation: rush-fb 0.5s steps(1, end) infinite; }
 .rush-burst.rush-hot .rush-sprite-a, .rush-burst.rush-hot .rush-sprite-b { animation-duration: 0.25s; }
 .rush-ht { position: absolute; background: conic-gradient(at 4px 4px, transparent 75%, var(--rush-dotc, var(--rush-dot)) 0) 0 0 / 8px 8px, var(--rush-wine); animation: rush-hq 0.8s steps(1, end) infinite; }
-.rush-burst.rush-solid .rush-ht { background: var(--rush-gold); animation: none; }
 @keyframes rush-fa { 0% { opacity: 1; } 50% { opacity: 0; } }
 @keyframes rush-fb { 0% { opacity: 0; } 50% { opacity: 1; } }
 @keyframes rush-hq { 0% { background-position: 0 0, 0 0; } 50% { background-position: 4px 4px, 0 0; } }
@@ -180,11 +183,34 @@
 .rush-root.rush-hot .rush-panel-r > .rush-glow { --rush-gc: var(--rush-red); opacity: 1; animation: rush-fa 0.5s steps(1, end) infinite; }
 .rush-root.rush-hot .rush-panel-r .rush-tag { background: var(--rush-red); color: var(--rush-white); }
 .rush-root.rush-hot .rush-pdia .rush-ht { animation-duration: 0.25s; }
-.rush-panel-r.rush-plus > .rush-ring { animation: rush-plus-ring 0.6s steps(1, end); }
 .rush-panel-r.rush-plus > .rush-glow { animation: rush-plus-glow 0.6s steps(1, end); }
 @keyframes rush-beat { 0% { transform: scale(1); } 18% { transform: scale(1.125); } 40% { transform: scale(1); } }
 @keyframes rush-plus-ring { 0%, 50% { background: var(--rush-gold); } 25%, 75%, 100% { background: var(--rush-green); } }
 @keyframes rush-plus-glow { 0%, 50% { opacity: 1; } 25%, 75%, 100% { opacity: 0; } }
+/* The run's colours (rush.js's markers): the poster's green turns blue with the Beat Beat stages and electric yellow
+   for the late ones, which crackle: the panels' rings flicker white now and then, and rush-ui.js throws sparks on
+   them. Red when time runs out, and gold as a bonus lands, still win. */
+.rush-root.rush-blue { --rush-green: var(--rush-blue); --rush-green-ink: var(--rush-blue-ink); --rush-panel: var(--rush-blue-panel); }
+.rush-root.rush-volt { --rush-green: var(--rush-volt); --rush-green-ink: var(--rush-volt-ink); --rush-panel: var(--rush-volt-panel); }
+.rush-root.rush-volt .rush-panel > .rush-ring { animation: rush-crackle 1.7s steps(1, end) infinite; }
+.rush-root.rush-volt .rush-panel-r > .rush-ring { animation-delay: -0.9s; }
+.rush-root.rush-volt.rush-hot .rush-panel-r > .rush-ring { animation: none; }
+.rush-root .rush-panel-r.rush-plus > .rush-ring { animation: rush-plus-ring 0.6s steps(1, end); }
+@keyframes rush-crackle { 0%, 40%, 44%, 71%, 100% { background: var(--rush-volt); } 41%, 43%, 72% { background: var(--rush-white); } }
+/* a spark: a white pixel throwing out a cross, then a star, then gone; or a short zigzag of an arc */
+.rush-spark { position: absolute; width: 4px; height: 4px; margin: -2px 0 0 -2px; background: var(--rush-white); animation: rush-spark 0.28s steps(1, end) both; }
+.rush-spark-z { animation-name: rush-spark-z; }
+@keyframes rush-spark {
+  0% { box-shadow: 4px 0 0 var(--rush-volt), -4px 0 0 var(--rush-volt), 0 4px 0 var(--rush-volt), 0 -4px 0 var(--rush-volt); }
+  30% { box-shadow: 8px 0 0 var(--rush-volt), -8px 0 0 var(--rush-volt), 0 8px 0 var(--rush-volt), 0 -8px 0 var(--rush-volt), 4px 4px 0 var(--rush-white), -4px -4px 0 var(--rush-white), 4px -4px 0 var(--rush-white), -4px 4px 0 var(--rush-white); }
+  60% { background: transparent; box-shadow: 12px 0 0 var(--rush-volt), -12px 0 0 var(--rush-volt), 0 12px 0 var(--rush-volt), 0 -12px 0 var(--rush-volt); }
+  100% { background: transparent; box-shadow: none; }
+}
+@keyframes rush-spark-z {
+  0% { box-shadow: 4px -4px 0 var(--rush-volt), 8px -4px 0 var(--rush-white), 12px -8px 0 var(--rush-volt), -4px 4px 0 var(--rush-volt), -8px 8px 0 var(--rush-white); }
+  50% { box-shadow: 4px 4px 0 var(--rush-volt), 8px 0 0 var(--rush-white), 12px 4px 0 var(--rush-volt), -4px -4px 0 var(--rush-white), -8px -4px 0 var(--rush-volt); }
+  100% { background: transparent; box-shadow: none; }
+}
 /* and the red at the frame's edge: a checker band, then a sparser one inside it, blinking */
 .rush-alarm { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; opacity: 0; }
 .rush-root.rush-hot .rush-alarm { opacity: 1; animation: rush-fa 0.5s steps(1, end) infinite; }
@@ -229,16 +255,17 @@
 .rush-chip-pink { background: var(--rush-dot); }
 .rush-chip-cream { background: var(--rush-cream); }
 @keyframes rush-fly { 0% { transform: translate(0, 0); opacity: 1; } 100% { transform: translate(var(--rush-dx, 0px), var(--rush-dy, 0px)); opacity: 0; } }
-/* +20: it pops where the stage was made, then flies to the clock on a curve (across on one box, up on another) and
-   lands under its panel, never on the digits */
-.rush-fly-x { animation: rush-fly-x 0.55s steps(8, end) 0.4s both; }
-.rush-fly-y { animation: rush-fly-y 0.55s steps(8, end) 0.4s both; }
-.rush-bonus { animation: rush-bonus 1s steps(1, end) both; }
-.rush-badge { position: relative; }
-.rush-badge-t { position: absolute; inset: 0; display: grid; place-items: center; font-family: "Rush Jersey", monospace; font-size: 56px; line-height: 0.75em; color: var(--rush-wine); }
+/* TIME EXTENDED!: a gold pill hung from the clock's panel on a small starburst, popping as the titles do, the +20
+   under it; at START! the +20 goes up into the digits (across on one box, up on the other), shrinking as it goes in
+   (0.4 s: rush-ui's PAY_MS) */
+.rush-extbox { position: relative; display: flex; }
+.rush-extbox > .rush-pill { position: relative; }
+.rush-pay .rush-fly-x { animation: rush-fly-x 0.4s steps(6, end) both; }
+.rush-pay .rush-fly-y { animation: rush-fly-y 0.4s steps(6, end) both; }
+.rush-pay .rush-bonus { animation: rush-bonus 0.4s steps(6, end) both; }
 @keyframes rush-fly-x { 100% { transform: translateX(var(--rush-dx, 0px)); } }
-@keyframes rush-fly-y { 0% { transform: translateY(0); } 100% { transform: translateY(var(--rush-dy, 0px)); } }
-@keyframes rush-bonus { 0% { transform: scale(0); opacity: 1; } 6% { transform: scale(0.5); opacity: 1; } 12% { transform: scale(1.25); opacity: 1; } 18%, 44% { transform: scale(1); opacity: 1; } 60% { transform: scale(0.875); opacity: 1; } 76% { transform: scale(0.75); opacity: 1; } 92% { transform: scale(0.5); opacity: 1; } 100% { transform: scale(0.5); opacity: 0; } }
+@keyframes rush-fly-y { 100% { transform: translateY(var(--rush-dy, 0px)); } }
+@keyframes rush-bonus { 0% { transform: scale(1); opacity: 1; } 85% { transform: scale(0.375); opacity: 1; } 100% { transform: scale(0.25); opacity: 0; } }
 /* THINK...: its dots come up one after another while the cube mixes */
 .rush-dot-1 { animation: rush-dot-1 1.2s steps(1, end) infinite; }
 .rush-dot-2 { animation: rush-dot-2 1.2s steps(1, end) infinite; }

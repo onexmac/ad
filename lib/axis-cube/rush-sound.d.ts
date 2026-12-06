@@ -31,6 +31,10 @@ export interface RushSound {
   music(on: boolean): void;
   /** Its frenzy: a third faster, a whole tone up, busier. It changes on a beat, never in the middle of a note. */
   hurry(on: boolean): void;
+  /** Which tune: 'main', or 'deep' (Beat Beat's: E minor, 120, half time, a chip wobble in its drop). Changes on a beat. */
+  tune(name: "main" | "deep"): void;
+  /** Where the tune is, in beats from its top, as heard now; null when nothing is playing on a moving clock. */
+  pulse(): number | null;
   /** START!: a short bright fanfare. */
   start(): void;
   /** A stage cleared: a sparkle, never the same twice running. */
@@ -44,9 +48,9 @@ export interface RushSound {
    * the timer takes. `changes` are `[seconds, hurry]` pairs, as if `hurry()` were called then; `round` and `bar`
    * say where in the tune it starts.
    */
-  renderFor(secs: number, opts?: { hurry?: boolean; changes?: [number, boolean][]; round?: number; bar?: number }): RushRender | null;
+  renderFor(secs: number, opts?: { hurry?: boolean; changes?: [number, boolean][]; round?: number; bar?: number; tune?: "main" | "deep" }): RushRender | null;
   /** For a test: what is playing, and how much of it is still running (its timer, its notes not yet ended). */
-  now(): { on: boolean; playing: boolean; hurry: boolean; bar: number; round: number; timers: number; voices: number; groups: number };
+  now(): { on: boolean; playing: boolean; hurry: boolean; tune: "main" | "deep"; bar: number; round: number; timers: number; voices: number; groups: number };
   dispose(): void;
 }
 
