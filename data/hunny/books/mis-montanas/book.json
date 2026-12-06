@@ -4,18 +4,13 @@
   "year": "1893",
   "publisher": "Félix Lajouane",
   "place": "Buenos Aires",
-  "cover": {
-    "cloth": "slate",
-    "foil": "silver"
-  },
+  "cover": { "cloth": "slate", "foil": "silver" },
   "editions": {
     "es": {
       "title": "Mis montañas",
       "subtitle": "Con una carta de Rafael Obligado",
       "note": "El texto es el de la tercera edición (Buenos Aires, 1914), cotejado con otras dos.",
-      "titles": {
-        "CARTA AL AUTOR": "Carta al autor"
-      },
+      "titles": { "CARTA AL AUTOR": "Carta al autor" },
       "source": "Wikisource (es.wikisource.org/wiki/Mis_montañas) transcribe solo tres capítulos, sin fuente. El texto completo sale del escaneo de la tercera edición (Buenos Aires, Librería «La Facultad», Juan Roldán, 1914; Internet Archive mismontaas00gonz), leído palabra por palabra y cotejado con la edición de la UNLP (1963) y la de Biblioteca Antológica; la ortografía, los acentos y la puntuación son los de 1914.",
       "rights": "Dominio público: Joaquín V. González murió en 1923 y Rafael Obligado en 1920; el libro se publicó en 1893."
     },
@@ -24,9 +19,7 @@
       "subtitle": "With a letter from Rafael Obligado",
       "place": "Buenos Aires",
       "note": "The text follows the third edition (Buenos Aires, 1914), checked against two others.",
-      "titles": {
-        "LETTER TO THE AUTHOR": "Letter to the Author"
-      },
+      "titles": { "LETTER TO THE AUTHOR": "Letter to the Author" },
       "source": "Translated for this app from the Spanish edition here, paragraph for paragraph.",
       "rights": "Ours: a new translation of a public-domain text."
     }
