@@ -439,7 +439,7 @@
    it buzzes on in sprite steps, and one keeps flickering as a tired tube does. */
 .rush-sign { position: relative; display: flex; flex-direction: column; align-items: stretch; gap: 8px; margin: 0 auto; }
 .rush-sign-top { position: relative; display: flex; justify-content: center; padding: 32px 16px 36px; }
-.rush-root .rush-sign .rush-sign-tag { left: 16px; background: var(--rush-gold); color: var(--rush-wine); }
+.rush-root .rush-sign .rush-sign-tag { z-index: 2; left: 16px; background: var(--rush-gold); color: var(--rush-wine); }   /* (over the starburst) */
 .rush-sign-cap { position: relative; z-index: 1; align-self: center; margin-top: -32px; padding: 12px 20px 8px; }
 .rush-sign-body { display: flex; align-items: stretch; gap: 8px; }
 .rush-sign-left { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
