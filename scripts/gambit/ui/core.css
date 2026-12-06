@@ -1,0 +1,68 @@
+/* VOICE: a card table at night: quiet black, paper that catches the light, one red.
+   IDEA: the pieces are made of the table's materials: white pieces are paper, black pieces smoke glass, both folded.
+   PICTURE: the live board, screen wide; every piece one element that slides, lifts, and walks to the hand that took it.
+   COLOUR and TYPE: black ground, graphite board and keys, white paper, smoke glass; red for the selected piece and for check; system type.
+   LAYOUT: per layout (a Table, b Duel, c Focus, d Score); this sheet holds what they share. */
+:root{color-scheme:dark;--bg:#060608;--ink:#f5f5f7;--mute:rgba(245,245,247,.48);--red:#ff3b30;--key:#2a2a2e;--tile:#1d1d20;
+--paper:linear-gradient(155deg,#ffffff 0%,#f3f3f5 55%,#e1e1e5 100%);--ink2:#1c1c21;
+--sqL:#4a4a50;--sqD:#2b2b2f;
+/* kk study marks: momentum, position, controlled squares (negative space); each with its dark-square tone */
+--kkM:#f1dc80;--kkMd:#e3cd70;--kkP:#743a3f;--kkPd:#633136;--kkS:#3e4d6c;--kkSd:#33405b;
+--ff:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.3 var(--ff);overflow:hidden}
+.app{height:100vh;height:100dvh;max-width:430px;margin:0 auto;display:flex;flex-direction:column;justify-content:center;gap:14px;
+padding:max(14px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom))}
+.av{width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--key)}
+.av svg{width:34px;height:34px;display:block;overflow:visible;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.5))}
+.clk{font:500 20px/1 var(--ff);font-variant-numeric:tabular-nums;transition:color .25s}
+.clk.on{color:var(--red)}
+.hand{position:relative;z-index:5}
+.none{position:absolute;left:0;top:50%;transform:translateY(-50%);font-size:13px;color:var(--mute);white-space:nowrap;transition:opacity .2s}
+.bw{position:relative;align-self:center;width:min(100vw,calc(100dvh - var(--chrome,380px)),520px);aspect-ratio:1;flex:none;touch-action:manipulation;cursor:pointer}
+.sqs{position:absolute;inset:0;display:grid;grid-template:repeat(8,1fr)/repeat(8,1fr);overflow:hidden}
+@media (min-width:521px){.sqs{border-radius:12px}}
+.sq{position:relative;background:var(--sqL);transition:background .18s}
+.sq.d{background:var(--sqD)}
+.sq.last{background:color-mix(in srgb,#fff 10%,var(--sqL))}.sq.d.last{background:color-mix(in srgb,#fff 9%,var(--sqD))}
+.sq.km{background:var(--kkM)}.sq.d.km{background:var(--kkMd)}
+.sq.kp{background:var(--kkP)}.sq.d.kp{background:var(--kkPd)}
+.sq.ks{background:var(--kkS)}.sq.d.ks{background:var(--kkSd)}
+/* red on the board is only for check */
+.sq.chk,.sq.d.chk{background:var(--red)}
+.sq.flash{animation:flash .9s ease-out}
+@keyframes flash{0%,45%,90%{background:var(--red)}22%,67%{background:#ffb3ad}}
+.sq.hit::after{content:"";position:absolute;inset:6%;border-radius:50%;border:3px solid var(--red)}
+.sq.go::after{content:"";position:absolute;left:39%;top:39%;width:22%;height:22%;border-radius:50%;background:var(--red)}
+.pcs{position:absolute;inset:0;pointer-events:none}
+.pc{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;transition:transform .4s cubic-bezier(.22,1.18,.36,1),opacity .25s}
+.pc svg{position:absolute;inset:5%;width:90%;height:90%;display:block;overflow:visible;filter:drop-shadow(0 2px 2px rgba(0,0,0,.45));
+transition:transform .22s cubic-bezier(.22,1.4,.36,1),filter .22s}
+.pc.sel svg{transform:translateY(-5%) scale(1.07);filter:drop-shadow(0 6px 5px rgba(0,0,0,.45))}
+.pc.sel .body{fill:url(#gR)}.pc.sel .rim{opacity:.25}.pc.sel .cut{fill:#fff;stroke:#fff}
+.pc.shake svg{animation:shake .55s cubic-bezier(.36,.07,.19,.97)}
+@keyframes shake{0%,100%{translate:0 0}15%{translate:-9% 0}35%{translate:8% 0}55%{translate:-6% 0}75%{translate:3% 0}}
+.hand .pc svg{filter:drop-shadow(0 3px 3px rgba(0,0,0,.6))}
+.k{flex:1;height:56px;border:0;border-radius:22px;background:var(--key);color:var(--ink);font:500 17px/1 var(--ff);cursor:pointer;
+display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .15s,opacity .2s,background .2s,color .2s}
+.k.round{flex:none;width:56px;border-radius:50%}
+.k svg,.dk svg,.fab svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:square;stroke-linejoin:miter}
+.k:active{transform:scale(.96)}.k:disabled{opacity:.35;cursor:default}
+.k[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.kk{height:30px;padding:0 13px;border:0;border-radius:15px;background:var(--key);color:var(--ink);font:600 14px/1 var(--ff);cursor:pointer;transition:background .2s,color .2s}
+.kk[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.lg{display:none;align-items:center;gap:5px;font-size:13px;color:var(--mute);white-space:nowrap}
+.lg i,.chip i{width:10px;height:10px;border-radius:3px;margin-left:5px;flex:none}.lg i:first-child{margin-left:0}
+.m{--sw:var(--kkM)}.p{--sw:var(--kkP)}.s{--sw:var(--kkS)}.lg i,.chip i{background:var(--sw)}
+.under{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:none;height:32px;padding:0 2px}
+.under.on .lg{display:flex}.under.on .off{display:none}
+.under small{font-size:14px;color:var(--mute)}
+.under>b{font:500 24px/1 var(--ff);font-variant-numeric:tabular-nums}
+.under>b.end{color:var(--red);font-size:20px}
+.strip{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;height:34px;scroll-behavior:smooth}
+.strip::-webkit-scrollbar{display:none}
+.mv{flex:none;display:flex;align-items:center;gap:6px;height:30px;padding:0 11px;border-radius:15px;font:500 14px/1 var(--ff);color:var(--mute);white-space:nowrap}
+.mv b{font-weight:500;opacity:.55}.mv.now{background:var(--ink);color:var(--bg)}.mv.end{background:var(--red);color:#fff}
+.empty{font-size:14px;color:var(--mute);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.pc,.pc svg,.sq,.k{transition:none}}

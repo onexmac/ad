@@ -1,0 +1,27 @@
+<style>
+/* a · Table: Keres and his hand on top, board, the last move, keys, then your hand and your tile (the card game's layout). */
+.app{--chrome:380px}
+.opp{display:flex;align-items:center;gap:12px;flex:none;height:48px}
+.id{display:flex;flex-direction:column;gap:2px;flex:none;width:64px}
+.id small{font-size:13px;color:var(--mute)}
+.opp .hand{flex:1;height:100%}
+.keys{display:flex;gap:10px;flex:none}
+.low{display:flex;gap:12px;height:128px;flex:none}
+.low .hand{flex:1.15;align-self:center;height:78px}
+.me{flex:1;background:var(--tile);border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px}
+.me small{font-size:14px;color:var(--mute);transition:color .2s;white-space:nowrap}
+.me small.on{color:var(--red)}
+.me .clk{font-size:30px}
+.ul{display:flex;align-items:center;gap:10px}
+</style>
+<main class="app">
+  <section class="opp"><div class="av" id="oppAv"></div><div class="id"><small>Keres</small><span class="clk" id="oppClk">5:00</span></div><div class="hand" id="oppHand"></div></section>
+  <section class="bw" id="board" role="grid" aria-label="Chess board"><div class="sqs" id="sqs"></div><div class="pcs" id="pcs"></div></section>
+  <section class="under" id="under"><div class="ul"><button class="kk" id="kk" type="button" aria-pressed="false" aria-label="kk study marks">kk</button><small class="off" id="moveNo">White to move</small><span class="lg"><i class="m"></i>Momentum<i class="p"></i>Position<i class="s"></i>Control</span></div><b id="lastMv"></b></section>
+  <nav class="keys">
+    <button class="k" id="undo" type="button">Undo</button>
+    <button class="k" id="pri" type="button">Hint</button>
+    <button class="k round" id="new" type="button" aria-label="New game"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 3.5V9h-5.5"/></svg></button>
+  </nav>
+  <section class="low"><div class="hand" id="meHand"></div><div class="me"><small id="meLbl">Your move</small><div class="av" id="meAv"></div><span class="clk" id="meClk">5:00</span></div></section>
+</main>
