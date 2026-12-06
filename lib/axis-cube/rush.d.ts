@@ -31,6 +31,8 @@ export interface RushStage {
   beat: boolean;
   /** The HUD's colours for it: green to start, blue from the Beat Beat stages, volt (electric yellow) late. */
   phase: "green" | "blue" | "volt";
+  /** Its tune: the first song, or the Beat Beat one (from the blue to the stages after the Beat Beat ones). */
+  tune: "main" | "deep";
 }
 
 /** A stage as the log keeps it, written when it ends. took: seconds of play on it. */
