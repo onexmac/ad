@@ -4,7 +4,7 @@
 
 ## CONTRADICTION
 
-An introduction is to introduce people, but Christopher Robin and his friends, who have already been introduced to you, are now going to say Good-bye. So this is the opposite. When we asked Pooh what the opposite of an Introduction was, he said "The what of a what?" which didn't help us as much as we had hoped, but luckily Owl kept his head and told us that the opposite of an Introduction, my dear Pooh, was a Contradiction; and, as he is very good at long words, I am sure that that's what it is.
+An Introduction is to introduce people, but Christopher Robin and his friends, who have already been introduced to you, are now going to say Good-bye. So this is the opposite. When we asked Pooh what the opposite of an Introduction was, he said "The what of a what?" which didn't help us as much as we had hoped, but luckily Owl kept his head and told us that the Opposite of an Introduction, my dear Pooh, was a Contradiction; and, as he is very good at long words, I am sure that that's what it is.
 
 Why we are having a Contradiction is because last week when Christopher Robin said to me, "What about that story you were going to tell me about what happened to Pooh when—" I happened to say very quickly, "What about nine times a hundred and seven?" And when we had done that one, we had one about cows going through a gate at two a minute, and there are three hundred in the field, so how many are left after an hour and a half? We find these very exciting, and when we have been excited quite enough, we curl up and go to sleep ... and Pooh, sitting wakeful a little longer on his chair by our pillow, thinks Grand Thoughts to himself about Nothing, until he, too, closes his eyes and nods his head, and follows us on tip-toe into the Forest. There, still, we have magic adventures, more wonderful than any I have told you about; but now, when we wake up in the morning, they are gone before we can catch hold of them. How did the last one begin? "One day when Pooh was walking in the Forest, there were one hundred and seven cows on a gate...." No, you see, we have lost it. It was the best, I think. Well, here are some of the other ones, all that we shall remember now. But, of course, it isn't really Good-bye, because the Forest will always be there ... and anybody who is Friendly with Bears can find it.
 
@@ -13,7 +13,7 @@ Why we are having a Contradiction is because last week when Christopher Robin sa
 ---
 
 # Chapter One
-### *In Which A House Is Built at Pooh Corner for Eeyore*
+### *In Which a House Is Built at Pooh Corner for Eeyore*
 
 One day when Pooh Bear had nothing else to do, he thought he would do something, so he went round to Piglet's house to see what Piglet was doing. It was still snowing as he stumped over the white forest track, and he expected to find Piglet warming his toes in front of his fire, but to his surprise he saw that the door was open, and the more he looked inside the more Piglet wasn't there.
 
@@ -56,7 +56,7 @@ He looked up at his clock, which had stopped at five minutes to eleven some week
 
 The clock was still saying five minutes to eleven when Pooh and Piglet set out on their way half an hour later. The wind had dropped, and the snow, tired of rushing round in circles trying to catch itself up, now fluttered gently down until it found a place on which to rest, and sometimes the place was Pooh's nose and sometimes it wasn't, and in a little while Piglet was wearing a white muffler round his neck and feeling more snowy behind the ears than he had ever felt before.
 
-"Pooh," he said at last, and a little timidly, because he didn't want Pooh to think he was Giving In, "I was just wondering. How would it be if we went home now and *practised* your song, and then sang it to Eeyore tomorrow—or—or the next day, when we happen to see him?"
+"Pooh," he said at last, and a little timidly, because he didn't want Pooh to think he was Giving In, "I was just wondering. How would it be if we went home now and *practised* your song, and then sang it to Eeyore to-morrow—or—or the next day, when we happen to see him?"
 
 "That's a very good idea, Piglet," said Pooh. "We'll practise it now as we go along. But it's no good going home to practise it, because it's a special Outdoor Song which Has To Be Sung In The Snow."
 
@@ -114,7 +114,7 @@ By this time they were getting near Eeyore's Gloomy Place, which was where he li
 
 "That," said Piglet, "is a Grand Idea. Where shall we build it?"
 
-"We build it here," said Pooh, "just by this wood, out of the wind, because this is where I thought of it. And we will call this Pooh Corner. And we will build an Eeyore House with sticks at Pooh Corner for Eeyore."
+"We will build it here," said Pooh, "just by this wood, out of the wind, because this is where I thought of it. And we will call this Pooh Corner. And we will build an Eeyore House with sticks at Pooh Corner for Eeyore."
 
 "There was a heap of sticks on the other side of the wood," said Piglet. "I saw them. Lots and lots. All piled up."
 
@@ -244,7 +244,7 @@ Before Pooh could say: "Why Thursdays?" Christopher Robin began to explain the s
 
 "You're sure it *was* a house?" said Pooh. "I mean, you're sure the house was just here?"
 
-"Of course I am," said Eeyore. And he murmured to himself, "No brain at all some of them."
+"Of course I am," said Eeyore. And he murmured to himself, "No brain at all, some of them."
 
 "Why, what's the matter, Pooh?" asked Christopher Robin.
 
@@ -303,7 +303,7 @@ But it wasn't.
 
 But Christopher Robin didn't.
 
-"Tell me about it tomorrow, Eeyore," said Pooh sleepily.
+"Tell me about it to-morrow, Eeyore," said Pooh sleepily.
 
 But the noise went on.
 
@@ -325,7 +325,7 @@ He got out of bed and opened his front door.
 
 "Hallo!" said the Strange Animal, wondering how long this was going on.
 
-Pooh was just going to say "Hallo!" for the fourth time when he thought that he wouldn't, so he said: "Who is it?" instead.
+Pooh was just going to say "Hallo!" for the fourth time when he thought that he wouldn't, so he said, "Who is it?" instead.
 
 "Me," said a voice.
 
@@ -341,7 +341,7 @@ So Whatever-it-was came here, and in the light of the candle he and Pooh looked 
 
 "Of course he does," said Tigger.
 
-"Well," said Pooh, "it's the middle of the night, which is a good time for going to sleep. And tomorrow morning we'll have some honey for breakfast. Do Tiggers like honey?"
+"Well," said Pooh, "it's the middle of the night, which is a good time for going to sleep. And to-morrow morning we'll have some honey for breakfast. Do Tiggers like honey?"
 
 "They like everything," said Tigger cheerfully.
 
@@ -369,7 +369,7 @@ Pooh got out of bed, and began to explain what a looking-glass was, but just as 
 
 "It tried," said Tigger, "but I was too quick for it."
 
-Pooh put the cloth back on the table, and he put a large honey-pot on the cloth, and they sat down to breakfast. And as soon as they sat down, Tigger took a large mouthful of honey ... and he looked up at the ceiling with his head on one side, and made exploring noises with his tongue and considering noises, and what-have-we-got-*here* noises ... and then he said in a very decided voice:
+Pooh put the cloth back on the table, and he put a large honey-pot on the cloth, and they sat down to breakfast. And as soon as they sat down, Tigger took a large mouthful of honey ... and he looked up at the ceiling with his head on one side, and made exploring noises with his tongue, and considering noises, and what-have-we-got-*here* noises ... and then he said in a very decided voice:
 
 "Tiggers don't like honey."
 
@@ -381,7 +381,7 @@ Pooh felt rather pleased about this, and said that, as soon as he had finished h
 
 "Thank you, Pooh," said Tigger, "because haycorns is really what Tiggers like best."
 
-So after breakfast they went round to see Piglet, and Pooh explained as they went that Piglet was a Very Small Animal who didn't like bouncing, and asked Tigger not to be too Bouncy just at first. And Tigger, who had been hiding behind trees and jumping out on Pooh's shadow when it wasn't looking, said that Tiggers were only bouncy before breakfast, and that as soon as they had had a few haycorns they became Quiet and Refined. So by and by they knocked at the door of Piglet's house.
+So after breakfast they went round to see Piglet, and Pooh explained as they went that Piglet was a Very Small Animal who didn't like bouncing, and asked Tigger not to be too Bouncy just at first. And Tigger, who had been hiding behind trees and jumping out on Pooh's shadow when it wasn't looking, said that Tiggers were only bouncy before breakfast, and that as soon as they had had a few haycorns they became Quiet and Refined. So by-and-by they knocked at the door of Piglet's house.
 
 "Hallo, Pooh," said Piglet.
 
@@ -393,7 +393,7 @@ So after breakfast they went round to see Piglet, and Pooh explained as they wen
 
 "They like haycorns," said Pooh, "so that's what we've come for, because poor Tigger hasn't had any breakfast yet."
 
-Piglet pushed the bowl of haycorns towards Tigger, and said: "Help yourself," and then he got close up to Pooh and felt much braver, and said, "So you're Tigger? Well, well!" in a careless sort of voice. But Tigger said nothing because his mouth was full of haycorns....
+Piglet pushed the bowl of haycorns towards Tigger, and said, "Help yourself," and then he got close up to Pooh and felt much braver, and said, "So you're Tigger? Well, well!" in a careless sort of voice. But Tigger said nothing because his mouth was full of haycorns....
 
 After a long munching noise he said:
 
@@ -409,7 +409,7 @@ When he came back he said firmly:
 
 "Everything except honey and haycorns," explained Tigger.
 
-When he heard this Pooh said, "Oh, I see!" and Piglet, who was rather glad that Tiggers didn't like haycorns, said, "What about thistles?"
+When he heard this, Pooh said, "Oh, I see!" and Piglet, who was rather glad that Tiggers didn't like haycorns, said, "What about thistles?"
 
 "Thistles," said Tigger, "is what Tiggers like best."
 
@@ -455,7 +455,7 @@ Pooh explained to Eeyore that Tigger was a great friend of Christopher Robin's, 
 
 Eeyore led the way to the most thistly-looking patch of thistles that ever was, and waved a hoof at it.
 
-"A little patch I was keeping for my birthday," he said; "but, after all, what *are* birthdays? Here today and gone tomorrow. Help yourself, Tigger."
+"A little patch I was keeping for my birthday," he said; "but, after all, what *are* birthdays? Here to-day and gone to-morrow. Help yourself, Tigger."
 
 Tigger thanked him and looked a little anxiously at Pooh.
 
@@ -485,7 +485,7 @@ Pooh's friend stopped shaking his head to get the prickles out, and explained th
 
 "Then why bend a perfectly good one?" asked Eeyore.
 
-"But you said," began Pooh—"you *said* that Tiggers liked everything except honey and haycorns."
+"But you said," began Pooh, "—you *said* that Tiggers liked everything except honey and haycorns."
 
 "*And* thistles," said Tigger, who was now running round in circles with his tongue hanging out.
 
@@ -534,8 +534,6 @@ Pooh was thoughtful when he heard this, and then he murmured to himself:
 "They wanted to come in after the pounds," explained Pooh, "so I let them. It is the best way to write poetry, letting things come."
 
 "Oh, I didn't know," said Piglet.
-
----
 
 Tigger had been bouncing in front of them all this time, turning round every now and then to ask, "Is this the way?"—and now at last they came in sight of Kanga's house, and there was Christopher Robin. Tigger rushed up to him.
 
@@ -586,7 +584,7 @@ Which explains why he always lived at Kanga's house afterwards, and had Extract 
 ---
 
 # Chapter Three
-### *In Which A Search Is Organdized, and Piglet Nearly Meets the Heffalump Again*
+### *In Which a Search Is Organdized, and Piglet Meets the Heffalump Again*
 
 Pooh was sitting in his house one day, counting his pots of honey, when there came a knock on the door.
 
@@ -616,7 +614,7 @@ Pooh was sitting in his house one day, counting his pots of honey, when there ca
 
 This didn't help Pooh much, because Rabbit had so many friends-and-relations, and of such different sorts and sizes, that he didn't know whether he ought to be looking for Small at the top of an oak-tree or in the petal of a buttercup.
 
-"I haven't seen anybody today," said Pooh, "not so as to say 'Hallo, Small,' to. Did you want him for anything?"
+"I haven't seen anybody to-day," said Pooh, "not so as to say 'Hallo, Small!' to. Did you want him for anything?"
 
 "*I* don't *want* him," said Rabbit. "But it's always useful to know where a friend-and-relation *is*, whether you want him or whether you don't."
 
@@ -716,13 +714,13 @@ Pooh tried to think of something he would say, but the more he thought, the more
 
 "I shan't say anything," said Pooh at last. "I shall just hum to myself, as if I was waiting for something."
 
-"Then perhaps he'll say, 'Ho-*ho*!' again?" suggested Piglet anxiously.
+"Then perhaps he'll say 'Ho-*ho*!' again?" suggested Piglet anxiously.
 
 "He will," said Pooh.
 
 Piglet's ears twitched so quickly that he had to lean them against the side of the Trap to keep them quiet.
 
-"He will say it again," said Pooh, "and I shall go on humming. And that will Upset him. Because when you say 'Ho-*ho*' twice, in a gloating sort of way, and the other person only hums, you suddenly find, just as you begin to say it the third time—that—well, you find—"
+"He will say it again," said Pooh, "and I shall go on humming. And that will Upset him. Because when you say 'Ho-*ho*!' twice, in a gloating sort of way, and the other person only hums, you suddenly find, just as you begin to say it the third time that—that—well, you find—"
 
 "What?"
 
@@ -782,7 +780,7 @@ Pooh (*who wasn't going to be there, but we find we can't do without him*): "Oh,
 
 Piglet (*modestly*): "Not at all, Pooh." (*And then, when Christopher Robin comes, Pooh can tell him all about it.*)
 
-While Piglet was dreaming this happy dream, and Pooh was wondering again whether it was fourteen or fifteen, the Search for Small was still going on all over the Forest. Small's real name was Very Small Beetle, but he was called Small for short, when he was spoken to at all, which hardly ever happened except when somebody said: "*Really*, Small!" He had been staying with Christopher Robin for a few seconds, and he started round a gorse-bush for exercise, but instead of coming back the other way, as expected, he hadn't, so nobody knew where he was.
+While Piglet was dreaming this happy dream, and Pooh was wondering again whether it was fourteen or fifteen, the Search for Small was still going on all over the Forest. Small's real name was Very Small Beetle, but he was called Small for short, when he was spoken to at all, which hardly ever happened except when somebody said: "*Really*, Small!" He had been staying with Christopher Robin for a few seconds, and he had started round a gorse-bush for exercise, but instead of coming back the other way, as expected, he hadn't, so nobody knew where he was.
 
 "I expect he's just gone home," said Christopher Robin to Rabbit.
 
@@ -796,7 +794,7 @@ Christopher Robin didn't think he had.
 
 "Ha!" said Rabbit again, and looked very important. "This is Serious. He is Lost. We must begin the Search at once."
 
-Christopher Robin, who was thinking of something else, said: "Where's Pooh?"—but Rabbit had gone. So he went into his house and drew a picture of Pooh going on a long walk at about seven o'clock in the morning, and then he climbed to the top of his tree and climbed down again, and then he wondered what Pooh was doing, and went across the Forest to see.
+Christopher Robin, who was thinking of something else, said: "Where's Pooh?"—but Rabbit had gone. So he went into his house and drew a picture of Pooh going a long walk at about seven o'clock in the morning, and then he climbed to the top of his tree and climbed down again, and then he wondered what Pooh was doing, and went across the Forest to see.
 
 It was not long before he came to the Gravel Pit, and he looked down, and there were Pooh and Piglet, with their backs to him, dreaming happily.
 
@@ -863,7 +861,7 @@ There was a moment's silence.
 
 One day when Pooh was thinking, he thought he would go and see Eeyore, because he hadn't seen him since yesterday. And as he walked through the heather, singing to himself, he suddenly remembered that he hadn't seen Owl since the day before yesterday, so he thought that he would just look in at the Hundred Acre Wood on the way and see if Owl was at home.
 
-Well, he went on singing, until he came to the part of the stream where the stepping-stones were, and when he was in the middle of the third stone he began to wonder how Kanga and Roo and Tigger were getting on, because they all lived together in a different part of the Forest. And he thought, "I haven't seen Roo for a long time, and if I don't see him today it will be a still longer time." So he sat down on the stone in the middle of the stream, and sang another verse of his song, while he wondered what to do.
+Well, he went on singing, until he came to the part of the stream where the stepping-stones were, and when he was in the middle of the third stone he began to wonder how Kanga and Roo and Tigger were getting on, because they all lived together in a different part of the Forest. And he thought, "I haven't seen Roo for a long time, and if I don't see him to-day it will be a still longer time." So he sat down on the stone in the middle of the stream, and sang another verse of his song, while he wondered what to do.
 
 The other verse of the song was like this:
 
@@ -878,7 +876,7 @@ The other verse of the song was like this:
 
 The sun was so delightfully warm, and the stone, which had been sitting in it for a long time, was so warm, too, that Pooh had almost decided to go on being Pooh in the middle of the stream for the rest of the morning, when he remembered Rabbit.
 
-"Rabbit," said Pooh to himself. "I *like* talking to Rabbit. He talks about sensible things. He doesn't use long, difficult words, like Owl. He uses short, easy words, like 'What about lunch?' and 'Help yourself, Pooh.' I suppose *really*, I ought to go and see Rabbit."
+"Rabbit," said Pooh to himself. "I *like* talking to Rabbit. He talks about sensible things. He doesn't use long, difficult words, like Owl. He uses short, easy words, like 'What about lunch?' and 'Help yourself, Pooh.' I suppose, *really*, I ought to go and see Rabbit."
 
 Which made him think of another verse:
 
@@ -922,7 +920,7 @@ Half an hour later he was doing what he had always really meant to do, he was st
 | (or any of the others)
 | Or Christopher Robin.
 
-Written down, like this, it doesn't seem a very good song, but coming through pale fawn fluff at about half-past eleven on a very sunny morning, it seemed to Pooh to be one of the best songs he had ever sung. So he went on singing it.
+Written down like this, it doesn't seem a very good song, but coming through pale fawn fluff at about half-past eleven on a very sunny morning, it seemed to Pooh to be one of the best songs he had ever sung. So he went on singing it.
 
 Piglet was busy digging a small hole in the ground outside his house.
 
@@ -954,7 +952,7 @@ Piglet agreed that that would be rather bothering.
 
 "No," said Pooh. "Not these. These are called mastershalums."
 
-When Piglet had finished jumping, he wiped his paws on his front, and said, "What shall we do now?" and Pooh said, "Let's go and see Kanga and Roo and Tigger," and Piglet said, "Y-yes. L-lets"—because he was still a little anxious about Tigger, who was a Very Bouncy Animal, with a way of saying How-do-you-do, which always left your ears full of sand, even after Kanga had said, "Gently, Tigger dear," and had helped you up again. So they set off for Kanga's house.
+When Piglet had finished jumping, he wiped his paws on his front, and said, "What shall we do now?" and Pooh said, "Let's go and see Kanga and Roo and Tigger," and Piglet said, "Y-yes. L-let's"—because he was still a little anxious about Tigger, who was a Very Bouncy Animal, with a way of saying How-do-you-do, which always left your ears full of sand, even after Kanga had said, "Gently, Tigger dear," and had helped you up again. So they set off for Kanga's house.
 
 ---
 
@@ -964,7 +962,7 @@ And as they went, Tigger told Roo (who wanted to know) all about the things that
 
 "Can they fly?" asked Roo.
 
-"Yes," said Tigger, "they're very good flyers, Tiggers are. Stornry good flyers."
+"Yes," said Tigger, "they're very good flyers, Tiggers are. Strornry good flyers."
 
 "Oo!" said Roo. "Can they fly as well as Owl?"
 
@@ -1006,7 +1004,7 @@ In a little while they came to the Six Pine Trees.
 
 "I'll show you," said Tigger bravely, "and you can sit on my back and watch me." For of all the things which he had said Tiggers could do, the only one he felt really certain about suddenly was climbing trees.
 
-"Oo, Tigger, oo, Tigger, oo, Tigger!" squeaked Roo excitedly.
+"Oo, Tigger—oo, Tigger—oo, Tigger!" squeaked Roo excitedly.
 
 So he sat on Tigger's back and up they went.
 
@@ -1026,15 +1024,15 @@ And for the next ten feet he said:
 
 And then he said:
 
-"Which will be difficult ...
+"Which will be difficult ..."
 
-"Unless one fell ...
+"Unless one fell ..."
 
-"when it would be ...
+"When it would be ..."
 
 "EASY."
 
-And at the word "easy" the branch he was standing on broke suddenly, and he just managed to clutch at the one above him as he felt himself going ... and then slowly he got his chin over it ... and then one back paw ... and then the other ... until at last he was sitting on it, breathing very quickly, and wishing that he had gone in for swimming instead.
+And at the word "easy," the branch he was standing on broke suddenly, and he just managed to clutch at the one above him as he felt himself going ... and then slowly he got his chin over it ... and then one back paw ... and then the other ... until at last he was sitting on it, breathing very quickly, and wishing that he had gone in for swimming instead.
 
 Roo climbed off, and sat down next to him.
 
@@ -1054,7 +1052,7 @@ Roo was silent for a little while, and then he said, "Shall we eat our sandwiche
 
 ---
 
-By and by Pooh and Piglet came along. Pooh was telling Piglet in a singing voice that it didn't seem to matter, if he didn't get any fatter, and he didn't *think* he was getting any fatter, what he did; and Piglet was wondering how long it would be before his haycorn came up.
+By-and-by Pooh and Piglet came along. Pooh was telling Piglet in a singing voice that it didn't seem to matter, if he didn't get any fatter, and he didn't *think* he was getting any fatter, what he did; and Piglet was wondering how long it would be before his haycorn came up.
 
 "Look, Pooh!" said Piglet suddenly. "There's something in one of the Pine Trees."
 
@@ -1116,9 +1114,9 @@ Pooh nodded.
 
 Whether he would have thought of anything before he had finished the last sandwich, I don't know, but he had just got to the last but one when there was a crackling in the bracken, and Christopher Robin and Eeyore came strolling along together.
 
-"I shouldn't be surprised if it hailed a good deal tomorrow," Eeyore was saying. "Blizzards and what-not. Being fine today doesn't Mean Anything. It has no sig—what's that word? Well, it has none of that. It's just a small piece of weather."
+"I shouldn't be surprised if it hailed a good deal to-morrow," Eeyore was saying. "Blizzards and what-not. Being fine to-day doesn't Mean Anything. It has no sig—what's that word? Well, it has none of that. It's just a small piece of weather."
 
-"There's Pooh!" said Christopher Robin, who didn't much mind *what* it did tomorrow, as long as he was out in it. "Hallo, Pooh!"
+"There's Pooh!" said Christopher Robin, who didn't much mind *what* it did to-morrow, as long as he was out in it. "Hallo, Pooh!"
 
 "It's Christopher Robin!" said Piglet. "*He'll* know what to do."
 
@@ -1218,12 +1216,12 @@ This is what it said:
 | GON OUT
 | BACKSON
 | BISY
-| BACKSON.
+| BACKSON
 | C. R.
 
 "Ha!" said Rabbit again. "I must tell the others." And he hurried off importantly.
 
-The nearest house was Owl's, and to Owl's House in the Hundred Acre Wood he made his way. He came to Owl's door, and he knocked and he rang, and he rang and he knocked, and at last Owl's head came out and said "Go away, I'm thinking—oh it's you?" which was how he always began.
+The nearest house was Owl's, and to Owl's House in the Hundred Acre Wood he made his way. He came to Owl's door, and he knocked and he rang, and he rang and he knocked, and at last Owl's head came out and said "Go away, I'm thinking—oh, it's you?" which was how he always began.
 
 "Owl," said Rabbit shortly, "you and I have brains. The others have fluff. If there is any thinking to be done in this Forest—and when I say thinking I mean *thinking*—you and I must do it."
 
@@ -1245,7 +1243,7 @@ Owl took Christopher Robin's notice from Rabbit and looked at it nervously. He c
 
 "For that very reason," said Owl, hoping that something helpful would happen soon.
 
-"Yesterday morning," said Rabbit solemnly, "I went to see Christopher Robin. He was out. Pinned on his door was a notice."
+"Yesterday morning," said Rabbit solemnly, "I went to see Christopher Robin. He was out. Pinned on his door was a notice!"
 
 "The same notice?"
 
@@ -1271,7 +1269,7 @@ Owl looked at him, and wondered whether to push him off the tree; but, feeling t
 
 "The exact words, please," he said, as if Rabbit hadn't spoken.
 
-"It just said, 'Gon out. Backson.' Same as this, only this says 'Bisy Backson' too."
+"It just said, 'Gone out. Backson.' Same as this, only this says 'Bisy Backson' too."
 
 Owl gave a great sigh of relief.
 
@@ -1371,13 +1369,13 @@ Rabbit sat down on the ground next to Pooh and, feeling much less important like
 
 "Well—" said Pooh.
 
-"Half past."
+"Half past?"
 
 "Yes," said Pooh. "At half past—or perhaps later—I might see him."
 
 And now that he did think of it, he began to remember that he *hadn't* seen Christopher Robin about so much lately. Not in the mornings. Afternoons, yes; evenings, yes; before breakfast, yes; just after breakfast, yes. And then, perhaps, "See you again, Pooh," and off he'd go.
 
-"That's just it," said Rabbit, "Where?"
+"That's just it," said Rabbit. "Where?"
 
 "Perhaps he's looking for something."
 
@@ -1397,13 +1395,13 @@ Rabbit looked at him severely.
 
 Rabbit thanked him for trying, and said that he would now go and see Eeyore, and Pooh could walk with him if he liked. But Pooh, who felt another verse of his song coming on him, said he would wait for Piglet, good-bye, Rabbit; so Rabbit went off.
 
-But, as it happened, it was Rabbit who saw Piglet first. Piglet had got up early that morning to pick himself a bunch of violets; and when he had picked them and put them in a pot in the middle of his house, it suddenly came over him that nobody had ever picked Eeyore a bunch of violets, and the more he thought of this, the more he thought how sad it was to be an Animal who had never had a bunch of violets picked for him. So he hurried out again, saying to himself, "Eeyore, Violets," and then "Violets, Eeyore," in case he forgot, because it was that sort of day, and he picked a large bunch and trotted along, smelling them, and feeling very happy, until he came to the place where Eeyore was.
+But, as it happened, it was Rabbit who saw Piglet first. Piglet had got up early that morning to pick himself a bunch of violets; and when he had picked them and put them in a pot in the middle of his house, it suddenly came over him that nobody had ever picked Eeyore a bunch of violets, and the more he thought of this, the more he thought how sad it was to be an Animal who had never had a bunch of violets picked for him. So he hurried out again, saying to himself, "Eeyore, Violets" and then "Violets, Eeyore," in case he forgot, because it was that sort of day, and he picked a large bunch and trotted along, smelling them, and feeling very happy, until he came to the place where Eeyore was.
 
 "Oh, Eeyore," began Piglet a little nervously, because Eeyore was busy.
 
 Eeyore put out a paw and waved him away.
 
-"Tomorrow," said Eeyore. "Or the next day."
+"To-morrow," said Eeyore. "Or the next day."
 
 Piglet came a little closer to see what it was. Eeyore had three sticks on the ground, and was looking at them. Two of the sticks were touching at one end, but not at the other, and the third stick was laid across them. Piglet thought that perhaps it was a Trap of some kind.
 
@@ -1421,11 +1419,11 @@ Piglet came a little closer to see what it was. Eeyore had three sticks on the g
 
 "Oh," said Piglet.
 
-"Not O, A," said Eeyore severely. "Can't you *hear*, or do you think you have more education than Christopher Robin?"
+"Not O—A," said Eeyore severely. "Can't you *hear*, or do you think you have more education than Christopher Robin?"
 
 "Yes," said Piglet. "No," said Piglet very quickly. And he came closer still.
 
-"Christopher Robin said it was an A, and an A it is—until somebody treads on me," Eeyore added sternly.
+"Christopher Robin said it was an A, and an A it is—until somebody treads on it," Eeyore added sternly.
 
 Piglet jumped backwards hurriedly, and smelt at his violets.
 
@@ -1481,6 +1479,8 @@ Eeyore looked at his sticks and then he looked at Piglet.
 
 "I think *Violets* are rather nice," said Piglet. And he laid his bunch in front of Eeyore and scampered off.
 
+---
+
 Next morning the notice on Christopher Robin's door said:
 
 | GONE OUT
@@ -1496,7 +1496,7 @@ Which is why all the animals in the Forest—except, of course, the Spotted and 
 
 By the time it came to the edge of the Forest the stream had grown up, so that it was almost a river, and, being grown-up, it did not run and jump and sparkle along as it used to do when it was younger, but moved more slowly. For it knew now where it was going, and it said to itself, "There is no hurry. We shall get there some day." But all the little streams higher up in the Forest went this way and that, quickly, eagerly, having so much to find out before it was too late.
 
-There was a broad track, almost as broad as a road, leading from the Outland to the Forest, but before it could come to the Forest, it had to cross this river. So, where it crossed, there was a wooden bridge, almost as broad as a road, with wooden rails on each side of it. Christopher Robin could just get his chin to the top rail, if he wanted to, but it was more fun to stand on the bottom rail, so that he could lean right over, and watch the river slipping slowly away beneath him. Pooh could get his chin on to the bottom rail if he wanted to, but it was more fun to lie down and get his head under it, and watch the river slipping slowly away beneath him. And this was the only way in which Piglet and Roo could watch the river at all, because they were too small to reach the bottom rail. So they would lie down and watch it ... and it slipped away very slowly, being in no hurry to get there.
+There was a broad track, almost as broad as a road, leading from the Outland to the Forest, but before it could come to the Forest, it had to cross this river. So, where it crossed, there was a wooden bridge, almost as broad as a road, with wooden rails on each side of it. Christopher Robin could just get his chin on to the top rail, if he wanted to, but it was more fun to stand on the bottom rail, so that he could lean right over, and watch the river slipping slowly away beneath him. Pooh could get his chin on to the bottom rail if he wanted to, but it was more fun to lie down and get his head under it, and watch the river slipping slowly away beneath him. And this was the only way in which Piglet and Roo could watch the river at all, because they were too small to reach the bottom rail. So they would lie down and watch it ... and it slipped away very slowly, being in no hurry to get there.
 
 One day, when Pooh was walking towards this bridge, he was trying to make up a piece of poetry about fir-cones, because there they were, lying about on each side of him, and he felt singy. So he picked a fir-cone up, and looked at it, and said to himself, "This is a very good fir-cone, and something ought to rhyme to it." But he couldn't think of anything. And then this came into his head suddenly:
 
@@ -1559,7 +1559,7 @@ Looking very calm, very dignified, with his legs in the air, came Eeyore from be
 
 "Eeyore, what *are* you doing there?" said Rabbit.
 
-"I'll give you three guesses, Rabbit. Digging holes in the ground? Wrong. Leaping from branch to branch of a young oak tree? Wrong. Waiting for somebody to help me out of the river? Right. Give Rabbit time, and he'll always get the answer."
+"I'll give you three guesses, Rabbit. Digging holes in the ground? Wrong. Leaping from branch to branch of a young oak-tree? Wrong. Waiting for somebody to help me out of the river? Right. Give Rabbit time, and he'll always get the answer."
 
 "But, Eeyore," said Pooh in distress, "what can we—I mean, how shall we—do you think if we—"
 
@@ -1571,7 +1571,7 @@ Looking very calm, very dignified, with his legs in the air, came Eeyore from be
 
 "I can swim too," said Roo proudly.
 
-"Not round and round," said Eeyore. "It's much more difficult. I didn't want to come swimming at all today," he went on, revolving slowly. "But if, when in, I decide to practise a slight circular movement from right to left—or perhaps I should say," he added, as he got into another eddy, "from left to right, just as it happens to occur to me, it is nobody's business but my own."
+"Not round and round," said Eeyore. "It's much more difficult. I didn't want to come swimming at all to-day," he went on, revolving slowly. "But if, when in, I decide to practise a slight circular movement from right to left—or perhaps I should say," he added, as he got into another eddy, "from left to right, just as it happens to occur to me, it is nobody's business but my own."
 
 There was a moment's silence while everybody thought.
 
@@ -1645,7 +1645,7 @@ Pooh began to feel a little more comfortable, because when you are a Bear of Ver
 
 "Oo," said Roo excitedly, "did somebody push you?"
 
-"Somebody BOUNCED me. I was just thinking by the side of the river—thinking, if any of you know what that means, when I received a loud BOUNCE."
+"Somebody BOUNCED me. I was just thinking by the side of the river—thinking, if any of you know what that means—when I received a loud BOUNCE."
 
 "Oh, Eeyore!" said everybody.
 
@@ -1828,11 +1828,11 @@ Pooh tried to think, and all he could think of was something which didn't help a
 
 Piglet felt very glad about this, and he saw at once that what they were going to do to Tigger was a good thing to do, and as Pooh and Rabbit were doing it with him, it was a thing which even a Very Small Animal could wake up in the morning and be comfortable about doing. So the only question was, where should they lose Tigger?
 
-"We'll take him to the North Pole," said Rabbit, "because it was a very long explore finding it, so it will be a very long explore for Tigger unfinding it again."
+"We'll take him to the North Pole," said Rabbit, "because it was a very long explore finding it, so it will be a very long explore for Tigger un-finding it again."
 
-It was now Pooh's turn to feel very glad, because it was he who had first found the North Pole, and when they got there, Tigger would see a notice which said, "Discovered by Pooh, Pooh found it," and then Tigger would know, which perhaps he didn't know, the sort of Bear Pooh was. *That* sort of Bear.
+It was now Pooh's turn to feel very glad, because it was he who had first found the North Pole, and when they got there, Tigger would see a notice which said, "Discovered by Pooh, Pooh found it," and then Tigger would know, which perhaps he didn't now, the sort of Bear Pooh was. *That* sort of Bear.
 
-So it was arranged that they should start next morning, and that Rabbit, who lived near Kanga and Roo and Tigger, should now go home and ask Tigger what he was doing tomorrow, because if he wasn't doing anything, what about coming for an explore and getting Pooh and Piglet to come too? And if Tigger said "Yes" that would be all right, and if he said "No"—
+So it was arranged that they should start next morning, and that Rabbit, who lived near Kanga and Roo and Tigger, should now go home and ask Tigger what he was doing to-morrow, because if he wasn't doing anything, what about coming for an explore and getting Pooh and Piglet to come too? And if Tigger said "Yes" that would be all right, and if he said "No"—
 
 "He won't," said Rabbit. "Leave it to me." And he went off busily.
 
@@ -1840,11 +1840,11 @@ The next day was quite a different day. Instead of being hot and sunny, it was c
 
 "Not never?" said Piglet.
 
-"Well, not until we find him again, Piglet. Tomorrow, or whenever it is. Come on. He's waiting for us."
+"Well, not until we find him again, Piglet. To-morrow, or whenever it is. Come on. He's waiting for us."
 
 When they got to Kanga's house, they found that Roo was waiting too, being a great friend of Tigger's, which made it Awkward; but Rabbit whispered "Leave this to me" behind his paw to Pooh, and went up to Kanga.
 
-"I don't think Roo had better come," he said. "Not today."
+"I don't think Roo had better come," he said. "Not to-day."
 
 "Why not?" said Roo, who wasn't supposed to be listening.
 
@@ -1856,9 +1856,9 @@ When they got to Kanga's house, they found that Roo was waiting too, being a gre
 
 "It was a Biscuit Cough," said Roo, "not one you tell about."
 
-"I think not today, dear. Another day."
+"I think not to-day, dear. Another day."
 
-"Tomorrow?" said Roo hopefully.
+"To-morrow?" said Roo hopefully.
 
 "We'll see," said Kanga.
 
@@ -1920,7 +1920,7 @@ They went on. Ten minutes later they stopped again.
 
 "It's very silly," said Rabbit, "but just for the moment I—Ah, of course. Come on...."
 
-"Here we are," said Rabbit ten minutes later. "No, we're not...."
+"Here we are," said Rabbit ten minutes later. "No, we're not." ...
 
 "Now," said Rabbit ten minutes later, "I think we ought to be getting—or are we a little bit more to the right than I thought?..."
 
@@ -1938,7 +1938,9 @@ Piglet sidled up to Pooh from behind.
 
 "Nothing," said Piglet, taking Pooh's paw. "I just wanted to be sure of you."
 
-When Tigger had finished waiting for the others to catch him up, and they hadn't, and when he had got tired of having nobody to say, "I say, come on" to, he thought he would go home. So he trotted back; and the first thing Kanga said when she saw him was "There's a good Tigger. You're just in time for your Strengthening Medicine," and she poured it out for him. Roo said proudly, "I've *had* mine," and Tigger swallowed his and said, "So have I," and then he and Roo pushed each other about in a friendly way, and Tigger accidentally knocked over one or two chairs by accident, and Roo accidentally knocked over one on purpose, and Kanga said, "Now then, run along."
+---
+
+When Tigger had finished waiting for the others to catch him up, and they hadn't, and when he had got tired of having nobody to say, "I say, come on" to, he thought he would go home. So he trotted back; and the first thing Kanga said when she saw him was, "There's a good Tigger. You're just in time for your Strengthening Medicine," and she poured it out for him. Roo said proudly, "I've *had* mine," and Tigger swallowed his and said, "So have I," and then he and Roo pushed each other about in a friendly way, and Tigger accidentally knocked over one or two chairs by accident, and Roo accidentally knocked over one on purpose, and Kanga said, "Now then, run along."
 
 "Where shall we run along to?" asked Roo.
 
@@ -1962,11 +1964,11 @@ So they went to the Six Pine Trees, and threw fir-cones at each other until they
 
 "May I find them too?" asked Roo eagerly.
 
-"I think not today, dear," said Kanga. "Another day."
+"I think not to-day, dear," said Kanga. "Another day."
 
-"Well, if they're lost tomorrow, may I find them?"
+"Well, if they're lost to-morrow, may I find them?"
 
-"We'll see," said Kanga, and Roo, who knew what *that* meant, went into a corner, and practised jumping out at himself, partly because he wanted to practise this, and partly because he didn't want Christopher Robin and Tigger to think that he minded when they went off without him.
+"We'll see," said Kanga, and Roo, who knew what *that* meant, went into a corner and practised jumping out at himself, partly because he wanted to practise this, and partly because he didn't want Christopher Robin and Tigger to think that he minded when they went off without him.
 
 ---
 
@@ -2124,7 +2126,7 @@ Pooh's side of the room was slowly tilting upwards and his chair began sliding d
 
 ---
 
-In a corner of the room, the tablecloth began to wriggle.
+In a corner of the room, the table-cloth began to wriggle.
 
 Then it wrapped itself into a ball and rolled across the room.
 
@@ -2239,7 +2241,7 @@ Owl explained about the Necessary Dorsal Muscles. He had explained this to Pooh 
 
 Piglet said hurriedly that he had been getting bigger lately, and couldn't *possibly*, much as he would like to, and Owl said that he had had his letter-box made bigger lately in case he got bigger letters, so perhaps Piglet *might*, and Piglet said, "But you said the necessary you-know-whats *wouldn't*," and Owl said, "No, they *won't*, so it's no good thinking about it," and Piglet said "Then we'd better think of something else," and began to at once.
 
-But Pooh's mind had gone back to the day when he had saved Piglet from the flood, and everybody had admired him so much; and as that didn't often happen he thought he would like it to happen again. And suddenly, just as it had come before, an idea came to him.
+But Pooh's mind had gone back to the day when he had saved Piglet from the flood, and everybody had admired him so much; and as that didn't often happen, he thought he would like it to happen again. And suddenly, just as it had come before, an idea came to him.
 
 "Owl," said Pooh, "I have thought of something."
 
@@ -2249,13 +2251,13 @@ Pooh looked proud at being called a stout and helpful bear, and said modestly th
 
 "And there Piglet is," said Owl. "If the string doesn't break."
 
-"Supposing it does?" asked Piglet, wanting to know.
+"Supposing it does?" asked Piglet, really wanting to know.
 
 "Then we try another piece of string."
 
 This was not very comforting to Piglet, because however many pieces of string they tried pulling up with, it would always be the same him coming down; but still, it did seem the only thing to do. So with one last look back in his mind at all the happy hours he had spent in the Forest *not* being pulled up to the ceiling by a piece of string, Piglet nodded bravely at Pooh and said that it was a Very Clever pup-pup-pup Clever pup-pup Plan.
 
-"It won't break," whispered Pooh comfortingly, "because you're a Small Animal, and I'll stand underneath, and if you save us all, it will be a Very Grand Thing to talk about afterwards, and perhaps I'll make up a Song, and people will say 'It was so grand what Piglet did that a Respectful Pooh Song was made about it."
+"It won't break," whispered Pooh comfortingly, "because you're a Small Animal, and I'll stand underneath, and if you save us all, it will be a Very Grand Thing to talk about afterwards, and perhaps I'll make up a Song, and people will say 'It was so grand what Piglet did that a Respectful Pooh Song was made about it!'"
 
 Piglet felt much better after this, and when everything was ready, and he found himself slowly going up to the ceiling, he was so proud that he would have called out "Look at *me*!" if he hadn't been afraid that Pooh and Owl would let go of their end of the string and look at him.
 
@@ -2263,7 +2265,7 @@ Piglet felt much better after this, and when everything was ready, and he found 
 
 "The ascent is proceeding as expected," said Owl helpfully. Soon it was over. Piglet opened the letter-box and climbed in. Then, having untied himself, he began to squeeze into the slit, through which in the old days when front doors *were* front doors, many an unexpected letter that WOL had written to himself, had come slipping.
 
-He squeezed and he squoze, and then with one last sqooze he was out. Happy and excited he turned round to squeak a last message to the prisoners.
+He squeezed and he sqoze, and then with one last squze he was out. Happy and excited he turned round to squeak a last message to the prisoners.
 
 "It's all right," he called through the letter-box. "Your tree is blown right over, Owl, and there's a branch across the door, but Christopher Robin and I can move it, and we'll bring a rope for Pooh, and I'll go and tell him now, and I can climb down quite easily, I mean it's dangerous but I can do it all right, and Christopher Robin and I will be back in about half-an-hour. Good-bye, Pooh!" And without waiting to hear Pooh's answering "Good-bye, and thank you, Piglet," he was off.
 
@@ -2274,13 +2276,13 @@ Pooh closed his eyes.
 ---
 
 # Chapter Nine
-### *In Which Eeyore Finds the Wolery and Owl Moves Into It*
+### *In Which Eeyore Finds the Wolery and Owl Moves into It*
 
 Pooh had wandered into the Hundred Acre Wood, and was standing in front of what had once been Owl's House. It didn't look at all like a house now; it looked like a tree which had been blown down; and as soon as a house looks like that, it is time you tried to find another one. Pooh had had a Mysterious Missage underneath his front door that morning, saying, "I AM SCERCHING FOR A NEW HOUSE FOR OWL SO HAD YOU RABBIT," and while he was wondering what it meant, Rabbit had come in and read it for him.
 
 "I'm leaving one for all the others," said Rabbit, "and telling them what it means, and they'll all search too. I'm in a hurry, good-bye." And he had run off.
 
-Pooh followed slowly. He had something better to do than to find a new house for Owl; he had to make up a Pooh song about the old one. Because he had promised Piglet days and days ago that he would, and whenever he and Piglet had met since, Piglet didn't actually say anything, but you knew at once why he didn't; and if anybody mentioned Hums or Trees or String or Storms-in-the-Night, Piglet's nose went all pink at the tip and he talked about something quite different in a hurried sort of way.
+Pooh followed slowly. He had something better to do than to find a new house for Owl; he had to make up a Pooh song about the old one. Because he had promised Piglet days and days ago that he would, and whenever he and Piglet had met since, Piglet didn't actually say anything, but you knew at once why he didn't; and if anybody mentioned Hums or Trees or String or Storms-in-the-Night, Piglet's nose went all pink at the tip, and he talked about something quite different in a hurried sort of way.
 
 "But it isn't Easy," said Pooh to himself, as he looked at what had once been Owl's House. "Because Poetry and Hums aren't things which you get, they're things which get *you*. And all you can do is to go where they can find you."
 
@@ -2288,54 +2290,56 @@ He waited hopefully....
 
 "Well," said Pooh after a long wait, "I shall begin '*Here lies a tree*' because it does, and then I'll see what happens."
 
-This is what happened.
+This is what happened:
 
-| *Here lies a tree which Owl (a bird)*
-| *Was fond of when it stood on end,*
-| *And Owl was talking to a friend*
-| *Called Me (in case you hadn't heard)*
-| *When something Oo occurred.*
+| Here lies a tree which Owl (a bird)
+| Was fond of when it stood on end,
+| And Owl was talking to a friend
+| Called Me (in case you hadn't heard)
+| When something Oo occurred.
 
-| *For lo! the wind was blusterous*
-| *And flattened out his favourite tree;*
-| *And things looked bad for him and we—*
-| *Looked bad, I mean, for he and us—*
-| *I've never known them wuss.*
+| For lo! the wind was blusterous
+| And flattened out his favourite tree;
+| And things looked bad for him and we—
+| Looked bad, I mean, for he and us—
+| I've never known them wuss.
 
-| *Then Piglet (PIGLET) thought a thing:*
-| *"Courage!" he said. "There's always hope.*
-| *I want a thinnish piece of rope.*
-| *Or, if there isn't any bring*
-| *A thickish piece of string."*
+| Then Piglet (PIGLET) thought a thing:
+| "Courage!" he said. "There's always hope.
+| I want a thinnish piece of rope.
+| Or, if there isn't any, bring
+| A thickish piece of string."
 
-| *So to the letter-box he rose,*
-| *While Pooh and Owl said "Oh!" and "Hum!"*
-| *And where the letters always come*
-| *(Called "LETTERS ONLY") Piglet sqoze*
-| *His head and then his toes.*
+| So to the letter-box he rose,
+| While Pooh and Owl said "Oh!" and "Hum!"
+| And where the letters always come
+| (Called "LETTERS ONLY") Piglet sqoze
+| His head and then his toes.
 
-| *O gallant Piglet (PIGLET)! Ho!*
-| *Did Piglet tremble? Did he blinch?*
-| *No, No, he struggled inch by inch*
-| *Through LETTERS ONLY, as I know*
-| *Because I saw him go.*
+| O gallant Piglet (PIGLET)! Ho!
+| Did Piglet tremble? Did he blinch?
+| No, no, he struggled inch by inch
+| Through LETTERS ONLY, as I know
+| Because I saw him go.
 
-| *He ran and ran, and then he stood*
-| *And shouted, "Help for Owl, a bird*
-| *And Pooh, a bear!" until he heard*
-| *The others coming through the wood*
-| *As quickly as they could.*
+| He ran and ran, and then he stood
+| And shouted, "Help for Owl, a bird,
+| And Pooh, a bear!" until he heard
+| The others coming through the wood
+| As quickly as they could.
 
-| *"Help-help and Rescue!" Piglet cried*
-| *And showed the others where to go.*
-| *Sing ho! for Piglet (PIGLET) ho*
-| *And soon the door was opened wide*
-| *And we were both outside!*
+| "Help-help and Rescue!" Piglet cried,
+| And showed the others where to go.
+| [Sing ho! for Piglet (PIGLET) ho!]
+| And soon the door was opened wide,
+| And we were both outside!
 
-| *Sing ho! for Piglet, ho!*
-| *Ho!*
+| Sing ho! for Piglet, ho!
+| Ho!
 
 "So there it is," said Pooh, when he had sung this to himself three times. "It's come different from what I thought it would, but it's come. Now I must go and sing it to Piglet."
+
+---
 
 | I AM SCERCHING FOR A NEW HOUSE FOR OWL SO HAD YOU RABBIT.
 
@@ -2343,7 +2347,7 @@ This is what happened.
 
 Rabbit explained.
 
-"What's the matter with his old house?" asked Eeyore.
+"What's the matter with his old house?"
 
 Rabbit explained.
 
@@ -2353,19 +2357,19 @@ Rabbit explained.
 
 "Come Friday," explained Eeyore.
 
-"And today's Saturday," said Rabbit. "So that would make it eleven days. And I was here myself a week ago."
+"And to-day's Saturday," said Rabbit. "So that would make it eleven days. And I was here myself a week ago."
 
-"Not conversing," said Eeyore. "Not first one and then the other. You said 'Hallo' and Flashed Past. I saw your tail in the distance as I was meditating my reply. I *had* thought of saying 'What?'—but, of course, it was then too late."
+"Not conversing," said Eeyore. "Not first one and then the other. You said 'Hallo' and Flashed Past. I saw your tail a hundred yards up the hill as I was meditating my reply. I *had* thought of saying 'What?'—but, of course, it was then too late."
 
 "Well, I was in a hurry."
 
-"No Give and Take," Eeyore went on. "No Exchange of Thought: '*Hallo—What*'—I mean, it gets you nowhere, particularly if the other person's tail is only just in sight for the second half of the conversation."
+"No Give and Take," Eeyore went on. "No Exchange of Thought. '*Hallo—What*'—I mean, it gets you nowhere, particularly if the other person's tail is only just in sight for the second half of the conversation."
 
 "It's your fault, Eeyore. You've never been to see any of us. You just stay here in this one corner of the Forest waiting for the others to come to *you*. Why don't you go to *them* sometimes?"
 
 Eeyore was silent for a little while, thinking.
 
-"There may be something in what you say, Rabbit," he said at last. "I must move about more. I must come and go."
+"There may be something in what you say, Rabbit," he said at last. "I have been neglecting you. I must move about more. I must come and go."
 
 "That's right, Eeyore. Drop in on any of us at any time, when you feel like it."
 
@@ -2373,11 +2377,11 @@ Eeyore was silent for a little while, thinking.
 
 Rabbit stood on one leg for a moment.
 
-"Well," he said, "I must be going."
+"Well," he said, "I must be going. I am rather busy this morning."
 
 "Good-bye," said Eeyore.
 
-"What? Oh, good-bye. And if you do come across a house for Owl, you must let us know."
+"What? Oh, good-bye. And if you happen to come across a good house for Owl, you must let us know."
 
 "I will give my mind to it," said Eeyore.
 
@@ -2403,23 +2407,23 @@ The pink went slowly up Piglet's nose to his ears, and settled there.
 
 "Yes, Piglet."
 
-The tips of Piglet's ears glowed suddenly, and he tried to say something; but even after he had husked once or twice, nothing came out. So Pooh went on.
+The tips of Piglet's ears glowed suddenly, and he tried to say something; but even after he had husked once or twice, nothing came out. So Pooh went on:
 
 "There are seven verses in it."
 
 "Seven?" said Piglet as carelessly as he could. "You don't often get *seven* verses in a Hum, do you, Pooh?"
 
-"Never," said Pooh, "I don't suppose it's *ever* been heard of before."
+"Never," said Pooh. "I don't suppose it's *ever* been heard of before."
 
 "Do the Others know yet?" asked Piglet, stopping for a moment to pick up a stick and throw it away.
 
-"No," said Pooh. "And I wondered which you would like best. For me to hum it now, or to wait till we find the others, and then hum it to all of you."
+"No," said Pooh. "And I wondered which you would like best: for me to hum it now, or to wait till we find the others, and then hum it to all of you?"
 
 Piglet thought for a little.
 
 "I think what I'd like best, Pooh, is I'd like you to hum it to me *now*—and—and *then* to hum it to all of us. Because then Everybody would hear it, but I could say 'Oh, yes, Pooh's told me,' and pretend not to be listening."
 
-So Pooh hummed it to him, all the seven verses and Piglet said nothing, but just stood and glowed. Never before had anyone sung ho for Piglet (PIGLET) ho all by himself. When it was over, he wanted to ask for one of the verses over again, but didn't quite like to. It was the verse beginning "O gallant Piglet," and it seemed to him a very thoughtful way of beginning a piece of poetry.
+So Pooh hummed it to him, all the seven verses, and Piglet said nothing, but just stood and glowed. For never before had anyone sung ho for Piglet (PIGLET) ho all by himself. When it was over, he wanted to ask for one of the verses over again, but didn't quite like to. It was the verse beginning "O gallant Piglet," and it seemed to him a very thoughtful way of beginning a piece of poetry.
 
 "Did I really do all that?" he said at last.
 
@@ -2431,7 +2435,7 @@ So Pooh hummed it to him, all the seven verses and Piglet said nothing, but just
 
 Piglet sighed with happiness, and began to think about himself. He was BRAVE....
 
-When they got to Owl's old house, they found everybody else there except Eeyore. Christopher Robin was telling them what to do, and Rabbit was telling them again directly afterwards, in case they hadn't heard, and then they were all doing it. They had got a rope and were pulling Owl's chairs and pictures and things out of his old house so as to be ready to put them into his new one. Kanga was down below tying the things on, and calling out to Owl, "You won't want this dirty old dish-cloth any more, will you, and what about this carpet, it's all in holes," and Owl was calling back indignantly, "Of course I do! It's just a question of arranging the furniture properly, and it isn't a dish-cloth, it's my shawl." Every now and then Roo fell in and came back on the rope with the next article, which flustered Kanga a little because she never knew where to look for him. So she got cross with Owl and said that his house was a Disgrace, all damp and dirty, and it was quite time it did tumble down. Look at that horrid bunch of toadstools growing out of the floor there! So Owl looked down, a little surprised because he didn't know about this, and then gave a short sarcastic laugh, and explained that that was his sponge, and that if people didn't know a perfectly ordinary bath-sponge when they saw it, things were coming to a pretty pass. "*Well!*" said Kanga, and Roo fell in quickly, crying, "I *must* see Owl's sponge! Oh, there it is! Oh, Owl! Owl, it isn't a sponge, it's a spudge! Do you know what a spudge is, Owl? It's when your sponge gets all—" and Kanga said, "Roo, dear!" very quickly, because that's *not* the way to talk to anybody who can spell TUESDAY.
+When they got to Owl's old house, they found everybody else there except Eeyore. Christopher Robin was telling them what to do, and Rabbit was telling them again directly afterwards, in case they hadn't heard, and then they were all doing it. They had got a rope and were pulling Owl's chairs and pictures and things out of his old house so as to be ready to put them into his new one. Kanga was down below tying the things on, and calling out to Owl, "You won't want this dirty old dish-cloth any more, will you, and what about this carpet, it's all in holes," and Owl was calling back indignantly, "Of course I do! It's just a question of arranging the furniture properly, and it isn't a dish-cloth, it's my shawl." Every now and then Roo fell in and came back on the rope with the next article, which flustered Kanga a little because she never knew where to look for him. So she got cross with Owl and said that his house was a Disgrace, all damp and dirty, and it was quite time it did tumble down. Look at that horrid bunch of toadstools growing out of the corner there! So Owl looked down, a little surprised because he didn't know about this, and then gave a short sarcastic laugh, and explained that that was his sponge, and that if people didn't know a perfectly ordinary bath-sponge when they saw it, things were coming to a pretty pass. "*Well!*" said Kanga, and Roo fell in quickly, crying, "I *must* see Owl's sponge! Oh, there it is! Oh, Owl! Owl, it isn't a sponge, it's a spudge! Do you know what a spudge is, Owl? It's when your sponge gets all—" and Kanga said, "Roo, dear!" very quickly, because that's *not* the way to talk to anybody who can spell TUESDAY.
 
 But they were all quite happy when Pooh and Piglet came along, and they stopped working in order to have a little rest and listen to Pooh's new song. So then they all told Pooh how good it was, and Piglet said carelessly, "It *is* good, isn't it? I mean as a song."
 
@@ -2439,7 +2443,7 @@ But they were all quite happy when Pooh and Piglet came along, and they stopped 
 
 "He's found a name for it," said Christopher Robin, lazily nibbling at a piece of grass, "so now all he wants is the house."
 
-"I am calling it this," said Owl importantly, and he showed them what he had been making. It was a square piece of board with the name of the house painted on it.
+"I am calling it this," said Owl importantly, and he showed them what he had been making. It was a square piece of board with the name of the house painted on it:
 
 | THE WOLERY
 
@@ -2477,9 +2481,9 @@ Eeyore waved them back.
 
 "That's all right," said Rabbit, rather glad to be left in charge of something. "We'll go on getting the things out. Now then, Tigger, where's that rope? What's the matter, Owl?"
 
-Owl, who had just discovered that his new address was THE SMUDGE, coughed at Eeyore sternly, but said nothing, and Eeyore, with most of THE WOLERY behind him, marched off with his friends.
+Owl, who had just discovered that his new address was THE SMEAR, coughed at Eeyore sternly, but said nothing, and Eeyore, with most of THE WOLERY behind him, marched off with his friends.
 
-So, in a little while, they came to the house which Eeyore had found, and for some minutes before they came to it, Piglet was nudging Pooh, and Pooh was nudging Piglet, and they were saying, "It is!" and "It can't be!" and "It is, *really*!" to each other.
+So, in a little while, they came to the house which Eeyore had found, and just before they came to it, Piglet was nudging Pooh, and Pooh was nudging Piglet, and they were saying, "It is!" and "It can't be!" and "It is, *really*!" to each other.
 
 And when they got there, it really was.
 
@@ -2518,7 +2522,7 @@ One day when he felt that he couldn't wait any longer, Rabbit brained out a Noti
 
 "Notice a meeting of everybody will meet at the House at Pooh Corner to pass a Rissolution By Order Keep to the Left Signed Rabbit."
 
-He had to write this out two or three times before he could get the rissolution to look like what he thought it was going to when he began to spell it: but, when at last it was finished, he took it round to everybody and read it out to them. And they all said they would come.
+He had to write this out two or three times before he could get the rissolution to look like what he thought it was going to when he began to spell it; but, when at last it was finished, he took it round to everybody and read it out to them. And they all said they would come.
 
 "Well," said Eeyore that afternoon, when he saw them all walking up to his house, "this *is* a surprise. Am *I* asked too?"
 
@@ -2534,7 +2538,7 @@ Everybody said "How-do-you-do" to Eeyore, and Eeyore said that he didn't, not to
 
 "Don't Bustle me," said Eeyore, getting up slowly. "Don't now-then me." He took a piece of paper from behind his ear, and unfolded it. "Nobody knows anything about this," he went on. "This is a Surprise." He coughed in an important way, and began again: "What-nots and Etceteras, before I begin, or perhaps I should say, before I end, I have a piece of Poetry to read to you. Hitherto—hitherto—a long word meaning—well, you'll see what it means directly—hitherto, as I was saying, all the Poetry in the Forest has been written by Pooh, a Bear with a Pleasing Manner but a Positively Startling Lack of Brain. The Poem which I am now about to read to you was written by Eeyore, or Myself, in a Quiet Moment. If somebody will take Roo's bull's-eye away from him, and wake up Owl, we shall all be able to enjoy it. I call it—POEM."
 
-This was it.
+This was it:
 
 | Christopher Robin is going.
 | At least I think he is.
@@ -2547,9 +2551,11 @@ This was it.
 | (*To rhyme with "where"*)
 | We do
 | Very much.
-| (*I haven't got a rhyme for that "is" in the second line yet. Bother.*)
+| (*I haven't got a rhyme for that "is" in the second line yet.*
+| *Bother.*)
 | (*Now I haven't got a rhyme for bother. Bother.*)
-| Those two bothers will have to rhyme with each other. Buther.
+| Those two bothers will have to rhyme with each other
+| Buther.
 | The fact is this is more difficult than I thought,
 | I ought—
 | (*Very good indeed*)
@@ -2582,7 +2588,7 @@ They all clapped.
 
 "The rissolution," said Rabbit, "is that we all sign it, and take it to Christopher Robin."
 
-So it was signed POOH, PIGLET, WOL, EOR, RABBIT, KANGA, BLOT, SMUDGE, and they all went off to Christopher Robin's house with it.
+So it was signed PooH, WOL, PIGLET, EOR, RABBIT, KANGA, BLOT, SMUDGE, and they all went off to Christopher Robin's house with it.
 
 "Hallo, everybody," said Christopher Robin—"Hallo, Pooh."
 
@@ -2592,7 +2598,7 @@ They all said "Hallo," and felt awkward and unhappy suddenly, because it was a s
 
 "Christopher Robin," he said, "we've come to say—to give you—it's called—written by—but we've all—because we've heard, I mean we all know—well, you see, it's—we—you—well, that, to put it as shortly as possible, is what it is." He turned round angrily on the others and said, "Everybody crowds round so in this Forest. There's no Space. I never saw a more Spreading lot of animals in my life, and all in the wrong places. Can't you *see* that Christopher Robin wants to be alone? I'm going." And he humped off.
 
-Not quite knowing why, the others began edging away, and when Christopher Robin had finished reading POEM, and was looking up to say, "Thank you," only Pooh was left.
+Not quite knowing why, the others began edging away, and when Christopher Robin had finished reading POEM, and was looking up to say "Thank you," only Pooh was left.
 
 "It's a comforting sort of thing to have," said Christopher Robin, folding up the paper, and putting it in his pocket. "Come on, Pooh," and he walked off quickly.
 
@@ -2610,7 +2616,7 @@ So they began going there, and after they had walked a little way Christopher Ro
 
 "How do you do Nothing?" asked Pooh, after he had wondered for a long time.
 
-"Well, it's when people call out at you just as you're going off to do it, What are you going to do, Christopher Robin, and you say, Oh, nothing, and then you go and do it."
+"Well, it's when people call out at you just as you're going off to do it 'What are you going to do, Christopher Robin?' and you say 'Oh, nothing,' and then you go and do it."
 
 "Oh, I see," said Pooh.
 
@@ -2644,9 +2650,9 @@ But Pooh was thinking too, and he said suddenly to Christopher Robin:
 
 "Of course he could!" said Christopher Robin. "I'll make you one." And he took a stick and touched Pooh on the shoulder, and said, "Rise, Sir Pooh de Bear, most faithful of all my Knights."
 
-So Pooh rose and sat down and said "Thank you," which is the proper thing to say when you have been made a Knight, and he went into a dream again, in which he and Sir Pomp and Sir Brazil and Factors lived together with a horse, and were faithful Knights (all except Factors, who looked after the horse) to Good King Christopher Robin ... and every now and then he shook his head, and said to himself "I'm not getting it right." Then he began to think of all the things Christopher Robin would want to tell him when he came back from wherever he was going to, and how muddling it would be for a Bear of Very Little Brain to try and get them right in his mind. "So, perhaps," he said sadly to himself, "Christopher Robin won't tell me any more," and he wondered if being a Faithful Knight meant that you just went on being faithful without being told things.
+So Pooh rose and sat down and said "Thank you," which is the proper thing to say when you have been made a Knight, and he went into a dream again, in which he and Sir Pump and Sir Brazil and Factors lived together with a horse, and were faithful Knights (all except Factors, who looked after the horse) to Good King Christopher Robin ... and every now and then he shook his head, and said to himself, "I'm not getting it right." Then he began to think of all the things Christopher Robin would want to tell him when he came back from wherever he was going to, and how muddling it would be for a Bear of Very Little Brain to try and get them right in his mind. "So, perhaps," he said sadly to himself, "Christopher Robin won't tell me any more," and he wondered if being a Faithful Knight meant that you just went on being faithful without being told things.
 
-Then, suddenly again, Christopher Robin, who was still looking at the world, with his chin in his hands, called out "Pooh!"
+Then, suddenly again, Christopher Robin, who was still looking at the world with his chin in his hands, called out "Pooh!"
 
 "Yes?" said Pooh.
 
@@ -2672,7 +2678,7 @@ Pooh waited for him to go on, but he was silent again.
 
 "Will you be here too?"
 
-"Yes, Pooh, I will be, *really*. I *promise* I will be, Pooh."
+"Yes, Pooh, I will be really. I *promise* I will be, Pooh."
 
 "That's good," said Pooh.
 
@@ -2702,5 +2708,5 @@ Still with his eyes on the world Christopher Robin put out a hand and felt for P
 
 ---
 
-So they went off together. But wherever they go, and whatever happens to them on the way, in that enchanted place on the top of the Forest, a little boy and his Bear will always be playing.
+So they went off together. But wherever they go, and whatever happens to them on the way, in that enchanted place on the top of the Forest a little boy and his Bear will always be playing.
 
