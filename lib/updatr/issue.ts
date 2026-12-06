@@ -14,8 +14,9 @@ import { daysFrom } from "./format";
  * Trailers is an index too: every story with a video, shown by the video's
  * still (another picture than its own, so nothing repeats). A story whose
  * only picture is that still is shown there and nowhere else. The week's
- * trailers from the channels (`reels`: IGN, Xbox, Nintendo, PlayStation, each
- * trailer once; scripts/updatr/channels.mjs) are shown there too and only
+ * trailers from the channels (`reels`: IGN, Xbox, Nintendo, PlayStation and
+ * the rest of data/updatr/channels.json, each trailer once;
+ * scripts/updatr/channels.mjs) are shown there too and only
  * there: they are not stories, so they sit outside the two halves.
  */
 export type Issue = {
@@ -42,9 +43,11 @@ export type Issue = {
 
 const byNewest = (a: Item, b: Item) => (b.date ?? "").localeCompare(a.date ?? "");
 const MAX_BRIEFS = 4;
-const MAX_TRAILERS = 12;
+const MAX_TRAILERS = 14;
 /** How many of those are the channels' (the week keeps as many: TRAILERS, scripts/updatr/channels.mjs). */
-const MAX_REELS = 8;
+const MAX_REELS = 10;
+/** The other half's stories' videos only fill the pages up to here: they are stories elsewhere. */
+const MIN_TRAILERS = 8;
 
 /** A trailer from one of the channels, not a story. */
 export const isReel = (i: Item) => i.reel === true;
@@ -138,7 +141,7 @@ export function buildIssue(items: Item[], franchises: Franchise[], reserved: str
   const carried = new Set(pool.map((x) => x.video?.id).filter(Boolean));
   const fromChannels = reels.filter((x) => !!x.video && !carried.has(x.video.id)).slice(0, MAX_REELS);
   for (const i of [...pool.filter((x) => !!x.video && !x.suggested), ...fromChannels, ...pool.filter((x) => !!x.video && !!x.suggested)]) {
-    if (trailers.length >= MAX_TRAILERS) break;
+    if (trailers.length >= (i.suggested ? MIN_TRAILERS : MAX_TRAILERS)) break;
     const still = stillOf(i);
     if (i.mock || !still || shown.has(still)) continue;
     trailers.push(i);

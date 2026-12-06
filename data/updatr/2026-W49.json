@@ -3,7 +3,7 @@
   "year": 2026,
   "week": 49,
   "date": "2026-12-06",
-  "updatedAt": "2026-12-06T15:28:37.815Z",
+  "updatedAt": "2026-12-06T15:32:02.071Z",
   "isSample": false,
   "items": [
     {
@@ -1030,30 +1030,31 @@
       "image": "https://static.beebom.com/wp-content/uploads/2026/12/ARC-Raiders-PVE-Returns.jpg"
     },
     {
-      "id": "trl-everbloom-wholesome-snack",
+      "id": "trl-fae-fauna-gameplay",
       "franchise": "radar",
       "kind": "game",
       "status": "out",
       "importance": 2,
-      "title": "Everbloom – Wholesome Snack 2026 Trailer",
-      "dek": "Trailer from Xbox's channel; the same one is on PlayStation.",
+      "title": "Fae & Fauna – Gameplay Trailer",
+      "dek": "Trailer from Indie Games Hub's channel; the same one is on IGN.",
       "body": [
-        "Immerse yourself in the whimsical world of Everbloom, arriving Spring 2027 on XBOX Series X|S, PC, Cloud, and Day One with XBOX Game Pass!",
-        "That is Xbox's own description of the video. The same trailer is on PlayStation too; one upload is shown, and the channels take turns."
+        "Fae & Fauna is an open world creature collecting role-playing game combining the very best elements of the genre! Decorate and expand your home, complete quests, craft new gear and head out on exciting adventures with your pet companions, called Faeons.",
+        "That is Indie Games Hub's own description of the video. The same trailer is on IGN too; one upload is shown, and the channels take turns."
       ],
       "date": "2026-12-05",
       "tags": [
-        "trailer"
+        "trailer",
+        "gameplay"
       ],
-      "source": "Xbox",
-      "url": "https://www.youtube.com/watch?v=YxQDSJz94OA",
-      "image": "https://i.ytimg.com/vi/YxQDSJz94OA/maxresdefault.jpg",
+      "source": "Indie Games Hub",
+      "url": "https://www.youtube.com/watch?v=js8gB5ThbKw",
+      "image": "https://i.ytimg.com/vi/js8gB5ThbKw/maxresdefault.jpg",
       "video": {
-        "id": "YxQDSJz94OA",
+        "id": "js8gB5ThbKw",
         "kind": "video",
-        "title": "Everbloom - Wholesome Snack 2026 Trailer",
-        "by": "XBOX",
-        "thumb": "https://i.ytimg.com/vi/YxQDSJz94OA/maxresdefault.jpg"
+        "title": "Fae & Fauna - Official Gameplay Trailer",
+        "by": "Indie Games Hub",
+        "thumb": "https://i.ytimg.com/vi/js8gB5ThbKw/maxresdefault.jpg"
       },
       "reel": true
     },
@@ -1116,7 +1117,7 @@
       "reel": true
     },
     {
-      "id": "trl-hudson-hero-gameplay-overwatch",
+      "id": "trl-hudson-hero-gameplay",
       "franchise": "radar",
       "kind": "game",
       "status": "out",
@@ -1146,31 +1147,90 @@
       "reel": true
     },
     {
-      "id": "trl-tiny-bookshop-arts-crafts-expansion-launch",
+      "id": "trl-neighborhoods-demo",
       "franchise": "radar",
       "kind": "game",
       "status": "out",
       "importance": 2,
-      "title": "Tiny Bookshop – Arts & Crafts Expansion Launch Trailer",
-      "dek": "Trailer from PlayStation's channel; the same one is on Xbox.",
+      "title": "Neighborhoods – Demo Launch Trailer – Wholesome Snack 2026",
+      "dek": "Trailer from IGN's channel; the same one is on Indie Games Hub.",
       "body": [
-        "Tiny Bookshop's Arts & Crafts Expansion is out now on PS5 and PS4. Park your bookshop wagon in the new Artist Quarter, sell books to the students of Puffin Primary, and help track down a stolen painting. The expansion adds new quests, 24 wagon parts, more than 30 decorations and a secret pet, and your existing save carries over.",
-        "That is PlayStation's own description of the video. The same trailer is on Xbox too; one upload is shown, and the channels take turns."
+        "Get a fresh look at Neighborhoods and a deep dive into gameplay in this new trailer for the upcoming cozy city sim where you shape streets to help people thrive, gather, and develop strong opinions about a particular bench. We're reimagining the city builder as a city fixer. Neighborhoods will be available on PC. A demo is out now on Steam.",
+        "That is IGN's own description of the video. The same trailer is on Indie Games Hub too; one upload is shown, and the channels take turns."
       ],
       "date": "2026-12-05",
       "tags": [
         "trailer",
         "launch"
       ],
-      "source": "PlayStation",
-      "url": "https://www.youtube.com/watch?v=HOZaQoO8OeM",
-      "image": "https://i.ytimg.com/vi/HOZaQoO8OeM/maxresdefault.jpg",
+      "source": "IGN",
+      "url": "https://www.youtube.com/watch?v=e57hN0_K4Rc",
+      "image": "https://i.ytimg.com/vi/e57hN0_K4Rc/maxresdefault.jpg",
       "video": {
-        "id": "HOZaQoO8OeM",
+        "id": "e57hN0_K4Rc",
         "kind": "video",
-        "title": "Tiny Bookshop - Arts & Crafts Expansion Launch Trailer | PS5 & PS4 Games",
-        "by": "PlayStation",
-        "thumb": "https://i.ytimg.com/vi/HOZaQoO8OeM/maxresdefault.jpg"
+        "title": "Neighborhoods - Official Demo Launch Trailer | Wholesome Snack 2026",
+        "by": "IGN",
+        "thumb": "https://i.ytimg.com/vi/e57hN0_K4Rc/maxresdefault.jpg"
+      },
+      "reel": true
+    },
+    {
+      "id": "trl-sandcastle-release-date",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Sandcastle – Release Date Trailer – Wholesome Snack 2026",
+      "dek": "Trailer from GameTrailers' channel; the same one is on IGN and Indie Games Hub.",
+      "body": [
+        "Take a look at the Release Date Trailer for Sandcastle, a serene sandbox design game developed by Bubblebird Studio. Players can design a tropical getaway with sand to shape, water to place, and treasure to seek. Sandcastle is launching on December 15 for PC (Steam).",
+        "That is GameTrailers' own description of the video. The same trailer is on IGN and Indie Games Hub too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-05",
+      "tags": [
+        "trailer",
+        "release date"
+      ],
+      "source": "GameTrailers",
+      "url": "https://www.youtube.com/watch?v=oHc_8Pg3_2A",
+      "image": "https://i.ytimg.com/vi/oHc_8Pg3_2A/maxresdefault.jpg",
+      "video": {
+        "id": "oHc_8Pg3_2A",
+        "kind": "video",
+        "title": "Sandcastle - Official Release Date Trailer | Wholesome Snack 2026",
+        "by": "GameTrailers",
+        "thumb": "https://i.ytimg.com/vi/oHc_8Pg3_2A/maxresdefault.jpg"
+      },
+      "reel": true
+    },
+    {
+      "id": "trl-tiny-bookshop-arts-crafts-expansion-launch",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Tiny Bookshop Arts & Crafts Expansion Launch Trailer",
+      "dek": "Trailer from Xbox's channel; the same one is on PlayStation.",
+      "body": [
+        "The Arts & Crafts Expansion for Tiny Bookshop is out now on XBOX Series X|S. Visit two new locations, Puffin Primary School and the Artist Quarter, and solve a new mystery: who stole the painting?",
+        "Make your wagon your own with 24 new wagon parts and more than 30 new decor items, take on new quests, and meet Cookie the seagull, your new pet. Your existing save carries over, and the new content begins in Autumn, week five.",
+        "That is Xbox's own description of the video. The same trailer is on PlayStation too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-05",
+      "tags": [
+        "trailer",
+        "launch"
+      ],
+      "source": "Xbox",
+      "url": "https://www.youtube.com/watch?v=c095gB39UKk",
+      "image": "https://i.ytimg.com/vi/c095gB39UKk/maxresdefault.jpg",
+      "video": {
+        "id": "c095gB39UKk",
+        "kind": "video",
+        "title": "Tiny Bookshop Arts & Crafts Expansion Launch Trailer",
+        "by": "XBOX",
+        "thumb": "https://i.ytimg.com/vi/c095gB39UKk/maxresdefault.jpg"
       },
       "reel": true
     },

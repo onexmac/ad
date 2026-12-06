@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
  * Updatr: the trailers of the week, from the YouTube channels the reader
- * named (data/updatr/channels.json), each shown once.
+ * named (data/updatr/channels.json: IGN, Xbox, Nintendo, PlayStation,
+ * GameTrailers, Indie Games Hub), each shown once.
  *
  * A publisher's trailer goes up on several of those channels at once, under a
  * title each channel words its own way ("Fortnite - Infinite: The Highlights
@@ -35,9 +36,14 @@ export const CHANNELS = JSON.parse(fs.readFileSync(path.join(DATA, "channels.jso
 const FRANCHISES = JSON.parse(fs.readFileSync(path.join(DATA, "franchises.json"), "utf8"));
 
 /** How many trailers a week keeps: what the Trailers pages show (MAX_REELS, lib/updatr/issue.ts). They are counted apart from the research's stories. */
-export const TRAILERS = 8;
-/** A trailer on one channel only is carried once this many have watched it; one on several always is. */
+export const TRAILERS = 10;
+/**
+ * A trailer on one channel only is carried once this many have watched it; one
+ * on several always is. A smaller channel has a bar of its own (`bar` in
+ * channels.json), or nothing of its own would ever pass.
+ */
 const BAR = 100_000;
+const barOf = (channel) => CHANNELS.find((c) => c.id === channel)?.bar ?? BAR;
 /** From here a trailer is a big one (importance 3; one on several channels is 2, the rest 1): the week keeps the big ones longest. */
 const BIG = 500_000;
 /** Uploads of one trailer land within days of each other. */
@@ -92,6 +98,7 @@ const TAILS = [/\s*\|\s*PS\s?[45][^|]*$/i, /\s*[–—-]\s*Nintendo Switch(\s*2)
 const PLATFORMS = /\b(nintendo switch(\s*2)?|xbox (series x\s*\|?\s*s|one|game pass)|playstation\s?[45]?|ps\s?vr\s?2|ps\s?[45])\b/gi;
 const NOISE = new Set(["official", "trailer", "the", "a", "an", "and", "new", "video", "4k", "hd", "uhd", "xbox", "nintendo", "switch", "pc", "steam"]);
 const numeral = (t) => /^\d+$/.test(t) || /^(ii|iii|iv|vi|vii|viii|ix)$/.test(t);
+export const saysTrailer = (title) => /\b(trailer|teaser)\b/i.test(title);
 
 const plain = (s) =>
   s
@@ -100,39 +107,57 @@ const plain = (s) =>
     .replace(/[̀-ͯ]/g, "")
     .replace(/[’'`™®©]/g, "");
 
-/** What a title says once the dressing is off: its words, in order, each once. */
-export function keyOf(title) {
+const wordsOf = (s) => [
+  ...new Set(
+    plain(s)
+      .replace(PLATFORMS, " ")
+      .replace(/[^a-z0-9]+/g, " ")
+      .split(" ")
+      .filter((w) => w && !NOISE.has(w) && !/^20\d\d$/.test(w)),
+  ),
+];
+
+/**
+ * A title in two: what it says, and what some channels add after it, past a
+ * bar ("… Release Date Trailer | Wholesome Snack 2026": the showcase it was
+ * in). The part after the last one that says trailer is that addition.
+ */
+function parts(title) {
   let t = title;
   for (const tail of TAILS) t = t.replace(tail, "");
-  const words = plain(t)
-    .replace(PLATFORMS, " ")
-    .replace(/[^a-z0-9]+/g, " ")
-    .split(" ")
-    .filter((w) => w && !NOISE.has(w) && !/^20\d\d$/.test(w));
-  return [...new Set(words)];
+  const bits = t.split(" | ");
+  const last = bits.findLastIndex((b) => saysTrailer(b));
+  return last >= 0 && last < bits.length - 1 ? [bits.slice(0, last + 1).join(" | "), bits.slice(last + 1).join(" ")] : [t, ""];
 }
 
-export const saysTrailer = (title) => /\b(trailer|teaser)\b/i.test(title);
+/** What a title says once the dressing is off: its words, in order, each once. */
+export const keyOf = (title) => wordsOf(parts(title)[0]);
+/** The words of what a channel added after the title (the showcase's name): another channel may have them in the title itself. */
+export const tailOf = (title) => wordsOf(parts(title)[1]);
 
 /**
  * Whether two uploads are one trailer: null when not, else how many words one
  * title has that the other lacks (0: the same words). The shorter title's
- * words must all be in the longer, which may add two at most (an event's
- * name, say) and never a number: a sequel is another game.
+ * words must all be in the longer (or in what its channel added after it),
+ * which may add two at most and never a number: a sequel is another game.
  */
 export function same(a, b) {
   if (a.channel && a.channel === b.channel) return null;
   if (Math.abs(a.at - b.at) > (a.loose || b.loose ? WITHIN + 24 * HOUR : WITHIN)) return null;
   if (a.vid === b.vid) return 0;
-  const [s, l] = a.key.length <= b.key.length ? [a.key, b.key] : [b.key, a.key];
-  if (!s.length) return null;
-  const has = new Set(l);
-  if (s.some((w) => !has.has(w))) return null;
-  const small = new Set(s);
-  const extra = l.filter((w) => !small.has(w));
-  if (!extra.length) return 0;
-  if (s.length < 2 || extra.length > 2 || extra.some(numeral)) return null;
-  return extra.length;
+  const fits = (s, l) => {
+    if (!s.key.length) return null;
+    const has = new Set([...l.key, ...(l.tail ?? [])]);
+    if (s.key.some((w) => !has.has(w))) return null;
+    const small = new Set(s.key);
+    const extra = l.key.filter((w) => !small.has(w));
+    if (!extra.length) return 0;
+    if (s.key.length < 2 || extra.length > 2 || extra.some(numeral)) return null;
+    return extra.length;
+  };
+  if (a.key.length < b.key.length) return fits(a, b);
+  if (b.key.length < a.key.length) return fits(b, a);
+  return fits(a, b) ?? fits(b, a);
 }
 
 /** Groups uploads into trailers: the closest titles first, and never two uploads of one channel together. */
@@ -174,6 +199,8 @@ export function drawOrder(seed, members, shown = new Map()) {
 const slug = (s) => s.replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 44).replace(/-+$/, "");
 const crDay = (ms) => new Date(ms - CR).toISOString().slice(0, 10);
 const list = (names) => (names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`);
+/** Xbox's, GameTrailers'. */
+const whose = (name) => (name.endsWith("s") ? `${name}'` : `${name}'s`);
 
 /** The upload's title without the channel's dressing, its parts joined one way (a channel uses bars, another hyphens). */
 export function cleanTitle(title) {
@@ -239,11 +266,11 @@ function franchiseOf(title) {
   return hit ? hit.id : "radar";
 }
 
-const dekOf = (by, with_) => (with_.length ? `Trailer from ${by}'s channel; the same one is on ${list(with_)}.` : `Trailer from ${by}'s channel.`);
+const dekOf = (by, with_) => (with_.length ? `Trailer from ${whose(by)} channel; the same one is on ${list(with_)}.` : `Trailer from ${whose(by)} channel.`);
 
 /** Where the words come from, and who else has the trailer: the entry's last paragraph. */
 const credit = (by, others, quoted) =>
-  `${quoted ? `That is ${by}'s own description of the video.` : `From ${by}'s channel.`}` +
+  `${quoted ? `That is ${whose(by)} own description of the video.` : `From ${whose(by)} channel.`}` +
   (others.length ? ` The same trailer is on ${list(others)} too; one upload is shown, and the channels take turns.` : "");
 
 /* ---------- the run ---------- */
@@ -277,7 +304,7 @@ export async function channelTrailers({ date, days, kept = [], stories = [], rea
   if (!uploads.length) return kept;
 
   const noon = (day) => Date.parse(`${day}T12:00:00-06:00`);
-  const members = uploads.map((u) => ({ ...u, key: keyOf(u.title) }));
+  const members = uploads.map((u) => ({ ...u, key: keyOf(u.title), tail: tailOf(u.title) }));
   const byVid = new Map(members.map((m) => [m.vid, m]));
   // A kept trailer is its upload, when the feed still has it; else it stands in for itself.
   for (const e of kept) {
@@ -285,14 +312,14 @@ export async function channelTrailers({ date, days, kept = [], stories = [], rea
     if (live) live.kept = e;
     else if (e.video) {
       const channel = CHANNELS.find((c) => c.name === e.source);
-      members.push({ vid: e.video.id, title: e.video.title ?? e.title, key: keyOf(e.video.title ?? e.title), at: noon(e.date), channel: channel?.id ?? `?${e.source}`, by: e.source, views: 0, kept: e, ghost: true, loose: true });
+      members.push({ vid: e.video.id, title: e.video.title ?? e.title, key: keyOf(e.video.title ?? e.title), tail: tailOf(e.video.title ?? e.title), at: noon(e.date), channel: channel?.id ?? `?${e.source}`, by: e.source, views: 0, kept: e, ghost: true, loose: true });
     }
   }
   for (const e of stories) {
     if (!e.video || typeof e.video === "string") continue;
     const live = byVid.get(e.video.id);
     if (live) live.taken = e.id;
-    else if (e.video.title && e.date) members.push({ vid: e.video.id, title: e.video.title, key: keyOf(e.video.title), at: noon(e.date), channel: null, taken: e.id, loose: true });
+    else if (e.video.title && e.date) members.push({ vid: e.video.id, title: e.video.title, key: keyOf(e.video.title), tail: tailOf(e.video.title), at: noon(e.date), channel: null, taken: e.id, loose: true });
   }
 
   const ids = new Set([...kept, ...stories].map((e) => e.id));
@@ -334,7 +361,7 @@ export async function channelTrailers({ date, days, kept = [], stories = [], rea
       });
       continue;
     }
-    if (!real.some((m) => saysTrailer(m.title)) || (channels < 2 && views < BAR)) continue;
+    if (!real.some((m) => saysTrailer(m.title)) || (channels < 2 && views < barOf(real[0].channel))) continue;
     news.push({ real, weight, views, first: Math.min(...real.map((m) => m.at)) });
   }
   // Kept trailers the feeds no longer reach stay as they are.
