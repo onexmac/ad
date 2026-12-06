@@ -211,45 +211,24 @@
 .rush-root.rush-purple { --rush-green: var(--rush-purple); --rush-green-ink: var(--rush-purple-ink); --rush-panel: var(--rush-purple-panel); }
 .rush-root.rush-volt { --rush-green: var(--rush-volt); --rush-green-ink: var(--rush-volt-ink); --rush-panel: var(--rush-volt-panel); --rush-zap: var(--rush-volt); }
 .rush-root.rush-bolt { --rush-green: var(--rush-bolt); --rush-green-ink: var(--rush-bolt-ink); --rush-panel: var(--rush-bolt-panel); --rush-zap: var(--rush-bolt); }
-/* the fire stages' red (21 to 25): the panels' rings burn as a gas flame does (Marcos, 6 Dec: "The red borders of the
-   fire ui should have white yellow at the bottom and waving like fire gas"): white at the bottom, then yellow, a line
-   of orange, red to the top, the yellow's edge a row of tongues in pixels drifting one way and the white's another, a
-   pixel a step, so up the sides the colours rise and fall and along the bottom the white flickers. The tongues are
-   drawn by rush-ui.js from these tokens (--rush-gas-w, --rush-gas-y), which also lights flames on the top edges. */
+/* the fire stages' red (17 and 18): the panels' rings burn from the bottom (Marcos, 6 Dec: "The red borders of the fire
+   ui should have white yellow at the bottom and waving like fire gas", then, of three ways to paint it, "Dither"):
+   white at the bottom, then yellow, then orange, red to the top, the bands joined by a checker a pixel high, the
+   checker turning over every step so the joins shimmer, and the bands breathing up two pixels and down. The tile is
+   drawn by rush-ui.js from these tokens (--rush-gas-d), which also lights flames on the top edges. */
 .rush-root.rush-fire { --rush-green: var(--rush-fire); --rush-green-ink: var(--rush-fire-ink); --rush-panel: var(--rush-fire-panel); }
 .rush-root.rush-fire .rush-panel > .rush-ring {
-  background: var(--rush-gas-w, none) 0 100% / 52px 96px repeat-x, var(--rush-gas-y, none) 0 100% / 48px 96px repeat-x, var(--rush-fire);
-  animation: rush-gas 10.9s steps(156, end) infinite;
-}
-.rush-root.rush-fire .rush-panel-r > .rush-ring { animation-delay: -5.3s; }
-@keyframes rush-gas { from { background-position: 0 100%, 0 100%; } to { background-position: -624px 100%, 624px 100%; } }   /* 13 white tiles one way, 12 yellow the other, a pixel a step */
-/* (eva01, to choose from: Marcos, 6 Dec, "for the fire let's ui three options of how we paint the bottom white yellow";
-   rush-ui.js's gas option, 'a' the default) b, dither: no tongues, the bands joined by a checker a pixel high, the
-   checker turning over every step so the joins shimmer, the bands breathing up two pixels and down; c, flicker: a's
-   tongues, but jumping to a new place every step instead of drifting, as a candle's flame does */
-.rush-root.rush-fire[data-gas="b"] .rush-panel > .rush-ring {
   background: var(--rush-gas-d, none) 0 calc(100% + 8px) / 8px 104px repeat-x, var(--rush-fire);
-  animation: rush-gas-b 0.96s steps(1, end) infinite;
+  animation: rush-gas 0.96s steps(1, end) infinite;
 }
-.rush-root.rush-fire[data-gas="b"] .rush-panel-r > .rush-ring { animation-delay: -0.36s; }
-@keyframes rush-gas-b {
+.rush-root.rush-fire .rush-panel-r > .rush-ring { animation-delay: -0.36s; }
+@keyframes rush-gas {
   0% { background-position: 0 calc(100% + 8px); } 12.5% { background-position: 4px calc(100% + 8px); }
   25% { background-position: 0 calc(100% + 4px); } 37.5% { background-position: 4px calc(100% + 4px); }
   50% { background-position: 0 100%; } 62.5% { background-position: 4px 100%; }
   75% { background-position: 0 calc(100% + 4px); } 87.5% { background-position: 4px calc(100% + 4px); }
 }
-.rush-root.rush-fire[data-gas="c"] .rush-panel > .rush-ring { animation: rush-gas-c 1.04s steps(1, end) infinite; }
-.rush-root.rush-fire[data-gas="c"] .rush-panel-r > .rush-ring { animation-delay: -0.48s; }
-@keyframes rush-gas-c {
-  0.0% { background-position: 32px 100%, 24px 100%; } 7.7% { background-position: 48px 100%, 16px 100%; }
-  15.4% { background-position: 8px 100%, 44px 100%; } 23.1% { background-position: 44px 100%, 32px 100%; }
-  30.8% { background-position: 40px 100%, 16px 100%; } 38.5% { background-position: 4px 100%, 0px 100%; }
-  46.2% { background-position: 12px 100%, 24px 100%; } 53.8% { background-position: 16px 100%, 32px 100%; }
-  61.5% { background-position: 48px 100%, 20px 100%; } 69.2% { background-position: 40px 100%, 40px 100%; }
-  76.9% { background-position: 44px 100%, 24px 100%; } 84.6% { background-position: 8px 100%, 32px 100%; }
-  92.3% { background-position: 0px 100%, 8px 100%; }
-}
-/* out of time, the clock's ring red as in every colour (the gas drawn on it would win otherwise) */
+/* out of time, the clock's ring red as in every colour (the fire's would win otherwise) */
 .rush-root.rush-fire.rush-hot .rush-panel-r > .rush-ring { background: var(--rush-red); animation: none; }
 .rush-flame { position: absolute; width: 4px; height: 4px; pointer-events: none; }
 /* chrome, the loop's last (gilt, its gold, every second loop): the rings silver with their own horizon, a white glint stepping across them now and then, a
