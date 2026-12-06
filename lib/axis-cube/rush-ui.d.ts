@@ -2,9 +2,9 @@
 export interface RushStage {
   /** The stage's number, from 1: shown as STAGE 03. */
   n: number;
-  /** What is announced between stages: 'ONE FACE!' | 'TWO FACES!' | 'THINK...'. */
+  /** What is announced between stages: 'ONE FACE!' | 'TWO FACES!' | 'BEAT BEAT!' | 'CANDY CANE!' | 'THINK...'. */
   say: string;
-  /** The HUD's small label, always: 'ONE FACE' | 'TWO FACES' | 'LAST FACE' | 'WHOLE CUBE'. */
+  /** The HUD's small label, always: 'ONE FACE' | 'TWO FACES' | 'THREE FACES' | 'LAST FACE' | 'WHOLE CUBE'. */
   goal: string;
 }
 
@@ -39,8 +39,14 @@ export interface RushUI {
   hurry(on: boolean): void;
   /** TIME'S UP! and then the results panel, with an OK key (onDone). */
   over(result: RushResult): void;
-  /** YOU BEAT RUSH MODE!: the whole screen for about three seconds, then it lifts by itself. */
-  beat(): void;
+  /** The clock stopped: one panel, PAUSE, the clock (`time`, as the HUD shows it) in the title's letters, the stage,
+   *  CONTINUE (onContinue) and QUIT (onQuit). `stage` puts its colours up (a run kept from before). */
+  pause(o?: { time?: string; stage?: RushStage & { phase?: string } | null; hot?: boolean }): void;
+  /** The pause panel away. */
+  unpause(): void;
+  /** A loop cleared: ADVANCE RE-ROLL!, its titles mixed up, then LOOP 02 and the seconds a stage pays now (`loop`: the
+   *  next loop, 0-based; `pays`). Lifts by itself; returns how long it is up, in ms. */
+  reroll(o?: { loop?: number; pays?: number }): number;
   /** Everything off, nothing left waiting. Any method shows it again. */
   hide(): void;
   /** Off, and everything it added to the page taken away. */
@@ -56,5 +62,7 @@ export interface RushUI {
  */
 export function makeRushUI(
   host: HTMLElement,
-  opts?: { tr?: (s: string) => string; reduceMotion?: boolean; onStart?: () => void; onDone?: () => void },
+  opts?: { tr?: (s: string) => string; reduceMotion?: boolean; onStart?: () => void; onDone?: () => void;
+    /** The clock's panel tapped: pause, if a stage is being played. */
+    onPause?: () => void; onContinue?: () => void; onQuit?: () => void },
 ): RushUI;

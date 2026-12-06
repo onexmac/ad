@@ -40,6 +40,12 @@
   --rush-gilt: #f2c94a; --rush-gilt-ink: #1c1200; --rush-gilt-panel: rgba(18, 12, 2, 0.92);
   --rush-gilt-1: #fffbe0; --rush-gilt-2: #ffd45a; --rush-gilt-3: #8a5a10; --rush-gilt-4: #ffe7a0;
   --rush-gilt-side: #2a1800; --rush-gilt-scan: rgba(30, 16, 0, 0.32);
+  /* and the Candy Cane five: red and white stripes going round the rings as a barber's pole turns, the big words in
+     peppermint (every second loop, mint: green and white). The red is the cubes' own (scene.js, RUSH_RED) */
+  --rush-candy: #ff1f24; --rush-candy-w: #fff6f2; --rush-candy-ink: #2a0008; --rush-candy-panel: rgba(36, 2, 10, 0.92);
+  --rush-candy-1: #ffffff; --rush-candy-2: #ffd2d2; --rush-candy-3: #ff1f24; --rush-candy-4: #a8001a; --rush-candy-side: #3a0010;
+  --rush-mint: #2ac672; --rush-mint-ink: #00180a; --rush-mint-panel: rgba(0, 24, 12, 0.92);
+  --rush-mint-1: #ffffff; --rush-mint-2: #ccf5dc; --rush-mint-3: #2ac672; --rush-mint-4: #006a34; --rush-mint-side: #002a14;
   /* the starbursts: square halftone dots on a dark wine */
   --rush-dot: #ff3a6a; --rush-wine: #3a0a1a;
   /* the dark over the room behind a card */
@@ -198,6 +204,11 @@
 .rush-root.rush-hot .rush-panel-r > .rush-glow { --rush-gc: var(--rush-red); opacity: 1; animation: rush-fa 0.5s steps(1, end) infinite; }
 .rush-root.rush-hot .rush-panel-r .rush-tag { background: var(--rush-red); color: var(--rush-white); }
 .rush-root.rush-hot .rush-pdia .rush-ht { animation-duration: 0.25s; }
+/* the clock's panel is the pause key while a stage is played (Marcos, 6 Dec: "Allow the user to pause"): two bars after
+   TIME on its tag say so; a touch presses it a pixel down */
+.rush-root.rush-goal-on:not(.rush-veiled) .rush-panel-r { pointer-events: auto; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.rush-root.rush-goal-on .rush-panel-r:active { transform: translateY(4px); }
+.rush-pz { display: inline-block; width: 4px; height: 12px; margin: 0 8px; vertical-align: -1px; background: currentColor; box-shadow: 8px 0 0 currentColor; }
 .rush-root .rush-panel-r.rush-plus > .rush-glow { --rush-gc: var(--rush-gold); animation: rush-plus-glow 0.6s steps(1, end); }
 @keyframes rush-beat { 0% { transform: scale(1); } 18% { transform: scale(1.125); } 40% { transform: scale(1); } }
 @keyframes rush-plus-ring { 0%, 50% { background: var(--rush-gold); } 25%, 75%, 100% { background: var(--rush-green); } }
@@ -263,6 +274,20 @@
   76% { box-shadow: 4px 0 0 var(--rush-cr-2), -4px 0 0 var(--rush-cr-2), 0 4px 0 var(--rush-cr-2), 0 -4px 0 var(--rush-cr-2); }
   90% { box-shadow: none; } 100% { background: transparent; box-shadow: none; }
 }
+/* Candy Cane (21-25; mint every second loop): the rings in stripes a pixel step on the slant, two pixels of the red,
+   two of the white, the tile drawn by rush-ui.js from these tokens (--rush-cane-d) and stepped a pixel along every
+   tenth of a second, so the stripes go round as a barber's pole does; white checker glow; peppermint words */
+.rush-root.rush-candy { --rush-green: var(--rush-candy); --rush-green-ink: var(--rush-candy-ink); --rush-panel: var(--rush-candy-panel); --rush-cc: var(--rush-candy);
+  --rush-cn-1: var(--rush-candy-1); --rush-cn-2: var(--rush-candy-2); --rush-cn-3: var(--rush-candy-3); --rush-cn-4: var(--rush-candy-4); --rush-cn-side: var(--rush-candy-side); }
+.rush-root.rush-mint { --rush-green: var(--rush-mint); --rush-green-ink: var(--rush-mint-ink); --rush-panel: var(--rush-mint-panel); --rush-cc: var(--rush-mint);
+  --rush-cn-1: var(--rush-mint-1); --rush-cn-2: var(--rush-mint-2); --rush-cn-3: var(--rush-mint-3); --rush-cn-4: var(--rush-mint-4); --rush-cn-side: var(--rush-mint-side); }
+.rush-root:is(.rush-candy, .rush-mint) .rush-ring { background: var(--rush-cane-d, none) 0 0 / 16px 16px repeat, var(--rush-cc); animation: rush-cane 0.4s steps(4, end) infinite; }
+.rush-root:is(.rush-candy, .rush-mint) .rush-panel-r > .rush-ring { animation-direction: reverse; }
+.rush-root:is(.rush-candy, .rush-mint) .rush-glow { --rush-gc: var(--rush-candy-w); opacity: 0.6; animation: rush-breathe 1.2s steps(1, end) infinite; }
+.rush-root:is(.rush-candy, .rush-mint) .rush-w:not(.rush-hot) { --rush-b1: var(--rush-cn-1); --rush-b2: var(--rush-cn-2); --rush-b3: var(--rush-cn-3); --rush-b4: var(--rush-cn-4); --rush-sd: var(--rush-cn-side); }
+.rush-root:is(.rush-candy, .rush-mint) .rush-goal-t { color: var(--rush-candy-w); }
+.rush-root:is(.rush-candy, .rush-mint).rush-hot .rush-panel-r > .rush-ring { background: var(--rush-red); animation: none; }
+@keyframes rush-cane { 0% { background-position: 0 0, 0 0; } 100% { background-position: 16px 0, 0 0; } }
 /* gold as a bonus lands wins over every colour's own ring (after them all, and as particular as the most particular) */
 .rush-root .rush-panel.rush-panel-r.rush-plus > .rush-ring { animation: rush-plus-ring 0.6s steps(1, end); }
 /* a spark: a white pixel throwing out a cross, then a star, then gone; or a short zigzag of an arc */
@@ -384,6 +409,26 @@
   clip-path: polygon(0 0, 4px 0, 4px 4px, 8px 4px, 8px 8px, 12px 8px, 12px 12px, 16px 12px, 16px 16px, 12px 16px, 12px 20px, 8px 20px, 8px 24px, 4px 24px, 4px 28px, 0 28px);
 }
 .rush-wait .rush-key, .rush-leave .rush-key { pointer-events: none; }
+/* PAUSE (Marcos, 6 Dec: "have the current time show in the title letters, continue button all part of the same big ui
+   body"): one poster panel, PAUSE on its tag, its call, the clock as it stood in the title's letters hopping on their
+   starburst, the stage under it, CONTINUE, and a small QUIT. The same panel when a run kept from before is back. */
+.rush-pause { align-items: center; gap: 18px; padding: 36px 24px 24px; }
+.rush-pause > .rush-block { margin: 8px 0 4px; }
+.rush-pause .rush-lines { gap: 8px; }
+.rush-pause .rush-lines > .rush-kana { margin-bottom: 0; }
+.rush-pause .rush-where { color: var(--rush-cream); letter-spacing: 2px; }
+.rush-key-quit { pointer-events: auto; cursor: pointer; border: 0; background: none; padding: 8px 16px; color: var(--rush-cream); letter-spacing: 2px;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.rush-key-quit:active { transform: translateY(4px); }
+.rush-key-quit:focus-visible { outline: 2px solid var(--rush-gold); outline-offset: 2px; }
+/* ADVANCE RE-ROLL! (Marcos, 6 Dec: "very over the top the mix up of titles when we show re-roll"): the screen shakes,
+   the poster runs through every colour, the game's titles flick through the letters and its rows turn as a cube's
+   layers do until the words come out, then it slams */
+.rush-reroll { position: absolute; inset: 0; border-radius: inherit; }
+.rush-shake { animation: rush-shake 0.36s steps(1, end) 2; }
+@keyframes rush-shake { 0% { transform: translate(8px, -4px); } 17% { transform: translate(-8px, 4px); } 33% { transform: translate(4px, 8px); } 50% { transform: translate(-4px, -8px); } 67% { transform: translate(8px, 4px); } 83% { transform: translate(-4px, 0); } 100% { transform: none; } }
+.rush-jolt { animation: rush-jolt 0.14s steps(1, end) both; }
+@keyframes rush-jolt { 0% { transform: translate(var(--rush-jx, 4px), var(--rush-jy, -4px)) scale(1.125); } 50% { transform: translate(calc(var(--rush-jx, 4px) * -1), 0) scale(0.875); } 100% { transform: none; } }
 /* TIME'S UP!: it lands in the middle of the screen, then goes up to sit over the card: the same words, carried */
 .rush-crown { position: relative; flex: none; }
 .rush-crown-move { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
