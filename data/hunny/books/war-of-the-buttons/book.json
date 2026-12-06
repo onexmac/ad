@@ -6,7 +6,12 @@
   "place": "Paris",
   "cover": {
     "cloth": "tan",
-    "foil": "ink"
+    "foil": "ink",
+    "art": {
+      "src": "cover",
+      "w": 520,
+      "h": 440
+    }
   },
   "editions": {
     "en": {

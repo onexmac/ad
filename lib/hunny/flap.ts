@@ -54,13 +54,32 @@ export class Flap {
     this.run();
   }
 
-  /** Each letter turns to blank, left to right. The places stay held until `wipe`. */
-  clear() {
+  /** Each letter turns to blank, left to right. The places stay held until `wipe`. With `after` (a letter's wait,
+   *  in ms), the letters leave in the order it gives, each turning through a letter or two on its way out: the
+   *  flap in played backwards (Marcos, 6 Dec: "Lifting the slide page hint should flap out the text in reverse"). */
+  clear(after?: (cell: HTMLElement) => number) {
     if (!this.text || this.out >= 0) return;
     if (this.still()) return;
     if (!this.cells.length) this.build(this.text, () => true);
     this.out = performance.now();
+    this.cells.forEach((c, i) => {
+      if (!after) {
+        c.spins = [];
+        c.at = this.out + i * OUT_STEP;
+        return;
+      }
+      const pool = DIGITS.includes(c.ch) ? DIGITS : FLAPS;
+      c.spins = Array.from({ length: 1 + Math.floor(Math.random() * 2) }, () => pool[Math.floor(Math.random() * pool.length)]);
+      c.at = this.out + Math.max(0, after(c.el));
+    });
     this.run();
+  }
+
+  /** The left edge of the leftmost letter still showing, from the board's positioned parent; Infinity when none is. */
+  leftmost(): number {
+    let x = Infinity;
+    for (const c of this.cells) if (c.face.textContent) x = Math.min(x, c.el.offsetLeft);
+    return x;
   }
 
   /** Empty, at once. */
@@ -117,10 +136,17 @@ export class Flap {
       this.raf = 0;
       if (this.out >= 0) {
         let left = false;
-        this.cells.forEach((c, i) => {
-          if (now >= this.out + i * OUT_STEP) c.face.textContent = "";
-          else left = true;
-        });
+        for (const c of this.cells) {
+          if (now < c.at) {
+            left = true;
+            continue;
+          }
+          const k = Math.floor((now - c.at) / TURN);
+          if (k < c.spins.length) {
+            c.face.textContent = c.ch === c.ch.toUpperCase() ? c.spins[k].toUpperCase() : c.spins[k];
+            left = true;
+          } else c.face.textContent = "";
+        }
         if (left) this.raf = requestAnimationFrame(step);
         return;
       }

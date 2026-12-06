@@ -58,7 +58,7 @@ const layout = fs.readFileSync(path.join(root, "app/(hunny)/kit/hunny/layout.tsx
 const fonts = /const FONTS =\s*"([^"]+)"/.exec(layout)[1];
 
 // only the drawings the shelf uses travel with it: each book's pictures and the one stamped on its cover
-const used = new Set();
+const used = new Set(["launch"]); // and the icon the app grows from as it starts (reader.ts, "the app grows from its icon")
 for (const b of books) {
   if (b.cover.art) used.add(b.cover.art.src);
   for (const u of b.units) for (const bl of u.blocks) if (bl.k === "img") used.add(bl.src);

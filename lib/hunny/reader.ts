@@ -62,7 +62,7 @@ type High = { id: string; book: string; lang: Lang; u: string; a: { i: number; o
 /** One of the reader's own sections of the shelf. `hand`: its books lie as the reader put them; until then the one
  *  opened last lies first. The first of them is "My bookshelf"; a book in none of them is in the library. */
 type Shelf = { id: string; name?: string; books: string[]; hand?: boolean };
-type Store = { v?: number; s: Settings; pos: Record<string, Pos>; marks: Mark[]; highs: High[]; open?: string; speed?: Record<string, { w: number; ms: number }>; id?: string; seen?: { rows?: boolean }; shelves?: Shelf[]; lib?: string[]; started?: boolean; done?: Record<string, true> };
+type Store = { v?: number; s: Settings; pos: Record<string, Pos>; marks: Mark[]; highs: High[]; open?: string; speed?: Record<string, { w: number; ms: number }>; id?: string; seen?: { rows?: boolean }; shelves?: Shelf[]; lib?: string[]; started?: boolean; done?: Record<string, true>; bed?: string; bedOnce?: true; view?: "grid" | "list" };
 /** An edition's name where things go by edition (the popular quotes): the book and its language. */
 const edKey = (b: { id: string; lang: Lang }) => `${b.id}:${b.lang}`;
 /** A language in its own name, as the language setting shows it. */
@@ -70,6 +70,8 @@ const OWN: Record<Lang, string> = { en: "English", es: "Español" };
 
 const KEY = "hunny:v1";
 const LEADS = [1.42, 1.6, 1.82];
+// words to a printed page ("the printed page", below): the 1926 Winnie-the-Pooh's 158 pages hold about 148 each
+const WPP = 148;
 const FACES: { id: FaceId; name: string; css: string }[] = [
   { id: "news", name: "Newsreader", css: '"Newsreader"' },
   { id: "garamond", name: "Garamond", css: '"EB Garamond"' },
@@ -88,7 +90,7 @@ const T = {
     back: "Back to the library",
     highlight: "Highlight", quote: "Quote", copy: "Copy", remove: "Remove", copied: "Copied", marked: "Bookmarked", unmarked: "Bookmark removed",
     wide: "Wide", square: "Square", shareBtn: "Share", save: "Save", hold: "Or hold the picture to keep it.", left: "min left", end2: "Read", vol: "Book",
-    themes: { paper: "Paper", hunny: "Hunny", wood: "Wood", night: "Night" }, books: (n: number) => (n === 2 ? "Two books from the Wood" : `${n} books`),
+    themes: { paper: "Paper", hunny: "Hunny", wood: "Wood", night: "Night" }, pagesN: (n: number) => `${n} pages`, toList: "Show the books as a list", toGrid: "Show the books' covers",
     pages: "Chapter", start: "Start", lay: "Bound after it", tapMap: "Pinch or double-tap to look closer",
     langs: { en: "English", es: "Spanish" }, markKey: "Bookmark", popHigh: "Popular highlight",
     noMarksLib: "No bookmarks yet. In a book, the ribbon key keeps your place.", noHighsLib: "Nothing highlighted yet. In a book, hold a word and drag, then choose Highlight.",
@@ -96,7 +98,7 @@ const T = {
     mode: "Reading", mScroll: "Scroll", mSnap: "Snap", mPages: "Pages", pop: "Popular quotes", lang: "Language",
     page: "Page", leftCh: (n: number) => `${n} min left`, doneCh: "End of the chapter", turnHint: "Swipe up\nto turn the page", front: "Title page", by: "by", where: "Where you are",
     firstPub: (y: string, who: string) => `First published in ${y} by ${who}`,
-    mine: "My bookshelf", theLib: "The library", newShelf: "A new shelf", nameIt: "Name this shelf",
+    bed: "Bedside", noneBed: "The book you are reading lies here.", mine: "My bookshelf", theLib: "The library", newShelf: "A new shelf", nameIt: "Name this shelf",
     noneMine: "The books you open come to lie here.", noneLib: "Every book is on your shelves.", noneOwn: "Nothing on this shelf.",
     coming: "This book is on its way", noBook: "This book could not be fetched. Try again in a moment.",
     noRest: "The rest of this book did not arrive. Tap here to ask for it again.",
@@ -109,7 +111,7 @@ const T = {
     back: "Volver a la biblioteca",
     highlight: "Subrayar", quote: "Citar", copy: "Copiar", remove: "Quitar", copied: "Copiado", marked: "Marcado", unmarked: "Marcador quitado",
     wide: "Ancha", square: "Cuadrada", shareBtn: "Compartir", save: "Guardar", hold: "O mantené el dedo en la imagen para guardarla.", left: "min", end2: "Leído", vol: "Libro",
-    themes: { paper: "Papel", hunny: "Hunny", wood: "Bosque", night: "Noche" }, books: (n: number) => (n === 2 ? "Dos libros del Bosque" : `${n} libros`),
+    themes: { paper: "Papel", hunny: "Hunny", wood: "Bosque", night: "Noche" }, pagesN: (n: number) => `${n} páginas`, toList: "Ver los libros en lista", toGrid: "Ver las portadas de los libros",
     pages: "Capítulo", start: "Inicio", lay: "Encuadernado después", tapMap: "Pellizcá o tocá dos veces para acercarte",
     langs: { en: "Inglés", es: "Español" }, markKey: "Marcador", popHigh: "Subrayado popular",
     noMarksLib: "Todavía no hay marcadores. En un libro, la tecla de la cinta guarda tu lugar.", noHighsLib: "Todavía no hay nada subrayado. En un libro, mantené el dedo en una palabra y arrastrá, después elegí Subrayar.",
@@ -117,7 +119,7 @@ const T = {
     mode: "Lectura", mScroll: "Continuo", mSnap: "Pantallas", mPages: "Páginas", pop: "Citas populares", lang: "Idioma",
     page: "Página", leftCh: (n: number) => `faltan ${n} min`, doneCh: "Fin del capítulo", turnHint: "Deslizá hacia arriba\npara pasar la página", front: "Portada", by: "por", where: "Dónde vas",
     firstPub: (y: string, who: string) => `Publicado por primera vez en ${y} por ${who}`,
-    mine: "Mi estante", theLib: "La biblioteca", newShelf: "Un estante nuevo", nameIt: "Ponele nombre",
+    bed: "Mesita de noche", noneBed: "Aquí queda el libro que estás leyendo.", mine: "Mi estante", theLib: "La biblioteca", newShelf: "Un estante nuevo", nameIt: "Ponele nombre",
     noneMine: "Los libros que abrís vienen a quedar acá.", noneLib: "Todos los libros están en tus estantes.", noneOwn: "Nada en este estante.",
     coming: "Este libro está en camino", noBook: "No se pudo traer este libro. Probá de nuevo en un momento.",
     noRest: "El resto del libro no llegó. Tocá acá para pedirlo de nuevo.",
@@ -518,7 +520,13 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     shelves()[0].books = ids.filter((id) => store.pos[id]).sort((x, y) => +(y === store.open) - +(x === store.open));
   }
   const known = (list: string[]) => [...new Set(list)].filter((id) => ids.includes(id));
-  const shelved = () => new Set(shelves().flatMap((sh) => sh.books));
+  // Over the sections, the bedside (Marcos, 6 Dec: "top most section, only the current book goes there and let's
+  // make it bigger, let's try 50% bigger so you only get a hint of more books at the bottom"): the book being read,
+  // alone. Opening another puts that one there and the one it replaces at the top of My bookshelf (`shelve`).
+  const bed = () => (store.bed && ids.includes(store.bed) ? store.bed : undefined);
+  const shelved = () => new Set([...shelves().flatMap((sh) => sh.books), ...(bed() ? [bed()!] : [])]);
+  /** A book lying in the library: only its cover is brought, until it is taken from there (`fetchBook`). */
+  const inLib = (id: string) => !shelved().has(id);
   // The books that start on My bookshelf (book.json `start`; Marcos, 6 Dec: "Only the two Pooh books start in the
   // shelf. Mine first by default (it can be moved of course, it just starts there)"), in the shelf's order, laid
   // there once for each reader: one moved away stays away, and a reader who had books there keeps theirs first.
@@ -527,20 +535,30 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     const on = shelved();
     shelves()[0].books.push(...data.shelf.filter((b) => b.start && !on.has(b.id)).map((b) => b.id));
   }
+  if (!store.bedOnce) {
+    // the first time: the book open, or else the first on My bookshelf, goes to the bedside
+    store.bedOnce = true;
+    const first = store.open && ids.includes(store.open) ? store.open : known(shelves()[0].books)[0];
+    if (first) {
+      store.bed = first;
+      for (const sh of shelves()) sh.books = sh.books.filter((x) => x !== first);
+    }
+  }
   const libIds = () => {
     const on = shelved();
     const rest = ids.filter((id) => !on.has(id));
     const laid = known(store.lib ?? []).filter((id) => !on.has(id));
     return [...laid, ...rest.filter((id) => !laid.includes(id))];
   };
-  /** A book has been opened: from the library it goes to the top of My bookshelf; on a shelf nobody has arranged it
-   *  goes to the top of that. Says whether the shelf changed. */
+  /** A book has been opened: it goes to the bedside, from wherever it lay, and the book that was there goes to the
+   *  top of My bookshelf. Says whether the shelf changed. */
   function shelve(id: string) {
+    const was = bed();
+    if (was === id) return false;
     const all = shelves();
-    const at = all.find((sh) => sh.books.includes(id));
-    if (!at) all[0].books.unshift(id);
-    else if (!at.hand && at.books[0] !== id) at.books = [id, ...at.books.filter((x) => x !== id)];
-    else return false;
+    for (const sh of all) sh.books = sh.books.filter((x) => x !== id);
+    store.bed = id;
+    if (was) all[0].books = [was, ...all[0].books.filter((x) => x !== was)];
     return true;
   }
   let shelfStale = false; // the shelf's books are not where the store says: put right while a book covers it
@@ -561,7 +579,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     card.innerHTML = `<div class="bk"><i class="bk-sh"></i>
       <div class="bk-body"><i class="bk-head"></i><i class="bk-back"></i><i class="bk-back-r"></i><i class="bk-back-b"></i><i class="bk-pg-t"></i><i class="bk-pg-l"></i><i class="bk-pg-r"></i><i class="bk-pg-b"></i></div>
       <div class="bk-leaf"><i class="bk-in"></i><i class="bk-bd-l"></i><i class="bk-bd-r"></i><i class="bk-bd-b"></i><div class="bk-cover"><div class="bk-plate"></div></div></div></div>
-      <div class="lib-go"><div class="lib-book">&nbsp;</div><div class="lib-where">&nbsp;</div><i class="lib-prog"><i></i></i></div>`;
+      <div class="lib-go"><div class="lib-book">&nbsp;</div><div class="lib-auth"></div><div class="lib-where">&nbsp;</div><i class="lib-prog"><i></i></i></div>`;
     card.onclick = () => pick(id, card);
     const b = ed(id);
     if (b) bind(card, b);
@@ -607,14 +625,19 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     // a book read to its end says so, its bar full, until it is begun again (Marcos, 6 Dec: "After I finished the
     // book yes display the bar as full")
     const done = !!store.done?.[id];
-    card.querySelector(".lib-where")!.innerHTML = done ? `<b>100%</b> ${t().end2}` : u ? `<b>${Math.round((ui / b.units.length) * 100)}%</b> ${u.kicker || u.title}` : vol;
+    // in the list, beside the book: its author under its name, and how far in, with how many printed pages it has
+    card.querySelector(".lib-auth")!.textContent = b.cover.author ?? b.author;
+    const pp = `<span class="lib-pp">${t().pagesN(Math.max(1, Math.ceil(b.units.reduce((n, x) => n + (x.words || 0), 0) / WPP)))}</span>`;
+    card.querySelector(".lib-where")!.innerHTML = (done ? `<b>100%</b> <span class="lib-ch">${t().end2}</span>` : u ? `<b>${Math.round((ui / b.units.length) * 100)}%</b> <span class="lib-ch">${u.kicker || u.title}</span>` : `<span class="lib-ch">${vol}</span>`) + pp;
     card.querySelector<HTMLElement>(".lib-prog i")!.style.width = `${done ? 100 : u ? ((ui + 0.5) / b.units.length) * 100 : 0}%`;
     drawInks(card);
   }
-  /** A book is tapped. One that is in hand opens. One that has not arrived is asked for now, ahead of the others,
-   *  and opens when it comes if the reader is still there and has not turned to something else. */
+  /** A book is tapped. One in the library is taken from there (`fetchBook`). One that is in hand opens. One that
+   *  has not arrived is asked for now, ahead of the others, and opens when it comes if the reader is still there
+   *  and has not turned to something else. */
   let wanted = "";
   function pick(id: string, card: HTMLElement) {
+    if (inLib(id)) return fetchBook(id, card);
     if (ed(id)) {
       wanted = "";
       // a book still lying in calf opens as itself
@@ -631,6 +654,66 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       if (now && shelf && !paneId && !opening && !logOpen) openBook(id, false, now);
     });
   }
+  /** A book is taken from the library (Marcos, 6 Dec: "if user taps them that moves them to my library to have the
+   *  rest download it, a newer magical reveal happens (without changing the cover of course, just passing the
+   *  magical line as it loads the rest of the book"). It is carried to the top of My bookshelf, the books there
+   *  making room, and while its words and drawings come in it arrives again in its own cloth, only the line of
+   *  light passing over it (book3d.ts `fetch`). A tap on it there opens it. */
+  function fetchBook(id: string, card: HTMLElement) {
+    haptic.select();
+    const mine = shelves()[0];
+    mine.books = [id, ...mine.books.filter((x) => x !== id)];
+    save();
+    const to = lib.querySelector<HTMLElement>('.lib-sec[data-sec="mine"] .lib-shelf');
+    if (!to) return renderLibrary();
+    glide(() => {
+      const from = card.parentElement;
+      to.insertBefore(card, to.querySelector(".lib-card"));
+      to.classList.remove("none");
+      from?.classList.toggle("none", !from.querySelector(".lib-card"));
+    }, card);
+    const b = ed(id);
+    // a book whose cover had not come yet arrives as any book on the shelf does, its arrival waiting on its inside
+    if (!b) return void needHead(id);
+    void bringInside(b).then(aheadSoon);
+    if (!listView() && deep?.fetch(card)) return;
+    // painted (or small, in the list): it shivers in its place as the rest comes in (hunny.css, "A BOOK ARRIVES")
+    card.classList.add("struck");
+    window.setTimeout(() => card.classList.remove("struck"), 1600);
+  }
+  /** Whatever `run` moves on the shelf, everything there glides from where it was drawn to where it now lies, on a
+   *  spring, each the one element, carried. The book at the middle of the screen holds still (zero jerks); one
+   *  carried (`follow`) out of sight is gone after, the screen easing to where it lands. */
+  function glide(run: () => void, follow?: HTMLElement) {
+    const sel = ".lib-card, .lib-sh, .lib-none, .lib-new, .lib-note";
+    const before = new Map([...lib.querySelectorAll<HTMLElement>(sel)].map((el) => [el, el.getBoundingClientRect()]));
+    const fr = lib.getBoundingClientRect();
+    const mid = fr.top + fr.height / 2;
+    let anchor: HTMLElement | null = null;
+    let best = Infinity;
+    for (const [el, r] of before) {
+      if (el === follow || !el.classList.contains("lib-card") || r.bottom < fr.top || r.top > fr.bottom) continue;
+      const d = Math.abs(r.top + r.height / 2 - mid);
+      if (d < best) [best, anchor] = [d, el];
+    }
+    run();
+    for (const el of before.keys()) el.style.translate = "";
+    if (anchor?.isConnected) lib.scrollTop += anchor.getBoundingClientRect().top - before.get(anchor)!.top;
+    if (stillPlease()) return;
+    for (const el of lib.querySelectorAll<HTMLElement>(sel)) {
+      const a = before.get(el);
+      if (!a || (!a.width && !a.height)) continue;
+      const b = el.getBoundingClientRect();
+      const dx = a.left - b.left;
+      const dy = a.top - b.top;
+      if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5) continue;
+      new Spring(1, (k) => (el.style.translate = Math.abs(k) > 0.002 ? `${(dx * k).toFixed(1)}px ${(dy * k).toFixed(1)}px` : "")).to(0, SPRINGS.lively);
+    }
+    if (!follow) return;
+    const r = follow.getBoundingClientRect();
+    const want = r.top < fr.top + 40 ? r.top - fr.top - 90 : r.bottom > fr.bottom - 100 ? r.bottom - fr.bottom + 140 : 0;
+    if (want) new Spring(lib.scrollTop, (y) => (lib.scrollTop = y)).to(Math.max(0, lib.scrollTop + want), SPRINGS.settle);
+  }
   /** A head has arrived. On the shelf its book is bound (its cloth, its plate) but keeps lying in calf until it
    *  arrives whole (`dueOut`). */
   function headIn(b: Book) {
@@ -642,8 +725,9 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
         fronts.lay(card);
         if (!bringing) footNote();
       }
-      // and once it is in, the pages its opening passes are made ("made ahead")
-      void bringInside(b).then(aheadSoon);
+      // and once it is in, the pages its opening passes are made ("made ahead"); of a book in the library only the
+      // cover is had, until it is taken from there (`fetchBook`)
+      if (!inLib(b.id)) void bringInside(b).then(aheadSoon);
     }
     keptAgain(b);
   }
@@ -680,9 +764,10 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     const passed = ci > 0 && (ui > ci || (ui === ci && into)) ? leadOf(b.units[ci]) : [];
     return [...new Set([...here, ...passed].map((x) => addr(x.src!)))];
   }
-  // A book the reader has no place in opens at its first pages, which come with its head: its rest is asked for when
-  // it is opened, not brought with the shelf (eighteen books' words would be megabytes, for books not begun).
-  const restAhead = (b: Book) => !!store.pos[b.id];
+  // A book on the reader's shelves is brought whole; one in the library only as far as its cover (Marcos, 6 Dec:
+  // "books on the library only load the cover, if user taps them that moves them to my library to have the rest
+  // download it"): eighteen books' words would be megabytes, for books not begun.
+  const restAhead = (b: Book) => !inLib(b.id);
   function bringInside(b: Book): Promise<void> {
     const key = edKey(b);
     let p = insides.get(key);
@@ -717,6 +802,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     }
     const b = ed(card.dataset.book ?? "");
     if (!b) return 0;
+    if (inLib(b.id)) return 1; // its cover is all a book in the library brings
     void bringFonts();
     // and what its opening is made of, so that once it is down a tap has nothing to wait on: the pages it passes,
     // painted (`aheadOf`, counted as the parts of them that are done), and the faces its words are set in
@@ -857,8 +943,8 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       else fronts.lay(card);
     }
   }
-  /** The shelf's books come one after another, in the order they lie: My bookshelf and the reader's other
-   *  sections, then the library. With each head its cover's drawing is fetched (`bind`), then its first pages'.
+  /** The shelf's books come one after another, in the order they lie: the bedside, My bookshelf and the reader's
+   *  other sections, then the library. With each head its cover's drawing is fetched (`bind`), then its first pages'.
    *  No more of a book is fetched until it is picked; `warmBook` does the rest. */
   let bringing = false;
   async function bringBooks() {
@@ -866,17 +952,17 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     bringing = true;
     const missed = new Set<string>();
     for (;;) {
-      const id = [...shelves().flatMap((sh) => known(sh.books)), ...libIds()].find((x) => !ed(x) && !missed.has(x));
+      const id = [...(bed() ? [bed()!] : []), ...shelves().flatMap((sh) => known(sh.books)), ...libIds()].find((x) => !ed(x) && !missed.has(x));
       if (!id) break;
       const b = await needHead(id);
       if (!b) missed.add(id);
-      else ahead(b.units.filter((u) => !u.late).flatMap(addrsIn));
+      else if (!inLib(id)) ahead(b.units.filter((u) => !u.late).flatMap(addrsIn));
     }
     bringing = false;
     footNote();
     // every book is in hand, so every drawing's address is known: what else the device keeps is of books and
     // drawings that are no longer these, and goes
-    if (!missed.size && data.keep) onlyOnDevice([...data.shelf.flatMap((x) => Object.values(x.eds).flatMap((e) => [e.head, e.rest])), ...ids.flatMap((id) => (ed(id) ? addrsOf(ed(id)!) : []))]);
+    if (!missed.size && data.keep) onlyOnDevice([addr("launch"), ...data.shelf.flatMap((x) => Object.values(x.eds).flatMap((e) => [e.head, e.rest])), ...ids.flatMap((id) => (ed(id) ? addrsOf(ed(id)!) : []))]);
   }
   // a book that could not be fetched is tried again when the network is back
   const onOnline = () => {
@@ -923,13 +1009,63 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     sec.append(head, shelfEl);
     return sec;
   }
+  // The shelf as covers or as a list (Marcos, 6 Dec: "instead of a book count a 3line icon (lists) that when pressed
+  // it goes 4 squares (current book view), list puts a small cover of the book on the left then to the right in two
+  // lines title autor, progress and number of printed pages"). The key at the top right shows the view a tap gives:
+  // three lines over the covers, four squares over the list, its four marks the same four moving between the two.
+  const listView = () => store.view === "list";
+  function viewKey() {
+    const k = h("button", "lib-view", "<i></i><i></i><i></i><i></i>");
+    k.type = "button";
+    const say = () => k.setAttribute("aria-label", listView() ? t().toGrid : t().toList);
+    say();
+    k.onclick = () => {
+      haptic.select();
+      setView(listView() ? "grid" : "list");
+      say();
+    };
+    return k;
+  }
+  /** Lay the shelf as covers or as a list. Each book is carried from where it was to where it lies, its painted
+   *  face growing or shrinking on the way (the books in depth are put away for it and come back once it is down). */
+  function setView(v: "grid" | "list") {
+    if ((store.view ?? "grid") === v) return;
+    store.view = v;
+    save();
+    const books = [...lib.querySelectorAll<HTMLElement>(".lib-card")];
+    const was = new Map(books.map((c) => [c, c.querySelector<HTMLElement>(".bk")!.getBoundingClientRect()]));
+    lib.classList.add("morph");
+    glide(() => lib.classList.toggle("list", v === "list"));
+    if (stillPlease()) return void lib.classList.remove("morph");
+    // the book itself grows or shrinks from its old size to its new (the card it lies on glides: `glide`)
+    let left = books.length;
+    for (const c of books) {
+      const bk = c.querySelector<HTMLElement>(".bk")!;
+      const a = was.get(c)!;
+      const b = bk.getBoundingClientRect();
+      const s0 = b.width ? a.width / b.width : 1;
+      bk.style.transformOrigin = "0 0";
+      new Spring(1, (k) => {
+        const s = 1 + (s0 - 1) * k;
+        bk.style.scale = Math.abs(s - 1) > 0.001 ? `${s.toFixed(4)}` : "";
+      }).to(0, SPRINGS.lively, () => {
+        bk.style.transformOrigin = "";
+        if (--left === 0) lib.classList.remove("morph");
+      });
+    }
+    if (!books.length) lib.classList.remove("morph");
+  }
   function renderLibrary() {
     const y = lib.scrollTop;
     lib.innerHTML = "";
+    lib.classList.toggle("list", listView());
     const inner = h("div", "lib-in");
     const top = h("div", "lib-top");
-    top.append(h("span", "lib-mark", "Hunny"), h("span", "lib-count", ids.length > 1 ? t().books(ids.length) : ""));
+    top.append(h("span", "lib-mark", "Hunny"), viewKey());
     inner.appendChild(top);
+    // the book being read, alone and larger, over the rest (`bed`)
+    const b0 = bed();
+    inner.appendChild(secOf("bed", t().bed, b0 ? [b0] : [], t().noneBed));
     // one of each book, in the language the books are read in (Marcos, 4 Dec: "Can we have the language as a Aa
     // feature instead of different book"); a book that has no edition in it lies there in the one it has
     shelves().forEach((sh, i) => {
@@ -1003,12 +1139,22 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
           const rest = [...gap.section.querySelectorAll<HTMLElement>(".lib-card")].filter((c) => c !== card);
           gap.section.insertBefore(card, rest[gap.index] ?? null);
         }
+        // the bedside holds one book: one let go there sends the book it finds to the top of My bookshelf
+        if (to.dataset.sec === "bed") {
+          const other = [...to.querySelectorAll<HTMLElement>(".lib-card")].find((c) => c !== card);
+          const mineShelf = lib.querySelector<HTMLElement>('.lib-sec[data-sec="mine"] .lib-shelf');
+          if (other && mineShelf) mineShelf.insertBefore(other, mineShelf.querySelector(".lib-card"));
+        }
         // the order, read off the shelf: the section it was let go in is now as the reader laid it
         const all = shelves();
         for (const sec of lib.querySelectorAll<HTMLElement>(".lib-sec")) {
           const books = [...sec.querySelectorAll<HTMLElement>(".lib-card")].map((c) => c.dataset.book!);
           sec.querySelector(".lib-shelf")!.classList.toggle("none", !books.length);
           const key = sec.dataset.sec!;
+          if (key === "bed") {
+            store.bed = books[0];
+            continue;
+          }
           if (key === "lib") {
             if (sec === to) store.lib = books;
             continue;
@@ -1025,6 +1171,9 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
           }
         }
         save();
+        // a book carried out of the library onto a shelf of the reader's is brought whole now
+        const b = ed(id);
+        if (b && !inLib(id)) void bringInside(b).then(aheadSoon);
       },
     }),
   );
@@ -1084,10 +1233,20 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   let blockEls: HTMLElement[] = [];
 
   // ---------- screens: library ⇄ reader ----------
+  // The book comes in from the right over the shelf, which draws back a little under it; opened from the list it
+  // comes up from below like a card, the shelf staying put (Marcos, 6 Dec: "Opening animation simply bring the book
+  // from below the ui like a card, no fancy animation besides the usual springy"). Either way back is the same
+  // spring; a swipe back from the left edge turns it to the side (the two meet at 0, where the book is the screen).
+  let readAxis: "x" | "y" = "x";
   const readX = new Spring(1, (x) => {
-    const w = W();
-    read.style.transform = `translate3d(${x * w}px,0,0)`;
-    lib.style.transform = `translate3d(${(x - 1) * w * 0.28}px,0,0)`;
+    if (readAxis === "y") {
+      read.style.transform = `translate3d(0,${x * frame.clientHeight}px,0)`;
+      lib.style.transform = "";
+    } else {
+      const w = W();
+      read.style.transform = `translate3d(${x * w}px,0,0)`;
+      lib.style.transform = `translate3d(${(x - 1) * w * 0.28}px,0,0)`;
+    }
     shade.style.opacity = `${(1 - x) * 0.28}`;
     read.style.visibility = x >= 0.999 ? "hidden" : "visible";
   });
@@ -1122,8 +1281,11 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     warmBook(book, u);
     if (!keep) haptic.select();
     let wait = 320;
-    // the book opening, as long as it takes to come to the place (the sheets it passes on the way)
-    const ms = instant || !from || stillPlease() ? 0 : openCover(from, u, at);
+    // from the list it comes up from below; from the covers, the book opening, as long as it takes to come to the
+    // place (the sheets it passes on the way)
+    readAxis = from && listView() && !instant ? "y" : "x";
+    readX.jump(readX.x);
+    const ms = instant || !from || stillPlease() || readAxis === "y" ? 0 : openCover(from, u, at);
     if (instant) {
       readX.jump(0);
       tidyShelf();
@@ -1633,7 +1795,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       book = null;
       aheadSoon();
     };
-    const cardEl = !slide && id && !stillPlease() ? lib.querySelector<HTMLElement>(`.lib-card[data-book="${id}"]`) : null;
+    const cardEl = !slide && id && !stillPlease() && !listView() ? lib.querySelector<HTMLElement>(`.lib-card[data-book="${id}"]`) : null;
     if (cardEl && closeCover(cardEl, gone)) return;
     readX.to(1, { ...SPRINGS.settle, velocity }, gone);
   }
@@ -1643,7 +1805,10 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     if (b.k === "img") {
       const f = h("figure", `ill${head ? " head" : ""}${b.map ? " map" : ""}`);
       const maxW = b.map ? 2000 : Math.round((b.w ?? 400) / 1.35);
-      f.innerHTML = `<div class="box" style="aspect-ratio:${b.w}/${b.h};width:min(100%,${maxW}px)"><span class="ink" data-src="${addr(b.src!)}"></span></div>`;
+      // every drawing but a map is held to one height (--ill-h), so a tall one sits as large as a wide one and the
+      // chapter's first lines still show beside it (Marcos, 6 Dec: the cub's drawing was too tall)
+      const tall = b.map ? "" : `,calc(var(--ill-h) * ${b.w} / ${b.h})`;
+      f.innerHTML = `<div class="box" style="aspect-ratio:${b.w}/${b.h};width:min(100%,${maxW}px${tall})"><span class="ink" data-src="${addr(b.src!)}"></span></div>`;
       drawInks(f);
       f.dataset.w = `${b.w}`;
       f.dataset.h = `${b.h}`;
@@ -2544,7 +2709,6 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   // The printed page is where this place would fall in a printed copy set as the 1926 Winnie-the-Pooh was: its
   // 158 pages hold about 148 words each, drawings and all, so the number does not move with the type's size. The
   // front pages are numbered in roman, as a book's are.
-  const WPP = 148;
   const DEF_WPM = 230; // until this reader's own speed is known
   const ROMAN = ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii"];
   function printedOf(u: Unit, p: number): string {
@@ -2644,6 +2808,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   let gaugeOpen = false;
   let gaugeHeld = false; // a finger is opening it: its width is the finger's, not a spring's
   let gaugeT = 0;
+  let ggOut = 0; // the box's edge following the words out
   let ggTipOn = false;
   let ggFull = 0; // the box's words at their full width
   let ggPush = 0; // how far the box, fully open, reaches into the column
@@ -2704,12 +2869,33 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       flat = false;
       return fillGauge(!was);
     }
-    for (const f of [fPage, fLeft, fTip]) f.clear();
-    gw.to(0, SPRINGS.snappy, () => {
-      for (const f of [fPage, fLeft, fTip]) f.wipe();
-      flat = false;
-      paintAside();
-    });
+    // The words flap out as they came in, played backwards: a sweep from the left, each letter turning through one
+    // or two on its way to blank, and the box's edge follows the last letter still showing back to the right.
+    const boards = [fPage, fLeft, fTip];
+    let x0 = Infinity; // the words' left edge, across the three lines
+    const range = document.createRange();
+    for (const el of [ggPage, ggLeft, ggTip]) {
+      if (!el.textContent) continue;
+      range.selectNodeContents(el);
+      x0 = Math.min(x0, range.getBoundingClientRect().left);
+    }
+    for (const f of boards) f.clear((c) => (Number.isFinite(x0) ? (c.getBoundingClientRect().left - x0) * 1.7 : 0));
+    const shut = () =>
+      gw.to(0, SPRINGS.snappy, () => {
+        for (const f of boards) f.wipe();
+        flat = false;
+        paintAside();
+      });
+    cancelAnimationFrame(ggOut);
+    const follow = () => {
+      ggOut = 0;
+      if (gaugeOpen) return;
+      const x = Math.min(...boards.map((f) => f.leftmost()));
+      if (!Number.isFinite(x)) return shut();
+      gw.to(Math.max(0, ggIn.offsetLeft + ggIn.offsetWidth - x + 2), SPRINGS.lively);
+      ggOut = requestAnimationFrame(follow);
+    };
+    follow();
   }
   /** A sheet is about to cover the column: it goes to where it rests at once, under the sheet, and the box shuts. */
   function lieFlat() {
@@ -3235,6 +3421,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       }
       if (lock !== "x") return;
       tr.add(e.clientX, 0);
+      readAxis = "x"; // (a book that came up from the list goes back to the side under the finger)
       readX.jump(Math.max(0, dx) / W());
     });
     const up = (e: PointerEvent) => {
@@ -5098,10 +5285,46 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   cleanups.push(() => grainUrl && URL.revokeObjectURL(grainUrl));
   renderLibrary();
   const last = store.open && langOf(store.open) ? store.open : "";
+  // ---------- the app grows from its icon ----------
+  // Marcos, 6 Dec: "could we make the webapp grow from the hunny icon? First be all hunny and then bring the
+  // bookshelf on hard start, or the book itself if it's already opened." On a hard start the frame holds the icon at
+  // the size it has on a home screen, in the middle of the black; it grows to fill the frame, all honey, and then
+  // what the app opens on (the shelf, or the book left open, once it is had) comes up over it from below, on a
+  // spring. The honey is the icon's own picture (img/launch.webp), its colour under it until it is in.
+  let launched = () => {};
+  if (!stillPlease()) {
+    const launch = h("div", "hb-launch", "<i></i>");
+    const face = launch.firstElementChild as HTMLElement;
+    face.style.backgroundImage = `url("${addr("launch")}")`;
+    frame.insertBefore(launch, frame.firstChild);
+    const movers = [lib, read, dock];
+    const up = new Spring(1, (y) => {
+      for (const el of movers) el.style.translate = y > 0.0005 ? `0 ${(y * frame.clientHeight).toFixed(1)}px` : "";
+    });
+    up.jump(1);
+    const ICON = 60; // a home screen's icon, and its corner
+    const R0 = 13.4;
+    const R1 = parseFloat(getComputedStyle(root).getPropertyValue("--frame-r")) || 28;
+    const grow = new Spring(0, (k) => {
+      face.style.width = `${ICON + (frame.clientWidth - ICON) * k}px`;
+      face.style.height = `${ICON + (frame.clientHeight - ICON) * k}px`;
+      face.style.borderRadius = `${R0 + (R1 - R0) * k}px`;
+    });
+    grow.jump(0);
+    const grown = new Promise<void>((done) => window.setTimeout(() => grow.to(1, SPRINGS.lively, done), 120));
+    const ready = new Promise<void>((done) => (launched = done));
+    void Promise.all([grown, ready]).then(() =>
+      up.to(0, SPRINGS.settle, () => {
+        launch.remove();
+        for (const el of movers) el.style.translate = "";
+      }),
+    );
+  }
   if (!last) {
     readX.jump(1);
     atShelf(true);
     void bringBooks();
+    launched();
   } else {
     // The book that was open comes back open. Its head is fetched first, ahead of the shelf's, and its rest too
     // when the place kept in it is past its first pages; until then the screen is the page's own paper, bare, so
@@ -5115,6 +5338,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       done = true;
       clearTimeout(bootT);
       root.classList.remove("boot");
+      launched();
       if (b) openBook(last, true);
       else {
         atShelf(true);
@@ -5152,7 +5376,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       import("./book3d")
         .then((m) => {
           if (deepGone) return;
-          deep = m.shelf3d({ frame, scroller: lib, fronts, bench: !!data.bench, start: data.start, can: () => shelf && !paneId && !opening && !logOpen, shown: deepShown, lost: noDeep, inside });
+          deep = m.shelf3d({ frame, scroller: lib, fronts, bench: !!data.bench, start: data.start, can: () => shelf && !paneId && !opening && !logOpen && !listView(), shown: deepShown, lost: noDeep, inside });
           if (!deep) noDepth();
           else deep.prime(likelyCard());
         })

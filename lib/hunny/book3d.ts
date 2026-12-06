@@ -87,6 +87,10 @@ export type Shelf3D = {
   /** The labs' replay: lay this card's book back in calf and into the line of arrivals, to arrive again no sooner
    *  than `wait` ms from now. Says whether it could (only a book drawn in depth). */
   again(card: HTMLElement, wait: number): boolean;
+  /** This card's book has been taken from the library and the rest of it is coming: it arrives again in its own
+   *  cloth, the cover as it is, only the line of light passing over it, held as its inside comes in. Says whether
+   *  it could (only a book drawn in depth). */
+  fetch(card: HTMLElement): boolean;
   /** Nothing is moving on the shelf in depth: no book arriving, turning or on the turntable (reader.ts makes the
    *  opening's pages ahead then). */
   calm(): boolean;
@@ -600,6 +604,7 @@ type Book = {
   crossed: boolean; // in its arrival, its cloth has begun to cross over the calf
   lying: boolean; // it lies on the shelf in calf, drawn in depth, until it arrives: the placeholder is this book
   queued: boolean; // it is in line to arrive (`lineUp`)
+  fetch: boolean; // its arrival is a fetch: its cover stays as it is, the line of light passes over it (`fetch`)
   readyAt: number; // when its card began to show it in depth
   notBefore: number; // it arrives no sooner than this (eva02's replay)
   crossDur: number; // ms the cloth takes to cross over
@@ -856,6 +861,7 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
       crossed: false,
       lying: false,
       queued: false,
+      fetch: false,
       readyAt: 0,
       notBefore: 0,
       crossDur: 700,
@@ -893,10 +899,11 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
     b.flyAt = -1;
     b.pages.material = [leaves, leaves, b.cloth, leaves, paper!, paper!];
   }
-  /** Wear a binding: at once, or crossing over to it (the book has arrived: the calf to its cloth, as cover.ts). */
-  function wear(b: Book, to: Bind, cross: boolean, bloom = false) {
+  /** Wear a binding: at once, or crossing over to it (the book has arrived: the calf to its cloth, as cover.ts).
+   *  `again`: cross over to the binding it wears already (a fetch: only the bloom's line of light shows). */
+  function wear(b: Book, to: Bind, cross: boolean, bloom = false, again = false) {
     const from = b.bind;
-    b.was = cross && from && from.key !== to.key ? from : null;
+    b.was = cross && from && (from.key !== to.key || again) ? from : null;
     b.bind = to;
     b.crossAt = b.was && !quiet() ? performance.now() : 0;
     b.crossDur = bloom ? 1000 : 700;
@@ -1094,7 +1101,7 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
         // its cloth blooms through the calf as it begins to wiggle, and its stamping comes up as the wiggle dies
         if (t >= ARRIVE.cross && !b.crossed && b.info) {
           b.crossed = true;
-          wear(b, bindOf(b.info), true, true);
+          wear(b, bindOf(b.info), true, true, b.fetch);
         }
         if (t >= ARRIVE.stamp && b.stampUp === 0 && !b.dipAt) {
           b.arrive = true;
@@ -1103,6 +1110,7 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
         }
         if (t >= ARRIVE.all) {
           b.arriveAt = 0;
+          b.fetch = false;
           if (likely(b)) fineSoon(b);
           relay();
           // and the next in line lifts
@@ -1519,6 +1527,7 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
   }
   /** Lay a book on the shelf in calf, nothing stamped, to wait for its arrival (or lay it back, to arrive again). */
   function layDown(b: Book, i: CoverInfo) {
+    b.fetch = false;
     wear(b, bindOf(i.calf()), false);
     b.stampUp = 0;
     b.dipAt = 0;
@@ -1532,10 +1541,11 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
   }
   /** Begin a book's arrival: it lies in calf, nothing stamped, and its cloth and stamping come in `arrival`. */
   function arriveIn(b: Book, i: CoverInfo, at: number) {
-    wear(b, bindOf(i.calf()), false);
-    b.stampUp = 0;
+    // fetched, it keeps its cloth and its stamping: only the line passes
+    wear(b, bindOf(b.fetch ? i : i.calf()), false);
+    b.stampUp = b.fetch ? 1 : 0;
     b.dipAt = 0;
-    b.arrive = false;
+    b.arrive = b.fetch;
     b.crossed = false;
     b.lying = false;
     b.arriveAt = at;
@@ -1553,6 +1563,7 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
     if (k >= 0) lineUp.splice(k, 1);
     b.queued = false;
     b.lying = false;
+    b.fetch = false;
     b.arriveAt = 0;
     b.arrive = false;
     b.crossed = true;
@@ -2306,6 +2317,15 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
         // its bloom and its stamping run on its clock while it arrives: hovering, they are as slow as it is
         if ((b.crossAt || b.dipAt) && !(mine && b.arriveAt)) return false;
       }
+      return true;
+    },
+    fetch(card) {
+      const b = bookOf(card);
+      if (!b || !b.ready || !b.info || lost || dead || b.away || quiet() || b.arriveAt || b.lying) return false;
+      b.fetch = true;
+      b.lying = true;
+      b.notBefore = 0;
+      due(b);
       return true;
     },
     again(card, wait) {
