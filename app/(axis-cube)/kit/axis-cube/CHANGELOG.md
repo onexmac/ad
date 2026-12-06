@@ -117,7 +117,7 @@ Asked by Marcos, 5 Dec: "First-timers too" (his pick, asked whether a first visi
 
 - **Who gets it.** Everyone, the first time they open a version they haven't had What's New for. A first visit used to get none; now it gets the highlights of the last 1.0.0, the same eight a player back from long ago gets, from The Bee (2.6.5) to Super Pro 2x Dots (3.5.5). Back within the last 0.5.0, it's still the highlights since the last visit.
 - **The rest is as it was.** The card comes about a second after the room is up, once nothing is in hand and nothing is over the room, quietly, and closes the way every card does. A version with nothing new on the list shows no card.
-- **Tested in a browser.** A fresh visit (nothing kept) shows the eight highlights under "The biggest things lately:". After OK, a reload shows nothing. No errors. (#PR)
+- **Tested in a browser.** A fresh visit (nothing kept) shows the eight highlights under "The biggest things lately:". After OK, a reload shows nothing. No errors. ([#425](https://github.com/onexmac/ad/pull/425))
 
 ## 3.5.9 · 2026-12-05 19:44
 
