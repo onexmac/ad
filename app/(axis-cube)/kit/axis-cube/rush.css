@@ -50,6 +50,12 @@
   --rush-dot: #ff3a6a; --rush-wine: #3a0a1a;
   /* the dark over the room behind a card */
   --rush-veil: rgba(0, 0, 0, 0.74);
+  /* the loop's end screen (rush-loop.js), cyberpunk: near black with a field of dots, neon red frames, the hologram
+     yellow at the front to dark red at the back, teal for its wall, its rings and the call */
+  --rush-cy-bg: #0b0810; --rush-cy-dot: #2c1424; --rush-cy-panel: #140a12; --rush-cy-ink: #07050a;
+  --rush-cy-red: #ff3d5a; --rush-cy-red-2: #7a1428; --rush-cy-deep: #3a0612;
+  --rush-cy-orange: #ff7a2e; --rush-cy-amber: #ffb02e; --rush-cy-yellow: #ffe95a;
+  --rush-cy-teal: #22e6c4; --rush-cy-teal-2: #0e6a5c; --rush-cy-text: #ffe8dc;
   /* the loop's sign (ADVANCE RE-ROLL!): a roadside motel's neons, each box its own tube on the same dark */
   --rush-neon-pink: #ff4fa0; --rush-neon-lime: #8dff3a; --rush-neon-orange: #ff9a1f; --rush-neon-cyan: #4ff0ff;
   --rush-neon-panel: rgba(8, 4, 14, 0.94);
@@ -535,6 +541,10 @@
 /* the badge's canvas (rush-badge.js): the whole card in pixels of two points */
 .rush-badge-at { position: absolute; inset: 0; }
 .rush-badge { position: absolute; left: 0; top: 0; image-rendering: pixelated; }
+/* the loop's end screen (rush-loop.js) takes the whole frame: the HUD's panels and the dots under it go while it is up
+   (Marcos, 6 Dec: "A bug continue at the bottom": the dots showed through the dark under the card) */
+.rush-root.rush-looping .rush-hud { opacity: 0; transition: opacity 0.2s; }
+.axis.axis:has(.rush-looping) .pad { opacity: 0; pointer-events: none; transition: opacity 0.2s; }
 .rush-nb.rush-lit { animation: rush-buzz-on 0.45s steps(1, end) both; }
 .rush-nb.rush-tired { animation: rush-tired 2.2s steps(1, end) infinite; }
 @keyframes rush-buzz-on { 0% { filter: grayscale(1) brightness(0.32); } 17% { filter: none; } 34% { filter: grayscale(1) brightness(0.32); } 50% { filter: brightness(1.6); } 67%, 100% { filter: none; } }
