@@ -90,6 +90,9 @@ export type Shelf3D = {
   /** Nothing is moving on the shelf in depth: no book arriving, turning or on the turntable (reader.ts makes the
    *  opening's pages ahead then). */
   calm(): boolean;
+  /** Nothing on the shelf is moving but this card's book, hovering as it waits on its inside, or lying in calf
+   *  (reader.ts makes the opening's pages ahead then, while they are what it waits on). */
+  still(card: HTMLElement): boolean;
   /** eva01's bench: the drawing surface as asked for and as the browser gave it, and the density drawn at. */
   stats(): string;
   drop(): void;
@@ -569,6 +572,8 @@ type Book = {
   arriveAt: number; // when it began to arrive (shelf.ts time), 0 when it is not arriving: see `arrival`
   arriveT: number; // how far into its arrival it is, ms: as far as the time since `arriveAt`, or as its inside allows
   arriveLast: number; // when that was last moved on
+  arriveV: number; // how fast its clock runs, of time's (`onward`)
+  arriveP: number; // the most of its inside it has seen in hand in this arrival: what it goes by never goes back
   holdK: number; // 0 to 1: how far it has settled into waiting for its inside (its soft sway while it hovers)
   crossed: boolean; // in its arrival, its cloth has begun to cross over the calf
   lying: boolean; // it lies on the shelf in calf, drawn in depth, until it arrives: the placeholder is this book
@@ -820,6 +825,8 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
       arriveAt: 0,
       arriveT: 0,
       arriveLast: 0,
+      arriveV: 0,
+      arriveP: 0,
       holdK: 0,
       crossed: false,
       lying: false,
@@ -1427,8 +1434,18 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
   // comes in (`o.inside`: the rest of its words, the drawings of the place it opens at), never faster than time and
   // never back; all of it in, it plays on to the end. Held, it hovers, swaying softly, its cloth as far through the
   // calf as its inside is in; with everything already in hand it arrives in one go.
-  const FREE = 600; // ms of the arrival that need nothing: it lifts, begins to wiggle, and its cloth shows as a ring
-  const HOLD = 0.75 * ARRIVE.all; // where it is with all of its inside in hand but the last of it: up, before it comes down
+  //
+  // Marcos, 6 Dec: "have the magical reveal ease in, instead of stopping for the missing load, so it looks like it's
+  // always revealing if it gets closer to reaching a threshold, also it should start slower so it doesn't happen
+  // that often". So the clock never stops at the mark its inside sets: it slows as it nears it, the nearer the
+  // slower, and picks up again, smoothly, as more comes in. And it starts at under half speed, the lift and the
+  // first of the bloom taking longer, which gives its inside that much more time to be in before the mark is near.
+  const FREE = 1000; // ms of its clock that need nothing: it lifts, wiggles, its cloth is well through the calf
+  const HOLD = 0.75 * ARRIVE.all; // the mark with all of its inside in hand but the last of it: up, before it comes down
+  const NEAR = 550; // ms of clock short of the mark where it begins to slow: below it, the nearer, the slower
+  const START = 0.45; // its clock's speed as it begins, of time's
+  const RAMP = 1400; // ms over which it comes up to time's speed
+  const LONGEST = 9000; // ms: held this long, it arrives anyway; what is still missing is asked for when it is opened
   const SOFT = 0.4; // the wiggle while it hovers waiting, of its full
   const WIG = 2.3; // the wiggle's rocks a second: a rock, not a shiver
   const DOWN = 1.48; // s: where it begins to come down
@@ -1438,13 +1455,21 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
     if (now < b.arriveAt) return now - b.arriveAt;
     const dt = Math.min(100, now - (b.arriveLast || b.arriveAt));
     b.arriveLast = now;
-    const p = b.card && o.inside ? clamp(o.inside(b.card), 0, 1) : 1;
+    const e = now - b.arriveAt;
+    const p = (b.arriveP = Math.max(b.arriveP, e > LONGEST || !b.card || !o.inside ? 1 : clamp(o.inside(b.card), 0, 1)));
     const lim = p >= 1 ? Infinity : FREE + (HOLD - FREE) * p;
-    b.arriveT = Math.max(b.arriveT, Math.min(b.arriveT + dt, lim));
-    const held = p < 1 && b.arriveT >= lim - 1;
-    b.holdK += ((held ? 1 : 0) - b.holdK) * (1 - Math.exp(-dt / 220));
+    // slower near the mark, as the square of how near: it creeps on, and comes ever closer without reaching it
+    const near = lim === Infinity ? 1 : clamp((lim - b.arriveT) / NEAR, 0, 1) ** 2;
+    const want = (START + (1 - START) * smooth(e / RAMP)) * near;
+    // its speed follows on a short spring, so it neither stops nor sets off at once
+    b.arriveV += (want - b.arriveV) * (1 - Math.exp(-dt / 200));
+    b.arriveT = Math.max(b.arriveT, Math.min(b.arriveT + b.arriveV * dt, lim - 0.5));
+    b.holdK += ((p < 1 ? 1 - near : 0) - b.holdK) * (1 - Math.exp(-dt / 220));
+    if (o.bench && b.card) b.card.dataset.arr = `${Math.round(b.arriveT)} ${b.arriveV.toFixed(2)} ${p.toFixed(2)}`;
     return b.arriveT;
   }
+  /** It is hovering, waiting on its inside: what costs a frame may be done now (reader.ts makes its pages then). */
+  const hovering = (b: Book) => !!b.arriveAt && b.holdK > 0.5;
   /** Out a little past 1 and back: the lift's spring. */
   const lift = (x: number) => (x >= 1 ? 1 : 1 + 2.1 * (x - 1) ** 3 + 1.1 * (x - 1) ** 2);
   /** Where an arriving book is in its lift and its wiggle, `now`: degrees about the view and about its upright,
@@ -1490,6 +1515,8 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
     b.arriveAt = at;
     b.arriveT = 0;
     b.arriveLast = 0;
+    b.arriveV = START;
+    b.arriveP = 0;
     b.holdK = 0;
     need(b);
   }
@@ -1534,6 +1561,9 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
     }
     if (!b || !b.info || !b.card) return;
     const now = performance.now();
+    // what its opening needs of the 3D shelf is made now, while it lies still and nothing else moves: the frame
+    // that costs is not one of its arrival's, and once it is down nothing is left to make (`fine`)
+    fine(b);
     // and not before its depth has faded in over the painted one (hunny.css: .b3 fades in over .35 s)
     arriveIn(b, b.info, Math.max(now + 60, nextAt, b.readyAt + 380, b.notBefore));
     // what is under the book (its name, your place) comes up with it (reader.ts lets a due book out)
@@ -1968,7 +1998,9 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
   // At the start the pose is the shelf's own, so the book on its card and the one in flight are the same pixels.
   // ---------- ready to open ----------
   // Marcos, 5 Dec: "Once it loads everything has to be smooth and crystal clear." What a book's opening needs that
-  // the shelf does not is made once the book is in, in an idle moment after its arrival, never on the tap: its
+  // the shelf does not is made just before it arrives, as it lies still (`pump`; and again, if it has to be, in an
+  // idle moment after), never on the tap (Marcos, 6 Dec: "everything that needs to load smooth and sharp should
+  // happen at the reveal so the user once it downloads the book it feels snappy"): its
   // lining as fine as the page it grows to (on the shelf it is never seen), and the drawing surface as large as the
   // flight's (it is grown to it once, which costs the frame it happens in).
   const fineT = new Map<Book, number>();
@@ -2186,6 +2218,17 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
     calm() {
       if (table) return false;
       for (const b of books.values()) if (b.arriveAt || b.queued || b.crossAt || b.dipAt || b.away || b.ys.moving || b.ps.moving) return false;
+      return true;
+    },
+    still(card) {
+      if (table) return false;
+      for (const b of books.values()) {
+        const mine = b.card === card;
+        if (b.arriveAt && !(mine && hovering(b))) return false;
+        if (b.away || b.ys.moving || b.ps.moving) return false;
+        // its bloom and its stamping run on its clock while it arrives: hovering, they are as slow as it is
+        if ((b.crossAt || b.dipAt) && !(mine && b.arriveAt)) return false;
+      }
       return true;
     },
     again(card, wait) {

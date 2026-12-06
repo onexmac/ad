@@ -83,6 +83,10 @@ export class Faces {
   get count() {
     return this.masters.length;
   }
+  /** How many are painted (in order: made ahead, the first `painted`). */
+  get painted() {
+    return this.next;
+  }
   canvas(i: number): HTMLCanvasElement | null {
     return this.cvs[i] ?? null;
   }

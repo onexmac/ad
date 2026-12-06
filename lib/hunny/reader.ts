@@ -699,14 +699,38 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     }
     const b = ed(card.dataset.book ?? "");
     if (!b) return 0;
-    const got = [!partial(b) || restMissed.has(edKey(b)), ...innerAddrs(b).map((a) => !!inHand(a))];
-    return got.filter(Boolean).length / got.length;
+    void bringFonts();
+    // and what its opening is made of, so that once it is down a tap has nothing to wait on: the pages it passes,
+    // painted (`aheadOf`, counted as the parts of them that are done), and the faces its words are set in
+    const got = [!partial(b) || restMissed.has(edKey(b)), ...innerAddrs(b).map((a) => !!inHand(a)), fontsIn];
+    return (got.filter(Boolean).length + aheadOf(b)) / (got.length + 1);
   }
-  /** Once this card's book's inside is in hand (at once if it is, or the book is not). */
+  /** Once this card's book's inside is in hand, its pages made ahead and its faces in (at once if they are, or the
+   *  book is not). */
   function afterInside(card: HTMLElement, go: () => void) {
     const b = ed(card.dataset.book ?? "");
     if (!b) return go();
-    void bringInside(b).then(go);
+    const t0 = performance.now();
+    const made = () => (aheadOf(b) >= 1 || performance.now() - t0 > 9000 ? go() : void window.setTimeout(made, 120));
+    void Promise.all([bringInside(b), bringFonts()]).then(made);
+  }
+  // Marcos, 6 Dec: "everything that needs to load smooth and sharp should happen at the reveal". The reading faces
+  // come from Google's fonts and each is fetched the first time words are set in it, which on the shelf is never:
+  // the first page opened would be laid out in a stand-in and laid out again when its face came. They are asked for
+  // as the first book arrives, the one being read in and the titles' (`--display`), and the arrival waits on them.
+  let fontsIn = false;
+  let fontsAsked: Promise<void> | null = null;
+  function bringFonts(): Promise<void> {
+    if (!fontsAsked) {
+      const css = getComputedStyle(root);
+      const face = css.getPropertyValue("--face").trim() || '"Newsreader"';
+      const display = css.getPropertyValue("--display").trim() || '"Bodoni Moda"';
+      const want = [`400 19px ${face}`, `italic 400 19px ${face}`, `600 19px ${face}`, `400 40px ${display}`];
+      fontsAsked = Promise.all(want.map((f) => document.fonts?.load(f).catch(() => []))).then(() => {
+        fontsIn = true;
+      });
+    }
+    return fontsAsked;
   }
   // ---------- a book arrives whole ----------
   // Marcos, 5 Dec: "Book placeholder stays until the book fully loads, right now the cover looks pixelated. Once it
@@ -1443,8 +1467,28 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   // carries them, and nothing is laid out or painted while the book is in flight. For one book, the one likeliest to
   // be opened (the first on the shelf read past its start), once its inside is in; made again when what they would
   // show changes (the place, the settings, the screen), and taken by the opening only if they are still that.
-  type Ahead = { key: string; pass: Pass; faces: Faces; tries: number; waits: number };
+  type Ahead = { key: string; id: string; pass: Pass; faces: Faces; tries: number; waits: number };
   let primed: Ahead | null = null;
+  // Marcos, 6 Dec: "everything that needs to load smooth and sharp should happen at the reveal so the user once it
+  // downloads the book it feels snappy". They are made while it arrives, as it hovers waiting on them (book3d.ts
+  // `still`: nothing else is moving, and it hardly is), and its arrival waits on them (`inside`).
+  const aheadNone = new Set<string>(); // books whose opening has nothing to make ahead, or it could not be made: not waited on
+  /** The card of the book whose opening is made ahead: the first on the shelf read past its start. */
+  const aheadCard = () =>
+    [...lib.querySelectorAll<HTMLElement>(".lib-card[data-book]")].find((c) => {
+      const b = ed(c.dataset.book!);
+      return !!b && placeOf(b).u !== b.units[0];
+    });
+  /** How far this book's opening is made ahead, 0 to 1 (1: it is not the one made ahead, or has nothing to make). */
+  function aheadOf(b: Book): number {
+    if (aheadNone.has(b.id) || aheadCard()?.dataset.book !== b.id) return 1;
+    const a = primed;
+    if (!a || a.id !== b.id) return 0;
+    return a.faces.done ? 1 : a.faces.painted / Math.max(1, a.faces.count);
+  }
+  /** Work that costs a frame may be done now for this card's book: nothing on the shelf is moving but it, waiting. */
+  const stillFor = (card: HTMLElement | undefined) =>
+    deep ? !!card && deep.still(card) : !lib.querySelector(".lib-card.struck");
   let soonT = 0;
   const later = (f: () => void) => {
     const idle = (window as Window & { requestIdleCallback?: (f: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
@@ -1472,15 +1516,14 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   }
   function makeAhead() {
     if (!shelf || opening || paneId || stillPlease()) return;
-    const card = [...lib.querySelectorAll<HTMLElement>(".lib-card[data-book]")].find((c) => {
-      const b = ed(c.dataset.book!);
-      return !!b && placeOf(b).u !== b.units[0];
-    });
+    const card = aheadCard();
     const b = card ? ed(card.dataset.book!) : null;
     if (!b) return dropAhead();
     const { u, at } = placeOf(b);
     const key = aheadKey(b, u, at);
     if (primed?.key !== key) {
+      // its columns are laid out as they are made: not while anything moves but it, waiting (again in a while)
+      if (!stillFor(card)) return void later(makeAhead);
       dropAhead();
       // built as the opening builds them, as though the book were open (`book`, its accent), and given back
       const was = book;
@@ -1490,22 +1533,24 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
         root.dataset.cloth = b.cover.cloth;
         const accent = getComputedStyle(root).getPropertyValue("--accent").trim();
         const pass = passing(u, at);
-        if (!pass.masters.length) return;
+        if (!pass.masters.length) return void aheadNone.add(b.id);
+        aheadNone.delete(b.id);
         const bg = getComputedStyle(read).backgroundColor;
-        primed = { key, pass, tries: 0, waits: 0, faces: new Faces(frame, read.style.getPropertyValue("--page-h"), pass.masters, { bg, grain, foot: PAD_B }, false, accent) };
+        primed = { key, id: b.id, pass, tries: 0, waits: 0, faces: new Faces(frame, read.style.getPropertyValue("--page-h"), pass.masters, { bg, grain, foot: PAD_B }, false, accent) };
       } finally {
         book = was;
         if (cloth === undefined) delete root.dataset.cloth;
         else root.dataset.cloth = cloth;
       }
     }
-    // a page an idle moment, and none while a book on the shelf is moving (arriving, turning): one whose drawings
-    // will not come is painted without them after a while
+    // a page an idle moment, and none while a book on the shelf is moving (arriving, turning) unless it is this one
+    // hovering as it waits on them: one whose drawings will not come is painted without them after a while
     const a = primed!;
     const step = () => {
       if (primed !== a || a.faces.done || opening || !shelf) return;
-      if ((deep && !deep.calm()) || lib.querySelector(".lib-card.due")) {
-        if (++a.waits < 300) later(step);
+      if (!stillFor(card)) {
+        if (++a.waits < 600) later(step);
+        else aheadNone.add(a.id);
         return;
       }
       if (a.faces.ahead(++a.tries > 40)) later(step);
