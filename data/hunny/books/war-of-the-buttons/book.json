@@ -26,6 +26,25 @@
       },
       "source": "Translated for this app from the French text of the 1912 edition (Project Gutenberg #56646), block for block.",
       "rights": "Ours: a new translation of a public-domain text (Pergaud died in 1915)."
+    },
+    "es": {
+      "title": "La guerra de los botones",
+      "subtitle": "Novela de mis doce años",
+      "place": "París",
+      "titles": {
+        "LIBRO PRIMERO — LA GUERRA": "Libro primero — La guerra",
+        "LIBRO SEGUNDO — ¡DINERO!": "Libro segundo — ¡Dinero!",
+        "LIBRO TERCERO — LA CABAÑA": "Libro tercero — La cabaña"
+      },
+      "note": "Traducida del francés de Louis Pergaud, 1912.",
+      "dedication": {
+        "to": "A mi amigo",
+        "lines": [
+          "Edmond Rocher"
+        ]
+      },
+      "source": "Translated for this app from the French text of the 1912 edition (Project Gutenberg #56646), block for block.",
+      "rights": "Ours: a new translation of a public-domain text (Pergaud died in 1915)."
     }
   }
 }
