@@ -415,58 +415,60 @@ html.updatr-snap.updatr-snap-off {
 }
 
 /* ============================================================
- * eva00 · noir: heavy condensed capitals and flat blocks.
+ * eva00 · noir: heavy condensed capitals and flat blocks. eva01 · hyperion
+ * speaks in the same voice, so the pages every look shares (Watching, the
+ * archive, the colophon) and the article are set the same in both.
  * ============================================================ */
-[data-theme="noir"] {
+:is([data-theme="noir"], [data-theme="hyperion"]) {
   --font-display: var(--font-anton);
 }
-[data-theme="noir"] :is(.u-mast, .u-h, .u-title, .u-sub, .u-num, .u-statement, .u-fig, .u-card) {
+:is([data-theme="noir"], [data-theme="hyperion"]) :is(.u-mast, .u-h, .u-title, .u-sub, .u-num, .u-statement, .u-fig, .u-card) {
   font-family: var(--font-display), Impact, sans-serif;
   font-weight: 400;
   letter-spacing: 0;
   text-transform: uppercase;
 }
-[data-theme="noir"] .u-mast {
+:is([data-theme="noir"], [data-theme="hyperion"]) .u-mast {
   font-size: min(31.5vw, 164px);
   line-height: 0.8;
 }
-[data-theme="noir"] .u-h {
+:is([data-theme="noir"], [data-theme="hyperion"]) .u-h {
   font-size: 64px;
   line-height: 0.86;
 }
-[data-theme="noir"] .u-title {
+:is([data-theme="noir"], [data-theme="hyperion"]) .u-title {
   font-size: 44px;
   line-height: 0.92;
 }
-[data-theme="noir"] .u-sub {
+:is([data-theme="noir"], [data-theme="hyperion"]) .u-sub {
   font-size: 28px;
   line-height: 0.96;
 }
-[data-theme="noir"] .u-statement {
+:is([data-theme="noir"], [data-theme="hyperion"]) .u-statement {
   font-size: 56px;
   line-height: 0.9;
 }
-[data-theme="noir"] .u-fig {
+:is([data-theme="noir"], [data-theme="hyperion"]) .u-fig {
   font-size: 34px;
 }
-[data-theme="noir"] .u-card {
+:is([data-theme="noir"], [data-theme="hyperion"]) .u-card {
   font-size: 32px;
   line-height: 0.92;
 }
-[data-theme="noir"] .u-num-xl {
+:is([data-theme="noir"], [data-theme="hyperion"]) .u-num-xl {
   font-size: min(62vw, 320px);
 }
-[data-theme="noir"] .u-marquee {
+:is([data-theme="noir"], [data-theme="hyperion"]) .u-marquee {
   border-color: var(--accent);
   background: var(--accent);
   color: var(--scrim);
 }
-[data-theme="noir"] .poster[data-brand] {
+:is([data-theme="noir"], [data-theme="hyperion"]) .poster[data-brand] {
   --p-font: var(--font-anton);
   --p-label: 13cqw;
   --p-date: 23cqw;
   font-weight: 400;
 }
-[data-theme="noir"] .poster[data-brand] .poster-text {
+:is([data-theme="noir"], [data-theme="hyperion"]) .poster[data-brand] .poster-text {
   line-height: 0.92;
 }

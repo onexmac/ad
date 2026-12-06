@@ -8,8 +8,10 @@
  * and the red accent we have") and all read top to bottom, with nothing that
  * scrolls sideways:
  * - eva00 · noir: the app's pages in heavy condensed capitals and flat blocks;
- * - eva01 · hyperion: its own pages, a technical sheet (a wide face, marks,
- *   coordinates, numbered tabs);
+ * - eva01 · hyperion: its own pages, noir's voice (heavy capitals, flat blocks
+ *   of the accent) on a technical sheet's furniture (numbered tabs, rails,
+ *   brackets), with the pictures leading (Marcos, 6 Dec: "a mix between 00
+ *   and 01 but more image heavy");
  * - eva02 · spine: its own pages, an editorial column (a band down the page,
  *   heavy condensed capitals running into a thin weight, tiles).
  *

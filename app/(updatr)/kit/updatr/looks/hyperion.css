@@ -1,7 +1,9 @@
 /*
- * eva01 · hyperion (lib/updatr/lab.ts): a technical sheet. A wide face set
- * small, mono labels, numbered tabs, hairlines that end in a small square,
- * registration marks, flat blocks that abut. Its pages are
+ * eva01 · hyperion (lib/updatr/lab.ts): noir's voice on the technical sheet's
+ * furniture, with the pictures leading. Titles are heavy condensed capitals,
+ * set on the picture or on a flat block that abuts it; the small print keeps
+ * the wide face and the mono, the numbered tabs, the hairlines that end in a
+ * small square, the brackets. Its pages are
  * components/updatr/looks/hyperion.tsx; the colours are the tokens in
  * globals.css, as each page's tone re-scopes them.
  */
@@ -14,12 +16,19 @@
   line-height: 1.14;
   text-transform: uppercase;
 }
-[data-theme="hyperion"] .hy-mast {
-  font-size: min(14vw, 74px);
-  line-height: 0.9;
-  letter-spacing: -0.02em;
+/* Every title: heavy condensed capitals. */
+[data-theme="hyperion"] .hy-caps {
+  font-family: var(--font-anton), Impact, sans-serif;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 0.94;
+  text-transform: uppercase;
 }
-/* Numerals: Archivo at its widest. */
+[data-theme="hyperion"] .hy-mast {
+  font-size: min(31.5vw, 164px);
+  line-height: 0.8;
+}
+/* A tab's numerals: Archivo at its widest. */
 [data-theme="hyperion"] .hy-num {
   font-family: var(--font-archivo), sans-serif;
   font-stretch: 125%;
@@ -29,36 +38,13 @@
   line-height: 0.9;
   text-transform: uppercase;
 }
-/* A headline in sentence case, tight. */
-[data-theme="hyperion"] .hy-head {
-  font-family: var(--font-geist-sans), sans-serif;
-  font-weight: 500;
-  letter-spacing: -0.045em;
-  line-height: 1.02;
+/* The next date's count, as large as its block gives it. */
+[data-theme="hyperion"] .hy-count {
+  font-size: min(36vw, 150px);
+  line-height: 0.8;
 }
-/* A poster's title: heavy capitals, tight. */
-[data-theme="hyperion"] .hy-caps {
-  font-family: var(--font-archivo), sans-serif;
-  font-stretch: 100%;
-  font-weight: 800;
-  letter-spacing: -0.035em;
-  line-height: 0.9;
-  text-transform: uppercase;
-}
-/* A title block's capitals: light, tight. */
-[data-theme="hyperion"] .hy-poster {
-  font-family: var(--font-geist-sans), sans-serif;
-  font-weight: 400;
-  letter-spacing: -0.04em;
-  line-height: 0.96;
-  text-transform: uppercase;
-}
-/* Reads from the bottom of the page to its top. */
-[data-theme="hyperion"] .hy-vertical {
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
-  white-space: nowrap;
-  line-height: 1;
+[data-theme="hyperion"] .hy-count-long {
+  font-size: min(27vw, 116px);
 }
 
 /* A page's head: its number in a dashed ring, its name, a hairline to a small square. */
@@ -96,13 +82,8 @@
   border: 1px solid var(--ink-soft);
   background: var(--ground);
 }
-/* The square leads, the line follows. */
-[data-theme="hyperion"] .hy-line-lead::after {
-  right: auto;
-  left: 0;
-}
 
-/* A numbered tab; the open paper's takes the accent. */
+/* A numbered tab; the open paper's is solid. */
 [data-theme="hyperion"] .hy-tab {
   display: grid;
   flex: none;
@@ -118,39 +99,85 @@
     color 200ms ease-out;
 }
 [data-theme="hyperion"] .hy-tab-on {
-  border-color: var(--accent);
-  background: var(--accent);
+  border-color: var(--ink);
+  background: var(--ink);
   color: var(--ground);
 }
-/* The contents' tabs: the dark column biting into the light page. */
-[data-theme="hyperion"] .hy-tab-big {
+/* A tab on a picture, in its upper left corner. */
+[data-theme="hyperion"] .hy-tab-pic {
+  position: absolute;
+  top: 0;
+  left: 0;
   display: grid;
-  flex: none;
   place-items: center;
-  width: 58px;
-  height: 30px;
-  background: var(--steel-deep);
+  min-width: 34px;
+  height: 28px;
+  padding: 0 6px;
+  background: var(--scrim);
   color: var(--on-scrim);
-  font-size: 19px;
+  font-size: 13px;
 }
 
-/* A paper's band: the same folded and unfolded. */
-[data-theme="hyperion"] .hy-band {
+/*
+ * A paper's caption: a flat block over the lower left of its picture, the
+ * same folded and unfolded. Folded, the paper is as tall as the caption, and
+ * the picture shows in the window the caption leaves beside it.
+ */
+[data-theme="hyperion"] .hy-cap {
+  position: absolute;
+  bottom: 0;
+  left: 0;
   display: flex;
-  flex: none;
   align-items: center;
   gap: 10px;
-  width: 100%;
-  padding: 0 20px;
-  border-top: 1px solid var(--rule-soft);
+  width: 64%;
+  padding: 0 12px 0 20px;
+  background: var(--ground);
+  color: var(--ink);
   text-align: left;
-  transition: background-color 200ms ease-out;
+  transition:
+    background-color 200ms ease-out,
+    color 200ms ease-out;
 }
-[data-theme="hyperion"] .hy-band-on {
-  background: var(--paper);
+/* Where a paper's picture sits: the slot's colour until it loads. */
+[data-theme="hyperion"] .hy-still {
+  background: var(--slot);
 }
 
-/* Over a picture: brackets in its corners, small print in its corners. */
+/* What lies on a picture leaves with it. */
+[data-theme="hyperion"] .hy-over {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: opacity 150ms ease-out;
+}
+/* Under a title set on a picture: dark from the foot, a touch at the head. */
+[data-theme="hyperion"] .hy-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, color-mix(in srgb, var(--scrim) 90%, transparent), color-mix(in srgb, var(--scrim) 64%, transparent) 34%, transparent 62%),
+    linear-gradient(to bottom, color-mix(in srgb, var(--scrim) 50%, transparent), transparent 22%);
+  pointer-events: none;
+}
+/* Under a lead's title, which stands taller: dark to the title's head. */
+[data-theme="hyperion"] .hy-shade-deep {
+  background:
+    linear-gradient(to top, color-mix(in srgb, var(--scrim) 92%, transparent) 16%, color-mix(in srgb, var(--scrim) 80%, transparent) 48%, transparent 76%),
+    linear-gradient(to bottom, color-mix(in srgb, var(--scrim) 50%, transparent), transparent 18%);
+}
+/* Under the small print in a picture's corners, so it reads on any picture. */
+[data-theme="hyperion"] .hy-veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--scrim) 62%, transparent),
+    transparent 34%
+  );
+  pointer-events: none;
+}
+/* Brackets in a picture's corners. */
 [data-theme="hyperion"] .hy-brackets {
   position: absolute;
   inset: 8px;
@@ -176,16 +203,16 @@
   border-right-width: 1px;
 }
 [data-theme="hyperion"] .hy-brackets i:nth-child(3) {
-  bottom: 0;
-  left: 0;
-  border-bottom-width: 1px;
-  border-left-width: 1px;
-}
-[data-theme="hyperion"] .hy-brackets i:nth-child(4) {
   right: 0;
   bottom: 0;
   border-right-width: 1px;
   border-bottom-width: 1px;
+}
+[data-theme="hyperion"] .hy-brackets i:nth-child(4) {
+  bottom: 0;
+  left: 0;
+  border-bottom-width: 1px;
+  border-left-width: 1px;
 }
 [data-theme="hyperion"] .hy-corner {
   position: absolute;
@@ -199,21 +226,20 @@
   text-transform: uppercase;
   pointer-events: none;
 }
-/* Under the small print, so it reads on any picture. */
-[data-theme="hyperion"] .hy-veil {
+/* A video's mark, in its still's lower left corner. */
+[data-theme="hyperion"] .hy-play {
   position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to bottom,
-    color-mix(in srgb, var(--scrim) 62%, transparent),
-    transparent 34%,
-    transparent 62%,
-    color-mix(in srgb, var(--scrim) 70%, transparent)
-  );
+  bottom: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
   pointer-events: none;
+  transition: opacity 150ms ease-out;
 }
 
-/* A small square: a bullet, a lamp. */
+/* A small square: a bullet. */
 [data-theme="hyperion"] .hy-sq {
   display: block;
   flex: none;
@@ -221,50 +247,9 @@
   height: 7px;
   background: currentColor;
 }
-[data-theme="hyperion"] .hy-led {
-  display: block;
-  flex: none;
-  width: 5px;
-  height: 5px;
-  border: 1px solid var(--ink-faint);
-  border-radius: 50%;
-}
-[data-theme="hyperion"] .hy-led-on {
-  border-color: var(--accent);
-  background: var(--accent);
-}
-
-/* The issue's number, as large as the page gives it. */
-[data-theme="hyperion"] .hy-giant {
-  color: var(--steel);
-  font-size: min(44vw, 196px);
-  line-height: 0.74;
-  letter-spacing: -0.05em;
-}
-[data-theme="hyperion"] .hy-count {
-  font-size: min(34vw, 150px);
-  line-height: 0.78;
-  letter-spacing: -0.05em;
-}
 /* A boxed stamp. */
 [data-theme="hyperion"] .hy-stamp {
   display: inline-block;
   padding: 3px 6px;
   border: 1.5px solid currentColor;
-}
-
-/* The pages every look shares (Watching, the archive, the colophon) and the article: their headings in this look's face. */
-[data-theme="hyperion"] :is(.u-h, .u-num, .u-title) {
-  font-family: var(--font-michroma), sans-serif;
-  font-weight: 400;
-  letter-spacing: 0;
-  text-transform: uppercase;
-}
-[data-theme="hyperion"] .u-h {
-  font-size: 22px;
-  line-height: 1.1;
-}
-[data-theme="hyperion"] .u-title {
-  font-size: 21px;
-  line-height: 1.16;
 }
