@@ -2021,7 +2021,9 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     while (a < ps.length) {
       let c = a;
       while (c + 1 < ps.length && !ps[c + 1].brk && ps[c + 1].b - ps[a].t <= avail) c++;
-      while (c > a && ps[c].keep && c + 1 < ps.length) c--; // a heading goes over with what it heads
+      // a heading goes over with what it heads, when the two fit on a page together; one that heads a drawing too tall
+      // to share a page (the Lay's map) stays with what stands above it, where going over would leave it alone
+      while (c > a && ps[c].keep && c + 1 < ps.length && ps[c + 1].b - ps[c].t <= avail) c--;
       out.push({ S: ps[a].t, A: a ? (ps[a - 1].b + ps[a].t) / 2 : 0, B: c + 1 < ps.length ? (ps[c].b + ps[c + 1].t) / 2 : ps[c].b + 60 });
       a = c + 1;
     }
