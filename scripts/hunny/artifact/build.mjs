@@ -61,11 +61,11 @@ const fonts = /const FONTS =\s*"([^"]+)"/.exec(layout)[1];
 // only the drawings the shelf uses travel with it: each book's pictures and the one stamped on its cover.
 // An artifact holds at most 512 files, and the drawings alone come to more (693 on 6 Dec), so a book's pictures
 // travel packed: end to end, in reading order, in files of about 1.5 MB, each drawing its slice of one
-// (lib/hunny/pictures.ts, "packed"). The covers and the icon stay files of their own: the shelf shows every cover
+// (lib/hunny/pictures.ts, "packed"). The covers stay files of their own: the shelf shows every cover
 // at once, and a cover in a pack would bring its book's pictures with it. (A pack is named .webp, a type an
 // artifact is sure to take; it starts as its first drawing does.)
 const PACK = 1.5 * 2 ** 20;
-const loose = new Set(["launch"]); // and the icon the app grows from as it starts (reader.ts, "the app grows from its icon")
+const loose = new Set();
 const inside = new Map(); // book → its pictures, in reading order
 for (const b of books) {
   if (b.cover.art) loose.add(b.cover.art.src);

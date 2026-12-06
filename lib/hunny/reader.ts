@@ -973,7 +973,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     footNote();
     // every book is in hand, so every drawing's address is known: what else the device keeps is of books and
     // drawings that are no longer these, and goes
-    if (!missed.size && data.keep) onlyOnDevice([addr("launch"), ...data.shelf.flatMap((x) => Object.values(x.eds).flatMap((e) => [e.head, e.rest])), ...ids.flatMap((id) => (ed(id) ? addrsOf(ed(id)!) : []))]);
+    if (!missed.size && data.keep) onlyOnDevice([...data.shelf.flatMap((x) => Object.values(x.eds).flatMap((e) => [e.head, e.rest])), ...ids.flatMap((id) => (ed(id) ? addrsOf(ed(id)!) : []))]);
   }
   // a book that could not be fetched is tried again when the network is back
   const onOnline = () => {
@@ -5296,40 +5296,20 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   cleanups.push(() => grainUrl && URL.revokeObjectURL(grainUrl));
   renderLibrary();
   const last = store.open && langOf(store.open) ? store.open : "";
-  // ---------- the app grows from its icon ----------
-  // Marcos, 6 Dec: "could we make the webapp grow from the hunny icon? First be all hunny and then bring the
-  // bookshelf on hard start, or the book itself if it's already opened." On a hard start the frame holds the icon at
-  // the size it has on a home screen, in the middle of the black; it grows to fill the frame, all honey, and then
-  // what the app opens on (the shelf, or the book left open, once it is had) comes up over it from below, on a
-  // spring. The honey is the icon's own picture (img/launch.webp), its colour under it until it is in.
+  // ---------- the app fades in ----------
+  // Marcos, 6 Dec: "Remove the growing icon, just fade in the ui" (it had grown from the honey icon since 2.5.9). On
+  // a hard start the frame waits unseen on the black, and once what the app opens on is there (the shelf, or the book
+  // left open, once it is had) it fades in.
   let launched = () => {};
-  if (!stillPlease()) {
-    const launch = h("div", "hb-launch", "<i></i>");
-    const face = launch.firstElementChild as HTMLElement;
-    face.style.backgroundImage = `url("${addr("launch")}")`;
-    frame.insertBefore(launch, frame.firstChild);
-    const movers = [lib, read, dock];
-    const up = new Spring(1, (y) => {
-      for (const el of movers) el.style.translate = y > 0.0005 ? `0 ${(y * frame.clientHeight).toFixed(1)}px` : "";
-    });
-    up.jump(1);
-    const ICON = 60; // a home screen's icon, and its corner
-    const R0 = 13.4;
-    const R1 = parseFloat(getComputedStyle(root).getPropertyValue("--frame-r")) || 28;
-    const grow = new Spring(0, (k) => {
-      face.style.width = `${ICON + (frame.clientWidth - ICON) * k}px`;
-      face.style.height = `${ICON + (frame.clientHeight - ICON) * k}px`;
-      face.style.borderRadius = `${R0 + (R1 - R0) * k}px`;
-    });
-    grow.jump(0);
-    const grown = new Promise<void>((done) => window.setTimeout(() => grow.to(1, SPRINGS.lively, done), 120));
-    const ready = new Promise<void>((done) => (launched = done));
-    void Promise.all([grown, ready]).then(() =>
-      up.to(0, SPRINGS.settle, () => {
-        launch.remove();
-        for (const el of movers) el.style.translate = "";
-      }),
-    );
+  if (!stillPlease() && frame.animate) {
+    const fade = frame.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 480, easing: "ease-out", fill: "both" });
+    fade.pause();
+    fade.onfinish = () => fade.cancel();
+    cleanups.push(() => fade.cancel());
+    launched = () => {
+      launched = () => {};
+      requestAnimationFrame(() => fade.play());
+    };
   }
   if (!last) {
     readX.jump(1);
