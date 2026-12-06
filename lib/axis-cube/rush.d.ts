@@ -29,10 +29,10 @@ export interface RushStage {
   last: boolean;
   /** Beat Beat: its two faces (adjacent) of one colour, lit by turns on the beat; made when both sides are all colour. */
   beat: boolean;
-  /** The HUD's colours for it: green to start, blue from the Beat Beat stages, volt (electric yellow) late. */
-  phase: "green" | "blue" | "volt";
-  /** Its tune: the first song, or the Beat Beat one (from the blue to the stages after the Beat Beat ones). */
-  tune: "main" | "deep";
+  /** The HUD's colours for it: green to start, blue from the Beat Beat stages, volt (electric yellow) late, fire (red, in flames) last. */
+  phase: "green" | "blue" | "volt" | "fire";
+  /** Its tune: the first song, the Beat Beat one, or that one's remix, faster, for the stages that end something. */
+  tune: "main" | "deep" | "final";
 }
 
 /** A stage as the log keeps it, written when it ends. took: seconds of play on it. */

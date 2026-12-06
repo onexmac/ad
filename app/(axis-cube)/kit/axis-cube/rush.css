@@ -25,6 +25,8 @@
      electric yellow */
   --rush-blue: #36c4ff; --rush-blue-ink: #02101c; --rush-blue-panel: rgba(2, 12, 26, 0.92);
   --rush-volt: #f2ff1f; --rush-volt-ink: #141400; --rush-volt-panel: rgba(18, 18, 0, 0.92);
+  /* and red, in flames, for the last (the flames: white at the heart, then yellow, red at the edge) */
+  --rush-fire: #ff3b1f; --rush-fire-ink: #1a0300; --rush-fire-panel: rgba(28, 4, 0, 0.92); --rush-fire-y: #ffd23a;
   /* the starbursts: square halftone dots on a dark wine */
   --rush-dot: #ff3a6a; --rush-wine: #3a0a1a;
   /* the dark over the room behind a card */
@@ -197,6 +199,14 @@
 .rush-root.rush-volt.rush-hot .rush-panel-r > .rush-ring { animation: none; }
 .rush-root .rush-panel-r.rush-plus > .rush-ring { animation: rush-plus-ring 0.6s steps(1, end); }
 @keyframes rush-crackle { 0%, 40%, 44%, 71%, 100% { background: var(--rush-volt); } 41%, 43%, 72% { background: var(--rush-white); } }
+/* the last stage's red: the panels' rings burn, red flaring yellow now and then, and rush-ui.js lights flames on
+   their top edges */
+.rush-root.rush-fire { --rush-green: var(--rush-fire); --rush-green-ink: var(--rush-fire-ink); --rush-panel: var(--rush-fire-panel); }
+.rush-root.rush-fire .rush-panel > .rush-ring { animation: rush-burn 0.9s steps(1, end) infinite; }
+.rush-root.rush-fire .rush-panel-r > .rush-ring { animation-delay: -0.45s; }
+.rush-root.rush-fire.rush-hot .rush-panel-r > .rush-ring { animation: none; }
+@keyframes rush-burn { 0%, 30%, 38%, 62%, 100% { background: var(--rush-fire); } 31%, 37%, 63%, 70% { background: var(--rush-fire-y); } }
+.rush-flame { position: absolute; width: 4px; height: 4px; pointer-events: none; }
 /* a spark: a white pixel throwing out a cross, then a star, then gone; or a short zigzag of an arc */
 .rush-spark { position: absolute; width: 4px; height: 4px; margin: -2px 0 0 -2px; background: var(--rush-white); animation: rush-spark 0.28s steps(1, end) both; }
 .rush-spark-z { animation-name: rush-spark-z; }
