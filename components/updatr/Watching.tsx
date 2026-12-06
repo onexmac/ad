@@ -44,7 +44,7 @@ export function Watching({
         <span>P.{page} — Watching</span>
         <span>{pad(followed.length)}</span>
       </div>
-      <h2 className="mt-6 text-[30px] font-normal leading-none tracking-[-0.04em]">— Watching</h2>
+      <h2 className="u-h mt-6 text-[30px] font-normal leading-none tracking-[-0.04em]">— Watching</h2>
       <p className="mono mt-3 text-ink-soft">
         {next ? `Next: ${ddmm(next.when!)} · ${countdown(next.when!)}` : "Release dates you follow"}
       </p>

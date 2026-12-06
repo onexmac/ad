@@ -6,8 +6,8 @@ import { springs } from "@/lib/histok/springs";
 
 const variants = [
   { id: "m", label: "Issue", href: "/kit/updatr" },
-  { id: "a", label: "A — Grid", href: "/kit/updatr/a" },
-  { id: "b", label: "B — Index", href: "/kit/updatr/b" },
+  { id: "a", label: "Grid", href: "/kit/updatr/a" },
+  { id: "b", label: "Index", href: "/kit/updatr/b" },
 ] as const;
 
 /** Prototype-only: jump between the two layouts. */

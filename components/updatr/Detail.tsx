@@ -4,7 +4,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNo
 import { AnimatePresence, animate, motion, useMotionValue, useTransform, type Variants } from "motion/react";
 import { springs } from "@/lib/histok/springs";
 import { haptic } from "@/lib/histok/haptic";
-import { kindLabel, type Franchise, type Item } from "@/data/updatr/types";
+import { kindLabel, type Franchise, type Item, type Video } from "@/data/updatr/types";
 import { countdown, daysFrom, dot, relative } from "@/lib/updatr/format";
 import { useWatching } from "@/lib/updatr/watch";
 import {
@@ -26,6 +26,7 @@ import {
   type Rect,
 } from "@/lib/updatr/flight";
 import type { Carrier } from "@/lib/updatr/carrier";
+import { PREVIEW } from "@/lib/updatr/lab";
 import { Arrow } from "./Arrow";
 import { Bookmark } from "./Bookmark";
 
@@ -165,6 +166,7 @@ export function Detail({
   skin,
   like,
   onFollowChange,
+  play = false,
 }: {
   item: Item;
   franchise: Franchise;
@@ -180,6 +182,8 @@ export function Detail({
   like?: (say: (text: string) => void) => ReactNode;
   /** The bookmark was toggled (a follow teaches the taste model). */
   onFollowChange?: (on: boolean) => void;
+  /** Opened to be watched (the Trailers page): the video starts as the article lands. */
+  play?: boolean;
 }) {
   const t = { ...STRINGS, ...skin?.strings };
   const [carried] = useState<Carrier | undefined>(() => origin?.carrier);
@@ -196,6 +200,16 @@ export function Detail({
   }, [note]);
   const [failed, setFailed] = useState(false);
   const ownImage = !carried && !!item.image && !failed;
+  // Its video plays in the picture's place: the box takes the video's shape
+  // on a spring and the player sits over the picture, which stays where it
+  // is, so its way home is the same. A lab's preview cannot hold YouTube's
+  // player (it has no network of its own): there the key opens YouTube.
+  const video = skin ? undefined : item.video;
+  const inPlace = !PREVIEW;
+  const [started, setStarted] = useState(play && !!video && inPlace);
+  const baseRatio = variant === "a" ? 1 : 4 / 5;
+  // A Short is 9:16; the box stops at 3:4 so it never outgrows the screen.
+  const heroRatio = video && started ? (video.kind === "short" ? 3 / 4 : 16 / 9) : baseRatio;
   const [stage, setStageState] = useState<Stage>(carried ? "opening" : "open");
   const stageRef = useRef<Stage>(stage);
   const setStage = (s: Stage) => {
@@ -642,12 +656,18 @@ export function Detail({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pullY, swipeX]);
 
-  const meta = `${franchise.code} — ${kindLabel[item.kind]} — ${dot(item.date)}`;
+  // What it is and when; a story with no date says only what it is.
+  const meta = [franchise.code, kindLabel[item.kind], item.date ? dot(item.date) : null].filter(Boolean).join(" — ");
   const status = item.status === "upcoming" ? "Upcoming" : item.status === "live" ? "Live now" : "Out";
   const source = skin ? skin.source?.url ?? null : item.url && !item.mock ? item.url : null;
 
   const heroBox = (
-    <div style={{ position: "relative", aspectRatio: skin?.ratio ?? (variant === "a" ? "1 / 1" : "4 / 5") }}>
+    <motion.div
+      style={{ position: "relative", aspectRatio: skin?.ratio }}
+      initial={false}
+      animate={skin?.ratio ? undefined : { aspectRatio: heroRatio }}
+      transition={springs.expanding}
+    >
       {carried ? (
         // The tile's own picture lands here. React renders this empty on purpose.
         <div ref={heroSlot} className="absolute inset-0 overflow-hidden" style={{ containerType: "inline-size" }} />
@@ -656,7 +676,7 @@ export function Detail({
           initial={{ opacity: 0, scale: 1.04 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={springs.expanding}
-          className="absolute inset-0 overflow-hidden bg-ink"
+          className="absolute inset-0 overflow-hidden bg-[var(--slot,var(--ink))]"
         >
           {ownImage ? (
             // eslint-disable-next-line @next/next/no-img-element
@@ -675,7 +695,25 @@ export function Detail({
           )}
         </motion.div>
       )}
-    </div>
+      {video && stage === "open" ? (
+        started ? (
+          <motion.iframe
+            key="player"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.25, delay: 0.12 }}
+            src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&playsinline=1&rel=0`}
+            title={video.title ?? item.title}
+            allow="autoplay; encrypted-media; picture-in-picture; fullscreen; web-share"
+            allowFullScreen
+            referrerPolicy="strict-origin-when-cross-origin"
+            className="absolute inset-0 h-full w-full border-0 bg-scrim"
+          />
+        ) : (
+          <PlayKey video={video} title={item.title} onPlay={inPlace ? () => (haptic.select(), setStarted(true)) : undefined} />
+        )
+      ) : null}
+    </motion.div>
   );
 
   return (
@@ -722,7 +760,7 @@ export function Detail({
                   ) : null}
                 </Cascade>
                 <Cascade i={2}>
-                  <h2 className="mt-3 text-[34px] font-medium leading-[1.02] tracking-[-0.035em]">{item.title}</h2>
+                  <h2 className="u-title mt-3 text-[34px] font-medium leading-[1.02] tracking-[-0.035em]">{item.title}</h2>
                 </Cascade>
                 <Cascade i={3}>
                   <p className="mt-5 text-[19px] leading-[1.35] tracking-[-0.01em]">{item.dek}</p>
@@ -732,9 +770,10 @@ export function Detail({
                   <Row k="Studio" v={franchise.studio} />
                   <Row k="Type" v={kindLabel[item.kind]} />
                   <Row k="Status" v={status} />
-                  <Row k="Published" v={`${dot(item.date)} · ${relative(item.date)}`} />
+                  <Row k="Published" v={item.date ? `${dot(item.date)} · ${relative(item.date)}` : relative(item.date)} />
                   {item.when ? <Row k="Starts" v={`${dot(item.when)} · ${countdown(item.when)}`} accent /> : null}
                   <Row k="Source" v={item.source} />
+                  {video ? <Row k="Video" v={`${video.by ?? "YouTube"}${video.by ? " · YouTube" : ""}`} /> : null}
                 </Cascade>
                 {item.body.map((para, i) => (
                   <Cascade key={i} i={5 + i}>
@@ -760,7 +799,7 @@ export function Detail({
                       Suggested{item.suggested.reason ? ` · ${item.suggested.reason}` : ""}
                     </p>
                   ) : null}
-                  <h2 className="text-[40px] font-bold uppercase leading-[0.9] tracking-[-0.04em]">{item.title}</h2>
+                  <h2 className="u-title text-[40px] font-bold uppercase leading-[0.9] tracking-[-0.04em]">{item.title}</h2>
                 </Cascade>
                 <Cascade i={2}>
                   <p className="mt-7 text-[13px] font-medium uppercase tracking-[0.02em]">
@@ -782,6 +821,12 @@ export function Detail({
                   ) : null}
                   <span className="mt-3 text-ink-soft">Source</span>
                   <span className="mt-3">{item.source}</span>
+                  {video ? (
+                    <>
+                      <span className="text-ink-soft">Video</span>
+                      <span>{video.by ?? "YouTube"}</span>
+                    </>
+                  ) : null}
                   <span className="text-ink-soft">Reference</span>
                   <span className="font-mono text-[13px]">UPD-{franchise.code}-{item.id.slice(-4).toUpperCase()}</span>
                 </Cascade>
@@ -927,6 +972,49 @@ export function Detail({
   );
 }
 
+/** Where a video lives on YouTube itself. */
+export const youtubeUrl = (v: Video) => (v.kind === "short" ? `https://www.youtube.com/shorts/${v.id}` : `https://www.youtube.com/watch?v=${v.id}`);
+
+/** The play glyph: a flat triangle, drawn on its core (its centre of mass sits a touch right of its box). */
+export function PlayGlyph({ size = 18 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 18 18" aria-hidden>
+      <path d="M5.5 2.5v13l10.5-6.5z" fill="currentColor" />
+    </svg>
+  );
+}
+
+/**
+ * The key on a picture that has a video: the accent square and what it plays.
+ * In the app it starts the player in the picture's place; with no `onPlay`
+ * (a lab's preview) it is a link to the video on YouTube.
+ */
+function PlayKey({ video, title, onPlay }: { video: Video; title: string; onPlay?: () => void }) {
+  const what = video.kind === "short" ? "Short" : "Video";
+  const face = (
+    <>
+      <span className="tone-accent grid h-14 w-14 shrink-0 place-items-center">
+        <PlayGlyph />
+      </span>
+      <span className="mono flex min-w-0 flex-col justify-center gap-[3px] bg-scrim px-3 text-on-scrim">
+        <span>{onPlay ? `Play ${what.toLowerCase()}` : `${what} on YouTube`}</span>
+        <span className="truncate text-on-scrim/60">{video.by ?? "YouTube"}</span>
+      </span>
+    </>
+  );
+  const cls = "absolute bottom-0 left-0 flex max-w-[86%] items-stretch text-left";
+  const motionProps = { initial: { opacity: 0, y: 8 }, animate: { opacity: 1, y: 0 }, transition: springs.snappy };
+  return onPlay ? (
+    <motion.button type="button" {...motionProps} onClick={onPlay} aria-label={`Play: ${video.title ?? title}`} className={cls} style={{ WebkitTapHighlightColor: "transparent", touchAction: "manipulation" }}>
+      {face}
+    </motion.button>
+  ) : (
+    <motion.a {...motionProps} href={youtubeUrl(video)} target="_blank" rel="noreferrer" aria-label={`${video.title ?? title}, on YouTube`} className={cls}>
+      {face}
+    </motion.a>
+  );
+}
+
 function SourceLink({ item }: { item: Item }) {
   if (item.mock) {
     return <p className="mono mt-10 border-t border-rule pt-4 text-ink-soft">Sample entry — no source yet</p>;
@@ -941,7 +1029,7 @@ function SourceLink({ item }: { item: Item }) {
       transition={springs.popping}
       className="mt-10 flex items-center justify-between border-y border-rule py-4 text-[17px] font-medium"
     >
-      <span>Read at {item.source}</span>
+      <span>{item.reel ? "Watch on YouTube" : `Read at ${item.source}`}</span>
       <Arrow dir="out" />
     </motion.a>
   );

@@ -308,7 +308,7 @@ export function Editions({
 
   return (
     <div className="fixed inset-0 z-[45]" role="dialog" aria-modal="true" aria-label="Past editions">
-      <motion.div className="absolute inset-0 bg-ink" style={{ opacity: veil }} />
+      <motion.div className="absolute inset-0 bg-scrim" style={{ opacity: veil }} />
       <motion.div
         ref={sheet}
         className="absolute inset-0 overflow-y-auto overscroll-none bg-ground [scrollbar-gutter:stable]"

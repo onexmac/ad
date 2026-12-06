@@ -8,9 +8,13 @@ import { IndexScreen } from "@/components/updatr/IndexScreen";
 import imageMap from "updatr-images";
 
 const map = imageMap as Record<string, string>;
-const swap = <T extends { image?: string }>(i: T) => (i.image && map[i.image] ? { ...i, image: map[i.image] } : i);
+const swap = <T extends { image?: string; video?: { thumb?: string } }>(i: T): T => {
+  const image = i.image && map[i.image] ? map[i.image] : i.image;
+  const thumb = i.video?.thumb && map[i.video.thumb] ? map[i.video.thumb] : i.video?.thumb;
+  return { ...i, ...(image ? { image } : {}), ...(i.video ? { video: { ...i.video, thumb } } : {}) };
+};
 // The artifact can't hotlink: every photo is served from its own img/ folder.
-const localEditions = editions.map((e) => ({ ...e, items: e.items.map(swap), suggestions: e.suggestions.map(swap) }));
+const localEditions = editions.map((e) => ({ ...e, items: e.items.map(swap), suggestions: e.suggestions.map(swap), next: e.next.map(swap) }));
 const local = localEditions[0]?.items ?? [];
 type View = "issue" | "grid" | "index";
 const read = (): View | null => {

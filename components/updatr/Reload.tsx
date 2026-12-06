@@ -424,7 +424,7 @@ export function ReloadScreen({
   return (
     <div className="fixed inset-0 z-[45]" role="status" aria-live="polite" aria-label={`Fetching issue ${issueNo}`}>
       {/* The page dims a touch behind the screen while it rises or is pulled away. */}
-      <motion.div className="absolute inset-0 bg-ink/10" style={{ opacity: veil }} />
+      <motion.div className="absolute inset-0 bg-scrim/10" style={{ opacity: veil }} />
       <motion.div
         ref={sheet}
         className="absolute inset-0 flex flex-col bg-ground"

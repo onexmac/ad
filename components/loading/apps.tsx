@@ -51,7 +51,8 @@ ${walkCss("hk-ld-walk", BACK)}
 }
 
 export function UpdatrLoading() {
-  return <BarGate mark={<span className="block text-[64px] font-bold leading-[0.8] tracking-[-0.07em]">Updatr</span>} />;
+  // The app's wordmark as its look sets headings (.u-h in Updatr's globals.css): heavy condensed capitals.
+  return <BarGate mark={<span className="u-h block">Updatr</span>} />;
 }
 
 /** Noticss's page turns black for its frame as it wakes: the bar keeps the paper's ground until it has gone. */

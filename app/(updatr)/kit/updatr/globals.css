@@ -1,17 +1,67 @@
 @import "tailwindcss";
+@import "./looks/hyperion.css";
+@import "./looks/spine.css";
+@import "./looks/gloss.css";
+@import "./looks/reel.css";
 
-/* Updatr — technical minimalism. One ground, one ink, hairlines, one accent. */
+/*
+ * Updatr. Technical minimalism: one ground, one ink, hairlines, one accent.
+ *
+ * The colours are tokens, and a page can re-scope them (a tone): inverse, alt
+ * or accent. The app's own look is the values below; the labs' other looks
+ * (lib/updatr/lab.ts) are further down, each the same tokens with other values.
+ */
 :root {
-  --ground: #edebe6;
-  --paper: #f5f3ef;
-  --ink: #0b0b0b;
-  --ink-soft: #6d6a64;
-  --ink-faint: #a29e96;
-  --rule: #0b0b0b;
-  --rule-soft: rgba(11, 11, 11, 0.14);
-  --accent: #e2533b;
+  --base-ground: #edebe6;
+  --base-paper: #f5f3ef;
+  --base-ink: #0b0b0b;
+  --base-ink-soft: #6d6a64;
+  --base-ink-faint: #a29e96;
+  --base-rule-soft: rgba(11, 11, 11, 0.14);
+  --base-accent: #e2533b;
+  /* A picture's place before the picture is in. */
+  --slot: #0b0b0b;
+  /* Over a photograph, whatever the look. */
+  --scrim: #0b0b0b;
+  --on-scrim: #f5f3ef;
+  /* The dark blue-greys: a raised surface, and a deeper one. */
+  --steel: #2b333d;
+  --steel-deep: #1c2128;
+
+  /* Tones. */
+  --inv-ground: #0b0b0b;
+  --inv-paper: #1b1b1a;
+  --inv-ink: #f5f3ef;
+  --inv-ink-soft: rgba(245, 243, 239, 0.6);
+  --inv-ink-faint: rgba(245, 243, 239, 0.4);
+  --inv-rule-soft: rgba(245, 243, 239, 0.28);
+  --inv-accent: #e2533b;
+  --alt-ground: #f5f3ef;
+  --alt-paper: #fbfaf7;
+  --alt-ink-soft: #6d6a64;
+  --alt-ink-faint: #a29e96;
+  --acc-ground: #e2533b;
+  --acc-paper: #e96a54;
+  --acc-ink: #0b0b0b;
+  --acc-ink-soft: rgba(11, 11, 11, 0.7);
+  --acc-ink-faint: rgba(11, 11, 11, 0.5);
+  --acc-rule-soft: rgba(11, 11, 11, 0.3);
+  --acc-accent: #f5f3ef;
+
+  --font-display: var(--font-geist-sans);
   --sat: env(safe-area-inset-top, 0px);
   --sab: env(safe-area-inset-bottom, 0px);
+
+  /* The games' own colours, read off their key art, for their posters. */
+  --tf-red: #e5243b;
+  --cod-gold: #f2c230;
+  --cod-night: #0e0f0c;
+  --zzz-mint: #a6ebcf;
+  --zzz-black: #0a0a0a;
+  --sb-cyan: #63dcff;
+  --sb-navy: #061331;
+  --tfd-amber: #f2a93b;
+  --tfd-night: #0b0c10;
 }
 
 @theme inline {
@@ -23,8 +73,62 @@
   --color-rule: var(--rule);
   --color-rule-soft: var(--rule-soft);
   --color-accent: var(--accent);
+  --color-scrim: var(--scrim);
+  --color-on-scrim: var(--on-scrim);
+  --color-steel: var(--steel);
+  --color-steel-deep: var(--steel-deep);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+}
+
+/* What everything is drawn with: the look's own values, unless a tone re-scopes them. */
+:root,
+.tone-base {
+  --ground: var(--base-ground);
+  --paper: var(--base-paper);
+  --ink: var(--base-ink);
+  --ink-soft: var(--base-ink-soft);
+  --ink-faint: var(--base-ink-faint);
+  --rule: var(--base-ink);
+  --rule-soft: var(--base-rule-soft);
+  --accent: var(--base-accent);
+}
+.tone-base {
+  background: var(--ground);
+  color: var(--ink);
+}
+
+/* A page in another tone: the same tokens, re-scoped for what it holds. */
+.tone-inverse {
+  --ground: var(--inv-ground);
+  --paper: var(--inv-paper);
+  --ink: var(--inv-ink);
+  --ink-soft: var(--inv-ink-soft);
+  --ink-faint: var(--inv-ink-faint);
+  --rule: var(--inv-ink);
+  --rule-soft: var(--inv-rule-soft);
+  --accent: var(--inv-accent);
+  background: var(--ground);
+  color: var(--ink);
+}
+.tone-alt {
+  --ground: var(--alt-ground);
+  --paper: var(--alt-paper);
+  --ink-soft: var(--alt-ink-soft);
+  --ink-faint: var(--alt-ink-faint);
+  background: var(--ground);
+}
+.tone-accent {
+  --ground: var(--acc-ground);
+  --paper: var(--acc-paper);
+  --ink: var(--acc-ink);
+  --ink-soft: var(--acc-ink-soft);
+  --ink-faint: var(--acc-ink-faint);
+  --rule: var(--acc-ink);
+  --rule-soft: var(--acc-rule-soft);
+  --accent: var(--acc-accent);
+  background: var(--ground);
+  color: var(--ink);
 }
 
 html,
@@ -102,4 +206,285 @@ html.updatr-snap {
 }
 html.updatr-snap.updatr-snap-off {
   scroll-snap-type: none;
+}
+
+/*
+ * Posters (components/updatr/NextUp.tsx): the picture, what is coming, when.
+ * Sizes are in the poster's own width (cqw), so one scales as a whole. By
+ * default a poster wears its game's face and colours; another look gives
+ * every poster its own (below).
+ */
+.poster {
+  --p-ground: var(--scrim);
+  --p-ink: var(--on-scrim);
+  --p-accent: var(--accent);
+  --p-font: var(--font-display);
+  --p-label: 11cqw;
+  --p-date: 17cqw;
+  --p-pos: 50% 30%;
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  container-type: inline-size;
+  background: var(--p-ground);
+  color: var(--p-ink);
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.poster-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--p-pos);
+}
+.poster-blank {
+  padding: 8cqw 7cqw;
+  font-family: var(--p-font), sans-serif;
+  font-size: 9cqw;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.poster-text {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2cqw;
+  padding: 34cqw 7cqw 7cqw;
+  background: linear-gradient(to top, var(--p-ground), color-mix(in srgb, var(--p-ground) 80%, transparent) 42%, transparent);
+  font-family: var(--p-font), sans-serif;
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+.poster-label {
+  font-size: var(--p-label);
+  text-wrap: balance;
+}
+.poster-date {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 3cqw;
+  font-size: var(--p-date);
+  color: var(--p-accent);
+}
+.poster-date small {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 4.6cqw;
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: normal;
+  letter-spacing: 0.08em;
+  color: var(--p-ink);
+}
+.poster[data-brand="finals"] {
+  --p-ground: var(--tf-red);
+  --p-accent: var(--on-scrim);
+  --p-font: var(--font-anton);
+  --p-label: 13cqw;
+  --p-date: 23cqw;
+  --p-pos: 50% 0%;
+}
+.poster[data-brand="cod"] {
+  --p-ground: var(--cod-night);
+  --p-accent: var(--cod-gold);
+  --p-font: var(--font-archivo);
+  --p-label: 8.4cqw;
+  --p-date: 12cqw;
+  --p-pos: 36% 50%;
+  font-weight: 900;
+  font-stretch: 125%;
+}
+.poster[data-brand="zzz"] {
+  --p-ground: var(--zzz-black);
+  --p-accent: var(--zzz-mint);
+  --p-font: var(--font-archivo);
+  --p-label: 14cqw;
+  --p-date: 23cqw;
+  --p-pos: 18% 50%;
+  font-weight: 900;
+  font-stretch: 62%;
+  font-style: italic;
+}
+.poster[data-brand="stellar"] {
+  --p-ground: var(--sb-navy);
+  --p-accent: var(--sb-cyan);
+  --p-font: var(--font-archivo);
+  --p-label: 9.4cqw;
+  --p-date: 14cqw;
+  --p-pos: 50% 0%;
+  font-weight: 900;
+  font-stretch: 112%;
+  font-style: italic;
+}
+.poster[data-brand="descendant"] {
+  --p-ground: var(--tfd-night);
+  --p-accent: var(--tfd-amber);
+  --p-font: var(--font-michroma);
+  --p-label: 6.8cqw;
+  --p-date: 10cqw;
+  --p-pos: 50% 8%;
+}
+.poster[data-brand="descendant"] .poster-text {
+  line-height: 1.08;
+}
+
+/* One or two briefs on a page take its width, and are set larger. */
+.u-briefs-wide .u-brief-title {
+  font-size: 24px;
+  line-height: 1.08;
+}
+.u-briefs-wide .u-brief-body {
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 1.45;
+  -webkit-line-clamp: 6;
+}
+
+/* A poster's picture inside a paper (components/updatr/looks/kit.tsx): it fills its box, black and white. */
+.paper-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+  filter: grayscale(1) contrast(1.12);
+}
+
+/* Words that each look sets in its own voice. In the app's look they are as
+   their own classes say. */
+.u-folio {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* ============================================================
+ * The labs' looks (lib/updatr/lab.ts): noir, hyperion and spine. One set of
+ * colours for the three and no more: black, white, dark blue-greys and the
+ * red. Pictures are black and white.
+ * ============================================================ */
+[data-theme="noir"],
+[data-theme="hyperion"],
+[data-theme="spine"],
+[data-theme="gloss"],
+[data-theme="reel"] {
+  --base-ground: #0c0c0c;
+  --base-paper: #15191e;
+  --base-ink: #f2efe8;
+  --base-ink-soft: rgba(242, 239, 232, 0.62);
+  --base-ink-faint: rgba(242, 239, 232, 0.38);
+  --base-rule-soft: rgba(242, 239, 232, 0.2);
+  --base-accent: #ff3b1d;
+  --slot: #1a1f25;
+  --inv-ground: #e8e4da;
+  --inv-paper: #f4f1e9;
+  --inv-ink: #0c0c0c;
+  --inv-ink-soft: #49525c;
+  --inv-ink-faint: #8a9199;
+  --inv-rule-soft: rgba(12, 12, 12, 0.16);
+  --inv-accent: #ee3210;
+  --alt-ground: #1c2128;
+  --alt-paper: #262d36;
+  --alt-ink-soft: rgba(242, 239, 232, 0.62);
+  --alt-ink-faint: rgba(242, 239, 232, 0.38);
+  --acc-ground: #ff3b1d;
+  --acc-paper: #ff563b;
+  --acc-ink: #0c0c0c;
+  --acc-ink-soft: rgba(12, 12, 12, 0.74);
+  --acc-ink-faint: rgba(12, 12, 12, 0.5);
+  --acc-rule-soft: rgba(12, 12, 12, 0.3);
+  --acc-accent: #f2efe8;
+  --steel: #2b333d;
+  --steel-deep: #1c2128;
+  color-scheme: dark;
+}
+/* In these looks a poster is the UI's own: no game colours. */
+:is([data-theme="noir"], [data-theme="hyperion"], [data-theme="spine"], [data-theme="gloss"], [data-theme="reel"]) .poster[data-brand] {
+  --p-ground: var(--scrim);
+  --p-accent: var(--accent);
+  font-stretch: normal;
+  font-style: normal;
+}
+:is([data-theme="noir"], [data-theme="hyperion"], [data-theme="spine"], [data-theme="gloss"], [data-theme="reel"]) .poster-art {
+  filter: grayscale(1) contrast(1.12);
+}
+
+/* ============================================================
+ * eva00 · noir: heavy condensed capitals and flat blocks. eva01 · hyperion
+ * speaks in the same voice, so the pages every look shares (Watching, the
+ * archive, the colophon) and the article are set the same in both.
+ * ============================================================ */
+:is([data-theme="noir"], [data-theme="hyperion"]) {
+  --font-display: var(--font-anton);
+}
+:is([data-theme="noir"], [data-theme="hyperion"]) :is(.u-mast, .u-h, .u-title, .u-sub, .u-num, .u-statement, .u-fig, .u-card) {
+  font-family: var(--font-display), Impact, sans-serif;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+:is([data-theme="noir"], [data-theme="hyperion"]) .u-mast {
+  font-size: min(31.5vw, 164px);
+  line-height: 0.8;
+}
+:is([data-theme="noir"], [data-theme="hyperion"]) .u-h {
+  font-size: 64px;
+  line-height: 0.86;
+}
+:is([data-theme="noir"], [data-theme="hyperion"]) .u-title {
+  font-size: 44px;
+  line-height: 0.92;
+}
+:is([data-theme="noir"], [data-theme="hyperion"]) .u-sub {
+  font-size: 28px;
+  line-height: 0.96;
+}
+:is([data-theme="noir"], [data-theme="hyperion"]) .u-statement {
+  font-size: 56px;
+  line-height: 0.9;
+}
+:is([data-theme="noir"], [data-theme="hyperion"]) .u-fig {
+  font-size: 34px;
+}
+:is([data-theme="noir"], [data-theme="hyperion"]) .u-card {
+  font-size: 32px;
+  line-height: 0.92;
+}
+:is([data-theme="noir"], [data-theme="hyperion"]) .u-num-xl {
+  font-size: min(62vw, 320px);
+}
+:is([data-theme="noir"], [data-theme="hyperion"]) .u-marquee {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--scrim);
+}
+:is([data-theme="noir"], [data-theme="hyperion"]) .poster[data-brand] {
+  --p-font: var(--font-anton);
+  --p-label: 13cqw;
+  --p-date: 23cqw;
+  font-weight: 400;
+}
+:is([data-theme="noir"], [data-theme="hyperion"]) .poster[data-brand] .poster-text {
+  line-height: 0.92;
+}
+
+/* A reader who chose another cut than the first (components/updatr/CutGuard.tsx):
+   the issue is held back until it wears theirs, and never for long. */
+html[data-cut="wait"] main {
+  visibility: hidden;
+  animation: cut-through 0s 1.5s forwards;
+}
+@keyframes cut-through {
+  to {
+    visibility: visible;
+  }
 }
