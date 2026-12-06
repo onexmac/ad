@@ -163,11 +163,11 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 @keyframes lib-fresh { from { opacity: 0; } }
 .lib-shelf { --gx: 18px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px var(--gx); padding: 0 12px; }
 /* THE BEDSIDE, over the sections (Marcos, 6 Dec: "only the current book goes there and let's make it bigger, let's
-   try 50% bigger so you only get a hint of more books at the bottom"): the book being read, alone, half as large again
-   as a book on a shelf, in the middle */
+   try 50% bigger so you only get a hint of more books at the bottom"; then "10% smaller, i barely see the ones
+   below"): the book being read, alone, in the middle, 1.35 times a book on a shelf */
 .hb-lib:not(.list) .lib-sec[data-sec="bed"] .lib-shelf { grid-template-columns: minmax(0, 1fr); justify-items: center; }
-.hb-lib:not(.list) .lib-sec[data-sec="bed"] .lib-card { width: calc((100% - var(--gx)) * .75); }
-.lib-sec[data-sec="bed"] .lib-book { font-size: 18px; }
+.hb-lib:not(.list) .lib-sec[data-sec="bed"] .lib-card { width: calc((100% - var(--gx)) * .675); }
+.lib-sec[data-sec="bed"] .lib-book { font-size: 16px; }
 /* a section with no books says what comes to lie in it, and takes a book let go on it */
 .lib-none { display: none; grid-column: 1 / -1; margin: 0; padding: 0 0 10px; font: italic 400 13px/1.5 var(--face); color: var(--mute); transition: color .2s ease; }
 .lib-shelf.none .lib-none { display: block; }
@@ -210,7 +210,7 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 .hb-lib.list .lib-shelf { grid-template-columns: minmax(0, 1fr); gap: 18px; padding-bottom: 24px; }
 .hb-lib.list .lib-card { flex-direction: row; align-items: flex-start; gap: 16px; padding: 0; }
 .hb-lib.list .lib-card > .bk { flex: none; width: 56px; }
-.hb-lib.list .lib-sec[data-sec="bed"] .lib-card > .bk { width: 84px; }
+.hb-lib.list .lib-sec[data-sec="bed"] .lib-card > .bk { width: 76px; }
 .hb-lib.list .lib-go { flex: 1; min-width: 0; padding: 4px 0 0; gap: 9px; }
 .hb-lib.list .lib-auth { display: block; }
 .hb-lib.list .lib-ch { display: none; }
