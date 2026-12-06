@@ -1,0 +1,31 @@
+{
+  "order": 18,
+  "author": "Louis Pergaud",
+  "year": "1912",
+  "publisher": "Mercure de France",
+  "place": "Paris",
+  "cover": {
+    "cloth": "tan",
+    "foil": "ink"
+  },
+  "editions": {
+    "en": {
+      "title": "The War of the Buttons",
+      "subtitle": "A novel of my twelfth year",
+      "titles": {
+        "BOOK ONE — THE WAR": "Book One — The War",
+        "BOOK TWO — MONEY!": "Book Two — Money!",
+        "BOOK THREE — THE HUT": "Book Three — The Hut"
+      },
+      "note": "Translated from Louis Pergaud's French of 1912.",
+      "dedication": {
+        "to": "To my friend",
+        "lines": [
+          "Edmond Rocher"
+        ]
+      },
+      "source": "Translated for this app from the French text of the 1912 edition (Project Gutenberg #56646), block for block.",
+      "rights": "Ours: a new translation of a public-domain text (Pergaud died in 1915)."
+    }
+  }
+}
