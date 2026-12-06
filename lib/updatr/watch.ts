@@ -113,7 +113,8 @@ export function makeWatching(key: string, seed: string[], onChange?: () => void)
     save(on);
   }
 
-  return Object.assign(useWatchingStore, { marks, setMarks });
+  // marks and setMarks: Updatr's sync, each answer with its time. read, write and subscribe: outside React too (Noticss's sync reads and replaces the list).
+  return Object.assign(useWatchingStore, { marks, setMarks, read: load, write: save, subscribe });
 }
 
 export const useWatching = makeWatching(KEY, SEED, localChange);

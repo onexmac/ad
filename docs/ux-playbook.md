@@ -102,7 +102,8 @@ matched; when they differ, Updatr is the newer and better-tested one.
      list at every frame (a lit row grows with it, padding on both sides),
      never full-size rows uncovered by a mask, which crops them.
    - Worked case: The Cubes' Master Mode box (`morph`, `spec`, `apply` and the
-     list's `pickFrame` in `lib/axis-cube/scene.js`): small beside the card,
+     list's `pickFrame` in `lib/axis-cube/scene.js` as it stood in `main` at
+     3.5.6, `af5a97e`; Master Mode left the tree on 4 Dec): small beside the card,
      big for the first-time card and each lesson's brief, narrowed by the
      list of lessons. In the keys' tour the list pushes nothing and shows at
      a fifth (its names at a tenth), so the box explaining it reads through.
@@ -204,6 +205,7 @@ matched; when they differ, Updatr is the newer and better-tested one.
 | Flap in | Words come up as a station's split-flap board shows them. Each character turns through a few random others, its new top half over the old bottom half for half a turn, and lands on its own. A character starts only once whatever covered its place has moved past it: the menu's left edge as the card widens, the cube as the Cube OS button widens for a new version. Leaving, each turns once to blank, left to right, before the container closes. No sound per flap, ever (a board's worth of clicks is noise). Reduced motion: the words are just there. | `flapLabel`, `menuFrame` and the version on the button (`verFrame`) in `lib/axis-cube/scene.js`; in React, over the page's own type, `FlapText` in `components/noticss/b/Flap.tsx` (each letter in a cell of its own width, so nothing shifts) | a turn 40 ms; 2–4 turns before its own; starts 2 px past the edge; out 50 ms apart; the button's widening spring `{240, 20}`; closing at the flaps' pace, a cell's width (14 px) every 0.05 s, the cube passing each cell just as it has gone blank |
 | Pixel flip | A pixel icon turns inside out a square at a time: each square switches between filled and hollow, at once, never a fade, until the icon is inverted. On the Cube OS button, as it widens for a new version: bottom right goes hollow, then bottom left, then in one step top left goes hollow as the hollow top right fills, so the fill looks pushed across. As the button closes (at the flaps' pace, faster) it runs the same steps in reverse, at its own pace, back to how it began. | `pixCube` (its `fills`) and the version on the button (`verFrame`, `sq`) in `lib/axis-cube/scene.js` | a step every 0.2 s from 0.1 s, out and back |
 | Top bar peek | On a screen change (walk ↔ search, a filter, a jump to a room), if the top bar was out of sight it drops in from above the frame, as if it had been waiting there, even when the new screen starts at the top. Only the bar, never the cards under it. Fully opaque, no fade. Its overshoot carries the whole page down with it at the same rhythm, and its fill (not its labels) stretches up to the frame's top so no gap opens. Sticky only while peeking; the next touch or wheel outside it sends it back up, and at the very top it is just in its place. A room jump lands just under where the bar will sit. | `PunchApp.tsx` (`reveal`, `park`, `PEEK_SPRING`), `Header.tsx` (`HeadPeek`), `RoomScroll.tsx` (`onArrive`) in `components/puncheo/` | spring `visualDuration 0.42, bounce 0.4`; starts bar height + 8 px above; hides on `{420, 40}` |
+| Zero jerks (moving between lists) | Nothing on screen jumps. An item whose status sends it to another section (shelved, archived, done) is set by keys on its own row, one tap each, lit when on; both off means undecided, and a lit key tapped again turns off. Never a dropdown: it costs a second tap. After a tap the row stays where it is for 2 s showing its new state; another tap restarts the wait, and one back to where it was cancels the move. Then it fades and shrinks while its height closes on a spring, so its neighbours glide in, and it fades and grows in at its new place. Each row keeps its own wait, so several changes leave one by one. The screen never jumps: the element at the middle of the viewport is the anchor, its top put back on every frame of the animation and after every re-render, whatever moves above or below it (`overflow-anchor: none` on the list, so the browser doesn't correct too). A row that opens holds itself still and grows downward. Marcos, 4 Dec: "the anchor should be in the middle of the screen. Anything that happens above or below doesn't move the screen position". | Hunny's shelf-picks page (an artifact, not in this repo): `restatus`, `leave`, `arrive`, `pickAnchor`, `holdAnchor` | wait 2 s; leave `{220, 26}`, opacity q², scale 0.92 → 1, height to 0; arrive `{260, 20}`, scale 0.96 → 1; open `{300, 24}` (about 2% overshoot), close `{420, 38}` |
 
 ## iOS Safari traps (each cost a round)
 
@@ -455,6 +457,66 @@ More traps found here:
   `jump()`, or pass `velocity` explicitly.
 - **Don't promote a layer for a motion that changes scale.** Chromium keeps
   the small raster and blurs the text.
+
+## Weight: what a page carries (Noticss 1.2.6 to 1.2.8)
+
+Measured on an emulated iPhone before and after; the numbers are in Noticss's
+changelog.
+
+- **A page carries what its first screen needs.** Data for other views (older
+  editions, other layouts) is fetched when asked for, from a route made once
+  and kept (`revalidate`, a cache tag). Never import a data folder into a
+  client component: the bundler puts all of it in a script. A `Link` to a
+  heavy page gets `prefetch={false}`.
+- **Photos at the size shown, from the host's own renditions.** Flickr's
+  letter sizes, Commons' `thumb/<w>px-`, WordPress's `-<w>x<h>` files (the
+  article's srcset, or the sizes WordPress always makes). The small one on a
+  card, the large one on the same `<img>` when it opens (the browser keeps the
+  old one up until the new one is in). Nothing copied into the repo.
+  `lib/noticss/photo.ts`, `scripts/noticss/shots.mjs`.
+- **Content that arrives on a schedule doesn't need a deploy.** It goes to the
+  portal's Upstash database through a route that marks the pages out of date
+  (`revalidateTag(tag, { expire: 0 })`), the files in git stay the archive and
+  the fallback, and a commit that only touches them skips the build
+  (`scripts/vercel-ignore.sh`). A GitHub workflow proves itself with GitHub's
+  own signed token (`lib/noticss/oidc.ts`): no secret to keep.
+
+## A reader across devices (Noticss 1.3.0)
+
+- **Local first, synced behind.** Every store keeps working from
+  localStorage, instantly; a sync module trades one document with the portal
+  in the background (on arrival, on coming back into view, 1.5 s after a
+  change). `lib/noticss/sync.ts`, `lib/noticss/reader.ts`.
+- **Merge item by item, latest wins, removals kept as marks.** Keep the last
+  agreed copy (the shadow) to tell a removal made here from an item that
+  arrived from elsewhere. Unit-test the merge (symmetric, idempotent).
+- **No accounts for one reader's devices.** A random id in an httpOnly
+  cookie, and a short code (an alphabet with no look-alikes, ten minutes, one
+  use, rate-limited) that hands the id to the next device. The box that does
+  it is the worked case of one element with flapping lines:
+  `components/noticss/b/Devices.tsx`.
+
+## When the page reloads by itself (Noticss 1.3.2)
+
+- **The browser did it, not the app.** iOS ends a tab's process when it uses
+  too much memory, in view or not, and Safari opens the page again. No event
+  fires, so nothing can be sent as it goes.
+- **Keep a note the next load can read.** A heartbeat in sessionStorage (it
+  outlives the process): in view or not, elements, photos and their decoded
+  memory (width × height × 4), crumbs of what the reader did. `pagehide` marks
+  it clean; a load that finds it not clean reports "killed".
+  `lib/noticss/telemetry.ts`, posted to `/kit/noticss/telemetry`, read only by
+  the app's workflow with its GitHub token (`report: yes`).
+- **Count photo pixels, not bytes.** A 138 KB JPEG of 1280 × 960 is 5 MB
+  decoded; twenty of them mounted at once is what iOS weighs. Emulation shows
+  the count but not the kill: test the limit on a real phone.
+- **Ask for the size each place needs** (Noticss 1.3.4). News sites give
+  photos at full size; the portal makes them the size they are shown at, about
+  2× the points of their place, once, kept by the CDN
+  (`app/(noticss)/kit/noticss/photo/route.ts`, sharp). It only takes links the
+  server signed (`lib/noticss/sign.ts`), so it is no open proxy. A header with
+  a character outside Latin-1 (an arrow) makes `new Response` throw: keep
+  headers ASCII.
 
 ## vvv: the vintage vignette viewport (`/`, `/ad`, `/kit`)
 

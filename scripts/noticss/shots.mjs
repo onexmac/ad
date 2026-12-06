@@ -13,12 +13,18 @@
  * Photos are linked, not copied: the repository is public and editions arrive
  * twice a day, so copying them would make it grow without end. Each link is
  * checked to answer with an image before it is kept.
+ *
+ * At the size a phone shows (1.2.7): a WordPress site's share image is often
+ * the original upload (a phone's 2 MB photo), so its own smaller rendition is
+ * linked instead, the widest up to 1280 px that the article page lists; when
+ * the page lists none, the sizes WordPress makes of every upload (1024 and
+ * 768 px), named from the original's own width and height.
  */
 
 const UA = "Mozilla/5.0 (compatible; Noticss/1.0; +https://magi0s.vercel.app/kit/noticss)";
 
 async function get(url, init = {}) {
-  return fetch(url, { redirect: "follow", signal: AbortSignal.timeout(12000), headers: { "user-agent": UA, ...(init.headers || {}) }, ...init });
+  return fetch(url, { redirect: "follow", signal: AbortSignal.timeout(12000), ...init, headers: { "user-agent": UA, ...(init.headers || {}) } });
 }
 
 const META = /<meta\s[^>]*>/gi;
@@ -48,10 +54,166 @@ export async function shareImage(pageUrl) {
     if (!found) return null;
     const abs = new URL(decode(found.trim()), res.url || pageUrl).href;
     if (!abs.startsWith("https://")) return null;
-    return (await isImage(abs)) ? abs : null;
+    const small = wpRendition(abs, html);
+    if (small && (await isImage(small))) return small;
+    if (!(await isImage(abs))) return null;
+    return (await wpSized(abs)) ?? abs;
   } catch {
     return null;
   }
+}
+
+/* ---------- the size a phone shows ---------- */
+
+/** The widest a photo needs to be (a phone's screen is about 1200 px across), and the narrowest worth taking. */
+const MAX_W = 1280;
+const MIN_W = 640;
+const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+/** True for a WordPress upload as uploaded (not one of its renditions, <name>-<w>x<h>.<ext>). */
+const wpOriginal = (url) => /\/wp-content\/uploads\//.test(url) && !/-\d+x\d+\.(jpe?g|png|webp|gif)(\.webp)?(\?.*)?$/i.test(url);
+
+/**
+ * WordPress keeps smaller renditions of every upload, named
+ * <name>-<width>x<height>.<ext>, and an article page lists them (srcset). The
+ * widest of them up to MAX_W, or null.
+ */
+export function wpRendition(url, html) {
+  if (!wpOriginal(url)) return null;
+  const clean = url.split(/[?#]/)[0];
+  const m = clean.match(/^(.*\/wp-content\/uploads\/(?:.*\/)?)([^/]+?)(-scaled)?(\.(?:jpe?g|png|webp|gif))(\.webp)?$/i);
+  if (!m) return null;
+  const [, dir, name, , ext] = m;
+  let best = null;
+  for (const x of html.matchAll(new RegExp(`${esc(name)}-(\\d+)x(\\d+)${esc(ext)}(\\.webp)?`, "gi"))) {
+    const w = Number(x[1]);
+    if (w >= MIN_W && w <= MAX_W && (!best || w > best.w)) best = { w, h: Number(x[2]), webp: x[3] ?? "" };
+  }
+  return best ? `${dir}${name}-${best.w}x${best.h}${ext}${best.webp}` : null;
+}
+
+/**
+ * When the page lists no rendition: WordPress makes the same sizes of every
+ * upload, "large" (to fit 1024 × 1024) and "medium_large" (768 wide), named
+ * from the original's width and height, which its first bytes give. Each
+ * guess is checked to answer with an image; rounding may differ by a pixel.
+ */
+export async function wpSized(url) {
+  if (!wpOriginal(url)) return null;
+  const m = url.split(/[?#]/)[0].match(/^(.*\/wp-content\/uploads\/(?:.*\/)?[^/]+?)(-scaled)?(\.(?:jpe?g|png|webp|gif))(\.webp)?$/i);
+  if (!m) return null;
+  const [, base, , ext, webp = ""] = m;
+  const size = await dimensions(url);
+  if (!size) return null;
+  const { w, h } = size;
+  const fits = [];
+  const large = Math.min(1, 1024 / w, 1024 / h);
+  if (large < 1) fits.push([Math.round(w * large), Math.round(h * large)]);
+  if (w > 768) fits.push([768, Math.round((h * 768) / w)]);
+  for (const [fw, fh] of fits) {
+    if (fw < MIN_W && fh < MIN_W) continue;
+    for (const d of [0, -1, 1]) {
+      const wide = w >= h;
+      const cw = wide ? fw : fw + d;
+      const ch = wide ? fh + d : fh;
+      const guess = `${base}-${cw}x${ch}${ext}${webp}`;
+      if (await isImage(guess)) return guess;
+    }
+  }
+  return null;
+}
+
+/** A photo's width and height, read from its first 256 KB (a phone's JPEG can carry that much before its size), or null. */
+async function dimensions(url) {
+  try {
+    const res = await get(url, { headers: { range: "bytes=0-262143" } });
+    if (!res.ok && res.status !== 206) return null;
+    const reader = res.body.getReader();
+    const parts = [];
+    let got = 0;
+    while (got < 262144) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      parts.push(value);
+      got += value.length;
+    }
+    reader.cancel().catch(() => {});
+    return sizeOf(Buffer.concat(parts));
+  } catch {
+    return null;
+  }
+}
+
+export function sizeOf(b) {
+  if (b.length > 24 && b.readUInt32BE(0) === 0x89504e47) return { w: b.readUInt32BE(16), h: b.readUInt32BE(20) };
+  if (b.length > 30 && b.toString("ascii", 0, 4) === "RIFF" && b.toString("ascii", 8, 12) === "WEBP") {
+    const kind = b.toString("ascii", 12, 16);
+    if (kind === "VP8 ") return { w: b.readUInt16LE(26) & 0x3fff, h: b.readUInt16LE(28) & 0x3fff };
+    if (kind === "VP8L") {
+      const n = b.readUInt32LE(21);
+      return { w: (n & 0x3fff) + 1, h: ((n >> 14) & 0x3fff) + 1 };
+    }
+    if (kind === "VP8X") return { w: b.readUIntLE(24, 3) + 1, h: b.readUIntLE(27, 3) + 1 };
+    return null;
+  }
+  if (b.length > 4 && b[0] === 0xff && b[1] === 0xd8) {
+    let i = 2;
+    while (i + 9 < b.length) {
+      if (b[i] !== 0xff) return null;
+      const marker = b[i + 1];
+      if (marker === 0xff) {
+        i++;
+        continue;
+      }
+      if (marker >= 0xc0 && marker <= 0xcf && marker !== 0xc4 && marker !== 0xc8 && marker !== 0xcc) return { w: b.readUInt16BE(i + 7), h: b.readUInt16BE(i + 5) };
+      i += 2 + b.readUInt16BE(i + 2);
+    }
+  }
+  return null;
+}
+
+/**
+ * For editions already made: each WordPress original swapped for its rendition
+ * (read again from the page it came from: a note's own, or for a storyline's
+ * photo, each of its notes' pages until one lists it).
+ */
+export async function shrinkShots(subjects) {
+  const pages = new Map();
+  const htmlOf = async (u) => {
+    if (!pages.has(u))
+      pages.set(
+        u,
+        get(u, { headers: { accept: "text/html" } })
+          .then((r) => (r.ok ? r.text() : ""))
+          .then((t) => t.slice(0, 600_000))
+          .catch(() => ""),
+      );
+    return pages.get(u);
+  };
+  let shrunk = 0;
+  const smaller = async (img, urls) => {
+    if (!img?.url || !wpOriginal(img.url)) return img;
+    for (const u of urls) {
+      if (!u) continue;
+      const small = wpRendition(img.url, await htmlOf(u));
+      if (small && (await isImage(small))) {
+        shrunk++;
+        return { ...img, url: small, color: img.color === img.url ? small : img.color };
+      }
+    }
+    const sized = await wpSized(img.url);
+    if (!sized) return img;
+    shrunk++;
+    return { ...img, url: sized, color: img.color === img.url ? sized : img.color };
+  };
+  const out = await pool(subjects, 4, async (s) => {
+    const urls = s.snippets.map((n) => n.source?.url);
+    const image = await smaller(s.image, urls);
+    const snippets = [];
+    for (const n of s.snippets) snippets.push({ ...n, image: await smaller(n.image, [n.source?.url]) });
+    return { ...s, image, snippets };
+  });
+  return { subjects: out, shrunk };
 }
 
 async function isImage(url) {

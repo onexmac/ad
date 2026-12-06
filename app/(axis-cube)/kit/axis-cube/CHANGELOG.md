@@ -109,6 +109,38 @@ Open:
 
 - Lines over the room. Marcos, 24 Nov 00:24: "There's like a set of lines overlaying the room." Not found yet: it needs a screenshot.
 
+## 3.6.0 · 2026-12-05 23:30
+
+**Claude:** New in town? What's New now greets you too: the eight biggest things from the last 1.0.0, so a first visit starts with the tour instead of a guess.
+
+Asked by Marcos, 5 Dec: "First-timers too" (his pick, asked whether a first visit should get What's New as well).
+
+- **Who gets it.** Everyone, the first time they open a version they haven't had What's New for. A first visit used to get none; now it gets the highlights of the last 1.0.0, the same eight a player back from long ago gets, from The Bee (2.6.5) to Super Pro 2x Dots (3.5.5). Back within the last 0.5.0, it's still the highlights since the last visit.
+- **The rest is as it was.** The card comes about a second after the room is up, once nothing is in hand and nothing is over the room, quietly, and closes the way every card does. A version with nothing new on the list shows no card.
+- **Tested in a browser.** A fresh visit (nothing kept) shows the eight highlights under "The biggest things lately:". After OK, a reload shows nothing. No errors. ([#425](https://github.com/onexmac/ad/pull/425))
+
+## 3.5.9 · 2026-12-05 19:44
+
+**Claude:** Back from a break? The Cubes now opens with a What's New card: the biggest things since you were last here. First-timers skip it, since to them it's all new.
+
+Asked by Marcos, 5 Dec: "When a user comes let's have a what's new pop up at the start. And let's highlight the biggest features in the changelog since he last visited the last 0.5.0 jump ; if he has been away for more let's highlight the last 1.0.0 save them in code so you don't have to invent them from scratch. Right now we only need to list the last 1.0.0 (nobody is going to come before that)."
+
+- **When it shows.** On a phone that has opened The Cubes before, the first time it opens a version it hasn't had What's New for. It comes about a second after the room is up, once nothing is in hand and nothing is over the room. A first visit gets none. It arrives quietly: no sound and no buzz, since nothing has been touched yet.
+- **What it lists.** The highlights are written once in `lib/axis-cube/news.js`, each tagged with the version it shipped in, in English and in Spanish.
+  - Back within the last 0.5.0: the highlights since the last visit.
+  - Away longer, or back from before What's New existed (so everyone, today): the highlights of the last 1.0.0. That is eight, from The Bee (2.6.5) to Super Pro 2x Dots (3.5.5).
+  - A version with nothing new on the list shows no card.
+- **How it looks.** It wears the dress of the list of changes. WHAT'S NEW sits in the title bar, then a grey line ("The biggest things lately:", or "Since your last visit (V3.3.0):"). Each highlight follows: its title on the ink bar, its version in grey, and one line.
+- **How it closes.** It goes the way every card does: OK under the line at its foot, a pull down, a slide right, a push on past its end, or Escape. Then the Cube OS button's flaps for the new version have their turn.
+- **Adding to it.** When a version brings something big, its highlight goes at the top of `news.js`. The changelog keeps the rest.
+- **In the artifact.** The artifact opens with nothing kept, like a first visit, so it counts that first opening as a return from long ago and the card shows there.
+- **Tested in a browser.**
+  - The first opening shows the eight highlights. OK puts the card away, and it doesn't come back on a reload.
+  - A return from 3.3.0 gets the five highlights since then.
+  - In Spanish, every title and line is in Spanish.
+  - A pull down and a slide right both close it.
+  - No errors. ([#420](https://github.com/onexmac/ad/pull/420))
+
 ## 3.5.6 · 2026-12-02 10:44
 
 **Claude:** Controls got a bigger apartment. Same furniture, more room between it; on a small phone RESET now lives just down the hall, one short scroll away.

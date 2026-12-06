@@ -46,6 +46,12 @@
           "name": "Eukaryote",
           "description": "Ensayo: la eucariogénesis como el filtro de Fermi, con una línea de tiempo del Big Bang a hoy",
           "code": "app/(eukaryote)/kit/eukaryote"
+        },
+        {
+          "slug": "hunny",
+          "name": "Hunny",
+          "description": "Un lector para The Book of Hunny y Winnie-the-Pooh, en inglés y en español, con los dibujos de Shepard",
+          "code": "app/(hunny)/kit/hunny"
         }
       ]
     },

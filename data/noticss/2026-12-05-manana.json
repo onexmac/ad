@@ -1,0 +1,2528 @@
+{
+  "schemaVersion": 7,
+  "date": "2026-12-05",
+  "slot": "manana",
+  "number": 19,
+  "generatedAt": "2026-12-05T19:44:04.874Z",
+  "isSample": false,
+  "weather": {
+    "place": "Cartago",
+    "tempC": 21,
+    "maxC": 22,
+    "minC": 15,
+    "code": 3,
+    "condition": "nublado",
+    "glyph": "cloud",
+    "cloudCover": 100,
+    "rainProb": 6,
+    "sunrise": "05:39",
+    "sunset": "17:13",
+    "rainHours": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      5,
+      6,
+      5,
+      3,
+      2,
+      2,
+      2,
+      2,
+      1,
+      1
+    ],
+    "sky": [
+      "#2b476d",
+      "#59789d",
+      "#92a8bf",
+      "#cad0cd",
+      "#ecdbc1"
+    ],
+    "source": {
+      "name": "Open-Meteo",
+      "url": "https://open-meteo.com/",
+      "lang": null
+    }
+  },
+  "indicators": [
+    {
+      "id": "usd_crc",
+      "label": "Dólar",
+      "value": "₡444,44",
+      "delta": -0.57,
+      "unit": "CRC",
+      "note": "venta · BCCR",
+      "series": [
+        449.04,
+        447.54,
+        446.48,
+        446.17,
+        445.2,
+        446.3,
+        445.95,
+        445.88,
+        447.41,
+        445.39,
+        445.01,
+        444.44
+      ],
+      "seriesNote": "Venta de referencia BCCR del 18 nov al 3 dic según crdeclara.com; 4 dic según La Nación y Delfino. Dos agregadores muestran ₡445,26, sin verificar en el BCCR."
+    },
+    {
+      "id": "tba",
+      "label": "Tasa Básica",
+      "value": "3,56 %",
+      "delta": 0,
+      "unit": "%",
+      "note": "BCCR",
+      "series": [
+        3.59,
+        3.56,
+        3.55,
+        3.56,
+        3.56,
+        3.56,
+        3.56
+      ],
+      "seriesNote": "Comunicados del BCCR: 10 sep, 1 oct, 5 nov, 12 nov (dato del blog de Alegra), 19 nov, 26 nov y 3 dic de 2026."
+    },
+    {
+      "id": "contenedor",
+      "label": "Contenedor",
+      "value": "US$4.308",
+      "delta": 276,
+      "unit": "USD/40ft",
+      "note": "Drewry WCI",
+      "series": [
+        4434,
+        4429,
+        4176,
+        4032,
+        4308
+      ],
+      "seriesNote": "Drewry WCI: 1 oct, 29 oct, 19 nov, 26 nov y 3 dic de 2026; faltan semanas intermedias."
+    },
+    {
+      "id": "cemento",
+      "label": "Cemento",
+      "value": null,
+      "delta": null,
+      "unit": "índice",
+      "note": "INEC",
+      "series": null,
+      "seriesNote": null
+    },
+    {
+      "id": "acero",
+      "label": "Varilla",
+      "value": null,
+      "delta": null,
+      "unit": "índice",
+      "note": "INEC",
+      "series": null,
+      "seriesNote": null
+    }
+  ],
+  "subjects": [
+    {
+      "id": "presupuesto-2027-segundo-debate",
+      "category": "politica",
+      "scope": "cr",
+      "importance": 3,
+      "headline": true,
+      "imageQuery": "Costa Rica Legislative Assembly building",
+      "title": "El Presupuesto 2027 ya es ley con normas anuladas por la Sala IV",
+      "synopsis": "Laura Fernández y Rodrigo Chaves firmaron la Ley 10.996, publicada el viernes en La Gaceta con las normas que la Sala IV ordenó eliminar, como ₡29.843 millones condicionados al Poder Judicial. UCCAEP, la Cámara de Industrias y la presidenta de la Corte lo presentan como un problema de seguridad jurídica. Lo clave es si la Sala dicta medidas urgentes antes del 1 de enero.",
+      "image": {
+        "url": "https://www.nacion.com/resizer/v2/D5VOPQ6T45ET5OBZ2IVNNHRY2U.jpg?smart=true&auth=66c726f73169ffcfcb4ad6d96e51b73fc7aa2daa8b3293017b72c94e75b1a60f&width=1440",
+        "color": "https://www.nacion.com/resizer/v2/D5VOPQ6T45ET5OBZ2IVNNHRY2U.jpg?smart=true&auth=66c726f73169ffcfcb4ad6d96e51b73fc7aa2daa8b3293017b72c94e75b1a60f&width=1440",
+        "alt": "El Presupuesto 2027 ya es ley con normas anuladas por la Sala IV",
+        "credit": "La Nación"
+      },
+      "snippets": [
+        {
+          "id": "presupuesto-2027-segundo-debate-firma",
+          "kind": "event",
+          "importance": 3,
+          "published": "2026-12-04",
+          "headline": "Firmado y publicado en La Gaceta",
+          "body": "La presidenta Laura Fernández y el ministro Rodrigo Chaves firmaron el jueves 3 de diciembre la Ley N.° 10.996. Salió el viernes 4 en el Alcance N.° 161 de La Gaceta, con las disposiciones que los magistrados ordenaron eliminar.",
+          "why": "El choque con la Sala IV pasó del plenario al Diario Oficial.",
+          "image": {
+            "url": "https://live.staticflickr.com/1091/747112184_04d21fb9ce_b.jpg",
+            "color": "https://live.staticflickr.com/1091/747112184_04d21fb9ce_b.jpg",
+            "alt": "Firmado y publicado en La Gaceta",
+            "credit": "Archivo · dungodung · flickr · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "presupuesto",
+            "sala iv"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/politica/laura-fernandez-y-rodrigo-chaves-firman/4CTLVHXPOZFBFA36NXGMG73ASY/story/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "presupuesto-2027-segundo-debate-judicial",
+          "kind": "number",
+          "importance": 3,
+          "published": "2026-12-04",
+          "headline": "₡29.843 millones y 2.463 plazas en suspenso",
+          "body": "La ley condiciona ₡29.843 millones y 2.463 plazas del Poder Judicial a estudios técnicos, avales de la Contraloría y a la comisión legislativa de gasto que preside Gonzalo Ramírez (PPSO). También recorta ₡8.048 millones de fondos postergados del FEES.",
+          "why": "La Corte había advertido de una paralización parcial desde el 1 de enero.",
+          "image": {
+            "url": "https://live.staticflickr.com/3955/15283738440_fd37e82eeb_b.jpg",
+            "color": "https://live.staticflickr.com/3955/15283738440_fd37e82eeb_b.jpg",
+            "alt": "₡29.843 millones y 2.463 plazas en suspenso",
+            "credit": "Archivo · NASAKennedy · nasa · CC BY-NC",
+            "stock": true
+          },
+          "tags": [
+            "poder judicial",
+            "fees"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/politica/laura-fernandez-y-rodrigo-chaves-firman/4CTLVHXPOZFBFA36NXGMG73ASY/story/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "presupuesto-2027-segundo-debate-amparo",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-12-04",
+          "headline": "La oposición acude a la Sala IV",
+          "body": "El Frente Amplio presentó un recurso de amparo contra Hacienda y el Poder Ejecutivo, anunció acciones penales y pedirá medidas urgentes. El PLN también acude a la Sala.",
+          "why": null,
+          "image": {
+            "url": "https://www.larepublica.net/media-library/image.png?id=68829980&width=1200&height=600&coordinates=0%2C14%2C0%2C14",
+            "color": "https://www.larepublica.net/media-library/image.png?id=68829980&width=1200&height=600&coordinates=0%2C14%2C0%2C14",
+            "alt": "La oposición acude a la Sala IV",
+            "credit": "La República"
+          },
+          "tags": [
+            "oposicion",
+            "sala iv"
+          ],
+          "source": {
+            "name": "La República",
+            "url": "https://www.larepublica.net/oposicion-acude-a-la-sala-iv-por-desacato-de-pueblo-soberano-a-sentencias-sobre-presupuesto-2027/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "presupuesto-2027-segundo-debate-corte",
+          "kind": "quote",
+          "importance": 2,
+          "published": "2026-12-04",
+          "headline": "La presidenta de la Corte habla a los empresarios",
+          "body": "Patricia Vargas preguntó en un video: \"¿Qué seguridad tiene un empresario o un inversionista que acude a los tribunales para defender sus derechos…?\".",
+          "why": "El argumento de la seguridad jurídica toca a cualquier empresa que dependa de que un fallo se cumpla.",
+          "image": {
+            "url": "https://www.elfinancierocr.com/resizer/v2/HVO4SLXQXFFQHH7FVIONZNPJDY.JPG?smart=true&auth=53cfc34d135965984c40caa25f96e5357f55b0642c88ed301f6ed66cbc31a758&width=1440",
+            "color": "https://www.elfinancierocr.com/resizer/v2/HVO4SLXQXFFQHH7FVIONZNPJDY.JPG?smart=true&auth=53cfc34d135965984c40caa25f96e5357f55b0642c88ed301f6ed66cbc31a758&width=1440",
+            "alt": "La presidenta de la Corte habla a los empresarios",
+            "credit": "El Financiero"
+          },
+          "tags": [
+            "corte",
+            "seguridad juridica"
+          ],
+          "source": {
+            "name": "El Financiero",
+            "url": "https://www.elfinancierocr.com/economia-y-politica/presidenta-de-la-corte-advierte-a-los-empresarios/KS24PJ6BEFFDBOB6SJXQB73EN4/story/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "presupuesto-2027-segundo-debate-uccaep",
+          "kind": "quote",
+          "importance": 2,
+          "published": "2026-12-04",
+          "headline": "UCCAEP: \"un escenario inédito\"",
+          "body": "UCCAEP y la Cámara de Industrias condenaron el desacato a la Sala IV y hablaron de \"un escenario inédito\".",
+          "why": null,
+          "image": {
+            "url": "https://www.larepublica.net/media-library/image.png?id=68825614&width=1200&height=600&coordinates=0%2C14%2C0%2C14",
+            "color": "https://www.larepublica.net/media-library/image.png?id=68825614&width=1200&height=600&coordinates=0%2C14%2C0%2C14",
+            "alt": "UCCAEP: \"un escenario inédito\"",
+            "credit": "La República"
+          },
+          "tags": [
+            "uccaep",
+            "sector privado"
+          ],
+          "source": {
+            "name": "La República",
+            "url": "https://www.larepublica.net/uccaep-pide-proteger-seguridad-juridica-y-condena-desacato-de-pueblo-soberano-a-sala-iv/",
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "deficit-fiscal-octubre",
+      "category": "economia",
+      "scope": "cr",
+      "importance": 3,
+      "headline": true,
+      "imageQuery": "Costa Rica Ministry of Finance building",
+      "title": "El déficit sube al 3,1% del PIB y los intereses ya cuestan 4%",
+      "synopsis": "A octubre, el déficit del Gobierno Central llegó a ₡1,65 billones, 3,1% del PIB frente a 2,6% un año antes, y los intereses sumaron 4,0% del PIB. El superávit primario se achica a 0,9% y la recaudación tributaria creció apenas 0,4%, lo que pesa sobre la deuda y los eurobonos. Por vigilar: el cierre de noviembre y diciembre y si se sostiene el repunte del IVA de octubre.",
+      "image": {
+        "url": "https://www.elfinancierocr.com/resizer/v2/PCDSONXYE5E3PHTU6TW3665SKI.png?smart=true&auth=b01d4de376141e304d7c4969381aa601573375a8cecb56af6a6298be3d262f65&width=1440",
+        "color": "https://www.elfinancierocr.com/resizer/v2/PCDSONXYE5E3PHTU6TW3665SKI.png?smart=true&auth=b01d4de376141e304d7c4969381aa601573375a8cecb56af6a6298be3d262f65&width=1440",
+        "alt": "El déficit sube al 3,1% del PIB y los intereses ya cuestan 4%",
+        "credit": "El Financiero"
+      },
+      "snippets": [
+        {
+          "id": "deficit-fiscal-octubre-deficit",
+          "kind": "number",
+          "importance": 3,
+          "published": "2026-12-04",
+          "headline": "Déficit de 3,1% del PIB",
+          "body": "El déficit financiero sumó ₡1.654.854 millones a octubre, ₡312.720 millones más que un año antes; equivale al 3,1% del PIB frente al 2,6% de entonces.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3689/11364264214_469cefe10d_b.jpg",
+            "color": "https://live.staticflickr.com/3689/11364264214_469cefe10d_b.jpg",
+            "alt": "Déficit de 3,1% del PIB",
+            "credit": "Archivo · J. Tewell · flickr · CC BY-NC",
+            "stock": true
+          },
+          "tags": [
+            "deficit",
+            "finanzas publicas"
+          ],
+          "source": {
+            "name": "El Financiero",
+            "url": "https://www.elfinancierocr.com/finanzas/pago-de-intereses-presiona-el-deficit-fiscal-que/UOUR244G7NASDH5FEURLYGPWOY/story/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "deficit-fiscal-octubre-intereses",
+          "kind": "number",
+          "importance": 3,
+          "published": "2026-12-04",
+          "headline": "Intereses: 4,0% del PIB",
+          "body": "El pago de intereses sumó ₡2.107.992 millones, el 4,0% del PIB, y la deuda llegó al 61,2% del PIB, por encima del piso de 58,9% de 2024.",
+          "why": "La factura de intereses se come el superávit primario.",
+          "image": {
+            "url": "https://live.staticflickr.com/3233/3591165715_31c7c72938_b.jpg",
+            "color": "https://live.staticflickr.com/3233/3591165715_31c7c72938_b.jpg",
+            "alt": "Intereses: 4,0% del PIB",
+            "credit": "Archivo · J. Tewell · flickr · CC BY-NC",
+            "stock": true
+          },
+          "tags": [
+            "deuda",
+            "intereses"
+          ],
+          "source": {
+            "name": "El Financiero",
+            "url": "https://www.elfinancierocr.com/finanzas/pago-de-intereses-presiona-el-deficit-fiscal-que/UOUR244G7NASDH5FEURLYGPWOY/story/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "deficit-fiscal-octubre-primario",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-12-04",
+          "headline": "Superávit primario baja a 0,9%",
+          "body": "El superávit primario bajó a 0,9% del PIB (₡453.138 millones), frente a 1,1% en 2025. Los gastos crecieron 5,4% y los ingresos 1,4%.",
+          "why": null,
+          "image": {
+            "url": "https://www.nacion.com/resizer/v2/55QKYRNV65CSHFQCURWGSTI46E.jpg?smart=true&auth=0689cc07dba0b0c4b4fcdbee90e6d00b98c01e9697cf0abf974930f0fd093521&width=1440",
+            "color": "https://www.nacion.com/resizer/v2/55QKYRNV65CSHFQCURWGSTI46E.jpg?smart=true&auth=0689cc07dba0b0c4b4fcdbee90e6d00b98c01e9697cf0abf974930f0fd093521&width=1440",
+            "alt": "Superávit primario baja a 0,9%",
+            "credit": "La Nación"
+          },
+          "tags": [
+            "superavit primario"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/economia/ocde-senala-deterioro-de-finanzas-publicas-de/L274V6FPGRAIXCBJ3YSVOGLWCY/story/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "deficit-fiscal-octubre-tributos",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-12-04",
+          "headline": "Recaudación casi estancada",
+          "body": "La recaudación tributaria fue de ₡5.403.410 millones, apenas 0,4% más que el año anterior. Solo en octubre, los ingresos totales crecieron 16,5% interanual, impulsados por el IVA.",
+          "why": null,
+          "image": {
+            "url": "https://www.nacion.com/resizer/v2/55QKYRNV65CSHFQCURWGSTI46E.jpg?smart=true&auth=0689cc07dba0b0c4b4fcdbee90e6d00b98c01e9697cf0abf974930f0fd093521&width=1440",
+            "color": "https://www.nacion.com/resizer/v2/55QKYRNV65CSHFQCURWGSTI46E.jpg?smart=true&auth=0689cc07dba0b0c4b4fcdbee90e6d00b98c01e9697cf0abf974930f0fd093521&width=1440",
+            "alt": "Recaudación casi estancada",
+            "credit": "La Nación"
+          },
+          "tags": [
+            "impuestos",
+            "iva"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/economia/ocde-senala-deterioro-de-finanzas-publicas-de/L274V6FPGRAIXCBJ3YSVOGLWCY/story/",
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ocde-recorte-crecimiento-cr",
+      "category": "economia",
+      "scope": "cr",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "San José Costa Rica skyline",
+      "title": "La OCDE recorta al 3% el crecimiento de Costa Rica en 2026",
+      "synopsis": "La OCDE proyecta 3% para 2026, 3,2% para 2027 y 3,4% para 2028, por debajo del 3,5% que preveía en junio y del 3,2% del BCCR. Es el tercer recorte en un año, por el menor dinamismo del consumo y de las zonas francas, y pide cumplir la regla fiscal con la deuda rumbo a 62,4% del PIB en 2028. Por vigilar: el IMAE de octubre y el próximo Informe de Política Monetaria.",
+      "image": {
+        "url": "https://www.nacion.com/resizer/v2/55QKYRNV65CSHFQCURWGSTI46E.jpg?smart=true&auth=0689cc07dba0b0c4b4fcdbee90e6d00b98c01e9697cf0abf974930f0fd093521&width=1440",
+        "color": "https://www.nacion.com/resizer/v2/55QKYRNV65CSHFQCURWGSTI46E.jpg?smart=true&auth=0689cc07dba0b0c4b4fcdbee90e6d00b98c01e9697cf0abf974930f0fd093521&width=1440",
+        "alt": "La OCDE recorta al 3% el crecimiento de Costa Rica en 2026",
+        "credit": "La Nación"
+      },
+      "snippets": [
+        {
+          "id": "ocde-recorte-crecimiento-cr-proyeccion",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-12-04",
+          "headline": "3%, 3,2% y 3,4%",
+          "body": "El informe Perspectivas Económicas proyecta crecimientos de 3% en 2026, 3,2% en 2027 y 3,4% en 2028, y una deuda pública de 62,4% del PIB en 2028.",
+          "why": null,
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/San_Jos%C3%A9_Uno.jpg/1280px-San_Jos%C3%A9_Uno.jpg",
+            "color": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/San_Jos%C3%A9_Uno.jpg/1280px-San_Jos%C3%A9_Uno.jpg",
+            "alt": "3%, 3,2% y 3,4%",
+            "credit": "Archivo · Tico73 · Wikimedia Commons · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "ocde",
+            "crecimiento"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/economia/ocde-senala-deterioro-de-finanzas-publicas-de/L274V6FPGRAIXCBJ3YSVOGLWCY/story/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "ocde-recorte-crecimiento-cr-recorte",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-12-04",
+          "headline": "Por debajo de junio y del BCCR",
+          "body": "El 3% queda debajo del 3,5% que la OCDE proyectaba en junio, del 4,2% de diciembre de 2025 y del 3,2% del BCCR. La causa es la pérdida de dinamismo del consumo y de las zonas francas.",
+          "why": null,
+          "image": {
+            "url": "https://cdn.forbescentroamerica.com/2026/12/image-18.png",
+            "color": "https://cdn.forbescentroamerica.com/2026/12/image-18.png",
+            "alt": "Por debajo de junio y del BCCR",
+            "credit": "Forbes Centroamérica"
+          },
+          "tags": [
+            "ocde",
+            "zonas francas"
+          ],
+          "source": {
+            "name": "Forbes Centroamérica",
+            "url": "https://forbescentroamerica.com/2026/12/04/ocde-recorta-proyeccion-de-crecimiento-de-costa-rica-al-3-en-2026",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "ocde-recorte-crecimiento-cr-imae",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-12-04",
+          "headline": "IMAE de 2,4% en septiembre",
+          "body": "La actividad económica creció 2,4% interanual en septiembre y el régimen especial, principal motor, bajó a 0,6%.",
+          "why": null,
+          "image": {
+            "url": "https://images.hoy.cr/wp-content/uploads/2025/12/Dispositivos-medicos-1024x678.jpg",
+            "color": "https://images.hoy.cr/wp-content/uploads/2025/12/Dispositivos-medicos-1024x678.jpg",
+            "alt": "IMAE de 2,4% en septiembre",
+            "credit": "CRHoy"
+          },
+          "tags": [
+            "imae"
+          ],
+          "source": {
+            "name": "CRHoy",
+            "url": "https://crhoy.com/economia/ocde-recorta-proyeccion-de-crecimiento-economico-para-2026/",
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "boquete-projects-contratos",
+      "category": "politica",
+      "scope": "cr",
+      "importance": 3,
+      "headline": true,
+      "imageQuery": "solar farm Costa Rica",
+      "title": "Boquete Projects: $86 millones del AyA y el ICE en ocho meses",
+      "synopsis": "Una firma panameña sin empleados en Costa Rica, inscrita en Sicop en marzo, ganó cuatro contratos por $86 millones del AyA y el ICE por urgencia o proceso especial, con menos controles de la Contraloría. La novedad: Bicsa, banco del BCR y el BN, ofreció financiar el 100% del parque solar, hasta $84,8 millones. Por vigilar: las respuestas del ICE, el AyA y Bicsa, y si actúan la Contraloría, la Fiscalía o la Asamblea.",
+      "image": {
+        "url": "https://www.nacion.com/resizer/v2/ZX3LRL6TVFADPJ6KA7JI3XWNVU.png?smart=true&auth=4c4cb13cf57d24ffde2b7c27df52617f88a505f840d13395e7f6d359b34d78f9&width=1440",
+        "color": "https://www.nacion.com/resizer/v2/ZX3LRL6TVFADPJ6KA7JI3XWNVU.png?smart=true&auth=4c4cb13cf57d24ffde2b7c27df52617f88a505f840d13395e7f6d359b34d78f9&width=1440",
+        "alt": "Boquete Projects: $86 millones del AyA y el ICE en ocho meses",
+        "credit": "La Nación"
+      },
+      "snippets": [
+        {
+          "id": "boquete-projects-contratos-cuatro",
+          "kind": "number",
+          "importance": 3,
+          "published": "2026-12-04",
+          "headline": "Cuatro contratos por $86 millones",
+          "body": "Boquete Projects Managements S. A. se inscribió en Sicop en marzo de 2026 y en ocho meses ganó cuatro contratos por $86 millones (unos ₡38.000 millones). No tiene empleados en Costa Rica y firma desde Panamá.",
+          "why": null,
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Alajuela_Costa_Rica_garden_tub_May_2018.png/1280px-Alajuela_Costa_Rica_garden_tub_May_2018.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "color": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Alajuela_Costa_Rica_garden_tub_May_2018.png/1280px-Alajuela_Costa_Rica_garden_tub_May_2018.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "alt": "Cuatro contratos por $86 millones",
+            "credit": "Archivo · Asdfjrjjj · Wikimedia Commons · CC BY-SA 4.0",
+            "stock": true
+          },
+          "tags": [
+            "contratacion publica",
+            "ice",
+            "aya"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/economia/quien-y-que-es-boquete-projects-la-empresa-sin/GTE3Z4EJXNAYJDOOGFD6ZXLPBM/story/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "boquete-projects-contratos-ice",
+          "kind": "fact",
+          "importance": 2,
+          "published": null,
+          "headline": "El ICE adjudicó dos días después de una denuncia",
+          "body": "El ICE adjudicó el 21 de agosto el parque solar de 93,62 MW en Montes de Oro, por $78,34 millones, al consorcio de Boquete con la china Zhejiang, dos días después de que SUMEC-CHEC denunciara supuestos datos falsos de experiencia.",
+          "why": null,
+          "image": {
+            "url": "https://www.nacion.com/resizer/v2/FYKKEXLVLNC5BDBA3G5QVYSM2U.png?smart=true&auth=0baac48e9537f84ba3835ba4dbe400a070ed28f12f71f2942c02b610131cde64&width=1440",
+            "color": "https://www.nacion.com/resizer/v2/FYKKEXLVLNC5BDBA3G5QVYSM2U.png?smart=true&auth=0baac48e9537f84ba3835ba4dbe400a070ed28f12f71f2942c02b610131cde64&width=1440",
+            "alt": "El ICE adjudicó dos días después de una denuncia",
+            "credit": "La Nación"
+          },
+          "tags": [
+            "ice",
+            "energia solar"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/economia/ice-adjudico-contrato-de-783-millones-a-consorcio/QVFGQOUC7BGEZP7WJGEBQIMWHU/story/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "boquete-projects-contratos-aya",
+          "kind": "fact",
+          "importance": 2,
+          "published": null,
+          "headline": "Urgencia con una alerta verde",
+          "body": "El AyA justificó la compra urgente de 16 cisternas con una alerta verde de la CNE, que según la CNE implica solo vigilancia. Boquete no entregó a tiempo y aun así recibió dos contratos más por ₡2.717 millones en octubre.",
+          "why": null,
+          "image": {
+            "url": "https://www.nacion.com/resizer/v2/5QDOBTUUERE4DMOL55RNF5YUM4.png?smart=true&auth=cd906396b1122bfd048c433d4a1fac3505062a0c83795f8d42916b41a9810230&width=1440",
+            "color": "https://www.nacion.com/resizer/v2/5QDOBTUUERE4DMOL55RNF5YUM4.png?smart=true&auth=cd906396b1122bfd048c433d4a1fac3505062a0c83795f8d42916b41a9810230&width=1440",
+            "alt": "Urgencia con una alerta verde",
+            "credit": "La Nación"
+          },
+          "tags": [
+            "aya",
+            "urgencia"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/economia/aya-justifico-millonaria-contratacion-de-urgencia/O7JOKQXFMFHHRPPGLT2JZ2ZOLI/story/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "boquete-projects-contratos-bicsa",
+          "kind": "fact",
+          "importance": 3,
+          "published": "2026-12-04",
+          "headline": "Bicsa ofreció financiar el 100%",
+          "body": "Bicsa, propiedad del BCR y el BN, emitió una carta de intención para financiar hasta $84,8 millones del proyecto, seis semanas después de que Boquete se inscribiera en Sicop.",
+          "why": "La serie alcanza ahora a la banca estatal.",
+          "image": {
+            "url": "https://www.nacion.com/resizer/v2/C4HV7NJZ7ZBI3CMI5N23GJGTTA.jpg?smart=true&auth=d52f8751099c486ff4a4fcab1b306a59841e94f13d12698b201c08b1d55fa2bc&width=1440",
+            "color": "https://www.nacion.com/resizer/v2/C4HV7NJZ7ZBI3CMI5N23GJGTTA.jpg?smart=true&auth=d52f8751099c486ff4a4fcab1b306a59841e94f13d12698b201c08b1d55fa2bc&width=1440",
+            "alt": "Bicsa ofreció financiar el 100%",
+            "credit": "La Nación"
+          },
+          "tags": [
+            "bicsa",
+            "banca estatal"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/economia/bicsa-propiedad-del-bcr-y-bn-ofrecio-a-empresa/UEH75LS3ERHP5EI42O26J36QMQ/story/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "boquete-projects-contratos-duena",
+          "kind": "fact",
+          "importance": 1,
+          "published": null,
+          "headline": "La dueña niega vínculos con los Carretero",
+          "body": "Coralia Campos Alveo declaró en 2021 que trabajaba para Roberto Carretero, hoy sancionado por la OFAC de EE. UU.; ella niega cualquier vínculo con esa familia.",
+          "why": null,
+          "image": {
+            "url": "https://www.nacion.com/resizer/v2/3O23JUUCUVDUZOQAWFQEGLZOBY.png?smart=true&auth=6bd470f8e473e42a841d4a1f704abf6fe83c266669bc49fb9de38cac5f18993e&width=1440",
+            "color": "https://www.nacion.com/resizer/v2/3O23JUUCUVDUZOQAWFQEGLZOBY.png?smart=true&auth=6bd470f8e473e42a841d4a1f704abf6fe83c266669bc49fb9de38cac5f18993e&width=1440",
+            "alt": "La dueña niega vínculos con los Carretero",
+            "credit": "La Nación"
+          },
+          "tags": [
+            "ofac"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/economia/que-se-sabe-de-la-duena-de-boquete-projects/DD3GQ34Q3RAXNNB7BIZPDNMHIQ/story/",
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tarifas-electricas-2027",
+      "category": "economia",
+      "scope": "cr",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "electricity meter Costa Rica home",
+      "title": "La luz del ICE subiría cerca de 8% en 2027",
+      "synopsis": "La Aresep propuso alzas preliminares de alrededor de 8% para clientes del ICE y 5,56% para la CNFL, frente a 14,15% y 11,26% con las cifras del ICE, por el gasto en combustibles térmicos. Sube el costo de operar para hogares y empresas, aunque JASEC, la distribuidora de Cartago, aún no tiene cifra. Por vigilar: la audiencia pública, la resolución final y el porcentaje para JASEC.",
+      "image": {
+        "url": "https://img.delfino.cr/wp-content/uploads/2026/05/kmarius-electric-5286594_1920-1024x683.jpg",
+        "color": "https://img.delfino.cr/wp-content/uploads/2026/05/kmarius-electric-5286594_1920-1024x683.jpg",
+        "alt": "La luz del ICE subiría cerca de 8% en 2027",
+        "credit": "Delfino"
+      },
+      "snippets": [
+        {
+          "id": "tarifas-electricas-2027-propuesta",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-12-04",
+          "headline": "8% para el ICE, 5,56% para la CNFL",
+          "body": "Son resultados preliminares anunciados por la Aresep el viernes 4 de diciembre para las tarifas de 2027.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/34/68407446_f684b6180c_b.jpg",
+            "color": "https://live.staticflickr.com/34/68407446_f684b6180c_b.jpg",
+            "alt": "8% para el ICE, 5,56% para la CNFL",
+            "credit": "Archivo · Mary Thorman · flickr · CC BY-NC-ND",
+            "stock": true
+          },
+          "tags": [
+            "aresep",
+            "electricidad"
+          ],
+          "source": {
+            "name": "Delfino",
+            "url": "https://delfino.cr/2026/12/aresep-propone-aumento-del-8-en-tarifas-electricas-del-ice-y-del-5-en-las-de-la-cnfl-para-2027",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "tarifas-electricas-2027-ice",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-12-04",
+          "headline": "Con los cálculos del ICE, 14,15%",
+          "body": "La Aresep redujo 40% la generación térmica proyectada por el ICE y repartió en dos años gastos pendientes; con las estimaciones del ICE, las alzas habrían sido de 14,15% y 11,26%.",
+          "why": null,
+          "image": {
+            "url": "https://www.elfinancierocr.com/resizer/v2/6U6ARHJQWFFCHG6OBSNEOW4DFA.jpg?smart=true&auth=482b5f7c5b0303ce91bad90ff08ba7b49de80559bdf33f68556244e2ca5d35bd&width=1440",
+            "color": "https://www.elfinancierocr.com/resizer/v2/6U6ARHJQWFFCHG6OBSNEOW4DFA.jpg?smart=true&auth=482b5f7c5b0303ce91bad90ff08ba7b49de80559bdf33f68556244e2ca5d35bd&width=1440",
+            "alt": "Con los cálculos del ICE, 14,15%",
+            "credit": "El Financiero"
+          },
+          "tags": [
+            "ice",
+            "generacion termica"
+          ],
+          "source": {
+            "name": "El Financiero",
+            "url": "https://www.elfinancierocr.com/economia-y-politica/tarifa-electrica-del-ice-subiria-cerca-de-8-y-la/O5HOZAL5ANC3DBPXVJ7UJWUSUM/story/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "tarifas-electricas-2027-combustibles",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-12-04",
+          "headline": "Combustibles: de ₡86.000 a ₡65.000 millones",
+          "body": "El gasto reconocido en combustibles pasa de ₡86.000 millones a ₡65.000 millones. El ICE y la CNFL suman el 75,82% de los 2.043.471 usuarios del país.",
+          "why": null,
+          "image": {
+            "url": "https://www.nacion.com/resizer/v2/64J6BC6GSREWFKUVAFL54AN6N4.JPG?smart=true&auth=77314523e4eb8cb67187fc732e05c9e9023acfc53bf475002781a78ac64d5da5&width=1440",
+            "color": "https://www.nacion.com/resizer/v2/64J6BC6GSREWFKUVAFL54AN6N4.JPG?smart=true&auth=77314523e4eb8cb67187fc732e05c9e9023acfc53bf475002781a78ac64d5da5&width=1440",
+            "alt": "Combustibles: de ₡86.000 a ₡65.000 millones",
+            "credit": "La Nación"
+          },
+          "tags": [
+            "combustibles"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/el-pais/tarifas-electricas-del-ice-y-cnfl-subirian-en-el/VFWIQHBD6VDOBPZ2YSRGVTCUBE/story/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "tarifas-electricas-2027-rebajas",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-03",
+          "headline": "ESPH y Coopelesca podrían bajar",
+          "body": "Según el intendente de Energía, Daniel Fernández, los abonados de ESPH y Coopelesca podrían tener leves rebajas.",
+          "why": "Cada distribuidora varía según cómo le compra energía al ICE; JASEC sigue sin cifra.",
+          "image": {
+            "url": "https://alba-cr-monumental.cdn.mediatiquepress.com/wp-content/uploads/2026/12/shutterstock_28503541-1024x768-1-700x525-1-1.jpg",
+            "color": "https://alba-cr-monumental.cdn.mediatiquepress.com/wp-content/uploads/2026/12/shutterstock_28503541-1024x768-1-700x525-1-1.jpg",
+            "alt": "ESPH y Coopelesca podrían bajar",
+            "credit": "Monumental"
+          },
+          "tags": [
+            "distribuidoras",
+            "jasec"
+          ],
+          "source": {
+            "name": "Monumental",
+            "url": "https://www.monumental.co.cr/2026/12/03/estiman-aumento-en-tarifas-electricas-de-hasta-un-8-para-el-2027-abonados-de-esph-y-coopelesca-tendrian-rebajas/",
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "courier-importaciones",
+      "category": "negocios",
+      "scope": "cr",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "courier packages warehouse boxes",
+      "title": "Las compras por courier casi se duplican y el comercio pide controles",
+      "synopsis": "Entre enero y octubre, las líneas importadas por courier crecieron 96% y superaron los 41 millones, con un valor promedio de $9 por línea frente a $63 en 2019. La Cámara de Comercio advierte subvaloración, evasión y productos falsificados, en plena temporada de aguinaldo y con una recaudación que no despega. Por vigilar: la respuesta de Hacienda y Aduanas y si llega una propuesta de ley.",
+      "image": {
+        "url": "https://www.diarioextra.com/wp-content/uploads/social-images/1518792-73dd45808f5b5dcfb11936237a1fbf4253cc3012f316f0b5d60ed1f27ec452c4.jpg",
+        "color": "https://www.diarioextra.com/wp-content/uploads/social-images/1518792-73dd45808f5b5dcfb11936237a1fbf4253cc3012f316f0b5d60ed1f27ec452c4.jpg",
+        "alt": "Las compras por courier casi se duplican y el comercio pide controles",
+        "credit": "Diario Extra"
+      },
+      "snippets": [
+        {
+          "id": "courier-importaciones-registros",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-12-05",
+          "headline": "96% más registros",
+          "body": "Las líneas de mercancía importadas por courier crecieron 96% entre enero y octubre de 2026 y superaron los 41 millones de registros.",
+          "why": null,
+          "image": {
+            "url": "https://svgsilh.com/png/30528-3f51b5.png",
+            "color": "https://svgsilh.com/png/30528-3f51b5.png",
+            "alt": "96% más registros",
+            "credit": "Archivo · svgsilh · CC0",
+            "stock": true
+          },
+          "tags": [
+            "courier",
+            "aduanas"
+          ],
+          "source": {
+            "name": "Diario Extra",
+            "url": "https://www.diarioextra.com/noticia/importaciones-de-paqueteria-courier-registran-crecimiento-exponencial-en-dos-anos/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "courier-importaciones-valor",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-12-05",
+          "headline": "$9 por línea",
+          "body": "El valor promedio por línea fue de $9 en 2026, frente a $63 en 2019. Arturo Rosabal, presidente de la Cámara de Comercio, habló de una competencia que no es equilibrada.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8019/29095220185_b43800dbc3_b.jpg",
+            "color": "https://live.staticflickr.com/8019/29095220185_b43800dbc3_b.jpg",
+            "alt": "$9 por línea",
+            "credit": "Archivo · Ken_Mayer · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "comercio",
+            "camara de comercio"
+          ],
+          "source": {
+            "name": "Diario Extra",
+            "url": "https://www.diarioextra.com/noticia/importaciones-de-paqueteria-courier-registran-crecimiento-exponencial-en-dos-anos/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "courier-importaciones-riesgos",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-12-03",
+          "headline": "Prioridad de la Cámara para 2027",
+          "body": "Con datos de Aduanas, la Cámara advierte de subvaloración, evasión, falsificaciones y artículos sin permisos sanitarios, y hará de la fiscalización del courier su prioridad en 2027.",
+          "why": null,
+          "image": {
+            "url": "https://observador.cr/wp-content/uploads/2022/04/courier-correos-casilleros-paquetes-1024x683.jpg.webp",
+            "color": "https://observador.cr/wp-content/uploads/2022/04/courier-correos-casilleros-paquetes-1024x683.jpg.webp",
+            "alt": "Prioridad de la Cámara para 2027",
+            "credit": "El Observador"
+          },
+          "tags": [
+            "courier",
+            "fiscalizacion"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": "https://observador.cr/importaciones-por-courier-disparan-registros-aduaneros-camara-de-comercio-advierte-riesgos/",
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "arajet-punta-cana",
+      "category": "negocios",
+      "scope": "cr",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "Juan Santamaria International Airport",
+      "title": "Arajet unirá San José con Punta Cana desde abril",
+      "synopsis": "La aerolínea dominicana de bajo costo Arajet volará sin escalas entre el Juan Santamaría y Punta Cana desde el 30 de abril de 2027, con dos vuelos semanales por sentido. Por Punta Cana conectará con Buenos Aires, São Paulo, Toronto, Lima y otras ciudades, y la empresa espera atraer turismo receptivo. Por vigilar: las tarifas de lanzamiento y la reacción de otras aerolíneas.",
+      "image": {
+        "url": "https://www.elfinancierocr.com/resizer/v2/Q3CETSIY75BT3JYWUUZMQFWAUQ.jpeg?smart=true&auth=ed736c3b965d42ac90e0a960571b8d91d323f0ecc6a366501ce1e41f0daaa7be&width=1440",
+        "color": "https://www.elfinancierocr.com/resizer/v2/Q3CETSIY75BT3JYWUUZMQFWAUQ.jpeg?smart=true&auth=ed736c3b965d42ac90e0a960571b8d91d323f0ecc6a366501ce1e41f0daaa7be&width=1440",
+        "alt": "Arajet unirá San José con Punta Cana desde abril",
+        "credit": "El Financiero"
+      },
+      "snippets": [
+        {
+          "id": "arajet-punta-cana-inicio",
+          "kind": "event",
+          "importance": 1,
+          "published": "2026-12-04",
+          "headline": "Desde el 30 de abril de 2027",
+          "body": "Arajet volará sin escalas entre el aeropuerto Juan Santamaría y Punta Cana desde el 30 de abril de 2027.",
+          "why": null,
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Alajuela%2C_Costa_Rica_-_Juan_Santamaria_International_Airport_2.png",
+            "color": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Alajuela%2C_Costa_Rica_-_Juan_Santamaria_International_Airport_2.png",
+            "alt": "Desde el 30 de abril de 2027",
+            "credit": "Archivo · Bernal Saborio · Wikimedia Commons · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "aviacion",
+            "turismo"
+          ],
+          "source": {
+            "name": "El Financiero",
+            "url": "https://www.elfinancierocr.com/negocios/arajet-abrira-nueva-ruta-directa-entre-costa-rica/INEIBZ7BAJHFXHTY4VIUB3XIQU/story/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "arajet-punta-cana-frecuencia",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-12-03",
+          "headline": "Dos vuelos semanales",
+          "body": "La ruta tendrá dos vuelos semanales en cada sentido.",
+          "why": null,
+          "image": {
+            "url": "https://revistasumma.com/wp-content/uploads/2026/12/arajet-optimized-1280x824.png",
+            "color": "https://revistasumma.com/wp-content/uploads/2026/12/arajet-optimized-1280x824.png",
+            "alt": "Dos vuelos semanales",
+            "credit": "Revista Summa"
+          },
+          "tags": [
+            "aviacion"
+          ],
+          "source": {
+            "name": "Revista Summa",
+            "url": "https://revistasumma.com/arajet-conectara-san-jose-cr-punta-cana-con-vuelos-directos-desde-el-2027/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "arajet-punta-cana-conexiones",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-04",
+          "headline": "Punta Cana como centro de conexiones",
+          "body": "Desde Punta Cana habrá conexiones a Buenos Aires, Rosario, São Paulo, Toronto, Guayaquil y Lima.",
+          "why": null,
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Juan_Santamaria_International_Airport_-_Arrives.JPG/1280px-Juan_Santamaria_International_Airport_-_Arrives.JPG",
+            "color": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Juan_Santamaria_International_Airport_-_Arrives.JPG/1280px-Juan_Santamaria_International_Airport_-_Arrives.JPG",
+            "alt": "Punta Cana como centro de conexiones",
+            "credit": "Archivo · Ivanmartinez · Wikimedia Commons · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "conectividad"
+          ],
+          "source": {
+            "name": "Arecoa",
+            "url": "https://www.arecoa.com/aerolineas/2026/12/04/arajet-abre-vuelo-directo-entre-costa-rica-y-punta-cana/",
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ucrania-negociacion-fecha",
+      "category": "geopolitica",
+      "scope": "mundo",
+      "importance": 3,
+      "headline": true,
+      "imageQuery": "Kremlin Moscow",
+      "title": "Occidente pide a Moscú una fecha para negociar sobre Ucrania",
+      "synopsis": "Ucrania, EE. UU., la UE, la OTAN y cinco gobiernos europeos se dijeron listos el viernes para negociar con Rusia y pidieron a Moscú una fecha. Es la primera posición conjunta de EE. UU. y Europa; Rusia respondió convocando a los embajadores británico y francés por una llamada que Londres y París califican de falsa. Por vigilar: si Putin fija fecha o insiste en que los europeos vayan antes a Moscú.",
+      "image": {
+        "url": "https://static.kyivpost.com/storage/2026/12/05/93eda48444a2096d0c8c617cfa970e1d.jpg?w=1200&q=90&f=jpg",
+        "color": "https://static.kyivpost.com/storage/2026/12/05/93eda48444a2096d0c8c617cfa970e1d.jpg?w=1200&q=90&f=jpg",
+        "alt": "Occidente pide a Moscú una fecha para negociar sobre Ucrania",
+        "credit": "Kyiv Post"
+      },
+      "snippets": [
+        {
+          "id": "ucrania-negociacion-fecha-declaracion",
+          "kind": "quote",
+          "importance": 3,
+          "published": "2026-12-04",
+          "headline": "\"Totalmente alineados y preparados\"",
+          "body": "La declaración conjunta, con asesores de seguridad de Francia, Alemania, Italia, Polonia y Reino Unido, dice que están totalmente alineados y preparados para negociar y pide a Moscú poner fecha. Elogia el trabajo de Trump y su equipo.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/51892018377_a858e0185f_b.jpg",
+            "color": "https://live.staticflickr.com/65535/51892018377_a858e0185f_b.jpg",
+            "alt": "\"Totalmente alineados y preparados\"",
+            "credit": "Archivo · szeke · flickr · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "ucrania",
+            "rusia",
+            "negociacion"
+          ],
+          "source": {
+            "name": "Kyiv Post",
+            "url": "https://www.kyivpost.com/post/92134",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "ucrania-negociacion-fecha-condicion",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-12-05",
+          "headline": "La condición de Putin",
+          "body": "Putin les puso a los europeos la condición de ir primero a Moscú; la Comisión Europea había dicho el 3 de diciembre que aún no había fecha.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/51899805969_15e4cd98c5_b.jpg",
+            "color": "https://live.staticflickr.com/65535/51899805969_15e4cd98c5_b.jpg",
+            "alt": "La condición de Putin",
+            "credit": "Archivo · szeke · flickr · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "putin",
+            "ue"
+          ],
+          "source": {
+            "name": "NV",
+            "url": "https://english.nv.ua/nation/ukraine-us-eu-and-nato-say-they-are-ready-for-peace-talks-with-russia-50665416.html",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "ucrania-negociacion-fecha-llamada",
+          "kind": "event",
+          "importance": 2,
+          "published": "2026-12-03",
+          "headline": "Rusia convoca a embajadores",
+          "body": "Rusia convocó a los embajadores de Francia y Reino Unido por una supuesta transcripción de una llamada entre Macron y el primer ministro Andy Burnham, publicada por Komsomolskaya Pravda. Las fuentes difieren sobre si fue jueves o viernes.",
+          "why": null,
+          "image": {
+            "url": "https://s.france24.com/media/display/b950bc34-ef3b-11f1-85ed-7347ce762d59/w:1280/p:16x9/AP26246381389752.jpg",
+            "color": "https://s.france24.com/media/display/b950bc34-ef3b-11f1-85ed-7347ce762d59/w:1280/p:16x9/AP26246381389752.jpg",
+            "alt": "Rusia convoca a embajadores",
+            "credit": "France 24"
+          },
+          "tags": [
+            "desinformacion",
+            "diplomacia"
+          ],
+          "source": {
+            "name": "France 24",
+            "url": "https://www.france24.com/en/europe/20261203-russia-summons-uk-french-ambassadors-over-fake-macron-burnham-call-on-ukraine",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "ucrania-negociacion-fecha-respuesta",
+          "kind": "quote",
+          "importance": 2,
+          "published": "2026-12-05",
+          "headline": "\"Burdo intento de desinformación\"",
+          "body": "Londres y París calificaron el texto de burdo intento de desinformación, y el canciller francés Jean-Noël Barrot convocó al encargado de negocios ruso.",
+          "why": "Según CBS, Moscú busca abrir una grieta entre Europa y la mediación estadounidense.",
+          "image": {
+            "url": "https://assets1.cbsnewsstatic.com/hub/i/r/2026/12/04/2ecd71cd-e525-4911-a3de-1de7e7588a77/thumbnail/1200x630/a9a835afd1113e671ae3b1959c5c3f1b/gettyimages-2293308736.jpg",
+            "color": "https://assets1.cbsnewsstatic.com/hub/i/r/2026/12/04/2ecd71cd-e525-4911-a3de-1de7e7588a77/thumbnail/1200x630/a9a835afd1113e671ae3b1959c5c3f1b/gettyimages-2293308736.jpg",
+            "alt": "\"Burdo intento de desinformación\"",
+            "credit": "CBS News"
+          },
+          "tags": [
+            "francia",
+            "reino unido"
+          ],
+          "source": {
+            "name": "CBS News",
+            "url": "https://www.cbsnews.com/news/russia-macron-burnham-fake-call-transcript/",
+            "lang": "en"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ormuz-petroleo-fletes",
+      "category": "geopolitica",
+      "scope": "mundo",
+      "importance": 3,
+      "headline": true,
+      "imageQuery": "oil tanker Strait of Hormuz",
+      "title": "Irán reporta tres petroleros contra minas en Ormuz",
+      "synopsis": "La Guardia Revolucionaria dijo que tres petroleros chocaron con minas desde el jueves y que otros dos volvieron al Golfo; la UKMTO cuenta 17 petroleros atacados desde el 1 de noviembre. Aun así, el Brent bajó 2,19% a $90,86 mientras Pakistán ofrece mediar entre Irán y EE. UU. Por vigilar: si la mediación toma forma y cómo abre el Brent el lunes, con efecto en fletes y combustibles.",
+      "image": {
+        "url": "https://gcaptain.com/wp-content/uploads/2026/12/2026-12-02T070925Z_1416132405_RC2HZOAGNC8R_RTRMADP_3_IRAN-CRISIS-OMAN-HORMUZ-800x467.jpg",
+        "color": "https://gcaptain.com/wp-content/uploads/2026/12/2026-12-02T070925Z_1416132405_RC2HZOAGNC8R_RTRMADP_3_IRAN-CRISIS-OMAN-HORMUZ-800x467.jpg",
+        "alt": "Irán reporta tres petroleros contra minas en Ormuz",
+        "credit": "gCaptain (Reuters)"
+      },
+      "snippets": [
+        {
+          "id": "ormuz-petroleo-fletes-minas",
+          "kind": "fact",
+          "importance": 3,
+          "published": "2026-12-04",
+          "headline": "Tres petroleros contra minas",
+          "body": "Según la marina de la Guardia Revolucionaria, dos petroleros chocaron con minas al norte del puerto omaní de Jasab y uno frente a Musandam; otros dos tuvieron que volver al Golfo.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7137/7118994707_59d2b158fc_b.jpg",
+            "color": "https://live.staticflickr.com/7137/7118994707_59d2b158fc_b.jpg",
+            "alt": "Tres petroleros contra minas",
+            "credit": "Archivo · wbaiv · flickr · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "ormuz",
+            "iran",
+            "petroleo"
+          ],
+          "source": {
+            "name": "gCaptain (Reuters)",
+            "url": "https://gcaptain.com/irans-revolutionary-guards-say-three-oil-tankers-hit-naval-mines-in-strait-of-hormuz/",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "ormuz-petroleo-fletes-conteo",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-12-04",
+          "headline": "17 petroleros atacados desde noviembre",
+          "body": "La UKMTO contaba 17 petroleros atacados desde el 1 de noviembre y la firma Kpler, 19 ataques en noviembre.",
+          "why": null,
+          "image": {
+            "url": "https://assets1.cbsnewsstatic.com/hub/i/r/2026/12/03/fbdb28be-6fbf-4eb1-b04a-4c6368bc181b/thumbnail/1200x630/2f393a6c4017e818ac9641c1da29ec99/gettyimages-2306503388.jpg",
+            "color": "https://assets1.cbsnewsstatic.com/hub/i/r/2026/12/03/fbdb28be-6fbf-4eb1-b04a-4c6368bc181b/thumbnail/1200x630/2f393a6c4017e818ac9641c1da29ec99/gettyimages-2306503388.jpg",
+            "alt": "17 petroleros atacados desde noviembre",
+            "credit": "CBS News"
+          },
+          "tags": [
+            "transporte maritimo"
+          ],
+          "source": {
+            "name": "CBS News",
+            "url": "https://www.cbsnews.com/live-updates/iran-war-trump-no-need-peace-deal-strait-of-hormuz-attacks-continue/",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "ormuz-petroleo-fletes-brent",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-12-05",
+          "headline": "Brent a $90,86",
+          "body": "El tablero de Handelsblatt marcaba el Brent en $90,86 (−2,19%) y el oro en $3.786,82 (+1,58%).",
+          "why": "Más incidentes no se tradujeron en un petróleo más caro ese día.",
+          "image": {
+            "url": "https://live.staticflickr.com/8297/7775151552_df66fbe4b7_b.jpg",
+            "color": "https://live.staticflickr.com/8297/7775151552_df66fbe4b7_b.jpg",
+            "alt": "Brent a $90,86",
+            "credit": "Archivo · DVIDSHUB · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "brent",
+            "oro"
+          ],
+          "source": {
+            "name": "Handelsblatt",
+            "url": null,
+            "lang": "de"
+          }
+        },
+        {
+          "id": "ormuz-petroleo-fletes-pakistan",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-05",
+          "headline": "Pakistán ofrece mediar",
+          "body": "Pakistán ofrece mediar entre Irán y EE. UU. en Islamabad, según el blog en vivo de Handelsblatt.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8293/7775140748_69c281c2d7_b.jpg",
+            "color": "https://live.staticflickr.com/8293/7775140748_69c281c2d7_b.jpg",
+            "alt": "Pakistán ofrece mediar",
+            "credit": "Archivo · DVIDSHUB · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "pakistan",
+            "mediacion"
+          ],
+          "source": {
+            "name": "Handelsblatt",
+            "url": null,
+            "lang": "de"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cuba-volantes-habana",
+      "category": "geopolitica",
+      "scope": "mundo",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "Havana Capitolio Cuba",
+      "title": "Una avioneta lanza volantes sobre La Habana que piden elecciones",
+      "synopsis": "El viernes, una avioneta soltó sobre La Habana volantes que piden elecciones libres, además de radios y celulares, y según videos aterrizó luego en Florida. EE. UU. niega participar, pero ocurre en plena presión de Washington para cortar el petróleo que llega a Cuba tras la captura de Maduro. Por vigilar: la respuesta cubana más allá de lo retórico, quiénes volaron y si EE. UU. investiga.",
+      "image": {
+        "url": "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/2026-12-04T182651Z_1664007887_RC261PAYVXN6_RTRMADP_3_CUBA-FLIGHT-1024x683.jpg",
+        "color": "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/2026-12-04T182651Z_1664007887_RC261PAYVXN6_RTRMADP_3_CUBA-FLIGHT-1024x683.jpg",
+        "alt": "Una avioneta lanza volantes sobre La Habana que piden elecciones",
+        "credit": "PBS NewsHour (AP)"
+      },
+      "snippets": [
+        {
+          "id": "cuba-volantes-habana-vuelo",
+          "kind": "event",
+          "importance": 2,
+          "published": "2026-12-04",
+          "headline": "Volantes sobre La Habana",
+          "body": "Una avioneta lanzó volantes que piden elecciones libres y libertad de expresión. AP recuerda el incidente mortal de 1996.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/2752/32953778805_a01eed6f04_b.jpg",
+            "color": "https://live.staticflickr.com/2752/32953778805_a01eed6f04_b.jpg",
+            "alt": "Volantes sobre La Habana",
+            "credit": "Archivo · szeke · flickr · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "cuba"
+          ],
+          "source": {
+            "name": "PBS NewsHour (AP)",
+            "url": "https://www.pbs.org/newshour/world/small-plane-drops-leaflets-over-havana-calling-for-free-elections-in-cuba",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "cuba-volantes-habana-diaz-canel",
+          "kind": "quote",
+          "importance": 2,
+          "published": "2026-12-04",
+          "headline": "\"Una clara provocación contrarrevolucionaria\"",
+          "body": "Así lo calificó Miguel Díaz-Canel; un grupo de cubanoamericanos con sede en EE. UU. también lo criticó.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/2918/32622629603_5bd0796c48_b.jpg",
+            "color": "https://live.staticflickr.com/2918/32622629603_5bd0796c48_b.jpg",
+            "alt": "\"Una clara provocación contrarrevolucionaria\"",
+            "credit": "Archivo · szeke · flickr · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "diaz-canel"
+          ],
+          "source": {
+            "name": "PBS NewsHour (AP)",
+            "url": "https://www.pbs.org/newshour/world/small-plane-drops-leaflets-over-havana-calling-for-free-elections-in-cuba",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "cuba-volantes-habana-eeuu",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-12-04",
+          "headline": "Washington niega participar",
+          "body": "El Departamento de Estado dijo a Reuters que EE. UU. no participó; Al Jazeera lo enmarca en la campaña de Trump para cortar el petróleo a Cuba.",
+          "why": null,
+          "image": {
+            "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/AFP__20261104__D6FY7KG__v1__HighRes__CubaEconomyPetrol-1796401238.jpg?resize=1920%2C1440",
+            "color": "https://www.aljazeera.com/wp-content/uploads/2026/12/AFP__20261104__D6FY7KG__v1__HighRes__CubaEconomyPetrol-1796401238.jpg?resize=1920%2C1440",
+            "alt": "Washington niega participar",
+            "credit": "Al Jazeera"
+          },
+          "tags": [
+            "eeuu",
+            "cuba"
+          ],
+          "source": {
+            "name": "Al Jazeera",
+            "url": "https://www.aljazeera.com/news/2026/12/4/jet-drops-leaflets-over-havana-that-call-for-free-elections-in-cuba",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "cuba-volantes-habana-detalles",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-04",
+          "headline": "Aterrizó en Florida",
+          "body": "Según Cubanet, la avioneta pasó al menos dos veces cerca del Capitolio y un caza cubano apareció cuando ya se había ido; Cuba lo denunciará en foros internacionales.",
+          "why": null,
+          "image": {
+            "url": "https://cdnph.upi.com/ph/st/th/4091796407850/2026/i/17964100246672/v1.5/Cuban-fighter-jet-scrambles-after-plane-drops-leaflets-over-Havana.jpg?lg=5",
+            "color": "https://cdnph.upi.com/ph/st/th/4091796407850/2026/i/17964100246672/v1.5/Cuban-fighter-jet-scrambles-after-plane-drops-leaflets-over-Havana.jpg?lg=5",
+            "alt": "Aterrizó en Florida",
+            "credit": "UPI"
+          },
+          "tags": [
+            "cuba"
+          ],
+          "source": {
+            "name": "UPI",
+            "url": "https://www.upi.com/Top_News/World-News/2026/12/04/latam-cuba-jet-leaflet-flight/4091796407850",
+            "lang": "en"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fed-subida-tasas-diciembre",
+      "category": "mundo",
+      "scope": "mundo",
+      "importance": 3,
+      "headline": true,
+      "imageQuery": "Federal Reserve building Washington",
+      "title": "EE. UU. pierde 6.000 empleos y la Fed se alista para subir",
+      "synopsis": "Las nóminas de EE. UU. cayeron en 6.000 puestos en noviembre, cuando se esperaban 90.000 más; los bonos del Tesoro subieron y el S&P 500 bajó 1,5% el viernes. El mercado aún da por hecha la subida de la Fed del miércoles 9, pero recorta apuestas para 2027, lo que marca el costo del crédito en dólares en Costa Rica. Por vigilar: la decisión y el mensaje de la Fed sobre el próximo año.",
+      "image": {
+        "url": "https://globalnews.ca/wp-content/uploads/2026/12/CP177138123-e1796414634269.jpg?quality=65&strip=all&w=720&h=379&crop=1",
+        "color": "https://globalnews.ca/wp-content/uploads/2026/12/CP177138123-e1796414634269.jpg?quality=65&strip=all&w=720&h=379&crop=1",
+        "alt": "EE. UU. pierde 6.000 empleos y la Fed se alista para subir",
+        "credit": "Global News (Reuters)"
+      },
+      "snippets": [
+        {
+          "id": "fed-subida-tasas-diciembre-nominas",
+          "kind": "number",
+          "importance": 3,
+          "published": "2026-12-04",
+          "headline": "−6.000 empleos en noviembre",
+          "body": "Las nóminas cayeron en 6.000 puestos frente a +90.000 esperados; octubre se revisó a 144.000. Gobierno perdió 12.000 y servicios profesionales sumó 17.000.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7108/8163999595_b67a007124_b.jpg",
+            "color": "https://live.staticflickr.com/7108/8163999595_b67a007124_b.jpg",
+            "alt": "−6.000 empleos en noviembre",
+            "credit": "Archivo · Boston Public Library · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "empleo",
+            "eeuu"
+          ],
+          "source": {
+            "name": "Global News (Reuters)",
+            "url": "https://globalnews.ca/news/12179529/us-jobs-report-november-2026/",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "fed-subida-tasas-diciembre-bonos",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-12-04",
+          "headline": "Bonos suben, la subida sigue en pie",
+          "body": "Los bonos del Tesoro subieron y los operadores recortaron apuestas a más alzas en 2027, aunque se sigue esperando la subida de la Fed la próxima semana.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8347/8164032436_68b8194c34_b.jpg",
+            "color": "https://live.staticflickr.com/8347/8164032436_68b8194c34_b.jpg",
+            "alt": "Bonos suben, la subida sigue en pie",
+            "credit": "Archivo · Boston Public Library · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "fed",
+            "bonos"
+          ],
+          "source": {
+            "name": "Bloomberg",
+            "url": "https://www.bloomberg.com/news/articles/2026-12-04/treasuries-rise-after-weak-jobs-report-pares-fed-rate-hike-bets",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "fed-subida-tasas-diciembre-bolsa",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-12-04",
+          "headline": "Nasdaq −2,4%",
+          "body": "El S&P 500 cayó 1,5% a 7.297,07, el Nasdaq 2,4% a 24.186,78 y el Dow 0,8%; en la semana quedaron planos.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3749/9220839016_caa632a983_b.jpg",
+            "color": "https://live.staticflickr.com/3749/9220839016_caa632a983_b.jpg",
+            "alt": "Nasdaq −2,4%",
+            "credit": "Archivo · Yortw · flickr · CC BY-NC",
+            "stock": true
+          },
+          "tags": [
+            "wall street"
+          ],
+          "source": {
+            "name": "Yahoo Finance (AP)",
+            "url": "https://finance.yahoo.com/markets/stocks/articles/major-us-stock-indexes-fared-211829885.html",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "fed-subida-tasas-diciembre-openai",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-12-04",
+          "headline": "Detonante: las metas de OpenAI",
+          "body": "CNBC atribuye la caída a un reporte del WSJ según el cual OpenAI no estaría cumpliendo sus metas internas de ingresos del cuarto trimestre.",
+          "why": null,
+          "image": {
+            "url": "https://image.cnbcfm.com/api/v1/image/108564762-17964039532026-12-04t170410z_1012398909_rc211pa7rdmz_rtrmadp_0_usa-stocks.jpeg?v=1796404057&w=1920&h=1080",
+            "color": "https://image.cnbcfm.com/api/v1/image/108564762-17964039532026-12-04t170410z_1012398909_rc211pa7rdmz_rtrmadp_0_usa-stocks.jpeg?v=1796404057&w=1920&h=1080",
+            "alt": "Detonante: las metas de OpenAI",
+            "credit": "CNBC"
+          },
+          "tags": [
+            "openai",
+            "ia"
+          ],
+          "source": {
+            "name": "CNBC",
+            "url": "https://www.cnbc.com/2026/12/03/stock-market-today-live-updates.html",
+            "lang": "en"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bce-subida-tasas-diciembre",
+      "category": "mundo",
+      "scope": "mundo",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "European Central Bank Frankfurt tower",
+      "title": "El BCE se encamina a subir su tasa a 2,75%",
+      "synopsis": "Lane, economista jefe del BCE, dijo que subir la tasa de 2,5% a 2,75% sería prudente porque la inflación, de 3,7% en noviembre, aún no toca techo; el griego Stournaras ve muy probable el alza. Con la Fed y el BCE subiendo a la vez por la inflación energética, se encarece el financiamiento en dólares y euros. Por vigilar: la reunión del 16 y 17 de diciembre y las señales para 2027.",
+      "image": {
+        "url": "https://live.staticflickr.com/8679/16114265110_d3a8af12d3_b.jpg",
+        "color": "https://live.staticflickr.com/8679/16114265110_d3a8af12d3_b.jpg",
+        "alt": "El BCE se encamina a subir su tasa a 2,75%",
+        "credit": "Archivo · Dinu Dominic Manns · flickr · CC BY",
+        "stock": true
+      },
+      "snippets": [
+        {
+          "id": "bce-subida-tasas-diciembre-lane",
+          "kind": "quote",
+          "importance": 2,
+          "published": "2026-12-03",
+          "headline": "Lane: subir \"sería prudente\"",
+          "body": "Lane respaldó subir de 2,5% a 2,75% porque la inflación aún no toca techo, aunque en noviembre bajó a 3,7%, primera baja en cinco meses. Descartó un alza mayor.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8063/8172296082_961ed0a89a_b.jpg",
+            "color": "https://live.staticflickr.com/8063/8172296082_961ed0a89a_b.jpg",
+            "alt": "Lane: subir \"sería prudente\"",
+            "credit": "Archivo · cfaobam · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "bce",
+            "tasas"
+          ],
+          "source": {
+            "name": "BusinessWorld",
+            "url": "https://bworldonline.com/banking-finance/2026/12/03/798652/ecbs-lane-backs-december-hike-as-inflation-peak-is-yet-to-come",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "bce-subida-tasas-diciembre-stournaras",
+          "kind": "quote",
+          "importance": 2,
+          "published": "2026-12-03",
+          "headline": "Stournaras: alza \"muy probable\"",
+          "body": "El gobernador griego dijo que es muy probable un alza de 25 puntos básicos en diciembre, sin comprometerse con más subidas en 2027.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/115/268580012_078e8e9fe2_b.jpg",
+            "color": "https://live.staticflickr.com/115/268580012_078e8e9fe2_b.jpg",
+            "alt": "Stournaras: alza \"muy probable\"",
+            "credit": "Archivo · AlphaTangoBravo / Adam Baker · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "bce",
+            "eurozona"
+          ],
+          "source": {
+            "name": "FXStreet",
+            "url": "https://fxstreet.com/news/ecbs-stournaras-says-december-rate-hike-highly-likely-2027-path-uncertain-202612031025",
+            "lang": "en"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bitcoin-bajo-42000",
+      "category": "mundo",
+      "scope": "mundo",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "bitcoin coin trading screen",
+      "title": "El bitcoin cae bajo $42.000, su mínimo en casi tres años",
+      "synopsis": "El bitcoin tocó $41.985 el viernes, un nivel no visto desde enero de 2024, y en dos días se liquidaron más de $7.000 millones en posiciones. Analistas lo ligan a expectativas de IA más frías y al riesgo de más alzas de tasas; el sábado rondaba $44.500. Por vigilar: si la venta se extiende a otros activos de riesgo antes de la decisión de la Fed del miércoles.",
+      "image": {
+        "url": "https://live.staticflickr.com/3094/2387687284_a300fac45a_b.jpg",
+        "color": "https://live.staticflickr.com/3094/2387687284_a300fac45a_b.jpg",
+        "alt": "El bitcoin cae bajo $42.000, su mínimo en casi tres años",
+        "credit": "Archivo · davesag · flickr · CC BY-NC-SA",
+        "stock": true
+      },
+      "snippets": [
+        {
+          "id": "bitcoin-bajo-42000-minimo",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-12-05",
+          "headline": "$41.985",
+          "body": "El bitcoin bajó a $41.985, nivel no visto desde enero de 2024; un analista de Bitunix lo vincula con expectativas de IA más frías y riesgo de más alzas de tasas.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/2484/3635772072_2348c1130f_b.jpg",
+            "color": "https://live.staticflickr.com/2484/3635772072_2348c1130f_b.jpg",
+            "alt": "$41.985",
+            "credit": "Archivo · US Embassy Canada · flickr · dominio público",
+            "stock": true
+          },
+          "tags": [
+            "bitcoin",
+            "cripto"
+          ],
+          "source": {
+            "name": "Business Standard",
+            "url": "https://www.business-standard.com/markets/cryptocurrency/bitcoin-tumbles-below-42-000-for-first-time-in-nearly-three-years-126120500228_1.html",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "bitcoin-bajo-42000-liquidaciones",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-12-05",
+          "headline": "$7.000 millones liquidados",
+          "body": "En dos días se liquidaron más de $7.000 millones y más de 832.000 posiciones, según Alphractal. El sábado por la mañana el precio rondaba $44.500.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/10/16926104_1ecf88ce5b_b.jpg",
+            "color": "https://live.staticflickr.com/10/16926104_1ecf88ce5b_b.jpg",
+            "alt": "$7.000 millones liquidados",
+            "credit": "Archivo · Rob 'n' Rae · flickr · CC BY-NC-SA",
+            "stock": true
+          },
+          "tags": [
+            "cripto",
+            "liquidaciones"
+          ],
+          "source": {
+            "name": "CryptoSlate",
+            "url": "https://cryptoslate.com/bitcoin-drops-below-42000-as-two-days-of-crypto-liquidations-top-7-billion/",
+            "lang": "en"
+          }
+        }
+      ]
+    },
+    {
+      "id": "anthropic-nasdaq-100",
+      "category": "mundo",
+      "scope": "mundo",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "Nasdaq MarketSite Times Square",
+      "title": "Anthropic entrará al Nasdaq 100 a semanas de su debut",
+      "synopsis": "Anthropic se sumará al Nasdaq 100 en la revisión anual de diciembre por la vía rápida para empresas recién listadas, la misma que usó SpaceX en junio. JPMorgan estima más de $12.000 millones en compras de fondos que replican el índice, justo cuando el mercado castiga a la IA por las dudas sobre OpenAI. Por vigilar: la entrada efectiva, prevista según CNBC para el 21 de diciembre.",
+      "image": {
+        "url": "https://image.cnbcfm.com/api/v1/image/108556064-1795129228949-gettyimages-2305334314-ANTHROPIC_IPO.jpeg?v=1795129353&w=1920&h=1080",
+        "color": "https://image.cnbcfm.com/api/v1/image/108556064-1795129228949-gettyimages-2305334314-ANTHROPIC_IPO.jpeg?v=1795129353&w=1920&h=1080",
+        "alt": "Anthropic entrará al Nasdaq 100 a semanas de su debut",
+        "credit": "CNBC"
+      },
+      "snippets": [
+        {
+          "id": "anthropic-nasdaq-100-via",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-12-03",
+          "headline": "Vía rápida tras 15 días",
+          "body": "La regla permite entrar tras solo 15 días de cotización. El índice tiene más de $800.000 millones en fondos que lo replican; la acción subió cerca de 2% fuera de horario.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/4865/45153009185_68c5f7ea52_b.jpg",
+            "color": "https://live.staticflickr.com/4865/45153009185_68c5f7ea52_b.jpg",
+            "alt": "Vía rápida tras 15 días",
+            "credit": "Archivo · NASA HQ PHOTO · nasa · CC BY-NC-ND",
+            "stock": true
+          },
+          "tags": [
+            "anthropic",
+            "nasdaq"
+          ],
+          "source": {
+            "name": "CNBC",
+            "url": "https://www.cnbc.com/2026/12/03/anthropic-will-join-the-nasdaq-100-on-dec-21.html",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "anthropic-nasdaq-100-demanda",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-12-04",
+          "headline": "$12.000 millones en compras",
+          "body": "Min Moon, de JPMorgan, estima más de $12.000 millones en compras; la acción ha subido más de 45% desde su debut.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/4907/44248795710_dfe040cfa1_b.jpg",
+            "color": "https://live.staticflickr.com/4907/44248795710_dfe040cfa1_b.jpg",
+            "alt": "$12.000 millones en compras",
+            "credit": "Archivo · NASA HQ PHOTO · nasa · CC BY-NC-ND",
+            "stock": true
+          },
+          "tags": [
+            "anthropic",
+            "ia"
+          ],
+          "source": {
+            "name": "Bloomberg",
+            "url": "https://www.bloomberg.com/news/articles/2026-12-04/anthropic-to-join-nasdaq-100-at-annual-index-review",
+            "lang": "en"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tsmc-arizona-ampliacion",
+      "category": "tecnologia",
+      "scope": "mundo",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "TSMC Arizona fab construction",
+      "title": "TSMC suma $100.000 millones más en Arizona",
+      "synopsis": "C.C. Wei anunció el viernes otros $100.000 millones en la primera piedra de la quinta fase del campus de TSMC en Arizona, con Trump presente, y la inversión potencial en Phoenix llega a $365.000 millones. Es la mayor apuesta industrial de Trump para fabricar chips en EE. UU., y crece aun con el sector a la baja en bolsa. Por vigilar: el calendario de las nuevas fases.",
+      "image": {
+        "url": "https://a57.foxnews.com/static.foxbusiness.com/foxbusiness.com/content/uploads/2026/12/0/0/cc-wei-shaking-hands-with-trump.jpg?ve=1&tl=1",
+        "color": "https://a57.foxnews.com/static.foxbusiness.com/foxbusiness.com/content/uploads/2026/12/0/0/cc-wei-shaking-hands-with-trump.jpg?ve=1&tl=1",
+        "alt": "TSMC suma $100.000 millones más en Arizona",
+        "credit": "Fox Business"
+      },
+      "snippets": [
+        {
+          "id": "tsmc-arizona-ampliacion-cita",
+          "kind": "quote",
+          "importance": 2,
+          "published": "2026-12-04",
+          "headline": "\"Vengo a anunciar otros 100.000 millones\"",
+          "body": "Así lo dijo C.C. Wei, presidente de TSMC, en Phoenix; con el anuncio, la inversión potencial llega a $365.000 millones.",
+          "why": null,
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/231105-1_TSMC_Fab_21_construction.jpg/1280px-231105-1_TSMC_Fab_21_construction.jpg",
+            "color": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/231105-1_TSMC_Fab_21_construction.jpg/1280px-231105-1_TSMC_Fab_21_construction.jpg",
+            "alt": "\"Vengo a anunciar otros 100.000 millones\"",
+            "credit": "Archivo · TrickHunter · Wikimedia Commons · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "tsmc",
+            "chips"
+          ],
+          "source": {
+            "name": "Fox Business",
+            "url": "https://www.foxbusiness.com/politics/chip-giant-tsmc-announces-surprise-100b-us-investment-trump-visits-massive-arizona-construction-site",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "tsmc-arizona-ampliacion-chips",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-12-04",
+          "headline": "Subsidios de la ley CHIPS",
+          "body": "Se suma a otra ampliación de $100.000 millones anunciada en julio. TSMC obtuvo hasta $6.600 millones en subsidios y $5.000 millones en préstamos bajo la ley CHIPS.",
+          "why": null,
+          "image": {
+            "url": "https://www.bnnbloomberg.ca/resizer/v2/KUVPRQIJXLPRDCZXY5QWLMCWF4.jpg?smart=true&auth=239ce1d824eb154f317ab3e0906300dd5041d8112861396f1e5f56d93fb3e503&width=1200&height=630",
+            "color": "https://www.bnnbloomberg.ca/resizer/v2/KUVPRQIJXLPRDCZXY5QWLMCWF4.jpg?smart=true&auth=239ce1d824eb154f317ab3e0906300dd5041d8112861396f1e5f56d93fb3e503&width=1200&height=630",
+            "alt": "Subsidios de la ley CHIPS",
+            "credit": "BNN Bloomberg"
+          },
+          "tags": [
+            "tsmc",
+            "subsidios"
+          ],
+          "source": {
+            "name": "BNN Bloomberg",
+            "url": "https://www.bnnbloomberg.ca/business/company-news/2026/12/04/trump-to-break-ground-on-tsmc-arizona-expansion-at-heart-of-us-chipmaking-push/",
+            "lang": "en"
+          }
+        }
+      ]
+    },
+    {
+      "id": "turrialba-reabre-turismo",
+      "category": "buenas",
+      "scope": "cr",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "Turrialba volcano crater Costa Rica",
+      "title": "El volcán Turrialba reabre al turismo con gestión comunal",
+      "synopsis": "El volcán Turrialba vuelve a recibir turistas este domingo 6 de diciembre, con caminatas guiadas al amanecer y al atardecer a cargo de una asociación de desarrollo. Para Cartago es una nueva fuente de ingresos para las comunidades del volcán. Por confirmar: horarios, tarifas y cuál asociación opera las caminatas.",
+      "image": {
+        "url": "https://observador.cr/wp-content/uploads/2021/11/volcan-turrialba-ict-turismo-1024x682-1-768x512.jpeg.webp",
+        "color": "https://observador.cr/wp-content/uploads/2021/11/volcan-turrialba-ict-turismo-1024x682-1-768x512.jpeg.webp",
+        "alt": "El volcán Turrialba reabre al turismo con gestión comunal",
+        "credit": "El Observador"
+      },
+      "snippets": [
+        {
+          "id": "turrialba-reabre-turismo-reapertura",
+          "kind": "event",
+          "importance": 2,
+          "published": null,
+          "headline": "Reabre el domingo",
+          "body": "El volcán Turrialba reabre al turismo este domingo con caminatas al amanecer y al atardecer.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8517/8451539944_1e5dcfc89b_b.jpg",
+            "color": "https://live.staticflickr.com/8517/8451539944_1e5dcfc89b_b.jpg",
+            "alt": "Reabre el domingo",
+            "credit": "Archivo · wallygrom · flickr · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "turrialba",
+            "turismo",
+            "cartago"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": "https://observador.cr/volcan-turrialba-reabre-este-domingo-al-turismo-ofrecera-caminatas-al-amanecer-y-al-atardecer-bajo-gestion-comunal/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "turrialba-reabre-turismo-comunal",
+          "kind": "fact",
+          "importance": 1,
+          "published": null,
+          "headline": "Gestión de la comunidad",
+          "body": "Una asociación de desarrollo operará las caminatas guiadas, con la expectativa de mover la economía de las comunidades vecinas.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8528/8450451861_acda409951_b.jpg",
+            "color": "https://live.staticflickr.com/8528/8450451861_acda409951_b.jpg",
+            "alt": "Gestión de la comunidad",
+            "credit": "Archivo · wallygrom · flickr · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "turismo rural"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": "https://observador.cr/volcan-turrialba-reabre-este-domingo-al-turismo-ofrecera-caminatas-al-amanecer-y-al-atardecer-bajo-gestion-comunal/",
+            "lang": "es"
+          }
+        }
+      ]
+    }
+  ],
+  "suggestions": [
+    {
+      "id": "ciudad-gobierno-38-votos",
+      "category": "politica",
+      "scope": "cr",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "government office complex construction",
+      "title": "Ciudad Gobierno necesitaría 38 votos, según la Contraloría",
+      "synopsis": "La Contraloría sostiene que el arrendamiento con el BCIE para Ciudad Gobierno es deuda pública y exige 38 de 57 votos, pero el PPSO tiene 31. El Gobierno dice que no es deuda, pidió criterio a Contabilidad Nacional y acusa a la Contraloría de querer coadministrar. Por vigilar: ese criterio y si el proyecto consigue votos de oposición.",
+      "image": {
+        "url": "https://www.nacion.com/resizer/v2/6M5CVXSWPBCCHMTT7Q5SKSSJ7U.jpg?smart=true&auth=da5e324e3ef6564504daaad53f26061f549a8ae18804a596a9784d0c313cae80&width=1440",
+        "color": "https://www.nacion.com/resizer/v2/6M5CVXSWPBCCHMTT7Q5SKSSJ7U.jpg?smart=true&auth=da5e324e3ef6564504daaad53f26061f549a8ae18804a596a9784d0c313cae80&width=1440",
+        "alt": "Ciudad Gobierno necesitaría 38 votos, según la Contraloría",
+        "credit": "La Nación"
+      },
+      "snippets": [
+        {
+          "id": "ciudad-gobierno-38-votos-contraloria",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-12-05",
+          "headline": "38 votos frente a 31",
+          "body": "La Contraloría considera deuda pública el arrendamiento con el BCIE y exige 38 de 57 votos; el PPSO tiene 31.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/5325/9136289280_48d313b9d6_b.jpg",
+            "color": "https://live.staticflickr.com/5325/9136289280_48d313b9d6_b.jpg",
+            "alt": "38 votos frente a 31",
+            "credit": "Archivo · See-ming Lee (SML) · flickr · CC BY-NC",
+            "stock": true
+          },
+          "tags": [
+            "ciudad gobierno",
+            "contraloria"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/politica/por-que-ciudad-gobierno-implica-endeudamiento/QUP2EJW44RAR7LVE5AOOQ6JGDA/story/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "ciudad-gobierno-38-votos-gobierno",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-11-25",
+          "headline": "El Gobierno acusa coadministración",
+          "body": "El Gobierno rechazó el criterio y acusó a la Contraloría de intentar coadministrar.",
+          "why": null,
+          "image": {
+            "url": "https://alba-cr-monumental.cdn.mediatiquepress.com/wp-content/uploads/2026/11/515515018_25194433960156426_6013768645595064268_n-700x430.jpg",
+            "color": "https://alba-cr-monumental.cdn.mediatiquepress.com/wp-content/uploads/2026/11/515515018_25194433960156426_6013768645595064268_n-700x430.jpg",
+            "alt": "El Gobierno acusa coadministración",
+            "credit": "Monumental"
+          },
+          "tags": [
+            "bcie"
+          ],
+          "source": {
+            "name": "Monumental",
+            "url": "https://www.monumental.co.cr/2026/11/25/gobierno-rechaza-criterio-de-contraloria-sobre-38-votos-para-ciudad-gobierno-y-acusa-intento-de-coadministracion/",
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "carretera-san-ramon-18-km",
+      "category": "construccion",
+      "scope": "cr",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "highway Naranjo San Ramon Costa Rica",
+      "title": "La carretera a San Ramón deja 18 km sin ampliar",
+      "synopsis": "El Gobierno prometió ampliar toda la vía a San Ramón, pero 18 kilómetros quedan fuera del proyecto, según La Nación. La obra se financia con préstamos por $770 millones aprobados en 2026, y el tramo Naranjo–San Ramón mide 18,25 km. Por vigilar: la explicación del MOPT y si hay plan para ese tramo.",
+      "image": {
+        "url": "https://www.nacion.com/resizer/v2/SJ57OB3PXVBGLFWOPH5JPW4PUI.JPG?smart=true&auth=f1f70b968adf96e53319863ab95383997803bff23a2c5d9e2619651a23e78504&width=1440",
+        "color": "https://www.nacion.com/resizer/v2/SJ57OB3PXVBGLFWOPH5JPW4PUI.JPG?smart=true&auth=f1f70b968adf96e53319863ab95383997803bff23a2c5d9e2619651a23e78504&width=1440",
+        "alt": "La carretera a San Ramón deja 18 km sin ampliar",
+        "credit": "La Nación"
+      },
+      "snippets": [
+        {
+          "id": "carretera-san-ramon-18-km-tramo",
+          "kind": "fact",
+          "importance": 2,
+          "published": "2026-12-05",
+          "headline": "18 km fuera del proyecto",
+          "body": "Pese a la promesa de ampliar toda la vía, 18 kilómetros quedan sin los carriles prometidos.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/3035/3001203196_c029522a48_b.jpg",
+            "color": "https://live.staticflickr.com/3035/3001203196_c029522a48_b.jpg",
+            "alt": "18 km fuera del proyecto",
+            "credit": "Archivo · JetPunk.com · flickr · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "infraestructura",
+            "ruta 1"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/el-pais/carretera-a-san-ramon-gobierno-prometio-ampliar/TPUCNDCVQBCUDCWE6ADPPVTMTI/story/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "carretera-san-ramon-18-km-prestamos",
+          "kind": "number",
+          "importance": 1,
+          "published": null,
+          "headline": "$770 millones en préstamos",
+          "body": "Los préstamos por $770 millones para la ampliación San José–San Ramón se aprobaron en segundo debate; el tramo Naranjo–San Ramón mide 18,25 km.",
+          "why": null,
+          "image": {
+            "url": "https://img.delfino.cr/wp-content/uploads/2026/03/Carretera-San-Jose-San-Ramon-1024x540.jpg",
+            "color": "https://img.delfino.cr/wp-content/uploads/2026/03/Carretera-San-Jose-San-Ramon-1024x540.jpg",
+            "alt": "$770 millones en préstamos",
+            "credit": "Delfino"
+          },
+          "tags": [
+            "prestamos"
+          ],
+          "source": {
+            "name": "Delfino",
+            "url": "https://delfino.cr/2026/04/aprobados-en-segundo-debate-prestamos-por-770-millones-para-ampliacion-de-ruta-san-jose-san-ramon",
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "crucitas-eeuu-china",
+      "category": "politica",
+      "scope": "cr",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "illegal gold mining river Costa Rica",
+      "title": "Crucitas, entre las acusaciones de EE. UU. y China",
+      "synopsis": "La Embajada de EE. UU. atribuye a empresas chinas en Nicaragua el aumento de la minería ilegal en Crucitas y alerta del uso de cianuro. China responde que el beneficiario del oro nicaragüense es EE. UU. Por vigilar: la posición de la Cancillería y medidas en la frontera norte.",
+      "image": {
+        "url": "https://observador.cr/wp-content/uploads/2026/06/CRUCITAS-1024x768.jpeg.webp",
+        "color": "https://observador.cr/wp-content/uploads/2026/06/CRUCITAS-1024x768.jpeg.webp",
+        "alt": "Crucitas, entre las acusaciones de EE. UU. y China",
+        "credit": "El Observador"
+      },
+      "snippets": [
+        {
+          "id": "crucitas-eeuu-china-embajada",
+          "kind": "fact",
+          "importance": 2,
+          "published": null,
+          "headline": "EE. UU. señala a empresas chinas",
+          "body": "La Embajada de EE. UU. atribuye a empresas chinas en Nicaragua el aumento de la minería ilegal en Crucitas y alerta del uso de cianuro.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/44/402233062_89024b13ce_b.jpg",
+            "color": "https://live.staticflickr.com/44/402233062_89024b13ce_b.jpg",
+            "alt": "EE. UU. señala a empresas chinas",
+            "credit": "Archivo · thombo2 · flickr · CC BY-NC-SA",
+            "stock": true
+          },
+          "tags": [
+            "crucitas",
+            "mineria"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": "https://observador.cr/embajada-de-ee-uu-atribuye-a-empresas-chinas-en-nicaragua-el-aumento-de-la-mineria-ilegal-en-crucitas/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "crucitas-eeuu-china-respuesta",
+          "kind": "fact",
+          "importance": 1,
+          "published": null,
+          "headline": "China responde",
+          "body": "China acusa a EE. UU. de ser el beneficiario del oro producido en Nicaragua.",
+          "why": null,
+          "image": {
+            "url": "https://observador.cr/wp-content/uploads/2020/06/130619_Crucitas_Oro_Coligalleros_Policia_3-1024x768-1-768x576.jpg.webp",
+            "color": "https://observador.cr/wp-content/uploads/2020/06/130619_Crucitas_Oro_Coligalleros_Policia_3-1024x768-1-768x576.jpg.webp",
+            "alt": "China responde",
+            "credit": "El Observador"
+          },
+          "tags": [
+            "china",
+            "nicaragua"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": "https://observador.cr/china-acusa-a-estados-unidos-como-beneficiario-del-oro-producido-en-nicaragua-tras-senalamientos-por-oro-de-crucitas/",
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bioeconomia-cantones",
+      "category": "economia",
+      "scope": "cr",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "Costa Rica farmland coffee plantation",
+      "title": "El BCCR mide por primera vez la bioeconomía por cantón",
+      "synopsis": "El BCCR midió por primera vez el peso de la bioeconomía por cantón: aporta ₡5,2 billones y supera la mitad del valor agregado en cuatro cantones. Ayuda a ver qué economías locales dependen de la agricultura y los recursos biológicos. Falta saber cuáles cantones son y si aparece alguno de Cartago.",
+      "image": {
+        "url": "https://observador.cr/wp-content/uploads/2026/10/Guerrero-Agricola-4-1024x683.jpg.webp",
+        "color": "https://observador.cr/wp-content/uploads/2026/10/Guerrero-Agricola-4-1024x683.jpg.webp",
+        "alt": "El BCCR mide por primera vez la bioeconomía por cantón",
+        "credit": "El Observador"
+      },
+      "snippets": [
+        {
+          "id": "bioeconomia-cantones-aporte",
+          "kind": "number",
+          "importance": 1,
+          "published": null,
+          "headline": "₡5,2 billones",
+          "body": "La bioeconomía aporta ₡5,2 billones y supera la mitad del valor agregado en cuatro cantones.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/4095/4751184717_5a11b7841e_b.jpg",
+            "color": "https://live.staticflickr.com/4095/4751184717_5a11b7841e_b.jpg",
+            "alt": "₡5,2 billones",
+            "credit": "Archivo · costa-rica-beauty · flickr · CC BY-NC",
+            "stock": true
+          },
+          "tags": [
+            "bioeconomia"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": "https://observador.cr/bioeconomia-aporta-52-billones-a-costa-rica-y-supera-la-mitad-del-valor-agregado-en-cuatro-cantones/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "bioeconomia-cantones-bccr",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-05",
+          "headline": "Primera medición cantonal",
+          "body": "Es la primera vez que el BCCR mide el peso de la bioeconomía por cantón.",
+          "why": null,
+          "image": {
+            "url": "https://img.delfino.cr/wp-content/uploads/2026/12/unnamed-10.jpg?w=1536",
+            "color": "https://img.delfino.cr/wp-content/uploads/2026/12/unnamed-10.jpg?w=1536",
+            "alt": "Primera medición cantonal",
+            "credit": "Delfino"
+          },
+          "tags": [
+            "bccr"
+          ],
+          "source": {
+            "name": "Delfino",
+            "url": "https://delfino.cr/2026/12/bccr-mide-por-primera-vez-el-peso-de-la-bioeconomia-por-canton",
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "conare-arias-2027",
+      "category": "politica",
+      "scope": "cr",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "UNED university campus Costa Rica",
+      "title": "Rodrigo Arias Camacho presidirá el Conare en 2027",
+      "synopsis": "El rector de la UNED asumirá la presidencia del Conare en 2027, en medio del recorte de ₡8.048 millones al FEES incluido en el presupuesto. Convoca al Ejecutivo y al Legislativo a conversar sobre el valor de las universidades. Por vigilar: si se abre esa mesa antes de la ejecución del presupuesto.",
+      "image": {
+        "url": "https://img.delfino.cr/wp-content/uploads/2026/12/conare.jpg?w=1536",
+        "color": "https://img.delfino.cr/wp-content/uploads/2026/12/conare.jpg?w=1536",
+        "alt": "Rodrigo Arias Camacho presidirá el Conare en 2027",
+        "credit": "Delfino"
+      },
+      "snippets": [
+        {
+          "id": "conare-arias-2027-presidencia",
+          "kind": "event",
+          "importance": 1,
+          "published": null,
+          "headline": "Asume la presidencia del Conare",
+          "body": "Rodrigo Arias Camacho, rector de la UNED, presidirá el Conare en 2027.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/5695/21813669806_00459ea886_b.jpg",
+            "color": "https://live.staticflickr.com/5695/21813669806_00459ea886_b.jpg",
+            "alt": "Asume la presidencia del Conare",
+            "credit": "Archivo · United Nations Development Programme · flickr · CC BY-NC-ND",
+            "stock": true
+          },
+          "tags": [
+            "conare",
+            "universidades"
+          ],
+          "source": {
+            "name": "Delfino",
+            "url": "https://delfino.cr/2026/12/rodrigo-arias-camacho-asume-la-presidencia-del-conare-para-2027",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "conare-arias-2027-dialogo",
+          "kind": "fact",
+          "importance": 1,
+          "published": null,
+          "headline": "Convoca a los otros poderes",
+          "body": "Arias convoca al Ejecutivo y al Legislativo a conversar sobre el valor de las universidades.",
+          "why": null,
+          "image": {
+            "url": "https://www.nacion.com/resizer/v2/MWO7QW4RJVCZDPK77NGZCLBWII.jpg?smart=true&auth=ebf104ceb70fed1cda358ef809ffc3ddd247041a5809b5205865611f555ba4bb&width=1440",
+            "color": "https://www.nacion.com/resizer/v2/MWO7QW4RJVCZDPK77NGZCLBWII.jpg?smart=true&auth=ebf104ceb70fed1cda358ef809ffc3ddd247041a5809b5205865611f555ba4bb&width=1440",
+            "alt": "Convoca a los otros poderes",
+            "credit": "La Nación"
+          },
+          "tags": [
+            "fees"
+          ],
+          "source": {
+            "name": "La Nación",
+            "url": "https://www.nacion.com/el-pais/rodrigo-arias-chamorro-rector-de-la-uned-es-el/ZMEML4LJY5BEHDQ2C2CFCHJNEQ/story/",
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "plataformas-transporte-ley",
+      "category": "negocios",
+      "scope": "cr",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "taxi San Jose Costa Rica street",
+      "title": "Taxistas piden regular las plataformas y DiDi advierte alzas",
+      "synopsis": "Transportistas y taxistas piden aprobar una ley que regule las plataformas de transporte. DiDi se suma a Uber en advertir que las tarifas subirían con la regulación. Por vigilar: el trámite del proyecto en la Asamblea.",
+      "image": {
+        "url": "https://observador.cr/wp-content/uploads/2025/10/DiDi-1024x682.png.webp",
+        "color": "https://observador.cr/wp-content/uploads/2025/10/DiDi-1024x682.png.webp",
+        "alt": "Taxistas piden regular las plataformas y DiDi advierte alzas",
+        "credit": "El Observador"
+      },
+      "snippets": [
+        {
+          "id": "plataformas-transporte-ley-taxistas",
+          "kind": "fact",
+          "importance": 1,
+          "published": null,
+          "headline": "Piden una ley",
+          "body": "Transportistas y taxistas piden aprobar una ley para regular las plataformas.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/136/322824956_6aa4f13c4c_b.jpg",
+            "color": "https://live.staticflickr.com/136/322824956_6aa4f13c4c_b.jpg",
+            "alt": "Piden una ley",
+            "credit": "Archivo · Randy Son Of Robert · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "plataformas",
+            "taxis"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": "https://observador.cr/transportistas-y-taxistas-piden-aprobar-ley-para-regular-plataformas-didi-se-suma-a-advertencias-de-uber-sobre-aumento-en-tarifas/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "plataformas-transporte-ley-didi",
+          "kind": "fact",
+          "importance": 1,
+          "published": null,
+          "headline": "DiDi se suma a Uber",
+          "body": "DiDi se sumó a las advertencias de Uber sobre un aumento de tarifas.",
+          "why": null,
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/1/11/San_Jos%C3%A9_street%2C_Costa_Rica.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+            "color": "https://upload.wikimedia.org/wikipedia/commons/1/11/San_Jos%C3%A9_street%2C_Costa_Rica.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+            "alt": "DiDi se suma a Uber",
+            "credit": "Archivo · Everjean · Wikimedia Commons · CC BY 2.0",
+            "stock": true
+          },
+          "tags": [
+            "uber",
+            "didi"
+          ],
+          "source": {
+            "name": "El Observador",
+            "url": "https://observador.cr/transportistas-y-taxistas-piden-aprobar-ley-para-regular-plataformas-didi-se-suma-a-advertencias-de-uber-sobre-aumento-en-tarifas/",
+            "lang": "es"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sarov-explosion-nuclear",
+      "category": "geopolitica",
+      "scope": "mundo",
+      "importance": 2,
+      "headline": false,
+      "imageQuery": "Sarov Russia nuclear research center",
+      "title": "Explosión e incendio en el centro nuclear ruso de Sarov",
+      "synopsis": "Un incendio tras una explosión en Sarov, el centro de armas nucleares de Rusia, dejó al menos cinco muertos. La cancillería alemana lo calificó de muy preocupante. Por vigilar: la versión oficial rusa y cualquier dato sobre riesgo radiológico.",
+      "image": {
+        "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/reuters_6b12f612-1796404754.jpg?resize=1200%2C630",
+        "color": "https://www.aljazeera.com/wp-content/uploads/2026/12/reuters_6b12f612-1796404754.jpg?resize=1200%2C630",
+        "alt": "Explosión e incendio en el centro nuclear ruso de Sarov",
+        "credit": "Al Jazeera"
+      },
+      "snippets": [
+        {
+          "id": "sarov-explosion-nuclear-muertos",
+          "kind": "number",
+          "importance": 2,
+          "published": "2026-12-05",
+          "headline": "Al menos cinco muertos",
+          "body": "El incendio en el centro nuclear ruso dejó al menos cinco muertos; la cancillería alemana lo calificó de muy preocupante.",
+          "why": null,
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Rustam_Minnikhanov_in_Sarov_Nuclear_Center_%282017-04-06%29_07.jpg/1280px-Rustam_Minnikhanov_in_Sarov_Nuclear_Center_%282017-04-06%29_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "color": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Rustam_Minnikhanov_in_Sarov_Nuclear_Center_%282017-04-06%29_07.jpg/1280px-Rustam_Minnikhanov_in_Sarov_Nuclear_Center_%282017-04-06%29_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "alt": "Al menos cinco muertos",
+            "credit": "Archivo · tatarstan.ru · Wikimedia Commons · CC BY 4.0",
+            "stock": true
+          },
+          "tags": [
+            "rusia",
+            "nuclear"
+          ],
+          "source": {
+            "name": "Handelsblatt",
+            "url": null,
+            "lang": "de"
+          }
+        },
+        {
+          "id": "sarov-explosion-nuclear-contexto",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-04",
+          "headline": "El corazón del programa nuclear",
+          "body": "Al Jazeera explica por qué Sarov es central para el programa de armas nucleares de Rusia.",
+          "why": null,
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Rustam_Minnikhanov_in_Sarov_Nuclear_Center_%282017-04-06%29_04.jpg/1280px-Rustam_Minnikhanov_in_Sarov_Nuclear_Center_%282017-04-06%29_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "color": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Rustam_Minnikhanov_in_Sarov_Nuclear_Center_%282017-04-06%29_04.jpg/1280px-Rustam_Minnikhanov_in_Sarov_Nuclear_Center_%282017-04-06%29_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "alt": "El corazón del programa nuclear",
+            "credit": "Archivo · tatarstan.ru · Wikimedia Commons · CC BY 4.0",
+            "stock": true
+          },
+          "tags": [
+            "sarov"
+          ],
+          "source": {
+            "name": "Al Jazeera",
+            "url": "https://www.aljazeera.com/news/2026/12/4/what-is-sarov-and-why-is-it-central-to-russias-nuclear-weapons-programme",
+            "lang": "en"
+          }
+        }
+      ]
+    },
+    {
+      "id": "naufragio-tunez-migrantes",
+      "category": "geopolitica",
+      "scope": "mundo",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "migrant boat Mediterranean sea",
+      "title": "Mueren 23 migrantes en un naufragio frente a Túnez",
+      "synopsis": "Al menos 23 migrantes murieron al hundirse su embarcación frente a Túnez, entre ellos cuatro niños. La ruta del Mediterráneo central sigue cobrando vidas. Por vigilar: el balance final y la respuesta europea.",
+      "image": {
+        "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/GettyImages-1593722536-1796421954.jpg?resize=1920%2C1440",
+        "color": "https://www.aljazeera.com/wp-content/uploads/2026/12/GettyImages-1593722536-1796421954.jpg?resize=1920%2C1440",
+        "alt": "Mueren 23 migrantes en un naufragio frente a Túnez",
+        "credit": "Al Jazeera"
+      },
+      "snippets": [
+        {
+          "id": "naufragio-tunez-migrantes-balance",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-12-04",
+          "headline": "23 muertos",
+          "body": "Se hallaron 23 migrantes muertos tras el hundimiento de un bote frente a Túnez.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/2888/10423515334_a46104dfaa_b.jpg",
+            "color": "https://live.staticflickr.com/2888/10423515334_a46104dfaa_b.jpg",
+            "alt": "23 muertos",
+            "credit": "Archivo · UNHCR Photo Download · flickr · CC BY-NC",
+            "stock": true
+          },
+          "tags": [
+            "migracion",
+            "tunez"
+          ],
+          "source": {
+            "name": "Al Jazeera",
+            "url": "https://www.aljazeera.com/news/2026/12/4/four-children-among-23-migrants-found-dead-after-boat-sinks-off-tunisia",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "naufragio-tunez-migrantes-ninos",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-04",
+          "headline": "Cuatro niños entre las víctimas",
+          "body": "Entre los muertos hay cuatro niños.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8855/18412275979_7a69205248_b.jpg",
+            "color": "https://live.staticflickr.com/8855/18412275979_7a69205248_b.jpg",
+            "alt": "Cuatro niños entre las víctimas",
+            "credit": "Archivo · Óglaigh na hÉireann · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "migracion"
+          ],
+          "source": {
+            "name": "Al Jazeera",
+            "url": "https://www.aljazeera.com/news/2026/12/4/four-children-among-23-migrants-found-dead-after-boat-sinks-off-tunisia",
+            "lang": "en"
+          }
+        }
+      ]
+    },
+    {
+      "id": "commerzbank-unicredit",
+      "category": "mundo",
+      "scope": "mundo",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "Commerzbank tower Frankfurt",
+      "title": "Commerzbank resiste la presión de UniCredit",
+      "synopsis": "Jens Weidmann, presidente del consejo de supervisión de Commerzbank, rechaza que ese órgano renuncie antes de tiempo, como pide UniCredit. La acción del banco alemán está bajo presión. Por vigilar: el próximo paso de UniCredit en su ofensiva.",
+      "image": {
+        "url": "https://live.staticflickr.com/3606/3398593718_1c39e17a97_b.jpg",
+        "color": "https://live.staticflickr.com/3606/3398593718_1c39e17a97_b.jpg",
+        "alt": "Commerzbank resiste la presión de UniCredit",
+        "credit": "Archivo · bildesheim · flickr · CC BY",
+        "stock": true
+      },
+      "snippets": [
+        {
+          "id": "commerzbank-unicredit-weidmann",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-05",
+          "headline": "Weidmann no cede",
+          "body": "El presidente del consejo de supervisión rechaza la renuncia anticipada del órgano que pide UniCredit.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/8596/16410726866_0327b09f72_b.jpg",
+            "color": "https://live.staticflickr.com/8596/16410726866_0327b09f72_b.jpg",
+            "alt": "Weidmann no cede",
+            "credit": "Archivo · blumenbiene · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "banca",
+            "alemania"
+          ],
+          "source": {
+            "name": "Handelsblatt",
+            "url": null,
+            "lang": "de"
+          }
+        },
+        {
+          "id": "commerzbank-unicredit-accion",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-05",
+          "headline": "Acción bajo presión",
+          "body": "La acción de Commerzbank está bajo presión en medio de la pugna.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/5470/8825301854_91c7128cd7_b.jpg",
+            "color": "https://live.staticflickr.com/5470/8825301854_91c7128cd7_b.jpg",
+            "alt": "Acción bajo presión",
+            "credit": "Archivo · volker-kannacher · flickr · CC BY-ND",
+            "stock": true
+          },
+          "tags": [
+            "commerzbank"
+          ],
+          "source": {
+            "name": "Handelsblatt",
+            "url": null,
+            "lang": "de"
+          }
+        }
+      ]
+    },
+    {
+      "id": "porsche-junta-directiva",
+      "category": "mundo",
+      "scope": "mundo",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "Porsche headquarters Stuttgart",
+      "title": "Porsche cierra la reestructuración de su junta directiva",
+      "synopsis": "El jefe de ventas de Porsche, Matthias Becker, dejará la empresa el 30 de septiembre de 2027. Handelsblatt cuenta cuatro salidas de la junta directiva en un año. Por vigilar: quién lo reemplaza y la estrategia comercial del fabricante.",
+      "image": {
+        "url": "https://images.wiwo.de/7yA6dYa3oCv3/cover/4252/2392/0/0/0/1/0.575/0.338/handout-04.12.2026-baden-wuerttemberg-zuffenhausen-dieses-von-der-porsche-ag-zur-verfuegung-geste.jpg",
+        "color": "https://images.wiwo.de/7yA6dYa3oCv3/cover/4252/2392/0/0/0/1/0.575/0.338/handout-04.12.2026-baden-wuerttemberg-zuffenhausen-dieses-von-der-porsche-ag-zur-verfuegung-geste.jpg",
+        "alt": "Porsche cierra la reestructuración de su junta directiva",
+        "credit": "WirtschaftsWoche"
+      },
+      "snippets": [
+        {
+          "id": "porsche-junta-directiva-becker",
+          "kind": "event",
+          "importance": 1,
+          "published": "2026-12-04",
+          "headline": "Becker se va en 2027",
+          "body": "Matthias Becker, jefe de ventas, sale el 30 de septiembre de 2027.",
+          "why": null,
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Porsche_headquarter_Stuttgart-Zuffenhausen_Werk_II.jpg/1280px-Porsche_headquarter_Stuttgart-Zuffenhausen_Werk_II.jpg",
+            "color": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Porsche_headquarter_Stuttgart-Zuffenhausen_Werk_II.jpg/1280px-Porsche_headquarter_Stuttgart-Zuffenhausen_Werk_II.jpg",
+            "alt": "Becker se va en 2027",
+            "credit": "Archivo · Str1ke · Wikimedia Commons · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "porsche",
+            "automotriz"
+          ],
+          "source": {
+            "name": "WirtschaftsWoche",
+            "url": "https://www.wiwo.de/unternehmen/auto/porsche-baut-vorstand-um-vertriebschef-matthias-becker-geht/100275143.html",
+            "lang": "de"
+          }
+        },
+        {
+          "id": "porsche-junta-directiva-salidas",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-12-05",
+          "headline": "Cuatro salidas en un año",
+          "body": "Handelsblatt contabiliza cuatro salidas de la junta directiva en un año.",
+          "why": null,
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Porsche_headquarters_Stuttgart_2013_March.jpg/1280px-Porsche_headquarters_Stuttgart_2013_March.jpg",
+            "color": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Porsche_headquarters_Stuttgart_2013_March.jpg/1280px-Porsche_headquarters_Stuttgart_2013_March.jpg",
+            "alt": "Cuatro salidas en un año",
+            "credit": "Archivo · Morio · Wikimedia Commons · CC BY-SA",
+            "stock": true
+          },
+          "tags": [
+            "porsche"
+          ],
+          "source": {
+            "name": "Handelsblatt",
+            "url": null,
+            "lang": "de"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tesla-spacex-fusion",
+      "category": "tecnologia",
+      "scope": "mundo",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "Tesla SpaceX Elon Musk",
+      "title": "Tesla no garantiza su fusión con SpaceX",
+      "synopsis": "Tesla dice que no puede garantizar que se concrete la fusión con SpaceX. La presidenta del consejo, Robyn Denholm, habla sin embargo de avances. Por vigilar: un anuncio formal de términos.",
+      "image": {
+        "url": "https://techcrunch.com/wp-content/uploads/2026/12/elon-musk-tesla-shareholder-meeting-2026.jpg?resize=1200,628",
+        "color": "https://techcrunch.com/wp-content/uploads/2026/12/elon-musk-tesla-shareholder-meeting-2026.jpg?resize=1200,628",
+        "alt": "Tesla no garantiza su fusión con SpaceX",
+        "credit": "TechCrunch"
+      },
+      "snippets": [
+        {
+          "id": "tesla-spacex-fusion-garantia",
+          "kind": "quote",
+          "importance": 1,
+          "published": "2026-12-03",
+          "headline": "\"No podemos garantizarlo\"",
+          "body": "Tesla dijo que no puede garantizar que la fusión con SpaceX vaya a ocurrir.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7832/33377877458_d1a3774615_b.jpg",
+            "color": "https://live.staticflickr.com/7832/33377877458_d1a3774615_b.jpg",
+            "alt": "\"No podemos garantizarlo\"",
+            "credit": "Archivo · dmoberhaus · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "tesla",
+            "spacex"
+          ],
+          "source": {
+            "name": "TechCrunch",
+            "url": "https://techcrunch.com/2026/12/03/tesla-and-spacex-arent-merging-yet-we-cannot-guarantee-that-we-will/",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "tesla-spacex-fusion-denholm",
+          "kind": "fact",
+          "importance": 1,
+          "published": "2026-12-05",
+          "headline": "Denholm habla de avances",
+          "body": "La presidenta del consejo, Robyn Denholm, habla de avances en las conversaciones.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/7814/46339127625_054ddd1a61_b.jpg",
+            "color": "https://live.staticflickr.com/7814/46339127625_054ddd1a61_b.jpg",
+            "alt": "Denholm habla de avances",
+            "credit": "Archivo · dmoberhaus · flickr · CC BY",
+            "stock": true
+          },
+          "tags": [
+            "tesla"
+          ],
+          "source": {
+            "name": "Handelsblatt",
+            "url": null,
+            "lang": "de"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ocde-eeuu-espana",
+      "category": "mundo",
+      "scope": "mundo",
+      "importance": 1,
+      "headline": false,
+      "imageQuery": "OECD headquarters Paris",
+      "title": "La OCDE sube su previsión de crecimiento para EE. UU.",
+      "synopsis": "La OCDE espera ahora que EE. UU. crezca 2,5% en 2026 y 2,4% en 2027, por encima de lo que preveía antes, y mantiene 2,6% para España en 2026. Contrasta con el recorte que hizo para Costa Rica. Hay que verificar la fecha del informe.",
+      "image": {
+        "url": "https://live.staticflickr.com/4187/35573317256_1859d15e19_b.jpg",
+        "color": "https://live.staticflickr.com/4187/35573317256_1859d15e19_b.jpg",
+        "alt": "La OCDE sube su previsión de crecimiento para EE. UU.",
+        "credit": "Archivo · OECDtax · flickr · CC BY-NC-SA",
+        "stock": true
+      },
+      "snippets": [
+        {
+          "id": "ocde-eeuu-espana-eeuu",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-12-05",
+          "headline": "EE. UU.: 2,5% en 2026",
+          "body": "La OCDE sube su previsión para EE. UU. a 2,5% en 2026 (antes 2,2%) y a 2,4% en 2027 (antes 2,1%).",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/48287913711_3e93d75748_b.jpg",
+            "color": "https://live.staticflickr.com/65535/48287913711_3e93d75748_b.jpg",
+            "alt": "EE. UU.: 2,5% en 2026",
+            "credit": "Archivo · Organisation for Economic Co-operation and Develop · flickr · CC BY-NC",
+            "stock": true
+          },
+          "tags": [
+            "ocde",
+            "eeuu"
+          ],
+          "source": {
+            "name": "elEconomista",
+            "url": "https://www.eleconomista.es/flash/20261205/",
+            "lang": "es"
+          }
+        },
+        {
+          "id": "ocde-eeuu-espana-espana",
+          "kind": "number",
+          "importance": 1,
+          "published": "2026-12-05",
+          "headline": "España: 2,6%",
+          "body": "Para España mantiene un crecimiento de 2,6% en 2026.",
+          "why": null,
+          "image": {
+            "url": "https://live.staticflickr.com/65535/48288012962_6eff18db90_b.jpg",
+            "color": "https://live.staticflickr.com/65535/48288012962_6eff18db90_b.jpg",
+            "alt": "España: 2,6%",
+            "credit": "Archivo · Organisation for Economic Co-operation and Develop · flickr · CC BY-NC",
+            "stock": true
+          },
+          "tags": [
+            "espana"
+          ],
+          "source": {
+            "name": "elEconomista",
+            "url": "https://www.eleconomista.es/flash/20261205/",
+            "lang": "es"
+          }
+        }
+      ]
+    }
+  ]
+}

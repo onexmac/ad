@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { editions } from "@/lib/noticss/editions";
+import { notFound } from "next/navigation";
+import { paperOf } from "@/lib/noticss/store";
 import { IssueA } from "@/components/noticss/IssueA";
 import { NoticssLoading } from "@/components/loading/apps";
 
@@ -7,10 +8,14 @@ import { NoticssLoading } from "@/components/loading/apps";
 
 export const metadata: Metadata = { title: "Noticss — A" };
 
-export default function Page() {
+export const revalidate = 3600;
+
+export default async function Page() {
+  const paper = await paperOf();
+  if (!paper) notFound();
   return (
     <>
-      <IssueA editions={editions} />
+      <IssueA paper={paper} />
       <NoticssLoading />
     </>
   );

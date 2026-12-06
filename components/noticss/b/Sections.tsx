@@ -5,6 +5,8 @@ import { animate, motion, useMotionValue } from "motion/react";
 import { haptic } from "@/lib/histok/haptic";
 import { springs } from "@/lib/histok/springs";
 import type { SectionDef } from "./model";
+import { photoAt } from "@/lib/noticss/photo";
+import { DevicesBox } from "./Devices";
 
 /*
  * The sections overview: a press and hold on any section's title opens every
@@ -15,6 +17,7 @@ import type { SectionDef } from "./model";
  *
  * It closes like every overlay: a pull down, a slide to the right, Listo at
  * the bottom, or Escape. The order is the reader's (lib/noticss/order.ts).
+ * At its foot, the box that links another device (b/Devices.tsx, 1.3.0).
  */
 
 const GAP = 10;
@@ -44,6 +47,7 @@ export function SectionsOverview({
   sections,
   current,
   defaultOrder,
+  devices = false,
   onDone,
 }: {
   /** In the reader's order; the first one (Titulares) is pinned. */
@@ -51,6 +55,8 @@ export function SectionsOverview({
   current: string;
   /** The ids, Titulares excluded, in the paper's own order. */
   defaultOrder: string[];
+  /** Show the box that links another device (on the web, not in the artifact). */
+  devices?: boolean;
   /** order: the ids, Titulares excluded (null: the paper's own order); go: a section to go to. */
   onDone: (order: string[] | null, go?: string) => void;
 }) {
@@ -176,6 +182,8 @@ export function SectionsOverview({
           : null}
       </div>
 
+      {devices ? <DevicesBox /> : null}
+
       {/* The bar: a hairline marks where the sheet ends. */}
       <div className="mt-3 flex items-center gap-3 border-t border-night-line px-4 pb-[calc(var(--sab)+14px)] pt-3">
         {custom ? (
@@ -294,7 +302,7 @@ function SectionTile({
         >
           {tile.image ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={tile.image} alt="" draggable={false} referrerPolicy="no-referrer" className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-70" />
+            <img src={photoAt(tile.image, "card")} alt="" draggable={false} decoding="async" referrerPolicy="no-referrer" className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-70" />
           ) : null}
           <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-night via-night/55 to-night/10" />
           <div className="pointer-events-none absolute inset-x-3 bottom-[10px]">

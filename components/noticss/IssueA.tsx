@@ -6,7 +6,10 @@ import { springs } from "@/lib/histok/springs";
 import { haptic } from "@/lib/histok/haptic";
 import { categoryName, categoryOrder, kindName, type Category, type Edition, type Note, type Subject } from "@/data/noticss/types";
 import type { Franchise, Item } from "@/data/updatr/types";
-import { editionKey, notesOf } from "@/lib/noticss/editions";
+import { editionKey, notesOf, type Paper } from "@/lib/noticss/editions";
+import { webSource, type PaperSource } from "@/lib/noticss/source";
+import { useReaderSync } from "@/lib/noticss/sync";
+import { crumb, useTelemetry } from "@/lib/noticss/telemetry";
 import { dayMonth, longDate, pad, shortDate, spell, weekday } from "@/lib/noticss/format";
 import { HoldImage, type OpenFrom } from "@/components/updatr/HoldImage";
 import { Detail } from "@/components/updatr/Detail";
@@ -125,9 +128,17 @@ function Head({ title, folio, dark = false }: { title: string; folio: string; da
   );
 }
 
-export function IssueA({ editions }: { editions: Edition[] }) {
-  const [edIndex, setEdIndex] = useState(0);
-  const ed = editions[edIndex];
+export function IssueA({ paper: first, source = webSource }: { paper: Paper; source?: PaperSource }) {
+  // The page brings one edition (1.2.6); an earlier one is loaded when picked.
+  const [paper, setPaper] = useState(first);
+  const ed = paper.edition;
+  const editions = paper.index;
+  const pickRef = useRef("");
+  // Likes and topics, in step with the reader's other devices (1.3.0).
+  useReaderSync(!!source.live);
+  // What happened before a reload the browser forced (1.3.2).
+  useTelemetry(!!source.live);
+  useEffect(() => crumb(`A · Nº ${ed.number}`), [ed.number]);
   const issue = useMemo(() => compose(ed), [ed]);
   const all = useMemo(() => notesOf(ed), [ed]);
   const opener = useOpener();
@@ -662,16 +673,24 @@ export function IssueA({ editions }: { editions: Edition[] }) {
         <footer className="px-5 pt-20">
           <Head title="Ediciones" folio="—" />
           <ul className="mt-2">
-            {editions.map((e, i) => (
-              <li key={editionKey(e)}>
+            {editions.map((e) => (
+              <li key={e.key}>
                 <button
                   type="button"
                   onClick={() => {
-                    if (i === edIndex) return;
-                    haptic.complete();
-                    setEdIndex(i);
-                    setFilter("todo");
-                    window.scrollTo(0, 0);
+                    if (e.key === editionKey(ed)) return;
+                    haptic.select();
+                    pickRef.current = e.key;
+                    source
+                      .paper(e.key)
+                      .then((p) => {
+                        if (pickRef.current !== e.key) return;
+                        haptic.complete();
+                        setPaper(p);
+                        setFilter("todo");
+                        window.scrollTo(0, 0);
+                      })
+                      .catch(() => {});
                   }}
                   className="grid w-full grid-cols-[48px_1fr_auto] items-baseline gap-3 border-b border-rule-soft py-3 text-left"
                 >
@@ -679,7 +698,7 @@ export function IssueA({ editions }: { editions: Edition[] }) {
                   <span className="text-[17px]">
                     {weekday(e.date)} {dayMonth(e.date)}
                   </span>
-                  <span className="mono text-ink-soft">{i === edIndex ? "Abierta" : "Leer"}</span>
+                  <span className="mono text-ink-soft">{e.key === editionKey(ed) ? "Abierta" : "Leer"}</span>
                 </button>
               </li>
             ))}

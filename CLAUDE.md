@@ -106,7 +106,8 @@
   spring, what it keeps is carried to its new place, the new lines flap in.
   Never a second element laid over it to fake the change. A neighbour that
   needs room pushes it and it gives up what no longer fits (playbook,
-  Principles 5; The Cubes' Master Mode box is the worked case).
+  Principles 5; The Cubes' Master Mode box is the worked case, kept in
+  `main` at 3.5.6, `af5a97e`, the last build with Master Mode).
 - **vvv** = vintage vignette viewport: the page as a rounded frame on a black
   screen, scrolling inside itself, black beyond (status bar, Safari's bar,
   corners, bounce). Use `components/vvv/Vvv.tsx`; how-to and don'ts in
@@ -150,11 +151,14 @@
     he names. Bench tools and a lab's own start stay behind.
   - The Cubes is the worked case (Side-B, then the Sidecar, were eva01's
     old names):
-    `node scripts/axis-cube/artifact/build.mjs <out> a eva01|eva04`.
-    Both open as the app does, on the ottoman with nothing up (no How to
-    Play, no high score). In eva01 a tap on the floor drops the next
-    puzzle; eva04 (the old eva02, parked with the CRT trial since 1 Dec,
-    shown only when Marcos asks) has every puzzle open.
+    `node scripts/axis-cube/artifact/build.mjs <out> a eva01|eva02|eva04`.
+    They open as the app does, on the ottoman with nothing up (no How to
+    Play, no high score), with every puzzle open. In eva01 the worn
+    cube on the floor is Rush Mode (4 Dec; Master Mode, which it was, left
+    the tree then); eva02 (5 Dec) is eva01 with Rush's cheat: a tap on
+    the cube, the next stage; on the dots, the one before. eva04 (the old
+    eva02, parked with the CRT trial since 1 Dec) is shown only when
+    Marcos asks.
 - **dogma** (Eva lingo; Central Dogma, where NERV keeps what matters): when
   Marcos writes dogma as an order (alone, or opening or closing a message)
   with a new rule, guideline, lesson or system to put in place, or about what
@@ -183,6 +187,14 @@
   a padded rim, taken back with a negative margin. Check edges and corners in
   3× screenshots, cropped and enlarged, before shipping (playbook, "Layout and
   chrome" and "How Marcos works").
+- **Zero jerks** (Eva lingo; Marcos, 4 Dec): nothing on screen jumps. A row
+  whose status sends it to another section gets one-tap keys (both off is
+  undecided), never a dropdown. It stays put for 2 s showing its new state, then shrinks out on a
+  spring and grows in at its new place. The screen never jumps: the element at
+  the middle of the viewport is the anchor, held on every frame and after
+  every re-render, whatever moves above or below it; a row that opens holds
+  itself and grows down. When Marcos says zero jerks, this is it (playbook,
+  "Patterns", Zero jerks).
 - Motion across a screen change: a motion value reaches the element a frame
   late, but a scroll jump paints at once, so hide anything before the jump
   and write its transform straight to the element; bound `layout` animations

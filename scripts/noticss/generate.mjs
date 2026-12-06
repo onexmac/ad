@@ -14,10 +14,14 @@
  * headlines: it clusters the news into storylines, writes what each one
  * means, and marks the few that are the day's Titulares. Nothing is guessed:
  * a value the sources do not give is null.
+ *
+ * What readers lean toward (ctx.taste, scripts/noticss/taste.mjs) steers the
+ * wider net of suggestions only (1.3.1): never the day's storylines.
  */
 import Anthropic from "@anthropic-ai/sdk";
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import { Brief, CATEGORIES, INDICATORS } from "./schema.mjs";
+import { tasteForResearch, tasteForSuggestions } from "./taste.mjs";
 
 /** The model, overridable with the repository variable NOTICSS_MODEL. */
 const MODEL = process.env.NOTICSS_MODEL || "claude-opus-5-5";
@@ -91,7 +95,7 @@ Después buscá las noticias de las últimas ${ctx.slot === "manana" ? "24" : "1
 
 ${PREVIOUS(ctx)}
 
-${NOTES_RULES.replace("Devolvé notas", `Aparte, una RED MÁS ANCHA de 6 a 8 historias costarricenses más para sugerencias, repartidas entre las lentes: menos urgentes, igual de sólidas, cada una con sus fuentes.
+${NOTES_RULES.replace("Devolvé notas", `Aparte, una RED MÁS ANCHA de 6 a 8 historias costarricenses más para sugerencias, repartidas entre las lentes: menos urgentes, igual de sólidas, cada una con sus fuentes.${ctx.taste ? `\n\n${tasteForResearch(ctx.taste)}` : ""}
 
 Devolvé notas`)}`;
 
@@ -116,11 +120,11 @@ Después buscá las noticias de las últimas ${ctx.slot === "manana" ? "24" : "1
 
 ${PREVIOUS(ctx)}
 
-${NOTES_RULES.replace("Devolvé notas", `Aparte, una RED MÁS ANCHA de 6 a 8 historias del mundo más para sugerencias, repartidas entre las lentes: menos urgentes, igual de sólidas, cada una con sus fuentes.
+${NOTES_RULES.replace("Devolvé notas", `Aparte, una RED MÁS ANCHA de 6 a 8 historias del mundo más para sugerencias, repartidas entre las lentes: menos urgentes, igual de sólidas, cada una con sus fuentes.${ctx.taste ? `\n\n${tasteForResearch(ctx.taste)}` : ""}
 
 Devolvé notas`)}`;
 
-const STRUCTURE = ({ date, slot, notes, previous }) => `Convertí estas notas en la edición ${slotName(slot)} del ${date} de Noticss.
+const STRUCTURE = ({ date, slot, notes, previous, taste }) => `Convertí estas notas en la edición ${slotName(slot)} del ${date} de Noticss.
 
 NOTAS:
 ${notes}
@@ -128,7 +132,7 @@ ${notes}
 Reglas:
 - "subjects": entre 12 y 16 historias del día, de las dos mesas y de todas las lentes que trajeron algo. SIEMPRE al menos dos de NEGOCIOS (Costa Rica), dos de MUNDO (negocios de Europa y Estados Unidos), una de TECNOLOGÍA y una o dos de BUENAS NOTICIAS. Una lente no queda solo en "suggestions": si trajo historias, la mejor va a "subjects". UN SUBJECT ES UNA HISTORIA: si dos historias solo comparten la lente, son dos. Nunca agrupés por lente.
 - "headline": los TITULARES del día. true en 4 a 7 subjects: lo que un lector informado en Costa Rica tiene que saber hoy, del país o del mundo, sea cual sea su lente. Lo que abre varias portadas es titular (una elección decisiva en España o en Estados Unidos lo es, aunque no toque la construcción). Con variedad: no más de dos de la misma lente. Una buena noticia es titular solo si es noticia grande. En "suggestions", siempre false.
-- "suggestions": entre 12 y 18 historias de las dos redes más anchas, con el mismo formato. Ninguna repite un subject del día.
+- "suggestions": entre 12 y 18 historias de las dos redes más anchas, con el mismo formato. Ninguna repite un subject del día.${tasteForSuggestions(taste)}
 - "id" de un subject: corto, en minúsculas y con guiones (por ejemplo "jornadas-4x3"). ${previous ? `Si es la continuación de una historia de la edición anterior, usá exactamente su id: ${previous.titles.map((t) => t.id).join(", ")}.` : ""} Los ids de los snippets: el id del subject más un sufijo ("jornadas-4x3-votacion").
 - "title": específico y corto. Nunca el nombre de la lente.
 - "synopsis": el análisis en TRES frases y MÁXIMO 420 caracteres: qué pasa, por qué importa (al país, al mundo, o a quien dirige una empresa en Cartago: lo que aplique, sin forzar la construcción), qué vigilar. Concreto: cifras, plazos, quién decide.

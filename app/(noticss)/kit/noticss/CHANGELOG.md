@@ -26,8 +26,122 @@ Each entry gives the date and time in Costa Rica, the commit, and the pull reque
 - **1.1.1** Don't leave the loader on the page's own colour when the page changes colour as it wakes: it gets a ground of its own, and its mark and bar fade before the ground does.
 - **1.2.0** Don't turn a sideways gesture into a vertical motion: "a vertical design" is the black's own layout (its content stacked), and the black comes from where the swipe leads; movement follows the finger's axis.
 - **1.2.5** Don't build the way round as a mode laid over the paper: the sections are a ring with no end, and the black between the last section and Titulares is a stop on it like any section, drawn before anyone reaches it, reading the finger's way at every moment.
+- **1.3.4** Don't show a photo at the size its site gives it: a phone keeps every picture on the page decoded at its own size (4 bytes a pixel), whatever size it is shown at, and iOS ends the tab when they add up. Ask for the size it is shown at; count pixels, not bytes.
+- **1.3.5** Don't say the date more than once on the main: the cover's line is the date; the chip says the edition's number and slot, and a card or a note shows a date only when it is from another day.
 
 Open: none on record.
+
+## 1.3.6 · 2026-12-03 10:15
+
+**Claude:** The weather gets three tries now. Two mornings running, a single dropped connection to the forecast left the cover reading "sin pronóstico" all day.
+
+Found while fixing 1.3.5 (this morning's cover had no weather).
+
+- The pipeline asks Open-Meteo up to three times, 10 and then 20 seconds apart, before it gives up on the weather; the log says why each try failed. The morning editions of 2 and 3 December went out without it ("fetch failed", one try).
+- Shipped in the same push as 1.3.5. ([#411](https://github.com/onexmac/ad/pull/411))
+
+## 1.3.5 · 2026-12-03 10:15
+
+**Claude:** One date on the cover. It used to tell you it was the 3rd of December three times before the first headline, in case you missed it; now it says so once.
+
+Reported by Marcos, 3 Dec: "El main sigue tienendo 3 fechas."
+
+- The cause: the cover said the date in its line under the masthead ("Jueves 3 de diciembre de 2026"), again in the edition chip ("Nº 16 · 3 dic · mañana"), and again at the foot of every card ("5 notas · 3 dic · Foto: …"). On a tall screen a fourth line over the masthead ("Nº 16 · Jueves · mañana") repeated the chip.
+- Now the line under the masthead is the date. The chip says "Nº 16 · mañana"; only on a short screen, where that line steps aside for the weather, does the chip carry the date ("Nº 16 · 3 dic · mañana"), so there is always exactly one. The line over the masthead is gone.
+- Cards no longer carry the date. A storyline from an earlier edition still says "De la edición del …", and a note shows its date only when it was published on another day than the edition's. "Cifras" no longer repeats the date either.
+- The editions list in the chip's dropdown keeps each edition's date: that is where they tell editions apart.
+- Checked on screens 600, 659 and 852 points tall: one date on the cover at each. ([#411](https://github.com/onexmac/ad/pull/411))
+
+## 1.3.4 · 2026-12-03 08:20
+
+**Claude:** Found the leak, and it was in plain sight: every photo arrived at full size. One section cover was a 5000-pixel original that took 56 MB of the phone's memory to show at the width of a phone. The portal now shrinks each photo to the size it's shown at, once, and the CDN keeps it.
+
+Reported by Marcos, 3 Dec: "Something happens that the app self reloads after a while. Feels like it crashes." Then, at 7:43, a screenshot of Safari: "Ocurrió un problema varias veces en magi0s.vercel.app/kit/noticss".
+
+- **The cause.** That page is Safari giving up after the tab's process ended three times in a row. iOS ends it when the page holds too much memory, and photos are most of it: a phone keeps every picture on the page decoded at its own size, 4 bytes a pixel, whatever size it is shown at. Most news sites give their photos only at full size (1440 to 2400 px wide; wmo.int, 5000), and a card shows them 157 points wide. On the live app, an emulated iPhone 15 Pro held 72 MB of decoded photos on arrival and 262 MB six swipes in, with a single cover at 56 MB; 1.2.7 had only made WordPress, Flickr and Commons photos smaller.
+- **The fix.** The portal makes each photo the size it is shown at: about twice the screen's points over its place, never bigger than the original. A card on the tray, a peek or a tile gets up to 300 × 560 px; an open page or the gallery, 660 × 1240; a section's cover, 1160 × 1100. A 2400 px photo on a card is now 840 px; the 5000 px cover, about 1960. The server sends each edition's photo links through its own resizer (`/kit/noticss/photo`), signed, and the resizer makes only links the portal signed, so it is no open proxy. Vercel's CDN keeps each size once made. Flickr and Wikimedia Commons keep making their own sizes.
+- A photo already no bigger than its place goes out as it came when that is lighter; a site that won't give its photo to the portal sends the browser to the photo itself, as before.
+- **Measured** on the same edition and the same six swipes: decoded photos on arrival 54 → 28 MB; six swipes in, 232 → 125 MB.
+- **What not to do:** don't judge a photo's weight by its file size. A 140 KB JPEG of 1440 × 960 is 5.5 MB on the phone. Count pixels, at the size each place needs.
+- **Still to watch:** each page near the view is also its own layer for the phone's compositor, and those weigh about as much as the photos did. If the page still goes down, 1.3.2's reports will show how much it held and where the reader was. ([#410](https://github.com/onexmac/ad/pull/410))
+
+## 1.3.2 · 2026-12-03 07:40
+
+**Claude:** Noticss now keeps a flight recorder. When the phone pulls the plug on the page and Safari opens it again, the next load says so: how long the page ran, whether it was in view, what it was holding and the last things you did. Nothing reloads the page on purpose; now we'll know who did.
+
+Asked by Marcos, 3 Dec: "Something happens that the app self reloads after a while. Feels like it crashes. Do we have telemetry?"
+
+- There was none. Nothing in the app reloads the page: a page that reloads by itself is the browser's doing. iOS ends a tab's process when it uses too much memory, in view or in the background, and Safari opens the page again; no event fires as it goes.
+- So the page keeps a running note in the tab (sessionStorage, which outlives the process): a heartbeat every 5 s while in view, whether it is in view and since when it isn't, how many elements and photos it holds, the memory those photos take decoded (width × height × 4), the most seen, and the last 25 things the reader did (edition, section, the card open, the overview). A page that leaves normally marks the note clean. The next load in the same tab that finds a note not clean reports it as "killed", with all of that, how long it ran and how long it was gone.
+- Errors the page throws and promises that fail are reported as they happen, with their stack, up to five a load.
+- Reports go to `/kit/noticss/telemetry`, kept in Upstash (the newest 500) and in the function's log. No reader id and nothing typed: the device (browser, screen, home-screen app or not), the app's state and the crumbs. Sending is limited per address.
+- Only the Noticss workflow reads them: run it with `report: yes` and it prints them in its log, newest first, and makes no edition. Same GitHub token as 1.2.8; anyone else gets a 401.
+- Off in the artifact, which has no portal to send to.
+- Checked against a stand-in Upstash: a page ended mid-read came back as "killed · in view · ran 10s · back after 4s", with 1217 elements, 38 photos and 94 MB of photo pixels; a normal reload sent nothing; a thrown error came with its stack.
+- What the emulated iPhone showed while looking for it: no leak in the page's own memory (elements, listeners and heap flat over four laps of the ring), but decoded photos at 54 MB on arrival and 80 to 170 MB after visiting sections. That points at iOS ending the tab for memory; the reports will say. ([#408](https://github.com/onexmac/ad/pull/408))
+
+## 1.3.1 · 2026-12-03 05:28
+
+**Claude:** The paper now reads its readers back. Twice a day, before the desks go out, the pipeline asks the portal what readers have been liking, and the wider net of suggestions leans that way. The front page doesn't budge: the news is the news.
+
+Asked by Marcos, 3 Dec: "Let's do all, including redis"
+
+- Before writing the brief, the workflow asks the portal for what readers lean toward (`/kit/noticss/store/taste`): every like, follow and long read over the last two months, against every "menos así", added up by lens, Costa Rica or the world, tag and outlet. It gets totals only: no reader, no story, no id. Only the Noticss workflow on `main` can ask (the same GitHub token as 1.2.8).
+- Both research desks read it for their wider net of suggestions (more of what readers like, little of what they marked down, and always two or three outside those topics, to discover), and the step that writes the brief picks the suggestions the same way. The day's storylines and Titulares don't change for it.
+- It steers nothing until there are at least five examples to go on, and an edition is made as before if the portal can't be reached. The workflow's log prints what it read.
+- Shipped in the same push as 1.3.0. ([#405](https://github.com/onexmac/ad/pull/405))
+
+## 1.3.0 · 2026-12-03 05:28
+
+**Claude:** Your Noticss now follows you between devices. Likes, followed topics and your order of the sections ride along to the phone, the iPad and the laptop. To link one, open the sections overview, ask for a code, and type it on the other. Six letters, ten minutes, one use.
+
+Asked by Marcos, 3 Dec: "Let's do all, including redis"
+
+- What the reader marks is kept as one document: the examples the taste learns from (likes, dislikes, follows, long reads), the topics followed, the sections' order, and the storylines already opened. The browser keeps working from its own copy at once, as before, and trades it with the portal in the background: on arrival, when the page comes back into view, and a moment after any change. The portal keeps it in Upstash.
+- No account: a reader is a random id in a cookie only the portal reads, kept 400 days from the last change. A visitor who has marked nothing leaves no record.
+- Merging never loses a change. Every item carries when it last changed and the latest wins, item by item; a like taken back or a topic unfollowed stays as a mark with its time, so the other device learns it is gone.
+- Linking: at the foot of the sections overview (press and hold a section's title), a box reads "Dispositivos · solo este", with Dar código and Usar código. Dar código turns the same box into a code of six letters and digits (none that can be mistaken for another: no 0/O, 1/I/L), good for ten minutes and one use, with Cerrar and Copiar. Usar código turns it into a field; the sixth letter links at once. The lines flap to their new words, the box takes its new height on a spring, and its two buttons stay the same two buttons, their words flapping too. Once linked, both devices read "Vinculado · lo mismo en los dos", and the device that gave the code notices within three seconds.
+- A wrong or spent code reads "Ese código no sirve o ya venció". Asking for codes and trying them is limited per address.
+- Checked with two emulated iPhones and a stand-in Upstash: A's like, followed topic and order reached B; B's like reached A; B unfollowing reached A; a third device with a made-up code was turned away. Not yet tried on two real phones.
+- Shipped in the same push as 1.3.1. ([#405](https://github.com/onexmac/ad/pull/405))
+
+## 1.2.8 · 2026-12-03 05:14
+
+**Claude:** Editions now go live without rebuilding the portal. The pipeline drops each new edition into a database, the portal marks its pages out of date, and the next reader gets the fresh paper. Only Noticss's own workflow is let in, and it carries no key: GitHub vouches for it each run.
+
+Asked by Marcos, 3 Dec: "Let's do all, including redis"
+
+- The pipeline sends each new edition to the store (Upstash Redis, the portal's database) at `/kit/noticss/store`, which keeps it with the list of every edition and marks the pages out of date at once; the workflow then asks for the pages once, so the first reader finds them made. Before, every edition was a commit that rebuilt the whole portal.
+- Only the Noticss workflow on `main` can publish. The portal checks the token GitHub signs for that run (OpenID Connect) against GitHub's published keys: this repository and its number, the branch, the workflow file, the audience and the expiry. No key is stored anywhere (not in the repo, Vercel or Actions). Checked with a good token and nine bad ones: a fork, another branch, another workflow, another audience, expired, forged, an unknown key, tampered, none.
+- The editions in git stay the archive and the fallback. The pages read the store first, and the files for any edition the store lacks or when it can't be reached. A commit that only touches `data/noticss` no longer builds the portal (`scripts/vercel-ignore.sh`, set in `vercel.json`). When the store doesn't take an edition, the workflow writes `[deploy]` in its commit and the portal builds as before.
+- The store keeps every edition; the edition picker still lists the newest 14.
+- A new input for the workflow, `publish: yes`, sends every edition on disk to the store (the first time, or to mend it).
+- Shipped in the same push as 1.2.6 and 1.2.7. ([#404](https://github.com/onexmac/ad/pull/404))
+
+## 1.2.7 · 2026-12-03 05:14
+
+**Claude:** Photos now arrive at the size the phone shows them. A 2 MB phone snapshot that hoy.cr shared as its preview now comes in at 138 KB, and nobody can tell.
+
+Asked by Marcos, 3 Dec: "Let's do all, including redis"
+
+- Cards, the peeks behind them and the sections overview's tiles ask Flickr for its 640 px rendition and Wikimedia Commons for 500 px. A page that opens asks for the large one on the same image; the browser keeps the small one up until the large one is in, so nothing blinks.
+- The pipeline takes a WordPress site's own smaller rendition of its preview photo: the widest up to 1280 px that the article page lists or, when the page lists none, the 1024 or 768 px sizes WordPress makes of every upload, named from the original's own width and height (read from its first bytes). Every link is checked to answer with an image. Nothing is copied or hosted here.
+- The editions already published got the same: 122 photos across 13 editions.
+- Photos on the first screen, on an iPhone: 4.3 MB before, 1.7 MB now.
+- Shipped in the same push as 1.2.6 and 1.2.8. ([#404](https://github.com/onexmac/ad/pull/404))
+
+## 1.2.6 · 2026-12-03 05:14
+
+**Claude:** Noticss stopped carrying the whole week in its pockets. The page brings today's edition and nothing else; an older one comes when you pick it.
+
+Asked by Marcos, 3 Dec: "Let's look into how optimize performance." Then: "Let's do all, including redis"
+
+- The page carries only the edition it opens with, plus the pool its suggestions draw from (6 earlier editions, 2 notes each), put together on the server. Before, all 14 editions were in the page twice: in its HTML and in a 960 KB script.
+- An earlier edition, picked from Titulares' chip in B or the colofón in A, is fetched when picked (`/kit/noticss/editions/<key>`), made once and kept until the next edition.
+- Siguiendo's earlier versions of a followed storyline come from `/kit/noticss/storylines`, only for the storylines followed.
+- The A/B switch no longer fetches the other layout ahead of time (two 195 KB requests on every visit).
+- The page: 1.33 MB before, 825 KB now (141 KB compressed); no script carries an edition.
+- Shipped in the same push as 1.2.7 and 1.2.8. ([#404](https://github.com/onexmac/ad/pull/404))
 
 ## 1.2.5 · 2026-12-02 11:05
 
