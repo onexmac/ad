@@ -89,8 +89,7 @@ display:flex;align-items:center;justify-content:center;transition:transform .15s
 <linearGradient id="gP" gradientUnits="userSpaceOnUse" x1="28" y1="8" x2="72" y2="92"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f3f3f5"/><stop offset="1" stop-color="#d6d6dc"/></linearGradient>
 <linearGradient id="gG" gradientUnits="userSpaceOnUse" x1="28" y1="8" x2="72" y2="92"><stop offset="0" stop-color="#6c6c76"/><stop offset=".5" stop-color="#2c2c33"/><stop offset="1" stop-color="#101014"/></linearGradient>
 <linearGradient id="gR" gradientUnits="userSpaceOnUse" x1="28" y1="8" x2="72" y2="92"><stop offset="0" stop-color="#ff7d73"/><stop offset=".5" stop-color="#ff3b30"/><stop offset="1" stop-color="#cf261c"/></linearGradient>
-<linearGradient id="gM" gradientUnits="userSpaceOnUse" x1="22" y1="6" x2="60" y2="72"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
-<mask id="mS" maskUnits="userSpaceOnUse" x="-10" y="-10" width="120" height="120"><rect x="-10" y="-10" width="120" height="120" fill="url(#gM)"/></mask>
+<clipPath id="cR" clipPathUnits="userSpaceOnUse"><rect x="52" y="-10" width="60" height="120"/></clipPath>
 </defs></svg>
 <main class="app">
   <section class="opp"><div class="av g" id="oppAv"></div><div class="id"><small>Keres</small><span class="clk" id="oppClk">5:00</span></div><div class="hand" id="oppHand"></div></section>
@@ -113,14 +112,14 @@ const SH={p:'<circle cx="50" cy="33" r="13"/><path d="M39 50Q50 43 61 50L65 78H3
  k:'<rect x="46.5" y="8" width="7" height="20" rx="2"/><rect x="40" y="13" width="20" height="7" rx="2"/><path d="M33 34Q50 25 67 34L60 58H40Z"/><rect x="36" y="56" width="28" height="7" rx="3.5"/><path d="M40 63H60L64 78H36Z"/>'};
 const BASE='<rect x="24" y="76" width="52" height="12" rx="6"/>';
 const CUT={n:'<circle cx="47" cy="36" r="2.6"/>',b:'<path d="M53 30L46 41" stroke-width="3.2" stroke-linecap="round"/>'};
-// Paper: one gradient across the whole piece (user space, so overlapping parts never seam). No cuts.
-// Glass: a light rim drawn as one union, smoke body, a soft sheen fading from the top-left (a mask, no edge).
+// Paper: one gradient across the whole piece (user space, so overlapping parts never seam), folded down the middle.
+// Glass: a light rim drawn as one union, smoke body, the same fold. Marcos, 6 Dec: the fold on both, paper and glass.
 // Selected: the body turns red. Layers with alpha use group opacity, so they never double up where parts overlap.
 function glyph(t,s){
   const g=SH[t]+BASE,c=s==='w'?'#1c1c21':'#e4e4ea',cut=CUT[t]?'<g class="cut" fill="'+c+'" stroke="'+c+'">'+CUT[t]+'</g>':'';
   return '<svg viewBox="0 0 100 100" aria-hidden="true">'+(s==='w'
-    ?'<g class="body" fill="url(#gP)">'+g+'</g>'
-    :'<g class="rim" opacity=".5" fill="#fff" stroke="#fff" stroke-width="3.2" stroke-linejoin="round">'+g+'</g><g class="body" fill="url(#gG)">'+g+'</g><g opacity=".26" mask="url(#mS)"><g fill="#fff">'+g+'</g></g>')+cut+'</svg>';
+    ?'<g class="body" fill="url(#gP)">'+g+'</g><g opacity=".07" clip-path="url(#cR)"><g fill="#000">'+g+'</g></g>'
+    :'<g class="rim" opacity=".5" fill="#fff" stroke="#fff" stroke-width="3.2" stroke-linejoin="round">'+g+'</g><g class="body" fill="url(#gG)">'+g+'</g><g opacity=".26" clip-path="url(#cR)"><g fill="#000">'+g+'</g></g>')+cut+'</svg>';
 }
 const VAL={p:1,n:3,b:3,r:5,q:9,k:0}, ORDER='pnbrq', FL='abcdefgh';
 const KN=[[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]],KG=[[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];
