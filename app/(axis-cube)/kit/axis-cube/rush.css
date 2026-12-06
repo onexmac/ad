@@ -32,6 +32,14 @@
   --rush-chrome: #d4dbe6; --rush-chrome-ink: #0e121c; --rush-chrome-panel: rgba(8, 10, 18, 0.92);
   --rush-chrome-1: #ffffff; --rush-chrome-2: #c4ccd9; --rush-chrome-3: #5f687c; --rush-chrome-4: #cfe6f4;
   --rush-chrome-side: #161b29; --rush-chrome-scan: rgba(0, 6, 24, 0.32);
+  /* and every second loop the other set (rush.js's ALT): orange to start, deep purple for the Beat Beat stages, the
+     lightning in blue, the fire as it is, and gold, shining as the silver does, for the last */
+  --rush-orange: #ff9a1f; --rush-orange-ink: #1c0c00; --rush-orange-panel: rgba(26, 12, 0, 0.92);
+  --rush-purple: #8a4bff; --rush-purple-ink: #0c0322; --rush-purple-panel: rgba(14, 4, 32, 0.92);
+  --rush-bolt: #2f86ff; --rush-bolt-ink: #000a20; --rush-bolt-panel: rgba(0, 8, 30, 0.92);
+  --rush-gilt: #f2c94a; --rush-gilt-ink: #1c1200; --rush-gilt-panel: rgba(18, 12, 2, 0.92);
+  --rush-gilt-1: #fffbe0; --rush-gilt-2: #ffd45a; --rush-gilt-3: #8a5a10; --rush-gilt-4: #ffe7a0;
+  --rush-gilt-side: #2a1800; --rush-gilt-scan: rgba(30, 16, 0, 0.32);
   /* the starbursts: square halftone dots on a dark wine */
   --rush-dot: #ff3a6a; --rush-wine: #3a0a1a;
   /* the dark over the room behind a card */
@@ -195,14 +203,14 @@
 @keyframes rush-plus-ring { 0%, 50% { background: var(--rush-gold); } 25%, 75%, 100% { background: var(--rush-green); } }
 @keyframes rush-plus-glow { 0%, 50% { opacity: 1; } 25%, 75%, 100% { opacity: 0; } }
 /* The run's colours (rush.js's markers): the poster's green turns blue with the Beat Beat stages and electric yellow
-   for the late ones, which crackle: the panels' rings flicker white now and then, and rush-ui.js throws sparks on
-   them. Red when time runs out, and gold as a bonus lands, still win. */
+   for the lightning, whose rings stay yellow (Marcos, 6 Dec: "The yellow lightning shouldn't go white, stays yellow the
+   whole time") while rush-ui.js throws sparks on them. Every second loop, the other set: orange, deep purple, the
+   lightning in blue (its sparks too, --rush-zap). Red when time runs out, and gold as a bonus lands, still win. */
 .rush-root.rush-blue { --rush-green: var(--rush-blue); --rush-green-ink: var(--rush-blue-ink); --rush-panel: var(--rush-blue-panel); }
-.rush-root.rush-volt { --rush-green: var(--rush-volt); --rush-green-ink: var(--rush-volt-ink); --rush-panel: var(--rush-volt-panel); }
-.rush-root.rush-volt .rush-panel > .rush-ring { animation: rush-crackle 1.7s steps(1, end) infinite; }
-.rush-root.rush-volt .rush-panel-r > .rush-ring { animation-delay: -0.9s; }
-.rush-root.rush-volt.rush-hot .rush-panel-r > .rush-ring { animation: none; }
-@keyframes rush-crackle { 0%, 40%, 44%, 71%, 100% { background: var(--rush-volt); } 41%, 43%, 72% { background: var(--rush-white); } }
+.rush-root.rush-orange { --rush-green: var(--rush-orange); --rush-green-ink: var(--rush-orange-ink); --rush-panel: var(--rush-orange-panel); }
+.rush-root.rush-purple { --rush-green: var(--rush-purple); --rush-green-ink: var(--rush-purple-ink); --rush-panel: var(--rush-purple-panel); }
+.rush-root.rush-volt { --rush-green: var(--rush-volt); --rush-green-ink: var(--rush-volt-ink); --rush-panel: var(--rush-volt-panel); --rush-zap: var(--rush-volt); }
+.rush-root.rush-bolt { --rush-green: var(--rush-bolt); --rush-green-ink: var(--rush-bolt-ink); --rush-panel: var(--rush-bolt-panel); --rush-zap: var(--rush-bolt); }
 /* the fire stages' red (21 to 25): the panels' rings burn as a gas flame does (Marcos, 6 Dec: "The red borders of the
    fire ui should have white yellow at the bottom and waving like fire gas"): white at the bottom, then yellow, a line
    of orange, red to the top, the yellow's edge a row of tongues in pixels drifting one way and the white's another, a
@@ -215,50 +223,81 @@
 }
 .rush-root.rush-fire .rush-panel-r > .rush-ring { animation-delay: -5.3s; }
 @keyframes rush-gas { from { background-position: 0 100%, 0 100%; } to { background-position: -624px 100%, 624px 100%; } }   /* 13 white tiles one way, 12 yellow the other, a pixel a step */
+/* (eva01, to choose from: Marcos, 6 Dec, "for the fire let's ui three options of how we paint the bottom white yellow";
+   rush-ui.js's gas option, 'a' the default) b, dither: no tongues, the bands joined by a checker a pixel high, the
+   checker turning over every step so the joins shimmer, the bands breathing up two pixels and down; c, flicker: a's
+   tongues, but jumping to a new place every step instead of drifting, as a candle's flame does */
+.rush-root.rush-fire[data-gas="b"] .rush-panel > .rush-ring {
+  background: var(--rush-gas-d, none) 0 calc(100% + 8px) / 8px 104px repeat-x, var(--rush-fire);
+  animation: rush-gas-b 0.96s steps(1, end) infinite;
+}
+.rush-root.rush-fire[data-gas="b"] .rush-panel-r > .rush-ring { animation-delay: -0.36s; }
+@keyframes rush-gas-b {
+  0% { background-position: 0 calc(100% + 8px); } 12.5% { background-position: 4px calc(100% + 8px); }
+  25% { background-position: 0 calc(100% + 4px); } 37.5% { background-position: 4px calc(100% + 4px); }
+  50% { background-position: 0 100%; } 62.5% { background-position: 4px 100%; }
+  75% { background-position: 0 calc(100% + 4px); } 87.5% { background-position: 4px calc(100% + 4px); }
+}
+.rush-root.rush-fire[data-gas="c"] .rush-panel > .rush-ring { animation: rush-gas-c 1.04s steps(1, end) infinite; }
+.rush-root.rush-fire[data-gas="c"] .rush-panel-r > .rush-ring { animation-delay: -0.48s; }
+@keyframes rush-gas-c {
+  0.0% { background-position: 32px 100%, 24px 100%; } 7.7% { background-position: 48px 100%, 16px 100%; }
+  15.4% { background-position: 8px 100%, 44px 100%; } 23.1% { background-position: 44px 100%, 32px 100%; }
+  30.8% { background-position: 40px 100%, 16px 100%; } 38.5% { background-position: 4px 100%, 0px 100%; }
+  46.2% { background-position: 12px 100%, 24px 100%; } 53.8% { background-position: 16px 100%, 32px 100%; }
+  61.5% { background-position: 48px 100%, 20px 100%; } 69.2% { background-position: 40px 100%, 40px 100%; }
+  76.9% { background-position: 44px 100%, 24px 100%; } 84.6% { background-position: 8px 100%, 32px 100%; }
+  92.3% { background-position: 0px 100%, 8px 100%; }
+}
+/* out of time, the clock's ring red as in every colour (the gas drawn on it would win otherwise) */
+.rush-root.rush-fire.rush-hot .rush-panel-r > .rush-ring { background: var(--rush-red); animation: none; }
 .rush-flame { position: absolute; width: 4px; height: 4px; pointer-events: none; }
-/* chrome, the last ones: the rings silver with their own horizon, a white glint stepping across them now and then, a
+/* chrome, the loop's last (gilt, its gold, every second loop): the rings silver with their own horizon, a white glint stepping across them now and then, a
    checker of silver round them for a glow that breathes; the big words in chrome; rush-ui.js twinkles star glints on
    the rings */
-.rush-root.rush-chrome { --rush-green: var(--rush-chrome); --rush-green-ink: var(--rush-chrome-ink); --rush-panel: var(--rush-chrome-panel); --rush-scan: var(--rush-chrome-scan); }
-.rush-root.rush-chrome .rush-w:not(.rush-hot) { --rush-b1: var(--rush-chrome-1); --rush-b2: var(--rush-chrome-2); --rush-b3: var(--rush-chrome-3); --rush-b4: var(--rush-chrome-4); --rush-sd: var(--rush-chrome-side); }
-.rush-root.rush-chrome .rush-goal-t { color: var(--rush-chrome-1); }
-.rush-root.rush-chrome .rush-ring {
-  background: linear-gradient(90deg, transparent 0 46%, var(--rush-chrome-1) 0 54%, transparent 0) 100% 0 / 300% 100% no-repeat,
-    linear-gradient(180deg, var(--rush-chrome-1) 0 36%, var(--rush-chrome-3) 0 56%, var(--rush-chrome-4) 0);
+.rush-root.rush-chrome { --rush-green: var(--rush-chrome); --rush-green-ink: var(--rush-chrome-ink); --rush-panel: var(--rush-chrome-panel); --rush-scan: var(--rush-chrome-scan);
+  --rush-cr-1: var(--rush-chrome-1); --rush-cr-2: var(--rush-chrome-2); --rush-cr-3: var(--rush-chrome-3); --rush-cr-4: var(--rush-chrome-4); --rush-cr-side: var(--rush-chrome-side); }
+.rush-root.rush-gilt { --rush-green: var(--rush-gilt); --rush-green-ink: var(--rush-gilt-ink); --rush-panel: var(--rush-gilt-panel); --rush-scan: var(--rush-gilt-scan);
+  --rush-cr-1: var(--rush-gilt-1); --rush-cr-2: var(--rush-gilt-2); --rush-cr-3: var(--rush-gilt-3); --rush-cr-4: var(--rush-gilt-4); --rush-cr-side: var(--rush-gilt-side); }
+.rush-root:is(.rush-chrome, .rush-gilt) .rush-w:not(.rush-hot) { --rush-b1: var(--rush-cr-1); --rush-b2: var(--rush-cr-2); --rush-b3: var(--rush-cr-3); --rush-b4: var(--rush-cr-4); --rush-sd: var(--rush-cr-side); }
+.rush-root:is(.rush-chrome, .rush-gilt) .rush-goal-t { color: var(--rush-cr-1); }
+.rush-root:is(.rush-chrome, .rush-gilt) .rush-ring {
+  background: linear-gradient(90deg, transparent 0 46%, var(--rush-cr-1) 0 54%, transparent 0) 100% 0 / 300% 100% no-repeat,
+    linear-gradient(180deg, var(--rush-cr-1) 0 36%, var(--rush-cr-3) 0 56%, var(--rush-cr-4) 0);
   animation: rush-gleam 2.6s steps(1, end) infinite;
 }
-.rush-root.rush-chrome .rush-panel-r > .rush-ring { animation-delay: -1.3s; }
-.rush-root.rush-chrome .rush-glow { --rush-gc: var(--rush-chrome-2); opacity: 0.85; animation: rush-breathe 1.8s steps(1, end) infinite; }
+.rush-root:is(.rush-chrome, .rush-gilt) .rush-panel-r > .rush-ring { animation-delay: -1.3s; }
+.rush-root:is(.rush-chrome, .rush-gilt) .rush-glow { --rush-gc: var(--rush-cr-2); opacity: 0.85; animation: rush-breathe 1.8s steps(1, end) infinite; }
 @keyframes rush-gleam {
   0%, 62% { background-position: 100% 0, 0 0; } 66% { background-position: 80% 0, 0 0; } 70% { background-position: 60% 0, 0 0; }
   74% { background-position: 40% 0, 0 0; } 78% { background-position: 20% 0, 0 0; } 82%, 100% { background-position: 0% 0, 0 0; }
 }
 @keyframes rush-breathe { 0%, 100% { opacity: 0.85; } 34% { opacity: 0.5; } 67% { opacity: 0.25; } 84% { opacity: 0.5; } }
 /* a glint: a white pixel opening into a four-pointed star, silver at its tips, and closing again */
-.rush-glint { position: absolute; width: 4px; height: 4px; margin: -2px 0 0 -2px; background: var(--rush-chrome-1); pointer-events: none; animation: rush-glint 0.52s steps(1, end) both; }
+.rush-glint { position: absolute; width: 4px; height: 4px; margin: -2px 0 0 -2px; background: var(--rush-cr-1); pointer-events: none; animation: rush-glint 0.52s steps(1, end) both; }
 @keyframes rush-glint {
   0% { box-shadow: none; }
-  18% { box-shadow: 4px 0 0 var(--rush-chrome-2), -4px 0 0 var(--rush-chrome-2), 0 4px 0 var(--rush-chrome-2), 0 -4px 0 var(--rush-chrome-2); }
-  36% { box-shadow: 4px 0 0 var(--rush-chrome-1), -4px 0 0 var(--rush-chrome-1), 0 4px 0 var(--rush-chrome-1), 0 -4px 0 var(--rush-chrome-1),
-    8px 0 0 var(--rush-chrome-2), -8px 0 0 var(--rush-chrome-2), 0 8px 0 var(--rush-chrome-2), 0 -8px 0 var(--rush-chrome-2), 0 12px 0 var(--rush-chrome-3), 0 -12px 0 var(--rush-chrome-3); }
-  58% { box-shadow: 4px 0 0 var(--rush-chrome-1), -4px 0 0 var(--rush-chrome-1), 0 4px 0 var(--rush-chrome-1), 0 -4px 0 var(--rush-chrome-1), 0 8px 0 var(--rush-chrome-2), 0 -8px 0 var(--rush-chrome-2); }
-  76% { box-shadow: 4px 0 0 var(--rush-chrome-2), -4px 0 0 var(--rush-chrome-2), 0 4px 0 var(--rush-chrome-2), 0 -4px 0 var(--rush-chrome-2); }
+  18% { box-shadow: 4px 0 0 var(--rush-cr-2), -4px 0 0 var(--rush-cr-2), 0 4px 0 var(--rush-cr-2), 0 -4px 0 var(--rush-cr-2); }
+  36% { box-shadow: 4px 0 0 var(--rush-cr-1), -4px 0 0 var(--rush-cr-1), 0 4px 0 var(--rush-cr-1), 0 -4px 0 var(--rush-cr-1),
+    8px 0 0 var(--rush-cr-2), -8px 0 0 var(--rush-cr-2), 0 8px 0 var(--rush-cr-2), 0 -8px 0 var(--rush-cr-2), 0 12px 0 var(--rush-cr-3), 0 -12px 0 var(--rush-cr-3); }
+  58% { box-shadow: 4px 0 0 var(--rush-cr-1), -4px 0 0 var(--rush-cr-1), 0 4px 0 var(--rush-cr-1), 0 -4px 0 var(--rush-cr-1), 0 8px 0 var(--rush-cr-2), 0 -8px 0 var(--rush-cr-2); }
+  76% { box-shadow: 4px 0 0 var(--rush-cr-2), -4px 0 0 var(--rush-cr-2), 0 4px 0 var(--rush-cr-2), 0 -4px 0 var(--rush-cr-2); }
   90% { box-shadow: none; } 100% { background: transparent; box-shadow: none; }
 }
-/* gold as a bonus lands wins over every colour's own ring (after them all, for that) */
-.rush-root .rush-panel-r.rush-plus > .rush-ring { animation: rush-plus-ring 0.6s steps(1, end); }
+/* gold as a bonus lands wins over every colour's own ring (after them all, and as particular as the most particular) */
+.rush-root .rush-panel.rush-panel-r.rush-plus > .rush-ring { animation: rush-plus-ring 0.6s steps(1, end); }
 /* a spark: a white pixel throwing out a cross, then a star, then gone; or a short zigzag of an arc */
 .rush-spark { position: absolute; width: 4px; height: 4px; margin: -2px 0 0 -2px; background: var(--rush-white); animation: rush-spark 0.28s steps(1, end) both; }
 .rush-spark-z { animation-name: rush-spark-z; }
 @keyframes rush-spark {
-  0% { box-shadow: 4px 0 0 var(--rush-volt), -4px 0 0 var(--rush-volt), 0 4px 0 var(--rush-volt), 0 -4px 0 var(--rush-volt); }
-  30% { box-shadow: 8px 0 0 var(--rush-volt), -8px 0 0 var(--rush-volt), 0 8px 0 var(--rush-volt), 0 -8px 0 var(--rush-volt), 4px 4px 0 var(--rush-white), -4px -4px 0 var(--rush-white), 4px -4px 0 var(--rush-white), -4px 4px 0 var(--rush-white); }
-  60% { background: transparent; box-shadow: 12px 0 0 var(--rush-volt), -12px 0 0 var(--rush-volt), 0 12px 0 var(--rush-volt), 0 -12px 0 var(--rush-volt); }
+  0% { box-shadow: 4px 0 0 var(--rush-zap), -4px 0 0 var(--rush-zap), 0 4px 0 var(--rush-zap), 0 -4px 0 var(--rush-zap); }
+  30% { box-shadow: 8px 0 0 var(--rush-zap), -8px 0 0 var(--rush-zap), 0 8px 0 var(--rush-zap), 0 -8px 0 var(--rush-zap), 4px 4px 0 var(--rush-white), -4px -4px 0 var(--rush-white), 4px -4px 0 var(--rush-white), -4px 4px 0 var(--rush-white); }
+  60% { background: transparent; box-shadow: 12px 0 0 var(--rush-zap), -12px 0 0 var(--rush-zap), 0 12px 0 var(--rush-zap), 0 -12px 0 var(--rush-zap); }
   100% { background: transparent; box-shadow: none; }
 }
 @keyframes rush-spark-z {
-  0% { box-shadow: 4px -4px 0 var(--rush-volt), 8px -4px 0 var(--rush-white), 12px -8px 0 var(--rush-volt), -4px 4px 0 var(--rush-volt), -8px 8px 0 var(--rush-white); }
-  50% { box-shadow: 4px 4px 0 var(--rush-volt), 8px 0 0 var(--rush-white), 12px 4px 0 var(--rush-volt), -4px -4px 0 var(--rush-white), -8px -4px 0 var(--rush-volt); }
+  0% { box-shadow: 4px -4px 0 var(--rush-zap), 8px -4px 0 var(--rush-white), 12px -8px 0 var(--rush-zap), -4px 4px 0 var(--rush-zap), -8px 8px 0 var(--rush-white); }
+  50% { box-shadow: 4px 4px 0 var(--rush-zap), 8px 0 0 var(--rush-white), 12px 4px 0 var(--rush-zap), -4px -4px 0 var(--rush-white), -8px -4px 0 var(--rush-zap); }
   100% { background: transparent; box-shadow: none; }
 }
 /* and the red at the frame's edge: a checker band, then a sparser one inside it, blinking */

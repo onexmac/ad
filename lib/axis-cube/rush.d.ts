@@ -29,8 +29,10 @@ export interface RushStage {
   last: boolean;
   /** Beat Beat: its two faces (adjacent) of one colour, lit by turns on the beat; made when both sides are all colour. */
   beat: boolean;
-  /** The HUD's colours for it: green to start, blue from the Beat Beat stages, volt (electric yellow) from 16, fire (red, in flames) from 21, chrome (shining silver) from 26 and every loop after. */
-  phase: "green" | "blue" | "volt" | "fire" | "chrome";
+  /** The HUD's colours for it: green to start, blue for the Beat Beat stages, volt (electric yellow), fire (red, in
+   *  flames), chrome (shining silver) for the loop's last; every second loop the other set: orange, purple, bolt (blue
+   *  lightning), fire, gilt (shining gold). */
+  phase: "green" | "blue" | "volt" | "fire" | "chrome" | "orange" | "purple" | "bolt" | "gilt";
   /** Its tune: the first song, the Beat Beat one, or that one's remix, faster, for the stages that end something. */
   tune: "main" | "deep" | "final";
 }
@@ -88,6 +90,8 @@ export interface RushRun {
 }
 
 export const RULES: { start: number; clear: number; hurry: number; stages: number };
+/** The seconds a stage made pays, by its loop (0 the first): 20, 10, 5, then 1. */
+export function clearFor(loop: number): number;
 /** The clock as the HUD shows it: whole seconds, rounded up, on three digits (60 -> "060"). */
 export function clockText(t: number): string;
 /** Stage i (0-based, endless). keep is chosen with rnd (0..1), so call it once per stage and hold on to the result. */

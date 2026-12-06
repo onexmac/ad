@@ -56,5 +56,5 @@ export interface RushUI {
  */
 export function makeRushUI(
   host: HTMLElement,
-  opts?: { tr?: (s: string) => string; reduceMotion?: boolean; onStart?: () => void; onDone?: () => void },
+  opts?: { tr?: (s: string) => string; reduceMotion?: boolean; onStart?: () => void; onDone?: () => void; gas?: "a" | "b" | "c" },
 ): RushUI;
