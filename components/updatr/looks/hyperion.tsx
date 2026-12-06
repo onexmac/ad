@@ -30,6 +30,17 @@ import { PaperStill, Papers, Pic, usePosterWhen, whenLabel, type Ctx, type Spec 
  * (lib/updatr/issue.ts): the two pages that have none (the contents, the
  * briefs) are type on flat grounds.
  *
+ * The issue reads in three movements, and a page's ground says which one it
+ * is in, never alternating page by page (Marcos, 6 Dec: "Re arrange them. It
+ * looks all over the place."):
+ * - the issue, on black: the first page, the cover, the feature well (the
+ *   feature, the dossier, the spotlight, the wardrobe), then the week's
+ *   pictures (Latest, For you);
+ * - the screen and the calendar, on the blue-grey: the trailers, the dates;
+ * - type on the light ground: the contents, the briefs (which close the
+ *   week's news), and the back matter the shell adds (Watching, the archive,
+ *   the colophon).
+ *
  * Set by the book:
  * - Sizes are the eight steps of the sheet's scale (hy-t1 … hy-t8), spaces
  *   multiples of its unit; none is written here.
@@ -63,11 +74,10 @@ function Brackets({ gone = false }: { gone?: boolean }) {
 /**
  * A page's head, in the same place on every page: its number in a ring, its
  * name, a hairline to a small square, what it carries. `on`: on a picture.
- * `short`: it stops before the upper right corner (the first page).
  */
-function Rail({ n, label, right, on = false, short = false }: { n: string; label: string; right?: ReactNode; on?: boolean; short?: boolean }) {
+function Rail({ n, label, right, on = false }: { n: string; label: string; right?: ReactNode; on?: boolean }) {
   return (
-    <div className={`hy-rail ${on ? "hy-rail-on" : ""} ${short ? "hy-rail-short" : ""}`}>
+    <div className={`hy-rail ${on ? "hy-rail-on" : ""}`}>
       <span className="hy-folio mono">{n}</span>
       <span className="hy-wide hy-t2 shrink-0">{label}</span>
       <span className="hy-line" />
@@ -568,7 +578,7 @@ export function hyperionPages(ctx: Ctx): Spec[] {
 
   // 01 The first page: the issue on the rail, the wordmark across the page,
   // and each followed game's next season as a paper. The issue's date is the
-  // edition picker's to say. The rail stops short of the upper right corner.
+  // edition picker's to say.
   front.push({
     id: "top",
     name: "Next up",
@@ -576,7 +586,7 @@ export function hyperionPages(ctx: Ctx): Spec[] {
     render: (folio) => (
       <div className="hy-page">
         <div className="hy-head">
-          <Rail n={folio} label={`Issue ${issueNo}`} short />
+          <Rail n={folio} label={`Issue ${issueNo}`} />
           <motion.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={springs.settling} className="hy-caps hy-mast">
             Updatr
           </motion.h1>
@@ -709,7 +719,6 @@ export function hyperionPages(ctx: Ctx): Spec[] {
         id: pi === 0 ? "dossier" : `dossier-${pi + 1}`,
         name: "Dossier",
         tab: "issue",
-        tone: pi % 2 ? "alt" : undefined,
         entry: pi === 0 ? { label: "Dossier", title: `${d.franchise.name}, in collabs` } : undefined,
         render: (folio) => (
           <div className="hy-page">
@@ -792,21 +801,24 @@ export function hyperionPages(ctx: Ctx): Spec[] {
     });
   }
 
-  // Latest as sheets of plates, edge to edge: four to a page at most, so a
-  // title has room on its plate; a plate never stands alone on the last page.
-  const sheets = chunk(issue.grid, 4);
+  // Latest: the week's pictures (its own and the picks, half and half) in one
+  // run of sheets, edge to edge. Four plates and three take turns, so no two
+  // pages in a row share a grid and a title always has room on its plate; a
+  // plate never stands alone on the last page.
+  const week = [...issue.grid, ...issue.mosaic, ...issue.duo];
+  const sheets: Item[][] = [];
+  for (let i = 0; i < week.length; i += sheets[sheets.length - 1].length) sheets.push(week.slice(i, i + (sheets.length % 2 ? 3 : 4)));
   if (sheets.length > 1 && sheets[sheets.length - 1].length === 1) sheets[sheets.length - 1].unshift(sheets[sheets.length - 2].pop()!);
   sheets.forEach((group, pi) => {
     latest.push({
       id: pi === 0 ? "latest" : `latest-${pi + 1}`,
       name: "Latest",
       tab: "latest",
-      tone: pi % 2 ? undefined : "alt",
-      entry: pi === 0 ? { label: "Latest", title: `${spell(issue.grid.length)} things that moved` } : undefined,
+      entry: pi === 0 ? { label: "Latest", title: `${spell(week.length)} things that moved` } : undefined,
       render: (folio) => (
         <div className="hy-page">
           <div className="hy-head">
-            <Rail n={folio} label="Latest" right={pager(pi, sheets.length, `${pad(issue.grid.length)} frames`)} />
+            <Rail n={folio} label="Latest" right={pager(pi, sheets.length, `${pad(week.length)} frames`)} />
           </div>
           <Sheet ctx={ctx} items={group} keyOf={(item) => `h-grid-${item.id}`} />
         </div>
@@ -814,7 +826,82 @@ export function hyperionPages(ctx: Ctx): Spec[] {
     });
   });
 
-  // Trailers: two wide stills to a page, across it; a Short stands tall beside its readings.
+  // For you: what the reader's taste picked, as papers; why each is here is in its picture's corner.
+  chunk(issue.forYou, 5).forEach((group, pi, all) => {
+    latest.push({
+      id: pi === 0 ? "for-you" : `for-you-${pi + 1}`,
+      name: "For you",
+      tab: "latest",
+      entry: pi === 0 ? { label: "For you", title: `${spell(issue.forYou.length)} picks from your taste` } : undefined,
+      render: (folio) => (
+        <div className="hy-page">
+          <div className="hy-head">
+            <Rail n={folio} label="For you" right={pager(pi, all.length, `${pad(issue.forYou.length)} picks`)} />
+            {pi === 0 ? <p className="hy-note pb-4">Hold a picture to say more or less.</p> : null}
+          </div>
+          <div className="flex min-h-0 flex-1 flex-col">
+            <ItemPapers
+              ctx={ctx}
+              items={group}
+              label="For you"
+              keyOf={(item) => `h-you-${item.id}`}
+              noteOf={(item) => (item.suggested ? `Suggested${item.suggested.reason ? ` · ${item.suggested.reason}` : ""}` : "Also this week")}
+            />
+          </div>
+        </div>
+      ),
+    });
+  });
+
+  // Briefs: what has no picture, as cells on the light ground: a title in
+  // capitals, then small print. It closes the week's news, between the
+  // pictures and the screen.
+  if (issue.briefs.length) {
+    const b = issue.briefs;
+    // Up to three read as bulletins, one under the other, across the page; four share a grid.
+    const grid = b.length > 3;
+    const rows = grid ? Math.ceil(b.length / 2) : b.length;
+    const size = b.length <= 2 ? "hy-t7" : b.length === 3 ? "hy-t6" : "hy-t5";
+    latest.push({
+      id: "briefs",
+      name: "Briefs",
+      tab: "latest",
+      tone: "inverse",
+      entry: { label: "Briefs", title: `${spell(b.length)} without a picture` },
+      render: (folio) => (
+        <div className="hy-page">
+          <div className="hy-head">
+            <Rail n={folio} label="Briefs" right={`${pad(b.length)} on file`} />
+          </div>
+          <div className={`grid min-h-0 flex-1 border-t border-rule-soft ${grid ? "grid-cols-2" : "grid-cols-1"}`} style={{ gridTemplateRows: `repeat(${rows}, minmax(0, 1fr))` }}>
+            {b.map((item, i) => (
+              <div key={item.id} className={`min-h-0 overflow-hidden border-b border-rule-soft ${grid && i % 2 === 0 ? "border-r" : ""}`}>
+                {/* Tap opens it; a long press pops the like fan where the finger is. */}
+                <PressLike item={item} onOpen={() => ctx.open(item)} className="flex h-full w-full flex-col items-start px-5 py-4 text-left">
+                  {(verdict) => (
+                    <>
+                      <Kick
+                        what={whatOf(ctx, item)}
+                        when={[whenOf(item), verdict === "like" ? "More" : verdict === "dislike" ? "Less" : ""].filter(Boolean).join(" · ")}
+                        wrap={grid}
+                        arrow="downRight"
+                        className="w-full shrink-0 text-ink-soft"
+                      />
+                      <span className={`hy-caps mt-2 shrink-0 ${size} ${CLAMP[5]}`}>{item.title}</span>
+                      <Fill className="hy-body mt-2 text-ink-soft">{grid ? (item.body[0] ?? item.dek) : item.body.join(" ") || item.dek}</Fill>
+                    </>
+                  )}
+                </PressLike>
+              </div>
+            ))}
+          </div>
+        </div>
+      ),
+    });
+  }
+
+  // Trailers, on the second ground with the dates after them: what to watch,
+  // then what is coming. Two wide stills to a page, across it; a Short stands tall beside its readings.
   // A wide still joins the first one still alone, even with a Short between them.
   const groups: Item[][] = [];
   for (const item of issue.trailers) {
@@ -847,7 +934,7 @@ export function hyperionPages(ctx: Ctx): Spec[] {
       id: pi === 0 ? "trailers" : `trailers-${pi + 1}`,
       name: "Trailers",
       tab: "latest",
-      tone: pi % 2 ? "alt" : undefined,
+      tone: "alt",
       entry: pi === 0 ? { label: "Trailers", title: `${spell(issue.trailers.length)} to watch` } : undefined,
       render: (folio) => (
         <div className="hy-page">
@@ -902,116 +989,6 @@ export function hyperionPages(ctx: Ctx): Spec[] {
     });
   });
 
-  // For you: what the reader's taste picked, as papers; why each is here is in its picture's corner.
-  chunk(issue.forYou, 5).forEach((group, pi, all) => {
-    latest.push({
-      id: pi === 0 ? "for-you" : `for-you-${pi + 1}`,
-      name: "For you",
-      tab: "latest",
-      tone: pi % 2 ? "alt" : undefined,
-      entry: pi === 0 ? { label: "For you", title: `${spell(issue.forYou.length)} picks from your taste` } : undefined,
-      render: (folio) => (
-        <div className="hy-page">
-          <div className="hy-head">
-            <Rail n={folio} label="For you" right={pager(pi, all.length, `${pad(issue.forYou.length)} picks`)} />
-            {pi === 0 ? <p className="hy-note pb-4">Hold a picture to say more or less.</p> : null}
-          </div>
-          <div className="flex min-h-0 flex-1 flex-col">
-            <ItemPapers
-              ctx={ctx}
-              items={group}
-              label="For you"
-              keyOf={(item) => `h-you-${item.id}`}
-              noteOf={(item) => (item.suggested ? `Suggested${item.suggested.reason ? ` · ${item.suggested.reason}` : ""}` : "Also this week")}
-            />
-          </div>
-        </div>
-      ),
-    });
-  });
-
-  // Two to see: two plates, one over the other, across the page.
-  if (issue.duo.length === 2) {
-    latest.push({
-      id: "duo",
-      name: "Two to see",
-      tab: "latest",
-      entry: { label: "Gallery", title: `${spell(issue.duo.length + issue.mosaic.length)} more pictures` },
-      render: (folio) => (
-        <div className="hy-page">
-          <div className="hy-head">
-            <Rail n={folio} label="Two to see" />
-          </div>
-          <Sheet ctx={ctx} items={issue.duo} keyOf={(item) => `h-duo-${item.id}`} />
-        </div>
-      ),
-    });
-  }
-
-  // Three more: one across the page, two under it.
-  if (issue.mosaic.length === 3) {
-    latest.push({
-      id: "mosaic",
-      name: "Gallery",
-      tab: "latest",
-      tone: "alt",
-      entry: issue.duo.length === 2 ? undefined : { label: "Gallery", title: `${spell(issue.mosaic.length)} more pictures` },
-      render: (folio) => (
-        <div className="hy-page">
-          <div className="hy-head">
-            <Rail n={folio} label="Gallery" />
-          </div>
-          <Sheet ctx={ctx} items={issue.mosaic} keyOf={(item) => `h-mosaic-${item.id}`} />
-        </div>
-      ),
-    });
-  }
-
-  // Briefs: what has no picture, as cells on the light ground: a title in capitals, then small print.
-  if (issue.briefs.length) {
-    const b = issue.briefs;
-    // Up to three read as bulletins, one under the other, across the page; four share a grid.
-    const grid = b.length > 3;
-    const rows = grid ? Math.ceil(b.length / 2) : b.length;
-    const size = b.length <= 2 ? "hy-t7" : b.length === 3 ? "hy-t6" : "hy-t5";
-    latest.push({
-      id: "briefs",
-      name: "Briefs",
-      tab: "latest",
-      tone: "inverse",
-      entry: { label: "Briefs", title: `${spell(b.length)} without a picture` },
-      render: (folio) => (
-        <div className="hy-page">
-          <div className="hy-head">
-            <Rail n={folio} label="Briefs" right={`${pad(b.length)} on file`} />
-          </div>
-          <div className={`grid min-h-0 flex-1 border-t border-rule-soft ${grid ? "grid-cols-2" : "grid-cols-1"}`} style={{ gridTemplateRows: `repeat(${rows}, minmax(0, 1fr))` }}>
-            {b.map((item, i) => (
-              <div key={item.id} className={`min-h-0 overflow-hidden border-b border-rule-soft ${grid && i % 2 === 0 ? "border-r" : ""}`}>
-                {/* Tap opens it; a long press pops the like fan where the finger is. */}
-                <PressLike item={item} onOpen={() => ctx.open(item)} className="flex h-full w-full flex-col items-start px-5 py-4 text-left">
-                  {(verdict) => (
-                    <>
-                      <Kick
-                        what={whatOf(ctx, item)}
-                        when={[whenOf(item), verdict === "like" ? "More" : verdict === "dislike" ? "Less" : ""].filter(Boolean).join(" · ")}
-                        wrap={grid}
-                        arrow="downRight"
-                        className="w-full shrink-0 text-ink-soft"
-                      />
-                      <span className={`hy-caps mt-2 shrink-0 ${size} ${CLAMP[5]}`}>{item.title}</span>
-                      <Fill className="hy-body mt-2 text-ink-soft">{grid ? (item.body[0] ?? item.dek) : item.body.join(" ") || item.dek}</Fill>
-                    </>
-                  )}
-                </PressLike>
-              </div>
-            ))}
-          </div>
-        </div>
-      ),
-    });
-  }
-
   // Dates: the next one in numerals, then what is coming, as rows. What is
   // still ahead comes first, soonest on top; what is already live follows.
   const rest = issue.coming.filter((i) => i.id !== next?.id);
@@ -1039,6 +1016,7 @@ export function hyperionPages(ctx: Ctx): Spec[] {
       id: "countdown",
       name: "Dates",
       tab: "dates",
+      tone: "alt",
       entry: { label: "Dates", title: lead ? `Next: ${lead.title}` : `${spell(coming.length)} dates ahead` },
       render: (folio) => (
         <div className="hy-page">
@@ -1059,7 +1037,7 @@ export function hyperionPages(ctx: Ctx): Spec[] {
         id: pi === 0 ? "calendar" : `calendar-${pi + 1}`,
         name: "Calendar",
         tab: "dates",
-        tone: pi % 2 ? undefined : "alt",
+        tone: "alt",
         render: (folio) => (
           <div className="hy-page">
             <div className="hy-head">

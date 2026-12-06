@@ -24,9 +24,6 @@ import type { Ctx, Spec } from "./looks/kit";
 import { NoirDates, NoirNextUp, NoirPapers } from "./looks/noir";
 import { hyperionPages } from "./looks/hyperion";
 import { spinePages } from "./looks/spine";
-import { glossPages } from "./looks/gloss";
-import { reelPages } from "./looks/reel";
-import { cutSettled, CutSwitch, HAS_CUTS, useCut } from "./CutSwitch";
 import type { NextUp } from "@/data/updatr/types";
 import { catalog, fetchLatest, LATEST_URL, newer, type Edition } from "@/lib/updatr/editions";
 import { BEYOND, markSeen, nudge, pickSuggestions, useFrozenTaste } from "@/lib/updatr/taste";
@@ -298,9 +295,7 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
   const posters = useMemo(() => orderNext(eds.find((e) => e.next.length)?.next ?? [], newest.date), [eds, newest.date]);
   // The look (lib/updatr/lab.ts): the app's own, or a lab's. eva01, the
   // workshop, can try made-up dates on the posters (its colophon).
-  // The app has three cuts (CUTS), chosen at its upper right; the page arrives
-  // in the first and takes the reader's own before anything is painted.
-  const [look, setLook] = useCut();
+  const look = firstLook;
   // The light look kept its strips; the others read top to bottom.
   const vertical = look !== "paper";
   const [demo, setDemo] = useState<NextUp[] | null>(null);
@@ -310,8 +305,6 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
   useLayoutEffect(() => {
     const root = document.documentElement;
     root.dataset.theme = look;
-    // A page held back for the reader's cut (CutGuard) shows once it wears it.
-    if (cutSettled(look)) delete root.dataset.cut;
     return () => {
       delete root.dataset.theme;
     };
@@ -1369,8 +1362,7 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
   });
 
   // A look with pages of its own brings them; every look ends on the same three.
-  const custom =
-    look === "hyperion" ? hyperionPages(ctx) : look === "spine" ? spinePages(ctx) : look === "gloss" ? glossPages(ctx) : look === "reel" ? reelPages(ctx) : null;
+  const custom = look === "hyperion" ? hyperionPages(ctx) : look === "spine" ? spinePages(ctx) : null;
   const pages = [...(custom ?? specs), ...tail];
   const folioOf: Record<string, string> = Object.fromEntries(pages.map((s, i) => [s.id, pad(i + 1)]));
   const classicContents = [
@@ -1409,18 +1401,14 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
       <EditionsReadout raw={topPull.raw} lift={topPull.lift} armed={topPull.armed} issueNo={issueNo} commitAt={140} />
       <motion.main
         key={`${ed.year}-${ed.week}`}
-        className="relative mx-auto w-full max-w-[520px] overflow-x-clip bg-ground"
+        className="mx-auto w-full max-w-[520px] overflow-x-clip bg-ground"
         style={{ scale: bounce, transformOrigin: bounceOrigin, y: pageY }}
       >
-        {/* A cut's pages come in together, on a short fade; the switch stays where it is. */}
-        <motion.div key={look} initial={look === firstLook ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.22, ease: "easeOut" }}>
-          {pages.map((s) => (
-            <Page key={s.id} id={s.id} name={s.name} tab={s.tab} folio={folioOf[s.id]} tall={s.tall} className={`${toneOf(s)} ${s.className ?? ""}`}>
-              {s.render(folioOf[s.id])}
-            </Page>
-          ))}
-        </motion.div>
-        {HAS_CUTS ? <CutSwitch look={look} onPick={setLook} /> : null}
+        {pages.map((s) => (
+          <Page key={s.id} id={s.id} name={s.name} tab={s.tab} folio={folioOf[s.id]} tall={s.tall} className={`${toneOf(s)} ${s.className ?? ""}`}>
+            {s.render(folioOf[s.id])}
+          </Page>
+        ))}
       </motion.main>
 
       <BottomBar

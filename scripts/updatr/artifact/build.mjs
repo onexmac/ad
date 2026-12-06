@@ -27,7 +27,7 @@ if (LAB && !["eva00", "eva01", "eva02"].includes(LAB)) {
 }
 const NAME = LAB ? `updatr-${LAB}.html` : "updatr.html";
 // The look it opens in (lib/updatr/lab.ts), set before the first paint, and its ground for the viewer's bars.
-const LOOK = { eva00: "noir", eva02: "spine" }[LAB] ?? "gloss";
+const LOOK = { eva00: "noir", eva02: "spine" }[LAB] ?? "hyperion";
 const GROUND = "#0c0c0c";
 const TITLE = LAB ? `Updatr ${LAB}` : "Updatr";
 fs.mkdirSync(path.join(OUT, "img"), { recursive: true });
@@ -91,13 +91,13 @@ const page = `<meta charset="utf-8">
 <title>${TITLE}</title>
 <meta name="theme-color" content="${GROUND}">
 <script>document.documentElement.dataset.theme=${JSON.stringify(LOOK)}</script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@400;500&family=Anton&family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Michroma&family=Chakra+Petch:wght@600;700&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@400;500&family=Anton&family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Michroma&family=Chakra+Petch:wght@600;700&display=swap">
 <style>
 :root { color-scheme: dark; }
 html, body { background: ${GROUND}; }
 body { margin: 0; }
 ${css.replace(/<\/style/g, "<\\/style")}
-:root { --font-geist-sans: "Geist", "Helvetica Neue", Arial, sans-serif; --font-geist-mono: "Geist Mono", ui-monospace, monospace; --font-anton: "Anton", Impact, sans-serif; --font-archivo: "Archivo", "Helvetica Neue", sans-serif; --font-michroma: "Michroma", sans-serif; --font-chakra: "Chakra Petch", sans-serif; --font-bodoni: "Bodoni Moda", "Didot", "Bodoni MT", serif; }
+:root { --font-geist-sans: "Geist", "Helvetica Neue", Arial, sans-serif; --font-geist-mono: "Geist Mono", ui-monospace, monospace; --font-anton: "Anton", Impact, sans-serif; --font-archivo: "Archivo", "Helvetica Neue", sans-serif; --font-michroma: "Michroma", sans-serif; --font-chakra: "Chakra Petch", sans-serif; }
 </style>
 <div id="root" data-app></div>
 <script>${js.outputFiles[0].text.replace(/<\/script/g, "<\\/script")}</script>

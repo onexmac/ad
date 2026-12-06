@@ -200,10 +200,6 @@
   --rule-soft: color-mix(in srgb, var(--on-scrim) 42%, transparent);
   color: var(--on-scrim);
 }
-/* On the first page it stops short of the upper right corner, which the cut's keys hold. */
-[data-theme="hyperion"] .hy-rail-short {
-  margin-right: calc(var(--hy-u) * 25);
-}
 [data-theme="hyperion"] .hy-folio {
   display: grid;
   flex: none;

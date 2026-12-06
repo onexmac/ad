@@ -1,8 +1,6 @@
 @import "tailwindcss";
 @import "./looks/hyperion.css";
 @import "./looks/spine.css";
-@import "./looks/gloss.css";
-@import "./looks/reel.css";
 
 /*
  * Updatr. Technical minimalism: one ground, one ink, hairlines, one accent.
@@ -374,9 +372,7 @@ html.updatr-snap.updatr-snap-off {
  * ============================================================ */
 [data-theme="noir"],
 [data-theme="hyperion"],
-[data-theme="spine"],
-[data-theme="gloss"],
-[data-theme="reel"] {
+[data-theme="spine"] {
   --base-ground: #0c0c0c;
   --base-paper: #15191e;
   --base-ink: #f2efe8;
@@ -408,13 +404,13 @@ html.updatr-snap.updatr-snap-off {
   color-scheme: dark;
 }
 /* In these looks a poster is the UI's own: no game colours. */
-:is([data-theme="noir"], [data-theme="hyperion"], [data-theme="spine"], [data-theme="gloss"], [data-theme="reel"]) .poster[data-brand] {
+:is([data-theme="noir"], [data-theme="hyperion"], [data-theme="spine"]) .poster[data-brand] {
   --p-ground: var(--scrim);
   --p-accent: var(--accent);
   font-stretch: normal;
   font-style: normal;
 }
-:is([data-theme="noir"], [data-theme="hyperion"], [data-theme="spine"], [data-theme="gloss"], [data-theme="reel"]) .poster-art {
+:is([data-theme="noir"], [data-theme="hyperion"], [data-theme="spine"]) .poster-art {
   filter: grayscale(1) contrast(1.12);
 }
 
@@ -475,16 +471,4 @@ html.updatr-snap.updatr-snap-off {
 }
 :is([data-theme="noir"], [data-theme="hyperion"]) .poster[data-brand] .poster-text {
   line-height: 0.92;
-}
-
-/* A reader who chose another cut than the first (components/updatr/CutGuard.tsx):
-   the issue is held back until it wears theirs, and never for long. */
-html[data-cut="wait"] main {
-  visibility: hidden;
-  animation: cut-through 0s 1.5s forwards;
-}
-@keyframes cut-through {
-  to {
-    visibility: visible;
-  }
 }
