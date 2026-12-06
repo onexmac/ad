@@ -62,7 +62,7 @@ type High = { id: string; book: string; lang: Lang; u: string; a: { i: number; o
 /** One of the reader's own sections of the shelf. `hand`: its books lie as the reader put them; until then the one
  *  opened last lies first. The first of them is "My bookshelf"; a book in none of them is in the library. */
 type Shelf = { id: string; name?: string; books: string[]; hand?: boolean };
-type Store = { v?: number; s: Settings; pos: Record<string, Pos>; marks: Mark[]; highs: High[]; open?: string; speed?: Record<string, { w: number; ms: number }>; id?: string; seen?: { rows?: boolean }; shelves?: Shelf[]; lib?: string[] };
+type Store = { v?: number; s: Settings; pos: Record<string, Pos>; marks: Mark[]; highs: High[]; open?: string; speed?: Record<string, { w: number; ms: number }>; id?: string; seen?: { rows?: boolean }; shelves?: Shelf[]; lib?: string[]; started?: boolean };
 /** An edition's name where things go by edition (the popular quotes): the book and its language. */
 const edKey = (b: { id: string; lang: Lang }) => `${b.id}:${b.lang}`;
 /** A language in its own name, as the language setting shows it. */
@@ -517,6 +517,14 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   }
   const known = (list: string[]) => [...new Set(list)].filter((id) => ids.includes(id));
   const shelved = () => new Set(shelves().flatMap((sh) => sh.books));
+  // The books that start on My bookshelf (book.json `start`; Marcos, 6 Dec: "Only the two Pooh books start in the
+  // shelf. Mine first by default (it can be moved of course, it just starts there)"), in the shelf's order, laid
+  // there once for each reader: one moved away stays away, and a reader who had books there keeps theirs first.
+  if (!store.started) {
+    store.started = true;
+    const on = shelved();
+    shelves()[0].books.push(...data.shelf.filter((b) => b.start && !on.has(b.id)).map((b) => b.id));
+  }
   const libIds = () => {
     const on = shelved();
     const rest = ids.filter((id) => !on.has(id));
@@ -667,15 +675,20 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     const passed = ci > 0 && (ui > ci || (ui === ci && into)) ? leadOf(b.units[ci]) : [];
     return [...new Set([...here, ...passed].map((x) => addr(x.src!)))];
   }
+  // A book the reader has no place in opens at its first pages, which come with its head: its rest is asked for when
+  // it is opened, not brought with the shelf (eighteen books' words would be megabytes, for books not begun).
+  const restAhead = (b: Book) => !!store.pos[b.id];
   function bringInside(b: Book): Promise<void> {
     const key = edKey(b);
     let p = insides.get(key);
     if (!p) {
       p = insideQ.then(() =>
         Promise.all([
-          needRest(b).then((whole) => {
-            if (!whole) restMissed.add(key);
-          }),
+          restAhead(b)
+            ? needRest(b).then((whole) => {
+                if (!whole) restMissed.add(key);
+              })
+            : null,
           ...innerAddrs(b).map((a) => hold(a)),
         ]).then(() => {}),
       );
@@ -702,7 +715,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     void bringFonts();
     // and what its opening is made of, so that once it is down a tap has nothing to wait on: the pages it passes,
     // painted (`aheadOf`, counted as the parts of them that are done), and the faces its words are set in
-    const got = [!partial(b) || restMissed.has(edKey(b)), ...innerAddrs(b).map((a) => !!inHand(a)), fontsIn];
+    const got = [!partial(b) || !restAhead(b) || restMissed.has(edKey(b)), ...innerAddrs(b).map((a) => !!inHand(a)), fontsIn];
     return (got.filter(Boolean).length + aheadOf(b)) / (got.length + 1);
   }
   /** Once this card's book's inside is in hand, its pages made ahead and its faces in (at once if they are, or the

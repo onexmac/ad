@@ -1,0 +1,20 @@
+{
+  "order": 9,
+  "author": "Teresa de la Parra",
+  "year": "1929",
+  "publisher": "Le Livre Libre",
+  "place": "París",
+  "cover": { "cloth": "plum", "foil": "copper" },
+  "editions": {
+    "es": {
+      "title": "Las memorias de Mamá Blanca",
+      "note": "Texto de la tercera edición de Editorial Las Novedades, Caracas.",
+      "dedication": {
+        "to": "",
+        "lines": ["A ti, que, al igual de Mamá Blanca, reinaste dulcemente en una hacienda de caña, donde al impulso de tu mano llamaba a los peones la campana para la misa del domingo, subía en espirales de oración a la hora del ángelus sobre el canto de los grillos y el parpadeo de los cocuyos, el humo santo de la molienda en el torreón y te dibujas allá, entre la niebla de mis primeros recuerdos, lejana y piadosa, apacentando cabezas sobre un fondo de campo, como la imagen de la donadora en el retablo de algún primitivo."]
+      },
+      "source": "Transcribed for this app from the scan at archive.org/details/lasmemoriasdemam00parr: Las memorias de Mamá Blanca, tercera edición, Editorial \"Las Novedades\", Caracas (undated, 1940s; University of North Carolina at Chapel Hill copy), OCR checked word by word against the page images. Doubtful readings and misprints were checked against the 1945 Biblioteca Popular Venezolana edition (Ministerio de Educación Nacional, Caracas), archive.org/details/memorias_de_mama_blanca_teresa_de_la_parra, whose biographical preface is not used. The author's text only: dedication, Advertencia, the eight chapters and her list of Venezuelan words (A guisa de apéndice). The 1929 Paris first edition could not be consulted.",
+      "rights": "Public domain in the United States since 2025 (first published in 1929). Public domain in Venezuela (the author died in 1936)."
+    }
+  }
+}

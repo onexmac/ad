@@ -36,9 +36,54 @@ The second and third numbers are single digits and roll over like an odometer (1
 - **0.4.2** (caught before it shipped) While a book is opening the page is drawn small: measure nothing on it until it is the screen, or the pages are cut wrong. `relayout` waits for the opening to end; since 0.8.7 the ribbon and the place kept wait too.
 - **0.2.7** Every picture in The Book of Hunny is ours; none of Shepard's goes under it. His stay with Winnie-the-Pooh.
 
-Open: from Marcos's notes on Bees of 5 Dec, still to be drawn: Mica smaller on the first-age map, and the bridge scene (not in the book yet) with Lena watching from the water. Whether the first-age map's lake should be made smaller too, as the later one was, waits for Marcos, and so does whether 1.9.5's bees should be bigger. Twelve waits for Marcos's pick of the band of bears. On the maps the jagulars' place is named, not drawn. Not tried on an iPhone yet: this push's three fixes for the shelf (1.9.3's canvas put back after an arrival, 1.9.7's covers coming back from a book, 1.9.8's turned book held up), the sections and moving books between them, the page turn, the chapter card, the sideways slide, the box that pushes the words aside, the cloth ribbon, its hollow pull and its lean with the phone, the shelf's footer, where the selection's card sits against the phone's own menu, and the copy on a kept row's long press. Not looked at yet: the six cloths no book wears, and the copper and ink foils.
+Open: from Marcos's notes on Bees of 5 Dec, still to be drawn: Mica smaller on the first-age map, and the bridge scene (not in the book yet) with Lena watching from the water. Whether the first-age map's lake should be made smaller too, as the later one was, waits for Marcos, and so does whether 1.9.5's bees should be bigger. Twelve waits for Marcos's pick of the band of bears. The sixteen books of 2.4.0 went out with the choices their sessions had made, and Marcos's answers are still to come: in batch 1, the voice of the two samples, whether Panchita's later tales stay (all seven, four, or none), and Peter and Wendy's 1911 wording (as printed, with a note, or softened); in batch 2, The War of the Buttons' slurs (softened or exact), Becky's accent in A Little Princess, "Tuanis", Anne's miles or km, and Mis montañas' 1914 or modern spelling. Five of batch 1's books are in English only so far, and two in Spanish only. On the maps the jagulars' place is named, not drawn. Not tried on an iPhone yet: the shelf of eighteen books, the three shelf fixes of the last push (1.9.3's canvas put back after an arrival, 1.9.7's covers coming back from a book, 1.9.8's turned book held up), the sections and moving books between them, the page turn, the chapter card, the sideways slide, the box that pushes the words aside, the cloth ribbon, its hollow pull and its lean with the phone, the shelf's footer, where the selection's card sits against the phone's own menu, and the copy on a kept row's long press. Not looked at yet: the six cloths no book wears, and the copper and ink foils.
 
 The Book of Hunny's text is copied here from `onexmac/magi` (`books_of_hunny/hunny.md` and `miel.md`), with Marcos's yes (3 Dec). `magi` stays the source: when the book changes there, copy it again, leaving out the author's working note.
+
+## 2.4.2 · 2026-12-06 00:27
+
+**Claude:** With eighteen books on the shelf, the shelf has stopped carrying all eighteen in its arms. A book you have not begun brings its first pages and leaves the rest at the library desk until you ask for it.
+
+- A book's rest of words is brought ahead with the shelf only when the reader has a place in it: a tap on it opens straight to where they are, with nothing left to load. A book not begun opens at its first pages, which come with its head, and its rest is asked for when it is opened.
+- Bringing every book's words ahead would have been about 6 MB on a first visit, for books nobody had opened. The heads of all eighteen are about 450 KB.
+- The arrival still waits on everything a tap on that book shows: for a book not begun, its cover, its first pages and their drawings.
+- Shipped in the same push as 2.4.0 to 2.4.2. ([#PR](https://github.com/onexmac/ad/pull/PR))
+
+## 2.4.1 · 2026-12-06 00:27
+
+**Claude:** A new reader finds two books waiting on their shelf, both with a bear in them, the author's own on the left. The other sixteen are in the library, a drag away.
+
+Asked by Marcos, 6 Dec 00:11: "Only the two Pooh books start in the shelf. Mine first by default (it can be moved of course, it just starts there)."
+
+- A book's manifest can say `start` (data/hunny/README.md). The books that do are laid on a new reader's My bookshelf once, in their order: The Book of Hunny, then Winnie-the-Pooh. Every other book starts in the library. Before this, My bookshelf started empty and a book came to it when it was first opened.
+- Once only: a reader who moves one of them away keeps it away, and a reader who already had books on My bookshelf keeps theirs, with the two added after them if they were not there.
+- As before, a book opened goes to the top of My bookshelf until the reader arranges it by hand.
+- Shipped in the same push as 2.4.0 to 2.4.2. ([#PR](https://github.com/onexmac/ad/pull/PR))
+
+## 2.4.0 · 2026-12-06 00:27
+
+**Claude:** The shelf has gone from two books to eighteen. Somewhere in there a girl falls down a rabbit-hole, a boy refuses to grow up, a bear finds a corner, and a gang of French schoolboys go to war over buttons. Mind the dust jackets: there are none, they are all cloth.
+
+Asked by Marcos, 6 Dec 00:11: "We got two sessions translating books. Can you bring them to our hunny app."
+
+- Sixteen books join the library, made by the two shelf sessions (batch 1: books 3 to 9; batch 2: books 10 to 18) and merged as they stood:
+  - The House at Pooh Corner, A. A. Milne (1928), with Shepard's drawings. English.
+  - The Wind in the Willows, Kenneth Grahame (1908). English; Shepard's drawings join it in January 2027, when they come into the public domain.
+  - Peter and Wendy, J. M. Barrie (1911), with Bedford's drawings. English.
+  - Los cuentos de mi tía Panchita, Carmen Lyra (1920), from the 1936 edition. Spanish.
+  - Alice's Adventures in Wonderland (1865) and Through the Looking-Glass (1872), Lewis Carroll, with Tenniel's drawings. English.
+  - Las memorias de Mamá Blanca, Teresa de la Parra (1929). Spanish.
+  - Anne of Green Gables / Anne de las Tejas Verdes, L. M. Montgomery (1908), with the Claus plates.
+  - A Little Princess / La princesita, Frances Hodgson Burnett (1905), with Betts's plates.
+  - What Katy Did / Lo que hizo Katy (1872) and What Katy Did at School / Lo que hizo Katy en el colegio (1873), Susan Coolidge, with Ledyard's drawings.
+  - The Wonderful Wizard of Oz / El maravilloso Mago de Oz, L. Frank Baum (1900), with Denslow's drawings.
+  - Mis montañas / My Mountains, Joaquín V. González (1893), from the 1914 edition.
+  - Little Women / Mujercitas (1868) and Good Wives / Aquellas mujercitas (1869), Louisa May Alcott, with Merrill's drawings.
+  - The War of the Buttons / La guerra de los botones, Louis Pergaud (1912), translated from the French.
+- Each book says in its manifest where its words and drawings came from and why they may be published here. The Spanish of the English books and the English of the Spanish and French ones are new translations made for this app, block for block with the original, so a place and the language under the Aa key carry between them.
+- A book with only one edition so far lies on the shelf in the language it has, whatever the books are read in.
+- `check.mjs`: eighteen books, 0 errors. The War of the Buttons' three Book headings stand on pages of their own with no text, as the checker warns.
+- Shipped in the same push as 2.4.0 to 2.4.2. ([#PR](https://github.com/onexmac/ad/pull/PR))
 
 ## 1.9.8 · 2026-12-06 00:03
 

@@ -6,7 +6,7 @@ Hunny (`/kit/hunny`) is two halves with one line between them:
   them (`lib/hunny/book.ts`, `lib/hunny/load.ts`);
 - **the reader**: `lib/hunny/reader.ts`, `app/(hunny)/kit/hunny/hunny.css` and the rest of `lib/hunny/`.
 
-Nothing in the reader names a book. A folder added here is a book on the shelf, with its cover, its front pages,
+Nothing in the reader names a book. A folder added here is a book in the library, with its cover, its front pages,
 its contents, its place kept, and both languages under the Aa key. So books and reader can be worked on at the
 same time, by different sessions, without touching the same file.
 
@@ -59,6 +59,8 @@ address a reader's place is kept under, so it is not changed once the book is ou
 ```
 
 - `order`: its place on the shelf. One number a book, none shared.
+- `start`: `true` for a book that starts on a new reader's My bookshelf, in `order`. Every other book starts in the
+  library, and a reader moves books between the two as they like.
 - `author`, `year`, `publisher`, `place`: its imprint, as its title page gives it. An edition may say any of them
   again for itself (a translated `place`).
 - `cover.cloth` and `cover.foil`: by name. Cloths: `linen`, `honey`, `crimson`, `forest`, `navy`, `plum`, `teal`,
@@ -142,6 +144,16 @@ It cuts the picture to its ink, brings its long side down to 2000 px and prints 
   { "unit": "c12", "at": 9999, "src": "the-end", "w": 800, "h": 420 }
 ]
 ```
+
+A tonal plate (a halftone or a painting, whose paper is part of the picture) would stand on the page as a hard
+block of another paper's colour. Fade its edges out instead, so it melts into whatever the page is (Marcos, 6 Dec:
+"let's gradient out the borders"):
+
+```
+node scripts/hunny/feather.mjs public/kit/hunny/img/<id>/plate.webp      in place, after ink.mjs
+```
+
+Line drawings need nothing: their paper is already gone. Anne of Green Gables' plates are the worked case.
 
 `unit` is the unit's id (`note` for a capitals unit that opens the book, `c1`… for chapters, in order:
 `node scripts/hunny/check.mjs <id>` lists them, each with its number of text blocks); `at` is the text block the

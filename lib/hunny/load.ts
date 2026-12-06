@@ -25,10 +25,12 @@ export const BOOKS = path.join(process.cwd(), "data/hunny/books");
 /** What a book's manifest says of one language. `file` is its markdown (`<lang>.md` when not said). `source` and
  *  `rights` are for whoever reviews the book, not for the reader: where the words came from and why they may be
  *  published here. Whatever the manifest says for the whole book, an edition may say again for itself. */
-export type EditionJson = Partial<Omit<BookJson, "editions" | "order" | "cover">> & { file?: string; title?: string; titles?: Record<string, string>; subtitle?: string; source: string; rights: string };
+export type EditionJson = Partial<Omit<BookJson, "editions" | "order" | "cover" | "start">> & { file?: string; title?: string; titles?: Record<string, string>; subtitle?: string; source: string; rights: string };
 /** A book's manifest (data/hunny/books/<id>/book.json). */
 export type BookJson = {
   order: number;
+  /** It starts on a new reader's My bookshelf (the rest start in the library). */
+  start?: boolean;
   author: string;
   year: string;
   publisher: string;
@@ -94,7 +96,9 @@ export function loadShelf(dir = BOOKS, over: Record<string, string> = {}, only?:
         dedication: e.dedication ?? m.dedication,
       };
       need(meta.author && meta.year && meta.publisher, `"${lang}" needs an author, a year and a publisher`);
-      books.push(withPictures(parseBook(id, lang, fs.readFileSync(file, "utf8"), meta), pics));
+      const book = withPictures(parseBook(id, lang, fs.readFileSync(file, "utf8"), meta), pics);
+      if (m.start) book.start = true;
+      books.push(book);
     }
   }
   return books.sort((a, b) => a.order - b.order || a.id.localeCompare(b.id));
@@ -148,7 +152,7 @@ export function shelfParts(books: Book[], popular: Popular, stamps: Record<strin
   const files: PartFile[] = [];
   for (const b of books) {
     let entry = shelf.find((x) => x.id === b.id);
-    if (!entry) shelf.push((entry = { id: b.id, eds: {} }));
+    if (!entry) shelf.push((entry = { id: b.id, eds: {}, ...(b.start ? { start: true as const } : {}) }));
     const { head, rest } = split(b, popular[`${b.id}:${b.lang}`], stamps);
     const file = (part: string, data: unknown) => {
       const f = { name: `${b.id}.${b.lang}.${part}.json`, body: JSON.stringify(data) };

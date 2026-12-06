@@ -35,6 +35,8 @@ export type Book = {
   id: string;
   lang: Lang;
   order: number;
+  /** It starts on a new reader's My bookshelf (book.json `start`). */
+  start?: true;
   title: string;
   subtitle: string;
   author: string;
