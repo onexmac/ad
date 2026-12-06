@@ -1,1 +1,513 @@
-/* Cut A · gloss (lib/updatr/lab.ts): its own classes, all under [data-theme="gloss"]. */
+/*
+ * Cut A · gloss (lib/updatr/lab.ts): a glossy monthly about games. The fashion
+ * glossy gives the cover and the feature well (a Didone masthead, pictures
+ * that bleed, titles in mixed case with one italic phrase, italic standfirsts,
+ * small-cap credits); the mechanics monthly gives the service pages (captions
+ * under the pictures, figure numbers keyed to a caption list, spec tables, the
+ * week by the numbers, department slugs in heavy condensed capitals). Its pages
+ * are components/updatr/looks/gloss.tsx; the colours are the tokens in
+ * globals.css, as each page's tone re-scopes them. Red is a spot colour: one
+ * red thing a page at most, and one loud moment in the issue, the next date's
+ * numeral.
+ */
+
+/* The one type scale, and the grid: 20px margins, six columns, 8px gutters. */
+[data-theme="gloss"] {
+  --gl-1: 10px; /* utility: folios, credits, rails */
+  --gl-2: 12px; /* captions, small print, slugs */
+  --gl-3: 15px; /* reading text, standfirsts, caption titles */
+  --gl-4: 19px; /* small titles */
+  --gl-5: 24px; /* list titles, figures */
+  --gl-6: 32px; /* page titles */
+  --gl-7: 42px; /* feature titles */
+  --gl-8: 56px; /* a short cover line */
+  --gl-margin: 20px;
+  --gl-gutter: 8px;
+  --gl-serif: var(--font-bodoni), "Didot", "Bodoni MT", serif;
+  --gl-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-display: var(--font-bodoni);
+}
+
+/* ---------- faces ---------- */
+
+/* Display: Bodoni Moda, mixed case. Heavier as it gets smaller, so the hairlines hold. */
+[data-theme="gloss"] .gl-serif {
+  font-family: var(--gl-serif);
+  font-optical-sizing: auto;
+  font-weight: 500;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+[data-theme="gloss"] .gl-it {
+  font-style: italic;
+}
+[data-theme="gloss"] .gl-t3 {
+  font-size: var(--gl-3);
+  font-weight: 620;
+  letter-spacing: 0;
+  line-height: 1.22;
+}
+[data-theme="gloss"] .gl-t4 {
+  font-size: var(--gl-4);
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  line-height: 1.14;
+}
+[data-theme="gloss"] .gl-t5 {
+  font-size: var(--gl-5);
+  font-weight: 560;
+  line-height: 1.1;
+}
+[data-theme="gloss"] .gl-t6 {
+  font-size: var(--gl-6);
+  font-weight: 520;
+  letter-spacing: -0.018em;
+  line-height: 1.05;
+}
+[data-theme="gloss"] .gl-t7 {
+  font-size: var(--gl-7);
+  font-weight: 480;
+  letter-spacing: -0.022em;
+  line-height: 1.01;
+}
+[data-theme="gloss"] .gl-t8 {
+  font-size: var(--gl-8);
+  font-weight: 460;
+  letter-spacing: -0.026em;
+  line-height: 0.97;
+}
+/* A standfirst: the story in a sentence, in italics. */
+[data-theme="gloss"] .gl-stand {
+  font-family: var(--gl-serif);
+  font-optical-sizing: auto;
+  font-size: var(--gl-3);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.32;
+}
+[data-theme="gloss"] .gl-bal {
+  text-wrap: balance;
+}
+/* A department's slug: heavy condensed capitals, small and sparing. */
+[data-theme="gloss"] .gl-slug {
+  font-family: var(--font-anton), Impact, sans-serif;
+  font-size: var(--gl-2);
+  font-weight: 400;
+  letter-spacing: 0.09em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+/* Utility: mono capitals with a little tracking. */
+[data-theme="gloss"] .gl-util {
+  font-family: var(--gl-mono);
+  font-size: var(--gl-1);
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+/* A credit: who and when, in small capitals. */
+[data-theme="gloss"] .gl-credit {
+  font-size: var(--gl-1);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+/* A caption, and reading text. */
+[data-theme="gloss"] .gl-cap {
+  font-size: var(--gl-2);
+  line-height: 1.3;
+}
+[data-theme="gloss"] .gl-read {
+  font-size: var(--gl-3);
+  line-height: 1.45;
+}
+/* A brief's small print: looser, for reading. */
+[data-theme="gloss"] .gl-brief {
+  line-height: 1.45;
+}
+/* Small print clamped to the whole lines its cell has room for (the count is measured: Fill, in the look). */
+[data-theme="gloss"] .gl-lines {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ---------- the page ---------- */
+
+[data-theme="gloss"] .gl-page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: calc(28px + var(--sat)) var(--gl-margin) 92px;
+  container-type: inline-size;
+}
+/* A page whose pictures bleed: the margins are each block's own. */
+[data-theme="gloss"] .gl-bleed {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  container-type: inline-size;
+}
+[data-theme="gloss"] .gl-inset {
+  padding-inline: var(--gl-margin);
+}
+[data-theme="gloss"] .gl-top {
+  padding-top: calc(28px + var(--sat));
+}
+[data-theme="gloss"] .gl-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  column-gap: var(--gl-gutter);
+}
+/* A picture's place before the picture is in. */
+[data-theme="gloss"] .gl-slot {
+  position: relative;
+  overflow: hidden;
+  background: var(--slot);
+}
+
+/* The running head: a rule, the department's slug, the folio at the edge. */
+[data-theme="gloss"] .gl-head {
+  display: flex;
+  flex: none;
+  align-items: baseline;
+  gap: 10px;
+  border-top: 1px solid var(--rule);
+  padding-top: 9px;
+}
+[data-theme="gloss"] .gl-head .gl-note {
+  margin-left: auto;
+  color: var(--ink-soft);
+}
+[data-theme="gloss"] .gl-head .gl-folio {
+  margin-left: auto;
+}
+[data-theme="gloss"] .gl-head .gl-note + .gl-folio {
+  margin-left: 0;
+}
+
+/* The masthead: Bodoni capitals, tight, from margin to margin (3.965em is the word's width). */
+[data-theme="gloss"] .gl-mast {
+  font-family: var(--gl-serif);
+  font-optical-sizing: auto;
+  font-size: min(calc(100cqw / 3.965), 150px);
+  font-weight: 560;
+  letter-spacing: -0.035em;
+  line-height: 0.76;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* ---------- on a picture ---------- */
+
+/* What is set on a picture: it lets a touch through to the picture, and leaves with it. */
+[data-theme="gloss"] .gl-over {
+  position: absolute;
+  inset: 0;
+  color: var(--on-scrim);
+  pointer-events: none;
+  transition: opacity 0.18s linear;
+  --rule: var(--on-scrim);
+  --ink-soft: color-mix(in srgb, var(--on-scrim) 74%, transparent);
+  --rule-soft: color-mix(in srgb, var(--on-scrim) 32%, transparent);
+}
+[data-theme="gloss"] .gl-shade-top,
+[data-theme="gloss"] .gl-shade-bottom {
+  position: absolute;
+  inset-inline: 0;
+}
+[data-theme="gloss"] .gl-shade-top {
+  top: 0;
+  height: 48%;
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--scrim) 90%, transparent), color-mix(in srgb, var(--scrim) 74%, transparent) 70%, transparent);
+}
+[data-theme="gloss"] .gl-shade-bottom {
+  bottom: 0;
+  height: 66%;
+  background: linear-gradient(to top, var(--scrim) 20%, color-mix(in srgb, var(--scrim) 86%, transparent) 66%, transparent);
+}
+/* A Short's still: as tall as its column lets it, up to a little over its own shape (9 by 16). */
+[data-theme="gloss"] .gl-short {
+  max-height: calc((100cqw - var(--gl-gutter)) / 2 * 2);
+}
+/* A video's still across the whole page, leading it: 3:2 at its tallest. */
+[data-theme="gloss"] .gl-still-lead {
+  max-height: calc(100cqw / 1.5);
+}
+/*
+ * One Short alone, on four of the six columns: as tall as the page lets it,
+ * to twice its width at most (a Short is 9:16), and no taller.
+ */
+[data-theme="gloss"] .gl-short-one {
+  min-height: 0;
+  flex: 0 1 auto;
+  grid-template-rows: minmax(0, calc(((100cqw - 5 * var(--gl-gutter)) / 6 * 4 + 3 * var(--gl-gutter)) * 2));
+}
+/* A video's play mark, in the picture's lower left corner. */
+[data-theme="gloss"] .gl-play {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  background: var(--on-scrim);
+  color: var(--scrim);
+  pointer-events: none;
+  transition: opacity 0.18s linear;
+}
+[data-theme="gloss"] .gl-play-small {
+  width: 32px;
+  height: 32px;
+}
+/* A figure's number, on the picture its caption is for. */
+[data-theme="gloss"] .gl-fig {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  min-width: 26px;
+  height: 26px;
+  place-items: center;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--gl-serif);
+  font-size: var(--gl-3);
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: none;
+  transition: opacity 0.18s linear;
+}
+
+/* ---------- devices ---------- */
+
+/* A cover line: its folio, its department, its title. */
+[data-theme="gloss"] .gl-line {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  column-gap: var(--gl-gutter);
+  align-items: start;
+  min-height: 48px;
+  border-bottom: 1px solid var(--rule-soft);
+  padding-block: 9px;
+  pointer-events: auto;
+}
+/* Numerals that lead a row: a folio in the contents, a day in the calendar. */
+[data-theme="gloss"] .gl-no {
+  font-family: var(--gl-serif);
+  font-optical-sizing: auto;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-weight: 640;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+/* A spec table: label and value, a hairline a row. */
+[data-theme="gloss"] .gl-spec > div {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  column-gap: var(--gl-gutter);
+  align-items: baseline;
+  border-top: 1px solid var(--rule-soft);
+  padding-block: 6px;
+}
+[data-theme="gloss"] .gl-spec > div:last-child {
+  border-bottom: 1px solid var(--rule-soft);
+}
+[data-theme="gloss"] .gl-spec dt {
+  grid-column: span 2;
+  color: var(--ink-soft);
+  font-family: var(--gl-mono);
+  font-size: var(--gl-1);
+  letter-spacing: 0.1em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+[data-theme="gloss"] .gl-spec dd {
+  grid-column: span 4;
+  min-width: 0;
+  font-size: var(--gl-2);
+  line-height: 1.3;
+}
+/*
+ * The same, two to a row on the page's six columns: a short fact on two (its
+ * label, then a word or a date), a long one on four (a name, which wraps
+ * before it is cut).
+ */
+[data-theme="gloss"] .gl-spec-2 {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  column-gap: var(--gl-gutter);
+}
+[data-theme="gloss"] .gl-spec-2 > div:nth-child(odd) {
+  grid-column: span 2;
+  grid-template-columns: 40px minmax(0, 1fr);
+}
+[data-theme="gloss"] .gl-spec-2 > div:nth-child(even) {
+  grid-column: span 4;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+[data-theme="gloss"] .gl-spec-2 > div:nth-last-child(2) {
+  border-bottom: 1px solid var(--rule-soft);
+}
+[data-theme="gloss"] .gl-spec-2 dt,
+[data-theme="gloss"] .gl-spec-2 > div:nth-child(odd) dd {
+  grid-column: auto;
+}
+[data-theme="gloss"] .gl-spec-2 > div:nth-child(even) dd {
+  grid-column: span 3;
+}
+/* The same down a narrow column: each label over its fact. */
+[data-theme="gloss"] .gl-spec-stack > div {
+  display: block;
+}
+[data-theme="gloss"] .gl-spec-stack dd {
+  margin-top: 2px;
+  overflow-wrap: anywhere;
+}
+
+/*
+ * Plates: pictures on the grid with their captions under them. The pictures of
+ * a row share one height and so do its captions (each plate takes its two rows
+ * from the sheet), so a longer caption never pushes its picture out of line.
+ */
+[data-theme="gloss"] .gl-plates {
+  /* The most a video's still stands: 3:2, across the page and on half of it. */
+  --gl-still-1: calc(100cqw / 1.5);
+  --gl-still-2: calc((100cqw - var(--gl-gutter)) / 2 / 1.5);
+  display: grid;
+  min-height: 0;
+  flex: 1 1 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--gl-gutter);
+}
+[data-theme="gloss"] .gl-plate {
+  display: grid;
+  min-height: 0;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+}
+[data-theme="gloss"] .gl-plate-wide {
+  grid-column: span 2;
+}
+[data-theme="gloss"] .gl-plate-cap {
+  display: block;
+  min-height: 44px;
+  align-self: start;
+  padding: 8px 0 14px;
+  text-align: left;
+}
+[data-theme="gloss"] .gl-plates > .gl-plate:nth-last-child(-n + 2):not(.gl-plate-wide) .gl-plate-cap,
+[data-theme="gloss"] .gl-plates > .gl-plate:last-child .gl-plate-cap {
+  padding-bottom: 0;
+}
+
+/* The next date's count: the issue's one loud moment. */
+[data-theme="gloss"] .gl-numeral {
+  color: var(--accent);
+  font-family: var(--gl-serif);
+  font-optical-sizing: auto;
+  font-size: min(54cqw, 250px);
+  font-variant-numeric: lining-nums;
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 0.74;
+  /* The numeral's own side bearing, taken back: its ink starts on the margin. */
+  margin-left: -0.045em;
+}
+[data-theme="gloss"] .gl-numeral-long {
+  font-size: min(38cqw, 180px);
+}
+
+/* Reading columns, with a hairline between them. */
+[data-theme="gloss"] .gl-cols {
+  display: grid;
+  min-height: 0;
+  flex: 1 1 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: calc(var(--gl-gutter) * 3);
+}
+[data-theme="gloss"] .gl-col {
+  position: relative;
+  min-height: 0;
+}
+[data-theme="gloss"] .gl-col:nth-child(even)::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--gl-gutter) * -1.5);
+  width: 1px;
+  background: var(--rule-soft);
+  content: "";
+}
+
+/* ============================================================
+ * The pages every cut shares (Watching, the archive, the colophon) and the
+ * article, in this cut's voice: Bodoni in mixed case, where noir and hyperion
+ * set heavy capitals.
+ * ============================================================ */
+[data-theme="gloss"] :is(.u-mast, .u-h, .u-title, .u-sub, .u-num, .u-statement, .u-fig, .u-card) {
+  font-family: var(--gl-serif);
+  font-optical-sizing: auto;
+  font-weight: 520;
+  letter-spacing: -0.016em;
+  text-transform: none;
+  text-wrap: balance;
+}
+[data-theme="gloss"] .u-mast {
+  font-size: min(22vw, 118px);
+  font-weight: 560;
+  letter-spacing: -0.035em;
+  line-height: 0.8;
+  text-transform: uppercase;
+}
+[data-theme="gloss"] .u-h {
+  font-size: var(--gl-6);
+  font-style: italic;
+  line-height: 1.05;
+}
+[data-theme="gloss"] .u-title {
+  font-size: var(--gl-6);
+  line-height: 1.06;
+}
+[data-theme="gloss"] .u-sub {
+  font-size: var(--gl-5);
+  font-weight: 560;
+  line-height: 1.1;
+}
+[data-theme="gloss"] .u-statement {
+  font-size: var(--gl-6);
+  font-style: italic;
+  line-height: 1.08;
+}
+[data-theme="gloss"] .u-fig {
+  font-size: var(--gl-5);
+  font-weight: 600;
+}
+[data-theme="gloss"] .u-card {
+  font-size: var(--gl-5);
+  font-weight: 560;
+  line-height: 1.08;
+}
+[data-theme="gloss"] .u-num {
+  font-variant-numeric: lining-nums;
+  letter-spacing: -0.04em;
+}
+[data-theme="gloss"] .u-num-xl {
+  font-size: min(54vw, 250px);
+}
+[data-theme="gloss"] .u-marquee {
+  border-color: var(--rule-soft);
+  background: transparent;
+  color: var(--ink);
+}
+[data-theme="gloss"] .u-brief-title {
+  font-family: var(--gl-serif);
+  font-size: var(--gl-3);
+  font-weight: 620;
+  letter-spacing: 0;
+  line-height: 1.22;
+}
