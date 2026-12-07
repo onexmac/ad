@@ -52,14 +52,17 @@ import { LOCK, PaperStill, Papers, Pic, Piece, paceOf, usePiece, usePosterWhen, 
  * is in, never alternating page by page (Marcos, 6 Dec: "Re arrange them. It
  * looks all over the place."):
  * - the issue, on black: the cover, which is the first page, the followed
- *   games' next seasons as cards on the page it faces, the feature well (the
- *   feature, the dossier, the spotlight, the wardrobe), then the week as one
- *   run, two sheets and a playlist in turn (Latest, Trailers). There are no
+ *   games' next seasons as cards on the page it faces, the well (the
+ *   dossier, the spotlight, the wardrobe), then the week as one run, two
+ *   sheets and a playlist in turn (Latest, Trailers). There are no
  *   pages of picks (Marcos, 6 Dec: "remove for you"): the reader's own and
  *   the radar's share the sheets one for one;
  * - the calendar, on the blue-grey: the dates;
  * - type on the light ground: the briefs (which close the week's news), and
  *   the back matter the shell adds (Watching, the archive, the colophon).
+ * The feature closes the issue: its last page of its own, after the dates and
+ * before the back matter (Marcos, 7 Dec: "Put the feature section at the
+ * bottom of the issue").
  *
  * The index is not a page (Marcos, 7 Dec: "No index on updatr main, it lives
  * when the user press the box"): the week in a sentence and the contents grow
@@ -1275,6 +1278,8 @@ export function hyperionPages(ctx: Ctx): Spec[] {
   const front: Spec[] = [];
   const latest: Spec[] = [];
   const dates: Spec[] = [];
+  // The feature, which closes the issue (above: after the dates, before the back matter).
+  const end: Spec[] = [];
 
   // 01 The cover, which is the first page (Marcos, 7 Dec: "Cover ought to be
   // cover. It starts first"). The page is the cover story's clip, a few
@@ -1373,11 +1378,12 @@ export function hyperionPages(ctx: Ctx): Spec[] {
 
   // The feature: its picture down to two blocks that abut, its title on the
   // accent beside the arrow. The blocks open it; a video's key stands on them.
-  // The picture, each block and the key are pieces.
+  // The picture, each block and the key are pieces. It is built here, with
+  // the well, and set at the issue's end.
   if (issue.feature) {
     const f = issue.feature;
     const k = `h-feature-${f.id}`;
-    front.push({
+    end.push({
       id: "feature",
       name: "Feature",
       tab: "issue",
@@ -1652,5 +1658,5 @@ export function hyperionPages(ctx: Ctx): Spec[] {
 
   // The bar's Latest and Dates tabs land on the first page of each run.
   if (latest.length && !latest.some((p) => p.id === "latest")) latest[0].id = "latest";
-  return [...front, ...latest, ...dates];
+  return [...front, ...latest, ...dates, ...end];
 }
