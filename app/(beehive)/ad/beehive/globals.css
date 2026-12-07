@@ -1,0 +1,126 @@
+/* Beehive: a spec sheet on dark grey. Black type, white hairlines and labels, AD green for what is plastic and for
+   the one key that acts. The look follows the poster Marcos sent (7 Dec): a mono config block in the corner, a big
+   black title, square callouts with hairlines running to a hub, the parameters set out in braces.
+   Every colour is a token here; the studio's own (the cove, the light) live in lib/beehive/studio.js. */
+:root{
+  --ground:#55585c; --ink:#0b0c0d; --white:#eef0f2; --white-2:rgba(238,240,242,.62); --hair:rgba(238,240,242,.46);
+  --acc:#add010; --on-acc:#0b0c0d; --ad-dark:#91ab25; --plate:#3d4044;
+  --f-sans:"Archivo","Archivo Variable",system-ui,-apple-system,sans-serif;
+  --f-mono:"JetBrains Mono","JetBrains Mono Variable",ui-monospace,Menlo,monospace;
+  --r-stage:20px; --pad:20px;
+  --spr-soft:linear(0, 0.031, 0.112, 0.226, 0.357, 0.493, 0.626, 0.747, 0.853, 0.942, 1.011, 1.063, 1.097, 1.118, 1.126, 1.124, 1.116, 1.103, 1.087, 1.07, 1.053, 1.037, 1.023, 1.011, 1.001, 0.994, 0.989, 0.986, 0.984, 0.984, 0.985, 0.986, 1);
+}
+@supports not (transition-timing-function:linear(0, 1)){ :root{ --spr-soft:cubic-bezier(.34,1.3,.64,1); } }
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#000;color:var(--ink);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+body{font:15px/1.45 var(--f-sans);overscroll-behavior-y:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+
+/* vvt: beyond the frame is black (html, body, themeColor); the frame's surface is the ground. The frame already
+   starts the content below the status bar and ends above Safari's bar, so .bh pads only the sides' safe areas. */
+.bh-frame{background:var(--ground);scrollbar-width:none}
+.bh-frame::-webkit-scrollbar{display:none}
+.bh{max-width:760px;margin:0 auto;padding:var(--pad) max(var(--pad),env(safe-area-inset-right)) 28px max(var(--pad),env(safe-area-inset-left))}
+
+/* the head: the mark and the config block, then the title */
+.bh-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.bh-mark{width:76px;height:auto;color:var(--ink);flex:none;margin-top:2px}
+.bh-config{font:400 10px/1.5 var(--f-mono);color:var(--white-2);text-align:right;white-space:pre}
+.bh-title{font:700 clamp(56px,17vw,104px)/.9 var(--f-sans);letter-spacing:-.045em;margin:34px 0 10px -3px}
+.bh-sub{font:400 12px/1.6 var(--f-mono);color:var(--white);letter-spacing:.02em}
+.bh-box{display:inline-block;border:1px solid var(--acc);color:var(--acc);padding:0 5px;line-height:1.5}
+
+/* a device */
+.bh-dev{margin-top:34px}
+.bh-label{display:flex;align-items:baseline;gap:12px;font:400 11px/1 var(--f-mono);color:var(--white);margin:0 2px 10px;letter-spacing:.04em}
+.bh-no{color:var(--ink);font-weight:600}
+.bh-dim{margin-left:auto;color:var(--white-2)}
+.bh-stage{position:relative;aspect-ratio:4/5;border-radius:var(--r-stage);overflow:hidden;background:var(--plate);touch-action:none;cursor:grab;isolation:isolate}
+.bh-stage:active{cursor:grabbing}
+@media (min-width:640px){.bh-stage{aspect-ratio:5/4}}
+.bh-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;outline:none}
+.bh-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.bh-lines line{stroke:var(--hair);stroke-width:.75}
+.bh-lines line.acc{stroke:var(--acc);opacity:.8}
+.bh-tags{position:absolute;inset:0;pointer-events:none}
+.bh-tag{position:absolute;left:0;top:0;will-change:transform,opacity}
+.bh-tag i{position:absolute;left:-6px;top:-6px;width:12px;height:12px;border:1px solid var(--white)}
+.bh-tag span{position:absolute;left:10px;top:7px;font:400 10px/1 var(--f-mono);color:var(--white);white-space:nowrap;letter-spacing:.03em}
+.bh-tag.acc i{border-color:var(--acc)}
+.bh-tag.acc span{color:var(--acc)}
+.bh-tag.sk i{border-style:dashed;border-radius:50%;border-color:var(--white-2)}
+.bh-tag.sk span{color:var(--white-2)}
+.bh-hub{position:absolute;right:16px;top:14px;font:400 10px/1.45 var(--f-mono);color:var(--white);text-align:right;pointer-events:none}
+.bh-state{position:absolute;left:16px;top:14px;font:400 10px/1.45 var(--f-mono);color:var(--white-2);letter-spacing:.06em;pointer-events:none}
+.bh-msg{position:absolute;inset:0;display:grid;place-items:center;font:400 12px/1.4 var(--f-mono);color:var(--white-2);text-align:center;padding:20px}
+/* the keys sit 12 px in from the stage's corners: a pill and a circle, both rounder than harmonics asks (20 − 12 = 8) */
+/* the assemble key: an AD green circle, its icon in Adelante's second green, #91AB25 (the logo's darker one, also the engraving's paint): a hollow square
+   while exploded, four dots once assembled, morphing with the parts (lib/beehive/app.js, morph) */
+.bh-go{position:absolute;left:12px;bottom:12px;width:44px;height:44px;border-radius:50%;background:var(--acc);color:var(--ad-dark);display:grid;place-items:center;transition:transform .3s var(--spr-soft)}
+.bh-go svg{width:26px;height:26px;overflow:visible}
+.bh-go rect{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.bh-go:active{transform:scale(.94)}
+.bh-folder{position:absolute;right:12px;bottom:12px;width:44px;height:44px;border-radius:50%;border:1.25px solid var(--white);color:var(--white);display:grid;place-items:center;background:rgba(11,12,13,.16);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.bh-folder svg{width:22px;height:22px}
+.bh-folder:active{transform:scale(.94)}
+
+/* the parameters, in braces */
+.bh-spec{margin:18px 2px 0;font:400 12px/1.6 var(--f-mono);color:var(--white)}
+.bh-brace{color:var(--white-2)}
+.bh-k{margin:2px 0 8px 14px;color:var(--white-2)}
+.bh-big{margin:0 0 12px 14px;color:var(--ink);display:flex;flex-wrap:wrap;align-items:baseline;gap:0 6px}
+.bh-big b{font:300 clamp(34px,10.5vw,56px)/1.05 var(--f-mono);letter-spacing:-.04em}
+.bh-big i{font:300 22px/1 var(--f-mono);font-style:normal;color:var(--white-2)}
+.bh-eq{width:100%;font-size:11px;color:var(--ink)}
+.bh-unit{font-size:11px;color:var(--white)}
+.bh-spec dl{margin-left:14px}
+.bh-spec dl div{display:flex;gap:8px}
+.bh-spec dt{color:var(--ink);min-width:7.5em}
+.bh-spec dd{color:var(--ink)}
+.bh-spec dd span{color:var(--white-2)}
+
+.bh-foot{display:flex;align-items:center;gap:10px;margin-top:44px;font:400 13px/1 var(--f-sans);color:var(--ink)}
+.bh-mark-s{width:34px;height:auto}
+.bh-foot b{font-weight:700}
+.bh-ver{margin-left:auto;font:400 10px/1 var(--f-mono);color:var(--white-2);padding:8px 0 8px 12px}
+
+/* the list of changes: a sheet on the ground's grey rising from the bottom over a dim, release notes newest first */
+.bh-log{position:fixed;inset:0;z-index:60}
+.bh-log[hidden]{display:none}
+.bh-log-dim{position:absolute;inset:0;background:rgba(8,9,10,.72);opacity:0;transition:opacity .34s ease}
+.bh-log.on .bh-log-dim{opacity:1}
+.bh-log-sheet{position:absolute;left:0;right:0;bottom:6px;margin:0 auto;max-width:560px;top:max(64px,calc(env(safe-area-inset-top) + 40px));background:var(--ground);border-radius:28px;display:flex;flex-direction:column;overflow:hidden;transform:translateY(105%);transition:transform .5s var(--spr-soft)}
+.bh-log.on .bh-log-sheet{transform:none}
+.bh-log-list{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:22px var(--pad) 20px;-webkit-overflow-scrolling:touch}
+.bh-log-h{font:400 11px/1 var(--f-mono);color:var(--white);letter-spacing:.06em;text-align:right;margin-bottom:18px}
+.bh-log-it{padding:16px 0;border-top:1px solid var(--hair)}
+.bh-log-v{font:600 13px/1 var(--f-mono);color:var(--ink);display:flex;gap:12px;align-items:baseline}
+.bh-log-v span{font-weight:400;font-size:10px;color:var(--white-2)}
+.bh-log-in{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .45s var(--spr-soft),opacity .3s ease}
+.bh-log-in > *{overflow:hidden}
+.bh-log-it.on .bh-log-in{grid-template-rows:1fr;opacity:1}
+.bh-log-in{display:grid}
+.bh-log-in p{font:400 13px/1.45 var(--f-sans);color:var(--white-2);margin-top:10px}
+.bh-log-in b,.bh-log-out b{display:block;font:400 9px/1 var(--f-mono);letter-spacing:.08em;margin-bottom:5px}
+.bh-log-out{display:block;text-align:left;margin-top:10px;font:400 15px/1.45 var(--f-sans);color:var(--ink)}
+.bh-log-out b{color:var(--white-2);height:0;overflow:hidden;margin:0;transition:height .3s ease}
+.bh-log-it.on .bh-log-out b{height:9px;margin-bottom:5px}
+.bh-log-none{font:400 12px/1.4 var(--f-mono);color:var(--white-2)}
+.bh-log-x{flex:none;align-self:center;margin:10px 0 14px;width:48px;height:48px;border-radius:50%;border:1.25px solid var(--ink);color:var(--ink);display:grid;place-items:center}
+.bh-log-x svg{width:20px;height:20px}
+.bh-log-list{border-bottom:1px solid var(--hair)}
+
+/* the sketch, out of the folder key */
+.bh-photo{position:fixed;inset:0;z-index:50;touch-action:none}
+.bh-photo[hidden]{display:none}
+.bh-photo-dim{position:absolute;inset:0;background:rgba(8,9,10,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;transition:opacity .34s ease}
+.bh-photo.on .bh-photo-dim{opacity:var(--dim,1)}
+.bh-photo-img{position:absolute;display:block;object-fit:cover;user-select:none;-webkit-user-select:none;transform-origin:50% 50%;transition:transform .55s var(--spr-soft),clip-path .55s var(--spr-soft),opacity .16s ease;will-change:transform,clip-path}
+.bh-photo-cap{position:absolute;left:0;right:0;bottom:max(84px,calc(env(safe-area-inset-bottom) + 76px));text-align:center;font:400 10px/1 var(--f-mono);color:var(--white-2);letter-spacing:.06em;opacity:0;transition:opacity .3s ease}
+.bh-photo-x{position:absolute;left:50%;bottom:max(20px,env(safe-area-inset-bottom));width:48px;height:48px;margin-left:-24px;border-radius:50%;border:1.25px solid var(--white);color:var(--white);display:grid;place-items:center;transform:scale(.4);opacity:0;transition:transform .45s var(--spr-soft),opacity .2s ease}
+.bh-photo-x svg{width:20px;height:20px}
+.bh-photo.on .bh-photo-cap{opacity:1}
+.bh-photo.on .bh-photo-x{transform:none;opacity:1}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
