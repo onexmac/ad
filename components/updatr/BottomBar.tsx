@@ -7,6 +7,7 @@ import { haptic } from "@/lib/histok/haptic";
 import { freshVelocity, lerp } from "@/lib/updatr/flight";
 import { harmonics } from "@/lib/harmonics";
 import { scrollTarget, scrollTop } from "@/lib/updatr/scroller";
+import { ARROW_WEIGHT } from "@/lib/updatr/arrows";
 import { FRAME_R, useFrame } from "./Frame";
 
 export type Tab = { id: string; label: string; anchor: string };
@@ -71,6 +72,24 @@ const PICK_INDEX_MS = 320;
  * button to close it down"). It is as wide as the bar's keys are tall.
  */
 const KEY = BAR_H - 10;
+/**
+ * Its X, drawn as the app icon draws its arrow (Marcos, 7 Dec: "The x ought
+ * to be bigger like the arrow of the icon"): the house arrows' stroke and
+ * square caps (lib/updatr/arrows.ts), its inked box the share of the key the
+ * arrow takes of the icon's square (scripts/updatr/icon.mjs, SIZE). On their
+ * 16 grid: two bars corner to corner, and the size that inks that share.
+ */
+const X_CUT = "M4 4L12 12M12 4L4 12";
+const X_SHARE = 0.48;
+const X_SIZE = (16 * KEY * X_SHARE) / (8 + ARROW_WEIGHT * Math.SQRT2);
+/**
+ * ...and it spins as it grows, with the rest of the menu ("spin grow while the
+ * rest of the ui is happening"): it comes in a plus, small, and turns into the
+ * X as the pop lands, a touch past and back with it; folding, the other way.
+ */
+const X_SPIN = -135;
+/** The lines between the keys: short, centred, never the bar's height ("not end to end"). */
+const SEP_H = 24;
 
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 
@@ -390,6 +409,7 @@ export function BottomBar({
   const closeIn = useTransform(() => (index ? Math.max(0, grow.get()) : clamp01((open.get() - 0.6) / 0.4)));
   const closeW = useTransform(() => KEY * Math.min(1.1, closeIn.get()));
   const closeShown = useTransform(() => clamp01(closeIn.get()));
+  const closeSpin = useTransform(() => (1 - closeIn.get()) * X_SPIN);
   const columns = useMotionTemplate`repeat(${tabs.length}, minmax(0, 1fr)) ${closeW}px`;
   // The keys sit 5 px inside the open bar's rounded corners; the last tab's lower right is drawn from the corner across the close key too.
   const edge = frame ? harmonics(CORNER, 5, 0) : 0;
@@ -547,7 +567,25 @@ export function BottomBar({
               className="absolute inset-x-0 top-0 h-[2px] origin-left bg-accent"
               style={{ scaleX: scrollYProgress }}
             />
-            <motion.div className="grid h-full p-[5px]" style={{ gridTemplateColumns: columns }}>
+            <motion.div className="relative grid h-full p-[5px]" style={{ gridTemplateColumns: columns }}>
+              {/* The lines between the keys, each in the cell to its right (out of the flow, it takes the cell as its box);
+                  as a segmented control does, none beside the lit key. The close key's grows in with it. */}
+              {tabs.slice(1).map((t, i) => {
+                const by = t.id === current || tabs[i].id === current;
+                return (
+                  <span
+                    key={`sep-${t.id}`}
+                    aria-hidden
+                    className="pointer-events-none absolute left-0 top-1/2 w-px -translate-x-1/2 -translate-y-1/2 bg-paper/20 transition-opacity duration-200"
+                    style={{ gridColumn: i + 2, gridRow: 1, height: SEP_H, opacity: by ? 0 : 1 }}
+                  />
+                );
+              })}
+              <motion.span
+                aria-hidden
+                className="pointer-events-none absolute left-0 top-1/2 w-px -translate-x-1/2 -translate-y-1/2 bg-paper/20"
+                style={{ gridColumn: tabs.length + 1, gridRow: 1, height: SEP_H, opacity: tabs[tabs.length - 1]?.id === current ? 0 : closeShown }}
+              />
               {tabs.map((t, i) => {
                 const on = t.id === current;
                 return (
@@ -601,14 +639,19 @@ export function BottomBar({
                   haptic.select();
                   fold();
                 }}
-                className="relative flex min-w-0 flex-col items-center justify-center gap-[3px] overflow-hidden"
+                className="relative flex min-w-0 items-center justify-center overflow-hidden"
                 style={{ WebkitTapHighlightColor: "transparent" }}
               >
-                {/* Level with the tabs' names: the same empty line under it as theirs. */}
-                <motion.svg width="14" height="14" viewBox="0 0 14 14" aria-hidden className="block" style={{ scale: closeShown, opacity: closeShown }}>
-                  <path d="M1.5 1.5 12.5 12.5M12.5 1.5 1.5 12.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
+                <motion.svg
+                  width={X_SIZE}
+                  height={X_SIZE}
+                  viewBox="0 0 16 16"
+                  aria-hidden
+                  className="block flex-none"
+                  style={{ scale: closeIn, rotate: closeSpin, opacity: closeShown }}
+                >
+                  <path d={X_CUT} fill="none" stroke="currentColor" strokeWidth={ARROW_WEIGHT} strokeLinecap="square" />
                 </motion.svg>
-                <span aria-hidden className="block h-[11px]" />
               </motion.button>
             </motion.div>
           </motion.div>
