@@ -58,7 +58,7 @@ function store(next: Mix | null) {
   listeners.forEach((l) => l());
 }
 
-/** The mix as it stands: the reader's, else the default (30 : 70 : 0). */
+/** The mix as it stands: the reader's, else the default (30 : 50 : 20). */
 export function currentMix(): Parts {
   if (typeof window === "undefined") return DEFAULT_PARTS;
   return (parts ??= partsOf(read() ?? DEFAULT_MIX));

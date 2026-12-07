@@ -6,9 +6,10 @@
   },
   "perRun": {
     "watched": 10,
-    "sources": 14,
-    "random": 8,
-    "about": "The most stories a daily run writes for each part at its default points (Watched 30, Sources 70, Random 70 if it had them); each scales with the reader's mix (lib/updatr/mix.ts). A week gathers about seven runs."
+    "sources": 10,
+    "random": 4,
+    "at": { "watched": 30, "sources": 50, "random": 20 },
+    "about": "The most stories a daily run writes for each part at the points in `at` (the default mix, lib/updatr/syncState.ts); each scales with the reader's own mix (lib/updatr/mix.ts). A week gathers about seven runs."
   },
   "keepDays": 9,
   "feeds": [

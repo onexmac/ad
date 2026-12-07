@@ -46,7 +46,8 @@ export type SyncState = {
  * the topics they see most (lib/updatr/mix.ts).
  */
 export type Mix = { watched: number; sources: number; at: number };
-export const DEFAULT_MIX = { watched: 30, sources: 70 } as const;
+/** The mix a reader starts with (Marcos, 7 Dec: 30 : 50 : 20). */
+export const DEFAULT_MIX = { watched: 30, sources: 50 } as const;
 /** Random's points: whatever Watched and Sources leave. */
 export const randomOf = (m: { watched: number; sources: number }) => 100 - m.watched - m.sources;
 

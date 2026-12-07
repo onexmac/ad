@@ -18,10 +18,10 @@ import { pageText, readAll } from "./feeds.mjs";
 import { compile, entryOf, pick } from "./rules.mjs";
 import { capOf, openStore } from "./store.mjs";
 import { write } from "./write.mjs";
+import { DEFAULT_MIX } from "../reader.mjs";
 
 export const RULES = JSON.parse(fs.readFileSync(new URL("../../../data/updatr/s2.json", import.meta.url), "utf8"));
 const FRANCHISES = JSON.parse(fs.readFileSync(new URL("../../../data/updatr/franchises.json", import.meta.url), "utf8"));
-const DEFAULT_MIX = { watched: 30, sources: 70, random: 0 };
 /** A chosen story with fewer words than this has its page read for more. */
 const THIN = 300;
 

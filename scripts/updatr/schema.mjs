@@ -5,7 +5,7 @@
  * week's file: new entries are added, an entry whose story moved on is
  * replaced under the same id. `suggestions` is the new content: video games
  * news beyond the list, from the reader's sources (data/updatr/channels.json),
- * which their own taste picks from (seven tenths of what the issue shows, by
+ * which their own taste picks from (half of what the issue shows, by
  * default), and Random's, marked `random`: from any top source, on the
  * topics the reader sees most (the algorithm's mix, lib/updatr/mix.ts).
  *

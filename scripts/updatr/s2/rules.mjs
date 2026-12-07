@@ -168,12 +168,9 @@ const rank = (a, b) =>
 
 /** How many stories a part may give in one run, at the reader's points for it. */
 export function capsOf(R, mix) {
-  const scaled = (n, points, base) => Math.round((n * points) / base);
-  return {
-    watched: mix.watched > 0 ? Math.max(3, scaled(R.perRun.watched, mix.watched, 30)) : 0,
-    sources: mix.sources > 0 ? Math.max(2, scaled(R.perRun.sources, mix.sources, 70)) : 0,
-    random: mix.random > 0 ? Math.max(3, scaled(R.perRun.random, mix.random, 70)) : 0,
-  };
+  const at = R.perRun.at;
+  const scaled = (part, floor) => (mix[part] > 0 ? Math.max(floor, Math.round((R.perRun[part] * mix[part]) / at[part])) : 0);
+  return { watched: scaled("watched", 3), sources: scaled("sources", 2), random: scaled("random", 2) };
 }
 
 /**

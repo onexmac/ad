@@ -16,7 +16,7 @@ import { FRANCHISES } from "./schema.mjs";
 
 const SITE = process.env.UPDATR_SITE || "https://magi0s.vercel.app";
 /** The mix by default (lib/updatr/syncState.ts, DEFAULT_MIX). */
-export const DEFAULT_MIX = { watched: 30, sources: 70, random: 0 };
+export const DEFAULT_MIX = { watched: 30, sources: 50, random: 20 };
 const GENRE = new Map(FRANCHISES.filter((f) => f.genre).map((f) => [f.id, f.genre]));
 
 /** The mix as the server sent it: whole points that add up to a hundred, else the default. */
@@ -88,7 +88,7 @@ export async function readerTaste(editions) {
         `mix ${taste.mix.watched}:${taste.mix.sources}:${taste.mix.random}${taste.topics.length ? `; topics ${taste.topics.join(", ")}` : ""}`,
     );
     const said = taste.more.length || taste.less.length || taste.opened.length || taste.following.length;
-    return said || taste.mix.random || taste.mix.sources !== DEFAULT_MIX.sources ? taste : null;
+    return said || taste.mix.watched !== DEFAULT_MIX.watched || taste.mix.sources !== DEFAULT_MIX.sources ? taste : null;
   } catch (err) {
     console.log(`reader: not reachable (${err instanceof Error ? err.message : err})`);
     return null;

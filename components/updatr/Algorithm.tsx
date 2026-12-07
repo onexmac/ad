@@ -7,7 +7,7 @@ import { haptic } from "@/lib/histok/haptic";
 import { harmonics } from "@/lib/harmonics";
 import { pad } from "@/lib/updatr/format";
 import { STEP, setMix, useMix, type Parts } from "@/lib/updatr/mix";
-import { DEFAULT_MIX } from "@/lib/updatr/syncState";
+import { DEFAULT_MIX, randomOf } from "@/lib/updatr/syncState";
 import { topTopics, useTaste } from "@/lib/updatr/taste";
 
 /*
@@ -78,7 +78,7 @@ export function AlgorithmPanel({ stories }: { stories: (m: Parts) => Parts }) {
         </div>
         <Bars name="Watched" value={mix.watched} stories={shown.watched} mark={DEFAULT_MIX.watched} onSet={(v) => set("watched", v)} room={mix.random} />
         <Bars name="Sources" value={mix.sources} stories={shown.sources} mark={DEFAULT_MIX.sources} onSet={(v) => set("sources", v)} room={mix.random} />
-        <Bars name="Random" value={mix.random} stories={shown.random} hot />
+        <Bars name="Random" value={mix.random} stories={shown.random} mark={randomOf(DEFAULT_MIX)} hot />
 
         <div className="u-hud-rail mt-5">
           <span className="u-hud-label">Topics</span>

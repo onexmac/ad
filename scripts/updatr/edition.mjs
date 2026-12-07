@@ -44,7 +44,7 @@ const DATA = path.join(ROOT, "data/updatr");
 const LATEST = path.join(ROOT, "public/kit/updatr/latest.json");
 /** How many weekly editions the app carries. */
 const KEEP = 12;
-/** How many suggestions a week keeps (newest first): enough for seven tenths of an issue (SUGGESTED_SHARE, lib/updatr/taste.ts). The channels' trailers are counted apart (channels.mjs). */
+/** How many suggestions a week keeps (newest first): enough for Sources' share of an issue (half, by default: lib/updatr/syncState.ts, DEFAULT_MIX). The channels' trailers are counted apart (channels.mjs). */
 const POOL = 40;
 /** How many of Random's a week keeps (newest first): from any top source, on the reader's topics (lib/updatr/mix.ts). */
 const RANDOM_POOL = 24;
