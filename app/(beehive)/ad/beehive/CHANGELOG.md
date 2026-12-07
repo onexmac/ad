@@ -18,7 +18,7 @@ Open: none.
 
 Asked by Marcos, 7 Dec: "Plastic back needs a 3d printed nerve so it has more strength on the battery side (that's slide sometimes is strong for the plastic as a plate" Then: "In the inside so the outer layer stays flat"
 
-- The nerve (RB·PETG), graphite 3D-printed PETG with its layer lines: a 3 mm backing plate behind the socket (92 × 118 mm), three ribs 10 mm deep across the whole width into the frame's two back tubes (through both bolt rows and the middle), three running down (through the bolts and the centre), and a 14 mm boss round each bolt. All on the inside: the back's outer face stays flat. The nuts sit on the bosses. Exploding, it moves 60 mm in; the nuts 120.
+- The nerve (RB·PETG), graphite 3D-printed PETG with its layer lines: a 3 mm backing plate behind the socket (92 × 118 mm), three ribs 10 mm deep across the whole width into the frame's two back tubes (through both bolt rows and the middle), three running down (through the bolts and the centre), and a 14 mm boss round each bolt. All on the inside: the back's outer face stays flat. The nuts sit on the bosses. Exploding, it moves 60 mm in; the nuts 120. ([#448](https://github.com/onexmac/ad/pull/448))
 
 ## 0.1.5 · 2026-12-07 17:48
 
@@ -26,7 +26,7 @@ Asked by Marcos, 7 Dec: "Plastic back needs a 3d printed nerve so it has more st
 
 Asked by Marcos, 7 Dec: "The socket for the dewalt has to be metallic and yes bolted into the plastic back"
 
-- The socket (SK·20V) in bead-blasted aluminium instead of AD plastic. Its four M5 bolts pass through holes in the back panel into hex nuts (NU·M5) on the inside.
+- The socket (SK·20V) in bead-blasted aluminium instead of AD plastic. Its four M5 bolts pass through holes in the back panel into hex nuts (NU·M5) on the inside. ([#448](https://github.com/onexmac/ad/pull/448))
 
 ## 0.1.4 · 2026-12-07 17:29
 
