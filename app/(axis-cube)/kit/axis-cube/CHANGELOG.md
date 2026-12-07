@@ -121,7 +121,7 @@ Reported by Marcos, 7 Dec: "The two faces on rush mode has to be next to each ot
 - **The cause.** Rush's plain TWO FACES stages kept an opposite pair in the first loop and a touching pair only from the second loop on. That was chosen as the easier form, because opposite faces share no piece. But every piece of both outer layers has to be in place for them, and on a 2×2 that is the whole cube. Two faces that touch are one corner block, built out from the edge they share.
 - **Now.** Every stage that keeps two faces keeps a touching pair, in every loop: TWO FACES, Beat Beat and Candy Cane. Any of the 12 touching pairs can come up. Candy Cane's three faces were already round a corner and stay that way. A run kept from before brings back the faces it had.
 - **Don't** call a goal easy because its faces share no pieces. Count the pieces it needs in place.
-- **Tested** on the rules: 10,600 stages drawn across three loops, none with opposite faces, and every touching pair and corner came up. In a browser (eva01), a run through all 25 stages: each of the 15 with two or three faces kept faces that touch, Beat Beat and Candy Cane included. No errors.
+- **Tested** on the rules: 10,600 stages drawn across three loops, none with opposite faces, and every touching pair and corner came up. In a browser (eva01), a run through all 25 stages: each of the 15 with two or three faces kept faces that touch, Beat Beat and Candy Cane included. No errors. ([#443](https://github.com/onexmac/ad/pull/443))
 
 ## 4.1.9 · 2026-12-07 09:20
 
