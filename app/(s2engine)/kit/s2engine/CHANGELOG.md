@@ -29,6 +29,34 @@ None yet.
 
 Open: none.
 
+## 0.1.3 · 2026-12-07 12:10
+
+**Claude:** Pieces now remember the way in: push one off the top of the screen and it plays its entrance backwards, just a little, like tape rewinding under your thumb. Scroll back and it springs home.
+
+Asked by Marcos, 7 Dec: "Animation should hint as a revert when the element go up on the screen"
+
+- Leaving at the top, every piece hints its entrance played back: it rises on, shrinks and fades as it goes up past
+  the screen's top, and comes back the same way when the page scrolls down to it again.
+- Tied to the scroll, not a one-off: the band is the top 22% of the screen (110 to 200 px), but never more than the
+  piece's own distance from the page's top, so the title block is whole at the top of the page. The piece's bottom
+  edge sets how far it is: nothing while it is below the band, all of it as it leaves the screen, eased in (the
+  square of the way through), so a piece stays crisp until it is well into the band.
+- At the screen's edge: 14 px higher, 0.84 of its size, at 0.15. Smoothed by Grow's spring {240, 19, mass 0.6}, so
+  on the way back it lands a touch past and settles. The scale is about the piece's bottom middle, so a tall one (the
+  import matrix, the till) keeps still the part that still shows.
+- A piece joins once its rise has landed, from where it stands, so nothing jumps when the rise hands over.
+- The story packet measures the datums without their hint, so its path stays on the spine while A is leaving.
+- Reduced motion: no hint, as before. ([#442](https://github.com/onexmac/ad/pull/442))
+
+## 0.1.1 · 2026-12-07 12:10
+
+**Claude:** Fixed the split-flap letters crowding each other for their first half second. They were being measured while their piece was still small.
+
+- Cause: a flap measures each character's cell, and it ran just after the piece's rise had started, at 0.7 of its
+  size, so the cells were 30% too narrow and the turning letters overlapped until they landed (FEEDS, COLLECT, the
+  title block). Now a piece's own entrance runs, and measures, before its rise.
+- Not to do: measure anything inside a piece once its rise (or any scale) has begun. ([#442](https://github.com/onexmac/ad/pull/442))
+
 ## 0.1.0 · 2026-12-07 11:20
 
 **Claude:** First print of the s2 blueprint: four sheets on graphite, a story that runs the route by itself, a till that prints the month, and a mark that flips its squares when nobody is looking.
