@@ -16,7 +16,8 @@
  * feeds and chosen by rule (data/updatr/s2.json), put into words by a model
  * within a monthly cap, or in the feeds' own lines past it. Once a week the
  * audit (scripts/updatr/generate.mjs, a web search) adds what feeds can't:
- * the followed games' news s2 missed, the posters, Film, Books and TV.
+ * the followed games' news s2 missed, the posters, Film, Books and TV. Film
+ * and TV trailers come from the studios' channels by s2's rules (s2/screen.mjs).
  *
  * Steps: the brief (s2 and the audit, or --from) → tidy → merge into the week's
  * file (same id: the story moved on, replace it; new id: add it) → the
@@ -33,11 +34,12 @@ import { fileURLToPath } from "node:url";
 import { Brief, Edition, FRANCHISES, store, tidy } from "./schema.mjs";
 import { shareImage } from "../noticss/shots.mjs";
 import { checkVideo, parseYouTube } from "./video.mjs";
-import { CHANNELS, channelTrailers, isReel } from "./channels.mjs";
+import { CHANNELS, TRAILERS, channelTrailers, isReel } from "./channels.mjs";
 import { readerTaste } from "./reader.mjs";
 import { hasCover, makeCover, pruneCovers } from "./cover.mjs";
 import { RULES, s2Brief } from "./s2/index.mjs";
 import { capOf, costOf, openStore } from "./s2/store.mjs";
+import { isScreen, sameFilm, screenTrailers } from "./s2/screen.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const DATA = path.join(ROOT, "data/updatr");
@@ -298,6 +300,7 @@ async function main() {
 
   let brief;
   let s2 = null;
+  let taste = null;
   let audited = false;
   const from = arg("from");
   if (from) {
@@ -314,7 +317,7 @@ async function main() {
     brief = Brief.parse(raw);
   } else {
     // First thing: the run's token is only good for a few minutes.
-    const taste = await readerTaste(before.map((e) => e.raw));
+    taste = await readerTaste(before.map((e) => e.raw));
     const audit = flag("audit") ? await runAudit({ date, label, days, known, bare, taste }) : null;
     audited = !!audit;
     s2 = await s2Brief({ date, days, current, previous, taste, extraSeen: audit?.items ?? [] });
@@ -357,7 +360,9 @@ async function main() {
   const theirs = checked.slice(items.length + stories.length);
   if (theirs.length) console.log(`random: ${theirs.length} stories from any top source on the reader's topics`);
   const told = [...checked.slice(0, items.length), ...ours, ...theirs];
-  const kept = pool.filter(isReel);
+  // The channels' game trailers, and the screen's (film and TV, s2/screen.mjs), each kept apart.
+  const kept = pool.filter((e) => isReel(e) && !isScreen(e));
+  const keptScreen = pool.filter(isScreen);
   // A trailer a story already carries (this week's or last week's) is not added again.
   const shown = [...told, ...(previous?.items ?? []), ...(previous?.suggestions ?? [])];
   let reels = kept;
@@ -368,6 +373,18 @@ async function main() {
       console.warn(`channels: skipped (${err instanceof Error ? err.message : err})`);
     }
   }
+  let screen = keptScreen;
+  if (!flag("no-channels")) {
+    try {
+      screen = await screenTrailers({ rules: RULES, date, days, kept: keptScreen, taste });
+    } catch (err) {
+      console.warn(`screen: skipped (${err instanceof Error ? err.message : err})`);
+    }
+  }
+  // A film's trailer a games channel also carries is the screen's, shown once.
+  reels = reels.filter((g) => !screen.some((f) => f.video?.id === g.video?.id || sameFilm(f.title, g.title)));
+  // The Trailers pages show TRAILERS at most (lib/updatr/issue.ts): the screen's take their places first, newest first throughout.
+  reels = [...screen, ...reels.slice(0, Math.max(0, TRAILERS - screen.length))].sort((a, b) => (b.date ?? "").localeCompare(a.date ?? "") || a.id.localeCompare(b.id));
   const shot = await attachShots([...told, ...reels]);
   const next = await nextUp(clean.next, current?.next ?? previous?.next ?? [], shot);
 

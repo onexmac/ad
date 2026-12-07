@@ -55,7 +55,7 @@ const DATES = [
   /\b(\d{4})-(\d{2})-(\d{2})\b/g,
 ];
 /** Words that make a date in a sentence the story's own: when it comes out or starts (an end date is not its date). */
-const WHEN_WORDS = /\b(releas|launch|out\b|available|arriv|begin|start|live|coming|drops?\b|kicks? off|lands?\b)/i;
+const WHEN_WORDS = /\b(releas|launch|out\b|available|arriv|begin|start|live|coming|drops?\b|kicks? off|lands?\b|theat(er|re)s?\b|cinemas?\b|premier|streaming)/i;
 
 /** Every date a text names, as YYYY-MM-DD, each read against `pub` for its year. */
 function datesIn(text, pub) {

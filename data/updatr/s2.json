@@ -62,6 +62,30 @@
     "skin": "(?i)\\bskins?\\b|\\boutfits?\\b|\\bcosmetics?\\b|\\bcostumes?\\b|\\bbundle\\b",
     "character": "(?i)\\bnew (agent|character|descendant|operator|hero)s?\\b|\\bagents?\\b.*\\b(revealed|joins|arrives)|\\b(joins|arrives in)\\b"
   },
+  "screen": {
+    "about": "Film and TV trailers (Marcos, 7 Dec: 'I would be happy to see a trailer of a movie I like in there'), from the studios' and streamers' own YouTube channels, shown with the week's trailers. A trailer is taken when it names one in `watching` or one the reader liked or follows in the app, or when it is big (`bar` views) and its title or description matches `like`; never one they turned down. perWeek: the most a week shows; perRun: the most a run adds.",
+    "perWeek": 3,
+    "perRun": 2,
+    "bar": 250000,
+    "like": "(?i)\\banime\\b|sci-?fi|science fiction|\\bspace\\b|\\balien|\\bfuture\\b|dystopi|cyberpunk|\\brobot|\\bsuperhero|\\bmarvel\\b|\\bdc\\b|spider-?man|batman|\\bvideo ?game|based on the (hit |best-selling |acclaimed )?(video )?game|\\baction\\b|\\bthriller\\b|\\bmonster|\\bkaiju\\b",
+    "watching": [],
+    "channels": [
+      { "id": "UCjmJDM5pRKbUlVIzDYYWb6g", "name": "Warner Bros. Pictures", "franchise": "film" },
+      { "id": "UCz97F7dMxBNOfGYu3rx8aCw", "name": "Sony Pictures", "franchise": "film" },
+      { "id": "UCq0OueAsdxH6b8nyAspwViw", "name": "Universal Pictures", "franchise": "film" },
+      { "id": "UCvC4D8onUfXzvjTOM-dBfEA", "name": "Marvel Entertainment", "franchise": "film" },
+      { "id": "UCF9imwPMSGz4Vq1NiTWCC7g", "name": "Paramount Pictures", "franchise": "film" },
+      { "id": "UC2-BeLxzUBSs0uSrmzWhJuQ", "name": "20th Century Studios", "franchise": "film" },
+      { "id": "UCuPivVjnfNo4mb3Oog_frZg", "name": "A24", "franchise": "film" },
+      { "id": "UCJ6nMHaJPZvsJ-HmUmj1SeA", "name": "Lionsgate Movies", "franchise": "film" },
+      { "id": "UCWOA1ZGywLbqmigxE4Qlvuw", "name": "Netflix", "franchise": "film" },
+      { "id": "UCQJWtTnAHhEG5w4uN0udnUQ", "name": "Prime Video", "franchise": "film" },
+      { "id": "UCVTQuK2CaWaTgSsoNkn5AiQ", "name": "HBO", "franchise": "tv" },
+      { "id": "UC6pGDc4bFGD1_36IKv3FnYg", "name": "Crunchyroll", "franchise": "tv", "tags": ["anime"] }
+    ],
+    "series": "(?i)\\bseason \\d|\\bseries\\b|\\bepisode|\\bpart \\d of\\b|\\blimited series\\b|\\bshow\\b",
+    "movie": "(?i)\\bmovie\\b|\\bfilm\\b|in theaters|in cinemas|only in theat"
+  },
   "random": {
     "about": "Random takes a story only when its title or its first lines name one of the reader's topics (scripts/updatr/reader.mjs): two points for the whole topic, one for its last word ('shooter' of 'Arena shooter'). spread: the most it takes from one outlet in a run.",
     "minPoints": 1,
