@@ -111,6 +111,30 @@ Open:
 
 - Lines over the room. Marcos, 24 Nov 00:24: "There's like a set of lines overlaying the room." Not found yet: it needs a screenshot.
 
+## 4.1.9 · 2026-12-07 09:20
+
+**Claude:** Rush gets a high score table like the arcades had, one for the whole world: run out of time, punch in three letters, and your points go up on the ICM next to everybody else's. Three letters only, as the arcade gods intended.
+
+Asked by Marcos, 7 Dec: "Rush mode has to have global top 10, only difference it doesn't count seconds ... Initials and everything."
+
+- **The board.** Rush has its own top ten, kept on the same server as the puzzles' and shared by every phone. It counts points, not time, so the most come first. A row reads its rank, the points and PTS, and the initials: 1  345 PTS  MAC. A place nobody has taken reads --- PTS.
+- **The way in.** When a run ends, by TIME'S UP or by QUIT from PAUSE, its points go in as a solve's time does. Put the results away (OK, or the cube down) and the screen comes up with the keyboard: three letters, END, SAVE?, YES, and the row flies into its place. A run too short for the ten still goes in under the tenth, with YOU LOSE. A run worth nothing has nothing to put in. As with a solve, if the app closes before the initials are in, the screen asks for them the next time it opens.
+- **RUSH on the ICM.** Cube OS's RUSH folder (4.1.1) opens on this top ten, not on the best run on the phone, and so does the ICM with Rush's cube in hand.
+- **The title's best.** RUSH MODE's title shows the best run on this phone in points: BEST 345 PTS. A best kept in stages from before is counted again as their points, 20 a stage.
+- **Tested in a browser,** on the app as built for magi0s: three stages made and the fourth 41% of the way, TIME'S UP with 68 points, a reload on the results, the screen asking for the initials as the app came back, MAC, YES, and the row at the top of RUSH's table. Cube OS's RUSH folder opens the table and the triangle goes home. The server's side was tried against a stand-in for its database: Rush's entries come back most first, beside the puzzles'. No errors. One of two changes shipped in one push, 4.1.4 and 4.1.9. ([#440](https://github.com/onexmac/ad/pull/440))
+
+## 4.1.4 · 2026-12-07 09:20
+
+**Claude:** Rush now keeps score in points. Every stage you make is worth 20, then 30 in the second loop, 40 in the third: the further you get, the more each one pays, even as the clock pays less. Run out of time halfway through a cube and you still get half its points. Participation trophies, but you have to earn them.
+
+Asked by Marcos, 7 Dec: "Each second the player accumulates becomes a point (the first free seconds doesn't count); we don't add 10 on second loop, we actually add 30 (20+10) per stage, when we are in the next loop it is 40 (20+10+10+). ... If you can in app count how close it was to finishing the last stage (in steps that should also count as points percentage translates into seconds/points; so 75% it's 15 points."
+
+- **A stage made.** 20 points in the first loop and 10 more for each loop after it: 30, 40, 50 and on. The clock's bonus doesn't change (+20 s, then 10, 5 and 1), and the 60 s it starts with are worth nothing.
+- **The stage it ends on.** It's worth its share, by how near it came, counted in steps. Each sticker of the goal is a step, taken once it lies where the goal wants it: a face's stickers on one side, Beat Beat's colour on two, each of Candy Cane's lots on sides of their own, and for a last face the whole cube. Only the steps taken since the stage started count, out of those it had left then, so the stickers a mix leaves in place by chance are worth nothing. The share is rounded down, so a stage not made is never worth all of it: 75% of a 20-point stage is 15, of a 30-point one 22.
+- **The results.** TIME'S UP's card opens with POINTS, then LAST STAGE and how near it came, with its points (LAST STAGE 46% +9), then the stages and the best streak. NEW RECORD! now means more points than the best on this phone. In Spanish: PUNTOS, ÚLTIMO NIVEL.
+- **Kept with the run.** A run kept while you're away keeps its points and where its stage started, so a run picked up again counts the same.
+- **Tested** on the rules (20, 30, 40 a stage; 75% of 20 is 15; a run kept and brought back) and in a browser with the board (4.1.9). One of two changes shipped in one push, 4.1.4 and 4.1.9. ([#440](https://github.com/onexmac/ad/pull/440))
+
 ## 4.1.1 · 2026-12-06 22:09
 
 **Claude:** The ninth folder on the ICM finally has a name: RUSH. It opens on your best run in big digits, and with the Rush cube in hand the ICM goes straight there.

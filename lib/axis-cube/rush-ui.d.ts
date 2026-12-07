@@ -17,12 +17,16 @@ export interface RushResult {
   elapsed?: number;
   /** The time each stage took, in seconds; the one the clock ran out on is 'timeup'. */
   log: Array<{ n: number; cube?: string; faces?: number; took: number; how: "clear" | "timeup" }>;
-  /** Whether this run is a record. Left out, it is one when it cleared more than the best the title card was told of. */
+  /** The run's points: those of the stages made and the share of the stage it ended on (partial, near 0 to 1). */
+  points?: number;
+  partial?: number;
+  near?: number;
+  /** Whether this run is a record. Left out, it is one when it made more points than the best the title card was told of. */
   record?: boolean;
 }
 
 export interface RushUI {
-  /** The title: RUSH MODE on its starburst, the best run on this device (stages cleared, or null), a START key (onStart). */
+  /** The title: RUSH MODE on its starburst, the best run on this device (in points, or null), a START key (onStart). */
   title(o?: { best?: number | null }): void;
   /** Between stages, the clock stopped: STAGE 03 and stage.say, big, while the cube mixes. */
   intro(stage: RushStage): void;
