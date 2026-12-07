@@ -13,7 +13,7 @@ import { PlayGlyph } from "../Detail";
 import { PressLike } from "../PressLike";
 import { useFrame } from "../Frame";
 import { FlapText } from "@/components/noticss/b/Flap";
-import { PaperStill, Papers, Pic, Piece, UNFOLD, usePiece, usePosterWhen, whenLabel, type Ctx, type Spec } from "./kit";
+import { PaperStill, Papers, Pic, Piece, UNFOLD, usePiece, usePosterWhen, useUpr, whenLabel, type Ctx, type Spec } from "./kit";
 
 /*
  * eva01 · hyperion: noir's voice on the technical sheet's furniture, with the
@@ -664,7 +664,9 @@ function Plate({
  * and two under it; four are two by two. The open plate's column and row take
  * the larger share, and a tap on another moves the shares over on the papers'
  * spring: the grid's own tracks, so every plate is the same element taking a
- * new shape and nothing is scaled or laid over.
+ * new shape and nothing is scaled or laid over. While its page builds the last
+ * plate is the open one, and the first takes over once it has settled (upr,
+ * kit.tsx).
  */
 function Sheet({
   ctx,
@@ -693,19 +695,23 @@ function Sheet({
   const rows = useMotionTemplate`minmax(0, ${row}fr) minmax(0, ${rowRest}fr)`;
   const twoCols = n >= 3 || (n === 2 && columns);
   const twoRows = n >= 3 || (n === 2 && !columns);
-  const forward = (i: number) => {
-    haptic.select();
+  const select = (i: number, now = false) => {
     setOpen(i);
     onOpen?.(i);
     const to = tracksOf(n, columns, i);
-    if (calm) {
-      col.set(to.col);
-      row.set(to.row);
+    if (calm || now) {
+      col.jump(to.col);
+      row.jump(to.row);
       return;
     }
     animate(col, to.col, UNFOLD);
     animate(row, to.row, UNFOLD);
   };
+  const forward = (i: number) => {
+    haptic.select();
+    select(i);
+  };
+  useUpr(n, open, select);
   return (
     <motion.div
       className="hy-sheet"

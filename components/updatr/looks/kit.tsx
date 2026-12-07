@@ -152,6 +152,16 @@ export function usePosterWhen(n: NextUp): When {
  * - When the issue comes (on load, and when another issue is swapped in), the
  *   page on screen builds the same way.
  *
+ * This is upr (Marcos's name for it, 7 Dec: "the transition with the springy
+ * grow fade"). It ends on one more move ("let's have the last element selected
+ * when that element settles we select the first one so it transitions into
+ * the default state of the screen"): where a page holds things one of which
+ * is selected (a sheet's open plate, a stack's unfolded paper), the last one
+ * is selected while the page builds, and once the page has landed and every
+ * piece has settled, the first one is selected, on the group's own spring
+ * (useUpr). A page goes back to its last one only while it is off the screen,
+ * so nothing changes under the reader's eyes but that one move.
+ *
  * A hairline is drawn, not moved: from its right end as it comes, taken up
  * toward its left one as it goes.
  *
@@ -190,6 +200,8 @@ const CLEAR_STEP = 0.07;
 const CLEAR_FIRST = 0.02;
 /** A page is at rest within this of either end of its travel. */
 const REST = 0.002;
+/** A piece within this of its place, and moving less than ten times it a second, has settled (upr's last move waits for it). */
+const SETTLED = 0.012;
 /** Edges this close (px) stand in line. */
 const IN_LINE = 8;
 /** The clock: a page's pieces come over about BUILD_MS, a step of IN_STEP at most between two; they go faster. */
@@ -208,13 +220,18 @@ type Piece = {
   place: (there: boolean, now?: boolean) => void;
   /** Leave upward, or come back from there. */
   clear: (gone: boolean, now?: boolean) => void;
+  /** It stands where it was sent, its springs at rest. */
+  resting: () => boolean;
   /** Its board's: its turns (the share of its page's arrival it may come at, and of its leaving it goes at), and where it has been sent. */
   at: number;
   off: number;
   there: boolean;
   gone: boolean;
 };
-type Stage = { add: (piece: Piece) => () => void };
+/** What a page's stage says to those listening (upr): the page is off the screen, or it has built itself whole and settled. */
+type Upr = "away" | "whole";
+type Ear = (said: Upr) => void;
+type Stage = { add: (piece: Piece) => () => void; hear: (page: MotionValue<number>, ear: Ear) => () => void };
 const StageContext = createContext<Stage | null>(null);
 /** Inside a piece. */
 const InsideContext = createContext(false);
@@ -305,9 +322,46 @@ type Board = {
   free: number;
   timer: ReturnType<typeof setTimeout> | undefined;
   stop: () => void;
+  /** Upr: its page is off the screen; it has been since it last built whole (so the next build ends on its first thing); it is waiting for its pieces to settle. */
+  away: boolean;
+  armed: boolean;
+  waiting: boolean;
 };
-/** The stage's state: the entrance has played; the issue has moved, so pieces follow their pages. */
-type Run = { played: boolean; live: boolean };
+/** The stage's state: the entrance has played; the issue has moved, so pieces follow their pages; who listens to which page. */
+type Run = { played: boolean; live: boolean; ears: Map<MotionValue<number>, Set<Ear>> };
+
+const tell = (run: Run, page: MotionValue<number>, said: Upr) => run.ears.get(page)?.forEach((ear) => ear(said));
+
+/** Is a board's page off the screen (below it, or gone up past it)? Said once as it goes off. */
+function aware(board: Board, run: Run) {
+  const off = board.page.get() <= REST || (board.leave?.get() ?? 0) >= 1 - REST;
+  if (off === board.away) return;
+  board.away = off;
+  if (!off) return;
+  board.armed = true;
+  tell(run, board.page, "away");
+}
+
+/** Upr's end: a page that has been off the screen has landed, every piece of it is in place and at rest. Said once. */
+function ripe(board: Board, run: Run) {
+  if (!board.armed || board.waiting || !run.live) return;
+  board.waiting = true;
+  const check = () => {
+    const whole = !board.away && board.page.get() >= 1 - REST && board.coming.length > 0 && board.coming.every((piece) => piece.there && !piece.gone);
+    if (!whole || !board.armed) {
+      board.waiting = false;
+      return;
+    }
+    if (!board.coming.every((piece) => piece.resting())) {
+      requestAnimationFrame(check);
+      return;
+    }
+    board.waiting = false;
+    board.armed = false;
+    tell(run, board.page, "whole");
+  };
+  requestAnimationFrame(check);
+}
 
 /** Give a page's pieces their turns, from where they stand now. */
 function setTurns(board: Board) {
@@ -394,7 +448,7 @@ function pump(board: Board, run: Run) {
   } else if (ret) {
     ret.gone = false;
     ret.clear(false);
-  } else return;
+  } else return ripe(board, run);
   board.free = now + wait;
   again(wait);
 }
@@ -425,7 +479,7 @@ export function PieceStage({ children }: { children: ReactNode }) {
   const boards = useRef(new Map<MotionValue<number>, Board>());
   /** The pieces that have had their entrance: one mounted later is simply there. */
   const known = useRef(new WeakSet<Piece>());
-  const state = useRef<Run>({ played: false, live: false });
+  const state = useRef<Run>({ played: false, live: false, ears: new Map() });
   useEffect(() => {
     const run = state.current;
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -471,6 +525,9 @@ export function PieceStage({ children }: { children: ReactNode }) {
           continue;
         }
         // Below the screen its pieces stand off, above it they have left: no need to measure a page nobody sees.
+        board.away = true;
+        board.armed = true;
+        tell(run, board.page, "away");
         for (const piece of board.pieces) {
           if (p <= REST && piece.there) {
             piece.there = false;
@@ -499,20 +556,36 @@ export function PieceStage({ children }: { children: ReactNode }) {
         }
         let board = boards.current.get(page);
         if (!board) {
-          const made: Board = { page, leave: piece.leave, pieces: new Set(), coming: [], going: [], stale: true, free: 0, timer: undefined, stop: () => {} };
+          const made: Board = {
+            page,
+            leave: piece.leave,
+            pieces: new Set(),
+            coming: [],
+            going: [],
+            stale: true,
+            free: 0,
+            timer: undefined,
+            stop: () => {},
+            away: false,
+            armed: false,
+            waiting: false,
+          };
           const watch = (value: MotionValue<number>) => {
             let was = value.get();
             return value.on("change", (v) => {
               // As a page starts to move, its pieces take their turns from where they stand then.
               if ((was <= REST && v > REST) || (was >= 1 - REST && v < 1 - REST)) made.stale = true;
               was = v;
-              if (run.live) pump(made, run);
+              if (!run.live) return;
+              aware(made, run);
+              pump(made, run);
             });
           };
           const stops = [watch(page), ...(piece.leave ? [watch(piece.leave)] : [])];
           made.stop = () => stops.forEach((stop) => stop());
           boards.current.set(page, made);
           board = made;
+          if (run.live) aware(made, run);
         }
         const mine = board;
         mine.pieces.add(piece);
@@ -533,6 +606,19 @@ export function PieceStage({ children }: { children: ReactNode }) {
           mine.timer = undefined;
           mine.stop();
           if (boards.current.get(page) === mine) boards.current.delete(page);
+        };
+      },
+      hear(page, ear) {
+        const run = state.current;
+        let ears = run.ears.get(page);
+        if (!ears) run.ears.set(page, (ears = new Set()));
+        ears.add(ear);
+        // A group that mounts on a page already off the screen starts as upr has it there.
+        if (boards.current.get(page)?.away) ear("away");
+        const mine = ears;
+        return () => {
+          mine.delete(ear);
+          if (!mine.size && run.ears.get(page) === mine) run.ears.delete(page);
         };
       },
     }),
@@ -576,6 +662,9 @@ export function usePiece(ref: RefObject<HTMLElement | null>, { on = true, draw =
         wantOut.set(gone ? 1 : 0);
         if (now) out.jump(gone ? 1 : 0);
       },
+      // Settled as the eye sees it: within a hair of its place and all but still (the spring's own rest comes later, unseen).
+      resting: () =>
+        Math.abs(inn.get() - wantIn.get()) < SETTLED && Math.abs(out.get() - wantOut.get()) < SETTLED && Math.abs(inn.getVelocity()) < SETTLED * 10 && Math.abs(out.getVelocity()) < SETTLED * 10,
       at: BUILD_FROM,
       off: CLEAR_TO,
       there: false,
@@ -594,6 +683,30 @@ export function usePiece(ref: RefObject<HTMLElement | null>, { on = true, draw =
   const transformOrigin = useTransform(() => (out.get() > 0.001 ? "0% 50%" : "100% 50%"));
   if (!active) return undefined;
   return draw ? { scaleX, opacity, transformOrigin } : { y, scale, opacity };
+}
+
+/**
+ * Upr's last move, for a group of things one of which is selected (see
+ * above): `count` things, `open` the selected one, `home` the one selected at
+ * rest. `pick(i, now)` selects `i`; `now`, with no move (its page is off the
+ * screen).
+ */
+export function useUpr(count: number, open: number, pick: (i: number, now: boolean) => void, home = 0) {
+  const stage = useContext(StageContext);
+  const page = usePageProgress();
+  const latest = useRef({ count, open, pick, home });
+  useEffect(() => {
+    latest.current = { count, open, pick, home };
+  });
+  useEffect(() => {
+    if (!stage || !page) return;
+    return stage.hear(page, (said) => {
+      const now = latest.current;
+      if (now.count < 2) return;
+      const i = said === "away" ? now.count - 1 : now.home;
+      if (i !== now.open) now.pick(i, said === "away");
+    });
+  }, [stage, page]);
 }
 
 /** A piece of a page (see above). `data-piece` marks one in the page, for the checks. */
@@ -669,7 +782,20 @@ export function Papers({
   className?: string;
   paperClass?: string | ((open: boolean, i: number) => string);
 }) {
-  const [open, setOpen] = useState(Math.min(first, Math.max(0, papers.length - 1)));
+  const home = Math.min(first, Math.max(0, papers.length - 1));
+  const [open, setOpen] = useState(home);
+  // A pick made while its page is off the screen takes no time.
+  const [instant, setInstant] = useState(false);
+  useUpr(
+    papers.length,
+    open,
+    (i, now) => {
+      setInstant(now);
+      setOpen(i);
+      onOpen?.(i);
+    },
+    home,
+  );
   const rest = (papers.length - 1) * (band + gap);
   return (
     <div
@@ -681,7 +807,7 @@ export function Papers({
       {papers.map((p, i) => {
         const on = i === open;
         return (
-          <PaperBox key={p.key} on={on} band={band} piece={pieces} className={typeof paperClass === "function" ? paperClass(on, i) : paperClass}>
+          <PaperBox key={p.key} on={on} instant={instant} band={band} piece={pieces} className={typeof paperClass === "function" ? paperClass(on, i) : paperClass}>
             {p.render(on)}
             {on ? null : (
               <button
@@ -690,6 +816,7 @@ export function Papers({
                 aria-label={`Open ${p.name}`}
                 onClick={() => {
                   haptic.select();
+                  setInstant(false);
                   setOpen(i);
                   onOpen?.(i);
                 }}
@@ -704,7 +831,21 @@ export function Papers({
 }
 
 /** One paper's box: its height is its share of the stack, on the spring; `piece`: it is a piece of its page too. */
-function PaperBox({ on, band, piece, className, children }: { on: boolean; band: number; piece: boolean; className: string; children: ReactNode }) {
+function PaperBox({
+  on,
+  instant,
+  band,
+  piece,
+  className,
+  children,
+}: {
+  on: boolean;
+  instant: boolean;
+  band: number;
+  piece: boolean;
+  className: string;
+  children: ReactNode;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const moves = usePiece(ref, { on: piece });
   return (
@@ -713,7 +854,7 @@ function PaperBox({ on, band, piece, className, children }: { on: boolean; band:
       role="listitem"
       initial={false}
       animate={{ flexGrow: on ? 1 : 0 }}
-      transition={UNFOLD}
+      transition={instant ? { duration: 0 } : UNFOLD}
       data-open={on}
       data-piece={piece ? "" : undefined}
       className={`relative min-h-0 shrink-0 overflow-hidden ${className}`}
