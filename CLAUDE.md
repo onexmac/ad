@@ -13,9 +13,10 @@
   deploy with the Vercel CLI or a token.
 - Publishing mode: only two, `dummy` or `unison` (Eva lingo; they replaced
   `sim` and the old `launch` mode). Before the first build of a session that works on an app, if
-  Marcos hasn't said, ask him once: dummy or unison? Suggest `dummy` for a new
+  Marcos hasn't said, ask him once, in one go, the mode and the fit: dummy or
+  unison, and vvs or vvt (below)? Suggest `dummy` for a new
   app and `unison` for one already live, more so when the session comes from
-  desktop (`get_session` origin `desktop_app`).
+  desktop (`get_session` origin `desktop_app`); keep the fit an app already has.
   - `dummy` (the Dummy System: the Eva runs on a recorded pilot, the real one
     stays out): every iteration is shown in the chat as Claude artifacts
     (Artifact tool): the app's labs, eva01 and eva02, built from the
@@ -116,7 +117,11 @@
   Island) and **vvt** (tall: no top curve, the frame runs to the screen's top
   and the Dynamic Island shows). Anything near one of the frame's corners
   rounds that corner as the frame's curve drawn inward by its distance from
-  each edge (`useVvvCorner`), never the frame's radius itself.
+  each edge (`useVvvCorner`), never the frame's radius itself. Every app is a
+  vvv, vvs or vvt, and so is its artifact: a page whose document scrolls shows
+  what's behind it in the bounce, white in the Claude app's artifact viewer
+  (Marcos, 7 Dec, Beehive). A page that isn't React lays it with `mountVvv`
+  (`components/vvv/plain.ts`).
 - **flap in** (Eva lingo; Marcos, 1 Dec): words arrive as a station's split-flap
   board shows them. Each character turns through a few others and lands on its
   own, starting once whatever covered its place has moved past it; leaving, each
@@ -203,6 +208,10 @@
   a padded rim, taken back with a negative margin. Check edges and corners in
   3× screenshots, cropped and enlarged, before shipping (playbook, "Layout and
   chrome" and "How Marcos works").
+- **Both ways** (Marcos, 7 Dec: "One interaction has to go both ways when I
+  ask the correction"): a correction to a motion (its speed, its ease, its
+  timing) applies to the way back too, unless he names one direction. Beehive:
+  he asked the explosion faster and eased out, and the assembly had to match.
 - **Zero jerks** (Eva lingo; Marcos, 4 Dec): nothing on screen jumps. A row
   whose status sends it to another section gets one-tap keys (both off is
   undecided), never a dropdown. It stays put for 2 s showing its new state, then shrinks out on a
