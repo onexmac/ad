@@ -158,9 +158,12 @@ export function usePosterWhen(n: NextUp): When {
  * the default state of the screen"): where a page holds things one of which
  * is selected (a sheet's open plate, a stack's unfolded paper), the last one
  * is selected while the page builds, and once the page has landed and every
- * piece has settled, the first one is selected, on the group's own spring
- * (useUpr). A page goes back to its last one only while it is off the screen,
- * so nothing changes under the reader's eyes but that one move.
+ * piece is nearly in, the first one is selected, on the group's own spring
+ * (useUpr). It starts before the build has settled, so the two overlap into
+ * one motion (Marcos, 7 Dec: "a little sooner, some overlap with the upr
+ * motion so it looks like a seamless interaction"). A page goes back to its
+ * last one only while it is off the screen, so nothing changes under the
+ * reader's eyes but that one move.
  *
  * A hairline is drawn, not moved: from its right end as it comes, taken up
  * toward its left one as it goes.
@@ -200,8 +203,8 @@ const CLEAR_STEP = 0.07;
 const CLEAR_FIRST = 0.02;
 /** A page is at rest within this of either end of its travel. */
 const REST = 0.002;
-/** A piece within this of its place, and moving less than ten times it a second, has settled (upr's last move waits for it). */
-const SETTLED = 0.012;
+/** Upr's last move starts once every piece is this far into its entrance: as the last ones arrive, before they settle. */
+const NEAR = 0.9;
 /** Edges this close (px) stand in line. */
 const IN_LINE = 8;
 /** The clock: a page's pieces come over about BUILD_MS, a step of IN_STEP at most between two; they go faster. */
@@ -220,15 +223,15 @@ type Piece = {
   place: (there: boolean, now?: boolean) => void;
   /** Leave upward, or come back from there. */
   clear: (gone: boolean, now?: boolean) => void;
-  /** It stands where it was sent, its springs at rest. */
-  resting: () => boolean;
+  /** It is far enough into its entrance for upr's last move to start. */
+  near: () => boolean;
   /** Its board's: its turns (the share of its page's arrival it may come at, and of its leaving it goes at), and where it has been sent. */
   at: number;
   off: number;
   there: boolean;
   gone: boolean;
 };
-/** What a page's stage says to those listening (upr): the page is off the screen, or it has built itself whole and settled. */
+/** What a page's stage says to those listening (upr): the page is off the screen, or it has landed and built itself all but whole. */
 type Upr = "away" | "whole";
 type Ear = (said: Upr) => void;
 type Stage = { add: (piece: Piece) => () => void; hear: (page: MotionValue<number>, ear: Ear) => () => void };
@@ -322,7 +325,7 @@ type Board = {
   free: number;
   timer: ReturnType<typeof setTimeout> | undefined;
   stop: () => void;
-  /** Upr: its page is off the screen; it has been since it last built whole (so the next build ends on its first thing); it is waiting for its pieces to settle. */
+  /** Upr: its page is off the screen; it has been since it last built whole (so the next build ends on its first thing); it is waiting for its pieces to come in. */
   away: boolean;
   armed: boolean;
   waiting: boolean;
@@ -342,7 +345,7 @@ function aware(board: Board, run: Run) {
   tell(run, board.page, "away");
 }
 
-/** Upr's end: a page that has been off the screen has landed, every piece of it is in place and at rest. Said once. */
+/** Upr's end: a page that has been off the screen has landed and every piece of it is nearly in. Said once. */
 function ripe(board: Board, run: Run) {
   if (!board.armed || board.waiting || !run.live) return;
   board.waiting = true;
@@ -352,7 +355,7 @@ function ripe(board: Board, run: Run) {
       board.waiting = false;
       return;
     }
-    if (!board.coming.every((piece) => piece.resting())) {
+    if (!board.coming.every((piece) => piece.near())) {
       requestAnimationFrame(check);
       return;
     }
@@ -633,9 +636,10 @@ const faded = (v: number) => Math.max(0, Math.min(1, v / FADE));
  * A piece with an entrance of its own (a rail's ring rolling in): it takes its
  * turn as any piece, and `place` hears where the stage sends it (`now`: with
  * no move). It does not rise, it only fades in on its turn, and it leaves as
- * any piece does. Its page is not whole while `busy` says its entrance plays.
+ * any piece does. Upr's last move waits until `near` says its entrance is far
+ * enough along.
  */
-export type OwnEntrance = { place: (there: boolean, now: boolean) => void; busy: () => boolean };
+export type OwnEntrance = { place: (there: boolean, now: boolean) => void; near: () => boolean };
 
 /**
  * A piece's moves: what to spread on the motion element `ref` is on (nothing
@@ -679,13 +683,8 @@ export function usePiece(
         wantOut.set(gone ? 1 : 0);
         if (now) out.jump(gone ? 1 : 0);
       },
-      // Settled as the eye sees it: within a hair of its place and all but still (the spring's own rest comes later, unseen).
-      resting: () =>
-        Math.abs(inn.get() - wantIn.get()) < SETTLED &&
-        Math.abs(out.get() - wantOut.get()) < SETTLED &&
-        Math.abs(inn.getVelocity()) < SETTLED * 10 &&
-        Math.abs(out.getVelocity()) < SETTLED * 10 &&
-        !mine.current?.busy(),
+      // Sent in, not out, and most of the way: its pop and settle still to come.
+      near: () => wantIn.get() === 1 && wantOut.get() === 0 && inn.get() >= NEAR && (mine.current?.near() ?? true),
       at: BUILD_FROM,
       off: CLEAR_TO,
       there: false,
