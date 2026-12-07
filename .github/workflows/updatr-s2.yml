@@ -1,0 +1,40 @@
+name: Updatr · s2 collector
+
+# The s2 engine's collector (scripts/updatr/s2/collect.mjs). Every four hours,
+# off the hour: reads the news feeds of data/updatr/s2.json and keeps the
+# stories the rules would consider in the portal's store
+# (app/(updatr)/kit/updatr/s2, on Redis), so the day's edition has every story
+# the feeds showed since its last run, even from a feed that only lists its
+# last few. No model, no packages, no secret: the store lets in only this
+# repository's runs on main, by the token GitHub signs for them.
+# GitHub only runs schedules from the default branch's copy of this file.
+on:
+  schedule:
+    - cron: "41 */4 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: updatr-s2
+  cancel-in-progress: true
+
+# id-token: lets the run ask GitHub for that signed token (scripts/updatr/s2/store.mjs).
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts/updatr/s2
+            data/updatr
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - run: node scripts/updatr/s2/collect.mjs

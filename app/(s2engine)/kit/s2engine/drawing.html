@@ -1,0 +1,182 @@
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="g-datum" viewBox="0 0 16 16"><path d="M3 4.5h10L8 12.5z" fill="currentColor"/></symbol>
+  <symbol id="g-dia" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5"/><path d="M2.5 13.5l11-11"/></symbol>
+  <symbol id="g-pos" viewBox="0 0 16 16"><circle cx="8" cy="8" r="4"/><path d="M8 1.5v13M1.5 8h13"/></symbol>
+  <symbol id="g-flat" viewBox="0 0 16 16"><path d="M5.5 4h9l-4 8h-9z"/></symbol>
+  <symbol id="g-perp" viewBox="0 0 16 16"><path d="M8 2.5v10M2 12.5h12"/></symbol>
+  <symbol id="g-prof" viewBox="0 0 16 16"><path d="M2 11.5a6 6 0 0 1 12 0z"/></symbol>
+  <symbol id="g-slope" viewBox="0 0 16 16"><path d="M2 12h12L2 5z"/></symbol>
+  <symbol id="g-conc" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="2.6"/></symbol>
+  <symbol id="g-cyc" viewBox="0 0 16 16"><path d="M13.2 6.2A5.6 5.6 0 0 0 3 5.2M2.8 9.8A5.6 5.6 0 0 0 13 10.8"/><path d="M3 2.4v2.8h2.8M13 13.6v-2.8h-2.8"/></symbol>
+  <symbol id="g-par" viewBox="0 0 16 16"><path d="M4.5 13.5l4-11M8.5 13.5l4-11"/></symbol>
+  <symbol id="g-run" viewBox="0 0 16 16"><path d="M3 13L13 3M7.5 3H13v5.5"/></symbol>
+  <symbol id="g-circ" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/></symbol>
+  <symbol id="g-ang" viewBox="0 0 16 16"><path d="M2 13h12M2 13l10-9"/></symbol>
+  <symbol id="g-box" viewBox="0 0 12 12"><rect x="1.5" y="1.5" width="9" height="9"/><path d="M1.5 10.5l9-9"/></symbol>
+  <symbol id="g-coin" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M10 6.2c-.4-.8-1.2-1.2-2-1.2-1.2 0-2 .6-2 1.5 0 2 4 1 4 3 0 .9-.9 1.5-2 1.5-.9 0-1.7-.4-2.1-1.2M8 3.8v8.4"/></symbol>
+</svg>
+
+<header class="band"><div class="wrap head">
+  <div class="mark">
+    <svg class="vec" id="vec" viewBox="0 0 120 120" aria-hidden="true"></svg>
+    <div>
+      <p class="cap">S2 ENGINE</p>
+      <p class="lede">Rules pick Updatr's news. A model only words the picks, inside a $10 month.</p>
+    </div>
+  </div>
+  <dl class="tb">
+    <div><dt>DWG</dt><dd>S2-ENGINE</dd></div>
+    <div><dt>APP</dt><dd>UPDATR 1.9.3</dd></div>
+    <div><dt>REV</dt><dd><button type="button" class="ver" data-ver aria-label="Version {{VERSION}}: list of changes">v{{VERSION}}</button></dd></div>
+    <div><dt>DATE</dt><dd>07-DEC-2026</dd></div>
+    <div><dt>CODE</dt><dd>1 223 L + 94 L rules</dd></div>
+    <div><dt>STATUS · 7 DEC</dt><dd class="red"><i class="led" aria-hidden="true"></i>NO API CREDIT</dd></div>
+  </dl>
+</div></header>
+
+<main class="band" style="padding-top:8px"><div class="wrap cols" id="cols">
+<div class="col">
+
+<!-- SHEET 01 -->
+<section class="sheet">
+  <h2 class="lab">SHT 01 — SYSTEM <span>DATUMS A–I</span></h2>
+  <p class="intro">The route a story takes. Each station's last cell names the datums it reads from. Tap a datum to send a story from there.</p>
+  <div class="route" id="route">
+    <svg class="over" id="over" aria-hidden="true"></svg>
+
+    <div class="st" data-k="A"><button type="button" class="dat" aria-label="Send a story from A">A</button>
+      <div class="fcf"><span class="g"><svg class="gl"><use href="#g-dia"/></svg></span><b>FEEDS</b><span>WEB</span><span class="ref">—</span></div>
+      <p class="det">Xbox Wire · PS Blog → <b>Sources</b><br>PC Gamer · GamesRadar+ · VGC · Gematsu · GameSpot → <b>Random</b><br>Steam news × 5 followed games → <b>Watched</b></p>
+      <div class="br"><div class="fcf d"><b>OFF</b><span class="w">IGN · Eurogamer · RPS · Verge · Polygon</span><span class="ref">403</span></div></div>
+    </div>
+
+    <div class="st" data-k="B"><button type="button" class="dat" aria-label="Send a story from B">B</button>
+      <div class="fcf"><span class="g spin"><svg class="gl"><use href="#g-cyc"/></svg></span><b>COLLECT</b><span>GITHUB</span><span class="ref">A</span></div>
+      <p class="det">cron 41 */4 · sparse checkout · no packages<br>gates 01–04 → keep · text clipped to 900</p>
+    </div>
+
+    <div class="st" data-k="C"><button type="button" class="dat" aria-label="Send a story from C">C</button>
+      <div class="fcf"><span class="g"><svg class="gl"><use href="#g-perp"/></svg></span><b>GATE</b><span>VERCEL</span><span class="ref">B</span></div>
+      <p class="det"><b>/kit/updatr/s2</b> · GitHub OIDC token<br>repo onexmac/ad · ref main · 30 calls/min</p>
+    </div>
+
+    <div class="st" data-k="D"><button type="button" class="dat" aria-label="Send a story from D">D</button>
+      <div class="fcf"><span class="g"><svg class="gl"><use href="#g-flat"/></svg></span><b>STORE</b><span>REDIS</span><span class="ref">C</span></div>
+      <p class="det">stories by day · 10 d · ledger · run log → SHT 04</p>
+    </div>
+
+    <div class="st" data-k="E"><button type="button" class="dat" aria-label="Send a story from E">E</button>
+      <div class="fcf"><span class="g"><svg class="gl"><use href="#g-pos"/></svg></span><b>PICK</b><span>GITHUB</span><span class="ref">D A I</span></div>
+      <p class="det">daily 07:23 CR · stored 10 d ∪ feeds read now<br>13 gates → SHT 03 · caps by your mix</p>
+    </div>
+
+    <div class="st r" data-k="F"><button type="button" class="dat" aria-label="Send a story from F">F</button>
+      <div class="fcf r"><span class="g"><svg class="gl"><use href="#g-prof"/></svg></span><b>WRITE</b><span>MODEL</span><span class="ref">E</span></div>
+      <p class="det">one call · effort low · structured output<br>keep:false = not news, left out</p>
+      <div class="br r"><div class="chain"><div class="fcf r"><span class="g"><svg class="gl"><use href="#g-coin"/></svg></span><span class="m">+0.40 ≤ CAP</span></div><i class="wire r" id="zap"></i><span class="pill r">MODEL</span></div></div>
+      <div class="br r"><div class="fcf r"><span class="g"><svg class="gl"><use href="#g-ang"/></svg></span><b>MON</b><span class="w">audit · +1.50 · runs first</span></div></div>
+      <div class="br"><div class="fcf d"><b>ELSE</b><span class="w">the feeds' own lines</span></div></div>
+    </div>
+
+    <div class="st" data-k="G"><button type="button" class="dat" aria-label="Send a story from G">G</button>
+      <div class="fcf"><span class="g"><svg class="gl"><use href="#g-par"/></svg></span><b>EDITION</b><span>GITHUB</span><span class="ref">F</span></div>
+      <p class="det">Brief.parse → merge W## → trailers<br>(game channels · 12 studios ≤ 3/wk) → photos<br>→ cover → W##.json → commit main</p>
+    </div>
+
+    <div class="st" data-k="H"><button type="button" class="dat" aria-label="Send a story from H">H</button>
+      <div class="fcf"><span class="g"><svg class="gl"><use href="#g-run"/></svg></span><b>MAGI0S</b><span>VERCEL</span><span class="ref">G</span></div>
+      <p class="det">deploys on the push · /kit/updatr</p>
+    </div>
+
+    <div class="st" data-k="I"><button type="button" class="dat" aria-label="Send a story from I">I</button>
+      <div class="fcf"><span class="g"><svg class="gl"><use href="#g-circ"/></svg></span><b>TASTE</b><span>REDIS</span><span class="ref">H</span></div>
+      <p class="det">mix 30:50:20 · likes · follows · opens<br>/kit/updatr/sync/taste → back to E</p>
+    </div>
+  </div>
+  <div class="legend"><span><i class="ds"></i>A → E read again</span><span><i></i>I → E mix and taste</span><span><i class="rd"></i>spends money</span></div>
+</section>
+
+<!-- SHEET 02 -->
+<section class="sheet">
+  <h2 class="lab">SHT 02 — LIBRARIES <span>scripts/updatr/s2</span></h2>
+  <p class="intro">Who imports whom: a row uses the column.</p>
+  <div class="dsm-wrap"><table class="dsm" id="dsm"></table></div>
+  <p class="key">⊠ imports · ▨ itself · the column glyphs are the frames' below</p>
+
+  <h3 class="sub">MODULES</h3>
+  <div class="mods" id="mods"></div>
+
+  <h3 class="sub">AROUND S2</h3>
+  <div class="around" id="around"></div>
+</section>
+
+</div>
+<div class="col">
+
+<!-- SHEET 03 -->
+<section class="sheet">
+  <h2 class="lab">SHT 03 — LOGIC <span>rules.mjs · pick()</span></h2>
+  <p class="intro">Thirteen gates, each with its tolerance. The counts are the collector's run on main, 7 Dec; twins and told are from the daily run.</p>
+  <div id="gates"></div>
+  <p class="fn">J = the title words two stories share ÷ all their title words (Jaccard). Stop words left out.</p>
+
+  <h3 class="sub">POINTS</h3>
+  <div class="pts" id="pts"></div>
+  <p class="fn">Rank inside a part: points, then the studio's own post, then a picture, then the newest.</p>
+
+  <h3 class="sub">STATUS · IMPORTANCE</h3>
+  <p class="tab">date in the title, or in a sentence with a <b>when</b> word<br>
+  when &gt; today ............... <b>UPCOMING</b><br>
+  when ≤ today, update or not a game · <b>LIVE</b><br>
+  when ≤ today ............... <b>OUT</b><br>
+  no date: announce · reveal · trailer → <b>UPCOMING</b><br>
+  importance <b>3</b> ≤ 7 d away or ≥ 7 pts · <b>2</b> ≥ 4 · <b>1</b></p>
+
+  <h3 class="sub">CAP = round(perRun × mix ÷ at)</h3>
+  <div id="caps"></div>
+
+  <h3 class="sub">SCREEN · screen.mjs</h3>
+  <div id="screen"></div>
+</section>
+
+<!-- SHEET 04 -->
+<section class="sheet">
+  <h2 class="lab">SHT 04 — LEDGER <span>store.mjs · route.ts</span></h2>
+  <div class="till">
+    <svg class="ring" id="ring" viewBox="0 0 170 170" role="img" aria-label="Estimated month at 54% of the cap"></svg>
+    <pre class="rcpt" id="rcpt"></pre>
+  </div>
+
+  <h3 class="sub">REDIS · updatr:s2:</h3>
+  <div class="keys">
+    <div class="fcf"><span class="g"><svg class="gl"><use href="#g-flat"/></svg></span><span class="m w">cand:YYYY-MM-DD</span><span class="ref">HASH · 10 D</span></div>
+    <div class="fcf r"><span class="g"><svg class="gl"><use href="#g-coin"/></svg></span><span class="m w">spend:YYYY-MM</span><span class="ref">FLOAT · MONTH</span></div>
+    <div class="fcf"><span class="g"><svg class="gl"><use href="#g-flat"/></svg></span><span class="m w">log</span><span class="ref">LIST · 60</span></div>
+  </div>
+
+  <h3 class="sub">GATES BEFORE A CALL</h3>
+  <div class="keys">
+    <div class="fcf r"><span class="g"><svg class="gl"><use href="#g-prof"/></svg></span><b>WRITER</b><span class="m w">spent + 0.40 ≤ cap</span></div>
+    <div class="fcf r"><span class="g"><svg class="gl"><use href="#g-ang"/></svg></span><b>AUDIT</b><span class="m w">spent + 1.50 ≤ cap · Mon</span></div>
+    <div class="fcf r"><span class="g"><svg class="gl"><use href="#g-perp"/></svg></span><b>CAP</b><span class="m w">10.00 · UPDATR_S2_CAP up to 20</span></div>
+    <div class="fcf d"><b>ELSE</b><span class="m w">no key · no ledger · at cap · failed → the feeds' own lines</span></div>
+  </div>
+
+  <h3 class="sub">7 DEC</h3>
+  <div class="keys"><div class="fcf d now"><b><i class="led" aria-hidden="true"></i>CREDIT</b><span class="w">The API key's credit is used up: the writer falls back and the audit is skipped until it is topped up.</span></div></div>
+</section>
+
+</div>
+</div></main>
+
+<section class="band notes-band"><div class="wrap">
+  <h3 class="sub" style="margin-top:0">NOTES</h3>
+  <ol class="notes">
+    <li>Rules pick every story. The model only words the picks, and may call one not news.</li>
+    <li>The rules live in data/updatr/s2.json. Change them there, not in a prompt.</li>
+    <li>A feed that refuses automated readers stays off. Never worked around.</li>
+    <li>Every call is priced from its usage and charged before the next one starts.</li>
+    <li>At the cap, or on any failure, stories keep their feeds' own lines. An edition always ships.</li>
+    <li>Only this repository's runs on main reach the store (GitHub OIDC).</li>
+  </ol>
+</div></section>

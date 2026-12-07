@@ -2,7 +2,8 @@
 /**
  * Updatr: makes (or updates) the week's edition and hands it to the app.
  *
- *   node scripts/updatr/edition.mjs                 research and update this week's edition
+ *   node scripts/updatr/edition.mjs                 update this week's edition by the s2 engine's rules
+ *   node scripts/updatr/edition.mjs --audit         the same, with the weekly audit's research on top
  *   node scripts/updatr/edition.mjs --from b.json   use a brief written elsewhere (same shape as the model's)
  *   node scripts/updatr/edition.mjs --manifest      only rebuild the list the app loads
  *
@@ -11,7 +12,14 @@
  * --no-channels (leave the channels' trailers as the edition has them),
  * --no-cover (leave the cover as the edition has it).
  *
- * Steps: the brief (the model, or --from) → tidy → merge into the week's
+ * The brief is the s2 engine's (scripts/updatr/s2/): stories read from news
+ * feeds and chosen by rule (data/updatr/s2.json), put into words by a model
+ * within a monthly cap, or in the feeds' own lines past it. Once a week the
+ * audit (scripts/updatr/generate.mjs, a web search) adds what feeds can't:
+ * the followed games' news s2 missed, the posters, Film, Books and TV. Film
+ * and TV trailers come from the studios' channels by s2's rules (s2/screen.mjs).
+ *
+ * Steps: the brief (s2 and the audit, or --from) → tidy → merge into the week's
  * file (same id: the story moved on, replace it; new id: add it) → the
  * channels' trailers, each once (scripts/updatr/channels.mjs) → photos
  * → the cover's clip, once an issue (scripts/updatr/cover.mjs)
@@ -26,17 +34,22 @@ import { fileURLToPath } from "node:url";
 import { Brief, Edition, FRANCHISES, store, tidy } from "./schema.mjs";
 import { shareImage } from "../noticss/shots.mjs";
 import { checkVideo, parseYouTube } from "./video.mjs";
-import { CHANNELS, channelTrailers, isReel } from "./channels.mjs";
+import { CHANNELS, TRAILERS, channelTrailers, isReel } from "./channels.mjs";
 import { readerTaste } from "./reader.mjs";
 import { hasCover, makeCover, pruneCovers } from "./cover.mjs";
+import { RULES, s2Brief } from "./s2/index.mjs";
+import { capOf, costOf, openStore } from "./s2/store.mjs";
+import { isScreen, sameFilm, screenTrailers } from "./s2/screen.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const DATA = path.join(ROOT, "data/updatr");
 const LATEST = path.join(ROOT, "public/kit/updatr/latest.json");
 /** How many weekly editions the app carries. */
 const KEEP = 12;
-/** How many suggestions a week keeps (newest first): enough for seven tenths of an issue (SUGGESTED_SHARE, lib/updatr/taste.ts). The channels' trailers are counted apart (channels.mjs). */
+/** How many suggestions a week keeps (newest first): enough for Sources' share of an issue (half, by default: lib/updatr/syncState.ts, DEFAULT_MIX). The channels' trailers are counted apart (channels.mjs). */
 const POOL = 40;
+/** How many of Random's a week keeps (newest first): from any top source, on the reader's topics (lib/updatr/mix.ts). */
+const RANDOM_POOL = 24;
 
 const arg = (name) => {
   const i = process.argv.indexOf(`--${name}`);
@@ -223,6 +236,44 @@ function merge(old, fresh, cap = Infinity) {
   return [...merged, ...old.filter((e) => !ids.has(e.id))].slice(0, cap);
 }
 
+/**
+ * The weekly audit: the model's research, smaller (generate.mjs, audit), when
+ * the month's ledger has room for it. Each call's cost goes on the ledger as
+ * it comes. Any reason not to run, or a failure, and the day is s2's alone.
+ */
+async function runAudit(ctx) {
+  if (!process.env.ANTHROPIC_API_KEY && !process.env.ANTHROPIC_AUTH_TOKEN) {
+    console.log("audit: no ANTHROPIC_API_KEY, skipped");
+    return null;
+  }
+  const store = await openStore();
+  if (store.kind === "none") {
+    console.log("audit: no ledger to count against, skipped");
+    return null;
+  }
+  const cap = capOf(RULES);
+  const { generate, AUDIT_BUDGET } = await import("./generate.mjs");
+  try {
+    const spent = await store.spent();
+    if (spent + AUDIT_BUDGET > cap) {
+      console.log(`audit: month at $${spent.toFixed(2)} of $${cap}, skipped`);
+      return null;
+    }
+    let cost = 0;
+    const charge = async (message) => {
+      const c = costOf(message.model, message.usage);
+      cost += c;
+      await store.charge(c, "audit").catch(() => {});
+    };
+    const brief = await generate({ ...ctx, audit: true, charge });
+    console.log(`audit: ${brief.items.length} stories, ${brief.next.length} posters; $${cost.toFixed(3)}`);
+    return brief;
+  } catch (err) {
+    console.warn(`audit: failed (${err instanceof Error ? err.message : err}); s2 alone today`);
+    return null;
+  }
+}
+
 async function main() {
   if (flag("manifest")) return writeManifest();
 
@@ -248,27 +299,29 @@ async function main() {
     .map((e) => ({ id: e.id, title: e.title, url: e.url }));
 
   let brief;
+  let s2 = null;
+  let taste = null;
+  let audited = false;
   const from = arg("from");
   if (from) {
     const raw = JSON.parse(await fs.readFile(path.resolve(from), "utf8"));
     // Briefs written before these fields existed.
     raw.pictures ??= [];
     raw.next ??= [];
+    raw.random ??= [];
     for (const n of raw.next) n.also ??= [];
-    for (const e of [...raw.items, ...raw.suggestions]) {
+    for (const e of [...raw.items, ...raw.suggestions, ...raw.random]) {
       e.also ??= [];
       e.video ??= null;
     }
     brief = Brief.parse(raw);
   } else {
-    if (!process.env.ANTHROPIC_API_KEY && !process.env.ANTHROPIC_AUTH_TOKEN) {
-      console.log("No ANTHROPIC_API_KEY: the editions already published stay as they are.");
-      return;
-    }
-    const { generate } = await import("./generate.mjs");
     // First thing: the run's token is only good for a few minutes.
-    const taste = await readerTaste(before.map((e) => e.raw));
-    brief = await generate({ date, label, days, known, bare, taste });
+    taste = await readerTaste(before.map((e) => e.raw));
+    const audit = flag("audit") ? await runAudit({ date, label, days, known, bare, taste }) : null;
+    audited = !!audit;
+    s2 = await s2Brief({ date, days, current, previous, taste, extraSeen: audit?.items ?? [] });
+    brief = Brief.parse(audit ? { ...s2.brief, items: [...audit.items, ...s2.brief.items], pictures: audit.pictures, next: audit.next } : s2.brief);
   }
 
   const { brief: clean, problems } = tidy(brief);
@@ -284,17 +337,32 @@ async function main() {
   const withPages = (list) => list.map((e) => (!e.image && morePages.has(e.id) ? { ...e, also: [...(e.also ?? []), ...morePages.get(e.id)] } : e));
   const items = withPages(merge(current?.items ?? [], withOld(clean.items).map(store)));
   const itemIds = new Set(items.map((e) => e.id));
-  // The new content is the research's stories, from the reader's sources only, and, counted apart, the channels' trailers.
+  // The new content is the research's stories, from the reader's sources only;
+  // Random's, from any top source on the reader's topics (lib/updatr/mix.ts);
+  // and, counted apart, the channels' trailers.
   const pool = current?.suggestions ?? [];
-  const stories = withPages(merge(pool.filter((e) => !isReel(e)), withOld(clean.suggestions).map(store), POOL).filter((e) => !itemIds.has(e.id)));
-  const checked = await attachVideos([...items, ...stories]);
-  const ours = checked.slice(items.length).filter(fromSources);
+  const stories = withPages(merge(pool.filter((e) => !isReel(e) && !e.random), withOld(clean.suggestions).map(store), POOL).filter((e) => !itemIds.has(e.id)));
+  const storyIds = new Set(stories.map((e) => e.id));
+  const randoms = withPages(
+    merge(
+      pool.filter((e) => e.random),
+      withOld(clean.random).map(store),
+      RANDOM_POOL,
+    ).filter((e) => !itemIds.has(e.id) && !storyIds.has(e.id)),
+  );
+  const checked = await attachVideos([...items, ...stories, ...randoms]);
+  const fresh = checked.slice(items.length, items.length + stories.length);
+  const ours = fresh.filter(fromSources);
   if (ours.length < stories.length) {
-    const off = checked.slice(items.length).filter((e) => !fromSources(e));
+    const off = fresh.filter((e) => !fromSources(e));
     console.log(`sources: ${ours.length} of ${stories.length} new stories are from the reader's sources; dropped ${off.map((e) => hostOf(e.url ?? "") || "no page").join(", ")}`);
   }
-  const told = [...checked.slice(0, items.length), ...ours];
-  const kept = pool.filter(isReel);
+  const theirs = checked.slice(items.length + stories.length);
+  if (theirs.length) console.log(`random: ${theirs.length} stories from any top source on the reader's topics`);
+  const told = [...checked.slice(0, items.length), ...ours, ...theirs];
+  // The channels' game trailers, and the screen's (film and TV, s2/screen.mjs), each kept apart.
+  const kept = pool.filter((e) => isReel(e) && !isScreen(e));
+  const keptScreen = pool.filter(isScreen);
   // A trailer a story already carries (this week's or last week's) is not added again.
   const shown = [...told, ...(previous?.items ?? []), ...(previous?.suggestions ?? [])];
   let reels = kept;
@@ -305,6 +373,18 @@ async function main() {
       console.warn(`channels: skipped (${err instanceof Error ? err.message : err})`);
     }
   }
+  let screen = keptScreen;
+  if (!flag("no-channels")) {
+    try {
+      screen = await screenTrailers({ rules: RULES, date, days, kept: keptScreen, taste });
+    } catch (err) {
+      console.warn(`screen: skipped (${err instanceof Error ? err.message : err})`);
+    }
+  }
+  // A film's trailer a games channel also carries is the screen's, shown once.
+  reels = reels.filter((g) => !screen.some((f) => f.video?.id === g.video?.id || sameFilm(f.title, g.title)));
+  // The Trailers pages show TRAILERS at most (lib/updatr/issue.ts): the screen's take their places first, newest first throughout.
+  reels = [...screen, ...reels.slice(0, Math.max(0, TRAILERS - screen.length))].sort((a, b) => (b.date ?? "").localeCompare(a.date ?? "") || a.id.localeCompare(b.id));
   const shot = await attachShots([...told, ...reels]);
   const next = await nextUp(clean.next, current?.next ?? previous?.next ?? [], shot);
 
@@ -332,9 +412,10 @@ async function main() {
   }
   if (edition.cover && !hasCover(edition)) delete edition.cover;
   await fs.writeFile(path.join(DATA, file), JSON.stringify(edition, null, 2) + "\n");
+  if (s2) await s2.store.log({ ...s2.run, audit: audited, file, items: edition.items.length, suggestions: edition.suggestions.length }).catch(() => {});
   console.log(
     `wrote ${file}: Nº${week}, ${edition.items.length} entries (${clean.items.length} new or updated), ` +
-      `${edition.suggestions.length} suggestions (${edition.suggestions.filter(isReel).length} of them the channels' trailers)`,
+      `${edition.suggestions.length} suggestions (${edition.suggestions.filter(isReel).length} of them the channels' trailers, ${edition.suggestions.filter((e) => e.random).length} Random's)`,
   );
   await writeManifest();
 }

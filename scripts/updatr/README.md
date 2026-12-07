@@ -7,7 +7,7 @@ releases instead of storylines.
 
 | Step | File | What it does |
 |---|---|---|
-| Brief | `generate.mjs` | Researches the followed franchises with web search, then writes the brief as structured output: 6–14 entries for the week and 8–14 suggestions: plain video games news beyond the list, about as many as the entries. Default model `claude-opus-5-5`; the repository variable `UPDATR_MODEL` changes it. |
+| Brief | `s2/` | The s2 engine (below): stories read from news feeds and chosen by rule, put into words by a model within a monthly cap. Mondays, the weekly audit (`generate.mjs --audit` mode) adds its web-search research on top: the followed games' news the feeds missed, each game's next season (the posters), Film, Books and TV. |
 | Tidy | `schema.mjs` | Unique, slugged ids; importance 1–3; no suggestion repeating an entry. An entry keeps its id across days and weeks, which is how a followed release is found again. Release dates only when a source gives them. |
 | Merge | `edition.mjs` | Same id: the story moved on, replace it (keeping its photo). New id: add it. Suggestions keep the newest 28. |
 | Trailers | `channels.mjs` | The week's trailers from the YouTube channels in `data/updatr/channels.json` (IGN, Xbox, Nintendo, PlayStation, GameTrailers, Indie Games Hub), read from each channel's public feed (no key, no model). The same trailer on several channels is told by its title without the channel's dressing and shown once; whose upload shows goes in turns (the channel the week has shown least, a draw between equals), so no channel is favoured. A trailer on one channel only needs 100,000 views (a smaller channel's own `bar`: 10,000 for the last two); one a story already carries is not added. To add a channel, add its id and name to that file. They are kept with the suggestions, marked `reel` (ids `trl-…`), ten a week at most and counted apart from the 28; the app shows them on the Trailers pages only, outside the two halves. |
@@ -16,13 +16,40 @@ releases instead of storylines.
 | Cover | `cover.mjs` | The issue's cover clip, made once an issue with ffmpeg (no model): a few seconds of a followed game's newest trailer on its Steam store page (`steam` in `data/updatr/franchises.json`), slowed and swung forth and back like a pendulum, tall, in black and white, about 1 MB. The stretch is one with no cut in it, lit and moving steadily; the entry the trailer is of leads the issue. Written to `public/kit/updatr/covers/<year>-W<week>.mp4` and `.jpg` and named in the edition as `cover`. YouTube is not a source: it refuses a server. An issue without one shows the cover story's picture. |
 | Write | `edition.mjs` | `data/updatr/<year>-W<week>.json`, checked against the schema; the manifest `data/updatr/index.ts` (the newest 12); and `public/kit/updatr/latest.json`, which the app fetches when the reader pulls past the bottom of the issue. |
 
+## The s2 engine
+
+Rules carry the routine; a model only writes. Everything lives in GitHub
+(the workflows), Vercel (the store's route) and Redis (the store).
+
+| Piece | File | What it does |
+|---|---|---|
+| Rules | `data/updatr/s2.json` | The feeds and which part of the mix each feeds; the followed games (Steam app ids, title patterns); what is never chosen (deals, guides, reviews, lists, business, hardware, film and TV); the signals a story earns points for; kinds; how many stories a run takes per part, scaled by the reader's mix; the month's cap. Edit these, not prompts. A feed that turns automated readers away is marked `off`, never read another way. |
+| Feeds | `s2/feeds.mjs` | RSS, Atom and Steam's news for the followed games, read with plain fetch, no packages: every story as one candidate (key, page, title, its first words, picture, video, date). |
+| Collector | `s2/collect.mjs` | Every four hours (`.github/workflows/updatr-s2.yml`): reads the feeds and keeps what the rules would consider, so a feed that lists only its last few loses none between runs. |
+| Store | `s2/store.mjs`, `app/(updatr)/kit/updatr/s2/route.ts` | Redis behind the portal's route: the collected stories (a hash a day, ten days), the month's spend (the ledger) and a run log. Only this repository's runs on `main` get in, by the token GitHub signs for them. `UPDATR_S2_LOCAL=<folder>` keeps it in a folder instead. |
+| Pick | `s2/rules.mjs` | Classify (a story naming a followed game is Watched's), drop, dedupe (same page, or titles sharing half their words: the others' pages become `also`), skip what the issue already tells, rank by points, cap each part by the reader's mix. Random takes only stories on the reader's top topics, two at most per outlet. |
+| Write | `s2/write.mjs` | One call at low effort: each chosen story's title, dek and body in the magazine's words, from its source text only; it may say a story is not news. Model: the repository variable `UPDATR_S2_MODEL`, else the default in the file. Without a key, past the cap, or on any failure: the feeds' own lines. |
+| Screen | `s2/screen.mjs` | Film and TV trailers from the studios' and streamers' own YouTube channels (`screen` in the rules): one the reader is waiting for (the rules' `watching`, or a film or show they liked or follow in the app) always; a big one (250,000 views) on what they like (sci-fi, anime, superheroes, game adaptations, action) after it; one they turned down never. Three a week at most, shown with the channels' trailers on the Trailers pages, ahead of them. No model. |
+| Brief | `s2/index.mjs` | Watched's picks become the items, Sources' the suggestions, Random's the random, in the research's brief shape; the rest of the pipeline (above) is unchanged. |
+
+**Cost.** Every model call is priced from its usage (`s2/store.mjs`,
+`costOf`) and added to the month's ledger before the next one. The writer
+won't start unless the month has $0.40 left, the audit $1.50: past the cap
+(`cap.month` in the rules, $10; the repository variable `UPDATR_S2_CAP`
+overrides it) the day is s2's alone, in the feeds' own words. A usual month:
+the writer about $0.10 a day, the audit about $0.60 a week, about $5 in all.
+Noticss uses the same key and is not on this ledger: the Console's spend
+limit is the guard over both.
+
 What the reader follows is `data/updatr/franchises.json` (shared with the app;
 `radar` is for suggestions beyond the list).
 
 Run by hand:
 
 ```bash
-node scripts/updatr/edition.mjs                      # needs ANTHROPIC_API_KEY
+node scripts/updatr/edition.mjs                      # s2; the writer needs ANTHROPIC_API_KEY, else the feeds' own lines
+node scripts/updatr/edition.mjs --audit              # with the weekly audit's research (needs the key)
+node scripts/updatr/s2/collect.mjs --dry             # read the feeds and say what the rules would keep
 node scripts/updatr/edition.mjs --from brief.json    # a brief written elsewhere, same shape
 node scripts/updatr/edition.mjs --manifest           # rebuild the manifest and latest.json only
 node scripts/updatr/channels.mjs --days 7            # what the channels would add, without writing
@@ -34,9 +61,14 @@ Without `ANTHROPIC_API_KEY` the scheduled run changes nothing. The key is the
 repository's Actions secret, the same one Noticss uses.
 
 On the reader's device (no accounts yet): follows (`lib/updatr/watch.ts`),
-likes and the taste model (`lib/updatr/taste.ts`), which picks seven tenths of
-what the issue shows from the suggestion pool and earlier weeks (30:70: what
-the reader follows, and new games news, only from the reader's sources in
-`data/updatr/channels.json`). The model learns from verdicts, follows and the
-telemetry (`lib/updatr/telemetry.ts`: stories opened, and the share of each
-taken in), weighed 30 : 20 : 20; the daily research reads the same.
+likes and the taste model (`lib/updatr/taste.ts`), which picks what the issue
+shows beyond the followed games from the suggestion pool and earlier weeks.
+The algorithm's mix (`lib/updatr/mix.ts`, its slider after Watching) splits
+the issue in points of a hundred: Watched (what the reader follows, 30 by
+default), Sources (new games news only from the reader's sources in
+`data/updatr/channels.json`, 70) and Random, the pool, whatever the other two
+leave (0): stories from any top source on the topics the reader sees most,
+kept in the edition as suggestions marked `random`. The model learns from
+verdicts, follows and the telemetry (`lib/updatr/telemetry.ts`: stories
+opened, and the share of each taken in), weighed 30 : 20 : 20; the daily
+research reads the same, and asks for each part's stories by the mix.

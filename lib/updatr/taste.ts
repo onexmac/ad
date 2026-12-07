@@ -4,7 +4,7 @@ import { useSyncExternalStore } from "react";
 import { kindLabel, type Item, type Kind } from "@/data/updatr/types";
 import franchiseList from "@/data/updatr/franchises.json";
 import { localChange } from "./changed";
-import { TIME_FULL, type Mark, type Source } from "./syncState";
+import { DEFAULT_MIX, TIME_FULL, type Mark, type Source } from "./syncState";
 
 /*
  * Taste: what the reader likes, learned on this device. The same model as
@@ -38,6 +38,7 @@ const MAX_GONE = 1000;
 const keyOf = (id: string, source: Source) => `${id}|${source}`;
 
 const names = Object.fromEntries((franchiseList as { id: string; name: string }[]).map((f) => [f.id, f.name]));
+const genres = Object.fromEntries((franchiseList as { id: string; genre?: string }[]).filter((f) => f.genre).map((f) => [f.id, f.genre!]));
 
 /* ---------- features ---------- */
 
@@ -376,30 +377,32 @@ export function useFrozenTaste(key: string): FrozenTaste | null {
 /* ---------- suggestions ---------- */
 
 /**
- * The share of the issue that comes from beyond what the reader follows: new
- * games news from the sources they chose (data/updatr/channels.json), picked
- * by their taste. Seven in ten (Marcos, 7 Dec: "30 (the watched games):70 new
- * content (only from the selected sources)"); it was 0.5, and before that 0.3.
+ * The share of the issue that comes from beyond what the reader follows, at
+ * the default mix: new games news from the sources they chose
+ * (data/updatr/channels.json), picked by their taste. Seven in ten (Marcos,
+ * 7 Dec: "30 (the watched games):70 new content (only from the selected
+ * sources)"); it was 0.5, and before that 0.3. The reader moves it with the
+ * algorithm's slider (lib/updatr/mix.ts).
  */
-export const SUGGESTED_SHARE = 0.7;
+export const SUGGESTED_SHARE = 1 - DEFAULT_MIX.watched / 100;
 /** The franchise the research files that other half under (data/updatr/franchises.json: beyond the list). */
 export const BEYOND = "radar";
 
 /**
- * About SUGGESTED_SHARE of what the issue shows, picked from the pools it is
- * given (this week's suggestions and earlier weeks'), minus what the week
- * already carries and anything turned down. Scored by taste: the
- * chance of a like, a bonus for the unexplored, a touch of importance; older
- * weeks discounted, entries already opened pushed back. Before the model has
- * anything (or on the server), the pool's own order and importance decide.
+ * `target` stories picked from the pools it is given (this week's suggestions
+ * and earlier weeks'), minus what the week already carries and anything
+ * turned down. Scored by taste: the chance of a like, a bonus for the
+ * unexplored, a touch of importance; older weeks discounted, entries already
+ * opened pushed back. Before the model has anything (or on the server), the
+ * pool's own order and importance decide.
  */
 export function pickSuggestions(
   own: Item[],
   pools: { items: Item[]; week?: number; age: number }[],
   taste: FrozenTaste | null,
+  target: number,
 ): Item[] {
-  const target = Math.round((own.length * SUGGESTED_SHARE) / (1 - SUGGESTED_SHARE));
-  if (!target) return [];
+  if (target <= 0) return [];
   const have = new Set(own.map((i) => i.id));
   const taken = new Set<string>();
   const scored: { item: Item; score: number; week?: number; reason: string | null }[] = [];
@@ -421,6 +424,29 @@ export function pickSuggestions(
     .sort((a, b) => b.score - a.score)
     .slice(0, target)
     .map((s) => ({ ...s.item, suggested: { reason: s.reason, week: s.week } }));
+}
+
+/**
+ * The topics the reader sees most: the genres of the games and the tags of
+ * what they liked, followed, opened and took in, by the weight of each
+ * (WEIGHTS), the most first. What Random searches for (lib/updatr/mix.ts):
+ * topics, not the games themselves, which are Watched's. The research counts
+ * them the same way from the tracker's own words (scripts/updatr/reader.mjs).
+ */
+export function topTopics(max = 6): string[] {
+  const sum = new Map<string, number>();
+  const add = (t: string, w: number) => sum.set(t, (sum.get(t) ?? 0) + w);
+  for (const e of load().events) {
+    if (e.label !== 1) continue;
+    for (const f of e.features) {
+      if (f.startsWith("fr:") && genres[f.slice(3)]) add(genres[f.slice(3)], e.weight);
+      else if (f.startsWith("tag:")) add(f.slice(4), e.weight);
+    }
+  }
+  return [...sum]
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, max)
+    .map(([t]) => t);
 }
 
 export const __test = { train, words };

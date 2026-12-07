@@ -33,6 +33,54 @@ Still open:
 
 - **The cover's icon.** Marcos, 7 Dec 07:54, on the cover: "I have no idea what are you making bigger l. But this is what I mean." 1.6.7 made the red mark bigger; which icon he means is not yet named (his note sits on the cover's clip, which covers the whole page).
 
+## 1.9.3 · 2026-12-07 09:35
+
+**Claude:** Movie night patch: the studios' own trailers now share the Trailers pages, the ones you're waiting for first.
+
+Asked by Marcos, 7 Dec 09:25: "Film/Books/TV it's ok. Update can have it. I would be happy to see a trailer of a movie I like in there"
+
+- Film and TV trailers from twelve official channels (Warner Bros., Sony, Universal, Marvel, Paramount, 20th Century, A24, Lionsgate, Netflix, Prime Video, HBO and Crunchyroll), read from their public feeds by rule, no model (`scripts/updatr/s2/screen.mjs`, `screen` in `data/updatr/s2.json`).
+- One for a film or show you liked or follow, or one named in the rules' `watching` list, is always taken; then a big one (250,000 views) on what you like: sci-fi, anime, superheroes, game adaptations, action. One you turned down, never.
+- Three a week at most, two a run, shown first on the Trailers pages; the games' trailers fill the rest of the ten. A studio's trailer that a games channel also uploads (GameTrailers does) is shown once, as the studio's.
+- Film, Books and TV news stay with the weekly audit.
+- Shipped in one push with 1.8.3 to 1.9.1. ([#439](https://github.com/onexmac/ad/pull/439))
+
+## 1.9.1 · 2026-12-07 09:35
+
+**Claude:** New save files now start at 30 : 50 : 20.
+
+Asked by Marcos, 7 Dec 09:11, with a screenshot of the slider at Watched 30, Sources 50, Random 20: "Let's start with this as the default"
+
+- The mix a reader starts with, and the one Reset goes back to, is Watched 30, Sources 50, Random 20 (it was 30 : 70 : 0). Random's row marks its default like the other two.
+- The daily run starts from the same mix, so Random's stories come from its first run: up to ten followed, ten from your sources and four Random a run.
+- Shipped in one push with 1.8.3, 1.9.0 and 1.9.3. ([#439](https://github.com/onexmac/ad/pull/439))
+
+## 1.9.0 · 2026-12-07 09:35
+
+**Claude:** We swapped the researcher for a rulebook. The feeds and the rules find the news; the model only writes it up, on a budget with a hard ceiling. Batteries not included; ten dollars a month is.
+
+Asked by Marcos, 7 Dec 08:54: "Ok I the pulling articles, let's use sonnet. Let's  have clear rules so we don't have to use agent intelligence that much. Let's try to move all into GitHub l, vercel, redis backend system. Let's call it the s2 engine. We cannot spend more than $20 a month for this routine task, add more logic into the s2 so we don't have to use Claude that often. (I'm actually targeting $10, for audits and the s2 carrying the whole setup)."
+
+- The s2 engine (`scripts/updatr/s2/`, its rules in `data/updatr/s2.json`): stories read from news feeds (Xbox Wire and the PlayStation Blog for your sources; PC Gamer, GamesRadar+, VGC, Gematsu and GameSpot for Random) and from Steam's news for the five followed games.
+- Chosen by rule: dropped when they are deals, guides, reviews, lists, business, hardware, film or TV; one story told once; what the issue already tells skipped; ranked by what they are (a release, a reveal, an update, a demo, the studio's own word, fresh, pictured); each part capped by your mix. Random takes only stories on your top topics, two at most from one outlet.
+- A collector reads the feeds every four hours (`.github/workflows/updatr-s2.yml`) and keeps them in Redis behind a portal route (`/kit/updatr/s2`) that only this repository's runs on `main` can reach.
+- Once a day, a model rewrites the chosen stories at low effort, from their own text only, and may say one is not news. On Mondays the weekly audit (the old research, smaller: a cheaper model and 8 searches) adds the followed games' news the feeds missed, each game's next season (the posters), Film, Books and TV.
+- Every call is priced and added to a monthly ledger in Redis. Past $10 (the repository variable `UPDATR_S2_CAP` can raise it to $20) the model is skipped and stories keep their feeds' own lines. About $5 a month expected.
+- IGN, Eurogamer, Rock Paper Shotgun, The Verge and Polygon turn automated readers away: they are left off, not read another way. IGN and Nintendo still come in through their YouTube channels.
+- Shipped in one push with 1.8.3, 1.9.1 and 1.9.3. ([#439](https://github.com/onexmac/ad/pull/439))
+
+## 1.8.3 · 2026-12-07 09:35
+
+**Claude:** The algorithm gets a mixing desk: three bars of a hundred points. Drag them, or tap minus and plus.
+
+Asked by Marcos, 7 Dec 08:35, with a HUD for reference: "Mind that watching can be two or more pages, after watching add a slider for the algorithm. Random has to be a percentage (that you search any top source from the topics you see most often in the system. So if I substract points from Watched it goes into random (that's the pool of points). Minus and plus on on the other end sliding your finger on the bars also works"
+
+- A new page, Algorithm, after Watching, however many pages Watching takes: Watched, Sources and Random in segmented bars of five points each, Watched's and Sources' with a minus and a plus at the far end. A finger on the bars sets them; dragging follows.
+- Points taken from Watched or Sources go to Random, the pool; the two only grow by what the pool holds. Each row says how many stories it gives the issue at that mix.
+- Random is stories from any top source on the topics you see most: the genres and tags of what you like, follow and open, shown under it. The daily run reads the mix and sizes each part by its points.
+- The mix is kept on the device, shared between devices, and counts from the next visit.
+- Shipped in one push with 1.9.0 to 1.9.3. ([#439](https://github.com/onexmac/ad/pull/439))
+
 ## 1.7.8 · 2026-12-07 08:24
 
 **Claude:** Seven stories in ten are new now, and they come only from the six sources you picked: IGN, Xbox, Nintendo, PlayStation, GameTrailers and Indie Games Hub.
