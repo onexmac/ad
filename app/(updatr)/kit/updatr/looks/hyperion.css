@@ -512,7 +512,21 @@
   --hy-index-row: calc(var(--hy-u) * 13);
 }
 [data-theme="hyperion"] .hy-index-head {
+  position: relative;
   padding: var(--hy-drop) var(--hy-margin);
+}
+/*
+ * The pop goes a touch past the index's height: the head's red runs on above
+ * it, so the pass shows red, never the bar's ground (Marcos, 7 Dec: "it
+ * should bleed the same color as the upper section red"). The bar clips it.
+ */
+[data-theme="hyperion"] .hy-index-head::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 100%;
+  height: 100lvh;
+  background: inherit;
+  pointer-events: none;
 }
 [data-theme="hyperion"] .hy-index-rail {
   margin-top: var(--hy-gutter);
