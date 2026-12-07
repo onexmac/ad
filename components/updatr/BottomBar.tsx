@@ -42,8 +42,8 @@ const READY_MS = 320;
 /** After choosing a section: time for the paper block to land before folding. */
 const PICK_FOLD_MS = 240;
 /*
- * Slide and pop (Marcos, 7 Dec: "grow from the box, grow in two steps slide
- * and pop", as the green button grows into its sheet in Adelante's control
+ * 2xpop (Eva lingo, once slide and pop; Marcos, 7 Dec: "grow from the box,
+ * grow in two steps slide and pop", as the green button grows into its sheet in Adelante's control
  * usuarios, components/pads/movil/nuevo-usuario-sheet.tsx): where the bar
  * carries an index, the square first slides out into the bar, its width, and
  * then, the same element, pops up into the index, its height, a touch past

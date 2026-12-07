@@ -129,6 +129,22 @@
   reverse. The Cube OS
   button's cube as a new version flaps in is the worked case (playbook,
   "Patterns", Pixel flip).
+- **2xpop** (Eva lingo; Marcos, 7 Dec, first called slide and pop): a button
+  that opens into a panel does it in two moves of the same element. It slides
+  out to its width, then pops up to its height, a touch past and back, the pop
+  starting about 0.18 s into the slide; it folds the other way round. What the
+  panel holds is at full size from the start and the pop uncovers it; the pass
+  past its height shows its top section's colour, never the ground; the key
+  that closes it grows in where the button was. Updatr's square and Adelante's
+  control usuarios sheet are the worked cases (playbook, "Patterns", 2xpop).
+- **upr** (Eva lingo; Marcos, 7 Dec: "the transition with the springy grow
+  fade"): a page builds as it arrives, the portal's tile entrance applied to a
+  page. Piece by piece, down the page row by row, right to left in a row, each
+  rises into its place from a smaller size out of a fade, a touch past and
+  back; leaving, they rise on and shrink into a fade. A group with a selection
+  builds on its last one and moves to its first as the last pieces come in,
+  not after they settle, on a slower spring, so build and hand-off are one
+  motion. Updatr's pages are the worked case (playbook, "Patterns", Upr).
 - **core** (Eva lingo): centre a shape on its core, not its box. The eye
   centres on the main volume, so a flourish (curl, tail, swash, shadow,
   pointer) is left out, but a heavy stroke growing out of one is core; the
