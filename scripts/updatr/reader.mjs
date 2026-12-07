@@ -1,6 +1,7 @@
 /**
  * Updatr: what the research may know of the reader. The app keeps what they
- * liked, turned down and follow on its server (lib/updatr/syncServer.ts);
+ * liked, turned down, follow and opened (with the share of each taken in:
+ * lib/updatr/telemetry.ts) on its server (lib/updatr/syncServer.ts);
  * the edition's run asks for it, showing the token GitHub signed for this
  * run (UPDATR_RUN_TOKEN, set by the workflow; no secret is involved).
  *
@@ -29,9 +30,17 @@ export async function readerTaste(editions) {
         .filter(Boolean)
         .slice(0, max)
         .map((e) => `${e.title} [${e.franchise}, ${e.kind}${e.tags?.length ? `; ${e.tags.join(", ")}` : ""}]`);
-    const taste = { more: lines(out.likes, 20), less: lines(out.dislikes, 20), following: lines(out.follows, 12) };
-    console.log(`reader: ${taste.more.length} liked, ${taste.less.length} turned down, ${taste.following.length} followed`);
-    return taste.more.length || taste.less.length || taste.following.length ? taste : null;
+    // Opened stories, the most taken in first, each with its share (the server sends ids and numbers only).
+    const opened = (Array.isArray(out.opened) ? out.opened : [])
+      .filter((o) => o && typeof o.id === "string" && byId.has(o.id))
+      .slice(0, 20)
+      .map((o) => {
+        const share = Math.round(Math.min(1, Math.max(0, Number(o.share) || 0)) * 100);
+        return `${lines([o.id], 1)[0]} (${share ? `${share}% taken in` : "opened"})`;
+      });
+    const taste = { more: lines(out.likes, 20), less: lines(out.dislikes, 20), following: lines(out.follows, 12), opened };
+    console.log(`reader: ${taste.more.length} liked, ${taste.less.length} turned down, ${taste.opened.length} opened, ${taste.following.length} followed`);
+    return taste.more.length || taste.less.length || taste.opened.length || taste.following.length ? taste : null;
   } catch (err) {
     console.log(`reader: not reachable (${err instanceof Error ? err.message : err})`);
     return null;

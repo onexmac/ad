@@ -27,6 +27,8 @@ import { spinePages } from "./looks/spine";
 import type { NextUp } from "@/data/updatr/types";
 import { catalog, fetchLatest, LATEST_URL, newer, type Edition } from "@/lib/updatr/editions";
 import { BEYOND, markSeen, nudge, pickSuggestions, useFrozenTaste } from "@/lib/updatr/taste";
+import { beginVisit, endVisit } from "@/lib/updatr/telemetry";
+import { TelemetryReadout } from "./Telemetry";
 import { Editions, EditionsReadout } from "./Editions";
 import { Changes } from "./Changes";
 import { Watching } from "./Watching";
@@ -287,13 +289,14 @@ export function MagazineScreen({
   const latest = newest.week;
   const weeks = useMemo(() => new Map(eds.filter((e) => e.year === newest.year).map((e) => [e.week, e])), [eds, newest.year]);
 
-  // Half of the issue is what the reader follows; the other half is plain
-  // video games news, picked by their taste from this week's pool and earlier weeks, frozen for the visit so a like never
+  // Three tenths of the issue are what the reader follows; seven are new games
+  // news from their sources (SUGGESTED_SHARE), picked by their taste from this
+  // week's pool and earlier weeks, frozen for the visit so a like never
   // reshuffles the page under the finger (it counts from the next visit).
   const taste = useFrozenTaste(`${ed.year}-${ed.week}-${ed.updatedAt}`);
   const suggested = useMemo(() => {
     const older = eds.filter((e) => e.year * 100 + e.week < ed.year * 100 + ed.week).slice(0, 6);
-    // The other half is plain video games: what the research brought from
+    // The new content is video games news: what the research brought from
     // beyond the list (the radar), this week's and earlier weeks' still to
     // come. An earlier week's entry on a followed game is not part of it.
     // The channels' trailers are not stories: they have the Trailers pages.
@@ -353,13 +356,14 @@ export function MagazineScreen({
 
   // An entry opened from Watching may come from an earlier week.
   const openItem = opened ? (items.find((i) => i.id === opened.id) ?? everything.find((i) => i.id === opened.id) ?? null) : null;
-  // Opened is seen (suggested again only after the rest); read for twenty
-  // seconds, it is a weak like.
+  // Opened is seen (suggested again only after the rest), and the telemetry's
+  // visit (lib/updatr/telemetry.ts): the opening is logged at once, the share
+  // of the story taken in when it closes.
   useEffect(() => {
     if (!openItem) return;
     markSeen(openItem.id);
-    const t = window.setTimeout(() => nudge(openItem, "read", true), 20000);
-    return () => clearTimeout(t);
+    beginVisit(openItem);
+    return () => endVisit();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [openItem?.id]);
   const cap = (i: Item) => ({ kicker: `${byId[i.franchise]?.code ?? ""} — ${kindLabel[i.kind]} — ${dot(i.date)}`, title: i.title });
@@ -1381,6 +1385,7 @@ export function MagazineScreen({
             <button type="button" onClick={() => setMore((m) => !m)} className="mono mt-3 self-start text-ink-soft">
               Bench · More posters {more ? "on" : "off"}
             </button>
+            <TelemetryReadout lookup={(id) => everything.find((i) => i.id === id)} />
           </>
         ) : null}
         <p className="mono mt-6 text-ink-faint">

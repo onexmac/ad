@@ -4,7 +4,7 @@ import { useSyncExternalStore } from "react";
 import { kindLabel, type Item, type Kind } from "@/data/updatr/types";
 import franchiseList from "@/data/updatr/franchises.json";
 import { localChange } from "./changed";
-import type { Mark, Source } from "./syncState";
+import { TIME_FULL, type Mark, type Source } from "./syncState";
 
 /*
  * Taste: what the reader likes, learned on this device. The same model as
@@ -12,8 +12,9 @@ import type { Mark, Source } from "./syncState";
  *
  * Every entry is a bag of features: its franchise, its kind, whether it is
  * upcoming, its tags, its outlet, and the words of its title. A verdict (more
- * like this, or less) is one labelled example; following an entry and reading
- * it for a while are weaker ones. The model is a logistic regression over
+ * like this, or less) is one labelled example; following an entry, opening it
+ * and the share of it taken in are weaker ones (WEIGHTS; the telemetry is
+ * lib/updatr/telemetry.ts). The model is a logistic regression over
  * those features, retrained from the whole log on every change, so a verdict
  * taken back is forgotten exactly. A suggestion's score is the chance of a
  * like, plus a bonus for what the model has not seen yet, so it keeps
@@ -191,7 +192,7 @@ function subscribe(l: () => void) {
 
 /** Sets (or, with null, takes back) the reader's verdict on an entry. */
 export function setVerdict(item: Item, verdict: Verdict | null) {
-  put(item, "verdict", verdict ? { label: verdict === "like" ? 1 : 0, weight: 1 } : null);
+  put(item, "verdict", verdict ? { label: verdict === "like" ? 1 : 0, weight: WEIGHTS.verdict } : null);
 }
 
 /** Writes (or, with null, takes back) one entry of the log, and tells the sync a change was made here. */
@@ -210,11 +211,50 @@ function put(item: Item, source: Source, what: { label: 0 | 1; weight: number } 
   localChange();
 }
 
-/** A weaker signal: a followed entry (0.6), or one read for a while (0.3). Once per entry. */
+/**
+ * How much each kind of example counts (Marcos, 7 Dec: "liking or dislike
+ * series more weight. But also factor which articles I open. And (even less
+ * weight) how much time I spend on them", at 30 : 20 : 20): a verdict 1; an
+ * opening 2/3; the share of a story taken in, 2/3 for all of it, and so, on
+ * the stories people half read, less than an opening. A follow stays at 0.6.
+ */
+export const WEIGHTS = { verdict: 1, open: 20 / 30, time: TIME_FULL, follow: 0.6 } as const;
+/** Less of a story than this taken in says nothing. */
+const MIN_SHARE = 0.05;
+
+/** Telemetry: an entry opened. Once per entry: opened again says nothing new. */
+export function recordOpen(item: Item) {
+  if (load().events.some((e) => e.id === item.id && e.source === "open")) return;
+  put(item, "open", { label: 1, weight: WEIGHTS.open });
+}
+
+/** Telemetry: the share of an entry taken in, 0 to 1. The best it ever got stands. */
+export function recordTime(item: Item, share: number) {
+  const s = Math.min(1, Math.max(0, share));
+  if (!(s >= MIN_SHARE)) return;
+  const had = load().events.find((e) => e.id === item.id && e.source === "time");
+  if (had && had.weight >= WEIGHTS.time * s - 1e-9) return;
+  put(item, "time", { label: 1, weight: WEIGHTS.time * s });
+}
+
+/** For the workshop's readout: what the telemetry logged, newest first (the share is 0 until one is logged). */
+export function telemetryLog(): { id: string; at: number; share: number }[] {
+  const out = new Map<string, { id: string; at: number; share: number }>();
+  for (const e of load().events) {
+    if (e.source !== "open" && e.source !== "time") continue;
+    const o = out.get(e.id) ?? { id: e.id, at: 0, share: 0 };
+    o.at = Math.max(o.at, e.at);
+    if (e.source === "time") o.share = Math.min(1, e.weight / WEIGHTS.time);
+    out.set(e.id, o);
+  }
+  return [...out.values()].sort((a, b) => b.at - a.at);
+}
+
+/** A weaker signal: a followed entry (0.6), or, as it was logged before the telemetry, one read for twenty seconds (0.3). Once per entry. */
 export function nudge(item: Item, source: "follow" | "read", on: boolean) {
   // Read once is read: the same entry read again says nothing new.
   if (on && source === "read" && load().events.some((e) => e.id === item.id && e.source === "read")) return;
-  put(item, source, on ? { label: 1, weight: source === "follow" ? 0.6 : 0.3 } : null);
+  put(item, source, on ? { label: 1, weight: source === "follow" ? WEIGHTS.follow : 0.3 } : null);
 }
 
 /* ---------- for the sync ---------- */
@@ -336,11 +376,12 @@ export function useFrozenTaste(key: string): FrozenTaste | null {
 /* ---------- suggestions ---------- */
 
 /**
- * The share of the issue that comes from beyond what the reader follows: plain
- * video games news, picked by their taste. Half and half (Marcos, 6 Dec:
- * "50-50 with content I follow and plain video games"); it was 0.3.
+ * The share of the issue that comes from beyond what the reader follows: new
+ * games news from the sources they chose (data/updatr/channels.json), picked
+ * by their taste. Seven in ten (Marcos, 7 Dec: "30 (the watched games):70 new
+ * content (only from the selected sources)"); it was 0.5, and before that 0.3.
  */
-export const SUGGESTED_SHARE = 0.5;
+export const SUGGESTED_SHARE = 0.7;
 /** The franchise the research files that other half under (data/updatr/franchises.json: beyond the list). */
 export const BEYOND = "radar";
 

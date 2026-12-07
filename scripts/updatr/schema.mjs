@@ -3,9 +3,9 @@
  *
  * An edition is a week's issue (Nº = ISO week). The daily run updates the
  * week's file: new entries are added, an entry whose story moved on is
- * replaced under the same id. `suggestions` is the other half: plain video
- * games news beyond the list, which the reader's own taste picks from (half
- * of what the issue shows).
+ * replaced under the same id. `suggestions` is the new content: video games
+ * news beyond the list, from the reader's sources (data/updatr/channels.json),
+ * which their own taste picks from (seven tenths of what the issue shows).
  *
  * The model fills the brief through structured output; photos and numbering
  * come after. Dates the sources don't give are null: nothing is invented.

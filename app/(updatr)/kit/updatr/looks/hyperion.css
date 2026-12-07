@@ -572,7 +572,7 @@
   background: var(--slot);
   pointer-events: none;
 }
-/* Its head: the rail the width of the page, and under it at the right the app's mark, a square as tall as a video's key (Marcos, 7 Dec: "the red icon below"). */
+/* Its head: the rail the width of the page, and under it at the right the app's mark (Marcos, 7 Dec: "the red icon below"), a square half again the rail's label (Marcos, 7 Dec: "On cover, the icon has to be bigger"; it was 44 px, as tall as a video's key). */
 [data-theme="hyperion"] .hy-cover-head {
   display: flex;
   flex-direction: column;
@@ -583,8 +583,8 @@
 }
 [data-theme="hyperion"] .hy-mark {
   flex: none;
-  width: calc(var(--hy-u) * 11);
-  height: calc(var(--hy-u) * 11);
+  width: calc(var(--hy-u) * 18);
+  height: calc(var(--hy-u) * 18);
 }
 /*
  * The next seasons as cards that cover their page (hyperion.tsx, NextCards):
