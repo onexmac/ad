@@ -377,6 +377,8 @@ function HyPoster({ n, franchise, wide = false }: { n: NextUp; franchise?: Franc
 
 /** As many cards as a page holds. */
 const CARDS = 6;
+/** The cards in pages: no page over CARDS, shared evenly, so a last page is never left with one. */
+const decksOf = (posters: NextUp[]) => (posters.length ? chunk(posters, Math.ceil(posters.length / Math.ceil(posters.length / CARDS))) : []);
 
 /**
  * Next up, on the page the cover faces (Marcos, 7 Dec: "The posters let's put
@@ -384,16 +386,17 @@ const CARDS = 6;
  * as a card, and the cards cover the page from its rail to the bottom bar,
  * edge to edge, a seam between them (hy-cards, by their count). They come
  * soonest first, so the soonest takes the largest card. Each is a piece, and
- * a link to its source.
+ * a link to its source. More than a page holds go on to a page of their own
+ * under it (Marcos, 7 Dec: "if there are more posters than the first page
+ * scroll snap the next ones from below").
  */
-function NextCards({ ctx }: { ctx: Ctx }) {
-  const cards = ctx.posters.slice(0, CARDS);
+function NextCards({ ctx, cards }: { ctx: Ctx; cards: NextUp[] }) {
   // A card that runs the page's width: every card of one or two, the first of three.
   const wide = (i: number) => cards.length < 3 || (cards.length === 3 && i === 0);
   return (
     <div className="hy-cards" data-cards={cards.length}>
       {cards.map((n, i) => (
-        <Piece key={n.franchise} className="hy-card-cell">
+        <Piece key={`${i}-${n.franchise}`} className="hy-card-cell">
           <HyPoster n={n} franchise={ctx.byId[n.franchise]} wide={wide(i)} />
         </Piece>
       ))}
@@ -748,7 +751,7 @@ function Contents({ ctx, folio, next }: { ctx: Ctx; folio: string; next: string 
           {pad(ctx.own)} followed · {pad(ctx.suggested)} on the radar · next date {next}
         </p>
       </Piece>
-      <div className="tone-inverse flex min-h-0 flex-1 flex-col pb-[var(--hy-foot)] pt-3">
+      <div className="flex min-h-0 flex-1 flex-col pb-[var(--hy-foot)] pt-3">
         <div className="hy-rail px-5">
           <Piece className="shrink-0">
             <h2 className="hy-wide hy-t2">Contents</h2>
@@ -962,17 +965,19 @@ export function hyperionPages(ctx: Ctx): Spec[] {
       entry: c ? { label: "Cover", title: c.title } : undefined,
       render: (folio) => (
         <div className="relative h-full">
+          {/* A picture's shade is part of its piece: it comes and goes with it, never ahead of it on a ground that has bled in. */}
           {clip ? (
             <Piece className="absolute inset-0">
               <CoverClip clip={clip} />
+              <span className="hy-shade hy-shade-cover" />
             </Piece>
           ) : c ? (
             <Piece className="absolute inset-0">
               <Pic ctx={ctx} item={c} k={k} />
+              <span className="hy-shade hy-shade-cover" style={{ opacity: ctx.away(k) ? 0 : 1 }} />
             </Piece>
           ) : null}
           <div className="hy-over" style={{ opacity: c && ctx.away(k) ? 0 : 1 }}>
-            {clip || c ? <span className="hy-shade hy-shade-cover" /> : null}
             <div className="hy-head hy-head-on">
               <div className="hy-cover-head">
                 <Rail n={folio} label={`Issue ${issueNo}`} on />
@@ -1010,24 +1015,26 @@ export function hyperionPages(ctx: Ctx): Spec[] {
   }
 
   // 02 Next up, on the page the cover faces: each followed game's next season
-  // as a card, the cards covering the page.
-  if (ctx.posters.length) {
-    const shown = Math.min(ctx.posters.length, CARDS);
+  // as a card, the cards covering the page. What a page can't hold is on the
+  // page under it, and so on: each snaps up from below like any other.
+  const decks = decksOf(ctx.posters);
+  const games = ctx.posters.length;
+  decks.forEach((cards, pi) => {
     front.push({
-      id: "next",
+      id: pi === 0 ? "next" : `next-${pi + 1}`,
       name: "Next up",
       tab: "issue",
-      entry: { label: "Next up", title: `${spell(shown)} seasons ahead` },
+      entry: pi === 0 ? { label: "Next up", title: `${spell(games)} seasons ahead` } : undefined,
       render: (folio) => (
         <div className="hy-page">
           <div className="hy-head">
-            <Rail n={folio} label="Next up" right={`${pad(shown)} ${shown === 1 ? "game" : "games"}`} />
+            <Rail n={folio} label="Next up" right={pager(pi, decks.length, `${pad(games)} ${games === 1 ? "game" : "games"}`)} />
           </div>
-          <NextCards ctx={ctx} />
+          <NextCards ctx={ctx} cards={cards} />
         </div>
       ),
     });
-  }
+  });
 
   // The next date to watch. With no dated entry ahead, the soonest season on the posters leads.
   const next = issue.next;
@@ -1045,11 +1052,14 @@ export function hyperionPages(ctx: Ctx): Spec[] {
         }
       : null;
 
-  // The week in a sentence, on the accent, over the contents on the light ground.
+  // The week in a sentence, on the accent, over the contents. The light ground
+  // is the page's own, so it bleeds across the turn as any page's does
+  // (components/updatr/Pages.tsx).
   front.push({
     id: "contents",
     name: "Contents",
     tab: "issue",
+    tone: "inverse",
     render: (folio) => <Contents ctx={ctx} folio={folio} next={lead ? `T–${pad(lead.days)}` : "—"} />,
   });
 
@@ -1069,9 +1079,9 @@ export function hyperionPages(ctx: Ctx): Spec[] {
           <div className="relative min-h-0 flex-1">
             <Piece className="absolute inset-0">
               <Pic ctx={ctx} item={f} k={k} />
+              <span className="hy-veil" style={{ opacity: ctx.away(k) ? 0 : 1 }} />
             </Piece>
             <div className="hy-over" style={{ opacity: ctx.away(k) ? 0 : 1 }}>
-              <span className="hy-veil" />
               <div className="hy-head hy-head-on">
                 <Rail n={folio} label="Feature" on />
               </div>
@@ -1154,9 +1164,9 @@ export function hyperionPages(ctx: Ctx): Spec[] {
         <div className="relative h-full">
           <Piece className="absolute inset-0">
             <Pic ctx={ctx} item={sp} k={k} />
+            <span className="hy-veil" style={{ opacity: ctx.away(k) ? 0 : 1 }} />
           </Piece>
           <div className="hy-over" style={{ opacity: ctx.away(k) ? 0 : 1 }}>
-            <span className="hy-veil" />
             <div className="hy-head hy-head-on">
               <Rail n={folio} label="Spotlight" on />
             </div>

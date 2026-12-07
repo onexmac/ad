@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
-import { useScroll, type MotionValue } from "motion/react";
+import { motion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { snapRoot, viewHeight } from "@/lib/updatr/scroller";
 import { useFrame } from "./Frame";
 
@@ -18,6 +18,38 @@ import { useFrame } from "./Frame";
  * one screen apart and one where its end meets the bottom of the screen, so a
  * long list is paged through instead of trapping or skipping.
  */
+
+/*
+ * A ground bleeds (Marcos, 7 Dec: "when there's a different bg color like the
+ * light bg, it should bleed into the next screen until the elements of that
+ * one go over as it fades out"). Where two pages stand on different grounds,
+ * no edge of colour travels up the screen between them: the ground of the
+ * page being left runs on into the one arriving, and fades to that page's own
+ * as its pieces come over it. What still shows of the page being left fades
+ * with it, so the screen is one ground for the whole turn.
+ *
+ * Each page carries its neighbours' grounds as layers under what it holds
+ * (`before`, `after`: their ground classes, given only where they differ from
+ * its own). The one before it is all there as the page comes in and gone by
+ * BLEED_TO of its arrival; the one after it comes over the same share of the
+ * next page's arrival. Mixed alike on both sides of the seam, they meet
+ * without an edge.
+ */
+const BLEED_FROM = 0.1;
+const BLEED_TO = 0.66;
+/** How much of the arriving page's ground shows, by how far the page has come. */
+const bled = (p: number) => {
+  const t = Math.max(0, Math.min(1, (p - BLEED_FROM) / (BLEED_TO - BLEED_FROM)));
+  return t * t * (3 - 2 * t);
+};
+
+function Bleed({ target, ground, edge }: { target: RefObject<HTMLElement | null>; ground: string; edge: "before" | "after" }) {
+  const container = useFrame();
+  // Before: this page's own arrival. After: the next one's, which starts as this page's end meets the screen's (a tall page's last screen).
+  const { scrollYProgress } = useScroll({ container, target, offset: edge === "before" ? ["start end", "start start"] : ["end end", "end start"] });
+  const opacity = useTransform(scrollYProgress, (p) => (edge === "before" ? 1 - bled(p) : bled(p)));
+  return <motion.div aria-hidden data-bleed={edge} className={`pointer-events-none absolute inset-0 -z-10 ${ground}`} style={{ opacity }} />;
+}
 
 /** 0 as a page's top enters at the bottom of the screen, 1 once it has landed at the top. */
 const PageProgress = createContext<MotionValue<number> | null>(null);
@@ -38,6 +70,8 @@ export function Page({
   folio,
   tall = false,
   className = "",
+  before,
+  after,
   children,
 }: {
   id: string;
@@ -47,6 +81,9 @@ export function Page({
   folio: string;
   tall?: boolean;
   className?: string;
+  /** The ground classes of the pages before and after this one, where theirs is another ground (see above). */
+  before?: string;
+  after?: string;
   children: ReactNode;
 }) {
   const ref = useRef<HTMLElement>(null);
@@ -60,8 +97,10 @@ export function Page({
       data-section={name}
       data-tab={tab}
       data-folio={folio}
-      className={`relative snap-start ${tall ? "min-h-[var(--page-h,100svh)]" : "h-[var(--page-h,100svh)] overflow-clip"} ${className}`}
+      className={`relative isolate snap-start ${tall ? "min-h-[var(--page-h,100svh)]" : "h-[var(--page-h,100svh)] overflow-clip"} ${className}`}
     >
+      {before ? <Bleed target={ref} ground={before} edge="before" /> : null}
+      {after ? <Bleed target={ref} ground={after} edge="after" /> : null}
       <PageProgress.Provider value={tall ? null : scrollYProgress}>
         <PageLeave.Provider value={tall ? null : leaving}>{children}</PageLeave.Provider>
       </PageProgress.Provider>

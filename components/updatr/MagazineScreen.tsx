@@ -18,7 +18,7 @@ import { useEdgeSquish } from "./useEdgeSquish";
 import { PullReadout, ReloadScreen, useBottomPull, useEdgePull } from "./Reload";
 import { ItemLike } from "./ItemLike";
 import { PressLike } from "./PressLike";
-import { Poster, demoNext, orderNext } from "./NextUp";
+import { Poster, demoNext, moreNext, orderNext } from "./NextUp";
 import { LAB, LEADS, TONES, firstLook, type LeadKind } from "@/lib/updatr/lab";
 import { PieceStage, type Ctx, type Spec } from "./looks/kit";
 import { NoirDates, NoirNextUp, NoirPapers } from "./looks/noir";
@@ -302,7 +302,10 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
   // The light look kept its strips; the others read top to bottom.
   const vertical = look !== "paper";
   const [demo, setDemo] = useState<NextUp[] | null>(null);
-  const shownPosters = demo ?? posters;
+  // The workshop also shows the cards running on to a second page, which this
+  // week's five don't: on until its bench key (the colophon) turns it off.
+  const [more, setMore] = useState(LAB === "eva01");
+  const shownPosters = useMemo(() => (more ? moreNext(demo ?? posters) : (demo ?? posters)), [more, demo, posters]);
   // The page arrives wearing the look (the layout). Coming back from an older
   // layout it goes on before the paint, and it comes off for them on the way out.
   useLayoutEffect(() => {
@@ -318,6 +321,8 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
     const tone = p.tone ?? pageTone(p.id);
     return tone === "base" ? "" : `tone-${tone}`;
   };
+  /** The class that paints a page's ground: under a picture the scrim, else its tone's. */
+  const groundOf = (p: Spec) => (p.className?.split(" ").includes("bg-scrim") ? "bg-scrim" : toneOf(p) || "tone-base");
   const issue = useMemo(
     () => buildIssue(items, franchises, posters.map((p) => p.image).filter(Boolean) as string[], ed.suggestions.filter(isReel), ed.cover?.item),
     [items, franchises, posters, ed],
@@ -1354,10 +1359,15 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
           <VariantSwitch current="m" />
         </div>
         {LAB === "eva01" ? (
-          // The workshop's bench: made-up dates, to see each state of a poster's date.
-          <button type="button" onClick={() => setDemo((d) => (d ? null : demoNext(posters, Date.now())))} className="mono mt-4 self-start text-ink-soft">
-            Bench · Demo dates {demo ? "on" : "off"}
-          </button>
+          // The workshop's bench: made-up dates, to see each state of a poster's date; and the posters twice over, to see their second page.
+          <>
+            <button type="button" onClick={() => setDemo((d) => (d ? null : demoNext(posters, Date.now())))} className="mono mt-4 self-start text-ink-soft">
+              Bench · Demo dates {demo ? "on" : "off"}
+            </button>
+            <button type="button" onClick={() => setMore((m) => !m)} className="mono mt-3 self-start text-ink-soft">
+              Bench · More posters {more ? "on" : "off"}
+            </button>
+          </>
         ) : null}
         <p className="mono mt-6 text-ink-faint">Prototype · snapshot {dot(SNAPSHOT)} · images belong to their publishers</p>
       </footer>
@@ -1414,11 +1424,27 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
           >
             {/* The issue's pieces come in with it (looks/kit.tsx, pieces): this mounts anew with each issue. */}
             <PieceStage>
-              {pages.map((s) => (
-                <Page key={s.id} id={s.id} name={s.name} tab={s.tab} folio={folioOf[s.id]} tall={s.tall} className={`${toneOf(s)} ${s.className ?? ""}`}>
-                  {s.render(folioOf[s.id])}
-                </Page>
-              ))}
+              {pages.map((s, i) => {
+                // A neighbour on another ground bleeds into this page (components/updatr/Pages.tsx).
+                const ground = groundOf(s);
+                const before = i > 0 ? groundOf(pages[i - 1]) : ground;
+                const after = i < pages.length - 1 ? groundOf(pages[i + 1]) : ground;
+                return (
+                  <Page
+                    key={s.id}
+                    id={s.id}
+                    name={s.name}
+                    tab={s.tab}
+                    folio={folioOf[s.id]}
+                    tall={s.tall}
+                    className={`${toneOf(s)} ${s.className ?? ""}`}
+                    before={before === ground ? undefined : before}
+                    after={after === ground ? undefined : after}
+                  >
+                    {s.render(folioOf[s.id])}
+                  </Page>
+                );
+              })}
             </PieceStage>
           </motion.main>
         </Frame>

@@ -415,6 +415,7 @@
     transparent 36%
   );
   pointer-events: none;
+  transition: opacity 150ms ease-out;
 }
 /* Brackets in a picture's corners. */
 [data-theme="hyperion"] .hy-brackets {

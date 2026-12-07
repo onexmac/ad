@@ -3,7 +3,7 @@
 import { createContext, useContext, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
 import { motion, useMotionValue, useSpring, useTransform, type MotionValue } from "motion/react";
 import { haptic } from "@/lib/histok/haptic";
-import { IN_FROM, IN_SCALE, IN_STEP } from "@/lib/tiles";
+import { IN_SCALE, IN_STEP } from "@/lib/tiles";
 import type { Cover, Franchise, Item, NextUp } from "@/data/updatr/types";
 import { countdown, dot } from "@/lib/updatr/format";
 import { stillOf, type Issue } from "@/lib/updatr/issue";
@@ -132,9 +132,9 @@ export function usePosterWhen(n: NextUp): When {
  *
  * - A page is a board and what stands on it are its pieces: each part of its
  *   rail, a picture, a plate, a paper, a block, a key, a row. A piece comes
- *   as the indices' tiles do (lib/tiles.ts), and upward: it grows from a
- *   little smaller, out of a fade, as it slides up into its place, and pops:
- *   a touch past it and back. Nothing comes from the side.
+ *   as the indices' tiles do (lib/tiles.ts), and upward: it grows from
+ *   well under its size, out of a fade, as it slides up into its place, and
+ *   pops: a touch past it and back. Nothing comes from the side.
  * - They come one at a time, down the page: row by row from its top, and in
  *   a row from its right end to its left. So a rail builds from what it
  *   carries back to its number, and a sheet's upper plates stand before its
@@ -164,10 +164,14 @@ export function usePosterWhen(n: NextUp): When {
 const LOCK = { stiffness: IN_SCALE.stiffness, damping: IN_SCALE.damping, mass: IN_SCALE.mass };
 /** How far below its place a piece starts, and how far above it it leaves (px). */
 const RISE = 32;
-/** The size it starts from and shrinks back to: a tile's (lib/tiles.ts). */
-const SMALL = IN_FROM;
-/** The share of its rise a piece fades over. */
-const FADE = 0.5;
+/**
+ * The size it starts from and shrinks back to. Well under a tile's (0.86,
+ * lib/tiles.ts), so it is seen growing (Marcos, 7 Dec: "try to grow the
+ * content from the fade out more").
+ */
+const SMALL = 0.7;
+/** The share of its rise a piece fades over: the rest of its growth, and the pop, are in full view. */
+const FADE = 0.4;
 /** A page's arrival: its first piece may come once this much of it is in, the last of the run by BUILD_TO, never more than BUILD_STEP apart. */
 const BUILD_FROM = 0.14;
 const BUILD_TO = 0.84;

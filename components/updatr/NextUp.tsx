@@ -123,6 +123,13 @@ export function demoNext(list: NextUp[], now: number): NextUp[] {
   return list.map((n, i) => ({ ...n, ...plan[i % plan.length] }));
 }
 
+/**
+ * More posters than a page of cards holds, for a lab's bench: the same ones
+ * and then the same again, last first, so the page they run on to can be seen
+ * in a week that follows too few games to need it.
+ */
+export const moreNext = (list: NextUp[]): NextUp[] => [...list, ...list.slice().reverse()];
+
 /** One poster: the picture, what is coming and when. A link to its source. */
 export function Poster({ n, franchise }: { n: NextUp; franchise?: Franchise }) {
   const now = useNow();
