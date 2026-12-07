@@ -9,7 +9,7 @@ export function Beehive({ version }: { version?: string }) {
     let stop: (() => void) | undefined;
     let gone = false;
     import("@/lib/beehive/app.js").then(({ mountBeehive }) => {
-      if (!gone && root.current) stop = mountBeehive(root.current, { sketchBase: "/ad/beehive/", version });
+      if (!gone && root.current) stop = mountBeehive(root.current, { sketchBase: "/ad/beehive/", version, logUrl: "/ad/beehive/changelog" });
     });
     return () => {
       gone = true;
