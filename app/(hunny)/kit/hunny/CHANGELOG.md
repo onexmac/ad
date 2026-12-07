@@ -21,6 +21,7 @@ The second and third numbers are single digits and roll over like an odometer (1
 
 - **0.1.3** The Book of Hunny is by M. Navarro. Sallie (S. S.) is its narrator and lives inside the book; never sign the book, a card or a quote with her name.
 
+- **2.8.2** A drawing is never cut with a ruler: where it has to end, it ends as the pen would (strokes stopping at their own heights, no half leaves), and it keeps the artist's own edges wherever there is room.
 - **2.8.0** Whatever lies under a screen shows when iOS rubber-bands it: under the shelf goes the shelf's own felt, never the reader's paper. Pull every screen past its top and its foot on the phone before shipping.
 - **2.7.9** An order the reader dragged is kept with the shelf order it was dragged against: when the shelf's order changes, it gives way. Never let something saved on the phone outrank a change made since.
 - **2.7.2** A book's arrival never waits on another book's: they start 0.6 s apart and overlap.
@@ -43,6 +44,17 @@ The second and third numbers are single digits and roll over like an odometer (1
 Open: from Marcos's notes on Bees of 5 Dec, still to be drawn: Mica smaller on the first-age map, and the bridge scene (not in the book yet) with Lena watching from the water. Whether the first-age map's lake should be made smaller too, as the later one was, waits for Marcos, and so does whether 1.9.5's bees should be bigger. Twelve waits for Marcos's pick of the band of bears. The sixteen books of 2.4.0 went out with the choices their sessions had made, and Marcos's answers are still to come: in batch 1, the voice of the two samples, whether Panchita's later tales stay (all seven, four, or none), and Peter and Wendy's 1911 wording (as printed, with a note, or softened); in batch 2, The War of the Buttons' slurs (softened or exact), Becky's accent in A Little Princess, "Tuanis", Anne's miles or km, and Mis montañas' 1914 or modern spelling. Five of batch 1's books are in English only so far, and two in Spanish only. On the maps the jagulars' place is named, not drawn. Not tried on an iPhone yet: the shelf of eighteen books, the three shelf fixes of the last push (1.9.3's canvas put back after an arrival, 1.9.7's covers coming back from a book, 1.9.8's turned book held up), the sections and moving books between them, the page turn, the chapter card, the sideways slide, the box that pushes the words aside, the cloth ribbon, its hollow pull and its lean with the phone, the shelf's footer, where the selection's card sits against the phone's own menu, and the copy on a kept row's long press. Also not tried on an iPhone: the bedside and its library books fetched on tap, the list view, the fade-in at a hard start, the felt, the overlapped arrival, and the salmon cloth with its brick foil.
 
 The Book of Hunny's text is copied here from `onexmac/magi` (`books_of_hunny/hunny.md` and `miel.md`), with Marcos's yes (3 Dec). `magi` stays the source: when the book changes there, copy it again, leaving out the author's working note.
+
+## 2.8.2 · 2026-12-06 19:49
+
+**Claude:** The treetops in the cub's chapter no longer look like someone took scissors to them. The pen now lifts off the page the way it would if the artist had simply stopped there.
+
+- **Bug fix.** Marcos, 6 Dec: "When you cropped it you left some half cuts hanging, can you fix the crop so it looks more like the artist stopped the drawing there instead of a straight slash".
+  - Cause: 2.8.1 cut the drawing along a straight line, which sliced through leaves and strokes at the top, and trimmed the duck's tail and the right-hand branch at the sides.
+  - Don't: crop a drawing with a ruler. Where it has to end, end it as the pen would, and keep the artist's own edges wherever there is room.
+- At the top, each stroke now stops at its own height and narrows to a point. The heavy outlines reach higher than the hatching, and a leaf the ending would cut, or leave floating without its stem, is left out whole.
+- The drawing runs the original's full width again, so the duck's tail, the ground under it and the branch on the right are whole. It is the same height, so it sits as close as in 2.8.1, just wider (254 to 279 px on a phone).
+- ([#434](https://github.com/onexmac/ad/pull/434))
 
 ## 2.8.1 · 2026-12-06 18:48
 
