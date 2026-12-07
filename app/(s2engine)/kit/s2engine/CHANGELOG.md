@@ -46,7 +46,7 @@ Asked by Marcos, 7 Dec: "Animation should hint as a revert when the element go u
   import matrix, the till) keeps still the part that still shows.
 - A piece joins once its rise has landed, from where it stands, so nothing jumps when the rise hands over.
 - The story packet measures the datums without their hint, so its path stays on the spine while A is leaving.
-- Reduced motion: no hint, as before.
+- Reduced motion: no hint, as before. ([#442](https://github.com/onexmac/ad/pull/442))
 
 ## 0.1.1 · 2026-12-07 12:10
 
@@ -55,7 +55,7 @@ Asked by Marcos, 7 Dec: "Animation should hint as a revert when the element go u
 - Cause: a flap measures each character's cell, and it ran just after the piece's rise had started, at 0.7 of its
   size, so the cells were 30% too narrow and the turning letters overlapped until they landed (FEEDS, COLLECT, the
   title block). Now a piece's own entrance runs, and measures, before its rise.
-- Not to do: measure anything inside a piece once its rise (or any scale) has begun.
+- Not to do: measure anything inside a piece once its rise (or any scale) has begun. ([#442](https://github.com/onexmac/ad/pull/442))
 
 ## 0.1.0 · 2026-12-07 11:20
 
