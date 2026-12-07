@@ -1,0 +1,696 @@
+/*
+ * eva01 · hyperion (lib/updatr/lab.ts): noir's voice on the technical sheet's
+ * furniture, with the pictures leading. Titles are heavy condensed capitals,
+ * set on the picture or on a flat block that abuts it; the small print is
+ * mono; a rail heads every page; brackets, hairlines that end in a small
+ * square. Its pages are components/updatr/looks/hyperion.tsx; the colours are
+ * the tokens in globals.css, as each page's tone re-scopes them.
+ *
+ * Set by the book: every size is a step of one scale and every distance a
+ * multiple of one unit, both written here and used through the classes below.
+ */
+
+[data-theme="hyperion"] {
+  /* Type: eight steps (from 16 up, each about 1.3 times the last). */
+  --hy-1: 10px; /* furniture only: a ring's numeral, a fact's key */
+  --hy-2: 11px; /* small print: every caption line */
+  --hy-3: 13px; /* reading text; a tab's numerals */
+  --hy-4: 16px; /* a title among several */
+  --hy-5: 20px;
+  --hy-6: 26px;
+  --hy-7: 34px; /* a page's one title */
+  --hy-8: 46px; /* the cover's */
+  /* Display: the wordmark and the count are as wide as the page lets them be. */
+  --hy-mast: min(31.5vw, 164px);
+  --hy-count: min(36vw, 148px);
+
+  /* Space: one unit; a margin, a gutter, a seam between blocks that abut. */
+  --hy-u: 4px;
+  --hy-margin: calc(var(--hy-u) * 5);
+  --hy-gutter: calc(var(--hy-u) * 3);
+  --hy-seam: var(--hy-u);
+  /* The first column of a list (a day, a folio's tab): its words start a gutter past it, on every page. */
+  --hy-label: calc(var(--hy-u) * 12);
+  /* A page's rail, and the distance from it to what the page holds. */
+  --hy-rail: calc(var(--hy-u) * 6);
+  --hy-drop: calc(var(--hy-u) * 4);
+  /* What the bottom bar covers. */
+  --hy-foot: calc(var(--hy-u) * 23);
+}
+
+/* ---------- type ---------- */
+
+[data-theme="hyperion"] .hy-t1 {
+  font-size: var(--hy-1);
+}
+[data-theme="hyperion"] .hy-t2 {
+  font-size: var(--hy-2);
+}
+[data-theme="hyperion"] .hy-t3 {
+  font-size: var(--hy-3);
+}
+[data-theme="hyperion"] .hy-t4 {
+  font-size: var(--hy-4);
+}
+[data-theme="hyperion"] .hy-t5 {
+  font-size: var(--hy-5);
+}
+[data-theme="hyperion"] .hy-t6 {
+  font-size: var(--hy-6);
+}
+[data-theme="hyperion"] .hy-t7 {
+  font-size: var(--hy-7);
+}
+[data-theme="hyperion"] .hy-t8 {
+  font-size: var(--hy-8);
+}
+
+[data-theme="hyperion"] .hy-wide {
+  font-family: var(--font-michroma), sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1.14;
+  text-transform: uppercase;
+}
+/* Every title: heavy condensed capitals, its lines balanced. Leading sits on the unit. */
+[data-theme="hyperion"] .hy-caps {
+  font-family: var(--font-anton), Impact, sans-serif;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 0.94;
+  text-transform: uppercase;
+  text-wrap-style: balance;
+}
+[data-theme="hyperion"] .hy-caps.hy-t4 {
+  letter-spacing: 0.012em;
+  line-height: calc(var(--hy-u) * 4);
+}
+[data-theme="hyperion"] .hy-caps.hy-t5 {
+  line-height: calc(var(--hy-u) * 5);
+}
+[data-theme="hyperion"] .hy-caps.hy-t6 {
+  line-height: calc(var(--hy-u) * 6);
+}
+[data-theme="hyperion"] .hy-caps.hy-t7 {
+  line-height: calc(var(--hy-u) * 8);
+}
+[data-theme="hyperion"] .hy-caps.hy-t8 {
+  line-height: calc(var(--hy-u) * 11);
+}
+[data-theme="hyperion"] .hy-mast {
+  font-size: var(--hy-mast);
+  line-height: 0.8;
+}
+/* The next date's count, as large as its block gives it. */
+[data-theme="hyperion"] .hy-count {
+  font-size: var(--hy-count);
+  line-height: 0.8;
+}
+[data-theme="hyperion"] .hy-count-long {
+  font-size: calc(var(--hy-count) * 0.76);
+}
+/* A tab's numerals: Archivo at its widest. */
+[data-theme="hyperion"] .hy-num {
+  font-family: var(--font-archivo), sans-serif;
+  font-stretch: 125%;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+/*
+ * The caption line, the same everywhere: CODE — Kind · when, in mono small
+ * print with a little tracking, one line of four units. What opens an article
+ * ends it with the drawn arrow.
+ */
+[data-theme="hyperion"] .hy-kick,
+[data-theme="hyperion"] .hy-note {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: var(--hy-2);
+  letter-spacing: 0.06em;
+  line-height: calc(var(--hy-u) * 4);
+  text-transform: uppercase;
+}
+[data-theme="hyperion"] .hy-kick {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(var(--hy-u) * 2);
+}
+/* With a hairline in it, the line's parts sit on its middle. */
+[data-theme="hyperion"] .hy-kick-rule {
+  align-items: center;
+}
+[data-theme="hyperion"] .hy-kick > svg {
+  margin-top: 3px;
+}
+/* A caption line and a credit beside it: with no room for both on the line, the credit is left out whole. */
+[data-theme="hyperion"] .hy-kick-pair {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: var(--hy-gutter);
+  height: calc(var(--hy-u) * 4);
+  overflow: hidden;
+}
+[data-theme="hyperion"] .hy-note {
+  color: var(--ink-soft);
+}
+/* Reading text. */
+[data-theme="hyperion"] .hy-body {
+  font-size: var(--hy-3);
+  line-height: calc(var(--hy-u) * 5);
+}
+/* Small print clamped to the lines its cell has room for (the count is measured: Fill, in the look). */
+[data-theme="hyperion"] .hy-lines {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ---------- the page ---------- */
+
+/* A page: a column that stops where the bottom bar starts. */
+[data-theme="hyperion"] .hy-page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding-bottom: var(--hy-foot);
+}
+/* Its head starts in the same place on every page, on a ground or on a picture. */
+[data-theme="hyperion"] .hy-head {
+  padding-top: calc(var(--hy-u) * 7 + var(--sat));
+  padding-right: var(--hy-margin);
+  padding-left: var(--hy-margin);
+}
+[data-theme="hyperion"] .hy-head-on {
+  position: absolute;
+  inset: 0 0 auto;
+}
+/* The rail: the page's number in a dashed ring, its name, a hairline to a small square, what it carries. */
+[data-theme="hyperion"] .hy-rail {
+  display: flex;
+  align-items: center;
+  gap: var(--hy-gutter);
+  height: var(--hy-rail);
+  margin-bottom: var(--hy-drop);
+}
+/* On a picture it is drawn in the scrim's ink. */
+[data-theme="hyperion"] .hy-rail-on {
+  --ink-soft: color-mix(in srgb, var(--on-scrim) 78%, transparent);
+  --rule-soft: color-mix(in srgb, var(--on-scrim) 42%, transparent);
+  color: var(--on-scrim);
+}
+[data-theme="hyperion"] .hy-folio {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--hy-rail);
+  height: var(--hy-rail);
+  font-size: var(--hy-1);
+  letter-spacing: 0;
+}
+/* Its dashed ring, drawn so it can roll in whole and open its dashes as it lands (hyperion.tsx, Rail). */
+[data-theme="hyperion"] .hy-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+[data-theme="hyperion"] .hy-ring circle {
+  fill: none;
+  stroke: var(--ink-soft);
+  stroke-width: 1;
+}
+[data-theme="hyperion"] .hy-line {
+  position: relative;
+  flex: 1 1 0;
+  min-width: calc(var(--hy-u) * 4);
+  height: 1px;
+  background: var(--rule-soft);
+}
+[data-theme="hyperion"] .hy-line::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  right: 0;
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--ink-soft);
+  background: var(--ground);
+}
+[data-theme="hyperion"] .hy-rail-on .hy-line::after {
+  background: none;
+}
+/* Words at the foot of a picture that is the page: a drop above the bottom bar. */
+[data-theme="hyperion"] .hy-foot {
+  position: absolute;
+  inset: auto var(--hy-margin) calc(var(--hy-foot) + var(--hy-drop));
+}
+/* A block that runs under the bottom bar keeps its words a drop above it. */
+[data-theme="hyperion"] .hy-pad-foot {
+  padding-bottom: calc(var(--hy-foot) + var(--hy-drop));
+}
+/* Two blocks that abut under a picture: the title's, and a column as wide as a list's first one. */
+[data-theme="hyperion"] .hy-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) calc(var(--hy-label) + var(--hy-margin) + var(--hy-gutter));
+}
+/* A light block that bites into a picture's left edge, a drop under the rail; a video's key stands under it. */
+[data-theme="hyperion"] .hy-bite {
+  position: absolute;
+  top: calc(var(--hy-u) * 7 + var(--sat) + var(--hy-rail) + var(--hy-drop));
+  left: 0;
+  width: 76%;
+}
+[data-theme="hyperion"] .hy-bite-block {
+  display: block;
+  width: 100%;
+  padding: var(--hy-drop) var(--hy-margin);
+}
+
+/* ---------- tabs, captions, pictures ---------- */
+
+/* A tab: a page's folio in the contents, as wide as a list's first column. */
+[data-theme="hyperion"] .hy-tab {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--hy-label);
+  height: calc(var(--hy-u) * 7);
+  border: 1px solid var(--rule-soft);
+  font-size: var(--hy-3);
+}
+
+/*
+ * A paper's caption: a flat block over the lower left of its picture, the
+ * same folded and unfolded. Folded, the paper is as tall as the caption, and
+ * the picture shows in the window the caption leaves beside it.
+ */
+[data-theme="hyperion"] .hy-cap {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  width: 64%;
+  padding: 0 var(--hy-gutter) 0 var(--hy-margin);
+  background: var(--ground);
+  color: var(--ink);
+  text-align: left;
+  transition:
+    background-color 200ms ease-out,
+    color 200ms ease-out;
+}
+/* Where a paper's picture sits: the slot's colour until it loads. */
+[data-theme="hyperion"] .hy-still {
+  background: var(--slot);
+}
+
+/* What lies on a picture leaves with it. */
+[data-theme="hyperion"] .hy-over {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: opacity 150ms ease-out;
+}
+/*
+ * A sheet of plates (hyperion.tsx, Sheet): a grid whose tracks the look moves
+ * toward the open plate, so its size is the container the captions measure.
+ */
+[data-theme="hyperion"] .hy-sheet {
+  display: grid;
+  flex: 1 1 0;
+  min-height: 0;
+  gap: var(--hy-seam);
+  container-type: size;
+}
+/*
+ * A plate's foot: its caption, and under it, while the plate stands back, a
+ * shade as tall as the caption and a little more, so the words read on any
+ * picture whatever the plate's height. The picture itself is dimmed a touch
+ * (hy-dim), so the open plate is the lit one.
+ */
+[data-theme="hyperion"] .hy-plate-foot {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+[data-theme="hyperion"] .hy-plate-foot::before {
+  position: absolute;
+  inset: calc(var(--hy-u) * -14) 0 0;
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--scrim) 84%, transparent),
+    color-mix(in srgb, var(--scrim) 58%, transparent) calc(100% - var(--hy-u) * 14),
+    transparent
+  );
+  content: "";
+  opacity: 0;
+  transition: opacity 200ms ease-out;
+}
+[data-theme="hyperion"] .hy-plate-back::before {
+  opacity: 1;
+}
+[data-theme="hyperion"] .hy-dim {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--scrim) 18%, transparent);
+  transition: opacity 200ms ease-out;
+}
+/*
+ * A plate's caption: as wide as the plate at its narrowest (--plate-cap, from
+ * the sheet), so its lines never break anew while the plate changes shape. A
+ * plate that runs across the page keeps a paper's.
+ */
+[data-theme="hyperion"] .hy-plate-cap {
+  position: relative;
+  width: var(--plate-cap);
+}
+[data-theme="hyperion"] .hy-plate-cap-wide {
+  width: 64cqw;
+}
+/* Its words: on the shade while the plate is closed, on the accent when it is the open one. */
+[data-theme="hyperion"] .hy-plate-words {
+  display: block;
+  width: 100%;
+  padding: var(--hy-gutter);
+  text-align: left;
+  transition:
+    background-color 200ms ease-out,
+    color 200ms ease-out;
+}
+[data-theme="hyperion"] .hy-plate-words:not(.tone-accent) {
+  color: var(--on-scrim);
+}
+[data-theme="hyperion"] .hy-plate-cap-wide .hy-plate-words {
+  padding-left: var(--hy-margin);
+}
+/* Under a title set on a picture: dark from the foot, so the words read on any picture. */
+[data-theme="hyperion"] .hy-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--scrim) 92%, transparent),
+    color-mix(in srgb, var(--scrim) 72%, transparent) 36%,
+    transparent 66%
+  );
+  pointer-events: none;
+  transition: opacity 200ms ease-out;
+}
+/* Under a lead's title, which stands taller, and its rail: dark to the title's head, and at the page's. */
+[data-theme="hyperion"] .hy-shade-deep {
+  background:
+    linear-gradient(to top, color-mix(in srgb, var(--scrim) 92%, transparent) 16%, color-mix(in srgb, var(--scrim) 80%, transparent) 48%, transparent 76%),
+    linear-gradient(to bottom, color-mix(in srgb, var(--scrim) 62%, transparent), transparent 22%);
+}
+/*
+ * Under the cover's wordmark and its line: dark at the foot, where the small
+ * print is, and clear by the page's middle, so the clip shows; and under its rail.
+ */
+[data-theme="hyperion"] .hy-shade-cover {
+  background:
+    linear-gradient(to top, color-mix(in srgb, var(--scrim) 90%, transparent) 12%, color-mix(in srgb, var(--scrim) 56%, transparent) 32%, transparent 56%),
+    linear-gradient(to bottom, color-mix(in srgb, var(--scrim) 62%, transparent), transparent 22%);
+}
+/* Under a rail or the small print in a picture's corner. */
+[data-theme="hyperion"] .hy-veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--scrim) 80%, transparent),
+    color-mix(in srgb, var(--scrim) 66%, transparent) 12%,
+    transparent 36%
+  );
+  pointer-events: none;
+  transition: opacity 150ms ease-out;
+}
+/* Brackets in a picture's corners. */
+[data-theme="hyperion"] .hy-brackets {
+  position: absolute;
+  inset: calc(var(--hy-u) * 2);
+  pointer-events: none;
+  transition: opacity 150ms ease-out;
+}
+[data-theme="hyperion"] .hy-brackets i {
+  position: absolute;
+  width: var(--hy-gutter);
+  height: var(--hy-gutter);
+  border: 0 solid var(--on-scrim);
+}
+[data-theme="hyperion"] .hy-brackets i:nth-child(1) {
+  top: 0;
+  left: 0;
+  border-top-width: 1px;
+  border-left-width: 1px;
+}
+[data-theme="hyperion"] .hy-brackets i:nth-child(2) {
+  top: 0;
+  right: 0;
+  border-top-width: 1px;
+  border-right-width: 1px;
+}
+[data-theme="hyperion"] .hy-brackets i:nth-child(3) {
+  right: 0;
+  bottom: 0;
+  border-right-width: 1px;
+  border-bottom-width: 1px;
+}
+[data-theme="hyperion"] .hy-brackets i:nth-child(4) {
+  bottom: 0;
+  left: 0;
+  border-bottom-width: 1px;
+  border-left-width: 1px;
+}
+/*
+ * A video's key (hyperion.tsx, PlayKey): a square of the accent, as tall as a
+ * bar, that opens the story playing. It abuts what names the story: it stands
+ * on a paper's or a plate's caption, in a picture's lower left corner over
+ * the block under it, or at the head of a bar.
+ */
+[data-theme="hyperion"] .hy-key {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: calc(var(--hy-u) * 11);
+  height: calc(var(--hy-u) * 11);
+  transition: opacity 150ms ease-out;
+}
+[data-theme="hyperion"] .hy-key-paper {
+  position: absolute;
+  bottom: var(--paper-band);
+  left: 0;
+}
+[data-theme="hyperion"] .hy-key-plate {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+}
+[data-theme="hyperion"] .hy-key-foot {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+}
+/* A date's own picture, at the end of its row: as wide as the list's first column and its margins. */
+[data-theme="hyperion"] .hy-date-pic {
+  position: relative;
+  flex: none;
+  width: calc(var(--hy-label) + var(--hy-margin) + var(--hy-gutter));
+}
+/*
+ * The index (hyperion.tsx, HyIndex), up out of the bottom bar's square: on the
+ * bar's own ink, so the two are one thing; the week in a sentence on the
+ * accent, then the contents, a row of thirteen units to an entry.
+ */
+[data-theme="hyperion"] .hy-index {
+  --ground: var(--base-ink);
+  --hy-index-row: calc(var(--hy-u) * 13);
+}
+[data-theme="hyperion"] .hy-index-head {
+  position: relative;
+  padding: var(--hy-drop) var(--hy-margin);
+}
+/*
+ * The pop goes a touch past the index's height: the head's red runs on above
+ * it, so the pass shows red, never the bar's ground (Marcos, 7 Dec: "it
+ * should bleed the same color as the upper section red"). The bar clips it.
+ */
+[data-theme="hyperion"] .hy-index-head::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 100%;
+  height: 100lvh;
+  background: inherit;
+  pointer-events: none;
+}
+[data-theme="hyperion"] .hy-index-rail {
+  margin-top: var(--hy-gutter);
+  padding: 0 var(--hy-margin);
+}
+/* The tab of the part of the issue in view, filled; a chosen one fills as it is tapped. */
+[data-theme="hyperion"] .hy-tab {
+  transition:
+    background-color 160ms ease-out,
+    border-color 160ms ease-out,
+    color 160ms ease-out;
+}
+[data-theme="hyperion"] .hy-tab-on {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--ground);
+}
+/* A list's two columns: its first (a day), a gutter, its words. */
+[data-theme="hyperion"] .hy-row {
+  display: grid;
+  grid-template-columns: var(--hy-label) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--hy-gutter);
+  min-width: 0;
+  flex: 1 1 0;
+  padding-left: var(--hy-margin);
+  text-align: left;
+}
+/* The same two columns in the right half of a page, a gutter in from the middle. */
+[data-theme="hyperion"] .hy-row-in {
+  padding-left: var(--hy-gutter);
+}
+/*
+ * The cover (hyperion.tsx, the first page). Its clip is the page's picture,
+ * edge to edge, on the slot's colour until it is in; nothing on it is pressed.
+ */
+[data-theme="hyperion"] .hy-clip {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: var(--slot);
+  pointer-events: none;
+}
+/* Its head: the rail the width of the page, and under it at the right the app's mark (Marcos, 7 Dec: "the red icon below"), a square half again the rail's label (Marcos, 7 Dec: "On cover, the icon has to be bigger"; it was 44 px, as tall as a video's key). */
+[data-theme="hyperion"] .hy-cover-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+[data-theme="hyperion"] .hy-cover-head > .hy-rail {
+  align-self: stretch;
+}
+[data-theme="hyperion"] .hy-mark {
+  flex: none;
+  width: calc(var(--hy-u) * 18);
+  height: calc(var(--hy-u) * 18);
+}
+/*
+ * The next seasons as cards that cover their page (hyperion.tsx, NextCards):
+ * a grid from under the rail to the bottom bar, edge to edge, a seam between
+ * cards. Two columns of equal rows; the soonest, which comes first, takes the
+ * largest card (of three, the page's width; of five, two rows). One or two
+ * cards run the page's width.
+ */
+[data-theme="hyperion"] .hy-cards {
+  display: grid;
+  flex: 1 1 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+  gap: var(--hy-seam);
+  min-height: 0;
+}
+[data-theme="hyperion"] .hy-cards:is([data-cards="1"], [data-cards="2"]) {
+  grid-template-columns: minmax(0, 1fr);
+}
+[data-theme="hyperion"] .hy-cards[data-cards="3"] > :first-child {
+  grid-column: span 2;
+}
+[data-theme="hyperion"] .hy-cards[data-cards="5"] > :first-child {
+  grid-row: span 2;
+}
+[data-theme="hyperion"] .hy-card-cell {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+}
+/*
+ * A card (hyperion.tsx, HyPoster): the old design's poster box in this look's
+ * voice, the caption line over what is coming, at its cell's size. It stands
+ * on the picture slot's colour, so a cut-out key art still reads as a box on
+ * the black page. Its words are sized by the card's width, for half a page;
+ * a card that runs the page's width sets them by half of its own.
+ */
+[data-theme="hyperion"] .hy-poster[data-brand] {
+  --p-ground: var(--slot);
+}
+[data-theme="hyperion"] .hy-card[data-brand] {
+  --p-label: 10cqw;
+  --p-date: 18cqw;
+  --p-pad: 7cqw;
+  --p-rise: 18cqw;
+  height: 100%;
+  aspect-ratio: auto;
+}
+[data-theme="hyperion"] .hy-card-wide[data-brand] {
+  --p-label: 5cqw;
+  --p-date: 9cqw;
+  --p-pad: 3.5cqw;
+  --p-rise: 9cqw;
+}
+/* Its words stand on the card's ground, which clears only above the caption line, so the line reads on any art. */
+[data-theme="hyperion"] .hy-card .poster-text {
+  padding: var(--p-rise) var(--p-pad) var(--p-pad);
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--p-ground) 96%, transparent),
+    color-mix(in srgb, var(--p-ground) 90%, transparent) calc(100% - var(--p-rise)),
+    transparent
+  );
+}
+[data-theme="hyperion"] .hy-poster .hy-kick {
+  margin-bottom: var(--hy-u);
+  color: var(--p-ink);
+}
+/* A page's status line (hyperion.tsx, Status): a small square, then what the open thing is; a drop above the page's things. */
+[data-theme="hyperion"] .hy-status {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--hy-u) * 2);
+  min-height: calc(var(--hy-u) * 8);
+  padding-bottom: var(--hy-drop);
+  color: var(--ink);
+}
+/* The square and what the line says, as wide as the words: one piece of the page (hyperion.tsx, Status). */
+[data-theme="hyperion"] .hy-status-what {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--hy-u) * 2);
+  min-width: 0;
+  margin-right: auto;
+}
+/* The square blinks twice, in steps, when the genre changes. */
+[data-theme="hyperion"] .hy-led {
+  flex: none;
+  width: calc(var(--hy-u) * 1.5);
+  height: calc(var(--hy-u) * 1.5);
+  background: var(--ink);
+  animation: hy-led 480ms steps(1, end) both;
+}
+@keyframes hy-led {
+  0%,
+  50% {
+    opacity: 0;
+  }
+  25%,
+  75%,
+  100% {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-theme="hyperion"] .hy-led {
+    animation: none;
+  }
+}

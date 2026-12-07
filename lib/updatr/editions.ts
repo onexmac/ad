@@ -1,4 +1,4 @@
-import type { Item } from "@/data/updatr/types";
+import type { Cover, Item, NextUp } from "@/data/updatr/types";
 import { rawEditions } from "@/data/updatr/index";
 
 /**
@@ -15,11 +15,15 @@ export type Edition = {
   updatedAt: string;
   items: Item[];
   suggestions: Item[];
+  /** Each followed game's next season or update (the posters at the top). */
+  next: NextUp[];
+  /** The cover's clip and the entry it is of, when the week has one. */
+  cover?: Cover;
 };
 
 const asEdition = (raw: unknown): Edition => {
   const r = raw as Edition;
-  return { year: r.year, week: r.week, date: r.date, updatedAt: r.updatedAt, items: r.items ?? [], suggestions: r.suggestions ?? [] };
+  return { year: r.year, week: r.week, date: r.date, updatedAt: r.updatedAt, items: r.items ?? [], suggestions: r.suggestions ?? [], next: r.next ?? [], ...(r.cover ? { cover: r.cover } : {}) };
 };
 
 export const editions: Edition[] = rawEditions.map(asEdition);

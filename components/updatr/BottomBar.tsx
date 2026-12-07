@@ -1,10 +1,14 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { AnimatePresence, animate, motion, useMotionValue, useScroll, useTransform } from "motion/react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { AnimatePresence, animate, motion, useMotionTemplate, useMotionValue, useScroll, useTransform } from "motion/react";
 import { springs } from "@/lib/histok/springs";
 import { haptic } from "@/lib/histok/haptic";
 import { freshVelocity, lerp } from "@/lib/updatr/flight";
+import { harmonics } from "@/lib/harmonics";
+import { scrollTarget, scrollTop } from "@/lib/updatr/scroller";
+import { ARROW_WEIGHT } from "@/lib/updatr/arrows";
+import { FRAME_R, useFrame } from "./Frame";
 
 export type Tab = { id: string; label: string; anchor: string };
 
@@ -20,6 +24,14 @@ const COLUMN = 520;
 const GUTTER = 3;
 /** The ink square's share of the frame at the very top of the issue. */
 const MIN_FILL = 0.16;
+/**
+ * In the vvt frame (components/updatr/Frame.tsx) the square sits INSET from
+ * the frame's lower right corner, so that corner is the frame's curve drawn
+ * inward (harmonics): 28 − 12 = 16. Its other corners stay square; the bar,
+ * once open, takes the same curve at its lower left. The ink inside follows
+ * the square's corner across the gutter and the hairline (16 − 3 − 1 = 12).
+ */
+const CORNER = harmonics(FRAME_R, INSET, 0);
 /** Histok's chrome spring. */
 const HOME_SPRING = { type: "spring" as const, stiffness: 280, damping: 30, mass: 1 };
 /** Scrolling this far with the bar open folds it back. */
@@ -30,6 +42,54 @@ const READY_AT = 0.9;
 const READY_MS = 320;
 /** After choosing a section: time for the paper block to land before folding. */
 const PICK_FOLD_MS = 240;
+/*
+ * 2xpop (Eva lingo, once slide and pop; Marcos, 7 Dec: "grow from the box,
+ * grow in two steps slide and pop", as the green button grows into its sheet in Adelante's control
+ * usuarios, components/pads/movil/nuevo-usuario-sheet.tsx): where the bar
+ * carries an index, the square first slides out into the bar, its width, and
+ * then, the same element, pops up into the index, its height, a touch past
+ * and back. It folds the other way round: down into the bar, then back into
+ * the square.
+ */
+/** The pop starts this long after the slide. */
+const POP_AFTER = 0.18;
+/** The pop: a touch past its height and back. */
+const POP = { type: "spring" as const, stiffness: 340, damping: 26, mass: 1 };
+/** Folding down: near critical, no pass beyond. */
+const UNPOP = { type: "spring" as const, stiffness: 300, damping: 34, mass: 1 };
+/** The slide back into the square waits this long for the fold down. */
+const UNSLIDE_AFTER = 0.12;
+/** A pull this long folds the index down into the bar; the bar's own pull follows. */
+const POP_PULL = 220;
+/** Its words flap in once the pop is this far up; its rows take taps from here on. */
+const SHOWN_AT = 0.5;
+/** Choosing a page in the index: time for its tab to land before folding. */
+const PICK_INDEX_MS = 320;
+/**
+ * The close key: at the bar's right end, where the square was, it grows in
+ * with the pop (as the bar lands, where there is no index) and pushes the
+ * tabs over (Marcos, 7 Dec: "where archive is there should soon grow an x
+ * button to close it down"). It is as wide as the bar's keys are tall.
+ */
+const KEY = BAR_H - 10;
+/**
+ * Its X, drawn as the app icon draws its arrow (Marcos, 7 Dec: "The x ought
+ * to be bigger like the arrow of the icon"): the house arrows' stroke and
+ * square caps (lib/updatr/arrows.ts), its inked box the share of the key the
+ * arrow takes of the icon's square (scripts/updatr/icon.mjs, SIZE). On their
+ * 16 grid: two bars corner to corner, and the size that inks that share.
+ */
+const X_CUT = "M4 4L12 12M12 4L4 12";
+const X_SHARE = 0.48;
+const X_SIZE = (16 * KEY * X_SHARE) / (8 + ARROW_WEIGHT * Math.SQRT2);
+/**
+ * ...and it spins as it grows, with the rest of the menu ("spin grow while the
+ * rest of the ui is happening"): it comes in a plus, small, and turns into the
+ * X as the pop lands, a touch past and back with it; folding, the other way.
+ */
+const X_SPIN = -135;
+/** The lines between the keys: short, centred, never the bar's height ("not end to end"). */
+const SEP_H = 24;
 
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 
@@ -37,8 +97,8 @@ const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
  * Home: a square in the bottom-right corner whose ink grows from the corner as
  * you read, from a small block at the cover to a full square at the colophon,
  * with the page you are on in its top-left. Tap it and the ink keeps growing:
- * the square opens into the home bar (the issue's sections, the active one
- * naming where you are). Choosing a section, tapping elsewhere (that tap only
+ * the square opens into the home bar (Top, Watch and Archive, the active one
+ * naming where you are, and a key that closes it where the square was). Choosing a section, tapping elsewhere (that tap only
  * dismisses), scrolling, Escape, or a pull down or right on the bar folds it
  * back into the square. One spring value (open, 0..1) drives the whole morph,
  * so a finger can hold it anywhere in between. It steps aside while an article
@@ -51,6 +111,8 @@ export function BottomBar({
   folio,
   hidden = false,
   onGo,
+  index,
+  onJump,
 }: {
   tabs: Tab[];
   active: string;
@@ -60,8 +122,17 @@ export function BottomBar({
   /** An article is open: the square steps out of the way. */
   hidden?: boolean;
   onGo: (tab: Tab) => void;
+  /**
+   * The index the bar pops up into (slide and pop, above), above its tabs: what
+   * it renders, told the folio in view, the page chosen in it and whether its
+   * words are shown. A tap on anything in it with a `data-anchor` goes there.
+   */
+  index?: (o: { folio: string; picked: string | null; shown: boolean }) => ReactNode;
+  /** Go to a page chosen in the index. */
+  onJump?: (anchor: string) => void;
 }) {
-  const { scrollYProgress } = useScroll();
+  const frame = useFrame();
+  const { scrollYProgress } = useScroll({ container: frame });
   const box = useRef<HTMLDivElement>(null);
   const face = useRef<HTMLButtonElement>(null);
   const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
@@ -72,6 +143,13 @@ export function BottomBar({
   const [picked, setPicked] = useState<string | null>(null);
   const [pressed, setPressed] = useState(false);
   const open = useMotionValue(0);
+  // The pop: 0 at the bar, 1 with the index up; and the index's height, measured.
+  const grow = useMotionValue(0);
+  const indexH = useMotionValue(0);
+  const indexBox = useRef<HTMLDivElement>(null);
+  const [shown, setShown] = useState(false);
+  const shownRef = useRef(false);
+  const [pickedRow, setPickedRow] = useState<string | null>(null);
   const span = useMotionValue(360); // the bar's full width, measured
   const foldTimer = useRef<number | null>(null);
   const jumping = useRef(false);
@@ -93,6 +171,29 @@ export function BottomBar({
     window.addEventListener("resize", measure);
     return () => window.removeEventListener("resize", measure);
   }, [span]);
+
+  // The index's height, whatever its words come to.
+  useLayoutEffect(() => {
+    const el = indexBox.current;
+    if (!el) return;
+    const measure = () => indexH.set(el.offsetHeight);
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    measure();
+    return () => ro.disconnect();
+  }, [indexH, index]);
+
+  // Its words flap in once the pop is well up, and its rows take taps.
+  useEffect(
+    () =>
+      grow.on("change", (v) => {
+        const s = openRef.current && v >= SHOWN_AT;
+        if (s === shownRef.current) return;
+        shownRef.current = s;
+        setShown(s);
+      }),
+    [grow],
+  );
 
   // Spoken progress, written straight to the label (no re-render per scroll step).
   useEffect(() => {
@@ -117,9 +218,11 @@ export function BottomBar({
     [open],
   );
 
-  // The frame morphs from the corner square to the full bar.
+  // The frame morphs from the corner square to the full bar (the slide), then up into the index (the pop).
   const width = useTransform(() => lerp(SQUARE, span.get(), clamp01(open.get())));
-  const height = useTransform(() => lerp(SQUARE, BAR_H, clamp01(open.get())));
+  const height = useTransform(() => lerp(SQUARE, BAR_H, clamp01(open.get())) + indexH.get() * Math.max(0, grow.get()));
+  // The index's furniture comes in with the pop; its words flap in on their own.
+  const indexOpacity = useTransform(grow, [0.3, 0.8], [0, 1], { clamp: true });
   // Folded, a ground gutter keeps the ink apart from whatever is behind (a dark
   // photo, the dossier): the progress always reads as a block inside a frame.
   const gutter = useTransform(open, [0, 0.6], [GUTTER, 0], { clamp: true });
@@ -134,6 +237,14 @@ export function BottomBar({
   const folioOpacity = useTransform(open, [0, 0.35], [1, 0], { clamp: true });
   const tabsOpacity = useTransform(open, [0.6, 1], [0, 1], { clamp: true });
   const tabsY = useTransform(open, [0, 1], [10, 0], { clamp: true });
+  // In the frame: the open bar's lower left takes the frame's curve too, and
+  // the ink, wherever it reaches a rounded corner, follows it across the
+  // gutter and the hairline (never more than half its own size).
+  const leftCorner = useTransform(open, [0.4, 1], [0, CORNER], { clamp: true });
+  const inkCorner = useTransform(() => Math.min(harmonics(CORNER, gutter.get() + 1, 0), inkW.get() / 2, inkH.get() / 2));
+  const inkLeft = useTransform(() =>
+    Math.min(harmonics(leftCorner.get(), gutter.get() + 1, 0), inkH.get() / 2) * clamp01((fill.get() - 0.9) / 0.1),
+  );
   const shadow = useTransform(
     open,
     (v) => `0 18px 40px -18px rgba(11,11,11,${(0.55 * clamp01(v)).toFixed(3)})`,
@@ -150,15 +261,32 @@ export function BottomBar({
     if (!v) {
       jumping.current = false;
       setPicked(null);
+      setPickedRow(null);
+      shownRef.current = false;
+      setShown(false);
       // Keyboard focus never stays on a face that is going away: it returns
       // to the square once the square is live again (see below).
       if (box.current?.contains(document.activeElement)) refocus.current = true;
     } else {
       openedAt.current = performance.now();
     }
+    const was = openRef.current;
     openRef.current = v;
     setIsOpen(v);
-    animate(open, v ? 1 : 0, { ...HOME_SPRING, velocity });
+    if (!index) {
+      animate(open, v ? 1 : 0, { ...HOME_SPRING, velocity });
+      return;
+    }
+    if (v) {
+      // Slide, then pop; from a hold in between, both straight back up.
+      animate(open, 1, { ...HOME_SPRING, velocity: open.get() < 1 ? velocity : 0 });
+      animate(grow, 1, { ...POP, velocity: open.get() >= 1 ? velocity : 0, delay: was || open.get() > 0.5 ? 0 : POP_AFTER });
+      return;
+    }
+    // Down into the bar, then back into the square.
+    const up = grow.get() > 0.02;
+    animate(grow, 0, { ...UNPOP, velocity: up ? velocity : 0 });
+    animate(open, 0, { ...HOME_SPRING, velocity: up ? 0 : velocity, delay: up ? UNSLIDE_AFTER : 0 });
   };
   const expand = (fromKeyboard: boolean) => {
     if (openRef.current) return;
@@ -186,7 +314,7 @@ export function BottomBar({
   // While open: a tap elsewhere (which then only dismisses), a scroll, or Escape folds it back.
   useEffect(() => {
     if (!isOpen) return;
-    const y0 = window.scrollY;
+    const y0 = scrollTop();
     const onDown = (e: PointerEvent) => {
       if (!box.current || box.current.contains(e.target as Node)) return;
       fold();
@@ -201,17 +329,18 @@ export function BottomBar({
       window.setTimeout(() => document.removeEventListener("click", s, true), 600);
     };
     const onScroll = () => {
-      if (!jumping.current && Math.abs(window.scrollY - y0) > SCROLL_FOLD_PX) fold();
+      if (!jumping.current && Math.abs(scrollTop() - y0) > SCROLL_FOLD_PX) fold();
     };
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") fold();
     };
+    const scroller = scrollTarget();
     document.addEventListener("pointerdown", onDown, true);
-    window.addEventListener("scroll", onScroll, { passive: true });
+    scroller.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("keydown", onKey);
     return () => {
       document.removeEventListener("pointerdown", onDown, true);
-      window.removeEventListener("scroll", onScroll);
+      scroller.removeEventListener("scroll", onScroll);
       window.removeEventListener("keydown", onKey);
       // A pending swallow is for the tap that folded the bar: it outlives the
       // open state and removes itself on that click or after its timeout.
@@ -255,6 +384,17 @@ export function BottomBar({
     };
   }, []);
 
+  // A page chosen in the index: its tab lands on it, the page follows, then it folds.
+  const pick = (anchor: string) => {
+    if (!shownRef.current || grow.get() < READY_AT || performance.now() - openedAt.current < READY_MS) return;
+    haptic.select();
+    setPickedRow(anchor);
+    jumping.current = true;
+    onJump?.(anchor);
+    clearFoldTimer();
+    foldTimer.current = window.setTimeout(() => fold(), PICK_INDEX_MS);
+  };
+
   const go = (t: Tab, at: number) => {
     if (!readyRef.current || at - openedAt.current < READY_MS) return;
     haptic.select();
@@ -266,6 +406,14 @@ export function BottomBar({
     foldTimer.current = window.setTimeout(() => fold(), PICK_FOLD_MS);
   };
   const current = picked ?? active;
+  const closeIn = useTransform(() => (index ? Math.max(0, grow.get()) : clamp01((open.get() - 0.6) / 0.4)));
+  const closeW = useTransform(() => KEY * Math.min(1.1, closeIn.get()));
+  const closeShown = useTransform(() => clamp01(closeIn.get()));
+  const closeSpin = useTransform(() => (1 - closeIn.get()) * X_SPIN);
+  const columns = useMotionTemplate`repeat(${tabs.length}, minmax(0, 1fr)) ${closeW}px`;
+  // The keys sit 5 px inside the open bar's rounded corners; the last tab's lower right is drawn from the corner across the close key too.
+  const edge = frame ? harmonics(CORNER, 5, 0) : 0;
+  const lastCorner = useTransform(() => (frame ? `${harmonics(CORNER, 5 + closeW.get(), 0)}px ${edge}px` : "0px"));
 
   return (
     // Only the square itself is fixed: iOS Safari tints its toolbar from
@@ -277,7 +425,10 @@ export function BottomBar({
           className="fixed z-30 overflow-hidden"
           style={{
             right: `max(${INSET}px, calc((100% - ${COLUMN}px) / 2 + ${INSET}px))`,
-            bottom: `calc(var(--sab) + ${INSET}px)`,
+            // Above the frame's end, or the home indicator where there is no frame.
+            bottom: `calc(var(--frame-b, var(--sab)) + ${INSET}px)`,
+            borderBottomRightRadius: frame ? CORNER : 0,
+            borderBottomLeftRadius: frame ? leftCorner : 0,
             width,
             height,
             boxShadow: shadow,
@@ -321,7 +472,12 @@ export function BottomBar({
             g.v = ((d - g.d) / Math.max(1, now - g.t)) * 1000;
             g.d = d;
             g.t = now;
-            open.set(1 - Math.min(1, d / 160));
+            if (index) {
+              // The index folds down into the bar first, then the bar into the square.
+              grow.stop();
+              grow.set(1 - Math.min(1, d / POP_PULL));
+              open.set(1 - Math.min(1, Math.max(0, d - POP_PULL) / 160));
+            } else open.set(1 - Math.min(1, d / 160));
           }}
           onPointerLeave={() => setPressed(false)}
           onPointerUp={(e) => {
@@ -331,7 +487,7 @@ export function BottomBar({
             drag.current = null;
             if (!g.on) return;
             const v = freshVelocity(g.v, g.t);
-            if (open.get() < 0.72 || v > 450) fold(-v / 160);
+            if (index ? grow.get() < 0.72 || v > 450 : open.get() < 0.72 || v > 450) fold(-v / (index ? POP_PULL : 160));
             else setOpen(true);
           }}
           onPointerCancel={(e) => {
@@ -350,12 +506,12 @@ export function BottomBar({
           }}
         >
           {/* Hairline frame: where the square ends. */}
-          <span aria-hidden className="pointer-events-none absolute inset-0 border border-ink" />
+          <span aria-hidden className="pointer-events-none absolute inset-0 border border-ink" style={{ borderRadius: "inherit" }} />
           {/* The ink: reading progress, then the bar itself. */}
           <motion.span
             aria-hidden
             className="pointer-events-none absolute bg-ink"
-            style={{ right: gutter, bottom: gutter, width: inkW, height: inkH }}
+            style={{ right: gutter, bottom: gutter, width: inkW, height: inkH, borderBottomRightRadius: frame ? inkCorner : 0, borderBottomLeftRadius: frame ? inkLeft : 0 }}
           />
 
           {/* Folded face: the page you are on. Tap to open. The blend sits on
@@ -377,6 +533,29 @@ export function BottomBar({
             <span className="mono absolute left-[7px] top-[6px] text-[10px] leading-none text-paper">{folio}</span>
           </motion.button>
 
+          {/* Popped face: the index, above the tabs, at its full size from the start: the pop uncovers it. */}
+          {index ? (
+            <motion.div
+              ref={indexBox}
+              className="absolute right-0 flex flex-col"
+              style={{
+                bottom: BAR_H,
+                width: span,
+                // Never past the top of the screen, a margin under its safe area.
+                maxHeight: `calc(100lvh - var(--frame-b, var(--sab, 0px)) - var(--sat, 0px) - ${BAR_H + INSET * 3}px)`,
+                opacity: indexOpacity,
+                pointerEvents: shown ? "auto" : "none",
+              }}
+              inert={!shown}
+              onClick={(e) => {
+                const anchor = (e.target as HTMLElement).closest("[data-anchor]")?.getAttribute("data-anchor");
+                if (anchor) pick(anchor);
+              }}
+            >
+              {index({ folio, picked: pickedRow, shown })}
+            </motion.div>
+          ) : null}
+
           {/* Open face: the issue's sections. */}
           <motion.div
             className="absolute inset-x-0 bottom-0 text-paper"
@@ -388,8 +567,26 @@ export function BottomBar({
               className="absolute inset-x-0 top-0 h-[2px] origin-left bg-accent"
               style={{ scaleX: scrollYProgress }}
             />
-            <div className="grid h-full p-[5px]" style={{ gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))` }}>
-              {tabs.map((t) => {
+            <motion.div className="relative grid h-full p-[5px]" style={{ gridTemplateColumns: columns }}>
+              {/* The lines between the keys, each in the cell to its right (out of the flow, it takes the cell as its box);
+                  as a segmented control does, none beside the lit key. The close key's grows in with it. */}
+              {tabs.slice(1).map((t, i) => {
+                const by = t.id === current || tabs[i].id === current;
+                return (
+                  <span
+                    key={`sep-${t.id}`}
+                    aria-hidden
+                    className="pointer-events-none absolute left-0 top-1/2 w-px -translate-x-1/2 -translate-y-1/2 bg-paper/20 transition-opacity duration-200"
+                    style={{ gridColumn: i + 2, gridRow: 1, height: SEP_H, opacity: by ? 0 : 1 }}
+                  />
+                );
+              })}
+              <motion.span
+                aria-hidden
+                className="pointer-events-none absolute left-0 top-1/2 w-px -translate-x-1/2 -translate-y-1/2 bg-paper/20"
+                style={{ gridColumn: tabs.length + 1, gridRow: 1, height: SEP_H, opacity: tabs[tabs.length - 1]?.id === current ? 0 : closeShown }}
+              />
+              {tabs.map((t, i) => {
                 const on = t.id === current;
                 return (
                   <motion.button
@@ -410,6 +607,7 @@ export function BottomBar({
                         layoutId="updatr-tab"
                         transition={springs.snappy}
                         className="pointer-events-none absolute inset-0 bg-paper"
+                        style={{ borderBottomLeftRadius: i === 0 ? edge : 0, borderBottomRightRadius: i === tabs.length - 1 ? lastCorner : 0 }}
                       />
                     ) : null}
                     <span className={`mono relative ${on ? "text-ink" : "text-paper/60"}`}>{t.label}</span>
@@ -432,7 +630,30 @@ export function BottomBar({
                   </motion.button>
                 );
               })}
-            </div>
+              <motion.button
+                type="button"
+                aria-label="Close"
+                whileTap={{ scale: 0.92 }}
+                transition={springs.snappy}
+                onClick={() => {
+                  haptic.select();
+                  fold();
+                }}
+                className="relative flex min-w-0 items-center justify-center overflow-hidden"
+                style={{ WebkitTapHighlightColor: "transparent" }}
+              >
+                <motion.svg
+                  width={X_SIZE}
+                  height={X_SIZE}
+                  viewBox="0 0 16 16"
+                  aria-hidden
+                  className="block flex-none"
+                  style={{ scale: closeIn, rotate: closeSpin, opacity: closeShown }}
+                >
+                  <path d={X_CUT} fill="none" stroke="currentColor" strokeWidth={ARROW_WEIGHT} strokeLinecap="square" />
+                </motion.svg>
+              </motion.button>
+            </motion.div>
           </motion.div>
         </motion.div>
     </nav>

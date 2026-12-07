@@ -1,14 +1,14 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, LayoutGroup, animate, motion, useScroll, useSpring, useTransform } from "motion/react";
 import { springs } from "@/lib/histok/springs";
 import { haptic } from "@/lib/histok/haptic";
 import { kindLabel, kindOrder, type Franchise, type Item, type Kind } from "@/data/updatr/types";
 import { SNAPSHOT, countdown, daysFrom, dot, pad, spell } from "@/lib/updatr/format";
-import { buildIssue } from "@/lib/updatr/issue";
+import { buildIssue, isReel, stillOf } from "@/lib/updatr/issue";
 import { HoldImage, type OpenFrom } from "./HoldImage";
-import { Detail } from "./Detail";
+import { Detail, PlayGlyph } from "./Detail";
 import { Row } from "./GridScreen";
 import { VariantSwitch } from "./VariantSwitch";
 import { SnapStrip } from "./SnapStrip";
@@ -18,21 +18,35 @@ import { useEdgeSquish } from "./useEdgeSquish";
 import { PullReadout, ReloadScreen, useBottomPull, useEdgePull } from "./Reload";
 import { ItemLike } from "./ItemLike";
 import { PressLike } from "./PressLike";
+import { Poster, demoNext, moreNext, orderNext } from "./NextUp";
+import { LAB, LEADS, TONES, firstLook, type LeadKind } from "@/lib/updatr/lab";
+import { PieceStage, type Ctx, type Spec } from "./looks/kit";
+import { NoirDates, NoirNextUp, NoirPapers } from "./looks/noir";
+import { HyIndex, hyperionPages } from "./looks/hyperion";
+import { spinePages } from "./looks/spine";
+import type { NextUp } from "@/data/updatr/types";
 import { catalog, fetchLatest, LATEST_URL, newer, type Edition } from "@/lib/updatr/editions";
-import { markSeen, nudge, pickSuggestions, useFrozenTaste } from "@/lib/updatr/taste";
+import { BEYOND, markSeen, nudge, pickSuggestions, useFrozenTaste } from "@/lib/updatr/taste";
+import { beginVisit, endVisit } from "@/lib/updatr/telemetry";
+import { TelemetryReadout } from "./Telemetry";
 import { Editions, EditionsReadout } from "./Editions";
+import { Changes } from "./Changes";
 import { Watching } from "./Watching";
 import { Arrow } from "./Arrow";
 import { GROW_SPRING, Grow } from "./Grow";
 import { Page, snapOff, usePageProgress, useSnapPages } from "./Pages";
+import { Frame, FrameScope, useFrame } from "./Frame";
+import { contentY, lockScroll, scrollTarget, scrollToY, scrollTop, viewRect } from "@/lib/updatr/scroller";
+import { SyncBlock } from "./SyncBlock";
+import { useSyncLifecycle } from "@/lib/updatr/sync";
 
 /* ---------- navigation ---------- */
 
 /** Four tabs; each owns a run of sections, in page order. */
+// The bar's keys (Marcos, 7 Dec: "top (takes you to the top), watch (currently
+// watching list ...), archive"); every page of the issue is in its index.
 const TABS: Tab[] = [
-  { id: "issue", label: "Issue", anchor: "top" },
-  { id: "latest", label: "Latest", anchor: "latest" },
-  { id: "dates", label: "Dates", anchor: "countdown" },
+  { id: "issue", label: "Top", anchor: "top" },
   { id: "watch", label: "Watch", anchor: "watching" },
   { id: "archive", label: "Archive", anchor: "archive" },
 ];
@@ -43,11 +57,11 @@ function springScrollTo(id: string) {
   const el = document.getElementById(id);
   if (!el) return;
   // Pages: the jump lands on the page's top, with snapping off on the way.
-  const target = id === "top" ? 0 : Math.max(0, el.getBoundingClientRect().top + window.scrollY);
+  const target = id === "top" ? 0 : Math.max(0, contentY(el));
   scrolling?.stop();
   snapOff(true);
   const done = () => snapOff(false);
-  const ctl = animate(window.scrollY, target, { ...springs.settling, onUpdate: (v) => window.scrollTo(0, v), onComplete: done });
+  const ctl = animate(scrollTop(), target, { ...springs.settling, onUpdate: (v) => scrollToY(v), onComplete: done });
   scrolling = { stop: () => (ctl.stop(), done()) };
   const stop = () => scrolling?.stop();
   window.addEventListener("wheel", stop, { once: true, passive: true });
@@ -68,7 +82,8 @@ function Reveal({ children, className, delay = 0, y = 18 }: { children: ReactNod
 /** Scroll-linked rise (Histok's card rise): grows from smaller as it comes up into view. */
 function Rise({ children, className, from = 0.84 }: { children: ReactNode; className?: string; from?: number }) {
   const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "start 58%"] });
+  const container = useFrame();
+  const { scrollYProgress } = useScroll({ container, target: ref, offset: ["start end", "start 58%"] });
   // On a page, it rises with the page's arrival.
   const page = usePageProgress();
   const source = useTransform(() => (page ? Math.max(0, Math.min(1, (page.get() - 0.25) / 0.7)) : scrollYProgress.get()));
@@ -83,9 +98,9 @@ function Rise({ children, className, from = 0.84 }: { children: ReactNode; class
 }
 
 /** A page's running head: its folio and name, and what it carries on the right. */
-function Folio({ n, label, right, dark = false }: { n: string; label: string; right?: ReactNode; dark?: boolean }) {
+function Folio({ n, label, right, onPhoto = false }: { n: string; label: string; right?: ReactNode; onPhoto?: boolean }) {
   return (
-    <div className={`mono flex items-baseline justify-between gap-4 ${dark ? "text-paper/60" : "text-ink-soft"}`}>
+    <div className={`u-folio mono ${onPhoto ? "text-on-scrim/70" : "text-ink-soft"}`}>
       <span className="truncate">
         <span className="text-accent">P.{n}</span> — {label}
       </span>
@@ -94,10 +109,139 @@ function Folio({ n, label, right, dark = false }: { n: string; label: string; ri
   );
 }
 
+/**
+ * A picture and its title, sharing a page, the way the look sets them
+ * (lib/updatr/lab.ts): the title over the picture on a scrim; a panel laid on
+ * it; a flat block above it (the title on the accent, an info bar, then the
+ * picture); the picture dimmed, with a bar of the accent between two lines of
+ * small print; or a plate, the picture framed on the page under its title.
+ */
+function Lead({
+  kind,
+  folio,
+  label,
+  item,
+  code,
+  kicker,
+  image,
+  titleClass,
+  offset = "left",
+  onRead,
+}: {
+  kind: LeadKind;
+  folio: string;
+  label: string;
+  item: Item;
+  code?: string;
+  kicker: string;
+  /** The picture, filling the box it is put in. */
+  image: ReactNode;
+  /** The title's own classes in the app's look. */
+  titleClass: string;
+  offset?: "left" | "right";
+  onRead: () => void;
+}) {
+  const when = item.when && item.status !== "out" ? countdown(item.when) : dot(item.date);
+  if (kind === "block") {
+    return (
+      <div className="flex h-full flex-col">
+        <div className="grid grid-cols-[minmax(0,2.1fr)_minmax(0,1fr)] pt-[var(--sat)]">
+          <button type="button" onClick={onRead} className="tone-accent px-4 pb-4 pt-5 text-left">
+            <span className={`u-title line-clamp-5 ${titleClass}`}>{item.title}</span>
+          </button>
+          <p className="mono px-3 pt-5 text-right leading-[1.7] text-ink-soft">
+            <span className="text-accent">P.{folio}</span>
+            <br />
+            {label}
+            <br />
+            {code}
+          </p>
+        </div>
+        <div className="tone-inverse mono flex justify-between gap-3 px-4 py-[7px]">
+          <span className="truncate">{kicker}</span>
+          <span className="shrink-0">{when}</span>
+        </div>
+        <div className="relative min-h-0 flex-1">{image}</div>
+      </div>
+    );
+  }
+  if (kind === "bar") {
+    return (
+      <div className="relative h-full">
+        {image}
+        <div className="pointer-events-none absolute inset-0 bg-scrim/50" />
+        <div className="pointer-events-none absolute inset-x-5 top-[calc(28px+var(--sat))] text-on-scrim">
+          <Folio n={folio} label={label} right={code} onPhoto />
+          <p className={`u-title mt-5 line-clamp-5 ${titleClass}`}>{item.title}</p>
+        </div>
+        <div className="pointer-events-none absolute inset-x-5 bottom-[108px] text-on-scrim">
+          <div className="mono flex justify-between gap-3 pb-2 text-on-scrim/80">
+            <span>{kindLabel[item.kind]}</span>
+            <span className="truncate">{item.source}</span>
+          </div>
+          <div className="h-[14px] bg-accent" />
+          <div className="mono flex justify-between gap-3 pt-2 text-on-scrim/80">
+            <span>{code}</span>
+            <span>{when}</span>
+          </div>
+        </div>
+      </div>
+    );
+  }
+  if (kind === "plate") {
+    return (
+      <div className="flex h-full flex-col px-5 pb-[92px] pt-[calc(28px+var(--sat))]">
+        <Folio n={folio} label={label} right={code} />
+        <button type="button" onClick={onRead} className="mt-4 block text-left">
+          <span className={`u-title line-clamp-4 ${titleClass}`}>{item.title}</span>
+        </button>
+        <div className="mono mt-3 grid grid-cols-[auto_1fr_auto] gap-3 border-t border-rule pt-2 text-ink-soft">
+          <span>{kindLabel[item.kind]}</span>
+          <span className="truncate">{item.source}</span>
+          <span>{when}</span>
+        </div>
+        <div className={`relative mt-4 min-h-0 flex-1 ${offset === "right" ? "ml-12" : "mr-12"}`}>{image}</div>
+      </div>
+    );
+  }
+  if (kind === "panel") {
+    return (
+      <div className="relative h-full">
+        {image}
+        <div className="pointer-events-none absolute inset-x-0 top-0 bg-gradient-to-b from-scrim/85 via-scrim/40 to-transparent px-5 pb-20 pt-[calc(28px+var(--sat))]">
+          <Folio n={folio} label={label} right={code} onPhoto />
+        </div>
+        <Reveal className="absolute bottom-[92px] left-0 w-[84%]">
+          <button type="button" onClick={onRead} className="block w-full bg-paper px-5 pb-5 pt-4 text-left text-ink">
+            <span className="mono block text-ink-soft">{kicker}</span>
+            <span className={`u-sub mt-2 line-clamp-3 ${titleClass}`}>{item.title}</span>
+            <span className="mt-2 line-clamp-2 text-[13px] leading-[1.4] text-ink-soft">{item.dek}</span>
+            <span className="mono mt-3 inline-flex items-center gap-1">
+              Read <Arrow dir="downRight" />
+            </span>
+          </button>
+        </Reveal>
+      </div>
+    );
+  }
+  return (
+    <div className="relative h-full">
+      {image}
+      <div className="pointer-events-none absolute inset-x-0 top-0 bg-gradient-to-b from-scrim/70 to-transparent px-5 pb-16 pt-[calc(28px+var(--sat))]">
+        <Folio n={folio} label={label} right={code} onPhoto />
+      </div>
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-scrim/90 via-scrim/55 to-transparent px-5 pb-[96px] pt-36 text-on-scrim">
+        <p className="mono text-on-scrim/70">{kicker}</p>
+        <p className={`u-title mt-2 line-clamp-5 ${titleClass}`}>{item.title}</p>
+      </div>
+    </div>
+  );
+}
+
 function Marquee({ items }: { items: string[] }) {
   const line = items.join("   ■   ");
   return (
-    <div className="overflow-hidden border-y border-rule bg-ink py-[9px] text-paper">
+    <div className="u-marquee overflow-hidden border-y border-rule bg-ink py-[9px] text-paper">
       <div className="updatr-marquee mono flex w-max whitespace-nowrap">
         <span className="pr-12">{line}</span>
         <span className="pr-12" aria-hidden>
@@ -110,13 +254,31 @@ function Marquee({ items }: { items: string[] }) {
 
 /* ---------- screen ---------- */
 
-export function MagazineScreen({ editions: initial, franchises }: { editions: Edition[]; franchises: Franchise[] }) {
+export function MagazineScreen({
+  editions: initial,
+  franchises,
+  version = "",
+}: {
+  editions: Edition[];
+  franchises: Franchise[];
+  /** The app's version, read from its changelog (lib/updatr/version.ts); a lab shows none (docs/changelog.md). */
+  version?: string;
+}) {
+  // The list of changes, opened from the version at the colophon's foot.
+  const [log, setLog] = useState(false);
+  const showVersion = LAB === "app" && !!version;
+  const closeLog = useCallback(() => setLog(false), []);
   const byId = useMemo(() => Object.fromEntries(franchises.map((f) => [f.id, f])), [franchises]);
   // The weekly editions the app carries, newest first; a pull past the bottom
   // can bring a newer one in from the server without a reload.
   const [eds, setEds] = useState(initial);
   const newest = eds[0];
-  const [view, setView] = useState({ year: newest.year, week: newest.week });
+  const [view, setView] = useState(() => {
+    // A lab's own start: `?week=48` opens on that issue, to check a fuller week.
+    const week = LAB !== "app" && typeof location !== "undefined" ? Number(new URLSearchParams(location.search).get("week")) : 0;
+    const at = (week && initial.find((e) => e.week === week)) || newest;
+    return { year: at.year, week: at.week };
+  });
   const ed = eds.find((e) => e.year === view.year && e.week === view.week) ?? newest;
   const issueNo = ed.week;
   // What the fetch screen is doing: checking the server, or opening a past issue.
@@ -127,24 +289,66 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
   const latest = newest.week;
   const weeks = useMemo(() => new Map(eds.filter((e) => e.year === newest.year).map((e) => [e.week, e])), [eds, newest.year]);
 
-  // About a third of the issue is the reader's taste: picked from this week's
-  // suggestion pool and earlier weeks, frozen for the visit so a like never
+  // Three tenths of the issue are what the reader follows; seven are new games
+  // news from their sources (SUGGESTED_SHARE), picked by their taste from this
+  // week's pool and earlier weeks, frozen for the visit so a like never
   // reshuffles the page under the finger (it counts from the next visit).
   const taste = useFrozenTaste(`${ed.year}-${ed.week}-${ed.updatedAt}`);
   const suggested = useMemo(() => {
     const older = eds.filter((e) => e.year * 100 + e.week < ed.year * 100 + ed.week).slice(0, 6);
+    // The new content is video games news: what the research brought from
+    // beyond the list (the radar), this week's and earlier weeks' still to
+    // come. An earlier week's entry on a followed game is not part of it.
+    // The channels' trailers are not stories: they have the Trailers pages.
+    const beyond = (list: Item[]) => list.filter((i) => i.franchise === BEYOND && !isReel(i));
     return pickSuggestions(
       ed.items,
-      [{ items: ed.suggestions, age: 0 }, ...older.map((e, i) => ({ items: [...e.items, ...e.suggestions], week: e.week, age: i + 1 }))],
+      [{ items: beyond(ed.suggestions), age: 0 }, ...older.map((e, i) => ({ items: beyond(e.suggestions), week: e.week, age: i + 1 }))],
       taste,
     );
   }, [eds, ed, taste]);
   const items = useMemo(() => [...ed.items, ...suggested], [ed, suggested]);
   const everything = useMemo(() => catalog(eds), [eds]);
-  const issue = useMemo(() => buildIssue(items, franchises), [items, franchises]);
+  // The posters at the top: the newest word on each game's next season or
+  // update (an earlier edition's when the newest has none). Their pictures are
+  // kept out of the rest of the issue.
+  const posters = useMemo(() => orderNext(eds.find((e) => e.next.length)?.next ?? [], newest.date), [eds, newest.date]);
+  // The look (lib/updatr/lab.ts): the app's own, or a lab's. eva01, the
+  // workshop, can try made-up dates on the posters (its colophon).
+  const look = firstLook;
+  // The light look kept its strips; the others read top to bottom.
+  const vertical = look !== "paper";
+  const [demo, setDemo] = useState<NextUp[] | null>(null);
+  // The workshop also shows the cards running on to a second page, which this
+  // week's five don't: on until its bench key (the colophon) turns it off.
+  const [more, setMore] = useState(LAB === "eva01");
+  const shownPosters = useMemo(() => (more ? moreNext(demo ?? posters) : (demo ?? posters)), [more, demo, posters]);
+  // The page arrives wearing the look (the layout). Coming back from an older
+  // layout it goes on before the paint, and it comes off for them on the way out.
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    root.dataset.theme = look;
+    return () => {
+      delete root.dataset.theme;
+    };
+  }, [look]);
+  const leads = LEADS[look];
+  const pageTone = (id: string) => TONES[look][id.replace(/-\d+$/, "")] ?? "base";
+  const toneOf = (p: Spec) => {
+    const tone = p.tone ?? pageTone(p.id);
+    return tone === "base" ? "" : `tone-${tone}`;
+  };
+  /** The class that paints a page's ground: under a picture the scrim, else its tone's. */
+  const groundOf = (p: Spec) => (p.className?.split(" ").includes("bg-scrim") ? "bg-scrim" : toneOf(p) || "tone-base");
+  const issue = useMemo(
+    () => buildIssue(items, franchises, posters.map((p) => p.image).filter(Boolean) as string[], ed.suggestions.filter(isReel), ed.cover?.item),
+    [items, franchises, posters, ed],
+  );
   const opener = useOpener();
   // Page by page: the document snaps to each page while the magazine is up.
   useSnapPages();
+  // The reader is shared between their devices (lib/updatr/sync.ts).
+  useSyncLifecycle();
   const { opened } = opener;
   const [where, setWhere] = useState({ section: "Cover", tab: "issue", folio: "01" });
   const [filter, setFilter] = useState<Kind | "all">("all");
@@ -152,13 +356,14 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
 
   // An entry opened from Watching may come from an earlier week.
   const openItem = opened ? (items.find((i) => i.id === opened.id) ?? everything.find((i) => i.id === opened.id) ?? null) : null;
-  // Opened is seen (suggested again only after the rest); read for twenty
-  // seconds, it is a weak like.
+  // Opened is seen (suggested again only after the rest), and the telemetry's
+  // visit (lib/updatr/telemetry.ts): the opening is logged at once, the share
+  // of the story taken in when it closes.
   useEffect(() => {
     if (!openItem) return;
     markSeen(openItem.id);
-    const t = window.setTimeout(() => nudge(openItem, "read", true), 20000);
-    return () => clearTimeout(t);
+    beginVisit(openItem);
+    return () => endVisit();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [openItem?.id]);
   const cap = (i: Item) => ({ kicker: `${byId[i.franchise]?.code ?? ""} — ${kindLabel[i.kind]} — ${dot(i.date)}`, title: i.title });
@@ -176,7 +381,8 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
     let raf = 0;
     const read = () => {
       raf = 0;
-      const line = window.innerHeight * 0.45;
+      const view = viewRect();
+      const line = view.y + view.h * 0.45;
       const els = document.querySelectorAll<HTMLElement>("[data-section]");
       let hit: HTMLElement | null = els[0] ?? null;
       for (const el of els) if (el.getBoundingClientRect().top <= line) hit = el;
@@ -188,11 +394,12 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
       if (!raf) raf = requestAnimationFrame(read);
     };
     read();
-    window.addEventListener("scroll", onScroll, { passive: true });
+    const scroller = scrollTarget();
+    scroller.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     return () => {
       if (raf) cancelAnimationFrame(raf);
-      window.removeEventListener("scroll", onScroll);
+      scroller.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
   }, []);
@@ -207,11 +414,7 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
   const pageY = useTransform(() => topPull.lift.get() - pull.lift.get());
   useEffect(() => {
     if (!fetching && !calendar) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = prev;
-    };
+    return lockScroll();
   }, [fetching, calendar]);
 
   const worlds = new Set(items.filter((i) => !i.mock).map((i) => i.franchise)).size;
@@ -224,59 +427,118 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
 
   // The issue as pages, in reading order. Each is one screen; the folio is its
   // place in the issue (the contents and the home square read it from here).
-  type Spec = { id: string; name: string; tab: string; tall?: boolean; className?: string; render: (folio: string) => ReactNode };
   const specs: Spec[] = [];
+  // What every look ends on: Watching, the archive and the colophon.
+  const tail: Spec[] = [];
+  // What a look with pages of its own is handed (components/updatr/looks/kit.tsx).
+  const ctx: Ctx = {
+    issue,
+    items,
+    franchises,
+    byId,
+    posters: shownPosters,
+    // The cover's clip, while the entry it is of leads the issue.
+    clip: ed.cover && issue.cover?.id === ed.cover.item ? ed.cover : undefined,
+    issueNo,
+    own: ed.items.length,
+    suggested: suggested.length,
+    worlds,
+    open: (item, key, opts) =>
+      key ? opener.openFromKey(item.id, key, opts?.variant ?? "a", opts?.play ?? false) : opener.open(item.id, undefined, opts?.variant ?? "a", opts?.play ?? false),
+    fly: (item, key, opts) => ({
+      flightKey: key,
+      away: opener.isAway(key),
+      onOpen: (from: OpenFrom) => opener.open(item.id, { key, ...from }, opts?.variant ?? "a", opts?.play ?? false),
+      like: item.mock ? undefined : item,
+    }),
+    away: (key) => opener.isAway(key),
+    cap,
+    toc: () => contents.map((c) => ({ ...c, folio: folioOf[c.anchor] })),
+    go: springScrollTo,
+  };
   const own = ed.items.length;
   const fullBleed = { position: "absolute", inset: 0, height: "100%" } as const;
+  // A page whose picture runs to its edges sits on the scrim until the picture is in.
+  const onPicture = (kind: LeadKind) => (kind === "scrim" || kind === "panel" || kind === "bar" ? "bg-scrim" : "");
 
-  // 01 Cover: the wordmark, then the cover picture to the foot of the page.
+  // 01 Next up: the wordmark, then each followed game's next season or
+  // update. The issue's date is the edition picker's to say, not the cover's.
   specs.push({
     id: "top",
-    name: "Cover",
+    name: "Next up",
     tab: "issue",
-    render: () => (
-      <div className="flex h-full flex-col">
-        <div className="px-5 pt-[calc(18px+var(--sat))]">
-          <div className="mono flex justify-between text-ink-soft">
+    render: (folio) => (
+      <div className={`flex h-full flex-col pt-[calc(28px+var(--sat))] ${vertical ? "pb-[92px]" : ""}`}>
+        <div className="px-5">
+          <div className="mono flex items-center justify-between text-ink-soft">
             <span className="flex items-center gap-2">
-              <span className="block h-[8px] w-[8px] bg-ink" />
+              <span className="block h-[8px] w-[8px] bg-accent" />
               Issue {issueNo}
             </span>
-            <span>{dot(SNAPSHOT)}</span>
-            <span>{pad(items.length)} entries</span>
+            <span>{vertical && posters.length ? `Next up — ${pad(posters.length)} games` : `${pad(items.length)} entries`}</span>
           </div>
           <motion.h1
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={springs.settling}
-            className="mt-3 text-[22vw] font-bold leading-[0.8] tracking-[-0.07em] min-[520px]:text-[112px]"
+            className="u-mast mt-5 text-[22vw] font-bold leading-[0.8] tracking-[-0.07em] min-[520px]:text-[112px]"
           >
             Updatr
           </motion.h1>
         </div>
-        {issue.cover ? (
-          <div className="relative mt-5 min-h-0 flex-1">
-            <HoldImage
-              src={issue.cover.image}
-              alt={issue.cover.title}
-              caption={cap(issue.cover)}
-              fallbackTitle={issue.cover.title}
-              ratio="auto"
-              style={fullBleed}
-              {...fly(issue.cover, `m-cover-${issue.cover.id}`)}
-            />
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/80 to-transparent px-5 pb-5 pt-24 text-paper">
-              <p className="mono text-paper/70">Cover — {byId[issue.cover.franchise]?.name}</p>
-              <p className="mt-2 text-[34px] font-bold uppercase leading-[0.9] tracking-[-0.04em]">{issue.cover.title}</p>
+        {posters.length ? (
+          vertical ? (
+            <div className="mt-7 flex min-h-0 flex-1 flex-col">
+              <NoirNextUp posters={shownPosters} byId={byId} />
             </div>
+          ) : (
+            <>
+              <div className="mt-7 px-5 pb-3">
+                <Folio n={folio} label="Next up" right={`${pad(posters.length)} games`} />
+              </div>
+              <SnapStrip
+                label="Next up"
+                fraction={0.6}
+                gap={10}
+                cards={shownPosters.map((n) => (
+                  <Poster key={n.franchise} n={n} franchise={byId[n.franchise]} />
+                ))}
+              />
+            </>
+          )
+        ) : null}
+        {vertical ? null : (
+          <div className="mt-auto">
+            <Marquee items={issue.coming.map((i) => `${byId[i.franchise]?.code} ${i.title} — ${countdown(i.when!)}`)} />
           </div>
-        ) : (
-          <div className="flex-1" />
         )}
-        <Marquee items={issue.coming.map((i) => `${byId[i.franchise]?.code} ${i.title} — ${countdown(i.when!)}`)} />
       </div>
     ),
   });
+
+  // 02 Cover: the cover story's picture and its title, as the look sets them.
+  if (issue.cover) {
+    const c = issue.cover;
+    specs.push({
+      id: "cover",
+      name: "Cover",
+      tab: "issue",
+      className: onPicture(leads.cover),
+      render: (folio) => (
+        <Lead
+          kind={leads.cover}
+          folio={folio}
+          label="Cover"
+          item={c}
+          code={byId[c.franchise]?.code}
+          kicker={`Cover — ${byId[c.franchise]?.name ?? ""}`}
+          titleClass="text-[36px] font-bold uppercase leading-[0.9] tracking-[-0.04em]"
+          onRead={() => opener.openFromKey(c.id, `m-cover-${c.id}`)}
+          image={<HoldImage src={c.image} alt={c.title} caption={cap(c)} fallbackTitle={c.title} ratio="auto" style={fullBleed} {...fly(c, `m-cover-${c.id}`)} />}
+        />
+      ),
+    });
+  }
 
   // 02 Contents.
   specs.push({
@@ -288,13 +550,13 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
         <Folio n={folio} label="Contents" right={`Nº${issueNo}`} />
         <Reveal>
           <div className="mt-5 flex items-baseline justify-between border-b-[1.5px] border-ink pb-2">
-            <h2 className="text-[40px] font-normal uppercase leading-none tracking-[-0.05em]">Contents</h2>
+            <h2 className="u-h text-[40px] font-normal uppercase leading-none tracking-[-0.05em]">Contents</h2>
             <span className="mono text-ink-soft">{pad(contents.length)}</span>
           </div>
         </Reveal>
-        <ol>
+        <ol className="flex min-h-0 flex-1 flex-col">
           {contents.map((c, i) => (
-            <Reveal key={c.anchor} delay={i * 0.04} y={14}>
+            <Reveal key={c.anchor} delay={i * 0.04} y={14} className="flex max-h-[52px] min-h-0 flex-1 flex-col">
               <motion.a
                 href={`#${c.anchor}`}
                 whileTap={{ scale: 0.98, x: 4 }}
@@ -304,7 +566,7 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
                   haptic.select();
                   springScrollTo(c.anchor);
                 }}
-                className="grid grid-cols-[44px_84px_1fr] items-baseline gap-2 border-b border-rule-soft py-[10px]"
+                className="grid min-h-0 flex-1 grid-cols-[44px_84px_1fr] items-center gap-2 border-b border-rule-soft"
               >
                 <span className="mono text-accent">P.{folioOf[c.anchor]}</span>
                 <span className="mono text-ink-soft">{c.label}</span>
@@ -324,10 +586,10 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
     tab: "issue",
     render: (folio) => (
       <div className="flex h-full flex-col px-5 pb-[92px] pt-[calc(28px+var(--sat))]">
-        <Folio n={folio} label="Note" right={dot(SNAPSHOT)} />
+        <Folio n={folio} label="Note" right={`Nº${issueNo}`} />
         <div className="my-auto">
           <Reveal>
-            <p className="text-[40px] leading-[1.02] tracking-[-0.04em]">
+            <p className="u-statement text-[40px] leading-[1.02] tracking-[-0.04em]">
               {spell(items.length)} things moved across {spell(worlds).toLowerCase()} worlds this week.
             </p>
           </Reveal>
@@ -348,7 +610,7 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
             ].map(([k, v]) => (
               <div key={k}>
                 <dt className="mono text-ink-soft">{k}</dt>
-                <dd className="mt-1 text-[26px] font-medium leading-none tracking-[-0.04em]">{v}</dd>
+                <dd className="u-fig mt-1 text-[26px] font-medium leading-none tracking-[-0.04em]">{v}</dd>
               </div>
             ))}
           </dl>
@@ -364,20 +626,20 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
       id: "feature",
       name: "Feature",
       tab: "issue",
-      className: "bg-ink",
+      className: onPicture(leads.feature),
       render: (folio) => (
-        <div className="relative h-full">
-          <HoldImage src={f.image} alt={f.title} caption={cap(f)} fallbackTitle={f.title} ratio="auto" style={fullBleed} {...fly(f, `m-feature-${f.id}`)} />
-          <div className="pointer-events-none absolute inset-x-0 top-0 bg-gradient-to-b from-ink/60 to-transparent px-5 pb-16 pt-[calc(28px+var(--sat))]">
-            <Folio n={folio} label="Feature" right={byId[f.franchise]?.code} dark />
-          </div>
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/90 via-ink/55 to-transparent px-5 pb-[96px] pt-36 text-paper">
-            <p className="mono text-paper/70">
-              {kindLabel[f.kind]} — {dot(f.date)}
-            </p>
-            <h2 className="mt-3 text-[40px] font-medium leading-[0.96] tracking-[-0.045em]">{f.title}</h2>
-          </div>
-        </div>
+        <Lead
+          kind={leads.feature}
+          folio={folio}
+          label="Feature"
+          item={f}
+          code={byId[f.franchise]?.code}
+          kicker={`${kindLabel[f.kind]} — ${dot(f.date)}`}
+          titleClass="text-[40px] font-medium leading-[0.96] tracking-[-0.045em]"
+          offset="right"
+          onRead={() => opener.openFromKey(f.id, `m-feature-${f.id}`)}
+          image={<HoldImage src={f.image} alt={f.title} caption={cap(f)} fallbackTitle={f.title} ratio="auto" style={fullBleed} {...fly(f, `m-feature-${f.id}`)} />}
+        />
       ),
     });
     specs.push({
@@ -427,21 +689,20 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
       id: "dossier",
       name: "Dossier",
       tab: "issue",
-      className: "bg-ink text-paper",
       render: (folio) => (
         <div className="flex h-full flex-col px-5 pb-[92px] pt-[calc(28px+var(--sat))]">
-          <Folio n={folio} label="Dossier" right={`${pad(d.items.length)} on file`} dark />
+          <Folio n={folio} label="Dossier" right={`${pad(d.items.length)} on file`} />
           <Reveal className="my-auto">
-            <h2 className="text-[13vw] font-bold uppercase leading-[0.86] tracking-[-0.055em] min-[520px]:text-[68px]">{d.franchise.name}</h2>
-            <p className="mt-5 text-[19px] leading-[1.25] tracking-[-0.02em] text-paper/60">In collabs this week: {spell(d.items.length).toLowerCase()} entries, on the next page.</p>
+            <h2 className="u-title text-[13vw] font-bold uppercase leading-[0.86] tracking-[-0.055em] min-[520px]:text-[68px]">{d.franchise.name}</h2>
+            <p className="mt-5 text-[19px] leading-[1.25] tracking-[-0.02em] text-ink-soft">In collabs this week: {spell(d.items.length).toLowerCase()} entries, on the next page.</p>
           </Reveal>
           <Reveal delay={0.08}>
-            <div className="grid grid-cols-[88px_1fr] gap-x-4 gap-y-1 border-t border-paper/30 pt-3">
-              <span className="text-[13px] text-paper/60">Studio</span>
+            <div className="grid grid-cols-[88px_1fr] gap-x-4 gap-y-1 border-t border-rule-soft pt-3">
+              <span className="text-[13px] text-ink-soft">Studio</span>
               <span className="text-[13px]">{d.franchise.studio}</span>
-              <span className="text-[13px] text-paper/60">Watching</span>
+              <span className="text-[13px] text-ink-soft">Watching</span>
               <span className="line-clamp-2 text-[13px]">{d.franchise.watching}</span>
-              <span className="text-[13px] text-paper/60">On file</span>
+              <span className="text-[13px] text-ink-soft">On file</span>
               <span className="text-[13px]">{pad(d.items.length)} entries</span>
             </div>
           </Reveal>
@@ -452,33 +713,37 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
       id: "dossier-strip",
       name: "Dossier",
       tab: "issue",
-      className: "bg-ink text-paper",
       render: (folio) => (
         <div className="flex h-full flex-col pb-[84px] pt-[calc(28px+var(--sat))]">
           <div className="px-5">
-            <Folio n={folio} label={`Dossier — ${d.franchise.code}`} right={`${pad(d.items.length)}`} dark />
+            <Folio n={folio} label={`Dossier — ${d.franchise.code}`} right={`${pad(d.items.length)}`} />
           </div>
-          <div className="my-auto">
-            <SnapStrip
-              label={`${d.franchise.name} dossier`}
-              tone="dark"
-              fraction={0.8}
-              cards={d.items.map((item, i) => (
-                <article key={item.id}>
-                  <div className="relative">
-                    <HoldImage src={item.image} alt={item.title} caption={cap(item)} fallbackTitle={item.title} ratio="4 / 5" {...fly(item, `m-dossier-${item.id}`, "b")} />
-                    <span className="pointer-events-none absolute -bottom-6 right-2 text-[88px] font-bold leading-none tracking-[-0.06em] text-paper mix-blend-difference">
-                      {pad(i + 1)}
-                    </span>
-                  </div>
-                  <p className="mono mt-8 text-paper/50">
-                    {kindLabel[item.kind]} — {item.when && item.status !== "out" ? countdown(item.when) : dot(item.date)}
-                  </p>
-                  <h3 className="mt-2 line-clamp-2 text-[22px] font-medium leading-[1.08] tracking-[-0.025em]">{item.title}</h3>
-                </article>
-              ))}
-            />
-          </div>
+          {vertical ? (
+            <div className="mt-4 flex min-h-0 flex-1 flex-col">
+              <NoirPapers ctx={ctx} items={d.items} label={`${d.franchise.name} dossier`} keyOf={(item) => `m-dossier-${item.id}`} variant="b" />
+            </div>
+          ) : (
+            <div className="my-auto">
+              <SnapStrip
+                label={`${d.franchise.name} dossier`}
+                              fraction={0.8}
+                cards={d.items.map((item, i) => (
+                  <article key={item.id}>
+                    <div className="relative">
+                      <HoldImage src={item.image} alt={item.title} caption={cap(item)} fallbackTitle={item.title} ratio="4 / 5" {...fly(item, `m-dossier-${item.id}`, "b")} />
+                      <span className="pointer-events-none absolute -bottom-6 right-2 u-num text-[88px] font-bold leading-none tracking-[-0.06em] text-on-scrim mix-blend-difference">
+                        {pad(i + 1)}
+                      </span>
+                    </div>
+                    <p className="mono mt-8 text-ink-soft">
+                      {kindLabel[item.kind]} — {item.when && item.status !== "out" ? countdown(item.when) : dot(item.date)}
+                    </p>
+                    <h3 className="mt-2 line-clamp-2 text-[22px] font-medium leading-[1.08] tracking-[-0.025em]">{item.title}</h3>
+                  </article>
+                ))}
+              />
+            </div>
+          )}
         </div>
       ),
     });
@@ -495,7 +760,7 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
         <div className="flex h-full flex-col px-5 pb-[92px] pt-[calc(28px+var(--sat))]">
           <Folio n={folio} label="Wardrobe" right={issue.pair.map((p) => byId[p.franchise]?.code).join(" & ")} />
           <Reveal>
-            <h2 className="mt-4 text-[30px] font-normal leading-none tracking-[-0.04em]">— Wardrobe</h2>
+            <h2 className="u-h mt-4 text-[30px] font-normal leading-none tracking-[-0.04em]">— Wardrobe</h2>
           </Reveal>
           <div className={`my-auto grid items-start gap-4 ${two ? "grid-cols-[1.45fr_1fr]" : "grid-cols-1"}`}>
             {issue.pair.map((item, i) => (
@@ -523,33 +788,26 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
     });
   }
 
-  // Spotlight: one picture, the whole page, with a caption panel on it.
+  // Spotlight: one picture and its title, as the look sets them.
   if (issue.spotlight) {
-    const s = issue.spotlight;
+    const sp = issue.spotlight;
     specs.push({
       id: "spotlight",
       name: "Spotlight",
       tab: "issue",
-      className: "bg-ink",
+      className: onPicture(leads.spotlight),
       render: (folio) => (
-        <div className="relative h-full">
-          <HoldImage src={s.image} alt={s.title} caption={cap(s)} fallbackTitle={s.title} ratio="auto" style={fullBleed} {...fly(s, `m-spot-${s.id}`)} />
-          <div className="pointer-events-none absolute inset-x-0 top-0 bg-gradient-to-b from-ink/85 via-ink/40 to-transparent px-5 pb-20 pt-[calc(28px+var(--sat))]">
-            <Folio n={folio} label="Spotlight" right={byId[s.franchise]?.code} dark />
-          </div>
-          <Reveal className="absolute bottom-[92px] left-0 w-[84%]">
-            <button type="button" onClick={() => opener.openFromKey(s.id, `m-spot-${s.id}`)} className="block w-full bg-paper px-5 pb-5 pt-4 text-left text-ink">
-              <span className="mono block text-ink-soft">
-                {kindLabel[s.kind]} — {s.when && s.status !== "out" ? countdown(s.when) : dot(s.date)}
-              </span>
-              <span className="mt-2 line-clamp-3 text-[26px] font-medium leading-[1.02] tracking-[-0.035em]">{s.title}</span>
-              <span className="mt-2 line-clamp-2 text-[13px] leading-[1.4] text-ink-soft">{s.dek}</span>
-              <span className="mono mt-3 inline-flex items-center gap-1">
-                Read <Arrow dir="downRight" />
-              </span>
-            </button>
-          </Reveal>
-        </div>
+        <Lead
+          kind={leads.spotlight}
+          folio={folio}
+          label="Spotlight"
+          item={sp}
+          code={byId[sp.franchise]?.code}
+          kicker={`${kindLabel[sp.kind]} — ${sp.when && sp.status !== "out" ? countdown(sp.when) : dot(sp.date)}`}
+          titleClass="text-[26px] font-medium leading-[1.02] tracking-[-0.035em]"
+          onRead={() => opener.openFromKey(sp.id, `m-spot-${sp.id}`)}
+          image={<HoldImage src={sp.image} alt={sp.title} caption={cap(sp)} fallbackTitle={sp.title} ratio="auto" style={fullBleed} {...fly(sp, `m-spot-${sp.id}`)} />}
+        />
       ),
     });
   }
@@ -567,7 +825,7 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
           <div className="px-5">
             <Folio n={folio} label="Latest" right={`01 / ${pad(g.length)}`} />
             <Reveal>
-              <h2 className="mt-4 text-[40px] font-normal uppercase leading-none tracking-[-0.05em]">Latest</h2>
+              <h2 className="u-h mt-4 text-[40px] font-normal uppercase leading-none tracking-[-0.05em]">Latest</h2>
             </Reveal>
           </div>
           <div className="relative mt-5 min-h-0 flex-1">
@@ -578,7 +836,7 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
               {byId[lead.franchise]?.code} — {kindLabel[lead.kind]} — {dot(lead.date)}
             </p>
             <button type="button" onClick={() => opener.openFromKey(lead.id, `m-grid-${lead.id}`)} className="mt-1 block text-left">
-              <span className="line-clamp-2 text-[24px] font-medium leading-[1.05] tracking-[-0.03em]">{lead.title}</span>
+              <span className="u-sub line-clamp-2 text-[24px] font-medium leading-[1.05] tracking-[-0.03em]">{lead.title}</span>
             </button>
           </Reveal>
         </div>
@@ -673,44 +931,168 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
     });
   }
 
-  // For you: what the reader's taste picked, big, on a dark strip.
-  if (issue.forYou.length) {
+  // Trailers: the stories with a video, each shown by the video's still. Two
+  // wide ones share a page; a Short stands tall on its own. A tap opens the
+  // article with the video starting in the picture's place.
+  const trailerPages: Item[][] = [];
+  for (const item of issue.trailers) {
+    const last = trailerPages[trailerPages.length - 1];
+    if (item.video?.kind !== "short" && last?.length === 1 && last[0].video?.kind !== "short") last.push(item);
+    else trailerPages.push([item]);
+  }
+  const trailerKey = (item: Item) => `m-trailer-${item.id}`;
+  const watch = (item: Item) => ({
+    ...fly(item, trailerKey(item)),
+    onOpen: (from: OpenFrom) => opener.open(item.id, { key: trailerKey(item), ...from }, "a", true),
+  });
+  /** On a still: this one plays. It leaves with the picture. */
+  const playMark = (item: Item) => (
+    <span
+      aria-hidden
+      className="tone-accent pointer-events-none absolute bottom-0 left-0 grid h-10 w-10 place-items-center transition-opacity duration-150"
+      style={{ opacity: opener.isAway(trailerKey(item)) ? 0 : 1 }}
+    >
+      <PlayGlyph size={14} />
+    </span>
+  );
+  const trailerLine = (item: Item) => (
+    <>
+      {byId[item.franchise]?.code} — {item.video?.kind === "short" ? "Short" : "Video"}
+      {item.video?.by ? <span className="text-ink-faint"> · {item.video.by}</span> : null}
+    </>
+  );
+  trailerPages.forEach((chunk, pi) => {
+    const first = chunk[0];
+    const tall = first.video?.kind === "short";
     specs.push({
-      id: "for-you",
-      name: "For you",
+      id: pi === 0 ? "trailers" : `trailers-${pi + 1}`,
+      name: "Trailers",
       tab: "latest",
-      className: "bg-ink text-paper",
       render: (folio) => (
-        <div className="flex h-full flex-col pb-[84px] pt-[calc(28px+var(--sat))]">
+        <div className="flex h-full flex-col pb-[92px] pt-[calc(28px+var(--sat))]">
           <div className="px-5">
-            <Folio n={folio} label="For you" right={`${pad(issue.forYou.length)} picks`} dark />
-            <Reveal>
-              <h2 className="mt-4 text-[40px] font-normal uppercase leading-none tracking-[-0.05em]">For you</h2>
-              <p className="mt-2 text-[14px] leading-[1.35] text-paper/60">Picked from what you like and follow. Hold a picture to say more or less.</p>
-            </Reveal>
+            <Folio n={folio} label="Trailers" right={`${pad(pi + 1)} / ${pad(trailerPages.length)}`} />
           </div>
-          <div className="my-auto">
-            <SnapStrip
-              label="For you"
-              tone="dark"
-              fraction={0.72}
-              cards={issue.forYou.map((item) => (
-                <article key={item.id}>
-                  <HoldImage src={item.image} alt={item.title} caption={cap(item)} fallbackTitle={item.title} ratio="4 / 5" {...fly(item, `m-you-${item.id}`)} />
-                  <p className="mono mt-3 truncate text-accent">
-                    {item.suggested ? `Suggested${item.suggested.reason ? ` · ${item.suggested.reason}` : ""}` : `Also this week · ${byId[item.franchise]?.code ?? ""}`}
-                  </p>
-                  <button type="button" onClick={() => opener.openFromKey(item.id, `m-you-${item.id}`)} className="mt-1 block text-left">
-                    <span className="line-clamp-2 text-[19px] font-medium leading-[1.1] tracking-[-0.025em]">{item.title}</span>
+          {tall ? (
+            // A Short: the still at its own height, its words in the margin.
+            <div className="my-auto px-5">
+              <div className="grid grid-cols-[62%_minmax(0,1fr)] gap-4">
+                <Rise className="relative" from={0.9}>
+                  <HoldImage src={stillOf(first)} alt={first.title} caption={cap(first)} fallbackTitle={first.title} ratio="9 / 16" {...watch(first)} />
+                  {playMark(first)}
+                </Rise>
+                <div className="mono flex flex-col justify-between text-ink-soft">
+                  <Reveal>
+                    <span className="block text-accent">Short</span>
+                    <span className="mt-1 block">{byId[first.franchise]?.code}</span>
+                    <span className="block">{dot(first.date)}</span>
+                  </Reveal>
+                  <Reveal delay={0.04}>
+                    <span className="block text-ink-faint">YouTube</span>
+                    <span className="mt-1 block break-words text-ink">{first.video?.by}</span>
+                  </Reveal>
+                </div>
+              </div>
+              <Reveal delay={0.08}>
+                <button type="button" onClick={() => opener.openFromKey(first.id, trailerKey(first), "a", true)} className="mt-4 block text-left">
+                  <span className="line-clamp-2 text-[21px] font-medium leading-[1.08] tracking-[-0.03em]">{first.title}</span>
+                </button>
+              </Reveal>
+            </div>
+          ) : chunk.length === 1 ? (
+            // One wide video: its title, the still across the page, then what it is.
+            <div className="my-auto">
+              <Reveal className="px-5">
+                <button type="button" onClick={() => opener.openFromKey(first.id, trailerKey(first), "a", true)} className="block text-left">
+                  <span className="u-title line-clamp-4 text-[34px] font-medium leading-[1.02] tracking-[-0.035em]">{first.title}</span>
+                </button>
+              </Reveal>
+              <Rise className="relative mt-5" from={0.92}>
+                <HoldImage src={stillOf(first)} alt={first.title} caption={cap(first)} fallbackTitle={first.title} ratio="16 / 9" {...watch(first)} />
+                {playMark(first)}
+              </Rise>
+              <Reveal className="px-5" delay={0.04}>
+                <p className="mono mt-3 truncate text-ink-soft">{trailerLine(first)}</p>
+                <p className="mt-2 line-clamp-3 text-[15px] leading-[1.4] text-ink/80">{first.dek}</p>
+              </Reveal>
+            </div>
+          ) : (
+            // Two wide videos, one to each side.
+            <div className="mt-5 flex min-h-0 flex-1 flex-col gap-5">
+              {chunk.map((item, i) => (
+                <div key={item.id} className={`flex min-h-0 flex-1 flex-col ${i === 0 ? "pr-12" : "pl-12"}`}>
+                  <Rise className="relative min-h-0 flex-1" from={0.9}>
+                    <HoldImage src={stillOf(item)} alt={item.title} caption={cap(item)} fallbackTitle={item.title} ratio="auto" style={fullBleed} {...watch(item)} />
+                    {playMark(item)}
+                  </Rise>
+                  <button type="button" onClick={() => opener.openFromKey(item.id, trailerKey(item), "a", true)} className={`mt-2 block text-left ${i === 0 ? "pl-5" : "pr-5"}`}>
+                    <span className="mono block truncate text-ink-soft">{trailerLine(item)}</span>
+                    <span className="mt-1 line-clamp-2 text-[17px] font-medium leading-[1.12] tracking-[-0.02em]">{item.title}</span>
                   </button>
-                </article>
+                </div>
               ))}
-            />
-          </div>
+            </div>
+          )}
         </div>
       ),
     });
-  }
+  });
+
+  // For you: what the reader's taste picked, big: on a dark strip in the
+  // app's look, five papers a page in a lab's.
+  const youPages: Item[][] = [];
+  if (!vertical && issue.forYou.length) youPages.push(issue.forYou);
+  else for (let i = 0; i < issue.forYou.length; i += 5) youPages.push(issue.forYou.slice(i, i + 5));
+  youPages.forEach((chunk, pi) => {
+    specs.push({
+      id: pi === 0 ? "for-you" : `for-you-${pi + 1}`,
+      name: "For you",
+      tab: "latest",
+      render: (folio) => (
+        <div className="flex h-full flex-col pb-[84px] pt-[calc(28px+var(--sat))]">
+          <div className="px-5">
+            <Folio n={folio} label="For you" right={youPages.length > 1 ? `${pad(pi * 5 + 1)}–${pad(pi * 5 + chunk.length)} / ${pad(issue.forYou.length)}` : `${pad(issue.forYou.length)} picks`} />
+            {pi === 0 ? (
+              <Reveal>
+                <h2 className="u-h mt-4 text-[40px] font-normal uppercase leading-none tracking-[-0.05em]">For you</h2>
+                <p className="mt-2 text-[14px] leading-[1.35] text-ink-soft">Picked from what you like and follow. Hold a picture to say more or less.</p>
+              </Reveal>
+            ) : null}
+          </div>
+          {vertical ? (
+            <div className="mt-4 flex min-h-0 flex-1 flex-col">
+              <NoirPapers
+                ctx={ctx}
+                items={chunk}
+                from={pi * 5}
+                label="For you"
+                keyOf={(item) => `m-you-${item.id}`}
+                noteOf={(item) => (item.suggested ? `Suggested${item.suggested.reason ? ` · ${item.suggested.reason}` : ""}` : `Also this week · ${byId[item.franchise]?.code ?? ""}`)}
+              />
+            </div>
+          ) : (
+            <div className="my-auto">
+              <SnapStrip
+                label="For you"
+                              fraction={0.72}
+                cards={issue.forYou.map((item) => (
+                  <article key={item.id}>
+                    <HoldImage src={item.image} alt={item.title} caption={cap(item)} fallbackTitle={item.title} ratio="4 / 5" {...fly(item, `m-you-${item.id}`)} />
+                    <p className="mono mt-3 truncate text-accent">
+                      {item.suggested ? `Suggested${item.suggested.reason ? ` · ${item.suggested.reason}` : ""}` : `Also this week · ${byId[item.franchise]?.code ?? ""}`}
+                    </p>
+                    <button type="button" onClick={() => opener.openFromKey(item.id, `m-you-${item.id}`)} className="mt-1 block text-left">
+                      <span className="line-clamp-2 text-[19px] font-medium leading-[1.1] tracking-[-0.025em]">{item.title}</span>
+                    </button>
+                  </article>
+                ))}
+              />
+            </div>
+          )}
+        </div>
+      ),
+    });
+  });
 
   // Duo: two big landscape pictures, one to each side.
   if (issue.duo.length === 2) {
@@ -787,17 +1169,21 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
       id: pi === 0 ? "briefs" : `briefs-${pi + 1}`,
       name: "Briefs",
       tab: "latest",
-      className: "bg-paper",
       render: (folio) => (
         <div className="flex h-full flex-col px-5 pb-[92px] pt-[calc(28px+var(--sat))]">
           <Folio n={folio} label="Briefs" right={`${pi + 1} / ${briefPages.length}`} />
           <div className="mt-4 flex items-baseline justify-between border-b-[1.5px] border-ink pb-2">
-            <h2 className="text-[40px] font-normal uppercase leading-none tracking-[-0.05em]">Briefs</h2>
+            <h2 className="u-h text-[40px] font-normal uppercase leading-none tracking-[-0.05em]">Briefs</h2>
             <span className="mono text-ink-soft">{pad(issue.briefs.length)}</span>
           </div>
-          <div className="mt-5 grid min-h-0 flex-1 grid-cols-2 grid-rows-2 gap-x-5 gap-y-4">
+          <div className={`mt-5 grid min-h-0 flex-1 grid-rows-2 gap-x-5 gap-y-4 ${chunk.length > 2 ? "grid-cols-2" : "u-briefs-wide grid-cols-1"}`}>
             {chunk.map((item, i) => (
-              <Grow key={item.id} lag={i % 2} y={12} className={`min-h-0 overflow-hidden ${i % 2 === 0 ? "border-r border-rule-soft pr-5" : ""}`}>
+              <Grow
+                key={item.id}
+                lag={i % 2}
+                y={12}
+                className={`min-h-0 overflow-hidden ${chunk.length <= 2 ? (i === 0 && chunk.length === 2 ? "border-b border-rule-soft pb-4" : "") : i % 2 === 0 ? "border-r border-rule-soft pr-5" : ""}`}
+              >
                 {/* Tap opens it; a long press pops the like fan where the finger is. */}
                 <PressLike item={item} onOpen={() => opener.open(item.id)} className="block w-full text-left">
                   {(verdict) => (
@@ -807,8 +1193,8 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
                         {item.suggested ? <span className="text-accent"> · Suggested</span> : null}
                         {verdict === "like" ? <span className="text-accent"> · More</span> : verdict === "dislike" ? <span className="text-ink-faint"> · Less</span> : null}
                       </span>
-                      <span className="mt-1 line-clamp-3 text-[16px] font-medium leading-[1.12] tracking-[-0.02em]">{item.title}</span>
-                      <span className="mt-1 line-clamp-5 text-[13px] leading-[1.42] text-ink/75">{item.body[0]}</span>
+                      <span className="u-brief-title mt-1 line-clamp-3 text-[16px] font-medium leading-[1.12] tracking-[-0.02em]">{item.title}</span>
+                      <span className="u-brief-body mt-1 line-clamp-5 text-[13px] leading-[1.42] text-ink/75">{item.body[0]}</span>
                       {item.mock ? <span className="mono mt-1 block text-ink-faint">Sample</span> : null}
                     </>
                   )}
@@ -839,50 +1225,54 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
       render: (folio) => (
         <div className="flex h-full flex-col pb-[92px] pt-[calc(28px+var(--sat))]">
           <div className="px-5">
-            <Folio n={folio} label="Coming up" right={`${pad(issue.coming.length)} dates`} />
+            <Folio n={folio} label="Coming up" right={vertical && issue.coming.length > 6 ? `06 / ${pad(issue.coming.length)} dates` : `${pad(issue.coming.length)} dates`} />
             <Reveal>
-              <h2 className="mt-4 text-[40px] font-normal uppercase leading-none tracking-[-0.05em]">Coming up</h2>
+              <h2 className="u-h mt-4 text-[40px] font-normal uppercase leading-none tracking-[-0.05em]">Coming up</h2>
             </Reveal>
           </div>
-          <div className="my-auto">
-            <SnapStrip
-              label="Coming up"
-              fraction={0.7}
-              gap={12}
-              cards={issue.coming.map((item, i) => (
-                <motion.button
-                  key={item.id}
-                  type="button"
-                  whileTap={{ scale: 0.96 }}
-                  transition={springs.popping}
-                  onClick={() => {
-                    haptic.select();
-                    opener.open(item.id, undefined, "b");
-                  }}
-                  className={`flex aspect-[3/4] w-full flex-col justify-between p-4 text-left ${i % 3 === 1 ? "border border-ink bg-paper text-ink" : "bg-ink text-paper"}`}
-                >
-                  <span className="mono flex justify-between opacity-70">
-                    <span>{byId[item.franchise]?.code}</span>
-                    <span className="text-accent">{countdown(item.when!)}</span>
-                  </span>
-                  <span className="text-[26px] font-bold uppercase leading-[0.92] tracking-[-0.035em]">{item.title}</span>
-                  <span className="grid grid-cols-[44px_1fr] gap-y-[2px] text-[12px] leading-tight opacity-80">
-                    <span className="opacity-60">Date</span>
-                    <span>{dot(item.when)}</span>
-                    <span className="opacity-60">Type</span>
-                    <span>{kindLabel[item.kind]}</span>
-                  </span>
-                </motion.button>
-              ))}
-            />
-          </div>
+          {vertical ? (
+            <NoirDates ctx={ctx} items={issue.coming} />
+          ) : (
+            <div className="my-auto">
+              <SnapStrip
+                label="Coming up"
+                fraction={0.7}
+                gap={12}
+                cards={issue.coming.map((item, i) => (
+                  <motion.button
+                    key={item.id}
+                    type="button"
+                    whileTap={{ scale: 0.96 }}
+                    transition={springs.popping}
+                    onClick={() => {
+                      haptic.select();
+                      opener.open(item.id, undefined, "b");
+                    }}
+                    className={`flex aspect-[3/4] w-full flex-col justify-between p-4 text-left ${i % 3 === 1 ? "border border-ink bg-paper text-ink" : pageTone("calendar") === "inverse" ? "tone-base" : "tone-inverse"}`}
+                  >
+                    <span className="mono flex justify-between opacity-70">
+                      <span>{byId[item.franchise]?.code}</span>
+                      <span className="text-accent">{countdown(item.when!)}</span>
+                    </span>
+                    <span className="u-card text-[26px] font-bold uppercase leading-[0.92] tracking-[-0.035em]">{item.title}</span>
+                    <span className="grid grid-cols-[44px_1fr] gap-y-[2px] text-[12px] leading-tight opacity-80">
+                      <span className="opacity-60">Date</span>
+                      <span>{dot(item.when)}</span>
+                      <span className="opacity-60">Type</span>
+                      <span>{kindLabel[item.kind]}</span>
+                    </span>
+                  </motion.button>
+                ))}
+              />
+            </div>
+          )}
         </div>
       ),
     });
   }
 
   // Watching and the archive run as long as they need, paged a screen at a time.
-  specs.push({
+  tail.push({
     id: "watching",
     name: "Watching",
     tab: "watch",
@@ -893,7 +1283,7 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
       </div>
     ),
   });
-  specs.push({
+  tail.push({
     id: "archive",
     name: "All entries",
     tab: "archive",
@@ -902,9 +1292,9 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
       <div className="pb-[92px] pt-[calc(28px+var(--sat))]">
         <div className="px-5">
           <Folio n={folio} label="Archive" right={`${pad(archive.length)} entries`} />
-          <h2 className="mt-4 text-[30px] font-normal leading-none tracking-[-0.04em]">— Archive</h2>
+          <h2 className="u-h mt-4 text-[30px] font-normal leading-none tracking-[-0.04em]">— Archive</h2>
         </div>
-        <nav className="no-scrollbar mt-6 flex gap-5 overflow-x-auto px-5" aria-label="Filter">
+        <nav className={`mt-6 flex gap-x-5 px-5 ${vertical ? "flex-wrap gap-y-2" : "no-scrollbar overflow-x-auto"}`} aria-label="Filter">
           {(["all", ...kindOrder] as (Kind | "all")[]).map((k) => {
             const n = k === "all" ? items.length : counts[k] ?? 0;
             const active = filter === k;
@@ -915,7 +1305,7 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
                 onClick={(e) => {
                   haptic.select();
                   setFilter(k);
-                  e.currentTarget.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+                  if (!vertical) e.currentTarget.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
                 }}
                 className="relative shrink-0 pb-2"
               >
@@ -959,13 +1349,13 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
   });
 
   // Colophon: what the issue follows, and the issue number.
-  specs.push({
+  tail.push({
     id: "colophon",
     name: "Colophon",
     tab: "archive",
     tall: true,
     render: (folio) => (
-      <footer className="flex min-h-[100svh] flex-col px-5 pb-[calc(110px+var(--sab))] pt-[calc(28px+var(--sat))]">
+      <footer className="flex min-h-[var(--page-h,100svh)] flex-col px-5 pb-[calc(110px+var(--sab))] pt-[calc(28px+var(--sat))]">
         <Folio n={folio} label="Colophon" right={`Nº${issueNo}`} />
         <div className="mt-6 border-t border-ink pt-3">
           <div className="flex items-baseline justify-between">
@@ -981,22 +1371,59 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
             ))}
           </div>
         </div>
-        <p className="mt-auto pt-12 text-[19vw] font-bold leading-[0.8] tracking-[-0.07em] text-ink/10 min-[520px]:text-[98px]">Nº{issueNo}</p>
+        <SyncBlock />
+        <p className="u-num u-issue mt-auto pt-12 text-[19vw] font-bold leading-[0.8] tracking-[-0.07em] text-ink/10 min-[520px]:text-[98px]">Nº{issueNo}</p>
         <div className="mt-8">
           <VariantSwitch current="m" />
         </div>
-        <p className="mono mt-6 text-ink-faint">Prototype · snapshot {dot(SNAPSHOT)} · images belong to their publishers</p>
+        {LAB === "eva01" ? (
+          // The workshop's bench: made-up dates, to see each state of a poster's date; and the posters twice over, to see their second page.
+          <>
+            <button type="button" onClick={() => setDemo((d) => (d ? null : demoNext(posters, Date.now())))} className="mono mt-4 self-start text-ink-soft">
+              Bench · Demo dates {demo ? "on" : "off"}
+            </button>
+            <button type="button" onClick={() => setMore((m) => !m)} className="mono mt-3 self-start text-ink-soft">
+              Bench · More posters {more ? "on" : "off"}
+            </button>
+            <TelemetryReadout lookup={(id) => everything.find((i) => i.id === id)} />
+          </>
+        ) : null}
+        <p className="mono mt-6 text-ink-faint">
+          {showVersion ? (
+            <>
+              <button
+                type="button"
+                onClick={() => {
+                  haptic.select();
+                  setLog(true);
+                }}
+                className="mono -my-3 py-3 text-ink-soft underline decoration-ink-faint underline-offset-4"
+                aria-label={`Updatr ${version}, list of changes`}
+              >
+                v{version}
+              </button>{" "}
+              ·{" "}
+            </>
+          ) : null}
+          Prototype · snapshot {dot(SNAPSHOT)} · images belong to their publishers
+        </p>
       </footer>
     ),
   });
 
-  const folioOf: Record<string, string> = Object.fromEntries(specs.map((s, i) => [s.id, pad(i + 1)]));
-  const contents = [
+  // A look with pages of its own brings them; every look ends on the same three.
+  const custom = look === "hyperion" ? hyperionPages(ctx) : look === "spine" ? spinePages(ctx) : null;
+  // What a trailer is counted among: hyperion's playlists hold only what is only a video.
+  const playlist = look === "hyperion" ? issue.reels : issue.trailers;
+  const pages = [...(custom ?? specs), ...tail];
+  const folioOf: Record<string, string> = Object.fromEntries(pages.map((s, i) => [s.id, pad(i + 1)]));
+  const classicContents = [
     issue.feature && { label: "Feature", title: issue.feature.title, anchor: "feature" },
     issue.dossier && { label: "Dossier", title: `${issue.dossier.franchise.name}, in collabs`, anchor: "dossier" },
     issue.pair.length && { label: "Wardrobe", title: issue.pair.map((p) => byId[p.franchise]?.name).join(" & "), anchor: "pair" },
     issue.spotlight && { label: "Spotlight", title: issue.spotlight.title, anchor: "spotlight" },
     issue.grid.length && { label: "Latest", title: `${spell(issue.grid.length)} things that moved`, anchor: "latest" },
+    issue.trailers.length && { label: "Trailers", title: `${spell(issue.trailers.length)} to watch`, anchor: "trailers" },
     issue.forYou.length && { label: "For you", title: `${spell(issue.forYou.length)} picks from your taste`, anchor: "for-you" },
     (issue.duo.length || issue.mosaic.length) && {
       label: "Gallery",
@@ -1012,94 +1439,137 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
     { label: "Watching", title: "The dates you follow", anchor: "watching" },
     { label: "Archive", title: `All ${items.length} entries`, anchor: "archive" },
   ].filter(Boolean) as { label: string; title: string; anchor: string }[];
+  const contents = custom
+    ? [
+        ...custom.filter((p) => p.entry).map((p) => ({ ...p.entry!, anchor: p.id })),
+        { label: "Watching", title: "The dates you follow", anchor: "watching" },
+        { label: "Archive", title: `All ${items.length} entries`, anchor: "archive" },
+      ]
+    : classicContents;
 
   return (
     <LayoutGroup>
-      <PullReadout raw={pull.raw} lift={pull.lift} armed={pull.armed} issueNo={issueNo} />
-      <EditionsReadout raw={topPull.raw} lift={topPull.lift} armed={topPull.armed} issueNo={issueNo} commitAt={140} />
-      <motion.main
-        key={`${ed.year}-${ed.week}`}
-        className="mx-auto w-full max-w-[520px] overflow-x-clip bg-ground"
-        style={{ scale: bounce, transformOrigin: bounceOrigin, y: pageY }}
-      >
-        {specs.map((s) => (
-          <Page key={s.id} id={s.id} name={s.name} tab={s.tab} folio={folioOf[s.id]} tall={s.tall} className={s.className}>
-            {s.render(folioOf[s.id])}
-          </Page>
-        ))}
-      </motion.main>
+      <FrameScope>
+        {/* vvt: the issue in a frame on black (components/updatr/Frame.tsx); what sits over it takes the frame's box. */}
+        <Frame>
+          <PullReadout raw={pull.raw} lift={pull.lift} armed={pull.armed} issueNo={issueNo} />
+          <EditionsReadout raw={topPull.raw} lift={topPull.lift} armed={topPull.armed} issueNo={issueNo} commitAt={140} />
+          <motion.main
+            key={`${ed.year}-${ed.week}`}
+            className="mx-auto w-full max-w-[520px] overflow-x-clip bg-ground"
+            style={{ scale: bounce, transformOrigin: bounceOrigin, y: pageY }}
+          >
+            {/* The issue's pieces come in with it (looks/kit.tsx, pieces): this mounts anew with each issue. */}
+            <PieceStage>
+              {pages.map((s, i) => {
+                // A neighbour on another ground bleeds into this page (components/updatr/Pages.tsx).
+                const ground = groundOf(s);
+                const before = i > 0 ? groundOf(pages[i - 1]) : ground;
+                const after = i < pages.length - 1 ? groundOf(pages[i + 1]) : ground;
+                return (
+                  <Page
+                    key={s.id}
+                    id={s.id}
+                    name={s.name}
+                    tab={s.tab}
+                    folio={folioOf[s.id]}
+                    tall={s.tall}
+                    className={`${toneOf(s)} ${s.className ?? ""}`}
+                    before={before === ground ? undefined : before}
+                    after={after === ground ? undefined : after}
+                  >
+                    {s.render(folioOf[s.id])}
+                  </Page>
+                );
+              })}
+            </PieceStage>
+          </motion.main>
+        </Frame>
 
-      <BottomBar
-        tabs={TABS}
-        active={where.tab}
-        section={where.section}
-        folio={where.folio}
-        hidden={!!opened || fetching || calendar}
-        onGo={(t) => springScrollTo(t.anchor)}
-      />
-
-      {calendar ? (
-        <Editions
-          issueNo={issueNo}
-          latest={latest}
-          has={(n) => weeks.has(n)}
-          count={(n) => weeks.get(n)?.items.length ?? null}
-          onPick={(n) => setFetchTarget({ kind: "issue", week: n })}
-          onClose={() => setCalendar(false)}
+        <BottomBar
+          tabs={TABS}
+          // A page of the issue lights Top, under which it names itself.
+          active={TABS.some((t) => t.id === where.tab) ? where.tab : "issue"}
+          section={where.section}
+          folio={where.folio}
+          hidden={!!opened || fetching || calendar}
+          onGo={(t) => springScrollTo(t.anchor)}
+          // The app's look keeps its index in the bar: the square slides out and pops up into it.
+          index={look === "hyperion" ? (o) => <HyIndex ctx={ctx} {...o} /> : undefined}
+          onJump={springScrollTo}
         />
-      ) : null}
 
-      {fetchTarget !== null ? (
-        <ReloadScreen
-          issueNo={fetchTarget.kind === "issue" ? fetchTarget.week : newest.week}
-          path={fetchTarget.kind === "latest" ? LATEST_URL : `/kit/updatr/issues/${fetchTarget.week}`}
-          run={async (signal) => {
-            if (fetchTarget.kind === "issue") return { text: `Issue ${fetchTarget.week} ready`, fresh: true };
-            // Ask the server for its newest edition; it is new if it is a
-            // later week, or this week updated since the page loaded.
-            const remote = await fetchLatest(signal);
-            pending.current = remote && newer(newest, remote) ? remote : null;
-            if (pending.current) return { text: `Issue ${remote!.week} ${remote!.week === newest.week ? "updated" : "ready"}`, fresh: true };
-            if (ed !== newest) return { text: `Latest is Nº${newest.week}`, fresh: true };
-            return { text: remote ? `Up to date · Nº${newest.week}` : "Offline · showing what's here", fresh: false };
-          }}
-          onReady={() => {
-            if (fetchTarget.kind === "issue") {
-              setView({ year: newest.year, week: fetchTarget.week });
-            } else {
-              const got = pending.current;
-              pending.current = null;
-              if (got) {
-                setEds((list) => [got, ...list.filter((e) => !(e.year === got.year && e.week === got.week))]);
-                setView({ year: got.year, week: got.week });
-              } else if (ed === newest) {
-                return; // nothing new: the page stays where it was
+        {calendar ? (
+          <Editions
+            issueNo={issueNo}
+            latest={latest}
+            has={(n) => weeks.has(n)}
+            count={(n) => weeks.get(n)?.items.length ?? null}
+            onPick={(n) => setFetchTarget({ kind: "issue", week: n })}
+            onClose={() => setCalendar(false)}
+          />
+        ) : null}
+
+        {fetchTarget !== null ? (
+          <ReloadScreen
+            issueNo={fetchTarget.kind === "issue" ? fetchTarget.week : newest.week}
+            path={fetchTarget.kind === "latest" ? LATEST_URL : `/kit/updatr/issues/${fetchTarget.week}`}
+            run={async (signal) => {
+              if (fetchTarget.kind === "issue") return { text: `Issue ${fetchTarget.week} ready`, fresh: true };
+              // Ask the server for its newest edition; it is new if it is a
+              // later week, or this week updated since the page loaded.
+              const remote = await fetchLatest(signal);
+              pending.current = remote && newer(newest, remote) ? remote : null;
+              if (pending.current) return { text: `Issue ${remote!.week} ${remote!.week === newest.week ? "updated" : "ready"}`, fresh: true };
+              if (ed !== newest) return { text: `Latest is Nº${newest.week}`, fresh: true };
+              return { text: remote ? `Up to date · Nº${newest.week}` : "Offline · showing what's here", fresh: false };
+            }}
+            onReady={() => {
+              if (fetchTarget.kind === "issue") {
+                setView({ year: newest.year, week: fetchTarget.week });
               } else {
-                setView({ year: newest.year, week: newest.week });
+                const got = pending.current;
+                pending.current = null;
+                if (got) {
+                  setEds((list) => [got, ...list.filter((e) => !(e.year === got.year && e.week === got.week))]);
+                  setView({ year: got.year, week: got.week });
+                } else if (ed === newest) {
+                  return; // nothing new: the page stays where it was
+                } else {
+                  setView({ year: newest.year, week: newest.week });
+                }
               }
-            }
-            setFilter("all");
-            window.scrollTo(0, 0);
-          }}
-          onCancel={() => {}}
-          onGone={() => setFetchTarget(null)}
-        />
-      ) : null}
+              setFilter("all");
+              scrollToY(0);
+            }}
+            onCancel={() => {}}
+            onGone={() => setFetchTarget(null)}
+          />
+        ) : null}
 
-      {openItem && opened ? (
-        <Detail
-          key={openItem.id}
-          item={openItem}
-          franchise={byId[openItem.franchise]}
-          variant={opened.variant}
-          origin={opener.origin}
-          onRelease={opener.release}
-          onClosed={opener.closed}
-          like={(say) => <ItemLike item={openItem} say={say} />}
-          onFollowChange={(on) => nudge(openItem, "follow", on)}
-          position={`${pad(Math.max(1, issue.all.findIndex((i) => i.id === openItem.id) + 1))} / ${pad(issue.all.length)}`}
-        />
-      ) : null}
+        {openItem && opened ? (
+          <Detail
+            key={openItem.id}
+            item={openItem}
+            franchise={byId[openItem.franchise]}
+            variant={opened.variant}
+            origin={opener.origin}
+            onRelease={opener.release}
+            onClosed={opener.closed}
+            like={(say) => <ItemLike item={openItem} say={say} />}
+            onFollowChange={(on) => nudge(openItem, "follow", on)}
+            play={opened.play}
+            position={
+              // A channel's trailer is counted among the trailers (in hyperion, among what is only a video), a story among the issue's.
+              isReel(openItem)
+                ? `${pad(Math.max(1, playlist.findIndex((i) => i.id === openItem.id) + 1))} / ${pad(playlist.length)}`
+                : `${pad(Math.max(1, issue.all.findIndex((i) => i.id === openItem.id) + 1))} / ${pad(issue.all.length)}`
+            }
+          />
+        ) : null}
+
+        {showVersion ? <Changes open={log} onClose={closeLog} version={version} /> : null}
+      </FrameScope>
     </LayoutGroup>
   );
 }
@@ -1109,7 +1579,8 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
 function Countdown({ item, folio, franchise, onOpen }: { item: Item; folio: string; franchise?: Franchise; onOpen: () => void }) {
   const page = usePageProgress();
   const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "center center"] });
+  const container = useFrame();
+  const { scrollYProgress } = useScroll({ container, target: ref, offset: ["start end", "center center"] });
   const t = useTransform(() => (page ? Math.max(0, Math.min(1, (page.get() - 0.3) / 0.7)) : scrollYProgress.get()));
   const scale = useTransform(t, [0, 1], [0.7, 1]);
   const x = useTransform(t, [0, 1], ["12%", "0%"]);
@@ -1120,7 +1591,7 @@ function Countdown({ item, folio, franchise, onOpen }: { item: Item; folio: stri
       <motion.button type="button" onClick={onOpen} whileTap={{ scale: 0.97 }} transition={springs.popping} className="my-auto block w-full border-t border-ink pt-3 text-left">
         <motion.span
           style={{ scale, x, transformOrigin: "left bottom" }}
-          className="block text-[46vw] font-bold leading-[0.78] tracking-[-0.08em] text-accent min-[520px]:text-[240px]"
+          className="u-num u-num-xl block text-[46vw] font-bold leading-[0.78] tracking-[-0.08em] text-accent min-[520px]:text-[240px]"
         >
           {pad(days)}
         </motion.span>
@@ -1128,7 +1599,7 @@ function Countdown({ item, folio, franchise, onOpen }: { item: Item; folio: stri
           <span className="text-[13px] font-medium uppercase tracking-[0.02em]">Days until</span>
           <span className="mono text-ink-soft">{dot(item.when)}</span>
         </span>
-        <span className="mt-2 line-clamp-3 text-[28px] font-medium leading-[1.02] tracking-[-0.035em]">{item.title}</span>
+        <span className="u-sub mt-2 line-clamp-3 text-[28px] font-medium leading-[1.02] tracking-[-0.035em]">{item.title}</span>
         <span className="mt-2 line-clamp-3 text-[14px] leading-[1.45] text-ink-soft">{item.dek}</span>
       </motion.button>
     </div>

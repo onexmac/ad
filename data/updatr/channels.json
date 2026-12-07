@@ -1,0 +1,8 @@
+[
+  {"id": "UCKy1dAqELo0zrOtPkf0eTMw", "name": "IGN", "sites": ["ign.com"]},
+  {"id": "UCjBp_7RuDBUYbd1LegWEJ8g", "name": "Xbox", "sites": ["news.xbox.com", "xbox.com"]},
+  {"id": "UCGIY_O-8vW4rfX98KlMkvRg", "name": "Nintendo", "sites": ["nintendo.com"]},
+  {"id": "UC-2Y8dQb0S6DtpxNgAKoJKA", "name": "PlayStation", "sites": ["blog.playstation.com", "playstation.com"]},
+  {"id": "UCJx5KP-pCUmL9eZUv-mIcNw", "name": "GameTrailers", "bar": 10000, "sites": []},
+  {"id": "UCt8CJiye87FMbEwt0npPMuQ", "name": "Indie Games Hub", "bar": 10000, "sites": []}
+]

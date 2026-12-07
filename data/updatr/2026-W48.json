@@ -770,6 +770,7 @@
         "embark",
         "extraction shooter"
       ],
+      "genre": "Extraction shooter",
       "source": "Worthplaying",
       "url": "https://worthplaying.com/article/2026/11/17/news/151460-arc-raiders-rolls-out-v26-update-with-bug-fixes-new-content-cosmetics-and-sale-v27-next-week-with-flickering-flames-raider-project-part-1/",
       "image": "https://storage.ghost.io/c/50/c6/50c61f91-0165-4605-93bc-f8598149e466/content/images/size/w1200/2026/11/image--14--1-1.jpeg"
@@ -793,6 +794,7 @@
         "collab",
         "skins"
       ],
+      "genre": "Battle royale",
       "source": "EA (Apex Legends)",
       "url": "https://www.ea.com/games/apex-legends/news/godzilla-event",
       "image": "https://drop-assets.ea.com/images/7mU99o3QpfjKpuEfVYMPBm/3186332abfe9d3eab2c70c8cc1ac5aae/ApexS31_Hopscotch_3840x2160.jpg?im=AspectCrop=(16,9),xPosition=0.6229166666666667,yPosition=0.47453703703703703"
@@ -815,6 +817,7 @@
         "marvel rivals",
         "hero shooter"
       ],
+      "genre": "Hero shooter",
       "source": "NetEase Games (press release)",
       "url": "https://www.gamespress.com/BAMF-Nightcrawler-and-Dracula-Join-the-Marvel-Rivals-Battle-as-Season-",
       "image": "https://storage.ghost.io/c/50/c6/50c61f91-0165-4605-93bc-f8598149e466/content/images/size/w1200/2026/11/official-f5ed4aae-290e-49f1-9e11-9b626ab93a7e.jpg"
@@ -836,6 +839,7 @@
         "overwatch",
         "new hero"
       ],
+      "genre": "Hero shooter",
       "source": "Dexerto",
       "url": "https://www.dexerto.com/wikis/overwatch/overwatch-season-6-update/",
       "image": "https://www.dexerto.com/cdn-image/wp-content/uploads/2024/02/21/Zenyatta-header-img.jpg"
@@ -858,6 +862,7 @@
         "bungie",
         "extraction shooter"
       ],
+      "genre": "Extraction shooter",
       "source": "Game Informer",
       "url": "https://gameinformer.com/2026/11/10/marathons-symbiosis-update-adds-host-of-new-modes-including-permanent-pve-next-month",
       "image": "https://static.gameinformer.com/sites/default/files/styles/og_image/public/2026/11/10/d5dbcf57/marathon-bishiop-screen.jpg.webp"
@@ -880,6 +885,7 @@
         "gacha",
         "action rpg"
       ],
+      "genre": "Action RPG",
       "source": "RPG Site",
       "url": "https://www.rpgsite.net/news/21788-wuthering-waves-4-0-release-date-new-anime-trailer",
       "image": "https://images.rpgsite.net/articles/thumbnail/a3ecf1c/21788/original/wuwa-4-0-release-date-new-banners-thumb.png"
@@ -901,6 +907,7 @@
         "awards",
         "action"
       ],
+      "genre": "Action RPG",
       "source": "Twisted Voxel",
       "url": "https://twistedvoxel.com/the-game-awards-2026-nominees-announced/",
       "image": "https://twistedvoxel.com/wp-content/uploads/2026/11/the-game-awards-2026.jpg"
@@ -923,6 +930,7 @@
         "gacha",
         "open world"
       ],
+      "genre": "Open-world RPG",
       "source": "Final Weapon",
       "url": "https://finalweapon.net/2026/11/10/neverness-to-everness-version-1-5-november-11/",
       "image": "https://i0.wp.com/finalweapon.net/wp-content/uploads/2026/11/Neverness-to-Everness-Version-1.5-Once-Upon-a-Glitched-Call-Now-Live.webp?fit=1268%2C714&ssl=1"

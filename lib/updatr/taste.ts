@@ -3,6 +3,8 @@
 import { useSyncExternalStore } from "react";
 import { kindLabel, type Item, type Kind } from "@/data/updatr/types";
 import franchiseList from "@/data/updatr/franchises.json";
+import { localChange } from "./changed";
+import { TIME_FULL, type Mark, type Source } from "./syncState";
 
 /*
  * Taste: what the reader likes, learned on this device. The same model as
@@ -10,15 +12,17 @@ import franchiseList from "@/data/updatr/franchises.json";
  *
  * Every entry is a bag of features: its franchise, its kind, whether it is
  * upcoming, its tags, its outlet, and the words of its title. A verdict (more
- * like this, or less) is one labelled example; following an entry and reading
- * it for a while are weaker ones. The model is a logistic regression over
+ * like this, or less) is one labelled example; following an entry, opening it
+ * and the share of it taken in are weaker ones (WEIGHTS; the telemetry is
+ * lib/updatr/telemetry.ts). The model is a logistic regression over
  * those features, retrained from the whole log on every change, so a verdict
  * taken back is forgotten exactly. A suggestion's score is the chance of a
  * like, plus a bonus for what the model has not seen yet, so it keeps
  * exploring instead of narrowing to one game.
  *
- * Kept in localStorage for now (one device). The log is plain data, so a
- * server can take it over later without changing the model.
+ * Kept in localStorage, and shared between the reader's devices through the
+ * server (lib/updatr/sync.ts): the log is plain data, and a verdict taken
+ * back leaves a mark with its time so the taking back travels too.
  */
 
 const KEY = "updatr.taste.v1";
@@ -27,8 +31,11 @@ const MAX_EVENTS = 2000;
 
 export type Verdict = "like" | "dislike";
 
-type Event = { id: string; at: number; label: 0 | 1; weight: number; source: "verdict" | "follow" | "read"; features: string[] };
-type State = { events: Event[] };
+type Event = { id: string; at: number; label: 0 | 1; weight: number; source: Source; features: string[] };
+/** `gone`: when an entry of the log was taken back, by "<id>|<source>". */
+type State = { events: Event[]; gone?: Record<string, number> };
+const MAX_GONE = 1000;
+const keyOf = (id: string, source: Source) => `${id}|${source}`;
 
 const names = Object.fromEntries((franchiseList as { id: string; name: string }[]).map((f) => [f.id, f.name]));
 
@@ -44,7 +51,7 @@ const plain = (s: string) =>
   s
     .toLowerCase()
     .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "");
+    .replace(/[\u0300-\u036f]/g, "");
 
 /** Content words of a title, cut to a crude stem so "skins" and "skin" meet. */
 function words(text: string): string[] {
@@ -158,7 +165,11 @@ function load(): State {
 }
 
 function save(next: State) {
-  state = { events: next.events.slice(-MAX_EVENTS) };
+  const gone = Object.entries(next.gone ?? {});
+  state = {
+    events: next.events.slice(-MAX_EVENTS),
+    gone: Object.fromEntries(gone.length > MAX_GONE ? gone.sort((a, b) => b[1] - a[1]).slice(0, MAX_GONE) : gone),
+  };
   try {
     window.localStorage.setItem(KEY, JSON.stringify(state));
   } catch {}
@@ -181,16 +192,93 @@ function subscribe(l: () => void) {
 
 /** Sets (or, with null, takes back) the reader's verdict on an entry. */
 export function setVerdict(item: Item, verdict: Verdict | null) {
-  const events = load().events.filter((e) => !(e.id === item.id && e.source === "verdict"));
-  if (verdict) events.push({ id: item.id, at: Date.now(), label: verdict === "like" ? 1 : 0, weight: 1, source: "verdict", features: featuresOf(item) });
-  save({ events });
+  put(item, "verdict", verdict ? { label: verdict === "like" ? 1 : 0, weight: WEIGHTS.verdict } : null);
 }
 
-/** A weaker signal: a followed entry (0.6), or one read for a while (0.3). Once per entry. */
+/** Writes (or, with null, takes back) one entry of the log, and tells the sync a change was made here. */
+function put(item: Item, source: Source, what: { label: 0 | 1; weight: number } | null) {
+  const st = load();
+  const key = keyOf(item.id, source);
+  const had = st.events.some((e) => e.id === item.id && e.source === source);
+  if (!what && !had) return;
+  const events = st.events.filter((e) => !(e.id === item.id && e.source === source));
+  const gone = { ...st.gone };
+  if (what) {
+    events.push({ id: item.id, at: Date.now(), ...what, source, features: featuresOf(item) });
+    delete gone[key];
+  } else gone[key] = Date.now();
+  save({ events, gone });
+  localChange();
+}
+
+/**
+ * How much each kind of example counts (Marcos, 7 Dec: "liking or dislike
+ * series more weight. But also factor which articles I open. And (even less
+ * weight) how much time I spend on them", at 30 : 20 : 20): a verdict 1; an
+ * opening 2/3; the share of a story taken in, 2/3 for all of it, and so, on
+ * the stories people half read, less than an opening. A follow stays at 0.6.
+ */
+export const WEIGHTS = { verdict: 1, open: 20 / 30, time: TIME_FULL, follow: 0.6 } as const;
+/** Less of a story than this taken in says nothing. */
+const MIN_SHARE = 0.05;
+
+/** Telemetry: an entry opened. Once per entry: opened again says nothing new. */
+export function recordOpen(item: Item) {
+  if (load().events.some((e) => e.id === item.id && e.source === "open")) return;
+  put(item, "open", { label: 1, weight: WEIGHTS.open });
+}
+
+/** Telemetry: the share of an entry taken in, 0 to 1. The best it ever got stands. */
+export function recordTime(item: Item, share: number) {
+  const s = Math.min(1, Math.max(0, share));
+  if (!(s >= MIN_SHARE)) return;
+  const had = load().events.find((e) => e.id === item.id && e.source === "time");
+  if (had && had.weight >= WEIGHTS.time * s - 1e-9) return;
+  put(item, "time", { label: 1, weight: WEIGHTS.time * s });
+}
+
+/** For the workshop's readout: what the telemetry logged, newest first (the share is 0 until one is logged). */
+export function telemetryLog(): { id: string; at: number; share: number }[] {
+  const out = new Map<string, { id: string; at: number; share: number }>();
+  for (const e of load().events) {
+    if (e.source !== "open" && e.source !== "time") continue;
+    const o = out.get(e.id) ?? { id: e.id, at: 0, share: 0 };
+    o.at = Math.max(o.at, e.at);
+    if (e.source === "time") o.share = Math.min(1, e.weight / WEIGHTS.time);
+    out.set(e.id, o);
+  }
+  return [...out.values()].sort((a, b) => b.at - a.at);
+}
+
+/** A weaker signal: a followed entry (0.6), or, as it was logged before the telemetry, one read for twenty seconds (0.3). Once per entry. */
 export function nudge(item: Item, source: "follow" | "read", on: boolean) {
-  const events = load().events.filter((e) => !(e.id === item.id && e.source === source));
-  if (on) events.push({ id: item.id, at: Date.now(), label: 1, weight: source === "follow" ? 0.6 : 0.3, source, features: featuresOf(item) });
-  save({ events });
+  // Read once is read: the same entry read again says nothing new.
+  if (on && source === "read" && load().events.some((e) => e.id === item.id && e.source === "read")) return;
+  put(item, source, on ? { label: 1, weight: source === "follow" ? WEIGHTS.follow : 0.3 } : null);
+}
+
+/* ---------- for the sync ---------- */
+
+/** The log as the devices share it (lib/updatr/syncState.ts). */
+export function tasteMarks(): Record<string, Mark> {
+  const st = load();
+  const out: Record<string, Mark> = {};
+  for (const [k, at] of Object.entries(st.gone ?? {})) out[k] = { at, gone: true };
+  for (const e of st.events) out[keyOf(e.id, e.source)] = { at: e.at, label: e.label, weight: e.weight, features: e.features };
+  return out;
+}
+
+/** Takes the shared log as this device's own (what the server and this device agreed on). */
+export function setTasteMarks(marks: Record<string, Mark>) {
+  const events: Event[] = [];
+  const gone: Record<string, number> = {};
+  for (const [k, m] of Object.entries(marks)) {
+    const cut = k.lastIndexOf("|");
+    if (m.gone) gone[k] = m.at;
+    else events.push({ id: k.slice(0, cut), source: k.slice(cut + 1) as Source, at: m.at, label: m.label, weight: m.weight, features: m.features });
+  }
+  // The model reads the log oldest to newest.
+  save({ events: events.sort((a, b) => a.at - b.at), gone });
 }
 
 export function verdictOf(id: string): Verdict | null {
@@ -224,6 +312,16 @@ export function markSeen(id: string) {
   s.add(id);
   try {
     window.localStorage.setItem(SEEN_KEY, JSON.stringify([...s].slice(-1500)));
+  } catch {}
+  localChange();
+}
+
+/** For the sync: what was opened, oldest first; and taking the shared list as this device's own. */
+export const seenList = () => [...seenSet()];
+export function setSeen(ids: string[]) {
+  seenIds = new Set(ids.slice(-1500));
+  try {
+    window.localStorage.setItem(SEEN_KEY, JSON.stringify([...seenIds]));
   } catch {}
 }
 
@@ -277,13 +375,20 @@ export function useFrozenTaste(key: string): FrozenTaste | null {
 
 /* ---------- suggestions ---------- */
 
-/** The share of the issue the reader's taste picks. */
-export const SUGGESTED_SHARE = 0.3;
+/**
+ * The share of the issue that comes from beyond what the reader follows: new
+ * games news from the sources they chose (data/updatr/channels.json), picked
+ * by their taste. Seven in ten (Marcos, 7 Dec: "30 (the watched games):70 new
+ * content (only from the selected sources)"); it was 0.5, and before that 0.3.
+ */
+export const SUGGESTED_SHARE = 0.7;
+/** The franchise the research files that other half under (data/updatr/franchises.json: beyond the list). */
+export const BEYOND = "radar";
 
 /**
- * About SUGGESTED_SHARE of what the issue shows, picked from this week's
- * suggestion pool and the entries and pools of earlier weeks (minus what the
- * week already carries, and anything turned down). Scored by taste: the
+ * About SUGGESTED_SHARE of what the issue shows, picked from the pools it is
+ * given (this week's suggestions and earlier weeks'), minus what the week
+ * already carries and anything turned down. Scored by taste: the
  * chance of a like, a bonus for the unexplored, a touch of importance; older
  * weeks discounted, entries already opened pushed back. Before the model has
  * anything (or on the server), the pool's own order and importance decide.

@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "year": 2026,
   "week": 49,
-  "date": "2026-12-05",
-  "updatedAt": "2026-12-05T21:25:22.741Z",
+  "date": "2026-12-06",
+  "updatedAt": "2026-12-06T15:32:02.071Z",
   "isSample": false,
   "items": [
     {
@@ -70,7 +70,14 @@
       ],
       "source": "The First Descendant (YouTube)",
       "url": "https://www.youtube.com/watch?v=T40zy9eWosE",
-      "image": "https://pro-gamer.gg/wp-content/uploads/2026/12/tfd_colosseum_a_gg-1024x576.webp"
+      "image": "https://pro-gamer.gg/wp-content/uploads/2026/12/tfd_colosseum_a_gg-1024x576.webp",
+      "video": {
+        "id": "T40zy9eWosE",
+        "kind": "video",
+        "title": "Colosseum-A | Gameplay Trailer | The First Descendant",
+        "by": "The First Descendant",
+        "thumb": "https://i.ytimg.com/vi/T40zy9eWosE/maxresdefault.jpg"
+      }
     },
     {
       "id": "cod-war-on-christmas-calendar",
@@ -360,7 +367,14 @@
       ],
       "source": "HoYoverse",
       "url": "https://zenless.hoyoverse.com/en-us/news/167559",
-      "image": "https://clan.akamai.steamstatic.com/images/46096005/b0ad9d562ae08b67dee2750b1abb0c0b615f733d.png"
+      "image": "https://clan.akamai.steamstatic.com/images/46096005/b0ad9d562ae08b67dee2750b1abb0c0b615f733d.png",
+      "video": {
+        "id": "vqBMHTrV6t8",
+        "kind": "short",
+        "title": "Zenless Zone Zero Version 3.4 \"The Finality of the Day\" Is Now Live!",
+        "by": "Zenless Zone Zero",
+        "thumb": "https://i.ytimg.com/vi/vqBMHTrV6t8/oar2.jpg"
+      }
     },
     {
       "id": "sb-bayonetta-costumes",
@@ -381,7 +395,14 @@
       ],
       "source": "Siliconera",
       "url": "https://www.siliconera.com/stellar-blade-bayonetta-crossover-costumes-released/",
-      "image": "https://www.siliconera.com/wp-content/uploads/2026/11/stellar-blade-secret-bayonetta-costume-revealed.jpg"
+      "image": "https://www.siliconera.com/wp-content/uploads/2026/11/stellar-blade-secret-bayonetta-costume-revealed.jpg",
+      "video": {
+        "id": "AToyS3S0SBs",
+        "kind": "video",
+        "title": "Stellar Blade - Official Bayonetta Collaboration Trailer",
+        "by": "GameTrailers",
+        "thumb": "https://i.ytimg.com/vi/AToyS3S0SBs/maxresdefault.jpg"
+      }
     },
     {
       "id": "zzz-3-5-agents",
@@ -408,6 +429,440 @@
     }
   ],
   "suggestions": [
+    {
+      "id": "rdr-dawn-of-war-iv-launch",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 3,
+      "title": "Dawn of War IV launches on PC with strong reviews",
+      "dek": "The first new Dawn of War in almost a decade is out on Steam with four factions and four campaigns.",
+      "body": [
+        "Warhammer 40,000: Dawn of War IV released on Steam on December 3, 2026, after an early unlock on November 30 for Commander Edition buyers. KING Art Games developed it and Deep Silver publishes. It is the first new entry in the real-time strategy series in almost a decade.",
+        "It ships with four factions (Space Marines, Orks, Necrons, Adeptus Mechanicus), four campaigns with more than 70 missions playable solo or in co-op, over 30 maps for skirmish and multiplayer, and the three-player Last Stand mode. The publisher says it holds a Very Positive rating on Steam from more than 2,500 player reviews.",
+        "Reviews landed on November 30: PC Gamer scored it 93 and Wargamer 9/10. Year One brings free updates, including the return of Crusade Mode, new maps and modes, more Last Stand Commanders and a Mission Editor."
+      ],
+      "date": "2026-12-03",
+      "when": "2026-12-03",
+      "tags": [
+        "pc",
+        "strategy",
+        "launch"
+      ],
+      "genre": "RTS",
+      "source": "Deep Silver press release (Games Press)",
+      "url": "https://www.gamespress.com/PRIORITY-SIGNAL-ALL-FORCES-TO-KRONUS-WARHAMMER-40000-DAWN-OF-WAR-IV-OU",
+      "image": "https://i.ytimg.com/vi/cQlotb90gkc/maxresdefault.jpg",
+      "video": {
+        "id": "cQlotb90gkc",
+        "kind": "video",
+        "title": "Warhammer 40,000: Dawn of War IV - Launch Trailer",
+        "by": "Dawn of War IV",
+        "thumb": "https://i.ytimg.com/vi/cQlotb90gkc/maxresdefault.jpg"
+      }
+    },
+    {
+      "id": "rdr-monster-hunter-wilds-switch-2",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 3,
+      "title": "Monster Hunter Wilds arrives on Switch 2 with every Title Update",
+      "dek": "Capcom's port is out at $39.99 with all post-launch content, local multiplayer and cross-play.",
+      "body": [
+        "Capcom released Monster Hunter Wilds for Nintendo Switch 2 on December 4, 2026, on the eShop and at retail. The port includes all Title Update content from day one: the Grand Hub, added monsters such as Mizutsune, Lagiacrus, Seregios and the elder dragon Gogmazios, and the Final Fantasy XIV Online collaboration. It supports local multiplayer and cross-play with other platforms.",
+        "The physical Deluxe Edition and the digital base game are $39.99; the digital Gold Edition with the Cosmetic DLC Collection is $79.99. A Prologue Demo carries save data into the full game. RPG Site reports an update went live for the PS5, Xbox and Steam versions the same day.",
+        "Next is the expansion Monster Hunter Wilds: Ascendance, due in 2027 on Switch 2, PS5, Xbox Series X|S and PC."
+      ],
+      "date": "2026-12-04",
+      "when": "2026-12-04",
+      "tags": [
+        "switch-2",
+        "port",
+        "launch"
+      ],
+      "genre": "Action RPG",
+      "source": "Capcom press release (Games Press)",
+      "url": "https://www.gamespress.com/Monster-Hunter-Wilds-Launches-for-Nintendo-Switch-2-Today",
+      "image": "https://i.ytimg.com/vi/HV5Q0Bkyukw/maxresdefault.jpg",
+      "video": {
+        "id": "HV5Q0Bkyukw",
+        "kind": "video",
+        "title": "Monster Hunter Wilds - Nintendo Switch 2 Launch Trailer",
+        "by": "Monster Hunter",
+        "thumb": "https://i.ytimg.com/vi/HV5Q0Bkyukw/maxresdefault.jpg"
+      }
+    },
+    {
+      "id": "rdr-rayman-legends-retold-launch",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 3,
+      "title": "Rayman Legends Retold launches to positive reviews",
+      "dek": "Ubisoft's 3D remake of the 2013 platformer is out on PC, PS5, Xbox Series X and Switch 2 at $39.99.",
+      "body": [
+        "Rayman Legends Retold released on December 3, 2026 for PC, PS5, Xbox Series X and Nintendo Switch 2, developed by Ubisoft Montpellier and Ubisoft Milan. It converts the 2013 platformer's 2D art into animated 3D and adds new content, including fully 3D levels. It costs £34.99/$39.99 and includes Rayman Origins Enhanced Edition, a 4K version of the 2011 game.",
+        "GamesRadar+ gave it 4 out of 5, praising the animation and the price but noting that the dense visuals can make it harder to see what you are doing. Other early scores collected by Pure Xbox include 9.5/10 from NoisyPixel and 9/10 from Nintendo Life; the original peaked at 92 on Metacritic.",
+        "Ubisoft told Nintendo Everything that Origins Enhanced Edition will not be sold separately for now, and that the original Rayman Origins and Rayman Legends stay on sale, Nintendo Life reports."
+      ],
+      "date": "2026-12-02",
+      "when": "2026-12-03",
+      "tags": [
+        "platformer",
+        "remake",
+        "launch"
+      ],
+      "genre": "Platformer",
+      "source": "GamesRadar+",
+      "url": "https://www.gamesradar.com/games/rayman/rayman-legends-retold-review/",
+      "image": "https://i.ytimg.com/vi/BMMjk0lLbKs/maxresdefault.jpg",
+      "video": {
+        "id": "BMMjk0lLbKs",
+        "kind": "video",
+        "title": "Rayman Legends Retold - Launch Trailer",
+        "by": "Ubisoft",
+        "thumb": "https://i.ytimg.com/vi/BMMjk0lLbKs/maxresdefault.jpg"
+      }
+    },
+    {
+      "id": "rdr-thief-dark-project-remastered-launch",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 3,
+      "title": "Thief: The Dark Project Remastered is out with a new campaign",
+      "dek": "Nightdive and Atari's remaster of the 1998 stealth game adds The Tarnished Mirror on PC and consoles.",
+      "body": [
+        "Nightdive Studios and Atari released Thief: The Dark Project Remastered on December 3, 2026 for PS5, PS4, Xbox Series X|S, Switch 2, Switch and PC (Steam, Epic Games Store, GOG). Built on Nightdive's KEX Engine, it bundles the 1998 original, the extra missions and updates from 1999's Thief Gold, and a new narrative chapter, The Tarnished Mirror, made by the creators of the fan campaign The Black Parade.",
+        "Changes include improved textures, models and animations, an updated UI with a mission selector and a weapons and items wheel, upgraded NPC AI and sound simulation, and PC support for fan-made campaigns. A Deluxe Digital Edition adds an art book, the soundtrack and a novelization excerpt; physical editions for PS5 and Switch 2 are up for pre-order.",
+        "Early reviews are positive: PC Gamer scored it 92 and Shacknews 8/10."
+      ],
+      "date": "2026-12-03",
+      "when": "2026-12-03",
+      "tags": [
+        "stealth",
+        "remaster",
+        "launch"
+      ],
+      "genre": "Stealth",
+      "source": "Nightdive Studios and Atari press release (Games Press)",
+      "url": "https://www.gamespress.com/Thief-The-Dark-Project-Remastered-Now-Available-On-PC-And-Consoles",
+      "image": "https://i.ytimg.com/vi/if_eQVYR014/maxresdefault.jpg",
+      "video": {
+        "id": "if_eQVYR014",
+        "kind": "video",
+        "title": "Thief The Dark Project Remastered Launch Trailer | Nightdive Studios",
+        "by": "Nightdive Studios",
+        "thumb": "https://i.ytimg.com/vi/if_eQVYR014/maxresdefault.jpg"
+      }
+    },
+    {
+      "id": "rdr-kirby-world-beyond-date",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Kirby and the World Beyond dated for March 4 on Switch 2",
+      "dek": "Nintendo set the date, opened pre-orders at $69.99 and announced Kirby Edition Joy-Con 2 for the same day.",
+      "body": [
+        "Nintendo announced on December 1 that Kirby and the World Beyond launches on March 4, 2027 for Nintendo Switch 2. Pre-orders are open at $69.99. A new trailer shows the game's world, powered-up Copy Abilities, new and returning enemies and the new Titan Star Form.",
+        "Joy-Con 2 (L)/(R) Kirby Edition controllers, in pink with a star motif, release the same day at $109.99.",
+        "Gematsu reports the physical edition costs $79.99 and ships on a game-key card, which it says makes this the first fully Nintendo-published Switch 2 release not to ship on a game card."
+      ],
+      "date": "2026-12-01",
+      "when": "2027-03-04",
+      "tags": [
+        "switch-2",
+        "release-date",
+        "nintendo"
+      ],
+      "genre": "Platformer",
+      "source": "Nintendo",
+      "url": "https://www.nintendo.com/us/whatsnew/see-a-boulder-side-of-kirby-in-the-latest-trailer-for-kirby-and-the-world-beyond/",
+      "image": "https://i.ytimg.com/vi/o0PrjF7u8ow/maxresdefault.jpg",
+      "video": {
+        "id": "o0PrjF7u8ow",
+        "kind": "video",
+        "title": "Kirby and the World Beyond – Pre-Order Trailer – Nintendo Switch 2",
+        "by": "Nintendo of America",
+        "thumb": "https://i.ytimg.com/vi/o0PrjF7u8ow/maxresdefault.jpg"
+      }
+    },
+    {
+      "id": "rdr-dispatch-season-2-confirmed",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "AdHoc confirms Dispatch Season 2",
+      "dek": "Announced on stage by Aaron Paul; Season 1 choices carry over, but there is no date or platform list yet.",
+      "body": [
+        "AdHoc Studio confirmed Dispatch Season 2 on December 3, 2026. Aaron Paul, who plays Robert Robertson III, announced it on stage at the Dispatch: Night Shift event in Los Angeles, closing the game's one-year anniversary celebration.",
+        "The studio says it is in the early stages. What it has shared: the story continues, choices from Season 1 will affect Season 2, AdHoc will again develop and publish, and Paul returns to the role. There is no launch date or window, no platform list, and no word yet on whether it will be episodic.",
+        "Per Gematsu, the first season has sold over five million copies, and its iOS and Android versions are due on December 9."
+      ],
+      "date": "2026-12-03",
+      "tags": [
+        "announcement",
+        "narrative",
+        "sequel"
+      ],
+      "genre": "Narrative adventure",
+      "source": "AdHoc Studio",
+      "url": "https://adhocstudio.com/news/dispatch-season-2-confirmed",
+      "image": "https://i.ytimg.com/vi/OgO24pwJ1rU/oar2.jpg",
+      "video": {
+        "id": "OgO24pwJ1rU",
+        "kind": "short",
+        "title": "Dispatch Season 2 in Development",
+        "by": "AdHoc Studio",
+        "thumb": "https://i.ytimg.com/vi/OgO24pwJ1rU/oar2.jpg"
+      }
+    },
+    {
+      "id": "rdr-palworld-side-by-side-date",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Palworld's 1.1 update 'Side by Side' lands December 15",
+      "dek": "Pocketpair's next update lets players recruit the tower bosses as allies; the game is 30% off on Steam.",
+      "body": [
+        "Pocketpair announced that Palworld's version 1.1 update, Side by Side, releases on December 15, 2026. The one feature named so far is recruiting the tower bosses as allies; the announcement trailer features Zoe and other familiar faces.",
+        "To mark the update, Palworld is 30% off on Steam, and there is a new Steam bundle with Truckful, a game from Pocketpair Publishing. Pocketpair says there is more to discover in the update."
+      ],
+      "date": "2026-12-03",
+      "when": "2026-12-15",
+      "tags": [
+        "update",
+        "survival",
+        "release-date"
+      ],
+      "genre": "Survival",
+      "source": "Pocketpair (Steam news)",
+      "url": "https://store.steampowered.com/news/app/1623730/view/677391039676285467",
+      "image": "https://i.ytimg.com/vi/3VTO804zopM/maxresdefault.jpg",
+      "video": {
+        "id": "3VTO804zopM",
+        "kind": "video",
+        "title": "Palworld: Side by Side - Update Announcement Trailer - Pocketpair",
+        "by": "Pocketpair Palworld",
+        "thumb": "https://i.ytimg.com/vi/3VTO804zopM/maxresdefault.jpg"
+      }
+    },
+    {
+      "id": "rdr-talos-principle-3-date",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "The Talos Principle 3 dated for March 11, adds Xbox Series",
+      "dek": "Croteam's puzzle trilogy ends on PS5, Xbox Series and PC; the Xbox version is new with this announcement.",
+      "body": [
+        "Devolver Digital and Croteam announced that The Talos Principle 3 launches on March 11, 2027 for PlayStation 5, Xbox Series and PC via Steam, with a new release date trailer. Gematsu reports the Xbox Series version as an addition to the platform list.",
+        "It is the last chapter of the first-person puzzle series. The setting is the Anomaly, a place where the laws of physics do not work as they should. The developers promise new puzzle mechanics alongside familiar ones, a story by the series' writing team (Jonas Kyratzes, Verena Kyratzes and Tom Jubert) and a new soundtrack by Damjan Mravunac."
+      ],
+      "date": "2026-12-03",
+      "when": "2027-03-11",
+      "tags": [
+        "puzzle",
+        "release-date",
+        "xbox"
+      ],
+      "genre": "Puzzle",
+      "source": "Gematsu",
+      "url": "https://www.gematsu.com/2026/12/the-talos-principle-iii-adds-xbox-series-version-launches-march-11-2027",
+      "image": "https://i.ytimg.com/vi/NY58OBiBdEY/maxresdefault.jpg",
+      "video": {
+        "id": "NY58OBiBdEY",
+        "kind": "video",
+        "title": "The Talos Principle 3 Release Date Trailer | Coming March 11, 2027 | PC, PS5, Xbox Series X|S",
+        "by": "DevolverDigital",
+        "thumb": "https://i.ytimg.com/vi/NY58OBiBdEY/maxresdefault.jpg"
+      }
+    },
+    {
+      "id": "rdr-burn-nor-blaze-reveal",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Kuro Games reveals co-op action game Burn Nor Blaze",
+      "dek": "The Wuthering Waves studio's first in-house multiplayer action game debuts with two trailers; no platforms or date.",
+      "body": [
+        "Kuro Games, the developer of Wuthering Waves, announced Burn Nor Blaze, its first internally developed multiplayer action game. It showed two debut trailers, one for gameplay and one for concept. Platforms and a release date were not announced.",
+        "Players take the role of characters called Ignitus in a fantasy-industrial world that mixes machinery and magic. Characters are split into three roles, Assault, Aegis and Support, and co-op fights are built around team play: grappling enemies, interrupting attacks, healing allies and team combo attacks. The first trailer shows several boss encounters.",
+        "Automaton reports that the official website, X account and YouTube channel are live and that pre-registration is open."
+      ],
+      "date": "2026-12-02",
+      "tags": [
+        "announcement",
+        "co-op",
+        "action"
+      ],
+      "genre": "Action",
+      "source": "Gematsu",
+      "url": "https://www.gematsu.com/2026/12/kuro-games-announces-multiplayer-action-game-burn-nor-blaze",
+      "image": "https://i.ytimg.com/vi/WrzEepzATZ0/maxresdefault.jpg",
+      "video": {
+        "id": "WrzEepzATZ0",
+        "kind": "video",
+        "title": "Burn Nor Blaze First Trailer | The Bythos Blast",
+        "by": "Burn Nor Blaze",
+        "thumb": "https://i.ytimg.com/vi/WrzEepzATZ0/maxresdefault.jpg"
+      }
+    },
+    {
+      "id": "rdr-pc-gaming-show-most-wanted-2026",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "PC Gaming Show: Most Wanted puts Divinity at number one",
+      "dek": "PC Gamer's December 3 showcase ranked 20 upcoming games and carried over 15 world premieres.",
+      "body": [
+        "The PC Gaming Show: Most Wanted aired on December 3 with a countdown of the 20 most wanted upcoming PC games, as ranked by its Council. Larian's Divinity took first place, ahead of The Witcher 4 and Alien Isolation 2; Fable and Haunted Chocolatier completed the top five.",
+        "PC Gamer counts over 15 world premieres. New reveals included Alien Trilogy: Definitive Edition, a Nightdive remaster of the 1996 shooter; the vehicle-based survival shooter AWD Industries: Ele-6; the boarding-school mystery Lost Boys of Mottistone; and Perfect Hosts, an action-adventure set in Norway during an alien invasion, due in 2027.",
+        "Also from the show: Thief: The Dark Project Remastered released the same day, Ready or Not got its fourth expansion, The Fifth Gate, Blighted and Holstin have demos on Steam, and Guns of Eschaton launches on December 8."
+      ],
+      "date": "2026-12-03",
+      "when": "2026-12-03",
+      "tags": [
+        "showcase",
+        "pc",
+        "trailers"
+      ],
+      "source": "PC Gamer",
+      "url": "https://www.pcgamer.com/gaming-industry/events-conferences/everything-announced-at-the-pc-gaming-show-most-wanted-2026",
+      "image": "https://i.ytimg.com/vi/FwNqxXW4byY/maxresdefault.jpg",
+      "video": {
+        "id": "FwNqxXW4byY",
+        "kind": "video",
+        "title": "PC Gaming Show: Most Wanted 2026",
+        "by": "PC Gamer",
+        "thumb": "https://i.ytimg.com/vi/FwNqxXW4byY/maxresdefault.jpg"
+      }
+    },
+    {
+      "id": "rdr-game-awards-soul-tech-tease",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Keighley teases a 'new technology' premiere at The Game Awards",
+      "dek": "A teaser image reading SOUL is all that has been shown; early replies worry it involves generative AI.",
+      "body": [
+        "On December 4, Game Awards host Geoff Keighley posted on X that the show will premiere \"a new technology\" live on stage \"that will literally change your future\", calling it \"a rare opportunity and a new first\" for the ceremony. The post carries an abstract image with the word SOUL.",
+        "Keighley has not said what it is or which company is behind it. ScreenRant notes the top replies fear a link to generative AI; MP1st and Notebookcheck list other guesses, including new hardware, cloud technology, cryptocurrency and Ken Levine's game Judas. None of that is confirmed.",
+        "The reveal is set for the broadcast on Thursday, December 10, which MP1st lists at 7:30 PM ET on the show's YouTube and Twitch channels."
+      ],
+      "date": "2026-12-04",
+      "when": "2026-12-10",
+      "tags": [
+        "game-awards",
+        "teaser"
+      ],
+      "source": "ScreenRant",
+      "url": "https://screenrant.com/game-awards-2026-new-premiere-soul-teaser/",
+      "image": "https://static0.srcdn.com/wordpress/wp-content/uploads/2026/12/the-game-awards-soul.jpg?w=1600&h=900&fit=crop"
+    },
+    {
+      "id": "rdr-pokopia-dazzling-decorations",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Pokémon Pokopia's second DLC part arrives December 9",
+      "dek": "Dazzling Decorations adds accessories, 'trendy pics' and Galcremie; a free 3.0.0 update lands the same day.",
+      "body": [
+        "The Pokémon Company detailed Expansion Pass Part 2: Dazzling Decorations for Pokémon Pokopia on Switch 2, due December 9, 2026. It is the second of three parts of the paid Expansion Pass ($34.99); parts cannot be bought separately.",
+        "The DLC introduces Galcremie, a fashion-loving Alcremie who advises on current trends. Pokémon can wear accessories on the head, back, tail and more, which can raise their comfort level, and players can stage \"trendy pics\" with matching furniture and wallpaper. New furniture is included.",
+        "A free version 3.0.0 update arrives the same day: the photo limit rises from 80 to 200, photos can be decorated with frames and stickers, a drone camera allows new angles, and an Item Search guides players to items already in their Collection. The update is required to play the DLC."
+      ],
+      "date": "2026-12-02",
+      "when": "2026-12-09",
+      "tags": [
+        "dlc",
+        "switch-2",
+        "pokemon"
+      ],
+      "genre": "Life sim",
+      "source": "Nintendo",
+      "url": "https://www.nintendo.com/us/whatsnew/show-a-passion-for-fashion-with-new-features-announced-for-pokemon-pokopia-expansion-pass-part-2-dazzling-decorations/",
+      "image": "https://i.ytimg.com/vi/4d3AfrC_BmA/maxresdefault.jpg",
+      "video": {
+        "id": "4d3AfrC_BmA",
+        "kind": "video",
+        "title": "Pokémon Pokopia Expansion Pass—Part 2: Dazzling Decorations | Galcremie Debut Reveal",
+        "by": "The Official Pokémon YouTube channel",
+        "thumb": "https://i.ytimg.com/vi/4d3AfrC_BmA/maxresdefault.jpg"
+      }
+    },
+    {
+      "id": "rdr-stranger-than-heaven-act-3-trailer",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Stranger Than Heaven shows 1943 Osaka in its Act 3 trailer",
+      "dek": "RGG Studio's next game, due January 15, previews the Minami chapter and Ado's character Keiko Shirai.",
+      "body": [
+        "SEGA and RGG Studio released the \"Act 3: Minami\" story trailer for Stranger Than Heaven on December 3. It is the third in a series of trailers covering protagonist Makoto Daito's life across five eras and cities between 1915 and 1965.",
+        "The Minami chapter is set in Osaka in 1943, where Daito and Yu Shinjo set up a company in the entertainment business. The trailer shows the singer Ado as Keiko Shirai, a character she both voices and sings for, and Siliconera notes it names the Omi Alliance, known from the Yakuza / Like a Dragon series.",
+        "Stranger Than Heaven launches on January 15, 2027 for PS5, Xbox Series and PC (Steam and Microsoft Store), and will be on Game Pass."
+      ],
+      "date": "2026-12-03",
+      "when": "2027-01-15",
+      "tags": [
+        "trailer",
+        "rgg-studio",
+        "sega"
+      ],
+      "genre": "Action adventure",
+      "source": "Gematsu",
+      "url": "https://www.gematsu.com/2026/12/stranger-than-heaven-act-3-minami-story-trailer",
+      "image": "https://i.ytimg.com/vi/d8Vvxufpbp0/maxresdefault.jpg",
+      "video": {
+        "id": "d8Vvxufpbp0",
+        "kind": "video",
+        "title": "STRANGER THAN HEAVEN - Act 3: Minami Story Trailer",
+        "by": "SEGA",
+        "thumb": "https://i.ytimg.com/vi/d8Vvxufpbp0/maxresdefault.jpg"
+      }
+    },
+    {
+      "id": "rdr-panzer-dragoon-zwei-remake-date",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 1,
+      "title": "Panzer Dragoon II Zwei: Remake lands January 21",
+      "dek": "The long-delayed rail shooter remake costs $24.99 on PS5, Xbox Series, Switch 2 and PC; last-gen versions are gone.",
+      "body": [
+        "Forever Entertainment announced that Panzer Dragoon II Zwei: Remake launches on January 21, 2027 for PS5, Xbox Series, Switch 2 and PC (Steam, Epic Games Store, GOG) at $24.99. MegaPixel Studio and Storm Trident are developing it. The PS4, Xbox One and Switch versions announced earlier are seemingly no longer planned.",
+        "It remakes the 1996 Sega Saturn rail shooter: rider Jean Jacque Lundi and his dragon Lagi, branching routes, a dragon that evolves with how you play, classic and modern controls, and the original music or new arrangements by Saori Kobayashi.",
+        "Time Extension recalls that the remake was first announced in 2018 and that a Steam demo this February drew largely negative feedback, after which the developers put out a second demo that is still available."
+      ],
+      "date": "2026-12-02",
+      "when": "2027-01-21",
+      "tags": [
+        "remake",
+        "release-date",
+        "rail-shooter"
+      ],
+      "genre": "Rail shooter",
+      "source": "Gematsu",
+      "url": "https://www.gematsu.com/2026/12/panzer-dragoon-ii-zwei-remake-launches-january-21-2027-for-ps5-xbox-series-switch-2-and-pc",
+      "image": "https://i.ytimg.com/vi/HMdg9Q3O2j0/maxresdefault.jpg",
+      "video": {
+        "id": "HMdg9Q3O2j0",
+        "kind": "video",
+        "title": "Panzer Dragoon Zwei: Remake || Date Announcement Trailer",
+        "by": "ForeverEntertainment",
+        "thumb": "https://i.ytimg.com/vi/HMdg9Q3O2j0/maxresdefault.jpg"
+      }
+    },
     {
       "id": "radar-game-awards-2026",
       "franchise": "radar",
@@ -447,8 +902,17 @@
         "update",
         "suit"
       ],
+      "genre": "Action adventure",
       "source": "YouTube",
-      "url": "https://www.youtube.com/watch?v=KvvBXiOnzts"
+      "url": "https://www.youtube.com/watch?v=KvvBXiOnzts",
+      "image": "https://i.ytimg.com/vi/KvvBXiOnzts/maxresdefault.jpg",
+      "video": {
+        "id": "KvvBXiOnzts",
+        "kind": "video",
+        "title": "Marvel's Wolverine - Game Update (Dec 2026) Trailer | PS5 Games",
+        "by": "PlayStation",
+        "thumb": "https://i.ytimg.com/vi/KvvBXiOnzts/maxresdefault.jpg"
+      }
     },
     {
       "id": "radar-iron-man-trailer",
@@ -467,6 +931,7 @@
         "trailer",
         "marvel"
       ],
+      "genre": "Action adventure",
       "source": "Variety",
       "url": "https://variety.com/2026/gaming/news/iron-man-game-trailer-release-date-1236963431/",
       "image": "https://variety.com/wp-content/uploads/2026/12/Iron-Man-video-game-2.jpg?w=1000&#038;h=563&#038;crop=1"
@@ -511,6 +976,7 @@
         "awards",
         "action"
       ],
+      "genre": "Action RPG",
       "source": "Gematsu",
       "url": "https://www.gematsu.com/2026/11/the-game-awards-2026-nominees-announced"
     },
@@ -552,6 +1018,7 @@
         "game pass",
         "embark"
       ],
+      "genre": "Extraction shooter",
       "source": "Neowin",
       "url": "https://www.neowin.net/news/arc-raiders-surprise-drops-on-xbox-game-pass-ahead-of-new-pve-mode/",
       "image": "https://ppc.land/content/images/2026/12/arc-raiders-xbox-game-pass-17-million-sold-embark-nexon-store-counter-to-members-lounge.jpg"
@@ -574,9 +1041,363 @@
         "pve",
         "embark"
       ],
+      "genre": "Extraction shooter",
       "source": "Beebom",
       "url": "https://beebom.com/arc-raiders-ceasefire-pve-mode-announced/",
       "image": "https://static.beebom.com/wp-content/uploads/2026/12/ARC-Raiders-PVE-Returns.jpg"
+    },
+    {
+      "id": "trl-fae-fauna-gameplay",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Fae & Fauna – Gameplay Trailer",
+      "dek": "Trailer from Indie Games Hub's channel; the same one is on IGN.",
+      "body": [
+        "Fae & Fauna is an open world creature collecting role-playing game combining the very best elements of the genre! Decorate and expand your home, complete quests, craft new gear and head out on exciting adventures with your pet companions, called Faeons.",
+        "That is Indie Games Hub's own description of the video. The same trailer is on IGN too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-05",
+      "tags": [
+        "trailer",
+        "gameplay"
+      ],
+      "source": "Indie Games Hub",
+      "url": "https://www.youtube.com/watch?v=js8gB5ThbKw",
+      "image": "https://i.ytimg.com/vi/js8gB5ThbKw/maxresdefault.jpg",
+      "video": {
+        "id": "js8gB5ThbKw",
+        "kind": "video",
+        "title": "Fae & Fauna - Official Gameplay Trailer",
+        "by": "Indie Games Hub",
+        "thumb": "https://i.ytimg.com/vi/js8gB5ThbKw/maxresdefault.jpg"
+      },
+      "reel": true
+    },
+    {
+      "id": "trl-fortnite-infinite-highlights",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Fortnite – Infinite: The Highlights Trailer",
+      "dek": "Trailer from PlayStation's channel; the same one is on Xbox.",
+      "body": [
+        "The next era of Battle Royale is here. Win a Battle Royale match to become an Infinite and start a Run: drop into the middle of a live match with your winning loadout from the last one. Landing in a new match sends a shockwave across the new Barrier Bay map, unlocking the most powerful gear in the game, Infinite Rarity weapons, for anyone to find.",
+        "That is PlayStation's own description of the video. The same trailer is on Xbox too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-05",
+      "tags": [
+        "trailer"
+      ],
+      "genre": "Battle royale",
+      "source": "PlayStation",
+      "url": "https://www.youtube.com/watch?v=KSXDMsHbkgg",
+      "image": "https://i.ytimg.com/vi/KSXDMsHbkgg/maxresdefault.jpg",
+      "video": {
+        "id": "KSXDMsHbkgg",
+        "kind": "video",
+        "title": "Fortnite - Infinite: The Highlights Trailer | PS5 & PS4 Games",
+        "by": "PlayStation",
+        "thumb": "https://i.ytimg.com/vi/KSXDMsHbkgg/maxresdefault.jpg"
+      },
+      "reel": true
+    },
+    {
+      "id": "trl-gran-turismo-7-december-update-1-73",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Gran Turismo 7 – December Update 1.73",
+      "dek": "Trailer from PlayStation's channel; the same one is on IGN.",
+      "body": [
+        "The Gran Turismo 7 experience continues to grow as Spec IV Part 2 arrives today! This update features 7 new cars, the return of the iconic Autumn Ring circuit, and the introduction of Family Mode.",
+        "All of this and more will be available for free beginning today at 11:00pm PDT / December 10 at 7:00am BST / 3:00pm JST.",
+        "That is PlayStation's own description of the video. The same trailer is on IGN too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-05",
+      "tags": [
+        "trailer",
+        "update"
+      ],
+      "genre": "Racing",
+      "source": "PlayStation",
+      "url": "https://www.youtube.com/watch?v=PmTO4BWAUFA",
+      "image": "https://i.ytimg.com/vi/PmTO4BWAUFA/maxresdefault.jpg",
+      "video": {
+        "id": "PmTO4BWAUFA",
+        "kind": "video",
+        "title": "Gran Turismo 7 - December Update 1.73 | PS5, PS4 & PS VR2 Games",
+        "by": "PlayStation",
+        "thumb": "https://i.ytimg.com/vi/PmTO4BWAUFA/maxresdefault.jpg"
+      },
+      "reel": true
+    },
+    {
+      "id": "trl-hudson-hero-gameplay",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Hudson – Hero Gameplay Trailer – Overwatch",
+      "dek": "Trailer from Xbox's channel; the same one is on PlayStation.",
+      "body": [
+        "The case of the missing Omnics just found its lead detective.",
+        "Meet our newest Damage Hero, Hudson - a streetwise private eye who isn’t afraid to get his hands dirty.",
+        "That is Xbox's own description of the video. The same trailer is on PlayStation too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-05",
+      "tags": [
+        "trailer",
+        "gameplay"
+      ],
+      "genre": "Hero shooter",
+      "source": "Xbox",
+      "url": "https://www.youtube.com/watch?v=sIqVNeYvJuE",
+      "image": "https://i.ytimg.com/vi/sIqVNeYvJuE/maxresdefault.jpg",
+      "video": {
+        "id": "sIqVNeYvJuE",
+        "kind": "video",
+        "title": "Hudson | Hero Gameplay Trailer | Overwatch",
+        "by": "XBOX",
+        "thumb": "https://i.ytimg.com/vi/sIqVNeYvJuE/maxresdefault.jpg"
+      },
+      "reel": true
+    },
+    {
+      "id": "trl-neighborhoods-demo",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Neighborhoods – Demo Launch Trailer – Wholesome Snack 2026",
+      "dek": "Trailer from IGN's channel; the same one is on Indie Games Hub.",
+      "body": [
+        "Get a fresh look at Neighborhoods and a deep dive into gameplay in this new trailer for the upcoming cozy city sim where you shape streets to help people thrive, gather, and develop strong opinions about a particular bench. We're reimagining the city builder as a city fixer. Neighborhoods will be available on PC. A demo is out now on Steam.",
+        "That is IGN's own description of the video. The same trailer is on Indie Games Hub too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-05",
+      "tags": [
+        "trailer",
+        "launch"
+      ],
+      "source": "IGN",
+      "url": "https://www.youtube.com/watch?v=e57hN0_K4Rc",
+      "image": "https://i.ytimg.com/vi/e57hN0_K4Rc/maxresdefault.jpg",
+      "video": {
+        "id": "e57hN0_K4Rc",
+        "kind": "video",
+        "title": "Neighborhoods - Official Demo Launch Trailer | Wholesome Snack 2026",
+        "by": "IGN",
+        "thumb": "https://i.ytimg.com/vi/e57hN0_K4Rc/maxresdefault.jpg"
+      },
+      "reel": true
+    },
+    {
+      "id": "trl-sandcastle-release-date",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Sandcastle – Release Date Trailer – Wholesome Snack 2026",
+      "dek": "Trailer from GameTrailers' channel; the same one is on IGN and Indie Games Hub.",
+      "body": [
+        "Take a look at the Release Date Trailer for Sandcastle, a serene sandbox design game developed by Bubblebird Studio. Players can design a tropical getaway with sand to shape, water to place, and treasure to seek. Sandcastle is launching on December 15 for PC (Steam).",
+        "That is GameTrailers' own description of the video. The same trailer is on IGN and Indie Games Hub too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-05",
+      "tags": [
+        "trailer",
+        "release date"
+      ],
+      "source": "GameTrailers",
+      "url": "https://www.youtube.com/watch?v=oHc_8Pg3_2A",
+      "image": "https://i.ytimg.com/vi/oHc_8Pg3_2A/maxresdefault.jpg",
+      "video": {
+        "id": "oHc_8Pg3_2A",
+        "kind": "video",
+        "title": "Sandcastle - Official Release Date Trailer | Wholesome Snack 2026",
+        "by": "GameTrailers",
+        "thumb": "https://i.ytimg.com/vi/oHc_8Pg3_2A/maxresdefault.jpg"
+      },
+      "reel": true
+    },
+    {
+      "id": "trl-tiny-bookshop-arts-crafts-expansion-launch",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Tiny Bookshop Arts & Crafts Expansion Launch Trailer",
+      "dek": "Trailer from Xbox's channel; the same one is on PlayStation.",
+      "body": [
+        "The Arts & Crafts Expansion for Tiny Bookshop is out now on XBOX Series X|S. Visit two new locations, Puffin Primary School and the Artist Quarter, and solve a new mystery: who stole the painting?",
+        "Make your wagon your own with 24 new wagon parts and more than 30 new decor items, take on new quests, and meet Cookie the seagull, your new pet. Your existing save carries over, and the new content begins in Autumn, week five.",
+        "That is Xbox's own description of the video. The same trailer is on PlayStation too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-05",
+      "tags": [
+        "trailer",
+        "launch"
+      ],
+      "genre": "Cozy sim",
+      "source": "Xbox",
+      "url": "https://www.youtube.com/watch?v=c095gB39UKk",
+      "image": "https://i.ytimg.com/vi/c095gB39UKk/maxresdefault.jpg",
+      "video": {
+        "id": "c095gB39UKk",
+        "kind": "video",
+        "title": "Tiny Bookshop Arts & Crafts Expansion Launch Trailer",
+        "by": "XBOX",
+        "thumb": "https://i.ytimg.com/vi/c095gB39UKk/maxresdefault.jpg"
+      },
+      "reel": true
+    },
+    {
+      "id": "trl-marvels-iron-man-reveal",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 3,
+      "title": "Marvel’s Iron Man – Reveal Trailer",
+      "dek": "Trailer from Xbox's channel; the same one is on PlayStation.",
+      "body": [
+        "Unlock Tony Stark’s genius, step into the armor, and harness the power of Iron Man. Soar around the globe in the world’s most advanced technology and engage in pulse-pounding combat as the legendary Super Hero.",
+        "Forge A New Legacy: Experience an original Iron Man story packed with iconic allies, legendary villains, and global threats.",
+        "That is Xbox's own description of the video. The same trailer is on PlayStation too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-04",
+      "tags": [
+        "trailer",
+        "reveal"
+      ],
+      "genre": "Action adventure",
+      "source": "Xbox",
+      "url": "https://www.youtube.com/watch?v=gIiT8A2j4gA",
+      "image": "https://i.ytimg.com/vi/gIiT8A2j4gA/maxresdefault.jpg",
+      "video": {
+        "id": "gIiT8A2j4gA",
+        "kind": "video",
+        "title": "Marvel’s Iron Man | Official Reveal Trailer",
+        "by": "XBOX",
+        "thumb": "https://i.ytimg.com/vi/gIiT8A2j4gA/maxresdefault.jpg"
+      },
+      "reel": true
+    },
+    {
+      "id": "trl-phantom-blade-zero-pro-features",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Phantom Blade Zero – PS5 Pro Features Trailer",
+      "dek": "Trailer from IGN's channel; the same one is on PlayStation.",
+      "body": [
+        "Check out the PS5 Pro Features trailer for Phantom Blade Zero, the third-person action game developed by S-Game. Players can enjoy PS5 Pro-enhanced features such as sharp 4K, enhanced Ray Tracing, and more. In Phantom Blade Zero, you play as Soul, a warrior with only sixty-six days left to live. Fend off assassins, unravel world-ending conspiracies, and defend your values with your life.",
+        "That is IGN's own description of the video. The same trailer is on PlayStation too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-04",
+      "tags": [
+        "trailer"
+      ],
+      "genre": "Action RPG",
+      "source": "IGN",
+      "url": "https://www.youtube.com/watch?v=XlVPR-7W524",
+      "image": "https://i.ytimg.com/vi/XlVPR-7W524/maxresdefault.jpg",
+      "video": {
+        "id": "XlVPR-7W524",
+        "kind": "video",
+        "title": "Phantom Blade Zero - Official PS5 Pro Features Trailer",
+        "by": "IGN",
+        "thumb": "https://i.ytimg.com/vi/XlVPR-7W524/maxresdefault.jpg"
+      },
+      "reel": true
+    },
+    {
+      "id": "trl-eriksholm-stolen-dream-launch",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 3,
+      "title": "Eriksholm: The Stolen Dream – Launch Trailer",
+      "dek": "Trailer from Nintendo's channel.",
+      "body": [
+        "Hanna’s brother Herman has vanished, and the police are on his trail. Take to the shadows of the Nordic city of Eriksholm and use the skills of three allies to outwit your pursuers in this isometric stealth adventure!",
+        "That is Nintendo's own description of the video."
+      ],
+      "date": "2026-12-03",
+      "tags": [
+        "trailer",
+        "launch"
+      ],
+      "genre": "Stealth",
+      "source": "Nintendo",
+      "url": "https://www.youtube.com/watch?v=8-Nl5If_2tI",
+      "image": "https://i.ytimg.com/vi/8-Nl5If_2tI/maxresdefault.jpg",
+      "video": {
+        "id": "8-Nl5If_2tI",
+        "kind": "video",
+        "title": "Eriksholm: The Stolen Dream – Launch Trailer – Nintendo Switch 2",
+        "by": "Nintendo of America",
+        "thumb": "https://i.ytimg.com/vi/8-Nl5If_2tI/maxresdefault.jpg"
+      },
+      "reel": true
+    }
+  ],
+  "next": [
+    {
+      "franchise": "zzz",
+      "label": "Version 3.5",
+      "name": "Cecilia & Hugie",
+      "state": "expected",
+      "at": "2027-01-13",
+      "now": "3.4 is live",
+      "source": "Dot Esports and UpdateCountdown (estimates)",
+      "url": "https://dotesports.com/zzz/news/cecilia-hugie-3-5",
+      "image": "https://gamespace.com/wp-content/uploads/2026/11/Zenless-Zone-Zero-Announced-Two-New-Characters-Cecilia-Hugie.jpg"
+    },
+    {
+      "franchise": "cod",
+      "label": "Season 2",
+      "name": "Ranked Play",
+      "state": "expected",
+      "window": "Late January",
+      "now": "S1 Reloaded live",
+      "source": "Timesaver (a projection; Activision has not dated it)",
+      "url": "https://timesaver.gg/blog/warzone-season-2-release-date",
+      "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/mw4/meta/MW4_LP_Meta.webp"
+    },
+    {
+      "franchise": "descendant",
+      "label": "Colosseum",
+      "name": "A PvEvP mode, the December update",
+      "state": "expected",
+      "window": "December",
+      "now": "S4, Ep. 2 is live",
+      "source": "KeenGamer roadmap (a month, no day)",
+      "url": "https://www.keengamer.com/articles/guides/the-first-descendant-2026-roadmap-july-december-updates/",
+      "image": "https://clan.akamai.steamstatic.com/images/42627465/a7addca602506ab5fcf1f4034e1409698eb42b7f.png"
+    },
+    {
+      "franchise": "finals",
+      "label": "Season 13",
+      "state": "tba",
+      "now": "Season 12, PRIME TIME",
+      "source": "Embark Studios",
+      "url": "https://www.reachthefinals.com/",
+      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2073850/library_600x900_2x.jpg"
+    },
+    {
+      "franchise": "stellar",
+      "label": "Blood Rain",
+      "name": "The sequel",
+      "state": "tba",
+      "now": "Bayonetta outfits",
+      "source": "HappyGamer",
+      "url": "https://happygamer.com/shift-up-handmade-from-start-to-finish-ai-policy-177052/",
+      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3489700/library_600x900_2x.jpg"
     }
   ]
 }

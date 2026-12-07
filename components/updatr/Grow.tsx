@@ -3,6 +3,7 @@
 import { useRef, type ReactNode, type RefObject } from "react";
 import { motion, useScroll, useSpring, useTransform } from "motion/react";
 import { usePageProgress } from "./Pages";
+import { useFrame } from "./Frame";
 
 /** Loose enough to overshoot a touch as a block settles into place. */
 export const GROW_SPRING = { stiffness: 240, damping: 19, mass: 0.6 };
@@ -20,7 +21,9 @@ export function useGrow(
     lag = 0,
   }: { from?: number; y?: number; lag?: number } = {},
 ) {
+  const container = useFrame();
   const { scrollYProgress } = useScroll({
+    container,
     target: ref,
     // Fully in place once its top has come up ~20% of the screen (later with lag).
     offset: ["start end", `start ${80 - lag * 4}%`],

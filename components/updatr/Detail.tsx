@@ -4,7 +4,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNo
 import { AnimatePresence, animate, motion, useMotionValue, useTransform, type Variants } from "motion/react";
 import { springs } from "@/lib/histok/springs";
 import { haptic } from "@/lib/histok/haptic";
-import { kindLabel, type Franchise, type Item } from "@/data/updatr/types";
+import { kindLabel, type Franchise, type Item, type Video } from "@/data/updatr/types";
 import { countdown, daysFrom, dot, relative } from "@/lib/updatr/format";
 import { useWatching } from "@/lib/updatr/watch";
 import {
@@ -26,6 +26,11 @@ import {
   type Rect,
 } from "@/lib/updatr/flight";
 import type { Carrier } from "@/lib/updatr/carrier";
+import { PREVIEW } from "@/lib/updatr/lab";
+import { lockScroll } from "@/lib/updatr/scroller";
+import { harmonics } from "@/lib/harmonics";
+import { videoClock } from "@/lib/updatr/telemetry";
+import { FRAME_R, useFrame } from "./Frame";
 import { Arrow } from "./Arrow";
 import { Bookmark } from "./Bookmark";
 
@@ -103,12 +108,15 @@ function Halo({
   children,
   className,
   style,
+  corner = 0,
 }: {
   onPress: () => void;
   label: string;
   children: ReactNode;
   className?: string;
   style?: React.ComponentProps<typeof motion.button>["style"];
+  /** Its lower left corner, when it sits in the frame's (harmonics); the ring around it follows. */
+  corner?: number;
 }) {
   const [down, setDown] = useState(false);
   return (
@@ -126,13 +134,14 @@ function Halo({
       animate={{ scale: down ? 0.94 : 1 }}
       transition={down ? springs.snappy : springs.popping}
       className={`pointer-events-auto relative ${className ?? ""}`}
-      style={{ WebkitTapHighlightColor: "transparent", touchAction: "manipulation", ...style }}
+      style={{ WebkitTapHighlightColor: "transparent", touchAction: "manipulation", borderBottomLeftRadius: corner, ...style }}
     >
       {children}
       <span
         aria-hidden
         className="absolute -inset-[6px] border-[6px] border-accent"
         style={{
+          borderBottomLeftRadius: corner ? corner + 6 : 0,
           opacity: down ? 1 : 0,
           transition: down ? "opacity 80ms ease-out" : "opacity 180ms ease-out 120ms",
           pointerEvents: "none",
@@ -165,6 +174,7 @@ export function Detail({
   skin,
   like,
   onFollowChange,
+  play = false,
 }: {
   item: Item;
   franchise: Franchise;
@@ -180,8 +190,12 @@ export function Detail({
   like?: (say: (text: string) => void) => ReactNode;
   /** The bookmark was toggled (a follow teaches the taste model). */
   onFollowChange?: (on: boolean) => void;
+  /** Opened to be watched (the Trailers page): the video starts as the article lands. */
+  play?: boolean;
 }) {
   const t = { ...STRINGS, ...skin?.strings };
+  // In the frame, the keys at its lower corners follow its curve: 16 px in from both edges.
+  const edge = useFrame() ? harmonics(FRAME_R, 16, 0) : 0;
   const [carried] = useState<Carrier | undefined>(() => origin?.carrier);
   // Follow this entry for updates (the bookmark in the controls).
   const watch = useWatching();
@@ -196,6 +210,50 @@ export function Detail({
   }, [note]);
   const [failed, setFailed] = useState(false);
   const ownImage = !carried && !!item.image && !failed;
+  // Its video plays in the picture's place: the box takes the video's shape
+  // on a spring and the player sits over the picture, which stays where it
+  // is, so its way home is the same. A lab's preview cannot hold YouTube's
+  // player (it has no network of its own): there the key opens YouTube.
+  const video = skin ? undefined : item.video;
+  const inPlace = !PREVIEW;
+  const [started, setStarted] = useState(play && !!video && inPlace);
+  // The player's clock, for the telemetry (lib/updatr/telemetry.ts): YouTube's
+  // embed reports its time, length and state over postMessage once it is told
+  // someone listens. Only messages from this player count.
+  const player = useRef<HTMLIFrameElement>(null);
+  useEffect(() => {
+    if (!started || !video) return;
+    const id = item.id;
+    const onMessage = (e: MessageEvent) => {
+      if (!player.current || e.source !== player.current.contentWindow) return;
+      let m: { event?: string; info?: unknown } | null = null;
+      try {
+        m = typeof e.data === "string" ? JSON.parse(e.data) : e.data;
+      } catch {
+        return;
+      }
+      if (!m || typeof m !== "object") return;
+      if (m.event === "onStateChange" && typeof m.info === "number") videoClock(id, undefined, undefined, m.info === 1);
+      else if ((m.event === "infoDelivery" || m.event === "initialDelivery") && m.info && typeof m.info === "object") {
+        const i = m.info as { currentTime?: unknown; duration?: unknown; playerState?: unknown };
+        videoClock(
+          id,
+          typeof i.currentTime === "number" ? i.currentTime : undefined,
+          typeof i.duration === "number" ? i.duration : undefined,
+          typeof i.playerState === "number" ? i.playerState === 1 : undefined,
+        );
+      }
+    };
+    window.addEventListener("message", onMessage);
+    return () => {
+      window.removeEventListener("message", onMessage);
+      videoClock(id, undefined, undefined, false);
+    };
+  }, [started, video, item.id]);
+  const listen = () => player.current?.contentWindow?.postMessage(JSON.stringify({ event: "listening", id: 1, channel: "widget" }), "*");
+  const baseRatio = variant === "a" ? 1 : 4 / 5;
+  // A Short is 9:16; the box stops at 3:4 so it never outgrows the screen.
+  const heroRatio = video && started ? (video.kind === "short" ? 3 / 4 : 16 / 9) : baseRatio;
   const [stage, setStageState] = useState<Stage>(carried ? "opening" : "open");
   const stageRef = useRef<Stage>(stage);
   const setStage = (s: Stage) => {
@@ -302,13 +360,12 @@ export function Detail({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Body scroll lock, released the moment an exit starts so the page under a
-  // closing article already scrolls.
-  const lockPrev = useRef<string | null>(null);
+  // The issue's scroll lock (lib/updatr/scroller.ts), released the moment an
+  // exit starts so the page under a closing article already scrolls.
+  const release = useRef<(() => void) | null>(null);
   const unlock = () => {
-    if (lockPrev.current === null) return;
-    document.body.style.overflow = lockPrev.current;
-    lockPrev.current = null;
+    release.current?.();
+    release.current = null;
   };
 
   const close = (how: Exit) => {
@@ -376,10 +433,9 @@ export function Detail({
     closeRef.current = close;
   });
 
-  // Body scroll lock + Escape.
+  // Scroll lock + Escape.
   useEffect(() => {
-    lockPrev.current = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    release.current = lockScroll();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") closeRef.current("button");
     };
@@ -642,12 +698,18 @@ export function Detail({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pullY, swipeX]);
 
-  const meta = `${franchise.code} — ${kindLabel[item.kind]} — ${dot(item.date)}`;
+  // What it is and when; a story with no date says only what it is.
+  const meta = [franchise.code, kindLabel[item.kind], item.date ? dot(item.date) : null].filter(Boolean).join(" — ");
   const status = item.status === "upcoming" ? "Upcoming" : item.status === "live" ? "Live now" : "Out";
   const source = skin ? skin.source?.url ?? null : item.url && !item.mock ? item.url : null;
 
   const heroBox = (
-    <div style={{ position: "relative", aspectRatio: skin?.ratio ?? (variant === "a" ? "1 / 1" : "4 / 5") }}>
+    <motion.div
+      style={{ position: "relative", aspectRatio: skin?.ratio }}
+      initial={false}
+      animate={skin?.ratio ? undefined : { aspectRatio: heroRatio }}
+      transition={springs.expanding}
+    >
       {carried ? (
         // The tile's own picture lands here. React renders this empty on purpose.
         <div ref={heroSlot} className="absolute inset-0 overflow-hidden" style={{ containerType: "inline-size" }} />
@@ -656,7 +718,7 @@ export function Detail({
           initial={{ opacity: 0, scale: 1.04 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={springs.expanding}
-          className="absolute inset-0 overflow-hidden bg-ink"
+          className="absolute inset-0 overflow-hidden bg-[var(--slot,var(--ink))]"
         >
           {ownImage ? (
             // eslint-disable-next-line @next/next/no-img-element
@@ -675,13 +737,33 @@ export function Detail({
           )}
         </motion.div>
       )}
-    </div>
+      {video && stage === "open" ? (
+        started ? (
+          <motion.iframe
+            key="player"
+            ref={player}
+            onLoad={listen}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.25, delay: 0.12 }}
+            src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&playsinline=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(window.location.origin)}`}
+            title={video.title ?? item.title}
+            allow="autoplay; encrypted-media; picture-in-picture; fullscreen; web-share"
+            allowFullScreen
+            referrerPolicy="strict-origin-when-cross-origin"
+            className="absolute inset-0 h-full w-full border-0 bg-scrim"
+          />
+        ) : (
+          <PlayKey video={video} title={item.title} onPlay={inPlace ? () => (haptic.select(), setStarted(true)) : undefined} />
+        )
+      ) : null}
+    </motion.div>
   );
 
   return (
     <div
       // Once it is leaving, the page underneath is live again (scroll, taps).
-      className={`fixed inset-0 z-50 ${stage === "flying-home" || stage === "leaving" ? "pointer-events-none" : ""}`}
+      className={`u-framed z-50 ${stage === "flying-home" || stage === "leaving" ? "pointer-events-none" : ""}`}
       role="dialog"
       aria-modal="true"
       aria-label={item.title}
@@ -722,7 +804,7 @@ export function Detail({
                   ) : null}
                 </Cascade>
                 <Cascade i={2}>
-                  <h2 className="mt-3 text-[34px] font-medium leading-[1.02] tracking-[-0.035em]">{item.title}</h2>
+                  <h2 className="u-title mt-3 text-[34px] font-medium leading-[1.02] tracking-[-0.035em]">{item.title}</h2>
                 </Cascade>
                 <Cascade i={3}>
                   <p className="mt-5 text-[19px] leading-[1.35] tracking-[-0.01em]">{item.dek}</p>
@@ -732,9 +814,10 @@ export function Detail({
                   <Row k="Studio" v={franchise.studio} />
                   <Row k="Type" v={kindLabel[item.kind]} />
                   <Row k="Status" v={status} />
-                  <Row k="Published" v={`${dot(item.date)} · ${relative(item.date)}`} />
+                  <Row k="Published" v={item.date ? `${dot(item.date)} · ${relative(item.date)}` : relative(item.date)} />
                   {item.when ? <Row k="Starts" v={`${dot(item.when)} · ${countdown(item.when)}`} accent /> : null}
                   <Row k="Source" v={item.source} />
+                  {video ? <Row k="Video" v={`${video.by ?? "YouTube"}${video.by ? " · YouTube" : ""}`} /> : null}
                 </Cascade>
                 {item.body.map((para, i) => (
                   <Cascade key={i} i={5 + i}>
@@ -760,7 +843,7 @@ export function Detail({
                       Suggested{item.suggested.reason ? ` · ${item.suggested.reason}` : ""}
                     </p>
                   ) : null}
-                  <h2 className="text-[40px] font-bold uppercase leading-[0.9] tracking-[-0.04em]">{item.title}</h2>
+                  <h2 className="u-title text-[40px] font-bold uppercase leading-[0.9] tracking-[-0.04em]">{item.title}</h2>
                 </Cascade>
                 <Cascade i={2}>
                   <p className="mt-7 text-[13px] font-medium uppercase tracking-[0.02em]">
@@ -782,6 +865,12 @@ export function Detail({
                   ) : null}
                   <span className="mt-3 text-ink-soft">Source</span>
                   <span className="mt-3">{item.source}</span>
+                  {video ? (
+                    <>
+                      <span className="text-ink-soft">Video</span>
+                      <span>{video.by ?? "YouTube"}</span>
+                    </>
+                  ) : null}
                   <span className="text-ink-soft">Reference</span>
                   <span className="font-mono text-[13px]">UPD-{franchise.code}-{item.id.slice(-4).toUpperCase()}</span>
                 </Cascade>
@@ -854,6 +943,7 @@ export function Detail({
             onPress={() => close("button")}
             className="grid h-12 w-12 place-items-center bg-ink text-paper"
             style={{ x: swipeX }}
+            corner={edge}
           >
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden>
               <path d="M12.5 4l-6 6 6 6" stroke="currentColor" strokeWidth="2.25" strokeLinecap="square" />
@@ -904,6 +994,7 @@ export function Detail({
                   rel="noreferrer"
                   aria-label={t.source}
                   className="pointer-events-auto grid h-12 w-12 place-items-center bg-ink text-paper"
+                  style={{ borderBottomRightRadius: edge }}
                 >
                   <Arrow dir="out" />
                 </a>
@@ -913,6 +1004,7 @@ export function Detail({
                   target="_blank"
                   rel="noreferrer"
                   className="mono pointer-events-auto flex h-12 items-center gap-2 bg-ink px-4 text-paper"
+                  style={{ borderBottomRightRadius: edge }}
                 >
                   {t.source} <Arrow dir="out" />
                 </a>
@@ -924,6 +1016,49 @@ export function Detail({
         </motion.div>
       </div>
     </div>
+  );
+}
+
+/** Where a video lives on YouTube itself. */
+export const youtubeUrl = (v: Video) => (v.kind === "short" ? `https://www.youtube.com/shorts/${v.id}` : `https://www.youtube.com/watch?v=${v.id}`);
+
+/** The play glyph: a flat triangle, drawn on its core (its centre of mass sits a touch right of its box). */
+export function PlayGlyph({ size = 18 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 18 18" aria-hidden>
+      <path d="M5.5 2.5v13l10.5-6.5z" fill="currentColor" />
+    </svg>
+  );
+}
+
+/**
+ * The key on a picture that has a video: the accent square and what it plays.
+ * In the app it starts the player in the picture's place; with no `onPlay`
+ * (a lab's preview) it is a link to the video on YouTube.
+ */
+function PlayKey({ video, title, onPlay }: { video: Video; title: string; onPlay?: () => void }) {
+  const what = video.kind === "short" ? "Short" : "Video";
+  const face = (
+    <>
+      <span className="tone-accent grid h-14 w-14 shrink-0 place-items-center">
+        <PlayGlyph />
+      </span>
+      <span className="mono flex min-w-0 flex-col justify-center gap-[3px] bg-scrim px-3 text-on-scrim">
+        <span>{onPlay ? `Play ${what.toLowerCase()}` : `${what} on YouTube`}</span>
+        <span className="truncate text-on-scrim/60">{video.by ?? "YouTube"}</span>
+      </span>
+    </>
+  );
+  const cls = "absolute bottom-0 left-0 flex max-w-[86%] items-stretch text-left";
+  const motionProps = { initial: { opacity: 0, y: 8 }, animate: { opacity: 1, y: 0 }, transition: springs.snappy };
+  return onPlay ? (
+    <motion.button type="button" {...motionProps} onClick={onPlay} aria-label={`Play: ${video.title ?? title}`} className={cls} style={{ WebkitTapHighlightColor: "transparent", touchAction: "manipulation" }}>
+      {face}
+    </motion.button>
+  ) : (
+    <motion.a {...motionProps} href={youtubeUrl(video)} target="_blank" rel="noreferrer" aria-label={`${video.title ?? title}, on YouTube`} className={cls}>
+      {face}
+    </motion.a>
   );
 }
 
@@ -941,7 +1076,7 @@ function SourceLink({ item }: { item: Item }) {
       transition={springs.popping}
       className="mt-10 flex items-center justify-between border-y border-rule py-4 text-[17px] font-medium"
     >
-      <span>Read at {item.source}</span>
+      <span>{item.reel ? "Watch on YouTube" : `Read at ${item.source}`}</span>
       <Arrow dir="out" />
     </motion.a>
   );
