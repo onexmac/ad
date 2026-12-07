@@ -157,14 +157,14 @@ export function usePosterWhen(n: NextUp): When {
  * when that element settles we select the first one so it transitions into
  * the default state of the screen"): where a page holds things one of which
  * is selected (a sheet's open plate, a stack's unfolded paper), the last one
- * is selected while the page builds, and as soon as the page is nearly in
+ * is selected while the page builds, and a beat after the page is nearly in
  * and every piece of it is in full view, the first one is selected, on the
  * group's own spring (useUpr). It runs while the pieces are still rising and
  * popping and the rail's ring is still rolling, so the build and the hand-off
  * are one motion, with no wait between them (Marcos, 7 Dec: "a little sooner,
  * some overlap with the upr motion so it looks like a seamless interaction";
  * then "I still feel like I have to wait for the default position to happen,
- * overlap that animation with upr"). A page goes back to its
+ * overlap that animation with upr", and then "A tad less overlap"). A page goes back to its
  * last one only while it is off the screen, so nothing changes under the
  * reader's eyes but that one move.
  *
@@ -213,6 +213,8 @@ const REST = 0.002;
  */
 const NEAR = FADE;
 const HAND_AT = 0.9;
+/** And then a beat: the build is seen a moment before the hand-off joins it (Marcos, 7 Dec: "A tad less overlap"). */
+const BEAT = 160;
 /** Edges this close (px) stand in line. */
 const IN_LINE = 8;
 /** The clock: a page's pieces come over about BUILD_MS, a step of IN_STEP at most between two; they go faster. */
@@ -353,10 +355,11 @@ function aware(board: Board, run: Run) {
   tell(run, board.page, "away");
 }
 
-/** Upr's end: a page that has been off the screen is nearly in and every piece of it is in view. Said once. */
+/** Upr's end: a page that has been off the screen is nearly in and every piece of it has been in view for a beat. Said once. */
 function ripe(board: Board, run: Run) {
   if (!board.armed || board.waiting || !run.live) return;
   board.waiting = true;
+  let since = 0;
   const check = () => {
     const whole = !board.away && board.page.get() >= HAND_AT && board.coming.length > 0 && board.coming.every((piece) => piece.there && !piece.gone);
     if (!whole || !board.armed) {
@@ -364,6 +367,12 @@ function ripe(board: Board, run: Run) {
       return;
     }
     if (!board.coming.every((piece) => piece.near())) {
+      since = 0;
+      requestAnimationFrame(check);
+      return;
+    }
+    since ||= performance.now();
+    if (performance.now() - since < BEAT) {
       requestAnimationFrame(check);
       return;
     }
