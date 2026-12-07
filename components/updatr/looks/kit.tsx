@@ -3,7 +3,7 @@
 import { createContext, useContext, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
 import { motion, useMotionValue, useSpring, useTransform, type MotionValue } from "motion/react";
 import { haptic } from "@/lib/histok/haptic";
-import { IN_SCALE, IN_STEP } from "@/lib/tiles";
+import { IN_FROM, IN_SCALE, IN_STEP } from "@/lib/tiles";
 import type { Cover, Franchise, Item, NextUp } from "@/data/updatr/types";
 import { countdown, dot } from "@/lib/updatr/format";
 import { stillOf, type Issue } from "@/lib/updatr/issue";
@@ -124,31 +124,36 @@ export function usePosterWhen(n: NextUp): When {
 /* ---------- pieces ---------- */
 
 /*
- * How a page builds itself (Marcos, 6 Dec, on a Latest page: "This should
- * construct itself from right to left. Piece by piece. The transition should
- * rearrange like Tetris cascade fade in sort of like magi0s but on this ui
- * between sections."):
+ * How a page builds itself (Marcos, 6 Dec, on a Latest page: "Piece by
+ * piece. The transition should rearrange like Tetris cascade fade in sort of
+ * like magi0s but on this ui between sections."; 7 Dec, of the first build,
+ * whose pieces slid in from the right: "the idea was vertical, you are
+ * popping content from the side. Grow fade in pop slide up"):
  *
  * - A page is a board and what stands on it are its pieces: each part of its
- *   rail, a picture, a plate, a paper, a block, a key, a row. A piece slides
- *   into its place from the right and locks there, a touch past it and back
- *   (the indices' tile spring, lib/tiles.ts), out of a fade.
- * - They come one at a time, from the page's right edge to its left: by
- *   where their right edges stand, the higher one first among equals. So a
- *   rail builds from what it carries back to its number, and a sheet's right
- *   column stands before its left one, which comes out from under it.
+ *   rail, a picture, a plate, a paper, a block, a key, a row. A piece comes
+ *   as the indices' tiles do (lib/tiles.ts), and upward: it grows from a
+ *   little smaller, out of a fade, as it slides up into its place, and pops:
+ *   a touch past it and back. Nothing comes from the side.
+ * - They come one at a time, down the page: row by row from its top, and in
+ *   a row from its right end to its left. So a rail builds from what it
+ *   carries back to its number, and a sheet's upper plates stand before its
+ *   lower ones.
  * - The scroll says when a piece may come: each has its turn at a share of
  *   its page's arrival, and never before some of it shows, so every piece is
  *   seen arriving and a slow drag places them one by one under the finger.
  *   A clock keeps them apart: on a flick that passes every turn at once they
  *   still come one after the other, a step between them, the last ones as
  *   the page lands. Scrolled back, the page comes apart the same way, last
- *   piece first.
- * - A page that is left comes apart as it goes: its pieces slide on to the
- *   left and fade, the left ones first, while the next page builds. Coming
- *   back to it, they return from there.
+ *   piece first, each sinking back to where it came from.
+ * - A page that is left comes apart as it goes: its pieces rise on past
+ *   their places, shrinking into a fade, the upper ones first, while the
+ *   next page builds. Coming back to it, they return from there.
  * - When the issue comes (on load, and when another issue is swapped in), the
  *   page on screen builds the same way.
+ *
+ * A hairline is drawn, not moved: from its right end as it comes, taken up
+ * toward its left one as it goes.
  *
  * A piece inside a piece is part of it and does nothing of its own. A piece
  * is hidden until its stage brings it in. Reduced motion: every piece is
@@ -157,9 +162,11 @@ export function usePosterWhen(n: NextUp): When {
 
 /** A piece locks a touch past its place and back: the indices' tile spring. */
 const LOCK = { stiffness: IN_SCALE.stiffness, damping: IN_SCALE.damping, mass: IN_SCALE.mass };
-/** How far to the right of its place a piece starts, and how far past it to the left it leaves (px). */
-const TRAVEL = 60;
-/** The share of its slide a piece fades over. */
+/** How far below its place a piece starts, and how far above it it leaves (px). */
+const RISE = 32;
+/** The size it starts from and shrinks back to: a tile's (lib/tiles.ts). */
+const SMALL = IN_FROM;
+/** The share of its rise a piece fades over. */
 const FADE = 0.5;
 /** A page's arrival: its first piece may come once this much of it is in, the last of the run by BUILD_TO, never more than BUILD_STEP apart. */
 const BUILD_FROM = 0.14;
@@ -191,11 +198,11 @@ type Piece = {
   /** Its page's arrival and its leaving (components/updatr/Pages.tsx). */
   page: MotionValue<number> | null;
   leave: MotionValue<number> | null;
-  /** A hairline, drawn from an end instead of slid. */
+  /** A hairline, drawn from an end instead of moved. */
   draw: boolean;
-  /** Take its place, or stand off to its right. `now`: with no slide. */
+  /** Take its place, or stand off under it. `now`: with no move. */
   place: (there: boolean, now?: boolean) => void;
-  /** Leave to the left, or come back from there. */
+  /** Leave upward, or come back from there. */
   clear: (gone: boolean, now?: boolean) => void;
   /** Its board's: its turns (the share of its page's arrival it may come at, and of its leaving it goes at), and where it has been sent. */
   at: number;
@@ -230,14 +237,22 @@ function placesOf(pieces: Piece[]) {
     if (!el) continue;
     const r = el.getBoundingClientRect();
     const drawn = getComputedStyle(el);
-    const width = el.offsetWidth;
-    // Slid: back by as far as it is slid. Drawn: its full length from the end it is drawn from.
-    const left = piece.draw
-      ? parseFloat(drawn.transformOrigin) < width / 2
-        ? r.left - box.left
-        : r.right - box.left - width
-      : r.left - box.left - (drawn.transform === "none" ? 0 : new DOMMatrixReadOnly(drawn.transform).m41);
-    const placed = { piece, left, right: left + width, top: r.top - box.top, bottom: r.bottom - box.top };
+    let placed: Placed;
+    if (piece.draw) {
+      // Drawn: its full length from the end it is drawn from.
+      const width = el.offsetWidth;
+      const left = parseFloat(drawn.transformOrigin) < width / 2 ? r.left - box.left : r.right - box.left - width;
+      placed = { piece, left, right: left + width, top: r.top - box.top, bottom: r.bottom - box.top };
+    } else {
+      // Risen and grown about its middle: back by as far as it has risen, at its full size.
+      const moved = drawn.transform === "none" ? null : new DOMMatrixReadOnly(drawn.transform);
+      const size = moved && moved.a > 0.05 ? moved.a : 1;
+      const w = r.width / size;
+      const h = r.height / size;
+      const left = r.left + r.width / 2 - box.left - (moved?.m41 ?? 0) - w / 2;
+      const top = r.top + r.height / 2 - box.top - (moved?.m42 ?? 0) - h / 2;
+      placed = { piece, left, right: left + w, top, bottom: top + h };
+    }
     if (r.height > 0 && placed.left < box.width - 1 && placed.right > 1 && placed.top < box.height - 1 && placed.bottom > 1) on.push(placed);
     else off.push(piece);
   }
@@ -245,7 +260,27 @@ function placesOf(pieces: Piece[]) {
 }
 
 const line = (px: number) => Math.round(px / IN_LINE);
-/** The order pieces come in: right to left by their right edges; in line, the higher first. */
+/**
+ * A page's pieces in rows, down the page. A row is what starts before any of
+ * it has ended: a rail's ring, its name and its hairline; two cards side by
+ * side. A tall piece stands in the row it starts in, not in those it runs past.
+ */
+function rowsOf(on: Placed[]) {
+  const rows: Placed[][] = [];
+  let ends = 0;
+  for (const p of on.slice().sort((a, b) => a.top - b.top || b.right - a.right)) {
+    const row = rows[rows.length - 1];
+    if (row && p.top < ends - 1) {
+      row.push(p);
+      ends = Math.min(ends, p.bottom);
+    } else {
+      rows.push([p]);
+      ends = p.bottom;
+    }
+  }
+  return rows;
+}
+/** The order a row's pieces come in: right to left by their right edges; in line, the higher first. */
 const arriving = (a: Placed, b: Placed) => line(b.right) - line(a.right) || line(a.top) - line(b.top) || b.left - a.left;
 /** The order they leave in: left to right by their left edges; in line, the higher first. */
 const leaving = (a: Placed, b: Placed) => line(a.left) - line(b.left) || line(a.top) - line(b.top) || a.right - b.right;
@@ -289,7 +324,9 @@ function setTurns(board: Board) {
       piece.clear(false, true);
     }
   }
-  const coming = on.slice().sort(arriving);
+  // Down the page, row by row.
+  const rows = rowsOf(on);
+  const coming = rows.flatMap((row) => row.slice().sort(arriving));
   const step = coming.length > 1 ? Math.min(BUILD_STEP, (BUILD_TO - BUILD_FROM) / (coming.length - 1)) : 0;
   coming.forEach((p, k) => {
     // Its place in the run, and not before it shows; after whatever stands level with it to its right.
@@ -297,7 +334,7 @@ function setTurns(board: Board) {
     for (let j = 0; j < k; j++) if (level(coming[j], p)) at = Math.max(at, coming[j].piece.at + LEVEL_GAP);
     p.piece.at = Math.min(BUILD_LAST, at);
   });
-  const going = on.slice().sort(leaving);
+  const going = rows.flatMap((row) => row.slice().sort(leaving));
   const stepOut = going.length > 1 ? Math.min(CLEAR_STEP, (CLEAR_TO - CLEAR_FROM) / (going.length - 1)) : 0;
   going.forEach((p, k) => {
     // Its place in the run, and while some of it still shows.
@@ -358,7 +395,7 @@ function pump(board: Board, run: Run) {
   again(wait);
 }
 
-/** Put a board's pieces where its page's place says, with no slide: a page that is not on screen is not seen coming apart. One still waiting for its turn in the issue's entrance keeps it. */
+/** Put a board's pieces where its page's place says, with no move: a page that is not on screen is not seen coming apart. One still waiting for its turn in the issue's entrance keeps it. */
 function settle(board: Board) {
   const p = board.page.get();
   const q = board.leave?.get() ?? 0;
@@ -505,7 +542,7 @@ const faded = (v: number) => Math.max(0, Math.min(1, v / FADE));
 /**
  * A piece's moves: what to spread on the motion element `ref` is on (nothing
  * where it is not a piece: off a stage, inside another piece, or `on` false).
- * `draw`: a hairline, drawn from its right end instead of slid.
+ * `draw`: a hairline, drawn from its right end instead of moved.
  */
 export function usePiece(ref: RefObject<HTMLElement | null>, { on = true, draw = false }: { on?: boolean; draw?: boolean } = {}) {
   const stage = useContext(StageContext);
@@ -544,13 +581,15 @@ export function usePiece(ref: RefObject<HTMLElement | null>, { on = true, draw =
     piece.leave = leave;
     return stage.add(piece);
   }, [active, stage, ref, page, leave, draw, wantIn, wantOut, inn, out]);
-  const x = useTransform(() => (draw ? 0 : TRAVEL * (1 - inn.get() - out.get())));
+  // Up into its place from under it, and on up out of it; grown from small, and back to it.
+  const y = useTransform(() => (draw ? 0 : RISE * (1 - inn.get() - out.get())));
+  const scale = useTransform(() => (draw ? 1 : Math.max(0.5, SMALL + (1 - SMALL) * (inn.get() - out.get()))));
   const opacity = useTransform(() => faded(inn.get()) * (1 - faded(out.get())));
   const scaleX = useTransform(() => Math.max(0, inn.get() * (1 - out.get())));
   // Drawn from its right end; taken up toward its left one.
   const transformOrigin = useTransform(() => (out.get() > 0.001 ? "0% 50%" : "100% 50%"));
   if (!active) return undefined;
-  return draw ? { scaleX, opacity, transformOrigin } : { x, opacity };
+  return draw ? { scaleX, opacity, transformOrigin } : { y, scale, opacity };
 }
 
 /** A piece of a page (see above). `data-piece` marks one in the page, for the checks. */

@@ -1,8 +1,9 @@
 /**
  * How a tile comes in: the squares of the portal's indices
  * (components/tech-index/tiles.tsx) spring in one by one, in a random order.
- * The pieces of an Updatr page (components/updatr/looks/kit.tsx) lock into
- * place on the same spring, a step apart, from right to left.
+ * The pieces of an Updatr page (components/updatr/looks/kit.tsx) come the
+ * same way, from the same size on the same spring, a step apart, each rising
+ * into its place.
  */
 
 /** A little overshoot on the scale. */

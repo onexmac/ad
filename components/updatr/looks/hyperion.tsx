@@ -81,14 +81,14 @@ import { PaperStill, Papers, Pic, Piece, UNFOLD, usePiece, usePosterWhen, whenLa
  * Nothing scrolls sideways: what shares a place is Papers, a sheet, or cards
  * that cover the page (the next seasons).
  *
- * A page builds itself (kit.tsx, pieces; Marcos, 6 Dec: "This should
- * construct itself from right to left. Piece by piece."): what stands on it
- * are pieces (each part of its rail, a picture, a plate, a paper, a block, a
- * key, a row), and as the page comes up each slides into its place from the
- * right and locks there, the right ones first, while the page before it
- * comes apart to the left. A piece is a flat thing that stands on the page's
- * ground. What a page's lines and grounds are stays put: only what stands on
- * them moves.
+ * A page builds itself (kit.tsx, pieces; Marcos, 6 Dec: "Piece by piece.";
+ * 7 Dec: "the idea was vertical ... Grow fade in pop slide up"): what stands
+ * on it are pieces (each part of its rail, a picture, a plate, a paper, a
+ * block, a key, a row), and as the page comes up each grows out of a fade as
+ * it slides up into its place and pops there, row by row down the page,
+ * while the page before it comes apart upward. A piece is a flat thing that
+ * stands on the page's ground. What a page's lines and grounds are stays
+ * put: only what stands on them moves.
  */
 
 /* ---------- marks ---------- */
