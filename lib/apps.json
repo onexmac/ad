@@ -52,6 +52,12 @@
           "name": "Hunny",
           "description": "Un lector para The Book of Hunny y Winnie-the-Pooh, en inglés y en español, con los dibujos de Shepard",
           "code": "app/(hunny)/kit/hunny"
+        },
+        {
+          "slug": "s2engine",
+          "name": "s2 Engine",
+          "description": "El motor s2 de Updatr como plano técnico: la ruta de una noticia, sus librerías, las trece compuertas y el libro de gastos",
+          "code": "app/(s2engine)/kit/s2engine"
         }
       ]
     },

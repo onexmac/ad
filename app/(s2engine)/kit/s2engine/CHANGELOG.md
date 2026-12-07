@@ -1,0 +1,67 @@
+# s2 Engine: changelog
+
+s2 Engine lives at [/kit/s2engine](https://magi0s.vercel.app/kit/s2engine): Updatr's s2 engine (the rules that pick
+its news, the model that only words the picks, and the ledger that caps it) drawn as an engineering drawing, on
+graphite, with small machines ticking in it. Its numbers are the code's own (`scripts/updatr/s2/`,
+`data/updatr/s2.json`); the drawing is `drawing.html`, its tables and motion `lib/s2engine/drawing.js`.
+
+## How versions are numbered
+
+Every push to Vercel that changes the app gets an entry here. The first push was 0.1.0, and each version after it
+jumps by how big its push was:
+
+| Jump | When |
+| :--- | :--- |
+| +0.0.1 | a small change |
+| +0.0.2 or +0.0.3 | a bigger one |
+| +0.0.5 | a big one |
+| +0.1.0 | one too big for that (the last number goes back to 0) |
+| +0.5.0 | only something massive |
+| 1.0.0 | a milestone Marcos names |
+
+The second and third numbers roll over like an odometer: 0.1.9 then 0.2.0. Each entry gives the date and time in
+Costa Rica and what changed. An entry that fixes a bug Marcos reported starts with it: his words, the cause, and what
+not to do.
+
+## Bugs Marcos reported
+
+None yet.
+
+Open: none.
+
+## 0.1.0 · 2026-12-07 11:20
+
+**Claude:** First print of the s2 blueprint: four sheets on graphite, a story that runs the route by itself, a till that prints the month, and a mark that flips its squares when nobody is looking.
+
+Asked by Marcos, 7 Dec: "Let's have a clearer schema with the libraries and logics we develop for the s2"
+Asked by Marcos, 7 Dec: "Visually presented like this. See is not black black."
+Asked by Marcos, 7 Dec: "Can you make it have trinket animations in the ui and magi0s it under kit/s2engine"
+
+- The drawing, after his references (a GD&T sheet, a till receipt, a HUD, a ring gauge, a vector plate): graphite
+  `#171717` with a fine grain, chalk lines, red only where money is spent; Inter and IBM Plex Mono.
+  - SHT 01, System: the route a story takes as datums A to I (feeds, collector, gate, store, pick, write, edition,
+    magi0s, taste), each a control frame whose last cell names the datums it reads from; the read-again and taste
+    loops into E; the two cycles dimensioned (every 4 h, daily 07:23).
+  - SHT 02, Libraries: who imports whom as a matrix, and every s2 module with its exports and line count.
+  - SHT 03, Logic: pick()'s thirteen gates with their thresholds and the collector's counts of 7 Dec
+    (200 read, −40 dropped, −90 no signal, −25 old, 45 kept), the points, status and importance, the caps per mix,
+    and the seven screen-trailer checks.
+  - SHT 04, Ledger: the month as a till receipt (writer 3.00, audit 2.40, estimate 5.40 of 10.00), a ring at 54%,
+    the Redis keys and the gates before a call. The API credit was used up on 7 Dec; the drawing says so with that date.
+- The motion, in the portal's patterns:
+  - Upr: the drawing builds piece by piece as it comes on screen, row by row and right to left, a piece every 30 ms,
+    each rising 32 px from 0.7 of its size out of a fade on the tiles' spring {360, 21, mass 0.9}. The spine draws
+    down from each datum as it lands, and sheet 01's loops and dimensions draw themselves.
+  - Flap in: the title block, the sheet labels, the datums, the station names and the gates' counts, a turn every
+    40 ms, 2 to 4 turns a character.
+  - Pixel flip: the mark's seven squares fill one at a time, a step every 0.2 s, and empty back; again every 9 s.
+  - A story (a slashed square) runs the route from A to I and up the taste loop into E; each datum it reaches turns
+    inside out for 0.36 s, red at WRITE, where a spark runs the wire to the model. Every 2.6 s while the sheet shows;
+    a tap on a datum sends one from there.
+  - The till prints line by line, 70 ms apart, and its cursor blinks; the ring draws round to 54% as the share counts
+    up, its ticks light one by one and sweep every 5.2 s; the read-again line's dashes march toward E; the
+    collector's glyph turns once every 9 s; the credit light blinks.
+  - The import matrix lights a cell's row and column under the finger.
+  - The page rubber-bands a little at its top and bottom (up to 5% over 300 px).
+  - Reduced motion: everything is simply there, nothing loops.
+- The version sits in the title block's REV cell and opens this list, in the drawing's dress. ([#441](https://github.com/onexmac/ad/pull/441))
