@@ -12,6 +12,22 @@ Versions: +0.0.1 a small change, +0.0.2 or +0.0.3 a bigger one, +0.0.5 a big one
 
 Open: none.
 
+## 0.1.6 · 2026-12-07 17:48
+
+**Claude:** The back got a spine: a 3D-printed nerve on the inside takes the battery's weight into the frame, and the outside stays as flat as ever. Shipped with 0.1.5.
+
+Asked by Marcos, 7 Dec: "Plastic back needs a 3d printed nerve so it has more strength on the battery side (that's slide sometimes is strong for the plastic as a plate" Then: "In the inside so the outer layer stays flat"
+
+- The nerve (RB·PETG), graphite 3D-printed PETG with its layer lines: a 3 mm backing plate behind the socket (92 × 118 mm), three ribs 10 mm deep across the whole width into the frame's two back tubes (through both bolt rows and the middle), three running down (through the bolts and the centre), and a 14 mm boss round each bolt. All on the inside: the back's outer face stays flat. The nuts sit on the bosses. Exploding, it moves 60 mm in; the nuts 120.
+
+## 0.1.5 · 2026-12-07 17:48
+
+**Claude:** The battery socket is aluminium now, bolted straight through the back with nuts on the inside. Metal on metal where the pack slides.
+
+Asked by Marcos, 7 Dec: "The socket for the dewalt has to be metallic and yes bolted into the plastic back"
+
+- The socket (SK·20V) in bead-blasted aluminium instead of AD plastic. Its four M5 bolts pass through holes in the back panel into hex nuts (NU·M5) on the inside.
+
 ## 0.1.4 · 2026-12-07 17:29
 
 **Claude:** TARS runs on a drill battery now: a slide-on socket high on its back and a 20 V pack that drops onto it. Charge one, swap one, keep counting.
