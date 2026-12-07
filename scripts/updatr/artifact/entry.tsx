@@ -7,6 +7,9 @@ import { GridScreen } from "@/components/updatr/GridScreen";
 import { IndexScreen } from "@/components/updatr/IndexScreen";
 import imageMap from "updatr-images";
 
+// The app's version and its list of changes, carried in the page by the build (a lab has neither).
+declare const __UPDATR_VERSION__: string;
+
 const map = imageMap as Record<string, string>;
 const swap = <T extends { image?: string; video?: { thumb?: string } }>(i: T): T => {
   const image = i.image && map[i.image] ? map[i.image] : i.image;
@@ -44,7 +47,7 @@ function App() {
   }, []);
   if (v === "grid") return <GridScreen items={local} franchises={franchises} />;
   if (v === "index") return <IndexScreen items={local} franchises={franchises} />;
-  return <MagazineScreen editions={localEditions} franchises={franchises} />;
+  return <MagazineScreen editions={localEditions} franchises={franchises} version={__UPDATR_VERSION__} />;
 }
 
 createRoot(document.getElementById("root")!).render(<App />);

@@ -80,6 +80,10 @@ for (const f of editionFiles) {
 const imagesJson = path.join(OUT, "images.json");
 fs.writeFileSync(imagesJson, JSON.stringify(map));
 
+// The app's version and its list of changes (docs/changelog.md, "Artifacts"): the page has no server to ask. A lab shows neither.
+const changelog = LAB ? "" : fs.readFileSync(path.join(ROOT, "app/(updatr)/kit/updatr/CHANGELOG.md"), "utf8");
+const version = (/^## (\d+\.\d+\.\d+) ·/m.exec(changelog) || [, ""])[1];
+
 // 2. Bundle.
 const js = await esbuild.build({
   entryPoints: [path.join(HERE, "entry.tsx")],
@@ -90,7 +94,7 @@ const js = await esbuild.build({
   target: "es2020",
   jsx: "automatic",
   // A page for the chat has no server and can't play a video inside itself (lib/updatr/lab.ts: PREVIEW).
-  define: { "process.env.NODE_ENV": '"production"', __UPDATR_PREVIEW__: "true", ...(LAB ? { __UPDATR_LAB__: JSON.stringify(LAB) } : {}) },
+  define: { "process.env.NODE_ENV": '"production"', __UPDATR_PREVIEW__: "true", __UPDATR_VERSION__: JSON.stringify(version), __UPDATR_CHANGELOG__: JSON.stringify(changelog), ...(LAB ? { __UPDATR_LAB__: JSON.stringify(LAB) } : {}) },
   alias: { "next/link": path.join(HERE, "link.tsx"), "@": ROOT, "updatr-images": imagesJson },
   nodePaths: [path.join(ROOT, "node_modules")],
 });

@@ -1,6 +1,6 @@
 # Updatr: changelog
 
-Updatr lives at [/kit/updatr](https://magi0s.vercel.app/kit/updatr). The magazine, one issue a week, has been the main page since 0.2.0; the two layouts before it, A (grid) and B (index), are at [/kit/updatr/a](https://magi0s.vercel.app/kit/updatr/a) and [/kit/updatr/b](https://magi0s.vercel.app/kit/updatr/b).
+Updatr lives at [/kit/updatr](https://magi0s.vercel.app/kit/updatr). The magazine, one issue a week, has been the main page since 0.2.0; the two layouts before it, the grid and the index, are at [/kit/updatr/a](https://magi0s.vercel.app/kit/updatr/a) and [/kit/updatr/b](https://magi0s.vercel.app/kit/updatr/b).
 
 ## How versions are numbered
 
@@ -26,8 +26,333 @@ The bugs Marcos reported come first in the version that fixed them: his words, t
 - **0.4.7** Nothing transparent fixed at the screen's edge: iOS Safari tints its bars from it.
 - **0.4.9** Draw the shape exactly as described (a diagonal arrow with a right-angle head), not the nearest stock one.
 - **0.8.5** A text-only module never takes an entry that has a picture.
+- **1.4.5** A page's pieces rise into place, growing out of a fade with a pop; nothing comes in from the side.
+- **1.6.3** A panel that springs past its size shows its top section's colour in the pass, never its ground.
 
 Still open: none reported.
+
+## 1.6.4 · 2026-12-06 22:14
+
+**Claude:** Updatr finally knows how old it is: the version sits at the foot of the colophon, and a tap opens every change since 0.1.0, with what was asked one more tap away.
+
+- The version is at the foot of the colophon, before the snapshot line, in the same small print. A tap opens the list of changes over the issue: newest first, each version with Claude's line; a tap on a line unfolds what Marcos said, in grey above it. It closes by a pull down from its top, a swipe to the right, a push on past its end, Escape, or the key at its foot. A lab shows no version.
+- Every app shows its version and its list of changes (docs/changelog.md); Updatr didn't until now. The artifact carries the list in the page.
+- Shipped in one push with 0.9.1 to 1.6.3, the Hasshin of eva01. ([#403](https://github.com/onexmac/ad/pull/403))
+
+## 1.6.3 · 2026-12-06 22:14
+
+**Claude:** The menu's little bounce no longer flashes white over the red: its spring now overshoots into more red.
+
+- **Bug fix.** Marcos, 6 Dec 21:29: "When the menu opens there's some spring movement but it bleeds light, it should bleed the same color as the upper section red"
+  - Cause: the pop passes its full height by about 21 px and settles back. For that moment the panel was taller than what it holds, and the gap above the Status block showed the panel's light ground.
+  - Don't: let a panel that springs past its size show its ground in the pass; the pass shows the colour of its top section.
+- The Status block's red runs on above its own top, hidden by the panel, so it shows only in the pass. At rest and while folding nothing changes.
+- Shipped in one push with 0.9.1 to 1.6.4. ([#403](https://github.com/onexmac/ad/pull/403))
+
+## 1.6.2 · 2026-12-06 22:14
+
+**Claude:** The box's bar is now Top, Watch and Archive, and an X grows in at its end to fold the whole thing away.
+
+Asked by Marcos, 6 Dec 21:23: "One the box menu, there should be top (takes you to the top), watch (currently watching list to be edited, archive, and where archive is there should soon grow an x button to close it down"
+
+- Top takes you to the cover; on any page of the issue it is the lit key, with that page's name under it. Watch goes to the Watching list, where the bookmark on each row stops following it. Archive goes to the archive.
+- The close key: an X grows in at the bar's right end with the pop, a touch past its size and back to 52 px, pushing the three keys over. A tap folds everything back into the square; it shrinks away as the bar folds.
+- Latest and Dates left the bar: every page is in the index above it.
+- Shipped in one push with 0.9.1 to 1.6.4. ([#403](https://github.com/onexmac/ad/pull/403))
+
+## 1.6.0 · 2026-12-06 22:14
+
+**Claude:** A page's last move now starts while its pieces are still landing, so the build and the hand-off read as one breath.
+
+Asked by Marcos, 6 Dec 21:16: "Cover the red icon below the status bar thing. The flip selected item on the upr should happen a little sooner, some overlap with the upr motion so it looks like a seamless interaction."
+
+- The hand-off (last thing selected to first, 1.5.1) used to wait for every piece to settle and for the rail's ring to land. It now starts once every piece is 90% of the way in and the ring 60% of the way home: about 0.35 s after a page lands, down from about 0.95 s. The Spotlight's block moves down at the same moment.
+- Shipped in one push with 0.9.1 to 1.6.4; 1.5.9 came from the same message. ([#403](https://github.com/onexmac/ad/pull/403))
+
+## 1.5.9 · 2026-12-06 22:14
+
+**Claude:** The cover's red mark moved under the rail, lined up with its little square and out of the status bar's way.
+
+Asked by Marcos, 6 Dec 21:16: "Cover the red icon below the status bar thing. [...]"
+
+- The cover's rail (the issue's number, its line and square) runs the full width, and the mark sits under its right end, with the usual gap below a rail, lined up with the square. "The status bar thing" was read as the rail.
+- Shipped in one push with 0.9.1 to 1.6.4. ([#403](https://github.com/onexmac/ad/pull/403))
+
+## 1.5.8 · 2026-12-06 22:14
+
+**Claude:** Every page's rail now arrives as a solid ring that rolls home, opening into its dashes as it slows, while the page's name flaps in letter by letter behind it.
+
+Asked by Marcos, 6 Dec 20:55: "See the dotted circle? It should be a full circle on the right that starts spinning and then it shows it really was a dashed circle as the rest of the ui frowns a the text flaps in out of him."
+
+- On its turn the ring shows at the line's right end as a full circle around the small square, and waits. Once the page is 85% in, it rolls left to its place over 0.9 s, speeding up and then slowing down. The line comes out of its centre behind it, the page's name flaps in a letter at a time as the ring passes each, its twelve dashes open between 30% and 95% of the roll, and its number flaps in as it lands. The words on the right flap in as it sets off.
+- Reduced motion, or a page off screen: the rail is simply there.
+- Shipped in one push with 0.9.1 to 1.6.4. ([#403](https://github.com/onexmac/ad/pull/403))
+
+## 1.5.6 · 2026-12-06 22:14
+
+**Claude:** On the Spotlight page the caption builds at the top, then slides down to the lower left so the top of the picture can breathe.
+
+Asked by Marcos, 6 Dec 20:45: "Text here should start there on the transition and then go to the bottom left, slusually content makes more sense to have the upper part visible"
+
+- The block builds under the rail with the rest of the page. About 0.2 s after the page settles it slides into the lower-left corner on the hand-off's slow spring (about 0.9 s), where the frame's curve rounds it. A video's play key slips behind it on the way and stands on it at the bottom. Off screen it jumps back under the rail, so every arrival starts at the top. Reduced motion: it sits at the bottom from the start.
+- Shipped in one push with 0.9.1 to 1.6.4. ([#403](https://github.com/onexmac/ad/pull/403))
+
+## 1.5.5 · 2026-12-06 22:14
+
+**Claude:** The Contents page is gone: the index lives in the box now. Press it and it slides out into the bar, then pops up into the index, two moves of one thing.
+
+Asked by Marcos, 6 Dec 20:30: "Merge this two things into a single one. No index on updatr main, it lives when the user press the box. Make this two elements feels seamless and grow from the box, grow in two steps slide and pop let's call it (similar to what ad has in the control usuarios)."
+
+- The bottom bar's corner square, pressed, slides out into the bar with its keys, and about 0.18 s in the same element pops up into the index above them, a touch past its height and back. The index holds the issue's status sentence and a row per page. Folding is the same in reverse: the pop drops, then it slides back into the square.
+- A tap on a row lights its key, scrolls the issue to that page and folds. A pull down, a swipe right, a tap outside or Escape also fold it.
+- Without the Contents page, the later pages moved up one (Feature is 04). The motion is 2xpop in the Eva lingo now.
+- Shipped in one push with 0.9.1 to 1.6.4. ([#403](https://github.com/onexmac/ad/pull/403))
+
+## 1.5.2 · 2026-12-06 22:14
+
+**Claude:** The move into a page's default view is slower and smoother: about 0.7 s, easing in with no overshoot.
+
+Asked by Marcos, 6 Dec 20:22: "Can we have the growth to default view a tad slower, smoother. (Just there rest of the ui is ok)."
+
+- The hand-off at the end of upr (last thing selected to first) has its own spring, near critically damped: about 0.7 s instead of 0.4 s. A tap on a plate or a paper keeps its old pace and its small pop.
+- Shipped in one push with 0.9.1 to 1.6.4. ([#403](https://github.com/onexmac/ad/pull/403))
+
+## 1.5.1 · 2026-12-06 22:14
+
+**Claude:** A page now builds with its last plate open, then hands the spotlight to the first as it settles, so every page ends on its default.
+
+Asked by Marcos, 6 Dec 19:52: "Let's try this, when upr (that's how we are calling the transition with the springy grow fade...), let's have the last element selected when that element settles we select the first one so it transitions into the default state of the screen."
+
+- Where a page holds things one of which is selected (a sheet's open plate on Latest and the Wardrobe, a stack's unfolded paper on Trailers and the Dossier), the last is selected while the page builds; once it has landed, the first is, and the status line's words flip with it. It plays on every arrival, from above or below. A reader's own pick stays until the page has been off screen. Reduced motion keeps the first selected.
+- Upr is in the Eva lingo now.
+- Shipped in one push with 0.9.1 to 1.6.4. ([#403](https://github.com/onexmac/ad/pull/403))
+
+## 1.4.9 · 2026-12-06 22:14
+
+**Claude:** Pieces grow more on their way in: they start at 70% of their size, so the growth and the pop happen in plain view.
+
+Asked by Marcos, 6 Dec 19:24: "[...] try to grow the content from the fade out more"
+
+- A piece starts at 70% of its size instead of 86%, and finishes its fade earlier in its rise.
+- Shipped in one push with 0.9.1 to 1.6.4; 1.4.7 and 1.4.8 came from the same message. ([#403](https://github.com/onexmac/ad/pull/403))
+
+## 1.4.8 · 2026-12-06 22:14
+
+**Claude:** When the week has more next seasons than a page holds, the extra cards wait on a page of their own just below.
+
+Asked by Marcos, 6 Dec 19:24: "[...] Also if there are more posters than th me first page scroll snap the next ones from below [...]"
+
+- Cards beyond the six a page holds go on to a page under it, shared evenly (seven are four and three), which snaps up like any other. This week's five fit on one.
+- Shipped in one push with 0.9.1 to 1.6.4. ([#403](https://github.com/onexmac/ad/pull/403))
+
+## 1.4.7 · 2026-12-06 22:14
+
+**Claude:** Turning from a dark page to a light one, the old ground now carries on into the new page and fades as its pieces arrive. No hard edge of colour sliding up the screen.
+
+Asked by Marcos, 6 Dec 19:24: "The line cut index that one stays from right to left, when there's a different bg color like the light bg, it should bleed into the next screen until the elements of that one go over as it fades out. [...]"
+
+- Where two pages stand on different grounds, the ground of the page being left runs on into the one arriving and fades to its own between about 10% and 66% of the turn, while its pieces come over it. Each page carries its neighbours' grounds as layers, mixed alike on both sides of the seam, so no edge travels up the screen.
+- The rail's line and index still build right to left.
+- Shipped in one push with 0.9.1 to 1.6.4. ([#403](https://github.com/onexmac/ad/pull/403))
+
+## 1.4.5 · 2026-12-06 22:14
+
+**Claude:** Pieces now rise into place from below, growing out of a fade with a little pop. Nothing slides in from the side any more.
+
+- **Bug fix.** Marcos, 6 Dec 19:10: "I think you are doing the transitions right but the issue is that the idea was vertical, you are popping content from the side. Grow fade in pop slide up"
+  - Cause: the first build (1.3.6) slid each piece in from the right: "right to left, piece by piece" was read as the way each piece travels, not the order they come in.
+  - Don't: bring a page's pieces in from the side. They rise into place, growing out of a fade, and pop a touch past it.
+- A piece comes as the portal's tiles do, upward: it grows from a tile's starting size out of a fade as it slides up into place, and pops a touch past it and back. They come down the page row by row from the top, right to left within a row. A page that is left comes apart upward: its pieces rise on past their places, shrinking into a fade, the upper ones first.
+- Shipped in one push with 0.9.1 to 1.6.4. ([#403](https://github.com/onexmac/ad/pull/403))
+
+## 1.4.3 · 2026-12-06 22:14
+
+**Claude:** The next seasons left the cover's strip and became cards that cover the facing page, the soonest one the biggest.
+
+Asked by Marcos, 6 Dec 17:18: "[...] The posters let's put them as cards covering the page we face. Let's try"
+
+- Page 2 is the followed games' next seasons as cards covering the page edge to edge; the soonest gets the tall card. Each is still a link to its source.
+- Shipped in one push with 0.9.1 to 1.6.4; 1.4.1 came from the same message. ([#403](https://github.com/onexmac/ad/pull/403))
+
+## 1.4.1 · 2026-12-06 22:14
+
+**Claude:** The cover comes first now, the red mark up top and the wordmark across the foot, and it can move: a few seconds of the cover story's trailer, slowed and swinging back and forth in black and white.
+
+Asked by Marcos, 6 Dec 17:18: "Cover ought to be cover. It starts first, if you can have a small slow mo version of a short but looping slowly back and forth this will have to be done on server side and be served as a cover for each issue withy be red icon upper right and updatr title below. [...]"
+
+- The cover is the issue's first page. Its picture is a clip: about 2.4 s of the cover story's trailer, slowed and swung forth and back over 12 s, black and white, about 1 MB. On it: the issue on the rail, the red mark at the upper right, UPDATR across the foot from margin to margin, and the story's line under it, which opens the story. The clip plays muted, stops when the page leaves, and holds a still frame under reduced motion.
+- Made server side, once an issue, by the daily run with ffmpeg: no model, nothing on the API bill. The footage is the game's own trailer on its Steam store page; YouTube refuses a server, and that is not worked around. A week without a clip shows the cover story's picture.
+- Week 49 shows its cover story's picture: its clip, from Zenless Zone Zero's Version 3.4 teaser, waits for Marcos's word before it goes into this public repository. From the next issue on, the daily run adds each issue's clip itself.
+- Shipped in one push with 0.9.1 to 1.6.4. ([#403](https://github.com/onexmac/ad/pull/403))
+
+## 1.3.6 · 2026-12-06 22:14
+
+**Claude:** A page builds itself piece by piece as it comes up, and comes apart as it goes.
+
+Asked by Marcos, 6 Dec 16:40: "This should construct itself from right to left. Piece by piece. The transition should rearrange like Tetris cascade fade in sort of like magi0s but on this ui between sections. Be smart."
+
+- Everything on a page is a piece: each part of its rail, a picture, a plate, a paper, a block, a key, a row. As the page comes up, each comes into place on the portal tiles' spring, one at a time, the right ones first, so a rail builds from what it carries back to its number. The scroll says when a piece may come, and a clock keeps them one at a time on a flick. When the issue opens, the page on screen builds the same way. How the pieces travel changed in 1.4.5: upward, not from the side.
+- Shipped in one push with 0.9.1 to 1.6.4. ([#403](https://github.com/onexmac/ad/pull/403))
+
+## 1.3.4 · 2026-12-06 22:14
+
+**Claude:** Pages arrive the way the portal's do: as one comes up, its parts spring in one after another, and shrink back as you scroll away.
+
+Asked by Marcos, 6 Dec 16:18: "Looking good. Posters a bit smaller so we get to see 2.5 posters. Have you seen the transition between screens on root magi0s? I want that here also how on scroll there's this cascade springy growth fade in."
+
+- Every page is made of parts that grow into place on a spring as their page comes up, a step behind each other. When the issue opens, the parts on screen spring in as the portal's tiles do; the tiles' entrance values are now shared by the portal and Updatr. Reduced motion leaves everything in place. 1.3.6 made it piece by piece, and 1.4.5 made the pieces rise.
+- Shipped in one push with 0.9.1 to 1.6.4. ([#403](https://github.com/onexmac/ad/pull/403))
+
+## 1.3.1 · 2026-12-06 22:14
+
+**Claude:** Posters went a size smaller, so two and a half show and you can tell there's more to swipe.
+
+Asked by Marcos, 6 Dec 16:18: "Looking good. Posters a bit smaller so we get to see 2.5 posters. [...]"
+
+- The first page's posters were sized so two and a half show. They became cards on a page of their own in 1.4.3.
+- Shipped in one push with 0.9.1 to 1.6.4; 1.3.4 came from the same message. ([#403](https://github.com/onexmac/ad/pull/403))
+
+## 1.3.0 · 2026-12-06 22:14
+
+**Claude:** The sections are reshuffled so the videos no longer feel bolted on: the week's sheets and the trailer playlists take turns, and any story with a video has its play key right on it.
+
+Asked by Marcos, 6 Dec 15:09: "Dude remove for you. Also I love how dynamic this ui feels here. That's what I'm looking for. And let's remix the order of the sections, it shows that you add video options later. [...] I love fluid design."
+
+- A video is part of its story: a play key stands on the caption, bar or block of any story that has one. What is only a video is a playlist of papers, and the playlists come between the sheets: two sheets, then a playlist, in turn.
+- Fluid sheets: on a page that holds several things, one is open. The plates reflow around it on a spring, the open plate carries the red, and the page's status line says its genre. Captions keep their width, so no line breaks anew. The Wardrobe is a sheet too.
+- Shipped in one push with 0.9.1 to 1.6.4; 1.2.7 came from the same message. ([#403](https://github.com/onexmac/ad/pull/403))
+
+## 1.2.7 · 2026-12-06 22:14
+
+**Claude:** For you is gone. The week's pictures are one run instead, the games you follow and the wider games news one for one.
+
+Asked by Marcos, 6 Dec 15:09: "Dude remove for you. [...]"
+
+- No pages of picks: the grid, the duo, the mosaic and For you are one run of the week, the reader's own and the wider news alternating.
+- Shipped in one push with 0.9.1 to 1.6.4. ([#403](https://github.com/onexmac/ad/pull/403))
+
+## 1.2.4 · 2026-12-06 22:14
+
+**Claude:** The next seasons are back on top in their old poster boxes, and the status line now says something useful: the genre of whatever is open, flapping over when you pick another.
+
+Asked by Marcos, 6 Dec 13:58: "Add the watching dates on top like the old design. Be careful on page slides, also the for you tells me nothing, animate that status indicator with something useful, did you vvt the app?"
+
+- First page: the followed games' next seasons as the old design's poster boxes (2:3 key art, what is coming and when), in a strip that lands on a card, sized to the room under the wordmark. They became cards in 1.4.3.
+- A status line under the rail says the open item's genre, flapping in when the page comes into view and over to another's when one opens. Genre is new in the data: the pipeline asks for it, and the five games and weeks 48 and 49 were filled by hand. The corner note keeps only a real reason ("Suggested" alone said nothing).
+- Shipped in one push with 0.9.1 to 1.6.4; 1.2.2 came from the same message. ([#403](https://github.com/onexmac/ad/pull/403))
+
+## 1.2.2 · 2026-12-06 22:14
+
+**Claude:** The issue lives in a rounded frame on black now, running up around the Dynamic Island, and it turns one page per swipe.
+
+Asked by Marcos, 6 Dec 13:58: "[...] Be careful on page slides, [...] did you vvt the app?"
+
+- vvt: the issue is a frame on black from the top of the screen to just above Safari's bar, its bottom corners rounded. The document never scrolls; the frame does, page by page. The article, the past editions and the next-issue screen take the frame's box, and the home square and the article's corner keys follow its curve.
+- Page slides checked by touch: one page a swipe, tall pages a screen at a time.
+- Shipped in one push with 0.9.1 to 1.6.4. ([#403](https://github.com/onexmac/ad/pull/403))
+
+## 1.1.9 · 2026-12-06 22:14
+
+**Claude:** Three cuts were tried side by side (a glossy, this one, a newsreel) and this one won. Its pages now come in three movements instead of hopping between grounds.
+
+Asked by Marcos, 6 Dec 08:42: "Can we have an abc on the upper right of the app. Let's have a more polish kinda vogue/ popular mechanic game editorial magazine (keeping this design soul), one like this but using some skill of designers so we follow better principles , and a fresh retake . [...]"
+
+Asked by Marcos, 6 Dec 13:32: "B. But let's play with the modules. Re arrange them. It looks all over the place. Some are ok"
+
+- B is the app's only look. The A B C switch and cuts A and C never reached the app; they stay in git at 5f417e4.
+- One ground a movement, never alternating page by page: the issue on black (the first page, the cover, the feature, Latest), the screen and the calendar on the blue-grey (Trailers, Dates), type on the light ground (Contents, the Briefs, Watching, the archive and the colophon). Latest, Two to see and the Gallery are one run of sheets. The Briefs close the week's news; Trailers lead into the dates.
+- Shipped in one push with 0.9.1 to 1.6.4. ([#403](https://github.com/onexmac/ad/pull/403))
+
+## 1.1.4 · 2026-12-06 22:14
+
+**Claude:** GameTrailers and Indie Games Hub joined the channels. Six feeds now, and a trailer still shows once.
+
+Asked by Marcos, 6 Dec 09:29: "Add GameTrailers and Indie Game Hub as YouTube channels"
+
+- A showcase's name after a title ("… Trailer | Wholesome Snack 2026") matches across channels without counting against the match, so IGN's, GameTrailers' and Indie Games Hub's uploads of one trailer are one. A smaller channel needs 10,000 views, and the week keeps ten trailers.
+- Shipped in one push with 0.9.1 to 1.6.4. ([#403](https://github.com/onexmac/ad/pull/403))
+
+## 1.1.3 · 2026-12-06 22:14
+
+**Claude:** The week's trailers come from IGN, Xbox, Nintendo and PlayStation now, and when all four post the same one you get it once, from whichever channel's turn it is.
+
+Asked by Marcos, 6 Dec 09:04: "We will add ign, Xbox, Nintendo, and PlayStation channels, but can we be smart about it and if the trailer is the same one (like they release Fortnite infinite, they release the same video in all 4 channels, we only present one, it can be random so we don't favor jus tone channel)."
+
+- The daily run reads the channels' public feeds. Uploads of one trailer are told by their titles without each channel's dressing (platform, Official, punctuation), and the issue carries one: the channels take turns, the one the week has shown least first, a fixed draw between equals. A trailer a story already carries isn't added again, and a trailer on one channel only needs 100,000 views.
+- The channels' trailers fill the Trailers pages after the reader's own videos, and a trailer's article links to its channel.
+- Shipped in one push with 0.9.1 to 1.6.4. ([#403](https://github.com/onexmac/ad/pull/403))
+
+## 1.1.0 · 2026-12-06 22:14
+
+**Claude:** New coat of paint, new rooms too. Updatr wears the dark technical look now, pictures leading: heavy capitals, flat red blocks, numbered rails, and nothing that scrolls sideways.
+
+Asked by Marcos, 3 Dec 07:17: "Let's keep the 03 color approach and overall style. We need to improve the sections. Let's try to avoid the horizontal scroll, all vertical, I like the expanded paper approach of "Facebook paper" of matas. [...]"
+
+Asked by Marcos, 3 Dec 07:31: "Clean the cover. Why have the date if we have it on the edition picker. Clean it up, mindfulnpadding. And remove the a/b. We are using just B"
+
+Asked by Marcos, 6 Dec 00:04: "A mix between 00 and 01 but more image heavy."
+
+Asked by Marcos, 6 Dec 08:20: "Can we apply by to the app?"
+
+- The issue's look is hyperion: heavy condensed capitals and flat blocks of the red on a technical sheet's furniture (numbered rails, brackets, tabs), the pictures leading, all in black, white, dark blue-greys and the one red. It brings its own pages. Nothing scrolls sideways: things that share a place are papers, stacked, one unfolded.
+- The page arrives wearing the look, with dark bars, so nothing repaints as it wakes; the loading mark is the wordmark in its capitals. The cover has no date (the edition picker has it).
+- The two older layouts, the grid and the index, keep the light look.
+- Shipped in one push with 0.9.1 to 1.6.4. ([#403](https://github.com/onexmac/ad/pull/403))
+
+## 1.0.2 · 2026-12-06 22:14
+
+**Claude:** The issue is half the games you follow and half the wider games news now, sharing every page instead of the picks waiting on a strip.
+
+Asked by Marcos, 6 Dec 00:25: "May be Mets try 50-50 with content I follow and plain video games"
+
+- The other half went from about 30% to 50%, and it is plain video games only: stories the research files beyond the list, this week's and earlier weeks' still to come. The daily research asks for 8 to 14 of them, about as many as the followed stories, and a week keeps 28 (was 16).
+- The halves share the pages: what the reader follows keeps the cover and the dossier, the other half's biggest story is the feature, and the picture pages take one of each in turn. Week 49 got fourteen such stories, from 30 Nov to 6 Dec.
+- Shipped in one push with 0.9.1 to 1.6.4. ([#403](https://github.com/onexmac/ad/pull/403))
+
+## 1.0.0 · 2026-12-06 22:14
+
+**Claude:** Updatr has an icon: its up-right arrow, cut at a right angle, in ink on the red. That it is 1.0.0 is pure odometer luck.
+
+Asked by Marcos, 3 Dec 05:30: "Let's nail the design. First the icon, remember the up right arrow we made?"
+
+Asked by Marcos, 3 Dec 06:42: "Yes that one"
+
+- The app's icon and home-screen icon are the house arrow's up-right cut, at 48% of the icon, in its upper right with the head's corner 17% in from the edges, in the look's ink on its red. Picked after 32% ("too small") and 43% ("Bigger").
+- Shipped in one push with 0.9.1 to 1.6.4. ([#403](https://github.com/onexmac/ad/pull/403))
+
+## 0.9.9 · 2026-12-06 22:14
+
+**Claude:** Your likes, follows and what you've opened travel between your devices now, through the portal's Redis, and the daily research can lean toward your taste.
+
+Asked by Marcos, 2 Dec 22:40: "We now have redis connected to vercel. Would that help our updatr app? What can we improve in our architecture?"
+
+Asked by Marcos, 3 Dec 04:50: "How about using redis. And can we use embedded YouTube videos and shorts?"
+
+- A device makes its own key; the server keeps the reader's state under the key's hash; another device joins by a link or a pasted code (the Sync block in the colophon). Merging is last-touch-wins per thing, with a mark where something was taken back. Without the database or a network the device keeps what it has, as before.
+- The daily run may read which entries the reader liked, turned down and follows: it shows the token GitHub signs for a run of this repository on main, no secret involved, and gets ids only.
+- Shipped in one push with 0.9.1 to 1.6.4. ([#403](https://github.com/onexmac/ad/pull/403))
+
+## 0.9.6 · 2026-12-06 22:14
+
+**Claude:** Stories can carry their YouTube video or Short: it plays right where the picture was, and the Trailers pages line up everything that has one.
+
+Asked by Marcos, 3 Dec 04:50: "How about using redis. And can we use embedded YouTube videos and shorts?"
+
+- The research is asked for a story's YouTube link, and the edition keeps it only if YouTube answers for it (a video or a Short, with a still that exists); an entry with no picture takes the still. In the article the box takes the video's shape on a spring and the player sits over the picture.
+- A page built for the chat can't hold the player, so there the key opens YouTube.
+- Shipped in one push with 0.9.1 to 1.6.4. ([#403](https://github.com/onexmac/ad/pull/403))
+
+## 0.9.1 · 2026-12-06 22:14
+
+**Claude:** Next up: a poster for each game you follow, with its next season or update and when it lands, counting the days once it's close.
+
+Asked by Marcos, 2 Dec 22:02: "Can we have at the top a carousel of boxes with some art for the (season, update) with the date for the games I follow. If it is weeks away the date. If it's closer dates left and time of release.  Like this vertical rectangles but each following the game brand guidelines"
+
+Asked by Marcos, 3 Dec 03:50: "No. You got it wrong. The poster was basically the same, but I want the poster with few info that way it's clear. It's just the image and the date (may be new season number or the name of the update. Super short and sweet). [...]"
+
+- A poster is the game's key art, what is coming (a season's number or an update's name) and when: weeks away, the date (and the time in Costa Rica when known); 14 days or closer and official, the days left (hours on the day) and the time; an estimate, a small EST.; not announced, TBA. Nothing else. The count runs on the device's clock.
+- The daily research looks up each followed game's next season or update (official, someone's estimate, or not announced; never an invented date) and finds its art. The posters' pictures stay out of the rest of the issue. Where they sit changed in 1.2.4 and 1.4.3.
+- Shipped in one push with 0.9.1 to 1.6.4. ([#403](https://github.com/onexmac/ad/pull/403))
 
 ## 0.8.6 · 2026-11-24 14:27
 

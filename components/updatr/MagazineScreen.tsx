@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, LayoutGroup, animate, motion, useScroll, useSpring, useTransform } from "motion/react";
 import { springs } from "@/lib/histok/springs";
 import { haptic } from "@/lib/histok/haptic";
@@ -28,6 +28,7 @@ import type { NextUp } from "@/data/updatr/types";
 import { catalog, fetchLatest, LATEST_URL, newer, type Edition } from "@/lib/updatr/editions";
 import { BEYOND, markSeen, nudge, pickSuggestions, useFrozenTaste } from "@/lib/updatr/taste";
 import { Editions, EditionsReadout } from "./Editions";
+import { Changes } from "./Changes";
 import { Watching } from "./Watching";
 import { Arrow } from "./Arrow";
 import { GROW_SPRING, Grow } from "./Grow";
@@ -251,7 +252,20 @@ function Marquee({ items }: { items: string[] }) {
 
 /* ---------- screen ---------- */
 
-export function MagazineScreen({ editions: initial, franchises }: { editions: Edition[]; franchises: Franchise[] }) {
+export function MagazineScreen({
+  editions: initial,
+  franchises,
+  version = "",
+}: {
+  editions: Edition[];
+  franchises: Franchise[];
+  /** The app's version, read from its changelog (lib/updatr/version.ts); a lab shows none (docs/changelog.md). */
+  version?: string;
+}) {
+  // The list of changes, opened from the version at the colophon's foot.
+  const [log, setLog] = useState(false);
+  const showVersion = LAB === "app" && !!version;
+  const closeLog = useCallback(() => setLog(false), []);
   const byId = useMemo(() => Object.fromEntries(franchises.map((f) => [f.id, f])), [franchises]);
   // The weekly editions the app carries, newest first; a pull past the bottom
   // can bring a newer one in from the server without a reload.
@@ -1369,7 +1383,25 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
             </button>
           </>
         ) : null}
-        <p className="mono mt-6 text-ink-faint">Prototype · snapshot {dot(SNAPSHOT)} · images belong to their publishers</p>
+        <p className="mono mt-6 text-ink-faint">
+          {showVersion ? (
+            <>
+              <button
+                type="button"
+                onClick={() => {
+                  haptic.select();
+                  setLog(true);
+                }}
+                className="mono -my-3 py-3 text-ink-soft underline decoration-ink-faint underline-offset-4"
+                aria-label={`Updatr ${version}, list of changes`}
+              >
+                v{version}
+              </button>{" "}
+              ·{" "}
+            </>
+          ) : null}
+          Prototype · snapshot {dot(SNAPSHOT)} · images belong to their publishers
+        </p>
       </footer>
     ),
   });
@@ -1530,6 +1562,8 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
             }
           />
         ) : null}
+
+        {showVersion ? <Changes open={log} onClose={closeLog} version={version} /> : null}
       </FrameScope>
     </LayoutGroup>
   );

@@ -258,6 +258,104 @@ html:has(.u-frame) body {
 }
 
 /*
+ * The list of changes (components/updatr/Changes.tsx): a version, Claude's
+ * line under it, and what Marcos said folding open above that line in grey.
+ */
+/* It comes in on a spring that passes home: its ground runs on below its foot, so the pass shows the sheet, never the page under it. */
+.u-log::after {
+  content: "";
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 100%;
+  background: inherit;
+}
+.u-log-scroll {
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.u-rel {
+  padding: 16px 0 18px;
+  border-top: 1px solid var(--rule-soft);
+}
+.u-rel:first-of-type {
+  border-top: 0;
+}
+.u-rel h3 {
+  margin: 0 0 10px;
+}
+.u-rel-line {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: start;
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--ink);
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-tap-highlight-color: transparent;
+}
+.u-rel-line b,
+.u-rel-said b {
+  display: block;
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+.u-rel-line b {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition:
+    max-height 0.3s ease,
+    opacity 0.3s ease,
+    margin 0.3s ease;
+}
+.u-rel.on .u-rel-line b {
+  max-height: 14px;
+  opacity: 1;
+  margin-bottom: 6px;
+}
+.u-rel-fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.36s cubic-bezier(0.3, 0.8, 0.3, 1);
+}
+.u-rel.on .u-rel-fold {
+  grid-template-rows: 1fr;
+}
+.u-rel-fold > div {
+  overflow: hidden;
+  min-height: 0;
+}
+.u-rel-said {
+  margin: 0;
+  padding-bottom: 12px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.u-rel.on .u-rel-said {
+  opacity: 1;
+  transition-delay: 0.08s;
+}
+.u-rel-said b {
+  margin-bottom: 6px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .u-rel-fold,
+  .u-rel-line b,
+  .u-rel-said {
+    transition: none;
+  }
+}
+
+/*
  * Posters (components/updatr/NextUp.tsx): the picture, what is coming, when.
  * Sizes are in the poster's own width (cqw), so one scales as a whole. By
  * default a poster wears its game's face and colours; another look gives
