@@ -10,6 +10,14 @@ import { daysFrom } from "./format";
  * (the cover, the feature, the dossier, the pair, Latest, a spotlight, the
  * duo, the mosaic, or the reader's own strip); briefs are only what has no
  * picture, four at most. The rest is in the archive.
+ *
+ * Trailers is an index too (in the looks that keep it): every story with a video, shown by the video's
+ * still (another picture than its own, so nothing repeats). A story whose
+ * only picture is that still is shown there and nowhere else. The week's
+ * trailers from the channels (`reels`: IGN, Xbox, Nintendo, PlayStation and
+ * the rest of data/updatr/channels.json, each trailer once;
+ * scripts/updatr/channels.mjs) are shown there too and only
+ * there: they are not stories, so they sit outside the two halves.
  */
 export type Issue = {
   cover?: Item;
@@ -23,8 +31,22 @@ export type Issue = {
   duo: Item[];
   /** One tall picture and two squares. */
   mosaic: Item[];
-  /** What the reader's taste picked (suggestions), on a strip of big cards. */
+  /** Stories with a video (a trailer or a Short), shown by the video's still. */
+  trailers: Item[];
+  /** The rest of the other half (plain video games the reader's taste picked), on a strip of big cards. */
   forYou: Item[];
+  /**
+   * The week as one run, for a look that has no pages of picks: every pictured
+   * story the leads left (the grid, the duo, the mosaic, the picks), the
+   * reader's own and the other half one for one.
+   */
+  week: Item[];
+  /**
+   * What is only a video, for a look where a story's video plays from the
+   * story itself: the channels' trailers, and a story whose one picture is its
+   * video's still. (`trailers` is the index of every video.)
+   */
+  reels: Item[];
   next?: Item;
   coming: Item[];
   briefs: Item[];
@@ -33,14 +55,30 @@ export type Issue = {
 
 const byNewest = (a: Item, b: Item) => (b.date ?? "").localeCompare(a.date ?? "");
 const MAX_BRIEFS = 4;
+const MAX_TRAILERS = 14;
+/** How many of those are the channels' (the week keeps as many: TRAILERS, scripts/updatr/channels.mjs). */
+const MAX_REELS = 10;
+/** The other half's stories' videos only fill the pages up to here: they are stories elsewhere. */
+const MIN_TRAILERS = 8;
 
-export function buildIssue(items: Item[], franchises: Franchise[]): Issue {
+/** A trailer from one of the channels, not a story. */
+export const isReel = (i: Item) => i.reel === true;
+
+/** The picture a story is shown by on the Trailers page: its video's still, else its own. */
+export const stillOf = (i: Item) => i.video?.thumb ?? i.image;
+
+/**
+ * `reserved`: pictures already on the page elsewhere (the posters at the top), so no entry repeats one.
+ * `reels`: the channels' trailers of the week, for the Trailers pages only.
+ * `lead`: the entry the issue's cover clip is of (scripts/updatr/cover.mjs), which leads then.
+ */
+export function buildIssue(items: Item[], franchises: Franchise[], reserved: string[] = [], reels: Item[] = [], lead?: string): Issue {
   const all = [...items].sort(byNewest);
   const pool = all;
   const used = new Set<string>();
   // Pictures already on a page: sources often share one share image (a
   // studio's news pages, say), and the issue never shows a picture twice.
-  const shown = new Set<string>();
+  const shown = new Set<string>(reserved);
   const take = (i?: Item) => {
     if (i) {
       used.add(i.id);
@@ -63,12 +101,32 @@ export function buildIssue(items: Item[], franchises: Franchise[]): Issue {
     }
     return out;
   };
-  // The week's own stories lead: a suggestion never takes the cover, the
-  // feature or the dossier; suggestions get their own strip.
+  // The issue is two halves (lib/updatr/taste.ts): what the reader follows,
+  // and plain video games news their taste picked (`suggested`). What they
+  // follow leads: the cover and the dossier are never a suggestion's. The other
+  // half has a lead of its own (the feature), shares the pages of pictures one
+  // for one, and fills the For you strip with the rest.
   const leading = (i: Item) => pictured(i) && !i.suggested;
   const own = (i: Item) => pictured(i) && !i.suggested;
+  const other = (i: Item) => pictured(i) && !!i.suggested;
+  /** Up to n entries, one of the reader's own then one of the other half, and so on; when one half runs out the other fills. */
+  const mix = (n: number) => {
+    const a = pick(own, n);
+    const b = pick(other, n);
+    const seen = new Set<string>();
+    const out: Item[] = [];
+    for (let k = 0; k < n && out.length < n; k++) {
+      for (const i of [a[k], b[k]]) {
+        if (!i || out.length >= n || (i.image && seen.has(i.image))) continue;
+        if (i.image) seen.add(i.image);
+        out.push(i);
+      }
+    }
+    return out;
+  };
 
-  const cover = take(free(leading)[0]);
+  // The cover: the entry its clip is of, else the newest of the reader's own with a picture.
+  const cover = take((lead ? pool.find((i) => i.id === lead && !i.suggested && !i.mock) : undefined) ?? free(leading)[0]);
 
   // Dossier: the franchise with the most collabs gets a whole spread.
   const collabCount = new Map<string, number>();
@@ -80,12 +138,30 @@ export function buildIssue(items: Item[], franchises: Franchise[]): Issue {
   const dossierOk = dossierItems.length >= 2;
   if (dossierOk) dossierItems.forEach(take);
 
-  // Feature: the newest collab outside the dossier, else the newest story left.
-  const feature = take(free((i) => i.kind === "collab" && leading(i))[0] ?? free(leading)[0]);
+  // Feature: the other half's lead, its most important story (the newest of
+  // those). With no other half: the newest collab outside the dossier, else
+  // the newest story left.
+  const feature = take(
+    [...free(other)].sort((a, b) => (b.importance ?? 1) - (a.importance ?? 1))[0] ??
+      free((i) => i.kind === "collab" && leading(i))[0] ??
+      free(leading)[0],
+  );
 
-  // The reader's own strip: the suggestions with a picture, best first.
-  const forYou = pick((i) => pictured(i) && !!i.suggested, 8);
-  forYou.forEach(take);
+  // Trailers: every story with a video and a still to show it by, the week's
+  // own first, then the channels' trailers, then the other half's stories.
+  // The still is a picture on the page, so it counts as shown; a story with no
+  // other picture is taken here, so it never repeats it.
+  const trailers: Item[] = [];
+  const carried = new Set(pool.map((x) => x.video?.id).filter(Boolean));
+  const fromChannels = reels.filter((x) => !!x.video && !carried.has(x.video.id)).slice(0, MAX_REELS);
+  for (const i of [...pool.filter((x) => !!x.video && !x.suggested), ...fromChannels, ...pool.filter((x) => !!x.video && !!x.suggested)]) {
+    if (trailers.length >= (i.suggested ? MIN_TRAILERS : MAX_TRAILERS)) break;
+    const still = stillOf(i);
+    if (i.mock || !still || shown.has(still)) continue;
+    trailers.push(i);
+    shown.add(still);
+    if (!isReel(i) && !used.has(i.id) && (!i.image || i.image === still)) take(i);
+  }
 
   // Pair: a skin and a character, from different franchises when possible.
   const skin = free((i) => i.kind === "skin" && own(i))[0];
@@ -98,17 +174,20 @@ export function buildIssue(items: Item[], franchises: Franchise[]): Issue {
     free(own).sort((a, b) => (b.importance ?? 1) - (a.importance ?? 1))[0],
   );
 
-  const grid = pick(own, 6);
+  // The pages of pictures are shared, one of each half in turn.
+  const grid = mix(6);
   grid.forEach(take);
 
-  const duo = pick(own, 2);
+  const duo = mix(2);
   if (duo.length === 2) duo.forEach(take);
 
-  const mosaic = pick(own, 3);
+  const mosaic = mix(3);
   if (mosaic.length === 3) mosaic.forEach(take);
 
-  // Anything pictured still left (suggestions past the strip, a lone one)
-  // goes to the strip rather than to the briefs.
+  // The strip: the rest of the other half, then anything pictured still left
+  // (a lone one) rather than sending it to the briefs.
+  const forYou = pick(other, 10);
+  forYou.forEach(take);
   const leftover = pick(pictured, Math.max(0, 10 - forYou.length));
   forYou.push(...leftover);
   leftover.forEach(take);
@@ -124,6 +203,18 @@ export function buildIssue(items: Item[], franchises: Franchise[]): Issue {
     .sort((a, b) => (b.importance ?? 1) - (a.importance ?? 1))
     .slice(0, MAX_BRIEFS);
 
+  // The run: what the pages of pictures and the strip hold, as one list, a
+  // story of the reader's own and one of the other half in turn.
+  const run = [...grid, ...(duo.length === 2 ? duo : []), ...(mosaic.length === 3 ? mosaic : []), ...forYou];
+  const mine = run.filter((i) => !i.suggested);
+  const theirs = run.filter((i) => !!i.suggested);
+  const week: Item[] = [];
+  for (let k = 0; k < Math.max(mine.length, theirs.length); k++) for (const i of [mine[k], theirs[k]]) if (i) week.push(i);
+
+  // Only a video: not a story with a page of its own.
+  const placed = new Set([cover, feature, ...(dossierOk ? dossierItems : []), ...pair, spotlight, ...week].filter(Boolean).map((i) => i!.id));
+  const onlyVideo = trailers.filter((i) => isReel(i) || !placed.has(i.id));
+
   return {
     cover,
     feature,
@@ -133,7 +224,10 @@ export function buildIssue(items: Item[], franchises: Franchise[]): Issue {
     spotlight,
     duo: duo.length === 2 ? duo : [],
     mosaic: mosaic.length === 3 ? mosaic : [],
+    trailers,
     forYou,
+    week,
+    reels: onlyVideo,
     next,
     coming,
     briefs,

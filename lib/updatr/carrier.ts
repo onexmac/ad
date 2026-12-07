@@ -95,7 +95,7 @@ export class Carrier {
         left: "0",
         top: "0",
         overflow: "hidden",
-        background: "var(--ink)",
+        background: "var(--slot, var(--ink))",
         willChange: "transform, width, height",
         transformOrigin: "50% 50%",
         containerType: "inline-size",

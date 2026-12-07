@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { Fragment, useEffect, useLayoutEffect, useRef, useState, type ComponentType, type ReactNode } from "react";
 import { animate, motion, useMotionValue, useTransform, type MotionValue } from "motion/react";
 import { springs } from "@/lib/histok/springs";
 import { haptic } from "@/lib/histok/haptic";
@@ -28,8 +28,11 @@ export function SnapStrip({
   gap = 16,
   tone = "light",
   label,
+  Foot = Fragment,
 }: {
   cards: ReactNode[];
+  /** What the counter, the bar and the arrows are wrapped in, for a page that animates its parts. */
+  Foot?: ComponentType<{ children: ReactNode }>;
   /** Card width as a share of the strip's inner width. */
   fraction?: number;
   gap?: number;
@@ -208,33 +211,35 @@ export function SnapStrip({
       </div>
 
       {n > 1 ? (
-        <div className={`mt-5 flex items-center gap-4 px-5 ${ink}`}>
-          <span className="mono w-[54px] tabular-nums">
-            {pad(index + 1)} / {pad(n)}
-          </span>
-          <span className={`relative h-[2px] flex-1 overflow-hidden ${barBg}`}>
-            <motion.span
-              className={`absolute inset-y-0 left-0 w-full origin-left ${bar}`}
-              style={{ scaleX: fill }}
-            />
-          </span>
-          <button
-            type="button"
-            aria-label="Previous"
-            onClick={() => goTo(indexRef.current - 1)}
-            className={`grid h-9 w-9 place-items-center ${index === 0 ? soft : ""}`}
-          >
-            <Arrow dir="left" />
-          </button>
-          <button
-            type="button"
-            aria-label="Next"
-            onClick={() => goTo(indexRef.current + 1)}
-            className={`grid h-9 w-9 place-items-center ${index === n - 1 ? soft : ""}`}
-          >
-            <Arrow dir="right" />
-          </button>
-        </div>
+        <Foot>
+          <div className={`mt-5 flex items-center gap-4 px-5 ${ink}`}>
+            <span className="mono w-[54px] tabular-nums">
+              {pad(index + 1)} / {pad(n)}
+            </span>
+            <span className={`relative h-[2px] flex-1 overflow-hidden ${barBg}`}>
+              <motion.span
+                className={`absolute inset-y-0 left-0 w-full origin-left ${bar}`}
+                style={{ scaleX: fill }}
+              />
+            </span>
+            <button
+              type="button"
+              aria-label="Previous"
+              onClick={() => goTo(indexRef.current - 1)}
+              className={`grid h-9 w-9 place-items-center ${index === 0 ? soft : ""}`}
+            >
+              <Arrow dir="left" />
+            </button>
+            <button
+              type="button"
+              aria-label="Next"
+              onClick={() => goTo(indexRef.current + 1)}
+              className={`grid h-9 w-9 place-items-center ${index === n - 1 ? soft : ""}`}
+            >
+              <Arrow dir="right" />
+            </button>
+          </div>
+        </Foot>
       ) : null}
     </div>
   );

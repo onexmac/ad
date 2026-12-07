@@ -7,10 +7,14 @@
  *   node scripts/updatr/edition.mjs --manifest      only rebuild the list the app loads
  *
  * Options: --date YYYY-MM-DD (default: today in Costa Rica), --days N (how far
- * back to search; default 2 when the week already has an edition, else 7).
+ * back to search; default 2 when the week already has an edition, else 7),
+ * --no-channels (leave the channels' trailers as the edition has them),
+ * --no-cover (leave the cover as the edition has it).
  *
  * Steps: the brief (the model, or --from) → tidy → merge into the week's
- * file (same id: the story moved on, replace it; new id: add it) → photos
+ * file (same id: the story moved on, replace it; new id: add it) → the
+ * channels' trailers, each once (scripts/updatr/channels.mjs) → photos
+ * → the cover's clip, once an issue (scripts/updatr/cover.mjs)
  * → data/updatr/<year>-W<week>.json, checked against the schema → the
  * manifest (data/updatr/index.ts) and public/kit/updatr/latest.json, which
  * the app checks when the reader pulls past the bottom of the issue.
@@ -19,16 +23,20 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { Brief, Edition, store, tidy } from "./schema.mjs";
+import { Brief, Edition, FRANCHISES, store, tidy } from "./schema.mjs";
 import { shareImage } from "../noticss/shots.mjs";
+import { checkVideo, parseYouTube } from "./video.mjs";
+import { channelTrailers, isReel } from "./channels.mjs";
+import { readerTaste } from "./reader.mjs";
+import { hasCover, makeCover, pruneCovers } from "./cover.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const DATA = path.join(ROOT, "data/updatr");
 const LATEST = path.join(ROOT, "public/kit/updatr/latest.json");
 /** How many weekly editions the app carries. */
 const KEEP = 12;
-/** How many suggestions a week keeps (newest first). */
-const POOL = 16;
+/** How many suggestions a week keeps (newest first): enough for half an issue. The channels' trailers are counted apart (channels.mjs). */
+const POOL = 28;
 
 const arg = (name) => {
   const i = process.argv.indexOf(`--${name}`);
@@ -71,6 +79,8 @@ ${list.map((e, i) => `import e${i} from "./${e.file}";`).join("\n")}
 export const rawEditions = [${list.map((_, i) => `e${i}`).join(", ")}];
 `;
   await fs.writeFile(path.join(DATA, "index.ts"), body);
+  // A cover's clip goes when its edition does.
+  pruneCovers(new Set(list.map((e) => e.file.replace(/\.json$/, ""))));
   if (list[0]) {
     await fs.mkdir(path.dirname(LATEST), { recursive: true });
     await fs.writeFile(LATEST, JSON.stringify(list[0].raw) + "\n");
@@ -124,11 +134,70 @@ async function attachShots(entries) {
   return out;
 }
 
+/**
+ * Each entry's video, checked against YouTube: a URL becomes what YouTube says
+ * it is (id, video or Short, title, channel, a still), or is dropped. An entry
+ * with a video and no photo takes the video's still as its picture. An entry
+ * sourced from a YouTube page has that page's video.
+ */
+async function attachVideos(list) {
+  // A story whose source page is the video itself carries that video.
+  const entries = list.map((e) => (e.video == null && e.url && parseYouTube(e.url) ? { ...e, video: e.url } : e));
+  const urls = [...new Set(entries.map((e) => e.video).filter((v) => typeof v === "string"))];
+  const checked = new Map(await Promise.all(urls.map(async (u) => [u, await checkVideo(u)])));
+  let kept = 0;
+  const out = entries.map((e) => {
+    if (typeof e.video !== "string") return e;
+    const video = checked.get(e.video);
+    const rest = { ...e };
+    delete rest.video;
+    if (!video) return rest;
+    kept++;
+    return { ...rest, video, image: rest.image ?? video.thumb ?? null };
+  });
+  if (urls.length) console.log(`videos: ${kept} of ${urls.length} check out on YouTube`);
+  return out;
+}
+
+/**
+ * The posters at the top: today's word on each game's next season or update
+ * over the edition's, game by game (a game the research said nothing about
+ * keeps its poster). A poster keeps its picture while its season stays the
+ * same; a new one takes the share image of its page or of its other pages,
+ * never one an entry already shows, and else keeps the game's last picture.
+ */
+async function nextUp(fresh, old, entries) {
+  const before = new Map(old.map((n) => [n.franchise, n]));
+  const inUse = new Set(entries.map((e) => e.image).filter(Boolean));
+  const out = new Map(before);
+  for (const n of fresh) {
+    const prev = before.get(n.franchise);
+    let image = prev && prev.label === n.label ? prev.image : undefined;
+    if (!image) {
+      for (const u of [n.url, ...n.also].filter(Boolean)) {
+        const im = await shareImage(u);
+        if (im && !inUse.has(im) && !/logo|favicon|placeholder/i.test(im)) {
+          image = im;
+          break;
+        }
+      }
+    }
+    image ??= prev?.image;
+    const stored = { franchise: n.franchise, label: n.label, state: n.state, source: n.source };
+    for (const k of ["name", "at", "window", "now", "url"]) if (n[k]) stored[k] = n[k];
+    if (image) stored.image = image;
+    out.set(n.franchise, stored);
+  }
+  const list = [...out.values()];
+  console.log(`next up: ${list.map((n) => `${n.franchise} ${n.label} (${n.state}${n.at ? ` ${n.at}` : n.window ? ` ${n.window}` : ""})`).join("; ") || "none"}`);
+  return list;
+}
+
 /** New entries over old ones by id (a photo already found is kept), newest first. */
 function merge(old, fresh, cap = Infinity) {
   const prev = new Map(old.map((e) => [e.id, e]));
   const ids = new Set(fresh.map((e) => e.id));
-  const merged = fresh.map((e) => ({ ...e, image: e.image ?? prev.get(e.id)?.image ?? null }));
+  const merged = fresh.map((e) => ({ ...e, image: e.image ?? prev.get(e.id)?.image ?? null, video: e.video ?? prev.get(e.id)?.video ?? null }));
   return [...merged, ...old.filter((e) => !ids.has(e.id))].slice(0, cap);
 }
 
@@ -162,7 +231,12 @@ async function main() {
     const raw = JSON.parse(await fs.readFile(path.resolve(from), "utf8"));
     // Briefs written before these fields existed.
     raw.pictures ??= [];
-    for (const e of [...raw.items, ...raw.suggestions]) e.also ??= [];
+    raw.next ??= [];
+    for (const n of raw.next) n.also ??= [];
+    for (const e of [...raw.items, ...raw.suggestions]) {
+      e.also ??= [];
+      e.video ??= null;
+    }
     brief = Brief.parse(raw);
   } else {
     if (!process.env.ANTHROPIC_API_KEY && !process.env.ANTHROPIC_AUTH_TOKEN) {
@@ -170,7 +244,9 @@ async function main() {
       return;
     }
     const { generate } = await import("./generate.mjs");
-    brief = await generate({ date, label, days, known, bare });
+    // First thing: the run's token is only good for a few minutes.
+    const taste = await readerTaste(before.map((e) => e.raw));
+    brief = await generate({ date, label, days, known, bare, taste });
   }
 
   const { brief: clean, problems } = tidy(brief);
@@ -186,8 +262,23 @@ async function main() {
   const withPages = (list) => list.map((e) => (!e.image && morePages.has(e.id) ? { ...e, also: [...(e.also ?? []), ...morePages.get(e.id)] } : e));
   const items = withPages(merge(current?.items ?? [], withOld(clean.items).map(store)));
   const itemIds = new Set(items.map((e) => e.id));
-  const suggestions = withPages(merge(current?.suggestions ?? [], withOld(clean.suggestions).map(store), POOL).filter((e) => !itemIds.has(e.id)));
-  const shot = await attachShots([...items, ...suggestions]);
+  // The other half is the research's stories and, counted apart, the channels' trailers.
+  const pool = current?.suggestions ?? [];
+  const stories = withPages(merge(pool.filter((e) => !isReel(e)), withOld(clean.suggestions).map(store), POOL).filter((e) => !itemIds.has(e.id)));
+  const told = await attachVideos([...items, ...stories]);
+  const kept = pool.filter(isReel);
+  // A trailer a story already carries (this week's or last week's) is not added again.
+  const shown = [...told, ...(previous?.items ?? []), ...(previous?.suggestions ?? [])];
+  let reels = kept;
+  if (!flag("no-channels")) {
+    try {
+      reels = await channelTrailers({ date, days, kept, stories: shown });
+    } catch (err) {
+      console.warn(`channels: skipped (${err instanceof Error ? err.message : err})`);
+    }
+  }
+  const shot = await attachShots([...told, ...reels]);
+  const next = await nextUp(clean.next, current?.next ?? previous?.next ?? [], shot);
 
   const edition = Edition.parse({
     schemaVersion: 1,
@@ -198,11 +289,24 @@ async function main() {
     isSample: false,
     items: shot.slice(0, items.length).map(store),
     suggestions: shot.slice(items.length).map(store),
+    next,
+    ...(current?.cover ? { cover: current.cover } : {}),
   });
+  // The cover's clip: an issue keeps the one it has; a new issue gets its own.
+  // Never worth failing the run for: without one the app shows the cover story's picture.
+  if (!flag("no-cover")) {
+    try {
+      const cover = await makeCover(edition, FRANCHISES);
+      if (cover) edition.cover = cover;
+    } catch (err) {
+      console.warn(`cover: skipped (${err instanceof Error ? err.message : err})`);
+    }
+  }
+  if (edition.cover && !hasCover(edition)) delete edition.cover;
   await fs.writeFile(path.join(DATA, file), JSON.stringify(edition, null, 2) + "\n");
   console.log(
     `wrote ${file}: Nº${week}, ${edition.items.length} entries (${clean.items.length} new or updated), ` +
-      `${edition.suggestions.length} suggestions`,
+      `${edition.suggestions.length} suggestions (${edition.suggestions.filter(isReel).length} of them the channels' trailers)`,
   );
   await writeManifest();
 }

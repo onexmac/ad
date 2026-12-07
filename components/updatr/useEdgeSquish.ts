@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { animate, useMotionValue } from "motion/react";
 import { CANCEL_SPRING } from "@/lib/updatr/flight";
+import { scrollLocked, scrollMax, scrollTop } from "@/lib/updatr/scroller";
 
 /**
  * Histok's rubber band at the very top and bottom of a page: the native bounce
@@ -16,15 +17,14 @@ export function useEdgeSquish({ top = true, bottom = true }: { top?: boolean; bo
   useEffect(() => {
     let pinned: number | null = null;
     let edge: "top" | "bottom" = "top";
-    const max = () => Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
     const onMove = (e: TouchEvent) => {
       // A held picture owns the finger (it prevents the page's scroll), and an
       // open article locks the page: no squish then.
-      if (e.touches.length !== 1 || e.defaultPrevented || document.body.style.overflow === "hidden") return;
+      if (e.touches.length !== 1 || e.defaultPrevented || scrollLocked()) return;
       const y = e.touches[0].clientY;
-      const atTop = top && window.scrollY <= 0;
+      const atTop = top && scrollTop() <= 0;
       // (A page whose bottom does something else, a pull to refresh, opts out.)
-      const atBottom = bottom && window.scrollY >= max() - 1;
+      const atBottom = bottom && scrollTop() >= scrollMax() - 1;
       if (atTop || atBottom) {
         if (pinned === null) {
           pinned = y;
