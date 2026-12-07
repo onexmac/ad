@@ -30,7 +30,7 @@ const html = `<!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Beehive</title>
-<meta name="claude:search" content="Hoja técnica de Bee1, un dispositivo de Adelante: una caja de laterales de aluminio y bandejas de plástico verde con la marca grabada, en 3D en un estudio gris oscuro. Tocá para ensamblar o explotar sus piezas, girala, y abrí el boceto original desde la tecla de carpeta. Estilo de póster técnico con callouts y parámetros en mono.">
+<meta name="claude:search" content="Hojas técnicas de dos dispositivos de Adelante en 3D, en un estudio gris oscuro: Bee1, una caja de laterales de aluminio y bandejas verdes, y TARS, un contador de piezas con marco de aluminio, paneles verdes, gaveta, Raspberry Pi con cámara y una rampa con topes. Tocá para ensamblar o explotar, girá cada uno y abrí sus bocetos originales desde la tecla de carpeta. Estilo de póster técnico con callouts y parámetros en mono.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=JetBrains+Mono:wght@300;400;600&display=swap" rel="stylesheet">
