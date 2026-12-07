@@ -48,6 +48,13 @@ export interface RushUI {
    *  next loop, 0-based; `pays`). Lifts by itself; returns how long it is up, in ms. */
   /** How long the loop's end is up, in ms; -1 when it waits for CONTINUE (given `onGo`, the cyber screen), which then calls onGo. */
   reroll(o?: { loop?: number; pays?: number; time?: number; cleared?: number; played?: number; next?: number; onGo?: () => void }): number;
+  /** (eva01) The title as a plane in the room as the camera leaves it: `m` (column-major, matrix3d's order), the
+   *  perspective `f` in pixels, `veil` the dark left behind it; null puts it back flat. */
+  space(s: { m: ArrayLike<number>; f: number; veil: number } | null): void;
+  /** The title (or PAUSE) under a finger, `x` to the right or `y` down, in pixels. */
+  drag(x: number, y: number): void;
+  /** The finger off the title: `out`, it flies off and then `done`; else back to its place. */
+  letGo(out: boolean, done?: () => void): void;
   /** Everything off, nothing left waiting. Any method shows it again. */
   hide(): void;
   /** Off, and everything it added to the page taken away. */
