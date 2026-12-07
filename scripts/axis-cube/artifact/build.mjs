@@ -61,8 +61,8 @@ const changelog = fs.readFileSync(path.join(ROOT, "app/(axis-cube)/kit/axis-cube
 const version = (/^## (\d+\.\d+\.\d+) ·/m.exec(changelog) || [])[1] || "";
 const inPage = (v) => JSON.stringify(v).replace(/[<\u007f-\uffff]/g, (ch) => "\\u" + ch.charCodeAt(0).toString(16).padStart(4, "0"));   // plain ASCII in the page, whatever its encoding is taken to be
 
-// Rush's announcer (labs only, where Rush is): the take carried in the page, as the fonts are
-const voice = LAB === "sidecar" || LAB === "eva02" ? ` window.AXIS_RUSH_VOICE = "data:audio/mpeg;base64,${fs.readFileSync(path.join(ROOT, "public/kit/axis-cube/rush-voice.mp3")).toString("base64")}";` : "";
+// Rush's announcer (wherever Rush is: the app since 4.0.0, eva01 and eva02): the take carried in the page, as the fonts are
+const voice = !LAB || LAB === "sidecar" || LAB === "eva02" ? ` window.AXIS_RUSH_VOICE = "data:audio/mpeg;base64,${fs.readFileSync(path.join(ROOT, "public/kit/axis-cube/rush-voice.mp3")).toString("base64")}";` : "";
 
 // Claude's viewer takes its bars' colour from the page, late: a loader on paper to the edges and then the room on
 // black left the bars one state behind, black over the paper and paper over the room (Marcos, 1 Dec). So here the
