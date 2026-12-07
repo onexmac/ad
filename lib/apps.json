@@ -52,6 +52,12 @@
           "name": "Hunny",
           "description": "Un lector para The Book of Hunny y Winnie-the-Pooh, en inglés y en español, con los dibujos de Shepard",
           "code": "app/(hunny)/kit/hunny"
+        },
+        {
+          "slug": "ninja-tower",
+          "name": "Ninja Tower",
+          "description": "Una torre sin fin: un ninja trepa de pared a pared, corta espíritus en el aire y esquiva las púas",
+          "code": "app/(ninja-tower)/kit/ninja-tower"
         }
       ]
     },
