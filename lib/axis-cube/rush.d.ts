@@ -1,5 +1,5 @@
 /** Rush Mode's rules: see rush.js for the game, the ladder's table and what each call does. */
-export type RushCube = "cube2" | "cube3" | "cube4" | "axis" | "puppet" | "ghost" | "crazy" | "sq1";
+export type RushCube = "cube2" | "cube3" | "cube4" | "axis" | "puppet" | "ghost" | "crazy" | "sq1" | "mirror" | "skewb";
 export type RushFaces = 1 | 2 | 3 | 6;
 export type RushState = "title" | "intro" | "play" | "cleared" | "paused" | "over";
 export type RushPraise = "NICE!" | "GREAT!" | "AWESOME!" | "UNREAL!";

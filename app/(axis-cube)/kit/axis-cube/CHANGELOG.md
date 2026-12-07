@@ -107,10 +107,69 @@ The bugs Marcos reported come first in the version that fixed them: his words, t
 - **3.3.9** What a player set is never kept only where the browser may empty it: a phone clears a site's own storage after a week away. Keep a second copy the server sets. And a kept setting's name never changes: a new scale converts the old values.
 - **4.0.1** Whatever a thing drives (a mix, a lock on the touches) ends when it leaves play: put down, swapped or taken away, it lets go of everything it held.
 - **4.2.0** Judge a goal by the pieces it needs home, not by which faces share pieces: two opposite faces need both outer layers, most of a small cube.
+- **4.2.1** Space touch targets by a fingertip on the smallest phone, not by how tidy the grid looks: dots a thumb must choose between stand at least about 55 px apart.
 
 Open:
 
 - Lines over the room. Marcos, 24 Nov 00:24: "There's like a set of lines overlaying the room." Not found yet: it needs a screenshot.
+
+## 4.3.7 · 2026-12-07 16:05
+
+**Claude:** Rush has a new five. Stages 6 to 10 belong to the Skewb and the Mirror Cube, so both turn up before the first 4×4 does. A loop is thirty stages now. Extra content, same cartridge.
+
+Asked by Marcos, 7 Dec: "Add the Mirror Cube and the Skewb before the 4x4, and include them in Rush Mode as well."
+
+- **The five.** Right after the first five: Skewb one face, Mirror Cube one face, Skewb two faces, Mirror Cube two faces, and the Mirror Cube's last face. Both come part-done (3 or 4 turns from made, 2 more each loop), because they're new to the hands. The five plays in the first five's green, to its song, so the colours and the music still change only on a five.
+- **The Mirror Cube in Rush.** Its colour is its chrome, all one, so a face is its shape: the worn Mirror Cube keeps chrome only on the faces it is playing for, and a face is made when that chrome is all on one side, which is one side flat. Its last face is the cube back in shape but for the top layer, mixed by the same last-layer algorithms as the 3×3's.
+- **Everything after it moved on five.** The Beat Beat five is now 11-15, volt 16-20, fire 21-24, the gold final the 25th, and Candy Cane 26-30. ADVANCE RE-ROLL! comes after the 30th. No stage was taken out or reordered.
+- **Points.** A stage is still worth 20 in the first loop and 10 more each loop after it, so a loop is now worth more.
+- **Tested** on the rules (the ladder printed: thirty stages, the new five at 6-10 in green on the first song, the Beat Beat five from 11) and in a browser (eva01): stages 6 to 11 one after another, each the right cube and goal, mixed as it arrived, and made once every piece was home. No errors. ([#PR](https://github.com/onexmac/ad/pull/PR))
+
+## 4.3.4 · 2026-12-07 16:05
+
+**Claude:** Ten cubes on the ottoman now, in four staggered rows, and every one of them pressed its own dent into the leather. If you had already opened the 4×4, the two new ones fall from the sky ready to play, on the house.
+
+Asked by Marcos, 7 Dec: "Make room for the ottoman and redraw the impact marks they leave when they land. ... drop them from the sky as if unlocked if the user has unlocked the 4x4 already."
+
+- **The ottoman.** Ten seats in four rows, three, two, three and two, staggered. A phone held upright sees the ottoman only about three cubes wide, so the room came from its depth: a first try with four across ran off both edges of the screen. The first four keep their diamond (Axis Cube behind, 4×4 and 3×3 either side, 2×2 in front), the four after them keep the corners, and the Mirror Cube and the Skewb sit in the front pair. Each seat's hollow in the leather is made from the seat, so all ten were redrawn where the cubes now land.
+- **The order.** 2×2, 3×3, Mirror Cube, Skewb, 4×4, Axis Cube, Puppet Cube, Ghost Cube, Crazy 3×3, Square-1. Each one finished by hand still opens the next, and each new one drops in once the one before it is open: the Mirror Cube after the 3×3 opens, the Skewb after the Mirror Cube.
+- **Players from before.** Whoever had the 4×4 open is given the two new places once, so nothing they had open locks again, and the Mirror Cube and the Skewb drop onto the ottoman open, one after the other, with their jingle. Whoever hadn't got that far goes on as before, with the Mirror Cube next after the 3×3.
+- **Cube OS.** Eleven folders now, four across, and the names' letters a pixel closer so MIRROR and SKEWB, PUPPET and GHOST keep air between them. Both new cubes have their own top ten on the server.
+- **Tested** in a browser on the app as built for magi0s, opened with three returning players' storage. One who had the 4×4: both new cubes dropped open, nothing locked again, the Axis Cube still one away as before. One who had only the 3×3: no gift, and the Mirror Cube dropped dark, next to open. One who had everything: both dropped open. In eva01, all ten seats on screen and Cube OS's eleven folders four across. No errors. ([#PR](https://github.com/onexmac/ad/pull/PR))
+
+## 4.3.1 · 2026-12-07 16:05
+
+**Claude:** New puzzle: the Skewb. It turns on its corners, not its faces: four cuts straight through the middle, and each half goes a third of the way round. Your 3×3 muscle memory is welcome to sit this one out.
+
+Asked by Marcos, 7 Dec: "Y agreguemos el skewb. Ambos antes del 4x4."
+
+- **The puzzle.** Eight corners and six square centres. Each face shows its centre set on the diagonal and four corner triangles around it, in the six colours.
+- **Turns.** The 2×2's four dots, one for each corner of the face most toward you. A slide on one turns the half of the cube that corner is in, a third of a turn round the diagonal through it, the way the slide goes, and it snaps to the nearest third when let go. The clock, the hold-to-solve and the mix all work as on the others; a mix never turns the same corner twice in a row.
+- **Solved** when every face is one colour.
+- **Tested** in a browser (eva01): picked up mixed; four slides on the four dots turned four different corners, both ways; held, it solved, every piece home, and read as solved. No errors. ([#PR](https://github.com/onexmac/ad/pull/PR))
+
+## 4.2.6 · 2026-12-07 16:05
+
+**Claude:** New puzzle: the Mirror Cube, in chrome. Every piece is a different size and every face the same mirror, so there are no colours to go by, only the shape. It reflects the whole room. Polish not included.
+
+Asked by Marcos, 7 Dec, with a photo of his own (pink and carbon): "Modulemos el mirror, en chrome. Y agreguemos el skewb. Ambos antes del 4x4 y hagamos campo." Chrome stickers on a black body, his pick.
+
+- **The cube.** A 3×3 whose shell sits off the middle of its mechanism, by a different amount along each axis, so no two layers are equally thick. Mixed it's a heap of odd blocks; made it's a cube again, sitting square in the hand.
+- **The chrome.** Fully metal, nearly smooth, with the room's own reflections in it. The room is dim and warm, so a true mirror of it read as dark bronze in the first try; its reflections are lifted well past everything else's and a touch of roughness spreads the lamp and the window over each face.
+- **Turns** as on the 3×3, with the same dots. It turns about its mechanism, not its shell, so the faces stick out by different amounts as they go round, as on the real one.
+- **Solved** when every piece is home. Its centres look the same any way round, so they can sit any way.
+- **Tested** in a browser (eva01): picked up, it mixed itself into a heap of odd blocks; held, it solved, every piece home, and read as solved. On the ottoman and in hand it reads silver. No errors. ([#PR](https://github.com/onexmac/ad/pull/PR))
+
+## 4.2.1 · 2026-12-07 16:05
+
+**Claude:** The 4×4's dots were standing too close, and thumbs kept landing on the neighbours. They now have about ten more pixels between them on an iPhone. Personal space for dots.
+
+Reported by Marcos, 7 Dec: "El 4x4 separa los dots un poco está muy junto. A veces se pifia."
+
+- **The cause.** The 4×4's grid was drawn at 0.7 of the dots' reach, about 49 px from dot to dot on an iPhone, less than a fingertip. A slide meant for one row often started on the next.
+- **Now.** 0.85 of the reach: about 59 px. Super Pro's two grids keep theirs (two of them share the screen).
+- **Don't** space a touch grid by how it looks. Measure it against a fingertip on the smallest phone.
+- **Tested** on two screen sizes, the grid measured dot to dot and seen in a screenshot. ([#PR](https://github.com/onexmac/ad/pull/PR))
 
 ## 4.2.0 · 2026-12-07 13:31
 
