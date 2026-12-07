@@ -7,7 +7,9 @@
  * one is connected the route says so ({ live: false }) and the app keeps its fives on the device, as it always has.
  *
  * Each puzzle is a sorted set of its times in hundredths of a second, each member the initials, the time and a
- * random tag (so two equal entries are two entries), trimmed to its best fifty.
+ * random tag (so two equal entries are two entries), trimmed to its best fifty. Rush's board is kept in
+ * points, not time, the more the better: its set holds them as negative numbers, so that its best come first too and
+ * everything below reads it as it reads the others.
  */
 
 const env = (...names: string[]) => names.map((n) => process.env[n]).find(Boolean) || "";
@@ -17,15 +19,20 @@ export const live = !!(URL_ && TOKEN);
 
 export const PUZZLES = ["axis", "cube3", "cube2", "ghost", "puppet", "cube4", "crazy", "sq1"] as const;
 export type Puzzle = (typeof PUZZLES)[number];
-export type Row = [number, string];                 // hundredths of a second, initials
-export type Boards = Record<Puzzle, Row[]>;
+// and Rush Mode's (Marcos, 7 Dec: "Rush mode has to have global top 10, only difference it doesn't count seconds")
+export const KEYS = [...PUZZLES, "rush"] as const;
+export type Key = (typeof KEYS)[number];
+export type Row = [number, string];                 // hundredths of a second (Rush: points), initials
+export type Boards = Record<Key, Row[]>;
 
 // No hand solves a mix (12 to 24 turns) faster than this, on a phone: a time under it was not played.
 const FLOOR: Record<Puzzle, number> = { axis: 500, cube3: 500, cube2: 200, ghost: 500, puppet: 300, cube4: 1000, crazy: 500, sq1: 500 };
 const CEIL = (99 * 3600 + 59 * 60 + 59) * 100 + 99;   // 99:59:59.99, the clock's last
+const PTS_CEIL = 999999;                             // Rush: as many points as its board has figures for
 const KEEP = 50, SHOW = 10;                          // the top ten go out: the screen shows them in two pages of five
 const PER_MINUTE = 6;                                // entries one address may send in a minute
-const setOf = (p: Puzzle) => `axis-cube:top:${p}`;
+const setOf = (p: Key) => `axis-cube:top:${p}`;
+const sign = (k: Key) => (k === "rush" ? -1 : 1);   // Rush's points kept negative: the most first
 
 export async function redis(commands: (string | number)[][]): Promise<unknown[]> {
   const res = await fetch(`${URL_}/pipeline`, {
@@ -42,10 +49,10 @@ export async function redis(commands: (string | number)[][]): Promise<unknown[]>
   });
 }
 
-const rowsOf = (flat: unknown): Row[] => {
+const rowsOf = (flat: unknown, k: Key): Row[] => {
   const a = Array.isArray(flat) ? (flat as string[]) : [];
   const rows: Row[] = [];
-  for (let i = 0; i + 1 < a.length; i += 2) rows.push([Math.round(Number(a[i + 1])), String(a[i]).split(":")[0]]);
+  for (let i = 0; i + 1 < a.length; i += 2) rows.push([Math.round(Number(a[i + 1])) * sign(k), String(a[i]).split(":")[0]]);
   return rows;
 };
 
@@ -75,20 +82,23 @@ async function houseOnce() {
 
 export async function readBoards(): Promise<Boards> {
   await houseOnce();
-  const got = await redis(PUZZLES.map((p) => ["ZRANGE", setOf(p), 0, SHOW - 1, "WITHSCORES"]));
-  return Object.fromEntries(PUZZLES.map((p, i) => [p, rowsOf(got[i])])) as Boards;
+  const got = await redis(KEYS.map((p) => ["ZRANGE", setOf(p), 0, SHOW - 1, "WITHSCORES"]));
+  return Object.fromEntries(KEYS.map((p, i) => [p, rowsOf(got[i], p)])) as Boards;
 }
 
 // tag: the entry's own, made by the app when its initials go in (3.0.8). The app sends an entry again if it never
-// heard back; kept under the same tag, it is still one entry.
-export type Entry = { key: Puzzle; cs: number; ini: string; tag?: string };
+// heard back; kept under the same tag, it is still one entry. A puzzle's comes with its time (cs, hundredths); Rush's
+// with its points (pts), one at least.
+export type Entry = { key: Key; v: number; ini: string; tag?: string };   // v: the time, or the points
 export function checkEntry(body: unknown): Entry | null {
   if (!body || typeof body !== "object") return null;
-  const { key, cs, ini, tag } = body as Record<string, unknown>;
-  if (typeof key !== "string" || !(PUZZLES as readonly string[]).includes(key)) return null;
-  if (typeof cs !== "number" || !Number.isInteger(cs) || cs < FLOOR[key as Puzzle] || cs > CEIL) return null;
+  const { key, cs, pts, ini, tag } = body as Record<string, unknown>;
+  if (typeof key !== "string" || !(KEYS as readonly string[]).includes(key)) return null;
+  const v = key === "rush" ? pts : cs;
+  if (typeof v !== "number" || !Number.isInteger(v)) return null;
+  if (key === "rush" ? v < 1 || v > PTS_CEIL : v < FLOOR[key as Puzzle] || v > CEIL) return null;
   if (typeof ini !== "string" || !/^[A-Z]{1,3}$/.test(ini)) return null;
-  return { key: key as Puzzle, cs, ini, tag: typeof tag === "string" && /^[a-z0-9]{6,12}$/.test(tag) ? tag : undefined };
+  return { key: key as Key, v, ini, tag: typeof tag === "string" && /^[a-z0-9]{6,12}$/.test(tag) ? tag : undefined };
 }
 
 /**
@@ -99,9 +109,9 @@ export async function addEntry(e: Entry, from: string): Promise<number | false> 
   const gate = `axis-cube:rate:${from}`;
   const [count] = await redis([["INCR", gate], ["EXPIRE", gate, 60]]);
   if (Number(count) > PER_MINUTE) return false;
-  const tag = e.tag || Math.random().toString(36).slice(2, 8), member = `${e.ini}:${e.cs}:${tag}`;
+  const tag = e.tag || Math.random().toString(36).slice(2, 8), member = `${e.ini}:${e.v}:${tag}`;
   const [, , rank] = await redis([
-    ["ZADD", setOf(e.key), e.cs, member],
+    ["ZADD", setOf(e.key), e.v * sign(e.key), member],
     ["ZREMRANGEBYRANK", setOf(e.key), KEEP, -1],
     ["ZRANK", setOf(e.key), member],
   ]);
