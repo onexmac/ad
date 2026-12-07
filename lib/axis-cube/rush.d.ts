@@ -44,17 +44,25 @@ export interface RushStage {
 export interface RushLogLine { n: number; cube: RushCube; faces: RushFaces; took: number; how: "clear" | "timeup" }
 
 /** How a run stands, or ended. reached: n of the last stage to arrive (0 if none did). elapsed: seconds of play in all. */
-export interface RushResult { cleared: number; bestStreak: number; reached: number; beaten: boolean; elapsed: number; log: RushLogLine[] }
+export interface RushResult {
+  cleared: number; bestStreak: number; reached: number; beaten: boolean; elapsed: number; log: RushLogLine[];
+  /** The points of the stages made (pointsFor each). */
+  score: number;
+  /** How near the stage the run ended on came to made (0 to 1), and its points (partialFor): 0 until it is over. */
+  near: number; partial: number;
+  /** score + partial: what goes on the board. */
+  points: number;
+}
 
 /** A run as it can be kept and brought back (makeRun({ from })): plain data. */
-export interface RushSnapshot { v: 1; i: number; time: number; owed: number; cleared: number; streak: number; bestStreak: number; beaten: boolean; elapsed: number; took: number; keep: number[] | null; log: RushLogLine[] }
+export interface RushSnapshot { v: 1; i: number; time: number; owed: number; cleared: number; streak: number; bestStreak: number; beaten: boolean; elapsed: number; took: number; keep: number[] | null; log: RushLogLine[]; score?: number }
 
 export type RushEvent =
   | { type: "intro"; stage: RushStage }
   | { type: "start"; stage: RushStage; bonus: number }
   | { type: "hurry" }
   | { type: "calm" }
-  | { type: "clear"; stage: RushStage; bonus: number; took: number; streak: number; praise: RushPraise; beat: boolean; reroll: boolean }
+  | { type: "clear"; stage: RushStage; bonus: number; points: number; score: number; took: number; streak: number; praise: RushPraise; beat: boolean; reroll: boolean }
   | { type: "pause" }
   | { type: "resume" }
   | { type: "timeup"; result: RushResult }
@@ -75,6 +83,8 @@ export interface RushRun {
   readonly beaten: boolean;
   /** Seconds of play in all. */
   readonly elapsed: number;
+  /** The points of the stages made so far. */
+  readonly score: number;
   /** True from 'hurry' to 'calm': the clock in red. */
   readonly hurry: boolean;
   /** Seconds earned and not yet paid: from a stage made to the next START, when they go into the clock. */
@@ -108,8 +118,12 @@ export interface RushRun {
 export const RULES: { start: number; clear: number; hurry: number; stages: number };
 /** The seconds a stage made pays, by its loop (0 the first): 20, 10, 5, then 1. */
 export function clearFor(loop: number): number;
+/** The points a stage made is worth, by its loop (0 the first): 20, 30, 40 and on. */
+export function pointsFor(loop: number): number;
+/** The points of a stage left unmade, near (0 to 1) of the way there: rounded down, never all of it. */
+export function partialFor(near: number, loop: number): number;
 /** The clock as the HUD shows it: whole seconds, rounded up, on three digits (60 -> "060"). */
 export function clockText(t: number): string;
 /** Stage i (0-based, endless). keep is chosen with rnd (0..1), so call it once per stage and hold on to the result. */
 export function stageAt(i: number, rnd?: () => number): RushStage;
-export function makeRun(options?: { onEvent?: (event: RushEvent) => void; rnd?: () => number; from?: RushSnapshot | null }): RushRun;
+export function makeRun(options?: { onEvent?: (event: RushEvent) => void; rnd?: () => number; from?: RushSnapshot | null; near?: (stage: RushStage) => number }): RushRun;

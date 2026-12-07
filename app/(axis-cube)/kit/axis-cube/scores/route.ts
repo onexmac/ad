@@ -1,8 +1,9 @@
 import { addEntry, checkEntry, live, readBoards } from "@/lib/axis-cube/scores";
 
-// The Cubes' fives, one for everybody (lib/axis-cube/scores.ts). GET: every puzzle's five. POST { key, cs, ini }: a
-// new entry, answered with the fives as they are now and its place among the kept (place: 1 the best, 0 past the
-// fifty). With no database connected: { live: false }, and the app keeps its fives on the device.
+// The Cubes' fives, one for everybody (lib/axis-cube/scores.ts). GET: every puzzle's five, and Rush's. POST
+// { key, cs, ini } (Rush: { key: "rush", pts, ini }): a new entry, answered with the fives as they are now and its
+// place among the kept (place: 1 the best, 0 past the fifty). With no database connected: { live: false }, and the
+// app keeps its fives on the device.
 export const dynamic = "force-dynamic";
 
 const json = (body: unknown, status = 200) =>
