@@ -8,9 +8,19 @@ Versions: +0.0.1 a small change, +0.0.2 or +0.0.3 a bigger one, +0.0.5 a big one
 
 - **0.1.0** The Adelante mark on a plastic front is a 1 mm CNC-engraved dent with a floor, never a hole through the part.
 - **0.1.0** Every app is a vvv, its artifact too: a page whose document scrolls shows white in the bounce in the Claude app's artifact viewer.
+- **0.1.7** An inner part explodes out where it can be seen, never into the middle of the machine.
 - **0.1.0** A correction to a motion goes both ways: the explosion and the assembly share their speed and ease.
 
 Open: none.
+
+## 0.1.7 · 2026-12-07 17:55
+
+**Claude:** The nerve was there all along, just shy: dark, and hiding inside the frame when exploded. Now it's natural PETG and lifts out above the frame, labelled, where you can see it.
+
+- **Bug fix.** Marcos, 7 Dec: "I don't see a nerve inside the back plate?"
+  - Cause: the nerve sat behind the back panel when assembled (as it should), and exploding moved it 60 mm into the middle of the frame, behind the ramp and the Pi, in graphite against a dark inside.
+  - Don't: explode an inner part into the middle of the machine, or give it a colour that disappears in there; send it out where it can be seen.
+- The nerve (RB·PETG) is printed in natural PETG (#C9C6BF) and carries a tag. Exploding, it rises 140 mm and moves 48 mm back, above the frame, after the back panel has left; the nuts move 70 mm in. ([#448](https://github.com/onexmac/ad/pull/448))
 
 ## 0.1.6 · 2026-12-07 17:48
 
