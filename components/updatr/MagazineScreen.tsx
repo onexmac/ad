@@ -22,7 +22,7 @@ import { Poster, demoNext, moreNext, orderNext } from "./NextUp";
 import { LAB, LEADS, TONES, firstLook, type LeadKind } from "@/lib/updatr/lab";
 import { PieceStage, type Ctx, type Spec } from "./looks/kit";
 import { NoirDates, NoirNextUp, NoirPapers } from "./looks/noir";
-import { hyperionPages } from "./looks/hyperion";
+import { HyIndex, hyperionPages } from "./looks/hyperion";
 import { spinePages } from "./looks/spine";
 import type { NextUp } from "@/data/updatr/types";
 import { catalog, fetchLatest, LATEST_URL, newer, type Edition } from "@/lib/updatr/editions";
@@ -1456,6 +1456,9 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
           folio={where.folio}
           hidden={!!opened || fetching || calendar}
           onGo={(t) => springScrollTo(t.anchor)}
+          // The app's look keeps its index in the bar: the square slides out and pops up into it.
+          index={look === "hyperion" ? (o) => <HyIndex ctx={ctx} {...o} /> : undefined}
+          onJump={springScrollTo}
         />
 
         {calendar ? (

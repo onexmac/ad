@@ -489,6 +489,34 @@
   flex: none;
   width: calc(var(--hy-label) + var(--hy-margin) + var(--hy-gutter));
 }
+/*
+ * The index (hyperion.tsx, HyIndex), up out of the bottom bar's square: on the
+ * bar's own ink, so the two are one thing; the week in a sentence on the
+ * accent, then the contents, a row of thirteen units to an entry.
+ */
+[data-theme="hyperion"] .hy-index {
+  --ground: var(--base-ink);
+  --hy-index-row: calc(var(--hy-u) * 13);
+}
+[data-theme="hyperion"] .hy-index-head {
+  padding: var(--hy-drop) var(--hy-margin);
+}
+[data-theme="hyperion"] .hy-index-rail {
+  margin-top: var(--hy-gutter);
+  padding: 0 var(--hy-margin);
+}
+/* The tab of the part of the issue in view, filled; a chosen one fills as it is tapped. */
+[data-theme="hyperion"] .hy-tab {
+  transition:
+    background-color 160ms ease-out,
+    border-color 160ms ease-out,
+    color 160ms ease-out;
+}
+[data-theme="hyperion"] .hy-tab-on {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--ground);
+}
 /* A list's two columns: its first (a day), a gutter, its words. */
 [data-theme="hyperion"] .hy-row {
   display: grid;

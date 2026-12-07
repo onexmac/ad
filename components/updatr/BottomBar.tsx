@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, animate, motion, useMotionValue, useScroll, useTransform } from "motion/react";
 import { springs } from "@/lib/histok/springs";
 import { haptic } from "@/lib/histok/haptic";
@@ -41,6 +41,29 @@ const READY_AT = 0.9;
 const READY_MS = 320;
 /** After choosing a section: time for the paper block to land before folding. */
 const PICK_FOLD_MS = 240;
+/*
+ * Slide and pop (Marcos, 7 Dec: "grow from the box, grow in two steps slide
+ * and pop", as the green button grows into its sheet in Adelante's control
+ * usuarios, components/pads/movil/nuevo-usuario-sheet.tsx): where the bar
+ * carries an index, the square first slides out into the bar, its width, and
+ * then, the same element, pops up into the index, its height, a touch past
+ * and back. It folds the other way round: down into the bar, then back into
+ * the square.
+ */
+/** The pop starts this long after the slide. */
+const POP_AFTER = 0.18;
+/** The pop: a touch past its height and back. */
+const POP = { type: "spring" as const, stiffness: 340, damping: 26, mass: 1 };
+/** Folding down: near critical, no pass beyond. */
+const UNPOP = { type: "spring" as const, stiffness: 300, damping: 34, mass: 1 };
+/** The slide back into the square waits this long for the fold down. */
+const UNSLIDE_AFTER = 0.12;
+/** A pull this long folds the index down into the bar; the bar's own pull follows. */
+const POP_PULL = 220;
+/** Its words flap in once the pop is this far up; its rows take taps from here on. */
+const SHOWN_AT = 0.5;
+/** Choosing a page in the index: time for its tab to land before folding. */
+const PICK_INDEX_MS = 320;
 
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 
@@ -62,6 +85,8 @@ export function BottomBar({
   folio,
   hidden = false,
   onGo,
+  index,
+  onJump,
 }: {
   tabs: Tab[];
   active: string;
@@ -71,6 +96,14 @@ export function BottomBar({
   /** An article is open: the square steps out of the way. */
   hidden?: boolean;
   onGo: (tab: Tab) => void;
+  /**
+   * The index the bar pops up into (slide and pop, above), above its tabs: what
+   * it renders, told the folio in view, the page chosen in it and whether its
+   * words are shown. A tap on anything in it with a `data-anchor` goes there.
+   */
+  index?: (o: { folio: string; picked: string | null; shown: boolean }) => ReactNode;
+  /** Go to a page chosen in the index. */
+  onJump?: (anchor: string) => void;
 }) {
   const frame = useFrame();
   const { scrollYProgress } = useScroll({ container: frame });
@@ -84,6 +117,13 @@ export function BottomBar({
   const [picked, setPicked] = useState<string | null>(null);
   const [pressed, setPressed] = useState(false);
   const open = useMotionValue(0);
+  // The pop: 0 at the bar, 1 with the index up; and the index's height, measured.
+  const grow = useMotionValue(0);
+  const indexH = useMotionValue(0);
+  const indexBox = useRef<HTMLDivElement>(null);
+  const [shown, setShown] = useState(false);
+  const shownRef = useRef(false);
+  const [pickedRow, setPickedRow] = useState<string | null>(null);
   const span = useMotionValue(360); // the bar's full width, measured
   const foldTimer = useRef<number | null>(null);
   const jumping = useRef(false);
@@ -105,6 +145,29 @@ export function BottomBar({
     window.addEventListener("resize", measure);
     return () => window.removeEventListener("resize", measure);
   }, [span]);
+
+  // The index's height, whatever its words come to.
+  useLayoutEffect(() => {
+    const el = indexBox.current;
+    if (!el) return;
+    const measure = () => indexH.set(el.offsetHeight);
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    measure();
+    return () => ro.disconnect();
+  }, [indexH, index]);
+
+  // Its words flap in once the pop is well up, and its rows take taps.
+  useEffect(
+    () =>
+      grow.on("change", (v) => {
+        const s = openRef.current && v >= SHOWN_AT;
+        if (s === shownRef.current) return;
+        shownRef.current = s;
+        setShown(s);
+      }),
+    [grow],
+  );
 
   // Spoken progress, written straight to the label (no re-render per scroll step).
   useEffect(() => {
@@ -129,9 +192,11 @@ export function BottomBar({
     [open],
   );
 
-  // The frame morphs from the corner square to the full bar.
+  // The frame morphs from the corner square to the full bar (the slide), then up into the index (the pop).
   const width = useTransform(() => lerp(SQUARE, span.get(), clamp01(open.get())));
-  const height = useTransform(() => lerp(SQUARE, BAR_H, clamp01(open.get())));
+  const height = useTransform(() => lerp(SQUARE, BAR_H, clamp01(open.get())) + indexH.get() * Math.max(0, grow.get()));
+  // The index's furniture comes in with the pop; its words flap in on their own.
+  const indexOpacity = useTransform(grow, [0.3, 0.8], [0, 1], { clamp: true });
   // Folded, a ground gutter keeps the ink apart from whatever is behind (a dark
   // photo, the dossier): the progress always reads as a block inside a frame.
   const gutter = useTransform(open, [0, 0.6], [GUTTER, 0], { clamp: true });
@@ -170,15 +235,32 @@ export function BottomBar({
     if (!v) {
       jumping.current = false;
       setPicked(null);
+      setPickedRow(null);
+      shownRef.current = false;
+      setShown(false);
       // Keyboard focus never stays on a face that is going away: it returns
       // to the square once the square is live again (see below).
       if (box.current?.contains(document.activeElement)) refocus.current = true;
     } else {
       openedAt.current = performance.now();
     }
+    const was = openRef.current;
     openRef.current = v;
     setIsOpen(v);
-    animate(open, v ? 1 : 0, { ...HOME_SPRING, velocity });
+    if (!index) {
+      animate(open, v ? 1 : 0, { ...HOME_SPRING, velocity });
+      return;
+    }
+    if (v) {
+      // Slide, then pop; from a hold in between, both straight back up.
+      animate(open, 1, { ...HOME_SPRING, velocity: open.get() < 1 ? velocity : 0 });
+      animate(grow, 1, { ...POP, velocity: open.get() >= 1 ? velocity : 0, delay: was || open.get() > 0.5 ? 0 : POP_AFTER });
+      return;
+    }
+    // Down into the bar, then back into the square.
+    const up = grow.get() > 0.02;
+    animate(grow, 0, { ...UNPOP, velocity: up ? velocity : 0 });
+    animate(open, 0, { ...HOME_SPRING, velocity: up ? 0 : velocity, delay: up ? UNSLIDE_AFTER : 0 });
   };
   const expand = (fromKeyboard: boolean) => {
     if (openRef.current) return;
@@ -276,6 +358,17 @@ export function BottomBar({
     };
   }, []);
 
+  // A page chosen in the index: its tab lands on it, the page follows, then it folds.
+  const pick = (anchor: string) => {
+    if (!shownRef.current || grow.get() < READY_AT || performance.now() - openedAt.current < READY_MS) return;
+    haptic.select();
+    setPickedRow(anchor);
+    jumping.current = true;
+    onJump?.(anchor);
+    clearFoldTimer();
+    foldTimer.current = window.setTimeout(() => fold(), PICK_INDEX_MS);
+  };
+
   const go = (t: Tab, at: number) => {
     if (!readyRef.current || at - openedAt.current < READY_MS) return;
     haptic.select();
@@ -345,7 +438,12 @@ export function BottomBar({
             g.v = ((d - g.d) / Math.max(1, now - g.t)) * 1000;
             g.d = d;
             g.t = now;
-            open.set(1 - Math.min(1, d / 160));
+            if (index) {
+              // The index folds down into the bar first, then the bar into the square.
+              grow.stop();
+              grow.set(1 - Math.min(1, d / POP_PULL));
+              open.set(1 - Math.min(1, Math.max(0, d - POP_PULL) / 160));
+            } else open.set(1 - Math.min(1, d / 160));
           }}
           onPointerLeave={() => setPressed(false)}
           onPointerUp={(e) => {
@@ -355,7 +453,7 @@ export function BottomBar({
             drag.current = null;
             if (!g.on) return;
             const v = freshVelocity(g.v, g.t);
-            if (open.get() < 0.72 || v > 450) fold(-v / 160);
+            if (index ? grow.get() < 0.72 || v > 450 : open.get() < 0.72 || v > 450) fold(-v / (index ? POP_PULL : 160));
             else setOpen(true);
           }}
           onPointerCancel={(e) => {
@@ -400,6 +498,29 @@ export function BottomBar({
           >
             <span className="mono absolute left-[7px] top-[6px] text-[10px] leading-none text-paper">{folio}</span>
           </motion.button>
+
+          {/* Popped face: the index, above the tabs, at its full size from the start: the pop uncovers it. */}
+          {index ? (
+            <motion.div
+              ref={indexBox}
+              className="absolute right-0 flex flex-col"
+              style={{
+                bottom: BAR_H,
+                width: span,
+                // Never past the top of the screen, a margin under its safe area.
+                maxHeight: `calc(100lvh - var(--frame-b, var(--sab, 0px)) - var(--sat, 0px) - ${BAR_H + INSET * 3}px)`,
+                opacity: indexOpacity,
+                pointerEvents: shown ? "auto" : "none",
+              }}
+              inert={!shown}
+              onClick={(e) => {
+                const anchor = (e.target as HTMLElement).closest("[data-anchor]")?.getAttribute("data-anchor");
+                if (anchor) pick(anchor);
+              }}
+            >
+              {index({ folio, picked: pickedRow, shown })}
+            </motion.div>
+          ) : null}
 
           {/* Open face: the issue's sections. */}
           <motion.div

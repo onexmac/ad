@@ -30,8 +30,8 @@ import { PaperStill, Papers, Pic, Piece, paceOf, usePiece, usePosterWhen, useUpr
  * share a page are plates, edge to edge, each with its title on it; a
  * paper's caption covers only the lower left of its picture, so a folded
  * paper still shows its picture beside it. No picture is on two pages
- * (lib/updatr/issue.ts): the two pages that have none (the contents, the
- * briefs) are type on flat grounds.
+ * (lib/updatr/issue.ts): the page that has none (the briefs) is type on a
+ * flat ground.
  *
  * One open thing (Marcos, 6 Dec, of the papers: "I love how dynamic this ui
  * feels here. That's what I'm looking for."): on a page that holds several
@@ -57,9 +57,13 @@ import { PaperStill, Papers, Pic, Piece, paceOf, usePiece, usePosterWhen, useUpr
  *   pages of picks (Marcos, 6 Dec: "remove for you"): the reader's own and
  *   the radar's share the sheets one for one;
  * - the calendar, on the blue-grey: the dates;
- * - type on the light ground: the contents, the briefs (which close the
- *   week's news), and the back matter the shell adds (Watching, the archive,
- *   the colophon).
+ * - type on the light ground: the briefs (which close the week's news), and
+ *   the back matter the shell adds (Watching, the archive, the colophon).
+ *
+ * The index is not a page (Marcos, 7 Dec: "No index on updatr main, it lives
+ * when the user press the box"): the week in a sentence and the contents grow
+ * out of the bottom bar's square, which slides out into the bar and pops up
+ * into them (HyIndex, components/updatr/BottomBar.tsx).
  *
  * Set by the book:
  * - Sizes are the eight steps of the sheet's scale (hy-t1 … hy-t8), spaces
@@ -67,7 +71,7 @@ import { PaperStill, Papers, Pic, Piece, paceOf, usePiece, usePosterWhen, useUpr
  * - The accent marks what a page has open: the open paper or plate and its
  *   video's key, the feature's block, the count; and the app's own mark on
  *   the cover. Nothing else is red.
- * - A number is a folio (the rail's ring, the contents' tabs) or a place in a
+ * - A number is a folio (the rail's ring, the index's tabs) or a place in a
  *   run of pages (01 / 04). Plates and papers are not numbered.
  * - One caption line everywhere (Kick): CODE — Kind · when. A picture or a
  *   block that opens an article ends it with the drawn arrow; a closed thing
@@ -742,56 +746,74 @@ function Sheet({
 
 /* ---------- the week in a sentence, and the contents ---------- */
 
-function Contents({ ctx, folio, next }: { ctx: Ctx; folio: string; next: string }) {
+/**
+ * The index: the week in a sentence on the accent, over the contents, on the
+ * bottom bar's own ink. It is not a page of the issue (Marcos, 7 Dec: "No
+ * index on updatr main, it lives when the user press the box"): the bar's
+ * square slides out into the bar and pops up into it, one element, and folds
+ * back down the same way (slide and pop, components/updatr/BottomBar.tsx).
+ * Its words flap in once it is up (`shown`) and flap out as it goes. The tab
+ * of the part of the issue in view (`folio`) is filled; a tap on a row
+ * (its `data-anchor`, which the bar reads) fills its tab, the issue springs to
+ * that page and the index folds away.
+ */
+export function HyIndex({ ctx, folio, picked, shown }: { ctx: Ctx; folio: string; picked: string | null; shown: boolean }) {
   const toc = ctx.toc();
+  const lead = leadOf(ctx);
   const rows = Math.ceil(toc.length / 2);
-  // An odd count's last line runs the page's width.
+  // An odd count's last line runs the width.
   const alone = (i: number) => toc.length % 2 === 1 && i === toc.length - 1;
+  // Where the reader is: the last entry at or before the page in view.
+  const here = picked ?? toc.filter((c) => c.folio <= folio).pop()?.anchor ?? toc[0]?.anchor;
+  const say = (text: string) => (shown ? text : "");
   return (
-    <div className="flex h-full flex-col">
-      <Piece className="tone-accent hy-head pb-4">
-        <Rail n={folio} label="Status" right={`Nº${ctx.issueNo}`} />
-        <p className="hy-caps hy-t7">
+    <div className="hy-index tone-inverse flex min-h-0 flex-col">
+      <div className="tone-accent hy-index-head shrink-0">
+        <div className="hy-rail">
+          <span className="hy-wide hy-t2 shrink-0">
+            <FlapText text={say("Status")} flaps={CAPS} />
+          </span>
+          <span className="hy-line" />
+          <span className="mono shrink-0 text-ink-soft">Nº{ctx.issueNo}</span>
+        </div>
+        <p className="hy-caps hy-t6">
           {spell(ctx.items.length)} things moved across {spell(ctx.worlds)} worlds this week.
         </p>
-        <p className="hy-note mt-3">
-          {pad(ctx.own)} followed · {pad(ctx.suggested)} on the radar · next date {next}
+        {/* It breaks only between its parts. */}
+        <p className="hy-note mt-2">
+          <span className="whitespace-nowrap">{pad(ctx.own)} followed</span> · <span className="whitespace-nowrap">{pad(ctx.suggested)} on the radar</span> ·{" "}
+          <span className="whitespace-nowrap">next date {lead ? `T–${pad(lead.days)}` : "—"}</span>
         </p>
-      </Piece>
-      <div className="flex min-h-0 flex-1 flex-col pb-[var(--hy-foot)] pt-3">
-        <div className="hy-rail px-5">
-          <Piece className="shrink-0">
-            <h2 className="hy-wide hy-t2">Contents</h2>
-          </Piece>
-          <Piece as="span" draw className="hy-line" />
-          <Piece as="span" className="mono shrink-0 text-ink-soft">
-            {pad(toc.length)} pages
-          </Piece>
-        </div>
-        <ol className="grid min-h-0 flex-1 grid-cols-2 border-t border-rule-soft" style={{ gridTemplateRows: `repeat(${rows}, minmax(0, 1fr))` }}>
-          {toc.map((c, i) => (
-            <li key={c.anchor} className={`flex min-h-0 border-b border-rule-soft ${alone(i) ? "col-span-2" : i % 2 === 0 ? "border-r" : ""}`}>
-              {/* The lines stay; a row's words are a piece. */}
-              <Piece className="flex min-w-0 flex-1">
-                <motion.a
-                  href={`#${c.anchor}`}
-                  whileTap={{ scale: 0.97 }}
-                  transition={springs.snappy}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    haptic.select();
-                    ctx.go(c.anchor);
-                  }}
-                  className={`hy-row ${i % 2 ? "hy-row-in" : ""}`}
-                >
-                  <span className="hy-tab hy-num">{c.folio}</span>
-                  <span className="hy-caps hy-t5 truncate">{c.label}</span>
-                </motion.a>
-              </Piece>
-            </li>
-          ))}
-        </ol>
       </div>
+      <div className="hy-rail hy-index-rail shrink-0">
+        <span className="hy-wide hy-t2 shrink-0">
+          <FlapText text={say("Contents")} flaps={CAPS} />
+        </span>
+        <span className="hy-line" />
+        <span className="mono shrink-0 text-ink-soft">{pad(toc.length)} pages</span>
+      </div>
+      <ol className="hy-index-rows grid min-h-0 flex-1 grid-cols-2 border-t border-rule-soft" style={{ gridTemplateRows: `repeat(${rows}, minmax(0, var(--hy-index-row)))` }}>
+        {toc.map((c, i) => {
+          const on = c.anchor === here;
+          return (
+            <li key={c.anchor} className={`flex min-h-0 border-b border-rule-soft ${alone(i) ? "col-span-2" : i % 2 === 0 ? "border-r" : ""}`}>
+              <motion.button
+                type="button"
+                aria-current={on ? "page" : undefined}
+                whileTap={{ scale: 0.97 }}
+                transition={springs.snappy}
+                data-anchor={c.anchor}
+                className={`hy-row ${i % 2 ? "hy-row-in" : ""}`}
+              >
+                <span className={`hy-tab hy-num ${on ? "hy-tab-on" : ""}`}>{c.folio}</span>
+                <span className="hy-caps hy-t5 truncate">
+                  <FlapText text={say(c.label)} flaps={CAPS} />
+                </span>
+              </motion.button>
+            </li>
+          );
+        })}
+      </ol>
     </div>
   );
 }
@@ -815,6 +837,22 @@ function Dial({ days }: { days: number }) {
 }
 
 type Lead = { days: number; title: string; what: string; date: string; est: boolean; item?: Item; href?: string };
+
+/** The next date to watch. With no dated entry ahead, the soonest season on the posters leads. */
+function leadOf(ctx: Ctx): Lead | null {
+  const next = ctx.issue.next;
+  if (next) return { days: Math.max(0, daysFrom(next.when!)), title: next.title, what: whatOf(ctx, next), date: dot(next.when), est: false, item: next };
+  const soon = ctx.posters.find((n) => n.at && daysFrom(n.at.slice(0, 10)) > 0);
+  if (!soon) return null;
+  return {
+    days: daysFrom(soon.at!.slice(0, 10)),
+    title: `${ctx.byId[soon.franchise]?.name ?? soon.franchise}: ${soon.label}`,
+    what: soon.source,
+    date: dot(soon.at!.slice(0, 10)),
+    est: soon.state === "expected",
+    href: soon.url,
+  };
+}
 
 /** The next date: its count in numerals as large as the block gives them (the page's one red thing), beside its picture when it has one of its own, its dial when not. The block is a piece of the page, and so is its picture. */
 function Countdown({ ctx, lead, art }: { ctx: Ctx; lead: Lead; art: boolean }) {
@@ -1043,32 +1081,9 @@ export function hyperionPages(ctx: Ctx): Spec[] {
     });
   });
 
-  // The next date to watch. With no dated entry ahead, the soonest season on the posters leads.
+  // The next date to watch.
   const next = issue.next;
-  const soon = ctx.posters.find((n) => n.at && daysFrom(n.at.slice(0, 10)) > 0);
-  const lead: Lead | null = next
-    ? { days: Math.max(0, daysFrom(next.when!)), title: next.title, what: whatOf(ctx, next), date: dot(next.when), est: false, item: next }
-    : soon
-      ? {
-          days: daysFrom(soon.at!.slice(0, 10)),
-          title: `${byId[soon.franchise]?.name ?? soon.franchise}: ${soon.label}`,
-          what: soon.source,
-          date: dot(soon.at!.slice(0, 10)),
-          est: soon.state === "expected",
-          href: soon.url,
-        }
-      : null;
-
-  // The week in a sentence, on the accent, over the contents. The light ground
-  // is the page's own, so it bleeds across the turn as any page's does
-  // (components/updatr/Pages.tsx).
-  front.push({
-    id: "contents",
-    name: "Contents",
-    tab: "issue",
-    tone: "inverse",
-    render: (folio) => <Contents ctx={ctx} folio={folio} next={lead ? `T–${pad(lead.days)}` : "—"} />,
-  });
+  const lead = leadOf(ctx);
 
   // The feature: its picture down to two blocks that abut, its title on the
   // accent beside the arrow. The blocks open it; a video's key stands on them.
