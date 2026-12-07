@@ -738,6 +738,15 @@ export function Piece({
 
 /** Unfolding: a visible settle, a touch past and back. A sheet of plates reflows on it too. */
 export const UNFOLD = { type: "spring", stiffness: 210, damping: 24, mass: 0.9 } as const;
+/**
+ * Upr's last move, the page growing into its default view: about twice as
+ * long as a tap's unfolding, and smooth, with no pass beyond (Marcos, 7 Dec:
+ * "the growth to default view a tad slower, smoother").
+ */
+export const SETTLE = { type: "spring", stiffness: 70, damping: 16, mass: 1 } as const;
+/** How a pick moves: on a tap, at upr's end, or not at all (its page is off the screen). */
+export type Pace = "tap" | "upr" | "now";
+export const paceOf = (pace: Pace) => (pace === "now" ? { duration: 0 } : pace === "upr" ? SETTLE : UNFOLD);
 
 export type Paper = {
   key: string;
@@ -784,13 +793,13 @@ export function Papers({
 }) {
   const home = Math.min(first, Math.max(0, papers.length - 1));
   const [open, setOpen] = useState(home);
-  // A pick made while its page is off the screen takes no time.
-  const [instant, setInstant] = useState(false);
+  // How the last pick moves: upr's own is slower, and one made while its page is off the screen takes no time.
+  const [pace, setPace] = useState<Pace>("tap");
   useUpr(
     papers.length,
     open,
     (i, now) => {
-      setInstant(now);
+      setPace(now ? "now" : "upr");
       setOpen(i);
       onOpen?.(i);
     },
@@ -807,7 +816,7 @@ export function Papers({
       {papers.map((p, i) => {
         const on = i === open;
         return (
-          <PaperBox key={p.key} on={on} instant={instant} band={band} piece={pieces} className={typeof paperClass === "function" ? paperClass(on, i) : paperClass}>
+          <PaperBox key={p.key} on={on} pace={pace} band={band} piece={pieces} className={typeof paperClass === "function" ? paperClass(on, i) : paperClass}>
             {p.render(on)}
             {on ? null : (
               <button
@@ -816,7 +825,7 @@ export function Papers({
                 aria-label={`Open ${p.name}`}
                 onClick={() => {
                   haptic.select();
-                  setInstant(false);
+                  setPace("tap");
                   setOpen(i);
                   onOpen?.(i);
                 }}
@@ -833,14 +842,14 @@ export function Papers({
 /** One paper's box: its height is its share of the stack, on the spring; `piece`: it is a piece of its page too. */
 function PaperBox({
   on,
-  instant,
+  pace,
   band,
   piece,
   className,
   children,
 }: {
   on: boolean;
-  instant: boolean;
+  pace: Pace;
   band: number;
   piece: boolean;
   className: string;
@@ -854,7 +863,7 @@ function PaperBox({
       role="listitem"
       initial={false}
       animate={{ flexGrow: on ? 1 : 0 }}
-      transition={instant ? { duration: 0 } : UNFOLD}
+      transition={paceOf(pace)}
       data-open={on}
       data-piece={piece ? "" : undefined}
       className={`relative min-h-0 shrink-0 overflow-hidden ${className}`}

@@ -13,7 +13,7 @@ import { PlayGlyph } from "../Detail";
 import { PressLike } from "../PressLike";
 import { useFrame } from "../Frame";
 import { FlapText } from "@/components/noticss/b/Flap";
-import { PaperStill, Papers, Pic, Piece, UNFOLD, usePiece, usePosterWhen, useUpr, whenLabel, type Ctx, type Spec } from "./kit";
+import { PaperStill, Papers, Pic, Piece, paceOf, usePiece, usePosterWhen, useUpr, whenLabel, type Ctx, type Pace, type Spec } from "./kit";
 
 /*
  * eva01 · hyperion: noir's voice on the technical sheet's furniture, with the
@@ -695,23 +695,24 @@ function Sheet({
   const rows = useMotionTemplate`minmax(0, ${row}fr) minmax(0, ${rowRest}fr)`;
   const twoCols = n >= 3 || (n === 2 && columns);
   const twoRows = n >= 3 || (n === 2 && !columns);
-  const select = (i: number, now = false) => {
+  const select = (i: number, pace: Pace) => {
     setOpen(i);
     onOpen?.(i);
     const to = tracksOf(n, columns, i);
-    if (calm || now) {
+    if (calm || pace === "now") {
       col.jump(to.col);
       row.jump(to.row);
       return;
     }
-    animate(col, to.col, UNFOLD);
-    animate(row, to.row, UNFOLD);
+    animate(col, to.col, paceOf(pace));
+    animate(row, to.row, paceOf(pace));
   };
   const forward = (i: number) => {
     haptic.select();
-    select(i);
+    select(i, "tap");
   };
-  useUpr(n, open, select);
+  // Upr's end grows the sheet into its default view on its own, slower spring.
+  useUpr(n, open, (i, now) => select(i, now ? "now" : "upr"));
   return (
     <motion.div
       className="hy-sheet"
