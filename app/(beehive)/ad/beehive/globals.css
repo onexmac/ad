@@ -4,7 +4,7 @@
    Every colour is a token here; the studio's own (the cove, the light) live in lib/beehive/studio.js. */
 :root{
   --ground:#55585c; --ink:#0b0c0d; --white:#eef0f2; --white-2:rgba(238,240,242,.62); --hair:rgba(238,240,242,.46);
-  --acc:#add010; --on-acc:#0b0c0d; --ad-dark:#2c3a06; --plate:#3d4044;
+  --acc:#add010; --on-acc:#0b0c0d; --ad-dark:#91ab25; --plate:#3d4044;
   --f-sans:"Archivo","Archivo Variable",system-ui,-apple-system,sans-serif;
   --f-mono:"JetBrains Mono","JetBrains Mono Variable",ui-monospace,Menlo,monospace;
   --r-stage:20px; --pad:20px;
@@ -55,7 +55,7 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 .bh-state{position:absolute;left:16px;top:14px;font:400 10px/1.45 var(--f-mono);color:var(--white-2);letter-spacing:.06em;pointer-events:none}
 .bh-msg{position:absolute;inset:0;display:grid;place-items:center;font:400 12px/1.4 var(--f-mono);color:var(--white-2);text-align:center;padding:20px}
 /* the keys sit 12 px in from the stage's corners: a pill and a circle, both rounder than harmonics asks (20 − 12 = 8) */
-/* the assemble key: an AD green circle, its icon in Adelante's dark green (the engraving's paint): a hollow square
+/* the assemble key: an AD green circle, its icon in Adelante's second green, #91AB25 (the logo's darker one, also the engraving's paint): a hollow square
    while exploded, four dots once assembled, morphing with the parts (lib/beehive/app.js, morph) */
 .bh-go{position:absolute;left:12px;bottom:12px;width:44px;height:44px;border-radius:50%;background:var(--acc);color:var(--ad-dark);display:grid;place-items:center;transition:transform .3s var(--spr-soft)}
 .bh-go svg{width:26px;height:26px;overflow:visible}
