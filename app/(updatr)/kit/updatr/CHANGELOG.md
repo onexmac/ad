@@ -31,6 +31,24 @@ The bugs Marcos reported come first in the version that fixed them: his words, t
 
 Still open: none reported.
 
+## 1.6.6 · 2026-12-07 06:06
+
+**Claude:** The build gets a beat to itself: a page's pieces land, and a moment later the move to its default view joins them.
+
+Asked by Marcos, 7 Dec 05:55: "A tad less overlap"
+
+- The hand-off (last thing selected to first) still starts once the page is 90% in and every piece is in view, then waits a beat of 160 ms. On a swipe to Latest it starts about 0.9 s into the swipe (0.68 s in 1.6.5, 1.05 s in 1.6.4); on Trailers, at about 1.0 s.
+- Shipped in one push with 1.6.5. ([#437](https://github.com/onexmac/ad/pull/437))
+
+## 1.6.5 · 2026-12-07 06:06
+
+**Claude:** No more waiting for a page to settle: the move to its default view starts while the pieces are still popping in and the ring is still rolling.
+
+Asked by Marcos, 6 Dec 22:42: "I still full like I have to wait for the default position to happen, overlap that animation with upr"
+
+- The hand-off used to wait for every piece to be 90% of the way in, the rail's ring 60% of the way home, and the page fully landed. It now starts once the page is 90% in and every piece is in view (past its fade), the ring having set off: on a swipe to Latest at about 0.68 s instead of 1.05 s, as the page lands. 1.6.6 gave a beat back.
+- Shipped in one push with 1.6.6. ([#437](https://github.com/onexmac/ad/pull/437))
+
 ## 1.6.4 · 2026-12-06 22:14
 
 **Claude:** Updatr finally knows how old it is: the version sits at the foot of the colophon, and a tap opens every change since 0.1.0, with what was asked one more tap away.
