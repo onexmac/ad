@@ -312,6 +312,87 @@ function PlayKey({ ctx, item, k, variant, shown = true, className = "" }: { ctx:
   );
 }
 
+/**
+ * The spotlight's block. It builds under the rail with the rest of the page,
+ * then, the page whole, travels to the lower left on upr's settle, so the
+ * picture's upper part, where its subject usually is, shows (Marcos, 7 Dec:
+ * "Text here should start there on the transition and then go to the bottom
+ * left, usually content makes more sense to have the upper part visible").
+ * At the foot it sits in the frame's corner, whose curve clips it. Off the
+ * screen it goes back up with no move, ready for the next arrival. A video's
+ * key, under it at the top, slips behind it on the way down and stands on it
+ * at the foot.
+ */
+function SpotBlock({ ctx, item, k }: { ctx: Ctx; item: Item; k: string }) {
+  const calm = useReducedMotion();
+  // Upr's picks: 0 at the foot (the page's default view), 1 under the rail (where it builds).
+  const [at, setAt] = useState(0);
+  const foot = useMotionValue(1);
+  const lift = useRef<HTMLDivElement>(null);
+  const block = useRef<HTMLButtonElement>(null);
+  const key = useRef<HTMLDivElement>(null);
+  const drop = useMotionValue(0);
+  const tall = useMotionValue(0);
+  const keyTall = useMotionValue(0);
+  useLayoutEffect(() => {
+    const piece = lift.current?.parentElement;
+    const page = piece?.offsetParent;
+    const box = block.current;
+    if (!piece || !(page instanceof HTMLElement) || !box) return;
+    // Layout sizes, unrounded and untouched by the piece's own rise.
+    const size = (el: Element, of: "height" | "top") => parseFloat(getComputedStyle(el)[of]) || 0;
+    const measure = () => {
+      const h = size(box, "height");
+      tall.set(h);
+      keyTall.set(key.current ? size(key.current, "height") : 0);
+      drop.set(Math.max(0, size(page, "height") - size(piece, "top") - h));
+    };
+    measure();
+    const watch = new ResizeObserver(measure);
+    watch.observe(page);
+    watch.observe(box);
+    return () => watch.disconnect();
+  }, [drop, tall, keyTall]);
+  const y = useTransform(() => foot.get() * drop.get());
+  const keyY = useTransform(() => tall.get() - (tall.get() + keyTall.get()) * foot.get());
+  const move = (i: number, pace: Pace) => {
+    setAt(i);
+    const to = i === 0 ? 1 : 0;
+    if (calm || pace === "now") {
+      foot.jump(to);
+      return;
+    }
+    animate(foot, to, paceOf(pace));
+  };
+  useUpr(2, at, (i, now) => move(i, now ? "now" : "upr"));
+  return (
+    <motion.div ref={lift} className="relative" style={{ y }}>
+      {item.video ? (
+        <motion.div ref={key} className="absolute left-0 top-0" style={{ y: keyY }}>
+          <PlayKey ctx={ctx} item={item} k={k} />
+        </motion.div>
+      ) : null}
+      <motion.button
+        ref={block}
+        type="button"
+        whileTap={{ scale: 0.98 }}
+        transition={springs.snappy}
+        onClick={() => {
+          haptic.select();
+          ctx.open(item, k);
+        }}
+        className="tone-inverse hy-bite-block pointer-events-auto relative text-left"
+      >
+        <Kick what={whatOf(ctx, item)} when={whenOf(item)} className="text-ink-soft" />
+        <span className={`hy-caps mt-2 ${fit(item.title, 44, "hy-t7", "hy-t6")} ${CLAMP[6]}`}>{item.title}</span>
+        <span className="mono mt-3 flex items-center gap-1 text-accent">
+          Read <Arrow dir="downRight" />
+        </span>
+      </motion.button>
+    </motion.div>
+  );
+}
+
 /** A title's size for its place: the larger step while the title is short enough for it, the smaller past `at` characters. */
 const fit = (title: string, at: number, large: string, small: string) => (title.length > at ? small : large);
 
@@ -1172,7 +1253,8 @@ export function hyperionPages(ctx: Ctx): Spec[] {
   }
 
   // The spotlight: its picture is the page; its title is on a light block that
-  // bites into the left edge under the rail and opens it (a video's key under it).
+  // bites into the left edge under the rail as the page builds, then settles
+  // at the lower left (SpotBlock), and opens it.
   if (issue.spotlight) {
     const sp = issue.spotlight;
     const k = `h-spot-${sp.id}`;
@@ -1193,23 +1275,7 @@ export function hyperionPages(ctx: Ctx): Spec[] {
               <Rail n={folio} label="Spotlight" on />
             </div>
             <Piece className="hy-bite">
-              <motion.button
-                type="button"
-                whileTap={{ scale: 0.98 }}
-                transition={springs.snappy}
-                onClick={() => {
-                  haptic.select();
-                  ctx.open(sp, k);
-                }}
-                className="tone-inverse hy-bite-block pointer-events-auto text-left"
-              >
-                <Kick what={whatOf(ctx, sp)} when={whenOf(sp)} className="text-ink-soft" />
-                <span className={`hy-caps mt-2 ${fit(sp.title, 44, "hy-t7", "hy-t6")} ${CLAMP[6]}`}>{sp.title}</span>
-                <span className="mono mt-3 flex items-center gap-1 text-accent">
-                  Read <Arrow dir="downRight" />
-                </span>
-              </motion.button>
-              {sp.video ? <PlayKey ctx={ctx} item={sp} k={k} /> : null}
+              <SpotBlock ctx={ctx} item={sp} k={k} />
             </Piece>
           </div>
         </div>
