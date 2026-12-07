@@ -29,7 +29,59 @@ The bugs Marcos reported come first in the version that fixed them: his words, t
 - **1.4.5** A page's pieces rise into place, growing out of a fade with a pop; nothing comes in from the side.
 - **1.6.3** A panel that springs past its size shows its top section's colour in the pass, never its ground.
 
-Still open: none reported.
+Still open:
+
+- **The cover's icon.** Marcos, 7 Dec 07:54, on the cover: "I have no idea what are you making bigger l. But this is what I mean." 1.6.7 made the red mark bigger; which icon he means is not yet named (his note sits on the cover's clip, which covers the whole page).
+
+## 1.7.8 · 2026-12-07 08:24
+
+**Claude:** Seven stories in ten are new now, and they come only from the six sources you picked: IGN, Xbox, Nintendo, PlayStation, GameTrailers and Indie Games Hub.
+
+Asked by Marcos, 7 Dec 08:04: "May be like 30 (the watched games):70 new content (only form the selected sources"
+
+- The issue is 30:70, the games followed to new content (it was 50:50). The two are braided in those shares through the week's sheets: one followed, then two or three new, and so on.
+- The research asks for 16 to 28 new stories (it was 8 to 14), only from the six channels' sites and YouTube channels, now listed with their sites in `data/updatr/channels.json`. The daily run drops a new story from anywhere else. This week only 3 of 22 came from those six: the next run drops the rest and fills from them.
+- The week keeps up to 40 new stories (it was 28).
+- Shipped in one push with 1.6.7 to 1.7.5. ([#438](https://github.com/onexmac/ad/pull/438))
+
+## 1.7.5 · 2026-12-07 08:24
+
+**Claude:** Updatr now notices what you open and how much of it you take in, and learns from it, at a little under what a like is worth.
+
+Asked by Marcos, 7 Dec 08:04: "Let's add telemetry. Of course liking or dislike series more weight. But also factor which articles I open. And (even less weight) how much time I spend on them. May be like 30 (the watched games):70 new content (only form the selected sources at 30 likes and dislikes: 20 and : 20 at whole much time per article (be smart time is percentages of time, because otherwise a long video will carry a ton of weight)."
+
+- Opening a story is logged at once, once per story. When it closes, so is the share of it taken in: the time it was in front of you (the app in view, its video not playing) over the time its words take to read, with a look at the picture; or, of its video, the share played by the player's own clock, where a jump ahead is not watching. Whichever is more counts, and the best share a story ever got stands. Never seconds: a long video weighs no more than a short post.
+- Weighed 30 : 20 : 20: a like or a turn-down counts 1, an opening 2/3, the share taken in 2/3 for the whole story. Most stories are half read, so time weighs less than an opening.
+- It goes into the same log as the likes, shared between devices, and the daily research reads it: the stories opened, the most taken in first, each with its share, with the weights. The old fixed twenty seconds of reading is no longer logged.
+- Shipped in one push with 1.6.7 to 1.7.8. ([#438](https://github.com/onexmac/ad/pull/438))
+
+## 1.7.0 · 2026-12-07 08:24
+
+**Claude:** The Feature moved to the back of the issue: the last page before Watching, the archive and the colophon.
+
+Asked by Marcos, 7 Dec 07:57: "Put the feature section at the bottom of the issue"
+
+- It was the third page, after the cover and Next up. The contents in the menu box follow the new order.
+- Shipped in one push with 1.6.7 to 1.7.8. ([#438](https://github.com/onexmac/ad/pull/438))
+
+## 1.6.9 · 2026-12-07 08:24
+
+**Claude:** The menu box's X got bold and learned to spin, and the bar's keys now have short lines between them.
+
+Asked by Marcos, 7 Dec 06:09: "On The menu box. The x ought to be bigger like the arrow of the icon and spin grow while the rest of the ui is happening, add some line separators ( not end to end)"
+
+- The X is drawn as the app icon draws its arrow: the same stroke and square ends, taking the same share of its key as the arrow takes of the icon (about 25 px, from 14). It comes in a small plus and turns into the X while the box pops open, a touch past and back; folding, the other way.
+- Short lines between the bar's keys, 24 px, centred, never the bar's height; none beside the lit key, and the one before the X grows in with it.
+- Shipped in one push with 1.6.7 to 1.7.8. ([#438](https://github.com/onexmac/ad/pull/438))
+
+## 1.6.7 · 2026-12-07 08:24
+
+**Claude:** The red mark on the cover is bigger: 72 px, up from 44.
+
+Asked by Marcos, 7 Dec 06:09: "On cover, the icon has to be bigger."
+
+- The app's mark under the cover's rail, at its right, is one and a half times the rail's label. Which icon Marcos meant is still open (above).
+- Shipped in one push with 1.6.9 to 1.7.8. ([#438](https://github.com/onexmac/ad/pull/438))
 
 ## 1.6.6 · 2026-12-07 06:06
 
