@@ -331,6 +331,40 @@ html:has(.axis-loader:not(.out)), html:has(.axis-loader:not(.out)) body { backgr
 .axis .news .rel h3 { margin-bottom: 10px; }
 .axis .news .rel h3 .v { flex: none; color: var(--log-input); }
 .axis .news .rel p { margin: 0; }
+/* What's New in Candy Cane (4.3.8; Marcos, 7 Dec: "Can we use the candy cane interface for the what's new this time.
+   Since we are giving away two new cubes"): while the newest thing on it asks for it (news.js, look), the card wears
+   Rush's Candy Cane five (rush.css's tokens). A frame of fat red and white stripes on the slant, the rings' own tile
+   (scene.js, caneTile), stepped a pixel along every tenth of a second so it goes round as a barber's pole does; inside
+   it the dark of the candy, the title in Rush's letters in peppermint (FELIZ / NAVIDAD, centred, a word a line), each big thing's name on a red bar, and the
+   line where the list is cut, over OK, in the same stripes. The frame's inner curve is its outer one drawn in by its
+   width (the mask's content box), so nothing inside sits on a corner of its own. (.log.news-candy: over the Mac
+   look's sheet, title bar and keys, whose rules come later.) */
+.axis .log.news-candy { --news-ring: 12px; background: var(--rush-candy-ink); color: var(--rush-candy-w); }
+.axis .log.news-candy::before {
+  content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; border-radius: inherit; padding: var(--news-ring);
+  background: var(--news-cane, none) 0 0 / 32px 32px repeat, var(--rush-candy);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: news-cane 0.8s steps(8, end) infinite;
+}
+.axis .log.news-candy .log-scroll { padding: calc(28px + var(--news-ring)) calc(18px + var(--news-ring)) 12px; }
+.axis .log.news-candy .news-head { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 2px 0 22px; }
+.axis .log.news-candy .news-w {
+  --rush-b1: var(--rush-candy-1); --rush-b2: var(--rush-candy-2); --rush-b3: var(--rush-candy-3); --rush-b4: var(--rush-candy-4); --rush-sd: var(--rush-candy-side);
+}
+.axis .log.news-candy .news-lede { color: var(--rush-candy-2); }
+.axis .log.news-candy .news-sub { margin: -6px 0 22px; text-align: center; }   /* the title's own line, centred under it */
+.axis .log.news-candy .rel { border-top-color: color-mix(in srgb, var(--rush-candy-2) 40%, transparent); }
+.axis .log.news-candy .rel h3 .num { background: var(--rush-candy); color: var(--rush-candy-w); }
+.axis .log.news-candy .rel h3 .v { color: var(--rush-candy-2); }
+.axis .log.news-candy .log-foot { position: relative; margin: 0 calc(18px + var(--news-ring)); padding-top: 8px; border-top: 0; }
+.axis .log.news-candy .log-foot::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 8px; background: var(--news-cane, none) 0 0 / 32px 32px repeat, var(--rush-candy); animation: news-cane 0.8s steps(8, end) infinite reverse; }
+.axis .log.news-candy .log-close { margin-bottom: calc(18px + var(--news-ring)); border: 2px solid var(--rush-candy-w); border-radius: 0; background: var(--rush-candy); box-shadow: 0 3px 0 var(--rush-candy-side); }
+.axis .log.news-candy .log-close canvas { filter: brightness(0) invert(1); }
+.axis .log.news-candy .log-close:active { background: var(--rush-candy-w); border-color: var(--rush-candy-w); }
+.axis .log.news-candy .log-close:active canvas { filter: brightness(0); }
+@keyframes news-cane { 0% { background-position: 0 0, 0 0; } 100% { background-position: 32px 0, 0 0; } }
+@media (prefers-reduced-motion: reduce) { .axis .log.news-candy::before, .axis .log.news-candy .log-foot::before, .axis .log.news-candy .news-w :is(.rush-sp, .rush-t) { animation: none; } }
 .axis .log-foot { flex: none; display: flex; justify-content: center; margin: 0 18px; border-top: 2px solid var(--key-line); }
 .axis .log-close {
   margin: 10px 0 18px; padding: 12px 20px;
