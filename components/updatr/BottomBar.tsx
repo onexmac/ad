@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { AnimatePresence, animate, motion, useMotionValue, useScroll, useTransform } from "motion/react";
+import { AnimatePresence, animate, motion, useMotionTemplate, useMotionValue, useScroll, useTransform } from "motion/react";
 import { springs } from "@/lib/histok/springs";
 import { haptic } from "@/lib/histok/haptic";
 import { freshVelocity, lerp } from "@/lib/updatr/flight";
@@ -64,6 +64,13 @@ const POP_PULL = 220;
 const SHOWN_AT = 0.5;
 /** Choosing a page in the index: time for its tab to land before folding. */
 const PICK_INDEX_MS = 320;
+/**
+ * The close key: at the bar's right end, where the square was, it grows in
+ * with the pop (as the bar lands, where there is no index) and pushes the
+ * tabs over (Marcos, 7 Dec: "where archive is there should soon grow an x
+ * button to close it down"). It is as wide as the bar's keys are tall.
+ */
+const KEY = BAR_H - 10;
 
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 
@@ -71,8 +78,8 @@ const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
  * Home: a square in the bottom-right corner whose ink grows from the corner as
  * you read, from a small block at the cover to a full square at the colophon,
  * with the page you are on in its top-left. Tap it and the ink keeps growing:
- * the square opens into the home bar (the issue's sections, the active one
- * naming where you are). Choosing a section, tapping elsewhere (that tap only
+ * the square opens into the home bar (Top, Watch and Archive, the active one
+ * naming where you are, and a key that closes it where the square was). Choosing a section, tapping elsewhere (that tap only
  * dismisses), scrolling, Escape, or a pull down or right on the bar folds it
  * back into the square. One spring value (open, 0..1) drives the whole morph,
  * so a finger can hold it anywhere in between. It steps aside while an article
@@ -380,6 +387,13 @@ export function BottomBar({
     foldTimer.current = window.setTimeout(() => fold(), PICK_FOLD_MS);
   };
   const current = picked ?? active;
+  const closeIn = useTransform(() => (index ? Math.max(0, grow.get()) : clamp01((open.get() - 0.6) / 0.4)));
+  const closeW = useTransform(() => KEY * Math.min(1.1, closeIn.get()));
+  const closeShown = useTransform(() => clamp01(closeIn.get()));
+  const columns = useMotionTemplate`repeat(${tabs.length}, minmax(0, 1fr)) ${closeW}px`;
+  // The keys sit 5 px inside the open bar's rounded corners; the last tab's lower right is drawn from the corner across the close key too.
+  const edge = frame ? harmonics(CORNER, 5, 0) : 0;
+  const lastCorner = useTransform(() => (frame ? `${harmonics(CORNER, 5 + closeW.get(), 0)}px ${edge}px` : "0px"));
 
   return (
     // Only the square itself is fixed: iOS Safari tints its toolbar from
@@ -533,11 +547,9 @@ export function BottomBar({
               className="absolute inset-x-0 top-0 h-[2px] origin-left bg-accent"
               style={{ scaleX: scrollYProgress }}
             />
-            <div className="grid h-full p-[5px]" style={{ gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))` }}>
+            <motion.div className="grid h-full p-[5px]" style={{ gridTemplateColumns: columns }}>
               {tabs.map((t, i) => {
                 const on = t.id === current;
-                // The first and last keys sit 5 px inside the open bar's rounded corners.
-                const edge = frame ? harmonics(CORNER, 5, 0) : 0;
                 return (
                   <motion.button
                     key={t.id}
@@ -557,7 +569,7 @@ export function BottomBar({
                         layoutId="updatr-tab"
                         transition={springs.snappy}
                         className="pointer-events-none absolute inset-0 bg-paper"
-                        style={{ borderBottomLeftRadius: i === 0 ? edge : 0, borderBottomRightRadius: i === tabs.length - 1 ? edge : 0 }}
+                        style={{ borderBottomLeftRadius: i === 0 ? edge : 0, borderBottomRightRadius: i === tabs.length - 1 ? lastCorner : 0 }}
                       />
                     ) : null}
                     <span className={`mono relative ${on ? "text-ink" : "text-paper/60"}`}>{t.label}</span>
@@ -580,7 +592,25 @@ export function BottomBar({
                   </motion.button>
                 );
               })}
-            </div>
+              <motion.button
+                type="button"
+                aria-label="Close"
+                whileTap={{ scale: 0.92 }}
+                transition={springs.snappy}
+                onClick={() => {
+                  haptic.select();
+                  fold();
+                }}
+                className="relative flex min-w-0 flex-col items-center justify-center gap-[3px] overflow-hidden"
+                style={{ WebkitTapHighlightColor: "transparent" }}
+              >
+                {/* Level with the tabs' names: the same empty line under it as theirs. */}
+                <motion.svg width="14" height="14" viewBox="0 0 14 14" aria-hidden className="block" style={{ scale: closeShown, opacity: closeShown }}>
+                  <path d="M1.5 1.5 12.5 12.5M12.5 1.5 1.5 12.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
+                </motion.svg>
+                <span aria-hidden className="block h-[11px]" />
+              </motion.button>
+            </motion.div>
           </motion.div>
         </motion.div>
     </nav>

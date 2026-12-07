@@ -40,10 +40,10 @@ import { useSyncLifecycle } from "@/lib/updatr/sync";
 /* ---------- navigation ---------- */
 
 /** Four tabs; each owns a run of sections, in page order. */
+// The bar's keys (Marcos, 7 Dec: "top (takes you to the top), watch (currently
+// watching list ...), archive"); every page of the issue is in its index.
 const TABS: Tab[] = [
-  { id: "issue", label: "Issue", anchor: "top" },
-  { id: "latest", label: "Latest", anchor: "latest" },
-  { id: "dates", label: "Dates", anchor: "countdown" },
+  { id: "issue", label: "Top", anchor: "top" },
   { id: "watch", label: "Watch", anchor: "watching" },
   { id: "archive", label: "Archive", anchor: "archive" },
 ];
@@ -1451,7 +1451,8 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
 
         <BottomBar
           tabs={TABS}
-          active={where.tab}
+          // A page of the issue lights Top, under which it names itself.
+          active={TABS.some((t) => t.id === where.tab) ? where.tab : "issue"}
           section={where.section}
           folio={where.folio}
           hidden={!!opened || fetching || calendar}
