@@ -92,7 +92,7 @@
         },
         {
           "slug": "beehive",
-          "name": "Beehive",
+          "name": "Autobod",
           "description": "Los dispositivos que diseña Adelante, en 3D: Bee1, para armar y desarmar, con su boceto original",
           "code": "app/(beehive)/ad/beehive"
         },

@@ -1,6 +1,6 @@
-# Beehive changelog
+# Autobod changelog
 
-Beehive shows the devices Adelante designs, in 3D, as spec sheets: assemble them, explode them, turn them, and open the sketch each one came from. It lives at https://magi0s.vercel.app/ad/beehive.
+Autobod (Beehive until 0.1.2) shows the devices Adelante designs, in 3D, as spec sheets: assemble them, explode them, turn them, and open the sketch each one came from. It lives at https://magi0s.vercel.app/ad/beehive.
 
 Versions: +0.0.1 a small change, +0.0.2 or +0.0.3 a bigger one, +0.0.5 a big one, +0.1.0 one too big for that, +0.5.0 only something massive. The second and third numbers roll over like an odometer (0.1.9, then 0.2.0). The whole system: `docs/changelog.md`.
 
@@ -11,6 +11,14 @@ Versions: +0.0.1 a small change, +0.0.2 or +0.0.3 a bigger one, +0.0.5 a big one
 - **0.1.0** A correction to a motion goes both ways: the explosion and the assembly share their speed and ease.
 
 Open: none.
+
+## 0.1.2 · 2026-12-07 17:18
+
+**Claude:** New name on the door: Beehive is now Autobod. Same machines, same bench, same screws.
+
+Asked by Marcos, 7 Dec: "Change the title from beehive to autobod"
+
+- The title reads Autobod: the big title, the config block (`/* AUTOBOD */`), the browser tab, the home-screen name and the portal's list. The address stays /ad/beehive. ([#446](https://github.com/onexmac/ad/pull/446))
 
 ## 0.1.1 · 2026-12-07 17:08
 
