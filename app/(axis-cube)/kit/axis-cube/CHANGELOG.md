@@ -106,10 +106,22 @@ The bugs Marcos reported come first in the version that fixed them: his words, t
 - **3.3.7** When a piece of a function moves out to be shared, search the function for every name that went with it, and before shipping open every screen that uses the file, not only the new one.
 - **3.3.9** What a player set is never kept only where the browser may empty it: a phone clears a site's own storage after a week away. Keep a second copy the server sets. And a kept setting's name never changes: a new scale converts the old values.
 - **4.0.1** Whatever a thing drives (a mix, a lock on the touches) ends when it leaves play: put down, swapped or taken away, it lets go of everything it held.
+- **4.2.0** Judge a goal by the pieces it needs home, not by which faces share pieces: two opposite faces need both outer layers, most of a small cube.
 
 Open:
 
 - Lines over the room. Marcos, 24 Nov 00:24: "There's like a set of lines overlaying the room." Not found yet: it needs a screenshot.
+
+## 4.2.0 · 2026-12-07 13:31
+
+**Claude:** Every Rush stage that keeps two faces now keeps two that touch. Opposite faces looked like the gentle option on paper. On the cube, they meant building most of it. Paper has been demoted.
+
+Reported by Marcos, 7 Dec: "The two faces on rush mode has to be next to each other, if they are opposites you are almost force to almost make the whole cube. On all the ones that have two faces"
+
+- **The cause.** Rush's plain TWO FACES stages kept an opposite pair in the first loop and a touching pair only from the second loop on. That was chosen as the easier form, because opposite faces share no piece. But every piece of both outer layers has to be in place for them, and on a 2×2 that is the whole cube. Two faces that touch are one corner block, built out from the edge they share.
+- **Now.** Every stage that keeps two faces keeps a touching pair, in every loop: TWO FACES, Beat Beat and Candy Cane. Any of the 12 touching pairs can come up. Candy Cane's three faces were already round a corner and stay that way. A run kept from before brings back the faces it had.
+- **Don't** call a goal easy because its faces share no pieces. Count the pieces it needs in place.
+- **Tested** on the rules: 10,600 stages drawn across three loops, none with opposite faces, and every touching pair and corner came up. In a browser (eva01), a run through all 25 stages: each of the 15 with two or three faces kept faces that touch, Beat Beat and Candy Cane included. No errors. ([#443](https://github.com/onexmac/ad/pull/443))
 
 ## 4.1.9 · 2026-12-07 09:20
 
