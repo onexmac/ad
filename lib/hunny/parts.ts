@@ -18,7 +18,7 @@ import type { Pop } from "./popular.ts";
 /** Where an edition's two parts are fetched from. */
 export type Parts = { head: string; rest: string };
 /** A book in the catalogue: the page's own list of the shelf, in the shelf's order. */
-export type ShelfBook = { id: string; eds: Partial<Record<Lang, Parts>> };
+export type ShelfBook = { id: string; eds: Partial<Record<Lang, Parts>>; start?: true };
 /** An edition's head. `book` is the edition with only its first pages' words: every later unit is `late`, and says
  *  what drawings it has. `stamps`: the versions of the book's drawings, by name (load.ts, `pictureStamps`); none
  *  where the drawings' addresses carry no version. `pop`: the popular passages of the first pages. */

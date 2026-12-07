@@ -24,8 +24,9 @@ export type Unit = {
   lead?: number;
 };
 /** A book's binding: the name of its cloth and of its foil (the reader's stylesheet has the colours, and tunes the
- *  reader's accent to the cloth), and the drawing stamped on it, if it has one. */
-export type Cover = { cloth: string; foil: string; art?: { src: string; w: number; h: number } };
+ *  reader's accent to the cloth), the drawing stamped on it, if it has one, and the name stamped on it where that is
+ *  shorter than the one on the title page (The Book of Hunny: "M. Navarro" outside, Marcos Navarro Jiménez inside). */
+export type Cover = { cloth: string; foil: string; author?: string; art?: { src: string; w: number; h: number } };
 /** A dedication page: who it is to, and its lines. */
 export type Dedication = { to: string; lines: string[] };
 /** One edition of a book: the book in one language. `order` is its place on the shelf. `publisher`, `place` and
@@ -35,6 +36,8 @@ export type Book = {
   id: string;
   lang: Lang;
   order: number;
+  /** It starts on a new reader's My bookshelf (book.json `start`). */
+  start?: true;
   title: string;
   subtitle: string;
   author: string;

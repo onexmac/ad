@@ -17,6 +17,7 @@ Every push to Vercel that changes the app gets an entry here. The first push was
 | 2.0.0 | a milestone: eight cubes |
 | 2.5.0 | a version Marcos named: Cube OS |
 | 3.0.0 | a version Marcos named: the remix's show and How to Play |
+| 4.0.0 | a version Marcos named: Rush Mode |
 
 The second and third numbers are single digits and roll over like an odometer: 1.0.9 and a small change make 1.1.0, and 1.0.8 and a bigger one (+0.0.3) make 1.1.1. Only the first number can go past 9 (10.0.0). The versions before 1.0.0 were numbered before this was set, and go past 9; they are kept as they shipped.
 
@@ -108,6 +109,39 @@ The bugs Marcos reported come first in the version that fixed them: his words, t
 Open:
 
 - Lines over the room. Marcos, 24 Nov 00:24: "There's like a set of lines overlaying the room." Not found yet: it needs a screenshot.
+
+## 4.0.0 · 2026-12-06 18:30
+
+**Claude:** Remember the beat-up cube on the floor that wouldn't talk? It talks now, mostly in capital letters. Pick it up for Rush Mode: sixty seconds, a ladder of worn cubes, and an announcer who is very excited about all of it. No coins required.
+
+Asked by Marcos, 6 Dec: "Hasshin rush mode! 4.0". Rush Mode, built and played in eva01 and eva02 since 3 Dec, comes to the app as the version he named.
+
+- **Where it is.** The worn cube on the rug, between the Discman and the calculator, is no longer a teaser that only jiggles (3.4.9). It looks as it does in eva01. It sits in a light of its own from over the ottoman, cut by the seat's shadow. Its stickers are bleached but for a few yellows, and every few seconds a shine crosses it and now and then it hops. Pick it up and RUSH MODE comes up with START, the best run so far, and the ICM's chip tune.
+- **The game.** 60 seconds on the clock. Each stage is a worn cube that has lost the stickers of every face but a few. You make the faces it still has, or finish its last face.
+  - Make it and the next stage comes, with +20 s paid into the clock as it starts.
+  - There's no passing a stage. The clock has no cap and runs only while a stage is being played: while the next cube mixes itself and its goal is called, it waits.
+  - HURRY UP at 10 s, TIME'S UP at 0.
+- **The ladder.** Twenty-five stages a loop, changing every five:
+  - one face and then two on the 2×2 and the 3×3;
+  - Beat Beat: two faces of one colour, lit by turns on the beat;
+  - the crazy, the 4×4 and the axis, then their last faces;
+  - the crazy's Beat Beat as a final stage in gold at 20;
+  - five Candy Cane stages as a bonus, red and white faces swapping on the beat.
+
+  After the 25th: ADVANCE RE-ROLL!, then the loop's screen (LOOP 01 CLEARED with the starburst behind it, the time left, CONTINUE). Then the next loop, the same ladder in other colours, paying +10 s a stage, then +5, then +1, for as long as the clock lasts.
+- **The show.**
+  - Between stages, the cube in hand mixes itself and morphs into the next one inside the remix's show, in 16-bit pixel art, with lightning and smoke.
+  - The HUD is a 90s cartridge's, in pixels. It goes green, blue, electric yellow, fire, gold and candy stripes as the fives go by.
+  - Rush has its own chiptunes: the first song, Beat Beat's underground tune, and a faster remix for the stage that ends each five. An announcer calls it all.
+- **Pause and away.** PAUSE stops the clock and shows the time in the titles' letters, with CONTINUE and QUIT. A run is kept while you're away (the app closed, the phone locked) and comes back paused, the cube as you had it turned. The best run (stages made) is kept on the phone.
+- **In both languages.** All of it is in Spanish too: MODO RUSH, ¡APURATE!, SEGUIR.
+- **Left in the labs.** eva02's cheat (a tap on the cube for the next stage, on the dots for the one before) stays there.
+- **Tested in a browser.**
+  - The app as built for magi0s: What's New opens with RUSH MODE at the top. After OK, the worn cube on the floor brings up RUSH MODE.
+  - START plays stage 1. Making it brings stage 2 with the clock at 79.
+  - A reload brings the run back paused on stage 2, at 76.
+  - eva02 goes through stage 25, ADVANCE RE-ROLL!, the loop's screen, CONTINUE and on into stage 26.
+  - No errors. ([#432](https://github.com/onexmac/ad/pull/432))
 
 ## 3.6.0 · 2026-12-05 23:30
 

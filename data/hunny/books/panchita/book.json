@@ -1,0 +1,41 @@
+{
+  "order": 7,
+  "author": "Carmen Lyra",
+  "year": "1920",
+  "publisher": "Imprenta Alsina",
+  "place": "San José",
+  "cover": { "cloth": "linen", "foil": "ink", "art": { "src": "cover", "w": 513, "h": 713 } },
+  "editions": {
+    "es": {
+      "title": "Los cuentos de mi tía Panchita",
+      "titles": {
+        "LOS CUENTOS DE MI TÍA PANCHITA": "Los Cuentos de mi tía Panchita",
+        "TÍO CONEJO COMERCIANTE": "Tío Conejo comerciante",
+        "LA CUCARACHITA MANDINGA": "La Cucarachita Mandinga",
+        "SALIR CON UN DOMINGO SIETE": "Salir con un domingo siete",
+        "LA FLOR DEL OLIVAR": "La Flor del Olivar",
+        "LA MICA": "La Mica",
+        "EL TONTO DE LAS ADIVINANZAS": "El tonto de las adivinanzas",
+        "LA SUEGRA DEL DIABLO": "La suegra del Diablo",
+        "LA CASITA DE LAS TORREJAS": "La casita de las torrejas",
+        "EL COTONUDO": "El Cotonudo",
+        "LA NEGRA Y LA RUBIA": "La Negra y la Rubia",
+        "UVIETA": "Uvieta",
+        "POR QUÉ TÍO CONEJO TIENE LAS OREJAS TAN LARGAS": "Por qué tío Conejo tiene las orejas tan largas",
+        "JUAN, EL DE LA CARGUITA DE LEÑA": "Juan, el de la carguita de leña",
+        "EL PÁJARO DULCE ENCANTO": "El Pájaro Dulce Encanto",
+        "TÍO CONEJO Y TÍO COYOTE": "Tío Conejo y tío Coyote",
+        "TÍO CONEJO Y LOS CAITES DE SU ABUELA": "Tío Conejo y los caites de su abuela",
+        "DE CÓMO TÍO CONEJO SALIÓ DE UN APURO": "De cómo tío Conejo salió de un apuro",
+        "TÍO CONEJO Y EL YURRO": "Tío Conejo y el yurro",
+        "TÍO CONEJO ENNOVIADO": "Tío Conejo ennoviado",
+        "CÓMO TÍO CONEJO LES JUGÓ SUCIO A TÍA BALLENA Y A TÍO ELEFANTE": "Cómo tío Conejo les jugó sucio a tía Ballena y a tío Elefante",
+        "TÍO CONEJO Y LOS QUESOS": "Tío Conejo y los quesos",
+        "TÍO CONEJO Y EL CABALLO DE MANO JUAN PIEDRA": "Tío Conejo y el caballo de mano Juan Piedra"
+      },
+      "note": "Texto de la edición de 1936 (Imprenta Española, Soley & Valverde, San José). Los dibujos son nuevos, hechos para esta edición.",
+      "source": "Transcribed for this app from the scan at archive.org/details/cuentos-de-mi-tia-panchita: Los cuentos de mi tía Panchita, Imprenta Española, Soley & Valverde, San José, 1936 (the same copy SINABI, Costa Rica's national library system, serves as a PDF), OCR checked line by line against the page images, keeping the printed Costa Rican spelling; obvious misprints corrected. Printed pages 103 and 104 are missing from that copy: the passage between \"Pero no tuvo buena\" and \"Sacó su cuchillo\" (end of \"Por qué tío Conejo tiene las orejas tan largas\") is taken from Cuentos de mi tía Panchita, Editorial Digital, Imprenta Nacional, San José, 2012 (1a ed. digital, ISBN 978-9977-58-365-5), with only the 1936 accents on fué and dió and the 1936 dashes restored. The 1920 first edition (Imprenta Alsina, San José, 15 tales) could not be consulted. Juan Manuel Sánchez's drawings in the 1936 edition are left out.",
+      "rights": "Public domain in Costa Rica since 2020 (Carmen Lyra died in 1949). In the United States the prologue and the fifteen tales of the 1920 first edition are public domain (published before 1931); the seven Tío Conejo tales that follow \"Tío Conejo y tío Coyote\" were first printed in book form in the 1936 edition (three of them possibly in the lost 1922 edition), were still protected in Costa Rica in 1996 and so stay protected in the United States through 2031."
+    }
+  }
+}
