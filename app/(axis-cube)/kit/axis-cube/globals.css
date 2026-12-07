@@ -335,7 +335,7 @@ html:has(.axis-loader:not(.out)), html:has(.axis-loader:not(.out)) body { backgr
    Since we are giving away two new cubes"): while the newest thing on it asks for it (news.js, look), the card wears
    Rush's Candy Cane five (rush.css's tokens). A frame of fat red and white stripes on the slant, the rings' own tile
    (scene.js, caneTile), stepped a pixel along every tenth of a second so it goes round as a barber's pole does; inside
-   it the dark of the candy, the title in Rush's letters in peppermint, each big thing's name on a red bar, and the
+   it the dark of the candy, the title in Rush's letters in peppermint (FELIZ / NAVIDAD, centred, a word a line), each big thing's name on a red bar, and the
    line where the list is cut, over OK, in the same stripes. The frame's inner curve is its outer one drawn in by its
    width (the mask's content box), so nothing inside sits on a corner of its own. (.log.news-candy: over the Mac
    look's sheet, title bar and keys, whose rules come later.) */
@@ -348,8 +348,8 @@ html:has(.axis-loader:not(.out)), html:has(.axis-loader:not(.out)) body { backgr
   animation: news-cane 0.8s steps(8, end) infinite;
 }
 .axis .log.news-candy .log-scroll { padding: calc(28px + var(--news-ring)) calc(18px + var(--news-ring)) 12px; }
+.axis .log.news-candy .news-head { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 2px 0 22px; }
 .axis .log.news-candy .news-w {
-  margin: 2px 0 20px;
   --rush-b1: var(--rush-candy-1); --rush-b2: var(--rush-candy-2); --rush-b3: var(--rush-candy-3); --rush-b4: var(--rush-candy-4); --rush-sd: var(--rush-candy-side);
 }
 .axis .log.news-candy .news-lede { color: var(--rush-candy-2); }
