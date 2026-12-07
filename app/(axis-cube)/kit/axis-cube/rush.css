@@ -50,6 +50,8 @@
   --rush-dot: #ff3a6a; --rush-wine: #3a0a1a;
   /* the dark over the room behind a card */
   --rush-veil: rgba(0, 0, 0, 0.74);
+  /* on the title, the iCube's light through it: an old TV's cold glow in a dark room */
+  --rush-tv-core: rgba(214, 230, 255, 0.34); --rush-tv-spill: rgba(150, 186, 255, 0.12);
   /* the loop's end screen (rush-loop.js), cyberpunk: near black with a field of dots, neon red frames, the hologram
      yellow at the front to dark red at the back, teal for its wall, its rings and the call */
   --rush-cy-bg: #0b0810; --rush-cy-dot: #2c1424; --rush-cy-panel: #140a12; --rush-cy-ink: #07050a;
@@ -176,6 +178,19 @@
 /* the dark behind a card */
 .rush-veil { position: absolute; inset: 0; border-radius: inherit; background: var(--rush-veil); opacity: 0; transition: opacity 0.25s steps(3, end); }
 .rush-root.rush-veiled .rush-veil { opacity: 1; }
+/* RUSH MODE's title: the iCube shines through the dark, as an old TV in a room with the lights off. The dark opens over
+   its screen (clear to the screen's edge, back to full past twice its size) and its cold light spills round it,
+   flickering as a picture tube does; all of it goes as the camera goes to it (--tv-k). Placed by rush-ui.js, tv() */
+.rush-tv { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; display: none; }
+.rush-root.rush-tv-on.rush-veiled .rush-tv { display: block; opacity: var(--tv-k, 1); }
+.rush-tv::before { content: ""; position: absolute; inset: 0; mix-blend-mode: screen;
+  background: radial-gradient(calc(var(--tv-w) * 1.6) calc(var(--tv-h) * 1.8) at var(--tv-x) var(--tv-y), var(--rush-tv-core) 0%, var(--rush-tv-spill) 42%, transparent 100%);
+  animation: rush-tv-flicker 2.7s steps(1, end) infinite; }
+.rush-still .rush-tv::before { animation: none; }
+@keyframes rush-tv-flicker { 0% { opacity: 1; } 9% { opacity: 0.84; } 12% { opacity: 1; } 37% { opacity: 0.93; } 41% { opacity: 1; } 63% { opacity: 0.78; } 65% { opacity: 0.96; } 70% { opacity: 1; } 88% { opacity: 0.9; } 91% { opacity: 1; } }
+.rush-root.rush-tv-on.rush-veiled .rush-veil {
+  -webkit-mask-image: radial-gradient(calc(var(--tv-w) * 1.05) calc(var(--tv-h) * 1.15) at var(--tv-x) var(--tv-y), transparent 46%, #000 100%);
+  mask-image: radial-gradient(calc(var(--tv-w) * 1.05) calc(var(--tv-h) * 1.15) at var(--tv-x) var(--tv-y), transparent 46%, #000 100%); }
 
 /* A frame (rush-ui.js cuts its corners): a fill inside a ring a pixel wide, and a checker a pixel outside it for a
    glow, all under what is in it */
@@ -348,7 +363,7 @@
 .rush-at { position: absolute; left: 0; top: 0; }
 .rush-across { display: flex; justify-content: center; }
 .rush-pop { animation: rush-pop 0.32s steps(1, end) both; }
-.rush-pop.rush-leave, .rush-rise.rush-leave, .rush-word.rush-leave { animation: rush-out 0.18s steps(1, end) both; }
+.rush-pop.rush-leave, .rush-rise.rush-leave, .rush-risen.rush-leave, .rush-word.rush-leave { animation: rush-out 0.18s steps(1, end) both; }
 .rush-word { animation: rush-word var(--rush-t, 0.7s) steps(1, end) both; }
 .rush-blink { animation: rush-blink 0.24s steps(1, end) infinite; }
 .rush-blink-5 { animation: rush-blink 0.24s steps(1, end) 5; }

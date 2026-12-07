@@ -51,6 +51,9 @@ export interface RushUI {
   /** (eva01) The title as a plane in the room as the camera leaves it: `m` (column-major, matrix3d's order), the
    *  perspective `f` in pixels, `veil` the dark left behind it; null puts it back flat. */
   space(s: { m: ArrayLike<number>; f: number; veil: number } | null): void;
+  /** On the title: the iCube's screen on the frame (fractions of it), where the dark opens and its light spills; `k`
+   *  how much. Null, none. */
+  tv(r: { x0: number; y0: number; x1: number; y1: number; k: number } | null): void;
   /** The title (or PAUSE) under a finger, `x` to the right or `y` down, in pixels. */
   drag(x: number, y: number): void;
   /** The finger off the title: `out`, it flies off and then `done`; else back to its place. */
