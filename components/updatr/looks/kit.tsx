@@ -171,7 +171,7 @@ export function usePosterWhen(n: NextUp): When {
  */
 
 /** A piece locks a touch past its place and back: the indices' tile spring. */
-const LOCK = { stiffness: IN_SCALE.stiffness, damping: IN_SCALE.damping, mass: IN_SCALE.mass };
+export const LOCK = { stiffness: IN_SCALE.stiffness, damping: IN_SCALE.damping, mass: IN_SCALE.mass };
 /** How far below its place a piece starts, and how far above it it leaves (px). */
 const RISE = 32;
 /**
@@ -630,11 +630,23 @@ export function PieceStage({ children }: { children: ReactNode }) {
 const faded = (v: number) => Math.max(0, Math.min(1, v / FADE));
 
 /**
+ * A piece with an entrance of its own (a rail's ring rolling in): it takes its
+ * turn as any piece, and `place` hears where the stage sends it (`now`: with
+ * no move). It does not rise, it only fades in on its turn, and it leaves as
+ * any piece does. Its page is not whole while `busy` says its entrance plays.
+ */
+export type OwnEntrance = { place: (there: boolean, now: boolean) => void; busy: () => boolean };
+
+/**
  * A piece's moves: what to spread on the motion element `ref` is on (nothing
  * where it is not a piece: off a stage, inside another piece, or `on` false).
- * `draw`: a hairline, drawn from its right end instead of moved.
+ * `draw`: a hairline, drawn from its right end instead of moved. `own`: it
+ * plays its own entrance (above).
  */
-export function usePiece(ref: RefObject<HTMLElement | null>, { on = true, draw = false }: { on?: boolean; draw?: boolean } = {}) {
+export function usePiece(
+  ref: RefObject<HTMLElement | null>,
+  { on = true, draw = false, own }: { on?: boolean; draw?: boolean; own?: OwnEntrance } = {},
+) {
   const stage = useContext(StageContext);
   const inside = useContext(InsideContext);
   const active = on && !inside && !!stage;
@@ -646,6 +658,10 @@ export function usePiece(ref: RefObject<HTMLElement | null>, { on = true, draw =
   const inn = useSpring(wantIn, LOCK);
   const out = useSpring(wantOut, LOCK);
   const self = useRef<Piece | null>(null);
+  const mine = useRef(own);
+  useEffect(() => {
+    mine.current = own;
+  });
   useEffect(() => {
     if (!active || !stage) return;
     // The one piece for the life of the element, so its stage knows it again.
@@ -657,6 +673,7 @@ export function usePiece(ref: RefObject<HTMLElement | null>, { on = true, draw =
       place: (there, now) => {
         wantIn.set(there ? 1 : 0);
         if (now) inn.jump(there ? 1 : 0);
+        mine.current?.place(there, !!now);
       },
       clear: (gone, now) => {
         wantOut.set(gone ? 1 : 0);
@@ -664,7 +681,11 @@ export function usePiece(ref: RefObject<HTMLElement | null>, { on = true, draw =
       },
       // Settled as the eye sees it: within a hair of its place and all but still (the spring's own rest comes later, unseen).
       resting: () =>
-        Math.abs(inn.get() - wantIn.get()) < SETTLED && Math.abs(out.get() - wantOut.get()) < SETTLED && Math.abs(inn.getVelocity()) < SETTLED * 10 && Math.abs(out.getVelocity()) < SETTLED * 10,
+        Math.abs(inn.get() - wantIn.get()) < SETTLED &&
+        Math.abs(out.get() - wantOut.get()) < SETTLED &&
+        Math.abs(inn.getVelocity()) < SETTLED * 10 &&
+        Math.abs(out.getVelocity()) < SETTLED * 10 &&
+        !mine.current?.busy(),
       at: BUILD_FROM,
       off: CLEAR_TO,
       there: false,
@@ -675,8 +696,10 @@ export function usePiece(ref: RefObject<HTMLElement | null>, { on = true, draw =
     return stage.add(piece);
   }, [active, stage, ref, page, leave, draw, wantIn, wantOut, inn, out]);
   // Up into its place from under it, and on up out of it; grown from small, and back to it.
-  const y = useTransform(() => (draw ? 0 : RISE * (1 - inn.get() - out.get())));
-  const scale = useTransform(() => (draw ? 1 : Math.max(0.5, SMALL + (1 - SMALL) * (inn.get() - out.get()))));
+  // An own entrance comes in place: only its leaving moves it.
+  const owned = !!own;
+  const y = useTransform(() => (draw ? 0 : RISE * ((owned ? 0 : 1 - inn.get()) - out.get())));
+  const scale = useTransform(() => (draw ? 1 : Math.max(0.5, SMALL + (1 - SMALL) * ((owned ? 1 : inn.get()) - out.get()))));
   const opacity = useTransform(() => faded(inn.get()) * (1 - faded(out.get())));
   const scaleX = useTransform(() => Math.max(0, inn.get() * (1 - out.get())));
   // Drawn from its right end; taken up toward its left one.

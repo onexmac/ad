@@ -201,15 +201,28 @@
   color: var(--on-scrim);
 }
 [data-theme="hyperion"] .hy-folio {
+  position: relative;
+  z-index: 1;
   display: grid;
   flex: none;
   place-items: center;
   width: var(--hy-rail);
   height: var(--hy-rail);
-  border: 1px dashed var(--ink-soft);
-  border-radius: 50%;
   font-size: var(--hy-1);
   letter-spacing: 0;
+}
+/* Its dashed ring, drawn so it can roll in whole and open its dashes as it lands (hyperion.tsx, Rail). */
+[data-theme="hyperion"] .hy-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+[data-theme="hyperion"] .hy-ring circle {
+  fill: none;
+  stroke: var(--ink-soft);
+  stroke-width: 1;
 }
 [data-theme="hyperion"] .hy-line {
   position: relative;

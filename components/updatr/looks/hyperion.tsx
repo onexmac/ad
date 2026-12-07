@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { animate, motion, useInView, useMotionTemplate, useMotionValue, useReducedMotion, useTransform } from "motion/react";
+import { animate, motion, useInView, useMotionTemplate, useMotionValue, useReducedMotion, useTransform, type MotionValue } from "motion/react";
 import { springs } from "@/lib/histok/springs";
 import { haptic } from "@/lib/histok/haptic";
 import { kindLabel, type Cover, type Franchise, type Item, type NextUp } from "@/data/updatr/types";
@@ -9,11 +9,12 @@ import { MONTHS, countdown, daysFrom, dot, pad, spell } from "@/lib/updatr/forma
 import { isReel, stillOf } from "@/lib/updatr/issue";
 import { ARROWS, ARROW_WEIGHT } from "@/lib/updatr/arrows";
 import { Arrow } from "../Arrow";
+import { usePageProgress } from "../Pages";
 import { PlayGlyph } from "../Detail";
 import { PressLike } from "../PressLike";
 import { useFrame } from "../Frame";
 import { FlapText } from "@/components/noticss/b/Flap";
-import { PaperStill, Papers, Pic, Piece, paceOf, usePiece, usePosterWhen, useUpr, whenLabel, type Ctx, type Pace, type Spec } from "./kit";
+import { LOCK, PaperStill, Papers, Pic, Piece, paceOf, usePiece, usePosterWhen, useUpr, whenLabel, type Ctx, type Pace, type Spec } from "./kit";
 
 /*
  * eva01 · hyperion: noir's voice on the technical sheet's furniture, with the
@@ -208,22 +209,225 @@ function CoverClip({ clip }: { clip: Cover }) {
  * Each is a piece of the page, so the rail builds from what it carries back
  * to its number, the hairline drawn between them.
  */
-function Rail({ n, label, right, on = false }: { n: string; label: string; right?: ReactNode; on?: boolean }) {
+/*
+ * A rail builds as its ring rolls in (Marcos, 7 Dec: "It should be a full
+ * circle on the right that starts spinning and then it shows it really was a
+ * dashed circle as the rest of the ui grows and the text flaps in out of
+ * him"). On its turn the ring turns up whole at the rail's right end, round
+ * the hairline's square, and rolls home to the left: it starts turning, runs,
+ * and slows into place. The hairline comes out of its middle as it goes, the
+ * name flaps in a letter at a time as the ring passes each, and the ring's
+ * dashes open as it slows, so it lands the dashed ring it always was; its
+ * number flaps in as it lands. What the rail carries at the right flaps in as
+ * it sets off. The rest of the page builds meanwhile, and the page is whole
+ * once the ring is home. It leaves as any piece does.
+ */
+/** The roll: how long, and its pace (it gets going, then runs on and slows into place). */
+const ROLL = { duration: 0.9, ease: [0.55, 0, 0.2, 1] as const };
+/** The ring turns up whole on its turn and waits; it sets off once this much of its page is in, so the start is seen. */
+const ROLL_AT = 0.85;
+/** Sent back off its page while in view, it rolls back out fast. */
+const UNROLL = { duration: 0.3, ease: [0.4, 0, 1, 1] as const };
+/** A turn of the ring is this many dashes and gaps; the gaps open between these shares of the roll. */
+const DASHES = 12;
+const OPEN_FROM = 0.3;
+const OPEN_TO = 0.95;
+/** Its number flaps in as it lands. */
+const NUMBER_AT = [0.86, 0.9];
+/** The hairline's square (hy-line::after), the hub the ring turns up round. */
+const SQUARE = 7;
+const DIGITS = "0123456789";
+const smooth = (a: number, b: number, v: number) => {
+  const t = Math.max(0, Math.min(1, (v - a) / (b - a)));
+  return t * t * (3 - 2 * t);
+};
+
+function Rail({ n, label, right, on = false }: { n: string; label: string; right?: string; on?: boolean }) {
+  const rail = useRef<HTMLDivElement>(null);
+  const ring = useRef<HTMLSpanElement>(null);
+  const line = useRef<HTMLSpanElement>(null);
+  const word = useRef<HTMLSpanElement>(null);
+  // 0: at the right end; 1: home. Off a stage the rail is simply there.
+  const roll = useMotionValue(1);
+  const appear = useMotionValue(1);
+  // Set with no move: the letters land without turning.
+  const quiet = useRef(true);
+  const shift = useMotionValue(0);
+  const radius = useMotionValue(12);
+  const lineFrom = useMotionValue(0);
+  const lineLong = useMotionValue(0);
+  const [at, setAt] = useState<number[]>([]);
+  const page = usePageProgress();
+  // Waiting at the right end for its page to come in: what stops the wait.
+  const wait = useRef<(() => void) | null>(null);
+  const style = usePiece(rail, {
+    own: {
+      place: (there, now) => {
+        quiet.current = now;
+        wait.current?.();
+        wait.current = null;
+        if (now) {
+          roll.stop();
+          roll.jump(there ? 1 : 0);
+          appear.jump(there ? 1 : 0);
+          return;
+        }
+        animate(appear, there ? 1 : 0, { type: "spring", ...LOCK });
+        if (!there) {
+          animate(roll, 0, UNROLL);
+          return;
+        }
+        const go = () => {
+          wait.current?.();
+          wait.current = null;
+          animate(roll, 1, ROLL);
+        };
+        if (!page || page.get() >= ROLL_AT) return go();
+        wait.current = page.on("change", (v) => {
+          if (v >= ROLL_AT) go();
+        });
+      },
+      busy: () => !!wait.current || roll.isAnimating(),
+    },
+  });
+  useEffect(() => () => wait.current?.(), []);
+  const staged = !!style;
+  useLayoutEffect(() => {
+    // On a stage it stands off until its turn.
+    if (staged) {
+      roll.jump(0);
+      appear.jump(0);
+    }
+  }, [staged, roll, appear]);
+  useLayoutEffect(() => {
+    const box = rail.current;
+    const hoop = ring.current;
+    const hair = line.current;
+    if (!box || !hoop || !hair) return;
+    const measure = () => {
+      const r = hoop.offsetWidth / 2;
+      const home = hoop.offsetLeft + r;
+      const start = hair.offsetLeft + hair.offsetWidth - SQUARE / 2;
+      const span = Math.max(1, start - home);
+      radius.set(r);
+      shift.set(start - home);
+      lineFrom.set(hair.offsetLeft);
+      lineLong.set(hair.offsetWidth);
+      // A letter turns once the ring's middle has passed its own.
+      const cells = [...(word.current?.querySelectorAll<HTMLElement>("[data-cell]") ?? [])];
+      const next = cells.map((c) => Math.max(0, Math.min(1, (start - (c.offsetLeft + c.offsetWidth / 2)) / span)));
+      setAt((was) => (was.join() === next.join() ? was : next));
+    };
+    measure();
+    const watch = new ResizeObserver(measure);
+    watch.observe(box);
+    return () => watch.disconnect();
+  }, [label, radius, shift, lineFrom, lineLong]);
+  const x = useTransform(() => (1 - roll.get()) * shift.get());
+  const scale = useTransform(() => 0.7 + 0.3 * appear.get());
+  // Rolling: a turn for each length of its rim it travels.
+  const rotate = useTransform(() => (((1 - roll.get()) * shift.get()) / radius.get()) * (180 / Math.PI));
+  const dash = useTransform(() => {
+    const period = (2 * Math.PI * (radius.get() - 0.5)) / DASHES;
+    const gap = (period / 2) * smooth(OPEN_FROM, OPEN_TO, roll.get());
+    return `${period - gap} ${gap}`;
+  });
+  // The hairline from the ring's middle to its square, the square always whole.
+  const clipPath = useTransform(() => {
+    const middle = radius.get() + x.get();
+    const cut = Math.max(0, Math.min(lineLong.get() - SQUARE, middle - lineFrom.get()));
+    // Its square stands above and below the 1 px line: the cut runs past both.
+    return `inset(-${SQUARE}px 0 -${SQUARE}px ${cut}px)`;
+  });
   return (
-    <div className={`hy-rail ${on ? "hy-rail-on" : ""}`}>
-      <Piece as="span" className="hy-folio mono">
-        {n}
-      </Piece>
-      <Piece as="span" className="hy-wide hy-t2 shrink-0">
-        {label}
-      </Piece>
-      <Piece as="span" draw className="hy-line" />
+    <motion.div ref={rail} className={`hy-rail relative ${on ? "hy-rail-on" : ""}`} style={style}>
+      <motion.span ref={ring} className="hy-folio mono" style={{ x, scale }}>
+        <motion.svg className="hy-ring" viewBox="0 0 24 24" aria-hidden style={{ rotate }}>
+          <motion.circle cx="12" cy="12" r="11.5" style={{ strokeDasharray: dash }} />
+        </motion.svg>
+        <Flaps text={n} gate={roll} at={NUMBER_AT} quiet={quiet} flaps={DIGITS} />
+      </motion.span>
+      <span ref={word} className="hy-wide hy-t2 shrink-0">
+        <Flaps text={label} gate={roll} at={at} quiet={quiet} flaps={CAPS} />
+      </span>
+      <motion.span ref={line} className="hy-line" style={{ clipPath }} />
       {right ? (
-        <Piece as="span" className="mono shrink-0 text-ink-soft">
-          {right}
-        </Piece>
+        <span className="mono shrink-0 text-ink-soft">
+          <Flaps text={right} gate={roll} at={[0.001]} quiet={quiet} flaps={DIGITS} step={16} />
+        </span>
       ) : null}
-    </div>
+    </motion.div>
+  );
+}
+
+/**
+ * Words that flap in as something passes over them (a rail's ring): letter
+ * `i` starts turning once `gate` reaches `at[i]` (the last threshold serves
+ * those past the list, `step` ms apart, left to right) and is blank while
+ * `gate` is below it. Set `quiet` and the letters land without turning; with
+ * reduced motion they always do. Each letter keeps its cell, so nothing
+ * shifts (FlapText, the same board).
+ */
+function Flaps({ text, gate, at, quiet, flaps, step = 0 }: { text: string; gate: MotionValue<number>; at: number[]; quiet: { current: boolean }; flaps: string; step?: number }) {
+  const chars = [...text];
+  const [glyphs, setGlyphs] = useState<string[]>(chars);
+  useEffect(() => {
+    const letters = [...text];
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const gateOf = (i: number) => at[Math.min(i, at.length - 1)] ?? 0;
+    // When each letter starts (-1: landed long ago; null: blank), and what it turns through.
+    const starts: (number | null)[] = letters.map((_, i) => (gate.get() >= gateOf(i) ? -1 : null));
+    const spins = letters.map((ch) =>
+      ch === " " ? [] : Array.from({ length: 2 + Math.floor(Math.random() * 3) }, () => flaps[Math.floor(Math.random() * flaps.length)]),
+    );
+    let raf = 0;
+    const draw = () => {
+      raf = 0;
+      const now = performance.now();
+      let turning = false;
+      const next = letters.map((ch, i) => {
+        const s = starts[i];
+        if (s === null) return " ";
+        if (s < 0 || ch === " ") return ch;
+        if (now < s) {
+          turning = true;
+          return " ";
+        }
+        const k = Math.floor((now - s) / 40);
+        if (k < spins[i].length) {
+          turning = true;
+          return spins[i][k];
+        }
+        return ch;
+      });
+      setGlyphs((was) => (was.join("\u0000") === next.join("\u0000") ? was : next));
+      if (turning) raf = requestAnimationFrame(draw);
+    };
+    const hear = (v: number) => {
+      const now = performance.now();
+      letters.forEach((_, i) => {
+        if (v < gateOf(i)) starts[i] = null;
+        else if (starts[i] === null) starts[i] = calm || quiet.current ? -1 : now + i * step;
+      });
+      if (!raf) raf = requestAnimationFrame(draw);
+    };
+    hear(gate.get());
+    const off = gate.on("change", hear);
+    return () => {
+      off();
+      cancelAnimationFrame(raf);
+    };
+  }, [text, gate, at, quiet, flaps, step]);
+  return (
+    <span>
+      <span className="sr-only">{text}</span>
+      {chars.map((ch, i) => (
+        <span key={i} data-cell="" className="relative inline-block overflow-x-clip" aria-hidden>
+          <span className="invisible">{ch === " " ? "\u00a0" : ch}</span>
+          <span className="absolute inset-0 text-center">{glyphs[i] === " " ? "" : glyphs[i]}</span>
+        </span>
+      ))}
+    </span>
   );
 }
 
