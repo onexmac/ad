@@ -83,7 +83,33 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 .bh-foot{display:flex;align-items:center;gap:10px;margin-top:44px;font:400 13px/1 var(--f-sans);color:var(--ink)}
 .bh-mark-s{width:34px;height:auto}
 .bh-foot b{font-weight:700}
-.bh-ver{margin-left:auto;font:400 10px/1 var(--f-mono);color:var(--white-2)}
+.bh-ver{margin-left:auto;font:400 10px/1 var(--f-mono);color:var(--white-2);padding:8px 0 8px 12px}
+
+/* the list of changes: a sheet on the ground's grey rising from the bottom over a dim, release notes newest first */
+.bh-log{position:fixed;inset:0;z-index:60}
+.bh-log[hidden]{display:none}
+.bh-log-dim{position:absolute;inset:0;background:rgba(8,9,10,.72);opacity:0;transition:opacity .34s ease}
+.bh-log.on .bh-log-dim{opacity:1}
+.bh-log-sheet{position:absolute;left:0;right:0;bottom:6px;margin:0 auto;max-width:560px;top:max(64px,calc(env(safe-area-inset-top) + 40px));background:var(--ground);border-radius:28px;display:flex;flex-direction:column;overflow:hidden;transform:translateY(105%);transition:transform .5s var(--spr-soft)}
+.bh-log.on .bh-log-sheet{transform:none}
+.bh-log-list{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:22px var(--pad) 20px;-webkit-overflow-scrolling:touch}
+.bh-log-h{font:400 11px/1 var(--f-mono);color:var(--white);letter-spacing:.06em;text-align:right;margin-bottom:18px}
+.bh-log-it{padding:16px 0;border-top:1px solid var(--hair)}
+.bh-log-v{font:600 13px/1 var(--f-mono);color:var(--ink);display:flex;gap:12px;align-items:baseline}
+.bh-log-v span{font-weight:400;font-size:10px;color:var(--white-2)}
+.bh-log-in{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .45s var(--spr-soft),opacity .3s ease}
+.bh-log-in > *{overflow:hidden}
+.bh-log-it.on .bh-log-in{grid-template-rows:1fr;opacity:1}
+.bh-log-in{display:grid}
+.bh-log-in p{font:400 13px/1.45 var(--f-sans);color:var(--white-2);margin-top:10px}
+.bh-log-in b,.bh-log-out b{display:block;font:400 9px/1 var(--f-mono);letter-spacing:.08em;margin-bottom:5px}
+.bh-log-out{display:block;text-align:left;margin-top:10px;font:400 15px/1.45 var(--f-sans);color:var(--ink)}
+.bh-log-out b{color:var(--white-2);height:0;overflow:hidden;margin:0;transition:height .3s ease}
+.bh-log-it.on .bh-log-out b{height:9px;margin-bottom:5px}
+.bh-log-none{font:400 12px/1.4 var(--f-mono);color:var(--white-2)}
+.bh-log-x{flex:none;align-self:center;margin:10px 0 14px;width:48px;height:48px;border-radius:50%;border:1.25px solid var(--ink);color:var(--ink);display:grid;place-items:center}
+.bh-log-x svg{width:20px;height:20px}
+.bh-log-list{border-bottom:1px solid var(--hair)}
 
 /* the sketch, out of the folder key */
 .bh-photo{position:fixed;inset:0;z-index:50;touch-action:none}

@@ -14,10 +14,11 @@ for (const f of fs.readdirSync(path.join(ROOT, "public/ad/beehive"))) fs.copyFil
 
 const css = fs.readFileSync(path.join(APP, "globals.css"), "utf8");
 const log = path.join(APP, "CHANGELOG.md");
-const version = fs.existsSync(log) ? ((/^## (\d+\.\d+\.\d+) ·/m.exec(fs.readFileSync(log, "utf8")) || [])[1] ?? "") : "";
+const logText = fs.existsSync(log) ? fs.readFileSync(log, "utf8") : "";
+const version = (/^## (\d+\.\d+\.\d+) ·/m.exec(logText) || [])[1] ?? "";
 const js = (
   await esbuild.build({
-    stdin: { contents: `import { mountBeehive } from "./lib/beehive/app.js"; mountBeehive(document.getElementById("beehive"), { sketchBase: "img/", version: ${JSON.stringify(version)} });`, resolveDir: ROOT },
+    stdin: { contents: `import { mountBeehive } from "./lib/beehive/app.js"; mountBeehive(document.getElementById("beehive"), { sketchBase: "img/", version: ${JSON.stringify(version)}, changelog: ${JSON.stringify(logText).replace(/[\u007f-\uffff]/g, (c) => "\\u" + c.charCodeAt(0).toString(16).padStart(4, "0"))} });`, resolveDir: ROOT },
     bundle: true,
     minify: true,
     format: "iife",
