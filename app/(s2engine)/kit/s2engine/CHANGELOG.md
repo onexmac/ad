@@ -64,4 +64,4 @@ Asked by Marcos, 7 Dec: "Can you make it have trinket animations in the ui and m
   - The import matrix lights a cell's row and column under the finger.
   - The page rubber-bands a little at its top and bottom (up to 5% over 300 px).
   - Reduced motion: everything is simply there, nothing loops.
-- The version sits in the title block's REV cell and opens this list, in the drawing's dress.
+- The version sits in the title block's REV cell and opens this list, in the drawing's dress. ([#441](https://github.com/onexmac/ad/pull/441))
