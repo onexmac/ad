@@ -16,6 +16,16 @@ import { DEFAULT_MIX } from "./reader.mjs";
 
 /** The model, overridable with the repository variable UPDATR_MODEL. */
 const MODEL = process.env.UPDATR_MODEL || "claude-opus-5-5";
+/**
+ * The weekly audit (s2 engine, scripts/updatr/s2/): the same research, smaller.
+ * What the feeds can't give: the followed games' news s2 missed, each game's
+ * next season (the posters), Film, Books and TV. Sources and Random are s2's.
+ * Its own model (UPDATR_AUDIT_MODEL), fewer searches, lower effort.
+ */
+const AUDIT_MODEL = process.env.UPDATR_AUDIT_MODEL || "claude-sonnet-5-5";
+const AUDIT_MIX = { watched: 100, sources: 0, random: 0 };
+/** What an audit may cost at most, held against the month's cap before it starts (a usual one is about half). */
+export const AUDIT_BUDGET = 1.5;
 const BETAS = ["server-side-fallback-2026-07-01"];
 
 const followed = FRANCHISES.filter((f) => f.id !== "radar");
@@ -37,7 +47,7 @@ const topicsOf = (taste) => (taste?.topics?.length ? taste.topics : [...new Set(
 /** What the reader did in the app (scripts/updatr/reader.mjs), as a paragraph of the brief. */
 const LIST = (head, lines) => (lines.length ? `\n${head}:\n${lines.map((t) => `- ${t}`).join("\n")}` : "");
 const TASTE = (taste) =>
-  taste
+  taste && (taste.more?.length || taste.less?.length || taste.opened?.length || taste.following?.length)
     ? `What this reader did in the app, newest first.${LIST("More like these (they said so)", taste.more)}${LIST("Less like these (they said so)", taste.less)}${LIST("Opened, with how much of each they took in (read, or of its video watched)", taste.opened ?? [])}${LIST("Following (they want to hear when these move)", taste.following)}\nWeigh these 30 : 20 : 20: what they said more or less of counts most; what they opened counts less; how much of a story they took in counts as much again at most, as a share of the story's own length (a long video counts no more than a short post). Use it to choose the NEW CONTENT (lean toward what they asked for more of and spent time on, away from what they turned down, and still bring a few things outside it) and to judge what matters to them. It never removes or shortens news about a followed game.\n\n`
     : "";
 
@@ -128,21 +138,22 @@ function check(message, label) {
 }
 
 async function research(client, ctx) {
-  const tools = [{ type: "web_search_20260209", name: "web_search", max_uses: 24 }];
+  const tools = [{ type: "web_search_20260209", name: "web_search", max_uses: ctx.audit ? 8 : 24 }];
   let messages = [{ role: "user", content: RESEARCH(ctx) }];
   // The server's search loop can pause; resume it as it is, a few times at most.
   for (let turn = 0; turn < 5; turn++) {
     const message = await client.beta.messages
       .stream({
-        model: MODEL,
+        model: ctx.model,
         max_tokens: 64000,
         betas: BETAS,
         fallbacks: "default",
-        output_config: { effort: "high" },
+        output_config: { effort: ctx.audit ? "medium" : "high" },
         tools,
         messages,
       })
       .finalMessage();
+    await ctx.charge?.(message, "research");
     check(message, "research");
     if (message.stop_reason !== "pause_turn") {
       const notes = text(message);
@@ -157,23 +168,31 @@ async function research(client, ctx) {
 async function structure(client, ctx, notes) {
   const message = await client.beta.messages
     .stream({
-      model: MODEL,
+      model: ctx.model,
       max_tokens: 64000,
       betas: BETAS,
       fallbacks: "default",
-      output_config: { effort: "medium", format: betaZodOutputFormat(Brief) },
+      output_config: { effort: ctx.audit ? "low" : "medium", format: betaZodOutputFormat(Brief) },
       messages: [{ role: "user", content: STRUCTURE({ ...ctx, notes }) }],
     })
     .finalMessage();
+  await ctx.charge?.(message, "structure");
   check(message, "structure");
   return Brief.parse(JSON.parse(text(message)));
 }
 
-/** Researches and writes the brief: { items, suggestions }. */
+/**
+ * Researches and writes the brief: { items, suggestions, random, pictures, next }.
+ * With `audit`, the weekly audit's (above). `charge(message, step)`, when
+ * given, is told of each call, for the month's ledger (s2/store.mjs).
+ */
 export async function generate(ctx) {
   const client = new Anthropic();
-  console.log(`researching ${ctx.label} (${ctx.date}, last ${ctx.days} days) with ${MODEL}…`);
-  const notes = await research(client, ctx);
+  const run = ctx.audit
+    ? { ...ctx, model: AUDIT_MODEL, taste: { ...(ctx.taste ?? { more: [], less: [], opened: [], following: [] }), mix: AUDIT_MIX } }
+    : { ...ctx, model: MODEL };
+  console.log(`${ctx.audit ? "auditing" : "researching"} ${ctx.label} (${ctx.date}, last ${ctx.days} days)…`);
+  const notes = await research(client, run);
   console.log(`notes: ${notes.length} chars; structuring…`);
-  return structure(client, ctx, notes);
+  return structure(client, run, notes);
 }

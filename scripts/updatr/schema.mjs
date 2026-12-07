@@ -193,7 +193,8 @@ export function tidy(brief) {
     // One or two words, capitalised as a sentence ("Extraction shooter"), or nothing.
     genre: e.genre?.trim() ? e.genre.trim().replace(/^./, (c) => c.toUpperCase()).slice(0, 24) : null,
     also: [...new Set((e.also ?? []).filter((u) => /^https?:\/\//.test(u) && u !== e.url))].slice(0, 3),
-    image: null,
+    // The feed's own picture when s2 gives one (an https link); the research gives none, found later.
+    image: typeof e.image === "string" && /^https:\/\//.test(e.image) ? e.image : null,
     // Kept as the URL here; checked against YouTube, and stored as what it is, when the edition is written.
     video: e.video && parseYouTube(e.video) ? e.video : null,
   });

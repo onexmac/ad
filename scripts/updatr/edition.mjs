@@ -2,7 +2,8 @@
 /**
  * Updatr: makes (or updates) the week's edition and hands it to the app.
  *
- *   node scripts/updatr/edition.mjs                 research and update this week's edition
+ *   node scripts/updatr/edition.mjs                 update this week's edition by the s2 engine's rules
+ *   node scripts/updatr/edition.mjs --audit         the same, with the weekly audit's research on top
  *   node scripts/updatr/edition.mjs --from b.json   use a brief written elsewhere (same shape as the model's)
  *   node scripts/updatr/edition.mjs --manifest      only rebuild the list the app loads
  *
@@ -11,7 +12,13 @@
  * --no-channels (leave the channels' trailers as the edition has them),
  * --no-cover (leave the cover as the edition has it).
  *
- * Steps: the brief (the model, or --from) → tidy → merge into the week's
+ * The brief is the s2 engine's (scripts/updatr/s2/): stories read from news
+ * feeds and chosen by rule (data/updatr/s2.json), put into words by a model
+ * within a monthly cap, or in the feeds' own lines past it. Once a week the
+ * audit (scripts/updatr/generate.mjs, a web search) adds what feeds can't:
+ * the followed games' news s2 missed, the posters, Film, Books and TV.
+ *
+ * Steps: the brief (s2 and the audit, or --from) → tidy → merge into the week's
  * file (same id: the story moved on, replace it; new id: add it) → the
  * channels' trailers, each once (scripts/updatr/channels.mjs) → photos
  * → the cover's clip, once an issue (scripts/updatr/cover.mjs)
@@ -29,6 +36,8 @@ import { checkVideo, parseYouTube } from "./video.mjs";
 import { CHANNELS, channelTrailers, isReel } from "./channels.mjs";
 import { readerTaste } from "./reader.mjs";
 import { hasCover, makeCover, pruneCovers } from "./cover.mjs";
+import { RULES, s2Brief } from "./s2/index.mjs";
+import { capOf, costOf, openStore } from "./s2/store.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const DATA = path.join(ROOT, "data/updatr");
@@ -225,6 +234,44 @@ function merge(old, fresh, cap = Infinity) {
   return [...merged, ...old.filter((e) => !ids.has(e.id))].slice(0, cap);
 }
 
+/**
+ * The weekly audit: the model's research, smaller (generate.mjs, audit), when
+ * the month's ledger has room for it. Each call's cost goes on the ledger as
+ * it comes. Any reason not to run, or a failure, and the day is s2's alone.
+ */
+async function runAudit(ctx) {
+  if (!process.env.ANTHROPIC_API_KEY && !process.env.ANTHROPIC_AUTH_TOKEN) {
+    console.log("audit: no ANTHROPIC_API_KEY, skipped");
+    return null;
+  }
+  const store = await openStore();
+  if (store.kind === "none") {
+    console.log("audit: no ledger to count against, skipped");
+    return null;
+  }
+  const cap = capOf(RULES);
+  const { generate, AUDIT_BUDGET } = await import("./generate.mjs");
+  try {
+    const spent = await store.spent();
+    if (spent + AUDIT_BUDGET > cap) {
+      console.log(`audit: month at $${spent.toFixed(2)} of $${cap}, skipped`);
+      return null;
+    }
+    let cost = 0;
+    const charge = async (message) => {
+      const c = costOf(message.model, message.usage);
+      cost += c;
+      await store.charge(c, "audit").catch(() => {});
+    };
+    const brief = await generate({ ...ctx, audit: true, charge });
+    console.log(`audit: ${brief.items.length} stories, ${brief.next.length} posters; $${cost.toFixed(3)}`);
+    return brief;
+  } catch (err) {
+    console.warn(`audit: failed (${err instanceof Error ? err.message : err}); s2 alone today`);
+    return null;
+  }
+}
+
 async function main() {
   if (flag("manifest")) return writeManifest();
 
@@ -250,6 +297,8 @@ async function main() {
     .map((e) => ({ id: e.id, title: e.title, url: e.url }));
 
   let brief;
+  let s2 = null;
+  let audited = false;
   const from = arg("from");
   if (from) {
     const raw = JSON.parse(await fs.readFile(path.resolve(from), "utf8"));
@@ -264,14 +313,12 @@ async function main() {
     }
     brief = Brief.parse(raw);
   } else {
-    if (!process.env.ANTHROPIC_API_KEY && !process.env.ANTHROPIC_AUTH_TOKEN) {
-      console.log("No ANTHROPIC_API_KEY: the editions already published stay as they are.");
-      return;
-    }
-    const { generate } = await import("./generate.mjs");
     // First thing: the run's token is only good for a few minutes.
     const taste = await readerTaste(before.map((e) => e.raw));
-    brief = await generate({ date, label, days, known, bare, taste });
+    const audit = flag("audit") ? await runAudit({ date, label, days, known, bare, taste }) : null;
+    audited = !!audit;
+    s2 = await s2Brief({ date, days, current, previous, taste, extraSeen: audit?.items ?? [] });
+    brief = Brief.parse(audit ? { ...s2.brief, items: [...audit.items, ...s2.brief.items], pictures: audit.pictures, next: audit.next } : s2.brief);
   }
 
   const { brief: clean, problems } = tidy(brief);
@@ -348,6 +395,7 @@ async function main() {
   }
   if (edition.cover && !hasCover(edition)) delete edition.cover;
   await fs.writeFile(path.join(DATA, file), JSON.stringify(edition, null, 2) + "\n");
+  if (s2) await s2.store.log({ ...s2.run, audit: audited, file, items: edition.items.length, suggestions: edition.suggestions.length }).catch(() => {});
   console.log(
     `wrote ${file}: Nº${week}, ${edition.items.length} entries (${clean.items.length} new or updated), ` +
       `${edition.suggestions.length} suggestions (${edition.suggestions.filter(isReel).length} of them the channels' trailers, ${edition.suggestions.filter((e) => e.random).length} Random's)`,
