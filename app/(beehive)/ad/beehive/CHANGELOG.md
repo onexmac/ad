@@ -12,6 +12,14 @@ Versions: +0.0.1 a small change, +0.0.2 or +0.0.3 a bigger one, +0.0.5 a big one
 
 Open: none.
 
+## 0.1.1 · 2026-12-07 17:08
+
+**Claude:** Beehive has a face of its own now: the Adelante mark in deep green on AD green, for your home screen.
+
+Asked by Marcos, 7 Dec: "Use the filled colocho in ad dark green and a ad green in background. For the icon"
+
+- The app's icon: the mark filled in the logo's second green, #91AB25, on AD green, #ADD010, centred on its core (between its box and its ink's centre), a touch above the middle; 600 of 1024 px wide. As `icon.svg`, `icon.png` (512 px) and `apple-icon.png` (180 px). ([#446](https://github.com/onexmac/ad/pull/446))
+
 ## 0.1.0 · 2026-12-07 17:01
 
 **Claude:** Two machines on the bench: Bee1 and TARS, screwed together in 3D. Tap to blow them apart, tap again to put them back; the sketches they came from are behind the folder key. No screws were lost in testing.
