@@ -1,6 +1,6 @@
-# Beehive changelog
+# Autobod changelog
 
-Beehive shows the devices Adelante designs, in 3D, as spec sheets: assemble them, explode them, turn them, and open the sketch each one came from. It lives at https://magi0s.vercel.app/ad/beehive.
+Autobod (Beehive until 0.1.2) shows the devices Adelante designs, in 3D, as spec sheets: assemble them, explode them, turn them, and open the sketch each one came from. It lives at https://magi0s.vercel.app/ad/beehive.
 
 Versions: +0.0.1 a small change, +0.0.2 or +0.0.3 a bigger one, +0.0.5 a big one, +0.1.0 one too big for that, +0.5.0 only something massive. The second and third numbers roll over like an odometer (0.1.9, then 0.2.0). The whole system: `docs/changelog.md`.
 
@@ -11,6 +11,40 @@ Versions: +0.0.1 a small change, +0.0.2 or +0.0.3 a bigger one, +0.0.5 a big one
 - **0.1.0** A correction to a motion goes both ways: the explosion and the assembly share their speed and ease.
 
 Open: none.
+
+## 0.1.4 · 2026-12-07 17:29
+
+**Claude:** TARS runs on a drill battery now: a slide-on socket high on its back and a 20 V pack that drops onto it. Charge one, swap one, keep counting.
+
+Asked by Marcos, 7 Dec: "In the back of Tars we need a slide socket thing where you plug a dewalt srewdriver battery. Add the batter also behind it (same deal exploded separated)." Then: "Higher, closer to the top, also has to look more like a dewalt battery."
+
+- The socket (SK·20V), on the back panel near its top (its foot 118 mm up, its head 15 mm under the top): an 80 × 110 mm AD green base held by four screws, two L rails running up and down, and the terminal block with three pins at the foot.
+- The pack (BA·20V), drawn after the 20 V slide-on tool batteries with no maker's marks: a black body in two steps (76 × 104 mm, 57 mm deep), grip ribs down both sides, a ribbed release button on its top end, and a yellow label panel with a three-light fuel gauge and its button on the broad face. It slides down onto the rails, its wings under their lips, and rests on the terminals.
+- Exploding, the pack leaves first, up and out (50 mm up, 225 mm back), then the socket's screws, then the socket (150 mm back). The parameters list a new row, Energía, and 32 screws. ([#446](https://github.com/onexmac/ad/pull/446))
+
+## 0.1.3 · 2026-12-07 17:21
+
+**Claude:** TARS's drawer got a clean white floor, so the pieces it counts stand out. Flip it over and it's still AD green underneath.
+
+Asked by Marcos, 7 Dec: "Can you have the floor (on the top side of the drawer be white. Bottom stays as green."
+
+- TARS's drawer floor: its top face is white plastic (#ECEEE9, the same moulded finish), a 0.6 mm skin between the walls; the underside and the walls stay AD green. ([#446](https://github.com/onexmac/ad/pull/446))
+
+## 0.1.2 · 2026-12-07 17:18
+
+**Claude:** New name on the door: Beehive is now Autobod. Same machines, same bench, same screws.
+
+Asked by Marcos, 7 Dec: "Change the title from beehive to autobod"
+
+- The title reads Autobod: the big title, the config block (`/* AUTOBOD */`), the browser tab, the home-screen name and the portal's list. The address stays /ad/beehive. ([#446](https://github.com/onexmac/ad/pull/446))
+
+## 0.1.1 · 2026-12-07 17:08
+
+**Claude:** Beehive has a face of its own now: the Adelante mark in deep green on AD green, for your home screen.
+
+Asked by Marcos, 7 Dec: "Use the filled colocho in ad dark green and a ad green in background. For the icon"
+
+- The app's icon: the mark filled in the logo's second green, #91AB25, on AD green, #ADD010, centred on its core (between its box and its ink's centre), a touch above the middle; 600 of 1024 px wide. As `icon.svg`, `icon.png` (512 px) and `apple-icon.png` (180 px). ([#446](https://github.com/onexmac/ad/pull/446))
 
 ## 0.1.0 · 2026-12-07 17:01
 
