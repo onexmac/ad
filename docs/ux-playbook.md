@@ -634,7 +634,29 @@ doesn't load the scroller or its animation library. Two things to carry over:
   touch (`getBoundingClientRect`). Watch the box with a `ResizeObserver`; the
   frame moves when the browser's bars do, with no `resize` on the window.
 
+### A page that isn't React (Beehive, `/ad/beehive`)
+
+`mountVvv(host, { fit, radius, gutter, className })` in
+`components/vvv/plain.ts` lays the same ground and frame with plain DOM, locks
+the document the same way and measures with the same code
+(`components/vvv/measure.ts`, which `useVvvInset` wraps too). It returns
+`{ frame, stop }`: put the page in `frame`, and keep overlays (Beehive's photo
+viewer) outside it, on the host, so the frame's clip doesn't cut them. Beehive's
+artifact runs the same `mountBeehive`, so the artifact is a vvt as well.
+
+| Value | Beehive (vvt) |
+|---|---|
+| Frame radius | 28 px (bottom only) |
+| Gutter | 6 px |
+| Frame surface | `--ground` `#55585c`; `html, body` and `themeColor` black |
+
 ### What not to do (each one happened)
+
+- **Don't ship an app, or its artifact, whose document scrolls.** Every app is
+  a vvv (vvs or vvt). In the Claude app's artifact viewer a scrolling document
+  bounces onto white, at the top and at the bottom: Marcos, 7 Dec, Beehive:
+  "see the white bar on top when i scroll, fix it at the bottom as well". The
+  fix was the frame, not a background colour.
 
 - **Don't fake the frame with corner masks over a scrolling document.** The
   first version pinned black quarter-rounds to the screen's corners. The
