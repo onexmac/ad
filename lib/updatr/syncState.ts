@@ -1,7 +1,7 @@
 /**
  * What Updatr keeps about its reader, in the shape the devices and the server
- * share: the taste log (verdicts, follows, reads), the followed entries and
- * the entries already opened. Plain data, and two rules:
+ * share: the taste log (verdicts, follows, reads), the followed entries, the
+ * entries already opened and the algorithm's mix. Plain data, and two rules:
  *
  * - merge: for the same thing, whichever side touched it last wins; a thing
  *   taken back stays as a mark with its time, so the taking back travels too.
@@ -35,7 +35,20 @@ export type SyncState = {
   watch: Record<string, { at: number; on: boolean }>;
   /** Entry ids opened, oldest first. */
   seen: string[];
+  /** The algorithm's mix (lib/updatr/mix.ts), once the reader has set one. */
+  mix?: Mix;
 };
+
+/**
+ * The algorithm's mix, in points of a hundred: the share of the issue for
+ * the games the reader follows (watched), for new games news from their
+ * sources (sources), and the rest, the pool, for Random: any top source, on
+ * the topics they see most (lib/updatr/mix.ts).
+ */
+export type Mix = { watched: number; sources: number; at: number };
+export const DEFAULT_MIX = { watched: 30, sources: 70 } as const;
+/** Random's points: whatever Watched and Sources leave. */
+export const randomOf = (m: { watched: number; sources: number }) => 100 - m.watched - m.sources;
 
 export const EMPTY: SyncState = { v: 1, taste: {}, watch: {}, seen: [] };
 
@@ -52,6 +65,17 @@ const time = (v: unknown, now: number): number | null =>
   typeof v === "number" && Number.isFinite(v) && v >= 0 && v < now + 86_400_000 ? Math.floor(v) : null;
 
 const isObject = (v: unknown): v is Record<string, unknown> => !!v && typeof v === "object" && !Array.isArray(v);
+
+const points = (v: unknown) => (typeof v === "number" && Number.isInteger(v) && v >= 0 && v <= 100 ? v : null);
+/** A mix as it arrives: whole points, none negative, a hundred at most between Watched and Sources. */
+export function cleanMix(raw: unknown, now = Date.now()): Mix | undefined {
+  if (!isObject(raw)) return undefined;
+  const watched = points(raw.watched);
+  const sources = points(raw.sources);
+  const at = time(raw.at, now);
+  if (watched === null || sources === null || at === null || watched + sources > 100) return undefined;
+  return { watched, sources, at };
+}
 
 /** The newest `max` of a keyed set, by its `at`. */
 function newest<T extends { at: number }>(rec: Record<string, T>, max: number): Record<string, T> {
@@ -90,7 +114,8 @@ export function clean(input: unknown, now = Date.now()): SyncState {
     }
   }
   const seen = Array.isArray(input.seen) ? [...new Set(input.seen.filter((s): s is string => typeof s === "string" && ID.test(s)))].slice(-MAX_SEEN) : [];
-  return { v: 1, taste: newest(taste, MAX_TASTE), watch: newest(watch, MAX_WATCH), seen };
+  const mix = cleanMix(input.mix, now);
+  return { v: 1, taste: newest(taste, MAX_TASTE), watch: newest(watch, MAX_WATCH), seen, ...(mix ? { mix } : {}) };
 }
 
 /** Two states as one: per thing, the side that touched it last; what was opened on either. */
@@ -100,7 +125,8 @@ export function merge(a: SyncState, b: SyncState): SyncState {
   const watch: SyncState["watch"] = { ...a.watch };
   for (const [k, m] of Object.entries(b.watch)) if (!watch[k] || m.at > watch[k].at) watch[k] = m;
   const seen = [...new Set([...a.seen, ...b.seen])].slice(-MAX_SEEN);
-  return { v: 1, taste: newest(taste, MAX_TASTE), watch: newest(watch, MAX_WATCH), seen };
+  const mix = !a.mix ? b.mix : !b.mix || a.mix.at >= b.mix.at ? a.mix : b.mix;
+  return { v: 1, taste: newest(taste, MAX_TASTE), watch: newest(watch, MAX_WATCH), seen, ...(mix ? { mix } : {}) };
 }
 
 /** The same content? (Key order aside.) */
@@ -114,6 +140,7 @@ export function same(a: SyncState, b: SyncState): boolean {
         .sort()
         .map((k) => [k, s.watch[k].at, s.watch[k].on]),
       [...s.seen].sort(),
+      s.mix ? [s.mix.watched, s.mix.sources, s.mix.at] : null,
     ]);
   return flat(a) === flat(b);
 }
@@ -124,9 +151,15 @@ export type Opened = { id: string; share: number };
 /**
  * What the daily research may know of the reader: entry ids only, newest
  * first; the stories opened, the most taken in first (an opening counts 20,
- * the share taken in 20 at most: lib/updatr/telemetry.ts).
+ * the share taken in 20 at most: lib/updatr/telemetry.ts); and the mix.
  */
-export function digest(s: SyncState): { likes: string[]; dislikes: string[]; follows: string[]; opened: Opened[] } {
+export function digest(s: SyncState): {
+  likes: string[];
+  dislikes: string[];
+  follows: string[];
+  opened: Opened[];
+  mix: { watched: number; sources: number; random: number };
+} {
   const verdicts = Object.entries(s.taste)
     .filter(([k, m]) => k.endsWith("|verdict") && !m.gone)
     .sort((a, b) => b[1].at - a[1].at)
@@ -156,6 +189,8 @@ export function digest(s: SyncState): { likes: string[]; dislikes: string[]; fol
       .sort((a, b) => b[1].share - a[1].share || b[1].at - a[1].at)
       .slice(0, 40)
       .map(([id, o]) => ({ id, share: Math.round(o.share * 100) / 100 })),
+    // Numbers only: the research turns them into how many stories of each it brings (scripts/updatr/generate.mjs).
+    mix: { ...(s.mix ? { watched: s.mix.watched, sources: s.mix.sources } : DEFAULT_MIX), random: randomOf(s.mix ?? DEFAULT_MIX) },
   };
 }
 

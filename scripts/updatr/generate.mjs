@@ -12,6 +12,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import { Brief, FRANCHISES, GAMES, KINDS } from "./schema.mjs";
 import { CHANNELS } from "./channels.mjs";
+import { DEFAULT_MIX } from "./reader.mjs";
 
 /** The model, overridable with the repository variable UPDATR_MODEL. */
 const MODEL = process.env.UPDATR_MODEL || "claude-opus-5-5";
@@ -22,12 +23,37 @@ const followed = FRANCHISES.filter((f) => f.id !== "radar");
 /** The reader's sources (data/updatr/channels.json): the only ones the new content comes from. */
 const SOURCES = CHANNELS.map((c) => (c.sites?.length ? `${c.name} (${c.sites.join(", ")}, and its YouTube channel)` : `the ${c.name} YouTube channel`)).join("; ");
 
+/**
+ * The algorithm's mix (lib/updatr/mix.ts, read by scripts/updatr/reader.mjs):
+ * how many stories each part asks for, at its points of a hundred. Sixteen to
+ * twenty-eight at seventy, the new content's default share; Random asks for a
+ * few at least whenever it has points, so the app has some to pick from.
+ */
+const mixOf = (taste) => taste?.mix ?? DEFAULT_MIX;
+const range = (points, floor = [3, 5]) => (points > 0 ? [Math.max(floor[0], Math.round((16 * points) / 70)), Math.max(floor[1], Math.round((28 * points) / 70))] : [0, 0]);
+/** What Random searches: the reader's topics, else the genres of the games they follow. */
+const topicsOf = (taste) => (taste?.topics?.length ? taste.topics : [...new Set(followed.map((f) => f.genre).filter(Boolean))]);
+
 /** What the reader did in the app (scripts/updatr/reader.mjs), as a paragraph of the brief. */
 const LIST = (head, lines) => (lines.length ? `\n${head}:\n${lines.map((t) => `- ${t}`).join("\n")}` : "");
 const TASTE = (taste) =>
   taste
     ? `What this reader did in the app, newest first.${LIST("More like these (they said so)", taste.more)}${LIST("Less like these (they said so)", taste.less)}${LIST("Opened, with how much of each they took in (read, or of its video watched)", taste.opened ?? [])}${LIST("Following (they want to hear when these move)", taste.following)}\nWeigh these 30 : 20 : 20: what they said more or less of counts most; what they opened counts less; how much of a story they took in counts as much again at most, as a share of the story's own length (a long video counts no more than a short post). Use it to choose the NEW CONTENT (lean toward what they asked for more of and spent time on, away from what they turned down, and still bring a few things outside it) and to judge what matters to them. It never removes or shortens news about a followed game.\n\n`
     : "";
+
+const NEW_CONTENT = (taste) => {
+  const points = mixOf(taste).sources;
+  if (!points) return "";
+  const [a, b] = range(points);
+  return `Separately, the NEW CONTENT, ${points} points of a hundred of the issue: ${a} to ${b} stories of video games news, ONLY from the reader's sources: ${SOURCES}. A story found elsewhere goes in only when one of these carries it, and then from that one. The week in games at large, on any platform, beyond this reader's list: games announced or revealed, release dates set or moved, launches, major updates and expansions, showcases and trailers, big demos and betas. Different games and studios rather than several stories on one. Not film, TV or books, nothing about a followed game (that goes above), and no business news unless it changes a release. Each sourced the same way.\n\n`;
+};
+
+const RANDOM = (taste) => {
+  const points = mixOf(taste).random;
+  if (!points) return "";
+  const [a, b] = range(points, [2, 4]);
+  return `And RANDOM, ${points} points of a hundred of the issue: ${a} to ${b} stories of video games news from ANY top source (the major games press, the studios' and publishers' own blogs and channels), not only the reader's, on the topics this reader sees most: ${topicsOf(taste).join(", ")}. Games beyond the reader's list, none of them a story of the new content; nothing about a followed game. The best of the week on those topics, each sourced the same way.\n\n`;
+};
 
 const RESEARCH = ({ date, label, days, known, bare = [], taste = null }) => `Today is ${date}. You are updating ${label} of Updatr, a magazine-style tracker for one reader. It follows these, each for something specific:
 ${followed.map((f) => `- ${f.name}${f.studio !== "—" ? ` (${f.studio})` : ""}: ${f.watching}.`).join("\n")}
@@ -40,18 +66,31 @@ ${known.length ? `Already in the tracker (id, title, date):\n${known.map((k) => 
 
 ${bare.length ? `These stories are in the tracker without a picture (their page has none). For each, find up to three other pages about the same story (the official post, other outlets, the store or video page) that carry its key art or a screenshot:\n${bare.map((b) => `- [${b.id}] ${b.title} (${b.url})`).join("\n")}\n\n` : ""}For each followed GAME (not Film, Books or TV), its NEXT season or major update: its name and what it brings; whether its date is official (from the studio or publisher), an estimate (say whose) or not announced at all; the date, and the exact time it goes live with its time zone when a source gives it; and in a few words what is live now. Never estimate a date yourself: report another's estimate as one, or say it is not announced.
 
-${TASTE(taste)}Separately, the NEW CONTENT, seven tenths of the issue: 16 to 28 stories of video games news, about twice as many as the stories above, ONLY from the reader's sources: ${SOURCES}. A story found elsewhere goes in only when one of these carries it, and then from that one. The week in games at large, on any platform, beyond this reader's list: games announced or revealed, release dates set or moved, launches, major updates and expansions, showcases and trailers, big demos and betas. Different games and studios rather than several stories on one. Not film, TV or books, nothing about a followed game (that goes above), and no business news unless it changes a release. Each sourced the same way.
+${TASTE(taste)}${NEW_CONTENT(taste)}${RANDOM(taste)}Rules: only what the sources support; every story needs the URL of the page it comes from (a story without one is not published); never estimate a date; if a value is missing, say so. Separate fact from opinion. For a story about one game outside the reader's list, note its genre as its store page or the press puts it. Return prose notes, organised by story. No JSON.`;
 
-Rules: only what the sources support; every story needs the URL of the page it comes from (a story without one is not published); never estimate a date; if a value is missing, say so. Separate fact from opinion. For a story about one game outside the reader's list, note its genre as its store page or the press puts it. Return prose notes, organised by story. No JSON.`;
+const SUGGESTIONS = (taste) => {
+  const [a, b] = range(mixOf(taste).sources);
+  return b
+    ? `"suggestions": ${a} to ${b} stories of video games news from the new content, same format, each from one of the reader's sources (${SOURCES}): its "url" is that source's page or video. None repeats an item. Use franchise "radar" when it is not one of the followed ones.`
+    : `"suggestions": [] (none asked for).`;
+};
+const RANDOM_LIST = (taste) => {
+  const points = mixOf(taste).random;
+  const [a, b] = range(points, [2, 4]);
+  return points
+    ? `"random": ${a} to ${b} stories from RANDOM, same format, from any top source, on the reader's topics. Franchise "radar". None repeats an item or a suggestion.`
+    : `"random": [] (none asked for).`;
+};
 
-const STRUCTURE = ({ date, label, notes, known, bare = [] }) => `Turn these notes into ${label} of Updatr, as of ${date}.
+const STRUCTURE = ({ date, label, notes, known, bare = [], taste = null }) => `Turn these notes into ${label} of Updatr, as of ${date}.
 
 NOTES:
 ${notes}
 
 Rules:
 - "items": 6 to 14 stories for the followed franchises. ONE ITEM IS ONE STORY.
-- "suggestions": 16 to 28 stories of video games news from the new content, about twice as many as the items, same format, each from one of the reader's sources (${SOURCES}): its "url" is that source's page or video. None repeats an item. Use franchise "radar" when it is not one of the followed ones.
+- ${SUGGESTIONS(taste)}
+- ${RANDOM_LIST(taste)}
 - "id": short, lowercase, hyphenated, prefixed with the franchise's code in lowercase (for example "tf-season-9", "zzz-2-5-agents").${known.length ? ` If a story continues one already in the tracker, use exactly its id: ${known.map((k) => k.id).join(", ")}.` : ""}
 - "franchise": one of ${FRANCHISES.map((f) => f.id).join(", ")}.
 - "kind": one of ${KINDS.join(", ")}.

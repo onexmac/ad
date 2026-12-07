@@ -1,16 +1,53 @@
 /**
  * Updatr: what the research may know of the reader. The app keeps what they
  * liked, turned down, follow and opened (with the share of each taken in:
- * lib/updatr/telemetry.ts) on its server (lib/updatr/syncServer.ts);
+ * lib/updatr/telemetry.ts), and the algorithm's mix (lib/updatr/mix.ts), on
+ * its server (lib/updatr/syncServer.ts);
  * the edition's run asks for it, showing the token GitHub signed for this
  * run (UPDATR_RUN_TOKEN, set by the workflow; no secret is involved).
  *
  * Only ids come back. Each is looked up in the editions already in the repo,
  * so the words that reach the prompt are the tracker's own, never text a
- * device sent. Any failure means "no taste": the research runs as it always
- * has.
+ * device sent; the topics Random searches for are counted from those words
+ * too. Any failure means "no taste": the research runs as it always has, at
+ * the default mix.
  */
+import { FRANCHISES } from "./schema.mjs";
+
 const SITE = process.env.UPDATR_SITE || "https://magi0s.vercel.app";
+/** The mix by default (lib/updatr/syncState.ts, DEFAULT_MIX). */
+export const DEFAULT_MIX = { watched: 30, sources: 70, random: 0 };
+const GENRE = new Map(FRANCHISES.filter((f) => f.genre).map((f) => [f.id, f.genre]));
+
+/** The mix as the server sent it: whole points that add up to a hundred, else the default. */
+function mixOf(raw) {
+  const p = (v) => (Number.isInteger(v) && v >= 0 && v <= 100 ? v : null);
+  const m = { watched: p(raw?.watched), sources: p(raw?.sources), random: p(raw?.random) };
+  return m.watched !== null && m.sources !== null && m.random !== null && m.watched + m.sources + m.random === 100 ? m : { ...DEFAULT_MIX };
+}
+
+/**
+ * The topics the reader sees most, as the app counts them (lib/updatr/taste.ts,
+ * topTopics): the genres and tags of what they liked, followed and opened,
+ * each by its weight (a like 1, a follow 0.6, an opening 2/3 and as much again
+ * for all of it taken in). Topics, not games: the games are Watched's.
+ */
+function topicsOf(byId, out, max = 6) {
+  const sum = new Map();
+  const add = (id, w) => {
+    const e = byId.get(id);
+    if (!e) return;
+    const genre = e.genre ?? GENRE.get(e.franchise);
+    for (const t of [...(genre ? [genre] : []), ...(e.tags ?? [])]) sum.set(t, (sum.get(t) ?? 0) + w);
+  };
+  for (const id of Array.isArray(out.likes) ? out.likes : []) add(id, 1);
+  for (const id of Array.isArray(out.follows) ? out.follows : []) add(id, 0.6);
+  for (const o of Array.isArray(out.opened) ? out.opened : []) if (o && typeof o.id === "string") add(o.id, (2 / 3) * (1 + Math.min(1, Math.max(0, Number(o.share) || 0))));
+  return [...sum]
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, max)
+    .map(([t]) => t);
+}
 
 export async function readerTaste(editions) {
   const token = process.env.UPDATR_RUN_TOKEN;
@@ -38,9 +75,20 @@ export async function readerTaste(editions) {
         const share = Math.round(Math.min(1, Math.max(0, Number(o.share) || 0)) * 100);
         return `${lines([o.id], 1)[0]} (${share ? `${share}% taken in` : "opened"})`;
       });
-    const taste = { more: lines(out.likes, 20), less: lines(out.dislikes, 20), following: lines(out.follows, 12), opened };
-    console.log(`reader: ${taste.more.length} liked, ${taste.less.length} turned down, ${taste.opened.length} opened, ${taste.following.length} followed`);
-    return taste.more.length || taste.less.length || taste.opened.length || taste.following.length ? taste : null;
+    const taste = {
+      more: lines(out.likes, 20),
+      less: lines(out.dislikes, 20),
+      following: lines(out.follows, 12),
+      opened,
+      mix: mixOf(out.mix),
+      topics: topicsOf(byId, out),
+    };
+    console.log(
+      `reader: ${taste.more.length} liked, ${taste.less.length} turned down, ${taste.opened.length} opened, ${taste.following.length} followed; ` +
+        `mix ${taste.mix.watched}:${taste.mix.sources}:${taste.mix.random}${taste.topics.length ? `; topics ${taste.topics.join(", ")}` : ""}`,
+    );
+    const said = taste.more.length || taste.less.length || taste.opened.length || taste.following.length;
+    return said || taste.mix.random || taste.mix.sources !== DEFAULT_MIX.sources ? taste : null;
   } catch (err) {
     console.log(`reader: not reachable (${err instanceof Error ? err.message : err})`);
     return null;

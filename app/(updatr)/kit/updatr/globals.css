@@ -621,3 +621,119 @@ html:has(.u-frame) body {
 :is([data-theme="noir"], [data-theme="hyperion"]) .poster[data-brand] .poster-text {
   line-height: 0.92;
 }
+
+/* ============================================================
+ * The algorithm's panel (components/updatr/Algorithm.tsx): a HUD in the
+ * look's own colours. Lit bars in the ink, the pool's in the accent, unlit
+ * ones in the steel; a lit bar glows a little, the way a lit segment does.
+ * ============================================================ */
+.u-hud {
+  background: var(--paper);
+}
+.u-hud-rail {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 16px;
+}
+.u-hud-label {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  line-height: 16px;
+  text-transform: uppercase;
+}
+[data-theme="hyperion"] .u-hud-label {
+  font-family: var(--font-michroma), sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+}
+/* A hairline to a small square, as the look's rails end. */
+.u-hud-line {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 16px;
+  height: 1px;
+  background: var(--rule-soft);
+}
+.u-hud-line::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  right: 0;
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--ink-soft);
+  background: var(--paper);
+}
+.u-hud-value {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  font-size: 24px;
+  letter-spacing: -0.02em;
+  line-height: 0.9;
+}
+[data-theme="hyperion"] .u-hud-value {
+  font-family: var(--font-archivo), sans-serif;
+  font-stretch: 125%;
+  font-weight: 700;
+}
+/* The bars and a finger's room around them: a drag on it sets the row, and never scrolls the page. */
+.u-hud-hit {
+  flex: 1 1 0;
+  min-width: 0;
+  margin: -10px 0;
+  padding: 10px 0;
+  touch-action: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.u-hud-track {
+  display: flex;
+  gap: 7px;
+  height: 28px;
+}
+.u-hud-group {
+  display: flex;
+  flex: 1 1 0;
+  gap: 3px;
+}
+.u-hud-bar {
+  position: relative;
+  flex: 1 1 0;
+  border-radius: 1.5px;
+  background: var(--steel);
+}
+.u-hud-bar-on {
+  background: var(--ink);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--ink) 40%, transparent);
+}
+.u-hud-bar-hot {
+  background: var(--accent);
+  box-shadow: 0 0 7px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+/* Where the default sits: a small triangle over its bar. */
+.u-hud-mark {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  translate: -50% 0;
+  border-top: 4px solid var(--ink-soft);
+  border-right: 3.5px solid transparent;
+  border-left: 3.5px solid transparent;
+}
+.u-hud-key {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 28px;
+  border: 1px solid var(--rule-soft);
+}
+/* The pool's row has no keys: its name stands where they are. */
+.u-hud-pool {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 78px;
+  height: 28px;
+}

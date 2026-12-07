@@ -37,6 +37,8 @@ const LATEST = path.join(ROOT, "public/kit/updatr/latest.json");
 const KEEP = 12;
 /** How many suggestions a week keeps (newest first): enough for seven tenths of an issue (SUGGESTED_SHARE, lib/updatr/taste.ts). The channels' trailers are counted apart (channels.mjs). */
 const POOL = 40;
+/** How many of Random's a week keeps (newest first): from any top source, on the reader's topics (lib/updatr/mix.ts). */
+const RANDOM_POOL = 24;
 
 const arg = (name) => {
   const i = process.argv.indexOf(`--${name}`);
@@ -254,8 +256,9 @@ async function main() {
     // Briefs written before these fields existed.
     raw.pictures ??= [];
     raw.next ??= [];
+    raw.random ??= [];
     for (const n of raw.next) n.also ??= [];
-    for (const e of [...raw.items, ...raw.suggestions]) {
+    for (const e of [...raw.items, ...raw.suggestions, ...raw.random]) {
       e.also ??= [];
       e.video ??= null;
     }
@@ -284,16 +287,29 @@ async function main() {
   const withPages = (list) => list.map((e) => (!e.image && morePages.has(e.id) ? { ...e, also: [...(e.also ?? []), ...morePages.get(e.id)] } : e));
   const items = withPages(merge(current?.items ?? [], withOld(clean.items).map(store)));
   const itemIds = new Set(items.map((e) => e.id));
-  // The new content is the research's stories, from the reader's sources only, and, counted apart, the channels' trailers.
+  // The new content is the research's stories, from the reader's sources only;
+  // Random's, from any top source on the reader's topics (lib/updatr/mix.ts);
+  // and, counted apart, the channels' trailers.
   const pool = current?.suggestions ?? [];
-  const stories = withPages(merge(pool.filter((e) => !isReel(e)), withOld(clean.suggestions).map(store), POOL).filter((e) => !itemIds.has(e.id)));
-  const checked = await attachVideos([...items, ...stories]);
-  const ours = checked.slice(items.length).filter(fromSources);
+  const stories = withPages(merge(pool.filter((e) => !isReel(e) && !e.random), withOld(clean.suggestions).map(store), POOL).filter((e) => !itemIds.has(e.id)));
+  const storyIds = new Set(stories.map((e) => e.id));
+  const randoms = withPages(
+    merge(
+      pool.filter((e) => e.random),
+      withOld(clean.random).map(store),
+      RANDOM_POOL,
+    ).filter((e) => !itemIds.has(e.id) && !storyIds.has(e.id)),
+  );
+  const checked = await attachVideos([...items, ...stories, ...randoms]);
+  const fresh = checked.slice(items.length, items.length + stories.length);
+  const ours = fresh.filter(fromSources);
   if (ours.length < stories.length) {
-    const off = checked.slice(items.length).filter((e) => !fromSources(e));
+    const off = fresh.filter((e) => !fromSources(e));
     console.log(`sources: ${ours.length} of ${stories.length} new stories are from the reader's sources; dropped ${off.map((e) => hostOf(e.url ?? "") || "no page").join(", ")}`);
   }
-  const told = [...checked.slice(0, items.length), ...ours];
+  const theirs = checked.slice(items.length + stories.length);
+  if (theirs.length) console.log(`random: ${theirs.length} stories from any top source on the reader's topics`);
+  const told = [...checked.slice(0, items.length), ...ours, ...theirs];
   const kept = pool.filter(isReel);
   // A trailer a story already carries (this week's or last week's) is not added again.
   const shown = [...told, ...(previous?.items ?? []), ...(previous?.suggestions ?? [])];
@@ -334,7 +350,7 @@ async function main() {
   await fs.writeFile(path.join(DATA, file), JSON.stringify(edition, null, 2) + "\n");
   console.log(
     `wrote ${file}: Nº${week}, ${edition.items.length} entries (${clean.items.length} new or updated), ` +
-      `${edition.suggestions.length} suggestions (${edition.suggestions.filter(isReel).length} of them the channels' trailers)`,
+      `${edition.suggestions.length} suggestions (${edition.suggestions.filter(isReel).length} of them the channels' trailers, ${edition.suggestions.filter((e) => e.random).length} Random's)`,
   );
   await writeManifest();
 }

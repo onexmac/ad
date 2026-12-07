@@ -90,10 +90,23 @@ export function braid<T>(mine: T[], theirs: T[], share = SUGGESTED_SHARE): T[] {
  * `reserved`: pictures already on the page elsewhere (the posters at the top), so no entry repeats one.
  * `reels`: the channels' trailers of the week, for the Trailers pages only.
  * `lead`: the entry the issue's cover clip is of (scripts/updatr/cover.mjs), which leads then.
+ * `parts`, the algorithm's (lib/updatr/mix.ts). `share`: of the stories, the
+ * part that is not the reader's own. `benched`: entries of the reader's own
+ * the mix leaves out of the stories this time; they keep their dates on the
+ * calendar, which is an index.
  */
-export function buildIssue(items: Item[], franchises: Franchise[], reserved: string[] = [], reels: Item[] = [], lead?: string): Issue {
+export function buildIssue(
+  items: Item[],
+  franchises: Franchise[],
+  reserved: string[] = [],
+  reels: Item[] = [],
+  lead?: string,
+  parts: { share?: number; benched?: ReadonlySet<string> } = {},
+): Issue {
   const all = [...items].sort(byNewest);
-  const pool = all;
+  const share = parts.share ?? SUGGESTED_SHARE;
+  const benched = parts.benched;
+  const pool = benched?.size ? all.filter((i) => !benched.has(i.id)) : all;
   const used = new Set<string>();
   // Pictures already on a page: sources often share one share image (a
   // studio's news pages, say), and the issue never shows a picture twice.
@@ -121,8 +134,9 @@ export function buildIssue(items: Item[], franchises: Franchise[], reserved: str
     return out;
   };
   // The issue is two parts (lib/updatr/taste.ts): what the reader follows,
-  // and new games news their taste picked (`suggested`), three to seven
-  // (SUGGESTED_SHARE). What they follow leads: the cover and the dossier are
+  // and new games news their taste picked (`suggested`: from their sources,
+  // and Random's), in the algorithm's shares (lib/updatr/mix.ts; three to
+  // seven by default). What they follow leads: the cover and the dossier are
   // never a suggestion's. The other part has a lead of its own (the feature),
   // shares the pages of pictures in its share, and fills the For you strip
   // with the rest.
@@ -133,7 +147,7 @@ export function buildIssue(items: Item[], franchises: Franchise[], reserved: str
   const mix = (n: number) => {
     const seen = new Set<string>();
     const out: Item[] = [];
-    for (const i of braid(pick(own, n), pick(other, n))) {
+    for (const i of braid(pick(own, n), pick(other, n), share)) {
       if (out.length >= n) break;
       if (i.image && seen.has(i.image)) continue;
       if (i.image) seen.add(i.image);
@@ -147,7 +161,7 @@ export function buildIssue(items: Item[], franchises: Franchise[], reserved: str
 
   // Dossier: the franchise with the most collabs gets a whole spread.
   const collabCount = new Map<string, number>();
-  for (const i of all) if (i.kind === "collab" && !i.suggested) collabCount.set(i.franchise, (collabCount.get(i.franchise) ?? 0) + 1);
+  for (const i of pool) if (i.kind === "collab" && !i.suggested) collabCount.set(i.franchise, (collabCount.get(i.franchise) ?? 0) + 1);
   const dossierId = [...collabCount.entries()].sort((a, b) => b[1] - a[1])[0]?.[0];
   const dossierFranchise = franchises.find((f) => f.id === dossierId);
   const dossierItems = dossierId ? pick((i) => i.franchise === dossierId && leading(i), 8) : [];
@@ -226,6 +240,7 @@ export function buildIssue(items: Item[], franchises: Franchise[], reserved: str
   const week = braid(
     run.filter((i) => !i.suggested),
     run.filter((i) => !!i.suggested),
+    share,
   );
 
   // Only a video: not a story with a page of its own.

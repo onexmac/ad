@@ -34,9 +34,14 @@ Without `ANTHROPIC_API_KEY` the scheduled run changes nothing. The key is the
 repository's Actions secret, the same one Noticss uses.
 
 On the reader's device (no accounts yet): follows (`lib/updatr/watch.ts`),
-likes and the taste model (`lib/updatr/taste.ts`), which picks seven tenths of
-what the issue shows from the suggestion pool and earlier weeks (30:70: what
-the reader follows, and new games news, only from the reader's sources in
-`data/updatr/channels.json`). The model learns from verdicts, follows and the
-telemetry (`lib/updatr/telemetry.ts`: stories opened, and the share of each
-taken in), weighed 30 : 20 : 20; the daily research reads the same.
+likes and the taste model (`lib/updatr/taste.ts`), which picks what the issue
+shows beyond the followed games from the suggestion pool and earlier weeks.
+The algorithm's mix (`lib/updatr/mix.ts`, its slider after Watching) splits
+the issue in points of a hundred: Watched (what the reader follows, 30 by
+default), Sources (new games news only from the reader's sources in
+`data/updatr/channels.json`, 70) and Random, the pool, whatever the other two
+leave (0): stories from any top source on the topics the reader sees most,
+kept in the edition as suggestions marked `random`. The model learns from
+verdicts, follows and the telemetry (`lib/updatr/telemetry.ts`: stories
+opened, and the share of each taken in), weighed 30 : 20 : 20; the daily
+research reads the same, and asks for each part's stories by the mix.

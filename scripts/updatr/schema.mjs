@@ -5,7 +5,9 @@
  * week's file: new entries are added, an entry whose story moved on is
  * replaced under the same id. `suggestions` is the new content: video games
  * news beyond the list, from the reader's sources (data/updatr/channels.json),
- * which their own taste picks from (seven tenths of what the issue shows).
+ * which their own taste picks from (seven tenths of what the issue shows, by
+ * default), and Random's, marked `random`: from any top source, on the
+ * topics the reader sees most (the algorithm's mix, lib/updatr/mix.ts).
  *
  * The model fills the brief through structured output; photos and numbering
  * come after. Dates the sources don't give are null: nothing is invented.
@@ -88,6 +90,8 @@ export const StoredNext = z.object({
 export const Brief = z.object({
   items: z.array(Entry),
   suggestions: z.array(Entry),
+  /** Random's: from any top source, on the topics the reader sees most (lib/updatr/mix.ts); [] when their mix gives it nothing. */
+  random: z.array(Entry),
   pictures: z.array(z.object({ id: z.string(), also: z.array(z.string()) })),
   next: z.array(NextModel),
 });
@@ -116,6 +120,8 @@ export const Stored = z.object({
   mock: z.boolean().optional(),
   /** A trailer from one of the channels (channels.mjs), not a story of the research. */
   reel: z.boolean().optional(),
+  /** Random's: from any top source, on the topics the reader sees most (lib/updatr/mix.ts), not only from the reader's sources. */
+  random: z.boolean().optional(),
 });
 
 /** The cover's clip (scripts/updatr/cover.mjs) and the entry it is of. */
@@ -205,7 +211,13 @@ export function tidy(brief) {
     .filter(sourced)
     .filter((e) => !titles.has(e.title.toLowerCase()) && !ids.has(slug(e.id)))
     .map(fix);
-  for (const e of [...items, ...suggestions]) if (!e.body.length) problems.push(`${e.id}: no body`);
+  for (const e of suggestions) titles.add(e.title.toLowerCase());
+  const random = (brief.random ?? [])
+    .filter(sourced)
+    .filter((e) => !titles.has(e.title.toLowerCase()) && !ids.has(slug(e.id)))
+    .map(fix)
+    .map((e) => ({ ...e, franchise: "radar", random: true }));
+  for (const e of [...items, ...suggestions, ...random]) if (!e.body.length) problems.push(`${e.id}: no body`);
   const pictures = (brief.pictures ?? [])
     .map((p) => ({ id: slug(p.id), also: [...new Set(p.also.filter((u) => /^https?:\/\//.test(u)))].slice(0, 3) }))
     .filter((p) => p.also.length);
@@ -228,5 +240,5 @@ export function tidy(brief) {
         also: [...new Set(n.also.filter((u) => /^https?:\/\//.test(u)))].slice(0, 3),
       };
     });
-  return { brief: { items, suggestions, pictures, next }, problems };
+  return { brief: { items, suggestions, random, pictures, next }, problems };
 }
