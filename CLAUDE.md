@@ -208,6 +208,10 @@
   a padded rim, taken back with a negative margin. Check edges and corners in
   3× screenshots, cropped and enlarged, before shipping (playbook, "Layout and
   chrome" and "How Marcos works").
+- **Both ways** (Marcos, 7 Dec: "One interaction has to go both ways when I
+  ask the correction"): a correction to a motion (its speed, its ease, its
+  timing) applies to the way back too, unless he names one direction. Beehive:
+  he asked the explosion faster and eased out, and the assembly had to match.
 - **Zero jerks** (Eva lingo; Marcos, 4 Dec): nothing on screen jumps. A row
   whose status sends it to another section gets one-tap keys (both off is
   undecided), never a dropdown. It stays put for 2 s showing its new state, then shrinks out on a
