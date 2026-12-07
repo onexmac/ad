@@ -50,6 +50,8 @@
   --rush-dot: #ff3a6a; --rush-wine: #3a0a1a;
   /* the dark over the room behind a card */
   --rush-veil: rgba(0, 0, 0, 0.74);
+  /* on the title, the iCube's light through it: an old TV's cold glow in a dark room */
+  --rush-tv-core: rgba(214, 230, 255, 0.34); --rush-tv-spill: rgba(150, 186, 255, 0.12);
   /* the loop's end screen (rush-loop.js), cyberpunk: near black with a field of dots, neon red frames, the hologram
      yellow at the front to dark red at the back, teal for its wall, its rings and the call */
   --rush-cy-bg: #0b0810; --rush-cy-dot: #2c1424; --rush-cy-panel: #140a12; --rush-cy-ink: #07050a;
@@ -176,6 +178,19 @@
 /* the dark behind a card */
 .rush-veil { position: absolute; inset: 0; border-radius: inherit; background: var(--rush-veil); opacity: 0; transition: opacity 0.25s steps(3, end); }
 .rush-root.rush-veiled .rush-veil { opacity: 1; }
+/* RUSH MODE's title: the iCube shines through the dark, as an old TV in a room with the lights off. The dark opens over
+   its screen (clear to the screen's edge, back to full past twice its size) and its cold light spills round it,
+   flickering as a picture tube does; all of it goes as the camera goes to it (--tv-k). Placed by rush-ui.js, tv() */
+.rush-tv { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; display: none; }
+.rush-root.rush-tv-on.rush-veiled .rush-tv { display: block; opacity: var(--tv-k, 1); }
+.rush-tv::before { content: ""; position: absolute; inset: 0; mix-blend-mode: screen;
+  background: radial-gradient(calc(var(--tv-w) * 1.6) calc(var(--tv-h) * 1.8) at var(--tv-x) var(--tv-y), var(--rush-tv-core) 0%, var(--rush-tv-spill) 42%, transparent 100%);
+  animation: rush-tv-flicker 2.7s steps(1, end) infinite; }
+.rush-still .rush-tv::before { animation: none; }
+@keyframes rush-tv-flicker { 0% { opacity: 1; } 9% { opacity: 0.84; } 12% { opacity: 1; } 37% { opacity: 0.93; } 41% { opacity: 1; } 63% { opacity: 0.78; } 65% { opacity: 0.96; } 70% { opacity: 1; } 88% { opacity: 0.9; } 91% { opacity: 1; } }
+.rush-root.rush-tv-on.rush-veiled .rush-veil {
+  -webkit-mask-image: radial-gradient(calc(var(--tv-w) * 1.05) calc(var(--tv-h) * 1.15) at var(--tv-x) var(--tv-y), transparent 46%, #000 100%);
+  mask-image: radial-gradient(calc(var(--tv-w) * 1.05) calc(var(--tv-h) * 1.15) at var(--tv-x) var(--tv-y), transparent 46%, #000 100%); }
 
 /* A frame (rush-ui.js cuts its corners): a fill inside a ring a pixel wide, and a checker a pixel outside it for a
    glow, all under what is in it */
@@ -348,7 +363,7 @@
 .rush-at { position: absolute; left: 0; top: 0; }
 .rush-across { display: flex; justify-content: center; }
 .rush-pop { animation: rush-pop 0.32s steps(1, end) both; }
-.rush-pop.rush-leave, .rush-rise.rush-leave, .rush-word.rush-leave { animation: rush-out 0.18s steps(1, end) both; }
+.rush-pop.rush-leave, .rush-rise.rush-leave, .rush-risen.rush-leave, .rush-word.rush-leave { animation: rush-out 0.18s steps(1, end) both; }
 .rush-word { animation: rush-word var(--rush-t, 0.7s) steps(1, end) both; }
 .rush-blink { animation: rush-blink 0.24s steps(1, end) infinite; }
 .rush-blink-5 { animation: rush-blink 0.24s steps(1, end) 5; }
@@ -394,7 +409,7 @@
 
 /* The title and the results: centred, and only their keys take a touch */
 .rush-sheet { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; padding: 16px; box-sizing: border-box; }
-.rush-title { display: flex; flex-direction: column; align-items: center; gap: 24px; }
+.rush-title { display: flex; flex-direction: column; align-items: center; gap: 24px; position: relative; top: -13%; }   /* above the middle, so the iCube shows beside RUSH, under it (Marcos, 6 Dec: "raise it a little bit so the icm is visible from there") */
 .rush-title > .rush-block { margin-bottom: 16px; }
 .rush-title .rush-lines { gap: 10px; }
 .rush-title .rush-lines > .rush-kana { margin-bottom: 0; }
@@ -403,6 +418,11 @@
 @keyframes rush-hop { 0%, 30%, 100% { transform: translateY(0); } 8% { transform: translateY(-8px); } 16% { transform: translateY(-12px); } 24% { transform: translateY(4px); } }
 .rush-best { color: var(--rush-cream); letter-spacing: 2px; }
 .rush-rise { animation: rush-rise 0.4s steps(1, end) both; }
+/* (eva01) the title in the room (rush-ui.js, space()): the sheet a plane under the camera's perspective, its pieces at
+   depths of their own; nothing of it takes a touch while the camera is away, and the dark behind it follows the camera */
+.rush-root.rush-3d :is(.rush-sheet, .rush-title, .rush-block, .rush-lines) { transform-style: preserve-3d; }
+.rush-root.rush-3d .rush-key, .rush-root.rush-held .rush-key { pointer-events: none; }   /* (the title away in the room, or under a finger: START off) */
+.rush-root.rush-3d .rush-veil { transition: none; }
 .rush-wait { opacity: 0; }
 @keyframes rush-rise { 0% { transform: translateY(48px); opacity: 0; } 25% { transform: translateY(24px); opacity: 1; } 50% { transform: translateY(-8px); opacity: 1; } 75%, 100% { transform: translateY(0); opacity: 1; } }
 /* the results: a poster panel with RESULT on its tag. Its corners are its own: it stands 16 or more in from the frame
