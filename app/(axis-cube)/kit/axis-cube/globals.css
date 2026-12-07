@@ -353,6 +353,7 @@ html:has(.axis-loader:not(.out)), html:has(.axis-loader:not(.out)) body { backgr
   --rush-b1: var(--rush-candy-1); --rush-b2: var(--rush-candy-2); --rush-b3: var(--rush-candy-3); --rush-b4: var(--rush-candy-4); --rush-sd: var(--rush-candy-side);
 }
 .axis .log.news-candy .news-lede { color: var(--rush-candy-2); }
+.axis .log.news-candy .news-sub { margin: -6px 0 22px; text-align: center; }   /* the title's own line, centred under it */
 .axis .log.news-candy .rel { border-top-color: color-mix(in srgb, var(--rush-candy-2) 40%, transparent); }
 .axis .log.news-candy .rel h3 .num { background: var(--rush-candy); color: var(--rush-candy-w); }
 .axis .log.news-candy .rel h3 .v { color: var(--rush-candy-2); }
