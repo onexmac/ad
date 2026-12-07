@@ -124,7 +124,7 @@ Asked by Marcos, 7 Dec: "And as soon as the user press ok have the cubes drop."
 
 - **Before.** A cube due to a player dropped once the ottoman had been in view a moment, and What's New came up at about the same time over the whole frame, so the drop could happen behind it.
 - **Now.** While What's New is still to come or up, nothing drops. The moment it's put away (OK, a pull down, a slide right), whatever is due drops: the first as the card goes down, the next a second and a half later. A player with no card to read gets the drop as before.
-- **Tested** in a browser on the app as built for magi0s, opened with three players' storage. Due both cubes and not yet shown the card: the card first, both cubes held up; OK, and both dropped open, one after the other. Due both cubes, card already had: the drop on its own. A first visit: the card, and nothing to drop. In eva01, the same on every open. No errors. ([#PR](https://github.com/onexmac/ad/pull/PR))
+- **Tested** in a browser on the app as built for magi0s, opened with three players' storage. Due both cubes and not yet shown the card: the card first, both cubes held up; OK, and both dropped open, one after the other. Due both cubes, card already had: the drop on its own. A first visit: the card, and nothing to drop. In eva01, the same on every open. No errors. ([#447](https://github.com/onexmac/ad/pull/447))
 
 ## 4.4.2 · 2026-12-07 17:45
 
@@ -134,7 +134,7 @@ Asked by Marcos, 7 Dec: "Can we use the candy cane interface for the what's new 
 
 - **The card.** Rush's Candy Cane, on What's New's own card: a frame of fat red and white stripes on the slant, the tile Rush's rings use, stepping a pixel at a time so it turns like a barber's pole, and the candy's dark red inside. FELIZ NAVIDAD in two lines, centred, in Rush's letters in peppermint; under it, We bring gifts. (Traemos regalos. in Spanish). Each big thing's name on a red bar, the line where the list is cut in the same stripes, and OK a red key with a white edge.
 - **Whose.** The look belongs to the newest thing on the card (news.js: its look, its title and its line): the Mirror Cube and the Skewb carry it. So it shows to whoever gets that line: players not back since before 4.3.4, and first visits. Whoever opened 4.3.7 already had that line on the plain card, and gets no card this time.
-- **Tested** in a browser on the app as built for magi0s (the card for a player due both cubes, and for a first visit) and in eva01, with the frame's corners checked at 3×: the stripes' inner curve runs with the frame's. No errors. ([#PR](https://github.com/onexmac/ad/pull/PR))
+- **Tested** in a browser on the app as built for magi0s (the card for a player due both cubes, and for a first visit) and in eva01, with the frame's corners checked at 3×: the stripes' inner curve runs with the frame's. No errors. ([#447](https://github.com/onexmac/ad/pull/447))
 
 ## 4.4.0 · 2026-12-07 17:45
 
@@ -145,7 +145,7 @@ Reported by Marcos, 7 Dec: "People find the 4x4 face too hard"
 - **The cause.** The 4×4's Rush mix turned any of its four layers, the two inner slices included. An inner turn carries part of a face's middle four off it, and bringing them back takes the inner rows of dots, which no other cube in Rush asks for.
 - **Now.** Its one face (stage 17), two faces (19) and Beat Beat (14) are mixed by the outer layers only: the middles never leave, the pairs never split. The turns are as many as before (5, 5 and 6, and 2 more each loop). Its last face (22) still turns only its top layer.
 - **Don't** mix a stage with moves its goal never meant to ask for. A face stage asks for a face; a 4×4's middle is another puzzle.
-- **Tested** in a browser (eva02): stages 14, 17 and 19, three mixes each, every turn an outer layer; stage 22 as before. No errors. ([#PR](https://github.com/onexmac/ad/pull/PR))
+- **Tested** in a browser (eva02): stages 14, 17 and 19, three mixes each, every turn an outer layer; stage 22 as before. No errors. ([#447](https://github.com/onexmac/ad/pull/447))
 
 ## 4.3.9 · 2026-12-07 17:45
 
@@ -156,7 +156,7 @@ Reported by Marcos, 7 Dec: "Also the time keeps running if the player touches th
 - **The cause.** A tap on the ICM with a cube in hand takes the camera to its screen (Rush's top ten). Rush's clock ran on every frame of a stage being played, wherever the camera was, and nothing can be turned from there.
 - **Now.** While the screen is up, the clock holds; it runs again the moment the camera starts back. No pause card: the run goes on as it was.
 - **Don't** let a timed game's clock run while the player can't play.
-- **Tested** in a browser (eva02): the clock held through three seconds at the screen and ran again once back. No errors. ([#PR](https://github.com/onexmac/ad/pull/PR))
+- **Tested** in a browser (eva02): the clock held through three seconds at the screen and ran again once back. No errors. ([#447](https://github.com/onexmac/ad/pull/447))
 
 ## 4.3.8 · 2026-12-07 17:45
 
@@ -168,7 +168,7 @@ Reported by Marcos, 7 Dec: "Check the bug reports, cubes are staying exploded."
 - **Now.** Every way a stage's cube arrives without a mix closes it, and a hold that ends lets its cube close unless that cube's own mix is running.
 - **Don't** leave something to be undone only by the end of a show. Whatever opens it for the show closes it on every way out, the ways that skip the show included.
 - **The reports.** The stats page's bug reports stop at 3 Dec and carry no words, so this came from the code, not from them.
-- **Tested** in a browser (eva02): a run put down and continued had its cube fully open before, and closed now. The hold case was fixed from the code, not reproduced. No errors. ([#PR](https://github.com/onexmac/ad/pull/PR))
+- **Tested** in a browser (eva02): a run put down and continued had its cube fully open before, and closed now. The hold case was fixed from the code, not reproduced. No errors. ([#447](https://github.com/onexmac/ad/pull/447))
 
 ## 4.3.7 · 2026-12-07 16:05
 
