@@ -5,9 +5,9 @@ import "./globals.css";
 
 // Beehive: Adelante's devices as spec sheets. Archivo for words, JetBrains Mono for every label and number.
 export const metadata: Metadata = {
-  title: "Beehive",
+  title: "Autobod",
   description: "Los dispositivos que diseña Adelante, en 3D: armalos, desarmalos y mirá el boceto del que salieron.",
-  appleWebApp: { capable: true, statusBarStyle: "black-translucent", title: "Beehive" },
+  appleWebApp: { capable: true, statusBarStyle: "black-translucent", title: "Autobod" },
 };
 
 export const viewport: Viewport = {
