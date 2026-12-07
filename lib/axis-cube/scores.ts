@@ -17,7 +17,7 @@ const URL_ = env("MAGI_KV_REST_API_URL", "KV_REST_API_URL", "UPSTASH_REDIS_REST_
 const TOKEN = env("MAGI_KV_REST_API_TOKEN", "KV_REST_API_TOKEN", "UPSTASH_REDIS_REST_TOKEN");
 export const live = !!(URL_ && TOKEN);
 
-export const PUZZLES = ["axis", "cube3", "cube2", "ghost", "puppet", "cube4", "crazy", "sq1"] as const;
+export const PUZZLES = ["axis", "cube3", "cube2", "ghost", "puppet", "cube4", "crazy", "sq1", "mirror", "skewb"] as const;
 export type Puzzle = (typeof PUZZLES)[number];
 // and Rush Mode's (Marcos, 7 Dec: "Rush mode has to have global top 10, only difference it doesn't count seconds")
 export const KEYS = [...PUZZLES, "rush"] as const;
@@ -26,7 +26,7 @@ export type Row = [number, string];                 // hundredths of a second (R
 export type Boards = Record<Key, Row[]>;
 
 // No hand solves a mix (12 to 24 turns) faster than this, on a phone: a time under it was not played.
-const FLOOR: Record<Puzzle, number> = { axis: 500, cube3: 500, cube2: 200, ghost: 500, puppet: 300, cube4: 1000, crazy: 500, sq1: 500 };
+const FLOOR: Record<Puzzle, number> = { axis: 500, cube3: 500, cube2: 200, ghost: 500, puppet: 300, cube4: 1000, crazy: 500, sq1: 500, mirror: 500, skewb: 200 };
 const CEIL = (99 * 3600 + 59 * 60 + 59) * 100 + 99;   // 99:59:59.99, the clock's last
 const PTS_CEIL = 999999;                             // Rush: as many points as its board has figures for
 const KEEP = 50, SHOW = 10;                          // the top ten go out: the screen shows them in two pages of five
