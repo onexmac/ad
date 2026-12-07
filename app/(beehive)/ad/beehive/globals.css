@@ -82,7 +82,7 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 .bh-photo[hidden]{display:none}
 .bh-photo-dim{position:absolute;inset:0;background:rgba(8,9,10,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;transition:opacity .34s ease}
 .bh-photo.on .bh-photo-dim{opacity:var(--dim,1)}
-.bh-photo-img{position:absolute;display:block;object-fit:cover;user-select:none;-webkit-user-select:none;transform-origin:50% 50%;transition:transform .55s var(--spr-soft),clip-path .55s var(--spr-soft);will-change:transform,clip-path}
+.bh-photo-img{position:absolute;display:block;object-fit:cover;user-select:none;-webkit-user-select:none;transform-origin:50% 50%;transition:transform .55s var(--spr-soft),clip-path .55s var(--spr-soft),opacity .16s ease;will-change:transform,clip-path}
 .bh-photo-cap{position:absolute;left:0;right:0;bottom:max(84px,calc(env(safe-area-inset-bottom) + 76px));text-align:center;font:400 10px/1 var(--f-mono);color:var(--white-2);letter-spacing:.06em;opacity:0;transition:opacity .3s ease}
 .bh-photo-x{position:absolute;left:50%;bottom:max(20px,env(safe-area-inset-bottom));width:48px;height:48px;margin-left:-24px;border-radius:50%;border:1.25px solid var(--white);color:var(--white);display:grid;place-items:center;transform:scale(.4);opacity:0;transition:transform .45s var(--spr-soft),opacity .2s ease}
 .bh-photo-x svg{width:20px;height:20px}
