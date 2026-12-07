@@ -58,6 +58,8 @@ export type Item = {
   tags?: string[];
   /** The game's genre, one or two words ("Extraction shooter"); without it, its franchise's (genreOf). */
   genre?: string;
+  /** Random's: from any top source, on the topics the reader sees most (lib/updatr/mix.ts), not only from their sources. */
+  random?: boolean;
   /** Picked by the reader's taste from the suggestion pool or an earlier week. */
   suggested?: { reason: string | null; week?: number };
 };

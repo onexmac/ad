@@ -26,7 +26,9 @@ import { HyIndex, hyperionPages } from "./looks/hyperion";
 import { spinePages } from "./looks/spine";
 import type { NextUp } from "@/data/updatr/types";
 import { catalog, fetchLatest, LATEST_URL, newer, type Edition } from "@/lib/updatr/editions";
-import { BEYOND, markSeen, nudge, pickSuggestions, useFrozenTaste } from "@/lib/updatr/taste";
+import { BEYOND, markSeen, nudge, pickSuggestions, useFrozenTaste, type FrozenTaste } from "@/lib/updatr/taste";
+import { storiesFor, useFrozenMix, type Parts } from "@/lib/updatr/mix";
+import { AlgorithmPanel } from "./Algorithm";
 import { beginVisit, endVisit } from "@/lib/updatr/telemetry";
 import { TelemetryReadout } from "./Telemetry";
 import { Editions, EditionsReadout } from "./Editions";
@@ -289,25 +291,56 @@ export function MagazineScreen({
   const latest = newest.week;
   const weeks = useMemo(() => new Map(eds.filter((e) => e.year === newest.year).map((e) => [e.week, e])), [eds, newest.year]);
 
-  // Three tenths of the issue are what the reader follows; seven are new games
-  // news from their sources (SUGGESTED_SHARE), picked by their taste from this
-  // week's pool and earlier weeks, frozen for the visit so a like never
-  // reshuffles the page under the finger (it counts from the next visit).
-  const taste = useFrozenTaste(`${ed.year}-${ed.week}-${ed.updatedAt}`);
-  const suggested = useMemo(() => {
+  // The issue in the algorithm's parts (lib/updatr/mix.ts; by default three
+  // tenths what the reader follows, seven new games news from their
+  // sources, none Random's), the new content picked by their taste from this
+  // week's pool and earlier weeks. Both frozen for the visit so a like or a
+  // slide never reshuffles the page under the finger (they count from the
+  // next visit).
+  const visit = `${ed.year}-${ed.week}-${ed.updatedAt}`;
+  const taste = useFrozenTaste(visit);
+  const parts = useFrozenMix(visit);
+  const plan = useMemo(() => storiesFor(ed.items.length, parts), [ed, parts]);
+  const pickFor = useMemo(() => {
     const older = eds.filter((e) => e.year * 100 + e.week < ed.year * 100 + ed.week).slice(0, 6);
     // The new content is video games news: what the research brought from
     // beyond the list (the radar), this week's and earlier weeks' still to
     // come. An earlier week's entry on a followed game is not part of it.
     // The channels' trailers are not stories: they have the Trailers pages.
-    const beyond = (list: Item[]) => list.filter((i) => i.franchise === BEYOND && !isReel(i));
-    return pickSuggestions(
-      ed.items,
-      [{ items: beyond(ed.suggestions), age: 0 }, ...older.map((e, i) => ({ items: beyond(e.suggestions), week: e.week, age: i + 1 }))],
-      taste,
-    );
-  }, [eds, ed, taste]);
+    const beyond = (list: Item[], random: boolean) => list.filter((i) => i.franchise === BEYOND && !isReel(i) && !!i.random === random);
+    const pools = (random: boolean) => [
+      { items: beyond(ed.suggestions, random), age: 0 },
+      ...older.map((e, i) => ({ items: beyond(e.suggestions, random), week: e.week, age: i + 1 })),
+    ];
+    return (want: typeof plan, t: FrozenTaste | null) => {
+      const random = pickSuggestions(ed.items, pools(true), t, want.random);
+      // What Random cannot fill yet (its stories come with the research's runs), the sources do.
+      const sources = pickSuggestions(ed.items, pools(false), t, want.sources + want.random - random.length);
+      return { sources, random };
+    };
+  }, [eds, ed]);
+  const suggested = useMemo(() => {
+    const got = pickFor(plan, taste);
+    return [...got.sources, ...got.random];
+  }, [pickFor, plan, taste]);
+  /** What a mix would give this issue, story by story: the algorithm's readout. */
+  const storiesAt = (m: Parts) => {
+    const want = storiesFor(ed.items.length, m);
+    const got = pickFor(want, taste);
+    return { watched: want.own, sources: got.sources.length, random: got.random.length };
+  };
   const items = useMemo(() => [...ed.items, ...suggested], [ed, suggested]);
+  // Of what the reader follows, what the mix leaves out of the stories this
+  // time: the least important first, never the cover's.
+  const benched = useMemo(() => {
+    if (plan.own >= ed.items.length) return new Set<string>();
+    const lead = ed.cover?.item;
+    const keep = [...ed.items]
+      .sort((a, b) => +(b.id === lead) - +(a.id === lead) || (b.importance ?? 1) - (a.importance ?? 1) || (b.date ?? "").localeCompare(a.date ?? ""))
+      .slice(0, plan.own);
+    const kept = new Set(keep.map((i) => i.id));
+    return new Set(ed.items.filter((i) => !kept.has(i.id)).map((i) => i.id));
+  }, [ed, plan]);
   const everything = useMemo(() => catalog(eds), [eds]);
   // The posters at the top: the newest word on each game's next season or
   // update (an earlier edition's when the newest has none). Their pictures are
@@ -341,8 +374,12 @@ export function MagazineScreen({
   /** The class that paints a page's ground: under a picture the scrim, else its tone's. */
   const groundOf = (p: Spec) => (p.className?.split(" ").includes("bg-scrim") ? "bg-scrim" : toneOf(p) || "tone-base");
   const issue = useMemo(
-    () => buildIssue(items, franchises, posters.map((p) => p.image).filter(Boolean) as string[], ed.suggestions.filter(isReel), ed.cover?.item),
-    [items, franchises, posters, ed],
+    () =>
+      buildIssue(items, franchises, posters.map((p) => p.image).filter(Boolean) as string[], ed.suggestions.filter(isReel), ed.cover?.item, {
+        share: 1 - parts.watched / 100,
+        benched,
+      }),
+    [items, franchises, posters, ed, parts, benched],
   );
   const opener = useOpener();
   // Page by page: the document snaps to each page while the magazine is up.
@@ -440,7 +477,7 @@ export function MagazineScreen({
     // The cover's clip, while the entry it is of leads the issue.
     clip: ed.cover && issue.cover?.id === ed.cover.item ? ed.cover : undefined,
     issueNo,
-    own: ed.items.length,
+    own: ed.items.length - benched.size,
     suggested: suggested.length,
     worlds,
     open: (item, key, opts) =>
@@ -1280,6 +1317,24 @@ export function MagazineScreen({
     render: (folio) => (
       <div className="pb-[92px] pt-[calc(28px+var(--sat))]">
         <Watching items={everything} byId={byId} page={folio} onOpen={(item) => opener.open(item.id, undefined, "b")} />
+      </div>
+    ),
+  });
+  // The algorithm's slider, after Watching however many screens it runs to.
+  tail.push({
+    id: "algorithm",
+    name: "Algorithm",
+    tab: "watch",
+    tall: true,
+    render: (folio) => (
+      <div className="flex min-h-[var(--page-h,100svh)] flex-col px-5 pb-[calc(110px+var(--sab))] pt-[calc(28px+var(--sat))]">
+        <Folio n={folio} label="Algorithm" right="100 pts" />
+        {/* One line at any width: the look's title size, less on a narrow phone, so the dash never stands alone. */}
+        <h2 className="u-h mt-4 whitespace-nowrap text-[30px] font-normal leading-none tracking-[-0.04em]" style={{ fontSize: "min(64px, calc((100vw - 40px) / 5.4))" }}>
+          — Algorithm
+        </h2>
+        <p className="mono mt-3 text-ink-soft">The issue, in points of a hundred</p>
+        <AlgorithmPanel stories={storiesAt} />
       </div>
     ),
   });

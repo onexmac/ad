@@ -1,0 +1,82 @@
+/**
+ * s2 engine: the day's brief for the edition (scripts/updatr/edition.mjs),
+ * in the shape the model's research gave it (schema.mjs, Brief), made by rule:
+ *
+ *   stories   what the collector kept these last days (store.mjs), and the
+ *             feeds read again now (feeds.mjs)
+ *   picks     the rules (rules.mjs, data/updatr/s2.json): each part ranked
+ *             and capped by the reader's mix, nothing the issue already tells
+ *   words     the writer (write.mjs), within the month's cap; else the
+ *             feeds' own lines
+ *
+ * Watched's picks are the issue's items; Sources' its suggestions; Random's
+ * its random. The posters (next) and the pictures of older stories are the
+ * weekly audit's (scripts/updatr/generate.mjs): s2 leaves them as they are.
+ */
+import fs from "node:fs";
+import { pageText, readAll } from "./feeds.mjs";
+import { compile, entryOf, pick } from "./rules.mjs";
+import { capOf, openStore } from "./store.mjs";
+import { write } from "./write.mjs";
+import { DEFAULT_MIX } from "../reader.mjs";
+
+export const RULES = JSON.parse(fs.readFileSync(new URL("../../../data/updatr/s2.json", import.meta.url), "utf8"));
+const FRANCHISES = JSON.parse(fs.readFileSync(new URL("../../../data/updatr/franchises.json", import.meta.url), "utf8"));
+/** A chosen story with fewer words than this has its page read for more. */
+const THIN = 300;
+
+export async function s2Brief({ date, days, current, previous, taste, extraSeen = [], log = console.log }) {
+  const R = compile(RULES);
+  const store = await openStore();
+  let kept = [];
+  try {
+    kept = await store.recent(Math.min(10, days + 1));
+  } catch (err) {
+    log(`s2: store not reachable (${err instanceof Error ? err.message : err}); reading the feeds only`);
+  }
+  const { candidates: now, health } = await readAll(RULES, { log });
+  // The same story read twice: the newer reading, which has its whole text.
+  const byKey = new Map(kept.map((c) => [c.key, c]));
+  for (const c of now) byKey.set(c.key, c);
+  const all = [...byKey.values()];
+
+  const seen = [...(current?.items ?? []), ...(current?.suggestions ?? []), ...(previous?.items ?? []), ...(previous?.suggestions ?? []), ...extraSeen];
+  const mix = taste?.mix ?? DEFAULT_MIX;
+  const topics = taste?.topics?.length ? taste.topics : [...new Set(FRANCHISES.map((f) => f.genre).filter(Boolean))];
+  const { picks, caps, tally } = pick(all, { rules: R, mix, topics, seen });
+  log(
+    `s2: ${all.length} stories (${kept.length} kept, ${now.length} read now); dropped ${Object.entries(tally.dropped)
+      .map(([k, n]) => `${k} ${n}`)
+      .join(", ")}; ${tally.twins} twins, ${tally.told} already told; ` +
+      `mix ${mix.watched}:${mix.sources}:${mix.random} → caps ${caps.watched}/${caps.sources}/${caps.random}, picked ${picks.watched.length}/${picks.sources.length}/${picks.random.length}`,
+  );
+
+  // A story whose feed gave a line or two: its page's own paragraphs, read once now.
+  const order = [...picks.watched, ...picks.sources, ...picks.random];
+  await Promise.all(
+    order
+      .filter((p) => (p.c.text ?? "").length < THIN)
+      .map(async (p) => {
+        const more = await pageText(p.c.url);
+        if (more.length > (p.c.text ?? "").length) p.c = { ...p.c, text: more };
+      }),
+  );
+
+  const drafts = order.map(entryOf);
+  const cap = capOf(RULES);
+  const done = await write(drafts, order, { date, store, cap, log });
+  // Written entries come back in order, less the ones that were not news: sorted back into their parts by id.
+  const part = new Map(order.map((p, i) => [drafts[i].id, p.v.part]));
+  const of = (name) => done.entries.filter((e) => part.get(e.id) === name);
+  const brief = { items: of("watched"), suggestions: of("sources"), random: of("random"), pictures: [], next: [] };
+
+  const run = {
+    kind: "edition",
+    date,
+    read: all.length,
+    picked: { watched: brief.items.length, sources: brief.suggestions.length, random: brief.random.length },
+    writer: done.used ? `$${done.cost.toFixed(3)}` : done.why,
+    failed: Object.fromEntries(Object.entries(health).filter(([, v]) => typeof v === "string")),
+  };
+  return { brief, store, run };
+}

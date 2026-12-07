@@ -1,7 +1,8 @@
 "use client";
 
 import type { Item } from "@/data/updatr/types";
-import { SUGGESTED_SHARE, WEIGHTS, telemetryLog, useTaste } from "@/lib/updatr/taste";
+import { useMix } from "@/lib/updatr/mix";
+import { WEIGHTS, telemetryLog, useTaste } from "@/lib/updatr/taste";
 
 /**
  * The workshop's readout of the telemetry (lib/updatr/telemetry.ts), on
@@ -13,7 +14,7 @@ export function TelemetryReadout({ lookup }: { lookup: (id: string) => Item | un
   useTaste();
   const log = telemetryLog().slice(0, 8);
   const pts = (w: number) => Math.round(w * 30);
-  const mine = Math.round((1 - SUGGESTED_SHARE) * 100);
+  const mix = useMix();
   return (
     <div className="mt-6 border-t border-ink pt-3">
       <div className="flex items-baseline justify-between">
@@ -21,7 +22,7 @@ export function TelemetryReadout({ lookup }: { lookup: (id: string) => Item | un
         <span className="mono text-ink-soft">Bench</span>
       </div>
       <p className="mono mt-2 text-ink-soft">
-        Likes {pts(WEIGHTS.verdict)} · Opens {pts(WEIGHTS.open)} · Time {pts(WEIGHTS.time)}, as a share of each story · Mix {mine}:{100 - mine}
+        Likes {pts(WEIGHTS.verdict)} · Opens {pts(WEIGHTS.open)} · Time {pts(WEIGHTS.time)}, as a share of each story · Mix {mix.watched}:{mix.sources}:{mix.random}
       </p>
       {log.length ? (
         <ol className="mt-3">
