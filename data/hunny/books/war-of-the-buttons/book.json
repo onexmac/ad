@@ -1,0 +1,55 @@
+{
+  "order": 4,
+  "author": "Louis Pergaud",
+  "year": "1912",
+  "publisher": "Mercure de France",
+  "place": "Paris",
+  "cover": {
+    "cloth": "tan",
+    "foil": "ink",
+    "art": {
+      "src": "cover",
+      "w": 780,
+      "h": 469
+    }
+  },
+  "editions": {
+    "en": {
+      "title": "The War of the Buttons",
+      "subtitle": "A novel of my twelfth year",
+      "titles": {
+        "BOOK ONE — THE WAR": "Book One — The War",
+        "BOOK TWO — MONEY!": "Book Two — Money!",
+        "BOOK THREE — THE HUT": "Book Three — The Hut"
+      },
+      "note": "Translated from Louis Pergaud's French of 1912.",
+      "dedication": {
+        "to": "To my friend",
+        "lines": [
+          "Edmond Rocher"
+        ]
+      },
+      "source": "Translated for this app from the French text of the 1912 edition (Project Gutenberg #56646), block for block.",
+      "rights": "Ours: a new translation of a public-domain text (Pergaud died in 1915)."
+    },
+    "es": {
+      "title": "La guerra de los botones",
+      "subtitle": "Novela de mis doce años",
+      "place": "París",
+      "titles": {
+        "LIBRO PRIMERO — LA GUERRA": "Libro primero — La guerra",
+        "LIBRO SEGUNDO — ¡DINERO!": "Libro segundo — ¡Dinero!",
+        "LIBRO TERCERO — LA CABAÑA": "Libro tercero — La cabaña"
+      },
+      "note": "Traducida del francés de Louis Pergaud, 1912.",
+      "dedication": {
+        "to": "A mi amigo",
+        "lines": [
+          "Edmond Rocher"
+        ]
+      },
+      "source": "Translated for this app from the French text of the 1912 edition (Project Gutenberg #56646), block for block.",
+      "rights": "Ours: a new translation of a public-domain text (Pergaud died in 1915)."
+    }
+  }
+}

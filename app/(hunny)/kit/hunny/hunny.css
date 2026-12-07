@@ -14,7 +14,6 @@
 @property --line { syntax: "<color>"; inherits: true; initial-value: #e7e0d3; }
 @property --accent { syntax: "<color>"; inherits: true; initial-value: #b9621d; }
 @property --surf { syntax: "<color>"; inherits: true; initial-value: #ffffff; }
-@property --ground { syntax: "<color>"; inherits: true; initial-value: #ece6da; }
 @property --hi { syntax: "<color>"; inherits: true; initial-value: rgba(242, 194, 27, 0.34); }
 
 :root { color-scheme: light; }
@@ -33,6 +32,8 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
   --frame-r: 28px;
   --serif: "Newsreader", Georgia, serif;
   /* the shelf */
+  /* the shelf lies on felt, as a pool table's (Marcos, 6 Dec: "subtle"): fine grey fibres, laid over the ground in overlay */
+  --lib-felt: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='f' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .62' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 .55'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23f)'/%3E%3C/svg%3E");
   --lib-bg: #1d2731; --lib-panel: #27333f; --lib-ink: #e4e9ee; --lib-mute: #8794a2; --lib-line: #364452; --lib-key: #33414f; --lib-wave: #51657b;
   /* the page swatches in Settings */
   --sw-paper: #fbf8f1; --sw-hunny: #f4e8ca; --sw-wood: #1d3128; --sw-night: #121214;
@@ -47,14 +48,16 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
   --curl-ghost: .1;
   /* the paper's grain: the most a fleck of it darkens the page (lib/hunny/grain.ts). 0 is a plain paper. */
   --grain: 0;
-  position: fixed; inset: 0; background: #000; color: var(--ink);
+  /* the ground is as tall as the largest viewport, as components/vvv's is: the frame's bottom (--fb, Safari's bar
+     or the home indicator, plus the gutter) is measured from there, so the bar is counted once */
+  position: fixed; left: 0; right: 0; top: 0; height: 100vh; height: 100lvh; background: #000; color: var(--ink);
   font-family: var(--ui);
-  transition: --bg .5s ease, --ink .5s ease, --mute .5s ease, --line .5s ease, --accent .5s ease, --surf .5s ease, --ground .5s ease, --hi .5s ease;
+  transition: --bg .5s ease, --ink .5s ease, --mute .5s ease, --line .5s ease, --accent .5s ease, --surf .5s ease, --hi .5s ease;
 }
-.hb[data-theme="paper"] { --bg: #fbf8f1; --ink: #1d1a16; --mute: #857c6f; --line: #e7e0d3; --accent: #b9621d; --surf: #ffffff; --ground: #ece6da; --hi: rgba(242, 194, 27, .34); color-scheme: light; }
-.hb[data-theme="hunny"] { --bg: #f4e8ca; --ink: #2a2015; --mute: #7f6b4d; --line: #e0cfa4; --accent: #a5531a; --surf: #fbf3dd; --ground: #e6d6ae; --hi: rgba(212, 136, 18, .26); color-scheme: light; }
-.hb[data-theme="wood"] { --bg: #1d3128; --ink: #e8e3d3; --mute: #98a89c; --line: #2f4739; --accent: #e3b04b; --surf: #243b30; --ground: #15241d; --hi: rgba(227, 176, 75, .26); color-scheme: dark; }
-.hb[data-theme="night"] { --bg: #121214; --ink: #d9d7d1; --mute: #86847e; --line: #29292d; --accent: #e0a64a; --surf: #1c1c1f; --ground: #0a0a0b; --hi: rgba(224, 166, 74, .24); color-scheme: dark; }
+.hb[data-theme="paper"] { --bg: #fbf8f1; --ink: #1d1a16; --mute: #857c6f; --line: #e7e0d3; --accent: #b9621d; --surf: #ffffff; --hi: rgba(242, 194, 27, .34); color-scheme: light; }
+.hb[data-theme="hunny"] { --bg: #f4e8ca; --ink: #2a2015; --mute: #7f6b4d; --line: #e0cfa4; --accent: #a5531a; --surf: #fbf3dd; --hi: rgba(212, 136, 18, .26); color-scheme: light; }
+.hb[data-theme="wood"] { --bg: #1d3128; --ink: #e8e3d3; --mute: #98a89c; --line: #2f4739; --accent: #e3b04b; --surf: #243b30; --hi: rgba(227, 176, 75, .26); color-scheme: dark; }
+.hb[data-theme="night"] { --bg: #121214; --ink: #d9d7d1; --mute: #86847e; --line: #29292d; --accent: #e0a64a; --surf: #1c1c1f; --hi: rgba(224, 166, 74, .24); color-scheme: dark; }
 /* the book in hand colours the accent: the cloth it is bound in (below, "the binder's cloths"), tuned to each
    ground. A cloth with no line here leaves the ground's own accent. */
 .hb[data-cloth="honey"][data-theme="paper"] { --accent: #c9790a; }
@@ -89,6 +92,14 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 .hb[data-cloth="tan"][data-theme="hunny"] { --accent: #7d5820; }
 .hb[data-cloth="tan"][data-theme="wood"] { --accent: #dcbb8a; }
 .hb[data-cloth="tan"][data-theme="night"] { --accent: #cfa76e; }
+.hb[data-cloth="salmon"][data-theme="paper"] { --accent: #b0573b; }
+.hb[data-cloth="salmon"][data-theme="hunny"] { --accent: #a24f35; }
+.hb[data-cloth="salmon"][data-theme="wood"] { --accent: #f0a990; }
+.hb[data-cloth="salmon"][data-theme="night"] { --accent: #e6957b; }
+.hb[data-cloth="olive"][data-theme="paper"] { --accent: #5a6b25; }
+.hb[data-cloth="olive"][data-theme="hunny"] { --accent: #516020; }
+.hb[data-cloth="olive"][data-theme="wood"] { --accent: #c3d38c; }
+.hb[data-cloth="olive"][data-theme="night"] { --accent: #aec073; }
 /* a marker's yellow, whatever the book */
 .hb[data-theme="paper"] { --hi: rgba(255, 222, 62, .62); }
 .hb[data-theme="hunny"] { --hi: rgba(255, 204, 36, .6); }
@@ -111,17 +122,21 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 .hb[data-face="literata"] { --face: "Literata", Georgia, serif; }
 .hb[data-face="inter"] { --face: "Inter", system-ui, sans-serif; }
 
-/* the frame (vvs): the page in a rounded window, black beyond */
+/* the frame (vvs): the page in a rounded window, black beyond. Across, it fills a phone (as The Cubes' does); on
+   anything wider it keeps the gutter at the sides too (Marcos, 5 Dec: "Why the book vvv looks smaller than the
+   cubes one?"). Its ground is the shelf's felt, the only screen that ever lets it show: the shelf bouncing at its
+   top or its foot shows more shelf, not paper (Marcos, 6 Dec: "Bg should keep going, same at the very bottom") */
 .hb-frame {
-  position: absolute; left: 6px; right: 6px; top: var(--ft, 6px); bottom: var(--fb, 6px);
+  position: absolute; left: 0; right: 0; top: var(--ft, 6px); bottom: var(--fb, 6px);
   border-radius: var(--frame-r); clip-path: inset(0 round var(--frame-r)); overflow: hidden; overflow: clip;
-  background: var(--ground); isolation: isolate;
+  background: var(--lib-felt), var(--lib-bg); background-blend-mode: overlay, normal; isolation: isolate;
 }
+@media (min-width: 600px) { .hb-frame { left: 6px; right: 6px; } }
 .hb-screen { position: absolute; inset: 0; will-change: transform; }
 .hb-shade { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; z-index: 2; }
 /* the shelf keeps its own colours whatever the page's theme: everything in it reads them through the usual names */
 .hb-lib { --bg: var(--lib-panel); --ink: var(--lib-ink); --mute: var(--lib-mute); --line: var(--lib-line); --surf: var(--lib-key); --accent: var(--lib-ink);
-  overflow-y: auto; overflow-x: hidden; overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch; background: var(--lib-bg); color: var(--ink); scrollbar-width: none; }
+  overflow-y: auto; overflow-x: hidden; overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch; background: var(--lib-felt), var(--lib-bg); background-attachment: local; background-blend-mode: overlay, normal; color: var(--ink); scrollbar-width: none; }
 .hb-lib::-webkit-scrollbar, .hb-scroll::-webkit-scrollbar { display: none; }
 /* clip, not hidden (the frame too): focus on a key the dock has tucked below the edge must not scroll the reader up to it */
 .hb-read { background: var(--grain-img, none) 0 0 / var(--grain-size, 128px) repeat var(--bg); z-index: 3; box-shadow: -1px 0 0 rgba(0,0,0,.12); overflow: clip; }
@@ -148,7 +163,13 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 .lib-name input::placeholder { color: var(--mute); opacity: 1; }
 .lib-sec.fresh .lib-sh { animation: lib-fresh .4s ease both; }
 @keyframes lib-fresh { from { opacity: 0; } }
-.lib-shelf { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px 18px; padding: 0 12px; }
+.lib-shelf { --gx: 18px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px var(--gx); padding: 0 12px; }
+/* THE BEDSIDE, over the sections (Marcos, 6 Dec: "only the current book goes there and let's make it bigger, let's
+   try 50% bigger so you only get a hint of more books at the bottom"; then "10% smaller, i barely see the ones
+   below"): the book being read, alone, in the middle, 1.35 times a book on a shelf */
+.hb-lib:not(.list) .lib-sec[data-sec="bed"] .lib-shelf { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+.hb-lib:not(.list) .lib-sec[data-sec="bed"] .lib-card { width: calc((100% - var(--gx)) * .675); }
+.lib-sec[data-sec="bed"] .lib-book { font-size: 16px; }
 /* a section with no books says what comes to lie in it, and takes a book let go on it */
 .lib-none { display: none; grid-column: 1 / -1; margin: 0; padding: 0 0 10px; font: italic 400 13px/1.5 var(--face); color: var(--mute); transition: color .2s ease; }
 .lib-shelf.none .lib-none { display: block; }
@@ -167,15 +188,45 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 .lib-card.lifted { z-index: 5; transition: none; filter: drop-shadow(0 calc(var(--up, 0) * 16px) calc(var(--up, 0) * 14px) rgba(0, 0, 0, calc(var(--up, 0) * .42))); }
 .lib-card.lifted .lib-go { opacity: calc(1 - var(--up, 0)); }
 /* the top line runs from the books' left edge to their right one (12 in, as the cards are) */
-.lib-top { padding: 30px 12px 22px; display: flex; justify-content: space-between; align-items: baseline; }
+.lib-top { padding: 30px 12px 22px; display: flex; justify-content: space-between; align-items: center; }
 .lib-mark { font: 600 11px/1 var(--ui); letter-spacing: .22em; color: var(--ink); text-transform: uppercase; }
-.lib-count { font: 500 11px/1 var(--ui); letter-spacing: .14em; color: var(--mute); text-transform: uppercase; }
+/* the key for the view, at the right: its mark is 18 square, its right edge on the books', and it is tapped over 44.
+   It shows what a tap gives: three lines over the covers, four squares over the list; the same four marks move
+   between the two on a spring (the fourth square folds into the third line) */
+.lib-view { position: relative; flex: none; width: 44px; height: 44px; margin: -13px -13px -13px 0; padding: 0; border: 0; background: none; color: var(--mute); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.lib-view i { position: absolute; left: 13px; width: 18px; height: 2.2px; border-radius: 1.1px; background: currentColor; transition: left .42s cubic-bezier(.3, 1.35, .5, 1), top .42s cubic-bezier(.3, 1.35, .5, 1), width .42s cubic-bezier(.3, 1.35, .5, 1), height .42s cubic-bezier(.3, 1.35, .5, 1), border-radius .42s ease; }
+.lib-view i:nth-child(1) { top: 15.4px; }
+.lib-view i:nth-child(2) { top: 20.9px; }
+.lib-view i:nth-child(3), .lib-view i:nth-child(4) { top: 26.4px; }
+.lib-view:active { color: var(--ink); }
+.hb-lib.list .lib-view i { width: 7.6px; height: 7.6px; border-radius: 1.6px; }
+.hb-lib.list .lib-view i:nth-child(1) { left: 13px; top: 13px; }
+.hb-lib.list .lib-view i:nth-child(2) { left: 23.4px; top: 13px; }
+.hb-lib.list .lib-view i:nth-child(3) { left: 13px; top: 23.4px; }
+.hb-lib.list .lib-view i:nth-child(4) { left: 23.4px; top: 23.4px; }
+/* THE LIST: a book a row, its small cover at the left and beside it, its name, its author, and how far in it you
+   are with how many printed pages it has, over its bar. The books are painted here, not drawn in depth; while the
+   shelf changes between covers and list (.morph) each painted book is carried and grows or shrinks to its place */
+.lib-auth, .lib-pp { display: none; }
+.lib-auth { font: italic 400 13px/1.3 var(--face); color: var(--mute); margin: -6px 0 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hb-lib.list .lib-shelf { grid-template-columns: minmax(0, 1fr); gap: 18px; padding-bottom: 24px; }
+.hb-lib.list .lib-card { flex-direction: row; align-items: flex-start; gap: 16px; padding: 0; }
+.hb-lib.list .lib-card > .bk { flex: none; width: 56px; }
+.hb-lib.list .lib-sec[data-sec="bed"] .lib-card > .bk { width: 76px; }
+.hb-lib.list .lib-go { flex: 1; min-width: 0; padding: 4px 0 0; gap: 9px; }
+.hb-lib.list .lib-auth { display: block; }
+.hb-lib.list .lib-ch { display: none; }
+.hb-lib.list .lib-pp { display: inline; }
+.hb-lib.list .lib-where b::after { content: " · "; font-weight: 500; color: var(--mute); }
+.hb-lib.list .lib-card > .b3, .hb-lib.morph .lib-card > .b3 { opacity: 0; transition: none; }
+.hb-lib.list .lib-card.b3on > .bk, .hb-lib.morph .lib-card.b3on > .bk { opacity: 1; transition: none; }
 /* a book's cloth and foil: on its card, and on its cover while that is carried open (.hb-lift). A book names them
    in its manifest (data/hunny/books/<id>/book.json, `cover`), and their colours are here and nowhere else.
    THE BINDER'S CLOTHS: linen (what a book that names none is bound in), honey, crimson, forest, navy, plum, teal,
-   slate, tan. Each is the cloth, its lit side and its shaded side; the reader's accent for it is above. And calf,
+   slate, tan, salmon (The Little Prince's, as Reynal & Hitchcock bound it in 1943), olive (Peter and Wendy's, 1911). Each is the cloth, its lit side and its shaded side; the reader's accent for it is above. And calf,
    which no book names: the plain binding a book lies in until it has arrived (below, "A BOOK ARRIVES").
-   THE FOILS: cream (the plain one), gold, silver, copper, and ink for a pale cloth. Each is the foil, its glint and
+   THE FOILS: cream (the plain one), gold, silver, copper, and ink and brick (the red The Little Prince was stamped in)
+   for a pale cloth. Each is the foil, its glint and
    its shade. A new cloth or foil is a line here (and four accents above), never a colour in a book's folder. */
 .lib-card, .hb-lift, .bk-swatch { --cloth: #7d7468; --cloth-hi: #8f867a; --cloth-lo: #5c554c; --foil: #f3ecdc; --foil-hi: #ffffff; --foil-lo: #d8cfbc; --edge: #efe6d2; --edge-lo: #cfc3a8; --edge-dim: #c3b697; --edge-deep: #8e8166; }
 [data-cloth="honey"] { --cloth: #e2930e; --cloth-hi: #f2aa2a; --cloth-lo: #a86505; }
@@ -186,11 +237,14 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 [data-cloth="teal"] { --cloth: #17616a; --cloth-hi: #207c86; --cloth-lo: #0d4047; }
 [data-cloth="slate"] { --cloth: #3f4b57; --cloth-hi: #53616f; --cloth-lo: #29323b; }
 [data-cloth="tan"] { --cloth: #b08a5a; --cloth-hi: #c6a274; --cloth-lo: #7f6039; }
+[data-cloth="salmon"] { --cloth: #d4917a; --cloth-hi: #e3a690; --cloth-lo: #a5654f; }
+[data-cloth="olive"] { --cloth: #5b6633; --cloth-hi: #707d42; --cloth-lo: #3b4320; }
 [data-cloth="calf"] { --cloth: #6b4a33; --cloth-hi: #84603f; --cloth-lo: #432c1c; }
 [data-foil="gold"] { --foil: #e3bd5f; --foil-hi: #fbeeb4; --foil-lo: #b3842a; }
 [data-foil="silver"] { --foil: #e9ecf0; --foil-hi: #ffffff; --foil-lo: #a3acb7; }
 [data-foil="copper"] { --foil: #df9a6c; --foil-hi: #f8d3b6; --foil-lo: #a9622f; }
 [data-foil="ink"] { --foil: #2a211a; --foil-hi: #4d4034; --foil-lo: #120d09; }
+[data-foil="brick"] { --foil: #8a2a1e; --foil-hi: #a83c2c; --foil-lo: #5a170f; }
 /* A BOOK ARRIVES (reader.ts, "the books, in parts"; Marcos, 4 Dec: "cascade load the covers (have leather bound
    plain placeholders)"). The page comes with the list of the books and not the books. Until a book's head is in,
    it lies on the shelf plainly bound: calf, nothing stamped on it, nothing under it. When it comes it is the same
@@ -200,9 +254,30 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 @property --cloth { syntax: "<color>"; inherits: true; initial-value: #7d7468; }
 @property --cloth-hi { syntax: "<color>"; inherits: true; initial-value: #8f867a; }
 @property --cloth-lo { syntax: "<color>"; inherits: true; initial-value: #5c554c; }
+/* a book whose head is in still lies in calf until it is whole (reader.ts, "a book arrives whole": `due`): it is
+   bound already, so its own cloth is named on it, and the calf is kept here until it is let out */
+.lib-card.plain { --cloth: #6b4a33; --cloth-hi: #84603f; --cloth-lo: #432c1c; }
 .lib-card.plain .bk-plate, .lib-card.plain .lib-go { opacity: 0; }
 .lib-card.struck:not(.lifted) { transition: transform .5s cubic-bezier(.22, 1, .36, 1), --cloth .7s ease, --cloth-hi .7s ease, --cloth-lo .7s ease; }
 .lib-card.struck .bk-plate, .lib-card.struck .lib-go { transition: opacity .6s ease .2s; }
+/* and as it changes it lifts off the shelf, wiggles up there, and comes down (Marcos, 5 Dec: "I want to see the shake
+   to change cover. Magical (no sparks)"; later that day: "not some sort of vibration", "a magical lift and wiggle"); the book
+   in depth does the same, with its cloth blooming out through the calf (book3d.ts, "a book arrives"). One at a time
+   (reader.ts, `strikeOut`). */
+.lib-card.struck:not(.b3on) > .bk { animation: hb-arrive 1.95s linear both; }
+@keyframes hb-arrive {
+  0% { transform: none; animation-timing-function: cubic-bezier(.3, 1.5, .6, 1); }
+  20% { transform: translateY(-7px) scale(1.035); animation-timing-function: ease-in-out; }
+  26% { transform: translateY(-7px) scale(1.035) rotate(3deg); animation-timing-function: ease-in-out; }
+  37% { transform: translateY(-7px) scale(1.035) rotate(-3.5deg); animation-timing-function: ease-in-out; }
+  48% { transform: translateY(-7px) scale(1.035) rotate(2.5deg); animation-timing-function: ease-in-out; }
+  59% { transform: translateY(-7px) scale(1.035) rotate(-1.2deg); animation-timing-function: ease-in-out; }
+  68% { transform: translateY(-7px) scale(1.035); }
+  76% { transform: translateY(-7px) scale(1.035); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  92% { transform: none; animation-timing-function: ease-out; }
+  96% { transform: translateY(-.6px); animation-timing-function: ease-in; }
+  100% { transform: none; }
+}
 /* the book that was open is on its way back (reader.ts, "start"): the page's bare paper is the screen until it is
    in, so the shelf does not show and go */
 .hb.boot .hb-lib, .hb.boot .hb-dock, .hb.boot .hb-shade { visibility: hidden; }
@@ -262,6 +337,11 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
   var(--leaves-y) 0 0 / 100% 100%,
   linear-gradient(to bottom, var(--edge-deep), var(--edge-dim) 42%, var(--edge-dim) 74%, var(--edge-deep)); }
 .bk-pg-t { inset: 0 var(--q) var(--q); transform: translateZ(calc(-1 * var(--b))); background: var(--edge); }
+/* the binding at the head: the cloth round the top of the block, standing a hair above the boards (as the book in
+   depth has it: book3d.ts, "spine", its crown), square at its ends, so it is seen in the notches the boards' round
+   top corners leave. It stays with the block when the board swings. A book rendered in depth lies over its painted
+   one with the same outline, so the one taking the other's place does not move. */
+.bk-head { left: 0; right: 0; top: -1px; height: 4px; transform: translateZ(calc(-1 * var(--b) - .5px)); background: linear-gradient(to bottom, var(--cloth-lo), var(--cloth-hi) 1px); }
 .lib-card, .hb-lift {
   --leaves-x: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='240' preserveAspectRatio='none' viewBox='0 0 14 120'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95 .012' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .16  0 0 0 0 .1  0 0 0 0 .03  0 0 0 1.5 -.5'/%3E%3C/filter%3E%3Crect width='14' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
   --leaves-y: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='28' preserveAspectRatio='none' viewBox='0 0 120 14'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .95' numOctaves='2' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 .16  0 0 0 0 .1  0 0 0 0 .03  0 0 0 1.5 -.5'/%3E%3C/filter%3E%3Crect width='120' height='14' filter='url(%23n)'/%3E%3C/svg%3E"); }
@@ -306,9 +386,14 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 .lib-orn::before { content: ""; position: absolute; left: 0; right: 0; top: calc(50% - .5px); height: 1px; opacity: .75; background: linear-gradient(to right, transparent, var(--foil) 30%, var(--foil) 70%, transparent); }
 .lib-orn::after { content: ""; position: absolute; left: 50%; top: 50%; width: 1.7cqi; height: 1.7cqi; background: var(--foil); transform: translate(-50%, -50%) rotate(45deg); }
 .lib-sub { font: italic 400 4.7cqi/1.3 var(--serif); color: color-mix(in srgb, var(--foil) 88%, transparent); margin: 3.4cqi 0 0; text-wrap: balance; }
+/* the foot in two lines, the author and the year below (Marcos, 6 Dec: "Two lines for the footer, date below") */
 .lib-by { margin: auto 0 0; padding: 5cqi 0 0 .24em; font: 600 3.5cqi/1.2 var(--ui); letter-spacing: .24em; text-transform: uppercase; color: var(--foil); white-space: nowrap; }
-/* under the book: where you are in it */
-.lib-go { display: flex; flex-direction: column; gap: 10px; padding: 18px 0 0; }
+.lib-by span { display: block; }
+.lib-by span + span { margin-top: 1.4cqi; }
+/* under the book: its name, then where you are in it (Marcos, 5 Dec: "Name of the book has to be below the book then
+   progress") */
+.lib-go { display: flex; flex-direction: column; gap: 10px; padding: 16px 0 0; }
+.lib-book { font: 500 15px/1.25 var(--serif); color: var(--ink); text-wrap: balance; margin: 0 0 -3px; }
 .lib-where { min-width: 0; font: 500 9.5px/1.3 var(--ui); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .lib-where b { font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
 .lib-prog { display: block; height: 2px; border-radius: 1px; background: var(--line); overflow: hidden; }
@@ -341,6 +426,13 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
    "a book opens"). Painted, it turns flat on its hinge; in depth it rolls away from its corner (book3d.ts `curl`) */
 .bk-flyleaf { position: absolute; inset: 0; transform-origin: 50% 0; pointer-events: none; border-radius: 0 0 2px 2px; background: linear-gradient(to bottom, var(--edge-lo), var(--edge) 5%); }
 .bk-flyleaf::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: #000; opacity: calc(var(--dim, 0) * .22); }
+/* the sheets under it when a book opens past its start (sheets.ts), the reader's paper: on the face its page, a
+   picture of the page as wide and tall as the screen, laid as the page itself shows it (scaled to the book's size and
+   cut as the page is: --kx --ky --cx --cb, reader.ts `sheetsAt`), plain behind. They turn flat on the hinge, as the
+   blank leaf does */
+.bk-sheet { position: absolute; inset: 0; transform-origin: 50% 0; transform-style: preserve-3d; pointer-events: none; visibility: hidden; border-radius: 0 0 2px 2px; background: var(--bg); }
+.bk-sheet > i { position: absolute; left: 0; top: 0; width: calc(var(--fw) * 1px); height: calc(var(--fh) * 1px); transform-origin: 0 0; transform: translateZ(.05px) scale(var(--kx, 1), var(--ky, 1)) translateX(calc(var(--cx, 0) * -1px)); clip-path: inset(0 calc(var(--cx, 0) * 1px) calc(var(--cb, 0) * 1px) calc(var(--cx, 0) * 1px)); background: var(--bg) 0 0 / 100% 100% no-repeat; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.bk-sheet::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: #000; opacity: calc(var(--dim, 0) * .22); transform: translateZ(.1px); }
 /* the cover's lining: the paper pasted inside the board, a small diaper in the cloth's colour printed on it, the
    cloth turned in round its edges, darker toward the hinge (its foot, once flipped over the top) */
 .bk-leaf > .bk-in { inset: 0; border-radius: 4px 4px 2px 2px; transform: translateZ(calc(-1 * var(--b))) rotateX(180deg); background:
@@ -379,6 +471,9 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 
 /* ---------- the page ---------- */
 .hb-scroll { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y; scrollbar-width: none; }
+/* a page laid out of sight to be painted onto a sheet a book passes as it opens (sheets.ts): unseen, but there (the
+   painter skips what is hidden) */
+.hb-scroll.hb-ghost { overflow: hidden; opacity: 0; pointer-events: none; z-index: -1; }
 .hb-page { position: relative; box-sizing: border-box; max-width: calc(34em + 84px); margin: 0 auto; padding: 84px 42px 150px; font-family: var(--face); font-size: var(--fs); line-height: var(--lh); color: var(--ink); will-change: transform, opacity; }
 .hb-page.swap { transition: opacity .16s ease, filter .16s ease; opacity: .12; filter: blur(1.5px); }
 /* a chapter opens ranged left: its kicker in small capitals, its title in the book's colour, then the words */
@@ -454,6 +549,8 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 /* Shepard's drawings: one element per picture, drawn in the page's own ink through its own outline */
 .ill { position: relative; margin: 1.6em auto; text-align: center; cursor: zoom-in; }
 .ill .box { position: relative; margin: 0 auto; }
+/* the height every drawing but a map is held to (reader.ts, blockHtml): about a wide drawing's on a phone */
+.hb-page { --ill-h: 12.5em; }
 /* a drawing is its outline filled with ink. Until it is in hand (pictures.ts) it has no --src and shows nothing:
    without one the mask would be no mask at all, and the place a block of ink */
 .ink { display: block; width: 100%; height: 100%; background: var(--ink); -webkit-mask: var(--src, linear-gradient(transparent, transparent)) center / contain no-repeat; mask: var(--src, linear-gradient(transparent, transparent)) center / contain no-repeat; }
@@ -487,17 +584,34 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
    It begins at the edge and nothing of it is ever above the edge (Marcos, 4 Dec: "on the top the rectangle from where
    it came overshoot itself"): no cloth past the hinge, nothing waiting up there for the frame to cut off. A length is
    as tall as what of it has come over the edge (ribbon.ts sets each one's height), so the strip grows out of the edge. */
-.hb-rib { position: absolute; top: 0; right: 29px; width: 9px; height: 48px; z-index: 6; cursor: pointer; perspective: 52px; perspective-origin: 50% 0; visibility: hidden; }
+/* Under a finger it is hollow, its outline alone, and it fills fast once letting go would mark the page (Marcos, 5 Dec:
+   "The bookmark should be hollow and fade in fill fast to let the user know when he passes the threshold for the
+   bookmark trigger"); lifting a mark off, it empties at that point instead. --rf is how full it is, 0 to 1 (ribbon.ts).
+   The hollow is the paper's own colour, not see-through: the lengths lap, and a see-through fill would show each lap
+   as a line while it fills. */
+.hb-rib { position: absolute; top: 0; right: 29px; width: 9px; height: 48px; z-index: 6; cursor: pointer; perspective: 52px; perspective-origin: 50% 0; visibility: hidden;
+  --rib-fill: color-mix(in srgb, var(--accent) calc(var(--rf, 1) * 100%), var(--bg)); --rib-line: 1.25px; }
 .hb-rib::after { content: ""; position: absolute; inset: 0 -24px -10px -4px; }
 /* each length laps a px under the one above: two edges that only met would show the paper between them as a hairline
-   whenever they fall between pixels, which is all the time it is moving */
-.rb { position: absolute; left: 0; right: 0; top: calc(100% - 1px); height: 5px; background: var(--accent); transform-origin: 50% 0; transform-style: preserve-3d; }
+   whenever they fall between pixels, which is all the time it is moving. Its sides are drawn on every length, so
+   hollow it is two lines down the page */
+.rb { position: absolute; left: 0; right: 0; top: calc(100% - 1px); height: 5px; background: var(--rib-fill); transform-origin: 50% 0; transform-style: preserve-3d;
+  box-shadow: inset var(--rib-line) 0 0 var(--accent), inset calc(-1 * var(--rib-line)) 0 0 var(--accent); }
 .hb-rib > .rb { top: 0; }
 /* the V is drawn, not cut, and in one piece: a clip-path or a mask on a length turned in depth is drawn soft or not at
    all in Chromium, and a band with two triangles under it shows the line where they meet while the foot is curled.
    One sweep about the notch's point: the quarter turn that points down the page is left out. The point is 4.5 px up
-   from the foot's end, so while the foot is still coming over the edge only its two tips show. */
-.rb.foot { height: 9px; background: conic-gradient(from 135deg at 50% calc(100% - 4.5px), transparent 90deg, var(--accent) 0); }
+   from the foot's end, so while the foot is still coming over the edge only its two tips show. Its outline is the
+   same sweep twice: the foot's shape in the accent, then a smaller copy in the fill laid inside it, its sides in by a
+   line and its point up by a line across the slant, so the line runs even round the V. (5 Dec, "This is not right":
+   the V's edges had been two strips of their own, which met at the point and read as a flat bar once the foot
+   curled.) */
+.rb.foot { height: 9px; box-shadow: none; background:
+  conic-gradient(from 135deg at 50% calc(100% - 4.5px - var(--rib-line) * 1.4142), transparent 90deg, var(--rib-fill) 0)
+    center top / calc(100% - 2 * var(--rib-line)) 100% no-repeat,
+  conic-gradient(from 135deg at 50% calc(100% - 4.5px), transparent 90deg, var(--accent) 0); }
+/* a length not over the edge yet is not drawn at all, or the ten of them would be a line along the edge */
+.rb.off { background: none; box-shadow: none; }
 
 /* ---------- snap and pages ---------- */
 .snap-marks { position: absolute; inset: 0; pointer-events: none; }
@@ -544,8 +658,8 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
    one screen to the other (.shift, for that moment only) its colours cross over. */
 .hb-dock { position: absolute; left: 8px; right: 8px; bottom: 8px; z-index: 8; border-radius: 20px; background: var(--surf); color: var(--ink); box-shadow: 0 0 0 1px var(--line), 0 10px 34px rgba(0, 0, 0, .10); overflow: hidden; will-change: transform; touch-action: none; max-width: 560px; margin: 0 auto; }
 /* (its hairlines are the wave's blue-grey there: the shelf's own line colour is too near the dock's to mark a cut) */
-.hb-dock[data-at="lib"] { --bg: var(--lib-panel); --ink: var(--lib-ink); --mute: var(--lib-mute); --line: var(--lib-wave); --surf: var(--lib-key); --accent: var(--lib-ink); --ground: var(--lib-bg); color-scheme: dark; }
-.hb-dock.shift { transition: --bg .5s ease, --ink .5s ease, --mute .5s ease, --line .5s ease, --accent .5s ease, --surf .5s ease, --ground .5s ease; }
+.hb-dock[data-at="lib"] { --bg: var(--lib-panel); --ink: var(--lib-ink); --mute: var(--lib-mute); --line: var(--lib-wave); --surf: var(--lib-key); --accent: var(--lib-ink); color-scheme: dark; }
+.hb-dock.shift { transition: --bg .5s ease, --ink .5s ease, --mute .5s ease, --line .5s ease, --accent .5s ease, --surf .5s ease; }
 .hb-panel { position: relative; height: 0; overflow: hidden; }
 /* a pane hangs from the card's top edge, so as the card closes it goes down into the bar with everything on it, and comes
    up out of the bar the same way (Marcos, 3 Dec: "the card should sink in with all its elements into the footer") */
@@ -685,9 +799,10 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 
 @media (min-width: 700px) {
   .hb-page { padding-top: 110px; }
-  .lib-shelf { gap: 6px 40px; padding: 0 60px; }
+  .lib-shelf { --gx: 40px; padding: 0 60px; }
   .lib-top, .lib-sh { padding-left: 60px; padding-right: 60px; }
   .lib-new { margin-left: 60px; margin-right: 60px; }
   .lib-where { font-size: 10.5px; }
+  .lib-book { font-size: 17px; }
 }
 @media (prefers-reduced-motion: reduce) { .hb * { transition-duration: 0s !important; animation: none !important; } }

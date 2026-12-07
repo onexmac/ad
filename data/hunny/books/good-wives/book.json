@@ -1,0 +1,25 @@
+{
+  "order": 11,
+  "author": "Louisa May Alcott",
+  "year": "1869",
+  "publisher": "Roberts Brothers",
+  "place": "Boston",
+  "cover": { "cloth": "navy", "foil": "gold", "art": { "src": "cover", "w": 428, "h": 600 } },
+  "editions": {
+    "en": {
+      "title": "Good Wives",
+      "subtitle": "Illustrated by Frank T. Merrill",
+      "note": "Published in Boston in 1869 as Little Women, Part Second; Good Wives is its name in Britain. The text and Merrill's drawings are those of the illustrated edition of 1880, as Alcott revised it.",
+      "source": "Project Gutenberg #37106 (the Little, Brown printing of the 1880 Roberts Brothers edition with Frank T. Merrill's drawings: Part Second, its chapters XXIV–XLVII numbered one to twenty-four as in the 1869 volume). Drawings: Internet Archive littlewomenormeg00alco2 (the same edition); the frontispiece, Edmund H. Garrett's Home of the Little Women, from Internet Archive littlewomenormeg0001loui (1896).",
+      "rights": "Public domain in the United States (text published 1869, revised 1880; drawings published 1880, frontispiece 1896)."
+    },
+    "es": {
+      "title": "Aquellas mujercitas",
+      "subtitle": "Ilustraciones de Frank T. Merrill",
+      "place": "Boston",
+      "note": "Publicada en Boston en 1869 como segunda parte de Mujercitas; Good Wives es su nombre en Gran Bretaña. Los dibujos de Merrill son de la edición ilustrada de 1880.",
+      "source": "Translated for this app from the English edition here, paragraph for paragraph.",
+      "rights": "Ours: a new translation of a public-domain text."
+    }
+  }
+}

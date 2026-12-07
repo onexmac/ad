@@ -1,0 +1,21 @@
+{
+  "order": 3,
+  "author": "A. A. Milne",
+  "year": "1928",
+  "publisher": "Methuen & Co. Ltd.",
+  "cover": { "cloth": "tan", "foil": "gold", "art": { "src": "cover", "w": 295, "h": 233 } },
+  "editions": {
+    "en": {
+      "title": "The House at Pooh Corner",
+      "subtitle": "Decorations by Ernest H. Shepard",
+      "place": "London",
+      "note": "Shepard's drawings are from the 1928 edition.",
+      "dedication": {
+        "to": "Dedication",
+        "lines": ["You gave me Christopher Robin, and then", "You breathed new life in Pooh.", "Whatever of each has left my pen", "Goes homing back to you.", "My book is ready, and comes to greet", "The mother it longs to see—", "It would be my present to you, my sweet,", "If it weren’t your gift to me."]
+      },
+      "source": "Project Gutenberg #73011 (E. P. Dutton's 1950 reset), collated word for word with the 1928 Methuen first edition (archive.org: houseatpoohcorne0000aami_u7e2); Shepard's drawings from the PG HTML edition.",
+      "rights": "Public domain in the United States since 2024 (published 1928)."
+    }
+  }
+}

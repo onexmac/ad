@@ -1,19 +1,20 @@
 {
   "order": 1,
-  "author": "M. Navarro",
+  "start": true,
+  "author": "Marcos Navarro Jiménez",
   "year": "2026",
   "publisher": "Adelante Libros",
-  "cover": { "cloth": "honey", "foil": "silver", "art": { "src": "cover", "w": 600, "h": 712 } },
+  "cover": { "cloth": "honey", "foil": "silver", "author": "M. Navarro", "art": { "src": "cover", "w": 600, "h": 712 } },
   "editions": {
     "en": {
       "subtitle": "with The Lay of Fangorn",
-      "copyright": "© 2026 M. Navarro",
+      "copyright": "© 2026 Marcos Navarro Jiménez",
       "source": "Marcos's own book, kept in his private repository.",
       "rights": "His. This copy was made with his yes (3 Dec 2026); a new copy needs it again."
     },
     "es": {
       "subtitle": "con El Cantar de Fangorn",
-      "copyright": "© 2026 M. Navarro",
+      "copyright": "© 2026 Marcos Navarro Jiménez",
       "source": "Marcos's own book, kept in his private repository.",
       "rights": "His. This copy was made with his yes (3 Dec 2026); a new copy needs it again."
     }

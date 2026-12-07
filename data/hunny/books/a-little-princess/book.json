@@ -1,0 +1,33 @@
+{
+  "order": 9,
+  "author": "Frances Hodgson Burnett",
+  "year": "1905",
+  "publisher": "Charles Scribner's Sons",
+  "place": "New York",
+  "cover": {
+    "cloth": "plum",
+    "foil": "silver",
+    "art": {
+      "src": "cover",
+      "w": 600,
+      "h": 900
+    }
+  },
+  "editions": {
+    "en": {
+      "title": "A Little Princess",
+      "subtitle": "Illustrated by Ethel Franklin Betts",
+      "note": "Ethel Franklin Betts's twelve colour plates are from the 1905 Scribner edition, in their tones alone; the sparrow on the cover is from its binding.",
+      "source": "Project Gutenberg #37332 (the Scribner text of 1905, with its preface \"The Whole of the Story\"), checked against the Scribner edition scanned at the Internet Archive (littleprincessbe00burn, Boston Public Library). Not Project Gutenberg #146, whose text is a later, edited one.",
+      "rights": "Public domain in the United States (published 1905)."
+    },
+    "es": {
+      "title": "La princesita",
+      "subtitle": "Ilustraciones de Ethel Franklin Betts",
+      "place": "Nueva York",
+      "note": "Las doce láminas en color de Ethel Franklin Betts son de la edición de Scribner de 1905, solo en sus tonos; el gorrión de la tapa es de su encuadernación.",
+      "source": "Translated for this app from the English edition here, paragraph for paragraph.",
+      "rights": "Ours: a new translation of a public-domain text."
+    }
+  }
+}

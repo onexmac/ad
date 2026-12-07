@@ -1,0 +1,16 @@
+{
+  "order": 18,
+  "author": "Kenneth Grahame",
+  "year": "1908",
+  "publisher": "Methuen & Co.",
+  "place": "London",
+  "cover": { "cloth": "teal", "foil": "cream", "art": { "src": "cover", "w": 900, "h": 688 } },
+  "editions": {
+    "en": {
+      "title": "The Wind in the Willows",
+      "note": "Shepard's drawings join this edition in January 2027, when they come into the public domain.",
+      "source": "Project Gutenberg #289 (updated 30 Nov 2024). PG names no source edition; its wording was checked against archive.org scans of the 1908 text (Scribner's, New York, reprint of 1927, set from the Methuen text, British spelling and all) and agrees word for word. Three slips mended against those scans: \"Up tails all!\" (PG: \"Uptails\"), \"Henceforth\" (PG: \"Hence forth\", a line-end hyphen lost) and \"They\" (PG: \"THEY\", a drop cap); the 1908 text's three ornament breaks (Chapters VI and XII) are kept as scene breaks.",
+      "rights": "Public domain in the United States (published 1908)."
+    }
+  }
+}
