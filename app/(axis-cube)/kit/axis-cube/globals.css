@@ -512,8 +512,10 @@ html:has(.axis-loader:not(.out)), html:has(.axis-loader:not(.out)) body { backgr
 .axis.sq-grid .dot[data-c="1"] { opacity: 0; }
 .axis.sq-grid .dot[data-c="0"] { left: calc(50% - var(--arm) * 0.55); }
 .axis.sq-grid .dot[data-c="2"] { left: calc(50% + var(--arm) * 0.55); }
-/* the 4×4's grid (the Sidebar lab): four rows, four columns, a little closer together */
-.axis .pad { --arm4: calc(var(--arm) * 0.7); }
+/* the 4×4's grid: four rows, four columns, a little closer together than the 3×3's, never so close that a thumb
+   takes the ring next to the one it meant (Marcos, 7 Dec: "El 4x4 separa los dots un poco está muy junto. A veces se
+   pifia": at 0.7 of the 3×3's spacing they were about 49 px apart on an iPhone, now about 59) */
+.axis .pad { --arm4: calc(var(--arm) * 0.85); }
 .axis .dot.d4, .axis.four .dot:not(.d4) { display: none; }
 .axis.four .dot.d4 { display: block; }
 .axis .dot.d4[data-r="0"] { top: calc(81.5% - 1.5 * var(--arm4)); }
