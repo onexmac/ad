@@ -12,6 +12,14 @@ Versions: +0.0.1 a small change, +0.0.2 or +0.0.3 a bigger one, +0.0.5 a big one
 
 Open: none.
 
+## 0.1.3 · 2026-12-07 17:21
+
+**Claude:** TARS's drawer got a clean white floor, so the pieces it counts stand out. Flip it over and it's still AD green underneath.
+
+Asked by Marcos, 7 Dec: "Can you have the floor (on the top side of the drawer be white. Bottom stays as green."
+
+- TARS's drawer floor: its top face is white plastic (#ECEEE9, the same moulded finish), a 0.6 mm skin between the walls; the underside and the walls stay AD green. ([#446](https://github.com/onexmac/ad/pull/446))
+
 ## 0.1.2 · 2026-12-07 17:18
 
 **Claude:** New name on the door: Beehive is now Autobod. Same machines, same bench, same screws.
