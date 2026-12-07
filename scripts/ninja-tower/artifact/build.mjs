@@ -3,7 +3,7 @@
 //   npm i --no-save esbuild@0.24.2      (once per session)
 //   node scripts/ninja-tower/artifact/build.mjs <outDir> [eva01]
 //
-// Then publish <outDir>/ninja-tower.html, or with eva01, the hero bench: <outDir>/ninja-tower-eva01.html.
+// Then publish <outDir>/ninja-tower.html, or with eva01, the tower bench: <outDir>/ninja-tower-eva01.html.
 import fs from "node:fs";
 import path from "node:path";
 import * as esbuild from "esbuild";
@@ -21,6 +21,7 @@ const js = await esbuild.build({
   write: false,
   format: "iife",
   target: "es2020",
+  loader: { ".png": "dataurl" },
 });
 const css = fs.readFileSync(path.join(ROOT, "app/(ninja-tower)/kit/ninja-tower/globals.css"), "utf8");
 const page = `<!DOCTYPE html>

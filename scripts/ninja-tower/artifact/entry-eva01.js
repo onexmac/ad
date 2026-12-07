@@ -1,3 +1,3 @@
-import { mountHeroLab } from "../../../lib/ninja-tower/lab/heroLab.js";
+import { mountTowerLab } from "../../../lib/ninja-tower/lab/towerLab.js";
 
-mountHeroLab(document.getElementById("root"));
+mountTowerLab(document.getElementById("root"));
