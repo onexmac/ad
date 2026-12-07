@@ -403,6 +403,11 @@
 @keyframes rush-hop { 0%, 30%, 100% { transform: translateY(0); } 8% { transform: translateY(-8px); } 16% { transform: translateY(-12px); } 24% { transform: translateY(4px); } }
 .rush-best { color: var(--rush-cream); letter-spacing: 2px; }
 .rush-rise { animation: rush-rise 0.4s steps(1, end) both; }
+/* (eva01) the title in the room (rush-ui.js, space()): the sheet a plane under the camera's perspective, its pieces at
+   depths of their own; nothing of it takes a touch while the camera is away, and the dark behind it follows the camera */
+.rush-root.rush-3d :is(.rush-sheet, .rush-title, .rush-block, .rush-lines) { transform-style: preserve-3d; }
+.rush-root.rush-3d .rush-key { pointer-events: none; }
+.rush-root.rush-3d .rush-veil { transition: none; }
 .rush-wait { opacity: 0; }
 @keyframes rush-rise { 0% { transform: translateY(48px); opacity: 0; } 25% { transform: translateY(24px); opacity: 1; } 50% { transform: translateY(-8px); opacity: 1; } 75%, 100% { transform: translateY(0); opacity: 1; } }
 /* the results: a poster panel with RESULT on its tag. Its corners are its own: it stands 16 or more in from the frame
