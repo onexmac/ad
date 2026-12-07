@@ -409,7 +409,7 @@
 
 /* The title and the results: centred, and only their keys take a touch */
 .rush-sheet { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; padding: 16px; box-sizing: border-box; }
-.rush-title { display: flex; flex-direction: column; align-items: center; gap: 24px; position: relative; top: -13%; }   /* above the middle, so the iCube shows beside RUSH, under it (Marcos, 7 Dec: "raise it a little bit so the icm is visible from there") */
+.rush-title { display: flex; flex-direction: column; align-items: center; gap: 24px; position: relative; top: -13%; }   /* above the middle, so the iCube shows beside RUSH, under it (Marcos, 6 Dec: "raise it a little bit so the icm is visible from there") */
 .rush-title > .rush-block { margin-bottom: 16px; }
 .rush-title .rush-lines { gap: 10px; }
 .rush-title .rush-lines > .rush-kana { margin-bottom: 0; }

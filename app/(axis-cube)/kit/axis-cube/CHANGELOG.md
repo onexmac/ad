@@ -105,10 +105,86 @@ The bugs Marcos reported come first in the version that fixed them: his words, t
 - **3.2.7** The loader lifts on the picture it is going to show, finished and steady: never on a count of frames, which a fast phone gets through before the picture is ready.
 - **3.3.7** When a piece of a function moves out to be shared, search the function for every name that went with it, and before shipping open every screen that uses the file, not only the new one.
 - **3.3.9** What a player set is never kept only where the browser may empty it: a phone clears a site's own storage after a week away. Keep a second copy the server sets. And a kept setting's name never changes: a new scale converts the old values.
+- **4.0.1** Whatever a thing drives (a mix, a lock on the touches) ends when it leaves play: put down, swapped or taken away, it lets go of everything it held.
 
 Open:
 
 - Lines over the room. Marcos, 24 Nov 00:24: "There's like a set of lines overlaying the room." Not found yet: it needs a screenshot.
+
+## 4.1.1 · 2026-12-06 22:09
+
+**Claude:** The ninth folder on the ICM finally has a name: RUSH. It opens on your best run in big digits, and with the Rush cube in hand the ICM goes straight there.
+
+Asked by Marcos, 6 Dec: "On the cube os, the 9th cube is rush"
+
+- **The folder.** Cube OS's ninth folder, a blocked one since 3.0.0 (a puzzle still to come), is RUSH. It is never blocked, even while a run's cube is out.
+- **Its page.** RUSH opens the way the other puzzles open on their top ten, the frames growing out of its cube. On it: the mark solving itself, BEST over RUSH, the best run on this phone in figures three times the letters' size (-- before the first run), and STAGES under them. The triangle goes home to the folders.
+- **From the cube.** With Rush's cube in hand (on RUSH MODE's title, or in a run), the ICM opens on RUSH's page. A tap on the ICM from the title zooms into your high score.
+- **Fixed with it** (found while testing, live in 4.0.0): opening the ICM with Rush's cube in hand stopped the screen. It looked for a top ten the worn cube doesn't have. The screen now draws RUSH's page whenever RUSH is the one shown, Cube OS or not.
+- **Tested in a browser,** on the app as built for magi0s: RUSH opens its page and the triangle brings the folders back; closing the screen, then a tap on the ICM from the title, opens on RUSH. With no run yet it reads --, with a best of 12 it reads 12. No errors. One of seven changes shipped in one push, 4.0.1 to 4.1.1. ([#PRNUM](https://github.com/onexmac/ad/pull/PRNUM))
+
+## 4.0.9 · 2026-12-06 22:09
+
+**Claude:** Slide the title away and it comes apart in layers: the letters with your finger, the starburst behind them slower, the cube slowest of all. Cheap parallax, expensive feeling.
+
+Asked by Marcos, 6 Dec: "Sliding down title screen should do it in a parallax manner with the cube the polygon the the title"
+
+- **Each at its depth.** Under a finger every piece of RUSH MODE's title moves by its own depth, the same depths it stands at in the room (4.0.4). For a pull of 150 px: RUSH 150, START 171, the katakana 136, the starburst 99, and the cube in hand about 52, a third, on a spring a touch looser than the title's.
+- **Letting go.** Short of the mark, all of it springs back. Past it, each piece flies off at its own pace, and the cube carries on half the way before it goes down to its place.
+- **PAUSE.** Its panel goes as one piece, and the cube follows it at a third.
+- **Not while it is in the room.** While the camera is on its way back from the ICM, a touch on the title is only a tap on the ICM.
+- **Tested in a browser:** the pull above, measured; short and long pulls, down and to the right, on the title and on PAUSE. One of seven changes shipped in one push, 4.0.1 to 4.1.1. ([#PRNUM](https://github.com/onexmac/ad/pull/PRNUM))
+
+## 4.0.8 · 2026-12-06 22:09
+
+**Claude:** The starburst now hangs way back behind the letters, and the ICM glows through the dark like a TV left on at 2 a.m. The camera focuses on it too, so you know where to look.
+
+Asked by Marcos, 6 Dec: "Can we make the dancing polygon look like it was way behind the rest of the title when we zoom in into the highscore? Also can we have a better focus on the icm, like old tv shining through."
+
+- **The starburst, far back.** It stands 330 px behind the title (about 0.75 m behind the letters, still in front of the ICM), not 150. As the camera goes in, the letters fly past and off the frame while the starburst barely grows and leaves last, top right.
+- **Fixed with it.** The title's rise, held on its last frame, made the browser lay every piece flat on one sheet. So the starburst jumped forward and grew as the zoom began, the opposite of far back. The title now lets go of the rise once it's up.
+- **The ICM shining through.** While the title is up, the dark opens round the ICM's screen and a cold light spills out of it with a faint flicker, and the camera's focus moves onto the screen. Both go as the camera reaches it.
+- **Tested in a browser:** the zoom in and out, frame by frame. One of seven changes shipped in one push, 4.0.1 to 4.1.1. ([#PRNUM](https://github.com/onexmac/ad/pull/PRNUM))
+
+## 4.0.6 · 2026-12-06 22:09
+
+**Claude:** RUSH MODE's title moved upstairs: it sits higher, the ICM peeks out from under it, and on the way to the screen the camera slips underneath instead of fading anything out.
+
+Asked by Marcos, 6 Dec: "Two things don't fade out the rush mode title, raise it a little bit so the icm is visible from there."
+
+- **Higher.** The title stands 13% of the frame above the middle, so RUSH clears the ICM at the frame's left (measured at 390×844, 402×874 and 375×667) and the ICM shows under it.
+- **Nothing fades.** The camera's way to the ICM runs under the title, so its pieces slide off the frame's top and right, and START off its bottom right. In eva01 they had faded as they grew. One of seven changes shipped in one push, 4.0.1 to 4.1.1. ([#PRNUM](https://github.com/onexmac/ad/pull/PRNUM))
+
+## 4.0.5 · 2026-12-06 22:09
+
+**Claude:** Changed your mind? Pull RUSH MODE's title down, or slide it right, and it goes, cube and all. PAUSE too. Let go early and it springs back.
+
+Asked by Marcos, 6 Dec: "Also when swiping down the title screen of rush mode the user should be able to go back."
+
+- **As every card.** RUSH MODE's title and the PAUSE panel take a pull down or a slide to the right. The card goes with the finger and the dark behind it lifts. Let go past 96 px (or flung), it flies off that way and the cube goes down, a run kept, paused. Short of that, it springs back.
+- **Before.** Only the cube's own put-down pull (about 280 px) did it, and PAUSE took no touch at all. Left and up do nothing, and a tap on the ICM on the title is still its screen.
+- **Tested in a browser:** a short pull springs back; 180 px down and 170 px right put the cube down; left and up do nothing. On PAUSE, the run stays paused and CONTINUE goes on with it. One of seven changes shipped in one push, 4.0.1 to 4.1.1. ([#PRNUM](https://github.com/onexmac/ad/pull/PRNUM))
+
+## 4.0.4 · 2026-12-06 22:09
+
+**Claude:** Tap the ICM from RUSH MODE's title and the title stays put in the room while the camera flies past it, every piece at its own depth. Turns out it was 3D all along; nobody had moved the camera.
+
+Asked by Marcos, 6 Dec: "If player taps icm on rush mode title screen the title screen should float in place where is at, camera leaves it behind when zooming in into the icm. Try to layer in perspective the elements so they feel like they were 3d all along ;)"
+
+- **In the room.** The title is a sheet 2.05 m in front of where the camera stood. As the camera goes to the ICM, it stays there and the camera passes it, so it slides and grows across the frame.
+- **Layered.** Its pieces stand at depths of their own: the starburst farthest back, then the katakana and MODE, RUSH on the sheet, the best line and START in front. Each is scaled back so that from where the camera was the title looks exactly as it always did; as the camera moves, they part.
+- **Back.** Coming back from the ICM, the title settles in its place. START waits until the camera is home.
+- Built and tried in eva01 first; eva02 and the app get it with this push. One of seven changes shipped in one push, 4.0.1 to 4.1.1. ([#PRNUM](https://github.com/onexmac/ad/pull/PRNUM))
+
+## 4.0.1 · 2026-12-06 22:09
+
+**Claude:** Squashed a sneaky one: put a Rush cube down while it was mixing and the room stopped hearing your taps. The mix now ends with the cube. Your fingers have been reinstated.
+
+- **Bug fix.** Marcos, 6 Dec: "Bug report coming out of rush mode sometimes sticks the tap detection of the app."
+  - Cause: a stage's cube put down while it was mixing kept the room's mix running. Its rule that a mix which has made its goal goes on a little never stopped once the cube was down, and the floor then took the cube away still mixing, so the mix could never end. After that every touch was only a flip: taps, rings and dots did nothing, and a puzzle picked up never mixed.
+  - Don't: let anything a thing drives (a mix, a lock on the touches) outlive it. Put down, swapped or taken away, it lets go of everything it held.
+- Now the rule holds only for the cube in hand, a Rush cube put down ends its show with the turn under way, the floor waits for a cube's mix to end before it swaps it, and a cube taken away never holds the mix.
+- **Tested in a browser:** Rush left from its title, mid-run, mid-mix, mid-swap and from PAUSE; each time the next puzzle picked up mixes and turns. One of seven changes shipped in one push, 4.0.1 to 4.1.1. ([#PRNUM](https://github.com/onexmac/ad/pull/PRNUM))
 
 ## 4.0.0 · 2026-12-06 18:30
 
