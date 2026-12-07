@@ -40,6 +40,11 @@ jobs:
 
       - run: npm ci
 
+      # The cover's clip is cut with ffmpeg (scripts/updatr/cover.mjs). Without
+      # it the run goes on and the issue has no clip.
+      - name: ffmpeg
+        run: command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg) || true
+
       # The run's own identity, signed by GitHub and good for a few minutes.
       # With it the app's server lets this run, and only a run of this
       # repository on main, read which entries the reader liked, turned down
@@ -85,7 +90,8 @@ jobs:
       - name: Anything new?
         id: diff
         run: |
-          git add data/updatr public/kit/updatr/latest.json
+          mkdir -p public/kit/updatr/covers
+          git add data/updatr public/kit/updatr/latest.json public/kit/updatr/covers
           if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; else echo "changed=true" >> "$GITHUB_OUTPUT"; fi
 
       # The app must still build with the new edition before it reaches main

@@ -12,6 +12,8 @@ export type Franchise = {
   watching: string;
   /** A game's genre ("Arena shooter"): For you's line says it for this one's entries. */
   genre?: string;
+  /** Its app on Steam: where the cover's clip takes its trailer from (scripts/updatr/cover.mjs). */
+  steam?: number;
 };
 
 /**
@@ -58,6 +60,23 @@ export type Item = {
   genre?: string;
   /** Picked by the reader's taste from the suggestion pool or an earlier week. */
   suggested?: { reason: string | null; week?: number };
+};
+
+/**
+ * The issue's cover clip (scripts/updatr/cover.mjs): a few seconds of a
+ * followed game's newest trailer, slowed and swung forth and back, and the
+ * frame the swing starts from. `item` is the entry it is of: that entry
+ * leads the issue.
+ */
+export type Cover = {
+  item: string;
+  clip: string;
+  still: string;
+  /** Whose footage it is: the trailer's name, where it is from and its page. */
+  name?: string;
+  source?: string;
+  url?: string;
+  trailer?: number;
 };
 
 export const kindLabel: Record<Kind, string> = {

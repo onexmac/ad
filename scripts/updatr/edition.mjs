@@ -8,11 +8,13 @@
  *
  * Options: --date YYYY-MM-DD (default: today in Costa Rica), --days N (how far
  * back to search; default 2 when the week already has an edition, else 7),
- * --no-channels (leave the channels' trailers as the edition has them).
+ * --no-channels (leave the channels' trailers as the edition has them),
+ * --no-cover (leave the cover as the edition has it).
  *
  * Steps: the brief (the model, or --from) → tidy → merge into the week's
  * file (same id: the story moved on, replace it; new id: add it) → the
  * channels' trailers, each once (scripts/updatr/channels.mjs) → photos
+ * → the cover's clip, once an issue (scripts/updatr/cover.mjs)
  * → data/updatr/<year>-W<week>.json, checked against the schema → the
  * manifest (data/updatr/index.ts) and public/kit/updatr/latest.json, which
  * the app checks when the reader pulls past the bottom of the issue.
@@ -21,11 +23,12 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { Brief, Edition, store, tidy } from "./schema.mjs";
+import { Brief, Edition, FRANCHISES, store, tidy } from "./schema.mjs";
 import { shareImage } from "../noticss/shots.mjs";
 import { checkVideo, parseYouTube } from "./video.mjs";
 import { channelTrailers, isReel } from "./channels.mjs";
 import { readerTaste } from "./reader.mjs";
+import { hasCover, makeCover, pruneCovers } from "./cover.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const DATA = path.join(ROOT, "data/updatr");
@@ -76,6 +79,8 @@ ${list.map((e, i) => `import e${i} from "./${e.file}";`).join("\n")}
 export const rawEditions = [${list.map((_, i) => `e${i}`).join(", ")}];
 `;
   await fs.writeFile(path.join(DATA, "index.ts"), body);
+  // A cover's clip goes when its edition does.
+  pruneCovers(new Set(list.map((e) => e.file.replace(/\.json$/, ""))));
   if (list[0]) {
     await fs.mkdir(path.dirname(LATEST), { recursive: true });
     await fs.writeFile(LATEST, JSON.stringify(list[0].raw) + "\n");
@@ -285,7 +290,19 @@ async function main() {
     items: shot.slice(0, items.length).map(store),
     suggestions: shot.slice(items.length).map(store),
     next,
+    ...(current?.cover ? { cover: current.cover } : {}),
   });
+  // The cover's clip: an issue keeps the one it has; a new issue gets its own.
+  // Never worth failing the run for: without one the app shows the cover story's picture.
+  if (!flag("no-cover")) {
+    try {
+      const cover = await makeCover(edition, FRANCHISES);
+      if (cover) edition.cover = cover;
+    } catch (err) {
+      console.warn(`cover: skipped (${err instanceof Error ? err.message : err})`);
+    }
+  }
+  if (edition.cover && !hasCover(edition)) delete edition.cover;
   await fs.writeFile(path.join(DATA, file), JSON.stringify(edition, null, 2) + "\n");
   console.log(
     `wrote ${file}: Nº${week}, ${edition.items.length} entries (${clean.items.length} new or updated), ` +

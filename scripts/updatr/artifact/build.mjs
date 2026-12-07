@@ -6,7 +6,7 @@
 //   node scripts/updatr/artifact/build.mjs <outDir> [eva00|eva01|eva02]
 //
 // Then publish <outDir>/updatr.html (or updatr-<lab>.html) with the files in
-// <outDir>/img/. A lab (lib/updatr/lab.ts) is the whole app, all in black,
+// <outDir>/img/ and <outDir>/covers/. A lab (lib/updatr/lab.ts) is the whole app, all in black,
 // white, dark blue-greys and one red: eva01 is the app's own look (hyperion)
 // with the workshop's bench, eva00 (noir) and eva02 (spine) are other looks.
 import fs from "node:fs";
@@ -65,6 +65,18 @@ urls.forEach((u) => {
     console.warn("image failed:", u);
   }
 });
+// The covers' clips and their stills (scripts/updatr/cover.mjs): the app serves them itself, so they are copied as they are.
+for (const f of editionFiles) {
+  const { cover } = JSON.parse(fs.readFileSync(path.join(ROOT, "data/updatr", f), "utf8"));
+  for (const served of [cover?.clip, cover?.still]) {
+    const from = served && path.join(ROOT, "public", served);
+    if (!from || !fs.existsSync(from)) continue;
+    const file = `covers/${path.basename(served)}`;
+    fs.mkdirSync(path.join(OUT, "covers"), { recursive: true });
+    fs.copyFileSync(from, path.join(OUT, file));
+    map[served] = file;
+  }
+}
 const imagesJson = path.join(OUT, "images.json");
 fs.writeFileSync(imagesJson, JSON.stringify(map));
 
@@ -104,4 +116,4 @@ ${css.replace(/<\/style/g, "<\\/style")}
 <script>${js.outputFiles[0].text.replace(/<\/script/g, "<\\/script")}</script>
 `;
 fs.writeFileSync(path.join(OUT, NAME), page);
-console.log(`ok: ${path.join(OUT, NAME)} + ${Object.keys(map).length} images`);
+console.log(`ok: ${path.join(OUT, NAME)} + ${Object.keys(map).length} files`);

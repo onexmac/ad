@@ -70,8 +70,9 @@ export const stillOf = (i: Item) => i.video?.thumb ?? i.image;
 /**
  * `reserved`: pictures already on the page elsewhere (the posters at the top), so no entry repeats one.
  * `reels`: the channels' trailers of the week, for the Trailers pages only.
+ * `lead`: the entry the issue's cover clip is of (scripts/updatr/cover.mjs), which leads then.
  */
-export function buildIssue(items: Item[], franchises: Franchise[], reserved: string[] = [], reels: Item[] = []): Issue {
+export function buildIssue(items: Item[], franchises: Franchise[], reserved: string[] = [], reels: Item[] = [], lead?: string): Issue {
   const all = [...items].sort(byNewest);
   const pool = all;
   const used = new Set<string>();
@@ -124,7 +125,8 @@ export function buildIssue(items: Item[], franchises: Franchise[], reserved: str
     return out;
   };
 
-  const cover = take(free(leading)[0]);
+  // The cover: the entry its clip is of, else the newest of the reader's own with a picture.
+  const cover = take((lead ? pool.find((i) => i.id === lead && !i.suggested && !i.mock) : undefined) ?? free(leading)[0]);
 
   // Dossier: the franchise with the most collabs gets a whole spread.
   const collabCount = new Map<string, number>();

@@ -1,16 +1,16 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { animate, motion, useInView, useMotionTemplate, useMotionValue, useReducedMotion, useTransform } from "motion/react";
 import { springs } from "@/lib/histok/springs";
 import { haptic } from "@/lib/histok/haptic";
-import { kindLabel, type Franchise, type Item, type NextUp } from "@/data/updatr/types";
+import { kindLabel, type Cover, type Franchise, type Item, type NextUp } from "@/data/updatr/types";
 import { MONTHS, countdown, daysFrom, dot, pad, spell } from "@/lib/updatr/format";
 import { isReel, stillOf } from "@/lib/updatr/issue";
+import { ARROWS, ARROW_WEIGHT } from "@/lib/updatr/arrows";
 import { Arrow } from "../Arrow";
 import { PlayGlyph } from "../Detail";
 import { PressLike } from "../PressLike";
-import { SnapStrip } from "../SnapStrip";
 import { useFrame } from "../Frame";
 import { FlapText } from "@/components/noticss/b/Flap";
 import { PaperStill, Papers, Pic, Piece, UNFOLD, usePiece, usePosterWhen, whenLabel, type Ctx, type Spec } from "./kit";
@@ -50,7 +50,8 @@ import { PaperStill, Papers, Pic, Piece, UNFOLD, usePiece, usePosterWhen, whenLa
  * The issue reads in three movements, and a page's ground says which one it
  * is in, never alternating page by page (Marcos, 6 Dec: "Re arrange them. It
  * looks all over the place."):
- * - the issue, on black: the first page, the cover, the feature well (the
+ * - the issue, on black: the cover, which is the first page, the followed
+ *   games' next seasons as cards on the page it faces, the feature well (the
  *   feature, the dossier, the spotlight, the wardrobe), then the week as one
  *   run, two sheets and a playlist in turn (Latest, Trailers). There are no
  *   pages of picks (Marcos, 6 Dec: "remove for you"): the reader's own and
@@ -64,8 +65,8 @@ import { PaperStill, Papers, Pic, Piece, UNFOLD, usePiece, usePosterWhen, whenLa
  * - Sizes are the eight steps of the sheet's scale (hy-t1 … hy-t8), spaces
  *   multiples of its unit; none is written here.
  * - The accent marks what a page has open: the open paper or plate and its
- *   video's key, the cover's bar, the feature's block, the count. Nothing
- *   else is red.
+ *   video's key, the feature's block, the count; and the app's own mark on
+ *   the cover. Nothing else is red.
  * - A number is a folio (the rail's ring, the contents' tabs) or a place in a
  *   run of pages (01 / 04). Plates and papers are not numbered.
  * - One caption line everywhere (Kick): CODE — Kind · when. A picture or a
@@ -77,8 +78,8 @@ import { PaperStill, Papers, Pic, Piece, UNFOLD, usePiece, usePosterWhen, whenLa
  * - Nothing jumps: a caption keeps its width while its plate changes shape,
  *   so its lines never break anew (zero jerks).
  *
- * Nothing scrolls sideways but the first page's posters (the old design's
- * strip, Marcos's ask): elsewhere what shares a place is Papers or a sheet.
+ * Nothing scrolls sideways: what shares a place is Papers, a sheet, or cards
+ * that cover the page (the next seasons).
  *
  * A page builds itself (kit.tsx, pieces; Marcos, 6 Dec: "This should
  * construct itself from right to left. Piece by piece."): what stands on it
@@ -102,6 +103,99 @@ function Brackets({ gone = false }: { gone?: boolean }) {
       <i />
     </span>
   );
+}
+
+/*
+ * The app's icon, drawn live on a square of the accent: the house arrow's
+ * up-right cut, sized and placed as scripts/updatr/icon.mjs draws the icon
+ * itself (its ink spans MARK_SIZE of the square; its head's corner sits
+ * MARK_INSET in from the top and from the right).
+ */
+const MARK_SIZE = 0.48;
+const MARK_INSET = 0.17;
+const MARK_BOX = 100;
+const MARK_CUT = (() => {
+  // The cut: a shaft from its tail to its tip, and a head of two bars meeting in a corner.
+  const [tailX, , , , , headY, cornerX] = (ARROWS.out.match(/[\d.]+/g) ?? []).map(Number);
+  // A square cap carries each end half a weight further: along a bar for the head, along the diagonal for the shaft.
+  const half = ARROW_WEIGHT / 2;
+  const x0 = tailX - half * Math.SQRT2;
+  const x1 = cornerX + half;
+  const y0 = headY - half;
+  const k = (MARK_BOX * MARK_SIZE) / (x1 - x0);
+  const x = MARK_BOX * (1 - MARK_INSET) - x1 * k;
+  const y = MARK_BOX * MARK_INSET - y0 * k;
+  return `translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${k.toFixed(4)})`;
+})();
+
+function Mark() {
+  return (
+    <svg viewBox={`0 0 ${MARK_BOX} ${MARK_BOX}`} fill="none" stroke="currentColor" strokeWidth={ARROW_WEIGHT} strokeLinecap="square" strokeLinejoin="miter" aria-hidden focusable="false" className="block h-full w-full">
+      <path transform={MARK_CUT} d={ARROWS.out} />
+    </svg>
+  );
+}
+
+/**
+ * The wordmark, as wide as the page between its margins. A face's width is
+ * its own, so the size is measured: the word is set at its size in the sheet
+ * (hy-mast) and then scaled to its line.
+ */
+function Mast() {
+  const line = useRef<HTMLHeadingElement>(null);
+  const word = useRef<HTMLSpanElement>(null);
+  useLayoutEffect(() => {
+    const el = line.current;
+    const w = word.current;
+    if (!el || !w) return;
+    let live = true;
+    const fit = () => {
+      if (!live) return;
+      w.style.fontSize = "";
+      const set = parseFloat(getComputedStyle(w).fontSize);
+      // Its width as it is laid out, whatever is moving it.
+      const wide = w.offsetWidth;
+      if (set && wide && el.clientWidth) w.style.fontSize = `${Math.floor(((set * el.clientWidth) / wide) * 10) / 10}px`;
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(el);
+    // Again once its face is in: until then it is measured in the fallback's.
+    document.fonts?.ready.then(fit);
+    return () => {
+      live = false;
+      ro.disconnect();
+    };
+  }, []);
+  return (
+    <h1 ref={line} className="hy-caps hy-mast">
+      <span ref={word} className="inline-block whitespace-nowrap">
+        Updatr
+      </span>
+    </h1>
+  );
+}
+
+/**
+ * The cover's clip (scripts/updatr/cover.mjs): a few seconds of the cover
+ * story's trailer, slowed and swung back and forth, black and white as it is
+ * served. It is the page's picture and nothing on it is pressed: it runs
+ * muted, only while its page is the one on screen, and where a clip may not
+ * start by itself (low power, less motion) its still stands in its place.
+ */
+function CoverClip({ clip }: { clip: Cover }) {
+  const video = useRef<HTMLVideoElement>(null);
+  const here = useInView(video, { root: useFrame(), amount: 0.5 });
+  const calm = useReducedMotion();
+  useEffect(() => {
+    const v = video.current;
+    if (!v) return;
+    if (!here || calm) return v.pause();
+    // Set here too: a clip plays by itself only when the element itself is muted.
+    v.muted = true;
+    v.play().catch(() => {});
+  }, [here, calm]);
+  return <video ref={video} src={clip.clip} poster={clip.still} muted loop playsInline disablePictureInPicture disableRemotePlayback preload="metadata" aria-hidden tabIndex={-1} className="hy-clip" />;
 }
 
 /**
@@ -247,12 +341,13 @@ const cap = (open: boolean) => `hy-cap ${open ? "tone-accent" : ""}`;
 
 /**
  * A followed game's next season as the old design's poster box (Marcos, 6 Dec:
- * "Add the watching dates on top like the old design"): its key art at 2:3,
- * what is coming and when set on it, the date as large as the box allows. In
- * this look the art is black and white and the game is named on the caption
- * line, since its colours no longer say which one it is. A link to the source.
+ * "Add the watching dates on top like the old design"): its key art, what is
+ * coming and when set on it, the date as large as the box allows. In this
+ * look the art is black and white and the game is named on the caption line,
+ * since its colours no longer say which one it is. A link to the source.
+ * `wide`: the box runs the page's width, so its words are set for half of it.
  */
-function HyPoster({ n, franchise }: { n: NextUp; franchise?: Franchise }) {
+function HyPoster({ n, franchise, wide = false }: { n: NextUp; franchise?: Franchise; wide?: boolean }) {
   const when = usePosterWhen(n);
   const game = franchise?.name ?? n.franchise;
   const state = when.est ? "Est." : when.time ? `${when.time} CR` : n.state === "tba" ? "No date" : "Official";
@@ -263,7 +358,7 @@ function HyPoster({ n, franchise }: { n: NextUp; franchise?: Franchise }) {
       rel="noreferrer"
       data-brand={n.franchise}
       aria-label={`${game}: ${n.label}. ${when.est ? "Expected " : ""}${when.big.toLowerCase()}${when.time ? `, at ${when.time}` : ""}.`}
-      className="poster hy-poster"
+      className={`poster hy-poster hy-card ${wide ? "hy-card-wide" : ""}`}
     >
       {n.image ? (
         // eslint-disable-next-line @next/next/no-img-element
@@ -280,57 +375,28 @@ function HyPoster({ n, franchise }: { n: NextUp; franchise?: Franchise }) {
   );
 }
 
-/** What a strip's counter, bar and arrows take under its cards (SnapStrip: mt-5 and a 36 px row). */
-const STRIP_FOOT = 56;
-/** The strip's side margins (SnapStrip's px-5), the page's margin. */
-const STRIP_SIDES = 40;
-/** Between two posters. */
-const STRIP_GAP = SEAM * 2;
-/** How many posters show at once: two, and half of the next. */
-const POSTERS_SHOWN = 2.5;
-
-/** The strip's counter and arrows are a piece of the page too. */
-const StripFoot = ({ children }: { children: ReactNode }) => <Piece>{children}</Piece>;
+/** As many cards as a page holds. */
+const CARDS = 6;
 
 /**
- * Next up, on the first page: the posters in a strip that lands on a card,
- * two and a half of them in view. Its swipes are sideways
- * only (pan-y passes the page's own slides through).
+ * Next up, on the page the cover faces (Marcos, 7 Dec: "The posters let's put
+ * them as cards covering the page we face"): each followed game's next season
+ * as a card, and the cards cover the page from its rail to the bottom bar,
+ * edge to edge, a seam between them (hy-cards, by their count). They come
+ * soonest first, so the soonest takes the largest card. Each is a piece, and
+ * a link to its source.
  */
-function NextPosters({ ctx }: { ctx: Ctx }) {
-  const box = useRef<HTMLDivElement>(null);
-  const [fraction, setFraction] = useState(0.4);
-  useLayoutEffect(() => {
-    const el = box.current;
-    if (!el) return;
-    const fit = () => {
-      const inner = el.clientWidth - STRIP_SIDES;
-      if (inner <= 0) return;
-      // Two posters and half of a third show (Marcos, 6 Dec): from the strip's
-      // margin to the page's far edge, less the two gaps between them.
-      const wide = (inner + STRIP_SIDES / 2 - STRIP_GAP * 2) / POSTERS_SHOWN / inner;
-      // A poster is 2:3: never taller than the room.
-      const tall = (el.clientHeight - STRIP_FOOT) / 1.5 / inner;
-      setFraction(Math.round(Math.max(0.3, Math.min(wide, tall)) * 1000) / 1000);
-    };
-    fit();
-    const ro = new ResizeObserver(fit);
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
+function NextCards({ ctx }: { ctx: Ctx }) {
+  const cards = ctx.posters.slice(0, CARDS);
+  // A card that runs the page's width: every card of one or two, the first of three.
+  const wide = (i: number) => cards.length < 3 || (cards.length === 3 && i === 0);
   return (
-    <div ref={box} className="mt-4 flex min-h-0 flex-1 flex-col justify-end">
-      <SnapStrip
-        label="Next up"
-        fraction={fraction}
-        gap={STRIP_GAP}
-        Foot={StripFoot}
-        cards={ctx.posters.map((n) => (
-          <Piece key={n.franchise}>
-            <HyPoster n={n} franchise={ctx.byId[n.franchise]} />
-          </Piece>
-        ))}
-      />
+    <div className="hy-cards" data-cards={cards.length}>
+      {cards.map((n, i) => (
+        <Piece key={n.franchise} className="hy-card-cell">
+          <HyPoster n={n} franchise={ctx.byId[n.franchise]} wide={wide(i)} />
+        </Piece>
+      ))}
     </div>
   );
 }
@@ -876,59 +942,51 @@ export function hyperionPages(ctx: Ctx): Spec[] {
   const latest: Spec[] = [];
   const dates: Spec[] = [];
 
-  // 01 The first page: the issue on the rail, the wordmark across the page,
-  // and each followed game's next season as a poster box, in a strip. The
-  // issue's date is the edition picker's to say.
-  front.push({
-    id: "top",
-    name: "Next up",
-    tab: "issue",
-    render: (folio) => (
-      <div className="hy-page">
-        <div className="hy-head">
-          <Rail n={folio} label={`Issue ${issueNo}`} right={ctx.posters.length ? `Next up — ${pad(ctx.posters.length)}` : undefined} />
-          <Piece>
-            <h1 className="hy-caps hy-mast">Updatr</h1>
-          </Piece>
-        </div>
-        {ctx.posters.length ? <NextPosters ctx={ctx} /> : null}
-      </div>
-    ),
-  });
-
-  // The cover story: its picture is the page and its title is set on it, over
-  // one bar of the accent that opens it (with a video, its key at the bar's head).
-  if (issue.cover) {
+  // 01 The cover, which is the first page (Marcos, 7 Dec: "Cover ought to be
+  // cover. It starts first"). The page is the cover story's clip, a few
+  // seconds of its trailer swung slowly back and forth (ctx.clip), or the
+  // story's own picture in a week that has none. On it: the issue on the
+  // rail, the app's mark in the upper right, the wordmark across the foot and,
+  // under it, the story's line, which opens it. It carries no key: the page
+  // is the story's video already, and the mark is its one block of the
+  // accent. The issue's date is the edition picker's to say.
+  {
     const c = issue.cover;
-    const k = `h-cover-${c.id}`;
+    const k = c ? `h-cover-${c.id}` : "";
+    const clip = ctx.clip;
     front.push({
-      id: "cover",
+      id: "top",
       name: "Cover",
       tab: "issue",
       className: "bg-scrim",
-      entry: { label: "Cover", title: c.title },
+      entry: c ? { label: "Cover", title: c.title } : undefined,
       render: (folio) => (
         <div className="relative h-full">
-          <Piece className="absolute inset-0">
-            <Pic ctx={ctx} item={c} k={k} />
-          </Piece>
-          <div className="hy-over" style={{ opacity: ctx.away(k) ? 0 : 1 }}>
-            <span className="hy-shade hy-shade-deep" />
+          {clip ? (
+            <Piece className="absolute inset-0">
+              <CoverClip clip={clip} />
+            </Piece>
+          ) : c ? (
+            <Piece className="absolute inset-0">
+              <Pic ctx={ctx} item={c} k={k} />
+            </Piece>
+          ) : null}
+          <div className="hy-over" style={{ opacity: c && ctx.away(k) ? 0 : 1 }}>
+            {clip || c ? <span className="hy-shade hy-shade-cover" /> : null}
             <div className="hy-head hy-head-on">
-              <Rail n={folio} label="Cover" on />
+              <div className="hy-cover-head">
+                <Rail n={folio} label={`Issue ${issueNo}`} on />
+                <Piece className="tone-accent hy-mark">
+                  <Mark />
+                </Piece>
+              </div>
             </div>
             <div className="hy-foot text-on-scrim">
               <Piece>
-                <Kick what={whatOf(ctx, c)} when={whenOf(c)} className="text-on-scrim/75" />
-                <p className={`hy-caps mt-2 ${fit(c.title, 56, "hy-t8", "hy-t7")} ${CLAMP[5]}`}>{c.title}</p>
+                <Mast />
               </Piece>
-              <div className="mt-4 flex gap-1">
-                {c.video ? (
-                  <Piece className="flex-none">
-                    <PlayKey ctx={ctx} item={c} k={k} />
-                  </Piece>
-                ) : null}
-                <Piece className="flex min-w-0 flex-1">
+              {c ? (
+                <Piece className="mt-3">
                   <motion.button
                     type="button"
                     whileTap={{ scale: 0.98 }}
@@ -937,15 +995,35 @@ export function hyperionPages(ctx: Ctx): Spec[] {
                       haptic.select();
                       ctx.open(c, k);
                     }}
-                    className="tone-accent mono pointer-events-auto flex h-11 min-w-0 flex-1 items-center justify-between px-3"
+                    className="pointer-events-auto block w-full text-left"
                   >
-                    Read
-                    <Arrow dir="downRight" />
+                    <Kick what={whatOf(ctx, c)} when={whenOf(c)} arrow="downRight" className="text-on-scrim/75" />
+                    <span className={`hy-caps mt-2 block ${fit(c.title, 44, "hy-t6", "hy-t5")} ${CLAMP[3]}`}>{c.title}</span>
                   </motion.button>
                 </Piece>
-              </div>
+              ) : null}
             </div>
           </div>
+        </div>
+      ),
+    });
+  }
+
+  // 02 Next up, on the page the cover faces: each followed game's next season
+  // as a card, the cards covering the page.
+  if (ctx.posters.length) {
+    const shown = Math.min(ctx.posters.length, CARDS);
+    front.push({
+      id: "next",
+      name: "Next up",
+      tab: "issue",
+      entry: { label: "Next up", title: `${spell(shown)} seasons ahead` },
+      render: (folio) => (
+        <div className="hy-page">
+          <div className="hy-head">
+            <Rail n={folio} label="Next up" right={`${pad(shown)} ${shown === 1 ? "game" : "games"}`} />
+          </div>
+          <NextCards ctx={ctx} />
         </div>
       ),
     });

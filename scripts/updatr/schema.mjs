@@ -118,6 +118,17 @@ export const Stored = z.object({
   reel: z.boolean().optional(),
 });
 
+/** The cover's clip (scripts/updatr/cover.mjs) and the entry it is of. */
+export const StoredCover = z.object({
+  item: z.string(),
+  clip: z.string(),
+  still: z.string(),
+  name: z.string().optional(),
+  source: z.string().optional(),
+  url: z.string().optional(),
+  trailer: z.number().int().optional(),
+});
+
 /** The whole file. */
 export const Edition = z.object({
   schemaVersion: z.literal(1),
@@ -130,6 +141,7 @@ export const Edition = z.object({
   items: z.array(Stored),
   suggestions: z.array(Stored),
   next: z.array(StoredNext).optional(),
+  cover: StoredCover.optional(),
 });
 
 const slug = (s) =>

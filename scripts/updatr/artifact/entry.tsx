@@ -13,8 +13,15 @@ const swap = <T extends { image?: string; video?: { thumb?: string } }>(i: T): T
   const thumb = i.video?.thumb && map[i.video.thumb] ? map[i.video.thumb] : i.video?.thumb;
   return { ...i, ...(image ? { image } : {}), ...(i.video ? { video: { ...i.video, thumb } } : {}) };
 };
-// The artifact can't hotlink: every photo is served from its own img/ folder.
-const localEditions = editions.map((e) => ({ ...e, items: e.items.map(swap), suggestions: e.suggestions.map(swap), next: e.next.map(swap) }));
+// The artifact can't hotlink: every photo is served from its own img/ folder,
+// and a cover's clip from covers/ (an edition whose clip is not there has none).
+const localEditions = editions.map(({ cover, ...e }) => ({
+  ...e,
+  items: e.items.map(swap),
+  suggestions: e.suggestions.map(swap),
+  next: e.next.map(swap),
+  ...(cover && map[cover.clip] && map[cover.still] ? { cover: { ...cover, clip: map[cover.clip], still: map[cover.still] } } : {}),
+}));
 const local = localEditions[0]?.items ?? [];
 type View = "issue" | "grid" | "index";
 const read = (): View | null => {

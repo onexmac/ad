@@ -319,7 +319,7 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
     return tone === "base" ? "" : `tone-${tone}`;
   };
   const issue = useMemo(
-    () => buildIssue(items, franchises, posters.map((p) => p.image).filter(Boolean) as string[], ed.suggestions.filter(isReel)),
+    () => buildIssue(items, franchises, posters.map((p) => p.image).filter(Boolean) as string[], ed.suggestions.filter(isReel), ed.cover?.item),
     [items, franchises, posters, ed],
   );
   const opener = useOpener();
@@ -414,6 +414,8 @@ export function MagazineScreen({ editions: initial, franchises }: { editions: Ed
     franchises,
     byId,
     posters: shownPosters,
+    // The cover's clip, while the entry it is of leads the issue.
+    clip: ed.cover && issue.cover?.id === ed.cover.item ? ed.cover : undefined,
     issueNo,
     own: ed.items.length,
     suggested: suggested.length,

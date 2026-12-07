@@ -67,7 +67,7 @@
   - The artifact is built from this repo's own code, not a copy. For Updatr:
     `npm i --no-save esbuild@0.24.2`, then
     `node scripts/updatr/artifact/build.mjs <outDir>`, and publish `updatr.html`
-    with its `img/` files.
+    with its `img/` files, and its `covers/` ones when an issue has a cover clip.
 - New app? Read `docs/ux-playbook.md` first: the UX learnings from Updatr
   (principles, patterns with their code and values, iOS traps, QA).
 - **harmonics** (Eva lingo: the sync between pilot and Eva, the most

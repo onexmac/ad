@@ -4,7 +4,7 @@ import { createContext, useContext, useEffect, useMemo, useRef, useState, type C
 import { motion, useMotionValue, useSpring, useTransform, type MotionValue } from "motion/react";
 import { haptic } from "@/lib/histok/haptic";
 import { IN_SCALE, IN_STEP } from "@/lib/tiles";
-import type { Franchise, Item, NextUp } from "@/data/updatr/types";
+import type { Cover, Franchise, Item, NextUp } from "@/data/updatr/types";
 import { countdown, dot } from "@/lib/updatr/format";
 import { stillOf, type Issue } from "@/lib/updatr/issue";
 import type { Tone } from "@/lib/updatr/lab";
@@ -44,6 +44,8 @@ export type Ctx = {
   byId: Record<string, Franchise>;
   /** Each followed game's next season or update, soonest first. */
   posters: NextUp[];
+  /** The cover's clip (scripts/updatr/cover.mjs), when the issue has one and its entry is the cover. */
+  clip?: Cover;
   issueNo: number;
   /** The week in figures: its own entries, the suggested ones, the games that moved. */
   own: number;
