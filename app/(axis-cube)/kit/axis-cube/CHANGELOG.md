@@ -141,7 +141,7 @@ Asked by Marcos, 6 Dec: "Hasshin rush mode! 4.0". Rush Mode, built and played in
   - START plays stage 1. Making it brings stage 2 with the clock at 79.
   - A reload brings the run back paused on stage 2, at 76.
   - eva02 goes through stage 25, ADVANCE RE-ROLL!, the loop's screen, CONTINUE and on into stage 26.
-  - No errors.
+  - No errors. ([#432](https://github.com/onexmac/ad/pull/432))
 
 ## 3.6.0 · 2026-12-05 23:30
 
