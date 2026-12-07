@@ -44,6 +44,16 @@ Open: from Marcos's notes on Bees of 5 Dec, still to be drawn: Mica smaller on t
 
 The Book of Hunny's text is copied here from `onexmac/magi` (`books_of_hunny/hunny.md` and `miel.md`), with Marcos's yes (3 Dec). `magi` stays the source: when the book changes there, copy it again, leaving out the author's working note.
 
+## 2.8.1 · 2026-12-06 18:48
+
+**Claude:** The cub's chapter gets its picture back at a proper size: we trimmed the treetops and stepped in a little closer, rather than shrinking the whole forest to fit.
+
+Asked by Marcos, 6 Dec: "On chapter 2, I rather you crop a little bit of the top instead of shrink the illustration that much". Then, on a line he drew across the first crop: "More". Then: "And zoom in a bit".
+
+- Chapter Two's drawing is cropped instead of shrunk: its top, down to the line Marcos drew (the young tree's arch now runs off the page), and a tenth more all round to bring it closer. The duck stays whole.
+- Held to the same height as every chapter's drawing, the cub and the duck now stand about 45% larger than they did (the drawing went from 193 to 254 px wide on a phone), and the chapter's first lines stay where they were.
+- ([#433](https://github.com/onexmac/ad/pull/433))
+
 ## 2.8.0 · 2026-12-06 17:11
 
 **Claude:** Pull the shelf past its top or its foot and you get more shelf. The paper that used to peek out from under it has been sent back to the books.
