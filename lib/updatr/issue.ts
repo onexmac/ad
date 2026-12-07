@@ -1,5 +1,6 @@
 import type { Franchise, Item } from "@/data/updatr/types";
 import { daysFrom } from "./format";
+import { SUGGESTED_SHARE } from "./taste";
 
 /**
  * Lays a set of entries out as one magazine issue. Every module takes stories
@@ -38,7 +39,7 @@ export type Issue = {
   /**
    * The week as one run, for a look that has no pages of picks: every pictured
    * story the leads left (the grid, the duo, the mosaic, the picks), the
-   * reader's own and the other half one for one.
+   * reader's own and the other half in their shares (braid, SUGGESTED_SHARE).
    */
   week: Item[];
   /**
@@ -66,6 +67,24 @@ export const isReel = (i: Item) => i.reel === true;
 
 /** The picture a story is shown by on the Trailers page: its video's still, else its own. */
 export const stillOf = (i: Item) => i.video?.thumb ?? i.image;
+
+/**
+ * Two lists as one run, each in its share: `share` of the run from `theirs`,
+ * the rest from `mine`, spread evenly (at seven in ten: mine, theirs, theirs,
+ * theirs, mine, theirs, theirs, ...). Mine leads; when one runs out the other
+ * fills.
+ */
+export function braid<T>(mine: T[], theirs: T[], share = SUGGESTED_SHARE): T[] {
+  const out: T[] = [];
+  let a = 0;
+  let b = 0;
+  while (a < mine.length || b < theirs.length) {
+    const mineDue = a < (1 - share) * (a + b + 1);
+    if (a < mine.length && (mineDue || b >= theirs.length)) out.push(mine[a++]);
+    else out.push(theirs[b++]);
+  }
+  return out;
+}
 
 /**
  * `reserved`: pictures already on the page elsewhere (the posters at the top), so no entry repeats one.
@@ -101,26 +120,24 @@ export function buildIssue(items: Item[], franchises: Franchise[], reserved: str
     }
     return out;
   };
-  // The issue is two halves (lib/updatr/taste.ts): what the reader follows,
-  // and plain video games news their taste picked (`suggested`). What they
-  // follow leads: the cover and the dossier are never a suggestion's. The other
-  // half has a lead of its own (the feature), shares the pages of pictures one
-  // for one, and fills the For you strip with the rest.
+  // The issue is two parts (lib/updatr/taste.ts): what the reader follows,
+  // and new games news their taste picked (`suggested`), three to seven
+  // (SUGGESTED_SHARE). What they follow leads: the cover and the dossier are
+  // never a suggestion's. The other part has a lead of its own (the feature),
+  // shares the pages of pictures in its share, and fills the For you strip
+  // with the rest.
   const leading = (i: Item) => pictured(i) && !i.suggested;
   const own = (i: Item) => pictured(i) && !i.suggested;
   const other = (i: Item) => pictured(i) && !!i.suggested;
-  /** Up to n entries, one of the reader's own then one of the other half, and so on; when one half runs out the other fills. */
+  /** Up to n entries, the reader's own and the other part braided in their shares; when one runs out the other fills. */
   const mix = (n: number) => {
-    const a = pick(own, n);
-    const b = pick(other, n);
     const seen = new Set<string>();
     const out: Item[] = [];
-    for (let k = 0; k < n && out.length < n; k++) {
-      for (const i of [a[k], b[k]]) {
-        if (!i || out.length >= n || (i.image && seen.has(i.image))) continue;
-        if (i.image) seen.add(i.image);
-        out.push(i);
-      }
+    for (const i of braid(pick(own, n), pick(other, n))) {
+      if (out.length >= n) break;
+      if (i.image && seen.has(i.image)) continue;
+      if (i.image) seen.add(i.image);
+      out.push(i);
     }
     return out;
   };
@@ -203,13 +220,13 @@ export function buildIssue(items: Item[], franchises: Franchise[], reserved: str
     .sort((a, b) => (b.importance ?? 1) - (a.importance ?? 1))
     .slice(0, MAX_BRIEFS);
 
-  // The run: what the pages of pictures and the strip hold, as one list, a
-  // story of the reader's own and one of the other half in turn.
+  // The run: what the pages of pictures and the strip hold, as one list, the
+  // reader's own and the other part braided in their shares.
   const run = [...grid, ...(duo.length === 2 ? duo : []), ...(mosaic.length === 3 ? mosaic : []), ...forYou];
-  const mine = run.filter((i) => !i.suggested);
-  const theirs = run.filter((i) => !!i.suggested);
-  const week: Item[] = [];
-  for (let k = 0; k < Math.max(mine.length, theirs.length); k++) for (const i of [mine[k], theirs[k]]) if (i) week.push(i);
+  const week = braid(
+    run.filter((i) => !i.suggested),
+    run.filter((i) => !!i.suggested),
+  );
 
   // Only a video: not a story with a page of its own.
   const placed = new Set([cover, feature, ...(dossierOk ? dossierItems : []), ...pair, spotlight, ...week].filter(Boolean).map((i) => i!.id));

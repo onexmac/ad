@@ -29,6 +29,7 @@ import type { Carrier } from "@/lib/updatr/carrier";
 import { PREVIEW } from "@/lib/updatr/lab";
 import { lockScroll } from "@/lib/updatr/scroller";
 import { harmonics } from "@/lib/harmonics";
+import { videoClock } from "@/lib/updatr/telemetry";
 import { FRAME_R, useFrame } from "./Frame";
 import { Arrow } from "./Arrow";
 import { Bookmark } from "./Bookmark";
@@ -216,6 +217,40 @@ export function Detail({
   const video = skin ? undefined : item.video;
   const inPlace = !PREVIEW;
   const [started, setStarted] = useState(play && !!video && inPlace);
+  // The player's clock, for the telemetry (lib/updatr/telemetry.ts): YouTube's
+  // embed reports its time, length and state over postMessage once it is told
+  // someone listens. Only messages from this player count.
+  const player = useRef<HTMLIFrameElement>(null);
+  useEffect(() => {
+    if (!started || !video) return;
+    const id = item.id;
+    const onMessage = (e: MessageEvent) => {
+      if (!player.current || e.source !== player.current.contentWindow) return;
+      let m: { event?: string; info?: unknown } | null = null;
+      try {
+        m = typeof e.data === "string" ? JSON.parse(e.data) : e.data;
+      } catch {
+        return;
+      }
+      if (!m || typeof m !== "object") return;
+      if (m.event === "onStateChange" && typeof m.info === "number") videoClock(id, undefined, undefined, m.info === 1);
+      else if ((m.event === "infoDelivery" || m.event === "initialDelivery") && m.info && typeof m.info === "object") {
+        const i = m.info as { currentTime?: unknown; duration?: unknown; playerState?: unknown };
+        videoClock(
+          id,
+          typeof i.currentTime === "number" ? i.currentTime : undefined,
+          typeof i.duration === "number" ? i.duration : undefined,
+          typeof i.playerState === "number" ? i.playerState === 1 : undefined,
+        );
+      }
+    };
+    window.addEventListener("message", onMessage);
+    return () => {
+      window.removeEventListener("message", onMessage);
+      videoClock(id, undefined, undefined, false);
+    };
+  }, [started, video, item.id]);
+  const listen = () => player.current?.contentWindow?.postMessage(JSON.stringify({ event: "listening", id: 1, channel: "widget" }), "*");
   const baseRatio = variant === "a" ? 1 : 4 / 5;
   // A Short is 9:16; the box stops at 3:4 so it never outgrows the screen.
   const heroRatio = video && started ? (video.kind === "short" ? 3 / 4 : 16 / 9) : baseRatio;
@@ -706,10 +741,12 @@ export function Detail({
         started ? (
           <motion.iframe
             key="player"
+            ref={player}
+            onLoad={listen}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.25, delay: 0.12 }}
-            src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&playsinline=1&rel=0`}
+            src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&playsinline=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(window.location.origin)}`}
             title={video.title ?? item.title}
             allow="autoplay; encrypted-media; picture-in-picture; fullscreen; web-share"
             allowFullScreen

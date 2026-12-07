@@ -26,7 +26,7 @@ import { fileURLToPath } from "node:url";
 import { Brief, Edition, FRANCHISES, store, tidy } from "./schema.mjs";
 import { shareImage } from "../noticss/shots.mjs";
 import { checkVideo, parseYouTube } from "./video.mjs";
-import { channelTrailers, isReel } from "./channels.mjs";
+import { CHANNELS, channelTrailers, isReel } from "./channels.mjs";
 import { readerTaste } from "./reader.mjs";
 import { hasCover, makeCover, pruneCovers } from "./cover.mjs";
 
@@ -35,8 +35,8 @@ const DATA = path.join(ROOT, "data/updatr");
 const LATEST = path.join(ROOT, "public/kit/updatr/latest.json");
 /** How many weekly editions the app carries. */
 const KEEP = 12;
-/** How many suggestions a week keeps (newest first): enough for half an issue. The channels' trailers are counted apart (channels.mjs). */
-const POOL = 28;
+/** How many suggestions a week keeps (newest first): enough for seven tenths of an issue (SUGGESTED_SHARE, lib/updatr/taste.ts). The channels' trailers are counted apart (channels.mjs). */
+const POOL = 40;
 
 const arg = (name) => {
   const i = process.argv.indexOf(`--${name}`);
@@ -140,6 +140,28 @@ async function attachShots(entries) {
  * with a video and no photo takes the video's still as its picture. An entry
  * sourced from a YouTube page has that page's video.
  */
+/**
+ * The new content comes only from the reader's sources (Marcos, 7 Dec: "70
+ * new content (only from the selected sources)"): the channels they named
+ * (data/updatr/channels.json), as their sites' pages or their channels'
+ * videos. A story from anywhere else is dropped.
+ */
+const SITES = CHANNELS.flatMap((c) => c.sites ?? []);
+const hostOf = (url) => {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return "";
+  }
+};
+function fromSources(e) {
+  const host = hostOf(e.url ?? "");
+  if (SITES.some((s) => host === s || host.endsWith(`.${s}`))) return true;
+  // A video page: the channel YouTube names for it (Nintendo's is "Nintendo of America").
+  const by = (e.video?.by ?? "").toLowerCase();
+  return !!parseYouTube(e.url ?? "") && CHANNELS.some((c) => by.startsWith(c.name.toLowerCase()));
+}
+
 async function attachVideos(list) {
   // A story whose source page is the video itself carries that video.
   const entries = list.map((e) => (e.video == null && e.url && parseYouTube(e.url) ? { ...e, video: e.url } : e));
@@ -262,10 +284,16 @@ async function main() {
   const withPages = (list) => list.map((e) => (!e.image && morePages.has(e.id) ? { ...e, also: [...(e.also ?? []), ...morePages.get(e.id)] } : e));
   const items = withPages(merge(current?.items ?? [], withOld(clean.items).map(store)));
   const itemIds = new Set(items.map((e) => e.id));
-  // The other half is the research's stories and, counted apart, the channels' trailers.
+  // The new content is the research's stories, from the reader's sources only, and, counted apart, the channels' trailers.
   const pool = current?.suggestions ?? [];
   const stories = withPages(merge(pool.filter((e) => !isReel(e)), withOld(clean.suggestions).map(store), POOL).filter((e) => !itemIds.has(e.id)));
-  const told = await attachVideos([...items, ...stories]);
+  const checked = await attachVideos([...items, ...stories]);
+  const ours = checked.slice(items.length).filter(fromSources);
+  if (ours.length < stories.length) {
+    const off = checked.slice(items.length).filter((e) => !fromSources(e));
+    console.log(`sources: ${ours.length} of ${stories.length} new stories are from the reader's sources; dropped ${off.map((e) => hostOf(e.url ?? "") || "no page").join(", ")}`);
+  }
+  const told = [...checked.slice(0, items.length), ...ours];
   const kept = pool.filter(isReel);
   // A trailer a story already carries (this week's or last week's) is not added again.
   const shown = [...told, ...(previous?.items ?? []), ...(previous?.suggestions ?? [])];

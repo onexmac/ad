@@ -56,7 +56,7 @@ import { LOCK, PaperStill, Papers, Pic, Piece, paceOf, usePiece, usePosterWhen, 
  *   dossier, the spotlight, the wardrobe), then the week as one run, two
  *   sheets and a playlist in turn (Latest, Trailers). There are no
  *   pages of picks (Marcos, 6 Dec: "remove for you"): the reader's own and
- *   the radar's share the sheets one for one;
+ *   the radar's share the sheets, three to seven (lib/updatr/issue.ts, braid);
  * - the calendar, on the blue-grey: the dates;
  * - type on the light ground: the briefs (which close the week's news), and
  *   the back matter the shell adds (Watching, the archive, the colophon).
@@ -1506,7 +1506,7 @@ export function hyperionPages(ctx: Ctx): Spec[] {
   }
 
   // Latest: the week as one run of sheets, the reader's own and the radar's
-  // one for one (no page of picks: Marcos, 6 Dec, "remove for you"). Four
+  // three to seven (no page of picks: Marcos, 6 Dec, "remove for you"). Four
   // plates and three take turns, so no two pages in a row share a grid; a
   // plate never stands alone on the last page.
   const week = issue.week;

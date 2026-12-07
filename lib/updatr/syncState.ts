@@ -14,7 +14,13 @@
  * (app/(updatr)/kit/updatr/sync/route.ts).
  */
 
-export type Source = "verdict" | "follow" | "read";
+/**
+ * What an entry of the taste log is: a verdict (more or less like this), a
+ * follow, and the telemetry (lib/updatr/telemetry.ts): an opening, and the
+ * share of the story taken in. "read" is the old fixed twenty seconds,
+ * kept as it was logged.
+ */
+export type Source = "verdict" | "follow" | "read" | "open" | "time";
 
 /** One entry of the taste log, or the mark left where one was taken back. */
 export type Mark =
@@ -40,7 +46,7 @@ const MAX_FEATURES = 24;
 
 const ID = /^[a-z0-9][a-z0-9._:-]{0,79}$/i;
 const FEATURE = /^[\p{L}\p{N}][\p{L}\p{N} ._:#+&'-]{0,59}$/u;
-const SOURCES = new Set<string>(["verdict", "follow", "read"]);
+const SOURCES = new Set<string>(["verdict", "follow", "read", "open", "time"]);
 /** A time a device could have written: not past tomorrow (0 is a follow the app starts with). */
 const time = (v: unknown, now: number): number | null =>
   typeof v === "number" && Number.isFinite(v) && v >= 0 && v < now + 86_400_000 ? Math.floor(v) : null;
@@ -112,8 +118,15 @@ export function same(a: SyncState, b: SyncState): boolean {
   return flat(a) === flat(b);
 }
 
-/** What the daily research may know of the reader: entry ids only, newest first. */
-export function digest(s: SyncState): { likes: string[]; dislikes: string[]; follows: string[] } {
+/** A story opened, and the share of it taken in (0 to 1, the best it got). */
+export type Opened = { id: string; share: number };
+
+/**
+ * What the daily research may know of the reader: entry ids only, newest
+ * first; the stories opened, the most taken in first (an opening counts 20,
+ * the share taken in 20 at most: lib/updatr/telemetry.ts).
+ */
+export function digest(s: SyncState): { likes: string[]; dislikes: string[]; follows: string[]; opened: Opened[] } {
   const verdicts = Object.entries(s.taste)
     .filter(([k, m]) => k.endsWith("|verdict") && !m.gone)
     .sort((a, b) => b[1].at - a[1].at)
@@ -122,9 +135,29 @@ export function digest(s: SyncState): { likes: string[]; dislikes: string[]; fol
     .filter(([, m]) => m.on && m.at > 0)
     .sort((a, b) => b[1].at - a[1].at)
     .map(([id]) => id);
+  const opened = new Map<string, { share: number; at: number }>();
+  for (const [k, m] of Object.entries(s.taste)) {
+    if (m.gone) continue;
+    const cut = k.lastIndexOf("|");
+    const source = k.slice(cut + 1);
+    if (source !== "open" && source !== "time") continue;
+    const id = k.slice(0, cut);
+    const o = opened.get(id) ?? { share: 0, at: 0 };
+    // A time mark's weight is its full weight times the share (lib/updatr/telemetry.ts, TIME).
+    if (source === "time") o.share = Math.max(o.share, Math.min(1, m.weight / TIME_FULL));
+    o.at = Math.max(o.at, m.at);
+    opened.set(id, o);
+  }
   return {
     likes: verdicts.filter((v) => v.like).map((v) => v.id).slice(0, 60),
     dislikes: verdicts.filter((v) => !v.like).map((v) => v.id).slice(0, 60),
     follows: follows.slice(0, 40),
+    opened: [...opened]
+      .sort((a, b) => b[1].share - a[1].share || b[1].at - a[1].at)
+      .slice(0, 40)
+      .map(([id, o]) => ({ id, share: Math.round(o.share * 100) / 100 })),
   };
 }
+
+/** A time mark's weight at a whole story taken in (lib/updatr/telemetry.ts, TIME). */
+export const TIME_FULL = 20 / 30;

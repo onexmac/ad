@@ -3,7 +3,8 @@ import { AUDIENCE, verifyRunToken } from "@/lib/updatr/oidc";
 import { readerDigest } from "@/lib/updatr/syncServer";
 
 // What the daily research may know of the reader: the ids of the entries they
-// liked, turned down and follow (lib/updatr/syncState.ts, digest). Only the
+// liked, turned down, follow and opened, with the share of each taken in
+// (lib/updatr/syncState.ts, digest). Only the
 // edition's own run may ask: it shows the token GitHub signs for a workflow
 // run of this repository on main (lib/updatr/oidc.ts). Ids only, never text:
 // the run looks each one up in the editions it already has.
