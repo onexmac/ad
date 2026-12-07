@@ -157,11 +157,14 @@ export function usePosterWhen(n: NextUp): When {
  * when that element settles we select the first one so it transitions into
  * the default state of the screen"): where a page holds things one of which
  * is selected (a sheet's open plate, a stack's unfolded paper), the last one
- * is selected while the page builds, and once the page has landed and every
- * piece is nearly in, the first one is selected, on the group's own spring
- * (useUpr). It starts before the build has settled, so the two overlap into
- * one motion (Marcos, 7 Dec: "a little sooner, some overlap with the upr
- * motion so it looks like a seamless interaction"). A page goes back to its
+ * is selected while the page builds, and a beat after the page is nearly in
+ * and every piece of it is in full view, the first one is selected, on the
+ * group's own spring (useUpr). It runs while the pieces are still rising and
+ * popping and the rail's ring is still rolling, so the build and the hand-off
+ * are one motion, with no wait between them (Marcos, 7 Dec: "a little sooner,
+ * some overlap with the upr motion so it looks like a seamless interaction";
+ * then "I still feel like I have to wait for the default position to happen,
+ * overlap that animation with upr", and then "A tad less overlap"). A page goes back to its
  * last one only while it is off the screen, so nothing changes under the
  * reader's eyes but that one move.
  *
@@ -203,8 +206,15 @@ const CLEAR_STEP = 0.07;
 const CLEAR_FIRST = 0.02;
 /** A page is at rest within this of either end of its travel. */
 const REST = 0.002;
-/** Upr's last move starts once every piece is this far into its entrance: as the last ones arrive, before they settle. */
-const NEAR = 0.9;
+/**
+ * Upr's last move starts once every piece is this far into its entrance: past
+ * its fade, so it is seen, and well before it settles. The page need not have
+ * landed: past HAND_AT of it in is enough.
+ */
+const NEAR = FADE;
+const HAND_AT = 0.9;
+/** And then a beat: the build is seen a moment before the hand-off joins it (Marcos, 7 Dec: "A tad less overlap"). */
+const BEAT = 160;
 /** Edges this close (px) stand in line. */
 const IN_LINE = 8;
 /** The clock: a page's pieces come over about BUILD_MS, a step of IN_STEP at most between two; they go faster. */
@@ -231,7 +241,7 @@ type Piece = {
   there: boolean;
   gone: boolean;
 };
-/** What a page's stage says to those listening (upr): the page is off the screen, or it has landed and built itself all but whole. */
+/** What a page's stage says to those listening (upr): the page is off the screen, or it is nearly in and every piece of it is in view. */
 type Upr = "away" | "whole";
 type Ear = (said: Upr) => void;
 type Stage = { add: (piece: Piece) => () => void; hear: (page: MotionValue<number>, ear: Ear) => () => void };
@@ -345,17 +355,24 @@ function aware(board: Board, run: Run) {
   tell(run, board.page, "away");
 }
 
-/** Upr's end: a page that has been off the screen has landed and every piece of it is nearly in. Said once. */
+/** Upr's end: a page that has been off the screen is nearly in and every piece of it has been in view for a beat. Said once. */
 function ripe(board: Board, run: Run) {
   if (!board.armed || board.waiting || !run.live) return;
   board.waiting = true;
+  let since = 0;
   const check = () => {
-    const whole = !board.away && board.page.get() >= 1 - REST && board.coming.length > 0 && board.coming.every((piece) => piece.there && !piece.gone);
+    const whole = !board.away && board.page.get() >= HAND_AT && board.coming.length > 0 && board.coming.every((piece) => piece.there && !piece.gone);
     if (!whole || !board.armed) {
       board.waiting = false;
       return;
     }
     if (!board.coming.every((piece) => piece.near())) {
+      since = 0;
+      requestAnimationFrame(check);
+      return;
+    }
+    since ||= performance.now();
+    if (performance.now() - since < BEAT) {
       requestAnimationFrame(check);
       return;
     }

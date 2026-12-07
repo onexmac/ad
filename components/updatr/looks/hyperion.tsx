@@ -220,14 +220,12 @@ function CoverClip({ clip }: { clip: Cover }) {
  * dashes open as it slows, so it lands the dashed ring it always was; its
  * number flaps in as it lands. What the rail carries at the right flaps in as
  * it sets off. The rest of the page builds meanwhile, and the page's last
- * move starts as the ring slows. It leaves as any piece does.
+ * move may start as soon as the ring sets off. It leaves as any piece does.
  */
 /** The roll: how long, and its pace (it gets going, then runs on and slows into place). */
 const ROLL = { duration: 0.9, ease: [0.55, 0, 0.2, 1] as const };
 /** The ring turns up whole on its turn and waits; it sets off once this much of its page is in, so the start is seen. */
 const ROLL_AT = 0.85;
-/** Upr's last move may start once the ring is this far home, as it slows. */
-const RAIL_NEAR = 0.6;
 /** Sent back off its page while in view, it rolls back out fast. */
 const UNROLL = { duration: 0.3, ease: [0.4, 0, 1, 1] as const };
 /** A turn of the ring is this many dashes and gaps; the gaps open between these shares of the roll. */
@@ -289,7 +287,8 @@ function Rail({ n, label, right, on = false }: { n: string; label: string; right
           if (v >= ROLL_AT) go();
         });
       },
-      near: () => !wait.current && roll.get() >= RAIL_NEAR,
+      // Upr's last move may start once the ring has set off: they roll together.
+      near: () => !wait.current,
     },
   });
   useEffect(() => () => wait.current?.(), []);
