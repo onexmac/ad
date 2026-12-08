@@ -793,3 +793,51 @@
     opacity: 1;
   }
 }
+
+/* ---------- judging a post where it stands (components/updatr/Judge.tsx) ---------- */
+
+/*
+ * Slid left, a post clears (its words flap out, its picture glitches out) and
+ * these two keys come in to its middle: less, the crossed heart, and more.
+ * Dark squares with a light edge on the cleared post; the long slide heats
+ * less to the red (Judge.tsx mixes it in), a given verdict fills its key.
+ */
+[data-theme="hyperion"] .hy-judge {
+  --judge-ground: var(--scrim);
+  --judge-ink: var(--on-scrim);
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  pointer-events: none;
+}
+[data-theme="hyperion"] .hy-judge-key {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: calc(var(--hy-u) * 14);
+  height: calc(var(--hy-u) * 14);
+  background: var(--judge-ground);
+  color: var(--judge-ink);
+  box-shadow: inset 0 0 0 1px currentColor;
+  pointer-events: none;
+  -webkit-tap-highlight-color: transparent;
+}
+[data-theme="hyperion"] .hy-judge-open .hy-judge-key {
+  pointer-events: auto;
+}
+[data-theme="hyperion"] .hy-judge-liked {
+  background: var(--judge-ink);
+  color: var(--judge-ground);
+}
+/* A disliked post: a thin red cover over its picture (it leaves with the picture). */
+[data-theme="hyperion"] .hy-disliked {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--acc-ground) 28%, transparent);
+  pointer-events: none;
+  transition: opacity 320ms ease-out;
+}

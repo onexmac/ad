@@ -19,6 +19,7 @@ import { likelihood, recordForward } from "@/lib/updatr/taste";
 import { glanceSeconds, useStay } from "@/lib/updatr/telemetry";
 import { FlapText } from "@/components/noticss/b/Flap";
 import { HoldImage } from "../HoldImage";
+import { Disliked, FlapWords, JudgeKeys, useGlitch, useGroundOut, useJudge } from "../Judge";
 import { FILL, LOCK, PaperStill, Papers, Pic, Piece, paceOf, usePiece, usePosterWhen, useUpr, whenLabel, type Ctx, type Pace, type Spec } from "./kit";
 
 /*
@@ -475,20 +476,48 @@ const whenOf = (item: Item) => (item.date || (item.when && item.status !== "out"
  * opens something ends the line with the drawn arrow. `by`: a credit at the
  * line's end, left out whole when the line has no room for it.
  */
-function Kick({ what, when, wrap = false, arrow, by, className = "" }: { what: string; when?: string; wrap?: boolean; arrow?: "downRight" | "out" | "play"; by?: string; className?: string }) {
+function Kick({
+  what,
+  when,
+  wrap = false,
+  arrow,
+  by,
+  out,
+  className = "",
+}: {
+  what: string;
+  when?: string;
+  wrap?: boolean;
+  arrow?: "downRight" | "out" | "play";
+  by?: string;
+  /** Its post being judged (Judge.tsx): the line flaps out as it clears. */
+  out?: MotionValue<number>;
+  className?: string;
+}) {
+  const head = `${what}${when ? " ·" : ""}`;
   return (
     <span className={`hy-kick ${by ? "hy-kick-pair" : ""} ${className}`}>
       <span className={by ? "whitespace-nowrap" : `min-w-0 flex-1 ${wrap ? "" : "truncate"}`}>
-        <span className="whitespace-nowrap">
-          {what}
-          {when ? " ·" : ""}
-        </span>
+        <span className="whitespace-nowrap">{out ? <FlapWords text={head} out={out} /> : head}</span>
         {when ? " " : null}
-        {when ? <span className="whitespace-nowrap">{when}</span> : null}
+        {when ? <span className="whitespace-nowrap">{out ? <FlapWords text={when} out={out} /> : when}</span> : null}
       </span>
       {by ? <span className="whitespace-nowrap">{by}</span> : null}
-      {arrow === "play" ? <PlayGlyph size={10} /> : arrow ? <Arrow dir={arrow} /> : null}
+      {arrow ? <KickArrow arrow={arrow} out={out} /> : null}
     </span>
+  );
+}
+
+/** The caption line's mark; on a post being judged it goes with the words. */
+function KickArrow({ arrow, out }: { arrow: "downRight" | "out" | "play"; out?: MotionValue<number> }) {
+  const fade = useTransform(() => (out ? 1 - Math.min(1, out.get() / 0.3) : 1));
+  const mark = arrow === "play" ? <PlayGlyph size={10} /> : <Arrow dir={arrow} />;
+  return out ? (
+    <motion.span className="inline-flex" style={{ opacity: fade }}>
+      {mark}
+    </motion.span>
+  ) : (
+    mark
   );
 }
 
@@ -657,21 +686,34 @@ function ItemPaper({
     return Math.max(duration > 0 ? played / duration : 0, (s - played) / glanceSeconds(item));
   };
   useStay(item, open && here && !away, watch ? stayed : undefined);
+  // Slid left, the open paper clears for the verdict keys (Judge.tsx).
+  const box = useRef<HTMLDivElement>(null);
+  const judge = useJudge(item, box);
+  const glitch = useGlitch(judge.out);
+  const ground = useGroundOut(judge.out);
   return (
-    <div className={`absolute inset-0 ${open ? "" : "pointer-events-none"}`}>
-      <PaperStill className="hy-still">
-        <Carried open={open}>
-          <Pic ctx={ctx} item={item} k={k} variant={variant} still={watch} />
-        </Carried>
-        {mode && item.video ? <PaperPlayer key={item.video.id} video={item.video} play={mode === "play"} clock={clock} /> : null}
-      </PaperStill>
-      {video ? <PlayKey ctx={ctx} item={item} k={k} variant={variant} shown={open} className="hy-key-paper" /> : null}
-      <button type="button" tabIndex={open ? 0 : -1} onClick={() => ctx.open(item, k, { variant })} className={cap(open)} style={{ height: BAND }}>
-        <span className="min-w-0 flex-1">
-          <Kick what={whatOf(ctx, item)} when={whenOf(item)} arrow={open ? (watch ? undefined : "downRight") : video ? "play" : undefined} className={open ? "" : "text-ink-soft"} />
-          <span className={`hy-caps hy-t4 mt-1 ${CLAMP[3]}`}>{item.title}</span>
-        </span>
-      </button>
+    <div ref={box} className={`absolute inset-0 overflow-hidden ${open ? "" : "pointer-events-none"}`} style={{ touchAction: "pan-y pinch-zoom" }} {...judge.bind}>
+      <motion.div className="absolute inset-0" style={glitch}>
+        <PaperStill className="hy-still">
+          <Carried open={open}>
+            <Pic ctx={ctx} item={item} k={k} variant={variant} still={watch} />
+          </Carried>
+          {mode && item.video ? <PaperPlayer key={item.video.id} video={item.video} play={mode === "play"} clock={clock} /> : null}
+        </PaperStill>
+        <Disliked on={judge.verdict === "dislike"} />
+      </motion.div>
+      <motion.div style={{ opacity: ground }}>
+        {video ? <PlayKey ctx={ctx} item={item} k={k} variant={variant} shown={open} className="hy-key-paper" /> : null}
+        <button type="button" tabIndex={open ? 0 : -1} onClick={() => ctx.open(item, k, { variant })} className={cap(open)} style={{ height: BAND }}>
+          <span className="min-w-0 flex-1">
+            <Kick what={whatOf(ctx, item)} when={whenOf(item)} arrow={open ? (watch ? undefined : "downRight") : video ? "play" : undefined} out={judge.out} className={open ? "" : "text-ink-soft"} />
+            <span className={`hy-caps hy-t4 mt-1 ${CLAMP[3]}`}>
+              <FlapWords text={item.title} out={judge.out} />
+            </span>
+          </span>
+        </button>
+      </motion.div>
+      {open ? <JudgeKeys judge={judge} /> : null}
     </div>
   );
 }
@@ -1122,23 +1164,35 @@ function Plate({
     return Math.max(duration > 0 ? played / duration : 0, (s - played) / glanceSeconds(item));
   };
   useStay(item, open && here && !away, video ? stayed : undefined);
+  // Slid left, it clears for the verdict keys (Judge.tsx).
+  const judge = useJudge(item, box);
+  const glitch = useGlitch(judge.out);
+  const ground = useGroundOut(judge.out);
   return (
-    <motion.div ref={box} data-piece="" style={piece} className={`relative min-h-0 min-w-0 overflow-hidden ${className}`}>
-      <Pic ctx={ctx} item={item} k={k} variant={variant} />
-      {mode && item.video ? <PaperPlayer key={item.video.id} video={item.video} play={mode === "play"} clock={clock} /> : null}
+    <motion.div ref={box} data-piece="" style={{ ...piece, touchAction: "pan-y pinch-zoom" }} {...judge.bind} className={`relative min-h-0 min-w-0 overflow-hidden ${className}`}>
+      <motion.div className="absolute inset-0" style={glitch}>
+        <Pic ctx={ctx} item={item} k={k} variant={variant} />
+        {mode && item.video ? <PaperPlayer key={item.video.id} video={item.video} play={mode === "play"} clock={clock} /> : null}
+        <Disliked on={judge.verdict === "dislike"} />
+      </motion.div>
       <div className="hy-over" style={{ opacity: away ? 0 : 1 }}>
-        <span className="hy-dim" style={{ opacity: open ? 0 : 1 }} />
-        <div className={`hy-plate-foot ${open ? "" : "hy-plate-back"}`}>
-          <div className={`hy-plate-cap ${across ? "hy-plate-cap-wide" : ""}`}>
-            {video ? <PlayKey ctx={ctx} item={item} k={k} variant={variant} shown={open} className="hy-key-plate" /> : null}
-            <button type="button" tabIndex={open ? 0 : -1} onClick={() => ctx.open(item, k, { variant })} className={`hy-plate-words ${open ? "tone-accent pointer-events-auto" : ""}`}>
-              <Kick what={whatOf(ctx, item)} when={whenOf(item)} wrap arrow={open ? "downRight" : video ? "play" : undefined} />
-              <span className={`hy-caps mt-1 ${across ? "hy-t5" : "hy-t4"} ${CLAMP[5]}`}>{item.title}</span>
-            </button>
+        <motion.div className="absolute inset-0" style={{ opacity: ground }}>
+          <span className="hy-dim" style={{ opacity: open ? 0 : 1 }} />
+          <div className={`hy-plate-foot ${open ? "" : "hy-plate-back"}`}>
+            <div className={`hy-plate-cap ${across ? "hy-plate-cap-wide" : ""}`}>
+              {video ? <PlayKey ctx={ctx} item={item} k={k} variant={variant} shown={open} className="hy-key-plate" /> : null}
+              <button type="button" tabIndex={open ? 0 : -1} onClick={() => ctx.open(item, k, { variant })} className={`hy-plate-words ${open ? "tone-accent pointer-events-auto" : ""}`}>
+                <Kick what={whatOf(ctx, item)} when={whenOf(item)} wrap arrow={open ? "downRight" : video ? "play" : undefined} out={judge.out} />
+                <span className={`hy-caps mt-1 ${across ? "hy-t5" : "hy-t4"} ${CLAMP[5]}`}>
+                  <FlapWords text={item.title} out={judge.out} />
+                </span>
+              </button>
+            </div>
           </div>
-        </div>
+        </motion.div>
       </div>
       {open ? null : <button type="button" aria-expanded={false} aria-label={`Bring forward: ${item.title}`} onClick={onForward} className="absolute inset-0 z-[2]" />}
+      <JudgeKeys judge={judge} />
     </motion.div>
   );
 }
