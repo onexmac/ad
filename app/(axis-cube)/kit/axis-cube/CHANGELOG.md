@@ -116,6 +116,40 @@ Open:
 
 - Lines over the room. Marcos, 24 Nov 00:24: "There's like a set of lines overlaying the room." Not found yet: it needs a screenshot.
 
+## 4.5.1 · 2026-12-07 20:50
+
+**Claude:** The Skewb now comes before the Mirror Cube. The Skewb is about as hard as the 2×2 (some three million positions, none more than 11 turns from solved); the Mirror Cube is a whole 3×3 with its colours taken away. Easy one first, shiny one second.
+
+Asked by Marcos, 7 Dec: "which one is easier? Mirror or skewb?" Then, to putting them in that order: "Yes. And Hasshin".
+
+- **Before.** After the 3×3 came the Mirror Cube, then the Skewb: in what drops onto the ottoman and opens next, and in Cube OS's directory.
+- **Now.** After the 3×3, the Skewb, then the Mirror Cube, then the 4×4 as before. A gift drop of both brings the Skewb down first. Rush already played each Skewb stage before the Mirror Cube's, and stays as it was.
+- **Nobody loses a cube.** A player who had the Mirror Cube open and not yet the Skewb is given the Skewb, once, so the Mirror Cube doesn't lock again.
+- **Cube OS.** With the Skewb third, MIRROR came to the end of its row, and its R sat on the window's side. The four columns are a pixel closer (36 apart) and centred again, so every name keeps air from its neighbours and from the window.
+- **Tested** in a browser on the app as built for magi0s, with four players' storage: the Mirror Cube open and not the Skewb (given the key: both open), only the 2×2 finished (the Skewb drops, dark; the Mirror Cube stays locked), a first visit (as before), and a player from before the gift (both drop open, the Skewb first). Cube OS read at the screen's own pixels, with three cubes open and with all of them. No errors. ([#455](https://github.com/onexmac/ad/pull/455))
+
+## 4.4.9 · 2026-12-07 20:50
+
+**Claude:** A light brush over the chrome. Fine lines run across every face, catch the highlights and draw them out a little, as on real polished metal. The reflection stays; only the polish got scuffed.
+
+Asked by Marcos, 7 Dec: "Add a bit more texture. But just a bit". Then, when the first try turned the reflected room up instead: "I see no reflection now. I just wanted to add a bit of the brushed metal not delete the reflection".
+
+- **Now.** Fine lines across each face of the Mirror Cube, level on its sides and front to back on its top, each a touch brighter or darker than the next and tilted a hair, so a highlight stretches across them. They turn with the pieces, and fade where they would be finer than the screen's pixels, so the small cube on the ottoman stays clean.
+- **Don't** read texture on a mirror as how strong its reflection is. It is the finish of the metal.
+- **Tested** with the far side below (4.4.8). ([#455](https://github.com/onexmac/ad/pull/455))
+
+## 4.4.8 · 2026-12-07 20:50
+
+**Claude:** The Mirror Cube finally has something to reflect. The half of the room behind you was a bare wall nobody had ever looked at, so it got furnished: a bookshelf, a plant, a coffee table with a handheld console and a magazine, and the window's light coming through the blinds. Turn the cube and the room swings by in the chrome.
+
+Asked by Marcos, 7 Dec: "Can you render the opposite site of the room highly detailed, then stretch the image so it works when it's put pre-rendered on top of the mirror for reflections, just for the mirror." What goes there: "Put a plant, the bookshelf in front, a coffee table with a game boy and a magazine, and the window light is coming through the shades hitting that part of the room." And how: "start with a fully reflective cube and then apply the texture ... That way you can control the texture strength".
+
+- **Before.** The Mirror Cube reflected the room's own picture of itself, and the side behind the camera had never been made: a plain wall. Held up, the cube showed mostly that, a flat grey, and its chrome was greyed and lifted to read as silver at all.
+- **Now.** That side of the room is painted once, in detail, from where the cube is held: a render of the room as the reference, the painting made over it, and its corners filled and cleaned in `scripts/axis-cube/mirror/far.py`. The chrome follows each reflected ray to the room's walls and reads the painting where it lands, so the room behind you sweeps across a face as it turns, as in a real mirror. The ray is followed from an eye nearer the cube than the camera, as a cube held up to your face shows a wide stretch of the room, not a postage stamp of it. Toward the painting's edges it gives way to the room's own reflection, and the room's light sets how bright it is. The chrome is a true mirror now: sharp, with its own colours.
+- **Rush stays silver.** In Rush's Mirror Cube stages the faces kept have to stand out from the dull patches where faces were lost. The true mirror is dark wherever what it faces is dark, and at stage 7 (one face) it made the kept face as dark as the lost ones. Marcos asked to check that stage ("Can you update eva02 to check the one face mirror?"), so Rush's Mirror Cube keeps the silver chrome it had. The painted room is for the Mirror Cube you pick up and play.
+- **Load.** The painting (260 KB) loads with the room, never holds up the loading screen, and is sent to the GPU as it arrives, never in the middle of a solve.
+- **Tested** in a browser on the app as built for magi0s: the Mirror Cube picked up and held, turned to two sides, with the painted room in its faces and the brushing over it. And Rush's stage 7 in eva02, with the true mirror and then with the silver chrome back. No errors. ([#455](https://github.com/onexmac/ad/pull/455))
+
 ## 4.4.3 · 2026-12-07 17:45
 
 **Claude:** The two new cubes now wait for you to finish reading. Press OK and they fall, the Mirror Cube first, then the Skewb, each after its jingle. No more presents dropped behind the wrapping paper.
