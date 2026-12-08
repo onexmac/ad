@@ -60,6 +60,7 @@ import { RULES, s2Brief } from "./s2/index.mjs";
 import { capOf, costOf, openStore } from "./s2/store.mjs";
 import { isScreen, sameFilm, screenTrailers } from "./s2/screen.mjs";
 import { datePosters } from "./s2/dates.mjs";
+import { fold, namesOf } from "../../lib/updatr/tells.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const DATA = path.join(ROOT, "data/updatr");
@@ -419,7 +420,7 @@ async function main() {
   }
   const theirs = checked.slice(items.length + stories.length);
   if (theirs.length) console.log(`random: ${theirs.length} stories from any top source on the reader's topics`);
-  const told = [...checked.slice(0, items.length), ...ours, ...theirs];
+  let told = [...checked.slice(0, items.length), ...ours, ...theirs];
   // The channels' game trailers and Shorts, and the screen's (film and TV, s2/screen.mjs), each kept apart.
   const kept = pool.filter((e) => isReel(e) && !isScreen(e) && !isShort(e));
   const keptShorts = pool.filter(isShort);
@@ -454,6 +455,11 @@ async function main() {
   // A film's trailer a games channel also carries is the screen's, shown once.
   reels = reels.filter((g) => !screen.some((f) => f.video?.id === g.video?.id || sameFilm(f.title, g.title)));
   reels = [...screen, ...reels.slice(0, Math.max(0, TRAILERS - screen.length))].sort((a, b) => (b.date ?? "").localeCompare(a.date ?? "") || a.id.localeCompare(b.id));
+  // One thing, once (lib/updatr/tells.mjs): a trailer or Short a story of the
+  // issue tells is that story's (its video, when it has none), not a plate of
+  // its own. Stories never go, so `told` keeps its length. Next run, the story
+  // carries the video and channelTrailers fills the place.
+  [told, reels, shorts] = fold([told, reels, shorts], namesOf(FRANCHISES));
   const shot = await attachShots([...told, ...reels, ...shorts]);
   // The posters' dates from the issue's own stories (s2/dates.mjs): by rule,
   // else one small query a game, within the month's cap. The audit's dated

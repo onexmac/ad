@@ -1,5 +1,7 @@
 import type { Cover, Item, NextUp } from "@/data/updatr/types";
 import { rawEditions } from "@/data/updatr/index";
+import franchiseList from "@/data/updatr/franchises.json";
+import { fold, namesOf } from "./tells.mjs";
 
 /**
  * Weekly editions (Nº = ISO week), written by scripts/updatr/edition.mjs and
@@ -27,9 +29,17 @@ export type Edition = {
 /** What the live issue shows: not what the refresh rotated out. */
 const live = (list: Item[] | undefined) => (list ?? []).filter((i) => !i.away);
 
+const NAMES = namesOf(franchiseList);
+
+/**
+ * One thing, once: a video a story of the issue already tells is that
+ * story's, never a plate beside it (lib/updatr/tells.mjs). The edition run
+ * folds before it writes; this folds what was written before it did.
+ */
 const asEdition = (raw: unknown): Edition => {
   const r = raw as Edition;
-  return { year: r.year, week: r.week, date: r.date, updatedAt: r.updatedAt, items: live(r.items), suggestions: live(r.suggestions), next: r.next ?? [], ...(r.cover ? { cover: r.cover } : {}) };
+  const [items, suggestions] = fold([live(r.items), live(r.suggestions)], NAMES) as [Item[], Item[]];
+  return { year: r.year, week: r.week, date: r.date, updatedAt: r.updatedAt, items, suggestions, next: r.next ?? [], ...(r.cover ? { cover: r.cover } : {}) };
 };
 
 export const editions: Edition[] = rawEditions.map(asEdition);
