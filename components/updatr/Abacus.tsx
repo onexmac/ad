@@ -16,9 +16,6 @@ export type AbacusDrive = {
   end: (clientY: number) => void;
   cancel: () => void;
 };
-/** A finger from the box goes a section for this much of its travel at least (the rod's own pitch when that is more). */
-const STEP_MIN = 16;
-
 /** A bead: a square, the sheet's two units. */
 const BEAD = 8;
 /** The least room between two beads: they never touch. */
@@ -52,13 +49,20 @@ const LINGER_MS = 1400;
  *
  * It also rises from the box itself (Marcos, 8 Dec: "While closed, sliding
  * up in the menu box should bring the slider (and be able to interact in the
- * same motion)"), and the slide is the scroll from its start (Marcos, 8 Dec:
- * "Sliding up from the box menu should trigger the scroll"): a finger that
- * slides up off the closed box brings the line up and scrolls the issue at
- * once, as a scroll does: up goes on through the issue, a section for each
- * bead's room of travel, with a tick, the lit bead going down the line as the
- * issue goes on (a scroll bar's way); down goes back. Where the finger lets
- * go, the issue stays; back where it started, the issue is back where it was.
+ * same motion)"), in one slide (Marcos, 8 Dec: "while sliding from the box
+ * the first time it registers until user gets to its current tiny, if he
+ * keeps going up it goes to the top, scrolling down from the current tiny
+ * then it goes down. The key idea is for the box with a slide to bring on the
+ * tinies (it's a reveal but the goal is for it to be one single slide, not a
+ * slide to reveal, release and then slide to use)"). A finger that slides up
+ * off the closed box brings the line up and goes on through it; on its way up
+ * it passes the sections after the one in view and nothing moves. At the lit
+ * bead it takes the line, with a tick, and from there it is the slide on the
+ * line, the same way round (once the slider driving the issue the other way
+ * round: "The sliding for the box menu is inverted to the scroll boxes. Keep
+ * the og scroll"): up to the sections before, to the top; down to the ones
+ * after. Where the finger lets go, the issue stays; back on the lit bead, the
+ * issue is back where it was.
  *
  * `right` and `bottom`: the box's place, so the line rises from its middle.
  */
@@ -95,8 +99,8 @@ export function Abacus({
   const target = useRef(0);
   const raf = useRef(0);
   const root = useRef<HTMLDivElement>(null);
-  // A finger from the box: where its travel counts from, the section and the place it started at, the section it is at.
-  const lift = useRef<{ y0: number | null; from: number; top0: number; at: number } | null>(null);
+  // A finger from the box: whether it has reached the lit bead, the section and the place it started at, the section it is at.
+  const lift = useRef<{ engaged: boolean; from: number; top0: number; at: number } | null>(null);
   const length = n * BEAD + Math.max(0, n - 1) * GAP_MIN + SPARE;
 
   /** Each section's first page, from the issue's top. */
@@ -225,7 +229,7 @@ export function Abacus({
       }
       hideLater();
     };
-    /** The issue at the section `i` sections on from where the finger started; at none on, back where it was. */
+    /** The issue at the section `i`; at the one it started at, back where it was. */
     const take = (l: NonNullable<typeof lift.current>, i: number) => {
       if (i === l.at) return;
       l.at = i;
@@ -245,17 +249,24 @@ export function Abacus({
         window.clearTimeout(linger.current);
         measure();
         follow();
-        lift.current = { y0: null, from: hereRef.current, top0: scrollTop(), at: hereRef.current };
+        lift.current = { engaged: false, from: hereRef.current, top0: scrollTop(), at: hereRef.current };
         setShown(true);
         haptic.select();
         return true;
       },
       move: (y) => {
         const l = lift.current;
-        if (!l) return;
-        if (l.y0 === null) l.y0 = y;
-        const step = Math.max(STEP_MIN, length / (n - 1));
-        take(l, Math.max(0, Math.min(n - 1, l.from + Math.round((l.y0 - y) / step))));
+        const r = root.current?.getBoundingClientRect();
+        if (!l || !r) return;
+        const i = y <= r.bottom ? under(y, r.top) : n;
+        if (!l.engaged) {
+          // Coming up, it registers at the lit bead (or past it, on a quick slide), with a tick; nothing moves before.
+          if (i > l.from) return;
+          l.engaged = true;
+          scrub.current = { id: -1, at: l.from };
+          haptic.select();
+        }
+        take(l, Math.min(i, n - 1));
       },
       end: (y) => {
         if (lift.current) driveRef.current?.move(y);

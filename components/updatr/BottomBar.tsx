@@ -134,7 +134,7 @@ const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
  * With an index (Updatr) there is no bar: the index opens as a panel above the
  * square, over a cover on the issue, and the square holds the X (OVERLAP,
  * above). Closed, a finger sliding up off the square brings the abacus up and
- * scrolls the issue from its start, section by section (components/updatr/Abacus.tsx).
+ * goes on through it in the same slide (components/updatr/Abacus.tsx).
  */
 export function BottomBar({
   tabs,
