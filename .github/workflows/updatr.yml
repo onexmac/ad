@@ -72,18 +72,18 @@ jobs:
               core.warning(`no run token: ${e.message}`);
             }
 
-      # The model is off (Marcos, 8 Dec: no spending on the Claude platform
-      # until he knows what spent his credits): the key is not passed, so s2
-      # runs on its rules alone and words the stories from the feeds' own
-      # lines, at no cost. To turn the model back on, give the step's env an
-      # ANTHROPIC_API_KEY read from the Actions secret of that name (the one
-      # Noticss uses); past the month's cap s2 falls back to the feeds' lines
-      # all the same. Repository variables, all optional:
+      # The key is the same Actions secret Noticss used (ANTHROPIC_API_KEY;
+      # Noticss is off for good, 8 Dec: its Opus research spent about $35 a
+      # run). s2 is the only spender: its writer and the Monday audit, both
+      # charged to the month's cap before each call. Without the key, or past
+      # the cap, s2 still runs and words the stories from the feeds' own
+      # lines. Repository variables, all optional:
       # UPDATR_S2_CAP (dollars a month for Updatr's model use, default in
       # data/updatr/s2.json), UPDATR_S2_MODEL (the daily writer's model),
       # UPDATR_AUDIT_MODEL (the weekly audit's); defaults in the scripts.
       - name: Make the edition
         env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           UPDATR_MODEL: ${{ vars.UPDATR_MODEL }}
           UPDATR_S2_MODEL: ${{ vars.UPDATR_S2_MODEL }}
           UPDATR_AUDIT_MODEL: ${{ vars.UPDATR_AUDIT_MODEL }}
