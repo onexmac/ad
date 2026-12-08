@@ -55,9 +55,10 @@ jobs:
       # The model is off (Marcos, 8 Dec: one run cost about $35 on Opus, two a
       # day): the key is not passed, and the workflow is also disabled in the
       # repository's Actions settings. Without a key the run does not fail: the
-      # editions already published stay, and nothing is committed. To turn it
-      # back on, give this step's env an ANTHROPIC_API_KEY read from the Actions
-      # secret of that name, and enable the workflow. NOTICSS_MODEL (a repository variable)
+      # editions already published stay, and nothing is committed. Do not turn
+      # this back on: if Noticss ever returns, it will be on a copy of Updatr's
+      # s2 engine (rules pick, a capped writer words), not this research
+      # (Marcos, 8 Dec). NOTICSS_MODEL (a repository variable)
       # can change the model; the default is in scripts/noticss/generate.mjs.
       - name: Make the edition
         env:
