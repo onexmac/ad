@@ -1,0 +1,120 @@
+// s2 in one folder: copies every file of Updatr's s2 engine into the s2 Engine app's folder,
+// app/(s2engine)/kit/s2engine/_s2/, grouped the way the drawing explains it, with a map (README.md).
+//
+// A copy to read, not to run (Marcos, 8 Dec: "Can you have everything related to s2 under one folder. and dupe
+// it ... That way I can check the structure from where it is explained"). The real files can't all live in one
+// folder: Next.js serves routes only from app/, GitHub reads workflows only from .github/workflows, Vercel reads
+// its crons only from vercel.json, and the edition pipeline imports the engine from scripts/updatr. So the copy
+// sits in a private folder (the underscore keeps it out of routing), out of the type check and the lint
+// (tsconfig.json, eslint.config.mjs), and nothing imports it. The copies are verbatim.
+//
+// Usage: node scripts/s2engine/mirror.mjs           refresh the copy (after any change to s2)
+//        node scripts/s2engine/mirror.mjs --check   exit 1 if the copy is stale
+import fs from "node:fs";
+import path from "node:path";
+import { execSync } from "node:child_process";
+
+const OUT = "app/(s2engine)/kit/s2engine/_s2";
+
+/** [group, copy's name, real place, what it does, where the drawing shows it] */
+const FILES = [
+  ["rules", "s2.json", "data/updatr/s2.json", "The rules, as data: feeds, followed games, drops, signals, kinds, run size, fill, cap", "SHT 03, every threshold"],
+
+  ["engine", "feeds.mjs", "scripts/updatr/s2/feeds.mjs", "Reads RSS, Atom and Steam news into one shape", "A FEEDS"],
+  ["engine", "collect.mjs", "scripts/updatr/s2/collect.mjs", "The collector run: read, gates 01–04, keep in the store", "B COLLECT"],
+  ["engine", "store.mjs", "scripts/updatr/s2/store.mjs", "The store from a run: the route, a folder or none; prices; the cap", "D STORE, SHT 04"],
+  ["engine", "rules.mjs", "scripts/updatr/s2/rules.mjs", "Classify, drop, dedupe, rank, room by the mix, fill: the picks", "E PICK, SHT 03"],
+  ["engine", "index.mjs", "scripts/updatr/s2/index.mjs", "One run's brief: stored ∪ read now → pick → entries → write", "E PICK"],
+  ["engine", "write.mjs", "scripts/updatr/s2/write.mjs", "The writer: words the picks, within the cap", "F WRITE"],
+  ["engine", "dates.mjs", "scripts/updatr/s2/dates.mjs", "A followed game's poster gets its day", "F DATES"],
+  ["engine", "screen.mjs", "scripts/updatr/s2/screen.mjs", "Film and TV trailers from the studios' channels, by the same rules", "SHT 03, SCREEN"],
+
+  ["server", "store-route.ts", "app/(updatr)/kit/updatr/s2/route.ts", "The store's door on Vercel: stories, ledger, log, on Redis", "C GATE, D STORE"],
+  ["server", "cron-route.ts", "app/(updatr)/kit/updatr/cron/[run]/route.ts", "The clock: Vercel's cron starts each run on the minute", "E CLOCK"],
+  ["server", "oidc.ts", "lib/updatr/oidc.ts", "Checks that a call is this repository's run on main", "C GATE"],
+  ["server", "kv.ts", "lib/kv.ts", "The portal's Redis (Upstash)", "D STORE"],
+
+  ["clock", "vercel.json", "vercel.json", "The cron table: the three editions and the collector", "E CLOCK, B"],
+  ["clock", "updatr-s2.yml", ".github/workflows/updatr-s2.yml", "The collector's workflow (GitHub's schedule as backup)", "B COLLECT"],
+  ["clock", "updatr.yml", ".github/workflows/updatr.yml", "The edition's workflow: morning, refresh, full; due", "E, G EDITION"],
+
+  ["around", "edition.mjs", "scripts/updatr/edition.mjs", "Takes s2's brief and makes the week's issue", "G EDITION"],
+  ["around", "generate.mjs", "scripts/updatr/generate.mjs", "The Monday audit, on top of s2", "F MON"],
+  ["around", "schema.mjs", "scripts/updatr/schema.mjs", "The shape of a brief and an entry", "G"],
+  ["around", "reader.mjs", "scripts/updatr/reader.mjs", "The reader's mix and taste, read by the run", "I TASTE"],
+  ["around", "channels.mjs", "scripts/updatr/channels.mjs", "Game trailers from YouTube channels", "G"],
+  ["around", "video.mjs", "scripts/updatr/video.mjs", "Checks a video plays", "G"],
+];
+
+const GROUPS = {
+  rules: "What s2 decides by. To change a rule, change the real file (not this copy), never a prompt.",
+  engine: "The engine itself (scripts/updatr/s2/): no network but the feeds, no model but the writer and dates.",
+  server: "What runs on Vercel: the store's route, the clock's route, and what they lean on.",
+  clock: "Who starts what, and when.",
+  around: "Outside s2: what takes its picks, and what it reads.",
+};
+
+const check = process.argv.includes("--check");
+let stale = 0;
+for (const [group, name, real] of FILES) {
+  const to = path.join(OUT, group, name);
+  const src = fs.readFileSync(real);
+  if (check) {
+    if (!fs.existsSync(to) || !src.equals(fs.readFileSync(to))) {
+      console.log(`stale: ${to} (from ${real})`);
+      stale++;
+    }
+    continue;
+  }
+  fs.mkdirSync(path.dirname(to), { recursive: true });
+  fs.writeFileSync(to, src);
+}
+if (check) {
+  console.log(stale ? `${stale} stale; run node scripts/s2engine/mirror.mjs` : "the copy is up to date");
+  process.exit(stale ? 1 : 0);
+}
+
+// What is in the copy and no longer in the list goes.
+const keep = new Set(FILES.map(([g, n]) => path.join(OUT, g, n)).concat(path.join(OUT, "README.md")));
+for (const group of fs.readdirSync(OUT, { withFileTypes: true })) {
+  if (!group.isDirectory()) continue;
+  for (const f of fs.readdirSync(path.join(OUT, group.name))) {
+    const p = path.join(OUT, group.name, f);
+    if (!keep.has(p)) fs.rmSync(p);
+  }
+}
+
+const lines = (f) => fs.readFileSync(f, "utf8").split("\n").length - 1;
+const commit = (() => {
+  try {
+    return execSync("git rev-parse --short HEAD", { encoding: "utf8" }).trim();
+  } catch {
+    return "?";
+  }
+})();
+const day = new Date(Date.now() - 6 * 3_600_000).toISOString().slice(0, 10);
+const real = (p) => `[\`${p}\`](../../../../../${p.replace(/ /g, "%20").replace(/\(/g, "%28").replace(/\)/g, "%29").replace(/\[/g, "%5B").replace(/\]/g, "%5D")})`;
+
+let md = `# s2, in one folder
+
+Every file of Updatr's s2 engine, copied here so its structure can be read in one place, next to the drawing that
+explains it ([/kit/s2engine](https://magi0s.vercel.app/kit/s2engine)). **A copy to read, not to run:** nothing
+imports it, nothing runs it, and a change made here does nothing. The real files are where the links point; they
+can't all live in one folder (Next.js serves routes only from \`app/\`, GitHub reads workflows only from
+\`.github/workflows\`, Vercel reads its crons only from \`vercel.json\`).
+
+Copied from commit \`${commit}\` on ${day}. After a change to s2, refresh it with
+\`node scripts/s2engine/mirror.mjs\`; \`--check\` says whether it is stale.
+
+The route a story takes (the drawing's SHT 01): A feeds → B collect → C gate → D store → E pick → F write →
+G edition → H magi0s → I taste, and back to E. The last column names the station or sheet.
+`;
+for (const [group, about] of Object.entries(GROUPS)) {
+  md += `\n## ${group}/\n\n${about}\n\n| File | Lines | Real place | What it does | Drawing |\n| :--- | ---: | :--- | :--- | :--- |\n`;
+  for (const [g, name, realPath, does, where] of FILES) {
+    if (g !== group) continue;
+    md += `| [\`${name}\`](${group}/${name}) | ${lines(realPath)} | ${real(realPath)} | ${does} | ${where} |\n`;
+  }
+}
+fs.writeFileSync(path.join(OUT, "README.md"), md);
+console.log(`${FILES.length} files copied to ${OUT}, with README.md (from ${commit})`);

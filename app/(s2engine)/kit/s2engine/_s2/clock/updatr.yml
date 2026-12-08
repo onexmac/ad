@@ -1,0 +1,175 @@
+name: Updatr · edition
+
+# Three editions a day (Marcos, 8 Dec), each started 25 minutes ahead so it
+#   is live by its hour (the run, the build and Vercel's deploy), off the top
+#   of the hour (GitHub's scheduler is busiest there). Costa Rica is UTC-6:
+#   11:35 UTC = 05:35  the 6 am edition (--edition morning): the day's
+#                      stories, trailers, Shorts and posters; Mondays, as a
+#                      new issue starts, the weekly audit's research on top.
+#   18:35 UTC = 12:35  the 1 pm refresh (--edition refresh): only the stories
+#                      the reader saw (opened, expanded, judged) rotate out
+#                      for new ones.
+#   00:35 UTC = 18:35  the 7 pm full edition (--edition full): both editions
+#                      and more stories; the one the archive keeps.
+# Each run updates the week's issue (Nº = ISO week): new stories are added, a
+#   story that moved on is replaced under the same id, so a followed one is
+#   found again. The stories are the s2 engine's (scripts/updatr/s2/): read
+#   from news feeds by its collector (updatr-s2.yml) and chosen by rule.
+# Who starts it: the portal's cron (vercel.json → app/(updatr)/kit/updatr/
+#   cron/[run]), on the minute, with due set. GitHub's own schedule below is
+#   only the backup: on this repository it ran the edition hours late, some
+#   days not at all (8 Dec). A due run (either way) stops when this run, or a
+#   later one, already made today's edition, so the second to arrive does
+#   nothing; a refresh on a day with no edition yet makes the morning's.
+# GitHub only runs schedules from the default branch's copy of this file.
+on:
+  schedule:
+    - cron: "35 11 * * 0,2-6"
+    - cron: "35 11 * * 1"
+    - cron: "35 18 * * *"
+    - cron: "35 0 * * *"
+  workflow_dispatch:
+    inputs:
+      edition:
+        description: "Which of the day's editions"
+        type: choice
+        options: [morning, refresh, full]
+        default: morning
+      audit:
+        description: "Add the weekly audit's research (a web search, within the month's cap)"
+        type: boolean
+        default: false
+      date:
+        description: "YYYY-MM-DD (empty: today in Costa Rica)"
+        required: false
+      days:
+        description: "How many days back to search (empty: 2, or 7 for a new week)"
+        required: false
+      due:
+        description: "Stop if today's edition is already made (what the portal's cron sends)"
+        type: boolean
+        default: false
+
+concurrency:
+  group: updatr-edition
+  cancel-in-progress: false
+
+# id-token: lets the run ask GitHub for a signed note of who it is (below).
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  edition:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - run: npm ci
+
+      # The cover's clip is cut with ffmpeg (scripts/updatr/cover.mjs). Without
+      # it the run goes on and the issue has no clip.
+      - name: ffmpeg
+        run: command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg) || true
+
+      # The run's own identity, signed by GitHub and good for a few minutes.
+      # With it the app's server lets this run, and only a run of this
+      # repository on main, read which entries the reader liked, turned down
+      # and follows (app/(updatr)/kit/updatr/sync/taste), so the research can
+      # lean their way. No secret is involved, and without it the research
+      # runs as it always has.
+      - name: Who is asking
+        id: run
+        uses: actions/github-script@v7
+        with:
+          script: |
+            try {
+              const token = await core.getIDToken("magi0s.vercel.app/kit/updatr");
+              core.setSecret(token);
+              core.setOutput("token", token);
+            } catch (e) {
+              core.warning(`no run token: ${e.message}`);
+            }
+
+      # The key is the same Actions secret Noticss used (ANTHROPIC_API_KEY;
+      # Noticss is off for good, 8 Dec: its Opus research spent about $35 a
+      # run). s2 is the only spender: its writer and the Monday audit, both
+      # charged to the month's cap before each call. Without the key, or past
+      # the cap, s2 still runs and words the stories from the feeds' own
+      # lines. Repository variables, all optional:
+      # UPDATR_S2_CAP (dollars a month for Updatr's model use, default in
+      # data/updatr/s2.json), UPDATR_S2_MODEL (the daily writer's model),
+      # UPDATR_AUDIT_MODEL (the weekly audit's); defaults in the scripts.
+      - name: Make the edition
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          UPDATR_MODEL: ${{ vars.UPDATR_MODEL }}
+          UPDATR_S2_MODEL: ${{ vars.UPDATR_S2_MODEL }}
+          UPDATR_AUDIT_MODEL: ${{ vars.UPDATR_AUDIT_MODEL }}
+          UPDATR_S2_CAP: ${{ vars.UPDATR_S2_CAP }}
+          UPDATR_RUN_TOKEN: ${{ steps.run.outputs.token }}
+          SCHEDULE: ${{ github.event.schedule }}
+          EDITION: ${{ inputs.edition }}
+          AUDIT: ${{ inputs.audit }}
+          DATE: ${{ inputs.date }}
+          DAYS: ${{ inputs.days }}
+          DUE: ${{ inputs.due }}
+        run: |
+          set --
+          case "$SCHEDULE" in
+            "35 18 * * *") EDITION=refresh ;;
+            "35 0 * * *") EDITION=full ;;
+            "35 11 * * "*) EDITION=morning ;;
+          esac
+          case "${EDITION:-morning}" in
+            morning|refresh|full) set -- "$@" --edition "${EDITION:-morning}" ;;
+            *) echo "bad edition"; exit 1 ;;
+          esac
+          if [ "$SCHEDULE" = "35 11 * * 1" ] || [ "$AUDIT" = "true" ]; then
+            set -- "$@" --audit
+          fi
+          if [ -n "$DATE" ]; then
+            echo "$DATE" | grep -Eq '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' || { echo "bad date"; exit 1; }
+            set -- "$@" --date "$DATE"
+          fi
+          if [ -n "$DAYS" ]; then
+            echo "$DAYS" | grep -Eq '^[0-9]{1,2}$' || { echo "bad days"; exit 1; }
+            set -- "$@" --days "$DAYS"
+          fi
+          if [ -n "$SCHEDULE" ] || [ "$DUE" = "true" ]; then
+            set -- "$@" --due
+          fi
+          node scripts/updatr/edition.mjs "$@"
+
+      - name: Anything new?
+        id: diff
+        run: |
+          mkdir -p public/kit/updatr/covers
+          git add data/updatr public/kit/updatr/latest.json public/kit/updatr/covers
+          if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; else echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+
+      # The app must still build with the new edition before it reaches main
+      # (a push to main is a deploy).
+      - name: Build the portal against it
+        if: steps.diff.outputs.changed == 'true'
+        run: npx next build
+
+      - name: Publish
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          name=$(git diff --cached --name-only -- 'data/updatr/*.json' | head -1 | xargs -r basename -s .json)
+          run=$(node -e 'try { console.log(require("./public/kit/updatr/latest.json").run ?? "") } catch { console.log("") }')
+          git commit -q -m "Updatr: edition ${name:-update}${run:+ ($run)}"
+          for i in 1 2 3; do
+            git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0
+            sleep $((i * 10))
+          done
+          exit 1

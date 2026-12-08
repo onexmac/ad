@@ -29,6 +29,22 @@ None yet.
 
 Open: none.
 
+## 0.1.7 · 2026-12-08 12:45
+
+**Claude:** s2 now has a folder you can walk through: every file it runs on, copied into one place next to the drawing, with a map that says where the real one lives and which station it is. Look, don't touch: the copy runs nothing.
+
+Asked by Marcos, 8 Dec 12:35: "In what folder you have s2? Can you have everything related to s2 under one folder. and dupe it (not connected on the kit/s2 thing we had? That way I can chekc the structure from where it is explained"
+
+- `_s2/` in this app's folder holds a verbatim copy of 22 files, grouped as the drawing explains them: `rules/` (s2.json),
+  `engine/` (the eight modules of `scripts/updatr/s2/`), `server/` (the store's route, the clock's route, oidc, kv),
+  `clock/` (vercel.json and the two workflows) and `around/` (the edition, the audit, the schema, the reader, channels, video).
+- `_s2/README.md` is the map: each file's lines, its real place (linked), what it does, and its station or sheet in the drawing.
+- Not connected: the underscore keeps the folder out of routing, it is left out of the type check and the lint, and nothing
+  imports it. The real files can't move into it: Next.js serves routes only from `app/`, GitHub reads workflows only from
+  `.github/workflows`, Vercel reads its crons only from `vercel.json`.
+- Kept fresh by `node scripts/s2engine/mirror.mjs` after any change to s2; `--check` says if it's stale.
+- Sheet 02 links to the folder on GitHub, under the import matrix.
+
 ## 0.1.6 · 2026-12-08 11:50
 
 **Claude:** The drawing caught up with the engine: three runs a day, a fourteenth gate, a third spender on the ledger, and a clock that finally keeps time. Revision B, as they say on the shop floor.
