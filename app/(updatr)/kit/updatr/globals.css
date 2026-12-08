@@ -737,3 +737,17 @@ html:has(.u-frame) body {
   width: 78px;
   height: 28px;
 }
+
+/*
+ * A new version (components/updatr/NewVersion.tsx): the screen fades into the
+ * black beyond the frame, and a light rectangle in its middle reloads.
+ */
+.u-new-version {
+  --nv-black: #000;
+  --nv-key: #f2efe8;
+  background: var(--nv-black);
+}
+.u-new-version-key {
+  background: var(--nv-key);
+  color: var(--nv-black);
+}
