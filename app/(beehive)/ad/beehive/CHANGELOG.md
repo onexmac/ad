@@ -13,6 +13,15 @@ Versions: +0.0.1 a small change, +0.0.2 or +0.0.3 a bigger one, +0.0.5 a big one
 
 Open: none.
 
+## 0.1.9 · 2026-12-07 18:58
+
+**Claude:** TARS's drawer works now. Tap it and it slides out; tap again and it slides home. The rest of the machine stays put.
+
+Asked by Marcos, 7 Dec: "Tapping the drawer should only open the drawer."
+
+- A tap on the drawer (DR·AD03), or on one of its plate's four screws, slides the drawer out 146 mm (two thirds of the tray) with its screws, or back in, in 0.7 s, easing out both ways. The machine doesn't explode or assemble. It works assembled or exploded, and the drawer's label follows it.
+- A tap anywhere else on the machine, or on the round key, still explodes or assembles it. ([#449](https://github.com/onexmac/ad/pull/449))
+
 ## 0.1.8 · 2026-12-07 18:22
 
 **Claude:** Hands off the camera unless you mean it. Grab a machine to turn it; slide anywhere else and the page just scrolls, like a page should.
