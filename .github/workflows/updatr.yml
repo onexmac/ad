@@ -72,9 +72,12 @@ jobs:
               core.warning(`no run token: ${e.message}`);
             }
 
-      # The key is the same Actions secret Noticss uses (ANTHROPIC_API_KEY);
-      # without it, or past the month's cap, s2 still runs and words the
-      # stories from the feeds' own lines. Repository variables, all optional:
+      # The key is the same Actions secret Noticss used (ANTHROPIC_API_KEY;
+      # Noticss is off for good, 8 Dec: its Opus research spent about $35 a
+      # run). s2 is the only spender: its writer and the Monday audit, both
+      # charged to the month's cap before each call. Without the key, or past
+      # the cap, s2 still runs and words the stories from the feeds' own
+      # lines. Repository variables, all optional:
       # UPDATR_S2_CAP (dollars a month for Updatr's model use, default in
       # data/updatr/s2.json), UPDATR_S2_MODEL (the daily writer's model),
       # UPDATR_AUDIT_MODEL (the weekly audit's); defaults in the scripts.

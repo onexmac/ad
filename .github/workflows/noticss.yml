@@ -52,13 +52,16 @@ jobs:
 
       - run: npm ci
 
-      # Without a key the run does not fail: the editions already published
-      # stay, and nothing is committed. Add ANTHROPIC_API_KEY under Settings >
-      # Secrets and variables > Actions. NOTICSS_MODEL (a repository variable)
+      # The model is off (Marcos, 8 Dec: one run cost about $35 on Opus, two a
+      # day): the key is not passed, and the workflow is also disabled in the
+      # repository's Actions settings. Without a key the run does not fail: the
+      # editions already published stay, and nothing is committed. Do not turn
+      # this back on: if Noticss ever returns, it will be on a copy of Updatr's
+      # s2 engine (rules pick, a capped writer words), not this research
+      # (Marcos, 8 Dec). NOTICSS_MODEL (a repository variable)
       # can change the model; the default is in scripts/noticss/generate.mjs.
       - name: Make the edition
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           NOTICSS_MODEL: ${{ vars.NOTICSS_MODEL }}
           SLOT: ${{ inputs.slot }}
           DATE: ${{ inputs.date }}

@@ -24,7 +24,8 @@
  *      stretch.
  *   3. The swing. The stretch's own frames (twice as many, blended, when the
  *      trailer runs under 50 a second), without the trailer's black bars,
- *      cut tall around where the frame moves, in black and white, and set
+ *      cut tall around where the frame moves, in its own colour (Marcos, 8 Dec:
+ *      "let's put color on the cover video"; it was black and white), and set
  *      out along a pendulum's path.
  *   4. Written to public/kit/updatr/covers/<year>-W<week>.mp4 and .jpg (the
  *      frame the swing starts from: what shows until the clip plays), and
@@ -331,7 +332,7 @@ async function swing(big, picture, from, take, base) {
     );
     const focus = full > W ? focusOf(gray, Math.max(1, Math.round((COLS * W) / full))) : 0.5;
     // Black and white, as the look shows its pictures: it is also a third less to send.
-    const tall = `crop=${W}:${H}:${Math.floor((Math.max(0, full - W) * focus) / 2) * 2}:0,hue=s=0,eq=contrast=1.06`;
+    const tall = `crop=${W}:${H}:${Math.floor((Math.max(0, full - W) * focus) / 2) * 2}:0`;
 
     pendulum(dense.length, SWING * FPS).forEach((d, k) => fs.symlinkSync(path.join(dir, dense[d]), path.join(dir, `s${String(k).padStart(4, "0")}.jpg`)));
     fs.mkdirSync(OUT, { recursive: true });

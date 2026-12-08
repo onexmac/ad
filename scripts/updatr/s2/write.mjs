@@ -48,7 +48,7 @@ For each story return:
 - "title": specific and short, plain English, never the game's name alone.
 - "dek": one line, at most 140 characters: what it is and why it matters.
 - "body": 2 or 3 short paragraphs, at most 500 characters each: the facts and dates in the text, what to watch. Your own words, never copied sentences; nothing the text doesn't say.
-- "kind": one of ${KINDS.join(", ")}.
+- "kind": one of ${KINDS.join(", ")}: "collab" for a collaboration or crossover, "skin" for new skins, outfits, cosmetics or bundles, "character" for new characters, agents, heroes or operators, even inside a bigger update when they are its news; else "game".
 - "status": "upcoming" if it starts after ${date}, "live" if running now, "out" if released.
 - "when": the release or start date (YYYY-MM-DD) only if the text gives it, else null. Never estimate.
 - "importance": 3 if it changes what the reader does this week, 2 worth knowing, 1 context.
