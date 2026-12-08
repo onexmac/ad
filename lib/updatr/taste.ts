@@ -199,6 +199,8 @@ function subscribe(l: () => void) {
 /** Sets (or, with null, takes back) the reader's verdict on an entry. */
 export function setVerdict(item: Item, verdict: Verdict | null) {
   put(item, "verdict", verdict ? { label: verdict === "like" ? 1 : 0, weight: WEIGHTS.verdict } : null);
+  // Judged is seen: its title was read.
+  if (verdict) markSeen(item.id);
 }
 
 /** Writes (or, with null, takes back) one entry of the log, and tells the sync a change was made here. */
@@ -251,6 +253,8 @@ export function recordTime(item: Item, share: number) {
 
 /** Telemetry: an entry brought forward on its page by a tap. Once per entry, like an opening. */
 export function recordForward(item: Item) {
+  // Brought forward is seen (Marcos, 8 Dec: "if the user saw the article (taped or got at least expanded)").
+  markSeen(item.id);
   if (load().events.some((e) => e.id === item.id && e.source === "forward")) return;
   put(item, "forward", { label: 1, weight: WEIGHTS.forward });
 }
@@ -349,7 +353,14 @@ function seenSet() {
   return seenIds;
 }
 
-/** An entry the reader opened: suggested again only after the rest. */
+/**
+ * An entry the reader saw: opened it, brought it forward on its page
+ * (recordForward) or judged it (setVerdict). In its own issue it is suggested
+ * after the rest; in the issues after it, never again (pickSuggestions), and
+ * the research leaves out another outlet's story on it unless it is an update
+ * (scripts/updatr/s2/rules.mjs, the reader's seen; the list reaches it
+ * through the sync's digest).
+ */
 export function markSeen(id: string) {
   const s = seenSet();
   if (s.has(id)) return;
@@ -453,6 +464,8 @@ export function pickSuggestions(
     for (const it of items) {
       if (have.has(it.id) || taken.has(it.id) || it.mock) continue;
       if (taste?.disliked(it.id)) continue;
+      // Seen in an earlier issue, never shown again (Marcos, 8 Dec: "Don't show it on following issues").
+      if (age > 0 && taste?.seen(it.id)) continue;
       // An earlier week's release that already happened is no suggestion.
       if (age > 0 && it.status !== "upcoming" && it.status !== "live") continue;
       taken.add(it.id);

@@ -191,15 +191,113 @@ export function topicPoints(c, topics) {
   return { points: best, topic };
 }
 
+/* ---------- what the reader saw ---------- */
+
+/*
+ * Marcos, 8 Dec: "if the user saw the article (taped or got at least
+ * expanded). Don't show it on following issues, unless that topic got an
+ * update (you are repeating stories from different medias but the same
+ * info)." A story the reader saw (opened, brought forward or judged:
+ * lib/updatr/taste.ts, markSeen; reader.mjs, `seen`) closes its topic: another
+ * outlet's story on it is left out, unless it moved.
+ *
+ *   topic    the same game (a followed one, or both on the radar) and titles
+ *            on the same subject: two words at least in common past the
+ *            game's name and the words of what happened, and most of the
+ *            shorter title's;
+ *   moved    something the seen stories (title and dek) didn't say: what
+ *            happened (announced, dated, out, delayed, patched, leaked,
+ *            ended, a deal, the numbers), a number or a date, or two words of
+ *            new subject.
+ *
+ * A story that moved goes on with `update` (the title it follows), so the
+ * writer, when it runs, can still say it tells nothing new (write.mjs).
+ */
+const SAYS = {
+  announced: /\b(announce[sd]?|announcement|reveal(s|ed)?|unveil(s|ed)?|tease[sd]?|teaser)\b/i,
+  dated: /\b(release date|launch date|dated|coming (on|in)|arrives?|arriving|set for|slated|launch(es)? (on|in) )/i,
+  out: /\b(out now|now (live|available|out)|available now|is (out|live)|launched|released|live today|out today|goes live|early access)\b/i,
+  delayed: /\b(delay(s|ed)?|postpone[sd]?|pushed back|push(es)? back)\b/i,
+  patched: /\b(patch(es|ed)?|hotfix(es)?|patch notes|balance changes?|nerf(s|ed)?|buff(s|ed)?|update \d)/i,
+  leaked: /\b(leak(s|ed)?|rumou?r(s|ed)?|datamine[sd]?|reportedly|insider)\b/i,
+  ended: /\b(cancel+ed|cancels?|shut(ting|s)? down|end of service|sunset(ting|s)?|delisted)\b/i,
+  deal: /\b(sale|discount(ed)?|free|price[sd]?)\b/i,
+  numbers: /\b(sold|sales figures?|million|record|peak|concurrent|metacritic|opencritic|review scores?|\d+\/10)\b/i,
+};
+/** Words of what happened and words every headline uses: not the subject. */
+const PLAIN = new Set(
+  "announce announces announced announcement reveal reveals revealed unveil unveils unveiled tease teases teased teaser release releases released releasing date dated launch launches launched coming arrives arrive arriving set slated out live available today delay delays delayed postponed patch patches patched hotfix notes update updates updated leak leaks leaked rumor rumour rumors reportedly cancelled canceled ends ended sale discount free price trailer video official first look game games gets get adds add brings bring shows show makes make takes comes says here heres everything know need details finally officially next season chapter episode part act volume edition version dlc expansion mode event year".split(
+    " ",
+  ),
+);
+const MONTH_WORD = new RegExp(`^(${MONTHS.join("|")})[a-z]*$`);
+/** A game's names, as words (its own and the ones its rule reads it by: Modern Warfare is Call of Duty), so two stories on one game aren't the same subject for its name alone. */
+const S2_GAMES = JSON.parse(fs.readFileSync(new URL("../../../data/updatr/s2.json", import.meta.url), "utf8")).games ?? {};
+const NAMES = new Map(
+  FRANCHISES.map((f) => [f.id, words(`${f.name} ${(S2_GAMES[f.id]?.title ?? "").replace(/\(\?i\)|\\b|[()|?\\]/g, " ")}`)]),
+);
+const nameWords = (game) => NAMES.get(game) ?? new Set();
+/** "Season 3" as one word, "season3": which season is the subject, and a one-digit number is no word of its own. */
+const joined = (text) => text.replace(/\b(season|chapter|episode|part|act|volume|update|patch|version|year)\s+(\d+(?:\.\d+)*)\b/gi, "$1$2");
+/** A title's subject: its words less the game's name and the plain words. */
+const subjectOf = (title, game) => {
+  const name = nameWords(game);
+  // A month or a bare number is a fact, not a subject ("December 2026" is two stories' dates, not their topic).
+  return new Set([...words(joined(title))].filter((w) => !name.has(w) && !PLAIN.has(w) && !MONTH_WORD.test(w) && !/^[\d.]+$/.test(w)));
+};
+/** What a text says happened. */
+const saysOf = (text) => new Set(Object.keys(SAYS).filter((k) => SAYS[k].test(text)));
+/** The numbers and dates in a text (a version, a day, a month, a price). */
+const factsOf = (text) => new Set([...words(joined(text))].filter((w) => /\d/.test(w) || MONTH_WORD.test(w)));
+
+/** The reader's seen stories, ready to compare. */
+export const seenOf = (read = []) =>
+  read
+    .filter((e) => e && e.title)
+    .map((e) => {
+      const game = e.franchise ?? "radar";
+      const all = `${e.title}\n${e.dek ?? ""}`;
+      return { title: e.title, url: e.url ? canonical(e.url) : "", game, subject: subjectOf(e.title, game), says: saysOf(all), facts: factsOf(all), words: words(joined(all)) };
+    });
+
+/** Whether a story is on a seen story's topic. */
+export function sameTopic(story, seen) {
+  if (seen.url && seen.url === story.url) return true;
+  if ((story.game ?? "radar") !== seen.game) return false;
+  const both = [...story.subject].filter((w) => seen.subject.has(w));
+  if (!both.some((w) => /[a-z]/.test(w)) || both.length / Math.min(story.subject.size, seen.subject.size) < 0.5) return false;
+  // Two words at least; on a followed game one will do when it says which (season9, update12.6.0) or is a long one.
+  return both.length >= 2 || (story.game !== "radar" && both.some((w) => /\d/.test(w) || w.length >= 6));
+}
+
+/**
+ * What a story on seen topics says that they didn't: null when nothing (the
+ * same info). A reveal moves a topic only from a rumour (the trailer the
+ * reader saw, revealed again by another outlet, is the same news); a rumour
+ * never moves one.
+ */
+export function movedFrom(story, seen) {
+  const said = new Set(seen.flatMap((t) => [...t.says]));
+  const knew = new Set(seen.flatMap((t) => [...t.facts]));
+  const known = new Set(seen.flatMap((t) => [...t.words]));
+  const says = [...story.says].filter((k) => !said.has(k) && k !== "leaked" && (k !== "announced" || said.has("leaked")));
+  if (says.length) return says.join(", ");
+  const facts = [...story.facts].filter((f) => !knew.has(f));
+  if (facts.length) return facts.join(", ");
+  const fresh = [...story.subject].filter((w) => !known.has(w) && w.length > 3);
+  return fresh.length >= 2 ? fresh.slice(0, 3).join(", ") : null;
+}
+
 /**
  * The run's picks: candidates classified, the dropped left out, one story
  * told once (the same page, or titles that share half their words: the best
  * kept, the others' pages kept as its `also`), what the issue already tells
- * skipped, then each part ranked and capped by the reader's mix.
+ * skipped, what the reader saw skipped unless it moved (`read`), then each
+ * part ranked and capped by the reader's mix.
  */
-export function pick(candidates, { rules: R, mix, topics = [], seen = [], now = Date.now() }) {
+export function pick(candidates, { rules: R, mix, topics = [], seen = [], read = [], now = Date.now() }) {
   const caps = capsOf(R, mix);
-  const tally = { read: candidates.length, dropped: {}, twins: 0, told: 0 };
+  const tally = { read: candidates.length, dropped: {}, twins: 0, told: 0, saw: 0, moved: 0 };
   const live = [];
   for (const c of candidates) {
     const v = classify(c, R, now);
@@ -234,10 +332,28 @@ export function pick(candidates, { rules: R, mix, topics = [], seen = [], now = 
   }
   // What the issue already tells (this week's and last week's): its page, or nearly its title.
   const told = seen.map((e) => ({ url: e.url ? canonical(e.url) : "", w: words(e.title ?? "") }));
+  // What the reader saw: its topic stays closed until it moves.
+  const saw = seenOf(read);
   const fresh = kept.filter((s) => {
     const dup = told.some((t) => (t.url && t.url === s.c.url) || jaccard(t.w, s.w) >= 0.6);
-    if (dup) tally.told++;
-    return !dup;
+    if (dup) {
+      tally.told++;
+      return false;
+    }
+    if (!saw.length) return true;
+    const game = s.v.game ?? "radar";
+    const story = { url: s.c.url, game, subject: subjectOf(s.c.title, game), says: saysOf(s.c.title), facts: factsOf(s.c.title) };
+    const on = saw.filter((t) => sameTopic(story, t));
+    if (!on.length) return true;
+    // What happened, and its numbers, are read from the title: an outlet's first lines restate the old ones.
+    const moved = movedFrom(story, on);
+    if (!moved) {
+      tally.saw++;
+      return false;
+    }
+    tally.moved++;
+    s.update = { of: on[0].title, why: moved };
+    return true;
   });
   const out = { watched: [], sources: [], random: [] };
   for (const s of fresh) {

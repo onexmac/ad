@@ -160,6 +160,8 @@ export function digest(s: SyncState): {
   dislikes: string[];
   follows: string[];
   opened: Opened[];
+  /** What the reader saw (opened, brought forward or judged), the latest first: the research leaves its topics alone unless they move. */
+  seen: string[];
   mix: { watched: number; sources: number; random: number };
 } {
   const verdicts = Object.entries(s.taste)
@@ -183,6 +185,12 @@ export function digest(s: SyncState): {
     o.at = Math.max(o.at, m.at);
     opened.set(id, o);
   }
+  // Seen: the shared list (opened, brought forward, judged), and any entry the log has one of those marks for.
+  const marked = Object.entries(s.taste)
+    .filter(([k]) => /\|(open|time|forward|verdict)$/.test(k))
+    .sort((a, b) => b[1].at - a[1].at)
+    .map(([k]) => k.slice(0, k.lastIndexOf("|")));
+  const seen = [...new Set([...[...s.seen].reverse(), ...marked])].slice(0, 200);
   return {
     likes: verdicts.filter((v) => v.like).map((v) => v.id).slice(0, 60),
     dislikes: verdicts.filter((v) => !v.like).map((v) => v.id).slice(0, 60),
@@ -191,6 +199,7 @@ export function digest(s: SyncState): {
       .sort((a, b) => b[1].share - a[1].share || b[1].at - a[1].at)
       .slice(0, 40)
       .map(([id, o]) => ({ id, share: Math.round(o.share * 100) / 100 })),
+    seen,
     // Numbers only: the research turns them into how many stories of each it brings (scripts/updatr/generate.mjs).
     mix: { ...(s.mix ? { watched: s.mix.watched, sources: s.mix.sources } : DEFAULT_MIX), random: randomOf(s.mix ?? DEFAULT_MIX) },
   };

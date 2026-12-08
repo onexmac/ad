@@ -5,7 +5,8 @@
  *   stories   what the collector kept these last days (store.mjs), and the
  *             feeds read again now (feeds.mjs)
  *   picks     the rules (rules.mjs, data/updatr/s2.json): each part ranked
- *             and capped by the reader's mix, nothing the issue already tells
+ *             and capped by the reader's mix, nothing the issue already tells,
+ *             nothing the reader already saw unless it moved
  *   words     the writer (write.mjs), within the month's cap; else the
  *             feeds' own lines
  *
@@ -51,11 +52,12 @@ export async function s2Brief({ date, days, current, previous, taste, extraSeen 
   const seen = [...(current?.items ?? []), ...(current?.suggestions ?? []), ...(previous?.items ?? []), ...(previous?.suggestions ?? []), ...extraSeen];
   const mix = taste?.mix ?? DEFAULT_MIX;
   const topics = taste?.topics?.length ? taste.topics : [...new Set(FRANCHISES.map((f) => f.genre).filter(Boolean))];
-  const { picks, caps, tally } = pick(all, { rules: R, mix, topics, seen });
+  // What the reader saw (opened, expanded, judged): its topic stays closed until it moves (rules.mjs).
+  const { picks, caps, tally } = pick(all, { rules: R, mix, topics, seen, read: taste?.seen ?? [] });
   log(
     `s2: ${all.length} stories (${kept.length} kept, ${now.length} read now); dropped ${Object.entries(tally.dropped)
       .map(([k, n]) => `${k} ${n}`)
-      .join(", ")}; ${tally.twins} twins, ${tally.told} already told; ` +
+      .join(", ")}; ${tally.twins} twins, ${tally.told} already told, ${tally.saw} seen by the reader (${tally.moved} moved on); ` +
       `mix ${mix.watched}:${mix.sources}:${mix.random} → caps ${caps.watched}/${caps.sources}/${caps.random}, picked ${picks.watched.length}/${picks.sources.length}/${picks.random.length}`,
   );
 

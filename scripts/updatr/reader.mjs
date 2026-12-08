@@ -75,6 +75,12 @@ export async function readerTaste(editions) {
         const share = Math.round(Math.min(1, Math.max(0, Number(o.share) || 0)) * 100);
         return `${lines([o.id], 1)[0]} (${share ? `${share}% taken in` : "opened"})`;
       });
+    // What the reader saw, the tracker's own words for it: s2 leaves another outlet's story on it out unless it moved (s2/rules.mjs).
+    const seen = (Array.isArray(out.seen) ? out.seen : [])
+      .map((id) => byId.get(id))
+      .filter(Boolean)
+      .slice(0, 200)
+      .map((e) => ({ id: e.id, title: e.title, dek: e.dek ?? "", franchise: e.franchise, url: e.url ?? null }));
     const taste = {
       more: lines(out.likes, 20),
       less: lines(out.dislikes, 20),
@@ -82,12 +88,13 @@ export async function readerTaste(editions) {
       opened,
       mix: mixOf(out.mix),
       topics: topicsOf(byId, out),
+      seen,
     };
     console.log(
-      `reader: ${taste.more.length} liked, ${taste.less.length} turned down, ${taste.opened.length} opened, ${taste.following.length} followed; ` +
+      `reader: ${taste.more.length} liked, ${taste.less.length} turned down, ${taste.opened.length} opened, ${taste.following.length} followed, ${seen.length} seen; ` +
         `mix ${taste.mix.watched}:${taste.mix.sources}:${taste.mix.random}${taste.topics.length ? `; topics ${taste.topics.join(", ")}` : ""}`,
     );
-    const said = taste.more.length || taste.less.length || taste.opened.length || taste.following.length;
+    const said = taste.more.length || taste.less.length || taste.opened.length || taste.following.length || seen.length;
     return said || taste.mix.watched !== DEFAULT_MIX.watched || taste.mix.sources !== DEFAULT_MIX.sources ? taste : null;
   } catch (err) {
     console.log(`reader: not reachable (${err instanceof Error ? err.message : err})`);
