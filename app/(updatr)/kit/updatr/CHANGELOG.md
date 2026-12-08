@@ -44,7 +44,7 @@ Asked by Marcos, 7 Dec 20:29: "Why there aren't any dates in the watch posters? 
 - Else one small query: Sonnet, three web searches at most, asked only for that game's next season or update and the day it starts, the studio's and publisher's pages first, and never a guessed date. Held against the month's cap first and charged to the ledger after, as the writer is: a few cents each.
 - A story asks once: the poster keeps the id of the last story it was told of (`asked`), through the audit's posters too. The audit's dated posters stand; its undated ones give way.
 - The first run after this push asks for this week's three: Call of Duty (Season 1 Reloaded), The Finals (12.6.0) and Zenless Zone Zero (3.4). The First Descendant and Stellar Blade wait for a story of their own.
-- Shipped in one push with 1.9.4 and 1.9.5. (PR)
+- Shipped in one push with 1.9.4 and 1.9.5. ([#454](https://github.com/onexmac/ad/pull/454))
 
 ## 1.9.5 · 2026-12-07 20:47
 
@@ -55,7 +55,7 @@ Asked by Marcos, 7 Dec 20:29: "New collabs, new skins, new characters go into wa
 - s2's rules tag more of them by their titles (`data/updatr/s2.json`, kinds): "teams up with" is a collab; bundles and emotes are skins; S-Rank agents, playable characters, new specialists and fighters, and character reveals and trailers are characters.
 - The writer is told the same, so a version whose news is its new agents is filed as characters.
 - The wardrobe page that takes every one of them (and the issue without its Spotlight) is in eva01 until it ships.
-- Shipped in one push with 1.9.4 and 1.9.8. (PR)
+- Shipped in one push with 1.9.4 and 1.9.8. ([#454](https://github.com/onexmac/ad/pull/454))
 
 ## 1.9.4 · 2026-12-07 20:47
 
@@ -64,7 +64,7 @@ Asked by Marcos, 7 Dec 20:29: "New collabs, new skins, new characters go into wa
 Asked by Marcos, 7 Dec 20:29: "There, let's put color on the cover video."
 
 - `scripts/updatr/cover.mjs` keeps the trailer's own colour (the server turned it grey); this week's clip and its still are made again, in colour.
-- Shipped in one push with 1.9.5 and 1.9.8. (PR)
+- Shipped in one push with 1.9.5 and 1.9.8. ([#454](https://github.com/onexmac/ad/pull/454))
 
 ## 1.9.3 · 2026-12-07 09:35
 
