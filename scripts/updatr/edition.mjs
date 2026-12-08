@@ -41,7 +41,7 @@
  * Steps: the brief (s2 and the audit, or --from) → tidy → merge into the week's
  * file (same id: the story moved on, replace it; new id: add it) → the
  * channels' trailers, each once (scripts/updatr/channels.mjs) → photos
- * → the cover's clip, once an issue (scripts/updatr/cover.mjs)
+ * → the cover's clip, once a day (scripts/updatr/cover.mjs)
  * → data/updatr/<year>-W<week>.json, checked against the schema → the
  * manifest (data/updatr/index.ts) and public/kit/updatr/latest.json, which
  * the app checks when the reader pulls past the bottom of the issue.
@@ -55,7 +55,7 @@ import { shareImage } from "../noticss/shots.mjs";
 import { checkVideo, parseYouTube } from "./video.mjs";
 import { CHANNELS, REVEALS, SHORTS, TRAILERS, channelShorts, channelTrailers, isReel, isShort, readUploads } from "./channels.mjs";
 import { readerTaste } from "./reader.mjs";
-import { coverNames, hasCover, makeCover, pruneCovers } from "./cover.mjs";
+import { coverName, coverNames, hasCover, makeCover, pruneCovers } from "./cover.mjs";
 import { RULES, s2Brief } from "./s2/index.mjs";
 import { capOf, costOf, openStore } from "./s2/store.mjs";
 import { isScreen, sameFilm, screenTrailers } from "./s2/screen.mjs";
@@ -364,7 +364,8 @@ async function main() {
       const seen = new Set((taste?.seen ?? []).map((e) => e.id));
       const ids = new Set((current?.items ?? []).map((e) => e.id));
       for (const e of [...(current?.items ?? []), ...(current?.suggestions ?? [])]) {
-        if (e.away || e.mock || isReel(e) || !seen.has(e.id)) continue;
+        // The cover's story stays with the cover: one a day (below).
+        if (e.away || e.mock || isReel(e) || !seen.has(e.id) || e.id === current?.cover?.item) continue;
         rotated.set(e.id, ids.has(e.id) ? "watched" : e.random ? "random" : "sources");
       }
       const limit = { watched: 0, sources: 0, random: 0 };
@@ -492,16 +493,16 @@ async function main() {
     ...(current?.cover ? { cover: current.cover } : {}),
     run,
   });
-  // Each edition its own cover (Marcos, 8 Dec: "Each edition has a different
-  // cover right?"): the morning's and the full one's are new, led by a story
-  // no earlier edition of the week led with, another game's when there is
-  // one; the refresh's is new only when the reader saw the cover story (it
-  // rotated out with the rest). Never worth failing the run for: without one
+  // One cover a day (Marcos, 8 Dec, after a cover an edition: "Mmm no cover
+  // change per day. Just one"): the day's first run cuts it, the 6 am one, and
+  // the 1 pm refresh and the 7 pm full edition keep it, its story with it. A
+  // new day's is led by a story no earlier day of the week led with, another
+  // game's when there is one. Never worth failing the run for: without one
   // the app shows the cover story's picture.
   const led = [...new Set([...(current?.led ?? []), ...(current?.cover ? [current.cover.item] : [])])];
   if (led.length) edition.led = led;
-  const coverSeen = refresh && !!current?.cover && rotated.has(current.cover.item);
-  if (!flag("no-cover") && (!refresh || coverSeen)) {
+  const today = !!current?.cover && path.basename(current.cover.clip, ".mp4") === coverName(edition);
+  if (!flag("no-cover") && !today) {
     try {
       const last = current?.cover && (current.items ?? []).find((i) => i.id === current.cover.item);
       const cover = await makeCover(edition, FRANCHISES, { force: true, avoid: led, not: last?.franchise ?? null });

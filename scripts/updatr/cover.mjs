@@ -354,8 +354,8 @@ async function swing(big, picture, from, take, base) {
 const nameOf = (edition) => `${edition.year}-W${String(edition.week).padStart(2, "0")}`;
 
 /** Does the edition name a cover that is there: its entry still in the issue, its clip and its frame on disk? */
-/** An edition's own clip: the week, the day and the run (2026-W50-12-08-full), so each edition has its own. */
-const clipOf = (edition) => `${nameOf(edition)}-${String(edition.date ?? "").slice(5)}-${edition.run ?? "morning"}`;
+/** A day's clip: the week and the day (2026-W50-12-08); the day's three editions share it. */
+export const coverName = (edition) => `${nameOf(edition)}-${String(edition.date ?? "").slice(5)}`;
 
 export function hasCover(edition) {
   const c = edition.cover;
@@ -364,15 +364,16 @@ export function hasCover(edition) {
 }
 
 /**
- * The edition's cover: the one it has, or a new one. Each edition has its own
- * (Marcos, 8 Dec: "Each edition has a different cover right?"): `avoid`, the
- * stories this week's earlier editions led with, and `not`, the last cover's
- * game, so the next is another story, another game's when the issue has one
- * (a story again only when nothing else has a trailer). Returns the `cover`
+ * The edition's cover: the one it has, or a new one. One a day (Marcos,
+ * 8 Dec: "Mmm no cover change per day. Just one"; scripts/updatr/edition.mjs
+ * cuts it at the day's first run): `avoid`, the stories this week's earlier
+ * days led with, and `not`, the last cover's game, so the next is another
+ * story, another game's when the issue has one (a story again only when
+ * nothing else has a trailer). Returns the `cover`
  * to store, or null when there is no trailer or no stretch to make one from.
  */
 export async function makeCover(edition, franchises, { force = false, dry = false, log = console.log, avoid = [], not = null } = {}) {
-  const name = clipOf(edition);
+  const name = coverName(edition);
   const base = path.join(OUT, name);
   if (hasCover(edition) && !force) return edition.cover;
 
@@ -405,7 +406,7 @@ export async function makeCover(edition, franchises, { force = false, dry = fals
     log(`cover: ${trailer.name}: no stretch to swing in`);
     return null;
   }
-  // The same trailer another week, or another edition: another of its stretches.
+  // The same trailer another week, or another day: another of its stretches.
   const stretch = found[(edition.week + avoid.length) % found.length];
   log(`cover: ${franchise.name}, "${trailer.name}" → ${item.id}; ${take} s from ${stretch.start.toFixed(1)} s, one of ${found.length} (moving ${stretch.moved.toFixed(1)}, lit ${stretch.lit.toFixed(0)}, picture ${Math.round(picture.tall * 100)}% of the frame)`);
   if (dry) return null;
