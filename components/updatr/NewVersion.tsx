@@ -61,6 +61,8 @@ const CHECK_MS = 5 * 60 * 1000;
 const LAB_NEWS_MS = 4000;
 /** The black comes in this slowly (s). */
 const DARK_S = 2;
+/** Called from the menu's key, the black comes in this quickly (s); the pieces keep their pace. */
+const DARK_CALLED_S = 0.6;
 /** Then the pieces, each out of a fade, growing, one after the other (s). */
 const PIECES_AT = 0.95;
 const PIECE_STEP = 0.16;
@@ -80,7 +82,7 @@ function captionOf(f: Fresh) {
 }
 
 export function NewVersion({ version, edition }: { version: string; edition?: Stamp }) {
-  const { fresh, dismissed } = useFresh();
+  const { fresh, dismissed, called } = useFresh();
   const [going, setGoing] = useState(false);
   const mine = useRef({ version, edition });
   useEffect(() => {
@@ -158,20 +160,20 @@ export function NewVersion({ version, edition }: { version: string; edition?: St
     <>
       <Updating />
       {fresh && !dismissed && !going ? (
-        <Call key={fresh.key} fresh={fresh} onGo={() => void runUpdate(true)} onGone={() => setGoing(true)} onDismiss={dismissFresh} />
+        <Call key={fresh.key} fresh={fresh} dark={called ? DARK_CALLED_S : DARK_S} onGo={() => void runUpdate(true)} onGone={() => setGoing(true)} onDismiss={dismissFresh} />
       ) : null}
     </>
   );
 }
 
 /** A piece of the call: out of a fade, growing from its left, in its turn. */
-function Piece({ i, className, children }: { i: number; className?: string; children?: React.ReactNode }) {
+function Piece({ i, at, className, children }: { i: number; at: number; className?: string; children?: React.ReactNode }) {
   return (
     <motion.span
       className={`block origin-left ${className ?? ""}`}
       initial={{ opacity: 0, scale: 0.9, y: 6 }}
       animate={{ opacity: 1, scale: 1, y: 0 }}
-      transition={{ ...PIECE, delay: PIECES_AT + i * PIECE_STEP }}
+      transition={{ ...PIECE, delay: at + i * PIECE_STEP }}
     >
       {children}
     </motion.span>
@@ -179,19 +181,21 @@ function Piece({ i, className, children }: { i: number; className?: string; chil
 }
 
 /** A line under a word: drawn from its left, in its turn. */
-function Line({ i, className }: { i: number; className: string }) {
+function Line({ i, at, className }: { i: number; at: number; className: string }) {
   return (
     <motion.span
       aria-hidden
       className={`block h-[2px] origin-left ${className}`}
       initial={{ scaleX: 0, opacity: 0 }}
       animate={{ scaleX: 1, opacity: 1 }}
-      transition={{ scaleX: { duration: 1.3, ease: [0.65, 0, 0.35, 1], delay: PIECES_AT + i * PIECE_STEP }, opacity: { duration: 0.3, delay: PIECES_AT + i * PIECE_STEP } }}
+      transition={{ scaleX: { duration: 1.3, ease: [0.65, 0, 0.35, 1], delay: at + i * PIECE_STEP }, opacity: { duration: 0.3, delay: at + i * PIECE_STEP } }}
     />
   );
 }
 
-function Call({ fresh, onGo, onGone, onDismiss }: { fresh: Fresh; onGo: () => void; onGone: () => void; onDismiss: () => void }) {
+function Call({ fresh, dark, onGo, onGone, onDismiss }: { fresh: Fresh; dark: number; onGo: () => void; onGone: () => void; onDismiss: () => void }) {
+  // The pieces come in as far into the black as ever, at their own pace.
+  const at = PIECES_AT * (dark / DARK_S);
   const veil = useMotionValue(0);
   const x = useMotionValue(0);
   const y = useMotionValue(0);
@@ -201,9 +205,9 @@ function Call({ fresh, onGo, onGone, onDismiss }: { fresh: Fresh; onGo: () => vo
   const leaving = useRef(false);
 
   useEffect(() => {
-    const a = animate(veil, 1, { duration: DARK_S, ease: [0.45, 0, 0.2, 1] });
+    const a = animate(veil, 1, { duration: dark, ease: [0.45, 0, 0.2, 1] });
     return () => a.stop();
-  }, [veil]);
+  }, [veil, dark]);
 
   /** Let it go: the words carry on the way they were pushed, and the black goes with them. */
   const leave = (dx = 0, dy = 0) => {
@@ -273,7 +277,7 @@ function Call({ fresh, onGo, onGone, onDismiss }: { fresh: Fresh; onGo: () => vo
     animate(x, 0, back);
     animate(y, 0, back);
     animate(words, 1, back);
-    animate(veil, 1, { duration: DARK_S * (1 - veil.get()), ease: [0.45, 0, 0.2, 1] });
+    animate(veil, 1, { duration: dark * (1 - veil.get()), ease: [0.45, 0, 0.2, 1] });
   };
 
   const title = fresh.edition ? "New edition" : "New version";
@@ -298,22 +302,22 @@ function Call({ fresh, onGo, onGone, onDismiss }: { fresh: Fresh; onGo: () => vo
       <motion.div className="u-call-ground absolute inset-0" style={{ opacity: veil }} />
       <motion.div className="u-call-words absolute" style={{ x, y, opacity: words }}>
         <button type="button" onClick={go} className="block w-full text-left" style={{ WebkitTapHighlightColor: "transparent" }}>
-          <Piece i={0} className="u-call-mark tone-accent">
+          <Piece i={0} at={at} className="u-call-mark tone-accent">
             <Mark />
           </Piece>
-          <Piece i={1} className="u-call-title mt-[26px]">
+          <Piece i={1} at={at} className="u-call-title mt-[26px]">
             {title}
           </Piece>
-          <Line i={2} className="u-call-line mt-[14px] w-full" />
-          <Piece i={3} className="u-call-caption mt-[12px]">
+          <Line i={2} at={at} className="u-call-line mt-[14px] w-full" />
+          <Piece i={3} at={at} className="u-call-caption mt-[12px]">
             {captionOf(fresh)}
           </Piece>
         </button>
         <button type="button" onClick={() => leave()} className="mt-[64px] block w-full text-left" style={{ WebkitTapHighlightColor: "transparent" }}>
-          <Piece i={4} className="u-call-dismiss">
+          <Piece i={4} at={at} className="u-call-dismiss">
             Dismiss
           </Piece>
-          <Line i={5} className="u-call-line-soft mt-[14px] w-[58%]" />
+          <Line i={5} at={at} className="u-call-line-soft mt-[14px] w-[58%]" />
         </button>
       </motion.div>
     </motion.div>

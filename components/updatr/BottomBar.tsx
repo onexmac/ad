@@ -20,8 +20,8 @@ import { ARROW_WEIGHT } from "@/lib/updatr/arrows";
 import { FRAME_R, useFrame } from "./Frame";
 import { Abacus, type AbacusDrive, type Section } from "./Abacus";
 import { Mark } from "./Mark";
-import { armed, cancelHold, commitUpdate, runUpdate, startHold } from "./Updating";
-import { useFresh } from "@/lib/updatr/fresh";
+import { armed, cancelHold, commitUpdate, startHold } from "./Updating";
+import { callFresh, useFresh } from "@/lib/updatr/fresh";
 
 export type Tab = { id: string; label: string; anchor: string };
 
@@ -128,7 +128,8 @@ const LIFT_PX = 8;
  * it, once it is clearly a hold, runs the update screen (components/updatr/
  * Updating.tsx) under the finger; a slide this far cancels it, and so does
  * letting go before the bar has grown; let go after, it loads. Open, the key
- * by the X is the same red with the turning arrows: a tap runs it through.
+ * by the X is the same red with the turning arrows: a tap brings the call
+ * back (components/updatr/NewVersion.tsx), its black quicker.
  */
 const HOLD_AFTER_MS = 200;
 const HOLD_SLIDE_PX = 14;
@@ -204,7 +205,10 @@ export function BottomBar({
   const { fresh } = useFresh();
   const red = !!fresh && !!index;
   /** Whether a node is the menu's (the square, or the panel above it). */
-  const ours = (n: Node | null) => !!n && (!!box.current?.contains(n) || !!panel.current?.contains(n));
+  // The update key by the X is the menu's too: a press on it is no tap elsewhere.
+  const updateKey = useRef<HTMLDivElement>(null);
+  const ours = (n: Node | null) =>
+    !!n && (!!box.current?.contains(n) || !!panel.current?.contains(n) || !!updateKey.current?.contains(n));
   const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const [isOpen, setIsOpen] = useState(false);
   const openRef = useRef(false);
@@ -935,6 +939,7 @@ export function BottomBar({
         {/* Open, with a newer Updatr out: the update key, red, beside the X's square, turning in as the X spins in. */}
         {index && covered && red ? (
           <motion.div
+            ref={updateKey}
             className="fixed z-30"
             style={{
               right: `calc(max(${INSET}px, calc((100% - ${COLUMN}px) / 2 + ${INSET}px)) + ${SQUARE + KEY_GAP}px)`,
@@ -956,7 +961,7 @@ export function BottomBar({
               onClick={() => {
                 haptic.select();
                 fold();
-                void runUpdate();
+                callFresh();
               }}
               className="u-box-red flex h-full w-full items-center justify-center"
               style={{ WebkitTapHighlightColor: "transparent" }}

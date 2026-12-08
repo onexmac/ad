@@ -27,7 +27,7 @@ import { LAB_RELOAD, clearFresh, goFresh, updating } from "@/lib/updatr/fresh";
 
 /** A hold, from nothing to armed (s). */
 export const HOLD_S = 1.7;
-/** The call's key and the key by the X run it through (s). */
+/** The call's key runs it through (s). */
 export const RUN_S = 1.1;
 
 /** Already dark (the call was): the screen starts black and only the wordmark and the bar come in. */
@@ -52,7 +52,7 @@ export function commitUpdate() {
   goFresh();
 }
 
-/** The call's key or the key by the X: the whole screen, then the load. */
+/** The call's key: the whole screen, then the load. */
 export async function runUpdate(dark = false) {
   if (dark) updatingDark.set(1);
   await animate(updating, 1, { duration: RUN_S * (1 - updating.get()), ease: [0.4, 0, 0.2, 1] });

@@ -19,7 +19,8 @@ export { editionNewer, stampOf, versionNewer, type Stamp } from "./stamp";
 /** What is newer on the server: a version (a push), an edition, or both. `key` names it, for once-only. */
 export type Fresh = { version?: string; edition?: Stamp; key: string };
 
-type State = { fresh: Fresh | null; dismissed: boolean };
+/** `called`: the reader asked for the call from the menu's key, so it darkens quickly. */
+type State = { fresh: Fresh | null; dismissed: boolean; called?: boolean };
 let state: State = { fresh: null, dismissed: false };
 const listeners = new Set<() => void>();
 const emit = (next: State) => {
@@ -56,7 +57,16 @@ export function setFresh(f: Fresh) {
 /** The call was dismissed (its line, or a swipe): the square stays red with the arrow until the reader updates. */
 export function dismissFresh() {
   if (state.fresh) store.set(DISMISSED, state.fresh.key);
-  emit({ ...state, dismissed: true });
+  emit({ ...state, dismissed: true, called: false });
+}
+
+/**
+ * The menu's update key (Marcos, 8 Dec: "Pressing the update edition brings
+ * the fade in ui new edition (only it darkens faster, the rest of the ui
+ * keeps the speed we have"): the call again, its black quick.
+ */
+export function callFresh() {
+  if (state.fresh) emit({ ...state, dismissed: false, called: true });
 }
 
 /** The app has it all (the site says nothing newer, or a lab's update played): no call, the square as it was. */
@@ -76,7 +86,7 @@ export const markFreshFor = (key: string) => store.set(FRESH_FOR, key);
 /**
  * The update screen's progress, 0 to 1: the screen goes dark, the wordmark
  * grows in, then the empty bar (components/updatr/Updating.tsx). A hold on the
- * red square drives it; the call and the key by the X run it through.
+ * red square drives it; the call's key runs it through.
  */
 export const updating = motionValue(0);
 
