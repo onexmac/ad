@@ -8,9 +8,9 @@ import { SUGGESTED_SHARE } from "./taste";
  * composition (the calendar and the archive are indexes, not stories).
  *
  * Pictures lead. Every entry with a picture goes to a module that shows it
- * (the cover, the feature, the dossier, the pair, Latest, a spotlight, the
- * duo, the mosaic, or the reader's own strip); briefs are only what has no
- * picture, four at most. The rest is in the archive.
+ * (the cover, the feature, the dossier, the wardrobe, Latest, the duo, the
+ * mosaic, or the reader's own strip); briefs are only what has no picture,
+ * four at most. The rest is in the archive.
  *
  * Trailers is an index too (in the looks that keep it): every story with a video, shown by the video's
  * still (another picture than its own, so nothing repeats). A story whose
@@ -24,10 +24,9 @@ export type Issue = {
   cover?: Item;
   feature?: Item;
   dossier?: { franchise: Franchise; items: Item[] };
-  pair: Item[];
+  /** Every new collab, skin and character with a picture (Marcos, 8 Dec), the reader's own first: WARDROBE at most. */
+  wardrobe: Item[];
   grid: Item[];
-  /** One picture a page, with a caption panel: the most important left. */
-  spotlight?: Item;
   /** Two big landscape pictures on a page. */
   duo: Item[];
   /** One tall picture and two squares. */
@@ -56,6 +55,8 @@ export type Issue = {
 
 const byNewest = (a: Item, b: Item) => (b.date ?? "").localeCompare(a.date ?? "");
 const MAX_BRIEFS = 4;
+/** The wardrobe's most: two pages of plates. */
+const WARDROBE = 8;
 const MAX_TRAILERS = 14;
 /** How many of those are the channels' (the week keeps as many: TRAILERS, scripts/updatr/channels.mjs). */
 const MAX_REELS = 10;
@@ -159,13 +160,24 @@ export function buildIssue(
   // The cover: the entry its clip is of, else the newest of the reader's own with a picture.
   const cover = take((lead ? pool.find((i) => i.id === lead && !i.suggested && !i.mock) : undefined) ?? free(leading)[0]);
 
-  // Dossier: the franchise with the most collabs gets a whole spread.
+  // The wardrobe (Marcos, 8 Dec: "New collabs, new skins, new characters go
+  // into wardrobe"): every one with a picture, the reader's own first, then
+  // the other half's, newest first. It comes before the dossier and the
+  // feature, so a collab is the wardrobe's before it is theirs.
+  const dressed = (i: Item) => i.kind === "collab" || i.kind === "skin" || i.kind === "character";
+  const wardrobe = pick((i) => dressed(i) && own(i), WARDROBE);
+  wardrobe.forEach(take);
+  const dressedTheirs = pick((i) => dressed(i) && other(i), WARDROBE - wardrobe.length);
+  dressedTheirs.forEach(take);
+  wardrobe.push(...dressedTheirs);
+
+  // Dossier: the franchise with the most collabs the wardrobe left gets a whole spread.
   const collabCount = new Map<string, number>();
-  for (const i of pool) if (i.kind === "collab" && !i.suggested) collabCount.set(i.franchise, (collabCount.get(i.franchise) ?? 0) + 1);
+  for (const i of free()) if (i.kind === "collab" && !i.suggested) collabCount.set(i.franchise, (collabCount.get(i.franchise) ?? 0) + 1);
   const dossierId = [...collabCount.entries()].sort((a, b) => b[1] - a[1])[0]?.[0];
   const dossierFranchise = franchises.find((f) => f.id === dossierId);
   const dossierItems = dossierId ? pick((i) => i.franchise === dossierId && leading(i), 8) : [];
-  // A dossier of one is a spotlight, not a spread.
+  // A dossier of one is not a spread.
   const dossierOk = dossierItems.length >= 2;
   if (dossierOk) dossierItems.forEach(take);
 
@@ -193,17 +205,6 @@ export function buildIssue(
     shown.add(still);
     if (!isReel(i) && !used.has(i.id) && (!i.image || i.image === still)) take(i);
   }
-
-  // Pair: a skin and a character, from different franchises when possible.
-  const skin = free((i) => i.kind === "skin" && own(i))[0];
-  const character = free((i) => i.kind === "character" && own(i) && i.franchise !== skin?.franchise)[0];
-  const pair = [skin, character].filter(Boolean) as Item[];
-  pair.forEach(take);
-
-  // Spotlight: the most important picture left.
-  const spotlight = take(
-    free(own).sort((a, b) => (b.importance ?? 1) - (a.importance ?? 1))[0],
-  );
 
   // The pages of pictures are shared, one of each half in turn.
   const grid = mix(6);
@@ -244,16 +245,15 @@ export function buildIssue(
   );
 
   // Only a video: not a story with a page of its own.
-  const placed = new Set([cover, feature, ...(dossierOk ? dossierItems : []), ...pair, spotlight, ...week].filter(Boolean).map((i) => i!.id));
+  const placed = new Set([cover, feature, ...(dossierOk ? dossierItems : []), ...wardrobe, ...week].filter(Boolean).map((i) => i!.id));
   const onlyVideo = trailers.filter((i) => isReel(i) || !placed.has(i.id));
 
   return {
     cover,
     feature,
     dossier: dossierFranchise && dossierOk ? { franchise: dossierFranchise, items: dossierItems } : undefined,
-    pair,
+    wardrobe,
     grid,
-    spotlight,
     duo: duo.length === 2 ? duo : [],
     mosaic: mosaic.length === 3 ? mosaic : [],
     trailers,

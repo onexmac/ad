@@ -33,22 +33,6 @@ function chunk<T>(list: T[], n: number): T[][] {
   return out;
 }
 
-/** A title broken into short lines, for one set a line at a time; the last line says when it was cut. */
-function lines(text: string, max: number, most: number): string[] {
-  const out: string[] = [];
-  for (const w of text.trim().split(/\s+/)) {
-    const last = out[out.length - 1];
-    if (last !== undefined && `${last} ${w}`.length <= max) out[out.length - 1] = `${last} ${w}`;
-    else out.push(w);
-  }
-  const stray = out[out.length - 1];
-  if (out.length > 1 && stray.length <= 2 && out.length <= most) out.splice(-2, 2, `${out[out.length - 2]} ${stray}`);
-  if (out.length <= most) return out;
-  const kept = out.slice(0, most);
-  kept[most - 1] = `${kept[most - 1].replace(/[\s.,:;–—-]+$/, "")}…`;
-  return kept;
-}
-
 /** An entry's date as a superscript, when it has one. */
 function Sup({ item }: { item: Item }) {
   const when = whenLabel(item);
@@ -457,8 +441,9 @@ export function spinePages(ctx: Ctx): Spec[] {
   }
 
   // Wardrobe: the pair side by side, the section's name big at the foot.
-  if (issue.pair.length) {
-    const pair = issue.pair;
+  if (issue.wardrobe.length) {
+    // This look's page holds two.
+    const pair = issue.wardrobe.slice(0, 2);
     issuePages.push({
       id: "pair",
       name: "Wardrobe",
@@ -489,48 +474,6 @@ export function spinePages(ctx: Ctx): Spec[] {
             Wardrobe
           </p>
         </Sheet>
-      ),
-    });
-  }
-
-  // Spotlight: one picture down the page, its title stepped a line at a time, small print up its edge.
-  if (issue.spotlight) {
-    const sp = issue.spotlight;
-    const k = `s-spot-${sp.id}`;
-    issuePages.push({
-      id: "spotlight",
-      name: "Spotlight",
-      tab: "issue",
-      className: "bg-scrim",
-      entry: { label: "Spotlight", title: sp.title },
-      render: (folio) => (
-        <div className="relative h-full">
-          <Spine n={folio} note="Spotlight" />
-          <div className="sp-col relative h-full">
-            <Pic ctx={ctx} item={sp} k={k} />
-            <div className="pointer-events-none absolute inset-x-0 top-0 bg-gradient-to-b from-scrim/75 to-transparent pb-14 pt-[calc(22px+var(--sat))] text-on-scrim">
-              <div className="sp-head border-on-scrim/60">
-                <span className="sp-face text-[15px] leading-none">Updatr</span>
-                <span className="mono">Spotlight</span>
-              </div>
-            </div>
-            <span className="sp-vert mono pointer-events-none absolute right-3 top-[calc(64px+var(--sat))] max-h-[34%] overflow-hidden text-ellipsis text-on-scrim/85">
-              {byId[sp.franchise]?.name} / {kindLabel[sp.kind]} / {sp.source}
-            </span>
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-scrim via-scrim/90 to-transparent px-4 pb-[108px] pt-36 text-on-scrim">
-              <p className="mono mb-2 text-on-scrim/80">
-                {code(sp)} — {whenLabel(sp) === "—" ? kindLabel[sp.kind] : whenLabel(sp)}
-              </p>
-              <p className="sp-face text-[40px]">
-                {lines(sp.title, 12, 5).map((l, i) => (
-                  <span key={i} className="block whitespace-nowrap" style={{ paddingLeft: l.length > 11 ? 0 : i % 3 === 1 ? (l.length > 9 ? "0.75em" : "1.5em") : i % 3 === 2 ? "0.5em" : 0 }}>
-                    {l}
-                  </span>
-                ))}
-              </p>
-            </div>
-          </div>
-        </div>
       ),
     });
   }
@@ -623,7 +566,7 @@ export function spinePages(ctx: Ctx): Spec[] {
     </span>
   );
   const words = (item: Item, size: string, clamp: string) => (
-    <button type="button" onClick={() => ctx.open(item, tk(item), { play: true })} className="sp-pad mt-2 block w-full text-left">
+    <button type="button" onClick={() => ctx.open(item, tk(item))} className="sp-pad mt-2 block w-full text-left">
       <span className="mono flex gap-1 text-ink-soft">
         <span className="truncate">
           {code(item)} — {item.video?.by ?? item.source}
@@ -647,10 +590,10 @@ export function spinePages(ctx: Ctx): Spec[] {
             // A Short: the still at its own height, its words beside it.
             <div className="sp-inset mt-4 grid min-h-0 flex-1 grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] gap-3">
               <div className="relative min-h-0">
-                <Pic ctx={ctx} item={first} k={tk(first)} still play />
+                <Pic ctx={ctx} item={first} k={tk(first)} still />
                 {play(first)}
               </div>
-              <button type="button" onClick={() => ctx.open(first, tk(first), { play: true })} className="flex min-h-0 flex-col justify-between text-left">
+              <button type="button" onClick={() => ctx.open(first, tk(first))} className="flex min-h-0 flex-col justify-between text-left">
                 <span>
                   <span className="sp-pill sp-pill-solid">Short</span>
                   <span className="mono mt-3 block text-ink-soft">{code(first)}</span>
@@ -668,7 +611,7 @@ export function spinePages(ctx: Ctx): Spec[] {
                 // Two share the page's height; one keeps the video's own shape.
                 <div key={item.id} className={`flex min-h-0 flex-col ${part.length > 1 ? "flex-1" : ""}`}>
                   <div className={`relative ${part.length > 1 ? "min-h-0 flex-1" : "aspect-video shrink-0"}`}>
-                    <Pic ctx={ctx} item={item} k={tk(item)} still play />
+                    <Pic ctx={ctx} item={item} k={tk(item)} still />
                     {play(item)}
                   </div>
                   {words(item, part.length > 1 ? "text-[22px]" : "text-[30px]", part.length > 1 ? "line-clamp-2" : "line-clamp-4")}

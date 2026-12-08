@@ -52,12 +52,12 @@ export type Ctx = {
   suggested: number;
   worlds: number;
   /** Open an article from its words: the picture with this key flies from its place when it is on screen. */
-  open: (item: Item, key?: string, opts?: { variant?: "a" | "b"; play?: boolean }) => void;
+  open: (item: Item, key?: string, opts?: { variant?: "a" | "b" }) => void;
   /** What a picture needs to fly to its article and back (spread on a HoldImage; `Pic` does it). */
   fly: (
     item: Item,
     key: string,
-    opts?: { variant?: "a" | "b"; play?: boolean },
+    opts?: { variant?: "a" | "b" },
   ) => { flightKey: string; away: boolean; onOpen: (from: OpenFrom) => void; like?: Item };
   /** Is the picture with this key away in its article? What sits on it (a play mark) leaves with it. */
   away: (key: string) => boolean;
@@ -84,7 +84,6 @@ export function Pic({
   item,
   k,
   still = false,
-  play = false,
   variant,
   index,
   ratio = "auto",
@@ -95,8 +94,6 @@ export function Pic({
   k: string;
   /** Show the video's still instead of the entry's own picture. */
   still?: boolean;
-  /** Open with the video starting. */
-  play?: boolean;
   variant?: "a" | "b";
   index?: string;
   /** "auto" fills the box; a ratio ("4 / 5") gives it a height of its own. */
@@ -111,7 +108,7 @@ export function Pic({
       ratio={ratio}
       index={index}
       style={ratio === "auto" ? FILL : undefined}
-      {...ctx.fly(item, k, { variant, play })}
+      {...ctx.fly(item, k, { variant })}
     />
   );
 }

@@ -70,6 +70,20 @@ function springScrollTo(id: string) {
   window.addEventListener("touchstart", stop, { once: true, passive: true });
 }
 
+/**
+ * A finger sliding on the abacus (components/updatr/Abacus.tsx): the issue is
+ * at each section's first page at once, snapping off while the finger is on
+ * it (null: it is off).
+ */
+function scrubTo(id: string | null) {
+  scrolling?.stop();
+  if (id === null) return snapOff(false);
+  const el = document.getElementById(id);
+  if (!el) return;
+  snapOff(true);
+  scrollToY(id === "top" ? 0 : Math.max(0, contentY(el)));
+}
+
 /* ---------- small pieces ---------- */
 
 /** Grows slightly into place from the bottom of the screen; shrinks back on the way out. */
@@ -481,11 +495,11 @@ export function MagazineScreen({
     suggested: suggested.length,
     worlds,
     open: (item, key, opts) =>
-      key ? opener.openFromKey(item.id, key, opts?.variant ?? "a", opts?.play ?? false) : opener.open(item.id, undefined, opts?.variant ?? "a", opts?.play ?? false),
+      key ? opener.openFromKey(item.id, key, opts?.variant ?? "a") : opener.open(item.id, undefined, opts?.variant ?? "a"),
     fly: (item, key, opts) => ({
       flightKey: key,
       away: opener.isAway(key),
-      onOpen: (from: OpenFrom) => opener.open(item.id, { key, ...from }, opts?.variant ?? "a", opts?.play ?? false),
+      onOpen: (from: OpenFrom) => opener.open(item.id, { key, ...from }, opts?.variant ?? "a"),
       like: item.mock ? undefined : item,
     }),
     away: (key) => opener.isAway(key),
@@ -786,21 +800,22 @@ export function MagazineScreen({
     });
   }
 
-  // Wardrobe: the pair, staggered, one big and one small.
-  if (issue.pair.length) {
-    const two = issue.pair.length > 1;
+  // Wardrobe: two of it, staggered, one big and one small (this look's page holds two).
+  const pair = issue.wardrobe.slice(0, 2);
+  if (pair.length) {
+    const two = pair.length > 1;
     specs.push({
       id: "pair",
       name: "Wardrobe",
       tab: "issue",
       render: (folio) => (
         <div className="flex h-full flex-col px-5 pb-[92px] pt-[calc(28px+var(--sat))]">
-          <Folio n={folio} label="Wardrobe" right={issue.pair.map((p) => byId[p.franchise]?.code).join(" & ")} />
+          <Folio n={folio} label="Wardrobe" right={pair.map((p) => byId[p.franchise]?.code).join(" & ")} />
           <Reveal>
             <h2 className="u-h mt-4 text-[30px] font-normal leading-none tracking-[-0.04em]">— Wardrobe</h2>
           </Reveal>
           <div className={`my-auto grid items-start gap-4 ${two ? "grid-cols-[1.45fr_1fr]" : "grid-cols-1"}`}>
-            {issue.pair.map((item, i) => (
+            {pair.map((item, i) => (
               <Rise key={item.id} className={i === 1 ? "pt-24" : ""} from={i === 1 ? 0.78 : 0.86}>
                 <HoldImage
                   src={item.image}
@@ -821,30 +836,6 @@ export function MagazineScreen({
             ))}
           </div>
         </div>
-      ),
-    });
-  }
-
-  // Spotlight: one picture and its title, as the look sets them.
-  if (issue.spotlight) {
-    const sp = issue.spotlight;
-    specs.push({
-      id: "spotlight",
-      name: "Spotlight",
-      tab: "issue",
-      className: onPicture(leads.spotlight),
-      render: (folio) => (
-        <Lead
-          kind={leads.spotlight}
-          folio={folio}
-          label="Spotlight"
-          item={sp}
-          code={byId[sp.franchise]?.code}
-          kicker={`${kindLabel[sp.kind]} — ${sp.when && sp.status !== "out" ? countdown(sp.when) : dot(sp.date)}`}
-          titleClass="text-[26px] font-medium leading-[1.02] tracking-[-0.035em]"
-          onRead={() => opener.openFromKey(sp.id, `m-spot-${sp.id}`)}
-          image={<HoldImage src={sp.image} alt={sp.title} caption={cap(sp)} fallbackTitle={sp.title} ratio="auto" style={fullBleed} {...fly(sp, `m-spot-${sp.id}`)} />}
-        />
       ),
     });
   }
@@ -980,7 +971,7 @@ export function MagazineScreen({
   const trailerKey = (item: Item) => `m-trailer-${item.id}`;
   const watch = (item: Item) => ({
     ...fly(item, trailerKey(item)),
-    onOpen: (from: OpenFrom) => opener.open(item.id, { key: trailerKey(item), ...from }, "a", true),
+    onOpen: (from: OpenFrom) => opener.open(item.id, { key: trailerKey(item), ...from }, "a"),
   });
   /** On a still: this one plays. It leaves with the picture. */
   const playMark = (item: Item) => (
@@ -1031,7 +1022,7 @@ export function MagazineScreen({
                 </div>
               </div>
               <Reveal delay={0.08}>
-                <button type="button" onClick={() => opener.openFromKey(first.id, trailerKey(first), "a", true)} className="mt-4 block text-left">
+                <button type="button" onClick={() => opener.openFromKey(first.id, trailerKey(first), "a")} className="mt-4 block text-left">
                   <span className="line-clamp-2 text-[21px] font-medium leading-[1.08] tracking-[-0.03em]">{first.title}</span>
                 </button>
               </Reveal>
@@ -1040,7 +1031,7 @@ export function MagazineScreen({
             // One wide video: its title, the still across the page, then what it is.
             <div className="my-auto">
               <Reveal className="px-5">
-                <button type="button" onClick={() => opener.openFromKey(first.id, trailerKey(first), "a", true)} className="block text-left">
+                <button type="button" onClick={() => opener.openFromKey(first.id, trailerKey(first), "a")} className="block text-left">
                   <span className="u-title line-clamp-4 text-[34px] font-medium leading-[1.02] tracking-[-0.035em]">{first.title}</span>
                 </button>
               </Reveal>
@@ -1062,7 +1053,7 @@ export function MagazineScreen({
                     <HoldImage src={stillOf(item)} alt={item.title} caption={cap(item)} fallbackTitle={item.title} ratio="auto" style={fullBleed} {...watch(item)} />
                     {playMark(item)}
                   </Rise>
-                  <button type="button" onClick={() => opener.openFromKey(item.id, trailerKey(item), "a", true)} className={`mt-2 block text-left ${i === 0 ? "pl-5" : "pr-5"}`}>
+                  <button type="button" onClick={() => opener.openFromKey(item.id, trailerKey(item), "a")} className={`mt-2 block text-left ${i === 0 ? "pl-5" : "pr-5"}`}>
                     <span className="mono block truncate text-ink-soft">{trailerLine(item)}</span>
                     <span className="mt-1 line-clamp-2 text-[17px] font-medium leading-[1.12] tracking-[-0.02em]">{item.title}</span>
                   </button>
@@ -1475,8 +1466,7 @@ export function MagazineScreen({
   const classicContents = [
     issue.feature && { label: "Feature", title: issue.feature.title, anchor: "feature" },
     issue.dossier && { label: "Dossier", title: `${issue.dossier.franchise.name}, in collabs`, anchor: "dossier" },
-    issue.pair.length && { label: "Wardrobe", title: issue.pair.map((p) => byId[p.franchise]?.name).join(" & "), anchor: "pair" },
-    issue.spotlight && { label: "Spotlight", title: issue.spotlight.title, anchor: "spotlight" },
+    issue.wardrobe.length && { label: "Wardrobe", title: issue.wardrobe.slice(0, 2).map((p) => byId[p.franchise]?.name).join(" & "), anchor: "pair" },
     issue.grid.length && { label: "Latest", title: `${spell(issue.grid.length)} things that moved`, anchor: "latest" },
     issue.trailers.length && { label: "Trailers", title: `${spell(issue.trailers.length)} to watch`, anchor: "trailers" },
     issue.forYou.length && { label: "For you", title: `${spell(issue.forYou.length)} picks from your taste`, anchor: "for-you" },
@@ -1552,6 +1542,9 @@ export function MagazineScreen({
           // The app's look keeps its index in the bar: the square slides out and pops up into it.
           index={look === "hyperion" ? (o) => <HyIndex ctx={ctx} {...o} /> : undefined}
           onJump={springScrollTo}
+          // ...and the abacus, a square a section, rises from the square as the issue scrolls.
+          sections={look === "hyperion" ? ctx.toc() : undefined}
+          onScrub={scrubTo}
         />
 
         {calendar ? (
@@ -1613,7 +1606,6 @@ export function MagazineScreen({
             onClosed={opener.closed}
             like={(say) => <ItemLike item={openItem} say={say} />}
             onFollowChange={(on) => nudge(openItem, "follow", on)}
-            play={opened.play}
             position={
               // A channel's trailer is counted among the trailers (in hyperion, among what is only a video), a story among the issue's.
               isReel(openItem)
