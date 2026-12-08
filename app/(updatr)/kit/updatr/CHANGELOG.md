@@ -30,8 +30,203 @@ The bugs Marcos reported come first in the version that fixed them: his words, t
 - **1.6.3** A panel that springs past its size shows its top section's colour in the pass, never its ground.
 
 - **2.0.0** Asked twice, the change is plain at a glance: the red mark went from 72 to 104 px. A nudge reads as nothing.
+- **2.2.7** Date the posters from the games' own posts too, never only from what made the issue: a maintenance notice set aside still carries a date.
+- **2.4.4** One thing, once: a video a story already tells plays in that story; match what it is of, never only the video's id.
 
 Still open: nothing.
+
+## 2.5.4 · 2026-12-08 09:56
+
+**Claude:** The calendar now boxes the day of the edition you're reading, not its whole week, and the red dot finally knows what day it is.
+
+Asked by Marcos, 8 Dec 09:50: "White box only on the selected edition not the whole week. Red dot always in today."
+
+- The ink box sits on the day the edition in view was last written (the one the archive keeps), not across its week's row.
+- The red dot is on today, wherever the calendar is; it was on the latest edition's day.
+- Shipped in one push with 2.1.8 to 2.5.4. ([#460](https://github.com/onexmac/ad/pull/460))
+
+## 2.5.3 · 2026-12-08 09:56
+
+**Claude:** When the games you follow are quiet, your sources fill in, then the random picks, but never so much that the issue stops looking like your mix.
+
+Asked by Marcos, 8 Dec 09:46: "On s2 if there aren't enough news from watches. You crank up the sources to fill. If both of those aren't enough then you bring more randoms. But always respect the original setup weight (allow some tolerance in the percentage to have some range to pick news to fill an edition)."
+
+- A run now gives each part its share of the run by your mix (Watched, Sources, Random). Before, each part had its own cap, which didn't follow the mix.
+- A part with too few stories leaves its room to Sources, then Random, a story at a time. Each fills only while its share of the week's issue stays within its points plus 10.
+- A part at no points never fills. What's left unfilled stays empty: the issue is a little shorter rather than out of your mix.
+- Shipped in one push with 2.1.8 to 2.5.4. ([#460](https://github.com/onexmac/ad/pull/460))
+
+## 2.5.1 · 2026-12-08 09:56
+
+**Claude:** A new cover every day: a new story, another game's when there is one, another stretch of its trailer. One a day, kept through the 1 pm and 7 pm editions.
+
+Asked by Marcos, 8 Dec 08:55: "Each edition has a different cover right?"
+
+Asked by Marcos, 8 Dec 09:34: "Mmm no cover change per day. Just one"
+
+- It wasn't: an issue kept one cover clip all week. Now each day cuts its own at its first run (6 am), led by a story no earlier day of the week led with, another game's when the issue has one, from another stretch of the trailer. The 1 pm refresh and the 7 pm full edition keep it, and its story stays in the issue with it.
+- When nothing new can lead, a story comes back, on another stretch.
+- Clips no edition shows any more are removed.
+- Shipped in one push with 2.1.8 to 2.5.4. ([#460](https://github.com/onexmac/ad/pull/460))
+
+## 2.4.9 · 2026-12-08 09:56
+
+**Claude:** Same story, other outlets: the open article now ends with a box for each one, so you can check their take without them crowding the issue.
+
+Asked by Marcos, 8 Dec 08:55: "When a story has dupes you can have at the bottom a boxed button link with the source (on the open article, not on main)"
+
+- The issue keeps a story's other pages: the same story from other outlets (found when the run sets the twins aside) and the videos it tells but doesn't play (2.4.4).
+- The open article lists them under "Read at …", after "Also told by": a boxed link each, named by its site (IGN, Gematsu, YouTube), one per site, never the story's own. The issue's pages don't show them.
+- Stories written before this have none; they come with the next runs.
+- Shipped in one push with 2.1.8 to 2.5.4. ([#460](https://github.com/onexmac/ad/pull/460))
+
+## 2.4.7 · 2026-12-08 09:56
+
+**Claude:** The 7 pm edition is the big one now: half as many pages again in every section. Bring snacks.
+
+Asked by Marcos, 8 Dec 08:55: "The full edition would have more pages per section"
+
+- In the full edition each section's most grows by half, in its own pages: Trailers 3 → 5 pages (25 trailers), Shorts 2 → 3 (12), the Wardrobe 3 → 5, briefs 4 → 6, the calendar 2 → 3. Latest grows with its stories, half as many again.
+- The 7 pm run keeps as much more to fill them; the next morning's is back to a morning's size. A page only comes when there is enough for it.
+- Shipped in one push with 2.1.8 to 2.5.4. ([#460](https://github.com/onexmac/ad/pull/460))
+
+## 2.4.5 · 2026-12-08 09:56
+
+**Claude:** The slider's line is solid white now, the same as the little squares' edges. It was a bit shy at 60%.
+
+Asked by Marcos, 8 Dec 08:55: "The line of the slider has to be all white (or the same color of the stroke of the tiny square)."
+
+- The line is the squares' stroke at full strength (it was the ink at 60%); the faint dark rim outside it stays, for the light pages.
+- Shipped in one push with 2.1.8 to 2.5.4. ([#460](https://github.com/onexmac/ad/pull/460))
+
+## 2.4.4 · 2026-12-08 09:56
+
+**Claude:** One story, one plate. A trailer the story already tells now plays inside that story instead of standing next to it in the same coat.
+
+- **Bug fix.** Marcos, 8 Dec 08:48, with a screenshot of the Wardrobe: "This is what I'm trying to avoid. See same article, same cover. Even worse. On the same page."
+  - Cause: a trailer was taken back only when a story already carried that very video. THE FINALS' 12.6.0 story names the Gladius Operandi set in its words but had no video, so the set's trailer got a plate of its own beside it, with the same picture.
+  - Don't: match a video to a story by its id alone; match what it is of.
+- A story tells a video when it is the same game, within ten days, and either the same video or picture, or what the video is of (its title less the game's names, the words every video title uses, platforms) is in the story's words.
+- A video goes to the story that tells it most. A story with no video plays it (the 12.6.0 story now plays the Gladius trailer); the others go. The one exception: a story that names it only in passing, in a list, and already plays another video, leaves the video its plate (the 3.4 story plays its teaser; Sunbringer's highlight stays).
+- The run folds before it writes, and the app folds what was written before, so the archive is clean too (W49: the Iron Man reveal joined the story about it).
+- Shipped in one push with 2.1.8 to 2.5.4. ([#460](https://github.com/onexmac/ad/pull/460))
+
+## 2.4.2 · 2026-12-08 09:56
+
+**Claude:** The menu box learned two tricks: slide up off it to run through the sections in one go, and open it for a proper index with the close key right under your thumb.
+
+Asked by Marcos, 8 Dec 08:28: "While closed, sliding up in the menu box should bring the slider (and be able to interact in the same motion). While open the footer items aren't useful (they are the same as above). So let's make the ui two boxes one the upper part, two the closed box that holds the x, they have a slight overlap. And when it's expanded let's apply a 20% opacity black cover for the content behind."
+
+Asked by Marcos, 8 Dec 09:42: "The sliding for the box menu is inverted to the scroll boxes. Keep the og scroll, now while sliding from the box the first time it registers until user gets to its current tiny, if he keeps going up it goes to the top, scrolling down from the current tiny then it goes down. The key idea is for the box with a slide to bring on the tinies (it's a reveal but the goal is for it to be one single slide, not a slide to reveal, release and then slide to use)."
+
+- Closed: one slide up off the box (8 px, more up than sideways) brings the slider up, and the same finger runs it. On its way up it passes the sections ahead without moving the issue. At the lit square it registers with a tick, and from there it drives the slider the slider's own way: up to the sections before, all the way to the top; down to the ones after. Let go to land; back on the lit square, the issue is where it was.
+- Open: the index is its own box above, sliding out to the column's width and popping up to its height; the box below stays dark and holds the ×, the two overlapping by 8 px. The tabs at the foot are gone (they repeated the index). A 20% black cover dims the page behind.
+- Their corners are drawn from the frame's: the index box's lower ones square (64 px from its edge), the box's 16 px.
+- Shipped in one push with 2.1.8 to 2.5.4. ([#460](https://github.com/onexmac/ad/pull/460))
+
+## 2.3.9 · 2026-12-08 09:56
+
+**Claude:** Updatr now prints three times a day: a morning edition, a 1 pm refresh that swaps out what you've read, and the big 7 pm edition that goes in the archive.
+
+Asked by Marcos, 8 Dec 08:28: "Daily let's do it at 6am. And have a refreshed edition at 1pm (only rotates interacted articles (tapping to expand counts)), full edition has more pages and it's both editions at it goes live at 7pm (that's the one that is saved at the archive)."
+
+- The issue is still weekly. Three runs a day write it, each started 25 minutes early:
+  - 6 am, the morning edition: the daily run as before (Mondays with the weekly check).
+  - 1 pm, the refresh: the stories you opened or expanded step aside and new ones take their places, as many in each part as stepped aside. Trailers, Shorts, posters and the cover stay. Nothing seen, no refresh.
+  - 7 pm, the full edition: the stories that stepped aside come back beside the new ones, with more of everything (2.4.7). It is the day's last write, so it is what the archive keeps.
+- More runs spend the month's model budget sooner; a run still stops at the cap.
+- Shipped in one push with 2.1.8 to 2.5.4. ([#460](https://github.com/onexmac/ad/pull/460))
+
+## 2.3.4 · 2026-12-08 09:56
+
+**Claude:** The calendar runs the right way up now: the past above, today at the bottom, like the calendar on your phone.
+
+Asked by Marcos, 8 Dec 08:28: "When swiping up the calendar should scroll down to see previous dates, we are December, November should be above not below. Back in time is like a calendar app, above."
+
+- Months run from January at the top to this month at the bottom, and the calendar opens at the end, on today; scrolling up goes back in time. The first edition's note is at the top, the "in view" one at the end.
+- Shipped in one push with 2.1.8 to 2.5.4. ([#460](https://github.com/onexmac/ad/pull/460))
+
+## 2.3.3 · 2026-12-08 09:56
+
+**Claude:** Read it once and you won't get it again from another outlet. It comes back only when the story actually moves.
+
+Asked by Marcos, 8 Dec 08:20: "New rule for the s2 if the user saw the article (taped or got at least expanded). Don't show it on following issues, unless that topic got an update (you are repeating stories from different medias but the same info)."
+
+- What you open or expand counts as seen, and syncs with the rest.
+- A new story on a seen story's topic is left out unless it moved: a new state (dated, out, delayed, patched, ended, a deal, the numbers; a reveal only after a rumour), a new number or date, or two new words of subject. The topic is the same game and the same subject once the game's names and the words for what happened are set aside; "Season 3" counts as one word.
+- A story that moved carries what you saw, so it is written as the update. The weekly check follows the same rule. On last week against this one: 2 of 28 left out, 4 kept as moved.
+- Shipped in one push with 2.1.8 to 2.5.4. ([#460](https://github.com/onexmac/ad/pull/460))
+
+## 2.3.0 · 2026-12-08 09:56
+
+**Claude:** Marathon's channel is on the wire now, read like a game's own; its uploads land on the radar.
+
+Asked by Marcos, 8 Dec 08:18: "Add the first descendant channel and marathon's channel"
+
+- Bungie's Marathon channel is read like a followed game's own: its uploads count without saying trailer, on the radar, since Marathon isn't followed. The First Descendant's was already in (2.2.4).
+- Shipped in one push with 2.1.8 to 2.5.4. ([#460](https://github.com/onexmac/ad/pull/460))
+
+## 2.2.9 · 2026-12-08 09:56
+
+**Claude:** More trailers from IGN, GameTrailers and Indie Games Hub: three playlists of them now, and still never the same trailer twice.
+
+Asked by Marcos, 7 Dec 22:09: "We are missing content. Indie hub channel and ign should have more trailers (also same two pages possible if required). GameTrailers also a good one (but same rule, no dupes)."
+
+- Lower bars: IGN 25k views, GameTrailers 5k, Indie Games Hub 2k. Trailers 10 → 15 a week, three playlists of five.
+- The channels take turns for the room the film and TV trailers leave, instead of the newest taking it all. A trailer on several channels still shows once.
+- Uploads are kept between runs, so IGN's feed (under a day of uploads) no longer cuts the week short.
+- Shipped in one push with 2.1.8 to 2.5.4. ([#460](https://github.com/onexmac/ad/pull/460))
+
+## 2.2.7 · 2026-12-08 09:56
+
+**Claude:** Next Up found its missing dates: The First Descendant and THE FINALS both have one on the 10th, and Call of Duty gets its best estimate.
+
+- **Bug fix.** Marcos, 7 Dec 22:09: "Weird that no first descendant content isn't at posters. Or call of duty. The finals also have something for the 10th. Review how s2 is fetching."
+  - Cause: the posters were dated only from stories that made the issue, and the games' own Steam notices (maintenance, weekly patches) are set aside as notices, so their dates never reached a poster.
+  - Don't: date the posters only from what made the issue; read the games' own posts.
+- The games' official Steam posts are read every run, the set-aside ones included. A maintenance notice dates its update to when maintenance ends (The First Descendant: Update 1.4.11, 10 Dec). A game that patches every week gets its next update as expected (THE FINALS: 12.7.0, 10 Dec).
+- A new post asks the model only when the poster has no day or window ahead, and a credible estimate counts (Call of Duty's Season 2).
+- Shipped in one push with 2.1.8 to 2.5.4. ([#460](https://github.com/onexmac/ad/pull/460))
+
+## 2.2.5 · 2026-12-08 09:56
+
+**Claude:** Warming now reaches two pages ahead, so a fast thumb lands on trailers already rolling.
+
+Asked by Marcos, 7 Dec 22:09: "Warm ahead could start a couple of pages away. User scrolls to fast down."
+
+- A playlist's first trailer warms when it is within two pages below or one above (it was the next page only). Two players at most for a page.
+- Shipped in one push with 2.1.8 to 2.5.4. ([#460](https://github.com/onexmac/ad/pull/460))
+
+## 2.2.4 · 2026-12-08 09:56
+
+**Claude:** Shorts have arrived: the games' own, tall, four to a page between the trailers. The Wardrobe now catches skin reveals and grows a third page when there's enough.
+
+Asked by Marcos, 7 Dec 22:07: "Now how about shorts? I'm missing YouTube video shorts content. Can we do the same treatment? May be use the wardrobe design approach. The First descendant also likes to do that sort of reveal for their skins (those should be under wardrobe and I haven't seen any). Add one more page to wardrobe when content is enough."
+
+- The followed games' own channels are read: The First Descendant, THE FINALS, Call of Duty and Zenless Zone Zero (Stellar Blade's couldn't be confirmed). Their uploads count without saying trailer, less streams, esports, guides and recaps.
+- Shorts pages, in the Wardrobe's plates, tall, four at most, between the Trailers pages: the games' own Shorts and an outlet's that names a followed game, a channel at a time, most watched first. Eight a week, never one of a trailer already in.
+- A reveal (an outfit, a set, a skin, a collab, a character demo) goes to the Wardrobe, after your own; the Wardrobe grows to three pages when there is enough.
+- Shipped in one push with 2.1.8 to 2.5.4. ([#460](https://github.com/onexmac/ad/pull/460))
+
+## 2.1.9 · 2026-12-08 09:56
+
+**Claude:** Stories with a video now roll in place too, sound down, and warm up early like the trailers.
+
+Asked by Marcos, 7 Dec 22:07: "Yeah same for story."
+
+- A plate with a video (in Latest, the Wardrobe, the Shorts) plays it in place when it is the open one, muted, and warms ahead like the trailers (2.1.8). An opened Short counts among the Shorts.
+- Shipped in one push with 2.1.8 to 2.5.4. ([#460](https://github.com/onexmac/ad/pull/460))
+
+## 2.1.8 · 2026-12-08 09:56
+
+**Claude:** The trailers come pre-heated: the first of each playlist warms up while you read, and Updatr takes a guess at what you'll open next and warms that too.
+
+Asked by Marcos, 7 Dec 21:48: "Can you preload the first video of each page when cover loads? How smart can we be with the preloading approach? It'll be awesome if you start to predict and play in the background what you expect me to open next. Do you have telemetry on what i expand, not only what I play or open? How kind i stay watching a screen with certain post open?"
+
+- Once the loading screen is gone, the first trailer of the first playlist warms; a playlist nearby warms its first. A warm player fills its buffer muted and waits at its start, so it begins at once when its turn comes; the still holds 3 s after each start (YouTube's title).
+- On a Trailers page, the paper you are likely to bring forward next warms too: your taste as it stands, this visit included; a tie goes to the paper after the open one.
+- Two new signals in your taste: bringing a plate or a paper forward, and how long you stay on a page with an entry open (as a share of the time it takes to take it in, or of a trailer played in place). Each counts half an open, and they sync like the rest.
+- Shipped in one push with 2.1.8 to 2.5.4. ([#460](https://github.com/onexmac/ad/pull/460))
 
 ## 2.1.5 · 2026-12-07 21:41
 
