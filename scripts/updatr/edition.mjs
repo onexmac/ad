@@ -26,10 +26,16 @@
  *            The file as it stands then is what the archive (the calendar of
  *            past editions) keeps.
  *
+ * A refresh on a day that has no edition yet (the morning's run never came)
+ * makes the morning's instead: there is nothing of the day's to rotate.
+ *
  * Options: --date YYYY-MM-DD (default: today in Costa Rica), --days N (how far
  * back to search; default 2 when the week already has an edition, else 7),
  * --no-channels (leave the channels' trailers as the edition has them),
- * --no-cover (leave the cover as the edition has it).
+ * --no-cover (leave the cover as the edition has it), --due (an automatic
+ * start, the portal's cron or GitHub's schedule: stop when this edition, or a
+ * later one of the day, is already made, so whichever arrives second does
+ * nothing).
  *
  * The brief is the s2 engine's (scripts/updatr/s2/): stories read from news
  * feeds and chosen by rule (data/updatr/s2.json), put into words by a model
@@ -305,9 +311,8 @@ async function runAudit(ctx) {
 async function main() {
   if (flag("manifest")) return writeManifest();
 
-  const run = arg("edition") || "morning";
+  let run = arg("edition") || "morning";
   if (!EDITIONS.includes(run)) throw new Error(`--edition: one of ${EDITIONS.join(", ")}`);
-  const refresh = run === "refresh";
   // The full edition's sections run to half as many pages again (FULL in
   // lib/updatr/issue.ts), so it keeps as many more stories, trailers (pages of
   // five) and Shorts (pages of four) to fill them; the next morning's run is
@@ -323,6 +328,17 @@ async function main() {
   const before = await onDisk();
   const current = before.find((e) => e.file === file)?.raw ?? null;
   const previous = before.find((e) => e.file !== file)?.raw ?? null;
+  // Today's editions so far: the issue's last run, if it was today's (an issue
+  // from before the three runs has none: a morning's).
+  const made = current?.date === date ? EDITIONS.indexOf(current.run ?? "morning") : -1;
+  if (flag("due") && made >= EDITIONS.indexOf(run)) {
+    return console.log(`${run}: ${label} already has today's ${EDITIONS[made]} edition; nothing to do`);
+  }
+  if (run === "refresh" && made < 0) {
+    console.log(`refresh: ${label} has no edition today yet, so this run makes the morning's`);
+    run = "morning";
+  }
+  const refresh = run === "refresh";
   const days = Number(arg("days") || (current ? 2 : 7));
   // What the tracker already carries, so a continuing story keeps its id.
   const known = [...(current?.items ?? []), ...(previous?.items ?? [])]
