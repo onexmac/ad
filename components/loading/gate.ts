@@ -88,6 +88,26 @@ export async function appReady(gate: HTMLElement | null, cap: number, timers: nu
   const fonts = (document.fonts?.ready ?? Promise.resolve()).then(tick);
   await Promise.race([Promise.all([fonts, ...pictures.map(loaded), ...waits.map(settled)]), later(cap, timers)]);
   await frame();
+  loaded_ = true;
+  onceLoaded.forEach((then) => then());
+  onceLoaded.clear();
+}
+
+let loaded_ = false;
+const onceLoaded = new Set<() => void>();
+
+/**
+ * Runs `then` once the app is ready and its loading screen goes (at once if it has gone): what the app saves for
+ * after its first screen is in, so it doesn't compete with it (Updatr warms its first trailer then). Returns the
+ * way to call it off.
+ */
+export function onLoaded(then: () => void): () => void {
+  if (loaded_) {
+    then();
+    return () => {};
+  }
+  onceLoaded.add(then);
+  return () => onceLoaded.delete(then);
 }
 
 /** Has the CSS fallback already shown the page (the script came that late)? */

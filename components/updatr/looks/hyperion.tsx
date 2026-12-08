@@ -13,8 +13,10 @@ import { usePageProgress } from "../Pages";
 import { PlayGlyph } from "../Detail";
 import { PressLike } from "../PressLike";
 import { useFrame } from "../Frame";
-import { LD_WAIT } from "@/components/loading/gate";
+import { LD_WAIT, onLoaded } from "@/components/loading/gate";
 import { PREVIEW } from "@/lib/updatr/lab";
+import { likelihood, recordForward } from "@/lib/updatr/taste";
+import { glanceSeconds, useStay } from "@/lib/updatr/telemetry";
 import { FlapText } from "@/components/noticss/b/Flap";
 import { LOCK, PaperStill, Papers, Pic, Piece, paceOf, usePiece, usePosterWhen, useUpr, whenLabel, type Ctx, type Pace, type Spec } from "./kit";
 
@@ -647,19 +649,46 @@ function NextCards({ ctx, cards }: { ctx: Ctx; cards: NextUp[] }) {
  * folded, its line ends with the small play mark. `watch`: it is only a video
  * (a trailer), shown by its still, and all of it plays.
  */
-function ItemPaper({ ctx, item, k, open, variant, watch = false }: { ctx: Ctx; item: Item; k: string; open: boolean; variant?: "a" | "b"; watch?: boolean }) {
+function ItemPaper({
+  ctx,
+  item,
+  k,
+  open,
+  variant,
+  watch = false,
+  roll = null,
+  here = false,
+}: {
+  ctx: Ctx;
+  item: Item;
+  k: string;
+  open: boolean;
+  variant?: "a" | "b";
+  watch?: boolean;
+  /** What its trailer's player does (a trailer's page decides: TrailersPage). */
+  roll?: Roll;
+  /** Its page is on screen. */
+  here?: boolean;
+}) {
   const video = !!item.video;
-  const paper = useRef<HTMLDivElement>(null);
-  const here = useInView(paper, { root: useFrame(), amount: 0.5 });
   const calm = useReducedMotion();
-  const rolls = watch && open && here && !calm && !PREVIEW && !!item.video && !ctx.away(k);
+  const away = ctx.away(k);
+  // Away in its article, it plays there with its sound: here it waits, warm.
+  const mode: Roll = watch && roll && !calm && !PREVIEW && item.video ? (away ? "prime" : roll) : null;
+  // The player's clock: of a trailer, staying is the share of it played in place, or of its still while it didn't play.
+  const clock = useRef({ played: 0, duration: 0 });
+  const stayed = (s: number) => {
+    const { played, duration } = clock.current;
+    return Math.max(duration > 0 ? played / duration : 0, (s - played) / glanceSeconds(item));
+  };
+  useStay(item, open && here && !away, watch ? stayed : undefined);
   return (
-    <div ref={paper} className={`absolute inset-0 ${open ? "" : "pointer-events-none"}`}>
+    <div className={`absolute inset-0 ${open ? "" : "pointer-events-none"}`}>
       <PaperStill className="hy-still">
         <Carried open={open}>
           <Pic ctx={ctx} item={item} k={k} variant={variant} still={watch} />
         </Carried>
-        {rolls && item.video ? <PaperPlayer key={item.video.id} video={item.video} /> : null}
+        {mode && item.video ? <PaperPlayer key={item.video.id} video={item.video} play={mode === "play"} clock={clock} /> : null}
       </PaperStill>
       {video ? <PlayKey ctx={ctx} item={item} k={k} variant={variant} shown={open} className="hy-key-paper" /> : null}
       <button type="button" tabIndex={open ? 0 : -1} onClick={() => ctx.open(item, k, { variant })} className={cap(open)} style={{ height: BAND }}>
@@ -675,35 +704,84 @@ function ItemPaper({ ctx, item, k, open, variant, watch = false }: { ctx: Ctx; i
 /** Where the trailer starts, past its opening cards (ratings, logos), and how long its still holds once it rolls. */
 const ROLL_FROM = 6;
 const ROLL_HOLD = 3;
+/** One step of the player's clock longer than this is a jump, not playing. */
+const ROLL_STEP = 3;
+
+/** What a trailer's player does: rolls in place (play), waits warm at its start (prime), or isn't there (null). */
+type Roll = "play" | "prime" | null;
 
 /**
- * The open trailer, rolling where its still is (Marcos, 8 Dec, of the
- * Trailers page: "This is what i want to play in auto"): YouTube's player,
- * muted, with no controls and nothing on it pressed (the paper's own taps
- * still open the article, where it plays with its keys), while its page is
- * on screen and its paper open. YouTube lays its title over a video's first
- * seconds, so the still holds until the trailer has rolled `ROLL_HOLD`
- * seconds, and then the moving picture fades in over it, in the page's black
- * and white like the still under it. Where it won't start by itself (low
- * power) the still stays; a lab's preview can't hold YouTube's player.
+ * A trailer's player, where its still is: YouTube's player, muted, with no
+ * controls and nothing on it pressed (the paper's own taps still open the
+ * article, where it plays with its keys and sound).
+ *
+ * `play`: it rolls (Marcos, 8 Dec, of the Trailers page: "This is what i want
+ * to play in auto"). YouTube lays its title over a video's first seconds and
+ * again when it starts after a pause, so the still holds until the trailer
+ * has rolled `ROLL_HOLD` seconds, and then the moving picture fades in over
+ * it, in the page's black and white like the still under it.
+ *
+ * Otherwise it is primed (Marcos, 8 Dec: "preload the first video of each
+ * page ... predict and play in the background what you expect me to open
+ * next"): it starts by itself, muted, just long enough to load its player and
+ * fill its buffer, then waits paused at its start, unseen, so when its turn
+ * comes it starts at once, from the start. Where a phone won't start a video
+ * that isn't on screen, it still waits loaded. Where it won't start by itself
+ * at all (low power) the still stays; a lab's preview can't hold YouTube's
+ * player. `clock` hears the seconds played while it rolls, and its length.
  */
-function PaperPlayer({ video }: { video: Video }) {
+function PaperPlayer({ video, play, clock }: { video: Video; play: boolean; clock?: { current: { played: number; duration: number } } }) {
   const player = useRef<HTMLIFrameElement>(null);
   const [rolling, setRolling] = useState(false);
+  // Each start holds the still anew (YouTube's title shows again after a pause).
+  const [was, setWas] = useState(play);
+  if (was !== play) {
+    setWas(play);
+    setRolling(false);
+  }
+  const wants = useRef(play);
+  // The player's last state and time, and the time it was at when it started rolling (null: not yet).
+  const heard = useRef<{ state: number; time: number | null; from: number | null }>({ state: -1, time: null, from: null });
+  const send = (func: string) => player.current?.contentWindow?.postMessage(JSON.stringify({ event: "command", func, args: [], id: 1, channel: "widget" }), "*");
+  useEffect(() => {
+    wants.current = play;
+    heard.current.from = null;
+    send(play ? "playVideo" : "pauseVideo");
+  }, [play]);
   useEffect(() => {
     const onMessage = (e: MessageEvent) => {
       if (!player.current || e.source !== player.current.contentWindow) return;
-      let m: { event?: string; info?: { currentTime?: unknown } } | null = null;
+      let m: { event?: string; info?: unknown } | null = null;
       try {
         m = typeof e.data === "string" ? JSON.parse(e.data) : e.data;
       } catch {
         return;
       }
-      const t = m?.event === "infoDelivery" ? m.info?.currentTime : undefined;
-      if (typeof t === "number" && t >= ROLL_FROM + ROLL_HOLD) setRolling(true);
+      const info = (m?.event === "infoDelivery" ? m.info : m?.event === "onStateChange" ? { playerState: m.info } : null) as {
+        playerState?: unknown;
+        currentTime?: unknown;
+        duration?: unknown;
+      } | null;
+      if (!info) return;
+      const h = heard.current;
+      if (typeof info.playerState === "number") {
+        h.state = info.playerState;
+        // Primed: it started by itself to fill its buffer, and waits there.
+        if (h.state === 1 && !wants.current) send("pauseVideo");
+      }
+      if (clock && typeof info.duration === "number" && info.duration > 0) clock.current.duration = info.duration;
+      const t = info.currentTime;
+      if (typeof t !== "number" || !Number.isFinite(t)) return;
+      if (wants.current && h.state === 1) {
+        if (clock && h.time !== null && t - h.time > 0 && t - h.time <= ROLL_STEP) clock.current.played += t - h.time;
+        if (h.from === null) h.from = t;
+        else if (t >= h.from + ROLL_HOLD) setRolling(true);
+      }
+      h.time = t;
     };
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const listen = () => player.current?.contentWindow?.postMessage(JSON.stringify({ event: "listening", id: 1, channel: "widget" }), "*");
   const q = `autoplay=1&mute=1&playsinline=1&controls=0&disablekb=1&fs=0&iv_load_policy=3&rel=0&loop=1&playlist=${video.id}&start=${ROLL_FROM}&enablejsapi=1`;
@@ -723,7 +801,7 @@ function PaperPlayer({ video }: { video: Video }) {
   );
 }
 
-/** Entries that share a page, stacked. `watch`: they are videos (ItemPaper). */
+/** Entries that share a page, stacked. `watch`: they are videos (ItemPaper), whose players `rollOf` says what to do. */
 function ItemPapers({
   ctx,
   items,
@@ -731,6 +809,8 @@ function ItemPapers({
   keyOf,
   variant,
   watch,
+  here,
+  rollOf,
   onOpen,
 }: {
   ctx: Ctx;
@@ -739,7 +819,9 @@ function ItemPapers({
   keyOf: (item: Item) => string;
   variant?: "a" | "b";
   watch?: boolean;
-  onOpen?: (i: number) => void;
+  here?: boolean;
+  rollOf?: (i: number) => Roll;
+  onOpen?: (i: number, tap: boolean) => void;
 }) {
   return (
     <Papers
@@ -748,10 +830,10 @@ function ItemPapers({
       gap={SEAM}
       onOpen={onOpen}
       pieces
-      papers={items.map((item) => ({
+      papers={items.map((item, i) => ({
         key: item.id,
         name: item.title,
-        render: (open) => <ItemPaper ctx={ctx} item={item} k={keyOf(item)} open={open} variant={variant} watch={watch} />,
+        render: (open) => <ItemPaper ctx={ctx} item={item} k={keyOf(item)} open={open} variant={variant} watch={watch} here={here} roll={rollOf?.(i) ?? null} />,
       }))}
     />
   );
@@ -810,12 +892,49 @@ function Status({ text, children }: { text: string; children?: ReactNode }) {
   );
 }
 
-/** Which of a page's things is open, and whether the page has been seen (its status line flaps in then). */
+/** Which of a page's things is open, whether the page is on screen, and whether it has been (its status line flaps in then). */
 function useOpen() {
   const page = useRef<HTMLDivElement>(null);
-  const seen = useInView(page, { root: useFrame(), amount: 0.5, once: true });
+  const root = useFrame();
+  const seen = useInView(page, { root, amount: 0.5, once: true });
+  const here = useInView(page, { root, amount: 0.5 });
   const [open, setOpen] = useState(0);
-  return { page, seen, open, setOpen };
+  return { page, root, seen, here, open, setOpen };
+}
+
+/** True once the app's loading screen has gone (components/loading/gate.ts), or after a while without one. */
+function useLoaded() {
+  const [loaded, setLoaded] = useState(false);
+  useEffect(() => {
+    const t = window.setTimeout(() => setLoaded(true), 8000);
+    const off = onLoaded(() => setLoaded(true));
+    return () => {
+      window.clearTimeout(t);
+      off();
+    };
+  }, []);
+  return loaded;
+}
+
+/**
+ * The paper the reader likely brings forward next on a page: the one the
+ * taste ranks first (lib/updatr/taste.ts, likelihood, which learns from
+ * this visit too: what they bring forward and stay on), and, on a tie (a
+ * taste with nothing yet), the one after the open one.
+ */
+function likeliest(items: Item[], open: number) {
+  let best = -1;
+  let top = -Infinity;
+  items.forEach((item, i) => {
+    if (i === open || !item.video) return;
+    const after = ((i - open + items.length) % items.length) / items.length;
+    const score = likelihood(item) - after * 1e-3;
+    if (score > top) {
+      top = score;
+      best = i;
+    }
+  });
+  return best;
 }
 
 /**
@@ -843,7 +962,7 @@ function PlatesPage({
   columns?: boolean;
   hint?: boolean;
 }) {
-  const { page, seen, open, setOpen } = useOpen();
+  const { page, seen, here, open, setOpen } = useOpen();
   return (
     <div ref={page} className="hy-page">
       <div className="hy-head">
@@ -856,7 +975,17 @@ function PlatesPage({
           ) : null}
         </Status>
       </div>
-      <Sheet ctx={ctx} items={items} keyOf={(item) => `${slot}-${item.id}`} columns={columns} onOpen={setOpen} />
+      <Sheet
+        ctx={ctx}
+        items={items}
+        keyOf={(item) => `${slot}-${item.id}`}
+        columns={columns}
+        here={here}
+        onOpen={(i, tap) => {
+          setOpen(i);
+          if (tap) recordForward(items[i]);
+        }}
+      />
     </div>
   );
 }
@@ -864,9 +993,28 @@ function PlatesPage({
 /**
  * A page of trailers: a playlist, as papers. The open one's still stands wide
  * with its key; the line says its genre and, at its end, whose channel it is.
+ *
+ * The open one rolls in place while the page is on screen (PaperPlayer), and
+ * the page warms what comes next, so it starts at once when its turn comes
+ * (Marcos, 8 Dec: "preload the first video of each page when cover loads ...
+ * predict and play in the background what you expect me to open next"): the
+ * first trailer of the first playlist as soon as the cover is up (`boot`),
+ * the first of any playlist a page away, above or below, and, on screen, the
+ * paper the reader likely brings forward next (likeliest). Two players at
+ * most for a page, three on the screen: a phone keeps a few.
  */
-function TrailersPage({ ctx, items, folio, rail }: { ctx: Ctx; items: Item[]; folio: string; rail: string }) {
-  const { page, seen, open, setOpen } = useOpen();
+function TrailersPage({ ctx, items, folio, rail, boot = false }: { ctx: Ctx; items: Item[]; folio: string; rail: string; boot?: boolean }) {
+  const { page, root, seen, here, open, setOpen } = useOpen();
+  // A page away: the frame stretched by half a page above and below reaches the pages next to it, not the ones after.
+  const AWAY = "50% 0px 50% 0px";
+  const near = useInView(page, { root, margin: AWAY });
+  const reached = useInView(page, { root, margin: AWAY, once: true });
+  const loaded = useLoaded();
+  // The paper the reader chose (the page starts on the first): the page's build moving the open one doesn't count.
+  const [chosen, setChosen] = useState(0);
+  const warm = near || (boot && loaded && !reached);
+  const next = here ? likeliest(items, chosen) : -1;
+  const rollOf = (i: number): Roll => (i === chosen ? (here ? "play" : warm ? "prime" : null) : i === next ? "prime" : null);
   const now = items[open] ?? items[0];
   return (
     <div ref={page} className="hy-page">
@@ -879,7 +1027,21 @@ function TrailersPage({ ctx, items, folio, rail }: { ctx: Ctx; items: Item[]; fo
         </Status>
       </div>
       <div className="flex min-h-0 flex-1 flex-col">
-        <ItemPapers ctx={ctx} items={items} label="Trailers" keyOf={(item) => `h-trailer-${item.id}`} watch onOpen={setOpen} />
+        <ItemPapers
+          ctx={ctx}
+          items={items}
+          label="Trailers"
+          keyOf={(item) => `h-trailer-${item.id}`}
+          watch
+          here={here}
+          rollOf={rollOf}
+          onOpen={(i, tap) => {
+            setOpen(i);
+            if (!tap) return;
+            setChosen(i);
+            recordForward(items[i]);
+          }}
+        />
       </div>
     </div>
   );
@@ -916,6 +1078,7 @@ function Plate({
   open,
   across = false,
   variant,
+  here = false,
   onForward,
   className = "",
 }: {
@@ -925,12 +1088,15 @@ function Plate({
   open: boolean;
   across?: boolean;
   variant?: "a" | "b";
+  /** Its page is on screen: open, it is staying (lib/updatr/telemetry.ts, useStay). */
+  here?: boolean;
   onForward: () => void;
   className?: string;
 }) {
   const video = !!item.video;
   const box = useRef<HTMLDivElement>(null);
   const piece = usePiece(box);
+  useStay(item, open && here && !ctx.away(k));
   return (
     <motion.div ref={box} data-piece="" style={piece} className={`relative min-h-0 min-w-0 overflow-hidden ${className}`}>
       <Pic ctx={ctx} item={item} k={k} variant={variant} />
@@ -967,6 +1133,7 @@ function Sheet({
   keyOf,
   columns = false,
   variant,
+  here,
   onOpen,
 }: {
   ctx: Ctx;
@@ -974,7 +1141,9 @@ function Sheet({
   keyOf: (item: Item) => string;
   columns?: boolean;
   variant?: "a" | "b";
-  onOpen?: (i: number) => void;
+  here?: boolean;
+  /** Told which plate is open: `tap`, the reader brought it forward (else the page's build moved it). */
+  onOpen?: (i: number, tap: boolean) => void;
 }) {
   const n = items.length;
   const [open, setOpen] = useState(0);
@@ -990,7 +1159,7 @@ function Sheet({
   const twoRows = n >= 3 || (n === 2 && !columns);
   const select = (i: number, pace: Pace) => {
     setOpen(i);
-    onOpen?.(i);
+    onOpen?.(i, pace === "tap");
     const to = tracksOf(n, columns, i);
     if (calm || pace === "now") {
       col.jump(to.col);
@@ -1025,6 +1194,7 @@ function Sheet({
           open={n === 1 || i === open}
           across={!twoCols || (n === 3 && i === 0)}
           variant={variant}
+          here={here}
           onForward={() => forward(i)}
           className={n === 3 && i === 0 ? "col-span-2" : ""}
         />
@@ -1455,7 +1625,14 @@ export function hyperionPages(ctx: Ctx): Spec[] {
               ) : null}
             </div>
             <div className="flex min-h-0 flex-1 flex-col">
-              <ItemPapers ctx={ctx} items={group} label={`${d.franchise.name} dossier`} keyOf={(item) => `h-dossier-${item.id}`} variant="b" />
+              <ItemPapers
+                ctx={ctx}
+                items={group}
+                label={`${d.franchise.name} dossier`}
+                keyOf={(item) => `h-dossier-${item.id}`}
+                variant="b"
+                onOpen={(i, tap) => tap && recordForward(group[i])}
+              />
             </div>
           </div>
         ),
@@ -1506,7 +1683,7 @@ export function hyperionPages(ctx: Ctx): Spec[] {
     name: "Trailers",
     tab: "latest",
     entry: pi === 0 ? { label: "Trailers", title: `${spell(reels.length)} to watch` } : undefined,
-    render: (folio) => <TrailersPage ctx={ctx} items={group} folio={folio} rail={pager(pi, lists.length, `${pad(reels.length)} to watch`)} />,
+    render: (folio) => <TrailersPage ctx={ctx} items={group} folio={folio} rail={pager(pi, lists.length, `${pad(reels.length)} to watch`)} boot={pi === 0} />,
   }));
 
   // The two are one braid, on the one ground: two sheets, then a playlist

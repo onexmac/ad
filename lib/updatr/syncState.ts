@@ -16,11 +16,12 @@
 
 /**
  * What an entry of the taste log is: a verdict (more or less like this), a
- * follow, and the telemetry (lib/updatr/telemetry.ts): an opening, and the
- * share of the story taken in. "read" is the old fixed twenty seconds,
- * kept as it was logged.
+ * follow, and the telemetry (lib/updatr/telemetry.ts): an opening, the
+ * share of the story taken in, an entry brought forward on its page, and the
+ * share of it taken in there while it was the open one. "read" is the old
+ * fixed twenty seconds, kept as it was logged.
  */
-export type Source = "verdict" | "follow" | "read" | "open" | "time";
+export type Source = "verdict" | "follow" | "read" | "open" | "time" | "forward" | "stay";
 
 /** One entry of the taste log, or the mark left where one was taken back. */
 export type Mark =
@@ -60,7 +61,7 @@ const MAX_FEATURES = 24;
 
 const ID = /^[a-z0-9][a-z0-9._:-]{0,79}$/i;
 const FEATURE = /^[\p{L}\p{N}][\p{L}\p{N} ._:#+&'-]{0,59}$/u;
-const SOURCES = new Set<string>(["verdict", "follow", "read", "open", "time"]);
+const SOURCES = new Set<string>(["verdict", "follow", "read", "open", "time", "forward", "stay"]);
 /** A time a device could have written: not past tomorrow (0 is a follow the app starts with). */
 const time = (v: unknown, now: number): number | null =>
   typeof v === "number" && Number.isFinite(v) && v >= 0 && v < now + 86_400_000 ? Math.floor(v) : null;
@@ -197,3 +198,7 @@ export function digest(s: SyncState): {
 
 /** A time mark's weight at a whole story taken in (lib/updatr/telemetry.ts, TIME). */
 export const TIME_FULL = 20 / 30;
+/** A forward mark's weight: an entry brought forward on its page, half an opening. */
+export const FORWARD = 10 / 30;
+/** A stay mark's weight at all of an entry taken in on its page, half a time mark's. */
+export const STAY_FULL = 10 / 30;

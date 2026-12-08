@@ -815,8 +815,8 @@ export function Papers({
 }: {
   papers: Paper[];
   label: string;
-  /** Told which paper unfolds, when the reader opens another. */
-  onOpen?: (i: number) => void;
+  /** Told which paper unfolds: `tap`, the reader opened it (else the page's build moved it). */
+  onOpen?: (i: number, tap: boolean) => void;
   /** The papers are pieces of their page (above). */
   pieces?: boolean;
   /** A folded paper's height. */
@@ -837,7 +837,7 @@ export function Papers({
     (i, now) => {
       setPace(now ? "now" : "upr");
       setOpen(i);
-      onOpen?.(i);
+      onOpen?.(i, false);
     },
     home,
   );
@@ -863,7 +863,7 @@ export function Papers({
                   haptic.select();
                   setPace("tap");
                   setOpen(i);
-                  onOpen?.(i);
+                  onOpen?.(i, true);
                 }}
                 className="absolute inset-0 z-[2]"
               />
