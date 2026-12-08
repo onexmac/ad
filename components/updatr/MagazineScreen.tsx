@@ -1559,6 +1559,7 @@ export function MagazineScreen({
         {calendar ? (
           <Editions
             issueNo={issueNo}
+            issueDate={weeks.get(issueNo)?.date ?? null}
             latest={latest}
             has={(n) => weeks.has(n)}
             count={(n) => weeks.get(n)?.items.length ?? null}

@@ -100,14 +100,19 @@ export function EditionsReadout({
  * past is above (Marcos, 8 Dec: "we are December, November should be above
  * not below. Back in time is like a calendar app, above"): the months run
  * oldest to newest down the sheet, which opens at its end, on this month and
- * the issue in view, so a pull down goes back in time. The issue in view is
- * ink; the latest carries the accent mark; weeks without an edition are
- * faint. Pick a week to fetch that issue.
+ * the issue in view, so a pull down goes back in time. The edition in view
+ * is the ink box, on its own day, not its week's row (Marcos, 8 Dec: "White
+ * box only on the selected edition not the whole week. Red dot always in
+ * today"): the day it was last written, the day of the issue's three a day
+ * that the archive keeps. Today has the red dot, whichever issue is in view.
+ * The latest carries the accent mark; weeks without an edition are faint.
+ * Pick a week to fetch that issue.
  * It drops in from the top (where the pull came from) and leaves the same way:
  * the Close button, Escape, a push on past its end, or a right swipe.
  */
 export function Editions({
   issueNo,
+  issueDate,
   latest,
   has,
   count,
@@ -116,6 +121,8 @@ export function Editions({
 }: {
   /** The issue in view. */
   issueNo: number;
+  /** The day the issue in view was last written (its edition's day). */
+  issueDate?: string | null;
   /** The newest edition that exists. */
   latest: number;
   /** Which issues exist (default: every week up to `latest`). */
@@ -125,8 +132,11 @@ export function Editions({
   onPick: (n: number) => void;
   onClose: () => void;
 }) {
+  // Today in Costa Rica (UTC−6 all year): the red dot's day.
+  const [today] = useState(() => new Date(Date.now() - 6 * 3600 * 1000).toISOString().slice(0, 10));
   const year = Number(SNAPSHOT.slice(0, 4));
-  const months = useMemo(() => monthsOf(year, Number(SNAPSHOT.slice(5, 7)) - 1), [year]);
+  const upTo = today.slice(0, 4) === SNAPSHOT.slice(0, 4) && today > SNAPSHOT ? today : SNAPSHOT;
+  const months = useMemo(() => monthsOf(year, Number(upTo.slice(5, 7)) - 1), [year, upTo]);
   const vh = () => (typeof window === "undefined" ? 800 : window.innerHeight);
   const vw = () => (typeof window === "undefined" ? 400 : window.innerWidth);
 
@@ -315,6 +325,8 @@ export function Editions({
   const viewing = isoWeekMonday(year, issueNo);
   const viewFrom = isoDate(viewing);
   const viewTo = isoDate(new Date(viewing.getTime() + 6 * DAY));
+  // The edition in view's day, inside its week (its last day when the day is unknown).
+  const viewDay = issueDate && issueDate >= viewFrom && issueDate <= viewTo ? issueDate : viewTo;
 
   return (
     <div className="u-framed z-[45]" role="dialog" aria-modal="true" aria-label="Past editions">
@@ -367,29 +379,32 @@ export function Editions({
                         transition={springs.snappy}
                         aria-label={exists ? `Issue ${w.n}, ${short(w.from)} to ${short(w.to)}` : `No edition for ${short(w.from)}`}
                         aria-current={inView ? "true" : undefined}
-                        className={`grid h-[52px] w-full grid-cols-[56px_repeat(7,minmax(0,1fr))_36px] items-center border-b border-rule-soft text-left ${
-                          inView ? "bg-ink text-paper" : exists ? "text-ink active:bg-paper" : "text-ink-faint"
+                        className={`grid h-[52px] w-full grid-cols-[56px_repeat(7,minmax(0,1fr))_36px] items-stretch border-b border-rule-soft text-left ${
+                          exists ? "text-ink active:bg-paper" : "text-ink-faint"
                         }`}
                         style={{ WebkitTapHighlightColor: "transparent" }}
                       >
-                        <span className={`mono flex items-center gap-[6px] ${inView ? "pl-2" : ""}`}>
+                        <span className="mono flex items-center gap-[6px]">
                           {w.n === latest && exists && !inView ? <span className="block h-[6px] w-[6px] bg-accent" /> : null}
                           {exists ? pad(w.n) : "—"}
                         </span>
-                        {w.days.map((d) => (
-                          <span
-                            key={d.iso}
-                            className={`relative text-center text-[15px] tabular-nums ${
-                              d.inMonth ? "" : inView ? "text-paper/40" : "text-ink-faint/60"
-                            }`}
-                          >
-                            {d.day}
-                            {d.iso === SNAPSHOT ? (
-                              <span className="absolute -bottom-[5px] left-1/2 block h-[3px] w-[3px] -translate-x-1/2 bg-accent" />
-                            ) : null}
-                          </span>
-                        ))}
-                        <span className={`mono pr-2 text-right ${inView ? "text-paper/70" : "text-ink-soft"}`}>
+                        {w.days.map((d) => {
+                          const box = inView && d.iso === viewDay;
+                          return (
+                            <span
+                              key={d.iso}
+                              className={`flex items-center justify-center text-[15px] tabular-nums ${box ? "bg-ink text-paper" : d.inMonth ? "" : "text-ink-faint/60"}`}
+                            >
+                              <span className="relative">
+                                {d.day}
+                                {d.iso === today ? (
+                                  <span className="absolute -bottom-[5px] left-1/2 block h-[3px] w-[3px] -translate-x-1/2 bg-accent" />
+                                ) : null}
+                              </span>
+                            </span>
+                          );
+                        })}
+                        <span className="mono flex items-center justify-end pr-2 text-ink-soft">
                           {exists ? pad((count ? count(w.n) : entriesIn(w.n)) ?? 0) : ""}
                         </span>
                       </motion.button>
