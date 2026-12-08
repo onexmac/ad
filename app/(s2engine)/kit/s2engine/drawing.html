@@ -26,11 +26,11 @@
   </div>
   <dl class="tb">
     <div><dt>DWG</dt><dd>S2-ENGINE</dd></div>
-    <div><dt>APP</dt><dd>UPDATR 1.9.3</dd></div>
+    <div><dt>APP</dt><dd>UPDATR 2.5.9</dd></div>
     <div><dt>REV</dt><dd><button type="button" class="ver" data-ver aria-label="Version {{VERSION}}: list of changes">v{{VERSION}}</button></dd></div>
-    <div><dt>DATE</dt><dd>07-DEC-2026</dd></div>
-    <div><dt>CODE</dt><dd>1 223 L + 94 L rules</dd></div>
-    <div><dt>STATUS · 7 DEC</dt><dd class="red"><i class="led" aria-hidden="true"></i>NO API CREDIT</dd></div>
+    <div><dt>DATE</dt><dd>08-DEC-2026</dd></div>
+    <div><dt>CODE</dt><dd>1 849 L + 99 L rules</dd></div>
+    <div><dt>STATUS · 8 DEC</dt><dd class="red"><i class="led" aria-hidden="true"></i>CLOCK WAITS FOR TOKEN</dd></div>
   </dl>
 </div></header>
 
@@ -52,7 +52,7 @@
 
     <div class="st" data-k="B"><button type="button" class="dat" aria-label="Send a story from B">B</button>
       <div class="fcf"><span class="g spin"><svg class="gl"><use href="#g-cyc"/></svg></span><b>COLLECT</b><span>GITHUB</span><span class="ref">A</span></div>
-      <p class="det">cron 41 */4 · sparse checkout · no packages<br>gates 01–04 → keep · text clipped to 900</p>
+      <p class="det">Vercel cron 41 */4 → GitHub · sparse checkout<br>gates 01–04 → keep · text clipped to 900</p>
     </div>
 
     <div class="st" data-k="C"><button type="button" class="dat" aria-label="Send a story from C">C</button>
@@ -67,7 +67,9 @@
 
     <div class="st" data-k="E"><button type="button" class="dat" aria-label="Send a story from E">E</button>
       <div class="fcf"><span class="g"><svg class="gl"><use href="#g-pos"/></svg></span><b>PICK</b><span>GITHUB</span><span class="ref">D A I</span></div>
-      <p class="det">daily 07:23 CR · stored 10 d ∪ feeds read now<br>13 gates → SHT 03 · caps by your mix</p>
+      <p class="det">05:35 · 12:35 · 18:35 CR · stored 10 d ∪ feeds read now<br>14 gates → SHT 03 · room by your mix, filled</p>
+      <div class="br"><div class="fcf"><span class="g spin"><svg class="gl"><use href="#g-cyc"/></svg></span><b>CLOCK</b><span class="w">Vercel cron, on the minute → GitHub run · due</span></div></div>
+      <div class="br"><div class="fcf d"><b>BACKUP</b><span class="w">GitHub's schedule · late, the second stops</span></div></div>
     </div>
 
     <div class="st r" data-k="F"><button type="button" class="dat" aria-label="Send a story from F">F</button>
@@ -75,6 +77,7 @@
       <p class="det">one call · effort low · structured output<br>keep:false = not news, left out</p>
       <div class="br r"><div class="chain"><div class="fcf r"><span class="g"><svg class="gl"><use href="#g-coin"/></svg></span><span class="m">+0.40 ≤ CAP</span></div><i class="wire r" id="zap"></i><span class="pill r">MODEL</span></div></div>
       <div class="br r"><div class="fcf r"><span class="g"><svg class="gl"><use href="#g-ang"/></svg></span><b>MON</b><span class="w">audit · +1.50 · runs first</span></div></div>
+      <div class="br r"><div class="fcf r"><span class="g"><svg class="gl"><use href="#g-circ"/></svg></span><b>DATES</b><span class="w">a poster's day · +0.15 · when a story tells it</span></div></div>
       <div class="br"><div class="fcf d"><b>ELSE</b><span class="w">the feeds' own lines</span></div></div>
     </div>
 
@@ -116,7 +119,7 @@
 <!-- SHEET 03 -->
 <section class="sheet">
   <h2 class="lab">SHT 03 — LOGIC <span>rules.mjs · pick()</span></h2>
-  <p class="intro">Thirteen gates, each with its tolerance. The counts are the collector's run on main, 7 Dec; twins and told are from the daily run.</p>
+  <p class="intro">Fourteen gates, each with its tolerance. The counts are the collector's run on main, 7 Dec; twins and told are from the daily run.</p>
   <div id="gates"></div>
   <p class="fn">J = the title words two stories share ÷ all their title words (Jaccard). Stop words left out.</p>
 
@@ -132,7 +135,7 @@
   no date: announce · reveal · trailer → <b>UPCOMING</b><br>
   importance <b>3</b> ≤ 7 d away or ≥ 7 pts · <b>2</b> ≥ 4 · <b>1</b></p>
 
-  <h3 class="sub">CAP = round(perRun × mix ÷ at)</h3>
+  <h3 class="sub">ROOM = Σ round(perRun × mix ÷ at), shared by your mix</h3>
   <div id="caps"></div>
 
   <h3 class="sub">SCREEN · screen.mjs</h3>
@@ -143,7 +146,7 @@
 <section class="sheet">
   <h2 class="lab">SHT 04 — LEDGER <span>store.mjs · route.ts</span></h2>
   <div class="till">
-    <svg class="ring" id="ring" viewBox="0 0 170 170" role="img" aria-label="Estimated month at 54% of the cap"></svg>
+    <svg class="ring" id="ring" viewBox="0 0 170 170" role="img" aria-label="Estimated month at 55% of the cap"></svg>
     <pre class="rcpt" id="rcpt"></pre>
   </div>
 
@@ -158,12 +161,16 @@
   <div class="keys">
     <div class="fcf r"><span class="g"><svg class="gl"><use href="#g-prof"/></svg></span><b>WRITER</b><span class="m w">spent + 0.40 ≤ cap</span></div>
     <div class="fcf r"><span class="g"><svg class="gl"><use href="#g-ang"/></svg></span><b>AUDIT</b><span class="m w">spent + 1.50 ≤ cap · Mon</span></div>
+    <div class="fcf r"><span class="g"><svg class="gl"><use href="#g-circ"/></svg></span><b>DATES</b><span class="m w">spent + 0.15 ≤ cap · a call</span></div>
     <div class="fcf r"><span class="g"><svg class="gl"><use href="#g-perp"/></svg></span><b>CAP</b><span class="m w">10.00 · UPDATR_S2_CAP up to 20</span></div>
     <div class="fcf d"><b>ELSE</b><span class="m w">no key · no ledger · at cap · failed → the feeds' own lines</span></div>
   </div>
 
-  <h3 class="sub">7 DEC</h3>
-  <div class="keys"><div class="fcf d now"><b><i class="led" aria-hidden="true"></i>CREDIT</b><span class="w">The API key's credit is used up: the writer falls back and the audit is skipped until it is topped up.</span></div></div>
+  <h3 class="sub">8 DEC</h3>
+  <div class="keys">
+    <div class="fcf d"><b>CREDIT</b><span class="w">Back on 7 Dec: the writer words the picks again, about 0.02 a run ($0.27 of December by 8 Dec).</span></div>
+    <div class="fcf d now"><b><i class="led" aria-hidden="true"></i>CLOCK</b><span class="w">GitHub's schedule ran the edition hours late, some days not at all. Vercel's cron starts each run on the minute once the project has UPDATR_GITHUB_TOKEN; until then the schedule is all there is.</span></div>
+  </div>
 </section>
 
 </div>
@@ -178,5 +185,6 @@
     <li>Every call is priced from its usage and charged before the next one starts.</li>
     <li>At the cap, or on any failure, stories keep their feeds' own lines. An edition always ships.</li>
     <li>Only this repository's runs on main reach the store (GitHub OIDC).</li>
+    <li>Vercel's cron starts every run; GitHub's schedule is the backup. The second to come finds the edition made and stops.</li>
   </ol>
 </div></section>

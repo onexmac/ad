@@ -29,6 +29,25 @@ None yet.
 
 Open: none.
 
+## 0.1.6 · 2026-12-08 11:50
+
+**Claude:** The drawing caught up with the engine: three runs a day, a fourteenth gate, a third spender on the ledger, and a clock that finally keeps time. Revision B, as they say on the shop floor.
+
+Asked by Marcos, 8 Dec 11:36: "And apply the fix to s2, make a new version, and hassin, add it to s2 artifact and hassin as well and show me the artifact"
+
+- Title block: Updatr 2.5.9, 8 Dec, 1 849 lines of code and 99 of rules, and the status: the clock waits for its GitHub token.
+- Sheet 01: PICK runs at 05:35, 12:35 and 18:35 (the dimension on the right says so), started by the CLOCK (Vercel's cron, on the
+  minute) with GitHub's schedule as the BACKUP; the same cron starts COLLECT. WRITE has a third red branch, DATES (a poster's day,
+  +0.15, when a story tells it).
+- Sheet 02: dates.mjs joins the modules and the import matrix; rules.mjs, now 500 lines, has roomOf; around s2, the cron route and
+  vercel.json.
+- Sheet 03: fourteen gates. CAP is now ROOM (the run's size shared by your mix: 7·12·5 at the default) and FILL follows it (a short
+  part's room goes to Sources, then Random, each within its points plus 10). The table gives each mix's caps and room.
+- Sheet 04: three runs a day re-price the month (writer 90 × about 0.03, audit 2.40, dates 0.40: 5.50 of the 10, 55%); the receipt
+  prints what December has spent (0.27 by 8 Dec); DATES joins the gates before a call; the 7 Dec credit alarm is down (the writer
+  is back) and the clock's is up.
+- Notes: a seventh, on who starts the runs. ([#462](https://github.com/onexmac/ad/pull/462))
+
 ## 0.1.3 · 2026-12-07 12:10
 
 **Claude:** Pieces now remember the way in: push one off the top of the screen and it plays its entrance backwards, just a little, like tape rewinding under your thumb. Scroll back and it springs home.

@@ -33,6 +33,7 @@ import { beginVisit, endVisit } from "@/lib/updatr/telemetry";
 import { TelemetryReadout } from "./Telemetry";
 import { Editions, EditionsReadout } from "./Editions";
 import { Changes } from "./Changes";
+import { NEW_VERSION, NewVersion } from "./NewVersion";
 import { Watching } from "./Watching";
 import { Arrow } from "./Arrow";
 import { GROW_SPRING, Grow } from "./Grow";
@@ -1440,6 +1441,9 @@ export function MagazineScreen({
             <button type="button" onClick={() => setMore((m) => !m)} className="mono mt-3 self-start text-ink-soft">
               Bench · More posters {more ? "on" : "off"}
             </button>
+            <button type="button" onClick={() => window.dispatchEvent(new Event(NEW_VERSION))} className="mono mt-3 self-start text-ink-soft">
+              Bench · New version
+            </button>
             <TelemetryReadout lookup={(id) => everything.find((i) => i.id === id)} />
           </>
         ) : null}
@@ -1626,6 +1630,8 @@ export function MagazineScreen({
         ) : null}
 
         {showVersion ? <Changes open={log} onClose={closeLog} version={version} /> : null}
+        {/* A newer version live: the screen fades into black and a key reloads (eva01's bench raises it). */}
+        <NewVersion version={version} />
       </FrameScope>
     </LayoutGroup>
   );

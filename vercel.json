@@ -1,4 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "ignoreCommand": "bash scripts/vercel-ignore.sh"
+  "ignoreCommand": "bash scripts/vercel-ignore.sh",
+  "crons": [
+    { "path": "/kit/updatr/cron/morning", "schedule": "35 11 * * *" },
+    { "path": "/kit/updatr/cron/refresh", "schedule": "35 18 * * *" },
+    { "path": "/kit/updatr/cron/full", "schedule": "35 0 * * *" },
+    { "path": "/kit/updatr/cron/collect", "schedule": "41 */4 * * *" }
+  ]
 }

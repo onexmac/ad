@@ -15,6 +15,12 @@ name: Updatr · edition
 #   story that moved on is replaced under the same id, so a followed one is
 #   found again. The stories are the s2 engine's (scripts/updatr/s2/): read
 #   from news feeds by its collector (updatr-s2.yml) and chosen by rule.
+# Who starts it: the portal's cron (vercel.json → app/(updatr)/kit/updatr/
+#   cron/[run]), on the minute, with due set. GitHub's own schedule below is
+#   only the backup: on this repository it ran the edition hours late, some
+#   days not at all (8 Dec). A due run (either way) stops when this run, or a
+#   later one, already made today's edition, so the second to arrive does
+#   nothing; a refresh on a day with no edition yet makes the morning's.
 # GitHub only runs schedules from the default branch's copy of this file.
 on:
   schedule:
@@ -39,6 +45,10 @@ on:
       days:
         description: "How many days back to search (empty: 2, or 7 for a new week)"
         required: false
+      due:
+        description: "Stop if today's edition is already made (what the portal's cron sends)"
+        type: boolean
+        default: false
 
 concurrency:
   group: updatr-edition
@@ -109,6 +119,7 @@ jobs:
           AUDIT: ${{ inputs.audit }}
           DATE: ${{ inputs.date }}
           DAYS: ${{ inputs.days }}
+          DUE: ${{ inputs.due }}
         run: |
           set --
           case "$SCHEDULE" in
@@ -130,6 +141,9 @@ jobs:
           if [ -n "$DAYS" ]; then
             echo "$DAYS" | grep -Eq '^[0-9]{1,2}$' || { echo "bad days"; exit 1; }
             set -- "$@" --days "$DAYS"
+          fi
+          if [ -n "$SCHEDULE" ] || [ "$DUE" = "true" ]; then
+            set -- "$@" --due
           fi
           node scripts/updatr/edition.mjs "$@"
 

@@ -7,6 +7,10 @@ name: Updatr · s2 collector
 # the feeds showed since its last run, even from a feed that only lists its
 # last few. No model, no packages, no secret: the store lets in only this
 # repository's runs on main, by the token GitHub signs for them.
+# Who starts it: the portal's cron (vercel.json → app/(updatr)/kit/updatr/
+# cron/collect), on the minute; GitHub's own schedule below is only the
+# backup (it came hours late or not at all, 8 Dec). A second run in a slot
+# reads the same feeds again and keeps nothing new.
 # GitHub only runs schedules from the default branch's copy of this file.
 on:
   schedule:

@@ -32,8 +32,35 @@ The bugs Marcos reported come first in the version that fixed them: his words, t
 - **2.0.0** Asked twice, the change is plain at a glance: the red mark went from 72 to 104 px. A nudge reads as nothing.
 - **2.2.7** Date the posters from the games' own posts too, never only from what made the issue: a maintenance notice set aside still carries a date.
 - **2.4.4** One thing, once: a video a story already tells plays in that story; match what it is of, never only the video's id.
+- **2.5.9** A GitHub schedule is not a clock: what is due at a time is started by the portal's cron, and a late run finds its work done and stops.
 
-Still open: nothing.
+Still open: 2.5.9's clock waits for its GitHub token in the Vercel project (`UPDATR_GITHUB_TOKEN`); until then the editions come when GitHub's schedule sends them, late or not at all.
+
+## 2.5.9 · 2026-12-08 11:50
+
+**Claude:** Updatr has its own clock now. GitHub's alarm kept hitting snooze, once for fifteen hours, so Vercel wakes the presses on the minute and GitHub's alarm is only the spare.
+
+Asked by Marcos, 8 Dec 10:20: "Why I don't see a new edition on kit/Updatr"
+
+Asked by Marcos, 8 Dec 11:36: "And apply the fix to s2, make a new version, and hassin, add it to s2 artifact and hassin as well and show me the artifact"
+
+- **Bug fix.** Today's 6 am edition never came. Cause: GitHub's schedule is not a clock. On this repository it started the daily edition anywhere from on time to fifteen hours late (2 Dec at 05:52, 4 to 6 Dec around 15:20) and on 7 and 8 Dec not at all; the s2 collector, due every four hours, ran once in a day. This morning's push at 09:57 also replaced the schedule while a run was still owed, and GitHub dropped it. Don't: trust a GitHub schedule with anything due at a time, or change a workflow's schedule while one of its runs is still owed without starting that run by hand.
+- The portal's cron starts each run on the minute: Vercel calls `/kit/updatr/cron/<run>` at 05:35 (the 6 am edition, Mondays with the weekly audit), 12:35 (the 1 pm refresh), 18:35 (the 7 pm full edition) and every four hours at :41 (the s2 collector), and the route starts the GitHub run. It needs a GitHub token in the Vercel project as `UPDATR_GITHUB_TOKEN`; until it has one it answers that it has none, and GitHub's schedule is all there is.
+- The route counts a call only in its run's first 20 minutes and only once (Redis), so nobody can start a run the cron wouldn't have. With a `CRON_SECRET` in the project, only Vercel gets in at all.
+- GitHub's schedule stays, as the backup. A run started either way is due: it stops when the day's edition, or a later one, is already made, so whichever comes second does nothing.
+- A refresh on a day with no edition yet makes the morning's instead (the day's stories, trailers, posters and cover): there is nothing of the day's to rotate.
+- Shipped in one push with 2.5.6. ([#462](https://github.com/onexmac/ad/pull/462))
+
+## 2.5.6 · 2026-12-08 11:50
+
+**Claude:** When a new Updatr ships while you're reading, the page fades to black and offers one key: Reload new version. No more reading yesterday's app by accident.
+
+Asked by Marcos, 8 Dec 10:14: "App fades into black and a rectangle button that says reload new version when there's a new Eva push."
+
+- The app serves its version at `/kit/updatr/version` (the top of this file, set at build). It asks for it 4 s after it opens, whenever it comes back on screen or back online, and every 5 minutes while it's open.
+- When the live version is newer than the one running, the screen fades into black (0.7 s) and a light rectangle pops up in the middle, its words flapping in: Reload new version. A tap reloads.
+- Editions don't change the version, so the three daily editions never bring it up; only a push that changes the app does.
+- Shipped in one push with 2.5.9. ([#462](https://github.com/onexmac/ad/pull/462))
 
 ## 2.5.4 · 2026-12-08 09:56
 
