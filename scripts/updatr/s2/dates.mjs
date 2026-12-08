@@ -72,20 +72,55 @@ function lastObject(text) {
 const DAY = /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?(\.\d+)?Z)?$/;
 const str = (v, max = 80) => (typeof v === "string" && v.trim() ? v.replace(/\s+/g, " ").trim().slice(0, max) : null);
 
+const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+const ON_DAY = /\b(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})(?:st|nd|rd|th)?\b(?:,?\s*(\d{4}))?/i;
+
+/**
+ * An estimate's window as the poster shows it: no source in brackets (the
+ * W50 poster read "Around January 22, 2027 (Game8", cut at 30), cut at a word.
+ */
+function windowOf(v) {
+  const w = str(typeof v === "string" ? v.replace(/\s*\([^)]*\)?/g, "") : v, 80);
+  if (!w || w.length <= 24) return w;
+  // Too long to show: the part that names the month ("first half of February"), else cut at a word.
+  const m = /\b(?:(?:early|mid|late|end of|start of|first half of|second half of)[\s-]*)?(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b/i.exec(w);
+  if (m && m[0].length <= 24) return m[0][0].toUpperCase() + m[0].slice(1);
+  return w.slice(0, 25).replace(/\s+\S*$/, "");
+}
+
+/** A window that names a day ("Around January 22, 2027") as that day, YYYY-MM-DD; the next one on or after `date` when it has no year. */
+function dayOf(window, date) {
+  const m = window && ON_DAY.exec(window);
+  if (!m) return null;
+  const month = MONTHS.indexOf(m[1].slice(0, 3).toLowerCase()) + 1;
+  const day = Number(m[2]);
+  if (!month || day < 1 || day > 31) return null;
+  const [y, rm, rd] = date.split("-").map(Number);
+  // No year: the next such day, but a day earlier this month has passed, not next year's.
+  if (!m[3] && month === rm && day < rd) return null;
+  const year = m[3] ? Number(m[3]) : month < rm ? y + 1 : y;
+  const at = `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+  return Number.isNaN(Date.parse(at)) ? null : at;
+}
+
 /** The model's answer as a poster (NextModel), or null when it is not one. */
-function posterOf(raw, franchise) {
+function posterOf(raw, franchise, date) {
   if (!raw || typeof raw !== "object") return null;
   const label = str(raw.label, 40);
-  const state = ["dated", "expected", "tba"].includes(raw.state) ? raw.state : null;
+  let state = ["dated", "expected", "tba"].includes(raw.state) ? raw.state : null;
   if (!label || !state) return null;
-  const at = typeof raw.at === "string" && DAY.test(raw.at) ? raw.at : null;
+  let at = typeof raw.at === "string" && DAY.test(raw.at) ? raw.at : null;
+  let window = at ? null : windowOf(raw.window);
+  // A window that names its day is that day: the poster shows it, marked as an estimate unless the studio gave it.
+  const day = !at && state !== "tba" ? dayOf(window, date) : null;
+  if (day) [at, window, state] = [day, null, state === "dated" ? "dated" : "expected"];
   return {
     franchise,
     label,
     name: str(raw.name, 60),
     state: state === "dated" && !at ? "tba" : state,
     at,
-    window: at ? null : str(raw.window, 30),
+    window,
     now: str(raw.now, 22),
     source: str(raw.source, 40) ?? "Updatr tracker",
     url: typeof raw.url === "string" && /^https?:\/\//.test(raw.url) ? raw.url : null,
@@ -171,7 +206,7 @@ export async function datePosters({ entries, posters, fresh = [], date, store, c
       const { raw, used } = await ask(client, date, game, story, old);
       const cost = used.reduce((sum, m) => sum + costOf(m.model ?? MODEL, m.usage), 0);
       spent = await store.charge(cost, "dates").catch(() => spent + cost);
-      const poster = posterOf(raw, franchise);
+      const poster = posterOf(raw, franchise, date);
       if (!poster) {
         log(`dates: ${franchise} asked, no answer to use; $${cost.toFixed(3)}`);
         continue;
