@@ -33,6 +33,15 @@ Still open:
 
 - **The cover's icon.** Marcos, 7 Dec 07:54, on the cover: "I have no idea what are you making bigger l. But this is what I mean." 1.6.7 made the red mark bigger; which icon he means is not yet named (his note sits on the cover's clip, which covers the whole page).
 
+## 1.9.9 · 2026-12-07 20:58
+
+**Claude:** The first poster s2 dated came back with its homework footnoted: "Around January 22, 2027 (Game8", bracket and all. Footnotes now stay in the margin.
+
+- Found in the first run of 1.9.8: Zenless Zone Zero's 3.5 poster read "Around January 22, 2027 (Game8". The query gave its estimate as a window with its source in brackets, and the window was cut at 30 characters.
+- Now (`scripts/updatr/s2/dates.mjs`): brackets come out of a window; a window that names its day ("Around January 22, 2027", "Feb 4") becomes that day, so the poster shows JAN 22 marked as an estimate (dated when the studio gave it); a window too long to show keeps the part that names the month ("First half of February"), else is cut at a word.
+- This week's Zenless poster is corrected by hand to the same: Version 3.5, expected 22 January 2027 (Game8).
+- Don't: cut a string the poster shows at a character count without cleaning it first.
+
 ## 1.9.8 · 2026-12-07 20:47
 
 **Claude:** The posters learned to read a calendar. When a new season or version turns up, s2 pencils in its date; when the news won't say, a small Sonnet goes and asks around (three searches, tops).
