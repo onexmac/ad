@@ -400,6 +400,7 @@ export function MagazineScreen({
       buildIssue(items, franchises, posters.map((p) => p.image).filter(Boolean) as string[], ed.suggestions.filter(isReel), ed.cover?.item, {
         share: 1 - parts.watched / 100,
         benched,
+        full: ed.run === "full",
       }),
     [items, franchises, posters, ed, parts, benched],
   );

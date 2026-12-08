@@ -24,6 +24,8 @@ export type Edition = {
   next: NextUp[];
   /** The cover's clip and the entry it is of, when the week has one. */
   cover?: Cover;
+  /** Which of the day's editions wrote it last: the 7 pm full one runs to more pages a section. */
+  run?: "morning" | "refresh" | "full";
 };
 
 /** What the live issue shows: not what the refresh rotated out. */
@@ -39,7 +41,7 @@ const NAMES = namesOf(franchiseList);
 const asEdition = (raw: unknown): Edition => {
   const r = raw as Edition;
   const [items, suggestions] = fold([live(r.items), live(r.suggestions)], NAMES) as [Item[], Item[]];
-  return { year: r.year, week: r.week, date: r.date, updatedAt: r.updatedAt, items, suggestions, next: r.next ?? [], ...(r.cover ? { cover: r.cover } : {}) };
+  return { year: r.year, week: r.week, date: r.date, updatedAt: r.updatedAt, items, suggestions, next: r.next ?? [], ...(r.cover ? { cover: r.cover } : {}), ...(r.run ? { run: r.run } : {}) };
 };
 
 export const editions: Edition[] = rawEditions.map(asEdition);

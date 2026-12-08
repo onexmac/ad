@@ -30,6 +30,7 @@ import { PREVIEW } from "@/lib/updatr/lab";
 import { lockScroll } from "@/lib/updatr/scroller";
 import { harmonics } from "@/lib/harmonics";
 import { videoClock } from "@/lib/updatr/telemetry";
+import { siteOf } from "@/lib/updatr/sites";
 import { FRAME_R, useFrame } from "./Frame";
 import { Arrow } from "./Arrow";
 import { Bookmark } from "./Bookmark";
@@ -1072,17 +1073,44 @@ function SourceLink({ item }: { item: Item }) {
     return <p className="mono mt-10 border-t border-rule pt-4 text-ink-soft">Sample entry — no source yet</p>;
   }
   if (!item.url) return null;
+  // The same story's other pages, one box each, by their site's name (Marcos,
+  // 8 Dec: "When a story has dupes you can have at the bottom a boxed button
+  // link with the source (on the open article, not on main)").
+  const others = [...new Map((item.also ?? []).filter((u) => u !== item.url).map((u) => [siteOf(u), u])).entries()].filter(([site]) => site !== item.source);
   return (
-    <motion.a
-      href={item.url}
-      target="_blank"
-      rel="noreferrer"
-      whileTap={{ scale: 0.98 }}
-      transition={springs.popping}
-      className="mt-10 flex items-center justify-between border-y border-rule py-4 text-[17px] font-medium"
-    >
-      <span>{item.reel ? "Watch on YouTube" : `Read at ${item.source}`}</span>
-      <Arrow dir="out" />
-    </motion.a>
+    <>
+      <motion.a
+        href={item.url}
+        target="_blank"
+        rel="noreferrer"
+        whileTap={{ scale: 0.98 }}
+        transition={springs.popping}
+        className="mt-10 flex items-center justify-between border-y border-rule py-4 text-[17px] font-medium"
+      >
+        <span>{item.reel ? "Watch on YouTube" : `Read at ${item.source}`}</span>
+        <Arrow dir="out" />
+      </motion.a>
+      {others.length ? (
+        <div className="mt-5">
+          <p className="mono text-ink-soft">Also told by</p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {others.map(([site, url]) => (
+              <motion.a
+                key={url}
+                href={url}
+                target="_blank"
+                rel="noreferrer"
+                whileTap={{ scale: 0.96 }}
+                transition={springs.popping}
+                className="flex items-center gap-3 border border-rule px-4 py-3 text-[15px] font-medium"
+              >
+                <span>{site}</span>
+                <Arrow dir="out" />
+              </motion.a>
+            ))}
+          </div>
+        </div>
+      ) : null}
+    </>
   );
 }

@@ -50,6 +50,8 @@ export type Item = {
   url?: string;
   image?: string;
   /** Its trailer, showcase or Short: played in the article, in the picture's place. */
+  /** The same story's other pages (other outlets', videos it tells): the open article lists them under its own source. */
+  also?: string[];
   video?: Video;
   /** True for placeholder entries invented for the prototype. */
   mock?: boolean;

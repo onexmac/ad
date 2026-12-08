@@ -114,6 +114,14 @@ export const Stored = z.object({
   genre: z.string().optional(),
   source: z.string(),
   url: z.string().optional(),
+  /**
+   * The same story's other pages: other outlets' (s2's twins, the audit's
+   * pages) and the videos a story tells but doesn't play (lib/updatr/tells.mjs).
+   * The open article lists them under its own source (Marcos, 8 Dec: "When a
+   * story has dupes you can have at the bottom a boxed button link with the
+   * source (on the open article, not on main)").
+   */
+  also: z.array(z.string()).optional(),
   image: z.string().optional(),
   /** Checked against YouTube (scripts/updatr/video.mjs). */
   video: z
@@ -154,6 +162,8 @@ export const Edition = z.object({
   cover: StoredCover.optional(),
   /** Which of the day's editions the file is now (edition.mjs, EDITIONS): the 7 pm full one is what the archive keeps. */
   run: z.enum(["morning", "refresh", "full"]).optional(),
+  /** The stories this week's editions have led with, so each edition leads with another (scripts/updatr/cover.mjs). */
+  led: z.array(z.string()).optional(),
 });
 
 const slug = (s) =>
@@ -170,7 +180,7 @@ export function store(e) {
   const out = { ...e };
   for (const k of ["when", "url", "image", "video", "genre"]) if (out[k] == null) delete out[k];
   if (!out.tags?.length) delete out.tags;
-  // Kept for the picture search, then left out of the file (Stored has no such field).
+  // The picture search reads them first; the open article lists them (Stored.also).
   if (!out.also?.length) delete out.also;
   return out;
 }

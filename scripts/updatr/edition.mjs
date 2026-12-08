@@ -53,9 +53,9 @@ import { fileURLToPath } from "node:url";
 import { Brief, Edition, FRANCHISES, store, tidy } from "./schema.mjs";
 import { shareImage } from "../noticss/shots.mjs";
 import { checkVideo, parseYouTube } from "./video.mjs";
-import { CHANNELS, TRAILERS, channelShorts, channelTrailers, isReel, isShort, readUploads } from "./channels.mjs";
+import { CHANNELS, REVEALS, SHORTS, TRAILERS, channelShorts, channelTrailers, isReel, isShort, readUploads } from "./channels.mjs";
 import { readerTaste } from "./reader.mjs";
-import { hasCover, makeCover, pruneCovers } from "./cover.mjs";
+import { coverNames, hasCover, makeCover, pruneCovers } from "./cover.mjs";
 import { RULES, s2Brief } from "./s2/index.mjs";
 import { capOf, costOf, openStore } from "./s2/store.mjs";
 import { isScreen, sameFilm, screenTrailers } from "./s2/screen.mjs";
@@ -117,8 +117,8 @@ ${list.map((e, i) => `import e${i} from "./${e.file}";`).join("\n")}
 export const rawEditions = [${list.map((_, i) => `e${i}`).join(", ")}];
 `;
   await fs.writeFile(path.join(DATA, "index.ts"), body);
-  // A cover's clip goes when its edition does.
-  pruneCovers(new Set(list.map((e) => e.file.replace(/\.json$/, ""))));
+  // A cover's clip goes when no edition the app carries shows it.
+  pruneCovers(new Set(list.flatMap((e) => coverNames(e.raw))));
   if (list[0]) {
     await fs.mkdir(path.dirname(LATEST), { recursive: true });
     await fs.writeFile(LATEST, JSON.stringify(list[0].raw) + "\n");
@@ -308,6 +308,13 @@ async function main() {
   const run = arg("edition") || "morning";
   if (!EDITIONS.includes(run)) throw new Error(`--edition: one of ${EDITIONS.join(", ")}`);
   const refresh = run === "refresh";
+  // The full edition's sections run to half as many pages again (FULL in
+  // lib/updatr/issue.ts), so it keeps as many more stories, trailers (pages of
+  // five) and Shorts (pages of four) to fill them; the next morning's run is
+  // back to a morning's.
+  const full = run === "full";
+  const pages = (n, page = 1) => (full ? Math.ceil((n / page) * FULL) * page : n);
+  const most = { pool: pages(POOL), random: pages(RANDOM_POOL), trailers: pages(TRAILERS, 5), shorts: pages(SHORTS, 4), reveals: pages(REVEALS) };
   const date = arg("date") || crToday();
   const { year, week } = isoWeek(date);
   const file = fileOf(year, week);
@@ -368,7 +375,7 @@ async function main() {
     } else {
       audit = flag("audit") ? await runAudit({ date, label, days, known, bare, taste }) : null;
       audited = !!audit;
-      s2 = await s2Brief({ date, days, current, previous, taste, extraSeen: audit?.items ?? [], scale: run === "full" ? FULL : 1 });
+      s2 = await s2Brief({ date, days, current, previous, taste, extraSeen: audit?.items ?? [], scale: full ? FULL : 1 });
     }
     brief = Brief.parse(audit ? { ...s2.brief, items: [...audit.items, ...s2.brief.items], pictures: audit.pictures, next: audit.next } : s2.brief);
   }
@@ -400,14 +407,14 @@ async function main() {
   // Random's, from any top source on the reader's topics (lib/updatr/mix.ts);
   // and, counted apart, the channels' trailers.
   const pool = current?.suggestions ?? [];
-  const stories = mark(withPages(merge(pool.filter((e) => !isReel(e) && !e.random), withOld(clean.suggestions).map(store), POOL).filter((e) => !itemIds.has(e.id))));
+  const stories = mark(withPages(merge(pool.filter((e) => !isReel(e) && !e.random), withOld(clean.suggestions).map(store), most.pool).filter((e) => !itemIds.has(e.id))));
   const storyIds = new Set(stories.map((e) => e.id));
   const randoms = mark(
     withPages(
       merge(
         pool.filter((e) => e.random),
         withOld(clean.random).map(store),
-        RANDOM_POOL,
+        most.random,
       ).filter((e) => !itemIds.has(e.id) && !storyIds.has(e.id)),
     ),
   );
@@ -446,15 +453,15 @@ async function main() {
       // screen's take their places first, and the channels share the rest in
       // their turns (channelTrailers), not the newest first.
       const uploads = await readUploads({ stored: s2?.uploads ?? [] });
-      reels = await channelTrailers({ date, days, kept, stories: [...shown, ...screen], uploads, limit: Math.max(0, TRAILERS - screen.length) });
-      shorts = await channelShorts({ date, days, kept: keptShorts, taken: [...shown, ...screen, ...reels], uploads });
+      reels = await channelTrailers({ date, days, kept, stories: [...shown, ...screen], uploads, limit: Math.max(0, most.trailers - screen.length) });
+      shorts = await channelShorts({ date, days, kept: keptShorts, taken: [...shown, ...screen, ...reels], uploads, limit: most.shorts, reveals: most.reveals });
     } catch (err) {
       console.warn(`channels: skipped (${err instanceof Error ? err.message : err})`);
     }
   }
   // A film's trailer a games channel also carries is the screen's, shown once.
   reels = reels.filter((g) => !screen.some((f) => f.video?.id === g.video?.id || sameFilm(f.title, g.title)));
-  reels = [...screen, ...reels.slice(0, Math.max(0, TRAILERS - screen.length))].sort((a, b) => (b.date ?? "").localeCompare(a.date ?? "") || a.id.localeCompare(b.id));
+  reels = [...screen, ...reels.slice(0, Math.max(0, most.trailers - screen.length))].sort((a, b) => (b.date ?? "").localeCompare(a.date ?? "") || a.id.localeCompare(b.id));
   // One thing, once (lib/updatr/tells.mjs): a trailer or Short a story of the
   // issue tells is that story's (its video, when it has none), not a plate of
   // its own. Stories never go, so `told` keeps its length. Next run, the story
@@ -485,12 +492,23 @@ async function main() {
     ...(current?.cover ? { cover: current.cover } : {}),
     run,
   });
-  // The cover's clip: an issue keeps the one it has; a new issue gets its own.
-  // Never worth failing the run for: without one the app shows the cover story's picture.
-  if (!flag("no-cover") && !refresh) {
+  // Each edition its own cover (Marcos, 8 Dec: "Each edition has a different
+  // cover right?"): the morning's and the full one's are new, led by a story
+  // no earlier edition of the week led with, another game's when there is
+  // one; the refresh's is new only when the reader saw the cover story (it
+  // rotated out with the rest). Never worth failing the run for: without one
+  // the app shows the cover story's picture.
+  const led = [...new Set([...(current?.led ?? []), ...(current?.cover ? [current.cover.item] : [])])];
+  if (led.length) edition.led = led;
+  const coverSeen = refresh && !!current?.cover && rotated.has(current.cover.item);
+  if (!flag("no-cover") && (!refresh || coverSeen)) {
     try {
-      const cover = await makeCover(edition, FRANCHISES);
-      if (cover) edition.cover = cover;
+      const last = current?.cover && (current.items ?? []).find((i) => i.id === current.cover.item);
+      const cover = await makeCover(edition, FRANCHISES, { force: true, avoid: led, not: last?.franchise ?? null });
+      if (cover) {
+        edition.cover = cover;
+        edition.led = [...new Set([...led, cover.item])];
+      }
     } catch (err) {
       console.warn(`cover: skipped (${err instanceof Error ? err.message : err})`);
     }

@@ -61,7 +61,7 @@ export const ALL_CHANNELS = [...CHANNELS, ...GAME_CHANNELS];
 export const TRAILERS = 15;
 /** How many Shorts a week keeps, two pages of four (MAX_SHORTS, lib/updatr/issue.ts), and how many reveals besides (the Wardrobe's). */
 export const SHORTS = 8;
-const REVEALS = 6;
+export const REVEALS = 6;
 /**
  * A trailer on one channel only is carried once this many have watched it; one
  * on several always is. A smaller channel has a bar of its own (`bar` in
@@ -516,9 +516,10 @@ const shortTitle = (title) =>
  * Short of a trailer its own channel put up too. Each channel takes its turn,
  * its most watched first, so one loud channel doesn't fill the page: SHORTS
  * at most, and REVEALS reveals besides (an outfit, a set, a collab: the
- * Wardrobe's). Once in the week a Short stays.
+ * Wardrobe's), or the `limit` and `reveals` a run asks for (the full
+ * edition's are larger). Once in the week a Short stays.
  */
-export async function channelShorts({ date, days, kept = [], taken = [], read = readFeed, check = checkVideo, log = console.log, uploads: given }) {
+export async function channelShorts({ date, days, kept = [], taken = [], read = readFeed, check = checkVideo, log = console.log, uploads: given, limit = SHORTS, reveals = REVEALS }) {
   const end = Date.parse(`${date}T23:59:59-06:00`);
   const start = Date.parse(`${date}T00:00:00-06:00`) - days * 24 * HOUR;
   const { uploads: all } = given ?? (await readUploads({ read, log }));
@@ -543,7 +544,7 @@ export async function channelShorts({ date, days, kept = [], taken = [], read = 
   const ids = new Set([...taken, ...kept].map((e) => e.id));
   for (const u of order) {
     const dress = dressOf(u.title);
-    if (count(!!dress) >= (dress ? REVEALS : SHORTS)) continue;
+    if (count(!!dress) >= (dress ? reveals : limit)) continue;
     const video = await check(`https://www.youtube.com/shorts/${u.vid}`);
     if (!video || video.kind !== "short") continue;
     const title = shortTitle(u.title);

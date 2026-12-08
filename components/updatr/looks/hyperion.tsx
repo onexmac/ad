@@ -1830,9 +1830,9 @@ export function hyperionPages(ctx: Ctx): Spec[] {
   const rest = issue.coming.filter((i) => i.id !== next?.id);
   const coming = [...rest.filter((i) => daysFrom(i.when!) > 0), ...rest.filter((i) => daysFrom(i.when!) <= 0)];
   // Under the count there is room for four rows, or five when that is all of them (no page for one row);
-  // the rest go to the calendar, two pages at most, shared evenly so neither is left half empty.
+  // the rest go to the calendar, two pages at most (three in the full edition), shared evenly so neither is left half empty.
   const firstRows = coming.slice(0, lead ? (coming.length === 5 ? 5 : 4) : 6);
-  const after = coming.slice(firstRows.length, firstRows.length + 14);
+  const after = coming.slice(firstRows.length, firstRows.length + (issue.full ? 21 : 14));
   const calendar = after.length ? chunk(after, Math.ceil(after.length / Math.ceil(after.length / 7))) : [];
 
   // A date shows its picture only when no page has shown it: the issue never
