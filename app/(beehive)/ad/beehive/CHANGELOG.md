@@ -20,7 +20,7 @@ Open: none.
 Asked by Marcos, 7 Dec: "Tapping the drawer should only open the drawer."
 
 - A tap on the drawer (DR·AD03), or on one of its plate's four screws, slides the drawer out 146 mm (two thirds of the tray) with its screws, or back in, in 0.7 s, easing out both ways. The machine doesn't explode or assemble. It works assembled or exploded, and the drawer's label follows it.
-- A tap anywhere else on the machine, or on the round key, still explodes or assembles it. (PR below)
+- A tap anywhere else on the machine, or on the round key, still explodes or assembles it. ([#449](https://github.com/onexmac/ad/pull/449))
 
 ## 0.1.8 · 2026-12-07 18:22
 
