@@ -3,7 +3,7 @@
   "year": 2026,
   "week": 50,
   "date": "2026-12-07",
-  "updatedAt": "2026-12-08T02:08:31.929Z",
+  "updatedAt": "2026-12-08T02:51:52.959Z",
   "isSample": false,
   "items": [
     {
@@ -89,6 +89,38 @@
     }
   ],
   "suggestions": [
+    {
+      "id": "rdr-invincible-vs-get-an-exclusive-behind-th",
+      "franchise": "radar",
+      "kind": "character",
+      "status": "upcoming",
+      "importance": 3,
+      "title": "Agent Spider joins Invincible VS in Season 3",
+      "dek": "Season 3 lands December 8 with Agent Spider, a web-slinging fighter, plus new content and challenges.",
+      "body": [
+        "Invincible VS Season 3 arrives on December 8. It brings new content and challenges, and its headline addition is a new playable fighter, Agent Spider.",
+        "Agent Spider is an interdimensional superhero who first met Invincible while fighting Angstrom Levy. His style is built around web-slinging mobility, wall-crawling, gadgets and tricky setups.",
+        "Xbox Wire has published a gameplay deep dive with developer insight into how his movement and mechanics were made. Watch it before launch to see if his setup-heavy style suits you."
+      ],
+      "date": "2026-12-04",
+      "when": "2026-12-08",
+      "tags": [
+        "invincible vs",
+        "season 3",
+        "fighting"
+      ],
+      "genre": "Fighting",
+      "source": "Xbox Wire",
+      "url": "https://news.xbox.com/en-us/2026/12/04/invincible-vs-agent-spider",
+      "image": "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/2656170_20261130085651_1-41b34408deeb7859108f-1024x576.jpg",
+      "video": {
+        "id": "mUj_5SsmBMc",
+        "kind": "video",
+        "title": "Tricky & Sticky | Agent Spider Deep Dive - Invincible VS",
+        "by": "XBOX",
+        "thumb": "https://i.ytimg.com/vi/mUj_5SsmBMc/maxresdefault.jpg"
+      }
+    },
     {
       "id": "rdr-ananta-launches-on-ps5-january-15-2027-n",
       "franchise": "radar",
@@ -365,6 +397,57 @@
       "image": "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/2026_EOY_XboxWire_Hero_1920x1080-34deeacf9f45bf85a69e.jpg"
     },
     {
+      "id": "rdr-kitaria-fables-2-launches-april-22-2027",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Kitaria Fables 2 set for April 2027 launch",
+      "dek": "The cozy action RPG sequel hits PS5, Xbox Series, Switch 2 and PC on April 22, 2027.",
+      "body": [
+        "Kitaria Fables 2 will launch on April 22, 2027 for PlayStation 5, Xbox Series, Switch 2 and PC via Steam. PQube publishes, with Secret Level Studios and Twin Hearts developing.",
+        "The story takes place after the first game and follows two new heroes: Royal Army Pathfinder Alice Skylar and local guide Dusty Tuftkin. They explore the new Arkadera Peninsula region.",
+        "Each character develops unique combat skills. Players gather materials, forge items and tend a growing farm, alone or with friends through online or couch co-op."
+      ],
+      "date": "2026-12-05",
+      "when": "2027-04-22",
+      "tags": [
+        "kitaria fables 2",
+        "rpg",
+        "release date"
+      ],
+      "genre": "Action RPG",
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/kitaria-fables-2-launches-april-22-2027",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Kitaria-2-Date_12-05-26.jpg",
+      "random": true
+    },
+    {
+      "id": "rdr-doom-breaker-roguelike-action-game-annou",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 1,
+      "title": "Doom Breaker roguelike adapts popular webtoon",
+      "dek": "Offbeat's action roguelike based on the Doom Breaker webtoon is coming to PS5, Xbox Series, Switch 2 and PC.",
+      "body": [
+        "Seoul-based developer Offbeat has announced Doom Breaker, an action roguelike based on BLUE-DEEP's webtoon of the same name, published on NAVER WEBTOON. It is planned for PS5, Xbox Series, Switch 2 and PC via Steam.",
+        "You play Zephyr, who saw the world end and was sent back to the past to defy the ending written by the gods. Dungeons change each run, and players claim new powers along the way.",
+        "No release date has been announced. An announcement trailer and first screenshots are available."
+      ],
+      "date": "2026-12-04",
+      "tags": [
+        "doom breaker",
+        "roguelike",
+        "announcement"
+      ],
+      "genre": "Roguelike",
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/doom-breaker-roguelike-action-game-announced-for-ps5-xbox-series-switch-2-and-pc",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Doom-Breaker-Game_12-04-26.jpg",
+      "random": true
+    },
+    {
       "id": "rdr-inazuma-eleven-victory-road-content-pack",
       "franchise": "radar",
       "kind": "game",
@@ -473,36 +556,6 @@
       "reel": true
     },
     {
-      "id": "trl-hell-let-loose-vietnam-update-2-0-launch",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "out",
-      "importance": 2,
-      "title": "Hell Let Loose: Vietnam – Update 2.0 Launch Trailer",
-      "dek": "Trailer from GameTrailers' channel; the same one is on IGN.",
-      "body": [
-        "Watch the latest Hell Let Loose: Vietnam trailer to see what to expect from Update 2.0, which brings the Khe Sanh map, featuring dynamic monsoon weather and interactive foliage.",
-        "Update 2.0 for Hell Let Loose: Vietnam is available now on PC (Steam and Epic Games Store), PlayStation 5 (PS5), and Xbox Series X/S.",
-        "That is GameTrailers' own description of the video. The same trailer is on IGN too; one upload is shown, and the channels take turns."
-      ],
-      "date": "2026-12-07",
-      "tags": [
-        "trailer",
-        "launch"
-      ],
-      "source": "GameTrailers",
-      "url": "https://www.youtube.com/watch?v=nCXq42Y_euI",
-      "image": "https://i.ytimg.com/vi/nCXq42Y_euI/maxresdefault.jpg",
-      "video": {
-        "id": "nCXq42Y_euI",
-        "kind": "video",
-        "title": "Hell Let Loose: Vietnam - Official Update 2.0 Launch Trailer",
-        "by": "GameTrailers",
-        "thumb": "https://i.ytimg.com/vi/nCXq42Y_euI/maxresdefault.jpg"
-      },
-      "reel": true
-    },
-    {
       "id": "trl-marvel-tokon-fighting-souls-latveria-news-re",
       "franchise": "radar",
       "kind": "game",
@@ -528,6 +581,35 @@
         "title": "Marvel Tokon: Fighting Souls - Official 'Latveria News Report' Trailer",
         "by": "GameTrailers",
         "thumb": "https://i.ytimg.com/vi/9L7yV3OU71c/maxresdefault.jpg"
+      },
+      "reel": true
+    },
+    {
+      "id": "trl-season-6-chasing-shadows-launch",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Overwatch – Season 6: Chasing Shadows Trailer",
+      "dek": "Trailer from Nintendo's channel; the same one is on Xbox, IGN, PlayStation and GameTrailers.",
+      "body": [
+        "A mysterious new chapter begins with the arrival of Overwatch's newest Damage Hero, Hudson. This streetwise detective can hold his own with ease using his Interrogator pistol, his Weatherproof umbrella, a handy dandy High Line grapple, and an Ultimate that makes enemies' plans go up in smoke. He’ll need all the help he can get with his next big case, leading us right into next year’s story arc.",
+        "Lend a helping hand around Midtown during Hudson’s Winter Wonderland Meta Event! Complete in-game challenges to earn Coupons and then trade them in at the Merry Market Bodega for some holiday-themed rewards.",
+        "That is Nintendo's own description of the video. The same trailer is on Xbox, IGN, PlayStation and GameTrailers too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-07",
+      "tags": [
+        "trailer"
+      ],
+      "source": "Nintendo",
+      "url": "https://www.youtube.com/watch?v=cPGWzqtETfc",
+      "image": "https://i.ytimg.com/vi/cPGWzqtETfc/maxresdefault.jpg",
+      "video": {
+        "id": "cPGWzqtETfc",
+        "kind": "video",
+        "title": "Overwatch – Season 6: Chasing Shadows Trailer – Nintendo Switch 2",
+        "by": "Nintendo of America",
+        "thumb": "https://i.ytimg.com/vi/cPGWzqtETfc/maxresdefault.jpg"
       },
       "reel": true
     },
@@ -650,35 +732,6 @@
       "reel": true
     },
     {
-      "id": "trl-where-winds-meet-michelle-yeoh-way-of-xia-te",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "out",
-      "importance": 2,
-      "title": "Where Winds Meet × Michelle Yeoh – The Way of \"Xia\" Teaser",
-      "dek": "Trailer from PlayStation's channel; the same one is on IGN and GameTrailers.",
-      "body": [
-        "What's the way of \"Xia\"? Choosing honor over gold, upholding the innocent, and standing together to defend one's homeland are all threads of the answer within Jianghu. Join Michelle Yeoh, WhereWinds Meet's Global Wuxia Legend, as she explores the spirit of \"Xia\". More to come. Stay tuned!",
-        "That is PlayStation's own description of the video. The same trailer is on IGN and GameTrailers too; one upload is shown, and the channels take turns."
-      ],
-      "date": "2026-12-07",
-      "tags": [
-        "trailer",
-        "teaser"
-      ],
-      "source": "PlayStation",
-      "url": "https://www.youtube.com/watch?v=iVRU8tVoqZs",
-      "image": "https://i.ytimg.com/vi/iVRU8tVoqZs/maxresdefault.jpg",
-      "video": {
-        "id": "iVRU8tVoqZs",
-        "kind": "video",
-        "title": "Where Winds Meet × Michelle Yeoh - The Way of \"Xia\" Teaser | PS5 Games",
-        "by": "PlayStation",
-        "thumb": "https://i.ytimg.com/vi/iVRU8tVoqZs/maxresdefault.jpg"
-      },
-      "reel": true
-    },
-    {
       "id": "trl-lord-mysteries-season",
       "franchise": "tv",
       "kind": "tv",
@@ -707,25 +760,59 @@
         "thumb": "https://i.ytimg.com/vi/pm0sk3Mx1a0/maxresdefault.jpg"
       },
       "reel": true
+    },
+    {
+      "id": "trl-spy-family-season",
+      "franchise": "tv",
+      "kind": "tv",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "SPY x FAMILY Season 4 – Teaser",
+      "dek": "Trailer from Crunchyroll's channel.",
+      "body": [
+        "ABOUT SPY X FAMILY: World peace is at stake and secret agent Twilight must undergo his most difficult mission yet—pretend to be a family man. Posing as a loving husband and father, he’ll infiltrate an elite school to get close to a high-profile politician. He has the perfect cover, except his wife’s a deadly assassin and neither knows each other’s identity. But someone does, his adopted daughter who’s a telepath!",
+        "ABOUT CRUNCHYROLL: Crunchyroll is the place to watch all your favorite anime! Stream new anime, full episodes, movies, OVAs, music, openings, endings, trailers and all the best moments in anime, subbed and dubbed!",
+        "That is Crunchyroll's own description of the video."
+      ],
+      "date": "2026-12-06",
+      "tags": [
+        "trailer",
+        "series"
+      ],
+      "source": "Crunchyroll",
+      "url": "https://www.youtube.com/watch?v=6ssyGUZNrEk",
+      "image": "https://i.ytimg.com/vi/6ssyGUZNrEk/maxresdefault.jpg",
+      "video": {
+        "id": "6ssyGUZNrEk",
+        "kind": "video",
+        "title": "SPY x FAMILY Season 4 | Official Teaser | Crunchyroll",
+        "by": "Crunchyroll",
+        "thumb": "https://i.ytimg.com/vi/6ssyGUZNrEk/maxresdefault.jpg"
+      },
+      "reel": true
     }
   ],
   "next": [
     {
       "franchise": "zzz",
       "label": "Version 3.5",
-      "name": "Cecilia and Hugie",
-      "state": "tba",
+      "name": "Cecilia and Hugie debut",
+      "state": "expected",
+      "window": "Around January 22, 2027 (Game8",
       "now": "3.4 is live",
-      "source": "Updatr tracker",
-      "image": "https://gamespace.com/wp-content/uploads/2026/11/Zenless-Zone-Zero-Announced-Two-New-Characters-Cecilia-Hugie.jpg"
+      "source": "Game8",
+      "url": "https://game8.co/games/Zenless-Zone-Zero/archives/435682",
+      "image": "https://gamespace.com/wp-content/uploads/2026/11/Zenless-Zone-Zero-Announced-Two-New-Characters-Cecilia-Hugie.jpg",
+      "asked": "zzz-version-3-4-the-finality-of-the-day-upda"
     },
     {
       "franchise": "cod",
-      "label": "Season 1 Reloaded",
+      "label": "Season 2",
       "state": "tba",
-      "now": "Not checked",
-      "source": "Updatr tracker",
-      "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/mw4/meta/MW4_LP_Meta.webp"
+      "now": "Season 1 Reloaded live",
+      "source": "callofduty.com",
+      "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/mw4/meta/MW4_LP_Meta.webp",
+      "asked": "cod-call-of-duty-modern-warfare-4-season-1-r"
     },
     {
       "franchise": "descendant",
@@ -737,11 +824,12 @@
     },
     {
       "franchise": "finals",
-      "label": "Anniversary content",
+      "label": "Season 13",
       "state": "tba",
-      "now": "Not checked",
-      "source": "Updatr tracker",
-      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2073850/library_600x900_2x.jpg"
+      "now": "12.6.0 is live",
+      "source": "store.steampowered.com",
+      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2073850/library_600x900_2x.jpg",
+      "asked": "tf-update-12-6-0"
     },
     {
       "franchise": "stellar",
