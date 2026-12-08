@@ -42,13 +42,23 @@ import { Updating, runUpdate } from "./Updating";
  * square turns red with the arrow until the reader updates from it
  * (components/updatr/BottomBar.tsx).
  *
- * A lab has no site to ask: eva01's bench raises it (`NEW_VERSION`).
+ * A lab has no site to ask: eva01's bench raises it (`NEW_VERSION`), and
+ * eva01 opens as if a new edition had landed while it was being read
+ * (`LAB_NEWS_MS` after it opens).
  */
 
 /** The bench's event: show the call as if a new edition had landed. */
 export const NEW_VERSION = "updatr:new-version";
 
 const CHECK_MS = 5 * 60 * 1000;
+/**
+ * eva01 has a new edition (Marcos, 8 Dec: "Can you put Eva01 to behave like
+ * if it had a new edition so I can see the ux?"): every time it opens, this
+ * long after (a lab has no loading screen to wait for), the news lands, as the
+ * site's check would bring it mid-read. Updated once, it has it; the colophon's bench key
+ * raises it again.
+ */
+const LAB_NEWS_MS = 4000;
 /** The black comes in this slowly (s). */
 const DARK_S = 2;
 /** Then the pieces, each out of a fade, growing, one after the other (s). */
@@ -135,6 +145,13 @@ export function NewVersion({ version, edition }: { version: string; edition?: St
     };
     window.addEventListener(NEW_VERSION, bench);
     return () => window.removeEventListener(NEW_VERSION, bench);
+  }, []);
+
+  // eva01 opens with a new edition out: the news lands a moment into the read.
+  useEffect(() => {
+    if (LAB !== "eva01") return;
+    const t = window.setTimeout(() => window.dispatchEvent(new Event(NEW_VERSION)), LAB_NEWS_MS);
+    return () => window.clearTimeout(t);
   }, []);
 
   return (
