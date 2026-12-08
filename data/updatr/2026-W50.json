@@ -3,7 +3,7 @@
   "year": 2026,
   "week": 50,
   "date": "2026-12-07",
-  "updatedAt": "2026-12-08T01:34:51.571Z",
+  "updatedAt": "2026-12-08T01:37:20.741Z",
   "isSample": false,
   "items": [
     {
@@ -331,6 +331,49 @@
       }
     },
     {
+      "id": "rdr-kitaria-fables-2-launches-april-22-2027",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Kitaria Fables 2 launches April 22, 2027",
+      "dek": "Action RPG sequel Kitaria Fables 2 [2 articles]\" href=\"https://www.gematsu.com/games/kitaria-fables-2\">Kitaria Fables 2 will launch for…",
+      "body": [
+        "Set after the events of 2021’s Kitaria Fables , the highly anticipated sequel follows two new heroes, the ambitious Royal Army “Pathfinder” Alice Skylar and plucky local guide Dusty Tuftkin, on an intrepid adventure across the mysterious new Arkadera Peninsula region. Players will develop unique combat skills for each character, gather precious materials, and forge powerful items, all while tending to their growing farm – either alone or together with friends via online-play or couch cooperative play."
+      ],
+      "date": "2026-12-05",
+      "when": "2027-04-22",
+      "tags": [
+        "action",
+        "release"
+      ],
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/kitaria-fables-2-launches-april-22-2027",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Kitaria-2-Date_12-05-26.jpg",
+      "random": true
+    },
+    {
+      "id": "rdr-doom-breaker-roguelike-action-game-annou",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Doom Breaker roguelike action game announced for PS5, Xbox Series, Switch 2, and PC",
+      "dek": "Seoul-based developer Offbeat [1 article]\" href=\"https://www.gematsu.com/companies/offbeat\">Offbeat has announced Doom Breaker [1…",
+      "body": [
+        "Seoul-based developer Offbeat [1 article]\" href=\"https://www.gematsu.com/companies/offbeat\">Offbeat has announced Doom Breaker [1 article]\" href=\"https://www.gematsu.com/games/doom-breaker\">Doom Breaker , a roguelike action game based on the original webtoon series of the same name by BLUE-DEEP. It will be available for PS5 [13,611 articles]\" href=\"https://www.gematsu.com/platforms/playstation/ps5\">PlayStation 5 , Xbox Series [10,372 articles]\" href=\"https://www.gematsu.com/platforms/xbox/xbox-series\">Xbox Series…"
+      ],
+      "date": "2026-12-04",
+      "tags": [
+        "action",
+        "reveal"
+      ],
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/doom-breaker-roguelike-action-game-announced-for-ps5-xbox-series-switch-2-and-pc",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Doom-Breaker-Game_12-04-26.jpg",
+      "random": true
+    },
+    {
       "id": "rdr-inazuma-eleven-victory-road-content-pack",
       "franchise": "radar",
       "kind": "game",
@@ -493,6 +536,35 @@
       "reel": true
     },
     {
+      "id": "trl-season-6-chasing-shadows-launch",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Overwatch – Season 6: Chasing Shadows Trailer",
+      "dek": "Trailer from Nintendo's channel; the same one is on Xbox, IGN, PlayStation and GameTrailers.",
+      "body": [
+        "A mysterious new chapter begins with the arrival of Overwatch's newest Damage Hero, Hudson. This streetwise detective can hold his own with ease using his Interrogator pistol, his Weatherproof umbrella, a handy dandy High Line grapple, and an Ultimate that makes enemies' plans go up in smoke. He’ll need all the help he can get with his next big case, leading us right into next year’s story arc.",
+        "Lend a helping hand around Midtown during Hudson’s Winter Wonderland Meta Event! Complete in-game challenges to earn Coupons and then trade them in at the Merry Market Bodega for some holiday-themed rewards.",
+        "That is Nintendo's own description of the video. The same trailer is on Xbox, IGN, PlayStation and GameTrailers too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-07",
+      "tags": [
+        "trailer"
+      ],
+      "source": "Nintendo",
+      "url": "https://www.youtube.com/watch?v=cPGWzqtETfc",
+      "image": "https://i.ytimg.com/vi/cPGWzqtETfc/maxresdefault.jpg",
+      "video": {
+        "id": "cPGWzqtETfc",
+        "kind": "video",
+        "title": "Overwatch – Season 6: Chasing Shadows Trailer – Nintendo Switch 2",
+        "by": "Nintendo of America",
+        "thumb": "https://i.ytimg.com/vi/cPGWzqtETfc/maxresdefault.jpg"
+      },
+      "reel": true
+    },
+    {
       "id": "trl-simpsons-vs-future-movie-teaser",
       "franchise": "radar",
       "kind": "game",
@@ -582,59 +654,32 @@
       "reel": true
     },
     {
-      "id": "trl-stranger-than-heaven-act-4-atami-5-shinjuku",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "out",
+      "id": "trl-lord-mysteries-season",
+      "franchise": "tv",
+      "kind": "tv",
+      "status": "upcoming",
       "importance": 2,
-      "title": "STRANGER THAN HEAVEN – Act 4: Atami / Act 5: Shinjuku Story Trailer",
-      "dek": "Trailer from Xbox's channel; the same one is on IGN, GameTrailers and PlayStation.",
+      "title": "Lord of Mysteries Season 2 – Trailer",
+      "dek": "Trailer from Crunchyroll's channel.",
       "body": [
-        "STRANGER THAN HEAVEN is a fifty-year, action-adventure saga of men with nowhere to go and their desperate struggle to find a home. Use extreme violence to survive, and musical talent to thrive as a showman across five cities and eras of modern Japan.",
-        "Coming January 15, 2027 on XBOX Game Pass, XBOX Series X|S, XBOX on PC, and XBOX Cloud",
-        "That is Xbox's own description of the video. The same trailer is on IGN, GameTrailers and PlayStation too; one upload is shown, and the channels take turns."
+        "ABOUT LORD OF MYSTERIES: In a Victorian world of steam, dreadnoughts, and occult horrors, Zhou Mingrui awakens as Klein Moretti. He walks a razor’s edge between light and darkness, entangled with warring Churches. This is the legend of unlimited potential…and unspeakable danger.",
+        "ABOUT CRUNCHYROLL: Crunchyroll is the place to watch all your favorite anime! Stream new anime, full episodes, movies, OVAs, music, openings, endings, trailers and all the best moments in anime, subbed and dubbed!",
+        "That is Crunchyroll's own description of the video."
       ],
-      "date": "2026-12-07",
-      "tags": [
-        "trailer"
-      ],
-      "source": "Xbox",
-      "url": "https://www.youtube.com/watch?v=Xx-8C_WPYDA",
-      "image": "https://i.ytimg.com/vi/Xx-8C_WPYDA/maxresdefault.jpg",
-      "video": {
-        "id": "Xx-8C_WPYDA",
-        "kind": "video",
-        "title": "STRANGER THAN HEAVEN - Act 4: Atami / Act 5: Shinjuku Story Trailer",
-        "by": "XBOX",
-        "thumb": "https://i.ytimg.com/vi/Xx-8C_WPYDA/maxresdefault.jpg"
-      },
-      "reel": true
-    },
-    {
-      "id": "trl-where-winds-meet-michelle-yeoh-way-of-xia-te",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "out",
-      "importance": 2,
-      "title": "Where Winds Meet × Michelle Yeoh – The Way of \"Xia\" Teaser",
-      "dek": "Trailer from GameTrailers' channel; the same one is on PlayStation and IGN.",
-      "body": [
-        "From GameTrailers' channel. The same trailer is on PlayStation and IGN too; one upload is shown, and the channels take turns."
-      ],
-      "date": "2026-12-07",
+      "date": "2026-12-06",
       "tags": [
         "trailer",
-        "teaser"
+        "series"
       ],
-      "source": "GameTrailers",
-      "url": "https://www.youtube.com/watch?v=M7-POZguemM",
-      "image": "https://i.ytimg.com/vi/M7-POZguemM/maxresdefault.jpg",
+      "source": "Crunchyroll",
+      "url": "https://www.youtube.com/watch?v=pm0sk3Mx1a0",
+      "image": "https://i.ytimg.com/vi/pm0sk3Mx1a0/maxresdefault.jpg",
       "video": {
-        "id": "M7-POZguemM",
+        "id": "pm0sk3Mx1a0",
         "kind": "video",
-        "title": "Where Winds Meet × Michelle Yeoh - Official The Way of \"Xia\" Teaser",
-        "by": "GameTrailers",
-        "thumb": "https://i.ytimg.com/vi/M7-POZguemM/maxresdefault.jpg"
+        "title": "Lord of Mysteries Season 2 | Official Trailer | Crunchyroll",
+        "by": "Crunchyroll",
+        "thumb": "https://i.ytimg.com/vi/pm0sk3Mx1a0/maxresdefault.jpg"
       },
       "reel": true
     },
