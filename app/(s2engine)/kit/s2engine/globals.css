@@ -119,6 +119,8 @@ svg.gl{width:15px;height:15px;display:block;fill:none;stroke:currentColor;stroke
 .dsm td.x,.dsm th.x{background-color:rgba(236,235,230,.07)}
 .dsm th.rh.x{color:var(--red)}.dsm thead th.x{color:var(--red)}
 .key{margin:10px 0 0;font:400 12px/1.4 "IBM Plex Mono",monospace;color:var(--faint)}
+.key a{color:var(--ink);text-decoration:underline dotted var(--faint);text-underline-offset:3px}
+.key a:hover,.key a:focus-visible{color:var(--red);text-decoration-color:var(--red);outline:none}
 .mods{display:grid;gap:18px}
 .mod .ex{margin:8px 0 0;font:500 12.5px/1.6 "IBM Plex Mono",monospace;color:var(--ink)}
 .mod .det{margin-top:2px}

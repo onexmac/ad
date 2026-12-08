@@ -35,6 +35,10 @@ import {
  * Nothing shows for the first 140 ms: a quick load just fades the app in. If the scripts never run, the page shows
  * itself after 20 s (at once with scripting off).
  *
+ * Hot (`ld-hot`): the app left a screen just like this one up as it loaded itself again (Updatr's update,
+ * components/updatr/Updating.tsx): sessionStorage `ld-hot` names the page, and the inline script shows the mark and
+ * the empty bar at once, no wait and no fade, so the bar simply starts to fill where the other screen left it.
+ *
  * `ground`: an app whose page changes colour as it wakes (Noticss turns its page black for its frame) gives the
  * bar a ground of its own, opaque from the first paint, so the mark never sits on the new colour. Going out, the
  * mark and the bar fade first, on that ground; then the ground fades and the app is there under it (Marcos, 30
@@ -65,6 +69,7 @@ const BASE = `
 .ld-out .ld-stage{animation:ld-out-scale ${OUT_MS}ms ${BACK} both}
 @supports (animation-timing-function: linear(0, 1)){.ld-out .ld-stage{animation-timing-function:${SPRING_OUT}}}
 .ld-skip{display:none}
+.ld-hot .ld-stage{animation:none}
 .ld-ground{position:absolute;inset:0;background:var(--ld-ground)}
 [data-skeleton-gate].ld-gate.ld-grounded.ld-out{animation:skel-out-fade ${GROUND_OUT_MS}ms cubic-bezier(.4,0,.6,1) ${STAGE_OUT_MS - 20}ms both}
 .ld-grounded.ld-out .ld-stage{animation:ld-out-scale ${OUT_MS}ms ${BACK} both,skel-out-fade ${STAGE_OUT_MS}ms cubic-bezier(.4,0,.6,1) both}
@@ -83,6 +88,7 @@ ${HOLD_KEYFRAMES}
 // Runs as the page is parsed, before the app's scripts: fills the bar as they arrive. It leaves `__ld` on the
 // gate for the component to carry on with once it hydrates.
 const PROGRESS = `(function(){var s=document.currentScript,g=s&&s.parentNode;if(!g||g.__ld)return;
+try{if(sessionStorage.getItem('ld-hot')===location.pathname){sessionStorage.removeItem('ld-hot');g.classList.add('ld-hot');}}catch(e){}
 var f=g.querySelector('.ld-fill');if(!f)return;var t0=Date.now(),real=0,shown=0;
 function paint(){var t=(Date.now()-t0)/1000,p=Math.max(real,0.7*(1-Math.exp(-t/5)));if(p>shown)shown=p;
 f.style.transform='translateX('+(shown*100-100)+'%)';}

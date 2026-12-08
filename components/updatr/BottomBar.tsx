@@ -16,9 +16,12 @@ import { freshVelocity, lerp } from "@/lib/updatr/flight";
 import { harmonics } from "@/lib/harmonics";
 import { vvvCorner } from "@/components/vvv/Vvv";
 import { scrollTarget, scrollTop } from "@/lib/updatr/scroller";
-import { ARROW_WEIGHT } from "@/lib/updatr/arrows";
+import { ARROW_WEIGHT, TURN_ARCS, TURN_HEADS } from "@/lib/updatr/arrows";
 import { FRAME_R, useFrame } from "./Frame";
 import { Abacus, type AbacusDrive, type Section } from "./Abacus";
+import { Mark } from "./Mark";
+import { armed, cancelHold, commitUpdate, startHold } from "./Updating";
+import { callFresh, useFresh } from "@/lib/updatr/fresh";
 
 export type Tab = { id: string; label: string; anchor: string };
 
@@ -117,6 +120,21 @@ const OVERLAP = 8;
 const COVER = 0.2;
 /** A finger sliding up off the closed square this far brings the abacus up (and goes on driving it). */
 const LIFT_PX = 8;
+/*
+ * A newer Updatr out (lib/updatr/fresh.ts; Marcos, 8 Dec: "when there's a new
+ * version the box menu should be red and have the updatr arrow; long pressing
+ * it should start to darken the screen ... slide to cancel mid press should
+ * work"): the closed square is the app's red square with its arrow. A hold on
+ * it, once it is clearly a hold, runs the update screen (components/updatr/
+ * Updating.tsx) under the finger; a slide this far cancels it, and so does
+ * letting go before the bar has grown; let go after, it loads. Open, the key
+ * by the X is the same red with the turning arrows: a tap brings the call
+ * back (components/updatr/NewVersion.tsx), its black quicker.
+ */
+const HOLD_AFTER_MS = 200;
+const HOLD_SLIDE_PX = 14;
+/** Between the X's square and the update key beside it. */
+const KEY_GAP = 6;
 
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 
@@ -176,9 +194,15 @@ export function BottomBar({
   const face = useRef<HTMLButtonElement>(null);
   const abacus = useRef<AbacusDrive | null>(null);
   // A finger on the closed square: where it went down, and whether it is driving the abacus.
-  const press = useRef<{ id: number; x: number; y: number; lifting: boolean } | null>(null);
+  const press = useRef<{ id: number; x: number; y: number; lifting: boolean; el: HTMLElement; timer: number | null; holding: boolean; off: boolean } | null>(null);
+  // A newer Updatr out: the square is red with the arrow, and open, the update key stands by the X.
+  const { fresh } = useFresh();
+  const red = !!fresh && !!index;
   /** Whether a node is the menu's (the square, or the panel above it). */
-  const ours = (n: Node | null) => !!n && (!!box.current?.contains(n) || !!panel.current?.contains(n));
+  // The update key by the X is the menu's too: a press on it is no tap elsewhere.
+  const updateKey = useRef<HTMLDivElement>(null);
+  const ours = (n: Node | null) =>
+    !!n && (!!box.current?.contains(n) || !!panel.current?.contains(n) || !!updateKey.current?.contains(n));
   const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const [isOpen, setIsOpen] = useState(false);
   const openRef = useRef(false);
@@ -197,7 +221,6 @@ export function BottomBar({
   const shownRef = useRef(false);
   const [pickedRow, setPickedRow] = useState<string | null>(null);
   const span = useMotionValue(360); // the bar's full width, measured
-  const left = useMotionValue(INSET); // the panel's distance from the frame's left side, measured
   const foldTimer = useRef<number | null>(null);
   const jumping = useRef(false);
   const focusTabOnReady = useRef(false);
@@ -215,12 +238,11 @@ export function BottomBar({
     const measure = () => {
       const w = document.documentElement.clientWidth;
       span.set(Math.max(SQUARE, Math.min(w, COLUMN) - INSET * 2));
-      left.set((w - Math.min(w, COLUMN)) / 2 + INSET);
     };
     measure();
     window.addEventListener("resize", measure);
     return () => window.removeEventListener("resize", measure);
-  }, [span, left]);
+  }, [span]);
 
   // The index's height, whatever its words come to.
   useLayoutEffect(() => {
@@ -276,8 +298,9 @@ export function BottomBar({
   const panelW = useTransform(() => lerp(SQUARE, span.get(), clamp01(open.get())));
   const panelLift = useTransform(() => (SQUARE - OVERLAP) * clamp01(grow.get()));
   const panelH = useTransform(() => SQUARE + indexH.get() * Math.max(0, grow.get()) - panelLift.get());
-  // Its lower corners follow the frame's curve while they are near it, and square off as it rises (vvvCorner).
-  const panelLeftCorner = useTransform(() => vvvCorner(FRAME_R, left.get(), INSET + panelLift.get(), 0));
+  // Its lower right follows the frame's curve while it is near it, and squares off as it rises (vvvCorner); its lower
+  // left is square all the way (Marcos, 8 Dec: "the expanded view still has rounded on the left corner when it 2x
+  // slide open ... it should be sharp in there").
   const panelRightCorner = useTransform(() => vvvCorner(FRAME_R, INSET, INSET + panelLift.get(), 0));
   const cover = useTransform(open, [0, 1], [0, COVER], { clamp: true });
   const groundShare = useTransform(open, [0, 0.4], [86, index ? 100 : 86], { clamp: true });
@@ -297,7 +320,18 @@ export function BottomBar({
   });
   const inkW = useTransform(() => (width.get() - 2 * gutter.get()) * fill.get());
   const inkH = useTransform(() => (height.get() - 2 * gutter.get()) * fill.get());
-  const folioOpacity = useTransform(open, [0, 0.35], [1, 0], { clamp: true });
+  // Red with the arrow while a newer Updatr is out, the square closed; open, it is the X's dark square again.
+  const redMV = useMotionValue(0);
+  useEffect(() => {
+    const a = animate(redMV, red ? 1 : 0, { duration: 0.45, ease: [0.4, 0, 0.2, 1] });
+    return () => a.stop();
+  }, [red, redMV]);
+  const redShown = useTransform(() => redMV.get() * (1 - clamp01(open.get() * 2.5)));
+  const folioOpacity = useTransform(() => clamp01(1 - open.get() / 0.35) * (1 - redMV.get()));
+  // The update key by the X comes in with the pop, turning in as the X spins in.
+  const keyIn = useTransform(() => 0.6 + 0.4 * clamp01(grow.get()));
+  const keyShown = useTransform(() => clamp01(grow.get() * 1.4));
+  const keySpin = useTransform(() => (1 - clamp01(grow.get())) * -180);
   const tabsOpacity = useTransform(open, [0.6, 1], [0, 1], { clamp: true });
   const tabsY = useTransform(open, [0, 1], [10, 0], { clamp: true });
   // In the frame: the open bar's lower left takes the frame's curve too, and
@@ -566,7 +600,7 @@ export function BottomBar({
               y: panelY,
               width: panelW,
               height: panelH,
-              borderBottomLeftRadius: frame ? panelLeftCorner : 0,
+              borderBottomLeftRadius: 0,
               borderBottomRightRadius: frame ? panelRightCorner : 0,
               boxShadow: shadow,
               touchAction: "pan-y",
@@ -617,6 +651,9 @@ export function BottomBar({
             touchAction: isOpen ? "pan-y" : index && sections ? "none" : "manipulation",
             transformOrigin: "100% 100%",
             pointerEvents: hidden ? "none" : "auto",
+            WebkitTouchCallout: "none",
+            WebkitUserSelect: "none",
+            userSelect: "none",
           }}
           initial={{ y: 90, opacity: 0 }}
           animate={{
@@ -629,16 +666,55 @@ export function BottomBar({
             swallowClick.current = false;
             if (!openRef.current) {
               setPressed(true);
-              if (index && sections && !press.current) press.current = { id: e.pointerId, x: e.clientX, y: e.clientY, lifting: false };
+              if (index && !press.current) {
+                const p = { id: e.pointerId, x: e.clientX, y: e.clientY, lifting: false, el: e.currentTarget, timer: null as number | null, holding: false, off: false };
+                press.current = p;
+                // Red: once it is clearly a hold (no slide, a moment), the update screen runs under the finger.
+                if (red)
+                  p.timer = window.setTimeout(() => {
+                    p.timer = null;
+                    if (press.current !== p || p.lifting) return;
+                    p.holding = true;
+                    swallowClick.current = true;
+                    try {
+                      p.el.setPointerCapture(p.id);
+                    } catch {}
+                    haptic.select();
+                    void startHold().then(() => {
+                      if (press.current === p && p.holding && armed()) haptic.select();
+                    });
+                  }, HOLD_AFTER_MS);
+              }
               return;
             }
             pull.onPointerDown(e);
+          }}
+          onContextMenu={(e) => {
+            if (red) e.preventDefault();
           }}
           onPointerMove={(e) => {
             // Closed: a slide up off the square brings the abacus up, and the same finger drives it.
             const p = press.current;
             if (p && p.id === e.pointerId && !openRef.current) {
+              const slid = Math.hypot(e.clientX - p.x, e.clientY - p.y);
+              if (p.holding) {
+                // Slid off mid-hold: it all goes back, and nothing else happens for this press.
+                if (slid > HOLD_SLIDE_PX) {
+                  p.holding = false;
+                  p.off = true;
+                  setPressed(false);
+                  cancelHold();
+                }
+                return;
+              }
+              if (p.off) return;
               if (!p.lifting) {
+                // A slide before the hold is a slide, not a hold.
+                if (p.timer !== null && slid > LIFT_PX) {
+                  window.clearTimeout(p.timer);
+                  p.timer = null;
+                }
+                if (!sections) return;
                 const up = p.y - e.clientY;
                 if (up < LIFT_PX || Math.abs(e.clientX - p.x) > up) return;
                 if (!abacus.current?.start()) {
@@ -663,6 +739,13 @@ export function BottomBar({
             const p = press.current;
             if (p && p.id === e.pointerId) {
               press.current = null;
+              if (p.timer !== null) window.clearTimeout(p.timer);
+              // Let go armed: it loads; before, it all goes back.
+              if (p.holding) {
+                if (armed()) commitUpdate();
+                else cancelHold();
+                return;
+              }
               if (p.lifting) abacus.current?.end(e.clientY);
               return;
             }
@@ -673,6 +756,8 @@ export function BottomBar({
             const p = press.current;
             if (p && p.id === e.pointerId) {
               press.current = null;
+              if (p.timer !== null) window.clearTimeout(p.timer);
+              if (p.holding) cancelHold();
               if (p.lifting) abacus.current?.cancel();
               return;
             }
@@ -689,6 +774,12 @@ export function BottomBar({
             className="pointer-events-none absolute bg-ink"
             style={{ right: gutter, bottom: gutter, width: inkW, height: inkH, borderBottomRightRadius: frame ? inkCorner : 0, borderBottomLeftRadius: frame ? inkLeft : 0 }}
           />
+          {/* A newer Updatr out: the app's red square with its arrow, over the reading's ink. */}
+          {index ? (
+            <motion.span aria-hidden className="u-box-red pointer-events-none absolute inset-0" style={{ opacity: redShown, borderRadius: "inherit" }}>
+              <Mark />
+            </motion.span>
+          ) : null}
 
           {/* Folded face: the page you are on. Tap to open. The blend sits on
               the element that fades, so the folio stays legible mid-fade. */}
@@ -839,6 +930,43 @@ export function BottomBar({
           </motion.div>
           )}
         </motion.div>
+        {/* Open, with a newer Updatr out: the update key, red, beside the X's square, turning in as the X spins in. */}
+        {index && covered && red ? (
+          <motion.div
+            ref={updateKey}
+            className="fixed z-30"
+            style={{
+              right: `calc(max(${INSET}px, calc((100% - ${COLUMN}px) / 2 + ${INSET}px)) + ${SQUARE + KEY_GAP}px)`,
+              bottom: `calc(var(--frame-b, var(--sab)) + ${INSET}px)`,
+              width: SQUARE,
+              height: SQUARE,
+              scale: keyIn,
+              opacity: keyShown,
+              transformOrigin: "100% 100%",
+              pointerEvents: isOpen && !hidden ? "auto" : "none",
+            }}
+          >
+            <motion.button
+              type="button"
+              aria-label="Update Updatr"
+              inert={!isOpen}
+              whileTap={{ scale: 0.92 }}
+              transition={springs.snappy}
+              onClick={() => {
+                haptic.select();
+                fold();
+                callFresh();
+              }}
+              className="u-box-red flex h-full w-full items-center justify-center"
+              style={{ WebkitTapHighlightColor: "transparent" }}
+            >
+              <motion.svg width={X_SIZE} height={X_SIZE} viewBox="0 0 16 16" aria-hidden className="block flex-none" style={{ rotate: keySpin }}>
+                <path d={TURN_ARCS} fill="none" stroke="currentColor" strokeWidth={ARROW_WEIGHT} strokeLinecap="butt" />
+                <path d={TURN_HEADS} fill="currentColor" />
+              </motion.svg>
+            </motion.button>
+          </motion.div>
+        ) : null}
     </nav>
   );
 }

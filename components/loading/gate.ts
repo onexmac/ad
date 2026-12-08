@@ -96,6 +96,9 @@ export async function appReady(gate: HTMLElement | null, cap: number, timers: nu
 let loaded_ = false;
 const onceLoaded = new Set<() => void>();
 
+/** Has the app's loading screen gone yet (its first screen is in)? */
+export const isLoaded = () => loaded_;
+
 /**
  * Runs `then` once the app is ready and its loading screen goes (at once if it has gone): what the app saves for
  * after its first screen is in, so it doesn't compete with it (Updatr warms its first trailer then). Returns the

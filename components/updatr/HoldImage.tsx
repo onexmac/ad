@@ -39,6 +39,8 @@ const toMono = { duration: 0.65, ease: [0.4, 0, 0.2, 1] } as const;
 
 /** One lifted picture at a time, whatever the fingers do. */
 let holding = false;
+/** A picture is lifted (a slide on its post is the lifted picture's, not the post's: Judge.tsx). */
+export const isHolding = () => holding;
 
 export type OpenFrom = { rect: Rect; carrier: Carrier };
 

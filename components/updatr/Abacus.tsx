@@ -26,8 +26,9 @@ const SPARE = 56;
 const REACH = 1.15;
 /** How fast the beads follow the page: their share of the way each sixtieth of a second. */
 const FOLLOW = 0.28;
-/** Shown this long after the scroll stops, unless a finger is on it. */
-const LINGER_MS = 1400;
+/** Shown this long after the scroll stops, unless a finger is on it (Marcos, 8 Dec: "Tiny boxes should hide after two seconds into the menu box"). */
+const LINGER_MS = 2000;
+
 
 /**
  * The abacus (Marcos, 8 Dec: "From the box menu can we have a line with
@@ -44,8 +45,8 @@ const LINGER_MS = 1400;
  *
  * A finger on the line goes through the sections as it slides: each bead it
  * passes takes the issue straight to that section's first page, with a tick,
- * and the line stays while the finger is on it. Then it folds back into the
- * box a moment after the scroll stops.
+ * and the line stays while the finger is on it. Then it slides back down into the
+ * box two seconds after the scroll stops.
  *
  * It also rises from the box itself (Marcos, 8 Dec: "While closed, sliding
  * up in the menu box should bring the slider (and be able to interact in the
@@ -281,12 +282,13 @@ export function Abacus({
   }, [driveRef, hidden, n, sections]);
 
   const on = shown && !hidden && n > 1;
+
   return (
     <div
       ref={root}
       aria-hidden
       className={`abacus ${on ? "abacus-on" : ""}`}
-      style={{ right: `calc(${right} + ${box / 2}px - var(--abacus-hit) / 2)`, bottom: `calc(${bottom} + ${box}px + var(--abacus-lift))`, height: length, "--abacus-n": n } as React.CSSProperties}
+      style={{ right: `calc(${right} + ${box / 2}px - var(--abacus-hit) / 2)`, bottom: `calc(${bottom} + ${box}px + var(--abacus-lift))`, height: length } as React.CSSProperties}
       onPointerDown={(e) => {
         if (!on) return;
         e.preventDefault();
@@ -314,17 +316,19 @@ export function Abacus({
         hideLater();
       }}
     >
-      <span ref={rod} className="abacus-rod" style={{ top: BEAD / 2, bottom: BEAD / 2 }} />
-      {sections.map((s, i) => (
-        <span
-          key={s.anchor}
-          ref={(el) => {
-            beads.current[i] = el;
-          }}
-          className={`abacus-bead ${i === here ? "abacus-here" : i < here ? "abacus-read" : ""}`}
-          style={{ "--abacus-i": n - 1 - i } as React.CSSProperties}
-        />
-      ))}
+      {/* The line and its beads as one tape: it slides up out of the box and back down into it, cut at the box's edge (Marcos, 8 Dec: "Tiny boxes should hide after two seconds into the menu box"). */}
+      <span className="abacus-tape">
+        <span ref={rod} className="abacus-rod" style={{ top: BEAD / 2, bottom: BEAD / 2 }} />
+        {sections.map((s, i) => (
+          <span
+            key={s.anchor}
+            ref={(el) => {
+              beads.current[i] = el;
+            }}
+            className={`abacus-bead ${i === here ? "abacus-here" : i < here ? "abacus-read" : ""}`}
+          />
+        ))}
+      </span>
     </div>
   );
 }

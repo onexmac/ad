@@ -33,8 +33,92 @@ The bugs Marcos reported come first in the version that fixed them: his words, t
 - **2.2.7** Date the posters from the games' own posts too, never only from what made the issue: a maintenance notice set aside still carries a date.
 - **2.4.4** One thing, once: a video a story already tells plays in that story; match what it is of, never only the video's id.
 - **2.5.9** A GitHub schedule is not a clock: what is due at a time is started by the portal's cron, and a late run finds its work done and stops.
+- **2.6.7** A new edition is news as much as a push: the app asks the site for its version and its newest edition both, never the version alone.
 
 Still open: 2.5.9's clock waits for its GitHub token in the Vercel project (`UPDATR_GITHUB_TOKEN`); until then the editions come when GitHub's schedule sends them, late or not at all.
+
+## 2.7.7 · 2026-12-08 15:35
+
+**Claude:** The cover's arrow now does a lap and comes back a reload sign the moment a new edition is out. Same arrow, bent into shape; no arrows were harmed.
+
+Asked by Marcos, 8 Dec 14:23: "Mmm also when there a new edition let's spin the black arrow on the cover icon (box stays in place) and morph into the reload double chevron."
+
+Asked by Marcos, 8 Dec 15:33: "Make the icon flip to reload mode as soon as a new edition is detected. And Hasshin"
+
+- As soon as the app hears of a newer Updatr (a new edition or a push), the black arrow on the cover's red square turns once, clockwise, in 1.2 s, and becomes the reload of the key by the menu's X: its head's corner opens into the top arc, its shaft bends into the bottom one, and the two solid heads grow out of the arcs' ends. The square stays where it is.
+- One drawing changing, at the arrow's weight throughout, never one glyph faded over another. At rest the arrow is the icon's, pixel for pixel.
+- Off screen it waits, and turns when the cover comes back into view. After an update it turns back the other way.
+- The reload is drawn from one geometry (`lib/updatr/arrows.ts`, `TURN`) for the key and the cover.
+- Shipped in one push with 2.6.2 to 2.7.5, and s2 Engine 0.1.7. ([#463](https://github.com/onexmac/ad/pull/463))
+
+## 2.7.5 · 2026-12-08 15:35
+
+**Claude:** The red key by the X brings the new-edition screen back, and quicker this time: the black drops in 0.6 s and the rest takes its usual bow.
+
+Asked by Marcos, 8 Dec 14:19: "On the menu box. Pressing the update edition brings the fade in ui new edition (only it darkens faster, the rest of the ui keeps the speed we have."
+
+- A tap on the update key by the X folds the menu and brings the call back (2.6.7): New edition, its caption, Dismiss. The black comes in over 0.6 s instead of 2 s; the mark, the title, the lines and Dismiss keep their pace and come in as far into the black as before.
+- A press on the key was taken for a tap outside the menu, which folded it and swallowed the press. It counts as the menu's own now.
+- Shipped in one push with 2.6.2 to 2.7.7. ([#463](https://github.com/onexmac/ad/pull/463))
+
+## 2.7.4 · 2026-12-08 15:35
+
+**Claude:** Slide a story left and it clears the floor for a verdict: the words flap away, the picture glitches out in columns behind your finger, and like and dislike step in. Keep going and dislike turns red and grows; let go and it's done.
+
+Asked by Marcos, 8 Dec 13:31: "Sliding to the left a post on main should flap out text and glitch out image to make room to the like and dislike button. Long slide should start to make the dislike button red grow if released when complete then it dislikes the article. Disliked post should have a bit of a red overlay cover on it."
+
+Asked by Marcos, 8 Dec 14:10: "The glitch has to be vertical so it fades as the finger slides like the text flap out"
+
+- On the issue's plates and the Trailers' papers, a slide left clears the post as the finger goes (scrolling up and down stays native). Its words flap out letter by letter, left to right; its picture leaves in columns, left to right with the finger, the edge flickering in strips; its ground fades last. Slid back, it all returns the same way.
+- In their place the two keys come in from its right edge: dislike and like, 56 px squares. Let go past 45% of the way (or flung left) and it stays open on them; a tap on one gives that verdict, a tap on it again takes it back, and a tap anywhere else or a scroll closes the post. Short of that, it slides back.
+- A long slide, 120 px past open, heats the dislike key: it grows to 1.5× and goes red, with a tap of haptics when full. Let go full and the post is disliked; short of full, it stays open.
+- A disliked post wears a red cover over its picture (the accent at 28%).
+- Verdicts go to the taste log as likes and dislikes always have.
+- Shipped in one push with 2.6.2 to 2.7.7. ([#463](https://github.com/onexmac/ad/pull/463))
+
+## 2.7.1 · 2026-12-08 15:35
+
+**Claude:** The abacus beads take the hint now: two seconds after you stop scrolling, they slide back down into the menu box.
+
+Asked by Marcos, 8 Dec 13:26: "Tiny boxes should hide after two seconds into the menu box"
+
+- The line and its beads are one strip: it slides up out of the box while the issue scrolls and, two seconds after the scroll stops (it was 1.4 s), back down into it, cut at the box's top edge, instead of the beads shrinking away where they stood. Coming up, a touch past and back. With reduced motion, it fades.
+- Shipped in one push with 2.6.2 to 2.7.7. ([#463](https://github.com/onexmac/ad/pull/463))
+
+## 2.7.0 · 2026-12-08 15:35
+
+**Claude:** When a new Updatr is out, the menu box turns red and wears the Updatr arrow. Hold it and the screen dims into the update; slide off if you change your mind.
+
+Asked by Marcos, 8 Dec 12:57: "Now on the menu box the expanded view still has rounded on the left corner when it 2x slide open (how did we called that interaction?) it should be sharp in there, add next to the x a recycle circle update icon if there's a new version (red boxed). Also when there's a new version the box menu should be red and have the updatr arrow; long pressing it should start to darken the screen and slow elegant fade in grow title Updatr, slide to cancel mid press should work and if not the loading bar pill should grow empty ,  if release it updates to the new version and then it starts to fill the loading with the normal new edition startup screen."
+
+- The open menu's corner by the square is sharp (the 2xpop).
+- While a newer Updatr is out, the closed square is the app's red square with its arrow. Held still for 0.2 s, it starts the update screen under the finger: the screen goes dark, UPDATR grows in out of a fade, then the empty bar, 1.7 s in all. Slide 14 px off and it all goes back; let go before the bar has grown and nothing happens. Let go after and it loads: the new page's loading screen comes up at once where the update screen was and fills its bar.
+- Open, a red key with the turning arrows stands by the X (2.7.5).
+- Shipped in one push with 2.6.2 to 2.7.7. ([#463](https://github.com/onexmac/ad/pull/463))
+
+## 2.6.7 · 2026-12-08 15:35
+
+**Claude:** Updatr now notices a new edition, not only a new version, and says so properly: the lights go down slowly and a red box asks if you want it. Swipe it away if you don't.
+
+Asked by Marcos, 8 Dec 12:57: "The new edition detection is not working, look how we did it at The Cubes; app checks server. But here screen slowly (2s may be) blacks out and with a simple ui that elegantly slow fade grows, it could have the arrow icon red box (up icon), that says there's a new edition, update or something, and a line below that says dismiss, swiping away should dismiss as well even if the fade hasn't complete (it's like a quick cancel in case we want."
+
+- **Bug fix.** A new edition never brought anything up. Cause: 2.5.6 asked the site only for its version, and editions don't change the version, so the three daily editions were never news. Don't: watch only the version for what's new; every edition's commit builds the site again, so an edition is news as much as a push.
+- `/kit/updatr/version` now also gives the newest edition the site carries (its week, its run, when it was written). The app asks as it opens, whenever it comes back on screen or online, and every 5 minutes.
+- Opened old, behind the loading screen, it simply loads again, once for the same news (The Cubes does the same).
+- Later, the call: the screen goes black slowly (2 s), then, out of a slow fade, growing, one after the other: the red square with its arrow, NEW EDITION (or NEW VERSION) over a red line, the run, the day and the issue (Refresh · 08 Dec · Nº50), and DISMISS over a grey line. A tap on the red line updates. Dismiss, or a swipe any way at any moment, even before the black is whole, lets it go, the words carried off the way they were pushed.
+- It replaces 2.5.6's Reload new version rectangle.
+- Shipped in one push with 2.6.2 to 2.7.7. ([#463](https://github.com/onexmac/ad/pull/463))
+
+## 2.6.2 · 2026-12-08 15:35
+
+**Claude:** Posters open a page of the update now instead of shoving you off to Steam: what's coming, when, by whose word, and the video, when there is one, playing right there.
+
+Asked by Marcos, 8 Dec 12:57: "Also the poster updates should opena  summary of the  update, not only sent me to the steam, i should be able to see video sources, those usually come first with a video and then you catch on the date, new season 3.5 date, look for new season 3.5 video."
+
+- A tap on a followed game's poster opens it as a story opens: its picture flies in and, when the update has a video, the video plays in its place. The words are the poster's own facts in sentences: what is coming, when (with the time in Costa Rica when the source gives one), by whose word, what is live meanwhile, the story it was read from, and every page it rests on, the video's first.
+- The pipeline (`scripts/updatr/posters.mjs`) looks for each poster's video among the uploads the run has already read and the issue's stories: a video of that game that names what is coming ("3.5", "Season 2", "12.7.0", or its name). The newest wins, a trailer or a programme before the rest, a full video before a Short; a poster keeps its video while its season holds. No match, no video: nothing is guessed.
+- A page leaves out Published when it has no date.
+- Shipped in one push with 2.6.7 to 2.7.7. ([#463](https://github.com/onexmac/ad/pull/463))
 
 ## 2.5.9 · 2026-12-08 11:50
 

@@ -739,15 +739,86 @@ html:has(.u-frame) body {
 }
 
 /*
- * A new version (components/updatr/NewVersion.tsx): the screen fades into the
- * black beyond the frame, and a light rectangle in its middle reloads.
+ * The call for a newer Updatr (components/updatr/NewVersion.tsx): on black,
+ * set as Marcos's picture of a launcher's clock: wide capitals, well spaced,
+ * each over a long thin line, the second in grey. Michroma is hyperion's wide
+ * face; the app's red square with its arrow above them.
  */
-.u-new-version {
-  --nv-black: #000;
-  --nv-key: #f2efe8;
-  background: var(--nv-black);
+.u-call {
+  --call-black: #000;
+  --call-ink: #f2efe8;
+  --call-soft: rgba(242, 239, 232, 0.5);
+  --call-rule: rgba(242, 239, 232, 0.26);
+  --call-red: var(--acc-ground);
+  color: var(--call-ink);
 }
-.u-new-version-key {
-  background: var(--nv-key);
-  color: var(--nv-black);
+.u-call-ground {
+  background: var(--call-black);
+}
+.u-call-words {
+  left: max(44px, 11vw);
+  right: max(48px, 14vw);
+  top: 36%;
+}
+.u-call-mark {
+  width: 40px;
+  height: 40px;
+  background: var(--call-red);
+  color: var(--acc-ink);
+}
+.u-call-title,
+.u-call-dismiss {
+  font-family: var(--font-michroma), sans-serif;
+  font-size: 14px;
+  line-height: 1.2;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+.u-call-dismiss {
+  font-size: 12px;
+  color: var(--call-soft);
+}
+.u-call-line {
+  background: var(--call-red);
+}
+.u-call-line-soft {
+  background: var(--call-rule);
+}
+.u-call-caption {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--call-soft);
+}
+
+/*
+ * The update screen (components/updatr/Updating.tsx): the startup screen
+ * before its bar fills, in its place and colours (components/loading/BarGate.tsx):
+ * black, the wordmark and the bar in the light ink.
+ */
+.u-updating {
+  --up-black: #000;
+  --up-ink: #f2efe8;
+  color: var(--up-ink);
+}
+.u-updating-ground {
+  background: var(--up-black);
+}
+.u-updating-bar {
+  box-sizing: border-box;
+  height: 12px;
+  padding: 2px;
+  border: 1.5px solid var(--up-ink);
+  border-radius: 6px;
+}
+.u-updating-fill {
+  background: var(--up-ink);
+  transform: translateX(-100%);
+}
+
+/* The menu's square and the key by its X while a newer Updatr is out (components/updatr/BottomBar.tsx): the app's red square. */
+.u-box-red {
+  background: var(--acc-ground);
+  color: var(--acc-ink);
 }

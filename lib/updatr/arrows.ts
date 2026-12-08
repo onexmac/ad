@@ -19,3 +19,48 @@ export const ARROWS = {
 
 /** The stroke, in the grid's units. */
 export const ARROW_WEIGHT = 1.5;
+
+/**
+ * The turning arrows (the reload: the update key by the menu's X, and the
+ * cover's mark while a newer Updatr is out), on the same 16 grid: two arcs of
+ * a circle round its centre, 140° each, drawn at the arrows' weight with butt
+ * ends, each ending in a solid head that points on along the circle (stroked
+ * chevrons blurred into blobs at a key's size). Angles in degrees, clockwise
+ * from the right, as SVG turns.
+ */
+export const TURN = {
+  c: 8,
+  r: 4.3,
+  arcs: [
+    [195, 335],
+    [15, 155],
+  ] as const,
+  /** A head: its base, across the circle at an arc's end, this far each side; its tip this far on. */
+  headHalf: 1.9,
+  headLen: 2.4,
+};
+
+const at = (deg: number, r = TURN.r) => [TURN.c + r * Math.cos((deg * Math.PI) / 180), TURN.c + r * Math.sin((deg * Math.PI) / 180)];
+const f3 = (v: number) => Number(v.toFixed(3)).toString();
+
+/** A head's three corners (base out, tip, base in), from the end of the arc that ends at `deg`. */
+export function turnHead(deg: number): [number, number][] {
+  const [x, y] = at(deg);
+  const rad = (deg * Math.PI) / 180;
+  const ux = Math.cos(rad);
+  const uy = Math.sin(rad);
+  return [
+    [x + ux * TURN.headHalf, y + uy * TURN.headHalf],
+    [x - uy * TURN.headLen, y + ux * TURN.headLen],
+    [x - ux * TURN.headHalf, y - uy * TURN.headHalf],
+  ];
+}
+
+export const TURN_ARCS = TURN.arcs
+  .map(([a, b]) => {
+    const [x0, y0] = at(a);
+    const [x1, y1] = at(b);
+    return `M${f3(x0)} ${f3(y0)}A${TURN.r} ${TURN.r} 0 0 1 ${f3(x1)} ${f3(y1)}`;
+  })
+  .join("");
+export const TURN_HEADS = TURN.arcs.map(([, b]) => `M${turnHead(b).map(([x, y]) => `${f3(x)} ${f3(y)}`).join("L")}Z`).join("");

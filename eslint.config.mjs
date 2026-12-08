@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // s2, copied in one folder to read (scripts/s2engine/mirror.mjs): the real files are linted where they live.
+    "app/(s2engine)/kit/s2engine/_s2/**",
   ]),
 ]);
 

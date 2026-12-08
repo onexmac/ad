@@ -822,7 +822,7 @@ export function Detail({
                   <Row k="Studio" v={franchise.studio} />
                   <Row k="Type" v={kindLabel[item.kind]} />
                   <Row k="Status" v={status} />
-                  <Row k="Published" v={item.date ? `${dot(item.date)} · ${relative(item.date)}` : relative(item.date)} />
+                  {item.date ? <Row k="Published" v={`${dot(item.date)} · ${relative(item.date)}`} /> : null}
                   {item.when ? <Row k="Starts" v={`${dot(item.when)} · ${countdown(item.when)}`} accent /> : null}
                   <Row k="Source" v={item.source} />
                   {video ? <Row k="Video" v={`${video.by ?? "YouTube"}${video.by ? " · YouTube" : ""}`} /> : null}

@@ -1,0 +1,99 @@
+{
+  "about": "The s2 engine's rules (scripts/updatr/s2/): where Updatr's stories come from and how they are chosen without a model. A model only rewrites the chosen ones (scripts/updatr/s2/write.mjs), within the monthly cap. Edit these rules, not prompts.",
+  "cap": {
+    "month": 10,
+    "about": "Dollars a month for the whole of Updatr's model use (the daily writer and the weekly audit). At the cap the model is skipped and s2 writes from the feeds' own words. The repository variable UPDATR_S2_CAP overrides it."
+  },
+  "perRun": {
+    "watched": 10,
+    "sources": 10,
+    "random": 4,
+    "at": { "watched": 30, "sources": 50, "random": 20 },
+    "about": "The run's size: each part's number here at its points in `at` (the default mix, lib/updatr/syncState.ts), scaled to the reader's own mix (lib/updatr/mix.ts), added up. The run then gives each part its share of that size by the mix, and a part with too few leaves its room to the others (`fill`). A week gathers about seven runs."
+  },
+  "fill": {
+    "about": "A run gives each part its share of the run, by the reader's mix. A part with too few stories leaves its room to Sources, then Random (order), each up to its own points plus `tolerance` (Marcos, 8 Dec: 'On s2 if there aren't enough news from watches. You crank up the sources to fill. If both of those aren't enough then you bring more randoms. But always respect the original setup weight'). A part at no points never fills.",
+    "tolerance": 10,
+    "order": ["sources", "random"]
+  },
+  "keepDays": 9,
+  "feeds": [
+    { "about": "Where stories are read from. part: the mix's part a story counts for unless its title names a followed game (then Watched's). Sources' feeds are the reader's own sources' sites (data/updatr/channels.json); their YouTube channels come in as trailers (scripts/updatr/channels.mjs), IGN's and Nintendo's too. off: not read, with why; a site that refuses automated readers is left out, never read another way. The weekly audit, which searches the web, covers what they publish." },
+    { "id": "ign", "name": "IGN", "url": "https://www.ign.com/rss/articles/feed", "part": "sources", "off": "turns automated readers away (403, Dec 2026)" },
+    { "id": "xbox", "name": "Xbox Wire", "url": "https://news.xbox.com/en-us/feed/", "part": "sources", "official": true },
+    { "id": "playstation", "name": "PlayStation Blog", "url": "https://blog.playstation.com/feed/", "part": "sources", "official": true },
+    { "id": "pcgamer", "name": "PC Gamer", "url": "https://www.pcgamer.com/rss/", "part": "random" },
+    { "id": "eurogamer", "name": "Eurogamer", "url": "https://www.eurogamer.net/feed", "part": "random", "off": "turns automated readers away (403, Dec 2026)" },
+    { "id": "gamesradar", "name": "GamesRadar+", "url": "https://www.gamesradar.com/feeds.xml", "part": "random" },
+    { "id": "rps", "name": "Rock Paper Shotgun", "url": "https://www.rockpapershotgun.com/feed", "part": "random", "off": "turns automated readers away (403, Dec 2026)" },
+    { "id": "vgc", "name": "VGC", "url": "https://www.videogameschronicle.com/feed/", "part": "random" },
+    { "id": "gematsu", "name": "Gematsu", "url": "https://www.gematsu.com/feed", "part": "random" },
+    { "id": "gamespot", "name": "GameSpot", "url": "https://www.gamespot.com/feeds/mashup/", "part": "random" },
+    { "id": "verge", "name": "The Verge", "url": "https://www.theverge.com/rss/games/index.xml", "part": "random", "off": "turns automated readers away (403, Dec 2026)" },
+    { "id": "polygon", "name": "Polygon", "url": "https://www.polygon.com/rss/index.xml", "part": "random", "off": "turns automated readers away (403, Dec 2026)" }
+  ],
+  "games": {
+    "about": "The followed games: their official Steam announcements, and any feed's story whose title names them (regular expressions, case as written). A story that names one is Watched's, whatever feed it came from.",
+    "finals": { "steam": 2073850, "title": "\\bTHE FINALS\\b|\\bThe Finals\\b|\\bEmbark Studios\\b" },
+    "descendant": { "steam": 2074920, "title": "(?i)\\bfirst descendant\\b" },
+    "cod": { "steam": 1938090, "title": "(?i)\\bcall of duty\\b|\\bwarzone\\b|\\bblack ops\\b|\\bmodern warfare\\b" },
+    "stellar": { "steam": 3489700, "title": "(?i)\\bstellar blade\\b" },
+    "zzz": { "steam": 4162040, "title": "(?i)\\bzenless zone zero\\b|\\bZZZ\\b" }
+  },
+  "steamDrop": "(?i)crackdown on abusive|top sellers|server (maintenance|status)|known issues|maintenance notice|anti-cheat report",
+  "drop": {
+    "about": "A story whose title matches any of these is never chosen.",
+    "deals": "(?i)\\bdeals?\\b|\\bsales?\\b|% off|\\bdiscount|\\bprice (drop|cut)|\\bcheapest\\b|black friday|cyber monday|prime day|\\bsave \\$|\\bfor \\$\\d",
+    "guides": "(?i)\\bhow to\\b|\\bguide\\b|walkthrough|\\btips\\b|tier list|\\bexplained\\b|where to (find|get)|\\bcodes?\\b|wordle|\\banswers?\\b|\\bhints?\\b|\\bbest (build|loadout|settings|class)|\\bsolution\\b|\\blocations?\\b",
+    "reviews": "(?i)\\breview\\b|\\bimpressions\\b|\\bhands-on\\b|\\bpreview\\b",
+    "lists": "(?i)\\branked\\b|\\branking\\b|\\bbest games\\b|\\btop \\d+\\b|\\bevery .* ranked\\b|\\bgames like\\b|\\bquiz\\b|\\bpodcast\\b|\\bnewsletter\\b|\\bweekly roundup\\b|share of the week|community spotlight|\\bpartner awards\\b|\\bwallpapers?\\b|\\bgifts?\\b|\\baccessor(y|ies)\\b",
+    "business": "(?i)\\blayoffs?\\b|\\blaid off\\b|\\bearnings\\b|\\brevenue\\b|\\bstock\\b|\\bshares\\b|\\bacquisition\\b|\\bacquires?\\b|\\blawsuit\\b|\\bsues?\\b|\\bunion\\b|\\bCEO\\b|\\bfiscal\\b",
+    "hardware": "(?i)\\bcontroller\\b|\\bheadset\\b|\\bmonitor\\b|\\blaptop\\b|\\bGPU\\b|\\bgraphics card\\b|\\bSSD\\b|\\bkeyboard\\b|\\bmouse\\b|\\bTV\\b|\\bprebuilt\\b",
+    "screen": "(?i)\\bmovie\\b|\\bfilm\\b|\\bbox office\\b|\\bnetflix\\b|\\bHBO\\b|\\bseries premiere\\b|\\bepisode\\b|\\bcast(ing)?\\b|\\bcomic\\b|\\bLego\\b|\\btoy\\b|\\bboard game\\b|\\bMTG\\b|\\bMagic: The Gathering\\b"
+  },
+  "signals": {
+    "about": "Points a story earns, to rank what is left: the most points first. A story needs a point from its title to be chosen, unless it is a followed game's own post on Steam; official, fresh and pictured only rank.",
+    "release": { "points": 3, "re": "(?i)release date|\\blaunch(es|ed)?\\b|out (now|today)|available (now|today)|\\barriv(es|ing)\\b|\\bcoming (to|on|in)\\b|\\bdelay(ed|s)?\\b|early access|\\bshadow ?drop" },
+    "reveal": { "points": 3, "re": "(?i)\\bannounc(e|es|ed)\\b|\\breveal(s|ed)?\\b|first look|\\btrailer\\b|\\bteaser\\b|\\bshowcase\\b|\\bdirect\\b|state of play" },
+    "update": { "points": 2, "re": "(?i)\\bupdate\\b|\\bpatch\\b|\\bseason\\b|\\bexpansion\\b|\\bDLC\\b|\\bevent\\b|\\bcollab|\\bcrossover\\b|\\bskins?\\b|\\boutfits?\\b|\\bagents?\\b|\\bnew (character|hero|operator|map|mode)\\b|\\bversion \\d" },
+    "trial": { "points": 2, "re": "(?i)\\bdemo\\b|\\bbeta\\b|\\bplaytest\\b|free weekend|free to play|\\bfree-to-play\\b" },
+    "fresh": { "points": 1, "hours": 24 },
+    "official": { "points": 2 },
+    "pictured": { "points": 1 }
+  },
+  "kinds": {
+    "about": "A story's kind from its title, the first that matches; else a game. New collabs, skins and characters go to the wardrobe (Marcos, 8 Dec).",
+    "collab": "(?i)\\bcollab|\\bcrossover\\b|\\bteams? up with\\b|\\bx [A-Z]",
+    "skin": "(?i)\\bskins?\\b|\\boutfits?\\b|\\bcosmetics?\\b|\\bcostumes?\\b|\\bbundles?\\b|\\bemotes?\\b",
+    "character": "(?i)\\bnew (playable )?(agent|character|descendant|operator|hero|specialist|fighter)s?\\b|\\bS-Rank\\b|\\bplayable characters?\\b|\\bcharacter (reveal|trailer|teaser|demo)\\b|\\bagents?\\b.*\\b(revealed|joins|arrives)|\\b(joins|arrives in)\\b"
+  },
+  "screen": {
+    "about": "Film and TV trailers (Marcos, 7 Dec: 'I would be happy to see a trailer of a movie I like in there'), from the studios' and streamers' own YouTube channels, shown with the week's trailers. A trailer is taken when it names one in `watching` or one the reader liked or follows in the app, or when it is big (`bar` views) and its title or description matches `like`; never one they turned down. perWeek: the most a week shows; perRun: the most a run adds.",
+    "perWeek": 3,
+    "perRun": 2,
+    "bar": 250000,
+    "like": "(?i)\\banime\\b|sci-?fi|science fiction|\\bspace\\b|\\balien|\\bfuture\\b|dystopi|cyberpunk|\\brobot|\\bsuperhero|\\bmarvel\\b|\\bdc\\b|spider-?man|batman|\\bvideo ?game|based on the (hit |best-selling |acclaimed )?(video )?game|\\baction\\b|\\bthriller\\b|\\bmonster|\\bkaiju\\b",
+    "watching": [],
+    "channels": [
+      { "id": "UCjmJDM5pRKbUlVIzDYYWb6g", "name": "Warner Bros. Pictures", "franchise": "film" },
+      { "id": "UCz97F7dMxBNOfGYu3rx8aCw", "name": "Sony Pictures", "franchise": "film" },
+      { "id": "UCq0OueAsdxH6b8nyAspwViw", "name": "Universal Pictures", "franchise": "film" },
+      { "id": "UCvC4D8onUfXzvjTOM-dBfEA", "name": "Marvel Entertainment", "franchise": "film" },
+      { "id": "UCF9imwPMSGz4Vq1NiTWCC7g", "name": "Paramount Pictures", "franchise": "film" },
+      { "id": "UC2-BeLxzUBSs0uSrmzWhJuQ", "name": "20th Century Studios", "franchise": "film" },
+      { "id": "UCuPivVjnfNo4mb3Oog_frZg", "name": "A24", "franchise": "film" },
+      { "id": "UCJ6nMHaJPZvsJ-HmUmj1SeA", "name": "Lionsgate Movies", "franchise": "film" },
+      { "id": "UCWOA1ZGywLbqmigxE4Qlvuw", "name": "Netflix", "franchise": "film" },
+      { "id": "UCQJWtTnAHhEG5w4uN0udnUQ", "name": "Prime Video", "franchise": "film" },
+      { "id": "UCVTQuK2CaWaTgSsoNkn5AiQ", "name": "HBO", "franchise": "tv" },
+      { "id": "UC6pGDc4bFGD1_36IKv3FnYg", "name": "Crunchyroll", "franchise": "tv", "tags": ["anime"] }
+    ],
+    "series": "(?i)\\bseason \\d|\\bseries\\b|\\bepisode|\\bpart \\d of\\b|\\blimited series\\b|\\bshow\\b",
+    "movie": "(?i)\\bmovie\\b|\\bfilm\\b|in theaters|in cinemas|only in theat"
+  },
+  "random": {
+    "about": "Random takes a story only when its title or its first lines name one of the reader's topics (scripts/updatr/reader.mjs): two points for the whole topic, one for its last word ('shooter' of 'Arena shooter'). spread: the most it takes from one outlet in a run.",
+    "minPoints": 1,
+    "spread": 2
+  }
+}
