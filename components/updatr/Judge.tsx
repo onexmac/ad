@@ -17,9 +17,9 @@ import { isHolding } from "./HoldImage";
  * should have a bit of a red overlay cover on it.").
  *
  * - A finger that slides a post to the left clears it as it goes: its words
- *   flap out, letter by letter, left to right, and its picture glitches out,
- *   the same picture element breaking into bands that jump and close to a
- *   line. In their place the two keys come in from its right edge, less
+ *   flap out, letter by letter, left to right, and its picture glitches out
+ *   the same way, in columns, left to right with the finger (glitchAt). In
+ *   their place the two keys come in from its right edge, less
  *   (dislike) leading, more (like) behind it. Slid back, it all comes back
  *   the same way round.
  * - Let go past OPEN_SHARE of the way (or flung), it stays cleared with the
@@ -334,57 +334,56 @@ export function useGroundOut(out: MotionValue<number>) {
 
 /* ---------- the picture ---------- */
 
-const STEPS = 14;
-/** A fixed noise for step `s`, draw `k`: the same glitch each time through, so coming back retraces it. */
+/** The picture goes over this share of the clearing, left to right, with the words (FLAP_FROM … FLAP_TO). */
+const SWEEP_FROM = FLAP_FROM;
+const SWEEP_TO = 0.85;
+/** The glitching edge's width, and the picture's columns, as shares of its width (%). */
+const EDGE = 22;
+const COLUMNS = 36;
+/** How often the edge's columns flicker anew along the slide. */
+const FLICKERS = 90;
+/** A fixed noise for draw `s`, `k`: the same glitch each time through, so coming back retraces it. */
 const noise = (s: number, k: number) => {
   const t = Math.sin(s * 12.9898 + k * 78.233) * 43758.5453;
   return t - Math.floor(t);
 };
+/** The columns' edges, each a little off the even grid, the same every time. */
+const CUTS = Array.from({ length: COLUMNS + 1 }, (_, k) => (k === 0 ? 0 : k === COLUMNS ? 100 : (k * 100) / COLUMNS + (noise(0.5, k) - 0.5) * (60 / COLUMNS)));
 
 /**
- * The picture's glitch at `v` (0 whole, 1 gone), in steps, as a broken
- * signal: bands of it drop out, what is left jumps sideways and flashes, and
- * it closes to a line round its middle and goes. A clip and a shift on the
- * one picture element, never a copy laid over it.
+ * The picture's glitch at `v` (0 whole, 1 gone), vertical (Marcos, 8 Dec:
+ * "The glitch has to be vertical so it fades as the finger slides like the
+ * text flap out"): it goes from left to right with the finger, as the words
+ * do, in columns. Left of the moving edge it is gone, right of it whole, and
+ * on the edge its columns flicker, fewer kept the further left, anew as the
+ * finger moves on and held while it rests. A clip on the one picture
+ * element, never a copy laid over it; slid back it returns the same way.
  */
 function glitchAt(v: number) {
-  if (v <= 0.001) return { clip: "none", shift: 0, flash: "none", alpha: 1 };
-  if (v >= 0.999) return { clip: "inset(50% 0% 50% 0%)", shift: 0, flash: "none", alpha: 0 };
-  const s = Math.ceil(v * STEPS);
-  const q = s / STEPS;
-  const keep = 100 * (1 - q) ** 1.15;
-  const mid = 50 + (noise(s, 1) - 0.5) * (100 - keep) * 0.7;
-  const top = Math.max(0, mid - keep / 2);
-  const bottom = Math.min(100, mid + keep / 2);
-  // One or two bands of what is left drop out.
-  const cuts = [noise(s, 2), noise(s, 3)].slice(0, q > 0.4 ? 2 : 1).map((r, k) => {
-    const at = top + (bottom - top) * r;
-    const h = (bottom - top) * (0.06 + 0.12 * noise(s, 4 + k));
-    return [Math.max(top, at - h / 2), Math.min(bottom, at + h / 2)] as const;
-  });
-  cuts.sort((a, b) => a[0] - b[0]);
+  if (v <= SWEEP_FROM) return "none";
+  if (v >= SWEEP_TO) return "inset(0% 0% 0% 100%)";
+  const p = ((v - SWEEP_FROM) / (SWEEP_TO - SWEEP_FROM)) * (100 + EDGE) - EDGE / 2;
+  const s = Math.floor(v * FLICKERS);
   const bands: [number, number][] = [];
-  let y = top;
-  for (const [a, b] of cuts) {
-    if (a > y) bands.push([y, a]);
-    y = Math.max(y, b);
+  for (let i = 0; i < COLUMNS; i++) {
+    const a = CUTS[i];
+    const b = CUTS[i + 1];
+    const t = ((a + b) / 2 - (p - EDGE / 2)) / EDGE;
+    if (!(t >= 1 || (t > 0 && noise(s, i + 1) < t))) continue;
+    const last = bands[bands.length - 1];
+    if (last && Math.abs(last[1] - a) < 0.001) last[1] = b;
+    else bands.push([a, b]);
   }
-  if (bottom > y) bands.push([y, bottom]);
-  const poly = bands.map(([a, b]) => `0% ${a.toFixed(2)}%, 100% ${a.toFixed(2)}%, 100% ${b.toFixed(2)}%, 0% ${b.toFixed(2)}%`).join(", ");
-  const shift = (noise(s, 6) - 0.5) * 2 * (4 + 16 * q);
-  const lit = noise(s, 7);
-  const flash = lit > 0.55 ? `brightness(${(1.25 + 0.6 * q).toFixed(2)}) contrast(${(1.4 + 0.8 * q).toFixed(2)})` : "none";
-  const alpha = q > 0.6 && noise(s, 8) > 0.6 ? 0.45 : 1;
-  return { clip: `polygon(${poly})`, shift, flash, alpha };
+  if (!bands.length) return "inset(0% 0% 0% 100%)";
+  if (bands.length === 1 && bands[0][0] <= 0 && bands[0][1] >= 100) return "none";
+  const poly = bands.map(([a, b]) => `${a.toFixed(2)}% 0%, ${a.toFixed(2)}% 100%, ${b.toFixed(2)}% 100%, ${b.toFixed(2)}% 0%`).join(", ");
+  return `polygon(${poly})`;
 }
 
 /** The style that glitches the picture's own box out as `out` grows (and back in as it falls). */
 export function useGlitch(out: MotionValue<number>) {
-  const clipPath = useTransform(out, (v) => glitchAt(v).clip);
-  const x = useTransform(out, (v) => glitchAt(v).shift);
-  const filter = useTransform(out, (v) => glitchAt(v).flash);
-  const opacity = useTransform(out, (v) => glitchAt(v).alpha);
-  return { clipPath, x, filter, opacity };
+  const clipPath = useTransform(out, glitchAt);
+  return { clipPath };
 }
 
 /* ---------- the keys ---------- */
