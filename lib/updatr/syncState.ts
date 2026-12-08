@@ -16,11 +16,12 @@
 
 /**
  * What an entry of the taste log is: a verdict (more or less like this), a
- * follow, and the telemetry (lib/updatr/telemetry.ts): an opening, and the
- * share of the story taken in. "read" is the old fixed twenty seconds,
- * kept as it was logged.
+ * follow, and the telemetry (lib/updatr/telemetry.ts): an opening, the
+ * share of the story taken in, an entry brought forward on its page, and the
+ * share of it taken in there while it was the open one. "read" is the old
+ * fixed twenty seconds, kept as it was logged.
  */
-export type Source = "verdict" | "follow" | "read" | "open" | "time";
+export type Source = "verdict" | "follow" | "read" | "open" | "time" | "forward" | "stay";
 
 /** One entry of the taste log, or the mark left where one was taken back. */
 export type Mark =
@@ -60,7 +61,7 @@ const MAX_FEATURES = 24;
 
 const ID = /^[a-z0-9][a-z0-9._:-]{0,79}$/i;
 const FEATURE = /^[\p{L}\p{N}][\p{L}\p{N} ._:#+&'-]{0,59}$/u;
-const SOURCES = new Set<string>(["verdict", "follow", "read", "open", "time"]);
+const SOURCES = new Set<string>(["verdict", "follow", "read", "open", "time", "forward", "stay"]);
 /** A time a device could have written: not past tomorrow (0 is a follow the app starts with). */
 const time = (v: unknown, now: number): number | null =>
   typeof v === "number" && Number.isFinite(v) && v >= 0 && v < now + 86_400_000 ? Math.floor(v) : null;
@@ -159,6 +160,8 @@ export function digest(s: SyncState): {
   dislikes: string[];
   follows: string[];
   opened: Opened[];
+  /** What the reader saw (opened, brought forward or judged), the latest first: the research leaves its topics alone unless they move. */
+  seen: string[];
   mix: { watched: number; sources: number; random: number };
 } {
   const verdicts = Object.entries(s.taste)
@@ -182,6 +185,12 @@ export function digest(s: SyncState): {
     o.at = Math.max(o.at, m.at);
     opened.set(id, o);
   }
+  // Seen: the shared list (opened, brought forward, judged), and any entry the log has one of those marks for.
+  const marked = Object.entries(s.taste)
+    .filter(([k]) => /\|(open|time|forward|verdict)$/.test(k))
+    .sort((a, b) => b[1].at - a[1].at)
+    .map(([k]) => k.slice(0, k.lastIndexOf("|")));
+  const seen = [...new Set([...[...s.seen].reverse(), ...marked])].slice(0, 200);
   return {
     likes: verdicts.filter((v) => v.like).map((v) => v.id).slice(0, 60),
     dislikes: verdicts.filter((v) => !v.like).map((v) => v.id).slice(0, 60),
@@ -190,6 +199,7 @@ export function digest(s: SyncState): {
       .sort((a, b) => b[1].share - a[1].share || b[1].at - a[1].at)
       .slice(0, 40)
       .map(([id, o]) => ({ id, share: Math.round(o.share * 100) / 100 })),
+    seen,
     // Numbers only: the research turns them into how many stories of each it brings (scripts/updatr/generate.mjs).
     mix: { ...(s.mix ? { watched: s.mix.watched, sources: s.mix.sources } : DEFAULT_MIX), random: randomOf(s.mix ?? DEFAULT_MIX) },
   };
@@ -197,3 +207,7 @@ export function digest(s: SyncState): {
 
 /** A time mark's weight at a whole story taken in (lib/updatr/telemetry.ts, TIME). */
 export const TIME_FULL = 20 / 30;
+/** A forward mark's weight: an entry brought forward on its page, half an opening. */
+export const FORWARD = 10 / 30;
+/** A stay mark's weight at all of an entry taken in on its page, half a time mark's. */
+export const STAY_FULL = 10 / 30;

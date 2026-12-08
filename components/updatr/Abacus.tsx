@@ -1,11 +1,21 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
 import { haptic } from "@/lib/histok/haptic";
-import { contentY, scrollTarget, scrollTop, viewHeight } from "@/lib/updatr/scroller";
+import { contentY, scrollTarget, scrollToY, scrollTop, viewHeight } from "@/lib/updatr/scroller";
 
 export type Section = { anchor: string; label: string; folio: string };
 
+/**
+ * The abacus driven by a finger that started on the box (BottomBar): `start`
+ * brings it up, `move` and `end` follow that finger, `cancel` lets it go.
+ */
+export type AbacusDrive = {
+  start: () => boolean;
+  move: (clientY: number) => void;
+  end: (clientY: number) => void;
+  cancel: () => void;
+};
 /** A bead: a square, the sheet's two units. */
 const BEAD = 8;
 /** The least room between two beads: they never touch. */
@@ -37,6 +47,23 @@ const LINGER_MS = 1400;
  * and the line stays while the finger is on it. Then it folds back into the
  * box a moment after the scroll stops.
  *
+ * It also rises from the box itself (Marcos, 8 Dec: "While closed, sliding
+ * up in the menu box should bring the slider (and be able to interact in the
+ * same motion)"), in one slide (Marcos, 8 Dec: "while sliding from the box
+ * the first time it registers until user gets to its current tiny, if he
+ * keeps going up it goes to the top, scrolling down from the current tiny
+ * then it goes down. The key idea is for the box with a slide to bring on the
+ * tinies (it's a reveal but the goal is for it to be one single slide, not a
+ * slide to reveal, release and then slide to use)"). A finger that slides up
+ * off the closed box brings the line up and goes on through it; on its way up
+ * it passes the sections after the one in view and nothing moves. At the lit
+ * bead it takes the line, with a tick, and from there it is the slide on the
+ * line, the same way round (once the slider driving the issue the other way
+ * round: "The sliding for the box menu is inverted to the scroll boxes. Keep
+ * the og scroll"): up to the sections before, to the top; down to the ones
+ * after. Where the finger lets go, the issue stays; back on the lit bead, the
+ * issue is back where it was.
+ *
  * `right` and `bottom`: the box's place, so the line rises from its middle.
  */
 export function Abacus({
@@ -46,6 +73,7 @@ export function Abacus({
   bottom,
   box,
   onScrub,
+  drive: driveRef,
 }: {
   sections: Section[];
   hidden: boolean;
@@ -55,6 +83,8 @@ export function Abacus({
   box: number;
   /** Take the issue to a section at once while the finger slides (null: the finger is off). */
   onScrub: (anchor: string | null) => void;
+  /** Filled here: the line driven by a finger that started on the box. */
+  drive?: RefObject<AbacusDrive | null>;
 }) {
   const n = sections.length;
   const beads = useRef<(HTMLSpanElement | null)[]>([]);
@@ -68,6 +98,9 @@ export function Abacus({
   const centre = useRef(0);
   const target = useRef(0);
   const raf = useRef(0);
+  const root = useRef<HTMLDivElement>(null);
+  // A finger from the box: whether it has reached the lit bead, the section and the place it started at, the section it is at.
+  const lift = useRef<{ engaged: boolean; from: number; top0: number; at: number } | null>(null);
   const length = n * BEAD + Math.max(0, n - 1) * GAP_MIN + SPARE;
 
   /** Each section's first page, from the issue's top. */
@@ -131,7 +164,7 @@ export function Abacus({
   const hideLater = () => {
     window.clearTimeout(linger.current);
     linger.current = window.setTimeout(() => {
-      if (!scrub.current) setShown(false);
+      if (!scrub.current && !lift.current) setShown(false);
     }, LINGER_MS);
   };
 
@@ -185,9 +218,72 @@ export function Abacus({
     wake();
   };
 
+  // The finger from the box (above): the line follows it the way it follows a finger on itself.
+  useEffect(() => {
+    if (!driveRef) return;
+    const release = () => {
+      lift.current = null;
+      if (scrub.current) {
+        scrub.current = null;
+        onScrub(null);
+      }
+      hideLater();
+    };
+    /** The issue at the section `i`; at the one it started at, back where it was. */
+    const take = (l: NonNullable<typeof lift.current>, i: number) => {
+      if (i === l.at) return;
+      l.at = i;
+      if (!scrub.current) scrub.current = { id: -1, at: -1 };
+      if (i !== l.from) return go(i);
+      scrub.current.at = i;
+      haptic.select();
+      scrollToY(l.top0);
+      hereRef.current = i;
+      setHere(i);
+      measure();
+      follow();
+    };
+    driveRef.current = {
+      start: () => {
+        if (hidden || n < 2) return false;
+        window.clearTimeout(linger.current);
+        measure();
+        follow();
+        lift.current = { engaged: false, from: hereRef.current, top0: scrollTop(), at: hereRef.current };
+        setShown(true);
+        haptic.select();
+        return true;
+      },
+      move: (y) => {
+        const l = lift.current;
+        const r = root.current?.getBoundingClientRect();
+        if (!l || !r) return;
+        const i = y <= r.bottom ? under(y, r.top) : n;
+        if (!l.engaged) {
+          // Coming up, it registers at the lit bead (or past it, on a quick slide), with a tick; nothing moves before.
+          if (i > l.from) return;
+          l.engaged = true;
+          scrub.current = { id: -1, at: l.from };
+          haptic.select();
+        }
+        take(l, Math.min(i, n - 1));
+      },
+      end: (y) => {
+        if (lift.current) driveRef.current?.move(y);
+        release();
+      },
+      cancel: release,
+    };
+    return () => {
+      driveRef.current = null;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [driveRef, hidden, n, sections]);
+
   const on = shown && !hidden && n > 1;
   return (
     <div
+      ref={root}
       aria-hidden
       className={`abacus ${on ? "abacus-on" : ""}`}
       style={{ right: `calc(${right} + ${box / 2}px - var(--abacus-hit) / 2)`, bottom: `calc(${bottom} + ${box}px + var(--abacus-lift))`, height: length, "--abacus-n": n } as React.CSSProperties}

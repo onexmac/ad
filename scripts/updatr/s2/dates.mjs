@@ -20,6 +20,19 @@
  * One story, one telling: the poster keeps the id of the last story it was
  * told of (`asked`), through the audit's posters too, so a story never asks
  * twice; a game is asked once a run, for its newest such story.
+ *
+ * The followed games' own posts on Steam count as such stories, every run,
+ * whether the issue carries them or not (Marcos, 8 Dec: "Weird that no first
+ * descendant content isn't at posters. Or call of duty. The finals also have
+ * something for the 10th"), and two more rules read them before any query:
+ *
+ *   schedule  a maintenance or patch notice whose schedule table says when it
+ *             ends, naming the update it brings ("Update 1.4.11" in The
+ *             First Descendant's notice for 9 to 10 Dec): dated, the
+ *             instant the maintenance ends;
+ *   beat      a game that patches on a beat (THE FINALS: "Update 12.4.0",
+ *             "12.5.0", "12.6.0", a week apart): the next one, expected a beat
+ *             after the last, until its post says otherwise.
  */
 import fs from "node:fs";
 import Anthropic from "@anthropic-ai/sdk";
@@ -52,7 +65,7 @@ ${story.url ?? ""}
 
 ${poster ? `Its poster now says: ${poster.label}${poster.name ? ` (${poster.name})` : ""}, ${poster.state}${poster.at ? ` ${poster.at}` : poster.window ? ` ${poster.window}` : ""}.` : "It has no poster yet."}
 
-Find ${game.name}'s next season or major update that has not started yet, and the day it starts. If the story's own season, update or release has not started yet, that is the one. Search the studio's and publisher's own pages first; a few searches at most.
+Find ${game.name}'s next season or major update that has not started yet, and the day it starts. If the story's own season, update or release has not started yet, that is the one. Search the studio's and publisher's own pages first; a few searches at most. When the studio hasn't given the day, a credible estimate counts, as "expected": a games outlet's report of the schedule, a datamine or leak it reports, or the game's own steady rhythm of seasons; give its day, or its window ("Late January"), and its site.
 
 Answer with one JSON object and nothing else:
 {"label": short ("Season 2", "Version 3.5", or the update's name), "name": what it brings, short, or null, "state": "dated" if the studio or publisher gave the date, "expected" for someone else's estimate, "tba" if nothing is announced, "at": "YYYY-MM-DD" as announced, or an ISO instant in UTC only when a source gives the time with its zone, else null, "window": for an estimate without a day ("Late January"), else null, "now": what is live now, at most 22 characters ("3.4 is live"), or null, "source": the site, "url": the page that gives the date, or null}
@@ -102,6 +115,73 @@ function dayOf(window, date) {
   const at = `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
   return Number.isNaN(Date.parse(at)) ? null : at;
 }
+
+/* ---------- the game's own posts, by rule ---------- */
+
+/** A schedule table's zones, hours from UTC. */
+const ZONES = { UTC: 0, GMT: 0, PST: -8, PDT: -7, MST: -7, CST: -6, EST: -5, EDT: -4, BST: 1, CET: 1, CEST: 2, KST: 9, JST: 9 };
+/** A row's span: "2026.12.09 (Wed) 21:00 – 2026.12.10 (Thu) 07:00" (dots, hyphens or slashes). */
+const SPAN = /(\d{4})[./-](\d{1,2})[./-](\d{1,2})\s*(?:\([A-Za-z]+\))?\s*(\d{1,2}):(\d{2})\s*[–—~-]\s*(\d{4})[./-](\d{1,2})[./-](\d{1,2})\s*(?:\([A-Za-z]+\))?\s*(\d{1,2}):(\d{2})/;
+/** What a post names, never a bare number (a schedule's dates are numbers too). */
+const NAMED = /\b(season\s+\d+(?:\s+reloaded)?|version\s+\d+(?:\.\d+)+|update\s+\d+(?:\.\d+)+|patch\s+\d+(?:\.\d+)+|chapter\s+\d+)\b/i;
+const dayIn = (ms) => new Date(ms - 6 * 3600000).toISOString().slice(0, 10);
+
+/**
+ * A maintenance or patch notice's schedule: the update it names, the instant
+ * the maintenance ends (the first row whose zone is known), and the first
+ * thing it lists. Null when it names no update (a plain maintenance).
+ */
+export function scheduleOf(post) {
+  if (!/maintenance|schedule/i.test(post.title ?? "")) return null;
+  const lines = (post.text ?? "").split("\n").map((l) => l.trim());
+  let end = null;
+  for (let i = 0; i < lines.length && end === null; i++) {
+    const zone = lines[i].match(/^([A-Z]{3,4})$/)?.[1] ?? lines[i].match(/^([A-Z]{3,4})\b/)?.[1];
+    if (!(zone in ZONES)) continue;
+    const m = (SPAN.exec(lines[i]) ?? SPAN.exec(lines[i + 1] ?? ""));
+    if (!m) continue;
+    const [, , , , , , y, mo, d, h, mi] = m.map(Number);
+    end = Date.UTC(y, mo - 1, d, h - ZONES[zone], mi);
+  }
+  const named = (post.text ?? "").match(NAMED)?.[1] ?? (post.title ?? "").match(NAMED)?.[1];
+  if (end === null || !named) return null;
+  const at = lines.findIndex((l) => /^■?\s*(maintenance|update|patch)?\s*details/i.test(l));
+  const first = at >= 0 ? lines.slice(at + 1).find((l) => /^[-•·]\s*\S/.test(l)) : null;
+  return { label: titled(named), at: new Date(end).toISOString().replace(/\.000Z$/, "Z"), name: first ? str(first.replace(/^[-•·]\s*/, "").replace(/['‘’]/g, ""), 60) : null };
+}
+
+/**
+ * The next patch of a game that patches on a beat: its last three "Update
+ * X.Y.Z" posts a steady week or two apart (a day either way), the next
+ * expected a beat after the last, its minor number one up. Null when there is
+ * no beat or its day has passed.
+ */
+export function beatOf(posts, date) {
+  const ups = posts
+    .filter((p) => /^update\s+\d+\.\d+\.\d+\s*$/i.test(p.title ?? "") && p.published)
+    .sort((a, b) => Date.parse(b.published) - Date.parse(a.published))
+    .slice(0, 4);
+  if (ups.length < 3) return null;
+  const at = ups.map((p) => Date.parse(p.published));
+  const gaps = at.slice(1).map((t, i) => (at[i] - t) / 86400000);
+  const beat = Math.round([...gaps].sort((a, b) => a - b)[Math.floor(gaps.length / 2)]);
+  if (beat < 6 || beat > 15 || gaps.some((g) => Math.abs(g - beat) > 1)) return null;
+  const day = dayIn(at[0] + beat * 86400000);
+  if (day <= date) return null;
+  const [maj, min] = ups[0].title.match(/(\d+)\.(\d+)\.\d+/).slice(1).map(Number);
+  return { label: `Update ${maj}.${min + 1}.0`, at: day, url: ups[0].url, last: ups[0] };
+}
+
+/** A game's own post as a story the query may be asked of (asked once: its id). */
+const storyOf = (post) => ({
+  id: `stm-${post.key}`,
+  franchise: post.franchise,
+  title: post.title,
+  dek: (post.text ?? "").replace(/\s+/g, " ").slice(0, 280),
+  source: "Steam",
+  url: post.url,
+  date: post.published ? dayIn(Date.parse(post.published)) : undefined,
+});
 
 /** The model's answer as a poster (NextModel), or null when it is not one. */
 function posterOf(raw, franchise, date) {
@@ -161,18 +241,45 @@ async function ask(client, date, game, story, poster) {
  * today, which s2 leaves alone when they have a day. Returns posters in the
  * audit's shape (NextModel) with `asked`, each over the game's old one.
  */
-export async function datePosters({ entries, posters, fresh = [], date, store, cap, log = console.log }) {
+export async function datePosters({ entries, official = [], posters, fresh = [], date, store, cap, log = console.log }) {
   const before = new Map(posters.map((n) => [n.franchise, n]));
   const settled = new Set(fresh.filter((n) => n.at).map((n) => n.franchise));
+  const out = [];
+  // A poster dated ahead, no later than `at`: what the rule found is no news.
+  const ahead = (n, at) => n?.at && n.at.slice(0, 10) > date && n.at.slice(0, 10) <= at.slice(0, 10) && n.state === "dated";
+  // The game's own posts, by rule first: a schedule notice, else the beat.
+  const recent = official.filter((p) => GAMES.has(p.franchise) && p.published && dayIn(Date.parse(p.published)) >= dayIn(Date.parse(`${date}T12:00:00-06:00`) - 21 * 86400000));
+  const ruled = new Set();
+  for (const franchise of GAMES.keys()) {
+    const posts = recent.filter((p) => p.franchise === franchise).sort((a, b) => Date.parse(b.published) - Date.parse(a.published));
+    const old = before.get(franchise) ?? fresh.find((n) => n.franchise === franchise);
+    const notice = posts.map((p) => ({ p, s: scheduleOf(p) })).find(({ s }) => s && s.at.slice(0, 10) >= date && Date.parse(s.at) > Date.parse(`${date}T00:00:00-06:00`));
+    const beat = notice ? null : beatOf(official.filter((p) => p.franchise === franchise), date);
+    const rule = notice
+      ? { label: notice.s.label, name: notice.s.name, state: "dated", at: notice.s.at, url: notice.p.url, why: "schedule" }
+      : beat
+        ? { label: beat.label, name: null, state: "expected", at: beat.at, url: beat.url, why: "beat" }
+        : null;
+    if (!rule) continue;
+    ruled.add(franchise);
+    if (ahead(old, rule.at) && (old.label ?? "").toLowerCase() !== rule.label.toLowerCase()) continue;
+    out.push({ franchise, label: rule.label, name: rule.name, state: rule.state, at: rule.at, window: null, now: old?.now ?? null, source: "Steam", url: rule.url, also: [], ...(old?.asked ? { asked: old.asked } : {}) });
+    log(`dates: ${franchise} ${rule.label} ${rule.state} ${rule.at}, by rule (${rule.why})`);
+  }
   const due = new Map();
-  for (const e of [...entries].sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""))) {
+  // A game's own post asks only for a poster with no day or window ahead: one that has one is told by the stories.
+  const dated = (f) => {
+    const n = before.get(f);
+    return !!n && n.state !== "tba" && (n.at ? n.at.slice(0, 10) > date : !!n.window);
+  };
+  const told = [...entries, ...recent.map(storyOf).filter((e) => !dated(e.franchise))].filter((e) => !ruled.has(e.franchise));
+  for (const e of told.sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""))) {
     if (!isAbout(e) || due.has(e.franchise) || settled.has(e.franchise)) continue;
     if (before.get(e.franchise)?.asked === e.id) continue;
     due.set(e.franchise, e);
   }
-  if (!due.size) return [];
+  if (!due.size) return out;
 
-  const out = [];
   let client = null;
   let spent = null;
   const canAsk = !!(process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN) && store?.kind !== "none";

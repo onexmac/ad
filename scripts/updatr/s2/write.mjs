@@ -44,7 +44,7 @@ const PROMPT = (date, stories) => `Today is ${date}. You write for Updatr, a mag
 
 For each story return:
 - "key": as given.
-- "keep": false only if it is not news after all (a deal, a guide, an opinion piece, a list, a community post, promotion with nothing new); else true.
+- "keep": false only if it is not news after all (a deal, a guide, an opinion piece, a list, a community post, promotion with nothing new), or, where the story says what the reader already saw, if it tells them nothing new over it (the same news from another outlet); else true.
 - "title": specific and short, plain English, never the game's name alone.
 - "dek": one line, at most 140 characters: what it is and why it matters.
 - "body": 2 or 3 short paragraphs, at most 500 characters each: the facts and dates in the text, what to watch. Your own words, never copied sentences; nothing the text doesn't say.
@@ -60,7 +60,7 @@ ${stories
   .map(
     (s) => `
 [${s.key}] from ${s.source}, ${PART[s.part]}${s.game ? ` (${s.game})` : ""}, published ${s.date ?? "unknown"}; the rules read it as ${s.kind}, ${s.status}${s.when ? `, dated ${s.when}` : ""}
-TITLE: ${s.title}
+TITLE: ${s.title}${s.saw ? `\nTHE READER ALREADY SAW: ${s.saw}` : ""}
 TEXT: ${s.text || "(none)"}`,
   )
   .join("\n")}`;
@@ -89,7 +89,8 @@ export async function write(entries, picks, { date, store, cap, log = console.lo
   }
   if (spent + WRITER_BUDGET > cap) return skip(`month at $${spent.toFixed(2)} of $${cap}`);
 
-  const stories = picks.map((p, i) => ({ ...entries[i], key: p.c.key, part: p.v.part, game: p.v.game, text: p.c.text }));
+  // `saw`: the story the reader already saw on this topic (rules.mjs, pick): this one goes on only if it moved.
+  const stories = picks.map((p, i) => ({ ...entries[i], key: p.c.key, part: p.v.part, game: p.v.game, text: p.c.text, saw: p.update?.of }));
   try {
     const client = new Anthropic();
     const message = await client.beta.messages

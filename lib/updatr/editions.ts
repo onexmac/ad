@@ -1,11 +1,16 @@
 import type { Cover, Item, NextUp } from "@/data/updatr/types";
 import { rawEditions } from "@/data/updatr/index";
+import franchiseList from "@/data/updatr/franchises.json";
+import { fold, namesOf } from "./tells.mjs";
 
 /**
  * Weekly editions (Nº = ISO week), written by scripts/updatr/edition.mjs and
- * listed in data/updatr/index.ts, newest first. The daily run updates the
- * week's file; public/kit/updatr/latest.json mirrors the newest one so the app
- * can pick up an update without a reload.
+ * listed in data/updatr/index.ts, newest first. Three runs a day update the
+ * week's file: the 6 am edition, the 1 pm refresh (the stories the reader saw
+ * rotate out for new ones: marked `away`, left out here) and the 7 pm full
+ * edition (more of them, and the rotated ones back: what the archive keeps).
+ * public/kit/updatr/latest.json mirrors the newest one so the app can pick up
+ * an update without a reload.
  */
 export type Edition = {
   year: number;
@@ -19,11 +24,24 @@ export type Edition = {
   next: NextUp[];
   /** The cover's clip and the entry it is of, when the week has one. */
   cover?: Cover;
+  /** Which of the day's editions wrote it last: the 7 pm full one runs to more pages a section. */
+  run?: "morning" | "refresh" | "full";
 };
 
+/** What the live issue shows: not what the refresh rotated out. */
+const live = (list: Item[] | undefined) => (list ?? []).filter((i) => !i.away);
+
+const NAMES = namesOf(franchiseList);
+
+/**
+ * One thing, once: a video a story of the issue already tells is that
+ * story's, never a plate beside it (lib/updatr/tells.mjs). The edition run
+ * folds before it writes; this folds what was written before it did.
+ */
 const asEdition = (raw: unknown): Edition => {
   const r = raw as Edition;
-  return { year: r.year, week: r.week, date: r.date, updatedAt: r.updatedAt, items: r.items ?? [], suggestions: r.suggestions ?? [], next: r.next ?? [], ...(r.cover ? { cover: r.cover } : {}) };
+  const [items, suggestions] = fold([live(r.items), live(r.suggestions)], NAMES) as [Item[], Item[]];
+  return { year: r.year, week: r.week, date: r.date, updatedAt: r.updatedAt, items, suggestions, next: r.next ?? [], ...(r.cover ? { cover: r.cover } : {}), ...(r.run ? { run: r.run } : {}) };
 };
 
 export const editions: Edition[] = rawEditions.map(asEdition);

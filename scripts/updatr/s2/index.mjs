@@ -5,15 +5,18 @@
  *   stories   what the collector kept these last days (store.mjs), and the
  *             feeds read again now (feeds.mjs)
  *   picks     the rules (rules.mjs, data/updatr/s2.json): each part ranked
- *             and capped by the reader's mix, nothing the issue already tells
+ *             and capped by the reader's mix, nothing the issue already tells,
+ *             nothing the reader already saw unless it moved
  *   words     the writer (write.mjs), within the month's cap; else the
  *             feeds' own lines
  *
  * Watched's picks are the issue's items; Sources' its suggestions; Random's
  * its random. The posters (next) are the weekly audit's
  * (scripts/updatr/generate.mjs) and s2's dates (dates.mjs, run by the
- * edition once the week's stories are merged); the pictures of older stories
- * are the audit's.
+ * edition once the week's stories are merged, with the followed games'
+ * official posts: `official`); the pictures of older stories are the audit's.
+ * The channels' uploads the collector kept (`uploads`) go to the edition's
+ * trailers and Shorts (scripts/updatr/channels.mjs), never to the stories.
  */
 import fs from "node:fs";
 import { pageText, readAll } from "./feeds.mjs";
@@ -27,7 +30,7 @@ const FRANCHISES = JSON.parse(fs.readFileSync(new URL("../../../data/updatr/fran
 /** A chosen story with fewer words than this has its page read for more. */
 const THIN = 300;
 
-export async function s2Brief({ date, days, current, previous, taste, extraSeen = [], log = console.log }) {
+export async function s2Brief({ date, days, current, previous, taste, extraSeen = [], scale = 1, limit = null, log = console.log }) {
   const R = compile(RULES);
   const store = await openStore();
   let kept = [];
@@ -36,21 +39,34 @@ export async function s2Brief({ date, days, current, previous, taste, extraSeen 
   } catch (err) {
     log(`s2: store not reachable (${err instanceof Error ? err.message : err}); reading the feeds only`);
   }
+  const uploads = kept.filter((c) => c.upload);
+  kept = kept.filter((c) => !c.upload);
   const { candidates: now, health } = await readAll(RULES, { log });
   // The same story read twice: the newer reading, which has its whole text.
   const byKey = new Map(kept.map((c) => [c.key, c]));
   for (const c of now) byKey.set(c.key, c);
   const all = [...byKey.values()];
+  // The followed games' own posts, the ones the rules drop too (a maintenance notice says when the update lands).
+  const official = all.filter((c) => c.official && c.franchise);
 
   const seen = [...(current?.items ?? []), ...(current?.suggestions ?? []), ...(previous?.items ?? []), ...(previous?.suggestions ?? []), ...extraSeen];
   const mix = taste?.mix ?? DEFAULT_MIX;
   const topics = taste?.topics?.length ? taste.topics : [...new Set(FRANCHISES.map((f) => f.genre).filter(Boolean))];
-  const { picks, caps, tally } = pick(all, { rules: R, mix, topics, seen });
+  // What the reader saw (opened, expanded, judged): its topic stays closed until it moves (rules.mjs).
+  // What the week's issue holds of each part, so the run keeps the issue in the reader's weights (rules.mjs, pick).
+  const live = (e) => !e.away && !e.mock && !e.reel;
+  const have = {
+    watched: (current?.items ?? []).filter(live).length + extraSeen.length,
+    sources: (current?.suggestions ?? []).filter((e) => live(e) && !e.random).length,
+    random: (current?.suggestions ?? []).filter((e) => live(e) && e.random).length,
+  };
+  const { picks, caps, room, tally } = pick(all, { rules: R, mix, topics, seen, read: taste?.seen ?? [], scale, limit, have });
   log(
     `s2: ${all.length} stories (${kept.length} kept, ${now.length} read now); dropped ${Object.entries(tally.dropped)
       .map(([k, n]) => `${k} ${n}`)
-      .join(", ")}; ${tally.twins} twins, ${tally.told} already told; ` +
-      `mix ${mix.watched}:${mix.sources}:${mix.random} → caps ${caps.watched}/${caps.sources}/${caps.random}, picked ${picks.watched.length}/${picks.sources.length}/${picks.random.length}`,
+      .join(", ")}; ${tally.twins} twins, ${tally.told} already told, ${tally.saw} seen by the reader (${tally.moved} moved on); ` +
+      `mix ${mix.watched}:${mix.sources}:${mix.random} → shares ${caps.watched}/${caps.sources}/${caps.random} of ${room.size}, picked ${picks.watched.length}/${picks.sources.length}/${picks.random.length}` +
+      `${Object.keys(tally.filled).length ? ` (filled: ${Object.entries(tally.filled).map(([p, n]) => `${p} +${n}`).join(", ")})` : ""}${tally.short ? `, ${tally.short} short` : ""}`,
   );
 
   // A story whose feed gave a line or two: its page's own paragraphs, read once now.
@@ -80,5 +96,5 @@ export async function s2Brief({ date, days, current, previous, taste, extraSeen 
     writer: done.used ? `$${done.cost.toFixed(3)}` : done.why,
     failed: Object.fromEntries(Object.entries(health).filter(([, v]) => typeof v === "string")),
   };
-  return { brief, store, run };
+  return { brief, store, run, uploads, official };
 }

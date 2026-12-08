@@ -1,7 +1,8 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import type { Item } from "@/data/updatr/types";
-import { recordOpen, recordTime } from "./taste";
+import { recordOpen, recordStay, recordTime } from "./taste";
 
 /*
  * Telemetry (Marcos, 7 Dec: "Let's add telemetry"): what the reader does with
@@ -22,6 +23,16 @@ import { recordOpen, recordTime } from "./taste";
  *
  * One visit at a time: it starts when a story opens and is logged when it
  * closes, or when the app is put away mid-visit.
+ *
+ * And on the pages, without opening anything (Marcos, 8 Dec: "Do you have
+ * telemetry on what i expand, not only what I play or open? How long i stay
+ * watching a screen with certain post open?"), weaker again:
+ *
+ * - forward: an entry brought forward by a tap (a plate on a sheet, a paper
+ *   in a stack), not the one a page opens on;
+ * - stay: how long its page stayed on screen while it was the open one, as a
+ *   share of what there is to take in there (useStay): a picture and its
+ *   caption, or a trailer rolling in place, of which the share played.
  */
 
 /** Words read per second (about 240 a minute). */
@@ -111,4 +122,50 @@ export function videoClock(itemId: string, time: number | undefined, duration: n
     v.playing = playing;
     tick(v);
   }
+}
+
+/** Less than this on a page is passing by, not staying. */
+const STAY_FROM = 2;
+
+/** Seconds a picture and its caption take to take in, on its page. */
+export const glanceSeconds = (item: Item) => LOOK_SECONDS + item.title.split(/\s+/).filter(Boolean).length / WORDS_PER_SECOND;
+
+/**
+ * Telemetry: an entry staying on screen as its page's open one (`active`:
+ * open, its page in view, not away in its article). The seconds count while
+ * the app is in view, and the share is logged when it stops being active, or
+ * when the app is put away. `share` turns the seconds into the share taken
+ * in (a rolling trailer: the share of it played); by default, over the time
+ * its picture and caption take.
+ */
+export function useStay(item: Item | undefined, active: boolean, share?: (seconds: number) => number) {
+  const shareOf = useRef(share);
+  useEffect(() => {
+    shareOf.current = share;
+  });
+  useEffect(() => {
+    if (!item || !active) return;
+    let seconds = 0;
+    let since: number | null = null;
+    const tick = () => {
+      if (since !== null) seconds += (performance.now() - since) / 1000;
+      since = document.visibilityState === "visible" ? performance.now() : null;
+    };
+    const log = () => {
+      if (seconds < STAY_FROM) return;
+      recordStay(item, shareOf.current ? shareOf.current(seconds) : seconds / glanceSeconds(item));
+    };
+    const onVisibility = () => {
+      tick();
+      if (document.visibilityState === "hidden") log();
+    };
+    tick();
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      document.removeEventListener("visibilitychange", onVisibility);
+      tick();
+      log();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [item?.id, active]);
 }

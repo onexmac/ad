@@ -4,7 +4,7 @@ import { useSyncExternalStore } from "react";
 import { kindLabel, type Item, type Kind } from "@/data/updatr/types";
 import franchiseList from "@/data/updatr/franchises.json";
 import { localChange } from "./changed";
-import { DEFAULT_MIX, TIME_FULL, type Mark, type Source } from "./syncState";
+import { DEFAULT_MIX, FORWARD, STAY_FULL, TIME_FULL, type Mark, type Source } from "./syncState";
 
 /*
  * Taste: what the reader likes, learned on this device. The same model as
@@ -13,7 +13,8 @@ import { DEFAULT_MIX, TIME_FULL, type Mark, type Source } from "./syncState";
  * Every entry is a bag of features: its franchise, its kind, whether it is
  * upcoming, its tags, its outlet, and the words of its title. A verdict (more
  * like this, or less) is one labelled example; following an entry, opening it
- * and the share of it taken in are weaker ones (WEIGHTS; the telemetry is
+ * and the share of it taken in are weaker ones, and bringing it forward on its
+ * page and staying on it there weaker still (WEIGHTS; the telemetry is
  * lib/updatr/telemetry.ts). The model is a logistic regression over
  * those features, retrained from the whole log on every change, so a verdict
  * taken back is forgotten exactly. A suggestion's score is the chance of a
@@ -152,6 +153,8 @@ function reasonIn(m: Model, features: string[]): string | null {
 /* ---------- the store ---------- */
 
 let state: State | null = null;
+/** The model as the log stands now, trained again after a change (likelihood, below; unlike the frozen one). */
+let live: Model | null = null;
 const listeners = new Set<() => void>();
 
 function load(): State {
@@ -166,6 +169,7 @@ function load(): State {
 }
 
 function save(next: State) {
+  live = null;
   const gone = Object.entries(next.gone ?? {});
   state = {
     events: next.events.slice(-MAX_EVENTS),
@@ -182,6 +186,7 @@ function subscribe(l: () => void) {
   const onStorage = (e: StorageEvent) => {
     if (e.key !== KEY) return;
     state = null;
+    live = null;
     l();
   };
   window.addEventListener("storage", onStorage);
@@ -194,6 +199,8 @@ function subscribe(l: () => void) {
 /** Sets (or, with null, takes back) the reader's verdict on an entry. */
 export function setVerdict(item: Item, verdict: Verdict | null) {
   put(item, "verdict", verdict ? { label: verdict === "like" ? 1 : 0, weight: WEIGHTS.verdict } : null);
+  // Judged is seen: its title was read.
+  if (verdict) markSeen(item.id);
 }
 
 /** Writes (or, with null, takes back) one entry of the log, and tells the sync a change was made here. */
@@ -218,8 +225,14 @@ function put(item: Item, source: Source, what: { label: 0 | 1; weight: number } 
  * weight) how much time I spend on them", at 30 : 20 : 20): a verdict 1; an
  * opening 2/3; the share of a story taken in, 2/3 for all of it, and so, on
  * the stories people half read, less than an opening. A follow stays at 0.6.
+ * What the reader does on the page, without opening anything (Marcos, 8 Dec:
+ * "Do you have telemetry on what i expand, not only what I play or open? How
+ * long i stay watching a screen with certain post open?"), counts half as
+ * much again: bringing an entry forward 1/3, the way an opening is 2/3; and
+ * staying on it while it is the open one, 1/3 for all there is to take in
+ * there, the way the share of a story is 2/3 (lib/updatr/syncState.ts).
  */
-export const WEIGHTS = { verdict: 1, open: 20 / 30, time: TIME_FULL, follow: 0.6 } as const;
+export const WEIGHTS = { verdict: 1, open: 20 / 30, time: TIME_FULL, follow: 0.6, forward: FORWARD, stay: STAY_FULL } as const;
 /** Less of a story than this taken in says nothing. */
 const MIN_SHARE = 0.05;
 
@@ -238,17 +251,51 @@ export function recordTime(item: Item, share: number) {
   put(item, "time", { label: 1, weight: WEIGHTS.time * s });
 }
 
-/** For the workshop's readout: what the telemetry logged, newest first (the share is 0 until one is logged). */
-export function telemetryLog(): { id: string; at: number; share: number }[] {
-  const out = new Map<string, { id: string; at: number; share: number }>();
+/** Telemetry: an entry brought forward on its page by a tap. Once per entry, like an opening. */
+export function recordForward(item: Item) {
+  // Brought forward is seen (Marcos, 8 Dec: "if the user saw the article (taped or got at least expanded)").
+  markSeen(item.id);
+  if (load().events.some((e) => e.id === item.id && e.source === "forward")) return;
+  put(item, "forward", { label: 1, weight: WEIGHTS.forward });
+}
+
+/** Telemetry: how much of an entry was taken in on its page while it was the open one, 0 to 1. The best it ever got stands. */
+export function recordStay(item: Item, share: number) {
+  const s = Math.min(1, Math.max(0, share));
+  if (!(s >= MIN_SHARE)) return;
+  const had = load().events.find((e) => e.id === item.id && e.source === "stay");
+  if (had && had.weight >= WEIGHTS.stay * s - 1e-9) return;
+  put(item, "stay", { label: 1, weight: WEIGHTS.stay * s });
+}
+
+export type Logged = { id: string; at: number; opened: boolean; share: number; forward: boolean; stay: number };
+
+/** For the workshop's readout: what the telemetry logged, newest first (a share is 0 until one is logged). */
+export function telemetryLog(): Logged[] {
+  const out = new Map<string, Logged>();
   for (const e of load().events) {
-    if (e.source !== "open" && e.source !== "time") continue;
-    const o = out.get(e.id) ?? { id: e.id, at: 0, share: 0 };
+    if (e.source !== "open" && e.source !== "time" && e.source !== "forward" && e.source !== "stay") continue;
+    const o = out.get(e.id) ?? { id: e.id, at: 0, opened: false, share: 0, forward: false, stay: 0 };
     o.at = Math.max(o.at, e.at);
+    if (e.source === "open") o.opened = true;
     if (e.source === "time") o.share = Math.min(1, e.weight / WEIGHTS.time);
+    if (e.source === "forward") o.forward = true;
+    if (e.source === "stay") o.stay = Math.min(1, e.weight / WEIGHTS.stay);
     out.set(e.id, o);
   }
   return [...out.values()].sort((a, b) => b.at - a.at);
+}
+
+/* ---------- the live model, for guessing what comes next ---------- */
+
+/**
+ * The chance the reader takes to an entry, from everything logged so far,
+ * this visit included: what the pages warm up ahead of the reader
+ * (components/updatr/looks/hyperion.tsx, TrailersPage).
+ */
+export function likelihood(item: Item): number {
+  if (!live) live = train(load().events);
+  return chanceIn(live, featuresOf(item));
 }
 
 /** A weaker signal: a followed entry (0.6), or, as it was logged before the telemetry, one read for twenty seconds (0.3). Once per entry. */
@@ -306,7 +353,14 @@ function seenSet() {
   return seenIds;
 }
 
-/** An entry the reader opened: suggested again only after the rest. */
+/**
+ * An entry the reader saw: opened it, brought it forward on its page
+ * (recordForward) or judged it (setVerdict). In its own issue it is suggested
+ * after the rest; in the issues after it, never again (pickSuggestions), and
+ * the research leaves out another outlet's story on it unless it is an update
+ * (scripts/updatr/s2/rules.mjs, the reader's seen; the list reaches it
+ * through the sync's digest).
+ */
 export function markSeen(id: string) {
   const s = seenSet();
   if (s.has(id)) return;
@@ -410,6 +464,8 @@ export function pickSuggestions(
     for (const it of items) {
       if (have.has(it.id) || taken.has(it.id) || it.mock) continue;
       if (taste?.disliked(it.id)) continue;
+      // Seen in an earlier issue, never shown again (Marcos, 8 Dec: "Don't show it on following issues").
+      if (age > 0 && taste?.seen(it.id)) continue;
       // An earlier week's release that already happened is no suggestion.
       if (age > 0 && it.status !== "upcoming" && it.status !== "live") continue;
       taken.add(it.id);

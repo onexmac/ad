@@ -27,7 +27,8 @@
  *      cut tall around where the frame moves, in its own colour (Marcos, 8 Dec:
  *      "let's put color on the cover video"; it was black and white), and set
  *      out along a pendulum's path.
- *   4. Written to public/kit/updatr/covers/<year>-W<week>.mp4 and .jpg (the
+ *   4. Written to public/kit/updatr/covers/<year>-W<week>-<MM-DD>-<run>.mp4
+ *      and .jpg, one for each edition (the
  *      frame the swing starts from: what shows until the clip plays), and
  *      named in the edition as `cover`.
  *
@@ -121,11 +122,12 @@ const shared = (a, b) => [...a].filter((w) => b.has(w)).length;
  * item, trailer } or null. `franchises` are the followed games (each with its
  * `steam` app), `items` the issue's own entries.
  */
-export async function pickStory(items, franchises) {
+export async function pickStory(items, franchises, { avoid = [], not = null } = {}) {
+  const skip = new Set(avoid);
   const out = [];
   for (const f of franchises) {
     if (!f.steam) continue;
-    const mine = items.filter((i) => i.franchise === f.id && !i.mock);
+    const mine = items.filter((i) => i.franchise === f.id && !i.mock && !i.away && !skip.has(i.id));
     if (!mine.length) continue;
     const trailer = (await steamTrailers(f.steam).catch(() => []))[0];
     if (!trailer) continue;
@@ -139,7 +141,8 @@ export async function pickStory(items, franchises) {
     out.push({ franchise: f, item: ranked[0].i, hit: ranked[0].hit, weight, trailer });
   }
   out.sort((a, b) => b.hit - a.hit || b.weight - a.weight);
-  return out[0] ?? null;
+  // Another game than the last cover's, when the issue has one: each edition looks like a new one.
+  return out.find((o) => o.franchise.id !== not) ?? out[0] ?? null;
 }
 
 /**
@@ -351,22 +354,30 @@ async function swing(big, picture, from, take, base) {
 const nameOf = (edition) => `${edition.year}-W${String(edition.week).padStart(2, "0")}`;
 
 /** Does the edition name a cover that is there: its entry still in the issue, its clip and its frame on disk? */
+/** A day's clip: the week and the day (2026-W50-12-08); the day's three editions share it. */
+export const coverName = (edition) => `${nameOf(edition)}-${String(edition.date ?? "").slice(5)}`;
+
 export function hasCover(edition) {
-  const base = path.join(OUT, nameOf(edition));
-  return !!edition.cover && edition.items.some((i) => i.id === edition.cover.item) && fs.existsSync(`${base}.mp4`) && fs.existsSync(`${base}.jpg`);
+  const c = edition.cover;
+  if (!c || !edition.items.some((i) => i.id === c.item && !i.away)) return false;
+  return [c.clip, c.still].every((served) => served && fs.existsSync(path.join(OUT, path.basename(served))));
 }
 
 /**
- * The edition's cover: the one it has (an issue keeps its cover all week), or
- * a new one. Returns the `cover` to store, or null when there is no trailer
- * or no stretch to make one from.
+ * The edition's cover: the one it has, or a new one. One a day (Marcos,
+ * 8 Dec: "Mmm no cover change per day. Just one"; scripts/updatr/edition.mjs
+ * cuts it at the day's first run): `avoid`, the stories this week's earlier
+ * days led with, and `not`, the last cover's game, so the next is another
+ * story, another game's when the issue has one (a story again only when
+ * nothing else has a trailer). Returns the `cover`
+ * to store, or null when there is no trailer or no stretch to make one from.
  */
-export async function makeCover(edition, franchises, { force = false, dry = false, log = console.log } = {}) {
-  const name = nameOf(edition);
+export async function makeCover(edition, franchises, { force = false, dry = false, log = console.log, avoid = [], not = null } = {}) {
+  const name = coverName(edition);
   const base = path.join(OUT, name);
   if (hasCover(edition) && !force) return edition.cover;
 
-  const story = await pickStory(edition.items, franchises);
+  const story = (await pickStory(edition.items, franchises, { avoid, not })) ?? (await pickStory(edition.items, franchises, { not }));
   if (!story) {
     log("cover: no followed game in the issue has a trailer");
     return null;
@@ -395,8 +406,8 @@ export async function makeCover(edition, franchises, { force = false, dry = fals
     log(`cover: ${trailer.name}: no stretch to swing in`);
     return null;
   }
-  // The same trailer another week: another of its stretches.
-  const stretch = found[edition.week % found.length];
+  // The same trailer another week, or another day: another of its stretches.
+  const stretch = found[(edition.week + avoid.length) % found.length];
   log(`cover: ${franchise.name}, "${trailer.name}" → ${item.id}; ${take} s from ${stretch.start.toFixed(1)} s, one of ${found.length} (moving ${stretch.moved.toFixed(1)}, lit ${stretch.lit.toFixed(0)}, picture ${Math.round(picture.tall * 100)}% of the frame)`);
   if (dry) return null;
   const cut = await swing(big, picture, stretch.start, take, base);
@@ -414,11 +425,14 @@ export async function makeCover(edition, franchises, { force = false, dry = fals
   };
 }
 
-/** The clips of editions the app no longer carries are removed. */
+/** The clips no edition the app carries shows any more (an earlier edition's, a dropped week's) are removed: `keep`, the clips' names. */
 export function pruneCovers(keep) {
   if (!fs.existsSync(OUT)) return;
-  for (const f of fs.readdirSync(OUT)) if (/^\d{4}-W\d{2}\.(mp4|jpg)$/.test(f) && !keep.has(f.replace(/\.\w+$/, ""))) fs.rmSync(path.join(OUT, f));
+  for (const f of fs.readdirSync(OUT)) if (/^\d{4}-W\d{2}(-[\w-]+)?\.(mp4|jpg)$/.test(f) && !keep.has(f.replace(/\.\w+$/, ""))) fs.rmSync(path.join(OUT, f));
 }
+
+/** The names of an edition's cover files, for pruneCovers. */
+export const coverNames = (edition) => (edition?.cover ? [edition.cover.clip, edition.cover.still].filter(Boolean).map((s) => path.basename(s).replace(/\.\w+$/, "")) : []);
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const arg = (name) => {

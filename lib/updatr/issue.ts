@@ -18,13 +18,19 @@ import { SUGGESTED_SHARE } from "./taste";
  * trailers from the channels (`reels`: IGN, Xbox, Nintendo, PlayStation and
  * the rest of data/updatr/channels.json, each trailer once;
  * scripts/updatr/channels.mjs) are shown there too and only
- * there: they are not stories, so they sit outside the two halves.
+ * there: they are not stories, so they sit outside the two halves. Their
+ * Shorts (the followed games' own, and an outlet's on one of them) have
+ * pages of their own (`shorts`); a reveal among them or the trailers (an
+ * outfit, a set, a collab, a new character: Marcos, 8 Dec, "those should be
+ * under wardrobe") is the wardrobe's.
  */
 export type Issue = {
+  /** The 7 pm full edition: its sections run to more pages (FULL). */
+  full?: boolean;
   cover?: Item;
   feature?: Item;
   dossier?: { franchise: Franchise; items: Item[] };
-  /** Every new collab, skin and character with a picture (Marcos, 8 Dec), the reader's own first: WARDROBE at most. */
+  /** Every new collab, skin and character with a picture (Marcos, 8 Dec), the reader's own first, then the games' own reveals: WARDROBE at most. */
   wardrobe: Item[];
   grid: Item[];
   /** Two big landscape pictures on a page. */
@@ -47,6 +53,8 @@ export type Issue = {
    * video's still. (`trailers` is the index of every video.)
    */
   reels: Item[];
+  /** The week's Shorts, tall: the channels', and a story's whose one picture is its Short's still. */
+  shorts: Item[];
   next?: Item;
   coming: Item[];
   briefs: Item[];
@@ -55,13 +63,22 @@ export type Issue = {
 
 const byNewest = (a: Item, b: Item) => (b.date ?? "").localeCompare(a.date ?? "");
 const MAX_BRIEFS = 4;
-/** The wardrobe's most: two pages of plates. */
-const WARDROBE = 8;
-const MAX_TRAILERS = 14;
-/** How many of those are the channels' (the week keeps as many: TRAILERS, scripts/updatr/channels.mjs). */
-const MAX_REELS = 10;
+/** The wardrobe's most: three pages of plates, the third when there is enough (Marcos, 8 Dec: "Add one more page to wardrobe when content is enough"). */
+const WARDROBE = 12;
+const MAX_TRAILERS = 19;
+/** How many of those are the channels' (the week keeps as many: TRAILERS, scripts/updatr/channels.mjs): three playlists of five. */
+const MAX_REELS = 15;
+/** The Shorts' most: two pages of four (SHORTS, scripts/updatr/channels.mjs). */
+const MAX_SHORTS = 8;
 /** The other half's stories' videos only fill the pages up to here: they are stories elsewhere. */
 const MIN_TRAILERS = 8;
+/**
+ * The 7 pm full edition: half as many pages again in every section, the last
+ * page when there is enough for it (Marcos, 8 Dec: "The full edition would
+ * have more pages per section"). FULL in scripts/updatr/edition.mjs gives it
+ * as much more to fill them with.
+ */
+export const FULL = 1.5;
 
 /** A trailer from one of the channels, not a story. */
 export const isReel = (i: Item) => i.reel === true;
@@ -102,8 +119,11 @@ export function buildIssue(
   reserved: string[] = [],
   reels: Item[] = [],
   lead?: string,
-  parts: { share?: number; benched?: ReadonlySet<string> } = {},
+  parts: { share?: number; benched?: ReadonlySet<string>; full?: boolean } = {},
 ): Issue {
+  // Each section's most, in pages of its own size: half as many pages again in the full edition.
+  const most = (n: number, page = 1) => (parts.full ? Math.ceil((n / page) * FULL) * page : n);
+  const [maxBriefs, wardrobeMax, maxTrailers, maxReels, maxShorts, minTrailers] = [most(MAX_BRIEFS), most(WARDROBE, 4), most(MAX_TRAILERS), most(MAX_REELS, 5), most(MAX_SHORTS, 4), most(MIN_TRAILERS)];
   const all = [...items].sort(byNewest);
   const share = parts.share ?? SUGGESTED_SHARE;
   const benched = parts.benched;
@@ -165,9 +185,20 @@ export function buildIssue(
   // the other half's, newest first. It comes before the dossier and the
   // feature, so a collab is the wardrobe's before it is theirs.
   const dressed = (i: Item) => i.kind === "collab" || i.kind === "skin" || i.kind === "character";
-  const wardrobe = pick((i) => dressed(i) && own(i), WARDROBE);
+  const wardrobe = pick((i) => dressed(i) && own(i), wardrobeMax);
   wardrobe.forEach(take);
-  const dressedTheirs = pick((i) => dressed(i) && other(i), WARDROBE - wardrobe.length);
+  // The channels' reveals (a game's own Short of an outfit, a set's video), shown by their still: after the reader's own stories.
+  const reveals: Item[] = [];
+  for (const i of [...reels].sort(byNewest)) {
+    if (wardrobe.length + reveals.length >= wardrobeMax) break;
+    const still = stillOf(i);
+    if (!dressed(i) || !i.video || i.mock || !still || shown.has(still)) continue;
+    reveals.push(i);
+    used.add(i.id);
+    shown.add(still);
+  }
+  wardrobe.push(...reveals);
+  const dressedTheirs = pick((i) => dressed(i) && other(i), wardrobeMax - wardrobe.length);
   dressedTheirs.forEach(take);
   wardrobe.push(...dressedTheirs);
 
@@ -196,14 +227,24 @@ export function buildIssue(
   // other picture is taken here, so it never repeats it.
   const trailers: Item[] = [];
   const carried = new Set(pool.map((x) => x.video?.id).filter(Boolean));
-  const fromChannels = reels.filter((x) => !!x.video && !carried.has(x.video.id)).slice(0, MAX_REELS);
+  const fromChannels = reels.filter((x) => !!x.video && x.video.kind !== "short" && !used.has(x.id) && !carried.has(x.video.id)).slice(0, maxReels);
   for (const i of [...pool.filter((x) => !!x.video && !x.suggested), ...fromChannels, ...pool.filter((x) => !!x.video && !!x.suggested)]) {
-    if (trailers.length >= (i.suggested ? MIN_TRAILERS : MAX_TRAILERS)) break;
+    if (trailers.length >= (i.suggested ? minTrailers : maxTrailers)) break;
     const still = stillOf(i);
     if (i.mock || !still || shown.has(still)) continue;
     trailers.push(i);
     shown.add(still);
     if (!isReel(i) && !used.has(i.id) && (!i.image || i.image === still)) take(i);
+  }
+
+  // The Shorts: the channels', each by its still, not a story's video and not a reveal the wardrobe has.
+  const channelShorts: Item[] = [];
+  for (const i of reels) {
+    if (channelShorts.length >= maxShorts) break;
+    const still = stillOf(i);
+    if (!i.video || i.video.kind !== "short" || used.has(i.id) || carried.has(i.video.id) || i.mock || !still || shown.has(still)) continue;
+    channelShorts.push(i);
+    shown.add(still);
   }
 
   // The pages of pictures are shared, one of each half in turn.
@@ -233,7 +274,7 @@ export function buildIssue(
   // the most important first.
   const briefs = free((i) => !pictured(i))
     .sort((a, b) => (b.importance ?? 1) - (a.importance ?? 1))
-    .slice(0, MAX_BRIEFS);
+    .slice(0, maxBriefs);
 
   // The run: what the pages of pictures and the strip hold, as one list, the
   // reader's own and the other part braided in their shares.
@@ -247,6 +288,7 @@ export function buildIssue(
   // Only a video: not a story with a page of its own.
   const placed = new Set([cover, feature, ...(dossierOk ? dossierItems : []), ...wardrobe, ...week].filter(Boolean).map((i) => i!.id));
   const onlyVideo = trailers.filter((i) => isReel(i) || !placed.has(i.id));
+  const tall = (i: Item) => i.video?.kind === "short";
 
   return {
     cover,
@@ -259,10 +301,12 @@ export function buildIssue(
     trailers,
     forYou,
     week,
-    reels: onlyVideo,
+    reels: onlyVideo.filter((i) => !tall(i)),
+    shorts: [...onlyVideo.filter(tall), ...channelShorts].slice(0, maxShorts),
     next,
     coming,
     briefs,
     all,
+    full: !!parts.full,
   };
 }
