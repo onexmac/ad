@@ -13,6 +13,16 @@ Versions: +0.0.1 a small change, +0.0.2 or +0.0.3 a bigger one, +0.0.5 a big one
 
 Open: none.
 
+## 0.1.8 · 2026-12-07 18:22
+
+**Claude:** Hands off the camera unless you mean it. Grab a machine to turn it; slide anywhere else and the page just scrolls, like a page should.
+
+Asked by Marcos, 7 Dec: "The machines should rotate only if they are touched directly have the rotation touch point have a little buffer, but if user slides on the bg mostly it would scroll not slide the camera."
+
+- A drag turns a machine only when it starts on it: a ray through the touch, or through any of eight points 18 px around it, has to hit a part, so the silhouette has a small buffer. A touch on the model holds the gesture (the page doesn't move); a pinch that starts there zooms.
+- Anywhere else on the stage a vertical slide scrolls the page and a sideways one does nothing. A tap on the background no longer explodes the machine; a tap on it, or the round key, still does.
+- With a mouse, the wheel over a stage scrolls the page instead of zooming (a trackpad pinch on the machine still zooms), and the grab hand shows only over the machine. ([#448](https://github.com/onexmac/ad/pull/448))
+
 ## 0.1.7 · 2026-12-07 17:55
 
 **Claude:** The nerve is part of the back now, printed right into the plate in the same green. Turn TARS round, pull the back off, and the ribs come with it.
