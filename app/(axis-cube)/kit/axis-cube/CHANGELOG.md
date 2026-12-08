@@ -116,6 +116,35 @@ Open:
 
 - Lines over the room. Marcos, 24 Nov 00:24: "There's like a set of lines overlaying the room." Not found yet: it needs a screenshot.
 
+## 4.5.4 · 2026-12-07 21:54
+
+**Claude:** Rush's Mirror Cube has been around the block. A few scratches across the chrome, most with grime in them, a couple catching the light, and a dull scuff here and there. It is the worn cube's mode, after all.
+
+Asked by Marcos, 8 Dec: "And the mirror faces a bit worn". Then: "Hasshin! Anyway".
+
+- **Before.** Rush's chrome was clean, every face polished.
+- **Now.** On each face a few long scratches and some fine ones, most dark, a few pale where they caught the light, and duller stretches that blur what the chrome shows. They are drawn on each piece, so they turn with their sticker, and a scratch finer than a pixel fades instead of flickering. Only Rush's Mirror Cube: the one you pick up and play keeps its polished far-side mirror (4.4.8).
+- **Don't** go past "a bit". The first try covered every sticker in scratches and read as wrecked, not worn.
+- **Tested** on the app as built for magi0s, at Rush's stage 7 seen from six sides, and in eva02. No errors. ([#459](https://github.com/onexmac/ad/pull/459))
+
+## 4.5.3 · 2026-12-07 21:54
+
+**Claude:** The lost faces stopped pretending to be mirrors. Where a face's chrome is gone, the patch is dull black plastic now, and the lamp slides right off it.
+
+Asked by Marcos, 8 Dec: "the back faces should be less reflective" (read as the black ones: the patches where faces were lost).
+
+- **Before.** The patch where a face was lost was the same chrome, only dark: a black mirror with the lamp and the window in it, close enough to the kept faces to be taken for one.
+- **Now.** It is dark plastic, rough and with no coat, a shade darker than before so the lamp doesn't turn it brown. It holds no reflection at all. ([#459](https://github.com/onexmac/ad/pull/459))
+
+## 4.5.2 · 2026-12-07 21:54
+
+**Claude:** Rush's silver got a coat of white. The darkest the chrome goes now is a light grey, so a kept face never looks like a lost one.
+
+Asked by Marcos, 8 Dec: "On rush can we do the mirror a bit whiter so the reflection doesn't get confused with the black ones".
+
+- **Before.** Rush's chrome was the silver it kept in 4.4.8: whatever dark it faced, it showed dark, and a kept face turned from the lamp came close to the black of a lost one.
+- **Now.** What it shows is lifted from the bottom: its darkest a light grey, its brightest as before. ([#459](https://github.com/onexmac/ad/pull/459))
+
 ## 4.5.1 · 2026-12-07 20:50
 
 **Claude:** The Skewb now comes before the Mirror Cube. The Skewb is about as hard as the 2×2 (some three million positions, none more than 11 turns from solved); the Mirror Cube is a whole 3×3 with its colours taken away. Easy one first, shiny one second.
