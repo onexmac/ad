@@ -125,7 +125,7 @@ Asked by Marcos, 8 Dec: "Skewb shouldn't have the dots in diagonal?" Then: "Yes 
 - **Before.** The Skewb's four dots sat in a square, one beside each corner of the face toward you, and a slide from a dot up, down or sideways turned that corner.
 - **Now.** The four dots are a diamond: top, right, bottom and left. They stand for the corners of the face's middle piece, where its cuts meet. A slide from a dot toward either dot next to it runs along a cut and turns it: the corner piece beyond that cut goes round with its half of the cube, the face's middle stays, and the turn follows the way you slide. Each dot works two cuts, one toward each neighbour, the way a 2×2 dot works a row and a column. The cube is held as before.
 - **Don't** tip the cube to fit the dots. The first try held the Skewb with a corner up so each dot sat by a corner, and Marcos wanted the cube as it was, only the dots turned.
-- **Tested** in eva01: each dot with a slide toward each neighbour picked the cut between them (the four cuts, each from both its dots, the same way round), and a finger slid from the top dot down to the right turned that corner. No errors. (PRLINK)
+- **Tested** in eva01: each dot with a slide toward each neighbour picked the cut between them (the four cuts, each from both its dots, the same way round), and a finger slid from the top dot down to the right turned that corner. No errors. ([#461](https://github.com/onexmac/ad/pull/461))
 
 ## 4.5.6 · 2026-12-08 08:44
 
@@ -135,7 +135,7 @@ Asked by Marcos, 7 Dec: "On the icm. Let's do a second page, the first 6 show up
 
 - **Before.** The directory showed all eleven folders at once, four to a row, small.
 - **Now.** Three to a row, the pixel cubes a size up. The window holds two rows, and under them the third row's cubes, cut by the window's edge two thirds of the way down their first squares. A slide up on the screen goes to the second page, the other five; a slide down comes back, and on the first page still brings the room back. Each page lands on a spring, and past either end it gives against friction. Opening a folder from the second page and closing it brings you back to that page.
-- **Tested** on the app as built for magi0s: Cube OS opens on two rows with the third peeking, and a slide up lands on the second page. No errors. (PRLINK)
+- **Tested** on the app as built for magi0s: Cube OS opens on two rows with the third peeking, and a slide up lands on the second page. No errors. ([#461](https://github.com/onexmac/ad/pull/461))
 
 ## 4.5.4 · 2026-12-07 21:54
 
