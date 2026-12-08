@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "year": 2026,
   "week": 50,
-  "date": "2026-12-07",
-  "updatedAt": "2026-12-08T02:51:52.959Z",
+  "date": "2026-12-08",
+  "updatedAt": "2026-12-08T18:40:00.570Z",
   "isSample": false,
   "items": [
     {
@@ -89,6 +89,61 @@
     }
   ],
   "suggestions": [
+    {
+      "id": "rdr-invasion-of-the-automatons-in-helldivers",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "live",
+      "importance": 3,
+      "title": "Helldivers 2 Automaton invasion update is live",
+      "dek": "Wings of Annihilation is out now, with a bot armada attacking three Super Earth planets and Emeria at stake.",
+      "body": [
+        "The Wings of Annihilation major update is out now for Helldivers 2. Its story has the Automatons launching a surprise invasion on three Super Earth worlds: Vernen Wells, Bekvam III and Marfark.",
+        "The armada's stated goal is to occupy Emeria and the megacity New Aspiration. The update also promises new Automaton threats to face, though the text is cut off before details.",
+        "Watch for how the fight over Emeria plays out in the community effort, and for the full patch details."
+      ],
+      "date": "2026-12-08",
+      "when": "2026-12-08",
+      "tags": [
+        "helldivers 2",
+        "update",
+        "automatons"
+      ],
+      "source": "PlayStation Blog",
+      "url": "https://blog.playstation.com/2026/12/08/invasion-of-the-automatons-in-helldivers-2s-wings-of-annihilation-major-update-out-now",
+      "image": "https://i.ytimg.com/vi/ySYOynqgczk/hqdefault.jpg",
+      "video": {
+        "id": "ySYOynqgczk",
+        "kind": "video",
+        "title": "Helldivers 2 - \"Wings of Annihilation\" Major Update | PS5 & PC Games",
+        "by": "PlayStation",
+        "thumb": "https://i.ytimg.com/vi/ySYOynqgczk/maxresdefault.jpg"
+      }
+    },
+    {
+      "id": "rdr-announcing-nickelodeon-cozy-adventures-c",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 1,
+      "title": "Nickelodeon Cozy Adventures heads to PS5 in 2027",
+      "dek": "A cozy camp game with SpongeBob, Avatar, TMNT and Garfield characters is announced for PS5 in Spring 2027.",
+      "body": [
+        "Nickelodeon Cozy Adventures was announced for PS5, due Spring 2027. No exact date is given.",
+        "You make a custom character with many options for hair, face, skin tone and outfit. A floating jellyfish leads you into a cave and out to Nick Camp, a place full of Nickelodeon characters.",
+        "Reptar's arrival disrupts things at the camp, which sets up the story. Watch for a firm release date and more characters."
+      ],
+      "date": "2026-12-08",
+      "tags": [
+        "nickelodeon",
+        "ps5",
+        "cozy"
+      ],
+      "genre": "Cozy adventure",
+      "source": "PlayStation Blog",
+      "url": "https://blog.playstation.com/2026/12/08/announcing-nickelodeon-cozy-adventures-coming-to-ps5-spring-2027",
+      "image": "https://live.staticflickr.com/65535/55686645224_382d810f5f_4k.jpg"
+    },
     {
       "id": "rdr-invincible-vs-get-an-exclusive-behind-th",
       "franchise": "radar",
@@ -397,6 +452,83 @@
       "image": "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/2026_EOY_XboxWire_Hero_1920x1080-34deeacf9f45bf85a69e.jpg"
     },
     {
+      "id": "rdr-the-precinct-coming-to-switch-2-on-decem",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "The Precinct arrives on Switch 2 December 17",
+      "dek": "The neon-noir police sandbox lands on Switch 2 next week, and a new update and Game Pass addition go live today.",
+      "body": [
+        "Kwalee and Fallen Tree Games will release The Precinct on Switch 2 on December 17. It first launched on PS5, Xbox Series and PC on May 13, 2025, and it joins Game Pass starting today.",
+        "A new update adds GPS routes for Armored Truck callouts, traffic lights that turn yellow, an option to hide completed activities on the map, and another auto-aim setting.",
+        "You play rookie cop Nick Cordell Jr. in the 1980s-style city of Averno, with car chases and procedurally generated crimes."
+      ],
+      "date": "2026-12-08",
+      "when": "2026-12-17",
+      "tags": [
+        "the precinct",
+        "switch 2",
+        "game pass"
+      ],
+      "genre": "Action sandbox",
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/the-precinct-coming-to-switch-2-on-december-17",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Precinct-Switch-2_12-08-26.jpg",
+      "random": true
+    },
+    {
+      "id": "rdr-rockbeasts-launches-january-27-2027-for",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Rockbeasts dated for January 27 on PS5 and PC",
+      "dek": "Critical Role's band management RPG costs $29.99 at launch, with Xbox and Switch 2 versions later in 2027.",
+      "body": [
+        "Rockbeasts launches January 27, 2027 on PS5 and PC via Steam for $29.99. Xbox Series and Switch 2 versions follow later in 2027. Critical Role publishes with developer Lichthund.",
+        "Episodes 1 to 5 are available at launch. Later episode packs arrive weekly through the end of February, and one purchase covers them all. A PC demo of Episodes 1 to 3 is available now.",
+        "The story is by Jakub Szamałek, a principal writer on The Witcher 3 and Cyberpunk 2077."
+      ],
+      "date": "2026-12-08",
+      "when": "2027-01-27",
+      "tags": [
+        "rockbeasts",
+        "rpg",
+        "release date"
+      ],
+      "genre": "Band management RPG",
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/rockbeasts-launches-january-27-2027-for-ps5-and-pc-later-in-2027-for-xbox-series-and-switch-2",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Rockbeasts-Date_12-07-26.jpg",
+      "random": true
+    },
+    {
+      "id": "rdr-path-of-exile-2-1-0-patch-notes-are-over",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "live",
+      "importance": 3,
+      "title": "Path of Exile 2 1.0 patch notes top 35,000 words",
+      "dek": "The full launch adds the final two acts, 24 areas and 18 bosses, and ends the early access league.",
+      "body": [
+        "Grinding Gear Games published patch notes of over 35,000 words for Path of Exile 2's 1.0 launch. The early access league has ended, but characters made in it remain usable.",
+        "The last two acts return to Oriath, bringing 24 new areas, 18 new bosses, over 20 Champion encounters and more than 120 new item types.",
+        "Interludes are gone and have been redistributed through the game. Totems now cost mana, switching between controller and mouse and keyboard is better supported, and a death recap shows how you died."
+      ],
+      "date": "2026-12-08",
+      "tags": [
+        "path of exile 2",
+        "1.0",
+        "patch notes"
+      ],
+      "genre": "Action RPG",
+      "source": "GamesRadar+",
+      "url": "https://gamesradar.com/games/action-rpg/path-of-exile-2s-1-0-patch-notes-are-over-35-000-words-long-introducing-the-last-2-acts-in-the-story-couch-co-op-and-more-for-the-action-rpg",
+      "image": "https://cdn.mos.cms.futurecdn.net/roqCkW6y6ZNKt2kL2dfpei-1920-80.jpg",
+      "random": true
+    },
+    {
       "id": "rdr-kitaria-fables-2-launches-april-22-2027",
       "franchise": "radar",
       "kind": "game",
@@ -499,88 +631,208 @@
       "random": true
     },
     {
-      "id": "trl-100-bodies-in-grass",
+      "id": "trl-drunken-goddess-reflux-launch",
       "franchise": "radar",
       "kind": "game",
       "status": "out",
       "importance": 1,
-      "title": "100 Bodies in the Grass – Trailer",
+      "title": "Drunken Goddess Reflux – Launch Trailer",
       "dek": "Trailer from Indie Games Hub's channel.",
       "body": [
-        "100 Bodies in the Grass is a wave-based co-op defense game, set against the backdrop of the Third Mongol Invasion of Vietnam, combining elements of roguelikes and tower/hero defenses with the combat of an isometric ARPG.",
+        "Drunken Goddess Reflux is OUT NOW on PC.",
+        "Face off in a Russian roulette drinking survival with a demon who'd kill for you—or kill you—where it's puke or be puked on for your soul. The more you drink, the more the rules break down, until it all spills into one hell of a night you'll never forget.",
         "That is Indie Games Hub's own description of the video."
       ],
-      "date": "2026-12-07",
-      "tags": [
-        "trailer"
-      ],
-      "source": "Indie Games Hub",
-      "url": "https://www.youtube.com/watch?v=1SoPYW8ptvQ",
-      "image": "https://i.ytimg.com/vi/1SoPYW8ptvQ/maxresdefault.jpg",
-      "video": {
-        "id": "1SoPYW8ptvQ",
-        "kind": "video",
-        "title": "100 Bodies in the Grass - Official Trailer",
-        "by": "Indie Games Hub",
-        "thumb": "https://i.ytimg.com/vi/1SoPYW8ptvQ/maxresdefault.jpg"
-      },
-      "reel": true
-    },
-    {
-      "id": "trl-bellwright-december-update-launch",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "out",
-      "importance": 2,
-      "title": "Bellwright – December 2026 Update Launch Trailer",
-      "dek": "Trailer from IGN's channel; the same one is on GameTrailers.",
-      "body": [
-        "Don't miss the December 2026 Update Launch Trailer for Bellwright, an open-world survival medieval city-building game developed by Donkey Crew. Players can now access a new update for the game, packed with a farming overhaul, new features for horses, improved animal caravans, and so much more. The December 2026 Update for Bellwright is available now for PlayStation 5 (PS5), Xbox Series X|S, and PC (Steam).",
-        "That is IGN's own description of the video. The same trailer is on GameTrailers too; one upload is shown, and the channels take turns."
-      ],
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "tags": [
         "trailer",
         "launch"
       ],
-      "source": "IGN",
-      "url": "https://www.youtube.com/watch?v=IkeypUtndyI",
-      "image": "https://i.ytimg.com/vi/IkeypUtndyI/maxresdefault.jpg",
+      "source": "Indie Games Hub",
+      "url": "https://www.youtube.com/watch?v=D7vMUz_N_PI",
+      "image": "https://i.ytimg.com/vi/D7vMUz_N_PI/maxresdefault.jpg",
       "video": {
-        "id": "IkeypUtndyI",
+        "id": "D7vMUz_N_PI",
         "kind": "video",
-        "title": "Bellwright - Official December 2026 Update Launch Trailer",
-        "by": "IGN",
-        "thumb": "https://i.ytimg.com/vi/IkeypUtndyI/maxresdefault.jpg"
+        "title": "Drunken Goddess Reflux - Official Launch Trailer",
+        "by": "Indie Games Hub",
+        "thumb": "https://i.ytimg.com/vi/D7vMUz_N_PI/maxresdefault.jpg"
       },
       "reel": true
     },
     {
-      "id": "trl-marvel-tokon-fighting-souls-latveria-news-re",
+      "id": "trl-guns-of-eschaton-launch",
       "franchise": "radar",
       "kind": "game",
       "status": "out",
       "importance": 2,
-      "title": "Marvel Tokon: Fighting Souls – 'Latveria News Report' Trailer",
+      "title": "Guns of Eschaton – Launch Trailer",
+      "dek": "Trailer from GameTrailers' channel; the same one is on PlayStation and IGN.",
+      "body": [
+        "Check out the Launch Trailer for Guns of Eschaton, a first-person action soulslike shooter developed by Eschatology Entertainment. Players will take on the unforgiving West to strategically shoot enemies, mind their bullet count, and learn moves from formidable enemies to survive. Guns of Eschaton is available now for PlayStation 5 (PS5), Xbox Series X|S, and PC (Steam).",
+        "That is GameTrailers' own description of the video. The same trailer is on PlayStation and IGN too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-08",
+      "tags": [
+        "trailer",
+        "launch"
+      ],
+      "source": "GameTrailers",
+      "url": "https://www.youtube.com/watch?v=-jxOOiz-FDk",
+      "image": "https://i.ytimg.com/vi/-jxOOiz-FDk/maxresdefault.jpg",
+      "video": {
+        "id": "-jxOOiz-FDk",
+        "kind": "video",
+        "title": "Guns of Eschaton - Official Launch Trailer",
+        "by": "GameTrailers",
+        "thumb": "https://i.ytimg.com/vi/-jxOOiz-FDk/maxresdefault.jpg"
+      },
+      "reel": true
+    },
+    {
+      "id": "trl-jurassic-world-evolution-3-sanctuary-expansi",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Jurassic World Evolution 3: Sanctuary Expansion – Launch Trailer",
+      "dek": "Trailer from GameTrailers' channel; the same one is on PlayStation.",
+      "body": [
+        "Build parks. Rescue, Rehabilitate, Trade. Watch the launch trailer for the Jurassic World Evolution 3: Sanctuary Expansion, which features a new standalone campaign. The future of dinosaur survival is in your hands. Jurassic World Evolution 3: Sanctuary Expansion is available now on PC, PlayStation 5 (PS5), and Xbox Series X/S.",
+        "In Jurassic World Evolution 3, build your own Jurassic World. Nurture generations of dinosaurs with the series debut of juveniles, create and manage sprawling prehistoric parks around the globe, and let your imagination roar with powerful new creative options.",
+        "That is GameTrailers' own description of the video. The same trailer is on PlayStation too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-08",
+      "tags": [
+        "trailer",
+        "launch"
+      ],
+      "source": "GameTrailers",
+      "url": "https://www.youtube.com/watch?v=52ATf-NHMWw",
+      "image": "https://i.ytimg.com/vi/52ATf-NHMWw/maxresdefault.jpg",
+      "video": {
+        "id": "52ATf-NHMWw",
+        "kind": "video",
+        "title": "Jurassic World Evolution 3: Sanctuary Expansion - Official Launch Trailer",
+        "by": "GameTrailers",
+        "thumb": "https://i.ytimg.com/vi/52ATf-NHMWw/maxresdefault.jpg"
+      },
+      "reel": true
+    },
+    {
+      "id": "trl-runescape-dragonwilds-luminance-gameplay",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "RuneScape: Dragonwilds – Luminance Gameplay Trailer",
+      "dek": "Trailer from PlayStation's channel; the same one is on Xbox.",
+      "body": [
+        "A new Elven adventure begins in RuneScape: Dragonwilds.",
+        "Explore the woodland refuge of Disgleiried, train Prayer all the way to 99, discover new Elven gear and give your home a fresh look with the new Elven Building Kit.",
+        "That is PlayStation's own description of the video. The same trailer is on Xbox too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-08",
+      "tags": [
+        "trailer",
+        "gameplay"
+      ],
+      "source": "PlayStation",
+      "url": "https://www.youtube.com/watch?v=B811c5mcVX0",
+      "image": "https://i.ytimg.com/vi/B811c5mcVX0/maxresdefault.jpg",
+      "video": {
+        "id": "B811c5mcVX0",
+        "kind": "video",
+        "title": "RuneScape: Dragonwilds - Luminance Gameplay Trailer | PS5 Games",
+        "by": "PlayStation",
+        "thumb": "https://i.ytimg.com/vi/B811c5mcVX0/maxresdefault.jpg"
+      },
+      "reel": true
+    },
+    {
+      "id": "trl-teardown-rally-launch",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Teardown Rally Launch Trailer",
+      "dek": "Trailer from Xbox's channel; the same one is on IGN, GameTrailers and PlayStation.",
+      "body": [
+        "Rev the engines and prepare for destruction in Teardowns new Rally mode, available now for free on XBOX Series X|S",
+        "That is Xbox's own description of the video. The same trailer is on IGN, GameTrailers and PlayStation too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-08",
+      "tags": [
+        "trailer",
+        "launch"
+      ],
+      "source": "Xbox",
+      "url": "https://www.youtube.com/watch?v=m_3NKyC1CFc",
+      "image": "https://i.ytimg.com/vi/m_3NKyC1CFc/maxresdefault.jpg",
+      "video": {
+        "id": "m_3NKyC1CFc",
+        "kind": "video",
+        "title": "Teardown Rally Launch Trailer",
+        "by": "XBOX",
+        "thumb": "https://i.ytimg.com/vi/m_3NKyC1CFc/maxresdefault.jpg"
+      },
+      "reel": true
+    },
+    {
+      "id": "trl-warhammer-40-000-rogue-trader-processional-o",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Warhammer 40,000: Rogue Trader – Processional of the Damned Launch Trailer",
       "dek": "Trailer from GameTrailers' channel; the same one is on IGN.",
       "body": [
-        "Doctor Doom takes the spotlight in this latest trailer for the fighting game, Marvel Tokon: Fighting Souls. Marvel Tokon: Fighting Souls is available now on PlayStation 5 (PS5) and PC (via Steam and Epic Games Store).",
-        "From the trailer's official description:",
+        "Get a look at the Processional of the Damned Launch Trailer for Warhammer 40,000: Rogue Trader, a strategic turn-based RPG developed by Owlcat Games. Players can now gain access to the fourth and final story DLC as brave heroes take on the cursed place with rewards to secure for the crew.",
         "That is GameTrailers' own description of the video. The same trailer is on IGN too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-08",
+      "tags": [
+        "trailer",
+        "launch"
+      ],
+      "source": "GameTrailers",
+      "url": "https://www.youtube.com/watch?v=lphYGfp1J6A",
+      "image": "https://i.ytimg.com/vi/lphYGfp1J6A/maxresdefault.jpg",
+      "video": {
+        "id": "lphYGfp1J6A",
+        "kind": "video",
+        "title": "Warhammer 40,000: Rogue Trader - Official Processional of the Damned Launch Trailer",
+        "by": "GameTrailers",
+        "thumb": "https://i.ytimg.com/vi/lphYGfp1J6A/maxresdefault.jpg"
+      },
+      "reel": true
+    },
+    {
+      "id": "trl-decisive-battle-unextinguished-flames-of-sun",
+      "franchise": "zzz",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Decisive Battle – Unextinguished Flames of the Sun",
+      "dek": "Trailer from Zenless Zone Zero's channel.",
+      "body": [
+        "You're no different: Always so self-righteous",
+        "is not worthy—: Of rising at the dawn of Roscaelifer!",
+        "That is Zenless Zone Zero's own description of the video."
       ],
       "date": "2026-12-07",
       "tags": [
         "trailer"
       ],
-      "source": "GameTrailers",
-      "url": "https://www.youtube.com/watch?v=9L7yV3OU71c",
-      "image": "https://i.ytimg.com/vi/9L7yV3OU71c/maxresdefault.jpg",
+      "source": "Zenless Zone Zero",
+      "url": "https://www.youtube.com/watch?v=W90kuxizNCg",
+      "image": "https://i.ytimg.com/vi/W90kuxizNCg/maxresdefault.jpg",
       "video": {
-        "id": "9L7yV3OU71c",
+        "id": "W90kuxizNCg",
         "kind": "video",
-        "title": "Marvel Tokon: Fighting Souls - Official 'Latveria News Report' Trailer",
-        "by": "GameTrailers",
-        "thumb": "https://i.ytimg.com/vi/9L7yV3OU71c/maxresdefault.jpg"
+        "title": "Decisive Battle | Unextinguished Flames of the Sun",
+        "by": "Zenless Zone Zero",
+        "thumb": "https://i.ytimg.com/vi/W90kuxizNCg/maxresdefault.jpg"
       },
       "reel": true
     },
@@ -732,6 +984,34 @@
       "reel": true
     },
     {
+      "id": "trl-symbiosis-cinematic",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 1,
+      "title": "Symbiosis Cinematic Trailer – Marathon",
+      "dek": "Trailer from Marathon's channel.",
+      "body": [
+        "Open Play Week runs from December 8 – 15. Experience a new PvE mode, a PvP beta, an updated Perimeter, the new Runner Shell, Bishop, new weapons, and more. Crew up with your friends for extra rewards!",
+        "That is Marathon's own description of the video."
+      ],
+      "date": "2026-12-07",
+      "tags": [
+        "trailer"
+      ],
+      "source": "Marathon",
+      "url": "https://www.youtube.com/watch?v=Jnoj3ePnL4s",
+      "image": "https://i.ytimg.com/vi/Jnoj3ePnL4s/maxresdefault.jpg",
+      "video": {
+        "id": "Jnoj3ePnL4s",
+        "kind": "video",
+        "title": "Symbiosis Cinematic Trailer | Marathon",
+        "by": "Marathon",
+        "thumb": "https://i.ytimg.com/vi/Jnoj3ePnL4s/maxresdefault.jpg"
+      },
+      "reel": true
+    },
+    {
       "id": "trl-lord-mysteries-season",
       "franchise": "tv",
       "kind": "tv",
@@ -790,6 +1070,173 @@
         "thumb": "https://i.ytimg.com/vi/6ssyGUZNrEk/maxresdefault.jpg"
       },
       "reel": true
+    },
+    {
+      "id": "sht-team-descendant-answers-the-call-colosseum-a",
+      "franchise": "descendant",
+      "kind": "game",
+      "status": "out",
+      "importance": 1,
+      "title": "Team Descendant Answers the Call – Colosseum-A Creator Challenge",
+      "dek": "Short from The First Descendant's channel.",
+      "body": [
+        "Team Colossus made their move. Now Team Descendant answers. 🔥",
+        "On Dec. 14, two creator teams go head-to-head in the Colosseum-A Creator Challenge. Which side has your vote?",
+        "From The First Descendant's channel."
+      ],
+      "date": "2026-12-08",
+      "tags": [
+        "short"
+      ],
+      "source": "The First Descendant",
+      "url": "https://www.youtube.com/shorts/Ty0nyWO2e_Q",
+      "image": "https://i.ytimg.com/vi/Ty0nyWO2e_Q/oar2.jpg",
+      "video": {
+        "id": "Ty0nyWO2e_Q",
+        "kind": "short",
+        "title": "Team Descendant Answers the Call | Colosseum-A Creator Challenge",
+        "by": "The First Descendant",
+        "thumb": "https://i.ytimg.com/vi/Ty0nyWO2e_Q/oar2.jpg"
+      },
+      "reel": true
+    },
+    {
+      "id": "sht-limbo-marathon",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 1,
+      "title": "LIMBO – Marathon",
+      "dek": "Short from Marathon's channel.",
+      "body": [
+        "Need to test a build? Prove you're a better shot than your crewmates? Maybe you just want to relax between runs. LIMBO's got you covered. Enjoy social enrichment when Marathon Symbiosis drops this week.",
+        "From Marathon's channel."
+      ],
+      "date": "2026-12-07",
+      "tags": [
+        "short"
+      ],
+      "source": "Marathon",
+      "url": "https://www.youtube.com/shorts/vhMK5teH588",
+      "image": "https://i.ytimg.com/vi/vhMK5teH588/oar2.jpg",
+      "video": {
+        "id": "vhMK5teH588",
+        "kind": "short",
+        "title": "LIMBO | Marathon",
+        "by": "Marathon",
+        "thumb": "https://i.ytimg.com/vi/vhMK5teH588/oar2.jpg"
+      },
+      "reel": true
+    },
+    {
+      "id": "sht-perimeter-symbiosis-update-marathon",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 1,
+      "title": "Perimeter (Symbiosis Update) – Marathon",
+      "dek": "Short from Marathon's channel.",
+      "body": [
+        "Perimeter has been expanded and reimagined as a fungal jungle fighting back against Runner and UESC incursions. Explore it yourself tomorrow when Marathon Symbiosis releases!",
+        "From Marathon's channel."
+      ],
+      "date": "2026-12-07",
+      "tags": [
+        "short"
+      ],
+      "source": "Marathon",
+      "url": "https://www.youtube.com/shorts/I8v2fiOZmW0",
+      "image": "https://i.ytimg.com/vi/I8v2fiOZmW0/oar2.jpg",
+      "video": {
+        "id": "I8v2fiOZmW0",
+        "kind": "short",
+        "title": "Perimeter (Symbiosis Update) | Marathon",
+        "by": "Marathon",
+        "thumb": "https://i.ytimg.com/vi/I8v2fiOZmW0/oar2.jpg"
+      },
+      "reel": true
+    },
+    {
+      "id": "sht-jingle-b-the-finals",
+      "franchise": "finals",
+      "kind": "game",
+      "status": "out",
+      "importance": 1,
+      "title": "Jingle B… – THE FINALS",
+      "dek": "Short from The Finals' channel.",
+      "body": [
+        "From The Finals' channel."
+      ],
+      "date": "2026-12-06",
+      "tags": [
+        "short"
+      ],
+      "source": "The Finals",
+      "url": "https://www.youtube.com/shorts/syWScHH5Vw0",
+      "image": "https://i.ytimg.com/vi/syWScHH5Vw0/oar2.jpg",
+      "video": {
+        "id": "syWScHH5Vw0",
+        "kind": "short",
+        "title": "🎶 Jingle B… 💥 | THE FINALS",
+        "by": "THE FINALS",
+        "thumb": "https://i.ytimg.com/vi/syWScHH5Vw0/oar2.jpg"
+      },
+      "reel": true
+    },
+    {
+      "id": "sht-nells-new-transcendent-modules-in-a-minute",
+      "franchise": "descendant",
+      "kind": "game",
+      "status": "out",
+      "importance": 1,
+      "title": "Nell's New Transcendent Modules in a Minute",
+      "dek": "Short from The First Descendant's channel.",
+      "body": [
+        "Scattered Mind or Fuse of Insight? Nell's rebalance lands Dec 10.",
+        "From The First Descendant's channel."
+      ],
+      "date": "2026-12-06",
+      "tags": [
+        "short"
+      ],
+      "source": "The First Descendant",
+      "url": "https://www.youtube.com/shorts/tz0eztU8AOQ",
+      "image": "https://i.ytimg.com/vi/tz0eztU8AOQ/oar2.jpg",
+      "video": {
+        "id": "tz0eztU8AOQ",
+        "kind": "short",
+        "title": "Nell's New Transcendent Modules in a Minute ⚡ #Shorts",
+        "by": "The First Descendant",
+        "thumb": "https://i.ytimg.com/vi/tz0eztU8AOQ/oar2.jpg"
+      },
+      "reel": true
+    },
+    {
+      "id": "sht-new-high-difficulty-combat-added-show-off-yo",
+      "franchise": "zzz",
+      "kind": "game",
+      "status": "out",
+      "importance": 1,
+      "title": "New high-difficulty combat added. Show off your skills!",
+      "dek": "Short from Zenless Zone Zero's channel.",
+      "body": [
+        "From Zenless Zone Zero's channel."
+      ],
+      "date": "2026-12-06",
+      "tags": [
+        "short"
+      ],
+      "source": "Zenless Zone Zero",
+      "url": "https://www.youtube.com/shorts/9099MZI7dLg",
+      "image": "https://i.ytimg.com/vi/9099MZI7dLg/oar2.jpg",
+      "video": {
+        "id": "9099MZI7dLg",
+        "kind": "short",
+        "title": "New high-difficulty combat added. Show off your skills!",
+        "by": "Zenless Zone Zero",
+        "thumb": "https://i.ytimg.com/vi/9099MZI7dLg/oar2.jpg"
+      },
+      "reel": true
     }
   ],
   "next": [
@@ -809,26 +1256,31 @@
       "franchise": "cod",
       "label": "Season 2",
       "state": "tba",
-      "now": "Season 1 Reloaded live",
-      "source": "callofduty.com",
+      "now": "Season 1 Reloaded",
+      "source": "store.steampowered.com",
       "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/mw4/meta/MW4_LP_Meta.webp",
-      "asked": "cod-call-of-duty-modern-warfare-4-season-1-r"
+      "asked": "stm-de5d602cee808827"
     },
     {
       "franchise": "descendant",
-      "label": "Colosseum-A",
-      "state": "tba",
+      "label": "Update 1.4.11",
+      "name": "Colosseum-A",
+      "state": "dated",
+      "at": "2026-12-10T15:00:00Z",
       "now": "Not checked",
-      "source": "Updatr tracker",
-      "image": "https://clan.akamai.steamstatic.com/images/42627465/a7addca602506ab5fcf1f4034e1409698eb42b7f.png"
+      "source": "Steam",
+      "url": "https://store.steampowered.com/news/app/2074920/view/1851095567589979",
+      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2074920/0d3a1011d4b069e509d8a5b0d712940c8e986576/capsule_616x353.jpg?t=1794892609"
     },
     {
       "franchise": "finals",
-      "label": "Season 13",
-      "state": "tba",
+      "label": "Update 12.7.0",
+      "state": "expected",
+      "at": "2026-12-10",
       "now": "12.6.0 is live",
-      "source": "store.steampowered.com",
-      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2073850/library_600x900_2x.jpg",
+      "source": "Steam",
+      "url": "https://store.steampowered.com/news/app/2073850/view/1851095567572273",
+      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2073850/0048d02ed92d8c2aa38af578ddec7510ece8d034/capsule_616x353.jpg?t=1796292146",
       "asked": "tf-update-12-6-0"
     },
     {
@@ -841,12 +1293,17 @@
     }
   ],
   "cover": {
-    "item": "zzz-version-3-4-the-finality-of-the-day-upda",
-    "clip": "/kit/updatr/covers/2026-W50.mp4",
-    "still": "/kit/updatr/covers/2026-W50.jpg",
-    "name": "Version 3.4 Teaser - \"The Finality of the Day\"",
+    "item": "cod-call-of-duty-modern-warfare-4-season-1-r",
+    "clip": "/kit/updatr/covers/2026-W50-12-08.mp4",
+    "still": "/kit/updatr/covers/2026-W50-12-08.jpg",
+    "name": "MW4 S1",
     "source": "Steam",
-    "url": "https://store.steampowered.com/app/4162040/",
-    "trailer": 257520589
-  }
+    "url": "https://store.steampowered.com/app/1938090/",
+    "trailer": 257493700
+  },
+  "run": "morning",
+  "led": [
+    "zzz-version-3-4-the-finality-of-the-day-upda",
+    "cod-call-of-duty-modern-warfare-4-season-1-r"
+  ]
 }
