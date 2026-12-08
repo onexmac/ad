@@ -1,0 +1,764 @@
+{
+  "schemaVersion": 1,
+  "year": 2026,
+  "week": 50,
+  "date": "2026-12-07",
+  "updatedAt": "2026-12-08T02:08:31.929Z",
+  "isSample": false,
+  "items": [
+    {
+      "id": "cod-call-of-duty-modern-warfare-4-season-1-r",
+      "franchise": "cod",
+      "kind": "game",
+      "status": "live",
+      "importance": 3,
+      "title": "Modern Warfare 4 Season 1 Reloaded adds DMZ PvE mode",
+      "dek": "Season 1 Reloaded brings a PvE-only DMZ option, two 6v6 maps and new weapons to Modern Warfare 4.",
+      "body": [
+        "The Season 1 Reloaded patch adds a dedicated PvE option to DMZ. The developers say it follows an in-game survey in which up to 70% of respondents wanted a PvE-only choice.",
+        "Multiplayer gets two new 6v6 maps. Ministry is set at a failed summit at a Paris embassy, and Overflow is a mid-sized map built around a factory and farmland.",
+        "New weapons include the JAK 12, a fully automatic shotgun, and the ZLR Talonhawk melee weapon. The notes are cut off, so check the full patch notes for more."
+      ],
+      "date": "2026-12-03",
+      "when": "2026-12-03",
+      "tags": [
+        "cod",
+        "patch",
+        "dmz"
+      ],
+      "genre": "FPS",
+      "source": "Steam",
+      "url": "https://store.steampowered.com/news/app/1938090/view/1851095567573506",
+      "image": "https://clan.akamai.steamstatic.com/images/42501705/72557d51fa56d6f869fc7d9512314ca4ffaf1a8f.jpg"
+    },
+    {
+      "id": "tf-update-12-6-0",
+      "franchise": "finals",
+      "kind": "skin",
+      "status": "live",
+      "importance": 2,
+      "title": "The Finals update 12.6.0 adds anniversary bundle and sale",
+      "dek": "Update 12.6.0 brings a new cosmetic set, a discounted store sale until December 17 and a 3rd Anniversary Bundle.",
+      "body": [
+        "The update adds the Gladius Operandi cosmetic set to the store. A sale on fan-favorite sets runs until December 17, 2026.",
+        "The game turns three, so the annual Anniversary Bundle returns. It includes Legendary skins for the Sledgehammer, XP-54 and FAMAS, plus a sticker and 1150 Multibucks."
+      ],
+      "date": "2026-12-03",
+      "when": "2026-12-03",
+      "tags": [
+        "finals",
+        "store",
+        "anniversary"
+      ],
+      "genre": "Arena shooter",
+      "source": "Steam",
+      "url": "https://store.steampowered.com/news/app/2073850/view/1851095567572273",
+      "image": "https://clan.akamai.steamstatic.com/images/42849803/6eaeb0a8eed3c4426689d71644859ca834f89d92.png"
+    },
+    {
+      "id": "zzz-version-3-4-the-finality-of-the-day-upda",
+      "franchise": "zzz",
+      "kind": "game",
+      "status": "live",
+      "importance": 3,
+      "title": "Zenless Zone Zero 3.4 brings three new S-Rank agents",
+      "dek": "Version 3.4 adds Sunbringer, Robin and Kafka, with 600 Polychrome in compensation after the December 2 update.",
+      "body": [
+        "Version 3.4 \"The Finality of the Day\" goes live on December 2, 2026 at 06:00 (UTC+8) after about five hours of maintenance. It runs 42 days, ending January 13, 2027.",
+        "New S-Rank agents are Sunbringer, Robin and Kafka, each through their own Signal Search. Robin can also be obtained free through the Special Visitor event. A new W-Engine, Dragonfire Mirage, is also added.",
+        "Players at Inter-Knot Lv. 4 get two Polychrome x300 compensation rewards. Claim the issue fix one before January 1, 2027, 23:59 (UTC+8)."
+      ],
+      "date": "2026-12-01",
+      "when": "2026-12-02",
+      "tags": [
+        "zzz",
+        "update",
+        "gacha"
+      ],
+      "genre": "Action RPG",
+      "source": "Steam",
+      "url": "https://store.steampowered.com/news/app/4162040/view/1850460853003049",
+      "image": "https://i.ytimg.com/vi/oSNwzOoxpM4/maxresdefault.jpg",
+      "video": {
+        "id": "oSNwzOoxpM4",
+        "kind": "video",
+        "title": "Version 3.4 Teaser - \"The Finality of the Day\" | Zenless Zone Zero",
+        "by": "Zenless Zone Zero",
+        "thumb": "https://i.ytimg.com/vi/oSNwzOoxpM4/maxresdefault.jpg"
+      }
+    }
+  ],
+  "suggestions": [
+    {
+      "id": "rdr-ananta-launches-on-ps5-january-15-2027-n",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Ananta gets PS5 date of January 15 and new gameplay",
+      "dek": "The urban open-world RPG launches on PS5 January 15, 2027, with a new trailer showing combat and city activities.",
+      "body": [
+        "Ananta launches on PlayStation 5 on January 15, 2027. A new gameplay trailer focuses on the single-player experience.",
+        "You play as a new Captain of the Anti-Chaos Directorate in Nova City, rebuilding the agency through missions and recruiting companions. The trailer introduces protagonist Zhaozhao and the martial arts system.",
+        "You also play as characters such as Taffy, Richie and Seymour in multi-character missions."
+      ],
+      "date": "2026-12-07",
+      "when": "2027-01-15",
+      "tags": [
+        "ananta",
+        "ps5",
+        "trailer"
+      ],
+      "genre": "Open-world RPG",
+      "source": "PlayStation Blog",
+      "url": "https://blog.playstation.com/2026/12/07/ananta-launches-on-ps5-january-15-2027-new-gameplay-revealed",
+      "image": "https://i.ytimg.com/vi/p5qLy5r5fY8/hqdefault.jpg",
+      "video": {
+        "id": "p5qLy5r5fY8",
+        "kind": "video",
+        "title": "Ananta - Gameplay Trailer | PS5 Games",
+        "by": "PlayStation",
+        "thumb": "https://i.ytimg.com/vi/p5qLy5r5fY8/maxresdefault.jpg"
+      }
+    },
+    {
+      "id": "rdr-marvel-s-wolverine-december-update-out-t",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 3,
+      "title": "Marvel's Wolverine update adds Permadeath mode and trials",
+      "dek": "The December update adds The Death of Wolverine mode, four Nightmare Trials, a new suit and combat changes.",
+      "body": [
+        "The December update adds four Nightmare Trials: Endless, Boss Rush, Team Up and Destructive. Completing most of them unlocks pieces of the Bone Claw Animated suit, inspired by X-Men '97 season two.",
+        "It also adds The Death of Wolverine mode, expanded combat options and quality-of-life improvements. Recent changes added visibility toggles for senses and QSSR image upgrades on PS5."
+      ],
+      "date": "2026-12-04",
+      "when": "2026-12-04",
+      "tags": [
+        "wolverine",
+        "update",
+        "ps5"
+      ],
+      "source": "PlayStation Blog",
+      "url": "https://blog.playstation.com/2026/12/04/marvels-wolverine-december-update-out-today-brings-expanded-combat-options-permadeath-mode-and-more",
+      "image": "https://i.ytimg.com/vi/KvvBXiOnzts/hqdefault.jpg",
+      "video": {
+        "id": "KvvBXiOnzts",
+        "kind": "video",
+        "title": "Marvel's Wolverine - Game Update (Dec 2026) Trailer | PS5 Games",
+        "by": "PlayStation",
+        "thumb": "https://i.ytimg.com/vi/KvvBXiOnzts/maxresdefault.jpg"
+      }
+    },
+    {
+      "id": "rdr-beneath-the-misty-canals-where-winds-mee",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 3,
+      "title": "Where Winds Meet Jiangnan expansion lands December 25",
+      "dek": "The free expansion adds Hangzhou, 15,000 NPCs and new story chapters, with more content due January 14.",
+      "body": [
+        "The Jiangnan expansion launches globally for free on December 25 (UTC). It is the game's largest expansion and introduces Hangzhou, the first of three planned sub-regions.",
+        "Hangzhou has over 15,000 NPCs, 50+ activities and 100+ hours of exploration, with art design by Tim Yip. New stories include the Memories of Jiangnan chapter and folk-horror campaign Blood and Silk.",
+        "On January 14, 2027, the Panlong Staff and the Into the Green campaign follow."
+      ],
+      "date": "2026-12-04",
+      "when": "2026-12-25",
+      "tags": [
+        "wherewindsmeet",
+        "expansion",
+        "free"
+      ],
+      "genre": "Open-world action RPG",
+      "source": "Xbox Wire",
+      "url": "https://news.xbox.com/en-us/2026/12/04/where-winds-meets-biggest-expansion-jiangnan-arrives-december-25",
+      "image": "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/Image-1-2030c2b8c16f8b1d6ec5-1024x576.jpg"
+    },
+    {
+      "id": "rdr-ufc-6-pride-fc-expansion-gameplay-detail",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 3,
+      "title": "UFC 6 Pride FC Expansion arrives December 11",
+      "dek": "The first EA Sports UFC expansion adds 20 Pride fighters, a roped ring and a Grand Prix mode.",
+      "body": [
+        "The Pride FC Expansion comes to EA Sports UFC 6 on PS5 on December 11. It is the first expansion for an EA Sports UFC game.",
+        "It adds 20 Pride fighters, Pride's own rules and a new Grand Prix tournament mode. Fights take place in a roped ring instead of the Octagon.",
+        "Without a cage, corners matter more: trapped opponents can't escape to open mat. Cage moves like the wall-walk don't work the same way."
+      ],
+      "date": "2026-12-02",
+      "when": "2026-12-11",
+      "tags": [
+        "ufc6",
+        "expansion",
+        "ps5"
+      ],
+      "genre": "Fighting",
+      "source": "PlayStation Blog",
+      "url": "https://blog.playstation.com/2026/12/02/ufc-6-pride-fc-expansion-gameplay-details-revealed-out-december-11",
+      "image": "https://i.ytimg.com/vi/tQ0QGyKxDog/hqdefault.jpg",
+      "video": {
+        "id": "tQ0QGyKxDog",
+        "kind": "video",
+        "title": "EA Sports UFC 6 - Pride FC Expansion | PS5 Games",
+        "by": "PlayStation",
+        "thumb": "https://i.ytimg.com/vi/tQ0QGyKxDog/maxresdefault.jpg"
+      }
+    },
+    {
+      "id": "rdr-playstation-portal-update-brings-cloud-s",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "live",
+      "importance": 2,
+      "title": "PS Portal update adds child-account cloud streaming",
+      "dek": "A global PS Portal update lets child accounts with PS Plus Premium stream games and brings a redesigned quick menu.",
+      "body": [
+        "The new system update is rolling out globally. Child account users who are PlayStation Plus Premium members can now stream supported PS5 games via Cloud Streaming on PS Portal.",
+        "Parental controls from the PlayStation Family app apply, including daily playtime limits. Children can see remaining playtime in the quick menu and get a notification when time runs low.",
+        "The update also brings a redesigned quick menu and new accessibility settings."
+      ],
+      "date": "2026-12-07",
+      "when": "2026-12-07",
+      "tags": [
+        "psportal",
+        "update",
+        "family"
+      ],
+      "source": "PlayStation Blog",
+      "url": "https://blog.playstation.com/2026/12/07/playstation-portal-update-brings-cloud-streaming-for-child-accounts-redesigned-quick-menu-more",
+      "image": "https://i.ytimg.com/vi/zO43OCrxtNM/hqdefault.jpg",
+      "video": {
+        "id": "zO43OCrxtNM",
+        "kind": "video",
+        "title": "PlayStation Family app - Managing Playtime",
+        "by": "PlayStation",
+        "thumb": "https://i.ytimg.com/vi/zO43OCrxtNM/maxresdefault.jpg"
+      }
+    },
+    {
+      "id": "rdr-how-tiny-bookshop-s-new-expansion-hides",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Tiny Bookshop Arts & Crafts expansion out on Xbox",
+      "dek": "The $6.99 expansion adds a school, an Artist Quarter, new quests and a case investigation.",
+      "body": [
+        "The Arts & Crafts Expansion is available now on Xbox Series X|S for $6.99. Existing saves carry over, and the new content starts immediately.",
+        "It adds two locations: Puffin Primary School, where you recommend books to students and teachers, and the Artist Quarter, home to picky customers.",
+        "New quests and a case investigation are included."
+      ],
+      "date": "2026-12-07",
+      "when": "2026-12-07",
+      "tags": [
+        "tinybookshop",
+        "expansion",
+        "xbox"
+      ],
+      "source": "Xbox Wire",
+      "url": "https://news.xbox.com/en-us/2026/12/07/how-tiny-bookshops-new-expansion-hides-a-mystery",
+      "image": "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/School_Xbox_1920x1080-a70a63f8767d77964c86-scaled.jpeg"
+    },
+    {
+      "id": "rdr-survival-machine-arrives-on-xbox-how-we",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 1,
+      "title": "Survival Machine launches on Xbox with 10% discount",
+      "dek": "The base-on-wheels survival game is out on Xbox Series X|S with solo and four-player online co-op.",
+      "body": [
+        "Survival Machine is out on Xbox Series X|S with a 10% launch discount. You can play solo or in online co-op with up to four players.",
+        "You explore a semi-procedural world, gather resources, craft gear and defend your giant wheeled base from zombie hordes at night.",
+        "The developer post explains how the Machine went through four visual redesigns."
+      ],
+      "date": "2026-12-04",
+      "when": "2026-12-04",
+      "tags": [
+        "survival",
+        "xbox",
+        "indie"
+      ],
+      "genre": "Survival",
+      "source": "Xbox Wire",
+      "url": "https://news.xbox.com/en-us/2026/12/04/survival-machine-arrives-on-xbox",
+      "image": "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/SM_XboxWire_inline1_machine_v2_train-ed4fb381695976054138-1024x576.jpg",
+      "video": {
+        "id": "a89IcJnH5hY",
+        "kind": "video",
+        "title": "Survival Machine Launch Trailer",
+        "by": "ID@XBOX",
+        "thumb": "https://i.ytimg.com/vi/a89IcJnH5hY/maxresdefault.jpg"
+      }
+    },
+    {
+      "id": "rdr-rayman-legends-retold-out-now-building-o",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Rayman Legends Retold is out on Xbox",
+      "dek": "The 3D remake of the platformer adds a new story, a sixth realm and up to four-player couch co-op.",
+      "body": [
+        "Rayman Legends Retold is out now on Xbox Series X|S. It rebuilds the platformer in 3D with revamped gameplay and fully voiced cinematics.",
+        "A new story sends Rayman and friends to fight a shadowy villain, and there is a never-before-seen sixth realm in the Glade of Dreams. Up to four can play in couch co-op.",
+        "Art Director Guillaume Arvieu discusses the visual overhaul in an interview."
+      ],
+      "date": "2026-12-03",
+      "when": "2026-12-03",
+      "tags": [
+        "rayman",
+        "remake",
+        "xbox"
+      ],
+      "genre": "Platformer",
+      "source": "Xbox Wire",
+      "url": "https://news.xbox.com/en-us/2026/12/03/rayman-legends-retold-art-direction",
+      "image": "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/RLR_SC_Hairlico_4K-ba92be7f9066161cf1a5-1024x576.jpg"
+    },
+    {
+      "id": "rdr-how-one-ghost-sketch-became-waltz-and-ja",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 1,
+      "title": "Waltz and Jam launches on PS5 December 3",
+      "dek": "The afterlife adventure from Flyway Games arrived on PS5, with a look at its sketchbook origins.",
+      "body": [
+        "Waltz and Jam arrives on PS5 on December 3. You play Waltz, a pure-hearted soul in Downtown, an afterlife inspired by the Seven Deadly Sins, with shape-shifting dog Jam.",
+        "The goal is to collect seven Stamps and reach the Gate of Judgment. The art director's post shows early concept sketches."
+      ],
+      "date": "2026-12-02",
+      "when": "2026-12-03",
+      "tags": [
+        "waltzandjam",
+        "ps5",
+        "indie"
+      ],
+      "genre": "Adventure",
+      "source": "PlayStation Blog",
+      "url": "https://blog.playstation.com/2026/12/02/how-one-ghost-sketch-became-waltz-and-jam-coming-to-ps5-on-december-3",
+      "image": "https://live.staticflickr.com/65535/55661911916_11b5da32ea_5k.jpg"
+    },
+    {
+      "id": "rdr-blizzard-announces-blizzcon-2028",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 1,
+      "title": "Blizzard announces BlizzCon 2028",
+      "dek": "Blizzard has announced a BlizzCon for 2028, though the source gives no details.",
+      "body": [
+        "Blizzard has announced BlizzCon 2028. The source text contains only the headline, so no date, location or details are given."
+      ],
+      "date": "2026-12-07",
+      "tags": [
+        "blizzard",
+        "blizzcon"
+      ],
+      "source": "Xbox Wire",
+      "url": "https://news.xbox.com/en-us/2026/12/07/blizzard-announces-blizzcon-2028",
+      "image": "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/2026_EOY_XboxWire_Hero_1920x1080-34deeacf9f45bf85a69e.jpg"
+    },
+    {
+      "id": "rdr-inazuma-eleven-victory-road-content-pack",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Inazuma Eleven: Victory Road demo arrives December 14",
+      "dek": "LEVEL-5 will release a content-packed demo with three story chapters on December 14.",
+      "body": [
+        "LEVEL-5 will release a demo of the soccer RPG Inazuma Eleven: Victory Road on December 14.",
+        "It includes the first three chapters of Story Mode, the Chronicle Mode \"Royal Academy is Here!\" and bot matches against four teams in BB Stadium.",
+        "The game itself is available now on PS5, Xbox Series, Switch 2, PS4, Switch and PC via Steam."
+      ],
+      "date": "2026-12-07",
+      "when": "2026-12-14",
+      "tags": [
+        "inazuma",
+        "demo"
+      ],
+      "genre": "Soccer RPG",
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/inazuma-eleven-victory-road-content-packed-demo-launches-december-14",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Inazuma-Eleven-Demo_12-07-26.jpg",
+      "random": true
+    },
+    {
+      "id": "rdr-starfinder-afterlight-launches-in-early",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Starfinder: Afterlight enters Early Access January 21",
+      "dek": "The turn-based RPG launches on Steam in Early Access with its first Act, about 10 hours of story.",
+      "body": [
+        "Starfinder: Afterlight launches in Early Access on PC via Steam on January 21, 2027. Developer Epictellers Entertainment announced it.",
+        "Early Access has Act 1, roughly 10 hours of story, with more classes and ancestries added over about a year. The full version adds Acts 2 and 3, a final companion, more locations and enemies.",
+        "It is a single-player, party-based turn-based RPG set in the Starfinder universe."
+      ],
+      "date": "2026-12-07",
+      "when": "2027-01-21",
+      "tags": [
+        "starfinder",
+        "earlyaccess",
+        "pc"
+      ],
+      "genre": "Turn-based RPG",
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/starfinder-afterlight-launches-in-early-access-on-january-21-2027",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Starfinder-EA-Date_12-07-26.jpg",
+      "random": true
+    },
+    {
+      "id": "trl-100-bodies-in-grass",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 1,
+      "title": "100 Bodies in the Grass – Trailer",
+      "dek": "Trailer from Indie Games Hub's channel.",
+      "body": [
+        "100 Bodies in the Grass is a wave-based co-op defense game, set against the backdrop of the Third Mongol Invasion of Vietnam, combining elements of roguelikes and tower/hero defenses with the combat of an isometric ARPG.",
+        "That is Indie Games Hub's own description of the video."
+      ],
+      "date": "2026-12-07",
+      "tags": [
+        "trailer"
+      ],
+      "source": "Indie Games Hub",
+      "url": "https://www.youtube.com/watch?v=1SoPYW8ptvQ",
+      "image": "https://i.ytimg.com/vi/1SoPYW8ptvQ/maxresdefault.jpg",
+      "video": {
+        "id": "1SoPYW8ptvQ",
+        "kind": "video",
+        "title": "100 Bodies in the Grass - Official Trailer",
+        "by": "Indie Games Hub",
+        "thumb": "https://i.ytimg.com/vi/1SoPYW8ptvQ/maxresdefault.jpg"
+      },
+      "reel": true
+    },
+    {
+      "id": "trl-bellwright-december-update-launch",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Bellwright – December 2026 Update Launch Trailer",
+      "dek": "Trailer from IGN's channel; the same one is on GameTrailers.",
+      "body": [
+        "Don't miss the December 2026 Update Launch Trailer for Bellwright, an open-world survival medieval city-building game developed by Donkey Crew. Players can now access a new update for the game, packed with a farming overhaul, new features for horses, improved animal caravans, and so much more. The December 2026 Update for Bellwright is available now for PlayStation 5 (PS5), Xbox Series X|S, and PC (Steam).",
+        "That is IGN's own description of the video. The same trailer is on GameTrailers too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-07",
+      "tags": [
+        "trailer",
+        "launch"
+      ],
+      "source": "IGN",
+      "url": "https://www.youtube.com/watch?v=IkeypUtndyI",
+      "image": "https://i.ytimg.com/vi/IkeypUtndyI/maxresdefault.jpg",
+      "video": {
+        "id": "IkeypUtndyI",
+        "kind": "video",
+        "title": "Bellwright - Official December 2026 Update Launch Trailer",
+        "by": "IGN",
+        "thumb": "https://i.ytimg.com/vi/IkeypUtndyI/maxresdefault.jpg"
+      },
+      "reel": true
+    },
+    {
+      "id": "trl-hell-let-loose-vietnam-update-2-0-launch",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Hell Let Loose: Vietnam – Update 2.0 Launch Trailer",
+      "dek": "Trailer from GameTrailers' channel; the same one is on IGN.",
+      "body": [
+        "Watch the latest Hell Let Loose: Vietnam trailer to see what to expect from Update 2.0, which brings the Khe Sanh map, featuring dynamic monsoon weather and interactive foliage.",
+        "Update 2.0 for Hell Let Loose: Vietnam is available now on PC (Steam and Epic Games Store), PlayStation 5 (PS5), and Xbox Series X/S.",
+        "That is GameTrailers' own description of the video. The same trailer is on IGN too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-07",
+      "tags": [
+        "trailer",
+        "launch"
+      ],
+      "source": "GameTrailers",
+      "url": "https://www.youtube.com/watch?v=nCXq42Y_euI",
+      "image": "https://i.ytimg.com/vi/nCXq42Y_euI/maxresdefault.jpg",
+      "video": {
+        "id": "nCXq42Y_euI",
+        "kind": "video",
+        "title": "Hell Let Loose: Vietnam - Official Update 2.0 Launch Trailer",
+        "by": "GameTrailers",
+        "thumb": "https://i.ytimg.com/vi/nCXq42Y_euI/maxresdefault.jpg"
+      },
+      "reel": true
+    },
+    {
+      "id": "trl-marvel-tokon-fighting-souls-latveria-news-re",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Marvel Tokon: Fighting Souls – 'Latveria News Report' Trailer",
+      "dek": "Trailer from GameTrailers' channel; the same one is on IGN.",
+      "body": [
+        "Doctor Doom takes the spotlight in this latest trailer for the fighting game, Marvel Tokon: Fighting Souls. Marvel Tokon: Fighting Souls is available now on PlayStation 5 (PS5) and PC (via Steam and Epic Games Store).",
+        "From the trailer's official description:",
+        "That is GameTrailers' own description of the video. The same trailer is on IGN too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-07",
+      "tags": [
+        "trailer"
+      ],
+      "source": "GameTrailers",
+      "url": "https://www.youtube.com/watch?v=9L7yV3OU71c",
+      "image": "https://i.ytimg.com/vi/9L7yV3OU71c/maxresdefault.jpg",
+      "video": {
+        "id": "9L7yV3OU71c",
+        "kind": "video",
+        "title": "Marvel Tokon: Fighting Souls - Official 'Latveria News Report' Trailer",
+        "by": "GameTrailers",
+        "thumb": "https://i.ytimg.com/vi/9L7yV3OU71c/maxresdefault.jpg"
+      },
+      "reel": true
+    },
+    {
+      "id": "trl-simpsons-vs-future-movie-teaser",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 3,
+      "title": "The Simpsons vs. The Future: The Movie – Teaser Trailer (2027)",
+      "dek": "Trailer from IGN's channel.",
+      "body": [
+        "Check out the teaser trailer for The Simpsons vs. The Future: The Movie, an upcoming feature-length animated comedy film that sees the iconic family confront what lies ahead for them…and it isn’t pretty. The teaser features a parody of Marvel Studios’ Avengers: Doomsday.",
+        "Twenty years after their big-screen debut, the Simpsons are back in theaters, and this time they’re taking on their future selves. The all-new animated comedy is directed by Rob Oliver and Mike B. Anderson; produced by James L. Brooks, Matt Groening, Matt Selman and Richard Sakai; and written by James L. Brooks, Matt Groening, Matt Selman, Jessica Conrad, Tim Long and Michael Price.",
+        "That is IGN's own description of the video."
+      ],
+      "date": "2026-12-07",
+      "tags": [
+        "trailer",
+        "teaser"
+      ],
+      "source": "IGN",
+      "url": "https://www.youtube.com/watch?v=BqYaOBks3Co",
+      "image": "https://i.ytimg.com/vi/BqYaOBks3Co/maxresdefault.jpg",
+      "video": {
+        "id": "BqYaOBks3Co",
+        "kind": "video",
+        "title": "The Simpsons vs. The Future: The Movie - Official Teaser Trailer (2027)",
+        "by": "IGN",
+        "thumb": "https://i.ytimg.com/vi/BqYaOBks3Co/maxresdefault.jpg"
+      },
+      "reel": true
+    },
+    {
+      "id": "trl-spider-man-beyond-verse",
+      "franchise": "film",
+      "kind": "movie",
+      "status": "upcoming",
+      "importance": 3,
+      "title": "Spider-Man: Beyond the Spider-Verse – Trailer",
+      "dek": "Trailer from Marvel Entertainment's channel.",
+      "body": [
+        "You gotta make a choice. Or the choice makes you.",
+        "Spider-Man: Beyond the #SpiderVerse, the first animated movie filmed for IMAX, is in theatres 6.18.2027.",
+        "That is Marvel Entertainment's own description of the video."
+      ],
+      "date": "2026-12-07",
+      "tags": [
+        "trailer",
+        "film"
+      ],
+      "source": "Marvel Entertainment",
+      "url": "https://www.youtube.com/watch?v=mhqmZsCiAEA",
+      "image": "https://i.ytimg.com/vi/mhqmZsCiAEA/maxresdefault.jpg",
+      "video": {
+        "id": "mhqmZsCiAEA",
+        "kind": "video",
+        "title": "Spider-Man: Beyond the Spider-Verse | Official Trailer",
+        "by": "Marvel Entertainment",
+        "thumb": "https://i.ytimg.com/vi/mhqmZsCiAEA/maxresdefault.jpg"
+      },
+      "reel": true
+    },
+    {
+      "id": "trl-star-wars-galactic-racer-speed-legends-updat",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "STAR WARS: Galactic Racer – Speed Legends Update Trailer",
+      "dek": "Trailer from Xbox's channel; the same one is on PlayStation.",
+      "body": [
+        "Free and premium content is now available in the newly released STAR WARS: Galactic Racer™ Speed Legends Update. Beloved podracers, private lobbies, input re-binding support, and more are included in the free update for all players. ​",
+        "Premium vehicles are also available for players to purchase separately. Race across the track like a scoundrel in the M-68 Landspeeder as seen in Solo: A Star Wars Story™, or pick off your rivals like an expert bounty hunter in one of three speeders inspired by The Mandalorian™ series on Disney+: the M-336 Carmine Landspeeder, M-337 Warrior Speeder Bike, and M-338 Tempest Skim Speeder.",
+        "That is Xbox's own description of the video. The same trailer is on PlayStation too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-07",
+      "tags": [
+        "trailer",
+        "update"
+      ],
+      "source": "Xbox",
+      "url": "https://www.youtube.com/watch?v=fR-GNpammZA",
+      "image": "https://i.ytimg.com/vi/fR-GNpammZA/maxresdefault.jpg",
+      "video": {
+        "id": "fR-GNpammZA",
+        "kind": "video",
+        "title": "STAR WARS: Galactic Racer™ - Official Speed Legends Update Trailer",
+        "by": "XBOX",
+        "thumb": "https://i.ytimg.com/vi/fR-GNpammZA/maxresdefault.jpg"
+      },
+      "reel": true
+    },
+    {
+      "id": "trl-stranger-than-heaven-act-4-atami-5-shinjuku",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Stranger Than Heaven – Act 4: Atami & Act 5: Shinjuku Story Trailer",
+      "dek": "Trailer from IGN's channel; the same one is on Xbox, GameTrailers and PlayStation.",
+      "body": [
+        "Get a look at the Act 4: Atami & Act 5: Shinjuku Story Trailer for Stranger Than Heaven, the upcoming action game developed by Ryu Ga Gotoku Studio. Players can get a glimpse at the narrative backstory for both Act 4: Atami & Act 5: Shinjuku for the upcoming multi-era narrative of Stranger Than Heaven.",
+        "That is IGN's own description of the video. The same trailer is on Xbox, GameTrailers and PlayStation too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-07",
+      "tags": [
+        "trailer"
+      ],
+      "source": "IGN",
+      "url": "https://www.youtube.com/watch?v=scv1gCGQBiI",
+      "image": "https://i.ytimg.com/vi/scv1gCGQBiI/maxresdefault.jpg",
+      "video": {
+        "id": "scv1gCGQBiI",
+        "kind": "video",
+        "title": "Stranger Than Heaven - Official Act 4: Atami & Act 5: Shinjuku Story Trailer",
+        "by": "IGN",
+        "thumb": "https://i.ytimg.com/vi/scv1gCGQBiI/maxresdefault.jpg"
+      },
+      "reel": true
+    },
+    {
+      "id": "trl-where-winds-meet-michelle-yeoh-way-of-xia-te",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Where Winds Meet × Michelle Yeoh – The Way of \"Xia\" Teaser",
+      "dek": "Trailer from PlayStation's channel; the same one is on IGN and GameTrailers.",
+      "body": [
+        "What's the way of \"Xia\"? Choosing honor over gold, upholding the innocent, and standing together to defend one's homeland are all threads of the answer within Jianghu. Join Michelle Yeoh, WhereWinds Meet's Global Wuxia Legend, as she explores the spirit of \"Xia\". More to come. Stay tuned!",
+        "That is PlayStation's own description of the video. The same trailer is on IGN and GameTrailers too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-07",
+      "tags": [
+        "trailer",
+        "teaser"
+      ],
+      "source": "PlayStation",
+      "url": "https://www.youtube.com/watch?v=iVRU8tVoqZs",
+      "image": "https://i.ytimg.com/vi/iVRU8tVoqZs/maxresdefault.jpg",
+      "video": {
+        "id": "iVRU8tVoqZs",
+        "kind": "video",
+        "title": "Where Winds Meet × Michelle Yeoh - The Way of \"Xia\" Teaser | PS5 Games",
+        "by": "PlayStation",
+        "thumb": "https://i.ytimg.com/vi/iVRU8tVoqZs/maxresdefault.jpg"
+      },
+      "reel": true
+    },
+    {
+      "id": "trl-lord-mysteries-season",
+      "franchise": "tv",
+      "kind": "tv",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Lord of Mysteries Season 2 – Trailer",
+      "dek": "Trailer from Crunchyroll's channel.",
+      "body": [
+        "ABOUT LORD OF MYSTERIES: In a Victorian world of steam, dreadnoughts, and occult horrors, Zhou Mingrui awakens as Klein Moretti. He walks a razor’s edge between light and darkness, entangled with warring Churches. This is the legend of unlimited potential…and unspeakable danger.",
+        "ABOUT CRUNCHYROLL: Crunchyroll is the place to watch all your favorite anime! Stream new anime, full episodes, movies, OVAs, music, openings, endings, trailers and all the best moments in anime, subbed and dubbed!",
+        "That is Crunchyroll's own description of the video."
+      ],
+      "date": "2026-12-06",
+      "tags": [
+        "trailer",
+        "series"
+      ],
+      "source": "Crunchyroll",
+      "url": "https://www.youtube.com/watch?v=pm0sk3Mx1a0",
+      "image": "https://i.ytimg.com/vi/pm0sk3Mx1a0/maxresdefault.jpg",
+      "video": {
+        "id": "pm0sk3Mx1a0",
+        "kind": "video",
+        "title": "Lord of Mysteries Season 2 | Official Trailer | Crunchyroll",
+        "by": "Crunchyroll",
+        "thumb": "https://i.ytimg.com/vi/pm0sk3Mx1a0/maxresdefault.jpg"
+      },
+      "reel": true
+    }
+  ],
+  "next": [
+    {
+      "franchise": "zzz",
+      "label": "Version 3.5",
+      "name": "Cecilia and Hugie",
+      "state": "tba",
+      "now": "3.4 is live",
+      "source": "Updatr tracker",
+      "image": "https://gamespace.com/wp-content/uploads/2026/11/Zenless-Zone-Zero-Announced-Two-New-Characters-Cecilia-Hugie.jpg"
+    },
+    {
+      "franchise": "cod",
+      "label": "Season 1 Reloaded",
+      "state": "tba",
+      "now": "Not checked",
+      "source": "Updatr tracker",
+      "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/mw4/meta/MW4_LP_Meta.webp"
+    },
+    {
+      "franchise": "descendant",
+      "label": "Colosseum-A",
+      "state": "tba",
+      "now": "Not checked",
+      "source": "Updatr tracker",
+      "image": "https://clan.akamai.steamstatic.com/images/42627465/a7addca602506ab5fcf1f4034e1409698eb42b7f.png"
+    },
+    {
+      "franchise": "finals",
+      "label": "Anniversary content",
+      "state": "tba",
+      "now": "Not checked",
+      "source": "Updatr tracker",
+      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2073850/library_600x900_2x.jpg"
+    },
+    {
+      "franchise": "stellar",
+      "label": "Next update",
+      "state": "tba",
+      "now": "Not checked",
+      "source": "Updatr tracker",
+      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3489700/library_600x900_2x.jpg"
+    }
+  ],
+  "cover": {
+    "item": "zzz-version-3-4-the-finality-of-the-day-upda",
+    "clip": "/kit/updatr/covers/2026-W50.mp4",
+    "still": "/kit/updatr/covers/2026-W50.jpg",
+    "name": "Version 3.4 Teaser - \"The Finality of the Day\"",
+    "source": "Steam",
+    "url": "https://store.steampowered.com/app/4162040/",
+    "trailer": 257520589
+  }
+}
