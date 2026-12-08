@@ -4,7 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "re
 import { animate, motion, useInView, useMotionTemplate, useMotionValue, useReducedMotion, useTransform, type MotionValue } from "motion/react";
 import { springs } from "@/lib/histok/springs";
 import { haptic } from "@/lib/histok/haptic";
-import { kindLabel, type Cover, type Franchise, type Item, type NextUp } from "@/data/updatr/types";
+import { kindLabel, type Cover, type Franchise, type Item, type NextUp, type Video } from "@/data/updatr/types";
 import { MONTHS, countdown, daysFrom, dot, pad, spell } from "@/lib/updatr/format";
 import { isReel, stillOf } from "@/lib/updatr/issue";
 import { ARROWS, ARROW_WEIGHT } from "@/lib/updatr/arrows";
@@ -14,6 +14,7 @@ import { PlayGlyph } from "../Detail";
 import { PressLike } from "../PressLike";
 import { useFrame } from "../Frame";
 import { LD_WAIT } from "@/components/loading/gate";
+import { PREVIEW } from "@/lib/updatr/lab";
 import { FlapText } from "@/components/noticss/b/Flap";
 import { LOCK, PaperStill, Papers, Pic, Piece, paceOf, usePiece, usePosterWhen, useUpr, whenLabel, type Ctx, type Pace, type Spec } from "./kit";
 
@@ -648,12 +649,17 @@ function NextCards({ ctx, cards }: { ctx: Ctx; cards: NextUp[] }) {
  */
 function ItemPaper({ ctx, item, k, open, variant, watch = false }: { ctx: Ctx; item: Item; k: string; open: boolean; variant?: "a" | "b"; watch?: boolean }) {
   const video = !!item.video;
+  const paper = useRef<HTMLDivElement>(null);
+  const here = useInView(paper, { root: useFrame(), amount: 0.5 });
+  const calm = useReducedMotion();
+  const rolls = watch && open && here && !calm && !PREVIEW && !!item.video && !ctx.away(k);
   return (
-    <div className={`absolute inset-0 ${open ? "" : "pointer-events-none"}`}>
+    <div ref={paper} className={`absolute inset-0 ${open ? "" : "pointer-events-none"}`}>
       <PaperStill className="hy-still">
         <Carried open={open}>
           <Pic ctx={ctx} item={item} k={k} variant={variant} still={watch} />
         </Carried>
+        {rolls && item.video ? <PaperPlayer key={item.video.id} video={item.video} /> : null}
       </PaperStill>
       {video ? <PlayKey ctx={ctx} item={item} k={k} variant={variant} shown={open} className="hy-key-paper" /> : null}
       <button type="button" tabIndex={open ? 0 : -1} onClick={() => ctx.open(item, k, { variant })} className={cap(open)} style={{ height: BAND }}>
@@ -663,6 +669,57 @@ function ItemPaper({ ctx, item, k, open, variant, watch = false }: { ctx: Ctx; i
         </span>
       </button>
     </div>
+  );
+}
+
+/** Where the trailer starts, past its opening cards (ratings, logos), and how long its still holds once it rolls. */
+const ROLL_FROM = 6;
+const ROLL_HOLD = 3;
+
+/**
+ * The open trailer, rolling where its still is (Marcos, 8 Dec, of the
+ * Trailers page: "This is what i want to play in auto"): YouTube's player,
+ * muted, with no controls and nothing on it pressed (the paper's own taps
+ * still open the article, where it plays with its keys), while its page is
+ * on screen and its paper open. YouTube lays its title over a video's first
+ * seconds, so the still holds until the trailer has rolled `ROLL_HOLD`
+ * seconds, and then the moving picture fades in over it, in the page's black
+ * and white like the still under it. Where it won't start by itself (low
+ * power) the still stays; a lab's preview can't hold YouTube's player.
+ */
+function PaperPlayer({ video }: { video: Video }) {
+  const player = useRef<HTMLIFrameElement>(null);
+  const [rolling, setRolling] = useState(false);
+  useEffect(() => {
+    const onMessage = (e: MessageEvent) => {
+      if (!player.current || e.source !== player.current.contentWindow) return;
+      let m: { event?: string; info?: { currentTime?: unknown } } | null = null;
+      try {
+        m = typeof e.data === "string" ? JSON.parse(e.data) : e.data;
+      } catch {
+        return;
+      }
+      const t = m?.event === "infoDelivery" ? m.info?.currentTime : undefined;
+      if (typeof t === "number" && t >= ROLL_FROM + ROLL_HOLD) setRolling(true);
+    };
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
+  }, []);
+  const listen = () => player.current?.contentWindow?.postMessage(JSON.stringify({ event: "listening", id: 1, channel: "widget" }), "*");
+  const q = `autoplay=1&mute=1&playsinline=1&controls=0&disablekb=1&fs=0&iv_load_policy=3&rel=0&loop=1&playlist=${video.id}&start=${ROLL_FROM}&enablejsapi=1`;
+  return (
+    <motion.div initial={false} animate={{ opacity: rolling ? 1 : 0 }} transition={{ duration: 0.6, ease: "easeOut" }} className="hy-roll" aria-hidden>
+      <iframe
+        ref={player}
+        onLoad={listen}
+        src={`https://www.youtube-nocookie.com/embed/${video.id}?${q}&origin=${encodeURIComponent(window.location.origin)}`}
+        title={video.title ?? "Trailer"}
+        tabIndex={-1}
+        allow="autoplay; encrypted-media"
+        referrerPolicy="strict-origin-when-cross-origin"
+        className={video.kind === "short" ? "hy-roll-tall" : "hy-roll-wide"}
+      />
+    </motion.div>
   );
 }
 

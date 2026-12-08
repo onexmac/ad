@@ -296,6 +296,36 @@
   background: var(--slot);
 }
 
+/*
+ * The open trailer rolling over its still (hyperion.tsx, PaperPlayer): it
+ * covers the still's box the way the still does, cut to fill it, in the
+ * page's black and white, and takes no touch.
+ */
+[data-theme="hyperion"] .hy-roll {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  container-type: size;
+}
+[data-theme="hyperion"] .hy-roll iframe {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  border: 0;
+  pointer-events: none;
+  filter: grayscale(1) contrast(1.06);
+}
+[data-theme="hyperion"] .hy-roll-wide {
+  width: max(100cqw, 177.78cqh);
+  height: max(100cqh, 56.25cqw);
+}
+[data-theme="hyperion"] .hy-roll-tall {
+  width: max(100cqw, 56.25cqh);
+  height: max(100cqh, 177.78cqw);
+}
+
 /* What lies on a picture leaves with it. */
 [data-theme="hyperion"] .hy-over {
   position: absolute;
