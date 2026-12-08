@@ -12,8 +12,10 @@
  * Watched's picks are the issue's items; Sources' its suggestions; Random's
  * its random. The posters (next) are the weekly audit's
  * (scripts/updatr/generate.mjs) and s2's dates (dates.mjs, run by the
- * edition once the week's stories are merged); the pictures of older stories
- * are the audit's.
+ * edition once the week's stories are merged, with the followed games'
+ * official posts: `official`); the pictures of older stories are the audit's.
+ * The channels' uploads the collector kept (`uploads`) go to the edition's
+ * trailers and Shorts (scripts/updatr/channels.mjs), never to the stories.
  */
 import fs from "node:fs";
 import { pageText, readAll } from "./feeds.mjs";
@@ -36,11 +38,15 @@ export async function s2Brief({ date, days, current, previous, taste, extraSeen 
   } catch (err) {
     log(`s2: store not reachable (${err instanceof Error ? err.message : err}); reading the feeds only`);
   }
+  const uploads = kept.filter((c) => c.upload);
+  kept = kept.filter((c) => !c.upload);
   const { candidates: now, health } = await readAll(RULES, { log });
   // The same story read twice: the newer reading, which has its whole text.
   const byKey = new Map(kept.map((c) => [c.key, c]));
   for (const c of now) byKey.set(c.key, c);
   const all = [...byKey.values()];
+  // The followed games' own posts, the ones the rules drop too (a maintenance notice says when the update lands).
+  const official = all.filter((c) => c.official && c.franchise);
 
   const seen = [...(current?.items ?? []), ...(current?.suggestions ?? []), ...(previous?.items ?? []), ...(previous?.suggestions ?? []), ...extraSeen];
   const mix = taste?.mix ?? DEFAULT_MIX;
@@ -80,5 +86,5 @@ export async function s2Brief({ date, days, current, previous, taste, extraSeen 
     writer: done.used ? `$${done.cost.toFixed(3)}` : done.why,
     failed: Object.fromEntries(Object.entries(health).filter(([, v]) => typeof v === "string")),
   };
-  return { brief, store, run };
+  return { brief, store, run, uploads, official };
 }

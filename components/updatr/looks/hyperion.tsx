@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { animate, motion, useInView, useMotionTemplate, useMotionValue, useReducedMotion, useTransform, type MotionValue } from "motion/react";
 import { springs } from "@/lib/histok/springs";
 import { haptic } from "@/lib/histok/haptic";
@@ -938,9 +938,38 @@ function likeliest(items: Item[], open: number) {
 }
 
 /**
+ * How far ahead a page warms its player (Marcos, 8 Dec: "Warm ahead could
+ * start a couple of pages away. User scrolls too fast down."): the frame
+ * stretched a page and a half below reaches the next two pages, and half a
+ * page above the one before, so going back finds it warm too.
+ */
+const AWAY = "50% 0px 150% 0px";
+
+/**
+ * What each player on a page does: the chosen one (the first, until the
+ * reader brings another forward) rolls while the page is on screen and waits
+ * warm while it is near (AWAY), or, on the first page that has one (`boot`),
+ * as soon as the cover is up; on screen, the one the reader likely brings
+ * forward next waits warm too (likeliest). One that is not a video has none.
+ */
+function useRolls(items: Item[], page: RefObject<HTMLDivElement | null>, root: ReturnType<typeof useFrame>, here: boolean, boot = false) {
+  const near = useInView(page, { root, margin: AWAY });
+  const reached = useInView(page, { root, margin: AWAY, once: true });
+  const loaded = useLoaded();
+  // The page's build moving the open one doesn't count: only the reader's tap.
+  const [chosen, choose] = useState(0);
+  const warm = near || (boot && loaded && !reached);
+  const next = here ? likeliest(items, chosen) : -1;
+  const rollOf = (i: number): Roll => (!items[i]?.video ? null : i === chosen ? (here ? "play" : warm ? "prime" : null) : i === next ? "prime" : null);
+  return { rollOf, choose };
+}
+
+/**
  * A page of plates: a sheet under the status line (the week's run; the
- * wardrobe, whose plates stand side by side: `columns`). `hint`: the line
- * also says what a hold does.
+ * wardrobe and the Shorts, whose plates stand side by side: `columns`).
+ * `hint`: the line also says what a hold does; `by`: it ends with whose
+ * channel the open one is from. A plate with a video rolls it in place as a
+ * trailer does (Marcos, 8 Dec, of the stories: "Yeah same for story").
  */
 function PlatesPage({
   ctx,
@@ -951,6 +980,8 @@ function PlatesPage({
   slot,
   columns,
   hint = false,
+  by = false,
+  boot = false,
 }: {
   ctx: Ctx;
   items: Item[];
@@ -961,16 +992,25 @@ function PlatesPage({
   slot: string;
   columns?: boolean;
   hint?: boolean;
+  by?: boolean;
+  /** The first page of its run with a video: it warms as soon as the cover is up. */
+  boot?: boolean;
 }) {
-  const { page, seen, here, open, setOpen } = useOpen();
+  const { page, root, seen, here, open, setOpen } = useOpen();
+  const { rollOf, choose } = useRolls(items, page, root, here, boot);
+  const now = items[open] ?? items[0];
   return (
     <div ref={page} className="hy-page">
       <div className="hy-head">
         <Rail n={folio} label={label} right={rail} />
-        <Status text={seen ? genreOf(ctx, items[open] ?? items[0]) : ""}>
+        <Status text={seen ? genreOf(ctx, now) : ""}>
           {hint ? (
             <Piece as="span" className="shrink-0 text-ink-soft">
               Hold: more / less
+            </Piece>
+          ) : by ? (
+            <Piece as="span" className="max-w-[55%] shrink-0 truncate text-ink-soft">
+              <FlapText text={seen ? (now.video?.by ?? now.source ?? "") : ""} flaps={CAPS} />
             </Piece>
           ) : null}
         </Status>
@@ -981,9 +1021,12 @@ function PlatesPage({
         keyOf={(item) => `${slot}-${item.id}`}
         columns={columns}
         here={here}
+        rollOf={rollOf}
         onOpen={(i, tap) => {
           setOpen(i);
-          if (tap) recordForward(items[i]);
+          if (!tap) return;
+          choose(i);
+          recordForward(items[i]);
         }}
       />
     </div>
@@ -999,22 +1042,13 @@ function PlatesPage({
  * (Marcos, 8 Dec: "preload the first video of each page when cover loads ...
  * predict and play in the background what you expect me to open next"): the
  * first trailer of the first playlist as soon as the cover is up (`boot`),
- * the first of any playlist a page away, above or below, and, on screen, the
- * paper the reader likely brings forward next (likeliest). Two players at
- * most for a page, three on the screen: a phone keeps a few.
+ * the first of any playlist within two pages below or one above (AWAY), and,
+ * on screen, the paper the reader likely brings forward next (likeliest;
+ * useRolls). Two players at most for a page: a phone keeps a few.
  */
 function TrailersPage({ ctx, items, folio, rail, boot = false }: { ctx: Ctx; items: Item[]; folio: string; rail: string; boot?: boolean }) {
   const { page, root, seen, here, open, setOpen } = useOpen();
-  // A page away: the frame stretched by half a page above and below reaches the pages next to it, not the ones after.
-  const AWAY = "50% 0px 50% 0px";
-  const near = useInView(page, { root, margin: AWAY });
-  const reached = useInView(page, { root, margin: AWAY, once: true });
-  const loaded = useLoaded();
-  // The paper the reader chose (the page starts on the first): the page's build moving the open one doesn't count.
-  const [chosen, setChosen] = useState(0);
-  const warm = near || (boot && loaded && !reached);
-  const next = here ? likeliest(items, chosen) : -1;
-  const rollOf = (i: number): Roll => (i === chosen ? (here ? "play" : warm ? "prime" : null) : i === next ? "prime" : null);
+  const { rollOf, choose } = useRolls(items, page, root, here, boot);
   const now = items[open] ?? items[0];
   return (
     <div ref={page} className="hy-page">
@@ -1038,7 +1072,7 @@ function TrailersPage({ ctx, items, folio, rail, boot = false }: { ctx: Ctx; ite
           onOpen={(i, tap) => {
             setOpen(i);
             if (!tap) return;
-            setChosen(i);
+            choose(i);
             recordForward(items[i]);
           }}
         />
@@ -1070,6 +1104,11 @@ function tracksOf(n: number, columns: boolean, open: number) {
  * plate is at its narrowest (`across`: a plate that always runs the page's
  * width, so its caption is wider and its title a step up), so its words keep
  * their lines while the picture around them takes a new shape.
+ *
+ * A plate with a video rolls it over its picture as a trailer's paper does
+ * (PaperPlayer; `roll`, its page's say, useRolls): a Short fills its tall
+ * cell, a trailer is cut to it. Staying on it is then the share of it played
+ * in place, or of its picture while it didn't play.
  */
 function Plate({
   ctx,
@@ -1079,6 +1118,7 @@ function Plate({
   across = false,
   variant,
   here = false,
+  roll = null,
   onForward,
   className = "",
 }: {
@@ -1090,17 +1130,28 @@ function Plate({
   variant?: "a" | "b";
   /** Its page is on screen: open, it is staying (lib/updatr/telemetry.ts, useStay). */
   here?: boolean;
+  roll?: Roll;
   onForward: () => void;
   className?: string;
 }) {
   const video = !!item.video;
   const box = useRef<HTMLDivElement>(null);
   const piece = usePiece(box);
-  useStay(item, open && here && !ctx.away(k));
+  const calm = useReducedMotion();
+  const away = ctx.away(k);
+  // Away in its article, it plays there with its sound: here it waits, warm.
+  const mode: Roll = roll && !calm && !PREVIEW && item.video ? (away ? "prime" : roll) : null;
+  const clock = useRef({ played: 0, duration: 0 });
+  const stayed = (s: number) => {
+    const { played, duration } = clock.current;
+    return Math.max(duration > 0 ? played / duration : 0, (s - played) / glanceSeconds(item));
+  };
+  useStay(item, open && here && !away, video ? stayed : undefined);
   return (
     <motion.div ref={box} data-piece="" style={piece} className={`relative min-h-0 min-w-0 overflow-hidden ${className}`}>
       <Pic ctx={ctx} item={item} k={k} variant={variant} />
-      <div className="hy-over" style={{ opacity: ctx.away(k) ? 0 : 1 }}>
+      {mode && item.video ? <PaperPlayer key={item.video.id} video={item.video} play={mode === "play"} clock={clock} /> : null}
+      <div className="hy-over" style={{ opacity: away ? 0 : 1 }}>
         <span className="hy-dim" style={{ opacity: open ? 0 : 1 }} />
         <div className={`hy-plate-foot ${open ? "" : "hy-plate-back"}`}>
           <div className={`hy-plate-cap ${across ? "hy-plate-cap-wide" : ""}`}>
@@ -1134,6 +1185,7 @@ function Sheet({
   columns = false,
   variant,
   here,
+  rollOf,
   onOpen,
 }: {
   ctx: Ctx;
@@ -1142,6 +1194,8 @@ function Sheet({
   columns?: boolean;
   variant?: "a" | "b";
   here?: boolean;
+  /** What each plate's player does (useRolls). */
+  rollOf?: (i: number) => Roll;
   /** Told which plate is open: `tap`, the reader brought it forward (else the page's build moved it). */
   onOpen?: (i: number, tap: boolean) => void;
 }) {
@@ -1195,6 +1249,7 @@ function Sheet({
           across={!twoCols || (n === 3 && i === 0)}
           variant={variant}
           here={here}
+          roll={rollOf?.(i) ?? null}
           onForward={() => forward(i)}
           className={n === 3 && i === 0 ? "col-span-2" : ""}
         />
@@ -1640,12 +1695,15 @@ export function hyperionPages(ctx: Ctx): Spec[] {
     });
   }
 
-  // The wardrobe: every new collab, skin and character (Marcos, 8 Dec), as
-  // sheets of plates; two stand side by side, the height of the page, the open
-  // one the wider; more share a page as Latest's do, four at most, and a plate
-  // never stands alone on a page. The line says whose each is by its genre.
+  // The wardrobe: every new collab, skin and character (Marcos, 8 Dec), and
+  // the games' own reveals (an outfit's Short rolls in its plate), as sheets
+  // of plates; two stand side by side, the height of the page, the open one
+  // the wider; more share a page as Latest's do, four at most, shared evenly,
+  // so a plate never stands alone on a page and a third page comes when
+  // there is enough for it (Marcos, 8 Dec: "Add one more page to wardrobe
+  // when content is enough"). The line says whose each is by its genre.
   const outfits = issue.wardrobe;
-  const racks = outfits.length > 4 ? chunk(outfits, Math.ceil(outfits.length / 2)) : outfits.length ? [outfits] : [];
+  const racks = outfits.length ? chunk(outfits, Math.ceil(outfits.length / Math.ceil(outfits.length / 4))) : [];
   racks.forEach((rack, pi) => {
     front.push({
       id: pi === 0 ? "wardrobe" : `wardrobe-${pi + 1}`,
@@ -1675,16 +1733,37 @@ export function hyperionPages(ctx: Ctx): Spec[] {
   }));
 
   // Trailers: what is only a video (the channels' trailers), as playlists of
-  // up to five, shared evenly. A story's own video plays from the story.
+  // up to five, shared evenly, three at most. A story's own video plays from
+  // the story.
   const reels = issue.reels;
   const lists = reels.length ? chunk(reels, Math.ceil(reels.length / Math.ceil(reels.length / 5))) : [];
-  const screens: Spec[] = lists.map((group, pi) => ({
+  const playlists: Spec[] = lists.map((group, pi) => ({
     id: pi === 0 ? "trailers" : `trailers-${pi + 1}`,
     name: "Trailers",
     tab: "latest",
     entry: pi === 0 ? { label: "Trailers", title: `${spell(reels.length)} to watch` } : undefined,
     render: (folio) => <TrailersPage ctx={ctx} items={group} folio={folio} rail={pager(pi, lists.length, `${pad(reels.length)} to watch`)} boot={pi === 0} />,
   }));
+
+  // Shorts (Marcos, 8 Dec: "I'm missing YouTube video shorts content ... may
+  // be use the wardrobe design approach"): the followed games' own, tall, as
+  // the wardrobe's plates stand, four at most to a page, shared evenly. The
+  // open one rolls in place; the line ends with whose channel it is.
+  const shorts = issue.shorts;
+  const reelsOfShorts = shorts.length ? chunk(shorts, Math.ceil(shorts.length / Math.ceil(shorts.length / 4))) : [];
+  const tall: Spec[] = reelsOfShorts.map((group, pi) => ({
+    id: pi === 0 ? "shorts" : `shorts-${pi + 1}`,
+    name: "Shorts",
+    tab: "latest",
+    entry: pi === 0 ? { label: "Shorts", title: `${spell(shorts.length)} short ones` } : undefined,
+    render: (folio) => (
+      <PlatesPage ctx={ctx} items={group} folio={folio} label="Shorts" rail={pager(pi, reelsOfShorts.length, `${pad(shorts.length)} shorts`)} slot="h-short" columns by boot={pi === 0 && !playlists.length} />
+    ),
+  }));
+
+  // The videos take turns: a playlist, then a page of Shorts.
+  const screens: Spec[] = [];
+  for (let i = 0; i < Math.max(playlists.length, tall.length); i++) screens.push(...[playlists[i], tall[i]].filter((p): p is Spec => !!p));
 
   // The two are one braid, on the one ground: two sheets, then a playlist
   // (a sheet and a playlist in turn when there are as many of one as of the
@@ -1759,7 +1838,7 @@ export function hyperionPages(ctx: Ctx): Spec[] {
   // A date shows its picture only when no page has shown it: the issue never
   // shows a picture twice (lib/updatr/issue.ts).
   const placed = [issue.cover, issue.feature, ...(issue.dossier?.items ?? []), ...issue.wardrobe, ...week].filter(Boolean) as Item[];
-  const shown = new Set<string>([...placed.map((i) => i.image), ...reels.flatMap((i) => [stillOf(i), i.image]), ...ctx.posters.map((n) => n.image)].filter(Boolean) as string[]);
+  const shown = new Set<string>([...placed.map((i) => i.image), ...[...reels, ...shorts].flatMap((i) => [stillOf(i), i.image]), ...ctx.posters.map((n) => n.image)].filter(Boolean) as string[]);
   const own = new Set<string>();
   for (const item of [...(next ? [next] : []), ...firstRows, ...calendar.flat()]) {
     if (!item.image || item.mock || shown.has(item.image)) continue;

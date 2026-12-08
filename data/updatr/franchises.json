@@ -1,9 +1,9 @@
 [
-  { "id": "finals", "name": "The Finals", "code": "TF", "studio": "Embark Studios", "watching": "Seasons, arenas, cosmetics", "genre": "Arena shooter", "steam": 2073850 },
-  { "id": "descendant", "name": "The First Descendant", "code": "TFD", "studio": "Nexon", "watching": "New descendants and skins", "genre": "Looter shooter", "steam": 2074920 },
-  { "id": "cod", "name": "Call of Duty", "code": "COD", "studio": "Activision", "watching": "Operator skins, mostly the women", "genre": "FPS", "steam": 1938090 },
+  { "id": "finals", "name": "The Finals", "code": "TF", "studio": "Embark Studios", "watching": "Seasons, arenas, cosmetics", "genre": "Arena shooter", "steam": 2073850, "youtube": "UCEqzN3PRSCrxYq5tUwYJaPw" },
+  { "id": "descendant", "name": "The First Descendant", "code": "TFD", "studio": "Nexon", "watching": "New descendants and skins", "genre": "Looter shooter", "steam": 2074920, "youtube": "UCRjkGad-W6aGpLcZ0AKealg" },
+  { "id": "cod", "name": "Call of Duty", "code": "COD", "studio": "Activision", "watching": "Operator skins, mostly the women", "genre": "FPS", "steam": 1938090, "youtube": "UC9YydG57epLqxA9cTzZXSeQ" },
   { "id": "stellar", "name": "Stellar Blade", "code": "SB", "studio": "Shift Up", "watching": "Collabs and outfits", "genre": "Action", "steam": 3489700 },
-  { "id": "zzz", "name": "Zenless Zone Zero", "code": "ZZZ", "studio": "HoYoverse", "watching": "Version updates and new agents", "genre": "Action RPG", "steam": 4162040 },
+  { "id": "zzz", "name": "Zenless Zone Zero", "code": "ZZZ", "studio": "HoYoverse", "watching": "Version updates and new agents", "genre": "Action RPG", "steam": 4162040, "youtube": "UC2SpC8rL9LaeQriE4YNdyzA" },
   { "id": "film", "name": "Film", "code": "FLM", "studio": "—", "watching": "Releases I'm waiting for" },
   { "id": "books", "name": "Books", "code": "BKS", "studio": "—", "watching": "New and upcoming reads" },
   { "id": "tv", "name": "TV", "code": "TV", "studio": "—", "watching": "Seasons in progress" },

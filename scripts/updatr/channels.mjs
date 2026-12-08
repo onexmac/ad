@@ -16,9 +16,21 @@
  * the week its upload stays. A trailer a story of the week already carries
  * is that story's, and is not added again.
  *
- * Read from each channel's public feed (its latest 15 uploads; no key).
- * Nothing is written by a model: the title is the upload's, the words are
- * its description's, and the video is checked against YouTube like any other.
+ * The followed games' own channels are read too (franchises.json, `youtube`:
+ * The First Descendant, THE FINALS, Call of Duty, Zenless Zone Zero): what
+ * they post is their game's, a trailer or not, less their streams, esports
+ * and guides (CHATTER), from a smaller bar. Their Shorts, and an outlet's
+ * that names a followed game, are the week's Shorts (channelShorts). A
+ * reveal (an outfit, a set, a skin, a collab, a new character's demo) is
+ * kind skin, collab or character, so the issue shows it in the Wardrobe
+ * (lib/updatr/issue.ts) and not among the trailers or the Shorts.
+ *
+ * Read from each channel's public feed (its latest 15 uploads; no key), over
+ * what the collector kept of the feeds every few hours (s2/collect.mjs,
+ * `stored`): a busy channel posts more than 15 a day, so the feed alone
+ * would show the run only its last hours. Nothing is written by a model:
+ * the title is the upload's, the words are its description's, and the video
+ * is checked against YouTube like any other.
  *
  *   node scripts/updatr/channels.mjs [--date YYYY-MM-DD] [--days N] [--feeds dir]
  *     what a run would carry, without writing anything (--feeds: saved
@@ -35,15 +47,40 @@ const DATA = path.join(ROOT, "data/updatr");
 export const CHANNELS = JSON.parse(fs.readFileSync(path.join(DATA, "channels.json"), "utf8"));
 const FRANCHISES = JSON.parse(fs.readFileSync(path.join(DATA, "franchises.json"), "utf8"));
 
-/** How many trailers a week keeps: what the Trailers pages show (MAX_REELS, lib/updatr/issue.ts). They are counted apart from the research's stories. */
-export const TRAILERS = 10;
+/**
+ * The followed games' own channels (franchises.json, `youtube`): everything
+ * they post is their game's, whatever the title says.
+ */
+export const GAME_CHANNELS = FRANCHISES.filter((f) => f.youtube).map((f) => ({ id: f.youtube, name: f.name, game: f.id, sites: [] }));
+/** Every channel read: the outlets the reader named, then the games' own. */
+export const ALL_CHANNELS = [...CHANNELS, ...GAME_CHANNELS];
+
+/** How many trailers a week keeps: what the Trailers pages show, three of five (MAX_REELS, lib/updatr/issue.ts). They are counted apart from the research's stories. */
+export const TRAILERS = 15;
+/** How many Shorts a week keeps, two pages of four (MAX_SHORTS, lib/updatr/issue.ts), and how many reveals besides (the Wardrobe's). */
+export const SHORTS = 8;
+const REVEALS = 6;
 /**
  * A trailer on one channel only is carried once this many have watched it; one
  * on several always is. A smaller channel has a bar of its own (`bar` in
  * channels.json), or nothing of its own would ever pass.
  */
 const BAR = 100_000;
-const barOf = (channel) => CHANNELS.find((c) => c.id === channel)?.bar ?? BAR;
+/** A game's own channel is a small one: its bar. */
+const GAME_BAR = 5_000;
+const channelOf = (id) => ALL_CHANNELS.find((c) => c.id === id);
+const barOf = (channel) => channelOf(channel)?.bar ?? (channelOf(channel)?.game ? GAME_BAR : BAR);
+
+/** What a game's channel posts that is not news of the game: its streams, esports, guides and recaps. */
+const CHATTER =
+  /\b(live\s?streams?|streams?|dev(eloper)?\s+(live|stream|talk)|best moments|day \d+|playoffs?|championship|invitational|major|kickoff|qualifiers?|recaps?|tl;?dw|guides?|pick'?ems|sponsors?|twitch drops|q&a|patch notes)\b|#cdl/i;
+/** What a reveal is, by its title: kinds the Wardrobe takes (lib/updatr/issue.ts), else none. "SET" in capitals is THE FINALS' word for an outfit. */
+const DRESS = [
+  ["collab", /\b(collab(oration)?s?|crossover)\b/i],
+  ["skin", /\b(outfits?|skins?|costumes?|cosmetics?|bundles?|battle pass|operators?)\b|\bSETS?\b/],
+  ["character", /\b(character|agent|descendant|operator)\s+(demo|trailer|teaser|reveal|showcase)\b/i],
+];
+const dressOf = (title) => DRESS.find(([, re]) => re.test(title))?.[0];
 /** From here a trailer is a big one (importance 3; one on several channels is 2, the rest 1): the week keeps the big ones longest. */
 const BIG = 500_000;
 /** Uploads of one trailer land within days of each other. */
@@ -70,7 +107,7 @@ const tag = (xml, name) => {
   return m ? unescape(m[1]).trim() : "";
 };
 
-/** A channel's feed → its uploads (Shorts are told by their link). */
+/** A channel's feed → its uploads (Shorts are told by their link; a game's channel says whose game). */
 export function parseFeed(xml, channel) {
   return [...xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)].map(([, e]) => ({
     vid: tag(e, "yt:videoId"),
@@ -81,6 +118,7 @@ export function parseFeed(xml, channel) {
     text: tag(e, "media:description"),
     channel: channel.id,
     by: channel.name,
+    ...(channel.game ? { game: channel.game } : {}),
   }));
 }
 
@@ -88,6 +126,31 @@ async function readFeed(channel) {
   const res = await fetch(`https://www.youtube.com/feeds/videos.xml?channel_id=${channel.id}`, { signal: AbortSignal.timeout(15000) });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   return res.text();
+}
+
+/** An upload's address in the s2 store (sixteen hex, as the store keys a story). */
+export const uploadKey = (vid) => crypto.createHash("sha1").update(`yt:${vid}`).digest("hex").slice(0, 16);
+
+/**
+ * Every channel's uploads, each once: the feeds read now over what the
+ * collector kept of them (`stored`, the same shape), the newer reading of
+ * one (its views) winning. `counts`: what each channel's feed gave now.
+ */
+export async function readUploads({ read = readFeed, stored = [], log = console.log } = {}) {
+  const feeds = await Promise.all(
+    ALL_CHANNELS.map(async (c) => {
+      try {
+        return parseFeed(await read(c), c);
+      } catch (err) {
+        log(`channels: ${c.name}'s feed did not answer (${err instanceof Error ? err.message : err})`);
+        return [];
+      }
+    }),
+  );
+  const byVid = new Map();
+  for (const u of stored) if (u?.vid && channelOf(u.channel)) byVid.set(u.vid, { ...u, ...(channelOf(u.channel).game ? { game: channelOf(u.channel).game } : {}) });
+  for (const u of feeds.flat()) if (u.vid) byVid.set(u.vid, u);
+  return { uploads: [...byVid.values()], counts: new Map(ALL_CHANNELS.map((c, i) => [c.id, feeds[i].length])), kept: stored.length };
 }
 
 /* ---------- telling the same trailer ---------- */
@@ -213,7 +276,7 @@ export function cleanTitle(title) {
     .trim()
     .slice(0, 140)
     // The dash keeps to the end of its line (a no-break space before it).
-    .replace(/ (\||-|–|—) /g, "\u00a0– ");
+    .replace(/ (\||-|–|—|丨) /g, "\u00a0– ");
 }
 
 /** Cuts at the end of a sentence, else of a word. */
@@ -285,22 +348,16 @@ const credit = (by, others, quoted) =>
  *                week's), videos already checked: a trailer one of them
  *                carries is not added, and a kept one is taken back
  *   read, check  the feed and the YouTube check (the network, unless given)
+ *   uploads      or the uploads already read (readUploads), for both runs
+ *   limit        how many the week keeps (TRAILERS, less the screen's)
  */
-export async function channelTrailers({ date, days, kept = [], stories = [], read = readFeed, check = checkVideo, log = console.log }) {
+export async function channelTrailers({ date, days, kept = [], stories = [], read = readFeed, check = checkVideo, log = console.log, uploads: given, limit = TRAILERS }) {
   const end = Date.parse(`${date}T23:59:59-06:00`);
   const start = Date.parse(`${date}T00:00:00-06:00`) - days * 24 * HOUR;
 
-  const feeds = await Promise.all(
-    CHANNELS.map(async (c) => {
-      try {
-        return parseFeed(await read(c), c);
-      } catch (err) {
-        log(`channels: ${c.name}'s feed did not answer (${err instanceof Error ? err.message : err})`);
-        return [];
-      }
-    }),
-  );
-  const uploads = feeds.flat().filter((u) => u.vid && !u.short && u.at >= start && u.at <= end);
+  const { uploads: all, counts, kept: stored } = given ?? (await readUploads({ read, log }));
+  // A game's own channel: anything but its chatter. An outlet: what says trailer (below, once grouped).
+  const uploads = all.filter((u) => u.vid && !u.short && u.at >= start && u.at <= end && !(u.game && CHATTER.test(u.title)));
   if (!uploads.length) return kept;
 
   const noon = (day) => Date.parse(`${day}T12:00:00-06:00`);
@@ -311,7 +368,7 @@ export async function channelTrailers({ date, days, kept = [], stories = [], rea
     const live = e.video && byVid.get(e.video.id);
     if (live) live.kept = e;
     else if (e.video) {
-      const channel = CHANNELS.find((c) => c.name === e.source);
+      const channel = ALL_CHANNELS.find((c) => c.name === e.source);
       members.push({ vid: e.video.id, title: e.video.title ?? e.title, key: keyOf(e.video.title ?? e.title), tail: tailOf(e.video.title ?? e.title), at: noon(e.date), channel: channel?.id ?? `?${e.source}`, by: e.source, views: 0, kept: e, ghost: true, loose: true });
     }
   }
@@ -344,7 +401,8 @@ export async function channelTrailers({ date, days, kept = [], stories = [], rea
     }
     const views = Math.max(...real.map((m) => m.views));
     const channels = new Set(real.map((m) => m.channel)).size;
-    const weight = views >= BIG ? 3 : channels > 1 ? 2 : 1;
+    // A followed game's own trailer counts as one on several channels: the reader follows it.
+    const weight = views >= BIG ? 3 : channels > 1 || real.some((m) => m.game) ? 2 : 1;
     if (mine.length) {
       // In the week already: its upload stays; who else has it may have grown.
       const { kept: was, channel, by } = mine[0];
@@ -361,14 +419,14 @@ export async function channelTrailers({ date, days, kept = [], stories = [], rea
       });
       continue;
     }
-    if (!real.some((m) => saysTrailer(m.title)) || (channels < 2 && views < barOf(real[0].channel))) continue;
+    if (!real.some((m) => m.game || saysTrailer(m.title)) || (channels < 2 && views < barOf(real[0].channel))) continue;
     news.push({ real, weight, views, first: Math.min(...real.map((m) => m.at)) });
   }
   // Kept trailers the feeds no longer reach stay as they are.
   for (const e of kept) {
     if (told.has(e.id)) continue;
     out.push(e);
-    const channel = CHANNELS.find((c) => c.name === e.source);
+    const channel = ALL_CHANNELS.find((c) => c.name === e.source);
     if (channel) count(channel.id);
   }
 
@@ -394,17 +452,20 @@ export async function channelTrailers({ date, days, kept = [], stories = [], rea
     const with_ = others(real, pick.channel);
     const words = blurb(pick.text);
     const kind = KINDS_OF.find(([, re]) => re.test(pick.title))?.[0];
+    // A game's own channel says whose it is.
+    const game = real.find((m) => m.game)?.game;
+    const dress = dressOf(pick.title);
     const entry = {
       id,
-      franchise: franchiseOf(pick.title),
-      kind: "game",
+      franchise: game ?? franchiseOf(pick.title),
+      kind: dress ?? "game",
       status: "out",
       importance: weight,
       title: cleanTitle(pick.title),
       dek: dekOf(pick.by, with_),
       body: [...words, credit(pick.by, with_, words.length > 0)],
       date: crDay(first),
-      tags: ["trailer", ...(kind ? [kind] : [])],
+      tags: ["trailer", ...(kind ? [kind] : []), ...(dress ? [dress] : [])],
       source: pick.by,
       url: `https://www.youtube.com/watch?v=${pick.vid}`,
       video,
@@ -420,19 +481,102 @@ export async function channelTrailers({ date, days, kept = [], stories = [], rea
   const best = [...out].sort(
     (a, b) => (b.importance ?? 1) - (a.importance ?? 1) || (heat.get(b.id) ?? 0) - (heat.get(a.id) ?? 0) || (b.date ?? "").localeCompare(a.date ?? "") || a.id.localeCompare(b.id),
   );
-  const firsts = CHANNELS.map((c) => best.find((e) => e.source === c.name)).filter(Boolean);
-  const keep = new Set([...firsts, ...best.filter((e) => !firsts.includes(e))].slice(0, TRAILERS).map((e) => e.id));
+  const firsts = ALL_CHANNELS.map((c) => best.find((e) => e.source === c.name)).filter(Boolean);
+  const keep = new Set([...firsts, ...best.filter((e) => !firsts.includes(e))].slice(0, limit).map((e) => e.id));
   const week = out.filter((e) => keep.has(e.id)).sort((a, b) => (b.date ?? "").localeCompare(a.date ?? "") || a.id.localeCompare(b.id));
   const before = new Set(kept.map((e) => e.id));
   const fresh = week.filter((e) => !before.has(e.id)).length;
   const shared = week.filter((e) => / too; one upload/.test(e.body.at(-1) ?? "")).length;
-  const from = CHANNELS.map((c) => `${c.name} ${week.filter((e) => e.source === c.name).length}`).join(", ");
+  const from = ALL_CHANNELS.map((c) => `${c.name} ${week.filter((e) => e.source === c.name).length}`).join(", ");
   log(
-    `channels: ${uploads.length} uploads read (${CHANNELS.map((c, i) => `${c.name} ${feeds[i].length}`).join(", ")}); ` +
+    `channels: ${uploads.length} uploads in the window (feeds now: ${ALL_CHANNELS.map((c) => `${c.name} ${counts.get(c.id) ?? 0}`).join(", ")}; ${stored} kept by the collector); ` +
       `${week.length} trailers in the week (${fresh} new, ${shared} on more than one channel), shown from ${from}`,
   );
   return week;
 }
+
+/* ---------- Shorts ---------- */
+
+/** A Short's title without its hashtags and its emoji (the page sets it in capitals). */
+const shortTitle = (title) =>
+  cleanTitle(
+    title
+      .replace(/(^|\s)#[\p{L}\p{N}_]+/gu, " ")
+      .replace(/[\p{Extended_Pictographic}\u{FE0F}\u{200D}]/gu, "")
+      .replace(/\s+([.!?…])/g, "$1"),
+  ).replace(/( –\s*)+$/, "");
+
+/**
+ * The week's Shorts as stored entries (reel: true, the video a Short), from
+ * the followed games' own channels (their bar, GAME_BAR) and an outlet's
+ * that names a followed game (the outlet's bar). Not their chatter, not a
+ * Short a story or a trailer of the week already carries (`taken`), nor the
+ * Short of a trailer its own channel put up too. Each channel takes its turn,
+ * its most watched first, so one loud channel doesn't fill the page: SHORTS
+ * at most, and REVEALS reveals besides (an outfit, a set, a collab: the
+ * Wardrobe's). Once in the week a Short stays.
+ */
+export async function channelShorts({ date, days, kept = [], taken = [], read = readFeed, check = checkVideo, log = console.log, uploads: given }) {
+  const end = Date.parse(`${date}T23:59:59-06:00`);
+  const start = Date.parse(`${date}T00:00:00-06:00`) - days * 24 * HOUR;
+  const { uploads: all } = given ?? (await readUploads({ read, log }));
+  const vids = new Set([...taken, ...kept].map((e) => (e.video && typeof e.video === "object" ? e.video.id : null)).filter(Boolean));
+  // A trailer's own Short: the same words, from the same channel.
+  const trailers = taken.filter((e) => e.video && typeof e.video === "object").map((e) => ({ by: e.source, key: new Set(keyOf(e.video.title ?? e.title)) }));
+  const twin = (u) => {
+    const key = keyOf(u.title);
+    return key.length >= 2 && trailers.some((t) => t.by === u.by && key.every((w) => t.key.has(w)));
+  };
+  const game = (u) => u.game ?? (franchiseOf(u.title) !== "radar" ? franchiseOf(u.title) : null);
+  const fresh = all.filter((u) => u.vid && u.short && u.at >= start && u.at <= end && !vids.has(u.vid) && !CHATTER.test(u.title) && game(u) && u.views >= barOf(u.channel) && !twin(u));
+
+  // Each channel's, most watched first; then in turns.
+  const queues = new Map();
+  for (const u of fresh.sort((a, b) => b.views - a.views || a.vid.localeCompare(b.vid))) queues.set(u.channel, [...(queues.get(u.channel) ?? []), u]);
+  const order = [];
+  for (let round = 0; [...queues.values()].some((q) => q.length > round); round++) for (const q of queues.values()) if (q[round]) order.push(q[round]);
+
+  const out = [...kept];
+  const count = (reveal) => out.filter((e) => ["skin", "collab", "character"].includes(e.kind) === reveal).length;
+  const ids = new Set([...taken, ...kept].map((e) => e.id));
+  for (const u of order) {
+    const dress = dressOf(u.title);
+    if (count(!!dress) >= (dress ? REVEALS : SHORTS)) continue;
+    const video = await check(`https://www.youtube.com/shorts/${u.vid}`);
+    if (!video || video.kind !== "short") continue;
+    const title = shortTitle(u.title);
+    const base = `sht-${slug(plain(title)) || u.vid.toLowerCase()}`;
+    let id = base;
+    for (let i = 2; ids.has(id); i++) id = `${base}-${i}`;
+    ids.add(id);
+    const words = blurb(u.text.replace(/(^|\s)#[\p{L}\p{N}_]+/gu, " "));
+    const entry = {
+      id,
+      franchise: game(u),
+      kind: dress ?? "game",
+      status: "out",
+      importance: 1,
+      title,
+      dek: `Short from ${whose(u.by)} channel.`,
+      body: [...words, `From ${whose(u.by)} channel.`],
+      date: crDay(u.at),
+      tags: ["short", ...(dress ? [dress] : [])],
+      source: u.by,
+      url: `https://www.youtube.com/shorts/${u.vid}`,
+      video,
+      reel: true,
+    };
+    if (video.thumb) entry.image = video.thumb;
+    out.push(entry);
+  }
+  const week = out.sort((a, b) => (b.date ?? "").localeCompare(a.date ?? "") || a.id.localeCompare(b.id));
+  const by = [...new Set(week.map((e) => e.source))].map((n) => `${n} ${week.filter((e) => e.source === n).length}`).join(", ");
+  log(`shorts: ${fresh.length} Shorts past the bars; ${week.length} in the week (${count(true)} reveals, ${week.length - kept.length} new)${by ? `, from ${by}` : ""}`);
+  return week;
+}
+
+/** A Short of the channels (its id starts with sht-), not a trailer. */
+export const isShort = (e) => e.reel === true && typeof e.id === "string" && e.id.startsWith("sht-");
 
 /* ---------- by hand ---------- */
 
@@ -443,10 +587,10 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   };
   const date = arg("date") || new Date(Date.now() - CR).toISOString().slice(0, 10);
   const dir = arg("feeds");
-  const week = await channelTrailers({
-    date,
-    days: Number(arg("days") || 2),
-    read: dir ? async (c) => fs.promises.readFile(path.join(dir, `feed-${c.id}.xml`), "utf8") : undefined,
-  });
-  for (const e of week) console.log(`${e.date}  ${e.importance}  ${e.source.padEnd(11)}  ${e.id}\n            ${e.title}\n            ${e.dek}`);
+  const days = Number(arg("days") || 2);
+  const uploads = await readUploads({ read: dir ? async (c) => fs.promises.readFile(path.join(dir, `feed-${c.id}.xml`), "utf8") : undefined });
+  const week = await channelTrailers({ date, days, uploads });
+  for (const e of week) console.log(`${e.date}  ${e.importance}  ${e.kind.padEnd(9)} ${e.source.padEnd(15)}  ${e.id}\n            ${e.title}\n            ${e.dek}`);
+  const shorts = await channelShorts({ date, days, taken: week, uploads });
+  for (const e of shorts) console.log(`${e.date}  short  ${e.kind.padEnd(9)} ${e.source.padEnd(15)}  ${e.id}\n            ${e.title}`);
 }

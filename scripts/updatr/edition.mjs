@@ -34,7 +34,7 @@ import { fileURLToPath } from "node:url";
 import { Brief, Edition, FRANCHISES, store, tidy } from "./schema.mjs";
 import { shareImage } from "../noticss/shots.mjs";
 import { checkVideo, parseYouTube } from "./video.mjs";
-import { CHANNELS, TRAILERS, channelTrailers, isReel } from "./channels.mjs";
+import { CHANNELS, TRAILERS, channelShorts, channelTrailers, isReel, isShort, readUploads } from "./channels.mjs";
 import { readerTaste } from "./reader.mjs";
 import { hasCover, makeCover, pruneCovers } from "./cover.mjs";
 import { RULES, s2Brief } from "./s2/index.mjs";
@@ -364,19 +364,12 @@ async function main() {
   const theirs = checked.slice(items.length + stories.length);
   if (theirs.length) console.log(`random: ${theirs.length} stories from any top source on the reader's topics`);
   const told = [...checked.slice(0, items.length), ...ours, ...theirs];
-  // The channels' game trailers, and the screen's (film and TV, s2/screen.mjs), each kept apart.
-  const kept = pool.filter((e) => isReel(e) && !isScreen(e));
+  // The channels' game trailers and Shorts, and the screen's (film and TV, s2/screen.mjs), each kept apart.
+  const kept = pool.filter((e) => isReel(e) && !isScreen(e) && !isShort(e));
+  const keptShorts = pool.filter(isShort);
   const keptScreen = pool.filter(isScreen);
   // A trailer a story already carries (this week's or last week's) is not added again.
   const shown = [...told, ...(previous?.items ?? []), ...(previous?.suggestions ?? [])];
-  let reels = kept;
-  if (!flag("no-channels")) {
-    try {
-      reels = await channelTrailers({ date, days, kept, stories: shown });
-    } catch (err) {
-      console.warn(`channels: skipped (${err instanceof Error ? err.message : err})`);
-    }
-  }
   let screen = keptScreen;
   if (!flag("no-channels")) {
     try {
@@ -385,18 +378,32 @@ async function main() {
       console.warn(`screen: skipped (${err instanceof Error ? err.message : err})`);
     }
   }
+  let reels = kept;
+  let shorts = keptShorts;
+  if (!flag("no-channels")) {
+    try {
+      // The feeds now, over what the collector kept of them (s2/collect.mjs).
+      // The Trailers pages show TRAILERS at most (lib/updatr/issue.ts): the
+      // screen's take their places first, and the channels share the rest in
+      // their turns (channelTrailers), not the newest first.
+      const uploads = await readUploads({ stored: s2?.uploads ?? [] });
+      reels = await channelTrailers({ date, days, kept, stories: [...shown, ...screen], uploads, limit: Math.max(0, TRAILERS - screen.length) });
+      shorts = await channelShorts({ date, days, kept: keptShorts, taken: [...shown, ...screen, ...reels], uploads });
+    } catch (err) {
+      console.warn(`channels: skipped (${err instanceof Error ? err.message : err})`);
+    }
+  }
   // A film's trailer a games channel also carries is the screen's, shown once.
   reels = reels.filter((g) => !screen.some((f) => f.video?.id === g.video?.id || sameFilm(f.title, g.title)));
-  // The Trailers pages show TRAILERS at most (lib/updatr/issue.ts): the screen's take their places first, newest first throughout.
   reels = [...screen, ...reels.slice(0, Math.max(0, TRAILERS - screen.length))].sort((a, b) => (b.date ?? "").localeCompare(a.date ?? "") || a.id.localeCompare(b.id));
-  const shot = await attachShots([...told, ...reels]);
+  const shot = await attachShots([...told, ...reels, ...shorts]);
   // The posters' dates from the issue's own stories (s2/dates.mjs): by rule,
   // else one small query a game, within the month's cap. The audit's dated
   // posters stand; its undated ones give way.
   const oldPosters = current?.next ?? previous?.next ?? [];
   let posters = clean.next;
   if (s2) {
-    const dated = await datePosters({ entries: items, posters: oldPosters, fresh: clean.next, date, store: s2.store, cap: capOf(RULES) });
+    const dated = await datePosters({ entries: items, official: s2.official, posters: oldPosters, fresh: clean.next, date, store: s2.store, cap: capOf(RULES) });
     posters = [...clean.next.filter((n) => !dated.some((d) => d.franchise === n.franchise)), ...dated];
   }
   const next = await nextUp(posters, oldPosters, shot);

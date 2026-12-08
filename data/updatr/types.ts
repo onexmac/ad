@@ -14,6 +14,8 @@ export type Franchise = {
   genre?: string;
   /** Its app on Steam: where the cover's clip takes its trailer from (scripts/updatr/cover.mjs). */
   steam?: number;
+  /** Its official YouTube channel: trailers, Shorts and skin reveals come from its uploads (scripts/updatr/channels.mjs). */
+  youtube?: string;
 };
 
 /**

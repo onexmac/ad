@@ -1467,8 +1467,8 @@ export function MagazineScreen({
 
   // A look with pages of its own brings them; every look ends on the same three.
   const custom = look === "hyperion" ? hyperionPages(ctx) : look === "spine" ? spinePages(ctx) : null;
-  // What a trailer is counted among: hyperion's playlists hold only what is only a video.
-  const playlist = look === "hyperion" ? issue.reels : issue.trailers;
+  // What a channel's video is counted among: in hyperion, the pages it is on (the playlists, the Shorts, the wardrobe for a reveal).
+  const playlistOf = (item: Item) => (look === "hyperion" ? ([issue.shorts, issue.wardrobe, issue.reels].find((l) => l.some((i) => i.id === item.id)) ?? issue.reels) : issue.trailers);
   const pages = [...(custom ?? specs), ...tail];
   const folioOf: Record<string, string> = Object.fromEntries(pages.map((s, i) => [s.id, pad(i + 1)]));
   const classicContents = [
@@ -1617,7 +1617,7 @@ export function MagazineScreen({
             position={
               // A channel's trailer is counted among the trailers (in hyperion, among what is only a video), a story among the issue's.
               isReel(openItem)
-                ? `${pad(Math.max(1, playlist.findIndex((i) => i.id === openItem.id) + 1))} / ${pad(playlist.length)}`
+                ? `${pad(Math.max(1, playlistOf(openItem).findIndex((i) => i.id === openItem.id) + 1))} / ${pad(playlistOf(openItem).length)}`
                 : `${pad(Math.max(1, issue.all.findIndex((i) => i.id === openItem.id) + 1))} / ${pad(issue.all.length)}`
             }
           />
