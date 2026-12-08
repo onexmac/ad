@@ -43,7 +43,7 @@ Asked by Marcos, 7 Dec 21:09: "Hasshin, cover video has to load on the loading s
 - Started, not only preloaded: iOS fetches a clip's frames only once it plays. Where it may not start (Low Power Mode, less motion) the bar goes at once and the still is the cover's picture.
 - On a local run the bar went at 1.7 s with the clip already playing under it. The bar's 6 s cap still stands on a slow connection.
 - Don't: wait on `canplay` for a clip the server's page has already started loading; it can fire before the app listens. The first try did, and held the bar its full 6 s.
-- Shipped in one push with 2.0.0 to 2.1.0. ([#PR](https://github.com/onexmac/ad/pull/PR))
+- Shipped in one push with 2.0.0 to 2.1.0. ([#457](https://github.com/onexmac/ad/pull/457))
 
 ## 2.1.0 · 2026-12-07 21:26
 
@@ -55,7 +55,7 @@ Asked by Marcos, 7 Dec 21:02: "Can you pre-play on all without sound?" (after 20
 - Muted because iOS lets a video start without a tap only when muted, and the tap that opened the story never reaches YouTube's frame. Sound is the player's own key: tap the video, then its speaker. In Low Power Mode iOS won't start even a muted one, and YouTube's play button shows.
 - The taste log counts watching only with the sound on: a muted pre-play is not watched time (`Detail.tsx`, from the player's own `muted` report).
 - The `play` option that told only the Trailers page to start is gone from the opener, the kit and both looks. A lab's preview still can't hold YouTube's player: there the key opens the video on YouTube.
-- Shipped in one push with 2.0.0 to 2.1.1. ([#PR](https://github.com/onexmac/ad/pull/PR))
+- Shipped in one push with 2.0.0 to 2.1.1. ([#457](https://github.com/onexmac/ad/pull/457))
 
 ## 2.0.8 · 2026-12-07 21:26
 
@@ -66,7 +66,7 @@ Asked by Marcos, 7 Dec 20:29: "New collabs, new skins, new characters go into wa
 - The issue's wardrobe (`lib/updatr/issue.ts`) takes every collab, skin and new character, the reader's own games first, up to eight, picked right after the cover so nothing else takes them first.
 - In hyperion, more than four become two pages, `wardrobe` and `wardrobe-2`, the rail counting 01 / 02. Spine shows the first two.
 - The Spotlight page is gone from both looks and the contents. s2's tagging that feeds the wardrobe shipped in 1.9.5.
-- Shipped in one push with 2.0.0 to 2.1.1. ([#PR](https://github.com/onexmac/ad/pull/PR))
+- Shipped in one push with 2.0.0 to 2.1.1. ([#457](https://github.com/onexmac/ad/pull/457))
 
 ## 2.0.5 · 2026-12-07 21:26
 
@@ -78,7 +78,7 @@ Asked by Marcos, 7 Dec 20:29: "From the box menu can we have a line with squares
 - It follows the scroll smoothly, shows while you scroll and leaves 1.4 s after. Beads come in from the bottom one after another with a pop and leave from the top. The sections behind you are filled; the one you're on takes the accent.
 - Slide a finger along it to scrub: each section it passes takes the issue there, with a tick; letting go lets the page settle.
 - Hidden while an article or the menu is open.
-- Shipped in one push with 2.0.0 to 2.1.1. ([#PR](https://github.com/onexmac/ad/pull/PR))
+- Shipped in one push with 2.0.0 to 2.1.1. ([#457](https://github.com/onexmac/ad/pull/457))
 
 ## 2.0.0 · 2026-12-07 21:26
 
@@ -90,7 +90,7 @@ Bug, reported by Marcos, 7 Dec 20:29: "the red icon in the cover screen a bit bi
 - Now the mark (`.hy-mark`) is 104 px, up from 72.
 - Don't: answer a repeat ask with another nudge. A change he has to ask for twice must be plain at a glance.
 - Closes the open item "The cover's icon". The number rolled past 1.9.9 on its own; no milestone was named.
-- Shipped in one push with 2.0.5 to 2.1.1. ([#PR](https://github.com/onexmac/ad/pull/PR))
+- Shipped in one push with 2.0.5 to 2.1.1. ([#457](https://github.com/onexmac/ad/pull/457))
 
 ## 1.9.9 · 2026-12-07 20:58
 
