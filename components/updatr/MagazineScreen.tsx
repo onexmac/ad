@@ -34,6 +34,7 @@ import { TelemetryReadout } from "./Telemetry";
 import { Editions, EditionsReadout } from "./Editions";
 import { Changes } from "./Changes";
 import { NEW_VERSION, NewVersion } from "./NewVersion";
+import { posterId, posterItem } from "@/lib/updatr/posterItem";
 import { Watching } from "./Watching";
 import { Arrow } from "./Arrow";
 import { GROW_SPRING, Grow } from "./Grow";
@@ -379,6 +380,11 @@ export function MagazineScreen({
   // only the posters with a date show and the doubled list would repeat them.
   const [more, setMore] = useState(false);
   const shownPosters = useMemo(() => (more ? moreNext(demo ?? posters) : (demo ?? posters)), [more, demo, posters]);
+  // Each poster as a page (lib/updatr/posterItem.ts): a tap opens it as a story opens.
+  const posterItems = useMemo(
+    () => new Map(shownPosters.map((n) => [posterId(n), posterItem(n, byId[n.franchise], [...ed.items, ...ed.suggestions])])),
+    [shownPosters, byId, ed],
+  );
   // The page arrives wearing the look (the layout). Coming back from an older
   // layout it goes on before the paint, and it comes off for them on the way out.
   useLayoutEffect(() => {
@@ -416,7 +422,9 @@ export function MagazineScreen({
   const [focus, setFocus] = useState<Item | null>(null);
 
   // An entry opened from Watching may come from an earlier week.
-  const openItem = opened ? (items.find((i) => i.id === opened.id) ?? everything.find((i) => i.id === opened.id) ?? null) : null;
+  const openItem = opened
+    ? (items.find((i) => i.id === opened.id) ?? everything.find((i) => i.id === opened.id) ?? posterItems.get(opened.id) ?? null)
+    : null;
   // Opened is seen (suggested again only after the rest), and the telemetry's
   // visit (lib/updatr/telemetry.ts): the opening is logged at once, the share
   // of the story taken in when it closes.
@@ -498,6 +506,7 @@ export function MagazineScreen({
     franchises,
     byId,
     posters: shownPosters,
+    posterItem: (n) => posterItems.get(posterId(n)) ?? posterItem(n, byId[n.franchise], ed.items),
     // The cover's clip, while the entry it is of leads the issue.
     clip: ed.cover && issue.cover?.id === ed.cover.item ? ed.cover : undefined,
     issueNo,
@@ -1442,7 +1451,7 @@ export function MagazineScreen({
               Bench · More posters {more ? "on" : "off"}
             </button>
             <button type="button" onClick={() => window.dispatchEvent(new Event(NEW_VERSION))} className="mono mt-3 self-start text-ink-soft">
-              Bench · New version
+              Bench · New edition
             </button>
             <TelemetryReadout lookup={(id) => everything.find((i) => i.id === id)} />
           </>
@@ -1631,7 +1640,7 @@ export function MagazineScreen({
 
         {showVersion ? <Changes open={log} onClose={closeLog} version={version} /> : null}
         {/* A newer version live: the screen fades into black and a key reloads (eva01's bench raises it). */}
-        <NewVersion version={version} />
+        <NewVersion version={version ?? ""} edition={newest} />
       </FrameScope>
     </LayoutGroup>
   );

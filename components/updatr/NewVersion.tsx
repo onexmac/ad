@@ -1,45 +1,81 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
-import { FlapText } from "@/components/noticss/b/Flap";
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import { animate, motion, useMotionValue } from "motion/react";
 import { haptic } from "@/lib/histok/haptic";
-import { springs } from "@/lib/histok/springs";
+import { isLoaded } from "@/components/loading/gate";
 import { LAB } from "@/lib/updatr/lab";
+import { MONTHS } from "@/lib/updatr/format";
+import {
+  clearFresh,
+  dismissFresh,
+  editionNewer,
+  freshFor,
+  goFresh,
+  markFreshFor,
+  setFresh,
+  useFresh,
+  versionNewer,
+  type Fresh,
+  type Stamp,
+} from "@/lib/updatr/fresh";
+import { Mark } from "./Mark";
+import { Updating, runUpdate } from "./Updating";
 
 /*
- * A new version (Marcos, 8 Dec: "App fades into black and a rectangle button
- * that says reload new version when there's a new Eva push"). The app asks the
- * site which version is live (app/(updatr)/kit/updatr/version) a few seconds
- * after it opens, whenever it comes back on screen or online, and every few
- * minutes while it is on screen. When the live one is newer than the one
- * running, a push changed the app: the screen fades into black and a
- * rectangle comes up in the middle, its words flapping in, and a tap on it
- * reloads. An edition (content) leaves the version as it is, so it never
- * asks. A lab has no site to ask: eva01's bench raises it (`NEW_VERSION`).
+ * A newer Updatr (Marcos, 8 Dec: "The new edition detection is not working,
+ * look how we did it at The Cubes; app checks server"). The app asks the site
+ * what it carries (app/(updatr)/kit/updatr/version: its version and its newest
+ * edition) as it opens, whenever it comes back on screen or online, and every
+ * few minutes while it is on screen. An edition is content, but every
+ * edition's commit builds the site again, so a new edition is news as much as
+ * a push is.
+ *
+ * As it opens, behind the loading screen, an old page reloads at once and
+ * nothing is asked (The Cubes does the same), once for the same news. Later,
+ * the call: the screen slowly goes black (two seconds), then, out of a slow
+ * fade, growing, the app's red square with its arrow, NEW EDITION over a red
+ * line, and DISMISS over a grey one (Marcos's picture of a launcher's clock:
+ * wide-set capitals over a long line, the second line grey). The red line
+ * loads it (components/updatr/Updating.tsx); Dismiss, or a swipe any way at
+ * any moment, even before the black is whole, lets it go, and the menu's
+ * square turns red with the arrow until the reader updates from it
+ * (components/updatr/BottomBar.tsx).
+ *
+ * A lab has no site to ask: eva01's bench raises it (`NEW_VERSION`).
  */
 
-/** The bench's event: show the new-version screen as if a push had landed. */
+/** The bench's event: show the call as if a new edition had landed. */
 export const NEW_VERSION = "updatr:new-version";
 
 const CHECK_MS = 5 * 60 * 1000;
-const FIRST_MS = 4000;
-/** The rectangle comes up once the black is nearly whole; its words flap in once it has. */
-const KEY_DELAY = 0.55;
-const WORDS_MS = 900;
+/** The black comes in this slowly (s). */
+const DARK_S = 2;
+/** Then the pieces, each out of a fade, growing, one after the other (s). */
+const PIECES_AT = 0.95;
+const PIECE_STEP = 0.16;
+const PIECE = { duration: 1.15, ease: [0.22, 1, 0.36, 1] as const };
+/** A swipe this far, or this fast, lets the call go. */
+const AWAY_PX = 72;
+const AWAY_SPEED = 0.5; // px/ms
 
-/** Is version `a` newer than `b` (x.y.z)? */
-function newer(a: string, b: string) {
-  const pa = a.split(".").map(Number);
-  const pb = b.split(".").map(Number);
-  for (let i = 0; i < 3; i++) {
-    if ((pa[i] ?? 0) !== (pb[i] ?? 0)) return (pa[i] ?? 0) > (pb[i] ?? 0);
-  }
-  return false;
+const RUN: Record<string, string> = { morning: "Morning", refresh: "Refresh", full: "Evening" };
+
+function captionOf(f: Fresh) {
+  const e = f.edition;
+  const when = e?.date ? `${e.date.slice(8, 10)} ${MONTHS[Number(e.date.slice(5, 7)) - 1]}` : null;
+  const parts = e ? [RUN[e.run ?? "morning"] ?? "Edition", when, `Nº${e.week}`] : [];
+  if (f.version) parts.push(`Updatr ${f.version}`);
+  return parts.filter(Boolean).join(" · ");
 }
 
-export function NewVersion({ version }: { version: string }) {
-  const [live, setLive] = useState<string | null>(null);
+export function NewVersion({ version, edition }: { version: string; edition?: Stamp }) {
+  const { fresh, dismissed } = useFresh();
+  const [going, setGoing] = useState(false);
+  const mine = useRef({ version, edition });
+  useEffect(() => {
+    mine.current = { version, edition };
+  });
 
   useEffect(() => {
     if (LAB !== "app" || !version) return;
@@ -50,8 +86,19 @@ export function NewVersion({ version }: { version: string }) {
       asking = true;
       try {
         const r = await fetch(`/kit/updatr/version?at=${Date.now()}`, { cache: "no-store" });
-        const v = r.ok ? ((await r.json()) as { version?: unknown }).version : null;
-        if (!gone && typeof v === "string" && newer(v, version)) setLive(v);
+        const site = r.ok ? ((await r.json()) as { version?: unknown; edition?: Stamp | null }) : null;
+        if (gone || !site) return;
+        const { version: v0, edition: e0 } = mine.current;
+        const v = typeof site.version === "string" && versionNewer(site.version, v0) ? site.version : undefined;
+        const e = site.edition && e0 && editionNewer(e0, site.edition) ? site.edition : undefined;
+        if (!v && !e) return clearFresh();
+        const key = `${site.version}|${site.edition?.updatedAt ?? ""}`;
+        // Opened old: behind the loading screen it simply loads again, once for the same news.
+        if (!isLoaded() && freshFor() !== key) {
+          markFreshFor(key);
+          return goFresh();
+        }
+        setFresh({ ...(v ? { version: v } : {}), ...(e ? { edition: e } : {}), key });
       } catch {
         // Offline, or the site mid-deploy: the next look asks again.
       } finally {
@@ -61,14 +108,13 @@ export function NewVersion({ version }: { version: string }) {
     const onShow = () => {
       if (document.visibilityState === "visible") void ask();
     };
-    const first = window.setTimeout(ask, FIRST_MS);
+    void ask();
     const every = window.setInterval(ask, CHECK_MS);
     document.addEventListener("visibilitychange", onShow);
     window.addEventListener("pageshow", onShow);
     window.addEventListener("online", onShow);
     return () => {
       gone = true;
-      window.clearTimeout(first);
       window.clearInterval(every);
       document.removeEventListener("visibilitychange", onShow);
       window.removeEventListener("pageshow", onShow);
@@ -76,46 +122,183 @@ export function NewVersion({ version }: { version: string }) {
     };
   }, [version]);
 
+  // The bench: a new edition, as the site would say it, written now.
   useEffect(() => {
-    const bench = () => setLive("bench");
+    const bench = () => {
+      const e = mine.current.edition;
+      const now = new Date().toISOString();
+      setGoing(false);
+      setFresh({
+        edition: { year: e?.year ?? 2026, week: e?.week ?? 50, date: now.slice(0, 10), run: "refresh", updatedAt: now },
+        key: `bench-${now}`,
+      });
+    };
     window.addEventListener(NEW_VERSION, bench);
     return () => window.removeEventListener(NEW_VERSION, bench);
   }, []);
 
-  return <AnimatePresence>{live ? <Reload key="reload" /> : null}</AnimatePresence>;
+  return (
+    <>
+      <Updating />
+      {fresh && !dismissed && !going ? (
+        <Call key={fresh.key} fresh={fresh} onGo={() => void runUpdate(true)} onGone={() => setGoing(true)} onDismiss={dismissFresh} />
+      ) : null}
+    </>
+  );
 }
 
-function Reload() {
-  const [words, setWords] = useState("");
+/** A piece of the call: out of a fade, growing from its left, in its turn. */
+function Piece({ i, className, children }: { i: number; className?: string; children?: React.ReactNode }) {
+  return (
+    <motion.span
+      className={`block origin-left ${className ?? ""}`}
+      initial={{ opacity: 0, scale: 0.9, y: 6 }}
+      animate={{ opacity: 1, scale: 1, y: 0 }}
+      transition={{ ...PIECE, delay: PIECES_AT + i * PIECE_STEP }}
+    >
+      {children}
+    </motion.span>
+  );
+}
+
+/** A line under a word: drawn from its left, in its turn. */
+function Line({ i, className }: { i: number; className: string }) {
+  return (
+    <motion.span
+      aria-hidden
+      className={`block h-[2px] origin-left ${className}`}
+      initial={{ scaleX: 0, opacity: 0 }}
+      animate={{ scaleX: 1, opacity: 1 }}
+      transition={{ scaleX: { duration: 1.3, ease: [0.65, 0, 0.35, 1], delay: PIECES_AT + i * PIECE_STEP }, opacity: { duration: 0.3, delay: PIECES_AT + i * PIECE_STEP } }}
+    />
+  );
+}
+
+function Call({ fresh, onGo, onGone, onDismiss }: { fresh: Fresh; onGo: () => void; onGone: () => void; onDismiss: () => void }) {
+  const veil = useMotionValue(0);
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+  const words = useMotionValue(1);
+  const drag = useRef<{ id: number; x: number; y: number; t: number; vx: number; vy: number; on: boolean; veil: number } | null>(null);
+  const swallow = useRef(false);
+  const leaving = useRef(false);
+
   useEffect(() => {
-    const t = window.setTimeout(() => setWords("Reload new version"), WORDS_MS);
-    return () => window.clearTimeout(t);
-  }, []);
+    const a = animate(veil, 1, { duration: DARK_S, ease: [0.45, 0, 0.2, 1] });
+    return () => a.stop();
+  }, [veil]);
+
+  /** Let it go: the words carry on the way they were pushed, and the black goes with them. */
+  const leave = (dx = 0, dy = 0) => {
+    if (leaving.current) return;
+    leaving.current = true;
+    haptic.select();
+    veil.stop();
+    const d = Math.hypot(dx, dy) || 1;
+    const out = { type: "spring" as const, stiffness: 220, damping: 30 };
+    if (dx || dy) {
+      animate(x, (dx / d) * 220, out);
+      animate(y, (dy / d) * 220, out);
+    }
+    animate(words, 0, { duration: 0.28, ease: [0.4, 0, 1, 1] });
+    animate(veil, 0, { duration: 0.42, ease: [0.4, 0, 0.6, 1] }).then(onDismiss);
+  };
+
+  /** Load it: the update screen comes in under the call, black at once, and the call's words fade off it. */
+  const go = () => {
+    if (leaving.current) return;
+    leaving.current = true;
+    haptic.select();
+    onGo();
+    animate(words, 0, { duration: 0.32, ease: [0.4, 0, 1, 1] }).then(onGone);
+  };
+
+  const down = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (drag.current || leaving.current) return;
+    swallow.current = false;
+    drag.current = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now(), vx: 0, vy: 0, on: false, veil: veil.get() };
+  };
+  const move = (e: ReactPointerEvent<HTMLDivElement>) => {
+    const g = drag.current;
+    if (!g || g.id !== e.pointerId) return;
+    const dx = e.clientX - g.x;
+    const dy = e.clientY - g.y;
+    if (!g.on) {
+      if (Math.hypot(dx, dy) < 8) return;
+      // A swipe, even while the black is still coming in: it stops where it is and goes with the finger.
+      g.on = true;
+      swallow.current = true;
+      veil.stop();
+      g.veil = veil.get();
+      try {
+        e.currentTarget.setPointerCapture(e.pointerId);
+      } catch {}
+    }
+    const now = performance.now();
+    const dt = Math.max(1, now - g.t);
+    g.vx = (dx - x.get()) / dt;
+    g.vy = (dy - y.get()) / dt;
+    g.t = now;
+    x.set(dx);
+    y.set(dy);
+    const d = Math.hypot(dx, dy);
+    words.set(1 - Math.min(1, d / 220));
+    veil.set(g.veil * (1 - Math.min(1, d / 280)));
+  };
+  const up = (e: ReactPointerEvent<HTMLDivElement>) => {
+    const g = drag.current;
+    if (!g || g.id !== e.pointerId) return;
+    drag.current = null;
+    if (!g.on) return;
+    const d = Math.hypot(x.get(), y.get());
+    if (d > AWAY_PX || Math.hypot(g.vx, g.vy) > AWAY_SPEED) return leave(x.get() || g.vx, y.get() || g.vy);
+    const back = { type: "spring" as const, stiffness: 300, damping: 30 };
+    animate(x, 0, back);
+    animate(y, 0, back);
+    animate(words, 1, back);
+    animate(veil, 1, { duration: DARK_S * (1 - veil.get()), ease: [0.45, 0, 0.2, 1] });
+  };
+
+  const title = fresh.edition ? "New edition" : "New version";
   return (
     <motion.div
       role="dialog"
       aria-modal="true"
-      aria-label="A new version of Updatr"
-      className="u-new-version fixed inset-0 z-[100] flex items-center justify-center"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.7, ease: [0.4, 0, 0.2, 1] }}
+      aria-label={`${title}. ${captionOf(fresh)}`}
+      className="u-call fixed inset-0 z-[101]"
+      style={{ touchAction: "none" }}
+      onPointerDown={down}
+      onPointerMove={move}
+      onPointerUp={up}
+      onPointerCancel={up}
+      onClickCapture={(e) => {
+        if (!swallow.current) return;
+        swallow.current = false;
+        e.preventDefault();
+        e.stopPropagation();
+      }}
     >
-      <motion.button
-        type="button"
-        onClick={() => {
-          haptic.select();
-          window.location.reload();
-        }}
-        className="u-new-version-key mono flex h-12 min-w-[200px] items-center justify-center px-5"
-        initial={{ opacity: 0, scale: 0.82, y: 10 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
-        whileTap={{ scale: 0.96 }}
-        transition={{ ...springs.popping, delay: KEY_DELAY }}
-        style={{ WebkitTapHighlightColor: "transparent" }}
-      >
-        <FlapText text={words} />
-      </motion.button>
+      <motion.div className="u-call-ground absolute inset-0" style={{ opacity: veil }} />
+      <motion.div className="u-call-words absolute" style={{ x, y, opacity: words }}>
+        <button type="button" onClick={go} className="block w-full text-left" style={{ WebkitTapHighlightColor: "transparent" }}>
+          <Piece i={0} className="u-call-mark tone-accent">
+            <Mark />
+          </Piece>
+          <Piece i={1} className="u-call-title mt-[26px]">
+            {title}
+          </Piece>
+          <Line i={2} className="u-call-line mt-[14px] w-full" />
+          <Piece i={3} className="u-call-caption mt-[12px]">
+            {captionOf(fresh)}
+          </Piece>
+        </button>
+        <button type="button" onClick={() => leave()} className="mt-[64px] block w-full text-left" style={{ WebkitTapHighlightColor: "transparent" }}>
+          <Piece i={4} className="u-call-dismiss">
+            Dismiss
+          </Piece>
+          <Line i={5} className="u-call-line-soft mt-[14px] w-[58%]" />
+        </button>
+      </motion.div>
     </motion.div>
   );
 }

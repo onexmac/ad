@@ -44,6 +44,8 @@ export type Ctx = {
   byId: Record<string, Franchise>;
   /** Each followed game's next season or update, soonest first. */
   posters: NextUp[];
+  /** A poster as a page (lib/updatr/posterItem.ts): what a tap on it opens. */
+  posterItem: (n: NextUp) => Item;
   /** The cover's clip (scripts/updatr/cover.mjs), when the issue has one and its entry is the cover. */
   clip?: Cover;
   issueNo: number;

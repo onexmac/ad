@@ -122,5 +122,11 @@ export type NextUp = {
   source: string;
   url?: string;
   image?: string;
+  /** The last story it was told of (scripts/updatr/s2/dates.mjs). */
+  asked?: string;
+  /** The update's own video, when one names it (scripts/updatr/posters.mjs): its page plays it. */
+  video?: Video;
+  /** What else it rests on: its video's page, the story it was told of, the other pages its date was read from. */
+  also?: string[];
 };
 

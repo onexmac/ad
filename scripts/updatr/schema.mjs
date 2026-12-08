@@ -82,6 +82,12 @@ export const StoredNext = z.object({
   image: z.string().optional(),
   /** The id of the last story the poster was told of (s2/dates.mjs): a story asks once. */
   asked: z.string().optional(),
+  /** The update's own video, among the channels' uploads and the stories' videos (posters.mjs). */
+  video: z
+    .object({ id: z.string(), kind: z.enum(["video", "short"]), title: z.string().optional(), by: z.string().optional(), thumb: z.string().optional() })
+    .optional(),
+  /** What else it rests on: its video's page, the story it was told of, the other pages its date was read from. */
+  also: z.array(z.string()).optional(),
 });
 
 /**

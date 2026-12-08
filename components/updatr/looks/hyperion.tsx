@@ -7,8 +7,8 @@ import { haptic } from "@/lib/histok/haptic";
 import { kindLabel, type Cover, type Franchise, type Item, type NextUp, type Video } from "@/data/updatr/types";
 import { MONTHS, countdown, daysFrom, dot, pad, spell } from "@/lib/updatr/format";
 import { isReel, stillOf } from "@/lib/updatr/issue";
-import { ARROWS, ARROW_WEIGHT } from "@/lib/updatr/arrows";
 import { Arrow } from "../Arrow";
+import { Mark } from "../Mark";
 import { usePageProgress } from "../Pages";
 import { PlayGlyph } from "../Detail";
 import { PressLike } from "../PressLike";
@@ -18,7 +18,8 @@ import { PREVIEW } from "@/lib/updatr/lab";
 import { likelihood, recordForward } from "@/lib/updatr/taste";
 import { glanceSeconds, useStay } from "@/lib/updatr/telemetry";
 import { FlapText } from "@/components/noticss/b/Flap";
-import { LOCK, PaperStill, Papers, Pic, Piece, paceOf, usePiece, usePosterWhen, useUpr, whenLabel, type Ctx, type Pace, type Spec } from "./kit";
+import { HoldImage } from "../HoldImage";
+import { FILL, LOCK, PaperStill, Papers, Pic, Piece, paceOf, usePiece, usePosterWhen, useUpr, whenLabel, type Ctx, type Pace, type Spec } from "./kit";
 
 /*
  * eva01 · hyperion: noir's voice on the technical sheet's furniture, with the
@@ -114,37 +115,6 @@ function Brackets({ gone = false }: { gone?: boolean }) {
       <i />
       <i />
     </span>
-  );
-}
-
-/*
- * The app's icon, drawn live on a square of the accent: the house arrow's
- * up-right cut, sized and placed as scripts/updatr/icon.mjs draws the icon
- * itself (its ink spans MARK_SIZE of the square; its head's corner sits
- * MARK_INSET in from the top and from the right).
- */
-const MARK_SIZE = 0.48;
-const MARK_INSET = 0.17;
-const MARK_BOX = 100;
-const MARK_CUT = (() => {
-  // The cut: a shaft from its tail to its tip, and a head of two bars meeting in a corner.
-  const [tailX, , , , , headY, cornerX] = (ARROWS.out.match(/[\d.]+/g) ?? []).map(Number);
-  // A square cap carries each end half a weight further: along a bar for the head, along the diagonal for the shaft.
-  const half = ARROW_WEIGHT / 2;
-  const x0 = tailX - half * Math.SQRT2;
-  const x1 = cornerX + half;
-  const y0 = headY - half;
-  const k = (MARK_BOX * MARK_SIZE) / (x1 - x0);
-  const x = MARK_BOX * (1 - MARK_INSET) - x1 * k;
-  const y = MARK_BOX * MARK_INSET - y0 * k;
-  return `translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${k.toFixed(4)})`;
-})();
-
-function Mark() {
-  return (
-    <svg viewBox={`0 0 ${MARK_BOX} ${MARK_BOX}`} fill="none" stroke="currentColor" strokeWidth={ARROW_WEIGHT} strokeLinecap="square" strokeLinejoin="miter" aria-hidden focusable="false" className="block h-full w-full">
-      <path transform={MARK_CUT} d={ARROWS.out} />
-    </svg>
   );
 }
 
@@ -583,34 +553,39 @@ const cap = (open: boolean) => `hy-cap ${open ? "tone-accent" : ""}`;
  * "Add the watching dates on top like the old design"): its key art, what is
  * coming and when set on it, the date as large as the box allows. In this
  * look the art is black and white and the game is named on the caption line,
- * since its colours no longer say which one it is. A link to the source.
+ * since its colours no longer say which one it is. A tap opens its page
+ * (lib/updatr/posterItem.ts; Marcos, 8 Dec: "the poster updates should open a
+ * summary of the update, not only sent me to the steam"): its picture flies
+ * there and the update's video, when it has one, plays in its place.
  * `wide`: the box runs the page's width, so its words are set for half of it.
  */
-function HyPoster({ n, franchise, wide = false }: { n: NextUp; franchise?: Franchise; wide?: boolean }) {
+function HyPoster({ ctx, n, franchise, wide = false }: { ctx: Ctx; n: NextUp; franchise?: Franchise; wide?: boolean }) {
   const when = usePosterWhen(n);
   const game = franchise?.name ?? n.franchise;
   const state = when.est ? "Est." : when.time ? `${when.time} CR` : n.state === "tba" ? "No date" : "Official";
+  const item = ctx.posterItem(n);
+  const k = `poster-${n.franchise}`;
+  // A hold lifts it as any picture, but it is no story: no verdict keys.
+  const fly = { ...ctx.fly(item, k), like: undefined };
   return (
-    <a
-      href={n.url}
-      target="_blank"
-      rel="noreferrer"
+    <div
       data-brand={n.franchise}
       aria-label={`${game}: ${n.label}. ${when.est ? "Expected " : ""}${when.big.toLowerCase()}${when.time ? `, at ${when.time}` : ""}.`}
       className={`poster hy-poster hy-card ${wide ? "hy-card-wide" : ""}`}
     >
       {n.image ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={n.image} alt="" draggable={false} referrerPolicy="no-referrer" decoding="async" className="poster-art" />
+        <HoldImage src={n.image} alt={`${game}: ${item.title}`} caption={ctx.cap(item)} fallbackTitle={game} ratio="auto" style={FILL} {...fly} />
       ) : (
-        <span className="poster-art poster-blank">{game}</span>
+        <button type="button" onClick={() => ctx.open(item, undefined)} className="poster-art poster-blank text-left">
+          {game}
+        </button>
       )}
-      <span className="poster-text">
-        <Kick what={`${franchise?.code ?? n.franchise} — ${state}`} arrow="out" />
+      <span className="poster-text pointer-events-none" style={{ opacity: ctx.away(k) ? 0 : 1 }}>
+        <Kick what={`${franchise?.code ?? n.franchise} — ${state}`} arrow={n.video ? "play" : "downRight"} />
         <span className="poster-label">{n.label}</span>
         <span className="poster-date">{when.big}</span>
       </span>
-    </a>
+    </div>
   );
 }
 
@@ -636,7 +611,7 @@ function NextCards({ ctx, cards }: { ctx: Ctx; cards: NextUp[] }) {
     <div className="hy-cards" data-cards={cards.length}>
       {cards.map((n, i) => (
         <Piece key={`${i}-${n.franchise}`} className="hy-card-cell">
-          <HyPoster n={n} franchise={ctx.byId[n.franchise]} wide={wide(i)} />
+          <HyPoster ctx={ctx} n={n} franchise={ctx.byId[n.franchise]} wide={wide(i)} />
         </Piece>
       ))}
     </div>
