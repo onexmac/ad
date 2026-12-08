@@ -47,8 +47,15 @@ export function clock(el: Element | null | undefined, name: string) {
 }
 
 /**
- * Wait until the app is ready: hydrated (this runs from an effect, so it is), its fonts in, and the pictures of
- * its first screen loaded, or `cap` ms, whichever comes first. `progress` hears 0 to 1 as they come in.
+ * What the app asks a gate to wait for besides its pictures: an element marked with this attribute holds the gate
+ * until the attribute comes off (Updatr's cover clip, until it can play or its still stands in for it).
+ */
+export const LD_WAIT = "data-ld-wait";
+
+/**
+ * Wait until the app is ready: hydrated (this runs from an effect, so it is), its fonts in, the pictures of its
+ * first screen loaded and whatever it marked `LD_WAIT` settled, or `cap` ms, whichever comes first. `progress`
+ * hears 0 to 1 as they come in.
  */
 export async function appReady(gate: HTMLElement | null, cap: number, timers: number[], progress?: (p: number) => void) {
   // Two frames: the app's own first effects may put its pictures in.
@@ -59,7 +66,8 @@ export async function appReady(gate: HTMLElement | null, cap: number, timers: nu
     const r = img.getBoundingClientRect(); // laid out, only transparent, so it has its place
     return r.bottom > 0 && r.top < window.innerHeight && r.width > 0;
   });
-  const total = pictures.length + 1;
+  const waits = Array.from(document.querySelectorAll<HTMLElement>(`[${LD_WAIT}]`)).filter((el) => !gate?.contains(el));
+  const total = pictures.length + waits.length + 1;
   let done = 0;
   const tick = () => progress?.(++done / total);
   const loaded = (img: HTMLImageElement) =>
@@ -67,8 +75,18 @@ export async function appReady(gate: HTMLElement | null, cap: number, timers: nu
       img.addEventListener("load", () => r(), { once: true });
       img.addEventListener("error", () => r(), { once: true });
     }).then(tick);
+  const settled = (el: HTMLElement) =>
+    new Promise<void>((r) => {
+      if (!el.hasAttribute(LD_WAIT)) return r();
+      const watch = new MutationObserver(() => {
+        if (el.hasAttribute(LD_WAIT) && el.isConnected) return;
+        watch.disconnect();
+        r();
+      });
+      watch.observe(el, { attributes: true, attributeFilter: [LD_WAIT] });
+    }).then(tick);
   const fonts = (document.fonts?.ready ?? Promise.resolve()).then(tick);
-  await Promise.race([Promise.all([fonts, ...pictures.map(loaded)]), later(cap, timers)]);
+  await Promise.race([Promise.all([fonts, ...pictures.map(loaded), ...waits.map(settled)]), later(cap, timers)]);
   await frame();
 }
 

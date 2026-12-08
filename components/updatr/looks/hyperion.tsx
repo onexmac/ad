@@ -13,6 +13,7 @@ import { usePageProgress } from "../Pages";
 import { PlayGlyph } from "../Detail";
 import { PressLike } from "../PressLike";
 import { useFrame } from "../Frame";
+import { LD_WAIT } from "@/components/loading/gate";
 import { FlapText } from "@/components/noticss/b/Flap";
 import { LOCK, PaperStill, Papers, Pic, Piece, paceOf, usePiece, usePosterWhen, useUpr, whenLabel, type Ctx, type Pace, type Spec } from "./kit";
 
@@ -53,7 +54,7 @@ import { LOCK, PaperStill, Papers, Pic, Piece, paceOf, usePiece, usePosterWhen, 
  * looks all over the place."):
  * - the issue, on black: the cover, which is the first page, the followed
  *   games' next seasons as cards on the page it faces, the well (the
- *   dossier, the spotlight, the wardrobe), then the week as one run, two
+ *   dossier, the wardrobe), then the week as one run, two
  *   sheets and a playlist in turn (Latest, Trailers). There are no
  *   pages of picks (Marcos, 6 Dec: "remove for you"): the reader's own and
  *   the radar's share the sheets, three to seven (lib/updatr/issue.ts, braid);
@@ -186,24 +187,47 @@ function Mast() {
 
 /**
  * The cover's clip (scripts/updatr/cover.mjs): a few seconds of the cover
- * story's trailer, slowed and swung back and forth, black and white as it is
- * served. It is the page's picture and nothing on it is pressed: it runs
+ * story's trailer, slowed and swung back and forth, in colour as it is
+ * served (Marcos, 8 Dec: "let's put color on the cover video"). It is the page's picture and nothing on it is pressed: it runs
  * muted, only while its page is the one on screen, and where a clip may not
  * start by itself (low power, less motion) its still stands in its place.
+ *
+ * It loads on the loading screen (Marcos, 8 Dec: "cover video has to load on
+ * the loading screen"): it starts as it mounts, under the loading bar, and
+ * holds the bar (`LD_WAIT`, components/loading/gate.ts) until it can play,
+ * or until it is clear it won't (then its still is the picture). Starting
+ * it, not only preloading it: iOS fetches a clip's frames only once it plays.
  */
 function CoverClip({ clip }: { clip: Cover }) {
   const video = useRef<HTMLVideoElement>(null);
   const here = useInView(video, { root: useFrame(), amount: 0.5 });
   const calm = useReducedMotion();
+  const shown = useRef(here);
   useEffect(() => {
     const v = video.current;
     if (!v) return;
-    if (!here || calm) return v.pause();
+    const done = () => {
+      v.removeAttribute(LD_WAIT);
+      if (!shown.current) v.pause();
+    };
+    if (calm) return done();
     // Set here too: a clip plays by itself only when the element itself is muted.
+    v.muted = true;
+    // Playing means it has its frames; refused (low power) or failed, its still stands in. Either way the bar may go.
+    // (Not `canplay`: the clip starts loading from the server's page, and may be ready before this runs.)
+    v.play().then(done, done);
+  }, [calm]);
+  useEffect(() => {
+    shown.current = here;
+    const v = video.current;
+    // Still loading under the bar: it keeps going whatever is on screen.
+    if (!v || v.hasAttribute(LD_WAIT)) return;
+    if (!here || calm) return v.pause();
     v.muted = true;
     v.play().catch(() => {});
   }, [here, calm]);
-  return <video ref={video} src={clip.clip} poster={clip.still} muted loop playsInline disablePictureInPicture disableRemotePlayback preload="metadata" aria-hidden tabIndex={-1} className="hy-clip" />;
+  const wait = { [LD_WAIT]: "" };
+  return <video ref={video} {...wait} src={clip.clip} poster={clip.still} muted loop playsInline disablePictureInPicture disableRemotePlayback preload="auto" aria-hidden tabIndex={-1} className="hy-clip" />;
 }
 
 /**
@@ -510,94 +534,13 @@ function PlayKey({ ctx, item, k, variant, shown = true, className = "" }: { ctx:
       tabIndex={on ? 0 : -1}
       onClick={() => {
         haptic.select();
-        ctx.open(item, k, { variant, play: true });
+        ctx.open(item, k, { variant });
       }}
       className={`tone-accent hy-key ${on ? "pointer-events-auto" : "pointer-events-none"} ${className}`}
       style={{ opacity: on ? 1 : 0 }}
     >
       <PlayGlyph size={16} />
     </button>
-  );
-}
-
-/**
- * The spotlight's block. It builds under the rail with the rest of the page,
- * then, the page whole, travels to the lower left on upr's settle, so the
- * picture's upper part, where its subject usually is, shows (Marcos, 7 Dec:
- * "Text here should start there on the transition and then go to the bottom
- * left, usually content makes more sense to have the upper part visible").
- * At the foot it sits in the frame's corner, whose curve clips it. Off the
- * screen it goes back up with no move, ready for the next arrival. A video's
- * key, under it at the top, slips behind it on the way down and stands on it
- * at the foot.
- */
-function SpotBlock({ ctx, item, k }: { ctx: Ctx; item: Item; k: string }) {
-  const calm = useReducedMotion();
-  // Upr's picks: 0 at the foot (the page's default view), 1 under the rail (where it builds).
-  const [at, setAt] = useState(0);
-  const foot = useMotionValue(1);
-  const lift = useRef<HTMLDivElement>(null);
-  const block = useRef<HTMLButtonElement>(null);
-  const key = useRef<HTMLDivElement>(null);
-  const drop = useMotionValue(0);
-  const tall = useMotionValue(0);
-  const keyTall = useMotionValue(0);
-  useLayoutEffect(() => {
-    const piece = lift.current?.parentElement;
-    const page = piece?.offsetParent;
-    const box = block.current;
-    if (!piece || !(page instanceof HTMLElement) || !box) return;
-    // Layout sizes, unrounded and untouched by the piece's own rise.
-    const size = (el: Element, of: "height" | "top") => parseFloat(getComputedStyle(el)[of]) || 0;
-    const measure = () => {
-      const h = size(box, "height");
-      tall.set(h);
-      keyTall.set(key.current ? size(key.current, "height") : 0);
-      drop.set(Math.max(0, size(page, "height") - size(piece, "top") - h));
-    };
-    measure();
-    const watch = new ResizeObserver(measure);
-    watch.observe(page);
-    watch.observe(box);
-    return () => watch.disconnect();
-  }, [drop, tall, keyTall]);
-  const y = useTransform(() => foot.get() * drop.get());
-  const keyY = useTransform(() => tall.get() - (tall.get() + keyTall.get()) * foot.get());
-  const move = (i: number, pace: Pace) => {
-    setAt(i);
-    const to = i === 0 ? 1 : 0;
-    if (calm || pace === "now") {
-      foot.jump(to);
-      return;
-    }
-    animate(foot, to, paceOf(pace));
-  };
-  useUpr(2, at, (i, now) => move(i, now ? "now" : "upr"));
-  return (
-    <motion.div ref={lift} className="relative" style={{ y }}>
-      {item.video ? (
-        <motion.div ref={key} className="absolute left-0 top-0" style={{ y: keyY }}>
-          <PlayKey ctx={ctx} item={item} k={k} />
-        </motion.div>
-      ) : null}
-      <motion.button
-        ref={block}
-        type="button"
-        whileTap={{ scale: 0.98 }}
-        transition={springs.snappy}
-        onClick={() => {
-          haptic.select();
-          ctx.open(item, k);
-        }}
-        className="tone-inverse hy-bite-block pointer-events-auto relative text-left"
-      >
-        <Kick what={whatOf(ctx, item)} when={whenOf(item)} className="text-ink-soft" />
-        <span className={`hy-caps mt-2 ${fit(item.title, 44, "hy-t7", "hy-t6")} ${CLAMP[6]}`}>{item.title}</span>
-        <span className="mono mt-3 flex items-center gap-1 text-accent">
-          Read <Arrow dir="downRight" />
-        </span>
-      </motion.button>
-    </motion.div>
   );
 }
 
@@ -709,11 +652,11 @@ function ItemPaper({ ctx, item, k, open, variant, watch = false }: { ctx: Ctx; i
     <div className={`absolute inset-0 ${open ? "" : "pointer-events-none"}`}>
       <PaperStill className="hy-still">
         <Carried open={open}>
-          <Pic ctx={ctx} item={item} k={k} variant={variant} still={watch} play={watch} />
+          <Pic ctx={ctx} item={item} k={k} variant={variant} still={watch} />
         </Carried>
       </PaperStill>
       {video ? <PlayKey ctx={ctx} item={item} k={k} variant={variant} shown={open} className="hy-key-paper" /> : null}
-      <button type="button" tabIndex={open ? 0 : -1} onClick={() => ctx.open(item, k, { variant, play: watch })} className={cap(open)} style={{ height: BAND }}>
+      <button type="button" tabIndex={open ? 0 : -1} onClick={() => ctx.open(item, k, { variant })} className={cap(open)} style={{ height: BAND }}>
         <span className="min-w-0 flex-1">
           <Kick what={whatOf(ctx, item)} when={whenOf(item)} arrow={open ? (watch ? undefined : "downRight") : video ? "play" : undefined} className={open ? "" : "text-ink-soft"} />
           <span className={`hy-caps hy-t4 mt-1 ${CLAMP[3]}`}>{item.title}</span>
@@ -1463,47 +1406,23 @@ export function hyperionPages(ctx: Ctx): Spec[] {
     });
   }
 
-  // The spotlight: its picture is the page; its title is on a light block that
-  // bites into the left edge under the rail as the page builds, then settles
-  // at the lower left (SpotBlock), and opens it.
-  if (issue.spotlight) {
-    const sp = issue.spotlight;
-    const k = `h-spot-${sp.id}`;
+  // The wardrobe: every new collab, skin and character (Marcos, 8 Dec), as
+  // sheets of plates; two stand side by side, the height of the page, the open
+  // one the wider; more share a page as Latest's do, four at most, and a plate
+  // never stands alone on a page. The line says whose each is by its genre.
+  const outfits = issue.wardrobe;
+  const racks = outfits.length > 4 ? chunk(outfits, Math.ceil(outfits.length / 2)) : outfits.length ? [outfits] : [];
+  racks.forEach((rack, pi) => {
     front.push({
-      id: "spotlight",
-      name: "Spotlight",
-      tab: "issue",
-      className: "bg-scrim",
-      entry: { label: "Spotlight", title: sp.title },
-      render: (folio) => (
-        <div className="relative h-full">
-          <Piece className="absolute inset-0">
-            <Pic ctx={ctx} item={sp} k={k} />
-            <span className="hy-veil" style={{ opacity: ctx.away(k) ? 0 : 1 }} />
-          </Piece>
-          <div className="hy-over" style={{ opacity: ctx.away(k) ? 0 : 1 }}>
-            <div className="hy-head hy-head-on">
-              <Rail n={folio} label="Spotlight" on />
-            </div>
-            <Piece className="hy-bite">
-              <SpotBlock ctx={ctx} item={sp} k={k} />
-            </Piece>
-          </div>
-        </div>
-      ),
-    });
-  }
-
-  // The wardrobe: its pictures stand side by side, the height of the page, the open one the wider; the line says whose it is by its genre.
-  if (issue.pair.length) {
-    front.push({
-      id: "pair",
+      id: pi === 0 ? "wardrobe" : `wardrobe-${pi + 1}`,
       name: "Wardrobe",
       tab: "issue",
-      entry: { label: "Wardrobe", title: issue.pair.map((p) => byId[p.franchise]?.name).join(" & ") },
-      render: (folio) => <PlatesPage ctx={ctx} items={issue.pair} folio={folio} label="Wardrobe" slot="h-pair" columns />,
+      entry: pi === 0 ? { label: "Wardrobe", title: [...new Set(outfits.map((p) => byId[p.franchise]?.name).filter(Boolean))].join(" & ") } : undefined,
+      render: (folio) => (
+        <PlatesPage ctx={ctx} items={rack} folio={folio} label="Wardrobe" rail={racks.length > 1 ? `${pad(pi + 1)} / ${pad(racks.length)}` : undefined} slot="h-wardrobe" columns />
+      ),
     });
-  }
+  });
 
   // Latest: the week as one run of sheets, the reader's own and the radar's
   // three to seven (no page of picks: Marcos, 6 Dec, "remove for you"). Four
@@ -1605,7 +1524,7 @@ export function hyperionPages(ctx: Ctx): Spec[] {
 
   // A date shows its picture only when no page has shown it: the issue never
   // shows a picture twice (lib/updatr/issue.ts).
-  const placed = [issue.cover, issue.feature, ...(issue.dossier?.items ?? []), ...issue.pair, issue.spotlight, ...week].filter(Boolean) as Item[];
+  const placed = [issue.cover, issue.feature, ...(issue.dossier?.items ?? []), ...issue.wardrobe, ...week].filter(Boolean) as Item[];
   const shown = new Set<string>([...placed.map((i) => i.image), ...reels.flatMap((i) => [stillOf(i), i.image]), ...ctx.posters.map((n) => n.image)].filter(Boolean) as string[]);
   const own = new Set<string>();
   for (const item of [...(next ? [next] : []), ...firstRows, ...calendar.flat()]) {

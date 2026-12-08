@@ -29,9 +29,77 @@ The bugs Marcos reported come first in the version that fixed them: his words, t
 - **1.4.5** A page's pieces rise into place, growing out of a fade with a pop; nothing comes in from the side.
 - **1.6.3** A panel that springs past its size shows its top section's colour in the pass, never its ground.
 
-Still open:
+- **2.0.0** Asked twice, the change is plain at a glance: the red mark went from 72 to 104 px. A nudge reads as nothing.
 
-- **The cover's icon.** Marcos, 7 Dec 07:54, on the cover: "I have no idea what are you making bigger l. But this is what I mean." 1.6.7 made the red mark bigger; which icon he means is not yet named (his note sits on the cover's clip, which covers the whole page).
+Still open: nothing.
+
+## 2.1.1 · 2026-12-07 21:26
+
+**Claude:** The cover clip now boards with the luggage: it loads under the loading bar, so the cover arrives already moving.
+
+Asked by Marcos, 7 Dec 21:09: "Hasshin, cover video has to load on the loading screen."
+
+- The clip starts as the page mounts, under the loading bar, and holds the bar until it plays. The gate now waits for whatever the app marks `data-ld-wait` (`components/loading/gate.ts`), beside the first screen's pictures and the fonts.
+- Started, not only preloaded: iOS fetches a clip's frames only once it plays. Where it may not start (Low Power Mode, less motion) the bar goes at once and the still is the cover's picture.
+- On a local run the bar went at 1.7 s with the clip already playing under it. The bar's 6 s cap still stands on a slow connection.
+- Don't: wait on `canplay` for a clip the server's page has already started loading; it can fire before the app listens. The first try did, and held the bar its full 6 s.
+- Shipped in one push with 2.0.0 to 2.1.0. ([#457](https://github.com/onexmac/ad/pull/457))
+
+## 2.1.0 · 2026-12-07 21:26
+
+**Claude:** Every trailer now rolls the moment its story lands, sound off, like the TVs in a shop window.
+
+Asked by Marcos, 7 Dec 21:02: "Can you pre-play on all without sound?" (after 20:54: "Can the app pre-play a YouTube video? Like once the app finishes a transition the video starts playing?")
+
+- Every story with a video starts its player, muted, as the article lands, however it was opened. Before, only the Trailers page did, and other stories showed a play key.
+- Muted because iOS lets a video start without a tap only when muted, and the tap that opened the story never reaches YouTube's frame. Sound is the player's own key: tap the video, then its speaker. In Low Power Mode iOS won't start even a muted one, and YouTube's play button shows.
+- The taste log counts watching only with the sound on: a muted pre-play is not watched time (`Detail.tsx`, from the player's own `muted` report).
+- The `play` option that told only the Trailers page to start is gone from the opener, the kit and both looks. A lab's preview still can't hold YouTube's player: there the key opens the video on YouTube.
+- Shipped in one push with 2.0.0 to 2.1.1. ([#457](https://github.com/onexmac/ad/pull/457))
+
+## 2.0.8 · 2026-12-07 21:26
+
+**Claude:** The Spotlight has been struck from the playbill. Its stars moved into the wardrobe, which now runs two racks.
+
+Asked by Marcos, 7 Dec 20:29: "New collabs, new skins, new characters go into wardrobe. Remove spotlight section."
+
+- The issue's wardrobe (`lib/updatr/issue.ts`) takes every collab, skin and new character, the reader's own games first, up to eight, picked right after the cover so nothing else takes them first.
+- In hyperion, more than four become two pages, `wardrobe` and `wardrobe-2`, the rail counting 01 / 02. Spine shows the first two.
+- The Spotlight page is gone from both looks and the contents. s2's tagging that feeds the wardrobe shipped in 1.9.5.
+- Shipped in one push with 2.0.0 to 2.1.1. ([#457](https://github.com/onexmac/ad/pull/457))
+
+## 2.0.5 · 2026-12-07 21:26
+
+**Claude:** New in the box menu: an abacus. Beads for sections, a finger for scrolling, no arithmetic required.
+
+Asked by Marcos, 7 Dec 20:29: "From the box menu can we have a line with squares as sections and have the go ábaco as you scroll down (never touching each other just expanding a bit between them, the current one has the next one more apart, they get closer the farther from the active one. User can slide his finger there for a quick scroll."
+
+- Above the bottom bar's square, a rod with an 8 px square for each section (`components/updatr/Abacus.tsx`). The rod keeps its length; its spare room goes between the beads on a bell around where you are, so the gap after the current section is the widest and they close up the farther they are. They never touch: 5 px at least.
+- It follows the scroll smoothly, shows while you scroll and leaves 1.4 s after. Beads come in from the bottom one after another with a pop and leave from the top. The sections behind you are filled; the one you're on takes the accent.
+- Slide a finger along it to scrub: each section it passes takes the issue there, with a tick; letting go lets the page settle.
+- Hidden while an article or the menu is open.
+- Shipped in one push with 2.0.0 to 2.1.1. ([#457](https://github.com/onexmac/ad/pull/457))
+
+## 2.0.0 · 2026-12-07 21:26
+
+**Claude:** The red mark on the cover, bigger. For real this time: 104 px.
+
+Bug, reported by Marcos, 7 Dec 20:29: "the red icon in the cover screen a bit bigger please. I'm tired of asking"
+
+- Cause: 1.6.7 took the mark from 44 to 72 px. When that didn't read as bigger, it was filed as "which icon is not yet named" instead of being made plainly bigger.
+- Now the mark (`.hy-mark`) is 104 px, up from 72.
+- Don't: answer a repeat ask with another nudge. A change he has to ask for twice must be plain at a glance.
+- Closes the open item "The cover's icon". The number rolled past 1.9.9 on its own; no milestone was named.
+- Shipped in one push with 2.0.5 to 2.1.1. ([#457](https://github.com/onexmac/ad/pull/457))
+
+## 1.9.9 · 2026-12-07 20:58
+
+**Claude:** The first poster s2 dated came back with its homework footnoted: "Around January 22, 2027 (Game8", bracket and all. Footnotes now stay in the margin.
+
+- Found in the first run of 1.9.8: Zenless Zone Zero's 3.5 poster read "Around January 22, 2027 (Game8". The query gave its estimate as a window with its source in brackets, and the window was cut at 30 characters.
+- Now (`scripts/updatr/s2/dates.mjs`): brackets come out of a window; a window that names its day ("Around January 22, 2027", "Feb 4") becomes that day, so the poster shows JAN 22 marked as an estimate (dated when the studio gave it); a window too long to show keeps the part that names the month ("First half of February"), else is cut at a word.
+- This week's Zenless poster is corrected by hand to the same: Version 3.5, expected 22 January 2027 (Game8).
+- Don't: cut a string the poster shows at a character count without cleaning it first.
 
 ## 1.9.9 · 2026-12-07 20:58
 

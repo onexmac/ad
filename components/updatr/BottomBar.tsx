@@ -9,6 +9,7 @@ import { harmonics } from "@/lib/harmonics";
 import { scrollTarget, scrollTop } from "@/lib/updatr/scroller";
 import { ARROW_WEIGHT } from "@/lib/updatr/arrows";
 import { FRAME_R, useFrame } from "./Frame";
+import { Abacus, type Section } from "./Abacus";
 
 export type Tab = { id: string; label: string; anchor: string };
 
@@ -113,6 +114,8 @@ export function BottomBar({
   onGo,
   index,
   onJump,
+  sections,
+  onScrub,
 }: {
   tabs: Tab[];
   active: string;
@@ -130,6 +133,10 @@ export function BottomBar({
   index?: (o: { folio: string; picked: string | null; shown: boolean }) => ReactNode;
   /** Go to a page chosen in the index. */
   onJump?: (anchor: string) => void;
+  /** The contents' sections, for the abacus that rises from the square while the issue scrolls (components/updatr/Abacus.tsx). */
+  sections?: Section[];
+  /** Take the issue to a section at once as a finger slides on the abacus (null: the finger is off). */
+  onScrub?: (anchor: string | null) => void;
 }) {
   const frame = useFrame();
   const { scrollYProgress } = useScroll({ container: frame });
@@ -419,6 +426,16 @@ export function BottomBar({
     // Only the square itself is fixed: iOS Safari tints its toolbar from
     // elements fixed at the screen edge, so no transparent full-width strip.
     <nav aria-label="Sections">
+        {sections && onScrub ? (
+          <Abacus
+            sections={sections}
+            hidden={hidden || isOpen}
+            right={`max(${INSET}px, calc((100% - ${COLUMN}px) / 2 + ${INSET}px))`}
+            bottom={`calc(var(--frame-b, var(--sab)) + ${INSET}px)`}
+            box={SQUARE}
+            onScrub={onScrub}
+          />
+        ) : null}
         <motion.div
           ref={box}
           data-updatr-chrome={isOpen ? "bottom" : "corner"}

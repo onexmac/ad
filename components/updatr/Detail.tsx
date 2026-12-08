@@ -174,7 +174,6 @@ export function Detail({
   skin,
   like,
   onFollowChange,
-  play = false,
 }: {
   item: Item;
   franchise: Franchise;
@@ -190,8 +189,6 @@ export function Detail({
   like?: (say: (text: string) => void) => ReactNode;
   /** The bookmark was toggled (a follow teaches the taste model). */
   onFollowChange?: (on: boolean) => void;
-  /** Opened to be watched (the Trailers page): the video starts as the article lands. */
-  play?: boolean;
 }) {
   const t = { ...STRINGS, ...skin?.strings };
   // In the frame, the keys at its lower corners follow its curve: 16 px in from both edges.
@@ -212,18 +209,24 @@ export function Detail({
   const ownImage = !carried && !!item.image && !failed;
   // Its video plays in the picture's place: the box takes the video's shape
   // on a spring and the player sits over the picture, which stays where it
-  // is, so its way home is the same. A lab's preview cannot hold YouTube's
-  // player (it has no network of its own): there the key opens YouTube.
+  // is, so its way home is the same. Every video starts by itself, muted, as
+  // the article lands (Marcos, 8 Dec: "Can you pre-play on all without
+  // sound?"); iOS lets a video start without a tap only muted, and the tap
+  // that opened the article never reaches YouTube's frame. Sound is the
+  // player's own key. A lab's preview cannot hold YouTube's player (it has no
+  // network of its own): there the key opens YouTube.
   const video = skin ? undefined : item.video;
-  const inPlace = !PREVIEW;
-  const [started, setStarted] = useState(play && !!video && inPlace);
+  const started = !!video && !PREVIEW;
   // The player's clock, for the telemetry (lib/updatr/telemetry.ts): YouTube's
-  // embed reports its time, length and state over postMessage once it is told
-  // someone listens. Only messages from this player count.
+  // embed reports its time, length, state and sound over postMessage once it
+  // is told someone listens. Only messages from this player count, and only
+  // with sound on: a muted pre-play is not watching.
   const player = useRef<HTMLIFrameElement>(null);
   useEffect(() => {
     if (!started || !video) return;
     const id = item.id;
+    const heard = { state: -1, muted: true };
+    const watching = () => heard.state === 1 && !heard.muted;
     const onMessage = (e: MessageEvent) => {
       if (!player.current || e.source !== player.current.contentWindow) return;
       let m: { event?: string; info?: unknown } | null = null;
@@ -233,14 +236,18 @@ export function Detail({
         return;
       }
       if (!m || typeof m !== "object") return;
-      if (m.event === "onStateChange" && typeof m.info === "number") videoClock(id, undefined, undefined, m.info === 1);
-      else if ((m.event === "infoDelivery" || m.event === "initialDelivery") && m.info && typeof m.info === "object") {
-        const i = m.info as { currentTime?: unknown; duration?: unknown; playerState?: unknown };
+      if (m.event === "onStateChange" && typeof m.info === "number") {
+        heard.state = m.info;
+        videoClock(id, undefined, undefined, watching());
+      } else if ((m.event === "infoDelivery" || m.event === "initialDelivery") && m.info && typeof m.info === "object") {
+        const i = m.info as { currentTime?: unknown; duration?: unknown; playerState?: unknown; muted?: unknown };
+        if (typeof i.playerState === "number") heard.state = i.playerState;
+        if (typeof i.muted === "boolean") heard.muted = i.muted;
         videoClock(
           id,
           typeof i.currentTime === "number" ? i.currentTime : undefined,
           typeof i.duration === "number" ? i.duration : undefined,
-          typeof i.playerState === "number" ? i.playerState === 1 : undefined,
+          watching(),
         );
       }
     };
@@ -746,7 +753,7 @@ export function Detail({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.25, delay: 0.12 }}
-            src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&playsinline=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(window.location.origin)}`}
+            src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&mute=1&playsinline=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(window.location.origin)}`}
             title={video.title ?? item.title}
             allow="autoplay; encrypted-media; picture-in-picture; fullscreen; web-share"
             allowFullScreen
@@ -754,7 +761,7 @@ export function Detail({
             className="absolute inset-0 h-full w-full border-0 bg-scrim"
           />
         ) : (
-          <PlayKey video={video} title={item.title} onPlay={inPlace ? () => (haptic.select(), setStarted(true)) : undefined} />
+          <PlayKey video={video} title={item.title} />
         )
       ) : null}
     </motion.div>
@@ -1032,32 +1039,30 @@ export function PlayGlyph({ size = 18 }: { size?: number }) {
 }
 
 /**
- * The key on a picture that has a video: the accent square and what it plays.
- * In the app it starts the player in the picture's place; with no `onPlay`
- * (a lab's preview) it is a link to the video on YouTube.
+ * The key on a picture that has a video, in a lab's preview (the app plays it
+ * in place by itself): the accent square and what it plays, a link to the
+ * video on YouTube.
  */
-function PlayKey({ video, title, onPlay }: { video: Video; title: string; onPlay?: () => void }) {
+function PlayKey({ video, title }: { video: Video; title: string }) {
   const what = video.kind === "short" ? "Short" : "Video";
-  const face = (
-    <>
+  return (
+    <motion.a
+      initial={{ opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={springs.snappy}
+      href={youtubeUrl(video)}
+      target="_blank"
+      rel="noreferrer"
+      aria-label={`${video.title ?? title}, on YouTube`}
+      className="absolute bottom-0 left-0 flex max-w-[86%] items-stretch text-left"
+    >
       <span className="tone-accent grid h-14 w-14 shrink-0 place-items-center">
         <PlayGlyph />
       </span>
       <span className="mono flex min-w-0 flex-col justify-center gap-[3px] bg-scrim px-3 text-on-scrim">
-        <span>{onPlay ? `Play ${what.toLowerCase()}` : `${what} on YouTube`}</span>
+        <span>{what} on YouTube</span>
         <span className="truncate text-on-scrim/60">{video.by ?? "YouTube"}</span>
       </span>
-    </>
-  );
-  const cls = "absolute bottom-0 left-0 flex max-w-[86%] items-stretch text-left";
-  const motionProps = { initial: { opacity: 0, y: 8 }, animate: { opacity: 1, y: 0 }, transition: springs.snappy };
-  return onPlay ? (
-    <motion.button type="button" {...motionProps} onClick={onPlay} aria-label={`Play: ${video.title ?? title}`} className={cls} style={{ WebkitTapHighlightColor: "transparent", touchAction: "manipulation" }}>
-      {face}
-    </motion.button>
-  ) : (
-    <motion.a {...motionProps} href={youtubeUrl(video)} target="_blank" rel="noreferrer" aria-label={`${video.title ?? title}, on YouTube`} className={cls}>
-      {face}
     </motion.a>
   );
 }

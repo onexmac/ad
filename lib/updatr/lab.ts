@@ -69,10 +69,10 @@ export const TONES: Record<Look, Record<string, Tone>> = {
   spine: {},
 };
 
-/** How each look sets the cover, the feature and the spotlight on the app's pages. */
-export const LEADS: Record<Look, { cover: LeadKind; feature: LeadKind; spotlight: LeadKind }> = {
-  paper: { cover: "scrim", feature: "scrim", spotlight: "panel" },
-  noir: { cover: "block", feature: "bar", spotlight: "scrim" },
-  hyperion: { cover: "scrim", feature: "scrim", spotlight: "panel" },
-  spine: { cover: "scrim", feature: "scrim", spotlight: "panel" },
+/** How each look sets the cover and the feature on the app's pages. */
+export const LEADS: Record<Look, { cover: LeadKind; feature: LeadKind }> = {
+  paper: { cover: "scrim", feature: "scrim" },
+  noir: { cover: "block", feature: "bar" },
+  hyperion: { cover: "scrim", feature: "scrim" },
+  spine: { cover: "scrim", feature: "scrim" },
 };
