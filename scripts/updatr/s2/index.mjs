@@ -53,12 +53,20 @@ export async function s2Brief({ date, days, current, previous, taste, extraSeen 
   const mix = taste?.mix ?? DEFAULT_MIX;
   const topics = taste?.topics?.length ? taste.topics : [...new Set(FRANCHISES.map((f) => f.genre).filter(Boolean))];
   // What the reader saw (opened, expanded, judged): its topic stays closed until it moves (rules.mjs).
-  const { picks, caps, tally } = pick(all, { rules: R, mix, topics, seen, read: taste?.seen ?? [], scale, limit });
+  // What the week's issue holds of each part, so the run keeps the issue in the reader's weights (rules.mjs, pick).
+  const live = (e) => !e.away && !e.mock && !e.reel;
+  const have = {
+    watched: (current?.items ?? []).filter(live).length + extraSeen.length,
+    sources: (current?.suggestions ?? []).filter((e) => live(e) && !e.random).length,
+    random: (current?.suggestions ?? []).filter((e) => live(e) && e.random).length,
+  };
+  const { picks, caps, room, tally } = pick(all, { rules: R, mix, topics, seen, read: taste?.seen ?? [], scale, limit, have });
   log(
     `s2: ${all.length} stories (${kept.length} kept, ${now.length} read now); dropped ${Object.entries(tally.dropped)
       .map(([k, n]) => `${k} ${n}`)
       .join(", ")}; ${tally.twins} twins, ${tally.told} already told, ${tally.saw} seen by the reader (${tally.moved} moved on); ` +
-      `mix ${mix.watched}:${mix.sources}:${mix.random} → caps ${caps.watched}/${caps.sources}/${caps.random}, picked ${picks.watched.length}/${picks.sources.length}/${picks.random.length}`,
+      `mix ${mix.watched}:${mix.sources}:${mix.random} → shares ${caps.watched}/${caps.sources}/${caps.random} of ${room.size}, picked ${picks.watched.length}/${picks.sources.length}/${picks.random.length}` +
+      `${Object.keys(tally.filled).length ? ` (filled: ${Object.entries(tally.filled).map(([p, n]) => `${p} +${n}`).join(", ")})` : ""}${tally.short ? `, ${tally.short} short` : ""}`,
   );
 
   // A story whose feed gave a line or two: its page's own paragraphs, read once now.

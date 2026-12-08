@@ -166,11 +166,47 @@ export function jaccard(a, b) {
 const rank = (a, b) =>
   b.v.points - a.v.points || Number(b.c.official) - Number(a.c.official) || Number(!!b.c.image) - Number(!!a.c.image) || Date.parse(b.c.published ?? 0) - Date.parse(a.c.published ?? 0);
 
-/** How many stories a part may give in one run, at the reader's points for it. */
+/** How many stories a part may give in one run, at the reader's points for it (together, the run's size). */
 export function capsOf(R, mix) {
   const at = R.perRun.at;
   const scaled = (part, floor) => (mix[part] > 0 ? Math.max(floor, Math.round((R.perRun[part] * mix[part]) / at[part])) : 0);
   return { watched: scaled("watched", 3), sources: scaled("sources", 2), random: scaled("random", 2) };
+}
+
+const PARTS = ["watched", "sources", "random"];
+
+/**
+ * The run's size and each part's room in it, in the reader's weights (Marcos,
+ * 8 Dec: "On s2 if there aren't enough news from watches. You crank up the
+ * sources to fill. If both of those aren't enough then you bring more
+ * randoms. But always respect the original setup weight (allow some tolerance
+ * in the percentage to have some range to pick news to fill an edition)").
+ * `want`: each part's share of the run, by its points (the refresh wants what
+ * it rotated out of each part, `limit`). `tolerance`: how far past its points
+ * a part may go in the issue (s2.json `fill`); a part at no points takes none.
+ */
+export function roomOf(R, mix, { scale = 1, limit = null } = {}) {
+  const caps = capsOf(R, mix);
+  const sum = PARTS.reduce((a, p) => a + Math.max(0, mix[p] ?? 0), 0) || 1;
+  const share = Object.fromEntries(PARTS.map((p) => [p, Math.max(0, mix[p] ?? 0) / sum]));
+  let want;
+  if (limit) want = Object.fromEntries(PARTS.map((p) => [p, Math.min(Math.round(caps[p] * scale), limit[p] ?? 0)]));
+  else {
+    // The run's size shared out by the weights, the odd ones to the largest remainders.
+    const size = Math.round(PARTS.reduce((a, p) => a + caps[p], 0) * scale);
+    const exact = PARTS.map((p) => size * share[p]);
+    want = Object.fromEntries(PARTS.map((p, k) => [p, Math.floor(exact[k])]));
+    let left = size - PARTS.reduce((a, p) => a + want[p], 0);
+    for (const k of exact.map((x, k) => k).sort((a, b) => (exact[b] % 1) - (exact[a] % 1))) {
+      if (left <= 0) break;
+      if (share[PARTS[k]] > 0) {
+        want[PARTS[k]]++;
+        left--;
+      }
+    }
+  }
+  const size = PARTS.reduce((a, p) => a + want[p], 0);
+  return { size, share, want, tolerance: (R.fill?.tolerance ?? 10) / 100 };
 }
 
 /**
@@ -293,13 +329,15 @@ export function movedFrom(story, seen) {
  * told once (the same page, or titles that share half their words: the best
  * kept, the others' pages kept as its `also`), what the issue already tells
  * skipped, what the reader saw skipped unless it moved (`read`), then each
- * part ranked and capped by the reader's mix.
+ * part ranked and given its share of the run by the reader's mix; a part with
+ * too few leaves its room to Sources, then Random, each only as far as its
+ * part of the issue stays within its points and the tolerance (roomOf):
+ * `have`, what the week's issue holds of each part before the run, and the
+ * run's picks together.
  */
-export function pick(candidates, { rules: R, mix, topics = [], seen = [], read = [], now = Date.now(), scale = 1, limit = null }) {
-  // `scale`: the full edition writes more (edition.mjs); `limit`: the refresh adds no more than it rotated out, part by part.
-  const caps = Object.fromEntries(
-    Object.entries(capsOf(R, mix)).map(([part, n]) => [part, Math.min(Math.round(n * scale), limit ? (limit[part] ?? 0) : Infinity)]),
-  );
+export function pick(candidates, { rules: R, mix, topics = [], seen = [], read = [], now = Date.now(), scale = 1, limit = null, have = null }) {
+  // `scale`: the full edition writes more (edition.mjs); `limit`: the refresh adds as many as it rotated out, part by part.
+  const room = roomOf(R, mix, { scale, limit });
   const tally = { read: candidates.length, dropped: {}, twins: 0, told: 0, saw: 0, moved: 0 };
   const live = [];
   for (const c of candidates) {
@@ -368,20 +406,36 @@ export function pick(candidates, { rules: R, mix, topics = [], seen = [], read =
     }
     out[s.v.part]?.push(s);
   }
-  // Each part ranked and capped; Random takes at most `spread` from one outlet, so it reads as any top source.
+  // Each part ranked; Random takes at most `spread` from one outlet, so it reads as any top source.
   for (const part of Object.keys(out)) {
     const per = new Map();
     const most = part === "random" ? (R.random?.spread ?? 2) : Infinity;
-    out[part] = out[part]
-      .sort(rank)
-      .filter((s) => {
-        const n = per.get(s.c.feed) ?? 0;
-        per.set(s.c.feed, n + 1);
-        return n < most;
-      })
-      .slice(0, caps[part]);
+    out[part] = out[part].sort(rank).filter((s) => {
+      const n = per.get(s.c.feed) ?? 0;
+      per.set(s.c.feed, n + 1);
+      return n < most;
+    });
   }
-  return { picks: out, caps, tally };
+  // Each part its share, as far as it has stories; what one leaves goes to
+  // Sources, then Random, a story at a time, each only while its part of the
+  // issue as it will stand (`have` and the run's picks) stays within its
+  // points and the tolerance.
+  const h = Object.fromEntries(PARTS.map((p) => [p, Math.max(0, have?.[p] ?? 0)]));
+  const held = PARTS.reduce((a, p) => a + h[p], 0);
+  const take = Object.fromEntries(PARTS.map((p) => [p, Math.min(out[p].length, room.want[p])]));
+  let took = PARTS.reduce((a, p) => a + take[p], 0);
+  const filled = {};
+  for (const p of R.fill?.order ?? ["sources", "random"]) {
+    while (took < room.size && take[p] < out[p].length && room.share[p] > 0 && h[p] + take[p] + 1 <= (room.share[p] + room.tolerance) * (held + took + 1)) {
+      take[p]++;
+      took++;
+      filled[p] = (filled[p] ?? 0) + 1;
+    }
+  }
+  tally.filled = filled;
+  tally.short = room.size - took;
+  for (const p of PARTS) out[p] = out[p].slice(0, take[p]);
+  return { picks: out, caps: room.want, room, tally };
 }
 
 const slug = (s) =>

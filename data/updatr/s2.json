@@ -9,7 +9,12 @@
     "sources": 10,
     "random": 4,
     "at": { "watched": 30, "sources": 50, "random": 20 },
-    "about": "The most stories a daily run writes for each part at the points in `at` (the default mix, lib/updatr/syncState.ts); each scales with the reader's own mix (lib/updatr/mix.ts). A week gathers about seven runs."
+    "about": "The run's size: each part's number here at its points in `at` (the default mix, lib/updatr/syncState.ts), scaled to the reader's own mix (lib/updatr/mix.ts), added up. The run then gives each part its share of that size by the mix, and a part with too few leaves its room to the others (`fill`). A week gathers about seven runs."
+  },
+  "fill": {
+    "about": "A run gives each part its share of the run, by the reader's mix. A part with too few stories leaves its room to Sources, then Random (order), each up to its own points plus `tolerance` (Marcos, 8 Dec: 'On s2 if there aren't enough news from watches. You crank up the sources to fill. If both of those aren't enough then you bring more randoms. But always respect the original setup weight'). A part at no points never fills.",
+    "tolerance": 10,
+    "order": ["sources", "random"]
   },
   "keepDays": 9,
   "feeds": [
