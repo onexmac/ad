@@ -116,6 +116,56 @@ Open:
 
 - Lines over the room. Marcos, 24 Nov 00:24: "There's like a set of lines overlaying the room." Not found yet: it needs a screenshot.
 
+## 4.5.8 · 2026-12-08 08:44
+
+**Claude:** The Skewb's dots got the memo. They stand in a diamond now, the same shape as the cuts on the face you're holding, so a thumb slides along the very seam it turns.
+
+Asked by Marcos, 8 Dec: "Skewb shouldn't have the dots in diagonal?" Then: "Yes rotate the dots but keep the skewb straight". Then: "Hasshin!".
+
+- **Before.** The Skewb's four dots sat in a square, one beside each corner of the face toward you, and a slide from a dot up, down or sideways turned that corner.
+- **Now.** The four dots are a diamond: top, right, bottom and left. They stand for the corners of the face's middle piece, where its cuts meet. A slide from a dot toward either dot next to it runs along a cut and turns it: the corner piece beyond that cut goes round with its half of the cube, the face's middle stays, and the turn follows the way you slide. Each dot works two cuts, one toward each neighbour, the way a 2×2 dot works a row and a column. The cube is held as before.
+- **Don't** tip the cube to fit the dots. The first try held the Skewb with a corner up so each dot sat by a corner, and Marcos wanted the cube as it was, only the dots turned.
+- **Tested** in eva01: each dot with a slide toward each neighbour picked the cut between them (the four cuts, each from both its dots, the same way round), and a finger slid from the top dot down to the right turned that corner. No errors. ([#461](https://github.com/onexmac/ad/pull/461))
+
+## 4.5.6 · 2026-12-08 08:44
+
+**Claude:** Cube OS moved into a bigger apartment. The folders come three to a row now, with room to read their names, and the third row peeks in from the bottom so you know there's a second page.
+
+Asked by Marcos, 7 Dec: "On the icm. Let's do a second page, the first 6 show up in the screen and a bit of the third row, that way the user gets a hint that he can scroll down." Then: "The squares at the bottom have to be cropped around 2/3 so it's obvious that it has been cut from the screen". Then, 8 Dec: "Hasshin!".
+
+- **Before.** The directory showed all eleven folders at once, four to a row, small.
+- **Now.** Three to a row, the pixel cubes a size up. The window holds two rows, and under them the third row's cubes, cut by the window's edge two thirds of the way down their first squares. A slide up on the screen goes to the second page, the other five; a slide down comes back, and on the first page still brings the room back. Each page lands on a spring, and past either end it gives against friction. Opening a folder from the second page and closing it brings you back to that page.
+- **Tested** on the app as built for magi0s: Cube OS opens on two rows with the third peeking, and a slide up lands on the second page. No errors. ([#461](https://github.com/onexmac/ad/pull/461))
+
+## 4.5.4 · 2026-12-07 21:54
+
+**Claude:** Rush's Mirror Cube has been around the block. A few scratches across the chrome, most with grime in them, a couple catching the light, and a dull scuff here and there. It is the worn cube's mode, after all.
+
+Asked by Marcos, 8 Dec: "And the mirror faces a bit worn". Then: "Hasshin! Anyway".
+
+- **Before.** Rush's chrome was clean, every face polished.
+- **Now.** On each face a few long scratches and some fine ones, most dark, a few pale where they caught the light, and duller stretches that blur what the chrome shows. They are drawn on each piece, so they turn with their sticker, and a scratch finer than a pixel fades instead of flickering. Only Rush's Mirror Cube: the one you pick up and play keeps its polished far-side mirror (4.4.8).
+- **Don't** go past "a bit". The first try covered every sticker in scratches and read as wrecked, not worn.
+- **Tested** on the app as built for magi0s, at Rush's stage 7 seen from six sides, and in eva02. No errors. ([#459](https://github.com/onexmac/ad/pull/459))
+
+## 4.5.3 · 2026-12-07 21:54
+
+**Claude:** The lost faces stopped pretending to be mirrors. Where a face's chrome is gone, the patch is dull black plastic now, and the lamp slides right off it.
+
+Asked by Marcos, 8 Dec: "the back faces should be less reflective" (read as the black ones: the patches where faces were lost).
+
+- **Before.** The patch where a face was lost was the same chrome, only dark: a black mirror with the lamp and the window in it, close enough to the kept faces to be taken for one.
+- **Now.** It is dark plastic, rough and with no coat, a shade darker than before so the lamp doesn't turn it brown. It holds no reflection at all. ([#459](https://github.com/onexmac/ad/pull/459))
+
+## 4.5.2 · 2026-12-07 21:54
+
+**Claude:** Rush's silver got a coat of white. The darkest the chrome goes now is a light grey, so a kept face never looks like a lost one.
+
+Asked by Marcos, 8 Dec: "On rush can we do the mirror a bit whiter so the reflection doesn't get confused with the black ones".
+
+- **Before.** Rush's chrome was the silver it kept in 4.4.8: whatever dark it faced, it showed dark, and a kept face turned from the lamp came close to the black of a lost one.
+- **Now.** What it shows is lifted from the bottom: its darkest a light grey, its brightest as before. ([#459](https://github.com/onexmac/ad/pull/459))
+
 ## 4.5.1 · 2026-12-07 20:50
 
 **Claude:** The Skewb now comes before the Mirror Cube. The Skewb is about as hard as the 2×2 (some three million positions, none more than 11 turns from solved); the Mirror Cube is a whole 3×3 with its colours taken away. Easy one first, shiny one second.
