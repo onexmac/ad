@@ -16,7 +16,7 @@ import { freshVelocity, lerp } from "@/lib/updatr/flight";
 import { harmonics } from "@/lib/harmonics";
 import { vvvCorner } from "@/components/vvv/Vvv";
 import { scrollTarget, scrollTop } from "@/lib/updatr/scroller";
-import { ARROW_WEIGHT } from "@/lib/updatr/arrows";
+import { ARROW_WEIGHT, TURN_ARCS, TURN_HEADS } from "@/lib/updatr/arrows";
 import { FRAME_R, useFrame } from "./Frame";
 import { Abacus, type AbacusDrive, type Section } from "./Abacus";
 import { Mark } from "./Mark";
@@ -135,12 +135,6 @@ const HOLD_AFTER_MS = 200;
 const HOLD_SLIDE_PX = 14;
 /** Between the X's square and the update key beside it. */
 const KEY_GAP = 6;
-/** The turning arrows (the update key), on the house arrows' 16 grid: two arcs of a circle, each with its head. */
-// The update key's turn: two arcs of a circle (r 4.3 round the key's centre,
-// 140° each) drawn at the X's weight, each ending in a solid head that points
-// on along the circle. Stroked chevrons blurred into blobs at this size.
-const TURN_ARCS = "M3.847 6.887A4.3 4.3 0 0 1 11.897 6.183M12.153 9.113A4.3 4.3 0 0 1 4.103 9.817";
-const TURN_HEADS = "M13.619 5.38L12.911 8.358L10.175 6.986ZM2.381 10.62L3.089 7.642L5.825 9.014Z";
 
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 

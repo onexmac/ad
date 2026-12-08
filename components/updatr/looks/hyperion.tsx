@@ -8,7 +8,7 @@ import { kindLabel, type Cover, type Franchise, type Item, type NextUp, type Vid
 import { MONTHS, countdown, daysFrom, dot, pad, spell } from "@/lib/updatr/format";
 import { isReel, stillOf } from "@/lib/updatr/issue";
 import { Arrow } from "../Arrow";
-import { Mark } from "../Mark";
+import { TurnMark } from "../TurnMark";
 import { usePageProgress } from "../Pages";
 import { PlayGlyph } from "../Detail";
 import { PressLike } from "../PressLike";
@@ -1572,7 +1572,7 @@ export function hyperionPages(ctx: Ctx): Spec[] {
               <div className="hy-cover-head">
                 <Rail n={folio} label={`Issue ${issueNo}`} on />
                 <Piece className="tone-accent hy-mark">
-                  <Mark />
+                  <TurnMark />
                 </Piece>
               </div>
             </div>
