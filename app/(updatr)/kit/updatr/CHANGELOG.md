@@ -33,6 +33,28 @@ The bugs Marcos reported come first in the version that fixed them: his words, t
 
 Still open: nothing.
 
+## 2.1.5 · 2026-12-07 21:41
+
+**Claude:** The Next Up wall now posts only dates it can stand behind. No more TBA placeholders holding a spot.
+
+Asked by Marcos, 7 Dec 21:31: "Also posters that cannot fetch a date don't show them as tba. Only the ones where you have set dates."
+
+- A followed game's poster shows only with a date or an estimate of one (a day, or a window such as "Late January"). One that could not find a date is left out (`MagazineScreen.tsx`, where the posters are picked, so every look and the issue's lead date follow).
+- When none has a date, the Next Up page is not in the issue. This week that leaves Zenless Zone Zero alone: Version 3.5, expected 22 January.
+- eva01's bench copy of the posters (the same list again, to see them run onto a second page) now starts off, since it would repeat a single poster; its key in the colophon still turns it on.
+- Shipped in one push with 2.1.4. ([#458](https://github.com/onexmac/ad/pull/458))
+
+## 2.1.4 · 2026-12-07 21:41
+
+**Claude:** The trailers stopped posing for stills: the open one now rolls right on the page, sound down, like a TV left on in the corner.
+
+Asked by Marcos, 7 Dec 21:31, with a screenshot of the Trailers page: "This is what i want to play in auto."
+
+- The open paper on a Trailers page plays its trailer in place: YouTube's player, muted, with no controls and nothing on it pressed, while the page is on screen. Another paper opened rolls in its turn; leaving the page stops it. The paper's own taps still open the article, where it plays with its keys and sound (2.1.0).
+- It starts 6 s in, past the opening cards (ratings, logos). YouTube lays its title over a video's first seconds, so the still holds until the trailer has rolled 3 s and the moving picture then fades in over it, cut to fill the still's box, in the page's black and white.
+- Only the open paper plays; the folded ones stay stills (five players at once would weigh on a phone). Where it won't start by itself (Low Power Mode, less motion) the still stays. A lab's preview can't hold YouTube's player, so this shows only here.
+- Shipped in one push with 2.1.5. ([#458](https://github.com/onexmac/ad/pull/458))
+
 ## 2.1.1 · 2026-12-07 21:26
 
 **Claude:** The cover clip now boards with the luggage: it loads under the loading bar, so the cover arrives already moving.

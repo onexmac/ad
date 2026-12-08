@@ -359,16 +359,24 @@ export function MagazineScreen({
   // The posters at the top: the newest word on each game's next season or
   // update (an earlier edition's when the newest has none). Their pictures are
   // kept out of the rest of the issue.
-  const posters = useMemo(() => orderNext(eds.find((e) => e.next.length)?.next ?? [], newest.date), [eds, newest.date]);
+  // Only a poster with a date, or an estimate of one, shows: one that could
+  // not find one is left out, not shown as TBA (Marcos, 8 Dec: "posters that
+  // cannot fetch a date don't show them as tba. Only the ones where you have
+  // set dates.").
+  const posters = useMemo(
+    () => orderNext((eds.find((e) => e.next.length)?.next ?? []).filter((n) => n.state !== "tba" && !!(n.at || n.window)), newest.date),
+    [eds, newest.date],
+  );
   // The look (lib/updatr/lab.ts): the app's own, or a lab's. eva01, the
   // workshop, can try made-up dates on the posters (its colophon).
   const look = firstLook;
   // The light look kept its strips; the others read top to bottom.
   const vertical = look !== "paper";
   const [demo, setDemo] = useState<NextUp[] | null>(null);
-  // The workshop also shows the cards running on to a second page, which this
-  // week's five don't: on until its bench key (the colophon) turns it off.
-  const [more, setMore] = useState(LAB === "eva01");
+  // The workshop can also show the cards running on to a second page, which a
+  // week's few don't: its bench key (the colophon). Off at the start, since
+  // only the posters with a date show and the doubled list would repeat them.
+  const [more, setMore] = useState(false);
   const shownPosters = useMemo(() => (more ? moreNext(demo ?? posters) : (demo ?? posters)), [more, demo, posters]);
   // The page arrives wearing the look (the layout). Coming back from an older
   // layout it goes on before the paint, and it comes off for them on the way out.
