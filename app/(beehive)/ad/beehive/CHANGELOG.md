@@ -8,9 +8,45 @@ Versions: +0.0.1 a small change, +0.0.2 or +0.0.3 a bigger one, +0.0.5 a big one
 
 - **0.1.0** The Adelante mark on a plastic front is a 1 mm CNC-engraved dent with a floor, never a hole through the part.
 - **0.1.0** Every app is a vvv, its artifact too: a page whose document scrolls shows white in the bounce in the Claude app's artifact viewer.
+- **0.1.7** A nerve printed into a part is that part: same piece, same colour, never a separate part.
 - **0.1.0** A correction to a motion goes both ways: the explosion and the assembly share their speed and ease.
 
 Open: none.
+
+## 0.1.8 · 2026-12-07 18:22
+
+**Claude:** Hands off the camera unless you mean it. Grab a machine to turn it; slide anywhere else and the page just scrolls, like a page should.
+
+Asked by Marcos, 7 Dec: "The machines should rotate only if they are touched directly have the rotation touch point have a little buffer, but if user slides on the bg mostly it would scroll not slide the camera."
+
+- A drag turns a machine only when it starts on it: a ray through the touch, or through any of eight points 18 px around it, has to hit a part, so the silhouette has a small buffer. A touch on the model holds the gesture (the page doesn't move); a pinch that starts there zooms.
+- Anywhere else on the stage a vertical slide scrolls the page and a sideways one does nothing. A tap on the background no longer explodes the machine; a tap on it, or the round key, still does.
+- With a mouse, the wheel over a stage scrolls the page instead of zooming (a trackpad pinch on the machine still zooms), and the grab hand shows only over the machine. ([#448](https://github.com/onexmac/ad/pull/448))
+
+## 0.1.7 · 2026-12-07 17:55
+
+**Claude:** The nerve is part of the back now, printed right into the plate in the same green. Turn TARS round, pull the back off, and the ribs come with it.
+
+- **Bug fix.** Marcos, 7 Dec: "I don't see a nerve inside the back plate?" Then: "Oh I see the issue. You are doing the ribs outside. No. 3d printed into the plate. Same green"
+  - Cause: the nerve was built as a separate grey part that came off on its own when exploded, instead of ribs printed into the back panel.
+  - Don't: model what is printed into a part as a separate part, or give it another colour.
+- The back panel (BK·AD03) carries the nerve on its inside, in its own AD green: a 3 mm thickening behind the socket, three ribs 10 mm deep across the full width to the frame's back tubes, three running down through the bolts and the centre, and a 14 mm boss round each bolt. It explodes with the panel; the nuts sit on the bosses and move 70 mm in. ([#448](https://github.com/onexmac/ad/pull/448))
+
+## 0.1.6 · 2026-12-07 17:48
+
+**Claude:** The back got a spine: a 3D-printed nerve on the inside takes the battery's weight into the frame, and the outside stays as flat as ever. Shipped with 0.1.5 (reworked in 0.1.7).
+
+Asked by Marcos, 7 Dec: "Plastic back needs a 3d printed nerve so it has more strength on the battery side (that's slide sometimes is strong for the plastic as a plate" Then: "In the inside so the outer layer stays flat"
+
+- The nerve (RB·PETG), graphite 3D-printed PETG with its layer lines: a 3 mm backing plate behind the socket (92 × 118 mm), three ribs 10 mm deep across the whole width into the frame's two back tubes (through both bolt rows and the middle), three running down (through the bolts and the centre), and a 14 mm boss round each bolt. All on the inside: the back's outer face stays flat. The nuts sit on the bosses. Exploding, it moves 60 mm in; the nuts 120. ([#448](https://github.com/onexmac/ad/pull/448))
+
+## 0.1.5 · 2026-12-07 17:48
+
+**Claude:** The battery socket is aluminium now, bolted straight through the back with nuts on the inside. Metal on metal where the pack slides.
+
+Asked by Marcos, 7 Dec: "The socket for the dewalt has to be metallic and yes bolted into the plastic back"
+
+- The socket (SK·20V) in bead-blasted aluminium instead of AD plastic. Its four M5 bolts pass through holes in the back panel into hex nuts (NU·M5) on the inside. ([#448](https://github.com/onexmac/ad/pull/448))
 
 ## 0.1.4 · 2026-12-07 17:29
 
