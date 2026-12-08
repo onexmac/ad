@@ -80,6 +80,8 @@ export const StoredNext = z.object({
   source: z.string(),
   url: z.string().optional(),
   image: z.string().optional(),
+  /** The id of the last story the poster was told of (s2/dates.mjs): a story asks once. */
+  asked: z.string().optional(),
 });
 
 /**

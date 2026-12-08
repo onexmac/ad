@@ -40,6 +40,7 @@ import { hasCover, makeCover, pruneCovers } from "./cover.mjs";
 import { RULES, s2Brief } from "./s2/index.mjs";
 import { capOf, costOf, openStore } from "./s2/store.mjs";
 import { isScreen, sameFilm, screenTrailers } from "./s2/screen.mjs";
+import { datePosters } from "./s2/dates.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const DATA = path.join(ROOT, "data/updatr");
@@ -221,6 +222,9 @@ async function nextUp(fresh, old, entries) {
     const stored = { franchise: n.franchise, label: n.label, state: n.state, source: n.source };
     for (const k of ["name", "at", "window", "now", "url"]) if (n[k]) stored[k] = n[k];
     if (image) stored.image = image;
+    // The last story the game's poster was told of (s2/dates.mjs), kept through the audit's posters.
+    const asked = n.asked ?? prev?.asked;
+    if (asked) stored.asked = asked;
     out.set(n.franchise, stored);
   }
   const list = [...out.values()];
@@ -386,7 +390,16 @@ async function main() {
   // The Trailers pages show TRAILERS at most (lib/updatr/issue.ts): the screen's take their places first, newest first throughout.
   reels = [...screen, ...reels.slice(0, Math.max(0, TRAILERS - screen.length))].sort((a, b) => (b.date ?? "").localeCompare(a.date ?? "") || a.id.localeCompare(b.id));
   const shot = await attachShots([...told, ...reels]);
-  const next = await nextUp(clean.next, current?.next ?? previous?.next ?? [], shot);
+  // The posters' dates from the issue's own stories (s2/dates.mjs): by rule,
+  // else one small query a game, within the month's cap. The audit's dated
+  // posters stand; its undated ones give way.
+  const oldPosters = current?.next ?? previous?.next ?? [];
+  let posters = clean.next;
+  if (s2) {
+    const dated = await datePosters({ entries: items, posters: oldPosters, fresh: clean.next, date, store: s2.store, cap: capOf(RULES) });
+    posters = [...clean.next.filter((n) => !dated.some((d) => d.franchise === n.franchise)), ...dated];
+  }
+  const next = await nextUp(posters, oldPosters, shot);
 
   const edition = Edition.parse({
     schemaVersion: 1,
