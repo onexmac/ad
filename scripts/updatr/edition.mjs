@@ -6,6 +6,25 @@
  *   node scripts/updatr/edition.mjs --audit         the same, with the weekly audit's research on top
  *   node scripts/updatr/edition.mjs --from b.json   use a brief written elsewhere (same shape as the model's)
  *   node scripts/updatr/edition.mjs --manifest      only rebuild the list the app loads
+ *   node scripts/updatr/edition.mjs --edition refresh|full   the day's later editions (below)
+ *
+ * Three editions a day (Marcos, 8 Dec: "Daily let's do it at 6am. And have a
+ * refreshed edition at 1pm (only rotates interacted articles (tapping to
+ * expand counts)), full edition has more pages and it's both editions at it
+ * goes live at 7pm (that's the one that is saved at the archive)"), run by
+ * .github/workflows/updatr.yml so each is live by its hour:
+ *
+ *   morning  6 am (the default): the day's stories added, the trailers and
+ *            Shorts, the posters; Mondays, the weekly audit on top.
+ *   refresh  1 pm: only the stories the reader saw (opened, expanded or
+ *            judged: the sync's digest, reader.mjs) rotate. Each is marked
+ *            `away` (out of the live issue: lib/updatr/editions.ts) and new
+ *            ones take their places, no more than it rotated out of each
+ *            part; nothing else moves (trailers, Shorts, posters, cover).
+ *   full     7 pm: both editions, the rotated ones back with what replaced
+ *            them, and more stories than a morning writes (FULL): more pages.
+ *            The file as it stands then is what the archive (the calendar of
+ *            past editions) keeps.
  *
  * Options: --date YYYY-MM-DD (default: today in Costa Rica), --days N (how far
  * back to search; default 2 when the week already has an edition, else 7),
@@ -51,6 +70,10 @@ const KEEP = 12;
 const POOL = 40;
 /** How many of Random's a week keeps (newest first): from any top source, on the reader's topics (lib/updatr/mix.ts). */
 const RANDOM_POOL = 24;
+/** The day's editions (above). */
+const EDITIONS = ["morning", "refresh", "full"];
+/** The full edition writes this many times what a morning does. */
+const FULL = 1.5;
 
 const arg = (name) => {
   const i = process.argv.indexOf(`--${name}`);
@@ -281,6 +304,9 @@ async function runAudit(ctx) {
 async function main() {
   if (flag("manifest")) return writeManifest();
 
+  const run = arg("edition") || "morning";
+  if (!EDITIONS.includes(run)) throw new Error(`--edition: one of ${EDITIONS.join(", ")}`);
+  const refresh = run === "refresh";
   const date = arg("date") || crToday();
   const { year, week } = isoWeek(date);
   const file = fileOf(year, week);
@@ -306,6 +332,9 @@ async function main() {
   let s2 = null;
   let taste = null;
   let audited = false;
+  let audit = null;
+  // The refresh's: the stories it rotates out, by id, and the part each was in.
+  const rotated = new Map();
   const from = arg("from");
   if (from) {
     const raw = JSON.parse(await fs.readFile(path.resolve(from), "utf8"));
@@ -322,9 +351,24 @@ async function main() {
   } else {
     // First thing: the run's token is only good for a few minutes.
     taste = await readerTaste(before.map((e) => e.raw));
-    const audit = flag("audit") ? await runAudit({ date, label, days, known, bare, taste }) : null;
-    audited = !!audit;
-    s2 = await s2Brief({ date, days, current, previous, taste, extraSeen: audit?.items ?? [] });
+    if (refresh) {
+      // The stories the reader saw rotate out; new ones take their places, part by part.
+      const seen = new Set((taste?.seen ?? []).map((e) => e.id));
+      const ids = new Set((current?.items ?? []).map((e) => e.id));
+      for (const e of [...(current?.items ?? []), ...(current?.suggestions ?? [])]) {
+        if (e.away || e.mock || isReel(e) || !seen.has(e.id)) continue;
+        rotated.set(e.id, ids.has(e.id) ? "watched" : e.random ? "random" : "sources");
+      }
+      const limit = { watched: 0, sources: 0, random: 0 };
+      for (const part of rotated.values()) limit[part]++;
+      console.log(`refresh: ${rotated.size} stories the reader saw rotate out (${Object.entries(limit).map(([k, n]) => `${k} ${n}`).join(", ")})`);
+      if (!rotated.size) return console.log("refresh: nothing the reader saw is in the issue; it stays as it is");
+      s2 = await s2Brief({ date, days, current, previous, taste, limit });
+    } else {
+      audit = flag("audit") ? await runAudit({ date, label, days, known, bare, taste }) : null;
+      audited = !!audit;
+      s2 = await s2Brief({ date, days, current, previous, taste, extraSeen: audit?.items ?? [], scale: run === "full" ? FULL : 1 });
+    }
     brief = Brief.parse(audit ? { ...s2.brief, items: [...audit.items, ...s2.brief.items], pictures: audit.pictures, next: audit.next } : s2.brief);
   }
 
@@ -339,20 +383,32 @@ async function main() {
   // Other pages found for an entry that had no picture: its picture is looked for there.
   const morePages = new Map(clean.pictures.map((p) => [p.id, p.also]));
   const withPages = (list) => list.map((e) => (!e.image && morePages.has(e.id) ? { ...e, also: [...(e.also ?? []), ...morePages.get(e.id)] } : e));
-  const items = withPages(merge(current?.items ?? [], withOld(clean.items).map(store)));
+  // The refresh marks what it rotates out; the other editions bring everything back (both editions in one).
+  const stamp = new Date().toISOString();
+  const mark = (list) =>
+    list.map((e) => {
+      if (refresh) return rotated.has(e.id) ? { ...e, away: stamp } : e;
+      if (!e.away) return e;
+      const { away, ...back } = e;
+      void away;
+      return back;
+    });
+  const items = mark(withPages(merge(current?.items ?? [], withOld(clean.items).map(store))));
   const itemIds = new Set(items.map((e) => e.id));
   // The new content is the research's stories, from the reader's sources only;
   // Random's, from any top source on the reader's topics (lib/updatr/mix.ts);
   // and, counted apart, the channels' trailers.
   const pool = current?.suggestions ?? [];
-  const stories = withPages(merge(pool.filter((e) => !isReel(e) && !e.random), withOld(clean.suggestions).map(store), POOL).filter((e) => !itemIds.has(e.id)));
+  const stories = mark(withPages(merge(pool.filter((e) => !isReel(e) && !e.random), withOld(clean.suggestions).map(store), POOL).filter((e) => !itemIds.has(e.id))));
   const storyIds = new Set(stories.map((e) => e.id));
-  const randoms = withPages(
-    merge(
-      pool.filter((e) => e.random),
-      withOld(clean.random).map(store),
-      RANDOM_POOL,
-    ).filter((e) => !itemIds.has(e.id) && !storyIds.has(e.id)),
+  const randoms = mark(
+    withPages(
+      merge(
+        pool.filter((e) => e.random),
+        withOld(clean.random).map(store),
+        RANDOM_POOL,
+      ).filter((e) => !itemIds.has(e.id) && !storyIds.has(e.id)),
+    ),
   );
   const checked = await attachVideos([...items, ...stories, ...randoms]);
   const fresh = checked.slice(items.length, items.length + stories.length);
@@ -370,8 +426,10 @@ async function main() {
   const keptScreen = pool.filter(isScreen);
   // A trailer a story already carries (this week's or last week's) is not added again.
   const shown = [...told, ...(previous?.items ?? []), ...(previous?.suggestions ?? [])];
+  // The refresh moves nothing but the stories the reader saw.
+  const channels = !flag("no-channels") && !refresh;
   let screen = keptScreen;
-  if (!flag("no-channels")) {
+  if (channels) {
     try {
       screen = await screenTrailers({ rules: RULES, date, days, kept: keptScreen, taste });
     } catch (err) {
@@ -380,7 +438,7 @@ async function main() {
   }
   let reels = kept;
   let shorts = keptShorts;
-  if (!flag("no-channels")) {
+  if (channels) {
     try {
       // The feeds now, over what the collector kept of them (s2/collect.mjs).
       // The Trailers pages show TRAILERS at most (lib/updatr/issue.ts): the
@@ -402,11 +460,11 @@ async function main() {
   // posters stand; its undated ones give way.
   const oldPosters = current?.next ?? previous?.next ?? [];
   let posters = clean.next;
-  if (s2) {
+  if (s2 && !refresh) {
     const dated = await datePosters({ entries: items, official: s2.official, posters: oldPosters, fresh: clean.next, date, store: s2.store, cap: capOf(RULES) });
     posters = [...clean.next.filter((n) => !dated.some((d) => d.franchise === n.franchise)), ...dated];
   }
-  const next = await nextUp(posters, oldPosters, shot);
+  const next = refresh ? (current?.next ?? []) : await nextUp(posters, oldPosters, shot);
 
   const edition = Edition.parse({
     schemaVersion: 1,
@@ -419,10 +477,11 @@ async function main() {
     suggestions: shot.slice(items.length).map(store),
     next,
     ...(current?.cover ? { cover: current.cover } : {}),
+    run,
   });
   // The cover's clip: an issue keeps the one it has; a new issue gets its own.
   // Never worth failing the run for: without one the app shows the cover story's picture.
-  if (!flag("no-cover")) {
+  if (!flag("no-cover") && !refresh) {
     try {
       const cover = await makeCover(edition, FRANCHISES);
       if (cover) edition.cover = cover;
@@ -432,9 +491,9 @@ async function main() {
   }
   if (edition.cover && !hasCover(edition)) delete edition.cover;
   await fs.writeFile(path.join(DATA, file), JSON.stringify(edition, null, 2) + "\n");
-  if (s2) await s2.store.log({ ...s2.run, audit: audited, file, items: edition.items.length, suggestions: edition.suggestions.length }).catch(() => {});
+  if (s2) await s2.store.log({ ...s2.run, audit: audited, edition: run, file, items: edition.items.length, suggestions: edition.suggestions.length }).catch(() => {});
   console.log(
-    `wrote ${file}: Nº${week}, ${edition.items.length} entries (${clean.items.length} new or updated), ` +
+    `wrote ${file} (${run}): Nº${week}, ${edition.items.length} entries (${clean.items.length} new or updated), ` +
       `${edition.suggestions.length} suggestions (${edition.suggestions.filter(isReel).length} of them the channels' trailers, ${edition.suggestions.filter((e) => e.random).length} Random's)`,
   );
   await writeManifest();

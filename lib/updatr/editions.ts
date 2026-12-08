@@ -3,9 +3,12 @@ import { rawEditions } from "@/data/updatr/index";
 
 /**
  * Weekly editions (Nº = ISO week), written by scripts/updatr/edition.mjs and
- * listed in data/updatr/index.ts, newest first. The daily run updates the
- * week's file; public/kit/updatr/latest.json mirrors the newest one so the app
- * can pick up an update without a reload.
+ * listed in data/updatr/index.ts, newest first. Three runs a day update the
+ * week's file: the 6 am edition, the 1 pm refresh (the stories the reader saw
+ * rotate out for new ones: marked `away`, left out here) and the 7 pm full
+ * edition (more of them, and the rotated ones back: what the archive keeps).
+ * public/kit/updatr/latest.json mirrors the newest one so the app can pick up
+ * an update without a reload.
  */
 export type Edition = {
   year: number;
@@ -21,9 +24,12 @@ export type Edition = {
   cover?: Cover;
 };
 
+/** What the live issue shows: not what the refresh rotated out. */
+const live = (list: Item[] | undefined) => (list ?? []).filter((i) => !i.away);
+
 const asEdition = (raw: unknown): Edition => {
   const r = raw as Edition;
-  return { year: r.year, week: r.week, date: r.date, updatedAt: r.updatedAt, items: r.items ?? [], suggestions: r.suggestions ?? [], next: r.next ?? [], ...(r.cover ? { cover: r.cover } : {}) };
+  return { year: r.year, week: r.week, date: r.date, updatedAt: r.updatedAt, items: live(r.items), suggestions: live(r.suggestions), next: r.next ?? [], ...(r.cover ? { cover: r.cover } : {}) };
 };
 
 export const editions: Edition[] = rawEditions.map(asEdition);

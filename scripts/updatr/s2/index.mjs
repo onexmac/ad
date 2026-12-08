@@ -30,7 +30,7 @@ const FRANCHISES = JSON.parse(fs.readFileSync(new URL("../../../data/updatr/fran
 /** A chosen story with fewer words than this has its page read for more. */
 const THIN = 300;
 
-export async function s2Brief({ date, days, current, previous, taste, extraSeen = [], log = console.log }) {
+export async function s2Brief({ date, days, current, previous, taste, extraSeen = [], scale = 1, limit = null, log = console.log }) {
   const R = compile(RULES);
   const store = await openStore();
   let kept = [];
@@ -53,7 +53,7 @@ export async function s2Brief({ date, days, current, previous, taste, extraSeen 
   const mix = taste?.mix ?? DEFAULT_MIX;
   const topics = taste?.topics?.length ? taste.topics : [...new Set(FRANCHISES.map((f) => f.genre).filter(Boolean))];
   // What the reader saw (opened, expanded, judged): its topic stays closed until it moves (rules.mjs).
-  const { picks, caps, tally } = pick(all, { rules: R, mix, topics, seen, read: taste?.seen ?? [] });
+  const { picks, caps, tally } = pick(all, { rules: R, mix, topics, seen, read: taste?.seen ?? [], scale, limit });
   log(
     `s2: ${all.length} stories (${kept.length} kept, ${now.length} read now); dropped ${Object.entries(tally.dropped)
       .map(([k, n]) => `${k} ${n}`)

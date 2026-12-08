@@ -1,19 +1,34 @@
 name: Updatr · edition
 
-# Once a day, off the top of the hour (GitHub's scheduler is busiest there):
-#   13:23 UTC = 07:23 in Costa Rica. Each run updates the week's issue
-#   (Nº = ISO week): new stories are added, a story that moved on is replaced
-#   under the same id, so a followed one is found again.
-# The stories are the s2 engine's (scripts/updatr/s2/): read from news feeds
-#   by its collector (updatr-s2.yml) and chosen by rule. Mondays, as a new
-#   issue starts, the weekly audit's research comes on top (--audit).
+# Three editions a day (Marcos, 8 Dec), each started 25 minutes ahead so it
+#   is live by its hour (the run, the build and Vercel's deploy), off the top
+#   of the hour (GitHub's scheduler is busiest there). Costa Rica is UTC-6:
+#   11:35 UTC = 05:35  the 6 am edition (--edition morning): the day's
+#                      stories, trailers, Shorts and posters; Mondays, as a
+#                      new issue starts, the weekly audit's research on top.
+#   18:35 UTC = 12:35  the 1 pm refresh (--edition refresh): only the stories
+#                      the reader saw (opened, expanded, judged) rotate out
+#                      for new ones.
+#   00:35 UTC = 18:35  the 7 pm full edition (--edition full): both editions
+#                      and more stories; the one the archive keeps.
+# Each run updates the week's issue (Nº = ISO week): new stories are added, a
+#   story that moved on is replaced under the same id, so a followed one is
+#   found again. The stories are the s2 engine's (scripts/updatr/s2/): read
+#   from news feeds by its collector (updatr-s2.yml) and chosen by rule.
 # GitHub only runs schedules from the default branch's copy of this file.
 on:
   schedule:
-    - cron: "23 13 * * 0,2-6"
-    - cron: "23 13 * * 1"
+    - cron: "35 11 * * 0,2-6"
+    - cron: "35 11 * * 1"
+    - cron: "35 18 * * *"
+    - cron: "35 0 * * *"
   workflow_dispatch:
     inputs:
+      edition:
+        description: "Which of the day's editions"
+        type: choice
+        options: [morning, refresh, full]
+        default: morning
       audit:
         description: "Add the weekly audit's research (a web search, within the month's cap)"
         type: boolean
@@ -90,12 +105,22 @@ jobs:
           UPDATR_S2_CAP: ${{ vars.UPDATR_S2_CAP }}
           UPDATR_RUN_TOKEN: ${{ steps.run.outputs.token }}
           SCHEDULE: ${{ github.event.schedule }}
+          EDITION: ${{ inputs.edition }}
           AUDIT: ${{ inputs.audit }}
           DATE: ${{ inputs.date }}
           DAYS: ${{ inputs.days }}
         run: |
           set --
-          if [ "$SCHEDULE" = "23 13 * * 1" ] || [ "$AUDIT" = "true" ]; then
+          case "$SCHEDULE" in
+            "35 18 * * *") EDITION=refresh ;;
+            "35 0 * * *") EDITION=full ;;
+            "35 11 * * "*) EDITION=morning ;;
+          esac
+          case "${EDITION:-morning}" in
+            morning|refresh|full) set -- "$@" --edition "${EDITION:-morning}" ;;
+            *) echo "bad edition"; exit 1 ;;
+          esac
+          if [ "$SCHEDULE" = "35 11 * * 1" ] || [ "$AUDIT" = "true" ]; then
             set -- "$@" --audit
           fi
           if [ -n "$DATE" ]; then
@@ -127,7 +152,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           name=$(git diff --cached --name-only -- 'data/updatr/*.json' | head -1 | xargs -r basename -s .json)
-          git commit -q -m "Updatr: edition ${name:-update}"
+          run=$(node -e 'try { console.log(require("./public/kit/updatr/latest.json").run ?? "") } catch { console.log("") }')
+          git commit -q -m "Updatr: edition ${name:-update}${run:+ ($run)}"
           for i in 1 2 3; do
             git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0
             sleep $((i * 10))

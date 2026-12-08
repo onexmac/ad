@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { animate, motion, useMotionValue, useMotionValueEvent, useTransform, type MotionValue } from "motion/react";
 import { springs } from "@/lib/histok/springs";
 import { haptic } from "@/lib/histok/haptic";
@@ -26,10 +26,10 @@ export const entriesIn = (n: number) => 12 + ((n * 7) % 9);
 type Week = { n: number; days: { iso: string; day: number; inMonth: boolean }[]; from: string; to: string };
 type Month = { year: number; month: number; weeks: Week[] };
 
-/** Months of the year up to the snapshot's, newest first; each lists the ISO weeks that touch it. */
+/** Months of the year up to the snapshot's, oldest first (the past above, as a calendar app has it); each lists the ISO weeks that touch it. */
 function monthsOf(year: number, lastMonth: number): Month[] {
   const out: Month[] = [];
-  for (let m = lastMonth; m >= 0; m--) {
+  for (let m = 0; m <= lastMonth; m++) {
     const first = new Date(Date.UTC(year, m, 1));
     const last = new Date(Date.UTC(year, m + 1, 0));
     const start = new Date(first.getTime() - ((first.getUTCDay() + 6) % 7) * DAY);
@@ -95,10 +95,14 @@ export function EditionsReadout({
 }
 
 /**
- * Past editions on a calendar: one block per month, newest first, each row an
- * ISO week (one edition) with its issue number in the gutter. The issue in
- * view is ink; the latest carries the accent mark; weeks without an edition
- * are faint. Pick a week to fetch that issue.
+ * Past editions on a calendar: one block per month, each row an ISO week (one
+ * edition) with its issue number in the gutter. As a calendar app has it, the
+ * past is above (Marcos, 8 Dec: "we are December, November should be above
+ * not below. Back in time is like a calendar app, above"): the months run
+ * oldest to newest down the sheet, which opens at its end, on this month and
+ * the issue in view, so a pull down goes back in time. The issue in view is
+ * ink; the latest carries the accent mark; weeks without an edition are
+ * faint. Pick a week to fetch that issue.
  * It drops in from the top (where the pull came from) and leaves the same way:
  * the Close button, Escape, a push on past its end, or a right swipe.
  */
@@ -151,6 +155,13 @@ export function Editions({
     animate(y, 0, ENTER_SPRING);
   }, [y]);
 
+  // It opens at its end, on today: the past is above.
+  const sheet = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const el = sheet.current;
+    if (el) el.scrollTop = el.scrollHeight;
+  }, []);
+
   const close = (how: "up" | "swipe", then?: () => void, velocity = 0) => {
     if (leaving.current) return;
     leaving.current = true;
@@ -175,7 +186,6 @@ export function Editions({
   };
 
   // Gestures on the sheet: right swipe from anywhere; a fresh push past the end.
-  const sheet = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = sheet.current;
     if (!el) return;
@@ -324,15 +334,9 @@ export function Editions({
             <span>{pad(has ? Array.from({ length: latest }, (_, i) => i + 1).filter(has).length : latest)} issues</span>
           </div>
 
-          <div className="mt-14">
-            <p className="mono text-ink-soft">In view</p>
-            <p className="mt-2 text-[64px] font-medium leading-[0.85] tracking-[-0.05em] tabular-nums">Nº{issueNo}</p>
-            <p className="mono mt-4 text-ink-soft">
-              {short(viewFrom)} — {short(viewTo)} · {pad((count ? count(issueNo) : entriesIn(issueNo)) ?? 0)} entries
-            </p>
-          </div>
+          <p className="mono mt-14 text-ink-faint">First edition · Nº01 · {short(isoDate(isoWeekMonday(year, 1)))}</p>
 
-          {months.map((m, mi) => (
+          {months.map((m) => (
             <section key={m.month} className="mt-16">
               <div className="flex items-baseline justify-between border-b border-ink pb-2">
                 <h3 className="text-[28px] font-normal uppercase leading-none tracking-[-0.04em]">{MONTHS[m.month]}</h3>
@@ -393,11 +397,17 @@ export function Editions({
                   );
                 })}
               </ol>
-              {mi === months.length - 1 ? (
-                <p className="mono mt-10 text-ink-faint">First edition · Nº01 · {short(isoDate(isoWeekMonday(year, 1)))}</p>
-              ) : null}
             </section>
           ))}
+
+          {/* Today, where the sheet opens: the issue in view, under the latest month. */}
+          <div className="mt-14">
+            <p className="mono text-ink-soft">In view</p>
+            <p className="mt-2 text-[64px] font-medium leading-[0.85] tracking-[-0.05em] tabular-nums">Nº{issueNo}</p>
+            <p className="mono mt-4 text-ink-soft">
+              {short(viewFrom)} — {short(viewTo)} · {pad((count ? count(issueNo) : entriesIn(issueNo)) ?? 0)} entries
+            </p>
+          </div>
         </div>
       </motion.div>
 

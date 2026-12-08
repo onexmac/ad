@@ -295,8 +295,11 @@ export function movedFrom(story, seen) {
  * skipped, what the reader saw skipped unless it moved (`read`), then each
  * part ranked and capped by the reader's mix.
  */
-export function pick(candidates, { rules: R, mix, topics = [], seen = [], read = [], now = Date.now() }) {
-  const caps = capsOf(R, mix);
+export function pick(candidates, { rules: R, mix, topics = [], seen = [], read = [], now = Date.now(), scale = 1, limit = null }) {
+  // `scale`: the full edition writes more (edition.mjs); `limit`: the refresh adds no more than it rotated out, part by part.
+  const caps = Object.fromEntries(
+    Object.entries(capsOf(R, mix)).map(([part, n]) => [part, Math.min(Math.round(n * scale), limit ? (limit[part] ?? 0) : Infinity)]),
+  );
   const tally = { read: candidates.length, dropped: {}, twins: 0, told: 0, saw: 0, moved: 0 };
   const live = [];
   for (const c of candidates) {

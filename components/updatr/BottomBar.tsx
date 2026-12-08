@@ -1,15 +1,24 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type MouseEvent as ReactMouseEvent,
+  type PointerEvent as ReactPointerEvent,
+  type ReactNode,
+} from "react";
 import { AnimatePresence, animate, motion, useMotionTemplate, useMotionValue, useScroll, useTransform } from "motion/react";
 import { springs } from "@/lib/histok/springs";
 import { haptic } from "@/lib/histok/haptic";
 import { freshVelocity, lerp } from "@/lib/updatr/flight";
 import { harmonics } from "@/lib/harmonics";
+import { vvvCorner } from "@/components/vvv/Vvv";
 import { scrollTarget, scrollTop } from "@/lib/updatr/scroller";
 import { ARROW_WEIGHT } from "@/lib/updatr/arrows";
 import { FRAME_R, useFrame } from "./Frame";
-import { Abacus, type Section } from "./Abacus";
+import { Abacus, type AbacusDrive, type Section } from "./Abacus";
 
 export type Tab = { id: string; label: string; anchor: string };
 
@@ -91,6 +100,23 @@ const X_SIZE = (16 * KEY * X_SHARE) / (8 + ARROW_WEIGHT * Math.SQRT2);
 const X_SPIN = -135;
 /** The lines between the keys: short, centred, never the bar's height ("not end to end"). */
 const SEP_H = 24;
+/*
+ * With an index (Updatr), the open menu is two boxes (Marcos, 8 Dec: "While
+ * open the footer items aren't useful (they are the same as above). So let's
+ * make the ui two boxes one the upper part, two the closed box that holds the
+ * x, they have a slight overlap. And when it's expanded let's apply a 20%
+ * opacity black cover for the content behind"): the index, a panel that 2xpops
+ * out of the square (it slides out beside it, the square's height, then pops
+ * up off the bottom into its place above it), and the square itself, which
+ * stays where it is and as it is, dark, its reading ink going back into the
+ * corner as the X spins in. The panel runs this far down behind the square's
+ * top.
+ */
+const OVERLAP = 8;
+/** The cover over the issue behind the open menu. */
+const COVER = 0.2;
+/** A finger sliding up off the closed square this far brings the abacus up (and goes on driving it). */
+const LIFT_PX = 8;
 
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 
@@ -104,6 +130,11 @@ const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
  * back into the square. One spring value (open, 0..1) drives the whole morph,
  * so a finger can hold it anywhere in between. It steps aside while an article
  * is open.
+ *
+ * With an index (Updatr) there is no bar: the index opens as a panel above the
+ * square, over a cover on the issue, and the square holds the X (OVERLAP,
+ * above). Closed, a finger sliding up off the square brings the abacus up and
+ * drives it (components/updatr/Abacus.tsx).
  */
 export function BottomBar({
   tabs,
@@ -141,7 +172,13 @@ export function BottomBar({
   const frame = useFrame();
   const { scrollYProgress } = useScroll({ container: frame });
   const box = useRef<HTMLDivElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
   const face = useRef<HTMLButtonElement>(null);
+  const abacus = useRef<AbacusDrive | null>(null);
+  // A finger on the closed square: where it went down, and whether it is driving the abacus.
+  const press = useRef<{ id: number; x: number; y: number; lifting: boolean } | null>(null);
+  /** Whether a node is the menu's (the square, or the panel above it). */
+  const ours = (n: Node | null) => !!n && (!!box.current?.contains(n) || !!panel.current?.contains(n));
   const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const [isOpen, setIsOpen] = useState(false);
   const openRef = useRef(false);
@@ -155,9 +192,12 @@ export function BottomBar({
   const indexH = useMotionValue(0);
   const indexBox = useRef<HTMLDivElement>(null);
   const [shown, setShown] = useState(false);
+  // With an index: the menu is (being) open, so the panel and the cover are there.
+  const [covered, setCovered] = useState(false);
   const shownRef = useRef(false);
   const [pickedRow, setPickedRow] = useState<string | null>(null);
   const span = useMotionValue(360); // the bar's full width, measured
+  const left = useMotionValue(INSET); // the panel's distance from the frame's left side, measured
   const foldTimer = useRef<number | null>(null);
   const jumping = useRef(false);
   const focusTabOnReady = useRef(false);
@@ -172,12 +212,15 @@ export function BottomBar({
 
   // The open bar spans the page column (520px at most) less the insets.
   useLayoutEffect(() => {
-    const measure = () =>
-      span.set(Math.max(SQUARE, Math.min(document.documentElement.clientWidth, COLUMN) - INSET * 2));
+    const measure = () => {
+      const w = document.documentElement.clientWidth;
+      span.set(Math.max(SQUARE, Math.min(w, COLUMN) - INSET * 2));
+      left.set((w - Math.min(w, COLUMN)) / 2 + INSET);
+    };
     measure();
     window.addEventListener("resize", measure);
     return () => window.removeEventListener("resize", measure);
-  }, [span]);
+  }, [span, left]);
 
   // The index's height, whatever its words come to.
   useLayoutEffect(() => {
@@ -188,7 +231,8 @@ export function BottomBar({
     ro.observe(el);
     measure();
     return () => ro.disconnect();
-  }, [indexH, index]);
+    // With an index the panel mounts as the menu opens: measured then.
+  }, [indexH, index, covered]);
 
   // Its words flap in once the pop is well up, and its rows take taps.
   useEffect(
@@ -225,9 +269,20 @@ export function BottomBar({
     [open],
   );
 
-  // The frame morphs from the corner square to the full bar (the slide), then up into the index (the pop).
-  const width = useTransform(() => lerp(SQUARE, span.get(), clamp01(open.get())));
-  const height = useTransform(() => lerp(SQUARE, BAR_H, clamp01(open.get())) + indexH.get() * Math.max(0, grow.get()));
+  // Without an index the frame morphs from the corner square to the full bar; with one the square stays and the panel opens above it.
+  const width = useTransform(() => (index ? SQUARE : lerp(SQUARE, span.get(), clamp01(open.get()))));
+  const height = useTransform(() => (index ? SQUARE : lerp(SQUARE, BAR_H, clamp01(open.get())) + indexH.get() * Math.max(0, grow.get())));
+  // The panel: out beside the square to the bar's width (the slide), then up off the bottom into its place above it, a touch past (the pop).
+  const panelW = useTransform(() => lerp(SQUARE, span.get(), clamp01(open.get())));
+  const panelLift = useTransform(() => (SQUARE - OVERLAP) * clamp01(grow.get()));
+  const panelH = useTransform(() => SQUARE + indexH.get() * Math.max(0, grow.get()) - panelLift.get());
+  // Its lower corners follow the frame's curve while they are near it, and square off as it rises (vvvCorner).
+  const panelLeftCorner = useTransform(() => vvvCorner(FRAME_R, left.get(), INSET + panelLift.get(), 0));
+  const panelRightCorner = useTransform(() => vvvCorner(FRAME_R, INSET, INSET + panelLift.get(), 0));
+  const cover = useTransform(open, [0, 1], [0, COVER], { clamp: true });
+  const groundShare = useTransform(open, [0, 0.4], [86, index ? 100 : 86], { clamp: true });
+  const groundMix = useMotionTemplate`color-mix(in srgb, var(--ground) ${groundShare}%, transparent)`;
+  useEffect(() => open.on("change", (v) => setCovered(v > 0.001)), [open]);
   // The index's furniture comes in with the pop; its words flap in on their own.
   const indexOpacity = useTransform(grow, [0.3, 0.8], [0, 1], { clamp: true });
   // Folded, a ground gutter keeps the ink apart from whatever is behind (a dark
@@ -235,9 +290,10 @@ export function BottomBar({
   const gutter = useTransform(open, [0, 0.6], [GUTTER, 0], { clamp: true });
   // The ink grows from the corner with reading, then fills the bar as it opens;
   // it outruns the frame so the tabs only ever appear on ink.
+  // With an index the square stays the closed box: its ink goes back into the corner as the X comes in, so the two boxes read apart.
   const fill = useTransform(() => {
     const read = MIN_FILL + (1 - MIN_FILL) * clamp01(scrollYProgress.get());
-    return lerp(read, 1, clamp01(open.get() * 1.7));
+    return lerp(read, index ? 0 : 1, clamp01(open.get() * 1.7));
   });
   const inkW = useTransform(() => (width.get() - 2 * gutter.get()) * fill.get());
   const inkH = useTransform(() => (height.get() - 2 * gutter.get()) * fill.get());
@@ -247,7 +303,7 @@ export function BottomBar({
   // In the frame: the open bar's lower left takes the frame's curve too, and
   // the ink, wherever it reaches a rounded corner, follows it across the
   // gutter and the hairline (never more than half its own size).
-  const leftCorner = useTransform(open, [0.4, 1], [0, CORNER], { clamp: true });
+  const leftCorner = useTransform(open, [0.4, 1], [0, index ? 0 : CORNER], { clamp: true });
   const inkCorner = useTransform(() => Math.min(harmonics(CORNER, gutter.get() + 1, 0), inkW.get() / 2, inkH.get() / 2));
   const inkLeft = useTransform(() =>
     Math.min(harmonics(leftCorner.get(), gutter.get() + 1, 0), inkH.get() / 2) * clamp01((fill.get() - 0.9) / 0.1),
@@ -273,7 +329,7 @@ export function BottomBar({
       setShown(false);
       // Keyboard focus never stays on a face that is going away: it returns
       // to the square once the square is live again (see below).
-      if (box.current?.contains(document.activeElement)) refocus.current = true;
+      if (ours(document.activeElement)) refocus.current = true;
     } else {
       openedAt.current = performance.now();
     }
@@ -323,7 +379,7 @@ export function BottomBar({
     if (!isOpen) return;
     const y0 = scrollTop();
     const onDown = (e: PointerEvent) => {
-      if (!box.current || box.current.contains(e.target as Node)) return;
+      if (!box.current || ours(e.target as Node)) return;
       fold();
       // Like an iOS menu: the tap that dismisses does nothing else. A drag or a
       // hold that starts there still scrolls or lifts as usual.
@@ -360,8 +416,8 @@ export function BottomBar({
   const drag = useRef<{ id: number; x: number; y: number; d: number; t: number; v: number; on: boolean } | null>(null);
   const swallowClick = useRef(false);
   useEffect(() => {
-    const el = box.current;
-    if (!el) return;
+    const els = [box.current, panel.current].filter((e): e is HTMLDivElement => !!e);
+    if (!els.length) return;
     let sx = 0;
     let sy = 0;
     let claim: "unknown" | "ours" | "page" = "unknown";
@@ -383,13 +439,17 @@ export function BottomBar({
       }
       if (claim === "ours" && e.cancelable) e.preventDefault();
     };
-    el.addEventListener("touchstart", onStart, { passive: true });
-    el.addEventListener("touchmove", onMove, { passive: false });
+    for (const el of els) {
+      el.addEventListener("touchstart", onStart, { passive: true });
+      el.addEventListener("touchmove", onMove, { passive: false });
+    }
     return () => {
-      el.removeEventListener("touchstart", onStart);
-      el.removeEventListener("touchmove", onMove);
+      for (const el of els) {
+        el.removeEventListener("touchstart", onStart);
+        el.removeEventListener("touchmove", onMove);
+      }
     };
-  }, []);
+  }, [index]);
 
   // A page chosen in the index: its tab lands on it, the page follows, then it folds.
   const pick = (anchor: string) => {
@@ -412,6 +472,62 @@ export function BottomBar({
     clearFoldTimer();
     foldTimer.current = window.setTimeout(() => fold(), PICK_FOLD_MS);
   };
+  // Pull the open menu down or to the right: it folds back under the finger (either box takes it).
+  const pull = {
+    onPointerDown: (e: ReactPointerEvent<HTMLElement>) => {
+      swallowClick.current = false;
+      if (!openRef.current || drag.current) return; // one finger drives the menu
+      drag.current = { id: e.pointerId, x: e.clientX, y: e.clientY, d: 0, t: performance.now(), v: 0, on: false };
+    },
+    onPointerMove: (e: ReactPointerEvent<HTMLElement>) => {
+      const g = drag.current;
+      if (!g || g.id !== e.pointerId) return;
+      const d = Math.max(e.clientY - g.y, e.clientX - g.x, 0);
+      if (!g.on) {
+        if (d < 8) return;
+        g.on = true;
+        swallowClick.current = true;
+        open.stop();
+        try {
+          e.currentTarget.setPointerCapture(e.pointerId);
+        } catch {}
+      }
+      const now = performance.now();
+      g.v = ((d - g.d) / Math.max(1, now - g.t)) * 1000;
+      g.d = d;
+      g.t = now;
+      if (index) {
+        // The index folds down first, then back into the square.
+        grow.stop();
+        grow.set(1 - Math.min(1, d / POP_PULL));
+        open.set(1 - Math.min(1, Math.max(0, d - POP_PULL) / 160));
+      } else open.set(1 - Math.min(1, d / 160));
+    },
+    onPointerUp: (e: ReactPointerEvent<HTMLElement>) => {
+      const g = drag.current;
+      if (!g || g.id !== e.pointerId) return;
+      drag.current = null;
+      if (!g.on) return;
+      const v = freshVelocity(g.v, g.t);
+      if (index ? grow.get() < 0.72 || v > 450 : open.get() < 0.72 || v > 450) fold(-v / (index ? POP_PULL : 160));
+      else setOpen(true);
+    },
+    onPointerCancel: (e: ReactPointerEvent<HTMLElement>) => {
+      const g = drag.current;
+      if (!g || g.id !== e.pointerId) return;
+      drag.current = null;
+      // The page took the touch (an upward swipe scrolls): settle open.
+      if (openRef.current) setOpen(true);
+    },
+    onClickCapture: (e: ReactMouseEvent<HTMLElement>) => {
+      if (!swallowClick.current) return;
+      swallowClick.current = false;
+      e.preventDefault();
+      e.stopPropagation();
+    },
+  };
+  const panelY = useTransform(() => -panelLift.get());
+
   const current = picked ?? active;
   const closeIn = useTransform(() => (index ? Math.max(0, grow.get()) : clamp01((open.get() - 0.6) / 0.4)));
   const closeW = useTransform(() => KEY * Math.min(1.1, closeIn.get()));
@@ -434,11 +550,55 @@ export function BottomBar({
             bottom={`calc(var(--frame-b, var(--sab)) + ${INSET}px)`}
             box={SQUARE}
             onScrub={onScrub}
+            drive={abacus}
           />
+        ) : null}
+        {/* The cover over the issue while the menu is open (with an index): taps through it only fold the menu. */}
+        {index && covered ? <motion.div aria-hidden className="u-framed pointer-events-none z-[29] bg-scrim" style={{ opacity: cover }} /> : null}
+        {/* The panel (with an index): out of the square, above it; the square, drawn after, sits over its foot. */}
+        {index && covered ? (
+          <motion.div
+            ref={panel}
+            className="fixed z-30 overflow-hidden bg-ink"
+            style={{
+              right: `max(${INSET}px, calc((100% - ${COLUMN}px) / 2 + ${INSET}px))`,
+              bottom: `calc(var(--frame-b, var(--sab)) + ${INSET}px)`,
+              y: panelY,
+              width: panelW,
+              height: panelH,
+              borderBottomLeftRadius: frame ? panelLeftCorner : 0,
+              borderBottomRightRadius: frame ? panelRightCorner : 0,
+              boxShadow: shadow,
+              touchAction: "pan-y",
+              pointerEvents: hidden ? "none" : "auto",
+            }}
+            {...pull}
+          >
+            {/* The index, at its full size from the start, standing on the strip behind the square: the pop uncovers it. */}
+            <motion.div
+              ref={indexBox}
+              className="absolute right-0 flex flex-col"
+              style={{
+                bottom: OVERLAP,
+                width: span,
+                // Never past the top of the screen, a margin under its safe area.
+                maxHeight: `calc(100lvh - var(--frame-b, var(--sab, 0px)) - var(--sat, 0px) - ${SQUARE + INSET * 3}px)`,
+                opacity: indexOpacity,
+                pointerEvents: shown ? "auto" : "none",
+              }}
+              inert={!shown}
+              onClick={(e) => {
+                const anchor = (e.target as HTMLElement).closest("[data-anchor]")?.getAttribute("data-anchor");
+                if (anchor) pick(anchor);
+              }}
+            >
+              {index({ folio, picked: pickedRow, shown })}
+            </motion.div>
+          </motion.div>
         ) : null}
         <motion.div
           ref={box}
-          data-updatr-chrome={isOpen ? "bottom" : "corner"}
+          data-updatr-chrome={isOpen && !index ? "bottom" : "corner"}
           className="fixed z-30 overflow-hidden"
           style={{
             right: `max(${INSET}px, calc((100% - ${COLUMN}px) / 2 + ${INSET}px))`,
@@ -449,10 +609,12 @@ export function BottomBar({
             width,
             height,
             boxShadow: shadow,
-            background: "color-mix(in srgb, var(--ground) 86%, transparent)",
+            // Opaque as it opens over the panel's foot (with an index), so the panel never shows through it.
+            background: groundMix,
             backdropFilter: "blur(12px)",
             WebkitBackdropFilter: "blur(12px)",
-            touchAction: isOpen ? "pan-y" : "manipulation",
+            // Closed with an index, a slide up off the square is the abacus's, not the page's.
+            touchAction: isOpen ? "pan-y" : index && sections ? "none" : "manipulation",
             transformOrigin: "100% 100%",
             pointerEvents: hidden ? "none" : "auto",
           }}
@@ -467,61 +629,58 @@ export function BottomBar({
             swallowClick.current = false;
             if (!openRef.current) {
               setPressed(true);
+              if (index && sections && !press.current) press.current = { id: e.pointerId, x: e.clientX, y: e.clientY, lifting: false };
               return;
             }
-            if (drag.current) return; // one finger drives the bar
-            drag.current = { id: e.pointerId, x: e.clientX, y: e.clientY, d: 0, t: performance.now(), v: 0, on: false };
+            pull.onPointerDown(e);
           }}
           onPointerMove={(e) => {
-            const g = drag.current;
-            if (!g || g.id !== e.pointerId) return;
-            const d = Math.max(e.clientY - g.y, e.clientX - g.x, 0);
-            if (!g.on) {
-              if (d < 8) return;
-              g.on = true;
-              swallowClick.current = true;
-              open.stop();
-              try {
-                e.currentTarget.setPointerCapture(e.pointerId);
-              } catch {}
+            // Closed: a slide up off the square brings the abacus up, and the same finger drives it.
+            const p = press.current;
+            if (p && p.id === e.pointerId && !openRef.current) {
+              if (!p.lifting) {
+                const up = p.y - e.clientY;
+                if (up < LIFT_PX || Math.abs(e.clientX - p.x) > up) return;
+                if (!abacus.current?.start()) {
+                  press.current = null;
+                  return;
+                }
+                p.lifting = true;
+                swallowClick.current = true;
+                setPressed(false);
+                try {
+                  e.currentTarget.setPointerCapture(e.pointerId);
+                } catch {}
+              }
+              abacus.current?.move(e.clientY);
+              return;
             }
-            const now = performance.now();
-            g.v = ((d - g.d) / Math.max(1, now - g.t)) * 1000;
-            g.d = d;
-            g.t = now;
-            if (index) {
-              // The index folds down into the bar first, then the bar into the square.
-              grow.stop();
-              grow.set(1 - Math.min(1, d / POP_PULL));
-              open.set(1 - Math.min(1, Math.max(0, d - POP_PULL) / 160));
-            } else open.set(1 - Math.min(1, d / 160));
+            pull.onPointerMove(e);
           }}
           onPointerLeave={() => setPressed(false)}
           onPointerUp={(e) => {
             setPressed(false);
-            const g = drag.current;
-            if (!g || g.id !== e.pointerId) return;
-            drag.current = null;
-            if (!g.on) return;
-            const v = freshVelocity(g.v, g.t);
-            if (index ? grow.get() < 0.72 || v > 450 : open.get() < 0.72 || v > 450) fold(-v / (index ? POP_PULL : 160));
-            else setOpen(true);
+            const p = press.current;
+            if (p && p.id === e.pointerId) {
+              press.current = null;
+              if (p.lifting) abacus.current?.end(e.clientY);
+              return;
+            }
+            pull.onPointerUp(e);
           }}
           onPointerCancel={(e) => {
             setPressed(false);
-            const g = drag.current;
-            if (!g || g.id !== e.pointerId) return;
-            drag.current = null;
-            // The page took the touch (an upward swipe scrolls): settle open.
-            if (openRef.current) setOpen(true);
+            const p = press.current;
+            if (p && p.id === e.pointerId) {
+              press.current = null;
+              if (p.lifting) abacus.current?.cancel();
+              return;
+            }
+            pull.onPointerCancel(e);
           }}
-          onClickCapture={(e) => {
-            if (!swallowClick.current) return;
-            swallowClick.current = false;
-            e.preventDefault();
-            e.stopPropagation();
-          }}
+          onClickCapture={pull.onClickCapture}
         >
+
           {/* Hairline frame: where the square ends. */}
           <span aria-hidden className="pointer-events-none absolute inset-0 border border-ink" style={{ borderRadius: "inherit" }} />
           {/* The ink: reading progress, then the bar itself. */}
@@ -550,30 +709,36 @@ export function BottomBar({
             <span className="mono absolute left-[7px] top-[6px] text-[10px] leading-none text-paper">{folio}</span>
           </motion.button>
 
-          {/* Popped face: the index, above the tabs, at its full size from the start: the pop uncovers it. */}
+          {/* With an index, the open square is the close key: its X spins in as the panel pops (the bar's key, without the bar). */}
           {index ? (
-            <motion.div
-              ref={indexBox}
-              className="absolute right-0 flex flex-col"
-              style={{
-                bottom: BAR_H,
-                width: span,
-                // Never past the top of the screen, a margin under its safe area.
-                maxHeight: `calc(100lvh - var(--frame-b, var(--sab, 0px)) - var(--sat, 0px) - ${BAR_H + INSET * 3}px)`,
-                opacity: indexOpacity,
-                pointerEvents: shown ? "auto" : "none",
+            <motion.button
+              type="button"
+              aria-label="Close"
+              inert={!isOpen}
+              whileTap={{ scale: 0.92 }}
+              transition={springs.snappy}
+              onClick={() => {
+                haptic.select();
+                fold();
               }}
-              inert={!shown}
-              onClick={(e) => {
-                const anchor = (e.target as HTMLElement).closest("[data-anchor]")?.getAttribute("data-anchor");
-                if (anchor) pick(anchor);
-              }}
+              className="absolute inset-0 flex items-center justify-center text-ink"
+              style={{ pointerEvents: isOpen ? "auto" : "none", WebkitTapHighlightColor: "transparent" }}
             >
-              {index({ folio, picked: pickedRow, shown })}
-            </motion.div>
+              <motion.svg
+                width={X_SIZE}
+                height={X_SIZE}
+                viewBox="0 0 16 16"
+                aria-hidden
+                className="block flex-none"
+                style={{ scale: closeIn, rotate: closeSpin, opacity: closeShown }}
+              >
+                <path d={X_CUT} fill="none" stroke="currentColor" strokeWidth={ARROW_WEIGHT} strokeLinecap="square" />
+              </motion.svg>
+            </motion.button>
           ) : null}
 
-          {/* Open face: the issue's sections. */}
+          {/* Open face (without an index): the issue's sections. */}
+          {index ? null : (
           <motion.div
             className="absolute inset-x-0 bottom-0 text-paper"
             style={{ height: BAR_H, opacity: tabsOpacity, y: tabsY, pointerEvents: ready ? "auto" : "none" }}
@@ -672,6 +837,7 @@ export function BottomBar({
               </motion.button>
             </motion.div>
           </motion.div>
+          )}
         </motion.div>
     </nav>
   );

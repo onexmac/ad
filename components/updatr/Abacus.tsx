@@ -1,10 +1,23 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
 import { haptic } from "@/lib/histok/haptic";
 import { contentY, scrollTarget, scrollTop, viewHeight } from "@/lib/updatr/scroller";
 
 export type Section = { anchor: string; label: string; folio: string };
+
+/**
+ * The abacus driven by a finger that started on the box (BottomBar): `start`
+ * brings it up, `move` and `end` follow that finger, `cancel` lets it go.
+ */
+export type AbacusDrive = {
+  start: () => boolean;
+  move: (clientY: number) => void;
+  end: (clientY: number) => void;
+  cancel: () => void;
+};
+/** The finger, turning back down this far on the rod, takes it from there. */
+const TURN_PX = 6;
 
 /** A bead: a square, the sheet's two units. */
 const BEAD = 8;
@@ -37,6 +50,15 @@ const LINGER_MS = 1400;
  * and the line stays while the finger is on it. Then it folds back into the
  * box a moment after the scroll stops.
  *
+ * It also rises from the box itself (Marcos, 8 Dec: "While closed, sliding
+ * up in the menu box should bring the slider (and be able to interact in the
+ * same motion)"): a finger that slides up off the closed box brings the line
+ * up and goes on driving it (`drive`, filled for the box). Coming up from
+ * below, it passes the sections after the one in view without moving the
+ * issue; it takes the line once it reaches the lit bead, or turns back down
+ * on the line, and from there it is the slide above. Let go on the line, and
+ * the issue is at the bead under the finger; back on the box, nothing moved.
+ *
  * `right` and `bottom`: the box's place, so the line rises from its middle.
  */
 export function Abacus({
@@ -46,6 +68,7 @@ export function Abacus({
   bottom,
   box,
   onScrub,
+  drive: driveRef,
 }: {
   sections: Section[];
   hidden: boolean;
@@ -55,6 +78,8 @@ export function Abacus({
   box: number;
   /** Take the issue to a section at once while the finger slides (null: the finger is off). */
   onScrub: (anchor: string | null) => void;
+  /** Filled here: the line driven by a finger that started on the box. */
+  drive?: RefObject<AbacusDrive | null>;
 }) {
   const n = sections.length;
   const beads = useRef<(HTMLSpanElement | null)[]>([]);
@@ -68,6 +93,9 @@ export function Abacus({
   const centre = useRef(0);
   const target = useRef(0);
   const raf = useRef(0);
+  const root = useRef<HTMLDivElement>(null);
+  // A finger from the box: on (it holds the line up), engaged (it moves the issue), its highest point.
+  const lift = useRef<{ engaged: boolean; top: number } | null>(null);
   const length = n * BEAD + Math.max(0, n - 1) * GAP_MIN + SPARE;
 
   /** Each section's first page, from the issue's top. */
@@ -131,7 +159,7 @@ export function Abacus({
   const hideLater = () => {
     window.clearTimeout(linger.current);
     linger.current = window.setTimeout(() => {
-      if (!scrub.current) setShown(false);
+      if (!scrub.current && !lift.current) setShown(false);
     }, LINGER_MS);
   };
 
@@ -185,9 +213,66 @@ export function Abacus({
     wake();
   };
 
+  // The finger from the box (above): the line follows it the way it follows a finger on itself.
+  useEffect(() => {
+    if (!driveRef) return;
+    const rect = () => root.current?.getBoundingClientRect() ?? null;
+    const release = () => {
+      lift.current = null;
+      if (scrub.current) {
+        scrub.current = null;
+        onScrub(null);
+      }
+      hideLater();
+    };
+    driveRef.current = {
+      start: () => {
+        if (hidden || n < 2) return false;
+        window.clearTimeout(linger.current);
+        measure();
+        follow();
+        lift.current = { engaged: false, top: Infinity };
+        setShown(true);
+        haptic.select();
+        return true;
+      },
+      move: (y) => {
+        const l = lift.current;
+        const r = rect();
+        if (!l || !r) return;
+        const onRod = y <= r.bottom;
+        if (!l.engaged) {
+          // It takes the line at the lit bead, or turning back down on it.
+          const i = onRod ? under(y, r.top) : n;
+          if (onRod && (i <= hereRef.current || y - l.top >= TURN_PX)) {
+            l.engaged = true;
+            scrub.current = { id: -1, at: -1 };
+          }
+        }
+        l.top = Math.min(l.top, y);
+        if (l.engaged) go(under(y, r.top));
+      },
+      end: (y) => {
+        const l = lift.current;
+        const r = rect();
+        if (l && r && y <= r.bottom) {
+          if (!scrub.current) scrub.current = { id: -1, at: -1 };
+          go(under(y, r.top));
+        }
+        release();
+      },
+      cancel: release,
+    };
+    return () => {
+      driveRef.current = null;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [driveRef, hidden, n, sections]);
+
   const on = shown && !hidden && n > 1;
   return (
     <div
+      ref={root}
       aria-hidden
       className={`abacus ${on ? "abacus-on" : ""}`}
       style={{ right: `calc(${right} + ${box / 2}px - var(--abacus-hit) / 2)`, bottom: `calc(${bottom} + ${box}px + var(--abacus-lift))`, height: length, "--abacus-n": n } as React.CSSProperties}

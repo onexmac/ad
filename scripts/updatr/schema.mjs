@@ -124,6 +124,8 @@ export const Stored = z.object({
   reel: z.boolean().optional(),
   /** Random's: from any top source, on the topics the reader sees most (lib/updatr/mix.ts), not only from the reader's sources. */
   random: z.boolean().optional(),
+  /** When the 1 pm refresh rotated it out of the live issue (the reader had seen it); the 7 pm full edition brings it back (edition.mjs). */
+  away: z.string().optional(),
 });
 
 /** The cover's clip (scripts/updatr/cover.mjs) and the entry it is of. */
@@ -150,6 +152,8 @@ export const Edition = z.object({
   suggestions: z.array(Stored),
   next: z.array(StoredNext).optional(),
   cover: StoredCover.optional(),
+  /** Which of the day's editions the file is now (edition.mjs, EDITIONS): the 7 pm full one is what the archive keeps. */
+  run: z.enum(["morning", "refresh", "full"]).optional(),
 });
 
 const slug = (s) =>
