@@ -19,7 +19,9 @@
  * The followed games' own channels are read too (franchises.json, `youtube`:
  * The First Descendant, THE FINALS, Call of Duty, Zenless Zone Zero): what
  * they post is their game's, a trailer or not, less their streams, esports
- * and guides (CHATTER), from a smaller bar. Their Shorts, and an outlet's
+ * and guides (CHATTER), from a smaller bar. A game's channel the reader named
+ * without following the game (channels.json, `game`: "radar"; Marathon's)
+ * is read the same way, its uploads on the radar. Their Shorts, and an outlet's
  * that names a followed game, are the week's Shorts (channelShorts). A
  * reveal (an outfit, a set, a skin, a collab, a new character's demo) is
  * kind skin, collab or character, so the issue shows it in the Wardrobe
@@ -402,7 +404,7 @@ export async function channelTrailers({ date, days, kept = [], stories = [], rea
     const views = Math.max(...real.map((m) => m.views));
     const channels = new Set(real.map((m) => m.channel)).size;
     // A followed game's own trailer counts as one on several channels: the reader follows it.
-    const weight = views >= BIG ? 3 : channels > 1 || real.some((m) => m.game) ? 2 : 1;
+    const weight = views >= BIG ? 3 : channels > 1 || real.some((m) => m.game && m.game !== "radar") ? 2 : 1;
     if (mine.length) {
       // In the week already: its upload stays; who else has it may have grown.
       const { kept: was, channel, by } = mine[0];
