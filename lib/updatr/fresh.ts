@@ -19,12 +19,8 @@ export { editionNewer, stampOf, versionNewer, type Stamp } from "./stamp";
 /** What is newer on the server: a version (a push), an edition, or both. `key` names it, for once-only. */
 export type Fresh = { version?: string; edition?: Stamp; key: string };
 
-/**
- * `called`: the reader asked for the call from the menu's key, so it darkens
- * quickly. `seen`: the call has come and gone for this news, so the cover's
- * mark is the reload (components/updatr/TurnMark.tsx).
- */
-type State = { fresh: Fresh | null; dismissed: boolean; called?: boolean; seen?: boolean };
+/** `called`: the reader asked for the call from the menu's key, so it darkens quickly. */
+type State = { fresh: Fresh | null; dismissed: boolean; called?: boolean };
 let state: State = { fresh: null, dismissed: false };
 const listeners = new Set<() => void>();
 const emit = (next: State) => {
@@ -55,14 +51,13 @@ const store = {
 /** Heard: something newer is out. Dismissed once, the same news only turns the square red. */
 export function setFresh(f: Fresh) {
   if (state.fresh?.key === f.key) return;
-  const dismissed = store.get(DISMISSED) === f.key;
-  emit({ fresh: f, dismissed, seen: dismissed });
+  emit({ fresh: f, dismissed: store.get(DISMISSED) === f.key });
 }
 
 /** The call was dismissed (its line, or a swipe): the square stays red with the arrow until the reader updates. */
 export function dismissFresh() {
   if (state.fresh) store.set(DISMISSED, state.fresh.key);
-  emit({ ...state, dismissed: true, called: false, seen: true });
+  emit({ ...state, dismissed: true, called: false });
 }
 
 /**

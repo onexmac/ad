@@ -44,6 +44,7 @@ Asked by Marcos, 8 Dec 12:35: "In what folder you have s2? Can you have everythi
   `.github/workflows`, Vercel reads its crons only from `vercel.json`.
 - Kept fresh by `node scripts/s2engine/mirror.mjs` after any change to s2; `--check` says if it's stale.
 - Sheet 02 links to the folder on GitHub, under the import matrix.
+- Shipped in one push with Updatr 2.6.2 to 2.7.7. ([#463](https://github.com/onexmac/ad/pull/463))
 
 ## 0.1.6 · 2026-12-08 11:50
 

@@ -9,9 +9,10 @@ import { MARK_BOX, MARK_CORE, MARK_FIT } from "./Mark";
 /*
  * The cover's mark (Marcos, 8 Dec: "when there a new edition let's spin the
  * black arrow on the cover icon (box stays in place) and morph into the reload
- * double chevron"). While a newer Updatr is out and its call has come and
- * gone (lib/updatr/fresh.ts, `seen`), the arrow turns once, clockwise, on its
- * red square, and as it turns it becomes the reload of the update key by the
+ * double chevron"; then: "Make the icon flip to reload mode as soon as a new
+ * edition is detected"). As soon as a newer Updatr is heard of
+ * (lib/updatr/fresh.ts), the arrow turns once, clockwise, on its red square,
+ * and as it turns it becomes the reload of the update key by the
  * menu's X (lib/updatr/arrows.ts, TURN): its head's corner opens into the top
  * arc, its shaft bends into the bottom one, and the two solid heads grow out of
  * the arcs' ends. The square stays where it is. It is one drawing changing,
@@ -93,8 +94,7 @@ function shapeAt(t: number) {
 
 /** The cover's mark: the arrow, or, while a newer Updatr is out, the reload it turns into. */
 export function TurnMark({ className = "block h-full w-full" }: { className?: string }) {
-  const { fresh, seen } = useFresh();
-  const on = !!fresh && !!seen;
+  const on = !!useFresh().fresh;
   const [start] = useState(() => (on ? 1 : 0));
   const t = useMotionValue(start);
   const strokes = useTransform(t, (v) => shapeAt(v).strokes);
