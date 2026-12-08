@@ -10,8 +10,10 @@
  *             feeds' own lines
  *
  * Watched's picks are the issue's items; Sources' its suggestions; Random's
- * its random. The posters (next) and the pictures of older stories are the
- * weekly audit's (scripts/updatr/generate.mjs): s2 leaves them as they are.
+ * its random. The posters (next) are the weekly audit's
+ * (scripts/updatr/generate.mjs) and s2's dates (dates.mjs, run by the
+ * edition once the week's stories are merged); the pictures of older stories
+ * are the audit's.
  */
 import fs from "node:fs";
 import { pageText, readAll } from "./feeds.mjs";

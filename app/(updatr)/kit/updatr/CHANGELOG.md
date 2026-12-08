@@ -33,6 +33,39 @@ Still open:
 
 - **The cover's icon.** Marcos, 7 Dec 07:54, on the cover: "I have no idea what are you making bigger l. But this is what I mean." 1.6.7 made the red mark bigger; which icon he means is not yet named (his note sits on the cover's clip, which covers the whole page).
 
+## 1.9.8 · 2026-12-07 20:47
+
+**Claude:** The posters learned to read a calendar. When a new season or version turns up, s2 pencils in its date; when the news won't say, a small Sonnet goes and asks around (three searches, tops).
+
+Asked by Marcos, 7 Dec 20:29: "Why there aren't any dates in the watch posters? If you cannot set a date via s2 (i hope you can). Run a small sonnet query to find it (this goes only when a new version, update, season, release date gets picked up by s2)."
+
+- Why there were none: only the Monday audit wrote the posters, and its research came back with every next season to be announced; s2 left them alone.
+- Now, when a story of the issue's own on a followed game's new version, update, season or release date is new to that game's poster (`scripts/updatr/s2/dates.mjs`): if its title names what it is ("Season 2", "Version 3.5", "Update 12.6.0") and its date is ahead, that is the poster, dated, and no model is asked.
+- Else one small query: Sonnet, three web searches at most, asked only for that game's next season or update and the day it starts, the studio's and publisher's pages first, and never a guessed date. Held against the month's cap first and charged to the ledger after, as the writer is: a few cents each.
+- A story asks once: the poster keeps the id of the last story it was told of (`asked`), through the audit's posters too. The audit's dated posters stand; its undated ones give way.
+- The first run after this push asks for this week's three: Call of Duty (Season 1 Reloaded), The Finals (12.6.0) and Zenless Zone Zero (3.4). The First Descendant and Stellar Blade wait for a story of their own.
+- Shipped in one push with 1.9.4 and 1.9.5. (PR)
+
+## 1.9.5 · 2026-12-07 20:47
+
+**Claude:** Dress code enforced: collabs, skins and new characters now check in at the wardrobe.
+
+Asked by Marcos, 7 Dec 20:29: "New collabs, new skins, new characters go into wardrobe."
+
+- s2's rules tag more of them by their titles (`data/updatr/s2.json`, kinds): "teams up with" is a collab; bundles and emotes are skins; S-Rank agents, playable characters, new specialists and fighters, and character reveals and trailers are characters.
+- The writer is told the same, so a version whose news is its new agents is filed as characters.
+- The wardrobe page that takes every one of them (and the issue without its Spotlight) is in eva01 until it ships.
+- Shipped in one push with 1.9.4 and 1.9.8. (PR)
+
+## 1.9.4 · 2026-12-07 20:47
+
+**Claude:** Found the colour knob behind the server. The cover's clip plays in colour now.
+
+Asked by Marcos, 7 Dec 20:29: "There, let's put color on the cover video."
+
+- `scripts/updatr/cover.mjs` keeps the trailer's own colour (the server turned it grey); this week's clip and its still are made again, in colour.
+- Shipped in one push with 1.9.5 and 1.9.8. (PR)
+
 ## 1.9.3 · 2026-12-07 09:35
 
 **Claude:** Movie night patch: the studios' own trailers now share the Trailers pages, the ones you're waiting for first.

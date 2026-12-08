@@ -57,10 +57,10 @@
     "pictured": { "points": 1 }
   },
   "kinds": {
-    "about": "A story's kind from its title, the first that matches; else a game.",
-    "collab": "(?i)\\bcollab|\\bcrossover\\b|\\bx [A-Z]",
-    "skin": "(?i)\\bskins?\\b|\\boutfits?\\b|\\bcosmetics?\\b|\\bcostumes?\\b|\\bbundle\\b",
-    "character": "(?i)\\bnew (agent|character|descendant|operator|hero)s?\\b|\\bagents?\\b.*\\b(revealed|joins|arrives)|\\b(joins|arrives in)\\b"
+    "about": "A story's kind from its title, the first that matches; else a game. New collabs, skins and characters go to the wardrobe (Marcos, 8 Dec).",
+    "collab": "(?i)\\bcollab|\\bcrossover\\b|\\bteams? up with\\b|\\bx [A-Z]",
+    "skin": "(?i)\\bskins?\\b|\\boutfits?\\b|\\bcosmetics?\\b|\\bcostumes?\\b|\\bbundles?\\b|\\bemotes?\\b",
+    "character": "(?i)\\bnew (playable )?(agent|character|descendant|operator|hero|specialist|fighter)s?\\b|\\bS-Rank\\b|\\bplayable characters?\\b|\\bcharacter (reveal|trailer|teaser|demo)\\b|\\bagents?\\b.*\\b(revealed|joins|arrives)|\\b(joins|arrives in)\\b"
   },
   "screen": {
     "about": "Film and TV trailers (Marcos, 7 Dec: 'I would be happy to see a trailer of a movie I like in there'), from the studios' and streamers' own YouTube channels, shown with the week's trailers. A trailer is taken when it names one in `watching` or one the reader liked or follows in the app, or when it is big (`bar` views) and its title or description matches `like`; never one they turned down. perWeek: the most a week shows; perRun: the most a run adds.",
