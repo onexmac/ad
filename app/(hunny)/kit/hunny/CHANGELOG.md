@@ -51,6 +51,20 @@ Open: from Marcos's notes on Bees of 5 Dec, still to be drawn: Mica smaller on t
 
 The Book of Hunny's text is copied here from `onexmac/magi` (`books_of_hunny/hunny.md` and `miel.md`), with Marcos's yes (3 Dec). `magi` stays the source: when the book changes there, copy it again, leaving out the author's working note.
 
+## 3.0.6 · 2026-12-08 22:12
+
+**Claude:** Coming back to Hunny, you're greeted by Sanders on the felt while the shelf gets ready behind him. The books are simply there when he leaves.
+
+- Marcos, 9 Dec: "Let's use it as well as starup screen when there's a state cached (like our other apps)", and "We try to avoid doing the magical reveal if we can get the images before that. If it's going to take too long, then we pop the ui, and do the magical reveal of the coverrs".
+- A reader who has been here before starts behind the veil. It lifts once the books in view are in their own cloth and done arriving; past 3.5 s it lifts anyway and the books arrive as always.
+
+## 3.0.5 · 2026-12-08 22:12
+
+**Claude:** Tap the gold key and the shelf sinks into its felt: Sanders in gold, a thin line filling under him as the new Hunny comes down. He stays put through the reload and bows out first.
+
+- Marcos, 9 Dec: "let's roll the icon as the screen fades into the felp background with a golden sanders and the line progress bar of the books below him as the new version loads then fade sanders a bit sooner than the felp cover", then "why sanders fade into black and goes back on?", then "Dude, push it to magi0s".
+- The key rolls; the veil comes over the shelf, its line filling as the stored drawings are cleared and the new version fetched. Before the reload the veil is kept as it stands (Sanders already in gold as a picture), and the new page lays it on its first frame (veil0.ts), so he never leaves the screen. It lifts Sanders and his line first, the felt a moment after.
+
 ## 3.0.3 · 2026-12-08 22:05
 
 **Claude:** Grandpa's collage trades its bronze for old gold, at full strength now, still sunk into the ivory cloth.

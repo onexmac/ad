@@ -1,0 +1,6 @@
+// The veil's first frame (reader.ts, "the veil"). A new Hunny is loaded by reloading the page, and a page paints
+// before its script has made anything: this runs first in the body and lays the veil as it was left (its frame,
+// Sanders in gold as a finished picture, the full line), so the screen goes on showing it across the reload instead
+// of going black and drawing Sanders again (Marcos, 9 Dec: "why sanders fade into black and goes back on?").
+// The reader takes it over and removes it. Kept as plain text so the site's layout and the artifact share it.
+export const VEIL0 = `(function(){try{var v=JSON.parse(sessionStorage.getItem("hunny:veil")||"null");if(!v||!v.f)return;var d=document.createElement("div");d.id="hb-veil0";d.style.cssText="position:fixed;inset:0;z-index:2147483647;background:#000;pointer-events:none";var a=function(t,r,c){var e=document.createElement(t);e.style.cssText="position:absolute;left:"+r[0]+"px;top:"+r[1]+"px;width:"+r[2]+"px;height:"+r[3]+"px;"+c;d.appendChild(e);return e};a("div",v.f,"border-radius:"+v.r+";background:"+v.bg);if(v.s)a("img",v.k,"").src=v.s;a("i",v.b,"border-radius:1px;background:"+v.gold);document.body.appendChild(d)}catch(e){}})();`;
