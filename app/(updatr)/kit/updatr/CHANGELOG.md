@@ -46,7 +46,7 @@ The bugs Marcos reported come first in the version that fixed them: his words, t
 
 Still open: 2.5.9's clock waits for its GitHub token in the Vercel project (`UPDATR_GITHUB_TOKEN`); until then the editions come when GitHub's schedule sends them, late or not at all (8 Dec: the 1 pm and 7 pm runs never started).
 
-## 3.2.8 · 2026-12-09 17:18
+## 3.2.8 · 2026-12-09 17:31
 
 **Claude:** Last week's news gets a second chance, if it has something new to say. Sunday still can't sneak into Monday.
 
