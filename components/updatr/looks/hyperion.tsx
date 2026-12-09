@@ -165,7 +165,7 @@ function Mast() {
 /**
  * The cover's picture, faded out as the page is pulled down to the calendar
  * of past editions and in as it comes back, on the same motion (coverOut,
- * driven in MagazineScreen.tsx). Never taken away at once (Marcos, 9 Dec:
+ * driven in MagazineScreen.tsx). Never taken away at once (Marcos, 8 Dec:
  * "Let's remove the glitch effect on the cover, just be careful not to
  * instant remove the cover, fade it out, going up, down or coming back").
  * The picture's own box, never a copy over it.
@@ -1740,7 +1740,7 @@ export function hyperionPages(ctx: Ctx): Spec[] {
   }
 
   // Film & TV: the week's film and TV trailers, where the dates were (Marcos,
-  // 9 Dec: "Can we remove the dates section and have a trailers section
+  // 8 Dec: "Can we remove the dates section and have a trailers section
   // (movies and tv shows)"), as the games' playlists are: up to five a page,
   // shared evenly. The dates stay on the Watching posters.
   const films = issue.screen;

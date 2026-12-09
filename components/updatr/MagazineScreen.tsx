@@ -492,7 +492,7 @@ export function MagazineScreen({
   const topPull = useEdgePull({
     edge: "top",
     enabled: free,
-    // Lighter than the bottom's (Marcos, 9 Dec: "Still too much friction"):
+    // Lighter than the bottom's (Marcos, 8 Dec: "Still too much friction"):
     // most of the finger at first, still short of a plain scroll.
     give: TOP_GIVE,
     onCommit: () => {
@@ -508,7 +508,7 @@ export function MagazineScreen({
   const fadeFrom = useMotionValue(0);
   // The cover's picture fades out with the pull down and the calendar's
   // sheet dropping, as one motion, and back in as the sheet leaves, up or by
-  // a swipe (coverOut, hyperion's CoverFade; Marcos, 9 Dec: "Let's remove the
+  // a swipe (coverOut, hyperion's CoverFade; Marcos, 8 Dec: "Let's remove the
   // glitch effect on the cover, just be careful not to instant remove the
   // cover, fade it out, going up, down or coming back"). The pull fades it a
   // little (PULL_FADE by the commit), so letting go short brings it back.
@@ -544,7 +544,7 @@ export function MagazineScreen({
     calShown.set(0);
     if (coverOut.get() > 0) void animate(coverOut, 0, { duration: 0.25, ease: [0.4, 0, 0.2, 1] });
   }, [calendar, calShown]);
-  // Nothing goes back up (Marcos, 9 Dec: "it should all come down (slower
+  // Nothing goes back up (Marcos, 8 Dec: "it should all come down (slower
   // than a standard scroll down, but down, don't hold anything up)"): past the
   // commit the pull doesn't spring back, the whole page, cover, title and
   // mark, goes on down from where the finger left it as the calendar drops,
@@ -565,7 +565,7 @@ export function MagazineScreen({
   // frame mustn't snap: it would scroll the page back toward the cover by
   // part of what it moved, the title's shrink and the mark's peek, which read
   // the scroll, would jump with it, and the snap back on the way home was the
-  // cover overshooting its place (Marcos, 9 Dec: "when we go back the cover
+  // cover overshooting its place (Marcos, 8 Dec: "when we go back the cover
   // jerks and overshoots itself and then goes into place"). Back on at rest.
   useEffect(() => {
     const set = (v: number) => {

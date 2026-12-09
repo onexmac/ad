@@ -57,7 +57,7 @@ export type Issue = {
   shorts: Item[];
   /**
    * Film and TV trailers (scripts/updatr/s2/screen.mjs), on pages of their
-   * own, where the dates were (Marcos, 9 Dec: "remove the dates section and
+   * own, where the dates were (Marcos, 8 Dec: "remove the dates section and
    * have a trailers section (movies and tv shows)"). Never among the games'.
    */
   screen: Item[];
