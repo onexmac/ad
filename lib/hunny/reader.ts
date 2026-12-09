@@ -38,7 +38,9 @@ import { GRAIN, grainTile } from "./grain";
 // `replay`: a lab's own start (eva01, eva02): a tap on the shelf away from any book lets the books on screen arrive
 // again. `slow`: eva01's bench: as they do, the network is acted out as a slow one, so an arrival is seen held while
 // a book's inside comes in (`inside`)
-export type HunnyData = { shelf: ShelfBook[]; base: string; fonts?: string; keep?: boolean; version?: string; changelog?: string; logUrl?: string; paceUrl?: string; bench?: boolean; start?: string; replay?: boolean; slow?: boolean; place?: Record<string, { u: string; i: number }>; packs?: Record<string, [string, number, number]> };
+// `fresh`: eva01 keeps nothing on the device, and every visit opens as a new reader's would (Marcos, 8 Dec: "eva01
+// should not have cache memory, always open as default view")
+export type HunnyData = { shelf: ShelfBook[]; base: string; fonts?: string; keep?: boolean; version?: string; changelog?: string; logUrl?: string; paceUrl?: string; bench?: boolean; start?: string; replay?: boolean; slow?: boolean; fresh?: boolean; place?: Record<string, { u: string; i: number }>; packs?: Record<string, [string, number, number]> };
 
 type FaceId = "news" | "garamond" | "literata" | "inter";
 type ThemeId = "paper" | "hunny" | "wood" | "night";
@@ -192,8 +194,9 @@ function deviceLang(): Lang {
   return "en";
 }
 
-function loadStore(): Store {
+function loadStore(fresh = false): Store {
   const def: Store = { v: 3, s: { size: 19, face: "news", lead: 1, theme: "paper", mode: "pages", pop: true }, pos: {}, marks: [], highs: [] };
+  if (fresh) return def;
   try {
     const raw = localStorage.getItem(KEY);
     if (!raw) return def;
@@ -343,7 +346,7 @@ function switcher(on: boolean, label: string, change: (on: boolean) => void, cls
 // ---------- the reader ----------
 
 export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
-  const store = loadStore();
+  const store = loadStore(!!data.fresh);
   if (data.packs) usePacks(data.packs); // an artifact's drawings come packed (pictures.ts, "packed")
   // a lab's own start (eva01, eva02): a book with no place yet, or one still at its front, lies open where the thing
   // being checked shows, so its first opening passes its pages (Marcos, 5 Dec: "You didn't do the multiple page flip
@@ -356,6 +359,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   const save = () => {
     clearTimeout(saveT);
     saveT = window.setTimeout(() => {
+      if (data.fresh) return;
       try {
         localStorage.setItem(KEY, JSON.stringify(store));
       } catch {}
