@@ -472,12 +472,12 @@ async function main() {
   if (channels) {
     try {
       // The feeds now, over what the collector kept of them (s2/collect.mjs).
-      // The Trailers pages show TRAILERS at most (lib/updatr/issue.ts): the
-      // screen's take their places first, and the channels share the rest in
-      // their turns (channelTrailers), not the newest first.
+      // The Trailers pages show TRAILERS at most (lib/updatr/issue.ts), the
+      // channels' in their turns (channelTrailers), not the newest first. The
+      // screen's have pages of their own (Film & TV) and take none of them.
       const uploads = await readUploads({ stored: s2?.uploads ?? [] });
       read = uploads;
-      reels = await channelTrailers({ date, days, kept, stories: [...shown, ...screen], uploads, limit: Math.max(0, most.trailers - screen.length) });
+      reels = await channelTrailers({ date, days, kept, stories: [...shown, ...screen], uploads, limit: most.trailers });
       shorts = await channelShorts({ date, days, kept: keptShorts, taken: [...shown, ...screen, ...reels], uploads, limit: most.shorts, reveals: most.reveals });
     } catch (err) {
       console.warn(`channels: skipped (${err instanceof Error ? err.message : err})`);
@@ -485,7 +485,7 @@ async function main() {
   }
   // A film's trailer a games channel also carries is the screen's, shown once.
   reels = reels.filter((g) => !screen.some((f) => f.video?.id === g.video?.id || sameFilm(f.title, g.title)));
-  reels = [...screen, ...reels.slice(0, Math.max(0, most.trailers - screen.length))].sort((a, b) => (b.date ?? "").localeCompare(a.date ?? "") || a.id.localeCompare(b.id));
+  reels = [...screen, ...reels.slice(0, most.trailers)].sort((a, b) => (b.date ?? "").localeCompare(a.date ?? "") || a.id.localeCompare(b.id));
   // One thing, once (lib/updatr/tells.mjs): a trailer or Short a story of the
   // issue tells is that story's (its video, when it has none), not a plate of
   // its own. Stories never go, so `told` keeps its length. Next run, the story

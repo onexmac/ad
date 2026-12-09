@@ -1481,8 +1481,8 @@ export function MagazineScreen({
 
   // A look with pages of its own brings them; every look ends on the same three.
   const custom = look === "hyperion" ? hyperionPages(ctx) : look === "spine" ? spinePages(ctx) : null;
-  // What a channel's video is counted among: in hyperion, the pages it is on (the playlists, the Shorts, the wardrobe for a reveal).
-  const playlistOf = (item: Item) => (look === "hyperion" ? ([issue.shorts, issue.wardrobe, issue.reels].find((l) => l.some((i) => i.id === item.id)) ?? issue.reels) : issue.trailers);
+  // What a channel's video is counted among: in hyperion, the pages it is on (the playlists, the Shorts, the wardrobe for a reveal, Film & TV).
+  const playlistOf = (item: Item) => (look === "hyperion" ? ([issue.shorts, issue.wardrobe, issue.reels, issue.screen].find((l) => l.some((i) => i.id === item.id)) ?? issue.reels) : issue.trailers);
   const pages = [...(custom ?? specs), ...tail];
   const folioOf: Record<string, string> = Object.fromEntries(pages.map((s, i) => [s.id, pad(i + 1)]));
   const classicContents = [
