@@ -24,7 +24,7 @@ import { paintPage, picturesReady, preloadPictures, warmPictures } from "./snap"
 import { covers } from "./cover";
 import type { Flight, Shelf3D } from "./book3d";
 import { BASE_MS, Faces, planOf, shown as sheetShown, type Master, type Plan } from "./sheets";
-import { ahead, hold, inHand, keepOnDevice, onlyDecoded, onlyOnDevice, text, usePacks, wipeDevice } from "./pictures";
+import { ahead, hold, inHand, keepOnDevice, onlyDecoded, onlyOnDevice, picture, text, usePacks, wipeDevice } from "./pictures";
 import { GRAIN, grainTile } from "./grain";
 
 /** `shelf`: the catalogue, the books' list and where each edition's two parts are fetched from (parts.ts); the page
@@ -509,10 +509,12 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   // under him filling as it loads; it lifts, Sanders and his line first, the felt a moment after (Marcos, 9 Dec: "fade
   // sanders a bit sooner than the felp cover"; "as well as starup screen when there's a state cached").
   const VEIL = "hunny:veil";
-  function veil(full: boolean) {
+  /** `s`: Sanders already in gold, as a picture (one brought across a reload, below), shown as it is */
+  function veil(full: boolean, s?: string) {
     const v = h("div", "hb-veil");
     v.dataset.foil = "gold";
-    v.innerHTML = `<span class="hb-veil-s"><span class="ink" data-src="${addr("hunny/cover")}"></span></span><i class="hb-veil-bar"><i></i></i>`;
+    const sanders = s ? `<img class="hb-veil-img" alt="" src="${s}">` : `<span class="ink" data-src="${addr("hunny/cover")}"></span>`;
+    v.innerHTML = `<span class="hb-veil-s">${sanders}</span><i class="hb-veil-bar"><i></i></i>`;
     if (full) v.classList.add("on", "full");
     frame.appendChild(v);
     drawInks(v);
@@ -522,19 +524,73 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     v.classList.add("off");
     window.setTimeout(() => v.remove(), 1100);
   };
+  /** The veil as it is, to be laid again on the reloaded page's first frame (veil0.ts): where its frame, Sanders and
+   *  his line are, and Sanders in gold as a finished picture, made here from the drawing in hand. */
+  async function carry(v: HTMLElement) {
+    const at = (el: Element) => {
+      const r = el.getBoundingClientRect();
+      return [r.left, r.top, r.width, r.height].map((x) => Math.round(x * 10) / 10);
+    };
+    const sp = v.querySelector(".hb-veil-s")!;
+    const st = getComputedStyle(v);
+    const out = { f: at(v), r: st.borderRadius || "0", bg: st.backgroundColor, k: at(sp), b: at(v.querySelector(".hb-veil-bar")!), gold: st.getPropertyValue("--foil").trim(), s: "" };
+    try {
+      const im = await Promise.race([picture(addr("hunny/cover")), new Promise<null>((r) => setTimeout(() => r(null), 800))]);
+      if (im) {
+        const k = 2;
+        const [, , w, hh] = out.k;
+        const c = document.createElement("canvas");
+        c.width = Math.round(w * k);
+        c.height = Math.round(hh * k);
+        const x = c.getContext("2d")!;
+        const sc = Math.min(c.width / im.naturalWidth, c.height / im.naturalHeight);
+        x.drawImage(im, (c.width - im.naturalWidth * sc) / 2, (c.height - im.naturalHeight * sc) / 2, im.naturalWidth * sc, im.naturalHeight * sc);
+        // the gold as the stylesheet lays it on him (hunny.css, .hb-veil-s .ink: 160deg, hi, foil 45%, lo 70%, hi)
+        const a = (160 * Math.PI) / 180;
+        const dx = Math.sin(a);
+        const dy = -Math.cos(a);
+        const L = Math.abs(c.width * dx) + Math.abs(c.height * dy);
+        const g = x.createLinearGradient(c.width / 2 - (dx * L) / 2, c.height / 2 - (dy * L) / 2, c.width / 2 + (dx * L) / 2, c.height / 2 + (dy * L) / 2);
+        const hi = st.getPropertyValue("--foil-hi").trim();
+        g.addColorStop(0, hi);
+        g.addColorStop(0.45, out.gold);
+        g.addColorStop(0.7, st.getPropertyValue("--foil-lo").trim());
+        g.addColorStop(1, hi);
+        x.globalCompositeOperation = "source-in";
+        x.fillStyle = g;
+        x.fillRect(0, 0, c.width, c.height);
+        out.s = c.toDataURL("image/png");
+      }
+    } catch {
+      // without him, the frame and the line still carry over
+    }
+    try {
+      sessionStorage.setItem(VEIL, JSON.stringify(out));
+    } catch {
+      try {
+        sessionStorage.setItem(VEIL, JSON.stringify({ ...out, s: "" }));
+      } catch {}
+    }
+  }
   {
     let back = false;
+    let s: string | undefined;
     try {
-      back = !!sessionStorage.getItem(VEIL);
+      const raw = sessionStorage.getItem(VEIL);
+      back = !!raw;
+      if (raw) s = (JSON.parse(raw) as { s?: string }).s || undefined;
       sessionStorage.removeItem(VEIL);
     } catch {
       // no session storage in this frame
     }
     if (back || cached) {
-      const v = veil(true);
+      const v = veil(true, s);
+      // the first frame's veil (veil0.ts) gives way once this one is painted over it
+      requestAnimationFrame(() => requestAnimationFrame(() => document.getElementById("hb-veil0")?.remove()));
       const bar = v.querySelector<HTMLElement>(".hb-veil-bar i")!;
       // a new version already loaded its line full; a start fills it as the shelf comes in
-      if (!back) {
+      if (back) bar.style.width = "100%";
+      else {
         bar.style.width = "8%";
         requestAnimationFrame(() => requestAnimationFrame(() => (bar.style.width = "64%")));
       }
@@ -1189,9 +1245,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
         to(100);
         // the line is seen to fill, however fast the network was
         await new Promise((r) => setTimeout(r, Math.max(500, 1500 - (performance.now() - t0))));
-        try {
-          sessionStorage.setItem(VEIL, "1");
-        } catch {}
+        await carry(v);
         location.reload();
       })();
     };

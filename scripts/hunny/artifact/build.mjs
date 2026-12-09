@@ -23,6 +23,7 @@ import fs from "node:fs";
 import path from "node:path";
 import * as esbuild from "esbuild";
 import { loadPopular, loadShelf, shelfParts } from "../../../lib/hunny/load.ts";
+import { VEIL0 } from "../../../lib/hunny/veil0.ts";
 
 const root = process.cwd();
 const out = process.argv[2] || "out-hunny";
@@ -131,7 +132,7 @@ const html = `<!DOCTYPE html>
 <meta name="theme-color" content="#000000"><title>${bookish ? "Bookish" : lab === "eva02" ? "Hunny eva02" : "Hunny"}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="${fonts}">
-<style>${css}</style></head><body><div id="hunny"></div>
+<style>${css}</style></head><body><script>${VEIL0}</script><div id="hunny"></div>
 <script>window.HUNNY=${payload};</script>
 <script>${js}</script>
 </body></html>`;

@@ -211,6 +211,7 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 .hb-veil.on { opacity: 1; pointer-events: auto; }
 .hb-veil-s { display: block; width: min(40vw, 172px); aspect-ratio: 600 / 712; opacity: 0; transform: scale(.9); transition: opacity .5s ease .15s, transform .75s cubic-bezier(.3, 1.35, .5, 1) .15s; }
 .hb-veil.on .hb-veil-s { opacity: 1; transform: none; }
+.hb-veil-img { display: block; width: 100%; height: 100%; }
 .hb-veil-s .ink { background: linear-gradient(160deg, var(--foil-hi), var(--foil) 45%, var(--foil-lo) 70%, var(--foil-hi)); }
 .hb-veil-bar { display: block; width: min(40vw, 172px); height: 2px; border-radius: 1px; overflow: hidden; background: color-mix(in srgb, var(--foil) 22%, transparent); transition: opacity .5s ease .25s; }
 .hb-veil-bar i { display: block; width: 0; height: 100%; border-radius: 1px; background: var(--foil); transition: width .55s ease; }
