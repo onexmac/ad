@@ -17,12 +17,9 @@ import { useOpener } from "./useOpener";
 import { useEdgeSquish } from "./useEdgeSquish";
 import { COMMIT as PULL_COMMIT, PullReadout, ReloadScreen, useBottomPull, useEdgePull } from "./Reload";
 import { coverOut } from "@/lib/updatr/coverOut";
-import { glitchDownAt } from "./Judge";
 
-/** How far below the calendar sheet's edge the cover's glitch edge runs, as a share of the screen. */
-const GLITCH_LEAD = 0.18;
-/** Half the glitch's flickering band (Judge's EDGE), so the pull starts it with nothing gone. */
-const GLITCH_BAND = 0.11;
+/** How much of the cover the pull fades by its commit; the calendar's sheet takes it the rest of the way. */
+const PULL_FADE = 0.3;
 /** How far the page goes down as the calendar drops, as a share of the screen (the sheet travels all of it). */
 const COVER_DROP = 0.4;
 /** The top pull's give: a 300 px asymptote, 85% of the finger at first (the bottom's is 160 and 60%). */
@@ -500,31 +497,28 @@ export function MagazineScreen({
     give: TOP_GIVE,
     onCommit: () => {
       calendarOn.current = true;
-      dropFrom.current = topPull.lift.get();
-      glitchFrom.current = GLITCH_LEAD;
+      dropFrom.set(topPull.lift.get());
+      fadeFrom.set(coverOut.get());
       setCalendar(true);
     },
   });
   // Where the page was when the pull let go: it goes on down from there.
-  const dropFrom = useRef(0);
-  // Where the glitch's edge was then (the pull brings it to GLITCH_LEAD).
-  const glitchFrom = useRef(GLITCH_LEAD);
-  // The cover's clip glitches out in rows, top to bottom, as one motion with
-  // the calendar coming down (Marcos, 9 Dec: "The cover glitch should happen
-  // at the same time as we scroll down the cover into the calendar, it feels
-  // buggy to have them separated"). The pull only starts it: the edge reaches
-  // GLITCH_LEAD by the commit. From there the sheet carries it: the edge runs
-  // that far below the sheet's own edge as it drops, so the rows break just
-  // ahead of it and the cover is gone as it lands. Leaving, up or by a swipe,
-  // the same edge follows the sheet back, bottom up (Judge's glitchDownAt).
+  const dropFrom = useMotionValue(0);
+  // How far the cover had faded then: the sheet goes on from there.
+  const fadeFrom = useMotionValue(0);
+  // The cover's picture fades out with the pull down and the calendar's
+  // sheet dropping, as one motion, and back in as the sheet leaves, up or by
+  // a swipe (coverOut, hyperion's CoverFade; Marcos, 9 Dec: "Let's remove the
+  // glitch effect on the cover, just be careful not to instant remove the
+  // cover, fade it out, going up, down or coming back"). The pull fades it a
+  // little (PULL_FADE by the commit), so letting go short brings it back.
   const calShown = useMotionValue(0);
   useEffect(
     () =>
       topPull.raw.on("change", (r) => {
         if (calendarOn.current) return;
         coverOut.stop();
-        const k = Math.min(1, Math.max(0, r) / PULL_COMMIT);
-        coverOut.set(r > 0 ? glitchDownAt(-GLITCH_BAND + k * (GLITCH_LEAD + GLITCH_BAND)) : 0);
+        coverOut.set(Math.min(1, Math.max(0, r) / PULL_COMMIT) * PULL_FADE);
       }),
     [topPull.raw],
   );
@@ -533,17 +527,12 @@ export function MagazineScreen({
       calShown.on("change", (e) => {
         if (!calendarOn.current) return;
         coverOut.stop();
-        // The sheet's edge on the cover, which is itself going down, slower.
-        // Coming in, the edge starts where the pull left it; going back, it
-        // ends with the sheet, above the cover, so the last rows are whole as
-        // the sheet leaves instead of popping in after it (Marcos, 9 Dec:
-        // "when it grows it grows buggy when you come back from calendar").
-        const landed = (1 - COVER_DROP) + GLITCH_LEAD;
-        coverOut.set(glitchDownAt(glitchFrom.current * (1 - e) + landed * e));
+        // Coming in from where the pull left it; going back, all the way to whole.
+        coverOut.set(fadeFrom.get() * (1 - e) + e);
         // Landed: the way back ends at rest, the page in place and the cover whole.
         if (e > 0.999) {
-          dropFrom.current = 0;
-          glitchFrom.current = -GLITCH_BAND;
+          dropFrom.set(0);
+          fadeFrom.set(0);
         }
       }),
     [calShown],
@@ -551,8 +540,7 @@ export function MagazineScreen({
   useEffect(() => {
     calendarOn.current = calendar;
     if (calendar) return;
-    // The sheet is up and away; the rows under the lead come back with it.
-    dropFrom.current = 0;
+    // The sheet is up and away; whatever fade is left goes with it.
     calShown.set(0);
     if (coverOut.get() > 0) void animate(coverOut, 0, { duration: 0.25, ease: [0.4, 0, 0.2, 1] });
   }, [calendar, calShown]);
@@ -567,7 +555,7 @@ export function MagazineScreen({
     const lift = topPull.lift.get() - pull.lift.get();
     if (!calendarOn.current) return lift;
     const vh = typeof window === "undefined" ? 800 : window.innerHeight;
-    return dropFrom.current * (1 - e) + e * COVER_DROP * vh;
+    return dropFrom.get() * (1 - e) + e * COVER_DROP * vh;
   });
   useEffect(() => {
     if (!fetching && !calendar) return;
@@ -1678,7 +1666,12 @@ export function MagazineScreen({
             has={(n) => weeks.has(n)}
             count={(n) => weeks.get(n)?.items.length ?? null}
             onPick={(n) => setFetchTarget({ kind: "issue", week: n })}
-            onClose={() => setCalendar(false)}
+            onClose={() => {
+              // Back at rest from here on, whatever happens to the sheet.
+              dropFrom.set(0);
+              fadeFrom.set(0);
+              setCalendar(false);
+            }}
             shown={calShown}
           />
         ) : null}
