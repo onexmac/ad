@@ -1,0 +1,188 @@
+/**
+ * s2 engine: the magazines (Marcos, 8 Dec: "How about adding edge magazine,
+ * gq, fastco, inc. vox, fortune, vogue, maxim, variety, popular mechanic,
+ * dwell, wallpaper*, psychologies, the New Yorker, cultured, f1 (yt
+ * channel)"), on the Featured pages (lib/updatr/issue.ts, featured), below
+ * the wardrobe. Not games news: they never go through the games' rules
+ * (rules.mjs drops business, lists and the rest), the reader's mix or the
+ * writer. Each article keeps its magazine's own headline and first lines,
+ * as features do; nothing is rewritten, so nothing is spent.
+ *
+ * Chosen by rule (data/updatr/s2.json, magz): the newest of each magazine in
+ * turn, so one loud title never fills the pages, at most `perTitle` of one a
+ * run, `perRun` a run, `perWeek` in all, each with its picture. The video
+ * channels (F1's) give their newest long videos, by views, `perChannel` a
+ * run. A magazine that turns automated readers away (403) is `off`, with
+ * why, and never read another way.
+ *
+ * Marked by their franchise, magz; their magazine is their `source`.
+ */
+import { blurb, cleanTitle, parseFeed as parseChannel } from "../channels.mjs";
+import { checkVideo } from "../video.mjs";
+import { pageText, parseFeed } from "./feeds.mjs";
+
+const HOUR = 3600000;
+const CR = 6 * HOUR;
+const crDay = (ms) => new Date(ms - CR).toISOString().slice(0, 10);
+const UA = "Mozilla/5.0 (compatible; updatr-s2)";
+/** A story with fewer words than this has its page read for more (as s2's own, index.mjs). */
+const THIN = 300;
+
+/** One of the magazines' articles or videos, not a games story (edition.mjs keeps them apart). */
+export const isMagz = (e) => e.franchise === "magz";
+
+const slug = (s) =>
+  s
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 48)
+    .replace(/-+$/, "");
+
+/** Paragraphs of an article's first words: up to three, the first its dek. */
+function paragraphs(text, title) {
+  const paras = text
+    .split("\n")
+    .map((p) => p.trim())
+    .filter((p) => p.length > 40 && p !== title);
+  return paras.slice(0, 3);
+}
+const firstSentence = (p) => {
+  const m = p.match(/^(.{40,180}?[.!?])(\s|$)/);
+  return (m ? m[1] : p.length > 140 ? `${p.slice(0, p.lastIndexOf(" ", 137))}…` : p).trim();
+};
+
+async function readMagazine(m) {
+  const res = await fetch(m.url, { headers: { "User-Agent": UA }, redirect: "follow", signal: AbortSignal.timeout(20000) });
+  if (!res.ok) throw new Error(`${res.status}`);
+  return parseFeed(await res.text(), { id: m.id, name: m.name, part: "magz" });
+}
+async function readChannel(c) {
+  const res = await fetch(`https://www.youtube.com/feeds/videos.xml?channel_id=${c.id}`, { signal: AbortSignal.timeout(15000) });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return parseChannel(await res.text(), c);
+}
+
+/**
+ * The week's magazine pieces: the ones the week keeps, plus at most `perRun`
+ * new ones, `perWeek` in all, newest first. `seen`: addresses the issue
+ * already carries.
+ */
+export async function magzArticles({ rules, date, days, kept = [], magazine = readMagazine, channel = readChannel, check = checkVideo, page = pageText, log = console.log }) {
+  const M = rules.magz;
+  if (!M) return kept;
+  const end = Date.parse(`${date}T23:59:59-06:00`);
+  const start = Date.parse(`${date}T00:00:00-06:00`) - Math.max(days, 2) * 24 * HOUR;
+  const room = Math.max(0, Math.min(M.perRun, M.perWeek - kept.length));
+  const have = new Set(kept.map((e) => e.url));
+  const titles = (M.titles ?? []).filter((t) => t.url && !t.off);
+  const channels = (M.channels ?? []).filter((c) => !c.off);
+  const health = {};
+
+  // The magazines, each its newest first, then taken in turn.
+  const shelves = await Promise.all(
+    titles.map(async (t) => {
+      try {
+        const all = await magazine(t);
+        const fresh = all
+          .filter((a) => a.image && a.published && Date.parse(a.published) >= start && Date.parse(a.published) <= end && !have.has(a.url))
+          .sort((a, b) => b.published.localeCompare(a.published));
+        health[t.id] = fresh.length;
+        return fresh.map((a) => ({ ...a, home: t }));
+      } catch (err) {
+        health[t.id] = `failed: ${err instanceof Error ? err.message : err}`;
+        return [];
+      }
+    }),
+  );
+  const videos = await Promise.all(
+    channels.map(async (c) => {
+      try {
+        const ups = (await channel(c)).filter((u) => !u.short && u.at >= start && u.at <= end && !have.has(`https://www.youtube.com/watch?v=${u.vid}`));
+        health[c.id] = ups.length;
+        return ups.sort((a, b) => b.views - a.views).slice(0, M.perChannel ?? 1).map((u) => ({ ...u, home: c }));
+      } catch (err) {
+        health[c.id] = `failed: ${err instanceof Error ? err.message : err}`;
+        return [];
+      }
+    }),
+  );
+
+  // In turn: one of each magazine, newest magazine first, then the next round; the videos take their places first.
+  const picks = [];
+  const vids = videos.flat();
+  for (const v of vids) {
+    if (picks.length >= room) break;
+    const video = await check(`https://www.youtube.com/watch?v=${v.vid}`);
+    if (video) picks.push({ v, video });
+  }
+  const per = Math.max(1, M.perTitle ?? 2);
+  for (let round = 0; round < per && picks.length < room; round++) {
+    const turn = shelves
+      .map((s) => s[round])
+      .filter(Boolean)
+      .sort((a, b) => b.published.localeCompare(a.published));
+    for (const a of turn) {
+      if (picks.length >= room) break;
+      picks.push({ a });
+    }
+  }
+
+  // A piece whose feed gave a line or two: its page's own paragraphs, read once now.
+  await Promise.all(
+    picks
+      .filter((p) => p.a && p.a.text.length < THIN)
+      .map(async (p) => {
+        const more = await page(p.a.url);
+        if (more.length > p.a.text.length) p.a = { ...p.a, text: more };
+      }),
+  );
+
+  const out = picks.map((p) => {
+    if (p.a) {
+      const a = p.a;
+      const body = paragraphs(a.text, a.title);
+      return {
+        id: `mag-${a.home.id}-${slug(a.title)}`,
+        franchise: "magz",
+        kind: "article",
+        status: "out",
+        importance: 2,
+        title: a.title,
+        dek: body.length ? firstSentence(body[0]) : a.title,
+        body: body.length ? body : [a.title],
+        date: crDay(Date.parse(a.published)),
+        tags: [a.home.beat, "magazine"].filter(Boolean),
+        source: a.home.name,
+        url: a.url,
+        image: a.image,
+      };
+    }
+    const { v, video } = p;
+    const words = blurb(v.text);
+    const entry = {
+      id: `mag-${v.home.slug ?? "yt"}-${v.vid.toLowerCase()}`,
+      franchise: "magz",
+      kind: "article",
+      status: "out",
+      importance: v.views >= 1_000_000 ? 3 : 2,
+      title: cleanTitle(v.title),
+      dek: `From ${v.home.name}'s channel.`,
+      body: [...words, words.length ? `That is ${v.home.name}'s own description of the video.` : `From ${v.home.name}'s channel.`],
+      date: crDay(v.at),
+      tags: [v.home.beat, "video"].filter(Boolean),
+      source: v.home.name,
+      url: `https://www.youtube.com/watch?v=${v.vid}`,
+      video,
+    };
+    if (video.thumb) entry.image = video.thumb;
+    return entry;
+  });
+  log(
+    `magz: ${Object.entries(health)
+      .map(([k, n]) => `${k} ${n}`)
+      .join(", ")}; ${out.length} added (${out.filter((e) => e.video).length} videos); ${kept.length + out.length} this week`,
+  );
+  return [...out, ...kept].slice(0, M.perWeek);
+}

@@ -6,7 +6,7 @@ import { springs } from "@/lib/histok/springs";
 import { haptic } from "@/lib/histok/haptic";
 import { kindLabel, type Cover, type Franchise, type Item, type NextUp, type Video } from "@/data/updatr/types";
 import { daysFrom, dot, pad, spell } from "@/lib/updatr/format";
-import { isReel } from "@/lib/updatr/issue";
+import { isMagz, isReel } from "@/lib/updatr/issue";
 import { Arrow } from "../Arrow";
 import { TurnMark } from "../TurnMark";
 import { usePageProgress } from "../Pages";
@@ -68,9 +68,10 @@ import { FILL, LOCK, PaperStill, Papers, Pic, Piece, paceOf, usePiece, usePoster
  * - the calendar, on the blue-grey: the dates;
  * - type on the light ground: the briefs (which close the week's news), and
  *   the back matter the shell adds (Watching, the archive, the colophon).
- * The feature closes the issue: its last page of its own, after the dates and
- * before the back matter (Marcos, 7 Dec: "Put the feature section at the
- * bottom of the issue").
+ * Featured follows the wardrobe (Marcos, 8 Dec: "featured has to have more
+ * articles more like the other sections and move it below wardrobe (this one
+ * will have magz)"): the magazines' pieces as sheets, as Latest's are. It
+ * took the place of the one feature page that closed the issue.
  *
  * The index is not a page (Marcos, 7 Dec: "No index on updatr main, it lives
  * when the user press the box"): the week in a sentence and the contents grow
@@ -487,9 +488,15 @@ function Fill({ className = "", children }: { className?: string; children: Reac
 }
 
 /** What an entry is: its game's code and its kind. */
-/** A story's franchise and kind; a film's or show's trailer only which it is (not "TV — TV"): its channel is on the status line. */
+/** A story's franchise and kind; a film's or show's trailer only which it is (not "TV — TV"): its channel is on the status line; a magazine's piece its magazine. */
 const whatOf = (ctx: Ctx, item: Item) =>
-  item.reel && (item.franchise === "film" || item.franchise === "tv") ? (item.kind === "tv" ? "Series" : "Film") : `${ctx.byId[item.franchise]?.code ?? ""} — ${kindLabel[item.kind]}`;
+  item.reel && (item.franchise === "film" || item.franchise === "tv")
+    ? item.kind === "tv"
+      ? "Series"
+      : "Film"
+    : isMagz(item)
+      ? (item.source ?? "")
+      : `${ctx.byId[item.franchise]?.code ?? ""} — ${kindLabel[item.kind]}`;
 /** When it is for; an entry with no date says only what it is. */
 const whenOf = (item: Item) => (item.date || (item.when && item.status !== "out") ? whenLabel(item) : "");
 
@@ -1412,13 +1419,19 @@ function leadOf(ctx: Ctx): Lead | null {
 
 /* ---------- the pages ---------- */
 
+/** A run as sheets: four plates and three in turn, so no two pages in a row share a grid; never one alone on the last. */
+function sheetsOf(run: Item[]) {
+  const sheets: Item[][] = [];
+  for (let i = 0; i < run.length; i += sheets[sheets.length - 1].length) sheets.push(run.slice(i, i + (sheets.length % 2 ? 3 : 4)));
+  if (sheets.length > 1 && sheets[sheets.length - 1].length === 1) sheets[sheets.length - 1].unshift(sheets[sheets.length - 2].pop()!);
+  return sheets;
+}
+
 export function hyperionPages(ctx: Ctx): Spec[] {
   const { issue, byId, issueNo } = ctx;
   const front: Spec[] = [];
   const latest: Spec[] = [];
   const screen: Spec[] = [];
-  // The feature, which closes the issue (above: after Film & TV, before the back matter).
-  const end: Spec[] = [];
 
   // 01 The cover, which is the first page (Marcos, 7 Dec: "Cover ought to be
   // cover. It starts first"). The page is the cover story's clip, a few
@@ -1515,61 +1528,6 @@ export function hyperionPages(ctx: Ctx): Spec[] {
     });
   });
 
-  // The feature: its picture down to two blocks that abut, its title on the
-  // accent beside the arrow. The blocks open it; a video's key stands on them.
-  // The picture, each block and the key are pieces. It is built here, with
-  // the well, and set at the issue's end.
-  if (issue.feature) {
-    const f = issue.feature;
-    const k = `h-feature-${f.id}`;
-    end.push({
-      id: "feature",
-      name: "Feature",
-      tab: "issue",
-      entry: { label: "Feature", title: f.title },
-      render: (folio) => (
-        <div className="flex h-full flex-col">
-          <div className="relative min-h-0 flex-1">
-            <Piece className="absolute inset-0">
-              <Pic ctx={ctx} item={f} k={k} />
-              <span className="hy-veil" style={{ opacity: ctx.away(k) ? 0 : 1 }} />
-            </Piece>
-            <div className="hy-over" style={{ opacity: ctx.away(k) ? 0 : 1 }}>
-              <div className="hy-head hy-head-on">
-                <Rail n={folio} label="Feature" on />
-              </div>
-            </div>
-          </div>
-          <div className="relative">
-            {f.video ? (
-              <Piece className="hy-key-plate">
-                <PlayKey ctx={ctx} item={f} k={k} />
-              </Piece>
-            ) : null}
-            <motion.button
-              type="button"
-              whileTap={{ scale: 0.985 }}
-              transition={springs.snappy}
-              onClick={() => {
-                haptic.select();
-                ctx.open(f, k);
-              }}
-              className="hy-split w-full text-left"
-            >
-              <Piece as="span" className="tone-accent hy-pad-foot block pl-5 pr-3 pt-4">
-                <Kick what={whatOf(ctx, f)} when={whenOf(f)} className="text-ink-soft" />
-                <span className={`hy-caps mt-2 ${fit(f.title, 64, "hy-t7", "hy-t6")} ${CLAMP[5]}`}>{f.title}</span>
-              </Piece>
-              <Piece as="span" className="tone-alt hy-pad-foot flex items-end justify-end pr-5">
-                <Arrow dir="downRight" weight={1.75} className="hy-t6" />
-              </Piece>
-            </motion.button>
-          </div>
-        </div>
-      ),
-    });
-  }
-
   // The dossier: the franchise's name, then its entries as papers, four to a
   // page so each caption has room for its title.
   if (issue.dossier) {
@@ -1630,14 +1588,27 @@ export function hyperionPages(ctx: Ctx): Spec[] {
     });
   });
 
+  // Featured: the magazines' pieces (scripts/updatr/s2/magz.mjs), as Latest's
+  // sheets are, four plates and three in turn, never one alone on the last
+  // page. The line says the piece's beat; its caption, its magazine.
+  const featured = issue.featured;
+  const shelves = sheetsOf(featured);
+  shelves.forEach((group, pi) => {
+    front.push({
+      id: pi === 0 ? "featured" : `featured-${pi + 1}`,
+      name: "Featured",
+      tab: "issue",
+      entry: pi === 0 ? { label: "Featured", title: `${spell(new Set(featured.map((i) => i.source)).size)} magazines` } : undefined,
+      render: (folio) => <PlatesPage ctx={ctx} items={group} folio={folio} label="Featured" slot="h-featured" rail={pager(pi, shelves.length, `${pad(featured.length)} pieces`)} />,
+    });
+  });
+
   // Latest: the week as one run of sheets, the reader's own and the radar's
   // three to seven (no page of picks: Marcos, 6 Dec, "remove for you"). Four
   // plates and three take turns, so no two pages in a row share a grid; a
   // plate never stands alone on the last page.
   const week = issue.week;
-  const sheets: Item[][] = [];
-  for (let i = 0; i < week.length; i += sheets[sheets.length - 1].length) sheets.push(week.slice(i, i + (sheets.length % 2 ? 3 : 4)));
-  if (sheets.length > 1 && sheets[sheets.length - 1].length === 1) sheets[sheets.length - 1].unshift(sheets[sheets.length - 2].pop()!);
+  const sheets = sheetsOf(week);
   const stills: Spec[] = sheets.map((group, pi) => ({
     id: pi === 0 ? "latest" : `latest-${pi + 1}`,
     name: "Latest",
@@ -1757,5 +1728,5 @@ export function hyperionPages(ctx: Ctx): Spec[] {
 
   // The bar's Latest tab lands on the first page of its run.
   if (latest.length && !latest.some((p) => p.id === "latest")) latest[0].id = "latest";
-  return [...front, ...latest, ...screen, ...end];
+  return [...front, ...latest, ...screen];
 }

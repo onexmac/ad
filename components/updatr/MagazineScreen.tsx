@@ -6,7 +6,7 @@ import { springs } from "@/lib/histok/springs";
 import { haptic } from "@/lib/histok/haptic";
 import { kindLabel, kindOrder, type Franchise, type Item, type Kind } from "@/data/updatr/types";
 import { SNAPSHOT, countdown, daysFrom, dot, pad, spell } from "@/lib/updatr/format";
-import { buildIssue, isReel, stillOf } from "@/lib/updatr/issue";
+import { buildIssue, isMagz, isReel, stillOf } from "@/lib/updatr/issue";
 import { HoldImage, type OpenFrom } from "./HoldImage";
 import { Detail, PlayGlyph } from "./Detail";
 import { Row } from "./GridScreen";
@@ -416,8 +416,10 @@ export function MagazineScreen({
         share: 1 - parts.watched / 100,
         benched,
         full: ed.run === "full",
+        magz: ed.suggestions.filter(isMagz),
+        feature: look !== "hyperion",
       }),
-    [items, franchises, posters, ed, parts, benched],
+    [items, franchises, posters, ed, parts, benched, look],
   );
   const opener = useOpener();
   // Page by page: the document snaps to each page while the magazine is up.
@@ -1571,7 +1573,7 @@ export function MagazineScreen({
   // A look with pages of its own brings them; every look ends on the same three.
   const custom = look === "hyperion" ? hyperionPages(ctx) : look === "spine" ? spinePages(ctx) : null;
   // What a channel's video is counted among: in hyperion, the pages it is on (the playlists, the Shorts, the wardrobe for a reveal, Film & TV).
-  const playlistOf = (item: Item) => (look === "hyperion" ? ([issue.shorts, issue.wardrobe, issue.reels, issue.screen].find((l) => l.some((i) => i.id === item.id)) ?? issue.reels) : issue.trailers);
+  const playlistOf = (item: Item) => (look === "hyperion" ? ([issue.shorts, issue.wardrobe, issue.reels, issue.screen, issue.featured].find((l) => l.some((i) => i.id === item.id)) ?? issue.reels) : issue.trailers);
   const pages = [...(custom ?? specs), ...tail];
   const folioOf: Record<string, string> = Object.fromEntries(pages.map((s, i) => [s.id, pad(i + 1)]));
   const classicContents = [

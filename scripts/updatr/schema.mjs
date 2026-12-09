@@ -21,7 +21,7 @@ import { z } from "zod";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 /** What the reader follows (shared with the app). */
 export const FRANCHISES = JSON.parse(fs.readFileSync(path.join(ROOT, "data/updatr/franchises.json"), "utf8"));
-export const KINDS = ["game", "collab", "skin", "character", "movie", "book", "tv"];
+export const KINDS = ["game", "collab", "skin", "character", "movie", "book", "tv", "article"];
 export const STATUSES = ["out", "live", "upcoming"];
 
 const day = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
@@ -51,7 +51,7 @@ export const Entry = z.object({
 });
 
 /** The followed games (the posters at the top are theirs; film, books, TV and the radar have none). */
-export const GAMES = FRANCHISES.filter((f) => !["film", "books", "tv", "radar"].includes(f.id)).map((f) => f.id);
+export const GAMES = FRANCHISES.filter((f) => !["film", "books", "tv", "radar", "magz"].includes(f.id)).map((f) => f.id);
 
 /** A game's next season or major update, as the model writes it. */
 export const NextModel = z.object({

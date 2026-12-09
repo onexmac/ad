@@ -94,6 +94,31 @@
     "series": "(?i)\\bseason \\d|\\bseries\\b|\\bepisode|\\bpart \\d of\\b|\\blimited series\\b|\\bshow\\b",
     "movie": "(?i)\\bmovie\\b|\\bfilm\\b|in theaters|in cinemas|only in theat"
   },
+  "magz": {
+    "about": "The magazines (Marcos, 8 Dec: 'How about adding edge magazine, gq, fastco, inc. vox, fortune, vogue, maxim, variety, popular mechanic, dwell, wallpaper*, psychologies, the New Yorker, cultured, f1 (yt channel)'), on the Featured pages below the wardrobe (scripts/updatr/s2/magz.mjs). Not games news: the games' rules, mix and writer never touch them; each piece keeps its magazine's own headline and first lines. Taken in turn, the newest of each magazine first: at most perTitle of one magazine a run, perRun a run, perWeek in all, each with its picture. A channel gives its most watched long video of the window, perChannel a run. A title marked `off` is not read, and says why.",
+    "perWeek": 24,
+    "perRun": 10,
+    "perTitle": 2,
+    "perChannel": 1,
+    "titles": [
+      { "id": "fastco", "name": "Fast Company", "url": "https://www.fastcompany.com/latest/rss", "beat": "business" },
+      { "id": "inc", "name": "Inc.", "url": "https://www.inc.com/rss/", "beat": "business" },
+      { "id": "fortune", "name": "Fortune", "url": "https://fortune.com/feed/", "beat": "business" },
+      { "id": "variety", "name": "Variety", "url": "https://variety.com/feed/", "beat": "culture" },
+      { "id": "maxim", "name": "Maxim", "url": "https://www.maxim.com/feed/", "beat": "style" },
+      { "id": "wallpaper", "name": "Wallpaper*", "url": "https://www.wallpaper.com/feeds.xml", "beat": "design" },
+      { "id": "psychologies", "name": "Psychologies", "url": "https://www.psychologies.co.uk/feed/", "beat": "mind" },
+      { "id": "cultured", "name": "Cultured", "url": "https://www.culturedmag.com/feed", "beat": "art" },
+      { "id": "edge", "name": "Edge", "off": "no feed of its own: GamesRadar hosts it, and its section lists articles only in the browser (Dec 2026)" },
+      { "id": "gq", "name": "GQ", "url": "https://www.gq.com/feed/rss", "off": "refuses automated readers (403 to s2's reader, Dec 2026): left out, never read another way" },
+      { "id": "vogue", "name": "Vogue", "url": "https://www.vogue.com/feed/rss", "off": "refuses automated readers (403 to s2's reader, Dec 2026): left out, never read another way" },
+      { "id": "newyorker", "name": "The New Yorker", "url": "https://www.newyorker.com/feed/everything", "off": "refuses automated readers (403 to s2's reader, Dec 2026): left out, never read another way" },
+      { "id": "vox", "name": "Vox", "url": "https://www.vox.com/rss/index.xml", "off": "refuses automated readers (403 to s2's reader, Dec 2026): left out, never read another way" },
+      { "id": "popmech", "name": "Popular Mechanics", "url": "https://www.popularmechanics.com/rss/all.xml/", "off": "refuses automated readers (403 to s2's reader, Dec 2026): left out, never read another way" },
+      { "id": "dwell", "name": "Dwell", "url": "https://www.dwell.com/feed", "off": "refuses automated readers (403 to s2's reader, Dec 2026): left out, never read another way" }
+    ],
+    "channels": [{ "id": "UCB_qr75-ydFVKSF9Dmo6izg", "slug": "f1", "name": "F1", "beat": "sport" }]
+  },
   "random": {
     "about": "Random takes a story only when its title or its first lines name one of the reader's topics (scripts/updatr/reader.mjs): two points for the whole topic, one for its last word ('shooter' of 'Arena shooter'). spread: the most it takes from one outlet in a run.",
     "minPoints": 1,

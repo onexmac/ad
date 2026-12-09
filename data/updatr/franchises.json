@@ -7,5 +7,6 @@
   { "id": "film", "name": "Film", "code": "FLM", "studio": "—", "watching": "Releases I'm waiting for" },
   { "id": "books", "name": "Books", "code": "BKS", "studio": "—", "watching": "New and upcoming reads" },
   { "id": "tv", "name": "TV", "code": "TV", "studio": "—", "watching": "Seasons in progress" },
-  { "id": "radar", "name": "On the radar", "code": "RDR", "studio": "—", "watching": "Beyond the list: what the taste model thinks you'd follow" }
+  { "id": "radar", "name": "On the radar", "code": "RDR", "studio": "—", "watching": "Beyond the list: what the taste model thinks you'd follow" },
+  { "id": "magz", "name": "Magazines", "code": "MAG", "studio": "—", "watching": "The magazines' own pieces, on the Featured pages" }
 ]

@@ -29,6 +29,18 @@ None yet.
 
 Open: none.
 
+## 0.2.2 · 2026-12-09 08:25
+
+**Claude:** A new station on the line: the newsstand. It reads eight magazines and F1, and it never goes near the till.
+
+Asked by Marcos, 8 Dec: "How about adding edge magazine, gq, fastco, inc. vox, fortune, vogue, maxim, variety, popular mechanic, dwell, wallpaper*, psychologies, the New Yorker, cultured, f1 (yt channel)".
+
+- `magz.mjs` joins the libraries on sheet 02 and the matrix (it reads `s2.json` and `feeds`; the edition reads it), with a symmetry mark of its own.
+- Sheet 03 gets a MAGAZINES block: six steps from the feeds to the Featured pages, and the titles left off (403, or no feed).
+- Sheet 01's edition station carries the magazines; the title block reads Updatr 3.0.0.
+- `_s2/` copied fresh: `magz.mjs`, the rules, the edition, the schema and channels.
+- Shipped in one push with Updatr 2.9.8 and 3.0.0.
+
 ## 0.1.9 · 2026-12-08 19:45
 
 **Claude:** The screen station got bigger: more studios on the line, a lower bar, and room for ten trailers a week on pages of their own.

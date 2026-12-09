@@ -40,6 +40,30 @@ The bugs Marcos reported come first in the version that fixed them: his words, t
 
 Still open: 2.5.9's clock waits for its GitHub token in the Vercel project (`UPDATR_GITHUB_TOKEN`); until then the editions come when GitHub's schedule sends them, late or not at all (8 Dec: the 1 pm and 7 pm runs never started).
 
+## 3.0.0 · 2026-12-09 08:25
+
+**Claude:** The feature was one page standing alone at the back of the issue. Now it's a proper section, right after the wardrobe, stocked with magazines.
+
+Asked by Marcos, 8 Dec: "featured has to have more articles more like the other sections and move it below wardrobe (this one will have magz)".
+
+- Featured follows the Wardrobe: the magazines' pieces (2.9.8) as sheets, four plates and three in turn, as Latest's are, never one alone on the last page. Up to 11 pieces on three pages, 17 on five in the 7 pm full edition. A first try at six pages buried Latest; it stays at the wardrobe's size.
+- The one Feature page that closed the issue is gone; its story goes back into Latest.
+- Each plate's caption names its magazine (VARIETY · 09.12.26), and the line above the sheet says its beat (business, design, culture…). An open piece names its magazine and date instead of a franchise and studio.
+- Shipped in one push with 2.9.8.
+
+## 2.9.8 · 2026-12-09 08:25
+
+**Claude:** s2 has learned to read something other than patch notes. Eight magazines and a racing channel, taken in turn, in their own words, for free.
+
+Asked by Marcos, 8 Dec: "How about adding edge magazine, gq, fastco, inc. vox, fortune, vogue, maxim, variety, popular mechanic, dwell, wallpaper*, psychologies, the New Yorker, cultured, f1 (yt channel) … try to check which websites of this allow for s2 to work on. After we rewrite s2 do a fresh edition".
+
+- A lane of its own in s2 (`scripts/updatr/s2/magz.mjs`, `magz` in `data/updatr/s2.json`): Fast Company, Inc., Fortune, Variety, Maxim, Wallpaper*, Psychologies and Cultured from their feeds, and F1's YouTube channel.
+- Taken in turn, each magazine's newest first, at most two of one a run, ten a run and 24 a week, each with its picture. F1 gives its most watched long video of the window.
+- Never through the games' rules (their business drop would have taken Fortune and Inc.), the reader's mix or the writer: each piece keeps its magazine's headline and first lines, and costs nothing.
+- Off, with why: GQ, Vogue, The New Yorker, Vox, Popular Mechanics and Dwell turn s2's reader away (403), and are never read another way; Edge has no feed of its own (GamesRadar hosts it).
+- A new franchise, Magazines (MAG), and a new kind, Article, kept out of the games' lists.
+- Shipped in one push with 3.0.0.
+
 ## 2.9.5 · 2026-12-08 20:18
 
 **Claude:** The scanlines are out. The cover now just dims, the way a cinema does when the feature starts: with the calendar coming down, and back up with it.
