@@ -164,6 +164,8 @@ const vw = () => (typeof window === "undefined" ? 400 : window.innerWidth || 400
  * When the picture and its tile are on screen, the picture flies home into the
  * tile, draining back to black and white; otherwise the sheet is flung away.
  */
+const pad2 = (n: number) => String(n).padStart(2, "0");
+
 export function Detail({
   item,
   franchise,
@@ -259,7 +261,8 @@ export function Detail({
     };
   }, [started, video, item.id]);
   const listen = () => player.current?.contentWindow?.postMessage(JSON.stringify({ event: "listening", id: 1, channel: "widget" }), "*");
-  const baseRatio = variant === "a" ? 1 : 4 / 5;
+  // A photoshoot opens on its first photo standing, as it was shot.
+  const baseRatio = variant === "a" && item.franchise !== "shoots" ? 1 : 4 / 5;
   // A Short is 9:16; the box stops at 3:4 so it never outgrows the screen.
   const heroRatio = video && started ? (video.kind === "short" ? 3 / 4 : 16 / 9) : baseRatio;
   const [stage, setStageState] = useState<Stage>(carried ? "opening" : "open");
@@ -708,7 +711,8 @@ export function Detail({
 
   // What it is and when; a story with no date says only what it is.
   // A magazine's piece (scripts/updatr/s2/magz.mjs) says its magazine, not the franchise it is filed under.
-  const magz = item.franchise === "magz";
+  const shoot = item.franchise === "shoots";
+  const magz = item.franchise === "magz" || shoot;
   const meta = (magz ? [item.source, item.date ? dot(item.date) : null] : [franchise.code, kindLabel[item.kind], item.date ? dot(item.date) : null]).filter(Boolean).join(" — ");
   const status = item.status === "upcoming" ? "Upcoming" : item.status === "live" ? "Live now" : "Out";
   const source = skin ? skin.source?.url ?? null : item.url && !item.mock ? item.url : null;
@@ -819,6 +823,7 @@ export function Detail({
                 <Cascade i={3}>
                   <p className="mt-5 text-[19px] leading-[1.35] tracking-[-0.01em]">{item.dek}</p>
                 </Cascade>
+                {shoot ? null : (
                 <Cascade i={4} className="mt-8 border-b border-rule-soft">
                   {magz ? (
                     <Row k="Magazine" v={item.source} />
@@ -833,17 +838,48 @@ export function Detail({
                   {item.date ? <Row k="Published" v={`${dot(item.date)} · ${relative(item.date)}`} /> : null}
                   {item.when ? <Row k="Starts" v={`${dot(item.when)} · ${countdown(item.when)}`} accent /> : null}
                   {magz ? null : <Row k="Source" v={item.source} />}
+                  {item.standin ? <Row k="Photo" v={`Stand-in · ${item.standin.topic} · ${item.standin.from}`} /> : null}
                   {video ? <Row k="Video" v={`${video.by ?? "YouTube"}${video.by ? " · YouTube" : ""}`} /> : null}
                 </Cascade>
-                {item.body.map((para, i) => (
-                  <Cascade key={i} i={5 + i}>
-                    <p className="mt-6 max-w-[60ch] text-[16px] leading-[1.55] text-ink/85">{para}</p>
+                )}
+                {shoot
+                  ? null
+                  : item.body.map((para, i) => (
+                      <Cascade key={i} i={5 + i}>
+                        <p className="mt-6 max-w-[60ch] text-[16px] leading-[1.55] text-ink/85">{para}</p>
+                      </Cascade>
+                    ))}
+                {shoot ? null : (
+                  <Cascade i={6 + item.body.length}>
+                    <SourceLink item={item} />
                   </Cascade>
-                ))}
-                <Cascade i={6 + item.body.length}>
-                  <SourceLink item={item} />
-                </Cascade>
+                )}
               </motion.div>
+              {shoot ? (
+                // A photoshoot (Marcos, 9 Dec: "when user opens, it displays the
+                // photos in a vertical gallery"): the rest of its photos, one
+                // under the other, edge to edge, each whole. The first is the
+                // picture above, carried in from its plate.
+                <motion.div style={{ opacity: contentOpacity }}>
+                  <Cascade i={4} className="mono mt-8 flex justify-between px-5 pb-3 text-ink-soft">
+                    <span>{pad2(item.photos?.length ?? 1)} photos</span>
+                    <span>{item.source}</span>
+                  </Cascade>
+                  <div className="flex flex-col gap-[3px] border-y border-rule">
+                    {(item.photos ?? []).slice(1).map((src, i) => (
+                      <Cascade key={src} i={5 + Math.min(i, 4)}>
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={src} alt={`${item.title}, photo ${i + 2}`} loading={i < 2 ? "eager" : "lazy"} decoding="async" className="block h-auto w-full bg-scrim" />
+                      </Cascade>
+                    ))}
+                  </div>
+                  <div className="px-5">
+                    <Cascade i={10}>
+                      <SourceLink item={item} />
+                    </Cascade>
+                  </div>
+                </motion.div>
+              ) : null}
             </>
           ) : (
             <div className="px-5">

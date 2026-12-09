@@ -6,7 +6,7 @@ import { springs } from "@/lib/histok/springs";
 import { haptic } from "@/lib/histok/haptic";
 import { kindLabel, type Cover, type Franchise, type Item, type NextUp, type Video } from "@/data/updatr/types";
 import { daysFrom, dot, pad, spell } from "@/lib/updatr/format";
-import { isMagz, isReel } from "@/lib/updatr/issue";
+import { isMagz, isReel, isShoot } from "@/lib/updatr/issue";
 import { Arrow } from "../Arrow";
 import { TurnMark } from "../TurnMark";
 import { usePageProgress } from "../Pages";
@@ -71,7 +71,9 @@ import { FILL, LOCK, PaperStill, Papers, Pic, Piece, paceOf, usePiece, usePoster
  * Featured follows the wardrobe (Marcos, 8 Dec: "featured has to have more
  * articles more like the other sections and move it below wardrobe (this one
  * will have magz)"): the magazines' pieces as sheets, as Latest's are. It
- * took the place of the one feature page that closed the issue.
+ * took the place of the one feature page that closed the issue. The
+ * Photoshoots follow Featured (Marcos, 9 Dec): standing plates, each opening
+ * as its photos one under the other.
  *
  * The index is not a page (Marcos, 7 Dec: "No index on updatr main, it lives
  * when the user press the box"): the week in a sentence and the contents grow
@@ -494,7 +496,7 @@ const whatOf = (ctx: Ctx, item: Item) =>
     ? item.kind === "tv"
       ? "Series"
       : "Film"
-    : isMagz(item)
+    : isMagz(item) || isShoot(item)
       ? (item.source ?? "")
       : `${ctx.byId[item.franchise]?.code ?? ""} — ${kindLabel[item.kind]}`;
 /** When it is for; an entry with no date says only what it is. */
@@ -1600,6 +1602,25 @@ export function hyperionPages(ctx: Ctx): Spec[] {
       tab: "issue",
       entry: pi === 0 ? { label: "Featured", title: `${spell(new Set(featured.map((i) => i.source)).size)} magazines` } : undefined,
       render: (folio) => <PlatesPage ctx={ctx} items={group} folio={folio} label="Featured" slot="h-featured" rail={pager(pi, shelves.length, `${pad(featured.length)} pieces`)} />,
+    });
+  });
+
+  // Photoshoots (Marcos, 9 Dec: "Have one section of photoshoots, when user
+  // opens, it displays the photos in a vertical gallery"): the magazines'
+  // shoots (scripts/updatr/s2/shoots.mjs), standing as the wardrobe's plates
+  // do, four to a page, shared evenly. Opened, each is its photos, one under
+  // the other (Detail). The caption says the magazine.
+  const shoots = issue.shoots;
+  const sets = shoots.length ? chunk(shoots, Math.ceil(shoots.length / Math.ceil(shoots.length / 4))) : [];
+  sets.forEach((group, pi) => {
+    front.push({
+      id: pi === 0 ? "shoots" : `shoots-${pi + 1}`,
+      name: "Photoshoots",
+      tab: "issue",
+      entry: pi === 0 ? { label: "Photoshoots", title: `${spell(shoots.length)} ${shoots.length === 1 ? "shoot" : "shoots"}` } : undefined,
+      render: (folio) => (
+        <PlatesPage ctx={ctx} items={group} folio={folio} label="Photoshoots" slot="h-shoots" rail={pager(pi, sets.length, `${pad(shoots.reduce((n, i) => n + (i.photos?.length ?? 0), 0))} photos`)} columns />
+      ),
     });
   });
 

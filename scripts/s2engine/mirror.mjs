@@ -29,6 +29,7 @@ const FILES = [
   ["engine", "dates.mjs", "scripts/updatr/s2/dates.mjs", "A followed game's poster gets its day", "F DATES"],
   ["engine", "screen.mjs", "scripts/updatr/s2/screen.mjs", "Film and TV trailers from the studios' channels, by the same rules", "SHT 03, SCREEN"],
   ["engine", "magz.mjs", "scripts/updatr/s2/magz.mjs", "The magazines' pieces for Featured, in turn, in their own words", "SHT 03, MAGAZINES"],
+  ["engine", "shoots.mjs", "scripts/updatr/s2/shoots.mjs", "The magazines' photoshoots, told by their pages' photos", "SHT 03, PHOTOSHOOTS"],
 
   ["server", "store-route.ts", "app/(updatr)/kit/updatr/s2/route.ts", "The store's door on Vercel: stories, ledger, log, on Redis", "C GATE, D STORE"],
   ["server", "cron-route.ts", "app/(updatr)/kit/updatr/cron/[run]/route.ts", "The clock: Vercel's cron starts each run on the minute", "E CLOCK"],
@@ -45,6 +46,7 @@ const FILES = [
   ["around", "reader.mjs", "scripts/updatr/reader.mjs", "The reader's mix and taste, read by the run", "I TASTE"],
   ["around", "channels.mjs", "scripts/updatr/channels.mjs", "Game trailers from YouTube channels", "G"],
   ["around", "video.mjs", "scripts/updatr/video.mjs", "Checks a video plays", "G"],
+  ["around", "standin.mjs", "scripts/updatr/standin.mjs", "A picture by topic for a story whose pages had none", "SHT 03, STAND-INS"],
 ];
 
 const GROUPS = {

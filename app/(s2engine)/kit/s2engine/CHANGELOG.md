@@ -29,6 +29,25 @@ None yet.
 
 Open: none.
 
+## 0.2.6 · 2026-12-09 09:32
+
+**Claude:** Two new stations: the darkroom, where photoshoots are told by their photos, and the prop shop, which lends a story a picture.
+
+Asked by Marcos, 9 Dec: "Have one section of photoshoots … gq Mexico, Marie Claire, Elle, Ella's Mexico, of course maxim specially if they drop a Sydney Sweeney", and "If a news doesn't have a photo or cannot fetch look into that topic and randomly select an HD photo to put in place".
+
+- `shoots.mjs` joins the libraries on sheet 02 and the matrix, with a symbol of its own (a frame); `standin.mjs` joins what's around s2.
+- Sheet 03 gets PHOTOSHOOTS (six steps from the feeds to the vertical gallery) and STAND-INS (five, from a followed game's screenshot to the consoles).
+- Sheet 01's edition station carries the photoshoots and stand-ins; the title block reads Updatr 3.1.1.
+
+## 0.2.3 · 2026-12-09 09:32
+
+**Claude:** The fill gate learned to keep going when a part runs dry.
+
+Asked by Marcos, 9 Dec: "If watched or whatever you are using to pick up news doesn't have enough new content pull sources, if there the same happens, pull random. Each daily edition … cannot repeat news from yesterday", and "Remove f1".
+
+- Gate 11 (FILL) now reads: past the points, then Random's reserve (off-topic, past spread), outlet by outlet, to the run's size; the weights count today's only.
+- The magazines block: 10 a day, 70 kept a week; F1 is off (its videos won't play embedded). `rules.mjs`, `index.mjs` and `s2.json` carry their new line counts.
+
 ## 0.2.2 · 2026-12-09 08:25
 
 **Claude:** A new station on the line: the newsstand. It reads eight magazines and F1, and it never goes near the till.

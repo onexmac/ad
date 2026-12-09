@@ -37,8 +37,56 @@ The bugs Marcos reported come first in the version that fixed them: his words, t
 - **2.7.9** Never park something off a card by a set distance: measure the card, and hide what is parked until it is called.
 - **2.9.0** A page moved by hand (a transform) turns its frame's scroll snap off while it is off its rest: the snap scrolls it back by part of what it moved, and it lands twice.
 - **2.9.2** Past a pull's commit, nothing springs back against the motion it starts: what the pull moved goes on the way it was going.
+- **3.0.1** A video that won't play embedded is not in the app. YouTube's own check says yes to them, so the source is switched off in s2's rules, with why, and what it left goes with it.
+- **3.0.4** A day's issue is that day's news: every run stamps what it brings, and the app shows only today's. A run short of news fills Watched → Sources → Random to its size; it never leaves room for the week's.
 
 Still open: 2.5.9's clock waits for its GitHub token in the Vercel project (`UPDATR_GITHUB_TOKEN`); until then the editions come when GitHub's schedule sends them, late or not at all (8 Dec: the 1 pm and 7 pm runs never started).
+
+## 3.1.1 · 2026-12-09 09:32
+
+**Claude:** New section, and it's mostly pictures. Maxim, ELLE, ELLE México, Marie Claire and GQ México, with Sydney Sweeney on the first page whenever she's in one.
+
+Asked by Marcos, 9 Dec: "Have one section of photoshoots, when user opens, it displays the photos in a vertical gallery. You could include gq Mexico, Marie Claire, Elle, Ella's Mexico, of course maxim specially if they drop a Sydney Sweeney".
+
+- A lane of its own in s2 (`scripts/updatr/s2/shoots.mjs`, `shoots` in `data/updatr/s2.json`): GQ México, Marie Claire, Marie Claire México, ELLE, ELLE México and Maxim from their feeds.
+- A shoot is told by its page, not its title: its own large photos, each counted once at its largest (Expansión, Hearst, Condé Nast, Future and WordPress each name one picture at many sizes and crops), five or more, most of them upright. Packshots are square, so shopping pages, gifts, reviews, food and travel are left out. A picture that shows up on two of a magazine's pages belongs to its rails, so it doesn't count.
+- A piece naming Sydney Sweeney goes first and needs only one photo.
+- Up to 5 a day, 2 of one magazine a run, each day's its own; 24 photos a shoot at most.
+- The Photoshoots pages follow Featured: standing plates, four to a page, as the wardrobe's do, the caption naming the magazine. Opened, a shoot is its first photo, carried in from the plate, then its title, then the rest of its photos edge to edge, one under the other. The counter counts the shoots, not the issue.
+- ELLE and GQ México refuse this sandbox's network, not s2. Their feeds are read on GitHub's runner, where the editions run.
+
+## 3.0.6 · 2026-12-09 09:32
+
+**Claude:** No more grey boxes. A story with no picture borrows one from its topic.
+
+Asked by Marcos, 9 Dec: "If a news doesn't have a photo or cannot fetch look into that topic and randomly select an HD photo to put in place. Talks about ai? Put an envidia thing. Talks about tesla out elon, new article about the finals, put a finals game image."
+
+- `scripts/updatr/standin.mjs`, after the page search: a followed game's story (or one that names it) gets one of its Steam screenshots at 1920×1080. Then a topic's photos from Wikipedia: AI → Nvidia, Tesla → Elon Musk and the Cybertruck, a console → that console. Then a game the title names, found on Steam's store search. Any other games story gets consoles or esports.
+- At random, never a picture the issue already shows. The open article says it is a stand-in, and from where.
+- Wikipedia is asked once an article a run, as `updatr-s2` with the portal's address. A no (a rate limit included) leaves the story as it was.
+
+## 3.0.4 · 2026-12-09 09:32
+
+**Claude:** Yesterday's paper is for wrapping fish. Each day's issue is now that day's.
+
+Marcos, 9 Dec: "Why I see the same news as yesterday? If watched or whatever you are using to pick up news doesn't have enough new content pull sources, if there the same happens, pull random. Each daily edition (between times of the day is ok) cannot repeat news from yesterday".
+
+- The cause: the issue showed the whole week's stories, and the 6 am run found only 4 new ones for 24 places ("picked 0/1/3, 20 short"), leaving the week's to fill it.
+- Every run stamps what it brings with the day (`added`). The app shows a day's stories, magazine pieces and photoshoots only, plus the cover's; the 6 am, 1 pm and 7 pm runs add to the same day. Trailers and Shorts keep the week's playlists. A week written before the stamp shows as it was; W50's entries got theirs from the file's history.
+- s2 fills the run to its size: past the weights, Sources, then Random, then Random's reserve (off your topics, or past two from one outlet), outlet by outlet. The weights count today's issue only.
+- Featured takes up to 10 new pieces a day, none an earlier day showed.
+- The cover picks among today's stories first.
+- Don't: let a short day fall back on the week's stories, or count the week's issue when weighing today's.
+
+## 3.0.1 · 2026-12-09 09:32
+
+**Claude:** F1 has left the building. Its videos wouldn't play here anyway.
+
+Marcos, 9 Dec: "Remove f1. I doesn't allow embedded video."
+
+- F1's channel is off in s2's rules, with why. The pieces it left this week go too (`stillOn`), in every run.
+- The cause: F1 blocks its videos from playing on other sites, and YouTube's own check (oEmbed) still says yes, so no check of ours can catch it.
+- Don't: trust oEmbed alone for whether a video plays embedded.
 
 ## 3.0.0 · 2026-12-09 08:25
 

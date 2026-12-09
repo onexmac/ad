@@ -1,4 +1,4 @@
-export type Kind = "game" | "collab" | "skin" | "character" | "movie" | "book" | "tv" | "article";
+export type Kind = "game" | "collab" | "skin" | "character" | "movie" | "book" | "tv" | "article" | "shoot";
 
 export type Status = "out" | "live" | "upcoming";
 
@@ -64,6 +64,10 @@ export type Item = {
   genre?: string;
   /** Random's: from any top source, on the topics the reader sees most (lib/updatr/mix.ts), not only from their sources. */
   random?: boolean;
+  /** A photoshoot's photos, the first the plate's: opened, a vertical gallery (components/updatr/Detail.tsx). */
+  photos?: string[];
+  /** A stand-in picture (scripts/updatr/standin.mjs): its page had none, so one of its topic's. */
+  standin?: { from: string; topic: string; page?: string };
   /** The day (Costa Rica) the run that brought it ran: a day's issue is that day's own (lib/updatr/editions.ts). */
   added?: string;
   /** Rotated out by the 1 pm refresh (the reader had seen it): out of the live issue until the 7 pm full edition (lib/updatr/editions.ts). */
@@ -98,9 +102,10 @@ export const kindLabel: Record<Kind, string> = {
   book: "Books",
   tv: "TV",
   article: "Articles",
+  shoot: "Photoshoots",
 };
 
-export const kindOrder: Kind[] = ["game", "collab", "skin", "character", "movie", "book", "tv", "article"];
+export const kindOrder: Kind[] = ["game", "collab", "skin", "character", "movie", "book", "tv", "article", "shoot"];
 
 /**
  * What comes next for a followed game: its next season or major update, as

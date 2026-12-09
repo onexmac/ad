@@ -68,6 +68,13 @@ export type Issue = {
    * games story, never among them.
    */
   featured: Item[];
+  /**
+   * The magazines' photoshoots (scripts/updatr/s2/shoots.mjs), on the
+   * Photoshoots pages below Featured (Marcos, 9 Dec: "Have one section of
+   * photoshoots, when user opens, it displays the photos in a vertical
+   * gallery"). Each opens as its photos, one under the other.
+   */
+  shoots: Item[];
   next?: Item;
   coming: Item[];
   briefs: Item[];
@@ -101,6 +108,10 @@ export const isScreen = (i: Item) => i.reel === true && (i.franchise === "film" 
 const MAX_SCREEN = 10;
 /** One of the magazines' pieces (scripts/updatr/s2/magz.mjs), not games news. */
 export const isMagz = (i: Item) => i.franchise === "magz";
+/** One of the magazines' photoshoots (scripts/updatr/s2/shoots.mjs). */
+export const isShoot = (i: Item) => i.franchise === "shoots";
+/** The Photoshoots' most: two sheets of four plates and three (a day brings five: perDay in data/updatr/s2.json). */
+const MAX_SHOOTS = 7;
 /** Featured's most: three sheets of four plates and three, as many as the wardrobe's (the week keeps more: perWeek in data/updatr/s2.json). */
 const MAX_FEATURED = 11;
 
@@ -142,7 +153,7 @@ export function buildIssue(
   reserved: string[] = [],
   reels: Item[] = [],
   lead?: string,
-  parts: { share?: number; benched?: ReadonlySet<string>; full?: boolean; magz?: Item[]; feature?: boolean } = {},
+  parts: { share?: number; benched?: ReadonlySet<string>; full?: boolean; magz?: Item[]; shoots?: Item[]; feature?: boolean } = {},
 ): Issue {
   // Each section's most, in pages of its own size: half as many pages again in the full edition.
   const most = (n: number, page = 1) => (parts.full ? Math.ceil((n / page) * FULL) * page : n);
@@ -267,6 +278,16 @@ export function buildIssue(
     }
   }
 
+  // Photoshoots: the Sydney Sweeneys first (importance 3, shoots.mjs boost), then newest; each its own cover photo.
+  const shoots: Item[] = [];
+  for (const i of [...(parts.shoots ?? [])].sort((a, b) => (b.importance ?? 1) - (a.importance ?? 1) || byNewest(a, b))) {
+    if (shoots.length >= most(MAX_SHOOTS)) break;
+    const still = stillOf(i);
+    if (i.mock || !still || !i.photos?.length || shown.has(still)) continue;
+    shoots.push(i);
+    shown.add(still);
+  }
+
   // Film & TV: each by its still, newest first.
   const screen: Item[] = [];
   for (const i of [...films].sort(byNewest)) {
@@ -362,6 +383,7 @@ export function buildIssue(
     shorts: [...onlyVideo.filter(tall), ...channelShorts].slice(0, maxShorts),
     screen,
     featured,
+    shoots,
     next,
     coming,
     briefs,

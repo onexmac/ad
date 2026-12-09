@@ -11,10 +11,12 @@ import imageMap from "updatr-images";
 declare const __UPDATR_VERSION__: string;
 
 const map = imageMap as Record<string, string>;
-const swap = <T extends { image?: string; video?: { thumb?: string } }>(i: T): T => {
+const swap = <T extends { image?: string; video?: { thumb?: string }; photos?: string[] }>(i: T): T => {
   const image = i.image && map[i.image] ? map[i.image] : i.image;
   const thumb = i.video?.thumb && map[i.video.thumb] ? map[i.video.thumb] : i.video?.thumb;
-  return { ...i, ...(image ? { image } : {}), ...(i.video ? { video: { ...i.video, thumb } } : {}) };
+  // A photoshoot's photos: the ones the build could fetch.
+  const photos = i.photos?.map((p) => map[p]).filter(Boolean);
+  return { ...i, ...(image ? { image } : {}), ...(i.video ? { video: { ...i.video, thumb } } : {}), ...(i.photos ? { photos } : {}) };
 };
 // The artifact can't hotlink: every photo is served from its own img/ folder,
 // and a cover's clip from covers/ (an edition whose clip is not there has none).

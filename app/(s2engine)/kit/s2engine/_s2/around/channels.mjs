@@ -327,7 +327,7 @@ const KINDS_OF = [
 /** A followed game the title names, else the radar. */
 function franchiseOf(title) {
   const t = ` ${plain(title).replace(/[^a-z0-9]+/g, " ")} `;
-  const hit = FRANCHISES.find((f) => !["film", "books", "tv", "radar", "magz"].includes(f.id) && t.includes(` ${plain(f.name).replace(/[^a-z0-9]+/g, " ")} `));
+  const hit = FRANCHISES.find((f) => !["film", "books", "tv", "radar", "magz", "shoots"].includes(f.id) && t.includes(` ${plain(f.name).replace(/[^a-z0-9]+/g, " ")} `));
   return hit ? hit.id : "radar";
 }
 

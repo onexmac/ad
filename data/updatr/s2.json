@@ -94,6 +94,42 @@
     "series": "(?i)\\bseason \\d|\\bseries\\b|\\bepisode|\\bpart \\d of\\b|\\blimited series\\b|\\bshow\\b",
     "movie": "(?i)\\bmovie\\b|\\bfilm\\b|in theaters|in cinemas|only in theat"
   },
+  "standins": {
+    "about": "Stand-in pictures (Marcos, 9 Dec: 'If a news doesn't have a photo or cannot fetch look into that topic and randomly select an HD photo to put in place. Talks about ai? Put an envidia thing. Talks about tesla out elon, new article about the finals, put a finals game image.'), for an entry whose page gave none (scripts/updatr/standin.mjs): a followed game's Steam screenshot when it is that game's story or names it; else the first topic whose `match` the title and dek meet, a photo from its `wiki` articles; else a game the title names, found on Steam; else the topic marked `last` (any game news). At random among the ones the issue isn't showing; the open article says it is a stand-in.",
+    "topics": [
+      { "topic": "AI", "match": "\\bAI\\b|\\bA\\.I\\.|artificial intelligence|inteligencia artificial|openai|chatgpt|\\bgpt|\\bllm|machine learning|nvidia|anthropic|gemini|copilot|deepmind", "wiki": ["Nvidia", "GeForce", "Nvidia_DGX"] },
+      { "topic": "Tesla", "match": "tesla|elon musk|\\bmusk\\b|spacex|cybertruck|starship|\\bxai\\b", "wiki": ["Elon_Musk", "Tesla,_Inc.", "Tesla_Cybertruck"] },
+      { "topic": "PlayStation", "match": "playstation|\\bps5\\b|\\bps4\\b|ps vr2|psvr2|\\bsony\\b", "wiki": ["PlayStation_5", "PlayStation_VR2"] },
+      { "topic": "Xbox", "match": "\\bxbox|game pass|microsoft gaming", "wiki": ["Xbox_Series_X_and_Series_S"] },
+      { "topic": "Nintendo", "match": "nintendo|switch 2|\\bswitch\\b", "wiki": ["Nintendo_Switch_2", "Nintendo_Switch"] },
+      { "topic": "PC", "match": "steam deck|\\bvalve\\b|\\bpc\\b|\\bgpu\\b|graphics card", "wiki": ["Steam_Deck", "Gaming_computer"] },
+      { "topic": "Games", "last": true, "wiki": ["Video_game_console", "Esports", "Gaming_computer"] }
+    ]
+  },
+  "shoots": {
+    "about": "The photoshoots (Marcos, 9 Dec: 'Have one section of photoshoots, when user opens, it displays the photos in a vertical gallery. You could include gq Mexico, Marie Claire, Elle, Ella's Mexico, of course maxim specially if they drop a Sydney Sweeney'), on the Photoshoots pages (scripts/updatr/s2/shoots.mjs). A shoot is a piece whose page carries at least minPhotos large photos of its own (each counted once, its longer side at least minSide), most of them upright (`upright` of those whose shape is known: people are shot standing; packshots are square), at most maxPhotos kept. A piece matching `skip` (shopping, gifts, reviews, guides) is not read. Each magazine's newest pieces in the last `days` are read, the ones `hints` points at first, at most `reads` a run; one naming any of `boost` goes first and needs one photo. At most perTitle of one magazine a run, perRun a run, perDay a day (each day's are that day's own), perWeek kept in the week's file.",
+    "perWeek": 35,
+    "perDay": 5,
+    "perRun": 5,
+    "perTitle": 2,
+    "days": 3,
+    "reads": 8,
+    "minPhotos": 5,
+    "minSide": 800,
+    "maxPhotos": 24,
+    "upright": 0.6,
+    "boost": ["sydney sweeney"],
+    "skip": "shop|gift|regalo|best |mejores|deal|sale|buy|compra|review|guide|gu[ií]a|product|perfume|fragrance|skincare|recipe|receta|watch|reloj|horoscope|hor[oó]scopo|restaurant|restaurante|men[uú]|food|comida|recipe|hotel|travel|viaje|jewelry|joyer[ií]a",
+    "hints": "shoot|sesi[oó]n|portada|cover|editorial|campa[ñn]a|campaign|fotos|photos|gallery|galer[ií]a|lookbook|bikini|lingerie|lencer[ií]a|swim|poses|posa|hotties|/moda/|/celebridades/|/fashion/|/celebrity|/style/|/girls/",
+    "titles": [
+      { "id": "gqmx", "name": "GQ México", "url": "https://www.gq.com.mx/feed/rss", "beat": "Style" },
+      { "id": "marieclaire", "name": "Marie Claire", "url": "https://www.marieclaire.com/feeds.xml", "beat": "Fashion" },
+      { "id": "mcmx", "name": "Marie Claire México", "url": "https://marieclaire.com.mx/feed/", "beat": "Fashion" },
+      { "id": "elle", "name": "ELLE", "url": "https://www.elle.com/rss/all.xml/", "beat": "Fashion" },
+      { "id": "ellemx", "name": "ELLE México", "url": "https://elle.mx/rss", "beat": "Fashion" },
+      { "id": "maxim", "name": "Maxim", "url": "https://www.maxim.com/feed/", "beat": "Men's" }
+    ]
+  },
   "magz": {
     "about": "The magazines (Marcos, 8 Dec: 'How about adding edge magazine, gq, fastco, inc. vox, fortune, vogue, maxim, variety, popular mechanic, dwell, wallpaper*, psychologies, the New Yorker, cultured, f1 (yt channel)'), on the Featured pages below the wardrobe (scripts/updatr/s2/magz.mjs). Not games news: the games' rules, mix and writer never touch them; each piece keeps its magazine's own headline and first lines. Taken in turn, the newest of each magazine first: at most perTitle of one magazine a run, perRun a run, perDay a day (each day's Featured holds only that day's: Marcos, 9 Dec, 'Each daily edition ... cannot repeat news from yesterday'), perWeek kept in the week's file, each with its picture. A channel gives its most watched long video of the window, perChannel a run. A title marked `off` is not read, and says why.",
     "perWeek": 70,

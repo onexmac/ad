@@ -39,8 +39,8 @@ const urls = [
   ...new Set(
     editionFiles.flatMap((f) => {
       const ed = JSON.parse(fs.readFileSync(path.join(ROOT, "data/updatr", f), "utf8"));
-      // Every picture a page shows: an entry's own, a poster's, and a video's still.
-      return [...ed.items, ...ed.suggestions, ...(ed.next ?? [])].flatMap((e) => [e.image, e.video?.thumb]).filter(Boolean);
+      // Every picture a page shows: an entry's own, a poster's, a video's still, and a photoshoot's photos.
+      return [...ed.items, ...ed.suggestions, ...(ed.next ?? [])].flatMap((e) => [e.image, e.video?.thumb, ...(e.photos ?? [])]).filter(Boolean);
     }),
   ),
 ];
