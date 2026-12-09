@@ -4,7 +4,7 @@
   "author": "Marcos Navarro Jiménez",
   "year": "2026",
   "publisher": "Adelante Libros",
-  "cover": { "cloth": "honey", "foil": "silver", "author": "M. Navarro", "art": { "src": "cover", "w": 600, "h": 712 } },
+  "cover": { "cloth": "honey", "foil": "silver", "by": "chocolate", "author": "M. Navarro", "art": { "src": "cover", "w": 600, "h": 712 } },
   "editions": {
     "en": {
       "subtitle": "with The Lay of Fangorn",
