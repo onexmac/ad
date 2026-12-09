@@ -29,6 +29,12 @@ None yet.
 
 Open: none.
 
+## 0.3.1 · 2026-12-09 15:02
+
+**Claude:** The shelf grows to nine; the drawing counts it.
+
+- The Atlantic joins the magazines in the copy of `s2.json` (its feed of everything, beat: ideas), and the drawing's magazine rows say nine. Shipped with Updatr 3.2.0.
+
 ## 0.3.0 · 2026-12-09 13:08
 
 **Claude:** The copy of the edition now keeps what a refresh sets aside off the books.

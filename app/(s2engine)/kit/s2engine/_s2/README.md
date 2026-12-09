@@ -6,7 +6,7 @@ imports it, nothing runs it, and a change made here does nothing. The real files
 can't all live in one folder (Next.js serves routes only from `app/`, GitHub reads workflows only from
 `.github/workflows`, Vercel reads its crons only from `vercel.json`).
 
-Copied from commit `ae8a0d2` on 2026-12-09. After a change to s2, refresh it with
+Copied from commit `b45dd9c` on 2026-12-09. After a change to s2, refresh it with
 `node scripts/s2engine/mirror.mjs`; `--check` says whether it is stale.
 
 The route a story takes (the drawing's SHT 01): A feeds → B collect → C gate → D store → E pick → F write →
@@ -18,7 +18,7 @@ What s2 decides by. To change a rule, change the real file (not this copy), neve
 
 | File | Lines | Real place | What it does | Drawing |
 | :--- | ---: | :--- | :--- | :--- |
-| [`s2.json`](rules/s2.json) | 164 | [`data/updatr/s2.json`](../../../../../data/updatr/s2.json) | The rules, as data: feeds, followed games, drops, signals, kinds, run size, fill, cap | SHT 03, every threshold |
+| [`s2.json`](rules/s2.json) | 165 | [`data/updatr/s2.json`](../../../../../data/updatr/s2.json) | The rules, as data: feeds, followed games, drops, signals, kinds, run size, fill, cap | SHT 03, every threshold |
 
 ## engine/
 

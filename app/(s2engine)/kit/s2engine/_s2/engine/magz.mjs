@@ -2,7 +2,7 @@
  * s2 engine: the magazines (Marcos, 8 Dec: "How about adding edge magazine,
  * gq, fastco, inc. vox, fortune, vogue, maxim, variety, popular mechanic,
  * dwell, wallpaper*, psychologies, the New Yorker, cultured, f1 (yt
- * channel)"), on the Featured pages (lib/updatr/issue.ts, featured), below
+ * channel)"; 9 Dec, The Atlantic: "Can you add it"), on the Featured pages (lib/updatr/issue.ts, featured), below
  * the wardrobe. Not games news: they never go through the games' rules
  * (rules.mjs drops business, lists and the rest), the reader's mix or the
  * writer. Each article keeps its magazine's own headline and first lines,

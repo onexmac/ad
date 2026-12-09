@@ -45,7 +45,17 @@ The bugs Marcos reported come first in the version that fixed them: his words, t
 
 Still open: 2.5.9's clock waits for its GitHub token in the Vercel project (`UPDATR_GITHUB_TOKEN`); until then the editions come when GitHub's schedule sends them, late or not at all (8 Dec: the 1 pm and 7 pm runs never started).
 
-## 3.1.9 · 2026-12-09 13:32
+## 3.2.0 · 2026-12-09 15:02
+
+**Claude:** A ninth magazine on the shelf, and it reads like it means it.
+
+Asked by Marcos, 9 Dec: "Can you add it" (The Atlantic).
+
+- The Atlantic is one of s2's magazines for Featured (`data/updatr/s2.json`, magz): its feed of everything, taken in turn with the others, at most two a run, each with its own headline, first lines and picture. Its feed gives 25 articles, every one with a large photo that passes the photo check.
+- Today's Featured already holds its ten, so its first pieces come with tomorrow's 6 am edition.
+- Shipped with s2 Engine 0.3.1.
+
+## 3.1.9 · 2026-12-09 15:02
 
 **Claude:** Three plates went dark on one phone and stayed dark. Now a picture that drops gets a second ride, through our own server.
 

@@ -131,7 +131,7 @@
     ]
   },
   "magz": {
-    "about": "The magazines (Marcos, 8 Dec: 'How about adding edge magazine, gq, fastco, inc. vox, fortune, vogue, maxim, variety, popular mechanic, dwell, wallpaper*, psychologies, the New Yorker, cultured, f1 (yt channel)'), on the Featured pages below the wardrobe (scripts/updatr/s2/magz.mjs). Not games news: the games' rules, mix and writer never touch them; each piece keeps its magazine's own headline and first lines. Taken in turn, the newest of each magazine first: at most perTitle of one magazine a run, perRun a run, perDay a day (each day's Featured holds only that day's: Marcos, 9 Dec, 'Each daily edition ... cannot repeat news from yesterday'), perWeek kept in the week's file, each with its picture. A channel gives its most watched long video of the window, perChannel a run. A title marked `off` is not read, and says why.",
+    "about": "The magazines (Marcos, 8 Dec: 'How about adding edge magazine, gq, fastco, inc. vox, fortune, vogue, maxim, variety, popular mechanic, dwell, wallpaper*, psychologies, the New Yorker, cultured, f1 (yt channel)'; 9 Dec: 'Can you add it', The Atlantic), on the Featured pages below the wardrobe (scripts/updatr/s2/magz.mjs). Not games news: the games' rules, mix and writer never touch them; each piece keeps its magazine's own headline and first lines. Taken in turn, the newest of each magazine first: at most perTitle of one magazine a run, perRun a run, perDay a day (each day's Featured holds only that day's: Marcos, 9 Dec, 'Each daily edition ... cannot repeat news from yesterday'), perWeek kept in the week's file, each with its picture. A channel gives its most watched long video of the window, perChannel a run. A title marked `off` is not read, and says why.",
     "perWeek": 70,
     "perDay": 10,
     "perRun": 10,
@@ -146,6 +146,7 @@
       { "id": "wallpaper", "name": "Wallpaper*", "url": "https://www.wallpaper.com/feeds.xml", "beat": "design" },
       { "id": "psychologies", "name": "Psychologies", "url": "https://www.psychologies.co.uk/feed/", "beat": "mind" },
       { "id": "cultured", "name": "Cultured", "url": "https://www.culturedmag.com/feed", "beat": "art" },
+      { "id": "atlantic", "name": "The Atlantic", "url": "https://www.theatlantic.com/feed/all/", "beat": "ideas" },
       { "id": "edge", "name": "Edge", "off": "no feed of its own: GamesRadar hosts it, and its section lists articles only in the browser (Dec 2026)" },
       { "id": "gq", "name": "GQ", "url": "https://www.gq.com/feed/rss", "off": "refuses automated readers (403 to s2's reader, Dec 2026): left out, never read another way" },
       { "id": "vogue", "name": "Vogue", "url": "https://www.vogue.com/feed/rss", "off": "refuses automated readers (403 to s2's reader, Dec 2026): left out, never read another way" },
