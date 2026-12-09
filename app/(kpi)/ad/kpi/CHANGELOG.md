@@ -21,7 +21,7 @@ Asked by Marcos, 9 Dec: "Repite una el proceso una vez que se termine" (the same
 
 - When a card passes the check, its key turns volt with Adelante's mark, as before. About two and a half seconds later the same card goes back to Conecta.
 - Its seals come back unlocked and unchecked, the check key goes quiet, and three orders unfold above the list. Any order slid away on the last lap is back.
-- It's the same card changing in place: no new card, no new photo. ([#PR](PRLINK))
+- It's the same card changing in place: no new card, no new photo. ([#496](https://github.com/onexmac/ad/pull/496))
 
 ## 0.5.5 · 2026-12-09 12:11
 
@@ -31,7 +31,7 @@ Asked by Marcos, 9 Dec: "Cuando le hago slide to dismiss no agregues otro pedido
 
 - An order slid off the card leaves and the gap closes. No other order takes its place: three become two, then one.
 - The last order stays. The seals need somewhere to go.
-- It holds after a reload: a card shows three orders, minus the ones slid away. ([#PR](PRLINK))
+- It holds after a reload: a card shows three orders, minus the ones slid away. ([#496](https://github.com/onexmac/ad/pull/496))
 
 ## 0.5.4 · 2026-12-09 10:08
 
