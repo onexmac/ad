@@ -3,7 +3,7 @@
   "year": 2026,
   "week": 50,
   "date": "2026-12-08",
-  "updatedAt": "2026-12-08T18:40:00.570Z",
+  "updatedAt": "2026-12-09T01:16:39.832Z",
   "isSample": false,
   "items": [
     {
@@ -89,6 +89,90 @@
     }
   ],
   "suggestions": [
+    {
+      "id": "rdr-dyson-spheres-and-magnetism-in-the-plane",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Planet Crafter Magnetaris DLC launches today",
+      "dek": "The third Planet Crafter DLC is out now, adding a magnetic planet and a Dyson sphere to build.",
+      "body": [
+        "Magnetaris, the third DLC for The Planet Crafter, launches today. It sends you to a planet whose biggest obstacle is its magnetic field rather than its atmosphere.",
+        "The planet is inspired by magnetars, rare neutron stars with extremely strong magnetic fields. To terraform it, you build a new magnetic-stabilisation Dyson sphere, which means making and launching hundreds of satellites into orbit.",
+        "The DLC also brings new machines, mechanics, recipes and items. Finishing it leaves you with a fully terraformed world that keeps its unusual magnetic character."
+      ],
+      "date": "2026-12-08",
+      "when": "2026-12-08",
+      "tags": [
+        "planet crafter",
+        "dlc"
+      ],
+      "source": "Xbox Wire",
+      "url": "https://news.xbox.com/en-us/2026/12/08/dyson-spheres-and-magnetism-in-the-planet-crafter-magnetaris",
+      "image": "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/xbox_magnetaris_screenshot_02-3207889e599c15a1b543.jpg",
+      "video": {
+        "id": "qQjQX5Ci_J0",
+        "kind": "video",
+        "title": "The Planet Crafter - Magnetaris DLC Launch Trailer",
+        "by": "ID@XBOX",
+        "thumb": "https://i.ytimg.com/vi/qQjQX5Ci_J0/maxresdefault.jpg"
+      }
+    },
+    {
+      "id": "rdr-phasmophobia-launches-42-edgefield-road",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Phasmophobia update reworks Edgefield Road, adds winter event",
+      "dek": "A new Phasmophobia update remakes 42 Edgefield Road, refreshes player characters and brings back Winter's Jest.",
+      "body": [
+        "Kinetic Games has released a new Phasmophobia update. It reworks the 42 Edgefield Road map, gives player characters a major visual update, and brings back the annual festive event, Winter's Jest.",
+        "Edgefield gets a full visual overhaul but keeps its familiar layout. It also adds some of the most unique in-game interactions the studio has made so far, plus secrets to discover.",
+        "This follows the recent updates to 13 Willow Street and other maps."
+      ],
+      "date": "2026-12-08",
+      "when": "2026-12-08",
+      "tags": [
+        "phasmophobia",
+        "update"
+      ],
+      "source": "Xbox Wire",
+      "url": "https://news.xbox.com/en-us/2026/12/08/phasmophobia-launches-42-edgefield-road-rework",
+      "image": "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/16x9-KG_Phas_Winters_Jest_2026_Screenshots-7-0fd133197a5e5c2d5df1-1024x576.jpg",
+      "video": {
+        "id": "yJcibx-_gww",
+        "kind": "video",
+        "title": "Phasmophobia - Edgefield Rework Launch Trailer",
+        "by": "ID@XBOX",
+        "thumb": "https://i.ytimg.com/vi/yJcibx-_gww/maxresdefault.jpg"
+      }
+    },
+    {
+      "id": "rdr-cairn-is-coming-to-xbox-learn-more-about",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Cairn climbing adventure heads to Xbox in Spring 2027",
+      "dek": "The Game Bakers' acclaimed survival-climber Cairn is coming to Xbox Series X|S and Xbox on PC in Spring 2027.",
+      "body": [
+        "Cairn will arrive on Xbox Series X|S and Xbox on PC in Spring 2027. It has already been a game of the year contender on other platforms. No exact date is given.",
+        "You play Aava, who is attempting to climb Mount Kami, which nobody has climbed before. It is a third-person adventure about surviving the mountain, choosing routes and exploring its mysteries.",
+        "Climbing is demanding: each limb is placed individually, stamina, hunger and thirst must be managed, and using pitons to rest is a risk-reward choice."
+      ],
+      "date": "2026-12-08",
+      "tags": [
+        "cairn",
+        "xbox",
+        "climbing"
+      ],
+      "genre": "Adventure",
+      "source": "Xbox Wire",
+      "url": "https://news.xbox.com/en-us/2026/12/08/cairn-is-coming-to-xbox-beautiful-survival-climber-adventure",
+      "image": "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/Cairn_OnlyTheMountain_2-1408b3b615a2ad22744e-1024x576.jpg"
+    },
     {
       "id": "rdr-invasion-of-the-automatons-in-helldivers",
       "franchise": "radar",
@@ -452,6 +536,30 @@
       "image": "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/2026_EOY_XboxWire_Hero_1920x1080-34deeacf9f45bf85a69e.jpg"
     },
     {
+      "id": "rdr-time-loop-rpg-rewinding-cadence-first-lo",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "live",
+      "importance": 1,
+      "title": "Rewinding Cadence opens closed beta sign-ups",
+      "dek": "Saroasis Studios' time-loop open-world RPG is taking sign-ups for its First Loop closed beta on PC.",
+      "body": [
+        "Saroasis Studios, developer of Fate Trigger, has opened sign-ups for the First Loop Closed Beta Test of Rewinding Cadence. You sign up on the game's official website, and the beta is on PC with English and Japanese support.",
+        "It is a time-loop open-world RPG where you play the prophesied Recursor, teaming up with Eidolon, Ori, to loop through time and prevent tragedies across the continent of Adar.",
+        "The full game is planned for PC via Steam, Epic Games Store and client download, plus iOS and Android. No beta dates are given in the text."
+      ],
+      "date": "2026-12-07",
+      "tags": [
+        "rewinding cadence",
+        "closed beta"
+      ],
+      "genre": "RPG",
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/time-loop-rpg-rewinding-cadence-first-loop-closed-beta-test-sign-ups-now-available",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Rewinding-Cadence-PV_12-07-26.jpg",
+      "random": true
+    },
+    {
       "id": "rdr-the-precinct-coming-to-switch-2-on-decem",
       "franchise": "radar",
       "kind": "game",
@@ -631,32 +739,117 @@
       "random": true
     },
     {
-      "id": "trl-drunken-goddess-reflux-launch",
+      "id": "trl-ancestors-humankind-odyssey-launch",
       "franchise": "radar",
       "kind": "game",
       "status": "out",
-      "importance": 1,
-      "title": "Drunken Goddess Reflux – Launch Trailer",
-      "dek": "Trailer from Indie Games Hub's channel.",
+      "importance": 2,
+      "title": "Ancestors: The Humankind Odyssey – Launch Trailer",
+      "dek": "Trailer from PlayStation's channel; the same one is on Xbox.",
       "body": [
-        "Drunken Goddess Reflux is OUT NOW on PC.",
-        "Face off in a Russian roulette drinking survival with a demon who'd kill for you—or kill you—where it's puke or be puked on for your soul. The more you drink, the more the rules break down, until it all spills into one hell of a night you'll never forget.",
-        "That is Indie Games Hub's own description of the video."
+        "Ancestors: The Humankind Odyssey is now available on PlayStation 5. New additions include documentary-style narration, a feature-rich photo mode, and quality-of-life improvements. Existing PS4 will receive a free upgrade.",
+        "That is PlayStation's own description of the video. The same trailer is on Xbox too; one upload is shown, and the channels take turns."
       ],
       "date": "2026-12-08",
       "tags": [
         "trailer",
         "launch"
       ],
-      "source": "Indie Games Hub",
-      "url": "https://www.youtube.com/watch?v=D7vMUz_N_PI",
-      "image": "https://i.ytimg.com/vi/D7vMUz_N_PI/maxresdefault.jpg",
+      "source": "PlayStation",
+      "url": "https://www.youtube.com/watch?v=UPXLXUyNa3w",
+      "image": "https://i.ytimg.com/vi/UPXLXUyNa3w/maxresdefault.jpg",
       "video": {
-        "id": "D7vMUz_N_PI",
+        "id": "UPXLXUyNa3w",
         "kind": "video",
-        "title": "Drunken Goddess Reflux - Official Launch Trailer",
+        "title": "Ancestors: The Humankind Odyssey - Launch Trailer | PS5 Games",
+        "by": "PlayStation",
+        "thumb": "https://i.ytimg.com/vi/UPXLXUyNa3w/maxresdefault.jpg"
+      },
+      "reel": true
+    },
+    {
+      "id": "trl-ardenfall-early-access-release-date",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 1,
+      "title": "Ardenfall – Early Access Release Date Trailer",
+      "dek": "Trailer from Indie Games Hub's channel.",
+      "body": [
+        "Ardenfall will be released on 25 January 2027 in early access.",
+        "Ardenfall is an Immersive Compact Open World RPG set in an unforgiving and alien world. Play as The Traveler, an outsider with no friends nor foes. Delve into the arcane, brandish blades of flame and frost, brew potions to take you to the skies, and dominate in a world with no rules. Be careful - any living being in this world can be slaughtered, and not without consequence.",
+        "That is Indie Games Hub's own description of the video."
+      ],
+      "date": "2026-12-08",
+      "tags": [
+        "trailer",
+        "release date"
+      ],
+      "source": "Indie Games Hub",
+      "url": "https://www.youtube.com/watch?v=f_6H_6rvEqc",
+      "image": "https://i.ytimg.com/vi/f_6H_6rvEqc/maxresdefault.jpg",
+      "video": {
+        "id": "f_6H_6rvEqc",
+        "kind": "video",
+        "title": "Ardenfall - Official Early Access Release Date Trailer",
         "by": "Indie Games Hub",
-        "thumb": "https://i.ytimg.com/vi/D7vMUz_N_PI/maxresdefault.jpg"
+        "thumb": "https://i.ytimg.com/vi/f_6H_6rvEqc/maxresdefault.jpg"
+      },
+      "reel": true
+    },
+    {
+      "id": "trl-dead-by-daylight-bone-chill-event",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Dead by Daylight – Bone Chill Event 2026 Trailer",
+      "dek": "Trailer from GameTrailers' channel; the same one is on IGN.",
+      "body": [
+        "In the chilling frost of The Fog, something stirs... A cold-blooded menace with a sharpened nose and two eyes made out of coal. Bone Chill returns. Check out the latest Dead by Daylight trailer to see what to expect from the Bone Chill Event 2026, which brings new Snow Lurkers hidden across the map to the asymmetrical multiplayer horror game.",
+        "That is GameTrailers' own description of the video. The same trailer is on IGN too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-08",
+      "tags": [
+        "trailer"
+      ],
+      "source": "GameTrailers",
+      "url": "https://www.youtube.com/watch?v=Lxdy1i7oulI",
+      "image": "https://i.ytimg.com/vi/Lxdy1i7oulI/maxresdefault.jpg",
+      "video": {
+        "id": "Lxdy1i7oulI",
+        "kind": "video",
+        "title": "Dead by Daylight - Official Bone Chill Event 2026 Trailer",
+        "by": "GameTrailers",
+        "thumb": "https://i.ytimg.com/vi/Lxdy1i7oulI/maxresdefault.jpg"
+      },
+      "reel": true
+    },
+    {
+      "id": "trl-godzilla-x-kong-supernova-sam-neil-kaitlyn-d",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 1,
+      "title": "Godzilla x Kong: Supernova Trailer (2027) Sam Neil, Kaitlyn Dever, Jack O'Connell",
+      "dek": "Trailer from IGN's channel.",
+      "body": [
+        "The two Titans are confonted by a cosmic threat that imperils the whole world. The Grant Sputore-directed film stars Kaitlyn Dever, Dan Stevens, Jack O'Connell, Alycia Debnam-Carey, Matthew Modine, Delroy Lindo, and, in one of his final roles, Sam Neill. Warner Bros. Pictures and Legendary's Godzilla x Kong: Supernova opens in theaters and in IMAX on March 26, 2027.",
+        "That is IGN's own description of the video."
+      ],
+      "date": "2026-12-08",
+      "tags": [
+        "trailer"
+      ],
+      "source": "IGN",
+      "url": "https://www.youtube.com/watch?v=5iyaBNL8Ub4",
+      "image": "https://i.ytimg.com/vi/5iyaBNL8Ub4/maxresdefault.jpg",
+      "video": {
+        "id": "5iyaBNL8Ub4",
+        "kind": "video",
+        "title": "Godzilla x Kong: Supernova Official Trailer (2027) Sam Neil, Kaitlyn Dever, Jack O'Connell",
+        "by": "IGN",
+        "thumb": "https://i.ytimg.com/vi/5iyaBNL8Ub4/maxresdefault.jpg"
       },
       "reel": true
     },
@@ -720,6 +913,121 @@
       "reel": true
     },
     {
+      "id": "trl-marathon-expedition-pve-overview",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Expedition Overview – Marathon PvE",
+      "dek": "Trailer from Marathon's channel; the same one is on PlayStation.",
+      "body": [
+        "In Expedition, brave a multi-run PvE series with a crew or solo. Power up with gear and Flash Boosts as you fight to survive, then take on the most dangerous enemies in Challenge Runs. Each series rewards permanent power to start the next one stronger.",
+        "That is Marathon's own description of the video. The same trailer is on PlayStation too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-08",
+      "tags": [
+        "trailer"
+      ],
+      "source": "Marathon",
+      "url": "https://www.youtube.com/watch?v=a9-ociU9GVM",
+      "image": "https://i.ytimg.com/vi/a9-ociU9GVM/maxresdefault.jpg",
+      "video": {
+        "id": "a9-ociU9GVM",
+        "kind": "video",
+        "title": "Expedition Overview | Marathon PvE",
+        "by": "Marathon",
+        "thumb": "https://i.ytimg.com/vi/a9-ociU9GVM/maxresdefault.jpg"
+      },
+      "reel": true
+    },
+    {
+      "id": "trl-marvel-rivals-dracula-character-reveal",
+      "franchise": "radar",
+      "kind": "character",
+      "status": "out",
+      "importance": 2,
+      "title": "Marvel Rivals – Dracula Character Reveal Trailer",
+      "dek": "Trailer from GameTrailers' channel; the same one is on IGN.",
+      "body": [
+        "Check out the Dracula Character Reveal Trailer for Marvel Rivals, the hit third-person action strategy shooter developed by NetEase Games. Players will embody the King of Vampires as Dracula enters the fight. Take flight as a bat, wield a mighty blade, and harness the ultimate blood-centric power against the enemy team.",
+        "That is GameTrailers' own description of the video. The same trailer is on IGN too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-08",
+      "tags": [
+        "trailer",
+        "reveal",
+        "character"
+      ],
+      "source": "GameTrailers",
+      "url": "https://www.youtube.com/watch?v=uDYxnby5x5Q",
+      "image": "https://i.ytimg.com/vi/uDYxnby5x5Q/maxresdefault.jpg",
+      "video": {
+        "id": "uDYxnby5x5Q",
+        "kind": "video",
+        "title": "Marvel Rivals - Official Dracula Character Reveal Trailer",
+        "by": "GameTrailers",
+        "thumb": "https://i.ytimg.com/vi/uDYxnby5x5Q/maxresdefault.jpg"
+      },
+      "reel": true
+    },
+    {
+      "id": "trl-microsoft-flight-simulator-embraer-praetor-6",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Microsoft Flight Simulator – Embraer Praetor 600",
+      "dek": "Trailer from Xbox's channel; the same one is on PlayStation.",
+      "body": [
+        "The Praetor 600 is a super-midsize twin-engine business jet developed and manufactured by Brazilian aerospace company Embraer.",
+        "The jet is renowned for its comprehensive and technologically advanced glass cockpit, exceptional passenger comfort, and performance.This next-generation icon is fully integrated with Microsoft Flight Simulator 2024 and allows the virtual pilot to step into the flight deck of the most technologically advanced super-midsize business jet to date. The sky is calling!",
+        "That is Xbox's own description of the video. The same trailer is on PlayStation too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-08",
+      "tags": [
+        "trailer"
+      ],
+      "source": "Xbox",
+      "url": "https://www.youtube.com/watch?v=5ysdaQzEUSo",
+      "image": "https://i.ytimg.com/vi/5ysdaQzEUSo/maxresdefault.jpg",
+      "video": {
+        "id": "5ysdaQzEUSo",
+        "kind": "video",
+        "title": "Microsoft Flight Simulator | Embraer Praetor 600",
+        "by": "XBOX",
+        "thumb": "https://i.ytimg.com/vi/5ysdaQzEUSo/maxresdefault.jpg"
+      },
+      "reel": true
+    },
+    {
+      "id": "trl-minecraft-deep-freeze",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Minecraft – The Deep Freeze Trailer",
+      "dek": "Trailer from PlayStation's channel; the same one is on Xbox, Nintendo, GameTrailers and IGN.",
+      "body": [
+        "The Deep Freeze is out now, adding ice caves, frostbites, music, and blocks. Explore ice caves filled with decorative – and dangerous – blocks. Beware the frostbite that throws ice balls. Build with packed ice, snow brick sets and the full calcite block set. The new music disc can be added to the new jukebox playlist. Play today on Minecraft: Bedrock Edition and Minecraft: Java Edition.",
+        "That is PlayStation's own description of the video. The same trailer is on Xbox, Nintendo, GameTrailers and IGN too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-08",
+      "tags": [
+        "trailer"
+      ],
+      "source": "PlayStation",
+      "url": "https://www.youtube.com/watch?v=mexNAGKMWSY",
+      "image": "https://i.ytimg.com/vi/mexNAGKMWSY/maxresdefault.jpg",
+      "video": {
+        "id": "mexNAGKMWSY",
+        "kind": "video",
+        "title": "Minecraft - The Deep Freeze Trailer | PS5 & PS4 Games",
+        "by": "PlayStation",
+        "thumb": "https://i.ytimg.com/vi/mexNAGKMWSY/maxresdefault.jpg"
+      },
+      "reel": true
+    },
+    {
       "id": "trl-runescape-dragonwilds-luminance-gameplay",
       "franchise": "radar",
       "kind": "game",
@@ -746,6 +1054,64 @@
         "title": "RuneScape: Dragonwilds - Luminance Gameplay Trailer | PS5 Games",
         "by": "PlayStation",
         "thumb": "https://i.ytimg.com/vi/B811c5mcVX0/maxresdefault.jpg"
+      },
+      "reel": true
+    },
+    {
+      "id": "trl-silver-palace-burned-to-cinders-version-1-0",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Silver Palace – 'Burned to Cinders' Version 1.0 Trailer",
+      "dek": "Trailer from GameTrailers' channel; the same one is on IGN.",
+      "body": [
+        "Here's a look at the 'Burned to Cinders' Version 1.0 Trailer for Silver Palace, the hit action fantasy RPG developed by Elementa. Players can get a look at the new content to explore and take on with the upcoming release of Version 1.0. Silver Palace is launching with Version 1.0 on December 14 for PlayStation 5 (PS5), Xbox Series X|S, iOS, Android, and PC.",
+        "That is GameTrailers' own description of the video. The same trailer is on IGN too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-08",
+      "tags": [
+        "trailer"
+      ],
+      "source": "GameTrailers",
+      "url": "https://www.youtube.com/watch?v=MMBT1RcRWCk",
+      "image": "https://i.ytimg.com/vi/MMBT1RcRWCk/maxresdefault.jpg",
+      "video": {
+        "id": "MMBT1RcRWCk",
+        "kind": "video",
+        "title": "Silver Palace - Official 'Burned to Cinders' Version 1.0 Trailer",
+        "by": "GameTrailers",
+        "thumb": "https://i.ytimg.com/vi/MMBT1RcRWCk/maxresdefault.jpg"
+      },
+      "reel": true
+    },
+    {
+      "id": "trl-sonic-hedgehog-4-tomorrow-teaser-lee-majdoub",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 1,
+      "title": "Sonic the Hedgehog 4 – 'Trailer Tomorrow' Teaser (2027) Lee Majdoub, Nick Offerman",
+      "dek": "Trailer from IGN's channel.",
+      "body": [
+        "Check out the teaser for Sonic the Hedgehog 4, an upcoming movie starring Jim Carrey, Ben Schwartz, Kristen Bell, Nick Offerman, Matt Berry, Lee Majdoub, Colleen O'Shaughnessey, Ben Kingsley, with James Marsden, with Tika Sumpter, with Idris Elba, and Keanu Reeves. A full trailer is coming tomorrow, December 9, 2026.",
+        "Sonic the Hedgehog 4 is produced by Neal H. Moritz, Toby Ascher, Toru Nakahara, and Hitoshi Okuno. Haruki Satomi, Shuji Utsumi, Yukio Sugino, Jeff Fowler, Tommy Gormley, A J Riach, and Tim Miller serve as executive producers. Sonic the Hedgehog 4 is based on the SEGA video game. The story is by Jeff Fowler & John Whittington. The screenplay is by John Whittington.",
+        "That is IGN's own description of the video."
+      ],
+      "date": "2026-12-08",
+      "tags": [
+        "trailer",
+        "teaser"
+      ],
+      "source": "IGN",
+      "url": "https://www.youtube.com/watch?v=JTAmpB2yvh0",
+      "image": "https://i.ytimg.com/vi/JTAmpB2yvh0/maxresdefault.jpg",
+      "video": {
+        "id": "JTAmpB2yvh0",
+        "kind": "video",
+        "title": "Sonic the Hedgehog 4 - Official 'Trailer Tomorrow' Teaser (2027) Lee Majdoub, Nick Offerman",
+        "by": "IGN",
+        "thumb": "https://i.ytimg.com/vi/JTAmpB2yvh0/maxresdefault.jpg"
       },
       "reel": true
     },
@@ -779,16 +1145,43 @@
       "reel": true
     },
     {
+      "id": "trl-thank-you-finals",
+      "franchise": "finals",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "THANK YOU – THE FINALS",
+      "dek": "Trailer from The Finals' channel.",
+      "body": [
+        "From The Finals' channel."
+      ],
+      "date": "2026-12-08",
+      "tags": [
+        "trailer"
+      ],
+      "source": "The Finals",
+      "url": "https://www.youtube.com/watch?v=75BprceCEzc",
+      "image": "https://i.ytimg.com/vi/75BprceCEzc/maxresdefault.jpg",
+      "video": {
+        "id": "75BprceCEzc",
+        "kind": "video",
+        "title": "THANK YOU | THE FINALS",
+        "by": "THE FINALS",
+        "thumb": "https://i.ytimg.com/vi/75BprceCEzc/maxresdefault.jpg"
+      },
+      "reel": true
+    },
+    {
       "id": "trl-warhammer-40-000-rogue-trader-processional-o",
       "franchise": "radar",
       "kind": "game",
       "status": "out",
       "importance": 2,
       "title": "Warhammer 40,000: Rogue Trader – Processional of the Damned Launch Trailer",
-      "dek": "Trailer from GameTrailers' channel; the same one is on IGN.",
+      "dek": "Trailer from GameTrailers' channel; the same one is on IGN and Xbox.",
       "body": [
         "Get a look at the Processional of the Damned Launch Trailer for Warhammer 40,000: Rogue Trader, a strategic turn-based RPG developed by Owlcat Games. Players can now gain access to the fourth and final story DLC as brave heroes take on the cursed place with rewards to secure for the crew.",
-        "That is GameTrailers' own description of the video. The same trailer is on IGN too; one upload is shown, and the channels take turns."
+        "That is GameTrailers' own description of the video. The same trailer is on IGN and Xbox too; one upload is shown, and the channels take turns."
       ],
       "date": "2026-12-08",
       "tags": [
@@ -1250,16 +1643,22 @@
       "source": "Game8",
       "url": "https://game8.co/games/Zenless-Zone-Zero/archives/435682",
       "image": "https://gamespace.com/wp-content/uploads/2026/11/Zenless-Zone-Zero-Announced-Two-New-Characters-Cecilia-Hugie.jpg",
-      "asked": "zzz-version-3-4-the-finality-of-the-day-upda"
+      "asked": "zzz-version-3-4-the-finality-of-the-day-upda",
+      "also": [
+        "https://store.steampowered.com/news/app/4162040/view/1850460853003049"
+      ]
     },
     {
       "franchise": "cod",
       "label": "Season 2",
       "state": "tba",
-      "now": "Season 1 Reloaded",
+      "now": "Season 1 Reloaded live",
       "source": "store.steampowered.com",
       "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/mw4/meta/MW4_LP_Meta.webp",
-      "asked": "stm-de5d602cee808827"
+      "asked": "cod-call-of-duty-modern-warfare-4-season-1-r",
+      "also": [
+        "https://store.steampowered.com/news/app/1938090/view/1851095567573506"
+      ]
     },
     {
       "franchise": "descendant",
@@ -1270,7 +1669,17 @@
       "now": "Not checked",
       "source": "Steam",
       "url": "https://store.steampowered.com/news/app/2074920/view/1851095567589979",
-      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2074920/0d3a1011d4b069e509d8a5b0d712940c8e986576/capsule_616x353.jpg?t=1794892609"
+      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2074920/0d3a1011d4b069e509d8a5b0d712940c8e986576/capsule_616x353.jpg?t=1794892609",
+      "video": {
+        "id": "T40zy9eWosE",
+        "kind": "video",
+        "title": "Colosseum-A | Gameplay Trailer | The First Descendant",
+        "by": "The First Descendant",
+        "thumb": "https://i.ytimg.com/vi/T40zy9eWosE/maxresdefault.jpg"
+      },
+      "also": [
+        "https://www.youtube.com/watch?v=T40zy9eWosE"
+      ]
     },
     {
       "franchise": "finals",
@@ -1301,7 +1710,7 @@
     "url": "https://store.steampowered.com/app/1938090/",
     "trailer": 257493700
   },
-  "run": "morning",
+  "run": "full",
   "led": [
     "zzz-version-3-4-the-finality-of-the-day-upda",
     "cod-call-of-duty-modern-warfare-4-season-1-r"
