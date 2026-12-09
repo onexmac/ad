@@ -34,7 +34,7 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
   /* the shelf */
   /* the shelf lies on felt, as a pool table's (Marcos, 6 Dec: "subtle"): fine grey fibres, laid over the ground in overlay */
   --lib-felt: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='f' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .62' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 .55'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23f)'/%3E%3C/svg%3E");
-  --lib-bg: #1d2731; --lib-panel: #27333f; --lib-ink: #e4e9ee; --lib-mute: #8794a2; --lib-line: #364452; --lib-key: #33414f; --lib-wave: #51657b;
+  --lib-bg: #1d2731; --lib-panel: #27333f; --lib-ink: #e4e9ee; --lib-mute: #8794a2; --lib-line: #364452; --lib-key: #33414f; --lib-wave: #51657b; --lib-gold: #e2b04a;
   /* the page swatches in Settings */
   --sw-paper: #fbf8f1; --sw-hunny: #f4e8ca; --sw-wood: #1d3128; --sw-night: #121214;
   /* a turning page (lib/hunny/curl.ts reads these): the paper's other side, the paper where the light catches the
@@ -197,6 +197,9 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 /* the key for the view, at the right: its mark is 18 square, its right edge on the books', and it is tapped over 44.
    It shows what a tap gives: three lines over the covers, four squares over the list; the same four marks move
    between the two on a spring (the fourth square folds into the third line) */
+.lib-keys { display: flex; align-items: center; gap: 6px; }
+.lib-reload { flex: none; width: 44px; height: 44px; margin: -13px 0; padding: 0; border: 0; background: none; color: var(--lib-gold); display: grid; place-items: center; cursor: pointer; -webkit-tap-highlight-color: transparent; animation: lib-reload-in .5s cubic-bezier(.3, 1.35, .5, 1); }
+@keyframes lib-reload-in { from { opacity: 0; transform: scale(.6) rotate(-90deg); } }
 .lib-view { position: relative; flex: none; width: 44px; height: 44px; margin: -13px -13px -13px 0; padding: 0; border: 0; background: none; color: var(--mute); cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .lib-view i { position: absolute; left: 13px; width: 18px; height: 2.2px; border-radius: 1.1px; background: currentColor; transition: left .42s cubic-bezier(.3, 1.35, .5, 1), top .42s cubic-bezier(.3, 1.35, .5, 1), width .42s cubic-bezier(.3, 1.35, .5, 1), height .42s cubic-bezier(.3, 1.35, .5, 1), border-radius .42s ease; }
 .lib-view i:nth-child(1) { top: 15.4px; }

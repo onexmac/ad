@@ -325,6 +325,15 @@ export function paintPage(s: SnapSpec, into?: HTMLCanvasElement): HTMLCanvasElem
 
   function walk(rootEl: Element) {
     // the popular quotes' lines first, then the bars (highlights), as the page lays them; the words lie on both
+    // a plain picture (the frontispiece's whole-page collage): drawn as it stands, under the words
+    rootEl.querySelectorAll("img").forEach((im) => {
+      if (!im.complete || !im.naturalWidth) return;
+      const r = im.getBoundingClientRect();
+      if (!inBand(r)) return;
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "medium";
+      ctx.drawImage(im, r.left + dx, r.top + dy, r.width, r.height);
+    });
     rootEl.querySelectorAll("u.pop").forEach(wave);
     rootEl.querySelectorAll("mark").forEach((mk) => {
       const st = cs(mk);
