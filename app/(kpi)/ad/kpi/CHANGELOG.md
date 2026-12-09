@@ -15,7 +15,7 @@ Open: none.
 **Claude:** Where the seal reader can't load, Sellos says so in plain words instead of waiting forever. The seals still get found and outlined.
 
 - If the reader's files can't be fetched (as in the Claude artifact's viewer), loading gives up at once instead of hanging. Each seal still found shows as "Sin leer · El lector no carga en esta vista", and the photo still outlines every seal. On magi0s the reader loads from the portal and reads as before.
-- The screens no longer show a scrollbar on a desktop browser. ([#PR](https://github.com/onexmac/ad/pull/PR))
+- The screens no longer show a scrollbar on a desktop browser. ([#481](https://github.com/onexmac/ad/pull/481))
 
 ## 0.2.5 · 2026-12-09 07:05
 
