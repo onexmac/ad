@@ -29,6 +29,12 @@ None yet.
 
 Open: none.
 
+## 0.2.9 · 2026-12-09 12:58
+
+**Claude:** The copy of the rules now replaces what a refresh takes out, one for one.
+
+- The read-only copy of `rules.mjs` now has the refresh asking for every story it rotated out, not that part's share of a run. Shipped with Updatr 3.1.7. ([#498](https://github.com/onexmac/ad/pull/498))
+
 ## 0.2.8 · 2026-12-09 12:48
 
 **Claude:** Copy desk caught up: the edition's refresh in the folder now rotates at least 30%.

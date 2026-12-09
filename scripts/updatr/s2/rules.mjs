@@ -190,7 +190,10 @@ export function roomOf(R, mix, { scale = 1, limit = null } = {}) {
   const sum = PARTS.reduce((a, p) => a + Math.max(0, mix[p] ?? 0), 0) || 1;
   const share = Object.fromEntries(PARTS.map((p) => [p, Math.max(0, mix[p] ?? 0) / sum]));
   let want;
-  if (limit) want = Object.fromEntries(PARTS.map((p) => [p, Math.min(Math.round(caps[p] * scale), limit[p] ?? 0)]));
+  // The refresh replaces every story it rotated out, part by part; the fill
+  // below moves what a part can't find to the others. Capping at the part's
+  // share of a whole run left it short (9 Dec: 8 out, 4 in).
+  if (limit) want = Object.fromEntries(PARTS.map((p) => [p, Math.max(0, limit[p] ?? 0)]));
   else {
     // The run's size shared out by the weights, the odd ones to the largest remainders.
     const size = Math.round(PARTS.reduce((a, p) => a + caps[p], 0) * scale);
