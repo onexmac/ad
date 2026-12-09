@@ -10,7 +10,8 @@
  *
  * Chosen by rule (data/updatr/s2.json, magz): the newest of each magazine in
  * turn, so one loud title never fills the pages, at most `perTitle` of one a
- * run, `perRun` a run, `perWeek` in all, each with its picture. The video
+ * run, `perRun` a run, `perDay` a day (each day's Featured is that day's
+ * own), `perWeek` kept in the week's file, each with its picture. The video
  * channels (F1's) give their newest long videos, by views, `perChannel` a
  * run. A magazine that turns automated readers away (403) is `off`, with
  * why, and never read another way.
@@ -64,18 +65,29 @@ async function readChannel(c) {
   return parseChannel(await res.text(), c);
 }
 
+/** What a title or channel put in the week before it was turned off (`off`) leaves with it, in every run. */
+export function stillOn(rules, kept) {
+  const M = rules.magz ?? {};
+  const gone = new Set([...(M.titles ?? []), ...(M.channels ?? [])].filter((t) => t.off).map((t) => t.name));
+  return kept.filter((e) => !gone.has(e.source));
+}
+
 /**
  * The week's magazine pieces: the ones the week keeps, plus at most `perRun`
- * new ones, `perWeek` in all, newest first. `seen`: addresses the issue
- * already carries.
+ * new ones (up to `perDay` today), `perWeek` in all, newest first. `seen`:
+ * last week's, so a Monday never shows Sunday's again.
  */
-export async function magzArticles({ rules, date, days, kept = [], magazine = readMagazine, channel = readChannel, check = checkVideo, page = pageText, log = console.log }) {
+export async function magzArticles({ rules, date, days, kept = [], seen = [], magazine = readMagazine, channel = readChannel, check = checkVideo, page = pageText, log = console.log }) {
   const M = rules.magz;
   if (!M) return kept;
+  kept = stillOn(rules, kept);
   const end = Date.parse(`${date}T23:59:59-06:00`);
   const start = Date.parse(`${date}T00:00:00-06:00`) - Math.max(days, 2) * 24 * HOUR;
-  const room = Math.max(0, Math.min(M.perRun, M.perWeek - kept.length));
-  const have = new Set(kept.map((e) => e.url));
+  // Each day's Featured is that day's own pieces (Stored.added): a day's
+  // runs together bring up to perDay, never one an earlier day showed.
+  const today = kept.filter((e) => e.added === date).length;
+  const room = Math.max(0, Math.min(M.perRun, (M.perDay ?? M.perRun) - today));
+  const have = new Set([...kept, ...seen].map((e) => e.url));
   const titles = (M.titles ?? []).filter((t) => t.url && !t.off);
   const channels = (M.channels ?? []).filter((c) => !c.off);
   const health = {};
@@ -153,6 +165,7 @@ export async function magzArticles({ rules, date, days, kept = [], magazine = re
         dek: body.length ? firstSentence(body[0]) : a.title,
         body: body.length ? body : [a.title],
         date: crDay(Date.parse(a.published)),
+        added: date,
         tags: [a.home.beat, "magazine"].filter(Boolean),
         source: a.home.name,
         url: a.url,
@@ -171,6 +184,7 @@ export async function magzArticles({ rules, date, days, kept = [], magazine = re
       dek: `From ${v.home.name}'s channel.`,
       body: [...words, words.length ? `That is ${v.home.name}'s own description of the video.` : `From ${v.home.name}'s channel.`],
       date: crDay(v.at),
+      added: date,
       tags: [v.home.beat, "video"].filter(Boolean),
       source: v.home.name,
       url: `https://www.youtube.com/watch?v=${v.vid}`,

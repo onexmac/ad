@@ -14,6 +14,7 @@
   <symbol id="g-ang" viewBox="0 0 16 16"><path d="M2 13h12M2 13l10-9"/></symbol>
   <symbol id="g-box" viewBox="0 0 12 12"><rect x="1.5" y="1.5" width="9" height="9"/><path d="M1.5 10.5l9-9"/></symbol>
   <symbol id="g-sym" viewBox="0 0 16 16"><path d="M4 4.5h8M2 8h12M4 11.5h8"/></symbol>
+  <symbol id="g-frame" viewBox="0 0 16 16"><rect x="3.5" y="2" width="9" height="12"/><path d="M3.5 11l3-3 2.5 2.5 1.5-1.5 2 2"/></symbol>
   <symbol id="g-coin" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M10 6.2c-.4-.8-1.2-1.2-2-1.2-1.2 0-2 .6-2 1.5 0 2 4 1 4 3 0 .9-.9 1.5-2 1.5-.9 0-1.7-.4-2.1-1.2M8 3.8v8.4"/></symbol>
 </svg>
 
@@ -27,7 +28,7 @@
   </div>
   <dl class="tb">
     <div><dt>DWG</dt><dd>S2-ENGINE</dd></div>
-    <div><dt>APP</dt><dd>UPDATR 3.0.0</dd></div>
+    <div><dt>APP</dt><dd>UPDATR 3.1.1</dd></div>
     <div><dt>REV</dt><dd><button type="button" class="ver" data-ver aria-label="Version {{VERSION}}: list of changes">v{{VERSION}}</button></dd></div>
     <div><dt>DATE</dt><dd>08-DEC-2026</dd></div>
     <div><dt>CODE</dt><dd>1 849 L + 99 L rules</dd></div>
@@ -84,7 +85,7 @@
 
     <div class="st" data-k="G"><button type="button" class="dat" aria-label="Send a story from G">G</button>
       <div class="fcf"><span class="g"><svg class="gl"><use href="#g-par"/></svg></span><b>EDITION</b><span>GITHUB</span><span class="ref">F</span></div>
-      <p class="det">Brief.parse → merge W## → trailers<br>(game channels · 15 studios ≤ 10/wk) → magazines<br>(8 titles · F1 ≤ 10/run) → photos<br>→ cover → W##.json → commit main</p>
+      <p class="det">Brief.parse → merge W## → trailers<br>(game channels · 15 studios ≤ 10/wk) → magazines<br>(8 titles ≤ 10/day) → photoshoots<br>(6 titles ≤ 5/day) → photos → stand-ins<br>→ cover → W##.json → commit main</p>
     </div>
 
     <div class="st" data-k="H"><button type="button" class="dat" aria-label="Send a story from H">H</button>
@@ -145,7 +146,15 @@
 
   <h3 class="sub">MAGAZINES · magz.mjs</h3>
   <div id="magz"></div>
-  <p class="fn">Not games news: no gate above touches them, and no model. Off: GQ · Vogue · The New Yorker · Vox · Popular Mechanics · Dwell (403) · Edge (no feed of its own).</p>
+  <p class="fn">Not games news: no gate above touches them, and no model. Off: GQ · Vogue · The New Yorker · Vox · Popular Mechanics · Dwell (403) · Edge (no feed of its own) · F1 (its videos won't play embedded).</p>
+
+  <h3 class="sub">PHOTOSHOOTS · shoots.mjs</h3>
+  <div id="shoots"></div>
+  <p class="fn">A shoot is told by its page, not its title: its own large photos, each counted once at its largest (Expansión, Hearst, Condé Nast, Future, WordPress each name one picture at many sizes), most of them upright. Read on GitHub's runner: ELLE and GQ México turn this drawing's sandbox away, not s2.</p>
+
+  <h3 class="sub">STAND-INS · standin.mjs</h3>
+  <div id="standins"></div>
+  <p class="fn">For a story whose pages gave no picture. Marked as a stand-in; the open article says so, and from where.</p>
 </section>
 
 <!-- SHEET 04 -->

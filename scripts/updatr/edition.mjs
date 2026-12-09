@@ -67,7 +67,11 @@ import { coverName, coverNames, hasCover, makeCover, pruneCovers } from "./cover
 import { RULES, s2Brief } from "./s2/index.mjs";
 import { capOf, costOf, openStore } from "./s2/store.mjs";
 import { isScreen, sameFilm, screenTrailers } from "./s2/screen.mjs";
-import { isMagz, magzArticles } from "./s2/magz.mjs";
+import { isMagz as isMagazine, magzArticles, stillOn } from "./s2/magz.mjs";
+import { isShoot, shootPieces } from "./s2/shoots.mjs";
+import { standIns } from "./standin.mjs";
+// The magazines' two lanes (Featured's articles, the Photoshoots), apart from the games' everywhere.
+const isMagz = (e) => isMagazine(e) || isShoot(e);
 import { datePosters } from "./s2/dates.mjs";
 import { fold, namesOf } from "../../lib/updatr/tells.mjs";
 
@@ -409,7 +413,8 @@ async function main() {
 
   // A story that continues from an earlier week keeps the photo it had.
   const earlier = new Map((previous?.items ?? []).map((e) => [e.id, e]));
-  const withOld = (list) => list.map((e) => ({ ...e, image: e.image ?? earlier.get(e.id)?.image ?? null }));
+  // Each comes stamped with today: the app's issue for a day is that day's own (Stored.added).
+  const withOld = (list) => list.map((e) => ({ ...e, image: e.image ?? earlier.get(e.id)?.image ?? null, added: date }));
 
   // Other pages found for an entry that had no picture: its picture is looked for there.
   const morePages = new Map(clean.pictures.map((p) => [p.id, p.also]));
@@ -468,12 +473,20 @@ async function main() {
     }
   }
   // The magazines' pieces (s2/magz.mjs), for the Featured pages: their own lane, never the games'.
-  let magz = pool.filter(isMagz);
+  let magz = stillOn(RULES, pool.filter(isMagazine));
+  let shoots = pool.filter(isShoot);
   if (channels) {
     try {
-      magz = await magzArticles({ rules: RULES, date, days, kept: magz });
+      magz = await magzArticles({ rules: RULES, date, days, kept: magz.filter(isMagazine), seen: (previous?.suggestions ?? []).filter(isMagazine) });
     } catch (err) {
       console.warn(`magz: skipped (${err instanceof Error ? err.message : err})`);
+      magz = magz.filter(isMagazine);
+    }
+    // The photoshoots (s2/shoots.mjs), for the Photoshoots pages.
+    try {
+      shoots = await shootPieces({ rules: RULES, date, days, kept: shoots, seen: (previous?.suggestions ?? []).filter(isShoot) });
+    } catch (err) {
+      console.warn(`shoots: skipped (${err instanceof Error ? err.message : err})`);
     }
   }
   let reels = kept;
@@ -502,7 +515,13 @@ async function main() {
   // its own. Stories never go, so `told` keeps its length. Next run, the story
   // carries the video and channelTrailers fills the place.
   [told, reels, shorts] = fold([told, reels, shorts], namesOf(FRANCHISES));
-  const shot = await attachShots([...told, ...reels, ...shorts]);
+  // A story whose pages gave no picture: one of its topic's, in its place (standin.mjs).
+  let shot = await attachShots([...told, ...reels, ...shorts]);
+  try {
+    shot = await standIns(shot, { franchises: FRANCHISES, rules: RULES });
+  } catch (err) {
+    console.warn(`standin: skipped (${err instanceof Error ? err.message : err})`);
+  }
   // The posters' dates from the issue's own stories (s2/dates.mjs): by rule,
   // else one small query a game, within the month's cap. The audit's dated
   // posters stand; its undated ones give way.
@@ -525,7 +544,7 @@ async function main() {
     updatedAt: new Date().toISOString(),
     isSample: false,
     items: shot.slice(0, items.length).map(store),
-    suggestions: [...shot.slice(items.length), ...magz].map(store),
+    suggestions: [...shot.slice(items.length), ...magz, ...shoots].map(store),
     next,
     ...(current?.cover ? { cover: current.cover } : {}),
     run,
@@ -556,7 +575,7 @@ async function main() {
   if (s2) await s2.store.log({ ...s2.run, audit: audited, edition: run, file, items: edition.items.length, suggestions: edition.suggestions.length }).catch(() => {});
   console.log(
     `wrote ${file} (${run}): Nº${week}, ${edition.items.length} entries (${clean.items.length} new or updated), ` +
-      `${edition.suggestions.length} suggestions (${edition.suggestions.filter(isReel).length} of them the channels' trailers, ${edition.suggestions.filter((e) => e.random).length} Random's, ${edition.suggestions.filter(isMagz).length} the magazines')`,
+      `${edition.suggestions.length} suggestions (${edition.suggestions.filter(isReel).length} of them the channels' trailers, ${edition.suggestions.filter((e) => e.random).length} Random's, ${edition.suggestions.filter(isMagazine).length} the magazines', ${edition.suggestions.filter(isShoot).length} photoshoots)`,
   );
   await writeManifest();
 }

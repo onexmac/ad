@@ -377,7 +377,12 @@ export async function makeCover(edition, franchises, { force = false, dry = fals
   const base = path.join(OUT, name);
   if (hasCover(edition) && !force) return edition.cover;
 
-  const story = (await pickStory(edition.items, franchises, { avoid, not })) ?? (await pickStory(edition.items, franchises, { not }));
+  // Today's stories first: the day's issue holds only what came today (Item.added; lib/updatr/editions.ts).
+  const today = edition.items.filter((i) => i.added === edition.date);
+  const story =
+    (today.length ? ((await pickStory(today, franchises, { avoid, not })) ?? (await pickStory(today, franchises, { not }))) : null) ??
+    (await pickStory(edition.items, franchises, { avoid, not })) ??
+    (await pickStory(edition.items, franchises, { not }));
   if (!story) {
     log("cover: no followed game in the issue has a trailer");
     return null;

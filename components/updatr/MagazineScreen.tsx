@@ -6,7 +6,7 @@ import { springs } from "@/lib/histok/springs";
 import { haptic } from "@/lib/histok/haptic";
 import { kindLabel, kindOrder, type Franchise, type Item, type Kind } from "@/data/updatr/types";
 import { SNAPSHOT, countdown, daysFrom, dot, pad, spell } from "@/lib/updatr/format";
-import { buildIssue, isMagz, isReel, stillOf } from "@/lib/updatr/issue";
+import { buildIssue, isMagz, isReel, isShoot, stillOf } from "@/lib/updatr/issue";
 import { HoldImage, type OpenFrom } from "./HoldImage";
 import { Detail, PlayGlyph } from "./Detail";
 import { Row } from "./GridScreen";
@@ -324,9 +324,16 @@ export function MagazineScreen({
   const visit = `${ed.year}-${ed.week}-${ed.updatedAt}`;
   const taste = useFrozenTaste(visit);
   const parts = useFrozenMix(visit);
-  const plan = useMemo(() => storiesFor(ed.items.length, parts), [ed, parts]);
+  // A daily issue is the day's run whole: s2 already weighed it by the mix and
+  // filled what one part lacked from the next (scripts/updatr/s2/rules.mjs, pick).
+  const plan = useMemo(() => {
+    if (!ed.daily) return storiesFor(ed.items.length, parts);
+    const new_ = ed.suggestions.filter((i) => i.franchise === BEYOND && !isReel(i));
+    return { own: ed.items.length, sources: new_.filter((i) => !i.random).length, random: new_.filter((i) => i.random).length };
+  }, [ed, parts]);
   const pickFor = useMemo(() => {
-    const older = eds.filter((e) => e.year * 100 + e.week < ed.year * 100 + ed.week).slice(0, 6);
+    // A daily issue is the day's own news: no earlier week fills it (lib/updatr/editions.ts).
+    const older = ed.daily ? [] : eds.filter((e) => e.year * 100 + e.week < ed.year * 100 + ed.week).slice(0, 6);
     // The new content is video games news: what the research brought from
     // beyond the list (the radar), this week's and earlier weeks' still to
     // come. An earlier week's entry on a followed game is not part of it.
@@ -417,6 +424,7 @@ export function MagazineScreen({
         benched,
         full: ed.run === "full",
         magz: ed.suggestions.filter(isMagz),
+        shoots: ed.suggestions.filter(isShoot),
         feature: look !== "hyperion",
       }),
     [items, franchises, posters, ed, parts, benched, look],
@@ -1573,7 +1581,7 @@ export function MagazineScreen({
   // A look with pages of its own brings them; every look ends on the same three.
   const custom = look === "hyperion" ? hyperionPages(ctx) : look === "spine" ? spinePages(ctx) : null;
   // What a channel's video is counted among: in hyperion, the pages it is on (the playlists, the Shorts, the wardrobe for a reveal, Film & TV).
-  const playlistOf = (item: Item) => (look === "hyperion" ? ([issue.shorts, issue.wardrobe, issue.reels, issue.screen, issue.featured].find((l) => l.some((i) => i.id === item.id)) ?? issue.reels) : issue.trailers);
+  const playlistOf = (item: Item) => (look === "hyperion" ? ([issue.shorts, issue.wardrobe, issue.reels, issue.screen, issue.featured, issue.shoots].find((l) => l.some((i) => i.id === item.id)) ?? issue.reels) : issue.trailers);
   const pages = [...(custom ?? specs), ...tail];
   const folioOf: Record<string, string> = Object.fromEntries(pages.map((s, i) => [s.id, pad(i + 1)]));
   const classicContents = [
@@ -1727,8 +1735,8 @@ export function MagazineScreen({
             like={(say) => <ItemLike item={openItem} say={say} />}
             onFollowChange={(on) => nudge(openItem, "follow", on)}
             position={
-              // A channel's trailer is counted among the trailers (in hyperion, among what is only a video), a story among the issue's.
-              isReel(openItem)
+              // A channel's trailer is counted among the trailers (in hyperion, among what is only a video), a magazine's piece or shoot among its section's, a story among the issue's.
+              isReel(openItem) || isMagz(openItem) || isShoot(openItem)
                 ? `${pad(Math.max(1, playlistOf(openItem).findIndex((i) => i.id === openItem.id) + 1))} / ${pad(playlistOf(openItem).length)}`
                 : `${pad(Math.max(1, issue.all.findIndex((i) => i.id === openItem.id) + 1))} / ${pad(issue.all.length)}`
             }

@@ -21,7 +21,7 @@ import { z } from "zod";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 /** What the reader follows (shared with the app). */
 export const FRANCHISES = JSON.parse(fs.readFileSync(path.join(ROOT, "data/updatr/franchises.json"), "utf8"));
-export const KINDS = ["game", "collab", "skin", "character", "movie", "book", "tv", "article"];
+export const KINDS = ["game", "collab", "skin", "character", "movie", "book", "tv", "article", "shoot"];
 export const STATUSES = ["out", "live", "upcoming"];
 
 const day = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
@@ -51,7 +51,7 @@ export const Entry = z.object({
 });
 
 /** The followed games (the posters at the top are theirs; film, books, TV and the radar have none). */
-export const GAMES = FRANCHISES.filter((f) => !["film", "books", "tv", "radar", "magz"].includes(f.id)).map((f) => f.id);
+export const GAMES = FRANCHISES.filter((f) => !["film", "books", "tv", "radar", "magz", "shoots"].includes(f.id)).map((f) => f.id);
 
 /** A game's next season or major update, as the model writes it. */
 export const NextModel = z.object({
@@ -138,6 +138,19 @@ export const Stored = z.object({
   reel: z.boolean().optional(),
   /** Random's: from any top source, on the topics the reader sees most (lib/updatr/mix.ts), not only from the reader's sources. */
   random: z.boolean().optional(),
+  /**
+   * The day (Costa Rica) the run that brought it ran: each day's issue holds
+   * only that day's (Marcos, 9 Dec: "Each daily edition (between times of the
+   * day is ok) cannot repeat news from yesterday"; MagazineScreen).
+   */
+  added: day.optional(),
+  /** A photoshoot's photos, the first the plate's (scripts/updatr/s2/shoots.mjs): opened, a vertical gallery. */
+  photos: z.array(z.string()).optional(),
+  /**
+   * A stand-in picture: the story's page had none, so one of its topic's
+   * (scripts/updatr/standin.mjs), and where it is from.
+   */
+  standin: z.object({ from: z.string(), topic: z.string(), page: z.string().optional() }).optional(),
   /** When the 1 pm refresh rotated it out of the live issue (the reader had seen it); the 7 pm full edition brings it back (edition.mjs). */
   away: z.string().optional(),
 });

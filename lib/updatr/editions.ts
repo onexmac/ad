@@ -26,10 +26,23 @@ export type Edition = {
   cover?: Cover;
   /** Which of the day's editions wrote it last: the 7 pm full one runs to more pages a section. */
   run?: "morning" | "refresh" | "full";
+  /** Its stories carry the day they came (Item.added): the issue is the day's own, older weeks add nothing. */
+  daily?: boolean;
 };
 
 /** What the live issue shows: not what the refresh rotated out. */
 const live = (list: Item[] | undefined) => (list ?? []).filter((i) => !i.away);
+
+/**
+ * A day's issue is that day's news (Marcos, 9 Dec: "Each daily edition
+ * (between times of the day is ok) cannot repeat news from yesterday"): of
+ * the week's stories and magazine pieces, the ones that came today (`added`,
+ * stamped by scripts/updatr/edition.mjs), and the cover's. The trailers and
+ * Shorts keep their week's playlists. A week written before the stamp shows
+ * as it was.
+ */
+const today = (r: Edition, list: Item[]) => list.filter((i) => i.reel || i.added === r.date || i.id === r.cover?.item);
+const stamped = (r: Edition) => [...(r.items ?? []), ...(r.suggestions ?? [])].some((i) => i.added);
 
 const NAMES = namesOf(franchiseList);
 
@@ -40,8 +53,21 @@ const NAMES = namesOf(franchiseList);
  */
 const asEdition = (raw: unknown): Edition => {
   const r = raw as Edition;
-  const [items, suggestions] = fold([live(r.items), live(r.suggestions)], NAMES) as [Item[], Item[]];
-  return { year: r.year, week: r.week, date: r.date, updatedAt: r.updatedAt, items, suggestions, next: r.next ?? [], ...(r.cover ? { cover: r.cover } : {}), ...(r.run ? { run: r.run } : {}) };
+  const daily = stamped(r);
+  const day = (list: Item[]) => (daily ? today(r, list) : list);
+  const [items, suggestions] = fold([day(live(r.items)), day(live(r.suggestions))], NAMES) as [Item[], Item[]];
+  return {
+    year: r.year,
+    week: r.week,
+    date: r.date,
+    updatedAt: r.updatedAt,
+    items,
+    suggestions,
+    next: r.next ?? [],
+    ...(r.cover ? { cover: r.cover } : {}),
+    ...(r.run ? { run: r.run } : {}),
+    ...(daily ? { daily } : {}),
+  };
 };
 
 export const editions: Edition[] = rawEditions.map(asEdition);

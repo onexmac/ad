@@ -29,7 +29,8 @@
       "genre": "FPS",
       "source": "Steam",
       "url": "https://store.steampowered.com/news/app/1938090/view/1851095567573506",
-      "image": "https://clan.akamai.steamstatic.com/images/42501705/72557d51fa56d6f869fc7d9512314ca4ffaf1a8f.jpg"
+      "image": "https://clan.akamai.steamstatic.com/images/42501705/72557d51fa56d6f869fc7d9512314ca4ffaf1a8f.jpg",
+      "added": "2026-12-07"
     },
     {
       "id": "tf-update-12-6-0",
@@ -53,7 +54,8 @@
       "genre": "Arena shooter",
       "source": "Steam",
       "url": "https://store.steampowered.com/news/app/2073850/view/1851095567572273",
-      "image": "https://clan.akamai.steamstatic.com/images/42849803/6eaeb0a8eed3c4426689d71644859ca834f89d92.png"
+      "image": "https://clan.akamai.steamstatic.com/images/42849803/6eaeb0a8eed3c4426689d71644859ca834f89d92.png",
+      "added": "2026-12-07"
     },
     {
       "id": "zzz-version-3-4-the-finality-of-the-day-upda",
@@ -85,7 +87,8 @@
         "title": "Version 3.4 Teaser - \"The Finality of the Day\" | Zenless Zone Zero",
         "by": "Zenless Zone Zero",
         "thumb": "https://i.ytimg.com/vi/oSNwzOoxpM4/maxresdefault.jpg"
-      }
+      },
+      "added": "2026-12-07"
     }
   ],
   "suggestions": [
@@ -119,7 +122,8 @@
         "title": "Gran Turismo 7 - December Update 1.73 | PS5, PS4 & PS VR2 Games",
         "by": "PlayStation",
         "thumb": "https://i.ytimg.com/vi/PmTO4BWAUFA/maxresdefault.jpg"
-      }
+      },
+      "added": "2026-12-09"
     },
     {
       "id": "rdr-dyson-spheres-and-magnetism-in-the-plane",
@@ -149,7 +153,8 @@
         "title": "The Planet Crafter - Magnetaris DLC Launch Trailer",
         "by": "ID@XBOX",
         "thumb": "https://i.ytimg.com/vi/qQjQX5Ci_J0/maxresdefault.jpg"
-      }
+      },
+      "added": "2026-12-08"
     },
     {
       "id": "rdr-phasmophobia-launches-42-edgefield-road",
@@ -179,7 +184,8 @@
         "title": "Phasmophobia - Edgefield Rework Launch Trailer",
         "by": "ID@XBOX",
         "thumb": "https://i.ytimg.com/vi/yJcibx-_gww/maxresdefault.jpg"
-      }
+      },
+      "added": "2026-12-08"
     },
     {
       "id": "rdr-cairn-is-coming-to-xbox-learn-more-about",
@@ -203,7 +209,8 @@
       "genre": "Adventure",
       "source": "Xbox Wire",
       "url": "https://news.xbox.com/en-us/2026/12/08/cairn-is-coming-to-xbox-beautiful-survival-climber-adventure",
-      "image": "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/Cairn_OnlyTheMountain_2-1408b3b615a2ad22744e-1024x576.jpg"
+      "image": "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/Cairn_OnlyTheMountain_2-1408b3b615a2ad22744e-1024x576.jpg",
+      "added": "2026-12-08"
     },
     {
       "id": "rdr-invasion-of-the-automatons-in-helldivers",
@@ -234,7 +241,8 @@
         "title": "Helldivers 2 - \"Wings of Annihilation\" Major Update | PS5 & PC Games",
         "by": "PlayStation",
         "thumb": "https://i.ytimg.com/vi/ySYOynqgczk/maxresdefault.jpg"
-      }
+      },
+      "added": "2026-12-08"
     },
     {
       "id": "rdr-announcing-nickelodeon-cozy-adventures-c",
@@ -258,7 +266,8 @@
       "genre": "Cozy adventure",
       "source": "PlayStation Blog",
       "url": "https://blog.playstation.com/2026/12/08/announcing-nickelodeon-cozy-adventures-coming-to-ps5-spring-2027",
-      "image": "https://live.staticflickr.com/65535/55686645224_382d810f5f_4k.jpg"
+      "image": "https://live.staticflickr.com/65535/55686645224_382d810f5f_4k.jpg",
+      "added": "2026-12-08"
     },
     {
       "id": "rdr-invincible-vs-get-an-exclusive-behind-th",
@@ -290,7 +299,8 @@
         "title": "Tricky & Sticky | Agent Spider Deep Dive - Invincible VS",
         "by": "XBOX",
         "thumb": "https://i.ytimg.com/vi/mUj_5SsmBMc/maxresdefault.jpg"
-      }
+      },
+      "added": "2026-12-07"
     },
     {
       "id": "rdr-ananta-launches-on-ps5-january-15-2027-n",
@@ -322,7 +332,8 @@
         "title": "Ananta - Gameplay Trailer | PS5 Games",
         "by": "PlayStation",
         "thumb": "https://i.ytimg.com/vi/p5qLy5r5fY8/maxresdefault.jpg"
-      }
+      },
+      "added": "2026-12-07"
     },
     {
       "id": "rdr-marvel-s-wolverine-december-update-out-t",
@@ -352,7 +363,8 @@
         "title": "Marvel's Wolverine - Game Update (Dec 2026) Trailer | PS5 Games",
         "by": "PlayStation",
         "thumb": "https://i.ytimg.com/vi/KvvBXiOnzts/maxresdefault.jpg"
-      }
+      },
+      "added": "2026-12-07"
     },
     {
       "id": "rdr-beneath-the-misty-canals-where-winds-mee",
@@ -377,7 +389,8 @@
       "genre": "Open-world action RPG",
       "source": "Xbox Wire",
       "url": "https://news.xbox.com/en-us/2026/12/04/where-winds-meets-biggest-expansion-jiangnan-arrives-december-25",
-      "image": "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/Image-1-2030c2b8c16f8b1d6ec5-1024x576.jpg"
+      "image": "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/Image-1-2030c2b8c16f8b1d6ec5-1024x576.jpg",
+      "added": "2026-12-07"
     },
     {
       "id": "rdr-ufc-6-pride-fc-expansion-gameplay-detail",
@@ -409,7 +422,8 @@
         "title": "EA Sports UFC 6 - Pride FC Expansion | PS5 Games",
         "by": "PlayStation",
         "thumb": "https://i.ytimg.com/vi/tQ0QGyKxDog/maxresdefault.jpg"
-      }
+      },
+      "added": "2026-12-07"
     },
     {
       "id": "rdr-playstation-portal-update-brings-cloud-s",
@@ -440,7 +454,8 @@
         "title": "PlayStation Family app - Managing Playtime",
         "by": "PlayStation",
         "thumb": "https://i.ytimg.com/vi/zO43OCrxtNM/maxresdefault.jpg"
-      }
+      },
+      "added": "2026-12-07"
     },
     {
       "id": "rdr-how-tiny-bookshop-s-new-expansion-hides",
@@ -464,7 +479,8 @@
       ],
       "source": "Xbox Wire",
       "url": "https://news.xbox.com/en-us/2026/12/07/how-tiny-bookshops-new-expansion-hides-a-mystery",
-      "image": "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/School_Xbox_1920x1080-a70a63f8767d77964c86-scaled.jpeg"
+      "image": "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/School_Xbox_1920x1080-a70a63f8767d77964c86-scaled.jpeg",
+      "added": "2026-12-07"
     },
     {
       "id": "rdr-survival-machine-arrives-on-xbox-how-we",
@@ -496,7 +512,8 @@
         "title": "Survival Machine Launch Trailer",
         "by": "ID@XBOX",
         "thumb": "https://i.ytimg.com/vi/a89IcJnH5hY/maxresdefault.jpg"
-      }
+      },
+      "added": "2026-12-07"
     },
     {
       "id": "rdr-rayman-legends-retold-out-now-building-o",
@@ -521,7 +538,8 @@
       "genre": "Platformer",
       "source": "Xbox Wire",
       "url": "https://news.xbox.com/en-us/2026/12/03/rayman-legends-retold-art-direction",
-      "image": "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/RLR_SC_Hairlico_4K-ba92be7f9066161cf1a5-1024x576.jpg"
+      "image": "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/RLR_SC_Hairlico_4K-ba92be7f9066161cf1a5-1024x576.jpg",
+      "added": "2026-12-07"
     },
     {
       "id": "rdr-how-one-ghost-sketch-became-waltz-and-ja",
@@ -545,7 +563,8 @@
       "genre": "Adventure",
       "source": "PlayStation Blog",
       "url": "https://blog.playstation.com/2026/12/02/how-one-ghost-sketch-became-waltz-and-jam-coming-to-ps5-on-december-3",
-      "image": "https://live.staticflickr.com/65535/55661911916_11b5da32ea_5k.jpg"
+      "image": "https://live.staticflickr.com/65535/55661911916_11b5da32ea_5k.jpg",
+      "added": "2026-12-07"
     },
     {
       "id": "rdr-blizzard-announces-blizzcon-2028",
@@ -565,7 +584,8 @@
       ],
       "source": "Xbox Wire",
       "url": "https://news.xbox.com/en-us/2026/12/07/blizzard-announces-blizzcon-2028",
-      "image": "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/2026_EOY_XboxWire_Hero_1920x1080-34deeacf9f45bf85a69e.jpg"
+      "image": "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/2026_EOY_XboxWire_Hero_1920x1080-34deeacf9f45bf85a69e.jpg",
+      "added": "2026-12-07"
     },
     {
       "id": "rdr-neverness-to-everness-version-1-6-update",
@@ -590,7 +610,8 @@
       "source": "Gematsu",
       "url": "https://gematsu.com/2026/12/neverness-to-everness-version-1-6-update-crimson-vows-and-final-bows-launches-december-23",
       "image": "https://www.gematsu.com/wp-content/uploads/2026/12/NTE-Update_12-09-26.jpg",
-      "random": true
+      "random": true,
+      "added": "2026-12-09"
     },
     {
       "id": "rdr-sonic-and-amy-travel-through-time-to-ave",
@@ -614,7 +635,8 @@
       "source": "GamesRadar+",
       "url": "https://gamesradar.com/entertainment/live-action-movies/sonic-4-trailer",
       "image": "https://cdn.mos.cms.futurecdn.net/7QCbRGKUYjDYxQ2SCXa6QT-1920-80.jpg",
-      "random": true
+      "random": true,
+      "added": "2026-12-09"
     },
     {
       "id": "rdr-action-adventure-metroidvania-game-xplor",
@@ -639,7 +661,8 @@
       "source": "Gematsu",
       "url": "https://gematsu.com/2026/12/action-adventure-metroidvania-game-xplorite-launches-march-18-2027-for-ps5-xbox-series-switch-and-pc",
       "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Xplroite-Date_12-08-26.jpg",
-      "random": true
+      "random": true,
+      "added": "2026-12-09"
     },
     {
       "id": "rdr-time-loop-rpg-rewinding-cadence-first-lo",
@@ -663,7 +686,8 @@
       "source": "Gematsu",
       "url": "https://gematsu.com/2026/12/time-loop-rpg-rewinding-cadence-first-loop-closed-beta-test-sign-ups-now-available",
       "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Rewinding-Cadence-PV_12-07-26.jpg",
-      "random": true
+      "random": true,
+      "added": "2026-12-08"
     },
     {
       "id": "rdr-the-precinct-coming-to-switch-2-on-decem",
@@ -689,7 +713,8 @@
       "source": "Gematsu",
       "url": "https://gematsu.com/2026/12/the-precinct-coming-to-switch-2-on-december-17",
       "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Precinct-Switch-2_12-08-26.jpg",
-      "random": true
+      "random": true,
+      "added": "2026-12-08"
     },
     {
       "id": "rdr-rockbeasts-launches-january-27-2027-for",
@@ -715,7 +740,8 @@
       "source": "Gematsu",
       "url": "https://gematsu.com/2026/12/rockbeasts-launches-january-27-2027-for-ps5-and-pc-later-in-2027-for-xbox-series-and-switch-2",
       "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Rockbeasts-Date_12-07-26.jpg",
-      "random": true
+      "random": true,
+      "added": "2026-12-08"
     },
     {
       "id": "rdr-path-of-exile-2-1-0-patch-notes-are-over",
@@ -740,7 +766,8 @@
       "source": "GamesRadar+",
       "url": "https://gamesradar.com/games/action-rpg/path-of-exile-2s-1-0-patch-notes-are-over-35-000-words-long-introducing-the-last-2-acts-in-the-story-couch-co-op-and-more-for-the-action-rpg",
       "image": "https://cdn.mos.cms.futurecdn.net/roqCkW6y6ZNKt2kL2dfpei-1920-80.jpg",
-      "random": true
+      "random": true,
+      "added": "2026-12-08"
     },
     {
       "id": "rdr-kitaria-fables-2-launches-april-22-2027",
@@ -766,7 +793,8 @@
       "source": "Gematsu",
       "url": "https://gematsu.com/2026/12/kitaria-fables-2-launches-april-22-2027",
       "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Kitaria-2-Date_12-05-26.jpg",
-      "random": true
+      "random": true,
+      "added": "2026-12-07"
     },
     {
       "id": "rdr-doom-breaker-roguelike-action-game-annou",
@@ -791,7 +819,8 @@
       "source": "Gematsu",
       "url": "https://gematsu.com/2026/12/doom-breaker-roguelike-action-game-announced-for-ps5-xbox-series-switch-2-and-pc",
       "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Doom-Breaker-Game_12-04-26.jpg",
-      "random": true
+      "random": true,
+      "added": "2026-12-07"
     },
     {
       "id": "rdr-inazuma-eleven-victory-road-content-pack",
@@ -816,7 +845,8 @@
       "source": "Gematsu",
       "url": "https://gematsu.com/2026/12/inazuma-eleven-victory-road-content-packed-demo-launches-december-14",
       "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Inazuma-Eleven-Demo_12-07-26.jpg",
-      "random": true
+      "random": true,
+      "added": "2026-12-07"
     },
     {
       "id": "rdr-starfinder-afterlight-launches-in-early",
@@ -842,7 +872,8 @@
       "source": "Gematsu",
       "url": "https://gematsu.com/2026/12/starfinder-afterlight-launches-in-early-access-on-january-21-2027",
       "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Starfinder-EA-Date_12-07-26.jpg",
-      "random": true
+      "random": true,
+      "added": "2026-12-07"
     },
     {
       "id": "trl-ancestors-humankind-odyssey-launch",
@@ -871,7 +902,8 @@
         "by": "PlayStation",
         "thumb": "https://i.ytimg.com/vi/UPXLXUyNa3w/maxresdefault.jpg"
       },
-      "reel": true
+      "reel": true,
+      "added": "2026-12-08"
     },
     {
       "id": "trl-fallout-shelter-experiment",
@@ -902,7 +934,8 @@
         "by": "Prime Video",
         "thumb": "https://i.ytimg.com/vi/tD7tEBYlC5I/maxresdefault.jpg"
       },
-      "reel": true
+      "reel": true,
+      "added": "2026-12-09"
     },
     {
       "id": "trl-ghost-tsushima-legends-anime",
@@ -932,7 +965,8 @@
         "by": "Crunchyroll",
         "thumb": "https://i.ytimg.com/vi/B0616nDdsTE/maxresdefault.jpg"
       },
-      "reel": true
+      "reel": true,
+      "added": "2026-12-09"
     },
     {
       "id": "trl-godzilla-kong-supernova",
@@ -963,7 +997,8 @@
         "by": "Warner Bros.",
         "thumb": "https://i.ytimg.com/vi/7-H5jiGZeTM/maxresdefault.jpg"
       },
-      "reel": true
+      "reel": true,
+      "added": "2026-12-09"
     },
     {
       "id": "trl-guns-of-eschaton-launch",
@@ -992,7 +1027,8 @@
         "by": "GameTrailers",
         "thumb": "https://i.ytimg.com/vi/-jxOOiz-FDk/maxresdefault.jpg"
       },
-      "reel": true
+      "reel": true,
+      "added": "2026-12-08"
     },
     {
       "id": "trl-harry-potter-philosopher-stone",
@@ -1022,7 +1058,8 @@
         "by": "HBO Max",
         "thumb": "https://i.ytimg.com/vi/5wUzpKCAD6k/maxresdefault.jpg"
       },
-      "reel": true
+      "reel": true,
+      "added": "2026-12-09"
     },
     {
       "id": "trl-marathon-deathmatch-overview",
@@ -1050,7 +1087,8 @@
         "by": "Marathon",
         "thumb": "https://i.ytimg.com/vi/WaD5tYxtfRo/maxresdefault.jpg"
       },
-      "reel": true
+      "reel": true,
+      "added": "2026-12-09"
     },
     {
       "id": "trl-marathon-expedition-pve-overview",
@@ -1078,7 +1116,8 @@
         "by": "Marathon",
         "thumb": "https://i.ytimg.com/vi/a9-ociU9GVM/maxresdefault.jpg"
       },
-      "reel": true
+      "reel": true,
+      "added": "2026-12-08"
     },
     {
       "id": "trl-microsoft-flight-simulator-embraer-praetor-6",
@@ -1107,7 +1146,8 @@
         "by": "XBOX",
         "thumb": "https://i.ytimg.com/vi/5ysdaQzEUSo/maxresdefault.jpg"
       },
-      "reel": true
+      "reel": true,
+      "added": "2026-12-08"
     },
     {
       "id": "trl-minecraft-deep-freeze",
@@ -1135,7 +1175,8 @@
         "by": "PlayStation",
         "thumb": "https://i.ytimg.com/vi/mexNAGKMWSY/maxresdefault.jpg"
       },
-      "reel": true
+      "reel": true,
+      "added": "2026-12-08"
     },
     {
       "id": "trl-runescape-dragonwilds-luminance-gameplay",
@@ -1165,7 +1206,8 @@
         "by": "PlayStation",
         "thumb": "https://i.ytimg.com/vi/B811c5mcVX0/maxresdefault.jpg"
       },
-      "reel": true
+      "reel": true,
+      "added": "2026-12-08"
     },
     {
       "id": "trl-silver-palace-house-of-greed",
@@ -1193,7 +1235,8 @@
         "by": "IGN",
         "thumb": "https://i.ytimg.com/vi/CjWiVKoURLk/maxresdefault.jpg"
       },
-      "reel": true
+      "reel": true,
+      "added": "2026-12-09"
     },
     {
       "id": "trl-spiral",
@@ -1223,7 +1266,8 @@
         "by": "Warner Bros.",
         "thumb": "https://i.ytimg.com/vi/DC8LYmFn3TY/maxresdefault.jpg"
       },
-      "reel": true
+      "reel": true,
+      "added": "2026-12-09"
     },
     {
       "id": "trl-talaka-release-date",
@@ -1252,7 +1296,8 @@
         "by": "PlayStation",
         "thumb": "https://i.ytimg.com/vi/IebosohgtDk/maxresdefault.jpg"
       },
-      "reel": true
+      "reel": true,
+      "added": "2026-12-09"
     },
     {
       "id": "trl-teardown-rally-launch",
@@ -1281,7 +1326,8 @@
         "by": "XBOX",
         "thumb": "https://i.ytimg.com/vi/m_3NKyC1CFc/maxresdefault.jpg"
       },
-      "reel": true
+      "reel": true,
+      "added": "2026-12-08"
     },
     {
       "id": "trl-thank-you-finals",
@@ -1308,7 +1354,8 @@
         "by": "THE FINALS",
         "thumb": "https://i.ytimg.com/vi/75BprceCEzc/maxresdefault.jpg"
       },
-      "reel": true
+      "reel": true,
+      "added": "2026-12-08"
     },
     {
       "id": "trl-to-every-creature-announcement",
@@ -1338,7 +1385,8 @@
         "by": "Indie Games Hub",
         "thumb": "https://i.ytimg.com/vi/6dXBV0h7OY0/maxresdefault.jpg"
       },
-      "reel": true
+      "reel": true,
+      "added": "2026-12-09"
     },
     {
       "id": "trl-decisive-battle-unextinguished-flames-of-sun",
@@ -1367,7 +1415,8 @@
         "by": "Zenless Zone Zero",
         "thumb": "https://i.ytimg.com/vi/W90kuxizNCg/maxresdefault.jpg"
       },
-      "reel": true
+      "reel": true,
+      "added": "2026-12-08"
     },
     {
       "id": "trl-season-6-chasing-shadows-launch",
@@ -1396,7 +1445,8 @@
         "by": "Nintendo of America",
         "thumb": "https://i.ytimg.com/vi/cPGWzqtETfc/maxresdefault.jpg"
       },
-      "reel": true
+      "reel": true,
+      "added": "2026-12-07"
     },
     {
       "id": "trl-simpsons-vs-future-movie-teaser",
@@ -1426,7 +1476,8 @@
         "by": "IGN",
         "thumb": "https://i.ytimg.com/vi/BqYaOBks3Co/maxresdefault.jpg"
       },
-      "reel": true
+      "reel": true,
+      "added": "2026-12-07"
     },
     {
       "id": "trl-spider-man-beyond-verse",
@@ -1456,7 +1507,8 @@
         "by": "Marvel Entertainment",
         "thumb": "https://i.ytimg.com/vi/mhqmZsCiAEA/maxresdefault.jpg"
       },
-      "reel": true
+      "reel": true,
+      "added": "2026-12-07"
     },
     {
       "id": "trl-lord-mysteries-season",
@@ -1486,7 +1538,8 @@
         "by": "Crunchyroll",
         "thumb": "https://i.ytimg.com/vi/pm0sk3Mx1a0/maxresdefault.jpg"
       },
-      "reel": true
+      "reel": true,
+      "added": "2026-12-07"
     },
     {
       "id": "trl-spy-family-season",
@@ -1516,7 +1569,8 @@
         "by": "Crunchyroll",
         "thumb": "https://i.ytimg.com/vi/6ssyGUZNrEk/maxresdefault.jpg"
       },
-      "reel": true
+      "reel": true,
+      "added": "2026-12-07"
     },
     {
       "id": "sht-team-descendant-answers-the-call-colosseum-a",
@@ -1545,7 +1599,8 @@
         "by": "The First Descendant",
         "thumb": "https://i.ytimg.com/vi/Ty0nyWO2e_Q/oar2.jpg"
       },
-      "reel": true
+      "reel": true,
+      "added": "2026-12-08"
     },
     {
       "id": "sht-limbo-marathon",
@@ -1573,7 +1628,8 @@
         "by": "Marathon",
         "thumb": "https://i.ytimg.com/vi/vhMK5teH588/oar2.jpg"
       },
-      "reel": true
+      "reel": true,
+      "added": "2026-12-08"
     },
     {
       "id": "sht-perimeter-symbiosis-update-marathon",
@@ -1601,7 +1657,8 @@
         "by": "Marathon",
         "thumb": "https://i.ytimg.com/vi/I8v2fiOZmW0/oar2.jpg"
       },
-      "reel": true
+      "reel": true,
+      "added": "2026-12-08"
     },
     {
       "id": "sht-team-colossus-enters-the-arena-colosseum-a-c",
@@ -1630,7 +1687,8 @@
         "by": "The First Descendant",
         "thumb": "https://i.ytimg.com/vi/AFL7FNPsV8Q/oar2.jpg"
       },
-      "reel": true
+      "reel": true,
+      "added": "2026-12-09"
     },
     {
       "id": "sht-jingle-b-the-finals",
@@ -1657,7 +1715,8 @@
         "by": "THE FINALS",
         "thumb": "https://i.ytimg.com/vi/syWScHH5Vw0/oar2.jpg"
       },
-      "reel": true
+      "reel": true,
+      "added": "2026-12-08"
     },
     {
       "id": "sht-nells-new-transcendent-modules-in-a-minute",
@@ -1685,7 +1744,8 @@
         "by": "The First Descendant",
         "thumb": "https://i.ytimg.com/vi/tz0eztU8AOQ/oar2.jpg"
       },
-      "reel": true
+      "reel": true,
+      "added": "2026-12-08"
     },
     {
       "id": "sht-new-high-difficulty-combat-added-show-off-yo",
@@ -1712,7 +1772,8 @@
         "by": "Zenless Zone Zero",
         "thumb": "https://i.ytimg.com/vi/9099MZI7dLg/oar2.jpg"
       },
-      "reel": true
+      "reel": true,
+      "added": "2026-12-08"
     },
     {
       "id": "mag-f1-az_fhcthjte",
@@ -1740,7 +1801,8 @@
         "title": "Radio Rewind | 2026 Abu Dhabi Grand Prix | Lenovo",
         "by": "FORMULA 1",
         "thumb": "https://i.ytimg.com/vi/AZ_fHCThJtE/maxresdefault.jpg"
-      }
+      },
+      "added": "2026-12-09"
     },
     {
       "id": "mag-variety-sonic-the-hedgehog-4-trailer-amy-rose-joins-the",
@@ -1760,7 +1822,8 @@
       ],
       "source": "Variety",
       "url": "https://variety.com/2026/film/news/sonic-hedgehog-4-trailer-amy-rose-metal-sonic-time-travel-1236968688",
-      "image": "https://variety.com/wp-content/uploads/2026/12/sonic.jpg"
+      "image": "https://variety.com/wp-content/uploads/2026/12/sonic.jpg",
+      "added": "2026-12-09"
     },
     {
       "id": "mag-inc-workday-s-ai-discrimination-lawsuit-should-have",
@@ -1780,7 +1843,8 @@
       ],
       "source": "Inc.",
       "url": "https://inc.com/netta-jenkins/workdays-ai-discrimination-lawsuit-should-have-every-chro-asking-questions/91448756",
-      "image": "https://img-cdn.inc.com/image/upload/f_webp,q_auto,c_fit/vip/2026/12/workday-ai-discrimination-lawsuit-inc-2198026747.jpg"
+      "image": "https://img-cdn.inc.com/image/upload/f_webp,q_auto,c_fit/vip/2026/12/workday-ai-discrimination-lawsuit-inc-2198026747.jpg",
+      "added": "2026-12-09"
     },
     {
       "id": "mag-fortune-ai-agents-are-reshaping-the-economics-of-cyberat",
@@ -1802,7 +1866,8 @@
       ],
       "source": "Fortune",
       "url": "https://fortune.com/2026/12/09/ai-agents-reshaping-economics-cyberattacks-security-ceos-rubrik-vanta-warn-cfo",
-      "image": "https://fortune.com/img-assets/wp-content/uploads/2026/12/55697838716_339bed80d4_6k.jpg?w=2048"
+      "image": "https://fortune.com/img-assets/wp-content/uploads/2026/12/55697838716_339bed80d4_6k.jpg?w=2048",
+      "added": "2026-12-09"
     },
     {
       "id": "mag-wallpaper-at-dakar-biennale-explore-african-cities-as-a-pl",
@@ -1824,7 +1889,8 @@
       ],
       "source": "Wallpaper*",
       "url": "https://wallpaper.com/architecture/architecture-events/dakar-biennale-show-african-cities-senegal",
-      "image": "https://cdn.mos.cms.futurecdn.net/BDtkGX3SGGua8yfKTHaTbD-1920-80.jpg"
+      "image": "https://cdn.mos.cms.futurecdn.net/BDtkGX3SGGua8yfKTHaTbD-1920-80.jpg",
+      "added": "2026-12-09"
     },
     {
       "id": "mag-fastco-is-my-401-k-safe-principal-financial-outage-and",
@@ -1846,7 +1912,8 @@
       ],
       "source": "Fast Company",
       "url": "https://fastcompany.com/91655460/is-my-401k-safe-principal-financial-outage-and-lack-of-communication-pushes-customers-to-the-brink",
-      "image": "https://images.fastcompany.com/image/upload/w_1280,q_auto,f_auto,fl_lossy/f_webp,q_auto,c_fit/wp-cms-2/2026/12/p-1-91655460-principal-financial-401k.jpg"
+      "image": "https://images.fastcompany.com/image/upload/w_1280,q_auto,f_auto,fl_lossy/f_webp,q_auto,c_fit/wp-cms-2/2026/12/p-1-91655460-principal-financial-401k.jpg",
+      "added": "2026-12-09"
     },
     {
       "id": "mag-cultured-15-critics-on-the-most-notable-art-they-saw-in-2",
@@ -1868,7 +1935,8 @@
       ],
       "source": "Cultured",
       "url": "https://culturedmag.com/article/2026/12/09/art-best-of-the-year-critics-picks-2026",
-      "image": "https://i0.wp.com/media.culturedmag.com/uploads/2026/11/Gwen_John_-_Nude_Girl-copy-1-scaled.jpg?fit=1578%2C2560&ssl=1"
+      "image": "https://i0.wp.com/media.culturedmag.com/uploads/2026/11/Gwen_John_-_Nude_Girl-copy-1-scaled.jpg?fit=1578%2C2560&ssl=1",
+      "added": "2026-12-09"
     },
     {
       "id": "mag-maxim-the-best-video-games-of-2026-ranked",
@@ -1890,7 +1958,8 @@
       ],
       "source": "Maxim",
       "url": "https://maxim.com/entertainment/the-best-video-games-of-2026-ranked",
-      "image": "https://www.youtube.com/embed/Gbmd6YFm5oU"
+      "image": "https://www.youtube.com/embed/Gbmd6YFm5oU",
+      "added": "2026-12-09"
     },
     {
       "id": "mag-psychologies-how-do-you-set-boundaries-with-someone-you-can-t",
@@ -1912,7 +1981,8 @@
       ],
       "source": "Psychologies",
       "url": "https://psychologies.co.uk/set-boundaries-when-contact-must-continue",
-      "image": "https://www.psychologies.co.uk/wp-content/uploads/sites/3/2026/11/GettyImages-2169634474.jpg"
+      "image": "https://www.psychologies.co.uk/wp-content/uploads/sites/3/2026/11/GettyImages-2169634474.jpg",
+      "added": "2026-12-09"
     },
     {
       "id": "mag-variety-tenzing-my-brilliant-career-lead-2027-aacta-awar",
@@ -1932,7 +2002,8 @@
       ],
       "source": "Variety",
       "url": "https://variety.com/2026/film/awards/tenzing-my-brilliant-career-2027-aacta-awards-nominations-1236969797",
-      "image": "https://variety.com/wp-content/uploads/2026/12/Tenzing-My-Brilliant-Career.jpg"
+      "image": "https://variety.com/wp-content/uploads/2026/12/Tenzing-My-Brilliant-Career.jpg",
+      "added": "2026-12-09"
     }
   ],
   "next": [
