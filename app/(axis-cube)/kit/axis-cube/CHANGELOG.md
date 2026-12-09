@@ -125,7 +125,7 @@ Asked by Marcos, 8 Dec: "Update should say: playing in easy mode / jugando en mo
 
 - **Before.** 4.6.0's line in What's New was titled EASY MODE, and MODO FÁCIL in Spanish.
 - **Now.** PLAYING IN EASY MODE, and JUGANDO EN MODO FÁCIL. The rest of the line is the same, and so is the game.
-- **Tested** on the app as built for magi0s: What's New opens with the new title in English and in Spanish. No errors. (PRLINK)
+- **Tested** on the app as built for magi0s: What's New opens with the new title in English and in Spanish. No errors. ([#465](https://github.com/onexmac/ad/pull/465))
 
 ## 4.6.0 · 2026-12-08 18:30
 
