@@ -9,7 +9,32 @@ Versions: +0.0.1 a small change, +0.0.2 or +0.0.3 a bigger one, +0.0.5 a big one
 - **0.2.5** Seal detection is for a demo: real photos, not every edge case. Keep it fast and simple.
 - **0.3.8** Seals printed on paper weren't found at all. The finder only looked for lime, and a printer turns the lime pale yellow or white and the black grey. Don't tie finding a seal to one exact colour: the dots' layout is what identifies the seal.
 
-Open: one of the eight seals in Marcos's printed photo (181, where the white line runs right over the digits) still reads as "Sin leer".
+Open: none. (181 in Marcos's printed photo still doesn't read from the photo, but since 0.4.1 its row shows which seal it is and asks for a retake.)
+
+## 0.4.2 · 2026-12-09 08:45
+
+**Claude:** The checkpoint now ends with a pass. Check the last seal and the camera closes by itself. The key comes back volt, with Adelante's mark in white as its check.
+
+Asked by Marcos, 9 Dec: "Once all the seals have been check by the checkpoint guard close the camera and have a success check in #add010 with adelante filled colocho in white as check"
+
+- When the live check crosses off the card's last seal, it waits 1.4 s so the strike-through can be seen. Then the camera folds back into its key, the phone buzzes twice, and the key turns #ADD010. The grey check gives way to Adelante's mark (the colocho), filled white, which pops in on a spring.
+- The pass needs every seal on the card read and checked. A seal still unread keeps the card from passing until it is retaken.
+- The pass stays on the card between visits. The key still opens the camera for another look. ([#PR](PRLINK))
+
+## 0.4.1 · 2026-12-09 08:45
+
+**Claude:** A seal the app finds but can't read is no longer a dead end. Its row shows that very seal and asks for a retake, and the camera holds you there until it reads it.
+
+Asked by Marcos, 9 Dec: "When it doesn't detect a seal have the ui show which one it was and have the user retake then photo. See that's why the camera screen has to be custom, so it holds the user in place when something looks like a seal. Is this a seal? In Spanish. Retake this seal."
+
+- An unread seal's row says "¿Es un sello?" (amber) and "Retomá este sello". It shows that seal's own picture, cut from the photo and straightened, with a camera key beside it.
+- The camera key grows into the card's camera, the same square as the check. The seal's picture sits in the camera's corner as the one to aim at, and the row is tinted amber.
+- Whatever looks like a seal but isn't read yet is outlined amber. The camera asks "¿Es un sello? Quedate quieto" and keeps that line up for a moment, so it doesn't flicker while the reader catches up. A seal already on the list says "El 175 ya está en la lista".
+- When it reads a new seal: flash, buzz, "Listo · 181 Valle Barani". The camera folds back into its row, and the row becomes that seal, keeping the slip it was locked to.
+- The live check uses the same amber hold for seals it sees but can't read.
+- In the photo, unread seals are outlined amber with "¿Es un sello?".
+- Cards saved before this cut the seal's picture from their photo the first time they show.
+- In the artifact, where the reader can't load, the row still shows the seal's picture, but there is no retake key. ([#PR](PRLINK))
 
 ## 0.3.8 · 2026-12-09 08:30
 

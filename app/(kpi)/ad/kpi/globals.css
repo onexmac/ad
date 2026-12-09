@@ -454,6 +454,27 @@ body { margin: 0; background: #000; }
 .sl-row.sel .sl-box svg { opacity: 1; }
 .sl-card.connect .sl-row:not(.sk), .sl-row.linked { cursor: pointer; }
 
+/* The checkpoint passed: the key in volt, Adelante's mark in white as its check. */
+.sl-chk-ok { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; pointer-events: none; transition: opacity 200ms ease; }
+.sl-mark { width: 27px; height: auto; margin-top: -1px; fill: #FFFFFF; }
+.sl-chk.ok:not(.open) { background: #ADD010; border-color: #ADD010; transition: background-color 260ms ease, border-color 260ms ease; }
+.sl-chk.ok:not(.open) .sl-chk-ic { opacity: 0; }
+.sl-chk.ok:not(.open) .sl-chk-ok { opacity: 1; }
+
+/* A seal found but not read: its own picture, cut from the photo, and a key that grows into the camera to retake it.
+   In the camera and the photo, a seal not read yet is amber: hold still. */
+.sl-crop { flex: none; width: 72px; height: 24px; margin: 0 10px 0 8px; border-radius: 6px; object-fit: cover; background: #1C1F22; }
+.sl-crop:not([src]) { visibility: hidden; }
+.sl-retake > i { transition: opacity 200ms ease; }
+.sl-retake.open > i { opacity: 0; }
+.sl-key-ph { flex: none; width: 44px; height: 44px; }
+.sl-row.unread .sl-place { color: #C98A0B; }
+.sl-row.target { background: rgba(255, 176, 32, .12); border-radius: 18px; }
+.sl-ref { position: absolute; top: 12px; left: 12px; width: 96px; height: 32px; border-radius: 9px; border: 2px solid #FFB020; object-fit: cover; display: block; pointer-events: none; }
+.sl-ref[hidden] { display: none; }
+.sl-ph-ov polygon.hold { fill: rgba(255, 176, 32, .18); stroke: #FFB020; }
+.sl-ph-ov text.hold { fill: #FFB020; }
+
 /* A seal already checked, in the photo: a green cover and a white check. */
 .sl-ph-ov polygon.done { fill: rgba(43, 168, 102, .85); stroke: rgb(43, 168, 102); }
 .sl-ph-ov path.ok { fill: none; stroke: #fff; stroke-linecap: round; stroke-linejoin: round; }
