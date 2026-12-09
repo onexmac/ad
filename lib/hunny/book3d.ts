@@ -983,9 +983,9 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
     const [, foil = "", words = foil] = i.binding.split("|");
     b.u.uF.value.copy(lin(i.colors.foil));
     b.u.uW.value.copy(lin(i.colors.word));
-    // a pigment foil (ink, black, brick and bronze, for a pale cloth) is not metal (bronze as metal caught the light in
+    // a pigment foil (ink, black, brick, bronze, chocolate and old gold, for a pale cloth) is not metal (bronze as metal caught the light in
     // a pale patch across Cuentos cortos' drawing: Marcos, 9 Dec, "Why does it look faded on the top right corner"); the metals are a little rough, gold most
-    const pigment = (f: string) => f === "ink" || f === "black" || f === "brick" || f === "bronze" || f === "chocolate";
+    const pigment = (f: string) => f === "ink" || f === "black" || f === "brick" || f === "bronze" || f === "chocolate" || f === "oldgold";
     b.u.uFoilM.value = pigment(foil) ? 0 : 1;
     b.u.uFoilR.value = pigment(foil) ? 0.42 : foil === "gold" ? 0.32 : 0.27;
     b.u.uWM.value = pigment(words) ? 0 : 1;
