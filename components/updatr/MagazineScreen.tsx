@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { AnimatePresence, LayoutGroup, animate, motion, useScroll, useSpring, useTransform } from "motion/react";
+import { AnimatePresence, LayoutGroup, animate, motion, useMotionValue, useScroll, useSpring, useTransform } from "motion/react";
 import { springs } from "@/lib/histok/springs";
 import { haptic } from "@/lib/histok/haptic";
 import { kindLabel, kindOrder, type Franchise, type Item, type Kind } from "@/data/updatr/types";
@@ -17,6 +17,12 @@ import { useOpener } from "./useOpener";
 import { useEdgeSquish } from "./useEdgeSquish";
 import { COMMIT as PULL_COMMIT, PullReadout, ReloadScreen, useBottomPull, useEdgePull } from "./Reload";
 import { coverOut } from "@/lib/updatr/coverOut";
+import { glitchDownAt } from "./Judge";
+
+/** How far below the calendar sheet's edge the cover's glitch edge runs, as a share of the screen. */
+const GLITCH_LEAD = 0.18;
+/** Half the glitch's flickering band (Judge's EDGE), so the pull starts it with nothing gone. */
+const GLITCH_BAND = 0.11;
 import { ItemLike } from "./ItemLike";
 import { PressLike } from "./PressLike";
 import { Poster, demoNext, moreNext, orderNext } from "./NextUp";
@@ -490,23 +496,41 @@ export function MagazineScreen({
       setCalendar(true);
     },
   });
-  // The cover's clip glitches out in rows, top to bottom, with the pull down
-  // to the calendar (coverOut, Judge's useGlitchDown), is gone while the
-  // calendar is open, and comes back the same way, bottom up, as it closes.
+  // The cover's clip glitches out in rows, top to bottom, as one motion with
+  // the calendar coming down (Marcos, 9 Dec: "The cover glitch should happen
+  // at the same time as we scroll down the cover into the calendar, it feels
+  // buggy to have them separated"). The pull only starts it: the edge reaches
+  // GLITCH_LEAD by the commit. From there the sheet carries it: the edge runs
+  // that far below the sheet's own edge as it drops, so the rows break just
+  // ahead of it and the cover is gone as it lands. Leaving, up or by a swipe,
+  // the same edge follows the sheet back, bottom up (Judge's glitchDownAt).
+  const calShown = useMotionValue(0);
   useEffect(
     () =>
       topPull.raw.on("change", (r) => {
         if (calendarOn.current) return;
         coverOut.stop();
-        coverOut.set(Math.min(1, r / PULL_COMMIT));
+        const k = Math.min(1, Math.max(0, r) / PULL_COMMIT);
+        coverOut.set(r > 0 ? glitchDownAt(-GLITCH_BAND + k * (GLITCH_LEAD + GLITCH_BAND)) : 0);
       }),
     [topPull.raw],
   );
+  useEffect(
+    () =>
+      calShown.on("change", (e) => {
+        if (!calendarOn.current) return;
+        coverOut.stop();
+        coverOut.set(glitchDownAt(e + GLITCH_LEAD));
+      }),
+    [calShown],
+  );
   useEffect(() => {
     calendarOn.current = calendar;
-    if (calendar) void animate(coverOut, 1, { duration: 0.2, ease: "linear" });
-    else if (coverOut.get() > 0) void animate(coverOut, 0, { duration: 0.7, ease: [0.4, 0, 0.2, 1] });
-  }, [calendar]);
+    if (calendar) return;
+    // The sheet is up and away; the rows under the lead come back with it.
+    calShown.set(0);
+    if (coverOut.get() > 0) void animate(coverOut, 0, { duration: 0.25, ease: [0.4, 0, 0.2, 1] });
+  }, [calendar, calShown]);
   const pageY = useTransform(() => topPull.lift.get() - pull.lift.get());
   useEffect(() => {
     if (!fetching && !calendar) return;
@@ -1605,6 +1629,7 @@ export function MagazineScreen({
             count={(n) => weeks.get(n)?.items.length ?? null}
             onPick={(n) => setFetchTarget({ kind: "issue", week: n })}
             onClose={() => setCalendar(false)}
+            shown={calShown}
           />
         ) : null}
 

@@ -118,6 +118,7 @@ export function Editions({
   count,
   onPick,
   onClose,
+  shown,
 }: {
   /** The issue in view. */
   issueNo: number;
@@ -131,6 +132,8 @@ export function Editions({
   count?: (n: number) => number | null;
   onPick: (n: number) => void;
   onClose: () => void;
+  /** How much of the screen the sheet covers, 0 to 1, as it drops in and leaves (up or by a swipe). */
+  shown?: MotionValue<number>;
 }) {
   // Today in Costa Rica (UTC−6 all year): the red dot's day.
   const [today] = useState(() => new Date(Date.now() - 6 * 3600 * 1000).toISOString().slice(0, 10));
@@ -164,6 +167,10 @@ export function Editions({
   useEffect(() => {
     animate(y, 0, ENTER_SPRING);
   }, [y]);
+  const covered = useTransform(
+    () => Math.min(1, Math.max(0, 1 + y.get() / vh())) * (1 - Math.min(1, Math.max(0, swipeX.get() / vw()))),
+  );
+  useMotionValueEvent(covered, "change", (v) => shown?.set(v));
 
   // It opens at its end, on today: the past is above.
   const sheet = useRef<HTMLDivElement>(null);

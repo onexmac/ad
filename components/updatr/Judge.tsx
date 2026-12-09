@@ -417,6 +417,17 @@ export function useGlitchDown(out: MotionValue<number>) {
   return { clipPath };
 }
 
+/**
+ * The glitch's value whose edge (the middle of its flickering band) sits at
+ * `front` of the picture's height, 0 the top, 1 the bottom: so the edge can
+ * be put where something on screen is (the calendar's sheet as it drops).
+ */
+export function glitchDownAt(front: number) {
+  const k = (front * 100 + EDGE / 2) / (100 + EDGE);
+  return SWEEP_FROM + Math.min(1, Math.max(0, k)) * (SWEEP_TO - SWEEP_FROM);
+}
+
+
 /* ---------- the keys ---------- */
 
 /**
