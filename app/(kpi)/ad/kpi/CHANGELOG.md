@@ -8,9 +8,29 @@ Versions: +0.0.1 a small change, +0.0.2 or +0.0.3 a bigger one, +0.0.5 a big one
 
 - **0.2.5** Seal detection is for a demo: real photos, not every edge case. Keep it fast and simple.
 - **0.3.8** Seals printed on paper weren't found at all. The finder only looked for lime, and a printer turns the lime pale yellow or white and the black grey. Don't tie finding a seal to one exact colour: the dots' layout is what identifies the seal.
+- **0.5.2** Sliding an order away did nothing on the iPhone. iOS Safari cancels the pointer as soon as a sideways drag inside a vertical scroller might be a scroll. Don't build a sideways gesture inside a scroller on pointer events alone, and don't trust a mouse test for it: use touch events, take the page with preventDefault once the touch leans sideways, and test with real touch events.
 - **0.4.7** The camera key still opened the phone's own camera, after Marcos had asked for a custom camera screen that holds the user in place on a seal. Only the retake got it. When Marcos describes how a screen should behave, it applies to every path into that screen. Don't leave the main capture on the native camera: the file input is only the fallback where the browser gives no camera stream.
 
 Open: none. (181 in Marcos's printed photo still doesn't read from the photo, but since 0.4.1 its row shows which seal it is and asks for a retake.)
+
+## 0.5.3 · 2026-12-09 09:49
+
+**Claude:** An unread seal lost its checkbox in Conecta, so "¿Es un sello?" now reads in full.
+
+Asked by Marcos, 9 Dec: "No check on the es un sello? So the text can be seen in full. Slide to dismiss should work"
+
+- In Conecta an unread seal's row has no box: it can't be locked to an order until it's read. The room goes to its line, and "¿Es un sello?" no longer cuts off at "¿Es un se…".
+- A tap on that row opens its retake, as its camera key does.
+- Conecta finishes when every seal read is locked. An unread one goes on to the check with its retake, and the card passes once it's retaken and checked. ([#493](https://github.com/onexmac/ad/pull/493))
+
+## 0.5.2 · 2026-12-09 09:49
+
+**Claude:** Sliding an order away now works under a finger, not just under a mouse. My test only ever used a mouse.
+
+- **Bug fix.** Marcos, 9 Dec: "No check on the es un sello? So the text can be seen in full. Slide to dismiss should work"
+- Cause: the slide ran on pointer events. On the iPhone, a sideways drag inside the page's vertical scroll reads as the start of a scroll to Safari, so it cancelled the pointer a few pixels in, and the order sprang back. The 0.4.9 test drove a mouse, which never hits this.
+- On a phone the slide now runs on touch events. Once the touch leans sideways, the slide takes the page and the order follows the finger. A drag that leans vertical stays a scroll, even when it starts on an order. A mouse or pen still uses pointer events.
+- Don't build a sideways gesture inside a scroller on pointer events alone, and don't test it with a mouse. It's now tested with real touch events: a sideways swipe dismisses with no page scroll, and a vertical drag on an order scrolls the page 231 px and dismisses nothing. ([#493](https://github.com/onexmac/ad/pull/493))
 
 ## 0.5.1 · 2026-12-09 09:42
 
