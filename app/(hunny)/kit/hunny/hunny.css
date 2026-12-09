@@ -405,8 +405,9 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
    Marcos, 9 Dec: "the illustration bigger almost touching the frame", "Black text on top of the illustration" */
 .bk-plate.fill { padding: 0 4cqi; justify-content: flex-start; }
 .bk-plate.fill .lib-art { position: absolute; inset: 3.4cqi; height: auto; margin: 0; }
-.bk-plate.fill .lib-title { position: relative; margin: 68cqi 0 0; padding: 0 0 0 .1em; font-size: 7.4cqi; }
-.bk-plate.fill .lib-by { position: relative; margin: 0; padding: 9.5cqi 0 0 .24em; } /* (the stamping draws a by-line a line above where it is laid: cover.ts `measure`, its probe) */
+.bk-plate.fill .lib-title { position: relative; margin: 64cqi 0 0; padding: 0 0 0 .1em; font-size: 7.4cqi; }
+.bk-plate.fill .lib-orn { position: relative; margin-top: 5cqi; } /* the other covers' gem, under the title (Marcos, 9 Dec) */
+.bk-plate.fill .lib-by { position: relative; margin: 0; padding: 16cqi 0 0 .24em; } /* (the stamping draws a by-line a line above where it is laid: cover.ts `measure`, its probe) */
 /* under the book: its name, then where you are in it (Marcos, 5 Dec: "Name of the book has to be below the book then
    progress") */
 .lib-go { display: flex; flex-direction: column; gap: 10px; padding: 16px 0 0; }

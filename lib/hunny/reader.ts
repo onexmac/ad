@@ -24,7 +24,7 @@ import { paintPage, picturesReady, preloadPictures, warmPictures } from "./snap"
 import { covers } from "./cover";
 import type { Flight, Shelf3D } from "./book3d";
 import { BASE_MS, Faces, planOf, shown as sheetShown, type Master, type Plan } from "./sheets";
-import { ahead, hold, inHand, keepOnDevice, onlyDecoded, onlyOnDevice, text, usePacks } from "./pictures";
+import { ahead, hold, inHand, keepOnDevice, onlyDecoded, onlyOnDevice, text, usePacks, wipeDevice } from "./pictures";
 import { GRAIN, grainTile } from "./grain";
 
 /** `shelf`: the catalogue, the books' list and where each edition's two parts are fetched from (parts.ts); the page
@@ -91,7 +91,7 @@ const T = {
     noHighs: "Nothing highlighted yet. Hold a word and drag, then choose Highlight.", update: "A new Hunny is out: load it", end: "The End",
     back: "Back to the library",
     highlight: "Highlight", quote: "Quote", copy: "Copy", remove: "Remove", copied: "Copied", marked: "Bookmarked", unmarked: "Bookmark removed",
-    wide: "Wide", square: "Square", shareBtn: "Share", save: "Save", hold: "Or hold the picture to keep it.", left: "min left", end2: "Read", vol: "Book",
+    wide: "Wide", square: "Square", shareBtn: "Share", save: "Save", hold: "Or hold the picture to keep it.", left: "min left", end2: "Read",
     themes: { paper: "Paper", hunny: "Hunny", wood: "Wood", night: "Night" }, pagesN: (n: number) => `${n} pages`, toList: "Show the books as a list", toGrid: "Show the books' covers",
     pages: "Chapter", start: "Start", lay: "Bound after it", tapMap: "Pinch or double-tap to look closer",
     langs: { en: "English", es: "Spanish" }, markKey: "Bookmark", popHigh: "Popular highlight",
@@ -112,7 +112,7 @@ const T = {
     noHighs: "Todavía no hay nada subrayado. Mantené el dedo en una palabra y arrastrá, después elegí Subrayar.", update: "Hay un Hunny nuevo: cargalo", end: "Fin",
     back: "Volver a la biblioteca",
     highlight: "Subrayar", quote: "Citar", copy: "Copiar", remove: "Quitar", copied: "Copiado", marked: "Marcado", unmarked: "Marcador quitado",
-    wide: "Ancha", square: "Cuadrada", shareBtn: "Compartir", save: "Guardar", hold: "O mantené el dedo en la imagen para guardarla.", left: "min", end2: "Leído", vol: "Libro",
+    wide: "Ancha", square: "Cuadrada", shareBtn: "Compartir", save: "Guardar", hold: "O mantené el dedo en la imagen para guardarla.", left: "min", end2: "Leído",
     themes: { paper: "Papel", hunny: "Hunny", wood: "Bosque", night: "Noche" }, pagesN: (n: number) => `${n} páginas`, toList: "Ver los libros en lista", toGrid: "Ver las portadas de los libros",
     pages: "Capítulo", start: "Inicio", lay: "Encuadernado después", tapMap: "Pellizcá o tocá dos veces para acercarte",
     langs: { en: "Inglés", es: "Español" }, markKey: "Marcador", popHigh: "Subrayado popular",
@@ -347,7 +347,22 @@ function switcher(on: boolean, label: string, change: (on: boolean) => void, cls
 
 // ---------- the reader ----------
 
+/** Bumped, the site's Hunny starts clean once on its next load: its store and what it keeps on the device go (Marcos,
+ *  9 Dec: "clean up the cache of the magi0s instances on reload"). Not in an artifact (no `logUrl`). */
+const WIPE = "1";
+
 export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
+  if (data.logUrl && !data.fresh) {
+    try {
+      if (localStorage.getItem(`${KEY}:wiped`) !== WIPE) {
+        localStorage.removeItem(KEY);
+        localStorage.setItem(`${KEY}:wiped`, WIPE);
+        void wipeDevice();
+      }
+    } catch {
+      // a private window
+    }
+  }
   const store = loadStore(!!data.fresh);
   if (data.packs) usePacks(data.packs); // an artifact's drawings come packed (pictures.ts, "packed")
   // a lab's own start (eva01, eva02): a book with no place yet, or one still at its front, lies open where the thing
@@ -653,7 +668,6 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     // its text: The Book of Hunny's is Sanders walking with Mica, from their sheet (Marcos, 3 Dec: "sanders not
     // Winnie", then "Use this one")
     const art = b.cover.art;
-    const vol = `${t().vol} ${roman(ids.indexOf(id) + 1)}`;
     // the title is in the edition's own language. No button: the book is what is tapped (Marcos, 4 Dec: "on main
     // remove the continue button")
     card.querySelector<HTMLElement>(".bk")!.lang = b.lang;
@@ -662,9 +676,9 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     const plate = card.querySelector<HTMLElement>(".bk-plate")!;
     plate.classList.toggle("fill", !!art?.fill);
     plate.innerHTML = `
-        <div class="lib-art"${art?.size && !art.fill ? ` style="height:${art.size}cqi"` : ""}>${art ? `<span class="ink" data-src="${addr(art.src)}"${art.fade ? ` data-fade="${art.fade}"` : ""} style="aspect-ratio:${art.w}/${art.h}"></span>` : ""}</div>
+        <div class="lib-art"${art?.size && !art.fill ? ` style="height:${art.size}cqi"` : ""}>${art ? `<span class="ink" data-src="${addr(art.src)}"${art.fade ? ` data-fade="${art.fade}"` : ""}${art.baked ? " data-baked" : ""} style="aspect-ratio:${art.w}/${art.h}"></span>` : ""}</div>
         <h2 class="lib-title"${wf}>${b.title}</h2>
-        ${b.subtitle ? `<i class="lib-orn"></i><p class="lib-sub"${wf}>${b.subtitle}</p>` : ""}
+        ${b.subtitle ? `<i class="lib-orn"${wf}></i><p class="lib-sub"${wf}>${b.subtitle}</p>` : art?.fill ? `<i class="lib-orn"${wf}></i>` : ""}
         <div class="lib-by"${wf}><span>${b.cover.author ?? b.author}</span><span>${b.cover.year ?? b.year}</span></div>`;
     // under the book its name, in its edition's language, and then your place in it (Marcos, 5 Dec: "Name of the book
     // has to be below the book then progress")
@@ -677,7 +691,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     // in the list, beside the book: its author under its name, and how far in, with how many printed pages it has
     card.querySelector(".lib-auth")!.textContent = b.cover.author ?? b.author;
     const pp = `<span class="lib-pp">${t().pagesN(Math.max(1, Math.ceil(b.units.reduce((n, x) => n + (x.words || 0), 0) / WPP)))}</span>`;
-    card.querySelector(".lib-where")!.innerHTML = (done ? `<b>100%</b> <span class="lib-ch">${t().end2}</span>` : u ? `<b>${Math.round((ui / b.units.length) * 100)}%</b> <span class="lib-ch">${u.kicker || u.title}</span>` : `<span class="lib-ch">${vol}</span>`) + pp;
+    card.querySelector(".lib-where")!.innerHTML = (done ? `<b>100%</b> <span class="lib-ch">${t().end2}</span>` : u ? `<b>${Math.round((ui / b.units.length) * 100)}%</b> <span class="lib-ch">${u.kicker || u.title}</span>` : `<span class="lib-ch">&nbsp;</span>`) + pp; // nothing read yet: no number, the room kept (Marcos, 9 Dec)
     card.querySelector<HTMLElement>(".lib-prog i")!.style.width = `${done ? 100 : u ? ((ui + 0.5) / b.units.length) * 100 : 0}%`;
     drawInks(card);
   }
@@ -1076,7 +1090,8 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     k.setAttribute("aria-label", t().update);
     k.onclick = () => {
       haptic.select();
-      location.reload();
+      // what it kept on the device goes first: the new Hunny fetches its own
+      void wipeDevice().then(() => location.reload());
     };
     return k;
   }
@@ -1268,7 +1283,6 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       },
     }),
   );
-  const roman = (n: number) => ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"][n] ?? `${n}`;
 
   // ---------- reader structure ----------
   const scroller = h("div", "hb-scroll");
@@ -2126,7 +2140,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     leaf("half", `<div class="lf-half">${b.title}</div>`);
     // the frontispiece: a page to itself, facing the title page, the drawing in the colour its file is in
     const fr = b.cover.frontis;
-    if (fr) leaf("fr", `<img class="lf-fr" alt="" src="${addr(fr.src)}" width="${fr.w}" height="${fr.h}" style="--fr-w:${fr.w};--fr-h:${fr.h}">`);
+    if (fr) leaf("fr", `<img class="lf-fr" alt="" src="${addr(fr.src)}" data-src="${addr(fr.src)}" width="${fr.w}" height="${fr.h}" style="--fr-w:${fr.w};--fr-h:${fr.h}">`);
     leaf(
       "tp",
       `<div><h1 class="pg-title lf-title">${b.title}</h1><p class="lf-sub">${b.subtitle}</p><p class="lf-by"><small>${tb().by}</small>${b.author}</p></div>

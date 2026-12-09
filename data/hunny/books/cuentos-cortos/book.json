@@ -19,7 +19,7 @@
       "w": 1063,
       "h": 1600,
       "fill": true,
-      "fade": 0.5
+      "baked": true
     }
   },
   "editions": {
