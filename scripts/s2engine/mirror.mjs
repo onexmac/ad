@@ -28,6 +28,7 @@ const FILES = [
   ["engine", "write.mjs", "scripts/updatr/s2/write.mjs", "The writer: words the picks, within the cap", "F WRITE"],
   ["engine", "dates.mjs", "scripts/updatr/s2/dates.mjs", "A followed game's poster gets its day", "F DATES"],
   ["engine", "screen.mjs", "scripts/updatr/s2/screen.mjs", "Film and TV trailers from the studios' channels, by the same rules", "SHT 03, SCREEN"],
+  ["engine", "magz.mjs", "scripts/updatr/s2/magz.mjs", "The magazines' pieces for Featured, in turn, in their own words", "SHT 03, MAGAZINES"],
 
   ["server", "store-route.ts", "app/(updatr)/kit/updatr/s2/route.ts", "The store's door on Vercel: stories, ledger, log, on Redis", "C GATE, D STORE"],
   ["server", "cron-route.ts", "app/(updatr)/kit/updatr/cron/[run]/route.ts", "The clock: Vercel's cron starts each run on the minute", "E CLOCK"],
