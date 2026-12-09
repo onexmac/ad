@@ -41,9 +41,23 @@ The bugs Marcos reported come first in the version that fixed them: his words, t
 - **3.0.4** A day's issue is that day's news: every run stamps what it brings, and the app shows only today's. A run short of news fills Watched → Sources → Random to its size; it never leaves room for the week's.
 - **3.1.4** No photo, no place: every picture of a run is fetched as the app will fetch it before its story goes in, and a story still without one stays out. Never trust that a picture field holds a picture.
 - **3.1.5** The research follows the device in use, not the first one ever to sync: a reader nobody uses is an empty reader.
+- **3.2.7** A repeat is the same news, not the same headline: the issue's titles are the writer's and a candidate's is its outlet's, so the same news in other words passes a title check. What the issue told closes its topic until something new happens or a new number or date comes; the pages it was read from all count.
 - **3.1.9** A picture can fail on the phone that loaded at the run: one failure never blanks it for good. It tries once more through the portal's own server, and an error from before the page came alive is checked for, since React never hears it.
 
 Still open: 2.5.9's clock waits for its GitHub token in the Vercel project (`UPDATR_GITHUB_TOKEN`); until then the editions come when GitHub's schedule sends them, late or not at all (8 Dec: the 1 pm and 7 pm runs never started).
+
+## 3.2.7 · 2026-12-09 16:56
+
+**Claude:** Found three stories sneaking back in wearing a different headline. They've been shown the door, and their cousins too.
+
+Marcos, 9 Dec: "Is s2 dismissing repeated stories? Remember the hard rule of no repeated stories coming into the next day edition."
+
+- It was, but not all of them. Three got back in: Geoff Keighley's "new technology" tease (told 4 Dec, back on 9 Dec from another outlet), Rayman Legends Retold's launch and Tiny Bookshop's expansion (told in W49, back on 7 Dec).
+- The cause: s2 judged a repeat by its page or by its headline sharing 60% of its words with one the issue told. The issue's headlines are the writer's, the candidate's its outlet's, so the same news in other words passed ("A new technology that will literally change your future will be revealed at The Game Awards, says Geoff Keighley" against "Keighley teases a 'new technology' premiere at The Game Awards"). The other outlets' pages a story was also read from weren't checked either.
+- Now (`scripts/updatr/s2/rules.mjs`, pick): what this week's and last week's issues told, rotated out or not, closes its topic, as a story the reader saw already did. Another outlet's story on it stays out unless something new happened (out, dated, delayed, patched) or it brings a new number or date; new words alone don't count, nor the year. Every page a told story was read from counts. "Launches" with no date after it now reads as out, and platforms (PS5, PC, Switch) are no topic.
+- Checked on the issues: all three leaks are caught with their outlets' own headlines, and replayed over W50's 54 stories it blocks only those, while real follow-ups (The Finals' patch, ZZZ 3.4 after 3.5's news, Gran Turismo going live) still come in. On today's live feeds it keeps out 6 more repeats the old check let through (A Wasteland Full of Cats, Day of the Devs, three Call of Duty Season 1 posts, ZZZ 3.4's programme).
+- Don't: judge a repeat by its headline's words alone, or count platforms or this year as a subject or a fact.
+- Shipped with s2 Engine 0.3.7.
 
 ## 3.2.5 · 2026-12-09 16:23
 

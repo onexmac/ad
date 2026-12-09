@@ -29,6 +29,12 @@ None yet.
 
 Open: none.
 
+## 0.3.7 · 2026-12-09 16:56
+
+**Claude:** Gate 07 got reading glasses: it now spots the same story under a new headline.
+
+- Gate 07 TOLD reads as the pick now works: against this week's and last week's issues, rotated out or not, any page a story was read from, a title sharing 60% of its words, or its topic unless something new happened or a new fact came. Its count is today's: 6 more repeats kept out. The read-only copy of `rules.mjs` follows. Shipped with Updatr 3.2.7.
+
 ## 0.3.6 · 2026-12-09 16:23
 
 **Claude:** New part bolted to the chassis: a little tree that remembers what you skip. Drawn to scale.

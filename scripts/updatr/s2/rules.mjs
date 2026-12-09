@@ -255,7 +255,8 @@ export function topicPoints(c, topics) {
 const SAYS = {
   announced: /\b(announce[sd]?|announcement|reveal(s|ed)?|unveil(s|ed)?|tease[sd]?|teaser)\b/i,
   dated: /\b(release date|launch date|dated|coming (on|in)|arrives?|arriving|set for|slated|launch(es)? (on|in) )/i,
-  out: /\b(out now|now (live|available|out)|available now|is (out|live)|launched|released|live today|out today|goes live|early access)\b/i,
+  // "launches" with no date after it is out ("launches to positive reviews"); "launches on December 16" is dated.
+  out: /\b(out now|now (live|available|out)|available now|is (out|live)|launched|released|live today|out today|goes live|early access|launch trailer|launches(?!\s+(?:on|in|this|next|later|early|date)\b)(?!\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b)(?!\s+\d))\b/i,
   delayed: /\b(delay(s|ed)?|postpone[sd]?|pushed back|push(es)? back)\b/i,
   patched: /\b(patch(es|ed)?|hotfix(es)?|patch notes|balance changes?|nerf(s|ed)?|buff(s|ed)?|update \d)/i,
   leaked: /\b(leak(s|ed)?|rumou?r(s|ed)?|datamine[sd]?|reportedly|insider)\b/i,
@@ -263,9 +264,9 @@ const SAYS = {
   deal: /\b(sale|discount(ed)?|free|price[sd]?)\b/i,
   numbers: /\b(sold|sales figures?|million|record|peak|concurrent|metacritic|opencritic|review scores?|\d+\/10)\b/i,
 };
-/** Words of what happened and words every headline uses: not the subject. */
+/** Words of what happened, words every headline uses and the platforms: not the subject ("announced for PS5 and PC" is no topic). */
 const PLAIN = new Set(
-  "announce announces announced announcement reveal reveals revealed unveil unveils unveiled tease teases teased teaser release releases released releasing date dated launch launches launched coming arrives arrive arriving set slated out live available today delay delays delayed postponed patch patches patched hotfix notes update updates updated leak leaks leaked rumor rumour rumors reportedly cancelled canceled ends ended sale discount free price trailer video official first look game games gets get adds add brings bring shows show makes make takes comes says here heres everything know need details finally officially next season chapter episode part act volume edition version dlc expansion mode event year".split(
+  "announce announces announced announcement reveal reveals revealed unveil unveils unveiled tease teases teased teaser release releases released releasing date dated launch launches launched coming arrives arrive arriving set slated out live available today delay delays delayed postponed patch patches patched hotfix notes update updates updated leak leaks leaked rumor rumour rumors reportedly cancelled canceled ends ended sale discount free price trailer video official first look game games gets get adds add brings bring shows show makes make takes comes says here heres everything know need details finally officially next season chapter episode part act volume edition version dlc expansion mode event year ps5 ps4 pc xbox series switch steam playstation nintendo consoles console mobile ios android".split(
     " ",
   ),
 );
@@ -289,19 +290,20 @@ const saysOf = (text) => new Set(Object.keys(SAYS).filter((k) => SAYS[k].test(te
 /** The numbers and dates in a text (a version, a day, a month, a price). */
 const factsOf = (text) => new Set([...words(joined(text))].filter((w) => /\d/.test(w) || MONTH_WORD.test(w)));
 
-/** The reader's seen stories, ready to compare. */
+/** Stories ready to compare (the reader's seen ones, or the ones the issue already tells): every page each was read from, its game, subject, what happened and its facts. */
 export const seenOf = (read = []) =>
   read
     .filter((e) => e && e.title)
     .map((e) => {
       const game = e.franchise ?? "radar";
       const all = `${e.title}\n${e.dek ?? ""}`;
-      return { title: e.title, url: e.url ? canonical(e.url) : "", game, subject: subjectOf(e.title, game), says: saysOf(all), facts: factsOf(all), words: words(joined(all)) };
+      const urls = new Set([e.url, ...(e.also ?? [])].filter(Boolean).map(canonical));
+      return { title: e.title, url: e.url ? canonical(e.url) : "", urls, game, subject: subjectOf(e.title, game), says: saysOf(all), facts: factsOf(all), words: words(joined(all)) };
     });
 
 /** Whether a story is on a seen story's topic. */
 export function sameTopic(story, seen) {
-  if (seen.url && seen.url === story.url) return true;
+  if ((seen.url && seen.url === story.url) || seen.urls?.has(story.url)) return true;
   if ((story.game ?? "radar") !== seen.game) return false;
   const both = [...story.subject].filter((w) => seen.subject.has(w));
   if (!both.some((w) => /[a-z]/.test(w)) || both.length / Math.min(story.subject.size, seen.subject.size) < 0.5) return false;
@@ -315,14 +317,17 @@ export function sameTopic(story, seen) {
  * reader saw, revealed again by another outlet, is the same news); a rumour
  * never moves one.
  */
-export function movedFrom(story, seen) {
+export function movedFrom(story, seen, { strict = false } = {}) {
   const said = new Set(seen.flatMap((t) => [...t.says]));
   const knew = new Set(seen.flatMap((t) => [...t.facts]));
   const known = new Set(seen.flatMap((t) => [...t.words]));
   const says = [...story.says].filter((k) => !said.has(k) && k !== "leaked" && (k !== "announced" || said.has("leaked")));
   if (says.length) return says.join(", ");
-  const facts = [...story.facts].filter((f) => !knew.has(f));
+  // Against what the issue told, this year alone is an event's name ("The Game Awards 2026"), not news.
+  const facts = [...story.facts].filter((f) => !knew.has(f) && !(strict && f === String(new Date().getUTCFullYear())));
   if (facts.length) return facts.join(", ");
+  // Against what the issue told, new words are only another outlet's way of saying it: a new happening or a new fact moves it, nothing else.
+  if (strict) return null;
   const fresh = [...story.subject].filter((w) => !known.has(w) && w.length > 3);
   return fresh.length >= 2 ? fresh.slice(0, 3).join(", ") : null;
 }
@@ -374,19 +379,27 @@ export function pick(candidates, { rules: R, mix, topics = [], seen = [], read =
     byKey.add(s.c.key);
     kept.push(s);
   }
-  // What the issue already tells (this week's and last week's): its page, or nearly its title.
-  const told = seen.map((e) => ({ url: e.url ? canonical(e.url) : "", w: words(e.title ?? "") }));
+  // What the issue already tells (this week's and last week's, rotated out
+  // or not): any page it was read from, nearly its title, or its topic with
+  // nothing new happened and no new fact (Marcos, 9 Dec: "Each daily edition
+  // ... cannot repeat news from yesterday"). The issue's titles are the
+  // writer's and the candidates' the outlets', so a title alone misses the
+  // same news told in other words: the topic catches it.
+  const told = seenOf(seen).map((t) => ({ ...t, w: words(t.title) }));
   // What the reader saw: its topic stays closed until it moves.
   const saw = seenOf(read);
   const fresh = kept.filter((s) => {
-    const dup = told.some((t) => (t.url && t.url === s.c.url) || jaccard(t.w, s.w) >= 0.6);
-    if (dup) {
+    const game = s.v.game ?? "radar";
+    const story = { url: s.c.url, game, subject: subjectOf(s.c.title, game), says: saysOf(s.c.title), facts: factsOf(s.c.title) };
+    const dup = told.some((t) => t.urls.has(s.c.url) || jaccard(t.w, s.w) >= 0.6);
+    const onTold = dup ? [] : told.filter((t) => sameTopic(story, t));
+    const movedOn = onTold.length ? movedFrom(story, onTold, { strict: true }) : null;
+    if (dup || (onTold.length && !movedOn)) {
       tally.told++;
       return false;
     }
+    if (movedOn) s.update = { of: onTold[0].title, why: movedOn };
     if (!saw.length) return true;
-    const game = s.v.game ?? "radar";
-    const story = { url: s.c.url, game, subject: subjectOf(s.c.title, game), says: saysOf(s.c.title), facts: factsOf(s.c.title) };
     const on = saw.filter((t) => sameTopic(story, t));
     if (!on.length) return true;
     // What happened, and its numbers, are read from the title: an outlet's first lines restate the old ones.
