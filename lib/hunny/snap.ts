@@ -65,9 +65,12 @@ const tints = new Map<string, Tint>();
 /** A drawing's address, as the reader wrote it on its element. What it is drawn from may be a blob (pictures.ts). */
 const srcOf = (ink: HTMLElement) => ink.dataset.src ?? "";
 
+/** What a page draws from pictures.ts: its drawings, and its plain pictures (the frontispiece). */
+const PICS = ".ill .ink, img[data-src]";
+
 /** Have the drawings of a column decoded ahead of the first turn: a page is painted in one go and cannot wait. */
 export function preloadPictures(page: HTMLElement): Promise<void> {
-  const waits = Array.from(page.querySelectorAll<HTMLElement>(".ill .ink"), (ink) => (srcOf(ink) ? decoded(srcOf(ink)) : null));
+  const waits = Array.from(page.querySelectorAll<HTMLElement>(PICS), (ink) => (srcOf(ink) ? decoded(srcOf(ink)) : null));
   return Promise.all(waits).then(() => undefined);
 }
 
@@ -77,7 +80,7 @@ export function warmPictures(srcs: string[]) {
 }
 
 /** Are this column's drawings in hand, decoded? */
-export const picturesReady = (page: HTMLElement) => Array.from(page.querySelectorAll<HTMLElement>(".ill .ink")).every((ink) => !!pictureNow(srcOf(ink)));
+export const picturesReady = (page: HTMLElement) => Array.from(page.querySelectorAll<HTMLElement>(PICS)).every((ink) => !!pictureNow(srcOf(ink)));
 
 /** A drawing in one ink, at its own size: the picture's outline filled with the colour. The page scales it once. */
 function tinted(src: string, color: string): Tint | null {
@@ -325,10 +328,14 @@ export function paintPage(s: SnapSpec, into?: HTMLCanvasElement): HTMLCanvasElem
 
   function walk(rootEl: Element) {
     // the popular quotes' lines first, then the bars (highlights), as the page lays them; the words lie on both
-    // a plain picture (the frontispiece's whole-page collage): drawn as it stands, under the words
-    rootEl.querySelectorAll("img").forEach((im) => {
-      if (!im.complete || !im.naturalWidth) return;
-      const r = im.getBoundingClientRect();
+    // a plain picture (the frontispiece's whole-page collage), as it stands, under the words. Drawn from the copy
+    // pictures.ts holds, never from the <img> itself: where the page's files come from another origin (the artifact's
+    // sandbox) the <img> taints the canvas, and a tainted canvas can go neither to the GL nor into a blob.
+    rootEl.querySelectorAll<HTMLImageElement>("img[data-src]").forEach((el) => {
+      const src = el.dataset.src!;
+      const im = pictureNow(src);
+      if (!im) return void decoded(src);
+      const r = el.getBoundingClientRect();
       if (!inBand(r)) return;
       ctx.imageSmoothingEnabled = true;
       ctx.imageSmoothingQuality = "medium";

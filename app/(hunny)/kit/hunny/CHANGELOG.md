@@ -19,6 +19,8 @@ The second and third numbers are single digits and roll over like an odometer (1
 
 ## Bugs Marcos reported
 
+- **2.9.5** A cover is never struck again without its drawing in hand: Cuentos cortos' collage blinked out as the book closed.
+- **2.9.4** The turning copy draws a page's pictures from Hunny's own copy, never the page's image: 2.9.3 didn't, and the collage still vanished.
 - **2.9.3** The turning page is a painted copy: anything a page shows that the copy doesn't paint vanishes in the turn (the collage did). Turn every new kind of page once before shipping.
 - **2.9.2** A phone keeps the Hunny it has open, and nothing told it a new one was out: the new book was live and his app still showed the shelf before it. Every new version says so on the shelf now; never assume a push reaches a phone by itself.
 - **2.8.9** A foil on a pale cloth is lit as a pigment, not a metal: bronze lit as metal threw a pale patch across Cuentos cortos' drawing. Look at a new binding in depth, turned, before shipping.
@@ -47,6 +49,36 @@ The second and third numbers are single digits and roll over like an odometer (1
 Open: from Marcos's notes on Bees of 5 Dec, still to be drawn: Mica smaller on the first-age map, and the bridge scene (not in the book yet) with Lena watching from the water. Whether the first-age map's lake should be made smaller too, as the later one was, waits for Marcos, and so does whether 1.9.5's bees should be bigger. Twelve waits for Marcos's pick of the band of bears. The sixteen books of 2.4.0 went out with the choices their sessions had made, and Marcos's answers are still to come: in batch 1, the voice of the two samples, whether Panchita's later tales stay (all seven, four, or none), and Peter and Wendy's 1911 wording (as printed, with a note, or softened); in batch 2, The War of the Buttons' slurs (softened or exact), Becky's accent in A Little Princess, "Tuanis", Anne's miles or km, and Mis montañas' 1914 or modern spelling. Five of batch 1's books are in English only so far, and two in Spanish only. On the maps the jagulars' place is named, not drawn. Not tried on an iPhone yet: the shelf of eighteen books, the three shelf fixes of the last push (1.9.3's canvas put back after an arrival, 1.9.7's covers coming back from a book, 1.9.8's turned book held up), the sections and moving books between them, the page turn, the chapter card, the sideways slide, the box that pushes the words aside, the cloth ribbon, its hollow pull and its lean with the phone, the shelf's footer, where the selection's card sits against the phone's own menu, and the copy on a kept row's long press. Also not tried on an iPhone: the bedside and its library books fetched on tap, the list view, the fade-in at a hard start, the felt, the overlapped arrival, and the salmon cloth with its brick foil.
 
 The Book of Hunny's text is copied here from `onexmac/magi` (`books_of_hunny/hunny.md` and `miel.md`), with Marcos's yes (3 Dec). `magi` stays the source: when the book changes there, copy it again, leaving out the author's working note.
+
+## 2.9.7 · 2026-12-08 20:34
+
+**Claude:** Next time magi0s opens Hunny, it starts from a clean slate, then only remembers what you do after that.
+
+- On the site's next load, Hunny clears what it kept on the phone (the drawings it stored and your place in each book) once, and opens as eva01 does. The gold reload key also clears the stored drawings before it loads the new version.
+
+## 2.9.6 · 2026-12-08 20:34
+
+**Claude:** Short Stories for My Friends gets its gem: the little diamond on a rule, in the title's black, the way the other covers wear it.
+
+- Marcos, 9 Dec: "the other books have like a small gem below the title and better spacing, cn you match the text on my granpa's book."
+- The cover's gem under the title, struck in the words' black; the title is a little higher, and the author sits further below the gem.
+
+## 2.9.5 · 2026-12-08 20:34
+
+**Claude:** The collage now comes to the cover finished, drawn here at its final strength, and Hunny lays it down as is.
+
+- **Bug fix.** Marcos, 9 Dec: "You broke the cover now when the book closes the collage in the cover glitches, it only happens in this book."
+  - Cause: when the book goes back to the shelf its cover is stamped again, and if the collage had already been let go from memory the stamp came out without it, then came back.
+  - Don't: re-strike a cover without its drawing in hand. A book keeps the stamp it has until the drawing is back.
+- Marcos, 9 Dec: "Draw it here, and feed the finished illustration into Hunny, don't run anything to change it in app." The cover's collage is made here with its foil already at half (the fade it had at 0.5), and struck once as it comes (`art.baked`).
+
+## 2.9.4 · 2026-12-08 20:34
+
+**Claude:** Second try at keeping the collage on the page you turn, and this time it holds.
+
+- **Bug fix.** Marcos, 9 Dec: "the collage inside the book still dissapears when flipping a page."
+  - Cause: 2.9.3 drew the collage from the page's own picture, and where the files come from elsewhere (the artifact) that picture spoils the copy, which then can't be turned. It is drawn now from the copy Hunny already holds, as it is, and is in hand before the first turn.
+  - Don't: draw a page's picture into the turning copy from the page itself; always from Hunny's own copy (pictures.ts).
 
 ## 2.9.3 · 2026-12-08 20:24
 

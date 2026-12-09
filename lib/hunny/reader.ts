@@ -24,7 +24,7 @@ import { paintPage, picturesReady, preloadPictures, warmPictures } from "./snap"
 import { covers } from "./cover";
 import type { Flight, Shelf3D } from "./book3d";
 import { BASE_MS, Faces, planOf, shown as sheetShown, type Master, type Plan } from "./sheets";
-import { ahead, hold, inHand, keepOnDevice, onlyDecoded, onlyOnDevice, text, usePacks } from "./pictures";
+import { ahead, hold, inHand, keepOnDevice, onlyDecoded, onlyOnDevice, text, usePacks, wipeDevice } from "./pictures";
 import { GRAIN, grainTile } from "./grain";
 
 /** `shelf`: the catalogue, the books' list and where each edition's two parts are fetched from (parts.ts); the page
@@ -347,7 +347,22 @@ function switcher(on: boolean, label: string, change: (on: boolean) => void, cls
 
 // ---------- the reader ----------
 
+/** Bumped, the site's Hunny starts clean once on its next load: its store and what it keeps on the device go (Marcos,
+ *  9 Dec: "clean up the cache of the magi0s instances on reload"). Not in an artifact (no `logUrl`). */
+const WIPE = "1";
+
 export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
+  if (data.logUrl && !data.fresh) {
+    try {
+      if (localStorage.getItem(`${KEY}:wiped`) !== WIPE) {
+        localStorage.removeItem(KEY);
+        localStorage.setItem(`${KEY}:wiped`, WIPE);
+        void wipeDevice();
+      }
+    } catch {
+      // a private window
+    }
+  }
   const store = loadStore(!!data.fresh);
   if (data.packs) usePacks(data.packs); // an artifact's drawings come packed (pictures.ts, "packed")
   // a lab's own start (eva01, eva02): a book with no place yet, or one still at its front, lies open where the thing
@@ -662,9 +677,9 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     const plate = card.querySelector<HTMLElement>(".bk-plate")!;
     plate.classList.toggle("fill", !!art?.fill);
     plate.innerHTML = `
-        <div class="lib-art"${art?.size && !art.fill ? ` style="height:${art.size}cqi"` : ""}>${art ? `<span class="ink" data-src="${addr(art.src)}"${art.fade ? ` data-fade="${art.fade}"` : ""} style="aspect-ratio:${art.w}/${art.h}"></span>` : ""}</div>
+        <div class="lib-art"${art?.size && !art.fill ? ` style="height:${art.size}cqi"` : ""}>${art ? `<span class="ink" data-src="${addr(art.src)}"${art.fade ? ` data-fade="${art.fade}"` : ""}${art.baked ? " data-baked" : ""} style="aspect-ratio:${art.w}/${art.h}"></span>` : ""}</div>
         <h2 class="lib-title"${wf}>${b.title}</h2>
-        ${b.subtitle ? `<i class="lib-orn"></i><p class="lib-sub"${wf}>${b.subtitle}</p>` : ""}
+        ${b.subtitle ? `<i class="lib-orn"${wf}></i><p class="lib-sub"${wf}>${b.subtitle}</p>` : art?.fill ? `<i class="lib-orn"${wf}></i>` : ""}
         <div class="lib-by"${wf}><span>${b.cover.author ?? b.author}</span><span>${b.cover.year ?? b.year}</span></div>`;
     // under the book its name, in its edition's language, and then your place in it (Marcos, 5 Dec: "Name of the book
     // has to be below the book then progress")
@@ -1076,7 +1091,8 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     k.setAttribute("aria-label", t().update);
     k.onclick = () => {
       haptic.select();
-      location.reload();
+      // what it kept on the device goes first: the new Hunny fetches its own
+      void wipeDevice().then(() => location.reload());
     };
     return k;
   }
@@ -2126,7 +2142,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     leaf("half", `<div class="lf-half">${b.title}</div>`);
     // the frontispiece: a page to itself, facing the title page, the drawing in the colour its file is in
     const fr = b.cover.frontis;
-    if (fr) leaf("fr", `<img class="lf-fr" alt="" src="${addr(fr.src)}" width="${fr.w}" height="${fr.h}" style="--fr-w:${fr.w};--fr-h:${fr.h}">`);
+    if (fr) leaf("fr", `<img class="lf-fr" alt="" src="${addr(fr.src)}" data-src="${addr(fr.src)}" width="${fr.w}" height="${fr.h}" style="--fr-w:${fr.w};--fr-h:${fr.h}">`);
     leaf(
       "tp",
       `<div><h1 class="pg-title lf-title">${b.title}</h1><p class="lf-sub">${b.subtitle}</p><p class="lf-by"><small>${tb().by}</small>${b.author}</p></div>

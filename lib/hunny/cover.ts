@@ -28,8 +28,8 @@ export type Binding = { key: string; leather: boolean; cloth: RGB; hi: RGB; lo: 
 type Op =
   | { k: "t"; font: string; z: number; a: number; face: Cut | ""; size: number; w?: 1; g: [string, number, number, number][] } // a word: its text, where it starts, its line, and how wide the page set it (0: a spaced letter, set as it comes)
   | { k: "r"; x: number; y: number; w: number; h: number; lw: number; a: number }
-  | { k: "i"; src: string; x: number; y: number; w: number; h: number; a: number }
-  | { k: "o"; x: number; y: number; w: number; h: number; lw: number; d: number; a: number };
+  | { k: "i"; src: string; x: number; y: number; w: number; h: number; a: number; b?: 1 }
+  | { k: "o"; x: number; y: number; w: number; h: number; lw: number; d: number; a: number; f?: 1 };
 
 /** The ground a cover is painted on: its heights (the weave, the hinge, the edges) and how each pixel takes the
  *  dye. Made once for a size and a material. */
@@ -401,7 +401,7 @@ function measure(cover: HTMLElement, w: number, h: number): Op[] | null {
   const ink = plate.querySelector<HTMLElement>(".lib-art .ink[data-src]");
   if (ink) {
     const r = ink.getBoundingClientRect();
-    if (r.width && r.height) ops.push({ k: "i", src: ink.dataset.src!, x: X(r.left), y: Y(r.top), w: r.width * kx, h: r.height * ky, a: parseFloat(ink.dataset.fade ?? "") || 1 });
+    if (r.width && r.height) ops.push({ k: "i", src: ink.dataset.src!, x: X(r.left), y: Y(r.top), w: r.width * kx, h: r.height * ky, a: parseFloat(ink.dataset.fade ?? "") || 1, ...(ink.dataset.baked !== undefined ? { b: 1 as const } : {}) });
   }
   // the ornament: a short rule that fades at its ends, a lozenge on it
   const orn = plate.querySelector<HTMLElement>(".lib-orn");
@@ -409,7 +409,7 @@ function measure(cover: HTMLElement, w: number, h: number): Op[] | null {
     const r = orn.getBoundingClientRect();
     const line = getComputedStyle(orn, "::before");
     const loz = getComputedStyle(orn, "::after");
-    ops.push({ k: "o", x: X(r.left), y: Y(r.top), w: r.width * kx, h: r.height * ky, lw: px(line.height) || 1, d: px(loz.width) || r.width * kx * 0.11, a: parseFloat(line.opacity) || 1 });
+    ops.push({ k: "o", x: X(r.left), y: Y(r.top), w: r.width * kx, h: r.height * ky, lw: px(line.height) || 1, d: px(loz.width) || r.width * kx * 0.11, a: parseFloat(line.opacity) || 1, ...(orn.dataset.foil ? { f: 1 as const } : {}) });
   }
   // the words, glyph by glyph where the page put them
   const range = document.createRange();
@@ -552,6 +552,29 @@ function maskOf(ops: Op[], W: number, H: number, s: number): { data: Uint8Clampe
       ctx.fillText(ch, 0, 0);
     }
   };
+  /** The ornament: a short rule that fades at its ends, a lozenge on it; `paint`, the mask colour (r,g,b) it goes in. */
+  const gem = (o: Extract<Op, { k: "o" }>, paint: string) => {
+    ctx.setTransform(s, 0, 0, s, 0, 0);
+    ctx.globalAlpha = o.a;
+    const cy = o.y + o.h / 2;
+    const gr = ctx.createLinearGradient(o.x, 0, o.x + o.w, 0);
+    gr.addColorStop(0, `rgba(${paint},0)`);
+    gr.addColorStop(0.3, `rgb(${paint})`);
+    gr.addColorStop(0.7, `rgb(${paint})`);
+    gr.addColorStop(1, `rgba(${paint},0)`);
+    ctx.fillStyle = gr;
+    ctx.fillRect(o.x, cy - o.lw / 2, o.w, o.lw);
+    ctx.fillStyle = `rgb(${paint})`;
+    ctx.globalAlpha = 1;
+    const q = o.d / Math.SQRT2;
+    ctx.beginPath();
+    ctx.moveTo(o.x + o.w / 2, cy - q);
+    ctx.lineTo(o.x + o.w / 2 + q, cy);
+    ctx.lineTo(o.x + o.w / 2, cy + q);
+    ctx.lineTo(o.x + o.w / 2 - q, cy);
+    ctx.closePath();
+    ctx.fill();
+  };
   for (const o of ops) {
     ctx.setTransform(s, 0, 0, s, 0, 0);
     ctx.globalAlpha = o.a;
@@ -570,33 +593,18 @@ function maskOf(ops: Op[], W: number, H: number, s: number): { data: Uint8Clampe
       ctx.imageSmoothingQuality = "high";
       // a die cannot hold a line finer than the foil: the drawing's hairlines are struck a little fuller
       // (struck twice: a drawing that takes less foil is struck at the alpha whose two strikes come to that)
-      ctx.globalAlpha = 1 - Math.sqrt(1 - Math.min(o.a, 0.999));
-      for (let k = 0; k < 2; k++) ctx.drawImage(im, o.x + (o.w - dw) / 2, o.y + (o.h - dh) / 2, dw, dh);
+      // (a finished drawing, `art.baked`, is struck once as it came)
+      ctx.globalAlpha = o.b ? 1 : 1 - Math.sqrt(1 - Math.min(o.a, 0.999));
+      for (let k = 0; k < (o.b ? 1 : 2); k++) ctx.drawImage(im, o.x + (o.w - dw) / 2, o.y + (o.h - dh) / 2, dw, dh);
     } else if (o.k === "o") {
-      const cy = o.y + o.h / 2;
-      const gr = ctx.createLinearGradient(o.x, 0, o.x + o.w, 0);
-      gr.addColorStop(0, "rgba(255,255,255,0)");
-      gr.addColorStop(0.3, "#fff");
-      gr.addColorStop(0.7, "#fff");
-      gr.addColorStop(1, "rgba(255,255,255,0)");
-      ctx.fillStyle = gr;
-      ctx.fillRect(o.x, cy - o.lw / 2, o.w, o.lw);
-      ctx.fillStyle = "#fff";
-      ctx.globalAlpha = 1;
-      const q = o.d / Math.SQRT2;
-      ctx.beginPath();
-      ctx.moveTo(o.x + o.w / 2, cy - q);
-      ctx.lineTo(o.x + o.w / 2 + q, cy);
-      ctx.lineTo(o.x + o.w / 2, cy + q);
-      ctx.lineTo(o.x + o.w / 2 - q, cy);
-      ctx.closePath();
-      ctx.fill();
+      if (!o.f) gem(o, "255,255,255");
     } else if (!o.w) type(o);
   }
   // words in a foil of their own (book.ts, `Cover.words`) are struck over the drawing, in a mask colour with no red
   // (paintStamped, book3d.ts). (A margin of bare cloth cleared round them was tried, and not kept: Marcos, 9 Dec)
   const own = ops.filter((o): o is Extract<Op, { k: "t" }> => o.k === "t" && !!o.w);
-  if (own.length) {
+  const gems = ops.filter((o): o is Extract<Op, { k: "o" }> => o.k === "o" && !!o.f);
+  if (own.length || gems.length) {
     // all that is struck so far is the cover's own foil, whatever colour its drawing came in: white, as it covers
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.globalAlpha = 1;
@@ -606,6 +614,7 @@ function maskOf(ops: Op[], W: number, H: number, s: number): { data: Uint8Clampe
     ctx.globalCompositeOperation = "source-over";
     ctx.fillStyle = "rgb(0,255,255)";
     for (const o of own) type(o);
+    for (const o of gems) gem(o, "0,255,255");
   }
   return { data: ctx.getImageData(0, 0, W, H).data, lack };
 }
@@ -682,7 +691,17 @@ export function covers(root: HTMLElement, fonts?: string): Covers {
       colors: b,
       key: `${w.toFixed(2)}x${h.toFixed(2)}|${b.key}|${plain ? "plain" : f.key}`,
       ground: (s) => groundOf(w, h, s, b.leather, r),
-      stamp: (s) => (ops && ops.length ? (maskOf(ops, Math.round(w * s), Math.round(h * s), s)?.data ?? null) : null),
+      // a stamp is never struck without its drawing (one let go once it was up in the GL, book3d.ts): none, and the
+      // drawing fetched again; the book keeps the stamp it has (Marcos, 9 Dec: the collage glitched as the book closed)
+      stamp: (s) => {
+        if (!ops || !ops.length) return null;
+        const m = maskOf(ops, Math.round(w * s), Math.round(h * s), s);
+        if (m?.lack.length) {
+          for (const src of m.lack) void picture(src);
+          return null;
+        }
+        return m?.data ?? null;
+      },
       calf: () => calfOf(f.id, card, w, h, r),
     };
   }

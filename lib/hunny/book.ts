@@ -32,9 +32,11 @@ export type Unit = {
  *  not in the cover's own (Cuentos cortos: the drawing bronze, the title black, as his mockup has it). `year`: the
  *  year stamped under the name, where it is not the edition's (Cuentos cortos: its stories' 2002, in a 2026 edition).
  *  `frontis`: a drawing that is the book's frontispiece, a page to itself before the title page, in the colour its file is drawn in (Marcos, 9
- *  Dec: "have the collage in black as a whole page"). `art.fade`: how much foil the drawing takes (1, all), less
+ *  Dec: "have the collage in black as a whole page"). `art.baked`: the drawing comes finished, its foil already as it is to be struck (made outside the app, Marcos,
+ *  9 Dec: "feed the finished illustration into Hunny, don't run anything to change it in app"): struck once, as it is.
+ *  `art.fade`: how much foil the drawing takes (1, all), less
  *  where words lie on it, so they stay clear (Marcos, 9 Dec: "bring down a bit the bronze"). */
-export type Cover = { cloth: string; foil: string; words?: string; author?: string; year?: string; frontis?: { src: string; w: number; h: number }; art?: { src: string; w: number; h: number; size?: number; fill?: boolean; fade?: number } };
+export type Cover = { cloth: string; foil: string; words?: string; author?: string; year?: string; frontis?: { src: string; w: number; h: number }; art?: { src: string; w: number; h: number; size?: number; fill?: boolean; fade?: number; baked?: boolean } };
 /** A dedication page: who it is to, and its lines. */
 export type Dedication = { to: string; lines: string[] };
 /** A line of thanks, set in the front pages before the contents, and who signs it. */

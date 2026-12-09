@@ -949,9 +949,11 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
   function stampOf(b: Book, i: CoverInfo, at = b.stampAt) {
     const key = `${i.key}|${at}`;
     if (b.stampKey === key) return;
+    const data = i.stamp(at);
+    // its drawing not in hand (cover.ts): the stamp it has stays, and it is struck again when the drawing is in
+    if (!data && b.stampTex) return;
     b.stampKey = key;
     b.stampAt = at;
-    const data = i.stamp(at);
     const W = Math.round(i.w * at);
     const H = Math.round(i.h * at);
     b.stampTex?.dispose();
