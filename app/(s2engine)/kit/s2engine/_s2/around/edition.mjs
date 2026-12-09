@@ -67,7 +67,7 @@ import { coverName, coverNames, hasCover, makeCover, pruneCovers } from "./cover
 import { RULES, s2Brief } from "./s2/index.mjs";
 import { capOf, costOf, openStore } from "./s2/store.mjs";
 import { isScreen, sameFilm, screenTrailers } from "./s2/screen.mjs";
-import { isMagz, magzArticles } from "./s2/magz.mjs";
+import { isMagz, magzArticles, stillOn } from "./s2/magz.mjs";
 import { datePosters } from "./s2/dates.mjs";
 import { fold, namesOf } from "../../lib/updatr/tells.mjs";
 
@@ -409,7 +409,8 @@ async function main() {
 
   // A story that continues from an earlier week keeps the photo it had.
   const earlier = new Map((previous?.items ?? []).map((e) => [e.id, e]));
-  const withOld = (list) => list.map((e) => ({ ...e, image: e.image ?? earlier.get(e.id)?.image ?? null }));
+  // Each comes stamped with today: the app's issue for a day is that day's own (Stored.added).
+  const withOld = (list) => list.map((e) => ({ ...e, image: e.image ?? earlier.get(e.id)?.image ?? null, added: date }));
 
   // Other pages found for an entry that had no picture: its picture is looked for there.
   const morePages = new Map(clean.pictures.map((p) => [p.id, p.also]));
@@ -468,10 +469,10 @@ async function main() {
     }
   }
   // The magazines' pieces (s2/magz.mjs), for the Featured pages: their own lane, never the games'.
-  let magz = pool.filter(isMagz);
+  let magz = stillOn(RULES, pool.filter(isMagz));
   if (channels) {
     try {
-      magz = await magzArticles({ rules: RULES, date, days, kept: magz });
+      magz = await magzArticles({ rules: RULES, date, days, kept: magz, seen: (previous?.suggestions ?? []).filter(isMagz) });
     } catch (err) {
       console.warn(`magz: skipped (${err instanceof Error ? err.message : err})`);
     }

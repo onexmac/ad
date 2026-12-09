@@ -397,10 +397,16 @@ export function pick(candidates, { rules: R, mix, topics = [], seen = [], read =
     return true;
   });
   const out = { watched: [], sources: [], random: [] };
+  // Random's reserve: off the reader's topics, or past an outlet's spread. It
+  // is taken only when the run would come up short otherwise (below).
+  const spare = [];
   for (const s of fresh) {
     if (s.v.part === "random") {
       const tp = topicPoints(s.c, topics);
-      if (tp.points < (R.random?.minPoints ?? 1)) continue;
+      if (tp.points < (R.random?.minPoints ?? 1)) {
+        spare.push(s);
+        continue;
+      }
       s.topic = tp.topic;
       s.v = { ...s.v, points: s.v.points + tp.points };
     }
@@ -413,9 +419,12 @@ export function pick(candidates, { rules: R, mix, topics = [], seen = [], read =
     out[part] = out[part].sort(rank).filter((s) => {
       const n = per.get(s.c.feed) ?? 0;
       per.set(s.c.feed, n + 1);
-      return n < most;
+      if (n < most) return true;
+      spare.push(s);
+      return false;
     });
   }
+  spare.sort(rank);
   // Each part its share, as far as it has stories; what one leaves goes to
   // Sources, then Random, a story at a time, each only while its part of the
   // issue as it will stand (`have` and the run's picks) stays within its
@@ -432,9 +441,39 @@ export function pick(candidates, { rules: R, mix, topics = [], seen = [], read =
       filled[p] = (filled[p] ?? 0) + 1;
     }
   }
+  // Still short: the run is filled all the same, Sources first, then Random,
+  // then Random's reserve, past the weights (Marcos, 9 Dec: "If watched ...
+  // doesn't have enough new content pull sources, if there the same happens,
+  // pull random"). Each day's edition is new news (edition.mjs, added), so
+  // what a run leaves empty stays empty.
+  for (const p of R.fill?.order ?? ["sources", "random"]) {
+    while (took < room.size && take[p] < out[p].length) {
+      take[p]++;
+      took++;
+      filled[p] = (filled[p] ?? 0) + 1;
+    }
+  }
+  for (const p of PARTS) out[p] = out[p].slice(0, take[p]);
+  // The reserve in turns by outlet, the best of each first, so a short day
+  // still reads as many sources, not one site's whole feed.
+  const reserve = [];
+  const per = new Map();
+  for (const s of out.random) per.set(s.c.feed, (per.get(s.c.feed) ?? 0) + 1);
+  const left = [...spare];
+  while (reserve.length < room.size - took && left.length) {
+    let best = 0;
+    for (let i = 1; i < left.length; i++) if ((per.get(left[i].c.feed) ?? 0) < (per.get(left[best].c.feed) ?? 0)) best = i;
+    const [s] = left.splice(best, 1);
+    per.set(s.c.feed, (per.get(s.c.feed) ?? 0) + 1);
+    reserve.push(s);
+  }
+  if (reserve.length) {
+    out.random.push(...reserve);
+    took += reserve.length;
+    filled.reserve = reserve.length;
+  }
   tally.filled = filled;
   tally.short = room.size - took;
-  for (const p of PARTS) out[p] = out[p].slice(0, take[p]);
   return { picks: out, caps: room.want, room, tally };
 }
 

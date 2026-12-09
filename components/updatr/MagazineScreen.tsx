@@ -324,9 +324,16 @@ export function MagazineScreen({
   const visit = `${ed.year}-${ed.week}-${ed.updatedAt}`;
   const taste = useFrozenTaste(visit);
   const parts = useFrozenMix(visit);
-  const plan = useMemo(() => storiesFor(ed.items.length, parts), [ed, parts]);
+  // A daily issue is the day's run whole: s2 already weighed it by the mix and
+  // filled what one part lacked from the next (scripts/updatr/s2/rules.mjs, pick).
+  const plan = useMemo(() => {
+    if (!ed.daily) return storiesFor(ed.items.length, parts);
+    const new_ = ed.suggestions.filter((i) => i.franchise === BEYOND && !isReel(i));
+    return { own: ed.items.length, sources: new_.filter((i) => !i.random).length, random: new_.filter((i) => i.random).length };
+  }, [ed, parts]);
   const pickFor = useMemo(() => {
-    const older = eds.filter((e) => e.year * 100 + e.week < ed.year * 100 + ed.week).slice(0, 6);
+    // A daily issue is the day's own news: no earlier week fills it (lib/updatr/editions.ts).
+    const older = ed.daily ? [] : eds.filter((e) => e.year * 100 + e.week < ed.year * 100 + ed.week).slice(0, 6);
     // The new content is video games news: what the research brought from
     // beyond the list (the radar), this week's and earlier weeks' still to
     // come. An earlier week's entry on a followed game is not part of it.

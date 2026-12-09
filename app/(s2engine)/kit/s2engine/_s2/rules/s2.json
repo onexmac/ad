@@ -95,8 +95,9 @@
     "movie": "(?i)\\bmovie\\b|\\bfilm\\b|in theaters|in cinemas|only in theat"
   },
   "magz": {
-    "about": "The magazines (Marcos, 8 Dec: 'How about adding edge magazine, gq, fastco, inc. vox, fortune, vogue, maxim, variety, popular mechanic, dwell, wallpaper*, psychologies, the New Yorker, cultured, f1 (yt channel)'), on the Featured pages below the wardrobe (scripts/updatr/s2/magz.mjs). Not games news: the games' rules, mix and writer never touch them; each piece keeps its magazine's own headline and first lines. Taken in turn, the newest of each magazine first: at most perTitle of one magazine a run, perRun a run, perWeek in all, each with its picture. A channel gives its most watched long video of the window, perChannel a run. A title marked `off` is not read, and says why.",
-    "perWeek": 24,
+    "about": "The magazines (Marcos, 8 Dec: 'How about adding edge magazine, gq, fastco, inc. vox, fortune, vogue, maxim, variety, popular mechanic, dwell, wallpaper*, psychologies, the New Yorker, cultured, f1 (yt channel)'), on the Featured pages below the wardrobe (scripts/updatr/s2/magz.mjs). Not games news: the games' rules, mix and writer never touch them; each piece keeps its magazine's own headline and first lines. Taken in turn, the newest of each magazine first: at most perTitle of one magazine a run, perRun a run, perDay a day (each day's Featured holds only that day's: Marcos, 9 Dec, 'Each daily edition ... cannot repeat news from yesterday'), perWeek kept in the week's file, each with its picture. A channel gives its most watched long video of the window, perChannel a run. A title marked `off` is not read, and says why.",
+    "perWeek": 70,
+    "perDay": 10,
     "perRun": 10,
     "perTitle": 2,
     "perChannel": 1,
@@ -117,7 +118,7 @@
       { "id": "popmech", "name": "Popular Mechanics", "url": "https://www.popularmechanics.com/rss/all.xml/", "off": "refuses automated readers (403 to s2's reader, Dec 2026): left out, never read another way" },
       { "id": "dwell", "name": "Dwell", "url": "https://www.dwell.com/feed", "off": "refuses automated readers (403 to s2's reader, Dec 2026): left out, never read another way" }
     ],
-    "channels": [{ "id": "UCB_qr75-ydFVKSF9Dmo6izg", "slug": "f1", "name": "F1", "beat": "sport" }]
+    "channels": [{ "id": "UCB_qr75-ydFVKSF9Dmo6izg", "slug": "f1", "name": "F1", "beat": "sport", "off": "its videos won't play embedded, so not in the app (Marcos, 9 Dec: \"Remove f1. I doesn't allow embedded video.\")" }]
   },
   "random": {
     "about": "Random takes a story only when its title or its first lines name one of the reader's topics (scripts/updatr/reader.mjs): two points for the whole topic, one for its last word ('shooter' of 'Arena shooter'). spread: the most it takes from one outlet in a run.",

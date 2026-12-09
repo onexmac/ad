@@ -53,8 +53,10 @@ export async function s2Brief({ date, days, current, previous, taste, extraSeen 
   const mix = taste?.mix ?? DEFAULT_MIX;
   const topics = taste?.topics?.length ? taste.topics : [...new Set(FRANCHISES.map((f) => f.genre).filter(Boolean))];
   // What the reader saw (opened, expanded, judged): its topic stays closed until it moves (rules.mjs).
-  // What the week's issue holds of each part, so the run keeps the issue in the reader's weights (rules.mjs, pick).
-  const live = (e) => !e.away && !e.mock && !e.reel;
+  // What today's issue already holds of each part (an earlier run's today:
+  // edition.mjs stamps `added`), so the run keeps it in the reader's weights
+  // (rules.mjs, pick). Each day's issue is that day's own news.
+  const live = (e) => !e.away && !e.mock && !e.reel && e.added === date;
   const have = {
     watched: (current?.items ?? []).filter(live).length + extraSeen.length,
     sources: (current?.suggestions ?? []).filter((e) => live(e) && !e.random).length,

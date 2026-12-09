@@ -138,6 +138,12 @@ export const Stored = z.object({
   reel: z.boolean().optional(),
   /** Random's: from any top source, on the topics the reader sees most (lib/updatr/mix.ts), not only from the reader's sources. */
   random: z.boolean().optional(),
+  /**
+   * The day (Costa Rica) the run that brought it ran: each day's issue holds
+   * only that day's (Marcos, 9 Dec: "Each daily edition (between times of the
+   * day is ok) cannot repeat news from yesterday"; MagazineScreen).
+   */
+  added: day.optional(),
   /** When the 1 pm refresh rotated it out of the live issue (the reader had seen it); the 7 pm full edition brings it back (edition.mjs). */
   away: z.string().optional(),
 });
