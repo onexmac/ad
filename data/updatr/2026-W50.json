@@ -3,7 +3,7 @@
   "year": 2026,
   "week": 50,
   "date": "2026-12-09",
-  "updatedAt": "2026-12-09T16:08:49.128Z",
+  "updatedAt": "2026-12-09T18:34:18.263Z",
   "isSample": false,
   "items": [
     {
@@ -588,6 +588,411 @@
       "added": "2026-12-07"
     },
     {
+      "id": "rdr-neverness-to-everness-version-1-6-update",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Neverness to Everness 1.6 update lands December 23",
+      "dek": "The 'Crimson Vows and Final Bows' update for the free-to-play urban open-world RPG arrives December 23.",
+      "body": [
+        "Perfect World Games and Hotta Studio announced that version 1.6 of Neverness to Everness, called Crimson Vows and Final Bows, launches on December 23.",
+        "The game is free to play and already available on PS5, PC (client, Steam, Epic Games Store), iOS and Android. The text gives no details on what the update contains."
+      ],
+      "date": "2026-12-09",
+      "when": "2026-12-23",
+      "tags": [
+        "neverness to everness",
+        "update"
+      ],
+      "genre": "Action RPG",
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/neverness-to-everness-version-1-6-update-crimson-vows-and-final-bows-launches-december-23",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/NTE-Update_12-09-26.jpg",
+      "random": true,
+      "added": "2026-12-09"
+    },
+    {
+      "id": "rdr-midnight-horde-launches-in-early-access",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Midnight Horde heads to Early Access in February",
+      "dek": "Gothic parkour roguelite from solo developer Carry Castle hits Steam Early Access on February 15, 2027.",
+      "body": [
+        "Midnight Horde enters Early Access on PC via Steam on February 15, 2027. It is made by Carry Castle, led by solo developer Per Fornander.",
+        "It is a gothic horror action roguelite that swaps standard bullet hell for vertical parkour. You climb castles and leap across rooftops in a medieval European city set in the early 1900s, fighting hordes while unlocking abilities with each run."
+      ],
+      "date": "2026-12-09",
+      "when": "2027-02-15",
+      "tags": [
+        "early access",
+        "roguelite"
+      ],
+      "genre": "Roguelite",
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/midnight-horde-launches-in-early-access-on-february-15-2027",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Midnight-Horde-Date_12-09-26.jpg",
+      "random": true,
+      "added": "2026-12-09"
+    },
+    {
+      "id": "rdr-sonic-and-amy-travel-through-time-to-ave",
+      "franchise": "radar",
+      "kind": "movie",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "First Sonic 4 movie trailer shows time travel plot",
+      "dek": "Sonic and Amy jump through eras to stop a revived Robotnik, with Metal Sonic and Shadow in the mix.",
+      "body": [
+        "The first trailer for Sonic the Hedgehog 4 is out, giving a first look at Amy Rose, voiced by Kristen Bell, in action.",
+        "The plot sends the team through time, from the Middle Ages to the Old West, to stop Jim Carrey's returning Doctor Robotnik. Metal Sonic appears too.",
+        "The text gives no release date. The film follows a trilogy that grossed over $1.2 billion."
+      ],
+      "date": "2026-12-09",
+      "tags": [
+        "sonic",
+        "trailer"
+      ],
+      "source": "GamesRadar+",
+      "url": "https://gamesradar.com/entertainment/live-action-movies/sonic-4-trailer",
+      "image": "https://cdn.mos.cms.futurecdn.net/7QCbRGKUYjDYxQ2SCXa6QT-1920-80.jpg",
+      "random": true,
+      "added": "2026-12-09"
+    },
+    {
+      "id": "rdr-path-of-exile-2-1-0-patch-notes-are-over",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "live",
+      "importance": 3,
+      "title": "Path of Exile 2 1.0 patch notes top 35,000 words",
+      "dek": "The full launch adds the final two acts and a huge changelog; early access league has ended.",
+      "body": [
+        "Grinding Gear Games published patch notes for Path of Exile 2 1.0 running over 35,000 words, longer than Charlie and the Chocolate Factory.",
+        "The update adds the last two acts of the story, returning players to a ravaged Oriath to face the Twilight Order and the Beast, with 24 new areas to explore.",
+        "The early access league has ended, but characters made during it remain usable."
+      ],
+      "date": "2026-12-08",
+      "tags": [
+        "path of exile 2",
+        "patch notes"
+      ],
+      "genre": "Action RPG",
+      "source": "GamesRadar+",
+      "url": "https://gamesradar.com/games/action-rpg/path-of-exile-2s-1-0-patch-notes-are-over-35-000-words-long-introducing-the-last-2-acts-in-the-story-couch-co-op-and-more-for-the-action-rpg",
+      "image": "https://cdn.mos.cms.futurecdn.net/roqCkW6y6ZNKt2kL2dfpei-1920-80.jpg",
+      "random": true,
+      "added": "2026-12-09"
+    },
+    {
+      "id": "rdr-here-s-everything-announced-at-day-of-th",
+      "franchise": "radar",
+      "kind": "article",
+      "status": "out",
+      "importance": 1,
+      "title": "Day of the Devs shows 21 indie games, seven premieres",
+      "dek": "The show ran a day before The Game Awards, with new announcements and updates on known titles.",
+      "body": [
+        "Day of the Devs: The Game Awards 2026 Edition presented 21 indie games, including seven world premieres. It aired a day before The Game Awards.",
+        "One example is Bad Magpie, a narrative adventure about a one-winged magpie in a small open world full of things to peck, steal and combine.",
+        "VGC's roundup lists every game shown in alphabetical order."
+      ],
+      "date": "2026-12-09",
+      "tags": [
+        "indie",
+        "showcase"
+      ],
+      "source": "VGC",
+      "url": "https://videogameschronicle.com/news/heres-everything-announced-at-day-of-the-devs-the-game-awards-2026-edition",
+      "image": "https://www.videogameschronicle.com/files/2026/12/day-of-the-devs.jpg",
+      "random": true,
+      "added": "2026-12-09"
+    },
+    {
+      "id": "rdr-back-4-blood-2-leaked-by-steamdb-beta-te",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Back 4 Blood 2 leaks via SteamDB beta listing",
+      "dek": "A closed beta listing appeared two days before The Game Awards, with no developer named.",
+      "body": [
+        "A closed beta test listing for Back 4 Blood 2 turned up on SteamDB. It first appeared November 17, but the name and key art were added December 7.",
+        "No developer is listed. Turtle Rock said in 2023 it was leaving the first game behind, so who is making it is unknown, though the writer suspects Turtle Rock.",
+        "It is unclear if a Game Awards reveal was planned."
+      ],
+      "date": "2026-12-08",
+      "tags": [
+        "back 4 blood 2",
+        "leak"
+      ],
+      "genre": "Co-op shooter",
+      "source": "PC Gamer",
+      "url": "https://pcgamer.com/games/fps/back-4-blood-2-leaked-by-steamdb-beta-test-listing",
+      "also": [
+        "https://gematsu.com/2026/12/back-4-blood-2-closed-beta-test-appears-on-steamdb"
+      ],
+      "image": "https://cdn.mos.cms.futurecdn.net/FwMPPQxsYc9HfXWamPPJZP-1920-80.jpg",
+      "random": true,
+      "added": "2026-12-09"
+    },
+    {
+      "id": "rdr-playstation-s-game-of-the-year-winner-is",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 3,
+      "title": "Astro Bot joins PlayStation Plus Catalog December 15",
+      "dek": "The 2024 Game of the Year winner arrives for Extra and Premium members next week.",
+      "body": [
+        "Astro Bot, from Team Asobi, comes to the PlayStation Plus Game Catalog on December 15 for Extra and Premium members.",
+        "It is a family-friendly platformer that won the top prize at The Game Awards in 2024 and, per PlayStation, over 100 Game of the Year awards."
+      ],
+      "date": "2026-12-09",
+      "when": "2026-12-15",
+      "tags": [
+        "astro bot",
+        "playstation plus"
+      ],
+      "genre": "Platformer",
+      "source": "VGC",
+      "url": "https://videogameschronicle.com/news/playstations-game-of-the-year-winner-is-coming-to-playstation-plus",
+      "image": "https://www.videogameschronicle.com/files/2024/10/Astro-Bot-5.jpg",
+      "random": true,
+      "added": "2026-12-09"
+    },
+    {
+      "id": "rdr-ex-blizzard-cco-s-studio-shuts-down-afte",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Ex-Blizzard exec Rob Pardo's studio closes",
+      "dek": "Bonfire Studios shuts down after Arkheron's weak Early Access; servers end December 31.",
+      "body": [
+        "Rob Pardo announced Bonfire Studios is closing. Arkheron's Early Access launch fell short of the players and revenue needed, and funding has run out.",
+        "Arkheron servers shut down on December 31. The studio opened in 2016 and had worked on the game since 2018."
+      ],
+      "date": "2026-12-08",
+      "tags": [
+        "studio closure",
+        "arkheron"
+      ],
+      "source": "PC Gamer",
+      "url": "https://pcgamer.com/games/action/ex-blizzard-ccos-studio-shuts-down-after-its-first-games-early-access-were-clearly-much-better-at-making-games-than-we-are-at-marketing-them",
+      "image": "https://cdn.mos.cms.futurecdn.net/oLrVTyJmcbJF6e84fPKViX-1920-80.png",
+      "random": true,
+      "added": "2026-12-09"
+    },
+    {
+      "id": "rdr-silver-palace-version-1-0-burned-to-cind",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 3,
+      "title": "Silver Palace launches December 14 on four platforms",
+      "dek": "Free-to-play detective ARPG gets a launch trailer; it has over 30 million pre-registrations.",
+      "body": [
+        "Silver Palace, an Unreal Engine 5 open-world detective action RPG from Elementa and Silver Studio, launches worldwide December 14 (UTC+8) on Android, iOS, PC and PS5.",
+        "It has passed 30 million global pre-registrations. A launch preview covered content, launch rewards and global collaboration plans."
+      ],
+      "date": "2026-12-05",
+      "when": "2026-12-14",
+      "tags": [
+        "silver palace",
+        "launch"
+      ],
+      "genre": "Action RPG",
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/silver-palace-version-1-0-burned-to-cinders-launch-trailer-details",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Silver-Palace_2026_12-05-26_004.jpg",
+      "random": true,
+      "added": "2026-12-09"
+    },
+    {
+      "id": "rdr-spyro-a-realm-beyond-release-date-report",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Spyro: A Realm Beyond date reportedly leaks",
+      "dek": "A leaked listing points to April 4, 2027, ahead of a likely Game Awards appearance.",
+      "body": [
+        "A leaked product listing, reported by Dealabs, reportedly gives Spyro: A Realm Beyond an April 4, 2027 release. That is a Sunday, so the real date may differ.",
+        "Pre-orders reportedly include a Chonky Spyro skin. Physical editions are listed for PS5, Xbox Series X and Switch 2, the latter on a cartridge.",
+        "It would be the first fully new Spyro game in 18 years. This is unconfirmed."
+      ],
+      "date": "2026-12-09",
+      "when": "2027-04-04",
+      "tags": [
+        "spyro",
+        "leak"
+      ],
+      "genre": "Platformer",
+      "source": "GamesRadar+",
+      "url": "https://gamesradar.com/games/platformer/spyro-a-realm-beyond-release-date-reportedly-leaks-right-before-the-game-awards-appearance",
+      "image": "https://cdn.mos.cms.futurecdn.net/bpNChkLrGLyqcNFdgWQRCU-1920-80.jpg",
+      "random": true,
+      "added": "2026-12-09"
+    },
+    {
+      "id": "rdr-a-new-technology-that-will-literally-cha",
+      "franchise": "radar",
+      "kind": "article",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Keighley teases new technology for Game Awards",
+      "dek": "A 'Soul' tech reveal is promised at the December 10 show, with hints of a Coinbase link.",
+      "body": [
+        "Geoff Keighley says a new technology that will 'literally change your future' will be revealed at The Game Awards on Thursday, December 10.",
+        "The teaser graphic shows a 'Soul' logo and a small 'c' that resembles Coinbase's, though the link is unconfirmed."
+      ],
+      "date": "2026-12-04",
+      "when": "2026-12-10",
+      "tags": [
+        "game awards",
+        "teaser"
+      ],
+      "source": "PC Gamer",
+      "url": "https://pcgamer.com/gaming-industry/events-conferences/a-new-technology-that-will-literally-change-your-future-will-be-revealed-at-the-game-awards-says-geoff-keighley",
+      "image": "https://cdn.mos.cms.futurecdn.net/DhEnqf9GXJjQe4EvNVtoQj-1920-80.jpg",
+      "random": true,
+      "added": "2026-12-09"
+    },
+    {
+      "id": "rdr-star-wars-galactic-racer-gets-free-speed",
+      "franchise": "radar",
+      "kind": "character",
+      "status": "live",
+      "importance": 2,
+      "title": "Star Wars Galactic Racer gets Speed Legends update",
+      "dek": "Free update adds two podracers, eight scenarios, private lobbies and rebinding; paid speeder DLC too.",
+      "body": [
+        "Star Wars: Galactic Racer's first major update, Speed Legends, adds Clegg Holdfast and Mawhonic, eight single-player podracer scenarios, private lobbies for up to six players, and input rebinding.",
+        "The first paid DLC adds the M-68 Landspeeder and three Mandalorian-inspired speeders, each with its own Arcade event and leaderboards."
+      ],
+      "date": "2026-12-07",
+      "tags": [
+        "star wars",
+        "update"
+      ],
+      "genre": "Racing",
+      "source": "VGC",
+      "url": "https://videogameschronicle.com/news/star-wars-galactic-racer-gets-free-speed-legends-update-adding-new-racers-scenarios-and-private-lobbies",
+      "image": "https://www.videogameschronicle.com/files/2026/12/videoframe_14075.jpg",
+      "random": true,
+      "added": "2026-12-09"
+    },
+    {
+      "id": "rdr-demi-and-the-fractured-dream-launches-fe",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Demi and the Fractured Dream dated February 11",
+      "dek": "Annapurna's action adventure comes to consoles and PC on February 11, 2027.",
+      "body": [
+        "Demi and the Fractured Dream launches February 11, 2027 on PS5, Xbox Series, Switch 2, Switch and PC (Steam, Epic, Microsoft Store). Annapurna Interactive publishes; Yarn Owl develops.",
+        "You play Demi, a Voidsent with void powers, crossing the world of Somnus to slay three Accursed Beasts."
+      ],
+      "date": "2026-12-09",
+      "when": "2027-02-11",
+      "tags": [
+        "annapurna",
+        "release date"
+      ],
+      "genre": "Action adventure",
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/demi-and-the-fractured-dream-launches-february-11-2027",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Demi-Fractured-Dream_12-09-26.jpg",
+      "random": true,
+      "added": "2026-12-09"
+    },
+    {
+      "id": "rdr-after-5-years-pokemon-like-dokev-reemerg",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "DokeV gameplay reveal set for December 16",
+      "dek": "Pearl Abyss will show gameplay of its creature-collecting open-world game; launch targets 2028.",
+      "body": [
+        "Pearl Abyss will hold a DokeV gameplay reveal on December 16 at 6am PT / 9am ET / 2pm GMT, and released a 40-second teaser.",
+        "It is now billed as a creature-collecting open-world action-adventure. The studio targets a launch in the second half of 2028."
+      ],
+      "date": "2026-12-09",
+      "when": "2026-12-16",
+      "tags": [
+        "dokev",
+        "pearl abyss"
+      ],
+      "genre": "Action adventure",
+      "source": "GamesRadar+",
+      "url": "https://gamesradar.com/games/open-world/after-5-years-pokemon-like-dokev-reemerges-as-pearl-abyss-promises-a-proper-gameplay-reveal-for-its-next-open-world-game-after-crimson-desert",
+      "image": "https://cdn.mos.cms.futurecdn.net/TUEAJ9oAs8W9gjHottudzM-1920-80.png",
+      "video": {
+        "id": "v3n_U61i72c",
+        "kind": "video",
+        "title": "2026 Gameplay Teaser | DokeV",
+        "by": "DokeV",
+        "thumb": "https://i.ytimg.com/vi/v3n_U61i72c/maxresdefault.jpg"
+      },
+      "random": true,
+      "added": "2026-12-09"
+    },
+    {
+      "id": "rdr-echoes-of-aincrad-sword-art-online-dlc-g",
+      "franchise": "radar",
+      "kind": "character",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Echoes of Aincrad DLC adds Mito December 18",
+      "dek": "Genesis Maidens brings a new story, side quests, armor enhancement and ally Mito.",
+      "body": [
+        "The Genesis Maidens DLC for Echoes of Aincrad: Sword Art Online launches December 18, extending Floors 1 and 2 with new areas, a storyline and side quests.",
+        "Mito from the Progressive films joins as an ally with a curved sword and her own skills. The DLC also adds armor upgrades with passive effects."
+      ],
+      "date": "2026-12-09",
+      "when": "2026-12-18",
+      "tags": [
+        "dlc",
+        "sword art online"
+      ],
+      "genre": "Action RPG",
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/echoes-of-aincrad-sword-art-online-dlc-genesis-maidens-launches-december-18",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/SAO-DLC_12-09-26.jpg",
+      "random": true,
+      "added": "2026-12-09"
+    },
+    {
+      "id": "rdr-action-adventure-metroidvania-game-xplor",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Metroidvania Xplorite dated March 18, 2027",
+      "dek": "Hand-drawn sci-fi Metroidvania comes to PS5, Xbox Series, Switch and PC.",
+      "body": [
+        "Xplorite launches March 18, 2027 on PS5, Xbox Series, Switch and PC via Steam. Purple Play publishes; Indie Two Games develops.",
+        "As Sy, you search the planet Nargal for a missing expedition, using drones in combat and new abilities to revisit blocked areas on the way to the A.I. Tower."
+      ],
+      "date": "2026-12-08",
+      "when": "2027-03-18",
+      "tags": [
+        "metroidvania",
+        "release date"
+      ],
+      "genre": "Metroidvania",
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/action-adventure-metroidvania-game-xplorite-launches-march-18-2027-for-ps5-xbox-series-switch-and-pc",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Xplroite-Date_12-08-26.jpg",
+      "random": true,
+      "added": "2026-12-09"
+    },
+    {
       "id": "rdr-inazuma-eleven-victory-road-content-pack",
       "franchise": "radar",
       "kind": "game",
@@ -791,416 +1196,6 @@
       "source": "Gematsu",
       "url": "https://gematsu.com/2026/12/genshin-impact-version-version-7-3-update-the-world-she-loves-launches-december-16",
       "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Genshin-Impact_2026_12-04-26_012.jpg",
-      "random": true,
-      "added": "2026-12-09"
-    },
-    {
-      "id": "rdr-ghost-of-tsushima-anime-reveals-first-tr",
-      "franchise": "radar",
-      "kind": "tv",
-      "status": "upcoming",
-      "importance": 2,
-      "title": "Ghost of Tsushima anime gets first trailer",
-      "dek": "Crunchyroll and Kamikaze Douga's anime shows the 1274 Mongol invasion; no release date was given.",
-      "body": [
-        "The first trailer for the Ghost of Tsushima anime depicts the 1274 Mongol invasion. Kamikaze Douga produces it for Crunchyroll.",
-        "Takanobu Mizuno directs from a script by Gen Urobuchi and Renji Oki. Mayumi Sako and Shinya Fukumatsu are the only confirmed cast so far."
-      ],
-      "date": "2026-12-08",
-      "tags": [
-        "ghost of tsushima",
-        "anime",
-        "trailer"
-      ],
-      "source": "GamesRadar+",
-      "url": "https://gamesradar.com/entertainment/anime-shows/ghost-of-tsushima-anime-reveals-first-trailer-from-the-same-studio-that-kicked-off-star-wars-visions",
-      "image": "https://cdn.mos.cms.futurecdn.net/jKyZh7AmtzFheyg3GWUn3k-1920-80.jpg",
-      "random": true,
-      "added": "2026-12-09"
-    },
-    {
-      "id": "rdr-hell-let-loose-vietnam-gets-a-2-0-update",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "live",
-      "importance": 2,
-      "title": "Hell Let Loose: Vietnam gets 2.0 update",
-      "dek": "The big update adds Khe Sanh map, monsoon weather, and medic and bandage changes.",
-      "body": [
-        "Expression Games released a 2.0 update for Hell Let Loose: Vietnam with performance, graphics, weapon and feature changes, many requested by the community.",
-        "Medics can now revive while dragging the wounded, and everyone can bandage while walking or in vehicles.",
-        "A new map, Khe Sanh, is based on the 1968 siege and brings monsoon weather."
-      ],
-      "date": "2026-12-07",
-      "tags": [
-        "hell let loose",
-        "update",
-        "fps"
-      ],
-      "genre": "Shooter",
-      "source": "PC Gamer",
-      "url": "https://pcgamer.com/games/fps/hell-let-loose-vietnam-gets-a-2-0-update-with-new-guns-a-new-map-and-new-weather-to-make-its-large-scale-warfare-harder-than-ever-before",
-      "image": "https://cdn.mos.cms.futurecdn.net/omHM7Ht69puvQyB7gQSY27-1920-80.jpg",
-      "random": true,
-      "added": "2026-12-09"
-    },
-    {
-      "id": "rdr-doom-breaker-roguelike-action-game-annou",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "upcoming",
-      "importance": 1,
-      "title": "Doom Breaker roguelike announced from webtoon",
-      "dek": "Offbeat's action roguelike is coming to PS5, Xbox Series, Switch 2 and PC; no date yet.",
-      "body": [
-        "Seoul developer Offbeat announced Doom Breaker, an action roguelike based on BLUE-DEEP's webtoon. It will come to PS5, Xbox Series, Switch 2 and PC via Steam, with no release date.",
-        "You play Zephyr, who returns to the past after the world ends, exploring ever-changing dungeons and gaining new powers. An announcement trailer is out."
-      ],
-      "date": "2026-12-04",
-      "tags": [
-        "announcement",
-        "roguelike"
-      ],
-      "genre": "Roguelike",
-      "source": "Gematsu",
-      "url": "https://gematsu.com/2026/12/doom-breaker-roguelike-action-game-announced-for-ps5-xbox-series-switch-2-and-pc",
-      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Doom-Breaker-Game_12-04-26.jpg",
-      "random": true,
-      "added": "2026-12-09"
-    },
-    {
-      "id": "rdr-tabletop-simulator-creator-declares-the",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "live",
-      "importance": 2,
-      "title": "Tabletop Simulator dev denies AI assets in 2.0",
-      "dek": "Creator says the 2.0 beta contains zero AI assets after players raised suspicions.",
-      "body": [
-        "Tabletop Simulator 2.0 entered public beta last week, overhauling the interface and adding an object editor, 16-player support, better VR and a refreshed physics engine. Some Steam users accused it of using AI.",
-        "Creator Jason Henry said on Reddit that the game has zero AI assets, which is why there is no AI disclosure on its Steam page."
-      ],
-      "date": "2026-12-06",
-      "tags": [
-        "tabletop simulator",
-        "ai",
-        "beta"
-      ],
-      "source": "PC Gamer",
-      "url": "https://pcgamer.com/gaming-industry/game-development/tabletop-simulator-creator-declares-the-game-uses-zero-ai-assets-after-its-massive-2-0-update-arouses-suspicion-from-the-community",
-      "image": "https://cdn.mos.cms.futurecdn.net/7BKKib2p2SM8ETKW58K4RX-1920-80.jpg",
-      "random": true,
-      "added": "2026-12-09"
-    },
-    {
-      "id": "rdr-dispatch-season-2-announced",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "upcoming",
-      "importance": 2,
-      "title": "AdHoc Studio announces Dispatch Season 2",
-      "dek": "The superhero workplace comedy gets a second season, though it is in early stages.",
-      "body": [
-        "AdHoc Studio announced Dispatch Season 2 with a short video of a script. The studio says it is in the early stages.",
-        "Co-creative director Nick Herman said the team is now building a franchise. No date or platforms were given."
-      ],
-      "date": "2026-12-03",
-      "tags": [
-        "dispatch",
-        "sequel",
-        "adhoc"
-      ],
-      "genre": "Adventure",
-      "source": "Gematsu",
-      "url": "https://gematsu.com/2026/12/dispatch-season-2-announced",
-      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Dispatch-Season-2-Script_12-04-26.jpg",
-      "random": true,
-      "added": "2026-12-09"
-    },
-    {
-      "id": "rdr-ex-blizzard-lead-s-new-studio-to-close-1",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "out",
-      "importance": 2,
-      "title": "Arkheron developer Bonfire Studios is shutting down",
-      "dek": "Rob Pardo's studio closes days after the Early Access launch fell short of what it needed.",
-      "body": [
-        "Bonfire Studios, led by ex-Blizzard exec Rob Pardo, is closing 11 days after Arkheron launched in Early Access on November 27.",
-        "Pardo said the launch fell well short of the player numbers and revenue needed, and funding has run out."
-      ],
-      "date": "2026-12-08",
-      "when": "2026-11-27",
-      "tags": [
-        "arkheron",
-        "studio closure"
-      ],
-      "source": "GamesRadar+",
-      "url": "https://gamesradar.com/games/battle-royale/ex-blizzard-leads-new-studio-to-close-11-days-after-debut-games-release-our-early-access-launch-fell-well-short-of-the-player-population-and-revenue-we-needed",
-      "image": "https://cdn.mos.cms.futurecdn.net/Fe9xcW7QRz3XeK63YefjdA-1920-80.jpg",
-      "random": true,
-      "added": "2026-12-09"
-    },
-    {
-      "id": "rdr-rollercoaster-tycoon-wonderworks-launche",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "upcoming",
-      "importance": 2,
-      "title": "RollerCoaster Tycoon Wonderworks enters Early Access Jan 21",
-      "dek": "The new park sim hits Steam Early Access on January 21, 2027 for $24.99, with a full release later.",
-      "body": [
-        "Atari and Springloaded will launch RollerCoaster Tycoon Wonderworks in Early Access on PC via Steam on January 21, 2027 for $24.99 / €24.99.",
-        "A full release will follow on consoles and PC. The developer says player feedback will help shape development."
-      ],
-      "date": "2026-12-09",
-      "when": "2027-01-21",
-      "tags": [
-        "early access",
-        "atari",
-        "sim"
-      ],
-      "genre": "Tycoon sim",
-      "source": "Gematsu",
-      "url": "https://gematsu.com/2026/12/rollercoaster-tycoon-wonderworks-launches-in-early-access-on-january-21-2027",
-      "also": [
-        "https://gematsu.com/2026/12/starfinder-afterlight-launches-in-early-access-on-january-21-2027"
-      ],
-      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/RCTWW_12-09-26.jpg",
-      "random": true,
-      "added": "2026-12-09"
-    },
-    {
-      "id": "rdr-new-cyberpunk-2077-patch-nerfs-dual-wiel",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "live",
-      "importance": 2,
-      "title": "Cyberpunk 2077 patch nerfs dual-wielding",
-      "dek": "The update upgrades the Boar Carver Knife and adds a mod data clear option, but players dislike the dual-wield nerf.",
-      "body": [
-        "The latest Cyberpunk 2077 patch makes the Boar Carver Knife an iconic weapon with a unique effect and a spot in your apartment. Anyone who discarded it gets a replacement.",
-        "The option to clear mod data comes to platforms beyond Switch 2, and a glitch marking unmodded saves as modded is fixed.",
-        "The patch also nerfs dual-wielding, which players already felt was weak."
-      ],
-      "date": "2026-12-08",
-      "tags": [
-        "cyberpunk 2077",
-        "patch"
-      ],
-      "source": "GamesRadar+",
-      "url": "https://gamesradar.com/games/cyberpunk/new-cyberpunk-2077-patch-inexplicably-nerfs-dual-wielding-which-players-called-remarkably-awful-already",
-      "image": "https://cdn.mos.cms.futurecdn.net/TkoGsTQHLWzDaToA5fKE66-1920-80.jpg",
-      "random": true,
-      "added": "2026-12-09"
-    },
-    {
-      "id": "rdr-crusader-kings-3-game-director-admits-to",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "live",
-      "importance": 2,
-      "title": "Crusader Kings 3 director admits AI use in DLC writing",
-      "dek": "Alexander Oltner says he used AI for Silk & Silver events, some of which fall below quality standards.",
-      "body": [
-        "Players suspected AI wrote parts of the Silk & Silver DLC. Game director Alexander Oltner confirmed he personally used AI tools to write events.",
-        "He said the bigger problem is that a portion of the events are significantly below quality standards because they weren't checked."
-      ],
-      "date": "2026-12-05",
-      "tags": [
-        "crusader kings 3",
-        "ai",
-        "dlc"
-      ],
-      "genre": "Strategy",
-      "source": "PC Gamer",
-      "url": "https://pcgamer.com/games/strategy/crusader-kings-3-game-director-admits-to-using-ai-in-writing-its-latest-dlc-but-claims-the-bigger-problem-is-he-didnt-let-anyone-check-the-results-a-portion-of-the-events-have-writing-that-is-significantly-below-our-quality-standards",
-      "image": "https://cdn.mos.cms.futurecdn.net/KnMdGwd3NGtjAtBQThgyZX-1920-80.jpg",
-      "random": true,
-      "added": "2026-12-09"
-    },
-    {
-      "id": "rdr-console-archives-front-line-launches-dec",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "upcoming",
-      "importance": 1,
-      "title": "Console Archives Front Line coming to PS5 and Switch 2",
-      "dek": "Hamster's re-release of Taito's 1985 shooter is $7.99, though the text gives conflicting dates.",
-      "body": [
-        "Hamster is releasing Console Archives Front Line, a port of Taito's 1985 game, on PS5 and Switch 2 for $7.99 / 800 yen. The headline says December 10, while the text says December 3.",
-        "You fight toward an enemy camp with a pistol and grenades, plus vehicles and tanks. It uses the Japanese ROM with English in-game text."
-      ],
-      "date": "2026-12-09",
-      "when": "2026-12-10",
-      "tags": [
-        "retro",
-        "hamster",
-        "re-release"
-      ],
-      "genre": "Shooter",
-      "source": "Gematsu",
-      "url": "https://gematsu.com/2026/12/console-archives-front-line-launches-december-10",
-      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Console-Archives-Front-Line_12-09-26.jpg",
-      "random": true,
-      "added": "2026-12-09"
-    },
-    {
-      "id": "rdr-new-dokev-gameplay-to-premiere-on-decemb",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "upcoming",
-      "importance": 2,
-      "title": "DokeV gameplay premieres December 16",
-      "dek": "Pearl Abyss will show new DokeV gameplay on YouTube on Dec 16, the first major look in years.",
-      "body": [
-        "Pearl Abyss will premiere new gameplay for its open-world action adventure DokeV on December 16 at 6:00 a.m. PT / 9:00 a.m. ET. It will stream on YouTube, and a teaser trailer is out.",
-        "DokeV was announced in November 2019 alongside Crimson Desert and PLAN 8. Its latest trailer came in December 2021. Pearl Abyss said earlier this year that DokeV and PLAN 8 are both still in development, with DokeV getting priority."
-      ],
-      "date": "2026-12-09",
-      "when": "2026-12-16",
-      "tags": [
-        "dokev",
-        "pearl abyss",
-        "gameplay"
-      ],
-      "genre": "Open-world action advent",
-      "source": "Gematsu",
-      "url": "https://gematsu.com/2026/12/new-dokev-gameplay-to-premiere-on-december-16-teaser-trailer",
-      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/DokeV-Tease_12-09-26.jpg",
-      "random": true,
-      "added": "2026-12-09"
-    },
-    {
-      "id": "rdr-anime-inspired-beat-em-up-rpg-unrivaled",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "upcoming",
-      "importance": 1,
-      "title": "Anime-style brawler Unrivaled Under The Sun announced",
-      "dek": "Brazilian studio Ragdoll Frog reveals a martial-arts beat 'em up RPG for PC via Steam, with no release date.",
-      "body": [
-        "Ragdoll Frog has announced Unrivaled Under The Sun, a single-player beat 'em up RPG inspired by martial arts movies and anime. It is coming to PC through Steam, and no release date has been given.",
-        "You play Laura, a novice fighter in a tournament run by Onyx Corp., an evil corporation taking over the island and its culture. The game follows her matches, training and relationships with other competitors. An announcement trailer and first screenshots are out."
-      ],
-      "date": "2026-12-08",
-      "tags": [
-        "announcement",
-        "pc",
-        "beat 'em up"
-      ],
-      "genre": "Beat 'em up RPG",
-      "source": "Gematsu",
-      "url": "https://gematsu.com/2026/12/anime-inspired-beat-em-up-rpg-unrivaled-under-the-sun-announced-for-pc",
-      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Unrivaled-Under-The-Sun_2026_12-08-26_024.jpg",
-      "random": true,
-      "added": "2026-12-09"
-    },
-    {
-      "id": "rdr-injustice-3-art-and-screenshots-appear-t",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "upcoming",
-      "importance": 2,
-      "title": "Injustice 3 art reportedly leaked before The Game Awards",
-      "dek": "Key art and screenshots allegedly leaked; a reveal at Thursday's Game Awards looks likely.",
-      "body": [
-        "Artwork and screenshots that appear to show Injustice 3 were posted on X and then removed after a copyright request. The images were already saved and are spreading online.",
-        "A takedown does not prove authenticity, but it lends the leak some credibility. The Game Awards take place Thursday, so an official reveal there seems likely if the images are real."
-      ],
-      "date": "2026-12-09",
-      "tags": [
-        "injustice 3",
-        "leak",
-        "game awards"
-      ],
-      "genre": "Fighting",
-      "source": "VGC",
-      "url": "https://videogameschronicle.com/news/injustice-3-art-and-screenshots-appear-to-have-leaked-before-a-potential-reveal-at-the-game-awards",
-      "image": "https://www.videogameschronicle.com/files/2025/05/INJUSTICE_11.webp",
-      "random": true,
-      "added": "2026-12-09"
-    },
-    {
-      "id": "rdr-od-actor-hunter-schafer-set-for-a-game-a",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "upcoming",
-      "importance": 2,
-      "title": "OD star Hunter Schafer to present at Game Awards",
-      "dek": "Her appearance fuels speculation of a new Kojima OD trailer at this week's show.",
-      "body": [
-        "Hunter Schafer, a star of Hideo Kojima's horror game OD, is confirmed as a presenter at The Game Awards later this week. Geoff Keighley's announcement called her one of the stars of OD.",
-        "OD was first revealed at the show, and Kojima projects often appear there. That makes a trailer plausible, though nothing is confirmed."
-      ],
-      "date": "2026-12-09",
-      "tags": [
-        "od",
-        "kojima",
-        "game awards"
-      ],
-      "genre": "Horror",
-      "source": "GamesRadar+",
-      "url": "https://gamesradar.com/games/horror/od-actor-hunter-schafer-set-for-a-game-awards-appearance-sparking-speculation-hideo-kojimas-mysterious-horror-game-might-appear",
-      "image": "https://cdn.mos.cms.futurecdn.net/PEb78E4sEcN8gNpGD3DSLK-1920-80.jpg",
-      "random": true,
-      "added": "2026-12-09"
-    },
-    {
-      "id": "rdr-first-trailer-for-fallout-reality-show-h",
-      "franchise": "radar",
-      "kind": "tv",
-      "status": "upcoming",
-      "importance": 2,
-      "title": "Fallout reality show trailer released",
-      "dek": "Fallout Shelter: The Experiment puts 30 people in two vaults for $1 million, premiering January 13 on Prime Video.",
-      "body": [
-        "Prime Video released the first trailer for Fallout Shelter: The Experiment. Thirty contestants split into two vaults, one governed collectively and one led by an elected overseer, and face drills and dilemmas until one remains to win $1 million.",
-        "It premieres January 13 on Prime Video. Producers include the Fallout show's Kilter Films team, Bethesda's Todd Howard and James Altman, and Studio Lambert. Fallout season 3 is expected in 2027."
-      ],
-      "date": "2026-12-08",
-      "when": "2027-01-13",
-      "tags": [
-        "fallout",
-        "prime video",
-        "reality show"
-      ],
-      "source": "GameSpot",
-      "url": "https://gamespot.com/articles/first-trailer-for-fallout-reality-show-has-30-people-competing-to-win-1-million",
-      "image": "https://www.gamespot.com/wp-content/uploads/2026/12/fallout.png?w=1280",
-      "random": true,
-      "added": "2026-12-09"
-    },
-    {
-      "id": "rdr-path-of-exile-2-s-1-0-patch-notes-are-36",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "upcoming",
-      "importance": 3,
-      "title": "Path of Exile 2 1.0 patch notes: key changes",
-      "dek": "The 36,000-word 1.0 patch lands December 11 with two new classes and the final campaign acts.",
-      "body": [
-        "Path of Exile 2 reaches full 1.0 on December 11 with one huge patch whose notes run over 36,000 words. PC Gamer picked out the changes it considers most important.",
-        "The biggest additions are the last two campaign acts and the Shadow and Duelist classes. The Shadow uses stealth, daggers and explosive traps; the Duelist wields swords, with a spinning attack or a two-hander. Weapons are class agnostic."
-      ],
-      "date": "2026-12-08",
-      "when": "2026-12-11",
-      "tags": [
-        "path of exile 2",
-        "1.0",
-        "patch"
-      ],
-      "genre": "Action RPG",
-      "source": "PC Gamer",
-      "url": "https://pcgamer.com/games/rpg/path-of-exile-2s-1-0-patch-notes-are-36-000-words-long-heres-what-you-need-to-know-before-launch",
-      "image": "https://cdn.mos.cms.futurecdn.net/B5VRFa6jD3SfMuD84K8N2H-1920-80.jpg",
-      "video": {
-        "id": "DIvu2oVc7jY",
-        "kind": "video",
-        "title": "Path of Exile 2: Keyboard/Mouse & Controller Hotswapping",
-        "by": "Path of Exile",
-        "thumb": "https://i.ytimg.com/vi/DIvu2oVc7jY/maxresdefault.jpg"
-      },
       "random": true,
       "added": "2026-12-09"
     },
@@ -1534,37 +1529,6 @@
         "title": "Minecraft - The Deep Freeze Trailer | PS5 & PS4 Games",
         "by": "PlayStation",
         "thumb": "https://i.ytimg.com/vi/mexNAGKMWSY/maxresdefault.jpg"
-      },
-      "reel": true,
-      "added": "2026-12-08"
-    },
-    {
-      "id": "trl-runescape-dragonwilds-luminance-gameplay",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "out",
-      "importance": 2,
-      "title": "RuneScape: Dragonwilds – Luminance Gameplay Trailer",
-      "dek": "Trailer from PlayStation's channel; the same one is on Xbox.",
-      "body": [
-        "A new Elven adventure begins in RuneScape: Dragonwilds.",
-        "Explore the woodland refuge of Disgleiried, train Prayer all the way to 99, discover new Elven gear and give your home a fresh look with the new Elven Building Kit.",
-        "That is PlayStation's own description of the video. The same trailer is on Xbox too; one upload is shown, and the channels take turns."
-      ],
-      "date": "2026-12-08",
-      "tags": [
-        "trailer",
-        "gameplay"
-      ],
-      "source": "PlayStation",
-      "url": "https://www.youtube.com/watch?v=B811c5mcVX0",
-      "image": "https://i.ytimg.com/vi/B811c5mcVX0/maxresdefault.jpg",
-      "video": {
-        "id": "B811c5mcVX0",
-        "kind": "video",
-        "title": "RuneScape: Dragonwilds - Luminance Gameplay Trailer | PS5 Games",
-        "by": "PlayStation",
-        "thumb": "https://i.ytimg.com/vi/B811c5mcVX0/maxresdefault.jpg"
       },
       "reel": true,
       "added": "2026-12-08"
@@ -2590,11 +2554,13 @@
     {
       "franchise": "cod",
       "label": "Season 2",
-      "state": "tba",
-      "now": "Season 1 Reloaded",
-      "source": "store.steampowered.com",
+      "state": "expected",
+      "at": "2027-01-07",
+      "now": "S1 Reloaded is live",
+      "source": "esports.gg",
+      "url": "https://esports.gg/guides/call-of-duty/when-is-season-2-in-modern-warfare-4-warzone-answered/",
       "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/mw4/meta/MW4_LP_Meta.webp",
-      "asked": "stm-de5d602cee808827",
+      "asked": "cod-call-of-duty-modern-warfare-4-season-1-r",
       "also": [
         "https://store.steampowered.com/news/app/1938090/view/1851095567573506"
       ]
