@@ -1109,11 +1109,16 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   }
   if (data.logUrl) {
     window.setTimeout(askNewer, 4000);
+    // an app on the home screen coming back can skip one of these (WebKit), so all three ask
     const onSeen = () => void askNewer();
     document.addEventListener("visibilitychange", onSeen);
+    window.addEventListener("pageshow", onSeen);
+    window.addEventListener("focus", onSeen);
     const asking = window.setInterval(askNewer, 600000);
     cleanups.push(() => {
       document.removeEventListener("visibilitychange", onSeen);
+      window.removeEventListener("pageshow", onSeen);
+      window.removeEventListener("focus", onSeen);
       clearInterval(asking);
     });
   }
