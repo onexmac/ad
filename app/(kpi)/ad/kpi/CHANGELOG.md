@@ -25,7 +25,7 @@ Open: none. (181 in Marcos's printed photo still doesn't read from the photo, bu
 - The shot: the picture freezes on the frame whose seals were read, with their marks, and flashes. The new card grows in on top with those seals already listed, read ones first, an unread one with its own picture and its retake key. The camera shrinks into the card's check key on the way, turning white with the grey check, and the bar's key grows back in.
 - × (bottom left, out of the frame's corner), Escape, a pull down or a slide right: it shrinks back into the bar's key.
 - The shutter is a 72 px white ring with its disc drawn from it (radius 36 − ring 4 − gap 3 = 29). The keys sit in a row at the bottom, within thumb reach.
-- Where there's no camera stream (the Claude artifact, or permission refused), the camera says "Tocá para fotografiar los sellos" and the shutter opens the phone's camera. From then on, the key opens it directly. ([#PR](PRLINK))
+- Where there's no camera stream (the Claude artifact, or permission refused), the camera says "Tocá para fotografiar los sellos" and the shutter opens the phone's camera. From then on, the key opens it directly. ([#487](https://github.com/onexmac/ad/pull/487))
 
 ## 0.4.2 · 2026-12-09 08:45
 
