@@ -657,7 +657,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     // its binding: the cloth and the foil it names, whose colours are the stylesheet's (hunny.css, "the binder's cloths")
     card.dataset.cloth = b.cover.cloth;
     card.dataset.foil = b.cover.foil;
-    if (b.cover.words) card.dataset.words = b.cover.words;
+    if (b.cover.words || b.cover.by) card.dataset.words = b.cover.words ?? b.cover.by;
     else delete card.dataset.words;
     card.removeAttribute("aria-busy");
     card.removeAttribute("aria-label");
@@ -673,13 +673,15 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     card.querySelector<HTMLElement>(".bk")!.lang = b.lang;
     // words in a foil of their own wear it on the page too (cover.ts strikes them in it)
     const wf = b.cover.words ? ` data-foil="${b.cover.words}"` : "";
+    // the author and year alone in a foil of their own (book.ts, `Cover.by`)
+    const bf = b.cover.words || b.cover.by ? ` data-foil="${b.cover.words ?? b.cover.by}"` : "";
     const plate = card.querySelector<HTMLElement>(".bk-plate")!;
     plate.classList.toggle("fill", !!art?.fill);
     plate.innerHTML = `
         <div class="lib-art"${art?.size && !art.fill ? ` style="height:${art.size}cqi"` : ""}>${art ? `<span class="ink" data-src="${addr(art.src)}"${art.fade ? ` data-fade="${art.fade}"` : ""}${art.baked ? " data-baked" : ""} style="aspect-ratio:${art.w}/${art.h}"></span>` : ""}</div>
         <h2 class="lib-title"${wf}>${b.title}</h2>
         ${b.subtitle ? `<i class="lib-orn"${wf}></i><p class="lib-sub"${wf}>${b.subtitle}</p>` : art?.fill ? `<i class="lib-orn"${wf}></i>` : ""}
-        <div class="lib-by"${wf}><span>${b.cover.author ?? b.author}</span><span>${b.cover.year ?? b.year}</span></div>`;
+        <div class="lib-by"${bf}><span>${b.cover.author ?? b.author}</span><span>${b.cover.year ?? b.year}</span></div>`;
     // under the book its name, in its edition's language, and then your place in it (Marcos, 5 Dec: "Name of the book
     // has to be below the book then progress")
     const name = card.querySelector<HTMLElement>(".lib-book")!;

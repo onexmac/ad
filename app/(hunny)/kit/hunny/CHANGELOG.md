@@ -50,6 +50,13 @@ Open: from Marcos's notes on Bees of 5 Dec, still to be drawn: Mica smaller on t
 
 The Book of Hunny's text is copied here from `onexmac/magi` (`books_of_hunny/hunny.md` and `miel.md`), with Marcos's yes (3 Dec). `magi` stays the source: when the book changes there, copy it again, leaving out the author's working note.
 
+## 2.9.9 · 2026-12-08 20:39
+
+**Claude:** The Book of Hunny's author and year are now dark chocolate on the honey. The title keeps its silver and the spotlight.
+
+- Marcos, 9 Dec: "How would it look if the name and date of release in my hunny book was dark chocolate? Title stay the same and exeryhting else on the cover", then Hasshin.
+- A cover can give its author and year a foil of their own (`cover.by`); the Book of Hunny's is dark chocolate (#3A2216), struck as a pigment, everything else in silver as before.
+
 ## 2.9.8 · 2026-12-08 20:35
 
 **Claude:** Books you haven't opened stop announcing their volume numbers. The line under them waits quietly for your progress.
