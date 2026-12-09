@@ -161,5 +161,11 @@
     "about": "Random takes a story only when its title or its first lines name one of the reader's topics (scripts/updatr/reader.mjs): two points for the whole topic, one for its last word ('shooter' of 'Arena shooter'). spread: the most it takes from one outlet in a run.",
     "minPoints": 1,
     "spread": 2
+  },
+  "nodes": {
+    "about": "The nodes (scripts/updatr/s2/nodes.mjs, tag.mjs; Marcos, 9 Dec: 'Each article create 20 topic tags, and let's create a node system to start to trickledown what tags a user favors'): every entry carries up to 20 topics, hidden, and what the reader did with the stories on a node, over how many were in front of them, is that node's lift. A story moves by its best nodes' lift and, against it, its worst's: lift × perLift points, at most `most` either way. Random takes a story its nodes lift by randomPoints as well as one that names a topic. The magazines' pieces are taken in each magazine's favored order (magz.mjs). The month's audit (nodeaudit.mjs) tidies the graph.",
+    "perLift": 10,
+    "most": 3,
+    "randomPoints": 1
   }
 }

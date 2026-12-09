@@ -60,6 +60,8 @@ export type Item = {
   /** 3 changes what the reader does this week, 2 worth knowing, 1 context. */
   importance?: number;
   tags?: string[];
+  /** Its topics, node ids (scripts/updatr/s2/nodes.mjs): never shown, they teach s2 what the reader favors. */
+  nodes?: string[];
   /** The game's genre, one or two words ("Extraction shooter"); without it, its franchise's (genreOf). */
   genre?: string;
   /** Random's: from any top source, on the topics the reader sees most (lib/updatr/mix.ts), not only from their sources. */

@@ -89,6 +89,14 @@ export async function readerTaste(editions) {
       mix: mixOf(out.mix),
       topics: topicsOf(byId, out),
       seen,
+      // The acts themselves, as ids, for the nodes' trickle (s2/nodes.mjs, affinity).
+      ids: {
+        likes: (Array.isArray(out.likes) ? out.likes : []).filter((id) => typeof id === "string"),
+        dislikes: (Array.isArray(out.dislikes) ? out.dislikes : []).filter((id) => typeof id === "string"),
+        follows: (Array.isArray(out.follows) ? out.follows : []).filter((id) => typeof id === "string"),
+        opened: (Array.isArray(out.opened) ? out.opened : []).filter((o) => o && typeof o.id === "string").map((o) => ({ id: o.id, share: Number(o.share) || 0 })),
+        seen: (Array.isArray(out.seen) ? out.seen : []).filter((id) => typeof id === "string"),
+      },
     };
     console.log(
       `reader: ${taste.more.length} liked, ${taste.less.length} turned down, ${taste.opened.length} opened, ${taste.following.length} followed, ${seen.length} seen; ` +

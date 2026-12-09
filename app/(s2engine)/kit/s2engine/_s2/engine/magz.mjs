@@ -77,7 +77,7 @@ export function stillOn(rules, kept) {
  * new ones (up to `perDay` today), `perWeek` in all, newest first. `seen`:
  * last week's, so a Monday never shows Sunday's again.
  */
-export async function magzArticles({ rules, date, days, kept = [], seen = [], magazine = readMagazine, channel = readChannel, check = checkVideo, page = pageText, log = console.log }) {
+export async function magzArticles({ rules, date, days, kept = [], seen = [], magazine = readMagazine, channel = readChannel, check = checkVideo, page = pageText, score = null, log = console.log }) {
   const M = rules.magz;
   if (!M) return kept;
   kept = stillOn(rules, kept);
@@ -100,6 +100,11 @@ export async function magzArticles({ rules, date, days, kept = [], seen = [], ma
         const fresh = all
           .filter((a) => a.image && a.published && Date.parse(a.published) >= start && Date.parse(a.published) <= end && !have.has(a.url))
           .sort((a, b) => b.published.localeCompare(a.published));
+        // What the reader favors first (nodes.mjs), then the newest; a fresh piece of a favored kind beats a merely newer one.
+        if (score) {
+          const pts = new Map(fresh.map((a) => [a, score({ ...a, home: t })]));
+          fresh.sort((a, b) => pts.get(b) - pts.get(a) || b.published.localeCompare(a.published));
+        }
         health[t.id] = fresh.length;
         return fresh.map((a) => ({ ...a, home: t }));
       } catch (err) {
