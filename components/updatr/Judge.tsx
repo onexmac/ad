@@ -100,7 +100,8 @@ export function useJudge(item: Item, box: RefObject<HTMLElement | null>): Judge 
   const verdict = verdictOf(item.id);
   const x = useMotionValue(0);
   const heat = useMotionValue(0);
-  const span = useMotionValue(240);
+  // Where the keys rest, just past the post's right edge: half its width and a key, kept up to date with its width.
+  const span = useMotionValue(10_000);
   const out = useTransform(x, (v) => clamp01(v / OPEN_PX));
   const shift = useTransform(() => (1 - out.get()) ** 1.6 * span.get());
   const [open, setOpen] = useState(false);
@@ -138,6 +139,17 @@ export function useJudge(item: Item, box: RefObject<HTMLElement | null>): Judge 
   useLayoutEffect(() => {
     closeRef.current = close;
   });
+  // The rest place follows the post's width (Marcos, 8 Dec: "Theres a bug where i can see the dislike box on some
+  // posts": it rested at a guessed 240 px until the first slide measured the post, inside any post wider than that).
+  useLayoutEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const fit = () => span.set(el.offsetWidth / 2 + JUDGE_KEY + JUDGE_GAP);
+    fit();
+    const watch = new ResizeObserver(fit);
+    watch.observe(el);
+    return () => watch.disconnect();
+  }, [box, span]);
   const pick = (v: Verdict) => {
     haptic.select();
     setVerdict(item, verdict === v ? null : v);
@@ -222,8 +234,6 @@ export function useJudge(item: Item, box: RefObject<HTMLElement | null>): Judge 
         if (way < ENGAGE_PX || Math.abs(dx) < Math.abs(dy) * 1.2) return;
         d.on = true;
         d.x0 = e.clientX;
-        const w = box.current?.offsetWidth ?? 390;
-        span.set(w / 2 + JUDGE_KEY + JUDGE_GAP);
         try {
           e.currentTarget.setPointerCapture(e.pointerId);
         } catch {}
@@ -334,7 +344,7 @@ export function useGroundOut(out: MotionValue<number>) {
 
 /* ---------- the picture ---------- */
 
-/** The picture goes over this share of the clearing, left to right, with the words (FLAP_FROM … FLAP_TO). */
+/** The picture goes over this share of the clearing, right to left with the finger (FLAP_FROM … FLAP_TO). */
 const SWEEP_FROM = FLAP_FROM;
 const SWEEP_TO = 0.85;
 /** The glitching edge's width, and the picture's columns, as shares of its width (%). */
@@ -353,15 +363,19 @@ const CUTS = Array.from({ length: COLUMNS + 1 }, (_, k) => (k === 0 ? 0 : k === 
 /**
  * The picture's glitch at `v` (0 whole, 1 gone), vertical (Marcos, 8 Dec:
  * "The glitch has to be vertical so it fades as the finger slides like the
- * text flap out"): it goes from left to right with the finger, as the words
- * do, in columns. Left of the moving edge it is gone, right of it whole, and
- * on the edge its columns flicker, fewer kept the further left, anew as the
- * finger moves on and held while it rests. A clip on the one picture
- * element, never a copy laid over it; slid back it returns the same way.
+ * text flap out"), in columns, following the finger (Marcos, 8 Dec: "the
+ * glitch is happening in reverse, it should follow the finger to the left and
+ * behind come the boxes"): its edge moves right to left as the finger slides
+ * left. Right of the edge the picture is gone, and the keys come in there,
+ * behind it; left of it, whole. On the edge its columns flicker, fewer kept
+ * the further right, anew as the finger moves on and held while it rests. A
+ * clip on the one picture element, never a copy laid over it; slid back it
+ * returns the same way.
  */
-function glitchAt(v: number) {
+function glitchAt(v: number, down = false) {
   if (v <= SWEEP_FROM) return "none";
-  if (v >= SWEEP_TO) return "inset(0% 0% 0% 100%)";
+  // Gone: drawn to nothing at the side the edge ends on (the left; the bottom).
+  if (v >= SWEEP_TO) return down ? "inset(100% 0% 0% 0%)" : "inset(0% 100% 0% 0%)";
   const p = ((v - SWEEP_FROM) / (SWEEP_TO - SWEEP_FROM)) * (100 + EDGE) - EDGE / 2;
   const s = Math.floor(v * FLICKERS);
   const bands: [number, number][] = [];
@@ -374,15 +388,32 @@ function glitchAt(v: number) {
     if (last && Math.abs(last[1] - a) < 0.001) last[1] = b;
     else bands.push([a, b]);
   }
-  if (!bands.length) return "inset(0% 0% 0% 100%)";
+  if (!bands.length) return down ? "inset(100% 0% 0% 0%)" : "inset(0% 100% 0% 0%)";
   if (bands.length === 1 && bands[0][0] <= 0 && bands[0][1] >= 100) return "none";
-  const poly = bands.map(([a, b]) => `${a.toFixed(2)}% 0%, ${a.toFixed(2)}% 100%, ${b.toFixed(2)}% 100%, ${b.toFixed(2)}% 0%`).join(", ");
+  // Down: worked from the top, drawn as it is, in rows; the edge goes down with the pull.
+  if (down) return `polygon(${bands.map(([a, b]) => `0% ${a.toFixed(2)}%, 100% ${a.toFixed(2)}%, 100% ${b.toFixed(2)}%, 0% ${b.toFixed(2)}%`).join(", ")})`;
+  // Worked from the left, drawn from the right: the edge leaves with the finger.
+  const poly = bands
+    .map(([a, b]) => [100 - b, 100 - a])
+    .reverse()
+    .map(([a, b]) => `${a.toFixed(2)}% 0%, ${a.toFixed(2)}% 100%, ${b.toFixed(2)}% 100%, ${b.toFixed(2)}% 0%`).join(", ");
   return `polygon(${poly})`;
 }
 
 /** The style that glitches the picture's own box out as `out` grows (and back in as it falls). */
 export function useGlitch(out: MotionValue<number>) {
-  const clipPath = useTransform(out, glitchAt);
+  const clipPath = useTransform(out, (v) => glitchAt(v));
+  return { clipPath };
+}
+
+/**
+ * The same glitch in rows, top to bottom (Marcos, 8 Dec: "swiping down to
+ * reveal the calendar of previous editions should glitch out the video cover
+ * from top to bottom (so horizontal glitch lines)"): the cover as the page is
+ * pulled down; above the edge it is gone, below it whole.
+ */
+export function useGlitchDown(out: MotionValue<number>) {
+  const clipPath = useTransform(out, (v) => glitchAt(v, true));
   return { clipPath };
 }
 
@@ -395,7 +426,9 @@ export function useGlitch(out: MotionValue<number>) {
  * into the middle while more gives way. A key whose verdict is in is filled.
  */
 export function JudgeKeys({ judge }: { judge: Judge }) {
-  const { heat, shift, open, verdict, pick } = judge;
+  const { out, heat, shift, open, verdict, pick } = judge;
+  // At rest there are no keys at all, wherever they would sit.
+  const shown = useTransform(out, (v) => (v > 0.001 ? "visible" : "hidden"));
   const lessX = useTransform(() => shift.get() + heat.get() * ((JUDGE_KEY + JUDGE_GAP) / 2));
   const moreX = useTransform(() => shift.get() * 1.18);
   const lessScale = useTransform(heat, (v) => 1 + 0.5 * smooth(0, 1, v));
@@ -405,7 +438,7 @@ export function JudgeKeys({ judge }: { judge: Judge }) {
   const lessGround = useTransform(hot, (h) => `color-mix(in srgb, var(--acc-ground) ${h}%, var(--judge-ground))`);
   const lessInk = useTransform(hot, (h) => `color-mix(in srgb, var(--acc-ink) ${h}%, var(--judge-ink))`);
   return (
-    <div data-judge-keys="" className={`hy-judge ${open ? "hy-judge-open" : ""}`} aria-hidden={!open}>
+    <motion.div data-judge-keys="" className={`hy-judge ${open ? "hy-judge-open" : ""}`} aria-hidden={!open} style={{ visibility: shown }}>
       <motion.button
         type="button"
         tabIndex={open ? 0 : -1}
@@ -426,7 +459,7 @@ export function JudgeKeys({ judge }: { judge: Judge }) {
       >
         <Heart on={verdict === "like"} size={20} />
       </motion.button>
-    </div>
+    </motion.div>
   );
 }
 

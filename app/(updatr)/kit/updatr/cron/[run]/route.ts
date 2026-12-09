@@ -1,7 +1,8 @@
 import { live, redis } from "@/lib/kv";
 
 // Updatr's clock. Vercel's cron (vercel.json) calls this at each of the day's
-// runs, on the minute, and it starts the GitHub run that does the work. It is
+// runs, on the minute, an hour before each edition is due, and it starts the
+// GitHub run that does the work (which holds the edition until its hour). It is
 // there because GitHub's own schedule is not a clock: on this repository it
 // started the daily edition anywhere from on time to fifteen hours late, and
 // some days not at all (8 Dec, Marcos: "Why I don't see a new edition"). The
@@ -25,12 +26,12 @@ type Job = { workflow: string; /** UTC [hour, minute]; hour -1 with `every`: eve
 
 /** The day's runs, UTC; Costa Rica is UTC-6. Keep in step with vercel.json and the workflows' schedules. */
 const JOBS: Record<string, Job> = {
-  // 05:35 CR, the 6 am edition; Mondays with the weekly audit
-  morning: { workflow: "updatr.yml", at: [11, 35], edition: "morning" },
-  // 12:35 CR, the 1 pm refresh
-  refresh: { workflow: "updatr.yml", at: [18, 35], edition: "refresh" },
-  // 18:35 CR, the 7 pm full edition
-  full: { workflow: "updatr.yml", at: [0, 35], edition: "full" },
+  // 05:00 CR, the 6 am edition (pushed at 6); Mondays with the weekly audit
+  morning: { workflow: "updatr.yml", at: [11, 0], edition: "morning" },
+  // 12:00 CR, the 1 pm refresh (pushed at 1)
+  refresh: { workflow: "updatr.yml", at: [18, 0], edition: "refresh" },
+  // 18:00 CR, the 7 pm full edition (pushed at 7)
+  full: { workflow: "updatr.yml", at: [0, 0], edition: "full" },
   // every four hours at :41, the s2 collector
   collect: { workflow: "updatr-s2.yml", at: [-1, 41], every: 4 },
 };

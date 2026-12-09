@@ -34,8 +34,83 @@ The bugs Marcos reported come first in the version that fixed them: his words, t
 - **2.4.4** One thing, once: a video a story already tells plays in that story; match what it is of, never only the video's id.
 - **2.5.9** A GitHub schedule is not a clock: what is due at a time is started by the portal's cron, and a late run finds its work done and stops.
 - **2.6.7** A new edition is news as much as a push: the app asks the site for its version and its newest edition both, never the version alone.
+- **2.7.9** Never park something off a card by a set distance: measure the card, and hide what is parked until it is called.
 
-Still open: 2.5.9's clock waits for its GitHub token in the Vercel project (`UPDATR_GITHUB_TOKEN`); until then the editions come when GitHub's schedule sends them, late or not at all.
+Still open: 2.5.9's clock waits for its GitHub token in the Vercel project (`UPDATR_GITHUB_TOKEN`); until then the editions come when GitHub's schedule sends them, late or not at all (8 Dec: the 1 pm and 7 pm runs never started).
+
+## 2.8.9 · 2026-12-08 19:46
+
+**Claude:** Pull the cover down for the back issues and the clip tears away in scanlines, top to bottom, like an old set losing the channel.
+
+Asked by Marcos, 8 Dec: "swiping down to reveal the calendar of previous editions should glitch out the video cover from top to bottom (so horizontal glitch lines)."
+
+- As the page is pulled down from the top, the cover's clip glitches out in rows: its edge runs down with the pull, rows flickering on it, the clip gone above it and whole below. By the pull's mark (where letting go opens the calendar) it is gone.
+- It stays gone while the calendar is open, and comes back the same way, bottom up, as the calendar closes. Let go short, it comes back with the page.
+- The same glitch as a post's slide, turned on its side (`Judge.tsx`, `useGlitchDown`), a clip on the cover's own picture, never a copy over it.
+- A unison fix: shipped on its own, then back to dummy. Shipped in one push with 2.8.6 and 2.8.7. ([#468](https://github.com/onexmac/ad/pull/468))
+
+## 2.8.7 · 2026-12-08 19:46
+
+**Claude:** The cover's red box now doubles as the reset button: hold it and the app reloads itself, old school.
+
+Asked by Marcos, 8 Dec: "long pressing the arrow box on the cover should bring up the updatr loading screen to update the app (which i notice is different from new edition)."
+
+- A hold on the cover's arrow box runs the update screen, the same as the menu's red square: the screen goes dark, the wordmark grows in, then the empty bar. Let go once the bar is up and Updatr loads again behind its loading screen, the bar filling. Slide off, or let go early, and it goes back.
+- It works whether or not a newer Updatr is out: a hold is always a fresh load. The new-edition call is still its own thing (it asks; the hold just does).
+- A slide that starts on the box is still the page's scroll.
+- Shipped in one push with 2.8.6 and 2.8.9. ([#468](https://github.com/onexmac/ad/pull/468))
+
+## 2.8.6 · 2026-12-08 19:46
+
+**Claude:** The like and dislike boxes were cutting in line in front of the glitch. They now wait underneath and show through where the picture has gone.
+
+Asked by Marcos, 8 Dec: "Also glitch should be above the boxes not behind."
+
+- The keys now lie under the post's picture and caption: as the slide glitches the picture out, they show only where it has gone, never over what is left.
+- Once the caption has gone, it takes no taps, so the keys under it get them.
+- Shipped in one push with 2.8.7 and 2.8.9. ([#468](https://github.com/onexmac/ad/pull/468))
+
+## 2.8.5 · 2026-12-08 19:45
+
+**Claude:** The calendar has left the building. In its place, a picture house: the week's film and TV trailers get pages of their own, popcorn not included.
+
+Asked by Marcos, 8 Dec: "Can we remove the dates section and have a trailers section (movies and tv shows)."
+
+- The Dates pages (the countdown and the calendar) are gone. The dates themselves stay where they are read most, on the Watching posters, and the index's status line still counts down to the next one.
+- In their place, after Latest and the game trailers and before the feature: **Film & TV**, playlists of five like the game trailers, shared evenly, the open one rolling in place. Each row says Film or Series and its date (a countdown when the release is ahead); the channel is on the status line.
+- More of them: up to ten a week (five a run), from fifteen studio and streamer channels, Apple TV, HBO Max and Rotten Tomatoes Trailers added to the twelve. A film or show you follow or liked always comes in; otherwise a big one (100 000 views, from 250 000) on what you like: sci-fi, anime, superheroes, game adaptations, action. One you turned down never. The rules are s2's (`data/updatr/s2.json`, `screen`), drawn on s2 Engine's sheet.
+- They no longer take the game trailers' places: those keep all fifteen.
+- Shipped in one push with 2.7.9 and 2.8.0. ([#467](https://github.com/onexmac/ad/pull/467))
+
+## 2.8.0 · 2026-12-08 19:43
+
+**Claude:** The glitch was walking backwards. It now follows your finger to the left, and the boxes come in behind it.
+
+Asked by Marcos, 8 Dec 19:14: "Also the glitch is happening in reverse, it should follow the finger to the left and behind come the boxes."
+
+- As a post slides left, its columns glitch out from the right edge, the side the finger leaves, and the like and dislike boxes come in behind the sweep. Let go and it retraces the same way.
+- Shipped in one push with 2.7.9 and 2.8.5. ([#467](https://github.com/onexmac/ad/pull/467))
+
+## 2.7.9 · 2026-12-08 19:40
+
+**Claude:** The dislike box was peeking out of wide posts like a cat behind a curtain. It now waits out of sight until it is called.
+
+Bug, reported by Marcos, 8 Dec 19:14: "Theres a bug where i can see the dislike box on some posts."
+
+- The cause: the like and dislike keys were parked a set 240 px off the post's middle until a slide measured it. A post wider than that (one running the page's width) showed them at rest.
+- The fix: each post measures its own width as it lays out, and parks the keys just past its edge; and the keys are hidden outright until a slide starts to call them.
+- Not to do: park anything off a card by a set distance. Measure the card, and hide what is parked.
+- Shipped in one push with 2.8.0 and 2.8.5. ([#467](https://github.com/onexmac/ad/pull/467))
+
+## 2.7.8 · 2026-12-08 19:25
+
+**Claude:** Editions are now made an hour early and wait in the wings until their cue: 6 am, 1 pm and 7 pm on the dot.
+
+Asked by Marcos, 8 Dec 19:14: "Run it an hour before, and push it at the expecgted hour. And yes run it manually. And chekc why isn't running."
+
+- Each run starts an hour ahead: 5:00, 12:00 and 18:00 in Costa Rica (Vercel's cron; GitHub's backup at :07). It makes the edition and builds the portal against it, then holds it and pushes it to `main` at 6:00, 13:00 and 19:00 sharp; magi0s has it a minute or two later. A run that comes late, past its hour, pushes at once; one started by hand without `due` pushes as soon as it is made.
+- Why tonight's didn't come: Vercel's cron is registered and calls on time, but the project still has no `UPDATR_GITHUB_TOKEN`, so it can't start the run, and GitHub's own schedule skipped the 1 pm and 7 pm runs again. Tonight's full edition was started by hand at 19:14 and was live at 19:17.
+- Shipped on its own. ([#466](https://github.com/onexmac/ad/pull/466))
 
 ## 2.7.7 · 2026-12-08 15:35
 

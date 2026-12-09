@@ -1,33 +1,37 @@
 name: Updatr · edition
 
-# Three editions a day (Marcos, 8 Dec), each started 25 minutes ahead so it
-#   is live by its hour (the run, the build and Vercel's deploy), off the top
-#   of the hour (GitHub's scheduler is busiest there). Costa Rica is UTC-6:
-#   11:35 UTC = 05:35  the 6 am edition (--edition morning): the day's
+# Three editions a day (Marcos, 8 Dec), each made an hour ahead and pushed
+#   on its hour (Marcos, 8 Dec: "Run it an hour before, and push it at the
+#   expected hour"): the run starts at 5, 12 and 6 pm, makes and builds the
+#   edition, then holds it (below, "Hold until its hour") and pushes it to
+#   main at 6 am, 1 pm and 7 pm sharp. Costa Rica is UTC-6:
+#   11:00 UTC = 05:00  the 6 am edition (--edition morning): the day's
 #                      stories, trailers, Shorts and posters; Mondays, as a
 #                      new issue starts, the weekly audit's research on top.
-#   18:35 UTC = 12:35  the 1 pm refresh (--edition refresh): only the stories
+#   18:00 UTC = 12:00  the 1 pm refresh (--edition refresh): only the stories
 #                      the reader saw (opened, expanded, judged) rotate out
 #                      for new ones.
-#   00:35 UTC = 18:35  the 7 pm full edition (--edition full): both editions
+#   00:00 UTC = 18:00  the 7 pm full edition (--edition full): both editions
 #                      and more stories; the one the archive keeps.
+#   A run started by hand without `due` pushes as soon as it is made.
 # Each run updates the week's issue (Nº = ISO week): new stories are added, a
 #   story that moved on is replaced under the same id, so a followed one is
 #   found again. The stories are the s2 engine's (scripts/updatr/s2/): read
 #   from news feeds by its collector (updatr-s2.yml) and chosen by rule.
 # Who starts it: the portal's cron (vercel.json → app/(updatr)/kit/updatr/
-#   cron/[run]), on the minute, with due set. GitHub's own schedule below is
-#   only the backup: on this repository it ran the edition hours late, some
+#   cron/[run]), on the minute, with due set. GitHub's own schedule below (at
+#   :07, off the top of the hour, where its scheduler is busiest) is only the
+#   backup: on this repository it ran the edition hours late, some
 #   days not at all (8 Dec). A due run (either way) stops when this run, or a
 #   later one, already made today's edition, so the second to arrive does
 #   nothing; a refresh on a day with no edition yet makes the morning's.
 # GitHub only runs schedules from the default branch's copy of this file.
 on:
   schedule:
-    - cron: "35 11 * * 0,2-6"
-    - cron: "35 11 * * 1"
-    - cron: "35 18 * * *"
-    - cron: "35 0 * * *"
+    - cron: "7 11 * * 0,2-6"
+    - cron: "7 11 * * 1"
+    - cron: "7 18 * * *"
+    - cron: "7 0 * * *"
   workflow_dispatch:
     inputs:
       edition:
@@ -46,7 +50,7 @@ on:
         description: "How many days back to search (empty: 2, or 7 for a new week)"
         required: false
       due:
-        description: "Stop if today's edition is already made (what the portal's cron sends)"
+        description: "Stop if today's edition is already made, and hold it until its hour (what the portal's cron sends)"
         type: boolean
         default: false
 
@@ -62,7 +66,8 @@ permissions:
 jobs:
   edition:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # An hour ahead of its push, plus the run itself.
+    timeout-minutes: 100
     steps:
       - uses: actions/checkout@v4
 
@@ -107,6 +112,7 @@ jobs:
       # data/updatr/s2.json), UPDATR_S2_MODEL (the daily writer's model),
       # UPDATR_AUDIT_MODEL (the weekly audit's); defaults in the scripts.
       - name: Make the edition
+        id: make
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           UPDATR_MODEL: ${{ vars.UPDATR_MODEL }}
@@ -123,15 +129,15 @@ jobs:
         run: |
           set --
           case "$SCHEDULE" in
-            "35 18 * * *") EDITION=refresh ;;
-            "35 0 * * *") EDITION=full ;;
-            "35 11 * * "*) EDITION=morning ;;
+            "7 18 * * *") EDITION=refresh ;;
+            "7 0 * * *") EDITION=full ;;
+            "7 11 * * "*) EDITION=morning ;;
           esac
           case "${EDITION:-morning}" in
             morning|refresh|full) set -- "$@" --edition "${EDITION:-morning}" ;;
             *) echo "bad edition"; exit 1 ;;
           esac
-          if [ "$SCHEDULE" = "35 11 * * 1" ] || [ "$AUDIT" = "true" ]; then
+          if [ "$SCHEDULE" = "7 11 * * 1" ] || [ "$AUDIT" = "true" ]; then
             set -- "$@" --audit
           fi
           if [ -n "$DATE" ]; then
@@ -144,7 +150,9 @@ jobs:
           fi
           if [ -n "$SCHEDULE" ] || [ "$DUE" = "true" ]; then
             set -- "$@" --due
+            echo "hold=true" >> "$GITHUB_OUTPUT"
           fi
+          echo "edition=${EDITION:-morning}" >> "$GITHUB_OUTPUT"
           node scripts/updatr/edition.mjs "$@"
 
       - name: Anything new?
@@ -159,6 +167,22 @@ jobs:
       - name: Build the portal against it
         if: steps.diff.outputs.changed == 'true'
         run: npx next build
+
+      # Made an hour ahead, it goes out on its hour: 6 am, 1 pm, 7 pm in Costa
+      # Rica. A run that comes late (past its hour) pushes at once.
+      - name: Hold until its hour
+        if: steps.diff.outputs.changed == 'true' && steps.make.outputs.hold == 'true'
+        env:
+          EDITION: ${{ steps.make.outputs.edition }}
+        run: |
+          case "$EDITION" in morning) at=06:00 ;; refresh) at=13:00 ;; full) at=19:00 ;; *) exit 0 ;; esac
+          wait=$(( $(TZ=America/Costa_Rica date -d "today $at" +%s) - $(date +%s) ))
+          if [ "$wait" -gt 0 ] && [ "$wait" -le 5400 ]; then
+            echo "holding ${wait} s, until $at in Costa Rica"
+            sleep "$wait"
+          else
+            echo "past $at: pushing now"
+          fi
 
       - name: Publish
         if: steps.diff.outputs.changed == 'true'

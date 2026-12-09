@@ -15,7 +15,8 @@ import { SnapStrip } from "./SnapStrip";
 import { BottomBar, type Tab } from "./BottomBar";
 import { useOpener } from "./useOpener";
 import { useEdgeSquish } from "./useEdgeSquish";
-import { PullReadout, ReloadScreen, useBottomPull, useEdgePull } from "./Reload";
+import { COMMIT as PULL_COMMIT, PullReadout, ReloadScreen, useBottomPull, useEdgePull } from "./Reload";
+import { coverOut } from "@/lib/updatr/coverOut";
 import { ItemLike } from "./ItemLike";
 import { PressLike } from "./PressLike";
 import { Poster, demoNext, moreNext, orderNext } from "./NextUp";
@@ -479,7 +480,33 @@ export function MagazineScreen({
   const { scale: bounce, origin: bounceOrigin } = useEdgeSquish({ top: false, bottom: false });
   const free = !fetching && !opened && !calendar;
   const pull = useBottomPull({ enabled: free, onCommit: () => setFetchTarget({ kind: "latest" }) });
-  const topPull = useEdgePull({ edge: "top", enabled: free, onCommit: () => setCalendar(true) });
+  // Set at once on the commit, ahead of the render, so the pull springing back doesn't bring the cover back.
+  const calendarOn = useRef(false);
+  const topPull = useEdgePull({
+    edge: "top",
+    enabled: free,
+    onCommit: () => {
+      calendarOn.current = true;
+      setCalendar(true);
+    },
+  });
+  // The cover's clip glitches out in rows, top to bottom, with the pull down
+  // to the calendar (coverOut, Judge's useGlitchDown), is gone while the
+  // calendar is open, and comes back the same way, bottom up, as it closes.
+  useEffect(
+    () =>
+      topPull.raw.on("change", (r) => {
+        if (calendarOn.current) return;
+        coverOut.stop();
+        coverOut.set(Math.min(1, r / PULL_COMMIT));
+      }),
+    [topPull.raw],
+  );
+  useEffect(() => {
+    calendarOn.current = calendar;
+    if (calendar) void animate(coverOut, 1, { duration: 0.2, ease: "linear" });
+    else if (coverOut.get() > 0) void animate(coverOut, 0, { duration: 0.7, ease: [0.4, 0, 0.2, 1] });
+  }, [calendar]);
   const pageY = useTransform(() => topPull.lift.get() - pull.lift.get());
   useEffect(() => {
     if (!fetching && !calendar) return;
@@ -1481,8 +1508,8 @@ export function MagazineScreen({
 
   // A look with pages of its own brings them; every look ends on the same three.
   const custom = look === "hyperion" ? hyperionPages(ctx) : look === "spine" ? spinePages(ctx) : null;
-  // What a channel's video is counted among: in hyperion, the pages it is on (the playlists, the Shorts, the wardrobe for a reveal).
-  const playlistOf = (item: Item) => (look === "hyperion" ? ([issue.shorts, issue.wardrobe, issue.reels].find((l) => l.some((i) => i.id === item.id)) ?? issue.reels) : issue.trailers);
+  // What a channel's video is counted among: in hyperion, the pages it is on (the playlists, the Shorts, the wardrobe for a reveal, Film & TV).
+  const playlistOf = (item: Item) => (look === "hyperion" ? ([issue.shorts, issue.wardrobe, issue.reels, issue.screen].find((l) => l.some((i) => i.id === item.id)) ?? issue.reels) : issue.trailers);
   const pages = [...(custom ?? specs), ...tail];
   const folioOf: Record<string, string> = Object.fromEntries(pages.map((s, i) => [s.id, pad(i + 1)]));
   const classicContents = [

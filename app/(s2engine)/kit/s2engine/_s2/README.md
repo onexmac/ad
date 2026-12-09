@@ -6,7 +6,7 @@ imports it, nothing runs it, and a change made here does nothing. The real files
 can't all live in one folder (Next.js serves routes only from `app/`, GitHub reads workflows only from
 `.github/workflows`, Vercel reads its crons only from `vercel.json`).
 
-Copied from commit `52eda9c` on 2026-12-08. After a change to s2, refresh it with
+Copied from commit `cff1c5f` on 2026-12-08. After a change to s2, refresh it with
 `node scripts/s2engine/mirror.mjs`; `--check` says whether it is stale.
 
 The route a story takes (the drawing's SHT 01): A feeds → B collect → C gate → D store → E pick → F write →
@@ -18,7 +18,7 @@ What s2 decides by. To change a rule, change the real file (not this copy), neve
 
 | File | Lines | Real place | What it does | Drawing |
 | :--- | ---: | :--- | :--- | :--- |
-| [`s2.json`](rules/s2.json) | 99 | [`data/updatr/s2.json`](../../../../../data/updatr/s2.json) | The rules, as data: feeds, followed games, drops, signals, kinds, run size, fill, cap | SHT 03, every threshold |
+| [`s2.json`](rules/s2.json) | 102 | [`data/updatr/s2.json`](../../../../../data/updatr/s2.json) | The rules, as data: feeds, followed games, drops, signals, kinds, run size, fill, cap | SHT 03, every threshold |
 
 ## engine/
 
@@ -33,7 +33,7 @@ The engine itself (scripts/updatr/s2/): no network but the feeds, no model but t
 | [`index.mjs`](engine/index.mjs) | 100 | [`scripts/updatr/s2/index.mjs`](../../../../../scripts/updatr/s2/index.mjs) | One run's brief: stored ∪ read now → pick → entries → write | E PICK |
 | [`write.mjs`](engine/write.mjs) | 137 | [`scripts/updatr/s2/write.mjs`](../../../../../scripts/updatr/s2/write.mjs) | The writer: words the picks, within the cap | F WRITE |
 | [`dates.mjs`](engine/dates.mjs) | 328 | [`scripts/updatr/s2/dates.mjs`](../../../../../scripts/updatr/s2/dates.mjs) | A followed game's poster gets its day | F DATES |
-| [`screen.mjs`](engine/screen.mjs) | 148 | [`scripts/updatr/s2/screen.mjs`](../../../../../scripts/updatr/s2/screen.mjs) | Film and TV trailers from the studios' channels, by the same rules | SHT 03, SCREEN |
+| [`screen.mjs`](engine/screen.mjs) | 149 | [`scripts/updatr/s2/screen.mjs`](../../../../../scripts/updatr/s2/screen.mjs) | Film and TV trailers from the studios' channels, by the same rules | SHT 03, SCREEN |
 
 ## server/
 
@@ -42,7 +42,7 @@ What runs on Vercel: the store's route, the clock's route, and what they lean on
 | File | Lines | Real place | What it does | Drawing |
 | :--- | ---: | :--- | :--- | :--- |
 | [`store-route.ts`](server/store-route.ts) | 123 | [`app/(updatr)/kit/updatr/s2/route.ts`](../../../../../app/%28updatr%29/kit/updatr/s2/route.ts) | The store's door on Vercel: stories, ledger, log, on Redis | C GATE, D STORE |
-| [`cron-route.ts`](server/cron-route.ts) | 95 | [`app/(updatr)/kit/updatr/cron/[run]/route.ts`](../../../../../app/%28updatr%29/kit/updatr/cron/%5Brun%5D/route.ts) | The clock: Vercel's cron starts each run on the minute | E CLOCK |
+| [`cron-route.ts`](server/cron-route.ts) | 96 | [`app/(updatr)/kit/updatr/cron/[run]/route.ts`](../../../../../app/%28updatr%29/kit/updatr/cron/%5Brun%5D/route.ts) | The clock: Vercel's cron starts each run on the minute | E CLOCK |
 | [`oidc.ts`](server/oidc.ts) | 74 | [`lib/updatr/oidc.ts`](../../../../../lib/updatr/oidc.ts) | Checks that a call is this repository's run on main | C GATE |
 | [`kv.ts`](server/kv.ts) | 46 | [`lib/kv.ts`](../../../../../lib/kv.ts) | The portal's Redis (Upstash) | D STORE |
 
@@ -54,7 +54,7 @@ Who starts what, and when.
 | :--- | ---: | :--- | :--- | :--- |
 | [`vercel.json`](clock/vercel.json) | 10 | [`vercel.json`](../../../../../vercel.json) | The cron table: the three editions and the collector | E CLOCK, B |
 | [`updatr-s2.yml`](clock/updatr-s2.yml) | 44 | [`.github/workflows/updatr-s2.yml`](../../../../../.github/workflows/updatr-s2.yml) | The collector's workflow (GitHub's schedule as backup) | B COLLECT |
-| [`updatr.yml`](clock/updatr.yml) | 175 | [`.github/workflows/updatr.yml`](../../../../../.github/workflows/updatr.yml) | The edition's workflow: morning, refresh, full; due | E, G EDITION |
+| [`updatr.yml`](clock/updatr.yml) | 199 | [`.github/workflows/updatr.yml`](../../../../../.github/workflows/updatr.yml) | The edition's workflow: morning, refresh, full; due | E, G EDITION |
 
 ## around/
 
@@ -62,9 +62,9 @@ Outside s2: what takes its picks, and what it reads.
 
 | File | Lines | Real place | What it does | Drawing |
 | :--- | ---: | :--- | :--- | :--- |
-| [`edition.mjs`](around/edition.mjs) | 546 | [`scripts/updatr/edition.mjs`](../../../../../scripts/updatr/edition.mjs) | Takes s2's brief and makes the week's issue | G EDITION |
+| [`edition.mjs`](around/edition.mjs) | 556 | [`scripts/updatr/edition.mjs`](../../../../../scripts/updatr/edition.mjs) | Takes s2's brief and makes the week's issue | G EDITION |
 | [`generate.mjs`](around/generate.mjs) | 198 | [`scripts/updatr/generate.mjs`](../../../../../scripts/updatr/generate.mjs) | The Monday audit, on top of s2 | F MON |
-| [`schema.mjs`](around/schema.mjs) | 261 | [`scripts/updatr/schema.mjs`](../../../../../scripts/updatr/schema.mjs) | The shape of a brief and an entry | G |
+| [`schema.mjs`](around/schema.mjs) | 267 | [`scripts/updatr/schema.mjs`](../../../../../scripts/updatr/schema.mjs) | The shape of a brief and an entry | G |
 | [`reader.mjs`](around/reader.mjs) | 103 | [`scripts/updatr/reader.mjs`](../../../../../scripts/updatr/reader.mjs) | The reader's mix and taste, read by the run | I TASTE |
 | [`channels.mjs`](around/channels.mjs) | 599 | [`scripts/updatr/channels.mjs`](../../../../../scripts/updatr/channels.mjs) | Game trailers from YouTube channels | G |
 | [`video.mjs`](around/video.mjs) | 77 | [`scripts/updatr/video.mjs`](../../../../../scripts/updatr/video.mjs) | Checks a video plays | G |

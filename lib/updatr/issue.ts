@@ -55,6 +55,12 @@ export type Issue = {
   reels: Item[];
   /** The week's Shorts, tall: the channels', and a story's whose one picture is its Short's still. */
   shorts: Item[];
+  /**
+   * Film and TV trailers (scripts/updatr/s2/screen.mjs), on pages of their
+   * own, where the dates were (Marcos, 9 Dec: "remove the dates section and
+   * have a trailers section (movies and tv shows)"). Never among the games'.
+   */
+  screen: Item[];
   next?: Item;
   coming: Item[];
   briefs: Item[];
@@ -82,6 +88,10 @@ export const FULL = 1.5;
 
 /** A trailer from one of the channels, not a story. */
 export const isReel = (i: Item) => i.reel === true;
+/** A film's or TV show's trailer, not a game's (scripts/updatr/s2/screen.mjs). */
+export const isScreen = (i: Item) => i.reel === true && (i.franchise === "film" || i.franchise === "tv");
+/** Film & TV's most: two playlists of five (perWeek in data/updatr/s2.json). */
+const MAX_SCREEN = 10;
 
 /** The picture a story is shown by on the Trailers page: its video's still, else its own. */
 export const stillOf = (i: Item) => i.video?.thumb ?? i.image;
@@ -123,7 +133,10 @@ export function buildIssue(
 ): Issue {
   // Each section's most, in pages of its own size: half as many pages again in the full edition.
   const most = (n: number, page = 1) => (parts.full ? Math.ceil((n / page) * FULL) * page : n);
-  const [maxBriefs, wardrobeMax, maxTrailers, maxReels, maxShorts, minTrailers] = [most(MAX_BRIEFS), most(WARDROBE, 4), most(MAX_TRAILERS), most(MAX_REELS, 5), most(MAX_SHORTS, 4), most(MIN_TRAILERS)];
+  const [maxBriefs, wardrobeMax, maxTrailers, maxReels, maxShorts, minTrailers, maxScreen] = [most(MAX_BRIEFS), most(WARDROBE, 4), most(MAX_TRAILERS), most(MAX_REELS, 5), most(MAX_SHORTS, 4), most(MIN_TRAILERS), most(MAX_SCREEN, 5)];
+  // Film and TV have their own pages; the games' pages never take them.
+  const films = reels.filter(isScreen);
+  reels = reels.filter((r) => !isScreen(r));
   const all = [...items].sort(byNewest);
   const share = parts.share ?? SUGGESTED_SHARE;
   const benched = parts.benched;
@@ -221,6 +234,17 @@ export function buildIssue(
       free(leading)[0],
   );
 
+  // Film & TV: each by its still, newest first.
+  const screen: Item[] = [];
+  for (const i of [...films].sort(byNewest)) {
+    if (screen.length >= maxScreen) break;
+    const still = stillOf(i);
+    if (!i.video || i.mock || !still || shown.has(still)) continue;
+    screen.push(i);
+    used.add(i.id);
+    shown.add(still);
+  }
+
   // Trailers: every story with a video and a still to show it by, the week's
   // own first, then the channels' trailers, then the other half's stories.
   // The still is a picture on the page, so it counts as shown; a story with no
@@ -303,6 +327,7 @@ export function buildIssue(
     week,
     reels: onlyVideo.filter((i) => !tall(i)),
     shorts: [...onlyVideo.filter(tall), ...channelShorts].slice(0, maxShorts),
+    screen,
     next,
     coming,
     briefs,

@@ -5,8 +5,9 @@
  * model: a trailer the reader is waiting for (the rules' `watching`, or a film
  * or show they liked or follow in the app) always; a big one on what they
  * like (sci-fi, anime, superheroes, game adaptations…) after it; one they
- * turned down never. Shown with the week's trailers, as the channels' are
- * (scripts/updatr/channels.mjs), marked by their franchise, film or tv.
+ * turned down never. Shown on pages of their own, Film & TV (Marcos, 9 Dec:
+ * "remove the dates section and have a trailers section (movies and tv
+ * shows)"), marked by their franchise, film or tv.
  */
 import { blurb, cleanTitle, parseFeed, saysTrailer } from "../channels.mjs";
 import { checkVideo } from "../video.mjs";

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type PointerEvent as RPointerEvent } from "react";
 import { animate, motion, motionValue, useMotionValueEvent, useTransform } from "motion/react";
 import { haptic } from "@/lib/histok/haptic";
 import { LAB_RELOAD, clearFresh, goFresh, updating } from "@/lib/updatr/fresh";
@@ -57,6 +57,61 @@ export async function runUpdate(dark = false) {
   if (dark) updatingDark.set(1);
   await animate(updating, 1, { duration: RUN_S * (1 - updating.get()), ease: [0.4, 0, 0.2, 1] });
   commitUpdate();
+}
+
+/** A hold is clearly a hold after this long without a slide; a slide this far cancels it. */
+const HOLD_AFTER_MS = 200;
+const HOLD_SLIDE_PX = 14;
+
+/**
+ * A hold on a key runs the update screen under the finger, as the menu's red
+ * square does (components/updatr/BottomBar.tsx): the cover's arrow box
+ * (Marcos, 8 Dec: "long pressing the arrow box on the cover should bring up
+ * the updatr loading screen to update the app"). A slide off cancels it, and
+ * so does letting go before the bar has grown; let go after, the app loads
+ * again behind its loading screen. A slide before the hold is the page's
+ * scroll, untouched.
+ */
+export function useHoldToUpdate() {
+  const press = useRef<{ id: number; x: number; y: number; timer: number | null; holding: boolean } | null>(null);
+  const end = (go: boolean) => {
+    const p = press.current;
+    if (!p) return;
+    if (p.timer) window.clearTimeout(p.timer);
+    press.current = null;
+    if (!p.holding) return;
+    if (go && armed()) commitUpdate();
+    else cancelHold();
+  };
+  return {
+    onPointerDown: (e: RPointerEvent<HTMLElement>) => {
+      if (press.current) return;
+      const p = { id: e.pointerId, x: e.clientX, y: e.clientY, timer: null as number | null, holding: false };
+      press.current = p;
+      const el = e.currentTarget;
+      p.timer = window.setTimeout(() => {
+        p.timer = null;
+        if (press.current !== p) return;
+        p.holding = true;
+        try {
+          el.setPointerCapture(p.id);
+        } catch {}
+        haptic.select();
+        void startHold().then(() => {
+          if (press.current === p && armed()) haptic.select();
+        });
+      }, HOLD_AFTER_MS);
+    },
+    onPointerMove: (e: RPointerEvent<HTMLElement>) => {
+      const p = press.current;
+      if (p && p.id === e.pointerId && Math.hypot(e.clientX - p.x, e.clientY - p.y) > HOLD_SLIDE_PX) end(false);
+    },
+    onPointerUp: (e: RPointerEvent<HTMLElement>) => {
+      if (press.current?.id === e.pointerId) end(true);
+    },
+    onPointerCancel: () => end(false),
+    onContextMenu: (e: RPointerEvent<HTMLElement> | React.MouseEvent<HTMLElement>) => e.preventDefault(),
+  };
 }
 
 const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
