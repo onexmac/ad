@@ -28,7 +28,8 @@
 /* El documento nunca scrollea (en iOS eso arrastra todo el webview). Cada pantalla es su propio
    contenedor con el rebote nativo; contain evita que el gesto se pase al documento. */
 html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
-.scroller { position: fixed; inset: 0; overflow-y: auto; overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch; }
+.scroller { position: fixed; inset: 0; overflow-y: auto; overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.scroller::-webkit-scrollbar { display: none; }
 .scroller > .app, .scroller > .alerts { min-height: calc(100% + 1px); box-sizing: border-box; }
 #s-inicio { background: var(--ground); }
 #s-alertas { background: var(--surface); }
