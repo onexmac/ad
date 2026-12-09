@@ -7,8 +7,87 @@ Versions: +0.0.1 a small change, +0.0.2 or +0.0.3 a bigger one, +0.0.5 a big one
 ## Bugs Marcos reported
 
 - **0.2.5** Seal detection is for a demo: real photos, not every edge case. Keep it fast and simple.
+- **0.3.8** Seals printed on paper weren't found at all. The finder only looked for lime, and a printer turns the lime pale yellow or white and the black grey. Don't tie finding a seal to one exact colour: the dots' layout is what identifies the seal.
 
-Open: none.
+Open: none. (181 in Marcos's printed photo still doesn't read from the photo, but since 0.4.1 its row shows which seal it is and asks for a retake.)
+
+## 0.4.2 · 2026-12-09 08:45
+
+**Claude:** The checkpoint now ends with a pass. Check the last seal and the camera closes by itself. The key comes back volt, with Adelante's mark in white as its check.
+
+Asked by Marcos, 9 Dec: "Once all the seals have been check by the checkpoint guard close the camera and have a success check in #add010 with adelante filled colocho in white as check"
+
+- When the live check crosses off the card's last seal, it waits 1.4 s so the strike-through can be seen. Then the camera folds back into its key, the phone buzzes twice, and the key turns #ADD010. The grey check gives way to Adelante's mark (the colocho), filled white, which pops in on a spring.
+- The pass needs every seal on the card read and checked. A seal still unread keeps the card from passing until it is retaken.
+- The pass stays on the card between visits. The key still opens the camera for another look. ([#485](https://github.com/onexmac/ad/pull/485))
+
+## 0.4.1 · 2026-12-09 08:45
+
+**Claude:** A seal the app finds but can't read is no longer a dead end. Its row shows that very seal and asks for a retake, and the camera holds you there until it reads it.
+
+Asked by Marcos, 9 Dec: "When it doesn't detect a seal have the ui show which one it was and have the user retake then photo. See that's why the camera screen has to be custom, so it holds the user in place when something looks like a seal. Is this a seal? In Spanish. Retake this seal."
+
+- An unread seal's row says "¿Es un sello?" (amber) and "Retomá este sello". It shows that seal's own picture, cut from the photo and straightened, with a camera key beside it.
+- The camera key grows into the card's camera, the same square as the check. The seal's picture sits in the camera's corner as the one to aim at, and the row is tinted amber.
+- Whatever looks like a seal but isn't read yet is outlined amber. The camera asks "¿Es un sello? Quedate quieto" and keeps that line up for a moment, so it doesn't flicker while the reader catches up. A seal already on the list says "El 175 ya está en la lista".
+- When it reads a new seal: flash, buzz, "Listo · 181 Valle Barani". The camera folds back into its row, and the row becomes that seal, keeping the slip it was locked to.
+- The live check uses the same amber hold for seals it sees but can't read.
+- In the photo, unread seals are outlined amber with "¿Es un sello?".
+- Cards saved before this cut the seal's picture from their photo the first time they show.
+- In the artifact, where the reader can't load, the row still shows the seal's picture, but there is no retake key. ([#485](https://github.com/onexmac/ad/pull/485))
+
+## 0.3.8 · 2026-12-09 08:30
+
+**Claude:** Sellos learned to read seals printed on an office printer, white streak and all. Of the eight in the test photo it now finds all eight and reads seven.
+
+- **Bug fix.** Marcos, 9 Dec: "Check the photos I took. The app is not detecting those seals" (a sheet of eight seals printed on paper).
+- Cause: the finder looked only for lime pixels. On the print the lime came out pale yellow to nearly white, the black came out grey, and the photo found 0 seals.
+- When no lime seal turns up, the finder now looks for bright dots on dark ground, whatever their colour. Each pixel is compared with the box around it, and white paper beside a seal's edge doesn't count. The rest of the finder (the lattice, slashes, left columns and mark) is unchanged, so the stickers read as before.
+- Dots smeared a little by a shaking hand (about half again as tall as they are wide) now count as dots.
+- Most of the printed seals have a white line running through the serial, which fused the digits together. When the characters don't separate, the reader finds that long straight streak and clears it, but only as thick as the streak itself, so digit strokes crossing it stay. This runs only when the first read fails, so the live camera keeps its pace.
+- A seal counts as confirmed with one slash or the mark lost to glare or a fold, not both.
+- The live check also matches a seal by its place and order number, so a middle digit read wrong in the photo or by the camera doesn't stop the check.
+- Test photo: 8 of 8 found in 0.3 s; 7 of 8 read (175, 014, 132, 102, 104, 101, 105), all with the right order number; 181 still reads as "Sin leer". The sticker photos read as before. ([#484](https://github.com/onexmac/ad/pull/484))
+
+## 0.3.5 · 2026-12-09 08:30
+
+**Claude:** Seals already checked now wear green, so nobody scans the same one twice.
+
+Asked by Marcos, 9 Dec: "Also I saw that you were able to map the seals so checked ones should have a green cover with a white check so the user knows that one has been scanned."
+
+- In the live camera, every seal on the list that has been read is covered green with a white check in its middle. A seal not on the list is outlined red, and one not read yet is outlined white.
+- The photo viewer shows the same: checked seals covered green with a white check, and the rest outlined with their order number. ([#484](https://github.com/onexmac/ad/pull/484))
+
+## 0.3.4 · 2026-12-09 08:30
+
+**Claude:** Conecta: a security checkpoint between the photo and the check. Every seal gets locked to its dispatch slip before the load is checked out.
+
+Asked by Marcos, 9 Dec: "Tapping the seal should bring the linked order (fake it in the demo with the ui is sharing, urns under alertas. Above the order list add the detracted seals linked to this order (some times there are more seals to one order, so in the card view lets show first two pending orders and and it goes like this all the seals appear below (screen title says: conecta ; subtitle: sellos a la orden) so the user selects checkbox the seal (on the header of the order (which can be opened ) on its right corner we need to have a lock that attaches and locks the the selected seals to that order. Once all the seals have been locked the ui changes to the current card check view (this is a security checkpoint)."
+
+- A new card starts in Conecta. The screen title becomes "Conecta", with "Sellos a la orden" below it (the same two lines, changed in place). It returns to "Sellos" once no card is left connecting.
+- The card shows the first two orders waiting for seals: lot, place and who, and the slip's number. They sit in grey blocks with a radius of 18 (the card's 30 drawn in by its 12 px gap). Each block has a round lock key in its right corner. Below them, under "Sellos por conectar", every seal has a checkbox.
+- Tick seals, and the locks turn volt. Tap an order's lock and it closes: the ticked seals land on the order as black chips with a padlock, and they leave the list. Two seconds later, that order makes way for the next one waiting, preferring one from a place still on the list. A lock tapped with nothing ticked shakes its head.
+- Tapping an order opens its dispatch slip (the same screen as in Alertas, grown from the block, with the lot flying to the big number). A new "Sellos" section above Despacho lists every seal locked to that order.
+- Once every seal is locked, the orders fold away, the list comes back in check style with each seal's slip in its grey line, and the check key wakes. Until then it is dimmed and does nothing.
+- In the check view, tapping a seal opens its order's slip.
+- The demo has six pending orders (0442 to 0447, across Barani, Ilios and Castilla). Once each has seals, they come around again.
+- Fixed: the photos on a dispatch slip didn't load on the portal (their path lacked the app's base). ([#484](https://github.com/onexmac/ad/pull/484))
+
+## 0.2.9 · 2026-12-09 08:30
+
+**Claude:** Seals now show up one at a time as they're read, instead of all at once at the end.
+
+Asked by Marcos, 9 Dec: "Also once the photo is taken add the seals as soon as it is detected."
+
+- Once the seals are found, the list holds one skeleton row for each. Each skeleton becomes its seal the moment that seal is read, and pops in. The card's grey line counts "3 de 8 leídos" as it goes. A seal read twice drops out. ([#484](https://github.com/onexmac/ad/pull/484))
+
+## 0.2.8 · 2026-12-09 08:30
+
+**Claude:** The camera key now flies. Take the photo and the key itself climbs up into the new card's corner, turning from a volt camera into the grey check on the way.
+
+Asked by Marcos, 9 Dec: "Can the camera button come from the same ui, that way we shrink it into the checkbox once we create the card withy he detected seals."
+
+- When the card is created, the bar's camera key (58 × 50, volt, radius 16) flies to the card's corner on one spring. On the way it becomes the check key: 44 × 44, white with a grey border, radius 15. The camera fades out of it as the check grows in. A new camera key grows back into the bar behind it. ([#484](https://github.com/onexmac/ad/pull/484))
 
 ## 0.2.6 · 2026-12-09 07:20
 
