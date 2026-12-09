@@ -4,7 +4,7 @@
   "year": "1908",
   "publisher": "Methuen & Co.",
   "place": "London",
-  "cover": { "cloth": "teal", "foil": "cream", "art": { "src": "cover", "w": 900, "h": 688 } },
+  "cover": { "cloth": "navy", "foil": "gold", "art": { "src": "cover", "w": 900, "h": 688 } },
   "editions": {
     "en": {
       "title": "The Wind in the Willows",
