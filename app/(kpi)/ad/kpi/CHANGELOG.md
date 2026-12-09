@@ -21,7 +21,7 @@ Asked by Marcos, 9 Dec: "No check on the es un sello? So the text can be seen in
 
 - In Conecta an unread seal's row has no box: it can't be locked to an order until it's read. The room goes to its line, and "¿Es un sello?" no longer cuts off at "¿Es un se…".
 - A tap on that row opens its retake, as its camera key does.
-- Conecta finishes when every seal read is locked. An unread one goes on to the check with its retake, and the card passes once it's retaken and checked. ([#PR](PRLINK))
+- Conecta finishes when every seal read is locked. An unread one goes on to the check with its retake, and the card passes once it's retaken and checked. ([#493](https://github.com/onexmac/ad/pull/493))
 
 ## 0.5.2 · 2026-12-09 09:49
 
@@ -30,7 +30,7 @@ Asked by Marcos, 9 Dec: "No check on the es un sello? So the text can be seen in
 - **Bug fix.** Marcos, 9 Dec: "No check on the es un sello? So the text can be seen in full. Slide to dismiss should work"
 - Cause: the slide ran on pointer events. On the iPhone, a sideways drag inside the page's vertical scroll reads as the start of a scroll to Safari, so it cancelled the pointer a few pixels in, and the order sprang back. The 0.4.9 test drove a mouse, which never hits this.
 - On a phone the slide now runs on touch events. Once the touch leans sideways, the slide takes the page and the order follows the finger. A drag that leans vertical stays a scroll, even when it starts on an order. A mouse or pen still uses pointer events.
-- Don't build a sideways gesture inside a scroller on pointer events alone, and don't test it with a mouse. It's now tested with real touch events: a sideways swipe dismisses with no page scroll, and a vertical drag on an order scrolls the page 231 px and dismisses nothing. ([#PR](PRLINK))
+- Don't build a sideways gesture inside a scroller on pointer events alone, and don't test it with a mouse. It's now tested with real touch events: a sideways swipe dismisses with no page scroll, and a vertical drag on an order scrolls the page 231 px and dismisses nothing. ([#493](https://github.com/onexmac/ad/pull/493))
 
 ## 0.5.1 · 2026-12-09 09:42
 
