@@ -40,7 +40,6 @@ export type BookJson = {
   copyright?: string;
   dedication?: Dedication;
   thanks?: Thanks;
-  bare?: string[];
   cover: Cover;
   editions: Partial<Record<Lang, EditionJson>>;
 };
@@ -97,7 +96,6 @@ export function loadShelf(dir = BOOKS, over: Record<string, string> = {}, only?:
         note: e.note ?? m.note,
         first: e.first ?? m.first,
         thanks: e.thanks ?? m.thanks,
-        bare: m.bare,
         copyright: e.copyright ?? m.copyright,
         dedication: e.dedication ?? m.dedication,
       };

@@ -8,7 +8,7 @@
 export type Lang = "en" | "es";
 export type BlockKind = "p" | "v" | "q" | "n" | "h" | "hr" | "img";
 /** A block. `i` counts the text blocks of its unit (everything but hr and img), the same in both languages. */
-export type Block = { k: BlockKind; i?: number; html?: string; src?: string; w?: number; h?: number; map?: boolean };
+export type Block = { k: BlockKind; i?: number; html?: string; src?: string; w?: number; h?: number; map?: boolean; orn?: boolean };
 export type Unit = {
   id: string;
   group: "book" | "lay";
@@ -61,9 +61,6 @@ export type Book = {
   copyright?: string;
   dedication?: Dedication;
   thanks?: Thanks;
-  /** Units whose page has no heading, only their text (Cuentos cortos' preface; Marcos, 9 Dec: "don't repeat the
-   *  preface as title, just have my text there"). */
-  bare?: string[];
   units: Unit[];
 };
 /** What a book's manifest says of an edition (data/hunny/books/<id>/book.json). `title` is for a book whose
@@ -85,14 +82,14 @@ export type BookMeta = {
   copyright?: string;
   dedication?: Dedication;
   thanks?: Thanks;
-  bare?: string[];
 };
 /** The unit that is a book's front pages (half-title, title page, imprint, contents): it has no text of its own, the
  *  reader sets it from the book's title and imprint. */
 export const FRONT = "title";
 /** A picture's place in a book (data/hunny/books/<id>/pictures.json): before text block `at` of `unit`. `src` is
  *  its file's name in the book's own folder of pictures, without the folder or the `.webp`. */
-export type Picture = { unit: string; at: number; src: string; w: number; h: number; map?: boolean };
+/** `orn`: a small drawing set as an ornament, with room about it (Cuentos cortos' swallow over its preface). */
+export type Picture = { unit: string; at: number; src: string; w: number; h: number; map?: boolean; orn?: boolean };
 
 const KNOWN: Record<string, string> = {
   "THE BOOK OF HUNNY": "The Book of Hunny",
@@ -147,7 +144,6 @@ export function parseBook(id: string, lang: Lang, md: string, meta: BookMeta): B
     copyright: meta.copyright,
     dedication: meta.dedication,
     thanks: meta.thanks,
-    bare: meta.bare,
     units: [],
   };
   const titleOf = (s: string) => meta.titles?.[s] ?? known(s);
@@ -260,7 +256,7 @@ export function withPictures(book: Book, pictures: Picture[]): Book {
     const u = book.units.find((x) => x.id === pic.unit);
     if (!u) continue;
     const idx = u.blocks.findIndex((b) => b.i === pic.at);
-    const block: Block = { k: "img", src: `${book.id}/${pic.src}`, w: pic.w, h: pic.h, map: pic.map };
+    const block: Block = { k: "img", src: `${book.id}/${pic.src}`, w: pic.w, h: pic.h, map: pic.map, ...(pic.orn ? { orn: true } : {}) };
     if (idx < 0) u.blocks.push(block);
     else u.blocks.splice(idx, 0, block);
   }

@@ -86,7 +86,7 @@ const T = {
     contents: "Contents", settings: "Settings", share: "Share a quote",
     marks: "Bookmarks", highs: "Highlights", library: "Library", size: "Size", face: "Typeface", lead: "Spacing",
     theme: "Page", map: "The Map", noMarks: "No bookmarks yet. The ribbon key keeps your place, and the ribbon shows when you come back to it.",
-    noHighs: "Nothing highlighted yet. Hold a word and drag, then choose Highlight.", next: "Next", end: "The End",
+    noHighs: "Nothing highlighted yet. Hold a word and drag, then choose Highlight.", end: "The End",
     back: "Back to the library",
     highlight: "Highlight", quote: "Quote", copy: "Copy", remove: "Remove", copied: "Copied", marked: "Bookmarked", unmarked: "Bookmark removed",
     wide: "Wide", square: "Square", shareBtn: "Share", save: "Save", hold: "Or hold the picture to keep it.", left: "min left", end2: "Read", vol: "Book",
@@ -107,7 +107,7 @@ const T = {
     contents: "Índice", settings: "Ajustes", share: "Compartir una cita",
     marks: "Marcadores", highs: "Subrayados", library: "Biblioteca", size: "Tamaño", face: "Letra", lead: "Interlineado",
     theme: "Página", map: "El Mapa", noMarks: "Todavía no hay marcadores. La tecla de la cinta guarda tu lugar, y la cinta aparece cuando volvés a él.",
-    noHighs: "Todavía no hay nada subrayado. Mantené el dedo en una palabra y arrastrá, después elegí Subrayar.", next: "Sigue", end: "Fin",
+    noHighs: "Todavía no hay nada subrayado. Mantené el dedo en una palabra y arrastrá, después elegí Subrayar.", end: "Fin",
     back: "Volver a la biblioteca",
     highlight: "Subrayar", quote: "Citar", copy: "Copiar", remove: "Quitar", copied: "Copiado", marked: "Marcado", unmarked: "Marcador quitado",
     wide: "Ancha", square: "Cuadrada", shareBtn: "Compartir", save: "Guardar", hold: "O mantené el dedo en la imagen para guardarla.", left: "min", end2: "Leído", vol: "Libro",
@@ -1832,7 +1832,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   // ---------- rendering a unit ----------
   function blockHtml(b: Block, first: boolean, head: boolean): HTMLElement {
     if (b.k === "img") {
-      const f = h("figure", `ill${head ? " head" : ""}${b.map ? " map" : ""}`);
+      const f = h("figure", `ill${head ? " head" : ""}${b.map ? " map" : ""}${b.orn ? " orn" : ""}`);
       const maxW = b.map ? 2000 : Math.round((b.w ?? 400) / 1.35);
       // every drawing but a map is held to one height (--ill-h), so a tall one sits as large as a wide one and the
       // chapter's first lines still show beside it (Marcos, 6 Dec: the cub's drawing was too tall)
@@ -1883,11 +1883,6 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     let headPic: HTMLElement | null = null;
     if (top[used]?.k === "img") headPic = blockHtml(top[used++], false, true);
     if (headPic) page.appendChild(headPic);
-    // a unit with no heading: its text alone, under its drawing set as an ornament (book.ts, `bare`)
-    if (book!.bare?.includes(u.id)) {
-      headPic?.classList.add("orn");
-      return used;
-    }
     // a short title is the headline under its kicker; a long one ("In Which We Are Introduced to…") reads as a
     // lead-in under "Chapter One"
     const long = !!u.kicker && u.title.length > 44;
@@ -1959,17 +1954,14 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       if (first) firstDone = true;
       text.appendChild(blockHtml(b, first, false));
     }
-    // what comes next
-    const n = book!.units.indexOf(u);
-    const next = book!.units[n + 1];
-    const end = h("div", "pg-end");
-    // what comes next, in words alone (Marcos, 4 Dec: "Remove the arrow suggestion on the chapter pages")
-    end.innerHTML = next
-      ? `<small>${tb().next}</small><b>${next.kicker || next.title}</b>${next.kicker ? `<span>${next.title}</span>` : ""}`
-      : `<small>${tb().end}</small><b>${book!.title}</b><span>${tb().back}</span>`;
-    // the next chapter comes as every chapter does here: on a turned page, or as a card over this one
-    end.onclick = () => (next ? (S.mode === "pages" ? turn(1) : over(1)) : closeBook());
-    page.appendChild(end);
+    // the book's end says so; a chapter's end says nothing of the next (Marcos, 9 Dec: "Remove all the Nexts you
+    // have above the titles", "No next": its title is on the page that follows)
+    if (book!.units.indexOf(u) === book!.units.length - 1) {
+      const end = h("div", "pg-end");
+      end.innerHTML = `<small>${tb().end}</small><b>${book!.title}</b><span>${tb().back}</span>`;
+      end.onclick = () => closeBook();
+      page.appendChild(end);
+    }
     const els = [...text.querySelectorAll<HTMLElement>("[data-i]")];
     popsIn(u, els);
     highsIn(u, els);
@@ -3277,7 +3269,6 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   // page; short of it, it goes back. It is the chapter itself, not a picture of it: the very words and drawings on
   // the card are handed to the reader's column when it lands (showUnit's `from`), so nothing is drawn twice.
   let pulling = false;
-  let over: (m: 1 | -1) => void = () => {};
   {
     let y0 = 0;
     let x0 = 0;
@@ -3343,16 +3334,6 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       caught.to(0, SPRINGS.snappy);
       if (dockWas) showDock(true);
       ls.to(0, quick ? SPRINGS.snappy : SPRINGS.lively, shut);
-    };
-    /** Without a finger: the card comes over by itself (a tap on the foot of a chapter). */
-    over = (m) => {
-      const n = neighbour(m);
-      if (!n || going || mode || S.mode === "pages") return;
-      haptic.select();
-      ls.stop();
-      open(n, m);
-      ls.jump(0);
-      land(n, m);
     };
     scroller.addEventListener(
       "touchstart",

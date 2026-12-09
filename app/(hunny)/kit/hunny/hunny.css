@@ -517,7 +517,7 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 .leaf.ack { justify-content: center; padding-bottom: 12%; }
 .lf-ack p { margin: 0; max-width: 18em; font: italic 400 .92em/1.6 var(--face); text-wrap: balance; }
 .lf-ack span { display: block; margin-top: 1.6em; font: 500 .66em/1.5 var(--face); letter-spacing: .24em; text-transform: uppercase; color: var(--mute); }
-/* a drawing set as an ornament over a page with no heading (book.ts, `bare`): small, with room about it */
+/* a small drawing set as an ornament (book.ts, Picture `orn`): small, with room about it */
 .ill.orn { margin: 3.2em auto 2.6em; }
 .ill.orn .box { width: 4.6em !important; } /* (the inline width is the one every drawing gets) */
 .leaf.toc { align-items: stretch; text-align: left; min-height: 0; }
