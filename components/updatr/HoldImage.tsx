@@ -18,6 +18,7 @@ import { Carrier } from "@/lib/updatr/carrier";
 import type { Item } from "@/data/updatr/types";
 import { setVerdict, useTaste, verdictOf, type Verdict } from "@/lib/updatr/taste";
 import { Heart, OUT } from "./LikeFan";
+import { usePicture } from "@/lib/updatr/picture";
 
 const HOLD_MS = 260;
 /** Held this long from the first touch, the lifted picture stays up when let go. */
@@ -149,7 +150,8 @@ export function HoldImage({
   const [note, setNote] = useState<{ text: string; key: number } | null>(null);
   /** The press is still a clean tap: no hold, no drag. */
   const tapOk = useRef(false);
-  const [failed, setFailed] = useState(false);
+  // A picture that fails tries once through our server (lib/updatr/picture.ts).
+  const { src: picSrc, onError: picError, ref: picRef } = usePicture(src);
   const [box, setBox] = useState<Rect | null>(null);
   const boxRef = useRef<Rect | null>(null);
   const [flightBox, setFlightBox] = useState<HTMLElement | null>(null);
@@ -470,7 +472,7 @@ export function HoldImage({
     onOpen({ rect, carrier: new Carrier(p, slot.current, rect) });
   };
 
-  const showImage = src && !failed;
+  const showImage = !!picSrc;
   const colour = lit || out || away;
   const empty = out || away;
 
@@ -617,14 +619,15 @@ export function HoldImage({
         >
           {showImage ? (
             <motion.img
-              src={src}
+              ref={picRef}
+              src={picSrc ?? undefined}
               alt={alt}
               draggable={false}
               referrerPolicy="no-referrer"
               decoding="async"
               onError={(e) => {
                 // Only while at home: React must find it where it rendered it.
-                if (e.currentTarget.parentElement === slot.current) setFailed(true);
+                if (e.currentTarget.parentElement === slot.current) picError();
               }}
               initial={false}
               animate={{ filter: colour ? "grayscale(0) contrast(1)" : "grayscale(1) contrast(1.06)" }}
