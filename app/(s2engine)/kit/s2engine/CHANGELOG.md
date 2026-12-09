@@ -39,7 +39,7 @@ Asked by Marcos, 8 Dec: "How about adding edge magazine, gq, fastco, inc. vox, f
 - Sheet 03 gets a MAGAZINES block: six steps from the feeds to the Featured pages, and the titles left off (403, or no feed).
 - Sheet 01's edition station carries the magazines; the title block reads Updatr 3.0.0.
 - `_s2/` copied fresh: `magz.mjs`, the rules, the edition, the schema and channels.
-- Shipped in one push with Updatr 2.9.8 and 3.0.0.
+- Shipped in one push with Updatr 2.9.8 and 3.0.0. ([#482](https://github.com/onexmac/ad/pull/482))
 
 ## 0.1.9 · 2026-12-08 19:45
 

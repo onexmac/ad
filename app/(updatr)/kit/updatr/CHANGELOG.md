@@ -49,7 +49,7 @@ Asked by Marcos, 8 Dec: "featured has to have more articles more like the other 
 - Featured follows the Wardrobe: the magazines' pieces (2.9.8) as sheets, four plates and three in turn, as Latest's are, never one alone on the last page. Up to 11 pieces on three pages, 17 on five in the 7 pm full edition. A first try at six pages buried Latest; it stays at the wardrobe's size.
 - The one Feature page that closed the issue is gone; its story goes back into Latest.
 - Each plate's caption names its magazine (VARIETY · 09.12.26), and the line above the sheet says its beat (business, design, culture…). An open piece names its magazine and date instead of a franchise and studio.
-- Shipped in one push with 2.9.8.
+- Shipped in one push with 2.9.8. ([#482](https://github.com/onexmac/ad/pull/482))
 
 ## 2.9.8 · 2026-12-09 08:25
 
@@ -62,7 +62,7 @@ Asked by Marcos, 8 Dec: "How about adding edge magazine, gq, fastco, inc. vox, f
 - Never through the games' rules (their business drop would have taken Fortune and Inc.), the reader's mix or the writer: each piece keeps its magazine's headline and first lines, and costs nothing.
 - Off, with why: GQ, Vogue, The New Yorker, Vox, Popular Mechanics and Dwell turn s2's reader away (403), and are never read another way; Edge has no feed of its own (GamesRadar hosts it).
 - A new franchise, Magazines (MAG), and a new kind, Article, kept out of the games' lists.
-- Shipped in one push with 3.0.0.
+- Shipped in one push with 3.0.0. ([#482](https://github.com/onexmac/ad/pull/482))
 
 ## 2.9.5 · 2026-12-08 20:18
 
