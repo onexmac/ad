@@ -23,6 +23,8 @@ import { glitchDownAt } from "./Judge";
 const GLITCH_LEAD = 0.18;
 /** Half the glitch's flickering band (Judge's EDGE), so the pull starts it with nothing gone. */
 const GLITCH_BAND = 0.11;
+/** How far the page goes down as the calendar drops, as a share of the screen (the sheet travels all of it). */
+const COVER_DROP = 0.4;
 import { ItemLike } from "./ItemLike";
 import { PressLike } from "./PressLike";
 import { Poster, demoNext, moreNext, orderNext } from "./NextUp";
@@ -47,7 +49,7 @@ import { Arrow } from "./Arrow";
 import { GROW_SPRING, Grow } from "./Grow";
 import { Page, snapOff, usePageProgress, useSnapPages } from "./Pages";
 import { Frame, FrameScope, useFrame } from "./Frame";
-import { contentY, lockScroll, scrollTarget, scrollToY, scrollTop, viewRect } from "@/lib/updatr/scroller";
+import { contentY, frameRef, lockScroll, scrollTarget, scrollToY, scrollTop, viewRect } from "@/lib/updatr/scroller";
 import { SyncBlock } from "./SyncBlock";
 import { useSyncLifecycle } from "@/lib/updatr/sync";
 
@@ -493,9 +495,12 @@ export function MagazineScreen({
     enabled: free,
     onCommit: () => {
       calendarOn.current = true;
+      dropFrom.current = topPull.lift.get();
       setCalendar(true);
     },
   });
+  // Where the page was when the pull let go: it goes on down from there.
+  const dropFrom = useRef(0);
   // The cover's clip glitches out in rows, top to bottom, as one motion with
   // the calendar coming down (Marcos, 9 Dec: "The cover glitch should happen
   // at the same time as we scroll down the cover into the calendar, it feels
@@ -520,7 +525,10 @@ export function MagazineScreen({
       calShown.on("change", (e) => {
         if (!calendarOn.current) return;
         coverOut.stop();
-        coverOut.set(glitchDownAt(e + GLITCH_LEAD));
+        // The sheet's edge on the cover, which is itself going down, slower.
+        coverOut.set(glitchDownAt(e * (1 - COVER_DROP) + GLITCH_LEAD));
+        // Landed: the way back up ends where the page rests.
+        if (e > 0.999) dropFrom.current = 0;
       }),
     [calShown],
   );
@@ -528,14 +536,40 @@ export function MagazineScreen({
     calendarOn.current = calendar;
     if (calendar) return;
     // The sheet is up and away; the rows under the lead come back with it.
+    dropFrom.current = 0;
     calShown.set(0);
     if (coverOut.get() > 0) void animate(coverOut, 0, { duration: 0.25, ease: [0.4, 0, 0.2, 1] });
   }, [calendar, calShown]);
-  const pageY = useTransform(() => topPull.lift.get() - pull.lift.get());
+  // Nothing goes back up (Marcos, 9 Dec: "it should all come down (slower
+  // than a standard scroll down, but down, don't hold anything up)"): past the
+  // commit the pull doesn't spring back, the whole page, cover, title and
+  // mark, goes on down from where the finger left it as the calendar drops,
+  // COVER_DROP of the screen while the sheet travels all of it, and comes back
+  // up with the sheet as it leaves.
+  const pageY = useTransform(() => {
+    const e = calShown.get();
+    const lift = topPull.lift.get() - pull.lift.get();
+    if (!calendarOn.current) return lift;
+    const vh = typeof window === "undefined" ? 800 : window.innerHeight;
+    return dropFrom.current * (1 - e) + e * COVER_DROP * vh;
+  });
   useEffect(() => {
     if (!fetching && !calendar) return;
     return lockScroll();
   }, [fetching, calendar]);
+  // While the page goes down under the calendar, the frame mustn't snap back
+  // to the cover: it would scroll by as much as the page went down, undoing
+  // it, and the title's shrink and the mark's peek, which read the scroll,
+  // would jump with it. Off before the lock (which re-snaps), back after it.
+  useLayoutEffect(() => {
+    const f = frameRef.current;
+    if (!calendar || !f) return;
+    const was = f.style.scrollSnapType;
+    f.style.scrollSnapType = "none";
+    return () => {
+      f.style.scrollSnapType = was;
+    };
+  }, [calendar]);
 
   const worlds = new Set(items.filter((i) => !i.mock).map((i) => i.franchise)).size;
   const archive = filter === "all" ? issue.all : issue.all.filter((i) => i.kind === filter);
