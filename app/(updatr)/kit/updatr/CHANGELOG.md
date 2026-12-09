@@ -35,8 +35,53 @@ The bugs Marcos reported come first in the version that fixed them: his words, t
 - **2.5.9** A GitHub schedule is not a clock: what is due at a time is started by the portal's cron, and a late run finds its work done and stops.
 - **2.6.7** A new edition is news as much as a push: the app asks the site for its version and its newest edition both, never the version alone.
 - **2.7.9** Never park something off a card by a set distance: measure the card, and hide what is parked until it is called.
+- **2.9.0** A page moved by hand (a transform) turns its frame's scroll snap off while it is off its rest: the snap scrolls it back by part of what it moved, and it lands twice.
+- **2.9.2** Past a pull's commit, nothing springs back against the motion it starts: what the pull moved goes on the way it was going.
 
 Still open: 2.5.9's clock waits for its GitHub token in the Vercel project (`UPDATR_GITHUB_TOKEN`); until then the editions come when GitHub's schedule sends them, late or not at all (8 Dec: the 1 pm and 7 pm runs never started).
+
+## 2.9.5 · 2026-12-08 20:18
+
+**Claude:** The scanlines are out. The cover now just dims, the way a cinema does when the feature starts: with the calendar coming down, and back up with it.
+
+Asked by Marcos, 8 Dec: "Let's remove the glitch effect on the cover, just be careful not to instant remove the cover, fade it out, going up, down or coming back." Before it, the glitch had to run with the calendar, not ahead of it ("The cover glitch should happen at the same time as we scroll down the cover into the calendar, it feels buggy to have them separated") and grow back cleanly ("when it grows it grows buggy when you come back from calendar"): the fade keeps both.
+
+- 2.8.9's row glitch on the cover is gone. The cover's picture fades instead, on the same motion as the calendar: a little with the pull (to 70% by the mark), the rest as the calendar's sheet drops, gone as it lands.
+- Coming back, up or by a swipe, it fades in as the sheet leaves and is whole as the sheet clears the screen. A pull let go short fades it back in.
+- Never taken away at once: it is the picture's own box fading (`hyperion.tsx`, `CoverFade`), never a cut. The posts' glitch, under the like and dislike, is unchanged.
+- Shipped in one push with 2.9.0, 2.9.2 and 2.9.3. ([#470](https://github.com/onexmac/ad/pull/470))
+
+## 2.9.3 · 2026-12-08 20:18
+
+**Claude:** The pull to the back issues was lifting weights. It now takes most of your finger.
+
+Asked by Marcos, 8 Dec: "Still too much friction."
+
+- The pull down from the top follows the finger much more closely: 85% of it at first, easing toward a 300 px reach (it was 60% toward 160 px). For the same finger, the page goes about half again as far. Still a touch slower than a plain scroll.
+- The pull up at the bottom of the issue keeps its old weight.
+- Shipped in one push with 2.9.0, 2.9.2 and 2.9.5. ([#470](https://github.com/onexmac/ad/pull/470))
+
+## 2.9.2 · 2026-12-08 20:18
+
+**Claude:** On release, the cover used to change its mind and climb back up while the calendar came down over it. It now commits and sinks with it.
+
+Bug Marcos reported, 8 Dec: "Scrolling feels off, like the title and the icon don't know what to do, it should all come down (slower than a standard scroll down, but down, don't hold anything up)."
+
+- The cause: past the mark the pull sprang back to rest, so the page went up while the calendar came down; and the frame's scroll snap pulled the page back to the cover's top as it moved, and the title's shrink and the mark's peek, which read the scroll, jumped with it.
+- Now the whole page, cover, title and mark, goes on down from where the finger let go as the calendar drops, slower than the sheet (40% of the screen while the sheet travels all of it), and comes back up with the sheet as it leaves. The snap is off while it moves.
+- Not to do: spring a pull back against the motion its commit starts.
+- Shipped in one push with 2.9.0, 2.9.3 and 2.9.5. ([#470](https://github.com/onexmac/ad/pull/470))
+
+## 2.9.0 · 2026-12-08 20:18
+
+**Claude:** The cover was coming home from the calendar, overshooting its parking spot by a hair, and backing in. It now parks first time.
+
+Bug Marcos reported, 8 Dec: "when we go back the cover jerks and overshoots itself and then goes into place. Bug."
+
+- The cause: during the pull, the frame's scroll snap scrolled the page about 12 px back toward the cover's top. When the calendar closed, the snap came back on and took those 12 px back at once: the overshoot and the settle.
+- Now the snap is off whenever the page is off its rest (a pull at either edge, the calendar open), and back on at rest. The scroll stays put the whole way, and the cover lands once, in place.
+- Not to do: move a page with a transform inside a snapping frame without turning the snap off.
+- Shipped in one push with 2.9.2, 2.9.3 and 2.9.5. ([#470](https://github.com/onexmac/ad/pull/470))
 
 ## 2.8.9 · 2026-12-08 19:46
 

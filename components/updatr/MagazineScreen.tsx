@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { AnimatePresence, LayoutGroup, animate, motion, useScroll, useSpring, useTransform } from "motion/react";
+import { AnimatePresence, LayoutGroup, animate, motion, useMotionValue, useScroll, useSpring, useTransform } from "motion/react";
 import { springs } from "@/lib/histok/springs";
 import { haptic } from "@/lib/histok/haptic";
 import { kindLabel, kindOrder, type Franchise, type Item, type Kind } from "@/data/updatr/types";
@@ -17,6 +17,13 @@ import { useOpener } from "./useOpener";
 import { useEdgeSquish } from "./useEdgeSquish";
 import { COMMIT as PULL_COMMIT, PullReadout, ReloadScreen, useBottomPull, useEdgePull } from "./Reload";
 import { coverOut } from "@/lib/updatr/coverOut";
+
+/** How much of the cover the pull fades by its commit; the calendar's sheet takes it the rest of the way. */
+const PULL_FADE = 0.3;
+/** How far the page goes down as the calendar drops, as a share of the screen (the sheet travels all of it). */
+const COVER_DROP = 0.4;
+/** The top pull's give: a 300 px asymptote, 85% of the finger at first (the bottom's is 160 and 60%). */
+const TOP_GIVE = { max: 300, gain: 0.85 };
 import { ItemLike } from "./ItemLike";
 import { PressLike } from "./PressLike";
 import { Poster, demoNext, moreNext, orderNext } from "./NextUp";
@@ -41,7 +48,7 @@ import { Arrow } from "./Arrow";
 import { GROW_SPRING, Grow } from "./Grow";
 import { Page, snapOff, usePageProgress, useSnapPages } from "./Pages";
 import { Frame, FrameScope, useFrame } from "./Frame";
-import { contentY, lockScroll, scrollTarget, scrollToY, scrollTop, viewRect } from "@/lib/updatr/scroller";
+import { contentY, frameRef, lockScroll, scrollTarget, scrollToY, scrollTop, viewRect } from "@/lib/updatr/scroller";
 import { SyncBlock } from "./SyncBlock";
 import { useSyncLifecycle } from "@/lib/updatr/sync";
 
@@ -485,34 +492,89 @@ export function MagazineScreen({
   const topPull = useEdgePull({
     edge: "top",
     enabled: free,
+    // Lighter than the bottom's (Marcos, 8 Dec: "Still too much friction"):
+    // most of the finger at first, still short of a plain scroll.
+    give: TOP_GIVE,
     onCommit: () => {
       calendarOn.current = true;
+      dropFrom.set(topPull.lift.get());
+      fadeFrom.set(coverOut.get());
       setCalendar(true);
     },
   });
-  // The cover's clip glitches out in rows, top to bottom, with the pull down
-  // to the calendar (coverOut, Judge's useGlitchDown), is gone while the
-  // calendar is open, and comes back the same way, bottom up, as it closes.
+  // Where the page was when the pull let go: it goes on down from there.
+  const dropFrom = useMotionValue(0);
+  // How far the cover had faded then: the sheet goes on from there.
+  const fadeFrom = useMotionValue(0);
+  // The cover's picture fades out with the pull down and the calendar's
+  // sheet dropping, as one motion, and back in as the sheet leaves, up or by
+  // a swipe (coverOut, hyperion's CoverFade; Marcos, 8 Dec: "Let's remove the
+  // glitch effect on the cover, just be careful not to instant remove the
+  // cover, fade it out, going up, down or coming back"). The pull fades it a
+  // little (PULL_FADE by the commit), so letting go short brings it back.
+  const calShown = useMotionValue(0);
   useEffect(
     () =>
       topPull.raw.on("change", (r) => {
         if (calendarOn.current) return;
         coverOut.stop();
-        coverOut.set(Math.min(1, r / PULL_COMMIT));
+        coverOut.set(Math.min(1, Math.max(0, r) / PULL_COMMIT) * PULL_FADE);
       }),
     [topPull.raw],
   );
+  useEffect(
+    () =>
+      calShown.on("change", (e) => {
+        if (!calendarOn.current) return;
+        coverOut.stop();
+        // Coming in from where the pull left it; going back, all the way to whole.
+        coverOut.set(fadeFrom.get() * (1 - e) + e);
+        // Landed: the way back ends at rest, the page in place and the cover whole.
+        if (e > 0.999) {
+          dropFrom.set(0);
+          fadeFrom.set(0);
+        }
+      }),
+    [calShown],
+  );
   useEffect(() => {
     calendarOn.current = calendar;
-    if (calendar) void animate(coverOut, 1, { duration: 0.2, ease: "linear" });
-    else if (coverOut.get() > 0) void animate(coverOut, 0, { duration: 0.7, ease: [0.4, 0, 0.2, 1] });
-  }, [calendar]);
-  const pageY = useTransform(() => topPull.lift.get() - pull.lift.get());
+    if (calendar) return;
+    // The sheet is up and away; whatever fade is left goes with it.
+    calShown.set(0);
+    if (coverOut.get() > 0) void animate(coverOut, 0, { duration: 0.25, ease: [0.4, 0, 0.2, 1] });
+  }, [calendar, calShown]);
+  // Nothing goes back up (Marcos, 8 Dec: "it should all come down (slower
+  // than a standard scroll down, but down, don't hold anything up)"): past the
+  // commit the pull doesn't spring back, the whole page, cover, title and
+  // mark, goes on down from where the finger left it as the calendar drops,
+  // COVER_DROP of the screen while the sheet travels all of it, and comes back
+  // up with the sheet as it leaves.
+  const pageY = useTransform(() => {
+    const e = calShown.get();
+    const lift = topPull.lift.get() - pull.lift.get();
+    if (!calendarOn.current) return lift;
+    const vh = typeof window === "undefined" ? 800 : window.innerHeight;
+    return dropFrom.get() * (1 - e) + e * COVER_DROP * vh;
+  });
   useEffect(() => {
     if (!fetching && !calendar) return;
     return lockScroll();
   }, [fetching, calendar]);
-
+  // While the page is off its rest (a pull at either edge, the calendar), the
+  // frame mustn't snap: it would scroll the page back toward the cover by
+  // part of what it moved, the title's shrink and the mark's peek, which read
+  // the scroll, would jump with it, and the snap back on the way home was the
+  // cover overshooting its place (Marcos, 8 Dec: "when we go back the cover
+  // jerks and overshoots itself and then goes into place"). Back on at rest.
+  useEffect(() => {
+    const set = (v: number) => {
+      const f = frameRef.current;
+      if (f) f.style.scrollSnapType = Math.abs(v) > 0.25 || calendarOn.current ? "none" : "";
+    };
+    set(pageY.get());
+    return pageY.on("change", set);
+  }, [pageY, calendar]);
   const worlds = new Set(items.filter((i) => !i.mock).map((i) => i.franchise)).size;
   const archive = filter === "all" ? issue.all : issue.all.filter((i) => i.kind === filter);
   const counts = useMemo(() => {
@@ -1604,7 +1666,13 @@ export function MagazineScreen({
             has={(n) => weeks.has(n)}
             count={(n) => weeks.get(n)?.items.length ?? null}
             onPick={(n) => setFetchTarget({ kind: "issue", week: n })}
-            onClose={() => setCalendar(false)}
+            onClose={() => {
+              // Back at rest from here on, whatever happens to the sheet.
+              dropFrom.set(0);
+              fadeFrom.set(0);
+              setCalendar(false);
+            }}
+            shown={calShown}
           />
         ) : null}
 

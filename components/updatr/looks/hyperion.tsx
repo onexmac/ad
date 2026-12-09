@@ -19,7 +19,7 @@ import { likelihood, recordForward } from "@/lib/updatr/taste";
 import { glanceSeconds, useStay } from "@/lib/updatr/telemetry";
 import { FlapText } from "@/components/noticss/b/Flap";
 import { HoldImage } from "../HoldImage";
-import { Disliked, FlapWords, JudgeKeys, useGlitch, useGlitchDown, useGroundOut, useJudge } from "../Judge";
+import { Disliked, FlapWords, JudgeKeys, useGlitch, useGroundOut, useJudge } from "../Judge";
 import { useHoldToUpdate } from "../Updating";
 import { coverOut } from "@/lib/updatr/coverOut";
 import { FILL, LOCK, PaperStill, Papers, Pic, Piece, paceOf, usePiece, usePosterWhen, useUpr, whenLabel, type Ctx, type Pace, type Spec } from "./kit";
@@ -163,14 +163,17 @@ function Mast() {
  * it, not only preloading it: iOS fetches a clip's frames only once it plays.
  */
 /**
- * The cover's picture, glitched out in rows from the top as the page is pulled
- * down to the calendar of past editions (coverOut; Judge.tsx, useGlitchDown).
- * A clip on the picture's own box, never a copy over it.
+ * The cover's picture, faded out as the page is pulled down to the calendar
+ * of past editions and in as it comes back, on the same motion (coverOut,
+ * driven in MagazineScreen.tsx). Never taken away at once (Marcos, 8 Dec:
+ * "Let's remove the glitch effect on the cover, just be careful not to
+ * instant remove the cover, fade it out, going up, down or coming back").
+ * The picture's own box, never a copy over it.
  */
-function CoverGlitch({ children }: { children: ReactNode }) {
-  const glitch = useGlitchDown(coverOut);
+function CoverFade({ children }: { children: ReactNode }) {
+  const opacity = useTransform(coverOut, (v) => 1 - Math.min(1, Math.max(0, v)));
   return (
-    <motion.div className="absolute inset-0" style={glitch}>
+    <motion.div className="absolute inset-0" style={{ opacity }}>
       {children}
     </motion.div>
   );
@@ -1440,17 +1443,17 @@ export function hyperionPages(ctx: Ctx): Spec[] {
           {/* A picture's shade is part of its piece: it comes and goes with it, never ahead of it on a ground that has bled in. */}
           {clip ? (
             <Piece className="absolute inset-0">
-              <CoverGlitch>
+              <CoverFade>
                 <CoverClip clip={clip} />
                 <span className="hy-shade hy-shade-cover" />
-              </CoverGlitch>
+              </CoverFade>
             </Piece>
           ) : c ? (
             <Piece className="absolute inset-0">
-              <CoverGlitch>
+              <CoverFade>
                 <Pic ctx={ctx} item={c} k={k} />
                 <span className="hy-shade hy-shade-cover" style={{ opacity: ctx.away(k) ? 0 : 1 }} />
-              </CoverGlitch>
+              </CoverFade>
             </Piece>
           ) : null}
           <div className="hy-over" style={{ opacity: c && ctx.away(k) ? 0 : 1 }}>
@@ -1737,7 +1740,7 @@ export function hyperionPages(ctx: Ctx): Spec[] {
   }
 
   // Film & TV: the week's film and TV trailers, where the dates were (Marcos,
-  // 9 Dec: "Can we remove the dates section and have a trailers section
+  // 8 Dec: "Can we remove the dates section and have a trailers section
   // (movies and tv shows)"), as the games' playlists are: up to five a page,
   // shared evenly. The dates stay on the Watching posters.
   const films = issue.screen;
