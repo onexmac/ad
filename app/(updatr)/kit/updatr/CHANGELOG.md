@@ -46,7 +46,7 @@ The bugs Marcos reported come first in the version that fixed them: his words, t
 
 Still open: 2.5.9's clock waits for its GitHub token in the Vercel project (`UPDATR_GITHUB_TOKEN`); until then the editions come when GitHub's schedule sends them, late or not at all (8 Dec: the 1 pm and 7 pm runs never started).
 
-## 3.2.7 · 2026-12-09 16:56
+## 3.2.7 · 2026-12-09 17:08
 
 **Claude:** Found three stories sneaking back in wearing a different headline. They've been shown the door, and their cousins too.
 
@@ -59,7 +59,7 @@ Marcos, 9 Dec: "Is s2 dismissing repeated stories? Remember the hard rule of no 
 - Don't: judge a repeat by its headline's words alone, or count platforms or this year as a subject or a fact.
 - Shipped with s2 Engine 0.3.7.
 
-## 3.2.5 · 2026-12-09 16:23
+## 3.2.5 · 2026-12-09 17:08
 
 **Claude:** Every story now carries twenty secret labels, and the magazine quietly takes notes on which ones you skip. It will never tell. It is very discreet.
 
