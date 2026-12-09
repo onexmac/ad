@@ -13,6 +13,26 @@ Versions: +0.0.1 a small change, +0.0.2 or +0.0.3 a bigger one, +0.0.5 a big one
 
 Open: none. (181 in Marcos's printed photo still doesn't read from the photo, but since 0.4.1 its row shows which seal it is and asks for a retake.)
 
+## 0.5.7 · 2026-12-09 12:11
+
+**Claude:** A passed card now starts over by itself. Same seals, back to Conecta, for as many demo laps as you like.
+
+Asked by Marcos, 9 Dec: "Repite una el proceso una vez que se termine" (the same card starts over).
+
+- When a card passes the check, its key turns volt with Adelante's mark, as before. About two and a half seconds later the same card goes back to Conecta.
+- Its seals come back unlocked and unchecked, the check key goes quiet, and three orders unfold above the list. Any order slid away on the last lap is back.
+- It's the same card changing in place: no new card, no new photo. ([#PR](PRLINK))
+
+## 0.5.5 · 2026-12-09 12:11
+
+**Claude:** Sliding an order away no longer pulls a new one in behind it. The card shows one fewer.
+
+Asked by Marcos, 9 Dec: "Cuando le hago slide to dismiss no agregues otro pedido, queda en -1"
+
+- An order slid off the card leaves and the gap closes. No other order takes its place: three become two, then one.
+- The last order stays. The seals need somewhere to go.
+- It holds after a reload: a card shows three orders, minus the ones slid away. ([#PR](PRLINK))
+
 ## 0.5.4 · 2026-12-09 10:08
 
 **Claude:** Sellos 007 was a fossil from before Conecta, still dressed in the old screen. Cards that old now leave on their own.
