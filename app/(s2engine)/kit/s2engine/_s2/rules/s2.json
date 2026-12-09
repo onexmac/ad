@@ -68,10 +68,10 @@
     "character": "(?i)\\bnew (playable )?(agent|character|descendant|operator|hero|specialist|fighter)s?\\b|\\bS-Rank\\b|\\bplayable characters?\\b|\\bcharacter (reveal|trailer|teaser|demo)\\b|\\bagents?\\b.*\\b(revealed|joins|arrives)|\\b(joins|arrives in)\\b"
   },
   "screen": {
-    "about": "Film and TV trailers (Marcos, 7 Dec: 'I would be happy to see a trailer of a movie I like in there'), from the studios' and streamers' own YouTube channels, shown with the week's trailers. A trailer is taken when it names one in `watching` or one the reader liked or follows in the app, or when it is big (`bar` views) and its title or description matches `like`; never one they turned down. perWeek: the most a week shows; perRun: the most a run adds.",
-    "perWeek": 3,
-    "perRun": 2,
-    "bar": 250000,
+    "about": "Film and TV trailers (Marcos, 7 Dec: 'I would be happy to see a trailer of a movie I like in there'), from the studios' and streamers' own YouTube channels, on pages of their own (Marcos, 9 Dec: 'remove the dates section and have a trailers section (movies and tv shows)'). A trailer is taken when it names one in `watching` or one the reader liked or follows in the app, or when it is big (`bar` views) and its title or description matches `like`; never one they turned down. perWeek: the most a week shows; perRun: the most a run adds.",
+    "perWeek": 10,
+    "perRun": 5,
+    "bar": 100000,
     "like": "(?i)\\banime\\b|sci-?fi|science fiction|\\bspace\\b|\\balien|\\bfuture\\b|dystopi|cyberpunk|\\brobot|\\bsuperhero|\\bmarvel\\b|\\bdc\\b|spider-?man|batman|\\bvideo ?game|based on the (hit |best-selling |acclaimed )?(video )?game|\\baction\\b|\\bthriller\\b|\\bmonster|\\bkaiju\\b",
     "watching": [],
     "channels": [
@@ -86,7 +86,10 @@
       { "id": "UCWOA1ZGywLbqmigxE4Qlvuw", "name": "Netflix", "franchise": "film" },
       { "id": "UCQJWtTnAHhEG5w4uN0udnUQ", "name": "Prime Video", "franchise": "film" },
       { "id": "UCVTQuK2CaWaTgSsoNkn5AiQ", "name": "HBO", "franchise": "tv" },
-      { "id": "UC6pGDc4bFGD1_36IKv3FnYg", "name": "Crunchyroll", "franchise": "tv", "tags": ["anime"] }
+      { "id": "UC6pGDc4bFGD1_36IKv3FnYg", "name": "Crunchyroll", "franchise": "tv", "tags": ["anime"] },
+      { "id": "UC1Myj674wRVXB9I4c6Hm5zA", "name": "Apple TV", "franchise": "tv" },
+      { "id": "UCx-KWLTKlB83hDI6UKECtJQ", "name": "HBO Max", "franchise": "tv" },
+      { "id": "UCi8e0iOVk1fEOogdfu4YgfA", "name": "Rotten Tomatoes Trailers", "franchise": "film" }
     ],
     "series": "(?i)\\bseason \\d|\\bseries\\b|\\bepisode|\\bpart \\d of\\b|\\blimited series\\b|\\bshow\\b",
     "movie": "(?i)\\bmovie\\b|\\bfilm\\b|in theaters|in cinemas|only in theat"

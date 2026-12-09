@@ -5,8 +5,8 @@ import { animate, motion, useInView, useMotionTemplate, useMotionValue, useReduc
 import { springs } from "@/lib/histok/springs";
 import { haptic } from "@/lib/histok/haptic";
 import { kindLabel, type Cover, type Franchise, type Item, type NextUp, type Video } from "@/data/updatr/types";
-import { MONTHS, countdown, daysFrom, dot, pad, spell } from "@/lib/updatr/format";
-import { isReel, stillOf } from "@/lib/updatr/issue";
+import { daysFrom, dot, pad, spell } from "@/lib/updatr/format";
+import { isReel } from "@/lib/updatr/issue";
 import { Arrow } from "../Arrow";
 import { TurnMark } from "../TurnMark";
 import { usePageProgress } from "../Pages";
@@ -106,18 +106,6 @@ import { FILL, LOCK, PaperStill, Papers, Pic, Piece, paceOf, usePiece, usePoster
  */
 
 /* ---------- marks ---------- */
-
-/** Brackets in a picture's corners; they leave with the picture. */
-function Brackets({ gone = false }: { gone?: boolean }) {
-  return (
-    <span aria-hidden className="hy-brackets" style={{ opacity: gone ? 0 : 1 }}>
-      <i />
-      <i />
-      <i />
-      <i />
-    </span>
-  );
-}
 
 /**
  * The wordmark, as wide as the page between its margins. A face's width is
@@ -466,7 +454,9 @@ function Fill({ className = "", children }: { className?: string; children: Reac
 }
 
 /** What an entry is: its game's code and its kind. */
-const whatOf = (ctx: Ctx, item: Item) => `${ctx.byId[item.franchise]?.code ?? ""} — ${kindLabel[item.kind]}`;
+/** A story's franchise and kind; a film's or show's trailer only which it is (not "TV — TV"): its channel is on the status line. */
+const whatOf = (ctx: Ctx, item: Item) =>
+  item.reel && (item.franchise === "film" || item.franchise === "tv") ? (item.kind === "tv" ? "Series" : "Film") : `${ctx.byId[item.franchise]?.code ?? ""} — ${kindLabel[item.kind]}`;
 /** When it is for; an entry with no date says only what it is. */
 const whenOf = (item: Item) => (item.date || (item.when && item.status !== "out") ? whenLabel(item) : "");
 
@@ -1063,14 +1053,14 @@ function PlatesPage({
  * on screen, the paper the reader likely brings forward next (likeliest;
  * useRolls). Two players at most for a page: a phone keeps a few.
  */
-function TrailersPage({ ctx, items, folio, rail, boot = false }: { ctx: Ctx; items: Item[]; folio: string; rail: string; boot?: boolean }) {
+function TrailersPage({ ctx, items, folio, rail, boot = false, label = "Trailers" }: { ctx: Ctx; items: Item[]; folio: string; rail: string; boot?: boolean; label?: string }) {
   const { page, root, seen, here, open, setOpen } = useOpen();
   const { rollOf, choose } = useRolls(items, page, root, here, boot);
   const now = items[open] ?? items[0];
   return (
     <div ref={page} className="hy-page">
       <div className="hy-head">
-        <Rail n={folio} label="Trailers" right={rail} />
+        <Rail n={folio} label={label} right={rail} />
         <Status text={seen ? genreOf(ctx, now) : ""}>
           <Piece as="span" className="max-w-[55%] shrink-0 truncate text-ink-soft">
             <FlapText text={seen ? (now.video?.by ?? "") : ""} flaps={CAPS} />
@@ -1081,7 +1071,7 @@ function TrailersPage({ ctx, items, folio, rail, boot = false }: { ctx: Ctx; ite
         <ItemPapers
           ctx={ctx}
           items={items}
-          label="Trailers"
+          label={label}
           keyOf={(item) => `h-trailer-${item.id}`}
           watch
           here={here}
@@ -1361,23 +1351,7 @@ export function HyIndex({ ctx, folio, picked, shown }: { ctx: Ctx; folio: string
   );
 }
 
-/* ---------- dates ---------- */
-
-/** A dial: twelve ticks, a cross, and a hand at the share of thirty days still to go. */
-function Dial({ days }: { days: number }) {
-  const turn = (Math.min(30, Math.max(0, days)) / 30) * 360;
-  return (
-    <svg viewBox="0 0 100 100" width="96" height="96" aria-hidden focusable="false" fill="none" stroke="currentColor" strokeWidth="1" className="shrink-0 text-ink-soft">
-      <circle cx="50" cy="50" r="46" />
-      <circle cx="50" cy="50" r="30" strokeDasharray="1 4" />
-      {Array.from({ length: 12 }, (_, i) => (
-        <path key={i} d="M50 4V10" transform={`rotate(${i * 30} 50 50)`} />
-      ))}
-      <path d="M50 38V62M38 50H62" />
-      <path d="M50 50V8" transform={`rotate(${-turn} 50 50)`} stroke="var(--ink)" strokeWidth="1.5" />
-    </svg>
-  );
-}
+/* ---------- the next date (the index's status line) ---------- */
 
 type Lead = { days: number; title: string; what: string; date: string; est: boolean; item?: Item; href?: string };
 
@@ -1397,142 +1371,14 @@ function leadOf(ctx: Ctx): Lead | null {
   };
 }
 
-/** The next date: its count in numerals as large as the block gives them (the page's one red thing), beside its picture when it has one of its own, its dial when not. The block is a piece of the page, and so is its picture. */
-function Countdown({ ctx, lead, art }: { ctx: Ctx; lead: Lead; art: boolean }) {
-  const item = lead.item;
-  const k = item ? `h-next-${item.id}` : "";
-  const count = <span className={`hy-caps hy-count block text-accent ${lead.days > 99 ? "hy-count-long" : ""}`}>{pad(lead.days)}</span>;
-  const words = (
-    <>
-      <span className="hy-kick hy-kick-rule mt-3 text-ink-soft">
-        <span className="shrink-0">Days until{lead.est ? " · est." : ""}</span>
-        <span className="hy-line" />
-      </span>
-      <span className={`hy-caps hy-t5 mt-2 ${CLAMP[4]}`}>{lead.title}</span>
-      <Kick what={lead.what} when={lead.date} wrap={art} arrow={lead.href ? "out" : "downRight"} className="mt-2 text-ink-soft" />
-    </>
-  );
-  // With a picture of its own the count and its words stand beside it; without, the dial stands beside the count and the words run the page's width.
-  const body =
-    item && art ? (
-      words
-    ) : (
-      <>
-        <span className="flex items-start justify-between gap-3">
-          {count}
-          <Dial days={lead.days} />
-        </span>
-        {words}
-      </>
-    );
-  if (item && art) {
-    return (
-      <div className="grid grid-cols-[minmax(0,1fr)_42%] gap-3">
-        <Piece className="min-w-0">
-          <motion.button
-            type="button"
-            whileTap={{ scale: 0.98 }}
-            transition={springs.popping}
-            onClick={() => {
-              haptic.select();
-              ctx.open(item, k, { variant: "b" });
-            }}
-            className="block w-full pl-5 text-left"
-          >
-            {count}
-            {body}
-          </motion.button>
-        </Piece>
-        <Piece className="relative min-h-50">
-          <Pic ctx={ctx} item={item} k={k} variant="b" />
-          <Brackets gone={ctx.away(k)} />
-        </Piece>
-      </div>
-    );
-  }
-  if (item) {
-    return (
-      <Piece>
-        <motion.button
-          type="button"
-          whileTap={{ scale: 0.98 }}
-          transition={springs.popping}
-          onClick={() => {
-            haptic.select();
-            ctx.open(item, undefined, { variant: "b" });
-          }}
-          className="block w-full px-5 text-left"
-        >
-          {body}
-        </motion.button>
-      </Piece>
-    );
-  }
-  return (
-    <Piece>
-      <a href={lead.href} target="_blank" rel="noreferrer" className="block px-5">
-        {body}
-      </a>
-    </Piece>
-  );
-}
-
-/**
- * Dates as rows that share the page: the day in numerals in the list's first
- * column, then what it is, how long is left, and its picture when it has one
- * of its own. `roomy`: few rows, so each stands taller and takes a larger title.
- */
-function DateRows({ ctx, items, roomy = false, art }: { ctx: Ctx; items: Item[]; roomy?: boolean; art: (item: Item) => boolean }) {
-  return (
-    <ol className="flex min-h-0 flex-1 flex-col border-t border-rule-soft">
-      {items.map((item) => {
-        const [, m, d] = item.when!.split("-");
-        const pic = art(item);
-        const k = `h-date-${item.id}`;
-        return (
-          <li key={item.id} className={`flex min-h-12 flex-1 border-b border-rule-soft ${roomy ? "max-h-40" : "max-h-24"}`}>
-            {/* The lines stay; a row's words are a piece, and its picture another. */}
-            <Piece className="flex min-w-0 flex-1">
-              <motion.button
-                type="button"
-                whileTap={{ scale: 0.98, x: 4 }}
-                transition={springs.snappy}
-                onClick={() => {
-                  haptic.select();
-                  ctx.open(item, pic ? k : undefined, { variant: "b" });
-                }}
-                className={`hy-row ${pic ? "pr-3" : "pr-5"}`}
-              >
-                <span>
-                  <span className={`hy-caps block ${roomy ? "hy-t7" : "hy-t6"}`}>{d}</span>
-                  <span className="hy-note block">{MONTHS[Number(m) - 1]}</span>
-                </span>
-                <span className="min-w-0">
-                  <Kick what={whatOf(ctx, item)} when={countdown(item.when!)} className="text-ink-soft" />
-                  <span className={`hy-caps mt-1 ${roomy ? "hy-t5" : "hy-t4"} ${CLAMP[3]}`}>{item.title}</span>
-                </span>
-              </motion.button>
-            </Piece>
-            {pic ? (
-              <Piece className="hy-date-pic">
-                <Pic ctx={ctx} item={item} k={k} variant="b" />
-              </Piece>
-            ) : null}
-          </li>
-        );
-      })}
-    </ol>
-  );
-}
-
 /* ---------- the pages ---------- */
 
 export function hyperionPages(ctx: Ctx): Spec[] {
   const { issue, byId, issueNo } = ctx;
   const front: Spec[] = [];
   const latest: Spec[] = [];
-  const dates: Spec[] = [];
-  // The feature, which closes the issue (above: after the dates, before the back matter).
+  const screen: Spec[] = [];
+  // The feature, which closes the issue (above: after Film & TV, before the back matter).
   const end: Spec[] = [];
 
   // 01 The cover, which is the first page (Marcos, 7 Dec: "Cover ought to be
@@ -1625,10 +1471,6 @@ export function hyperionPages(ctx: Ctx): Spec[] {
       ),
     });
   });
-
-  // The next date to watch.
-  const next = issue.next;
-  const lead = leadOf(ctx);
 
   // The feature: its picture down to two blocks that abut, its title on the
   // accent beside the arrow. The blocks open it; a video's key stands on them.
@@ -1854,70 +1696,23 @@ export function hyperionPages(ctx: Ctx): Spec[] {
     });
   }
 
-  // Dates: the next one in numerals, then what is coming, as rows. What is
-  // still ahead comes first, soonest on top; what is already live follows.
-  const rest = issue.coming.filter((i) => i.id !== next?.id);
-  const coming = [...rest.filter((i) => daysFrom(i.when!) > 0), ...rest.filter((i) => daysFrom(i.when!) <= 0)];
-  // Under the count there is room for four rows, or five when that is all of them (no page for one row);
-  // the rest go to the calendar, two pages at most (three in the full edition), shared evenly so neither is left half empty.
-  const firstRows = coming.slice(0, lead ? (coming.length === 5 ? 5 : 4) : 6);
-  const after = coming.slice(firstRows.length, firstRows.length + (issue.full ? 21 : 14));
-  const calendar = after.length ? chunk(after, Math.ceil(after.length / Math.ceil(after.length / 7))) : [];
-
-  // A date shows its picture only when no page has shown it: the issue never
-  // shows a picture twice (lib/updatr/issue.ts).
-  const placed = [issue.cover, issue.feature, ...(issue.dossier?.items ?? []), ...issue.wardrobe, ...week].filter(Boolean) as Item[];
-  const shown = new Set<string>([...placed.map((i) => i.image), ...[...reels, ...shorts].flatMap((i) => [stillOf(i), i.image]), ...ctx.posters.map((n) => n.image)].filter(Boolean) as string[]);
-  const own = new Set<string>();
-  for (const item of [...(next ? [next] : []), ...firstRows, ...calendar.flat()]) {
-    if (!item.image || item.mock || shown.has(item.image)) continue;
-    shown.add(item.image);
-    own.add(item.id);
-  }
-  const art = (item: Item) => own.has(item.id);
-
-  if (lead || coming.length) {
-    dates.push({
-      id: "countdown",
-      name: "Dates",
-      tab: "dates",
-      tone: "alt",
-      entry: { label: "Dates", title: lead ? `Next: ${lead.title}` : `${spell(coming.length)} dates ahead` },
-      render: (folio) => (
-        <div className="hy-page">
-          <div className="hy-head">
-            <Rail n={folio} label="Dates" right={`${pad(issue.coming.length)} on file`} />
-          </div>
-          {lead ? <Countdown ctx={ctx} lead={lead} art={!!lead.item && art(lead.item)} /> : null}
-          {firstRows.length ? (
-            <div className={`flex min-h-0 flex-1 flex-col ${lead ? "mt-4" : ""}`}>
-              <DateRows ctx={ctx} items={firstRows} roomy={!lead && firstRows.length <= 4} art={art} />
-            </div>
-          ) : null}
-        </div>
-      ),
+  // Film & TV: the week's film and TV trailers, where the dates were (Marcos,
+  // 9 Dec: "Can we remove the dates section and have a trailers section
+  // (movies and tv shows)"), as the games' playlists are: up to five a page,
+  // shared evenly. The dates stay on the Watching posters.
+  const films = issue.screen;
+  const reelsOfFilm = films.length ? chunk(films, Math.ceil(films.length / Math.ceil(films.length / 5))) : [];
+  reelsOfFilm.forEach((group, pi) => {
+    screen.push({
+      id: pi === 0 ? "screen" : `screen-${pi + 1}`,
+      name: "Film & TV",
+      tab: "screen",
+      entry: pi === 0 ? { label: "Film & TV", title: `${spell(films.length)} trailers` } : undefined,
+      render: (folio) => <TrailersPage ctx={ctx} items={group} folio={folio} label="Film & TV" rail={pager(pi, reelsOfFilm.length, `${pad(films.length)} to watch`)} />,
     });
-    calendar.forEach((group, pi) => {
-      dates.push({
-        id: pi === 0 ? "calendar" : `calendar-${pi + 1}`,
-        name: "Calendar",
-        tab: "dates",
-        tone: "alt",
-        render: (folio) => (
-          <div className="hy-page">
-            <div className="hy-head">
-              <Rail n={folio} label="Calendar" right={pager(pi, calendar.length, `${pad(coming.length)} dates`)} />
-            </div>
-            <div className="flex min-h-0 flex-1 flex-col">
-              <DateRows ctx={ctx} items={group} roomy={group.length <= 4} art={art} />
-            </div>
-          </div>
-        ),
-      });
-    });
-  }
+  });
 
-  // The bar's Latest and Dates tabs land on the first page of each run.
+  // The bar's Latest tab lands on the first page of its run.
   if (latest.length && !latest.some((p) => p.id === "latest")) latest[0].id = "latest";
-  return [...front, ...latest, ...dates, ...end];
+  return [...front, ...latest, ...screen, ...end];
 }
