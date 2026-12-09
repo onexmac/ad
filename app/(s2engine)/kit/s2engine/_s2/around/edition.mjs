@@ -276,12 +276,19 @@ async function nextUp(fresh, old, entries) {
   return list;
 }
 
-/** New entries over old ones by id (a photo already found is kept), newest first. */
-function merge(old, fresh, cap = Infinity) {
+/**
+ * New entries over old ones by id (a photo already found is kept), newest
+ * first, `cap` at most. What is out of the issue (`aside`: rotated out,
+ * away) is kept beside it and never counts: counted, a refresh's eight new
+ * stories pushed eight live ones off the end (9 Dec: 8 out, 8 in, 19 left of 25).
+ */
+function merge(old, fresh, cap = Infinity, aside = (e) => !!e.away) {
   const prev = new Map(old.map((e) => [e.id, e]));
   const ids = new Set(fresh.map((e) => e.id));
   const merged = fresh.map((e) => ({ ...e, image: e.image ?? prev.get(e.id)?.image ?? null, video: e.video ?? prev.get(e.id)?.video ?? null }));
-  return [...merged, ...old.filter((e) => !ids.has(e.id))].slice(0, cap);
+  const all = [...merged, ...old.filter((e) => !ids.has(e.id))];
+  let n = 0;
+  return all.filter((e) => aside(e) || n++ < cap);
 }
 
 /**
@@ -453,7 +460,8 @@ async function main() {
   // Random's, from any top source on the reader's topics (lib/updatr/mix.ts);
   // and, counted apart, the channels' trailers.
   const pool = current?.suggestions ?? [];
-  const stories = mark(withPages(merge(pool.filter((e) => !isReel(e) && !isMagz(e) && !e.random), withOld(clean.suggestions).map(store), most.pool).filter((e) => !itemIds.has(e.id))));
+  const aside = (e) => !!e.away || rotated.has(e.id);
+  const stories = mark(withPages(merge(pool.filter((e) => !isReel(e) && !isMagz(e) && !e.random), withOld(clean.suggestions).map(store), most.pool, aside).filter((e) => !itemIds.has(e.id))));
   const storyIds = new Set(stories.map((e) => e.id));
   const randoms = mark(
     withPages(
@@ -461,6 +469,7 @@ async function main() {
         pool.filter((e) => e.random && !isMagz(e)),
         withOld(clean.random).map(store),
         most.random,
+        aside,
       ).filter((e) => !itemIds.has(e.id) && !storyIds.has(e.id)),
     ),
   );

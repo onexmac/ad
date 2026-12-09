@@ -29,6 +29,12 @@ None yet.
 
 Open: none.
 
+## 0.3.0 · 2026-12-09 13:08
+
+**Claude:** The copy of the edition now keeps what a refresh sets aside off the books.
+
+- The read-only copy of `edition.mjs` now has the merge that keeps rotated-out stories beside the list instead of against its cap. Shipped with Updatr 3.1.8. ([#499](https://github.com/onexmac/ad/pull/499))
+
 ## 0.2.9 · 2026-12-09 12:58
 
 **Claude:** The copy of the rules now replaces what a refresh takes out, one for one.
