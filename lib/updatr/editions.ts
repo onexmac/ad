@@ -31,7 +31,12 @@ export type Edition = {
 };
 
 /** What the live issue shows: not what the refresh rotated out. */
-const live = (list: Item[] | undefined) => (list ?? []).filter((i) => !i.away);
+/**
+ * No photo, no place (Marcos, 9 Dec: "S2 cannot feed articles without photos
+ * onto the edition"): the run checks every picture (scripts/updatr/photocheck.mjs);
+ * an entry that still came without one, from a week written before, is not shown.
+ */
+const live = (list: Item[] | undefined) => (list ?? []).filter((i) => !i.away && (!!i.image || !!i.mock));
 
 /**
  * A day's issue is that day's news (Marcos, 9 Dec: "Each daily edition
