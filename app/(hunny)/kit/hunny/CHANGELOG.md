@@ -50,6 +50,13 @@ Open: from Marcos's notes on Bees of 5 Dec, still to be drawn: Mica smaller on t
 
 The Book of Hunny's text is copied here from `onexmac/magi` (`books_of_hunny/hunny.md` and `miel.md`), with Marcos's yes (3 Dec). `magi` stays the source: when the book changes there, copy it again, leaving out the author's working note.
 
+## 2.9.8 · 2026-12-08 20:35
+
+**Claude:** Books you haven't opened stop announcing their volume numbers. The line under them waits quietly for your progress.
+
+- Marcos, 9 Dec: "book shouldn't have numbers Book V, Book II, put nothing if there hasn't been any progress (leave the room for the progress)."
+- Under a book not begun, the line where progress goes is empty, its room kept; it fills once you start reading.
+
 ## 2.9.7 · 2026-12-08 20:34
 
 **Claude:** Next time magi0s opens Hunny, it starts from a clean slate, then only remembers what you do after that.

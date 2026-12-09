@@ -91,7 +91,7 @@ const T = {
     noHighs: "Nothing highlighted yet. Hold a word and drag, then choose Highlight.", update: "A new Hunny is out: load it", end: "The End",
     back: "Back to the library",
     highlight: "Highlight", quote: "Quote", copy: "Copy", remove: "Remove", copied: "Copied", marked: "Bookmarked", unmarked: "Bookmark removed",
-    wide: "Wide", square: "Square", shareBtn: "Share", save: "Save", hold: "Or hold the picture to keep it.", left: "min left", end2: "Read", vol: "Book",
+    wide: "Wide", square: "Square", shareBtn: "Share", save: "Save", hold: "Or hold the picture to keep it.", left: "min left", end2: "Read",
     themes: { paper: "Paper", hunny: "Hunny", wood: "Wood", night: "Night" }, pagesN: (n: number) => `${n} pages`, toList: "Show the books as a list", toGrid: "Show the books' covers",
     pages: "Chapter", start: "Start", lay: "Bound after it", tapMap: "Pinch or double-tap to look closer",
     langs: { en: "English", es: "Spanish" }, markKey: "Bookmark", popHigh: "Popular highlight",
@@ -112,7 +112,7 @@ const T = {
     noHighs: "Todavía no hay nada subrayado. Mantené el dedo en una palabra y arrastrá, después elegí Subrayar.", update: "Hay un Hunny nuevo: cargalo", end: "Fin",
     back: "Volver a la biblioteca",
     highlight: "Subrayar", quote: "Citar", copy: "Copiar", remove: "Quitar", copied: "Copiado", marked: "Marcado", unmarked: "Marcador quitado",
-    wide: "Ancha", square: "Cuadrada", shareBtn: "Compartir", save: "Guardar", hold: "O mantené el dedo en la imagen para guardarla.", left: "min", end2: "Leído", vol: "Libro",
+    wide: "Ancha", square: "Cuadrada", shareBtn: "Compartir", save: "Guardar", hold: "O mantené el dedo en la imagen para guardarla.", left: "min", end2: "Leído",
     themes: { paper: "Papel", hunny: "Hunny", wood: "Bosque", night: "Noche" }, pagesN: (n: number) => `${n} páginas`, toList: "Ver los libros en lista", toGrid: "Ver las portadas de los libros",
     pages: "Capítulo", start: "Inicio", lay: "Encuadernado después", tapMap: "Pellizcá o tocá dos veces para acercarte",
     langs: { en: "Inglés", es: "Español" }, markKey: "Marcador", popHigh: "Subrayado popular",
@@ -668,7 +668,6 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     // its text: The Book of Hunny's is Sanders walking with Mica, from their sheet (Marcos, 3 Dec: "sanders not
     // Winnie", then "Use this one")
     const art = b.cover.art;
-    const vol = `${t().vol} ${roman(ids.indexOf(id) + 1)}`;
     // the title is in the edition's own language. No button: the book is what is tapped (Marcos, 4 Dec: "on main
     // remove the continue button")
     card.querySelector<HTMLElement>(".bk")!.lang = b.lang;
@@ -692,7 +691,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     // in the list, beside the book: its author under its name, and how far in, with how many printed pages it has
     card.querySelector(".lib-auth")!.textContent = b.cover.author ?? b.author;
     const pp = `<span class="lib-pp">${t().pagesN(Math.max(1, Math.ceil(b.units.reduce((n, x) => n + (x.words || 0), 0) / WPP)))}</span>`;
-    card.querySelector(".lib-where")!.innerHTML = (done ? `<b>100%</b> <span class="lib-ch">${t().end2}</span>` : u ? `<b>${Math.round((ui / b.units.length) * 100)}%</b> <span class="lib-ch">${u.kicker || u.title}</span>` : `<span class="lib-ch">${vol}</span>`) + pp;
+    card.querySelector(".lib-where")!.innerHTML = (done ? `<b>100%</b> <span class="lib-ch">${t().end2}</span>` : u ? `<b>${Math.round((ui / b.units.length) * 100)}%</b> <span class="lib-ch">${u.kicker || u.title}</span>` : `<span class="lib-ch">&nbsp;</span>`) + pp; // nothing read yet: no number, the room kept (Marcos, 9 Dec)
     card.querySelector<HTMLElement>(".lib-prog i")!.style.width = `${done ? 100 : u ? ((ui + 0.5) / b.units.length) * 100 : 0}%`;
     drawInks(card);
   }
@@ -1284,7 +1283,6 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       },
     }),
   );
-  const roman = (n: number) => ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"][n] ?? `${n}`;
 
   // ---------- reader structure ----------
   const scroller = h("div", "hb-scroll");
