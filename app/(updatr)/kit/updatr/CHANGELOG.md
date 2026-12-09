@@ -54,6 +54,7 @@ Asked by Marcos, 9 Dec: "Have one section of photoshoots, when user opens, it di
 - Up to 5 a day, 2 of one magazine a run, each day's its own; 24 photos a shoot at most.
 - The Photoshoots pages follow Featured: standing plates, four to a page, as the wardrobe's do, the caption naming the magazine. Opened, a shoot is its first photo, carried in from the plate, then its title, then the rest of its photos edge to edge, one under the other. The counter counts the shoots, not the issue.
 - ELLE and GQ México refuse this sandbox's network, not s2. Their feeds are read on GitHub's runner, where the editions run.
+- Shipped in one push: Updatr 3.0.1 to 3.1.1 and s2 Engine 0.2.3 and 0.2.6. ([#491](https://github.com/onexmac/ad/pull/491))
 
 ## 3.0.6 · 2026-12-09 09:32
 
@@ -64,6 +65,7 @@ Asked by Marcos, 9 Dec: "If a news doesn't have a photo or cannot fetch look int
 - `scripts/updatr/standin.mjs`, after the page search: a followed game's story (or one that names it) gets one of its Steam screenshots at 1920×1080. Then a topic's photos from Wikipedia: AI → Nvidia, Tesla → Elon Musk and the Cybertruck, a console → that console. Then a game the title names, found on Steam's store search. Any other games story gets consoles or esports.
 - At random, never a picture the issue already shows. The open article says it is a stand-in, and from where.
 - Wikipedia is asked once an article a run, as `updatr-s2` with the portal's address. A no (a rate limit included) leaves the story as it was.
+- Shipped in one push: Updatr 3.0.1 to 3.1.1 and s2 Engine 0.2.3 and 0.2.6. ([#491](https://github.com/onexmac/ad/pull/491))
 
 ## 3.0.4 · 2026-12-09 09:32
 
@@ -77,6 +79,7 @@ Marcos, 9 Dec: "Why I see the same news as yesterday? If watched or whatever you
 - Featured takes up to 10 new pieces a day, none an earlier day showed.
 - The cover picks among today's stories first.
 - Don't: let a short day fall back on the week's stories, or count the week's issue when weighing today's.
+- Shipped in one push: Updatr 3.0.1 to 3.1.1 and s2 Engine 0.2.3 and 0.2.6. ([#491](https://github.com/onexmac/ad/pull/491))
 
 ## 3.0.1 · 2026-12-09 09:32
 
@@ -87,6 +90,7 @@ Marcos, 9 Dec: "Remove f1. I doesn't allow embedded video."
 - F1's channel is off in s2's rules, with why. The pieces it left this week go too (`stillOn`), in every run.
 - The cause: F1 blocks its videos from playing on other sites, and YouTube's own check (oEmbed) still says yes, so no check of ours can catch it.
 - Don't: trust oEmbed alone for whether a video plays embedded.
+- Shipped in one push: Updatr 3.0.1 to 3.1.1 and s2 Engine 0.2.3 and 0.2.6. ([#491](https://github.com/onexmac/ad/pull/491))
 
 ## 3.0.0 · 2026-12-09 08:25
 
