@@ -50,6 +50,15 @@ Open: from Marcos's notes on Bees of 5 Dec, still to be drawn: Mica smaller on t
 
 The Book of Hunny's text is copied here from `onexmac/magi` (`books_of_hunny/hunny.md` and `miel.md`), with Marcos's yes (3 Dec). `magi` stays the source: when the book changes there, copy it again, leaving out the author's working note.
 
+## 3.0.0 · 2026-12-08 20:42
+
+**Claude:** The odometer rolls over to 3.0.0 for a small one: Hunny now also looks for a new version whenever it comes back to the front, however it gets there.
+
+- **Bug report.** Marcos, 9 Dec: "vercel is not detecting new updates. There should be a golden reload icon here, whe app detects it"
+  - Cause: the site does detect it (tested against magi0s with a newer changelog faked: the gold key came in). But a Hunny opened before 2.9.2 has no check in it at all, and has to be closed and opened once by hand; and an app on the home screen coming back from the background doesn't always say so the one way Hunny listened for.
+  - Don't: rely on one event for "the app is back"; and don't expect the key in a lab (an artifact has no site to ask).
+- Hunny asks for a newer version when the page is shown again and when it gets focus, as well as when it becomes visible, when the shelf opens and every ten minutes.
+
 ## 2.9.9 · 2026-12-08 20:39
 
 **Claude:** The Book of Hunny's author and year are now dark chocolate on the honey. The title keeps its silver and the spotlight.
