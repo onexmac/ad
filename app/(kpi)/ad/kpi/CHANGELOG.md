@@ -22,7 +22,7 @@ Asked by Marcos, 9 Dec: "When showing me the pending orders to be locked with th
 - A tap anywhere on an order opens its dispatch slip with its seals on top. The lock is the only part that doesn't.
 - Slide an order left or right: it follows the finger, while a vertical drag still scrolls the page. Past a third of its width, or flicked, it flies off that way. The next order waiting grows into its place. With none left, the gap closes. Less than that and it springs back. A slide never opens the slip.
 - A dismissed order stays off this card only. It is still waiting, so the next set of seals offers it again.
-- The last order on a card stays when nothing is waiting behind it, so its seals always have somewhere to go. ([#PR](PRLINK))
+- The last order on a card stays when nothing is waiting behind it, so its seals always have somewhere to go. ([#488](https://github.com/onexmac/ad/pull/488))
 
 ## 0.4.7 · 2026-12-09 09:10
 
