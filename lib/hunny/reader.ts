@@ -38,7 +38,9 @@ import { GRAIN, grainTile } from "./grain";
 // `replay`: a lab's own start (eva01, eva02): a tap on the shelf away from any book lets the books on screen arrive
 // again. `slow`: eva01's bench: as they do, the network is acted out as a slow one, so an arrival is seen held while
 // a book's inside comes in (`inside`)
-export type HunnyData = { shelf: ShelfBook[]; base: string; fonts?: string; keep?: boolean; version?: string; changelog?: string; logUrl?: string; paceUrl?: string; bench?: boolean; start?: string; replay?: boolean; slow?: boolean; place?: Record<string, { u: string; i: number }>; packs?: Record<string, [string, number, number]> };
+// `fresh`: eva01 keeps nothing on the device, and every visit opens as a new reader's would (Marcos, 8 Dec: "eva01
+// should not have cache memory, always open as default view")
+export type HunnyData = { shelf: ShelfBook[]; base: string; fonts?: string; keep?: boolean; version?: string; changelog?: string; logUrl?: string; paceUrl?: string; bench?: boolean; start?: string; replay?: boolean; slow?: boolean; fresh?: boolean; place?: Record<string, { u: string; i: number }>; packs?: Record<string, [string, number, number]> };
 
 type FaceId = "news" | "garamond" | "literata" | "inter";
 type ThemeId = "paper" | "hunny" | "wood" | "night";
@@ -86,7 +88,7 @@ const T = {
     contents: "Contents", settings: "Settings", share: "Share a quote",
     marks: "Bookmarks", highs: "Highlights", library: "Library", size: "Size", face: "Typeface", lead: "Spacing",
     theme: "Page", map: "The Map", noMarks: "No bookmarks yet. The ribbon key keeps your place, and the ribbon shows when you come back to it.",
-    noHighs: "Nothing highlighted yet. Hold a word and drag, then choose Highlight.", next: "Next", end: "The End",
+    noHighs: "Nothing highlighted yet. Hold a word and drag, then choose Highlight.", end: "The End",
     back: "Back to the library",
     highlight: "Highlight", quote: "Quote", copy: "Copy", remove: "Remove", copied: "Copied", marked: "Bookmarked", unmarked: "Bookmark removed",
     wide: "Wide", square: "Square", shareBtn: "Share", save: "Save", hold: "Or hold the picture to keep it.", left: "min left", end2: "Read", vol: "Book",
@@ -107,7 +109,7 @@ const T = {
     contents: "Índice", settings: "Ajustes", share: "Compartir una cita",
     marks: "Marcadores", highs: "Subrayados", library: "Biblioteca", size: "Tamaño", face: "Letra", lead: "Interlineado",
     theme: "Página", map: "El Mapa", noMarks: "Todavía no hay marcadores. La tecla de la cinta guarda tu lugar, y la cinta aparece cuando volvés a él.",
-    noHighs: "Todavía no hay nada subrayado. Mantené el dedo en una palabra y arrastrá, después elegí Subrayar.", next: "Sigue", end: "Fin",
+    noHighs: "Todavía no hay nada subrayado. Mantené el dedo en una palabra y arrastrá, después elegí Subrayar.", end: "Fin",
     back: "Volver a la biblioteca",
     highlight: "Subrayar", quote: "Citar", copy: "Copiar", remove: "Quitar", copied: "Copiado", marked: "Marcado", unmarked: "Marcador quitado",
     wide: "Ancha", square: "Cuadrada", shareBtn: "Compartir", save: "Guardar", hold: "O mantené el dedo en la imagen para guardarla.", left: "min", end2: "Leído", vol: "Libro",
@@ -192,8 +194,9 @@ function deviceLang(): Lang {
   return "en";
 }
 
-function loadStore(): Store {
+function loadStore(fresh = false): Store {
   const def: Store = { v: 3, s: { size: 19, face: "news", lead: 1, theme: "paper", mode: "pages", pop: true }, pos: {}, marks: [], highs: [] };
+  if (fresh) return def;
   try {
     const raw = localStorage.getItem(KEY);
     if (!raw) return def;
@@ -343,7 +346,7 @@ function switcher(on: boolean, label: string, change: (on: boolean) => void, cls
 // ---------- the reader ----------
 
 export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
-  const store = loadStore();
+  const store = loadStore(!!data.fresh);
   if (data.packs) usePacks(data.packs); // an artifact's drawings come packed (pictures.ts, "packed")
   // a lab's own start (eva01, eva02): a book with no place yet, or one still at its front, lies open where the thing
   // being checked shows, so its first opening passes its pages (Marcos, 5 Dec: "You didn't do the multiple page flip
@@ -356,6 +359,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   const save = () => {
     clearTimeout(saveT);
     saveT = window.setTimeout(() => {
+      if (data.fresh) return;
       try {
         localStorage.setItem(KEY, JSON.stringify(store));
       } catch {}
@@ -454,7 +458,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   /** A unit's drawings' addresses, in order: known from the book's head, before its words are in. */
   const addrsIn = (u: Unit) => drawings(u).map((x) => addr(x.src!));
   /** A book's drawings, in reading order (its cover's first). The editions of a book share them. */
-  const addrsOf = (b: Book) => [...(b.cover.art ? [addr(b.cover.art.src)] : []), ...b.units.flatMap(addrsIn)];
+  const addrsOf = (b: Book) => [...(b.cover.art ? [addr(b.cover.art.src)] : []), ...(b.cover.frontis ? [addr(b.cover.frontis.src)] : []), ...b.units.flatMap(addrsIn)];
   /** A book's editions in hand, the one being read first. */
   const edsOf = (id: string) => [ed(id), ...langs.map((l) => have.get(`${id}:${l}`)).filter((b) => b !== ed(id))].filter((b): b is Book => !!b);
   // the line under "Library" in the dock: the language the shelf is in, in its own name
@@ -617,6 +621,8 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     // its binding: the cloth and the foil it names, whose colours are the stylesheet's (hunny.css, "the binder's cloths")
     card.dataset.cloth = b.cover.cloth;
     card.dataset.foil = b.cover.foil;
+    if (b.cover.words) card.dataset.words = b.cover.words;
+    else delete card.dataset.words;
     card.removeAttribute("aria-busy");
     card.removeAttribute("aria-label");
     const pos = store.pos[id];
@@ -630,11 +636,15 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     // the title is in the edition's own language. No button: the book is what is tapped (Marcos, 4 Dec: "on main
     // remove the continue button")
     card.querySelector<HTMLElement>(".bk")!.lang = b.lang;
-    card.querySelector(".bk-plate")!.innerHTML = `
-        <div class="lib-art">${art ? `<span class="ink" data-src="${addr(art.src)}" style="aspect-ratio:${art.w}/${art.h}"></span>` : ""}</div>
-        <h2 class="lib-title">${b.title}</h2>
-        ${b.subtitle ? `<i class="lib-orn"></i><p class="lib-sub">${b.subtitle}</p>` : ""}
-        <div class="lib-by"><span>${b.cover.author ?? b.author}</span><span>${b.year}</span></div>`;
+    // words in a foil of their own wear it on the page too (cover.ts strikes them in it)
+    const wf = b.cover.words ? ` data-foil="${b.cover.words}"` : "";
+    const plate = card.querySelector<HTMLElement>(".bk-plate")!;
+    plate.classList.toggle("fill", !!art?.fill);
+    plate.innerHTML = `
+        <div class="lib-art"${art?.size && !art.fill ? ` style="height:${art.size}cqi"` : ""}>${art ? `<span class="ink" data-src="${addr(art.src)}"${art.fade ? ` data-fade="${art.fade}"` : ""} style="aspect-ratio:${art.w}/${art.h}"></span>` : ""}</div>
+        <h2 class="lib-title"${wf}>${b.title}</h2>
+        ${b.subtitle ? `<i class="lib-orn"></i><p class="lib-sub"${wf}>${b.subtitle}</p>` : ""}
+        <div class="lib-by"${wf}><span>${b.cover.author ?? b.author}</span><span>${b.cover.year ?? b.year}</span></div>`;
     // under the book its name, in its edition's language, and then your place in it (Marcos, 5 Dec: "Name of the book
     // has to be below the book then progress")
     const name = card.querySelector<HTMLElement>(".lib-book")!;
@@ -1555,6 +1565,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       layer.dataset.book = cardEl.dataset.book ?? "";
       layer.dataset.cloth = cardEl.dataset.cloth ?? "";
       layer.dataset.foil = cardEl.dataset.foil ?? "";
+      if (cardEl.dataset.words) layer.dataset.words = cardEl.dataset.words;
       layer.appendChild(lid);
       return lid;
     };
@@ -1825,7 +1836,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   // ---------- rendering a unit ----------
   function blockHtml(b: Block, first: boolean, head: boolean): HTMLElement {
     if (b.k === "img") {
-      const f = h("figure", `ill${head ? " head" : ""}${b.map ? " map" : ""}`);
+      const f = h("figure", `ill${head ? " head" : ""}${b.map ? " map" : ""}${b.orn ? " orn" : ""}`);
       const maxW = b.map ? 2000 : Math.round((b.w ?? 400) / 1.35);
       // every drawing but a map is held to one height (--ill-h), so a tall one sits as large as a wide one and the
       // chapter's first lines still show beside it (Marcos, 6 Dec: the cub's drawing was too tall)
@@ -1947,17 +1958,14 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       if (first) firstDone = true;
       text.appendChild(blockHtml(b, first, false));
     }
-    // what comes next
-    const n = book!.units.indexOf(u);
-    const next = book!.units[n + 1];
-    const end = h("div", "pg-end");
-    // what comes next, in words alone (Marcos, 4 Dec: "Remove the arrow suggestion on the chapter pages")
-    end.innerHTML = next
-      ? `<small>${tb().next}</small><b>${next.kicker || next.title}</b>${next.kicker ? `<span>${next.title}</span>` : ""}`
-      : `<small>${tb().end}</small><b>${book!.title}</b><span>${tb().back}</span>`;
-    // the next chapter comes as every chapter does here: on a turned page, or as a card over this one
-    end.onclick = () => (next ? (S.mode === "pages" ? turn(1) : over(1)) : closeBook());
-    page.appendChild(end);
+    // the book's end says so; a chapter's end says nothing of the next (Marcos, 9 Dec: "Remove all the Nexts you
+    // have above the titles", "No next": its title is on the page that follows)
+    if (book!.units.indexOf(u) === book!.units.length - 1) {
+      const end = h("div", "pg-end");
+      end.innerHTML = `<small>${tb().end}</small><b>${book!.title}</b><span>${tb().back}</span>`;
+      end.onclick = () => closeBook();
+      page.appendChild(end);
+    }
     const els = [...text.querySelectorAll<HTMLElement>("[data-i]")];
     popsIn(u, els);
     highsIn(u, els);
@@ -2057,6 +2065,9 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     const b = book!;
     const leaf = (cls: string, html: string) => page.appendChild(h("section", `leaf ${cls}`, html));
     leaf("half", `<div class="lf-half">${b.title}</div>`);
+    // the frontispiece: a page to itself, facing the title page, the drawing in the colour its file is in
+    const fr = b.cover.frontis;
+    if (fr) leaf("fr", `<img class="lf-fr" alt="" src="${addr(fr.src)}" width="${fr.w}" height="${fr.h}" style="--fr-w:${fr.w};--fr-h:${fr.h}">`);
     leaf(
       "tp",
       `<div><h1 class="pg-title lf-title">${b.title}</h1><p class="lf-sub">${b.subtitle}</p><p class="lf-by"><small>${tb().by}</small>${b.author}</p></div>
@@ -2067,13 +2078,16 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     // published, and what its manifest notes of the edition (whose drawings, whose translation)
     leaf(
       "imp",
-      [b.copyright ? `${b.title}${b.subtitle ? `<br><em>${b.subtitle}</em>` : ""}` : "", tb().firstPub(b.year, who), b.note ?? "", b.copyright ?? ""]
+      [b.copyright ? `${b.title}${b.subtitle ? `<br><em>${b.subtitle}</em>` : ""}` : "", b.first ?? tb().firstPub(b.year, who), b.note ?? "", b.copyright ?? ""]
         .filter(Boolean)
         .map((x) => `<p>${x}</p>`)
         .join(""),
     );
     const ded = b.dedication;
     if (ded) leaf("ded", `<div class="lf-ded"><b>${ded.to}</b>${ded.lines.map((l) => `<span>${l}</span>`).join("")}</div>`);
+    // a line of thanks, before the contents, and who signs it
+    const th = b.thanks;
+    if (th) leaf("ack", `<div class="lf-ack"><p>${th.text}</p><span>${th.sign}</span></div>`);
     const toc = leaf("toc", `<h2 class="lf-h">${tb().contents}</h2>`);
     let grp = "book";
     for (const u of b.units) {
@@ -3259,7 +3273,6 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   // page; short of it, it goes back. It is the chapter itself, not a picture of it: the very words and drawings on
   // the card are handed to the reader's column when it lands (showUnit's `from`), so nothing is drawn twice.
   let pulling = false;
-  let over: (m: 1 | -1) => void = () => {};
   {
     let y0 = 0;
     let x0 = 0;
@@ -3325,16 +3338,6 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       caught.to(0, SPRINGS.snappy);
       if (dockWas) showDock(true);
       ls.to(0, quick ? SPRINGS.snappy : SPRINGS.lively, shut);
-    };
-    /** Without a finger: the card comes over by itself (a tap on the foot of a chapter). */
-    over = (m) => {
-      const n = neighbour(m);
-      if (!n || going || mode || S.mode === "pages") return;
-      haptic.select();
-      ls.stop();
-      open(n, m);
-      ls.jump(0);
-      land(n, m);
     };
     scroller.addEventListener(
       "touchstart",

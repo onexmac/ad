@@ -19,6 +19,7 @@ The second and third numbers are single digits and roll over like an odometer (1
 
 ## Bugs Marcos reported
 
+- **2.8.9** A foil on a pale cloth is lit as a pigment, not a metal: bronze lit as metal threw a pale patch across Cuentos cortos' drawing. Look at a new binding in depth, turned, before shipping.
 - **0.1.3** The Book of Hunny is by M. Navarro. Sallie (S. S.) is its narrator and lives inside the book; never sign the book, a card or a quote with her name.
 
 - **2.8.2** A drawing is never cut with a ruler: where it has to end, it ends as the pen would (strokes stopping at their own heights, no half leaves), and it keeps the artist's own edges wherever there is room.
@@ -44,6 +45,31 @@ The second and third numbers are single digits and roll over like an odometer (1
 Open: from Marcos's notes on Bees of 5 Dec, still to be drawn: Mica smaller on the first-age map, and the bridge scene (not in the book yet) with Lena watching from the water. Whether the first-age map's lake should be made smaller too, as the later one was, waits for Marcos, and so does whether 1.9.5's bees should be bigger. Twelve waits for Marcos's pick of the band of bears. The sixteen books of 2.4.0 went out with the choices their sessions had made, and Marcos's answers are still to come: in batch 1, the voice of the two samples, whether Panchita's later tales stay (all seven, four, or none), and Peter and Wendy's 1911 wording (as printed, with a note, or softened); in batch 2, The War of the Buttons' slurs (softened or exact), Becky's accent in A Little Princess, "Tuanis", Anne's miles or km, and Mis montañas' 1914 or modern spelling. Five of batch 1's books are in English only so far, and two in Spanish only. On the maps the jagulars' place is named, not drawn. Not tried on an iPhone yet: the shelf of eighteen books, the three shelf fixes of the last push (1.9.3's canvas put back after an arrival, 1.9.7's covers coming back from a book, 1.9.8's turned book held up), the sections and moving books between them, the page turn, the chapter card, the sideways slide, the box that pushes the words aside, the cloth ribbon, its hollow pull and its lean with the phone, the shelf's footer, where the selection's card sits against the phone's own menu, and the copy on a kept row's long press. Also not tried on an iPhone: the bedside and its library books fetched on tap, the list view, the fade-in at a hard start, the felt, the overlapped arrival, and the salmon cloth with its brick foil.
 
 The Book of Hunny's text is copied here from `onexmac/magi` (`books_of_hunny/hunny.md` and `miel.md`), with Marcos's yes (3 Dec). `magi` stays the source: when the book changes there, copy it again, leaving out the author's working note.
+
+## 2.8.9 · 2026-12-08 20:15
+
+**Claude:** A new book on the shelf, bound by hand: Jaime Jiménez Solera's *Cuentos cortos para mis amigos*, his grandson's preface, and a cover the family waited twenty-odd years for. No pressure, cover.
+
+- **Bug fix.** Marcos, 8 Dec, on the cover in eva01: "Why does it look faded on the top right corner".
+  - Cause: the book in depth lit bronze as a metal, and the room it reflected came across the drawing as a pale patch.
+  - Don't: light a foil on a pale cloth as metal. Bronze is struck now as a pigment, as ink and brick are.
+- *Short Stories for My Friends* / *Cuentos cortos para mis amigos*, in Spanish and in a British English translation: the author's 47 stories, his note, and Marcos's preface to the new edition.
+- Its cover: ivory cloth, the collage of its stories (Seville's plaza, the memory seller and Jaime leaning over him) filling the plate up to its rules in bronze turned down to half, and the title, Jaime Jiménez Solera and 2002 struck over it in black. Two new things a cover can do for it: a drawing that fills the plate (`art.fill`, `art.fade`) and words in a foil of their own (`cover.words`, one mask with two foils, on the page and in depth); a new black foil.
+- Its front pages, as The Book of Hunny's: the half-title, the collage as a full page in #A96F44, the title page (Adelante Libros, 2026), the imprint (first printed privately in Panama in 2002), the dedication to his daughters, a page of thanks signed Jaime, and the contents. New for any book: a frontispiece (`cover.frontis`), a line of thanks (`thanks`) and a first-published line (`first`).
+- Six of his stories open with a drawing in the same pen; the preface opens with a swallow from the collage, set small as an ornament (a picture's `orn`).
+
+## 2.8.4 · 2026-12-08 20:15
+
+**Claude:** New readers find Hunny at the bedside and Pooh and the short stories on the shelf. Peter has gone back to the library, where he can't be found, which suits him.
+
+- A new reader starts with The Book of Hunny at the bedside, Winnie-the-Pooh and Short Stories for My Friends on My bookshelf, and every other book in the library. Peter and Wendy no longer starts on the shelf; a reader who already has it there keeps it.
+
+## 2.8.3 · 2026-12-08 20:15
+
+**Claude:** Chapters end quietly now. The book trusts you to turn the page without being told what's on it.
+
+- Marcos, 8 Dec: "Remove all the Nexts you have above the titles and author's note. No next."
+- A chapter's end no longer names the one after it: its title is on the page that follows. The book's last page still says The End and takes you back to the shelf.
 
 ## 2.8.2 · 2026-12-06 19:49
 
