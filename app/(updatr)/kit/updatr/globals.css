@@ -166,6 +166,14 @@ body {
   -webkit-user-drag: none;
 }
 
+/* A photoshoot's photos keep the phone's own long press, Save to Photos
+   (Marcos, 9 Dec: "Gallery photos long press should allow me to save it to
+   phone photos"). The carried hero's inline "none" needs the !important. */
+[data-app] img.u-keep,
+[data-app] .u-keep img {
+  -webkit-touch-callout: default !important;
+}
+
 .no-scrollbar {
   scrollbar-width: none;
 }

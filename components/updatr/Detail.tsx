@@ -726,7 +726,7 @@ export function Detail({
     >
       {carried ? (
         // The tile's own picture lands here. React renders this empty on purpose.
-        <div ref={heroSlot} className="absolute inset-0 overflow-hidden" style={{ containerType: "inline-size" }} />
+        <div ref={heroSlot} className={`absolute inset-0 overflow-hidden ${shoot ? "u-keep" : ""}`} style={{ containerType: "inline-size" }} />
       ) : (
         <motion.div
           initial={{ opacity: 0, scale: 1.04 }}
@@ -742,7 +742,7 @@ export function Detail({
               draggable={false}
               referrerPolicy="no-referrer"
               onError={() => setFailed(true)}
-              className="block h-full w-full object-cover"
+              className={`block h-full w-full object-cover ${shoot ? "u-keep" : ""}`}
             />
           ) : (
             <div className="absolute inset-0 flex items-end bg-accent p-6 text-[40px] font-bold uppercase leading-[0.92] tracking-[-0.03em] text-paper">
@@ -869,7 +869,7 @@ export function Detail({
                     {(item.photos ?? []).slice(1).map((src, i) => (
                       <Cascade key={src} i={5 + Math.min(i, 4)}>
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={src} alt={`${item.title}, photo ${i + 2}`} loading={i < 2 ? "eager" : "lazy"} decoding="async" className="block h-auto w-full bg-scrim" />
+                        <img src={src} alt={`${item.title}, photo ${i + 2}`} loading={i < 2 ? "eager" : "lazy"} decoding="async" className="u-keep block h-auto w-full bg-scrim" />
                       </Cascade>
                     ))}
                   </div>

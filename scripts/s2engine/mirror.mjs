@@ -47,6 +47,7 @@ const FILES = [
   ["around", "channels.mjs", "scripts/updatr/channels.mjs", "Game trailers from YouTube channels", "G"],
   ["around", "video.mjs", "scripts/updatr/video.mjs", "Checks a video plays", "G"],
   ["around", "standin.mjs", "scripts/updatr/standin.mjs", "A picture by topic for a story whose pages had none", "SHT 03, STAND-INS"],
+  ["around", "photocheck.mjs", "scripts/updatr/photocheck.mjs", "Every picture checked; no photo, no place", "SHT 03, STAND-INS"],
 ];
 
 const GROUPS = {

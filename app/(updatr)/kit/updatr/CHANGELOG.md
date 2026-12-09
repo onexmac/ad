@@ -39,8 +39,33 @@ The bugs Marcos reported come first in the version that fixed them: his words, t
 - **2.9.2** Past a pull's commit, nothing springs back against the motion it starts: what the pull moved goes on the way it was going.
 - **3.0.1** A video that won't play embedded is not in the app. YouTube's own check says yes to them, so the source is switched off in s2's rules, with why, and what it left goes with it.
 - **3.0.4** A day's issue is that day's news: every run stamps what it brings, and the app shows only today's. A run short of news fills Watched → Sources → Random to its size; it never leaves room for the week's.
+- **3.1.4** No photo, no place: every picture of a run is fetched as the app will fetch it before its story goes in, and a story still without one stays out. Never trust that a picture field holds a picture.
 
 Still open: 2.5.9's clock waits for its GitHub token in the Vercel project (`UPDATR_GITHUB_TOKEN`); until then the editions come when GitHub's schedule sends them, late or not at all (8 Dec: the 1 pm and 7 pm runs never started).
+
+## 3.1.4 · 2026-12-09 10:12
+
+**Claude:** Every picture now has to load before it gets in. Turns out "image" can mean a YouTube page if you don't look.
+
+Reported by Marcos, 9 Dec: "I saw some posts without photo. S2 cannot feed articles without photos onto the edition".
+
+- The cause: Maxim's "The Best Video Games Of 2026, Ranked" came with a YouTube page as its picture, and the run took the field as a picture without fetching it. Three GameSpot stories came with 300 px thumbnails.
+- Every picture a run hands the issue is now fetched as the app will fetch it (`scripts/updatr/photocheck.mjs`). It has to be an image, at least 480 px on its longer side.
+- A failing one is mended where it can be: a YouTube page becomes that video's still, and a WordPress thumbnail asked at 300 px is asked at 1280. Otherwise it is cleared and a stand-in is tried. A magazine's piece can now get one too, the games' photos only when it is about games. The stand-in is checked the same way.
+- Still without a picture, a story stays out of the edition. A shoot keeps only the photos that load, and goes when too few are left.
+- The app shows no entry without a picture, from weeks written before this either (`lib/updatr/editions.ts`).
+- Today's edition through the check: 44 pictures kept, 4 mended (Maxim's and the three GameSpot ones), none left out.
+- What not to do: never take a picture field on trust. Fetch it.
+- Shipped in one push with 3.1.2 and s2 Engine 0.2.7. ([#494](https://github.com/onexmac/ad/pull/494))
+
+## 3.1.2 · 2026-12-09 10:12
+
+**Claude:** Long press a shoot photo, keep it. Your camera roll has been warned.
+
+Asked by Marcos, 9 Dec: "Gallery photos long press should allow me to save it to phone photos".
+
+- The app turns off iOS's long-press menu on every picture, so its own holds and flights aren't interrupted. A photoshoot's photos, the gallery's and the one at its top, get it back (`u-keep` in the app's stylesheet), with Save to Photos.
+- Shipped in one push with 3.1.4 and s2 Engine 0.2.7. ([#494](https://github.com/onexmac/ad/pull/494))
 
 ## 3.1.1 · 2026-12-09 09:32
 

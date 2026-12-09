@@ -4,8 +4,8 @@
  * in place. Talks about ai? Put an envidia thing. Talks about tesla out
  * elon, new article about the finals, put a finals game image.").
  *
- * For an entry whose page gave no picture (edition.mjs, attachShots), in
- * this order:
+ * For an entry whose page gave no picture (edition.mjs, attachShots), or
+ * whose picture failed the check (photocheck.mjs), in this order:
  * 1. a followed game's, when it is that game's story or names it: one of the
  *    game's Steam screenshots, at 1920×1080;
  * 2. a topic's (data/updatr/s2.json, standins.topics: AI → Nvidia, Tesla →
@@ -14,7 +14,8 @@
  *    article a run, and nothing when it says no (a rate limit is a no);
  * 3. a game the title names, found on Steam's store search (its name must
  *    stand in the title): one of its screenshots;
- * 4. for any other games story, the topic marked `last`'s photos.
+ * 4. for any other games story (a magazine's piece only when it is about
+ *    games), the topic marked `last`'s photos.
  * Each is taken at random among the ones the issue isn't showing yet, and
  * marked as a stand-in (Stored.standin), with where it is from: the open
  * article says so. Never worth failing the run for.
@@ -94,7 +95,7 @@ export async function standIns(entries, { franchises, rules, log = console.log }
   const tally = { steam: 0, topic: 0, search: 0, none: 0 };
   const out = [];
   for (const e of entries) {
-    if (e.image || e.mock || e.reel || e.franchise === "magz" || e.franchise === "shoots") {
+    if (e.image || e.mock || e.reel || e.franchise === "shoots") {
       out.push(e);
       continue;
     }
@@ -119,8 +120,9 @@ export async function standIns(entries, { franchises, rules, log = console.log }
         if (shots.length) got = { image: pickOne(shots), standin: { from: "Steam", topic: hit[0].name }, n: "search" };
       }
     }
-    // 4. Any other games story: the games' own.
-    if (!got && last && e.franchise !== "film" && e.franchise !== "tv") got = await fromWiki(last);
+    // 4. Any other games story: the games' own. A magazine's piece only when it is about games.
+    const games4 = e.franchise === "magz" ? /\b(video ?games?|gaming|gamers?)\b/i.test(text) : e.franchise !== "film" && e.franchise !== "tv";
+    if (!got && last && games4) got = await fromWiki(last);
     if (!got) {
       tally.none++;
       out.push(e);

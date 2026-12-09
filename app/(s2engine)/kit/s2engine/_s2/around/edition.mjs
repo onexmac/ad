@@ -70,6 +70,7 @@ import { isScreen, sameFilm, screenTrailers } from "./s2/screen.mjs";
 import { isMagz as isMagazine, magzArticles, stillOn } from "./s2/magz.mjs";
 import { isShoot, shootPieces } from "./s2/shoots.mjs";
 import { standIns } from "./standin.mjs";
+import { checkPhotos, photoChecker } from "./photocheck.mjs";
 // The magazines' two lanes (Featured's articles, the Photoshoots), apart from the games' everywhere.
 const isMagz = (e) => isMagazine(e) || isShoot(e);
 import { datePosters } from "./s2/dates.mjs";
@@ -515,12 +516,40 @@ async function main() {
   // its own. Stories never go, so `told` keeps its length. Next run, the story
   // carries the video and channelTrailers fills the place.
   [told, reels, shorts] = fold([told, reels, shorts], namesOf(FRANCHISES));
-  // A story whose pages gave no picture: one of its topic's, in its place (standin.mjs).
   let shot = await attachShots([...told, ...reels, ...shorts]);
-  try {
-    shot = await standIns(shot, { franchises: FRANCHISES, rules: RULES });
-  } catch (err) {
-    console.warn(`standin: skipped (${err instanceof Error ? err.message : err})`);
+  let lead = items.length;
+  // No photo, no place (Marcos, 9 Dec: "S2 cannot feed articles without
+  // photos onto the edition"). The run's pictures are fetched and checked
+  // (photocheck.mjs): a failing one is mended or cleared; a story without one
+  // gets one of its topic's (standin.mjs), checked too; what is still without
+  // a picture stays out. Older days' entries are not shown, so not checked.
+  {
+    const checker = photoChecker();
+    const ours = (e) => e.added === date || !e.added;
+    const check = (list) => checkPhotos(list, { checker, which: ours }).catch((err) => (console.warn(`photocheck: skipped (${err instanceof Error ? err.message : err})`), list));
+    [shot, magz, shoots] = [await check(shot), await check(magz), await check(shoots)];
+    try {
+      const n = shot.length;
+      const both = await standIns([...shot, ...magz], { franchises: FRANCHISES, rules: RULES });
+      [shot, magz] = [both.slice(0, n), both.slice(n)];
+    } catch (err) {
+      console.warn(`standin: skipped (${err instanceof Error ? err.message : err})`);
+    }
+    const stood = (list) => checkPhotos(list, { checker, which: (e) => !!e.standin && ours(e), log: () => {} }).catch(() => list);
+    [shot, magz] = [await stood(shot), await stood(magz)];
+    const minShoot = RULES.shoots?.minPhotos ?? 3;
+    const out = [];
+    const has = (e) => {
+      const ok = e.mock || (!!e.image && (!isShoot(e) || (e.photos ?? []).length >= (e.importance >= 3 ? 1 : minShoot)));
+      if (!ok) out.push(e.title);
+      return ok;
+    };
+    const first = shot.slice(0, lead).filter(has);
+    shot = [...first, ...shot.slice(lead).filter(has)];
+    lead = first.length;
+    magz = magz.filter(has);
+    shoots = shoots.filter(has);
+    if (out.length) console.log(`photocheck: ${out.length} left out without a photo: ${out.map((t) => `"${t.slice(0, 50)}"`).join(", ")}`);
   }
   // The posters' dates from the issue's own stories (s2/dates.mjs): by rule,
   // else one small query a game, within the month's cap. The audit's dated
@@ -543,8 +572,8 @@ async function main() {
     date,
     updatedAt: new Date().toISOString(),
     isSample: false,
-    items: shot.slice(0, items.length).map(store),
-    suggestions: [...shot.slice(items.length), ...magz, ...shoots].map(store),
+    items: shot.slice(0, lead).map(store),
+    suggestions: [...shot.slice(lead), ...magz, ...shoots].map(store),
     next,
     ...(current?.cover ? { cover: current.cover } : {}),
     run,
