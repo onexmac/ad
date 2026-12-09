@@ -12,6 +12,18 @@ Versions: +0.0.1 a small change, +0.0.2 or +0.0.3 a bigger one, +0.0.5 a big one
 
 Open: none. (181 in Marcos's printed photo still doesn't read from the photo, but since 0.4.1 its row shows which seal it is and asks for a retake.)
 
+## 0.4.9 · 2026-12-09 09:15
+
+**Claude:** Conecta now deals three orders instead of two, and any of them can be slid off the card when it isn't going out with these seals. The next one in line takes its seat.
+
+Asked by Marcos, 9 Dec: "When showing me the pending orders to be locked with the seals, show me three, and allow the user to tap to open the order, and slide to dismiss (sometimes a pending order is not going to be delivered with this set of seals (it may go on the next batch))"
+
+- A card connecting shows the first three orders still waiting for seals. Cards saved with two get their third the next time they show.
+- A tap anywhere on an order opens its dispatch slip with its seals on top. The lock is the only part that doesn't.
+- Slide an order left or right: it follows the finger, while a vertical drag still scrolls the page. Past a third of its width, or flicked, it flies off that way. The next order waiting grows into its place. With none left, the gap closes. Less than that and it springs back. A slide never opens the slip.
+- A dismissed order stays off this card only. It is still waiting, so the next set of seals offers it again.
+- The last order on a card stays when nothing is waiting behind it, so its seals always have somewhere to go. ([#PR](PRLINK))
+
 ## 0.4.7 · 2026-12-09 09:10
 
 **Claude:** The camera key finally opens our own camera. It grows into the whole screen and reads the seals as you aim, and the shutter waits on a seal it can't read yet. Snap, and it shrinks into the new card's check with the seals already listed. (The phone's camera app has been let go. It took it well.)
