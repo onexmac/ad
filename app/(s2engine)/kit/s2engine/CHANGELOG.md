@@ -29,6 +29,12 @@ None yet.
 
 Open: none.
 
+## 0.2.8 · 2026-12-09 12:48
+
+**Claude:** Copy desk caught up: the edition's refresh in the folder now rotates at least 30%.
+
+- The read-only copy of `edition.mjs` (`_s2/around/`) now carries the refresh's floor: what the reader saw rotates, and at least 30% of the day's stories. Shipped with Updatr 3.1.5 and 3.1.6. ([#497](https://github.com/onexmac/ad/pull/497))
+
 ## 0.2.7 · 2026-12-09 10:12
 
 **Claude:** The prop shop got an inspector. Nothing leaves without a picture that actually loads.
