@@ -12,7 +12,7 @@ import { Arrow } from "./Arrow";
 /** How far the page lifts past its end (asymptote, px). */
 const LIFT_MAX = 160;
 /** Finger travel past the end, against that friction, that fetches a new issue. */
-const COMMIT = 140;
+export const COMMIT = 140;
 /** Demo: how long the server takes to fetch and compose the next issue. */
 export const FETCH_MS = 3000;
 const ENTER_SPRING = { type: "spring" as const, stiffness: 260, damping: 32, mass: 1 };

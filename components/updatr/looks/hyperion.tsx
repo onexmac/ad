@@ -19,7 +19,9 @@ import { likelihood, recordForward } from "@/lib/updatr/taste";
 import { glanceSeconds, useStay } from "@/lib/updatr/telemetry";
 import { FlapText } from "@/components/noticss/b/Flap";
 import { HoldImage } from "../HoldImage";
-import { Disliked, FlapWords, JudgeKeys, useGlitch, useGroundOut, useJudge } from "../Judge";
+import { Disliked, FlapWords, JudgeKeys, useGlitch, useGlitchDown, useGroundOut, useJudge } from "../Judge";
+import { useHoldToUpdate } from "../Updating";
+import { coverOut } from "@/lib/updatr/coverOut";
 import { FILL, LOCK, PaperStill, Papers, Pic, Piece, paceOf, usePiece, usePosterWhen, useUpr, whenLabel, type Ctx, type Pace, type Spec } from "./kit";
 
 /*
@@ -160,6 +162,34 @@ function Mast() {
  * or until it is clear it won't (then its still is the picture). Starting
  * it, not only preloading it: iOS fetches a clip's frames only once it plays.
  */
+/**
+ * The cover's picture, glitched out in rows from the top as the page is pulled
+ * down to the calendar of past editions (coverOut; Judge.tsx, useGlitchDown).
+ * A clip on the picture's own box, never a copy over it.
+ */
+function CoverGlitch({ children }: { children: ReactNode }) {
+  const glitch = useGlitchDown(coverOut);
+  return (
+    <motion.div className="absolute inset-0" style={glitch}>
+      {children}
+    </motion.div>
+  );
+}
+
+/**
+ * The cover's arrow box: held, it runs the update screen and loads the app
+ * again behind its loading screen (Updating.tsx, useHoldToUpdate), whether or
+ * not a newer one is out. A slide off cancels it.
+ */
+function HoldMark() {
+  const hold = useHoldToUpdate();
+  return (
+    <span {...hold} className="pointer-events-auto block select-none" style={{ WebkitTouchCallout: "none" }}>
+      <TurnMark />
+    </span>
+  );
+}
+
 function CoverClip({ clip }: { clip: Cover }) {
   const video = useRef<HTMLVideoElement>(null);
   const here = useInView(video, { root: useFrame(), amount: 0.5 });
@@ -681,8 +711,12 @@ function ItemPaper({
   const judge = useJudge(item, box);
   const glitch = useGlitch(judge.out);
   const ground = useGroundOut(judge.out);
+  // Gone, the caption takes no taps: the keys under it do.
+  const groundShown = useTransform(ground, (g) => (g > 0.01 ? "visible" : "hidden"));
   return (
     <div ref={box} className={`absolute inset-0 overflow-hidden ${open ? "" : "pointer-events-none"}`} style={{ touchAction: "pan-y pinch-zoom" }} {...judge.bind}>
+      {/* The keys lie under the picture: they show where its glitch has taken it away, never over what is left. */}
+      {open ? <JudgeKeys judge={judge} /> : null}
       <motion.div className="absolute inset-0" style={glitch}>
         <PaperStill className="hy-still">
           <Carried open={open}>
@@ -692,7 +726,7 @@ function ItemPaper({
         </PaperStill>
         <Disliked on={judge.verdict === "dislike"} />
       </motion.div>
-      <motion.div style={{ opacity: ground }}>
+      <motion.div style={{ opacity: ground, visibility: groundShown }}>
         {video ? <PlayKey ctx={ctx} item={item} k={k} variant={variant} shown={open} className="hy-key-paper" /> : null}
         <button type="button" tabIndex={open ? 0 : -1} onClick={() => ctx.open(item, k, { variant })} className={cap(open)} style={{ height: BAND }}>
           <span className="min-w-0 flex-1">
@@ -703,7 +737,6 @@ function ItemPaper({
           </span>
         </button>
       </motion.div>
-      {open ? <JudgeKeys judge={judge} /> : null}
     </div>
   );
 }
@@ -1158,15 +1191,19 @@ function Plate({
   const judge = useJudge(item, box);
   const glitch = useGlitch(judge.out);
   const ground = useGroundOut(judge.out);
+  // Gone, the caption takes no taps: the keys under it do.
+  const groundShown = useTransform(ground, (g) => (g > 0.01 ? "visible" : "hidden"));
   return (
     <motion.div ref={box} data-piece="" style={{ ...piece, touchAction: "pan-y pinch-zoom" }} {...judge.bind} className={`relative min-h-0 min-w-0 overflow-hidden ${className}`}>
+      {/* The keys lie under the picture: they show where its glitch has taken it away, never over what is left. */}
+      <JudgeKeys judge={judge} />
       <motion.div className="absolute inset-0" style={glitch}>
         <Pic ctx={ctx} item={item} k={k} variant={variant} />
         {mode && item.video ? <PaperPlayer key={item.video.id} video={item.video} play={mode === "play"} clock={clock} /> : null}
         <Disliked on={judge.verdict === "dislike"} />
       </motion.div>
       <div className="hy-over" style={{ opacity: away ? 0 : 1 }}>
-        <motion.div className="absolute inset-0" style={{ opacity: ground }}>
+        <motion.div className="absolute inset-0" style={{ opacity: ground, visibility: groundShown }}>
           <span className="hy-dim" style={{ opacity: open ? 0 : 1 }} />
           <div className={`hy-plate-foot ${open ? "" : "hy-plate-back"}`}>
             <div className={`hy-plate-cap ${across ? "hy-plate-cap-wide" : ""}`}>
@@ -1182,7 +1219,6 @@ function Plate({
         </motion.div>
       </div>
       {open ? null : <button type="button" aria-expanded={false} aria-label={`Bring forward: ${item.title}`} onClick={onForward} className="absolute inset-0 z-[2]" />}
-      <JudgeKeys judge={judge} />
     </motion.div>
   );
 }
@@ -1404,13 +1440,17 @@ export function hyperionPages(ctx: Ctx): Spec[] {
           {/* A picture's shade is part of its piece: it comes and goes with it, never ahead of it on a ground that has bled in. */}
           {clip ? (
             <Piece className="absolute inset-0">
-              <CoverClip clip={clip} />
-              <span className="hy-shade hy-shade-cover" />
+              <CoverGlitch>
+                <CoverClip clip={clip} />
+                <span className="hy-shade hy-shade-cover" />
+              </CoverGlitch>
             </Piece>
           ) : c ? (
             <Piece className="absolute inset-0">
-              <Pic ctx={ctx} item={c} k={k} />
-              <span className="hy-shade hy-shade-cover" style={{ opacity: ctx.away(k) ? 0 : 1 }} />
+              <CoverGlitch>
+                <Pic ctx={ctx} item={c} k={k} />
+                <span className="hy-shade hy-shade-cover" style={{ opacity: ctx.away(k) ? 0 : 1 }} />
+              </CoverGlitch>
             </Piece>
           ) : null}
           <div className="hy-over" style={{ opacity: c && ctx.away(k) ? 0 : 1 }}>
@@ -1418,7 +1458,7 @@ export function hyperionPages(ctx: Ctx): Spec[] {
               <div className="hy-cover-head">
                 <Rail n={folio} label={`Issue ${issueNo}`} on />
                 <Piece className="tone-accent hy-mark">
-                  <TurnMark />
+                  <HoldMark />
                 </Piece>
               </div>
             </div>

@@ -807,7 +807,8 @@
   --judge-ink: var(--on-scrim);
   position: absolute;
   inset: 0;
-  z-index: 3;
+  /* Under the picture and its caption (first in the box): the glitch goes over the keys (Marcos, 8 Dec: "glitch should be above the boxes not behind"). */
+  z-index: 0;
   display: flex;
   align-items: center;
   justify-content: center;
