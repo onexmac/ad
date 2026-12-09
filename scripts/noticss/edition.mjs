@@ -61,18 +61,24 @@ ${list.map((e, i) => `  { raw: e${i}, slot: ${JSON.stringify(e.slot)}, number: $
 async function photos() {
   const list = (await onDisk()).reverse().slice(0, KEEP);
   const lacking = (s) => !s.image || s.snippets.some((n) => !n.image);
+  // An outlet's photo without a stand-in for when it stops loading (1.3.7) also sends the storyline to the search.
+  const bare = (s) => [s.image, ...s.snippets.map((n) => n.image)].some((im) => im && !im.stock && !im.backup);
   const need = new Map();
   for (const e of list) for (const s of [...e.raw.subjects, ...(e.raw.suggestions ?? [])]) if (!s.imageQuery && lacking(s)) need.set(s.id, s);
   let queries = {};
   if (need.size && (process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN)) {
     const { imageQueries } = await import("./generate.mjs");
-    queries = await imageQueries([...need.values()].map((s) => ({ id: s.id, title: s.title, synopsis: s.synopsis })));
+    // Without the model (no credit, an outage), their tags and lens are searched instead.
+    queries = await imageQueries([...need.values()].map((s) => ({ id: s.id, title: s.title, synopsis: s.synopsis }))).catch((err) => {
+      console.warn(`photos: no queries from the model (${err.message?.slice(0, 160)}); searching tags and lens`);
+      return {};
+    });
     console.log(`photos: ${Object.keys(queries).length} queries written for earlier storylines`);
   }
   for (const e of list) {
     const subs = e.raw.subjects.map((s) => (s.imageQuery || !queries[s.id] ? s : { ...s, imageQuery: queries[s.id] }));
     const sugs = (e.raw.suggestions ?? []).map((s) => (s.imageQuery || !queries[s.id] ? s : { ...s, imageQuery: queries[s.id] }));
-    if (![...subs, ...sugs].some(lacking)) continue;
+    if (![...subs, ...sugs].some((s) => lacking(s) || bare(s))) continue;
     const { subjects: all, searched } = await fillMissing([...subs, ...sugs]);
     const raw = { ...e.raw, subjects: all.slice(0, subs.length), ...(e.raw.suggestions ? { suggestions: all.slice(subs.length) } : {}) };
     await fs.writeFile(path.join(DATA, e.file), JSON.stringify(raw, null, 2) + "\n");

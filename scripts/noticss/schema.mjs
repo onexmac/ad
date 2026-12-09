@@ -20,9 +20,17 @@ export const SLOTS = ["manana", "tarde"];
 /** `lang`: the language the source was published in (ISO 639-1); the notes are always in Spanish. */
 const Source = z.object({ name: z.string(), url: z.string().nullable(), lang: z.string().nullable() });
 
-/** `stock`: a photo found by searching (an archive photo), not the source's own. */
+/** `stock`: a photo found by searching (an archive photo), not the source's own. `backup`: an archive photo the app
+ * shows instead when the outlet's own stops loading. */
 const Image = z
-  .object({ url: z.string(), color: z.string().nullable().optional(), alt: z.string(), credit: z.string().nullable(), stock: z.boolean().optional() })
+  .object({
+    url: z.string(),
+    color: z.string().nullable().optional(),
+    alt: z.string(),
+    credit: z.string().nullable(),
+    stock: z.boolean().optional(),
+    backup: z.object({ url: z.string(), credit: z.string().nullable() }).optional(),
+  })
   .nullable();
 
 export const Snippet = z.object({

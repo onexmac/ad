@@ -339,6 +339,14 @@ export function Gallery({
                     src={m.src}
                     alt={m.alt}
                     draggable={false}
+                    // The photo that didn't load on its page doesn't here either: its stand-in (1.3.7).
+                    onError={(e) => {
+                      const im = e.currentTarget;
+                      if (m.backup && im.dataset.alt !== "1") {
+                        im.dataset.alt = "1";
+                        im.src = m.backup;
+                      }
+                    }}
                     onLoad={(e) => {
                       const im = e.currentTarget;
                       if (im.naturalWidth) setAspects((a) => a.map((v, k) => (k === i ? im.naturalWidth / im.naturalHeight : v)));

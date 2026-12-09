@@ -13,7 +13,7 @@ import type { Category, Edition, Indicator, Note, Picture, Subject, Weather } fr
  * from the files (lib/noticss/archive.ts).
  */
 
-type RawImage = { url: string; color?: string | null; alt: string; credit: string | null } | null | undefined;
+type RawImage = { url: string; color?: string | null; alt: string; credit: string | null; backup?: { url: string; credit: string | null } } | null | undefined;
 type RawNote = Omit<Note, "image" | "corrected" | "why"> & { image: RawImage; corrected?: string | null; why: string | null };
 type RawSubject = Omit<Subject, "image" | "notes" | "scope" | "headline"> & { image?: RawImage; scope?: "cr" | "mundo"; headline?: boolean; snippets: RawNote[] };
 export type RawEdition = {
@@ -31,7 +31,8 @@ const picture = (im: RawImage): Picture | null => {
   if (!im) return null;
   const url = im.color ?? im.url;
   // Newer editions link the outlet's own photo; the first ones carry theirs.
-  if (/^https?:\/\//.test(url)) return { src: url, alt: im.alt, credit: im.credit };
+  // An archive stand-in, where the outlet's photo may stop loading (1.3.7).
+  if (/^https?:\/\//.test(url)) return { src: url, alt: im.alt, credit: im.credit, ...(im.backup ? { backup: { src: im.backup.url, credit: im.backup.credit } } : {}) };
   return { src: SHOTS + url.split("/").pop()!, alt: im.alt, credit: im.credit };
 };
 

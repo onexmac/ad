@@ -303,6 +303,7 @@ async function openverse(query, n) {
       .filter((r) => r.url && (r.width == null || r.width >= 640) && (r.height == null || r.height >= 400) && r.filetype !== "svg" && !/\.svg$/i.test(r.url))
       .map((r) => ({
         url: rendition(r.url, r.width),
+        w: r.width ?? null,
         credit: [strip(r.creator), r.provider === "wikimedia" ? "Wikimedia Commons" : r.source || r.provider, LICENSES[r.license] ?? String(r.license || "").toUpperCase()]
           .filter(Boolean)
           .join(" · "),
@@ -329,6 +330,7 @@ async function commons(query, n) {
       .filter((i) => i && /^image\/(jpeg|png|webp)$/.test(i.mime) && i.width >= 640 && i.height >= 400)
       .map((i) => ({
         url: i.thumburl || i.url,
+        w: i.width,
         credit: [strip(i.extmetadata?.Artist?.value), "Wikimedia Commons", strip(i.extmetadata?.LicenseShortName?.value)].filter(Boolean).join(" · "),
       }));
   } catch {
@@ -336,11 +338,66 @@ async function commons(query, n) {
   }
 }
 
-/** Photos matching a query: Openverse, and Wikimedia Commons too when that is not enough. */
+/** Photos matching a query: Openverse, and Wikimedia Commons too when that is not enough. HD ones (1200 px
+ * across or more, where the size is known) first, in random order, so the same story doesn't always get the
+ * same photo (Marcos, 9 Dec: "randomly select an HD photo"). */
 async function search(query, n) {
   await pause(350); // gentle on the free APIs
   const found = await openverse(query, n);
-  return found.length >= n / 2 ? found : [...found, ...(await commons(query, n))];
+  const all = found.length >= n / 2 ? found : [...found, ...(await commons(query, n))];
+  const hd = all.filter((h) => h.w == null || h.w >= 1200);
+  return [...shuffle(hd), ...shuffle(all.filter((h) => !hd.includes(h)))];
+}
+const shuffle = (a) => {
+  const b = [...a];
+  for (let i = b.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [b[i], b[j]] = [b[j], b[i]];
+  }
+  return b;
+};
+
+/**
+ * Topics with a photo of their own, searched before anything else when a story has no photo of its own (Marcos,
+ * 9 Dec: "Talks about ai? Put an envidia thing. Talks about tesla out elon, new article about the finals, put a
+ * finals game image."). Tested on the storyline's title, synopsis, tags and headlines.
+ */
+const TOPICS = [
+  {
+    name: "ai",
+    test: (t) => /\b(IA|AI|LLMs?|GPUs?)\b/.test(t) || /inteligencia artificial|artificial intelligence|OpenAI|ChatGPT|Anthropic|\bClaude\b|\bGemini\b|\bchatbots?\b|\bNvidia\b/i.test(t),
+    queries: ["NVIDIA GPU", "NVIDIA graphics card", "Jensen Huang NVIDIA", "NVIDIA headquarters Santa Clara", "NVIDIA DGX"],
+  },
+  { name: "tesla", test: (t) => /\bTesla\b|\bMusk\b/.test(t), queries: ["Elon Musk", "Elon Musk Tesla"] },
+  { name: "finals", test: (t) => /THE FINALS|Embark Studios|\bThe Finals\b[^.]*\b(juego|videojuego|shooter|game|temporada|season|Embark)\b/i.test(t), steam: 2073850, credit: "Embark Studios · Steam" },
+];
+const topicsOf = (s) => {
+  const text = [s.title, s.synopsis, ...(s.snippets ?? []).flatMap((n) => [n.headline, ...(n.tags ?? [])])].filter(Boolean).join(" · ");
+  return TOPICS.filter((t) => t.test(text));
+};
+
+/** A game's own screenshots on its Steam page (1920 px across), for a story about it. */
+const steamCache = new Map();
+async function steam(app, credit) {
+  if (!steamCache.has(app))
+    steamCache.set(
+      app,
+      get(`https://store.steampowered.com/api/appdetails?appids=${app}&l=english`, { headers: { accept: "application/json" } })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => (d?.[app]?.data?.screenshots ?? []).map((x) => ({ url: x.path_full.split("?")[0], w: 1920, credit })))
+        .catch(() => []),
+    );
+  return shuffle(await steamCache.get(app));
+}
+/** The photos a topic offers: its game's screenshots, or its queries' search. */
+async function topicHits(topic, n) {
+  if (topic.steam) return steam(topic.steam, topic.credit);
+  const out = [];
+  for (const q of shuffle(topic.queries)) {
+    if (out.length >= n) break;
+    out.push(...(await search(q, Math.min(20, n + 6))));
+  }
+  return out;
 }
 
 const archive = (hit, alt) => ({ url: hit.url, color: hit.url, alt, credit: `Archivo · ${hit.credit}`, stock: true });
@@ -353,7 +410,11 @@ async function fillSearched(subjects, used) {
   let searched = 0;
   const out = [];
   for (const s of subjects) {
-    const want = (s.image ? 0 : 1) + s.snippets.filter((n) => !n.image).length;
+    // A photo for every picture still missing one, and a stand-in for every outlet's photo (it may stop loading
+    // later: the app swaps to it). Archive photos already found are steady and get none.
+    const lacking = (s.image ? 0 : 1) + s.snippets.filter((n) => !n.image).length;
+    const spare = [s.image, ...s.snippets.map((n) => n.image)].filter((im) => im && !im.stock && !im.backup).length;
+    const want = lacking + spare;
     if (!want) {
       out.push(s);
       continue;
@@ -361,19 +422,36 @@ async function fillSearched(subjects, used) {
     const tags = [...new Set(s.snippets.flatMap((n) => n.tags ?? []))].slice(0, 4).join(" ");
     const queries = [s.imageQuery, broader(s.imageQuery), tags, ...(LENS_QUERY[s.category] ?? [])].filter((q) => q && q.trim());
     const hits = [];
-    for (const q of queries) {
-      if (hits.length >= want) break;
-      for (const h of await search(q, Math.min(20, want + 10))) {
+    const take = async (list) => {
+      for (const h of list) {
         if (hits.length >= want) break;
         if (used.has(h.url) || hits.some((x) => x.url === h.url)) continue;
         if (await isImage(h.url)) hits.push(h);
       }
+    };
+    // The story's topic first (AI, Tesla, THE FINALS), then its own query, then broader ones.
+    for (const t of topicsOf(s)) if (hits.length < want) await take(await topicHits(t, want));
+    for (const q of queries) {
+      if (hits.length >= want) break;
+      await take(await search(q, Math.min(20, want + 10)));
     }
     hits.forEach((h) => used.add(h.url));
     searched += hits.length;
     let k = 0;
-    const image = s.image ?? (hits[k] ? archive(hits[k++], s.title) : null);
-    out.push({ ...s, image, snippets: s.snippets.map((n) => (n.image || !hits[k] ? n : { ...n, image: archive(hits[k++], n.headline) })) });
+    const next = () => hits[k++] ?? null;
+    const fill = (im, alt) => {
+      if (!im) {
+        const h = next();
+        return h ? archive(h, alt) : null;
+      }
+      if (im.stock || im.backup) return im;
+      const h = next();
+      return h ? { ...im, backup: { url: h.url, credit: archive(h, alt).credit } } : im;
+    };
+    // Missing pictures are served first, stand-ins after.
+    const image = s.image ? s.image : fill(null, s.title);
+    const notes = s.snippets.map((n) => (n.image ? n : { ...n, image: fill(null, n.headline) }));
+    out.push({ ...s, image: fill(image, s.title), snippets: notes.map((n) => ({ ...n, image: fill(n.image, n.headline) })) });
   }
   return { subjects: out, searched };
 }

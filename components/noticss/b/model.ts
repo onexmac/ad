@@ -115,7 +115,7 @@ export function stacksOf(cards: Card[]): Stacks {
 }
 
 /** Media a card shows at its top: photos today, vertical shorts later. */
-export type Media = { card: number; kind: "image"; src: string; alt: string; kicker: string; title: string; credit: string | null };
+export type Media = { card: number; kind: "image"; src: string; backup?: string; alt: string; kicker: string; title: string; credit: string | null };
 
 const storyCards = (prefix: string, subs: Subject[], from?: EditionRef, suggested?: Suggested, notes = Infinity) =>
   subs.flatMap((whole): Card[] => {
@@ -317,9 +317,9 @@ export function mediaOf(section: SectionDef): Media[] {
   const out: Media[] = [];
   section.cards.forEach((c, i) => {
     if (c.type === "subject" && c.subject.image)
-      out.push({ card: i, kind: "image", src: c.subject.image.src, alt: c.subject.image.alt, kicker: categoryName[c.subject.category], title: c.subject.title, credit: c.subject.image.credit });
+      out.push({ card: i, kind: "image", src: c.subject.image.src, backup: c.subject.image.backup?.src, alt: c.subject.image.alt, kicker: categoryName[c.subject.category], title: c.subject.title, credit: c.subject.image.credit });
     if (c.type === "note" && c.note.image)
-      out.push({ card: i, kind: "image", src: c.note.image.src, alt: c.note.image.alt, kicker: categoryName[c.subject.category], title: c.note.headline, credit: c.note.image.credit });
+      out.push({ card: i, kind: "image", src: c.note.image.src, backup: c.note.image.backup?.src, alt: c.note.image.alt, kicker: categoryName[c.subject.category], title: c.note.headline, credit: c.note.image.credit });
   });
   return out;
 }

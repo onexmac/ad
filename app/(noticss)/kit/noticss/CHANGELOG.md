@@ -29,7 +29,22 @@ Each entry gives the date and time in Costa Rica, the commit, and the pull reque
 - **1.3.4** Don't show a photo at the size its site gives it: a phone keeps every picture on the page decoded at its own size (4 bytes a pixel), whatever size it is shown at, and iOS ends the tab when they add up. Ask for the size it is shown at; count pixels, not bytes.
 - **1.3.5** Don't say the date more than once on the main: the cover's line is the date; the chip says the edition's number and slot, and a card or a note shows a date only when it is from another day.
 
-Open: none on record.
+Open: no new edition since 6 December. Every scheduled run since then stops at the brief: the Anthropic API account the pipeline uses is out of credit ("Your credit balance is too low to access the Anthropic API"). It comes back with credit; nothing in the code needs changing.
+
+## 1.3.9 · 2026-12-09 09:40
+
+**Claude:** A story without a photo now gets one on its own topic: NVIDIA for AI, Elon for Tesla, the game itself for THE FINALS. Every outlet's photo also carries a stand-in, so a link that dies takes the stand-in instead of leaving the N on grey.
+
+Asked by Marcos, 9 Dec: "If a news doesn't have a photo or cannot fetch look into that topic and randomly select an HD photo to put in place. Talks about ai? Put an envidia thing. Talks about tesla out elon, new article about the finals, put a finals game image."
+
+- Topics first. When a storyline or a note has no photo of its own, the pipeline checks its title, synopsis, headlines and tags for a topic with photos of its own, before its own search words:
+  - AI (IA, AI, OpenAI, ChatGPT, Anthropic, Gemini, chatbots, Nvidia…): NVIDIA's GPUs, headquarters, DGX and Jensen Huang, from Wikimedia Commons and Openverse.
+  - Tesla or Musk: Elon Musk.
+  - THE FINALS (or Embark Studios): the game's own 1920 × 1080 screenshots from its Steam page, credited "Embark Studios · Steam".
+- HD and random. Searched photos 1200 px across or wider come first, shuffled, so the same story doesn't always get the same picture. Smaller ones are the fallback.
+- Can't fetch. The pipeline already dropped an outlet's photo that didn't answer when the edition was made. Now every outlet's photo also gets a stand-in, an archive photo from the same search, different from every other photo in the edition. If the photo stops loading later, on the cover, a card, a page or the gallery, the app shows the stand-in. Only a stand-in that fails too leaves the N on grey.
+- The photos run (`--photos`, the workflow's "photos: yes") adds stand-ins to the editions already published. Without the model (no credit), it searches older storylines by their tags and lens instead of failing.
+- Tested here: an AI story got NVIDIA's headquarters, a Tesla story kept Reuters' photo with Elon's Roadster as its stand-in, a THE FINALS story got a Steam screenshot. With La Nación's photo blocked on the cover's first card, the app showed the stand-in. ([#PR](PRLINK))
 
 ## 1.3.6 · 2026-12-03 10:15
 

@@ -156,14 +156,14 @@ function Following({ section, index, count, photoX }: { section: SectionDef; ind
  * skeleton (the N on blue-grey), the N in the open part between the title and
  * the tray, under the cover's own shade.
  */
-function CoverPhoto({ image, photoX, filter }: { image: { src: string; alt: string }; photoX: MotionValue<number>; filter: string }) {
-  const { bind: shotRef, state: shotState, failed: shotFailed, onLoad: shotLoad, onError: shotError, imgClass: shotClass } = useShot(image.src);
+function CoverPhoto({ image, photoX, filter }: { image: { src: string; alt: string; backup?: { src: string } }; photoX: MotionValue<number>; filter: string }) {
+  const { src: shotSrc, bind: shotRef, state: shotState, failed: shotFailed, onLoad: shotLoad, onError: shotError, imgClass: shotClass } = useShot(image.src, image.backup?.src);
   return (
     <>
       <ShotGround state={shotState} at="50% 47%" size={0.22} max={104} />
       <motion.img
         ref={shotRef}
-        src={photoAt(image.src, "cover")}
+        src={photoAt(shotSrc, "cover")}
         alt={shotFailed ? "" : image.alt}
         draggable={false}
         onLoad={shotLoad}

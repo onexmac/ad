@@ -11,6 +11,8 @@ export type Picture = {
   src: string;
   alt: string;
   credit: string | null;
+  /** An archive photo shown instead when this one doesn't load (a linked photo can disappear). */
+  backup?: { src: string; credit: string | null };
 };
 
 export type Note = {

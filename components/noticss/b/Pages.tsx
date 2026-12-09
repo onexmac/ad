@@ -133,7 +133,7 @@ function PageBody({
  */
 export const Peek = memo(function Peek({ card, light }: { card: Card; light: boolean }) {
   const img = card.type === "subject" ? card.subject.image : card.type === "note" ? card.note.image : null;
-  const { bind: shotRef, state: shotState, onLoad: shotLoad, onError: shotError, imgClass: shotClass } = useShot(img && !light ? img.src : null);
+  const { src: shotSrc, bind: shotRef, state: shotState, onLoad: shotLoad, onError: shotError, imgClass: shotClass } = useShot(img && !light ? img.src : null, img?.backup?.src);
   return (
     <div className="h-full w-full bg-ground">
       {img ? (
@@ -143,7 +143,7 @@ export const Peek = memo(function Peek({ card, light }: { card: Card; light: boo
             // eslint-disable-next-line @next/next/no-img-element
             <img
               ref={shotRef}
-              src={photoAt(img.src, "card")}
+              src={photoAt(shotSrc, "card")}
               alt=""
               decoding="async"
               draggable={false}
@@ -383,6 +383,7 @@ function StackGap({ onHome }: { onHome: () => void }) {
  */
 function Media({
   src,
+  backup,
   alt,
   photo,
   h,
@@ -390,6 +391,8 @@ function Media({
   markAt,
 }: {
   src: string;
+  /** The stand-in when the photo doesn't load. */
+  backup?: string;
   alt: string;
   photo: RefObject<HTMLDivElement | null>;
   h: number | string;
@@ -397,7 +400,7 @@ function Media({
   /** Where the skeleton's N sits (a storyline's page sets its words over the lower half of its photo). */
   markAt?: string;
 }) {
-  const { bind: shotRef, state: shotState, ready: shotReady, failed: shotFailed, onLoad: shotLoad, onError: shotError, imgClass: shotClass } = useShot(src);
+  const { src: shotSrc, bind: shotRef, state: shotState, ready: shotReady, failed: shotFailed, onLoad: shotLoad, onError: shotError, imgClass: shotClass } = useShot(src, backup);
   // Small on the tray; once its card opens, the large one on the same element (kept after: it is in by then).
   const size = useContext(Sized);
   const [big, setBig] = useState(size === "page");
@@ -410,7 +413,7 @@ function Media({
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           ref={shotRef}
-          src={photoAt(src, big ? "page" : "card")}
+          src={photoAt(shotSrc, big ? "page" : "card")}
           alt={shotFailed ? "" : alt}
           decoding="async"
           draggable={false}
@@ -460,7 +463,7 @@ function SubjectPage({
   return (
     <div className={`min-h-full bg-ground ${flow ? "pb-12" : "pb-[calc(110px+var(--sab))]"}`}>
       <div data-head className="relative" style={{ height: h }}>
-        {subject.image ? <Media src={subject.image.src} alt={subject.image.alt} photo={photo} h={h} id={id} markAt="50% 30%" /> : <div className="absolute inset-0 bg-paper" />}
+        {subject.image ? <Media src={subject.image.src} backup={subject.image.backup?.src} alt={subject.image.alt} photo={photo} h={h} id={id} markAt="50% 30%" /> : <div className="absolute inset-0 bg-paper" />}
         <div className={`pointer-events-none absolute inset-0 ${subject.image ? "bg-[linear-gradient(180deg,rgba(0,0,0,0)_30%,rgba(0,0,0,.78)_78%)]" : ""}`} />
         <div className={`pointer-events-none absolute inset-x-0 bottom-0 px-6 pb-[calc(96px+var(--sab))] ${subject.image ? "text-paper" : "text-ink"}`}>
           {suggested ? <SuggestedMark suggested={suggested} onPhoto={!!subject.image} /> : null}
@@ -539,7 +542,7 @@ function NotePage({
   return (
     <div className={`min-h-full bg-ground ${flow ? "pb-12" : "pb-[calc(120px+var(--sab))]"}`}>
       {note.image ? (
-        <Media src={note.image.src} alt={note.image.alt} photo={photo} h={Math.round(h * 0.52)} id={id} />
+        <Media src={note.image.src} backup={note.image.backup?.src} alt={note.image.alt} photo={photo} h={Math.round(h * 0.52)} id={id} />
       ) : (
         <div data-head className="relative flex items-end overflow-hidden bg-paper px-6 pb-6" style={{ height: Math.round(h * 0.44) }}>
           <span className="pointer-events-none absolute -right-4 -top-10 select-none text-[260px] italic leading-none text-accent/10">
