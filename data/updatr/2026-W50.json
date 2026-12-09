@@ -3,7 +3,7 @@
   "year": 2026,
   "week": 50,
   "date": "2026-12-09",
-  "updatedAt": "2026-12-09T14:22:39.651Z",
+  "updatedAt": "2026-12-09T15:35:06.518Z",
   "isSample": false,
   "items": [
     {
@@ -588,6 +588,439 @@
       "added": "2026-12-07"
     },
     {
+      "id": "rdr-new-dokev-gameplay-to-premiere-on-decemb",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "DokeV gameplay premieres December 16",
+      "dek": "Pearl Abyss will show new DokeV gameplay on YouTube on Dec 16, the first major look in years.",
+      "body": [
+        "Pearl Abyss will premiere new gameplay for its open-world action adventure DokeV on December 16 at 6:00 a.m. PT / 9:00 a.m. ET. It will stream on YouTube, and a teaser trailer is out.",
+        "DokeV was announced in November 2019 alongside Crimson Desert and PLAN 8. Its latest trailer came in December 2021. Pearl Abyss said earlier this year that DokeV and PLAN 8 are both still in development, with DokeV getting priority."
+      ],
+      "date": "2026-12-09",
+      "when": "2026-12-16",
+      "tags": [
+        "dokev",
+        "pearl abyss",
+        "gameplay"
+      ],
+      "genre": "Open-world action advent",
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/new-dokev-gameplay-to-premiere-on-december-16-teaser-trailer",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/DokeV-Tease_12-09-26.jpg",
+      "random": true,
+      "added": "2026-12-09"
+    },
+    {
+      "id": "rdr-anime-inspired-beat-em-up-rpg-unrivaled",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 1,
+      "title": "Anime-style brawler Unrivaled Under The Sun announced",
+      "dek": "Brazilian studio Ragdoll Frog reveals a martial-arts beat 'em up RPG for PC via Steam, with no release date.",
+      "body": [
+        "Ragdoll Frog has announced Unrivaled Under The Sun, a single-player beat 'em up RPG inspired by martial arts movies and anime. It is coming to PC through Steam, and no release date has been given.",
+        "You play Laura, a novice fighter in a tournament run by Onyx Corp., an evil corporation taking over the island and its culture. The game follows her matches, training and relationships with other competitors. An announcement trailer and first screenshots are out."
+      ],
+      "date": "2026-12-08",
+      "tags": [
+        "announcement",
+        "pc",
+        "beat 'em up"
+      ],
+      "genre": "Beat 'em up RPG",
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/anime-inspired-beat-em-up-rpg-unrivaled-under-the-sun-announced-for-pc",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Unrivaled-Under-The-Sun_2026_12-08-26_024.jpg",
+      "random": true,
+      "added": "2026-12-09"
+    },
+    {
+      "id": "rdr-injustice-3-art-and-screenshots-appear-t",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Injustice 3 art reportedly leaked before The Game Awards",
+      "dek": "Key art and screenshots allegedly leaked; a reveal at Thursday's Game Awards looks likely.",
+      "body": [
+        "Artwork and screenshots that appear to show Injustice 3 were posted on X and then removed after a copyright request. The images were already saved and are spreading online.",
+        "A takedown does not prove authenticity, but it lends the leak some credibility. The Game Awards take place Thursday, so an official reveal there seems likely if the images are real."
+      ],
+      "date": "2026-12-09",
+      "tags": [
+        "injustice 3",
+        "leak",
+        "game awards"
+      ],
+      "genre": "Fighting",
+      "source": "VGC",
+      "url": "https://videogameschronicle.com/news/injustice-3-art-and-screenshots-appear-to-have-leaked-before-a-potential-reveal-at-the-game-awards",
+      "image": "https://www.videogameschronicle.com/files/2025/05/INJUSTICE_11.webp",
+      "random": true,
+      "added": "2026-12-09"
+    },
+    {
+      "id": "rdr-od-actor-hunter-schafer-set-for-a-game-a",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "OD star Hunter Schafer to present at Game Awards",
+      "dek": "Her appearance fuels speculation of a new Kojima OD trailer at this week's show.",
+      "body": [
+        "Hunter Schafer, a star of Hideo Kojima's horror game OD, is confirmed as a presenter at The Game Awards later this week. Geoff Keighley's announcement called her one of the stars of OD.",
+        "OD was first revealed at the show, and Kojima projects often appear there. That makes a trailer plausible, though nothing is confirmed."
+      ],
+      "date": "2026-12-09",
+      "tags": [
+        "od",
+        "kojima",
+        "game awards"
+      ],
+      "genre": "Horror",
+      "source": "GamesRadar+",
+      "url": "https://gamesradar.com/games/horror/od-actor-hunter-schafer-set-for-a-game-awards-appearance-sparking-speculation-hideo-kojimas-mysterious-horror-game-might-appear",
+      "image": "https://cdn.mos.cms.futurecdn.net/PEb78E4sEcN8gNpGD3DSLK-1920-80.jpg",
+      "random": true,
+      "added": "2026-12-09"
+    },
+    {
+      "id": "rdr-first-trailer-for-fallout-reality-show-h",
+      "franchise": "radar",
+      "kind": "tv",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Fallout reality show trailer released",
+      "dek": "Fallout Shelter: The Experiment puts 30 people in two vaults for $1 million, premiering January 13 on Prime Video.",
+      "body": [
+        "Prime Video released the first trailer for Fallout Shelter: The Experiment. Thirty contestants split into two vaults, one governed collectively and one led by an elected overseer, and face drills and dilemmas until one remains to win $1 million.",
+        "It premieres January 13 on Prime Video. Producers include the Fallout show's Kilter Films team, Bethesda's Todd Howard and James Altman, and Studio Lambert. Fallout season 3 is expected in 2027."
+      ],
+      "date": "2026-12-08",
+      "when": "2027-01-13",
+      "tags": [
+        "fallout",
+        "prime video",
+        "reality show"
+      ],
+      "source": "GameSpot",
+      "url": "https://gamespot.com/articles/first-trailer-for-fallout-reality-show-has-30-people-competing-to-win-1-million",
+      "image": "https://www.gamespot.com/wp-content/uploads/2026/12/fallout.png?w=300",
+      "random": true,
+      "added": "2026-12-09"
+    },
+    {
+      "id": "rdr-path-of-exile-2-s-1-0-patch-notes-are-36",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 3,
+      "title": "Path of Exile 2 1.0 patch notes: key changes",
+      "dek": "The 36,000-word 1.0 patch lands December 11 with two new classes and the final campaign acts.",
+      "body": [
+        "Path of Exile 2 reaches full 1.0 on December 11 with one huge patch whose notes run over 36,000 words. PC Gamer picked out the changes it considers most important.",
+        "The biggest additions are the last two campaign acts and the Shadow and Duelist classes. The Shadow uses stealth, daggers and explosive traps; the Duelist wields swords, with a spinning attack or a two-hander. Weapons are class agnostic."
+      ],
+      "date": "2026-12-08",
+      "when": "2026-12-11",
+      "tags": [
+        "path of exile 2",
+        "1.0",
+        "patch"
+      ],
+      "genre": "Action RPG",
+      "source": "PC Gamer",
+      "url": "https://pcgamer.com/games/rpg/path-of-exile-2s-1-0-patch-notes-are-36-000-words-long-heres-what-you-need-to-know-before-launch",
+      "image": "https://cdn.mos.cms.futurecdn.net/B5VRFa6jD3SfMuD84K8N2H-1920-80.jpg",
+      "video": {
+        "id": "DIvu2oVc7jY",
+        "kind": "video",
+        "title": "Path of Exile 2: Keyboard/Mouse & Controller Hotswapping",
+        "by": "Path of Exile",
+        "thumb": "https://i.ytimg.com/vi/DIvu2oVc7jY/maxresdefault.jpg"
+      },
+      "random": true,
+      "added": "2026-12-09"
+    },
+    {
+      "id": "rdr-ghost-of-tsushima-anime-gets-first-trail",
+      "franchise": "radar",
+      "kind": "tv",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Ghost of Tsushima: Legends anime gets first trailer",
+      "dek": "Crunchyroll's short teaser shows the 1274 Mongol invasion; the anime arrives in 2028.",
+      "body": [
+        "Crunchyroll posted a first-look trailer for the Ghost of Tsushima: Legends anime on December 8. The brief clip is brutal, showing invaders massacring peasants and samurai in 1274.",
+        "Khotun Kan leads the army, and oni and other creatures appear. The trailer is mostly 3D animation. The anime is due sometime in 2028."
+      ],
+      "date": "2026-12-08",
+      "when": "2026-12-08",
+      "tags": [
+        "ghost of tsushima",
+        "anime",
+        "crunchyroll"
+      ],
+      "source": "GameSpot",
+      "url": "https://gamespot.com/articles/ghost-of-tsushima-anime-gets-first-trailer-and-it-looks-gruesome",
+      "also": [
+        "https://gematsu.com/2026/12/ghost-of-tsushima-legends-anime-first-look-trailer"
+      ],
+      "image": "https://www.gamespot.com/wp-content/uploads/2026/12/gotla-image.jpg?w=300",
+      "random": true,
+      "added": "2026-12-09"
+    },
+    {
+      "id": "rdr-star-wars-galactic-racer-gets-free-speed",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "live",
+      "importance": 2,
+      "title": "Star Wars Galactic Racer gets Speed Legends update",
+      "dek": "Free update adds two podracers, eight scenarios, private lobbies and input rebinding, plus paid speeder DLC.",
+      "body": [
+        "Star Wars: Galactic Racer's first major update, Speed Legends, is free. It adds podracers Clegg Holdfast and Mawhonic, eight single-player Scenarios, private lobbies for up to six players, and input rebinding.",
+        "The first paid DLC adds the M-68 Landspeeder from Solo and three Mandalorian-inspired speeders. Each vehicle comes with its own Arcade event and leaderboards."
+      ],
+      "date": "2026-12-07",
+      "tags": [
+        "star wars",
+        "update",
+        "dlc"
+      ],
+      "genre": "Racing",
+      "source": "VGC",
+      "url": "https://videogameschronicle.com/news/star-wars-galactic-racer-gets-free-speed-legends-update-adding-new-racers-scenarios-and-private-lobbies",
+      "image": "https://www.videogameschronicle.com/files/2026/12/videoframe_14075.jpg",
+      "random": true,
+      "added": "2026-12-09"
+    },
+    {
+      "id": "rdr-silver-palace-version-1-0-burned-to-cind",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Silver Palace launches December 14",
+      "dek": "The free-to-play detective ARPG arrives on mobile, PC and PS5 with over 30 million pre-registrations.",
+      "body": [
+        "Silver Palace launches worldwide December 14 (UTC+8) on Android, iOS, PC and PS5. It is free to play and has passed 30 million pre-registrations.",
+        "A launch trailer and preview covered content, launch rewards and global collaboration plans. The game is a Victorian-inspired open-world detective ARPG built on Unreal Engine 5."
+      ],
+      "date": "2026-12-05",
+      "when": "2026-12-14",
+      "tags": [
+        "silver palace",
+        "launch",
+        "free-to-play"
+      ],
+      "genre": "Open-world ARPG",
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/silver-palace-version-1-0-burned-to-cinders-launch-trailer-details",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Silver-Palace_2026_12-05-26_004.jpg",
+      "random": true,
+      "added": "2026-12-09"
+    },
+    {
+      "id": "rdr-back-4-blood-2-leaked-by-steamdb-beta-te",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Back 4 Blood 2 appears in SteamDB beta listing",
+      "dek": "A closed beta listing for a sequel surfaced two days before The Game Awards, with no developer named.",
+      "body": [
+        "Back 4 Blood 2 appeared as a closed beta test on SteamDB. The listing first showed on November 17, with name and key art added December 7. No developer is listed.",
+        "Turtle Rock said in 2023 it was moving on from the original. Whether it is behind this is unknown, and a Game Awards reveal is unconfirmed."
+      ],
+      "date": "2026-12-08",
+      "tags": [
+        "back 4 blood 2",
+        "leak"
+      ],
+      "genre": "Co-op shooter",
+      "source": "PC Gamer",
+      "url": "https://pcgamer.com/games/fps/back-4-blood-2-leaked-by-steamdb-beta-test-listing",
+      "also": [
+        "https://gematsu.com/2026/12/back-4-blood-2-closed-beta-test-appears-on-steamdb"
+      ],
+      "image": "https://cdn.mos.cms.futurecdn.net/FwMPPQxsYc9HfXWamPPJZP-1920-80.jpg",
+      "random": true,
+      "added": "2026-12-09"
+    },
+    {
+      "id": "rdr-sonic-the-hedgehog-4-trailer-has-metal-s",
+      "franchise": "radar",
+      "kind": "movie",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Sonic the Hedgehog 4 first trailer arrives",
+      "dek": "The movie trailer features Amy, Metal Sonic, Shadow and a time-travel plot from Robotnik.",
+      "body": [
+        "The first trailer for Sonic the Hedgehog 4 is out. Amy arrives warning that Robotnik is alive and plans to rewrite history, using a new creation, Metal Sonic.",
+        "A separate teaser follows Agent Stone, played by Nick Offerman. Jeff Fowler returns to direct, with Ben Schwartz, Idris Elba and Colleen O'Shaughnessey back. Filming ran March to May 2026."
+      ],
+      "date": "2026-12-08",
+      "tags": [
+        "sonic",
+        "movie",
+        "trailer"
+      ],
+      "source": "GameSpot",
+      "url": "https://gamespot.com/articles/sonic-the-hedgehog-4-trailer",
+      "image": "https://www.gamespot.com/wp-content/uploads/2026/12/Sonic-4.jpg?w=300",
+      "random": true,
+      "added": "2026-12-09"
+    },
+    {
+      "id": "rdr-echoes-of-aincrad-sword-art-online-dlc-g",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Echoes of Aincrad DLC Genesis Maidens out December 18",
+      "dek": "New story, side quests, ally Mito and armor enhancement arrive Dec 18.",
+      "body": [
+        "Genesis Maidens, DLC for Echoes of Aincrad: Sword Art Online, launches December 18. It adds a new storyline and side quests across new areas of Floors 1 and 2.",
+        "Mito joins the party, bringing a curved sword weapon type plus her own combination and support skills. The DLC also adds armor enhancement with passive effects."
+      ],
+      "date": "2026-12-09",
+      "when": "2026-12-18",
+      "tags": [
+        "sword art online",
+        "dlc"
+      ],
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/echoes-of-aincrad-sword-art-online-dlc-genesis-maidens-launches-december-18",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/SAO-DLC_12-09-26.jpg",
+      "random": true,
+      "added": "2026-12-09"
+    },
+    {
+      "id": "rdr-ex-blizzard-cco-s-studio-shuts-down-afte",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Rob Pardo's Bonfire Studios closing; Arkheron shuts Dec 31",
+      "dek": "Early access fell short, so the studio is closing and Arkheron's servers go offline December 31.",
+      "body": [
+        "Rob Pardo, ex-Blizzard CCO, announced Bonfire Studios is closing after Arkheron's early access fell short of the players and revenue needed. Funding has run out.",
+        "Arkheron's servers shut down December 31. The studio opened in 2016 and had worked on the game since 2018."
+      ],
+      "date": "2026-12-08",
+      "tags": [
+        "arkheron",
+        "studio closure"
+      ],
+      "source": "PC Gamer",
+      "url": "https://pcgamer.com/games/action/ex-blizzard-ccos-studio-shuts-down-after-its-first-games-early-access-were-clearly-much-better-at-making-games-than-we-are-at-marketing-them",
+      "image": "https://cdn.mos.cms.futurecdn.net/oLrVTyJmcbJF6e84fPKViX-1920-80.png",
+      "random": true,
+      "added": "2026-12-09"
+    },
+    {
+      "id": "rdr-the-hong-kong-massacre-dlc-the-reaper-an",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 1,
+      "title": "The Hong Kong Massacre gets The Reaper DLC",
+      "dek": "A $2.99 DLC with 12 scenarios launches on PC December 17; consoles follow in early 2027.",
+      "body": [
+        "The Reaper DLC for The Hong Kong Massacre launches on PC December 17 for $2.99 / €2.89 / £2.39. Console versions follow in early 2027.",
+        "It adds 12 scenarios across four maps: one new location and three existing maps redesigned with new layouts, enemy placements and spawn points."
+      ],
+      "date": "2026-12-08",
+      "when": "2026-12-17",
+      "tags": [
+        "dlc",
+        "the hong kong massacre"
+      ],
+      "genre": "Top-down shooter",
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/the-hong-kong-massacre-dlc-the-reaper-announced",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Hong-Kong-Massacre-DLC_12-08-26.jpg",
+      "random": true,
+      "added": "2026-12-09"
+    },
+    {
+      "id": "rdr-a-new-technology-that-will-literally-cha",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Keighley teases new tech at The Game Awards",
+      "dek": "A 'Soul' technology that will 'change your future' is to be revealed at the December 10 show.",
+      "body": [
+        "Geoff Keighley says a new technology will be revealed at The Game Awards on Thursday, December 10. He says it will literally change your future.",
+        "The graphic shows a 'Soul' logo on a celestial egg and a small 'c' that may hint at Coinbase. Nothing is confirmed."
+      ],
+      "date": "2026-12-04",
+      "when": "2026-12-10",
+      "tags": [
+        "game awards",
+        "tease"
+      ],
+      "source": "PC Gamer",
+      "url": "https://pcgamer.com/gaming-industry/events-conferences/a-new-technology-that-will-literally-change-your-future-will-be-revealed-at-the-game-awards-says-geoff-keighley",
+      "image": "https://cdn.mos.cms.futurecdn.net/DhEnqf9GXJjQe4EvNVtoQj-1920-80.jpg",
+      "random": true,
+      "added": "2026-12-09"
+    },
+    {
+      "id": "rdr-valor-mortis-new-game-update-launches-de",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Valor Mortis New Game+ update lands December 10",
+      "dek": "Free update adds New Game Plus with six tiers, plus bug fixes and quality-of-life tweaks.",
+      "body": [
+        "Valor Mortis gets its first major update on December 10, free for all players. It adds New Game Plus, along with community-requested fixes and tweaks.",
+        "After the final boss you trigger it at the Lantern, which resets story progress. You keep your loot, with all weapons and powers unlocked. Enemies scale up, across tiers New Game Plus 1 to 6."
+      ],
+      "date": "2026-12-07",
+      "when": "2026-12-10",
+      "tags": [
+        "valor mortis",
+        "update"
+      ],
+      "genre": "Soulslike",
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/valor-mortis-new-game-update-launches-december-10",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Valor-Mortis-Update_12-07-26.jpg",
+      "random": true,
+      "added": "2026-12-09"
+    },
+    {
+      "id": "rdr-new-pokemon-wild-card-trailer-teases-a-f",
+      "franchise": "radar",
+      "kind": "movie",
+      "status": "upcoming",
+      "importance": 1,
+      "title": "Pokémon: Wild Card movie teaser sets summer 2027",
+      "dek": "A new teaser for the Pokémon TCG-focused film points to a summer 2027 release.",
+      "body": [
+        "A new teaser for Pokémon: Wild Card shows Mikiya pulling Mimikyu as his wild card in a card battle. It is due summer 2027.",
+        "It is the first new Pokémon movie since 2020 and the first focused entirely on the trading card game. Mikiya travels from Fukuoka to Kyoto and Tokyo battling other players."
+      ],
+      "date": "2026-12-08",
+      "tags": [
+        "pokemon",
+        "movie"
+      ],
+      "source": "GamesRadar+",
+      "url": "https://gamesradar.com/entertainment/animation-movies/new-pokemon-wild-card-trailer-teases-a-fiery-showdown-release-window-and-a-whole-lot-of-mimikyu",
+      "image": "https://cdn.mos.cms.futurecdn.net/tQcDMNUXUgHf9mmmDifb5H-1920-80.jpg",
+      "random": true,
+      "added": "2026-12-09"
+    },
+    {
       "id": "rdr-neverness-to-everness-version-1-6-update",
       "franchise": "radar",
       "kind": "game",
@@ -770,110 +1203,35 @@
       "added": "2026-12-08"
     },
     {
-      "id": "rdr-kitaria-fables-2-launches-april-22-2027",
-      "franchise": "radar",
-      "kind": "game",
+      "id": "trl-sonic-hedgehog",
+      "franchise": "film",
+      "kind": "movie",
       "status": "upcoming",
       "importance": 2,
-      "title": "Kitaria Fables 2 set for April 2027 launch",
-      "dek": "The cozy action RPG sequel hits PS5, Xbox Series, Switch 2 and PC on April 22, 2027.",
+      "title": "Sonic the Hedgehog 4 – Trailer",
+      "dek": "Trailer from Paramount Pictures's channel.",
       "body": [
-        "Kitaria Fables 2 will launch on April 22, 2027 for PlayStation 5, Xbox Series, Switch 2 and PC via Steam. PQube publishes, with Secret Level Studios and Twin Hearts developing.",
-        "The story takes place after the first game and follows two new heroes: Royal Army Pathfinder Alice Skylar and local guide Dusty Tuftkin. They explore the new Arkadera Peninsula region.",
-        "Each character develops unique combat skills. Players gather materials, forge items and tend a growing farm, alone or with friends through online or couch co-op."
+        "Let’s rewrite some history. Watch the new #SonicMovie4 trailer now. Only in theatres March 19, 2027.",
+        "Sonic is back in his biggest adventure yet! Just when life in Green Hills seems back to normal, a mysterious hammer-wielding hedgehog named Amy arrives to deliver a warning; Sonic’s arch nemesis Dr. Robotnik is alive and planning to rewrite history in order to rule the world.",
+        "That is Paramount Pictures's own description of the video."
       ],
-      "date": "2026-12-05",
-      "when": "2027-04-22",
+      "date": "2026-12-09",
+      "when": "2027-03-19",
       "tags": [
-        "kitaria fables 2",
-        "rpg",
-        "release date"
+        "trailer",
+        "film"
       ],
-      "genre": "Action RPG",
-      "source": "Gematsu",
-      "url": "https://gematsu.com/2026/12/kitaria-fables-2-launches-april-22-2027",
-      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Kitaria-2-Date_12-05-26.jpg",
-      "random": true,
-      "added": "2026-12-07"
-    },
-    {
-      "id": "rdr-doom-breaker-roguelike-action-game-annou",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "upcoming",
-      "importance": 1,
-      "title": "Doom Breaker roguelike adapts popular webtoon",
-      "dek": "Offbeat's action roguelike based on the Doom Breaker webtoon is coming to PS5, Xbox Series, Switch 2 and PC.",
-      "body": [
-        "Seoul-based developer Offbeat has announced Doom Breaker, an action roguelike based on BLUE-DEEP's webtoon of the same name, published on NAVER WEBTOON. It is planned for PS5, Xbox Series, Switch 2 and PC via Steam.",
-        "You play Zephyr, who saw the world end and was sent back to the past to defy the ending written by the gods. Dungeons change each run, and players claim new powers along the way.",
-        "No release date has been announced. An announcement trailer and first screenshots are available."
-      ],
-      "date": "2026-12-04",
-      "tags": [
-        "doom breaker",
-        "roguelike",
-        "announcement"
-      ],
-      "genre": "Roguelike",
-      "source": "Gematsu",
-      "url": "https://gematsu.com/2026/12/doom-breaker-roguelike-action-game-announced-for-ps5-xbox-series-switch-2-and-pc",
-      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Doom-Breaker-Game_12-04-26.jpg",
-      "random": true,
-      "added": "2026-12-07"
-    },
-    {
-      "id": "rdr-inazuma-eleven-victory-road-content-pack",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "upcoming",
-      "importance": 2,
-      "title": "Inazuma Eleven: Victory Road demo arrives December 14",
-      "dek": "LEVEL-5 will release a content-packed demo with three story chapters on December 14.",
-      "body": [
-        "LEVEL-5 will release a demo of the soccer RPG Inazuma Eleven: Victory Road on December 14.",
-        "It includes the first three chapters of Story Mode, the Chronicle Mode \"Royal Academy is Here!\" and bot matches against four teams in BB Stadium.",
-        "The game itself is available now on PS5, Xbox Series, Switch 2, PS4, Switch and PC via Steam."
-      ],
-      "date": "2026-12-07",
-      "when": "2026-12-14",
-      "tags": [
-        "inazuma",
-        "demo"
-      ],
-      "genre": "Soccer RPG",
-      "source": "Gematsu",
-      "url": "https://gematsu.com/2026/12/inazuma-eleven-victory-road-content-packed-demo-launches-december-14",
-      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Inazuma-Eleven-Demo_12-07-26.jpg",
-      "random": true,
-      "added": "2026-12-07"
-    },
-    {
-      "id": "rdr-starfinder-afterlight-launches-in-early",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "upcoming",
-      "importance": 2,
-      "title": "Starfinder: Afterlight enters Early Access January 21",
-      "dek": "The turn-based RPG launches on Steam in Early Access with its first Act, about 10 hours of story.",
-      "body": [
-        "Starfinder: Afterlight launches in Early Access on PC via Steam on January 21, 2027. Developer Epictellers Entertainment announced it.",
-        "Early Access has Act 1, roughly 10 hours of story, with more classes and ancestries added over about a year. The full version adds Acts 2 and 3, a final companion, more locations and enemies.",
-        "It is a single-player, party-based turn-based RPG set in the Starfinder universe."
-      ],
-      "date": "2026-12-07",
-      "when": "2027-01-21",
-      "tags": [
-        "starfinder",
-        "earlyaccess",
-        "pc"
-      ],
-      "genre": "Turn-based RPG",
-      "source": "Gematsu",
-      "url": "https://gematsu.com/2026/12/starfinder-afterlight-launches-in-early-access-on-january-21-2027",
-      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Starfinder-EA-Date_12-07-26.jpg",
-      "random": true,
-      "added": "2026-12-07"
+      "source": "Paramount Pictures",
+      "url": "https://www.youtube.com/watch?v=lbnbHkpQRPw",
+      "image": "https://i.ytimg.com/vi/lbnbHkpQRPw/maxresdefault.jpg",
+      "video": {
+        "id": "lbnbHkpQRPw",
+        "kind": "video",
+        "title": "Sonic the Hedgehog 4 | Official Trailer (2027 movie)",
+        "by": "Paramount Pictures",
+        "thumb": "https://i.ytimg.com/vi/lbnbHkpQRPw/maxresdefault.jpg"
+      },
+      "reel": true
     },
     {
       "id": "trl-ancestors-humankind-odyssey-launch",
@@ -1573,6 +1931,34 @@
       "added": "2026-12-07"
     },
     {
+      "id": "sht-a-first-look-at-the-winter-festival-the-firs",
+      "franchise": "descendant",
+      "kind": "game",
+      "status": "out",
+      "importance": 1,
+      "title": "A First Look at the Winter Festival – The First Descendant",
+      "dek": "Short from The First Descendant's channel.",
+      "body": [
+        "he Lobby and Albion are getting cozy ❄️: A first look at the Winter Festival decorations, arriving Dec 17.",
+        "From The First Descendant's channel."
+      ],
+      "date": "2026-12-09",
+      "tags": [
+        "short"
+      ],
+      "source": "The First Descendant",
+      "url": "https://www.youtube.com/shorts/zLGCSV9_oLs",
+      "image": "https://i.ytimg.com/vi/zLGCSV9_oLs/oar2.jpg",
+      "video": {
+        "id": "zLGCSV9_oLs",
+        "kind": "short",
+        "title": "A First Look at the Winter Festival | The First Descendant",
+        "by": "The First Descendant",
+        "thumb": "https://i.ytimg.com/vi/zLGCSV9_oLs/oar2.jpg"
+      },
+      "reel": true
+    },
+    {
       "id": "sht-team-descendant-answers-the-call-colosseum-a",
       "franchise": "descendant",
       "kind": "game",
@@ -1776,32 +2162,24 @@
       "added": "2026-12-08"
     },
     {
-      "id": "mag-f1-az_fhcthjte",
+      "id": "mag-variety-hasan-minhaj-and-ronny-chieng-set-netflix-comedy",
       "franchise": "magz",
       "kind": "article",
       "status": "out",
       "importance": 2,
-      "title": "Radio Rewind – 2026 Abu Dhabi Grand Prix – Lenovo",
-      "dek": "From F1's channel.",
+      "title": "Hasan Minhaj and Ronny Chieng Set Netflix Comedy Special ‘Hasan Vs. Ronny’",
+      "dek": "Hasan Minhaj and Ronny Chieng are facing off in a new comedy special.",
       "body": [
-        "For the final time in 2026, we're eavesdropping on driver and team chatter as a tactical thriller unfolded in Abu Dhabi.",
-        "That is F1's own description of the video."
+        "Hasan Minhaj and Ronny Chieng are facing off in a new comedy special. The two comedians have set a Netflix special called “Hasan Vs. Ronny,” which will be released on New Year’s Eve. Billed as a comedy debate, the project sees the “ex-‘Daily Show’ colleagues and arch nemeses finally destroy one another in a dual-headlining […]"
       ],
-      "date": "2026-12-07",
+      "date": "2026-12-09",
       "tags": [
-        "sport",
-        "video"
+        "culture",
+        "magazine"
       ],
-      "source": "F1",
-      "url": "https://www.youtube.com/watch?v=AZ_fHCThJtE",
-      "image": "https://i.ytimg.com/vi/AZ_fHCThJtE/maxresdefault.jpg",
-      "video": {
-        "id": "AZ_fHCThJtE",
-        "kind": "video",
-        "title": "Radio Rewind | 2026 Abu Dhabi Grand Prix | Lenovo",
-        "by": "FORMULA 1",
-        "thumb": "https://i.ytimg.com/vi/AZ_fHCThJtE/maxresdefault.jpg"
-      },
+      "source": "Variety",
+      "url": "https://variety.com/2026/tv/news/hasan-minhaj-vs-ronny-chieng-netflix-comedy-special-1236968800",
+      "image": "https://variety.com/wp-content/uploads/2026/12/DSC01175.jpg",
       "added": "2026-12-09"
     },
     {
@@ -2004,6 +2382,191 @@
       "url": "https://variety.com/2026/film/awards/tenzing-my-brilliant-career-2027-aacta-awards-nominations-1236969797",
       "image": "https://variety.com/wp-content/uploads/2026/12/Tenzing-My-Brilliant-Career.jpg",
       "added": "2026-12-09"
+    },
+    {
+      "id": "ps-maxim-sydney-sweeney-unveils-ice-queen-holiday-lingeri",
+      "franchise": "shoots",
+      "kind": "shoot",
+      "status": "out",
+      "importance": 3,
+      "title": "Sydney Sweeney Unveils ‘Ice Queen’ Holiday Lingerie Collection",
+      "dek": "The holidays are heating up once again for Sydney Sweeney , as the actress, model and tireless entrepreneur debuts her “Ice Queen”…",
+      "body": [
+        "The holidays are heating up once again for Sydney Sweeney , as the actress, model and tireless entrepreneur debuts her “Ice Queen” lingerie collection at Syrn , her fast-growing lingerie brand.",
+        "The Euphoria star already teased the holiday season in a November campaign with playful nods to winter classics like Home Alone, How the Grinch Stole Christmas and Corpse Bride, while the latest sultry looks position The Housemaid stunner as a “holiday Seductress, Ice Queen edition.” In the campaign, Sweeney models a sleek lingerie set in wintry blue, promising further collections celebrating the brisk months ahead.",
+        "Sweeney’s Syrn line has certainly turned heads since debuting this past winter , from an eye-catching Hollywood Sign reveal stunt to a celebration of the actress turning 29 in her cheeky “ Birthday Boobs” collection."
+      ],
+      "date": "2026-12-08",
+      "tags": [
+        "Men's",
+        "photoshoot"
+      ],
+      "source": "Maxim",
+      "url": "https://maxim.com/style/sydney-sweeney-unveils-ice-queen-holiday-lingerie-collection",
+      "image": "https://www.maxim.com/wp-content/uploads/2026/12/Sydney-Sweeney-Promo.jpg",
+      "added": "2026-12-09",
+      "photos": [
+        "https://www.maxim.com/wp-content/uploads/2026/12/Sydney-Sweeney-Promo.jpg",
+        "https://www.maxim.com/wp-content/uploads/2026/12/Sydney-Sweeney.jpg",
+        "https://www.maxim.com/wp-content/uploads/2026/01/Sydney-Sweeney-SYRN.jpg",
+        "https://www.maxim.com/wp-content/uploads/2026/07/American-Eagle_Sydney-Sweeney_BTS_5.jpg",
+        "https://www.maxim.com/wp-content/uploads/2026/05/sydney-sweeney_6.jpg"
+      ]
+    },
+    {
+      "id": "ps-ellemx-5-formas-de-llevar-un-sue-ter-naviden-o-sin-sacr",
+      "franchise": "shoots",
+      "kind": "shoot",
+      "status": "out",
+      "importance": 2,
+      "title": "5 formas de llevar un suéter navideño sin sacrificar el estilo",
+      "dek": "No podemos celebrar oficialmente la Navidad sin llevar uno que otro suéter festivo durante diciembre .",
+      "body": [
+        "No podemos celebrar oficialmente la Navidad sin llevar uno que otro suéter festivo durante diciembre . Y no, no hablamos exclusivamente de los famosos ugly Christmas sweaters , aunque estos también pueden verse increíblemente chic si sabes cómo combinarlos. Con el styling adecuado, un suéter navideño puede convertirse en la pieza perfecta para la fiesta de fin de año de la oficina, una cena familiar o un día de compras navideñas. Por supuesto, el primer paso es encontrar el suéter ideal . Esta temporada nos encantan los diseños con aplicaciones, los cárdigans con estampado Fair Isle e incluso aquellos con motivos más divertidos, como los icónicos suéteres Polo Bear de Ralph Lauren. Una vez elegido tu favorito, es momento de elevar el look . Piensa en faldas midi plisadas, pantalones de sastrería, botas altas y accesorios dorados o plateados. Incluso si planeas pasar las vacaciones en la nieve, tenemos una propuesta de après-ski que querrás recrear.",
+        "Los suéteres de inspiración preppy de Polo Ralph Lauren son perfectos para esta temporada, especialmente si los combinas con una falda llena de brillos.. Si eres fan del maximalismo , llévalo sobre una camisa de cuadros y complementa el look con una bolsa bordada a mano con cuentas de la marca guatemalteca Sac de Soul. Después de todo, si hay una temporada para…"
+      ],
+      "date": "2026-12-08",
+      "tags": [
+        "Fashion",
+        "photoshoot"
+      ],
+      "source": "ELLE México",
+      "url": "https://elle.mx/moda/2026/12/08/5-formas-de-llevar-un-sueter-navideno-sin-sacrificar-el-estilo",
+      "image": "https://cdn-3.expansion.mx/dims4/default/1fcfd48/2147483647/strip/true/crop/1600x840+0+30/resize/1200x630!/format/jpg/quality/80/?url=https%3A%2F%2Fcdn-3.expansion.mx%2F4f%2F50%2F5a6bb4aa490eba27d857255c1c69%2Fsueternavideno.jpg",
+      "added": "2026-12-09",
+      "photos": [
+        "https://cdn-3.expansion.mx/dims4/default/1fcfd48/2147483647/strip/true/crop/1600x840+0+30/resize/1200x630!/format/jpg/quality/80/?url=https%3A%2F%2Fcdn-3.expansion.mx%2F4f%2F50%2F5a6bb4aa490eba27d857255c1c69%2Fsueternavideno.jpg",
+        "https://cdn-3.expansion.mx/dims4/default/4164fbf/2147483647/strip/true/crop/1613x2016+0+0/resize/1200x1500!/format/webp/quality/60/?url=https%3A%2F%2Fcdn-3.expansion.mx%2F25%2F70%2F12bceacf4354a0c9f41aa6422152%2Fpolo-ralph-lauren.jpg",
+        "https://cdn-3.expansion.mx/dims4/default/6cac4b7/2147483647/strip/true/crop/1571x2352+0+0/resize/1200x1796!/format/webp/quality/60/?url=https%3A%2F%2Fcdn-3.expansion.mx%2F77%2F9c%2Fb2d6147348ae940c769694e0e1dc%2Fgettyimages-2257371865.jpg",
+        "https://cdn-3.expansion.mx/dims4/default/056dccb/2147483647/strip/true/crop/2048x2730+0+0/resize/1200x1600!/format/webp/quality/60/?url=https%3A%2F%2Fcdn-3.expansion.mx%2F03%2Fa2%2F37ed1a42471e94fa0f09a9631762%2Flacoste.jpg",
+        "https://cdn-3.expansion.mx/dims4/default/6ee4cde/2147483647/strip/true/crop/2575x3861+0+0/resize/1200x1800!/format/webp/quality/60/?url=https%3A%2F%2Fcdn-3.expansion.mx%2F90%2Fe8%2Fc768b816442d9e078cd53f74c6e8%2Fmilano-str-s27-0302.jpg",
+        "https://cdn-3.expansion.mx/dims4/default/b051051/2147483647/strip/true/crop/2575x3861+0+0/resize/1200x1800!/format/webp/quality/60/?url=https%3A%2F%2Fcdn-3.expansion.mx%2Ff3%2F21%2F8c97e7b8419ebd338e06cc19faf6%2Fkhaite-po-f26-040.jpg"
+      ]
+    },
+    {
+      "id": "ps-marieclaire-every-chic-person-i-know-is-dressing-like-an-ecl",
+      "franchise": "shoots",
+      "kind": "shoot",
+      "status": "out",
+      "importance": 2,
+      "title": "Every Chic Person I Know is Dressing Like an Eclectic Grandma",
+      "dek": "Her home is bursting with memorable tchotchkes, each with its own story; she prefers wallpaper to stark white walls and always has an entertaining anecdote in her back pocket.",
+      "body": [
+        "Her home is bursting with memorable tchotchkes, each with its own story; she prefers wallpaper to stark white walls and always has an entertaining anecdote in her back pocket. Meet the eclectic grandma—and every chic person I know is dressing like her. Not the grandmother who insists you cover your shoulders at dinner, but the one who wears a brooch to the grocery store, has never met a patterned textile she didn't like, and considers leopard print a neutral. She's amassed a lifetime's worth of fascinating clothes and accessories , has an unwavering sense of personal style, and couldn't care less about the merits of a capsule wardrobe. Personally, I'd like to borrow everything she owns.",
+        "After several seasons of fashion's near-silent approach to getting dressed, I'm exhilarated by the return of decorative flourishes. Suddenly, argyle sweaters are usurping their plain cashmere counterparts, brocade is making its way from the drawing room to the dressing room, and the once-overlooked brooch has become an accessory worth building an entire outfit around. Even the season's most desirable jackets have an air of old-fashioned propriety, with ornamental fastenings, neatly cropped hems, and beautifully contoured waists. Throw in a fringed opera scarf or a pair of raspberry-colored tights , and you've got the makings of a rather fabulous eccentric."
+      ],
+      "date": "2026-12-08",
+      "tags": [
+        "Fashion",
+        "photoshoot"
+      ],
+      "source": "Marie Claire",
+      "url": "https://marieclaire.com/fashion/eclectic-grandma-fashion-trend",
+      "image": "https://cdn.mos.cms.futurecdn.net/th5DWm2iKWM5ZgvV6dyqmW-1600-80.jpg",
+      "added": "2026-12-09",
+      "photos": [
+        "https://cdn.mos.cms.futurecdn.net/th5DWm2iKWM5ZgvV6dyqmW-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/EiR8tpr5Nx6nudJ6uXpHo4-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/mYgdr6jJ5ZKC9ZzYoEid9W-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/a6r46MWyTnS8bgugrpVGKH-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/TSumQPhLDFVJSBnAmmpt7L-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/RpjcwTXZVkG3xXPQfBpMeP-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/k8cwkn2DcxU85Eob9pnFaY-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/5LtmGmsm8h3GoZH9KLSFTd-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/QhVdGJ4NDaadzzPfQjHAkE-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/YGF4RLYSxkVYZPGiGza7UW-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/XyKbsrjvE74As8XxQwqNt6-1600-80.png",
+        "https://cdn.mos.cms.futurecdn.net/yaeczucg3V6cm2Xo9xJFpm-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/ftxfcZzJtAdUPLJZahT3Uk-1600-80.png",
+        "https://cdn.mos.cms.futurecdn.net/nRETtWXJEKVVhn7KAFMj4B-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/yMxg4aevBgTkNkHHPbn3To-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/Y3Vbk7jUKJHpSacjYAxBzi-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/fmbPrgPqawjW4mmwAuFDdW-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/Fmvvb4UTtm87Niy6MFkFu3-1600-80.png",
+        "https://cdn.mos.cms.futurecdn.net/utVEgQ5fez6hZrAH5TX29P-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/VHhYBZ42jAGh4HNshtete5-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/dFQ3YeGRwevzfHSnFGqtm6-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/NVQ3sNQJ2SqowU7L2fc2JR-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/GYendWgN6nxzLTmBHFPyDW-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/CMR4iqbMyQuiqFyUue8sTF-1600-80.jpg"
+      ]
+    },
+    {
+      "id": "ps-elle-gingerbread-spice-is-the-autumnal-hue-to-add-to",
+      "franchise": "shoots",
+      "kind": "shoot",
+      "status": "out",
+      "importance": 2,
+      "title": "Gingerbread Spice Is the Autumnal Hue to Add to Your Winter Wardrobe",
+      "dek": "If fashion is truly obsessed with food, then it should come as no surprise that gingerbread spice is the color of choice on the fall/winter 2026 runways.",
+      "body": [
+        "If fashion is truly obsessed with food, then it should come as no surprise that gingerbread spice is the color of choice on the fall/winter 2026 runways. Consider it an amalgamation of all your favorite fall hues blended together in the best way possible: persimmon, tangerine, saffron, burgundy, caramel, and warm, zesty browns that look like they were spiked with shades of cinnamon and cardamom.",
+        "Visually, these tones add wearable warmth to your wardrobe as the cooler months roll in. Flattering on everyone, they make your complexion glow and add interest to even the most basic outfits. Black and navy are winter classics, sure, but think of gingerbread spice as your new go-to for cool weather outfits that pop wherever you are. Unsure where to start? Look to the runways for styling inspiration.",
+        "Pull from all members of the gingerbread spice family and layer pieces to bring together the best of both worlds. Start with an outerwear layer in the darkest, warmest tone and get lighter as you layer inward. Think: a rust coat with a sweater with yellow undertones and plenty of deep reddish cinnamon throughout, whether it’s the shoes or belt."
+      ],
+      "date": "2026-12-08",
+      "tags": [
+        "Fashion",
+        "photoshoot"
+      ],
+      "source": "ELLE",
+      "url": "https://elle.com/fashion/trend-reports/a74633480/gingerbread-spice-trend-outfits",
+      "image": "https://hips.hearstapps.com/hmg-prod/images/89ff370e-7475-4947-bf76-3b52b5aa50b4.jpeg?resize=1600:*",
+      "added": "2026-12-09",
+      "photos": [
+        "https://hips.hearstapps.com/hmg-prod/images/89ff370e-7475-4947-bf76-3b52b5aa50b4.jpeg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/a6648d84-2d93-47ac-8f61-8ceb037eef52.jpeg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/f44edabe-9621-4351-9aa5-19c60f020084.jpeg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/01213850-7436-46a1-b8ea-e0033a23dd40.jpeg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/c1e6fb0f-5d5a-417f-8da6-715ceedf6d8e.jpeg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/bfb01d98-4b25-4d23-859c-f9faba04d7af.jpeg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/201289e2-5202-421a-b5e4-37a8a321ef9a.jpeg?resize=1600:*",
+        "https://hips.hearstapps.com/vidthumb/images/elle-whereisthelie-whitelotus-ak-v1-5-67cef7e2ce6b9.png?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/17584a4e-bb0a-454c-ba8b-fa3df0d78380.jpg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/ff330df3-e8c3-476f-aeb8-a89851c74b4a.jpeg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/26704d46-0e68-4795-bd18-2ef408dcbb0f.jpg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/aa162dab-5c56-408a-9b94-5f527a6f1dea.jpg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/15684ffd-bb4e-492e-965f-14783777800b.jpg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/0f585a08-b0e4-4845-9b1e-cfebfbc6f4a1.jpg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/83becee2-d4c9-4430-a350-83ad0cc0a192.jpg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/gettyimages-1385443315a-655ccfb137854.jpg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/513bd3ff-6744-40bc-88c0-90b7d4c59abf.png?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/e5be6571-b932-4718-b80d-1a9a2cfff074.jpg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/7da1b287-63ed-416d-bd77-ecdf551b8cab.jpg?resize=1600:*",
+        "https://hips.hearstapps.com/vidthumb/images/elle-whereisthelie-snl-cast-2-ak-v1-4-67ae5ec536b5e.png?resize=1600:*",
+        "https://hips.hearstapps.com/rover/profile_photos/b6abc375-c94a-4cdc-9891-fbdadaa6d1db_1526037769.jpg?resize=1600:*"
+      ]
+    },
+    {
+      "id": "ps-mcmx-falconeri-abre-las-puertas-de-su-primera-boutiqu",
+      "franchise": "shoots",
+      "kind": "shoot",
+      "status": "out",
+      "importance": 2,
+      "title": "Falconeri abre las puertas de su primera boutique en México",
+      "dek": "Falconeri , la firma italiana especializada en prendas de",
+      "body": [
+        "Falconeri , la firma italiana especializada en prendas de",
+        "cashmere abrió las puertas de su primera boutique en México , marcando un nuevo capítulo en su historia y abrazando (literalmente) al consumidor mexicano.",
+        "Con más de 200 tiendas en el mundo y con una fuerte presencia en Italia (su país de origen), lo que apreciábamos a través de la pantalla en su sitio web o Instagram, ahora está más cerca de forma física, permitiéndonos ver los colores reales y sentir las texturas que se sienten como un suave apapacho ante la piel."
+      ],
+      "date": "2026-12-08",
+      "tags": [
+        "Fashion",
+        "photoshoot"
+      ],
+      "source": "Marie Claire México",
+      "url": "https://marieclaire.com.mx/falconeri-boutique-mexico",
+      "image": "https://marieclaire.com.mx/wp-content/uploads/2026/12/falconeri_mexico-1.jpg",
+      "added": "2026-12-09",
+      "photos": [
+        "https://marieclaire.com.mx/wp-content/uploads/2026/12/falconeri_mexico-1.jpg",
+        "https://marieclaire.com.mx/wp-content/uploads/2026/12/falconeri_mexico_4.jpeg",
+        "https://marieclaire.com.mx/wp-content/uploads/2026/12/falconeri_mexico_1.jpeg",
+        "https://marieclaire.com.mx/wp-content/uploads/2026/12/falconeri_mexico_2.jpeg",
+        "https://marieclaire.com.mx/wp-content/uploads/2026/12/falconeri_mexico_3.jpeg",
+        "https://marieclaire.com.mx/wp-content/uploads/2026/12/falconeri_mexico.jpg"
+      ]
     }
   ],
   "next": [
@@ -2029,7 +2592,7 @@
       "now": "Season 1 Reloaded live",
       "source": "store.steampowered.com",
       "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/mw4/meta/MW4_LP_Meta.webp",
-      "asked": "stm-de5d602cee808827",
+      "asked": "cod-call-of-duty-modern-warfare-4-season-1-r",
       "also": [
         "https://store.steampowered.com/news/app/1938090/view/1851095567573506"
       ]
