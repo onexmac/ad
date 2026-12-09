@@ -6,7 +6,7 @@ imports it, nothing runs it, and a change made here does nothing. The real files
 can't all live in one folder (Next.js serves routes only from `app/`, GitHub reads workflows only from
 `.github/workflows`, Vercel reads its crons only from `vercel.json`).
 
-Copied from commit `3794046` on 2026-12-09. After a change to s2, refresh it with
+Copied from commit `07ffa3b` on 2026-12-09. After a change to s2, refresh it with
 `node scripts/s2engine/mirror.mjs`; `--check` says whether it is stale.
 
 The route a story takes (the drawing's SHT 01): A feeds → B collect → C gate → D store → E pick → F write →
@@ -30,8 +30,8 @@ The engine itself (scripts/updatr/s2/): no network but the feeds, no model but t
 | [`feeds.mjs`](engine/feeds.mjs) | 208 | [`scripts/updatr/s2/feeds.mjs`](../../../../../scripts/updatr/s2/feeds.mjs) | Reads RSS, Atom and Steam news into one shape | A FEEDS |
 | [`collect.mjs`](engine/collect.mjs) | 58 | [`scripts/updatr/s2/collect.mjs`](../../../../../scripts/updatr/s2/collect.mjs) | The collector run: read, gates 01–04, keep in the store | B COLLECT |
 | [`store.mjs`](engine/store.mjs) | 152 | [`scripts/updatr/s2/store.mjs`](../../../../../scripts/updatr/s2/store.mjs) | The store from a run: the route, a folder or none; prices; the cap | D STORE, SHT 04 |
-| [`rules.mjs`](engine/rules.mjs) | 566 | [`scripts/updatr/s2/rules.mjs`](../../../../../scripts/updatr/s2/rules.mjs) | Classify, drop, dedupe, rank, room by the mix, fill: the picks | E PICK, SHT 03 |
-| [`index.mjs`](engine/index.mjs) | 102 | [`scripts/updatr/s2/index.mjs`](../../../../../scripts/updatr/s2/index.mjs) | One run's brief: stored ∪ read now → pick → entries → write | E PICK |
+| [`rules.mjs`](engine/rules.mjs) | 584 | [`scripts/updatr/s2/rules.mjs`](../../../../../scripts/updatr/s2/rules.mjs) | Classify, drop, dedupe, rank, room by the mix, fill: the picks | E PICK, SHT 03 |
+| [`index.mjs`](engine/index.mjs) | 109 | [`scripts/updatr/s2/index.mjs`](../../../../../scripts/updatr/s2/index.mjs) | One run's brief: stored ∪ read now → pick → entries → write | E PICK |
 | [`write.mjs`](engine/write.mjs) | 137 | [`scripts/updatr/s2/write.mjs`](../../../../../scripts/updatr/s2/write.mjs) | The writer: words the picks, within the cap | F WRITE |
 | [`dates.mjs`](engine/dates.mjs) | 328 | [`scripts/updatr/s2/dates.mjs`](../../../../../scripts/updatr/s2/dates.mjs) | A followed game's poster gets its day | F DATES |
 | [`screen.mjs`](engine/screen.mjs) | 149 | [`scripts/updatr/s2/screen.mjs`](../../../../../scripts/updatr/s2/screen.mjs) | Film and TV trailers from the studios' channels, by the same rules | SHT 03, SCREEN |

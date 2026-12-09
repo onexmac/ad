@@ -49,7 +49,14 @@ export async function s2Brief({ date, days, current, previous, taste, extraSeen 
   // The followed games' own posts, the ones the rules drop too (a maintenance notice says when the update lands).
   const official = all.filter((c) => c.official && c.franchise);
 
-  const seen = [...(current?.items ?? []), ...(current?.suggestions ?? []), ...(previous?.items ?? []), ...(previous?.suggestions ?? []), ...extraSeen];
+  // This week's issue is told for good; last week's gets a soft reset
+  // (rules.mjs, pick), all but its last day: a story never repeats into the
+  // next day's edition, whatever the week.
+  const lastDay = new Date(Date.parse(`${date}T12:00:00Z`) - 864e5).toISOString().slice(0, 10);
+  const lastWeek = [...(previous?.items ?? []), ...(previous?.suggestions ?? [])];
+  const late = (e) => Boolean(e.added) && e.added >= lastDay;
+  const seen = [...(current?.items ?? []), ...(current?.suggestions ?? []), ...lastWeek.filter(late), ...extraSeen];
+  const before = lastWeek.filter((e) => !late(e));
   const mix = taste?.mix ?? DEFAULT_MIX;
   const topics = taste?.topics?.length ? taste.topics : [...new Set(FRANCHISES.map((f) => f.genre).filter(Boolean))];
   // What the reader saw (opened, expanded, judged): its topic stays closed until it moves (rules.mjs).
@@ -62,11 +69,11 @@ export async function s2Brief({ date, days, current, previous, taste, extraSeen 
     sources: (current?.suggestions ?? []).filter((e) => live(e) && !e.random).length,
     random: (current?.suggestions ?? []).filter((e) => live(e) && e.random).length,
   };
-  const { picks, caps, room, tally } = pick(all, { rules: R, mix, topics, seen, read: taste?.seen ?? [], scale, limit, have, nodes });
+  const { picks, caps, room, tally } = pick(all, { rules: R, mix, topics, seen, before, read: taste?.seen ?? [], scale, limit, have, nodes });
   log(
     `s2: ${all.length} stories (${kept.length} kept, ${now.length} read now); dropped ${Object.entries(tally.dropped)
       .map(([k, n]) => `${k} ${n}`)
-      .join(", ")}; ${tally.twins} twins, ${tally.told} already told, ${tally.saw} seen by the reader (${tally.moved} moved on); ` +
+      .join(", ")}; ${tally.twins} twins, ${tally.told} already told${tally.back ? ` (${tally.back} back from last week, moved on)` : ""}, ${tally.saw} seen by the reader (${tally.moved} moved on); ` +
       `mix ${mix.watched}:${mix.sources}:${mix.random} → shares ${caps.watched}/${caps.sources}/${caps.random} of ${room.size}, picked ${picks.watched.length}/${picks.sources.length}/${picks.random.length}` +
       `${tally.nodes ? `; ${tally.nodes} moved by the nodes` : ""}${Object.keys(tally.filled).length ? ` (filled: ${Object.entries(tally.filled).map(([p, n]) => `${p} +${n}`).join(", ")})` : ""}${tally.short ? `, ${tally.short} short` : ""}`,
   );

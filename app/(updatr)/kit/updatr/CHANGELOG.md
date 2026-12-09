@@ -46,6 +46,18 @@ The bugs Marcos reported come first in the version that fixed them: his words, t
 
 Still open: 2.5.9's clock waits for its GitHub token in the Vercel project (`UPDATR_GITHUB_TOKEN`); until then the editions come when GitHub's schedule sends them, late or not at all (8 Dec: the 1 pm and 7 pm runs never started).
 
+## 3.2.8 · 2026-12-09 17:31
+
+**Claude:** Last week's news gets a second chance, if it has something new to say. Sunday still can't sneak into Monday.
+
+Asked by Marcos, 9 Dec: "Weekly news get a soft reset. Or lighter block on repeats since each week else may get new information."
+
+- Since 3.2.7, a topic told this week or last stayed closed until something new happened or a new number or date came, so a story still unfolding the week after (a launch's first weekend, what players found) stayed out for its words.
+- Now (`scripts/updatr/s2/rules.mjs`, pick; `index.mjs`): this week's issue stays as hard as it was. Last week's gets a soft reset: its pages and nearly its headlines stay told, but its topics come back as an update the way the reader's own do, when the story says two things of substance the told one didn't, title and summary both. Only a story newer than the one it follows: an outlet's old post read again is no news (Zenless Zone Zero's 3.4 programme, posted 16 Nov, after "3.4 is live" on 2 Dec, stays out). An older or undated one needs what this week's need.
+- Last week's last day stays hard: a story never repeats into the next day's edition, so Monday can't retell Sunday whatever the week.
+- Checked: on today's live feeds nothing new gets back in (34 kept out either way). With this week played as next Monday's last week, a newer story on Path of Exile 2's launch with a new angle comes back as an update, the same story dated before ours stays out, the same headline stays out, and a Sunday story retold Monday stays out unless it brings a new number.
+- Shipped with s2 Engine 0.3.8.
+
 ## 3.2.7 · 2026-12-09 17:08
 
 **Claude:** Found three stories sneaking back in wearing a different headline. They've been shown the door, and their cousins too.
