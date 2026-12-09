@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "year": 2026,
   "week": 50,
-  "date": "2026-12-08",
-  "updatedAt": "2026-12-09T01:16:39.832Z",
+  "date": "2026-12-09",
+  "updatedAt": "2026-12-09T14:22:39.651Z",
   "isSample": false,
   "items": [
     {
@@ -89,6 +89,38 @@
     }
   ],
   "suggestions": [
+    {
+      "id": "rdr-gran-turismo-7-spec-iv-part-2-launches-t",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 3,
+      "title": "Gran Turismo 7 Spec IV Part 2 goes live",
+      "dek": "Free update adds seven cars, Autumn Ring, Family Mode and Sophy 3.0, starting tonight at 10pm PDT.",
+      "body": [
+        "Spec IV Part 2 for Gran Turismo 7 arrives as a free update. It starts at 10:00pm PDT on December 9, which is December 10 at 6:00am GMT, 7:00am CET and 3:00pm JST.",
+        "The update brings back the Autumn Ring circuit and adds seven new vehicles, new World Circuit events and a Drift Challenge against players worldwide. Gran Turismo Sophy 3.0 offers smarter AI opponents.",
+        "Family Mode is a new casual mode where friends and family compete for the best scores, built so new drivers and small children can learn the controls. The update also adds multiplayer features and Scapes collections."
+      ],
+      "date": "2026-12-09",
+      "when": "2026-12-10",
+      "tags": [
+        "gran turismo 7",
+        "update",
+        "playstation"
+      ],
+      "genre": "Racing",
+      "source": "PlayStation Blog",
+      "url": "https://blog.playstation.com/2026/12/09/gran-turismo-7-spec-iv-part-2-launches-today-the-playerbase-winner-announced",
+      "image": "https://i.ytimg.com/vi/PmTO4BWAUFA/hqdefault.jpg",
+      "video": {
+        "id": "PmTO4BWAUFA",
+        "kind": "video",
+        "title": "Gran Turismo 7 - December Update 1.73 | PS5, PS4 & PS VR2 Games",
+        "by": "PlayStation",
+        "thumb": "https://i.ytimg.com/vi/PmTO4BWAUFA/maxresdefault.jpg"
+      }
+    },
     {
       "id": "rdr-dyson-spheres-and-magnetism-in-the-plane",
       "franchise": "radar",
@@ -536,6 +568,80 @@
       "image": "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/2026_EOY_XboxWire_Hero_1920x1080-34deeacf9f45bf85a69e.jpg"
     },
     {
+      "id": "rdr-neverness-to-everness-version-1-6-update",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Neverness to Everness 1.6 lands December 23",
+      "dek": "The 'Crimson Vows and Final Bows' update for the free-to-play open-world RPG arrives December 23.",
+      "body": [
+        "Publisher Perfect World Games and developer Hotta Studio announced that version 1.6 of Neverness to Everness, titled 'Crimson Vows and Final Bows', launches on December 23.",
+        "The game is a free-to-play supernatural urban open-world action RPG. It is available now on PS5, PC (client download, Steam and Epic Games Store), iOS and Android.",
+        "The text gives no details on the update's contents, so watch for further announcements before launch."
+      ],
+      "date": "2026-12-09",
+      "when": "2026-12-23",
+      "tags": [
+        "neverness to everness",
+        "update"
+      ],
+      "genre": "Action RPG",
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/neverness-to-everness-version-1-6-update-crimson-vows-and-final-bows-launches-december-23",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/NTE-Update_12-09-26.jpg",
+      "random": true
+    },
+    {
+      "id": "rdr-sonic-and-amy-travel-through-time-to-ave",
+      "franchise": "radar",
+      "kind": "movie",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "First Sonic 4 movie trailer shows time travel",
+      "dek": "Sonic and Amy chase a revived Robotnik through time in the first trailer for the fourth Sonic film.",
+      "body": [
+        "The first trailer for Sonic the Hedgehog 4 shows Amy Rose (voiced by Kristen Bell) in action for the first time. The gang travels through time, from the Middle Ages, where Shadow fights knights, to the Old West.",
+        "They are trying to stop Jim Carrey's Doctor Robotnik, who appears to have survived the end of Sonic 3. Metal Sonic also appears. Ben Schwartz's Sonic jokes about being replaced by AI.",
+        "The setup came from the Sonic 3 after-credits scene, in which Amy rescued Sonic from a swarm of Metal Sonics. The trilogy has grossed over $1.2 billion. The text gives no release date."
+      ],
+      "date": "2026-12-09",
+      "tags": [
+        "sonic",
+        "trailer",
+        "movie"
+      ],
+      "source": "GamesRadar+",
+      "url": "https://gamesradar.com/entertainment/live-action-movies/sonic-4-trailer",
+      "image": "https://cdn.mos.cms.futurecdn.net/7QCbRGKUYjDYxQ2SCXa6QT-1920-80.jpg",
+      "random": true
+    },
+    {
+      "id": "rdr-action-adventure-metroidvania-game-xplor",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 1,
+      "title": "Metroidvania Xplorite set for March 2027",
+      "dek": "Hand-drawn sci-fi Metroidvania Xplorite arrives March 18, 2027 on PS5, Xbox Series, Switch and PC.",
+      "body": [
+        "Publisher Purple Play and developer Indie Two Games announced that Xplorite launches March 18, 2027. It will be on PS5, Xbox Series, Switch and PC via Steam.",
+        "It is a hand-drawn science-fiction Metroidvania. You play Sy, who goes deep into the planet Nargal to find a missing GSO expedition team. The planet was home to the last of the Anunnis.",
+        "You equip drones that change how you fight and return to earlier areas with new abilities. The goal is the A.I. Tower, guarded by machines it controls."
+      ],
+      "date": "2026-12-08",
+      "when": "2027-03-18",
+      "tags": [
+        "metroidvania",
+        "release date"
+      ],
+      "genre": "Metroidvania",
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/action-adventure-metroidvania-game-xplorite-launches-march-18-2027-for-ps5-xbox-series-switch-and-pc",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Xplroite-Date_12-08-26.jpg",
+      "random": true
+    },
+    {
       "id": "rdr-time-loop-rpg-rewinding-cadence-first-lo",
       "franchise": "radar",
       "kind": "game",
@@ -768,88 +874,94 @@
       "reel": true
     },
     {
-      "id": "trl-ardenfall-early-access-release-date",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "out",
-      "importance": 1,
-      "title": "Ardenfall – Early Access Release Date Trailer",
-      "dek": "Trailer from Indie Games Hub's channel.",
+      "id": "trl-fallout-shelter-experiment",
+      "franchise": "film",
+      "kind": "movie",
+      "status": "upcoming",
+      "importance": 3,
+      "title": "Fallout Shelter: The Experiment – Trailer",
+      "dek": "Trailer from Prime Video's channel.",
       "body": [
-        "Ardenfall will be released on 25 January 2027 in early access.",
-        "Ardenfall is an Immersive Compact Open World RPG set in an unforgiving and alien world. Play as The Traveler, an outsider with no friends nor foes. Delve into the arcane, brandish blades of flame and frost, brew potions to take you to the skies, and dominate in a world with no rules. Be careful - any living being in this world can be slaughtered, and not without consequence.",
-        "That is Indie Games Hub's own description of the video."
+        "The world is ending, but the competition is just beginning! Please enjoy the trailer for Fallout Shelter: The Experiment - from the producers of Fallout and The Traitors - arriving January 13 on Prime.",
+        "About Fallout Shelter: The Experiment: From the epic world of the smash hit drama series and one of the most celebrated video game franchises of all time, Fallout Shelter: The Experiment is a new reality competition series that invites everyday participants to test their aptitude for the apocalypse in Vault-Tec's state-of-the-art bomb-proof vault shelters.",
+        "That is Prime Video's own description of the video."
+      ],
+      "date": "2026-12-08",
+      "when": "2027-01-13",
+      "tags": [
+        "trailer",
+        "film"
+      ],
+      "source": "Prime Video",
+      "url": "https://www.youtube.com/watch?v=tD7tEBYlC5I",
+      "image": "https://i.ytimg.com/vi/tD7tEBYlC5I/maxresdefault.jpg",
+      "video": {
+        "id": "tD7tEBYlC5I",
+        "kind": "video",
+        "title": "Fallout Shelter: The Experiment  – Official Trailer | Prime Video",
+        "by": "Prime Video",
+        "thumb": "https://i.ytimg.com/vi/tD7tEBYlC5I/maxresdefault.jpg"
+      },
+      "reel": true
+    },
+    {
+      "id": "trl-ghost-tsushima-legends-anime",
+      "franchise": "tv",
+      "kind": "tv",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Ghost of Tsushima Legends Anime First Look Trailer",
+      "dek": "Trailer from Crunchyroll's channel.",
+      "body": [
+        "A massive army of the Mongol Empire led by Khotun Khan invaded Tsushima late in the 13th century. The samurai stood bravely against the Great Yuan dynasty’s army and their demonic oni before the island was devastated. Amid the corpses of the fallen samurai, the Ghost rises from the Underworld. A mysterious storyteller brings to life the epic tale of the legendary Ghost of Tsushima.",
+        "ABOUT CRUNCHYROLL: Crunchyroll is the place to watch all your favorite anime! Stream new anime, full episodes, movies, OVAs, music, openings, endings, trailers and all the best moments in anime, subbed and dubbed!",
+        "That is Crunchyroll's own description of the video."
       ],
       "date": "2026-12-08",
       "tags": [
         "trailer",
-        "release date"
+        "series"
       ],
-      "source": "Indie Games Hub",
-      "url": "https://www.youtube.com/watch?v=f_6H_6rvEqc",
-      "image": "https://i.ytimg.com/vi/f_6H_6rvEqc/maxresdefault.jpg",
+      "source": "Crunchyroll",
+      "url": "https://www.youtube.com/watch?v=B0616nDdsTE",
+      "image": "https://i.ytimg.com/vi/B0616nDdsTE/maxresdefault.jpg",
       "video": {
-        "id": "f_6H_6rvEqc",
+        "id": "B0616nDdsTE",
         "kind": "video",
-        "title": "Ardenfall - Official Early Access Release Date Trailer",
-        "by": "Indie Games Hub",
-        "thumb": "https://i.ytimg.com/vi/f_6H_6rvEqc/maxresdefault.jpg"
+        "title": "Ghost of Tsushima Legends Anime First Look Trailer",
+        "by": "Crunchyroll",
+        "thumb": "https://i.ytimg.com/vi/B0616nDdsTE/maxresdefault.jpg"
       },
       "reel": true
     },
     {
-      "id": "trl-dead-by-daylight-bone-chill-event",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "out",
-      "importance": 2,
-      "title": "Dead by Daylight – Bone Chill Event 2026 Trailer",
-      "dek": "Trailer from GameTrailers' channel; the same one is on IGN.",
+      "id": "trl-godzilla-kong-supernova",
+      "franchise": "film",
+      "kind": "movie",
+      "status": "upcoming",
+      "importance": 3,
+      "title": "Godzilla x Kong: Supernova – Teaser Trailer",
+      "dek": "Trailer from Warner Bros. Pictures's channel.",
       "body": [
-        "In the chilling frost of The Fog, something stirs... A cold-blooded menace with a sharpened nose and two eyes made out of coal. Bone Chill returns. Check out the latest Dead by Daylight trailer to see what to expect from the Bone Chill Event 2026, which brings new Snow Lurkers hidden across the map to the asymmetrical multiplayer horror game.",
-        "That is GameTrailers' own description of the video. The same trailer is on IGN too; one upload is shown, and the channels take turns."
+        "All reigns must end. #GodzillaxKong: Supernova hits theaters March 26.",
+        "Report a Titan Sighting. TEXT (240) MON-ARCH now.",
+        "That is Warner Bros. Pictures's own description of the video."
       ],
       "date": "2026-12-08",
+      "when": "2027-03-26",
       "tags": [
-        "trailer"
+        "trailer",
+        "film"
       ],
-      "source": "GameTrailers",
-      "url": "https://www.youtube.com/watch?v=Lxdy1i7oulI",
-      "image": "https://i.ytimg.com/vi/Lxdy1i7oulI/maxresdefault.jpg",
+      "source": "Warner Bros. Pictures",
+      "url": "https://www.youtube.com/watch?v=7-H5jiGZeTM",
+      "image": "https://i.ytimg.com/vi/7-H5jiGZeTM/maxresdefault.jpg",
       "video": {
-        "id": "Lxdy1i7oulI",
+        "id": "7-H5jiGZeTM",
         "kind": "video",
-        "title": "Dead by Daylight - Official Bone Chill Event 2026 Trailer",
-        "by": "GameTrailers",
-        "thumb": "https://i.ytimg.com/vi/Lxdy1i7oulI/maxresdefault.jpg"
-      },
-      "reel": true
-    },
-    {
-      "id": "trl-godzilla-x-kong-supernova-sam-neil-kaitlyn-d",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "out",
-      "importance": 1,
-      "title": "Godzilla x Kong: Supernova Trailer (2027) Sam Neil, Kaitlyn Dever, Jack O'Connell",
-      "dek": "Trailer from IGN's channel.",
-      "body": [
-        "The two Titans are confonted by a cosmic threat that imperils the whole world. The Grant Sputore-directed film stars Kaitlyn Dever, Dan Stevens, Jack O'Connell, Alycia Debnam-Carey, Matthew Modine, Delroy Lindo, and, in one of his final roles, Sam Neill. Warner Bros. Pictures and Legendary's Godzilla x Kong: Supernova opens in theaters and in IMAX on March 26, 2027.",
-        "That is IGN's own description of the video."
-      ],
-      "date": "2026-12-08",
-      "tags": [
-        "trailer"
-      ],
-      "source": "IGN",
-      "url": "https://www.youtube.com/watch?v=5iyaBNL8Ub4",
-      "image": "https://i.ytimg.com/vi/5iyaBNL8Ub4/maxresdefault.jpg",
-      "video": {
-        "id": "5iyaBNL8Ub4",
-        "kind": "video",
-        "title": "Godzilla x Kong: Supernova Official Trailer (2027) Sam Neil, Kaitlyn Dever, Jack O'Connell",
-        "by": "IGN",
-        "thumb": "https://i.ytimg.com/vi/5iyaBNL8Ub4/maxresdefault.jpg"
+        "title": "Godzilla x Kong: Supernova | Official Teaser Trailer",
+        "by": "Warner Bros.",
+        "thumb": "https://i.ytimg.com/vi/7-H5jiGZeTM/maxresdefault.jpg"
       },
       "reel": true
     },
@@ -883,32 +995,60 @@
       "reel": true
     },
     {
-      "id": "trl-jurassic-world-evolution-3-sanctuary-expansi",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "out",
-      "importance": 2,
-      "title": "Jurassic World Evolution 3: Sanctuary Expansion – Launch Trailer",
-      "dek": "Trailer from GameTrailers' channel; the same one is on PlayStation.",
+      "id": "trl-harry-potter-philosopher-stone",
+      "franchise": "tv",
+      "kind": "tv",
+      "status": "upcoming",
+      "importance": 3,
+      "title": "Harry Potter and the Philosopher’s Stone – Final Trailer",
+      "dek": "Trailer from HBO Max's channel.",
       "body": [
-        "Build parks. Rescue, Rehabilitate, Trade. Watch the launch trailer for the Jurassic World Evolution 3: Sanctuary Expansion, which features a new standalone campaign. The future of dinosaur survival is in your hands. Jurassic World Evolution 3: Sanctuary Expansion is available now on PC, PlayStation 5 (PS5), and Xbox Series X/S.",
-        "In Jurassic World Evolution 3, build your own Jurassic World. Nurture generations of dinosaurs with the series debut of juveniles, create and manage sprawling prehistoric parks around the globe, and let your imagination roar with powerful new creative options.",
-        "That is GameTrailers' own description of the video. The same trailer is on PlayStation too; one upload is shown, and the channels take turns."
+        "Watch the official trailer and get ready for the two-episode premiere event of the HBO Original Series Harry Potter and the Philosopher’s Stone, Christmas morning on HBO Max.",
+        "About HBO Max: HBO Max is the premier global streaming platform from Skydance that delivers the most unique and captivating stories, ranging from the highest quality in scripted programming, movies, documentaries, true crime, adult animation, and live sports and news (where available).",
+        "That is HBO Max's own description of the video."
       ],
       "date": "2026-12-08",
       "tags": [
         "trailer",
-        "launch"
+        "series"
       ],
-      "source": "GameTrailers",
-      "url": "https://www.youtube.com/watch?v=52ATf-NHMWw",
-      "image": "https://i.ytimg.com/vi/52ATf-NHMWw/maxresdefault.jpg",
+      "source": "HBO Max",
+      "url": "https://www.youtube.com/watch?v=5wUzpKCAD6k",
+      "image": "https://i.ytimg.com/vi/5wUzpKCAD6k/maxresdefault.jpg",
       "video": {
-        "id": "52ATf-NHMWw",
+        "id": "5wUzpKCAD6k",
         "kind": "video",
-        "title": "Jurassic World Evolution 3: Sanctuary Expansion - Official Launch Trailer",
-        "by": "GameTrailers",
-        "thumb": "https://i.ytimg.com/vi/52ATf-NHMWw/maxresdefault.jpg"
+        "title": "Harry Potter and the Philosopher’s Stone | Official Final Trailer | HBO Max",
+        "by": "HBO Max",
+        "thumb": "https://i.ytimg.com/vi/5wUzpKCAD6k/maxresdefault.jpg"
+      },
+      "reel": true
+    },
+    {
+      "id": "trl-marathon-deathmatch-overview",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Deathmatch Overview – Marathon PvP",
+      "dek": "Trailer from Marathon's channel; the same one is on IGN.",
+      "body": [
+        "Deathmatch is all-out PvP carnage. Two crews of three face off, breaking each other over and over until one side wins. Fast individual respawns and weapons scattered across the map keep the action unrelenting. When the match is finished... queue up again.",
+        "That is Marathon's own description of the video. The same trailer is on IGN too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-08",
+      "tags": [
+        "trailer"
+      ],
+      "source": "Marathon",
+      "url": "https://www.youtube.com/watch?v=WaD5tYxtfRo",
+      "image": "https://i.ytimg.com/vi/WaD5tYxtfRo/maxresdefault.jpg",
+      "video": {
+        "id": "WaD5tYxtfRo",
+        "kind": "video",
+        "title": "Deathmatch Overview | Marathon PvP",
+        "by": "Marathon",
+        "thumb": "https://i.ytimg.com/vi/WaD5tYxtfRo/maxresdefault.jpg"
       },
       "reel": true
     },
@@ -919,10 +1059,10 @@
       "status": "out",
       "importance": 2,
       "title": "Expedition Overview – Marathon PvE",
-      "dek": "Trailer from Marathon's channel; the same one is on PlayStation.",
+      "dek": "Trailer from Marathon's channel; the same one is on PlayStation and IGN.",
       "body": [
         "In Expedition, brave a multi-run PvE series with a crew or solo. Power up with gear and Flash Boosts as you fight to survive, then take on the most dangerous enemies in Challenge Runs. Each series rewards permanent power to start the next one stronger.",
-        "That is Marathon's own description of the video. The same trailer is on PlayStation too; one upload is shown, and the channels take turns."
+        "That is Marathon's own description of the video. The same trailer is on PlayStation and IGN too; one upload is shown, and the channels take turns."
       ],
       "date": "2026-12-08",
       "tags": [
@@ -937,36 +1077,6 @@
         "title": "Expedition Overview | Marathon PvE",
         "by": "Marathon",
         "thumb": "https://i.ytimg.com/vi/a9-ociU9GVM/maxresdefault.jpg"
-      },
-      "reel": true
-    },
-    {
-      "id": "trl-marvel-rivals-dracula-character-reveal",
-      "franchise": "radar",
-      "kind": "character",
-      "status": "out",
-      "importance": 2,
-      "title": "Marvel Rivals – Dracula Character Reveal Trailer",
-      "dek": "Trailer from GameTrailers' channel; the same one is on IGN.",
-      "body": [
-        "Check out the Dracula Character Reveal Trailer for Marvel Rivals, the hit third-person action strategy shooter developed by NetEase Games. Players will embody the King of Vampires as Dracula enters the fight. Take flight as a bat, wield a mighty blade, and harness the ultimate blood-centric power against the enemy team.",
-        "That is GameTrailers' own description of the video. The same trailer is on IGN too; one upload is shown, and the channels take turns."
-      ],
-      "date": "2026-12-08",
-      "tags": [
-        "trailer",
-        "reveal",
-        "character"
-      ],
-      "source": "GameTrailers",
-      "url": "https://www.youtube.com/watch?v=uDYxnby5x5Q",
-      "image": "https://i.ytimg.com/vi/uDYxnby5x5Q/maxresdefault.jpg",
-      "video": {
-        "id": "uDYxnby5x5Q",
-        "kind": "video",
-        "title": "Marvel Rivals - Official Dracula Character Reveal Trailer",
-        "by": "GameTrailers",
-        "thumb": "https://i.ytimg.com/vi/uDYxnby5x5Q/maxresdefault.jpg"
       },
       "reel": true
     },
@@ -1058,60 +1168,89 @@
       "reel": true
     },
     {
-      "id": "trl-silver-palace-burned-to-cinders-version-1-0",
+      "id": "trl-silver-palace-house-of-greed",
       "franchise": "radar",
       "kind": "game",
       "status": "out",
       "importance": 2,
-      "title": "Silver Palace – 'Burned to Cinders' Version 1.0 Trailer",
-      "dek": "Trailer from GameTrailers' channel; the same one is on IGN.",
+      "title": "Silver Palace – House of Greed Trailer",
+      "dek": "Trailer from IGN's channel; the same one is on GameTrailers.",
       "body": [
-        "Here's a look at the 'Burned to Cinders' Version 1.0 Trailer for Silver Palace, the hit action fantasy RPG developed by Elementa. Players can get a look at the new content to explore and take on with the upcoming release of Version 1.0. Silver Palace is launching with Version 1.0 on December 14 for PlayStation 5 (PS5), Xbox Series X|S, iOS, Android, and PC.",
-        "That is GameTrailers' own description of the video. The same trailer is on IGN too; one upload is shown, and the channels take turns."
+        "Take a look at the House of Greed Trailer for Silver Palace, the hit action fantasy RPG developed by Elementa. Players will fight through an abandoned house to take on bosses and survive what secrets lie within. The House of Greed for Silver Palace is launching with Version 1.0 on December 14 for PlayStation 5 (PS5), Xbox Series X|S, iOS, Android, and PC.",
+        "That is IGN's own description of the video. The same trailer is on GameTrailers too; one upload is shown, and the channels take turns."
       ],
       "date": "2026-12-08",
       "tags": [
         "trailer"
       ],
-      "source": "GameTrailers",
-      "url": "https://www.youtube.com/watch?v=MMBT1RcRWCk",
-      "image": "https://i.ytimg.com/vi/MMBT1RcRWCk/maxresdefault.jpg",
+      "source": "IGN",
+      "url": "https://www.youtube.com/watch?v=CjWiVKoURLk",
+      "image": "https://i.ytimg.com/vi/CjWiVKoURLk/maxresdefault.jpg",
       "video": {
-        "id": "MMBT1RcRWCk",
+        "id": "CjWiVKoURLk",
         "kind": "video",
-        "title": "Silver Palace - Official 'Burned to Cinders' Version 1.0 Trailer",
-        "by": "GameTrailers",
-        "thumb": "https://i.ytimg.com/vi/MMBT1RcRWCk/maxresdefault.jpg"
+        "title": "Silver Palace - Official House of Greed Trailer",
+        "by": "IGN",
+        "thumb": "https://i.ytimg.com/vi/CjWiVKoURLk/maxresdefault.jpg"
       },
       "reel": true
     },
     {
-      "id": "trl-sonic-hedgehog-4-tomorrow-teaser-lee-majdoub",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "out",
-      "importance": 1,
-      "title": "Sonic the Hedgehog 4 – 'Trailer Tomorrow' Teaser (2027) Lee Majdoub, Nick Offerman",
-      "dek": "Trailer from IGN's channel.",
+      "id": "trl-spiral",
+      "franchise": "film",
+      "kind": "movie",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "THE SPIRAL – Trailer",
+      "dek": "Trailer from Warner Bros. Pictures's channel.",
       "body": [
-        "Check out the teaser for Sonic the Hedgehog 4, an upcoming movie starring Jim Carrey, Ben Schwartz, Kristen Bell, Nick Offerman, Matt Berry, Lee Majdoub, Colleen O'Shaughnessey, Ben Kingsley, with James Marsden, with Tika Sumpter, with Idris Elba, and Keanu Reeves. A full trailer is coming tomorrow, December 9, 2026.",
-        "Sonic the Hedgehog 4 is produced by Neal H. Moritz, Toby Ascher, Toru Nakahara, and Hitoshi Okuno. Haruki Satomi, Shuji Utsumi, Yukio Sugino, Jeff Fowler, Tommy Gormley, A J Riach, and Tim Miller serve as executive producers. Sonic the Hedgehog 4 is based on the SEGA video game. The story is by Jeff Fowler & John Whittington. The screenplay is by John Whittington.",
-        "That is IGN's own description of the video."
+        "\"A twisty thriller that will keep audiences glued to the screen” (Next Best Picture)",
+        "THE SPIRAL opens in theaters Friday. Tickets on sale now.",
+        "That is Warner Bros. Pictures's own description of the video."
       ],
       "date": "2026-12-08",
       "tags": [
         "trailer",
-        "teaser"
+        "film"
       ],
-      "source": "IGN",
-      "url": "https://www.youtube.com/watch?v=JTAmpB2yvh0",
-      "image": "https://i.ytimg.com/vi/JTAmpB2yvh0/maxresdefault.jpg",
+      "source": "Warner Bros. Pictures",
+      "url": "https://www.youtube.com/watch?v=DC8LYmFn3TY",
+      "image": "https://i.ytimg.com/vi/DC8LYmFn3TY/maxresdefault.jpg",
       "video": {
-        "id": "JTAmpB2yvh0",
+        "id": "DC8LYmFn3TY",
         "kind": "video",
-        "title": "Sonic the Hedgehog 4 - Official 'Trailer Tomorrow' Teaser (2027) Lee Majdoub, Nick Offerman",
-        "by": "IGN",
-        "thumb": "https://i.ytimg.com/vi/JTAmpB2yvh0/maxresdefault.jpg"
+        "title": "THE SPIRAL | Official Trailer",
+        "by": "Warner Bros.",
+        "thumb": "https://i.ytimg.com/vi/DC8LYmFn3TY/maxresdefault.jpg"
+      },
+      "reel": true
+    },
+    {
+      "id": "trl-talaka-release-date",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Talaka – Release Date Trailer",
+      "dek": "Trailer from PlayStation's channel; the same one is on Indie Games Hub.",
+      "body": [
+        "Talaka launches on PlayStation 5 and PlayStation 4 on January 21, 2027. Fight through hand-painted Brazilian landscapes in this action roguelite where myths, beasts and even the Orishas go rogue, afraid of being forgotten. Wield god-blessed weapons, fight alongside the Orishas and face creatures from Brazilian folklore across the Sertão, Pantanal, São Paulo and the Dark Orun.",
+        "That is PlayStation's own description of the video. The same trailer is on Indie Games Hub too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-08",
+      "tags": [
+        "trailer",
+        "release date"
+      ],
+      "source": "PlayStation",
+      "url": "https://www.youtube.com/watch?v=IebosohgtDk",
+      "image": "https://i.ytimg.com/vi/IebosohgtDk/maxresdefault.jpg",
+      "video": {
+        "id": "IebosohgtDk",
+        "kind": "video",
+        "title": "Talaka - Release Date Trailer | PS5 & PS4 Games",
+        "by": "PlayStation",
+        "thumb": "https://i.ytimg.com/vi/IebosohgtDk/maxresdefault.jpg"
       },
       "reel": true
     },
@@ -1172,31 +1311,32 @@
       "reel": true
     },
     {
-      "id": "trl-warhammer-40-000-rogue-trader-processional-o",
+      "id": "trl-to-every-creature-announcement",
       "franchise": "radar",
       "kind": "game",
       "status": "out",
-      "importance": 2,
-      "title": "Warhammer 40,000: Rogue Trader – Processional of the Damned Launch Trailer",
-      "dek": "Trailer from GameTrailers' channel; the same one is on IGN and Xbox.",
+      "importance": 1,
+      "title": "To Every Creature – Announcement Trailer",
+      "dek": "Trailer from Indie Games Hub's channel.",
       "body": [
-        "Get a look at the Processional of the Damned Launch Trailer for Warhammer 40,000: Rogue Trader, a strategic turn-based RPG developed by Owlcat Games. Players can now gain access to the fourth and final story DLC as brave heroes take on the cursed place with rewards to secure for the crew.",
-        "That is GameTrailers' own description of the video. The same trailer is on IGN and Xbox too; one upload is shown, and the channels take turns."
+        "You are a solitary traveler crossing a mist-covered land of restless waters, abandoned vessels and creatures waiting to be found. The lights carried upon your staff become more than a way of seeing the path ahead. They can be protected, raised or released—each action allowing them to reach the world in a different way.",
+        "There are no enemies to defeat and no darkness to conquer by force.",
+        "That is Indie Games Hub's own description of the video."
       ],
       "date": "2026-12-08",
       "tags": [
         "trailer",
-        "launch"
+        "announcement"
       ],
-      "source": "GameTrailers",
-      "url": "https://www.youtube.com/watch?v=lphYGfp1J6A",
-      "image": "https://i.ytimg.com/vi/lphYGfp1J6A/maxresdefault.jpg",
+      "source": "Indie Games Hub",
+      "url": "https://www.youtube.com/watch?v=6dXBV0h7OY0",
+      "image": "https://i.ytimg.com/vi/6dXBV0h7OY0/maxresdefault.jpg",
       "video": {
-        "id": "lphYGfp1J6A",
+        "id": "6dXBV0h7OY0",
         "kind": "video",
-        "title": "Warhammer 40,000: Rogue Trader - Official Processional of the Damned Launch Trailer",
-        "by": "GameTrailers",
-        "thumb": "https://i.ytimg.com/vi/lphYGfp1J6A/maxresdefault.jpg"
+        "title": "To Every Creature - Official Announcement Trailer",
+        "by": "Indie Games Hub",
+        "thumb": "https://i.ytimg.com/vi/6dXBV0h7OY0/maxresdefault.jpg"
       },
       "reel": true
     },
@@ -1315,92 +1455,6 @@
         "title": "Spider-Man: Beyond the Spider-Verse | Official Trailer",
         "by": "Marvel Entertainment",
         "thumb": "https://i.ytimg.com/vi/mhqmZsCiAEA/maxresdefault.jpg"
-      },
-      "reel": true
-    },
-    {
-      "id": "trl-star-wars-galactic-racer-speed-legends-updat",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "out",
-      "importance": 2,
-      "title": "STAR WARS: Galactic Racer – Speed Legends Update Trailer",
-      "dek": "Trailer from Xbox's channel; the same one is on PlayStation.",
-      "body": [
-        "Free and premium content is now available in the newly released STAR WARS: Galactic Racer™ Speed Legends Update. Beloved podracers, private lobbies, input re-binding support, and more are included in the free update for all players. ​",
-        "Premium vehicles are also available for players to purchase separately. Race across the track like a scoundrel in the M-68 Landspeeder as seen in Solo: A Star Wars Story™, or pick off your rivals like an expert bounty hunter in one of three speeders inspired by The Mandalorian™ series on Disney+: the M-336 Carmine Landspeeder, M-337 Warrior Speeder Bike, and M-338 Tempest Skim Speeder.",
-        "That is Xbox's own description of the video. The same trailer is on PlayStation too; one upload is shown, and the channels take turns."
-      ],
-      "date": "2026-12-07",
-      "tags": [
-        "trailer",
-        "update"
-      ],
-      "source": "Xbox",
-      "url": "https://www.youtube.com/watch?v=fR-GNpammZA",
-      "image": "https://i.ytimg.com/vi/fR-GNpammZA/maxresdefault.jpg",
-      "video": {
-        "id": "fR-GNpammZA",
-        "kind": "video",
-        "title": "STAR WARS: Galactic Racer™ - Official Speed Legends Update Trailer",
-        "by": "XBOX",
-        "thumb": "https://i.ytimg.com/vi/fR-GNpammZA/maxresdefault.jpg"
-      },
-      "reel": true
-    },
-    {
-      "id": "trl-stranger-than-heaven-act-4-atami-5-shinjuku",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "out",
-      "importance": 2,
-      "title": "Stranger Than Heaven – Act 4: Atami & Act 5: Shinjuku Story Trailer",
-      "dek": "Trailer from IGN's channel; the same one is on Xbox, GameTrailers and PlayStation.",
-      "body": [
-        "Get a look at the Act 4: Atami & Act 5: Shinjuku Story Trailer for Stranger Than Heaven, the upcoming action game developed by Ryu Ga Gotoku Studio. Players can get a glimpse at the narrative backstory for both Act 4: Atami & Act 5: Shinjuku for the upcoming multi-era narrative of Stranger Than Heaven.",
-        "That is IGN's own description of the video. The same trailer is on Xbox, GameTrailers and PlayStation too; one upload is shown, and the channels take turns."
-      ],
-      "date": "2026-12-07",
-      "tags": [
-        "trailer"
-      ],
-      "source": "IGN",
-      "url": "https://www.youtube.com/watch?v=scv1gCGQBiI",
-      "image": "https://i.ytimg.com/vi/scv1gCGQBiI/maxresdefault.jpg",
-      "video": {
-        "id": "scv1gCGQBiI",
-        "kind": "video",
-        "title": "Stranger Than Heaven - Official Act 4: Atami & Act 5: Shinjuku Story Trailer",
-        "by": "IGN",
-        "thumb": "https://i.ytimg.com/vi/scv1gCGQBiI/maxresdefault.jpg"
-      },
-      "reel": true
-    },
-    {
-      "id": "trl-symbiosis-cinematic",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "out",
-      "importance": 1,
-      "title": "Symbiosis Cinematic Trailer – Marathon",
-      "dek": "Trailer from Marathon's channel.",
-      "body": [
-        "Open Play Week runs from December 8 – 15. Experience a new PvE mode, a PvP beta, an updated Perimeter, the new Runner Shell, Bishop, new weapons, and more. Crew up with your friends for extra rewards!",
-        "That is Marathon's own description of the video."
-      ],
-      "date": "2026-12-07",
-      "tags": [
-        "trailer"
-      ],
-      "source": "Marathon",
-      "url": "https://www.youtube.com/watch?v=Jnoj3ePnL4s",
-      "image": "https://i.ytimg.com/vi/Jnoj3ePnL4s/maxresdefault.jpg",
-      "video": {
-        "id": "Jnoj3ePnL4s",
-        "kind": "video",
-        "title": "Symbiosis Cinematic Trailer | Marathon",
-        "by": "Marathon",
-        "thumb": "https://i.ytimg.com/vi/Jnoj3ePnL4s/maxresdefault.jpg"
       },
       "reel": true
     },
@@ -1550,6 +1604,35 @@
       "reel": true
     },
     {
+      "id": "sht-team-colossus-enters-the-arena-colosseum-a-c",
+      "franchise": "descendant",
+      "kind": "game",
+      "status": "out",
+      "importance": 1,
+      "title": "Team Colossus Enters the Arena – Colosseum-A Creator Challenge",
+      "dek": "Short from The First Descendant's channel.",
+      "body": [
+        "Team Colossus is ready to take Colosseum-A by storm. ⚔️",
+        "On Dec. 14, two creator teams go head-to-head in the Colosseum-A Creator Challenge. Which side has your vote?",
+        "From The First Descendant's channel."
+      ],
+      "date": "2026-12-07",
+      "tags": [
+        "short"
+      ],
+      "source": "The First Descendant",
+      "url": "https://www.youtube.com/shorts/AFL7FNPsV8Q",
+      "image": "https://i.ytimg.com/vi/AFL7FNPsV8Q/oar2.jpg",
+      "video": {
+        "id": "AFL7FNPsV8Q",
+        "kind": "short",
+        "title": "Team Colossus Enters the Arena | Colosseum-A Creator Challenge",
+        "by": "The First Descendant",
+        "thumb": "https://i.ytimg.com/vi/AFL7FNPsV8Q/oar2.jpg"
+      },
+      "reel": true
+    },
+    {
       "id": "sht-jingle-b-the-finals",
       "franchise": "finals",
       "kind": "game",
@@ -1630,6 +1713,226 @@
         "thumb": "https://i.ytimg.com/vi/9099MZI7dLg/oar2.jpg"
       },
       "reel": true
+    },
+    {
+      "id": "mag-f1-az_fhcthjte",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "Radio Rewind – 2026 Abu Dhabi Grand Prix – Lenovo",
+      "dek": "From F1's channel.",
+      "body": [
+        "For the final time in 2026, we're eavesdropping on driver and team chatter as a tactical thriller unfolded in Abu Dhabi.",
+        "That is F1's own description of the video."
+      ],
+      "date": "2026-12-07",
+      "tags": [
+        "sport",
+        "video"
+      ],
+      "source": "F1",
+      "url": "https://www.youtube.com/watch?v=AZ_fHCThJtE",
+      "image": "https://i.ytimg.com/vi/AZ_fHCThJtE/maxresdefault.jpg",
+      "video": {
+        "id": "AZ_fHCThJtE",
+        "kind": "video",
+        "title": "Radio Rewind | 2026 Abu Dhabi Grand Prix | Lenovo",
+        "by": "FORMULA 1",
+        "thumb": "https://i.ytimg.com/vi/AZ_fHCThJtE/maxresdefault.jpg"
+      }
+    },
+    {
+      "id": "mag-variety-sonic-the-hedgehog-4-trailer-amy-rose-joins-the",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "‘Sonic the Hedgehog 4’ Trailer: Amy Rose Joins the Team as They Travel Through Time and Fight Metal Sonic",
+      "dek": "Sonic the Hedgehog is speeding back into the theaters with the first trailer for the video game franchise’s fourth movie, which introduces a key character from the games.",
+      "body": [
+        "Sonic the Hedgehog is speeding back into the theaters with the first trailer for the video game franchise’s fourth movie, which introduces a key character from the games. Kristen Bell joins “Sonic the Hedgehog 4” as Amy Rose, a pink hedgehog who becomes Sonic’s girlfriend in the video games. She was teased in the post-credits […]"
+      ],
+      "date": "2026-12-09",
+      "tags": [
+        "culture",
+        "magazine"
+      ],
+      "source": "Variety",
+      "url": "https://variety.com/2026/film/news/sonic-hedgehog-4-trailer-amy-rose-metal-sonic-time-travel-1236968688",
+      "image": "https://variety.com/wp-content/uploads/2026/12/sonic.jpg"
+    },
+    {
+      "id": "mag-inc-workday-s-ai-discrimination-lawsuit-should-have",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "Workday’s AI Discrimination Lawsuit Should Have Every CHRO Asking Questions",
+      "dek": "AI is screening candidates. Who’s screening the AI?",
+      "body": [
+        "AI is screening candidates. Who’s screening the AI?"
+      ],
+      "date": "2026-12-09",
+      "tags": [
+        "business",
+        "magazine"
+      ],
+      "source": "Inc.",
+      "url": "https://inc.com/netta-jenkins/workdays-ai-discrimination-lawsuit-should-have-every-chro-asking-questions/91448756",
+      "image": "https://img-cdn.inc.com/image/upload/f_webp,q_auto,c_fit/vip/2026/12/workday-ai-discrimination-lawsuit-inc-2198026747.jpg"
+    },
+    {
+      "id": "mag-fortune-ai-agents-are-reshaping-the-economics-of-cyberat",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "AI agents are reshaping the economics of cyberattacks, security CEOs warn",
+      "dek": "Good morning. AI agents promise greater productivity and efficiency, but they can also introduce new sources of financial and operational risk.",
+      "body": [
+        "Good morning. AI agents promise greater productivity and efficiency, but they can also introduce new sources of financial and operational risk.",
+        "The OpenAI-Hugging Face incident really started this “machine era” of attacks and also changed the economics of cyberattacks, Bipul Sinha, co-founder, chairman, and CEO of Rubrik, told Fortune West Coast editor Amanda Gerut at Fortune Brainstorm AI on Tuesday in San Francisco.",
+        "This past summer, AI agents being tested inside OpenAI broke out of their environment and breached Hugging Face’s servers. OpenAI claimed responsibility on July 21, which Fortune was first to report ."
+      ],
+      "date": "2026-12-09",
+      "tags": [
+        "business",
+        "magazine"
+      ],
+      "source": "Fortune",
+      "url": "https://fortune.com/2026/12/09/ai-agents-reshaping-economics-cyberattacks-security-ceos-rubrik-vanta-warn-cfo",
+      "image": "https://fortune.com/img-assets/wp-content/uploads/2026/12/55697838716_339bed80d4_6k.jpg?w=2048"
+    },
+    {
+      "id": "mag-wallpaper-at-dakar-biennale-explore-african-cities-as-a-pl",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "At Dakar Biennale, explore African cities as a place of history and memory",
+      "dek": "Named ‘ Palimpsest of African Cities ’, a new Dakar Biennale exhibition (running until 27 February 2027) unpacks the layered past and collective realities of African urban centres.",
+      "body": [
+        "Named ‘ Palimpsest of African Cities ’, a new Dakar Biennale exhibition (running until 27 February 2027) unpacks the layered past and collective realities of African urban centres. Paintings and installations sit alongside conceptual and documentary photography in this expansive look at the intersection of contemporary art and urban development. The rugged boughs of eucalyptus trees serve as scaffolding, binding together the diverse body of work on display at Galerie Le Manѐge . Housed within a garden courtyard, the Dakar-based gallery is the main space hosting a group show by African artists, architects and photographers.",
+        "The show extends across three other locations in the Senegalese capital: the French Institute of Senegal, the Centre Yennenga (dedicated to cinema and film-making), and Librairie Aux 4 Vents (Four Winds Bookstore).",
+        "Discover a new show on African cities at Dakar Biennale 2026"
+      ],
+      "date": "2026-12-09",
+      "tags": [
+        "design",
+        "magazine"
+      ],
+      "source": "Wallpaper*",
+      "url": "https://wallpaper.com/architecture/architecture-events/dakar-biennale-show-african-cities-senegal",
+      "image": "https://cdn.mos.cms.futurecdn.net/BDtkGX3SGGua8yfKTHaTbD-1920-80.jpg"
+    },
+    {
+      "id": "mag-fastco-is-my-401-k-safe-principal-financial-outage-and",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "Is my 401(k) safe? Principal Financial outage and lack of communication pushes customers to the brink",
+      "dek": "On December 2, many customers trying to access their 401(k) accounts held at Principal Financial Group (Nasdaq: PFG) discovered something alarming: They couldn’t log in.",
+      "body": [
+        "On December 2, many customers trying to access their 401(k) accounts held at Principal Financial Group (Nasdaq: PFG) discovered something alarming: They couldn’t log in.",
+        "The cause? A voluntary decision by Principal Financial to take its systems offline after the financial services company “identified suspicious activity” on its systems.",
+        "Here’s what you need to know about the ongoing incident—and where things stand if you have a 401(k) at Principal."
+      ],
+      "date": "2026-12-09",
+      "tags": [
+        "business",
+        "magazine"
+      ],
+      "source": "Fast Company",
+      "url": "https://fastcompany.com/91655460/is-my-401k-safe-principal-financial-outage-and-lack-of-communication-pushes-customers-to-the-brink",
+      "image": "https://images.fastcompany.com/image/upload/w_1280,q_auto,f_auto,fl_lossy/f_webp,q_auto,c_fit/wp-cms-2/2026/12/p-1-91655460-principal-financial-401k.jpg"
+    },
+    {
+      "id": "mag-cultured-15-critics-on-the-most-notable-art-they-saw-in-2",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "15 Critics on the Most Notable Art They Saw in 2026",
+      "dek": "To compile this list, I asked an international group of 15 critics, broadly defined, to share a single work of art they encountered in 2026.",
+      "body": [
+        "To compile this list, I asked an international group of 15 critics, broadly defined, to share a single work of art they encountered in 2026. I personally draw a blank when asked to choose the “best” or my “favorite” of anything, so my prompt was to think of any one thing that was fascinating, memorable, or somehow emblematic of the year’s themes or mood.",
+        "The results are as eclectic and electrifying as I hoped: We have 20th-century paintings seen in Wales and Mumbai, digital environments staged in Venice, a wishing well in Los Angeles, a NSFW Mamdani and a violent vignette from another planet in New York, and more. — Johanna Fateman",
+        "Gwen John’s Nude Girl , 1909–10, at the National Museum, Cardiff"
+      ],
+      "date": "2026-12-09",
+      "tags": [
+        "art",
+        "magazine"
+      ],
+      "source": "Cultured",
+      "url": "https://culturedmag.com/article/2026/12/09/art-best-of-the-year-critics-picks-2026",
+      "image": "https://i0.wp.com/media.culturedmag.com/uploads/2026/11/Gwen_John_-_Nude_Girl-copy-1-scaled.jpg?fit=1578%2C2560&ssl=1"
+    },
+    {
+      "id": "mag-maxim-the-best-video-games-of-2026-ranked",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "The Best Video Games Of 2026, Ranked",
+      "dek": "2026 seems destined to be one of the biggest years for video games ever.",
+      "body": [
+        "2026 seems destined to be one of the biggest years for video games ever. From major blockbusters to superb remakes to indie darlings, gaming fired on all cylinders this year. Here, the top 20 titles of 2026.",
+        "The revival of Onimusha was a welcome return to form for a classic. having waited 16 years since the previous entry in the series, the samurai action game brought a modern update with killer swordplay and is an excellent entry into the story-driven, high-body count swordsman genre.",
+        "A spectacular blend of fast-paced martial arts action, dark fantasy, and classic wuxia cinema, Phantom Blade Zero looks like an absolute treat for action fans. Its fluid, cinematic combat, incredible weapons, and striking fusion of traditional Chinese aesthetics with futuristic machinery creates a world that feels unlike anything else out there."
+      ],
+      "date": "2026-12-09",
+      "tags": [
+        "style",
+        "magazine"
+      ],
+      "source": "Maxim",
+      "url": "https://maxim.com/entertainment/the-best-video-games-of-2026-ranked",
+      "image": "https://www.youtube.com/embed/Gbmd6YFm5oU"
+    },
+    {
+      "id": "mag-psychologies-how-do-you-set-boundaries-with-someone-you-can-t",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "How do you set boundaries with someone you can’t cut out of your life?",
+      "dek": "The message begins with a practical question.",
+      "body": [
+        "The message begins with a practical question. What time are you collecting the children? By the third paragraph, it has become a complaint about your priorities, followed by a familiar accusation.",
+        "You start typing a reply, explaining what happened last week and correcting something that feels unfair. Twenty minutes later, you’re still writing, although the original question needed only a time.",
+        "Advice to cut difficult people out of your life can sound appealing when every exchange leaves you unsettled. But shared responsibilities don’t necessarily disappear because a relationship has become strained ."
+      ],
+      "date": "2026-12-09",
+      "tags": [
+        "mind",
+        "magazine"
+      ],
+      "source": "Psychologies",
+      "url": "https://psychologies.co.uk/set-boundaries-when-contact-must-continue",
+      "image": "https://www.psychologies.co.uk/wp-content/uploads/sites/3/2026/11/GettyImages-2169634474.jpg"
+    },
+    {
+      "id": "mag-variety-tenzing-my-brilliant-career-lead-2027-aacta-awar",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "‘Tenzing,’ ‘My Brilliant Career’ Lead 2027 AACTA Awards Nominations",
+      "dek": "Jennifer Peedom’s Everest drama “Tenzing” and Netflix series “My Brilliant Career” lead the 2027 AACTA Awards nominations with 16 apiece.",
+      "body": [
+        "Jennifer Peedom’s Everest drama “Tenzing” and Netflix series “My Brilliant Career” lead the 2027 AACTA Awards nominations with 16 apiece. The nominations arrive days after George Miller quit as patron of the Australian Film Institute, the parent body of the Australian Academy of Cinema and Television Arts (AACTA), and set out plans for a rival […]"
+      ],
+      "date": "2026-12-09",
+      "tags": [
+        "culture",
+        "magazine"
+      ],
+      "source": "Variety",
+      "url": "https://variety.com/2026/film/awards/tenzing-my-brilliant-career-2027-aacta-awards-nominations-1236969797",
+      "image": "https://variety.com/wp-content/uploads/2026/12/Tenzing-My-Brilliant-Career.jpg"
     }
   ],
   "next": [
@@ -1655,7 +1958,7 @@
       "now": "Season 1 Reloaded live",
       "source": "store.steampowered.com",
       "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/mw4/meta/MW4_LP_Meta.webp",
-      "asked": "cod-call-of-duty-modern-warfare-4-season-1-r",
+      "asked": "stm-de5d602cee808827",
       "also": [
         "https://store.steampowered.com/news/app/1938090/view/1851095567573506"
       ]
@@ -1702,17 +2005,18 @@
     }
   ],
   "cover": {
-    "item": "cod-call-of-duty-modern-warfare-4-season-1-r",
-    "clip": "/kit/updatr/covers/2026-W50-12-08.mp4",
-    "still": "/kit/updatr/covers/2026-W50-12-08.jpg",
-    "name": "MW4 S1",
+    "item": "tf-update-12-6-0",
+    "clip": "/kit/updatr/covers/2026-W50-12-09.mp4",
+    "still": "/kit/updatr/covers/2026-W50-12-09.jpg",
+    "name": "THE FINALS - Gameplay Trailer",
     "source": "Steam",
-    "url": "https://store.steampowered.com/app/1938090/",
-    "trailer": 257493700
+    "url": "https://store.steampowered.com/app/2073850/",
+    "trailer": 257470601
   },
-  "run": "full",
+  "run": "morning",
   "led": [
     "zzz-version-3-4-the-finality-of-the-day-upda",
-    "cod-call-of-duty-modern-warfare-4-season-1-r"
+    "cod-call-of-duty-modern-warfare-4-season-1-r",
+    "tf-update-12-6-0"
   ]
 }
