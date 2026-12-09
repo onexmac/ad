@@ -1,11 +1,44 @@
 {
  "about": "s2's nodes (scripts/updatr/s2/nodes.mjs): the topics its stories are tagged with, hidden from the reader. A vocabulary, never a taste: name, kind, the subjects it lives in, its parents, the nodes it runs with (related), the phrases that find it, when it was born and from what, and how many stories carried it. Grown by the runs (a strong first sighting, or a second one); tidied by the monthly audit (nodeaudit.mjs), whose merges and drops stay in `merged` (id → the node it went into, or null) so a story tagged before still reads.",
  "nodes": {
+  "1-0": {
+   "name": "1.0",
+   "kind": "theme",
+   "subjects": [
+    "games"
+   ],
+   "parents": [],
+   "match": [
+    "1.0"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-path-of-exile-2-1-0-patch-notes-are-over",
+   "n": 1
+  },
+  "a-wasteland-full-of-cats": {
+   "name": "A Wasteland Full of Cats",
+   "kind": "work",
+   "subjects": [
+    "games"
+   ],
+   "parents": [
+    "fallout"
+   ],
+   "match": [
+    "a wasteland full of cats"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-surprise-fallout-s-cat-themed-hidden-obj",
+   "n": 1
+  },
   "action": {
    "name": "Action",
    "kind": "genre",
    "subjects": [
-    "games"
+    "games",
+    "film"
    ],
    "parents": [
     "games"
@@ -16,7 +49,7 @@
    ],
    "born": "2026-12-09",
    "by": "seed",
-   "n": 0
+   "n": 9
   },
   "action-rpg": {
    "name": "Action RPG",
@@ -32,7 +65,7 @@
    ],
    "born": "2026-12-09",
    "by": "seed",
-   "n": 0
+   "n": 6
   },
   "activision": {
    "name": "Activision",
@@ -50,6 +83,65 @@
    "by": "seed",
    "n": 0
   },
+  "adventure": {
+   "name": "adventure",
+   "kind": "theme",
+   "subjects": [
+    "games"
+   ],
+   "parents": [],
+   "match": [
+    "adventure"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-mr-records-launches-march-25-2027",
+   "n": 2
+  },
+  "ai": {
+   "name": "AI",
+   "kind": "theme",
+   "subjects": [
+    "games"
+   ],
+   "parents": [],
+   "match": [],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-crusader-kings-3-game-director-admits-to",
+   "n": 1
+  },
+  "ananta": {
+   "name": "Ananta",
+   "kind": "theme",
+   "subjects": [
+    "games"
+   ],
+   "parents": [],
+   "match": [
+    "ananta"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-anime-grand-theft-auto-shows-off-martial",
+   "n": 1
+  },
+  "anime-style": {
+   "name": "anime style",
+   "kind": "theme",
+   "subjects": [
+    "games",
+    "tv"
+   ],
+   "parents": [],
+   "match": [
+    "anime style"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-anime-grand-theft-auto-shows-off-martial",
+   "n": 4
+  },
   "arena-shooter": {
    "name": "Arena shooter",
    "kind": "genre",
@@ -64,7 +156,7 @@
    ],
    "born": "2026-12-09",
    "by": "seed",
-   "n": 0
+   "n": 1
   },
   "art": {
    "name": "art",
@@ -78,7 +170,22 @@
    ],
    "born": "2026-12-09",
    "by": "seed",
-   "n": 0
+   "n": 1
+  },
+  "bethesda": {
+   "name": "Bethesda",
+   "kind": "theme",
+   "subjects": [
+    "games"
+   ],
+   "parents": [],
+   "match": [
+    "bethesda"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-fallout-a-wasteland-full-of-cats-officia",
+   "n": 1
   },
   "books": {
    "name": "books",
@@ -94,6 +201,21 @@
    "by": "seed",
    "n": 0
   },
+  "bug": {
+   "name": "bug",
+   "kind": "theme",
+   "subjects": [
+    "games"
+   ],
+   "parents": [],
+   "match": [
+    "bug"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-microsoft-confirms-some-pcs-aren-t-start",
+   "n": 1
+  },
   "business": {
    "name": "business",
    "kind": "subject",
@@ -106,7 +228,22 @@
    ],
    "born": "2026-12-09",
    "by": "seed",
-   "n": 0
+   "n": 3
+  },
+  "business-news": {
+   "name": "business news",
+   "kind": "theme",
+   "subjects": [
+    "games"
+   ],
+   "parents": [],
+   "match": [
+    "business news"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-cyberpunk-2077-won-t-get-another-expansi",
+   "n": 1
   },
   "call-of-duty": {
    "name": "Call of Duty",
@@ -125,17 +262,141 @@
    "by": "seed",
    "n": 0
   },
+  "cats": {
+   "name": "cats",
+   "kind": "theme",
+   "subjects": [
+    "games"
+   ],
+   "parents": [],
+   "match": [
+    "cats"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-fallout-a-wasteland-full-of-cats-officia",
+   "n": 1
+  },
   "collab": {
    "name": "collab",
    "kind": "format",
-   "subjects": [],
+   "subjects": [
+    "games"
+   ],
    "parents": [],
    "match": [
     "collab"
    ],
    "born": "2026-12-09",
    "by": "seed",
-   "n": 0
+   "n": 2
+  },
+  "comedians": {
+   "name": "comedians",
+   "kind": "theme",
+   "subjects": [
+    "culture"
+   ],
+   "parents": [],
+   "match": [
+    "comedians"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "mag-variety-hasan-minhaj-and-ronny-chieng-set-netflix-comedy",
+   "n": 1
+  },
+  "comedic": {
+   "name": "comedic",
+   "kind": "theme",
+   "subjects": [
+    "games",
+    "film",
+    "culture"
+   ],
+   "parents": [],
+   "match": [
+    "comedic"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-monster-chef-launches-in-q3-2027",
+   "n": 5
+  },
+  "competitive": {
+   "name": "competitive",
+   "kind": "theme",
+   "subjects": [
+    "games"
+   ],
+   "parents": [],
+   "match": [
+    "competitive"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-hell-let-loose-vietnam-gets-a-2-0-update",
+   "n": 2
+  },
+  "console": {
+   "name": "console",
+   "kind": "theme",
+   "subjects": [
+    "games"
+   ],
+   "parents": [],
+   "match": [
+    "console"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-the-most-requested-online-co-op-feature",
+   "n": 8
+  },
+  "cozy": {
+   "name": "cozy",
+   "kind": "theme",
+   "subjects": [
+    "games"
+   ],
+   "parents": [],
+   "match": [
+    "cozy"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-the-most-requested-online-co-op-feature",
+   "n": 3
+  },
+  "crime": {
+   "name": "crime",
+   "kind": "theme",
+   "subjects": [
+    "games"
+   ],
+   "parents": [],
+   "match": [
+    "crime"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-anime-grand-theft-auto-shows-off-martial",
+   "n": 2
+  },
+  "crunchyroll": {
+   "name": "Crunchyroll",
+   "kind": "theme",
+   "subjects": [
+    "tv"
+   ],
+   "parents": [],
+   "match": [
+    "crunchyroll"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-ghost-of-tsushima-anime-gets-first-trail",
+   "n": 1
   },
   "culture": {
    "name": "culture",
@@ -149,7 +410,23 @@
    ],
    "born": "2026-12-09",
    "by": "seed",
-   "n": 0
+   "n": 3
+  },
+  "dark": {
+   "name": "dark",
+   "kind": "theme",
+   "subjects": [
+    "games",
+    "tv"
+   ],
+   "parents": [],
+   "match": [
+    "dark"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-salt-and-sacrilege-announced-coming-to-p",
+   "n": 6
   },
   "design": {
    "name": "design",
@@ -163,7 +440,52 @@
    ],
    "born": "2026-12-09",
    "by": "seed",
-   "n": 0
+   "n": 1
+  },
+  "devcats": {
+   "name": "Devcats",
+   "kind": "theme",
+   "subjects": [
+    "games"
+   ],
+   "parents": [],
+   "match": [
+    "devcats"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-fallout-a-wasteland-full-of-cats-officia",
+   "n": 1
+  },
+  "dlc": {
+   "name": "DLC",
+   "kind": "theme",
+   "subjects": [
+    "games"
+   ],
+   "parents": [],
+   "match": [
+    "dlc"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-crusader-kings-3-game-director-admits-to",
+   "n": 3
+  },
+  "early-access": {
+   "name": "Early Access",
+   "kind": "theme",
+   "subjects": [
+    "games"
+   ],
+   "parents": [],
+   "match": [
+    "early access"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-flatout-4-total-insanity-vr-for-ps-vr2-l",
+   "n": 2
   },
   "embark-studios": {
    "name": "Embark Studios",
@@ -180,6 +502,102 @@
    "born": "2026-12-09",
    "by": "seed",
    "n": 0
+  },
+  "exploration": {
+   "name": "exploration",
+   "kind": "theme",
+   "subjects": [
+    "games"
+   ],
+   "parents": [],
+   "match": [
+    "exploration"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-action-adventure-metroidvania-game-xplor",
+   "n": 1
+  },
+  "fallout": {
+   "name": "Fallout",
+   "kind": "theme",
+   "subjects": [
+    "tv"
+   ],
+   "parents": [],
+   "match": [
+    "fallout"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-first-trailer-for-fallout-reality-show-h",
+   "n": 4
+  },
+  "fallout-a-wasteland-full-of-cats": {
+   "name": "Fallout: A Wasteland Full of Cats",
+   "kind": "work",
+   "subjects": [
+    "games"
+   ],
+   "parents": [
+    "fallout"
+   ],
+   "match": [
+    "fallout: a wasteland full of cats"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-fallout-a-wasteland-full-of-cats-officia",
+   "n": 1
+  },
+  "fallout-shelter-the-experiment": {
+   "name": "Fallout Shelter: The Experiment",
+   "kind": "work",
+   "subjects": [
+    "tv",
+    "film"
+   ],
+   "parents": [
+    "fallout"
+   ],
+   "match": [
+    "fallout shelter: the experiment"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-first-trailer-for-fallout-reality-show-h",
+   "n": 2
+  },
+  "family-friendly": {
+   "name": "family-friendly",
+   "kind": "theme",
+   "subjects": [
+    "games"
+   ],
+   "parents": [],
+   "match": [
+    "family-friendly"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-gran-turismo-7-spec-iv-part-2-launches-t",
+   "n": 1
+  },
+  "fantasy": {
+   "name": "fantasy",
+   "kind": "theme",
+   "subjects": [
+    "games",
+    "tv"
+   ],
+   "parents": [],
+   "match": [
+    "fantasy"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-fire-emblem-fortune-s-weave-dlc-expansio",
+   "n": 5
   },
   "fashion": {
    "name": "Fashion",
@@ -207,7 +625,39 @@
    ],
    "born": "2026-12-09",
    "by": "seed",
-   "n": 0
+   "n": 5
+  },
+  "fire-emblem": {
+   "name": "Fire Emblem",
+   "kind": "theme",
+   "subjects": [
+    "games"
+   ],
+   "parents": [],
+   "match": [
+    "fire emblem"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-fire-emblem-fortune-s-weave-dlc-expansio",
+   "n": 1
+  },
+  "fire-emblem-fortunes-weave": {
+   "name": "Fire Emblem: Fortune's Weave",
+   "kind": "work",
+   "subjects": [
+    "games"
+   ],
+   "parents": [
+    "fire-emblem"
+   ],
+   "match": [
+    "fire emblem: fortune's weave"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-fire-emblem-fortune-s-weave-dlc-expansio",
+   "n": 1
   },
   "fps": {
    "name": "FPS",
@@ -223,7 +673,37 @@
    ],
    "born": "2026-12-09",
    "by": "seed",
-   "n": 0
+   "n": 3
+  },
+  "free-to-play": {
+   "name": "free-to-play",
+   "kind": "theme",
+   "subjects": [
+    "games"
+   ],
+   "parents": [],
+   "match": [
+    "free-to-play"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-ananta-game-overview-trailer-ps5-pre-ord",
+   "n": 4
+  },
+  "game-awards": {
+   "name": "Game Awards",
+   "kind": "theme",
+   "subjects": [
+    "games"
+   ],
+   "parents": [],
+   "match": [
+    "game awards"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-injustice-3-art-and-screenshots-appear-t",
+   "n": 2
   },
   "games": {
    "name": "games",
@@ -237,7 +717,116 @@
    ],
    "born": "2026-12-09",
    "by": "seed",
-   "n": 0
+   "n": 50
+  },
+  "ghost-of-tsushima": {
+   "name": "Ghost of Tsushima",
+   "kind": "theme",
+   "subjects": [
+    "tv"
+   ],
+   "parents": [],
+   "match": [
+    "ghost of tsushima"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-ghost-of-tsushima-anime-gets-first-trail",
+   "n": 2
+  },
+  "ghost-of-tsushima-legends": {
+   "name": "Ghost of Tsushima: Legends",
+   "kind": "work",
+   "subjects": [
+    "tv"
+   ],
+   "parents": [
+    "ghost-of-tsushima"
+   ],
+   "match": [
+    "ghost of tsushima: legends"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-ghost-of-tsushima-anime-gets-first-trail",
+   "n": 2
+  },
+  "grim": {
+   "name": "grim",
+   "kind": "theme",
+   "subjects": [
+    "tv"
+   ],
+   "parents": [],
+   "match": [
+    "grim"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-salt-and-sacrilege-announced-coming-to-p",
+   "n": 2
+  },
+  "hasan-minhaj": {
+   "name": "Hasan Minhaj",
+   "kind": "person",
+   "subjects": [
+    "culture"
+   ],
+   "parents": [
+    "comedians"
+   ],
+   "match": [
+    "hasan minhaj"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "mag-variety-hasan-minhaj-and-ronny-chieng-set-netflix-comedy",
+   "n": 1
+  },
+  "hidden-object": {
+   "name": "hidden-object",
+   "kind": "theme",
+   "subjects": [
+    "games"
+   ],
+   "parents": [],
+   "match": [
+    "hidden-object"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-fallout-a-wasteland-full-of-cats-officia",
+   "n": 1
+  },
+  "historical": {
+   "name": "historical",
+   "kind": "theme",
+   "subjects": [
+    "tv"
+   ],
+   "parents": [],
+   "match": [
+    "historical"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-fourteen-years-of-flames-reveal-trailer",
+   "n": 1
+  },
+  "horror": {
+   "name": "horror",
+   "kind": "theme",
+   "subjects": [
+    "games"
+   ],
+   "parents": [],
+   "match": [
+    "horror"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-persona-6-trailer-hopes-hit-high-as-stea",
+   "n": 6
   },
   "hoyoverse": {
    "name": "HoYoverse",
@@ -253,7 +842,7 @@
    ],
    "born": "2026-12-09",
    "by": "seed",
-   "n": 0
+   "n": 1
   },
   "ideas": {
    "name": "ideas",
@@ -269,17 +858,34 @@
    "by": "seed",
    "n": 0
   },
+  "indie": {
+   "name": "indie",
+   "kind": "theme",
+   "subjects": [
+    "games"
+   ],
+   "parents": [],
+   "match": [
+    "indie"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-three-in-one-short-comedy-adventure-game",
+   "n": 6
+  },
   "interview": {
    "name": "interview",
    "kind": "format",
-   "subjects": [],
+   "subjects": [
+    "games"
+   ],
    "parents": [],
    "match": [
     "interview"
    ],
    "born": "2026-12-09",
    "by": "seed",
-   "n": 0
+   "n": 1
   },
   "looter-shooter": {
    "name": "Looter shooter",
@@ -295,7 +901,39 @@
    ],
    "born": "2026-12-09",
    "by": "seed",
-   "n": 0
+   "n": 2
+  },
+  "lost-twins-2": {
+   "name": "Lost Twins 2",
+   "kind": "work",
+   "subjects": [
+    "games"
+   ],
+   "parents": [
+    "puzzle-platformer"
+   ],
+   "match": [
+    "lost twins 2"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-the-most-requested-online-co-op-feature",
+   "n": 1
+  },
+  "medieval": {
+   "name": "medieval",
+   "kind": "theme",
+   "subjects": [
+    "games"
+   ],
+   "parents": [],
+   "match": [
+    "medieval"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-salt-and-sacrilege-announced-coming-to-p",
+   "n": 1
   },
   "mens": {
    "name": "Men's",
@@ -323,13 +961,91 @@
    ],
    "born": "2026-12-09",
    "by": "seed",
-   "n": 0
+   "n": 1
+  },
+  "mobile": {
+   "name": "mobile",
+   "kind": "theme",
+   "subjects": [
+    "games"
+   ],
+   "parents": [],
+   "match": [
+    "mobile"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-neverness-to-everness-version-1-6-update",
+   "n": 2
+  },
+  "mongol-invasion": {
+   "name": "Mongol invasion",
+   "kind": "theme",
+   "subjects": [
+    "tv"
+   ],
+   "parents": [],
+   "match": [
+    "mongol invasion"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-ghost-of-tsushima-anime-gets-first-trail",
+   "n": 1
+  },
+  "monsters": {
+   "name": "monsters",
+   "kind": "theme",
+   "subjects": [
+    "film"
+   ],
+   "parents": [],
+   "match": [
+    "monsters"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-monster-chef-launches-in-q3-2027",
+   "n": 1
+  },
+  "mr-records": {
+   "name": "MR. RECORDS",
+   "kind": "work",
+   "subjects": [
+    "games"
+   ],
+   "parents": [
+    "rhythm-adventure"
+   ],
+   "match": [
+    "mr. records"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-mr-records-launches-march-25-2027",
+   "n": 1
+  },
+  "multiplayer": {
+   "name": "multiplayer",
+   "kind": "theme",
+   "subjects": [
+    "games"
+   ],
+   "parents": [],
+   "match": [
+    "multiplayer"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-gran-turismo-7-spec-iv-part-2-launches-t",
+   "n": 2
   },
   "music": {
    "name": "music",
    "kind": "subject",
    "subjects": [
-    "music"
+    "music",
+    "games"
    ],
    "parents": [],
    "match": [
@@ -337,12 +1053,29 @@
    ],
    "born": "2026-12-09",
    "by": "seed",
-   "n": 0
+   "n": 1
+  },
+  "mystery": {
+   "name": "mystery",
+   "kind": "theme",
+   "subjects": [
+    "games"
+   ],
+   "parents": [],
+   "match": [
+    "mystery"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-three-in-one-short-comedy-adventure-game",
+   "n": 1
   },
   "new-character": {
    "name": "new character",
    "kind": "format",
-   "subjects": [],
+   "subjects": [
+    "games"
+   ],
    "parents": [
     "games"
    ],
@@ -351,7 +1084,7 @@
    ],
    "born": "2026-12-09",
    "by": "seed",
-   "n": 0
+   "n": 2
   },
   "nexon": {
    "name": "Nexon",
@@ -369,10 +1102,42 @@
    "by": "seed",
    "n": 0
   },
+  "oni": {
+   "name": "oni",
+   "kind": "theme",
+   "subjects": [
+    "tv"
+   ],
+   "parents": [],
+   "match": [
+    "oni"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-ghost-of-tsushima-anime-gets-first-trail",
+   "n": 1
+  },
+  "open-world": {
+   "name": "open world",
+   "kind": "theme",
+   "subjects": [
+    "games"
+   ],
+   "parents": [],
+   "match": [
+    "open world"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-salt-and-sacrilege-announced-coming-to-p",
+   "n": 5
+  },
   "patch-notes": {
    "name": "patch notes",
    "kind": "format",
-   "subjects": [],
+   "subjects": [
+    "games"
+   ],
    "parents": [
     "games"
    ],
@@ -381,7 +1146,35 @@
    ],
    "born": "2026-12-09",
    "by": "seed",
-   "n": 0
+   "n": 10
+  },
+  "path-of-exile-2": {
+   "name": "Path of Exile 2",
+   "kind": "theme",
+   "subjects": [
+    "games"
+   ],
+   "parents": [],
+   "match": [
+    "path of exile 2"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-path-of-exile-2-1-0-patch-notes-are-over",
+   "n": 1
+  },
+  "pc": {
+   "name": "PC",
+   "kind": "theme",
+   "subjects": [
+    "games"
+   ],
+   "parents": [],
+   "match": [],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-the-most-requested-online-co-op-feature",
+   "n": 23
   },
   "people": {
    "name": "people",
@@ -395,7 +1188,7 @@
    ],
    "born": "2026-12-09",
    "by": "seed",
-   "n": 0
+   "n": 5
   },
   "photoshoot": {
    "name": "photoshoot",
@@ -409,19 +1202,160 @@
    ],
    "born": "2026-12-09",
    "by": "seed",
-   "n": 0
+   "n": 5
+  },
+  "point-and-click": {
+   "name": "point-and-click",
+   "kind": "theme",
+   "subjects": [
+    "games"
+   ],
+   "parents": [],
+   "match": [
+    "point-and-click"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-three-in-one-short-comedy-adventure-game",
+   "n": 1
+  },
+  "pokemon": {
+   "name": "Pokémon",
+   "kind": "theme",
+   "subjects": [
+    "film"
+   ],
+   "parents": [],
+   "match": [
+    "pokemon"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-new-pokemon-wild-card-trailer-teases-a-f",
+   "n": 1
+  },
+  "pokemon-wild-card": {
+   "name": "Pokémon: Wild Card",
+   "kind": "work",
+   "subjects": [
+    "film"
+   ],
+   "parents": [
+    "pokemon"
+   ],
+   "match": [
+    "pokemon: wild card"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-new-pokemon-wild-card-trailer-teases-a-f",
+   "n": 1
+  },
+  "post-apocalyptic": {
+   "name": "post-apocalyptic",
+   "kind": "theme",
+   "subjects": [
+    "film"
+   ],
+   "parents": [],
+   "match": [
+    "post-apocalyptic"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-first-trailer-for-fallout-reality-show-h",
+   "n": 1
+  },
+  "prime-video": {
+   "name": "Prime Video",
+   "kind": "theme",
+   "subjects": [
+    "film"
+   ],
+   "parents": [],
+   "match": [
+    "prime video"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-first-trailer-for-fallout-reality-show-h",
+   "n": 1
+  },
+  "ps5": {
+   "name": "PS5",
+   "kind": "theme",
+   "subjects": [
+    "games"
+   ],
+   "parents": [],
+   "match": [
+    "ps5"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-salt-and-sacrilege-announced-coming-to-p",
+   "n": 10
+  },
+  "puzzle-platformer": {
+   "name": "puzzle platformer",
+   "kind": "theme",
+   "subjects": [
+    "games"
+   ],
+   "parents": [],
+   "match": [
+    "puzzle platformer"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-the-most-requested-online-co-op-feature",
+   "n": 2
+  },
+  "racing": {
+   "name": "racing",
+   "kind": "theme",
+   "subjects": [
+    "games"
+   ],
+   "parents": [],
+   "match": [
+    "racing"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-gran-turismo-7-spec-iv-part-2-launches-t",
+   "n": 2
+  },
+  "reality-competition": {
+   "name": "reality competition",
+   "kind": "theme",
+   "subjects": [
+    "film"
+   ],
+   "parents": [],
+   "match": [
+    "reality competition"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-first-trailer-for-fallout-reality-show-h",
+   "n": 1
   },
   "release-date": {
    "name": "release date",
    "kind": "format",
-   "subjects": [],
+   "subjects": [
+    "games",
+    "film",
+    "tv"
+   ],
    "parents": [],
    "match": [
     "release date"
    ],
    "born": "2026-12-09",
    "by": "seed",
-   "n": 0
+   "n": 41
   },
   "review": {
    "name": "review",
@@ -435,10 +1369,136 @@
    "by": "seed",
    "n": 0
   },
+  "rhythm-adventure": {
+   "name": "rhythm adventure",
+   "kind": "theme",
+   "subjects": [
+    "games"
+   ],
+   "parents": [],
+   "match": [
+    "rhythm adventure"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-mr-records-launches-march-25-2027",
+   "n": 1
+  },
+  "roguelike": {
+   "name": "roguelike",
+   "kind": "theme",
+   "subjects": [
+    "games"
+   ],
+   "parents": [],
+   "match": [
+    "roguelike"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-blizzard-will-need-to-reset-everyone-s-w",
+   "n": 1
+  },
+  "roguelite": {
+   "name": "roguelite",
+   "kind": "theme",
+   "subjects": [
+    "games"
+   ],
+   "parents": [],
+   "match": [
+    "roguelite"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-monster-chef-launches-in-q3-2027",
+   "n": 3
+  },
+  "ronny-chieng": {
+   "name": "Ronny Chieng",
+   "kind": "person",
+   "subjects": [
+    "culture"
+   ],
+   "parents": [
+    "comedians"
+   ],
+   "match": [
+    "ronny chieng"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "mag-variety-hasan-minhaj-and-ronny-chieng-set-netflix-comedy",
+   "n": 1
+  },
+  "rpg": {
+   "name": "RPG",
+   "kind": "theme",
+   "subjects": [
+    "games"
+   ],
+   "parents": [],
+   "match": [
+    "rpg"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-ananta-game-overview-trailer-ps5-pre-ord",
+   "n": 2
+  },
+  "salt-and-sacrilege": {
+   "name": "Salt and Sacrilege",
+   "kind": "work",
+   "subjects": [
+    "games"
+   ],
+   "parents": [
+    "salt-and-sanctuary"
+   ],
+   "match": [
+    "salt and sacrilege"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-salt-and-sacrilege-announced-coming-to-p",
+   "n": 1
+  },
+  "salt-and-sanctuary": {
+   "name": "Salt and Sanctuary",
+   "kind": "theme",
+   "subjects": [
+    "games"
+   ],
+   "parents": [],
+   "match": [
+    "salt and sanctuary"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-salt-and-sacrilege-announced-coming-to-p",
+   "n": 1
+  },
+  "samurai": {
+   "name": "samurai",
+   "kind": "theme",
+   "subjects": [
+    "tv"
+   ],
+   "parents": [],
+   "match": [
+    "samurai"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-ghost-of-tsushima-anime-gets-first-trail",
+   "n": 2
+  },
   "season": {
    "name": "season",
    "kind": "format",
-   "subjects": [],
+   "subjects": [
+    "games"
+   ],
    "parents": [
     "games"
    ],
@@ -447,7 +1507,7 @@
    ],
    "born": "2026-12-09",
    "by": "seed",
-   "n": 0
+   "n": 5
   },
   "shift-up": {
    "name": "Shift Up",
@@ -465,6 +1525,36 @@
    "by": "seed",
    "n": 0
   },
+  "silver-palace": {
+   "name": "Silver Palace",
+   "kind": "theme",
+   "subjects": [
+    "games"
+   ],
+   "parents": [],
+   "match": [
+    "silver palace"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-silver-palace-version-1-0-burned-to-cind",
+   "n": 1
+  },
+  "single-player": {
+   "name": "single-player",
+   "kind": "theme",
+   "subjects": [
+    "games"
+   ],
+   "parents": [],
+   "match": [
+    "single-player"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-salt-and-sacrilege-announced-coming-to-p",
+   "n": 6
+  },
   "skins": {
    "name": "skins",
    "kind": "format",
@@ -479,6 +1569,38 @@
    "by": "seed",
    "n": 0
   },
+  "sonic-films": {
+   "name": "Sonic films",
+   "kind": "theme",
+   "subjects": [
+    "film"
+   ],
+   "parents": [],
+   "match": [
+    "sonic films"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-sonic-and-amy-travel-through-time-to-ave",
+   "n": 1
+  },
+  "sonic-the-hedgehog-4": {
+   "name": "Sonic the Hedgehog 4",
+   "kind": "work",
+   "subjects": [
+    "film"
+   ],
+   "parents": [
+    "sonic-films"
+   ],
+   "match": [
+    "sonic the hedgehog 4"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-sonic-and-amy-travel-through-time-to-ave",
+   "n": 2
+  },
   "sport": {
    "name": "sport",
    "kind": "subject",
@@ -492,6 +1614,21 @@
    "born": "2026-12-09",
    "by": "seed",
    "n": 0
+  },
+  "star-wars": {
+   "name": "Star Wars",
+   "kind": "theme",
+   "subjects": [
+    "games"
+   ],
+   "parents": [],
+   "match": [
+    "star wars"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-outliving-bioware-star-wars-the-old-repu",
+   "n": 1
   },
   "stellar-blade": {
    "name": "Stellar Blade",
@@ -522,7 +1659,67 @@
    ],
    "born": "2026-12-09",
    "by": "seed",
-   "n": 0
+   "n": 1
+  },
+  "survival-horror": {
+   "name": "survival horror",
+   "kind": "theme",
+   "subjects": [
+    "games"
+   ],
+   "parents": [],
+   "match": [
+    "survival horror"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-resident-evil-requiem-producer-confirms",
+   "n": 1
+  },
+  "switch": {
+   "name": "Switch",
+   "kind": "theme",
+   "subjects": [
+    "games"
+   ],
+   "parents": [],
+   "match": [
+    "switch"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-gunny-ascend-launches-february-11-2027-f",
+   "n": 2
+  },
+  "switch-2": {
+   "name": "Switch 2",
+   "kind": "theme",
+   "subjects": [
+    "games"
+   ],
+   "parents": [],
+   "match": [
+    "switch 2"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-mr-records-launches-march-25-2027",
+   "n": 4
+  },
+  "talaka": {
+   "name": "Talaka",
+   "kind": "theme",
+   "subjects": [
+    "games"
+   ],
+   "parents": [],
+   "match": [
+    "talaka"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-talaka-launches-january-21-2027",
+   "n": 1
   },
   "tech": {
    "name": "tech",
@@ -537,6 +1734,23 @@
    "born": "2026-12-09",
    "by": "seed",
    "n": 0
+  },
+  "tense": {
+   "name": "tense",
+   "kind": "theme",
+   "subjects": [
+    "games",
+    "tv",
+    "film"
+   ],
+   "parents": [],
+   "match": [
+    "tense"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-persona-6-trailer-hopes-hit-high-as-stea",
+   "n": 6
   },
   "the-finals": {
    "name": "The Finals",
@@ -570,31 +1784,124 @@
    ],
    "born": "2026-12-09",
    "by": "seed",
-   "n": 0
+   "n": 1
+  },
+  "time-travel": {
+   "name": "time travel",
+   "kind": "theme",
+   "subjects": [
+    "games"
+   ],
+   "parents": [],
+   "match": [
+    "time travel"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-sonic-and-amy-travel-through-time-to-ave",
+   "n": 1
   },
   "trailer": {
    "name": "trailer",
    "kind": "format",
-   "subjects": [],
+   "subjects": [
+    "games",
+    "film",
+    "tv"
+   ],
    "parents": [],
    "match": [
     "trailer"
    ],
    "born": "2026-12-09",
    "by": "seed",
-   "n": 0
+   "n": 27
   },
   "tv": {
    "name": "tv",
    "kind": "subject",
    "subjects": [
-    "tv"
+    "tv",
+    "film"
    ],
    "parents": [],
    "match": [],
    "born": "2026-12-09",
    "by": "seed",
-   "n": 0
+   "n": 5
+  },
+  "urban": {
+   "name": "urban",
+   "kind": "theme",
+   "subjects": [
+    "games"
+   ],
+   "parents": [],
+   "match": [
+    "urban"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-anime-grand-theft-auto-shows-off-martial",
+   "n": 2
+  },
+  "vr": {
+   "name": "VR",
+   "kind": "theme",
+   "subjects": [
+    "games"
+   ],
+   "parents": [],
+   "match": [],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-flatout-4-total-insanity-vr-for-ps-vr2-l",
+   "n": 1
+  },
+  "war": {
+   "name": "war",
+   "kind": "theme",
+   "subjects": [
+    "games"
+   ],
+   "parents": [],
+   "match": [
+    "war"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-hell-let-loose-vietnam-gets-a-2-0-update",
+   "n": 1
+  },
+  "wholesome": {
+   "name": "wholesome",
+   "kind": "theme",
+   "subjects": [
+    "tv"
+   ],
+   "parents": [],
+   "match": [
+    "wholesome"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-mr-records-launches-march-25-2027",
+   "n": 1
+  },
+  "xbox-series": {
+   "name": "Xbox Series",
+   "kind": "theme",
+   "subjects": [
+    "games"
+   ],
+   "parents": [],
+   "match": [
+    "xbox series"
+   ],
+   "born": "2026-12-09",
+   "by": "model",
+   "from": "rdr-talaka-launches-january-21-2027",
+   "n": 5
   },
   "zenless-zone-zero": {
    "name": "Zenless Zone Zero",
@@ -614,5 +1921,1606 @@
    "n": 0
   }
  },
- "pending": {}
+ "pending": {
+  "2d": {
+   "name": "2D",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-salt-and-sacrilege-announced-coming-to-p"
+  },
+  "acclaim": {
+   "name": "Acclaim",
+   "kind": "brand",
+   "parent": "publisher",
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-talaka-launches-january-21-2027"
+  },
+  "action-adventure": {
+   "name": "action adventure",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-new-dokev-gameplay-to-premiere-on-decemb"
+  },
+  "afro-brazilian-mythology": {
+   "name": "Afro-Brazilian mythology",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-talaka-launches-january-21-2027"
+  },
+  "amanita-design": {
+   "name": "Amanita Design",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-machinarium-2-launches-in-2027"
+  },
+  "amy-rose": {
+   "name": "Amy Rose",
+   "kind": "theme",
+   "parent": null,
+   "subject": "film",
+   "first": "2026-12-09",
+   "from": "rdr-sonic-and-amy-travel-through-time-to-ave"
+  },
+  "anastasya": {
+   "name": "Anastasya",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-genshin-impact-version-version-7-3-updat"
+  },
+  "animals": {
+   "name": "animals",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-surprise-fallout-s-cat-themed-hidden-obj"
+  },
+  "animation": {
+   "name": "animation",
+   "kind": "theme",
+   "parent": null,
+   "subject": "film",
+   "first": "2026-12-09",
+   "from": "rdr-new-pokemon-wild-card-trailer-teases-a-f"
+  },
+  "announcement": {
+   "name": "announcement",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "trl-to-every-creature-announcement"
+  },
+  "astro-bot": {
+   "name": "Astro Bot",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-playstation-s-game-of-the-year-winner-is"
+  },
+  "atlus": {
+   "name": "Atlus",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-persona-6-trailer-hopes-hit-high-as-stea"
+  },
+  "atmospheric": {
+   "name": "atmospheric",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "trl-to-every-creature-announcement"
+  },
+  "aurora": {
+   "name": "Aurora",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-fire-emblem-fortune-s-weave-dlc-expansio"
+  },
+  "autumn-ring": {
+   "name": "Autumn Ring",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-gran-turismo-7-spec-iv-part-2-launches-t"
+  },
+  "band-management": {
+   "name": "band management",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-rockbeasts-launches-january-27-2027-for"
+  },
+  "battle": {
+   "name": "battle",
+   "kind": "theme",
+   "parent": null,
+   "subject": "film",
+   "first": "2026-12-09",
+   "from": "rdr-new-pokemon-wild-card-trailer-teases-a-f"
+  },
+  "beat-em-up": {
+   "name": "beat 'em up",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-anime-inspired-beat-em-up-rpg-unrivaled"
+  },
+  "berserk-games": {
+   "name": "Berserk Games",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-tabletop-simulator-creator-declares-the"
+  },
+  "beta": {
+   "name": "beta",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-tabletop-simulator-creator-declares-the"
+  },
+  "block-stacking": {
+   "name": "block-stacking",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-gunny-ascend-launches-february-11-2027-f"
+  },
+  "bosses": {
+   "name": "bosses",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "trl-silver-palace-house-of-greed"
+  },
+  "brazilian-folklore": {
+   "name": "Brazilian folklore",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "trl-talaka-release-date"
+  },
+  "broadsword": {
+   "name": "Broadsword",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-outliving-bioware-star-wars-the-old-repu"
+  },
+  "bullet-hell": {
+   "name": "bullet hell",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-midnight-horde-launches-in-early-access"
+  },
+  "calm": {
+   "name": "calm",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "trl-to-every-creature-announcement"
+  },
+  "capcom": {
+   "name": "Capcom",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-resident-evil-requiem-producer-confirms"
+  },
+  "cd-projekt": {
+   "name": "CD Projekt",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-cyberpunk-2077-won-t-get-another-expansi"
+  },
+  "china": {
+   "name": "China",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-fourteen-years-of-flames-reveal-trailer"
+  },
+  "classes": {
+   "name": "classes",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-path-of-exile-2-s-1-0-patch-notes-are-36"
+  },
+  "co-op": {
+   "name": "co-op",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-the-most-requested-online-co-op-feature"
+  },
+  "coinbase": {
+   "name": "Coinbase",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-a-new-technology-that-will-literally-cha"
+  },
+  "colosseum-a": {
+   "name": "Colosseum-A",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "sht-team-colossus-enters-the-arena-colosseum-a-c"
+  },
+  "combat": {
+   "name": "combat",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-talaka-launches-january-21-2027"
+  },
+  "comedy": {
+   "name": "comedy",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-three-in-one-short-comedy-adventure-game"
+  },
+  "cooking": {
+   "name": "cooking",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-monster-chef-launches-in-q3-2027"
+  },
+  "copyright": {
+   "name": "copyright",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-injustice-3-art-and-screenshots-appear-t"
+  },
+  "corpse-party-ii": {
+   "name": "Corpse Party II",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-corpse-party-ii-darkness-distortion-adds"
+  },
+  "creator-challenge": {
+   "name": "creator challenge",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "sht-team-colossus-enters-the-arena-colosseum-a-c"
+  },
+  "crossover": {
+   "name": "crossover",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-gunny-ascend-launches-february-11-2027-f"
+  },
+  "crusader-kings-3": {
+   "name": "Crusader Kings 3",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-crusader-kings-3-game-director-admits-to"
+  },
+  "cyberpunk-2077": {
+   "name": "Cyberpunk 2077",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-cyberpunk-2077-won-t-get-another-expansi"
+  },
+  "danica": {
+   "name": "Danica",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-genshin-impact-version-version-7-3-updat"
+  },
+  "dc": {
+   "name": "DC",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-injustice-3-art-and-screenshots-appear-t"
+  },
+  "deathmatch": {
+   "name": "deathmatch",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "trl-marathon-deathmatch-overview"
+  },
+  "debate": {
+   "name": "debate",
+   "kind": "theme",
+   "parent": null,
+   "subject": "culture",
+   "first": "2026-12-09",
+   "from": "mag-variety-hasan-minhaj-and-ronny-chieng-set-netflix-comedy"
+  },
+  "demo": {
+   "name": "demo",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-stranger-than-heaven-act-4-atami-act-5-s"
+  },
+  "demolition": {
+   "name": "demolition",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-flatout-4-total-insanity-vr-for-ps-vr2-l"
+  },
+  "denial": {
+   "name": "denial",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-tabletop-simulator-creator-declares-the"
+  },
+  "detective": {
+   "name": "detective",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-silver-palace-version-1-0-burned-to-cind"
+  },
+  "digital-only": {
+   "name": "digital-only",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-corpse-party-ii-darkness-distortion-adds"
+  },
+  "dlc-wave": {
+   "name": "DLC wave",
+   "kind": "format",
+   "parent": "season",
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-fire-emblem-fortune-s-weave-dlc-expansio"
+  },
+  "dokev": {
+   "name": "DokeV",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-new-dokev-gameplay-to-premiere-on-decemb"
+  },
+  "doom-breaker": {
+   "name": "Doom Breaker",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-doom-breaker-roguelike-action-game-annou"
+  },
+  "driver": {
+   "name": "driver",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-microsoft-confirms-some-pcs-aren-t-start"
+  },
+  "duelist": {
+   "name": "Duelist",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-path-of-exile-2-s-1-0-patch-notes-are-36"
+  },
+  "dungeon": {
+   "name": "dungeon",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-doom-breaker-roguelike-action-game-annou"
+  },
+  "episodic": {
+   "name": "episodic",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-rockbeasts-launches-january-27-2027-for"
+  },
+  "expansion": {
+   "name": "expansion",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-cyberpunk-2077-won-t-get-another-expansi"
+  },
+  "fighting-game": {
+   "name": "fighting game",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-injustice-3-art-and-screenshots-appear-t"
+  },
+  "flatout-4": {
+   "name": "FlatOut 4",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-flatout-4-total-insanity-vr-for-ps-vr2-l"
+  },
+  "folklore": {
+   "name": "folklore",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-talaka-launches-january-21-2027"
+  },
+  "fourteen-years-of-flames": {
+   "name": "Fourteen Years of Flames",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-fourteen-years-of-flames-reveal-trailer"
+  },
+  "free-update": {
+   "name": "free update",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-valor-mortis-new-game-update-launches-de"
+  },
+  "genshin-impact": {
+   "name": "Genshin Impact",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-genshin-impact-version-version-7-3-updat"
+  },
+  "godzilla-x-kong-supernova": {
+   "name": "Godzilla x Kong: Supernova",
+   "kind": "theme",
+   "parent": null,
+   "subject": "film",
+   "first": "2026-12-09",
+   "from": "trl-godzilla-kong-supernova"
+  },
+  "gothic-horror": {
+   "name": "gothic horror",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-midnight-horde-launches-in-early-access"
+  },
+  "gran-turismo-7": {
+   "name": "Gran Turismo 7",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-gran-turismo-7-spec-iv-part-2-launches-t"
+  },
+  "grand-strategy": {
+   "name": "grand strategy",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-crusader-kings-3-game-director-admits-to"
+  },
+  "grinding-gear-games": {
+   "name": "Grinding Gear Games",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-path-of-exile-2-1-0-patch-notes-are-over"
+  },
+  "gunny-ascend": {
+   "name": "Gunny Ascend",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-gunny-ascend-launches-february-11-2027-f"
+  },
+  "hack-and-slash": {
+   "name": "hack-and-slash",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-monster-chef-launches-in-q3-2027"
+  },
+  "hand-drawn": {
+   "name": "hand-drawn",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-action-adventure-metroidvania-game-xplor"
+  },
+  "harry-potter-and-the-philosophers-stone": {
+   "name": "Harry Potter and the Philosopher's Stone",
+   "kind": "theme",
+   "parent": null,
+   "subject": "tv",
+   "first": "2026-12-09",
+   "from": "trl-harry-potter-philosopher-stone"
+  },
+  "hbo-max": {
+   "name": "HBO Max",
+   "kind": "theme",
+   "parent": null,
+   "subject": "tv",
+   "first": "2026-12-09",
+   "from": "trl-harry-potter-philosopher-stone"
+  },
+  "hell-let-loose-vietnam": {
+   "name": "Hell Let Loose: Vietnam",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-hell-let-loose-vietnam-gets-a-2-0-update"
+  },
+  "hunter-schafer": {
+   "name": "Hunter Schafer",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-od-actor-hunter-schafer-set-for-a-game-a"
+  },
+  "injustice-3": {
+   "name": "Injustice 3",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-injustice-3-art-and-screenshots-appear-t"
+  },
+  "jakub-szama-ek": {
+   "name": "Jakub Szamałek",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-rockbeasts-launches-january-27-2027-for"
+  },
+  "japan": {
+   "name": "Japan",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-fourteen-years-of-flames-reveal-trailer"
+  },
+  "jim-carrey": {
+   "name": "Jim Carrey",
+   "kind": "theme",
+   "parent": null,
+   "subject": "film",
+   "first": "2026-12-09",
+   "from": "rdr-sonic-and-amy-travel-through-time-to-ave"
+  },
+  "john-woo": {
+   "name": "John Woo",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-the-hong-kong-massacre-dlc-the-reaper-an"
+  },
+  "jonathan-nolan": {
+   "name": "Jonathan Nolan",
+   "kind": "theme",
+   "parent": null,
+   "subject": "tv",
+   "first": "2026-12-09",
+   "from": "rdr-first-trailer-for-fallout-reality-show-h"
+  },
+  "jordan-peele": {
+   "name": "Jordan Peele",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-od-actor-hunter-schafer-set-for-a-game-a"
+  },
+  "jrpg": {
+   "name": "JRPG",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-persona-6-trailer-hopes-hit-high-as-stea"
+  },
+  "jurah": {
+   "name": "Jurah",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-fire-emblem-fortune-s-weave-dlc-expansio"
+  },
+  "kaiju": {
+   "name": "kaiju",
+   "kind": "theme",
+   "parent": null,
+   "subject": "film",
+   "first": "2026-12-09",
+   "from": "trl-godzilla-kong-supernova"
+  },
+  "keighley": {
+   "name": "Keighley",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-a-new-technology-that-will-literally-cha"
+  },
+  "khe-sanh": {
+   "name": "Khe Sanh",
+   "kind": "place",
+   "parent": "Vietnam War",
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-hell-let-loose-vietnam-gets-a-2-0-update"
+  },
+  "kojima": {
+   "name": "Kojima",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-od-actor-hunter-schafer-set-for-a-game-a"
+  },
+  "kristen-bell": {
+   "name": "Kristen Bell",
+   "kind": "theme",
+   "parent": null,
+   "subject": "film",
+   "first": "2026-12-09",
+   "from": "rdr-sonic-and-amy-travel-through-time-to-ave"
+  },
+  "lantern": {
+   "name": "Lantern",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-valor-mortis-new-game-update-launches-de"
+  },
+  "late-2027": {
+   "name": "late 2027",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-persona-6-trailer-hopes-hit-high-as-stea"
+  },
+  "leak": {
+   "name": "leak",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-injustice-3-art-and-screenshots-appear-t"
+  },
+  "lisa-joy": {
+   "name": "Lisa Joy",
+   "kind": "theme",
+   "parent": null,
+   "subject": "tv",
+   "first": "2026-12-09",
+   "from": "rdr-first-trailer-for-fallout-reality-show-h"
+  },
+  "machinarium-2": {
+   "name": "Machinarium 2",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-machinarium-2-launches-in-2027"
+  },
+  "marathon": {
+   "name": "Marathon",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "trl-marathon-deathmatch-overview"
+  },
+  "martial-arts": {
+   "name": "martial arts",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-anime-grand-theft-auto-shows-off-martial"
+  },
+  "metal-sonic": {
+   "name": "Metal Sonic",
+   "kind": "theme",
+   "parent": null,
+   "subject": "film",
+   "first": "2026-12-09",
+   "from": "rdr-sonic-and-amy-travel-through-time-to-ave"
+  },
+  "metroidvania": {
+   "name": "Metroidvania",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-action-adventure-metroidvania-game-xplor"
+  },
+  "microsoft": {
+   "name": "Microsoft",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-microsoft-confirms-some-pcs-aren-t-start"
+  },
+  "midnight": {
+   "name": "Midnight",
+   "kind": "work",
+   "parent": "World of Warcraft",
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-blizzard-will-need-to-reset-everyone-s-w"
+  },
+  "midnight-horde": {
+   "name": "Midnight Horde",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-midnight-horde-launches-in-early-access"
+  },
+  "mikiya": {
+   "name": "Mikiya",
+   "kind": "theme",
+   "parent": null,
+   "subject": "film",
+   "first": "2026-12-09",
+   "from": "rdr-new-pokemon-wild-card-trailer-teases-a-f"
+  },
+  "military": {
+   "name": "military",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-hell-let-loose-vietnam-gets-a-2-0-update"
+  },
+  "mimikyu": {
+   "name": "Mimikyu",
+   "kind": "theme",
+   "parent": null,
+   "subject": "film",
+   "first": "2026-12-09",
+   "from": "rdr-new-pokemon-wild-card-trailer-teases-a-f"
+  },
+  "mist": {
+   "name": "mist",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "trl-to-every-creature-announcement"
+  },
+  "mmo": {
+   "name": "MMO",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-outliving-bioware-star-wars-the-old-repu"
+  },
+  "monster-chef": {
+   "name": "Monster Chef",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-monster-chef-launches-in-q3-2027"
+  },
+  "netflix": {
+   "name": "Netflix",
+   "kind": "theme",
+   "parent": null,
+   "subject": "culture",
+   "first": "2026-12-09",
+   "from": "mag-variety-hasan-minhaj-and-ronny-chieng-set-netflix-comedy"
+  },
+  "netherrealm": {
+   "name": "NetherRealm",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-injustice-3-art-and-screenshots-appear-t"
+  },
+  "neverness-to-everness": {
+   "name": "Neverness to Everness",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-neverness-to-everness-version-1-6-update"
+  },
+  "new-game": {
+   "name": "New Game+",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-valor-mortis-new-game-update-launches-de"
+  },
+  "nintendo": {
+   "name": "Nintendo",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-fire-emblem-fortune-s-weave-dlc-expansio"
+  },
+  "no-combat": {
+   "name": "no combat",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "trl-to-every-creature-announcement"
+  },
+  "no-dialogue": {
+   "name": "no dialogue",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-machinarium-2-launches-in-2027"
+  },
+  "od": {
+   "name": "OD",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-od-actor-hunter-schafer-set-for-a-game-a"
+  },
+  "offbeat": {
+   "name": "Offbeat",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-doom-breaker-roguelike-action-game-annou"
+  },
+  "paradox": {
+   "name": "Paradox",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-crusader-kings-3-game-director-admits-to"
+  },
+  "parkour": {
+   "name": "parkour",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-midnight-horde-launches-in-early-access"
+  },
+  "parry-combat": {
+   "name": "parry combat",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-salt-and-sacrilege-announced-coming-to-p"
+  },
+  "pearl-abyss": {
+   "name": "Pearl Abyss",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-new-dokev-gameplay-to-premiere-on-decemb"
+  },
+  "persona-6": {
+   "name": "Persona 6",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-persona-6-trailer-hopes-hit-high-as-stea"
+  },
+  "phantom-liberty": {
+   "name": "Phantom Liberty",
+   "kind": "work",
+   "parent": "Cyberpunk 2077",
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-cyberpunk-2077-won-t-get-another-expansi"
+  },
+  "physics": {
+   "name": "physics",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-tabletop-simulator-creator-declares-the"
+  },
+  "platformer": {
+   "name": "platformer",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-playstation-s-game-of-the-year-winner-is"
+  },
+  "playstation-plus": {
+   "name": "PlayStation Plus",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-playstation-s-game-of-the-year-winner-is"
+  },
+  "podracer": {
+   "name": "podracer",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-star-wars-galactic-racer-gets-free-speed"
+  },
+  "pre-orders": {
+   "name": "pre-orders",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-ananta-game-overview-trailer-ps5-pre-ord"
+  },
+  "ps-vr2": {
+   "name": "PS VR2",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-flatout-4-total-insanity-vr-for-ps-vr2-l"
+  },
+  "ps4": {
+   "name": "PS4",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "trl-talaka-release-date"
+  },
+  "psychonauts": {
+   "name": "Psychonauts",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-gunny-ascend-launches-february-11-2027-f"
+  },
+  "puzzle": {
+   "name": "puzzle",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-machinarium-2-launches-in-2027"
+  },
+  "pvp": {
+   "name": "PvP",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "trl-marathon-deathmatch-overview"
+  },
+  "quest": {
+   "name": "Quest",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-flatout-4-total-insanity-vr-for-ps-vr2-l"
+  },
+  "quest-quest": {
+   "name": "Quest Quest",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-three-in-one-short-comedy-adventure-game"
+  },
+  "ragdoll-frog": {
+   "name": "Ragdoll Frog",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-anime-inspired-beat-em-up-rpg-unrivaled"
+  },
+  "resident-evil-requiem": {
+   "name": "Resident Evil Requiem",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-resident-evil-requiem-producer-confirms"
+  },
+  "reveal": {
+   "name": "reveal",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-a-new-technology-that-will-literally-cha"
+  },
+  "rgg-studio": {
+   "name": "RGG Studio",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-stranger-than-heaven-act-4-atami-act-5-s"
+  },
+  "rhythm": {
+   "name": "rhythm",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-mr-records-launches-march-25-2027"
+  },
+  "robots": {
+   "name": "robots",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-machinarium-2-launches-in-2027"
+  },
+  "rockbeasts": {
+   "name": "Rockbeasts",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-rockbeasts-launches-january-27-2027-for"
+  },
+  "rollback": {
+   "name": "rollback",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-blizzard-will-need-to-reset-everyone-s-w"
+  },
+  "rumor": {
+   "name": "rumor",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-persona-6-trailer-hopes-hit-high-as-stea"
+  },
+  "sci-fi": {
+   "name": "sci-fi",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-action-adventure-metroidvania-game-xplor"
+  },
+  "sega": {
+   "name": "SEGA",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-stranger-than-heaven-act-4-atami-act-5-s"
+  },
+  "sequel": {
+   "name": "sequel",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-machinarium-2-launches-in-2027"
+  },
+  "series": {
+   "name": "series",
+   "kind": "theme",
+   "parent": null,
+   "subject": "tv",
+   "first": "2026-12-09",
+   "from": "trl-harry-potter-philosopher-stone"
+  },
+  "shadow": {
+   "name": "Shadow",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-path-of-exile-2-s-1-0-patch-notes-are-36"
+  },
+  "silk-and-silver": {
+   "name": "Silk & Silver",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-crusader-kings-3-game-director-admits-to"
+  },
+  "smyrnos": {
+   "name": "Smyrnos",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-fire-emblem-fortune-s-weave-dlc-expansio"
+  },
+  "solo-developer": {
+   "name": "solo developer",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-midnight-horde-launches-in-early-access"
+  },
+  "sonic": {
+   "name": "Sonic",
+   "kind": "theme",
+   "parent": null,
+   "subject": "film",
+   "first": "2026-12-09",
+   "from": "rdr-sonic-and-amy-travel-through-time-to-ave"
+  },
+  "soulslike": {
+   "name": "Soulslike",
+   "kind": "genre",
+   "parent": "Action RPG",
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-salt-and-sacrilege-announced-coming-to-p"
+  },
+  "special": {
+   "name": "special",
+   "kind": "theme",
+   "parent": null,
+   "subject": "culture",
+   "first": "2026-12-09",
+   "from": "mag-variety-hasan-minhaj-and-ronny-chieng-set-netflix-comedy"
+  },
+  "split-screen": {
+   "name": "split screen",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-the-most-requested-online-co-op-feature"
+  },
+  "stand-up-comedy": {
+   "name": "stand-up comedy",
+   "kind": "theme",
+   "parent": null,
+   "subject": "culture",
+   "first": "2026-12-09",
+   "from": "mag-variety-hasan-minhaj-and-ronny-chieng-set-netflix-comedy"
+  },
+  "star-wars-galactic-racer": {
+   "name": "Star Wars Galactic Racer",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-star-wars-galactic-racer-gets-free-speed"
+  },
+  "star-wars-the-old-republic": {
+   "name": "Star Wars: The Old Republic",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-outliving-bioware-star-wars-the-old-repu"
+  },
+  "stealth": {
+   "name": "stealth",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-path-of-exile-2-s-1-0-patch-notes-are-36"
+  },
+  "story": {
+   "name": "story",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-fourteen-years-of-flames-reveal-trailer"
+  },
+  "story-driven": {
+   "name": "story-driven",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-rockbeasts-launches-january-27-2027-for"
+  },
+  "stranger-than-heaven": {
+   "name": "Stranger Than Heaven",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-stranger-than-heaven-act-4-atami-act-5-s"
+  },
+  "supernatural": {
+   "name": "supernatural",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-neverness-to-everness-version-1-6-update"
+  },
+  "superpowers": {
+   "name": "superpowers",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-anime-grand-theft-auto-shows-off-martial"
+  },
+  "tabletop-simulator": {
+   "name": "Tabletop Simulator",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-tabletop-simulator-creator-declares-the"
+  },
+  "tactics": {
+   "name": "tactics",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-fire-emblem-fortune-s-weave-dlc-expansio"
+  },
+  "teaser": {
+   "name": "teaser",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-a-new-technology-that-will-literally-cha"
+  },
+  "tech-support": {
+   "name": "tech support",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-microsoft-confirms-some-pcs-aren-t-start"
+  },
+  "technology": {
+   "name": "technology",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-a-new-technology-that-will-literally-cha"
+  },
+  "the-dishwasher-dead-samurai": {
+   "name": "The Dishwasher: Dead Samurai",
+   "kind": "work",
+   "parent": "Dead Samurai",
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-salt-and-sacrilege-announced-coming-to-p"
+  },
+  "the-hong-kong-massacre": {
+   "name": "The Hong Kong Massacre",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-the-hong-kong-massacre-dlc-the-reaper-an"
+  },
+  "the-reaper": {
+   "name": "The Reaper",
+   "kind": "work",
+   "parent": "The Hong Kong Massacre",
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-the-hong-kong-massacre-dlc-the-reaper-an"
+  },
+  "the-spiral": {
+   "name": "THE SPIRAL",
+   "kind": "theme",
+   "parent": null,
+   "subject": "film",
+   "first": "2026-12-09",
+   "from": "trl-spiral"
+  },
+  "the-witcher-3": {
+   "name": "The Witcher 3",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-cyberpunk-2077-won-t-get-another-expansi"
+  },
+  "theaters": {
+   "name": "theaters",
+   "kind": "theme",
+   "parent": null,
+   "subject": "film",
+   "first": "2026-12-09",
+   "from": "trl-spiral"
+  },
+  "thriller": {
+   "name": "thriller",
+   "kind": "theme",
+   "parent": null,
+   "subject": "film",
+   "first": "2026-12-09",
+   "from": "trl-spiral"
+  },
+  "to-every-creature": {
+   "name": "To Every Creature",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "trl-to-every-creature-announcement"
+  },
+  "top-down-shooter": {
+   "name": "top-down shooter",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-the-hong-kong-massacre-dlc-the-reaper-an"
+  },
+  "tournament": {
+   "name": "tournament",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-anime-inspired-beat-em-up-rpg-unrivaled"
+  },
+  "trading-card-game": {
+   "name": "trading card game",
+   "kind": "theme",
+   "parent": null,
+   "subject": "film",
+   "first": "2026-12-09",
+   "from": "rdr-new-pokemon-wild-card-trailer-teases-a-f"
+  },
+  "ui": {
+   "name": "UI",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-blizzard-will-need-to-reset-everyone-s-w"
+  },
+  "unreal-engine-5": {
+   "name": "Unreal Engine 5",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-silver-palace-version-1-0-burned-to-cind"
+  },
+  "unrivaled-under-the-sun": {
+   "name": "Unrivaled Under The Sun",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-anime-inspired-beat-em-up-rpg-unrivaled"
+  },
+  "untold-tales": {
+   "name": "Untold Tales",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-the-hong-kong-massacre-dlc-the-reaper-an"
+  },
+  "urban-open-world": {
+   "name": "urban open world",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-ananta-game-overview-trailer-ps5-pre-ord"
+  },
+  "valor-mortis": {
+   "name": "Valor Mortis",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-valor-mortis-new-game-update-launches-de"
+  },
+  "variety": {
+   "name": "Variety",
+   "kind": "theme",
+   "parent": null,
+   "subject": "culture",
+   "first": "2026-12-09",
+   "from": "mag-variety-hasan-minhaj-and-ronny-chieng-set-netflix-comedy"
+  },
+  "version-1-6": {
+   "name": "version 1.6",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-neverness-to-everness-version-1-6-update"
+  },
+  "victorian": {
+   "name": "Victorian",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-silver-palace-version-1-0-burned-to-cind"
+  },
+  "vietnam": {
+   "name": "Vietnam",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-hell-let-loose-vietnam-gets-a-2-0-update"
+  },
+  "webtoon": {
+   "name": "webtoon",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-doom-breaker-roguelike-action-game-annou"
+  },
+  "windows-update": {
+   "name": "Windows update",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-microsoft-confirms-some-pcs-aren-t-start"
+  },
+  "wired-productions": {
+   "name": "Wired Productions",
+   "kind": "brand",
+   "parent": "publisher",
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-mr-records-launches-march-25-2027"
+  },
+  "world-of-warcraft": {
+   "name": "World of Warcraft",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-blizzard-will-need-to-reset-everyone-s-w"
+  },
+  "world-war-ii": {
+   "name": "World War II",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-fourteen-years-of-flames-reveal-trailer"
+  },
+  "xbox-game-studios": {
+   "name": "Xbox Game Studios",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-od-actor-hunter-schafer-set-for-a-game-a"
+  },
+  "xplorite": {
+   "name": "Xplorite",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-action-adventure-metroidvania-game-xplor"
+  },
+  "yakuza": {
+   "name": "Yakuza",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-09",
+   "from": "rdr-stranger-than-heaven-act-4-atami-act-5-s"
+  }
+ }
 }
