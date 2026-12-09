@@ -153,6 +153,8 @@ export const Stored = z.object({
   standin: z.object({ from: z.string(), topic: z.string(), page: z.string().optional() }).optional(),
   /** When the 1 pm refresh rotated it out of the live issue (the reader had seen it); the 7 pm full edition brings it back (edition.mjs). */
   away: z.string().optional(),
+  /** Its topics, up to 20 node ids, the most telling first (scripts/updatr/s2/nodes.mjs). Never shown: they teach s2 what the reader favors. */
+  nodes: z.array(z.string()).max(20).optional(),
 });
 
 /** The cover's clip (scripts/updatr/cover.mjs) and the entry it is of. */
@@ -199,6 +201,7 @@ export function store(e) {
   const out = { ...e };
   for (const k of ["when", "url", "image", "video", "genre"]) if (out[k] == null) delete out[k];
   if (!out.tags?.length) delete out.tags;
+  if (!out.nodes?.length) delete out.nodes;
   // The picture search reads them first; the open article lists them (Stored.also).
   if (!out.also?.length) delete out.also;
   return out;

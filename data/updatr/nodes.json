@@ -1,0 +1,618 @@
+{
+ "about": "s2's nodes (scripts/updatr/s2/nodes.mjs): the topics its stories are tagged with, hidden from the reader. A vocabulary, never a taste: name, kind, the subjects it lives in, its parents, the nodes it runs with (related), the phrases that find it, when it was born and from what, and how many stories carried it. Grown by the runs (a strong first sighting, or a second one); tidied by the monthly audit (nodeaudit.mjs), whose merges and drops stay in `merged` (id → the node it went into, or null) so a story tagged before still reads.",
+ "nodes": {
+  "action": {
+   "name": "Action",
+   "kind": "genre",
+   "subjects": [
+    "games"
+   ],
+   "parents": [
+    "games"
+   ],
+   "match": [
+    "action game",
+    "action games"
+   ],
+   "born": "2026-12-09",
+   "by": "seed",
+   "n": 0
+  },
+  "action-rpg": {
+   "name": "Action RPG",
+   "kind": "genre",
+   "subjects": [
+    "games"
+   ],
+   "parents": [
+    "games"
+   ],
+   "match": [
+    "action rpg"
+   ],
+   "born": "2026-12-09",
+   "by": "seed",
+   "n": 0
+  },
+  "activision": {
+   "name": "Activision",
+   "kind": "group",
+   "subjects": [
+    "games"
+   ],
+   "parents": [
+    "games"
+   ],
+   "match": [
+    "activision"
+   ],
+   "born": "2026-12-09",
+   "by": "seed",
+   "n": 0
+  },
+  "arena-shooter": {
+   "name": "Arena shooter",
+   "kind": "genre",
+   "subjects": [
+    "games"
+   ],
+   "parents": [
+    "games"
+   ],
+   "match": [
+    "arena shooter"
+   ],
+   "born": "2026-12-09",
+   "by": "seed",
+   "n": 0
+  },
+  "art": {
+   "name": "art",
+   "kind": "subject",
+   "subjects": [
+    "art"
+   ],
+   "parents": [],
+   "match": [
+    "art"
+   ],
+   "born": "2026-12-09",
+   "by": "seed",
+   "n": 0
+  },
+  "books": {
+   "name": "books",
+   "kind": "subject",
+   "subjects": [
+    "books"
+   ],
+   "parents": [],
+   "match": [
+    "books"
+   ],
+   "born": "2026-12-09",
+   "by": "seed",
+   "n": 0
+  },
+  "business": {
+   "name": "business",
+   "kind": "subject",
+   "subjects": [
+    "business"
+   ],
+   "parents": [],
+   "match": [
+    "business"
+   ],
+   "born": "2026-12-09",
+   "by": "seed",
+   "n": 0
+  },
+  "call-of-duty": {
+   "name": "Call of Duty",
+   "kind": "game",
+   "subjects": [
+    "games"
+   ],
+   "parents": [
+    "fps",
+    "activision"
+   ],
+   "match": [
+    "call of duty"
+   ],
+   "born": "2026-12-09",
+   "by": "seed",
+   "n": 0
+  },
+  "collab": {
+   "name": "collab",
+   "kind": "format",
+   "subjects": [],
+   "parents": [],
+   "match": [
+    "collab"
+   ],
+   "born": "2026-12-09",
+   "by": "seed",
+   "n": 0
+  },
+  "culture": {
+   "name": "culture",
+   "kind": "subject",
+   "subjects": [
+    "culture"
+   ],
+   "parents": [],
+   "match": [
+    "culture"
+   ],
+   "born": "2026-12-09",
+   "by": "seed",
+   "n": 0
+  },
+  "design": {
+   "name": "design",
+   "kind": "subject",
+   "subjects": [
+    "design"
+   ],
+   "parents": [],
+   "match": [
+    "design"
+   ],
+   "born": "2026-12-09",
+   "by": "seed",
+   "n": 0
+  },
+  "embark-studios": {
+   "name": "Embark Studios",
+   "kind": "group",
+   "subjects": [
+    "games"
+   ],
+   "parents": [
+    "games"
+   ],
+   "match": [
+    "embark studios"
+   ],
+   "born": "2026-12-09",
+   "by": "seed",
+   "n": 0
+  },
+  "fashion": {
+   "name": "Fashion",
+   "kind": "beat",
+   "subjects": [
+    "fashion"
+   ],
+   "parents": [],
+   "match": [
+    "fashion"
+   ],
+   "born": "2026-12-09",
+   "by": "seed",
+   "n": 0
+  },
+  "film": {
+   "name": "film",
+   "kind": "subject",
+   "subjects": [
+    "film"
+   ],
+   "parents": [],
+   "match": [
+    "film"
+   ],
+   "born": "2026-12-09",
+   "by": "seed",
+   "n": 0
+  },
+  "fps": {
+   "name": "FPS",
+   "kind": "genre",
+   "subjects": [
+    "games"
+   ],
+   "parents": [
+    "games"
+   ],
+   "match": [
+    "fps"
+   ],
+   "born": "2026-12-09",
+   "by": "seed",
+   "n": 0
+  },
+  "games": {
+   "name": "games",
+   "kind": "subject",
+   "subjects": [
+    "games"
+   ],
+   "parents": [],
+   "match": [
+    "games"
+   ],
+   "born": "2026-12-09",
+   "by": "seed",
+   "n": 0
+  },
+  "hoyoverse": {
+   "name": "HoYoverse",
+   "kind": "group",
+   "subjects": [
+    "games"
+   ],
+   "parents": [
+    "games"
+   ],
+   "match": [
+    "hoyoverse"
+   ],
+   "born": "2026-12-09",
+   "by": "seed",
+   "n": 0
+  },
+  "ideas": {
+   "name": "ideas",
+   "kind": "subject",
+   "subjects": [
+    "ideas"
+   ],
+   "parents": [],
+   "match": [
+    "ideas"
+   ],
+   "born": "2026-12-09",
+   "by": "seed",
+   "n": 0
+  },
+  "interview": {
+   "name": "interview",
+   "kind": "format",
+   "subjects": [],
+   "parents": [],
+   "match": [
+    "interview"
+   ],
+   "born": "2026-12-09",
+   "by": "seed",
+   "n": 0
+  },
+  "looter-shooter": {
+   "name": "Looter shooter",
+   "kind": "genre",
+   "subjects": [
+    "games"
+   ],
+   "parents": [
+    "games"
+   ],
+   "match": [
+    "looter shooter"
+   ],
+   "born": "2026-12-09",
+   "by": "seed",
+   "n": 0
+  },
+  "mens": {
+   "name": "Men's",
+   "kind": "beat",
+   "subjects": [
+    "men's"
+   ],
+   "parents": [],
+   "match": [
+    "men's"
+   ],
+   "born": "2026-12-09",
+   "by": "seed",
+   "n": 0
+  },
+  "mind": {
+   "name": "mind",
+   "kind": "subject",
+   "subjects": [
+    "mind"
+   ],
+   "parents": [],
+   "match": [
+    "mind"
+   ],
+   "born": "2026-12-09",
+   "by": "seed",
+   "n": 0
+  },
+  "music": {
+   "name": "music",
+   "kind": "subject",
+   "subjects": [
+    "music"
+   ],
+   "parents": [],
+   "match": [
+    "music"
+   ],
+   "born": "2026-12-09",
+   "by": "seed",
+   "n": 0
+  },
+  "new-character": {
+   "name": "new character",
+   "kind": "format",
+   "subjects": [],
+   "parents": [
+    "games"
+   ],
+   "match": [
+    "new character"
+   ],
+   "born": "2026-12-09",
+   "by": "seed",
+   "n": 0
+  },
+  "nexon": {
+   "name": "Nexon",
+   "kind": "group",
+   "subjects": [
+    "games"
+   ],
+   "parents": [
+    "games"
+   ],
+   "match": [
+    "nexon"
+   ],
+   "born": "2026-12-09",
+   "by": "seed",
+   "n": 0
+  },
+  "patch-notes": {
+   "name": "patch notes",
+   "kind": "format",
+   "subjects": [],
+   "parents": [
+    "games"
+   ],
+   "match": [
+    "patch notes"
+   ],
+   "born": "2026-12-09",
+   "by": "seed",
+   "n": 0
+  },
+  "people": {
+   "name": "people",
+   "kind": "subject",
+   "subjects": [
+    "people"
+   ],
+   "parents": [],
+   "match": [
+    "people"
+   ],
+   "born": "2026-12-09",
+   "by": "seed",
+   "n": 0
+  },
+  "photoshoot": {
+   "name": "photoshoot",
+   "kind": "format",
+   "subjects": [],
+   "parents": [
+    "people"
+   ],
+   "match": [
+    "photoshoot"
+   ],
+   "born": "2026-12-09",
+   "by": "seed",
+   "n": 0
+  },
+  "release-date": {
+   "name": "release date",
+   "kind": "format",
+   "subjects": [],
+   "parents": [],
+   "match": [
+    "release date"
+   ],
+   "born": "2026-12-09",
+   "by": "seed",
+   "n": 0
+  },
+  "review": {
+   "name": "review",
+   "kind": "format",
+   "subjects": [],
+   "parents": [],
+   "match": [
+    "review"
+   ],
+   "born": "2026-12-09",
+   "by": "seed",
+   "n": 0
+  },
+  "season": {
+   "name": "season",
+   "kind": "format",
+   "subjects": [],
+   "parents": [
+    "games"
+   ],
+   "match": [
+    "season"
+   ],
+   "born": "2026-12-09",
+   "by": "seed",
+   "n": 0
+  },
+  "shift-up": {
+   "name": "Shift Up",
+   "kind": "group",
+   "subjects": [
+    "games"
+   ],
+   "parents": [
+    "games"
+   ],
+   "match": [
+    "shift up"
+   ],
+   "born": "2026-12-09",
+   "by": "seed",
+   "n": 0
+  },
+  "skins": {
+   "name": "skins",
+   "kind": "format",
+   "subjects": [],
+   "parents": [
+    "games"
+   ],
+   "match": [
+    "skins"
+   ],
+   "born": "2026-12-09",
+   "by": "seed",
+   "n": 0
+  },
+  "sport": {
+   "name": "sport",
+   "kind": "subject",
+   "subjects": [
+    "sport"
+   ],
+   "parents": [],
+   "match": [
+    "sport"
+   ],
+   "born": "2026-12-09",
+   "by": "seed",
+   "n": 0
+  },
+  "stellar-blade": {
+   "name": "Stellar Blade",
+   "kind": "game",
+   "subjects": [
+    "games"
+   ],
+   "parents": [
+    "action",
+    "shift-up"
+   ],
+   "match": [
+    "stellar blade"
+   ],
+   "born": "2026-12-09",
+   "by": "seed",
+   "n": 0
+  },
+  "style": {
+   "name": "style",
+   "kind": "subject",
+   "subjects": [
+    "style"
+   ],
+   "parents": [],
+   "match": [
+    "style"
+   ],
+   "born": "2026-12-09",
+   "by": "seed",
+   "n": 0
+  },
+  "tech": {
+   "name": "tech",
+   "kind": "subject",
+   "subjects": [
+    "tech"
+   ],
+   "parents": [],
+   "match": [
+    "tech"
+   ],
+   "born": "2026-12-09",
+   "by": "seed",
+   "n": 0
+  },
+  "the-finals": {
+   "name": "The Finals",
+   "kind": "game",
+   "subjects": [
+    "games"
+   ],
+   "parents": [
+    "arena-shooter",
+    "embark-studios"
+   ],
+   "match": [
+    "the finals"
+   ],
+   "born": "2026-12-09",
+   "by": "seed",
+   "n": 0
+  },
+  "the-first-descendant": {
+   "name": "The First Descendant",
+   "kind": "game",
+   "subjects": [
+    "games"
+   ],
+   "parents": [
+    "looter-shooter",
+    "nexon"
+   ],
+   "match": [
+    "the first descendant"
+   ],
+   "born": "2026-12-09",
+   "by": "seed",
+   "n": 0
+  },
+  "trailer": {
+   "name": "trailer",
+   "kind": "format",
+   "subjects": [],
+   "parents": [],
+   "match": [
+    "trailer"
+   ],
+   "born": "2026-12-09",
+   "by": "seed",
+   "n": 0
+  },
+  "tv": {
+   "name": "tv",
+   "kind": "subject",
+   "subjects": [
+    "tv"
+   ],
+   "parents": [],
+   "match": [],
+   "born": "2026-12-09",
+   "by": "seed",
+   "n": 0
+  },
+  "zenless-zone-zero": {
+   "name": "Zenless Zone Zero",
+   "kind": "game",
+   "subjects": [
+    "games"
+   ],
+   "parents": [
+    "action-rpg",
+    "hoyoverse"
+   ],
+   "match": [
+    "zenless zone zero"
+   ],
+   "born": "2026-12-09",
+   "by": "seed",
+   "n": 0
+  }
+ },
+ "pending": {}
+}

@@ -338,7 +338,7 @@ export function movedFrom(story, seen) {
  * `have`, what the week's issue holds of each part before the run, and the
  * run's picks together.
  */
-export function pick(candidates, { rules: R, mix, topics = [], seen = [], read = [], now = Date.now(), scale = 1, limit = null, have = null }) {
+export function pick(candidates, { rules: R, mix, topics = [], seen = [], read = [], now = Date.now(), scale = 1, limit = null, have = null, nodes = null }) {
   // `scale`: the full edition writes more (edition.mjs); `limit`: the refresh adds as many as it rotated out, part by part.
   const room = roomOf(R, mix, { scale, limit });
   const tally = { read: candidates.length, dropped: {}, twins: 0, told: 0, saw: 0, moved: 0 };
@@ -403,14 +403,25 @@ export function pick(candidates, { rules: R, mix, topics = [], seen = [], read =
   // Random's reserve: off the reader's topics, or past an outlet's spread. It
   // is taken only when the run would come up short otherwise (below).
   const spare = [];
+  // The nodes (nodes.mjs): what the reader favors, node by node, moves a
+  // story up or down by a few points (s2.json, nodes); a story with gore in
+  // it loses what gore has lost. Random takes a story its nodes lift as much
+  // as one that names a topic.
+  const N = R.nodes ?? {};
   for (const s of fresh) {
+    const ns = nodes ? nodes.score(nodes.of(s.c, s.v), { perLift: N.perLift ?? 10, most: N.most ?? 3 }) : { points: 0 };
+    if (ns.points) {
+      s.v = { ...s.v, points: s.v.points + ns.points };
+      s.nodes = ns;
+      tally.nodes = (tally.nodes ?? 0) + 1;
+    }
     if (s.v.part === "random") {
       const tp = topicPoints(s.c, topics);
-      if (tp.points < (R.random?.minPoints ?? 1)) {
+      if (tp.points < (R.random?.minPoints ?? 1) && ns.points < (N.randomPoints ?? 1)) {
         spare.push(s);
         continue;
       }
-      s.topic = tp.topic;
+      s.topic = tp.points ? tp.topic : ns.top;
       s.v = { ...s.v, points: s.v.points + tp.points };
     }
     out[s.v.part]?.push(s);

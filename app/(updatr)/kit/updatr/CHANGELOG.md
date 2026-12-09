@@ -45,6 +45,20 @@ The bugs Marcos reported come first in the version that fixed them: his words, t
 
 Still open: 2.5.9's clock waits for its GitHub token in the Vercel project (`UPDATR_GITHUB_TOKEN`); until then the editions come when GitHub's schedule sends them, late or not at all (8 Dec: the 1 pm and 7 pm runs never started).
 
+## 3.2.5 · 2026-12-09 16:23
+
+**Claude:** Every story now carries twenty secret labels, and the magazine quietly takes notes on which ones you skip. It will never tell. It is very discreet.
+
+Asked by Marcos, 9 Dec: "Each article create 20 topic tags, and let's create a node system to start to trickledown what tags a user favors. The tags are not shown to the user. But we need to improve our recommendation system." Then: "We need 20 tags per game, not all free. You'll see some recurring matches. But if this is the first time an article of Sydney Sweeney pops and the phrase feels like a strong signal then we create a new node (metadata will help you out as back bone, but we need to grow from there. A game may not bring the tag zombie, or gore, but you can infer it when you are synthesizing the article, and you may note that I don't favor too much gore into the games. Movies are another beasts, so is each subject. But you may see some trends and links. We could run a monthly Claude audit to improve our algorithm"
+
+- Every entry a run brings (stories, trailers, the magazines' pieces, the shoots) gets up to 20 hidden nodes, the most telling first (`scripts/updatr/s2/nodes.mjs`): its backbone from the metadata (the game, its genre and studio, its kind, the magazine's beat, its lane), what a small model infers in one call a run for all of them, said or not (zombies, gore, a tone, a scene; `tag.mjs`), and the graph's names its words carry. Not shown anywhere in the app.
+- The graph grows from there (`data/updatr/nodes.json`, names only): a name the tagger marks as a strong signal (a shoot of someone the graph has never met) is born at once; any other is born on its second sighting, and goes after 30 days unseen.
+- What you favor trickles down from what you do: each story you like, follow, open (by how much you read) or turn down counts for each of its nodes, the first ones more, half again for each node's parents, so a liked subgenre teaches its genre. Each node's lift is how far your rate on it sits from your usual, older stories counting less. Worked out each run and written nowhere: the repository keeps the vocabulary, never the taste.
+- The picks move by it (`rules.mjs`, `data/updatr/s2.json`, nodes): a story gains the mean of its three best lifts and loses its worst, up to 3 points either way, so a gory game you would skip sinks even when it never says the word. Random also takes a story its nodes lift, as it takes one that names your topic; each magazine's shelf is read in your nodes' order.
+- Once a month a larger model audits the graph (`nodeaudit.mjs`, `.github/workflows/updatr-nodes.yml`, the 1st at 3:23 am): it merges two names for one thing, drops filler, sets parents, adds phrases, promotes waiting names, links nodes that run together across subjects, and may tune how far the nodes move a story, within bounds. The backbone can't be merged away or dropped.
+- Within the month's cap like every call: the tagger about half a cent a run, the audit about 15 cents a month. Without the key, or past the cap, entries keep their backbone and what their words name.
+- Shipped with s2 Engine 0.3.6.
+
 ## 3.2.0 · 2026-12-09 15:02
 
 **Claude:** A ninth magazine on the shelf, and it reads like it means it.

@@ -72,6 +72,8 @@ import { isMagz as isMagazine, magzArticles, stillOn } from "./s2/magz.mjs";
 import { isShoot, shootPieces } from "./s2/shoots.mjs";
 import { standIns } from "./standin.mjs";
 import { checkPhotos, photoChecker } from "./photocheck.mjs";
+import { affinity, backboneOf, loadNodes, matchIn, saveNodes, seed } from "./s2/nodes.mjs";
+import { tagEntries } from "./s2/tag.mjs";
 // The magazines' two lanes (Featured's articles, the Photoshoots), apart from the games' everywhere.
 const isMagz = (e) => isMagazine(e) || isShoot(e);
 import { datePosters } from "./s2/dates.mjs";
@@ -376,6 +378,11 @@ async function main() {
   let brief;
   let s2 = null;
   let taste = null;
+  // The nodes (s2/nodes.mjs): the graph, its backbone checked every run, and
+  // what the reader favors node by node, worked out from what they did and
+  // never written down.
+  const graph = seed(loadNodes(), { franchises: FRANCHISES, rules: RULES, date });
+  let steer = null;
   let audited = false;
   let audit = null;
   // The refresh's: the stories it rotates out, by id, and the part each was in.
@@ -396,6 +403,12 @@ async function main() {
   } else {
     // First thing: the run's token is only good for a few minutes.
     taste = await readerTaste(before.map((e) => e.raw));
+    if (taste?.ids) {
+      const liked = affinity({ graph, editions: before.map((e) => e.raw), ids: taste.ids, date, franchises: FRANCHISES });
+      const say = (l) => l.map((n) => `${n.name} ${n.lift >= 0 ? "+" : ""}${n.lift.toFixed(2)}`).join(", ");
+      console.log(`nodes: ${liked.acts} stories the reader acted on (usual ${liked.base.toFixed(2)}); up: ${say(liked.top(8))}; down: ${say(liked.bottom(5).filter((n) => n.lift < 0))}`);
+      steer = { score: liked.score, of: (c, v) => [...new Set([...backboneOf(c, graph, { franchises: FRANCHISES, v }), ...matchIn(graph, c.title, c.text)])] };
+    }
     if (refresh) {
       // The stories the reader saw rotate out; new ones take their places, part by part.
       const seen = new Set((taste?.seen ?? []).map((e) => e.id));
@@ -423,11 +436,11 @@ async function main() {
       for (const part of rotated.values()) limit[part]++;
       console.log(`refresh: ${rotated.size} of the day's ${today.length} stories rotate out, ${saw} the reader saw (${Object.entries(limit).map(([k, n]) => `${k} ${n}`).join(", ")})`);
       if (!rotated.size) return console.log("refresh: the issue has no stories of the day; it stays as it is");
-      s2 = await s2Brief({ date, days, current, previous, taste, limit });
+      s2 = await s2Brief({ date, days, current, previous, taste, limit, nodes: steer });
     } else {
       audit = flag("audit") ? await runAudit({ date, label, days, known, bare, taste }) : null;
       audited = !!audit;
-      s2 = await s2Brief({ date, days, current, previous, taste, extraSeen: audit?.items ?? [], scale: full ? FULL : 1 });
+      s2 = await s2Brief({ date, days, current, previous, taste, extraSeen: audit?.items ?? [], scale: full ? FULL : 1, nodes: steer });
     }
     brief = Brief.parse(audit ? { ...s2.brief, items: [...audit.items, ...s2.brief.items], pictures: audit.pictures, next: audit.next } : s2.brief);
   }
@@ -504,7 +517,7 @@ async function main() {
   let shoots = pool.filter(isShoot);
   if (channels) {
     try {
-      magz = await magzArticles({ rules: RULES, date, days, kept: magz.filter(isMagazine), seen: (previous?.suggestions ?? []).filter(isMagazine) });
+      magz = await magzArticles({ rules: RULES, date, days, kept: magz.filter(isMagazine), seen: (previous?.suggestions ?? []).filter(isMagazine), score: steer ? (a) => steer.score(steer.of({ ...a, franchise: "magz", tags: [a.home?.beat] }, null)).points : null });
     } catch (err) {
       console.warn(`magz: skipped (${err instanceof Error ? err.message : err})`);
       magz = magz.filter(isMagazine);
@@ -591,6 +604,19 @@ async function main() {
     ? (current?.next ?? [])
     : posterVideos({ posters: await nextUp(posters, oldPosters, shot), old: oldPosters, uploads: read.uploads, entries: shot, names: Object.fromEntries(FRANCHISES.map((f) => [f.id, f.name])) });
 
+  // Every entry the run brought gets its nodes (s2/tag.mjs): its backbone,
+  // the tagger's reading, what its words name; the graph grows from them.
+  // Never worth failing the run for.
+  try {
+    const prior = new Map([...(current?.items ?? []), ...(current?.suggestions ?? [])].filter((e) => e.nodes?.length).map((e) => [e.id, e.nodes]));
+    await tagEntries(
+      [...shot, ...magz, ...shoots].filter((e) => !e.mock && e.added === date),
+      { graph, date, store: s2?.store ?? (await openStore()), cap: capOf(RULES), franchises: FRANCHISES, prior },
+    );
+    saveNodes(graph);
+  } catch (err) {
+    console.warn(`nodes: skipped (${err instanceof Error ? err.message : err})`);
+  }
   const edition = Edition.parse({
     schemaVersion: 1,
     year,

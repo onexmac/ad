@@ -29,6 +29,14 @@ None yet.
 
 Open: none.
 
+## 0.3.6 · 2026-12-09 16:23
+
+**Claude:** New part bolted to the chassis: a little tree that remembers what you skip. Drawn to scale.
+
+- A NODES section on SHT 03 (N1 to N6): what a story is tagged with, how a name is born, what your acts are worth, how a node's lift is worked out, how a story moves, and the month's audit. Gate 08 NODES joins the pick (fifteen gates now), and Random's topic gate takes a story its nodes lift.
+- SHT 01: the tagger and the month's nodes audit hang off WRITE; TASTE feeds the node lifts. SHT 02: `nodes.mjs`, `tag.mjs` and `nodeaudit.mjs` in the modules and the import table, three workflows around s2. SHT 04: their gates before a call, and the ledger's estimate at 6.10 of 10.00 (61%).
+- The read-only copy gains the three modules, the graph (`nodes.json`) and the audit's workflow. Shipped with Updatr 3.2.5.
+
 ## 0.3.1 · 2026-12-09 15:02
 
 **Claude:** The shelf grows to nine; the drawing counts it.

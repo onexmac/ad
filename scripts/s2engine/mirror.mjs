@@ -18,7 +18,8 @@ const OUT = "app/(s2engine)/kit/s2engine/_s2";
 
 /** [group, copy's name, real place, what it does, where the drawing shows it] */
 const FILES = [
-  ["rules", "s2.json", "data/updatr/s2.json", "The rules, as data: feeds, followed games, drops, signals, kinds, run size, fill, cap", "SHT 03, every threshold"],
+  ["rules", "s2.json", "data/updatr/s2.json", "The rules, as data: feeds, followed games, drops, signals, kinds, run size, fill, cap, nodes", "SHT 03, every threshold"],
+  ["rules", "nodes.json", "data/updatr/nodes.json", "The nodes' graph: names, kinds, parents, links, phrases; never a taste", "SHT 03, NODES"],
 
   ["engine", "feeds.mjs", "scripts/updatr/s2/feeds.mjs", "Reads RSS, Atom and Steam news into one shape", "A FEEDS"],
   ["engine", "collect.mjs", "scripts/updatr/s2/collect.mjs", "The collector run: read, gates 01–04, keep in the store", "B COLLECT"],
@@ -30,6 +31,9 @@ const FILES = [
   ["engine", "screen.mjs", "scripts/updatr/s2/screen.mjs", "Film and TV trailers from the studios' channels, by the same rules", "SHT 03, SCREEN"],
   ["engine", "magz.mjs", "scripts/updatr/s2/magz.mjs", "The magazines' pieces for Featured, in turn, in their own words", "SHT 03, MAGAZINES"],
   ["engine", "shoots.mjs", "scripts/updatr/s2/shoots.mjs", "The magazines' photoshoots, told by their pages' photos", "SHT 03, PHOTOSHOOTS"],
+  ["engine", "nodes.mjs", "scripts/updatr/s2/nodes.mjs", "The nodes: a story's hidden topics, the graph's growth, your lift on each", "SHT 03, NODES; E PICK"],
+  ["engine", "tag.mjs", "scripts/updatr/s2/tag.mjs", "The tagger: up to 20 nodes for each new entry, in one small call a run", "F TAG, SHT 03, NODES"],
+  ["engine", "nodeaudit.mjs", "scripts/updatr/s2/nodeaudit.mjs", "The month's audit of the graph, and the nodes' tuning", "F NODES, SHT 03, NODES"],
 
   ["server", "store-route.ts", "app/(updatr)/kit/updatr/s2/route.ts", "The store's door on Vercel: stories, ledger, log, on Redis", "C GATE, D STORE"],
   ["server", "cron-route.ts", "app/(updatr)/kit/updatr/cron/[run]/route.ts", "The clock: Vercel's cron starts each run on the minute", "E CLOCK"],
@@ -39,6 +43,7 @@ const FILES = [
   ["clock", "vercel.json", "vercel.json", "The cron table: the three editions and the collector", "E CLOCK, B"],
   ["clock", "updatr-s2.yml", ".github/workflows/updatr-s2.yml", "The collector's workflow (GitHub's schedule as backup)", "B COLLECT"],
   ["clock", "updatr.yml", ".github/workflows/updatr.yml", "The edition's workflow: morning, refresh, full; due", "E, G EDITION"],
+  ["clock", "updatr-nodes.yml", ".github/workflows/updatr-nodes.yml", "The nodes audit's workflow: the 1st of each month", "F NODES"],
 
   ["around", "edition.mjs", "scripts/updatr/edition.mjs", "Takes s2's brief and makes the week's issue", "G EDITION"],
   ["around", "generate.mjs", "scripts/updatr/generate.mjs", "The Monday audit, on top of s2", "F MON"],
@@ -52,7 +57,7 @@ const FILES = [
 
 const GROUPS = {
   rules: "What s2 decides by. To change a rule, change the real file (not this copy), never a prompt.",
-  engine: "The engine itself (scripts/updatr/s2/): no network but the feeds, no model but the writer and dates.",
+  engine: "The engine itself (scripts/updatr/s2/): no network but the feeds, no model but the writer, the dates, the tagger and the month's nodes audit.",
   server: "What runs on Vercel: the store's route, the clock's route, and what they lean on.",
   clock: "Who starts what, and when.",
   around: "Outside s2: what takes its picks, and what it reads.",

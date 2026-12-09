@@ -37,10 +37,13 @@ Rules carry the routine; a model only writes. Everything lives in GitHub
 | Write | `s2/write.mjs` | One call at low effort: each chosen story's title, dek and body in the magazine's words, from its source text only; it may say a story is not news. Model: the repository variable `UPDATR_S2_MODEL`, else the default in the file. Without a key, past the cap, or on any failure: the feeds' own lines. |
 | Screen | `s2/screen.mjs` | Film and TV trailers from the studios' and streamers' own YouTube channels (`screen` in the rules): one the reader is waiting for (the rules' `watching`, or a film or show they liked or follow in the app) always; a big one (250,000 views) on what they like (sci-fi, anime, superheroes, game adaptations, action) after it; one they turned down never. Three a week at most, shown with the channels' trailers on the Trailers pages, ahead of them. No model. |
 | Brief | `s2/index.mjs` | Watched's picks become the items, Sources' the suggestions, Random's the random, in the research's brief shape; the rest of the pipeline (above) is unchanged. |
+| Nodes | `s2/nodes.mjs`, `s2/tag.mjs`, `data/updatr/nodes.json` | Every entry a run brings gets up to 20 hidden topics: its backbone from the metadata, a small model's reading in one call a run (said or not: zombies, gore), and the graph's names its words carry. A new name is born when strong, else on its second sighting. What the reader did with the stories on a node, over how many were in front of them, is its lift, worked out each run and written nowhere; a story moves by its best lifts and its worst (`nodes` in the rules). Model: `UPDATR_TAG_MODEL`, else the default in the file. |
+| Nodes audit | `s2/nodeaudit.mjs` | The 1st of each month (`.github/workflows/updatr-nodes.yml`): a larger model tidies the graph (merges, drops, parents, phrases, promotions, links) and may tune the nodes' pull within bounds. `--dry` prints what it would send. Model: `UPDATR_NODES_MODEL`, else the default in the file. |
 
 **Cost.** Every model call is priced from its usage (`s2/store.mjs`,
 `costOf`) and added to the month's ledger before the next one. The writer
-won't start unless the month has $0.40 left, the audit $1.50: past the cap
+won't start unless the month has $0.40 left, the audit $1.50, the tagger
+$0.05, the nodes audit $0.50: past the cap
 (`cap.month` in the rules, $10; the repository variable `UPDATR_S2_CAP`
 overrides it) the day is s2's alone, in the feeds' own words. A usual month:
 the writer about $0.10 a day, the audit about $0.60 a week, about $5 in all.
@@ -56,6 +59,7 @@ Run by hand:
 node scripts/updatr/edition.mjs                      # s2; the writer needs ANTHROPIC_API_KEY, else the feeds' own lines
 node scripts/updatr/edition.mjs --audit              # with the weekly audit's research (needs the key)
 node scripts/updatr/s2/collect.mjs --dry             # read the feeds and say what the rules would keep
+node scripts/updatr/s2/nodeaudit.mjs --dry           # the nodes audit's numbers and prompt; nothing called or saved
 node scripts/updatr/edition.mjs --from brief.json    # a brief written elsewhere, same shape
 node scripts/updatr/edition.mjs --manifest           # rebuild the manifest and latest.json only
 node scripts/updatr/channels.mjs --days 7            # what the channels would add, without writing

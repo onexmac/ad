@@ -30,7 +30,7 @@ const FRANCHISES = JSON.parse(fs.readFileSync(new URL("../../../data/updatr/fran
 /** A chosen story with fewer words than this has its page read for more. */
 const THIN = 300;
 
-export async function s2Brief({ date, days, current, previous, taste, extraSeen = [], scale = 1, limit = null, log = console.log }) {
+export async function s2Brief({ date, days, current, previous, taste, extraSeen = [], scale = 1, limit = null, nodes = null, log = console.log }) {
   const R = compile(RULES);
   const store = await openStore();
   let kept = [];
@@ -62,13 +62,13 @@ export async function s2Brief({ date, days, current, previous, taste, extraSeen 
     sources: (current?.suggestions ?? []).filter((e) => live(e) && !e.random).length,
     random: (current?.suggestions ?? []).filter((e) => live(e) && e.random).length,
   };
-  const { picks, caps, room, tally } = pick(all, { rules: R, mix, topics, seen, read: taste?.seen ?? [], scale, limit, have });
+  const { picks, caps, room, tally } = pick(all, { rules: R, mix, topics, seen, read: taste?.seen ?? [], scale, limit, have, nodes });
   log(
     `s2: ${all.length} stories (${kept.length} kept, ${now.length} read now); dropped ${Object.entries(tally.dropped)
       .map(([k, n]) => `${k} ${n}`)
       .join(", ")}; ${tally.twins} twins, ${tally.told} already told, ${tally.saw} seen by the reader (${tally.moved} moved on); ` +
       `mix ${mix.watched}:${mix.sources}:${mix.random} → shares ${caps.watched}/${caps.sources}/${caps.random} of ${room.size}, picked ${picks.watched.length}/${picks.sources.length}/${picks.random.length}` +
-      `${Object.keys(tally.filled).length ? ` (filled: ${Object.entries(tally.filled).map(([p, n]) => `${p} +${n}`).join(", ")})` : ""}${tally.short ? `, ${tally.short} short` : ""}`,
+      `${tally.nodes ? `; ${tally.nodes} moved by the nodes` : ""}${Object.keys(tally.filled).length ? ` (filled: ${Object.entries(tally.filled).map(([p, n]) => `${p} +${n}`).join(", ")})` : ""}${tally.short ? `, ${tally.short} short` : ""}`,
   );
 
   // A story whose feed gave a line or two: its page's own paragraphs, read once now.

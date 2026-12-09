@@ -1,0 +1,77 @@
+name: Updatr · nodes audit
+
+# The month's audit of s2's nodes (scripts/updatr/s2/nodeaudit.mjs; Marcos,
+#   9 Dec: "We could run a monthly Claude audit to improve our algorithm").
+#   A larger model reads the whole graph, what the month's stories did
+#   together and what the reader made of them; it merges names for one
+#   thing, drops filler, sets parents, adds phrases, promotes waiting names,
+#   links nodes that run together, and may tune how far the nodes move a
+#   story, within bounds. It commits data/updatr/nodes.json (and s2.json
+#   when tuned) to main. The reader's lifts stay in this run's log.
+# On the 1st of each month at 03:23 in Costa Rica (09:23 UTC), hours from
+#   the editions; or by hand. It waits for an edition run (same group).
+on:
+  schedule:
+    - cron: "23 9 1 * *"
+  workflow_dispatch:
+
+concurrency:
+  group: updatr-edition
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - run: npm ci
+
+      # The run's own identity, as in updatr.yml: with it the app's server
+      # lets this run read which entries the reader liked, opened and turned
+      # down (ids only), and the ledger counts the call against the month's cap.
+      - name: Who is asking
+        id: run
+        uses: actions/github-script@v7
+        with:
+          script: |
+            try {
+              const token = await core.getIDToken("magi0s.vercel.app/kit/updatr");
+              core.setSecret(token);
+              core.setOutput("token", token);
+            } catch (e) {
+              core.warning(`no run token: ${e.message}`);
+            }
+
+      # Repository variables, optional: UPDATR_NODES_MODEL (the audit's
+      # model) and UPDATR_S2_CAP (dollars a month for Updatr's model use).
+      - name: Audit the nodes
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          UPDATR_NODES_MODEL: ${{ vars.UPDATR_NODES_MODEL }}
+          UPDATR_S2_CAP: ${{ vars.UPDATR_S2_CAP }}
+          UPDATR_RUN_TOKEN: ${{ steps.run.outputs.token }}
+        run: node scripts/updatr/s2/nodeaudit.mjs
+
+      - name: Publish
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/updatr/nodes.json data/updatr/s2.json
+          if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
+          git commit -q -m "Updatr: the month's nodes audit"
+          for i in 1 2 3; do
+            git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0
+            sleep $((i * 10))
+          done
+          exit 1
