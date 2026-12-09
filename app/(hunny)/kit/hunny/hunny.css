@@ -100,6 +100,10 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 .hb[data-cloth="olive"][data-theme="hunny"] { --accent: #516020; }
 .hb[data-cloth="olive"][data-theme="wood"] { --accent: #c3d38c; }
 .hb[data-cloth="olive"][data-theme="night"] { --accent: #aec073; }
+.hb[data-cloth="ivory"][data-theme="paper"] { --accent: #8f6440; }
+.hb[data-cloth="ivory"][data-theme="hunny"] { --accent: #835b39; }
+.hb[data-cloth="ivory"][data-theme="wood"] { --accent: #d9ad83; }
+.hb[data-cloth="ivory"][data-theme="night"] { --accent: #cf9f74; }
 /* a marker's yellow, whatever the book */
 .hb[data-theme="paper"] { --hi: rgba(255, 222, 62, .62); }
 .hb[data-theme="hunny"] { --hi: rgba(255, 204, 36, .6); }
@@ -223,10 +227,10 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 /* a book's cloth and foil: on its card, and on its cover while that is carried open (.hb-lift). A book names them
    in its manifest (data/hunny/books/<id>/book.json, `cover`), and their colours are here and nowhere else.
    THE BINDER'S CLOTHS: linen (what a book that names none is bound in), honey, crimson, forest, navy, plum, teal,
-   slate, tan, salmon (The Little Prince's, as Reynal & Hitchcock bound it in 1943), olive (Peter and Wendy's, 1911). Each is the cloth, its lit side and its shaded side; the reader's accent for it is above. And calf,
+   slate, tan, salmon (The Little Prince's, as Reynal & Hitchcock bound it in 1943), olive (Peter and Wendy's, 1911), ivory (Cuentos cortos para mis amigos, from Marcos's mockup). Each is the cloth, its lit side and its shaded side; the reader's accent for it is above. And calf,
    which no book names: the plain binding a book lies in until it has arrived (below, "A BOOK ARRIVES").
-   THE FOILS: cream (the plain one), gold, silver, copper, and ink and brick (the red The Little Prince was stamped in)
-   for a pale cloth. Each is the foil, its glint and
+   THE FOILS: cream (the plain one), gold, silver, copper, and ink, brick (the red The Little Prince was stamped in)
+   and bronze and black (Cuentos cortos para mis amigos: its drawing, its words) for a pale cloth. Each is the foil, its glint and
    its shade. A new cloth or foil is a line here (and four accents above), never a colour in a book's folder. */
 .lib-card, .hb-lift, .bk-swatch { --cloth: #7d7468; --cloth-hi: #8f867a; --cloth-lo: #5c554c; --foil: #f3ecdc; --foil-hi: #ffffff; --foil-lo: #d8cfbc; --edge: #efe6d2; --edge-lo: #cfc3a8; --edge-dim: #c3b697; --edge-deep: #8e8166; }
 [data-cloth="honey"] { --cloth: #e2930e; --cloth-hi: #f2aa2a; --cloth-lo: #a86505; }
@@ -239,12 +243,15 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 [data-cloth="tan"] { --cloth: #b08a5a; --cloth-hi: #c6a274; --cloth-lo: #7f6039; }
 [data-cloth="salmon"] { --cloth: #d4917a; --cloth-hi: #e3a690; --cloth-lo: #a5654f; }
 [data-cloth="olive"] { --cloth: #5b6633; --cloth-hi: #707d42; --cloth-lo: #3b4320; }
+[data-cloth="ivory"] { --cloth: #f5f3d1; --cloth-hi: #fbfae6; --cloth-lo: #d6d2a9; }
 [data-cloth="calf"] { --cloth: #6b4a33; --cloth-hi: #84603f; --cloth-lo: #432c1c; }
 [data-foil="gold"] { --foil: #e3bd5f; --foil-hi: #fbeeb4; --foil-lo: #b3842a; }
 [data-foil="silver"] { --foil: #e9ecf0; --foil-hi: #ffffff; --foil-lo: #a3acb7; }
 [data-foil="copper"] { --foil: #df9a6c; --foil-hi: #f8d3b6; --foil-lo: #a9622f; }
 [data-foil="ink"] { --foil: #2a211a; --foil-hi: #4d4034; --foil-lo: #120d09; }
+[data-foil="black"] { --foil: #141110; --foil-hi: #2b2622; --foil-lo: #050404; }
 [data-foil="brick"] { --foil: #8a2a1e; --foil-hi: #a83c2c; --foil-lo: #5a170f; }
+[data-foil="bronze"] { --foil: #a1724b; --foil-hi: #c9976c; --foil-lo: #6e4a2c; }
 /* A BOOK ARRIVES (reader.ts, "the books, in parts"; Marcos, 4 Dec: "cascade load the covers (have leather bound
    plain placeholders)"). The page comes with the list of the books and not the books. Until a book's head is in,
    it lies on the shelf plainly bound: calf, nothing stamped on it, nothing under it. When it comes it is the same
@@ -390,6 +397,13 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 .lib-by { margin: auto 0 0; padding: 5cqi 0 0 .24em; font: 600 3.5cqi/1.2 var(--ui); letter-spacing: .24em; text-transform: uppercase; color: var(--foil); white-space: nowrap; }
 .lib-by span { display: block; }
 .lib-by span + span { margin-top: 1.4cqi; }
+/* a drawing that is the whole cover (book.ts, `art.fill`): it fills the plate up to its rules, and the words lie on
+   it, about where the garland runs between its scenes, in a foil of their own (cover.ts clears a margin about them).
+   Marcos, 9 Dec: "the illustration bigger almost touching the frame", "Black text on top of the illustration" */
+.bk-plate.fill { padding: 0 4cqi; justify-content: flex-start; }
+.bk-plate.fill .lib-art { position: absolute; inset: 3.4cqi; height: auto; margin: 0; }
+.bk-plate.fill .lib-title { position: relative; margin: 68cqi 0 0; padding: 0 0 0 .1em; font-size: 7.4cqi; }
+.bk-plate.fill .lib-by { position: relative; margin: 0; padding: 9.5cqi 0 0 .24em; } /* (the stamping draws a by-line a line above where it is laid: cover.ts `measure`, its probe) */
 /* under the book: its name, then where you are in it (Marcos, 5 Dec: "Name of the book has to be below the book then
    progress") */
 .lib-go { display: flex; flex-direction: column; gap: 10px; padding: 16px 0 0; }
@@ -484,6 +498,8 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 .leaf { box-sizing: border-box; min-height: var(--page-h, 70vh); display: flex; flex-direction: column; align-items: center; text-align: center; }
 .leaf + .leaf { margin-top: 72px; }
 .leaf.half { justify-content: center; padding-bottom: 22%; }
+.leaf.fr { justify-content: center; }
+.lf-fr { display: block; width: min(100%, calc(var(--page-h, 70vh) * .94 * var(--fr-w) / var(--fr-h))); height: auto; }
 .lf-half { font: 500 .74em/1.5 var(--face); letter-spacing: .3em; text-transform: uppercase; text-wrap: balance; }
 .leaf.tp { justify-content: space-between; padding: 14% 0 5%; }
 .lf-title { font-size: 2.15em; max-width: 9em; margin: 0 auto; font-variation-settings: "opsz" 11; }

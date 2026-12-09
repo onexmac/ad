@@ -36,6 +36,7 @@ export type BookJson = {
   publisher: string;
   place?: string;
   note?: string;
+  first?: string;
   copyright?: string;
   dedication?: Dedication;
   cover: Cover;
@@ -75,7 +76,7 @@ export function loadShelf(dir = BOOKS, over: Record<string, string> = {}, only?:
     need(m.editions && Object.keys(m.editions).length, "`editions` is empty");
     const picsFile = path.join(at, "pictures.json");
     const pics = fs.existsSync(picsFile) ? json<Picture[]>(picsFile) : [];
-    const cover: Cover = { ...m.cover, art: m.cover.art && { ...m.cover.art, src: `${id}/${m.cover.art.src}` } };
+    const cover: Cover = { ...m.cover, art: m.cover.art && { ...m.cover.art, src: `${id}/${m.cover.art.src}` }, frontis: m.cover.frontis && { ...m.cover.frontis, src: `${id}/${m.cover.frontis.src}` } };
     for (const lang of LANGS) {
       const e = m.editions[lang];
       if (!e) continue;
@@ -92,6 +93,7 @@ export function loadShelf(dir = BOOKS, over: Record<string, string> = {}, only?:
         order: m.order,
         cover,
         note: e.note ?? m.note,
+        first: e.first ?? m.first,
         copyright: e.copyright ?? m.copyright,
         dedication: e.dedication ?? m.dedication,
       };

@@ -49,6 +49,7 @@ for (const id of bookIds()) {
   if (!/^[a-z][a-z0-9-]*$/.test(id)) err(id, "a book's folder is named in lower-case letters, digits and hyphens");
   if (m.cover && !CLOTHS.has(m.cover.cloth)) err(id, `no cloth called "${m.cover.cloth}" (hunny.css has: ${[...CLOTHS].join(", ")})`);
   if (m.cover && !FOILS.has(m.cover.foil)) err(id, `no foil called "${m.cover.foil}" (hunny.css has: ${[...FOILS].join(", ")})`);
+  if (m.cover?.words && !FOILS.has(m.cover.words)) err(id, `no foil called "${m.cover.words}" for its words (hunny.css has: ${[...FOILS].join(", ")})`);
   for (const [lang, e] of Object.entries(m.editions ?? {})) {
     if (!["en", "es"].includes(lang)) err(id, `"${lang}" is not a language the reader has (en, es)`);
     if (!e.source?.trim()) err(id, `${lang}: \`source\` is missing (where the words came from)`);

@@ -454,7 +454,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   /** A unit's drawings' addresses, in order: known from the book's head, before its words are in. */
   const addrsIn = (u: Unit) => drawings(u).map((x) => addr(x.src!));
   /** A book's drawings, in reading order (its cover's first). The editions of a book share them. */
-  const addrsOf = (b: Book) => [...(b.cover.art ? [addr(b.cover.art.src)] : []), ...b.units.flatMap(addrsIn)];
+  const addrsOf = (b: Book) => [...(b.cover.art ? [addr(b.cover.art.src)] : []), ...(b.cover.frontis ? [addr(b.cover.frontis.src)] : []), ...b.units.flatMap(addrsIn)];
   /** A book's editions in hand, the one being read first. */
   const edsOf = (id: string) => [ed(id), ...langs.map((l) => have.get(`${id}:${l}`)).filter((b) => b !== ed(id))].filter((b): b is Book => !!b);
   // the line under "Library" in the dock: the language the shelf is in, in its own name
@@ -617,6 +617,8 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     // its binding: the cloth and the foil it names, whose colours are the stylesheet's (hunny.css, "the binder's cloths")
     card.dataset.cloth = b.cover.cloth;
     card.dataset.foil = b.cover.foil;
+    if (b.cover.words) card.dataset.words = b.cover.words;
+    else delete card.dataset.words;
     card.removeAttribute("aria-busy");
     card.removeAttribute("aria-label");
     const pos = store.pos[id];
@@ -630,11 +632,15 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     // the title is in the edition's own language. No button: the book is what is tapped (Marcos, 4 Dec: "on main
     // remove the continue button")
     card.querySelector<HTMLElement>(".bk")!.lang = b.lang;
-    card.querySelector(".bk-plate")!.innerHTML = `
-        <div class="lib-art">${art ? `<span class="ink" data-src="${addr(art.src)}" style="aspect-ratio:${art.w}/${art.h}"></span>` : ""}</div>
-        <h2 class="lib-title">${b.title}</h2>
-        ${b.subtitle ? `<i class="lib-orn"></i><p class="lib-sub">${b.subtitle}</p>` : ""}
-        <div class="lib-by"><span>${b.cover.author ?? b.author}</span><span>${b.year}</span></div>`;
+    // words in a foil of their own wear it on the page too (cover.ts strikes them in it)
+    const wf = b.cover.words ? ` data-foil="${b.cover.words}"` : "";
+    const plate = card.querySelector<HTMLElement>(".bk-plate")!;
+    plate.classList.toggle("fill", !!art?.fill);
+    plate.innerHTML = `
+        <div class="lib-art"${art?.size && !art.fill ? ` style="height:${art.size}cqi"` : ""}>${art ? `<span class="ink" data-src="${addr(art.src)}"${art.fade ? ` data-fade="${art.fade}"` : ""} style="aspect-ratio:${art.w}/${art.h}"></span>` : ""}</div>
+        <h2 class="lib-title"${wf}>${b.title}</h2>
+        ${b.subtitle ? `<i class="lib-orn"></i><p class="lib-sub"${wf}>${b.subtitle}</p>` : ""}
+        <div class="lib-by"${wf}><span>${b.cover.author ?? b.author}</span><span>${b.cover.year ?? b.year}</span></div>`;
     // under the book its name, in its edition's language, and then your place in it (Marcos, 5 Dec: "Name of the book
     // has to be below the book then progress")
     const name = card.querySelector<HTMLElement>(".lib-book")!;
@@ -1555,6 +1561,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       layer.dataset.book = cardEl.dataset.book ?? "";
       layer.dataset.cloth = cardEl.dataset.cloth ?? "";
       layer.dataset.foil = cardEl.dataset.foil ?? "";
+      if (cardEl.dataset.words) layer.dataset.words = cardEl.dataset.words;
       layer.appendChild(lid);
       return lid;
     };
@@ -2057,6 +2064,9 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     const b = book!;
     const leaf = (cls: string, html: string) => page.appendChild(h("section", `leaf ${cls}`, html));
     leaf("half", `<div class="lf-half">${b.title}</div>`);
+    // the frontispiece: a page to itself, facing the title page, the drawing as it was drawn (black)
+    const fr = b.cover.frontis;
+    if (fr) leaf("fr", `<img class="lf-fr" alt="" src="${addr(fr.src)}" width="${fr.w}" height="${fr.h}" style="--fr-w:${fr.w};--fr-h:${fr.h}">`);
     leaf(
       "tp",
       `<div><h1 class="pg-title lf-title">${b.title}</h1><p class="lf-sub">${b.subtitle}</p><p class="lf-by"><small>${tb().by}</small>${b.author}</p></div>
@@ -2067,7 +2077,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     // published, and what its manifest notes of the edition (whose drawings, whose translation)
     leaf(
       "imp",
-      [b.copyright ? `${b.title}${b.subtitle ? `<br><em>${b.subtitle}</em>` : ""}` : "", tb().firstPub(b.year, who), b.note ?? "", b.copyright ?? ""]
+      [b.copyright ? `${b.title}${b.subtitle ? `<br><em>${b.subtitle}</em>` : ""}` : "", b.first ?? tb().firstPub(b.year, who), b.note ?? "", b.copyright ?? ""]
         .filter(Boolean)
         .map((x) => `<p>${x}</p>`)
         .join(""),

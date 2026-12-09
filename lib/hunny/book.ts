@@ -24,14 +24,23 @@ export type Unit = {
   lead?: number;
 };
 /** A book's binding: the name of its cloth and of its foil (the reader's stylesheet has the colours, and tunes the
- *  reader's accent to the cloth), the drawing stamped on it, if it has one, and the name stamped on it where that is
- *  shorter than the one on the title page (The Book of Hunny: "M. Navarro" outside, Marcos Navarro Jiménez inside). */
-export type Cover = { cloth: string; foil: string; author?: string; art?: { src: string; w: number; h: number } };
+ *  reader's accent to the cloth), the drawing stamped on it, if it has one (`size`: how tall it stands on the cover, in
+ *  hundredths of the cover's width, for a drawing that is the cover rather than its device), and the name stamped on it where that is
+ *  shorter than the one on the title page (The Book of Hunny: "M. Navarro" outside, Marcos Navarro Jiménez inside).
+ *  `fill`: the drawing takes all the plate the words leave it, up to its rules (Cuentos cortos; Marcos, 9 Dec: "the
+ *  illustration bigger almost touching the frame"). `words`: a second foil the words are stamped in, where they are
+ *  not in the cover's own (Cuentos cortos: the drawing bronze, the title black, as his mockup has it). `year`: the
+ *  year stamped under the name, where it is not the edition's (Cuentos cortos: its stories' 2002, in a 2026 edition).
+ *  `frontis`: a drawing that is the book's frontispiece, a page to itself in black before the title page (Marcos, 9
+ *  Dec: "have the collage in black as a whole page"). `art.fade`: how much foil the drawing takes (1, all), less
+ *  where words lie on it, so they stay clear (Marcos, 9 Dec: "bring down a bit the bronze"). */
+export type Cover = { cloth: string; foil: string; words?: string; author?: string; year?: string; frontis?: { src: string; w: number; h: number }; art?: { src: string; w: number; h: number; size?: number; fill?: boolean; fade?: number } };
 /** A dedication page: who it is to, and its lines. */
 export type Dedication = { to: string; lines: string[] };
 /** One edition of a book: the book in one language. `order` is its place on the shelf. `publisher`, `place` and
  *  `year` are its imprint, set on its title page; `note` is a line for the imprint page (whose drawings, whose
- *  translation); `copyright`, when the book is still in it, is set there too. */
+ *  translation); `copyright`, when the book is still in it, is set there too. `first`: where a book was first
+ *  published, in words, when that was not this edition (Cuentos cortos, privately in Panama, now Adelante Libros). */
 export type Book = {
   id: string;
   lang: Lang;
@@ -46,6 +55,7 @@ export type Book = {
   year: string;
   cover: Cover;
   note?: string;
+  first?: string;
   copyright?: string;
   dedication?: Dedication;
   units: Unit[];
@@ -65,6 +75,7 @@ export type BookMeta = {
   order?: number;
   cover?: Cover;
   note?: string;
+  first?: string;
   copyright?: string;
   dedication?: Dedication;
 };
@@ -124,6 +135,7 @@ export function parseBook(id: string, lang: Lang, md: string, meta: BookMeta): B
     // a book that names no binding is bound in plain linen, stamped in cream
     cover: meta.cover ?? { cloth: "linen", foil: "cream" },
     note: meta.note,
+    first: meta.first,
     copyright: meta.copyright,
     dedication: meta.dedication,
     units: [],
