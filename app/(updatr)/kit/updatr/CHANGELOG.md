@@ -38,6 +38,38 @@ The bugs Marcos reported come first in the version that fixed them: his words, t
 
 Still open: 2.5.9's clock waits for its GitHub token in the Vercel project (`UPDATR_GITHUB_TOKEN`); until then the editions come when GitHub's schedule sends them, late or not at all (8 Dec: the 1 pm and 7 pm runs never started).
 
+## 2.8.9 · 2026-12-08 19:46
+
+**Claude:** Pull the cover down for the back issues and the clip tears away in scanlines, top to bottom, like an old set losing the channel.
+
+Asked by Marcos, 8 Dec: "swiping down to reveal the calendar of previous editions should glitch out the video cover from top to bottom (so horizontal glitch lines)."
+
+- As the page is pulled down from the top, the cover's clip glitches out in rows: its edge runs down with the pull, rows flickering on it, the clip gone above it and whole below. By the pull's mark (where letting go opens the calendar) it is gone.
+- It stays gone while the calendar is open, and comes back the same way, bottom up, as the calendar closes. Let go short, it comes back with the page.
+- The same glitch as a post's slide, turned on its side (`Judge.tsx`, `useGlitchDown`), a clip on the cover's own picture, never a copy over it.
+- A unison fix: shipped on its own, then back to dummy. Shipped in one push with 2.8.6 and 2.8.7. ([#468](https://github.com/onexmac/ad/pull/468))
+
+## 2.8.7 · 2026-12-08 19:46
+
+**Claude:** The cover's red box now doubles as the reset button: hold it and the app reloads itself, old school.
+
+Asked by Marcos, 8 Dec: "long pressing the arrow box on the cover should bring up the updatr loading screen to update the app (which i notice is different from new edition)."
+
+- A hold on the cover's arrow box runs the update screen, the same as the menu's red square: the screen goes dark, the wordmark grows in, then the empty bar. Let go once the bar is up and Updatr loads again behind its loading screen, the bar filling. Slide off, or let go early, and it goes back.
+- It works whether or not a newer Updatr is out: a hold is always a fresh load. The new-edition call is still its own thing (it asks; the hold just does).
+- A slide that starts on the box is still the page's scroll.
+- Shipped in one push with 2.8.6 and 2.8.9. ([#468](https://github.com/onexmac/ad/pull/468))
+
+## 2.8.6 · 2026-12-08 19:46
+
+**Claude:** The like and dislike boxes were cutting in line in front of the glitch. They now wait underneath and show through where the picture has gone.
+
+Asked by Marcos, 8 Dec: "Also glitch should be above the boxes not behind."
+
+- The keys now lie under the post's picture and caption: as the slide glitches the picture out, they show only where it has gone, never over what is left.
+- Once the caption has gone, it takes no taps, so the keys under it get them.
+- Shipped in one push with 2.8.7 and 2.8.9. ([#468](https://github.com/onexmac/ad/pull/468))
+
 ## 2.8.5 · 2026-12-08 19:45
 
 **Claude:** The calendar has left the building. In its place, a picture house: the week's film and TV trailers get pages of their own, popcorn not included.

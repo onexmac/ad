@@ -372,9 +372,10 @@ const CUTS = Array.from({ length: COLUMNS + 1 }, (_, k) => (k === 0 ? 0 : k === 
  * clip on the one picture element, never a copy laid over it; slid back it
  * returns the same way.
  */
-function glitchAt(v: number) {
+function glitchAt(v: number, down = false) {
   if (v <= SWEEP_FROM) return "none";
-  if (v >= SWEEP_TO) return "inset(0% 100% 0% 0%)";
+  // Gone: drawn to nothing at the side the edge ends on (the left; the bottom).
+  if (v >= SWEEP_TO) return down ? "inset(100% 0% 0% 0%)" : "inset(0% 100% 0% 0%)";
   const p = ((v - SWEEP_FROM) / (SWEEP_TO - SWEEP_FROM)) * (100 + EDGE) - EDGE / 2;
   const s = Math.floor(v * FLICKERS);
   const bands: [number, number][] = [];
@@ -387,8 +388,10 @@ function glitchAt(v: number) {
     if (last && Math.abs(last[1] - a) < 0.001) last[1] = b;
     else bands.push([a, b]);
   }
-  if (!bands.length) return "inset(0% 100% 0% 0%)";
+  if (!bands.length) return down ? "inset(100% 0% 0% 0%)" : "inset(0% 100% 0% 0%)";
   if (bands.length === 1 && bands[0][0] <= 0 && bands[0][1] >= 100) return "none";
+  // Down: worked from the top, drawn as it is, in rows; the edge goes down with the pull.
+  if (down) return `polygon(${bands.map(([a, b]) => `0% ${a.toFixed(2)}%, 100% ${a.toFixed(2)}%, 100% ${b.toFixed(2)}%, 0% ${b.toFixed(2)}%`).join(", ")})`;
   // Worked from the left, drawn from the right: the edge leaves with the finger.
   const poly = bands
     .map(([a, b]) => [100 - b, 100 - a])
@@ -399,7 +402,18 @@ function glitchAt(v: number) {
 
 /** The style that glitches the picture's own box out as `out` grows (and back in as it falls). */
 export function useGlitch(out: MotionValue<number>) {
-  const clipPath = useTransform(out, glitchAt);
+  const clipPath = useTransform(out, (v) => glitchAt(v));
+  return { clipPath };
+}
+
+/**
+ * The same glitch in rows, top to bottom (Marcos, 8 Dec: "swiping down to
+ * reveal the calendar of previous editions should glitch out the video cover
+ * from top to bottom (so horizontal glitch lines)"): the cover as the page is
+ * pulled down; above the edge it is gone, below it whole.
+ */
+export function useGlitchDown(out: MotionValue<number>) {
+  const clipPath = useTransform(out, (v) => glitchAt(v, true));
   return { clipPath };
 }
 
