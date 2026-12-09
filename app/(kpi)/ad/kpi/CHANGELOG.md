@@ -19,7 +19,7 @@ Asked by Marcos, 9 Dec: "Once all the seals have been check by the checkpoint gu
 
 - When the live check crosses off the card's last seal, it waits 1.4 s so the strike-through can be seen. Then the camera folds back into its key, the phone buzzes twice, and the key turns #ADD010. The grey check gives way to Adelante's mark (the colocho), filled white, which pops in on a spring.
 - The pass needs every seal on the card read and checked. A seal still unread keeps the card from passing until it is retaken.
-- The pass stays on the card between visits. The key still opens the camera for another look. ([#PR](PRLINK))
+- The pass stays on the card between visits. The key still opens the camera for another look. ([#485](https://github.com/onexmac/ad/pull/485))
 
 ## 0.4.1 · 2026-12-09 08:45
 
@@ -34,7 +34,7 @@ Asked by Marcos, 9 Dec: "When it doesn't detect a seal have the ui show which on
 - The live check uses the same amber hold for seals it sees but can't read.
 - In the photo, unread seals are outlined amber with "¿Es un sello?".
 - Cards saved before this cut the seal's picture from their photo the first time they show.
-- In the artifact, where the reader can't load, the row still shows the seal's picture, but there is no retake key. ([#PR](PRLINK))
+- In the artifact, where the reader can't load, the row still shows the seal's picture, but there is no retake key. ([#485](https://github.com/onexmac/ad/pull/485))
 
 ## 0.3.8 · 2026-12-09 08:30
 
