@@ -40,7 +40,7 @@ import { GRAIN, grainTile } from "./grain";
 // a book's inside comes in (`inside`)
 // `fresh`: eva01 keeps nothing on the device, and every visit opens as a new reader's would (Marcos, 8 Dec: "eva01
 // should not have cache memory, always open as default view")
-export type HunnyData = { shelf: ShelfBook[]; base: string; fonts?: string; keep?: boolean; version?: string; changelog?: string; logUrl?: string; paceUrl?: string; bench?: boolean; start?: string; replay?: boolean; slow?: boolean; fresh?: boolean; /** a lab shows the gold reload key from the start, to be seen */ newer?: boolean; place?: Record<string, { u: string; i: number }>; packs?: Record<string, [string, number, number]> };
+export type HunnyData = { shelf: ShelfBook[]; base: string; fonts?: string; keep?: boolean; version?: string; changelog?: string; logUrl?: string; paceUrl?: string; bench?: boolean; start?: string; replay?: boolean; slow?: boolean; fresh?: boolean; /** a lab shows the gold reload key from the start, to be seen */ newer?: boolean; /** and the start's veil, as a returning reader sees it */ veil?: boolean; place?: Record<string, { u: string; i: number }>; packs?: Record<string, [string, number, number]> };
 
 type FaceId = "news" | "garamond" | "literata" | "inter";
 type ThemeId = "paper" | "hunny" | "wood" | "night";
@@ -363,6 +363,13 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       // a private window
     }
   }
+  // a reader who has been here before starts behind the veil (below): Sanders in gold on the felt
+  let cached = !!data.veil;
+  try {
+    cached ||= !data.fresh && !!localStorage.getItem(KEY);
+  } catch {
+    // a private window
+  }
   const store = loadStore(!!data.fresh);
   if (data.packs) usePacks(data.packs); // an artifact's drawings come packed (pictures.ts, "packed")
   // a lab's own start (eva01, eva02): a book with no place yet, or one still at its front, lies open where the thing
@@ -496,6 +503,73 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
 
   const frame = h("div", "hb-frame");
   root.appendChild(frame);
+
+  // ---------- the veil ----------
+  // Hunny starting, or a new Hunny coming in: the screen goes to the shelf's felt with Sanders in gold on it and a line
+  // under him filling as it loads; it lifts, Sanders and his line first, the felt a moment after (Marcos, 9 Dec: "fade
+  // sanders a bit sooner than the felp cover"; "as well as starup screen when there's a state cached").
+  const VEIL = "hunny:veil";
+  function veil(full: boolean) {
+    const v = h("div", "hb-veil");
+    v.dataset.foil = "gold";
+    v.innerHTML = `<span class="hb-veil-s"><span class="ink" data-src="${addr("hunny/cover")}"></span></span><i class="hb-veil-bar"><i></i></i>`;
+    if (full) v.classList.add("on", "full");
+    frame.appendChild(v);
+    drawInks(v);
+    return v;
+  }
+  const unveil = (v: HTMLElement) => {
+    v.classList.add("off");
+    window.setTimeout(() => v.remove(), 1100);
+  };
+  {
+    let back = false;
+    try {
+      back = !!sessionStorage.getItem(VEIL);
+      sessionStorage.removeItem(VEIL);
+    } catch {
+      // no session storage in this frame
+    }
+    if (back || cached) {
+      const v = veil(true);
+      const bar = v.querySelector<HTMLElement>(".hb-veil-bar i")!;
+      // a new version already loaded its line full; a start fills it as the shelf comes in
+      if (!back) {
+        bar.style.width = "8%";
+        requestAnimationFrame(() => requestAnimationFrame(() => (bar.style.width = "64%")));
+      }
+      // it lifts on a shelf already whole: the books in view in their own cloth and done arriving, so there is no
+      // arrival to see. If that takes too long, it lifts anyway, and the books arrive as they always do (Marcos,
+      // 9 Dec: "We try to avoid doing the magical reveal if we can get the images before that")
+      const t0 = performance.now();
+      const MIN = back ? 500 : 900;
+      const TOO_LONG = 3500;
+      let fonts = false;
+      void (document.fonts?.ready ?? Promise.resolve()).then(
+        () => (fonts = true),
+        () => (fonts = true),
+      );
+      const whole = () => {
+        const fr = lib.getBoundingClientRect();
+        let seen = 0;
+        for (const card of lib.querySelectorAll<HTMLElement>(".lib-card")) {
+          const r = card.getBoundingClientRect();
+          if (!r.height || r.bottom < fr.top || r.top > fr.bottom) continue;
+          seen++;
+          if (card.classList.contains("plain") || card.classList.contains("due") || card.classList.contains("struck")) return false;
+        }
+        return seen > 0;
+      };
+      const watch = window.setInterval(() => {
+        const t = performance.now() - t0;
+        if (t < MIN || (!(fonts && whole()) && t < TOO_LONG)) return;
+        clearInterval(watch);
+        bar.style.width = "100%";
+        window.setTimeout(() => unveil(v), 420);
+      }, 120);
+      cleanups.push(() => clearInterval(watch));
+    }
+  }
   const lib = h("div", "hb-screen hb-lib");
   const shade = h("div", "hb-shade");
   const read = h("div", "hb-screen hb-read");
@@ -1091,9 +1165,35 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     k.type = "button";
     k.setAttribute("aria-label", t().update);
     k.onclick = () => {
+      if (k.classList.contains("roll")) return;
       haptic.select();
-      // what it kept on the device goes first: the new Hunny fetches its own
-      void wipeDevice().then(() => location.reload());
+      // the key rolls, the veil comes over the shelf and its line fills as the new Hunny is fetched
+      k.classList.add("roll");
+      const v = veil(false);
+      const bar = v.querySelector<HTMLElement>(".hb-veil-bar i")!;
+      requestAnimationFrame(() => requestAnimationFrame(() => v.classList.add("on")));
+      const to = (p: number) => void (bar.style.width = `${p}%`);
+      const t0 = performance.now();
+      void (async () => {
+        to(10);
+        // what it kept on the device goes first: the new Hunny fetches its own
+        await wipeDevice();
+        to(35);
+        try {
+          await fetch(location.href, { cache: "reload" });
+        } catch {}
+        to(72);
+        try {
+          if (data.logUrl) await fetch(data.logUrl, { cache: "reload" });
+        } catch {}
+        to(100);
+        // the line is seen to fill, however fast the network was
+        await new Promise((r) => setTimeout(r, Math.max(500, 1500 - (performance.now() - t0))));
+        try {
+          sessionStorage.setItem(VEIL, "1");
+        } catch {}
+        location.reload();
+      })();
     };
     return k;
   }
