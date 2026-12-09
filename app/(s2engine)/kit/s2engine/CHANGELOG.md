@@ -29,6 +29,12 @@ None yet.
 
 Open: none.
 
+## 0.3.8 · 2026-12-09 17:18
+
+**Claude:** Gate 07 now forgives last week, a little.
+
+- Gate 07 TOLD reads as the pick now works: this week's topics (and last week's last day) stay closed until something new happens or a new fact comes; last week's get a soft reset, back as an update when the story is newer and moved, two new words included. Pages and near-same titles stay told both weeks. `rules.mjs` and `index.mjs` take their new line counts, the title block reads UPDATR 3.2.8, and the read-only copy follows. Shipped with Updatr 3.2.8.
+
 ## 0.3.7 · 2026-12-09 17:08
 
 **Claude:** Gate 07 got reading glasses: it now spots the same story under a new headline.

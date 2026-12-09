@@ -298,7 +298,7 @@ export const seenOf = (read = []) =>
       const game = e.franchise ?? "radar";
       const all = `${e.title}\n${e.dek ?? ""}`;
       const urls = new Set([e.url, ...(e.also ?? [])].filter(Boolean).map(canonical));
-      return { title: e.title, url: e.url ? canonical(e.url) : "", urls, game, subject: subjectOf(e.title, game), says: saysOf(all), facts: factsOf(all), words: words(joined(all)) };
+      return { title: e.title, url: e.url ? canonical(e.url) : "", urls, date: e.date ?? e.added ?? null, game, subject: subjectOf(e.title, game), says: saysOf(all), facts: factsOf(all), words: words(joined(all)) };
     });
 
 /** Whether a story is on a seen story's topic. */
@@ -317,14 +317,14 @@ export function sameTopic(story, seen) {
  * reader saw, revealed again by another outlet, is the same news); a rumour
  * never moves one.
  */
-export function movedFrom(story, seen, { strict = false } = {}) {
+export function movedFrom(story, seen, { strict = false, plainYear = strict } = {}) {
   const said = new Set(seen.flatMap((t) => [...t.says]));
   const knew = new Set(seen.flatMap((t) => [...t.facts]));
   const known = new Set(seen.flatMap((t) => [...t.words]));
   const says = [...story.says].filter((k) => !said.has(k) && k !== "leaked" && (k !== "announced" || said.has("leaked")));
   if (says.length) return says.join(", ");
   // Against what the issue told, this year alone is an event's name ("The Game Awards 2026"), not news.
-  const facts = [...story.facts].filter((f) => !knew.has(f) && !(strict && f === String(new Date().getUTCFullYear())));
+  const facts = [...story.facts].filter((f) => !knew.has(f) && !(plainYear && f === String(new Date().getUTCFullYear())));
   if (facts.length) return facts.join(", ");
   // Against what the issue told, new words are only another outlet's way of saying it: a new happening or a new fact moves it, nothing else.
   if (strict) return null;
@@ -343,10 +343,10 @@ export function movedFrom(story, seen, { strict = false } = {}) {
  * `have`, what the week's issue holds of each part before the run, and the
  * run's picks together.
  */
-export function pick(candidates, { rules: R, mix, topics = [], seen = [], read = [], now = Date.now(), scale = 1, limit = null, have = null, nodes = null }) {
+export function pick(candidates, { rules: R, mix, topics = [], seen = [], before = [], read = [], now = Date.now(), scale = 1, limit = null, have = null, nodes = null }) {
   // `scale`: the full edition writes more (edition.mjs); `limit`: the refresh adds as many as it rotated out, part by part.
   const room = roomOf(R, mix, { scale, limit });
-  const tally = { read: candidates.length, dropped: {}, twins: 0, told: 0, saw: 0, moved: 0 };
+  const tally = { read: candidates.length, dropped: {}, twins: 0, told: 0, back: 0, saw: 0, moved: 0 };
   const live = [];
   for (const c of candidates) {
     const v = classify(c, R, now);
@@ -386,19 +386,37 @@ export function pick(candidates, { rules: R, mix, topics = [], seen = [], read =
   // writer's and the candidates' the outlets', so a title alone misses the
   // same news told in other words: the topic catches it.
   const told = seenOf(seen).map((t) => ({ ...t, w: words(t.title) }));
+  // Last week's issue (`before`, its last day left out: index.mjs) gets a
+  // soft reset (Marcos, 9 Dec: "Weekly news get a soft reset. Or lighter
+  // block on repeats since each week else may get new information."): its
+  // pages and nearly its titles stay told, but its topics come back as an
+  // update when they moved the way the reader's do, two new words of subject
+  // included, if the story is newer than the one it follows (an outlet's old
+  // post read again is no news: ZZZ's 3.4 programme, from 16 Nov, after
+  // "3.4 is live" on 2 Dec); an older or undated one needs what this week's
+  // need, a new happening or a new fact.
+  const back = seenOf(before).map((t) => ({ ...t, w: words(t.title) }));
   // What the reader saw: its topic stays closed until it moves.
   const saw = seenOf(read);
   const fresh = kept.filter((s) => {
     const game = s.v.game ?? "radar";
     const story = { url: s.c.url, game, subject: subjectOf(s.c.title, game), says: saysOf(s.c.title), facts: factsOf(s.c.title) };
-    const dup = told.some((t) => t.urls.has(s.c.url) || jaccard(t.w, s.w) >= 0.6);
+    const dup = [...told, ...back].some((t) => t.urls.has(s.c.url) || jaccard(t.w, s.w) >= 0.6);
     const onTold = dup ? [] : told.filter((t) => sameTopic(story, t));
     const movedOn = onTold.length ? movedFrom(story, onTold, { strict: true }) : null;
-    if (dup || (onTold.length && !movedOn)) {
+    const onBack = dup || (onTold.length && !movedOn) ? [] : back.filter((t) => sameTopic(story, t));
+    const since = onBack.map((t) => t.date).filter(Boolean).sort().at(-1);
+    const day = s.c.published && Number.isFinite(Date.parse(s.c.published)) ? new Date(s.c.published).toISOString().slice(0, 10) : null;
+    const movedBack = onBack.length ? movedFrom(story, onBack, { strict: !(day && since && day > since), plainYear: true }) : null;
+    if (dup || (onTold.length && !movedOn) || (onBack.length && !movedBack)) {
       tally.told++;
       return false;
     }
     if (movedOn) s.update = { of: onTold[0].title, why: movedOn };
+    else if (movedBack) {
+      tally.back++;
+      s.update = { of: onBack[0].title, why: movedBack };
+    }
     if (!saw.length) return true;
     const on = saw.filter((t) => sameTopic(story, t));
     if (!on.length) return true;
