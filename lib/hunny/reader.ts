@@ -64,7 +64,7 @@ type High = { id: string; book: string; lang: Lang; u: string; a: { i: number; o
 /** One of the reader's own sections of the shelf. `hand`: its books lie as the reader put them; until then the one
  *  opened last lies first. The first of them is "My bookshelf"; a book in none of them is in the library. */
 type Shelf = { id: string; name?: string; books: string[]; hand?: boolean };
-type Store = { v?: number; s: Settings; pos: Record<string, Pos>; marks: Mark[]; highs: High[]; open?: string; speed?: Record<string, { w: number; ms: number }>; id?: string; seen?: { rows?: boolean }; shelves?: Shelf[]; lib?: string[]; libOf?: string; started?: boolean; startLaid?: string[]; done?: Record<string, true>; bed?: string; bedOnce?: true; view?: "grid" | "list" };
+type Store = { v?: number; s: Settings; pos: Record<string, Pos>; marks: Mark[]; highs: High[]; open?: string; speed?: Record<string, { w: number; ms: number }>; id?: string; seen?: { rows?: boolean }; shelves?: Shelf[]; lib?: string[]; libOf?: string; started?: boolean; startLaid?: string[]; laidAs?: number; done?: Record<string, true>; bed?: string; bedOnce?: true; view?: "grid" | "list" };
 /** An edition's name where things go by edition (the popular quotes): the book and its language. */
 const edKey = (b: { id: string; lang: Lang }) => `${b.id}:${b.lang}`;
 /** A language in its own name, as the language setting shows it. */
@@ -88,7 +88,7 @@ const T = {
     contents: "Contents", settings: "Settings", share: "Share a quote",
     marks: "Bookmarks", highs: "Highlights", library: "Library", size: "Size", face: "Typeface", lead: "Spacing",
     theme: "Page", map: "The Map", noMarks: "No bookmarks yet. The ribbon key keeps your place, and the ribbon shows when you come back to it.",
-    noHighs: "Nothing highlighted yet. Hold a word and drag, then choose Highlight.", end: "The End",
+    noHighs: "Nothing highlighted yet. Hold a word and drag, then choose Highlight.", update: "A new Hunny is out: load it", end: "The End",
     back: "Back to the library",
     highlight: "Highlight", quote: "Quote", copy: "Copy", remove: "Remove", copied: "Copied", marked: "Bookmarked", unmarked: "Bookmark removed",
     wide: "Wide", square: "Square", shareBtn: "Share", save: "Save", hold: "Or hold the picture to keep it.", left: "min left", end2: "Read", vol: "Book",
@@ -109,7 +109,7 @@ const T = {
     contents: "Índice", settings: "Ajustes", share: "Compartir una cita",
     marks: "Marcadores", highs: "Subrayados", library: "Biblioteca", size: "Tamaño", face: "Letra", lead: "Interlineado",
     theme: "Página", map: "El Mapa", noMarks: "Todavía no hay marcadores. La tecla de la cinta guarda tu lugar, y la cinta aparece cuando volvés a él.",
-    noHighs: "Todavía no hay nada subrayado. Mantené el dedo en una palabra y arrastrá, después elegí Subrayar.", end: "Fin",
+    noHighs: "Todavía no hay nada subrayado. Mantené el dedo en una palabra y arrastrá, después elegí Subrayar.", update: "Hay un Hunny nuevo: cargalo", end: "Fin",
     back: "Volver a la biblioteca",
     highlight: "Subrayar", quote: "Citar", copy: "Copiar", remove: "Quitar", copied: "Copiado", marked: "Marcado", unmarked: "Marcador quitado",
     wide: "Ancha", square: "Cuadrada", shareBtn: "Compartir", save: "Guardar", hold: "O mantené el dedo en la imagen para guardarla.", left: "min", end2: "Leído", vol: "Libro",
@@ -148,6 +148,8 @@ const ICON = {
   // the way back to the shelf: a small cottage with a round door (Marcos, 3 Dec: "Cute home icon here")
   home: `<svg width="22" height="22" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2.4 8.6L9 2.6l6.6 6"/><path d="M4.4 7.4v8.1h9.2V7.4"/><path d="M7.6 15.5v-3.1a1.4 1.4 0 0 1 2.8 0v3.1"/><path d="M12.7 5.8V3.5"/></svg>`,
   x: `<svg width="12" height="12" viewBox="0 0 12 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"><path d="M2 2l8 8M10 2l-8 8"/></svg>`,
+  // a newer Hunny is out: a turn of an arrow, in gold (Marcos, 8 Dec: "a golden reload icon next to the list icon")
+  reload: `<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.6 9.6a5.7 5.7 0 1 1-1.7-4.6"/><path d="M13.6 2.2v3.4h-3.4"/></svg>`,
   hi: `<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 13h10" stroke-linecap="square"/><path d="M5 10.5l1.2-3.6L11 2.1l2.4 2.4-4.8 4.8z" stroke-linejoin="miter"/></svg>`,
   qt: `<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M2 12.5V9.2C2 6.1 3.4 4.2 6.3 3.5l.5 1.2C5.2 5.3 4.5 6.4 4.5 8H7v4.5zm7 0V9.2c0-3.1 1.4-5 4.3-5.7l.5 1.2c-1.6.6-2.3 1.7-2.3 3.3H14v4.5z"/></svg>`,
   cp: `<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="5.5" y="5.5" width="8" height="8"/><path d="M10.5 3.5v-1h-8v8h1" stroke-linecap="square"/></svg>`,
@@ -538,6 +540,25 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   // A book given `start` later is laid there once too, for a reader whose shelf was laid before it (Peter and Wendy;
   // Marcos, 6 Dec: "Move Peter Pan to the bookshelf"): `startLaid` keeps which have been, and a reader from before
   // it had the two that started then.
+  // The shelf as a new reader finds it, laid once more for every reader when it changes (LAID): the first book that
+  // starts on the shelf at the bedside, the rest of them on My bookshelf, every other book in the library. Places in
+  // the books, and shelves the reader named, are kept (Marcos, 8 Dec, of eva01's fresh shelf: "What you see on
+  // eva01. Push that to magi0s").
+  const LAID = 2;
+  if (store.started && (store.laidAs ?? 1) < LAID) {
+    const starts = data.shelf.filter((b) => b.start).map((b) => b.id);
+    store.bed = starts[0];
+    store.bedOnce = true;
+    const mine = shelves()[0];
+    mine.books = starts.slice(1);
+    for (const sh of shelves().slice(1)) sh.books = sh.books.filter((x) => !starts.includes(x));
+    delete store.lib;
+    delete store.libOf;
+    store.startLaid = starts;
+    store.laidAs = LAID;
+    save();
+  }
+  store.laidAs = LAID;
   {
     const laid = new Set(store.startLaid ?? (store.started ? ["hunny", "pooh"] : []));
     const fresh = data.shelf.filter((b) => b.start && !laid.has(b.id)).map((b) => b.id);
@@ -1043,6 +1064,42 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   // lines title autor, progress and number of printed pages"). The key at the top right shows the view a tap gives:
   // three lines over the covers, four squares over the list, its four marks the same four moving between the two.
   const listView = () => store.view === "list";
+  // A newer Hunny on the site (a new book, a new feature: every one is a version in the changelog): the shelf's top
+  // shows a gold key beside the view key, and a tap loads it (Marcos, 8 Dec: "new versions have an golden reload
+  // icon next to the list icon on the top if there's an update, that goes both for new books and features"). Asked
+  // of the changelog as the site now serves it, when the shelf opens, when the app comes back to the front, and
+  // every ten minutes. An artifact has no `logUrl`, and asks nothing.
+  let newer = false;
+  function reloadKey() {
+    const k = h("button", "lib-reload", ICON.reload);
+    k.type = "button";
+    k.setAttribute("aria-label", t().update);
+    k.onclick = () => {
+      haptic.select();
+      location.reload();
+    };
+    return k;
+  }
+  async function askNewer() {
+    if (newer || !data.logUrl || !data.version || document.visibilityState !== "visible") return;
+    try {
+      const text = await (await fetch(data.logUrl, { cache: "no-store" })).text();
+      const v = /^## (\d+\.\d+\.\d+)/m.exec(text)?.[1];
+      if (!v || v === data.version.split(" ")[0]) return;
+      newer = true;
+      lib.querySelector(".lib-keys")?.prepend(reloadKey());
+    } catch {}
+  }
+  if (data.logUrl) {
+    window.setTimeout(askNewer, 4000);
+    const onSeen = () => void askNewer();
+    document.addEventListener("visibilitychange", onSeen);
+    const asking = window.setInterval(askNewer, 600000);
+    cleanups.push(() => {
+      document.removeEventListener("visibilitychange", onSeen);
+      clearInterval(asking);
+    });
+  }
   function viewKey() {
     const k = h("button", "lib-view", "<i></i><i></i><i></i><i></i>");
     k.type = "button";
@@ -1090,7 +1147,9 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     lib.classList.toggle("list", listView());
     const inner = h("div", "lib-in");
     const top = h("div", "lib-top");
-    top.append(h("span", "lib-mark", "Hunny"), viewKey());
+    const keys = h("div", "lib-keys");
+    keys.append(...(newer ? [reloadKey()] : []), viewKey());
+    top.append(h("span", "lib-mark", "Hunny"), keys);
     inner.appendChild(top);
     // the book being read, alone and larger, over the rest (`bed`)
     const b0 = bed();

@@ -19,6 +19,7 @@ The second and third numbers are single digits and roll over like an odometer (1
 
 ## Bugs Marcos reported
 
+- **2.9.2** A phone keeps the Hunny it has open, and nothing told it a new one was out: the new book was live and his app still showed the shelf before it. Every new version says so on the shelf now; never assume a push reaches a phone by itself.
 - **2.8.9** A foil on a pale cloth is lit as a pigment, not a metal: bronze lit as metal threw a pale patch across Cuentos cortos' drawing. Look at a new binding in depth, turned, before shipping.
 - **0.1.3** The Book of Hunny is by M. Navarro. Sallie (S. S.) is its narrator and lives inside the book; never sign the book, a card or a quote with her name.
 
@@ -45,6 +46,22 @@ The second and third numbers are single digits and roll over like an odometer (1
 Open: from Marcos's notes on Bees of 5 Dec, still to be drawn: Mica smaller on the first-age map, and the bridge scene (not in the book yet) with Lena watching from the water. Whether the first-age map's lake should be made smaller too, as the later one was, waits for Marcos, and so does whether 1.9.5's bees should be bigger. Twelve waits for Marcos's pick of the band of bears. The sixteen books of 2.4.0 went out with the choices their sessions had made, and Marcos's answers are still to come: in batch 1, the voice of the two samples, whether Panchita's later tales stay (all seven, four, or none), and Peter and Wendy's 1911 wording (as printed, with a note, or softened); in batch 2, The War of the Buttons' slurs (softened or exact), Becky's accent in A Little Princess, "Tuanis", Anne's miles or km, and Mis montañas' 1914 or modern spelling. Five of batch 1's books are in English only so far, and two in Spanish only. On the maps the jagulars' place is named, not drawn. Not tried on an iPhone yet: the shelf of eighteen books, the three shelf fixes of the last push (1.9.3's canvas put back after an arrival, 1.9.7's covers coming back from a book, 1.9.8's turned book held up), the sections and moving books between them, the page turn, the chapter card, the sideways slide, the box that pushes the words aside, the cloth ribbon, its hollow pull and its lean with the phone, the shelf's footer, where the selection's card sits against the phone's own menu, and the copy on a kept row's long press. Also not tried on an iPhone: the bedside and its library books fetched on tap, the list view, the fade-in at a hard start, the felt, the overlapped arrival, and the salmon cloth with its brick foil.
 
 The Book of Hunny's text is copied here from `onexmac/magi` (`books_of_hunny/hunny.md` and `miel.md`), with Marcos's yes (3 Dec). `magi` stays the source: when the book changes there, copy it again, leaving out the author's working note.
+
+## 2.9.2 · 2026-12-08 20:22
+
+**Claude:** When a new Hunny is out, a small gold arrow turns up at the top of the shelf. Tap it and the new one loads. It's the closest we'll get to a paperboy.
+
+- **Bug fix.** Marcos, 8 Dec: "My grandpa book didn't show on the magi0s hunny apps."
+  - Cause: the site had 2.8.9 with the book, but his app still had the page it had loaded before, and nothing told it a newer one was out.
+  - Don't: count on a push reaching a phone by itself. A new version, a book or a feature, now says so.
+- Beside the view key at the top of the shelf, a gold reload key comes in when the changelog the site serves names a newer version than the one open; a tap loads it. Hunny asks when the shelf opens, when the app comes back to the front, and every ten minutes. Not in the labs.
+
+## 2.9.0 · 2026-12-08 20:22
+
+**Claude:** Every reader's shelf is laid out fresh, once, the way a new reader finds it. Your place in every book stays exactly where you left it.
+
+- Marcos, 8 Dec, of eva01's fresh shelf: "What you see on eva01. Push that to magi0s."
+- Once, for every reader: The Book of Hunny at the bedside, Winnie-the-Pooh and Short Stories for My Friends on My bookshelf, every other book in the library. Places in the books, highlights, marks and shelves the reader named are kept.
 
 ## 2.8.9 · 2026-12-08 20:15
 
