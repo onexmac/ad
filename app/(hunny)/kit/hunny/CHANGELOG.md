@@ -19,6 +19,11 @@ The second and third numbers are single digits and roll over like an odometer (1
 
 ## Bugs Marcos reported
 
+- **3.0.2** Several events can start the same ask at once (the app coming back fires three): one ask at a time, and never a second key.
+- **2.9.5** A cover is never struck again without its drawing in hand: Cuentos cortos' collage blinked out as the book closed.
+- **2.9.4** The turning copy draws a page's pictures from Hunny's own copy, never the page's image: 2.9.3 didn't, and the collage still vanished.
+- **2.9.3** The turning page is a painted copy: anything a page shows that the copy doesn't paint vanishes in the turn (the collage did). Turn every new kind of page once before shipping.
+- **2.9.2** A phone keeps the Hunny it has open, and nothing told it a new one was out: the new book was live and his app still showed the shelf before it. Every new version says so on the shelf now; never assume a push reaches a phone by itself.
 - **2.8.9** A foil on a pale cloth is lit as a pigment, not a metal: bronze lit as metal threw a pale patch across Cuentos cortos' drawing. Look at a new binding in depth, turned, before shipping.
 - **0.1.3** The Book of Hunny is by M. Navarro. Sallie (S. S.) is its narrator and lives inside the book; never sign the book, a card or a quote with her name.
 
@@ -45,6 +50,128 @@ The second and third numbers are single digits and roll over like an odometer (1
 Open: from Marcos's notes on Bees of 5 Dec, still to be drawn: Mica smaller on the first-age map, and the bridge scene (not in the book yet) with Lena watching from the water. Whether the first-age map's lake should be made smaller too, as the later one was, waits for Marcos, and so does whether 1.9.5's bees should be bigger. Twelve waits for Marcos's pick of the band of bears. The sixteen books of 2.4.0 went out with the choices their sessions had made, and Marcos's answers are still to come: in batch 1, the voice of the two samples, whether Panchita's later tales stay (all seven, four, or none), and Peter and Wendy's 1911 wording (as printed, with a note, or softened); in batch 2, The War of the Buttons' slurs (softened or exact), Becky's accent in A Little Princess, "Tuanis", Anne's miles or km, and Mis montañas' 1914 or modern spelling. Five of batch 1's books are in English only so far, and two in Spanish only. On the maps the jagulars' place is named, not drawn. Not tried on an iPhone yet: the shelf of eighteen books, the three shelf fixes of the last push (1.9.3's canvas put back after an arrival, 1.9.7's covers coming back from a book, 1.9.8's turned book held up), the sections and moving books between them, the page turn, the chapter card, the sideways slide, the box that pushes the words aside, the cloth ribbon, its hollow pull and its lean with the phone, the shelf's footer, where the selection's card sits against the phone's own menu, and the copy on a kept row's long press. Also not tried on an iPhone: the bedside and its library books fetched on tap, the list view, the fade-in at a hard start, the felt, the overlapped arrival, and the salmon cloth with its brick foil.
 
 The Book of Hunny's text is copied here from `onexmac/magi` (`books_of_hunny/hunny.md` and `miel.md`), with Marcos's yes (3 Dec). `magi` stays the source: when the book changes there, copy it again, leaving out the author's working note.
+
+## 3.0.7 · 2026-12-08 22:31
+
+**Claude:** Mole, Rat and Toad have changed into their Sunday best: dark blue cloth, gold letters. Toad insisted on the gold.
+
+- Marcos, 9 Dec: "Wind in the willows, dark blue cover, golden letters."
+- The Wind in the Willows is now bound in navy with gold foil (it was teal with cream), the same cloth and foil as Good Wives.
+
+## 3.0.6 · 2026-12-08 22:12
+
+**Claude:** Coming back to Hunny, you're greeted by Sanders on the felt while the shelf gets ready behind him. The books are simply there when he leaves.
+
+- Marcos, 9 Dec: "Let's use it as well as starup screen when there's a state cached (like our other apps)", and "We try to avoid doing the magical reveal if we can get the images before that. If it's going to take too long, then we pop the ui, and do the magical reveal of the coverrs".
+- A reader who has been here before starts behind the veil. It lifts once the books in view are in their own cloth and done arriving; past 3.5 s it lifts anyway and the books arrive as always.
+
+## 3.0.5 · 2026-12-08 22:12
+
+**Claude:** Tap the gold key and the shelf sinks into its felt: Sanders in gold, a thin line filling under him as the new Hunny comes down. He stays put through the reload and bows out first.
+
+- Marcos, 9 Dec: "let's roll the icon as the screen fades into the felp background with a golden sanders and the line progress bar of the books below him as the new version loads then fade sanders a bit sooner than the felp cover", then "why sanders fade into black and goes back on?", then "Dude, push it to magi0s".
+- The key rolls; the veil comes over the shelf, its line filling as the stored drawings are cleared and the new version fetched. Before the reload the veil is kept as it stands (Sanders already in gold as a picture), and the new page lays it on its first frame (veil0.ts), so he never leaves the screen. It lifts Sanders and his line first, the felt a moment after.
+
+## 3.0.3 · 2026-12-08 22:05
+
+**Claude:** Grandpa's collage trades its bronze for old gold, at full strength now, still sunk into the ivory cloth.
+
+- Marcos, 9 Dec: "Can we try the collage on th book cover in golden?", then, of the darker golds on eva05: "The middle one. Hasshin", then "More golden, less dark", and of those: "2. Hasshin".
+- A new foil, old gold (#D2A84E), for Cuentos cortos para mis amigos; the collage comes finished at full strength (made here, struck once as it comes), the words still in black. In depth it is lit as a pigment, as a pale cloth's foil is (the metal threw a bright patch over the corner, as bronze did in 2.8.9).
+
+## 3.0.2 · 2026-12-08 20:57
+
+**Claude:** One gold key, not two. They were both eager to tell you the news.
+
+- **Bug fix.** Marcos, 9 Dec: "There are two reload buttons."
+  - Cause: 3.0.0 made Hunny ask for a new version on visibilitychange, pageshow and focus, which fire together when the app comes back; each answer arrived before the others had marked the news as heard, and each put up its own key.
+  - Don't: let an ask that can be started from several places run twice at once, or add a key without checking whether it is already there.
+- One ask at a time, and the key goes up only where there isn't one.
+
+## 3.0.1 · 2026-12-08 20:54
+
+**Claude:** Through the Looking-Glass steps out of its slate into magenta, lettered in cream like its older sister.
+
+- Marcos, 9 Dec: "Through the looking glass could it be magenta the book cover and whate letters like the Alice book."
+- A new cloth, magenta (#A0205F), for Through the Looking-Glass, with the cream foil Alice's Adventures in Wonderland wears; its accent in the reader follows.
+
+## 3.0.0 · 2026-12-08 20:42
+
+**Claude:** The odometer rolls over to 3.0.0 for a small one: Hunny now also looks for a new version whenever it comes back to the front, however it gets there.
+
+- **Bug report.** Marcos, 9 Dec: "vercel is not detecting new updates. There should be a golden reload icon here, whe app detects it"
+  - Cause: the site does detect it (tested against magi0s with a newer changelog faked: the gold key came in). But a Hunny opened before 2.9.2 has no check in it at all, and has to be closed and opened once by hand; and an app on the home screen coming back from the background doesn't always say so the one way Hunny listened for.
+  - Don't: rely on one event for "the app is back"; and don't expect the key in a lab (an artifact has no site to ask).
+- Hunny asks for a newer version when the page is shown again and when it gets focus, as well as when it becomes visible, when the shelf opens and every ten minutes.
+
+## 2.9.9 · 2026-12-08 20:39
+
+**Claude:** The Book of Hunny's author and year are now dark chocolate on the honey. The title keeps its silver and the spotlight.
+
+- Marcos, 9 Dec: "How would it look if the name and date of release in my hunny book was dark chocolate? Title stay the same and exeryhting else on the cover", then Hasshin.
+- A cover can give its author and year a foil of their own (`cover.by`); the Book of Hunny's is dark chocolate (#3A2216), struck as a pigment, everything else in silver as before.
+
+## 2.9.8 · 2026-12-08 20:35
+
+**Claude:** Books you haven't opened stop announcing their volume numbers. The line under them waits quietly for your progress.
+
+- Marcos, 9 Dec: "book shouldn't have numbers Book V, Book II, put nothing if there hasn't been any progress (leave the room for the progress)."
+- Under a book not begun, the line where progress goes is empty, its room kept; it fills once you start reading.
+
+## 2.9.7 · 2026-12-08 20:34
+
+**Claude:** Next time magi0s opens Hunny, it starts from a clean slate, then only remembers what you do after that.
+
+- On the site's next load, Hunny clears what it kept on the phone (the drawings it stored and your place in each book) once, and opens as eva01 does. The gold reload key also clears the stored drawings before it loads the new version.
+
+## 2.9.6 · 2026-12-08 20:34
+
+**Claude:** Short Stories for My Friends gets its gem: the little diamond on a rule, in the title's black, the way the other covers wear it.
+
+- Marcos, 9 Dec: "the other books have like a small gem below the title and better spacing, cn you match the text on my granpa's book."
+- The cover's gem under the title, struck in the words' black; the title is a little higher, and the author sits further below the gem.
+
+## 2.9.5 · 2026-12-08 20:34
+
+**Claude:** The collage now comes to the cover finished, drawn here at its final strength, and Hunny lays it down as is.
+
+- **Bug fix.** Marcos, 9 Dec: "You broke the cover now when the book closes the collage in the cover glitches, it only happens in this book."
+  - Cause: when the book goes back to the shelf its cover is stamped again, and if the collage had already been let go from memory the stamp came out without it, then came back.
+  - Don't: re-strike a cover without its drawing in hand. A book keeps the stamp it has until the drawing is back.
+- Marcos, 9 Dec: "Draw it here, and feed the finished illustration into Hunny, don't run anything to change it in app." The cover's collage is made here with its foil already at half (the fade it had at 0.5), and struck once as it comes (`art.baked`).
+
+## 2.9.4 · 2026-12-08 20:34
+
+**Claude:** Second try at keeping the collage on the page you turn, and this time it holds.
+
+- **Bug fix.** Marcos, 9 Dec: "the collage inside the book still dissapears when flipping a page."
+  - Cause: 2.9.3 drew the collage from the page's own picture, and where the files come from elsewhere (the artifact) that picture spoils the copy, which then can't be turned. It is drawn now from the copy Hunny already holds, as it is, and is in hand before the first turn.
+  - Don't: draw a page's picture into the turning copy from the page itself; always from Hunny's own copy (pictures.ts).
+
+## 2.9.3 · 2026-12-08 20:24
+
+**Claude:** The page you turn now carries its pictures with it. The collage used to stay home while its page went over the top.
+
+- **Bug fix.** Marcos, 8 Dec: "the page curl is dissapearing the illustration when is a full page collage illustration."
+  - Cause: the turning page is a painted copy of the page (snap.ts), and the copy drew the words and the inked drawings but not a plain picture, so the frontispiece's collage vanished as soon as the page lifted.
+  - Don't: add anything to a page that the turning copy doesn't paint; whatever a page shows, turn it once before shipping.
+- The turning copy now paints a page's pictures as they stand, under the words.
+
+## 2.9.2 · 2026-12-08 20:22
+
+**Claude:** When a new Hunny is out, a small gold arrow turns up at the top of the shelf. Tap it and the new one loads. It's the closest we'll get to a paperboy.
+
+- **Bug fix.** Marcos, 8 Dec: "My grandpa book didn't show on the magi0s hunny apps."
+  - Cause: the site had 2.8.9 with the book, but his app still had the page it had loaded before, and nothing told it a newer one was out.
+  - Don't: count on a push reaching a phone by itself. A new version, a book or a feature, now says so.
+- Beside the view key at the top of the shelf, a gold reload key comes in when the changelog the site serves names a newer version than the one open; a tap loads it. Hunny asks when the shelf opens, when the app comes back to the front, and every ten minutes. Not in the labs.
+
+## 2.9.0 · 2026-12-08 20:22
+
+**Claude:** Every reader's shelf is laid out fresh, once, the way a new reader finds it. Your place in every book stays exactly where you left it.
+
+- Marcos, 8 Dec, of eva01's fresh shelf: "What you see on eva01. Push that to magi0s."
+- Once, for every reader: The Book of Hunny at the bedside, Winnie-the-Pooh and Short Stories for My Friends on My bookshelf, every other book in the library. Places in the books, highlights, marks and shelves the reader named are kept.
 
 ## 2.8.9 · 2026-12-08 20:15
 

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./hunny.css";
+import { VEIL0 } from "@/lib/hunny/veil0";
 
 export const metadata: Metadata = {
   title: "Hunny",
@@ -26,7 +27,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link rel="stylesheet" href={FONTS} />
       </head>
-      <body>{children}</body>
+      <body>
+        {/* the veil's first frame across a reload (lib/hunny/veil0.ts) */}
+        <script dangerouslySetInnerHTML={{ __html: VEIL0 }} />
+        {children}
+      </body>
     </html>
   );
 }

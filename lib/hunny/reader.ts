@@ -24,7 +24,7 @@ import { paintPage, picturesReady, preloadPictures, warmPictures } from "./snap"
 import { covers } from "./cover";
 import type { Flight, Shelf3D } from "./book3d";
 import { BASE_MS, Faces, planOf, shown as sheetShown, type Master, type Plan } from "./sheets";
-import { ahead, hold, inHand, keepOnDevice, onlyDecoded, onlyOnDevice, text, usePacks } from "./pictures";
+import { ahead, hold, inHand, keepOnDevice, onlyDecoded, onlyOnDevice, picture, text, usePacks, wipeDevice } from "./pictures";
 import { GRAIN, grainTile } from "./grain";
 
 /** `shelf`: the catalogue, the books' list and where each edition's two parts are fetched from (parts.ts); the page
@@ -40,7 +40,7 @@ import { GRAIN, grainTile } from "./grain";
 // a book's inside comes in (`inside`)
 // `fresh`: eva01 keeps nothing on the device, and every visit opens as a new reader's would (Marcos, 8 Dec: "eva01
 // should not have cache memory, always open as default view")
-export type HunnyData = { shelf: ShelfBook[]; base: string; fonts?: string; keep?: boolean; version?: string; changelog?: string; logUrl?: string; paceUrl?: string; bench?: boolean; start?: string; replay?: boolean; slow?: boolean; fresh?: boolean; place?: Record<string, { u: string; i: number }>; packs?: Record<string, [string, number, number]> };
+export type HunnyData = { shelf: ShelfBook[]; base: string; fonts?: string; keep?: boolean; version?: string; changelog?: string; logUrl?: string; paceUrl?: string; bench?: boolean; start?: string; replay?: boolean; slow?: boolean; fresh?: boolean; /** a lab shows the gold reload key from the start, to be seen */ newer?: boolean; /** and the start's veil, as a returning reader sees it */ veil?: boolean; place?: Record<string, { u: string; i: number }>; packs?: Record<string, [string, number, number]> };
 
 type FaceId = "news" | "garamond" | "literata" | "inter";
 type ThemeId = "paper" | "hunny" | "wood" | "night";
@@ -64,7 +64,7 @@ type High = { id: string; book: string; lang: Lang; u: string; a: { i: number; o
 /** One of the reader's own sections of the shelf. `hand`: its books lie as the reader put them; until then the one
  *  opened last lies first. The first of them is "My bookshelf"; a book in none of them is in the library. */
 type Shelf = { id: string; name?: string; books: string[]; hand?: boolean };
-type Store = { v?: number; s: Settings; pos: Record<string, Pos>; marks: Mark[]; highs: High[]; open?: string; speed?: Record<string, { w: number; ms: number }>; id?: string; seen?: { rows?: boolean }; shelves?: Shelf[]; lib?: string[]; libOf?: string; started?: boolean; startLaid?: string[]; done?: Record<string, true>; bed?: string; bedOnce?: true; view?: "grid" | "list" };
+type Store = { v?: number; s: Settings; pos: Record<string, Pos>; marks: Mark[]; highs: High[]; open?: string; speed?: Record<string, { w: number; ms: number }>; id?: string; seen?: { rows?: boolean }; shelves?: Shelf[]; lib?: string[]; libOf?: string; started?: boolean; startLaid?: string[]; laidAs?: number; done?: Record<string, true>; bed?: string; bedOnce?: true; view?: "grid" | "list" };
 /** An edition's name where things go by edition (the popular quotes): the book and its language. */
 const edKey = (b: { id: string; lang: Lang }) => `${b.id}:${b.lang}`;
 /** A language in its own name, as the language setting shows it. */
@@ -88,10 +88,10 @@ const T = {
     contents: "Contents", settings: "Settings", share: "Share a quote",
     marks: "Bookmarks", highs: "Highlights", library: "Library", size: "Size", face: "Typeface", lead: "Spacing",
     theme: "Page", map: "The Map", noMarks: "No bookmarks yet. The ribbon key keeps your place, and the ribbon shows when you come back to it.",
-    noHighs: "Nothing highlighted yet. Hold a word and drag, then choose Highlight.", end: "The End",
+    noHighs: "Nothing highlighted yet. Hold a word and drag, then choose Highlight.", update: "A new Hunny is out: load it", end: "The End",
     back: "Back to the library",
     highlight: "Highlight", quote: "Quote", copy: "Copy", remove: "Remove", copied: "Copied", marked: "Bookmarked", unmarked: "Bookmark removed",
-    wide: "Wide", square: "Square", shareBtn: "Share", save: "Save", hold: "Or hold the picture to keep it.", left: "min left", end2: "Read", vol: "Book",
+    wide: "Wide", square: "Square", shareBtn: "Share", save: "Save", hold: "Or hold the picture to keep it.", left: "min left", end2: "Read",
     themes: { paper: "Paper", hunny: "Hunny", wood: "Wood", night: "Night" }, pagesN: (n: number) => `${n} pages`, toList: "Show the books as a list", toGrid: "Show the books' covers",
     pages: "Chapter", start: "Start", lay: "Bound after it", tapMap: "Pinch or double-tap to look closer",
     langs: { en: "English", es: "Spanish" }, markKey: "Bookmark", popHigh: "Popular highlight",
@@ -109,10 +109,10 @@ const T = {
     contents: "Índice", settings: "Ajustes", share: "Compartir una cita",
     marks: "Marcadores", highs: "Subrayados", library: "Biblioteca", size: "Tamaño", face: "Letra", lead: "Interlineado",
     theme: "Página", map: "El Mapa", noMarks: "Todavía no hay marcadores. La tecla de la cinta guarda tu lugar, y la cinta aparece cuando volvés a él.",
-    noHighs: "Todavía no hay nada subrayado. Mantené el dedo en una palabra y arrastrá, después elegí Subrayar.", end: "Fin",
+    noHighs: "Todavía no hay nada subrayado. Mantené el dedo en una palabra y arrastrá, después elegí Subrayar.", update: "Hay un Hunny nuevo: cargalo", end: "Fin",
     back: "Volver a la biblioteca",
     highlight: "Subrayar", quote: "Citar", copy: "Copiar", remove: "Quitar", copied: "Copiado", marked: "Marcado", unmarked: "Marcador quitado",
-    wide: "Ancha", square: "Cuadrada", shareBtn: "Compartir", save: "Guardar", hold: "O mantené el dedo en la imagen para guardarla.", left: "min", end2: "Leído", vol: "Libro",
+    wide: "Ancha", square: "Cuadrada", shareBtn: "Compartir", save: "Guardar", hold: "O mantené el dedo en la imagen para guardarla.", left: "min", end2: "Leído",
     themes: { paper: "Papel", hunny: "Hunny", wood: "Bosque", night: "Noche" }, pagesN: (n: number) => `${n} páginas`, toList: "Ver los libros en lista", toGrid: "Ver las portadas de los libros",
     pages: "Capítulo", start: "Inicio", lay: "Encuadernado después", tapMap: "Pellizcá o tocá dos veces para acercarte",
     langs: { en: "Inglés", es: "Español" }, markKey: "Marcador", popHigh: "Subrayado popular",
@@ -148,6 +148,8 @@ const ICON = {
   // the way back to the shelf: a small cottage with a round door (Marcos, 3 Dec: "Cute home icon here")
   home: `<svg width="22" height="22" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2.4 8.6L9 2.6l6.6 6"/><path d="M4.4 7.4v8.1h9.2V7.4"/><path d="M7.6 15.5v-3.1a1.4 1.4 0 0 1 2.8 0v3.1"/><path d="M12.7 5.8V3.5"/></svg>`,
   x: `<svg width="12" height="12" viewBox="0 0 12 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"><path d="M2 2l8 8M10 2l-8 8"/></svg>`,
+  // a newer Hunny is out: a turn of an arrow, in gold (Marcos, 8 Dec: "a golden reload icon next to the list icon")
+  reload: `<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.6 9.6a5.7 5.7 0 1 1-1.7-4.6"/><path d="M13.6 2.2v3.4h-3.4"/></svg>`,
   hi: `<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 13h10" stroke-linecap="square"/><path d="M5 10.5l1.2-3.6L11 2.1l2.4 2.4-4.8 4.8z" stroke-linejoin="miter"/></svg>`,
   qt: `<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M2 12.5V9.2C2 6.1 3.4 4.2 6.3 3.5l.5 1.2C5.2 5.3 4.5 6.4 4.5 8H7v4.5zm7 0V9.2c0-3.1 1.4-5 4.3-5.7l.5 1.2c-1.6.6-2.3 1.7-2.3 3.3H14v4.5z"/></svg>`,
   cp: `<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="5.5" y="5.5" width="8" height="8"/><path d="M10.5 3.5v-1h-8v8h1" stroke-linecap="square"/></svg>`,
@@ -345,7 +347,29 @@ function switcher(on: boolean, label: string, change: (on: boolean) => void, cls
 
 // ---------- the reader ----------
 
+/** Bumped, the site's Hunny starts clean once on its next load: its store and what it keeps on the device go (Marcos,
+ *  9 Dec: "clean up the cache of the magi0s instances on reload"). Not in an artifact (no `logUrl`). */
+const WIPE = "1";
+
 export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
+  if (data.logUrl && !data.fresh) {
+    try {
+      if (localStorage.getItem(`${KEY}:wiped`) !== WIPE) {
+        localStorage.removeItem(KEY);
+        localStorage.setItem(`${KEY}:wiped`, WIPE);
+        void wipeDevice();
+      }
+    } catch {
+      // a private window
+    }
+  }
+  // a reader who has been here before starts behind the veil (below): Sanders in gold on the felt
+  let cached = !!data.veil;
+  try {
+    cached ||= !data.fresh && !!localStorage.getItem(KEY);
+  } catch {
+    // a private window
+  }
   const store = loadStore(!!data.fresh);
   if (data.packs) usePacks(data.packs); // an artifact's drawings come packed (pictures.ts, "packed")
   // a lab's own start (eva01, eva02): a book with no place yet, or one still at its front, lies open where the thing
@@ -479,6 +503,129 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
 
   const frame = h("div", "hb-frame");
   root.appendChild(frame);
+
+  // ---------- the veil ----------
+  // Hunny starting, or a new Hunny coming in: the screen goes to the shelf's felt with Sanders in gold on it and a line
+  // under him filling as it loads; it lifts, Sanders and his line first, the felt a moment after (Marcos, 9 Dec: "fade
+  // sanders a bit sooner than the felp cover"; "as well as starup screen when there's a state cached").
+  const VEIL = "hunny:veil";
+  /** `s`: Sanders already in gold, as a picture (one brought across a reload, below), shown as it is */
+  function veil(full: boolean, s?: string) {
+    const v = h("div", "hb-veil");
+    v.dataset.foil = "gold";
+    const sanders = s ? `<img class="hb-veil-img" alt="" src="${s}">` : `<span class="ink" data-src="${addr("hunny/cover")}"></span>`;
+    v.innerHTML = `<span class="hb-veil-s">${sanders}</span><i class="hb-veil-bar"><i></i></i>`;
+    if (full) v.classList.add("on", "full");
+    frame.appendChild(v);
+    drawInks(v);
+    return v;
+  }
+  const unveil = (v: HTMLElement) => {
+    v.classList.add("off");
+    window.setTimeout(() => v.remove(), 1100);
+  };
+  /** The veil as it is, to be laid again on the reloaded page's first frame (veil0.ts): where its frame, Sanders and
+   *  his line are, and Sanders in gold as a finished picture, made here from the drawing in hand. */
+  async function carry(v: HTMLElement) {
+    const at = (el: Element) => {
+      const r = el.getBoundingClientRect();
+      return [r.left, r.top, r.width, r.height].map((x) => Math.round(x * 10) / 10);
+    };
+    const sp = v.querySelector(".hb-veil-s")!;
+    const st = getComputedStyle(v);
+    const out = { f: at(v), r: st.borderRadius || "0", bg: st.backgroundColor, k: at(sp), b: at(v.querySelector(".hb-veil-bar")!), gold: st.getPropertyValue("--foil").trim(), s: "" };
+    try {
+      const im = await Promise.race([picture(addr("hunny/cover")), new Promise<null>((r) => setTimeout(() => r(null), 800))]);
+      if (im) {
+        const k = 2;
+        const [, , w, hh] = out.k;
+        const c = document.createElement("canvas");
+        c.width = Math.round(w * k);
+        c.height = Math.round(hh * k);
+        const x = c.getContext("2d")!;
+        const sc = Math.min(c.width / im.naturalWidth, c.height / im.naturalHeight);
+        x.drawImage(im, (c.width - im.naturalWidth * sc) / 2, (c.height - im.naturalHeight * sc) / 2, im.naturalWidth * sc, im.naturalHeight * sc);
+        // the gold as the stylesheet lays it on him (hunny.css, .hb-veil-s .ink: 160deg, hi, foil 45%, lo 70%, hi)
+        const a = (160 * Math.PI) / 180;
+        const dx = Math.sin(a);
+        const dy = -Math.cos(a);
+        const L = Math.abs(c.width * dx) + Math.abs(c.height * dy);
+        const g = x.createLinearGradient(c.width / 2 - (dx * L) / 2, c.height / 2 - (dy * L) / 2, c.width / 2 + (dx * L) / 2, c.height / 2 + (dy * L) / 2);
+        const hi = st.getPropertyValue("--foil-hi").trim();
+        g.addColorStop(0, hi);
+        g.addColorStop(0.45, out.gold);
+        g.addColorStop(0.7, st.getPropertyValue("--foil-lo").trim());
+        g.addColorStop(1, hi);
+        x.globalCompositeOperation = "source-in";
+        x.fillStyle = g;
+        x.fillRect(0, 0, c.width, c.height);
+        out.s = c.toDataURL("image/png");
+      }
+    } catch {
+      // without him, the frame and the line still carry over
+    }
+    try {
+      sessionStorage.setItem(VEIL, JSON.stringify(out));
+    } catch {
+      try {
+        sessionStorage.setItem(VEIL, JSON.stringify({ ...out, s: "" }));
+      } catch {}
+    }
+  }
+  {
+    let back = false;
+    let s: string | undefined;
+    try {
+      const raw = sessionStorage.getItem(VEIL);
+      back = !!raw;
+      if (raw) s = (JSON.parse(raw) as { s?: string }).s || undefined;
+      sessionStorage.removeItem(VEIL);
+    } catch {
+      // no session storage in this frame
+    }
+    if (back || cached) {
+      const v = veil(true, s);
+      // the first frame's veil (veil0.ts) gives way once this one is painted over it
+      requestAnimationFrame(() => requestAnimationFrame(() => document.getElementById("hb-veil0")?.remove()));
+      const bar = v.querySelector<HTMLElement>(".hb-veil-bar i")!;
+      // a new version already loaded its line full; a start fills it as the shelf comes in
+      if (back) bar.style.width = "100%";
+      else {
+        bar.style.width = "8%";
+        requestAnimationFrame(() => requestAnimationFrame(() => (bar.style.width = "64%")));
+      }
+      // it lifts on a shelf already whole: the books in view in their own cloth and done arriving, so there is no
+      // arrival to see. If that takes too long, it lifts anyway, and the books arrive as they always do (Marcos,
+      // 9 Dec: "We try to avoid doing the magical reveal if we can get the images before that")
+      const t0 = performance.now();
+      const MIN = back ? 500 : 900;
+      const TOO_LONG = 3500;
+      let fonts = false;
+      void (document.fonts?.ready ?? Promise.resolve()).then(
+        () => (fonts = true),
+        () => (fonts = true),
+      );
+      const whole = () => {
+        const fr = lib.getBoundingClientRect();
+        let seen = 0;
+        for (const card of lib.querySelectorAll<HTMLElement>(".lib-card")) {
+          const r = card.getBoundingClientRect();
+          if (!r.height || r.bottom < fr.top || r.top > fr.bottom) continue;
+          seen++;
+          if (card.classList.contains("plain") || card.classList.contains("due") || card.classList.contains("struck")) return false;
+        }
+        return seen > 0;
+      };
+      const watch = window.setInterval(() => {
+        const t = performance.now() - t0;
+        if (t < MIN || (!(fonts && whole()) && t < TOO_LONG)) return;
+        clearInterval(watch);
+        bar.style.width = "100%";
+        window.setTimeout(() => unveil(v), 420);
+      }, 120);
+      cleanups.push(() => clearInterval(watch));
+    }
+  }
   const lib = h("div", "hb-screen hb-lib");
   const shade = h("div", "hb-shade");
   const read = h("div", "hb-screen hb-read");
@@ -538,6 +685,25 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   // A book given `start` later is laid there once too, for a reader whose shelf was laid before it (Peter and Wendy;
   // Marcos, 6 Dec: "Move Peter Pan to the bookshelf"): `startLaid` keeps which have been, and a reader from before
   // it had the two that started then.
+  // The shelf as a new reader finds it, laid once more for every reader when it changes (LAID): the first book that
+  // starts on the shelf at the bedside, the rest of them on My bookshelf, every other book in the library. Places in
+  // the books, and shelves the reader named, are kept (Marcos, 8 Dec, of eva01's fresh shelf: "What you see on
+  // eva01. Push that to magi0s").
+  const LAID = 2;
+  if (store.started && (store.laidAs ?? 1) < LAID) {
+    const starts = data.shelf.filter((b) => b.start).map((b) => b.id);
+    store.bed = starts[0];
+    store.bedOnce = true;
+    const mine = shelves()[0];
+    mine.books = starts.slice(1);
+    for (const sh of shelves().slice(1)) sh.books = sh.books.filter((x) => !starts.includes(x));
+    delete store.lib;
+    delete store.libOf;
+    store.startLaid = starts;
+    store.laidAs = LAID;
+    save();
+  }
+  store.laidAs = LAID;
   {
     const laid = new Set(store.startLaid ?? (store.started ? ["hunny", "pooh"] : []));
     const fresh = data.shelf.filter((b) => b.start && !laid.has(b.id)).map((b) => b.id);
@@ -621,7 +787,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     // its binding: the cloth and the foil it names, whose colours are the stylesheet's (hunny.css, "the binder's cloths")
     card.dataset.cloth = b.cover.cloth;
     card.dataset.foil = b.cover.foil;
-    if (b.cover.words) card.dataset.words = b.cover.words;
+    if (b.cover.words || b.cover.by) card.dataset.words = b.cover.words ?? b.cover.by;
     else delete card.dataset.words;
     card.removeAttribute("aria-busy");
     card.removeAttribute("aria-label");
@@ -632,19 +798,20 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     // its text: The Book of Hunny's is Sanders walking with Mica, from their sheet (Marcos, 3 Dec: "sanders not
     // Winnie", then "Use this one")
     const art = b.cover.art;
-    const vol = `${t().vol} ${roman(ids.indexOf(id) + 1)}`;
     // the title is in the edition's own language. No button: the book is what is tapped (Marcos, 4 Dec: "on main
     // remove the continue button")
     card.querySelector<HTMLElement>(".bk")!.lang = b.lang;
     // words in a foil of their own wear it on the page too (cover.ts strikes them in it)
     const wf = b.cover.words ? ` data-foil="${b.cover.words}"` : "";
+    // the author and year alone in a foil of their own (book.ts, `Cover.by`)
+    const bf = b.cover.words || b.cover.by ? ` data-foil="${b.cover.words ?? b.cover.by}"` : "";
     const plate = card.querySelector<HTMLElement>(".bk-plate")!;
     plate.classList.toggle("fill", !!art?.fill);
     plate.innerHTML = `
-        <div class="lib-art"${art?.size && !art.fill ? ` style="height:${art.size}cqi"` : ""}>${art ? `<span class="ink" data-src="${addr(art.src)}"${art.fade ? ` data-fade="${art.fade}"` : ""} style="aspect-ratio:${art.w}/${art.h}"></span>` : ""}</div>
+        <div class="lib-art"${art?.size && !art.fill ? ` style="height:${art.size}cqi"` : ""}>${art ? `<span class="ink" data-src="${addr(art.src)}"${art.fade ? ` data-fade="${art.fade}"` : ""}${art.baked ? " data-baked" : ""} style="aspect-ratio:${art.w}/${art.h}"></span>` : ""}</div>
         <h2 class="lib-title"${wf}>${b.title}</h2>
-        ${b.subtitle ? `<i class="lib-orn"></i><p class="lib-sub"${wf}>${b.subtitle}</p>` : ""}
-        <div class="lib-by"${wf}><span>${b.cover.author ?? b.author}</span><span>${b.cover.year ?? b.year}</span></div>`;
+        ${b.subtitle ? `<i class="lib-orn"${wf}></i><p class="lib-sub"${wf}>${b.subtitle}</p>` : art?.fill ? `<i class="lib-orn"${wf}></i>` : ""}
+        <div class="lib-by"${bf}><span>${b.cover.author ?? b.author}</span><span>${b.cover.year ?? b.year}</span></div>`;
     // under the book its name, in its edition's language, and then your place in it (Marcos, 5 Dec: "Name of the book
     // has to be below the book then progress")
     const name = card.querySelector<HTMLElement>(".lib-book")!;
@@ -656,7 +823,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     // in the list, beside the book: its author under its name, and how far in, with how many printed pages it has
     card.querySelector(".lib-auth")!.textContent = b.cover.author ?? b.author;
     const pp = `<span class="lib-pp">${t().pagesN(Math.max(1, Math.ceil(b.units.reduce((n, x) => n + (x.words || 0), 0) / WPP)))}</span>`;
-    card.querySelector(".lib-where")!.innerHTML = (done ? `<b>100%</b> <span class="lib-ch">${t().end2}</span>` : u ? `<b>${Math.round((ui / b.units.length) * 100)}%</b> <span class="lib-ch">${u.kicker || u.title}</span>` : `<span class="lib-ch">${vol}</span>`) + pp;
+    card.querySelector(".lib-where")!.innerHTML = (done ? `<b>100%</b> <span class="lib-ch">${t().end2}</span>` : u ? `<b>${Math.round((ui / b.units.length) * 100)}%</b> <span class="lib-ch">${u.kicker || u.title}</span>` : `<span class="lib-ch">&nbsp;</span>`) + pp; // nothing read yet: no number, the room kept (Marcos, 9 Dec)
     card.querySelector<HTMLElement>(".lib-prog i")!.style.width = `${done ? 100 : u ? ((ui + 0.5) / b.units.length) * 100 : 0}%`;
     drawInks(card);
   }
@@ -1043,6 +1210,80 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   // lines title autor, progress and number of printed pages"). The key at the top right shows the view a tap gives:
   // three lines over the covers, four squares over the list, its four marks the same four moving between the two.
   const listView = () => store.view === "list";
+  // A newer Hunny on the site (a new book, a new feature: every one is a version in the changelog): the shelf's top
+  // shows a gold key beside the view key, and a tap loads it (Marcos, 8 Dec: "new versions have an golden reload
+  // icon next to the list icon on the top if there's an update, that goes both for new books and features"). Asked
+  // of the changelog as the site now serves it, when the shelf opens, when the app comes back to the front, and
+  // every ten minutes. An artifact has no `logUrl`, and asks nothing.
+  let newer = !!data.newer;
+  function reloadKey() {
+    const k = h("button", "lib-reload", ICON.reload);
+    k.type = "button";
+    k.setAttribute("aria-label", t().update);
+    k.onclick = () => {
+      if (k.classList.contains("roll")) return;
+      haptic.select();
+      // the key rolls, the veil comes over the shelf and its line fills as the new Hunny is fetched
+      k.classList.add("roll");
+      const v = veil(false);
+      const bar = v.querySelector<HTMLElement>(".hb-veil-bar i")!;
+      requestAnimationFrame(() => requestAnimationFrame(() => v.classList.add("on")));
+      const to = (p: number) => void (bar.style.width = `${p}%`);
+      const t0 = performance.now();
+      void (async () => {
+        to(10);
+        // what it kept on the device goes first: the new Hunny fetches its own
+        await wipeDevice();
+        to(35);
+        try {
+          await fetch(location.href, { cache: "reload" });
+        } catch {}
+        to(72);
+        try {
+          if (data.logUrl) await fetch(data.logUrl, { cache: "reload" });
+        } catch {}
+        to(100);
+        // the line is seen to fill, however fast the network was
+        await new Promise((r) => setTimeout(r, Math.max(500, 1500 - (performance.now() - t0))));
+        await carry(v);
+        location.reload();
+      })();
+    };
+    return k;
+  }
+  // one ask at a time: coming back fires visibilitychange, pageshow and focus together, and each answer put up its
+  // own key (Marcos, 9 Dec: "There are two reload buttons")
+  let asking = false;
+  async function askNewer() {
+    if (newer || asking || !data.logUrl || !data.version || document.visibilityState !== "visible") return;
+    asking = true;
+    try {
+      const text = await (await fetch(data.logUrl, { cache: "no-store" })).text();
+      const v = /^## (\d+\.\d+\.\d+)/m.exec(text)?.[1];
+      if (!v || v === data.version.split(" ")[0]) return;
+      newer = true;
+      const keys = lib.querySelector(".lib-keys");
+      if (keys && !keys.querySelector(".lib-reload")) keys.prepend(reloadKey());
+    } catch {
+    } finally {
+      asking = false;
+    }
+  }
+  if (data.logUrl) {
+    window.setTimeout(askNewer, 4000);
+    // an app on the home screen coming back can skip one of these (WebKit), so all three ask
+    const onSeen = () => void askNewer();
+    document.addEventListener("visibilitychange", onSeen);
+    window.addEventListener("pageshow", onSeen);
+    window.addEventListener("focus", onSeen);
+    const every = window.setInterval(askNewer, 600000);
+    cleanups.push(() => {
+      document.removeEventListener("visibilitychange", onSeen);
+      window.removeEventListener("pageshow", onSeen);
+      window.removeEventListener("focus", onSeen);
+      clearInterval(every);
+    });
+  }
   function viewKey() {
     const k = h("button", "lib-view", "<i></i><i></i><i></i><i></i>");
     k.type = "button";
@@ -1090,7 +1331,9 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     lib.classList.toggle("list", listView());
     const inner = h("div", "lib-in");
     const top = h("div", "lib-top");
-    top.append(h("span", "lib-mark", "Hunny"), viewKey());
+    const keys = h("div", "lib-keys");
+    keys.append(...(newer ? [reloadKey()] : []), viewKey());
+    top.append(h("span", "lib-mark", "Hunny"), keys);
     inner.appendChild(top);
     // the book being read, alone and larger, over the rest (`bed`)
     const b0 = bed();
@@ -1209,7 +1452,6 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       },
     }),
   );
-  const roman = (n: number) => ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"][n] ?? `${n}`;
 
   // ---------- reader structure ----------
   const scroller = h("div", "hb-scroll");
@@ -2067,7 +2309,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     leaf("half", `<div class="lf-half">${b.title}</div>`);
     // the frontispiece: a page to itself, facing the title page, the drawing in the colour its file is in
     const fr = b.cover.frontis;
-    if (fr) leaf("fr", `<img class="lf-fr" alt="" src="${addr(fr.src)}" width="${fr.w}" height="${fr.h}" style="--fr-w:${fr.w};--fr-h:${fr.h}">`);
+    if (fr) leaf("fr", `<img class="lf-fr" alt="" src="${addr(fr.src)}" data-src="${addr(fr.src)}" width="${fr.w}" height="${fr.h}" style="--fr-w:${fr.w};--fr-h:${fr.h}">`);
     leaf(
       "tp",
       `<div><h1 class="pg-title lf-title">${b.title}</h1><p class="lf-sub">${b.subtitle}</p><p class="lf-by"><small>${tb().by}</small>${b.author}</p></div>

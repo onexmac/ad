@@ -23,6 +23,7 @@ import fs from "node:fs";
 import path from "node:path";
 import * as esbuild from "esbuild";
 import { loadPopular, loadShelf, shelfParts } from "../../../lib/hunny/load.ts";
+import { VEIL0 } from "../../../lib/hunny/veil0.ts";
 
 const root = process.cwd();
 const out = process.argv[2] || "out-hunny";
@@ -125,13 +126,13 @@ const version = /^## (\d+\.\d+\.\d+) ·/m.exec(changelog)?.[1] ?? "";
 // the lab says it is the lab, beside the version, so it is never taken for the site
 // and its bench tools are on (the turntable: book3d.ts)
 const labName = { eva01: "eva01", bookish: "Bookish", eva02: "eva02" }[lab];
-const payload = JSON.stringify({ shelf, base: "img/", packs, fonts: "fonts/", version: version && `${version} · ${labName}`, changelog, bench: lab !== "eva02", ...(bookish ? { start: "hunny" } : {}), ...(lab === "eva02" ? { replay: true } : lab === "eva01" ? { replay: true, slow: true, fresh: true } : {}), ...(bookish ? {} : { place: { hunny: { u: "c9", i: 3 } } }) }).replace(/</g, "\\u003c");
+const payload = JSON.stringify({ shelf, base: "img/", packs, fonts: "fonts/", version: version && `${version} · ${labName}`, changelog, bench: lab !== "eva02", ...(bookish ? { start: "hunny" } : {}), ...(lab === "eva02" ? { replay: true } : lab === "eva01" ? { replay: true, slow: true, fresh: true, newer: true, veil: true } : {}), ...(bookish ? {} : { place: { hunny: { u: "c9", i: 3 } } }) }).replace(/</g, "\\u003c");
 const html = `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000"><title>${bookish ? "Bookish" : lab === "eva02" ? "Hunny eva02" : "Hunny"}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="${fonts}">
-<style>${css}</style></head><body><div id="hunny"></div>
+<style>${css}</style></head><body><script>${VEIL0}</script><div id="hunny"></div>
 <script>window.HUNNY=${payload};</script>
 <script>${js}</script>
 </body></html>`;

@@ -42,3 +42,6 @@ next-env.d.ts
 
 # histok: hojas temporales para mirar los SVG
 /public/kit/histok/_sheet*.html
+
+# kpi: the seal reader's OCR files, copied from node_modules at build (scripts/kpi/ocr-assets.mjs)
+/public/ad/kpi/ocr/

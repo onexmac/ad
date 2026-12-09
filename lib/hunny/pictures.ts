@@ -38,12 +38,27 @@ const soon = <T, U>(p: Promise<T>, or: U, ms = 1500) =>
     );
   });
 
+let wiped: Promise<void> | null = null;
+/** Clear what Hunny keeps on the device (its drawings, every version of the store): a reload starts clean. */
+export function wipeDevice(): Promise<void> {
+  if (typeof caches === "undefined") return Promise.resolve();
+  device = null;
+  wiped = caches
+    .keys()
+    .then((ks) => Promise.all(ks.filter((k) => k.startsWith("hunny")).map((k) => caches.delete(k))))
+    .then(
+      () => undefined,
+      () => undefined,
+    );
+  return wiped;
+}
+
 /** Keep what is fetched on the device too. */
 export function keepOnDevice() {
   if (device) return;
   try {
     if (typeof caches === "undefined") return;
-    device = soon(caches.open(SHELF), null);
+    device = soon((wiped ?? Promise.resolve()).then(() => caches.open(SHELF)), null);
   } catch {
     // a private window, a frame without storage
   }

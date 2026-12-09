@@ -34,7 +34,7 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
   /* the shelf */
   /* the shelf lies on felt, as a pool table's (Marcos, 6 Dec: "subtle"): fine grey fibres, laid over the ground in overlay */
   --lib-felt: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='f' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .62' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 .55'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23f)'/%3E%3C/svg%3E");
-  --lib-bg: #1d2731; --lib-panel: #27333f; --lib-ink: #e4e9ee; --lib-mute: #8794a2; --lib-line: #364452; --lib-key: #33414f; --lib-wave: #51657b;
+  --lib-bg: #1d2731; --lib-panel: #27333f; --lib-ink: #e4e9ee; --lib-mute: #8794a2; --lib-line: #364452; --lib-key: #33414f; --lib-wave: #51657b; --lib-gold: #e2b04a;
   /* the page swatches in Settings */
   --sw-paper: #fbf8f1; --sw-hunny: #f4e8ca; --sw-wood: #1d3128; --sw-night: #121214;
   /* a turning page (lib/hunny/curl.ts reads these): the paper's other side, the paper where the light catches the
@@ -92,6 +92,10 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 .hb[data-cloth="tan"][data-theme="hunny"] { --accent: #7d5820; }
 .hb[data-cloth="tan"][data-theme="wood"] { --accent: #dcbb8a; }
 .hb[data-cloth="tan"][data-theme="night"] { --accent: #cfa76e; }
+.hb[data-cloth="magenta"][data-theme="paper"] { --accent: #a01f5e; }
+.hb[data-cloth="magenta"][data-theme="hunny"] { --accent: #921c56; }
+.hb[data-cloth="magenta"][data-theme="wood"] { --accent: #f08cbf; }
+.hb[data-cloth="magenta"][data-theme="night"] { --accent: #e46aa8; }
 .hb[data-cloth="salmon"][data-theme="paper"] { --accent: #b0573b; }
 .hb[data-cloth="salmon"][data-theme="hunny"] { --accent: #a24f35; }
 .hb[data-cloth="salmon"][data-theme="wood"] { --accent: #f0a990; }
@@ -197,6 +201,23 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 /* the key for the view, at the right: its mark is 18 square, its right edge on the books', and it is tapped over 44.
    It shows what a tap gives: three lines over the covers, four squares over the list; the same four marks move
    between the two on a spring (the fourth square folds into the third line) */
+.lib-keys { display: flex; align-items: center; gap: 6px; }
+.lib-reload { flex: none; width: 44px; height: 44px; margin: -13px 0; padding: 0; border: 0; background: none; color: var(--lib-gold); display: grid; place-items: center; cursor: pointer; -webkit-tap-highlight-color: transparent; animation: lib-reload-in .5s cubic-bezier(.3, 1.35, .5, 1); }
+@keyframes lib-reload-in { from { opacity: 0; transform: scale(.6) rotate(-90deg); } }
+.lib-reload.roll svg { animation: lib-roll .9s cubic-bezier(.45, .05, .35, 1) infinite; }
+@keyframes lib-roll { to { transform: rotate(360deg); } }
+/* the veil (reader.ts): the felt, Sanders in gold, a line filling under him. It lifts Sanders first, the felt after */
+.hb-veil { position: absolute; inset: 0; z-index: 90; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; border-radius: inherit; background: var(--lib-felt), var(--lib-bg); background-blend-mode: overlay, normal; opacity: 0; pointer-events: none; transition: opacity .5s ease; }
+.hb-veil.on { opacity: 1; pointer-events: auto; }
+.hb-veil-s { display: block; width: min(40vw, 172px); aspect-ratio: 600 / 712; opacity: 0; transform: scale(.9); transition: opacity .5s ease .15s, transform .75s cubic-bezier(.3, 1.35, .5, 1) .15s; }
+.hb-veil.on .hb-veil-s { opacity: 1; transform: none; }
+.hb-veil-img { display: block; width: 100%; height: 100%; }
+.hb-veil-s .ink { background: linear-gradient(160deg, var(--foil-hi), var(--foil) 45%, var(--foil-lo) 70%, var(--foil-hi)); }
+.hb-veil-bar { display: block; width: min(40vw, 172px); height: 2px; border-radius: 1px; overflow: hidden; background: color-mix(in srgb, var(--foil) 22%, transparent); transition: opacity .5s ease .25s; }
+.hb-veil-bar i { display: block; width: 0; height: 100%; border-radius: 1px; background: var(--foil); transition: width .55s ease; }
+.hb-veil.full, .hb-veil.full .hb-veil-s { transition: none; }
+.hb-veil.off { opacity: 0; pointer-events: none; transition: opacity .6s ease .3s; }
+.hb-veil.off .hb-veil-s, .hb-veil.off .hb-veil-bar { opacity: 0; transform: none; transition: opacity .35s ease; }
 .lib-view { position: relative; flex: none; width: 44px; height: 44px; margin: -13px -13px -13px 0; padding: 0; border: 0; background: none; color: var(--mute); cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .lib-view i { position: absolute; left: 13px; width: 18px; height: 2.2px; border-radius: 1.1px; background: currentColor; transition: left .42s cubic-bezier(.3, 1.35, .5, 1), top .42s cubic-bezier(.3, 1.35, .5, 1), width .42s cubic-bezier(.3, 1.35, .5, 1), height .42s cubic-bezier(.3, 1.35, .5, 1), border-radius .42s ease; }
 .lib-view i:nth-child(1) { top: 15.4px; }
@@ -227,7 +248,7 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 /* a book's cloth and foil: on its card, and on its cover while that is carried open (.hb-lift). A book names them
    in its manifest (data/hunny/books/<id>/book.json, `cover`), and their colours are here and nowhere else.
    THE BINDER'S CLOTHS: linen (what a book that names none is bound in), honey, crimson, forest, navy, plum, teal,
-   slate, tan, salmon (The Little Prince's, as Reynal & Hitchcock bound it in 1943), olive (Peter and Wendy's, 1911), ivory (Cuentos cortos para mis amigos, from Marcos's mockup). Each is the cloth, its lit side and its shaded side; the reader's accent for it is above. And calf,
+   slate, tan, salmon (The Little Prince's, as Reynal & Hitchcock bound it in 1943), magenta (Through the Looking-Glass, in Alice's cream letters: Marcos, 9 Dec), olive (Peter and Wendy's, 1911), ivory (Cuentos cortos para mis amigos, from Marcos's mockup). Each is the cloth, its lit side and its shaded side; the reader's accent for it is above. And calf,
    which no book names: the plain binding a book lies in until it has arrived (below, "A BOOK ARRIVES").
    THE FOILS: cream (the plain one), gold, silver, copper, and ink, brick (the red The Little Prince was stamped in)
    and bronze and black (Cuentos cortos para mis amigos: its drawing, its words) for a pale cloth. Each is the foil, its glint and
@@ -242,6 +263,7 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 [data-cloth="slate"] { --cloth: #3f4b57; --cloth-hi: #53616f; --cloth-lo: #29323b; }
 [data-cloth="tan"] { --cloth: #b08a5a; --cloth-hi: #c6a274; --cloth-lo: #7f6039; }
 [data-cloth="salmon"] { --cloth: #d4917a; --cloth-hi: #e3a690; --cloth-lo: #a5654f; }
+[data-cloth="magenta"] { --cloth: #a0205f; --cloth-hi: #bb2f74; --cloth-lo: #6d1240; }
 [data-cloth="olive"] { --cloth: #5b6633; --cloth-hi: #707d42; --cloth-lo: #3b4320; }
 [data-cloth="ivory"] { --cloth: #f5f3d1; --cloth-hi: #fbfae6; --cloth-lo: #d6d2a9; }
 [data-cloth="calf"] { --cloth: #6b4a33; --cloth-hi: #84603f; --cloth-lo: #432c1c; }
@@ -251,6 +273,8 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 [data-foil="ink"] { --foil: #2a211a; --foil-hi: #4d4034; --foil-lo: #120d09; }
 [data-foil="black"] { --foil: #141110; --foil-hi: #2b2622; --foil-lo: #050404; }
 [data-foil="brick"] { --foil: #8a2a1e; --foil-hi: #a83c2c; --foil-lo: #5a170f; }
+[data-foil="chocolate"] { --foil: #3a2216; --foil-hi: #573626; --foil-lo: #21120a; }
+[data-foil="oldgold"] { --foil: #d2a84e; --foil-hi: #ecd48e; --foil-lo: #9a7630; }
 [data-foil="bronze"] { --foil: #a1724b; --foil-hi: #c9976c; --foil-lo: #6e4a2c; }
 /* A BOOK ARRIVES (reader.ts, "the books, in parts"; Marcos, 4 Dec: "cascade load the covers (have leather bound
    plain placeholders)"). The page comes with the list of the books and not the books. Until a book's head is in,
@@ -402,8 +426,9 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
    Marcos, 9 Dec: "the illustration bigger almost touching the frame", "Black text on top of the illustration" */
 .bk-plate.fill { padding: 0 4cqi; justify-content: flex-start; }
 .bk-plate.fill .lib-art { position: absolute; inset: 3.4cqi; height: auto; margin: 0; }
-.bk-plate.fill .lib-title { position: relative; margin: 68cqi 0 0; padding: 0 0 0 .1em; font-size: 7.4cqi; }
-.bk-plate.fill .lib-by { position: relative; margin: 0; padding: 9.5cqi 0 0 .24em; } /* (the stamping draws a by-line a line above where it is laid: cover.ts `measure`, its probe) */
+.bk-plate.fill .lib-title { position: relative; margin: 64cqi 0 0; padding: 0 0 0 .1em; font-size: 7.4cqi; }
+.bk-plate.fill .lib-orn { position: relative; margin-top: 5cqi; } /* the other covers' gem, under the title (Marcos, 9 Dec) */
+.bk-plate.fill .lib-by { position: relative; margin: 0; padding: 16cqi 0 0 .24em; } /* (the stamping draws a by-line a line above where it is laid: cover.ts `measure`, its probe) */
 /* under the book: its name, then where you are in it (Marcos, 5 Dec: "Name of the book has to be below the book then
    progress") */
 .lib-go { display: flex; flex-direction: column; gap: 10px; padding: 16px 0 0; }
