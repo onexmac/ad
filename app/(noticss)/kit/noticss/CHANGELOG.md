@@ -44,7 +44,7 @@ Asked by Marcos, 9 Dec: "If a news doesn't have a photo or cannot fetch look int
 - HD and random. Searched photos 1200 px across or wider come first, shuffled, so the same story doesn't always get the same picture. Smaller ones are the fallback.
 - Can't fetch. The pipeline already dropped an outlet's photo that didn't answer when the edition was made. Now every outlet's photo also gets a stand-in, an archive photo from the same search, different from every other photo in the edition. If the photo stops loading later, on the cover, a card, a page or the gallery, the app shows the stand-in. Only a stand-in that fails too leaves the N on grey.
 - The photos run (`--photos`, the workflow's "photos: yes") adds stand-ins to the editions already published. Without the model (no credit), it searches older storylines by their tags and lens instead of failing.
-- Tested here: an AI story got NVIDIA's headquarters, a Tesla story kept Reuters' photo with Elon's Roadster as its stand-in, a THE FINALS story got a Steam screenshot. With La Nación's photo blocked on the cover's first card, the app showed the stand-in. ([#PR](PRLINK))
+- Tested here: an AI story got NVIDIA's headquarters, a Tesla story kept Reuters' photo with Elon's Roadster as its stand-in, a THE FINALS story got a Steam screenshot. With La Nación's photo blocked on the cover's first card, the app showed the stand-in. ([#489](https://github.com/onexmac/ad/pull/489))
 
 ## 1.3.6 · 2026-12-03 10:15
 
