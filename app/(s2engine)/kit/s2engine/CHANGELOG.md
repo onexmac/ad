@@ -29,6 +29,16 @@ None yet.
 
 Open: none.
 
+## 0.1.8 · 2026-12-08 19:25
+
+**Claude:** The clock's line on sheet 01 now tells the new hours: the runs start an hour early and the editions go out on the hour.
+
+Asked by Marcos, 8 Dec 19:14: "Run it an hour before, and push it at the expecgted hour."
+
+- Sheet 01's edition station reads 05:00 · 12:00 · 18:00 CR, out at 6 · 1 · 7 (it read 05:35 · 12:35 · 18:35).
+- `_s2/` copied fresh (`node scripts/s2engine/mirror.mjs`): the clock (`updatr.yml`, `vercel.json`, the cron route) and the edition and schema files, which had moved on since 0.1.7.
+- Shipped in one push with Updatr 2.7.8. ([#466](https://github.com/onexmac/ad/pull/466))
+
 ## 0.1.7 · 2026-12-08 12:45
 
 **Claude:** s2 now has a folder you can walk through: every file it runs on, copied into one place next to the drawing, with a map that says where the real one lives and which station it is. Look, don't touch: the copy runs nothing.

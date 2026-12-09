@@ -1,9 +1,10 @@
 # Updatr editions
 
 One edition a week (Nº = ISO week), updated three times a day by
-`.github/workflows/updatr.yml` (05:35, 12:35 and 18:35 in Costa Rica: the 6 am
-edition, the 1 pm refresh and the 7 pm full edition) and committed to `main`,
-which deploys it. The portal's cron starts each run on the minute (`vercel.json`
+`.github/workflows/updatr.yml` (started at 05:00, 12:00 and 18:00 in Costa Rica,
+an hour ahead, and held until 6 am, 1 pm and 7 pm: the 6 am edition, the 1 pm
+refresh and the 7 pm full edition), then committed to `main` on the hour, which
+deploys it. The portal's cron starts each run on the minute (`vercel.json`
 → `app/(updatr)/kit/updatr/cron/[run]`, with a GitHub token in the Vercel
 project as `UPDATR_GITHUB_TOKEN`); GitHub's own schedule is only the backup,
 since it came hours late or not at all (8 Dec). A run started either way is

@@ -35,7 +35,17 @@ The bugs Marcos reported come first in the version that fixed them: his words, t
 - **2.5.9** A GitHub schedule is not a clock: what is due at a time is started by the portal's cron, and a late run finds its work done and stops.
 - **2.6.7** A new edition is news as much as a push: the app asks the site for its version and its newest edition both, never the version alone.
 
-Still open: 2.5.9's clock waits for its GitHub token in the Vercel project (`UPDATR_GITHUB_TOKEN`); until then the editions come when GitHub's schedule sends them, late or not at all.
+Still open: 2.5.9's clock waits for its GitHub token in the Vercel project (`UPDATR_GITHUB_TOKEN`); until then the editions come when GitHub's schedule sends them, late or not at all (8 Dec: the 1 pm and 7 pm runs never started).
+
+## 2.7.8 · 2026-12-08 19:25
+
+**Claude:** Editions are now made an hour early and wait in the wings until their cue: 6 am, 1 pm and 7 pm on the dot.
+
+Asked by Marcos, 8 Dec 19:14: "Run it an hour before, and push it at the expecgted hour. And yes run it manually. And chekc why isn't running."
+
+- Each run starts an hour ahead: 5:00, 12:00 and 18:00 in Costa Rica (Vercel's cron; GitHub's backup at :07). It makes the edition and builds the portal against it, then holds it and pushes it to `main` at 6:00, 13:00 and 19:00 sharp; magi0s has it a minute or two later. A run that comes late, past its hour, pushes at once; one started by hand without `due` pushes as soon as it is made.
+- Why tonight's didn't come: Vercel's cron is registered and calls on time, but the project still has no `UPDATR_GITHUB_TOKEN`, so it can't start the run, and GitHub's own schedule skipped the 1 pm and 7 pm runs again. Tonight's full edition was started by hand at 19:14 and was live at 19:17.
+- Shipped on its own. ([#466](https://github.com/onexmac/ad/pull/466))
 
 ## 2.7.7 · 2026-12-08 15:35
 

@@ -60,6 +60,7 @@ import { Brief, Edition, FRANCHISES, store, tidy } from "./schema.mjs";
 import { shareImage } from "../noticss/shots.mjs";
 import { checkVideo, parseYouTube } from "./video.mjs";
 import { CHANNELS, REVEALS, SHORTS, TRAILERS, channelShorts, channelTrailers, isReel, isShort, readUploads } from "./channels.mjs";
+import { posterVideos } from "./posters.mjs";
 import { readerTaste } from "./reader.mjs";
 import { coverName, coverNames, hasCover, makeCover, pruneCovers } from "./cover.mjs";
 import { RULES, s2Brief } from "./s2/index.mjs";
@@ -251,6 +252,9 @@ async function nextUp(fresh, old, entries) {
     image ??= prev?.image;
     const stored = { franchise: n.franchise, label: n.label, state: n.state, source: n.source };
     for (const k of ["name", "at", "window", "now", "url"]) if (n[k]) stored[k] = n[k];
+    // The other pages its date was read from, its video (posters.mjs) and the rest of its sources ride along.
+    if (n.also?.length) stored.also = n.also;
+    if (prev && prev.label === n.label && prev.video) stored.video = prev.video;
     if (image) stored.image = image;
     // The last story the game's poster was told of (s2/dates.mjs), kept through the audit's posters.
     const asked = n.asked ?? prev?.asked;
@@ -463,6 +467,8 @@ async function main() {
   }
   let reels = kept;
   let shorts = keptShorts;
+  // The channels' uploads as read: the posters look for their videos there too (posters.mjs).
+  let read = { uploads: [] };
   if (channels) {
     try {
       // The feeds now, over what the collector kept of them (s2/collect.mjs).
@@ -470,6 +476,7 @@ async function main() {
       // screen's take their places first, and the channels share the rest in
       // their turns (channelTrailers), not the newest first.
       const uploads = await readUploads({ stored: s2?.uploads ?? [] });
+      read = uploads;
       reels = await channelTrailers({ date, days, kept, stories: [...shown, ...screen], uploads, limit: Math.max(0, most.trailers - screen.length) });
       shorts = await channelShorts({ date, days, kept: keptShorts, taken: [...shown, ...screen, ...reels], uploads, limit: most.shorts, reveals: most.reveals });
     } catch (err) {
@@ -494,7 +501,10 @@ async function main() {
     const dated = await datePosters({ entries: items, official: s2.official, posters: oldPosters, fresh: clean.next, date, store: s2.store, cap: capOf(RULES) });
     posters = [...clean.next.filter((n) => !dated.some((d) => d.franchise === n.franchise)), ...dated];
   }
-  const next = refresh ? (current?.next ?? []) : await nextUp(posters, oldPosters, shot);
+  // Each poster's video: the update's own, among the uploads and the stories' videos (posters.mjs).
+  const next = refresh
+    ? (current?.next ?? [])
+    : posterVideos({ posters: await nextUp(posters, oldPosters, shot), old: oldPosters, uploads: read.uploads, entries: shot, names: Object.fromEntries(FRANCHISES.map((f) => [f.id, f.name])) });
 
   const edition = Edition.parse({
     schemaVersion: 1,
