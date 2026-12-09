@@ -25,6 +25,8 @@ const GLITCH_LEAD = 0.18;
 const GLITCH_BAND = 0.11;
 /** How far the page goes down as the calendar drops, as a share of the screen (the sheet travels all of it). */
 const COVER_DROP = 0.4;
+/** The top pull's give: a 300 px asymptote, 85% of the finger at first (the bottom's is 160 and 60%). */
+const TOP_GIVE = { max: 300, gain: 0.85 };
 import { ItemLike } from "./ItemLike";
 import { PressLike } from "./PressLike";
 import { Poster, demoNext, moreNext, orderNext } from "./NextUp";
@@ -493,6 +495,9 @@ export function MagazineScreen({
   const topPull = useEdgePull({
     edge: "top",
     enabled: free,
+    // Lighter than the bottom's (Marcos, 9 Dec: "Still too much friction"):
+    // most of the finger at first, still short of a plain scroll.
+    give: TOP_GIVE,
     onCommit: () => {
       calendarOn.current = true;
       dropFrom.current = topPull.lift.get();
@@ -557,20 +562,20 @@ export function MagazineScreen({
     if (!fetching && !calendar) return;
     return lockScroll();
   }, [fetching, calendar]);
-  // While the page goes down under the calendar, the frame mustn't snap back
-  // to the cover: it would scroll by as much as the page went down, undoing
-  // it, and the title's shrink and the mark's peek, which read the scroll,
-  // would jump with it. Off before the lock (which re-snaps), back after it.
-  useLayoutEffect(() => {
-    const f = frameRef.current;
-    if (!calendar || !f) return;
-    const was = f.style.scrollSnapType;
-    f.style.scrollSnapType = "none";
-    return () => {
-      f.style.scrollSnapType = was;
+  // While the page is off its rest (a pull at either edge, the calendar), the
+  // frame mustn't snap: it would scroll the page back toward the cover by
+  // part of what it moved, the title's shrink and the mark's peek, which read
+  // the scroll, would jump with it, and the snap back on the way home was the
+  // cover overshooting its place (Marcos, 9 Dec: "when we go back the cover
+  // jerks and overshoots itself and then goes into place"). Back on at rest.
+  useEffect(() => {
+    const set = (v: number) => {
+      const f = frameRef.current;
+      if (f) f.style.scrollSnapType = Math.abs(v) > 0.25 || calendarOn.current ? "none" : "";
     };
-  }, [calendar]);
-
+    set(pageY.get());
+    return pageY.on("change", set);
+  }, [pageY, calendar]);
   const worlds = new Set(items.filter((i) => !i.mock).map((i) => i.franchise)).size;
   const archive = filter === "all" ? issue.all : issue.all.filter((i) => i.kind === filter);
   const counts = useMemo(() => {

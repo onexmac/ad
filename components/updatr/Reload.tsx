@@ -17,7 +17,7 @@ export const COMMIT = 140;
 export const FETCH_MS = 3000;
 const ENTER_SPRING = { type: "spring" as const, stiffness: 260, damping: 32, mass: 1 };
 
-const liftOf = (raw: number) => LIFT_MAX * (1 - Math.exp((-Math.max(0, raw) * 0.6) / LIFT_MAX));
+const liftOf = (raw: number, max = LIFT_MAX, gain = 0.6) => max * (1 - Math.exp((-Math.max(0, raw) * gain) / max));
 
 /**
  * The server builds the next issue. Demo stub: it takes FETCH_MS and can be
@@ -52,13 +52,16 @@ export function useEdgePull({
   edge,
   enabled,
   onCommit,
+  give,
 }: {
   edge: "top" | "bottom";
   enabled: boolean;
   onCommit: () => void;
+  /** How freely the page follows the finger: its asymptote (px) and how much of the finger it takes at first. */
+  give?: { max: number; gain: number };
 }) {
   const raw = useMotionValue(0);
-  const lift = useTransform(raw, liftOf);
+  const lift = useTransform(raw, (r) => liftOf(r, give?.max, give?.gain));
   const [armed, setArmed] = useState(false);
   const live = useRef({ enabled, onCommit });
   useEffect(() => {
