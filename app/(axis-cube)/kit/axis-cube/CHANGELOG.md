@@ -18,7 +18,7 @@ Every push to Vercel that changes the app gets an entry here. The first push was
 | 2.5.0 | a version Marcos named: Cube OS |
 | 3.0.0 | a version Marcos named: the remix's show and How to Play |
 | 4.0.0 | a version Marcos named: Rush Mode |
-| 4.6.0 | a version Marcos named: Easy Mode |
+| 4.6.0 | a version Marcos named: Playing in Easy Mode |
 
 The second and third numbers are single digits and roll over like an odometer: 1.0.9 and a small change make 1.1.0, and 1.0.8 and a bigger one (+0.0.3) make 1.1.1. Only the first number can go past 9 (10.0.0). The versions before 1.0.0 were numbered before this was set, and go past 9; they are kept as they shipped.
 
@@ -116,6 +116,16 @@ The bugs Marcos reported come first in the version that fixed them: his words, t
 Open:
 
 - Lines over the room. Marcos, 24 Nov 00:24: "There's like a set of lines overlaying the room." Not found yet: it needs a screenshot.
+
+## 4.6.1 · 2026-12-08 18:44
+
+**Claude:** The update now goes by its full name. What's New says PLAYING IN EASY MODE, or JUGANDO EN MODO FÁCIL, which is what you're doing.
+
+Asked by Marcos, 8 Dec: "Update should say: playing in easy mode / jugando en modo fácil. Unison fix".
+
+- **Before.** 4.6.0's line in What's New was titled EASY MODE, and MODO FÁCIL in Spanish.
+- **Now.** PLAYING IN EASY MODE, and JUGANDO EN MODO FÁCIL. The rest of the line is the same, and so is the game.
+- **Tested** on the app as built for magi0s: What's New opens with the new title in English and in Spanish. No errors. ([#465](https://github.com/onexmac/ad/pull/465))
 
 ## 4.6.0 · 2026-12-08 18:30
 
