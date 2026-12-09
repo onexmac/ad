@@ -22,7 +22,7 @@ Asked by Marcos, 9 Dec: "If there aren't any seals detected the camera should cl
 - Retaking an unconfirmed seal accepts its own serial read again. Then the row is confirmed and the key goes. A different seal not on the list fills the row instead.
 - The artifact, where the reader can't load, now shows the key on unread rows too.
 - "Sin confirmar" moved from a pill beside the place down to the serial's line (red, before the serial). Beside the key, the pill was cutting "Valle Barani" to "Vall…".
-- Limit: a seal misread with confidence (both slashes and the mark found, one digit wrong) still looks clean and gets no key. The photo of Marcos's stickers read 093 as 993 that way, through the phone's own camera. ([#PR](PRLINK))
+- Limit: a seal misread with confidence (both slashes and the mark found, one digit wrong) still looks clean and gets no key. The photo of Marcos's stickers read 093 as 993 that way, through the phone's own camera. ([#492](https://github.com/onexmac/ad/pull/492))
 
 ## 0.5.0 · 2026-12-09 09:42
 
@@ -31,7 +31,7 @@ Asked by Marcos, 9 Dec: "If there aren't any seals detected the camera should cl
 Asked by Marcos, 9 Dec: "If there aren't any seals detected the camera should close. If a seal wasn't read properly, it should have a camera icon next to it so it can be retaken."
 
 - In the camera, the shutter on a frame with nothing that looks like a seal buzzes and says "No veo sellos". Then the camera shrinks back into the bar's key, and no card is made.
-- A picture from the phone's own camera (the artifact) with no seals shows "No encontré sellos" on its card for 2 s. Then the card shrinks out and the ones below close the gap. ([#PR](PRLINK))
+- A picture from the phone's own camera (the artifact) with no seals shows "No encontré sellos" on its card for 2 s. Then the card shrinks out and the ones below close the gap. ([#492](https://github.com/onexmac/ad/pull/492))
 
 ## 0.4.9 · 2026-12-09 09:15
 
