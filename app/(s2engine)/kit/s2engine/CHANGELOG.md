@@ -29,6 +29,16 @@ None yet.
 
 Open: none.
 
+## 0.2.7 · 2026-12-09 10:12
+
+**Claude:** The prop shop got an inspector. Nothing leaves without a picture that actually loads.
+
+Asked by Marcos, 9 Dec: "S2 cannot feed articles without photos onto the edition".
+
+- Sheet 03's PHOTOS (it was STAND-INS) opens with T0, where every picture of the run is fetched and checked and a broken one is mended. It closes with T6: a stand-in is checked too, and a story still without a picture is left out.
+- `photocheck.mjs` joins what's around s2, in the drawing and in the mirror. The title block reads Updatr 3.1.4.
+- Shipped with Updatr 3.1.2 and 3.1.4. ([#494](https://github.com/onexmac/ad/pull/494))
+
 ## 0.2.6 · 2026-12-09 09:32
 
 **Claude:** Two new stations: the darkroom, where photoshoots are told by their photos, and the prop shop, which lends a story a picture.
