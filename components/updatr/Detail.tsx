@@ -707,7 +707,9 @@ export function Detail({
   }, [pullY, swipeX]);
 
   // What it is and when; a story with no date says only what it is.
-  const meta = [franchise.code, kindLabel[item.kind], item.date ? dot(item.date) : null].filter(Boolean).join(" — ");
+  // A magazine's piece (scripts/updatr/s2/magz.mjs) says its magazine, not the franchise it is filed under.
+  const magz = item.franchise === "magz";
+  const meta = (magz ? [item.source, item.date ? dot(item.date) : null] : [franchise.code, kindLabel[item.kind], item.date ? dot(item.date) : null]).filter(Boolean).join(" — ");
   const status = item.status === "upcoming" ? "Upcoming" : item.status === "live" ? "Live now" : "Out";
   const source = skin ? skin.source?.url ?? null : item.url && !item.mock ? item.url : null;
 
@@ -818,13 +820,19 @@ export function Detail({
                   <p className="mt-5 text-[19px] leading-[1.35] tracking-[-0.01em]">{item.dek}</p>
                 </Cascade>
                 <Cascade i={4} className="mt-8 border-b border-rule-soft">
-                  <Row k="Franchise" v={franchise.name} />
-                  <Row k="Studio" v={franchise.studio} />
+                  {magz ? (
+                    <Row k="Magazine" v={item.source} />
+                  ) : (
+                    <>
+                      <Row k="Franchise" v={franchise.name} />
+                      <Row k="Studio" v={franchise.studio} />
+                    </>
+                  )}
                   <Row k="Type" v={kindLabel[item.kind]} />
                   <Row k="Status" v={status} />
                   {item.date ? <Row k="Published" v={`${dot(item.date)} · ${relative(item.date)}`} /> : null}
                   {item.when ? <Row k="Starts" v={`${dot(item.when)} · ${countdown(item.when)}`} accent /> : null}
-                  <Row k="Source" v={item.source} />
+                  {magz ? null : <Row k="Source" v={item.source} />}
                   {video ? <Row k="Video" v={`${video.by ?? "YouTube"}${video.by ? " · YouTube" : ""}`} /> : null}
                 </Cascade>
                 {item.body.map((para, i) => (

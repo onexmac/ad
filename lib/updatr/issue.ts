@@ -61,6 +61,13 @@ export type Issue = {
    * have a trailers section (movies and tv shows)"). Never among the games'.
    */
   screen: Item[];
+  /**
+   * The magazines' pieces (scripts/updatr/s2/magz.mjs), on the Featured pages
+   * below the wardrobe (Marcos, 8 Dec: "featured has to have more articles
+   * more like the other sections and move it below wardrobe"). Never a
+   * games story, never among them.
+   */
+  featured: Item[];
   next?: Item;
   coming: Item[];
   briefs: Item[];
@@ -92,6 +99,10 @@ export const isReel = (i: Item) => i.reel === true;
 export const isScreen = (i: Item) => i.reel === true && (i.franchise === "film" || i.franchise === "tv");
 /** Film & TV's most: two playlists of five (perWeek in data/updatr/s2.json). */
 const MAX_SCREEN = 10;
+/** One of the magazines' pieces (scripts/updatr/s2/magz.mjs), not games news. */
+export const isMagz = (i: Item) => i.franchise === "magz";
+/** Featured's most: three sheets of four plates and three, as many as the wardrobe's (the week keeps more: perWeek in data/updatr/s2.json). */
+const MAX_FEATURED = 11;
 
 /** The picture a story is shown by on the Trailers page: its video's still, else its own. */
 export const stillOf = (i: Item) => i.video?.thumb ?? i.image;
@@ -121,7 +132,9 @@ export function braid<T>(mine: T[], theirs: T[], share = SUGGESTED_SHARE): T[] {
  * `parts`, the algorithm's (lib/updatr/mix.ts). `share`: of the stories, the
  * part that is not the reader's own. `benched`: entries of the reader's own
  * the mix leaves out of the stories this time; they keep their dates on the
- * calendar, which is an index.
+ * calendar, which is an index. `magz`: the magazines' pieces, for Featured.
+ * `feature`: false for a look whose Featured pages stand where the feature
+ * did; that story then stays in the run.
  */
 export function buildIssue(
   items: Item[],
@@ -129,11 +142,11 @@ export function buildIssue(
   reserved: string[] = [],
   reels: Item[] = [],
   lead?: string,
-  parts: { share?: number; benched?: ReadonlySet<string>; full?: boolean } = {},
+  parts: { share?: number; benched?: ReadonlySet<string>; full?: boolean; magz?: Item[]; feature?: boolean } = {},
 ): Issue {
   // Each section's most, in pages of its own size: half as many pages again in the full edition.
   const most = (n: number, page = 1) => (parts.full ? Math.ceil((n / page) * FULL) * page : n);
-  const [maxBriefs, wardrobeMax, maxTrailers, maxReels, maxShorts, minTrailers, maxScreen] = [most(MAX_BRIEFS), most(WARDROBE, 4), most(MAX_TRAILERS), most(MAX_REELS, 5), most(MAX_SHORTS, 4), most(MIN_TRAILERS), most(MAX_SCREEN, 5)];
+  const [maxBriefs, wardrobeMax, maxTrailers, maxReels, maxShorts, minTrailers, maxScreen, maxFeatured] = [most(MAX_BRIEFS), most(WARDROBE, 4), most(MAX_TRAILERS), most(MAX_REELS, 5), most(MAX_SHORTS, 4), most(MIN_TRAILERS), most(MAX_SCREEN, 5), most(MAX_FEATURED)];
   // Film and TV have their own pages; the games' pages never take them.
   const films = reels.filter(isScreen);
   reels = reels.filter((r) => !isScreen(r));
@@ -228,11 +241,31 @@ export function buildIssue(
   // Feature: the other half's lead, its most important story (the newest of
   // those). With no other half: the newest collab outside the dossier, else
   // the newest story left.
-  const feature = take(
+  const feature = parts.feature === false ? undefined : take(
     [...free(other)].sort((a, b) => (b.importance ?? 1) - (a.importance ?? 1))[0] ??
       free((i) => i.kind === "collab" && leading(i))[0] ??
       free(leading)[0],
   );
+
+  // Featured: the magazines' pieces, newest first, one magazine after another
+  // so no two in a row are the same one's when it can be helped, each with a
+  // picture the issue hasn't shown.
+  const shelf = new Map<string, Item[]>();
+  for (const i of [...(parts.magz ?? [])].sort(byNewest)) {
+    const by = i.source ?? "";
+    if (!shelf.has(by)) shelf.set(by, []);
+    shelf.get(by)!.push(i);
+  }
+  const featured: Item[] = [];
+  for (let round = 0; featured.length < maxFeatured && [...shelf.values()].some((l) => l.length > round); round++) {
+    for (const i of [...shelf.values()].map((l) => l[round]).filter(Boolean).sort(byNewest)) {
+      if (featured.length >= maxFeatured) break;
+      const still = stillOf(i);
+      if (i.mock || !still || shown.has(still)) continue;
+      featured.push(i);
+      shown.add(still);
+    }
+  }
 
   // Film & TV: each by its still, newest first.
   const screen: Item[] = [];
@@ -328,6 +361,7 @@ export function buildIssue(
     reels: onlyVideo.filter((i) => !tall(i)),
     shorts: [...onlyVideo.filter(tall), ...channelShorts].slice(0, maxShorts),
     screen,
+    featured,
     next,
     coming,
     briefs,

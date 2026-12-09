@@ -42,7 +42,8 @@
  * within a monthly cap, or in the feeds' own lines past it. Once a week the
  * audit (scripts/updatr/generate.mjs, a web search) adds what feeds can't:
  * the followed games' news s2 missed, the posters, Film, Books and TV. Film
- * and TV trailers come from the studios' channels by s2's rules (s2/screen.mjs).
+ * and TV trailers come from the studios' channels by s2's rules (s2/screen.mjs);
+ * the magazines' pieces, for the Featured pages, from their feeds (s2/magz.mjs).
  *
  * Steps: the brief (s2 and the audit, or --from) → tidy → merge into the week's
  * file (same id: the story moved on, replace it; new id: add it) → the
@@ -66,6 +67,7 @@ import { coverName, coverNames, hasCover, makeCover, pruneCovers } from "./cover
 import { RULES, s2Brief } from "./s2/index.mjs";
 import { capOf, costOf, openStore } from "./s2/store.mjs";
 import { isScreen, sameFilm, screenTrailers } from "./s2/screen.mjs";
+import { isMagz, magzArticles } from "./s2/magz.mjs";
 import { datePosters } from "./s2/dates.mjs";
 import { fold, namesOf } from "../../lib/updatr/tells.mjs";
 
@@ -385,7 +387,7 @@ async function main() {
       const ids = new Set((current?.items ?? []).map((e) => e.id));
       for (const e of [...(current?.items ?? []), ...(current?.suggestions ?? [])]) {
         // The cover's story stays with the cover: one a day (below).
-        if (e.away || e.mock || isReel(e) || !seen.has(e.id) || e.id === current?.cover?.item) continue;
+        if (e.away || e.mock || isReel(e) || isMagz(e) || !seen.has(e.id) || e.id === current?.cover?.item) continue;
         rotated.set(e.id, ids.has(e.id) ? "watched" : e.random ? "random" : "sources");
       }
       const limit = { watched: 0, sources: 0, random: 0 };
@@ -428,12 +430,12 @@ async function main() {
   // Random's, from any top source on the reader's topics (lib/updatr/mix.ts);
   // and, counted apart, the channels' trailers.
   const pool = current?.suggestions ?? [];
-  const stories = mark(withPages(merge(pool.filter((e) => !isReel(e) && !e.random), withOld(clean.suggestions).map(store), most.pool).filter((e) => !itemIds.has(e.id))));
+  const stories = mark(withPages(merge(pool.filter((e) => !isReel(e) && !isMagz(e) && !e.random), withOld(clean.suggestions).map(store), most.pool).filter((e) => !itemIds.has(e.id))));
   const storyIds = new Set(stories.map((e) => e.id));
   const randoms = mark(
     withPages(
       merge(
-        pool.filter((e) => e.random),
+        pool.filter((e) => e.random && !isMagz(e)),
         withOld(clean.random).map(store),
         most.random,
       ).filter((e) => !itemIds.has(e.id) && !storyIds.has(e.id)),
@@ -463,6 +465,15 @@ async function main() {
       screen = await screenTrailers({ rules: RULES, date, days, kept: keptScreen, taste });
     } catch (err) {
       console.warn(`screen: skipped (${err instanceof Error ? err.message : err})`);
+    }
+  }
+  // The magazines' pieces (s2/magz.mjs), for the Featured pages: their own lane, never the games'.
+  let magz = pool.filter(isMagz);
+  if (channels) {
+    try {
+      magz = await magzArticles({ rules: RULES, date, days, kept: magz });
+    } catch (err) {
+      console.warn(`magz: skipped (${err instanceof Error ? err.message : err})`);
     }
   }
   let reels = kept;
@@ -514,7 +525,7 @@ async function main() {
     updatedAt: new Date().toISOString(),
     isSample: false,
     items: shot.slice(0, items.length).map(store),
-    suggestions: shot.slice(items.length).map(store),
+    suggestions: [...shot.slice(items.length), ...magz].map(store),
     next,
     ...(current?.cover ? { cover: current.cover } : {}),
     run,
@@ -545,7 +556,7 @@ async function main() {
   if (s2) await s2.store.log({ ...s2.run, audit: audited, edition: run, file, items: edition.items.length, suggestions: edition.suggestions.length }).catch(() => {});
   console.log(
     `wrote ${file} (${run}): Nº${week}, ${edition.items.length} entries (${clean.items.length} new or updated), ` +
-      `${edition.suggestions.length} suggestions (${edition.suggestions.filter(isReel).length} of them the channels' trailers, ${edition.suggestions.filter((e) => e.random).length} Random's)`,
+      `${edition.suggestions.length} suggestions (${edition.suggestions.filter(isReel).length} of them the channels' trailers, ${edition.suggestions.filter((e) => e.random).length} Random's, ${edition.suggestions.filter(isMagz).length} the magazines')`,
   );
   await writeManifest();
 }

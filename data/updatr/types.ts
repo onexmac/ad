@@ -1,4 +1,4 @@
-export type Kind = "game" | "collab" | "skin" | "character" | "movie" | "book" | "tv";
+export type Kind = "game" | "collab" | "skin" | "character" | "movie" | "book" | "tv" | "article";
 
 export type Status = "out" | "live" | "upcoming";
 
@@ -95,9 +95,10 @@ export const kindLabel: Record<Kind, string> = {
   movie: "Movies",
   book: "Books",
   tv: "TV",
+  article: "Articles",
 };
 
-export const kindOrder: Kind[] = ["game", "collab", "skin", "character", "movie", "book", "tv"];
+export const kindOrder: Kind[] = ["game", "collab", "skin", "character", "movie", "book", "tv", "article"];
 
 /**
  * What comes next for a followed game: its next season or major update, as
