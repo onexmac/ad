@@ -501,11 +501,14 @@ export function MagazineScreen({
     onCommit: () => {
       calendarOn.current = true;
       dropFrom.current = topPull.lift.get();
+      glitchFrom.current = GLITCH_LEAD;
       setCalendar(true);
     },
   });
   // Where the page was when the pull let go: it goes on down from there.
   const dropFrom = useRef(0);
+  // Where the glitch's edge was then (the pull brings it to GLITCH_LEAD).
+  const glitchFrom = useRef(GLITCH_LEAD);
   // The cover's clip glitches out in rows, top to bottom, as one motion with
   // the calendar coming down (Marcos, 9 Dec: "The cover glitch should happen
   // at the same time as we scroll down the cover into the calendar, it feels
@@ -531,9 +534,17 @@ export function MagazineScreen({
         if (!calendarOn.current) return;
         coverOut.stop();
         // The sheet's edge on the cover, which is itself going down, slower.
-        coverOut.set(glitchDownAt(e * (1 - COVER_DROP) + GLITCH_LEAD));
-        // Landed: the way back up ends where the page rests.
-        if (e > 0.999) dropFrom.current = 0;
+        // Coming in, the edge starts where the pull left it; going back, it
+        // ends with the sheet, above the cover, so the last rows are whole as
+        // the sheet leaves instead of popping in after it (Marcos, 9 Dec:
+        // "when it grows it grows buggy when you come back from calendar").
+        const landed = (1 - COVER_DROP) + GLITCH_LEAD;
+        coverOut.set(glitchDownAt(glitchFrom.current * (1 - e) + landed * e));
+        // Landed: the way back ends at rest, the page in place and the cover whole.
+        if (e > 0.999) {
+          dropFrom.current = 0;
+          glitchFrom.current = -GLITCH_BAND;
+        }
       }),
     [calShown],
   );
