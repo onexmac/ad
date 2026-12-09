@@ -1,7 +1,7 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import { parseBook, withPictures, type Book, type BookMeta, type Cover, type Dedication, type Lang, type Picture } from "./book.ts";
+import { parseBook, withPictures, type Book, type BookMeta, type Cover, type Dedication, type Lang, type Thanks, type Picture } from "./book.ts";
 import { split, type ShelfBook } from "./parts.ts";
 import { shelfPopular, type Popular, type PopularQuote } from "./popular.ts";
 
@@ -39,6 +39,8 @@ export type BookJson = {
   first?: string;
   copyright?: string;
   dedication?: Dedication;
+  thanks?: Thanks;
+  bare?: string[];
   cover: Cover;
   editions: Partial<Record<Lang, EditionJson>>;
 };
@@ -94,6 +96,8 @@ export function loadShelf(dir = BOOKS, over: Record<string, string> = {}, only?:
         cover,
         note: e.note ?? m.note,
         first: e.first ?? m.first,
+        thanks: e.thanks ?? m.thanks,
+        bare: m.bare,
         copyright: e.copyright ?? m.copyright,
         dedication: e.dedication ?? m.dedication,
       };
@@ -134,6 +138,7 @@ export function pictureStamps(books: Book[], dir = PICTURES): Record<string, str
   };
   for (const b of books) {
     stamp(b.cover.art?.src);
+    stamp(b.cover.frontis?.src);
     for (const u of b.units) for (const bl of u.blocks) if (bl.k === "img") stamp(bl.src);
   }
   return stamps;

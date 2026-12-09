@@ -31,12 +31,14 @@ export type Unit = {
  *  illustration bigger almost touching the frame"). `words`: a second foil the words are stamped in, where they are
  *  not in the cover's own (Cuentos cortos: the drawing bronze, the title black, as his mockup has it). `year`: the
  *  year stamped under the name, where it is not the edition's (Cuentos cortos: its stories' 2002, in a 2026 edition).
- *  `frontis`: a drawing that is the book's frontispiece, a page to itself in black before the title page (Marcos, 9
+ *  `frontis`: a drawing that is the book's frontispiece, a page to itself before the title page, in the colour its file is drawn in (Marcos, 9
  *  Dec: "have the collage in black as a whole page"). `art.fade`: how much foil the drawing takes (1, all), less
  *  where words lie on it, so they stay clear (Marcos, 9 Dec: "bring down a bit the bronze"). */
 export type Cover = { cloth: string; foil: string; words?: string; author?: string; year?: string; frontis?: { src: string; w: number; h: number }; art?: { src: string; w: number; h: number; size?: number; fill?: boolean; fade?: number } };
 /** A dedication page: who it is to, and its lines. */
 export type Dedication = { to: string; lines: string[] };
+/** A line of thanks, set in the front pages before the contents, and who signs it. */
+export type Thanks = { text: string; sign: string };
 /** One edition of a book: the book in one language. `order` is its place on the shelf. `publisher`, `place` and
  *  `year` are its imprint, set on its title page; `note` is a line for the imprint page (whose drawings, whose
  *  translation); `copyright`, when the book is still in it, is set there too. `first`: where a book was first
@@ -58,6 +60,10 @@ export type Book = {
   first?: string;
   copyright?: string;
   dedication?: Dedication;
+  thanks?: Thanks;
+  /** Units whose page has no heading, only their text (Cuentos cortos' preface; Marcos, 9 Dec: "don't repeat the
+   *  preface as title, just have my text there"). */
+  bare?: string[];
   units: Unit[];
 };
 /** What a book's manifest says of an edition (data/hunny/books/<id>/book.json). `title` is for a book whose
@@ -78,6 +84,8 @@ export type BookMeta = {
   first?: string;
   copyright?: string;
   dedication?: Dedication;
+  thanks?: Thanks;
+  bare?: string[];
 };
 /** The unit that is a book's front pages (half-title, title page, imprint, contents): it has no text of its own, the
  *  reader sets it from the book's title and imprint. */
@@ -138,6 +146,8 @@ export function parseBook(id: string, lang: Lang, md: string, meta: BookMeta): B
     first: meta.first,
     copyright: meta.copyright,
     dedication: meta.dedication,
+    thanks: meta.thanks,
+    bare: meta.bare,
     units: [],
   };
   const titleOf = (s: string) => meta.titles?.[s] ?? known(s);

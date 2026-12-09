@@ -121,6 +121,8 @@ for (const id of ids) {
     if (Math.max(s.w, s.h) > 2000) warn(id, `${what}: ${src}.webp is ${s.w}×${s.h} (2000 on the long side is the most the reader needs)`);
   };
   if (art) await look("cover", art.src, art.w, art.h);
+  const fr = manifestOf(id).cover?.frontis;
+  if (fr) await look("frontispiece", fr.src, fr.w, fr.h);
   for (const p of pics) {
     const what = `picture ${p.src}`;
     const u = a.units.find((x) => x.id === p.unit);

@@ -1883,6 +1883,11 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     let headPic: HTMLElement | null = null;
     if (top[used]?.k === "img") headPic = blockHtml(top[used++], false, true);
     if (headPic) page.appendChild(headPic);
+    // a unit with no heading: its text alone, under its drawing set as an ornament (book.ts, `bare`)
+    if (book!.bare?.includes(u.id)) {
+      headPic?.classList.add("orn");
+      return used;
+    }
     // a short title is the headline under its kicker; a long one ("In Which We Are Introduced to…") reads as a
     // lead-in under "Chapter One"
     const long = !!u.kicker && u.title.length > 44;
@@ -2064,7 +2069,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     const b = book!;
     const leaf = (cls: string, html: string) => page.appendChild(h("section", `leaf ${cls}`, html));
     leaf("half", `<div class="lf-half">${b.title}</div>`);
-    // the frontispiece: a page to itself, facing the title page, the drawing as it was drawn (black)
+    // the frontispiece: a page to itself, facing the title page, the drawing in the colour its file is in
     const fr = b.cover.frontis;
     if (fr) leaf("fr", `<img class="lf-fr" alt="" src="${addr(fr.src)}" width="${fr.w}" height="${fr.h}" style="--fr-w:${fr.w};--fr-h:${fr.h}">`);
     leaf(
@@ -2084,6 +2089,9 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     );
     const ded = b.dedication;
     if (ded) leaf("ded", `<div class="lf-ded"><b>${ded.to}</b>${ded.lines.map((l) => `<span>${l}</span>`).join("")}</div>`);
+    // a line of thanks, before the contents, and who signs it
+    const th = b.thanks;
+    if (th) leaf("ack", `<div class="lf-ack"><p>${th.text}</p><span>${th.sign}</span></div>`);
     const toc = leaf("toc", `<h2 class="lf-h">${tb().contents}</h2>`);
     let grp = "book";
     for (const u of b.units) {

@@ -69,6 +69,7 @@ const loose = new Set();
 const inside = new Map(); // book → its pictures, in reading order
 for (const b of books) {
   if (b.cover.art) loose.add(b.cover.art.src);
+  if (b.cover.frontis) loose.add(b.cover.frontis.src);
   if (!inside.has(b.id)) inside.set(b.id, []);
   for (const u of b.units) for (const bl of u.blocks) if (bl.k === "img") inside.get(b.id).push(bl.src);
 }
