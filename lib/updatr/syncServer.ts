@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { allow, redis } from "@/lib/kv";
-import { clean, digest, merge, type SyncState } from "./syncState";
+import { clean, digest, merge, same, type SyncState } from "./syncState";
 
 /**
  * Updatr's reader on the server (the portal's Redis, lib/kv.ts).
@@ -11,9 +11,11 @@ import { clean, digest, merge, type SyncState } from "./syncState";
  * database cannot be used to read or write a reader. No accounts, and nothing
  * here says who anyone is.
  *
- * The first reader to sync is the one the daily research follows
- * (`updatr:reader`). It is one reader's app; if someone else got there first,
- * delete that key in the database and open the app.
+ * The daily research follows one reader (`updatr:reader`): the one whose
+ * device last brought something new (an opening, a like, a follow). It was
+ * the first reader ever to sync, and the runs went on reading one that was
+ * no longer used (Marcos, 9 Dec: "Something is off cuz I saw some"). A
+ * device holding more than the followed reader takes over on its next sync.
  */
 const SPACE = (ns: string) => `updatr:sync:${ns}`;
 const READER = "updatr:reader";
@@ -38,13 +40,19 @@ const parse = (raw: unknown): SyncState => {
   }
 };
 
+/** How much a reader holds: its taste log and what it opened. */
+const weight = (s: SyncState) => Object.keys(s.taste).length + s.seen.length;
+
 export type SyncResult = { ok: true; state: SyncState; reader: boolean } | { ok: false; status: number; error: string };
 
 /** A device's state in, the reader's merged state out; `reader`: this is the one the research follows. */
 export async function sync(key: string, incoming: unknown, from: string): Promise<SyncResult> {
   if (!(await allow(`updatr:rate:${from}`, PER_MINUTE))) return { ok: false, status: 429, error: "slow down" };
   const ns = spaceOf(key);
-  const [stored] = await redis([["GET", SPACE(ns)]]);
+  const [stored, following] = await redis([
+    ["GET", SPACE(ns)],
+    ["GET", READER],
+  ]);
   if (stored == null) {
     const [count] = await redis([["INCR", SPACES]]);
     if (Number(count) > MAX_SPACES) {
@@ -52,10 +60,18 @@ export async function sync(key: string, incoming: unknown, from: string): Promis
       return { ok: false, status: 507, error: "full" };
     }
   }
-  const state = merge(parse(stored), clean(incoming));
+  const before = parse(stored);
+  const state = merge(before, clean(incoming));
+  // A device that brought something new is the one in use, and so is one that
+  // holds more than the reader followed now: the research follows it.
+  let active = !same(before, state);
+  if (!active && typeof following === "string" && following !== ns && /^[0-9a-f]{64}$/.test(following)) {
+    const [theirs] = await redis([["GET", SPACE(following)]]);
+    active = weight(parse(theirs)) < weight(state);
+  }
   const [, , reader] = await redis([
     ["SET", SPACE(ns), JSON.stringify(state), "EX", KEEP_SECONDS],
-    ["SET", READER, ns, "NX"],
+    active ? ["SET", READER, ns] : ["SET", READER, ns, "NX"],
     ["GET", READER],
   ]);
   return { ok: true, state, reader: reader === ns };

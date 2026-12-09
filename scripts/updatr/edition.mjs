@@ -16,8 +16,9 @@
  *
  *   morning  6 am (the default): the day's stories added, the trailers and
  *            Shorts, the posters; Mondays, the weekly audit on top.
- *   refresh  1 pm: only the stories the reader saw (opened, expanded or
- *            judged: the sync's digest, reader.mjs) rotate. Each is marked
+ *   refresh  1 pm: the stories the reader saw (opened, expanded or
+ *            judged: the sync's digest, reader.mjs) rotate, and at least
+ *            REFRESH_SHARE of the day's, the least important next. Each is marked
  *            `away` (out of the live issue: lib/updatr/editions.ts) and new
  *            ones take their places, no more than it rotated out of each
  *            part; nothing else moves (trailers, Shorts, posters, cover).
@@ -87,6 +88,8 @@ const POOL = 40;
 const RANDOM_POOL = 24;
 /** The day's editions (above). */
 const EDITIONS = ["morning", "refresh", "full"];
+/** The share of the day's stories a refresh rotates at least, seen or not (Marcos, 9 Dec: "Remove at least 30%"). */
+const REFRESH_SHARE = 0.3;
 /** The full edition writes this many times what a morning does. */
 const FULL = 1.5;
 
@@ -395,10 +398,24 @@ async function main() {
         if (e.away || e.mock || isReel(e) || isMagz(e) || !seen.has(e.id) || e.id === current?.cover?.item) continue;
         rotated.set(e.id, ids.has(e.id) ? "watched" : e.random ? "random" : "sources");
       }
+      const saw = rotated.size;
+      // At least a share of the day's stories rotates, seen or not (Marcos, 9 Dec:
+      // "Remove at least 30%"): after the ones the reader saw, the least
+      // important, Random's before Sources' and the watched games' last.
+      const today = [...(current?.items ?? []), ...(current?.suggestions ?? [])].filter(
+        (e) => e.added === date && !e.away && !e.mock && !isReel(e) && !isMagz(e) && e.id !== current?.cover?.item,
+      );
+      const floor = Math.ceil(REFRESH_SHARE * today.length);
+      const rank = (e) => (ids.has(e.id) ? 2 : e.random ? 0 : 1);
+      const rest = today.filter((e) => !rotated.has(e.id)).sort((a, b) => rank(a) - rank(b) || (a.importance ?? 1) - (b.importance ?? 1) || (a.date ?? "").localeCompare(b.date ?? ""));
+      for (const e of rest) {
+        if (rotated.size >= floor) break;
+        rotated.set(e.id, ids.has(e.id) ? "watched" : e.random ? "random" : "sources");
+      }
       const limit = { watched: 0, sources: 0, random: 0 };
       for (const part of rotated.values()) limit[part]++;
-      console.log(`refresh: ${rotated.size} stories the reader saw rotate out (${Object.entries(limit).map(([k, n]) => `${k} ${n}`).join(", ")})`);
-      if (!rotated.size) return console.log("refresh: nothing the reader saw is in the issue; it stays as it is");
+      console.log(`refresh: ${rotated.size} of the day's ${today.length} stories rotate out, ${saw} the reader saw (${Object.entries(limit).map(([k, n]) => `${k} ${n}`).join(", ")})`);
+      if (!rotated.size) return console.log("refresh: the issue has no stories of the day; it stays as it is");
       s2 = await s2Brief({ date, days, current, previous, taste, limit });
     } else {
       audit = flag("audit") ? await runAudit({ date, label, days, known, bare, taste }) : null;
@@ -463,7 +480,7 @@ async function main() {
   const keptScreen = pool.filter(isScreen);
   // A trailer a story already carries (this week's or last week's) is not added again.
   const shown = [...told, ...(previous?.items ?? []), ...(previous?.suggestions ?? [])];
-  // The refresh moves nothing but the stories the reader saw.
+  // The refresh moves nothing but the stories it rotates.
   const channels = !flag("no-channels") && !refresh;
   let screen = keptScreen;
   if (channels) {

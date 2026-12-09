@@ -40,8 +40,31 @@ The bugs Marcos reported come first in the version that fixed them: his words, t
 - **3.0.1** A video that won't play embedded is not in the app. YouTube's own check says yes to them, so the source is switched off in s2's rules, with why, and what it left goes with it.
 - **3.0.4** A day's issue is that day's news: every run stamps what it brings, and the app shows only today's. A run short of news fills Watched → Sources → Random to its size; it never leaves room for the week's.
 - **3.1.4** No photo, no place: every picture of a run is fetched as the app will fetch it before its story goes in, and a story still without one stays out. Never trust that a picture field holds a picture.
+- **3.1.5** The research follows the device in use, not the first one ever to sync: a reader nobody uses is an empty reader.
 
 Still open: 2.5.9's clock waits for its GitHub token in the Vercel project (`UPDATR_GITHUB_TOKEN`); until then the editions come when GitHub's schedule sends them, late or not at all (8 Dec: the 1 pm and 7 pm runs never started).
+
+## 3.1.6 · 2026-12-09 12:48
+
+**Claude:** The 1 pm edition now turns over at least a third of the day's stories, whatever you did or didn't open.
+
+Asked by Marcos, 9 Dec: "Remove at least 30%".
+
+- A refresh rotates the stories the reader saw (opened, expanded with a tap, or judged), and at least 30% of the day's stories in all (`REFRESH_SHARE` in `scripts/updatr/edition.mjs`). After the ones seen go the least important, Random's before Sources' and the watched games' last. The cover's story stays.
+- Rerolled on main the same hour.
+- Shipped in one push with 3.1.5 and s2 Engine 0.2.8. ([#497](https://github.com/onexmac/ad/pull/497))
+
+## 3.1.5 · 2026-12-09 12:48
+
+**Claude:** The research had been faithfully reading a reader nobody uses. It now follows whoever's holding the phone.
+
+Reported by Marcos, 9 Dec: "Something is off cuz I saw some … I know I opened a few. So some should've change."
+
+- The cause: the server follows one reader for the research, and it was the first device ever to sync (`SET NX`), not Marcos's phone. The refresh read "0 seen" and changed nothing.
+- The device that brings something new (an opening, a tap that expands a story, a like, a follow) is now the one followed, and so is one that holds more than the reader followed now, on its next sync (`lib/updatr/syncServer.ts`). Opening the app once is enough for the phone to take over.
+- A tap that expands a story was already counted as seen in the app (`recordForward` → `markSeen`); it just never reached the run.
+- What not to do: never fix "the" reader as the first one to arrive. Follow the one in use.
+- Shipped in one push with 3.1.6 and s2 Engine 0.2.8. ([#497](https://github.com/onexmac/ad/pull/497))
 
 ## 3.1.4 · 2026-12-09 10:12
 
