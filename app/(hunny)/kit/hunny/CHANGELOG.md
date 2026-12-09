@@ -51,6 +51,13 @@ Open: from Marcos's notes on Bees of 5 Dec, still to be drawn: Mica smaller on t
 
 The Book of Hunny's text is copied here from `onexmac/magi` (`books_of_hunny/hunny.md` and `miel.md`), with Marcos's yes (3 Dec). `magi` stays the source: when the book changes there, copy it again, leaving out the author's working note.
 
+## 3.0.7 · 2026-12-08 22:31
+
+**Claude:** Mole, Rat and Toad have changed into their Sunday best: dark blue cloth, gold letters. Toad insisted on the gold.
+
+- Marcos, 9 Dec: "Wind in the willows, dark blue cover, golden letters."
+- The Wind in the Willows is now bound in navy with gold foil (it was teal with cream), the same cloth and foil as Good Wives.
+
 ## 3.0.6 · 2026-12-08 22:12
 
 **Claude:** Coming back to Hunny, you're greeted by Sanders on the felt while the shelf gets ready behind him. The books are simply there when he leaves.
