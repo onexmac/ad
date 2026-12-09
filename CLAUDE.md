@@ -59,6 +59,9 @@
     launch or push. That lab's state goes to `main` (branch → PR → merge,
     with its changelog entries), the app's artifact is rebuilt from the same
     commit, and he gets both links. The mode stays as it was afterwards.
+  - **unison fix** (Marcos, 8 Dec): a one-time `unison` for the fix he asks
+    for in that message, then back to `dummy`. No lab goes live, only that
+    fix. The full rule is in `onexmac/magi`'s `CLAUDE.md` ("Publicar").
   - He can set it in his first message (`eva dummy …`, `eva unison …`) and
     switch any time by typing the word; `unison` mid-session also ships what
     is there now.
