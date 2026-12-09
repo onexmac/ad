@@ -8,8 +8,24 @@ Versions: +0.0.1 a small change, +0.0.2 or +0.0.3 a bigger one, +0.0.5 a big one
 
 - **0.2.5** Seal detection is for a demo: real photos, not every edge case. Keep it fast and simple.
 - **0.3.8** Seals printed on paper weren't found at all. The finder only looked for lime, and a printer turns the lime pale yellow or white and the black grey. Don't tie finding a seal to one exact colour: the dots' layout is what identifies the seal.
+- **0.4.7** The camera key still opened the phone's own camera, after Marcos had asked for a custom camera screen that holds the user in place on a seal. Only the retake got it. When Marcos describes how a screen should behave, it applies to every path into that screen. Don't leave the main capture on the native camera: the file input is only the fallback where the browser gives no camera stream.
 
 Open: none. (181 in Marcos's printed photo still doesn't read from the photo, but since 0.4.1 its row shows which seal it is and asks for a retake.)
+
+## 0.4.7 · 2026-12-09 09:10
+
+**Claude:** The camera key finally opens our own camera. It grows into the whole screen and reads the seals as you aim, and the shutter waits on a seal it can't read yet. Snap, and it shrinks into the new card's check with the seals already listed. (The phone's camera app has been let go. It took it well.)
+
+- **Bug fix.** Marcos, 9 Dec: "Why the camera still doesn't have custom ui? Have you read my instructions?"
+- Cause: 0.4.1 built the custom camera, with its "¿Es un sello?" hold, only for retaking one seal. The camera key in the bar still opened the phone's own camera through a file input, so the first photo, the one that makes the card, had no hold.
+- Don't fall back to the native camera for the main capture. The file input stays only where the browser gives no camera stream.
+- One element: the bar's volt key grows into the full screen on the expand spring, its camera icon fading as the picture comes in. Its place in the bar stays empty until it comes back.
+- Live reading: every seal read is outlined volt with its order number on it, and its order and place join a strip of chips above the shutter. A chip stays 1.5 s after its seal leaves the frame, so the strip doesn't flicker. A count of the seals read sits right of the shutter.
+- The hold: anything that looks like a seal but isn't read yet is outlined amber. The line reads "¿Es un sello? Quedate quieto" and the shutter turns amber. A tap then buzzes and shakes it instead of taking the photo. A seal that still won't read after 5 s lets the shutter go ("No lo leo · tomala y retomalo después"), and its row on the card has the retake.
+- The shot: the picture freezes on the frame whose seals were read, with their marks, and flashes. The new card grows in on top with those seals already listed, read ones first, an unread one with its own picture and its retake key. The camera shrinks into the card's check key on the way, turning white with the grey check, and the bar's key grows back in.
+- × (bottom left, out of the frame's corner), Escape, a pull down or a slide right: it shrinks back into the bar's key.
+- The shutter is a 72 px white ring with its disc drawn from it (radius 36 − ring 4 − gap 3 = 29). The keys sit in a row at the bottom, within thumb reach.
+- Where there's no camera stream (the Claude artifact, or permission refused), the camera says "Tocá para fotografiar los sellos" and the shutter opens the phone's camera. From then on, the key opens it directly. ([#487](https://github.com/onexmac/ad/pull/487))
 
 ## 0.4.2 · 2026-12-09 08:45
 
