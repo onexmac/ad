@@ -126,7 +126,7 @@ Asked by Marcos, 8 Dec: "Let's call the update playing in easy mode. Rush mode k
 - **Before.** A stage made paid the clock 20 seconds in the first loop, 10 in the second, 5 in the third and 1 from the fourth on.
 - **Now.** 30 in the first loop, 20 in the second, and 10 from the third on, for as long as the run lasts. TIME EXTENDED! shows the new number (+30s), and the card between loops says what the next one pays. The points are as they were: 20 a stage, 30 in the second loop, 40 in the third, and a share of the stage the clock ran out on. What's New has a line for it, and Rush Mode's line says +30 now.
 - **Don't** let the clock's pay into the score. Marcos kept the scoring as it was, so a run with more time is not worth more points a stage.
-- **Tested** on the app as built for magi0s: a stage made showed TIME EXTENDED! +30s and the next stage started on 90 seconds; the points stayed at 20. The rules checked on their own: 30, 20, 10, 10 seconds by loop, 20, 30, 40, 50 points. No errors. (PRLINK)
+- **Tested** on the app as built for magi0s: a stage made showed TIME EXTENDED! +30s and the next stage started on 90 seconds; the points stayed at 20. The rules checked on their own: 30, 20, 10, 10 seconds by loop, 20, 30, 40, 50 points. No errors. ([#464](https://github.com/onexmac/ad/pull/464))
 
 ## 4.5.8 · 2026-12-08 08:44
 
