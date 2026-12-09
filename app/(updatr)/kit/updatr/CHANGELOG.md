@@ -44,6 +44,14 @@ The bugs Marcos reported come first in the version that fixed them: his words, t
 
 Still open: 2.5.9's clock waits for its GitHub token in the Vercel project (`UPDATR_GITHUB_TOKEN`); until then the editions come when GitHub's schedule sends them, late or not at all (8 Dec: the 1 pm and 7 pm runs never started).
 
+## 3.1.7 · 2026-12-09 12:58
+
+**Claude:** Out go eight, in come eight. The refresh had been short-changing itself by half.
+
+- The first reroll rotated 8 of the day's 25 stories out but brought only 4 in. The refresh asked s2 for what it rotated out of each part, capped at that part's share of a whole run (Random's is 4). Now it asks for all of them, and s2's fill moves what a part can't find to the others (`roomOf` in `scripts/updatr/s2/rules.mjs`).
+- Rerolled again: a morning run brought the day's issue back to size, then the refresh.
+- Shipped with s2 Engine 0.2.9. ([#498](https://github.com/onexmac/ad/pull/498))
+
 ## 3.1.6 · 2026-12-09 12:48
 
 **Claude:** The 1 pm edition now turns over at least a third of the day's stories, whatever you did or didn't open.
