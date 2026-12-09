@@ -118,8 +118,6 @@ export interface RushRun {
 export const RULES: { start: number; clear: number; hurry: number; stages: number };
 /** The seconds a stage made pays, by its loop (0 the first): 20, 10, 5, then 1. */
 export function clearFor(loop: number): number;
-/** Easy Mode on or off: 30, 20, then 10 s a stage made in place of 20, 10, 5, then 1. The points are the same. */
-export function easyMode(on: boolean): void;
 /** The points a stage made is worth, by its loop (0 the first): 20, 30, 40 and on. */
 export function pointsFor(loop: number): number;
 /** The points of a stage left unmade, near (0 to 1) of the way there: rounded down, never all of it. */
