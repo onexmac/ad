@@ -19,12 +19,14 @@
 import { picture, pictureNow } from "./pictures";
 
 export type RGB = [number, number, number];
-export type Binding = { key: string; leather: boolean; cloth: RGB; hi: RGB; lo: RGB; foil: RGB; foilHi: RGB; foilLo: RGB; edge: RGB; edgeLo: RGB; edgeDim: RGB; edgeDeep: RGB };
+/** `word`, `wordHi`, `wordLo`: the foil the words are struck in, the cover's own unless the book names another
+ *  (book.ts, `Cover.words`). */
+export type Binding = { key: string; leather: boolean; cloth: RGB; hi: RGB; lo: RGB; foil: RGB; foilHi: RGB; foilLo: RGB; word: RGB; wordHi: RGB; wordLo: RGB; edge: RGB; edgeLo: RGB; edgeDim: RGB; edgeDeep: RGB };
 
 /** What is stamped on a cover, in the cover's own px: glyphs (each where the page laid it), ruled boxes, the
  *  drawing, the ornament. `a`: how much foil (a fine rule takes less). */
 type Op =
-  | { k: "t"; font: string; z: number; a: number; face: Cut | ""; size: number; g: [string, number, number, number][] } // a word: its text, where it starts, its line, and how wide the page set it (0: a spaced letter, set as it comes)
+  | { k: "t"; font: string; z: number; a: number; face: Cut | ""; size: number; w?: 1; g: [string, number, number, number][] } // a word: its text, where it starts, its line, and how wide the page set it (0: a spaced letter, set as it comes)
   | { k: "r"; x: number; y: number; w: number; h: number; lw: number; a: number }
   | { k: "i"; src: string; x: number; y: number; w: number; h: number; a: number }
   | { k: "o"; x: number; y: number; w: number; h: number; lw: number; d: number; a: number };
@@ -296,7 +298,8 @@ function paintPlain(g: Ground, b: Binding): ImageData {
   return img;
 }
 
-/** The same cloth, stamped: `mask` is where the foil is (0 to 255). The foil's bed is flattened and sunk into the
+/** The same cloth, stamped: `mask` is where the foil is (0 to 255; its alpha), and which (its red: the cover's
+ *  foil where it is full, the words' own where it is none). The foil's bed is flattened and sunk into the
  *  cloth; the heights are lit again where the stamping changed them, and the foil takes the light as metal does. */
 function paintStamped(g: Ground, b: Binding, plain: ImageData, mask: Uint8ClampedArray, s: number): ImageData {
   const { W, H, h, tint } = g;
@@ -350,9 +353,12 @@ function paintStamped(g: Ground, b: Binding, plain: ImageData, mask: Uint8Clampe
         const v = y / H + 0.3 * (x / W);
         const room = 0.64 + 0.13 * Math.cos(2 * Math.PI * (v - 0.72) * 1.35) + 0.26 * (sky((x / W) * 5, (y / H) * 7) - 0.5);
         const f = room + 1.35 * (l - 1);
+        const wq = 1 - mask[i * 4] / 255; // how much of it is the words' foil
         for (let c = 0; c < 3; c++) {
-          const lo = b.foilLo[c] * 0.72;
-          const fo = f <= 0 ? lo : f < 0.5 ? lo + (b.foil[c] - lo) * (f / 0.5) : f < 1 ? b.foil[c] + (b.foilHi[c] - b.foil[c]) * ((f - 0.5) / 0.5) : b.foilHi[c];
+          const F = b.foil[c] + (b.word[c] - b.foil[c]) * wq;
+          const Fh = b.foilHi[c] + (b.wordHi[c] - b.foilHi[c]) * wq;
+          const lo = (b.foilLo[c] + (b.wordLo[c] - b.foilLo[c]) * wq) * 0.72;
+          const fo = f <= 0 ? lo : f < 0.5 ? lo + (F - lo) * (f / 0.5) : f < 1 ? F + (Fh - F) * ((f - 0.5) / 0.5) : Fh;
           if (c === 0) r += (fo - r) * a;
           else if (c === 1) gg += (fo - gg) * a;
           else bb += (fo - bb) * a;
@@ -395,7 +401,7 @@ function measure(cover: HTMLElement, w: number, h: number): Op[] | null {
   const ink = plate.querySelector<HTMLElement>(".lib-art .ink[data-src]");
   if (ink) {
     const r = ink.getBoundingClientRect();
-    if (r.width && r.height) ops.push({ k: "i", src: ink.dataset.src!, x: X(r.left), y: Y(r.top), w: r.width * kx, h: r.height * ky, a: 1 });
+    if (r.width && r.height) ops.push({ k: "i", src: ink.dataset.src!, x: X(r.left), y: Y(r.top), w: r.width * kx, h: r.height * ky, a: parseFloat(ink.dataset.fade ?? "") || 1 });
   }
   // the ornament: a short rule that fades at its ends, a lozenge on it
   const orn = plate.querySelector<HTMLElement>(".lib-orn");
@@ -478,6 +484,7 @@ function measure(cover: HTMLElement, w: number, h: number): Op[] | null {
         z: size / at,
         face: el.classList.contains("lib-title") ? "title" : el.classList.contains("lib-sub") ? "sub" : el.classList.contains("lib-by") ? "by" : "",
         size,
+        ...(el.dataset.foil ? { w: 1 as const } : {}),
         a: alphaOf(cs.color) * (parseFloat(cs.opacity) || 1),
         g: g.map(([c, x, y, wd]) => [c, +X(x).toFixed(2), +Y(y + baseDrop).toFixed(2), +(wd * kx).toFixed(2)]),
       });
@@ -526,6 +533,25 @@ function maskOf(ops: Op[], W: number, H: number, s: number): { data: Uint8Clampe
   if (!ctx) return null;
   const lack: string[] = [];
   ctx.fillStyle = ctx.strokeStyle = "#fff";
+  /** A run of words. */
+  const type = (o: Extract<Op, { k: "t" }>) => {
+    ctx.globalAlpha = o.a;
+    // the type is struck from its fixed cut where it has come (`cuts`), set large and drawn down to size; else
+    // from the page's own face at the size it is set in
+    const cut = o.face && cutsIn ? o.face : "";
+    const z = cut ? o.size / BIG : o.z;
+    ctx.font = cut ? `${BIG}px "${CUT_FAMILY}${cut}"` : o.font;
+    ctx.textBaseline = "alphabetic";
+    ctx.textAlign = "left";
+    for (const [ch, x, y, wd] of o.g) {
+      // a word is drawn as wide as the page set it: a canvas can measure a face a little apart from the page
+      // (Safari's ran "of" into "Fangorn", Marcos, 5 Dec), and the spaces between words are the page's
+      const cw = wd ? ctx.measureText(ch).width * z : 0;
+      const fit = cw > 0 ? clamp(wd / cw, 0.85, 1.15) : 1;
+      ctx.setTransform(s * z * fit, 0, 0, s * z, x * s, y * s);
+      ctx.fillText(ch, 0, 0);
+    }
+  };
   for (const o of ops) {
     ctx.setTransform(s, 0, 0, s, 0, 0);
     ctx.globalAlpha = o.a;
@@ -543,6 +569,8 @@ function maskOf(ops: Op[], W: number, H: number, s: number): { data: Uint8Clampe
       const dh = im.naturalHeight * k;
       ctx.imageSmoothingQuality = "high";
       // a die cannot hold a line finer than the foil: the drawing's hairlines are struck a little fuller
+      // (struck twice: a drawing that takes less foil is struck at the alpha whose two strikes come to that)
+      ctx.globalAlpha = 1 - Math.sqrt(1 - Math.min(o.a, 0.999));
       for (let k = 0; k < 2; k++) ctx.drawImage(im, o.x + (o.w - dw) / 2, o.y + (o.h - dh) / 2, dw, dh);
     } else if (o.k === "o") {
       const cy = o.y + o.h / 2;
@@ -563,23 +591,21 @@ function maskOf(ops: Op[], W: number, H: number, s: number): { data: Uint8Clampe
       ctx.lineTo(o.x + o.w / 2 - q, cy);
       ctx.closePath();
       ctx.fill();
-    } else {
-      // the type is struck from its fixed cut where it has come (`cuts`), set large and drawn down to size; else
-      // from the page's own face at the size it is set in
-      const cut = o.face && cutsIn ? o.face : "";
-      const z = cut ? o.size / BIG : o.z;
-      ctx.font = cut ? `${BIG}px "${CUT_FAMILY}${cut}"` : o.font;
-      ctx.textBaseline = "alphabetic";
-      ctx.textAlign = "left";
-      for (const [ch, x, y, wd] of o.g) {
-        // a word is drawn as wide as the page set it: a canvas can measure a face a little apart from the page
-        // (Safari's ran "of" into "Fangorn", Marcos, 5 Dec), and the spaces between words are the page's
-        const cw = wd ? ctx.measureText(ch).width * z : 0;
-        const fit = cw > 0 ? clamp(wd / cw, 0.85, 1.15) : 1;
-        ctx.setTransform(s * z * fit, 0, 0, s * z, x * s, y * s);
-        ctx.fillText(ch, 0, 0);
-      }
-    }
+    } else if (!o.w) type(o);
+  }
+  // words in a foil of their own (book.ts, `Cover.words`) are struck over the drawing, in a mask colour with no red
+  // (paintStamped, book3d.ts). (A margin of bare cloth cleared round them was tried, and not kept: Marcos, 9 Dec)
+  const own = ops.filter((o): o is Extract<Op, { k: "t" }> => o.k === "t" && !!o.w);
+  if (own.length) {
+    // all that is struck so far is the cover's own foil, whatever colour its drawing came in: white, as it covers
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = "source-in";
+    ctx.fillStyle = "#fff";
+    ctx.fillRect(0, 0, W, H);
+    ctx.globalCompositeOperation = "source-over";
+    ctx.fillStyle = "rgb(0,255,255)";
+    for (const o of own) type(o);
   }
   return { data: ctx.getImageData(0, 0, W, H).data, lack };
 }
@@ -600,7 +626,7 @@ export type CoverInfo = {
   whole: boolean;
   leather: boolean;
   binding: string; // "<cloth>|<foil>", as the book names them
-  colors: Pick<Binding, "cloth" | "hi" | "lo" | "foil" | "foilHi" | "foilLo" | "edge" | "edgeLo" | "edgeDim" | "edgeDeep">;
+  colors: Pick<Binding, "cloth" | "hi" | "lo" | "foil" | "foilHi" | "foilLo" | "word" | "wordHi" | "wordLo" | "edge" | "edgeLo" | "edgeDim" | "edgeDeep">;
   key: string; // changes whenever the size, the binding or the stamping does
   /** The ground at `s` px of map to a px of cover (cached; shared with the painting at the same scale). */
   ground(s: number): Ground;
@@ -692,8 +718,8 @@ export function covers(root: HTMLElement, fonts?: string): Covers {
   swatch.className = "bk-swatch";
   swatch.hidden = true;
   root.appendChild(swatch);
-  function bindingOf(cloth: string, foil: string): Binding {
-    const key = `${cloth}|${foil}`;
+  function bindingOf(cloth: string, foil: string, words = ""): Binding {
+    const key = `${cloth}|${foil}${words ? `|${words}` : ""}`;
     let b = bindings.get(key);
     if (b) return b;
     if (cloth) swatch.dataset.cloth = cloth;
@@ -713,11 +739,18 @@ export function covers(root: HTMLElement, fonts?: string): Covers {
       foil: read("--foil"),
       foilHi: read("--foil-hi"),
       foilLo: read("--foil-lo"),
+      word: [0, 0, 0],
+      wordHi: [0, 0, 0],
+      wordLo: [0, 0, 0],
       edge: read("--edge"),
       edgeLo: read("--edge-lo"),
       edgeDim: read("--edge-dim"),
       edgeDeep: read("--edge-deep"),
     };
+    if (words) swatch.dataset.foil = words;
+    b.word = words ? read("--foil") : b.foil;
+    b.wordHi = words ? read("--foil-hi") : b.foilHi;
+    b.wordLo = words ? read("--foil-lo") : b.foilLo;
     bindings.set(key, b);
     return b;
   }
@@ -831,7 +864,7 @@ export function covers(root: HTMLElement, fonts?: string): Covers {
     // due: the book is in (its binding and its plate are on the card) but the face keeps the calf until it is
     // whole and drawn in depth, or painted in one crossing (reader.ts, "a book arrives whole")
     const due = isPlain && card.classList.contains("due");
-    const b = bindingOf(card.dataset.cloth ?? "", card.dataset.foil ?? "");
+    const b = bindingOf(card.dataset.cloth ?? "", card.dataset.foil ?? "", card.dataset.words ?? "");
     const shown = due ? bindingOf("calf", "") : b;
     const sized = f.canvas.width !== W || f.canvas.height !== H;
     const was = f.plain;

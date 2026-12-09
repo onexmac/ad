@@ -40,6 +40,7 @@ import {
   PMREMGenerator,
   PointLight,
   Quaternion,
+  RGFormat,
   RedFormat,
   RGBAFormat,
   Scene,
@@ -305,6 +306,9 @@ uniform float uN;
 uniform float uDepth;
 uniform float uFoilR;
 uniform float uFoilM;
+uniform vec3 uW;
+uniform float uWR;
+uniform float uWM;
 uniform vec3 uC0;
 uniform vec3 uC1;
 uniform vec3 uF;
@@ -318,6 +322,7 @@ varying vec2 vCov;
 varying vec3 vTx;
 varying vec3 vTy;
 float b3foil;
+float b3w;
 vec2 b3slope;
 float b3k;
 `;
@@ -344,7 +349,10 @@ const FRAG_COLOR = /* glsl */ `
   // from the map softened (two levels down its chain), as a die strikes a fine drawing: the cloth goes down over a
   // shoulder, and a hatching finer than the foil can hold is not struck as a speckle of walls (Marcos, 5 Dec: "when
   // the image cover appeared it looked pixelated")
-  float m = texture2D(tStamp, vCov).r;
+  // (its green: how much of the foil is the words' own, book.ts, Cover.words)
+  vec2 mw = texture2D(tStamp, vCov).rg;
+  float m = mw.r;
+  b3w = clamp(mw.g / max(mw.r, 1e-3), 0., 1.);
   float mb = texture2D(tStamp, vCov, 2.).r;
   vec2 q = uPx * 2.;
   float l = texture2D(tStamp, vCov - vec2(q.x, 0.), 2.).r;
@@ -371,7 +379,7 @@ const FRAG_COLOR = /* glsl */ `
   vec3 cloth = mix(uC0, uC1, b3k) * tint * (1. - .1 * bed * (1. - b3foil)) * (1. - uImp * near);
   // the ring is light, warm, over whatever it passes
   cloth = mix(cloth, vec3(1., .93, .8), min(b3ring, 1.));
-  diffuseColor.rgb = mix(cloth, uF, b3foil);
+  diffuseColor.rgb = mix(cloth, mix(uF, uW, b3w), b3foil);
 }
 `;
 
@@ -386,6 +394,9 @@ type CoverU = {
   uDepth: { value: number };
   uFoilR: { value: number };
   uFoilM: { value: number };
+  uW: { value: Color };
+  uWR: { value: number };
+  uWM: { value: number };
   uC0: { value: Color };
   uC1: { value: Color };
   uF: { value: Color };
@@ -404,8 +415,8 @@ function coverMat(u: CoverU, spec: number): MeshPhysicalMaterial {
     sh.vertexShader = VERT_PARS + sh.vertexShader.replace("#include <uv_vertex>", "#include <uv_vertex>\nvCov = uv;").replace("#include <defaultnormal_vertex>", "#include <defaultnormal_vertex>\nvTx = normalize(normalMatrix * vec3(1., 0., 0.));\nvTy = normalize(normalMatrix * vec3(0., 1., 0.));");
     sh.fragmentShader = FRAG_PARS + sh.fragmentShader
       .replace("#include <color_fragment>", "#include <color_fragment>\n" + FRAG_COLOR)
-      .replace("#include <roughnessmap_fragment>", "#include <roughnessmap_fragment>\nroughnessFactor = mix(mix(uR.x, uR.y, b3k), uFoilR, b3foil);")
-      .replace("#include <metalnessmap_fragment>", "#include <metalnessmap_fragment>\nmetalnessFactor = b3foil * uFoilM;")
+      .replace("#include <roughnessmap_fragment>", "#include <roughnessmap_fragment>\nroughnessFactor = mix(mix(uR.x, uR.y, b3k), mix(uFoilR, uWR, b3w), b3foil);")
+      .replace("#include <metalnessmap_fragment>", "#include <metalnessmap_fragment>\nmetalnessFactor = b3foil * mix(uFoilM, uWM, b3w);")
       .replace("#include <normal_fragment_maps>", "{\n  vec3 nt = normalize(vec3(-b3slope.x * uN, b3slope.y * uN, 1.));\n  normal = normalize(vTx * nt.x + vTy * nt.y + normal * nt.z);\n}")
       .replace("#include <lights_physical_fragment>", "#include <lights_physical_fragment>\n#ifdef USE_SHEEN\nmaterial.sheenColor = uShC * (1. - b3foil) * mix(uSh.x, uSh.y, b3k);\n#endif")
       // a dyed cloth is deeper where its light has come round about (bounced in the fibres, through the dye again)
@@ -767,6 +778,9 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
       uDepth: { value: 0.3 * MAP },
       uFoilR: { value: tune.foilR },
       uFoilM: { value: 1 },
+      uW: { value: new Color() },
+      uWR: { value: 0.27 },
+      uWM: { value: 1 },
       uC0: { value: new Color() },
       uC1: { value: new Color() },
       uF: { value: new Color() },
@@ -943,9 +957,14 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
     b.stampTex?.dispose();
     b.stampTex = null;
     if (data) {
-      const r = new Uint8Array(W * H);
-      for (let k = 0; k < r.length; k++) r[k] = data[k * 4 + 3];
-      const t = new DataTexture(r, W, H, RedFormat, UnsignedByteType);
+      // red: where the foil is; green: how much of it is the words' own (cover.ts strikes those with no red)
+      const r = new Uint8Array(W * H * 2);
+      for (let k = 0; k < W * H; k++) {
+        const a = data[k * 4 + 3];
+        r[k * 2] = a;
+        r[k * 2 + 1] = Math.round((a * (255 - data[k * 4])) / 255);
+      }
+      const t = new DataTexture(r, W, H, RGFormat, UnsignedByteType);
       t.unpackAlignment = 1;
       t.generateMipmaps = true;
       t.minFilter = LinearMipmapLinearFilter;
@@ -959,12 +978,16 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
     // the bed's walls and the die's impression reach as far on the cover at any scale of the map (MAP's px): a finer
     // map only draws the edges finer
     b.u.uPx.value.set(1 / Math.round(i.w * MAP), 1 / Math.round(i.h * MAP));
-    const foil = i.binding.split("|")[1] ?? "";
+    const [, foil = "", words = foil] = i.binding.split("|");
     b.u.uF.value.copy(lin(i.colors.foil));
-    // a pigment foil (ink and brick, for a pale cloth) is not metal; the metals are a little rough, gold most
-    const pigment = foil === "ink" || foil === "brick";
-    b.u.uFoilM.value = pigment ? 0 : 1;
-    b.u.uFoilR.value = pigment ? 0.42 : foil === "gold" ? 0.32 : 0.27;
+    b.u.uW.value.copy(lin(i.colors.word));
+    // a pigment foil (ink, black, brick and bronze, for a pale cloth) is not metal (bronze as metal caught the light in
+    // a pale patch across Cuentos cortos' drawing: Marcos, 9 Dec, "Why does it look faded on the top right corner"); the metals are a little rough, gold most
+    const pigment = (f: string) => f === "ink" || f === "black" || f === "brick" || f === "bronze";
+    b.u.uFoilM.value = pigment(foil) ? 0 : 1;
+    b.u.uFoilR.value = pigment(foil) ? 0.42 : foil === "gold" ? 0.32 : 0.27;
+    b.u.uWM.value = pigment(words) ? 0 : 1;
+    b.u.uWR.value = pigment(words) ? 0.42 : words === "gold" ? 0.32 : 0.27;
   }
 
   // ---------- the screen's density ----------

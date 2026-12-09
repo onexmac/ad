@@ -69,6 +69,7 @@ const loose = new Set();
 const inside = new Map(); // book → its pictures, in reading order
 for (const b of books) {
   if (b.cover.art) loose.add(b.cover.art.src);
+  if (b.cover.frontis) loose.add(b.cover.frontis.src);
   if (!inside.has(b.id)) inside.set(b.id, []);
   for (const u of b.units) for (const bl of u.blocks) if (bl.k === "img") inside.get(b.id).push(bl.src);
 }
@@ -124,7 +125,7 @@ const version = /^## (\d+\.\d+\.\d+) ·/m.exec(changelog)?.[1] ?? "";
 // the lab says it is the lab, beside the version, so it is never taken for the site
 // and its bench tools are on (the turntable: book3d.ts)
 const labName = { eva01: "eva01", bookish: "Bookish", eva02: "eva02" }[lab];
-const payload = JSON.stringify({ shelf, base: "img/", packs, fonts: "fonts/", version: version && `${version} · ${labName}`, changelog, bench: lab !== "eva02", ...(bookish ? { start: "hunny" } : {}), ...(lab === "eva02" ? { replay: true } : lab === "eva01" ? { replay: true, slow: true } : {}), ...(bookish ? {} : { place: { hunny: { u: "c9", i: 3 } } }) }).replace(/</g, "\\u003c");
+const payload = JSON.stringify({ shelf, base: "img/", packs, fonts: "fonts/", version: version && `${version} · ${labName}`, changelog, bench: lab !== "eva02", ...(bookish ? { start: "hunny" } : {}), ...(lab === "eva02" ? { replay: true } : lab === "eva01" ? { replay: true, slow: true, fresh: true } : {}), ...(bookish ? {} : { place: { hunny: { u: "c9", i: 3 } } }) }).replace(/</g, "\\u003c");
 const html = `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000"><title>${bookish ? "Bookish" : lab === "eva02" ? "Hunny eva02" : "Hunny"}</title>
