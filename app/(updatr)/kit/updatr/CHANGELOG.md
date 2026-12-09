@@ -44,6 +44,14 @@ The bugs Marcos reported come first in the version that fixed them: his words, t
 
 Still open: 2.5.9's clock waits for its GitHub token in the Vercel project (`UPDATR_GITHUB_TOKEN`); until then the editions come when GitHub's schedule sends them, late or not at all (8 Dec: the 1 pm and 7 pm runs never started).
 
+## 3.1.8 · 2026-12-09 13:08
+
+**Claude:** Eight in, eight out, and this time nobody else gets pushed out the back door.
+
+- The refresh rotated 8 out and brought 8 in, but the day's stories went from 25 to 19. Random's list has a size cap, and the stories set aside still counted toward it, so the 8 new ones pushed 6 live stories off its end (`merge` in `scripts/updatr/edition.mjs`). What is out of the issue (rotated out, away) is now kept beside the list and never counts against its cap.
+- Rerolled again: a morning run to bring the day back, then the refresh.
+- Shipped with s2 Engine 0.3.0. ([#499](https://github.com/onexmac/ad/pull/499))
+
 ## 3.1.7 · 2026-12-09 12:58
 
 **Claude:** Out go eight, in come eight. The refresh had been short-changing itself by half.
