@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import type { Franchise, NextUp } from "@/data/updatr/types";
+import { usePicture } from "@/lib/updatr/picture";
 
 /*
  * The posters at the top of the issue: each followed game's next season or
@@ -144,12 +145,7 @@ export function Poster({ n, franchise }: { n: NextUp; franchise?: Franchise }) {
       aria-label={`${game}: ${n.label}. ${when.est ? "Expected " : ""}${when.big.toLowerCase()}${when.time ? `, at ${when.time}` : ""}.`}
       className="poster"
     >
-      {n.image ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={n.image} alt="" draggable={false} referrerPolicy="no-referrer" decoding="async" className="poster-art" />
-      ) : (
-        <span className="poster-art poster-blank">{game}</span>
-      )}
+      <PosterArt src={n.image} game={game} />
       <span className="poster-text">
         <span className="poster-label">{n.label}</span>
         <span className="poster-date">
@@ -159,5 +155,16 @@ export function Poster({ n, franchise }: { n: NextUp; franchise?: Franchise }) {
         </span>
       </span>
     </a>
+  );
+}
+
+/** A poster's picture; one that fails tries once through our server (lib/updatr/picture.ts), then shows the game's name. */
+function PosterArt({ src, game }: { src?: string | null; game: string }) {
+  const { src: picSrc, onError: picError, ref: picRef } = usePicture(src);
+  return picSrc ? (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img ref={picRef} src={picSrc} alt="" draggable={false} referrerPolicy="no-referrer" decoding="async" onError={picError} className="poster-art" />
+  ) : (
+    <span className="poster-art poster-blank">{game}</span>
   );
 }

@@ -41,8 +41,22 @@ The bugs Marcos reported come first in the version that fixed them: his words, t
 - **3.0.4** A day's issue is that day's news: every run stamps what it brings, and the app shows only today's. A run short of news fills Watched → Sources → Random to its size; it never leaves room for the week's.
 - **3.1.4** No photo, no place: every picture of a run is fetched as the app will fetch it before its story goes in, and a story still without one stays out. Never trust that a picture field holds a picture.
 - **3.1.5** The research follows the device in use, not the first one ever to sync: a reader nobody uses is an empty reader.
+- **3.1.9** A picture can fail on the phone that loaded at the run: one failure never blanks it for good. It tries once more through the portal's own server, and an error from before the page came alive is checked for, since React never hears it.
 
 Still open: 2.5.9's clock waits for its GitHub token in the Vercel project (`UPDATR_GITHUB_TOKEN`); until then the editions come when GitHub's schedule sends them, late or not at all (8 Dec: the 1 pm and 7 pm runs never started).
+
+## 3.1.9 · 2026-12-09 13:32
+
+**Claude:** Three plates went dark on one phone and stayed dark. Now a picture that drops gets a second ride, through our own server.
+
+Reported by Marcos, 9 Dec, a Latest page of three blank plates (Day of the Devs, Midnight Horde, Demi and the Fractured Dream): "Blank. Why?"
+
+- The cause: the three photos were there and good (s2's photo check fetched each at the run, and they load in a browser here), but the phone's own fetch of them failed, and one failure blanked a picture for good: its place showed the title instead, with no second try. Gematsu and VGC sit behind Cloudflare, which can turn a phone away (Private Relay, a flagged address), and a page loading 90 full-size pictures at once can drop some on a weak connection.
+- Now a picture that fails tries once more through the portal's own server (`/kit/updatr/img`, `lib/updatr/picture.ts`), which fetches it as s2 does and the CDN keeps. It only passes on addresses the editions carry, and YouTube's stills: no open proxy. Only if that fails too does the place show the title.
+- A picture that failed before the page came alive is caught as well: React hears no error from before it hydrates, so the picture is checked once it mounts.
+- On every picture in the app: the plates and papers, the article's picture, a shoot's gallery and the posters.
+- Checked with Gematsu and VGC blocked in the browser: all 18 of their pictures came in through the portal.
+- What not to do: never let one failed load decide a picture is gone.
 
 ## 3.1.8 · 2026-12-09 13:08
 

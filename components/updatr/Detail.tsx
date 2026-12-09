@@ -34,6 +34,7 @@ import { siteOf } from "@/lib/updatr/sites";
 import { FRAME_R, useFrame } from "./Frame";
 import { Arrow } from "./Arrow";
 import { Bookmark } from "./Bookmark";
+import { usePicture } from "@/lib/updatr/picture";
 
 /** Asymptote for the pull-down: the sheet approaches this travel and grips. */
 const PULL_MAX = 400;
@@ -208,8 +209,9 @@ export function Detail({
     const t = setTimeout(() => setNote(null), 1700);
     return () => clearTimeout(t);
   }, [note]);
-  const [failed, setFailed] = useState(false);
-  const ownImage = !carried && !!item.image && !failed;
+  // A picture that fails tries once through our server (lib/updatr/picture.ts).
+  const { src: picSrc, onError: picError, ref: picRef } = usePicture(item.image);
+  const ownImage = !carried && !!picSrc;
   // Its video plays in the picture's place: the box takes the video's shape
   // on a spring and the player sits over the picture, which stays where it
   // is, so its way home is the same. Every video starts by itself, muted, as
@@ -737,11 +739,12 @@ export function Detail({
           {ownImage ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
-              src={item.image}
+              ref={picRef}
+              src={picSrc ?? undefined}
               alt={item.title}
               draggable={false}
               referrerPolicy="no-referrer"
-              onError={() => setFailed(true)}
+              onError={picError}
               className={`block h-full w-full object-cover ${shoot ? "u-keep" : ""}`}
             />
           ) : (
@@ -868,8 +871,7 @@ export function Detail({
                   <div className="flex flex-col gap-[3px] border-y border-rule">
                     {(item.photos ?? []).slice(1).map((src, i) => (
                       <Cascade key={src} i={5 + Math.min(i, 4)}>
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={src} alt={`${item.title}, photo ${i + 2}`} loading={i < 2 ? "eager" : "lazy"} decoding="async" className="u-keep block h-auto w-full bg-scrim" />
+                        <GalleryPhoto src={src} alt={`${item.title}, photo ${i + 2}`} eager={i < 2} />
                       </Cascade>
                     ))}
                   </div>
@@ -1156,5 +1158,15 @@ function SourceLink({ item }: { item: Item }) {
         </div>
       ) : null}
     </>
+  );
+}
+
+/** A photo of a shoot's gallery; one that fails tries once through our server, then leaves the gallery. */
+function GalleryPhoto({ src, alt, eager }: { src: string; alt: string; eager: boolean }) {
+  const { src: picSrc, onError: picError, ref: picRef } = usePicture(src);
+  if (!picSrc) return null;
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img ref={picRef} src={picSrc} alt={alt} loading={eager ? "eager" : "lazy"} decoding="async" onError={picError} className="u-keep block h-auto w-full bg-scrim" />
   );
 }
