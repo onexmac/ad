@@ -381,7 +381,6 @@ body { margin: 0; background: #000; }
 .sl-l1 { margin: 0; display: flex; align-items: baseline; gap: 10px; min-width: 0; }
 .sl-ord { font: italic 900 34px/.9 var(--display); letter-spacing: -.01em; font-variant-numeric: tabular-nums; color: var(--ink); }
 .sl-place { font: 700 20px/1 var(--display); text-transform: uppercase; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: color 240ms ease; }
-.sl-warn { margin-left: auto; flex: none; font: 700 11px var(--display); letter-spacing: .08em; text-transform: uppercase; color: var(--bad); border: 1.5px solid currentColor; border-radius: 999px; padding: 2px 8px 1px; }
 .sl-code { display: block; margin-top: 4px; font: 500 13px/1.2 var(--body); letter-spacing: .04em; color: #8E949B; font-variant-numeric: tabular-nums; transition: color 240ms ease; }
 .sl-row.unread .sl-ord, .sl-row.unread .sl-place { color: #A3AAB2; }
 /* Checking: all grey but the order number. */
@@ -526,3 +525,5 @@ body { margin: 0; background: #000; }
 .sl-shot.held .sl-shutter { border-color: #FFB020; }
 .sl-shot.held .sl-shutter i { background: rgba(255, 176, 32, .3); }
 .sl-shutter:focus-visible, .sl-shot-x:focus-visible { outline: 3px solid var(--volt); outline-offset: 3px; }
+.sl-row > .sl-retake { margin-left: 10px; }
+.sl-unsure { font-weight: 700; color: var(--bad); letter-spacing: .04em; text-transform: uppercase; }
