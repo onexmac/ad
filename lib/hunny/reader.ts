@@ -40,7 +40,7 @@ import { GRAIN, grainTile } from "./grain";
 // a book's inside comes in (`inside`)
 // `fresh`: eva01 keeps nothing on the device, and every visit opens as a new reader's would (Marcos, 8 Dec: "eva01
 // should not have cache memory, always open as default view")
-export type HunnyData = { shelf: ShelfBook[]; base: string; fonts?: string; keep?: boolean; version?: string; changelog?: string; logUrl?: string; paceUrl?: string; bench?: boolean; start?: string; replay?: boolean; slow?: boolean; fresh?: boolean; place?: Record<string, { u: string; i: number }>; packs?: Record<string, [string, number, number]> };
+export type HunnyData = { shelf: ShelfBook[]; base: string; fonts?: string; keep?: boolean; version?: string; changelog?: string; logUrl?: string; paceUrl?: string; bench?: boolean; start?: string; replay?: boolean; slow?: boolean; fresh?: boolean; /** a lab shows the gold reload key from the start, to be seen */ newer?: boolean; place?: Record<string, { u: string; i: number }>; packs?: Record<string, [string, number, number]> };
 
 type FaceId = "news" | "garamond" | "literata" | "inter";
 type ThemeId = "paper" | "hunny" | "wood" | "night";
@@ -1085,7 +1085,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   // icon next to the list icon on the top if there's an update, that goes both for new books and features"). Asked
   // of the changelog as the site now serves it, when the shelf opens, when the app comes back to the front, and
   // every ten minutes. An artifact has no `logUrl`, and asks nothing.
-  let newer = false;
+  let newer = !!data.newer;
   function reloadKey() {
     const k = h("button", "lib-reload", ICON.reload);
     k.type = "button";
