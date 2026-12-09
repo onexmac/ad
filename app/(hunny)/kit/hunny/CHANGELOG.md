@@ -55,8 +55,8 @@ The Book of Hunny's text is copied here from `onexmac/magi` (`books_of_hunny/hun
 
 **Claude:** Grandpa's collage trades its bronze for old gold, at full strength now, still sunk into the ivory cloth.
 
-- Marcos, 9 Dec: "Can we try the collage on th book cover in golden?", then, of the darker golds on eva05: "The middle one. Hasshin".
-- A new foil, old gold (#B8893A), for Cuentos cortos para mis amigos; the collage comes finished at full strength (made here, struck once as it comes), the words still in black. In depth it is lit as a pigment, as a pale cloth's foil is (the metal threw a bright patch over the corner, as bronze did in 2.8.9).
+- Marcos, 9 Dec: "Can we try the collage on th book cover in golden?", then, of the darker golds on eva05: "The middle one. Hasshin", then "More golden, less dark", and of those: "2. Hasshin".
+- A new foil, old gold (#D2A84E), for Cuentos cortos para mis amigos; the collage comes finished at full strength (made here, struck once as it comes), the words still in black. In depth it is lit as a pigment, as a pale cloth's foil is (the metal threw a bright patch over the corner, as bronze did in 2.8.9).
 
 ## 3.0.2 · 2026-12-08 20:57
 

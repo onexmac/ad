@@ -260,7 +260,7 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 [data-foil="black"] { --foil: #141110; --foil-hi: #2b2622; --foil-lo: #050404; }
 [data-foil="brick"] { --foil: #8a2a1e; --foil-hi: #a83c2c; --foil-lo: #5a170f; }
 [data-foil="chocolate"] { --foil: #3a2216; --foil-hi: #573626; --foil-lo: #21120a; }
-[data-foil="oldgold"] { --foil: #b8893a; --foil-hi: #d9b46a; --foil-lo: #7d5718; }
+[data-foil="oldgold"] { --foil: #d2a84e; --foil-hi: #ecd48e; --foil-lo: #9a7630; }
 [data-foil="bronze"] { --foil: #a1724b; --foil-hi: #c9976c; --foil-lo: #6e4a2c; }
 /* A BOOK ARRIVES (reader.ts, "the books, in parts"; Marcos, 4 Dec: "cascade load the covers (have leather bound
    plain placeholders)"). The page comes with the list of the books and not the books. Until a book's head is in,
