@@ -20,7 +20,7 @@ Open: none. (181 in Marcos's printed photo still doesn't read from the photo, bu
 Asked by Marcos, 9 Dec: "Delete sello 007. That old ui."
 
 - A card saved before Conecta has no stage, or sits at the check with no seal locked to an order. It showed the old screen. Those cards are dropped when Sellos loads, and the phone's saved list forgets them, so 007 is gone for good.
-- Cards made since Conecta stay as they are. ([#PR](PRLINK))
+- Cards made since Conecta stay as they are. ([#495](https://github.com/onexmac/ad/pull/495))
 
 ## 0.5.3 · 2026-12-09 09:49
 
