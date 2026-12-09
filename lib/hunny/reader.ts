@@ -1097,15 +1097,23 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     };
     return k;
   }
+  // one ask at a time: coming back fires visibilitychange, pageshow and focus together, and each answer put up its
+  // own key (Marcos, 9 Dec: "There are two reload buttons")
+  let asking = false;
   async function askNewer() {
-    if (newer || !data.logUrl || !data.version || document.visibilityState !== "visible") return;
+    if (newer || asking || !data.logUrl || !data.version || document.visibilityState !== "visible") return;
+    asking = true;
     try {
       const text = await (await fetch(data.logUrl, { cache: "no-store" })).text();
       const v = /^## (\d+\.\d+\.\d+)/m.exec(text)?.[1];
       if (!v || v === data.version.split(" ")[0]) return;
       newer = true;
-      lib.querySelector(".lib-keys")?.prepend(reloadKey());
-    } catch {}
+      const keys = lib.querySelector(".lib-keys");
+      if (keys && !keys.querySelector(".lib-reload")) keys.prepend(reloadKey());
+    } catch {
+    } finally {
+      asking = false;
+    }
   }
   if (data.logUrl) {
     window.setTimeout(askNewer, 4000);
@@ -1114,12 +1122,12 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     document.addEventListener("visibilitychange", onSeen);
     window.addEventListener("pageshow", onSeen);
     window.addEventListener("focus", onSeen);
-    const asking = window.setInterval(askNewer, 600000);
+    const every = window.setInterval(askNewer, 600000);
     cleanups.push(() => {
       document.removeEventListener("visibilitychange", onSeen);
       window.removeEventListener("pageshow", onSeen);
       window.removeEventListener("focus", onSeen);
-      clearInterval(asking);
+      clearInterval(every);
     });
   }
   function viewKey() {
