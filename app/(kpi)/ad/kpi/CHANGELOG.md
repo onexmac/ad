@@ -15,15 +15,14 @@ Open: one of the eight seals in Marcos's printed photo (181, where the white lin
 
 **Claude:** Sellos learned to read seals printed on an office printer, white streak and all. Of the eight in the test photo it now finds all eight and reads seven.
 
-Reported by Marcos, 9 Dec: "Check the photos I took. The app is not detecting those seals" (a sheet of eight seals printed on paper).
-
+- **Bug fix.** Marcos, 9 Dec: "Check the photos I took. The app is not detecting those seals" (a sheet of eight seals printed on paper).
 - Cause: the finder looked only for lime pixels. On the print the lime came out pale yellow to nearly white, the black came out grey, and the photo found 0 seals.
 - When no lime seal turns up, the finder now looks for bright dots on dark ground, whatever their colour. Each pixel is compared with the box around it, and white paper beside a seal's edge doesn't count. The rest of the finder (the lattice, slashes, left columns and mark) is unchanged, so the stickers read as before.
 - Dots smeared a little by a shaking hand (about half again as tall as they are wide) now count as dots.
 - Most of the printed seals have a white line running through the serial, which fused the digits together. When the characters don't separate, the reader finds that long straight streak and clears it, but only as thick as the streak itself, so digit strokes crossing it stay. This runs only when the first read fails, so the live camera keeps its pace.
 - A seal counts as confirmed with one slash or the mark lost to glare or a fold, not both.
 - The live check also matches a seal by its place and order number, so a middle digit read wrong in the photo or by the camera doesn't stop the check.
-- Test photo: 8 of 8 found in 0.3 s; 7 of 8 read (175, 014, 132, 102, 104, 101, 105), all with the right order number; 181 still reads as "Sin leer". The sticker photos read as before. ([#PR](PRLINK))
+- Test photo: 8 of 8 found in 0.3 s; 7 of 8 read (175, 014, 132, 102, 104, 101, 105), all with the right order number; 181 still reads as "Sin leer". The sticker photos read as before. ([#484](https://github.com/onexmac/ad/pull/484))
 
 ## 0.3.5 · 2026-12-09 08:30
 
@@ -32,7 +31,7 @@ Reported by Marcos, 9 Dec: "Check the photos I took. The app is not detecting th
 Asked by Marcos, 9 Dec: "Also I saw that you were able to map the seals so checked ones should have a green cover with a white check so the user knows that one has been scanned."
 
 - In the live camera, every seal on the list that has been read is covered green with a white check in its middle. A seal not on the list is outlined red, and one not read yet is outlined white.
-- The photo viewer shows the same: checked seals covered green with a white check, and the rest outlined with their order number. ([#PR](PRLINK))
+- The photo viewer shows the same: checked seals covered green with a white check, and the rest outlined with their order number. ([#484](https://github.com/onexmac/ad/pull/484))
 
 ## 0.3.4 · 2026-12-09 08:30
 
@@ -47,7 +46,7 @@ Asked by Marcos, 9 Dec: "Tapping the seal should bring the linked order (fake it
 - Once every seal is locked, the orders fold away, the list comes back in check style with each seal's slip in its grey line, and the check key wakes. Until then it is dimmed and does nothing.
 - In the check view, tapping a seal opens its order's slip.
 - The demo has six pending orders (0442 to 0447, across Barani, Ilios and Castilla). Once each has seals, they come around again.
-- Fixed: the photos on a dispatch slip didn't load on the portal (their path lacked the app's base). ([#PR](PRLINK))
+- Fixed: the photos on a dispatch slip didn't load on the portal (their path lacked the app's base). ([#484](https://github.com/onexmac/ad/pull/484))
 
 ## 0.2.9 · 2026-12-09 08:30
 
@@ -55,7 +54,7 @@ Asked by Marcos, 9 Dec: "Tapping the seal should bring the linked order (fake it
 
 Asked by Marcos, 9 Dec: "Also once the photo is taken add the seals as soon as it is detected."
 
-- Once the seals are found, the list holds one skeleton row for each. Each skeleton becomes its seal the moment that seal is read, and pops in. The card's grey line counts "3 de 8 leídos" as it goes. A seal read twice drops out. ([#PR](PRLINK))
+- Once the seals are found, the list holds one skeleton row for each. Each skeleton becomes its seal the moment that seal is read, and pops in. The card's grey line counts "3 de 8 leídos" as it goes. A seal read twice drops out. ([#484](https://github.com/onexmac/ad/pull/484))
 
 ## 0.2.8 · 2026-12-09 08:30
 
@@ -63,7 +62,7 @@ Asked by Marcos, 9 Dec: "Also once the photo is taken add the seals as soon as i
 
 Asked by Marcos, 9 Dec: "Can the camera button come from the same ui, that way we shrink it into the checkbox once we create the card withy he detected seals."
 
-- When the card is created, the bar's camera key (58 × 50, volt, radius 16) flies to the card's corner on one spring. On the way it becomes the check key: 44 × 44, white with a grey border, radius 15. The camera fades out of it as the check grows in. A new camera key grows back into the bar behind it. ([#PR](PRLINK))
+- When the card is created, the bar's camera key (58 × 50, volt, radius 16) flies to the card's corner on one spring. On the way it becomes the check key: 44 × 44, white with a grey border, radius 15. The camera fades out of it as the check grows in. A new camera key grows back into the bar behind it. ([#484](https://github.com/onexmac/ad/pull/484))
 
 ## 0.2.6 · 2026-12-09 07:20
 
