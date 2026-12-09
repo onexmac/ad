@@ -21,7 +21,7 @@ Asked by Marcos, 9 Dec: "Move the picture icon and create a new one on the right
 - While it is open, every row turns grey except its order number, and a grey check grows at its left.
 - The camera reads every frame on the phone, as fast as the reader keeps up. No servers, no shutter. Each seal it sees is outlined: volt when it is on the list, red when it is not. A seal on the list is checked when its number is read. The square flashes, the check fills volt and a line crosses out the order. Two seconds later the row shrinks out and grows back in below the ones still missing.
 - Where the browser gives no camera stream (the Claude artifact), a tap on the square takes a photo instead, and it is checked the same way.
-- The cards, their lists and what was checked are kept on the phone between visits: eight cards, with their photos while there is room. ([#PR](https://github.com/onexmac/ad/pull/PR))
+- The cards, their lists and what was checked are kept on the phone between visits: eight cards, with their photos while there is room. ([#480](https://github.com/onexmac/ad/pull/480))
 
 ## 0.2.0 · 2026-12-09 07:05
 
@@ -34,7 +34,7 @@ Asked by Marcos, 9 Dec: "Take magi0s kpi and the personal middle icon change it 
 - Each row shows the order (the serial's last three digits) large, the place beside it (VB Valle Barani, VI Valle Ilios, VC Valle Castilla), and the rest of the serial small and grey below.
 - The seal is found by its dots. The lattice on the right anchors it and straightens the serial. The two left columns, the four slashes and the Adelante mark confirm it, and a seal missing any of them is tagged "Sin confirmar".
 - Tesseract (WebAssembly, in its own worker, on the phone) reads the serial character by character. On a desktop, finding the seals takes about 130 ms on a 12 MP photo and reading takes about 40 ms per seal. Not yet timed on a phone.
-- The photo key (grey stroke, rounded square) opens the photo full screen, growing out of the key, with every seal outlined and labelled by its order. It closes with Volver, a pull down or a slide right. ([#PR](https://github.com/onexmac/ad/pull/PR))
+- The photo key (grey stroke, rounded square) opens the photo full screen, growing out of the key, with every seal outlined and labelled by its order. It closes with Volver, a pull down or a slide right. ([#480](https://github.com/onexmac/ad/pull/480))
 
 ## 0.1.5 · 2026-12-09 07:05
 
@@ -42,7 +42,7 @@ Asked by Marcos, 9 Dec: "Take magi0s kpi and the personal middle icon change it 
 
 - The app is the same page, moved from its own repo (onexmac/Kpi) into the portal. Its layers (picker, KPI detail, chat, dispatch detail) open inside the frame instead of over the window.
 - vvs: the frame starts below the status bar, with 28 px corners and a 6 px gutter, on black. The black also shows in the bounce.
-- The version is at the bottom of Inicio. A tap opens this list. ([#PR](https://github.com/onexmac/ad/pull/PR))
+- The version is at the bottom of Inicio. A tap opens this list. ([#480](https://github.com/onexmac/ad/pull/480))
 
 ## 0.1.0 · 2026-10-29 11:47
 
