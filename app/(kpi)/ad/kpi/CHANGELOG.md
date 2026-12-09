@@ -10,6 +10,13 @@ Versions: +0.0.1 a small change, +0.0.2 or +0.0.3 a bigger one, +0.0.5 a big one
 
 Open: none.
 
+## 0.2.6 · 2026-12-09 07:20
+
+**Claude:** Where the seal reader can't load, Sellos says so in plain words instead of waiting forever. The seals still get found and outlined.
+
+- If the reader's files can't be fetched (as in the Claude artifact's viewer), loading gives up at once instead of hanging. Each seal still found shows as "Sin leer · El lector no carga en esta vista", and the photo still outlines every seal. On magi0s the reader loads from the portal and reads as before.
+- The screens no longer show a scrollbar on a desktop browser. ([#PR](https://github.com/onexmac/ad/pull/PR))
+
 ## 0.2.5 · 2026-12-09 07:05
 
 **Claude:** Every card gets a check now. Tap it and it opens into a camera. Point it at the loads and each seal on the list crosses itself off. No shutter button needed.

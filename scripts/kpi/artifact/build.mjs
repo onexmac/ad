@@ -1,11 +1,10 @@
 // KPI as one page for a Claude artifact: the app's own stylesheet and script (tesseract.js bundled in), the images
-// it shows, and the seal reader's OCR files next to it.
+// it shows. The seal reader's OCR files load from jsDelivr (Tesseract's defaults, same versions).
 //   npm i --no-save esbuild@0.24.2      (once per session)
 //   node scripts/kpi/artifact/build.mjs <outDir>
-// Then publish <outDir>/index.html with av/, fotos/ and ocr/ (ocr/lang/ included).
+// Then publish <outDir>/index.html with av/ and fotos/.
 import fs from "node:fs";
 import path from "node:path";
-import { execFileSync } from "node:child_process";
 import * as esbuild from "esbuild";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../../..");
@@ -15,7 +14,6 @@ for (const dir of ["av", "fotos"]) {
   fs.mkdirSync(path.join(OUT, dir), { recursive: true });
   for (const f of fs.readdirSync(path.join(ROOT, "public/ad/kpi", dir))) fs.copyFileSync(path.join(ROOT, "public/ad/kpi", dir, f), path.join(OUT, dir, f));
 }
-execFileSync("node", [path.join(ROOT, "scripts/kpi/ocr-assets.mjs"), path.join(OUT, "ocr")], { stdio: "inherit" });
 
 const css = fs.readFileSync(path.join(APP, "globals.css"), "utf8");
 const logText = fs.readFileSync(path.join(APP, "CHANGELOG.md"), "utf8");
@@ -23,7 +21,7 @@ const version = (/^## (\d+\.\d+\.\d+) ·/m.exec(logText) || [])[1] ?? "";
 const ascii = (s) => JSON.stringify(s).replace(/[\u007f-￿]/g, (c) => "\\u" + c.charCodeAt(0).toString(16).padStart(4, "0"));
 const js = (
   await esbuild.build({
-    stdin: { contents: `import { mountKpi } from "./lib/kpi/app.js"; mountKpi(document.getElementById("kpi"), { assetBase: "", ocrBase: "ocr/", version: ${ascii(version)}, changelog: ${ascii(logText)} });`, resolveDir: ROOT },
+    stdin: { contents: `import { mountKpi } from "./lib/kpi/app.js"; mountKpi(document.getElementById("kpi"), { assetBase: "", ocrBase: "", version: ${ascii(version)}, changelog: ${ascii(logText)} });`, resolveDir: ROOT },
     bundle: true,
     minify: true,
     format: "iife",
