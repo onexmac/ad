@@ -99,8 +99,8 @@
         {
           "slug": "kpi",
           "name": "KPI",
-          "external": "https://adelante-kpi.vercel.app",
-          "code": "https://github.com/onexmac/Kpi"
+          "description": "El tablero de gerencia, las alertas de despacho y los sellos que salen: fotografialos y verificalos con la cámara",
+          "code": "app/(kpi)/ad/kpi"
         }
       ]
     }
