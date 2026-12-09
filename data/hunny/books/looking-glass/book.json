@@ -4,7 +4,7 @@
   "year": "1872",
   "publisher": "Macmillan and Co.",
   "place": "London",
-  "cover": { "cloth": "slate", "foil": "gold", "art": { "src": "cover", "w": 529, "h": 600 } },
+  "cover": { "cloth": "magenta", "foil": "cream", "art": { "src": "cover", "w": 529, "h": 600 } },
   "editions": {
     "en": {
       "title": "Through the Looking-Glass",

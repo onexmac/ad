@@ -50,6 +50,13 @@ Open: from Marcos's notes on Bees of 5 Dec, still to be drawn: Mica smaller on t
 
 The Book of Hunny's text is copied here from `onexmac/magi` (`books_of_hunny/hunny.md` and `miel.md`), with Marcos's yes (3 Dec). `magi` stays the source: when the book changes there, copy it again, leaving out the author's working note.
 
+## 3.0.1 · 2026-12-08 20:54
+
+**Claude:** Through the Looking-Glass steps out of its slate into magenta, lettered in cream like its older sister.
+
+- Marcos, 9 Dec: "Through the looking glass could it be magenta the book cover and whate letters like the Alice book."
+- A new cloth, magenta (#A0205F), for Through the Looking-Glass, with the cream foil Alice's Adventures in Wonderland wears; its accent in the reader follows.
+
 ## 3.0.0 · 2026-12-08 20:42
 
 **Claude:** The odometer rolls over to 3.0.0 for a small one: Hunny now also looks for a new version whenever it comes back to the front, however it gets there.
