@@ -6,7 +6,7 @@ imports it, nothing runs it, and a change made here does nothing. The real files
 can't all live in one folder (Next.js serves routes only from `app/`, GitHub reads workflows only from
 `.github/workflows`, Vercel reads its crons only from `vercel.json`).
 
-Copied from commit `db069bf` on 2026-12-09. After a change to s2, refresh it with
+Copied from commit `e9dac33` on 2026-12-09. After a change to s2, refresh it with
 `node scripts/s2engine/mirror.mjs`; `--check` says whether it is stale.
 
 The route a story takes (the drawing's SHT 01): A feeds → B collect → C gate → D store → E pick → F write →
@@ -18,7 +18,7 @@ What s2 decides by. To change a rule, change the real file (not this copy), neve
 
 | File | Lines | Real place | What it does | Drawing |
 | :--- | ---: | :--- | :--- | :--- |
-| [`s2.json`](rules/s2.json) | 237 | [`data/updatr/s2.json`](../../../../../data/updatr/s2.json) | The rules, as data: feeds, followed games, drops, signals, kinds, run size, fill, cap, nodes | SHT 03, every threshold |
+| [`s2.json`](rules/s2.json) | 245 | [`data/updatr/s2.json`](../../../../../data/updatr/s2.json) | The rules, as data: feeds, followed games, drops, signals, kinds, run size, fill, cap, nodes | SHT 03, every threshold |
 | [`nodes.json`](rules/nodes.json) | 3526 | [`data/updatr/nodes.json`](../../../../../data/updatr/nodes.json) | The nodes' graph: names, kinds, parents, links, phrases; never a taste | SHT 03, NODES |
 
 ## engine/
