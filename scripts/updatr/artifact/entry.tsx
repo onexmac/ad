@@ -6,6 +6,7 @@ import { MagazineScreen } from "@/components/updatr/MagazineScreen";
 import { GridScreen } from "@/components/updatr/GridScreen";
 import { IndexScreen } from "@/components/updatr/IndexScreen";
 import imageMap from "updatr-images";
+import { appReady } from "@/components/loading/gate";
 
 // The app's version and its list of changes, carried in the page by the build (a lab has neither).
 declare const __UPDATR_VERSION__: string;
@@ -34,8 +35,18 @@ const read = (): View | null => {
   return h === "grid" || h === "index" || h === "issue" ? h : null;
 };
 
+/** How long the app's loading screen waits for its first screen at most (components/loading/BarGate.tsx, CAP). */
+const READY_CAP = 6000;
+
 function App() {
   const [v, setV] = useState<View>(() => read() ?? "issue");
+  // A lab has no loading screen, but the app waits for the moment it would go (the cover clip fades in then,
+  // the first trailer warms): the same readiness, its first screen and the clip, without the screen.
+  useEffect(() => {
+    const timers: number[] = [];
+    void appReady(null, READY_CAP, timers);
+    return () => timers.forEach(clearTimeout);
+  }, []);
   useEffect(() => {
     const on = () => {
       const next = read();

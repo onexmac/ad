@@ -165,6 +165,11 @@ export function Mast() {
  * holds the bar (`LD_WAIT`, components/loading/gate.ts) until it can play,
  * or until it is clear it won't (then its still is the picture). Starting
  * it, not only preloading it: iOS fetches a clip's frames only once it plays.
+ *
+ * It is never seen under the loading screen, and never turns up at once
+ * (Marcos, 10 Dec: "Fade in the cover video. It cannot show until the
+ * loading screen has load"): it stays clear until the screen has gone and it
+ * has its frames (or its still stands in), then fades in (CLIP_IN).
  */
 /**
  * The cover's picture, faded out as the page is pulled down to the calendar
@@ -197,25 +202,63 @@ export function HoldMark() {
   );
 }
 
+/** The clip's fade in, once the loading screen has gone: soft, and long enough to be seen. */
+const CLIP_IN = { duration: 1.1, ease: [0.25, 0.1, 0.25, 1] as const };
+/** A beat after the screen goes, so the fade is seen on its own. */
+const CLIP_AFTER = 0.15;
+/** A clip still not playing this long after the screen has gone fades in all the same: its still stands in until its frames come. */
+const CLIP_WAIT = 2500;
+
 export function CoverClip({ clip }: { clip: Cover }) {
   const video = useRef<HTMLVideoElement>(null);
   const here = useInView(video, { root: useFrame(), amount: 0.5 });
   const calm = useReducedMotion();
   const shown = useRef(here);
+  // How much of it shows: nothing until the loading screen has gone.
+  const seen = useMotionValue(0);
   useEffect(() => {
     const v = video.current;
     if (!v) return;
+    let ready = false;
+    let gone = false;
+    let late: number | undefined;
+    let fade: { stop: () => void } | undefined;
+    const show = () => {
+      if (!ready || !gone || fade) return;
+      window.clearTimeout(late);
+      if (calm) return seen.set(1);
+      fade = animate(seen, 1, { ...CLIP_IN, delay: CLIP_AFTER });
+      // Kept clear, it may have been held back: it plays as it comes in.
+      if (shown.current && v.paused) v.play().catch(() => {});
+    };
     const done = () => {
       v.removeAttribute(LD_WAIT);
       if (!shown.current) v.pause();
+      ready = true;
+      show();
     };
-    if (calm) return done();
-    // Set here too: a clip plays by itself only when the element itself is muted.
-    v.muted = true;
-    // Playing means it has its frames; refused (low power) or failed, its still stands in. Either way the bar may go.
-    // (Not `canplay`: the clip starts loading from the server's page, and may be ready before this runs.)
-    v.play().then(done, done);
-  }, [calm]);
+    const off = onLoaded(() => {
+      gone = true;
+      late = window.setTimeout(() => {
+        ready = true;
+        show();
+      }, CLIP_WAIT);
+      show();
+    });
+    if (calm) done();
+    else {
+      // Set here too: a clip plays by itself only when the element itself is muted.
+      v.muted = true;
+      // Playing means it has its frames; refused (low power) or failed, its still stands in. Either way the bar may go.
+      // (Not `canplay`: the clip starts loading from the server's page, and may be ready before this runs.)
+      v.play().then(done, done);
+    }
+    return () => {
+      off();
+      window.clearTimeout(late);
+      fade?.stop();
+    };
+  }, [calm, seen]);
   useEffect(() => {
     shown.current = here;
     const v = video.current;
@@ -226,7 +269,24 @@ export function CoverClip({ clip }: { clip: Cover }) {
     v.play().catch(() => {});
   }, [here, calm]);
   const wait = { [LD_WAIT]: "" };
-  return <video ref={video} {...wait} src={clip.clip} poster={clip.still} muted loop playsInline disablePictureInPicture disableRemotePlayback preload="auto" aria-hidden tabIndex={-1} className="hy-clip" />;
+  return (
+    <motion.video
+      ref={video}
+      {...wait}
+      src={clip.clip}
+      poster={clip.still}
+      muted
+      loop
+      playsInline
+      disablePictureInPicture
+      disableRemotePlayback
+      preload="auto"
+      aria-hidden
+      tabIndex={-1}
+      className="hy-clip"
+      style={{ opacity: seen }}
+    />
+  );
 }
 
 /**

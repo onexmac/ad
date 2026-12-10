@@ -103,17 +103,6 @@ const KEY = BAR_H - 10;
  * 16 grid: two bars corner to corner, and the size that inks that share.
  */
 const X_CUT = "M4 4L12 12M12 4L4 12";
-/**
- * Folio's round key draws its x, a small cap with some script (Marcos, 10 Dec:
- * "X on the menu circle should be small caps, more a bit more script, it has
- * that one diagonal with flair"): the falling diagonal a broad-nib stroke that
- * enters on a point, swells through the crossing and leaves in a swash; the
- * rising one a hairline. On a 32 grid, centred on its core, the crossing (16,
- * 16); the swash is left out of the centring.
- */
-const SCRIPT_X =
-  "M9.5 8.2C12 10 14.8 12.9 16.96 15.13C19.1 17.4 22.3 21.2 23.6 23.6C24.6 25.3 26.8 25.2 28.8 23.6C26.6 26.2 23.6 26.1 22.2 24.5C20.4 22.4 17.4 19.3 15.04 16.87C12.8 14.5 10.4 11.4 9.5 8.2Z";
-const SCRIPT_X_HAIR = "M22.4 8.4C19.6 11.4 13.6 19 9.6 23.6";
 const X_SHARE = 0.48;
 const X_SIZE = (16 * KEY * X_SHARE) / (8 + ARROW_WEIGHT * Math.SQRT2);
 /**
@@ -854,16 +843,11 @@ export function BottomBar({
               style={{ pointerEvents: isOpen ? "auto" : "none", WebkitTapHighlightColor: "transparent" }}
             >
               {ROUND ? (
-                // Round, the x is drawn: a small cap with one diagonal of flair (SCRIPT_X).
-                <motion.svg
-                  viewBox="0 0 32 32"
-                  aria-hidden
-                  className="u-key-xs block flex-none"
-                  style={{ scale: closeIn, rotate: closeSpin, opacity: closeShown }}
-                >
-                  <path d={SCRIPT_X} fill="currentColor" />
-                  <path d={SCRIPT_X_HAIR} fill="none" stroke="currentColor" strokeWidth={0.8} strokeLinecap="round" />
-                </motion.svg>
+                // Round, the x is a letter: Newsreader's roman, one diagonal heavy and one a hairline (Marcos, 10 Dec:
+                // "Don't draw the x use a typography", "Newsreader but not italic").
+                <motion.span aria-hidden className="u-key-xs block flex-none" style={{ scale: closeIn, rotate: closeSpin, opacity: closeShown }}>
+                  x
+                </motion.span>
               ) : (
                 <motion.svg
                   width={X_SIZE}

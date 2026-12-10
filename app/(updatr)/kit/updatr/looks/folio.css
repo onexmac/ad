@@ -1141,12 +1141,15 @@
 [data-theme="hyperion"][data-paint="folio"] .u-key-x {
   color: var(--on-scrim);
 }
-/* Its x, drawn: a small cap with one diagonal of flair (Marcos, 10 Dec). The
-   glyph's crossing is the svg's centre (core); a hair above the disc's middle. */
+/* Its x, a letter: Newsreader's roman at its display size (Marcos, 10 Dec: "Newsreader but not italic"),
+   where one diagonal is heavy and the other a hairline. Its ink sits by itself a hair (0.8 px) above the
+   disc's middle, where core sets it: no lift. */
 [data-theme="hyperion"][data-paint="folio"] .u-key-xs {
-  width: 34px;
-  height: 34px;
-  translate: 0 -0.5px;
+  font-family: var(--fo-text);
+  font-size: 38px;
+  font-weight: 400;
+  font-variation-settings: "opsz" 72;
+  line-height: 1;
 }
 /* A piece's words open its post. */
 [data-theme="hyperion"][data-paint="folio"] .fo-tap {
