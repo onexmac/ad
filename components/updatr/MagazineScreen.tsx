@@ -1444,7 +1444,7 @@ export function MagazineScreen({
           — Algorithm
         </h2>
         <p className="mono mt-3 text-ink-soft">The issue, in points of a hundred</p>
-        <AlgorithmPanel stories={storiesAt} />
+        <AlgorithmPanel stories={storiesAt} used={ed.daily ? { watched: plan.own, sources: plan.sources, random: plan.random } : null} />
       </div>
     ),
   });

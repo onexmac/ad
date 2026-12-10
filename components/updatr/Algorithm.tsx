@@ -18,11 +18,16 @@ import { topTopics, useTaste } from "@/lib/updatr/taste";
  * minus and plus at the bars' far end, and Random, the pool, which holds what
  * the other two leave (lib/updatr/mix.ts). Points taken from a row go to the
  * pool; a row only grows by what the pool holds. A finger on the bars sets
- * the row where it is. Each row says how many stories its part gives at this
- * mix; under Random, the topics it searches for.
+ * the row where it is. Each row says how many stories its part gives: in a
+ * day's edition, the ones it has; in an older week's, the ones this mix would
+ * give it. Under Random, the topics it searches for.
  *
  * In the look's own colours: lit bars in the ink, Random's in the accent,
- * unlit ones in the steel.
+ * unlit ones in the steel. What s2 really used in the edition that is open
+ * sits beside what is set (Marcos, 9 Dec: "faint orange fill the real amount
+ * of bars the random was used on each edition. So we have what we set and
+ * what was really used by s2"): each row says its share, and Random's bars
+ * past its setting fill in the accent, faint, as far as the edition took it.
  */
 
 const BARS = 100 / STEP;
@@ -38,11 +43,15 @@ const TOPIC_H = Math.max(22, 2 * harmonics(PANEL_R, 1 + PANEL_PAD));
 
 type Row = "watched" | "sources";
 
-export function AlgorithmPanel({ stories }: { stories: (m: Parts) => Parts }) {
+export function AlgorithmPanel({ stories, used }: { stories: (m: Parts) => Parts; used?: Parts | null }) {
   const mix = useMix();
+  // The edition's own stories, part by part, as points of a hundred (a day's edition only: an older week has no run to read).
+  const total = used ? used.watched + used.sources + used.random : 0;
+  const real = used && total ? { watched: Math.round((100 * used.watched) / total), sources: Math.round((100 * used.sources) / total), random: Math.round((100 * used.random) / total) } : null;
   useTaste();
   const topics = topTopics(6);
-  const shown = stories(mix);
+  // A day's edition counts its own stories (the mix steers the next run, not this one); an older week, what the mix would give it.
+  const shown = used ?? stories(mix);
   const changed = mix.watched !== DEFAULT_MIX.watched || mix.sources !== DEFAULT_MIX.sources;
 
   /** A row set to `v` (whole bars), never past what it has plus the pool. */
@@ -76,9 +85,9 @@ export function AlgorithmPanel({ stories }: { stories: (m: Parts) => Parts }) {
             <span className="mono shrink-0 text-ink-faint">Default</span>
           )}
         </div>
-        <Bars name="Watched" value={mix.watched} stories={shown.watched} mark={DEFAULT_MIX.watched} onSet={(v) => set("watched", v)} room={mix.random} />
-        <Bars name="Sources" value={mix.sources} stories={shown.sources} mark={DEFAULT_MIX.sources} onSet={(v) => set("sources", v)} room={mix.random} />
-        <Bars name="Random" value={mix.random} stories={shown.random} mark={randomOf(DEFAULT_MIX)} hot />
+        <Bars name="Watched" value={mix.watched} stories={shown.watched} mark={DEFAULT_MIX.watched} onSet={(v) => set("watched", v)} room={mix.random} used={real?.watched} />
+        <Bars name="Sources" value={mix.sources} stories={shown.sources} mark={DEFAULT_MIX.sources} onSet={(v) => set("sources", v)} room={mix.random} used={real?.sources} />
+        <Bars name="Random" value={mix.random} stories={shown.random} mark={randomOf(DEFAULT_MIX)} used={real?.random} hot />
 
         <div className="u-hud-rail mt-5">
           <span className="u-hud-label">Topics</span>
@@ -101,7 +110,11 @@ export function AlgorithmPanel({ stories }: { stories: (m: Parts) => Parts }) {
           <p className="mono mt-[10px] text-ink-faint">What you like, follow and open: its topics show here.</p>
         )}
       </div>
-      <p className="mono mt-4 text-ink-faint">Counts from your next visit. Random&apos;s stories come with the next daily run.</p>
+      <p className="mono mt-4 text-ink-faint">
+        {real
+          ? "The stories and Used: what s2 really gave this edition. Faint bars: Random past your setting, filling in for the parts that came up short. A change counts from the next run."
+          : "Counts from your next visit. Random's stories come with the next daily run."}
+      </p>
     </>
   );
 }
@@ -118,6 +131,7 @@ function Bars({
   mark,
   onSet,
   room = 0,
+  used,
   hot = false,
 }: {
   name: string;
@@ -129,10 +143,14 @@ function Bars({
   onSet?: (v: number) => void;
   /** What the pool holds: the most this row can grow. */
   room?: number;
+  /** What s2 really gave this part in the edition that is open, in points of a hundred. */
+  used?: number;
   hot?: boolean;
 }) {
   const track = useRef<HTMLDivElement>(null);
   const lit = value / STEP;
+  // Random's bars as far as the edition took it: the faint fill past what is set.
+  const took = hot && used !== undefined ? Math.round(used / STEP) : 0;
   const at = (x: number) => {
     const r = track.current?.getBoundingClientRect();
     if (!r || !r.width) return value;
@@ -155,6 +173,7 @@ function Bars({
         <span className="mono min-w-0 flex-1 truncate text-ink-soft">
           {pad(stories)} {stories === 1 ? "story" : "stories"}
         </span>
+        {used !== undefined ? <span className={`mono shrink-0 ${hot ? "u-hud-used" : "text-ink-faint"}`}>Used {pad(used)}%</span> : null}
         <span className={`u-hud-value ${hot ? "text-accent" : ""}`}>
           {pad(value)}
           <span className="mono ml-[2px] text-[10px] text-ink-soft">%</span>
@@ -185,7 +204,7 @@ function Bars({
                 {Array.from({ length: GROUP }, (_, j) => {
                   const i = g * GROUP + j;
                   return (
-                    <span key={j} className={`u-hud-bar ${i < lit ? (hot ? "u-hud-bar-hot" : "u-hud-bar-on") : ""}`}>
+                    <span key={j} className={`u-hud-bar ${i < lit ? (hot ? "u-hud-bar-hot" : "u-hud-bar-on") : i < took ? "u-hud-bar-used" : ""}`}>
                       {mark !== undefined && mark > 0 && i === mark / STEP - 1 ? <span className="u-hud-mark" aria-hidden /> : null}
                     </span>
                   );
