@@ -1141,13 +1141,12 @@
 [data-theme="hyperion"][data-paint="folio"] .u-key-x {
   color: var(--on-scrim);
 }
-/* Its x, the display serif's, as the folio number it replaces is set (Marcos, 10 Dec: "use a serif x"). */
+/* Its x, drawn: a small cap with one diagonal of flair (Marcos, 10 Dec). The
+   glyph's crossing is the svg's centre (core); a hair above the disc's middle. */
 [data-theme="hyperion"][data-paint="folio"] .u-key-xs {
-  font-family: var(--fo-display);
-  font-size: 34px;
-  line-height: 1;
-  /* The glyph's x-height sits low in its line: lift it onto the disc's centre (core). */
-  translate: 0 -3px;
+  width: 34px;
+  height: 34px;
+  translate: 0 -0.5px;
 }
 /* A piece's words open its post. */
 [data-theme="hyperion"][data-paint="folio"] .fo-tap {

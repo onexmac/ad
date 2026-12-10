@@ -153,7 +153,7 @@ function ItemPaper({ ctx, item, k, open, variant, note }: { ctx: Ctx; item: Item
         <Sup item={item} />
       </button>
       <div className={`relative min-h-0 flex-1 overflow-hidden ${open ? "" : "pointer-events-none"}`}>
-        <PaperStill less={BAND}>
+        <PaperStill less={BAND} focus={item.focus?.y}>
           <Pic ctx={ctx} item={item} k={k} variant={variant} />
         </PaperStill>
         <div className="pointer-events-none absolute inset-x-0 top-0 flex flex-wrap gap-[6px] bg-gradient-to-b from-scrim/70 to-transparent px-4 pb-10 pt-3 text-on-scrim">

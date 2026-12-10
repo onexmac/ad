@@ -47,12 +47,16 @@ import { NEW_VERSION, NewVersion } from "./NewVersion";
 import { posterId, posterItem } from "@/lib/updatr/posterItem";
 import { Watching } from "./Watching";
 import { Arrow } from "./Arrow";
+import { frameErrors, guardFrames } from "@/lib/updatr/frame-guard";
 import { GROW_SPRING, Grow } from "./Grow";
 import { Page, snapOff, usePageProgress, useSnapPages } from "./Pages";
 import { Frame, FrameScope, useFrame } from "./Frame";
 import { contentY, frameRef, lockScroll, scrollTarget, scrollToY, scrollTop, viewRect } from "@/lib/updatr/scroller";
 import { SyncBlock } from "./SyncBlock";
 import { useSyncLifecycle } from "@/lib/updatr/sync";
+
+// One callback that throws must not freeze every animation in the issue (lib/updatr/frame-guard.ts).
+guardFrames();
 
 /* ---------- navigation ---------- */
 
@@ -1555,6 +1559,7 @@ export function MagazineScreen({
               Bench · New edition
             </button>
             <TelemetryReadout lookup={(id) => everything.find((i) => i.id === id)} />
+            <FrameErrorsReadout />
           </>
         ) : null}
         <p className="mono mt-6 text-ink-faint">
@@ -1785,6 +1790,34 @@ function Countdown({ item, folio, franchise, onOpen }: { item: Item; folio: stri
         <span className="u-sub mt-2 line-clamp-3 text-[28px] font-medium leading-[1.02] tracking-[-0.035em]">{item.title}</span>
         <span className="mt-2 line-clamp-3 text-[14px] leading-[1.45] text-ink-soft">{item.dek}</span>
       </motion.button>
+    </div>
+  );
+}
+
+/**
+ * The workshop's list of what threw inside motion's frame loop on this device
+ * (lib/updatr/frame-guard.ts), newest first: caught, so nothing froze, and
+ * kept so the cause can be found. A bench tool: it stays in the lab.
+ */
+function FrameErrorsReadout() {
+  const [list] = useState(frameErrors);
+  if (!list.length) return null;
+  return (
+    <div className="mt-6 border-t border-ink pt-3">
+      <div className="flex items-baseline justify-between">
+        <span className="u-part text-[14px] font-medium">Frame errors</span>
+        <span className="mono text-ink-soft">Bench</span>
+      </div>
+      <ol className="mt-2">
+        {list.map((e, i) => (
+          <li key={i} className="border-t border-rule py-2 text-[13px] leading-tight">
+            <span className="block">{e.message}</span>
+            <span className="mono block text-ink-soft">
+              {new Date(e.at).toLocaleString()} · {e.where}
+            </span>
+          </li>
+        ))}
+      </ol>
     </div>
   );
 }

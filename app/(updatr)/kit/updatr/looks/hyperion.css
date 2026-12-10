@@ -609,9 +609,9 @@
 /*
  * The next seasons as cards that cover their page (hyperion.tsx, NextCards):
  * a grid from under the rail to the bottom bar, edge to edge, a seam between
- * cards. Two columns of equal rows; the soonest, which comes first, takes the
- * largest card (of three, the page's width; of five, two rows). One or two
- * cards run the page's width.
+ * cards. Two columns of equal rows, four cards at most (more run on to the
+ * next page); the soonest, which comes first, takes the largest card (of
+ * three, the page's width). One or two cards run the page's width.
  */
 [data-theme="hyperion"] .hy-cards {
   display: grid;
@@ -626,9 +626,6 @@
 }
 [data-theme="hyperion"] .hy-cards[data-cards="3"] > :first-child {
   grid-column: span 2;
-}
-[data-theme="hyperion"] .hy-cards[data-cards="5"] > :first-child {
-  grid-row: span 2;
 }
 [data-theme="hyperion"] .hy-card-cell {
   position: relative;

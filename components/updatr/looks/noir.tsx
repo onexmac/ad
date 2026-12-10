@@ -82,7 +82,7 @@ function ItemPaper({ ctx, item, k, n, note, open, variant }: { ctx: Ctx; item: I
   return (
     <div className="absolute inset-0 flex flex-col">
       <div className={`relative min-h-0 flex-1 overflow-hidden ${open ? "" : "pointer-events-none"}`}>
-        <PaperStill less={BAND}>
+        <PaperStill less={BAND} focus={item.focus?.y}>
           <Pic ctx={ctx} item={item} k={k} variant={variant} />
         </PaperStill>
       </div>

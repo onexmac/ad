@@ -575,8 +575,11 @@ export function PieceStage({ children }: { children: ReactNode }) {
         const run = state.current;
         const page = piece.page;
         if (!page) {
+          // Off a page's clock (a tall page, or none): simply there, whatever it was doing before.
           piece.there = true;
           piece.place(true, true);
+          piece.gone = false;
+          piece.clear(false, true);
           return () => {};
         }
         let board = boards.current.get(page);

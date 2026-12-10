@@ -118,8 +118,47 @@ const POP_PULL = 200;
 const SLIDE_PULL = 140;
 const SWIPE_PX = 90;
 
-/** The share of the screen the keyboard took last time (a phone's is near this). */
-let keyboardShare = 0.42;
+/**
+ * The share of the screen the keyboard takes, its bar of arrows and the check
+ * with it: measured on this device the last time it came up, and kept; until
+ * then a share a touch over a phone's (0.44 with the bar), so the box waits
+ * above where the keyboard will be, never under it.
+ */
+const SHARE_KEY = "updatr.keyboardShare";
+const SHARE_GUESS = 0.47;
+let keyboardShare: number | null = null;
+function shareOf() {
+  if (keyboardShare === null) {
+    try {
+      const kept = parseFloat(localStorage.getItem(SHARE_KEY) ?? "");
+      keyboardShare = kept > 0.2 && kept < 0.7 ? kept : SHARE_GUESS;
+    } catch {
+      keyboardShare = SHARE_GUESS;
+    }
+  }
+  return keyboardShare;
+}
+function keepShare(share: number) {
+  keyboardShare = share;
+  try {
+    localStorage.setItem(SHARE_KEY, share.toFixed(3));
+  } catch {}
+}
+/** How long the box waits for a touch keyboard to come up before it takes the frame's bottom. */
+const KEYBOARD_WAIT = 900;
+
+/**
+ * Safari pans the page up to show a field it thinks the keyboard covers, the
+ * frame with it (Marcos, 10 Dec: "I was trying to write a comment, and box flew
+ * away. When I tap it back it was overlapping with part of the keyboard": the
+ * box waited under where the keyboard really came, Safari panned the page off
+ * the screen, and the box, which followed the pan, chased it). The box keeps
+ * above the keyboard on its own, so the page is put back where it stands.
+ */
+function unpan() {
+  const vv = window.visualViewport;
+  if ((vv?.offsetTop ?? 0) > 0.5 || window.scrollY > 0.5) window.scrollTo(0, 0);
+}
 
 /**
  * Keeps the frame's width and the keyboard's top (both in the layer's own
@@ -139,34 +178,42 @@ function useMeasure(
     const measure = () => {
       const el = layer.current;
       if (!el) return;
+      unpan();
       const r = el.getBoundingClientRect();
       frame.left.set(r.left);
       frame.top.set(r.top);
       frame.h.set(r.height);
       const vv = window.visualViewport;
-      let kb = vv ? vv.offsetTop + vv.height - r.top : r.height;
+      // The keyboard's top is the visible viewport's height, the page unpanned.
+      // Never its pan added (`offsetTop`): a box that follows the pan gives
+      // Safari another reason to pan, and the two chase off the screen.
+      let kb = (vv?.height ?? window.innerHeight) - r.top;
       if (vv && vv.height < window.innerHeight - 80) {
+        if (!seen) keepShare(1 - vv.height / window.innerHeight);
         seen = true;
-        keyboardShare = 1 - vv.height / window.innerHeight;
-      } else if (touch && !seen && performance.now() - t0 < 700) {
-        // The keyboard is on its way: wait for it where it will be, so the
-        // field it covers doesn't make Safari pan the page to show it.
-        kb = Math.min(kb, window.innerHeight * (1 - keyboardShare) - r.top);
+      } else if (touch && !seen && performance.now() - t0 < KEYBOARD_WAIT) {
+        // The keyboard is on its way: wait for it where it will be (a touch
+        // above), so no part of the box is under it and Safari has nothing to pan for.
+        kb = Math.min(kb, window.innerHeight * (1 - shareOf()) - r.top);
       }
       w.set(r.width);
       floor.set(Math.min(r.height, kb));
     };
     measure();
-    const late = window.setTimeout(measure, 720);
+    const late = window.setTimeout(measure, KEYBOARD_WAIT + 20);
     const vv = window.visualViewport;
     vv?.addEventListener("resize", measure);
     vv?.addEventListener("scroll", measure);
     window.addEventListener("resize", measure);
+    window.addEventListener("scroll", unpan, { passive: true });
     return () => {
       clearTimeout(late);
       vv?.removeEventListener("resize", measure);
       vv?.removeEventListener("scroll", measure);
       window.removeEventListener("resize", measure);
+      window.removeEventListener("scroll", unpan);
+      // Whatever Safari did while it was open, the page is left where it stands.
+      unpan();
     };
   }, [layer, w, floor, frame.left, frame.top, frame.h]);
 }
