@@ -185,6 +185,22 @@
 [data-theme="hyperion"][data-paint="folio"] .hy-cap {
   background: var(--ground);
 }
+/*
+ * Papers alternate sides (Marcos, 10 Dec: "Alternate the images, one on the
+ * left one on the right that way the text have a better sense of chunking"):
+ * every other paper (hyperion.tsx, FLIPS) hangs its label on the right, so
+ * its picture shows on the left, and its play key goes with the label. Its
+ * margin and gutter swap.
+ */
+[data-theme="hyperion"][data-paint="folio"] .hy-paper-flip .hy-cap {
+  left: auto;
+  right: 0;
+  padding: 0 var(--hy-margin) 0 var(--hy-gutter);
+}
+[data-theme="hyperion"][data-paint="folio"] .hy-paper-flip .hy-key-paper {
+  left: auto;
+  right: 0;
+}
 /* No brackets: a plate is framed by the paper. */
 [data-theme="hyperion"][data-paint="folio"] .hy-brackets {
   display: none;

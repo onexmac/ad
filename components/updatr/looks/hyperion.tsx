@@ -14,7 +14,7 @@ import { PlayGlyph } from "../Detail";
 import { PressLike } from "../PressLike";
 import { useFrame } from "../Frame";
 import { LD_WAIT, onLoaded } from "@/components/loading/gate";
-import { PREVIEW } from "@/lib/updatr/lab";
+import { PAINT, PREVIEW } from "@/lib/updatr/lab";
 import { likelihood, recordForward } from "@/lib/updatr/taste";
 import { glanceSeconds, useStay } from "@/lib/updatr/telemetry";
 import { FlapText } from "@/components/noticss/b/Flap";
@@ -598,13 +598,22 @@ const SEAM = 4;
 const CARRY = "32%";
 const CARRIED = { type: "spring", stiffness: 210, damping: 30, mass: 0.9 } as const;
 
-function Carried({ open, children }: { open: boolean; children: ReactNode }) {
+function Carried({ open, flip = false, children }: { open: boolean; flip?: boolean; children: ReactNode }) {
   return (
-    <motion.div initial={false} animate={{ x: open ? "0%" : CARRY }} transition={CARRIED} className="absolute inset-0">
+    <motion.div initial={false} animate={{ x: open ? "0%" : flip ? `-${CARRY}` : CARRY }} transition={CARRIED} className="absolute inset-0">
       {children}
     </motion.div>
   );
 }
+
+/**
+ * The folio paint alternates its papers' sides (Marcos, 10 Dec: "Alternate the
+ * images, one on the left one on the right that way the text have a better
+ * sense of chunking"): every other paper hangs its label on the right
+ * (folio.css, hy-paper-flip) and its folded picture is carried left, so what
+ * shows of it is its middle.
+ */
+const FLIPS = PAINT === "folio";
 
 /** The open paper's caption is the page's one block of the accent. */
 const cap = (open: boolean) => `hy-cap ${open ? "tone-accent" : ""}`;
@@ -694,12 +703,15 @@ function ItemPaper({
   watch = false,
   roll = null,
   here = false,
+  flip = false,
 }: {
   ctx: Ctx;
   item: Item;
   k: string;
   open: boolean;
   variant?: "a" | "b";
+  /** Its label on the right and its picture carried left (FLIPS). */
+  flip?: boolean;
   watch?: boolean;
   /** What its trailer's player does (a trailer's page decides: TrailersPage). */
   roll?: Roll;
@@ -726,12 +738,12 @@ function ItemPaper({
   // Gone, the caption takes no taps: the keys under it do.
   const groundShown = useTransform(ground, (g) => (g > 0.01 ? "visible" : "hidden"));
   return (
-    <div ref={box} className={`absolute inset-0 overflow-hidden ${open ? "" : "pointer-events-none"}`} style={{ touchAction: "pan-y pinch-zoom" }} {...judge.bind}>
+    <div ref={box} className={`absolute inset-0 overflow-hidden ${open ? "" : "pointer-events-none"} ${flip ? "hy-paper-flip" : ""}`} style={{ touchAction: "pan-y pinch-zoom" }} {...judge.bind}>
       {/* The keys lie under the picture: they show where its glitch has taken it away, never over what is left. */}
       {open ? <JudgeKeys judge={judge} /> : null}
       <motion.div className="absolute inset-0" style={glitch}>
         <PaperStill className="hy-still">
-          <Carried open={open}>
+          <Carried open={open} flip={flip}>
             <Pic ctx={ctx} item={item} k={k} variant={variant} still={watch} />
           </Carried>
           {mode && item.video ? <PaperPlayer key={item.video.id} video={item.video} play={mode === "play"} clock={clock} /> : null}
@@ -885,7 +897,7 @@ function ItemPapers({
       papers={items.map((item, i) => ({
         key: item.id,
         name: item.title,
-        render: (open) => <ItemPaper ctx={ctx} item={item} k={keyOf(item)} open={open} variant={variant} watch={watch} here={here} roll={rollOf?.(i) ?? null} />,
+        render: (open) => <ItemPaper ctx={ctx} item={item} k={keyOf(item)} open={open} variant={variant} watch={watch} here={here} roll={rollOf?.(i) ?? null} flip={FLIPS && i % 2 === 1} />,
       }))}
     />
   );
