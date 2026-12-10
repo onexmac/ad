@@ -341,7 +341,7 @@ async function main() {
   if (!EDITIONS.includes(run)) throw new Error(`--edition: one of ${EDITIONS.join(", ")}`);
   // The full edition's sections run to half as many pages again (FULL in
   // lib/updatr/issue.ts), so it keeps as many more stories, trailers (pages of
-  // five) and Shorts (pages of four) to fill them; the next morning's run is
+  // five) to fill them (Shorts and reveals have no limit); the next morning's run is
   // back to a morning's.
   const full = run === "full";
   const pages = (n, page = 1) => (full ? Math.ceil((n / page) * FULL) * page : n);

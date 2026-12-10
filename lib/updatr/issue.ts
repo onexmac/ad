@@ -31,7 +31,7 @@ export type Issue = {
   cover?: Item;
   feature?: Item;
   dossier?: { franchise: Franchise; items: Item[] };
-  /** Every new collab, skin and character with a picture (Marcos, 8 Dec), the reader's own first, then the games' own reveals: WARDROBE at most. */
+  /** Every new collab, skin and character with a picture (Marcos, 8 Dec), the reader's own first, then the games' own reveals: all of them, on as many pages as they take. */
   wardrobe: Item[];
   grid: Item[];
   /** Two big landscape pictures on a page. */
@@ -84,13 +84,16 @@ export type Issue = {
 
 const byNewest = (a: Item, b: Item) => (b.date ?? "").localeCompare(a.date ?? "");
 const MAX_BRIEFS = 4;
-/** The wardrobe's most: three pages of plates, the third when there is enough (Marcos, 8 Dec: "Add one more page to wardrobe when content is enough"). */
-const WARDROBE = 12;
+/**
+ * The wardrobe's most: none. It runs to as many pages as it has plates
+ * (Marcos, 9 Dec: "Why shorts have limited? Same with wardrobe and watched posters (if it paginates then it paginates)"); it was three pages, the third when there was enough (8 Dec).
+ */
+const WARDROBE = Infinity;
 const MAX_TRAILERS = 19;
 /** How many of those are the channels' (the week keeps as many: TRAILERS, scripts/updatr/channels.mjs): three playlists of five. */
 const MAX_REELS = 15;
-/** The Shorts' most: two pages of four (SHORTS, scripts/updatr/channels.mjs). */
-const MAX_SHORTS = 8;
+/** The Shorts' most: none, as many pages of four as the week brings (SHORTS, scripts/updatr/channels.mjs; Marcos, 9 Dec: "Why shorts have limited? Same with wardrobe and watched posters (if it paginates then it paginates)"). */
+const MAX_SHORTS = Infinity;
 /** The other half's stories' videos only fill the pages up to here: they are stories elsewhere. */
 const MIN_TRAILERS = 8;
 /**
@@ -105,8 +108,8 @@ export const FULL = 1.5;
 export const isReel = (i: Item) => i.reel === true;
 /** A film's or TV show's trailer, not a game's (scripts/updatr/s2/screen.mjs). */
 export const isScreen = (i: Item) => i.reel === true && (i.franchise === "film" || i.franchise === "tv");
-/** Film & TV's most: two playlists of five (perWeek in data/updatr/s2.json). */
-const MAX_SCREEN = 10;
+/** Film & TV's most: none, as many playlists of five as the week keeps (perWeek in data/updatr/s2.json; Marcos, 9 Dec: "Why shorts have limited? Same with wardrobe and watched posters (if it paginates then it paginates)"). */
+const MAX_SCREEN = Infinity;
 /** One of the magazines' pieces (scripts/updatr/s2/magz.mjs), not games news. */
 export const isMagz = (i: Item) => i.franchise === "magz";
 /** One of the magazines' photoshoots (scripts/updatr/s2/shoots.mjs). */

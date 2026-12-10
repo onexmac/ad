@@ -3,7 +3,10 @@
  * is kept only if YouTube itself answers for it (oEmbed: the video exists and
  * may be embedded), with the title and channel YouTube gives, whether it is a
  * Short (taller than wide) and a still that exists. Nothing is guessed: a URL
- * that does not check out is dropped.
+ * that does not check out is dropped. oEmbed answers even for a video that
+ * won't play in another site's player (F1's, an age-restricted one: SYRN's
+ * lingerie collection), so its embed page is asked too, as the app's player
+ * asks it (playsEmbedded).
  */
 
 const ID = /^[A-Za-z0-9_-]{11}$/;
@@ -50,14 +53,34 @@ async function exists(url) {
   }
 }
 
-/** The stored video for a URL, or null when YouTube does not answer for it. */
+/**
+ * Whether YouTube plays the video in another site's player: its embed page,
+ * asked as the app's player asks it (from the portal), says UNPLAYABLE for
+ * one whose owner turned embedding off and for an age-restricted one ("Sorry,
+ * this content is age-restricted"), OK for one that plays. When the page
+ * can't tell (no answer, a sign-in wall), it counts as playing: the oEmbed
+ * check has passed.
+ */
+export async function playsEmbedded(id) {
+  try {
+    const res = await get(`https://www.youtube.com/embed/${id}`, { headers: { Referer: "https://magi0s.vercel.app/", "Accept-Language": "en" } });
+    if (!res.ok) return true;
+    const m = (await res.text()).match(/previewPlayabilityStatus\\?":\{\\?"status\\?":\\?"([A-Z_]+)\\?"(?:,\\?"reason\\?":\\?"([^"\\]*))?/);
+    if (!m) return true;
+    return !(m[1] === "UNPLAYABLE" || /age-restricted|confirm your age/i.test(m[2] ?? ""));
+  } catch {
+    return true;
+  }
+}
+
+/** The stored video for a URL, or null when YouTube does not answer for it, or won't play it embedded. */
 export async function checkVideo(url) {
   const parsed = parseYouTube(url);
   if (!parsed) return null;
   const { id } = parsed;
   const [watch, asShort] = await Promise.all([oembed(`https://www.youtube.com/watch?v=${id}`), oembed(`https://www.youtube.com/shorts/${id}`)]);
   const meta = watch ?? asShort;
-  if (!meta) return null;
+  if (!meta || !(await playsEmbedded(id))) return null;
   // A Short is taller than wide; YouTube says so when asked for it as one.
   const short = asShort ? asShort.height > asShort.width : parsed.short;
   const stills = short ? ["oar2", "hqdefault"] : ["maxresdefault", "hqdefault"];

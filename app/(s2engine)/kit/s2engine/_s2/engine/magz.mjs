@@ -18,11 +18,14 @@
  * think, financial times") give their most watched long video of the
  * window, `perChannel` a run, and their most watched Short,
  * `shortsPerChannel` a run, for the Shorts pages beside the games' (a Short
- * takes no Featured place). Across channels the one doing best for its own
+ * takes no Featured place). A channel marked `only: "her shoots"` gives only
+ * its women's photoshoots (herShoot: Esquire's). Across channels the one doing best for its own
  * channel goes first (its views over the channel's usual, so a small
  * channel's hit beats a big one's routine), at most `videosPerDay` of a
- * day's Featured, more only when the magazines come up short, and
- * `shortsPerDay` Shorts a day. `perWeek` counts Featured's pieces only.
+ * day's Featured, more only when the magazines come up short. The Shorts
+ * have no limit: the Shorts pages run to as many as they take (Marcos, 9
+ * Dec: "if it paginates then it paginates"). `perWeek` counts Featured's
+ * pieces only.
  * A magazine that turns automated readers away (403), or a channel whose
  * videos won't play embedded (F1's), is `off`, with why, and never read
  * another way.
@@ -137,7 +140,7 @@ export async function magzArticles({ rules, date, days, kept = [], seen = [], ma
         const feed = await channel(c);
         const usual = (short) => Math.max(1, median(feed.filter((u) => !!u.short === short).map((u) => u.views)));
         const [longs, shorts] = [usual(false), usual(true)];
-        const ups = feed.filter((u) => u.at >= start && u.at <= end && !have.has(urlOf(u)));
+        const ups = feed.filter((u) => u.at >= start && u.at <= end && !have.has(urlOf(u)) && (c.only !== "her shoots" || herShoot(u)));
         health[c.id] = ups.length;
         const of = (u) => ({ ...u, home: c, lift: u.views / (u.short ? shorts : longs) });
         return {
@@ -167,11 +170,9 @@ export async function magzArticles({ rules, date, days, kept = [], seen = [], ma
     }
   };
   await takeVideos(videoRoom);
-  // A channel's Shorts take no Featured place: only one YouTube plays as a Short. shortsPerDay a day.
+  // A channel's Shorts take no Featured place: only one YouTube plays as a Short. No limit: the Shorts pages run on.
   const shorts = [];
-  const shortRoom = Math.max(0, (M.shortsPerDay ?? Infinity) - kept.filter((e) => e.added === date && isMagzShort(e)).length);
   for (const s of uploads.flatMap((u) => u.short).sort(byLift)) {
-    if (shorts.length >= shortRoom) break;
     const video = await check(urlOf(s));
     if (video?.kind === "short") shorts.push({ v: s, video, short: true });
   }
@@ -266,10 +267,26 @@ export async function magzArticles({ rules, date, days, kept = [], seen = [], ma
       .map(([k, n]) => `${k} ${n}`)
       .join(", ")}; ${out.length} added (${out.filter((e) => e.video && !isMagzShort(e)).length} videos, ${out.filter(isMagzShort).length} Shorts); ${kept.length + out.length} this week`,
   );
-  // perWeek counts Featured's pieces; the Shorts keep to shortsPerDay a day.
+  // perWeek counts Featured's pieces; the Shorts, one a channel a run, aren't counted.
   const all = [...out, ...kept];
   const featured = new Set(all.filter((e) => !isMagzShort(e)).slice(0, M.perWeek));
   return all.filter((e) => isMagzShort(e) || featured.has(e));
+}
+/**
+ * A channel kept to its women's photoshoots (`only: "her shoots"`: Esquire's,
+ * Marcos, 9 Dec: "esquire but (just female photoshoots)"): an upload whose
+ * title or own description (the channel's boilerplate cut off) says a shoot,
+ * and says she more than he. Read from its words alone, so a shoot whose
+ * words name no one passes nothing: it errs on leaving one out.
+ */
+const SHOOT = /\b(photo ?shoots?|shoots?|cover (star|shoot|story|art)|covers?|behind[- ]the[- ]scenes|bts|on set|editorial|pictorial|lingerie|swim(suit|wear)|bikini|suits? up|sexiest woman( alive)?|look ?book|campaign)\b/i;
+const SHE = /\b(she|her|hers|herself|woman|women|actress|girls?|lady|ladies|queen|wife|mother|daughter|sister|bride)\b/gi;
+const HE = /\b(he|him|his|himself|man|men|actor|guys?|gentlem[ae]n|king|husband|father|dad|son|brother|groom)\b/gi;
+export function herShoot(u) {
+  const own = (u.text ?? "").split(/\b(SUBSCRIBE|Watch more|ESQUIRE SHOWS|ABOUT ESQUIRE|Follow Esquire)\b/i)[0];
+  const words = `${u.title ?? ""}\n${own}`;
+  const she = (words.match(SHE) ?? []).length;
+  return SHOOT.test(words) && she > 0 && she > (words.match(HE) ?? []).length;
 }
 const median = (xs) => {
   const s = [...xs].sort((a, b) => a - b);

@@ -134,7 +134,7 @@
     ]
   },
   "magz": {
-    "about": "The magazines (Marcos, 8 Dec: 'How about adding edge magazine, gq, fastco, inc. vox, fortune, vogue, maxim, variety, popular mechanic, dwell, wallpaper*, psychologies, the New Yorker, cultured, f1 (yt channel)'; 9 Dec: 'Can you add it', The Atlantic), on the Featured pages below the wardrobe (scripts/updatr/s2/magz.mjs). Not games news: the games' rules, mix and writer never touch them; each piece keeps its magazine's own headline and first lines. Taken in turn, the newest of each magazine first: at most perTitle of one magazine a run, perRun a run, perDay a day (each day's Featured holds only that day's: Marcos, 9 Dec, 'Each daily edition ... cannot repeat news from yesterday'), perWeek kept in the week's file, each with its picture. A channel (Marcos, 9 Dec: 'Add linear and anthropic yt channels', then 'Shorts too'; then 'Yt Channels to add Harvard business review, google deep mind, a16z, the verge, wired, big think, financial times') gives its most watched long video of the window, perChannel a run, on the Featured pages, and its most watched Short, shortsPerChannel a run, on the Shorts pages beside the games' Shorts; a channel's Shorts don't take Featured's places, and a channel whose videos won't play embedded is `off`. Across channels, the video doing best for its own channel goes first (its views over the channel's usual), at most videosPerDay of the day's Featured (half, so the magazines keep theirs), more only when the magazines come up short; shortsPerDay Shorts a day (the Shorts pages hold eight); perWeek counts Featured's pieces only. A title marked `off` is not read, and says why.",
+    "about": "The magazines (Marcos, 8 Dec: 'How about adding edge magazine, gq, fastco, inc. vox, fortune, vogue, maxim, variety, popular mechanic, dwell, wallpaper*, psychologies, the New Yorker, cultured, f1 (yt channel)'; 9 Dec: 'Can you add it', The Atlantic), on the Featured pages below the wardrobe (scripts/updatr/s2/magz.mjs). Not games news: the games' rules, mix and writer never touch them; each piece keeps its magazine's own headline and first lines. Taken in turn, the newest of each magazine first: at most perTitle of one magazine a run, perRun a run, perDay a day (each day's Featured holds only that day's: Marcos, 9 Dec, 'Each daily edition ... cannot repeat news from yesterday'), perWeek kept in the week's file, each with its picture. A channel (Marcos, 9 Dec: 'Add linear and anthropic yt channels', then 'Shorts too'; then 'Yt Channels to add Harvard business review, google deep mind, a16z, the verge, wired, big think, financial times'; then 'syrn, w magazine, inside edition, cosmopolitan, page six, Vanity Fair, Harper's BAZAAR, Variety, esquire but (just female photoshoots), girls girls girls. I-d') gives its most watched long video of the window, perChannel a run, on the Featured pages, and its most watched Short, shortsPerChannel a run, on the Shorts pages beside the games' Shorts; a channel's Shorts don't take Featured's places, and a channel whose videos won't play embedded is `off`, and a video that won't (age-restricted, say) is left out (scripts/updatr/video.mjs, playsEmbedded); a channel marked only 'her shoots' gives only its women's photoshoots, told by its own words (Esquire's). Across channels, the video doing best for its own channel goes first (its views over the channel's usual), at most videosPerDay of the day's Featured (half, so the magazines keep theirs), more only when the magazines come up short; the Shorts have no limit (Marcos, 9 Dec: 'if it paginates then it paginates'); perWeek counts Featured's pieces only. A title marked `off` is not read, and says why.",
     "perWeek": 70,
     "perDay": 10,
     "perRun": 10,
@@ -142,7 +142,6 @@
     "perChannel": 1,
     "shortsPerChannel": 1,
     "videosPerDay": 5,
-    "shortsPerDay": 8,
     "titles": [
       { "id": "fastco", "name": "Fast Company", "url": "https://www.fastcompany.com/latest/rss", "beat": "business" },
       { "id": "inc", "name": "Inc.", "url": "https://www.inc.com/rss/", "beat": "business" },
@@ -171,7 +170,18 @@
       { "id": "UCddiUEpeqJcYeBxX1IVBKvQ", "slug": "verge", "name": "The Verge", "beat": "tech" },
       { "id": "UCftwRNsjfRo08xYE31tkiyw", "slug": "wired", "name": "WIRED", "beat": "tech" },
       { "id": "UCvQECJukTDE2i6aCoMnS-Vg", "slug": "bigthink", "name": "Big Think", "beat": "ideas" },
-      { "id": "UCoUxsWakJucWg46KW5RsvPw", "slug": "ft", "name": "Financial Times", "beat": "business" }
+      { "id": "UCoUxsWakJucWg46KW5RsvPw", "slug": "ft", "name": "Financial Times", "beat": "business" },
+      { "id": "UCq4Cptm9kEYRCZmLISOmwvw", "slug": "syrn", "name": "SYRN", "beat": "style" },
+      { "id": "UCB_TGajnJymiSmu6zWkjW2Q", "slug": "wmag", "name": "W Magazine", "beat": "style" },
+      { "id": "UC9k-yiEpRHMNVOnOi_aQK8w", "slug": "insideedition", "name": "Inside Edition", "beat": "culture" },
+      { "id": "UC4LADtN8xwppFydHUB1s5uA", "slug": "cosmo", "name": "Cosmopolitan", "beat": "style" },
+      { "id": "UCNWsXxEbKkKXOYzw-SwaXoA", "slug": "pagesix", "name": "Page Six", "beat": "culture" },
+      { "id": "UCIsbLox_y9dCIMLd8tdC6qg", "slug": "vanityfair", "name": "Vanity Fair", "beat": "culture" },
+      { "id": "UCzsF1ghKHeif7AmTNlRYAzQ", "slug": "bazaar", "name": "Harper's BAZAAR", "beat": "style" },
+      { "id": "UCgRQHK8Ttr1j9xCEpCAlgbQ", "slug": "variety", "name": "Variety", "beat": "culture" },
+      { "id": "UCLPVHOw25Eu8CCKTxL5TgCA", "slug": "esquire", "name": "Esquire", "beat": "style", "only": "her shoots" },
+      { "id": "UC9ISPZsMaBi5mutsgX6LC1g", "slug": "id", "name": "i-D", "beat": "style" },
+      { "id": "UCCjSyKxlC6OyKGAfS_XdtgA", "slug": "girlsgirlsgirls", "name": "Girls. Girls. Girls.", "beat": "style", "off": "its channel has one video, from February 2020: nothing to take (Dec 2026)" }
     ]
   },
   "random": {

@@ -59,9 +59,13 @@ export const ALL_CHANNELS = [...CHANNELS, ...GAME_CHANNELS];
 
 /** How many trailers a week keeps: what the Trailers pages show, three of five (MAX_REELS, lib/updatr/issue.ts). They are counted apart from the research's stories. */
 export const TRAILERS = 15;
-/** How many Shorts a week keeps, two pages of four (MAX_SHORTS, lib/updatr/issue.ts), and how many reveals besides (the Wardrobe's). */
-export const SHORTS = 8;
-export const REVEALS = 6;
+/**
+ * How many Shorts a week keeps, and how many reveals besides (the
+ * Wardrobe's): every one that passes, on as many pages as they take
+ * (MAX_SHORTS and WARDROBE, lib/updatr/issue.ts; Marcos, 9 Dec: "Why shorts have limited? Same with wardrobe and watched posters (if it paginates then it paginates)").
+ */
+export const SHORTS = Infinity;
+export const REVEALS = Infinity;
 /**
  * A trailer on one channel only is carried once this many have watched it; one
  * on several always is. A smaller channel has a bar of its own (`bar` in
@@ -515,10 +519,10 @@ export const shortTitle = (title) =>
  * that names a followed game (the outlet's bar). Not their chatter, not a
  * Short a story or a trailer of the week already carries (`taken`), nor the
  * Short of a trailer its own channel put up too. Each channel takes its turn,
- * its most watched first, so one loud channel doesn't fill the page: SHORTS
- * at most, and REVEALS reveals besides (an outfit, a set, a collab: the
- * Wardrobe's), or the `limit` and `reveals` a run asks for (the full
- * edition's are larger). Once in the week a Short stays.
+ * its most watched first, so one loud channel doesn't lead the pages: SHORTS
+ * (no limit now) and REVEALS reveals besides (an outfit, a set, a collab: the
+ * Wardrobe's), or the `limit` and `reveals` a run asks for. Once in the week
+ * a Short stays.
  */
 export async function channelShorts({ date, days, kept = [], taken = [], read = readFeed, check = checkVideo, log = console.log, uploads: given, limit = SHORTS, reveals = REVEALS }) {
   const end = Date.parse(`${date}T23:59:59-06:00`);
