@@ -1,0 +1,26 @@
+# One-off: which feeds answer s2's reader on GitHub's runner (read-only). Deleted after.
+name: s2 probe
+on:
+  push:
+    branches: ["claude/s2-probe-*"]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          cat > probe.mjs <<'JS'
+          import fs from "node:fs";
+          const s = JSON.parse(fs.readFileSync("data/updatr/s2.json", "utf8"));
+          const UA = "Mozilla/5.0 (compatible; updatr-s2)";
+          const extra = [["aeon","https://aeon.co/feed.rss"],["psyche","https://psyche.co/feed.rss"],["nautilus","https://nautil.us/feed/"],["marginalian","https://www.themarginalian.org/feed/"],["fivebooks","https://fivebooks.com/feed/"],["atlantic-ideas","https://www.theatlantic.com/feed/channel/ideas/"],["atlantic-books","https://www.theatlantic.com/feed/channel/entertainment/"],["vox-fp","https://www.vox.com/rss/future-perfect/index.xml"],["vf-culture","https://www.vanityfair.com/feed/culture/rss"]];
+          const list = [...(s.magz.titles||[]), ...(s.shoots.titles||[])].filter((t) => t.url).map((t) => [t.id, t.url, t.off ? "off" : "on"]).concat(extra.map(([a,b]) => [a,b,"new"]));
+          for (const [id, url, st] of list) {
+            try { const r = await fetch(url, { headers: { "User-Agent": UA }, redirect: "follow", signal: AbortSignal.timeout(20000) }); const t = await r.text(); console.log(`PROBE ${st} ${id} ${r.status} ${(t.match(/<item|<entry/g) || []).length}`); }
+            catch (e) { console.log(`PROBE ${st} ${id} ERR ${e.message}`); }
+          }
+          JS
+          node probe.mjs
