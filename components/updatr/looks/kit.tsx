@@ -82,6 +82,8 @@ export const whenLabel = (item: Item) => (item.when && item.status !== "out" ? c
 /**
  * An entry's picture: one image, black and white until it is held, filling
  * its box. A tap flies it to the article; a long hold lifts it, in colour.
+ * Its box crops it by its focus, its faces kept (Marcos, 10 Dec: "Don't crop
+ * faces on posts"; lib/updatr/focus.ts); a video's still is centred.
  */
 export function Pic({
   ctx,
@@ -103,15 +105,17 @@ export function Pic({
   /** "auto" fills the box; a ratio ("4 / 5") gives it a height of its own. */
   ratio?: string;
 }) {
+  const src = still ? stillOf(item) : item.image;
   return (
     <HoldImage
-      src={still ? stillOf(item) : item.image}
+      src={src}
       alt={item.title}
       caption={ctx.cap(item)}
       fallbackTitle={item.title}
       ratio={ratio}
       index={index}
       style={ratio === "auto" ? FILL : undefined}
+      focus={src && src === item.image ? item.focus : undefined}
       {...ctx.fly(item, k, { variant })}
     />
   );
@@ -929,23 +933,34 @@ function PaperBox({
 /**
  * Inside a paper: a box as tall as an unfolded paper, held on the paper's
  * middle (or its top), so what is in it (a picture) stays the size it will be
- * and the paper opens over it. Folded, the paper shows a band of it.
+ * and the paper opens over it. Folded, the paper shows a band of it: with
+ * `focus`, the band of its picture's focus (its faces: lib/updatr/focus.ts),
+ * so a folded paper never shows a face cut off (Marcos, 10 Dec: "Don't crop
+ * faces on posts"); unfolded, it sits as it always did.
  */
 export function PaperStill({
   children,
   anchor = "middle",
   less = 0,
+  focus,
   className = "",
 }: {
   children: ReactNode;
   anchor?: "middle" | "top";
   /** What the paper keeps for something else (a caption band), in pixels: the box is that much shorter. */
   less?: number;
+  /** The line of its picture to keep in the folded band, 0 to 1 of its height: the picture's focus y (Item.focus). */
+  focus?: number;
   className?: string;
 }) {
   const h = less ? `calc(var(--paper-open) - ${less}px)` : "var(--paper-open)";
+  // The box's line `at` sits on the paper's line `at` (as object-position does
+  // with a picture), shifted so the unfolded paper holds it where the anchor does.
+  const at = focus === undefined ? (anchor === "top" ? 0 : 0.5) : Math.min(1, Math.max(0, focus));
+  const shift = (anchor === "top" ? 0 : less / 2) - at * less;
+  const top = focus === undefined ? (anchor === "top" ? 0 : `calc(50% - ${h} / 2)`) : `calc((100% - ${h}) * ${at} + ${shift}px)`;
   return (
-    <div className={`absolute inset-x-0 ${className}`} style={{ height: h, top: anchor === "top" ? 0 : `calc(50% - ${h} / 2)` }}>
+    <div className={`absolute inset-x-0 ${className}`} style={{ height: h, top }}>
       {children}
     </div>
   );

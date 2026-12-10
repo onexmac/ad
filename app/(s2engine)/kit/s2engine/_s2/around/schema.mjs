@@ -146,8 +146,17 @@ export const Stored = z.object({
    * day is ok) cannot repeat news from yesterday"; MagazineScreen).
    */
   added: day.optional(),
-  /** A photoshoot's photos, the first the plate's (scripts/updatr/s2/shoots.mjs): opened, a vertical gallery. */
+  /**
+   * A story's photos, the first the plate's: a photoshoot's (scripts/updatr/s2/shoots.mjs)
+   * or a magazine gallery's (s2/magz.mjs, galleryOf). Opened, a vertical gallery.
+   */
   photos: z.array(z.string()).optional(),
+  /**
+   * Where its picture is held when a box crops it (scripts/updatr/faces.mjs):
+   * 0 to 1 of the picture's width and height, its faces' (Marcos, 10 Dec:
+   * "Don't crop faces on posts"), or the top of a tall one with none.
+   */
+  focus: z.object({ x: z.number().min(0).max(1), y: z.number().min(0).max(1) }).optional(),
   /**
    * A stand-in picture: the story's page had none, so one of its topic's
    * (scripts/updatr/standin.mjs), and where it is from.

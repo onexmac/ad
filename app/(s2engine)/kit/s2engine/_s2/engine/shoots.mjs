@@ -93,6 +93,12 @@ export function photoOf(raw) {
     if (m[3] && Math.max(num(m[3]), num(m[4])) < 300) return null;
     return { id: m[1], long: 1600, url: `${m[1]}${m[2] ?? ""}.${m[5]}`, tall: ratio(m[3], m[4]) };
   }
+  // Substack (a16z's): substackcdn.com/image/fetch/<options, w_N>/<the original, encoded>
+  m = u.match(/^https:\/\/substackcdn\.com\/image\/fetch\/([^/]+)\/(https?%3A%2F%2F.+)$/i);
+  if (m) return { id: decodeURIComponent(m[2]), long: num(m[1].match(/(?:^|,)w_(\d+)/)?.[1]), url: u, tall: 0 };
+  // imgix (Bustle's: W Magazine): <host>/<path>.<ext>?w=…&h=…&fit=crop… (the whole picture, 1200 wide, as its feed gives it)
+  m = u.match(/^(https:\/\/[^/?]*imgix[^/?]*\/[^?]+?\.(?:jpe?g|png|webp))(\?.*)?$/i);
+  if (m) return { id: m[1], long: 1200, url: `${m[1]}?w=1200&fit=max`, tall: 0 };
   if (!/\.(jpe?g|png|webp)(\?|$)/i.test(u)) return null;
   m = u.match(/[?&](?:w|width)=(\d+)/);
   return { id: u.replace(/\?.*$/, ""), long: num(m?.[1]), url: u, tall: 0 };

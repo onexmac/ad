@@ -35,7 +35,8 @@
  */
 import { blurb, cleanTitle, parseFeed as parseChannel, shortTitle } from "../channels.mjs";
 import { checkVideo } from "../video.mjs";
-import { canonical, clip, decode, keyOf, pageText, parseFeed, plain } from "./feeds.mjs";
+import { canonical, clip, decode, keyOf, parseFeed, plain, textIn } from "./feeds.mjs";
+import { photoOf } from "./shoots.mjs";
 
 const HOUR = 3600000;
 const CR = 6 * HOUR;
@@ -137,6 +138,147 @@ export function pictureIn(html, base, how = "og") {
   }
   return { image, dek: clip(meta("og:description") || meta("description")) };
 }
+/**
+ * A gallery's photos (Marcos, 10 Dec, of W Magazine's roundup of Anya
+ * Taylor-Joy's press tour looks: "on main it was ok to have jus tone picture,
+ * but when I opened this is the sort of post I want to see the many photos
+ * it has without a third interaction of opening the source website"). A
+ * piece is a gallery when its title says a roundup (`roundup`: looks,
+ * outfits, photos, the red carpet) and its page carries at least `least`
+ * photos of its own, or, whatever its title, when its page is mostly
+ * pictures: `many` photos or more, and no more than `words` words of its own
+ * for each (an essay with figures is not a gallery).
+ * Its `photos` are the plate's picture, then the page's in their order, at
+ * most `max`; main still shows the one, the open article all of them, one
+ * under the other (components/updatr/Detail.tsx). Each passes the same photo
+ * check as any picture (photocheck.mjs). Rules: data/updatr/s2.json,
+ * magz.gallery; these are the defaults.
+ */
+export const GALLERY = {
+  least: 3,
+  many: 6,
+  words: 150,
+  max: 12,
+  roundup: "\\b(looks?|outfits?|photos?|pictures|photographs|gallery|red[- ]carpet|street style|best[- ]dressed|worst[- ]dressed|style evolution|runway|lookbook|every (look|outfit|photo))\\b",
+};
+/** A picture whose address says it is smaller than this (on its longer side) is a thumbnail, not the story's. */
+const GALLERY_SIDE = 600;
+/** Where an article's own words and pictures end: the heading of the page's rails after it. */
+const RAIL =
+  />\s*(?:You(?:'|’|&#x27;|&#39;|&rsquo;)ll (?:Also )?(?:Like|Love|Enjoy)|Related(?: Stories| Articles| Content| Posts| Reading| Coverage)?|More (?:From|Stories|to Read|Like This)\b[^<]{0,40}|Read (?:More|Next)|Up Next|Recommended(?: for You| Stories| Reading)?|Trending(?: Now| Stories)?|Most Popular|Popular Now|Don(?:'|’|&#x27;|&#39;)t Miss)\s*</i;
+
+/** The `<name …>` still open at `at` in `s` (its index), or -1. */
+function openAt(s, at, name) {
+  const close = s.lastIndexOf(`</${name}>`, at);
+  for (let i = s.lastIndexOf(`<${name}`, at); i > close && i >= 0; i = i > 0 ? s.lastIndexOf(`<${name}`, i - 1) : -1) {
+    if (/[\s>]/.test(s[i + name.length + 1] ?? "")) return i;
+  }
+  return -1;
+}
+
+/** The addresses an <img> or <source> names: its src (and lazy kinds) and its srcset's, each with the width it says. */
+function sourcesOf(tag) {
+  const out = [];
+  for (const m of tag.matchAll(/\b(?:data-(?:lazy-)?)?(src|srcset|original|orig-file|large-file|full-src)="([^"]+)"/gi)) {
+    const v = decode(m[2]);
+    if (m[1].toLowerCase() !== "srcset") out.push([v.trim(), 0]);
+    else
+      for (const part of v.split(/,\s+|,(?=https?:|\/)/)) {
+        const [u, d] = part.trim().split(/\s+/);
+        if (u) out.push([u, /^\d+w$/.test(d ?? "") ? Number(d.slice(0, -1)) : 0]);
+      }
+  }
+  return out;
+}
+
+/** An article's own part of its page: from its headline to its end, or to the first of its rails. */
+function articleOf(html) {
+  const h1 = html.search(/<h1\b/i);
+  const body = h1 >= 0 ? html.slice(h1) : html;
+  const ends = [body.search(/<\/article>/i), body.search(RAIL), body.search(/<footer\b/i)].filter((i) => i > 0);
+  return ends.length ? body.slice(0, Math.min(...ends)) : body;
+}
+
+/** How many words an article's own paragraphs hold. */
+const wordsIn = (body) =>
+  [...body.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)]
+    .map((m) => plain(m[1]))
+    .join(" ")
+    .split(/\s+/)
+    .filter(Boolean).length;
+
+/**
+ * A page's own photos, in their order, each once at its largest: from its
+ * headline to its article's end (or the first of its rails), only in its
+ * markup (never its data, where the next stories' pictures are), never one
+ * that links to another page (a related story's, a shop's), sits in an
+ * aside, or is the page's furniture (a logo, an author's face, an icon).
+ */
+export function pagePhotos(html, base) {
+  const body = articleOf(html);
+  let page = "";
+  try {
+    page = canonical(base);
+  } catch {}
+  const seen = new Map();
+  for (const t of body.matchAll(/<(?:img|source)\b[^>]*>/gi)) {
+    const tag = t[0];
+    if (/\b(?:class|id)="[^"]*(?:avatar|author|byline|headshot|logo|icon|sponsor|advert|promo)/i.test(tag)) continue;
+    const sides = [...tag.matchAll(/\b(?:width|height)="(\d+)"/gi)].map((m) => Number(m[1]));
+    if (sides.length && Math.max(...sides) < 200) continue;
+    if (openAt(body, t.index, "aside") >= 0) continue;
+    const a = openAt(body, t.index, "a");
+    if (a >= 0) {
+      const href = decode(body.slice(a, body.indexOf(">", a)).match(/\bhref="([^"]+)"/i)?.[1] ?? "");
+      if (href && !href.startsWith("#") && !/\.(jpe?g|png|webp)(\?|$)/i.test(href)) {
+        let to = "";
+        try {
+          to = canonical(new URL(href, base).href);
+        } catch {}
+        if (to && to !== page) continue;
+      }
+    }
+    for (const [raw, said] of sourcesOf(tag)) {
+      let url;
+      try {
+        url = new URL(raw, base);
+      } catch {
+        continue;
+      }
+      if (url.protocol !== "https:") continue;
+      const p = photoOf(url.href);
+      if (!p) continue;
+      const long = Math.max(p.long, said);
+      const had = seen.get(p.id);
+      if (!had) seen.set(p.id, { ...p, long });
+      else if (long > had.long) Object.assign(had, { long, url: p.url });
+    }
+  }
+  return [...seen.values()].filter((p) => !p.long || p.long >= GALLERY_SIDE);
+}
+
+/** A piece's photos when it is a gallery (above), the plate's picture first; else null. */
+export function galleryOf(a, html, rules = {}) {
+  const g = { ...GALLERY, ...rules };
+  const own = pagePhotos(html, a.url);
+  const roundup = new RegExp(g.roundup, "i").test(a.title);
+  // Untitled, a page of pictures, not an essay with figures: `many` photos, and few words for each.
+  if (roundup ? own.length < g.least : own.length < g.many || wordsIn(articleOf(html)) > g.words * own.length) return null;
+  const lead = a.image ? photoOf(a.image) : null;
+  const photos = [...new Set([a.image, ...own.filter((p) => p.id !== lead?.id).map((p) => p.url)].filter(Boolean))].slice(0, g.max);
+  return photos.length > 1 ? photos : null;
+}
+
+/** A piece's own page, read once when it is picked (its words, its gallery); "" when the site says no. */
+async function readPage(url) {
+  try {
+    const res = await fetch(url, { headers: { "User-Agent": UA }, redirect: "follow", signal: AbortSignal.timeout(15000) });
+    return res.ok ? await res.text() : "";
+  } catch {
+    return "";
+  }
+}
+
 async function pagePicture(url, how) {
   try {
     const res = await fetch(url, { headers: { "User-Agent": UA }, redirect: "follow", signal: AbortSignal.timeout(15000) });
@@ -169,7 +311,7 @@ export function stillOn(rules, kept) {
  * new ones (up to `perDay` today), `perWeek` in all, newest first. `seen`:
  * last week's, so a Monday never shows Sunday's again.
  */
-export async function magzArticles({ rules, date, days, kept = [], seen = [], magazine = readMagazine, picture = pagePicture, channel = readChannel, check = checkVideo, page = pageText, score = null, log = console.log }) {
+export async function magzArticles({ rules, date, days, kept = [], seen = [], magazine = readMagazine, picture = pagePicture, channel = readChannel, check = checkVideo, page = readPage, score = null, log = console.log }) {
   const M = rules.magz;
   if (!M) return kept;
   kept = stillOn(rules, kept);
@@ -278,13 +420,25 @@ export async function magzArticles({ rules, date, days, kept = [], seen = [], ma
   }
   await takeVideos(room);
 
-  // A piece whose feed gave a line or two: its page's own paragraphs, read once now.
+  // Each piece's own page, read once now: its paragraphs when its feed gave a
+  // line or two, its photos when it is a gallery (galleryOf). A site that
+  // says no keeps its feed's words and its one picture.
+  let galleries = 0;
   await Promise.all(
     picks
-      .filter((p) => p.a && p.a.text.length < THIN)
+      .filter((p) => p.a)
       .map(async (p) => {
-        const more = await page(p.a.url);
-        if (more.length > p.a.text.length) p.a = { ...p.a, text: more };
+        const html = await page(p.a.url);
+        if (!html) return;
+        if (p.a.text.length < THIN) {
+          const more = textIn(html);
+          if (more.length > p.a.text.length) p.a = { ...p.a, text: more };
+        }
+        const photos = galleryOf(p.a, html, M.gallery);
+        if (photos) {
+          galleries++;
+          p.a = { ...p.a, photos };
+        }
       }),
   );
 
@@ -307,6 +461,7 @@ export async function magzArticles({ rules, date, days, kept = [], seen = [], ma
         source: a.home.name,
         url: a.url,
         image: a.image,
+        ...(a.photos ? { photos: a.photos } : {}),
       };
     }
     const { v, video } = p;
@@ -354,7 +509,7 @@ export async function magzArticles({ rules, date, days, kept = [], seen = [], ma
   log(
     `magz: ${Object.entries(health)
       .map(([k, n]) => `${k} ${n}`)
-      .join(", ")}; ${out.length} added (${out.filter((e) => e.video && !isMagzShort(e)).length} videos, ${out.filter(isMagzShort).length} Shorts); ${kept.length + out.length} this week`,
+      .join(", ")}; ${out.length} added (${out.filter((e) => e.video && !isMagzShort(e)).length} videos, ${out.filter(isMagzShort).length} Shorts, ${galleries} galleries); ${kept.length + out.length} this week`,
   );
   // perWeek counts Featured's pieces; the Shorts, one a channel a run, aren't counted.
   const all = [...out, ...kept];
