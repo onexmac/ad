@@ -13,9 +13,16 @@
  * run, `perRun` a run, `perDay` a day (each day's Featured is that day's
  * own), `perWeek` kept in the week's file, each with its picture. The video
  * channels (Anthropic's and Linear's, Marcos, 9 Dec: "Add linear and
- * anthropic yt channels", then "Shorts too") give their newest long videos,
- * by views, `perChannel` a run, and their Shorts, `shortsPerChannel` a run,
- * for the Shorts pages beside the games' (a Short takes no Featured place).
+ * anthropic yt channels", then "Shorts too"; then "Yt Channels to add
+ * Harvard business review, google deep mind, a16z, the verge, wired, big
+ * think, financial times") give their most watched long video of the
+ * window, `perChannel` a run, and their most watched Short,
+ * `shortsPerChannel` a run, for the Shorts pages beside the games' (a Short
+ * takes no Featured place). Across channels the one doing best for its own
+ * channel goes first (its views over the channel's usual, so a small
+ * channel's hit beats a big one's routine), at most `videosPerDay` of a
+ * day's Featured, more only when the magazines come up short, and
+ * `shortsPerDay` Shorts a day. `perWeek` counts Featured's pieces only.
  * A magazine that turns automated readers away (403), or a channel whose
  * videos won't play embedded (F1's), is `off`, with why, and never read
  * another way.
@@ -120,16 +127,22 @@ export async function magzArticles({ rules, date, days, kept = [], seen = [], ma
     }),
   );
   // Each channel's most watched of the window: its long videos for Featured, its Shorts for the Shorts pages.
+  // `lift`: its views over the channel's usual (the median of its feed's, long and Shorts apart).
   const urlOf = (u) => (u.short ? `https://www.youtube.com/shorts/${u.vid}` : `https://www.youtube.com/watch?v=${u.vid}`);
   const byViews = (a, b) => b.views - a.views || a.vid.localeCompare(b.vid);
+  const byLift = (a, b) => b.lift - a.lift || byViews(a, b);
   const uploads = await Promise.all(
     channels.map(async (c) => {
       try {
-        const ups = (await channel(c)).filter((u) => u.at >= start && u.at <= end && !have.has(urlOf(u)));
+        const feed = await channel(c);
+        const usual = (short) => Math.max(1, median(feed.filter((u) => !!u.short === short).map((u) => u.views)));
+        const [longs, shorts] = [usual(false), usual(true)];
+        const ups = feed.filter((u) => u.at >= start && u.at <= end && !have.has(urlOf(u)));
         health[c.id] = ups.length;
+        const of = (u) => ({ ...u, home: c, lift: u.views / (u.short ? shorts : longs) });
         return {
-          long: ups.filter((u) => !u.short).sort(byViews).slice(0, M.perChannel ?? 1).map((u) => ({ ...u, home: c })),
-          short: ups.filter((u) => u.short).sort(byViews).slice(0, M.shortsPerChannel ?? 0).map((u) => ({ ...u, home: c })),
+          long: ups.filter((u) => !u.short).sort(byViews).slice(0, M.perChannel ?? 1).map(of),
+          short: ups.filter((u) => u.short).sort(byViews).slice(0, M.shortsPerChannel ?? 0).map(of),
         };
       } catch (err) {
         health[c.id] = `failed: ${err instanceof Error ? err.message : err}`;
@@ -139,19 +152,28 @@ export async function magzArticles({ rules, date, days, kept = [], seen = [], ma
   );
   const videos = uploads.map((u) => u.long);
 
-  // In turn: one of each magazine, newest magazine first, then the next round; the videos take their places first.
+  // The videos first, the best doing for their channel, up to the day's videosPerDay; then the
+  // magazines in turn: one of each, newest magazine first, then the next round; then, if they
+  // came up short, more videos.
   const picks = [];
-  const vids = videos.flat();
-  for (const v of vids) {
-    if (picks.length >= room) break;
-    const video = await check(`https://www.youtube.com/watch?v=${v.vid}`);
-    if (video) picks.push({ v, video });
-  }
-  // A channel's Shorts take no Featured place: only one YouTube plays as a Short.
+  const vids = videos.flat().sort(byLift);
+  const todayVideos = kept.filter((e) => e.added === date && e.video && !isMagzShort(e)).length;
+  const videoRoom = Math.max(0, Math.min(room, (M.videosPerDay ?? room) - todayVideos));
+  let next = 0;
+  const takeVideos = async (upTo) => {
+    for (; next < vids.length && picks.length < upTo; next++) {
+      const video = await check(`https://www.youtube.com/watch?v=${vids[next].vid}`);
+      if (video) picks.push({ v: vids[next], video });
+    }
+  };
+  await takeVideos(videoRoom);
+  // A channel's Shorts take no Featured place: only one YouTube plays as a Short. shortsPerDay a day.
   const shorts = [];
-  for (const v of uploads.flatMap((u) => u.short)) {
-    const video = await check(urlOf(v));
-    if (video?.kind === "short") shorts.push({ v, video, short: true });
+  const shortRoom = Math.max(0, (M.shortsPerDay ?? Infinity) - kept.filter((e) => e.added === date && isMagzShort(e)).length);
+  for (const s of uploads.flatMap((u) => u.short).sort(byLift)) {
+    if (shorts.length >= shortRoom) break;
+    const video = await check(urlOf(s));
+    if (video?.kind === "short") shorts.push({ v: s, video, short: true });
   }
   const per = Math.max(1, M.perTitle ?? 2);
   for (let round = 0; round < per && picks.length < room; round++) {
@@ -164,6 +186,7 @@ export async function magzArticles({ rules, date, days, kept = [], seen = [], ma
       picks.push({ a });
     }
   }
+  await takeVideos(room);
 
   // A piece whose feed gave a line or two: its page's own paragraphs, read once now.
   await Promise.all(
@@ -243,5 +266,12 @@ export async function magzArticles({ rules, date, days, kept = [], seen = [], ma
       .map(([k, n]) => `${k} ${n}`)
       .join(", ")}; ${out.length} added (${out.filter((e) => e.video && !isMagzShort(e)).length} videos, ${out.filter(isMagzShort).length} Shorts); ${kept.length + out.length} this week`,
   );
-  return [...out, ...kept].slice(0, M.perWeek);
+  // perWeek counts Featured's pieces; the Shorts keep to shortsPerDay a day.
+  const all = [...out, ...kept];
+  const featured = new Set(all.filter((e) => !isMagzShort(e)).slice(0, M.perWeek));
+  return all.filter((e) => isMagzShort(e) || featured.has(e));
 }
+const median = (xs) => {
+  const s = [...xs].sort((a, b) => a - b);
+  return s.length ? (s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2) : 0;
+};

@@ -6,7 +6,7 @@ imports it, nothing runs it, and a change made here does nothing. The real files
 can't all live in one folder (Next.js serves routes only from `app/`, GitHub reads workflows only from
 `.github/workflows`, Vercel reads its crons only from `vercel.json`).
 
-Copied from commit `8a2678d` on 2026-12-09. After a change to s2, refresh it with
+Copied from commit `8019de9` on 2026-12-09. After a change to s2, refresh it with
 `node scripts/s2engine/mirror.mjs`; `--check` says whether it is stale.
 
 The route a story takes (the drawing's SHT 01): A feeds → B collect → C gate → D store → E pick → F write →
@@ -18,7 +18,7 @@ What s2 decides by. To change a rule, change the real file (not this copy), neve
 
 | File | Lines | Real place | What it does | Drawing |
 | :--- | ---: | :--- | :--- | :--- |
-| [`s2.json`](rules/s2.json) | 179 | [`data/updatr/s2.json`](../../../../../data/updatr/s2.json) | The rules, as data: feeds, followed games, drops, signals, kinds, run size, fill, cap, nodes | SHT 03, every threshold |
+| [`s2.json`](rules/s2.json) | 188 | [`data/updatr/s2.json`](../../../../../data/updatr/s2.json) | The rules, as data: feeds, followed games, drops, signals, kinds, run size, fill, cap, nodes | SHT 03, every threshold |
 | [`nodes.json`](rules/nodes.json) | 3526 | [`data/updatr/nodes.json`](../../../../../data/updatr/nodes.json) | The nodes' graph: names, kinds, parents, links, phrases; never a taste | SHT 03, NODES |
 
 ## engine/
@@ -35,7 +35,7 @@ The engine itself (scripts/updatr/s2/): no network but the feeds, no model but t
 | [`write.mjs`](engine/write.mjs) | 137 | [`scripts/updatr/s2/write.mjs`](../../../../../scripts/updatr/s2/write.mjs) | The writer: words the picks, within the cap | F WRITE |
 | [`dates.mjs`](engine/dates.mjs) | 328 | [`scripts/updatr/s2/dates.mjs`](../../../../../scripts/updatr/s2/dates.mjs) | A followed game's poster gets its day | F DATES |
 | [`screen.mjs`](engine/screen.mjs) | 150 | [`scripts/updatr/s2/screen.mjs`](../../../../../scripts/updatr/s2/screen.mjs) | Film and TV trailers from the studios' channels, by the same rules | SHT 03, SCREEN |
-| [`magz.mjs`](engine/magz.mjs) | 247 | [`scripts/updatr/s2/magz.mjs`](../../../../../scripts/updatr/s2/magz.mjs) | The magazines' pieces for Featured, in turn, in their own words | SHT 03, MAGAZINES |
+| [`magz.mjs`](engine/magz.mjs) | 277 | [`scripts/updatr/s2/magz.mjs`](../../../../../scripts/updatr/s2/magz.mjs) | The magazines' pieces for Featured, in turn, in their own words | SHT 03, MAGAZINES |
 | [`shoots.mjs`](engine/shoots.mjs) | 269 | [`scripts/updatr/s2/shoots.mjs`](../../../../../scripts/updatr/s2/shoots.mjs) | The magazines' photoshoots, told by their pages' photos | SHT 03, PHOTOSHOOTS |
 | [`nodes.mjs`](engine/nodes.mjs) | 421 | [`scripts/updatr/s2/nodes.mjs`](../../../../../scripts/updatr/s2/nodes.mjs) | The nodes: a story's hidden topics, the graph's growth, your lift on each | SHT 03, NODES; E PICK |
 | [`tag.mjs`](engine/tag.mjs) | 189 | [`scripts/updatr/s2/tag.mjs`](../../../../../scripts/updatr/s2/tag.mjs) | The tagger: up to 20 nodes for each new entry, in one small call a run | F TAG, SHT 03, NODES |
