@@ -660,7 +660,8 @@
   z-index: 3;
   top: var(--fo-plate-y);
   bottom: calc(var(--hy-foot) + var(--hy-u) * 12);
-  left: var(--fo-m);
+  /* Ten points in from the margin (Marcos, 10 Dec: "move the updatr title 10pt to the right"). */
+  left: calc(var(--fo-m) + 10px);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
