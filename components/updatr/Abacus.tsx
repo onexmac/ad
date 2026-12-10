@@ -288,7 +288,7 @@ export function Abacus({
       ref={root}
       aria-hidden
       className={`abacus ${on ? "abacus-on" : ""}`}
-      style={{ right: `calc(${right} + ${box / 2}px - var(--abacus-hit) / 2)`, bottom: `calc(${bottom} + ${box}px + var(--abacus-lift))`, height: length } as React.CSSProperties}
+      style={{ right: `calc(${right} + ${box / 2}px - var(--abacus-hit) / 2)`, bottom: `calc(${bottom} + ${box}px + var(--abacus-lift))`, height: length, "--abacus-box": `${box}px` } as React.CSSProperties}
       onPointerDown={(e) => {
         if (!on) return;
         e.preventDefault();

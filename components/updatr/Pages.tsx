@@ -69,6 +69,7 @@ export function Page({
   tab,
   folio,
   tall = false,
+  screens,
   className = "",
   before,
   after,
@@ -80,6 +81,14 @@ export function Page({
   tab: string;
   folio: string;
   tall?: boolean;
+  /**
+   * Exactly this many screens tall, and paged strictly: a stop at each
+   * screen's top and none between (Marcos, 10 Dec: "Sliding down doesn't
+   * paginate to the text part, it only slides like 1/4"). A snap area taller
+   * than the screen lets the browser come to rest anywhere inside it, so such
+   * a page is no snap area itself, only its stops are.
+   */
+  screens?: number;
   className?: string;
   /** The ground classes of the pages before and after this one, where theirs is another ground (see above). */
   before?: string;
@@ -97,15 +106,27 @@ export function Page({
       data-section={name}
       data-tab={tab}
       data-folio={folio}
-      className={`relative isolate snap-start ${tall ? "min-h-[var(--page-h,100svh)]" : "h-[var(--page-h,100svh)] overflow-clip"} ${className}`}
+      className={`relative isolate ${screens ? "overflow-clip" : `snap-start ${tall ? "min-h-[var(--page-h,100svh)]" : "h-[var(--page-h,100svh)] overflow-clip"}`} ${className}`}
+      style={screens ? { height: `calc(var(--page-h, 100svh) * ${screens})` } : undefined}
     >
       {before ? <Bleed target={ref} ground={before} edge="before" /> : null}
       {after ? <Bleed target={ref} ground={after} edge="after" /> : null}
-      <PageProgress.Provider value={tall ? null : scrollYProgress}>
-        <PageLeave.Provider value={tall ? null : leaving}>{children}</PageLeave.Provider>
+      <PageProgress.Provider value={tall || screens ? null : scrollYProgress}>
+        <PageLeave.Provider value={tall || screens ? null : leaving}>{children}</PageLeave.Provider>
       </PageProgress.Provider>
-      {tall ? <Stops target={ref} /> : null}
+      {screens ? <ScreenStops n={screens} /> : tall ? <Stops target={ref} /> : null}
     </section>
+  );
+}
+
+/** A page of whole screens: a stop at each screen's top; a slide can't pass the ones inside it, so each lands on the next screen of the piece. */
+function ScreenStops({ n }: { n: number }) {
+  return (
+    <>
+      {Array.from({ length: n }, (_, i) => (
+        <div key={i} aria-hidden className={`pointer-events-none absolute inset-x-0 h-px snap-start ${i ? "snap-always" : ""}`} style={{ top: `calc(var(--page-h, 100svh) * ${i})` }} />
+      ))}
+    </>
   );
 }
 

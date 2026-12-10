@@ -128,39 +128,6 @@ function Upright({ text, share, className = "" }: { text: string; share: number;
   );
 }
 
-/** A word as wide as its line (a section's name on its opener): measured, as the masthead is. */
-function Wide({ text, className = "" }: { text: string; className?: string }) {
-  const line = useRef<HTMLDivElement>(null);
-  const word = useRef<HTMLSpanElement>(null);
-  useLayoutEffect(() => {
-    const el = line.current;
-    const w = word.current;
-    if (!el || !w) return;
-    let live = true;
-    const fit = () => {
-      if (!live) return;
-      w.style.fontSize = "100px";
-      const wide = w.offsetWidth;
-      if (wide && el.clientWidth) w.style.fontSize = `${Math.floor(((100 * el.clientWidth) / wide) * 10) / 10}px`;
-    };
-    fit();
-    const ro = new ResizeObserver(fit);
-    ro.observe(el);
-    document.fonts?.ready.then(fit);
-    return () => {
-      live = false;
-      ro.disconnect();
-    };
-  }, [text]);
-  return (
-    <div ref={line} className={className}>
-      <span ref={word} className="inline-block whitespace-nowrap">
-        {text}
-      </span>
-    </div>
-  );
-}
-
 /**
  * A plate that takes the slide: the keys stand in its place, under the
  * picture; the picture (its play key and a dislike's red cover with it)
@@ -319,47 +286,6 @@ function Cover({ ctx }: { ctx: Ctx; folio: string }) {
   );
 }
 
-/* ---------- a section's opener ---------- */
-
-/**
- * A section opens on its contents (Marcos, 10 Dec, of a title page with only
- * a name and a number: "This page doesn't tell me anything"): its name as wide
- * as the page, what it holds in italic between brackets, then each piece in
- * it as a line of a magazine's contents, its place, its title and whose it
- * is. A line opens its piece.
- */
-function Contents({ ctx, folio, label, note, items, right }: { ctx: Ctx; folio: string; label: string; note: string; items: Item[]; right: string }) {
-  return (
-    <div className="fo-page fo-contents">
-      <div className="hy-head">
-        <Rail n={folio} label={label} right={right} />
-      </div>
-      <div className="fo-contents-head">
-        <Piece>
-          <Wide text={label} className="fo-opener-name" />
-        </Piece>
-        <Piece>
-          <p className="fo-bracket">[{note}]</p>
-        </Piece>
-      </div>
-      <Piece draw className="fo-rule" />
-      <ol className="fo-toc" style={{ gridTemplateRows: `repeat(${items.length}, minmax(0, 1fr))` }}>
-        {items.map((item, i) => (
-          <li key={item.id} className="fo-toc-row">
-            <Piece className="h-full">
-              <Opens ctx={ctx} item={item} k={`f-toc-${item.id}`} className="fo-toc-key">
-                <span className="fo-toc-no">{pad(i + 1)}</span>
-                <span className="fo-toc-title">{item.title}</span>
-                <span className="fo-toc-src">{item.source ?? whatOf(ctx, item)}</span>
-              </Opens>
-            </Piece>
-          </li>
-        ))}
-      </ol>
-    </div>
-  );
-}
-
 /* ---------- a piece on main ---------- */
 
 /**
@@ -380,6 +306,62 @@ function useClipped(ref: RefObject<HTMLElement | null>) {
     return () => ro.disconnect();
   }, [ref]);
   return clipped;
+}
+
+/**
+ * The fold between a two-screen page's screens (Marcos, 10 Dec: "text
+ * shouldn't be cut by the circle menu"): the text stays one flow, but its
+ * lines step over a band from where the first screen's foot starts (the
+ * round key's place) to where the second screen's text begins, as a page
+ * turns mid-sentence. Two floats make it: a thin one as tall as the way down
+ * to the fold from where it stands, and under it one the text's width and the
+ * band's height (folio.css, "the fold"). A float can't stand higher than one
+ * before it, so with a drop capital they go after it, in its paragraph, after
+ * the first word (`dropped`); else at the head of the text. Where the thin one
+ * stands is measured, without the pieces' entrance transforms.
+ */
+function useFold(page: RefObject<HTMLElement | null>, on: boolean) {
+  const to = useRef<HTMLSpanElement>(null);
+  const [at, setAt] = useState<number | null>(null);
+  useLayoutEffect(() => {
+    const p = page.current;
+    if (!on || !p) return;
+    const measure = () => {
+      let y = 0;
+      for (let e: HTMLElement | null = to.current; e && e !== p; e = e.offsetParent as HTMLElement | null) y += e.offsetTop;
+      setAt(Math.round(y));
+    };
+    const ro = new ResizeObserver(measure);
+    ro.observe(p);
+    measure();
+    document.fonts?.ready.then(measure);
+    return () => ro.disconnect();
+  }, [page, on]);
+  if (!on) return null;
+  return (
+    <>
+      <span ref={to} aria-hidden className="fo-fold-to" style={at === null ? undefined : { height: `max(0px, calc(var(--page-h, 100svh) - var(--hy-foot) - ${at}px))` }} />
+      <span aria-hidden className="fo-fold" />
+    </>
+  );
+}
+
+/** A drop-capped paragraph with the fold after its first word (see useFold). */
+function dropped(text: string, fold: ReactNode) {
+  if (!fold) return text;
+  const i = text.indexOf(" ");
+  return i < 0 ? (
+    <>
+      {text}
+      {fold}
+    </>
+  ) : (
+    <>
+      {text.slice(0, i)}
+      {fold}
+      {text.slice(i)}
+    </>
+  );
 }
 
 /** How many screens a piece's page takes: one, or two when it has more to say than one holds. Never a part of one, so every slide lands on a whole screen. */
@@ -408,6 +390,7 @@ function Article({ ctx, item, folio, label, right, layout }: { ctx: Ctx; item: I
   const tap = tapOpen(ctx, item, k, judge);
   const [first, ...rest] = textOf(item);
   const two = screensOf(item) === 2 ? "fo-two" : "";
+  const fold = useFold(page, !!two);
   const kick = <Kick what={whatOf(ctx, item)} when={whenOf(item)} out={judge.out} className="text-ink-soft" />;
   const title = (
     <Opens ctx={ctx} item={item} k={k}>
@@ -439,7 +422,8 @@ function Article({ ctx, item, folio, label, right, layout }: { ctx: Ctx; item: I
           <Piece>{kick}</Piece>
           <Piece className="mt-3">{title}</Piece>
         </div>
-        <motion.div ref={fill} {...tap} className={`fo-bleed-body fo-fill fo-tap ${clipped ? "fo-clipped" : ""}`} style={{ opacity: words }}>
+        <motion.div ref={fill} {...tap} className={`fo-bleed-body fo-fill fo-tap ${two ? "fo-fold-flow" : ""} ${clipped ? "fo-clipped" : ""}`} style={{ opacity: words }}>
+          {first ? null : fold}
           <Piece className="fo-margin-word">
             <span className="fo-vlabel">{item.source ?? whatOf(ctx, item)}</span>
           </Piece>
@@ -450,7 +434,7 @@ function Article({ ctx, item, folio, label, right, layout }: { ctx: Ctx; item: I
           ) : null}
           {first ? (
             <Piece>
-              <p className="fo-text fo-drop">{first}</p>
+              <p className="fo-text fo-drop">{dropped(first, fold)}</p>
             </Piece>
           ) : null}
           {rest.map((p, i) => (
@@ -488,7 +472,8 @@ function Article({ ctx, item, folio, label, right, layout }: { ctx: Ctx; item: I
           </Piece>
         ) : null}
       </div>
-      <motion.div ref={fill} {...tap} className={`fo-column-rest fo-fill fo-tap ${clipped ? "fo-clipped" : ""}`} style={{ opacity: words }}>
+      <motion.div ref={fill} {...tap} className={`fo-column-rest fo-fill fo-tap ${two ? "fo-fold-flow" : ""} ${clipped ? "fo-clipped" : ""}`} style={{ opacity: words }}>
+        {fold}
         {rest.map((p, i) => (
           <Piece key={i}>
             <p className="fo-text">{blockOf(p).text}</p>
@@ -559,6 +544,7 @@ function Reading({ ctx, item, folio, label, right }: { ctx: Ctx; item: Item; fol
   const fill = useRef<HTMLDivElement>(null);
   const clipped = useClipped(fill);
   const k = `f-read-${item.id}`;
+  const fold = useFold(page, true);
   const here = useHere(page, 0.2);
   useStay(item, here);
   const blocks = item.body.map(blockOf);
@@ -582,8 +568,9 @@ function Reading({ ctx, item, folio, label, right }: { ctx: Ctx; item: Item; fol
           haptic.select();
           ctx.open(item, k);
         }}
-        className={`fo-reading-body fo-fill fo-tap ${roundup ? "fo-roundup" : ""} ${clipped ? "fo-clipped" : ""}`}
+        className={`fo-reading-body fo-fill fo-tap fo-fold-flow ${roundup ? "fo-roundup" : ""} ${clipped ? "fo-clipped" : ""}`}
       >
+        {firstText < 0 ? fold : null}
         <Piece className="fo-margin-word">
           <span className="fo-vlabel">{item.source ?? whatOf(ctx, item)}</span>
         </Piece>
@@ -602,7 +589,7 @@ function Reading({ ctx, item, folio, label, right }: { ctx: Ctx; item: Item; fol
               ) : b.t === "b" ? (
                 <p className="fo-byline">{b.text}</p>
               ) : (
-                <p className={`fo-text ${drop ? "fo-drop" : ""}`}>{b.text}</p>
+                <p className={`fo-text ${drop ? "fo-drop" : ""}`}>{drop ? dropped(b.text, fold) : b.text}</p>
               )}
             </Piece>
           );
@@ -800,10 +787,10 @@ function wholePiece(ctx: Ctx, item: Item, id: string, label: string, right: stri
   if (sectionOf(item))
     return [
       { id, name: label, tab: "issue", entry, render: (folio) => <Spread ctx={ctx} item={item} folio={folio} label={label} right={right} /> },
-      { id: `${id}-read`, name: label, tab: "issue", tall: true, render: (folio) => <Reading ctx={ctx} item={item} folio={folio} label={label} right={right} /> },
+      { id: `${id}-read`, name: label, tab: "issue", screens: 2, render: (folio) => <Reading ctx={ctx} item={item} folio={folio} label={label} right={right} /> },
     ];
   const layout = turn % 2 ? "bleed" : "column";
-  return [{ id, name: label, tab: "issue", tall: screensOf(item) === 2, entry, render: (folio) => <Article ctx={ctx} item={item} folio={folio} label={label} right={right} layout={layout} /> }];
+  return [{ id, name: label, tab: "issue", screens: screensOf(item) === 2 ? 2 : undefined, entry, render: (folio) => <Article ctx={ctx} item={item} folio={folio} label={label} right={right} layout={layout} /> }];
 }
 
 /**
@@ -820,28 +807,14 @@ function featuredPages(ctx: Ctx): Spec[] {
   const left = [...featured];
   const pages: Spec[] = [];
   const mags = [...new Set(featured.map((i) => i.source).filter(Boolean))] as string[];
-  pages.push({
-    id: "featured",
-    name: "Featured",
-    tab: "issue",
-    entry: { label: "Featured", title: `${spell(mags.length)} magazines` },
-    render: (folio) => (
-      <Contents
-        ctx={ctx}
-        folio={folio}
-        label="Featured"
-        note={`${spell(of).toLowerCase()} pieces from ${spell(mags.length).toLowerCase()} magazines`}
-        items={featured}
-        right={`${pad(of)} pieces`}
-      />
-    ),
-  });
+  // No opener: the section starts on its first piece (Marcos, 10 Dec, of its contents page: "Remove the featured. It does nothing for me").
+  const entry = { label: "Featured", title: `${spell(mags.length)} magazines` };
   let turn = 0;
   while (left.length) {
     // The whole piece: of the next three, the one with the most to say.
     const pick = left.slice(0, 3).reduce((a, b) => (wordsOf(b) > wordsOf(a) ? b : a));
     left.splice(left.indexOf(pick), 1);
-    pages.push(...wholePiece(ctx, pick, `featured-${pick.id}`, "Featured", pager(place.get(pick.id)!, of), turn));
+    pages.push(...wholePiece(ctx, pick, `featured-${pick.id}`, "Featured", pager(place.get(pick.id)!, of), turn, pages.length ? undefined : entry));
     if (!left.length) break;
     // The single and the list leave the long pieces for the turns ahead: each of those is a section of its own.
     const short = left.filter((i) => !sectionOf(i));

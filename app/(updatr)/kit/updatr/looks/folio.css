@@ -28,8 +28,8 @@
   /* The cover's name: a bold high-contrast serif, as Rust's is. */
   --fo-mast: var(--font-playfair, "Playfair Display"), "Bodoni 72", Didot, Georgia, serif;
   --fo-vermilion: #c8391f;
-  /* The round key's disc: a creamy light grey. */
-  --fo-key: #e9e5dc;
+  /* The round key's disc: a creamy light grey, a touch darker than it was (Marcos, 10 Dec: "Darken the circle menu a little bit"). */
+  --fo-key: #dcd7cc;
   /* The app's own mark, as its icon has it (globals.css, hyperion: --acc-ground, --acc-ink; scripts/updatr/icon.mjs). */
   --fo-mark-ground: #ff3b1d;
   --fo-mark-ink: #0c0c0c;
@@ -405,8 +405,18 @@
   margin-left: calc(var(--hy-u) * -1.5);
   border: 0;
   background: var(--fo-vermilion);
-  box-shadow: 0 0 0 2px var(--base-ground);
+  /* No ring (Marcos, 10 Dec: "remove the white stroke on the red dot"). */
+  box-shadow: none;
   opacity: 1;
+}
+/*
+ * The key is a disc, so the tape goes down behind it instead of being cut at
+ * its box's top edge: the dot rests behind the circle (Marcos, 10 Dec: "the
+ * red dot should be behind the circle menu"), cut only at its middle, where
+ * the disc is widest.
+ */
+[data-theme="hyperion"][data-paint="folio"] .abacus {
+  clip-path: inset(-16px -16px calc((var(--abacus-lift) + var(--abacus-box, 0px) / 2) * -1) -16px);
 }
 [data-theme="hyperion"][data-paint="folio"] .abacus-rod {
   box-shadow: none;
@@ -659,7 +669,8 @@
   position: absolute;
   z-index: 3;
   top: var(--fo-plate-y);
-  bottom: calc(var(--hy-foot) + var(--hy-u) * 12);
+  /* Sixteen points lower than it sat (Marcos, 10 Dec: "And 16pt down the title"). */
+  bottom: calc(var(--hy-foot) + var(--hy-u) * 12 - 16px);
   /* Ten points in from the margin (Marcos, 10 Dec: "move the updatr title 10pt to the right"). */
   left: calc(var(--fo-m) + 10px);
   display: flex;
@@ -684,10 +695,10 @@
   line-height: 0.78;
   color: var(--fo-vermilion);
 }
-/* The issue's number under the name. */
+/* The issue's number under the name, moved down with it. */
 [data-theme="hyperion"][data-paint="folio"] .fo-cover-no {
   position: absolute;
-  bottom: calc(var(--hy-foot) + var(--hy-u) * 4);
+  bottom: calc(var(--hy-foot) + var(--hy-u) * 4 - 16px);
   left: var(--fo-m);
   font-family: var(--fo-label);
   font-size: 10px;
@@ -851,6 +862,43 @@
   gap: calc(var(--hy-u) * 4);
   padding: calc(var(--hy-u) * 4) var(--fo-m) 0 calc(var(--fo-m) + var(--hy-u) * 7);
 }
+/*
+ * The fold (folio.tsx, useFold): on a two-screen page the text is a flow whose
+ * lines can step over a band, from the first screen's foot (the round key's
+ * place) to where the second screen's text starts, below its top edge as a
+ * page's head is (Marcos, 10 Dec: "text shouldn't be cut by the circle menu").
+ * In a flow, the space between blocks is each block's own top, so the text's
+ * top padding gives up the first one.
+ */
+[data-theme="hyperion"][data-paint="folio"] .fo-fill.fo-fold-flow {
+  /* Over the bodies' own flex (a float in a flex box is only an item, squeezed to nothing). */
+  display: block;
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-fold-flow > :not(.fo-margin-word, .fo-fold-to, .fo-fold) {
+  padding-top: calc(var(--hy-u) * 4);
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-reading-body.fo-fold-flow {
+  padding-top: calc(var(--hy-u) * 2);
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-bleed-body.fo-fold-flow {
+  padding-top: 0;
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-column-rest.fo-fold-flow {
+  margin-top: var(--hy-u);
+}
+/* Its height, the way down to the fold from where it stands, is set by folio.tsx (useFold). */
+[data-theme="hyperion"][data-paint="folio"] .fo-fold-to {
+  float: left;
+  width: 0;
+  height: 0;
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-fold {
+  float: left;
+  clear: left;
+  width: 100%;
+  height: calc(var(--hy-foot) + var(--hy-u) * 7 + var(--sat));
+}
+
 [data-theme="hyperion"][data-paint="folio"] .fo-margin-word {
   position: absolute;
   top: calc(var(--hy-u) * 5);
@@ -1040,76 +1088,6 @@
   line-height: 16px;
   text-transform: uppercase;
   color: var(--ink-soft);
-}
-
-/* ---------- a section's contents ---------- */
-
-[data-theme="hyperion"][data-paint="folio"] .fo-contents {
-  display: flex;
-  flex-direction: column;
-}
-[data-theme="hyperion"][data-paint="folio"] .fo-contents-head {
-  flex: none;
-  padding: calc(var(--hy-u) * 3) var(--fo-m) calc(var(--hy-u) * 4);
-}
-[data-theme="hyperion"][data-paint="folio"] .fo-contents .fo-bracket {
-  margin: calc(var(--hy-u) * 2) 0 0;
-}
-[data-theme="hyperion"][data-paint="folio"] .fo-toc {
-  display: grid;
-  flex: 1 1 0;
-  min-height: 0;
-  margin: 0 0 calc(var(--hy-u) * 4);
-  padding: 0 var(--fo-m);
-  list-style: none;
-}
-[data-theme="hyperion"][data-paint="folio"] .fo-toc-row {
-  min-height: 0;
-  overflow: hidden;
-  border-bottom: 1px solid var(--rule-soft);
-}
-[data-theme="hyperion"][data-paint="folio"] .fo-toc-key {
-  display: grid;
-  grid-template-columns: calc(var(--hy-u) * 8) minmax(0, 1fr);
-  grid-template-rows: auto auto;
-  align-content: center;
-  column-gap: calc(var(--hy-u) * 3);
-  height: 100%;
-}
-[data-theme="hyperion"][data-paint="folio"] .fo-toc-no {
-  grid-row: 1 / 3;
-  align-self: center;
-  font-family: var(--fo-display);
-  font-size: 15px;
-  font-style: italic;
-  color: var(--fo-vermilion);
-}
-[data-theme="hyperion"][data-paint="folio"] .fo-toc-title {
-  overflow: hidden;
-  font-family: var(--fo-display);
-  font-size: 19px;
-  line-height: 22px;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  color: var(--ink);
-}
-[data-theme="hyperion"][data-paint="folio"] .fo-toc-src {
-  overflow: hidden;
-  margin-top: 2px;
-  font-family: var(--fo-label);
-  font-size: 9px;
-  letter-spacing: 0.14em;
-  line-height: 12px;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  text-transform: uppercase;
-  color: var(--ink-soft);
-}
-/* A short screen keeps the titles and lets their sources go. */
-@container (max-height: 700px) {
-  [data-theme="hyperion"][data-paint="folio"] .fo-toc-src {
-    display: none;
-  }
 }
 
 /* ---------- the slide's keys and the round menu's close key ---------- */

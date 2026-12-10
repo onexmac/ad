@@ -27,6 +27,8 @@ export type Spec = {
   name: string;
   tab: string;
   tall?: boolean;
+  /** Exactly this many screens, paged strictly (components/updatr/Pages.tsx). */
+  screens?: number;
   className?: string;
   /** Its tone; the app's pages take theirs from lib/updatr/lab.ts. */
   tone?: Tone;

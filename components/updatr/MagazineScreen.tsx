@@ -1642,6 +1642,7 @@ export function MagazineScreen({
                     tab={s.tab}
                     folio={folioOf[s.id]}
                     tall={s.tall}
+                    screens={s.screens}
                     className={`${toneOf(s)} ${s.className ?? ""}`}
                     before={before === ground ? undefined : before}
                     after={after === ground ? undefined : after}
