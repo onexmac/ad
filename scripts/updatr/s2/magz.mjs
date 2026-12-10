@@ -35,7 +35,7 @@
  */
 import { blurb, cleanTitle, parseFeed as parseChannel, shortTitle } from "../channels.mjs";
 import { checkVideo } from "../video.mjs";
-import { pageText, parseFeed } from "./feeds.mjs";
+import { canonical, clip, decode, keyOf, pageText, parseFeed, plain } from "./feeds.mjs";
 
 const HOUR = 3600000;
 const CR = 6 * HOUR;
@@ -74,7 +74,76 @@ const firstSentence = (p) => {
 async function readMagazine(m) {
   const res = await fetch(m.url, { headers: { "User-Agent": UA }, redirect: "follow", signal: AbortSignal.timeout(20000) });
   if (!res.ok) throw new Error(`${res.status}`);
-  return parseFeed(await res.text(), { id: m.id, name: m.name, part: "magz" });
+  const body = await res.text();
+  return m.list ? parseList(body, m) : parseFeed(body, { id: m.id, name: m.name, part: "magz" });
+}
+
+const MONTHS = "JanFebMarAprMayJunJulAugSepOctNovDec";
+/**
+ * A site with no feed whose own page lists its pieces, each with its date
+ * (Pentagram's news, Marcos, 9 Dec: "Add pentagram site"), read as a feed:
+ * `list` is the class every entry on that page carries. Only the site's own
+ * pages; a piece's picture and words come from its page (`picture`). A day
+ * without an hour is taken at noon, Costa Rica.
+ */
+export function parseList(html, m) {
+  const host = new URL(m.url).host;
+  const marks = [...html.matchAll(new RegExp(`<[a-z]+\\b[^>]*class="(?:[^"]*\\s)?${m.list}(?=[\\s"])`, "gi"))].map((x) => x.index);
+  const out = [];
+  const have = new Set();
+  marks.forEach((at, i) => {
+    const b = html.slice(at, marks[i + 1] ?? at + 20000);
+    let url;
+    try {
+      url = new URL(decode(b.match(/href="([^"]+)"/i)?.[1] ?? ""), m.url);
+    } catch {
+      return;
+    }
+    const title = plain(b.match(/<h[1-4]\b[^>]*>([\s\S]*?)<\/h[1-4]>/i)?.[1] ?? "").replace(/\n/g, " ");
+    const d = plain(b).match(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]* (\d{1,2}),? (\d{4})\b/);
+    if (url.host !== host || !title || !d || have.has(url.href)) return;
+    have.add(url.href);
+    const published = new Date(Date.UTC(Number(d[3]), MONTHS.indexOf(d[1]) / 3, Number(d[2]), 18)).toISOString();
+    out.push({ key: keyOf(url.href), url: canonical(url.href), title, text: "", image: null, video: null, published, source: m.name, feed: m.id, part: "magz", official: false, franchise: null });
+  });
+  return out;
+}
+
+/**
+ * A page's picture and dek, for a site whose feed gives none (`picture`):
+ * its og:image, or, `first`, the first picture in its body, for a site whose
+ * share card prints the headline on the picture (Works in Progress's).
+ */
+export function pictureIn(html, base, how = "og") {
+  const meta = (name) =>
+    decode(html.match(new RegExp(`<meta[^>]+(?:property|name)="${name}"[^>]*content="([^"]+)"`, "i"))?.[1] ?? html.match(new RegExp(`<meta[^>]+content="([^"]+)"[^>]*(?:property|name)="${name}"`, "i"))?.[1] ?? "");
+  let src = "";
+  if (how === "first")
+    for (const x of html.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/gi)) {
+      let s = decode(x[1]);
+      const inner = s.match(/[?&]url=([^&]+)/);
+      if (inner) s = decodeURIComponent(inner[1]);
+      if (/\.(svg|gif)\b|logo|scorecardresearch|pixel/i.test(s)) continue;
+      src = s;
+      break;
+    }
+  src ||= meta("og:image") || meta("twitter:image");
+  let image = null;
+  try {
+    const u = new URL(src, base);
+    if (src && u.protocol === "https:") image = u.href;
+  } catch {
+    image = null;
+  }
+  return { image, dek: clip(meta("og:description") || meta("description")) };
+}
+async function pagePicture(url, how) {
+  try {
+    const res = await fetch(url, { headers: { "User-Agent": UA }, redirect: "follow", signal: AbortSignal.timeout(15000) });
+    return res.ok ? pictureIn(await res.text(), url, how) : null;
+  } catch {
+    return null;
+  }
 }
 async function readChannel(c) {
   const res = await fetch(`https://www.youtube.com/feeds/videos.xml?channel_id=${c.id}`, { signal: AbortSignal.timeout(15000) });
@@ -100,7 +169,7 @@ export function stillOn(rules, kept) {
  * new ones (up to `perDay` today), `perWeek` in all, newest first. `seen`:
  * last week's, so a Monday never shows Sunday's again.
  */
-export async function magzArticles({ rules, date, days, kept = [], seen = [], magazine = readMagazine, channel = readChannel, check = checkVideo, page = pageText, score = null, log = console.log }) {
+export async function magzArticles({ rules, date, days, kept = [], seen = [], magazine = readMagazine, picture = pagePicture, channel = readChannel, check = checkVideo, page = pageText, score = null, log = console.log }) {
   const M = rules.magz;
   if (!M) return kept;
   kept = stillOn(rules, kept);
@@ -114,19 +183,30 @@ export async function magzArticles({ rules, date, days, kept = [], seen = [], ma
   const titles = (M.titles ?? []).filter((t) => t.url && !t.off);
   const channels = (M.channels ?? []).filter((c) => !c.off);
   const health = {};
+  const per = Math.max(1, M.perTitle ?? 2);
 
   // The magazines, each its newest first, then taken in turn.
   const shelves = await Promise.all(
     titles.map(async (t) => {
       try {
         const all = await magazine(t);
-        const fresh = all
-          .filter((a) => a.image && a.published && Date.parse(a.published) >= start && Date.parse(a.published) <= end && !have.has(a.url))
+        let fresh = all
+          .filter((a) => (a.image || t.picture) && a.published && Date.parse(a.published) >= start && Date.parse(a.published) <= end && !have.has(a.url))
           .sort((a, b) => b.published.localeCompare(a.published));
         // What the reader favors first (nodes.mjs), then the newest; a fresh piece of a favored kind beats a merely newer one.
         if (score) {
           const pts = new Map(fresh.map((a) => [a, score({ ...a, home: t })]));
           fresh.sort((a, b) => pts.get(b) - pts.get(a) || b.published.localeCompare(a.published));
+        }
+        // A site whose feed gives no picture: its page's, for the few the turn can take (and its dek, if longer).
+        if (t.picture) {
+          const got = [];
+          for (const a of fresh.slice(0, 2 * (per + 1))) {
+            if (got.length > per) break;
+            const p = a.image ? { image: a.image, dek: "" } : await picture(a.url, t.picture);
+            if (p?.image) got.push({ ...a, image: p.image, text: p.dek.length > a.text.length ? p.dek : a.text });
+          }
+          fresh = got;
         }
         health[t.id] = fresh.length;
         return fresh.map((a) => ({ ...a, home: t }));
@@ -186,7 +266,6 @@ export async function magzArticles({ rules, date, days, kept = [], seen = [], ma
     const video = await check(urlOf(s));
     if (video?.kind === "short") shorts.push({ v: s, video, short: true });
   }
-  const per = Math.max(1, M.perTitle ?? 2);
   for (let round = 0; round < per && picks.length < room; round++) {
     const turn = shelves
       .map((s) => s[round])
