@@ -51,7 +51,10 @@ type Mode = "scroll" | "snap" | "pages";
  *  instead of different book"); until it is chosen it is the device's. The app's own words stay in the device's. */
 type Settings = { size: number; face: FaceId; lead: number; theme: ThemeId; mode: Mode; picked?: number; pop: boolean; lang?: Lang };
 const PICKED = 2; // 1: chosen while Snap was the default
-type Pos = { u: string; i: number; f: number };
+/** A place: a unit, a block in it and how far into the block (0 to 1). In pages, also the letter the page begins
+ *  on (`c`, counted in the block's text), so a page kept through a change of type starts on the same words. `c`
+ *  belongs to one edition: it is never saved. */
+type Pos = { u: string; i: number; f: number; c?: number };
 /** A bookmark is a place in a book, whatever language it is read in: the editions run paragraph for paragraph
  *  (`lang` is what older stores kept, and is not read). A highlight is of words, so it stays with its language. */
 type Mark = { id: string; book: string; lang?: Lang; u: string; i: number; t: number };
@@ -2372,13 +2375,65 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       const hh = el.offsetHeight || 1;
       if (top + hh <= y) continue;
       if (el === blockEls[0] && y < top) return { u: unit.id, i: +el.dataset.i!, f: -1 - clamp((top - y) / Math.max(1, top), 0, 1) };
-      return { u: unit.id, i: +el.dataset.i!, f: clamp((y - top) / hh, -0.9, 1) };
+      const at: Pos = { u: unit.id, i: +el.dataset.i!, f: clamp((y - top) / hh, -0.9, 1) };
+      if (S.mode === "pages") {
+        const c = letterAt(el, y - 4);
+        if (c !== null) at.c = c;
+      }
+      return at;
     }
     return null;
+  }
+  // a block's letters: its text nodes, and a letter's box by its count in the block's text
+  const letters = (el: Element) => {
+    const out: Text[] = [];
+    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    for (let n = w.nextNode(); n; n = w.nextNode()) out.push(n as Text);
+    return out;
+  };
+  const letterBox = (nodes: Text[], c: number): DOMRect | null => {
+    for (const n of nodes) {
+      if (c < n.length) {
+        const r = document.createRange();
+        r.setStart(n, c);
+        r.setEnd(n, c + 1);
+        return Array.from(r.getClientRects()).find((x) => x.height > 0) ?? null;
+      }
+      c -= n.length;
+    }
+    return null;
+  };
+  /** The first letter of a block that sits on the line at `y` or below it (the column's coordinates). */
+  function letterAt(el: Element, y: number): number | null {
+    const nodes = letters(el);
+    const n = nodes.reduce((t, x) => t + x.length, 0);
+    if (!n) return null;
+    const base = pageTop();
+    let lo = 0;
+    let hi = n - 1;
+    const topAt = (c: number) => {
+      // a space where a line breaks has no box of its own: the letter after it stands for it
+      for (let k = c; k < n; k++) {
+        const r = letterBox(nodes, k);
+        if (r) return r.top - base;
+      }
+      return Infinity;
+    };
+    if (topAt(hi) < y) return null;
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      if (topAt(mid) < y) lo = mid + 1;
+      else hi = mid;
+    }
+    return lo;
   }
   const yOf = (p: Pos): number | null => {
     const el = blockEls.find((e) => +e.dataset.i! === p.i);
     if (!el) return null;
+    if (p.c !== undefined && p.u === unit?.id) {
+      const r = letterBox(letters(el), p.c);
+      if (r) return r.top - pageTop();
+    }
     const top = topOf(el);
     return p.f < -1 ? top * (1 - clamp(-1 - p.f, 0, 1)) : top + p.f * el.offsetHeight;
   };
@@ -2509,20 +2564,41 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   // -- pages
   /** A front page is as tall as a page of words: the screen less a page's margins. */
   const sizeLeaves = () => read.style.setProperty("--page-h", `${Math.max(240, scroller.clientHeight - PAD_T - PAD_B)}px`);
-  function paginate() {
+  /** Lays the chapter out in pages, from its top. Given `at` (the top of the line a page is to begin on, the column's
+   *  coordinates: a place held by its letter, `Pos.c`), the page being read keeps that line at its top: the pages
+   *  from it on are laid from it, and the page before it ends short, as at a break. So a change of type or of the frame never carries the words
+   *  being read to another page (Marcos, 10 Dec: "cuando uno cambia el tamaño de la tipografía la interface comienza
+   *  a brincar por momentos"), and the chapter's opening page stays as it is laid. */
+  function paginate(at?: number | null) {
     const ps = pieces();
     const avail = scroller.clientHeight - PAD_T - PAD_B;
-    const out: PageBox[] = [];
-    let a = 0;
-    while (a < ps.length) {
-      let c = a;
-      while (c + 1 < ps.length && !ps[c + 1].brk && ps[c + 1].b - ps[a].t <= avail) c++;
-      // a heading goes over with what it heads, when the two fit on a page together; one that heads a drawing too tall
-      // to share a page (the Lay's map) stays with what stands above it, where going over would leave it alone
-      while (c > a && ps[c].keep && c + 1 < ps.length && ps[c + 1].b - ps[c].t <= avail) c--;
-      out.push({ S: ps[a].t, A: a ? (ps[a - 1].b + ps[a].t) / 2 : 0, B: c + 1 < ps.length ? (ps[c].b + ps[c + 1].t) / 2 : ps[c].b + 60 });
-      a = c + 1;
+    const runs: [number, number][] = [];
+    const forward = (from: number) => {
+      let a = from;
+      while (a < ps.length) {
+        let c = a;
+        while (c + 1 < ps.length && !ps[c + 1].brk && ps[c + 1].b - ps[a].t <= avail) c++;
+        // a heading goes over with what it heads, when the two fit on a page together; one that heads a drawing too
+        // tall to share a page (the Lay's map) stays with what stands above it, where going over would leave it alone
+        while (c > a && ps[c].keep && c + 1 < ps.length && ps[c + 1].b - ps[c].t <= avail) c--;
+        runs.push([a, c]);
+        a = c + 1;
+      }
+    };
+    forward(0);
+    if (at != null && runs.length > 1) {
+      let k = ps.findIndex((x) => x.b > at + 2);
+      const on = runs.findIndex(([a, c]) => k >= a && k <= c);
+      // a heading just above the line goes over with it, as a heading never ends a page
+      while (on >= 0 && k > runs[on][0] && ps[k - 1].keep) k--;
+      if (on >= 0 && k > runs[on][0]) {
+        const a0 = runs[on][0];
+        runs.length = on;
+        runs.push([a0, k - 1]);
+        forward(k);
+      }
     }
+    const out = runs.map(([a, c]): PageBox => ({ S: ps[a].t, A: a ? (ps[a - 1].b + ps[a].t) / 2 : 0, B: c + 1 < ps.length ? (ps[c].b + ps[c + 1].t) / 2 : ps[c].b + 60 }));
     pg = out.length ? out : [{ S: PAD_T, A: 0, B: 1e6 }];
     pn = clamp(pn, 0, pg.length - 1);
   }
@@ -2551,7 +2627,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     if (flight !== null) read.style.transform = "none";
     finishFlip();
     sizeLeaves();
-    if (S.mode === "pages") paginate();
+    if (S.mode === "pages") paginate(a && a.u === unit.id && a.c !== undefined ? yOf(a) : null);
     else page.style.clipPath = "";
     layoutSnap();
     // the front pages have no words to hold a place by: the page they were on stays
@@ -3203,7 +3279,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     // a chapter still waiting for its words has no line to hold a place by: the place is the one being gone to in
     // it, or its top
     const p = capture() ?? (unit?.late ? { u: unit.id, i: lateAt?.i ?? 0, f: lateAt?.f ?? -2 } : null);
-    if (p) store.pos[book.id] = p;
+    if (p) store.pos[book.id] = { u: p.u, i: p.i, f: p.f }; // the letter is this edition's: the place is the book's
     save();
   }
 
@@ -4439,7 +4515,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     clearTimeout(heldT);
     heldT = window.setTimeout(() => (held = null), 400);
     apply();
-    if (S.mode === "pages") paginate();
+    if (S.mode === "pages") paginate(a && a.u === unit?.id && a.c !== undefined ? yOf(a) : null);
     restore(a);
   };
   const sizeS = new Spring(S.size, (v) => retype(() => root.style.setProperty("--fs", `${v.toFixed(2)}px`)));
@@ -5544,6 +5620,31 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   };
   window.addEventListener("resize", onResize);
   cleanups.push(() => window.removeEventListener("resize", onResize));
+  // The frame's edges follow Safari's bars and the phone's safe areas (frameInsets), and those can move with no
+  // resize of the window: pages laid for the taller frame then kept their last line under its foot, and the next page
+  // began after it (Marcos, 10 Dec, on his iPhone: "estas cortando alguna línea"). Whatever changes the column's
+  // size, the pages are laid again for it, at the same place.
+  if (typeof ResizeObserver !== "undefined") {
+    let seenW = scroller.clientWidth;
+    let seenH = scroller.clientHeight;
+    let roRaf = 0;
+    const ro = new ResizeObserver(() => {
+      const w = scroller.clientWidth;
+      const hh = scroller.clientHeight;
+      if (Math.abs(w - seenW) < 1 && Math.abs(hh - seenH) < 1) return;
+      seenW = w;
+      seenH = hh;
+      cancelAnimationFrame(roRaf);
+      roRaf = requestAnimationFrame(() => {
+        if (book && unit && !flip && !going && !opening) relayout();
+      });
+    });
+    ro.observe(scroller);
+    cleanups.push(() => {
+      ro.disconnect();
+      cancelAnimationFrame(roRaf);
+    });
+  }
 
   // ---------- start ----------
   // what is fetched is kept on the device where its address says which file it is
