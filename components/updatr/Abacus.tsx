@@ -26,8 +26,8 @@ const SPARE = 56;
 const REACH = 1.15;
 /** How fast the beads follow the page: their share of the way each sixtieth of a second. */
 const FOLLOW = 0.28;
-/** Shown this long after the scroll stops, unless a finger is on it (Marcos, 8 Dec: "Tiny boxes should hide after two seconds into the menu box"). */
-const LINGER_MS = 2000;
+/** Shown this long after the scroll stops, unless a finger is on it (Marcos, 8 Dec: "Tiny boxes should hide after two seconds into the menu box"; then 10 Dec: "hide the menu box line sooner. User press it by mistake trying to pick a short"). */
+const LINGER_MS = 800;
 
 
 /**

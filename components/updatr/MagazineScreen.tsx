@@ -29,7 +29,7 @@ import { CommentHost } from "./CommentBox";
 import { PressLike } from "./PressLike";
 import { Poster, demoNext, moreNext, orderNext } from "./NextUp";
 import { BENCH, LAB, LEADS, PAINT, TONES, firstLook, type LeadKind } from "@/lib/updatr/lab";
-import { type Ctx, type Spec } from "./looks/kit";
+import { PieceStage, type Ctx, type Spec } from "./looks/kit";
 import { NoirDates, NoirNextUp, NoirPapers } from "./looks/noir";
 import { HyIndex, hyperionPages } from "./looks/hyperion";
 import { spinePages } from "./looks/spine";
@@ -1633,8 +1633,8 @@ export function MagazineScreen({
             className="mx-auto w-full max-w-[520px] overflow-x-clip bg-ground"
             style={{ scale: bounce, transformOrigin: bounceOrigin, y: pageY }}
           >
-            {/* No upr: pages are simply there, nothing builds as they arrive (Marcos, 10 Dec: "Fuck, it keeps happening. Can you remove this interaction."). */}
-            <>
+            {/* The issue's pieces come in with it (looks/kit.tsx, pieces): this mounts anew with each issue. */}
+            <PieceStage>
               {pages.map((s, i) => {
                 // A neighbour on another ground bleeds into this page (components/updatr/Pages.tsx).
                 const ground = groundOf(s);
@@ -1657,7 +1657,7 @@ export function MagazineScreen({
                   </Page>
                 );
               })}
-            </>
+            </PieceStage>
           </motion.main>
         </Frame>
 

@@ -1228,7 +1228,8 @@ const TALL = 0.6;
  * their pictures each, and a tap on one widens it as the open one narrows (the
  * grid's own tracks, as the sheet's: nothing scaled, nothing laid over).
  */
-const SPINE = 0.075;
+/** A spine's share: a finger's width on a phone, 44 pt (Marcos, 10 Dec: "the touch point of the columns is too narrow"). */
+const SPINE = 0.115;
 const SPINES_MAX = 4;
 const spinesOf = (n: number, open: number) => {
   const m = Math.min(n, SPINES_MAX);
