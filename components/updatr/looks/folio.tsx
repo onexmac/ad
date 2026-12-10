@@ -254,13 +254,13 @@ const SPINE = 0.3;
  * size, and the Updatr could be bolder like this"): the clip fills the page
  * (Marcos, 10 Dec: "Updatr cover should be full page, if you want to do the
  * line break do it by putting a 40% opacity rectangle to make it look like
- * the cut"), and the paper lies over it at 40% where Rust's cut would be, a
- * band across the top and down the left; the name, bold in the vermilion,
- * reads up the left edge; the app's mark is a dot of the vermilion on the
- * cut's corner at the right (held, it runs the update, as it did); in the
- * band, the cover story as Rust has its credit and its quote, what it is in
- * small capitals at the left and its title in italic at the right; the
- * issue's number under the name. No rail: a cover carries no status
+ * the cut"), and the paper lies over it at 40% down the left, top to foot,
+ * where Rust's cut would be; the name, bold in the vermilion, reads up it;
+ * the app's own mark, its icon's square and arrow in its icon's colours, at
+ * the top right (held, it runs the update, as it did); the cover story as
+ * Rust has its credit and its quote, what it is in small capitals in the
+ * strip and its title in italic under the mark; the issue's number under
+ * the name. No rail: a cover carries no status
  * (Marcos, 10 Dec: "No status on the cover").
  */
 function Cover({ ctx }: { ctx: Ctx; folio: string }) {
@@ -303,7 +303,7 @@ function Cover({ ctx }: { ctx: Ctx; folio: string }) {
           </Piece>
           <Piece className="fo-cover-line">
             <Opens ctx={ctx} item={c} k={k}>
-              <span className={CLAMP[4]}>{c.title}</span>
+              <span className={CLAMP[3]}>{c.title}</span>
             </Opens>
           </Piece>
         </>

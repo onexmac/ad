@@ -6,7 +6,7 @@ imports it, nothing runs it, and a change made here does nothing. The real files
 can't all live in one folder (Next.js serves routes only from `app/`, GitHub reads workflows only from
 `.github/workflows`, Vercel reads its crons only from `vercel.json`).
 
-Copied from commit `e9dac33` on 2026-12-09. After a change to s2, refresh it with
+Copied from commit `c15fd0c` on 2026-12-09. After a change to s2, refresh it with
 `node scripts/s2engine/mirror.mjs`; `--check` says whether it is stale.
 
 The route a story takes (the drawing's SHT 01): A feeds → B collect → C gate → D store → E pick → F write →
@@ -34,6 +34,7 @@ The engine itself (scripts/updatr/s2/): no network but the feeds, no model but t
 | [`index.mjs`](engine/index.mjs) | 112 | [`scripts/updatr/s2/index.mjs`](../../../../../scripts/updatr/s2/index.mjs) | One run's brief: stored ∪ read now → pick → entries → write | E PICK |
 | [`write.mjs`](engine/write.mjs) | 137 | [`scripts/updatr/s2/write.mjs`](../../../../../scripts/updatr/s2/write.mjs) | The writer: words the picks, within the cap | F WRITE |
 | [`dates.mjs`](engine/dates.mjs) | 328 | [`scripts/updatr/s2/dates.mjs`](../../../../../scripts/updatr/s2/dates.mjs) | A followed game's poster gets its day | F DATES |
+| [`about.mjs`](engine/about.mjs) | 129 | [`scripts/updatr/s2/about.mjs`](../../../../../scripts/updatr/s2/about.mjs) | A trailer gets its about: a game, movie or TV show about what, and what is different | F WRITE |
 | [`screen.mjs`](engine/screen.mjs) | 150 | [`scripts/updatr/s2/screen.mjs`](../../../../../scripts/updatr/s2/screen.mjs) | Film and TV trailers from the studios' channels, by the same rules | SHT 03, SCREEN |
 | [`magz.mjs`](engine/magz.mjs) | 383 | [`scripts/updatr/s2/magz.mjs`](../../../../../scripts/updatr/s2/magz.mjs) | The magazines' pieces for Featured, in turn, in their own words | SHT 03, MAGAZINES |
 | [`shoots.mjs`](engine/shoots.mjs) | 269 | [`scripts/updatr/s2/shoots.mjs`](../../../../../scripts/updatr/s2/shoots.mjs) | The magazines' photoshoots, told by their pages' photos | SHT 03, PHOTOSHOOTS |
@@ -70,11 +71,12 @@ Outside s2: what takes its picks, and what it reads.
 
 | File | Lines | Real place | What it does | Drawing |
 | :--- | ---: | :--- | :--- | :--- |
-| [`edition.mjs`](around/edition.mjs) | 672 | [`scripts/updatr/edition.mjs`](../../../../../scripts/updatr/edition.mjs) | Takes s2's brief and makes the week's issue | G EDITION |
+| [`edition.mjs`](around/edition.mjs) | 676 | [`scripts/updatr/edition.mjs`](../../../../../scripts/updatr/edition.mjs) | Takes s2's brief and makes the week's issue | G EDITION |
 | [`generate.mjs`](around/generate.mjs) | 198 | [`scripts/updatr/generate.mjs`](../../../../../scripts/updatr/generate.mjs) | The Monday audit, on top of s2 | F MON |
-| [`schema.mjs`](around/schema.mjs) | 283 | [`scripts/updatr/schema.mjs`](../../../../../scripts/updatr/schema.mjs) | The shape of a brief and an entry | G |
+| [`schema.mjs`](around/schema.mjs) | 285 | [`scripts/updatr/schema.mjs`](../../../../../scripts/updatr/schema.mjs) | The shape of a brief and an entry | G |
 | [`reader.mjs`](around/reader.mjs) | 122 | [`scripts/updatr/reader.mjs`](../../../../../scripts/updatr/reader.mjs) | The reader's mix and taste, read by the run | I TASTE |
 | [`channels.mjs`](around/channels.mjs) | 604 | [`scripts/updatr/channels.mjs`](../../../../../scripts/updatr/channels.mjs) | Game trailers from YouTube channels | G |
 | [`video.mjs`](around/video.mjs) | 100 | [`scripts/updatr/video.mjs`](../../../../../scripts/updatr/video.mjs) | Checks a video plays | G |
+| [`tells.mjs`](around/tells.mjs) | 170 | [`lib/updatr/tells.mjs`](../../../../../lib/updatr/tells.mjs) | One thing, once: a video a story tells is the story's; two uploads of one video are one | G |
 | [`standin.mjs`](around/standin.mjs) | 138 | [`scripts/updatr/standin.mjs`](../../../../../scripts/updatr/standin.mjs) | A picture by topic for a story whose pages had none | SHT 03, STAND-INS |
 | [`photocheck.mjs`](around/photocheck.mjs) | 171 | [`scripts/updatr/photocheck.mjs`](../../../../../scripts/updatr/photocheck.mjs) | Every picture checked; no photo, no place | SHT 03, STAND-INS |

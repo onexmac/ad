@@ -30,6 +30,9 @@
   --fo-vermilion: #c8391f;
   /* The round key's disc: a creamy light grey. */
   --fo-key: #e9e5dc;
+  /* The app's own mark, as its icon has it (globals.css, hyperion: --acc-ground, --acc-ink; scripts/updatr/icon.mjs). */
+  --fo-mark-ground: #ff3b1d;
+  --fo-mark-ink: #0c0c0c;
   /* Over the cover's clip where Rust's cut would be: the paper at 40%. */
   --fo-veil: color-mix(in srgb, var(--base-paper) 40%, transparent);
 
@@ -618,7 +621,7 @@
   /* No rail on the cover: its band starts where the rail would. */
   --fo-top: calc(var(--hy-u) * 7 + var(--sat));
   --fo-plate-x: calc(var(--fo-m) + var(--fo-spine) - var(--hy-u) * 5);
-  --fo-plate-y: calc(var(--fo-top) + var(--hy-u) * 22);
+  --fo-plate-y: calc(var(--fo-top) + var(--hy-u) * 34);
 }
 /* The band's words over the veil. */
 [data-theme="hyperion"][data-paint="folio"] .fo-cover-credit,
@@ -636,10 +639,10 @@
 [data-theme="hyperion"][data-paint="folio"] .fo-cover-credit .hy-kick * {
   color: var(--fo-vermilion);
 }
-/* ...and its quote: its title in italic, in the vermilion, at the right. */
+/* ...and its quote: its title in italic, under the mark, on the clip. */
 [data-theme="hyperion"][data-paint="folio"] .fo-cover-line {
   position: absolute;
-  top: calc(var(--fo-top) + var(--hy-u));
+  top: calc(var(--fo-top) + var(--hy-u) * 30);
   right: var(--fo-m);
   left: calc(var(--fo-plate-x) + var(--hy-u) * 4);
   font-family: var(--fo-display);
@@ -647,7 +650,9 @@
   font-style: italic;
   line-height: 21px;
   text-align: right;
-  color: var(--fo-vermilion);
+  /* On the clip, not the paper: light, with a soft shade behind each line, as a caption on a photograph. */
+  color: var(--on-scrim);
+  text-shadow: 0 1px 14px color-mix(in srgb, var(--scrim) 70%, transparent), 0 0 3px color-mix(in srgb, var(--scrim) 45%, transparent);
 }
 /* The name, bold in the vermilion, up the left edge and over the clip's. */
 [data-theme="hyperion"][data-paint="folio"] .fo-cover-word {
@@ -696,26 +701,24 @@
   inset: 0;
   background: var(--slot);
 }
-/* Rust's cut, drawn over it: the paper at 40%, a band across the top and down the left, the clip clear below and right of the corner. */
+/* Rust's cut, drawn over it: the paper at 40% down the left, top to foot, the clip clear to its right (Marcos, 10 Dec: "keeping this line all the way to the top, so no mask on the right side"). */
 [data-theme="hyperion"][data-paint="folio"] .fo-cover-veil {
   position: absolute;
-  inset: 0;
+  inset: 0 auto 0 0;
+  width: var(--fo-plate-x);
   pointer-events: none;
   background: var(--fo-veil);
-  clip-path: polygon(0 0, 100% 0, 100% var(--fo-plate-y), var(--fo-plate-x) var(--fo-plate-y), var(--fo-plate-x) 100%, 0 100%);
 }
-/* The app's mark on a dot of the vermilion, on the cut's line at the right; held, it runs the update. */
+/* The app's own mark, its icon's square and arrow in its icon's colours, at the top right as the app's cover has it (Marcos, 10 Dec: "keep the og upr icon for the cover? Square one", "The color wasn't more orangish?"); held, it runs the update. */
 [data-theme="hyperion"][data-paint="folio"] .fo-cover-dot {
   position: absolute;
-  top: calc(var(--fo-plate-y) - var(--hy-u) * 11);
+  top: var(--fo-top);
   right: var(--fo-m);
   z-index: 2;
-  width: calc(var(--hy-u) * 22);
-  height: calc(var(--hy-u) * 22);
-  padding: calc(var(--hy-u) * 5);
-  border-radius: 50%;
-  background: var(--fo-vermilion);
-  color: var(--base-paper);
+  width: calc(var(--hy-u) * 26);
+  height: calc(var(--hy-u) * 26);
+  background: var(--fo-mark-ground);
+  color: var(--fo-mark-ink);
 }
 
 /* ---------- a section's opener ---------- */

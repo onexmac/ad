@@ -28,6 +28,7 @@ const FILES = [
   ["engine", "index.mjs", "scripts/updatr/s2/index.mjs", "One run's brief: stored ∪ read now → pick → entries → write", "E PICK"],
   ["engine", "write.mjs", "scripts/updatr/s2/write.mjs", "The writer: words the picks, within the cap", "F WRITE"],
   ["engine", "dates.mjs", "scripts/updatr/s2/dates.mjs", "A followed game's poster gets its day", "F DATES"],
+  ["engine", "about.mjs", "scripts/updatr/s2/about.mjs", "A trailer gets its about: a game, movie or TV show about what, and what is different", "F WRITE"],
   ["engine", "screen.mjs", "scripts/updatr/s2/screen.mjs", "Film and TV trailers from the studios' channels, by the same rules", "SHT 03, SCREEN"],
   ["engine", "magz.mjs", "scripts/updatr/s2/magz.mjs", "The magazines' pieces for Featured, in turn, in their own words", "SHT 03, MAGAZINES"],
   ["engine", "shoots.mjs", "scripts/updatr/s2/shoots.mjs", "The magazines' photoshoots, told by their pages' photos", "SHT 03, PHOTOSHOOTS"],
@@ -52,6 +53,7 @@ const FILES = [
   ["around", "reader.mjs", "scripts/updatr/reader.mjs", "The reader's mix and taste, read by the run", "I TASTE"],
   ["around", "channels.mjs", "scripts/updatr/channels.mjs", "Game trailers from YouTube channels", "G"],
   ["around", "video.mjs", "scripts/updatr/video.mjs", "Checks a video plays", "G"],
+  ["around", "tells.mjs", "lib/updatr/tells.mjs", "One thing, once: a video a story tells is the story's; two uploads of one video are one", "G"],
   ["around", "standin.mjs", "scripts/updatr/standin.mjs", "A picture by topic for a story whose pages had none", "SHT 03, STAND-INS"],
   ["around", "photocheck.mjs", "scripts/updatr/photocheck.mjs", "Every picture checked; no photo, no place", "SHT 03, STAND-INS"],
 ];
