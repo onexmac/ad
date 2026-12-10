@@ -186,11 +186,12 @@ export const LOCK = { stiffness: IN_SCALE.stiffness, damping: IN_SCALE.damping, 
 /** How far below its place a piece starts, and how far above it it leaves (px). */
 const RISE = 32;
 /**
- * The size it starts from and shrinks back to. Well under a tile's (0.86,
- * lib/tiles.ts), so it is seen growing (Marcos, 7 Dec: "try to grow the
- * content from the fade out more").
+ * The size it starts from and shrinks back to, both ways. It was 0.7, well
+ * under a tile's (0.86, lib/tiles.ts), to be seen growing (Marcos, 7 Dec:
+ * "try to grow the content from the fade out more"); then half that drop
+ * (Marcos, 10 Dec: "don't reduce them as much").
  */
-const SMALL = 0.7;
+const SMALL = 0.85;
 /** The share of its rise a piece fades over: the rest of its growth, and the pop, are in full view. */
 const FADE = 0.4;
 /** A page's arrival: its first piece may come once this much of it is in, the last of the run by BUILD_TO, never more than BUILD_STEP apart. */
@@ -447,18 +448,15 @@ function pump(board: Board, run: Run) {
   if (now < board.free) return again(board.free - now);
   if (board.stale) setTurns(board);
   const p = board.page.get();
-  const q = board.leave?.get() ?? 0;
   // Until the issue first moves, every piece belongs in its place.
   const here = (piece: Piece) => !run.live || p >= piece.at;
-  const left = (piece: Piece) => run.live && q >= piece.off;
-  const { coming, going } = board;
+  // No leaving: a page that goes on up stays whole as it goes (Marcos, 10 Dec: "No I wanted the stickup fadout [gone]. Keep the cascade fade in spring, the growth in reverse").
+  const { coming } = board;
   const slow = Math.max(18, Math.min(IN_STEP * 1000, BUILD_MS / Math.max(1, coming.length)));
   const fast = Math.max(12, Math.min(CLEAR_STEP_MS, CLEAR_MS / Math.max(1, coming.length)));
   let wait = slow;
   const come = coming.find((piece) => here(piece) && !piece.there);
   const back = come ? undefined : lastOf(coming, (piece) => !here(piece) && piece.there);
-  const go = come || back ? undefined : going.find((piece) => left(piece) && !piece.gone);
-  const ret = come || back || go ? undefined : lastOf(going, (piece) => !left(piece) && piece.gone);
   if (come) {
     come.there = true;
     come.place(true);
@@ -466,13 +464,6 @@ function pump(board: Board, run: Run) {
     back.there = false;
     back.place(false);
     wait = fast;
-  } else if (go) {
-    go.gone = true;
-    go.clear(true);
-    wait = fast;
-  } else if (ret) {
-    ret.gone = false;
-    ret.clear(false);
   } else return ripe(board, run);
   board.free = now + wait;
   again(wait);
@@ -481,16 +472,10 @@ function pump(board: Board, run: Run) {
 /** Put a board's pieces where its page's place says, with no move: a page that is not on screen is not seen coming apart. One still waiting for its turn in the issue's entrance keeps it. */
 function settle(board: Board) {
   const p = board.page.get();
-  const q = board.leave?.get() ?? 0;
   for (const piece of board.coming) {
     if (p < piece.at && piece.there) {
       piece.there = false;
       piece.place(false, true);
-    }
-    const left = q >= piece.off;
-    if (left !== piece.gone) {
-      piece.gone = left;
-      piece.clear(left, true);
     }
   }
 }
@@ -557,10 +542,6 @@ export function PieceStage({ children }: { children: ReactNode }) {
           if (p <= REST && piece.there) {
             piece.there = false;
             piece.place(false, true);
-          }
-          if (q >= 1 - REST && !piece.gone) {
-            piece.gone = true;
-            piece.clear(true, true);
           }
         }
         board.stale = true;

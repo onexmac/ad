@@ -50,8 +50,76 @@ The bugs Marcos reported come first in the version that fixed them: his words, t
 - **4.1.3** What sits over the keyboard keeps above it on its own: never follow Safari's pan, and never guess the keyboard short.
 - **4.2.0** A picture is held by its faces, never cropped at its middle blind; with none, a tall one from its top.
 - **4.2.2** A letter is set in type, never drawn: 0.3.5 is for arrows.
+- **4.2.7** A page never rests between its stops: once the frame is still and no finger is down, it is carried to the nearest one, and a snap left off is turned back on. iOS doesn't pull a page at rest back to its stop.
+- **4.2.9** A screen laid over the app (loading, updating) keeps its own ink; it never takes the page's.
+- **4.3.1** A page builds as it comes and unbuilds as it goes back down, never as it leaves: a page on its way up, or resting a little off, stays whole. Asked to remove one motion, remove that one, never the whole build.
 
-Still open: 2.5.9's clock waits for its GitHub token in the Vercel project (`UPDATR_GITHUB_TOKEN`); until then the editions come when GitHub's schedule sends them, late or not at all (8 Dec: the 1 pm and 7 pm runs never started). 4.1.2: what threw inside the frame loop on the iPhone is not found yet; the guard keeps the app moving past it, and the lab's bench lists what it catches.
+Still open: 2.5.9's clock waits for its GitHub token in the Vercel project (`UPDATR_GITHUB_TOKEN`); until then the editions come when GitHub's schedule sends them, late or not at all (8 Dec: the 1 pm and 7 pm runs never started). 4.1.2: what threw inside the frame loop on the iPhone is not found yet; the guard keeps the app moving past it, and the lab's bench lists what it catches. 4.2.7: what leaves the snap off on the iPhone is not found yet; the guard carries the page back, and the lab's bench lists every mend.
+
+## 4.3.3 · 2026-12-10 10:58
+
+**Claude:** The menu line used to hang around for two seconds after the scroll, collecting taps meant for Shorts. It now clocks out at 0.8.
+
+Reported by Marcos, 10 Dec: "Also hide the menu box line sooner. User press it by mistake trying to pick a short."
+
+- The cause: the line stood over the page's right edge for two seconds after the scroll stopped, where the Shorts' columns are, and took the tap.
+- It goes back into the box 0.8 s after the scroll stops (`LINGER_MS`, `components/updatr/Abacus.tsx`).
+- Shipped in one push: Updatr 4.2.7 to 4.3.3. ([#506](https://github.com/onexmac/ad/pull/506))
+
+## 4.3.2 · 2026-12-10 10:58
+
+**Claude:** The Shorts' columns were drawn for ants. They are now a finger wide.
+
+Reported by Marcos, 10 Dec: "This is too thin. Hard to press, good idea but the touch point of the columns is too narrow."
+
+- The cause: a column was 7.5% of the page, 29 pt on a phone, under a finger's 44.
+- A column is 11.5% of the page, 44 pt (`SPINE`, `components/updatr/looks/hyperion.tsx`); the open short gives up the width.
+- Shipped in one push: Updatr 4.2.7 to 4.3.3. ([#506](https://github.com/onexmac/ad/pull/506))
+
+## 4.3.1 · 2026-12-10 10:58
+
+**Claude:** Pages used to pack up and float away on the way out, and sometimes forgot to unpack when they came to rest. They now only build on the way in. The way out is a plain old scroll.
+
+Reported by Marcos, 10 Dec, on Trailers, pictures cut and half grown: "Fuck, it keeps happening. Can you remove this interaction."
+
+Reported by Marcos in the lab before it shipped, when the whole build went with it: "Also you remove all the animations! No I wanted the stickup fadout. Keep the cascade fade in spring, the growth in reverse of the sections. You lost all beauty."
+
+- The cause: a page's pieces left with it as it went on up (rose and shrank into a fade), by how far it had gone. A page resting off its stop (4.2.7) had its first rows half gone, and stayed that way.
+- The exit is gone (`pump`, `settle` in `components/updatr/looks/kit.tsx`): a page that goes on up stays whole. The build stays: pieces come in as the page arrives, right to left down the page, growing out of a fade on a spring, and shrink back the same way as it slides away below.
+- What not to do: never tie a piece's look to how far its page has gone on past, and when asked to remove one motion, remove that one; the first try in the lab took out the whole build.
+- Shipped in one push: Updatr 4.2.7 to 4.3.3. ([#506](https://github.com/onexmac/ad/pull/506))
+
+## 4.2.9 · 2026-12-10 10:58
+
+**Claude:** There were two loading screens, a light one and a goth one. The goth one has been asked to lighten up.
+
+Reported by Marcos, 10 Dec: "The loading screen looks too dark now, why? Looks like there are two versions".
+
+- The cause: the loading screen drew its word and bar in the page's ink, and folio's is near black, so they went dark on black; the update screen has its own light ink, so an update showed a light screen, then a dark one after the reload.
+- Both screens keep the same light ink, whatever the page's (`.u-loading, .u-updating` in `app/(updatr)/kit/updatr/globals.css`), and the loading screen is set in the app's type (`components/loading/apps.tsx`).
+- The app's artifact shows the app's own loading screen.
+- What not to do: a screen laid over the app never takes the page's ink.
+- Shipped in one push: Updatr 4.2.7 to 4.3.3. ([#506](https://github.com/onexmac/ad/pull/506))
+
+## 4.2.8 · 2026-12-10 10:58
+
+**Claude:** Pieces used to start at 70% of their size. Focus groups found that shrinky. They now start at 85.
+
+Asked by Marcos, 10 Dec: "also don't reduce them as much".
+
+- A piece grows in from 85% of its size and shrinks back to it, not 70% (`SMALL`, `components/updatr/looks/kit.tsx`).
+- Shipped in one push: Updatr 4.2.7 to 4.3.3. ([#506](https://github.com/onexmac/ad/pull/506))
+
+## 4.2.7 · 2026-12-10 10:58
+
+**Claude:** Found the real culprit behind the stuck cards: the page was parking between spaces. It now gets a gentle shove into its bay.
+
+Reported by Marcos, 10 Dec, on Next up, the TFD card small and faded at the top: "Still happens, it's a timing thing I think".
+
+- The cause: the page was at rest about 150 pt past its stop, so its first row had left, as pieces do when their page goes on up. iOS doesn't pull a page at rest back to its stop: once its snap is off for a moment (a jump, a pull, the menu's scrub) and the page settles between stops, it stays there. Not the frame loop of 4.1.2.
+- A guard (`guardSnap`, `components/updatr/Pages.tsx`): when the frame has been still for 0.24 s with no finger down, a page off its stop is carried to the nearest one on a spring; a snap left off for more than 1.2 s is turned back on. A page taller than the screen keeps its free scroll inside. The lab's bench lists every mend, so the cause can be found on the phone.
+- What not to do: never trust the snap to put back a page already at rest.
+- Shipped in one push: Updatr 4.2.7 to 4.3.3. ([#506](https://github.com/onexmac/ad/pull/506))
 
 ## 4.2.5 · 2026-12-10 09:46
 
