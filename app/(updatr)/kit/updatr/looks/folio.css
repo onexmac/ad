@@ -631,12 +631,29 @@
   /* No rail on the cover: its band starts where the rail would. */
   --fo-top: calc(var(--hy-u) * 7 + var(--sat));
   --fo-plate-x: calc(var(--fo-m) + var(--fo-spine) - var(--hy-u) * 5);
-  --fo-plate-y: calc(var(--fo-top) + var(--hy-u) * 34);
 }
 /* The band's words over the veil. */
-[data-theme="hyperion"][data-paint="folio"] .fo-cover-credit,
-[data-theme="hyperion"][data-paint="folio"] .fo-cover-line {
+[data-theme="hyperion"][data-paint="folio"] .fo-cover-credit {
   z-index: 2;
+}
+/*
+ * The cover's line and its name in one column, the name under the line: it
+ * starts where the line's last line ends, however many it takes, so the two
+ * never meet (Marcos, 10 Dec: "The reason I told you to bring the title of
+ * the cover down, the Updatr, was so it doesn't overlap the text"). The name
+ * stands on the column's foot, just over the issue's number, and is as thick
+ * as its share of the page unless the room under the line is shorter.
+ */
+[data-theme="hyperion"][data-paint="folio"] .fo-cover-stack {
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--fo-top) + var(--hy-u) * 30);
+  bottom: calc(var(--hy-u) * 13 + 10px);
+  left: 0;
+  right: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  pointer-events: none;
 }
 /* The cover story as Rust has its credit: what it is, small capitals in the vermilion, at the left. */
 [data-theme="hyperion"][data-paint="folio"] .fo-cover-credit {
@@ -651,10 +668,9 @@
 }
 /* ...and its quote: its title in italic, under the mark, on the clip. */
 [data-theme="hyperion"][data-paint="folio"] .fo-cover-line {
-  position: absolute;
-  top: calc(var(--fo-top) + var(--hy-u) * 30);
-  right: var(--fo-m);
-  left: calc(var(--fo-plate-x) + var(--hy-u) * 4);
+  grid-row: 1;
+  margin: 0 var(--fo-m) 0 calc(var(--fo-plate-x) + var(--hy-u) * 4);
+  pointer-events: auto;
   font-family: var(--fo-display);
   font-size: 18px;
   font-style: italic;
@@ -666,13 +682,10 @@
 }
 /* The name, bold in the vermilion, up the left edge and over the clip's. */
 [data-theme="hyperion"][data-paint="folio"] .fo-cover-word {
-  position: absolute;
-  z-index: 3;
-  top: var(--fo-plate-y);
-  /* Sixteen points lower than it sat (Marcos, 10 Dec: "And 16pt down the title"). */
-  bottom: calc(var(--hy-foot) + var(--hy-u) * 12 - 16px);
-  /* Ten points in from the margin (Marcos, 10 Dec: "move the updatr title 10pt to the right"). */
-  left: calc(var(--fo-m) + 10px);
+  grid-row: 2;
+  min-height: 0;
+  /* A gap under the line; ten points in from the margin (Marcos, 10 Dec: "move the updatr title 10pt to the right"). */
+  margin: calc(var(--hy-u) * 4) 0 0 calc(var(--fo-m) + 10px);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -695,10 +708,10 @@
   line-height: 0.78;
   color: var(--fo-vermilion);
 }
-/* The issue's number under the name, moved down with it. */
+/* The issue's number under the name, at the page's foot. */
 [data-theme="hyperion"][data-paint="folio"] .fo-cover-no {
   position: absolute;
-  bottom: calc(var(--hy-foot) + var(--hy-u) * 4 - 16px);
+  bottom: calc(var(--hy-u) * 9);
   left: var(--fo-m);
   font-family: var(--fo-label);
   font-size: 10px;

@@ -268,17 +268,22 @@ function Cover({ ctx }: { ctx: Ctx; folio: string }) {
           <Piece className="fo-cover-credit">
             <Kick what={whatOf(ctx, c)} when={whenOf(c)} wrap />
           </Piece>
-          <Piece className="fo-cover-line">
-            <Opens ctx={ctx} item={c} k={k}>
-              <span className={CLAMP[3]}>{c.title}</span>
-            </Opens>
-          </Piece>
         </>
       ) : null}
       <Piece className="fo-cover-dot">
         <HoldMark />
       </Piece>
-      <Upright text="Updatr" share={SPINE} className="fo-cover-word" />
+      {/* The line and the name in one column: the name starts under the line's last line (folio.css, fo-cover-stack). */}
+      <div className="fo-cover-stack">
+        {c ? (
+          <Piece className="fo-cover-line">
+            <Opens ctx={ctx} item={c} k={k}>
+              <span className={CLAMP[3]}>{c.title}</span>
+            </Opens>
+          </Piece>
+        ) : null}
+        <Upright text="Updatr" share={SPINE} className="fo-cover-word" />
+      </div>
       <Piece className="fo-cover-no">
         <span>Nº {ctx.issueNo}</span>
       </Piece>
