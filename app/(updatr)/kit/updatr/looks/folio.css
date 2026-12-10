@@ -758,8 +758,8 @@
 [data-theme="hyperion"][data-paint="folio"] .fo-shade {
   position: absolute;
   inset: 0 0 auto;
-  height: calc(var(--hy-u) * 30);
-  background: linear-gradient(to bottom, color-mix(in srgb, var(--scrim) 50%, transparent), transparent);
+  height: calc(var(--hy-u) * 34);
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--scrim) 64%, transparent), color-mix(in srgb, var(--scrim) 24%, transparent) 55%, transparent);
   pointer-events: none;
   transition: opacity 200ms ease-out;
 }

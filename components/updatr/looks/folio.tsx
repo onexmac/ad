@@ -635,7 +635,7 @@ function Row({ ctx, item, n }: { ctx: Ctx; item: Item; n: number }) {
  * between rules, each its figure, its source, its title and a small plate.
  * The page that is close, so the others read as open.
  */
-function List({ ctx, items, folio, label, right, from }: { ctx: Ctx; items: Item[]; folio: string; label: string; right: string; from: number }) {
+function List({ ctx, items, folio, label, right, numbers }: { ctx: Ctx; items: Item[]; folio: string; label: string; right: string; numbers: number[] }) {
   return (
     <div className="fo-page fo-list">
       <div className="hy-head">
@@ -644,7 +644,7 @@ function List({ ctx, items, folio, label, right, from }: { ctx: Ctx; items: Item
       <Piece draw className="fo-rule" />
       <div className="fo-rows" style={{ gridTemplateRows: `repeat(${items.length}, minmax(0, 1fr))` }}>
         {items.map((item, i) => (
-          <Row key={item.id} ctx={ctx} item={item} n={from + i} />
+          <Row key={item.id} ctx={ctx} item={item} n={numbers[i]} />
         ))}
       </div>
       <Piece draw className="fo-rule" />
@@ -763,25 +763,42 @@ function featuredPages(ctx: Ctx): Spec[] {
     left.splice(left.indexOf(pick), 1);
     pages.push(...wholePiece(ctx, pick, `featured-${pick.id}`, "Featured", pager(place.get(pick.id)!, of), turn));
     if (!left.length) break;
-    const one = left.find((i) => i.image) ?? left[0];
-    left.splice(left.indexOf(one), 1);
-    pages.push({
-      id: `featured-${one.id}`,
-      name: "Featured",
-      tab: "issue",
-      render: (folio) => <Single ctx={ctx} item={one} folio={folio} label="Featured" right={pager(place.get(one.id)!, of)} n={place.get(one.id)!} />,
-    });
-    if (!left.length) break;
-    const many = left.splice(0, left.length <= 5 && left.length > 3 ? left.length : 3);
-    // A list counts from its first piece's place.
-    const ordered = [...many].sort((a, b) => place.get(a.id)! - place.get(b.id)!);
-    const from = place.get(ordered[0].id)!;
-    pages.push({
-      id: `featured-list-${turn}`,
-      name: "Featured",
-      tab: "issue",
-      render: (folio) => <List ctx={ctx} items={ordered} folio={folio} label="Featured" right={`${pad(from)}–${pad(from + ordered.length - 1)} / ${pad(of)}`} from={from} />,
-    });
+    // The single and the list leave the long pieces for the turns ahead: each of those is a section of its own.
+    const short = left.filter((i) => !sectionOf(i));
+    const one = short.find((i) => i.image) ?? short[0];
+    if (one) {
+      left.splice(left.indexOf(one), 1);
+      pages.push({
+        id: `featured-${one.id}`,
+        name: "Featured",
+        tab: "issue",
+        render: (folio) => <Single ctx={ctx} item={one} folio={folio} label="Featured" right={pager(place.get(one.id)!, of)} n={place.get(one.id)!} />,
+      });
+    }
+    const rest = left.filter((i) => !sectionOf(i));
+    // One left over stands on its own page; a list is at least two.
+    if (rest.length === 1) {
+      const last = rest[0];
+      left.splice(left.indexOf(last), 1);
+      pages.push({
+        id: `featured-${last.id}`,
+        name: "Featured",
+        tab: "issue",
+        render: (folio) => <Single ctx={ctx} item={last} folio={folio} label="Featured" right={pager(place.get(last.id)!, of)} n={place.get(last.id)!} />,
+      });
+    } else if (rest.length) {
+      const many = rest.slice(0, rest.length <= 5 && rest.length > 3 && left.length === rest.length ? rest.length : 3);
+      for (const m of many) left.splice(left.indexOf(m), 1);
+      // A list counts by its pieces' places.
+      const ordered = [...many].sort((a, b) => place.get(a.id)! - place.get(b.id)!);
+      const numbers = ordered.map((i) => place.get(i.id)!);
+      pages.push({
+        id: `featured-list-${turn}`,
+        name: "Featured",
+        tab: "issue",
+        render: (folio) => <List ctx={ctx} items={ordered} folio={folio} label="Featured" right={`${numbers.every((n, i) => !i || n === numbers[i - 1] + 1) ? `${pad(numbers[0])}–${pad(numbers[numbers.length - 1])}` : numbers.map((n) => pad(n)).join(" · ")} / ${pad(of)}`} numbers={numbers} />,
+      });
+    }
     turn++;
   }
   return pages;
@@ -895,13 +912,13 @@ function weekPages(ctx: Ctx, shorts: Spec[]): Spec[] {
     } else {
       const i = seen.list++;
       const items = p.items;
-      const from = week.indexOf(items[0]) + 1;
+      const numbers = items.map((it) => week.indexOf(it) + 1);
       out.push({
         id: `brief-${i + 1}`,
         name: "In brief",
         tab: "latest",
         entry: i === 0 ? { label: "In brief", title: `${spell(of.list * 3)} in a line` } : undefined,
-        render: (folio) => <List ctx={ctx} items={items} folio={folio} label="In brief" right={pager(i + 1, of.list)} from={from} />,
+        render: (folio) => <List ctx={ctx} items={items} folio={folio} label="In brief" right={pager(i + 1, of.list)} numbers={numbers} />,
       });
     }
   }
