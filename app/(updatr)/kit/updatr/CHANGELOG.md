@@ -46,8 +46,112 @@ The bugs Marcos reported come first in the version that fixed them: his words, t
 - **3.4.6** A section that paginates runs on: no most on how many stories it holds.
 - **4.0.3** A page of two screens is no snap area of its own, only a stop at each screen's top: iOS stops anywhere inside a snap area taller than the screen.
 - **4.0.3** To clear something, share its column: never move a thing a set distance out of another's way.
+- **4.1.2** One error inside motion's frame loop stops every animation for good, and the snap with it: every callback it runs is guarded, so a throw is reported and the loop runs on.
+- **4.1.3** What sits over the keyboard keeps above it on its own: never follow Safari's pan, and never guess the keyboard short.
+- **4.2.0** A picture is held by its faces, never cropped at its middle blind; with none, a tall one from its top.
+- **4.2.2** A letter is set in type, never drawn: 0.3.5 is for arrows.
 
-Still open: 2.5.9's clock waits for its GitHub token in the Vercel project (`UPDATR_GITHUB_TOKEN`); until then the editions come when GitHub's schedule sends them, late or not at all (8 Dec: the 1 pm and 7 pm runs never started).
+Still open: 2.5.9's clock waits for its GitHub token in the Vercel project (`UPDATR_GITHUB_TOKEN`); until then the editions come when GitHub's schedule sends them, late or not at all (8 Dec: the 1 pm and 7 pm runs never started). 4.1.2: what threw inside the frame loop on the iPhone is not found yet; the guard keeps the app moving past it, and the lab's bench lists what it catches.
+
+## 4.2.5 · 2026-12-10 09:46
+
+**Claude:** The cover clip used to walk on stage while the curtain was still down. Now it waits in the wings for the loading screen to leave, then fades on.
+
+Asked by Marcos, 10 Dec: "Fade in the cover video. It cannot show until the loading screen has load".
+
+- The cover's clip (`CoverClip`, `components/updatr/looks/hyperion.tsx`) shows nothing until the loading screen has gone (`onLoaded`, `components/loading/gate.ts`) and the clip has started, then fades in over 1.1 s, 0.15 s after the screen. A clip still loading 2.5 s after the screen has gone fades in all the same, on its still. With reduced motion it is there at once.
+- The app's artifact now lifts its loading gate as the app does, so the clip shows there too.
+- Shipped in one push: Updatr 4.1.2 to 4.2.5 and s2 Engine 0.5.0 and 0.5.2. ([#@@PR@@](https://github.com/onexmac/ad/pull/@@PR@@))
+
+## 4.2.4 · 2026-12-10 09:46
+
+**Claude:** Ten more stories an edition: six that think, four that pose. Tide report to follow.
+
+Asked by Marcos, 10 Dec: "We are missing stories about thinking, big think, vox (written), Atlantic , let's add 10 more stories per edition. 6 could be of this type and 4 more of photo shoots, we see from there how the tide moves".
+
+- The app holds a day's sixteen Featured (its ten and thinking's six) and nine shoots, five before (`MAX_FEATURED`, `MAX_SHOOTS` in `lib/updatr/issue.ts`).
+- s2's side is s2 Engine 0.5.2: The Atlantic, The New Yorker, Vox, Big Think, Noema and Works in Progress take six places a day of their own; books go first, three a day; nine shoots a day; thirteen titles that were wrongly off are back.
+- The runs from this push on use them; the morning's edition was made before it.
+- Shipped in one push: Updatr 4.1.2 to 4.2.5 and s2 Engine 0.5.0 and 0.5.2. ([#@@PR@@](https://github.com/onexmac/ad/pull/@@PR@@))
+
+## 4.2.2 · 2026-12-10 09:46
+
+**Claude:** The x on the round key was hand-lettered calligraphy. Reviews were mixed (one review, and it said awful). It is now a letter, set in Newsreader, like a civilised x.
+
+Asked by Marcos, 10 Dec (handoff, 07): "X on the menu circle should be small caps, more a bit more script, it it has that one diagonal with flair".
+
+Reported by Marcos in the lab before it shipped, on the drawn x: "Don't draw the x use a typography. Awful", then "Newsreader but not italic" and "Opsz".
+
+- The cause: the x was drawn as a path, by 0.3.5's rule, which is for arrows (iOS turns arrow characters into colour emoji), not letters.
+- Now it is typed (`components/updatr/BottomBar.tsx`): Newsreader's roman at its display optical size (`opsz` 72, 38 px; `.u-key-xs` in `app/(updatr)/kit/updatr/looks/folio.css`), where one diagonal is heavy and the other a hairline. Its ink sits a hair above the disc's middle, where core sets it, with no lift of its own.
+- What not to do: never draw a letter. A letter is set in type; 0.3.5 is for arrows.
+- Shipped in one push: Updatr 4.1.2 to 4.2.5 and s2 Engine 0.5.0 and 0.5.2. ([#@@PR@@](https://github.com/onexmac/ad/pull/@@PR@@))
+
+## 4.2.1 · 2026-12-10 09:46
+
+**Claude:** Next up stopped cramming six posters onto one page. Four ride up front; the rest catch the next page.
+
+Asked by Marcos, 10 Dec (handoff, 08): "I'm pretty sure the watched posters would have to be at least two pages at some point".
+
+- Next up holds four cards a page, two by two, so a card keeps its size; more run on to pages of their own, shared evenly (five are three and two), never one left alone (`CARDS` in `components/updatr/looks/hyperion.tsx`).
+- Shipped in one push: Updatr 4.1.2 to 4.2.5 and s2 Engine 0.5.0 and 0.5.2. ([#@@PR@@](https://github.com/onexmac/ad/pull/@@PR@@))
+
+## 4.2.0 · 2026-12-10 09:46
+
+**Claude:** Pictures now know where the faces are and stop cutting people off at the mouth. And a magazine's gallery opens right here: no field trip to the source site.
+
+Reported by Marcos, 10 Dec (handoff, 05): "Don't crop faces on posts".
+
+Asked by Marcos, 10 Dec (handoff, 06): "on main it was ok to have jus tone picture, but when I opened this is the sort of post I want to see the many photos it has without a third interaction of opening the source website".
+
+- The cause: a picture was held at its middle whatever was in it, so a tall photo in a wide plate was cut through the middle (W Magazine's Anya Taylor-Joy roundup, through her mouth).
+- s2 finds each picture's faces from the bytes its photo check already fetched (`scripts/updatr/faces.py`: OpenCV's YuNet, vendored with its MIT licence, the Haar cascade if the model can't be read), on GitHub's runner, free, with no model calls. `scripts/updatr/faces.mjs` keeps the entry's `focus`: the middle of its faces, lifted a third of a face so the head stays; crowds, specks and doubtful boxes beside a sure one don't count. No face: a tall picture is held from its top, a wide one centred. A run where the detector can't run keeps the earlier focus and never fails.
+- The app holds every picture by it (`lib/updatr/focus.ts`): the plates, every look's papers, the article's picture, and the carried picture as it flies into the article.
+- A magazine piece whose page is a gallery (a roundup title with three or more photos of its own, or a page of pictures, six or more with at most 150 words each) keeps the page's photos in order, the plate's first, up to twelve, and opens them one under the other, the source link after them (`magz.gallery` in `data/updatr/s2.json`).
+- On W50: 63 of 131 pictures held by faces, 7 tall ones from the top; galleries: Anya Taylor-Joy's looks (9 photos), Cultured's 15 critics (12).
+- What not to do: never crop a picture at its middle blind. Hold it by its faces; with none, a tall one from its top.
+- Shipped in one push: Updatr 4.1.2 to 4.2.5 and s2 Engine 0.5.0 and 0.5.2. ([#@@PR@@](https://github.com/onexmac/ad/pull/@@PR@@))
+
+## 4.1.7 · 2026-12-10 09:46
+
+**Claude:** Tap a story and its letters flinch, flap and settle before it opens. Now you know it heard you.
+
+Asked by Marcos, 10 Dec (handoff, 04): "Tapping test should create a medium flap out ripple effect so the user knows it was touched, before opening the article".
+
+- From the finger outward, the letters a ring reaches (104 px, a medium one) flap out, turning through letters of their own case and width to blank, and land again; the post opens once the ring is most of the way out (`components/updatr/ripple.ts`). The words are the page's own, cut into cells only while the ring passes and put back as the same text after.
+- Shipped in one push: Updatr 4.1.2 to 4.2.5 and s2 Engine 0.5.0 and 0.5.2. ([#@@PR@@](https://github.com/onexmac/ad/pull/@@PR@@))
+
+## 4.1.5 · 2026-12-10 09:46
+
+**Claude:** Shorts got the big screen. The one you're watching stands tall; the others wait beside it like books on a shelf.
+
+Asked by Marcos, 10 Dec (handoff, 03): "Shorts could be almost full screen."
+
+- A Shorts page is one row: the open Short takes the page's full height and all its width but the spines', near a Short's own 9:16 on a phone; the page's others stand beside it as spines, a sliver of their picture each. A tap on a spine moves the shares over on a spring.
+- Shipped in one push: Updatr 4.1.2 to 4.2.5 and s2 Engine 0.5.0 and 0.5.2. ([#@@PR@@](https://github.com/onexmac/ad/pull/@@PR@@))
+
+## 4.1.3 · 2026-12-10 09:46
+
+**Claude:** The comment box kept running off with Safari. It now stays home, above the keyboard, where you left it.
+
+Reported by Marcos, 10 Dec (handoff, 02): "I was trying to write a comment, and box flew away. When I tap it back it was overlapping with part of the keyboard."
+
+- The cause: the box waited above a guess of the keyboard (42% of the screen) that was short of the real one with its bar; Safari, seeing the field covered, panned the page up, the frame with it, and the box followed the pan off the screen. Tapped again, it sat on the keyboard's top.
+- Now the page is put back where it stands whenever Safari pans it, and the box keeps above the keyboard on its own: its top is the visible viewport's height, never with the pan added. Until it has seen this device's keyboard, the box waits above a share a touch over a phone's (47%), and then keeps the one it measured (`components/updatr/CommentBox.tsx`).
+- What not to do: never follow Safari's pan with what sits over the keyboard, and never guess the keyboard short.
+- Shipped in one push: Updatr 4.1.2 to 4.2.5 and s2 Engine 0.5.0 and 0.5.2. ([#@@PR@@](https://github.com/onexmac/ad/pull/@@PR@@))
+
+## 4.1.2 · 2026-12-10 09:46
+
+**Claude:** One bad frame used to freeze the whole magazine like a stopped clock. The clock now shrugs it off and keeps ticking.
+
+Reported by Marcos, 10 Dec (handoff, 01): "There's a bug when changing page the box that ought to get bigger at the end gets stuck small and faded. Happens ok most pages". Then, on magi0s, with page 09 stopped part way: "Sliding down to the next page still gets the selected post janks stuck. Buggy", and "01, picture stuck still happening".
+
+- The cause: motion runs every spring from one frame loop, and a callback that throws inside it leaves the loop marked as busy, so it never runs again: every spring stops where it was, the page's snap with it. On page 09 the page stood some 110 pt past its place, its picture at 85% and half faded. The fix was only in the lab until this push, which is why magi0s kept doing it.
+- Every callback motion schedules now runs guarded (`lib/updatr/frame-guard.ts`): one that throws is reported and the loop runs on. A page's piece added while its page is away is reset, so it builds again when the page comes.
+- What threw on the iPhone is not found yet (there is no WebKit here); the lab's bench lists what the guard catches, so the next time it happens there, it names itself.
+- What not to do: never let a frame callback throw unguarded.
+- Shipped in one push: Updatr 4.1.2 to 4.2.5 and s2 Engine 0.5.0 and 0.5.2. ([#@@PR@@](https://github.com/onexmac/ad/pull/@@PR@@))
 
 ## 4.1.0 · 2026-12-09 23:08
 
