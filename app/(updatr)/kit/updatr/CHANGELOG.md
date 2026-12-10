@@ -60,6 +60,7 @@ Asked by Marcos, 10 Dec: "Be bold. If we have plenty of variety of layouts. If w
 - The braid: Featured, Latest, Trailers, Shorts, Wardrobe, Photoshoots and Film & TV no longer run as blocks. The run is parts, a new one on a strong page after five pages and always by the eighth, each named in the menu by its lead (Neuromancer, Fallout, The Simpsons) with its numeral.
 - The menu's sections as filters is proposed, not built.
 - Checked on iPhone 13 and SE, every layout, both ways round; all 58 pages of W50 walked with no errors.
+- Shipped in one push: Updatr 3.3.7 to 4.1.0 and s2 Engine 0.4.5 to 0.4.9. ([#504](https://github.com/onexmac/ad/pull/504))
 
 ## 4.0.3 · 2026-12-09 23:08
 
@@ -81,6 +82,7 @@ What it is:
 - The menu key is a round disc with the page's number in the display italic and the reading as a vermilion arc; open, a serif ×. The abacus is a line with one red dot, behind the key. The slide's keys are round, without a rim, and the dislike heats in the vermilion.
 - Featured's long pieces and roundups are sections of their own: a spread, then the piece, with subheads, a pull quote, numbered entries and bylines (`lib/updatr/prose.ts`), ending at one or two screens with Continue reading.
 - hyperion bare, the look until now, is kept as the lab eva05.
+- Shipped in one push: Updatr 3.3.7 to 4.1.0 and s2 Engine 0.4.5 to 0.4.9. ([#504](https://github.com/onexmac/ad/pull/504))
 
 ## 3.5.3 · 2026-12-09 23:08
 
@@ -90,14 +92,14 @@ Asked by Marcos, 10 Dec, on a trailer's page: "This looks like metadata. Have a 
 
 - `lib/updatr/tells.mjs`: a "release date" trailer folds into the story that names its game (MR. RECORDS, Talaka), and two uploads of one trailer are one (Twin Peaks: PlayStation's and Xbox's), the other's page under it. It runs in the edition's run and in the app's read, so the week already written folds too.
 - A new capped s2 step (`scripts/updatr/s2/about.mjs`): each trailer gets an about, what it is and what is different in it, in one small call a run within the month's cap. The page shows it and the post opens on it. Without the key or past the cap, a trailer keeps its title.
-- Shipped with s2 Engine 0.4.9.
+- Shipped in one push: Updatr 3.3.7 to 4.1.0 and s2 Engine 0.4.5 to 0.4.9 (this one with 0.4.9). ([#504](https://github.com/onexmac/ad/pull/504))
 
 ## 3.5.1 · 2026-12-09 23:08
 
 **Claude:** Nine design studios auditioned for Featured. One had news we could read.
 
 - COLLINS, SPIN, Studio Dumbar, OK-RM and FOLCH keep no feed or dated news; Porto Rocha's and Base Design's dated lists link only to other sites; Made Thought's feed stopped in July 2024. Pentagram stays on; the other eight are off in `data/updatr/s2.json`, each with its reason.
-- Shipped with s2 Engine 0.4.7.
+- Shipped in one push: Updatr 3.3.7 to 4.1.0 and s2 Engine 0.4.5 to 0.4.9 (this one with 0.4.7). ([#504](https://github.com/onexmac/ad/pull/504))
 
 ## 3.5.0 · 2026-12-09 23:08
 
@@ -106,7 +108,7 @@ Asked by Marcos, 10 Dec, on a trailer's page: "This looks like metadata. Have a 
 - Noema (its feed), Works in Progress (its feed, which carries no pictures) and Pentagram (no feed: its own dated news list, read as one; `parseList` in `scripts/updatr/s2/magz.mjs`, own pages only, a day at noon Costa Rica).
 - A site whose feed gives no picture takes its page's for the few the turn can take (`pictureIn`: the share picture, or the first in the body when the share card prints the headline).
 - The London Review of Books is back on by its pages' pictures; Publishers Weekly stays off (its pages' pictures are 300 px wide).
-- Shipped with s2 Engine 0.4.7.
+- Shipped in one push: Updatr 3.3.7 to 4.1.0 and s2 Engine 0.4.5 to 0.4.9 (this one with 0.4.7). ([#504](https://github.com/onexmac/ad/pull/504))
 
 ## 3.4.8 · 2026-12-09 23:08
 
@@ -116,7 +118,7 @@ Asked by Marcos, 10 Dec, on a trailer's page: "This looks like metadata. Have a 
 - A site that is off never drops its channel's videos (`stillOn`).
 - The turn: the site shown least this week and last goes first, then the newest, so a site that writes all day never crowds out one that writes twice.
 - A title word longer than its line breaks, never cut by the edge.
-- Shipped with s2 Engine 0.4.7.
+- Shipped in one push: Updatr 3.3.7 to 4.1.0 and s2 Engine 0.4.5 to 0.4.9 (this one with 0.4.7). ([#504](https://github.com/onexmac/ad/pull/504))
 
 ## 3.4.6 · 2026-12-09 23:08
 
@@ -130,7 +132,7 @@ Then: "Add this yt channels too: syrn, w magazine, inside edition, cosmopolitan,
 
 - All in `data/updatr/s2.json`. Esquire gives only its women's photoshoots: a shoot word in its title or description, and more she than he (`herShoot`). Girls. Girls. Girls. is off: its channel has one video, from 2020.
 - A video that won't play in the app's player is left out everywhere (`scripts/updatr/video.mjs`): YouTube's oEmbed answers even for an age-restricted one, so the video's embed page is asked too, as the player asks it.
-- Shipped with s2 Engine 0.4.7.
+- Shipped in one push: Updatr 3.3.7 to 4.1.0 and s2 Engine 0.4.5 to 0.4.9 (this one with 0.4.7). ([#504](https://github.com/onexmac/ad/pull/504))
 
 ## 3.4.3 · 2026-12-09 23:08
 
@@ -138,7 +140,7 @@ Then: "Add this yt channels too: syrn, w magazine, inside edition, cosmopolitan,
 
 - Harvard Business Review, Google DeepMind, a16z, The Verge, WIRED, Big Think and the Financial Times join Anthropic and Linear. All post every week and play embedded.
 - Across channels, the video doing best for its own channel goes first (its views over its channel's median), so a small channel's hit can beat a big one's routine upload. Videos take at most five of a day's Featured, more only when the magazines come up short. The week's 70 counts Featured's pieces only.
-- Shipped with s2 Engine 0.4.7.
+- Shipped in one push: Updatr 3.3.7 to 4.1.0 and s2 Engine 0.4.5 to 0.4.9 (this one with 0.4.7). ([#504](https://github.com/onexmac/ad/pull/504))
 
 ## 3.4.1 · 2026-12-09 23:08
 
@@ -148,6 +150,7 @@ Asked by Marcos, 9 Dec: "Can you faint orange fill the real amount of bars the r
 
 - On a day's edition each row of the Algorithm page's Mix panel says the share s2 really gave its part ("Used 92%") beside what is set, and its count is the edition's own. An older week keeps the counts its mix would give.
 - Random's bars past its setting fill in the accent, faint, as far as the edition took it (9 Dec: 4 set, 14 more used).
+- Shipped in one push: Updatr 3.3.7 to 4.1.0 and s2 Engine 0.4.5 to 0.4.9. ([#504](https://github.com/onexmac/ad/pull/504))
 
 ## 3.4.0 · 2026-12-09 23:08
 
@@ -158,7 +161,7 @@ Asked by Marcos, 9 Dec: "Let's add to the watch this tv shows: Nadie nos va extr
 - Nadie nos va a extrañar, Perdiendo el juicio and The White Lotus are on the watch list. Five Spanish-language streamer channels (Prime Video Latinoamérica, Netflix Latinoamérica, Netflix España, HBO Max Latinoamérica, atresplayer) give only what you're waiting for; a tráiler or an avance is a trailer, and temporada, serie, episodio and película read as TV and film.
 - A tap anywhere on the cover's clip opens the cover story.
 - An edition holds 36 news stories at 6 am and 1 pm, 64 at the 7 pm full run, whatever the mix (`perRun` in `data/updatr/s2.json`): a run fills the day up to it, less what the day holds. The magazines' pieces and the shoots no longer count as Sources' news. The issue shows every story of the day, with no cap of ten.
-- Shipped with s2 Engine 0.4.5.
+- Shipped in one push: Updatr 3.3.7 to 4.1.0 and s2 Engine 0.4.5 to 0.4.9 (this one with 0.4.5). ([#504](https://github.com/onexmac/ad/pull/504))
 
 ## 3.3.7 · 2026-12-09 23:08
 
@@ -167,7 +170,7 @@ Asked by Marcos, 9 Dec: "Let's add to the watch this tv shows: Nadie nos va extr
 Asked by Marcos, 10 Dec: "Add linear and anthropic yt channels", then "Shorts too".
 
 - Both join the magazines' lane (`magz.channels`): each run a channel gives its most watched long video to Featured and its most watched Short to the Shorts pages, which take every other place with the games' Shorts. A channel's Short takes no Featured place.
-- Shipped with s2 Engine 0.4.7.
+- Shipped in one push: Updatr 3.3.7 to 4.1.0 and s2 Engine 0.4.5 to 0.4.9 (this one with 0.4.7). ([#504](https://github.com/onexmac/ad/pull/504))
 
 ## 3.3.6 · 2026-12-09 18:08
 
