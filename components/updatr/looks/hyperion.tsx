@@ -25,7 +25,8 @@ import { coverOut } from "@/lib/updatr/coverOut";
 import { FILL, LOCK, PaperStill, Papers, Pic, Piece, paceOf, usePiece, usePosterWhen, useUpr, whenLabel, type Ctx, type Pace, type Spec } from "./kit";
 
 /*
- * eva01 · hyperion: noir's voice on the technical sheet's furniture, with the
+ * hyperion (bare in eva05; under the folio paint in the app, eva01 and eva02,
+ * components/updatr/looks/folio.tsx): noir's voice on the technical sheet's furniture, with the
  * pictures leading (its faces, its scale and its pieces are in
  * app/(updatr)/kit/updatr/looks/hyperion.css).
  *

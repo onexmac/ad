@@ -21,7 +21,7 @@ import { CLAMP, CoverClip, CoverFade, HoldMark, Kick, PaperPlayer, PlatesPage, P
 type Card = { id: string; pool: string; words?: number; image?: boolean; video?: boolean; name?: string; long?: boolean; rich?: boolean; group?: string };
 
 /*
- * eva02 · folio: hyperion's pages laid out as a contemporary literary
+ * folio (the app, eva01 and eva02; Marcos, 10 Dec: "Hasshin"): hyperion's pages laid out as a contemporary literary
  * magazine (Marcos, 10 Dec: "contemporary editorial minimalist", after Rust's
  * cover, Emergence Magazine, Apple News+ and Push Pop Press; "make the ui
  * feel breadth and some times compact, but most of the time roomie"). The

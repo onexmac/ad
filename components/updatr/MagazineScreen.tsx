@@ -28,7 +28,7 @@ import { ItemLike } from "./ItemLike";
 import { CommentHost } from "./CommentBox";
 import { PressLike } from "./PressLike";
 import { Poster, demoNext, moreNext, orderNext } from "./NextUp";
-import { LAB, LEADS, PAINT, TONES, firstLook, type LeadKind } from "@/lib/updatr/lab";
+import { BENCH, LAB, LEADS, PAINT, TONES, firstLook, type LeadKind } from "@/lib/updatr/lab";
 import { PieceStage, type Ctx, type Spec } from "./looks/kit";
 import { NoirDates, NoirNextUp, NoirPapers } from "./looks/noir";
 import { HyIndex, hyperionPages } from "./looks/hyperion";
@@ -386,8 +386,8 @@ export function MagazineScreen({
     () => orderNext((eds.find((e) => e.next.length)?.next ?? []).filter((n) => n.state !== "tba" && !!(n.at || n.window)), newest.date),
     [eds, newest.date],
   );
-  // The look (lib/updatr/lab.ts): the app's own, or a lab's. eva01, the
-  // workshop, can try made-up dates on the posters (its colophon).
+  // The look (lib/updatr/lab.ts): the app's own, or a lab's. The workshop's
+  // labs (eva01, eva05) can try made-up dates on the posters (their colophon).
   const look = firstLook;
   // The light look kept its strips; the others read top to bottom.
   const vertical = look !== "paper";
@@ -1542,7 +1542,7 @@ export function MagazineScreen({
         <div className="mt-8">
           <VariantSwitch current="m" />
         </div>
-        {LAB === "eva01" ? (
+        {BENCH ? (
           // The workshop's bench: made-up dates, to see each state of a poster's date; and the posters twice over, to see their second page.
           <>
             <button type="button" onClick={() => setDemo((d) => (d ? null : demoNext(posters, Date.now())))} className="mono mt-4 self-start text-ink-soft">

@@ -3,12 +3,13 @@
 // images downloaded and resized next to it (artifacts can't hotlink images).
 //
 //   npm i --no-save esbuild@0.24.2      (once per session)
-//   node scripts/updatr/artifact/build.mjs <outDir> [eva00|eva01|eva02]
+//   node scripts/updatr/artifact/build.mjs <outDir> [eva00|eva01|eva02|eva05]
 //
 // Then publish <outDir>/updatr.html (or updatr-<lab>.html) with the files in
 // <outDir>/img/ and <outDir>/covers/. A lab (lib/updatr/lab.ts) is the whole app, all in black,
-// white, dark blue-greys and one red: eva01 is the app's own look (hyperion)
-// with the workshop's bench, eva00 (noir) and eva02 (spine) are other looks.
+// white, dark blue-greys and one red: the app, eva01 (with the workshop's
+// bench) and eva02 (the next release) wear hyperion in the folio paint; eva05
+// is hyperion bare with the bench (the app and eva01 until 10 Dec); eva00 is noir.
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
@@ -21,15 +22,15 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../.
 const HERE = path.join(ROOT, "scripts/updatr/artifact");
 const OUT = path.resolve(process.argv[2] ?? "updatr-artifact");
 const LAB = process.argv[3] ?? "";
-if (LAB && !["eva00", "eva01", "eva02"].includes(LAB)) {
-  console.error(`no lab called ${LAB}: eva00, eva01 or eva02`);
+if (LAB && !["eva00", "eva01", "eva02", "eva05"].includes(LAB)) {
+  console.error(`no lab called ${LAB}: eva00, eva01, eva02 or eva05`);
   process.exit(1);
 }
 const NAME = LAB ? `updatr-${LAB}.html` : "updatr.html";
 // The look it opens in (lib/updatr/lab.ts), set before the first paint, and its ground for the viewer's bars.
 const LOOK = LAB === "eva00" ? "noir" : "hyperion";
-// eva02 wears hyperion in the folio paint (lib/updatr/lab.ts), with its two serifs.
-const PAINT = LAB === "eva02" ? "folio" : "";
+// The app, eva01 and eva02 wear hyperion in the folio paint (lib/updatr/lab.ts), with its serifs.
+const PAINT = LAB === "eva00" || LAB === "eva05" ? "" : "folio";
 // Black: the issue is a vvt frame on a black screen (components/updatr/Frame.tsx).
 const GROUND = "#000000";
 const TITLE = LAB ? `Updatr ${LAB}` : "Updatr";

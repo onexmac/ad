@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } f
 import { animate, motion, useMotionValue } from "motion/react";
 import { haptic } from "@/lib/histok/haptic";
 import { isLoaded } from "@/components/loading/gate";
-import { LAB } from "@/lib/updatr/lab";
+import { BENCH, LAB } from "@/lib/updatr/lab";
 import { MONTHS } from "@/lib/updatr/format";
 import {
   clearFresh,
@@ -42,9 +42,9 @@ import { Updating, runUpdate } from "./Updating";
  * square turns red with the arrow until the reader updates from it
  * (components/updatr/BottomBar.tsx).
  *
- * A lab has no site to ask: eva01's bench raises it (`NEW_VERSION`), and
- * eva01 opens as if a new edition had landed while it was being read
- * (`LAB_NEWS_MS` after it opens).
+ * A lab has no site to ask: the bench (eva01, eva05) raises it
+ * (`NEW_VERSION`), and those labs open as if a new edition had landed while
+ * they were being read (`LAB_NEWS_MS` after they open).
  */
 
 /** The bench's event: show the call as if a new edition had landed. */
@@ -149,9 +149,9 @@ export function NewVersion({ version, edition }: { version: string; edition?: St
     return () => window.removeEventListener(NEW_VERSION, bench);
   }, []);
 
-  // eva01 opens with a new edition out: the news lands a moment into the read.
+  // The bench's labs (eva01, eva05) open with a new edition out: the news lands a moment into the read.
   useEffect(() => {
-    if (LAB !== "eva01") return;
+    if (!BENCH) return;
     const t = window.setTimeout(() => window.dispatchEvent(new Event(NEW_VERSION)), LAB_NEWS_MS);
     return () => window.clearTimeout(t);
   }, []);

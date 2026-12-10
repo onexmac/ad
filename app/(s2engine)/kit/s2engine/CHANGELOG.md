@@ -29,6 +29,26 @@ None yet.
 
 Open: none.
 
+## 0.4.9 · 2026-12-09 23:08
+
+**Claude:** Three new parts in the read-only copy. One of them decides where every page goes, so handle with care.
+
+- The copy under `_s2` takes `about.mjs` (each trailer's about, a capped call a run), `tells.mjs` (one story, one video, once) and `layout.mjs` (s2's layout: which page each story gets and the order they run in, most deliberate, some chance), with their lines in its map. The drawing doesn't show the layout yet.
+- The title block reads UPDATR 4.1.0. Shipped with Updatr 3.5.3, 4.0.3 and 4.1.0.
+
+## 0.4.7 · 2026-12-09 23:08
+
+**Claude:** The magazine rack got crowded: 29 sites and 19 channels. The drawing grew rows to match.
+
+- The magazines' rows (M1–M7): 29 sites (9 magazines, 6 of the channels' own, 11 on books, Noema, Works in Progress, Pentagram read from its dated list) and 19 YouTube channels; pictures from the page for a feed with none; a video its embed page says plays; each channel's most watched, the best for its own channel first; videos at most 5 a day, then the sites in turn, the least shown first; the channels' Shorts to the Shorts pages, no limit.
+- `magz.mjs` at 383 lines (`parseList`, `pictureIn`, `herShoot`); the footnote counts what is off and why. Shipped with Updatr 3.3.7 to 3.5.1.
+
+## 0.4.5 · 2026-12-09 23:08
+
+**Claude:** The room table learned new numbers: 36 in the morning, 64 at night.
+
+- The room table reads the edition's size, 6 am and 7 pm by mix, and `rules.mjs` its new line (`editionOf`). The screen's gates: 20 channels, 5 Spanish-language ones giving only what you watch (S1, S4), a tráiler or an avance (S2). Shipped with Updatr 3.4.0.
+
 ## 0.4.3 · 2026-12-09 18:08
 
 **Claude:** A new part on the bench: it reads your notes and turns them into numbers. It does not read them aloud.
