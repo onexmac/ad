@@ -27,6 +27,16 @@
  * have no limit: the Shorts pages run to as many as they take (Marcos, 9
  * Dec: "if it paginates then it paginates"). `perWeek` counts Featured's
  * pieces only.
+ * Thinking has its own places (Marcos, 10 Dec: "We are missing stories about
+ * thinking, big think, vox (written), Atlantic, let's add 10 more stories per
+ * edition. 6 could be of this type"): the titles of the `ideas` beats leave
+ * the turn above and take `ideas.perDay` places of their own a day, beside
+ * Featured's, in the same turn, at most `ideas.perTitle` of one a run.
+ * Books go first (Marcos, 10 Dec: "Book articles like this should have a
+ * high priority in your filtering s2 engine"): a piece about books (`books.
+ * words` in its headline or first lines; a books site's are all about books)
+ * is taken before the turn, a magazine writing about books before a books
+ * site, at most `books.perDay` a day, and first in its own magazine's shelf.
  * A magazine that turns automated readers away (403), or a channel whose
  * videos won't play embedded (F1's), is `off`, with why, and never read
  * another way.
@@ -319,8 +329,18 @@ export async function magzArticles({ rules, date, days, kept = [], seen = [], ma
   const start = Date.parse(`${date}T00:00:00-06:00`) - Math.max(days, 2) * 24 * HOUR;
   // Each day's Featured is that day's own pieces (Stored.added): a day's
   // runs together bring up to perDay, never one an earlier day showed.
-  const today = kept.filter((e) => e.added === date && !isMagzShort(e)).length;
+  const I = M.ideas ?? {};
+  const B = M.books ?? {};
+  const ideaBeats = new Set(I.beats ?? []);
+  const isIdea = (e) => ideaBeats.has(e.tags?.[0]) && !e.video;
+  const today = kept.filter((e) => e.added === date && !isMagzShort(e) && !isIdea(e)).length;
   const room = Math.max(0, Math.min(M.perRun, (M.perDay ?? M.perRun) - today));
+  const ideasToday = kept.filter((e) => e.added === date && isIdea(e)).length;
+  const ideasRoom = Math.max(0, Math.min(I.perRun ?? I.perDay ?? 0, (I.perDay ?? 0) - ideasToday));
+  const booksWords = B.words ? new RegExp(B.words, "i") : null;
+  // How much a piece is about books: a magazine writing about them (2) before a books site's own (1).
+  const bookish = (a) => (a.home.beat === "books" ? 1 : booksWords?.test(`${a.title} ${(a.text ?? "").slice(0, 400)}`) ? 2 : 0);
+  const booksToday = kept.filter((e) => e.added === date && !e.video && (e.tags?.[0] === "books" || booksWords?.test(e.title))).length;
   const have = new Set([...kept, ...seen].map((e) => e.url));
   const titles = (M.titles ?? []).filter((t) => t.url && !t.off);
   const channels = (M.channels ?? []).filter((c) => !c.off);
@@ -339,6 +359,11 @@ export async function magzArticles({ rules, date, days, kept = [], seen = [], ma
         if (score) {
           const pts = new Map(fresh.map((a) => [a, score({ ...a, home: t })]));
           fresh.sort((a, b) => pts.get(b) - pts.get(a) || b.published.localeCompare(a.published));
+        }
+        // Books first in their own magazine's shelf (stable: the reader's favor, then the newest, after).
+        if (booksWords) {
+          const b = new Map(fresh.map((a) => [a, bookish({ ...a, home: t }) ? 1 : 0]));
+          fresh.sort((x, y) => b.get(y) - b.get(x));
         }
         // A site whose feed gives no picture: its page's, for the few the turn can take (and its dek, if longer).
         if (t.picture) {
@@ -408,17 +433,55 @@ export async function magzArticles({ rules, date, days, kept = [], seen = [], ma
     const video = await check(urlOf(s));
     if (video?.kind === "short") shorts.push({ v: s, video, short: true });
   }
+  const regular = shelves.filter((s) => s.length && !ideaBeats.has(s[0].home.beat));
+  const ideas = shelves.filter((s) => s.length && ideaBeats.has(s[0].home.beat));
+  const taken = new Set();
+  const take = (a) => {
+    taken.add(a.url);
+    picks.push({ a });
+  };
+  const ofTitle = (id) => picks.filter((p) => p.a?.home.id === id).length;
+  // Books before the turn: a magazine writing about them first, then the books sites, the newest first.
+  const bookRoom = Math.max(0, Math.min(room - picks.length, (B.perDay ?? 0) - booksToday));
+  const books = regular
+    .flatMap((s) => s.slice(0, per))
+    .map((a) => ({ a, b: bookish(a) }))
+    .filter((x) => x.b > 0)
+    .sort((x, y) => y.b - x.b || least(x.a, y.a));
+  let booksTaken = 0;
+  for (const { a } of books) {
+    if (picks.length >= room || booksTaken >= bookRoom) break;
+    if (ofTitle(a.home.id) >= per) continue;
+    take(a);
+    booksTaken++;
+  }
+  // Then the turn: each magazine's next piece not yet taken, the one shown least first.
   for (let round = 0; round < per && picks.length < room; round++) {
-    const turn = shelves
-      .map((s) => s[round])
+    const turn = regular
+      .filter((s) => ofTitle(s[0].home.id) < per)
+      .map((s) => s.find((a) => !taken.has(a.url)))
       .filter(Boolean)
       .sort(least);
     for (const a of turn) {
       if (picks.length >= room) break;
-      picks.push({ a });
+      take(a);
     }
   }
   await takeVideos(room);
+  // Thinking's own places: the ideas titles in the same turn, their own perTitle.
+  const perIdea = Math.max(1, I.perTitle ?? per);
+  let ideasTaken = 0;
+  for (let round = 0; round < perIdea && ideasTaken < ideasRoom; round++) {
+    const turn = ideas
+      .map((s) => s[round])
+      .filter(Boolean)
+      .sort((a, b) => bookish(b) - bookish(a) || least(a, b));
+    for (const a of turn) {
+      if (ideasTaken >= ideasRoom) break;
+      take(a);
+      ideasTaken++;
+    }
+  }
 
   // Each piece's own page, read once now: its paragraphs when its feed gave a
   // line or two, its photos when it is a gallery (galleryOf). A site that
@@ -509,7 +572,7 @@ export async function magzArticles({ rules, date, days, kept = [], seen = [], ma
   log(
     `magz: ${Object.entries(health)
       .map(([k, n]) => `${k} ${n}`)
-      .join(", ")}; ${out.length} added (${out.filter((e) => e.video && !isMagzShort(e)).length} videos, ${out.filter(isMagzShort).length} Shorts, ${galleries} galleries); ${kept.length + out.length} this week`,
+      .join(", ")}; ${out.length} added (${ideasTaken} thinking, ${booksTaken} books, ${out.filter((e) => e.video && !isMagzShort(e)).length} videos, ${out.filter(isMagzShort).length} Shorts, ${galleries} galleries); ${kept.length + out.length} this week`,
   );
   // perWeek counts Featured's pieces; the Shorts, one a channel a run, aren't counted.
   const all = [...out, ...kept];

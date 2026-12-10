@@ -114,10 +114,14 @@ const MAX_SCREEN = Infinity;
 export const isMagz = (i: Item) => i.franchise === "magz";
 /** One of the magazines' photoshoots (scripts/updatr/s2/shoots.mjs). */
 export const isShoot = (i: Item) => i.franchise === "shoots";
-/** The Photoshoots' most: two sheets of four plates and three (a day brings five: perDay in data/updatr/s2.json). */
-const MAX_SHOOTS = 7;
-/** Featured's most: three sheets of four plates and three, as many as the wardrobe's (the week keeps more: perWeek in data/updatr/s2.json). */
-const MAX_FEATURED = 11;
+/** The Photoshoots' most: a day's nine (perDay in data/updatr/s2.json; Marcos, 10 Dec: "4 more of photo shoots"), three sheets of three. */
+const MAX_SHOOTS = 9;
+/**
+ * Featured's most: a day's ten and thinking's six (magz perDay and ideas.perDay
+ * in data/updatr/s2.json; Marcos, 10 Dec: "let's add 10 more stories per
+ * edition. 6 could be of this type").
+ */
+const MAX_FEATURED = 16;
 
 /** The picture a story is shown by on the Trailers page: its video's still, else its own. */
 export const stillOf = (i: Item) => i.video?.thumb ?? i.image;
