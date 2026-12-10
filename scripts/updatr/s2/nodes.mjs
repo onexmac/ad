@@ -167,9 +167,13 @@ export function seed(graph, { franchises = [], rules = {}, date = null } = {}) {
   return graph;
 }
 
-/** The subject of an entry: its lane. */
+/**
+ * The subject of an entry: its lane. A magazine piece that is mostly a set of
+ * photos (six or more) is people's, as a shoot is; since every story keeps
+ * its page's photos (s2/magz.mjs, withPagePhotos), a news story's are not.
+ */
 export function subjectOf(e) {
-  if (e.kind === "shoot" || e.franchise === "shoots" || (e.photos?.length ?? 0) > 1) return "people";
+  if (e.kind === "shoot" || e.franchise === "shoots" || (e.franchise === "magz" && (e.photos?.length ?? 0) >= 6)) return "people";
   if (e.kind === "movie" || e.franchise === "film") return "film";
   if (e.kind === "tv" || e.franchise === "tv") return "tv";
   if (e.kind === "book" || e.franchise === "books") return "books";

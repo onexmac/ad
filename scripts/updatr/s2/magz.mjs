@@ -45,7 +45,7 @@
  */
 import { blurb, cleanTitle, parseFeed as parseChannel, shortTitle } from "../channels.mjs";
 import { checkVideo } from "../video.mjs";
-import { canonical, clip, decode, keyOf, parseFeed, plain, textIn } from "./feeds.mjs";
+import { canonical, clip, decode, keyOf, parseFeed, plain, steamPostPhotos, textIn } from "./feeds.mjs";
 import { photoOf } from "./shoots.mjs";
 
 const HOUR = 3600000;
@@ -149,27 +149,23 @@ export function pictureIn(html, base, how = "og") {
   return { image, dek: clip(meta("og:description") || meta("description")) };
 }
 /**
- * A gallery's photos (Marcos, 10 Dec, of W Magazine's roundup of Anya
- * Taylor-Joy's press tour looks: "on main it was ok to have jus tone picture,
- * but when I opened this is the sort of post I want to see the many photos
- * it has without a third interaction of opening the source website"). A
- * piece is a gallery when its title says a roundup (`roundup`: looks,
- * outfits, photos, the red carpet) and its page carries at least `least`
- * photos of its own, or, whatever its title, when its page is mostly
- * pictures: `many` photos or more, and no more than `words` words of its own
- * for each (an essay with figures is not a gallery).
- * Its `photos` are the plate's picture, then the page's in their order, at
- * most `max`; main still shows the one, the open article all of them, one
- * under the other (components/updatr/Detail.tsx). Each passes the same photo
- * check as any picture (photocheck.mjs). Rules: data/updatr/s2.json,
- * magz.gallery; these are the defaults.
+ * An article's photos, every article's, not only a gallery's (Marcos, 10 Dec:
+ * "on main it was ok to have jus tone picture, but when I opened this is the
+ * sort of post I want to see the many photos it has without a third
+ * interaction of opening the source website"; then, the same day: "When I go
+ * to the post after main I should be able to see all photos of the articles,
+ * same with tv show featurette articles or games. Don't make me go to the
+ * source"). Its `photos` are the plate's picture, then its page's own in
+ * their order (pagePhotos), at most `max`, when that makes at least `least`;
+ * main still shows the one, the open article all of them, one under the
+ * other (components/updatr/Detail.tsx). Each passes the same photo check as
+ * any picture (photocheck.mjs). Rules: data/updatr/s2.json, magz.gallery;
+ * these are the defaults. The news stories get theirs the same way
+ * (edition.mjs, withPagePhotos).
  */
 export const GALLERY = {
-  least: 3,
-  many: 6,
-  words: 150,
+  least: 2,
   max: 12,
-  roundup: "\\b(looks?|outfits?|photos?|pictures|photographs|gallery|red[- ]carpet|street style|best[- ]dressed|worst[- ]dressed|style evolution|runway|lookbook|every (look|outfit|photo))\\b",
 };
 /** A picture whose address says it is smaller than this (on its longer side) is a thumbnail, not the story's. */
 const GALLERY_SIDE = 600;
@@ -208,14 +204,6 @@ function articleOf(html) {
   const ends = [body.search(/<\/article>/i), body.search(RAIL), body.search(/<footer\b/i)].filter((i) => i > 0);
   return ends.length ? body.slice(0, Math.min(...ends)) : body;
 }
-
-/** How many words an article's own paragraphs hold. */
-const wordsIn = (body) =>
-  [...body.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)]
-    .map((m) => plain(m[1]))
-    .join(" ")
-    .split(/\s+/)
-    .filter(Boolean).length;
 
 /**
  * A page's own photos, in their order, each once at its largest: from its
@@ -267,20 +255,60 @@ export function pagePhotos(html, base) {
   return [...seen.values()].filter((p) => !p.long || p.long >= GALLERY_SIDE);
 }
 
-/** A piece's photos when it is a gallery (above), the plate's picture first; else null. */
+/** A piece's photos (above), the plate's picture first; null when its page has none of its own. */
 export function galleryOf(a, html, rules = {}) {
   const g = { ...GALLERY, ...rules };
   const own = pagePhotos(html, a.url);
-  const roundup = new RegExp(g.roundup, "i").test(a.title);
-  // Untitled, a page of pictures, not an essay with figures: `many` photos, and few words for each.
-  if (roundup ? own.length < g.least : own.length < g.many || wordsIn(articleOf(html)) > g.words * own.length) return null;
   const lead = a.image ? photoOf(a.image) : null;
   const photos = [...new Set([a.image, ...own.filter((p) => p.id !== lead?.id).map((p) => p.url)].filter(Boolean))].slice(0, g.max);
-  return photos.length > 1 ? photos : null;
+  return photos.length >= Math.max(2, g.least) ? photos : null;
 }
 
-/** A piece's own page, read once when it is picked (its words, its gallery); "" when the site says no. */
-async function readPage(url) {
+/**
+ * The news stories' photos (games, film and TV): each of `list`'s stories
+ * that `which` names and has none yet gets its page's own, as a magazine
+ * piece does (galleryOf), its page read once; a game's update post on Steam,
+ * the post's own from Steam's news (feeds.mjs). A trailer or Short is its
+ * video, a shoot has its own, and a page that says no keeps its one picture.
+ */
+export async function withPagePhotos(list, { which = () => true, page = readPage, rules = {}, log = console.log } = {}) {
+  const wants = (e) =>
+    which(e) && !e.mock && e.url && e.image && (e.photos?.length ?? 0) < 2 && e.franchise !== "shoots" && e.kind !== "trailer" && !/(^|\.)(youtube\.com|youtu\.be)$/i.test(hostOf(e.url));
+  const todo = list.filter(wants);
+  const found = new Map();
+  const steam = new Map();
+  const g = { ...GALLERY, ...rules };
+  let next = 0;
+  await Promise.all(
+    Array.from({ length: Math.min(6, todo.length) }, async () => {
+      while (next < todo.length) {
+        const e = todo[next++];
+        // A game's own update post on Steam: its pictures from Steam's news, the page holds none.
+        const posted = await steamPostPhotos(e.url, steam);
+        if (posted) {
+          const photos = [...new Set([e.image, ...posted].filter(Boolean))].slice(0, g.max);
+          if (photos.length >= 2) found.set(e.id, photos);
+          continue;
+        }
+        const html = await page(e.url);
+        const photos = html ? galleryOf({ url: e.url, image: e.image }, html, rules) : null;
+        if (photos) found.set(e.id, photos);
+      }
+    }),
+  );
+  if (todo.length) log(`page photos: ${found.size} of ${todo.length} stories have more than their one picture`);
+  return list.map((e) => (found.has(e.id) ? { ...e, photos: found.get(e.id) } : e));
+}
+const hostOf = (url) => {
+  try {
+    return new URL(url).hostname;
+  } catch {
+    return "";
+  }
+};
+
+/** A piece's own page, read once when it is picked (its words, its photos); "" when the site says no. */
+export async function readPage(url) {
   try {
     const res = await fetch(url, { headers: { "User-Agent": UA }, redirect: "follow", signal: AbortSignal.timeout(15000) });
     return res.ok ? await res.text() : "";
@@ -484,7 +512,7 @@ export async function magzArticles({ rules, date, days, kept = [], seen = [], ma
   }
 
   // Each piece's own page, read once now: its paragraphs when its feed gave a
-  // line or two, its photos when it is a gallery (galleryOf). A site that
+  // line or two, all its photos (galleryOf). A site that
   // says no keeps its feed's words and its one picture.
   let galleries = 0;
   await Promise.all(

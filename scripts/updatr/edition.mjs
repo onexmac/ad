@@ -71,7 +71,7 @@ import { coverName, coverNames, hasCover, makeCover, pruneCovers } from "./cover
 import { RULES, s2Brief } from "./s2/index.mjs";
 import { capOf, costOf, openStore } from "./s2/store.mjs";
 import { isScreen, sameFilm, screenTrailers } from "./s2/screen.mjs";
-import { isMagz as isMagazine, magzArticles, stillOn } from "./s2/magz.mjs";
+import { isMagz as isMagazine, magzArticles, stillOn, withPagePhotos } from "./s2/magz.mjs";
 import { isShoot, shootPieces } from "./s2/shoots.mjs";
 import { standIns } from "./standin.mjs";
 import { checkPhotos, photoChecker } from "./photocheck.mjs";
@@ -576,6 +576,18 @@ async function main() {
   {
     const checker = photoChecker({ keep: true });
     const ours = (e) => e.added === date || !e.added;
+    // Every story's photos, not just its one (Marcos, 10 Dec: "When I go to the
+    // post after main I should be able to see all photos of the articles, same
+    // with tv show featurette articles or games. Don't make me go to the
+    // source"): the news stories' pages read for theirs (s2/magz.mjs,
+    // withPagePhotos), the magazines' already read for theirs when picked;
+    // today's that have none yet, so the day's earlier ones get them too.
+    try {
+      shot = await withPagePhotos(shot, { which: ours, rules: RULES.magz?.gallery });
+      magz = await withPagePhotos(magz, { which: ours, rules: RULES.magz?.gallery });
+    } catch (err) {
+      console.warn(`page photos: skipped (${err instanceof Error ? err.message : err})`);
+    }
     const check = (list) => checkPhotos(list, { checker, which: ours }).catch((err) => (console.warn(`photocheck: skipped (${err instanceof Error ? err.message : err})`), list));
     [shot, magz, shoots] = [await check(shot), await check(magz), await check(shoots)];
     try {

@@ -112,10 +112,38 @@ export function parseFeed(xml, feed) {
   return out;
 }
 
+/** Every picture of a Steam post, in its order, once: Steam writes one as [img src="…"] or [img]…[/img], its own ones under {STEAM_CLAN_IMAGE}. */
+export function steamPhotos(contents = "") {
+  const out = [];
+  for (const m of contents.matchAll(/\{STEAM_CLAN_IMAGE\}\/([^\s"'\[\]]+\.(?:png|jpe?g|gif|webp))|\[img(?:\s+src=["']|\])(https:[^"'\[\]\s]+)/gi))
+    out.push(m[1] ? `https://clan.akamai.steamstatic.com/images/${m[1]}` : m[2]);
+  return [...new Set(out)];
+}
+
+/**
+ * A Steam post's photos, from Steam's own news (the store's page of a post
+ * is drawn by script, so it holds none): the game's latest posts read once a
+ * run, `seen` keeping them. Null when the post is not among them.
+ */
+export async function steamPostPhotos(url, seen = new Map()) {
+  const m = url.match(/store\.steampowered\.com\/news\/app\/(\d+)\/view\/(\d+)/);
+  if (!m) return null;
+  const [, appid, gid] = m;
+  if (!seen.has(appid))
+    seen.set(
+      appid,
+      get(`https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=${appid}&count=24&format=json`)
+        .then((res) => (res.ok ? res.json() : null))
+        .catch(() => null),
+    );
+  const post = ((await seen.get(appid))?.appnews?.newsitems ?? []).find((n) => n.gid === gid);
+  return post ? steamPhotos(post.contents) : null;
+}
+
 /** Steam's BBCode as plain paragraphs, and the first picture and video in it. */
 function steamText(contents = "") {
-  // Steam writes a picture as [img src="…"] or [img]…[/img], its own ones under {STEAM_CLAN_IMAGE}.
-  const image = contents.match(/\{STEAM_CLAN_IMAGE\}\/([^\s"'\[\]]+\.(?:png|jpe?g|gif|webp))/i) || contents.match(/\[img(?:\s+src=["']|\])(https:[^"'\[\]\s]+)/i);
+  const all = steamPhotos(contents);
+  const image = all.find((u) => u.startsWith("https://clan.akamai.steamstatic.com/")) ?? all[0];
   const yt = contents.match(/\[previewyoutube=([\w-]{11})/i);
   const text = plain(
     contents
@@ -126,7 +154,7 @@ function steamText(contents = "") {
   );
   return {
     text,
-    image: image ? (image[1].startsWith("http") ? image[1] : `https://clan.akamai.steamstatic.com/images/${image[1]}`) : null,
+    image: image ?? null,
     video: yt ? `https://www.youtube.com/watch?v=${yt[1]}` : null,
   };
 }

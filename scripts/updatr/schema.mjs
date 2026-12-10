@@ -147,8 +147,8 @@ export const Stored = z.object({
    */
   added: day.optional(),
   /**
-   * A story's photos, the first the plate's: a photoshoot's (scripts/updatr/s2/shoots.mjs)
-   * or a magazine gallery's (s2/magz.mjs, galleryOf). Opened, a vertical gallery.
+   * A story's photos, the first the plate's: a photoshoot's (scripts/updatr/s2/shoots.mjs),
+   * or any article's, its page's own (s2/magz.mjs, galleryOf, withPagePhotos). Opened, a vertical gallery.
    */
   photos: z.array(z.string()).optional(),
   /**

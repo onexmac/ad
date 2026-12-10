@@ -148,11 +148,8 @@
       "words": "\\b(books?|novels?|novelists?|memoirs?|reading lists?|must[- ]reads?|to read|bestsellers?|fiction|nonfiction|non-fiction|poetry|poets?|authors?|literary|literature|librar(y|ies)|bookshops?|bookstores?|booksellers?|publishers?)\\b"
     },
     "gallery": {
-      "least": 3,
-      "many": 6,
-      "words": 150,
-      "max": 12,
-      "roundup": "\\b(looks?|outfits?|photos?|pictures|photographs|gallery|red[- ]carpet|street style|best[- ]dressed|worst[- ]dressed|style evolution|runway|lookbook|every (look|outfit|photo))\\b"
+      "least": 2,
+      "max": 12
     },
     "titles": [
       { "id": "fastco", "name": "Fast Company", "url": "https://www.fastcompany.com/latest/rss", "beat": "business" },
