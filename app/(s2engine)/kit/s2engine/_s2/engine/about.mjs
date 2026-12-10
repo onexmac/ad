@@ -49,7 +49,7 @@ Answer with one JSON object and nothing else, each id to its text or null:
 {"<id>": "…", …}`;
 
 /** The last JSON object in a text. */
-function lastObject(text) {
+export function lastObject(text) {
   const end = text.lastIndexOf("}");
   for (let start = text.lastIndexOf("{", end); start >= 0; start = text.lastIndexOf("{", start - 1)) {
     try {
@@ -60,16 +60,17 @@ function lastObject(text) {
 }
 
 /** A usable about: plain text, a sentence or more, within its length. */
-function aboutOf(v) {
+function aboutOf(v, most = WORDS) {
   if (typeof v !== "string") return null;
   const t = v.replace(/\s+/g, " ").trim();
   if (t.length < 40 || !/[.!?]$/.test(t)) return null;
   const words = t.split(" ");
-  return words.length > WORDS + 10 ? null : t;
+  return words.length > most + 10 ? null : t;
 }
 
-async function ask(client, date, list) {
-  let messages = [{ role: "user", content: PROMPT(date, list) }];
+/** One call with a few web searches, its search loop resumed when it pauses; the last JSON object of its answer. */
+export async function ask(client, date, list, prompt = PROMPT, uses = 4) {
+  let messages = [{ role: "user", content: prompt(date, list) }];
   const used = [];
   // The server's search loop can pause; resume it as it is, twice at most.
   for (let turn = 0; turn < 3; turn++) {
@@ -78,7 +79,7 @@ async function ask(client, date, list) {
         model: MODEL,
         max_tokens: 6000,
         output_config: { effort: "low" },
-        tools: [{ type: "web_search_20260318", name: "web_search", max_uses: 4 }],
+        tools: [{ type: "web_search_20260318", name: "web_search", max_uses: uses }],
         messages,
       })
       .finalMessage();
@@ -125,5 +126,70 @@ export async function aboutTrailers({ entries, date, store, cap, log = console.l
   } catch (err) {
     log(`about: failed (${err instanceof Error ? err.message : err})`);
     return entries;
+  }
+}
+
+/**
+ * What a magazine's video says (Marcos, 10 Dec, of WIRED's "History Professor
+ * Debunks The Biggest Capitalism Myths": "This sort of post, I want more of
+ * this ... with a summary below it. That'll be super useful"): a few plain
+ * sentences under the video, its argument and its main points or answers, so
+ * the reader knows what it teaches before pressing play. From its channel's
+ * own description and chapters (magz.mjs reads them from the feed), a few
+ * searches when they say too little; nothing made up. One small call for the
+ * day's new videos, within the cap, as the trailers' (above).
+ */
+const VIDEO_WORDS = 90;
+export const VIDEO_BUDGET = 0.15;
+
+/** A description as the prompt takes it: no links, no blank runs, its first 1800 characters. */
+const described = (text) =>
+  (text || "(none)")
+    .split("\n")
+    .filter((l) => !/https?:/i.test(l))
+    .join("\n")
+    .replace(/\n{2,}/g, "\n")
+    .slice(0, 1800);
+
+const VIDEO_PROMPT = (date, list) => `Today is ${date}. Updatr, a magazine for one reader, shows videos from magazines' YouTube channels (WIRED, Big Think, the Financial Times, Harvard Business Review and others), each with a short summary under it. The summary tells the reader what the video says: its argument, and its main points or answers, in plain words, so they know what they will learn before pressing play. Not who made it, not hype, not "In this video".
+
+For each video below, write that summary: three to five plain sentences, ${VIDEO_WORDS} words at most, in the voice of a good magazine. Open on the subject and who speaks (an economic historian, a marine biologist) when the description names them, then what they say. Use the channel's description and its chapter titles; when they say too little, search the web for the video or the speaker's argument, a few searches in all. Never invent: what the sources don't say, leave out. When you cannot tell what the video says, give null.
+
+${list
+  .map(
+    (v, i) => `${i + 1}. id: ${v.id}
+   title: ${v.title}
+   channel: ${v.channel}
+   description and chapters: ${described(v.text)}
+   ${v.url ?? ""}`,
+  )
+  .join("\n\n")}
+
+Answer with one JSON object and nothing else, each id to its summary or null:
+{"<id>": "…", …}`;
+
+/** Summaries for the day's new videos (magz.mjs, summarize): `list` of { id, title, channel, text, url }; a Map of id to summary. */
+export async function aboutVideos({ list, date, store, cap, client = null, log = console.log }) {
+  const due = list.slice(0, AT_ONCE);
+  if (!due.length) return new Map();
+  if (!(process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN) || !store || store.kind === "none") {
+    log(`about: ${due.length} videos without a summary; no key or ledger, skipped`);
+    return new Map();
+  }
+  try {
+    const spent = await store.spent();
+    if (spent + VIDEO_BUDGET > cap) {
+      log(`about: month at $${spent.toFixed(2)} of $${cap}, videos not summed up`);
+      return new Map();
+    }
+    const { raw, used } = await ask(client ?? new Anthropic(), date, due, VIDEO_PROMPT);
+    const cost = used.reduce((sum, m) => sum + costOf(m.model ?? MODEL, m.usage), 0);
+    await store.charge(cost, "about").catch(() => {});
+    const got = new Map(due.map((v) => [v.id, aboutOf(raw?.[v.id], VIDEO_WORDS)]).filter(([, a]) => a));
+    log(`about: ${got.size} of ${due.length} videos summed up; $${cost.toFixed(3)}`);
+    return got;
+  } catch (err) {
+    log(`about: videos failed (${err instanceof Error ? err.message : err})`);
+    return new Map();
   }
 }

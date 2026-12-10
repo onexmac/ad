@@ -53,8 +53,43 @@ The bugs Marcos reported come first in the version that fixed them: his words, t
 - **4.2.7** A page never rests between its stops: once the frame is still and no finger is down, it is carried to the nearest one, and a snap left off is turned back on. iOS doesn't pull a page at rest back to its stop.
 - **4.2.9** A screen laid over the app (loading, updating) keeps its own ink; it never takes the page's.
 - **4.3.1** A page builds as it comes and unbuilds as it goes back down, never as it leaves: a page on its way up, or resting a little off, stays whole. Asked to remove one motion, remove that one, never the whole build.
+- **4.3.4** An opened story shows every photo its page has, whatever its kind: never decide by how its headline reads. A game's Steam post keeps its pictures in Steam's news, not on its store page.
 
 Still open: 2.5.9's clock waits for its GitHub token in the Vercel project (`UPDATR_GITHUB_TOKEN`); until then the editions come when GitHub's schedule sends them, late or not at all (8 Dec: the 1 pm and 7 pm runs never started). 4.1.2: what threw inside the frame loop on the iPhone is not found yet; the guard keeps the app moving past it, and the lab's bench lists what it catches. 4.2.7: what leaves the snap off on the iPhone is not found yet; the guard carries the page back, and the lab's bench lists every mend.
+
+## 4.3.8 · 2026-12-10 11:35
+
+**Claude:** Fewer celebrities answering questions about themselves, more professors answering questions about everything else. Each one now comes with its notes.
+
+Asked by Marcos, 10 Dec, of WIRED's "History Professor Debunks The Biggest Capitalism Myths": "This sort of post, I want more of this ... with a summary below it. That'll be super useful."
+
+- More of them: an explainer is an expert's long video that explains, debunks or answers (a historian, a scientist, an expert who answers, debunks, fact-checks or breaks down; a celebrity answering the web's questions is not one), and every long video of Big Think and the Financial Times. Up to four a day, two of a channel, from the last two weeks (they don't go stale), in places of their own beside Featured's ten, before the channels' other videos (`magz.explainers` in `data/updatr/s2.json`, `scripts/updatr/s2/magz.mjs`). Before, a channel's most watched upload of two days went in, so WIRED's Shorts clipped from these came in and the videos themselves did not.
+- A summary below each of today's long videos: what it says, its argument and its main points or answers, three to five sentences, from the channel's own description and chapters, a few searches when they say too little, nothing made up (`aboutVideos`, `scripts/updatr/s2/about.mjs`). The article opens on it under the video, before the channel's own words; main's line is its first sentence, no longer "From WIRED's channel."
+- One small call a run, within the month's cap; without the key or past the cap, a video shows its channel's words as before. YouTube's captions are not read: the summary is from what the channel publishes and what the press says.
+- Shipped in one push: Updatr 4.3.4 to 4.3.8 and s2 Engine 0.5.3 to 0.5.7.
+
+## 4.3.6 · 2026-12-10 11:35
+
+**Claude:** The studio's patch notes now come with a second opinion. Steam still has the final word on what's in the box.
+
+Asked by Marcos, 10 Dec: "Don't rely that much on steam. That's your reference point. But use other media sources to fill up the stories."
+
+- A game's own post on Steam stays the reference: its words, its picture first. Then the press fills it: one small call a run (a few web searches) finds what credible outlets wrote about the same update and adds up to three short paragraphs of what they add (what it changes in play, what players and the press make of it), naming the outlet when a claim is its own; their pages join the story's sources, and their photos follow Steam's (`scripts/updatr/s2/fill.mjs`).
+- Each story is asked once (`filled`), found or not; within the month's cap; nothing made up. Not Steam, forums, social media or video: the press and the game's wiki.
+- Shipped in one push: Updatr 4.3.4 to 4.3.8 and s2 Engine 0.5.3 to 0.5.7.
+
+## 4.3.4 · 2026-12-10 11:35
+
+**Claude:** Articles used to show one photo and point at the source for the rest, like a museum that keeps the paintings in the gift shop. Every story now brings its whole album.
+
+Reported by Marcos, 10 Dec, on W Magazine's "All of Anya Taylor-Joy's 'Dune: Part 3' Press Tour Looks": "Still no image on this sort of photo op article. When I go to the post after main I should be able to see all photos of the articles, same with tv show featurette articles or games. Don't make me go to the source"
+
+- The cause: s2 kept a page's photos only for a magazine piece that read as a gallery (its headline said looks, photos or red carpet, or its page was mostly pictures), and never for the games, film and TV news. Today's edition was also made before even that shipped (4.2.0), so the Anya piece had none.
+- Every story of the day keeps its page's own photos, up to twelve, the first the one main shows: the magazines' pieces when they are picked, the news stories each run, the day's earlier ones too (`galleryOf`, `withPagePhotos`, `scripts/updatr/s2/magz.mjs`). A game's own update post on Steam takes its pictures from Steam's news, since the store page draws them by script (`steamPostPhotos`, `scripts/updatr/s2/feeds.mjs`). Each passes the photo check as any picture does.
+- A page with one picture keeps one (most of Gematsu's posts carry one and the trailer); a site that turns readers away (GameSpot, 403) is left out, never read another way; a post that is a YouTube video is its video.
+- A story with photos no longer counts as a people story in the topic graph; only a magazine piece of six or more does (`subjectOf`, `scripts/updatr/s2/nodes.mjs`).
+- What not to do: never decide whether the reader sees a story's photos by how its headline reads.
+- Shipped in one push: Updatr 4.3.4 to 4.3.8 and s2 Engine 0.5.3 to 0.5.7.
 
 ## 4.3.3 · 2026-12-10 10:58
 
