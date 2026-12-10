@@ -49,7 +49,7 @@ import { Watching } from "./Watching";
 import { Arrow } from "./Arrow";
 import { frameErrors, guardFrames } from "@/lib/updatr/frame-guard";
 import { GROW_SPRING, Grow } from "./Grow";
-import { Page, snapOff, usePageProgress, useSnapPages } from "./Pages";
+import { Page, snapMends, snapOff, usePageProgress, useSnapPages } from "./Pages";
 import { Frame, FrameScope, useFrame } from "./Frame";
 import { contentY, frameRef, lockScroll, scrollTarget, scrollToY, scrollTop, viewRect } from "@/lib/updatr/scroller";
 import { SyncBlock } from "./SyncBlock";
@@ -1560,6 +1560,7 @@ export function MagazineScreen({
             </button>
             <TelemetryReadout lookup={(id) => everything.find((i) => i.id === id)} />
             <FrameErrorsReadout />
+            <SnapMendsReadout />
           </>
         ) : null}
         <p className="mono mt-6 text-ink-faint">
@@ -1815,6 +1816,40 @@ function FrameErrorsReadout() {
             <span className="mono block text-ink-soft">
               {new Date(e.at).toLocaleString()} · {e.where}
             </span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+/**
+ * The workshop's list of what the snap's guard did on this device
+ * (components/updatr/Pages.tsx): each time a page came to rest off its stop
+ * and was carried to it, from where to where, and whether the snap had been
+ * left off. Read again every two seconds. A bench tool: it stays in the lab.
+ */
+function SnapMendsReadout() {
+  const [, tick] = useState(0);
+  useEffect(() => {
+    const t = window.setInterval(() => tick((n) => n + 1), 2000);
+    return () => window.clearInterval(t);
+  }, []);
+  if (!snapMends.length) return null;
+  return (
+    <div className="mt-6 border-t border-ink pt-3">
+      <div className="flex items-baseline justify-between">
+        <span className="u-part text-[14px] font-medium">Snap mends</span>
+        <span className="mono text-ink-soft">Bench</span>
+      </div>
+      <ol className="mt-2">
+        {snapMends.map((m, i) => (
+          <li key={i} className="border-t border-rule py-2 text-[13px] leading-tight">
+            <span className="block">
+              {m.from} → {m.to} px ({m.to - m.from > 0 ? "+" : ""}
+              {m.to - m.from}){m.stale ? " · the snap was left off" : ""}
+            </span>
+            <span className="mono block text-ink-soft">{new Date(m.at).toLocaleString()}</span>
           </li>
         ))}
       </ol>

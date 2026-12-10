@@ -51,8 +51,11 @@ ${walkCss("hk-ld-walk", BACK)}
 }
 
 export function UpdatrLoading() {
-  // The app's wordmark as its look sets headings (.u-h in Updatr's globals.css): heavy condensed capitals.
-  return <BarGate mark={<span className="u-h block">Updatr</span>} />;
+  // The app's wordmark as its look sets headings (.u-h in Updatr's globals.css), in the startup screen's own light
+  // ink (.u-loading), never the page's: the folio paint's ink is near black, and on the black screen the wordmark and
+  // the bar all but vanished (Marcos, 10 Dec: "The loading screen looks too dark now, why? Looks like there are two
+  // versions", the update screen's being light).
+  return <BarGate className="u-loading" mark={<span className="u-h block">Updatr</span>} />;
 }
 
 /** Noticss's page turns black for its frame as it wakes: the bar keeps the paper's ground until it has gone. */

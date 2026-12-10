@@ -809,10 +809,13 @@ html:has(.u-frame) body {
 }
 
 /*
- * The update screen (components/updatr/Updating.tsx): the startup screen
- * before its bar fills, in its place and colours (components/loading/BarGate.tsx):
- * black, the wordmark and the bar in the light ink.
+ * The startup screen (components/loading/BarGate.tsx, .u-loading) and the
+ * update screen (components/updatr/Updating.tsx, .u-updating), which is the
+ * startup screen before its bar fills, in its place and colours: black, the
+ * wordmark and the bar in the light ink, whatever the page's own ink (the
+ * folio paint's is near black).
  */
+.u-loading,
 .u-updating {
   --up-black: #000;
   --up-ink: #f2efe8;

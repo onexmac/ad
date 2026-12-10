@@ -186,11 +186,12 @@ export const LOCK = { stiffness: IN_SCALE.stiffness, damping: IN_SCALE.damping, 
 /** How far below its place a piece starts, and how far above it it leaves (px). */
 const RISE = 32;
 /**
- * The size it starts from and shrinks back to. Well under a tile's (0.86,
- * lib/tiles.ts), so it is seen growing (Marcos, 7 Dec: "try to grow the
- * content from the fade out more").
+ * The size it starts from and shrinks back to, both ways. It was 0.7, well
+ * under a tile's (0.86, lib/tiles.ts), to be seen growing (Marcos, 7 Dec:
+ * "try to grow the content from the fade out more"); then half that drop
+ * (Marcos, 10 Dec: "don't reduce them as much").
  */
-const SMALL = 0.7;
+const SMALL = 0.85;
 /** The share of its rise a piece fades over: the rest of its growth, and the pop, are in full view. */
 const FADE = 0.4;
 /** A page's arrival: its first piece may come once this much of it is in, the last of the run by BUILD_TO, never more than BUILD_STEP apart. */

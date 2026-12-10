@@ -1,8 +1,8 @@
 "use client";
 
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
-import { motion, useScroll, useTransform, type MotionValue } from "motion/react";
-import { snapRoot, viewHeight } from "@/lib/updatr/scroller";
+import { animate, motion, useScroll, useTransform, type MotionValue } from "motion/react";
+import { frameRef, snapRoot, viewHeight } from "@/lib/updatr/scroller";
 import { useFrame } from "./Frame";
 
 /*
@@ -167,14 +167,21 @@ function Stops({ target }: { target: RefObject<HTMLElement | null> }) {
   );
 }
 
-/** Mandatory snap on the frame (or the document) while the magazine is up. */
+/** Mandatory snap on the frame (or the document) while the magazine is up, and its guard (below). */
 export function useSnapPages() {
   useEffect(() => {
     const root = snapRoot();
     root.classList.add("updatr-snap");
-    return () => root.classList.remove("updatr-snap", "updatr-snap-off");
+    const unguard = guardSnap();
+    return () => {
+      unguard();
+      root.classList.remove("updatr-snap", "updatr-snap-off");
+    };
   }, []);
 }
+
+/** When the snap was last turned off by a jump or a scrub (performance.now()). */
+let snapOffAt = 0;
 
 /**
  * Snap off for the length of an animated jump: every scrollTo of a spring's
@@ -182,5 +189,124 @@ export function useSnapPages() {
  * page, so turning it back on moves nothing.
  */
 export function snapOff(off: boolean) {
+  if (off) snapOffAt = performance.now();
   snapRoot().classList.toggle("updatr-snap-off", off);
+}
+
+/*
+ * The snap's guard. A page must come to rest on its stop, never between two
+ * (Marcos, 10 Dec, Next up resting some 150 pt past its top, its first card
+ * gone small and faded as a leaving page's pieces are: "Still happens, it's a
+ * timing thing I think"). Mandatory snap should see to it, but the frame can
+ * stop between stops: a flick whose momentum ends while the snap is off (a
+ * jump, a scrub, a pull), the snap turned back on at rest (WebKit doesn't snap
+ * again when it is), or the pages above changing height under a page at rest.
+ * So once the frame has been still for a moment with no finger on it, and
+ * nothing has the snap off on purpose, a frame off its stops is carried to
+ * the nearest one on a spring. A page taller than the screen may rest
+ * anywhere inside it, as the snap lets it. A snap left off at rest with no
+ * finger down was left by mistake, and goes back on.
+ */
+/** Still this long (ms), with no finger down, before the guard looks. */
+const SNAP_IDLE = 240;
+/** The snap off this long (ms) at rest with no finger down was left off by mistake. */
+const SNAP_STALE = 1200;
+/** Off a stop by more than this (px) is off it. */
+const SNAP_SLOP = 2;
+/** The carry: the jumps' own settle. */
+const SNAP_CARRY = { type: "spring", stiffness: 110, damping: 17.8, mass: 1 } as const;
+
+/** What the guard did, newest first, for the lab's bench (MagazineScreen's FrameErrorsReadout). */
+export const snapMends: { at: number; from: number; to: number; stale: boolean }[] = [];
+
+/** Where the frame may rest: its stops, and the spans inside pages taller than it. */
+function restsOf(f: HTMLElement) {
+  const origin = f.getBoundingClientRect().top - f.scrollTop;
+  const view = f.clientHeight;
+  const stops = [0, Math.max(0, f.scrollHeight - view)];
+  const spans: [number, number][] = [];
+  // A page's own stop, and the stops inside a page; never a strip's cards (their scroller is not the frame).
+  for (const el of f.querySelectorAll<HTMLElement>("section.snap-start, section > .snap-start")) {
+    const r = el.getBoundingClientRect();
+    const top = r.top - origin;
+    stops.push(top);
+    if (el.tagName === "SECTION" && r.height > view + SNAP_SLOP) spans.push([top, top + r.height - view]);
+  }
+  return { stops, spans };
+}
+
+function guardSnap() {
+  const f = frameRef.current;
+  if (!f) return () => {};
+  let fingers = 0;
+  let timer = 0;
+  let carry: (() => void) | null = null;
+  const later = (ms = SNAP_IDLE) => {
+    window.clearTimeout(timer);
+    timer = window.setTimeout(look, ms);
+  };
+  function look() {
+    timer = 0;
+    if (fingers > 0 || carry) return;
+    const root = snapRoot();
+    if (!root.classList.contains("updatr-snap")) return;
+    // Held off on purpose: an open article or screen, a pull or the calendar.
+    if (f!.style.overflowY === "hidden" || f!.style.scrollSnapType === "none") return;
+    let stale = false;
+    if (root.classList.contains("updatr-snap-off")) {
+      const since = performance.now() - snapOffAt;
+      if (since < SNAP_STALE) return later(SNAP_STALE - since);
+      root.classList.remove("updatr-snap-off");
+      stale = true;
+    }
+    const y = f!.scrollTop;
+    const { stops, spans } = restsOf(f!);
+    if (spans.some(([a, b]) => y >= a - SNAP_SLOP && y <= b + SNAP_SLOP)) return;
+    let to = stops[0];
+    for (const s of stops) if (Math.abs(s - y) < Math.abs(to - y)) to = s;
+    if (Math.abs(to - y) <= SNAP_SLOP) return;
+    snapMends.unshift({ at: Date.now(), from: Math.round(y), to: Math.round(to), stale });
+    snapMends.length = Math.min(snapMends.length, 20);
+    // Carried with the snap off, so its frames aren't snapped on the way; on again once it lands.
+    root.classList.add("updatr-snap-off");
+    const done = () => {
+      carry = null;
+      root.classList.remove("updatr-snap-off");
+    };
+    const ctl = animate(y, to, { ...SNAP_CARRY, onUpdate: (v) => f!.scrollTo({ top: v, left: 0, behavior: "instant" }), onComplete: done });
+    carry = () => {
+      ctl.stop();
+      done();
+    };
+  }
+  const onScroll = () => {
+    if (!carry) later();
+  };
+  const onTouch = (e: TouchEvent) => {
+    fingers = e.touches.length;
+    if (fingers) {
+      // A finger takes over at once.
+      carry?.();
+      window.clearTimeout(timer);
+    } else later();
+  };
+  const onWheel = () => carry?.();
+  const ro = new ResizeObserver(() => later());
+  ro.observe(f);
+  if (f.firstElementChild) ro.observe(f.firstElementChild);
+  f.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("touchstart", onTouch, { passive: true, capture: true });
+  window.addEventListener("touchend", onTouch, { passive: true, capture: true });
+  window.addEventListener("touchcancel", onTouch, { passive: true, capture: true });
+  window.addEventListener("wheel", onWheel, { passive: true });
+  return () => {
+    window.clearTimeout(timer);
+    carry?.();
+    ro.disconnect();
+    f.removeEventListener("scroll", onScroll);
+    window.removeEventListener("touchstart", onTouch, true);
+    window.removeEventListener("touchend", onTouch, true);
+    window.removeEventListener("touchcancel", onTouch, true);
+    window.removeEventListener("wheel", onWheel);
+  };
 }
