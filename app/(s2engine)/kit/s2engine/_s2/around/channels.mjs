@@ -500,7 +500,7 @@ export async function channelTrailers({ date, days, kept = [], stories = [], rea
 /* ---------- Shorts ---------- */
 
 /** A Short's title without its hashtags and its emoji (the page sets it in capitals). */
-const shortTitle = (title) =>
+export const shortTitle = (title) =>
   cleanTitle(
     title
       .replace(/(^|\s)#[\p{L}\p{N}_]+/gu, " ")

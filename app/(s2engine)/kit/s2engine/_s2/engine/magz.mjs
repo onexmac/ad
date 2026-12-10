@@ -12,13 +12,17 @@
  * turn, so one loud title never fills the pages, at most `perTitle` of one a
  * run, `perRun` a run, `perDay` a day (each day's Featured is that day's
  * own), `perWeek` kept in the week's file, each with its picture. The video
- * channels (F1's) give their newest long videos, by views, `perChannel` a
- * run. A magazine that turns automated readers away (403) is `off`, with
- * why, and never read another way.
+ * channels (Anthropic's and Linear's, Marcos, 10 Dec: "Add linear and
+ * anthropic yt channels", then "Shorts too") give their newest long videos,
+ * by views, `perChannel` a run, and their Shorts, `shortsPerChannel` a run,
+ * for the Shorts pages beside the games' (a Short takes no Featured place).
+ * A magazine that turns automated readers away (403), or a channel whose
+ * videos won't play embedded (F1's), is `off`, with why, and never read
+ * another way.
  *
  * Marked by their franchise, magz; their magazine is their `source`.
  */
-import { blurb, cleanTitle, parseFeed as parseChannel } from "../channels.mjs";
+import { blurb, cleanTitle, parseFeed as parseChannel, shortTitle } from "../channels.mjs";
 import { checkVideo } from "../video.mjs";
 import { pageText, parseFeed } from "./feeds.mjs";
 
@@ -31,6 +35,8 @@ const THIN = 300;
 
 /** One of the magazines' articles or videos, not a games story (edition.mjs keeps them apart). */
 export const isMagz = (e) => e.franchise === "magz";
+/** A channel's Short among them: the Shorts pages', not Featured's. */
+export const isMagzShort = (e) => isMagz(e) && e.video?.kind === "short";
 
 const slug = (s) =>
   s
@@ -85,7 +91,7 @@ export async function magzArticles({ rules, date, days, kept = [], seen = [], ma
   const start = Date.parse(`${date}T00:00:00-06:00`) - Math.max(days, 2) * 24 * HOUR;
   // Each day's Featured is that day's own pieces (Stored.added): a day's
   // runs together bring up to perDay, never one an earlier day showed.
-  const today = kept.filter((e) => e.added === date).length;
+  const today = kept.filter((e) => e.added === date && !isMagzShort(e)).length;
   const room = Math.max(0, Math.min(M.perRun, (M.perDay ?? M.perRun) - today));
   const have = new Set([...kept, ...seen].map((e) => e.url));
   const titles = (M.titles ?? []).filter((t) => t.url && !t.off);
@@ -113,18 +119,25 @@ export async function magzArticles({ rules, date, days, kept = [], seen = [], ma
       }
     }),
   );
-  const videos = await Promise.all(
+  // Each channel's most watched of the window: its long videos for Featured, its Shorts for the Shorts pages.
+  const urlOf = (u) => (u.short ? `https://www.youtube.com/shorts/${u.vid}` : `https://www.youtube.com/watch?v=${u.vid}`);
+  const byViews = (a, b) => b.views - a.views || a.vid.localeCompare(b.vid);
+  const uploads = await Promise.all(
     channels.map(async (c) => {
       try {
-        const ups = (await channel(c)).filter((u) => !u.short && u.at >= start && u.at <= end && !have.has(`https://www.youtube.com/watch?v=${u.vid}`));
+        const ups = (await channel(c)).filter((u) => u.at >= start && u.at <= end && !have.has(urlOf(u)));
         health[c.id] = ups.length;
-        return ups.sort((a, b) => b.views - a.views).slice(0, M.perChannel ?? 1).map((u) => ({ ...u, home: c }));
+        return {
+          long: ups.filter((u) => !u.short).sort(byViews).slice(0, M.perChannel ?? 1).map((u) => ({ ...u, home: c })),
+          short: ups.filter((u) => u.short).sort(byViews).slice(0, M.shortsPerChannel ?? 0).map((u) => ({ ...u, home: c })),
+        };
       } catch (err) {
         health[c.id] = `failed: ${err instanceof Error ? err.message : err}`;
-        return [];
+        return { long: [], short: [] };
       }
     }),
   );
+  const videos = uploads.map((u) => u.long);
 
   // In turn: one of each magazine, newest magazine first, then the next round; the videos take their places first.
   const picks = [];
@@ -133,6 +146,12 @@ export async function magzArticles({ rules, date, days, kept = [], seen = [], ma
     if (picks.length >= room) break;
     const video = await check(`https://www.youtube.com/watch?v=${v.vid}`);
     if (video) picks.push({ v, video });
+  }
+  // A channel's Shorts take no Featured place: only one YouTube plays as a Short.
+  const shorts = [];
+  for (const v of uploads.flatMap((u) => u.short)) {
+    const video = await check(urlOf(v));
+    if (video?.kind === "short") shorts.push({ v, video, short: true });
   }
   const per = Math.max(1, M.perTitle ?? 2);
   for (let round = 0; round < per && picks.length < room; round++) {
@@ -156,7 +175,7 @@ export async function magzArticles({ rules, date, days, kept = [], seen = [], ma
       }),
   );
 
-  const out = picks.map((p) => {
+  const out = [...picks, ...shorts].map((p) => {
     if (p.a) {
       const a = p.a;
       const body = paragraphs(a.text, a.title);
@@ -178,6 +197,27 @@ export async function magzArticles({ rules, date, days, kept = [], seen = [], ma
       };
     }
     const { v, video } = p;
+    if (p.short) {
+      const words = blurb(v.text.replace(/(^|\s)#[\p{L}\p{N}_]+/gu, " "));
+      const entry = {
+        id: `mag-${v.home.slug ?? "yt"}-${v.vid.toLowerCase()}`,
+        franchise: "magz",
+        kind: "article",
+        status: "out",
+        importance: 1,
+        title: shortTitle(v.title),
+        dek: `Short from ${v.home.name}'s channel.`,
+        body: [...words, `From ${v.home.name}'s channel.`],
+        date: crDay(v.at),
+        added: date,
+        tags: [v.home.beat, "short"].filter(Boolean),
+        source: v.home.name,
+        url: urlOf(v),
+        video,
+      };
+      if (video.thumb) entry.image = video.thumb;
+      return entry;
+    }
     const words = blurb(v.text);
     const entry = {
       id: `mag-${v.home.slug ?? "yt"}-${v.vid.toLowerCase()}`,
@@ -201,7 +241,7 @@ export async function magzArticles({ rules, date, days, kept = [], seen = [], ma
   log(
     `magz: ${Object.entries(health)
       .map(([k, n]) => `${k} ${n}`)
-      .join(", ")}; ${out.length} added (${out.filter((e) => e.video).length} videos); ${kept.length + out.length} this week`,
+      .join(", ")}; ${out.length} added (${out.filter((e) => e.video && !isMagzShort(e)).length} videos, ${out.filter(isMagzShort).length} Shorts); ${kept.length + out.length} this week`,
   );
   return [...out, ...kept].slice(0, M.perWeek);
 }

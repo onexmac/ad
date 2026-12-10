@@ -20,7 +20,8 @@ import { SUGGESTED_SHARE } from "./taste";
  * scripts/updatr/channels.mjs) are shown there too and only
  * there: they are not stories, so they sit outside the two halves. Their
  * Shorts (the followed games' own, and an outlet's on one of them) have
- * pages of their own (`shorts`); a reveal among them or the trailers (an
+ * pages of their own (`shorts`), with the magazines' channels' Shorts
+ * (Anthropic's, Linear's) in turn among them; a reveal among them or the trailers (an
  * outfit, a set, a collab, a new character: Marcos, 8 Dec, "those should be
  * under wardrobe") is the wardrobe's.
  */
@@ -53,7 +54,7 @@ export type Issue = {
    * video's still. (`trailers` is the index of every video.)
    */
   reels: Item[];
-  /** The week's Shorts, tall: the channels', and a story's whose one picture is its Short's still. */
+  /** The week's Shorts, tall: the channels' (the games' and the magazines' channels', in turn), and a story's whose one picture is its Short's still. */
   shorts: Item[];
   /**
    * Film and TV trailers (scripts/updatr/s2/screen.mjs), on pages of their
@@ -260,9 +261,10 @@ export function buildIssue(
 
   // Featured: the magazines' pieces, newest first, one magazine after another
   // so no two in a row are the same one's when it can be helped, each with a
-  // picture the issue hasn't shown.
+  // picture the issue hasn't shown. A channel's Shorts go to the Shorts pages.
+  const tall = (i: Item) => i.video?.kind === "short";
   const shelf = new Map<string, Item[]>();
-  for (const i of [...(parts.magz ?? [])].sort(byNewest)) {
+  for (const i of [...(parts.magz ?? [])].filter((i) => !tall(i)).sort(byNewest)) {
     const by = i.source ?? "";
     if (!shelf.has(by)) shelf.set(by, []);
     shelf.get(by)!.push(i);
@@ -315,9 +317,14 @@ export function buildIssue(
     if (!isReel(i) && !used.has(i.id) && (!i.image || i.image === still)) take(i);
   }
 
-  // The Shorts: the channels', each by its still, not a story's video and not a reveal the wardrobe has.
+  // The Shorts: the channels', each by its still, not a story's video and not
+  // a reveal the wardrobe has. The magazines' channels' (Anthropic's, Linear's)
+  // take every other place while they last, so the games' keep the page.
+  const games = reels.filter(tall);
+  const theirs = (parts.magz ?? []).filter(tall).sort(byNewest);
+  const turns = Array.from({ length: Math.max(games.length, theirs.length) }, (_, n) => [games[n], theirs[n]]).flat().filter((i): i is Item => !!i);
   const channelShorts: Item[] = [];
-  for (const i of reels) {
+  for (const i of turns) {
     if (channelShorts.length >= maxShorts) break;
     const still = stillOf(i);
     if (!i.video || i.video.kind !== "short" || used.has(i.id) || carried.has(i.video.id) || i.mock || !still || shown.has(still)) continue;
@@ -366,7 +373,6 @@ export function buildIssue(
   // Only a video: not a story with a page of its own.
   const placed = new Set([cover, feature, ...(dossierOk ? dossierItems : []), ...wardrobe, ...week].filter(Boolean).map((i) => i!.id));
   const onlyVideo = trailers.filter((i) => isReel(i) || !placed.has(i.id));
-  const tall = (i: Item) => i.video?.kind === "short";
 
   return {
     cover,
