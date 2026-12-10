@@ -29,6 +29,15 @@ None yet.
 
 Open: none.
 
+## 0.4.3 · 2026-12-09 18:08
+
+**Claude:** A new part on the bench: it reads your notes and turns them into numbers. It does not read them aloud.
+
+- `comments.mjs` joins the engine: the reader's comments (the like's diamond, its top choice in Updatr 3.3.3) read each run into leans from −1 to +1 on the graph's own nodes, one small call a run when there are any. Drawn with its own mark (a speech bubble) in the use matrix (it uses the store and the nodes; the edition uses it), in the parts list (142 L), and as N7 under NODES: up to 40 of the last 42 days', up to 6 leans each, a lean worth three stories' acts on its node, aged like them; about the app or other, no lean.
+- `nodes.mjs` (421 L, `SAID`) takes the leans into the lifts; `nodeaudit.mjs` (447 L) reads the month's comments (N6); `reader.mjs` carries them.
+- SHT 04: a COMMENTS gate (spent + 0.02 ≤ cap, a run with any) and its line on the receipt, 90 × about 0.001; the estimate goes to 6.19 of 10.00, 62% of the cap.
+- The NODES note says it: your comments never reach the repository or a log, only how many. The title block reads UPDATR 3.3.6, and the read-only copy takes `comments.mjs`. Shipped with Updatr 3.3.6.
+
 ## 0.3.8 · 2026-12-09 17:31
 
 **Claude:** Gate 07 now forgives last week, a little.

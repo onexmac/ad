@@ -5,12 +5,13 @@ import { CHANGED } from "./changed";
 import { PREVIEW } from "./lab";
 import { clean, merge, same, type SyncState } from "./syncState";
 import { mixMark, setMixMark } from "./mix";
+import { commentMarks, setCommentMarks } from "./comments";
 import { seenList, setSeen, setTasteMarks, tasteMarks } from "./taste";
 import { useWatching } from "./watch";
 
 /*
  * The reader, shared between their devices. What a device keeps (the taste
- * log, the follows, what was opened, the algorithm's mix) is sent whole to the server, merged
+ * log, the follows, what was opened, the algorithm's mix, the comments) is sent whole to the server, merged
  * there with what the other devices sent, and the result is taken back
  * (lib/updatr/syncState.ts has the rules; app/(updatr)/kit/updatr/sync is the
  * server). It happens when the app opens, a moment after anything changes,
@@ -84,7 +85,8 @@ function ensureKey(): string | null {
 
 const collect = (): SyncState => {
   const mix = mixMark();
-  return { v: 1, taste: tasteMarks(), watch: useWatching.marks(), seen: seenList(), ...(mix ? { mix } : {}) };
+  const comments = commentMarks();
+  return { v: 1, taste: tasteMarks(), watch: useWatching.marks(), seen: seenList(), ...(mix ? { mix } : {}), ...(Object.keys(comments).length ? { comments } : {}) };
 };
 
 function apply(s: SyncState) {
@@ -92,6 +94,7 @@ function apply(s: SyncState) {
   useWatching.setMarks(s.watch);
   setSeen(s.seen);
   setMixMark(s.mix);
+  setCommentMarks(s.comments);
 }
 
 /* ---------- the exchange ---------- */

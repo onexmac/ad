@@ -74,6 +74,7 @@ import { standIns } from "./standin.mjs";
 import { checkPhotos, photoChecker } from "./photocheck.mjs";
 import { affinity, backboneOf, loadNodes, matchIn, saveNodes, seed } from "./s2/nodes.mjs";
 import { tagEntries } from "./s2/tag.mjs";
+import { readComments } from "./s2/comments.mjs";
 // The magazines' two lanes (Featured's articles, the Photoshoots), apart from the games' everywhere.
 const isMagz = (e) => isMagazine(e) || isShoot(e);
 import { datePosters } from "./s2/dates.mjs";
@@ -404,7 +405,9 @@ async function main() {
     // First thing: the run's token is only good for a few minutes.
     taste = await readerTaste(before.map((e) => e.raw));
     if (taste?.ids) {
-      const liked = affinity({ graph, editions: before.map((e) => e.raw), ids: taste.ids, date, franchises: FRANCHISES });
+      // What the reader said in their comments, read into leans on nodes, steers this run already (s2/comments.mjs).
+      const heard = taste.comments?.length ? await readComments(taste.comments, { graph, date, store: await openStore(), cap: capOf(RULES) }) : { said: [] };
+      const liked = affinity({ graph, editions: before.map((e) => e.raw), ids: taste.ids, date, franchises: FRANCHISES, said: heard.said });
       const say = (l) => l.map((n) => `${n.name} ${n.lift >= 0 ? "+" : ""}${n.lift.toFixed(2)}`).join(", ");
       console.log(`nodes: ${liked.acts} stories the reader acted on (usual ${liked.base.toFixed(2)}); up: ${say(liked.top(8))}; down: ${say(liked.bottom(5).filter((n) => n.lift < 0))}`);
       steer = { score: liked.score, of: (c, v) => [...new Set([...backboneOf(c, graph, { franchises: FRANCHISES, v }), ...matchIn(graph, c.title, c.text)])] };

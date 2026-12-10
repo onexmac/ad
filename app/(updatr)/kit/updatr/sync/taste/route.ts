@@ -7,8 +7,10 @@ import { readerDigest } from "@/lib/updatr/syncServer";
 // ids of those they saw (its topics stay closed until they move), and the
 // algorithm's mix in numbers (lib/updatr/syncState.ts, digest). Only the
 // edition's own run may ask: it shows the token GitHub signs for a workflow
-// run of this repository on main (lib/updatr/oidc.ts). Ids only, never text:
-// the run looks each one up in the editions it already has.
+// run of this repository on main (lib/updatr/oidc.ts). Ids, which the run
+// looks up in the editions it already has; the one text is the reader's
+// comments, their own words, which the run reads as theirs and never as
+// instructions (scripts/updatr/s2/comments.mjs), and never logs.
 export const dynamic = "force-dynamic";
 
 const REPOSITORY = "onexmac/ad";

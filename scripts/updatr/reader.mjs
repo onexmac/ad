@@ -6,11 +6,13 @@
  * the edition's run asks for it, showing the token GitHub signed for this
  * run (UPDATR_RUN_TOKEN, set by the workflow; no secret is involved).
  *
- * Only ids come back. Each is looked up in the editions already in the repo,
- * so the words that reach the prompt are the tracker's own, never text a
+ * Ids come back, each looked up in the editions already in the repo, so the
+ * words that reach the research's prompt are the tracker's own, never text a
  * device sent; the topics Random searches for are counted from those words
- * too. Any failure means "no taste": the research runs as it always has, at
- * the default mix.
+ * too. The one text is the reader's comments (the like fan's top choice):
+ * only the comment reader sees them, fenced as the reader's words
+ * (s2/comments.mjs), and no log prints them. Any failure means "no taste":
+ * the research runs as it always has, at the default mix.
  */
 import { FRANCHISES } from "./schema.mjs";
 
@@ -81,6 +83,14 @@ export async function readerTaste(editions) {
       .filter(Boolean)
       .slice(0, 200)
       .map((e) => ({ id: e.id, title: e.title, dek: e.dek ?? "", franchise: e.franchise, url: e.url ?? null }));
+    // The reader's comments, each with the story it is on (one the editions no longer have is left out).
+    const comments = (Array.isArray(out.comments) ? out.comments : [])
+      .filter((c) => c && typeof c.id === "string" && typeof c.text === "string" && c.text.trim() && byId.has(c.id))
+      .slice(0, 60)
+      .map((c) => {
+        const e = byId.get(c.id);
+        return { id: c.id, text: c.text.slice(0, 500), at: Number(c.at) || 0, title: e.title, franchise: e.franchise, nodes: e.nodes ?? [], day: e.added ?? e.date ?? null };
+      });
     const taste = {
       more: lines(out.likes, 20),
       less: lines(out.dislikes, 20),
@@ -89,6 +99,7 @@ export async function readerTaste(editions) {
       mix: mixOf(out.mix),
       topics: topicsOf(byId, out),
       seen,
+      comments,
       // The acts themselves, as ids, for the nodes' trickle (s2/nodes.mjs, affinity).
       ids: {
         likes: (Array.isArray(out.likes) ? out.likes : []).filter((id) => typeof id === "string"),
@@ -99,10 +110,10 @@ export async function readerTaste(editions) {
       },
     };
     console.log(
-      `reader: ${taste.more.length} liked, ${taste.less.length} turned down, ${taste.opened.length} opened, ${taste.following.length} followed, ${seen.length} seen; ` +
+      `reader: ${taste.more.length} liked, ${taste.less.length} turned down, ${taste.opened.length} opened, ${taste.following.length} followed, ${seen.length} seen, ${comments.length} comments; ` +
         `mix ${taste.mix.watched}:${taste.mix.sources}:${taste.mix.random}${taste.topics.length ? `; topics ${taste.topics.join(", ")}` : ""}`,
     );
-    const said = taste.more.length || taste.less.length || taste.opened.length || taste.following.length || seen.length;
+    const said = taste.more.length || taste.less.length || taste.opened.length || taste.following.length || seen.length || comments.length;
     return said || taste.mix.watched !== DEFAULT_MIX.watched || taste.mix.sources !== DEFAULT_MIX.sources ? taste : null;
   } catch (err) {
     console.log(`reader: not reachable (${err instanceof Error ? err.message : err})`);

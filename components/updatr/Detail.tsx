@@ -467,7 +467,7 @@ export function Detail({
       const t = e.touches[0];
       if (!t || t.clientX > EDGE_GUARD_PX || !e.cancelable) return;
       const target = e.target as Element | null;
-      if (target?.closest?.("a,button")) return;
+      if (target?.closest?.("a,button,textarea,input")) return;
       e.preventDefault();
     };
     document.addEventListener("touchstart", onStart, { passive: false });
