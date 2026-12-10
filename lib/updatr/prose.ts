@@ -17,3 +17,15 @@ export function blockOf(p: string): Block {
 
 /** A roundup: a piece made of others, each under its own subhead (Noema's top ten). */
 export const isRoundup = (body: string[]) => body.filter((p) => p.startsWith("## ")).length >= 4;
+
+/**
+ * A trailer's last paragraph, where its words come from and who else has it
+ * (scripts/updatr/channels.mjs, credit): the article's, never main's summary.
+ */
+export const isCredit = (p: string) => /^(That is .+ own description of the video\.|From .+ channel\.)/.test(p);
+
+/**
+ * What a piece says when opened: a trailer's about (what the game is, what is
+ * different) first, then its paragraphs.
+ */
+export const bodyOf = (item: { about?: string; body: string[] }) => (item.about ? [item.about, ...item.body] : item.body);

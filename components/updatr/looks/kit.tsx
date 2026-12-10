@@ -7,7 +7,7 @@ import { IN_SCALE, IN_STEP } from "@/lib/tiles";
 import type { Cover, Franchise, Item, NextUp } from "@/data/updatr/types";
 import { countdown, dot } from "@/lib/updatr/format";
 import { stillOf, type Issue } from "@/lib/updatr/issue";
-import type { Tone } from "@/lib/updatr/lab";
+import { PAINT, type Tone } from "@/lib/updatr/lab";
 import { scrollTarget, viewRect } from "@/lib/updatr/scroller";
 import { HoldImage, type OpenFrom } from "../HoldImage";
 import { usePageLeave, usePageProgress } from "../Pages";
@@ -647,6 +647,13 @@ export function PieceStage({ children }: { children: ReactNode }) {
 }
 
 const faded = (v: number) => Math.max(0, Math.min(1, v / FADE));
+/**
+ * In the folio paint a picture never fades all the way (Marcos, 10 Dec: "The
+ * disappearing of the images when one scroll looks buggy on this version,
+ * don't fade out completely"): a piece that holds one comes and goes from this
+ * much of it, both ways; words still go from nothing.
+ */
+const PICTURE_FLOOR = PAINT === "folio" ? 0.5 : 0;
 
 /**
  * A piece with an entrance of its own (a rail's ring rolling in): it takes its
@@ -679,6 +686,11 @@ export function usePiece(
   const out = useSpring(wantOut, LOCK);
   const self = useRef<Piece | null>(null);
   const mine = useRef(own);
+  // How much of it stays as it comes and goes: a picture's floor, read once it is in the page.
+  const floor = useRef(0);
+  useEffect(() => {
+    floor.current = PICTURE_FLOOR && ref.current?.querySelector("img, video, iframe") ? PICTURE_FLOOR : 0;
+  }, [ref]);
   useEffect(() => {
     mine.current = own;
   });
@@ -715,7 +727,7 @@ export function usePiece(
   const owned = !!own;
   const y = useTransform(() => (draw ? 0 : RISE * ((owned ? 0 : 1 - inn.get()) - out.get())));
   const scale = useTransform(() => (draw ? 1 : Math.max(0.5, SMALL + (1 - SMALL) * ((owned ? 1 : inn.get()) - out.get()))));
-  const opacity = useTransform(() => faded(inn.get()) * (1 - faded(out.get())));
+  const opacity = useTransform(() => floor.current + (1 - floor.current) * faded(inn.get()) * (1 - faded(out.get())));
   const scaleX = useTransform(() => Math.max(0, inn.get() * (1 - out.get())));
   // Drawn from its right end; taken up toward its left one.
   const transformOrigin = useTransform(() => (out.get() > 0.001 ? "0% 50%" : "100% 50%"));

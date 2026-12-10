@@ -80,6 +80,7 @@ import { readComments } from "./s2/comments.mjs";
 // The magazines' two lanes (Featured's articles, the Photoshoots), apart from the games' everywhere.
 const isMagz = (e) => isMagazine(e) || isShoot(e);
 import { datePosters } from "./s2/dates.mjs";
+import { aboutTrailers } from "./s2/about.mjs";
 import { fold, namesOf } from "../../lib/updatr/tells.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
@@ -595,6 +596,9 @@ async function main() {
     shoots = shoots.filter(has);
     if (out.length) console.log(`photocheck: ${out.length} left out without a photo: ${out.map((t) => `"${t.slice(0, 50)}"`).join(", ")}`);
   }
+  // What each new trailer is about (s2/about.mjs): what the game is and what
+  // is different, one small query for the run's new ones, within the cap.
+  if (s2) shot = await aboutTrailers({ entries: shot, date, store: s2.store, cap: capOf(RULES) });
   // The posters' dates from the issue's own stories (s2/dates.mjs): by rule,
   // else one small query a game, within the month's cap. The audit's dated
   // posters stand; its undated ones give way.

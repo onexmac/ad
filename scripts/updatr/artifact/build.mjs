@@ -110,13 +110,13 @@ const page = `<meta charset="utf-8">
 <title>${TITLE}</title>
 <meta name="theme-color" content="${GROUND}">
 <script>document.documentElement.dataset.theme=${JSON.stringify(LOOK)}${PAINT ? `;document.documentElement.dataset.paint=${JSON.stringify(PAINT)}` : ""}</script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@400;500&family=Anton&family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Michroma&family=Chakra+Petch:wght@600;700${PAINT ? "&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600" : ""}&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@400;500&family=Anton&family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Michroma&family=Chakra+Petch:wght@600;700${PAINT ? "&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&family=Playfair+Display:wght@800" : ""}&display=swap">
 <style>
 :root { color-scheme: dark; }
 html, body { background: ${GROUND}; }
 body { margin: 0; }
 ${css.replace(/<\/style/g, "<\\/style")}
-:root { --font-geist-sans: "Geist", "Helvetica Neue", Arial, sans-serif; --font-geist-mono: "Geist Mono", ui-monospace, monospace; --font-anton: "Anton", Impact, sans-serif; --font-archivo: "Archivo", "Helvetica Neue", sans-serif; --font-michroma: "Michroma", sans-serif; --font-chakra: "Chakra Petch", sans-serif;${PAINT ? ' --font-instrument: "Instrument Serif"; --font-newsreader: "Newsreader";' : ""} }
+:root { --font-geist-sans: "Geist", "Helvetica Neue", Arial, sans-serif; --font-geist-mono: "Geist Mono", ui-monospace, monospace; --font-anton: "Anton", Impact, sans-serif; --font-archivo: "Archivo", "Helvetica Neue", sans-serif; --font-michroma: "Michroma", sans-serif; --font-chakra: "Chakra Petch", sans-serif;${PAINT ? ' --font-instrument: "Instrument Serif"; --font-newsreader: "Newsreader"; --font-playfair: "Playfair Display";' : ""} }
 </style>
 <div id="root" data-app></div>
 <script>${js.outputFiles[0].text.replace(/<\/script/g, "<\\/script")}</script>

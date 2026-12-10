@@ -313,8 +313,9 @@ export function BottomBar({
   // slide open ... it should be sharp in there").
   const panelRightCorner = useTransform(() => vvvCorner(FRAME_R, INSET, INSET + panelLift.get(), 0));
   const cover = useTransform(open, [0, 1], [0, COVER], { clamp: true });
-  const groundShare = useTransform(open, [0, 0.4], [86, index ? 100 : 86], { clamp: true });
-  const groundMix = useMotionTemplate`color-mix(in srgb, var(--ground) ${groundShare}%, transparent)`;
+  // Round, the key is a solid disc in its own ground (Marcos, 10 Dec: "Remove the stroke on the circle menu. Creamy light gray").
+  const groundShare = useTransform(open, [0, 0.4], [ROUND && index ? 100 : 86, index ? 100 : 86], { clamp: true });
+  const groundMix = useMotionTemplate`color-mix(in srgb, var(--u-key-ground, var(--ground)) ${groundShare}%, transparent)`;
   useEffect(() => open.on("change", (v) => setCovered(v > 0.001)), [open]);
   // The index's furniture comes in with the pop; its words flap in on their own.
   const indexOpacity = useTransform(grow, [0.3, 0.8], [0, 1], { clamp: true });
@@ -578,6 +579,7 @@ export function BottomBar({
   const closeIn = useTransform(() => (index ? Math.max(0, grow.get()) : clamp01((open.get() - 0.6) / 0.4)));
   const closeW = useTransform(() => KEY * Math.min(1.1, closeIn.get()));
   const closeShown = useTransform(() => clamp01(closeIn.get()));
+  // Round, the rim goes as the grey disc comes.
   const closeSpin = useTransform(() => (1 - closeIn.get()) * X_SPIN);
   const columns = useMotionTemplate`repeat(${tabs.length}, minmax(0, 1fr)) ${closeW}px`;
   // The keys sit 5 px inside the open bar's rounded corners; the last tab's lower right is drawn from the corner across the close key too.
@@ -645,7 +647,7 @@ export function BottomBar({
         <motion.div
           ref={box}
           data-updatr-chrome={isOpen && !index ? "bottom" : "corner"}
-          className="fixed z-30 overflow-hidden"
+          className={`fixed z-30 overflow-hidden${ROUND && index ? " u-key-round" : ""}`}
           style={{
             right: `max(${INSET}px, calc((100% - ${COLUMN}px) / 2 + ${INSET}px))`,
             // Above the frame's end, or the home indicator where there is no frame.
@@ -779,8 +781,8 @@ export function BottomBar({
           onClickCapture={pull.onClickCapture}
         >
 
-          {/* Hairline frame: where the square ends. */}
-          <span aria-hidden className="pointer-events-none absolute inset-0 border border-ink" style={{ borderRadius: "inherit" }} />
+          {/* Hairline frame: where the square ends (round, none: the disc is its own edge). */}
+          {ROUND && index ? null : <span aria-hidden className="pointer-events-none absolute inset-0 border border-ink" style={{ borderRadius: "inherit" }} />}
           {/* The ink: reading progress, then the bar itself (round: an arc round the rim). */}
           {ROUND && index ? (
             <motion.svg aria-hidden viewBox={`0 0 ${SQUARE} ${SQUARE}`} className="u-key-arc pointer-events-none absolute inset-0 h-full w-full" style={{ opacity: folioOpacity }}>
@@ -811,18 +813,20 @@ export function BottomBar({
             className="absolute inset-0 block"
             style={{
               opacity: folioOpacity,
-              mixBlendMode: "difference",
+              mixBlendMode: ROUND && index ? "normal" : "difference",
               pointerEvents: isOpen ? "none" : "auto",
               WebkitTapHighlightColor: "transparent",
             }}
           >
             {ROUND && index ? (
-              <span className="u-key-folio absolute inset-0 grid place-items-center leading-none text-paper">{folio}</span>
+              <span className="u-key-folio absolute inset-0 grid place-items-center leading-none text-ink">{folio}</span>
             ) : (
               <span className="mono absolute left-[7px] top-[6px] text-[10px] leading-none text-paper">{folio}</span>
             )}
           </motion.button>
 
+          {/* Round, the close key is a grey disc with the X in white, no rim (Marcos, 10 Dec): the disc fills in as the X spins in. */}
+          {ROUND && index ? <motion.span aria-hidden className="u-key-shut pointer-events-none absolute inset-0" style={{ opacity: closeShown, borderRadius: "inherit" }} /> : null}
           {/* With an index, the open square is the close key: its X spins in as the panel pops (the bar's key, without the bar). */}
           {index ? (
             <motion.button
@@ -835,19 +839,26 @@ export function BottomBar({
                 haptic.select();
                 fold();
               }}
-              className="absolute inset-0 flex items-center justify-center text-ink"
+              className={`absolute inset-0 flex items-center justify-center ${ROUND ? "u-key-x" : "text-ink"}`}
               style={{ pointerEvents: isOpen ? "auto" : "none", WebkitTapHighlightColor: "transparent" }}
             >
-              <motion.svg
-                width={X_SIZE}
-                height={X_SIZE}
-                viewBox="0 0 16 16"
-                aria-hidden
-                className="block flex-none"
-                style={{ scale: closeIn, rotate: closeSpin, opacity: closeShown }}
-              >
-                <path d={X_CUT} fill="none" stroke="currentColor" strokeWidth={ARROW_WEIGHT} strokeLinecap="square" />
-              </motion.svg>
+              {ROUND ? (
+                // Round, the x is the display serif's (Marcos, 10 Dec: "Instead of the bold x on the close circle, use a serif x").
+                <motion.span aria-hidden className="u-key-xs block flex-none" style={{ scale: closeIn, rotate: closeSpin, opacity: closeShown }}>
+                  x
+                </motion.span>
+              ) : (
+                <motion.svg
+                  width={X_SIZE}
+                  height={X_SIZE}
+                  viewBox="0 0 16 16"
+                  aria-hidden
+                  className="block flex-none"
+                  style={{ scale: closeIn, rotate: closeSpin, opacity: closeShown }}
+                >
+                  <path d={X_CUT} fill="none" stroke="currentColor" strokeWidth={ARROW_WEIGHT} strokeLinecap="square" />
+                </motion.svg>
+              )}
             </motion.button>
           ) : null}
 

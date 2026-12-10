@@ -35,7 +35,7 @@ import { FRAME_R, useFrame } from "./Frame";
 import { Arrow } from "./Arrow";
 import { Bookmark } from "./Bookmark";
 import { usePicture } from "@/lib/updatr/picture";
-import { blockOf } from "@/lib/updatr/prose";
+import { blockOf, bodyOf } from "@/lib/updatr/prose";
 
 /** Asymptote for the pull-down: the sheet approaches this travel and grips. */
 const PULL_MAX = 400;
@@ -848,13 +848,13 @@ export function Detail({
                 )}
                 {shoot
                   ? null
-                  : item.body.map((para, i) => (
+                  : bodyOf(item).map((para, i) => (
                       <Cascade key={i} i={5 + i}>
                         <Para text={para} className="u-prose mt-6 max-w-[60ch] text-[16px] leading-[1.55] text-ink/85" />
                       </Cascade>
                     ))}
                 {shoot ? null : (
-                  <Cascade i={6 + item.body.length}>
+                  <Cascade i={6 + bodyOf(item).length}>
                     <SourceLink item={item} />
                   </Cascade>
                 )}
@@ -932,12 +932,12 @@ export function Detail({
                 <Cascade i={4}>
                   <p className="mt-9 text-[20px] leading-[1.3] tracking-[-0.015em]">{item.dek}</p>
                 </Cascade>
-                {item.body.map((para, i) => (
+                {bodyOf(item).map((para, i) => (
                   <Cascade key={i} i={5 + i}>
                     <Para text={para} className="mt-5 max-w-[60ch] text-[16px] leading-[1.55] text-ink/85" />
                   </Cascade>
                 ))}
-                <Cascade i={6 + item.body.length}>
+                <Cascade i={6 + bodyOf(item).length}>
                   <SourceLink item={item} />
                 </Cascade>
               </motion.div>

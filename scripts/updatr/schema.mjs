@@ -136,6 +136,8 @@ export const Stored = z.object({
   mock: z.boolean().optional(),
   /** A trailer from one of the channels (channels.mjs), not a story of the research. */
   reel: z.boolean().optional(),
+  /** A trailer's about (s2/about.mjs): what the game is and what is different. */
+  about: z.string().optional(),
   /** Random's: from any top source, on the topics the reader sees most (lib/updatr/mix.ts), not only from the reader's sources. */
   random: z.boolean().optional(),
   /**

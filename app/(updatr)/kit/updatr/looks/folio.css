@@ -25,7 +25,13 @@
   --fo-display: var(--font-instrument, "Instrument Serif"), "Iowan Old Style", Georgia, serif;
   --fo-text: var(--font-newsreader, "Newsreader"), "Iowan Old Style", Georgia, serif;
   --fo-label: var(--font-geist-sans), "Helvetica Neue", Arial, sans-serif;
+  /* The cover's name: a bold high-contrast serif, as Rust's is. */
+  --fo-mast: var(--font-playfair, "Playfair Display"), "Bodoni 72", Didot, Georgia, serif;
   --fo-vermilion: #c8391f;
+  /* The round key's disc: a creamy light grey. */
+  --fo-key: #e9e5dc;
+  /* Over the cover's clip where Rust's cut would be: the paper at 40%. */
+  --fo-veil: color-mix(in srgb, var(--base-paper) 40%, transparent);
 
   /* The paper, its ink, and a stone for the back matter. */
   --base-ground: #f7f6f2;
@@ -405,6 +411,11 @@
 
 /* ---------- the key (BottomBar, ROUND) ---------- */
 
+/* A solid disc, no rim (Marcos, 10 Dec: "Remove the stroke on the circle menu. Creamy light gray"). */
+[data-theme="hyperion"][data-paint="folio"] .u-key-round {
+  --u-key-ground: var(--fo-key);
+}
+
 /* The page's number on the circle, as the rail's dot sets it. */
 [data-theme="hyperion"][data-paint="folio"] .u-key-folio {
   font-family: var(--fo-display);
@@ -604,33 +615,51 @@
 /* ---------- the cover (Rust's) ---------- */
 
 [data-theme="hyperion"][data-paint="folio"] .fo-cover {
-  --fo-plate-x: calc(var(--fo-m) + var(--fo-spine) + var(--hy-u) * 4);
-  --fo-plate-y: calc(var(--fo-top) + var(--hy-u) * 11);
-  --fo-plate-h: 50cqh;
+  /* No rail on the cover: its band starts where the rail would. */
+  --fo-top: calc(var(--hy-u) * 7 + var(--sat));
+  --fo-plate-x: calc(var(--fo-m) + var(--fo-spine) - var(--hy-u) * 5);
+  --fo-plate-y: calc(var(--fo-top) + var(--hy-u) * 22);
 }
-/* The week in a line of italic, over the plate at the right. */
+/* The band's words over the veil. */
+[data-theme="hyperion"][data-paint="folio"] .fo-cover-credit,
+[data-theme="hyperion"][data-paint="folio"] .fo-cover-line {
+  z-index: 2;
+}
+/* The cover story as Rust has its credit: what it is, small capitals in the vermilion, at the left. */
+[data-theme="hyperion"][data-paint="folio"] .fo-cover-credit {
+  position: absolute;
+  top: calc(var(--fo-top) + var(--hy-u));
+  left: var(--fo-m);
+  max-width: calc(var(--fo-plate-x) - var(--fo-m));
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-cover-credit .hy-kick,
+[data-theme="hyperion"][data-paint="folio"] .fo-cover-credit .hy-kick * {
+  color: var(--fo-vermilion);
+}
+/* ...and its quote: its title in italic, in the vermilion, at the right. */
 [data-theme="hyperion"][data-paint="folio"] .fo-cover-line {
   position: absolute;
   top: calc(var(--fo-top) + var(--hy-u));
   right: var(--fo-m);
-  /* Clear of the dot on the plate's corner. */
-  left: calc(var(--fo-plate-x) + var(--hy-u) * 14);
+  left: calc(var(--fo-plate-x) + var(--hy-u) * 4);
   font-family: var(--fo-display);
-  font-size: 16px;
+  font-size: 18px;
   font-style: italic;
-  line-height: 20px;
+  line-height: 21px;
   text-align: right;
-  color: var(--ink-soft);
+  color: var(--fo-vermilion);
 }
-/* The name, up the left edge, standing on the foot. */
+/* The name, bold in the vermilion, up the left edge and over the clip's. */
 [data-theme="hyperion"][data-paint="folio"] .fo-cover-word {
   position: absolute;
-  top: var(--fo-top);
-  bottom: calc(var(--hy-foot) + var(--hy-u) * 2);
+  z-index: 3;
+  top: var(--fo-plate-y);
+  bottom: calc(var(--hy-foot) + var(--hy-u) * 12);
   left: var(--fo-m);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
+  pointer-events: none;
 }
 [data-theme="hyperion"][data-paint="folio"] .fo-upright-word {
   display: block;
@@ -642,20 +671,44 @@
   writing-mode: vertical-rl;
   transform: rotate(180deg);
 }
-/* The clip, a plate off the right edge. */
+[data-theme="hyperion"][data-paint="folio"] .fo-cover-word .fo-upright-word {
+  font-family: var(--fo-mast);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 0.78;
+  color: var(--fo-vermilion);
+}
+/* The issue's number under the name. */
+[data-theme="hyperion"][data-paint="folio"] .fo-cover-no {
+  position: absolute;
+  bottom: calc(var(--hy-foot) + var(--hy-u) * 4);
+  left: var(--fo-m);
+  font-family: var(--fo-label);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fo-vermilion);
+}
+/* The clip, the whole page (Marcos, 10 Dec: "Updatr cover should be full page"). */
 [data-theme="hyperion"][data-paint="folio"] .fo-cover-plate {
   position: absolute;
-  top: var(--fo-plate-y);
-  right: 0;
-  left: var(--fo-plate-x);
-  height: var(--fo-plate-h);
+  inset: 0;
   background: var(--slot);
 }
-/* The app's mark on a dot of the vermilion, on the plate's corner; held, it runs the update. */
+/* Rust's cut, drawn over it: the paper at 40%, a band across the top and down the left, the clip clear below and right of the corner. */
+[data-theme="hyperion"][data-paint="folio"] .fo-cover-veil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--fo-veil);
+  clip-path: polygon(0 0, 100% 0, 100% var(--fo-plate-y), var(--fo-plate-x) var(--fo-plate-y), var(--fo-plate-x) 100%, 0 100%);
+}
+/* The app's mark on a dot of the vermilion, on the cut's line at the right; held, it runs the update. */
 [data-theme="hyperion"][data-paint="folio"] .fo-cover-dot {
   position: absolute;
-  top: calc(var(--hy-u) * -11);
-  left: calc(var(--hy-u) * -11);
+  top: calc(var(--fo-plate-y) - var(--hy-u) * 11);
+  right: var(--fo-m);
   z-index: 2;
   width: calc(var(--hy-u) * 22);
   height: calc(var(--hy-u) * 22);
@@ -663,13 +716,6 @@
   border-radius: 50%;
   background: var(--fo-vermilion);
   color: var(--base-paper);
-}
-/* The cover story, under the plate. */
-[data-theme="hyperion"][data-paint="folio"] .fo-cover-story {
-  position: absolute;
-  top: calc(var(--fo-plate-y) + var(--fo-plate-h) + var(--hy-u) * 5);
-  right: var(--fo-m);
-  left: var(--fo-plate-x);
 }
 
 /* ---------- a section's opener ---------- */
@@ -722,16 +768,37 @@
 /* ---------- a whole piece ---------- */
 
 [data-theme="hyperion"][data-paint="folio"] .fo-article {
-  height: auto;
-  min-height: 100%;
+  display: flex;
+  flex-direction: column;
   container-type: inline-size;
-  padding-bottom: calc(var(--hy-foot) + var(--hy-u) * 6);
+  padding-bottom: var(--hy-foot);
+}
+/* Two screens, exactly: a slide always lands on a whole one (Marcos, 10 Dec: "sliding doesn't snap the page to the next, but partially slides"). */
+[data-theme="hyperion"][data-paint="folio"] .fo-article.fo-two {
+  height: calc(var(--page-h, 100svh) * 2);
+}
+/* The text takes what the page has left and is cut there; cut, its last lines fade. */
+[data-theme="hyperion"][data-paint="folio"] .fo-fill {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-fill.fo-clipped {
+  mask-image: linear-gradient(to bottom, var(--ink) calc(100% - var(--hy-u) * 24), transparent);
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-foot {
+  flex: none;
+  padding: 0 var(--fo-m);
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-foot .fo-readon {
+  margin-top: calc(var(--hy-u) * 3);
 }
 /* In a column: the picture a tall plate off the left edge, the first paragraph justified beside it. */
 [data-theme="hyperion"][data-paint="folio"] .fo-column-head {
   padding: calc(var(--hy-u) * 4) var(--fo-m) 0;
 }
 [data-theme="hyperion"][data-paint="folio"] .fo-split {
+  flex: none;
   display: grid;
   grid-template-columns: 36cqw minmax(0, 1fr);
   gap: calc(var(--hy-u) * 4);
@@ -752,6 +819,7 @@
 }
 /* Bled: the picture across the page's head, the title on a label of the paper over its lower edge. */
 [data-theme="hyperion"][data-paint="folio"] .fo-bleed-head {
+  flex: none;
   position: relative;
   height: calc(var(--page-h, 100svh) * 0.56);
 }
@@ -764,6 +832,7 @@
   transition: opacity 200ms ease-out;
 }
 [data-theme="hyperion"][data-paint="folio"] .fo-bleed-label {
+  flex: none;
   position: relative;
   z-index: 1;
   width: 88%;
@@ -967,4 +1036,110 @@
   line-height: 16px;
   text-transform: uppercase;
   color: var(--ink-soft);
+}
+
+/* ---------- a section's contents ---------- */
+
+[data-theme="hyperion"][data-paint="folio"] .fo-contents {
+  display: flex;
+  flex-direction: column;
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-contents-head {
+  flex: none;
+  padding: calc(var(--hy-u) * 3) var(--fo-m) calc(var(--hy-u) * 4);
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-contents .fo-bracket {
+  margin: calc(var(--hy-u) * 2) 0 0;
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-toc {
+  display: grid;
+  flex: 1 1 0;
+  min-height: 0;
+  margin: 0 0 calc(var(--hy-u) * 4);
+  padding: 0 var(--fo-m);
+  list-style: none;
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-toc-row {
+  min-height: 0;
+  overflow: hidden;
+  border-bottom: 1px solid var(--rule-soft);
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-toc-key {
+  display: grid;
+  grid-template-columns: calc(var(--hy-u) * 8) minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-content: center;
+  column-gap: calc(var(--hy-u) * 3);
+  height: 100%;
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-toc-no {
+  grid-row: 1 / 3;
+  align-self: center;
+  font-family: var(--fo-display);
+  font-size: 15px;
+  font-style: italic;
+  color: var(--fo-vermilion);
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-toc-title {
+  overflow: hidden;
+  font-family: var(--fo-display);
+  font-size: 19px;
+  line-height: 22px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--ink);
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-toc-src {
+  overflow: hidden;
+  margin-top: 2px;
+  font-family: var(--fo-label);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  line-height: 12px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+/* A short screen keeps the titles and lets their sources go. */
+@container (max-height: 700px) {
+  [data-theme="hyperion"][data-paint="folio"] .fo-toc-src {
+    display: none;
+  }
+}
+
+/* ---------- the slide's keys and the round menu's close key ---------- */
+
+/* No rim on the slide's keys; the one that takes it back reddens as the slide nears letting go (Marcos, 10 Dec). */
+[data-theme="hyperion"][data-paint="folio"] .hy-judge-key {
+  box-shadow: none;
+}
+[data-theme="hyperion"][data-paint="folio"] .hy-judge,
+[data-theme="hyperion"][data-paint="folio"] .hy-disliked {
+  --acc-ground: var(--fo-vermilion);
+  --acc-ink: var(--on-scrim);
+}
+[data-theme="hyperion"][data-paint="folio"] .hy-judge-liked {
+  background: var(--judge-ground);
+  color: var(--judge-ink);
+}
+/* Open, the round key is a grey disc with the X in white, no rim. */
+[data-theme="hyperion"][data-paint="folio"] .u-key-shut {
+  background: var(--ink-soft);
+}
+[data-theme="hyperion"][data-paint="folio"] .u-key-x {
+  color: var(--on-scrim);
+}
+/* Its x, the display serif's, as the folio number it replaces is set (Marcos, 10 Dec: "use a serif x"). */
+[data-theme="hyperion"][data-paint="folio"] .u-key-xs {
+  font-family: var(--fo-display);
+  font-size: 34px;
+  line-height: 1;
+  /* The glyph's x-height sits low in its line: lift it onto the disc's centre (core). */
+  translate: 0 -3px;
+}
+/* A piece's words open its post. */
+[data-theme="hyperion"][data-paint="folio"] .fo-tap {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
