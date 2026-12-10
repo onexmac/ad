@@ -43,14 +43,14 @@ Reported by Marcos, 10 Dec, on Vanity Fair's list of the year's books: "How come
 - Photoshoots: nine a day (five before), sixteen pages read a magazine (eight), 63 kept a week.
 - The drawing: SHT 03's magazines (M1, M4, M6) and shoots (P3, P6), the modules' lines, and the title block at UPDATR 4.2.5.
 - What not to do: never mark a site refused from Claude's sandbox. Test a refusal where s2 runs, on GitHub's runner.
-- Shipped with Updatr 4.2.4, in one push: Updatr 4.1.2 to 4.2.5 and s2 Engine 0.5.0 and 0.5.2. ([#@@PR@@](https://github.com/onexmac/ad/pull/@@PR@@))
+- Shipped with Updatr 4.2.4, in one push: Updatr 4.1.2 to 4.2.5 and s2 Engine 0.5.0 and 0.5.2. ([#505](https://github.com/onexmac/ad/pull/505))
 
 ## 0.5.0 · 2026-12-10 09:46
 
 **Claude:** Two new parts in the read-only copy. They look for faces, so they know where not to crop.
 
 - The copy under `_s2` takes `faces.mjs` (where each picture is held when its box crops it: by its faces, else a tall one from its top) and `faces.py` (finds the faces in the run's pictures on the runner, OpenCV's YuNet), with their lines in its map, and `magz.mjs`'s galleries (a magazine piece whose page is a gallery keeps its photos). The drawing doesn't show them yet.
-- Shipped with Updatr 4.2.0, in one push: Updatr 4.1.2 to 4.2.5 and s2 Engine 0.5.0 and 0.5.2. ([#@@PR@@](https://github.com/onexmac/ad/pull/@@PR@@))
+- Shipped with Updatr 4.2.0, in one push: Updatr 4.1.2 to 4.2.5 and s2 Engine 0.5.0 and 0.5.2. ([#505](https://github.com/onexmac/ad/pull/505))
 
 ## 0.4.9 · 2026-12-09 23:08
 

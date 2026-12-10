@@ -61,7 +61,7 @@ Asked by Marcos, 10 Dec: "Fade in the cover video. It cannot show until the load
 
 - The cover's clip (`CoverClip`, `components/updatr/looks/hyperion.tsx`) shows nothing until the loading screen has gone (`onLoaded`, `components/loading/gate.ts`) and the clip has started, then fades in over 1.1 s, 0.15 s after the screen. A clip still loading 2.5 s after the screen has gone fades in all the same, on its still. With reduced motion it is there at once.
 - The app's artifact now lifts its loading gate as the app does, so the clip shows there too.
-- Shipped in one push: Updatr 4.1.2 to 4.2.5 and s2 Engine 0.5.0 and 0.5.2. ([#@@PR@@](https://github.com/onexmac/ad/pull/@@PR@@))
+- Shipped in one push: Updatr 4.1.2 to 4.2.5 and s2 Engine 0.5.0 and 0.5.2. ([#505](https://github.com/onexmac/ad/pull/505))
 
 ## 4.2.4 · 2026-12-10 09:46
 
@@ -72,7 +72,7 @@ Asked by Marcos, 10 Dec: "We are missing stories about thinking, big think, vox 
 - The app holds a day's sixteen Featured (its ten and thinking's six) and nine shoots, five before (`MAX_FEATURED`, `MAX_SHOOTS` in `lib/updatr/issue.ts`).
 - s2's side is s2 Engine 0.5.2: The Atlantic, The New Yorker, Vox, Big Think, Noema and Works in Progress take six places a day of their own; books go first, three a day; nine shoots a day; thirteen titles that were wrongly off are back.
 - The runs from this push on use them; the morning's edition was made before it.
-- Shipped in one push: Updatr 4.1.2 to 4.2.5 and s2 Engine 0.5.0 and 0.5.2. ([#@@PR@@](https://github.com/onexmac/ad/pull/@@PR@@))
+- Shipped in one push: Updatr 4.1.2 to 4.2.5 and s2 Engine 0.5.0 and 0.5.2. ([#505](https://github.com/onexmac/ad/pull/505))
 
 ## 4.2.2 · 2026-12-10 09:46
 
@@ -85,7 +85,7 @@ Reported by Marcos in the lab before it shipped, on the drawn x: "Don't draw the
 - The cause: the x was drawn as a path, by 0.3.5's rule, which is for arrows (iOS turns arrow characters into colour emoji), not letters.
 - Now it is typed (`components/updatr/BottomBar.tsx`): Newsreader's roman at its display optical size (`opsz` 72, 38 px; `.u-key-xs` in `app/(updatr)/kit/updatr/looks/folio.css`), where one diagonal is heavy and the other a hairline. Its ink sits a hair above the disc's middle, where core sets it, with no lift of its own.
 - What not to do: never draw a letter. A letter is set in type; 0.3.5 is for arrows.
-- Shipped in one push: Updatr 4.1.2 to 4.2.5 and s2 Engine 0.5.0 and 0.5.2. ([#@@PR@@](https://github.com/onexmac/ad/pull/@@PR@@))
+- Shipped in one push: Updatr 4.1.2 to 4.2.5 and s2 Engine 0.5.0 and 0.5.2. ([#505](https://github.com/onexmac/ad/pull/505))
 
 ## 4.2.1 · 2026-12-10 09:46
 
@@ -94,7 +94,7 @@ Reported by Marcos in the lab before it shipped, on the drawn x: "Don't draw the
 Asked by Marcos, 10 Dec (handoff, 08): "I'm pretty sure the watched posters would have to be at least two pages at some point".
 
 - Next up holds four cards a page, two by two, so a card keeps its size; more run on to pages of their own, shared evenly (five are three and two), never one left alone (`CARDS` in `components/updatr/looks/hyperion.tsx`).
-- Shipped in one push: Updatr 4.1.2 to 4.2.5 and s2 Engine 0.5.0 and 0.5.2. ([#@@PR@@](https://github.com/onexmac/ad/pull/@@PR@@))
+- Shipped in one push: Updatr 4.1.2 to 4.2.5 and s2 Engine 0.5.0 and 0.5.2. ([#505](https://github.com/onexmac/ad/pull/505))
 
 ## 4.2.0 · 2026-12-10 09:46
 
@@ -110,7 +110,7 @@ Asked by Marcos, 10 Dec (handoff, 06): "on main it was ok to have jus tone pictu
 - A magazine piece whose page is a gallery (a roundup title with three or more photos of its own, or a page of pictures, six or more with at most 150 words each) keeps the page's photos in order, the plate's first, up to twelve, and opens them one under the other, the source link after them (`magz.gallery` in `data/updatr/s2.json`).
 - On W50: 63 of 131 pictures held by faces, 7 tall ones from the top; galleries: Anya Taylor-Joy's looks (9 photos), Cultured's 15 critics (12).
 - What not to do: never crop a picture at its middle blind. Hold it by its faces; with none, a tall one from its top.
-- Shipped in one push: Updatr 4.1.2 to 4.2.5 and s2 Engine 0.5.0 and 0.5.2. ([#@@PR@@](https://github.com/onexmac/ad/pull/@@PR@@))
+- Shipped in one push: Updatr 4.1.2 to 4.2.5 and s2 Engine 0.5.0 and 0.5.2. ([#505](https://github.com/onexmac/ad/pull/505))
 
 ## 4.1.7 · 2026-12-10 09:46
 
@@ -119,7 +119,7 @@ Asked by Marcos, 10 Dec (handoff, 06): "on main it was ok to have jus tone pictu
 Asked by Marcos, 10 Dec (handoff, 04): "Tapping test should create a medium flap out ripple effect so the user knows it was touched, before opening the article".
 
 - From the finger outward, the letters a ring reaches (104 px, a medium one) flap out, turning through letters of their own case and width to blank, and land again; the post opens once the ring is most of the way out (`components/updatr/ripple.ts`). The words are the page's own, cut into cells only while the ring passes and put back as the same text after.
-- Shipped in one push: Updatr 4.1.2 to 4.2.5 and s2 Engine 0.5.0 and 0.5.2. ([#@@PR@@](https://github.com/onexmac/ad/pull/@@PR@@))
+- Shipped in one push: Updatr 4.1.2 to 4.2.5 and s2 Engine 0.5.0 and 0.5.2. ([#505](https://github.com/onexmac/ad/pull/505))
 
 ## 4.1.5 · 2026-12-10 09:46
 
@@ -128,7 +128,7 @@ Asked by Marcos, 10 Dec (handoff, 04): "Tapping test should create a medium flap
 Asked by Marcos, 10 Dec (handoff, 03): "Shorts could be almost full screen."
 
 - A Shorts page is one row: the open Short takes the page's full height and all its width but the spines', near a Short's own 9:16 on a phone; the page's others stand beside it as spines, a sliver of their picture each. A tap on a spine moves the shares over on a spring.
-- Shipped in one push: Updatr 4.1.2 to 4.2.5 and s2 Engine 0.5.0 and 0.5.2. ([#@@PR@@](https://github.com/onexmac/ad/pull/@@PR@@))
+- Shipped in one push: Updatr 4.1.2 to 4.2.5 and s2 Engine 0.5.0 and 0.5.2. ([#505](https://github.com/onexmac/ad/pull/505))
 
 ## 4.1.3 · 2026-12-10 09:46
 
@@ -139,7 +139,7 @@ Reported by Marcos, 10 Dec (handoff, 02): "I was trying to write a comment, and 
 - The cause: the box waited above a guess of the keyboard (42% of the screen) that was short of the real one with its bar; Safari, seeing the field covered, panned the page up, the frame with it, and the box followed the pan off the screen. Tapped again, it sat on the keyboard's top.
 - Now the page is put back where it stands whenever Safari pans it, and the box keeps above the keyboard on its own: its top is the visible viewport's height, never with the pan added. Until it has seen this device's keyboard, the box waits above a share a touch over a phone's (47%), and then keeps the one it measured (`components/updatr/CommentBox.tsx`).
 - What not to do: never follow Safari's pan with what sits over the keyboard, and never guess the keyboard short.
-- Shipped in one push: Updatr 4.1.2 to 4.2.5 and s2 Engine 0.5.0 and 0.5.2. ([#@@PR@@](https://github.com/onexmac/ad/pull/@@PR@@))
+- Shipped in one push: Updatr 4.1.2 to 4.2.5 and s2 Engine 0.5.0 and 0.5.2. ([#505](https://github.com/onexmac/ad/pull/505))
 
 ## 4.1.2 · 2026-12-10 09:46
 
@@ -151,7 +151,7 @@ Reported by Marcos, 10 Dec (handoff, 01): "There's a bug when changing page the 
 - Every callback motion schedules now runs guarded (`lib/updatr/frame-guard.ts`): one that throws is reported and the loop runs on. A page's piece added while its page is away is reset, so it builds again when the page comes.
 - What threw on the iPhone is not found yet (there is no WebKit here); the lab's bench lists what the guard catches, so the next time it happens there, it names itself.
 - What not to do: never let a frame callback throw unguarded.
-- Shipped in one push: Updatr 4.1.2 to 4.2.5 and s2 Engine 0.5.0 and 0.5.2. ([#@@PR@@](https://github.com/onexmac/ad/pull/@@PR@@))
+- Shipped in one push: Updatr 4.1.2 to 4.2.5 and s2 Engine 0.5.0 and 0.5.2. ([#505](https://github.com/onexmac/ad/pull/505))
 
 ## 4.1.0 · 2026-12-09 23:08
 
