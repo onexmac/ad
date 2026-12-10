@@ -64,7 +64,7 @@ Reported by Marcos, 10 Dec: "Also hide the menu box line sooner. User press it b
 
 - The cause: the line stood over the page's right edge for two seconds after the scroll stopped, where the Shorts' columns are, and took the tap.
 - It goes back into the box 0.8 s after the scroll stops (`LINGER_MS`, `components/updatr/Abacus.tsx`).
-- Shipped in one push: Updatr 4.2.7 to 4.3.3. (PRNUM)
+- Shipped in one push: Updatr 4.2.7 to 4.3.3. ([#506](https://github.com/onexmac/ad/pull/506))
 
 ## 4.3.2 · 2026-12-10 10:58
 
@@ -74,7 +74,7 @@ Reported by Marcos, 10 Dec: "This is too thin. Hard to press, good idea but the 
 
 - The cause: a column was 7.5% of the page, 29 pt on a phone, under a finger's 44.
 - A column is 11.5% of the page, 44 pt (`SPINE`, `components/updatr/looks/hyperion.tsx`); the open short gives up the width.
-- Shipped in one push: Updatr 4.2.7 to 4.3.3. (PRNUM)
+- Shipped in one push: Updatr 4.2.7 to 4.3.3. ([#506](https://github.com/onexmac/ad/pull/506))
 
 ## 4.3.1 · 2026-12-10 10:58
 
@@ -87,7 +87,7 @@ Reported by Marcos in the lab before it shipped, when the whole build went with 
 - The cause: a page's pieces left with it as it went on up (rose and shrank into a fade), by how far it had gone. A page resting off its stop (4.2.7) had its first rows half gone, and stayed that way.
 - The exit is gone (`pump`, `settle` in `components/updatr/looks/kit.tsx`): a page that goes on up stays whole. The build stays: pieces come in as the page arrives, right to left down the page, growing out of a fade on a spring, and shrink back the same way as it slides away below.
 - What not to do: never tie a piece's look to how far its page has gone on past, and when asked to remove one motion, remove that one; the first try in the lab took out the whole build.
-- Shipped in one push: Updatr 4.2.7 to 4.3.3. (PRNUM)
+- Shipped in one push: Updatr 4.2.7 to 4.3.3. ([#506](https://github.com/onexmac/ad/pull/506))
 
 ## 4.2.9 · 2026-12-10 10:58
 
@@ -99,7 +99,7 @@ Reported by Marcos, 10 Dec: "The loading screen looks too dark now, why? Looks l
 - Both screens keep the same light ink, whatever the page's (`.u-loading, .u-updating` in `app/(updatr)/kit/updatr/globals.css`), and the loading screen is set in the app's type (`components/loading/apps.tsx`).
 - The app's artifact shows the app's own loading screen.
 - What not to do: a screen laid over the app never takes the page's ink.
-- Shipped in one push: Updatr 4.2.7 to 4.3.3. (PRNUM)
+- Shipped in one push: Updatr 4.2.7 to 4.3.3. ([#506](https://github.com/onexmac/ad/pull/506))
 
 ## 4.2.8 · 2026-12-10 10:58
 
@@ -108,7 +108,7 @@ Reported by Marcos, 10 Dec: "The loading screen looks too dark now, why? Looks l
 Asked by Marcos, 10 Dec: "also don't reduce them as much".
 
 - A piece grows in from 85% of its size and shrinks back to it, not 70% (`SMALL`, `components/updatr/looks/kit.tsx`).
-- Shipped in one push: Updatr 4.2.7 to 4.3.3. (PRNUM)
+- Shipped in one push: Updatr 4.2.7 to 4.3.3. ([#506](https://github.com/onexmac/ad/pull/506))
 
 ## 4.2.7 · 2026-12-10 10:58
 
@@ -119,7 +119,7 @@ Reported by Marcos, 10 Dec, on Next up, the TFD card small and faded at the top:
 - The cause: the page was at rest about 150 pt past its stop, so its first row had left, as pieces do when their page goes on up. iOS doesn't pull a page at rest back to its stop: once its snap is off for a moment (a jump, a pull, the menu's scrub) and the page settles between stops, it stays there. Not the frame loop of 4.1.2.
 - A guard (`guardSnap`, `components/updatr/Pages.tsx`): when the frame has been still for 0.24 s with no finger down, a page off its stop is carried to the nearest one on a spring; a snap left off for more than 1.2 s is turned back on. A page taller than the screen keeps its free scroll inside. The lab's bench lists every mend, so the cause can be found on the phone.
 - What not to do: never trust the snap to put back a page already at rest.
-- Shipped in one push: Updatr 4.2.7 to 4.3.3. (PRNUM)
+- Shipped in one push: Updatr 4.2.7 to 4.3.3. ([#506](https://github.com/onexmac/ad/pull/506))
 
 ## 4.2.5 · 2026-12-10 09:46
 
