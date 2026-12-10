@@ -22,6 +22,7 @@ import { Abacus, type AbacusDrive, type Section } from "./Abacus";
 import { Mark } from "./Mark";
 import { armed, cancelHold, commitUpdate, startHold } from "./Updating";
 import { callFresh, useFresh } from "@/lib/updatr/fresh";
+import { PAINT } from "@/lib/updatr/lab";
 
 export type Tab = { id: string; label: string; anchor: string };
 
@@ -45,6 +46,15 @@ const MIN_FILL = 0.16;
  * the square's corner across the gutter and the hairline (16 − 3 − 1 = 12).
  */
 const CORNER = harmonics(FRAME_R, INSET, 0);
+/**
+ * The folio paint's key is a circle (Marcos, 10 Dec: "if you change the icon
+ * to a circle, it should be a circle menu"): the page's number on it, as the
+ * rail's dot has it, and the reading as an arc of the vermilion round its rim
+ * instead of the ink square. It opens as the square does (the panel's 2xpop
+ * above it, the X spinning in on it); the red update key is a disc. A circle
+ * as round as its size asks nothing of the frame's corner (harmonics: 30 ≥ 16).
+ */
+const ROUND = PAINT === "folio";
 /** Histok's chrome spring. */
 const HOME_SPRING = { type: "spring" as const, stiffness: 280, damping: 30, mass: 1 };
 /** Scrolling this far with the bar open folds it back. */
@@ -328,6 +338,8 @@ export function BottomBar({
   }, [red, redMV]);
   const redShown = useTransform(() => redMV.get() * (1 - clamp01(open.get() * 2.5)));
   const folioOpacity = useTransform(() => clamp01(1 - open.get() / 0.35) * (1 - redMV.get()));
+  // Round: the reading as an arc of the rim, from the top, never quite nothing.
+  const readArc = useTransform(() => 0.02 + 0.98 * clamp01(scrollYProgress.get()));
   // The update key by the X comes in with the pop, turning in as the X spins in.
   const keyIn = useTransform(() => 0.6 + 0.4 * clamp01(grow.get()));
   const keyShown = useTransform(() => clamp01(grow.get() * 1.4));
@@ -638,8 +650,9 @@ export function BottomBar({
             right: `max(${INSET}px, calc((100% - ${COLUMN}px) / 2 + ${INSET}px))`,
             // Above the frame's end, or the home indicator where there is no frame.
             bottom: `calc(var(--frame-b, var(--sab)) + ${INSET}px)`,
-            borderBottomRightRadius: frame ? CORNER : 0,
-            borderBottomLeftRadius: frame ? leftCorner : 0,
+            borderRadius: ROUND && index ? "50%" : undefined,
+            borderBottomRightRadius: ROUND && index ? "50%" : frame ? CORNER : 0,
+            borderBottomLeftRadius: ROUND && index ? "50%" : frame ? leftCorner : 0,
             width,
             height,
             boxShadow: shadow,
@@ -768,12 +781,18 @@ export function BottomBar({
 
           {/* Hairline frame: where the square ends. */}
           <span aria-hidden className="pointer-events-none absolute inset-0 border border-ink" style={{ borderRadius: "inherit" }} />
-          {/* The ink: reading progress, then the bar itself. */}
-          <motion.span
-            aria-hidden
-            className="pointer-events-none absolute bg-ink"
-            style={{ right: gutter, bottom: gutter, width: inkW, height: inkH, borderBottomRightRadius: frame ? inkCorner : 0, borderBottomLeftRadius: frame ? inkLeft : 0 }}
-          />
+          {/* The ink: reading progress, then the bar itself (round: an arc round the rim). */}
+          {ROUND && index ? (
+            <motion.svg aria-hidden viewBox={`0 0 ${SQUARE} ${SQUARE}`} className="u-key-arc pointer-events-none absolute inset-0 h-full w-full" style={{ opacity: folioOpacity }}>
+              <motion.circle cx={SQUARE / 2} cy={SQUARE / 2} r={SQUARE / 2 - GUTTER - 1} style={{ pathLength: readArc }} />
+            </motion.svg>
+          ) : (
+            <motion.span
+              aria-hidden
+              className="pointer-events-none absolute bg-ink"
+              style={{ right: gutter, bottom: gutter, width: inkW, height: inkH, borderBottomRightRadius: frame ? inkCorner : 0, borderBottomLeftRadius: frame ? inkLeft : 0 }}
+            />
+          )}
           {/* A newer Updatr out: the app's red square with its arrow, over the reading's ink. */}
           {index ? (
             <motion.span aria-hidden className="u-box-red pointer-events-none absolute inset-0" style={{ opacity: redShown, borderRadius: "inherit" }}>
@@ -797,7 +816,11 @@ export function BottomBar({
               WebkitTapHighlightColor: "transparent",
             }}
           >
-            <span className="mono absolute left-[7px] top-[6px] text-[10px] leading-none text-paper">{folio}</span>
+            {ROUND && index ? (
+              <span className="u-key-folio absolute inset-0 grid place-items-center leading-none text-paper">{folio}</span>
+            ) : (
+              <span className="mono absolute left-[7px] top-[6px] text-[10px] leading-none text-paper">{folio}</span>
+            )}
           </motion.button>
 
           {/* With an index, the open square is the close key: its X spins in as the panel pops (the bar's key, without the bar). */}

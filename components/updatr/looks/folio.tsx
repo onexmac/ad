@@ -1,17 +1,19 @@
 "use client";
 
-import { useLayoutEffect, useRef, type ReactNode } from "react";
-import { motion, useInView, useReducedMotion } from "motion/react";
+import { useLayoutEffect, useRef, type ReactNode, type RefObject } from "react";
+import { motion, useInView, useReducedMotion, useTransform } from "motion/react";
 import { springs } from "@/lib/histok/springs";
 import { haptic } from "@/lib/histok/haptic";
 import type { Item } from "@/data/updatr/types";
 import { pad, spell } from "@/lib/updatr/format";
 import { PREVIEW } from "@/lib/updatr/lab";
 import { useStay } from "@/lib/updatr/telemetry";
+import { blockOf, isRoundup } from "@/lib/updatr/prose";
 import { Arrow } from "../Arrow";
 import { useFrame } from "../Frame";
+import { Disliked, FlapWords, JudgeKeys, useGroundOut, useJudge, type Judge } from "../Judge";
 import { Pic, Piece, type Ctx, type Spec } from "./kit";
-import { CLAMP, CoverClip, CoverFade, HoldMark, Kick, PaperPlayer, PlayKey, Rail, TrailersPage, hyperionPages, useOpen, useRolls, whatOf, whenOf } from "./hyperion";
+import { CLAMP, CoverClip, CoverFade, HoldMark, Kick, PaperPlayer, PlatesPage, PlayKey, Rail, TrailersPage, hyperionPages, useOpen, useRolls, whatOf, whenOf } from "./hyperion";
 
 /*
  * eva02 · folio: hyperion's pages laid out as a contemporary literary
@@ -21,33 +23,48 @@ import { CLAMP, CoverClip, CoverFade, HoldMark, Kick, PaperPlayer, PlayKey, Rail
  * paint is folio.css; this file is the layout, on hyperion's own pieces, so
  * every motion is theirs: the rail's roll, the flaps, the page building piece
  * by piece, the pictures flying into their posts and lifting on a hold, the
- * players rolling in place.
+ * players rolling in place, and the slide that judges a post where it stands.
  *
  * - One thing leads each page, and most pages are mostly paper. Some pages
  *   are one picture or one video; some carry a whole piece, words and all;
  *   a few are compact, a numbered list between rules, so the roomy ones read
  *   as roomy (Marcos: "keep it fresh and breathable most of the time (frank
  *   lloyd principle in reverse)").
+ * - Kinds take turns, never a run of one (Marcos, 10 Dec: "Too many galleries
+ *   at once ... one page could have just one trailer and a summary, then
+ *   more trailers. Then gallery, then an article. More editorial feeling").
+ * - A long piece is a section of its own: a spread, then all of it to read
+ *   (Marcos, 10 Dec: "Don't be afraid to be more longform").
  * - All of it runs down: nothing on main scrolls or peeks sideways (Marcos,
- *   10 Dec: "Never horizontal breaks"). What a reference set side by side
- *   (staggered columns, a column peeking in) is set one under the other.
- * - Pictures on main are analog (lib/updatr/lab.ts, PICTURE; the grain is
- *   folio.css); in their posts they are their own again.
- *
- * What this file sets: the cover (Rust's: the name up the left edge, the
- * clip as a plate bleeding off the right, the app's mark as a dot on its
- * corner); Featured as an opener and then its pieces as pages, in a turn of
- * a whole piece, a single plate, and a compact list; and the first trailer of
- * each playlist on a page of its own. Every other page is hyperion's, in the
- * paint.
+ *   10 Dec: "Never horizontal breaks").
+ * - Pictures on main are analog (lib/updatr/lab.ts, PICTURE; loud ones
+ *   quieter still, lib/updatr/tone.ts; the grain is folio.css); in their
+ *   posts they are their own again.
  */
 
 /* ---------- small parts ---------- */
 
 /** Is this block on screen (by a share of it). */
-function useHere(ref: React.RefObject<HTMLElement | null>, amount = 0.5) {
+function useHere(ref: RefObject<HTMLElement | null>, amount = 0.5) {
   return useInView(ref, { root: useFrame(), amount });
 }
+
+/**
+ * The slide that judges a piece where it stands (Judge.tsx; Marcos, 10 Dec:
+ * "slide fade out imagery, flap out the text"): slid left, its picture slides
+ * with the finger and fades, its words flap out and what else it says fades
+ * with them; the two keys come in where the picture was. `box` is where the
+ * keys stand (the picture's place); the page takes the finger (`judge.bind`).
+ */
+function useSlide(item: Item, box: RefObject<HTMLElement | null>) {
+  const judge = useJudge(item, box);
+  const x = useTransform(judge.out, (v) => -56 * v);
+  const opacity = useTransform(judge.out, (v) => 1 - Math.min(1, Math.max(0, (v - 0.04) / 0.76)));
+  const words = useGroundOut(judge.out);
+  return { judge, picture: { x, opacity }, words };
+}
+/** What a page that takes the slide needs on its own element. */
+const slidable = { touchAction: "pan-y pinch-zoom" } as const;
 
 /**
  * A word set upright, reading up the page as a spine does, as thick as its
@@ -126,11 +143,44 @@ function Wide({ text, className = "" }: { text: string; className?: string }) {
   );
 }
 
-/** A plate: a picture in its box, which opens its post (Pic flies it there, and lifts it on a hold). */
-function Plate({ ctx, item, k, className = "", still = false }: { ctx: Ctx; item: Item; k: string; className?: string; still?: boolean }) {
+/**
+ * A plate that takes the slide: the keys stand in its place, under the
+ * picture; the picture (its play key and a dislike's red cover with it)
+ * slides and fades over them. A tap opens its post (Pic flies it there, and
+ * lifts it on a hold).
+ */
+function SlidePlate({
+  ctx,
+  item,
+  k,
+  judge,
+  picture,
+  box,
+  still = false,
+  keyed = true,
+  children,
+}: {
+  ctx: Ctx;
+  item: Item;
+  k: string;
+  judge: Judge;
+  picture: ReturnType<typeof useSlide>["picture"];
+  box: RefObject<HTMLDivElement | null>;
+  still?: boolean;
+  /** Its video's key on it. */
+  keyed?: boolean;
+  /** What rolls on it (a player). */
+  children?: ReactNode;
+}) {
   return (
-    <div className={`fo-plate ${className}`}>
-      <Pic ctx={ctx} item={item} k={k} still={still} />
+    <div ref={box} className="absolute inset-0">
+      <JudgeKeys judge={judge} />
+      <motion.div className="fo-plate absolute inset-0" style={picture}>
+        <Pic ctx={ctx} item={item} k={k} still={still} />
+        {children}
+        <Disliked on={judge.verdict === "dislike"} />
+        {keyed && item.video ? <PlayKey ctx={ctx} item={item} k={k} className="fo-plate-key" /> : null}
+      </motion.div>
     </div>
   );
 }
@@ -154,11 +204,11 @@ function Opens({ ctx, item, k, className = "", children }: { ctx: Ctx; item: Ite
 }
 
 /** The line that ends a piece on main: where to read the rest. */
-function ReadOn({ ctx, item, k }: { ctx: Ctx; item: Item; k: string }) {
+function ReadOn({ ctx, item, k, label = "Read the piece" }: { ctx: Ctx; item: Item; k: string; label?: string }) {
   return (
     <Piece className="fo-readon">
       <Opens ctx={ctx} item={item} k={k} className="fo-readon-key">
-        <span>Read the piece</span>
+        <span>{label}</span>
         <Arrow dir="downRight" />
       </Opens>
     </Piece>
@@ -169,6 +219,12 @@ function ReadOn({ ctx, item, k }: { ctx: Ctx; item: Item; k: string }) {
 const textOf = (item: Item) => (item.body.length ? item.body : item.dek ? [item.dek] : []);
 /** How much it has to say. */
 const wordsOf = (item: Item) => item.body.join(" ").length;
+/** Long enough to be a section of its own: a spread, then all of it to read. */
+const LONG = 2400;
+/** A section of its own: long, or a roundup of other pieces. */
+const sectionOf = (item: Item) => wordsOf(item) >= LONG || isRoundup(item.body);
+/** Minutes to read it, at 230 words a minute. */
+const minutesOf = (item: Item) => Math.max(1, Math.round(item.body.join(" ").split(/\s+/).length / 230));
 
 /* ---------- the cover ---------- */
 
@@ -177,11 +233,10 @@ const SPINE = 0.28;
 
 /**
  * The cover, after Rust's (Marcos, 10 Dec: "Updatr could be display vertical
- * like the rust cover"): the name up the left edge, as tall as the page lets
- * it be; the clip (or the cover story's picture) a plate off the right edge;
- * the app's mark a dot of the vermilion on the plate's corner (held, it runs
- * the update, as it did); the week in a line of italic over the plate, and
- * the story under it. A tap on the clip or the story opens it.
+ * like the rust cover"): the name up the left edge; the clip (or the cover
+ * story's picture) a plate off the right edge; the app's mark a dot of the
+ * vermilion on the plate's corner (held, it runs the update, as it did); the
+ * week in a line of italic over the plate, and the story under it.
  */
 function Cover({ ctx, folio }: { ctx: Ctx; folio: string }) {
   const c = ctx.issue.cover;
@@ -281,47 +336,52 @@ function Opener({ folio, label, note, names, right }: { folio: string; label: st
 
 /**
  * A whole piece on its page (Marcos, 10 Dec: "remember you can have full
- * articles on a page in main feed"): its magazine, its title, its standfirst
+ * articles on a page in main feed"): what it is, its title, its standfirst
  * and all its paragraphs, with its picture. Two layouts, in turn:
  * - `column`: the picture a tall plate off the left edge, the first paragraph
  *   justified beside it, the rest across the measure under them;
  * - `bleed`: the picture across the page's head, the title on a label of the
- *   paper over its lower edge, the paragraphs under it, the magazine's name
- *   up the margin beside them.
+ *   paper over its lower edge, the paragraphs under it, its source's name up
+ *   the margin beside them.
  * It runs as long as it needs (a tall page: it stops a screen at a time).
  */
-function Article({ ctx, item, folio, n, of, layout }: { ctx: Ctx; item: Item; folio: string; n: number; of: number; layout: "column" | "bleed" }) {
+function Article({ ctx, item, folio, label, right, layout }: { ctx: Ctx; item: Item; folio: string; label: string; right: string; layout: "column" | "bleed" }) {
+  const page = useRef<HTMLDivElement>(null);
   const box = useRef<HTMLDivElement>(null);
   const k = `f-art-${item.id}`;
-  const here = useHere(box, 0.25);
+  const here = useHere(page, 0.25);
   useStay(item, here && !ctx.away(k));
+  const { judge, picture, words } = useSlide(item, box);
   const [first, ...rest] = textOf(item);
-  const right = `${pad(n)} / ${pad(of)}`;
-  const kick = <Kick what={whatOf(ctx, item)} when={whenOf(item)} className="text-ink-soft" />;
+  const kick = <Kick what={whatOf(ctx, item)} when={whenOf(item)} out={judge.out} className="text-ink-soft" />;
+  const title = (
+    <Opens ctx={ctx} item={item} k={k}>
+      <h2 className="fo-title fo-t7">
+        <FlapWords text={item.title} out={judge.out} />
+      </h2>
+    </Opens>
+  );
+  const plate = <SlidePlate ctx={ctx} item={item} k={k} judge={judge} picture={picture} box={box} />;
   if (layout === "bleed")
     return (
-      <div ref={box} lang="en" className="fo-page fo-article fo-bleed">
+      <div ref={page} lang="en" className="fo-page fo-article fo-bleed" style={slidable} {...judge.bind}>
         <div className="fo-bleed-head">
           <Piece className="absolute inset-0 overflow-hidden">
-            <Plate ctx={ctx} item={item} k={k} />
+            {plate}
             {/* The rail is set on the picture: a shade at its head, part of the picture's piece, so the rail reads on any picture. */}
-            <span className="fo-shade" style={{ opacity: ctx.away(k) ? 0 : 1 }} />
+            <motion.span className="fo-shade" style={{ opacity: ctx.away(k) ? 0 : words }} />
           </Piece>
-          <div className="hy-head hy-head-on">
-            <Rail n={folio} label="Featured" right={right} on />
-          </div>
+          <motion.div className="hy-head hy-head-on" style={{ opacity: picture.opacity }}>
+            <Rail n={folio} label={label} right={right} on />
+          </motion.div>
         </div>
         <div className="fo-bleed-label">
           <Piece>{kick}</Piece>
-          <Piece className="mt-3">
-            <Opens ctx={ctx} item={item} k={k}>
-              <h2 className="fo-title fo-t7">{item.title}</h2>
-            </Opens>
-          </Piece>
+          <Piece className="mt-3">{title}</Piece>
         </div>
-        <div className="fo-bleed-body">
+        <motion.div className="fo-bleed-body" style={{ opacity: words }}>
           <Piece className="fo-margin-word">
-            <span className="fo-vlabel">{item.source}</span>
+            <span className="fo-vlabel">{item.source ?? whatOf(ctx, item)}</span>
           </Piece>
           {item.dek && item.body.length ? (
             <Piece>
@@ -339,48 +399,140 @@ function Article({ ctx, item, folio, n, of, layout }: { ctx: Ctx; item: Item; fo
             </Piece>
           ))}
           <ReadOn ctx={ctx} item={item} k={k} />
-        </div>
+        </motion.div>
       </div>
     );
   return (
-    <div ref={box} lang="en" className="fo-page fo-article fo-column">
+    <div ref={page} lang="en" className="fo-page fo-article fo-column" style={slidable} {...judge.bind}>
       <div className="hy-head">
-        <Rail n={folio} label="Featured" right={right} />
+        <Rail n={folio} label={label} right={right} />
       </div>
       <div className="fo-column-head">
         <Piece>{kick}</Piece>
-        <Piece className="mt-3">
-          <Opens ctx={ctx} item={item} k={k}>
-            <h2 className="fo-title fo-t7">{item.title}</h2>
-          </Opens>
-        </Piece>
+        <Piece className="mt-3">{title}</Piece>
         {item.dek && item.body.length ? (
           <Piece className="mt-4">
-            <p className="fo-dek">{item.dek}</p>
+            <motion.p className="fo-dek" style={{ opacity: words }}>
+              {item.dek}
+            </motion.p>
           </Piece>
         ) : null}
       </div>
       <div className="fo-split">
-        <Piece className="fo-split-plate">
-          <Plate ctx={ctx} item={item} k={k} className="h-full" />
-        </Piece>
+        <Piece className="fo-split-plate">{plate}</Piece>
         {first ? (
           <Piece className="fo-split-col">
-            <p className="fo-text fo-just fo-drop">{first}</p>
+            <motion.p className="fo-text fo-just fo-drop" style={{ opacity: words }}>
+              {first}
+            </motion.p>
           </Piece>
         ) : null}
       </div>
-      {rest.length ? (
-        <div className="fo-column-rest">
-          {rest.map((p, i) => (
-            <Piece key={i}>
-              <p className="fo-text">{p}</p>
-            </Piece>
-          ))}
-        </div>
-      ) : null}
-      <div className="fo-column-rest">
+      <motion.div className="fo-column-rest" style={{ opacity: words }}>
+        {rest.map((p, i) => (
+          <Piece key={i}>
+            <p className="fo-text">{p}</p>
+          </Piece>
+        ))}
         <ReadOn ctx={ctx} item={item} k={k} />
+      </motion.div>
+    </div>
+  );
+}
+
+/**
+ * A long piece as a section of its own (Marcos, 10 Dec: "this type of
+ * articles ... should expand into a section. Don't be afraid to be more
+ * longform"): first its spread, one screen, the picture across the page, the
+ * title large under it, the standfirst, who wrote it and how long it reads;
+ * then the piece itself, all of it, on the page under it.
+ */
+function Spread({ ctx, item, folio, label, right }: { ctx: Ctx; item: Item; folio: string; label: string; right: string }) {
+  const page = useRef<HTMLDivElement>(null);
+  const box = useRef<HTMLDivElement>(null);
+  const k = `f-spread-${item.id}`;
+  const here = useHere(page);
+  useStay(item, here && !ctx.away(k));
+  const { judge, picture, words } = useSlide(item, box);
+  return (
+    <div ref={page} className="fo-page fo-spread" style={slidable} {...judge.bind}>
+      <div className="fo-spread-plate">
+        <Piece className="absolute inset-0 overflow-hidden">
+          <SlidePlate ctx={ctx} item={item} k={k} judge={judge} picture={picture} box={box} />
+          <motion.span className="fo-shade" style={{ opacity: ctx.away(k) ? 0 : words }} />
+        </Piece>
+        {/* Set on the picture, the rail leaves with it. */}
+        <motion.div className="hy-head hy-head-on" style={{ opacity: picture.opacity }}>
+          <Rail n={folio} label={label} right={right} on />
+        </motion.div>
+      </div>
+      <div className="fo-spread-words">
+        <Piece>
+          <Kick what={whatOf(ctx, item)} when={isRoundup(item.body) ? `${spell(item.body.filter((p) => p.startsWith("## ")).length)} pieces` : `${minutesOf(item)} min read`} out={judge.out} className="text-ink-soft" />
+        </Piece>
+        <Piece className="mt-3">
+          <Opens ctx={ctx} item={item} k={k}>
+            <h2 className={`fo-title fo-t8 ${CLAMP[4]}`}>
+              <FlapWords text={item.title} out={judge.out} />
+            </h2>
+          </Opens>
+        </Piece>
+        {item.dek ? (
+          <Piece className="mt-4">
+            <motion.p className={`fo-dek ${CLAMP[3]}`} style={{ opacity: words }}>
+              {item.dek}
+            </motion.p>
+          </Piece>
+        ) : null}
+      </div>
+    </div>
+  );
+}
+
+/** The piece itself, after its spread: every paragraph, its subheads and a pull quote, on one long page. */
+function Reading({ ctx, item, folio, label, right }: { ctx: Ctx; item: Item; folio: string; label: string; right: string }) {
+  const page = useRef<HTMLDivElement>(null);
+  const k = `f-read-${item.id}`;
+  const here = useHere(page, 0.2);
+  useStay(item, here);
+  const blocks = item.body.map(blockOf);
+  const roundup = isRoundup(item.body);
+  const heads = blocks.map((b, i) => (b.t === "h" ? blocks.slice(0, i + 1).filter((x) => x.t === "h").length : 0));
+  // One sentence pulled out, about two fifths of the way in, unless the piece quotes something itself or is a roundup.
+  const pull = roundup || blocks.some((b) => b.t === "q") ? -1 : Math.floor(blocks.length * 0.4);
+  const pulled = pull > 0 ? (blocks[pull].text.match(/[^.!?]+[.!?]/)?.[0] ?? "").trim() : "";
+  // A drop capital opens the piece, not a roundup's first entry.
+  const firstText = roundup ? -1 : blocks.findIndex((b) => b.t === "p");
+  return (
+    <div ref={page} lang="en" className="fo-page fo-article fo-reading">
+      <div className="hy-head">
+        <Rail n={folio} label={label} right={right} />
+      </div>
+      <div className={`fo-reading-body ${roundup ? "fo-roundup" : ""}`}>
+        <Piece className="fo-margin-word">
+          <span className="fo-vlabel">{item.source ?? whatOf(ctx, item)}</span>
+        </Piece>
+        {blocks.map((b, i) => {
+          const drop = i === firstText;
+          return (
+            <Piece key={i}>
+              {i === pull && pulled.length > 40 && pulled.length < 220 ? <blockquote className="fo-pull">{pulled}</blockquote> : null}
+              {b.t === "h" ? (
+                <h3 className={`fo-subhead ${roundup ? "fo-subhead-n" : ""}`}>
+                  {roundup ? <span className="fo-numeral fo-numeral-s">{pad(heads[i])}</span> : null}
+                  <span>{b.text}</span>
+                </h3>
+              ) : b.t === "q" ? (
+                <blockquote className="fo-pull">{b.text}</blockquote>
+              ) : b.t === "b" ? (
+                <p className="fo-byline">{b.text}</p>
+              ) : (
+                <p className={`fo-text ${drop ? "fo-drop" : ""}`}>{b.text}</p>
+              )}
+            </Piece>
+          );
+        })}
+        <ReadOn ctx={ctx} item={item} k={k} label={`At ${item.source ?? "its source"}`} />
       </div>
     </div>
   );
@@ -388,42 +540,52 @@ function Article({ ctx, item, folio, n, of, layout }: { ctx: Ctx; item: Item; fo
 
 /**
  * One piece, its picture leading (after the Fashion and Thank You posters):
- * a plate off the right edge, the magazine's name up the margin beside it,
- * and under it the piece's place in the run as a large figure in brackets,
- * its title and its standfirst. One screen.
+ * a plate off the right edge, its source's name up the margin beside it,
+ * and under it its place in the run as a large figure in brackets, its title
+ * and its standfirst. One screen.
  */
-function Single({ ctx, item, folio, n, of }: { ctx: Ctx; item: Item; folio: string; n: number; of: number }) {
+function Single({ ctx, item, folio, label, right, n }: { ctx: Ctx; item: Item; folio: string; label: string; right: string; n: number }) {
+  const page = useRef<HTMLDivElement>(null);
   const box = useRef<HTMLDivElement>(null);
   const k = `f-one-${item.id}`;
-  const here = useHere(box);
+  const here = useHere(page);
   useStay(item, here && !ctx.away(k));
+  const { judge, picture, words } = useSlide(item, box);
   return (
-    <div ref={box} className="fo-page fo-single">
+    <div ref={page} className="fo-page fo-single" style={slidable} {...judge.bind}>
       <div className="hy-head">
-        <Rail n={folio} label="Featured" right={`${pad(n)} / ${pad(of)}`} />
+        <Rail n={folio} label={label} right={right} />
       </div>
       <Piece className="fo-single-word">
-        <span className="fo-vlabel">{item.source}</span>
+        <motion.span className="fo-vlabel block" style={{ opacity: words }}>
+          {item.source ?? whatOf(ctx, item)}
+        </motion.span>
       </Piece>
       <Piece className="fo-single-plate">
-        <Plate ctx={ctx} item={item} k={k} className="h-full" />
+        <SlidePlate ctx={ctx} item={item} k={k} judge={judge} picture={picture} box={box} />
       </Piece>
       <div className="fo-single-words">
         <Piece className="fo-single-no">
-          <span className="fo-figure">({pad(n)})</span>
+          <motion.span className="fo-figure" style={{ opacity: words }}>
+            ({pad(n)})
+          </motion.span>
         </Piece>
         <div className="min-w-0">
           <Piece>
-            <Kick what={whatOf(ctx, item)} when={whenOf(item)} className="text-ink-soft" />
+            <Kick what={whatOf(ctx, item)} when={whenOf(item)} out={judge.out} className="text-ink-soft" />
           </Piece>
           <Piece className="mt-2">
             <Opens ctx={ctx} item={item} k={k}>
-              <h2 className={`fo-title fo-t6 ${CLAMP[3]}`}>{item.title}</h2>
+              <h2 className={`fo-title fo-t6 ${CLAMP[3]}`}>
+                <FlapWords text={item.title} out={judge.out} />
+              </h2>
             </Opens>
           </Piece>
           {item.dek ? (
             <Piece className="mt-2">
-              <p className={`fo-dek fo-dek-s ${CLAMP[2]}`}>{item.dek}</p>
+              <motion.p className={`fo-dek fo-dek-s ${CLAMP[2]}`} style={{ opacity: words }}>
+                {item.dek}
+              </motion.p>
             </Piece>
           ) : null}
         </div>
@@ -432,38 +594,58 @@ function Single({ ctx, item, folio, n, of }: { ctx: Ctx; item: Item; folio: stri
   );
 }
 
+/** A row of the compact page: it takes the slide on its own. */
+function Row({ ctx, item, n }: { ctx: Ctx; item: Item; n: number }) {
+  const row = useRef<HTMLDivElement>(null);
+  const k = `f-row-${item.id}`;
+  const judge = useJudge(item, row);
+  const words = useGroundOut(judge.out);
+  const x = useTransform(judge.out, (v) => -40 * v);
+  const opacity = useTransform(judge.out, (v) => 1 - Math.min(1, Math.max(0, (v - 0.04) / 0.76)));
+  return (
+    <div ref={row} className="fo-row" style={slidable} {...judge.bind}>
+      <JudgeKeys judge={judge} />
+      <Piece className="fo-row-no">
+        <motion.span className="fo-numeral fo-numeral-s" style={{ opacity: words }}>
+          {pad(n)}
+        </motion.span>
+      </Piece>
+      <Piece className="min-w-0">
+        <Opens ctx={ctx} item={item} k={k}>
+          <span className="hy-kick block truncate text-ink-soft">
+            <FlapWords text={item.source ?? whatOf(ctx, item)} out={judge.out} />
+          </span>
+          <span className={`fo-title fo-t5 mt-2 ${CLAMP[3]}`}>
+            <FlapWords text={item.title} out={judge.out} />
+          </span>
+        </Opens>
+      </Piece>
+      <Piece className="fo-row-plate">
+        <motion.div className="fo-plate absolute inset-0" style={{ x, opacity }}>
+          <Pic ctx={ctx} item={item} k={k} />
+          <Disliked on={judge.verdict === "dislike"} />
+        </motion.div>
+      </Piece>
+    </div>
+  );
+}
+
 /**
  * The compact page (the grids' index): a few pieces as a numbered list
- * between rules, each its figure, its magazine, its title and a small plate.
+ * between rules, each its figure, its source, its title and a small plate.
  * The page that is close, so the others read as open.
  */
-function List({ ctx, items, folio, from, of }: { ctx: Ctx; items: Item[]; folio: string; from: number; of: number }) {
+function List({ ctx, items, folio, label, right, from }: { ctx: Ctx; items: Item[]; folio: string; label: string; right: string; from: number }) {
   return (
     <div className="fo-page fo-list">
       <div className="hy-head">
-        <Rail n={folio} label="Featured" right={`${pad(from)}–${pad(from + items.length - 1)} / ${pad(of)}`} />
+        <Rail n={folio} label={label} right={right} />
       </div>
       <Piece draw className="fo-rule" />
       <div className="fo-rows" style={{ gridTemplateRows: `repeat(${items.length}, minmax(0, 1fr))` }}>
-        {items.map((item, i) => {
-          const k = `f-row-${item.id}`;
-          return (
-            <div key={item.id} className="fo-row">
-              <Piece className="fo-row-no">
-                <span className="fo-numeral fo-numeral-s">{pad(from + i)}</span>
-              </Piece>
-              <Piece className="min-w-0">
-                <Opens ctx={ctx} item={item} k={k}>
-                  <span className="hy-kick block truncate text-ink-soft">{item.source}</span>
-                  <span className={`fo-title fo-t5 mt-2 ${CLAMP[3]}`}>{item.title}</span>
-                </Opens>
-              </Piece>
-              <Piece className="fo-row-plate">
-                <Plate ctx={ctx} item={item} k={k} className="h-full" />
-              </Piece>
-            </div>
-          );
-        })}
+        {items.map((item, i) => (
+          <Row key={item.id} ctx={ctx} item={item} n={from + i} />
+        ))}
       </div>
       <Piece draw className="fo-rule" />
     </div>
@@ -473,42 +655,58 @@ function List({ ctx, items, folio, from, of }: { ctx: Ctx; items: Item[]; folio:
 /* ---------- one video ---------- */
 
 /**
- * One video on its page (Marcos, 10 Dec: "Sometimes it's just one video
- * preview per page"): a playlist's first trailer, its still a plate across
- * the page, rolling in place while the page is on screen, as a paper's does;
- * its key opens it playing. Under it, whose it is and its title.
+ * One video on its page, and what it is about (Marcos, 10 Dec: "one page
+ * could have a just one Trailer and a summary, the more trailers"): a
+ * playlist's first, its still a plate across the page, rolling in place while
+ * the page is on screen, as a paper's does; its key opens it playing. Under
+ * it whose it is, its title and its summary.
  */
 function Reel({ ctx, item, folio, label, right, boot }: { ctx: Ctx; item: Item; folio: string; label: string; right: string; boot: boolean }) {
   const { page, root, here } = useOpen();
   const { rollOf } = useRolls([item], page, root, here, boot);
   const calm = useReducedMotion();
+  const box = useRef<HTMLDivElement>(null);
   const k = `f-reel-${item.id}`;
   const away = ctx.away(k);
   const roll = rollOf(0);
   const mode = roll && !calm && !PREVIEW && item.video ? (away ? "prime" : roll) : null;
   const clock = useRef({ played: 0, duration: 0 });
   useStay(item, here && !away, (s) => Math.max(clock.current.duration > 0 ? clock.current.played / clock.current.duration : 0, s / 30));
+  const { judge, picture, words } = useSlide(item, box);
+  const summary = [item.dek, ...item.body].filter(Boolean).join(" ");
   return (
-    <div ref={page} className="fo-page fo-reel">
+    <div ref={page} className="fo-page fo-reel" style={slidable} {...judge.bind}>
       <div className="hy-head">
         <Rail n={folio} label={label} right={right} />
       </div>
       <Piece className="fo-reel-plate">
-        <div className="hy-still absolute inset-0 overflow-hidden">
-          <Pic ctx={ctx} item={item} k={k} still />
+        <SlidePlate ctx={ctx} item={item} k={k} judge={judge} picture={picture} box={box} still keyed={false}>
           {mode && item.video ? <PaperPlayer key={item.video.id} video={item.video} play={mode === "play"} clock={clock} /> : null}
-        </div>
-        {item.video ? <PlayKey ctx={ctx} item={item} k={k} className="fo-reel-key" /> : null}
+        </SlidePlate>
+        {item.video ? (
+          <motion.div style={{ opacity: words }}>
+            <PlayKey ctx={ctx} item={item} k={k} className="fo-reel-key" />
+          </motion.div>
+        ) : null}
       </Piece>
       <div className="fo-reel-words">
         <Piece>
-          <Kick what={item.video?.by ?? whatOf(ctx, item)} when={whenOf(item)} className="text-ink-soft" />
+          <Kick what={item.video?.by ?? whatOf(ctx, item)} when={whenOf(item)} out={judge.out} className="text-ink-soft" />
         </Piece>
         <Piece className="mt-2">
           <Opens ctx={ctx} item={item} k={k}>
-            <h2 className={`fo-title fo-t6 ${CLAMP[3]}`}>{item.title}</h2>
+            <h2 className={`fo-title fo-t6 ${CLAMP[3]}`}>
+              <FlapWords text={item.title} out={judge.out} />
+            </h2>
           </Opens>
         </Piece>
+        {summary ? (
+          <Piece className="mt-3">
+            <motion.p className={`fo-dek fo-dek-s ${CLAMP[4]}`} style={{ opacity: words }}>
+              {summary}
+            </motion.p>
+          </Piece>
+        ) : null}
       </div>
     </div>
   );
@@ -516,10 +714,24 @@ function Reel({ ctx, item, folio, label, right, boot }: { ctx: Ctx; item: Item; 
 
 /* ---------- the pages ---------- */
 
+const pager = (i: number, of: number) => `${pad(i)} / ${pad(of)}`;
+
+/** A whole piece: a section of its own when it is long (a spread, then all of it), else one page in one of two layouts. */
+function wholePiece(ctx: Ctx, item: Item, id: string, label: string, right: string, turn: number, entry?: Spec["entry"]): Spec[] {
+  if (sectionOf(item))
+    return [
+      { id, name: label, tab: "issue", entry, render: (folio) => <Spread ctx={ctx} item={item} folio={folio} label={label} right={right} /> },
+      { id: `${id}-read`, name: label, tab: "issue", tall: true, render: (folio) => <Reading ctx={ctx} item={item} folio={folio} label={label} right={right} /> },
+    ];
+  const layout = turn % 2 ? "bleed" : "column";
+  return [{ id, name: label, tab: "issue", tall: true, entry, render: (folio) => <Article ctx={ctx} item={item} folio={folio} label={label} right={right} layout={layout} /> }];
+}
+
 /**
  * Featured's pieces as pages, in turns of three: a whole piece (the one in
- * the turn with the most to say), a single plate, and a compact page of
- * three. A last one or two join the last list.
+ * the turn with the most to say; a section of its own when it is long), a
+ * single plate, and a compact page of three. A last one or two join the
+ * last list.
  */
 function featuredPages(ctx: Ctx): Spec[] {
   const featured = ctx.issue.featured;
@@ -549,14 +761,7 @@ function featuredPages(ctx: Ctx): Spec[] {
     // The whole piece: of the next three, the one with the most to say.
     const pick = left.slice(0, 3).reduce((a, b) => (wordsOf(b) > wordsOf(a) ? b : a));
     left.splice(left.indexOf(pick), 1);
-    const layout = turn % 2 ? "bleed" : "column";
-    pages.push({
-      id: `featured-${pick.id}`,
-      name: "Featured",
-      tab: "issue",
-      tall: true,
-      render: (folio) => <Article ctx={ctx} item={pick} folio={folio} n={place.get(pick.id)!} of={of} layout={layout} />,
-    });
+    pages.push(...wholePiece(ctx, pick, `featured-${pick.id}`, "Featured", pager(place.get(pick.id)!, of), turn));
     if (!left.length) break;
     const one = left.find((i) => i.image) ?? left[0];
     left.splice(left.indexOf(one), 1);
@@ -564,27 +769,151 @@ function featuredPages(ctx: Ctx): Spec[] {
       id: `featured-${one.id}`,
       name: "Featured",
       tab: "issue",
-      render: (folio) => <Single ctx={ctx} item={one} folio={folio} n={place.get(one.id)!} of={of} />,
+      render: (folio) => <Single ctx={ctx} item={one} folio={folio} label="Featured" right={pager(place.get(one.id)!, of)} n={place.get(one.id)!} />,
     });
     if (!left.length) break;
     const many = left.splice(0, left.length <= 5 && left.length > 3 ? left.length : 3);
     // A list counts from its first piece's place.
     const ordered = [...many].sort((a, b) => place.get(a.id)! - place.get(b.id)!);
+    const from = place.get(ordered[0].id)!;
     pages.push({
       id: `featured-list-${turn}`,
       name: "Featured",
       tab: "issue",
-      render: (folio) => <List ctx={ctx} items={ordered} folio={folio} from={place.get(ordered[0].id)!} of={of} />,
+      render: (folio) => <List ctx={ctx} items={ordered} folio={folio} label="Featured" right={`${pad(from)}–${pad(from + ordered.length - 1)} / ${pad(of)}`} from={from} />,
     });
     turn++;
   }
   return pages;
 }
 
+/** The playlists as hyperion cuts them: up to five, shared evenly. */
+function chunk5(list: Item[]) {
+  if (!list.length) return [];
+  const n = Math.ceil(list.length / Math.ceil(list.length / 5));
+  const out: Item[][] = [];
+  for (let i = 0; i < list.length; i += n) out.push(list.slice(i, i + n));
+  return out;
+}
+
+/**
+ * The week, as a magazine runs it (Marcos, 10 Dec: "Too many galleries at
+ * once ... one page could have a just one Trailer and a summary, the more
+ * trailers. Then gallery, then an article"). Turns of:
+ * - a trailer on its own with what it is about, then the rest of its playlist;
+ * - a gallery of the week's stories;
+ * - one story in full (or, when those run out, one on its own);
+ * - a page of Shorts;
+ * - and, where a gallery would follow a gallery, a compact page of three
+ *   between them ("In brief").
+ * Two galleries never meet: a page of Shorts counts as one.
+ */
+type Turn =
+  | { k: "reel"; list: Item[]; n: number }
+  | { k: "gallery"; items: Item[] }
+  | { k: "story"; item: Item }
+  | { k: "single"; item: Item }
+  | { k: "shorts"; spec: Spec }
+  | { k: "list"; items: Item[] };
+
+function weekPages(ctx: Ctx, shorts: Spec[]): Spec[] {
+  const { issue } = ctx;
+  const week = issue.week;
+  const lists = chunk5(issue.reels);
+  // The stories with the most to say are told in full, one a turn; the rest fill the other pages.
+  const turns = Math.max(lists.length, shorts.length, 1);
+  const rich = [...week]
+    .filter((i) => i.image && i.body.length >= 2 && wordsOf(i) >= 320)
+    .sort((a, b) => wordsOf(b) - wordsOf(a))
+    .slice(0, Math.max(turns, Math.floor(week.length / 6)));
+  const told = new Set(rich.map((i) => i.id));
+  const stories = week.filter((i) => told.has(i.id));
+  const queue = week.filter((i) => !told.has(i.id));
+  const plan: Turn[] = [];
+  let s = 0;
+  let sh = 0;
+  let g = 0;
+  for (let t = 0; queue.length || s < stories.length || t < lists.length || sh < shorts.length; t++) {
+    const reel = lists[t];
+    if (reel) plan.push({ k: "reel", list: reel, n: t });
+    if (queue.length >= 2) plan.push({ k: "gallery", items: queue.splice(0, g++ % 2 ? 3 : 4) });
+    if (s < stories.length) plan.push({ k: "story", item: stories[s++] });
+    else if (queue.length) plan.push({ k: "single", item: queue.shift()! });
+    if (sh < shorts.length) plan.push({ k: "shorts", spec: shorts[sh++] });
+    // Before the next turn's gallery, unless a trailer comes first.
+    if ((!lists[t + 1] || sh >= shorts.length) && queue.length >= 3) plan.push({ k: "list", items: queue.splice(0, 3) });
+    else if (!lists[t + 1] && queue.length) plan.push({ k: "single", item: queue.shift()! });
+  }
+  const count = (k: Turn["k"]) => plan.filter((p) => p.k === k).length;
+  const of = { gallery: count("gallery"), story: count("story"), list: count("list") };
+  const seen = { gallery: 0, story: 0, list: 0 };
+  const out: Spec[] = [];
+  for (const p of plan) {
+    if (p.k === "reel") {
+      const right = pager(p.n + 1, lists.length);
+      const [lead, ...rest] = p.list;
+      const t = p.n;
+      out.push({
+        id: t === 0 ? "trailers" : `trailers-${t + 1}`,
+        name: "Trailers",
+        tab: "latest",
+        entry: t === 0 ? { label: "Trailers", title: `${spell(issue.reels.length)} to watch` } : undefined,
+        render: (folio) => <Reel ctx={ctx} item={lead} folio={folio} label="Trailers" right={right} boot={t === 0} />,
+      });
+      if (rest.length)
+        out.push({
+          id: `trailers-${t + 1}-more`,
+          name: "Trailers",
+          tab: "latest",
+          render: (folio) => <TrailersPage ctx={ctx} items={rest} folio={folio} rail={right} />,
+        });
+    } else if (p.k === "gallery") {
+      const i = seen.gallery++;
+      const group = p.items;
+      out.push({
+        id: i === 0 ? "latest" : `latest-${i + 1}`,
+        name: "Latest",
+        tab: "latest",
+        entry: i === 0 ? { label: "Latest", title: `${spell(week.length)} things that moved` } : undefined,
+        render: (folio) => <PlatesPage ctx={ctx} items={group} folio={folio} label="Latest" slot="h-week" rail={pager(i + 1, of.gallery)} />,
+      });
+    } else if (p.k === "story") {
+      const i = seen.story++;
+      const item = p.item;
+      const entry = i === 0 ? { label: "Stories", title: `${spell(of.story)} told in full` } : undefined;
+      for (const spec of wholePiece(ctx, item, `story-${item.id}`, "Story", pager(i + 1, of.story), i, entry)) out.push({ ...spec, tab: "latest" });
+    } else if (p.k === "single") {
+      const item = p.item;
+      out.push({
+        id: `one-${item.id}`,
+        name: "Latest",
+        tab: "latest",
+        render: (folio) => <Single ctx={ctx} item={item} folio={folio} label="Latest" right={whatOf(ctx, item)} n={week.indexOf(item) + 1} />,
+      });
+    } else if (p.k === "shorts") {
+      out.push(p.spec);
+    } else {
+      const i = seen.list++;
+      const items = p.items;
+      const from = week.indexOf(items[0]) + 1;
+      out.push({
+        id: `brief-${i + 1}`,
+        name: "In brief",
+        tab: "latest",
+        entry: i === 0 ? { label: "In brief", title: `${spell(of.list * 3)} in a line` } : undefined,
+        render: (folio) => <List ctx={ctx} items={items} folio={folio} label="In brief" right={pager(i + 1, of.list)} from={from} />,
+      });
+    }
+  }
+  return out;
+}
+
 export function folioPages(ctx: Ctx): Spec[] {
   const pages = hyperionPages(ctx);
+  const shorts = pages.filter((p) => p.name === "Shorts");
   const out: Spec[] = [];
   let featuredDone = false;
+  let weekDone = false;
   for (const p of pages) {
     if (p.id === "top") {
       out.push({ ...p, className: undefined, render: (folio) => <Cover ctx={ctx} folio={folio} /> });
@@ -595,48 +924,12 @@ export function folioPages(ctx: Ctx): Spec[] {
       featuredDone = true;
       continue;
     }
+    if (p.name === "Latest" || p.name === "Trailers" || p.name === "Shorts") {
+      if (!weekDone) out.push(...weekPages(ctx, shorts));
+      weekDone = true;
+      continue;
+    }
     out.push(p);
   }
-  return withReels(ctx, out);
-}
-
-/**
- * Each playlist's first trailer on a page of its own, before the rest of its
- * playlist (a playlist of two stays whole).
- */
-function withReels(ctx: Ctx, pages: Spec[]): Spec[] {
-  const reels = ctx.issue.reels;
-  if (!reels.length) return pages;
-  const lists = chunk5(reels);
-  let at = 0;
-  return pages.flatMap((p) => {
-    if (p.name !== "Trailers") return [p];
-    const i = at++;
-    const group = lists[i];
-    if (!group || group.length < 3) return [p];
-    const [lead, ...rest] = group;
-    const right = `${pad(i + 1)} / ${pad(lists.length)}`;
-    const one: Spec = {
-      id: p.id,
-      name: "Trailers",
-      tab: p.tab,
-      entry: p.entry,
-      render: (folio) => <Reel ctx={ctx} item={lead} folio={folio} label="Trailers" right={right} boot={i === 0} />,
-    };
-    const list: Spec = {
-      id: `${p.id}-list`,
-      name: "Trailers",
-      tab: p.tab,
-      render: (folio) => <TrailersPage ctx={ctx} items={rest} folio={folio} rail={right} />,
-    };
-    return [one, list];
-  });
-}
-
-/** The playlists as hyperion cuts them: up to five, shared evenly. */
-function chunk5(list: Item[]) {
-  const n = Math.ceil(list.length / Math.ceil(list.length / 5));
-  const out: Item[][] = [];
-  for (let i = 0; i < list.length; i += n) out.push(list.slice(i, i + n));
   return out;
 }

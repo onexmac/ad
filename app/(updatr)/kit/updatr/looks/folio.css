@@ -334,12 +334,30 @@
   font-size: 3.6em;
   line-height: 0.8;
 }
+/* A roundup opens on its first entry's subhead: no drop capital. */
+[data-theme="hyperion"][data-paint="folio"] div:has(> .u-subhead) ~ div > .u-prose::first-letter,
 [data-theme="hyperion"][data-paint="folio"] div:has(> .u-prose) ~ div > .u-prose::first-letter {
   float: none;
   margin: 0;
   font-family: inherit;
   font-size: inherit;
   line-height: inherit;
+}
+
+/* A post's subheads and quotes, as a whole piece marks them (lib/updatr/prose.ts): the display face. */
+[data-theme="hyperion"][data-paint="folio"] .u-subhead {
+  font-family: var(--fo-display);
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+[data-theme="hyperion"][data-paint="folio"] .u-quote {
+  font-family: var(--fo-display);
+  font-size: 26px;
+  font-style: italic;
+  line-height: 1.2;
+  border-color: var(--fo-vermilion);
 }
 
 /* ---------- the algorithm's panel ---------- */
@@ -362,9 +380,46 @@
 
 /* ---------- the abacus ---------- */
 
-/* Its beads are round. */
+/*
+ * A line and one red dot (Marcos, 10 Dec: "The dot line shouldn't be dots
+ * anymore just a line and a red dot where it currently is"): the beads keep
+ * their places, so the scrub is the same, but only the one in view shows.
+ */
 [data-theme="hyperion"][data-paint="folio"] .abacus-bead {
   border-radius: 50%;
+  opacity: 0;
+}
+[data-theme="hyperion"][data-paint="folio"] .abacus-here {
+  width: calc(var(--hy-u) * 3);
+  height: calc(var(--hy-u) * 3);
+  margin-top: calc(var(--hy-u) * -0.5);
+  margin-left: calc(var(--hy-u) * -1.5);
+  border: 0;
+  background: var(--fo-vermilion);
+  box-shadow: 0 0 0 2px var(--base-ground);
+  opacity: 1;
+}
+[data-theme="hyperion"][data-paint="folio"] .abacus-rod {
+  box-shadow: none;
+}
+
+/* ---------- the key (BottomBar, ROUND) ---------- */
+
+/* The page's number on the circle, as the rail's dot sets it. */
+[data-theme="hyperion"][data-paint="folio"] .u-key-folio {
+  font-family: var(--fo-display);
+  font-size: 19px;
+  font-style: italic;
+  letter-spacing: 0;
+}
+/* The reading, an arc of the vermilion round the rim from the top. */
+[data-theme="hyperion"][data-paint="folio"] .u-key-arc {
+  rotate: -90deg;
+}
+[data-theme="hyperion"][data-paint="folio"] .u-key-arc circle {
+  fill: none;
+  stroke: var(--fo-vermilion);
+  stroke-width: 2;
 }
 
 /* ---------- the back pages (Watching, the archive, the colophon) ---------- */
@@ -436,6 +491,10 @@
   color: var(--ink);
   text-wrap: balance;
 }
+[data-theme="hyperion"][data-paint="folio"] .fo-t8 {
+  font-size: 44px;
+  line-height: 46px;
+}
 [data-theme="hyperion"][data-paint="folio"] .fo-t7 {
   font-size: 40px;
   line-height: 42px;
@@ -470,10 +529,10 @@
   hyphens: auto;
   text-wrap: pretty;
 }
+/* The narrow column beside a plate: set ragged, hyphenated, never justified (a column this narrow opens rivers). */
 [data-theme="hyperion"][data-paint="folio"] .fo-just {
   font-size: 14px;
   line-height: 21px;
-  text-align: justify;
   hyphenate-limit-chars: 6 3 2;
 }
 [data-theme="hyperion"][data-paint="folio"] .fo-drop::first-letter {
@@ -776,6 +835,7 @@
   padding: 0 var(--fo-m);
 }
 [data-theme="hyperion"][data-paint="folio"] .fo-row {
+  position: relative;
   display: grid;
   grid-template-columns: calc(var(--hy-u) * 13) minmax(0, 1fr) calc(var(--hy-u) * 19);
   gap: calc(var(--hy-u) * 4);
@@ -796,8 +856,8 @@
 /* ---------- one video ---------- */
 
 [data-theme="hyperion"][data-paint="folio"] .fo-reel {
-  --fo-plate-y: calc(var(--fo-top) + var(--hy-u) * 10);
-  --fo-plate-h: 50cqh;
+  --fo-plate-y: calc(var(--fo-top) + var(--hy-u) * 8);
+  --fo-plate-h: 42cqh;
 }
 [data-theme="hyperion"][data-paint="folio"] .fo-reel-plate {
   position: absolute;
@@ -818,4 +878,93 @@
   top: calc(var(--fo-plate-y) + var(--fo-plate-h) + var(--hy-u) * 7);
   right: calc(var(--fo-m) + var(--hy-u) * 14);
   left: var(--fo-m);
+}
+
+/* ---------- the slide ---------- */
+
+/* The keys a slide shows where the picture was: round, as the menu's key is (BottomBar, ROUND). */
+[data-theme="hyperion"][data-paint="folio"] .hy-judge-key {
+  border-radius: 50%;
+}
+/* A plate's play key, at its lower left corner, square to the plate's square corner. */
+[data-theme="hyperion"][data-paint="folio"] .fo-plate-key {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+}
+
+/* ---------- a long piece: its spread, then all of it ---------- */
+
+[data-theme="hyperion"][data-paint="folio"] .fo-spread {
+  --fo-plate-h: 50cqh;
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-spread-plate {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: var(--fo-plate-h);
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-spread-words {
+  position: absolute;
+  top: calc(var(--fo-plate-h) + var(--hy-u) * 7);
+  right: calc(var(--fo-m) + var(--hy-u) * 4);
+  left: var(--fo-m);
+}
+@container (max-height: 700px) {
+  [data-theme="hyperion"][data-paint="folio"] .fo-spread .fo-dek {
+    display: none;
+  }
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-reading-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--hy-u) * 4);
+  padding: calc(var(--hy-u) * 6) var(--fo-m) 0 calc(var(--fo-m) + var(--hy-u) * 7);
+}
+/* A subhead: the display face, a breath above it. */
+[data-theme="hyperion"][data-paint="folio"] .fo-subhead {
+  margin-top: calc(var(--hy-u) * 4);
+  font-family: var(--fo-display);
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 30px;
+  color: var(--ink);
+  text-wrap: balance;
+}
+/* A pull quote: the display face's italic between two rules, the first in the vermilion. */
+[data-theme="hyperion"][data-paint="folio"] .fo-pull {
+  margin: calc(var(--hy-u) * 4) 0;
+  padding: calc(var(--hy-u) * 4) 0;
+  border-top: 2px solid var(--fo-vermilion);
+  border-bottom: 1px solid var(--rule-soft);
+  font-family: var(--fo-display);
+  font-size: 28px;
+  font-style: italic;
+  line-height: 32px;
+  color: var(--ink);
+  text-wrap: balance;
+}
+/* A roundup's entries: each its number in the display face beside its title. */
+[data-theme="hyperion"][data-paint="folio"] .fo-subhead-n {
+  display: grid;
+  grid-template-columns: calc(var(--hy-u) * 11) minmax(0, 1fr);
+  align-items: baseline;
+  margin-top: calc(var(--hy-u) * 7);
+  padding-top: calc(var(--hy-u) * 4);
+  border-top: 1px solid var(--rule-soft);
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-roundup .fo-text,
+[data-theme="hyperion"][data-paint="folio"] .fo-roundup .fo-byline {
+  margin-left: calc(var(--hy-u) * 11);
+}
+/* A byline: small capitals in the label face. */
+[data-theme="hyperion"][data-paint="folio"] .fo-byline {
+  font-family: var(--fo-label);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  line-height: 16px;
+  text-transform: uppercase;
+  color: var(--ink-soft);
 }

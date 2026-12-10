@@ -19,7 +19,8 @@ import type { Item } from "@/data/updatr/types";
 import { setVerdict, useTaste, verdictOf, type Verdict } from "@/lib/updatr/taste";
 import { Heart, OUT } from "./LikeFan";
 import { usePicture } from "@/lib/updatr/picture";
-import { PICTURE } from "@/lib/updatr/lab";
+import { PAINT, PICTURE } from "@/lib/updatr/lab";
+import { loudness, printFor } from "@/lib/updatr/tone";
 
 const HOLD_MS = 260;
 /** Held this long from the first touch, the lifted picture stays up when let go. */
@@ -475,6 +476,8 @@ export function HoldImage({
 
   const showImage = !!picSrc;
   const colour = lit || out || away;
+  // Its print at rest: the look's, or, in the folio paint, one for how loud it is once it is read.
+  const [rest, setRest] = useState(PICTURE.rest);
   const empty = out || away;
 
   const hintText = locked
@@ -630,8 +633,17 @@ export function HoldImage({
                 // Only while at home: React must find it where it rendered it.
                 if (e.currentTarget.parentElement === slot.current) picError();
               }}
+              // The folio paint prints a loud picture quieter and warmer (lib/updatr/tone.ts).
+              onLoad={
+                PAINT === "folio"
+                  ? (e) => {
+                      const loud = loudness(e.currentTarget);
+                      if (loud !== null) setRest(printFor(loud));
+                    }
+                  : undefined
+              }
               initial={false}
-              animate={{ filter: colour ? PICTURE.lit : PICTURE.rest }}
+              animate={{ filter: colour ? PICTURE.lit : rest }}
               transition={colour ? toColor : toMono}
               style={{
                 position: "absolute",

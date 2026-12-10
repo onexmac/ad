@@ -1023,7 +1023,7 @@ export function useRolls(items: Item[], page: RefObject<HTMLDivElement | null>, 
  * channel the open one is from. A plate with a video rolls it in place as a
  * trailer does (Marcos, 8 Dec, of the stories: "Yeah same for story").
  */
-function PlatesPage({
+export function PlatesPage({
   ctx,
   items,
   folio,
