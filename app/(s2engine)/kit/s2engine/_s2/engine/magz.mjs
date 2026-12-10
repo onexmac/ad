@@ -9,7 +9,8 @@
  * as features do; nothing is rewritten, so nothing is spent.
  *
  * Chosen by rule (data/updatr/s2.json, magz): the newest of each magazine in
- * turn, so one loud title never fills the pages, at most `perTitle` of one a
+ * turn, the one shown least these two weeks first, so a site that writes all
+ * day never crowds out one that writes twice, at most `perTitle` of one a
  * run, `perRun` a run, `perDay` a day (each day's Featured is that day's
  * own), `perWeek` kept in the week's file, each with its picture. The video
  * channels (Anthropic's and Linear's, Marcos, 9 Dec: "Add linear and
@@ -81,10 +82,16 @@ async function readChannel(c) {
   return parseChannel(await res.text(), c);
 }
 
-/** What a title or channel put in the week before it was turned off (`off`) leaves with it, in every run. */
+/**
+ * What a title or channel put in the week before it was turned off (`off`)
+ * leaves with it, in every run; unless the same name is still on as the
+ * other (WIRED's site is off, its channel on: its videos stay).
+ */
 export function stillOn(rules, kept) {
   const M = rules.magz ?? {};
-  const gone = new Set([...(M.titles ?? []), ...(M.channels ?? [])].filter((t) => t.off).map((t) => t.name));
+  const all = [...(M.titles ?? []), ...(M.channels ?? [])];
+  const on = new Set(all.filter((t) => !t.off).map((t) => t.name));
+  const gone = new Set(all.filter((t) => t.off && !on.has(t.name)).map((t) => t.name));
   return kept.filter((e) => !gone.has(e.source));
 }
 
@@ -156,9 +163,12 @@ export async function magzArticles({ rules, date, days, kept = [], seen = [], ma
   const videos = uploads.map((u) => u.long);
 
   // The videos first, the best doing for their channel, up to the day's videosPerDay; then the
-  // magazines in turn: one of each, newest magazine first, then the next round; then, if they
-  // came up short, more videos.
+  // magazines in turn: one of each, the one shown least this week and last first (then the
+  // newest), then the next round; then, if they came up short, more videos.
   const picks = [];
+  const shown = new Map();
+  for (const e of [...kept, ...seen]) if (isMagz(e) && !e.video) shown.set(e.source, (shown.get(e.source) ?? 0) + 1);
+  const least = (a, b) => (shown.get(a.home.name) ?? 0) - (shown.get(b.home.name) ?? 0) || b.published.localeCompare(a.published);
   const vids = videos.flat().sort(byLift);
   const todayVideos = kept.filter((e) => e.added === date && e.video && !isMagzShort(e)).length;
   const videoRoom = Math.max(0, Math.min(room, (M.videosPerDay ?? room) - todayVideos));
@@ -181,7 +191,7 @@ export async function magzArticles({ rules, date, days, kept = [], seen = [], ma
     const turn = shelves
       .map((s) => s[round])
       .filter(Boolean)
-      .sort((a, b) => b.published.localeCompare(a.published));
+      .sort(least);
     for (const a of turn) {
       if (picks.length >= room) break;
       picks.push({ a });
