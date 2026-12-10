@@ -82,7 +82,8 @@ import { readComments } from "./s2/comments.mjs";
 // The magazines' two lanes (Featured's articles, the Photoshoots), apart from the games' everywhere.
 const isMagz = (e) => isMagazine(e) || isShoot(e);
 import { datePosters } from "./s2/dates.mjs";
-import { aboutTrailers } from "./s2/about.mjs";
+import { aboutTrailers, aboutVideos } from "./s2/about.mjs";
+import { fillStories } from "./s2/fill.mjs";
 import { fold, namesOf } from "../../lib/updatr/tells.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
@@ -525,7 +526,16 @@ async function main() {
   let shoots = pool.filter(isShoot);
   if (channels) {
     try {
-      magz = await magzArticles({ rules: RULES, date, days, kept: magz.filter(isMagazine), seen: (previous?.suggestions ?? []).filter(isMagazine), score: steer ? (a) => steer.score(steer.of({ ...a, franchise: "magz", tags: [a.home?.beat] }, null)).points : null });
+      magz = await magzArticles({
+        rules: RULES,
+        date,
+        days,
+        kept: magz.filter(isMagazine),
+        seen: (previous?.suggestions ?? []).filter(isMagazine),
+        score: steer ? (a) => steer.score(steer.of({ ...a, franchise: "magz", tags: [a.home?.beat] }, null)).points : null,
+        // A summary under each of today's long videos (s2/about.mjs), within the month's cap.
+        summarize: s2 ? (list) => aboutVideos({ list, date, store: s2.store, cap: capOf(RULES) }) : null,
+      });
     } catch (err) {
       console.warn(`magz: skipped (${err instanceof Error ? err.message : err})`);
       magz = magz.filter(isMagazine);
@@ -588,6 +598,10 @@ async function main() {
     } catch (err) {
       console.warn(`page photos: skipped (${err instanceof Error ? err.message : err})`);
     }
+    // A game's own Steam post is the reference; the press fills it (Marcos, 10 Dec: "Don't rely that much
+    // on steam. That's your reference point. But use other media sources to fill up the stories"): what
+    // outlets add, their pages, their photos after Steam's (s2/fill.mjs), within the month's cap.
+    if (s2) shot = await fillStories({ entries: shot, date, store: s2.store, cap: capOf(RULES), which: ours });
     const check = (list) => checkPhotos(list, { checker, which: ours }).catch((err) => (console.warn(`photocheck: skipped (${err instanceof Error ? err.message : err})`), list));
     [shot, magz, shoots] = [await check(shot), await check(magz), await check(shoots)];
     try {

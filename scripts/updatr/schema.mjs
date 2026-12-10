@@ -162,6 +162,8 @@ export const Stored = z.object({
    * (scripts/updatr/standin.mjs), and where it is from.
    */
   standin: z.object({ from: z.string(), topic: z.string(), page: z.string().optional() }).optional(),
+  /** The day a game's Steam post was filled from the press (s2/fill.mjs), found or not: asked once. */
+  filled: day.optional(),
   /** When the 1 pm refresh rotated it out of the live issue (the reader had seen it); the 7 pm full edition brings it back (edition.mjs). */
   away: z.string().optional(),
   /** Its topics, up to 20 node ids, the most telling first (scripts/updatr/s2/nodes.mjs). Never shown: they teach s2 what the reader favors. */

@@ -86,6 +86,8 @@ export type Item = {
   focus?: Focus;
   /** A stand-in picture (scripts/updatr/standin.mjs): its page had none, so one of its topic's. */
   standin?: { from: string; topic: string; page?: string };
+  /** The day a game's Steam post was filled from the press (scripts/updatr/s2/fill.mjs), found or not. */
+  filled?: string;
   /** The day (Costa Rica) the run that brought it ran: a day's issue is that day's own (lib/updatr/editions.ts). */
   added?: string;
   /** Rotated out by the 1 pm refresh (the reader had seen it): out of the live issue until the 7 pm full edition (lib/updatr/editions.ts). */

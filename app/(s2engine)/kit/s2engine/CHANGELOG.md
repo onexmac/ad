@@ -28,8 +28,37 @@ not to do.
 The bugs Marcos reported come first in the version that fixed them: his words, the cause, and what not to do. In short:
 
 - **0.5.2** A refusal is tested where s2 runs, on GitHub's runner, never from Claude's sandbox: some sites turn the sandbox away and answer s2.
+- **0.5.3** Every story keeps its page's photos, whatever its kind: the shape of a headline decides nothing.
 
 Open: none.
+
+## 0.5.7 · 2026-12-10 11:35
+
+**Claude:** A new shelf for people who know things, and a note under each video saying what they said.
+
+- The explainers (`magz.explainers`): an expert's long video that explains, debunks or answers, and every long video of Big Think and the FT (`explains` on the channel); four a day, two of a channel, from the last 14 days, in places of their own, before the channels' other videos (Marcos, 10 Dec: "This sort of post, I want more of this ... with a summary below it").
+- `about.mjs` gives each of today's long videos a summary of what it says, from its channel's description and chapters (`aboutVideos`): one capped call a run, as the trailers' abouts.
+- The drawing doesn't show them yet; its title block reads UPDATR 4.3.8.
+- Shipped with Updatr 4.3.8. Shipped in one push: Updatr 4.3.4 to 4.3.8 and s2 Engine 0.5.3 to 0.5.7.
+
+## 0.5.5 · 2026-12-10 11:35
+
+**Claude:** New part: `fill.mjs`. It reads the papers so Steam doesn't have to do all the talking.
+
+- A game's own Steam post is the reference, and the press fills it: what outlets add, their pages, their photos after Steam's; one capped call a run with a few web searches, each story asked once (`filled`) (Marcos, 10 Dec: "Don't rely that much on steam. That's your reference point. But use other media sources to fill up the stories").
+- The copy under `_s2` takes it, with its line in the map. Not drawn yet.
+- Shipped with Updatr 4.3.6. Shipped in one push: Updatr 4.3.4 to 4.3.8 and s2 Engine 0.5.3 to 0.5.7.
+
+## 0.5.3 · 2026-12-10 11:35
+
+**Claude:** The photo rule used to check whether a headline sounded like a gallery. It now just keeps the photos.
+
+Reported by Marcos, 10 Dec: "When I go to the post after main I should be able to see all photos of the articles, same with tv show featurette articles or games. Don't make me go to the source"
+
+- The cause: `galleryOf` kept a page's photos only for a piece that read as a gallery (`roundup`, `many`, `words`, gone now), and only the magazines' pieces were ever read for them.
+- Every story's page photos, up to twelve (`magz.gallery`: `least` 2, `max` 12): the magazines' when picked, the news stories' each run (`withPagePhotos`); a Steam post's from Steam's news (`steamPhotos`, `steamPostPhotos` in `feeds.mjs`). `nodes.mjs` counts only a magazine piece of six photos or more as people's.
+- What not to do: never gate a reader's photos on how a headline reads.
+- Shipped with Updatr 4.3.4. Shipped in one push: Updatr 4.3.4 to 4.3.8 and s2 Engine 0.5.3 to 0.5.7.
 
 ## 0.5.2 · 2026-12-10 09:46
 

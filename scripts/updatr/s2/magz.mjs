@@ -349,7 +349,7 @@ export function stillOn(rules, kept) {
  * new ones (up to `perDay` today), `perWeek` in all, newest first. `seen`:
  * last week's, so a Monday never shows Sunday's again.
  */
-export async function magzArticles({ rules, date, days, kept = [], seen = [], magazine = readMagazine, picture = pagePicture, channel = readChannel, check = checkVideo, page = readPage, score = null, log = console.log }) {
+export async function magzArticles({ rules, date, days, kept = [], seen = [], magazine = readMagazine, picture = pagePicture, channel = readChannel, check = checkVideo, page = readPage, score = null, summarize = null, log = console.log }) {
   const M = rules.magz;
   if (!M) return kept;
   kept = stillOn(rules, kept);
@@ -361,8 +361,10 @@ export async function magzArticles({ rules, date, days, kept = [], seen = [], ma
   const B = M.books ?? {};
   const ideaBeats = new Set(I.beats ?? []);
   const isIdea = (e) => ideaBeats.has(e.tags?.[0]) && !e.video;
-  const today = kept.filter((e) => e.added === date && !isMagzShort(e) && !isIdea(e)).length;
-  const room = Math.max(0, Math.min(M.perRun, (M.perDay ?? M.perRun) - today));
+  // An explainer (below) is in a place of its own, outside the day's perDay.
+  const explains = (e) => !!e.tags?.includes("explainer");
+  const today = kept.filter((e) => e.added === date && !isMagzShort(e) && !isIdea(e) && !explains(e)).length;
+  let room = Math.max(0, Math.min(M.perRun, (M.perDay ?? M.perRun) - today));
   const ideasToday = kept.filter((e) => e.added === date && isIdea(e)).length;
   const ideasRoom = Math.max(0, Math.min(I.perRun ?? I.perDay ?? 0, (I.perDay ?? 0) - ideasToday));
   const booksWords = B.words ? new RegExp(B.words, "i") : null;
@@ -413,6 +415,19 @@ export async function magzArticles({ rules, date, days, kept = [], seen = [], ma
   );
   // Each channel's most watched of the window: its long videos for Featured, its Shorts for the Shorts pages.
   // `lift`: its views over the channel's usual (the median of its feed's, long and Shorts apart).
+  // An explainer (Marcos, 10 Dec, of WIRED's "History Professor Debunks The
+  // Biggest Capitalism Myths": "This sort of post, I want more of this ...
+  // with a summary below it"): an expert's long video that explains, debunks
+  // or answers (`explainers.title`), taken before the channel's other long
+  // ones, `explainers.perChannel` of a channel and `explainers.perDay` a day,
+  // in places of their own; each opens on a summary of what it says (summarize).
+  // A channel of nothing else (`explains`: Big Think's talks) has every long
+  // video one. They keep: one from the last `explainers.days` still comes in.
+  const E = M.explainers ?? {};
+  const X = E.title ? new RegExp(E.title, "i") : null;
+  const isExplainer = (u, c) => !u.short && (c.explains === true || (!!X && X.test(u.title ?? "")));
+  const explainStart = Date.parse(`${date}T00:00:00-06:00`) - Math.max(days, E.days ?? 0) * 24 * HOUR;
+  const feeds = [];
   const urlOf = (u) => (u.short ? `https://www.youtube.com/shorts/${u.vid}` : `https://www.youtube.com/watch?v=${u.vid}`);
   const byViews = (a, b) => b.views - a.views || a.vid.localeCompare(b.vid);
   const byLift = (a, b) => b.lift - a.lift || byViews(a, b);
@@ -420,13 +435,19 @@ export async function magzArticles({ rules, date, days, kept = [], seen = [], ma
     channels.map(async (c) => {
       try {
         const feed = await channel(c);
+        feeds.push(feed);
         const usual = (short) => Math.max(1, median(feed.filter((u) => !!u.short === short).map((u) => u.views)));
         const [longs, shorts] = [usual(false), usual(true)];
-        const ups = feed.filter((u) => u.at >= start && u.at <= end && !have.has(urlOf(u)) && (c.only !== "her shoots" || herShoot(u)));
+        const fresh = (u, from) => u.at >= from && u.at <= end && !have.has(urlOf(u)) && (c.only !== "her shoots" || herShoot(u));
+        const ups = feed.filter((u) => fresh(u, start));
+        const explainers = feed.filter((u) => isExplainer(u, c) && fresh(u, explainStart));
         health[c.id] = ups.length;
-        const of = (u) => ({ ...u, home: c, lift: u.views / (u.short ? shorts : longs) });
+        const of = (u) => ({ ...u, home: c, lift: u.views / (u.short ? shorts : longs), explainer: isExplainer(u, c) });
         return {
-          long: ups.filter((u) => !u.short).sort(byViews).slice(0, M.perChannel ?? 1).map(of),
+          long: [
+            ...explainers.sort(byViews).slice(0, E.perChannel ?? 0),
+            ...ups.filter((u) => !u.short && !isExplainer(u, c)).sort(byViews).slice(0, M.perChannel ?? 1),
+          ].map(of),
           short: ups.filter((u) => u.short).sort(byViews).slice(0, M.shortsPerChannel ?? 0).map(of),
         };
       } catch (err) {
@@ -444,9 +465,17 @@ export async function magzArticles({ rules, date, days, kept = [], seen = [], ma
   const shown = new Map();
   for (const e of [...kept, ...seen]) if (isMagz(e) && !e.video) shown.set(e.source, (shown.get(e.source) ?? 0) + 1);
   const least = (a, b) => (shown.get(a.home.name) ?? 0) - (shown.get(b.home.name) ?? 0) || b.published.localeCompare(a.published);
-  const vids = videos.flat().sort(byLift);
-  const todayVideos = kept.filter((e) => e.added === date && e.video && !isMagzShort(e)).length;
+  const todayVideos = kept.filter((e) => e.added === date && e.video && !isMagzShort(e) && !explains(e)).length;
   const videoRoom = Math.max(0, Math.min(room, (M.videosPerDay ?? room) - todayVideos));
+  // The explainers first, in their own places: the best doing for their channel first.
+  const explainerRoom = Math.max(0, (E.perDay ?? 0) - kept.filter((e) => e.added === date && explains(e)).length);
+  for (const u of videos.flat().filter((u) => u.explainer).sort(byLift)) {
+    if (picks.length >= explainerRoom) break;
+    const video = await check(`https://www.youtube.com/watch?v=${u.vid}`);
+    if (video && video.kind !== "short") picks.push({ v: u, video });
+  }
+  room += picks.length;
+  const vids = videos.flat().filter((u) => !u.explainer).sort(byLift);
   let next = 0;
   const takeVideos = async (upTo) => {
     for (; next < vids.length && picks.length < upTo; next++) {
@@ -454,7 +483,7 @@ export async function magzArticles({ rules, date, days, kept = [], seen = [], ma
       if (video) picks.push({ v: vids[next], video });
     }
   };
-  await takeVideos(videoRoom);
+  await takeVideos(Math.min(room, picks.length + videoRoom));
   // A channel's Shorts take no Featured place: only one YouTube plays as a Short. No limit: the Shorts pages run on.
   const shorts = [];
   for (const s of uploads.flatMap((u) => u.short).sort(byLift)) {
@@ -589,7 +618,7 @@ export async function magzArticles({ rules, date, days, kept = [], seen = [], ma
       body: [...words, words.length ? `That is ${v.home.name}'s own description of the video.` : `From ${v.home.name}'s channel.`],
       date: crDay(v.at),
       added: date,
-      tags: [v.home.beat, "video"].filter(Boolean),
+      tags: [v.home.beat, "video", v.explainer ? "explainer" : null].filter(Boolean),
       source: v.home.name,
       url: `https://www.youtube.com/watch?v=${v.vid}`,
       video,
@@ -602,8 +631,20 @@ export async function magzArticles({ rules, date, days, kept = [], seen = [], ma
       .map(([k, n]) => `${k} ${n}`)
       .join(", ")}; ${out.length} added (${ideasTaken} thinking, ${booksTaken} books, ${out.filter((e) => e.video && !isMagzShort(e)).length} videos, ${out.filter(isMagzShort).length} Shorts, ${galleries} galleries); ${kept.length + out.length} this week`,
   );
+  // What each of today's long videos says, under it (about.mjs, aboutVideos): from its channel's
+  // own description and chapters, read now from the channel's feed; the day's earlier ones too.
+  let all = [...out, ...kept];
+  if (summarize) {
+    const textOf = new Map(feeds.flat().map((u) => [u.vid, u.text]));
+    const due = all.filter((e) => e.added === date && e.video && e.video.kind !== "short" && !e.about && textOf.get(e.video.id));
+    if (due.length) {
+      const told = await summarize(due.map((e) => ({ id: e.id, title: e.title, channel: e.source, text: textOf.get(e.video.id), url: e.url })));
+      // Main's line is the summary's first sentence, not whose upload it is.
+      const dekOf = (e, about) => (/^(From|Short from) .+ channel\.$/.test(e.dek ?? "") ? firstSentence(about) : e.dek);
+      if (told?.size) all = all.map((e) => (told.has(e.id) ? { ...e, about: told.get(e.id), dek: dekOf(e, told.get(e.id)) } : e));
+    }
+  }
   // perWeek counts Featured's pieces; the Shorts, one a channel a run, aren't counted.
-  const all = [...out, ...kept];
   const featured = new Set(all.filter((e) => !isMagzShort(e)).slice(0, M.perWeek));
   return all.filter((e) => isMagzShort(e) || featured.has(e));
 }

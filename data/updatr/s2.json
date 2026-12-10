@@ -142,6 +142,13 @@
     "perChannel": 1,
     "shortsPerChannel": 1,
     "videosPerDay": 5,
+    "explainers": {
+      "about": "An expert's long video that explains, debunks or answers, before a channel's other long ones and in places of its own, each opening on a summary of what it says (Marcos, 10 Dec, of WIRED's \"History Professor Debunks The Biggest Capitalism Myths\": \"This sort of post, I want more of this ... with a summary below it. That'll be super useful\"). A celebrity answering the web's questions is not one. A channel of nothing else (`explains` on it: Big Think's and the FT's) has every long video one. They keep, so one from the last `days` still comes in.",
+      "perChannel": 2,
+      "perDay": 4,
+      "days": 14,
+      "title": "\\b(professor|historian|scientist|expert|economist|biologist|physicist|chemist|astronomer|astrophysicist|engineer|doctor|surgeon|psychologist|neuroscientist|researcher|lawyer|architect|analyst|archaeologist|anthropologist|philosopher|mathematician|linguist|designer|investor|strategist)s?\\b.*\\b(answers|rates|reviews|breaks down|explains|debunks|fact[- ]checks)\\b|\\b(debunks?|fact[- ]checks?|explained)\\b"
+    },
     "ideas": { "perDay": 6, "perRun": 6, "perTitle": 2, "beats": ["ideas"] },
     "books": {
       "perDay": 3,
@@ -225,8 +232,8 @@
       { "id": "UC9cn0TuPq4dnbTY-CBsm8XA", "slug": "a16z", "name": "a16z", "beat": "tech" },
       { "id": "UCddiUEpeqJcYeBxX1IVBKvQ", "slug": "verge", "name": "The Verge", "beat": "tech" },
       { "id": "UCftwRNsjfRo08xYE31tkiyw", "slug": "wired", "name": "WIRED", "beat": "tech" },
-      { "id": "UCvQECJukTDE2i6aCoMnS-Vg", "slug": "bigthink", "name": "Big Think", "beat": "ideas" },
-      { "id": "UCoUxsWakJucWg46KW5RsvPw", "slug": "ft", "name": "Financial Times", "beat": "business" },
+      { "id": "UCvQECJukTDE2i6aCoMnS-Vg", "slug": "bigthink", "name": "Big Think", "beat": "ideas", "explains": true },
+      { "id": "UCoUxsWakJucWg46KW5RsvPw", "slug": "ft", "name": "Financial Times", "beat": "business", "explains": true },
       { "id": "UCq4Cptm9kEYRCZmLISOmwvw", "slug": "syrn", "name": "SYRN", "beat": "style" },
       { "id": "UCB_TGajnJymiSmu6zWkjW2Q", "slug": "wmag", "name": "W Magazine", "beat": "style" },
       { "id": "UC9k-yiEpRHMNVOnOi_aQK8w", "slug": "insideedition", "name": "Inside Edition", "beat": "culture" },
