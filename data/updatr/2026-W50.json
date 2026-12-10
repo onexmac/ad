@@ -3,9 +3,46 @@
   "year": 2026,
   "week": 50,
   "date": "2026-12-10",
-  "updatedAt": "2026-12-10T07:35:58.476Z",
+  "updatedAt": "2026-12-10T14:22:10.113Z",
   "isSample": false,
   "items": [
+    {
+      "id": "tf-jingle-blast-is-live-with-update-12-7-0",
+      "franchise": "finals",
+      "kind": "game",
+      "status": "live",
+      "importance": 3,
+      "title": "The Finals Jingle Blast event and update 12.7.0 go live",
+      "dek": "Winter event runs to Dec 24 with a 6v6 mode, free rewards and Reflex 2 support.",
+      "body": [
+        "Update 12.7.0 brings Jingle Blast, a 6v6 mode with 12 Contestants fighting in the air over a snow-covered Starlight Hollow. It runs until December 24.",
+        "Daily contracts and the Yule Breakers Wheel offer 21 free rewards, including the final Legendary Yule Goat Outfit. Earn tickets until December 24 and spin until December 31.",
+        "Paid sets include the Baron Jalovec set and an NTMR Esports outfit. NVIDIA Reflex 2 with Frame Warp is also live on PC, enabled in Settings > Video on GeForce RTX GPUs."
+      ],
+      "date": "2026-12-10",
+      "when": "2026-12-10",
+      "tags": [
+        "the finals",
+        "event",
+        "update"
+      ],
+      "genre": "Arena shooter",
+      "source": "Steam",
+      "url": "https://store.steampowered.com/news/app/2073850/view/1851729137113873",
+      "image": "https://clan.akamai.steamstatic.com/images/42849803/70a5b06a2fd373843be10a03ccf4c2b42d1722fd.png",
+      "added": "2026-12-10",
+      "nodes": [
+        "the-finals",
+        "arena-shooter",
+        "games",
+        "patch-notes",
+        "season",
+        "fps",
+        "multiplayer",
+        "competitive",
+        "pc"
+      ]
+    },
     {
       "id": "tfd-in-game-12-10-thu-event-info",
       "franchise": "descendant",
@@ -767,6 +804,819 @@
       "added": "2026-12-07"
     },
     {
+      "id": "rdr-star-wars-kotor-remake-trailer-leaks-ahe",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "KOTOR remake trailer leaks, may hit Xbox and Game Pass",
+      "dek": "A removed Microsoft Store page suggests the remake is no longer PS5-exclusive.",
+      "body": [
+        "A Microsoft Store page for the Saber Interactive-developed Star Wars: Knights of the Old Republic remake appeared ahead of The Game Awards, then was removed.",
+        "It lists Xbox Series X/S, PC and Cloud, and appears to point to an Xbox release, so it may no longer be a PS5 exclusive.",
+        "Nothing had been seen since the 2021 announcement, with conflicting reports about its development. Watch The Game Awards for an official reveal."
+      ],
+      "date": "2026-12-10",
+      "tags": [
+        "kotor",
+        "leak",
+        "xbox"
+      ],
+      "genre": "RPG",
+      "source": "VGC",
+      "url": "https://videogameschronicle.com/news/star-wars-kotor-remake-trailer-leaks-ahead-of-the-game-awards-appears-to-be-coming-to-xbox-game-pass",
+      "also": [
+        "https://gamesradar.com/games/rpg/xbox-leaks-star-wars-knights-of-the-old-republic-remake-trailer-ahead-of-the-game-awards-alongside-new-details-like-re-imagined-rpg-combat-and-more"
+      ],
+      "image": "https://www.videogameschronicle.com/files/2026/12/Screenshot-2026-12-10-100911.jpg",
+      "random": true,
+      "added": "2026-12-10",
+      "nodes": [
+        "games",
+        "star-wars",
+        "sci-fi",
+        "rpg",
+        "xbox-series",
+        "ps5",
+        "pc",
+        "saber-interactive",
+        "trailer",
+        "game-awards"
+      ]
+    },
+    {
+      "id": "rdr-fate-extra-record-characters-trailer-ran",
+      "franchise": "radar",
+      "kind": "character",
+      "status": "upcoming",
+      "importance": 1,
+      "title": "Fate/EXTRA Record trailer introduces Rani faction",
+      "dek": "New trailer shows Rani VIII and her Servant; game due January 28, 2027.",
+      "body": [
+        "Aniplex, Meteorise and TYPE-MOON released a trailer for Fate/EXTRA Record introducing Rani VIII and her Servant.",
+        "It launches worldwide on January 28, 2027 for PS5, Switch 2, PS4, Switch and PC via Steam."
+      ],
+      "date": "2026-12-10",
+      "when": "2027-01-28",
+      "tags": [
+        "fate",
+        "trailer"
+      ],
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/fate-extra-record-characters-trailer-rani-faction",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Fate-Extra-Record-PV_12-10-26.jpg",
+      "random": true,
+      "added": "2026-12-10",
+      "nodes": [
+        "new-character",
+        "games",
+        "fate-extra-record",
+        "trailer",
+        "release-date",
+        "anime-style",
+        "ps5",
+        "switch-2",
+        "pc",
+        "ps4",
+        "switch"
+      ]
+    },
+    {
+      "id": "rdr-path-of-exile-2-s-1-0-patch-notes-are-36",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 3,
+      "title": "Path of Exile 2 1.0 patch notes: what changes on Dec 11",
+      "dek": "The 36,000-word 1.0 patch adds two classes and the final acts tomorrow.",
+      "body": [
+        "Path of Exile 2 reaches full 1.0 release on December 11 with one huge patch, whose notes run over 36,000 words.",
+        "It adds the final two campaign acts and the Shadow and Duelist classes. Shadow uses stealth, daggers and explosive traps; Duelist uses swords, dual or two-handed.",
+        "Weapons are class agnostic, as in PoE 1."
+      ],
+      "date": "2026-12-08",
+      "when": "2026-12-11",
+      "tags": [
+        "path of exile 2",
+        "1.0",
+        "patch"
+      ],
+      "genre": "Action RPG",
+      "source": "PC Gamer",
+      "url": "https://pcgamer.com/games/rpg/path-of-exile-2s-1-0-patch-notes-are-36-000-words-long-heres-what-you-need-to-know-before-launch",
+      "image": "https://cdn.mos.cms.futurecdn.net/B5VRFa6jD3SfMuD84K8N2H-1920-80.jpg",
+      "video": {
+        "id": "DIvu2oVc7jY",
+        "kind": "video",
+        "title": "Path of Exile 2: Keyboard/Mouse & Controller Hotswapping",
+        "by": "Path of Exile",
+        "thumb": "https://i.ytimg.com/vi/DIvu2oVc7jY/maxresdefault.jpg"
+      },
+      "random": true,
+      "added": "2026-12-10",
+      "nodes": [
+        "games",
+        "path-of-exile-2",
+        "patch-notes",
+        "action-rpg",
+        "rpg",
+        "dark",
+        "pc"
+      ]
+    },
+    {
+      "id": "rdr-first-trailer-for-fallout-reality-show-h",
+      "franchise": "radar",
+      "kind": "tv",
+      "status": "upcoming",
+      "importance": 1,
+      "title": "Fallout reality show trailer; premieres January 13",
+      "dek": "Fallout Shelter: The Experiment puts 30 people in two vaults for $1 million.",
+      "body": [
+        "Prime Video released the first trailer for Fallout Shelter: The Experiment, a reality competition with 30 contestants split into two vaults. One is governed collectively, the other by an elected overseer.",
+        "They face drills and dilemmas until one wins $1 million. It premieres January 13 on Prime Video."
+      ],
+      "date": "2026-12-08",
+      "when": "2027-01-13",
+      "tags": [
+        "fallout",
+        "prime video"
+      ],
+      "source": "GameSpot",
+      "url": "https://gamespot.com/articles/first-trailer-for-fallout-reality-show-has-30-people-competing-to-win-1-million",
+      "image": "https://www.gamespot.com/wp-content/uploads/2026/12/fallout.png?w=1280",
+      "random": true,
+      "added": "2026-12-10",
+      "nodes": [
+        "tv",
+        "fallout-shelter-the-experiment",
+        "reality-competition",
+        "prime-video",
+        "fallout",
+        "post-apocalyptic",
+        "tense",
+        "trailer",
+        "release-date"
+      ]
+    },
+    {
+      "id": "rdr-midnight-horde-launches-in-early-access",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 1,
+      "title": "Midnight Horde sets Early Access date",
+      "dek": "Gothic parkour roguelite hits Steam Early Access on February 15, 2027.",
+      "body": [
+        "Carry Castle's Midnight Horde launches in Early Access on PC via Steam on February 15, 2027.",
+        "It is a gothic horror action roguelite with vertical parkour, set in an early-1900s medieval European city."
+      ],
+      "date": "2026-12-09",
+      "when": "2027-02-15",
+      "tags": [
+        "early access",
+        "roguelite"
+      ],
+      "genre": "Roguelite",
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/midnight-horde-launches-in-early-access-on-february-15-2027",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Midnight-Horde-Date_12-09-26.jpg",
+      "random": true,
+      "added": "2026-12-10",
+      "nodes": [
+        "games",
+        "roguelite",
+        "early-access",
+        "pc",
+        "horror",
+        "gothic",
+        "medieval",
+        "dark",
+        "parkour",
+        "midnight-horde"
+      ]
+    },
+    {
+      "id": "rdr-ghost-of-tsushima-anime-gets-first-trail",
+      "franchise": "radar",
+      "kind": "tv",
+      "status": "upcoming",
+      "importance": 1,
+      "title": "Ghost of Tsushima: Legends anime gets first trailer",
+      "dek": "Crunchyroll's anime shows a brutal 1274 Mongol invasion; due 2028.",
+      "body": [
+        "Crunchyroll posted a first-look trailer on December 8 for the Ghost of Tsushima: Legends anime, set in 1274 during the Mongol invasion.",
+        "It shows massacres and oni arriving; mostly 3D animation. It arrives sometime in 2028."
+      ],
+      "date": "2026-12-08",
+      "when": "2026-12-08",
+      "tags": [
+        "ghost of tsushima",
+        "anime"
+      ],
+      "source": "GameSpot",
+      "url": "https://gamespot.com/articles/ghost-of-tsushima-anime-gets-first-trailer-and-it-looks-gruesome",
+      "also": [
+        "https://gematsu.com/2026/12/ghost-of-tsushima-legends-anime-first-look-trailer"
+      ],
+      "image": "https://www.gamespot.com/wp-content/uploads/2026/12/gotla-image.jpg?w=1280",
+      "random": true,
+      "added": "2026-12-10",
+      "nodes": [
+        "tv",
+        "ghost-of-tsushima-legends",
+        "anime-style",
+        "crunchyroll",
+        "samurai",
+        "mongol-invasion",
+        "historical",
+        "oni",
+        "monsters",
+        "grim",
+        "trailer",
+        "release-date",
+        "ghost-of-tsushima"
+      ]
+    },
+    {
+      "id": "rdr-ex-blizzard-cco-s-studio-shuts-down-afte",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Arkheron studio closing, servers end December 31",
+      "dek": "Rob Pardo's Bonfire Studios shuts after weak Early Access.",
+      "body": [
+        "Bonfire Studios, founded by ex-Blizzard CCO Rob Pardo, is closing after Arkheron's Early Access fell short on players and revenue.",
+        "Funding has run out. Arkheron servers shut down on December 31."
+      ],
+      "date": "2026-12-08",
+      "when": "2026-12-31",
+      "tags": [
+        "arkheron",
+        "shutdown"
+      ],
+      "source": "PC Gamer",
+      "url": "https://pcgamer.com/games/action/ex-blizzard-ccos-studio-shuts-down-after-its-first-games-early-access-were-clearly-much-better-at-making-games-than-we-are-at-marketing-them",
+      "image": "https://cdn.mos.cms.futurecdn.net/oLrVTyJmcbJF6e84fPKViX-1920-80.png",
+      "random": true,
+      "added": "2026-12-10",
+      "nodes": [
+        "games",
+        "business-news",
+        "early-access",
+        "bonfire-studios",
+        "rob-pardo",
+        "grim",
+        "arkheron"
+      ]
+    },
+    {
+      "id": "rdr-gunny-ascend-launches-february-11-2027-f",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 1,
+      "title": "Gunny Ascend dated February 11, 2027, adds consoles",
+      "dek": "Roguelite puzzle game adds Xbox and Switch versions and a Psychonauts hero.",
+      "body": [
+        "Gunny Ascend launches February 11, 2027 on Xbox Series, Switch and PC via Steam; console versions are newly announced.",
+        "Raz from Psychonauts joins a roster of over 55 playable indie characters."
+      ],
+      "date": "2026-12-08",
+      "when": "2027-02-11",
+      "tags": [
+        "roguelite",
+        "puzzle"
+      ],
+      "genre": "Roguelite puzzle",
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/gunny-ascend-launches-february-11-2027-for-xbox-series-switch-and-pc",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Gunny-Ascend-Date_12-08-26.jpg",
+      "random": true,
+      "added": "2026-12-10",
+      "nodes": [
+        "games",
+        "roguelite",
+        "puzzle",
+        "indie",
+        "xbox-series",
+        "switch",
+        "pc",
+        "release-date",
+        "psychonauts",
+        "gunny-ascend",
+        "console"
+      ]
+    },
+    {
+      "id": "rdr-surprise-fallout-s-cat-themed-hidden-obj",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Fallout cat hidden-object game out now",
+      "dek": "A Wasteland Full of Cats is out, with pet updates in Fallout 76 and Shelter.",
+      "body": [
+        "Bethesda released A Wasteland Full of Cats, a hidden-object game by Devcats where you find cats that escaped a Vault. Up to $250,000 of its revenue share goes to Dallas Pets Alive.",
+        "Fallout 76 got pet summoning on December 1. Fallout Shelter gets baby deathclaws from December 11 through January 15."
+      ],
+      "date": "2026-12-09",
+      "when": "2026-12-09",
+      "tags": [
+        "fallout",
+        "cats"
+      ],
+      "genre": "Hidden object",
+      "source": "PC Gamer",
+      "url": "https://pcgamer.com/games/fallout/surprise-fallouts-cat-themed-hidden-object-spin-off-is-out-today-as-part-of-a-larger-celebration-of-pets-in-fallout",
+      "image": "https://cdn.mos.cms.futurecdn.net/ihCVmjEU6bvoWnNujnhjbc-1920-80.jpg",
+      "random": true,
+      "added": "2026-12-10",
+      "nodes": [
+        "games",
+        "hidden-object",
+        "cats",
+        "fallout",
+        "bethesda",
+        "comedic",
+        "wholesome",
+        "a-wasteland-full-of-cats",
+        "devcats",
+        "fallout-76"
+      ]
+    },
+    {
+      "id": "rdr-ananta-game-overview-trailer-ps5-pre-ord",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "ANANTA PS5 pre-orders open, launch January 15",
+      "dek": "Free-to-play urban RPG gets an overview trailer and a pre-order pack.",
+      "body": [
+        "NetEase's ANANTA has an eight-minute overview trailer and PS5 pre-orders with a Pre-order Supply Pack.",
+        "It is free-to-play and launches January 15, 2027."
+      ],
+      "date": "2026-12-07",
+      "when": "2027-01-15",
+      "tags": [
+        "ananta",
+        "pre-order"
+      ],
+      "genre": "Open-world RPG",
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/ananta-game-overview-trailer-ps5-pre-orders-now-available",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/ANANTA-PS5-Pre-Order_12-07-26.jpg",
+      "random": true,
+      "added": "2026-12-10",
+      "nodes": [
+        "games",
+        "free-to-play",
+        "urban",
+        "rpg",
+        "ps5",
+        "trailer",
+        "release-date",
+        "ananta",
+        "netease"
+      ]
+    },
+    {
+      "id": "rdr-after-5-years-pokemon-like-dokev-reemerg",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "DokeV gameplay reveal set for December 16",
+      "dek": "Pearl Abyss shows the Pokémon-like game after five years of quiet.",
+      "body": [
+        "Pearl Abyss will hold a DokeV gameplay reveal on December 16 at 6am PT / 9am ET / 2pm GMT, with a 40-second teaser out.",
+        "It is now a creature-collecting open-world action-adventure. Launch is targeted for the second half of 2028."
+      ],
+      "date": "2026-12-09",
+      "when": "2026-12-16",
+      "tags": [
+        "dokev",
+        "reveal"
+      ],
+      "genre": "Action-adventure",
+      "source": "GamesRadar+",
+      "url": "https://gamesradar.com/games/open-world/after-5-years-pokemon-like-dokev-reemerges-as-pearl-abyss-promises-a-proper-gameplay-reveal-for-its-next-open-world-game-after-crimson-desert",
+      "image": "https://cdn.mos.cms.futurecdn.net/TUEAJ9oAs8W9gjHottudzM-1920-80.png",
+      "video": {
+        "id": "v3n_U61i72c",
+        "kind": "video",
+        "title": "2026 Gameplay Teaser | DokeV",
+        "by": "DokeV",
+        "thumb": "https://i.ytimg.com/vi/v3n_U61i72c/maxresdefault.jpg"
+      },
+      "random": true,
+      "added": "2026-12-10",
+      "nodes": [
+        "games",
+        "pokemon",
+        "open-world",
+        "action",
+        "adventure",
+        "monsters",
+        "trailer",
+        "release-date",
+        "dokev",
+        "pearl-abyss"
+      ]
+    },
+    {
+      "id": "rdr-blizzard-will-need-to-reset-everyone-s-w",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "live",
+      "importance": 3,
+      "title": "WoW UI rollback after Midnight bug wiped settings",
+      "dek": "Blizzard rolls back keybinds and macros for everyone on Dec 9/10.",
+      "body": [
+        "A bug tied to the Talebound mode wiped keybinds, macros and UI settings for some WoW: Midnight players.",
+        "Blizzard will restore a pre-update backup during downtime on Dec 9 (Dec 10 in EU, KR, TW). Players who changed settings after the December 1/2 patch should back up their UIs first."
+      ],
+      "date": "2026-12-08",
+      "when": "2026-12-09",
+      "tags": [
+        "wow",
+        "bug"
+      ],
+      "genre": "MMO",
+      "source": "PC Gamer",
+      "url": "https://pcgamer.com/games/world-of-warcraft/blizzard-will-need-to-reset-everyones-wow-ui-after-midnights-latest-update-which-deleted-macros-keybindings-and-more-for-some-players",
+      "image": "https://cdn.mos.cms.futurecdn.net/NMkcWYnUiW6Fr8h3UReQXR-1920-80.png",
+      "random": true,
+      "added": "2026-12-10",
+      "nodes": [
+        "games",
+        "bug",
+        "patch-notes",
+        "pc",
+        "world-of-warcraft-midnight",
+        "blizzard"
+      ]
+    },
+    {
+      "id": "rdr-the-hong-kong-massacre-dlc-the-reaper-an",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 1,
+      "title": "Hong Kong Massacre DLC The Reaper out December 17",
+      "dek": "$2.99 DLC adds 12 scenarios; consoles follow in early 2027.",
+      "body": [
+        "The Reaper launches on PC December 17 for $2.99, with console versions in early 2027.",
+        "It adds 12 scenarios over four maps: one new, three redesigned."
+      ],
+      "date": "2026-12-08",
+      "when": "2026-12-17",
+      "tags": [
+        "dlc",
+        "shooter"
+      ],
+      "genre": "Top-down shooter",
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/the-hong-kong-massacre-dlc-the-reaper-announced",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Hong-Kong-Massacre-DLC_12-08-26.jpg",
+      "random": true,
+      "added": "2026-12-10",
+      "nodes": [
+        "games",
+        "dlc",
+        "crime",
+        "action",
+        "pc",
+        "release-date",
+        "dark",
+        "the-reaper",
+        "console"
+      ]
+    },
+    {
+      "id": "rdr-after-its-demo-was-cancelled-to-avoid-ai",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Drunken Goddess Reflux hits 128K players on Steam",
+      "dek": "The roguelite once pulled its demo over AI clone fears and now tops charts.",
+      "body": [
+        "Drunken Goddess Reflux peaked at 128,399 concurrent players in two days, ranking above Slay the Spire 2 and Call of Duty on Steam.",
+        "It has 96% positive reviews from 5,484. It is a drinking roguelite between a deckbuilder and Russian roulette."
+      ],
+      "date": "2026-12-10",
+      "tags": [
+        "steam",
+        "roguelite"
+      ],
+      "genre": "Roguelite",
+      "source": "PC Gamer",
+      "url": "https://pcgamer.com/games/roguelike/after-its-demo-was-cancelled-to-avoid-ai-vibe-coders-drunken-goddess-reflux-scores-a-spot-on-steams-most-played-list-with-128-399-concurrent-players-in-just-2-days",
+      "image": "https://cdn.mos.cms.futurecdn.net/wfJJ98tuFh9XAYfNfbJbsH-1920-80.jpg",
+      "random": true,
+      "added": "2026-12-10",
+      "nodes": [
+        "games",
+        "ai",
+        "roguelite",
+        "comedic",
+        "pc",
+        "drunken-goddess-reflux",
+        "slay-the-spire-2",
+        "call-of-duty",
+        "review"
+      ]
+    },
+    {
+      "id": "rdr-raiden-fighters-remix-collection-coming",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Raiden Fighters Remix Collection comes to PC December 24",
+      "dek": "The shmup collection reaches Steam after its February console release.",
+      "body": [
+        "H2 Interactive and MOSS will release Raiden Fighters Remix Collection on Steam on December 24.",
+        "It launched on PS5, PS4 and Switch on February 26, with three arcade classics, a remix soundtrack and practice mode."
+      ],
+      "date": "2026-12-10",
+      "when": "2026-12-24",
+      "tags": [
+        "shmup",
+        "pc"
+      ],
+      "genre": "Shoot 'em up",
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/raiden-fighters-remix-collection-coming-to-pc-on-december-24",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Raiden-Fighters-Remix-Steam_12-10-26.jpg",
+      "random": true,
+      "added": "2026-12-10",
+      "nodes": [
+        "games",
+        "release-date",
+        "pc",
+        "ps5",
+        "ps4",
+        "switch",
+        "shmup",
+        "raiden-fighters-remix-collection",
+        "h2-interactive",
+        "console"
+      ]
+    },
+    {
+      "id": "rdr-action-adventure-metroidvania-game-xplor",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 1,
+      "title": "Metroidvania Xplorite launches March 18, 2027",
+      "dek": "Hand-drawn sci-fi Metroidvania heads to PS5, Xbox, Switch and PC.",
+      "body": [
+        "Xplorite launches March 18, 2027 on PS5, Xbox Series, Switch and PC via Steam.",
+        "You play Sy hunting for a missing expedition on planet Nargal, using drones in combat."
+      ],
+      "date": "2026-12-08",
+      "when": "2027-03-18",
+      "tags": [
+        "metroidvania"
+      ],
+      "genre": "Metroidvania",
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/action-adventure-metroidvania-game-xplorite-launches-march-18-2027-for-ps5-xbox-series-switch-and-pc",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Xplroite-Date_12-08-26.jpg",
+      "random": true,
+      "added": "2026-12-10",
+      "nodes": [
+        "games",
+        "metroidvania",
+        "sci-fi",
+        "space",
+        "exploration",
+        "adventure",
+        "release-date",
+        "ps5",
+        "xbox-series",
+        "switch",
+        "pc",
+        "xplorite"
+      ]
+    },
+    {
+      "id": "rdr-tabletop-simulator-creator-declares-the",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "live",
+      "importance": 1,
+      "title": "Tabletop Simulator dev denies AI assets in 2.0",
+      "dek": "Berserk Games says 2.0 beta uses zero AI assets after community suspicion.",
+      "body": [
+        "Tabletop Simulator 2.0 entered public beta last week, with a new interface, object editor, 16-player support and a refreshed physics engine.",
+        "Steam users accused it of using AI; the creator declared it uses zero AI assets."
+      ],
+      "date": "2026-12-06",
+      "tags": [
+        "tabletop simulator",
+        "ai"
+      ],
+      "source": "PC Gamer",
+      "url": "https://pcgamer.com/gaming-industry/game-development/tabletop-simulator-creator-declares-the-game-uses-zero-ai-assets-after-its-massive-2-0-update-arouses-suspicion-from-the-community",
+      "image": "https://cdn.mos.cms.futurecdn.net/7BKKib2p2SM8ETKW58K4RX-1920-80.jpg",
+      "random": true,
+      "added": "2026-12-10",
+      "nodes": [
+        "games",
+        "ai",
+        "pc",
+        "tabletop-simulator",
+        "berserk-games"
+      ]
+    },
+    {
+      "id": "rdr-flatout-4-total-insanity-vr-for-ps-vr2-l",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "FlatOut 4 VR comes to PS VR2 on December 15",
+      "dek": "The VR racer reaches PS VR2 next week; a Quest version is planned.",
+      "body": [
+        "FlatOut 4: Total Insanity VR launches on PS VR2 on December 15.",
+        "It reached Early Access on SteamVR May 7 and full release October 23. A Quest version is planned."
+      ],
+      "date": "2026-12-08",
+      "when": "2026-12-15",
+      "tags": [
+        "vr",
+        "racing"
+      ],
+      "genre": "Racing",
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/flatout-4-total-insanity-vr-for-ps-vr2-launches-december-15",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/FlatOut-4-VR_12-08-26.jpg",
+      "random": true,
+      "added": "2026-12-10",
+      "nodes": [
+        "games",
+        "racing",
+        "vr",
+        "ps-vr2",
+        "release-date",
+        "early-access",
+        "flatout-4-total-insanity-vr"
+      ]
+    },
+    {
+      "id": "rdr-rockbeasts-launches-january-27-2027-for",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 1,
+      "title": "Rockbeasts launches January 27, 2027",
+      "dek": "Critical Role's band management RPG gets a date and $29.99 price.",
+      "body": [
+        "Rockbeasts launches January 27, 2027 on PS5 and PC for $29.99; Xbox Series and Switch 2 follow later in 2027.",
+        "Episodes 1 to 5 arrive at launch, with weekly episode packs through February. A PC demo of Episodes 1 to 3 is available."
+      ],
+      "date": "2026-12-08",
+      "when": "2027-01-27",
+      "tags": [
+        "rpg",
+        "critical role"
+      ],
+      "genre": "Band management RPG",
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/rockbeasts-launches-january-27-2027-for-ps5-and-pc-later-in-2027-for-xbox-series-and-switch-2",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Rockbeasts-Date_12-07-26.jpg",
+      "random": true,
+      "added": "2026-12-10",
+      "nodes": [
+        "games",
+        "rpg",
+        "ps5",
+        "pc",
+        "xbox-series",
+        "switch-2",
+        "release-date",
+        "band-management",
+        "rockbeasts",
+        "critical-role",
+        "switch"
+      ]
+    },
+    {
+      "id": "rdr-corpse-party-ii-darkness-distortion-adds",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 1,
+      "title": "Corpse Party II delayed to July 2027, Switch 2 added",
+      "dek": "The horror sequel slips from 2026 to July 22, 2027.",
+      "body": [
+        "Corpse Party II: Darkness Distortion moves from 2026 to July 22, 2027 worldwide.",
+        "It adds a digital-only Switch 2 version, joining PS5, PS4, Switch and PC."
+      ],
+      "date": "2026-12-08",
+      "when": "2027-07-22",
+      "tags": [
+        "delay",
+        "horror"
+      ],
+      "genre": "Horror",
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/corpse-party-ii-darkness-distortion-adds-switch-2-version-delayed-to-july-22-2027",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Corpse-Party-2-Date_12-08-26.jpg",
+      "random": true,
+      "added": "2026-12-10",
+      "nodes": [
+        "games",
+        "horror",
+        "dark",
+        "switch-2",
+        "ps5",
+        "ps4",
+        "switch",
+        "pc",
+        "release-date",
+        "corpse-party-ii-darkness-distortion"
+      ]
+    },
+    {
+      "id": "rdr-new-crimson-desert-patch-increases-the-g",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "live",
+      "importance": 2,
+      "title": "Crimson Desert patch raises Greymane cap to 100",
+      "dek": "New patch lifts recruits from 30 to 100 and fixes PS5 and Xbox S crashes.",
+      "body": [
+        "The Honorary Greymane limit rises from 30 to 100. Castle construction now takes exactly seven days of in-game time.",
+        "Crashes on PS5 during character creation and Xbox Series S memory issues are fixed.",
+        "The patch is unavailable on Mac for now."
+      ],
+      "date": "2026-12-10",
+      "when": "2026-12-10",
+      "tags": [
+        "crimson desert",
+        "patch"
+      ],
+      "source": "GamesRadar+",
+      "url": "https://gamesradar.com/games/open-world/new-crimson-desert-update-increases-the-amount-of-greymanes-you-can-recruit-to-100-for-maximum-quest-assistance-and-makes-your-weddings-look-a-bit-less-lonely",
+      "image": "https://cdn.mos.cms.futurecdn.net/JLomMtQi9xoCcR8a7C4baA-1920-80.jpg",
+      "random": true,
+      "added": "2026-12-10",
+      "nodes": [
+        "games",
+        "patch-notes",
+        "open-world",
+        "medieval",
+        "fantasy",
+        "ps5",
+        "xbox-series",
+        "pc",
+        "crimson-desert"
+      ]
+    },
+    {
+      "id": "rdr-control-resonant-version-1-5-update-now",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "live",
+      "importance": 2,
+      "title": "CONTROL Resonant 1.5 adds Photo Mode and Story Mode",
+      "dek": "Update adds a narrative-focused Story Mode, outfits, and a PC demo.",
+      "body": [
+        "Remedy's version 1.5 for CONTROL Resonant adds Photo Mode, a Story Mode with less combat, new outfits and cosmetics, and Quick Spectral Super Resolution on PS5.",
+        "A PC demo is now on Steam. The game is on PS5, Xbox Series and PC."
+      ],
+      "date": "2026-12-10",
+      "when": "2026-12-10",
+      "tags": [
+        "control resonant",
+        "update"
+      ],
+      "genre": "Action RPG",
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/control-resonant-version-1-5-update-now-available-adds-photo-mode-narrative-focused-story-mode-and-more",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/CONTROL-Resonant-Update-1-5_12-10-26.jpg",
+      "random": true,
+      "added": "2026-12-10",
+      "nodes": [
+        "games",
+        "patch-notes",
+        "single-player",
+        "action",
+        "ps5",
+        "xbox-series",
+        "pc",
+        "control-resonant",
+        "remedy"
+      ]
+    },
+    {
       "id": "rdr-hand-drawn-polar-action-adventure-game-k",
       "franchise": "radar",
       "kind": "game",
@@ -824,6 +1674,13 @@
       "source": "Gematsu",
       "url": "https://gematsu.com/2026/12/demi-and-the-fractured-dream-launches-february-11-2027",
       "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Demi-Fractured-Dream_12-09-26.jpg",
+      "video": {
+        "id": "Fe039fXIueY",
+        "kind": "video",
+        "title": "Demi and the Fractured Dream | Release Date Trailer",
+        "by": "XBOX",
+        "thumb": "https://i.ytimg.com/vi/Fe039fXIueY/maxresdefault.jpg"
+      },
       "random": true,
       "added": "2026-12-10",
       "nodes": [
@@ -1046,6 +1903,13 @@
       "source": "Gematsu",
       "url": "https://gematsu.com/2026/12/rizz-dungeon-skeleton-key-to-my-heart-launches-february-9-2027",
       "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Rizz-Dungeon-Date_12-09-26.jpg",
+      "video": {
+        "id": "npONFqwjACs",
+        "kind": "video",
+        "title": "Rizz Dungeon: Skeleton Key to My Heart - Official Release Date Trailer | Women Led Games Showcase 20",
+        "by": "GameTrailers",
+        "thumb": "https://i.ytimg.com/vi/npONFqwjACs/maxresdefault.jpg"
+      },
       "random": true,
       "added": "2026-12-10",
       "nodes": [
@@ -1941,158 +2805,94 @@
       ]
     },
     {
-      "id": "rdr-crusader-kings-3-game-director-admits-to",
-      "franchise": "radar",
+      "id": "trl-behind-strings-finals",
+      "franchise": "finals",
       "kind": "game",
-      "status": "live",
+      "status": "out",
       "importance": 2,
-      "title": "Crusader Kings 3 director admits AI in DLC writing",
-      "dek": "Alexander Oltner says he used AI for Silk & Silver events and some writing falls below standards.",
+      "title": "BEHIND THE STRINGS – THE FINALS",
+      "dek": "Trailer from The Finals' channel.",
       "body": [
-        "Players suspected AI in Crusader Kings 3's Silk & Silver DLC, released last month. Game director Alexander Oltner confirmed he used AI tools to write events.",
-        "He called the bigger problem that the results were not checked, saying some events are significantly below quality standards, and Paradox will address this."
-      ],
-      "date": "2026-12-05",
-      "tags": [
-        "crusader kings 3",
-        "ai",
-        "dlc"
-      ],
-      "genre": "Strategy",
-      "source": "PC Gamer",
-      "url": "https://pcgamer.com/games/strategy/crusader-kings-3-game-director-admits-to-using-ai-in-writing-its-latest-dlc-but-claims-the-bigger-problem-is-he-didnt-let-anyone-check-the-results-a-portion-of-the-events-have-writing-that-is-significantly-below-our-quality-standards",
-      "image": "https://cdn.mos.cms.futurecdn.net/KnMdGwd3NGtjAtBQThgyZX-1920-80.jpg",
-      "random": true,
-      "added": "2026-12-09",
-      "nodes": [
-        "games",
-        "crusader-kings-3",
-        "paradox",
-        "grand-strategy",
-        "ai",
-        "dlc",
-        "silk-and-silver",
-        "interview",
-        "business-news"
-      ]
-    },
-    {
-      "id": "rdr-monster-chef-launches-in-q3-2027",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "upcoming",
-      "importance": 1,
-      "title": "Monster Chef dated Q3 2027 on PC",
-      "dek": "A roguelite hack-and-slash where you cook monsters for your inn's customers.",
-      "body": [
-        "Monster Chef launches on PC via Steam in Q3 2027, Studio Pizza announced.",
-        "You play Pranzo, a novice chef knight in the world of Delizia, fighting monsters, cooking them and feeding inn customers."
+        "Music is your constant companion in the Arena…",
+        "Let’s join Carl & Olof from THE FINALS Audio Team as they pull back the curtain on the PRIME TIME Soundtrack and offer you a look behind the scenes!",
+        "That is The Finals' own description of the video."
       ],
       "date": "2026-12-09",
       "tags": [
-        "pc",
-        "roguelite"
+        "trailer"
       ],
-      "genre": "Roguelite",
-      "source": "Gematsu",
-      "url": "https://gematsu.com/2026/12/monster-chef-launches-in-q3-2027",
-      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Monster-Chef-Release-Window_12-09-26.jpg",
-      "random": true,
-      "added": "2026-12-09",
-      "nodes": [
-        "games",
-        "monster-chef",
-        "roguelite",
-        "hack-and-slash",
-        "cooking",
-        "fantasy",
-        "monsters",
-        "comedic",
-        "pc",
-        "release-date"
-      ]
+      "source": "The Finals",
+      "url": "https://www.youtube.com/watch?v=oChjZjD0bZo",
+      "image": "https://i.ytimg.com/vi/oChjZjD0bZo/maxresdefault.jpg",
+      "video": {
+        "id": "oChjZjD0bZo",
+        "kind": "video",
+        "title": "BEHIND THE STRINGS | THE FINALS",
+        "by": "THE FINALS",
+        "thumb": "https://i.ytimg.com/vi/oChjZjD0bZo/maxresdefault.jpg"
+      },
+      "reel": true,
+      "about": "A behind-the-scenes video about THE FINALS, the Arena game show shooter. Audio team members Carl and Olof talk through the making of the PRIME TIME soundtrack, so this is about the music rather than new gameplay."
     },
     {
-      "id": "rdr-microsoft-confirms-some-pcs-aren-t-start",
-      "franchise": "radar",
-      "kind": "article",
-      "status": "live",
-      "importance": 3,
-      "title": "Windows update stops some PCs booting",
-      "dek": "Microsoft confirms an old driver from disc-burning software breaks startup after the update.",
-      "body": [
-        "Microsoft says the late October update KB5127936 can leave PCs restarting repeatedly or stuck at the Windows logo if they have Photoshop Elements 9 or older Roxio, Corel or Sonic software.",
-        "The cause is version 3.1.16 of the PxHlpa64.sys driver. Check it in C:\\Windows\\System32\\drivers via Properties and Details, and update the software then restart."
-      ],
-      "date": "2026-12-04",
-      "tags": [
-        "windows",
-        "bug",
-        "pc"
-      ],
-      "source": "PC Gamer",
-      "url": "https://pcgamer.com/software/windows/microsoft-confirms-some-pcs-arent-starting-after-the-latest-windows-update-and-gives-a-whole-string-of-commands-to-get-them-working",
-      "image": "https://cdn.mos.cms.futurecdn.net/zyVbUadgdCMF66LuN3cMge-1920-80.jpg",
-      "random": true,
-      "added": "2026-12-09",
-      "nodes": [
-        "games",
-        "windows-update",
-        "pc",
-        "bug",
-        "driver",
-        "microsoft",
-        "release-date",
-        "tech-support"
-      ]
-    },
-    {
-      "id": "rdr-talaka-launches-january-21-2027",
+      "id": "trl-dispatch-mobile-launch",
       "franchise": "radar",
       "kind": "game",
-      "status": "upcoming",
-      "importance": 1,
-      "title": "Roguelite Talaka dated January 21, 2027",
-      "dek": "Afro-Brazilian mythology roguelite comes to consoles and PC.",
+      "status": "out",
+      "importance": 2,
+      "title": "Dispatch – Mobile Launch Trailer",
+      "dek": "Trailer from IGN's channel; the same one is on Indie Games Hub.",
       "body": [
-        "Talaka launches January 21, 2027 on PS5, Xbox Series, Switch 2, PS4, Xbox One, Switch and PC via Steam. Acclaim publishes and Potato Kid develops.",
-        "It is a fast-paced, combat-driven roguelite based on Afro-Brazilian mythology, with weapons and power-ups tied to each Orisha."
+        "Here's a look at the Mobile Launch Trailer for Dispatch, the hit comedic superhero adventure game developed by AdHoc Studio. Players can take the adventures of a misfit group of villains turned heroes on the go with the mobile release.",
+        "That is IGN's own description of the video. The same trailer is on Indie Games Hub too; one upload is shown, and the channels take turns."
       ],
-      "date": "2026-12-08",
-      "when": "2027-01-21",
+      "date": "2026-12-09",
       "tags": [
-        "release date",
-        "roguelite"
+        "trailer",
+        "launch"
       ],
-      "genre": "Roguelite",
-      "source": "Gematsu",
-      "url": "https://gematsu.com/2026/12/talaka-launches-january-21-2027",
-      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Talaka_12-05-26.jpeg",
+      "source": "IGN",
+      "url": "https://www.youtube.com/watch?v=djKKnziBqYA",
+      "image": "https://i.ytimg.com/vi/djKKnziBqYA/maxresdefault.jpg",
       "video": {
-        "id": "IebosohgtDk",
+        "id": "djKKnziBqYA",
         "kind": "video",
-        "title": "Talaka - Release Date Trailer | PS5 & PS4 Games",
-        "by": "PlayStation",
-        "thumb": "https://i.ytimg.com/vi/IebosohgtDk/maxresdefault.jpg"
+        "title": "Dispatch - Official Mobile Launch Trailer",
+        "by": "IGN",
+        "thumb": "https://i.ytimg.com/vi/djKKnziBqYA/maxresdefault.jpg"
       },
-      "random": true,
-      "added": "2026-12-09",
-      "nodes": [
-        "games",
-        "talaka",
-        "roguelite",
-        "action",
-        "afro-brazilian-mythology",
-        "folklore",
-        "combat",
-        "ps5",
-        "xbox-series",
-        "switch-2",
-        "pc",
-        "release-date",
-        "acclaim",
-        "console"
-      ]
+      "reel": true,
+      "about": "A game about a misfit group of villains turned heroes, from AdHoc Studio. This trailer announces the mobile release, which lets players take the comedic superhero adventure with them on the go."
+    },
+    {
+      "id": "trl-koshmar-last-reverie-playtest",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Koshmar: The Last Reverie – Playtest Launch Trailer – Women Led Games Showcase 2026",
+      "dek": "Trailer from GameTrailers' channel; the same one is on IGN and Indie Games Hub.",
+      "body": [
+        "Don't miss the Playtest Launch Trailer for Koshmar: The Last Reverie, a fast-paced third-person action-adventure with roguelite and RPG elements developed by Purple Ray Studio. Players will embody Violet, a young lucid dreamer who enters other people’s nightmares to uncover the mystery behind a spreading sleeping sickness.",
+        "That is GameTrailers' own description of the video. The same trailer is on IGN and Indie Games Hub too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-09",
+      "tags": [
+        "trailer",
+        "launch"
+      ],
+      "source": "GameTrailers",
+      "url": "https://www.youtube.com/watch?v=yxu0c7fP3is",
+      "image": "https://i.ytimg.com/vi/yxu0c7fP3is/maxresdefault.jpg",
+      "video": {
+        "id": "yxu0c7fP3is",
+        "kind": "video",
+        "title": "Koshmar: The Last Reverie - Official Playtest Launch Trailer | Women Led Games Showcase 2026",
+        "by": "GameTrailers",
+        "thumb": "https://i.ytimg.com/vi/yxu0c7fP3is/maxresdefault.jpg"
+      },
+      "reel": true,
+      "about": "A game about Violet, a young lucid dreamer who enters other people's nightmares to uncover the mystery behind a spreading sleeping sickness. Purple Ray Studio's fast-paced third-person action-adventure has roguelite and RPG elements. The trailer launches its playtest."
     },
     {
       "id": "trl-neuromancer-vitals",
@@ -2121,7 +2921,8 @@
         "by": "Apple TV",
         "thumb": "https://i.ytimg.com/vi/jH0_d4i72WQ/maxresdefault.jpg"
       },
-      "reel": true
+      "reel": true,
+      "about": "A TV show based on William Gibson's cyberpunk novel Neuromancer, from Apple TV. This short teaser, titled Vitals, gives only a brief taste and keeps its story back. The description gives no further detail."
     },
     {
       "id": "trl-sonic-hedgehog",
@@ -2187,6 +2988,36 @@
       "about": "A movie about a galaxy threatened again, forty years after the first Spaceballs, by a menace that vows to bring back the past. This teaser is the first look at the sequel. It shows Rick Moranis returning as Dark Helmet, with Mel Brooks, Bill Pullman, Josh Gad and Keke Palmer in the cast."
     },
     {
+      "id": "trl-static-hour",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Static Hour – Gameplay Trailer – Women Led Games Showcase 2026",
+      "dek": "Trailer from IGN's channel; the same one is on Indie Games Hub.",
+      "body": [
+        "Check out the Gameplay Trailer for Static Hour, a 1980s newsroom thriller developed by Barkbyte Interactive. Players will decide what goes on air during a mysterious lockdown. Uncover a story you can’t see but only hear, and choose which voices make it to air. Every broadcast pushes the town closer to the truth or deeper into panic. Static Hour is coming soon to PC (Steam and GOG).",
+        "That is IGN's own description of the video. The same trailer is on Indie Games Hub too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-09",
+      "tags": [
+        "trailer",
+        "gameplay"
+      ],
+      "source": "IGN",
+      "url": "https://www.youtube.com/watch?v=1FWECFMLNWc",
+      "image": "https://i.ytimg.com/vi/1FWECFMLNWc/maxresdefault.jpg",
+      "video": {
+        "id": "1FWECFMLNWc",
+        "kind": "video",
+        "title": "Static Hour - Official Gameplay Trailer | Women Led Games Showcase 2026",
+        "by": "IGN",
+        "thumb": "https://i.ytimg.com/vi/1FWECFMLNWc/maxresdefault.jpg"
+      },
+      "reel": true,
+      "about": "A game about running a radio newsroom in the 1980s during a mysterious lockdown, from Barkbyte Interactive. Players choose which voices go on air, and each broadcast pushes the town toward the truth or into panic. This trailer shows gameplay for the first time."
+    },
+    {
       "id": "trl-twin-peaks-game-announcement",
       "franchise": "radar",
       "kind": "game",
@@ -2218,6 +3049,36 @@
       },
       "reel": true,
       "about": "A game about the town of Twin Peaks and the case of Laura Palmer, whose body is found wrapped in plastic. This announcement reveals it as a surreal, retro-styled detective adventure that retells the case, and shows the game for the first time."
+    },
+    {
+      "id": "trl-wish-upon-llama-launch",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Wish Upon A Llama – Launch Trailer",
+      "dek": "Trailer from PlayStation's channel; the same one is on IGN and Indie Games Hub.",
+      "body": [
+        "Wish Upon A Llama is a cozy life sim RPG for animal lovers! As Llama Town's rancher, breed and raise adorable furry friends while rekindling a forgotten bond between the community and animals. Get to know the townsfolk, build lasting friendships, and perhaps discover romance. Adventure awaits! Wish Upon A Llama is out now on PS5 and PS4!",
+        "That is PlayStation's own description of the video. The same trailer is on IGN and Indie Games Hub too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-09",
+      "tags": [
+        "trailer",
+        "launch"
+      ],
+      "source": "PlayStation",
+      "url": "https://www.youtube.com/watch?v=UgXINxVjUQk",
+      "image": "https://i.ytimg.com/vi/UgXINxVjUQk/maxresdefault.jpg",
+      "video": {
+        "id": "UgXINxVjUQk",
+        "kind": "video",
+        "title": "Wish Upon A Llama - Launch Trailer | PS5 & PS4 Games",
+        "by": "PlayStation",
+        "thumb": "https://i.ytimg.com/vi/UgXINxVjUQk/maxresdefault.jpg"
+      },
+      "reel": true,
+      "about": "A game about ranching in Llama Town, where players breed and raise animals and rebuild the bond between the community and its animals. The cozy life sim RPG also lets players befriend townsfolk and find romance. This trailer marks its launch on PS5 and PS4."
     },
     {
       "id": "trl-ancestors-humankind-odyssey-launch",
@@ -2370,6 +3231,7 @@
         "thumb": "https://i.ytimg.com/vi/7-H5jiGZeTM/maxresdefault.jpg"
       },
       "reel": true,
+      "about": "A movie about the Titans Godzilla and Kong, the next entry in the Warner Bros. MonsterVerse. This teaser sets the theatrical release for March 26 and hints that reigns must end, but it shows little of the story.",
       "added": "2026-12-09",
       "nodes": [
         "film",
@@ -2456,6 +3318,66 @@
       ]
     },
     {
+      "id": "trl-hayaku-island-of-darkness-demo",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Hayaku! Island of Darkness – Demo Launch Trailer – Latin-American Games Showcase 2026",
+      "dek": "Trailer from GameTrailers' channel; the same one is on IGN and Indie Games Hub.",
+      "body": [
+        "Get a look at the Demo Launch Trailer for Hayaku! Island of Darkness, a fast-paced retro Metroidvania game developed by Wabisabi Games. Players will explore an interconnected island cut off from the outside world, unlock movement abilities, fight evil Tenebris monsters, and customize your \"Power Armor\" mecha with interchangeable parts. Hayaku!",
+        "That is GameTrailers' own description of the video. The same trailer is on IGN and Indie Games Hub too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-08",
+      "tags": [
+        "trailer",
+        "launch"
+      ],
+      "source": "GameTrailers",
+      "url": "https://www.youtube.com/watch?v=1RKPbeLH0i0",
+      "image": "https://i.ytimg.com/vi/1RKPbeLH0i0/maxresdefault.jpg",
+      "video": {
+        "id": "1RKPbeLH0i0",
+        "kind": "video",
+        "title": "Hayaku! Island of Darkness - Official Demo Launch Trailer | Latin-American Games Showcase 2026",
+        "by": "GameTrailers",
+        "thumb": "https://i.ytimg.com/vi/1RKPbeLH0i0/maxresdefault.jpg"
+      },
+      "reel": true,
+      "about": "A game about exploring an interconnected island cut off from the outside world and fighting evil Tenebris monsters. Wabisabi Games' fast-paced retro Metroidvania has players unlock movement abilities and customize a \"Power Armor\" mecha with interchangeable parts. The trailer launches a demo."
+    },
+    {
+      "id": "trl-hyperyuki-snowboard-syndicate-gameplay",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "HYPERyuki: Snowboard Syndicate – Gameplay Trailer",
+      "dek": "Trailer from Xbox's channel; the same one is on PlayStation.",
+      "body": [
+        "HYPERyuki: Snowboard Syndicate is coming to XBOX Series X|S ! Race, trick, and explore vibrant slopes from Tokyo to Mexico with 11 anime-inspired riders and 47 boards. Shred solo, with friends in 4-player split-screen, or online with up to 8 players.",
+        "That is Xbox's own description of the video. The same trailer is on PlayStation too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-08",
+      "tags": [
+        "trailer",
+        "gameplay"
+      ],
+      "source": "Xbox",
+      "url": "https://www.youtube.com/watch?v=kQ7dLR5o1ms",
+      "image": "https://i.ytimg.com/vi/kQ7dLR5o1ms/maxresdefault.jpg",
+      "video": {
+        "id": "kQ7dLR5o1ms",
+        "kind": "video",
+        "title": "HYPERyuki: Snowboard Syndicate - Gameplay Trailer",
+        "by": "XBOX",
+        "thumb": "https://i.ytimg.com/vi/kQ7dLR5o1ms/maxresdefault.jpg"
+      },
+      "reel": true,
+      "about": "A game about snowboarding, with 11 anime-inspired riders and 47 boards on slopes from Tokyo to Mexico. Players race, trick and explore solo, in 4-player split-screen or online with up to 8. This gameplay trailer announces the Xbox Series X|S version."
+    },
+    {
       "id": "trl-marathon-deathmatch-overview",
       "franchise": "radar",
       "kind": "game",
@@ -2528,6 +3450,36 @@
       "added": "2026-12-08"
     },
     {
+      "id": "trl-microsoft-flight-simulator-embraer-praetor-6",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Microsoft Flight Simulator – Embraer Praetor 600",
+      "dek": "Trailer from Xbox's channel; the same one is on PlayStation.",
+      "body": [
+        "The Praetor 600 is a super-midsize twin-engine business jet developed and manufactured by Brazilian aerospace company Embraer.",
+        "The jet is renowned for its comprehensive and technologically advanced glass cockpit, exceptional passenger comfort, and performance.This next-generation icon is fully integrated with Microsoft Flight Simulator 2024 and allows the virtual pilot to step into the flight deck of the most technologically advanced super-midsize business jet to date. The sky is calling!",
+        "That is Xbox's own description of the video. The same trailer is on PlayStation too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-08",
+      "tags": [
+        "trailer"
+      ],
+      "source": "Xbox",
+      "url": "https://www.youtube.com/watch?v=5ysdaQzEUSo",
+      "image": "https://i.ytimg.com/vi/5ysdaQzEUSo/maxresdefault.jpg",
+      "video": {
+        "id": "5ysdaQzEUSo",
+        "kind": "video",
+        "title": "Microsoft Flight Simulator | Embraer Praetor 600",
+        "by": "XBOX",
+        "thumb": "https://i.ytimg.com/vi/5ysdaQzEUSo/maxresdefault.jpg"
+      },
+      "reel": true,
+      "about": "An add-on for Microsoft Flight Simulator 2024 that adds the Embraer Praetor 600, a super-midsize twin-engine business jet from Brazil. It is fully integrated into the game and puts players in its advanced glass cockpit."
+    },
+    {
       "id": "trl-minecraft-deep-freeze",
       "franchise": "radar",
       "kind": "game",
@@ -2554,7 +3506,67 @@
         "thumb": "https://i.ytimg.com/vi/mexNAGKMWSY/maxresdefault.jpg"
       },
       "reel": true,
+      "about": "An update for Minecraft, The Deep Freeze adds ice caves filled with decorative and dangerous blocks, and the frostbite, a mob that throws ice balls. It also brings packed ice, snow brick sets, the full calcite block set, and a new music disc. It is out on Bedrock and Java.",
       "added": "2026-12-08"
+    },
+    {
+      "id": "trl-runescape-dragonwilds-luminance-gameplay",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "RuneScape: Dragonwilds – Luminance Gameplay Trailer",
+      "dek": "Trailer from Xbox's channel; the same one is on PlayStation.",
+      "body": [
+        "A new Elven adventure begins in RuneScape: Dragonwilds.",
+        "Explore the woodland refuge of Disgleiried, train Prayer all the way to 99, discover new Elven gear and give your home a fresh look with the new Elven Building Kit.",
+        "That is Xbox's own description of the video. The same trailer is on PlayStation too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-08",
+      "tags": [
+        "trailer",
+        "gameplay"
+      ],
+      "source": "Xbox",
+      "url": "https://www.youtube.com/watch?v=p_pv-U9qMv4",
+      "image": "https://i.ytimg.com/vi/p_pv-U9qMv4/maxresdefault.jpg",
+      "video": {
+        "id": "p_pv-U9qMv4",
+        "kind": "video",
+        "title": "RuneScape: Dragonwilds | Luminance Gameplay Trailer",
+        "by": "XBOX",
+        "thumb": "https://i.ytimg.com/vi/p_pv-U9qMv4/maxresdefault.jpg"
+      },
+      "reel": true,
+      "about": "An update for RuneScape: Dragonwilds, Luminance opens a new Elven adventure in the woodland refuge of Disgleiried. It lets players train Prayer to level 99, find new Elven gear, and redecorate their homes with the new Elven Building Kit."
+    },
+    {
+      "id": "trl-silver-palace-house-of-greed",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Silver Palace – House of Greed Trailer",
+      "dek": "Trailer from GameTrailers' channel; the same one is on IGN.",
+      "body": [
+        "Take a look at the House of Greed Trailer for Silver Palace, the hit action fantasy RPG developed by Elementa. Players will fight through an abandoned house to take on bosses and survive what secrets lie within. The House of Greed for Silver Palace is launching with Version 1.0 on December 14 for PlayStation 5 (PS5), Xbox Series X|S, iOS, Android, and PC.",
+        "That is GameTrailers' own description of the video. The same trailer is on IGN too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-08",
+      "tags": [
+        "trailer"
+      ],
+      "source": "GameTrailers",
+      "url": "https://www.youtube.com/watch?v=uZd3o7CnDCs",
+      "image": "https://i.ytimg.com/vi/uZd3o7CnDCs/maxresdefault.jpg",
+      "video": {
+        "id": "uZd3o7CnDCs",
+        "kind": "video",
+        "title": "Silver Palace - Official House of Greed Trailer",
+        "by": "GameTrailers",
+        "thumb": "https://i.ytimg.com/vi/uZd3o7CnDCs/maxresdefault.jpg"
+      },
+      "reel": true
     },
     {
       "id": "trl-spiral",
@@ -2594,6 +3606,64 @@
         "theaters",
         "tense"
       ]
+    },
+    {
+      "id": "trl-talaka-release-date",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Talaka – Release Date Trailer",
+      "dek": "Trailer from PlayStation's channel; the same one is on Indie Games Hub.",
+      "body": [
+        "Talaka launches on PlayStation 5 and PlayStation 4 on January 21, 2027. Fight through hand-painted Brazilian landscapes in this action roguelite where myths, beasts and even the Orishas go rogue, afraid of being forgotten. Wield god-blessed weapons, fight alongside the Orishas and face creatures from Brazilian folklore across the Sertão, Pantanal, São Paulo and the Dark Orun.",
+        "That is PlayStation's own description of the video. The same trailer is on Indie Games Hub too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-08",
+      "tags": [
+        "trailer",
+        "release date"
+      ],
+      "source": "PlayStation",
+      "url": "https://www.youtube.com/watch?v=IebosohgtDk",
+      "image": "https://i.ytimg.com/vi/IebosohgtDk/maxresdefault.jpg",
+      "video": {
+        "id": "IebosohgtDk",
+        "kind": "video",
+        "title": "Talaka - Release Date Trailer | PS5 & PS4 Games",
+        "by": "PlayStation",
+        "thumb": "https://i.ytimg.com/vi/IebosohgtDk/maxresdefault.jpg"
+      },
+      "reel": true
+    },
+    {
+      "id": "trl-teardown-rally-launch",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Teardown Rally Launch Trailer",
+      "dek": "Trailer from Xbox's channel; the same one is on IGN and PlayStation.",
+      "body": [
+        "Rev the engines and prepare for destruction in Teardowns new Rally mode, available now for free on XBOX Series X|S",
+        "That is Xbox's own description of the video. The same trailer is on IGN and PlayStation too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-08",
+      "tags": [
+        "trailer",
+        "launch"
+      ],
+      "source": "Xbox",
+      "url": "https://www.youtube.com/watch?v=m_3NKyC1CFc",
+      "image": "https://i.ytimg.com/vi/m_3NKyC1CFc/maxresdefault.jpg",
+      "video": {
+        "id": "m_3NKyC1CFc",
+        "kind": "video",
+        "title": "Teardown Rally Launch Trailer",
+        "by": "XBOX",
+        "thumb": "https://i.ytimg.com/vi/m_3NKyC1CFc/maxresdefault.jpg"
+      },
+      "reel": true
     },
     {
       "id": "trl-thank-you-finals",
@@ -3143,6 +4213,263 @@
       },
       "reel": true,
       "added": "2026-12-08"
+    },
+    {
+      "id": "mag-pagesix-zgapcl8sins",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 1,
+      "title": "Nicky Hilton’s former nanny Bethenny Frankel takes aim at spoiled heiress over salad scandal",
+      "dek": "Short from Page Six's channel.",
+      "body": [
+        "Nicky Hilton’s former nanny Bethenny Frankel takes aim at spoiled heiress over salad scandal.",
+        "Page Six is your source for celebrity news, gossip, entertainment, pop culture, photos, video and more.",
+        "From Page Six's channel."
+      ],
+      "date": "2026-12-09",
+      "tags": [
+        "culture",
+        "short"
+      ],
+      "source": "Page Six",
+      "url": "https://www.youtube.com/shorts/zGAPCL8sINs",
+      "image": "https://i.ytimg.com/vi/zGAPCL8sINs/oar2.jpg",
+      "video": {
+        "id": "zGAPCL8sINs",
+        "kind": "short",
+        "title": "Nicky Hilton’s former nanny Bethenny Frankel takes aim at spoiled heiress over salad scandal #shorts",
+        "by": "Page Six",
+        "thumb": "https://i.ytimg.com/vi/zGAPCL8sINs/oar2.jpg"
+      },
+      "added": "2026-12-10",
+      "nodes": [
+        "culture",
+        "celebrity-gossip",
+        "nicky-hilton",
+        "bethenny-frankel",
+        "comedic"
+      ]
+    },
+    {
+      "id": "mag-variety-udyispmdjvk",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 1,
+      "title": "Andrew Garfield reveals to Jesse Eisenberg that he auditioned for the role of Mark Zuckerberg",
+      "dek": "Short from Variety's channel.",
+      "body": [
+        "From Variety's channel."
+      ],
+      "date": "2026-12-08",
+      "tags": [
+        "culture",
+        "short"
+      ],
+      "source": "Variety",
+      "url": "https://www.youtube.com/shorts/UdyispMDjvk",
+      "image": "https://i.ytimg.com/vi/UdyispMDjvk/oar2.jpg",
+      "video": {
+        "id": "UdyispMDjvk",
+        "kind": "short",
+        "title": "Andrew Garfield reveals to Jesse Eisenberg that he auditioned for the role of Mark Zuckerberg",
+        "by": "Variety",
+        "thumb": "https://i.ytimg.com/vi/UdyispMDjvk/oar2.jpg"
+      },
+      "added": "2026-12-10",
+      "nodes": [
+        "culture",
+        "jesse-eisenberg",
+        "interview",
+        "andrew-garfield",
+        "mark-zuckerberg",
+        "the-social-network"
+      ]
+    },
+    {
+      "id": "mag-ft-weihggytys4",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 1,
+      "title": "Are your finances ready for a cyber attack? – FT",
+      "dek": "Short from Financial Times's channel.",
+      "body": [
+        "The AI-induced cyber panic in recent weeks are prompting people to worry about the financial impact of tech disruption. What can people realistically do?",
+        "The FT’s Claer Barrett shares tips on making our personal finances more resilient to a cyber attack. ⁠ Related article:",
+        "From Financial Times's channel."
+      ],
+      "date": "2026-12-08",
+      "tags": [
+        "business",
+        "short"
+      ],
+      "source": "Financial Times",
+      "url": "https://www.youtube.com/shorts/wEIHGGYTYs4",
+      "image": "https://i.ytimg.com/vi/wEIHGGYTYs4/oar2.jpg",
+      "video": {
+        "id": "wEIHGGYTYs4",
+        "kind": "short",
+        "title": "Are your finances ready for a cyber attack? | FT #shorts",
+        "by": "Financial Times",
+        "thumb": "https://i.ytimg.com/vi/wEIHGGYTYs4/oar2.jpg"
+      },
+      "added": "2026-12-10",
+      "nodes": [
+        "business",
+        "business-news",
+        "ai",
+        "personal-finance",
+        "cyber-attack"
+      ]
+    },
+    {
+      "id": "mag-verge-wbgeelnjfnk",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 1,
+      "title": "Why does the Muse Charm exist?",
+      "dek": "Short from The Verge's channel.",
+      "body": [
+        "Why does the Muse Charm exist? The Verge’s Victoria Song explains how Meta’s wearables play into the idea of “embodied AI.”",
+        "From The Verge's channel."
+      ],
+      "date": "2026-12-09",
+      "tags": [
+        "tech",
+        "short"
+      ],
+      "source": "The Verge",
+      "url": "https://www.youtube.com/shorts/wbgeeLNJFnk",
+      "image": "https://i.ytimg.com/vi/wbgeeLNJFnk/oar2.jpg",
+      "video": {
+        "id": "wbgeeLNJFnk",
+        "kind": "short",
+        "title": "Why does the Muse Charm exist? #Vergecast",
+        "by": "The Verge",
+        "thumb": "https://i.ytimg.com/vi/wbgeeLNJFnk/oar2.jpg"
+      },
+      "added": "2026-12-10",
+      "nodes": [
+        "tech",
+        "ai",
+        "wearables",
+        "muse-charm",
+        "meta"
+      ]
+    },
+    {
+      "id": "mag-vanityfair-qm3b9jpixaw",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 1,
+      "title": "Audra McDonald came to win.",
+      "dek": "Short from Vanity Fair's channel.",
+      "body": [
+        "The cast of The Gilded Age plays a guessing game to figure out each other’s very first concerts.",
+        "ABOUT VANITY FAIR: Arts and entertainment, business and media, politics, and world affairs—Vanity Fair’s features and exclusive videos capture the people, places, and ideas that define modern culture.",
+        "From Vanity Fair's channel."
+      ],
+      "date": "2026-12-09",
+      "tags": [
+        "culture",
+        "short"
+      ],
+      "source": "Vanity Fair",
+      "url": "https://www.youtube.com/shorts/qm3B9jPIxaw",
+      "image": "https://i.ytimg.com/vi/qm3B9jPIxaw/oar2.jpg",
+      "video": {
+        "id": "qm3B9jPIxaw",
+        "kind": "short",
+        "title": "Audra McDonald came to win.",
+        "by": "Vanity Fair",
+        "thumb": "https://i.ytimg.com/vi/qm3B9jPIxaw/oar2.jpg"
+      },
+      "added": "2026-12-10",
+      "nodes": [
+        "culture",
+        "audra-mcdonald",
+        "the-gilded-age",
+        "comedic",
+        "interview",
+        "guessing-game"
+      ]
+    },
+    {
+      "id": "mag-wired-pu_n0cr3-es",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 1,
+      "title": "Sperm Whales & Blowholes",
+      "dek": "Short from WIRED's channel.",
+      "body": [
+        "Marine biologist David Gruber joins WIRED to answer the internet’s burning questions about the deep sea. What creatures live in the deepest parts of the sea? How are Jellyfish classed as fish? Why do creatures on the bottom of the ocean have eyes? Answers to these questions and many more await on Deep Sea Support.",
+        "From WIRED's channel."
+      ],
+      "date": "2026-12-08",
+      "tags": [
+        "tech",
+        "short"
+      ],
+      "source": "WIRED",
+      "url": "https://www.youtube.com/shorts/PU_n0CR3-es",
+      "image": "https://i.ytimg.com/vi/PU_n0CR3-es/oar2.jpg",
+      "video": {
+        "id": "PU_n0CR3-es",
+        "kind": "short",
+        "title": "Sperm Whales & Blowholes",
+        "by": "WIRED",
+        "thumb": "https://i.ytimg.com/vi/PU_n0CR3-es/oar2.jpg"
+      },
+      "added": "2026-12-10",
+      "nodes": [
+        "tech",
+        "david-gruber",
+        "marine-biology",
+        "exploration",
+        "interview"
+      ]
+    },
+    {
+      "id": "mag-a16z-hqgs4pbnjdy",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 1,
+      "title": "Mark Hyman rarely snacks.",
+      "dek": "Short from a16z's channel.",
+      "body": [
+        "Mark Hyman, co-founder of Function Health, on staying out of what he calls a food emergency.",
+        "The idea is that once blood sugar drops, willpower rarely wins, so the fix is to pack food before it happens.",
+        "From a16z's channel."
+      ],
+      "date": "2026-12-08",
+      "tags": [
+        "tech",
+        "short"
+      ],
+      "source": "a16z",
+      "url": "https://www.youtube.com/shorts/HqgS4PBNJdY",
+      "image": "https://i.ytimg.com/vi/HqgS4PBNJdY/oar2.jpg",
+      "video": {
+        "id": "HqgS4PBNJdY",
+        "kind": "short",
+        "title": "Mark Hyman rarely snacks.",
+        "by": "a16z",
+        "thumb": "https://i.ytimg.com/vi/HqgS4PBNJdY/oar2.jpg"
+      },
+      "added": "2026-12-10",
+      "nodes": [
+        "tech",
+        "mark-hyman",
+        "function-health",
+        "food-emergency",
+        "interview"
+      ]
     },
     {
       "id": "mag-insideedition-pboujkxyz2c",
@@ -4587,15 +5914,15 @@
     },
     {
       "franchise": "finals",
-      "label": "Update 12.7.0",
-      "name": "Holiday limited-time mode, collection event, anniversary gif",
-      "state": "expected",
-      "at": "2026-12-10",
-      "now": "12.6.0 is live",
-      "source": "thefinalsloadout.com",
-      "url": "https://thefinalsloadout.com/season-12",
+      "label": "Season 13",
+      "state": "tba",
+      "now": "12.7.0 is live",
+      "source": "store.steampowered.com",
       "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2073850/0048d02ed92d8c2aa38af578ddec7510ece8d034/capsule_616x353.jpg?t=1796292146",
-      "asked": "stm-e029e03a6d45cdc5"
+      "asked": "tf-jingle-blast-is-live-with-update-12-7-0",
+      "also": [
+        "https://store.steampowered.com/news/app/2073850/view/1851729137113873"
+      ]
     },
     {
       "franchise": "stellar",
@@ -4615,7 +5942,7 @@
     "url": "https://store.steampowered.com/app/2074920/",
     "trailer": 257509689
   },
-  "run": "morning",
+  "run": "full",
   "led": [
     "zzz-version-3-4-the-finality-of-the-day-upda",
     "cod-call-of-duty-modern-warfare-4-season-1-r",
