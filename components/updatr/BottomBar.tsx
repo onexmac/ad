@@ -593,7 +593,7 @@ export function BottomBar({
         {index && covered ? (
           <motion.div
             ref={panel}
-            className="fixed z-30 overflow-hidden bg-ink"
+            className="u-menu-panel fixed z-30 overflow-hidden bg-ink"
             style={{
               right: `max(${INSET}px, calc((100% - ${COLUMN}px) / 2 + ${INSET}px))`,
               bottom: `calc(var(--frame-b, var(--sab)) + ${INSET}px)`,

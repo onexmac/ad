@@ -1524,12 +1524,12 @@ export function MagazineScreen({
         <Folio n={folio} label="Colophon" right={`Nº${issueNo}`} />
         <div className="mt-6 border-t border-ink pt-3">
           <div className="flex items-baseline justify-between">
-            <span className="text-[14px] font-medium">Following</span>
+            <span className="u-part text-[14px] font-medium">Following</span>
             <span className="mono text-ink-soft">{pad(franchises.length)}</span>
           </div>
           <div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2">
             {franchises.map((fr) => (
-              <div key={fr.id} className="text-[13px] leading-tight">
+              <div key={fr.id} className="u-entry-dek text-[13px] leading-tight">
                 <span className="mono mr-2 text-ink-soft">{fr.code}</span>
                 {fr.name}
               </div>

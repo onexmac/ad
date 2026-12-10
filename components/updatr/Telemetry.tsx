@@ -24,7 +24,7 @@ export function TelemetryReadout({ lookup }: { lookup: (id: string) => Item | un
   return (
     <div className="mt-6 border-t border-ink pt-3">
       <div className="flex items-baseline justify-between">
-        <span className="text-[14px] font-medium">Telemetry</span>
+        <span className="u-part text-[14px] font-medium">Telemetry</span>
         <span className="mono text-ink-soft">Bench</span>
       </div>
       <p className="mono mt-2 text-ink-soft">

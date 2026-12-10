@@ -18,8 +18,12 @@
  *   tabs, rails, brackets), with the pictures leading (Marcos, 6 Dec: "a mix
  *   between 00 and 01 but more image heavy"). eva01 is the app plus the
  *   workshop's bench;
- * - eva02 · spine: its own pages, an editorial column (a band down the page,
- *   heavy condensed capitals running into a thin weight, tiles).
+ * - eva02 · hyperion in the folio paint (PAINT, below): hyperion's pages,
+ *   every motion and gesture theirs, in another coat: a literary magazine's
+ *   (Marcos, 9 Dec: "Contemporary Literary Editorial Minimalism. With
+ *   influence of fine art and Noema's typography treatment … a very bold coat
+ *   of paint"). Its old look, spine (an editorial column, components/updatr/
+ *   looks/spine.tsx), is still in the tree and no lab wears it.
  *
  * A look is other values for the tokens and another face for the words
  * (globals.css and its looks/ folder). noir keeps the old issue's pages
@@ -31,6 +35,12 @@ declare const __UPDATR_PREVIEW__: boolean | undefined;
 
 export type Lab = "app" | "eva00" | "eva01" | "eva02";
 export type Look = "paper" | "noir" | "hyperion" | "spine";
+/**
+ * A paint: another coat over a look's own pages, in CSS alone, so whatever
+ * moves on them moves the same (app/(updatr)/kit/updatr/looks/folio.css).
+ * It rides on the root as `data-paint`, beside the look's `data-theme`.
+ */
+export type Paint = "folio";
 /** A page's tone: the look's own ground, its inverse, a second ground, or the accent as ground. */
 export type Tone = "base" | "inverse" | "alt" | "accent";
 /** How a picture and its title share a page. */
@@ -45,7 +55,18 @@ export const LAB: Lab = typeof __UPDATR_LAB__ === "string" ? (__UPDATR_LAB__ as 
  */
 export const PREVIEW = LAB !== "app" || typeof __UPDATR_PREVIEW__ !== "undefined";
 
-export const firstLook: Look = LAB === "eva00" ? "noir" : LAB === "eva02" ? "spine" : "hyperion";
+export const firstLook: Look = LAB === "eva00" ? "noir" : "hyperion";
+
+/** eva02 wears hyperion in the folio paint; the app and the other labs wear their look bare. */
+export const PAINT: Paint | undefined = LAB === "eva02" ? "folio" : undefined;
+
+/**
+ * A picture at rest and lifted (components/updatr/HoldImage.tsx): the looks
+ * keep their pictures black and white until a hold lifts one into colour.
+ * The folio paint prints them in colour, a little muted, as plates on matte
+ * paper, and the lifted one comes up to full colour.
+ */
+export const PICTURE = PAINT === "folio" ? { rest: "grayscale(0.3) contrast(0.98)", lit: "grayscale(0) contrast(1.04)" } : { rest: "grayscale(1) contrast(1.06)", lit: "grayscale(0) contrast(1)" };
 
 /** The tones of the app's pages in each look that uses them, by page id; a page not listed is `base`. */
 export const TONES: Record<Look, Record<string, Tone>> = {

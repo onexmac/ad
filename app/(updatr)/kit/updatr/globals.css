@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "./looks/hyperion.css";
 @import "./looks/spine.css";
+@import "./looks/folio.css";
 
 /*
  * Updatr. Technical minimalism: one ground, one ink, hairlines, one accent.

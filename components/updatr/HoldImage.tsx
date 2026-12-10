@@ -19,6 +19,7 @@ import type { Item } from "@/data/updatr/types";
 import { setVerdict, useTaste, verdictOf, type Verdict } from "@/lib/updatr/taste";
 import { Heart, OUT } from "./LikeFan";
 import { usePicture } from "@/lib/updatr/picture";
+import { PICTURE } from "@/lib/updatr/lab";
 
 const HOLD_MS = 260;
 /** Held this long from the first touch, the lifted picture stays up when let go. */
@@ -630,7 +631,7 @@ export function HoldImage({
                 if (e.currentTarget.parentElement === slot.current) picError();
               }}
               initial={false}
-              animate={{ filter: colour ? "grayscale(0) contrast(1)" : "grayscale(1) contrast(1.06)" }}
+              animate={{ filter: colour ? PICTURE.lit : PICTURE.rest }}
               transition={colour ? toColor : toMono}
               style={{
                 position: "absolute",

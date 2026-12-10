@@ -824,7 +824,7 @@ export function Detail({
                   <h2 className="u-title mt-3 text-[34px] font-medium leading-[1.02] tracking-[-0.035em]">{item.title}</h2>
                 </Cascade>
                 <Cascade i={3}>
-                  <p className="mt-5 text-[19px] leading-[1.35] tracking-[-0.01em]">{item.dek}</p>
+                  <p className="u-dek mt-5 text-[19px] leading-[1.35] tracking-[-0.01em]">{item.dek}</p>
                 </Cascade>
                 {shoot ? null : (
                 <Cascade i={4} className="mt-8 border-b border-rule-soft">
@@ -849,7 +849,7 @@ export function Detail({
                   ? null
                   : item.body.map((para, i) => (
                       <Cascade key={i} i={5 + i}>
-                        <p className="mt-6 max-w-[60ch] text-[16px] leading-[1.55] text-ink/85">{para}</p>
+                        <p className="u-prose mt-6 max-w-[60ch] text-[16px] leading-[1.55] text-ink/85">{para}</p>
                       </Cascade>
                     ))}
                 {shoot ? null : (

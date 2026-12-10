@@ -10,7 +10,7 @@ import "@fontsource-variable/archivo/standard.css";
 import "@fontsource-variable/archivo/standard-italic.css";
 import "@fontsource/michroma/index.css";
 import { fontVars } from "@/lib/fonts";
-import { firstLook } from "@/lib/updatr/lab";
+import { PAINT, firstLook } from "@/lib/updatr/lab";
 import "./globals.css";
 
 const geistSans = localFont({ src: "../../../../node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2", weight: "100 900" });
@@ -51,6 +51,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html
       lang="en"
       data-theme={firstLook}
+      data-paint={PAINT}
       suppressHydrationWarning
       className="h-full antialiased"
       style={fontVars({

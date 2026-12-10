@@ -212,7 +212,7 @@ export function Changes({ open, onClose, version }: { open: boolean; onClose: ()
       >
         <div ref={scroll} className="u-log-scroll min-h-0 flex-1 overflow-y-auto px-5 pb-6 pt-[calc(28px+var(--sat))]">
           <header className="flex items-baseline justify-between border-b border-ink pb-3">
-            <span className="text-[14px] font-medium">Changes</span>
+            <span className="u-part text-[14px] font-medium">Changes</span>
             <span className="mono text-ink-soft">Updatr · v{version}</span>
           </header>
           {failed ? (
