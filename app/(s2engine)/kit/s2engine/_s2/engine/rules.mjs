@@ -166,12 +166,12 @@ export function jaccard(a, b) {
 const rank = (a, b) =>
   b.v.points - a.v.points || Number(b.c.official) - Number(a.c.official) || Number(!!b.c.image) - Number(!!a.c.image) || Date.parse(b.c.published ?? 0) - Date.parse(a.c.published ?? 0);
 
-/** How many stories a part may give in one run, at the reader's points for it (together, the run's size). */
-export function capsOf(R, mix) {
-  const at = R.perRun.at;
-  const scaled = (part, floor) => (mix[part] > 0 ? Math.max(floor, Math.round((R.perRun[part] * mix[part]) / at[part])) : 0);
-  return { watched: scaled("watched", 3), sources: scaled("sources", 2), random: scaled("random", 2) };
-}
+/**
+ * How many news stories the day's edition holds (Marcos, 9 Dec: "Let's go
+ * 36 and 64 per edition"): the morning's and the refresh's, the 7 pm full
+ * one's (s2.json, perRun), whatever the reader's mix.
+ */
+export const editionOf = (R, full = false) => (full ? R.perRun.full : R.perRun.size);
 
 const PARTS = ["watched", "sources", "random"];
 
@@ -181,12 +181,15 @@ const PARTS = ["watched", "sources", "random"];
  * sources to fill. If both of those aren't enough then you bring more
  * randoms. But always respect the original setup weight (allow some tolerance
  * in the percentage to have some range to pick news to fill an edition)").
- * `want`: each part's share of the run, by its points (the refresh wants what
- * it rotated out of each part, `limit`). `tolerance`: how far past its points
- * a part may go in the issue (s2.json `fill`); a part at no points takes none.
+ * `want`: each part's share of the run. A morning or a full run fills the
+ * day's edition up to its size (editionOf), less what the day holds already
+ * (`have`: an earlier run's, the refresh's rotated ones too, which a full run
+ * brings back), each part up to its share of the edition; the refresh wants
+ * what it rotated out of each part (`limit`). `tolerance`: how far past its
+ * points a part may go in the issue (s2.json `fill`); a part at no points
+ * takes none.
  */
-export function roomOf(R, mix, { scale = 1, limit = null } = {}) {
-  const caps = capsOf(R, mix);
+export function roomOf(R, mix, { full = false, limit = null, have = null } = {}) {
   const sum = PARTS.reduce((a, p) => a + Math.max(0, mix[p] ?? 0), 0) || 1;
   const share = Object.fromEntries(PARTS.map((p) => [p, Math.max(0, mix[p] ?? 0) / sum]));
   let want;
@@ -195,9 +198,14 @@ export function roomOf(R, mix, { scale = 1, limit = null } = {}) {
   // share of a whole run left it short (9 Dec: 8 out, 4 in).
   if (limit) want = Object.fromEntries(PARTS.map((p) => [p, Math.max(0, limit[p] ?? 0)]));
   else {
-    // The run's size shared out by the weights, the odd ones to the largest remainders.
-    const size = Math.round(PARTS.reduce((a, p) => a + caps[p], 0) * scale);
-    const exact = PARTS.map((p) => size * share[p]);
+    // What the edition still has room for, shared out by what each part is
+    // short of its share of the edition, the odd ones to the largest remainders.
+    const edition = editionOf(R, full);
+    const h = Object.fromEntries(PARTS.map((p) => [p, Math.max(0, have?.[p] ?? 0)]));
+    const size = Math.max(0, edition - PARTS.reduce((a, p) => a + h[p], 0));
+    const short = PARTS.map((p) => Math.max(0, edition * share[p] - h[p]));
+    const all = short.reduce((a, x) => a + x, 0);
+    const exact = short.map((x) => (all ? (x * size) / all : 0));
     want = Object.fromEntries(PARTS.map((p, k) => [p, Math.floor(exact[k])]));
     let left = size - PARTS.reduce((a, p) => a + want[p], 0);
     for (const k of exact.map((x, k) => k).sort((a, b) => (exact[b] % 1) - (exact[a] % 1))) {
@@ -343,9 +351,9 @@ export function movedFrom(story, seen, { strict = false, plainYear = strict } = 
  * `have`, what the week's issue holds of each part before the run, and the
  * run's picks together.
  */
-export function pick(candidates, { rules: R, mix, topics = [], seen = [], before = [], read = [], now = Date.now(), scale = 1, limit = null, have = null, nodes = null }) {
-  // `scale`: the full edition writes more (edition.mjs); `limit`: the refresh adds as many as it rotated out, part by part.
-  const room = roomOf(R, mix, { scale, limit });
+export function pick(candidates, { rules: R, mix, topics = [], seen = [], before = [], read = [], now = Date.now(), full = false, limit = null, have = null, nodes = null }) {
+  // `full`: the 7 pm edition holds more (editionOf); `limit`: the refresh adds as many as it rotated out, part by part.
+  const room = roomOf(R, mix, { full, limit, have });
   const tally = { read: candidates.length, dropped: {}, twins: 0, told: 0, back: 0, saw: 0, moved: 0 };
   const live = [];
   for (const c of candidates) {

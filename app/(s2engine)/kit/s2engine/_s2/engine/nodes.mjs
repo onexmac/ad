@@ -163,7 +163,7 @@ export function seed(graph, { franchises = [], rules = {}, date = null } = {}) {
     ["review", null],
   ])
     ensure(graph, { name, kind: "format", parent, date });
-  for (const t of [...(rules.magz?.titles ?? []), ...(rules.shoots?.titles ?? [])]) if (t.beat) ensure(graph, { name: t.beat, kind: "beat", subject: lower(t.beat), date });
+  for (const t of [...(rules.magz?.titles ?? []), ...(rules.magz?.channels ?? []).filter((c) => !c.off), ...(rules.shoots?.titles ?? [])]) if (t.beat) ensure(graph, { name: t.beat, kind: "beat", subject: lower(t.beat), date });
   return graph;
 }
 

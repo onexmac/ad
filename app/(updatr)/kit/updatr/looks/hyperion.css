@@ -80,6 +80,9 @@
   line-height: 0.94;
   text-transform: uppercase;
   text-wrap-style: balance;
+  /* A word longer than its line breaks with a hyphen, never cut by the card's edge. */
+  hyphens: auto;
+  overflow-wrap: break-word;
 }
 [data-theme="hyperion"] .hy-caps.hy-t4 {
   letter-spacing: 0.012em;

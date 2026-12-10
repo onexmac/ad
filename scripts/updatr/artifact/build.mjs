@@ -3,12 +3,13 @@
 // images downloaded and resized next to it (artifacts can't hotlink images).
 //
 //   npm i --no-save esbuild@0.24.2      (once per session)
-//   node scripts/updatr/artifact/build.mjs <outDir> [eva00|eva01|eva02]
+//   node scripts/updatr/artifact/build.mjs <outDir> [eva00|eva01|eva02|eva05]
 //
 // Then publish <outDir>/updatr.html (or updatr-<lab>.html) with the files in
 // <outDir>/img/ and <outDir>/covers/. A lab (lib/updatr/lab.ts) is the whole app, all in black,
-// white, dark blue-greys and one red: eva01 is the app's own look (hyperion)
-// with the workshop's bench, eva00 (noir) and eva02 (spine) are other looks.
+// white, dark blue-greys and one red: the app, eva01 (with the workshop's
+// bench) and eva02 (the next release) wear hyperion in the folio paint; eva05
+// is hyperion bare with the bench (the app and eva01 until 10 Dec); eva00 is noir.
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
@@ -21,13 +22,15 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../.
 const HERE = path.join(ROOT, "scripts/updatr/artifact");
 const OUT = path.resolve(process.argv[2] ?? "updatr-artifact");
 const LAB = process.argv[3] ?? "";
-if (LAB && !["eva00", "eva01", "eva02"].includes(LAB)) {
-  console.error(`no lab called ${LAB}: eva00, eva01 or eva02`);
+if (LAB && !["eva00", "eva01", "eva02", "eva05"].includes(LAB)) {
+  console.error(`no lab called ${LAB}: eva00, eva01, eva02 or eva05`);
   process.exit(1);
 }
 const NAME = LAB ? `updatr-${LAB}.html` : "updatr.html";
 // The look it opens in (lib/updatr/lab.ts), set before the first paint, and its ground for the viewer's bars.
-const LOOK = { eva00: "noir", eva02: "spine" }[LAB] ?? "hyperion";
+const LOOK = LAB === "eva00" ? "noir" : "hyperion";
+// The app, eva01 and eva02 wear hyperion in the folio paint (lib/updatr/lab.ts), with its serifs.
+const PAINT = LAB === "eva00" || LAB === "eva05" ? "" : "folio";
 // Black: the issue is a vvt frame on a black screen (components/updatr/Frame.tsx).
 const GROUND = "#000000";
 const TITLE = LAB ? `Updatr ${LAB}` : "Updatr";
@@ -107,14 +110,14 @@ const css = (await postcss([tailwind({ base: ROOT })]).process(cssIn, { from: pa
 const page = `<meta charset="utf-8">
 <title>${TITLE}</title>
 <meta name="theme-color" content="${GROUND}">
-<script>document.documentElement.dataset.theme=${JSON.stringify(LOOK)}</script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@400;500&family=Anton&family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Michroma&family=Chakra+Petch:wght@600;700&display=swap">
+<script>document.documentElement.dataset.theme=${JSON.stringify(LOOK)}${PAINT ? `;document.documentElement.dataset.paint=${JSON.stringify(PAINT)}` : ""}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@400;500&family=Anton&family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Michroma&family=Chakra+Petch:wght@600;700${PAINT ? "&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&family=Playfair+Display:wght@800" : ""}&display=swap">
 <style>
 :root { color-scheme: dark; }
 html, body { background: ${GROUND}; }
 body { margin: 0; }
 ${css.replace(/<\/style/g, "<\\/style")}
-:root { --font-geist-sans: "Geist", "Helvetica Neue", Arial, sans-serif; --font-geist-mono: "Geist Mono", ui-monospace, monospace; --font-anton: "Anton", Impact, sans-serif; --font-archivo: "Archivo", "Helvetica Neue", sans-serif; --font-michroma: "Michroma", sans-serif; --font-chakra: "Chakra Petch", sans-serif; }
+:root { --font-geist-sans: "Geist", "Helvetica Neue", Arial, sans-serif; --font-geist-mono: "Geist Mono", ui-monospace, monospace; --font-anton: "Anton", Impact, sans-serif; --font-archivo: "Archivo", "Helvetica Neue", sans-serif; --font-michroma: "Michroma", sans-serif; --font-chakra: "Chakra Petch", sans-serif;${PAINT ? ' --font-instrument: "Instrument Serif"; --font-newsreader: "Newsreader"; --font-playfair: "Playfair Display";' : ""} }
 </style>
 <div id="root" data-app></div>
 <script>${js.outputFiles[0].text.replace(/<\/script/g, "<\\/script")}</script>

@@ -55,7 +55,7 @@ export function SyncBlock() {
   return (
     <div className="mt-8 border-t border-ink pt-3">
       <div className="flex items-baseline justify-between gap-4">
-        <span className="text-[14px] font-medium">Sync</span>
+        <span className="u-part text-[14px] font-medium">Sync</span>
         <span className="mono text-ink-soft" aria-live="polite">
           {note ?? say(status)}
         </span>

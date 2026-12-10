@@ -28,11 +28,12 @@ import { ItemLike } from "./ItemLike";
 import { CommentHost } from "./CommentBox";
 import { PressLike } from "./PressLike";
 import { Poster, demoNext, moreNext, orderNext } from "./NextUp";
-import { LAB, LEADS, TONES, firstLook, type LeadKind } from "@/lib/updatr/lab";
+import { BENCH, LAB, LEADS, PAINT, TONES, firstLook, type LeadKind } from "@/lib/updatr/lab";
 import { PieceStage, type Ctx, type Spec } from "./looks/kit";
 import { NoirDates, NoirNextUp, NoirPapers } from "./looks/noir";
 import { HyIndex, hyperionPages } from "./looks/hyperion";
 import { spinePages } from "./looks/spine";
+import { folioPages } from "./looks/folio";
 import type { NextUp } from "@/data/updatr/types";
 import { catalog, fetchLatest, LATEST_URL, newer, type Edition } from "@/lib/updatr/editions";
 import { BEYOND, markSeen, nudge, pickSuggestions, useFrozenTaste, type FrozenTaste } from "@/lib/updatr/taste";
@@ -385,8 +386,8 @@ export function MagazineScreen({
     () => orderNext((eds.find((e) => e.next.length)?.next ?? []).filter((n) => n.state !== "tba" && !!(n.at || n.window)), newest.date),
     [eds, newest.date],
   );
-  // The look (lib/updatr/lab.ts): the app's own, or a lab's. eva01, the
-  // workshop, can try made-up dates on the posters (its colophon).
+  // The look (lib/updatr/lab.ts): the app's own, or a lab's. The workshop's
+  // labs (eva01, eva05) can try made-up dates on the posters (their colophon).
   const look = firstLook;
   // The light look kept its strips; the others read top to bottom.
   const vertical = look !== "paper";
@@ -1444,7 +1445,7 @@ export function MagazineScreen({
           — Algorithm
         </h2>
         <p className="mono mt-3 text-ink-soft">The issue, in points of a hundred</p>
-        <AlgorithmPanel stories={storiesAt} />
+        <AlgorithmPanel stories={storiesAt} used={ed.daily ? { watched: plan.own, sources: plan.sources, random: plan.random } : null} />
       </div>
     ),
   });
@@ -1524,12 +1525,12 @@ export function MagazineScreen({
         <Folio n={folio} label="Colophon" right={`Nº${issueNo}`} />
         <div className="mt-6 border-t border-ink pt-3">
           <div className="flex items-baseline justify-between">
-            <span className="text-[14px] font-medium">Following</span>
+            <span className="u-part text-[14px] font-medium">Following</span>
             <span className="mono text-ink-soft">{pad(franchises.length)}</span>
           </div>
           <div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2">
             {franchises.map((fr) => (
-              <div key={fr.id} className="text-[13px] leading-tight">
+              <div key={fr.id} className="u-entry-dek text-[13px] leading-tight">
                 <span className="mono mr-2 text-ink-soft">{fr.code}</span>
                 {fr.name}
               </div>
@@ -1541,7 +1542,7 @@ export function MagazineScreen({
         <div className="mt-8">
           <VariantSwitch current="m" />
         </div>
-        {LAB === "eva01" ? (
+        {BENCH ? (
           // The workshop's bench: made-up dates, to see each state of a poster's date; and the posters twice over, to see their second page.
           <>
             <button type="button" onClick={() => setDemo((d) => (d ? null : demoNext(posters, Date.now())))} className="mono mt-4 self-start text-ink-soft">
@@ -1580,7 +1581,7 @@ export function MagazineScreen({
   });
 
   // A look with pages of its own brings them; every look ends on the same three.
-  const custom = look === "hyperion" ? hyperionPages(ctx) : look === "spine" ? spinePages(ctx) : null;
+  const custom = look === "hyperion" ? (PAINT === "folio" ? folioPages(ctx) : hyperionPages(ctx)) : look === "spine" ? spinePages(ctx) : null;
   // What a channel's video is counted among: in hyperion, the pages it is on (the playlists, the Shorts, the wardrobe for a reveal, Film & TV).
   const playlistOf = (item: Item) => (look === "hyperion" ? ([issue.shorts, issue.wardrobe, issue.reels, issue.screen, issue.featured, issue.shoots].find((l) => l.some((i) => i.id === item.id)) ?? issue.reels) : issue.trailers);
   const pages = [...(custom ?? specs), ...tail];
@@ -1641,6 +1642,7 @@ export function MagazineScreen({
                     tab={s.tab}
                     folio={folioOf[s.id]}
                     tall={s.tall}
+                    screens={s.screens}
                     className={`${toneOf(s)} ${s.className ?? ""}`}
                     before={before === ground ? undefined : before}
                     after={after === ground ? undefined : after}

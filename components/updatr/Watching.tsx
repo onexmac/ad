@@ -79,7 +79,7 @@ export function Watching({
                     style={{ WebkitTapHighlightColor: "transparent" }}
                   >
                     <span className={ahead ? "text-ink" : "text-ink-faint"}>
-                      <span className="block text-[36px] font-medium leading-[0.9] tracking-[-0.045em] tabular-nums">
+                      <span className="u-date block text-[36px] font-medium leading-[0.9] tracking-[-0.045em] tabular-nums">
                         {dated ? ddmm(dated) : "—"}
                       </span>
                       <span className="mono mt-2 block text-ink-soft">
@@ -90,7 +90,7 @@ export function Watching({
                       <span className={`mono block ${ahead ? "text-accent" : "text-ink-soft"}`}>
                         {ahead ? (live ? "Live today" : countdown(item.when!)) : item.when ? "Out" : "Published"}
                       </span>
-                      <span className="mt-1 block text-[17px] font-medium leading-[1.15] tracking-[-0.02em]">{item.title}</span>
+                      <span className="u-entry mt-1 block text-[17px] font-medium leading-[1.15] tracking-[-0.02em]">{item.title}</span>
                       <span className="mono mt-2 block text-ink-soft">
                         {f?.code} · {kindLabel[item.kind]}
                       </span>

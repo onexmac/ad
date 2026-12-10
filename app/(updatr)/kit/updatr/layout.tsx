@@ -10,7 +10,7 @@ import "@fontsource-variable/archivo/standard.css";
 import "@fontsource-variable/archivo/standard-italic.css";
 import "@fontsource/michroma/index.css";
 import { fontVars } from "@/lib/fonts";
-import { firstLook } from "@/lib/updatr/lab";
+import { PAINT, firstLook } from "@/lib/updatr/lab";
 import "./globals.css";
 
 const geistSans = localFont({ src: "../../../../node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2", weight: "100 900" });
@@ -27,6 +27,23 @@ const archivo = localFont({
 const michroma = localFont({ src: "../../../../node_modules/@fontsource/michroma/files/michroma-latin-400-normal.woff2", weight: "400" });
 // eva01's polymer look (lib/updatr/lab.ts): Chakra Petch's squared capitals.
 const chakra = localFont({ src: "../../../../node_modules/@fontsource/chakra-petch/files/chakra-petch-latin-700-normal.woff2", weight: "700" });
+// The folio paint (lib/updatr/lab.ts, looks/folio.css): Instrument Serif for the display, Newsreader with its
+// optical sizes for reading, Playfair Display's heaviest cut for the masthead.
+const instrument = localFont({
+  src: [
+    { path: "../../../../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2", style: "normal" },
+    { path: "../../../../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2", style: "italic" },
+  ],
+  weight: "400",
+});
+const newsreader = localFont({
+  src: [
+    { path: "../../../../node_modules/@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2", style: "normal" },
+    { path: "../../../../node_modules/@fontsource-variable/newsreader/files/newsreader-latin-opsz-italic.woff2", style: "italic" },
+  ],
+  weight: "200 800",
+});
+const playfair = localFont({ src: "../../../../node_modules/@fontsource/playfair-display/files/playfair-display-latin-800-normal.woff2", weight: "800" });
 
 export const metadata: Metadata = {
   title: "Updatr",
@@ -51,6 +68,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html
       lang="en"
       data-theme={firstLook}
+      data-paint={PAINT}
       suppressHydrationWarning
       className="h-full antialiased"
       style={fontVars({
@@ -60,6 +78,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         "--font-archivo": [archivo, "Archivo Variable"],
         "--font-michroma": [michroma, "Michroma"],
         "--font-chakra": [chakra, "Chakra Petch"],
+        "--font-instrument": [instrument, "Instrument Serif"],
+        "--font-newsreader": [newsreader, "Newsreader Variable"],
+        "--font-playfair": [playfair, "Playfair Display"],
       })}
     >
       <body data-app className="min-h-full">

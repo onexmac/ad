@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "./looks/hyperion.css";
 @import "./looks/spine.css";
+@import "./looks/folio.css";
 
 /*
  * Updatr. Technical minimalism: one ground, one ink, hairlines, one accent.
@@ -719,6 +720,13 @@ html:has(.u-frame) body {
 .u-hud-bar-hot {
   background: var(--accent);
   box-shadow: 0 0 7px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+/* What s2 really used past what is set (components/updatr/Algorithm.tsx): the accent, faint, with no glow. */
+.u-hud-bar-used {
+  background: color-mix(in srgb, var(--accent) 30%, var(--steel));
+}
+.u-hud-used {
+  color: color-mix(in srgb, var(--accent) 70%, var(--steel));
 }
 /* Where the default sits: a small triangle over its bar. */
 .u-hud-mark {

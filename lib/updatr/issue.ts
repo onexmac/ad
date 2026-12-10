@@ -20,7 +20,8 @@ import { SUGGESTED_SHARE } from "./taste";
  * scripts/updatr/channels.mjs) are shown there too and only
  * there: they are not stories, so they sit outside the two halves. Their
  * Shorts (the followed games' own, and an outlet's on one of them) have
- * pages of their own (`shorts`); a reveal among them or the trailers (an
+ * pages of their own (`shorts`), with the magazines' channels' Shorts
+ * (Anthropic's, Linear's) in turn among them; a reveal among them or the trailers (an
  * outfit, a set, a collab, a new character: Marcos, 8 Dec, "those should be
  * under wardrobe") is the wardrobe's.
  */
@@ -30,7 +31,7 @@ export type Issue = {
   cover?: Item;
   feature?: Item;
   dossier?: { franchise: Franchise; items: Item[] };
-  /** Every new collab, skin and character with a picture (Marcos, 8 Dec), the reader's own first, then the games' own reveals: WARDROBE at most. */
+  /** Every new collab, skin and character with a picture (Marcos, 8 Dec), the reader's own first, then the games' own reveals: all of them, on as many pages as they take. */
   wardrobe: Item[];
   grid: Item[];
   /** Two big landscape pictures on a page. */
@@ -53,7 +54,7 @@ export type Issue = {
    * video's still. (`trailers` is the index of every video.)
    */
   reels: Item[];
-  /** The week's Shorts, tall: the channels', and a story's whose one picture is its Short's still. */
+  /** The week's Shorts, tall: the channels' (the games' and the magazines' channels', in turn), and a story's whose one picture is its Short's still. */
   shorts: Item[];
   /**
    * Film and TV trailers (scripts/updatr/s2/screen.mjs), on pages of their
@@ -83,13 +84,16 @@ export type Issue = {
 
 const byNewest = (a: Item, b: Item) => (b.date ?? "").localeCompare(a.date ?? "");
 const MAX_BRIEFS = 4;
-/** The wardrobe's most: three pages of plates, the third when there is enough (Marcos, 8 Dec: "Add one more page to wardrobe when content is enough"). */
-const WARDROBE = 12;
+/**
+ * The wardrobe's most: none. It runs to as many pages as it has plates
+ * (Marcos, 9 Dec: "Why shorts have limited? Same with wardrobe and watched posters (if it paginates then it paginates)"); it was three pages, the third when there was enough (8 Dec).
+ */
+const WARDROBE = Infinity;
 const MAX_TRAILERS = 19;
 /** How many of those are the channels' (the week keeps as many: TRAILERS, scripts/updatr/channels.mjs): three playlists of five. */
 const MAX_REELS = 15;
-/** The Shorts' most: two pages of four (SHORTS, scripts/updatr/channels.mjs). */
-const MAX_SHORTS = 8;
+/** The Shorts' most: none, as many pages of four as the week brings (SHORTS, scripts/updatr/channels.mjs; Marcos, 9 Dec: "Why shorts have limited? Same with wardrobe and watched posters (if it paginates then it paginates)"). */
+const MAX_SHORTS = Infinity;
 /** The other half's stories' videos only fill the pages up to here: they are stories elsewhere. */
 const MIN_TRAILERS = 8;
 /**
@@ -104,8 +108,8 @@ export const FULL = 1.5;
 export const isReel = (i: Item) => i.reel === true;
 /** A film's or TV show's trailer, not a game's (scripts/updatr/s2/screen.mjs). */
 export const isScreen = (i: Item) => i.reel === true && (i.franchise === "film" || i.franchise === "tv");
-/** Film & TV's most: two playlists of five (perWeek in data/updatr/s2.json). */
-const MAX_SCREEN = 10;
+/** Film & TV's most: none, as many playlists of five as the week keeps (perWeek in data/updatr/s2.json; Marcos, 9 Dec: "Why shorts have limited? Same with wardrobe and watched posters (if it paginates then it paginates)"). */
+const MAX_SCREEN = Infinity;
 /** One of the magazines' pieces (scripts/updatr/s2/magz.mjs), not games news. */
 export const isMagz = (i: Item) => i.franchise === "magz";
 /** One of the magazines' photoshoots (scripts/updatr/s2/shoots.mjs). */
@@ -260,9 +264,10 @@ export function buildIssue(
 
   // Featured: the magazines' pieces, newest first, one magazine after another
   // so no two in a row are the same one's when it can be helped, each with a
-  // picture the issue hasn't shown.
+  // picture the issue hasn't shown. A channel's Shorts go to the Shorts pages.
+  const tall = (i: Item) => i.video?.kind === "short";
   const shelf = new Map<string, Item[]>();
-  for (const i of [...(parts.magz ?? [])].sort(byNewest)) {
+  for (const i of [...(parts.magz ?? [])].filter((i) => !tall(i)).sort(byNewest)) {
     const by = i.source ?? "";
     if (!shelf.has(by)) shelf.set(by, []);
     shelf.get(by)!.push(i);
@@ -315,9 +320,14 @@ export function buildIssue(
     if (!isReel(i) && !used.has(i.id) && (!i.image || i.image === still)) take(i);
   }
 
-  // The Shorts: the channels', each by its still, not a story's video and not a reveal the wardrobe has.
+  // The Shorts: the channels', each by its still, not a story's video and not
+  // a reveal the wardrobe has. The magazines' channels' (Anthropic's, Linear's)
+  // take every other place while they last, so the games' keep the page.
+  const games = reels.filter(tall);
+  const theirs = (parts.magz ?? []).filter(tall).sort(byNewest);
+  const turns = Array.from({ length: Math.max(games.length, theirs.length) }, (_, n) => [games[n], theirs[n]]).flat().filter((i): i is Item => !!i);
   const channelShorts: Item[] = [];
-  for (const i of reels) {
+  for (const i of turns) {
     if (channelShorts.length >= maxShorts) break;
     const still = stillOf(i);
     if (!i.video || i.video.kind !== "short" || used.has(i.id) || carried.has(i.video.id) || i.mock || !still || shown.has(still)) continue;
@@ -336,10 +346,13 @@ export function buildIssue(
   if (mosaic.length === 3) mosaic.forEach(take);
 
   // The strip: the rest of the other half, then anything pictured still left
-  // (a lone one) rather than sending it to the briefs.
-  const forYou = pick(other, 10);
+  // rather than sending it to the briefs. All of them: the day's edition is
+  // its size in stories (Marcos, 9 Dec: "Let's go 36 and 64 per edition";
+  // perRun in data/updatr/s2.json), and each has its place; the pages of the
+  // week run on as far as it goes.
+  const forYou = pick(other, Infinity);
   forYou.forEach(take);
-  const leftover = pick(pictured, Math.max(0, 10 - forYou.length));
+  const leftover = pick(pictured, Infinity);
   forYou.push(...leftover);
   leftover.forEach(take);
 
@@ -366,7 +379,6 @@ export function buildIssue(
   // Only a video: not a story with a page of its own.
   const placed = new Set([cover, feature, ...(dossierOk ? dossierItems : []), ...wardrobe, ...week].filter(Boolean).map((i) => i!.id));
   const onlyVideo = trailers.filter((i) => isReel(i) || !placed.has(i.id));
-  const tall = (i: Item) => i.video?.kind === "short";
 
   return {
     cover,

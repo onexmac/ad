@@ -22,6 +22,7 @@ import { Abacus, type AbacusDrive, type Section } from "./Abacus";
 import { Mark } from "./Mark";
 import { armed, cancelHold, commitUpdate, startHold } from "./Updating";
 import { callFresh, useFresh } from "@/lib/updatr/fresh";
+import { PAINT } from "@/lib/updatr/lab";
 
 export type Tab = { id: string; label: string; anchor: string };
 
@@ -45,6 +46,15 @@ const MIN_FILL = 0.16;
  * the square's corner across the gutter and the hairline (16 − 3 − 1 = 12).
  */
 const CORNER = harmonics(FRAME_R, INSET, 0);
+/**
+ * The folio paint's key is a circle (Marcos, 10 Dec: "if you change the icon
+ * to a circle, it should be a circle menu"): the page's number on it, as the
+ * rail's dot has it, and the reading as an arc of the vermilion round its rim
+ * instead of the ink square. It opens as the square does (the panel's 2xpop
+ * above it, the X spinning in on it); the red update key is a disc. A circle
+ * as round as its size asks nothing of the frame's corner (harmonics: 30 ≥ 16).
+ */
+const ROUND = PAINT === "folio";
 /** Histok's chrome spring. */
 const HOME_SPRING = { type: "spring" as const, stiffness: 280, damping: 30, mass: 1 };
 /** Scrolling this far with the bar open folds it back. */
@@ -303,8 +313,9 @@ export function BottomBar({
   // slide open ... it should be sharp in there").
   const panelRightCorner = useTransform(() => vvvCorner(FRAME_R, INSET, INSET + panelLift.get(), 0));
   const cover = useTransform(open, [0, 1], [0, COVER], { clamp: true });
-  const groundShare = useTransform(open, [0, 0.4], [86, index ? 100 : 86], { clamp: true });
-  const groundMix = useMotionTemplate`color-mix(in srgb, var(--ground) ${groundShare}%, transparent)`;
+  // Round, the key is a solid disc in its own ground (Marcos, 10 Dec: "Remove the stroke on the circle menu. Creamy light gray").
+  const groundShare = useTransform(open, [0, 0.4], [ROUND && index ? 100 : 86, index ? 100 : 86], { clamp: true });
+  const groundMix = useMotionTemplate`color-mix(in srgb, var(--u-key-ground, var(--ground)) ${groundShare}%, transparent)`;
   useEffect(() => open.on("change", (v) => setCovered(v > 0.001)), [open]);
   // The index's furniture comes in with the pop; its words flap in on their own.
   const indexOpacity = useTransform(grow, [0.3, 0.8], [0, 1], { clamp: true });
@@ -328,6 +339,8 @@ export function BottomBar({
   }, [red, redMV]);
   const redShown = useTransform(() => redMV.get() * (1 - clamp01(open.get() * 2.5)));
   const folioOpacity = useTransform(() => clamp01(1 - open.get() / 0.35) * (1 - redMV.get()));
+  // Round: the reading as an arc of the rim, from the top, never quite nothing.
+  const readArc = useTransform(() => 0.02 + 0.98 * clamp01(scrollYProgress.get()));
   // The update key by the X comes in with the pop, turning in as the X spins in.
   const keyIn = useTransform(() => 0.6 + 0.4 * clamp01(grow.get()));
   const keyShown = useTransform(() => clamp01(grow.get() * 1.4));
@@ -566,6 +579,7 @@ export function BottomBar({
   const closeIn = useTransform(() => (index ? Math.max(0, grow.get()) : clamp01((open.get() - 0.6) / 0.4)));
   const closeW = useTransform(() => KEY * Math.min(1.1, closeIn.get()));
   const closeShown = useTransform(() => clamp01(closeIn.get()));
+  // Round, the rim goes as the grey disc comes.
   const closeSpin = useTransform(() => (1 - closeIn.get()) * X_SPIN);
   const columns = useMotionTemplate`repeat(${tabs.length}, minmax(0, 1fr)) ${closeW}px`;
   // The keys sit 5 px inside the open bar's rounded corners; the last tab's lower right is drawn from the corner across the close key too.
@@ -593,7 +607,7 @@ export function BottomBar({
         {index && covered ? (
           <motion.div
             ref={panel}
-            className="fixed z-30 overflow-hidden bg-ink"
+            className="u-menu-panel fixed z-30 overflow-hidden bg-ink"
             style={{
               right: `max(${INSET}px, calc((100% - ${COLUMN}px) / 2 + ${INSET}px))`,
               bottom: `calc(var(--frame-b, var(--sab)) + ${INSET}px)`,
@@ -633,13 +647,14 @@ export function BottomBar({
         <motion.div
           ref={box}
           data-updatr-chrome={isOpen && !index ? "bottom" : "corner"}
-          className="fixed z-30 overflow-hidden"
+          className={`fixed z-30 overflow-hidden${ROUND && index ? " u-key-round" : ""}`}
           style={{
             right: `max(${INSET}px, calc((100% - ${COLUMN}px) / 2 + ${INSET}px))`,
             // Above the frame's end, or the home indicator where there is no frame.
             bottom: `calc(var(--frame-b, var(--sab)) + ${INSET}px)`,
-            borderBottomRightRadius: frame ? CORNER : 0,
-            borderBottomLeftRadius: frame ? leftCorner : 0,
+            borderRadius: ROUND && index ? "50%" : undefined,
+            borderBottomRightRadius: ROUND && index ? "50%" : frame ? CORNER : 0,
+            borderBottomLeftRadius: ROUND && index ? "50%" : frame ? leftCorner : 0,
             width,
             height,
             boxShadow: shadow,
@@ -766,14 +781,20 @@ export function BottomBar({
           onClickCapture={pull.onClickCapture}
         >
 
-          {/* Hairline frame: where the square ends. */}
-          <span aria-hidden className="pointer-events-none absolute inset-0 border border-ink" style={{ borderRadius: "inherit" }} />
-          {/* The ink: reading progress, then the bar itself. */}
-          <motion.span
-            aria-hidden
-            className="pointer-events-none absolute bg-ink"
-            style={{ right: gutter, bottom: gutter, width: inkW, height: inkH, borderBottomRightRadius: frame ? inkCorner : 0, borderBottomLeftRadius: frame ? inkLeft : 0 }}
-          />
+          {/* Hairline frame: where the square ends (round, none: the disc is its own edge). */}
+          {ROUND && index ? null : <span aria-hidden className="pointer-events-none absolute inset-0 border border-ink" style={{ borderRadius: "inherit" }} />}
+          {/* The ink: reading progress, then the bar itself (round: an arc round the rim). */}
+          {ROUND && index ? (
+            <motion.svg aria-hidden viewBox={`0 0 ${SQUARE} ${SQUARE}`} className="u-key-arc pointer-events-none absolute inset-0 h-full w-full" style={{ opacity: folioOpacity }}>
+              <motion.circle cx={SQUARE / 2} cy={SQUARE / 2} r={SQUARE / 2 - GUTTER - 1} style={{ pathLength: readArc }} />
+            </motion.svg>
+          ) : (
+            <motion.span
+              aria-hidden
+              className="pointer-events-none absolute bg-ink"
+              style={{ right: gutter, bottom: gutter, width: inkW, height: inkH, borderBottomRightRadius: frame ? inkCorner : 0, borderBottomLeftRadius: frame ? inkLeft : 0 }}
+            />
+          )}
           {/* A newer Updatr out: the app's red square with its arrow, over the reading's ink. */}
           {index ? (
             <motion.span aria-hidden className="u-box-red pointer-events-none absolute inset-0" style={{ opacity: redShown, borderRadius: "inherit" }}>
@@ -792,14 +813,20 @@ export function BottomBar({
             className="absolute inset-0 block"
             style={{
               opacity: folioOpacity,
-              mixBlendMode: "difference",
+              mixBlendMode: ROUND && index ? "normal" : "difference",
               pointerEvents: isOpen ? "none" : "auto",
               WebkitTapHighlightColor: "transparent",
             }}
           >
-            <span className="mono absolute left-[7px] top-[6px] text-[10px] leading-none text-paper">{folio}</span>
+            {ROUND && index ? (
+              <span className="u-key-folio absolute inset-0 grid place-items-center leading-none text-ink">{folio}</span>
+            ) : (
+              <span className="mono absolute left-[7px] top-[6px] text-[10px] leading-none text-paper">{folio}</span>
+            )}
           </motion.button>
 
+          {/* Round, the close key is a grey disc with the X in white, no rim (Marcos, 10 Dec): the disc fills in as the X spins in. */}
+          {ROUND && index ? <motion.span aria-hidden className="u-key-shut pointer-events-none absolute inset-0" style={{ opacity: closeShown, borderRadius: "inherit" }} /> : null}
           {/* With an index, the open square is the close key: its X spins in as the panel pops (the bar's key, without the bar). */}
           {index ? (
             <motion.button
@@ -812,19 +839,26 @@ export function BottomBar({
                 haptic.select();
                 fold();
               }}
-              className="absolute inset-0 flex items-center justify-center text-ink"
+              className={`absolute inset-0 flex items-center justify-center ${ROUND ? "u-key-x" : "text-ink"}`}
               style={{ pointerEvents: isOpen ? "auto" : "none", WebkitTapHighlightColor: "transparent" }}
             >
-              <motion.svg
-                width={X_SIZE}
-                height={X_SIZE}
-                viewBox="0 0 16 16"
-                aria-hidden
-                className="block flex-none"
-                style={{ scale: closeIn, rotate: closeSpin, opacity: closeShown }}
-              >
-                <path d={X_CUT} fill="none" stroke="currentColor" strokeWidth={ARROW_WEIGHT} strokeLinecap="square" />
-              </motion.svg>
+              {ROUND ? (
+                // Round, the x is the display serif's (Marcos, 10 Dec: "Instead of the bold x on the close circle, use a serif x").
+                <motion.span aria-hidden className="u-key-xs block flex-none" style={{ scale: closeIn, rotate: closeSpin, opacity: closeShown }}>
+                  x
+                </motion.span>
+              ) : (
+                <motion.svg
+                  width={X_SIZE}
+                  height={X_SIZE}
+                  viewBox="0 0 16 16"
+                  aria-hidden
+                  className="block flex-none"
+                  style={{ scale: closeIn, rotate: closeSpin, opacity: closeShown }}
+                >
+                  <path d={X_CUT} fill="none" stroke="currentColor" strokeWidth={ARROW_WEIGHT} strokeLinecap="square" />
+                </motion.svg>
+              )}
             </motion.button>
           ) : null}
 

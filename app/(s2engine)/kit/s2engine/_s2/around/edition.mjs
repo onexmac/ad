@@ -23,7 +23,9 @@
  *            ones take their places, no more than it rotated out of each
  *            part; nothing else moves (trailers, Shorts, posters, cover).
  *   full     7 pm: both editions, the rotated ones back with what replaced
- *            them, and more stories than a morning writes (FULL): more pages.
+ *            them, and new ones up to the full edition's size (64 stories
+ *            to the morning's 36: perRun in data/updatr/s2.json), more
+ *            trailers and Shorts (FULL): more pages.
  *            The file as it stands then is what the archive (the calendar of
  *            past editions) keeps.
  *
@@ -78,6 +80,7 @@ import { readComments } from "./s2/comments.mjs";
 // The magazines' two lanes (Featured's articles, the Photoshoots), apart from the games' everywhere.
 const isMagz = (e) => isMagazine(e) || isShoot(e);
 import { datePosters } from "./s2/dates.mjs";
+import { aboutTrailers } from "./s2/about.mjs";
 import { fold, namesOf } from "../../lib/updatr/tells.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
@@ -85,15 +88,15 @@ const DATA = path.join(ROOT, "data/updatr");
 const LATEST = path.join(ROOT, "public/kit/updatr/latest.json");
 /** How many weekly editions the app carries. */
 const KEEP = 12;
-/** How many suggestions a week keeps (newest first): enough for Sources' share of an issue (half, by default: lib/updatr/syncState.ts, DEFAULT_MIX). The channels' trailers are counted apart (channels.mjs). */
-const POOL = 40;
+/** How many suggestions a week keeps (newest first): enough for a whole morning's edition from Sources, on a day the others come up short (perRun in data/updatr/s2.json: 36, the full run's 64). The channels' trailers are counted apart (channels.mjs). */
+const POOL = 48;
 /** How many of Random's a week keeps (newest first): from any top source, on the reader's topics (lib/updatr/mix.ts). */
-const RANDOM_POOL = 24;
+const RANDOM_POOL = 36;
 /** The day's editions (above). */
 const EDITIONS = ["morning", "refresh", "full"];
 /** The share of the day's stories a refresh rotates at least, seen or not (Marcos, 9 Dec: "Remove at least 30%"). */
 const REFRESH_SHARE = 0.3;
-/** The full edition writes this many times what a morning does. */
+/** The full edition keeps this many times the trailers, Shorts and suggestions a morning does (its stories: perRun in data/updatr/s2.json). */
 const FULL = 1.5;
 
 const arg = (name) => {
@@ -339,7 +342,7 @@ async function main() {
   if (!EDITIONS.includes(run)) throw new Error(`--edition: one of ${EDITIONS.join(", ")}`);
   // The full edition's sections run to half as many pages again (FULL in
   // lib/updatr/issue.ts), so it keeps as many more stories, trailers (pages of
-  // five) and Shorts (pages of four) to fill them; the next morning's run is
+  // five) to fill them (Shorts and reveals have no limit); the next morning's run is
   // back to a morning's.
   const full = run === "full";
   const pages = (n, page = 1) => (full ? Math.ceil((n / page) * FULL) * page : n);
@@ -443,7 +446,7 @@ async function main() {
     } else {
       audit = flag("audit") ? await runAudit({ date, label, days, known, bare, taste }) : null;
       audited = !!audit;
-      s2 = await s2Brief({ date, days, current, previous, taste, extraSeen: audit?.items ?? [], scale: full ? FULL : 1, nodes: steer });
+      s2 = await s2Brief({ date, days, current, previous, taste, extraSeen: audit?.items ?? [], full, nodes: steer });
     }
     brief = Brief.parse(audit ? { ...s2.brief, items: [...audit.items, ...s2.brief.items], pictures: audit.pictures, next: audit.next } : s2.brief);
   }
@@ -593,6 +596,9 @@ async function main() {
     shoots = shoots.filter(has);
     if (out.length) console.log(`photocheck: ${out.length} left out without a photo: ${out.map((t) => `"${t.slice(0, 50)}"`).join(", ")}`);
   }
+  // What each new trailer is about (s2/about.mjs): what the game is and what
+  // is different, one small query for the run's new ones, within the cap.
+  if (s2) shot = await aboutTrailers({ entries: shot, date, store: s2.store, cap: capOf(RULES) });
   // The posters' dates from the issue's own stories (s2/dates.mjs): by rule,
   // else one small query a game, within the month's cap. The audit's dated
   // posters stand; its undated ones give way.

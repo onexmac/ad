@@ -1,7 +1,7 @@
 /**
  * Which Updatr this is: the app itself, or one of its labs (Eva lingo, the
  * repo's CLAUDE.md), built as an artifact with `node scripts/updatr/artifact/
- * build.mjs <out> eva00|eva01|eva02`, which defines __UPDATR_LAB__.
+ * build.mjs <out> eva00|eva01|eva02|eva05`, which defines __UPDATR_LAB__.
  *
  * The app took eva01's look, `hyperion` (Marcos, 6 Dec: "Can we apply it to
  * the app?"), set by the book: of three cuts tried side by side (a glossy, this
@@ -13,13 +13,21 @@
  * read top to bottom, with nothing that scrolls sideways:
  * - eva00 · noir: the old issue's pages in heavy condensed capitals and flat
  *   blocks;
- * - the app and eva01 · hyperion: its own pages, noir's voice (heavy capitals,
- *   flat blocks of the accent) on a technical sheet's furniture (numbered
- *   tabs, rails, brackets), with the pictures leading (Marcos, 6 Dec: "a mix
- *   between 00 and 01 but more image heavy"). eva01 is the app plus the
- *   workshop's bench;
- * - eva02 · spine: its own pages, an editorial column (a band down the page,
- *   heavy condensed capitals running into a thin weight, tiles).
+ * - eva05 · hyperion bare: its own pages, noir's voice (heavy capitals, flat
+ *   blocks of the accent) on a technical sheet's furniture (numbered tabs,
+ *   rails, brackets), with the pictures leading (Marcos, 6 Dec: "a mix
+ *   between 00 and 01 but more image heavy"), plus the workshop's bench. It
+ *   was the app's look and eva01 until folio took both (Marcos, 10 Dec: "Save
+ *   01 somewhere over the repo and as for the artifacts eva01 is now eva05");
+ * - the app, eva01 and eva02 · hyperion in the folio paint (PAINT, below):
+ *   hyperion's pages, every motion and gesture theirs, in another coat: a
+ *   literary magazine's (Marcos, 9 Dec: "Contemporary Literary Editorial
+ *   Minimalism. With influence of fine art and Noema's typography treatment
+ *   … a very bold coat of paint"), with folio's own pages, dealt by s2's
+ *   layout (lib/updatr/layout.mjs). eva01 is the app plus the workshop's
+ *   bench; eva02 is the next release as the app plays it. folio's first
+ *   look, spine (an editorial column, components/updatr/looks/spine.tsx), is
+ *   still in the tree and no lab wears it.
  *
  * A look is other values for the tokens and another face for the words
  * (globals.css and its looks/ folder). noir keeps the old issue's pages
@@ -29,8 +37,14 @@
 declare const __UPDATR_LAB__: string | undefined;
 declare const __UPDATR_PREVIEW__: boolean | undefined;
 
-export type Lab = "app" | "eva00" | "eva01" | "eva02";
+export type Lab = "app" | "eva00" | "eva01" | "eva02" | "eva05";
 export type Look = "paper" | "noir" | "hyperion" | "spine";
+/**
+ * A paint: another coat over a look's own pages, in CSS alone, so whatever
+ * moves on them moves the same (app/(updatr)/kit/updatr/looks/folio.css).
+ * It rides on the root as `data-paint`, beside the look's `data-theme`.
+ */
+export type Paint = "folio";
 /** A page's tone: the look's own ground, its inverse, a second ground, or the accent as ground. */
 export type Tone = "base" | "inverse" | "alt" | "accent";
 /** How a picture and its title share a page. */
@@ -45,7 +59,27 @@ export const LAB: Lab = typeof __UPDATR_LAB__ === "string" ? (__UPDATR_LAB__ as 
  */
 export const PREVIEW = LAB !== "app" || typeof __UPDATR_PREVIEW__ !== "undefined";
 
-export const firstLook: Look = LAB === "eva00" ? "noir" : LAB === "eva02" ? "spine" : "hyperion";
+export const firstLook: Look = LAB === "eva00" ? "noir" : "hyperion";
+
+/** The app, eva01 and eva02 wear hyperion in the folio paint; eva00 and eva05 wear their look bare. */
+export const PAINT: Paint | undefined = LAB === "eva00" || LAB === "eva05" ? undefined : "folio";
+
+/** The workshop's bench (made-up dates, more posters, a new edition, the colophon): eva01, and eva05 kept with it. */
+export const BENCH = LAB === "eva01" || LAB === "eva05";
+
+/**
+ * A picture at rest and lifted (components/updatr/HoldImage.tsx): the looks
+ * keep their pictures black and white until a hold lifts one into colour.
+ * The folio paint prints them analog on the issue's pages (Marcos, 10 Dec:
+ * "a less saturated filter with noise and higher contrast to make videos and
+ * images on main more analog (inside posts revert back to the ogs)"): half
+ * the colour, more contrast, a warm cast, under the page's grain (folio.css);
+ * lifted, or away in its post, a picture is its own again.
+ */
+export const PICTURE =
+  PAINT === "folio"
+    ? { rest: "saturate(0.5) contrast(1.2) sepia(0.08) brightness(1.02)", lit: "saturate(1) contrast(1) sepia(0) brightness(1)" }
+    : { rest: "grayscale(1) contrast(1.06)", lit: "grayscale(0) contrast(1)" };
 
 /** The tones of the app's pages in each look that uses them, by page id; a page not listed is `base`. */
 export const TONES: Record<Look, Record<string, Tone>> = {

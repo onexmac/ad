@@ -57,6 +57,8 @@ export type Item = {
   mock?: boolean;
   /** A trailer from one of the channels (scripts/updatr/channels.mjs): on the Trailers pages, outside the two halves. */
   reel?: boolean;
+  /** A trailer's about (scripts/updatr/s2/about.mjs): what the game is and what is different, two or three sentences; main shows it under the trailer, the article opens on it. */
+  about?: string;
   /** 3 changes what the reader does this week, 2 worth knowing, 1 context. */
   importance?: number;
   tags?: string[];

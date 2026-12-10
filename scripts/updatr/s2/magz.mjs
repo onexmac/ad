@@ -9,18 +9,33 @@
  * as features do; nothing is rewritten, so nothing is spent.
  *
  * Chosen by rule (data/updatr/s2.json, magz): the newest of each magazine in
- * turn, so one loud title never fills the pages, at most `perTitle` of one a
+ * turn, the one shown least these two weeks first, so a site that writes all
+ * day never crowds out one that writes twice, at most `perTitle` of one a
  * run, `perRun` a run, `perDay` a day (each day's Featured is that day's
  * own), `perWeek` kept in the week's file, each with its picture. The video
- * channels (F1's) give their newest long videos, by views, `perChannel` a
- * run. A magazine that turns automated readers away (403) is `off`, with
- * why, and never read another way.
+ * channels (Anthropic's and Linear's, Marcos, 9 Dec: "Add linear and
+ * anthropic yt channels", then "Shorts too"; then "Yt Channels to add
+ * Harvard business review, google deep mind, a16z, the verge, wired, big
+ * think, financial times") give their most watched long video of the
+ * window, `perChannel` a run, and their most watched Short,
+ * `shortsPerChannel` a run, for the Shorts pages beside the games' (a Short
+ * takes no Featured place). A channel marked `only: "her shoots"` gives only
+ * its women's photoshoots (herShoot: Esquire's). Across channels the one doing best for its own
+ * channel goes first (its views over the channel's usual, so a small
+ * channel's hit beats a big one's routine), at most `videosPerDay` of a
+ * day's Featured, more only when the magazines come up short. The Shorts
+ * have no limit: the Shorts pages run to as many as they take (Marcos, 9
+ * Dec: "if it paginates then it paginates"). `perWeek` counts Featured's
+ * pieces only.
+ * A magazine that turns automated readers away (403), or a channel whose
+ * videos won't play embedded (F1's), is `off`, with why, and never read
+ * another way.
  *
  * Marked by their franchise, magz; their magazine is their `source`.
  */
-import { blurb, cleanTitle, parseFeed as parseChannel } from "../channels.mjs";
+import { blurb, cleanTitle, parseFeed as parseChannel, shortTitle } from "../channels.mjs";
 import { checkVideo } from "../video.mjs";
-import { pageText, parseFeed } from "./feeds.mjs";
+import { canonical, clip, decode, keyOf, pageText, parseFeed, plain } from "./feeds.mjs";
 
 const HOUR = 3600000;
 const CR = 6 * HOUR;
@@ -31,6 +46,8 @@ const THIN = 300;
 
 /** One of the magazines' articles or videos, not a games story (edition.mjs keeps them apart). */
 export const isMagz = (e) => e.franchise === "magz";
+/** A channel's Short among them: the Shorts pages', not Featured's. */
+export const isMagzShort = (e) => isMagz(e) && e.video?.kind === "short";
 
 const slug = (s) =>
   s
@@ -57,7 +74,76 @@ const firstSentence = (p) => {
 async function readMagazine(m) {
   const res = await fetch(m.url, { headers: { "User-Agent": UA }, redirect: "follow", signal: AbortSignal.timeout(20000) });
   if (!res.ok) throw new Error(`${res.status}`);
-  return parseFeed(await res.text(), { id: m.id, name: m.name, part: "magz" });
+  const body = await res.text();
+  return m.list ? parseList(body, m) : parseFeed(body, { id: m.id, name: m.name, part: "magz" });
+}
+
+const MONTHS = "JanFebMarAprMayJunJulAugSepOctNovDec";
+/**
+ * A site with no feed whose own page lists its pieces, each with its date
+ * (Pentagram's news, Marcos, 9 Dec: "Add pentagram site"), read as a feed:
+ * `list` is the class every entry on that page carries. Only the site's own
+ * pages; a piece's picture and words come from its page (`picture`). A day
+ * without an hour is taken at noon, Costa Rica.
+ */
+export function parseList(html, m) {
+  const host = new URL(m.url).host;
+  const marks = [...html.matchAll(new RegExp(`<[a-z]+\\b[^>]*class="(?:[^"]*\\s)?${m.list}(?=[\\s"])`, "gi"))].map((x) => x.index);
+  const out = [];
+  const have = new Set();
+  marks.forEach((at, i) => {
+    const b = html.slice(at, marks[i + 1] ?? at + 20000);
+    let url;
+    try {
+      url = new URL(decode(b.match(/href="([^"]+)"/i)?.[1] ?? ""), m.url);
+    } catch {
+      return;
+    }
+    const title = plain(b.match(/<h[1-4]\b[^>]*>([\s\S]*?)<\/h[1-4]>/i)?.[1] ?? "").replace(/\n/g, " ");
+    const d = plain(b).match(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]* (\d{1,2}),? (\d{4})\b/);
+    if (url.host !== host || !title || !d || have.has(url.href)) return;
+    have.add(url.href);
+    const published = new Date(Date.UTC(Number(d[3]), MONTHS.indexOf(d[1]) / 3, Number(d[2]), 18)).toISOString();
+    out.push({ key: keyOf(url.href), url: canonical(url.href), title, text: "", image: null, video: null, published, source: m.name, feed: m.id, part: "magz", official: false, franchise: null });
+  });
+  return out;
+}
+
+/**
+ * A page's picture and dek, for a site whose feed gives none (`picture`):
+ * its og:image, or, `first`, the first picture in its body, for a site whose
+ * share card prints the headline on the picture (Works in Progress's).
+ */
+export function pictureIn(html, base, how = "og") {
+  const meta = (name) =>
+    decode(html.match(new RegExp(`<meta[^>]+(?:property|name)="${name}"[^>]*content="([^"]+)"`, "i"))?.[1] ?? html.match(new RegExp(`<meta[^>]+content="([^"]+)"[^>]*(?:property|name)="${name}"`, "i"))?.[1] ?? "");
+  let src = "";
+  if (how === "first")
+    for (const x of html.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/gi)) {
+      let s = decode(x[1]);
+      const inner = s.match(/[?&]url=([^&]+)/);
+      if (inner) s = decodeURIComponent(inner[1]);
+      if (/\.(svg|gif)\b|logo|scorecardresearch|pixel/i.test(s)) continue;
+      src = s;
+      break;
+    }
+  src ||= meta("og:image") || meta("twitter:image");
+  let image = null;
+  try {
+    const u = new URL(src, base);
+    if (src && u.protocol === "https:") image = u.href;
+  } catch {
+    image = null;
+  }
+  return { image, dek: clip(meta("og:description") || meta("description")) };
+}
+async function pagePicture(url, how) {
+  try {
+    const res = await fetch(url, { headers: { "User-Agent": UA }, redirect: "follow", signal: AbortSignal.timeout(15000) });
+    return res.ok ? pictureIn(await res.text(), url, how) : null;
+  } catch {
+    return null;
+  }
 }
 async function readChannel(c) {
   const res = await fetch(`https://www.youtube.com/feeds/videos.xml?channel_id=${c.id}`, { signal: AbortSignal.timeout(15000) });
@@ -65,10 +151,16 @@ async function readChannel(c) {
   return parseChannel(await res.text(), c);
 }
 
-/** What a title or channel put in the week before it was turned off (`off`) leaves with it, in every run. */
+/**
+ * What a title or channel put in the week before it was turned off (`off`)
+ * leaves with it, in every run; unless the same name is still on as the
+ * other (WIRED's site is off, its channel on: its videos stay).
+ */
 export function stillOn(rules, kept) {
   const M = rules.magz ?? {};
-  const gone = new Set([...(M.titles ?? []), ...(M.channels ?? [])].filter((t) => t.off).map((t) => t.name));
+  const all = [...(M.titles ?? []), ...(M.channels ?? [])];
+  const on = new Set(all.filter((t) => !t.off).map((t) => t.name));
+  const gone = new Set(all.filter((t) => t.off && !on.has(t.name)).map((t) => t.name));
   return kept.filter((e) => !gone.has(e.source));
 }
 
@@ -77,7 +169,7 @@ export function stillOn(rules, kept) {
  * new ones (up to `perDay` today), `perWeek` in all, newest first. `seen`:
  * last week's, so a Monday never shows Sunday's again.
  */
-export async function magzArticles({ rules, date, days, kept = [], seen = [], magazine = readMagazine, channel = readChannel, check = checkVideo, page = pageText, score = null, log = console.log }) {
+export async function magzArticles({ rules, date, days, kept = [], seen = [], magazine = readMagazine, picture = pagePicture, channel = readChannel, check = checkVideo, page = pageText, score = null, log = console.log }) {
   const M = rules.magz;
   if (!M) return kept;
   kept = stillOn(rules, kept);
@@ -85,25 +177,36 @@ export async function magzArticles({ rules, date, days, kept = [], seen = [], ma
   const start = Date.parse(`${date}T00:00:00-06:00`) - Math.max(days, 2) * 24 * HOUR;
   // Each day's Featured is that day's own pieces (Stored.added): a day's
   // runs together bring up to perDay, never one an earlier day showed.
-  const today = kept.filter((e) => e.added === date).length;
+  const today = kept.filter((e) => e.added === date && !isMagzShort(e)).length;
   const room = Math.max(0, Math.min(M.perRun, (M.perDay ?? M.perRun) - today));
   const have = new Set([...kept, ...seen].map((e) => e.url));
   const titles = (M.titles ?? []).filter((t) => t.url && !t.off);
   const channels = (M.channels ?? []).filter((c) => !c.off);
   const health = {};
+  const per = Math.max(1, M.perTitle ?? 2);
 
   // The magazines, each its newest first, then taken in turn.
   const shelves = await Promise.all(
     titles.map(async (t) => {
       try {
         const all = await magazine(t);
-        const fresh = all
-          .filter((a) => a.image && a.published && Date.parse(a.published) >= start && Date.parse(a.published) <= end && !have.has(a.url))
+        let fresh = all
+          .filter((a) => (a.image || t.picture) && a.published && Date.parse(a.published) >= start && Date.parse(a.published) <= end && !have.has(a.url))
           .sort((a, b) => b.published.localeCompare(a.published));
         // What the reader favors first (nodes.mjs), then the newest; a fresh piece of a favored kind beats a merely newer one.
         if (score) {
           const pts = new Map(fresh.map((a) => [a, score({ ...a, home: t })]));
           fresh.sort((a, b) => pts.get(b) - pts.get(a) || b.published.localeCompare(a.published));
+        }
+        // A site whose feed gives no picture: its page's, for the few the turn can take (and its dek, if longer).
+        if (t.picture) {
+          const got = [];
+          for (const a of fresh.slice(0, 2 * (per + 1))) {
+            if (got.length > per) break;
+            const p = a.image ? { image: a.image, dek: "" } : await picture(a.url, t.picture);
+            if (p?.image) got.push({ ...a, image: p.image, text: p.dek.length > a.text.length ? p.dek : a.text });
+          }
+          fresh = got;
         }
         health[t.id] = fresh.length;
         return fresh.map((a) => ({ ...a, home: t }));
@@ -113,38 +216,67 @@ export async function magzArticles({ rules, date, days, kept = [], seen = [], ma
       }
     }),
   );
-  const videos = await Promise.all(
+  // Each channel's most watched of the window: its long videos for Featured, its Shorts for the Shorts pages.
+  // `lift`: its views over the channel's usual (the median of its feed's, long and Shorts apart).
+  const urlOf = (u) => (u.short ? `https://www.youtube.com/shorts/${u.vid}` : `https://www.youtube.com/watch?v=${u.vid}`);
+  const byViews = (a, b) => b.views - a.views || a.vid.localeCompare(b.vid);
+  const byLift = (a, b) => b.lift - a.lift || byViews(a, b);
+  const uploads = await Promise.all(
     channels.map(async (c) => {
       try {
-        const ups = (await channel(c)).filter((u) => !u.short && u.at >= start && u.at <= end && !have.has(`https://www.youtube.com/watch?v=${u.vid}`));
+        const feed = await channel(c);
+        const usual = (short) => Math.max(1, median(feed.filter((u) => !!u.short === short).map((u) => u.views)));
+        const [longs, shorts] = [usual(false), usual(true)];
+        const ups = feed.filter((u) => u.at >= start && u.at <= end && !have.has(urlOf(u)) && (c.only !== "her shoots" || herShoot(u)));
         health[c.id] = ups.length;
-        return ups.sort((a, b) => b.views - a.views).slice(0, M.perChannel ?? 1).map((u) => ({ ...u, home: c }));
+        const of = (u) => ({ ...u, home: c, lift: u.views / (u.short ? shorts : longs) });
+        return {
+          long: ups.filter((u) => !u.short).sort(byViews).slice(0, M.perChannel ?? 1).map(of),
+          short: ups.filter((u) => u.short).sort(byViews).slice(0, M.shortsPerChannel ?? 0).map(of),
+        };
       } catch (err) {
         health[c.id] = `failed: ${err instanceof Error ? err.message : err}`;
-        return [];
+        return { long: [], short: [] };
       }
     }),
   );
+  const videos = uploads.map((u) => u.long);
 
-  // In turn: one of each magazine, newest magazine first, then the next round; the videos take their places first.
+  // The videos first, the best doing for their channel, up to the day's videosPerDay; then the
+  // magazines in turn: one of each, the one shown least this week and last first (then the
+  // newest), then the next round; then, if they came up short, more videos.
   const picks = [];
-  const vids = videos.flat();
-  for (const v of vids) {
-    if (picks.length >= room) break;
-    const video = await check(`https://www.youtube.com/watch?v=${v.vid}`);
-    if (video) picks.push({ v, video });
+  const shown = new Map();
+  for (const e of [...kept, ...seen]) if (isMagz(e) && !e.video) shown.set(e.source, (shown.get(e.source) ?? 0) + 1);
+  const least = (a, b) => (shown.get(a.home.name) ?? 0) - (shown.get(b.home.name) ?? 0) || b.published.localeCompare(a.published);
+  const vids = videos.flat().sort(byLift);
+  const todayVideos = kept.filter((e) => e.added === date && e.video && !isMagzShort(e)).length;
+  const videoRoom = Math.max(0, Math.min(room, (M.videosPerDay ?? room) - todayVideos));
+  let next = 0;
+  const takeVideos = async (upTo) => {
+    for (; next < vids.length && picks.length < upTo; next++) {
+      const video = await check(`https://www.youtube.com/watch?v=${vids[next].vid}`);
+      if (video) picks.push({ v: vids[next], video });
+    }
+  };
+  await takeVideos(videoRoom);
+  // A channel's Shorts take no Featured place: only one YouTube plays as a Short. No limit: the Shorts pages run on.
+  const shorts = [];
+  for (const s of uploads.flatMap((u) => u.short).sort(byLift)) {
+    const video = await check(urlOf(s));
+    if (video?.kind === "short") shorts.push({ v: s, video, short: true });
   }
-  const per = Math.max(1, M.perTitle ?? 2);
   for (let round = 0; round < per && picks.length < room; round++) {
     const turn = shelves
       .map((s) => s[round])
       .filter(Boolean)
-      .sort((a, b) => b.published.localeCompare(a.published));
+      .sort(least);
     for (const a of turn) {
       if (picks.length >= room) break;
       picks.push({ a });
     }
   }
+  await takeVideos(room);
 
   // A piece whose feed gave a line or two: its page's own paragraphs, read once now.
   await Promise.all(
@@ -156,7 +288,7 @@ export async function magzArticles({ rules, date, days, kept = [], seen = [], ma
       }),
   );
 
-  const out = picks.map((p) => {
+  const out = [...picks, ...shorts].map((p) => {
     if (p.a) {
       const a = p.a;
       const body = paragraphs(a.text, a.title);
@@ -178,6 +310,27 @@ export async function magzArticles({ rules, date, days, kept = [], seen = [], ma
       };
     }
     const { v, video } = p;
+    if (p.short) {
+      const words = blurb(v.text.replace(/(^|\s)#[\p{L}\p{N}_]+/gu, " "));
+      const entry = {
+        id: `mag-${v.home.slug ?? "yt"}-${v.vid.toLowerCase()}`,
+        franchise: "magz",
+        kind: "article",
+        status: "out",
+        importance: 1,
+        title: shortTitle(v.title),
+        dek: `Short from ${v.home.name}'s channel.`,
+        body: [...words, `From ${v.home.name}'s channel.`],
+        date: crDay(v.at),
+        added: date,
+        tags: [v.home.beat, "short"].filter(Boolean),
+        source: v.home.name,
+        url: urlOf(v),
+        video,
+      };
+      if (video.thumb) entry.image = video.thumb;
+      return entry;
+    }
     const words = blurb(v.text);
     const entry = {
       id: `mag-${v.home.slug ?? "yt"}-${v.vid.toLowerCase()}`,
@@ -201,7 +354,30 @@ export async function magzArticles({ rules, date, days, kept = [], seen = [], ma
   log(
     `magz: ${Object.entries(health)
       .map(([k, n]) => `${k} ${n}`)
-      .join(", ")}; ${out.length} added (${out.filter((e) => e.video).length} videos); ${kept.length + out.length} this week`,
+      .join(", ")}; ${out.length} added (${out.filter((e) => e.video && !isMagzShort(e)).length} videos, ${out.filter(isMagzShort).length} Shorts); ${kept.length + out.length} this week`,
   );
-  return [...out, ...kept].slice(0, M.perWeek);
+  // perWeek counts Featured's pieces; the Shorts, one a channel a run, aren't counted.
+  const all = [...out, ...kept];
+  const featured = new Set(all.filter((e) => !isMagzShort(e)).slice(0, M.perWeek));
+  return all.filter((e) => isMagzShort(e) || featured.has(e));
 }
+/**
+ * A channel kept to its women's photoshoots (`only: "her shoots"`: Esquire's,
+ * Marcos, 9 Dec: "esquire but (just female photoshoots)"): an upload whose
+ * title or own description (the channel's boilerplate cut off) says a shoot,
+ * and says she more than he. Read from its words alone, so a shoot whose
+ * words name no one passes nothing: it errs on leaving one out.
+ */
+const SHOOT = /\b(photo ?shoots?|shoots?|cover (star|shoot|story|art)|covers?|behind[- ]the[- ]scenes|bts|on set|editorial|pictorial|lingerie|swim(suit|wear)|bikini|suits? up|sexiest woman( alive)?|look ?book|campaign)\b/i;
+const SHE = /\b(she|her|hers|herself|woman|women|actress|girls?|lady|ladies|queen|wife|mother|daughter|sister|bride)\b/gi;
+const HE = /\b(he|him|his|himself|man|men|actor|guys?|gentlem[ae]n|king|husband|father|dad|son|brother|groom)\b/gi;
+export function herShoot(u) {
+  const own = (u.text ?? "").split(/\b(SUBSCRIBE|Watch more|ESQUIRE SHOWS|ABOUT ESQUIRE|Follow Esquire)\b/i)[0];
+  const words = `${u.title ?? ""}\n${own}`;
+  const she = (words.match(SHE) ?? []).length;
+  return SHOOT.test(words) && she > 0 && she > (words.match(HE) ?? []).length;
+}
+const median = (xs) => {
+  const s = [...xs].sort((a, b) => a - b);
+  return s.length ? (s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2) : 0;
+};

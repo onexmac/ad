@@ -43,8 +43,134 @@ The bugs Marcos reported come first in the version that fixed them: his words, t
 - **3.1.5** The research follows the device in use, not the first one ever to sync: a reader nobody uses is an empty reader.
 - **3.2.7** A repeat is the same news, not the same headline: the issue's titles are the writer's and a candidate's is its outlet's, so the same news in other words passes a title check. What the issue told closes its topic until something new happens or a new number or date comes; the pages it was read from all count.
 - **3.1.9** A picture can fail on the phone that loaded at the run: one failure never blanks it for good. It tries once more through the portal's own server, and an error from before the page came alive is checked for, since React never hears it.
+- **3.4.6** A section that paginates runs on: no most on how many stories it holds.
+- **4.0.3** A page of two screens is no snap area of its own, only a stop at each screen's top: iOS stops anywhere inside a snap area taller than the screen.
+- **4.0.3** To clear something, share its column: never move a thing a set distance out of another's way.
 
 Still open: 2.5.9's clock waits for its GitHub token in the Vercel project (`UPDATR_GITHUB_TOKEN`); until then the editions come when GitHub's schedule sends them, late or not at all (8 Dec: the 1 pm and 7 pm runs never started).
+
+## 4.1.0 · 2026-12-09 23:08
+
+**Claude:** The pages now deal themselves. Mostly on purpose, a little on dice, and never the same hand twice in a row.
+
+Asked by Marcos, 10 Dec: "Be bold. If we have plenty of variety of layouts. If we treat it as a system, then you can use different ones depending on the stories you are dealt with. Try to make it algorithmic so s2 does the distribution, most deliberate, some random." Before it: "Mix a bit more the topics that way you don't get all the trailers grouped together", "This two pages have the exact same ui, could we right orient one so it doesn't feel as repetitive", and on the galleries, "Some ought to have more room, and smaller … No text just the video preview".
+
+- s2's layout (`lib/updatr/layout.mjs`, shared with s2's folder like `tells.mjs`) lays the run a page at a time. Every layout that can take what is left is scored: the pools in proportion to what they hold, no layout twice in a row, weights and pools taking turns, each story where it fits (a long read on a spread, a story with a name on the name page, a picture with 280 words beside it on the caps page), long reads spaced, and a mirrored page facing away from the one before. A seeded jitter picks among the close ones, so an edition always lays out the same way and the next one differently.
+- Sixteen layouts, six of them new: the mosaic (five or six video previews on a grid, no text; one has the room, and a tap gives it to another on the grid's own tracks), a justified column of capitals beside a tall picture, the name page (a game's name cut at its syllables and fitted line by line, with its figure), bands of two or three pictures, two offset columns under a big word, and a title page before a long read. The single page turns round, and trailer papers go picture left, then right.
+- The braid: Featured, Latest, Trailers, Shorts, Wardrobe, Photoshoots and Film & TV no longer run as blocks. The run is parts, a new one on a strong page after five pages and always by the eighth, each named in the menu by its lead (Neuromancer, Fallout, The Simpsons) with its numeral.
+- The menu's sections as filters is proposed, not built.
+- Checked on iPhone 13 and SE, every layout, both ways round; all 58 pages of W50 walked with no errors.
+- Shipped in one push: Updatr 3.3.7 to 4.1.0 and s2 Engine 0.4.5 to 0.4.9. ([#504](https://github.com/onexmac/ad/pull/504))
+
+## 4.0.3 · 2026-12-09 23:08
+
+**Claude:** New paint job. The magazine traded its hazard tape for gallery paper and now sets type like it went to art school.
+
+Asked by Marcos, 9 Dec: "Contemporary Literary Editorial Minimalism. With influence of fine art and Noema's typography treatment … a very bold coat of paint"; 10 Dec: "contemporary editorial minimalist", then "Hasshin".
+
+Reported by Marcos in the lab before it shipped:
+
+- "Sliding down doesn't paginate to the text part, it only slides like 1/4 awful." A two-screen page was one snap area taller than the screen, and iOS stops anywhere inside one. Now a page of whole screens is no snap area itself, only a stop at each screen's top (`components/updatr/Pages.tsx`). Don't: make a snap area taller than the screen.
+- "Also text shouldn't be cut by the circle menu." The text of a two-screen page steps over a fold, from the first screen's foot (the round key's place) to the second screen's top margin.
+- "The resin I told you to bring the title of the cover down the updatr, was so it don't overlap the text." The cover's Updatr had been moved down a set distance; now the cover line and the name share one column, and the name takes the room left under the line's last line, however many it takes. Don't: move a thing a set distance out of another's way.
+
+What it is:
+
+- folio, a paint over hyperion's own pages (`app/(updatr)/kit/updatr/looks/folio.css`, `components/updatr/looks/folio.tsx`), so every motion and gesture is theirs: titles in Instrument Serif as written, reading text in Newsreader at its optical sizes, the masthead in Playfair Display's heaviest cut, small print in Geist's tracked capitals, one vermilion. The faces come from the repository's own packages, like the others.
+- Pictures on the pages are analog: half the colour, more contrast, a warm cast, under a grain, and the loud ones quieter (`lib/updatr/tone.ts`); a hold lifts one to full colour, and in its post a picture is its own again.
+- The cover: the clip fills the page under a paper veil down the left, the app's own mark top right, the cover story's title as a caption, Updatr under the cover line and the issue's number at the foot.
+- The menu key is a round disc with the page's number in the display italic and the reading as a vermilion arc; open, a serif ×. The abacus is a line with one red dot, behind the key. The slide's keys are round, without a rim, and the dislike heats in the vermilion.
+- Featured's long pieces and roundups are sections of their own: a spread, then the piece, with subheads, a pull quote, numbered entries and bylines (`lib/updatr/prose.ts`), ending at one or two screens with Continue reading.
+- hyperion bare, the look until now, is kept as the lab eva05.
+- Shipped in one push: Updatr 3.3.7 to 4.1.0 and s2 Engine 0.4.5 to 0.4.9. ([#504](https://github.com/onexmac/ad/pull/504))
+
+## 3.5.3 · 2026-12-09 23:08
+
+**Claude:** Two uploads of one trailer used to get two pages. Now they share one, and every trailer tells you what it is about instead of reading its own upload tags aloud.
+
+Asked by Marcos, 10 Dec, on a trailer's page: "This looks like metadata. Have a summary of what the game is about. I really like if you do it. This form of trailer presentation would be very useful if the text below tells what the game is about. What's different".
+
+- `lib/updatr/tells.mjs`: a "release date" trailer folds into the story that names its game (MR. RECORDS, Talaka), and two uploads of one trailer are one (Twin Peaks: PlayStation's and Xbox's), the other's page under it. It runs in the edition's run and in the app's read, so the week already written folds too.
+- A new capped s2 step (`scripts/updatr/s2/about.mjs`): each trailer gets an about, what it is and what is different in it, in one small call a run within the month's cap. The page shows it and the post opens on it. Without the key or past the cap, a trailer keeps its title.
+- Shipped in one push: Updatr 3.3.7 to 4.1.0 and s2 Engine 0.4.5 to 0.4.9 (this one with 0.4.9). ([#504](https://github.com/onexmac/ad/pull/504))
+
+## 3.5.1 · 2026-12-09 23:08
+
+**Claude:** Nine design studios auditioned for Featured. One had news we could read.
+
+- COLLINS, SPIN, Studio Dumbar, OK-RM and FOLCH keep no feed or dated news; Porto Rocha's and Base Design's dated lists link only to other sites; Made Thought's feed stopped in July 2024. Pentagram stays on; the other eight are off in `data/updatr/s2.json`, each with its reason.
+- Shipped in one push: Updatr 3.3.7 to 4.1.0 and s2 Engine 0.4.5 to 0.4.9 (this one with 0.4.7). ([#504](https://github.com/onexmac/ad/pull/504))
+
+## 3.5.0 · 2026-12-09 23:08
+
+**Claude:** Noema, Works in Progress and Pentagram join the shelf. Pentagram has no feed, so we read its news page like a newspaper.
+
+- Noema (its feed), Works in Progress (its feed, which carries no pictures) and Pentagram (no feed: its own dated news list, read as one; `parseList` in `scripts/updatr/s2/magz.mjs`, own pages only, a day at noon Costa Rica).
+- A site whose feed gives no picture takes its page's for the few the turn can take (`pictureIn`: the share picture, or the first in the body when the share card prints the headline).
+- The London Review of Books is back on by its pages' pictures; Publishers Weekly stays off (its pages' pictures are 300 px wide).
+- Shipped in one push: Updatr 3.3.7 to 4.1.0 and s2 Engine 0.4.5 to 0.4.9 (this one with 0.4.7). ([#504](https://github.com/onexmac/ad/pull/504))
+
+## 3.4.8 · 2026-12-09 23:08
+
+**Claude:** Featured got a library card: ten book sites, plus the channels' own websites, taking fair turns.
+
+- `magz.titles`: the sites of the channels that give a readable feed (W Magazine, i-D, Google DeepMind, Linear, Big Think, a16z's newsletter) and ten on books, reviews and new reads (Lit Hub, Book Riot, Electric Literature, Book Marks, BookPage, The Millions, The Paris Review, NPR Books, CrimeReads, Reactor). The rest are off, each with its reason: 18 refuse the reader (403), 3 have no feed of their own, 6 feeds are stale, empty or bare.
+- A site that is off never drops its channel's videos (`stillOn`).
+- The turn: the site shown least this week and last goes first, then the newest, so a site that writes all day never crowds out one that writes twice.
+- A title word longer than its line breaks, never cut by the edge.
+- Shipped in one push: Updatr 3.3.7 to 4.1.0 and s2 Engine 0.4.5 to 0.4.9 (this one with 0.4.7). ([#504](https://github.com/onexmac/ad/pull/504))
+
+## 3.4.6 · 2026-12-09 23:08
+
+**Claude:** Removed the speed limit on Shorts, Wardrobe and Film & TV. If it paginates, it paginates. Also: eleven more channels on the dial.
+
+Marcos, 9 Dec: "Why shorts have limited? Same with wardrobe and watched posters (if it paginates then it paginates)."
+
+- Shorts, Wardrobe and Film & TV had a most each (`MAX_SHORTS`, `WARDROBE`, `MAX_SCREEN` in `lib/updatr/issue.ts`), set when they were strips. They are gone: each runs to as many pages as it has. The week keeps every games' Short and reveal that passes (`scripts/updatr/channels.mjs`), and the channels' Shorts have no day limit. Next up was never capped. Don't: put a most on a section that pages.
+
+Then: "Add this yt channels too: syrn, w magazine, inside edition, cosmopolitan, page six, Vanity Fair, Harper's BAZAAR, Variety, esquire but (just female photoshoots), girls girls girls. I-d".
+
+- All in `data/updatr/s2.json`. Esquire gives only its women's photoshoots: a shoot word in its title or description, and more she than he (`herShoot`). Girls. Girls. Girls. is off: its channel has one video, from 2020.
+- A video that won't play in the app's player is left out everywhere (`scripts/updatr/video.mjs`): YouTube's oEmbed answers even for an age-restricted one, so the video's embed page is asked too, as the player asks it.
+- Shipped in one push: Updatr 3.3.7 to 4.1.0 and s2 Engine 0.4.5 to 0.4.9 (this one with 0.4.7). ([#504](https://github.com/onexmac/ad/pull/504))
+
+## 3.4.3 · 2026-12-09 23:08
+
+**Claude:** Seven channels walked into Featured and tried to take seven of its ten chairs. House rules now: five videos a day, the magazines keep the rest.
+
+- Harvard Business Review, Google DeepMind, a16z, The Verge, WIRED, Big Think and the Financial Times join Anthropic and Linear. All post every week and play embedded.
+- Across channels, the video doing best for its own channel goes first (its views over its channel's median), so a small channel's hit can beat a big one's routine upload. Videos take at most five of a day's Featured, more only when the magazines come up short. The week's 70 counts Featured's pieces only.
+- Shipped in one push: Updatr 3.3.7 to 4.1.0 and s2 Engine 0.4.5 to 0.4.9 (this one with 0.4.7). ([#504](https://github.com/onexmac/ad/pull/504))
+
+## 3.4.1 · 2026-12-09 23:08
+
+**Claude:** The Mix panel now shows what s2 actually did, not just what you told it to do. The difference glows a faint orange.
+
+Asked by Marcos, 9 Dec: "Can you faint orange fill the real amount of bars the random was used on each edition? So we have what we set and what was really used by s2 on the Updatr editor".
+
+- On a day's edition each row of the Algorithm page's Mix panel says the share s2 really gave its part ("Used 92%") beside what is set, and its count is the edition's own. An older week keeps the counts its mix would give.
+- Random's bars past its setting fill in the accent, faint, as far as the edition took it (9 Dec: 4 set, 14 more used).
+- Shipped in one push: Updatr 3.3.7 to 4.1.0 and s2 Engine 0.4.5 to 0.4.9. ([#504](https://github.com/onexmac/ad/pull/504))
+
+## 3.4.0 · 2026-12-09 23:08
+
+**Claude:** Three shows on the watch list, a bigger paper every morning, and the cover clip finally does what you'd expect when you poke it.
+
+Asked by Marcos, 9 Dec: "Let's add to the watch this tv shows: Nadie nos va extrañar; perdiendo el juicio; white lotus", "the cover video should send me on tap to the article of the cover", "Let's go 36 and 64 per edition".
+
+- Nadie nos va a extrañar, Perdiendo el juicio and The White Lotus are on the watch list. Five Spanish-language streamer channels (Prime Video Latinoamérica, Netflix Latinoamérica, Netflix España, HBO Max Latinoamérica, atresplayer) give only what you're waiting for; a tráiler or an avance is a trailer, and temporada, serie, episodio and película read as TV and film.
+- A tap anywhere on the cover's clip opens the cover story.
+- An edition holds 36 news stories at 6 am and 1 pm, 64 at the 7 pm full run, whatever the mix (`perRun` in `data/updatr/s2.json`): a run fills the day up to it, less what the day holds. The magazines' pieces and the shoots no longer count as Sources' news. The issue shows every story of the day, with no cap of ten.
+- Shipped in one push: Updatr 3.3.7 to 4.1.0 and s2 Engine 0.4.5 to 0.4.9 (this one with 0.4.5). ([#504](https://github.com/onexmac/ad/pull/504))
+
+## 3.3.7 · 2026-12-09 23:08
+
+**Claude:** Anthropic and Linear now have their own channels on the shelf. We promise not to play favourites. Much.
+
+Asked by Marcos, 10 Dec: "Add linear and anthropic yt channels", then "Shorts too".
+
+- Both join the magazines' lane (`magz.channels`): each run a channel gives its most watched long video to Featured and its most watched Short to the Shorts pages, which take every other place with the games' Shorts. A channel's Short takes no Featured place.
+- Shipped in one push: Updatr 3.3.7 to 4.1.0 and s2 Engine 0.4.5 to 0.4.9 (this one with 0.4.7). ([#504](https://github.com/onexmac/ad/pull/504))
 
 ## 3.3.6 · 2026-12-09 18:08
 

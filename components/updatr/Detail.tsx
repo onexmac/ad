@@ -35,6 +35,7 @@ import { FRAME_R, useFrame } from "./Frame";
 import { Arrow } from "./Arrow";
 import { Bookmark } from "./Bookmark";
 import { usePicture } from "@/lib/updatr/picture";
+import { blockOf, bodyOf } from "@/lib/updatr/prose";
 
 /** Asymptote for the pull-down: the sheet approaches this travel and grips. */
 const PULL_MAX = 400;
@@ -824,7 +825,7 @@ export function Detail({
                   <h2 className="u-title mt-3 text-[34px] font-medium leading-[1.02] tracking-[-0.035em]">{item.title}</h2>
                 </Cascade>
                 <Cascade i={3}>
-                  <p className="mt-5 text-[19px] leading-[1.35] tracking-[-0.01em]">{item.dek}</p>
+                  <p className="u-dek mt-5 text-[19px] leading-[1.35] tracking-[-0.01em]">{item.dek}</p>
                 </Cascade>
                 {shoot ? null : (
                 <Cascade i={4} className="mt-8 border-b border-rule-soft">
@@ -847,13 +848,13 @@ export function Detail({
                 )}
                 {shoot
                   ? null
-                  : item.body.map((para, i) => (
+                  : bodyOf(item).map((para, i) => (
                       <Cascade key={i} i={5 + i}>
-                        <p className="mt-6 max-w-[60ch] text-[16px] leading-[1.55] text-ink/85">{para}</p>
+                        <Para text={para} className="u-prose mt-6 max-w-[60ch] text-[16px] leading-[1.55] text-ink/85" />
                       </Cascade>
                     ))}
                 {shoot ? null : (
-                  <Cascade i={6 + item.body.length}>
+                  <Cascade i={6 + bodyOf(item).length}>
                     <SourceLink item={item} />
                   </Cascade>
                 )}
@@ -931,12 +932,12 @@ export function Detail({
                 <Cascade i={4}>
                   <p className="mt-9 text-[20px] leading-[1.3] tracking-[-0.015em]">{item.dek}</p>
                 </Cascade>
-                {item.body.map((para, i) => (
+                {bodyOf(item).map((para, i) => (
                   <Cascade key={i} i={5 + i}>
-                    <p className="mt-5 max-w-[60ch] text-[16px] leading-[1.55] text-ink/85">{para}</p>
+                    <Para text={para} className="mt-5 max-w-[60ch] text-[16px] leading-[1.55] text-ink/85" />
                   </Cascade>
                 ))}
-                <Cascade i={6 + item.body.length}>
+                <Cascade i={6 + bodyOf(item).length}>
                   <SourceLink item={item} />
                 </Cascade>
               </motion.div>
@@ -1112,6 +1113,15 @@ function PlayKey({ video, title }: { video: Video; title: string }) {
       </span>
     </motion.a>
   );
+}
+
+/** A paragraph of a post, as the edition marks it (lib/updatr/prose.ts): a subhead, a quote set apart, a byline, or text. */
+function Para({ text, className }: { text: string; className: string }) {
+  const b = blockOf(text);
+  if (b.t === "h") return <h3 className="u-subhead mt-9 max-w-[60ch] text-[22px] leading-[1.2] tracking-[-0.01em] text-ink">{b.text}</h3>;
+  if (b.t === "q") return <blockquote className="u-quote mt-6 max-w-[60ch] border-l-2 border-accent pl-4 text-[19px] leading-[1.4] text-ink">{b.text}</blockquote>;
+  if (b.t === "b") return <p className="mt-2 max-w-[60ch] text-[13px] uppercase tracking-[0.08em] text-ink-soft">{b.text}</p>;
+  return <p className={className}>{b.text}</p>;
 }
 
 function SourceLink({ item }: { item: Item }) {

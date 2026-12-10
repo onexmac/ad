@@ -59,9 +59,13 @@ export const ALL_CHANNELS = [...CHANNELS, ...GAME_CHANNELS];
 
 /** How many trailers a week keeps: what the Trailers pages show, three of five (MAX_REELS, lib/updatr/issue.ts). They are counted apart from the research's stories. */
 export const TRAILERS = 15;
-/** How many Shorts a week keeps, two pages of four (MAX_SHORTS, lib/updatr/issue.ts), and how many reveals besides (the Wardrobe's). */
-export const SHORTS = 8;
-export const REVEALS = 6;
+/**
+ * How many Shorts a week keeps, and how many reveals besides (the
+ * Wardrobe's): every one that passes, on as many pages as they take
+ * (MAX_SHORTS and WARDROBE, lib/updatr/issue.ts; Marcos, 9 Dec: "Why shorts have limited? Same with wardrobe and watched posters (if it paginates then it paginates)").
+ */
+export const SHORTS = Infinity;
+export const REVEALS = Infinity;
 /**
  * A trailer on one channel only is carried once this many have watched it; one
  * on several always is. A smaller channel has a bar of its own (`bar` in
@@ -163,7 +167,8 @@ const TAILS = [/\s*\|\s*PS\s?[45][^|]*$/i, /\s*[–—-]\s*Nintendo Switch(\s*2)
 const PLATFORMS = /\b(nintendo switch(\s*2)?|xbox (series x\s*\|?\s*s|one|game pass)|playstation\s?[45]?|ps\s?vr\s?2|ps\s?[45])\b/gi;
 const NOISE = new Set(["official", "trailer", "the", "a", "an", "and", "new", "video", "4k", "hd", "uhd", "xbox", "nintendo", "switch", "pc", "steam"]);
 const numeral = (t) => /^\d+$/.test(t) || /^(ii|iii|iv|vi|vii|viii|ix)$/.test(t);
-export const saysTrailer = (title) => /\b(trailer|teaser)\b/i.test(title);
+/** A title that says it is a trailer: in English, or in Spanish (tráiler, avance) for the screen's Spanish-language channels. */
+export const saysTrailer = (title) => /\b(tr[aá]iler|teaser|avance)(?![a-z])/i.test(title);
 
 const plain = (s) =>
   s
@@ -500,7 +505,7 @@ export async function channelTrailers({ date, days, kept = [], stories = [], rea
 /* ---------- Shorts ---------- */
 
 /** A Short's title without its hashtags and its emoji (the page sets it in capitals). */
-const shortTitle = (title) =>
+export const shortTitle = (title) =>
   cleanTitle(
     title
       .replace(/(^|\s)#[\p{L}\p{N}_]+/gu, " ")
@@ -514,10 +519,10 @@ const shortTitle = (title) =>
  * that names a followed game (the outlet's bar). Not their chatter, not a
  * Short a story or a trailer of the week already carries (`taken`), nor the
  * Short of a trailer its own channel put up too. Each channel takes its turn,
- * its most watched first, so one loud channel doesn't fill the page: SHORTS
- * at most, and REVEALS reveals besides (an outfit, a set, a collab: the
- * Wardrobe's), or the `limit` and `reveals` a run asks for (the full
- * edition's are larger). Once in the week a Short stays.
+ * its most watched first, so one loud channel doesn't lead the pages: SHORTS
+ * (no limit now) and REVEALS reveals besides (an outfit, a set, a collab: the
+ * Wardrobe's), or the `limit` and `reveals` a run asks for. Once in the week
+ * a Short stays.
  */
 export async function channelShorts({ date, days, kept = [], taken = [], read = readFeed, check = checkVideo, log = console.log, uploads: given, limit = SHORTS, reveals = REVEALS }) {
   const end = Date.parse(`${date}T23:59:59-06:00`);
