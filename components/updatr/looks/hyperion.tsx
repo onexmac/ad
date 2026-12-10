@@ -117,7 +117,7 @@ import { FILL, LOCK, PaperStill, Papers, Pic, Piece, paceOf, usePiece, usePoster
  * its own, so the size is measured: the word is set at its size in the sheet
  * (hy-mast) and then scaled to its line.
  */
-function Mast() {
+export function Mast() {
   const line = useRef<HTMLHeadingElement>(null);
   const word = useRef<HTMLSpanElement>(null);
   useLayoutEffect(() => {
@@ -173,7 +173,7 @@ function Mast() {
  * instant remove the cover, fade it out, going up, down or coming back").
  * The picture's own box, never a copy over it.
  */
-function CoverFade({ children }: { children: ReactNode }) {
+export function CoverFade({ children }: { children: ReactNode }) {
   const opacity = useTransform(coverOut, (v) => 1 - Math.min(1, Math.max(0, v)));
   return (
     <motion.div className="absolute inset-0" style={{ opacity }}>
@@ -187,7 +187,7 @@ function CoverFade({ children }: { children: ReactNode }) {
  * again behind its loading screen (Updating.tsx, useHoldToUpdate), whether or
  * not a newer one is out. A slide off cancels it.
  */
-function HoldMark() {
+export function HoldMark() {
   const hold = useHoldToUpdate();
   return (
     <span {...hold} className="pointer-events-auto block select-none" style={{ WebkitTouchCallout: "none" }}>
@@ -196,7 +196,7 @@ function HoldMark() {
   );
 }
 
-function CoverClip({ clip }: { clip: Cover }) {
+export function CoverClip({ clip }: { clip: Cover }) {
   const video = useRef<HTMLVideoElement>(null);
   const here = useInView(video, { root: useFrame(), amount: 0.5 });
   const calm = useReducedMotion();
@@ -267,7 +267,7 @@ const smooth = (a: number, b: number, v: number) => {
   return t * t * (3 - 2 * t);
 };
 
-function Rail({ n, label, right, on = false }: { n: string; label: string; right?: string; on?: boolean }) {
+export function Rail({ n, label, right, on = false }: { n: string; label: string; right?: string; on?: boolean }) {
   const rail = useRef<HTMLDivElement>(null);
   const ring = useRef<HTMLSpanElement>(null);
   const line = useRef<HTMLSpanElement>(null);
@@ -378,7 +378,7 @@ function Rail({ n, label, right, on = false }: { n: string; label: string; right
       </span>
       <motion.span ref={line} className="hy-line" style={{ clipPath }} />
       {right ? (
-        <span className="mono shrink-0 text-ink-soft">
+        <span className="hy-rail-right mono shrink-0 text-ink-soft">
           <Flaps text={right} gate={roll} at={[0.001]} quiet={quiet} flaps={DIGITS} step={16} />
         </span>
       ) : null}
@@ -458,14 +458,14 @@ function Flaps({ text, gate, at, quiet, flaps, step = 0 }: { text: string; gate:
 }
 
 /** A run of pages says which one this is; a single page says what it holds. */
-const pager = (i: number, of: number, alone: string) => (of > 1 ? `${pad(i + 1)} / ${pad(of)}` : alone);
+export const pager = (i: number, of: number, alone: string) => (of > 1 ? `${pad(i + 1)} / ${pad(of)}` : alone);
 
 /**
  * Small print that takes what is left of its cell: as many whole lines as
  * fit, the last one ending in an ellipsis, never half a line. With no room
  * for a line it shows nothing.
  */
-function Fill({ className = "", children }: { className?: string; children: ReactNode }) {
+export function Fill({ className = "", children }: { className?: string; children: ReactNode }) {
   const box = useRef<HTMLSpanElement>(null);
   const [lines, setLines] = useState<number | null>(null);
   useLayoutEffect(() => {
@@ -491,7 +491,7 @@ function Fill({ className = "", children }: { className?: string; children: Reac
 
 /** What an entry is: its game's code and its kind. */
 /** A story's franchise and kind; a film's or show's trailer only which it is (not "TV — TV"): its channel is on the status line; a magazine's piece its magazine. */
-const whatOf = (ctx: Ctx, item: Item) =>
+export const whatOf = (ctx: Ctx, item: Item) =>
   item.reel && (item.franchise === "film" || item.franchise === "tv")
     ? item.kind === "tv"
       ? "Series"
@@ -500,7 +500,7 @@ const whatOf = (ctx: Ctx, item: Item) =>
       ? (item.source ?? "")
       : `${ctx.byId[item.franchise]?.code ?? ""} — ${kindLabel[item.kind]}`;
 /** When it is for; an entry with no date says only what it is. */
-const whenOf = (item: Item) => (item.date || (item.when && item.status !== "out") ? whenLabel(item) : "");
+export const whenOf = (item: Item) => (item.date || (item.when && item.status !== "out") ? whenLabel(item) : "");
 
 /**
  * The caption line, the same everywhere: CODE — Kind · when. It is one line;
@@ -508,7 +508,7 @@ const whenOf = (item: Item) => (item.date || (item.when && item.status !== "out"
  * opens something ends the line with the drawn arrow. `by`: a credit at the
  * line's end, left out whole when the line has no room for it.
  */
-function Kick({
+export function Kick({
   what,
   when,
   wrap = false,
@@ -559,7 +559,7 @@ function KickArrow({ arrow, out }: { arrow: "downRight" | "out" | "play"; out?: 
  * bar, so a video is part of its story and never a page apart (Marcos, 6 Dec:
  * "it shows that you add video options later"). It leaves with the picture.
  */
-function PlayKey({ ctx, item, k, variant, shown = true, className = "" }: { ctx: Ctx; item: Item; k: string; variant?: "a" | "b"; shown?: boolean; className?: string }) {
+export function PlayKey({ ctx, item, k, variant, shown = true, className = "" }: { ctx: Ctx; item: Item; k: string; variant?: "a" | "b"; shown?: boolean; className?: string }) {
   const on = shown && !ctx.away(k);
   return (
     <button
@@ -579,9 +579,9 @@ function PlayKey({ ctx, item, k, variant, shown = true, className = "" }: { ctx:
 }
 
 /** A title's size for its place: the larger step while the title is short enough for it, the smaller past `at` characters. */
-const fit = (title: string, at: number, large: string, small: string) => (title.length > at ? small : large);
+export const fit = (title: string, at: number, large: string, small: string) => (title.length > at ? small : large);
 
-const CLAMP = { 2: "line-clamp-2", 3: "line-clamp-3", 4: "line-clamp-4", 5: "line-clamp-5", 6: "line-clamp-6" } as const;
+export const CLAMP = { 2: "line-clamp-2", 3: "line-clamp-3", 4: "line-clamp-4", 5: "line-clamp-5", 6: "line-clamp-6" } as const;
 
 /* ---------- papers ---------- */
 
@@ -760,7 +760,7 @@ const ROLL_HOLD = 3;
 const ROLL_STEP = 3;
 
 /** What a trailer's player does: rolls in place (play), waits warm at its start (prime), or isn't there (null). */
-type Roll = "play" | "prime" | null;
+export type Roll = "play" | "prime" | null;
 
 /**
  * A trailer's player, where its still is: YouTube's player, muted, with no
@@ -782,7 +782,7 @@ type Roll = "play" | "prime" | null;
  * at all (low power) the still stays; a lab's preview can't hold YouTube's
  * player. `clock` hears the seconds played while it rolls, and its length.
  */
-function PaperPlayer({ video, play, clock }: { video: Video; play: boolean; clock?: { current: { played: number; duration: number } } }) {
+export function PaperPlayer({ video, play, clock }: { video: Video; play: boolean; clock?: { current: { played: number; duration: number } } }) {
   const player = useRef<HTMLIFrameElement>(null);
   const [rolling, setRolling] = useState(false);
   // Each start holds the still anew (YouTube's title shows again after a pause).
@@ -891,7 +891,7 @@ function ItemPapers({
   );
 }
 
-const chunk = <T,>(list: T[], n: number): T[][] => {
+export const chunk = <T,>(list: T[], n: number): T[][] => {
   const out: T[][] = [];
   for (let i = 0; i < list.length; i += n) out.push(list.slice(i, i + n));
   return out;
@@ -921,7 +921,7 @@ const genreOf = (ctx: Ctx, item: Item) =>
   (isReel(item) ? (item.video?.kind === "short" ? "Short" : "Trailer") : (item.tags?.[0]?.replace(/-/g, " ") ?? kindLabel[item.kind]));
 
 /** What the line's letters turn through: it is set in capitals. */
-const CAPS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+export const CAPS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
 /**
  * A page's status line, under its rail (Marcos, 6 Dec: "animate that status
@@ -945,7 +945,7 @@ function Status({ text, children }: { text: string; children?: ReactNode }) {
 }
 
 /** Which of a page's things is open, whether the page is on screen, and whether it has been (its status line flaps in then). */
-function useOpen() {
+export function useOpen() {
   const page = useRef<HTMLDivElement>(null);
   const root = useFrame();
   const seen = useInView(page, { root, amount: 0.5, once: true });
@@ -1004,7 +1004,7 @@ const AWAY = "50% 0px 150% 0px";
  * as soon as the cover is up; on screen, the one the reader likely brings
  * forward next waits warm too (likeliest). One that is not a video has none.
  */
-function useRolls(items: Item[], page: RefObject<HTMLDivElement | null>, root: ReturnType<typeof useFrame>, here: boolean, boot = false) {
+export function useRolls(items: Item[], page: RefObject<HTMLDivElement | null>, root: ReturnType<typeof useFrame>, here: boolean, boot = false) {
   const near = useInView(page, { root, margin: AWAY });
   const reached = useInView(page, { root, margin: AWAY, once: true });
   const loaded = useLoaded();
@@ -1098,7 +1098,7 @@ function PlatesPage({
  * on screen, the paper the reader likely brings forward next (likeliest;
  * useRolls). Two players at most for a page: a phone keeps a few.
  */
-function TrailersPage({ ctx, items, folio, rail, boot = false, label = "Trailers" }: { ctx: Ctx; items: Item[]; folio: string; rail: string; boot?: boolean; label?: string }) {
+export function TrailersPage({ ctx, items, folio, rail, boot = false, label = "Trailers" }: { ctx: Ctx; items: Item[]; folio: string; rail: string; boot?: boolean; label?: string }) {
   const { page, root, seen, here, open, setOpen } = useOpen();
   const { rollOf, choose } = useRolls(items, page, root, here, boot);
   const now = items[open] ?? items[0];

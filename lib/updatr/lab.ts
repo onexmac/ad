@@ -63,10 +63,16 @@ export const PAINT: Paint | undefined = LAB === "eva02" ? "folio" : undefined;
 /**
  * A picture at rest and lifted (components/updatr/HoldImage.tsx): the looks
  * keep their pictures black and white until a hold lifts one into colour.
- * The folio paint prints them in colour, a little muted, as plates on matte
- * paper, and the lifted one comes up to full colour.
+ * The folio paint prints them analog on the issue's pages (Marcos, 10 Dec:
+ * "a less saturated filter with noise and higher contrast to make videos and
+ * images on main more analog (inside posts revert back to the ogs)"): half
+ * the colour, more contrast, a warm cast, under the page's grain (folio.css);
+ * lifted, or away in its post, a picture is its own again.
  */
-export const PICTURE = PAINT === "folio" ? { rest: "grayscale(0.3) contrast(0.98)", lit: "grayscale(0) contrast(1.04)" } : { rest: "grayscale(1) contrast(1.06)", lit: "grayscale(0) contrast(1)" };
+export const PICTURE =
+  PAINT === "folio"
+    ? { rest: "saturate(0.5) contrast(1.2) sepia(0.08) brightness(1.02)", lit: "saturate(1) contrast(1) sepia(0) brightness(1)" }
+    : { rest: "grayscale(1) contrast(1.06)", lit: "grayscale(0) contrast(1)" };
 
 /** The tones of the app's pages in each look that uses them, by page id; a page not listed is `base`. */
 export const TONES: Record<Look, Record<string, Tone>> = {

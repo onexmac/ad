@@ -134,8 +134,14 @@
 
 /* ---------- the rail ---------- */
 
-/* Its number in the display serif's italic, in a ring of hairline. */
+/*
+ * Its number on a dot of the vermilion, Rust's red circle (Marcos, 10 Dec):
+ * the ring is filled, so it still turns up at the rail's right end and rolls
+ * home, the hairline coming out of it, but lands a dot. What the rail
+ * carries stands in brackets, as a page number on a poster does: (01 / 03).
+ */
 [data-theme="hyperion"][data-paint="folio"] .hy-folio {
+  color: var(--base-paper);
   font-family: var(--fo-display);
   font-size: 13px;
   font-style: italic;
@@ -143,8 +149,18 @@
   text-transform: none;
 }
 [data-theme="hyperion"][data-paint="folio"] .hy-ring circle {
-  stroke: var(--ink-faint);
-  stroke-width: 0.75;
+  fill: var(--fo-vermilion);
+  stroke: none;
+}
+[data-theme="hyperion"][data-paint="folio"] .hy-rail-right::before {
+  content: "(";
+}
+[data-theme="hyperion"][data-paint="folio"] .hy-rail-right::after {
+  content: ")";
+}
+/* One line heads a page: the status line under the rail is left off. */
+[data-theme="hyperion"][data-paint="folio"] .hy-status {
+  display: none;
 }
 /* The hairline runs out on its own: no square at its end. */
 [data-theme="hyperion"][data-paint="folio"] :is(.hy-line, .u-hud-line)::after {
@@ -171,9 +187,54 @@
   border-radius: 50%;
   background: var(--fo-vermilion);
 }
-/* Pictures in colour, a touch muted, as printed plates (a hold brings one to full colour: HoldImage). */
-[data-theme="hyperion"][data-paint="folio"] :is(.poster-art, .paper-art, .hy-roll iframe) {
-  filter: grayscale(0.3) contrast(0.98);
+/*
+ * Pictures on main are analog (Marcos, 10 Dec: "a less saturated filter with
+ * noise and higher contrast"): half the colour, more contrast, a warm cast
+ * (HoldImage takes PICTURE from lib/updatr/lab.ts; these are the pictures
+ * and players it doesn't hold). In a post they are their own again.
+ */
+[data-theme="hyperion"][data-paint="folio"] :is(.poster-art, .paper-art, .hy-roll iframe, .hy-clip) {
+  filter: saturate(0.5) contrast(1.2) sepia(0.08) brightness(1.02);
+}
+/*
+ * And grain: one layer of it over each page of main, paper and pictures
+ * alike, as one printed sheet has. It takes no touch and sits under what
+ * covers the issue (the bar, a post).
+ */
+[data-theme="hyperion"][data-paint="folio"] main section[data-section]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.08 0 0 0 0 0.07 0 0 0 0 0.06 0 0 0 0.9 -0.32'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+  opacity: 0.55;
+  mix-blend-mode: multiply;
+}
+/*
+ * A paper's label (the papers that stay: the trailers' playlists, Film & TV):
+ * a title of two lines in its band, so a label never runs into the next
+ * paper; the open one in the ink on the paper, the others grey, never a
+ * block of black (Marcos, 10 Dec: "The ones below lack proper spacing").
+ */
+[data-theme="hyperion"][data-paint="folio"] .hy-cap .hy-caps.hy-t4 {
+  font-size: 17px;
+  line-height: 19px;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+[data-theme="hyperion"][data-paint="folio"] :is(.hy-cap, .hy-plate-words).tone-accent {
+  --ground: var(--base-ground);
+  --paper: var(--base-paper);
+  --ink: var(--base-ink);
+  --ink-soft: var(--base-ink-soft);
+  --ink-faint: var(--base-ink-faint);
+  --rule-soft: var(--base-rule-soft);
+  --accent: var(--fo-vermilion);
+}
+[data-theme="hyperion"][data-paint="folio"] :is(.hy-cap, .hy-plate-words):not(.tone-accent) .hy-caps {
+  color: var(--ink-faint);
 }
 
 /* ---------- the cards (hyperion.tsx, NextCards) ---------- */
@@ -332,4 +393,429 @@
   font-size: 22px;
   font-weight: 400;
   line-height: 1;
+}
+
+/* ---------- folio's own pages (components/updatr/looks/folio.tsx) ---------- */
+
+/*
+ * The layout: a margin of six units, a page mostly paper, one thing leading.
+ * A page a screen tall is a container of its size, so what is set on it is
+ * set in shares of it (cqw, cqh); a page that runs on (a whole piece) is one
+ * of its width.
+ */
+[data-theme="hyperion"][data-paint="folio"] {
+  --fo-m: calc(var(--hy-u) * 6);
+  /* The cover's name, up the left edge: as thick as this share of the page (folio.tsx, SPINE). */
+  --fo-spine: 28cqw;
+  /* Where what a page holds starts, under its rail. */
+  --fo-top: calc(var(--hy-u) * 7 + var(--sat) + var(--hy-rail) + var(--hy-drop));
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-page {
+  position: relative;
+  height: 100%;
+  container-type: size;
+  padding-bottom: var(--hy-foot);
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-page .hy-head {
+  padding-right: var(--fo-m);
+  padding-left: var(--fo-m);
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-plate {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  background: var(--slot);
+}
+
+/* Titles: the display serif, as written. */
+[data-theme="hyperion"][data-paint="folio"] .fo-title {
+  display: block;
+  font-family: var(--fo-display);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-t7 {
+  font-size: 40px;
+  line-height: 42px;
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-t6 {
+  font-size: 30px;
+  line-height: 32px;
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-t5 {
+  font-size: 22px;
+  line-height: 25px;
+}
+/* A standfirst: the text serif's italic. */
+[data-theme="hyperion"][data-paint="folio"] .fo-dek {
+  font-family: var(--fo-text);
+  font-size: 18px;
+  font-style: italic;
+  line-height: 27px;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-dek-s {
+  font-size: 15px;
+  line-height: 22px;
+}
+/* Reading text, set as a magazine sets it: the text serif, hyphenated. */
+[data-theme="hyperion"][data-paint="folio"] .fo-text {
+  font-family: var(--fo-text);
+  font-size: 16px;
+  line-height: 26px;
+  color: var(--ink);
+  hyphens: auto;
+  text-wrap: pretty;
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-just {
+  font-size: 14px;
+  line-height: 21px;
+  text-align: justify;
+  hyphenate-limit-chars: 6 3 2;
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-drop::first-letter {
+  float: left;
+  margin: 0.06em 0.08em 0 0;
+  font-family: var(--fo-display);
+  font-size: 3.5em;
+  line-height: 0.78;
+}
+/* Small capitals set up the margin, read from the foot. */
+[data-theme="hyperion"][data-paint="folio"] .fo-vlabel {
+  font-family: var(--fo-label);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ink-soft);
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+/* A figure: the grotesk at its heaviest, as a poster numbers itself. */
+[data-theme="hyperion"][data-paint="folio"] .fo-numeral {
+  display: block;
+  font-family: var(--fo-label);
+  font-size: 64px;
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 0.86;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-numeral-s {
+  font-size: 30px;
+  letter-spacing: -0.04em;
+}
+/* A place in a run, in brackets: the display serif's italic. */
+[data-theme="hyperion"][data-paint="folio"] .fo-figure {
+  display: block;
+  font-family: var(--fo-display);
+  font-size: 36px;
+  font-style: italic;
+  line-height: 1;
+  color: var(--ink);
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-rule {
+  height: 1px;
+  margin: 0 var(--fo-m);
+  background: var(--ink);
+}
+/* The line that ends a piece on main. */
+[data-theme="hyperion"][data-paint="folio"] .fo-readon {
+  margin-top: calc(var(--hy-u) * 8);
+  padding-top: calc(var(--hy-u) * 3);
+  border-top: 1px solid var(--ink);
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-readon-key {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--fo-label);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* ---------- the cover (Rust's) ---------- */
+
+[data-theme="hyperion"][data-paint="folio"] .fo-cover {
+  --fo-plate-x: calc(var(--fo-m) + var(--fo-spine) + var(--hy-u) * 4);
+  --fo-plate-y: calc(var(--fo-top) + var(--hy-u) * 11);
+  --fo-plate-h: 50cqh;
+}
+/* The week in a line of italic, over the plate at the right. */
+[data-theme="hyperion"][data-paint="folio"] .fo-cover-line {
+  position: absolute;
+  top: calc(var(--fo-top) + var(--hy-u));
+  right: var(--fo-m);
+  /* Clear of the dot on the plate's corner. */
+  left: calc(var(--fo-plate-x) + var(--hy-u) * 14);
+  font-family: var(--fo-display);
+  font-size: 16px;
+  font-style: italic;
+  line-height: 20px;
+  text-align: right;
+  color: var(--ink-soft);
+}
+/* The name, up the left edge, standing on the foot. */
+[data-theme="hyperion"][data-paint="folio"] .fo-cover-word {
+  position: absolute;
+  top: var(--fo-top);
+  bottom: calc(var(--hy-foot) + var(--hy-u) * 2);
+  left: var(--fo-m);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-upright-word {
+  display: block;
+  font-family: var(--fo-display);
+  letter-spacing: -0.025em;
+  line-height: 0.8;
+  white-space: nowrap;
+  color: var(--ink);
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+/* The clip, a plate off the right edge. */
+[data-theme="hyperion"][data-paint="folio"] .fo-cover-plate {
+  position: absolute;
+  top: var(--fo-plate-y);
+  right: 0;
+  left: var(--fo-plate-x);
+  height: var(--fo-plate-h);
+  background: var(--slot);
+}
+/* The app's mark on a dot of the vermilion, on the plate's corner; held, it runs the update. */
+[data-theme="hyperion"][data-paint="folio"] .fo-cover-dot {
+  position: absolute;
+  top: calc(var(--hy-u) * -11);
+  left: calc(var(--hy-u) * -11);
+  z-index: 2;
+  width: calc(var(--hy-u) * 22);
+  height: calc(var(--hy-u) * 22);
+  padding: calc(var(--hy-u) * 5);
+  border-radius: 50%;
+  background: var(--fo-vermilion);
+  color: var(--base-paper);
+}
+/* The cover story, under the plate. */
+[data-theme="hyperion"][data-paint="folio"] .fo-cover-story {
+  position: absolute;
+  top: calc(var(--fo-plate-y) + var(--fo-plate-h) + var(--hy-u) * 5);
+  right: var(--fo-m);
+  left: var(--fo-plate-x);
+}
+
+/* ---------- a section's opener ---------- */
+
+[data-theme="hyperion"][data-paint="folio"] .fo-opener-body {
+  position: absolute;
+  right: var(--fo-m);
+  bottom: calc(var(--hy-foot) + var(--hy-u) * 6);
+  left: var(--fo-m);
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-bracket {
+  max-width: 72%;
+  margin-bottom: calc(var(--hy-u) * 3);
+  font-family: var(--fo-display);
+  font-size: 20px;
+  font-style: italic;
+  line-height: 24px;
+  color: var(--ink-soft);
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-opener-name {
+  margin-left: -0.05em;
+  font-family: var(--fo-display);
+  letter-spacing: -0.035em;
+  line-height: 0.8;
+  color: var(--ink);
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-opener-no {
+  margin-top: calc(var(--hy-u) * 9);
+}
+/* A double rule under the number. */
+[data-theme="hyperion"][data-paint="folio"] .fo-double {
+  height: 5px;
+  margin-top: calc(var(--hy-u) * 2);
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+/* The names it draws on, as a justified block of small capitals. */
+[data-theme="hyperion"][data-paint="folio"] .fo-names {
+  margin-top: calc(var(--hy-u) * 4);
+  font-family: var(--fo-label);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  line-height: 18px;
+  text-align: justify;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* ---------- a whole piece ---------- */
+
+[data-theme="hyperion"][data-paint="folio"] .fo-article {
+  height: auto;
+  min-height: 100%;
+  container-type: inline-size;
+  padding-bottom: calc(var(--hy-foot) + var(--hy-u) * 6);
+}
+/* In a column: the picture a tall plate off the left edge, the first paragraph justified beside it. */
+[data-theme="hyperion"][data-paint="folio"] .fo-column-head {
+  padding: calc(var(--hy-u) * 4) var(--fo-m) 0;
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-split {
+  display: grid;
+  grid-template-columns: 36cqw minmax(0, 1fr);
+  gap: calc(var(--hy-u) * 4);
+  align-items: start;
+  margin-top: calc(var(--hy-u) * 9);
+  padding-right: var(--fo-m);
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-split-plate {
+  position: relative;
+  aspect-ratio: 3 / 4.6;
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-column-rest {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--hy-u) * 4);
+  margin-top: calc(var(--hy-u) * 5);
+  padding: 0 var(--fo-m);
+}
+/* Bled: the picture across the page's head, the title on a label of the paper over its lower edge. */
+[data-theme="hyperion"][data-paint="folio"] .fo-bleed-head {
+  position: relative;
+  height: calc(var(--page-h, 100svh) * 0.56);
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-shade {
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(var(--hy-u) * 30);
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--scrim) 50%, transparent), transparent);
+  pointer-events: none;
+  transition: opacity 200ms ease-out;
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-bleed-label {
+  position: relative;
+  z-index: 1;
+  width: 88%;
+  margin-top: calc(var(--hy-u) * -16);
+  padding: calc(var(--hy-u) * 5) var(--fo-m) var(--hy-u);
+  background: var(--ground);
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-bleed-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--hy-u) * 4);
+  padding: calc(var(--hy-u) * 4) var(--fo-m) 0 calc(var(--fo-m) + var(--hy-u) * 7);
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-margin-word {
+  position: absolute;
+  top: calc(var(--hy-u) * 5);
+  left: var(--fo-m);
+}
+
+/* ---------- one piece, its picture leading ---------- */
+
+[data-theme="hyperion"][data-paint="folio"] .fo-single {
+  --fo-plate-x: 30cqw;
+  --fo-plate-y: calc(var(--fo-top) + var(--hy-u) * 6);
+  --fo-plate-h: 48cqh;
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-single-plate {
+  position: absolute;
+  top: var(--fo-plate-y);
+  right: 0;
+  left: var(--fo-plate-x);
+  height: var(--fo-plate-h);
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-single-word {
+  position: absolute;
+  top: var(--fo-plate-y);
+  left: var(--fo-m);
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-single-words {
+  position: absolute;
+  top: calc(var(--fo-plate-y) + var(--fo-plate-h) + var(--hy-u) * 6);
+  right: var(--fo-m);
+  left: var(--fo-m);
+  display: grid;
+  grid-template-columns: calc(var(--fo-plate-x) - var(--fo-m)) minmax(0, 1fr);
+}
+/* A short screen keeps the title and lets the standfirst go. */
+@container (max-height: 700px) {
+  [data-theme="hyperion"][data-paint="folio"] .fo-single .fo-dek {
+    display: none;
+  }
+}
+
+/* ---------- the compact page ---------- */
+
+[data-theme="hyperion"][data-paint="folio"] .fo-list {
+  display: flex;
+  flex-direction: column;
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-list .fo-rule:last-child {
+  margin-bottom: calc(var(--hy-u) * 6);
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-rows {
+  display: grid;
+  flex: 1 1 0;
+  min-height: 0;
+  margin-top: calc(var(--hy-u) * 2);
+  padding: 0 var(--fo-m);
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-row {
+  display: grid;
+  grid-template-columns: calc(var(--hy-u) * 13) minmax(0, 1fr) calc(var(--hy-u) * 19);
+  gap: calc(var(--hy-u) * 4);
+  align-items: start;
+  min-height: 0;
+  overflow: hidden;
+  padding: calc(var(--hy-u) * 4) 0;
+  border-top: 1px solid var(--rule-soft);
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-row:first-child {
+  border-top: 0;
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-row-plate {
+  position: relative;
+  height: calc(var(--hy-u) * 25);
+}
+
+/* ---------- one video ---------- */
+
+[data-theme="hyperion"][data-paint="folio"] .fo-reel {
+  --fo-plate-y: calc(var(--fo-top) + var(--hy-u) * 10);
+  --fo-plate-h: 50cqh;
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-reel-plate {
+  position: absolute;
+  top: var(--fo-plate-y);
+  right: 0;
+  left: 0;
+  height: var(--fo-plate-h);
+}
+/* Its key half over the plate's lower edge, at the right. */
+[data-theme="hyperion"][data-paint="folio"] .fo-reel-key {
+  position: absolute;
+  right: var(--fo-m);
+  bottom: calc(var(--hy-u) * -5.5);
+  z-index: 1;
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-reel-words {
+  position: absolute;
+  top: calc(var(--fo-plate-y) + var(--fo-plate-h) + var(--hy-u) * 7);
+  right: calc(var(--fo-m) + var(--hy-u) * 14);
+  left: var(--fo-m);
 }
