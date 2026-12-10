@@ -10,7 +10,15 @@
  * stand-ins (standin.mjs) can put one in its place. What is still without a
  * picture after that does not go into the edition (edition.mjs).
  * Never worth failing the run for: a check that cannot run keeps the picture.
+ *
+ * With `keep`, each picture that passes stays on disk for the run, so the
+ * faces in it are found from the same bytes (faces.mjs), never fetched twice.
  */
+import crypto from "node:crypto";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+
 const UA = "updatr-s2/1.0 (https://magi0s.vercel.app/kit/updatr)";
 /** A picture's longer side, at least: a site's thumbnail is not the story's photo. */
 const MIN_SIDE = 480;
@@ -87,9 +95,25 @@ export function mends(url) {
   return [...new Set(out)].filter((u) => u !== url);
 }
 
-/** A checker with its own memory: the same address is fetched once a run. */
-export function photoChecker({ ms = 15000 } = {}) {
+/**
+ * A checker with its own memory: the same address is fetched once a run.
+ * `keep`: each picture that passes is written to a folder of the run's own
+ * (`known(url)` gives what the check found, its `file` among it; `clear()`
+ * removes the folder).
+ */
+export function photoChecker({ ms = 15000, keep = false } = {}) {
   const seen = new Map();
+  let dir = null;
+  const save = (url, b) => {
+    try {
+      dir ??= fs.mkdtempSync(path.join(os.tmpdir(), "updatr-photos-"));
+      const f = path.join(dir, crypto.createHash("sha1").update(url).digest("hex").slice(0, 20));
+      fs.writeFileSync(f, b);
+      return f;
+    } catch {
+      return null;
+    }
+  };
   const check = (url) => {
     if (!url) return Promise.resolve({ ok: false, why: "none" });
     if (!seen.has(url))
@@ -110,7 +134,7 @@ export function photoChecker({ ms = 15000 } = {}) {
           if (b.length < MIN_BYTES) return { ok: false, why: `${b.length} bytes` };
           const s = sizeOf(b);
           if (s && Math.max(s.w, s.h) < MIN_SIDE) return { ok: false, why: `${s.w}×${s.h}` };
-          return { ok: true, size: s };
+          return { ok: true, size: s, file: keep ? save(url, b) : null };
         })(),
       );
     return seen.get(url);
@@ -122,7 +146,13 @@ export function photoChecker({ ms = 15000 } = {}) {
     for (const m of mends(url)) if ((await check(m)).ok) return m;
     return null;
   };
-  return { check, best };
+  /** What the check found for a picture it already fetched this run ({ ok, size, file }), never fetching; else null. */
+  const known = async (url) => (url && seen.has(url) ? await seen.get(url) : null);
+  const clear = () => {
+    if (dir) fs.rmSync(dir, { recursive: true, force: true });
+    dir = null;
+  };
+  return { check, best, known, clear };
 }
 
 async function pool(list, n, fn) {
@@ -139,6 +169,13 @@ async function pool(list, n, fn) {
   return out;
 }
 
+/** An entry without the focus found for its old picture (faces.mjs): a new picture is looked at anew. */
+const unfocused = (e) => {
+  const { focus, ...rest } = e;
+  void focus;
+  return rest;
+};
+
 /**
  * The entries with their pictures checked: each kept, mended or cleared
  * (image null). `which(e)`: the ones to check (the run's own; older days'
@@ -154,17 +191,17 @@ export async function checkPhotos(entries, { checker = photoChecker(), which = (
       const photos = [...new Set(good)];
       if (!photos.length) {
         tally.cleared++;
-        return { ...e, image: null, photos: [] };
+        return { ...unfocused(e), image: null, photos: [] };
       }
       if (photos[0] === e.image) tally.kept++;
       else tally.mended++;
-      return { ...e, image: photos[0], photos };
+      return photos[0] === e.image ? { ...e, photos } : { ...unfocused(e), image: photos[0], photos };
     }
     const got = await checker.best(e.image);
     if (got === e.image && got) tally.kept++;
     else if (got) tally.mended++;
     else if (e.image) tally.cleared++;
-    return got === e.image ? e : { ...e, image: got ?? null };
+    return got === e.image ? e : { ...unfocused(e), image: got ?? null };
   });
   log(`photocheck: ${tally.kept} kept, ${tally.mended} mended, ${tally.cleared} cleared`);
   return out;

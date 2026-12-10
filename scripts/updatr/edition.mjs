@@ -50,7 +50,8 @@
  *
  * Steps: the brief (s2 and the audit, or --from) → tidy → merge into the week's
  * file (same id: the story moved on, replace it; new id: add it) → the
- * channels' trailers, each once (scripts/updatr/channels.mjs) → photos
+ * channels' trailers, each once (scripts/updatr/channels.mjs) → photos,
+ * checked and held by their faces (photocheck.mjs, faces.mjs)
  * → the cover's clip, once a day (scripts/updatr/cover.mjs)
  * → data/updatr/<year>-W<week>.json, checked against the schema → the
  * manifest (data/updatr/index.ts) and public/kit/updatr/latest.json, which
@@ -74,6 +75,7 @@ import { isMagz as isMagazine, magzArticles, stillOn } from "./s2/magz.mjs";
 import { isShoot, shootPieces } from "./s2/shoots.mjs";
 import { standIns } from "./standin.mjs";
 import { checkPhotos, photoChecker } from "./photocheck.mjs";
+import { withFocus } from "./faces.mjs";
 import { affinity, backboneOf, loadNodes, matchIn, saveNodes, seed } from "./s2/nodes.mjs";
 import { tagEntries } from "./s2/tag.mjs";
 import { readComments } from "./s2/comments.mjs";
@@ -568,8 +570,11 @@ async function main() {
   // (photocheck.mjs): a failing one is mended or cleared; a story without one
   // gets one of its topic's (standin.mjs), checked too; what is still without
   // a picture stays out. Older days' entries are not shown, so not checked.
+  // Then each picture gets where it is held when its box crops it (Marcos,
+  // 10 Dec: "Don't crop faces on posts"): by its faces, found from the bytes
+  // the check fetched (faces.mjs); a tall one with none, from its top.
   {
-    const checker = photoChecker();
+    const checker = photoChecker({ keep: true });
     const ours = (e) => e.added === date || !e.added;
     const check = (list) => checkPhotos(list, { checker, which: ours }).catch((err) => (console.warn(`photocheck: skipped (${err instanceof Error ? err.message : err})`), list));
     [shot, magz, shoots] = [await check(shot), await check(magz), await check(shoots)];
@@ -595,6 +600,12 @@ async function main() {
     magz = magz.filter(has);
     shoots = shoots.filter(has);
     if (out.length) console.log(`photocheck: ${out.length} left out without a photo: ${out.map((t) => `"${t.slice(0, 50)}"`).join(", ")}`);
+    try {
+      [shot, magz, shoots] = await withFocus([shot, magz, shoots], { checker, which: ours });
+    } catch (err) {
+      console.warn(`faces: skipped (${err instanceof Error ? err.message : err})`);
+    }
+    checker.clear();
   }
   // What each new trailer is about (s2/about.mjs): what the game is and what
   // is different, one small query for the run's new ones, within the cap.

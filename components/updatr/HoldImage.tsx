@@ -15,7 +15,8 @@ import { springs } from "@/lib/histok/springs";
 import { haptic } from "@/lib/histok/haptic";
 import { centredRect, layoutRectOf, openArea, rectOf, resist, type Rect } from "@/lib/updatr/flight";
 import { Carrier } from "@/lib/updatr/carrier";
-import type { Item } from "@/data/updatr/types";
+import type { Focus, Item } from "@/data/updatr/types";
+import { holdAt, holdLoaded, useHoldLoaded } from "@/lib/updatr/focus";
 import { setVerdict, useTaste, verdictOf, type Verdict } from "@/lib/updatr/taste";
 import { Heart, OUT } from "./LikeFan";
 import { usePicture } from "@/lib/updatr/picture";
@@ -69,6 +70,9 @@ const mix = (a: string, b: string, t: number) => `color-mix(in srgb, var(${a}) $
 
 /**
  * A picture: ONE <img>, black and white by a filter on that element.
+ * - Its box crops it by its focus, its faces kept (Marcos, 10 Dec: "Don't
+ *   crop faces on posts"); one without a focus, if tall, from its top
+ *   (lib/updatr/focus.ts). The position travels with the element.
  * - Tap: the image itself is handed to the article (onOpen) and flies there.
  *   A tap opens on the native click, so a touch that only stops a fling (the
  *   browser drops its click) never opens anything.
@@ -100,6 +104,7 @@ export function HoldImage({
   caption,
   hint,
   like,
+  focus,
 }: {
   src?: string;
   alt: string;
@@ -120,6 +125,11 @@ export function HoldImage({
   hint?: { slide: string; release: string };
   /** The entry this picture stands for: a long hold locks it, with its verdict keys. */
   like?: Item;
+  /**
+   * Where the picture is held when its box crops it (lib/updatr/focus.ts);
+   * without it, `like`'s when this is its picture, else a tall one from its top.
+   */
+  focus?: Focus;
 }) {
   const frame = useRef<HTMLButtonElement>(null);
   const slot = useRef<HTMLSpanElement>(null);
@@ -154,6 +164,10 @@ export function HoldImage({
   const tapOk = useRef(false);
   // A picture that fails tries once through our server (lib/updatr/picture.ts).
   const { src: picSrc, onError: picError, ref: picRef } = usePicture(src);
+  // Held by its faces, or a tall one from its top (lib/updatr/focus.ts): its
+  // own focus, else its entry's when this is the entry's picture.
+  const focal = focus ?? (like && src && src === like.image ? like.focus : undefined);
+  useHoldLoaded(picRef, focal, picSrc);
   const [box, setBox] = useState<Rect | null>(null);
   const boxRef = useRef<Rect | null>(null);
   const [flightBox, setFlightBox] = useState<HTMLElement | null>(null);
@@ -633,15 +647,13 @@ export function HoldImage({
                 // Only while at home: React must find it where it rendered it.
                 if (e.currentTarget.parentElement === slot.current) picError();
               }}
-              // The folio paint prints a loud picture quieter and warmer (lib/updatr/tone.ts).
-              onLoad={
-                PAINT === "folio"
-                  ? (e) => {
-                      const loud = loudness(e.currentTarget);
-                      if (loud !== null) setRest(printFor(loud));
-                    }
-                  : undefined
-              }
+              onLoad={(e) => {
+                holdLoaded(e.currentTarget, focal);
+                // The folio paint prints a loud picture quieter and warmer (lib/updatr/tone.ts).
+                if (PAINT !== "folio") return;
+                const loud = loudness(e.currentTarget);
+                if (loud !== null) setRest(printFor(loud));
+              }}
               initial={false}
               animate={{ filter: colour ? PICTURE.lit : rest }}
               transition={colour ? toColor : toMono}
@@ -651,6 +663,7 @@ export function HoldImage({
                 width: "100%",
                 height: "100%",
                 objectFit: "cover",
+                objectPosition: holdAt(focal),
                 display: "block",
                 WebkitTouchCallout: "none",
                 userSelect: "none",

@@ -198,11 +198,15 @@ export async function pageText(url) {
   try {
     const res = await get(url, 12000);
     if (!res.ok) return "";
-    const html = await res.text();
-    const body = html.match(/<article\b[\s\S]*?<\/article>/i)?.[0] ?? html;
-    const paras = [...body.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)].map((m) => plain(m[1]).replace(/\n/g, " ")).filter((p) => p.length > 60);
-    return clip(paras.join("\n"));
+    return textIn(await res.text());
   } catch {
     return "";
   }
+}
+
+/** The paragraphs of a page already read: its article's, else the page's. */
+export function textIn(html) {
+  const body = html.match(/<article\b[\s\S]*?<\/article>/i)?.[0] ?? html;
+  const paras = [...body.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)].map((m) => plain(m[1]).replace(/\n/g, " ")).filter((p) => p.length > 60);
+  return clip(paras.join("\n"));
 }

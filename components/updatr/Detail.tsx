@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { AnimatePresence, animate, motion, useMotionValue, useTransform, type Variants } from "motion/react";
+import { AnimatePresence, animate, motion, useMotionValue, useTransform, type MotionValue, type Variants } from "motion/react";
 import { springs } from "@/lib/histok/springs";
 import { haptic } from "@/lib/histok/haptic";
 import { kindLabel, type Franchise, type Item, type Video } from "@/data/updatr/types";
@@ -35,6 +35,7 @@ import { FRAME_R, useFrame } from "./Frame";
 import { Arrow } from "./Arrow";
 import { Bookmark } from "./Bookmark";
 import { usePicture } from "@/lib/updatr/picture";
+import { holdAt, holdLoaded, useHoldLoaded } from "@/lib/updatr/focus";
 import { blockOf, bodyOf } from "@/lib/updatr/prose";
 
 /** Asymptote for the pull-down: the sheet approaches this travel and grips. */
@@ -213,6 +214,9 @@ export function Detail({
   // A picture that fails tries once through our server (lib/updatr/picture.ts).
   const { src: picSrc, onError: picError, ref: picRef } = usePicture(item.image);
   const ownImage = !carried && !!picSrc;
+  // Held by its faces, or a tall one from its top (lib/updatr/focus.ts); a
+  // carried picture brings its own position from its plate.
+  useHoldLoaded(picRef, item.focus, picSrc);
   // Its video plays in the picture's place: the box takes the video's shape
   // on a spring and the player sits over the picture, which stays where it
   // is, so its way home is the same. Every video starts by itself, muted, as
@@ -716,6 +720,8 @@ export function Detail({
   // A magazine's piece (scripts/updatr/s2/magz.mjs) says its magazine, not the franchise it is filed under.
   const shoot = item.franchise === "shoots";
   const magz = item.franchise === "magz" || shoot;
+  // A photoshoot's photos, or a magazine gallery's (scripts/updatr/s2/magz.mjs): under the article, one under the other.
+  const gallery = shoot || (item.photos?.length ?? 0) > 1;
   const meta = (magz ? [item.source, item.date ? dot(item.date) : null] : [franchise.code, kindLabel[item.kind], item.date ? dot(item.date) : null]).filter(Boolean).join(" — ");
   const status = item.status === "upcoming" ? "Upcoming" : item.status === "live" ? "Live now" : "Out";
   const source = skin ? skin.source?.url ?? null : item.url && !item.mock ? item.url : null;
@@ -746,7 +752,9 @@ export function Detail({
               draggable={false}
               referrerPolicy="no-referrer"
               onError={picError}
+              onLoad={(e) => holdLoaded(e.currentTarget, item.focus)}
               className={`block h-full w-full object-cover ${shoot ? "u-keep" : ""}`}
+              style={{ objectPosition: holdAt(item.focus) }}
             />
           ) : (
             <div className="absolute inset-0 flex items-end bg-accent p-6 text-[40px] font-bold uppercase leading-[0.92] tracking-[-0.03em] text-paper">
@@ -853,36 +861,13 @@ export function Detail({
                         <Para text={para} className="u-prose mt-6 max-w-[60ch] text-[16px] leading-[1.55] text-ink/85" />
                       </Cascade>
                     ))}
-                {shoot ? null : (
+                {gallery ? null : (
                   <Cascade i={6 + bodyOf(item).length}>
                     <SourceLink item={item} />
                   </Cascade>
                 )}
               </motion.div>
-              {shoot ? (
-                // A photoshoot (Marcos, 9 Dec: "when user opens, it displays the
-                // photos in a vertical gallery"): the rest of its photos, one
-                // under the other, edge to edge, each whole. The first is the
-                // picture above, carried in from its plate.
-                <motion.div style={{ opacity: contentOpacity }}>
-                  <Cascade i={4} className="mono mt-8 flex justify-between px-5 pb-3 text-ink-soft">
-                    <span>{pad2(item.photos?.length ?? 1)} photos</span>
-                    <span>{item.source}</span>
-                  </Cascade>
-                  <div className="flex flex-col gap-[3px] border-y border-rule">
-                    {(item.photos ?? []).slice(1).map((src, i) => (
-                      <Cascade key={src} i={5 + Math.min(i, 4)}>
-                        <GalleryPhoto src={src} alt={`${item.title}, photo ${i + 2}`} eager={i < 2} />
-                      </Cascade>
-                    ))}
-                  </div>
-                  <div className="px-5">
-                    <Cascade i={10}>
-                      <SourceLink item={item} />
-                    </Cascade>
-                  </div>
-                </motion.div>
-              ) : null}
+              {gallery ? <Gallery item={item} from={shoot ? 4 : 6 + bodyOf(item).length} opacity={contentOpacity} /> : null}
             </>
           ) : (
             <div className="px-5">
@@ -937,10 +922,17 @@ export function Detail({
                     <Para text={para} className="mt-5 max-w-[60ch] text-[16px] leading-[1.55] text-ink/85" />
                   </Cascade>
                 ))}
-                <Cascade i={6 + bodyOf(item).length}>
-                  <SourceLink item={item} />
-                </Cascade>
+                {gallery ? null : (
+                  <Cascade i={6 + bodyOf(item).length}>
+                    <SourceLink item={item} />
+                  </Cascade>
+                )}
               </motion.div>
+              {gallery ? (
+                <div className="-mx-5">
+                  <Gallery item={item} from={6 + bodyOf(item).length} opacity={contentOpacity} />
+                </div>
+              ) : null}
             </div>
           )}
         </div>
@@ -1171,7 +1163,39 @@ function SourceLink({ item }: { item: Item }) {
   );
 }
 
-/** A photo of a shoot's gallery; one that fails tries once through our server, then leaves the gallery. */
+/**
+ * A story's photos under its article (Marcos, 9 Dec, the photoshoots: "when
+ * user opens, it displays the photos in a vertical gallery"; 10 Dec, a
+ * magazine's roundup of looks: "this is the sort of post I want to see the
+ * many photos it has without a third interaction of opening the source
+ * website"): the rest of its photos, one under the other, edge to edge, each
+ * whole, then its source. The first is the picture above, carried in from
+ * its plate. `from`: where its pieces come in the article's cascade.
+ */
+function Gallery({ item, from, opacity }: { item: Item; from: number; opacity: MotionValue<number> }) {
+  return (
+    <motion.div style={{ opacity }}>
+      <Cascade i={from} className="mono mt-8 flex justify-between px-5 pb-3 text-ink-soft">
+        <span>{pad2(item.photos?.length ?? 1)} photos</span>
+        <span>{item.source}</span>
+      </Cascade>
+      <div className="flex flex-col gap-[3px] border-y border-rule">
+        {(item.photos ?? []).slice(1).map((src, i) => (
+          <Cascade key={src} i={from + 1 + Math.min(i, 4)}>
+            <GalleryPhoto src={src} alt={`${item.title}, photo ${i + 2}`} eager={i < 2} />
+          </Cascade>
+        ))}
+      </div>
+      <div className="px-5">
+        <Cascade i={from + 6}>
+          <SourceLink item={item} />
+        </Cascade>
+      </div>
+    </motion.div>
+  );
+}
+
+/** A photo of a story's gallery; one that fails tries once through our server, then leaves the gallery. */
 function GalleryPhoto({ src, alt, eager }: { src: string; alt: string; eager: boolean }) {
   const { src: picSrc, onError: picError, ref: picRef } = usePicture(src);
   if (!picSrc) return null;

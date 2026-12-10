@@ -83,6 +83,13 @@ jobs:
       - name: ffmpeg
         run: command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg) || true
 
+      # The faces in the run's pictures are found with OpenCV
+      # (scripts/updatr/faces.py; Marcos, 10 Dec: "Don't crop faces on
+      # posts"), so each post holds its picture by them. Free, on the runner.
+      # Without it the run goes on and a tall picture is held from its top.
+      - name: OpenCV
+        run: python3 -m pip install -q --user --break-system-packages "opencv-python-headless==4.14.0.94" || true
+
       # The run's own identity, signed by GitHub and good for a few minutes.
       # With it the app's server lets this run, and only a run of this
       # repository on main, read which entries the reader liked, turned down

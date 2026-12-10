@@ -57,6 +57,8 @@ const FILES = [
   ["around", "layout.mjs", "lib/updatr/layout.mjs", "The layout: which page each story gets and the order they run in, most deliberate, some chance", "not drawn yet"],
   ["around", "standin.mjs", "scripts/updatr/standin.mjs", "A picture by topic for a story whose pages had none", "SHT 03, STAND-INS"],
   ["around", "photocheck.mjs", "scripts/updatr/photocheck.mjs", "Every picture checked; no photo, no place", "SHT 03, STAND-INS"],
+  ["around", "faces.mjs", "scripts/updatr/faces.mjs", "Where each picture is held when its box crops it: by its faces, else a tall one from its top", "not drawn yet"],
+  ["around", "faces.py", "scripts/updatr/faces.py", "Finds the faces in the run's pictures, on the runner (OpenCV's YuNet)", "not drawn yet"],
 ];
 
 const GROUPS = {

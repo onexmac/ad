@@ -32,6 +32,9 @@ export type Video = {
   thumb?: string;
 };
 
+/** A point of a picture, 0 to 1 of its width (x) and height (y). */
+export type Focus = { x: number; y: number };
+
 export type Item = {
   id: string;
   franchise: string;
@@ -68,8 +71,19 @@ export type Item = {
   genre?: string;
   /** Random's: from any top source, on the topics the reader sees most (lib/updatr/mix.ts), not only from their sources. */
   random?: boolean;
-  /** A photoshoot's photos, the first the plate's: opened, a vertical gallery (components/updatr/Detail.tsx). */
+  /**
+   * A story's photos, the first the plate's: a photoshoot's, or a magazine
+   * gallery's (scripts/updatr/s2/magz.mjs). Opened, a vertical gallery
+   * (components/updatr/Detail.tsx).
+   */
   photos?: string[];
+  /**
+   * Where its picture is held when a box crops it (object-fit: cover), 0 to 1
+   * of the picture's width and height: its faces' (scripts/updatr/faces.mjs),
+   * or the top of a tall picture with none. Without it, a tall picture is
+   * held from its top and any other is centred (lib/updatr/focus.ts).
+   */
+  focus?: Focus;
   /** A stand-in picture (scripts/updatr/standin.mjs): its page had none, so one of its topic's. */
   standin?: { from: string; topic: string; page?: string };
   /** The day (Costa Rica) the run that brought it ran: a day's issue is that day's own (lib/updatr/editions.ts). */

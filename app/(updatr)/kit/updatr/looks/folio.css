@@ -1141,13 +1141,15 @@
 [data-theme="hyperion"][data-paint="folio"] .u-key-x {
   color: var(--on-scrim);
 }
-/* Its x, the display serif's, as the folio number it replaces is set (Marcos, 10 Dec: "use a serif x"). */
+/* Its x, a letter: Newsreader's roman at its display size (Marcos, 10 Dec: "Newsreader but not italic"),
+   where one diagonal is heavy and the other a hairline. Its ink sits by itself a hair (0.8 px) above the
+   disc's middle, where core sets it: no lift. */
 [data-theme="hyperion"][data-paint="folio"] .u-key-xs {
-  font-family: var(--fo-display);
-  font-size: 34px;
+  font-family: var(--fo-text);
+  font-size: 38px;
+  font-weight: 400;
+  font-variation-settings: "opsz" 72;
   line-height: 1;
-  /* The glyph's x-height sits low in its line: lift it onto the disc's centre (core). */
-  translate: 0 -3px;
 }
 /* A piece's words open its post. */
 [data-theme="hyperion"][data-paint="folio"] .fo-tap {

@@ -1,12 +1,13 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from "react";
+import { useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode, type RefObject } from "react";
 import { animate, motion, useInView, useMotionTemplate, useMotionValue, useReducedMotion, useTransform } from "motion/react";
 import { springs } from "@/lib/histok/springs";
 import { haptic } from "@/lib/histok/haptic";
 import type { Item } from "@/data/updatr/types";
 import { pad, spell } from "@/lib/updatr/format";
 import { PREVIEW } from "@/lib/updatr/lab";
+import { ripple } from "../ripple";
 import { useStay } from "@/lib/updatr/telemetry";
 import { recordForward } from "@/lib/updatr/taste";
 import { plan, roman } from "@/lib/updatr/layout.mjs";
@@ -81,10 +82,14 @@ function tapOpen(ctx: Ctx, item: Item, k: string, judge: Judge) {
   return {
     role: "link",
     tabIndex: -1,
-    onClick: () => {
+    onClick: (e: MouseEvent<HTMLElement>) => {
       if (judge.open) return judge.close();
+      // The words ripple from the finger first (components/updatr/ripple.ts), then the post opens.
+      const wait = ripple(e.currentTarget, e.clientX, e.clientY);
+      if (wait < 0) return;
       haptic.select();
-      ctx.open(item, k);
+      if (wait) window.setTimeout(() => ctx.open(item, k), wait);
+      else ctx.open(item, k);
     },
   } as const;
 }
@@ -182,9 +187,12 @@ function Opens({ ctx, item, k, className = "", children }: { ctx: Ctx; item: Ite
       type="button"
       whileTap={{ scale: 0.985 }}
       transition={springs.snappy}
-      onClick={() => {
+      onClick={(e) => {
+        const wait = ripple(e.currentTarget, e.clientX, e.clientY);
+        if (wait < 0) return;
         haptic.select();
-        ctx.open(item, k);
+        if (wait) window.setTimeout(() => ctx.open(item, k), wait);
+        else ctx.open(item, k);
       }}
       className={`block w-full text-left ${className}`}
     >
@@ -1490,7 +1498,11 @@ function braid(ctx: Ctx, briefs?: Spec): Spec[] {
         break;
       case "shorts":
       case "rack":
-        out.push(page((folio) => <PlatesPage ctx={ctx} items={items} folio={folio} label={label} rail={right} slot={SLOT[p.pool]} columns by={p.layout === "shorts"} boot={boot} />));
+        out.push(
+          page((folio) => (
+            <PlatesPage ctx={ctx} items={items} folio={folio} label={label} rail={right} slot={SLOT[p.pool]} columns by={p.layout === "shorts"} spines={p.layout === "shorts"} boot={boot} />
+          )),
+        );
         break;
       case "plates":
         out.push(page((folio) => <PlatesPage ctx={ctx} items={items} folio={folio} label={label} rail={right} slot={SLOT[p.pool]} />));

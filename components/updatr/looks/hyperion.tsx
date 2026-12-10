@@ -165,6 +165,11 @@ export function Mast() {
  * holds the bar (`LD_WAIT`, components/loading/gate.ts) until it can play,
  * or until it is clear it won't (then its still is the picture). Starting
  * it, not only preloading it: iOS fetches a clip's frames only once it plays.
+ *
+ * It is never seen under the loading screen, and never turns up at once
+ * (Marcos, 10 Dec: "Fade in the cover video. It cannot show until the
+ * loading screen has load"): it stays clear until the screen has gone and it
+ * has its frames (or its still stands in), then fades in (CLIP_IN).
  */
 /**
  * The cover's picture, faded out as the page is pulled down to the calendar
@@ -197,25 +202,63 @@ export function HoldMark() {
   );
 }
 
+/** The clip's fade in, once the loading screen has gone: soft, and long enough to be seen. */
+const CLIP_IN = { duration: 1.1, ease: [0.25, 0.1, 0.25, 1] as const };
+/** A beat after the screen goes, so the fade is seen on its own. */
+const CLIP_AFTER = 0.15;
+/** A clip still not playing this long after the screen has gone fades in all the same: its still stands in until its frames come. */
+const CLIP_WAIT = 2500;
+
 export function CoverClip({ clip }: { clip: Cover }) {
   const video = useRef<HTMLVideoElement>(null);
   const here = useInView(video, { root: useFrame(), amount: 0.5 });
   const calm = useReducedMotion();
   const shown = useRef(here);
+  // How much of it shows: nothing until the loading screen has gone.
+  const seen = useMotionValue(0);
   useEffect(() => {
     const v = video.current;
     if (!v) return;
+    let ready = false;
+    let gone = false;
+    let late: number | undefined;
+    let fade: { stop: () => void } | undefined;
+    const show = () => {
+      if (!ready || !gone || fade) return;
+      window.clearTimeout(late);
+      if (calm) return seen.set(1);
+      fade = animate(seen, 1, { ...CLIP_IN, delay: CLIP_AFTER });
+      // Kept clear, it may have been held back: it plays as it comes in.
+      if (shown.current && v.paused) v.play().catch(() => {});
+    };
     const done = () => {
       v.removeAttribute(LD_WAIT);
       if (!shown.current) v.pause();
+      ready = true;
+      show();
     };
-    if (calm) return done();
-    // Set here too: a clip plays by itself only when the element itself is muted.
-    v.muted = true;
-    // Playing means it has its frames; refused (low power) or failed, its still stands in. Either way the bar may go.
-    // (Not `canplay`: the clip starts loading from the server's page, and may be ready before this runs.)
-    v.play().then(done, done);
-  }, [calm]);
+    const off = onLoaded(() => {
+      gone = true;
+      late = window.setTimeout(() => {
+        ready = true;
+        show();
+      }, CLIP_WAIT);
+      show();
+    });
+    if (calm) done();
+    else {
+      // Set here too: a clip plays by itself only when the element itself is muted.
+      v.muted = true;
+      // Playing means it has its frames; refused (low power) or failed, its still stands in. Either way the bar may go.
+      // (Not `canplay`: the clip starts loading from the server's page, and may be ready before this runs.)
+      v.play().then(done, done);
+    }
+    return () => {
+      off();
+      window.clearTimeout(late);
+      fade?.stop();
+    };
+  }, [calm, seen]);
   useEffect(() => {
     shown.current = here;
     const v = video.current;
@@ -226,7 +269,24 @@ export function CoverClip({ clip }: { clip: Cover }) {
     v.play().catch(() => {});
   }, [here, calm]);
   const wait = { [LD_WAIT]: "" };
-  return <video ref={video} {...wait} src={clip.clip} poster={clip.still} muted loop playsInline disablePictureInPicture disableRemotePlayback preload="auto" aria-hidden tabIndex={-1} className="hy-clip" />;
+  return (
+    <motion.video
+      ref={video}
+      {...wait}
+      src={clip.clip}
+      poster={clip.still}
+      muted
+      loop
+      playsInline
+      disablePictureInPicture
+      disableRemotePlayback
+      preload="auto"
+      aria-hidden
+      tabIndex={-1}
+      className="hy-clip"
+      style={{ opacity: seen }}
+    />
+  );
 }
 
 /**
@@ -660,8 +720,13 @@ function HyPoster({ ctx, n, franchise, wide = false }: { ctx: Ctx; n: NextUp; fr
   );
 }
 
-/** As many cards as a page holds. */
-const CARDS = 6;
+/**
+ * As many cards as a page holds: four, two by two, so a card keeps its size
+ * and the rest run on to a page of their own instead of shrinking (Marcos,
+ * 10 Dec: "I'm pretty sure the watched posters would have to be at least two
+ * pages at some point"). Five are three and two.
+ */
+const CARDS = 4;
 /** The cards in pages: no page over CARDS, shared evenly, so a last page is never left with one. */
 const decksOf = (posters: NextUp[]) => (posters.length ? chunk(posters, Math.ceil(posters.length / Math.ceil(posters.length / CARDS))) : []);
 
@@ -743,7 +808,7 @@ function ItemPaper({
       {/* The keys lie under the picture: they show where its glitch has taken it away, never over what is left. */}
       {open ? <JudgeKeys judge={judge} /> : null}
       <motion.div className="absolute inset-0" style={glitch}>
-        <PaperStill className="hy-still">
+        <PaperStill className="hy-still" focus={watch ? undefined : item.focus?.y}>
           <Carried open={open} flip={flip}>
             <Pic ctx={ctx} item={item} k={k} variant={variant} still={watch} />
           </Carried>
@@ -1047,6 +1112,7 @@ export function PlatesPage({
   hint = false,
   by = false,
   boot = false,
+  spines = false,
 }: {
   ctx: Ctx;
   items: Item[];
@@ -1060,6 +1126,8 @@ export function PlatesPage({
   by?: boolean;
   /** The first page of its run with a video: it warms as soon as the cover is up. */
   boot?: boolean;
+  /** The open one takes the page, the others stand beside it as spines (Shorts; Sheet). */
+  spines?: boolean;
 }) {
   const { page, root, seen, here, open, setOpen } = useOpen();
   const { rollOf, choose } = useRolls(items, page, root, here, boot);
@@ -1085,6 +1153,7 @@ export function PlatesPage({
         items={items}
         keyOf={(item) => `${slot}-${item.id}`}
         columns={columns}
+        spines={spines}
         here={here}
         rollOf={rollOf}
         onOpen={(i, tap) => {
@@ -1152,6 +1221,20 @@ export function TrailersPage({ ctx, items, folio, rail, boot = false, label = "T
 const WIDE = 0.62;
 const TALL = 0.6;
 
+/**
+ * Shorts (Marcos, 10 Dec: "Shorts could be almost full screen"): the open one
+ * takes the page's width but its spines', its full height, near a short's own
+ * 9:16 on a phone; the page's others stand beside it as spines, a sliver of
+ * their pictures each, and a tap on one widens it as the open one narrows (the
+ * grid's own tracks, as the sheet's: nothing scaled, nothing laid over).
+ */
+const SPINE = 0.075;
+const SPINES_MAX = 4;
+const spinesOf = (n: number, open: number) => {
+  const m = Math.min(n, SPINES_MAX);
+  return Array.from({ length: SPINES_MAX }, (_, i) => (i >= m ? 0 : m === 1 ? 1 : i === open ? 1 - (m - 1) * SPINE : SPINE));
+};
+
 /** The first column's and the first row's share of a sheet of `n` plates while plate `open` is the open one. */
 function tracksOf(n: number, columns: boolean, open: number) {
   if (n === 2) return columns ? { col: open === 0 ? WIDE : 1 - WIDE, row: 1 } : { col: 1, row: open === 0 ? TALL : 1 - TALL };
@@ -1181,6 +1264,7 @@ function Plate({
   k,
   open,
   across = false,
+  spine = false,
   variant,
   here = false,
   roll = null,
@@ -1192,6 +1276,8 @@ function Plate({
   k: string;
   open: boolean;
   across?: boolean;
+  /** A spine beside the open one: its picture only, its words wait for it to open. */
+  spine?: boolean;
   variant?: "a" | "b";
   /** Its page is on screen: open, it is staying (lib/updatr/telemetry.ts, useStay). */
   here?: boolean;
@@ -1230,7 +1316,7 @@ function Plate({
       <div className="hy-over" style={{ opacity: away ? 0 : 1 }}>
         <motion.div className="absolute inset-0" style={{ opacity: ground, visibility: groundShown }}>
           <span className="hy-dim" style={{ opacity: open ? 0 : 1 }} />
-          <div className={`hy-plate-foot ${open ? "" : "hy-plate-back"}`}>
+          <div className={`hy-plate-foot ${open ? "" : "hy-plate-back"}`} style={spine ? { opacity: 0, transition: "opacity 120ms" } : { transition: "opacity 240ms 160ms" }}>
             <div className={`hy-plate-cap ${across ? "hy-plate-cap-wide" : ""}`}>
               {video ? <PlayKey ctx={ctx} item={item} k={k} variant={variant} shown={open} className="hy-key-plate" /> : null}
               <button type="button" tabIndex={open ? 0 : -1} onClick={() => ctx.open(item, k, { variant })} className={`hy-plate-words ${open ? "tone-accent pointer-events-auto" : ""}`}>
@@ -1263,6 +1349,7 @@ function Sheet({
   items,
   keyOf,
   columns = false,
+  spines = false,
   variant,
   here,
   rollOf,
@@ -1272,6 +1359,8 @@ function Sheet({
   items: Item[];
   keyOf: (item: Item) => string;
   columns?: boolean;
+  /** One row: the open plate takes all but the spines' share, the others stand beside it as spines. */
+  spines?: boolean;
   variant?: "a" | "b";
   here?: boolean;
   /** What each plate's player does (useRolls). */
@@ -1291,9 +1380,22 @@ function Sheet({
   const rows = useMotionTemplate`minmax(0, ${row}fr) minmax(0, ${rowRest}fr)`;
   const twoCols = n >= 3 || (n === 2 && columns);
   const twoRows = n >= 3 || (n === 2 && !columns);
+  // Spines: a share for each plate (four at most), its own column in one row.
+  const shares0 = spinesOf(n, 0);
+  const s0 = useMotionValue(shares0[0]);
+  const s1 = useMotionValue(shares0[1]);
+  const s2 = useMotionValue(shares0[2]);
+  const s3 = useMotionValue(shares0[3]);
+  const shares = [s0, s1, s2, s3].slice(0, Math.min(n, SPINES_MAX));
+  const spineCols = useTransform(() => shares.map((s) => `minmax(0, ${s.get()}fr)`).join(" "));
   const select = (i: number, pace: Pace) => {
     setOpen(i);
     onOpen?.(i, pace === "tap");
+    if (spines) {
+      const to = spinesOf(n, i);
+      shares.forEach((s, j) => (calm || pace === "now" ? s.jump(to[j]) : animate(s, to[j], paceOf(pace))));
+      return;
+    }
     const to = tracksOf(n, columns, i);
     if (calm || pace === "now") {
       col.jump(to.col);
@@ -1312,26 +1414,36 @@ function Sheet({
   return (
     <motion.div
       className="hy-sheet"
-      style={{
-        gridTemplateColumns: twoCols ? cols : undefined,
-        gridTemplateRows: twoRows ? rows : undefined,
-        // A caption is as wide as a plate at its narrowest.
-        ["--plate-cap" as string]: `calc((100cqw - ${SEAM}px) * ${1 - WIDE})`,
-      }}
+      style={
+        spines
+          ? {
+              gridTemplateColumns: spineCols,
+              gridTemplateRows: "minmax(0, 1fr)",
+              // A caption is as wide as the open plate; a spine's is cut by its edge, and hidden.
+              ["--plate-cap" as string]: `calc((100cqw - ${SEAM * (shares.length - 1)}px) * ${spinesOf(n, 0)[0]})`,
+            }
+          : {
+              gridTemplateColumns: twoCols ? cols : undefined,
+              gridTemplateRows: twoRows ? rows : undefined,
+              // A caption is as wide as a plate at its narrowest.
+              ["--plate-cap" as string]: `calc((100cqw - ${SEAM}px) * ${1 - WIDE})`,
+            }
+      }
     >
-      {items.map((item, i) => (
+      {items.slice(0, spines ? SPINES_MAX : items.length).map((item, i) => (
         <Plate
           key={item.id}
           ctx={ctx}
           item={item}
           k={keyOf(item)}
           open={n === 1 || i === open}
-          across={!twoCols || (n === 3 && i === 0)}
+          across={!spines && (!twoCols || (n === 3 && i === 0))}
+          spine={spines && n > 1 && i !== open}
           variant={variant}
           here={here}
           roll={rollOf?.(i) ?? null}
           onForward={() => forward(i)}
-          className={n === 3 && i === 0 ? "col-span-2" : ""}
+          className={!spines && n === 3 && i === 0 ? "col-span-2" : ""}
         />
       ))}
     </motion.div>

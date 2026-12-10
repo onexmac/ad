@@ -25,9 +25,32 @@ not to do.
 
 ## Bugs Marcos reported
 
-None yet.
+The bugs Marcos reported come first in the version that fixed them: his words, the cause, and what not to do. In short:
+
+- **0.5.2** A refusal is tested where s2 runs, on GitHub's runner, never from Claude's sandbox: some sites turn the sandbox away and answer s2.
 
 Open: none.
+
+## 0.5.2 · 2026-12-10 09:46
+
+**Claude:** Thirteen magazines were turned away at the door for a 403 that only Claude's sandbox ever saw. They're back in, thinking has its own table, and books get seated first.
+
+Reported by Marcos, 10 Dec, on Vanity Fair's list of the year's books: "How come I didn't see this article on your end!? Book articles like this should have a high priority in your filtering s2 engine".
+
+- The cause: Vanity Fair was off, with thirteen other titles (Vox, The New Yorker, GQ, Vogue, WIRED, The Verge, the Financial Times among them), each for a 403 seen when Claude probed them from its own sandbox, which some sites turn away. From GitHub's runner, where s2 runs, they answer s2's reader. Thirteen are back on with their beats; Esquire's site stays off, by Marcos's word: Esquire is kept to her shoots.
+- Books go first: a piece whose headline or first lines say books (a books site's are all books) is taken before Featured's turn, a magazine writing about books before a books site, at most three a day, and first in its own magazine's shelf (`magz.books`).
+- Thinking gets places of its own (Marcos, 10 Dec: "We are missing stories about thinking, big think, vox (written), Atlantic , let's add 10 more stories per edition. 6 could be of this type and 4 more of photo shoots"): The Atlantic, The New Yorker, Vox, Big Think, Noema and Works in Progress leave the turn and take six places a day beside Featured's, two of one a run (`magz.ideas`). Featured keeps 112 a week (70 before).
+- Photoshoots: nine a day (five before), sixteen pages read a magazine (eight), 63 kept a week.
+- The drawing: SHT 03's magazines (M1, M4, M6) and shoots (P3, P6), the modules' lines, and the title block at UPDATR 4.2.5.
+- What not to do: never mark a site refused from Claude's sandbox. Test a refusal where s2 runs, on GitHub's runner.
+- Shipped with Updatr 4.2.4, in one push: Updatr 4.1.2 to 4.2.5 and s2 Engine 0.5.0 and 0.5.2. ([#505](https://github.com/onexmac/ad/pull/505))
+
+## 0.5.0 · 2026-12-10 09:46
+
+**Claude:** Two new parts in the read-only copy. They look for faces, so they know where not to crop.
+
+- The copy under `_s2` takes `faces.mjs` (where each picture is held when its box crops it: by its faces, else a tall one from its top) and `faces.py` (finds the faces in the run's pictures on the runner, OpenCV's YuNet), with their lines in its map, and `magz.mjs`'s galleries (a magazine piece whose page is a gallery keeps its photos). The drawing doesn't show them yet.
+- Shipped with Updatr 4.2.0, in one push: Updatr 4.1.2 to 4.2.5 and s2 Engine 0.5.0 and 0.5.2. ([#505](https://github.com/onexmac/ad/pull/505))
 
 ## 0.4.9 · 2026-12-09 23:08
 

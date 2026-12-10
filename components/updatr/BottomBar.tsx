@@ -843,7 +843,8 @@ export function BottomBar({
               style={{ pointerEvents: isOpen ? "auto" : "none", WebkitTapHighlightColor: "transparent" }}
             >
               {ROUND ? (
-                // Round, the x is the display serif's (Marcos, 10 Dec: "Instead of the bold x on the close circle, use a serif x").
+                // Round, the x is a letter: Newsreader's roman, one diagonal heavy and one a hairline (Marcos, 10 Dec:
+                // "Don't draw the x use a typography", "Newsreader but not italic").
                 <motion.span aria-hidden className="u-key-xs block flex-none" style={{ scale: closeIn, rotate: closeSpin, opacity: closeShown }}>
                   x
                 </motion.span>
