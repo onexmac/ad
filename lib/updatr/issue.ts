@@ -343,10 +343,13 @@ export function buildIssue(
   if (mosaic.length === 3) mosaic.forEach(take);
 
   // The strip: the rest of the other half, then anything pictured still left
-  // (a lone one) rather than sending it to the briefs.
-  const forYou = pick(other, 10);
+  // rather than sending it to the briefs. All of them: the day's edition is
+  // its size in stories (Marcos, 9 Dec: "Let's go 36 and 64 per edition";
+  // perRun in data/updatr/s2.json), and each has its place; the pages of the
+  // week run on as far as it goes.
+  const forYou = pick(other, Infinity);
   forYou.forEach(take);
-  const leftover = pick(pictured, Math.max(0, 10 - forYou.length));
+  const leftover = pick(pictured, Infinity);
   forYou.push(...leftover);
   leftover.forEach(take);
 

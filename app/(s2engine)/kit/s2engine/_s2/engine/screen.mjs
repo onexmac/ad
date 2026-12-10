@@ -39,7 +39,7 @@ export function screenTitle(raw) {
   return (at >= 0 ? parts.slice(0, at + 1) : parts).join("\u00a0– ").trim();
 }
 /** A title's words that tell one film from another (not "trailer", "teaser", "new"…). */
-const filmWords = (t) => new Set([...words(t)].filter((w) => !/^(trailer|teaser|official|new|final|first|look|main|full|\d)$/.test(w)));
+const filmWords = (t) => new Set([...words(t)].filter((w) => !/^(trailer|teaser|avance|oficial|official|new|final|first|look|main|full|\d)$/.test(w)));
 
 /** Two titles of one film or show (a trailer the games' channels also carry: GameTrailers uploads studios' ones too). */
 export function sameFilm(a, b) {
@@ -98,7 +98,8 @@ export async function screenTrailers({ rules, date, days, kept = [], taste = nul
     if (unwanted.some((w) => names(w, title))) continue;
     const waited = waiting.some((w) => names(w, title));
     const liked = like.test(`${u.title}\n${u.text}`) || (u.home.tags ?? []).some((t) => like.test(t));
-    if (!waited && !(liked && u.views >= S.bar)) continue;
+    // A channel that is `only: watching` (a Spanish-language one) gives only what the reader waits for.
+    if (!waited && (u.home.only === "watching" || !(liked && u.views >= S.bar))) continue;
     fresh.push({ ...u, title, waited, w: filmWords(title) });
   }
   // One film, one trailer: the most watched upload of it, and none of a film the week already shows.

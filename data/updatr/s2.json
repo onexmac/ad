@@ -5,11 +5,9 @@
     "about": "Dollars a month for the whole of Updatr's model use (the daily writer and the weekly audit). At the cap the model is skipped and s2 writes from the feeds' own words. The repository variable UPDATR_S2_CAP overrides it."
   },
   "perRun": {
-    "watched": 10,
-    "sources": 10,
-    "random": 4,
-    "at": { "watched": 30, "sources": 50, "random": 20 },
-    "about": "The run's size: each part's number here at its points in `at` (the default mix, lib/updatr/syncState.ts), scaled to the reader's own mix (lib/updatr/mix.ts), added up. The run then gives each part its share of that size by the mix, and a part with too few leaves its room to the others (`fill`). A week gathers about seven runs."
+    "size": 36,
+    "full": 64,
+    "about": "How many news stories the day's edition holds (Marcos, 9 Dec: 'Let's go 36 and 64 per edition'; it was 24 a run and half as many again at 7 pm, scaled by the mix): `size` the 6 am one's and the 1 pm refresh's, `full` the 7 pm one's, whatever the reader's mix. A run fills the edition up to it, less what the day holds already (the full run adds what takes the day's 36 to 64, and brings back what the refresh rotated out); each part takes its share by the reader's mix (lib/updatr/mix.ts), and a part with too few leaves its room to the others (`fill`). The refresh replaces what it rotated out. The magazines' pieces, photoshoots and trailers are counted apart."
   },
   "fill": {
     "about": "A run gives each part its share of the run, by the reader's mix. A part with too few stories leaves its room to Sources, then Random (order), each up to its own points plus `tolerance` (Marcos, 8 Dec: 'On s2 if there aren't enough news from watches. You crank up the sources to fill. If both of those aren't enough then you bring more randoms. But always respect the original setup weight'). A part at no points never fills.",
@@ -68,12 +66,12 @@
     "character": "(?i)\\bnew (playable )?(agent|character|descendant|operator|hero|specialist|fighter)s?\\b|\\bS-Rank\\b|\\bplayable characters?\\b|\\bcharacter (reveal|trailer|teaser|demo)\\b|\\bagents?\\b.*\\b(revealed|joins|arrives)|\\b(joins|arrives in)\\b"
   },
   "screen": {
-    "about": "Film and TV trailers (Marcos, 7 Dec: 'I would be happy to see a trailer of a movie I like in there'), from the studios' and streamers' own YouTube channels, on pages of their own (Marcos, 9 Dec: 'remove the dates section and have a trailers section (movies and tv shows)'). A trailer is taken when it names one in `watching` or one the reader liked or follows in the app, or when it is big (`bar` views) and its title or description matches `like`; never one they turned down. perWeek: the most a week shows; perRun: the most a run adds.",
+    "about": "Film and TV trailers (Marcos, 7 Dec: 'I would be happy to see a trailer of a movie I like in there'), from the studios' and streamers' own YouTube channels, on pages of their own (Marcos, 9 Dec: 'remove the dates section and have a trailers section (movies and tv shows)'). A trailer is taken when it names one in `watching` (Marcos, 9 Dec: 'Nadie nos va extrañar; perdiendo el juicio; white lotus') or one the reader liked or follows in the app, or when it is big (`bar` views) and its title or description matches `like`; never one they turned down. A channel marked `only: watching` (the Spanish-language ones, where the shows in `watching` post their trailers: tráiler, avance) gives only those. perWeek: the most a week shows; perRun: the most a run adds.",
     "perWeek": 10,
     "perRun": 5,
     "bar": 100000,
     "like": "(?i)\\banime\\b|sci-?fi|science fiction|\\bspace\\b|\\balien|\\bfuture\\b|dystopi|cyberpunk|\\brobot|\\bsuperhero|\\bmarvel\\b|\\bdc\\b|spider-?man|batman|\\bvideo ?game|based on the (hit |best-selling |acclaimed )?(video )?game|\\baction\\b|\\bthriller\\b|\\bmonster|\\bkaiju\\b",
-    "watching": [],
+    "watching": ["Nadie nos va a extrañar", "Perdiendo el juicio", "The White Lotus"],
     "channels": [
       { "id": "UCjmJDM5pRKbUlVIzDYYWb6g", "name": "Warner Bros. Pictures", "franchise": "film" },
       { "id": "UCz97F7dMxBNOfGYu3rx8aCw", "name": "Sony Pictures", "franchise": "film" },
@@ -89,10 +87,15 @@
       { "id": "UC6pGDc4bFGD1_36IKv3FnYg", "name": "Crunchyroll", "franchise": "tv", "tags": ["anime"] },
       { "id": "UC1Myj674wRVXB9I4c6Hm5zA", "name": "Apple TV", "franchise": "tv" },
       { "id": "UCx-KWLTKlB83hDI6UKECtJQ", "name": "HBO Max", "franchise": "tv" },
-      { "id": "UCi8e0iOVk1fEOogdfu4YgfA", "name": "Rotten Tomatoes Trailers", "franchise": "film" }
+      { "id": "UCi8e0iOVk1fEOogdfu4YgfA", "name": "Rotten Tomatoes Trailers", "franchise": "film" },
+      { "id": "UCP7i-E6AYr-UChpNcO0EEag", "name": "Prime Video Latinoamérica", "franchise": "tv", "only": "watching" },
+      { "id": "UC5ZiUaIJ2b5dYBYGf5iEUrA", "name": "Netflix Latinoamérica", "franchise": "tv", "only": "watching" },
+      { "id": "UCT2UUebPuLke_BShrDh_YEA", "name": "Netflix España", "franchise": "tv", "only": "watching" },
+      { "id": "UCjq5m8s71qA9ZMfJw0q7Fgw", "name": "HBO Max Latinoamérica", "franchise": "tv", "only": "watching" },
+      { "id": "UCMSOVP8zZq8BGwAJ2sEtOHw", "name": "atresplayer", "franchise": "tv", "only": "watching" }
     ],
-    "series": "(?i)\\bseason \\d|\\bseries\\b|\\bepisode|\\bpart \\d of\\b|\\blimited series\\b|\\bshow\\b",
-    "movie": "(?i)\\bmovie\\b|\\bfilm\\b|in theaters|in cinemas|only in theat"
+    "series": "(?i)\\bseason \\d|\\bseries\\b|\\bepisode|\\bpart \\d of\\b|\\blimited series\\b|\\bshow\\b|\\btemporada\\b|\\bserie\\b|\\bepisodio",
+    "movie": "(?i)\\bmovie\\b|\\bfilm\\b|in theaters|in cinemas|only in theat|pel[ií]cula|en cines|solo en cines"
   },
   "standins": {
     "about": "Stand-in pictures (Marcos, 9 Dec: 'If a news doesn't have a photo or cannot fetch look into that topic and randomly select an HD photo to put in place. Talks about ai? Put an envidia thing. Talks about tesla out elon, new article about the finals, put a finals game image.'), for an entry whose page gave none (scripts/updatr/standin.mjs): a followed game's Steam screenshot when it is that game's story or names it; else the first topic whose `match` the title and dek meet, a photo from its `wiki` articles; else a game the title names, found on Steam; else the topic marked `last` (any game news). At random among the ones the issue isn't showing; the open article says it is a stand-in.",
@@ -131,7 +134,7 @@
     ]
   },
   "magz": {
-    "about": "The magazines (Marcos, 8 Dec: 'How about adding edge magazine, gq, fastco, inc. vox, fortune, vogue, maxim, variety, popular mechanic, dwell, wallpaper*, psychologies, the New Yorker, cultured, f1 (yt channel)'; 9 Dec: 'Can you add it', The Atlantic), on the Featured pages below the wardrobe (scripts/updatr/s2/magz.mjs). Not games news: the games' rules, mix and writer never touch them; each piece keeps its magazine's own headline and first lines. Taken in turn, the newest of each magazine first: at most perTitle of one magazine a run, perRun a run, perDay a day (each day's Featured holds only that day's: Marcos, 9 Dec, 'Each daily edition ... cannot repeat news from yesterday'), perWeek kept in the week's file, each with its picture. A channel (Marcos, 10 Dec: 'Add linear and anthropic yt channels', then 'Shorts too') gives its most watched long video of the window, perChannel a run, on the Featured pages, and its most watched Short, shortsPerChannel a run, on the Shorts pages beside the games' Shorts; a channel's Shorts don't take Featured's places, and a channel whose videos won't play embedded is `off`. A title marked `off` is not read, and says why.",
+    "about": "The magazines (Marcos, 8 Dec: 'How about adding edge magazine, gq, fastco, inc. vox, fortune, vogue, maxim, variety, popular mechanic, dwell, wallpaper*, psychologies, the New Yorker, cultured, f1 (yt channel)'; 9 Dec: 'Can you add it', The Atlantic), on the Featured pages below the wardrobe (scripts/updatr/s2/magz.mjs). Not games news: the games' rules, mix and writer never touch them; each piece keeps its magazine's own headline and first lines. Taken in turn, the newest of each magazine first: at most perTitle of one magazine a run, perRun a run, perDay a day (each day's Featured holds only that day's: Marcos, 9 Dec, 'Each daily edition ... cannot repeat news from yesterday'), perWeek kept in the week's file, each with its picture. A channel (Marcos, 9 Dec: 'Add linear and anthropic yt channels', then 'Shorts too') gives its most watched long video of the window, perChannel a run, on the Featured pages, and its most watched Short, shortsPerChannel a run, on the Shorts pages beside the games' Shorts; a channel's Shorts don't take Featured's places, and a channel whose videos won't play embedded is `off`. A title marked `off` is not read, and says why.",
     "perWeek": 70,
     "perDay": 10,
     "perRun": 10,

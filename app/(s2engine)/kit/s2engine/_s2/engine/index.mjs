@@ -30,7 +30,7 @@ const FRANCHISES = JSON.parse(fs.readFileSync(new URL("../../../data/updatr/fran
 /** A chosen story with fewer words than this has its page read for more. */
 const THIN = 300;
 
-export async function s2Brief({ date, days, current, previous, taste, extraSeen = [], scale = 1, limit = null, nodes = null, log = console.log }) {
+export async function s2Brief({ date, days, current, previous, taste, extraSeen = [], full = false, limit = null, nodes = null, log = console.log }) {
   const R = compile(RULES);
   const store = await openStore();
   let kept = [];
@@ -62,14 +62,17 @@ export async function s2Brief({ date, days, current, previous, taste, extraSeen 
   // What the reader saw (opened, expanded, judged): its topic stays closed until it moves (rules.mjs).
   // What today's issue already holds of each part (an earlier run's today:
   // edition.mjs stamps `added`), so the run keeps it in the reader's weights
-  // (rules.mjs, pick). Each day's issue is that day's own news.
-  const live = (e) => !e.away && !e.mock && !e.reel && e.added === date;
+  // and fills the edition only up to its size (rules.mjs, roomOf). Each day's
+  // issue is that day's own news. What a refresh rotated out comes back in
+  // the other runs (edition.mjs, mark), so only the refresh leaves it out.
+  // The magazines' pieces and photoshoots are no news: they keep their own count (magz.mjs, shoots.mjs).
+  const live = (e) => (!limit || !e.away) && !e.mock && !e.reel && e.franchise !== "magz" && e.franchise !== "shoots" && e.added === date;
   const have = {
     watched: (current?.items ?? []).filter(live).length + extraSeen.length,
     sources: (current?.suggestions ?? []).filter((e) => live(e) && !e.random).length,
     random: (current?.suggestions ?? []).filter((e) => live(e) && e.random).length,
   };
-  const { picks, caps, room, tally } = pick(all, { rules: R, mix, topics, seen, before, read: taste?.seen ?? [], scale, limit, have, nodes });
+  const { picks, caps, room, tally } = pick(all, { rules: R, mix, topics, seen, before, read: taste?.seen ?? [], full, limit, have, nodes });
   log(
     `s2: ${all.length} stories (${kept.length} kept, ${now.length} read now); dropped ${Object.entries(tally.dropped)
       .map(([k, n]) => `${k} ${n}`)

@@ -12,7 +12,7 @@
  * turn, so one loud title never fills the pages, at most `perTitle` of one a
  * run, `perRun` a run, `perDay` a day (each day's Featured is that day's
  * own), `perWeek` kept in the week's file, each with its picture. The video
- * channels (Anthropic's and Linear's, Marcos, 10 Dec: "Add linear and
+ * channels (Anthropic's and Linear's, Marcos, 9 Dec: "Add linear and
  * anthropic yt channels", then "Shorts too") give their newest long videos,
  * by views, `perChannel` a run, and their Shorts, `shortsPerChannel` a run,
  * for the Shorts pages beside the games' (a Short takes no Featured place).

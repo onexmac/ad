@@ -1440,7 +1440,8 @@ export function hyperionPages(ctx: Ctx): Spec[] {
   // seconds of its trailer swung slowly back and forth (ctx.clip), or the
   // story's own picture in a week that has none. On it: the issue on the
   // rail, the app's mark in the upper right, the wordmark across the foot and,
-  // under it, the story's line, which opens it. It carries no key: the page
+  // under it, the story's line, which opens it, as a tap anywhere on the clip
+  // or the picture does. It carries no key: the page
   // is the story's video already, and the mark is its one block of the
   // accent. The issue's date is the edition picker's to say.
   {
@@ -1461,6 +1462,18 @@ export function hyperionPages(ctx: Ctx): Spec[] {
               <CoverFade>
                 <CoverClip clip={clip} />
                 <span className="hy-shade hy-shade-cover" />
+                {/* The clip opens its story, as the picture does (Marcos, 9 Dec: "the cover video should send me on tap to the article of the cover"); on the native click, so a touch that stops a scroll opens nothing. */}
+                {c ? (
+                  <button
+                    type="button"
+                    aria-label={`Open ${c.title}`}
+                    onClick={() => {
+                      haptic.select();
+                      ctx.open(c, k);
+                    }}
+                    className="absolute inset-0 block h-full w-full cursor-pointer"
+                  />
+                ) : null}
               </CoverFade>
             </Piece>
           ) : c ? (

@@ -163,7 +163,8 @@ const TAILS = [/\s*\|\s*PS\s?[45][^|]*$/i, /\s*[–—-]\s*Nintendo Switch(\s*2)
 const PLATFORMS = /\b(nintendo switch(\s*2)?|xbox (series x\s*\|?\s*s|one|game pass)|playstation\s?[45]?|ps\s?vr\s?2|ps\s?[45])\b/gi;
 const NOISE = new Set(["official", "trailer", "the", "a", "an", "and", "new", "video", "4k", "hd", "uhd", "xbox", "nintendo", "switch", "pc", "steam"]);
 const numeral = (t) => /^\d+$/.test(t) || /^(ii|iii|iv|vi|vii|viii|ix)$/.test(t);
-export const saysTrailer = (title) => /\b(trailer|teaser)\b/i.test(title);
+/** A title that says it is a trailer: in English, or in Spanish (tráiler, avance) for the screen's Spanish-language channels. */
+export const saysTrailer = (title) => /\b(tr[aá]iler|teaser|avance)(?![a-z])/i.test(title);
 
 const plain = (s) =>
   s

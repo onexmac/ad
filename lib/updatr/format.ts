@@ -61,8 +61,12 @@ const NUMBERS = [
   "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen",
   "Nineteen", "Twenty",
 ];
+const TENS = ["", "", "Twenty", "Thirty", "Forty", "Fifty", "Sixty", "Seventy", "Eighty", "Ninety"];
+/** A count in words up to 99 (an edition runs to 64 stories), then in figures. */
 export function spell(n: number): string {
-  return NUMBERS[n] ?? String(n);
+  if (NUMBERS[n]) return NUMBERS[n];
+  if (Number.isInteger(n) && n > 20 && n < 100) return n % 10 ? `${TENS[Math.floor(n / 10)]}-${NUMBERS[n % 10].toLowerCase()}` : TENS[n / 10];
+  return String(n);
 }
 
 /** yyyy-mm-dd of a UTC date. */
