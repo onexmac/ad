@@ -19,6 +19,8 @@ The second and third numbers are single digits and roll over like an odometer (1
 
 ## Bugs Marcos reported
 
+- **3.1.0** While the type changes, the line being read stays put: pages are laid from it, never from the chapter's top, and a place is held by its letter. Drag the size slider frame by frame before shipping.
+- **3.0.8** Pages are laid for the column as it is now: the frame moves with Safari's bars and the safe areas without the window resizing. Walk a chapter's pages on the phone and check that each page's last line shows.
 - **3.0.2** Several events can start the same ask at once (the app coming back fires three): one ask at a time, and never a second key.
 - **2.9.5** A cover is never struck again without its drawing in hand: Cuentos cortos' collage blinked out as the book closed.
 - **2.9.4** The turning copy draws a page's pictures from Hunny's own copy, never the page's image: 2.9.3 didn't, and the collage still vanished.
@@ -50,6 +52,28 @@ The second and third numbers are single digits and roll over like an odometer (1
 Open: from Marcos's notes on Bees of 5 Dec, still to be drawn: Mica smaller on the first-age map, and the bridge scene (not in the book yet) with Lena watching from the water. Whether the first-age map's lake should be made smaller too, as the later one was, waits for Marcos, and so does whether 1.9.5's bees should be bigger. Twelve waits for Marcos's pick of the band of bears. The sixteen books of 2.4.0 went out with the choices their sessions had made, and Marcos's answers are still to come: in batch 1, the voice of the two samples, whether Panchita's later tales stay (all seven, four, or none), and Peter and Wendy's 1911 wording (as printed, with a note, or softened); in batch 2, The War of the Buttons' slurs (softened or exact), Becky's accent in A Little Princess, "Tuanis", Anne's miles or km, and Mis montañas' 1914 or modern spelling. Five of batch 1's books are in English only so far, and two in Spanish only. On the maps the jagulars' place is named, not drawn. Not tried on an iPhone yet: the shelf of eighteen books, the three shelf fixes of the last push (1.9.3's canvas put back after an arrival, 1.9.7's covers coming back from a book, 1.9.8's turned book held up), the sections and moving books between them, the page turn, the chapter card, the sideways slide, the box that pushes the words aside, the cloth ribbon, its hollow pull and its lean with the phone, the shelf's footer, where the selection's card sits against the phone's own menu, and the copy on a kept row's long press. Also not tried on an iPhone: the bedside and its library books fetched on tap, the list view, the fade-in at a hard start, the felt, the overlapped arrival, and the salmon cloth with its brick foil.
 
 The Book of Hunny's text is copied here from `onexmac/magi` (`books_of_hunny/hunny.md` and `miel.md`), with Marcos's yes (3 Dec). `magi` stays the source: when the book changes there, copy it again, leaving out the author's working note.
+
+## 3.1.0 · 2026-12-10 11:24
+
+**Claude:** Pages no longer shuffle while the type grows. The line you were on stays at the top of the page and the rest of the chapter makes room around it.
+
+- **Bug fix.** Marcos, 10 Dec: "aprovecha y revisa que cuando uno cambia el tamaño de la tipografía la interface comienza a brincar por momentos".
+  - Cause: every frame of the size slider laid the whole chapter out again from its top and jumped to whichever page now held the line being read. Each time a page break crossed that line, the words on screen jumped by up to a page. The place was also held as a fraction of a paragraph's height, which drifts to another line when the paragraph reflows.
+  - Don't: lay the pages from the chapter's top while the reader is mid-chapter, or hold a place by a fraction of a paragraph when it can be held by a letter.
+- In pages, a place now remembers the exact letter the page begins on (only while the book is open; what is saved is still the paragraph).
+- When the type, the spacing, the typeface or the frame changes, the page being read keeps its first line at the top. The pages after it are laid from that line, and the page before it ends short, as at a break. The chapter's opening page is laid as ever.
+- Checked in Chromium at iPhone size: dragging the size from 19 to 24 keeps the same line at the top on every frame (before, the first words on the page changed 39 times). Walking the whole chapter afterwards, no line is lost or repeated.
+
+## 3.0.8 · 2026-12-10 11:22
+
+**Claude:** Found the sentence that kept losing its tail between pages. The line had been there all along, tucked under the frame's bottom edge.
+
+- **Bug fix.** Marcos, 10 Dec, on two screenshots from his iPhone where "…el número justo para uno, que puede" ran on to "Ahora bien…": "Creo que es un problema del app. Mira el final de una página con otra. Estas cortando alguna línea."
+  - Cause: the pages were laid for a taller frame than the one on screen. The frame's edges follow Safari's bars and the phone's safe areas, and those can move without the window resizing, so nothing laid the pages again. Each page kept its last line under the frame's foot, and the next page began after it.
+  - Don't: lay pages for a size measured once. Whatever changes the column's size lays them again.
+- The reader now watches the column's size itself and lays the pages again whenever it changes, keeping the line being read.
+- Checked in Chromium at iPhone size, with the frame moved to where his screenshots put it (66 pt top and bottom): before, 21 lines a page with the last one hidden; now 18, all visible.
+- The book's text was right: "…que puede ser la razón de que le tocaran cuatro." It is unchanged, in Spanish and in English.
 
 ## 3.0.7 · 2026-12-08 22:31
 
