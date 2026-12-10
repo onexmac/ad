@@ -1154,3 +1154,340 @@
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
+
+/* ---------- the layouts s2 lays (lib/updatr/layout.mjs) ---------- */
+
+/* One turned round faces the other way (Marcos, 10 Dec: "could we right orient one so it doesn't feel as repetitive"). */
+[data-theme="hyperion"][data-paint="folio"] .fo-single.fo-flip .fo-single-plate {
+  right: var(--fo-plate-x);
+  left: 0;
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-single.fo-flip .fo-single-word {
+  right: var(--fo-m);
+  left: auto;
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-single.fo-flip .fo-single-words {
+  grid-template-columns: minmax(0, 1fr) calc(var(--fo-plate-x) - var(--fo-m));
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-single.fo-flip .fo-single-no {
+  order: 2;
+  text-align: right;
+}
+
+/* The mosaic: video previews edge to edge, under the rail, over the foot; the grid's tracks move (folio.tsx, Mosaic). */
+[data-theme="hyperion"][data-paint="folio"] .fo-mosaic {
+  display: flex;
+  flex-direction: column;
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-mosaic-grid {
+  display: grid;
+  flex: 1 1 0;
+  min-height: 0;
+  gap: var(--hy-seam);
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-tile {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* A column in capitals beside a tall picture off the page's edge. */
+[data-theme="hyperion"][data-paint="folio"] .fo-caps {
+  --fo-plate-w: 50cqw;
+  --fo-low: calc(var(--hy-foot) + calc(var(--hy-u) * 6));
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-caps-plate {
+  position: absolute;
+  top: var(--fo-top);
+  bottom: var(--fo-low);
+  left: 0;
+  width: var(--fo-plate-w);
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-caps-col {
+  position: absolute;
+  top: var(--fo-top);
+  right: var(--fo-m);
+  bottom: var(--fo-low);
+  left: calc(var(--fo-plate-w) + calc(var(--hy-u) * 5));
+  display: flex;
+  flex-direction: column;
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-caps.fo-flip .fo-caps-plate {
+  right: 0;
+  left: auto;
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-caps.fo-flip .fo-caps-col {
+  right: calc(var(--fo-plate-w) + calc(var(--hy-u) * 5));
+  left: var(--fo-m);
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-caps-rule {
+  flex: none;
+  height: 1px;
+  margin: calc(var(--hy-u) * 4) 0;
+  background: var(--ink);
+}
+/* Small capitals, justified, as the column on a fashion book's page is set (the hyphens keep its rivers narrow). */
+[data-theme="hyperion"][data-paint="folio"] .fo-capstext {
+  margin-bottom: calc(var(--hy-u) * 2);
+  font-family: var(--fo-label);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  line-height: 14px;
+  text-align: justify;
+  text-align-last: left;
+  text-transform: uppercase;
+  hyphens: auto;
+  hyphenate-limit-chars: 6 3 2;
+  color: var(--ink);
+}
+
+/* The name page: the name across the page's upper part, the picture and the words under it. */
+[data-theme="hyperion"][data-paint="folio"] .fo-name {
+  --fo-word-h: 38cqh;
+  --fo-plate-w: 56cqw;
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-name-word {
+  position: absolute;
+  top: var(--fo-top);
+  right: var(--fo-m);
+  left: var(--fo-m);
+  height: var(--fo-word-h);
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-fitted {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  overflow: hidden;
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-fitted-line {
+  display: inline-block;
+  font-family: var(--fo-label);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 0.84;
+  white-space: nowrap;
+  color: var(--ink);
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-name-low {
+  position: absolute;
+  top: calc(var(--fo-top) + var(--fo-word-h) + calc(var(--hy-u) * 6));
+  right: 0;
+  bottom: calc(var(--hy-foot) + calc(var(--hy-u) * 6));
+  left: var(--fo-m);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--fo-plate-w);
+  gap: calc(var(--hy-u) * 5);
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-name.fo-flip .fo-name-low {
+  right: var(--fo-m);
+  left: 0;
+  grid-template-columns: var(--fo-plate-w) minmax(0, 1fr);
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-name.fo-flip .fo-name-plate {
+  order: -1;
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-name-words {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+  container-type: inline-size;
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-name-plate {
+  position: relative;
+  min-height: 0;
+}
+/* Its figure as wide as its column lets it be, three digits (a narrow screen's column is narrower). */
+[data-theme="hyperion"][data-paint="folio"] .fo-numeral-l {
+  font-size: min(84px, 56cqw);
+  letter-spacing: -0.06em;
+}
+
+/* Bands: pictures across the page, one over the other, each its own height, its line under it. */
+[data-theme="hyperion"][data-paint="folio"] .fo-bands {
+  display: flex;
+  flex-direction: column;
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-band-stack {
+  display: flex;
+  flex: 1 1 0;
+  min-height: 0;
+  flex-direction: column;
+  gap: calc(var(--hy-u) * 4);
+  padding-bottom: calc(var(--hy-u) * 4);
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-band {
+  position: relative;
+  display: flex;
+  min-height: 0;
+  flex-basis: 0;
+  flex-direction: column;
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-band-plate {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-band-line {
+  flex: none;
+  padding: calc(var(--hy-u) * 2) var(--fo-m) 0;
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-band-words {
+  display: flex;
+  align-items: baseline;
+  gap: calc(var(--hy-u) * 3);
+  min-width: 0;
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-band-no {
+  flex: none;
+  font-family: var(--fo-label);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  color: var(--ink-soft);
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-band-title {
+  min-width: 0;
+  overflow: hidden;
+  font-family: var(--fo-display);
+  font-size: 18px;
+  line-height: 22px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--ink);
+}
+
+/* Two columns, offset, under a big word. */
+[data-theme="hyperion"][data-paint="folio"] .fo-masonry {
+  display: flex;
+  flex-direction: column;
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-masonry-word {
+  flex: none;
+  padding: 0 var(--fo-m);
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-masonry.fo-flip .fo-masonry-word {
+  text-align: right;
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-masonry-month {
+  font-style: italic;
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-masonry-cols {
+  display: grid;
+  flex: 1 1 0;
+  min-height: 0;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: calc(var(--hy-u) * 4);
+  padding: calc(var(--hy-u) * 5) var(--fo-m) calc(var(--hy-u) * 4);
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-masonry-col {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  gap: calc(var(--hy-u) * 5);
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-masonry-low {
+  padding-top: calc(var(--hy-u) * 12);
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-cell {
+  position: relative;
+  display: flex;
+  min-height: 0;
+  flex-basis: 0;
+  flex-direction: column;
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-cell-plate {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-cell-words {
+  flex: none;
+  padding-top: calc(var(--hy-u) * 2);
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-cell-title {
+  display: block;
+  margin-top: calc(var(--hy-u) * 1);
+  font-family: var(--fo-display);
+  font-size: 16px;
+  line-height: 19px;
+  color: var(--ink);
+}
+
+/* A title page: centred on the paper, as a novel's is. */
+[data-theme="hyperion"][data-paint="folio"] .fo-titlepage {
+  display: flex;
+  flex-direction: column;
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-titlepage-body {
+  display: flex;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+  flex-direction: column;
+  align-items: center;
+  /* What doesn't fit runs off the foot, never off the head. */
+  justify-content: safe center;
+  padding: 0 calc(var(--fo-m) + calc(var(--hy-u) * 4));
+  text-align: center;
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-titlepage-by {
+  font-family: var(--fo-label);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-titlepage-title {
+  text-align: center;
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-titlepage-plate {
+  position: relative;
+  flex: none;
+  width: 30cqw;
+  max-height: 24cqh;
+  aspect-ratio: 4 / 5;
+  margin-top: calc(var(--hy-u) * 7);
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-titlepage-rule {
+  flex: none;
+  width: calc(var(--hy-u) * 10);
+  height: 1px;
+  margin: calc(var(--hy-u) * 7) auto calc(var(--hy-u) * 5);
+  background: var(--ink);
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-titlepage-foot {
+  flex: none;
+  padding-bottom: calc(var(--hy-u) * 6);
+  font-family: var(--fo-label);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* A short screen: the offset columns keep their pictures and let the sources go; the title page's vignette is smaller. */
+@container (max-height: 700px) {
+  [data-theme="hyperion"][data-paint="folio"] .fo-cell-words .hy-kick {
+    display: none;
+  }
+  [data-theme="hyperion"][data-paint="folio"] .fo-titlepage-plate {
+    max-height: 16cqh;
+    margin-top: calc(var(--hy-u) * 5);
+  }
+  [data-theme="hyperion"][data-paint="folio"] .fo-titlepage-rule {
+    margin: calc(var(--hy-u) * 5) auto calc(var(--hy-u) * 4);
+  }
+  [data-theme="hyperion"][data-paint="folio"] .fo-titlepage-title {
+    font-size: 34px;
+    line-height: 36px;
+  }
+  [data-theme="hyperion"][data-paint="folio"] .fo-titlepage .fo-dek {
+    -webkit-line-clamp: 2;
+  }
+}

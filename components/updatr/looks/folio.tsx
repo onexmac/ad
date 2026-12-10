@@ -1,19 +1,24 @@
 "use client";
 
 import { useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from "react";
-import { motion, useInView, useReducedMotion, useTransform } from "motion/react";
+import { animate, motion, useInView, useMotionTemplate, useMotionValue, useReducedMotion, useTransform } from "motion/react";
 import { springs } from "@/lib/histok/springs";
 import { haptic } from "@/lib/histok/haptic";
 import type { Item } from "@/data/updatr/types";
 import { pad, spell } from "@/lib/updatr/format";
 import { PREVIEW } from "@/lib/updatr/lab";
 import { useStay } from "@/lib/updatr/telemetry";
+import { recordForward } from "@/lib/updatr/taste";
+import { plan, roman } from "@/lib/updatr/layout.mjs";
 import { blockOf, isCredit, isRoundup } from "@/lib/updatr/prose";
 import { Arrow } from "../Arrow";
 import { useFrame } from "../Frame";
 import { Disliked, FlapWords, JudgeKeys, useGroundOut, useJudge, type Judge } from "../Judge";
-import { Pic, Piece, type Ctx, type Spec } from "./kit";
-import { CLAMP, CoverClip, CoverFade, HoldMark, Kick, PaperPlayer, PlatesPage, PlayKey, Rail, TrailersPage, hyperionPages, useOpen, useRolls, whatOf, whenOf } from "./hyperion";
+import { Pic, Piece, paceOf, usePiece, useUpr, type Ctx, type Pace, type Spec } from "./kit";
+import { CLAMP, CoverClip, CoverFade, HoldMark, Kick, PaperPlayer, PlatesPage, PlayKey, Rail, TrailersPage, hyperionPages, useOpen, useRolls, whatOf, whenOf, type Roll } from "./hyperion";
+
+/** A story as s2's layout deals it (lib/updatr/layout.mjs). */
+type Card = { id: string; pool: string; words?: number; image?: boolean; video?: boolean; name?: string; long?: boolean; rich?: boolean; group?: string };
 
 /*
  * eva02 · folio: hyperion's pages laid out as a contemporary literary
@@ -611,9 +616,10 @@ function Reading({ ctx, item, folio, label, right }: { ctx: Ctx; item: Item; fol
  * One piece, its picture leading (after the Fashion and Thank You posters):
  * a plate off the right edge, its source's name up the margin beside it,
  * and under it its place in the run as a large figure in brackets, its title
- * and its standfirst. One screen.
+ * and its standfirst. One screen. Turned round (`mirror`), the plate is off
+ * the left edge and the name up the right margin.
  */
-function Single({ ctx, item, folio, label, right, n }: { ctx: Ctx; item: Item; folio: string; label: string; right: string; n: number }) {
+function Single({ ctx, item, folio, label, right, n, mirror = false }: { ctx: Ctx; item: Item; folio: string; label: string; right: string; n: number; mirror?: boolean }) {
   const page = useRef<HTMLDivElement>(null);
   const box = useRef<HTMLDivElement>(null);
   const k = `f-one-${item.id}`;
@@ -621,7 +627,7 @@ function Single({ ctx, item, folio, label, right, n }: { ctx: Ctx; item: Item; f
   useStay(item, here && !ctx.away(k));
   const { judge, picture, words } = useSlide(item, box);
   return (
-    <div ref={page} className="fo-page fo-single" style={slidable} {...judge.bind}>
+    <div ref={page} className={`fo-page fo-single ${mirror ? "fo-flip" : ""}`} style={slidable} {...judge.bind}>
       <div className="hy-head">
         <Rail n={folio} label={label} right={right} />
       </div>
@@ -783,228 +789,760 @@ function Reel({ ctx, item, folio, label, right, boot }: { ctx: Ctx; item: Item; 
   );
 }
 
+/* ---------- the mosaic: video previews, one with more room ---------- */
+
+/** A tile's place on the mosaic's grid of three by three: column, row, and how many of each it spans. */
+type Rect = readonly [number, number, number, number];
+
+/**
+ * The mosaics (Marcos, 10 Dec, after a mosaic of Ryujin's: "Play with the
+ * layout of the galleries a bit more. Like this. Some ought to have more
+ * room, and smaller ... No text just the video preview"): each a big tile and
+ * smaller ones, all nine cells taken, the first the big one. The planner
+ * picks one by the issue's seed and may turn it round (lib/updatr/layout.mjs).
+ */
+const MOSAICS: Record<number, Rect[][]> = {
+  5: [
+    [[0, 0, 2, 2], [2, 0, 1, 2], [0, 2, 1, 1], [1, 2, 1, 1], [2, 2, 1, 1]],
+    [[0, 0, 2, 2], [2, 0, 1, 1], [2, 1, 1, 1], [0, 2, 1, 1], [1, 2, 2, 1]],
+    [[0, 1, 2, 2], [0, 0, 1, 1], [1, 0, 1, 1], [2, 0, 1, 1], [2, 1, 1, 2]],
+  ],
+  6: [
+    [[0, 0, 2, 2], [2, 0, 1, 1], [2, 1, 1, 1], [0, 2, 1, 1], [1, 2, 1, 1], [2, 2, 1, 1]],
+    [[0, 1, 2, 2], [0, 0, 1, 1], [1, 0, 1, 1], [2, 0, 1, 1], [2, 1, 1, 1], [2, 2, 1, 1]],
+  ],
+};
+
+/** The open tile's share of the mosaic's width (by how many columns it spans), and of its height (by rows). */
+const ROOM = { 1: 0.6, 2: 0.74, 3: 1 } as const;
+
+/** The three tracks' shares while the tile at `rect` is open: its tracks take its room, the others share the rest. */
+function roomOf(start: number, span: number) {
+  const mine = ROOM[span as 1 | 2 | 3] / span;
+  const rest = span === 3 ? 0 : (1 - ROOM[span as 1 | 2 | 3]) / (3 - span);
+  return [0, 1, 2].map((t) => (t >= start && t < start + span ? mine : rest));
+}
+
+/** A tile: the video's still, rolling in place while open (a trailer's paper does the same); a tap brings it forward, open it opens. */
+function Tile({ ctx, item, k, rect, open, here, roll, onForward }: { ctx: Ctx; item: Item; k: string; rect: Rect; open: boolean; here: boolean; roll: Roll; onForward: () => void }) {
+  const box = useRef<HTMLDivElement>(null);
+  const piece = usePiece(box);
+  const calm = useReducedMotion();
+  const away = ctx.away(k);
+  const mode = roll && !calm && !PREVIEW && item.video ? (away ? "prime" : roll) : null;
+  const clock = useRef({ played: 0, duration: 0 });
+  useStay(item, open && here && !away, (s) => Math.max(clock.current.duration > 0 ? clock.current.played / clock.current.duration : 0, s / 30));
+  const [c, r, cs, rs] = rect;
+  return (
+    <motion.div
+      ref={box}
+      data-piece=""
+      className="fo-tile"
+      style={{ ...piece, gridColumn: `${c + 1} / span ${cs}`, gridRow: `${r + 1} / span ${rs}` }}
+    >
+      <div className="fo-plate absolute inset-0">
+        <Pic ctx={ctx} item={item} k={k} still />
+        {mode && item.video ? <PaperPlayer key={item.video.id} video={item.video} play={mode === "play"} clock={clock} /> : null}
+      </div>
+      {item.video ? <PlayKey ctx={ctx} item={item} k={k} shown={open} className="fo-plate-key" /> : null}
+      {open ? null : <button type="button" aria-expanded={false} aria-label={`Bring forward: ${item.title}`} onClick={onForward} className="absolute inset-0 z-[2]" />}
+    </motion.div>
+  );
+}
+
+/**
+ * Video previews and nothing else on the page but its rail: one tile with
+ * more room, the others smaller around it. A tap on another gives it the
+ * room: the grid's own tracks move over on the papers' spring, so every tile
+ * is the same element taking a new shape (the plates' sheet does the same);
+ * the open one rolls in place, and a tap on it opens it playing.
+ */
+function Mosaic({ ctx, items, folio, label, right, shape, mirror, boot }: { ctx: Ctx; items: Item[]; folio: string; label: string; right: string; shape: number; mirror: boolean; boot: boolean }) {
+  const { page, root, here, open, setOpen } = useOpen();
+  const { rollOf, choose } = useRolls(items, page, root, here, boot);
+  const calm = useReducedMotion();
+  const set = MOSAICS[items.length] ?? MOSAICS[6];
+  const rects = set[shape % set.length].slice(0, items.length).map(([c, r, cs, rs]) => [mirror ? 3 - c - cs : c, r, cs, rs] as Rect);
+  const at = (i: number) => ({ cols: roomOf(rects[i][0], rects[i][2]), rows: roomOf(rects[i][1], rects[i][3]) });
+  const start = at(0);
+  const c0 = useMotionValue(start.cols[0]);
+  const c1 = useMotionValue(start.cols[1]);
+  const c2 = useMotionValue(start.cols[2]);
+  const r0 = useMotionValue(start.rows[0]);
+  const r1 = useMotionValue(start.rows[1]);
+  const r2 = useMotionValue(start.rows[2]);
+  const cols = useMotionTemplate`minmax(0, ${c0}fr) minmax(0, ${c1}fr) minmax(0, ${c2}fr)`;
+  const rows = useMotionTemplate`minmax(0, ${r0}fr) minmax(0, ${r1}fr) minmax(0, ${r2}fr)`;
+  const select = (i: number, pace: Pace) => {
+    setOpen(i);
+    const to = at(i);
+    const pairs = [
+      [c0, to.cols[0]],
+      [c1, to.cols[1]],
+      [c2, to.cols[2]],
+      [r0, to.rows[0]],
+      [r1, to.rows[1]],
+      [r2, to.rows[2]],
+    ] as const;
+    for (const [v, x] of pairs) {
+      if (calm || pace === "now") v.jump(x);
+      else animate(v, x, paceOf(pace));
+    }
+  };
+  useUpr(items.length, open, (i, now) => select(i, now ? "now" : "upr"));
+  return (
+    <div ref={page} className="fo-page fo-mosaic">
+      <div className="hy-head">
+        <Rail n={folio} label={label} right={right} />
+      </div>
+      <motion.div className="fo-mosaic-grid" style={{ gridTemplateColumns: cols, gridTemplateRows: rows }}>
+        {items.map((item, i) => (
+          <Tile
+            key={item.id}
+            ctx={ctx}
+            item={item}
+            k={`f-tile-${item.id}`}
+            rect={rects[i]}
+            open={i === open}
+            here={here}
+            roll={rollOf(i)}
+            onForward={() => {
+              haptic.select();
+              select(i, "tap");
+              choose(i);
+              recordForward(item);
+            }}
+          />
+        ))}
+      </motion.div>
+    </div>
+  );
+}
+
+/* ---------- a column in capitals beside a tall picture ---------- */
+
+/**
+ * One piece as a column of capitals, justified, beside a tall picture off the
+ * page's edge (after a page of a fashion book): what it is, its title, a
+ * rule, and its words in small capitals as far as the column goes, cut there
+ * and fading; the rest is in its post. Turned round, the picture is on the
+ * right.
+ */
+function Caps({ ctx, item, folio, label, right, mirror }: { ctx: Ctx; item: Item; folio: string; label: string; right: string; mirror: boolean }) {
+  const page = useRef<HTMLDivElement>(null);
+  const box = useRef<HTMLDivElement>(null);
+  const fill = useRef<HTMLDivElement>(null);
+  const clipped = useClipped(fill);
+  const k = `f-caps-${item.id}`;
+  const here = useHere(page);
+  useStay(item, here && !ctx.away(k));
+  const { judge, picture, words } = useSlide(item, box);
+  const text = textOf(item)
+    .filter((p) => !isCredit(p))
+    .map((p) => blockOf(p).text);
+  return (
+    <div ref={page} lang="en" className={`fo-page fo-caps ${mirror ? "fo-flip" : ""}`} style={slidable} {...judge.bind}>
+      <div className="hy-head">
+        <Rail n={folio} label={label} right={right} />
+      </div>
+      <Piece className="fo-caps-plate">
+        <SlidePlate ctx={ctx} item={item} k={k} judge={judge} picture={picture} box={box} />
+      </Piece>
+      <div className="fo-caps-col">
+        <Piece>
+          <Kick what={item.source ?? whatOf(ctx, item)} when={whenOf(item)} wrap out={judge.out} className="text-ink-soft" />
+        </Piece>
+        <Piece className="mt-3">
+          <Opens ctx={ctx} item={item} k={k}>
+            <h2 className={`fo-title fo-t5 ${CLAMP[5]}`}>
+              <FlapWords text={item.title} out={judge.out} />
+            </h2>
+          </Opens>
+        </Piece>
+        <Piece draw className="fo-caps-rule" />
+        <motion.div ref={fill} {...tapOpen(ctx, item, k, judge)} className={`fo-fill fo-tap ${clipped ? "fo-clipped" : ""}`} style={{ opacity: words }}>
+          {text.map((p, i) => (
+            <Piece key={i}>
+              <p className="fo-capstext">{p}</p>
+            </Piece>
+          ))}
+        </motion.div>
+      </div>
+    </div>
+  );
+}
+
+/* ---------- a name cut into its syllables ---------- */
+
+/** Two letters read as one sound: never cut between them. */
+const DIGRAPH = /^(TH|CH|SH|PH|GH|CK|QU|WH)/;
+const VOWEL = /[AEIOUYÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛ]/;
+
+/** Where a word can be cut: before a consonant that opens a syllable (MA·RA·THON, FIGH·TER, BATTLE·FIELD). */
+function cutsOf(word: string) {
+  const units: string[] = [];
+  for (let i = 0; i < word.length; ) {
+    const two = DIGRAPH.exec(word.slice(i));
+    const u = two ? two[0] : word[i];
+    units.push(u);
+    i += u.length;
+  }
+  const v = units.map((u) => VOWEL.test(u[0]) && u !== "QU");
+  const at: number[] = [];
+  let pos = 0;
+  for (let i = 0; i < units.length; i++) {
+    if (i >= 1 && i < units.length - 1) {
+      // A vowel, then a consonant before a vowel: the consonant opens the next one.
+      if (v[i - 1] && !v[i] && v[i + 1]) at.push(pos);
+      // Two consonants between vowels: cut between them.
+      if (i >= 2 && v[i - 2] && !v[i - 1] && !v[i] && v[i + 1]) at.push(pos);
+    }
+    pos += units[i].length;
+  }
+  return [...new Set(at)].filter((p) => p >= 2 && p <= word.length - 2);
+}
+
+/** A word in `parts` pieces, each cut nearest its even share. */
+function cutWord(word: string, parts: number) {
+  const at = cutsOf(word);
+  const out: string[] = [];
+  let from = 0;
+  for (let k = 1; k < parts; k++) {
+    const ideal = (word.length * k) / parts;
+    const fits = at.filter((p) => p > from + 1);
+    if (!fits.length) break;
+    const p = fits.reduce((a, b) => (Math.abs(b - ideal) < Math.abs(a - ideal) || (Math.abs(b - ideal) === Math.abs(a - ideal) && b > a) ? b : a));
+    out.push(word.slice(from, p));
+    from = p;
+  }
+  out.push(word.slice(from));
+  return out;
+}
+
+/**
+ * A name as lines for the name page (after a grid of posters that cut their
+ * words into syllables): a word to a line, a long one cut in two or three,
+ * a number kept with the word before it; three lines at most.
+ */
+function linesOf(name: string) {
+  const words = name.toUpperCase().split(/\s+/).filter(Boolean);
+  const lines: string[] = [];
+  for (const w of words) {
+    if (lines.length && (/^\d+$/.test(w) || w.length <= 2)) lines[lines.length - 1] += ` ${w}`;
+    else lines.push(w);
+  }
+  for (let guard = 0; guard < 3 && lines.length < 3; guard++) {
+    const longest = lines.reduce((a, b, i) => (b.replace(/ .*/, "").length > lines[a].replace(/ .*/, "").length ? i : a), 0);
+    const [head, ...tail] = lines[longest].split(" ");
+    if (head.length < 7) break;
+    const parts = head.length >= 12 && lines.length === 1 ? 3 : 2;
+    const cut = cutWord(head, parts);
+    if (cut.length < 2) break;
+    cut[cut.length - 1] = [cut[cut.length - 1], ...tail].join(" ");
+    lines.splice(longest, 1, ...cut);
+  }
+  return lines.slice(0, 3);
+}
+
+/** A game's name, as its own title starts with it: the longest of its tags that opens the title (Gran Turismo 7, Helldivers 2, Tiny Bookshop). */
+const flat = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
+function nameOf(item: Item) {
+  const words = item.title.split(/\s+/);
+  let best = "";
+  for (const tag of item.tags ?? []) {
+    const t = flat(tag);
+    if (t.length < 4) continue;
+    for (let n = 1; n <= Math.min(4, words.length); n++) {
+      const lead = words.slice(0, n).join(" ").replace(/[:,'’].*$/, "");
+      if (flat(lead) === t && lead.length > best.length) best = lead;
+    }
+  }
+  const letters = best.replace(/[^A-Za-z]/g, "").length;
+  return letters >= 4 && letters <= 16 && best.split(/\s+/).length <= 3 ? best : undefined;
+}
+
+/**
+ * Lines that each run the width of their box, the shorter ones set larger,
+ * never more than twice the size of the smallest and all of them never
+ * taller than the box: measured at 100px, again once the face is in.
+ */
+function Fitted({ lines, className = "" }: { lines: string[]; className?: string }) {
+  const box = useRef<HTMLDivElement>(null);
+  const spans = useRef<(HTMLSpanElement | null)[]>([]);
+  useLayoutEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    let live = true;
+    const fit = () => {
+      if (!live) return;
+      const wide = el.clientWidth;
+      const tall = el.clientHeight;
+      const ws = spans.current.map((s) => {
+        if (!s) return 0;
+        s.style.fontSize = "100px";
+        return s.offsetWidth;
+      });
+      if (!wide || !tall || ws.some((w) => !w)) return;
+      let sizes = ws.map((w) => (wide * 100) / w);
+      const least = Math.min(...sizes);
+      sizes = sizes.map((s) => Math.min(s, least * 2));
+      const sum = sizes.reduce((a, b) => a + b, 0) * 0.84;
+      const k = sum > tall ? tall / sum : 1;
+      spans.current.forEach((s, i) => {
+        if (s) s.style.fontSize = `${Math.floor(sizes[i] * k * 10) / 10}px`;
+      });
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(el);
+    document.fonts?.ready.then(fit);
+    return () => {
+      live = false;
+      ro.disconnect();
+    };
+  }, [lines]);
+  return (
+    <div ref={box} className={`fo-fitted ${className}`}>
+      {lines.map((l, i) => (
+        <Piece key={i}>
+          <span
+            ref={(el) => {
+              spans.current[i] = el;
+            }}
+            className="fo-fitted-line"
+          >
+            {l}
+          </span>
+        </Piece>
+      ))}
+    </div>
+  );
+}
+
+/**
+ * The name page: a game's name cut into its syllables and set as large as
+ * the page takes, line by line, the width of the page; under it its picture,
+ * and beside the picture its place in the run as a large figure, what it is
+ * and its title. Turned round, the picture is on the left.
+ */
+function Split({ ctx, item, folio, label, right, n, mirror }: { ctx: Ctx; item: Item; folio: string; label: string; right: string; n: number; mirror: boolean }) {
+  const page = useRef<HTMLDivElement>(null);
+  const box = useRef<HTMLDivElement>(null);
+  const k = `f-split-${item.id}`;
+  const here = useHere(page);
+  useStay(item, here && !ctx.away(k));
+  const { judge, picture, words } = useSlide(item, box);
+  const name = nameOf(item) ?? whatOf(ctx, item);
+  return (
+    <div ref={page} className={`fo-page fo-name ${mirror ? "fo-flip" : ""}`} style={slidable} {...judge.bind}>
+      <div className="hy-head">
+        <Rail n={folio} label={label} right={right} />
+      </div>
+      <motion.div className="fo-name-word" style={{ opacity: words }}>
+        <Fitted lines={linesOf(name)} />
+      </motion.div>
+      <div className="fo-name-low">
+        <div className="fo-name-words">
+          <Piece>
+            <motion.span className="fo-numeral fo-numeral-l" style={{ opacity: words }}>
+              {String(n).padStart(3, "0")}
+            </motion.span>
+          </Piece>
+          <Piece className="mt-auto">
+            <Kick what={whatOf(ctx, item)} when={whenOf(item)} wrap out={judge.out} className="text-ink-soft" />
+          </Piece>
+          <Piece className="mt-2">
+            <Opens ctx={ctx} item={item} k={k}>
+              <h2 className={`fo-title fo-t5 ${CLAMP[4]}`}>
+                <FlapWords text={item.title} out={judge.out} />
+              </h2>
+            </Opens>
+          </Piece>
+        </div>
+        <Piece className="fo-name-plate">
+          <SlidePlate ctx={ctx} item={item} k={k} judge={judge} picture={picture} box={box} />
+        </Piece>
+      </div>
+    </div>
+  );
+}
+
+/* ---------- bands ---------- */
+
+/** A band: a picture across the page and its line under it; it takes the slide on its own, as a row does. */
+function Band({ ctx, item, n, grow }: { ctx: Ctx; item: Item; n: number; grow: number }) {
+  const band = useRef<HTMLDivElement>(null);
+  const k = `f-band-${item.id}`;
+  const judge = useJudge(item, band);
+  const words = useGroundOut(judge.out);
+  const x = useTransform(judge.out, (v) => -40 * v);
+  const opacity = useTransform(judge.out, (v) => 1 - Math.min(1, Math.max(0, (v - 0.04) / 0.76)));
+  return (
+    <div ref={band} className="fo-band" style={{ ...slidable, flexGrow: grow }} {...judge.bind}>
+      <Piece className="fo-band-plate">
+        <JudgeKeys judge={judge} />
+        <motion.div className="fo-plate absolute inset-0" style={{ x, opacity }}>
+          <Pic ctx={ctx} item={item} k={k} />
+          <Disliked on={judge.verdict === "dislike"} />
+          {item.video ? <PlayKey ctx={ctx} item={item} k={k} className="fo-plate-key" /> : null}
+        </motion.div>
+      </Piece>
+      <Piece className="fo-band-line">
+        <Opens ctx={ctx} item={item} k={k} className="fo-band-words">
+          <motion.span className="fo-band-no" style={{ opacity: words }}>
+            {pad(n)}
+          </motion.span>
+          <span className="fo-band-title">
+            <FlapWords text={item.title} out={judge.out} />
+          </span>
+        </Opens>
+      </Piece>
+    </div>
+  );
+}
+
+/** The bands' heights, by the page's seed: never two of one height in a row. */
+const BANDS = [
+  [5, 3, 4],
+  [3, 5, 4],
+  [4, 3, 5],
+] as const;
+
+/**
+ * Bands (after a story's stacked frames): three pictures across the page,
+ * one over the other, each its own height, each with its number and its
+ * title on one line under it.
+ */
+function Bands({ ctx, items, folio, label, right, numbers, shape }: { ctx: Ctx; items: Item[]; folio: string; label: string; right: string; numbers: number[]; shape: number }) {
+  const grows = BANDS[shape % BANDS.length];
+  return (
+    <div className="fo-page fo-bands">
+      <div className="hy-head">
+        <Rail n={folio} label={label} right={right} />
+      </div>
+      <div className="fo-band-stack">
+        {items.map((item, i) => (
+          <Band key={item.id} ctx={ctx} item={item} n={numbers[i]} grow={grows[i % grows.length]} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ---------- two columns, offset ---------- */
+
+/** A picture in an offset column, with what it is and its title under it. */
+function Cell({ ctx, item, grow }: { ctx: Ctx; item: Item; grow: number }) {
+  const cell = useRef<HTMLDivElement>(null);
+  const k = `f-cell-${item.id}`;
+  const judge = useJudge(item, cell);
+  const x = useTransform(judge.out, (v) => -40 * v);
+  const opacity = useTransform(judge.out, (v) => 1 - Math.min(1, Math.max(0, (v - 0.04) / 0.76)));
+  return (
+    <div ref={cell} className="fo-cell" style={{ ...slidable, flexGrow: grow }} {...judge.bind}>
+      <Piece className="fo-cell-plate">
+        <JudgeKeys judge={judge} />
+        <motion.div className="fo-plate absolute inset-0" style={{ x, opacity }}>
+          <Pic ctx={ctx} item={item} k={k} />
+          <Disliked on={judge.verdict === "dislike"} />
+        </motion.div>
+      </Piece>
+      <Piece className="fo-cell-words">
+        <Opens ctx={ctx} item={item} k={k}>
+          <span className="hy-kick block truncate text-ink-soft">
+            <FlapWords text={item.source ?? whatOf(ctx, item)} out={judge.out} />
+          </span>
+          <span className={`fo-cell-title ${CLAMP[2]}`}>
+            <FlapWords text={item.title} out={judge.out} />
+          </span>
+        </Opens>
+      </Piece>
+    </div>
+  );
+}
+
+/** The month a run of pieces is from, short, for the word in brackets. */
+const monthOf = (items: Item[]) => {
+  const d = items.map((i) => i.date).find(Boolean);
+  return d ? new Date(`${d}T12:00:00Z`).toLocaleString("en", { month: "short", timeZone: "UTC" }) : "";
+};
+
+/**
+ * Two columns, offset (after a fashion spread's): a big word and the month
+ * in brackets over them, the pictures in two columns, one column starting
+ * lower, each picture its own height, its source and its title under it.
+ * Turned round, the lower column is on the right.
+ */
+function Masonry({ ctx, items, folio, label, right, mirror }: { ctx: Ctx; items: Item[]; folio: string; label: string; right: string; mirror: boolean }) {
+  // The upper column takes the first and the third; the lower, the second and the fourth.
+  const upper = items.filter((_, i) => i % 2 === 0);
+  const lower = items.filter((_, i) => i % 2 === 1);
+  const grows = [5, 4, 3, 5];
+  const month = monthOf(items);
+  const col = (list: Item[], offset: boolean) => (
+    <div className={`fo-masonry-col ${offset ? "fo-masonry-low" : ""}`}>
+      {list.map((item) => (
+        <Cell key={item.id} ctx={ctx} item={item} grow={grows[items.indexOf(item)]} />
+      ))}
+    </div>
+  );
+  return (
+    <div className={`fo-page fo-masonry ${mirror ? "fo-flip" : ""}`}>
+      <div className="hy-head">
+        <Rail n={folio} label={label} right={right} />
+      </div>
+      <Piece className="fo-masonry-word">
+        <span className="fo-title fo-t8">
+          {label}
+          {month ? <em className="fo-masonry-month"> ({month})</em> : null}
+        </span>
+      </Piece>
+      <div className="fo-masonry-cols">
+        {mirror ? col(upper, false) : col(lower, true)}
+        {mirror ? col(lower, true) : col(upper, false)}
+      </div>
+    </div>
+  );
+}
+
+/* ---------- a title page ---------- */
+
+/**
+ * A long piece's title page (after a novel's): on the paper, centred, whose
+ * it is in spaced capitals, its title large, its picture small under it as
+ * a vignette, a short rule, its standfirst, and at the foot how long it
+ * reads. All of it follows on the page under it.
+ */
+function TitlePage({ ctx, item, folio, label, right }: { ctx: Ctx; item: Item; folio: string; label: string; right: string }) {
+  const page = useRef<HTMLDivElement>(null);
+  const box = useRef<HTMLDivElement>(null);
+  const k = `f-title-${item.id}`;
+  const here = useHere(page);
+  useStay(item, here && !ctx.away(k));
+  const { judge, picture, words } = useSlide(item, box);
+  const roundup = isRoundup(item.body);
+  return (
+    <div ref={page} className="fo-page fo-titlepage" style={slidable} {...judge.bind}>
+      <div className="hy-head">
+        <Rail n={folio} label={label} right={right} />
+      </div>
+      <div className="fo-titlepage-body">
+        <Piece>
+          <motion.span className="fo-titlepage-by" style={{ opacity: words }}>
+            {item.source ?? whatOf(ctx, item)}
+          </motion.span>
+        </Piece>
+        <Piece className="mt-6">
+          <Opens ctx={ctx} item={item} k={k}>
+            <h2 className={`fo-title fo-t8 fo-titlepage-title ${CLAMP[5]}`}>
+              <FlapWords text={item.title} out={judge.out} />
+            </h2>
+          </Opens>
+        </Piece>
+        {item.image ? (
+          <Piece className="fo-titlepage-plate">
+            <SlidePlate ctx={ctx} item={item} k={k} judge={judge} picture={picture} box={box} keyed={false} />
+          </Piece>
+        ) : null}
+        <Piece draw className="fo-titlepage-rule" />
+        {item.dek ? (
+          <Piece>
+            <motion.p {...tapOpen(ctx, item, k, judge)} className={`fo-dek fo-dek-s fo-tap text-center ${CLAMP[3]}`} style={{ opacity: words }}>
+              {item.dek}
+            </motion.p>
+          </Piece>
+        ) : null}
+      </div>
+      <Piece className="fo-titlepage-foot">
+        <motion.span style={{ opacity: words }}>
+          {roundup ? `${spell(item.body.filter((p) => p.startsWith("## ")).length)} pieces` : `A ${minutesOf(item)} minute read`} · Nº {ctx.issueNo}
+        </motion.span>
+      </Piece>
+    </div>
+  );
+}
+
 /* ---------- the pages ---------- */
 
-const pager = (i: number, of: number) => `${pad(i)} / ${pad(of)}`;
-
-/** A whole piece: a section of its own when it is long (a spread, then all of it), else one page in one of two layouts. */
-function wholePiece(ctx: Ctx, item: Item, id: string, label: string, right: string, turn: number, entry?: Spec["entry"]): Spec[] {
-  if (sectionOf(item))
-    return [
-      { id, name: label, tab: "issue", entry, render: (folio) => <Spread ctx={ctx} item={item} folio={folio} label={label} right={right} /> },
-      { id: `${id}-read`, name: label, tab: "issue", screens: 2, render: (folio) => <Reading ctx={ctx} item={item} folio={folio} label={label} right={right} /> },
-    ];
-  const layout = turn % 2 ? "bleed" : "column";
-  return [{ id, name: label, tab: "issue", screens: screensOf(item) === 2 ? 2 : undefined, entry, render: (folio) => <Article ctx={ctx} item={item} folio={folio} label={label} right={right} layout={layout} /> }];
+/** Where a page's pieces sit in their run: one place, a run of places, or a few. */
+function placesOf(nums: number[], of: number) {
+  const s = [...nums].sort((a, b) => a - b);
+  const run = s.every((n, i) => !i || n === s[i - 1] + 1);
+  const at = s.length === 1 ? pad(s[0]) : run || s.length > 3 ? `${pad(s[0])}–${pad(s[s.length - 1])}` : s.map(pad).join(" · ");
+  return `${at} / ${pad(of)}`;
 }
 
+/** Words a part's name never ends on. */
+const LOOSE = new Set(["a", "an", "and", "the", "of", "to", "in", "on", "for", "with", "at", "by", "from", "is", "its"]);
+
 /**
- * Featured's pieces as pages, in turns of three: a whole piece (the one in
- * the turn with the most to say; a section of its own when it is long), a
- * single plate, and a compact page of three. A last one or two join the
- * last list.
+ * A part's name in the contents: its lead's, short (Street Fighter 6, Gran
+ * Turismo 7, The Simpsons): a game's name when its title opens with one,
+ * else its title up to a dash or a colon, as many words as fit in twenty
+ * letters.
  */
-function featuredPages(ctx: Ctx): Spec[] {
-  const featured = ctx.issue.featured;
-  if (!featured.length) return [];
-  const of = featured.length;
-  const place = new Map(featured.map((item, i) => [item.id, i + 1]));
-  const left = [...featured];
-  const pages: Spec[] = [];
-  const mags = [...new Set(featured.map((i) => i.source).filter(Boolean))] as string[];
-  // No opener: the section starts on its first piece (Marcos, 10 Dec, of its contents page: "Remove the featured. It does nothing for me").
-  const entry = { label: "Featured", title: `${spell(mags.length)} magazines` };
-  let turn = 0;
-  while (left.length) {
-    // The whole piece: of the next three, the one with the most to say.
-    const pick = left.slice(0, 3).reduce((a, b) => (wordsOf(b) > wordsOf(a) ? b : a));
-    left.splice(left.indexOf(pick), 1);
-    pages.push(...wholePiece(ctx, pick, `featured-${pick.id}`, "Featured", pager(place.get(pick.id)!, of), turn, pages.length ? undefined : entry));
-    if (!left.length) break;
-    // The single and the list leave the long pieces for the turns ahead: each of those is a section of its own.
-    const short = left.filter((i) => !sectionOf(i));
-    const one = short.find((i) => i.image) ?? short[0];
-    if (one) {
-      left.splice(left.indexOf(one), 1);
-      pages.push({
-        id: `featured-${one.id}`,
-        name: "Featured",
-        tab: "issue",
-        render: (folio) => <Single ctx={ctx} item={one} folio={folio} label="Featured" right={pager(place.get(one.id)!, of)} n={place.get(one.id)!} />,
-      });
-    }
-    const rest = left.filter((i) => !sectionOf(i));
-    // One left over stands on its own page; a list is at least two.
-    if (rest.length === 1) {
-      const last = rest[0];
-      left.splice(left.indexOf(last), 1);
-      pages.push({
-        id: `featured-${last.id}`,
-        name: "Featured",
-        tab: "issue",
-        render: (folio) => <Single ctx={ctx} item={last} folio={folio} label="Featured" right={pager(place.get(last.id)!, of)} n={place.get(last.id)!} />,
-      });
-    } else if (rest.length) {
-      const many = rest.slice(0, rest.length <= 5 && rest.length > 3 && left.length === rest.length ? rest.length : 3);
-      for (const m of many) left.splice(left.indexOf(m), 1);
-      // A list counts by its pieces' places.
-      const ordered = [...many].sort((a, b) => place.get(a.id)! - place.get(b.id)!);
-      const numbers = ordered.map((i) => place.get(i.id)!);
-      pages.push({
-        id: `featured-list-${turn}`,
-        name: "Featured",
-        tab: "issue",
-        render: (folio) => <List ctx={ctx} items={ordered} folio={folio} label="Featured" right={`${numbers.every((n, i) => !i || n === numbers[i - 1] + 1) ? `${pad(numbers[0])}–${pad(numbers[numbers.length - 1])}` : numbers.map((n) => pad(n)).join(" · ")} / ${pad(of)}`} numbers={numbers} />,
-      });
-    }
-    turn++;
+function shortOf(item: Item) {
+  const name = nameOf(item);
+  if (name) return name;
+  const words = item.title.split(/\s[–—-]\s|:\s/)[0].split(/\s+/);
+  const out: string[] = [];
+  for (const w of words) {
+    if ([...out, w].join(" ").length > 20) break;
+    out.push(w);
   }
-  return pages;
+  // Cut short, it ends on a name, not on a small word (The Simpsons, not The Simpsons vs.).
+  const cut = out.length < words.length;
+  const loose = (w: string) => LOOSE.has(w.toLowerCase()) || (cut && (/^[a-z]/.test(w) || /\.$/.test(w)));
+  while (out.length > (cut ? 2 : 1) && loose(out[out.length - 1])) out.pop();
+  return out.join(" ") || words[0];
 }
 
-/** The playlists as hyperion cuts them: up to five, shared evenly. */
-function chunk5(list: Item[]) {
-  if (!list.length) return [];
-  const n = Math.ceil(list.length / Math.ceil(list.length / 5));
-  const out: Item[][] = [];
-  for (let i = 0; i < list.length; i += n) out.push(list.slice(i, i + n));
-  return out;
-}
+/** Each pool's name on its rail. */
+const LABEL: Record<string, string> = {
+  video: "Trailers",
+  screen: "Film & TV",
+  short: "Shorts",
+  story: "Latest",
+  mag: "Featured",
+  look: "Wardrobe",
+  shoot: "Photoshoots",
+};
+
+/** What its slot starts with, for a pool on a sheet (its pictures' keys). */
+const SLOT: Record<string, string> = { story: "h-week", mag: "h-featured", look: "h-wardrobe", shoot: "h-shoots", short: "h-short" };
 
 /**
- * The week, as a magazine runs it (Marcos, 10 Dec: "Too many galleries at
- * once ... one page could have a just one Trailer and a summary, the more
- * trailers. Then gallery, then an article"). Turns of:
- * - a trailer on its own with what it is about, then the rest of its playlist;
- * - a gallery of the week's stories;
- * - one story in full (or, when those run out, one on its own);
- * - a page of Shorts;
- * - and, where a gallery would follow a gallery, a compact page of three
- *   between them ("In brief").
- * Two galleries never meet: a page of Shorts counts as one.
+ * The run after the front pages, as s2 lays it (lib/updatr/layout.mjs): the
+ * issue dealt as cards, a pool for each kind, and a page a time, each the
+ * layout its stories fit and the pages around it leave room for (Marcos, 10
+ * Dec: "most deliberate, some random"). The kinds take turns, so the run is
+ * parts that mix them (Marcos, 10 Dec: "main feed actually display dotted
+ * sections that don't have that much in common so we mix the layout"): each
+ * part's first page is its line in the contents, a bead on the circle menu's
+ * line.
  */
-type Turn =
-  | { k: "reel"; list: Item[]; n: number }
-  | { k: "gallery"; items: Item[] }
-  | { k: "story"; item: Item }
-  | { k: "single"; item: Item }
-  | { k: "shorts"; spec: Spec }
-  | { k: "list"; items: Item[] };
-
-function weekPages(ctx: Ctx, shorts: Spec[]): Spec[] {
+function braid(ctx: Ctx, briefs?: Spec): Spec[] {
   const { issue } = ctx;
-  const week = issue.week;
-  const lists = chunk5(issue.reels);
-  // The stories with the most to say are told in full, one a turn; the rest fill the other pages.
-  const turns = Math.max(lists.length, shorts.length, 1);
-  const rich = [...week]
-    .filter((i) => i.image && i.body.length >= 2 && wordsOf(i) >= 320)
-    .sort((a, b) => wordsOf(b) - wordsOf(a))
-    .slice(0, Math.max(turns, Math.floor(week.length / 6)));
-  const told = new Set(rich.map((i) => i.id));
-  const stories = week.filter((i) => told.has(i.id));
-  const queue = week.filter((i) => !told.has(i.id));
-  const plan: Turn[] = [];
-  let s = 0;
-  let sh = 0;
-  let g = 0;
-  for (let t = 0; queue.length || s < stories.length || t < lists.length || sh < shorts.length; t++) {
-    const reel = lists[t];
-    if (reel) plan.push({ k: "reel", list: reel, n: t });
-    if (queue.length >= 2) plan.push({ k: "gallery", items: queue.splice(0, g++ % 2 ? 3 : 4) });
-    if (s < stories.length) plan.push({ k: "story", item: stories[s++] });
-    else if (queue.length) plan.push({ k: "single", item: queue.shift()! });
-    if (sh < shorts.length) plan.push({ k: "shorts", spec: shorts[sh++] });
-    // Before the next turn's gallery, unless a trailer comes first.
-    if ((!lists[t + 1] || sh >= shorts.length) && queue.length >= 3) plan.push({ k: "list", items: queue.splice(0, 3) });
-    else if (!lists[t + 1] && queue.length) plan.push({ k: "single", item: queue.shift()! });
-  }
-  const count = (k: Turn["k"]) => plan.filter((p) => p.k === k).length;
-  const of = { gallery: count("gallery"), story: count("story"), list: count("list") };
-  const seen = { gallery: 0, story: 0, list: 0 };
+  const byId = new Map<string, Item>();
+  const cards = (pool: string, items: Item[]): Card[] =>
+    items.map((i) => {
+      byId.set(i.id, i);
+      const words = pool === "video" || pool === "screen" ? (i.about ?? i.body.filter((p) => !isCredit(p)).join(" ")).length : wordsOf(i);
+      return {
+        id: i.id,
+        pool,
+        image: !!(i.image || i.video),
+        video: !!i.video,
+        words,
+        name: pool === "story" ? nameOf(i) : undefined,
+        rich: !!i.image && i.body.length >= 2 && wordsOf(i) >= 320,
+        long: i.body.length >= 2 && sectionOf(i),
+        group: pool === "mag" ? i.source : i.franchise,
+      };
+    });
+  const pools: Record<string, Card[]> = {
+    video: cards("video", issue.reels),
+    screen: cards("screen", issue.screen),
+    short: cards("short", issue.shorts),
+    story: cards("story", issue.week),
+    mag: cards("mag", issue.featured),
+    look: cards("look", issue.wardrobe),
+    shoot: cards("shoot", issue.shoots),
+    brief: briefs ? [{ id: "briefs", pool: "brief" }] : [],
+  };
+  const totals = Object.fromEntries(Object.entries(pools).map(([k, v]) => [k, v.length]));
+  const placeOf = new Map(Object.values(pools).flatMap((list) => list.map((c, i) => [c.id, i + 1] as const)));
+  const laid = plan(pools, { seed: `${ctx.issueNo}:${issue.cover?.id ?? ""}` });
   const out: Spec[] = [];
-  for (const p of plan) {
-    if (p.k === "reel") {
-      const right = pager(p.n + 1, lists.length);
-      const [lead, ...rest] = p.list;
-      const t = p.n;
-      out.push({
-        id: t === 0 ? "trailers" : `trailers-${t + 1}`,
-        name: "Trailers",
-        tab: "latest",
-        entry: t === 0 ? { label: "Trailers", title: `${spell(issue.reels.length)} to watch` } : undefined,
-        render: (folio) => <Reel ctx={ctx} item={lead} folio={folio} label="Trailers" right={right} boot={t === 0} />,
-      });
-      if (rest.length)
-        out.push({
-          id: `trailers-${t + 1}-more`,
-          name: "Trailers",
-          tab: "latest",
-          render: (folio) => <TrailersPage ctx={ctx} items={rest} folio={folio} rail={right} />,
-        });
-    } else if (p.k === "gallery") {
-      const i = seen.gallery++;
-      const group = p.items;
-      out.push({
-        id: i === 0 ? "latest" : `latest-${i + 1}`,
-        name: "Latest",
-        tab: "latest",
-        entry: i === 0 ? { label: "Latest", title: `${spell(week.length)} things that moved` } : undefined,
-        render: (folio) => <PlatesPage ctx={ctx} items={group} folio={folio} label="Latest" slot="h-week" rail={pager(i + 1, of.gallery)} />,
-      });
-    } else if (p.k === "story") {
-      const i = seen.story++;
-      const item = p.item;
-      const entry = i === 0 ? { label: "Stories", title: `${spell(of.story)} told in full` } : undefined;
-      for (const spec of wholePiece(ctx, item, `story-${item.id}`, "Story", pager(i + 1, of.story), i, entry)) out.push({ ...spec, tab: "latest" });
-    } else if (p.k === "single") {
-      const item = p.item;
-      out.push({
-        id: `one-${item.id}`,
-        name: "Latest",
-        tab: "latest",
-        render: (folio) => <Single ctx={ctx} item={item} folio={folio} label="Latest" right={whatOf(ctx, item)} n={week.indexOf(item) + 1} />,
-      });
-    } else if (p.k === "shorts") {
-      out.push(p.spec);
-    } else {
-      const i = seen.list++;
-      const items = p.items;
-      const numbers = items.map((it) => week.indexOf(it) + 1);
-      out.push({
-        id: `brief-${i + 1}`,
-        name: "In brief",
-        tab: "latest",
-        entry: i === 0 ? { label: "In brief", title: `${spell(of.list * 3)} in a line` } : undefined,
-        render: (folio) => <List ctx={ctx} items={items} folio={folio} label="In brief" right={pager(i + 1, of.list)} numbers={numbers} />,
-      });
+  const seen: Record<string, number> = {};
+  let booted = false;
+  for (const p of laid) {
+    const items = p.ids.map((id) => byId.get(id)).filter((i): i is Item => !!i);
+    const lead = items[0];
+    const n = (seen[p.layout] = (seen[p.layout] ?? 0) + 1) - 1;
+    const right = placesOf(
+      p.ids.map((id) => placeOf.get(id) ?? 1),
+      totals[p.pool] ?? 1,
+    );
+    const long = p.layout === "article" || p.layout === "spread" || p.layout === "title";
+    const label = long && p.pool === "story" ? "Story" : (LABEL[p.pool] ?? "Latest");
+    const entry = p.opens ? { label: lead ? shortOf(lead) : label, title: `${roman(p.part + 1)} · ${lead?.title ?? label}` } : undefined;
+    const id = `${p.layout}-${p.ids[0]}`;
+    const video = p.layout === "reel" || p.layout === "mosaic" || p.layout === "papers" || p.layout === "shorts";
+    const boot = video && !booted;
+    if (boot) booted = true;
+    // Its layout's name on the page, for the checks (and a look's own styles).
+    const page = (render: Spec["render"], extra: Partial<Spec> = {}): Spec => ({ id, name: label, tab: "latest", entry, className: `fo-l-${p.layout}${p.mirror ? " fo-l-flip" : ""}`, render, ...extra });
+    if (p.layout === "briefs") {
+      if (briefs) out.push({ ...briefs, entry: p.opens ? { label: "Briefs", title: `${roman(p.part + 1)} · Briefs` } : undefined });
+      continue;
+    }
+    if (!lead) continue;
+    switch (p.layout) {
+      case "reel":
+        out.push(page((folio) => <Reel ctx={ctx} item={lead} folio={folio} label={label} right={right} boot={boot} />));
+        break;
+      case "mosaic":
+        out.push(page((folio) => <Mosaic ctx={ctx} items={items} folio={folio} label={label} right={right} shape={n} mirror={p.mirror} boot={boot} />));
+        break;
+      case "papers":
+        out.push(page((folio) => <TrailersPage ctx={ctx} items={items} folio={folio} label={label} rail={right} boot={boot} />));
+        break;
+      case "shorts":
+      case "rack":
+        out.push(page((folio) => <PlatesPage ctx={ctx} items={items} folio={folio} label={label} rail={right} slot={SLOT[p.pool]} columns by={p.layout === "shorts"} boot={boot} />));
+        break;
+      case "plates":
+        out.push(page((folio) => <PlatesPage ctx={ctx} items={items} folio={folio} label={label} rail={right} slot={SLOT[p.pool]} />));
+        break;
+      case "bands":
+        out.push(page((folio) => <Bands ctx={ctx} items={items} folio={folio} label={label} right={right} numbers={p.ids.map((i) => placeOf.get(i) ?? 1)} shape={n} />));
+        break;
+      case "masonry":
+        out.push(page((folio) => <Masonry ctx={ctx} items={items} folio={folio} label={label} right={right} mirror={p.mirror} />));
+        break;
+      case "single":
+        out.push(page((folio) => <Single ctx={ctx} item={lead} folio={folio} label={label} right={right} n={placeOf.get(lead.id) ?? 1} mirror={p.mirror} />));
+        break;
+      case "caps":
+        out.push(page((folio) => <Caps ctx={ctx} item={lead} folio={folio} label={label} right={right} mirror={p.mirror} />));
+        break;
+      case "split":
+        out.push(page((folio) => <Split ctx={ctx} item={lead} folio={folio} label={label} right={right} n={placeOf.get(lead.id) ?? 1} mirror={p.mirror} />));
+        break;
+      case "list":
+        out.push(page((folio) => <List ctx={ctx} items={items} folio={folio} label={label} right={right} numbers={p.ids.map((i) => placeOf.get(i) ?? 1)} />));
+        break;
+      case "article": {
+        const layout = n % 2 ? "bleed" : "column";
+        out.push(page((folio) => <Article ctx={ctx} item={lead} folio={folio} label={label} right={right} layout={layout} />, { screens: screensOf(lead) === 2 ? 2 : undefined }));
+        break;
+      }
+      case "spread":
+      case "title":
+        out.push(
+          page((folio) => (p.layout === "spread" ? <Spread ctx={ctx} item={lead} folio={folio} label={label} right={right} /> : <TitlePage ctx={ctx} item={lead} folio={folio} label={label} right={right} />)),
+          { id: `${id}-read`, name: label, tab: "latest", screens: 2, render: (folio) => <Reading ctx={ctx} item={lead} folio={folio} label={label} right={right} /> },
+        );
+        break;
     }
   }
+  // The bar's Latest key lands on the run's first page.
+  if (out.length && !out.some((s) => s.id === "latest")) out[0] = { ...out[0], id: "latest" };
   return out;
 }
+
+/** What hyperion lays that the braid lays again, its own way. */
+const BRAIDED = new Set(["Wardrobe", "Featured", "Photoshoots", "Latest", "Trailers", "Shorts", "Film & TV", "Briefs"]);
 
 export function folioPages(ctx: Ctx): Spec[] {
   const pages = hyperionPages(ctx);
-  const shorts = pages.filter((p) => p.name === "Shorts");
-  const out: Spec[] = [];
-  let featuredDone = false;
-  let weekDone = false;
+  const front: Spec[] = [];
+  let briefs: Spec | undefined;
   for (const p of pages) {
-    if (p.id === "top") {
-      out.push({ ...p, className: undefined, render: (folio) => <Cover ctx={ctx} folio={folio} /> });
-      continue;
-    }
-    if (p.name === "Featured") {
-      if (!featuredDone) out.push(...featuredPages(ctx));
-      featuredDone = true;
-      continue;
-    }
-    if (p.name === "Latest" || p.name === "Trailers" || p.name === "Shorts") {
-      if (!weekDone) out.push(...weekPages(ctx, shorts));
-      weekDone = true;
-      continue;
-    }
-    out.push(p);
+    if (p.id === "top") front.push({ ...p, className: undefined, render: (folio) => <Cover ctx={ctx} folio={folio} /> });
+    else if (p.id === "briefs") briefs = { ...p, entry: undefined };
+    else if (!BRAIDED.has(p.name)) front.push(p);
   }
-  return out;
+  return [...front, ...braid(ctx, briefs)];
 }
