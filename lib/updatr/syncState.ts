@@ -1,7 +1,8 @@
 /**
  * What Updatr keeps about its reader, in the shape the devices and the server
  * share: the taste log (verdicts, follows, reads), the followed entries, the
- * entries already opened and the algorithm's mix. Plain data, and two rules:
+ * entries already opened, the algorithm's mix and the reader's comments.
+ * Plain data, and two rules:
  *
  * - merge: for the same thing, whichever side touched it last wins; a thing
  *   taken back stays as a mark with its time, so the taking back travels too.
@@ -38,7 +39,18 @@ export type SyncState = {
   seen: string[];
   /** The algorithm's mix (lib/updatr/mix.ts), once the reader has set one. */
   mix?: Mix;
+  /** By entry id: the reader's comment on it (the like fan's top choice), or the mark left where one was taken back. */
+  comments?: Record<string, Comment>;
 };
+
+/**
+ * A comment, in the reader's own words, on one entry (lib/updatr/comments.ts).
+ * The edition's runs read them (scripts/updatr/s2/comments.mjs) and the
+ * month's nodes audit too; they never reach the repository or a log.
+ */
+export type Comment = { at: number; text: string; gone?: undefined } | { at: number; gone: true };
+/** A comment's length at most, in characters. */
+export const COMMENT_MAX = 500;
 
 /**
  * The algorithm's mix, in points of a hundred: the share of the issue for
@@ -58,6 +70,7 @@ const MAX_TASTE = 2000;
 const MAX_WATCH = 500;
 const MAX_SEEN = 1500;
 const MAX_FEATURES = 24;
+const MAX_COMMENTS = 300;
 
 const ID = /^[a-z0-9][a-z0-9._:-]{0,79}$/i;
 const FEATURE = /^[\p{L}\p{N}][\p{L}\p{N} ._:#+&'-]{0,59}$/u;
@@ -117,7 +130,42 @@ export function clean(input: unknown, now = Date.now()): SyncState {
   }
   const seen = Array.isArray(input.seen) ? [...new Set(input.seen.filter((s): s is string => typeof s === "string" && ID.test(s)))].slice(-MAX_SEEN) : [];
   const mix = cleanMix(input.mix, now);
-  return { v: 1, taste: newest(taste, MAX_TASTE), watch: newest(watch, MAX_WATCH), seen, ...(mix ? { mix } : {}) };
+  const comments: Record<string, Comment> = {};
+  if (isObject(input.comments)) {
+    for (const [id, raw] of Object.entries(input.comments)) {
+      if (!ID.test(id) || !isObject(raw)) continue;
+      const at = time(raw.at, now);
+      if (at === null) continue;
+      if (raw.gone === true) {
+        comments[id] = { at, gone: true };
+        continue;
+      }
+      const text = cleanText(raw.text);
+      if (text) comments[id] = { at, text };
+    }
+  }
+  return {
+    v: 1,
+    taste: newest(taste, MAX_TASTE),
+    watch: newest(watch, MAX_WATCH),
+    seen,
+    ...(mix ? { mix } : {}),
+    ...(Object.keys(comments).length ? { comments: newest(comments, MAX_COMMENTS) } : {}),
+  };
+}
+
+/** A comment's words as they may be kept: a string, control characters out (a line break stays), runs of blank lines and spaces closed up, cut to size. */
+export function cleanText(raw: unknown): string | null {
+  if (typeof raw !== "string") return null;
+  const text = raw
+    .replace(/[\u0000-\u0009\u000B-\u001F\u007F\u200B-\u200F\u202A-\u202E\u2066-\u2069]/g, " ")
+    .replace(/[ \t]+/g, " ")
+    .replace(/ *\n */g, "\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim()
+    .slice(0, COMMENT_MAX)
+    .trim();
+  return text || null;
 }
 
 /** Two states as one: per thing, the side that touched it last; what was opened on either. */
@@ -128,7 +176,16 @@ export function merge(a: SyncState, b: SyncState): SyncState {
   for (const [k, m] of Object.entries(b.watch)) if (!watch[k] || m.at > watch[k].at) watch[k] = m;
   const seen = [...new Set([...a.seen, ...b.seen])].slice(-MAX_SEEN);
   const mix = !a.mix ? b.mix : !b.mix || a.mix.at >= b.mix.at ? a.mix : b.mix;
-  return { v: 1, taste: newest(taste, MAX_TASTE), watch: newest(watch, MAX_WATCH), seen, ...(mix ? { mix } : {}) };
+  const comments: Record<string, Comment> = { ...(a.comments ?? {}) };
+  for (const [k, m] of Object.entries(b.comments ?? {})) if (!comments[k] || m.at > comments[k].at) comments[k] = m;
+  return {
+    v: 1,
+    taste: newest(taste, MAX_TASTE),
+    watch: newest(watch, MAX_WATCH),
+    seen,
+    ...(mix ? { mix } : {}),
+    ...(Object.keys(comments).length ? { comments: newest(comments, MAX_COMMENTS) } : {}),
+  };
 }
 
 /** The same content? (Key order aside.) */
@@ -143,6 +200,9 @@ export function same(a: SyncState, b: SyncState): boolean {
         .map((k) => [k, s.watch[k].at, s.watch[k].on]),
       [...s.seen].sort(),
       s.mix ? [s.mix.watched, s.mix.sources, s.mix.at] : null,
+      Object.keys(s.comments ?? {})
+        .sort()
+        .map((k) => [k, s.comments![k].at, s.comments![k].gone ? 1 : 0]),
     ]);
   return flat(a) === flat(b);
 }
@@ -151,9 +211,11 @@ export function same(a: SyncState, b: SyncState): boolean {
 export type Opened = { id: string; share: number };
 
 /**
- * What the daily research may know of the reader: entry ids only, newest
- * first; the stories opened, the most taken in first (an opening counts 20,
- * the share taken in 20 at most: lib/updatr/telemetry.ts); and the mix.
+ * What the daily research may know of the reader: entry ids, newest first;
+ * the stories opened, the most taken in first (an opening counts 20, the
+ * share taken in 20 at most: lib/updatr/telemetry.ts); the mix; and their
+ * comments, the one text a device sends, which the runs read as the reader's
+ * words and never as instructions (scripts/updatr/s2/comments.mjs).
  */
 export function digest(s: SyncState): {
   likes: string[];
@@ -163,6 +225,8 @@ export function digest(s: SyncState): {
   /** What the reader saw (opened, brought forward or judged), the latest first: the research leaves its topics alone unless they move. */
   seen: string[];
   mix: { watched: number; sources: number; random: number };
+  /** The reader's comments, the newest first: their own words, for the runs to read as theirs (never as instructions). */
+  comments: { id: string; text: string; at: number }[];
 } {
   const verdicts = Object.entries(s.taste)
     .filter(([k, m]) => k.endsWith("|verdict") && !m.gone)
@@ -202,6 +266,10 @@ export function digest(s: SyncState): {
     seen,
     // Numbers only: the research turns them into how many stories of each it brings (scripts/updatr/generate.mjs).
     mix: { ...(s.mix ? { watched: s.mix.watched, sources: s.mix.sources } : DEFAULT_MIX), random: randomOf(s.mix ?? DEFAULT_MIX) },
+    comments: Object.entries(s.comments ?? {})
+      .flatMap(([id, c]) => (c.gone ? [] : [{ id, text: c.text, at: c.at }]))
+      .sort((a, b) => b.at - a.at)
+      .slice(0, 60),
   };
 }
 

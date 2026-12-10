@@ -17,6 +17,7 @@
   <symbol id="g-frame" viewBox="0 0 16 16"><rect x="3.5" y="2" width="9" height="12"/><path d="M3.5 11l3-3 2.5 2.5 1.5-1.5 2 2"/></symbol>
   <symbol id="g-node" viewBox="0 0 16 16"><circle cx="8" cy="3.8" r="1.9"/><circle cx="3.8" cy="12.2" r="1.9"/><circle cx="12.2" cy="12.2" r="1.9"/><path d="M7.1 5.5L4.7 10.5M8.9 5.5l2.4 5M5.7 12.2h4.6"/></symbol>
   <symbol id="g-tag" viewBox="0 0 16 16"><path d="M2.5 2.5h5.5l5.5 5.5-5.5 5.5-5.5-5.5z"/><circle cx="5.6" cy="5.6" r="1"/></symbol>
+  <symbol id="g-say" viewBox="0 0 16 16"><path d="M2.5 3h11v7.5H7.5l-3 2.8v-2.8h-2z"/><path d="M5 6.7h6"/></symbol>
   <symbol id="g-coin" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M10 6.2c-.4-.8-1.2-1.2-2-1.2-1.2 0-2 .6-2 1.5 0 2 4 1 4 3 0 .9-.9 1.5-2 1.5-.9 0-1.7-.4-2.1-1.2M8 3.8v8.4"/></symbol>
 </svg>
 
@@ -30,7 +31,7 @@
   </div>
   <dl class="tb">
     <div><dt>DWG</dt><dd>S2-ENGINE</dd></div>
-    <div><dt>APP</dt><dd>UPDATR 3.2.8</dd></div>
+    <div><dt>APP</dt><dd>UPDATR 3.3.6</dd></div>
     <div><dt>REV</dt><dd><button type="button" class="ver" data-ver aria-label="Version {{VERSION}}: list of changes">v{{VERSION}}</button></dd></div>
     <div><dt>DATE</dt><dd>08-DEC-2026</dd></div>
     <div><dt>CODE</dt><dd>1 849 L + 99 L rules</dd></div>
@@ -156,9 +157,9 @@
   <div id="shoots"></div>
   <p class="fn">A shoot is told by its page, not its title: its own large photos, each counted once at its largest (Expansión, Hearst, Condé Nast, Future, WordPress each name one picture at many sizes), most of them upright. Read on GitHub's runner: ELLE and GQ México turn this drawing's sandbox away, not s2.</p>
 
-  <h3 class="sub">NODES · nodes.mjs · tag.mjs · nodeaudit.mjs</h3>
+  <h3 class="sub">NODES · nodes.mjs · tag.mjs · comments.mjs · nodeaudit.mjs</h3>
   <div id="nodes"></div>
-  <p class="fn">Hidden: no tag is shown. The graph (data/updatr/nodes.json) keeps names only, never a taste; your lifts are worked out each run from what you did and kept nowhere. Gore you skip sinks the next gory story, even one that never says the word.</p>
+  <p class="fn">Hidden: no tag is shown. The graph (data/updatr/nodes.json) keeps names only, never a taste; your lifts are worked out each run from what you did and said, and kept nowhere. Gore you skip sinks the next gory story, even one that never says the word. Your comments never reach the repository or a log: only how many.</p>
 
   <h3 class="sub">PHOTOS · photocheck.mjs · standin.mjs</h3>
   <div id="standins"></div>
@@ -169,7 +170,7 @@
 <section class="sheet">
   <h2 class="lab">SHT 04 — LEDGER <span>store.mjs · route.ts</span></h2>
   <div class="till">
-    <svg class="ring" id="ring" viewBox="0 0 170 170" role="img" aria-label="Estimated month at 61% of the cap"></svg>
+    <svg class="ring" id="ring" viewBox="0 0 170 170" role="img" aria-label="Estimated month at 62% of the cap"></svg>
     <pre class="rcpt" id="rcpt"></pre>
   </div>
 
@@ -186,6 +187,7 @@
     <div class="fcf r"><span class="g"><svg class="gl"><use href="#g-ang"/></svg></span><b>AUDIT</b><span class="m w">spent + 1.50 ≤ cap · Mon</span></div>
     <div class="fcf r"><span class="g"><svg class="gl"><use href="#g-circ"/></svg></span><b>DATES</b><span class="m w">spent + 0.15 ≤ cap · a call</span></div>
     <div class="fcf r"><span class="g"><svg class="gl"><use href="#g-tag"/></svg></span><b>TAGGER</b><span class="m w">spent + 0.05 ≤ cap · a run</span></div>
+    <div class="fcf r"><span class="g"><svg class="gl"><use href="#g-say"/></svg></span><b>COMMENTS</b><span class="m w">spent + 0.02 ≤ cap · a run with any</span></div>
     <div class="fcf r"><span class="g"><svg class="gl"><use href="#g-node"/></svg></span><b>NODES</b><span class="m w">spent + 0.50 ≤ cap · the 1st</span></div>
     <div class="fcf r"><span class="g"><svg class="gl"><use href="#g-perp"/></svg></span><b>CAP</b><span class="m w">10.00 · UPDATR_S2_CAP up to 20</span></div>
     <div class="fcf d"><b>ELSE</b><span class="m w">no key · no ledger · at cap · failed → the feeds' own lines</span></div>

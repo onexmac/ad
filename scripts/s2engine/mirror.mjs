@@ -33,6 +33,7 @@ const FILES = [
   ["engine", "shoots.mjs", "scripts/updatr/s2/shoots.mjs", "The magazines' photoshoots, told by their pages' photos", "SHT 03, PHOTOSHOOTS"],
   ["engine", "nodes.mjs", "scripts/updatr/s2/nodes.mjs", "The nodes: a story's hidden topics, the graph's growth, your lift on each", "SHT 03, NODES; E PICK"],
   ["engine", "tag.mjs", "scripts/updatr/s2/tag.mjs", "The tagger: up to 20 nodes for each new entry, in one small call a run", "F TAG, SHT 03, NODES"],
+  ["engine", "comments.mjs", "scripts/updatr/s2/comments.mjs", "The comment reader: your comments as leans on nodes, in one small call a run when there are any", "SHT 03, NODES (N7); SHT 04, gates"],
   ["engine", "nodeaudit.mjs", "scripts/updatr/s2/nodeaudit.mjs", "The month's audit of the graph, and the nodes' tuning", "F NODES, SHT 03, NODES"],
 
   ["server", "store-route.ts", "app/(updatr)/kit/updatr/s2/route.ts", "The store's door on Vercel: stories, ledger, log, on Redis", "C GATE, D STORE"],

@@ -25,6 +25,7 @@ const COVER_DROP = 0.4;
 /** The top pull's give: a 300 px asymptote, 85% of the finger at first (the bottom's is 160 and 60%). */
 const TOP_GIVE = { max: 300, gain: 0.85 };
 import { ItemLike } from "./ItemLike";
+import { CommentHost } from "./CommentBox";
 import { PressLike } from "./PressLike";
 import { Poster, demoNext, moreNext, orderNext } from "./NextUp";
 import { LAB, LEADS, TONES, firstLook, type LeadKind } from "@/lib/updatr/lab";
@@ -1742,6 +1743,9 @@ export function MagazineScreen({
             }
           />
         ) : null}
+
+        {/* The like fan's top choice opens the comment box, over the article or a brief. */}
+        <CommentHost />
 
         {showVersion ? <Changes open={log} onClose={closeLog} version={version} /> : null}
         {/* A newer version live: the screen fades into black and a key reloads (eva01's bench raises it). */}

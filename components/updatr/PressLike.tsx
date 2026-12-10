@@ -7,13 +7,15 @@ import { springs } from "@/lib/histok/springs";
 import { haptic } from "@/lib/histok/haptic";
 import type { Item } from "@/data/updatr/types";
 import { setVerdict, useTaste, verdictOf, type Verdict } from "@/lib/updatr/taste";
-import { CATCH_PX, CHOICES, Choice, Cross, OUT, pulled } from "./LikeFan";
+import { commentOf, useComments } from "@/lib/updatr/comments";
+import { CHOICES, Choice, Cross, OUT, caught, type Pick } from "./LikeFan";
+import { openComment } from "./CommentBox";
 
 const HOLD_MS = 420;
 const MOVE_CANCEL_PX = 10;
-/** The fan reaches this far to each side of its centre and this far above it: it is kept on screen. */
-const SIDE_PX = 82;
-const ABOVE_PX = 140;
+/** The fan reaches this far to each side of its centre and this far above it (the diamond's top and its tag): it is kept on screen. */
+const SIDE_PX = Math.max(...CHOICES.map((c) => Math.abs(c.dx))) + 32;
+const ABOVE_PX = Math.max(...CHOICES.map((c) => -c.dy)) + 56;
 
 type Press = { id: number; x: number; y: number; timer: number; held: boolean; el: HTMLElement };
 
@@ -22,7 +24,8 @@ type Press = { id: number; x: number; y: number; timer: number; held: boolean; e
  * the like fan pops out where the finger is (the article's fan, the same
  * choices and gravity). Slide onto a choice and let go to pick it; or let go
  * first and tap one. A tap anywhere else, the centre key or Escape folds it.
- * Picking the verdict already given takes it back, as in the article.
+ * Picking the verdict already given takes it back, as in the article; the
+ * diamond's top opens the comment box (components/updatr/CommentBox.tsx).
  */
 export function PressLike({
   item,
@@ -36,10 +39,13 @@ export function PressLike({
   children: (verdict: Verdict | null) => ReactNode;
 }) {
   useTaste();
+  useComments();
   const verdict = verdictOf(item.id);
   const [at, setAt] = useState<{ x: number; y: number } | null>(null);
   const [mode, setMode] = useState<null | "hold" | "tap">(null);
-  const [hover, setHover] = useState<Verdict | null>(null);
+  const [hover, setHover] = useState<Pick | null>(null);
+  const [picked, setPicked] = useState<Pick | null>(null);
+  const fanEl = useRef<HTMLDivElement>(null);
   const [pressed, setPressed] = useState(false);
   const press = useRef<Press | null>(null);
   const tapOk = useRef(false);
@@ -81,17 +87,19 @@ export function PressLike({
     fx.set(x - centre.current.x);
     fy.set(y - centre.current.y);
   };
-  const under = (x: number, y: number): Verdict | null => {
-    let best: { v: Verdict; d: number } | null = null;
-    for (const o of CHOICES) {
-      const p = pulled(o, x - centre.current.x, y - centre.current.y, true);
-      if (p.d < CATCH_PX && (!best || p.d < best.d)) best = { v: o.v, d: p.d };
-    }
-    return best?.v ?? null;
-  };
+  const under = (x: number, y: number): Pick | null => caught(x - centre.current.x, y - centre.current.y);
   const fresh = () => performance.now() - upAt.current > 400;
-  const choose = (v: Verdict) => {
+  const choose = (v: Pick) => {
     haptic.complete();
+    setPicked(v);
+    if (v === "comment") {
+      // The box opens out of the choice, where gravity has it now, and folds back into the centre key.
+      const from = fanEl.current?.querySelector<HTMLElement>('[data-choice="comment"]')?.getBoundingClientRect();
+      const home = fanEl.current?.getBoundingClientRect();
+      close();
+      if (from && home) openComment({ item, from, home });
+      return;
+    }
     close();
     setVerdict(item, verdict === v ? null : v);
   };
@@ -110,6 +118,7 @@ export function PressLike({
     centre.current = c;
     follow(p.x, p.y);
     setAt(c);
+    setPicked(null);
     setMode("hold");
     haptic.select();
   };
@@ -203,8 +212,8 @@ export function PressLike({
                   }}
                 />
               ) : null}
-              <div className="pointer-events-none fixed z-[65] h-12 w-12" style={{ left: at.x - 24, top: at.y - 24 }} data-own-gesture>
-                <AnimatePresence>
+              <div ref={fanEl} className="pointer-events-none fixed z-[65] h-12 w-12" style={{ left: at.x - 24, top: at.y - 24 }} data-own-gesture>
+                <AnimatePresence custom={picked}>
                   {mode ? (
                     <motion.button
                       key="hub"
@@ -231,7 +240,7 @@ export function PressLike({
                           fy={fy}
                           pulling={pulling}
                           hover={hover === o.v}
-                          chosen={verdict === o.v}
+                          chosen={o.v === "comment" ? !!commentOf(item.id) : verdict === o.v}
                           onPick={() => {
                             if (fresh()) choose(o.v);
                           }}

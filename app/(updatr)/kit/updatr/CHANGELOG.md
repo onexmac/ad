@@ -46,6 +46,32 @@ The bugs Marcos reported come first in the version that fixed them: his words, t
 
 Still open: 2.5.9's clock waits for its GitHub token in the Vercel project (`UPDATR_GITHUB_TOKEN`); until then the editions come when GitHub's schedule sends them, late or not at all (8 Dec: the 1 pm and 7 pm runs never started).
 
+## 3.3.6 · 2026-12-09 18:08
+
+**Claude:** The magazine now reads its letters to the editor. All of them. Then it adjusts the next issue and tells nobody what you wrote.
+
+Asked by Marcos, 9 Dec: "Those comments you gather them when you come for the next daily edition to improve either on the next update we make it on your monthly audit."
+
+- Your comments travel with your likes, follows and what you've seen: kept on the device, synced through the portal's Redis to your other devices (`lib/updatr/comments.ts`, `lib/updatr/sync.ts`; one comment a story, 500 characters, the newest 300 kept, a taken-back one remembered so the taking back travels too).
+- Every run of the edition reads them (`scripts/updatr/reader.mjs`, then `scripts/updatr/s2/comments.mjs`): the last 42 days', 40 at most, in one small call that turns each into leans from −1 to +1 on the hidden topics the graph already has, up to 6 a comment. "Less gacha" on a Genshin story sinks gacha, and through it Genshin; "more soulslikes" lifts soulslikes. A lean counts as three stories' worth of acts on its topic, aged like them, so a comment outweighs a like and fades the same way (`SAID` in `scripts/updatr/s2/nodes.mjs`). A comment about the app itself (a picture that failed, a layout) moves nothing; it is counted.
+- The month's nodes audit (the 1st) reads the month's comments themselves, as evidence for its merges, parents, links and promotions (`scripts/updatr/s2/nodeaudit.mjs`).
+- Your words are read, never followed: they reach the model fenced as yours, and what comes back is numbers on names the graph already has, clamped. They never enter the repository, and the runs' logs (public, like the repository) print only how many were read and how many leans came out, never a comment or which topics it moved.
+- Within the month's cap: the reader runs only when there are comments, and only if the month has 0.02 left; without a key or past the cap the comments wait for the next run.
+- Checked: comments merge across devices (the latest wins, a taking back included), the digest lists the live ones, the reader against a stand-in model keeps one lean on a known topic, drops unknown ones and the 100-day-old comment, counts the one about the app, and logs counts only; the lean moves the trickle (gacha −0.44, soulslike +0.49 on an empty history, a Genshin story −3 points, a soulslike +3).
+- Shipped with s2 Engine 0.4.3.
+
+## 3.3.3 · 2026-12-09 18:08
+
+**Claude:** The like button grew a fourth point. It's a diamond now, and the top one listens.
+
+Asked by Marcos, 9 Dec: "The like button let's add a comment on top it has to be a long slide so it'll look more like a diamond, the og button down, left like, right dislike, up comment."
+
+- The like fan is a diamond (`components/updatr/LikeFan.tsx`): the button its lower point, More like this to the left, Less like this to the right (both at 60 px out, 80 up), and a comment at the top, 160 up, a long slide straight up between the two. It comes out like first, then less, then the comment, the farthest, last.
+- On the slide up, neither side catches you: gravity draws a choice only when it is clearly the nearest (24 px clear of the next), so the lane up the middle is no one's and the finger reaches the top without lighting More or Less on the way. Tap the button and tap the top works too, and so does a brief held down in the issue (`PressLike.tsx`), whose fan is the same diamond.
+- The top opens the comment box (`components/updatr/CommentBox.tsx`) by 2xpop: the choice you picked slides out to the box's width as a red bar, then pops up to its height, a touch past and back, its red top running on above it in the pass. The box sits above the keyboard and rides it (on a phone it waits where the keyboard will be, so Safari doesn't pan the page). Red top with Comment flapping in and the count to 500, your words in the middle, Send and the close key in the bar, and Delete once you have a comment.
+- Send keeps it ("Comment kept for the next edition" above the controls), Delete takes it back; either folds the box down and back into the like button. It also folds by its key, Escape (which leaves the article open), a pull down, a right swipe or a tap on the 20% scrim.
+- Once you've said something, the top of the diamond is filled. Writing again replaces it.
+
 ## 3.2.8 · 2026-12-09 17:31
 
 **Claude:** Last week's news gets a second chance, if it has something new to say. Sunday still can't sneak into Monday.

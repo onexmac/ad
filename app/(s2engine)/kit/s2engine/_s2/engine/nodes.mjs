@@ -303,12 +303,16 @@ const HALF = 21;
 const WINDOW = 42;
 /** How many stories' worth of the parent's rate a node starts from. */
 const PRIOR = 3;
+/** A comment's full lean on a node, in stories' worth of acts on that node alone: said outright, it outweighs a like spread over a story's nodes. */
+export const SAID = 3;
 
 /**
  * What the reader favors, node by node, from what they did: `ids` (reader.mjs)
- * and the editions the run has (newest first). Never written down.
+ * and the editions the run has (newest first), and from what they said:
+ * `said`, their comments read as leans on nodes (comments.mjs). Never
+ * written down.
  */
-export function affinity({ graph, editions, ids, date, franchises = [] }) {
+export function affinity({ graph, editions, ids, date, franchises = [], said = [] }) {
   const today = Date.parse(`${date}T12:00:00-06:00`);
   const byId = new Map();
   for (const ed of editions) for (const e of [...(ed.items ?? []), ...(ed.suggestions ?? [])]) if (!byId.has(e.id) && !e.mock) byId.set(e.id, { e, day: e.added ?? e.date ?? ed.date });
@@ -352,6 +356,18 @@ export function affinity({ graph, editions, ids, date, franchises = [] }) {
     });
   }
   const base = E ? (P - N) / E : 0;
+  // What the reader said in a comment (comments.mjs): a lean on a node, from
+  // -1 (much less) to +1 (much more), counts as SAID stories' worth of acts on
+  // that node alone, aged like the story it was said on. It moves the node
+  // and, through it, its parents and links, never the reader's usual.
+  for (const s of said) {
+    if (!graph.nodes[s.node] || !Number.isFinite(s.lean) || !s.lean) continue;
+    const d = decay(s.day);
+    const v = Math.max(-1, Math.min(1, s.lean)) * SAID * d;
+    add(exp, s.node, Math.abs(v));
+    if (v > 0) add(pos, s.node, v);
+    else add(neg, s.node, -v);
+  }
   // Up: a node's evidence counts half for each of its parents, and a quarter
   // for theirs; sideways, a quarter for the nodes it runs with (the audit's links).
   const up = (m) => {
