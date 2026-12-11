@@ -71,6 +71,14 @@ export type Ctx = {
   toc: () => { label: string; title: string; anchor: string; folio: string }[];
   /** Spring the issue to a page. */
   go: (anchor: string) => void;
+  /** An entry by its id: this issue's, a kept edition's, or this device's copy of a saved or watched one. */
+  lookup: (id: string) => Item | undefined;
+  /** The editions kept (none past 16 days), newest first: each week's number, its last day, the days that brought news. */
+  kept: { year: number; week: number; date: string; days: string[] }[];
+  /** The latest issue's number. */
+  latest: number;
+  /** Open the issue of this week, as the calendar does. */
+  pickIssue: (week: number) => void;
 };
 
 /** Fills the box it is put in (the box is `relative`, with a height of its own). */

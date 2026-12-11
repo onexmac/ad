@@ -36,6 +36,7 @@ import { spinePages } from "./looks/spine";
 import { folioPages } from "./looks/folio";
 import type { NextUp } from "@/data/updatr/types";
 import { catalog, fetchLatest, LATEST_URL, newer, type Edition } from "@/lib/updatr/editions";
+import { cardOf } from "@/lib/updatr/saved";
 import { BEYOND, markSeen, nudge, pickSuggestions, useFrozenTaste, type FrozenTaste } from "@/lib/updatr/taste";
 import { storiesFor, useFrozenMix, type Parts } from "@/lib/updatr/mix";
 import { AlgorithmPanel } from "./Algorithm";
@@ -447,7 +448,7 @@ export function MagazineScreen({
 
   // An entry opened from Watching may come from an earlier week.
   const openItem = opened
-    ? (items.find((i) => i.id === opened.id) ?? everything.find((i) => i.id === opened.id) ?? posterItems.get(opened.id) ?? null)
+    ? (items.find((i) => i.id === opened.id) ?? everything.find((i) => i.id === opened.id) ?? posterItems.get(opened.id) ?? cardOf(opened.id) ?? null)
     : null;
   // Opened is seen (suggested again only after the rest), and the telemetry's
   // visit (lib/updatr/telemetry.ts): the opening is logged at once, the share
@@ -630,6 +631,11 @@ export function MagazineScreen({
     cap,
     toc: () => contents.map((c) => ({ ...c, folio: folioOf[c.anchor] })),
     go: springScrollTo,
+    // A saved entry may be from an earlier day or week, or from no edition kept any more (lib/updatr/saved.ts).
+    lookup: (id) => items.find((i) => i.id === id) ?? everything.find((i) => i.id === id) ?? cardOf(id),
+    kept: eds.map((e) => ({ year: e.year, week: e.week, date: e.date, days: e.days ?? [e.date] })),
+    latest,
+    pickIssue: (week) => setFetchTarget({ kind: "issue", week }),
   };
   const own = ed.items.length;
   const fullBleed = { position: "absolute", inset: 0, height: "100%" } as const;
@@ -1431,7 +1437,7 @@ export function MagazineScreen({
     tall: true,
     render: (folio) => (
       <div className="pb-[92px] pt-[calc(28px+var(--sat))]">
-        <Watching items={everything} byId={byId} page={folio} onOpen={(item) => opener.open(item.id, undefined, "b")} />
+        <Watching items={everything} byId={byId} page={folio} onOpen={(item) => opener.open(item.id, undefined, "b")} lookup={cardOf} />
       </div>
     ),
   });

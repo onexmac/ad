@@ -1,5 +1,5 @@
 /** The bookmark: a hairline flag, filled when the entry is followed. */
-export function Bookmark({ on, size = "1em", weight = 1.5 }: { on: boolean; size?: string; weight?: number }) {
+export function Bookmark({ on, crossed = false, size = "1em", weight = 1.5 }: { on: boolean; crossed?: boolean; size?: string; weight?: number }) {
   return (
     <svg
       viewBox="0 0 16 16"
@@ -15,6 +15,8 @@ export function Bookmark({ on, size = "1em", weight = 1.5 }: { on: boolean; size
       style={{ display: "inline-block", flexShrink: 0 }}
     >
       <path d="M4 2.25H12V14L8 10.75L4 14Z" />
+      {/* Crossed: taking it out of saved (the swipe's key on the Saved page). */}
+      {crossed ? <path d="M2.2 13.8L13.8 2.2" fill="none" /> : null}
     </svg>
   );
 }

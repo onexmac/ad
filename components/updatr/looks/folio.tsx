@@ -8,6 +8,7 @@ import type { Item } from "@/data/updatr/types";
 import { pad, spell } from "@/lib/updatr/format";
 import { PREVIEW } from "@/lib/updatr/lab";
 import { ripple } from "../ripple";
+import { SavedPage } from "../Saved";
 import { useStay } from "@/lib/updatr/telemetry";
 import { recordForward } from "@/lib/updatr/taste";
 import { plan, roman } from "@/lib/updatr/layout.mjs";
@@ -1552,7 +1553,11 @@ export function folioPages(ctx: Ctx): Spec[] {
   const front: Spec[] = [];
   let briefs: Spec | undefined;
   for (const p of pages) {
-    if (p.id === "top") front.push({ ...p, className: undefined, render: (folio) => <Cover ctx={ctx} folio={folio} /> });
+    if (p.id === "top") {
+      front.push({ ...p, className: undefined, render: (folio) => <Cover ctx={ctx} folio={folio} /> });
+      // Right after the cover, what the reader saved above the two weeks of editions (components/updatr/Saved.tsx).
+      front.push({ id: "saved", name: "Saved", tab: "issue", entry: { label: "Saved", title: "Kept for later" }, render: (folio) => <SavedPage ctx={ctx} folio={folio} /> });
+    }
     else if (p.id === "briefs") briefs = { ...p, entry: undefined };
     else if (!BRAIDED.has(p.name)) front.push(p);
   }

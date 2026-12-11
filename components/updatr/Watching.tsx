@@ -28,14 +28,17 @@ export function Watching({
   byId,
   page,
   onOpen,
+  lookup,
 }: {
   items: Item[];
   byId: Record<string, Franchise>;
   page: string;
   onOpen: (item: Item) => void;
+  /** Where an entry no edition kept still is: this device's copy (lib/updatr/saved.ts). */
+  lookup?: (id: string) => Item | undefined;
 }) {
   const watch = useWatching();
-  const followed = order(watch.ids.map((id) => items.find((i) => i.id === id)).filter(Boolean) as Item[]);
+  const followed = order(watch.ids.map((id) => items.find((i) => i.id === id) ?? lookup?.(id)).filter(Boolean) as Item[]);
   const next = followed.find((i) => i.when && daysFrom(i.when) >= 0);
 
   return (

@@ -1493,3 +1493,152 @@
     -webkit-line-clamp: 2;
   }
 }
+
+/* ---------- saved, after the cover (components/updatr/Saved.tsx) ---------- */
+
+/* The rail at the top, the list in the middle running up from the foot, the two weeks under it. */
+[data-theme="hyperion"][data-paint="folio"] .fo-saved {
+  display: flex;
+  flex-direction: column;
+}
+/* The list scrolls in its own place once it outgrows the page; it starts at its foot, the last saved there. */
+[data-theme="hyperion"][data-paint="folio"] .fo-saved-list {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column-reverse;
+  min-height: 0;
+  margin-top: calc(var(--hy-u) * 4);
+  padding: 0 var(--fo-m);
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-saved-list::-webkit-scrollbar {
+  display: none;
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-saved-item {
+  flex: none;
+  overflow: hidden;
+}
+/* A row: its picture, then what it is and its title, a hairline over it. */
+[data-theme="hyperion"][data-paint="folio"] .fo-saved-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: calc(var(--hy-u) * 19) minmax(0, 1fr);
+  gap: calc(var(--hy-u) * 4);
+  align-items: start;
+  padding: calc(var(--hy-u) * 4) 0;
+  overflow: hidden;
+  border-top: 1px solid var(--rule-soft);
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-saved-plate {
+  position: relative;
+  height: calc(var(--hy-u) * 19);
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-saved-words {
+  display: block;
+  min-width: 0;
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
+}
+/* On its way out: the key that took it out is red (folio's judge accent) while it stays. */
+[data-theme="hyperion"][data-paint="folio"] .fo-saved-gone {
+  background: var(--acc-ground);
+  color: var(--acc-ink);
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-saved-leaving .fo-saved-words,
+[data-theme="hyperion"][data-paint="folio"] .fo-saved-leaving .fo-saved-plate {
+  opacity: 0.4;
+  transition: opacity 0.3s ease;
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-saved-empty {
+  padding: calc(var(--hy-u) * 6) 0;
+  border-top: 1px solid var(--rule-soft);
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-saved-empty .hy-kick {
+  align-items: center;
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-saved-empty .hy-kick > svg {
+  margin-top: 0;
+}
+
+/* The two weeks: a rule where the list is cut, then the weeks as the calendar draws them. */
+[data-theme="hyperion"][data-paint="folio"] .fo-weeks {
+  flex: none;
+  margin: 0 var(--fo-m);
+  padding-top: calc(var(--hy-u) * 3);
+  border-top: 1px solid var(--ink);
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-weeks-head {
+  padding-bottom: calc(var(--hy-u) * 2);
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-wk {
+  display: grid;
+  grid-template-columns: calc(var(--hy-u) * 13) repeat(7, minmax(0, 1fr));
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-wk-days {
+  height: calc(var(--hy-u) * 6);
+  font-family: var(--fo-label);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  color: var(--ink-faint);
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-wk-row .fo-wk {
+  height: calc(var(--hy-u) * 12);
+  border-top: 1px solid var(--rule-soft);
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-wk-no {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--fo-label);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  color: var(--ink);
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-wk-none .fo-wk-no {
+  color: var(--ink-faint);
+}
+/* The latest issue, when another is in view. */
+[data-theme="hyperion"][data-paint="folio"] .fo-wk-new {
+  display: block;
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-wk-cell {
+  display: grid;
+  place-items: center;
+}
+/* A day: faint, in ink when it brought news, boxed when it is the issue in view, today dotted under. */
+[data-theme="hyperion"][data-paint="folio"] .fo-wk-day {
+  position: relative;
+  height: calc(var(--hy-u) * 8);
+  font-family: var(--fo-label);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-faint);
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-wk-news {
+  color: var(--ink);
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-wk-in {
+  background: var(--ink);
+  color: var(--ground);
+}
+[data-theme="hyperion"][data-paint="folio"] .fo-wk-today::after {
+  content: "";
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  width: 3px;
+  height: 3px;
+  background: var(--accent);
+  transform: translateX(-50%);
+}
