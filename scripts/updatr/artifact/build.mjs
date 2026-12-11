@@ -49,7 +49,7 @@ fs.mkdirSync(path.join(OUT, "img"), { recursive: true });
 // 1. Images: download every hotlinked image, resize to 1200px (needs ImageMagick or python3+Pillow).
 const allEditions = fs.readdirSync(path.join(ROOT, "data/updatr")).filter((f) => /^\d{4}-W\d{2}\.json$/.test(f));
 const editionFiles = LATEST ? allEditions.sort().slice(-1) : allEditions;
-// An artifact holds at most 511 files: the page, the covers' clips and stills, and the pictures. Every picture a
+// An artifact holds at most 511 files: the page, images.json, the covers' clips and stills, and the pictures. Every picture a
 // page leads with goes in (an entry's own, a poster's, a video's still); a story's other photos follow, the newest
 // week and day first, while there is room. The page leaves out a photo that isn't there (entry.tsx), so an older
 // story's gallery may come up shorter here than in the app (10 Dec: every story's photos took the count past 511).
@@ -61,7 +61,8 @@ const leads = newestFirst.flatMap((ed) => entriesOf(ed).flatMap((e) => [e.image,
 // A story the refresh rotated out (`away`) is shown no more: its photos come last.
 const photos = newestFirst.flatMap((ed) => entriesOf(ed).sort((a, b) => Number(!!a.away) - Number(!!b.away) || (b.added ?? "").localeCompare(a.added ?? "")).flatMap((e) => e.photos ?? []));
 const wanted = [...new Set([...leads, ...photos].filter(Boolean))];
-const room = MOST_FILES - 1 - coverFiles;
+// The page and images.json (11 Dec: without images.json in the count, a full build came to 512).
+const room = MOST_FILES - 2 - coverFiles;
 const urls = wanted.slice(0, room);
 if (wanted.length > room) console.warn(`${wanted.length - room} of ${wanted.length} pictures left out: an artifact holds ${MOST_FILES} files`);
 const map = {};
