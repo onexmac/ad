@@ -5,7 +5,7 @@
  *   node scripts/updatr/edition.mjs                 update this week's edition by the s2 engine's rules
  *   node scripts/updatr/edition.mjs --audit         the same, with the weekly audit's research on top
  *   node scripts/updatr/edition.mjs --from b.json   use a brief written elsewhere (same shape as the model's)
- *   node scripts/updatr/edition.mjs --manifest      only rebuild the list the app loads
+ *   node scripts/updatr/edition.mjs --manifest      only prune (16 days) and rebuild the list the app loads
  *   node scripts/updatr/edition.mjs --edition refresh|full   the day's later editions (below)
  *
  * Three editions a day (Marcos, 8 Dec: "Daily let's do it at 6am. And have a
@@ -54,6 +54,7 @@
  * checked and held by their faces (photocheck.mjs, faces.mjs)
  * → the cover's clip, once a day (scripts/updatr/cover.mjs)
  * → data/updatr/<year>-W<week>.json, checked against the schema → the
+ * prune (nothing older than 16 days, prune() below) → the
  * manifest (data/updatr/index.ts) and public/kit/updatr/latest.json, which
  * the app checks when the reader pulls past the bottom of the issue.
  * Run daily by .github/workflows/updatr.yml.
@@ -91,6 +92,8 @@ const DATA = path.join(ROOT, "data/updatr");
 const LATEST = path.join(ROOT, "public/kit/updatr/latest.json");
 /** How many weekly editions the app carries. */
 const KEEP = 12;
+/** No edition is kept older than this many days (Marcos, 11 Dec: "we are not going to keep any edition older than 16 days. Routine that"). */
+const KEEP_DAYS = 16;
 /** How many suggestions a week keeps (newest first): enough for a whole morning's edition from Sources, on a day the others come up short (perRun in data/updatr/s2.json: 36, the full run's 64). The channels' trailers are counted apart (channels.mjs). */
 const POOL = 48;
 /** How many of Random's a week keeps (newest first): from any top source, on the reader's topics (lib/updatr/mix.ts). */
@@ -134,7 +137,37 @@ async function onDisk() {
   return list.sort((a, b) => b.raw.year - a.raw.year || b.raw.week - a.raw.week);
 }
 
+/**
+ * The routine (every run, and --manifest): nothing older than KEEP_DAYS stays.
+ * A week last written before the line goes whole, its cover with it (below);
+ * in a week the line crosses, the stories, trailers and Shorts that came
+ * before it (Stored.added) go and the rest stays. A week written before the
+ * stamp has no days of its own and goes by its last one.
+ */
+async function prune() {
+  const cutoff = new Date(Date.parse(`${crToday()}T12:00:00Z`) - KEEP_DAYS * 86400000).toISOString().slice(0, 10);
+  for (const { file, raw } of await onDisk()) {
+    if (!raw.date || raw.date < cutoff) {
+      await fs.rm(path.join(DATA, file));
+      console.log(`prune: ${file} (last written ${raw.date ?? "?"}) is older than ${KEEP_DAYS} days, gone`);
+      continue;
+    }
+    let cut = 0;
+    for (const key of ["items", "suggestions"]) {
+      if (!Array.isArray(raw[key])) continue;
+      const kept = raw[key].filter((e) => !e.added || e.added >= cutoff);
+      cut += raw[key].length - kept.length;
+      raw[key] = kept;
+    }
+    if (cut) {
+      await fs.writeFile(path.join(DATA, file), JSON.stringify(raw, null, 2) + "\n");
+      console.log(`prune: ${file}, ${cut} entries from before ${cutoff} gone`);
+    }
+  }
+}
+
 async function writeManifest() {
+  await prune();
   const list = (await onDisk()).slice(0, KEEP);
   const body = `// Written by scripts/updatr/edition.mjs: the editions the app carries, newest first.
 // Do not edit by hand; run \`node scripts/updatr/edition.mjs --manifest\`.

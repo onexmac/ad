@@ -218,7 +218,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          name=$(git diff --cached --name-only -- 'data/updatr/*.json' | head -1 | xargs -r basename -s .json)
+          name=$(git diff --cached --name-only --diff-filter=AM -- 'data/updatr/20*.json' | sort -r | head -1 | xargs -r basename -s .json)
           run=$(node -e 'try { console.log(require("./public/kit/updatr/latest.json").run ?? "") } catch { console.log("") }')
           git commit -q -m "Updatr: edition ${name:-update}${run:+ ($run)}"
           for i in 1 2 3; do

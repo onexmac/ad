@@ -6,7 +6,7 @@ imports it, nothing runs it, and a change made here does nothing. The real files
 can't all live in one folder (Next.js serves routes only from `app/`, GitHub reads workflows only from
 `.github/workflows`, Vercel reads its crons only from `vercel.json`).
 
-Copied from commit `0749f42` on 2026-12-10. After a change to s2, refresh it with
+Copied from commit `54fb9c5` on 2026-12-10. After a change to s2, refresh it with
 `node scripts/s2engine/mirror.mjs`; `--check` says whether it is stale.
 
 The route a story takes (the drawing's SHT 01): A feeds → B collect → C gate → D store → E pick → F write →
@@ -19,7 +19,7 @@ What s2 decides by. To change a rule, change the real file (not this copy), neve
 | File | Lines | Real place | What it does | Drawing |
 | :--- | ---: | :--- | :--- | :--- |
 | [`s2.json`](rules/s2.json) | 261 | [`data/updatr/s2.json`](../../../../../data/updatr/s2.json) | The rules, as data: feeds, followed games, drops, signals, kinds, run size, fill, cap, nodes | SHT 03, every threshold |
-| [`nodes.json`](rules/nodes.json) | 5458 | [`data/updatr/nodes.json`](../../../../../data/updatr/nodes.json) | The nodes' graph: names, kinds, parents, links, phrases; never a taste | SHT 03, NODES |
+| [`nodes.json`](rules/nodes.json) | 6404 | [`data/updatr/nodes.json`](../../../../../data/updatr/nodes.json) | The nodes' graph: names, kinds, parents, links, phrases; never a taste | SHT 03, NODES |
 
 ## engine/
 
@@ -72,7 +72,7 @@ Outside s2: what takes its picks, and what it reads.
 
 | File | Lines | Real place | What it does | Drawing |
 | :--- | ---: | :--- | :--- | :--- |
-| [`edition.mjs`](around/edition.mjs) | 713 | [`scripts/updatr/edition.mjs`](../../../../../scripts/updatr/edition.mjs) | Takes s2's brief and makes the week's issue | G EDITION |
+| [`edition.mjs`](around/edition.mjs) | 746 | [`scripts/updatr/edition.mjs`](../../../../../scripts/updatr/edition.mjs) | Takes s2's brief and makes the week's issue | G EDITION |
 | [`generate.mjs`](around/generate.mjs) | 198 | [`scripts/updatr/generate.mjs`](../../../../../scripts/updatr/generate.mjs) | The Monday audit, on top of s2 | F MON |
 | [`schema.mjs`](around/schema.mjs) | 296 | [`scripts/updatr/schema.mjs`](../../../../../scripts/updatr/schema.mjs) | The shape of a brief and an entry | G |
 | [`reader.mjs`](around/reader.mjs) | 122 | [`scripts/updatr/reader.mjs`](../../../../../scripts/updatr/reader.mjs) | The reader's mix and taste, read by the run | I TASTE |

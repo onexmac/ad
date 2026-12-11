@@ -90,7 +90,7 @@
 
     <div class="st" data-k="G"><button type="button" class="dat" aria-label="Send a story from G">G</button>
       <div class="fcf"><span class="g"><svg class="gl"><use href="#g-par"/></svg></span><b>EDITION</b><span>GITHUB</span><span class="ref">F</span></div>
-      <p class="det">Brief.parse → merge W## → trailers<br>(game channels · 15 studios ≤ 10/wk) → magazines<br>(8 titles ≤ 10/day) → photoshoots<br>(6 titles ≤ 5/day) → photos → stand-ins<br>→ cover → W##.json → commit main</p>
+      <p class="det">Brief.parse → merge W## → trailers<br>(game channels · 15 studios ≤ 10/wk) → magazines<br>(8 titles ≤ 10/day) → photoshoots<br>(6 titles ≤ 5/day) → photos → stand-ins<br>→ cover → W##.json → prune &gt; 16 days<br>→ commit main</p>
     </div>
 
     <div class="st" data-k="H"><button type="button" class="dat" aria-label="Send a story from H">H</button>
@@ -211,6 +211,7 @@
     <li>A feed that refuses automated readers stays off. Never worked around.</li>
     <li>Every call is priced from its usage and charged before the next one starts.</li>
     <li>At the cap, or on any failure, stories keep their feeds' own lines. An edition always ships.</li>
+    <li>Nothing older than 16 days is kept: every run drops the weeks and the days past it, covers with them.</li>
     <li>Only this repository's runs on main reach the store (GitHub OIDC).</li>
     <li>Vercel's cron starts every run; GitHub's schedule is the backup. The second to come finds the edition made and stops; a late one makes the edition due when it starts.</li>
   </ol>
