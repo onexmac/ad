@@ -11,7 +11,7 @@ import { summaryOf } from "@/lib/updatr/summary";
 import { ripple } from "../ripple";
 import { useStay } from "@/lib/updatr/telemetry";
 import { recordForward } from "@/lib/updatr/taste";
-import { LAYOUTS, plan, roman } from "@/lib/updatr/layout.mjs";
+import { LAYOUTS, QUIET_TWO, plan, roman } from "@/lib/updatr/layout.mjs";
 import { blockOf, isCredit, isRoundup } from "@/lib/updatr/prose";
 import { Arrow } from "../Arrow";
 import { useFrame } from "../Frame";
@@ -23,7 +23,7 @@ import { CLAMP, CoverClip, CoverFade, HoldMark, Kick, PaperPlayer, PlatesPage, P
 type Card = { id: string; pool: string; words?: number; image?: boolean; video?: boolean; name?: string; long?: boolean; rich?: boolean; group?: string };
 
 /*
- * folio (the app, eva01 and eva02; Marcos, 10 Dec: "Hasshin"): hyperion's pages laid out as a contemporary literary
+ * folio (the app, eva01, eva02 and eva07; Marcos, 10 Dec: "Hasshin"): hyperion's pages laid out as a contemporary literary
  * magazine (Marcos, 10 Dec: "contemporary editorial minimalist", after Rust's
  * cover, Emergence Magazine, Apple News+ and Push Pop Press; "make the ui
  * feel breadth and some times compact, but most of the time roomie"). The
@@ -383,8 +383,13 @@ function dropped(text: string, fold: ReactNode) {
   );
 }
 
-/** How many screens a piece's page takes: one, or two when it has more to say than one holds. Never a part of one, so every slide lands on a whole screen. */
-const screensOf = (item: Item) => (wordsOf(item) > 1300 ? 2 : 1);
+/**
+ * How many screens a piece's page takes: one, or two when it has more to say
+ * than one holds. Never a part of one, so every slide lands on a whole screen.
+ * The quiet cut's type is larger and its margins wider, so its two pages start
+ * sooner (lib/updatr/layout.mjs, QUIET_TWO).
+ */
+const screensOf = (item: Item) => (wordsOf(item) > (CUT === "quiet" ? QUIET_TWO : 1300) ? 2 : 1);
 
 /**
  * A piece on its page (Marcos, 10 Dec: "remember you can have full articles
@@ -424,7 +429,7 @@ function Article({ ctx, item, folio, label, right, layout }: { ctx: Ctx; item: I
       <ReadOn ctx={ctx} item={item} k={k} label={clipped ? "Continue reading" : "Read the piece"} />
     </motion.div>
   );
-  if (layout === "bleed")
+  if (layout === "bleed" && CUT !== "quiet")
     return (
       <div ref={page} lang="en" className={`fo-page fo-article fo-bleed ${two}`} style={slidable} {...judge.bind}>
         <div className="fo-bleed-head">
@@ -462,6 +467,47 @@ function Article({ ctx, item, folio, label, right, layout }: { ctx: Ctx; item: I
             </Piece>
           ))}
         </motion.div>
+        {foot}
+      </div>
+    );
+  // The quiet cut's piece (Marcos, 11 Dec: "Like this one on 01. It was two pages. More breathing room tho"). On two
+  // pages, a small picture above the text, which runs as one flow over both screens, so the fold falls between lines
+  // (Marcos, 11 Dec: "Long form articles (the two pages ones), look better with a small image above the text not with
+  // the side image approach, that one keep it for single page sometimes"). On one page, the picture set in from the
+  // margin with the text running round it and on under it, standing over a room the flow keeps for it, outside the
+  // words' fade.
+  if (CUT === "quiet")
+    return (
+      <div ref={page} lang="en" className={`fo-page fo-article fo-column fo-q-art ${two ? `${two} fo-q-top` : "fo-q-side"}`} style={slidable} {...judge.bind}>
+        <div className="fo-column-head">
+          <Piece>{kick}</Piece>
+          <Piece className="mt-3">{title}</Piece>
+          {item.dek && item.body.length ? (
+            <Piece className="mt-4">
+              <motion.p {...tap} className={`fo-dek fo-tap ${CLAMP[3]}`} style={{ opacity: words }}>
+                {item.dek}
+              </motion.p>
+            </Piece>
+          ) : null}
+        </div>
+        <div className="fo-q-art-body">
+          <Piece className="fo-q-art-plate">{plate}</Piece>
+          <motion.div ref={fill} {...tap} className={`fo-column-rest fo-fill fo-tap ${two ? "fo-fold-flow" : ""} ${clipped ? "fo-clipped" : ""}`} style={{ opacity: words }}>
+            {two ? null : <span aria-hidden className="fo-q-art-room" />}
+            {first ? (
+              <Piece>
+                <p className="fo-text fo-drop">{dropped(first, fold)}</p>
+              </Piece>
+            ) : (
+              fold
+            )}
+            {rest.map((p, i) => (
+              <Piece key={i}>
+                <p className="fo-text">{blockOf(p).text}</p>
+              </Piece>
+            ))}
+          </motion.div>
+        </div>
         {foot}
       </div>
     );
@@ -1559,6 +1605,10 @@ function braid(ctx: Ctx, briefs?: Spec, cut?: Cut): Spec[] {
         break;
       case "list":
         out.push(page((folio) => <List ctx={ctx} items={items} folio={folio} label={label} right={right} numbers={p.ids.map((i) => placeOf.get(i) ?? 1)} />));
+        break;
+      // The quiet cut's one-page piece, its picture beside the text (lib/updatr/layout.mjs, QUIET_LAYOUTS.aside).
+      case "aside":
+        out.push(page((folio) => <Article ctx={ctx} item={lead} folio={folio} label={label} right={right} layout="column" />));
         break;
       case "article": {
         const layout = n % 2 ? "bleed" : "column";

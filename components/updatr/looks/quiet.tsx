@@ -13,7 +13,7 @@ import { CLAMP, Fill, Kick, Rail, whatOf, whenOf } from "./hyperion";
 import { Opens, SlidePlate, folioPages, slidable, tapOpen, textOf, useHere, useSlide, type Cut } from "./folio";
 
 /*
- * The quiet cut (eva02; Marcos, 11 Dec: "Let's rethink eva02, way more
+ * The quiet cut (eva01, begun in eva02; Marcos, 11 Dec: "Let's rethink eva02, way more
  * minimal, always contemporary editorial. Remove the header, cleaner less
  * repetitive ui, no more than 2 posts per page. 3 on rare occasions"):
  * folio's issue dealt from fewer, emptier layouts (lib/updatr/layout.mjs,

@@ -3,7 +3,7 @@
 // images downloaded and resized next to it (artifacts can't hotlink images).
 //
 //   npm i --no-save esbuild@0.24.2      (once per session)
-//   node scripts/updatr/artifact/build.mjs <outDir> [eva00|eva01|eva02|eva05] [--latest]
+//   node scripts/updatr/artifact/build.mjs <outDir> [eva00|eva01|eva02|eva05|eva07] [--latest]
 //
 // --latest: the newest edition only, and only its pictures (Marcos, 11 Dec:
 // "Don't go to previous editions. Just test it out with latest"): the build
@@ -11,9 +11,11 @@
 //
 // Then publish <outDir>/updatr.html (or updatr-<lab>.html) with the files in
 // <outDir>/img/ and <outDir>/covers/. A lab (lib/updatr/lab.ts) is the whole app, all in black,
-// white, dark blue-greys and one red: the app, eva01 (with the workshop's
-// bench) and eva02 (the next release) wear hyperion in the folio paint; eva05
-// is hyperion bare with the bench (the app and eva01 until 10 Dec); eva00 is noir.
+// white, dark blue-greys and one red: the app, eva01 (the quiet cut, with the
+// workshop's bench), eva02 (the next release) and eva07 (folio as eva01 was
+// before the quiet cut, with the bench, parked) wear hyperion in the folio
+// paint; eva05 is hyperion bare with the bench (the app and eva01 until 10
+// Dec); eva00 is noir.
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
@@ -28,17 +30,17 @@ const args = process.argv.slice(2).filter((a) => !a.startsWith("--"));
 const LATEST = process.argv.includes("--latest");
 const OUT = path.resolve(args[0] ?? "updatr-artifact");
 const LAB = args[1] ?? "";
-if (LAB && !["eva00", "eva01", "eva02", "eva05"].includes(LAB)) {
-  console.error(`no lab called ${LAB}: eva00, eva01, eva02 or eva05`);
+if (LAB && !["eva00", "eva01", "eva02", "eva05", "eva07"].includes(LAB)) {
+  console.error(`no lab called ${LAB}: eva00, eva01, eva02, eva05 or eva07`);
   process.exit(1);
 }
 const NAME = LAB ? `updatr-${LAB}.html` : "updatr.html";
 // The look it opens in (lib/updatr/lab.ts), set before the first paint, and its ground for the viewer's bars.
 const LOOK = LAB === "eva00" ? "noir" : "hyperion";
-// The app, eva01 and eva02 wear hyperion in the folio paint (lib/updatr/lab.ts), with its serifs.
+// The app, eva01, eva02 and eva07 wear hyperion in the folio paint (lib/updatr/lab.ts), with its serifs.
 const PAINT = LAB === "eva00" || LAB === "eva05" ? "" : "folio";
-// eva02 is the quiet cut (lib/updatr/lab.ts, CUT).
-const CUT = LAB === "eva02" ? "quiet" : "";
+// eva01 is the quiet cut (lib/updatr/lab.ts, CUT).
+const CUT = LAB === "eva01" ? "quiet" : "";
 // Black: the issue is a vvt frame on a black screen (components/updatr/Frame.tsx).
 const GROUND = "#000000";
 const TITLE = LAB ? `Updatr ${LAB}` : "Updatr";

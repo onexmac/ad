@@ -718,7 +718,7 @@
  * A line that rises from the menu box while the issue scrolls, a square for
  * each section (Marcos, 8 Dec). Its beads are placed by the script along a
  * rod whose ends stay put; here only how they look and how the line, rod and
- * beads as one piece, slides up out of the box and, two seconds after the
+ * beads as one piece, slides up out of the box and, a beat after the
  * scroll stops, back down into it. It reads on a picture and on the light
  * pages alike: dark squares with a light edge, the one in view the accent.
  */
@@ -737,13 +737,14 @@
   touch-action: none;
 }
 /* The line and its beads, one piece: down in the box while it rests, up out
-   of it while the issue scrolls, and back down into it two seconds after the
-   scroll stops (Marcos, 8 Dec), like a tape going home. */
+   of it while the issue scrolls, and back down into it a beat after (Abacus.tsx,
+   LINGER_MS), like a tape going home: as long going down as coming up (Marcos,
+   11 Dec: "0.5 plus animations ... it goes up and down"). */
 [data-theme="hyperion"] .abacus-tape {
   position: absolute;
   inset: 0;
   translate: 0 calc(100% + var(--abacus-lift));
-  transition: translate 0.44s cubic-bezier(0.55, 0, 0.75, 0.2);
+  transition: translate 0.5s cubic-bezier(0.55, 0, 0.75, 0.2);
 }
 [data-theme="hyperion"] .abacus-on .abacus-tape {
   translate: 0 0;

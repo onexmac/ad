@@ -13,12 +13,14 @@ import { UpdatrLoading } from "@/components/loading/apps";
 declare const __UPDATR_VERSION__: string;
 
 const map = imageMap as Record<string, string>;
-const swap = <T extends { image?: string; video?: { thumb?: string }; photos?: string[] }>(i: T): T => {
+const swap = <T extends { image?: string; video?: { thumb?: string }; photos?: string[]; buy?: Record<string, string> }>(i: T): T => {
   const image = i.image && map[i.image] ? map[i.image] : i.image;
   const thumb = i.video?.thumb && map[i.video.thumb] ? map[i.video.thumb] : i.video?.thumb;
   // A photoshoot's photos: the ones the build could fetch.
   const photos = i.photos?.map((p) => map[p]).filter(Boolean);
-  return { ...i, ...(image ? { image } : {}), ...(i.video ? { video: { ...i.video, thumb } } : {}), ...(i.photos ? { photos } : {}) };
+  // A book's Amazon page follows its cover to where the build put it.
+  const buy = i.buy ? Object.fromEntries(Object.entries(i.buy).map(([p, url]) => [map[p] ?? p, url])) : undefined;
+  return { ...i, ...(image ? { image } : {}), ...(i.video ? { video: { ...i.video, thumb } } : {}), ...(i.photos ? { photos } : {}), ...(buy ? { buy } : {}) };
 };
 // Built with --latest (build.mjs), the newest edition only.
 declare const __UPDATR_LATEST__: boolean;

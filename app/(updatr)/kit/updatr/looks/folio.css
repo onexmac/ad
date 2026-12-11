@@ -438,6 +438,39 @@
   box-shadow: none;
 }
 
+/* ---------- the call for a newer Updatr (components/updatr/NewVersion.tsx) ---------- */
+
+/*
+ * In the paint's own faces (Marcos, 11 Dec: "Change the font of the new
+ * edition update to match the rest of the design"): the title as a page's
+ * title, the display serif in sentence case; what it brings as a kick, the
+ * grotesk's small tracked capitals; Dismiss as a standfirst, the text serif in
+ * italics. Still on black, its lines and its red square as they were.
+ */
+[data-theme="hyperion"][data-paint="folio"] .u-call-title {
+  font-family: var(--fo-display);
+  font-size: 44px;
+  font-weight: 400;
+  line-height: 46px;
+  letter-spacing: -0.015em;
+  text-transform: none;
+}
+[data-theme="hyperion"][data-paint="folio"] .u-call-caption {
+  font-family: var(--fo-label);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  font-variant-numeric: tabular-nums;
+}
+[data-theme="hyperion"][data-paint="folio"] .u-call-dismiss {
+  font-family: var(--fo-text);
+  font-size: 19px;
+  font-style: italic;
+  line-height: 28px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
 /* ---------- the key (BottomBar, ROUND) ---------- */
 
 /* A solid disc, no rim (Marcos, 10 Dec: "Remove the stroke on the circle menu. Creamy light gray"). */
@@ -1911,4 +1944,71 @@
   flex-direction: column;
   min-height: 0;
   margin-top: calc(var(--hy-u) * 4);
+}
+
+/*
+ * A piece on its page in the quiet cut (folio.tsx, Article; Marcos, 11 Dec:
+ * "Where are the two page articles? ... More breathing room tho"). On two pages
+ * (`fo-q-top`), a small picture above the text, the text one flow over the fold
+ * to the second screen, which starts well below its top (Marcos, 11 Dec: "Long
+ * form articles (the two pages ones), look better with a small image above the
+ * text"). On one page (`fo-q-side`), the picture set in from the margin, the text
+ * running round it and on under it.
+ */
+[data-theme="hyperion"][data-paint="folio"][data-cut="quiet"] .fo-q-art .fo-column-head {
+  padding: calc(var(--sat) + var(--hy-u) * 12) var(--fo-m) 0;
+}
+[data-theme="hyperion"][data-paint="folio"][data-cut="quiet"] .fo-q-art-body {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-height: 0;
+  margin-top: calc(var(--hy-u) * 10);
+}
+[data-theme="hyperion"][data-paint="folio"][data-cut="quiet"] .fo-q-side .fo-q-art-body {
+  --fo-art-w: 40cqw;
+  --fo-art-h: calc(var(--fo-art-w) * 4.4 / 3);
+}
+[data-theme="hyperion"][data-paint="folio"][data-cut="quiet"] .fo-q-top .fo-q-art-body {
+  --fo-art-w: 56cqw;
+  --fo-art-h: calc(var(--fo-art-w) * 3 / 4);
+}
+[data-theme="hyperion"][data-paint="folio"][data-cut="quiet"] .fo-q-art-plate {
+  position: relative;
+  flex: none;
+  width: var(--fo-art-w);
+  height: var(--fo-art-h);
+  margin-left: var(--fo-m);
+}
+[data-theme="hyperion"][data-paint="folio"][data-cut="quiet"] .fo-q-side .fo-q-art-plate {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+}
+[data-theme="hyperion"][data-paint="folio"][data-cut="quiet"] .fo-q-art .fo-column-rest {
+  display: block;
+  margin-top: 0;
+  padding: 0 var(--fo-m);
+}
+[data-theme="hyperion"][data-paint="folio"][data-cut="quiet"] .fo-q-top .fo-column-rest {
+  margin-top: calc(var(--hy-u) * 9);
+}
+[data-theme="hyperion"][data-paint="folio"][data-cut="quiet"] .fo-q-art-room {
+  float: left;
+  width: calc(var(--fo-art-w) + var(--hy-u) * 5);
+  height: calc(var(--fo-art-h) + var(--hy-u) * 4);
+}
+[data-theme="hyperion"][data-paint="folio"][data-cut="quiet"] .fo-q-art .fo-column-rest > :not(.fo-q-art-room, .fo-fold-to, .fo-fold) {
+  padding-top: calc(var(--hy-u) * 5);
+}
+/* The first paragraph's first line level with the picture's top, or right under the space below it. */
+[data-theme="hyperion"][data-paint="folio"][data-cut="quiet"] .fo-q-art .fo-column-rest > .fo-q-art-room + *,
+[data-theme="hyperion"][data-paint="folio"][data-cut="quiet"] .fo-q-top .fo-column-rest > :first-child {
+  padding-top: 0;
+}
+/* The second screen's text starts well below its top. */
+[data-theme="hyperion"][data-paint="folio"][data-cut="quiet"] .fo-fold {
+  height: calc(var(--hy-foot) + var(--hy-u) * 14 + var(--sat));
 }

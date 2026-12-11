@@ -80,6 +80,12 @@ export type Item = {
    */
   photos?: string[];
   /**
+   * A books piece's covers, each to the book's page on Amazon, by the
+   * photo's address as `photos` has it (scripts/updatr/s2/magz.mjs,
+   * bookLinks). Opened, a cover is its link (components/updatr/Detail.tsx).
+   */
+  buy?: Record<string, string>;
+  /**
    * Where its picture is held when a box crops it (object-fit: cover), 0 to 1
    * of the picture's width and height: its faces' (scripts/updatr/faces.mjs),
    * or the top of a tall picture with none. Without it, a tall picture is

@@ -265,6 +265,150 @@ export function galleryOf(a, html, rules = {}) {
 }
 
 /**
+ * Where the books a books piece shows can be had (Marcos, 11 Dec: "when we
+ * bring a book article the cover images of the books featured in it (on the
+ * post page) have the Amazon link to it"): for each of its photos, Amazon's
+ * page for the book on it, keyed by the photo's address as `photos` has it.
+ * A page names it between a cover and the next: a link to Amazon, or a shop
+ * link through a redirect that carries Amazon's product number (its /dp/
+ * part, Cosmopolitan's), or a link wrapped round the cover itself; each
+ * comes back as the plain /dp/ page, nobody's tag on it. Failing that, the
+ * ISBN the cover's file is named by gives the book's own page, and failing
+ * that, the book's line ("Title by Author", a heading or a bold line, before
+ * or after its cover, or the cover's own alt text) is searched for among
+ * Amazon's books. A photo with none of these (the piece's own picture, a
+ * collage) has none; null when none has.
+ */
+export function bookLinks(html, base, photos = []) {
+  const body = articleOf(html);
+  const want = new Map();
+  for (const u of photos) {
+    const id = photoOf(u)?.id;
+    if (id && !want.has(id)) want.set(id, u);
+  }
+  // Where each photo first stands in the page's own part.
+  const covers = [];
+  const placed = new Set();
+  for (const t of body.matchAll(/<(?:img|source)\b[^>]*>/gi)) {
+    for (const [raw] of sourcesOf(t[0])) {
+      let id;
+      try {
+        id = photoOf(new URL(raw, base).href)?.id;
+      } catch {}
+      const u = id ? want.get(id) : undefined;
+      if (!u || placed.has(u)) continue;
+      placed.add(u);
+      covers.push({ pos: t.index, u, tag: t[0] });
+      break;
+    }
+  }
+  const shops = [...body.matchAll(TAG_A)].map((m) => ({ pos: m.index, url: amazonOf(m[0]), words: decode(m[0]).toLowerCase() })).filter((s) => s.url);
+  const lines = [];
+  for (const m of body.matchAll(/<(h[2-4]|strong|b)\b[^>]*>([\s\S]*?)<\/\1>/gi)) {
+    const book = bookLine(m[2]);
+    if (book) lines.push({ pos: m.index, ...book });
+  }
+  const nearest = (list, pos) => list.reduce((a, b) => (!a || Math.abs(b.pos - pos) < Math.abs(a.pos - pos) ? b : a), null);
+  const search = (book) => `https://www.amazon.com/s?${new URLSearchParams({ k: `${book.title} ${book.author}`, i: "stripbooks" })}`;
+  const out = {};
+  covers.forEach((c, i) => {
+    // A link wrapped round the cover is its own.
+    const wrap = openAt(body, c.pos, "a");
+    const own = wrap >= 0 ? amazonOf(body.slice(wrap).match(TAG_A)?.[0] ?? "") : null;
+    if (own) return void (out[c.u] = own);
+    // What the cover says of itself: the ISBN its file is named by (The New Yorker's), else its words, "The book cover of “Title” by Author".
+    const isbn = isbnLink(c.u);
+    const alt = bookLine(decode(c.tag.match(/\balt="([^"]*)"/i)?.[1] ?? "").replace(COVER_OF, ""));
+    // Its book's line: the nearest one that is nearer to it than to any other photo (a collage has none).
+    const line = nearest(
+      lines.filter((l) => nearest(covers, l.pos) === c),
+      c.pos,
+    );
+    if (!line) {
+      // A page with no lines to go by: the first link after it, before the next photo. Where books have lines, one without is no book, unless it says it is.
+      const after = covers[i + 1]?.pos ?? body.length;
+      const next = lines.length ? null : shops.find((s) => s.pos > c.pos && s.pos < after);
+      const said = next?.url ?? isbn ?? (alt ? search(alt) : null);
+      if (said) out[c.u] = said;
+      return;
+    }
+    // Its book's link: one that names the title, else the nearest one that is nearer to this line than to any other.
+    const same = lines.filter((l) => l.title.toLowerCase() === line.title.toLowerCase());
+    const gap = (s) => Math.min(...same.map((l) => Math.abs(s.pos - l.pos)));
+    const named = shops.filter((s) => line.words.some((w) => s.words.includes(w)) && gap(s) < 12000);
+    const theirs = shops.filter((s) => same.includes(nearest(lines, s.pos)));
+    const shop = [...(named.length ? named : theirs)].sort((a, b) => gap(a) - gap(b))[0];
+    out[c.u] = shop?.url ?? isbn ?? search(line);
+  });
+  return Object.keys(out).length ? out : null;
+}
+
+/** "The book cover of", "Cover for" and the like, ahead of a book's line in a cover's alt text. */
+const COVER_OF = /^\s*(?:an?\s+|the\s+)?(?:book\s+|front\s+)?(?:cover|jacket)(?:\s+art)?\s+(?:of|for)\s+/i;
+
+/**
+ * Amazon's page for a book whose cover's file is named by its ISBN-13: a
+ * 978 one is also an ISBN-10, which is the print book's Amazon number; a 979
+ * one has none, so Amazon's books are searched for it. Null without one.
+ */
+export function isbnLink(url) {
+  let name = "";
+  try {
+    name = new URL(url).pathname.split("/").pop() ?? "";
+  } catch {
+    return null;
+  }
+  const isbn = name.match(/(?<!\d)(97[89]\d{10})(?!\d)/)?.[1];
+  if (!isbn) return null;
+  const digits = [...isbn].map(Number);
+  if (digits.reduce((sum, d, i) => sum + d * (i % 2 ? 3 : 1), 0) % 10) return null;
+  if (isbn.startsWith("979")) return `https://www.amazon.com/s?${new URLSearchParams({ k: isbn, i: "stripbooks" })}`;
+  const nine = digits.slice(3, 12);
+  const check = (11 - (nine.reduce((sum, d, i) => sum + d * (10 - i), 0) % 11)) % 11;
+  return `https://www.amazon.com/dp/${nine.join("")}${check === 10 ? "X" : check}`;
+}
+
+/** An <a> tag whole, even with a ">" inside a quoted attribute (Cosmopolitan's aria-labels hold "&lt;em>"). */
+const TAG_A = /<a\b(?:[^>"']|"[^"]*"|'[^']*')*>/gi;
+
+/** Amazon's product number in a page's address: /dp/, /gp/product/ and the older forms. */
+const ASIN = /\/(?:dp|gp\/product|gp\/aw\/d|exec\/obidos\/asin)\/([A-Z0-9]{10})(?![A-Z0-9])/i;
+
+/** Amazon's page an <a> tag leads to (its own, or a shop redirect carrying the product number), or null. */
+export function amazonOf(tag) {
+  const attr = (name) => decode(tag.match(new RegExp(`\\b${name}="([^"]*)"`, "i"))?.[1] ?? "");
+  const said = attr("data-aps-asin") || attr("data-asin");
+  if (/^[A-Z0-9]{10}$/i.test(said)) return `https://www.amazon.com/dp/${said.toUpperCase()}`;
+  for (const href of [attr("href"), attr("data-href"), attr("data-offer-url")]) {
+    let url;
+    try {
+      url = new URL(href);
+    } catch {
+      continue;
+    }
+    const host = url.hostname.toLowerCase();
+    const amazon = /(^|\.)amazon\.[a-z.]+$/.test(host);
+    const asin = url.pathname.match(ASIN)?.[1];
+    if (asin && (amazon || /amazon/i.test(tag))) return `https://www.amazon.com/dp/${asin.toUpperCase()}`;
+    // Amazon's own short link: where it goes is only known by following it.
+    if (/(^|\.)amzn\.(to|eu)$/.test(host)) return url.href;
+  }
+  return null;
+}
+
+/** A book's line, "Title by Author" (or "Title, by Author"): its title, its author and its title's longer words; null when it is not one. */
+export function bookLine(inner) {
+  const text = decode(inner.replace(/<[^>]+>/g, " "))
+    .replace(/\s+/g, " ")
+    .trim();
+  const m = text.match(/^(?:\d{1,3}[.)]\s+)?[“"']?(.{2,140}?)[”"']?,?\s+by\s+(.{2,80}?)[.:]?$/i);
+  if (!m || /^(photo|photograph|illustration|image|courtesy|written|edited)\b/i.test(m[1])) return null;
+  const title = m[1].trim();
+  const words = (title.toLowerCase().match(/\p{L}{5,}/gu) ?? []).filter((w) => !/^(about|after|novel|their|there|these|those|where|which|while)$/.test(w));
+  return { title, author: m[2].trim(), words };
+}
+
+/**
  * The news stories' photos (games, film and TV): each of `list`'s stories
  * that `which` names and has none yet gets its page's own, as a magazine
  * piece does (galleryOf), its page read once; a game's update post on Steam,
@@ -554,10 +698,13 @@ export async function magzArticles({ rules, date, days, kept = [], seen = [], ma
           const more = textIn(html);
           if (more.length > p.a.text.length) p.a = { ...p.a, text: more };
         }
-        const photos = galleryOf(p.a, html, M.gallery);
+        // A books piece: every book's cover (`books.photos` at most), each with its Amazon page (bookLinks).
+        const books = bookish(p.a) > 0;
+        const photos = galleryOf(p.a, html, books ? { ...M.gallery, max: Math.max(M.gallery?.max ?? GALLERY.max, B.photos ?? 30) } : M.gallery);
         if (photos) {
           galleries++;
-          p.a = { ...p.a, photos };
+          const buy = books ? bookLinks(html, p.a.url, photos) : null;
+          p.a = { ...p.a, photos, ...(buy ? { buy } : {}) };
         }
       }),
   );
@@ -582,6 +729,7 @@ export async function magzArticles({ rules, date, days, kept = [], seen = [], ma
         url: a.url,
         image: a.image,
         ...(a.photos ? { photos: a.photos } : {}),
+        ...(a.buy ? { buy: a.buy } : {}),
       };
     }
     const { v, video } = p;

@@ -153,6 +153,8 @@ export const Stored = z.object({
    * or any article's, its page's own (s2/magz.mjs, galleryOf, withPagePhotos). Opened, a vertical gallery.
    */
   photos: z.array(z.string()).optional(),
+  /** A books piece's covers, each to the book's page on Amazon, by the photo's address (s2/magz.mjs, bookLinks). */
+  buy: z.record(z.string(), z.string()).optional(),
   /**
    * Where its picture is held when a box crops it (scripts/updatr/faces.mjs):
    * 0 to 1 of the picture's width and height, its faces' (Marcos, 10 Dec:
@@ -200,6 +202,8 @@ export const Edition = z.object({
   run: z.enum(["morning", "refresh", "full"]).optional(),
   /** The stories this week's editions have led with, so each edition leads with another (scripts/updatr/cover.mjs). */
   led: z.array(z.string()).optional(),
+  /** The Steam trailers this week's covers were cut from, so no day's clip is one seen before (scripts/updatr/cover.mjs). */
+  shown: z.array(z.number().int()).optional(),
 });
 
 const slug = (s) =>

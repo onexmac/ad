@@ -719,14 +719,19 @@ async function main() {
   // the app shows the cover story's picture.
   const led = [...new Set([...(current?.led ?? []), ...(current?.cover ? [current.cover.item] : [])])];
   if (led.length) edition.led = led;
+  // The trailers this week's covers were cut from, and last week's last one, so a new day's clip is never one seen
+  // before (Marcos, 11 Dec: "If it ran why it has the same cover as yesterday?").
+  const shown = [...new Set([...(current?.shown ?? []), ...[current?.cover?.trailer, previous?.cover?.trailer].filter((t) => typeof t === "number")])];
+  if (shown.length) edition.shown = shown;
   const today = !!current?.cover && path.basename(current.cover.clip, ".mp4") === coverName(edition);
   if (!flag("no-cover") && !today) {
     try {
       const last = current?.cover && (current.items ?? []).find((i) => i.id === current.cover.item);
-      const cover = await makeCover(edition, FRANCHISES, { force: true, avoid: led, not: last?.franchise ?? null });
+      const cover = await makeCover(edition, FRANCHISES, { force: true, avoid: led, not: last?.franchise ?? null, shown });
       if (cover) {
         edition.cover = cover;
         edition.led = [...new Set([...led, cover.item])];
+        if (cover.trailer) edition.shown = [...new Set([...shown, cover.trailer])];
       }
     } catch (err) {
       console.warn(`cover: skipped (${err instanceof Error ? err.message : err})`);

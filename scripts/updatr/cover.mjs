@@ -120,16 +120,20 @@ const shared = (a, b) => [...a].filter((w) => b.has(w)).length;
 /**
  * Whose trailer covers the issue, and which entry it is of: { franchise,
  * item, trailer } or null. `franchises` are the followed games (each with its
- * `steam` app), `items` the issue's own entries.
+ * `steam` app), `items` the issue's own entries, `shown` the trailers earlier
+ * covers were cut from: a game's newest trailer not among them is its own.
  */
-export async function pickStory(items, franchises, { avoid = [], not = null } = {}) {
+export async function pickStory(items, franchises, { avoid = [], not = null, shown = [] } = {}) {
   const skip = new Set(avoid);
+  const seen = new Set(shown);
   const out = [];
   for (const f of franchises) {
     if (!f.steam) continue;
     const mine = items.filter((i) => i.franchise === f.id && !i.mock && !i.away && !skip.has(i.id));
     if (!mine.length) continue;
-    const trailer = (await steamTrailers(f.steam).catch(() => []))[0];
+    // Its newest trailer no cover has been cut from yet (Marcos, 11 Dec: "If it ran why it has the same cover as
+    // yesterday?": the same game led again, its newest trailer had one stretch, and the clip came out the same).
+    const trailer = (await steamTrailers(f.steam).catch(() => [])).find((t) => !seen.has(t.id));
     if (!trailer) continue;
     const name = words(trailer.name);
     // The game's own name says nothing about which entry.
@@ -369,19 +373,22 @@ export function hasCover(edition) {
  * cuts it at the day's first run): `avoid`, the stories this week's earlier
  * days led with, and `not`, the last cover's game, so the next is another
  * story, another game's when the issue has one (a story again only when
- * nothing else has a trailer). Returns the `cover`
+ * nothing else has a trailer), and `shown`, the trailers earlier covers were
+ * cut from, so no day's clip is one seen before. Returns the `cover`
  * to store, or null when there is no trailer or no stretch to make one from.
  */
-export async function makeCover(edition, franchises, { force = false, dry = false, log = console.log, avoid = [], not = null } = {}) {
+export async function makeCover(edition, franchises, { force = false, dry = false, log = console.log, avoid = [], not = null, shown = [] } = {}) {
   const name = coverName(edition);
   const base = path.join(OUT, name);
   if (hasCover(edition) && !force) return edition.cover;
 
-  // Today's stories first: the day's issue holds only what came today (Item.added; lib/updatr/editions.ts).
+  // Today's stories first: the day's issue holds only what came today (Item.added; lib/updatr/editions.ts). Never a
+  // trailer an earlier cover was cut from, while any game in the issue has another; only then the one there is.
   const today = edition.items.filter((i) => i.added === edition.date);
   const story =
-    (today.length ? ((await pickStory(today, franchises, { avoid, not })) ?? (await pickStory(today, franchises, { not }))) : null) ??
-    (await pickStory(edition.items, franchises, { avoid, not })) ??
+    (today.length ? ((await pickStory(today, franchises, { avoid, not, shown })) ?? (await pickStory(today, franchises, { not, shown }))) : null) ??
+    (await pickStory(edition.items, franchises, { avoid, not, shown })) ??
+    (await pickStory(edition.items, franchises, { not, shown })) ??
     (await pickStory(edition.items, franchises, { not }));
   if (!story) {
     log("cover: no followed game in the issue has a trailer");

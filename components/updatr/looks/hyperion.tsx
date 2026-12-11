@@ -25,7 +25,7 @@ import { coverOut } from "@/lib/updatr/coverOut";
 import { FILL, LOCK, PaperStill, Papers, Pic, Piece, paceOf, usePiece, usePosterWhen, useUpr, whenLabel, type Ctx, type Pace, type Spec } from "./kit";
 
 /*
- * hyperion (bare in eva05; under the folio paint in the app, eva01 and eva02,
+ * hyperion (bare in eva05; under the folio paint in the app, eva01, eva02 and eva07,
  * components/updatr/looks/folio.tsx): noir's voice on the technical sheet's furniture, with the
  * pictures leading (its faces, its scale and its pieces are in
  * app/(updatr)/kit/updatr/looks/hyperion.css).
@@ -329,7 +329,7 @@ const smooth = (a: number, b: number, v: number) => {
 };
 
 /**
- * A page's rail; in the quiet cut (eva02, lib/updatr/lab.ts) none: no header
+ * A page's rail; in the quiet cut (eva01, lib/updatr/lab.ts) none: no header
  * (Marcos, 11 Dec: "Remove the header"), and the page's number is already on
  * the round key.
  */
@@ -658,7 +658,7 @@ export const CLAMP = { 2: "line-clamp-2", 3: "line-clamp-3", 4: "line-clamp-4", 
 /** A folded paper is as tall as its caption: its line and a title of three lines. */
 const BAND = 72;
 /**
- * In the quiet cut (eva02) a folded paper keeps a good part of the page, so
+ * In the quiet cut (eva01) a folded paper keeps a good part of the page, so
  * the open one never squeezes it to a strip (Marcos, 11 Dec: "the selected
  * image is pushing too hard on the other one here, no need to make it feel so
  * small. Almost everywhere"): of two, the folded one about two fifths.
@@ -742,7 +742,7 @@ function HyPoster({ ctx, n, franchise, wide = false }: { ctx: Ctx; n: NextUp; fr
  * As many cards as a page holds: four, two by two, so a card keeps its size
  * and the rest run on to a page of their own instead of shrinking (Marcos,
  * 10 Dec: "I'm pretty sure the watched posters would have to be at least two
- * pages at some point"). Five are three and two. The quiet cut (eva02) keeps
+ * pages at some point"). Five are three and two. The quiet cut (eva01) keeps
  * them so (Marcos, 11 Dec: "Leave watched posters as it was").
  */
 const CARDS = 4;
