@@ -68,7 +68,7 @@ import { checkVideo, parseYouTube } from "./video.mjs";
 import { CHANNELS, REVEALS, SHORTS, TRAILERS, channelShorts, channelTrailers, isReel, isShort, readUploads } from "./channels.mjs";
 import { posterVideos } from "./posters.mjs";
 import { readerTaste } from "./reader.mjs";
-import { coverName, coverNames, hasCover, makeCover, pruneCovers } from "./cover.mjs";
+import { coverName, coverNames, hasCover, makeCover, nameIn, pruneCovers } from "./cover.mjs";
 import { RULES, s2Brief } from "./s2/index.mjs";
 import { capOf, costOf, openStore } from "./s2/store.mjs";
 import { isScreen, sameFilm, screenTrailers } from "./s2/screen.mjs";
@@ -730,11 +730,16 @@ async function main() {
   // before (Marcos, 11 Dec: "If it ran why it has the same cover as yesterday?").
   const shown = [...new Set([...(current?.shown ?? []), ...[current?.cover?.trailer, previous?.cover?.trailer].filter((t) => typeof t === "number")])];
   if (shown.length) edition.shown = shown;
-  const today = !!current?.cover && path.basename(current.cover.clip, ".mp4") === coverName(edition);
+  const today = !!current?.cover && (current.cover.clip ? path.basename(current.cover.clip, ".mp4") === coverName(edition) : current.cover.day === edition.date);
   if (!flag("no-cover") && !today) {
     try {
-      const last = current?.cover && (current.items ?? []).find((i) => i.id === current.cover.item);
-      const cover = await makeCover(edition, FRANCHISES, { force: true, avoid: led, not: last?.franchise ?? null, shown });
+      const last = current?.cover && [...(current.items ?? []), ...(current.suggestions ?? [])].find((i) => i.id === current.cover.item);
+      // The last cover's subject: a followed game's, else its entry's name (cover.mjs, pickStory).
+      const not = last ? (FRANCHISES.some((f) => f.steam && f.id === last.franchise) ? last.franchise : nameIn(last.title).toLowerCase()) : null;
+      // What the reader marked to watch: today's entries on it can be the cover too.
+      const entries = new Map([...before.flatMap((e) => [...(e.raw.items ?? []), ...(e.raw.suggestions ?? [])]), ...edition.items, ...edition.suggestions].map((e) => [e.id, e]));
+      const follows = (taste?.ids?.follows ?? []).map((id) => entries.get(id)).filter(Boolean).map((e) => ({ id: e.id, title: e.title }));
+      const cover = await makeCover(edition, FRANCHISES, { force: true, avoid: led, not, shown, follows });
       if (cover) {
         edition.cover = cover;
         edition.led = [...new Set([...led, cover.item])];

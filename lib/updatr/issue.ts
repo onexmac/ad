@@ -223,7 +223,8 @@ export function buildIssue(
   };
 
   // The cover: the entry its clip is of, else the newest of the reader's own with a picture.
-  const cover = take((lead ? pool.find((i) => i.id === lead && !i.suggested && !i.mock) : undefined) ?? free(leading)[0]);
+  // The cover's entry can be any watched one, a story from the reader's sources on what they marked to watch too (Marcos, 11 Dec: "Cover can be any noteworthy watched item, not only games").
+  const cover = take((lead ? pool.find((i) => i.id === lead && !i.mock) : undefined) ?? free(leading)[0]);
 
   // The wardrobe (Marcos, 8 Dec: "New collabs, new skins, new characters go
   // into wardrobe"): every one with a picture, the reader's own first, then

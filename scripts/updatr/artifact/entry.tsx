@@ -31,7 +31,8 @@ const localEditions = (__UPDATR_LATEST__ ? editions.slice(0, 1) : editions).map(
   items: e.items.map(swap),
   suggestions: e.suggestions.map(swap),
   next: e.next.map(swap),
-  ...(cover && map[cover.clip] && map[cover.still] ? { cover: { ...cover, clip: map[cover.clip], still: map[cover.still] } } : {}),
+  // A cover with no clip (its entry had no footage), or whose clip is not here, still names the entry that leads.
+  ...(cover ? { cover: cover.clip && cover.still && map[cover.clip] && map[cover.still] ? { ...cover, clip: map[cover.clip], still: map[cover.still] } : { item: cover.item } } : {}),
 }));
 const local = localEditions[0]?.items ?? [];
 type View = "issue" | "grid" | "index";

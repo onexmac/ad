@@ -371,7 +371,11 @@ export function MagazineScreen({
     const got = pickFor(want, taste);
     return { watched: want.own, sources: got.sources.length, random: got.random.length };
   };
-  const items = useMemo(() => [...ed.items, ...suggested], [ed, suggested]);
+  // The cover's entry is in the issue whatever the mix picked: any watched entry can be the cover (scripts/updatr/cover.mjs).
+  const items = useMemo(() => {
+    const lead = ed.cover && !ed.items.some((i) => i.id === ed.cover!.item) && !suggested.some((i) => i.id === ed.cover!.item) ? ed.suggestions.find((i) => i.id === ed.cover!.item) : undefined;
+    return [...ed.items, ...(lead ? [{ ...lead, suggested: { reason: null } }] : []), ...suggested];
+  }, [ed, suggested]);
   // Of what the reader follows, what the mix leaves out of the stories this
   // time: the least important first, never the cover's.
   const benched = useMemo(() => {
@@ -628,7 +632,7 @@ export function MagazineScreen({
     posters: shownPosters,
     posterItem: (n) => posterItems.get(posterId(n)) ?? posterItem(n, byId[n.franchise], ed.items),
     // The cover's clip, while the entry it is of leads the issue.
-    clip: ed.cover && issue.cover?.id === ed.cover.item ? ed.cover : undefined,
+    clip: ed.cover?.clip && issue.cover?.id === ed.cover.item ? ed.cover : undefined,
     issueNo,
     own: ed.items.length - benched.size,
     suggested: suggested.length,

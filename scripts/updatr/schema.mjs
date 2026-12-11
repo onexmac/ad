@@ -180,8 +180,11 @@ export const Stored = z.object({
 /** The cover's clip (scripts/updatr/cover.mjs) and the entry it is of. */
 export const StoredCover = z.object({
   item: z.string(),
-  clip: z.string(),
-  still: z.string(),
+  /** None when its entry had no footage to cut (scripts/updatr/cover.mjs): the cover is then the entry's own picture. */
+  clip: z.string().optional(),
+  still: z.string().optional(),
+  /** The day it was made: one a day. */
+  day: z.string().optional(),
   name: z.string().optional(),
   source: z.string().optional(),
   url: z.string().optional(),

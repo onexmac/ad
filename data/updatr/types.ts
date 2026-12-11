@@ -112,8 +112,11 @@ export type Item = {
  */
 export type Cover = {
   item: string;
-  clip: string;
-  still: string;
+  /** None when its entry had no footage to cut (scripts/updatr/cover.mjs): the cover is then the entry's own picture. */
+  clip?: string;
+  still?: string;
+  /** The day it was made. */
+  day?: string;
   /** Whose footage it is: the trailer's name, where it is from and its page. */
   name?: string;
   source?: string;
