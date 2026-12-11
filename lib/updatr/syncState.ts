@@ -1,7 +1,8 @@
 /**
  * What Updatr keeps about its reader, in the shape the devices and the server
  * share: the taste log (verdicts, follows, reads), the followed entries, the
- * entries already opened, the algorithm's mix and the reader's comments.
+ * entries already opened, the algorithm's mix, the reader's comments and the
+ * entries they saved.
  * Plain data, and two rules:
  *
  * - merge: for the same thing, whichever side touched it last wins; a thing
@@ -41,7 +42,17 @@ export type SyncState = {
   mix?: Mix;
   /** By entry id: the reader's comment on it (the like fan's top choice), or the mark left where one was taken back. */
   comments?: Record<string, Comment>;
+  /** By entry id: saved for later (the bookmark's right choice) or not, since when, and the entry's card, so it outlives its edition. */
+  saved?: Record<string, Saved>;
 };
+
+/**
+ * A saved entry's card: enough of it to list it and open its page once its
+ * edition is gone (none is kept past 16 days). Words cut to size, links only
+ * to the web or to the app's own pictures.
+ */
+export type Card = { title: string; dek?: string; image?: string; url?: string; source?: string; franchise?: string; date?: string };
+export type Saved = { at: number; on: boolean; card?: Card };
 
 /**
  * A comment, in the reader's own words, on one entry (lib/updatr/comments.ts).
@@ -71,6 +82,7 @@ const MAX_WATCH = 500;
 const MAX_SEEN = 1500;
 const MAX_FEATURES = 24;
 const MAX_COMMENTS = 300;
+const MAX_SAVED = 300;
 
 const ID = /^[a-z0-9][a-z0-9._:-]{0,79}$/i;
 const FEATURE = /^[\p{L}\p{N}][\p{L}\p{N} ._:#+&'-]{0,59}$/u;
@@ -80,6 +92,30 @@ const time = (v: unknown, now: number): number | null =>
   typeof v === "number" && Number.isFinite(v) && v >= 0 && v < now + 86_400_000 ? Math.floor(v) : null;
 
 const isObject = (v: unknown): v is Record<string, unknown> => !!v && typeof v === "object" && !Array.isArray(v);
+
+/** A line of a card: a string, control characters out, spaces closed up, cut to `max`. */
+const line = (raw: unknown, max: number) => {
+  if (typeof raw !== "string") return undefined;
+  const t = raw.replace(/[\u0000-\u001F\u007F\u200B-\u200F\u202A-\u202E\u2066-\u2069]/g, " ").replace(/\s+/g, " ").trim().slice(0, max).trim();
+  return t || undefined;
+};
+/** A link of a card: to the web, or to the app's own files. */
+const LINK = /^(https:\/\/|\/kit\/updatr\/)[^\s"'<>\\]{1,600}$/;
+const link = (raw: unknown) => (typeof raw === "string" && LINK.test(raw) ? raw : undefined);
+/** A card as it arrives: a title or nothing; the rest only where it fits. */
+export function cleanCard(raw: unknown): Card | undefined {
+  if (!isObject(raw)) return undefined;
+  const title = line(raw.title, 200);
+  if (!title) return undefined;
+  const card: Card = { title };
+  const dek = line(raw.dek, 300);
+  const image = link(raw.image);
+  const url = link(raw.url);
+  const source = line(raw.source, 80);
+  const franchise = typeof raw.franchise === "string" && ID.test(raw.franchise) ? raw.franchise : undefined;
+  const date = typeof raw.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(raw.date) ? raw.date : undefined;
+  return { ...card, ...(dek ? { dek } : {}), ...(image ? { image } : {}), ...(url ? { url } : {}), ...(source ? { source } : {}), ...(franchise ? { franchise } : {}), ...(date ? { date } : {}) };
+}
 
 const points = (v: unknown) => (typeof v === "number" && Number.isInteger(v) && v >= 0 && v <= 100 ? v : null);
 /** A mix as it arrives: whole points, none negative, a hundred at most between Watched and Sources. */
@@ -144,6 +180,16 @@ export function clean(input: unknown, now = Date.now()): SyncState {
       if (text) comments[id] = { at, text };
     }
   }
+  const saved: Record<string, Saved> = {};
+  if (isObject(input.saved)) {
+    for (const [id, raw] of Object.entries(input.saved)) {
+      if (!ID.test(id) || !isObject(raw) || typeof raw.on !== "boolean") continue;
+      const at = time(raw.at, now);
+      if (at === null) continue;
+      const card = raw.on ? cleanCard(raw.card) : undefined;
+      saved[id] = { at, on: raw.on, ...(card ? { card } : {}) };
+    }
+  }
   return {
     v: 1,
     taste: newest(taste, MAX_TASTE),
@@ -151,6 +197,7 @@ export function clean(input: unknown, now = Date.now()): SyncState {
     seen,
     ...(mix ? { mix } : {}),
     ...(Object.keys(comments).length ? { comments: newest(comments, MAX_COMMENTS) } : {}),
+    ...(Object.keys(saved).length ? { saved: newest(saved, MAX_SAVED) } : {}),
   };
 }
 
@@ -178,6 +225,9 @@ export function merge(a: SyncState, b: SyncState): SyncState {
   const mix = !a.mix ? b.mix : !b.mix || a.mix.at >= b.mix.at ? a.mix : b.mix;
   const comments: Record<string, Comment> = { ...(a.comments ?? {}) };
   for (const [k, m] of Object.entries(b.comments ?? {})) if (!comments[k] || m.at > comments[k].at) comments[k] = m;
+  const saved: Record<string, Saved> = { ...(a.saved ?? {}) };
+  // The same answer on both sides: the one that carries the card.
+  for (const [k, m] of Object.entries(b.saved ?? {})) if (!saved[k] || m.at > saved[k].at || (m.at === saved[k].at && !saved[k].card && m.card)) saved[k] = m;
   return {
     v: 1,
     taste: newest(taste, MAX_TASTE),
@@ -185,6 +235,7 @@ export function merge(a: SyncState, b: SyncState): SyncState {
     seen,
     ...(mix ? { mix } : {}),
     ...(Object.keys(comments).length ? { comments: newest(comments, MAX_COMMENTS) } : {}),
+    ...(Object.keys(saved).length ? { saved: newest(saved, MAX_SAVED) } : {}),
   };
 }
 
@@ -203,6 +254,9 @@ export function same(a: SyncState, b: SyncState): boolean {
       Object.keys(s.comments ?? {})
         .sort()
         .map((k) => [k, s.comments![k].at, s.comments![k].gone ? 1 : 0]),
+      Object.keys(s.saved ?? {})
+        .sort()
+        .map((k) => [k, s.saved![k].at, s.saved![k].on, s.saved![k].card ? 1 : 0]),
     ]);
   return flat(a) === flat(b);
 }

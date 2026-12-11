@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { createContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { animate, motion, useMotionValue, useMotionValueEvent, useTransform, type MotionValue } from "motion/react";
 import { springs } from "@/lib/histok/springs";
 import { haptic } from "@/lib/histok/haptic";
@@ -47,6 +47,9 @@ function monthsOf(year: number, lastMonth: number): Month[] {
 }
 
 const short = (iso: string) => `${iso.slice(8, 10)}.${iso.slice(5, 7)}`;
+
+/** The sheet's pick, for what it holds in place of the months (`children`): up and away, then that issue. */
+export const SheetPick = createContext<((n: number) => void) | null>(null);
 
 /** Revealed above the page as it is pulled down from the top. Render it before the page. */
 export function EditionsReadout({
@@ -109,6 +112,13 @@ export function EditionsReadout({
  * Pick a week to fetch that issue.
  * It drops in from the top (where the pull came from) and leaves the same way:
  * the Close button, Escape, a push on past its end, or a right swipe.
+ *
+ * Given `children`, the sheet holds them instead of the months, with no
+ * chrome at its foot (the folio paint: what the reader saved above the two
+ * weeks of editions, components/updatr/Saved.tsx); they get the sheet's pick
+ * (SheetPick).
+ * A slide that starts on something marked `data-own-x` is that thing's, not
+ * the sheet's swipe away.
  */
 export function Editions({
   issueNo,
@@ -119,6 +129,7 @@ export function Editions({
   onPick,
   onClose,
   shown,
+  children,
 }: {
   /** The issue in view. */
   issueNo: number;
@@ -134,6 +145,8 @@ export function Editions({
   onClose: () => void;
   /** How much of the screen the sheet covers, 0 to 1, as it drops in and leaves (up or by a swipe). */
   shown?: MotionValue<number>;
+  /** What the sheet holds in place of the months (its pick: SheetPick). */
+  children?: ReactNode;
 }) {
   // Today in Costa Rica (UTC−6 all year): the red dot's day.
   const [today] = useState(() => new Date(Date.now() - 6 * 3600 * 1000).toISOString().slice(0, 10));
@@ -215,15 +228,17 @@ export function Editions({
     let vy = 0;
     let armed = false;
     let dragged = false;
+    let ownX = false;
     const arm = (on: boolean) => {
       if (on === armed) return;
       armed = on;
       setEndArmed(on);
       if (on) haptic.select();
     };
-    const begin = (x: number, yy: number) => {
+    const begin = (x: number, yy: number, target: EventTarget | null) => {
       if (leaving.current) return;
       mode = "pending";
+      ownX = target instanceof Element && !!target.closest("[data-own-x]");
       sx = x;
       sy = yy;
       atEnd = el.scrollTop >= el.scrollHeight - el.clientHeight - 1;
@@ -240,7 +255,7 @@ export function Editions({
           if (atEnd && dy < 0 && cancelable) prevent();
           return;
         }
-        if (Math.abs(dx) > Math.abs(dy) && dx > 0) mode = "swipe";
+        if (Math.abs(dx) > Math.abs(dy) && dx > 0 && !ownX) mode = "swipe";
         else if (atEnd && dy < 0 && Math.abs(dy) >= Math.abs(dx)) mode = "end";
         else {
           mode = "native";
@@ -285,7 +300,7 @@ export function Editions({
         else animate(endRaw, 0, { ...CANCEL_SPRING, velocity: -rvy });
       }
     };
-    const ts = (e: TouchEvent) => (e.touches.length === 1 ? begin(e.touches[0].clientX, e.touches[0].clientY) : (mode = "native"));
+    const ts = (e: TouchEvent) => (e.touches.length === 1 ? begin(e.touches[0].clientX, e.touches[0].clientY, e.target) : (mode = "native"));
     const tm = (e: TouchEvent) =>
       e.touches.length === 1 && move(e.touches[0].clientX, e.touches[0].clientY, e.cancelable, () => e.preventDefault());
     const tc = () => {
@@ -294,7 +309,7 @@ export function Editions({
       animate(swipeX, 0, CANCEL_SPRING);
       animate(endRaw, 0, CANCEL_SPRING);
     };
-    const pd = (e: PointerEvent) => e.pointerType === "mouse" && e.button === 0 && begin(e.clientX, e.clientY);
+    const pd = (e: PointerEvent) => e.pointerType === "mouse" && e.button === 0 && begin(e.clientX, e.clientY, e.target);
     const pm = (e: PointerEvent) => e.pointerType === "mouse" && move(e.clientX, e.clientY, true, () => e.preventDefault());
     const pu = (e: PointerEvent) => e.pointerType === "mouse" && end();
     const click = (e: MouseEvent) => {
@@ -336,13 +351,15 @@ export function Editions({
   const viewDay = issueDate && issueDate >= viewFrom && issueDate <= viewTo ? issueDate : viewTo;
 
   return (
-    <div className="u-framed z-[45]" role="dialog" aria-modal="true" aria-label="Past editions">
+    <div className="u-framed z-[45]" role="dialog" aria-modal="true" aria-label={children ? "Saved and editions" : "Past editions"}>
       <motion.div className="absolute inset-0 bg-scrim" style={{ opacity: veil }} />
       <motion.div
         ref={sheet}
+        data-sheet=""
         className="absolute inset-0 overflow-y-auto overscroll-none bg-ground [scrollbar-gutter:stable]"
         style={{ y: sheetY, x: swipeX, scale, borderRadius: radius, transformOrigin: "50% 0%", touchAction: "pan-y" }}
       >
+        {children ? <SheetPick.Provider value={pick}>{children}</SheetPick.Provider> : (
         <div className="mx-auto w-full max-w-[520px] px-6 pb-[calc(var(--sab)+140px)] pt-[calc(var(--sat)+28px)]">
           <div className="mono flex items-center justify-between text-ink-soft">
             <span className="flex items-center gap-2">
@@ -431,6 +448,7 @@ export function Editions({
             </p>
           </div>
         </div>
+        )}
       </motion.div>
 
       {/* The way out, revealed as the calendar is pushed past its end. */}
@@ -444,7 +462,8 @@ export function Editions({
         </span>
       </motion.div>
 
-      {/* Bottom chrome: close, under the thumb. */}
+      {/* Bottom chrome: close, under the thumb (the months only). */}
+      {children ? null : (
       <div className="pointer-events-none absolute inset-x-0 bottom-0">
         <div className="absolute inset-x-0 bottom-0 h-[calc(110px+var(--sab))] bg-gradient-to-t from-ground via-ground/80 to-transparent" />
         <div className="relative mx-auto flex max-w-[520px] items-center justify-between px-4 pb-[calc(var(--sab)+16px)]">
@@ -464,6 +483,7 @@ export function Editions({
           <span className="mono bg-ground/85 px-3 py-2 text-ink-soft backdrop-blur-md">Pick a week</span>
         </div>
       </div>
+      )}
     </div>
   );
 }

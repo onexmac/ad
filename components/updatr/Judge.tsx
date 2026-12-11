@@ -66,7 +66,7 @@ const smooth = (a: number, b: number, v: number) => {
 let shut: (() => void) | null = null;
 
 /** The next click after a slide is the slide's, not a tap on what was under the finger. */
-function swallowClick() {
+export function swallowClick() {
   const s = (e: Event) => {
     e.stopPropagation();
     e.preventDefault();
@@ -372,10 +372,10 @@ const CUTS = Array.from({ length: COLUMNS + 1 }, (_, k) => (k === 0 ? 0 : k === 
  * clip on the one picture element, never a copy laid over it; slid back it
  * returns the same way.
  */
-function glitchAt(v: number) {
+function glitchAt(v: number, rightward = false) {
   if (v <= SWEEP_FROM) return "none";
-  // Gone: drawn to nothing at the side the edge ends on (the left).
-  if (v >= SWEEP_TO) return "inset(0% 100% 0% 0%)";
+  // Gone: drawn to nothing at the side the edge ends on (the left; slid right, the right).
+  if (v >= SWEEP_TO) return rightward ? "inset(0% 0% 0% 100%)" : "inset(0% 100% 0% 0%)";
   const p = ((v - SWEEP_FROM) / (SWEEP_TO - SWEEP_FROM)) * (100 + EDGE) - EDGE / 2;
   const s = Math.floor(v * FLICKERS);
   const bands: [number, number][] = [];
@@ -388,19 +388,17 @@ function glitchAt(v: number) {
     if (last && Math.abs(last[1] - a) < 0.001) last[1] = b;
     else bands.push([a, b]);
   }
-  if (!bands.length) return "inset(0% 100% 0% 0%)";
+  if (!bands.length) return rightward ? "inset(0% 0% 0% 100%)" : "inset(0% 100% 0% 0%)";
   if (bands.length === 1 && bands[0][0] <= 0 && bands[0][1] >= 100) return "none";
-  // Worked from the left, drawn from the right: the edge leaves with the finger.
-  const poly = bands
-    .map(([a, b]) => [100 - b, 100 - a])
-    .reverse()
+  // Worked from the left, drawn from the right: the edge leaves with the finger (slid right, drawn as worked).
+  const poly = (rightward ? bands : bands.map(([a, b]) => [100 - b, 100 - a]).reverse())
     .map(([a, b]) => `${a.toFixed(2)}% 0%, ${a.toFixed(2)}% 100%, ${b.toFixed(2)}% 100%, ${b.toFixed(2)}% 0%`).join(", ");
   return `polygon(${poly})`;
 }
 
-/** The style that glitches the picture's own box out as `out` grows (and back in as it falls). */
-export function useGlitch(out: MotionValue<number>) {
-  const clipPath = useTransform(out, (v) => glitchAt(v));
+/** The style that glitches the picture's own box out as `out` grows (and back in as it falls); `rightward`, for a slide to the right. */
+export function useGlitch(out: MotionValue<number>, rightward = false) {
+  const clipPath = useTransform(out, (v) => glitchAt(v, rightward));
   return { clipPath };
 }
 

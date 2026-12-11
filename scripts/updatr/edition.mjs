@@ -5,7 +5,7 @@
  *   node scripts/updatr/edition.mjs                 update this week's edition by the s2 engine's rules
  *   node scripts/updatr/edition.mjs --audit         the same, with the weekly audit's research on top
  *   node scripts/updatr/edition.mjs --from b.json   use a brief written elsewhere (same shape as the model's)
- *   node scripts/updatr/edition.mjs --manifest      only rebuild the list the app loads
+ *   node scripts/updatr/edition.mjs --manifest      only prune (16 days) and rebuild the list the app loads
  *   node scripts/updatr/edition.mjs --edition refresh|full   the day's later editions (below)
  *
  * Three editions a day (Marcos, 8 Dec: "Daily let's do it at 6am. And have a
@@ -54,6 +54,7 @@
  * checked and held by their faces (photocheck.mjs, faces.mjs)
  * → the cover's clip, once a day (scripts/updatr/cover.mjs)
  * → data/updatr/<year>-W<week>.json, checked against the schema → the
+ * prune (nothing older than 16 days, prune() below) → the
  * manifest (data/updatr/index.ts) and public/kit/updatr/latest.json, which
  * the app checks when the reader pulls past the bottom of the issue.
  * Run daily by .github/workflows/updatr.yml.
@@ -67,7 +68,7 @@ import { checkVideo, parseYouTube } from "./video.mjs";
 import { CHANNELS, REVEALS, SHORTS, TRAILERS, channelShorts, channelTrailers, isReel, isShort, readUploads } from "./channels.mjs";
 import { posterVideos } from "./posters.mjs";
 import { readerTaste } from "./reader.mjs";
-import { coverName, coverNames, hasCover, makeCover, pruneCovers } from "./cover.mjs";
+import { coverName, coverNames, hasCover, makeCover, nameIn, pruneCovers } from "./cover.mjs";
 import { RULES, s2Brief } from "./s2/index.mjs";
 import { capOf, costOf, openStore } from "./s2/store.mjs";
 import { isScreen, sameFilm, screenTrailers } from "./s2/screen.mjs";
@@ -81,8 +82,8 @@ import { tagEntries } from "./s2/tag.mjs";
 import { readComments } from "./s2/comments.mjs";
 // The magazines' two lanes (Featured's articles, the Photoshoots), apart from the games' everywhere.
 const isMagz = (e) => isMagazine(e) || isShoot(e);
-import { datePosters } from "./s2/dates.mjs";
-import { aboutTrailers, aboutVideos } from "./s2/about.mjs";
+import { datePosters, dateWatched } from "./s2/dates.mjs";
+import { aboutPieces, aboutTrailers, aboutVideos } from "./s2/about.mjs";
 import { fillStories } from "./s2/fill.mjs";
 import { fold, namesOf } from "../../lib/updatr/tells.mjs";
 
@@ -91,6 +92,8 @@ const DATA = path.join(ROOT, "data/updatr");
 const LATEST = path.join(ROOT, "public/kit/updatr/latest.json");
 /** How many weekly editions the app carries. */
 const KEEP = 12;
+/** No edition is kept older than this many days (Marcos, 11 Dec: "we are not going to keep any edition older than 16 days. Routine that"). */
+const KEEP_DAYS = 16;
 /** How many suggestions a week keeps (newest first): enough for a whole morning's edition from Sources, on a day the others come up short (perRun in data/updatr/s2.json: 36, the full run's 64). The channels' trailers are counted apart (channels.mjs). */
 const POOL = 48;
 /** How many of Random's a week keeps (newest first): from any top source, on the reader's topics (lib/updatr/mix.ts). */
@@ -134,7 +137,37 @@ async function onDisk() {
   return list.sort((a, b) => b.raw.year - a.raw.year || b.raw.week - a.raw.week);
 }
 
+/**
+ * The routine (every run, and --manifest): nothing older than KEEP_DAYS stays.
+ * A week last written before the line goes whole, its cover with it (below);
+ * in a week the line crosses, the stories, trailers and Shorts that came
+ * before it (Stored.added) go and the rest stays. A week written before the
+ * stamp has no days of its own and goes by its last one.
+ */
+async function prune() {
+  const cutoff = new Date(Date.parse(`${crToday()}T12:00:00Z`) - KEEP_DAYS * 86400000).toISOString().slice(0, 10);
+  for (const { file, raw } of await onDisk()) {
+    if (!raw.date || raw.date < cutoff) {
+      await fs.rm(path.join(DATA, file));
+      console.log(`prune: ${file} (last written ${raw.date ?? "?"}) is older than ${KEEP_DAYS} days, gone`);
+      continue;
+    }
+    let cut = 0;
+    for (const key of ["items", "suggestions"]) {
+      if (!Array.isArray(raw[key])) continue;
+      const kept = raw[key].filter((e) => !e.added || e.added >= cutoff);
+      cut += raw[key].length - kept.length;
+      raw[key] = kept;
+    }
+    if (cut) {
+      await fs.writeFile(path.join(DATA, file), JSON.stringify(raw, null, 2) + "\n");
+      console.log(`prune: ${file}, ${cut} entries from before ${cutoff} gone`);
+    }
+  }
+}
+
 async function writeManifest() {
+  await prune();
   const list = (await onDisk()).slice(0, KEEP);
   const body = `// Written by scripts/updatr/edition.mjs: the editions the app carries, newest first.
 // Do not edit by hand; run \`node scripts/updatr/edition.mjs --manifest\`.
@@ -535,6 +568,8 @@ async function main() {
         score: steer ? (a) => steer.score(steer.of({ ...a, franchise: "magz", tags: [a.home?.beat] }, null)).points : null,
         // A summary under each of today's long videos (s2/about.mjs), within the month's cap.
         summarize: s2 ? (list) => aboutVideos({ list, date, store: s2.store, cap: capOf(RULES) }) : null,
+        // A standfirst for each of today's new pieces (s2/about.mjs), within the month's cap.
+        standfirst: s2 ? (list) => aboutPieces({ list, date, store: s2.store, cap: capOf(RULES) }) : null,
       });
     } catch (err) {
       console.warn(`magz: skipped (${err instanceof Error ? err.message : err})`);
@@ -645,6 +680,12 @@ async function main() {
     const dated = await datePosters({ entries: items, official: s2.official, posters: oldPosters, fresh: clean.next, date, store: s2.store, cap: capOf(RULES) });
     posters = [...clean.next.filter((n) => !dated.some((d) => d.franchise === n.franchise)), ...dated];
   }
+  // The entries the reader follows, dated beside the games' posters (s2/dates.mjs, dateWatched): by their own date, else one small query each, a few a run.
+  let watching = current?.watching ?? previous?.watching ?? [];
+  if (s2 && !refresh && taste?.ids?.follows?.length) {
+    const held = [...before.flatMap((e) => [...(e.raw.items ?? []), ...(e.raw.suggestions ?? [])]), ...shot, ...magz, ...shoots];
+    watching = await dateWatched({ ids: taste.ids.follows, entries: held, old: watching, date, store: s2.store, cap: capOf(RULES) });
+  }
   // Each poster's video: the update's own, among the uploads and the stories' videos (posters.mjs).
   const next = refresh
     ? (current?.next ?? [])
@@ -673,6 +714,7 @@ async function main() {
     items: shot.slice(0, lead).map(store),
     suggestions: [...shot.slice(lead), ...magz, ...shoots].map(store),
     next,
+    ...(watching.length ? { watching } : {}),
     ...(current?.cover ? { cover: current.cover } : {}),
     run,
   });
@@ -684,14 +726,24 @@ async function main() {
   // the app shows the cover story's picture.
   const led = [...new Set([...(current?.led ?? []), ...(current?.cover ? [current.cover.item] : [])])];
   if (led.length) edition.led = led;
-  const today = !!current?.cover && path.basename(current.cover.clip, ".mp4") === coverName(edition);
+  // The trailers this week's covers were cut from, and last week's last one, so a new day's clip is never one seen
+  // before (Marcos, 11 Dec: "If it ran why it has the same cover as yesterday?").
+  const shown = [...new Set([...(current?.shown ?? []), ...[current?.cover?.trailer, previous?.cover?.trailer].filter((t) => typeof t === "number")])];
+  if (shown.length) edition.shown = shown;
+  const today = !!current?.cover && (current.cover.clip ? path.basename(current.cover.clip, ".mp4") === coverName(edition) : current.cover.day === edition.date);
   if (!flag("no-cover") && !today) {
     try {
-      const last = current?.cover && (current.items ?? []).find((i) => i.id === current.cover.item);
-      const cover = await makeCover(edition, FRANCHISES, { force: true, avoid: led, not: last?.franchise ?? null });
+      const last = current?.cover && [...(current.items ?? []), ...(current.suggestions ?? [])].find((i) => i.id === current.cover.item);
+      // The last cover's subject: a followed game's, else its entry's name (cover.mjs, pickStory).
+      const not = last ? (FRANCHISES.some((f) => f.steam && f.id === last.franchise) ? last.franchise : nameIn(last.title).toLowerCase()) : null;
+      // What the reader marked to watch: today's entries on it can be the cover too.
+      const entries = new Map([...before.flatMap((e) => [...(e.raw.items ?? []), ...(e.raw.suggestions ?? [])]), ...edition.items, ...edition.suggestions].map((e) => [e.id, e]));
+      const follows = (taste?.ids?.follows ?? []).map((id) => entries.get(id)).filter(Boolean).map((e) => ({ id: e.id, title: e.title }));
+      const cover = await makeCover(edition, FRANCHISES, { force: true, avoid: led, not, shown, follows });
       if (cover) {
         edition.cover = cover;
         edition.led = [...new Set([...led, cover.item])];
+        if (cover.trailer) edition.shown = [...new Set([...shown, cover.trailer])];
       }
     } catch (err) {
       console.warn(`cover: skipped (${err instanceof Error ? err.message : err})`);

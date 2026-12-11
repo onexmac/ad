@@ -1,7 +1,7 @@
 /**
  * Which Updatr this is: the app itself, or one of its labs (Eva lingo, the
  * repo's CLAUDE.md), built as an artifact with `node scripts/updatr/artifact/
- * build.mjs <out> eva00|eva01|eva02|eva05`, which defines __UPDATR_LAB__.
+ * build.mjs <out> eva00|eva01|eva02|eva05|eva07`, which defines __UPDATR_LAB__.
  *
  * The app took eva01's look, `hyperion` (Marcos, 6 Dec: "Can we apply it to
  * the app?"), set by the book: of three cuts tried side by side (a glossy, this
@@ -19,15 +19,19 @@
  *   between 00 and 01 but more image heavy"), plus the workshop's bench. It
  *   was the app's look and eva01 until folio took both (Marcos, 10 Dec: "Save
  *   01 somewhere over the repo and as for the artifacts eva01 is now eva05");
- * - the app, eva01 and eva02 · hyperion in the folio paint (PAINT, below):
- *   hyperion's pages, every motion and gesture theirs, in another coat: a
- *   literary magazine's (Marcos, 9 Dec: "Contemporary Literary Editorial
- *   Minimalism. With influence of fine art and Noema's typography treatment
- *   … a very bold coat of paint"), with folio's own pages, dealt by s2's
- *   layout (lib/updatr/layout.mjs). eva01 is the app plus the workshop's
- *   bench; eva02 is the next release as the app plays it. folio's first
- *   look, spine (an editorial column, components/updatr/looks/spine.tsx), is
- *   still in the tree and no lab wears it.
+ * - the app, eva01, eva02 and eva07 · hyperion in the folio paint (PAINT,
+ *   below): hyperion's pages, every motion and gesture theirs, in another
+ *   coat: a literary magazine's (Marcos, 9 Dec: "Contemporary Literary
+ *   Editorial Minimalism. With influence of fine art and Noema's typography
+ *   treatment … a very bold coat of paint"), with folio's own pages, dealt by
+ *   s2's layout (lib/updatr/layout.mjs). The app, eva01 and eva02 are the
+ *   quiet cut (CUT, below), live since 11 Dec (Marcos: "Hasshin"); eva01
+ *   with the workshop's bench, eva02 the next release as the app plays it;
+ *   eva07 is folio as eva01 was before the quiet cut came over, with the
+ *   bench, parked (Marcos, 11 Dec: "let's move this to eva01; previous one
+ *   goes to eva07"). folio's first look, spine (an editorial column,
+ *   components/updatr/looks/spine.tsx), is still in the tree and no lab
+ *   wears it.
  *
  * A look is other values for the tokens and another face for the words
  * (globals.css and its looks/ folder). noir keeps the old issue's pages
@@ -37,7 +41,7 @@
 declare const __UPDATR_LAB__: string | undefined;
 declare const __UPDATR_PREVIEW__: boolean | undefined;
 
-export type Lab = "app" | "eva00" | "eva01" | "eva02" | "eva05";
+export type Lab = "app" | "eva00" | "eva01" | "eva02" | "eva05" | "eva07";
 export type Look = "paper" | "noir" | "hyperion" | "spine";
 /**
  * A paint: another coat over a look's own pages, in CSS alone, so whatever
@@ -61,11 +65,24 @@ export const PREVIEW = LAB !== "app" || typeof __UPDATR_PREVIEW__ !== "undefined
 
 export const firstLook: Look = LAB === "eva00" ? "noir" : "hyperion";
 
-/** The app, eva01 and eva02 wear hyperion in the folio paint; eva00 and eva05 wear their look bare. */
+/** The app, eva01, eva02 and eva07 wear hyperion in the folio paint; eva00 and eva05 wear their look bare. */
 export const PAINT: Paint | undefined = LAB === "eva00" || LAB === "eva05" ? undefined : "folio";
 
-/** The workshop's bench (made-up dates, more posters, a new edition, the colophon): eva01, and eva05 kept with it. */
-export const BENCH = LAB === "eva01" || LAB === "eva05";
+/**
+ * A cut: another set of pages in the same paint. The quiet one is the app's,
+ * eva01's and eva02's, all but eva07 in the folio paint; begun in eva02, moved
+ * to the workshop the same day and sent live from it (Marcos, 11 Dec:
+ * "let's move this to eva01"; first: "Let's rethink eva02, way more minimal, always
+ * contemporary editorial. Remove the header, cleaner less repetitive ui, no
+ * more than 2 posts per page. 3 on rare occasions"): no rail heading a page
+ * (the round key carries its number); one piece a page or two, three only
+ * rarely (lib/updatr/layout.mjs, QUIET_LAYOUTS; components/updatr/looks/
+ * quiet.tsx). It rides on the root as `data-cut`.
+ */
+export const CUT: "quiet" | undefined = PAINT === "folio" && LAB !== "eva07" ? "quiet" : undefined;
+
+/** The workshop's bench (made-up dates, more posters, a new edition, the colophon): eva01, and eva05 and eva07 kept with it. */
+export const BENCH = LAB === "eva01" || LAB === "eva05" || LAB === "eva07";
 
 /**
  * A picture at rest and lifted (components/updatr/HoldImage.tsx): the looks

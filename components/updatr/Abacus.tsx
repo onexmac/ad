@@ -26,8 +26,18 @@ const SPARE = 56;
 const REACH = 1.15;
 /** How fast the beads follow the page: their share of the way each sixtieth of a second. */
 const FOLLOW = 0.28;
-/** Shown this long after the scroll stops, unless a finger is on it (Marcos, 8 Dec: "Tiny boxes should hide after two seconds into the menu box"; then 10 Dec: "hide the menu box line sooner. User press it by mistake trying to pick a short"). */
-const LINGER_MS = 800;
+/**
+ * Shown this long, unless a finger is on it, after the scroll stops and after
+ * it has risen whole, whichever comes later: up, a beat, down, for every page
+ * a flick turns (Marcos, 8 Dec: "Tiny boxes should hide after two seconds into
+ * the menu box"; 10 Dec: "hide the menu box line sooner. User press it by
+ * mistake trying to pick a short"; 11 Dec: "make it last 0.5 plus animations
+ * so it feels like after a user flicks it goes up and down when changing a
+ * page").
+ */
+const LINGER_MS = 500;
+/** How long it takes to rise (hyperion.css, .abacus-on .abacus-tape): its beat starts once it is up. */
+const RISE_MS = 500;
 
 
 /**
@@ -46,7 +56,7 @@ const LINGER_MS = 800;
  * A finger on the line goes through the sections as it slides: each bead it
  * passes takes the issue straight to that section's first page, with a tick,
  * and the line stays while the finger is on it. Then it slides back down into the
- * box two seconds after the scroll stops.
+ * box, half a second after it is up and the scroll has stopped (LINGER_MS).
  *
  * It also rises from the box itself (Marcos, 8 Dec: "While closed, sliding
  * up in the menu box should bring the slider (and be able to interact in the
@@ -95,6 +105,7 @@ export function Abacus({
   const hereRef = useRef(0);
   const scrub = useRef<{ id: number; at: number } | null>(null);
   const linger = useRef(0);
+  const risen = useRef(-Infinity);
   const tops = useRef<number[]>([]);
   const centre = useRef(0);
   const target = useRef(0);
@@ -164,9 +175,21 @@ export function Abacus({
 
   const hideLater = () => {
     window.clearTimeout(linger.current);
-    linger.current = window.setTimeout(() => {
-      if (!scrub.current && !lift.current) setShown(false);
-    }, LINGER_MS);
+    const up = risen.current + RISE_MS + LINGER_MS - performance.now();
+    linger.current = window.setTimeout(
+      () => {
+        if (!scrub.current && !lift.current) {
+          risen.current = -Infinity;
+          setShown(false);
+        }
+      },
+      Math.max(LINGER_MS, up),
+    );
+  };
+  /** Up: when it began to rise, so its beat waits for it (hideLater). */
+  const rise = () => {
+    if (risen.current === -Infinity) risen.current = performance.now();
+    setShown(true);
   };
 
   // Laid out before the first paint, where the issue is; which bead is lit, a frame on.
@@ -186,7 +209,7 @@ export function Abacus({
       if (hidden) return;
       if (!scrub.current) measure();
       follow();
-      setShown(true);
+      rise();
       hideLater();
     };
     const onResize = () => {
@@ -251,7 +274,7 @@ export function Abacus({
         measure();
         follow();
         lift.current = { engaged: false, from: hereRef.current, top0: scrollTop(), at: hereRef.current };
-        setShown(true);
+        rise();
         haptic.select();
         return true;
       },

@@ -28,23 +28,28 @@ import { ItemLike } from "./ItemLike";
 import { CommentHost } from "./CommentBox";
 import { PressLike } from "./PressLike";
 import { Poster, demoNext, moreNext, orderNext } from "./NextUp";
-import { BENCH, LAB, LEADS, PAINT, TONES, firstLook, type LeadKind } from "@/lib/updatr/lab";
+import { BENCH, CUT, LAB, LEADS, PAINT, TONES, firstLook, type LeadKind } from "@/lib/updatr/lab";
 import { PieceStage, type Ctx, type Spec } from "./looks/kit";
 import { NoirDates, NoirNextUp, NoirPapers } from "./looks/noir";
 import { HyIndex, hyperionPages } from "./looks/hyperion";
 import { spinePages } from "./looks/spine";
 import { folioPages } from "./looks/folio";
+import { quietPages } from "./looks/quiet";
 import type { NextUp } from "@/data/updatr/types";
 import { catalog, fetchLatest, LATEST_URL, newer, type Edition } from "@/lib/updatr/editions";
+import { cardOf } from "@/lib/updatr/saved";
 import { BEYOND, markSeen, nudge, pickSuggestions, useFrozenTaste, type FrozenTaste } from "@/lib/updatr/taste";
 import { storiesFor, useFrozenMix, type Parts } from "@/lib/updatr/mix";
 import { AlgorithmPanel } from "./Algorithm";
 import { beginVisit, endVisit } from "@/lib/updatr/telemetry";
 import { TelemetryReadout } from "./Telemetry";
 import { Editions, EditionsReadout } from "./Editions";
+import { SavedSheet } from "./Saved";
 import { Changes } from "./Changes";
 import { NEW_VERSION, NewVersion } from "./NewVersion";
 import { posterId, posterItem } from "@/lib/updatr/posterItem";
+import { watchCards } from "@/lib/updatr/watchCards";
+import { useWatching } from "@/lib/updatr/watch";
 import { Watching } from "./Watching";
 import { Arrow } from "./Arrow";
 import { frameErrors, guardFrames } from "@/lib/updatr/frame-guard";
@@ -366,7 +371,11 @@ export function MagazineScreen({
     const got = pickFor(want, taste);
     return { watched: want.own, sources: got.sources.length, random: got.random.length };
   };
-  const items = useMemo(() => [...ed.items, ...suggested], [ed, suggested]);
+  // The cover's entry is in the issue whatever the mix picked: any watched entry can be the cover (scripts/updatr/cover.mjs).
+  const items = useMemo(() => {
+    const lead = ed.cover && !ed.items.some((i) => i.id === ed.cover!.item) && !suggested.some((i) => i.id === ed.cover!.item) ? ed.suggestions.find((i) => i.id === ed.cover!.item) : undefined;
+    return [...ed.items, ...(lead ? [{ ...lead, suggested: { reason: null } }] : []), ...suggested];
+  }, [ed, suggested]);
   // Of what the reader follows, what the mix leaves out of the stories this
   // time: the least important first, never the cover's.
   const benched = useMemo(() => {
@@ -400,11 +409,21 @@ export function MagazineScreen({
   // week's few don't: its bench key (the colophon). Off at the start, since
   // only the posters with a date show and the doubled list would repeat them.
   const [more, setMore] = useState(false);
-  const shownPosters = useMemo(() => (more ? moreNext(demo ?? posters) : (demo ?? posters)), [more, demo, posters]);
-  // Each poster as a page (lib/updatr/posterItem.ts): a tap opens it as a story opens.
+  // The entries the reader follows join the cards, by their dates (lib/updatr/watchCards.ts).
+  const followed = useWatching();
+  const findEntry = useCallback((id: string) => everything.find((i) => i.id === id) ?? cardOf(id), [everything]);
+  const cards = useMemo(
+    () => orderNext([...posters, ...watchCards(followed.ids, findEntry, eds.find((e) => e.watching?.length)?.watching ?? [], newest.date)], newest.date),
+    [posters, followed.ids, findEntry, eds, newest.date],
+  );
+  const shownPosters = useMemo(() => (more ? moreNext(demo ?? cards) : (demo ?? cards)), [more, demo, cards]);
+  // Each poster as a page (lib/updatr/posterItem.ts): a tap opens it as a story opens; a followed entry's card opens the entry.
   const posterItems = useMemo(
-    () => new Map(shownPosters.map((n) => [posterId(n), posterItem(n, byId[n.franchise], [...ed.items, ...ed.suggestions])])),
-    [shownPosters, byId, ed],
+    () =>
+      new Map(
+        shownPosters.map((n) => [posterId(n), (n.item ? findEntry(n.item) : undefined) ?? posterItem(n, byId[n.franchise], [...ed.items, ...ed.suggestions])]),
+      ),
+    [shownPosters, byId, ed, findEntry],
   );
   // The page arrives wearing the look (the layout). Coming back from an older
   // layout it goes on before the paint, and it comes off for them on the way out.
@@ -447,7 +466,7 @@ export function MagazineScreen({
 
   // An entry opened from Watching may come from an earlier week.
   const openItem = opened
-    ? (items.find((i) => i.id === opened.id) ?? everything.find((i) => i.id === opened.id) ?? posterItems.get(opened.id) ?? null)
+    ? (items.find((i) => i.id === opened.id) ?? everything.find((i) => i.id === opened.id) ?? posterItems.get(opened.id) ?? cardOf(opened.id) ?? null)
     : null;
   // Opened is seen (suggested again only after the rest), and the telemetry's
   // visit (lib/updatr/telemetry.ts): the opening is logged at once, the share
@@ -613,7 +632,7 @@ export function MagazineScreen({
     posters: shownPosters,
     posterItem: (n) => posterItems.get(posterId(n)) ?? posterItem(n, byId[n.franchise], ed.items),
     // The cover's clip, while the entry it is of leads the issue.
-    clip: ed.cover && issue.cover?.id === ed.cover.item ? ed.cover : undefined,
+    clip: ed.cover?.clip && issue.cover?.id === ed.cover.item ? ed.cover : undefined,
     issueNo,
     own: ed.items.length - benched.size,
     suggested: suggested.length,
@@ -630,6 +649,11 @@ export function MagazineScreen({
     cap,
     toc: () => contents.map((c) => ({ ...c, folio: folioOf[c.anchor] })),
     go: springScrollTo,
+    // A saved entry may be from an earlier day or week, or from no edition kept any more (lib/updatr/saved.ts).
+    lookup: (id) => items.find((i) => i.id === id) ?? everything.find((i) => i.id === id) ?? cardOf(id),
+    kept: eds.map((e) => ({ year: e.year, week: e.week, date: e.date, days: e.days ?? [e.date] })),
+    latest,
+    pickIssue: (week) => setFetchTarget({ kind: "issue", week }),
   };
   const own = ed.items.length;
   const fullBleed = { position: "absolute", inset: 0, height: "100%" } as const;
@@ -1431,7 +1455,7 @@ export function MagazineScreen({
     tall: true,
     render: (folio) => (
       <div className="pb-[92px] pt-[calc(28px+var(--sat))]">
-        <Watching items={everything} byId={byId} page={folio} onOpen={(item) => opener.open(item.id, undefined, "b")} />
+        <Watching items={everything} byId={byId} page={folio} onOpen={(item) => opener.open(item.id, undefined, "b")} lookup={cardOf} />
       </div>
     ),
   });
@@ -1587,7 +1611,7 @@ export function MagazineScreen({
   });
 
   // A look with pages of its own brings them; every look ends on the same three.
-  const custom = look === "hyperion" ? (PAINT === "folio" ? folioPages(ctx) : hyperionPages(ctx)) : look === "spine" ? spinePages(ctx) : null;
+  const custom = look === "hyperion" ? (PAINT === "folio" ? (CUT === "quiet" ? quietPages(ctx) : folioPages(ctx)) : hyperionPages(ctx)) : look === "spine" ? spinePages(ctx) : null;
   // What a channel's video is counted among: in hyperion, the pages it is on (the playlists, the Shorts, the wardrobe for a reveal, Film & TV).
   const playlistOf = (item: Item) => (look === "hyperion" ? ([issue.shorts, issue.wardrobe, issue.reels, issue.screen, issue.featured, issue.shoots].find((l) => l.some((i) => i.id === item.id)) ?? issue.reels) : issue.trailers);
   const pages = [...(custom ?? specs), ...tail];
@@ -1675,6 +1699,8 @@ export function MagazineScreen({
           // ...and the abacus, a square a section, rises from the square as the issue scrolls.
           sections={look === "hyperion" ? ctx.toc() : undefined}
           onScrub={scrubTo}
+          // The reading ends with the edition: its ring is full on the last page, before Watching and the archive.
+          readTo={tail[0]?.id}
         />
 
         {calendar ? (
@@ -1692,7 +1718,10 @@ export function MagazineScreen({
               setCalendar(false);
             }}
             shown={calShown}
-          />
+          >
+            {/* The folio paint: what the reader saved, above the two weeks of editions (Saved.tsx). */}
+            {PAINT === "folio" ? <SavedSheet ctx={ctx} /> : undefined}
+          </Editions>
         ) : null}
 
         {fetchTarget !== null ? (

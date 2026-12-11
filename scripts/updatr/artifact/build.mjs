@@ -3,13 +3,19 @@
 // images downloaded and resized next to it (artifacts can't hotlink images).
 //
 //   npm i --no-save esbuild@0.24.2      (once per session)
-//   node scripts/updatr/artifact/build.mjs <outDir> [eva00|eva01|eva02|eva05]
+//   node scripts/updatr/artifact/build.mjs <outDir> [eva00|eva01|eva02|eva05|eva07] [--latest]
+//
+// --latest: the newest edition only, and only its pictures (Marcos, 11 Dec:
+// "Don't go to previous editions. Just test it out with latest"): the build
+// for trying a redesign in a lab, fast and in one upload.
 //
 // Then publish <outDir>/updatr.html (or updatr-<lab>.html) with the files in
 // <outDir>/img/ and <outDir>/covers/. A lab (lib/updatr/lab.ts) is the whole app, all in black,
-// white, dark blue-greys and one red: the app, eva01 (with the workshop's
-// bench) and eva02 (the next release) wear hyperion in the folio paint; eva05
-// is hyperion bare with the bench (the app and eva01 until 10 Dec); eva00 is noir.
+// white, dark blue-greys and one red: the app, eva01 (the quiet cut, with the
+// workshop's bench), eva02 (the next release) and eva07 (folio as eva01 was
+// before the quiet cut, with the bench, parked) wear hyperion in the folio
+// paint; eva05 is hyperion bare with the bench (the app and eva01 until 10
+// Dec); eva00 is noir.
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
@@ -20,25 +26,30 @@ import tailwind from "@tailwindcss/postcss";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../../..");
 const HERE = path.join(ROOT, "scripts/updatr/artifact");
-const OUT = path.resolve(process.argv[2] ?? "updatr-artifact");
-const LAB = process.argv[3] ?? "";
-if (LAB && !["eva00", "eva01", "eva02", "eva05"].includes(LAB)) {
-  console.error(`no lab called ${LAB}: eva00, eva01, eva02 or eva05`);
+const args = process.argv.slice(2).filter((a) => !a.startsWith("--"));
+const LATEST = process.argv.includes("--latest");
+const OUT = path.resolve(args[0] ?? "updatr-artifact");
+const LAB = args[1] ?? "";
+if (LAB && !["eva00", "eva01", "eva02", "eva05", "eva07"].includes(LAB)) {
+  console.error(`no lab called ${LAB}: eva00, eva01, eva02, eva05 or eva07`);
   process.exit(1);
 }
 const NAME = LAB ? `updatr-${LAB}.html` : "updatr.html";
 // The look it opens in (lib/updatr/lab.ts), set before the first paint, and its ground for the viewer's bars.
 const LOOK = LAB === "eva00" ? "noir" : "hyperion";
-// The app, eva01 and eva02 wear hyperion in the folio paint (lib/updatr/lab.ts), with its serifs.
+// The app, eva01, eva02 and eva07 wear hyperion in the folio paint (lib/updatr/lab.ts), with its serifs.
 const PAINT = LAB === "eva00" || LAB === "eva05" ? "" : "folio";
+// eva01 is the quiet cut (lib/updatr/lab.ts, CUT).
+const CUT = LAB === "eva01" ? "quiet" : "";
 // Black: the issue is a vvt frame on a black screen (components/updatr/Frame.tsx).
 const GROUND = "#000000";
 const TITLE = LAB ? `Updatr ${LAB}` : "Updatr";
 fs.mkdirSync(path.join(OUT, "img"), { recursive: true });
 
 // 1. Images: download every hotlinked image, resize to 1200px (needs ImageMagick or python3+Pillow).
-const editionFiles = fs.readdirSync(path.join(ROOT, "data/updatr")).filter((f) => /^\d{4}-W\d{2}\.json$/.test(f));
-// An artifact holds at most 511 files: the page, the covers' clips and stills, and the pictures. Every picture a
+const allEditions = fs.readdirSync(path.join(ROOT, "data/updatr")).filter((f) => /^\d{4}-W\d{2}\.json$/.test(f));
+const editionFiles = LATEST ? allEditions.sort().slice(-1) : allEditions;
+// An artifact holds at most 511 files: the page, images.json, the covers' clips and stills, and the pictures. Every picture a
 // page leads with goes in (an entry's own, a poster's, a video's still); a story's other photos follow, the newest
 // week and day first, while there is room. The page leaves out a photo that isn't there (entry.tsx), so an older
 // story's gallery may come up shorter here than in the app (10 Dec: every story's photos took the count past 511).
@@ -50,7 +61,8 @@ const leads = newestFirst.flatMap((ed) => entriesOf(ed).flatMap((e) => [e.image,
 // A story the refresh rotated out (`away`) is shown no more: its photos come last.
 const photos = newestFirst.flatMap((ed) => entriesOf(ed).sort((a, b) => Number(!!a.away) - Number(!!b.away) || (b.added ?? "").localeCompare(a.added ?? "")).flatMap((e) => e.photos ?? []));
 const wanted = [...new Set([...leads, ...photos].filter(Boolean))];
-const room = MOST_FILES - 1 - coverFiles;
+// The page and images.json (11 Dec: without images.json in the count, a full build came to 512).
+const room = MOST_FILES - 2 - coverFiles;
 const urls = wanted.slice(0, room);
 if (wanted.length > room) console.warn(`${wanted.length - room} of ${wanted.length} pictures left out: an artifact holds ${MOST_FILES} files`);
 const map = {};
@@ -103,7 +115,7 @@ const js = await esbuild.build({
   target: "es2020",
   jsx: "automatic",
   // A page for the chat has no server and can't play a video inside itself (lib/updatr/lab.ts: PREVIEW).
-  define: { "process.env.NODE_ENV": '"production"', __UPDATR_PREVIEW__: "true", __UPDATR_VERSION__: JSON.stringify(version), __UPDATR_CHANGELOG__: JSON.stringify(changelog), ...(LAB ? { __UPDATR_LAB__: JSON.stringify(LAB) } : {}) },
+  define: { "process.env.NODE_ENV": '"production"', __UPDATR_PREVIEW__: "true", __UPDATR_LATEST__: String(LATEST), __UPDATR_VERSION__: JSON.stringify(version), __UPDATR_CHANGELOG__: JSON.stringify(changelog), ...(LAB ? { __UPDATR_LAB__: JSON.stringify(LAB) } : {}) },
   alias: { "next/link": path.join(HERE, "link.tsx"), "@": ROOT, "updatr-images": imagesJson },
   nodePaths: [path.join(ROOT, "node_modules")],
 });
@@ -116,7 +128,7 @@ const css = (await postcss([tailwind({ base: ROOT })]).process(cssIn, { from: pa
 const page = `<meta charset="utf-8">
 <title>${TITLE}</title>
 <meta name="theme-color" content="${GROUND}">
-<script>document.documentElement.dataset.theme=${JSON.stringify(LOOK)}${PAINT ? `;document.documentElement.dataset.paint=${JSON.stringify(PAINT)}` : ""}</script>
+<script>document.documentElement.dataset.theme=${JSON.stringify(LOOK)}${PAINT ? `;document.documentElement.dataset.paint=${JSON.stringify(PAINT)}` : ""}${CUT ? `;document.documentElement.dataset.cut=${JSON.stringify(CUT)}` : ""}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@400;500&family=Anton&family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Michroma&family=Chakra+Petch:wght@600;700${PAINT ? "&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&family=Playfair+Display:wght@800" : ""}&display=swap">
 <style>
 :root { color-scheme: dark; }

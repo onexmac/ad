@@ -71,6 +71,14 @@ export type Ctx = {
   toc: () => { label: string; title: string; anchor: string; folio: string }[];
   /** Spring the issue to a page. */
   go: (anchor: string) => void;
+  /** An entry by its id: this issue's, a kept edition's, or this device's copy of a saved or watched one. */
+  lookup: (id: string) => Item | undefined;
+  /** The editions kept (none past 16 days), newest first: each week's number, its last day, the days that brought news. */
+  kept: { year: number; week: number; date: string; days: string[] }[];
+  /** The latest issue's number. */
+  latest: number;
+  /** Open the issue of this week, as the calendar does. */
+  pickIssue: (week: number) => void;
 };
 
 /** Fills the box it is put in (the box is `relative`, with a height of its own). */
@@ -823,8 +831,8 @@ export function Papers({
   onOpen?: (i: number, tap: boolean) => void;
   /** The papers are pieces of their page (above). */
   pieces?: boolean;
-  /** A folded paper's height. */
-  band?: number;
+  /** A folded paper's height: pixels, or a CSS length against the list's own box (`cqh`). */
+  band?: number | string;
   gap?: number;
   /** The one unfolded at the start. */
   first?: number;
@@ -845,13 +853,14 @@ export function Papers({
     },
     home,
   );
-  const rest = (papers.length - 1) * (band + gap);
+  const bandCss = typeof band === "number" ? `${band}px` : band;
+  const rest = `(${papers.length - 1} * (${bandCss} + ${gap}px))`;
   return (
     <div
       role="list"
       aria-label={label}
       className={`flex min-h-0 flex-1 flex-col ${className}`}
-      style={{ containerType: "size", gap, ["--paper-open" as string]: `calc(100cqh - ${rest}px)`, ["--paper-band" as string]: `${band}px` }}
+      style={{ containerType: "size", gap, ["--paper-open" as string]: `calc(100cqh - ${rest})`, ["--paper-band" as string]: bandCss }}
     >
       {papers.map((p, i) => {
         const on = i === open;
@@ -890,7 +899,7 @@ function PaperBox({
 }: {
   on: boolean;
   pace: Pace;
-  band: number;
+  band: number | string;
   piece: boolean;
   className: string;
   children: ReactNode;

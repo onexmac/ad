@@ -14,7 +14,7 @@ import { PlayGlyph } from "../Detail";
 import { PressLike } from "../PressLike";
 import { useFrame } from "../Frame";
 import { LD_WAIT, onLoaded } from "@/components/loading/gate";
-import { PAINT, PREVIEW } from "@/lib/updatr/lab";
+import { CUT, PAINT, PREVIEW } from "@/lib/updatr/lab";
 import { likelihood, recordForward } from "@/lib/updatr/taste";
 import { glanceSeconds, useStay } from "@/lib/updatr/telemetry";
 import { FlapText } from "@/components/noticss/b/Flap";
@@ -22,10 +22,11 @@ import { HoldImage } from "../HoldImage";
 import { Disliked, FlapWords, JudgeKeys, useGlitch, useGroundOut, useJudge } from "../Judge";
 import { useHoldToUpdate } from "../Updating";
 import { coverOut } from "@/lib/updatr/coverOut";
+import { posterId } from "@/lib/updatr/posterItem";
 import { FILL, LOCK, PaperStill, Papers, Pic, Piece, paceOf, usePiece, usePosterWhen, useUpr, whenLabel, type Ctx, type Pace, type Spec } from "./kit";
 
 /*
- * hyperion (bare in eva05; under the folio paint in the app, eva01 and eva02,
+ * hyperion (bare in eva05; under the folio paint in the app, eva01, eva02 and eva07,
  * components/updatr/looks/folio.tsx): noir's voice on the technical sheet's furniture, with the
  * pictures leading (its faces, its scale and its pieces are in
  * app/(updatr)/kit/updatr/looks/hyperion.css).
@@ -328,7 +329,16 @@ const smooth = (a: number, b: number, v: number) => {
   return t * t * (3 - 2 * t);
 };
 
-export function Rail({ n, label, right, on = false }: { n: string; label: string; right?: string; on?: boolean }) {
+/**
+ * A page's rail; in the quiet cut (eva01, lib/updatr/lab.ts) none: no header
+ * (Marcos, 11 Dec: "Remove the header"), and the page's number is already on
+ * the round key.
+ */
+export function Rail(props: { n: string; label: string; right?: string; on?: boolean }) {
+  return CUT === "quiet" ? null : <FullRail {...props} />;
+}
+
+function FullRail({ n, label, right, on = false }: { n: string; label: string; right?: string; on?: boolean }) {
   const rail = useRef<HTMLDivElement>(null);
   const ring = useRef<HTMLSpanElement>(null);
   const line = useRef<HTMLSpanElement>(null);
@@ -648,6 +658,15 @@ export const CLAMP = { 2: "line-clamp-2", 3: "line-clamp-3", 4: "line-clamp-4", 
 
 /** A folded paper is as tall as its caption: its line and a title of three lines. */
 const BAND = 72;
+/**
+ * In the quiet cut (eva01) a folded paper keeps a good part of the page, so
+ * the open one never squeezes it to a strip (Marcos, 11 Dec: "the selected
+ * image is pushing too hard on the other one here, no need to make it feel so
+ * small. Almost everywhere"): of two, the folded one about two fifths.
+ */
+/** And the papers stand apart, two plates on the paper rather than one stack (folio.css, "the quiet cut"). */
+const QUIET_SEAM = 14;
+const bandOf = (n: number): number | string => (CUT !== "quiet" ? BAND : n <= 2 ? "38cqh" : n === 3 ? "25cqh" : BAND);
 /** The seam between papers (the sheet's unit). */
 const SEAM = 4;
 /**
@@ -695,7 +714,7 @@ function HyPoster({ ctx, n, franchise, wide = false }: { ctx: Ctx; n: NextUp; fr
   const game = franchise?.name ?? n.franchise;
   const state = when.est ? "Est." : when.time ? `${when.time} CR` : n.state === "tba" ? "No date" : "Official";
   const item = ctx.posterItem(n);
-  const k = `poster-${n.franchise}`;
+  const k = `poster-${posterId(n)}`;
   // A hold lifts it as any picture, but it is no story: no verdict keys.
   const fly = { ...ctx.fly(item, k), like: undefined };
   return (
@@ -712,7 +731,7 @@ function HyPoster({ ctx, n, franchise, wide = false }: { ctx: Ctx; n: NextUp; fr
         </button>
       )}
       <span className="poster-text pointer-events-none" style={{ opacity: ctx.away(k) ? 0 : 1 }}>
-        <Kick what={`${franchise?.code ?? n.franchise} — ${state}`} arrow={n.video ? "play" : "downRight"} />
+        <Kick what={`${n.item ? "Watch" : (franchise?.code ?? n.franchise)} — ${state}`} arrow={n.video ? "play" : "downRight"} />
         <span className="poster-label">{n.label}</span>
         <span className="poster-date">{when.big}</span>
       </span>
@@ -724,7 +743,8 @@ function HyPoster({ ctx, n, franchise, wide = false }: { ctx: Ctx; n: NextUp; fr
  * As many cards as a page holds: four, two by two, so a card keeps its size
  * and the rest run on to a page of their own instead of shrinking (Marcos,
  * 10 Dec: "I'm pretty sure the watched posters would have to be at least two
- * pages at some point"). Five are three and two.
+ * pages at some point"). Five are three and two. The quiet cut (eva01) keeps
+ * them so (Marcos, 11 Dec: "Leave watched posters as it was").
  */
 const CARDS = 4;
 /** The cards in pages: no page over CARDS, shared evenly, so a last page is never left with one. */
@@ -746,7 +766,7 @@ function NextCards({ ctx, cards }: { ctx: Ctx; cards: NextUp[] }) {
   return (
     <div className="hy-cards" data-cards={cards.length}>
       {cards.map((n, i) => (
-        <Piece key={`${i}-${n.franchise}`} className="hy-card-cell">
+        <Piece key={`${i}-${posterId(n)}`} className="hy-card-cell">
           <HyPoster ctx={ctx} n={n} franchise={ctx.byId[n.franchise]} wide={wide(i)} />
         </Piece>
       ))}
@@ -956,8 +976,8 @@ function ItemPapers({
   return (
     <Papers
       label={label}
-      band={BAND}
-      gap={SEAM}
+      band={bandOf(items.length)}
+      gap={CUT === "quiet" ? QUIET_SEAM : SEAM}
       onOpen={onOpen}
       pieces
       papers={items.map((item, i) => ({
@@ -1194,7 +1214,7 @@ export function TrailersPage({ ctx, items, folio, rail, boot = false, label = "T
           </Piece>
         </Status>
       </div>
-      <div className="flex min-h-0 flex-1 flex-col">
+      <div className="hy-papers flex min-h-0 flex-1 flex-col">
         <ItemPapers
           ctx={ctx}
           items={items}
@@ -1217,9 +1237,9 @@ export function TrailersPage({ ctx, items, folio, rail, boot = false, label = "T
 
 /* ---------- plates ---------- */
 
-/** The open plate's share of its sheet's width, and of its height. */
-const WIDE = 0.62;
-const TALL = 0.6;
+/** The open plate's share of its sheet's width, and of its height (gentler in the quiet cut: bandOf). */
+const WIDE = CUT === "quiet" ? 0.56 : 0.62;
+const TALL = CUT === "quiet" ? 0.56 : 0.6;
 
 /**
  * Shorts (Marcos, 10 Dec: "Shorts could be almost full screen"): the open one
@@ -1231,9 +1251,11 @@ const TALL = 0.6;
 /** A spine's share: a finger's width on a phone, 44 pt (Marcos, 10 Dec: "the touch point of the columns is too narrow"). */
 const SPINE = 0.115;
 const SPINES_MAX = 4;
+/** In the quiet cut, of two side by side the other keeps a third of the width, more than a spine (bandOf). */
+const spineOf = (m: number) => (CUT === "quiet" && m === 2 ? 0.32 : SPINE);
 const spinesOf = (n: number, open: number) => {
   const m = Math.min(n, SPINES_MAX);
-  return Array.from({ length: SPINES_MAX }, (_, i) => (i >= m ? 0 : m === 1 ? 1 : i === open ? 1 - (m - 1) * SPINE : SPINE));
+  return Array.from({ length: SPINES_MAX }, (_, i) => (i >= m ? 0 : m === 1 ? 1 : i === open ? 1 - (m - 1) * spineOf(m) : spineOf(m)));
 };
 
 /** The first column's and the first row's share of a sheet of `n` plates while plate `open` is the open one. */
@@ -1652,16 +1674,19 @@ export function hyperionPages(ctx: Ctx): Spec[] {
   // page under it, and so on: each snaps up from below like any other.
   const decks = decksOf(ctx.posters);
   const games = ctx.posters.length;
+  // With the entries the reader follows among them (lib/updatr/watchCards.ts), the cards count dates, not games.
+  const mixed = ctx.posters.some((n) => n.item);
+  const counted = mixed ? `${pad(games)} ${games === 1 ? "date" : "dates"}` : `${pad(games)} ${games === 1 ? "game" : "games"}`;
   decks.forEach((cards, pi) => {
     front.push({
       id: pi === 0 ? "next" : `next-${pi + 1}`,
       name: "Next up",
       tab: "issue",
-      entry: pi === 0 ? { label: "Next up", title: `${spell(games)} seasons ahead` } : undefined,
+      entry: pi === 0 ? { label: "Next up", title: `${spell(games)} ${mixed ? "dates" : "seasons"} ahead` } : undefined,
       render: (folio) => (
         <div className="hy-page">
           <div className="hy-head">
-            <Rail n={folio} label="Next up" right={pager(pi, decks.length, `${pad(games)} ${games === 1 ? "game" : "games"}`)} />
+            <Rail n={folio} label="Next up" right={pager(pi, decks.length, counted)} />
           </div>
           <NextCards ctx={ctx} cards={cards} />
         </div>

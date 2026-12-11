@@ -62,6 +62,8 @@ export type Item = {
   reel?: boolean;
   /** A trailer's about (scripts/updatr/s2/about.mjs): what the game is and what is different, two or three sentences; main shows it under the trailer, the article opens on it. */
   about?: string;
+  /** The standfirst a page with room shows under the title, two or three sentences (scripts/updatr/s2/write.mjs for news, s2/about.mjs for magazine pieces); without one, the dek. */
+  summary?: string;
   /** 3 changes what the reader does this week, 2 worth knowing, 1 context. */
   importance?: number;
   tags?: string[];
@@ -77,6 +79,12 @@ export type Item = {
    * (components/updatr/Detail.tsx).
    */
   photos?: string[];
+  /**
+   * A books piece's covers, each to the book's page on Amazon, by the
+   * photo's address as `photos` has it (scripts/updatr/s2/magz.mjs,
+   * bookLinks). Opened, a cover is its link (components/updatr/Detail.tsx).
+   */
+  buy?: Record<string, string>;
   /**
    * Where its picture is held when a box crops it (object-fit: cover), 0 to 1
    * of the picture's width and height: its faces' (scripts/updatr/faces.mjs),
@@ -104,8 +112,11 @@ export type Item = {
  */
 export type Cover = {
   item: string;
-  clip: string;
-  still: string;
+  /** None when its entry had no footage to cut (scripts/updatr/cover.mjs): the cover is then the entry's own picture. */
+  clip?: string;
+  still?: string;
+  /** The day it was made. */
+  day?: string;
   /** Whose footage it is: the trailer's name, where it is from and its page. */
   name?: string;
   source?: string;
@@ -156,5 +167,9 @@ export type NextUp = {
   video?: Video;
   /** What else it rests on: its video's page, the story it was told of, the other pages its date was read from. */
   also?: string[];
+  /** A card for an entry the reader follows (lib/updatr/watchCards.ts): the entry's id; a tap opens the entry itself. */
+  item?: string;
+  /** The day its date was last looked up (scripts/updatr/s2/dates.mjs, dateWatched). */
+  checked?: string;
 };
 

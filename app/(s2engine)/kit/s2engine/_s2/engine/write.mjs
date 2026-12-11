@@ -27,6 +27,7 @@ const Written = z.object({
       keep: z.boolean(),
       title: z.string(),
       dek: z.string(),
+      summary: z.string(),
       body: z.array(z.string()),
       kind: z.enum(KINDS),
       status: z.enum(STATUSES),
@@ -47,7 +48,9 @@ For each story return:
 - "keep": false only if it is not news after all (a deal, a guide, an opinion piece, a list, a community post, promotion with nothing new), or, where the story says what the reader already saw, if it tells them nothing new over it (the same news from another outlet); else true.
 - "title": specific and short, plain English, never the game's name alone.
 - "dek": one line, at most 140 characters: what it is and why it matters.
+- "summary": the standfirst a page shows under the title when it has room, 2 or 3 sentences, at most 320 characters, in the voice of a good magazine: what happened, the concrete detail that makes it this story (a date, a number, a name, a price, a platform), and why it matters to someone who plays it. It doesn't repeat the title or the dek; it adds to them.
 - "body": 2 or 3 short paragraphs, at most 500 characters each: the facts and dates in the text, what to watch. Your own words, never copied sentences; nothing the text doesn't say.
+- In the summary and the body, what the text doesn't give is left out, never written about: no "no date was given", "the post doesn't say", "check the full post".
 - "kind": one of ${KINDS.join(", ")}: "collab" for a collaboration or crossover, "skin" for new skins, outfits, cosmetics or bundles, "character" for new characters, agents, heroes or operators, even inside a bigger update when they are its news; else "game".
 - "status": "upcoming" if it starts after ${date}, "live" if running now, "out" if released.
 - "when": the release or start date (YYYY-MM-DD) only if the text gives it, else null. Never estimate.
@@ -120,6 +123,7 @@ export async function write(entries, picks, { date, store, cap, log = console.lo
         ...entries[i],
         title: clean(w.title, 120) || entries[i].title,
         dek: clean(w.dek, 140) || entries[i].dek,
+        ...(clean(w.summary, 360) ? { summary: clean(w.summary, 360) } : {}),
         body: body.length ? body : entries[i].body,
         kind: w.kind,
         status: w.status,

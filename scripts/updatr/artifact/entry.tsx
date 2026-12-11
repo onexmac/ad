@@ -13,21 +13,26 @@ import { UpdatrLoading } from "@/components/loading/apps";
 declare const __UPDATR_VERSION__: string;
 
 const map = imageMap as Record<string, string>;
-const swap = <T extends { image?: string; video?: { thumb?: string }; photos?: string[] }>(i: T): T => {
+const swap = <T extends { image?: string; video?: { thumb?: string }; photos?: string[]; buy?: Record<string, string> }>(i: T): T => {
   const image = i.image && map[i.image] ? map[i.image] : i.image;
   const thumb = i.video?.thumb && map[i.video.thumb] ? map[i.video.thumb] : i.video?.thumb;
   // A photoshoot's photos: the ones the build could fetch.
   const photos = i.photos?.map((p) => map[p]).filter(Boolean);
-  return { ...i, ...(image ? { image } : {}), ...(i.video ? { video: { ...i.video, thumb } } : {}), ...(i.photos ? { photos } : {}) };
+  // A book's Amazon page follows its cover to where the build put it.
+  const buy = i.buy ? Object.fromEntries(Object.entries(i.buy).map(([p, url]) => [map[p] ?? p, url])) : undefined;
+  return { ...i, ...(image ? { image } : {}), ...(i.video ? { video: { ...i.video, thumb } } : {}), ...(i.photos ? { photos } : {}), ...(buy ? { buy } : {}) };
 };
+// Built with --latest (build.mjs), the newest edition only.
+declare const __UPDATR_LATEST__: boolean;
 // The artifact can't hotlink: every photo is served from its own img/ folder,
 // and a cover's clip from covers/ (an edition whose clip is not there has none).
-const localEditions = editions.map(({ cover, ...e }) => ({
+const localEditions = (__UPDATR_LATEST__ ? editions.slice(0, 1) : editions).map(({ cover, ...e }) => ({
   ...e,
   items: e.items.map(swap),
   suggestions: e.suggestions.map(swap),
   next: e.next.map(swap),
-  ...(cover && map[cover.clip] && map[cover.still] ? { cover: { ...cover, clip: map[cover.clip], still: map[cover.still] } } : {}),
+  // A cover with no clip (its entry had no footage), or whose clip is not here, still names the entry that leads.
+  ...(cover ? { cover: cover.clip && cover.still && map[cover.clip] && map[cover.still] ? { ...cover, clip: map[cover.clip], still: map[cover.still] } : { item: cover.item } } : {}),
 }));
 const local = localEditions[0]?.items ?? [];
 type View = "issue" | "grid" | "index";

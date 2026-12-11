@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { AnimatePresence, motion, motionValue, useSpring, useTransform, type MotionValue } from "motion/react";
 import { haptic } from "@/lib/histok/haptic";
 import type { Verdict } from "@/lib/updatr/taste";
@@ -45,8 +45,11 @@ const PULL_MAX = 34;
 /** What the fan offers: a verdict, or a comment in the reader's own words. */
 export type Pick = Verdict | "comment";
 
+/** A choice of a diamond: where it sits from the key's centre, what it says. The bookmark's diamond has its own (components/updatr/ItemSave.tsx). */
+export type FanChoice<V extends string = string> = { v: V; dx: number; dy: number; label: string; tag: string };
+
 /** Out of the button into a diamond: like and dislike its sides, the comment its top. */
-export const CHOICES: { v: Pick; dx: number; dy: number; label: string; tag: string }[] = [
+export const CHOICES: FanChoice<Pick>[] = [
   { v: "like", dx: -60, dy: -80, label: "More like this", tag: "More" },
   { v: "dislike", dx: 60, dy: -80, label: "Less like this", tag: "Less" },
   { v: "comment", dx: 0, dy: -160, label: "Comment", tag: "Comment" },
@@ -58,11 +61,11 @@ export const CHOICES: { v: Pick; dx: number; dy: number; label: string; tag: str
  * diamond's middle for the long slide to the comment.
  */
 const TIE_PX = 24;
-function nearestOf(fx: number, fy: number): Pick | null {
-  let best: Pick | null = null;
+function nearestOf(fx: number, fy: number, list: readonly FanChoice[] = CHOICES): string | null {
+  let best: string | null = null;
   let d1 = Infinity;
   let d2 = Infinity;
-  for (const c of CHOICES) {
+  for (const c of list) {
     const d = Math.hypot(fx - c.dx, fy - c.dy);
     if (d < d1) {
       d2 = d1;
@@ -122,12 +125,12 @@ export function Cross({ size = 16 }: { size?: number }) {
  * the clearly nearest choice is drawn (nearestOf). `d` is what is left
  * between them.
  */
-export function pulled(o: { v: Pick; dx: number; dy: number }, fx: number, fy: number, on: boolean) {
+export function pulled(o: { v: string; dx: number; dy: number }, fx: number, fy: number, on: boolean, list: readonly FanChoice[] = CHOICES) {
   const vx = fx - o.dx;
   const vy = fy - o.dy;
   const d0 = Math.hypot(vx, vy);
   // Only the nearest choice reaches; the others stay where they are.
-  if (!on || nearestOf(fx, fy) !== o.v || d0 >= REACH_PX) return { x: o.dx, y: o.dy, d: d0 };
+  if (!on || nearestOf(fx, fy, list) !== o.v || d0 >= REACH_PX) return { x: o.dx, y: o.dy, d: d0 };
   const k = Math.min(PULL * Math.pow(1 - d0 / REACH_PX, 1.5), PULL_MAX / Math.max(d0, 1));
   return { x: o.dx + vx * k, y: o.dy + vy * k, d: d0 * (1 - k) };
 }
@@ -137,17 +140,17 @@ const RED_FROM = 120;
 const RED_FULL = 72;
 
 /** How near the finger is to a choice, 0..1, for the nearest choice only (the one gravity draws). */
-function nearness(o: { v: Pick; dx: number; dy: number }, fx: number, fy: number, on: boolean) {
-  if (!on || nearestOf(fx, fy) !== o.v) return 0;
+function nearness(o: { v: string; dx: number; dy: number }, fx: number, fy: number, on: boolean, list: readonly FanChoice[] = CHOICES) {
+  if (!on || nearestOf(fx, fy, list) !== o.v) return 0;
   const d0 = Math.hypot(fx - o.dx, fy - o.dy);
   return Math.max(0, Math.min(1, (RED_FROM - d0) / (RED_FROM - RED_FULL)));
 }
 
 /** The choice the finger has caught, judged where gravity has drawn each one (finger relative to the button's centre). */
-export function caught(fx: number, fy: number): Pick | null {
-  let best: { v: Pick; d: number } | null = null;
-  for (const o of CHOICES) {
-    const p = pulled(o, fx, fy, true);
+export function caught<V extends string = Pick>(fx: number, fy: number, list: readonly FanChoice<V>[] = CHOICES as unknown as FanChoice<V>[]): V | null {
+  let best: { v: V; d: number } | null = null;
+  for (const o of list) {
+    const p = pulled(o, fx, fy, true, list);
     if (p.d < CATCH_PX && (!best || p.d < best.d)) best = { v: o.v, d: p.d };
   }
   return best?.v ?? null;
@@ -164,8 +167,12 @@ export function Choice({
   hover,
   chosen,
   onPick,
+  list = CHOICES,
+  icon,
+  off = false,
+  vanish = "comment",
 }: {
-  o: (typeof CHOICES)[number];
+  o: FanChoice;
   i: number;
   fx: MotionValue<number>;
   fy: MotionValue<number>;
@@ -173,22 +180,30 @@ export function Choice({
   hover: boolean;
   chosen: boolean;
   onPick: () => void;
+  /** The diamond's choices that gravity draws (an `off` one is not among them). */
+  list?: readonly FanChoice[];
+  /** Its mark (the like fan's: a heart, a crossed heart, a bubble). */
+  icon?: ReactNode;
+  /** Shown, not offered: faint, and never caught. */
+  off?: boolean;
+  /** The choice that is gone at once when picked, for what opens in its place. */
+  vanish?: string;
 }) {
   // Gravity's offset from the choice's own place, on a soft spring so it leans rather than jumps.
-  const tx = useTransform(() => pulled(o, fx.get(), fy.get(), pulling.get() > 0).x - o.dx);
-  const ty = useTransform(() => pulled(o, fx.get(), fy.get(), pulling.get() > 0).y - o.dy);
+  const tx = useTransform(() => pulled(o, fx.get(), fy.get(), pulling.get() > 0, list).x - o.dx);
+  const ty = useTransform(() => pulled(o, fx.get(), fy.get(), pulling.get() > 0, list).y - o.dy);
   const gx = useSpring(tx, { stiffness: 420, damping: 26 });
   const gy = useSpring(ty, { stiffness: 420, damping: 26 });
   // The approaching finger warms the choice to red, quickly, so it shows red
   // before the finger hides it: the circle, its mark and its label.
   const near = useSpring(
-    useTransform(() => nearness(o, fx.get(), fy.get(), pulling.get() > 0)),
+    useTransform(() => nearness(o, fx.get(), fy.get(), pulling.get() > 0, list)),
     { stiffness: 900, damping: 50 },
   );
   const fill = useTransform(near, (t) => mix("--accent", "--paper", t));
   const mark = useTransform(near, (t) => mix("--paper", "--ink", Math.min(1, t * 1.6)));
   const tag = useTransform(near, (t) => mix("--accent", "--ink", t));
-  const n = CHOICES.length;
+  const n = Math.max(list.length, i + 1);
   // Like comes out first, dislike close behind, the comment last; back in, the other way round.
   const lead = i * STAGGER;
   const back = (n - 1 - i) * STAGGER * 0.6;
@@ -203,8 +218,8 @@ export function Choice({
         // Back into the button; or, picked to open the comment box, gone at
         // once, since the box takes its place in the same frame (the fan's
         // AnimatePresence passes what was picked as `custom`).
-        gone: (picked?: Pick | null) =>
-          picked === "comment" && o.v === "comment"
+        gone: (picked?: string | null) =>
+          picked === vanish && o.v === vanish
             ? { opacity: 0, transition: { duration: 0 } }
             : { x: 0, y: 0, scale: 0.2, opacity: 0, transition: { ...BACK, delay: back + LABEL_OUT } },
       }}
@@ -222,13 +237,14 @@ export function Choice({
             aria-label={o.label}
             aria-pressed={chosen}
             data-choice={o.v}
-            onClick={onPick}
-            animate={{ scale: hover ? 1.2 : 1 }}
+            onClick={off ? undefined : onPick}
+            disabled={off}
+            animate={{ scale: hover ? 1.2 : 1, opacity: off ? 0.4 : 1 }}
             transition={{ type: "spring", stiffness: 600, damping: 22 }}
             className="pointer-events-auto grid h-12 w-12 place-items-center border border-ink shadow-[0_10px_24px_-10px_rgba(11,11,11,.45)]"
             style={{ touchAction: "none", backgroundColor: chosen ? "var(--accent)" : fill, color: chosen ? "var(--paper)" : mark }}
           >
-            {o.v === "comment" ? <Bubble on={chosen} /> : <Heart on={chosen} crossed={o.v === "dislike"} />}
+            {icon ?? (o.v === "comment" ? <Bubble on={chosen} /> : <Heart on={chosen} crossed={o.v === "dislike"} />)}
           </motion.button>
         </motion.div>
         {/*
@@ -283,10 +299,71 @@ export function LikeFan({
   onComment?: (from: DOMRect, home: DOMRect) => void;
   enabled: boolean;
 }) {
+  const choices = onComment ? CHOICES : CHOICES.filter((c) => c.v !== "comment");
+  return (
+    <DiamondKey
+      choices={choices}
+      icon={(v, on) => (v === "comment" ? <Bubble on={on} /> : <Heart on={on} crossed={v === "dislike"} />)}
+      chosen={(v) => (v === "comment" ? commented : verdict === v)}
+      face={<Heart on={verdict === "like"} crossed={verdict === "dislike"} />}
+      faceKey="heart"
+      keyClass={verdict === "like" && !fan ? "bg-accent text-paper" : verdict === "dislike" && !fan ? "bg-ink text-paper/60" : "bg-ink text-paper"}
+      label={verdict === "like" ? "Liked. Change" : verdict === "dislike" ? "Less like this. Change" : "More or less like this"}
+      fan={fan}
+      setFan={setFan}
+      vanish="comment"
+      onPick={(v, from, home) => (v === "comment" ? onComment?.(from, home) : onChoose(v))}
+      enabled={enabled}
+    />
+  );
+}
+
+/**
+ * The diamond itself, for any key: the like key's (above) and the
+ * bookmark's (components/updatr/ItemSave.tsx). The key is its lower point;
+ * a tap spins the choices out, a press and slide picks one on release.
+ */
+export function DiamondKey<V extends string>({
+  choices,
+  icon,
+  chosen,
+  off,
+  face,
+  faceKey,
+  keyClass,
+  keyStyle,
+  label,
+  fan,
+  setFan,
+  vanish,
+  onPick,
+  enabled,
+}: {
+  choices: readonly FanChoice<V>[];
+  /** A choice's mark, filled when it is the reader's. */
+  icon: (v: V, chosen: boolean) => ReactNode;
+  chosen: (v: V) => boolean;
+  /** Choices shown but not offered now (faint, never caught). */
+  off?: (v: V) => boolean;
+  /** The key's mark while the fan is in; `faceKey` changes when it does, so the new one turns in. */
+  face: ReactNode;
+  faceKey: string;
+  /** The key's ground and ink. */
+  keyClass: string;
+  keyStyle?: CSSProperties;
+  label: string;
+  fan: Fan;
+  setFan: (f: Fan) => void;
+  /** The choice that is gone at once when picked (what it opens takes its place). */
+  vanish?: V;
+  /** A choice picked: `from` is where it was (gravity may have drawn it), `home` the key. */
+  onPick: (v: V, from: DOMRect, home: DOMRect) => void;
+  enabled: boolean;
+}) {
   const btn = useRef<HTMLButtonElement>(null);
   const wrap = useRef<HTMLDivElement>(null);
-  const [hover, setHover] = useState<Pick | null>(null);
-  const [picked, setPicked] = useState<Pick | null>(null);
+  const [hover, setHover] = useState<V | null>(null);
+  const [picked, setPicked] = useState<V | null>(null);
   const press = useRef<{ id: number; x: number; y: number; timer: number; held: boolean } | null>(null);
   // The finger, relative to the button's centre, and whether gravity is on.
   const [fx] = useState(() => motionValue(0));
@@ -295,17 +372,17 @@ export function LikeFan({
   useEffect(() => {
     if (!fan) pulling.set(0);
   }, [fan, pulling]);
-  const choices = onComment ? CHOICES : CHOICES.filter((c) => c.v !== "comment");
+  // What gravity draws and a release can catch: the choices offered now.
+  const live = choices.filter((c) => !off?.(c.v));
 
   const centre = () => {
     const r = btn.current!.getBoundingClientRect();
     return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
   };
   /** The choice the finger has caught, judged where gravity has drawn each one. */
-  const under = (x: number, y: number): Pick | null => {
+  const under = (x: number, y: number): V | null => {
     const c = centre();
-    const v = caught(x - c.x, y - c.y);
-    return v === "comment" && !onComment ? null : v;
+    return caught(x - c.x, y - c.y, live);
   };
   const follow = (x: number, y: number) => {
     const c = centre();
@@ -328,21 +405,14 @@ export function LikeFan({
     setHover(null);
     setFan(null);
   };
-  const choose = (v: Pick) => {
+  const choose = (v: V) => {
     haptic.complete();
-    if (v === "comment") {
-      // Where the choice is now (gravity may have drawn it): the box opens out of it.
-      const el = wrap.current?.querySelector<HTMLElement>('[data-choice="comment"]');
-      const home = btn.current!.getBoundingClientRect();
-      const from = el?.getBoundingClientRect() ?? home;
-      setPicked("comment");
-      close();
-      onComment?.(from, home);
-      return;
-    }
+    // Where the choice is now (gravity may have drawn it): what it opens opens out of it.
+    const home = btn.current!.getBoundingClientRect();
+    const from = wrap.current?.querySelector<HTMLElement>(`[data-choice="${v}"]`)?.getBoundingClientRect() ?? home;
     setPicked(v);
     close();
-    onChoose(v);
+    onPick(v, from, home);
   };
 
   return (
@@ -358,8 +428,12 @@ export function LikeFan({
                 fy={fy}
                 pulling={pulling}
                 hover={hover === o.v}
-                chosen={o.v === "comment" ? commented : verdict === o.v}
+                chosen={chosen(o.v)}
                 onPick={() => choose(o.v)}
+                list={live}
+                icon={icon(o.v, chosen(o.v))}
+                off={!!off?.(o.v)}
+                vanish={vanish}
               />
             ))
           : null}
@@ -367,12 +441,10 @@ export function LikeFan({
       <button
         ref={btn}
         type="button"
-        aria-label={verdict === "like" ? "Liked. Change" : verdict === "dislike" ? "Less like this. Change" : "More or less like this"}
+        aria-label={label}
         aria-expanded={!!fan}
-        className={`relative grid h-12 w-12 place-items-center overflow-hidden ${enabled ? "pointer-events-auto" : ""} ${
-          verdict === "like" && !fan ? "bg-accent text-paper" : verdict === "dislike" && !fan ? "bg-ink text-paper/60" : "bg-ink text-paper"
-        }`}
-        style={{ touchAction: "none", WebkitTouchCallout: "none", userSelect: "none", WebkitUserSelect: "none" }}
+        className={`relative grid h-12 w-12 place-items-center overflow-hidden ${enabled ? "pointer-events-auto" : ""} ${keyClass}`}
+        style={{ touchAction: "none", WebkitTouchCallout: "none", userSelect: "none", WebkitUserSelect: "none", ...keyStyle }}
         onContextMenu={(e) => e.preventDefault()}
         onPointerDown={(e) => {
           if (e.pointerType === "mouse" && e.button !== 0) return;
@@ -428,17 +500,17 @@ export function LikeFan({
           }
         }}
       >
-        {/* Path's turn: the heart spins away into a cross while the fan is out. */}
+        {/* Path's turn: the mark spins away into a cross while the fan is out. */}
         <AnimatePresence initial={false} mode="popLayout">
           <motion.span
-            key={fan ? "x" : "heart"}
+            key={fan ? "x" : faceKey}
             className="grid place-items-center"
             initial={{ rotate: -135, scale: 0.4, opacity: 0 }}
             animate={{ rotate: 0, scale: 1, opacity: 1 }}
             exit={{ rotate: 135, scale: 0.4, opacity: 0 }}
             transition={OUT}
           >
-            {fan ? <Cross /> : <Heart on={verdict === "like"} crossed={verdict === "dislike"} />}
+            {fan ? <Cross /> : face}
           </motion.span>
         </AnimatePresence>
       </button>

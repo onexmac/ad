@@ -12,9 +12,13 @@
  * public listing, newest first, no key). YouTube does not serve a server (it
  * asks for a sign-in), and nothing here works around that.
  *
- *   1. The story. Of the followed games with a trailer and something in the
- *      issue, the one whose trailer is of one of its entries (their words in
- *      common), else the one the week says most about; that entry leads the
+ *   1. The story. Any watched entry of the day (Marcos, 11 Dec: "Cover can
+ *      be any noteworthy watched item, not only games"): the issue's own and
+ *      the ones on what the reader marked to watch, the one that says most
+ *      (pickStory), a point more with footage. The footage is a Steam
+ *      trailer: a followed game's, or the one Steam's search finds by the
+ *      entry's name. A film's or a show's are only on YouTube, so such a
+ *      cover is the entry's own picture, with no clip. That entry leads the
  *      issue (lib/updatr/issue.ts).
  *   2. The shot. One pass over the trailer's smallest rendition gives each
  *      frame's light, how much moved in it and how far it is from the frame
@@ -117,32 +121,82 @@ const words = (s) =>
   );
 const shared = (a, b) => [...a].filter((w) => b.has(w)).length;
 
+/** The name in a title, without the news about it ("Spyro: A Realm Beyond dated April 2, 2027" → "Spyro: A Realm Beyond"). */
+export const nameIn = (title) =>
+  String(title)
+    .replace(/\s+/g, " ")
+    .replace(/\s+(?:is\s+|has\s+been\s+|gets\s+|sets\s+)?(?:officially\s+)?(?:dated|launches|launching|arrives|arriving|announced|confirmed|revealed|coming|releases|joins|lands|premieres|out|trailer|teaser|story|gameplay|release date)\b.*$/i, "")
+    .replace(/[:\s–—-]+$/, "")
+    .trim();
+
+/** A game's store page found by its name, when Steam has it: its app, or null. Its words must all be the name's, and no demo, soundtrack or add-on. */
+export async function steamApp(name) {
+  const want = words(name);
+  if (!want.size) return null;
+  const res = await get(`https://store.steampowered.com/api/storesearch/?term=${encodeURIComponent(name)}&l=english&cc=US`).catch(() => null);
+  if (!res?.ok) return null;
+  const found = ((await res.json().catch(() => null))?.items ?? []).filter((i) => !/\b(demo|soundtrack|ost|dlc|pack|bundle|season pass)\b/i.test(i.name));
+  const hit = found.find((i) => {
+    const has = words(String(i.name).replace(/[™®©]/g, ""));
+    return [...want].every((w) => has.has(w)) && [...has].every((w) => want.has(w));
+  });
+  return hit ? hit.id : null;
+}
+
+/** How much an entry says: its importance, more when the reader follows it. */
+const worth = (i, followed) => (i.importance ?? 1) + (followed(i) ? 2 : 0);
+
 /**
- * Whose trailer covers the issue, and which entry it is of: { franchise,
- * item, trailer } or null. `franchises` are the followed games (each with its
- * `steam` app), `items` the issue's own entries.
+ * Which entry covers the issue, and its footage: { key, name, item, trailer,
+ * app } or null; `trailer` null when there is none to cut (the cover is then
+ * the entry's picture). Any watched entry can (Marcos, 11 Dec: "Cover can be
+ * any noteworthy watched item, not only games"): `items`, the issue's own
+ * (the followed games', shows' and the rest of Watched's), and `follows`,
+ * entries the reader marked to watch, whose subject any of today's entries
+ * (`more`) may carry. Ranked by what they say (importance, two more for a
+ * follow), a point for footage and one for each word the trailer shares with
+ * the entry. The footage is the game's newest trailer on Steam: a followed
+ * game's own store page (`franchises`, `steam`), else the one Steam finds by
+ * the entry's name; films and shows have theirs only on YouTube, which
+ * refuses a server. `shown`: the trailers earlier covers were cut from, never
+ * again; `avoid`: stories that led this week; `not`: the last cover's subject.
  */
-export async function pickStory(items, franchises, { avoid = [], not = null } = {}) {
+export async function pickStory(items, franchises, { avoid = [], not = null, shown = [], follows = [], more = [] } = {}) {
   const skip = new Set(avoid);
-  const out = [];
-  for (const f of franchises) {
-    if (!f.steam) continue;
-    const mine = items.filter((i) => i.franchise === f.id && !i.mock && !i.away && !skip.has(i.id));
-    if (!mine.length) continue;
-    const trailer = (await steamTrailers(f.steam).catch(() => []))[0];
-    if (!trailer) continue;
-    const name = words(trailer.name);
-    // The game's own name says nothing about which entry.
-    for (const w of words(f.name)) name.delete(w);
-    const ranked = mine
-      .map((i) => ({ i, hit: shared(name, words(`${i.title} ${i.dek}`)) }))
-      .sort((a, b) => b.hit - a.hit || (b.i.importance ?? 1) - (a.i.importance ?? 1) || (b.i.date ?? "").localeCompare(a.i.date ?? ""));
-    const weight = mine.reduce((n, i) => n + (i.importance ?? 1), 0);
-    out.push({ franchise: f, item: ranked[0].i, hit: ranked[0].hit, weight, trailer });
+  const seen = new Set(shown);
+  const games = new Map(franchises.filter((f) => f.steam).map((f) => [f.id, f]));
+  const marked = new Set(follows.map((f) => f.id));
+  const names = follows.map((f) => words(nameIn(f.title))).filter((w) => w.size);
+  const followed = (i) => marked.has(i.id) || names.some((n) => [...n].every((w) => words(i.title).has(w)));
+  const ok = (i) => !i.mock && !i.away && !skip.has(i.id) && !i.reel;
+  const pool = [...items.filter(ok), ...more.filter((i) => ok(i) && followed(i) && !items.some((x) => x.id === i.id))];
+  // Each subject once: a followed game is one, whatever its stories; any other entry is its own name.
+  const subjects = new Map();
+  for (const i of pool) {
+    const key = games.has(i.franchise) ? i.franchise : nameIn(i.title).toLowerCase();
+    if (!subjects.has(key)) subjects.set(key, []);
+    subjects.get(key).push(i);
   }
-  out.sort((a, b) => b.hit - a.hit || b.weight - a.weight);
-  // Another game than the last cover's, when the issue has one: each edition looks like a new one.
-  return out.find((o) => o.franchise.id !== not) ?? out[0] ?? null;
+  const out = [];
+  for (const [key, mine] of subjects) {
+    const f = games.get(key);
+    const name = f?.name ?? nameIn(mine[0].title);
+    const app = f?.steam ?? (await steamApp(name).catch(() => null));
+    // Its newest trailer no cover has been cut from yet (Marcos, 11 Dec: "If it ran why it has the same cover as
+    // yesterday?": the same game led again, its newest trailer had one stretch, and the clip came out the same).
+    const trailer = app ? ((await steamTrailers(app).catch(() => [])).find((t) => !seen.has(t.id)) ?? null) : null;
+    const said = trailer ? words(trailer.name) : new Set();
+    // The game's own name says nothing about which entry.
+    for (const w of words(name)) said.delete(w);
+    const ranked = mine
+      .map((i) => ({ i, hit: shared(said, words(`${i.title} ${i.dek}`)) }))
+      .sort((a, b) => b.hit - a.hit || worth(b.i, followed) - worth(a.i, followed) || (b.i.date ?? "").localeCompare(a.i.date ?? ""));
+    const weight = Math.max(...mine.map((i) => worth(i, followed))) + (mine.length - 1) * 0.5;
+    out.push({ key, name, item: ranked[0].i, trailer, app, score: weight + ranked[0].hit + (trailer ? 1 : 0) });
+  }
+  out.sort((a, b) => b.score - a.score);
+  // Another subject than the last cover's, when the issue has one: each edition looks like a new one.
+  return out.find((o) => o.key !== not) ?? out[0] ?? null;
 }
 
 /**
@@ -359,9 +413,17 @@ export const coverName = (edition) => `${nameOf(edition)}-${String(edition.date 
 
 export function hasCover(edition) {
   const c = edition.cover;
-  if (!c || !edition.items.some((i) => i.id === c.item && !i.away)) return false;
+  if (!c || ![...edition.items, ...(edition.suggestions ?? [])].some((i) => i.id === c.item && !i.away)) return false;
+  // A cover with no footage is its entry's picture.
+  if (!c.clip) return true;
   return [c.clip, c.still].every((served) => served && fs.existsSync(path.join(OUT, path.basename(served))));
 }
+
+/** A cover with no clip: the entry leads with its own picture. */
+const still = (edition, item, log, why) => {
+  log(`cover: ${item.title.slice(0, 60)}, its picture (${why})`);
+  return { item: item.id, day: edition.date, ...(item.source ? { source: item.source } : {}), ...(item.url ? { url: item.url } : {}) };
+};
 
 /**
  * The edition's cover: the one it has, or a new one. One a day (Marcos,
@@ -369,29 +431,34 @@ export function hasCover(edition) {
  * cuts it at the day's first run): `avoid`, the stories this week's earlier
  * days led with, and `not`, the last cover's game, so the next is another
  * story, another game's when the issue has one (a story again only when
- * nothing else has a trailer). Returns the `cover`
+ * nothing else has a trailer), and `shown`, the trailers earlier covers were
+ * cut from, so no day's clip is one seen before. Returns the `cover`
  * to store, or null when there is no trailer or no stretch to make one from.
  */
-export async function makeCover(edition, franchises, { force = false, dry = false, log = console.log, avoid = [], not = null } = {}) {
+export async function makeCover(edition, franchises, { force = false, dry = false, log = console.log, avoid = [], not = null, shown = [], follows = [] } = {}) {
   const name = coverName(edition);
   const base = path.join(OUT, name);
   if (hasCover(edition) && !force) return edition.cover;
 
-  // Today's stories first: the day's issue holds only what came today (Item.added; lib/updatr/editions.ts).
-  const today = edition.items.filter((i) => i.added === edition.date);
+  // Today's stories first: the day's issue holds only what came today (Item.added; lib/updatr/editions.ts). Never a
+  // trailer an earlier cover was cut from; a story that led this week only when nothing else is watched today.
+  const fresh = (list) => (list ?? []).filter((i) => i.added === edition.date);
+  const today = fresh(edition.items);
+  const more = fresh(edition.suggestions);
   const story =
-    (today.length ? ((await pickStory(today, franchises, { avoid, not })) ?? (await pickStory(today, franchises, { not }))) : null) ??
-    (await pickStory(edition.items, franchises, { avoid, not })) ??
-    (await pickStory(edition.items, franchises, { not }));
+    (today.length || more.length ? ((await pickStory(today, franchises, { avoid, not, shown, follows, more })) ?? (await pickStory(today, franchises, { not, shown, follows, more }))) : null) ??
+    (await pickStory(edition.items, franchises, { avoid, not, shown, follows, more: edition.suggestions })) ??
+    (await pickStory(edition.items, franchises, { not, shown, follows, more: edition.suggestions }));
   if (!story) {
-    log("cover: no followed game in the issue has a trailer");
+    log("cover: nothing watched in the issue");
     return null;
   }
-  const { franchise, item, trailer } = story;
+  const { item, trailer, app } = story;
+  if (!trailer) return dry ? null : still(edition, item, log, `no trailer of ${story.name} on Steam`);
   const sizes = await renditions(trailer.hls);
   if (!sizes.length) {
     log(`cover: ${trailer.name}: nothing to read`);
-    return null;
+    return dry ? null : still(edition, item, log, "its trailer had nothing to read");
   }
   // Looked at small; cut from the smallest rendition that is at least as tall as the clip.
   const small = sizes[0];
@@ -409,11 +476,11 @@ export async function makeCover(edition, franchises, { force = false, dry = fals
   }
   if (!found.length) {
     log(`cover: ${trailer.name}: no stretch to swing in`);
-    return null;
+    return dry ? null : still(edition, item, log, "its trailer had no stretch to swing in");
   }
   // The same trailer another week, or another day: another of its stretches.
   const stretch = found[(edition.week + avoid.length) % found.length];
-  log(`cover: ${franchise.name}, "${trailer.name}" → ${item.id}; ${take} s from ${stretch.start.toFixed(1)} s, one of ${found.length} (moving ${stretch.moved.toFixed(1)}, lit ${stretch.lit.toFixed(0)}, picture ${Math.round(picture.tall * 100)}% of the frame)`);
+  log(`cover: ${story.name}, "${trailer.name}" → ${item.id}; ${take} s from ${stretch.start.toFixed(1)} s, one of ${found.length} (moving ${stretch.moved.toFixed(1)}, lit ${stretch.lit.toFixed(0)}, picture ${Math.round(picture.tall * 100)}% of the frame)`);
   if (dry) return null;
   const cut = await swing(big, picture, stretch.start, take, base);
   const size = fs.statSync(`${base}.mp4`).size;
@@ -422,10 +489,11 @@ export async function makeCover(edition, franchises, { force = false, dry = fals
     item: item.id,
     clip: `${SERVED}/${name}.mp4`,
     still: `${SERVED}/${name}.jpg`,
+    day: edition.date,
     /** Whose footage it is, for the cover's small print. */
     name: trailer.name,
     source: "Steam",
-    url: `https://store.steampowered.com/app/${franchise.steam}/`,
+    url: `https://store.steampowered.com/app/${app}/`,
     trailer: trailer.id,
   };
 }

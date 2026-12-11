@@ -22,12 +22,16 @@ export type Edition = {
   suggestions: Item[];
   /** Each followed game's next season or update (the posters at the top). */
   next: NextUp[];
+  /** The dates of the entries the reader follows that carry none of their own (scripts/updatr/s2/dates.mjs, dateWatched). */
+  watching?: NextUp[];
   /** The cover's clip and the entry it is of, when the week has one. */
   cover?: Cover;
   /** Which of the day's editions wrote it last: the 7 pm full one runs to more pages a section. */
   run?: "morning" | "refresh" | "full";
   /** Its stories carry the day they came (Item.added): the issue is the day's own, older weeks add nothing. */
   daily?: boolean;
+  /** The days of the week that brought news, oldest first (the two weeks under Saved mark them). */
+  days?: string[];
 };
 
 /** What the live issue shows: not what the refresh rotated out. */
@@ -61,6 +65,7 @@ const asEdition = (raw: unknown): Edition => {
   const daily = stamped(r);
   const day = (list: Item[]) => (daily ? today(r, list) : list);
   const [items, suggestions] = fold([day(live(r.items)), day(live(r.suggestions))], NAMES) as [Item[], Item[]];
+  const days = daily ? [...new Set([...live(r.items), ...live(r.suggestions)].map((i) => i.added).filter((d): d is string => !!d))].sort() : [];
   return {
     year: r.year,
     week: r.week,
@@ -69,9 +74,11 @@ const asEdition = (raw: unknown): Edition => {
     items,
     suggestions,
     next: r.next ?? [],
+    ...(r.watching?.length ? { watching: r.watching } : {}),
     ...(r.cover ? { cover: r.cover } : {}),
     ...(r.run ? { run: r.run } : {}),
     ...(daily ? { daily } : {}),
+    ...(days.length ? { days } : {}),
   };
 };
 

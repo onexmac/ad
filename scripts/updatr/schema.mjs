@@ -88,6 +88,9 @@ export const StoredNext = z.object({
     .optional(),
   /** What else it rests on: its video's page, the story it was told of, the other pages its date was read from. */
   also: z.array(z.string()).optional(),
+  /** On an entry the reader follows (Edition.watching): the entry's id, and the day its date was last looked up (s2/dates.mjs, dateWatched). */
+  item: z.string().optional(),
+  checked: z.string().optional(),
 });
 
 /**
@@ -138,6 +141,8 @@ export const Stored = z.object({
   reel: z.boolean().optional(),
   /** A trailer's about (s2/about.mjs): what the game is and what is different. */
   about: z.string().optional(),
+  /** The standfirst a roomy page shows under the title (s2/write.mjs for news, s2/about.mjs for magazine pieces): two or three sentences. */
+  summary: z.string().optional(),
   /** Random's: from any top source, on the topics the reader sees most (lib/updatr/mix.ts), not only from the reader's sources. */
   random: z.boolean().optional(),
   /**
@@ -151,6 +156,8 @@ export const Stored = z.object({
    * or any article's, its page's own (s2/magz.mjs, galleryOf, withPagePhotos). Opened, a vertical gallery.
    */
   photos: z.array(z.string()).optional(),
+  /** A books piece's covers, each to the book's page on Amazon, by the photo's address (s2/magz.mjs, bookLinks). */
+  buy: z.record(z.string(), z.string()).optional(),
   /**
    * Where its picture is held when a box crops it (scripts/updatr/faces.mjs):
    * 0 to 1 of the picture's width and height, its faces' (Marcos, 10 Dec:
@@ -173,8 +180,11 @@ export const Stored = z.object({
 /** The cover's clip (scripts/updatr/cover.mjs) and the entry it is of. */
 export const StoredCover = z.object({
   item: z.string(),
-  clip: z.string(),
-  still: z.string(),
+  /** None when its entry had no footage to cut (scripts/updatr/cover.mjs): the cover is then the entry's own picture. */
+  clip: z.string().optional(),
+  still: z.string().optional(),
+  /** The day it was made: one a day. */
+  day: z.string().optional(),
   name: z.string().optional(),
   source: z.string().optional(),
   url: z.string().optional(),
@@ -193,11 +203,15 @@ export const Edition = z.object({
   items: z.array(Stored),
   suggestions: z.array(Stored),
   next: z.array(StoredNext).optional(),
+  /** The dates of the entries the reader follows, beside the games' posters (s2/dates.mjs, dateWatched). */
+  watching: z.array(StoredNext).optional(),
   cover: StoredCover.optional(),
   /** Which of the day's editions the file is now (edition.mjs, EDITIONS): the 7 pm full one is what the archive keeps. */
   run: z.enum(["morning", "refresh", "full"]).optional(),
   /** The stories this week's editions have led with, so each edition leads with another (scripts/updatr/cover.mjs). */
   led: z.array(z.string()).optional(),
+  /** The Steam trailers this week's covers were cut from, so no day's clip is one seen before (scripts/updatr/cover.mjs). */
+  shown: z.array(z.number().int()).optional(),
 });
 
 const slug = (s) =>

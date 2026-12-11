@@ -208,8 +208,8 @@ function posterOf(raw, franchise, date) {
   };
 }
 
-async function ask(client, date, game, story, poster) {
-  let messages = [{ role: "user", content: PROMPT(date, game, story, poster) }];
+async function ask(client, prompt) {
+  let messages = [{ role: "user", content: prompt }];
   const used = [];
   // The server's search loop can pause; resume it as it is, twice at most.
   for (let turn = 0; turn < 3; turn++) {
@@ -310,7 +310,7 @@ export async function datePosters({ entries, official = [], posters, fresh = [],
         continue;
       }
       client ??= new Anthropic();
-      const { raw, used } = await ask(client, date, game, story, old);
+      const { raw, used } = await ask(client, PROMPT(date, game, story, old));
       const cost = used.reduce((sum, m) => sum + costOf(m.model ?? MODEL, m.usage), 0);
       spent = await store.charge(cost, "dates").catch(() => spent + cost);
       const poster = posterOf(raw, franchise, date);
@@ -322,6 +322,95 @@ export async function datePosters({ entries, official = [], posters, fresh = [],
       log(`dates: ${franchise} ${poster.label} ${poster.state}${poster.at ? ` ${poster.at}` : poster.window ? ` ${poster.window}` : ""}, asked; $${cost.toFixed(3)} (month $${spent.toFixed(2)} of $${cap})`);
     } catch (err) {
       log(`dates: ${franchise} query failed (${err instanceof Error ? err.message : err})`);
+    }
+  }
+  return out;
+}
+
+/*
+ * What the reader follows (Marcos, 11 Dec: "I'm marking more watching items
+ * on update but the watched section doesn't show them"). The cards up front
+ * were only the followed games' posters; an entry the reader marks to watch
+ * now gets a card too, dated. One that carries its date (`when`, ahead) the
+ * app dates itself. For the others each run looks up what the entry points
+ * to and when, one small query each, the newest follows first, a few a run,
+ * within the month's cap: an entry is asked once, and one that found no date
+ * again after a week. Kept on the edition as `watching`, one per entry
+ * (`item`); one with no date stays off the cards (Marcos, 7 Dec: "Only the
+ * ones where you have set dates") and on the Watching list.
+ */
+const WATCH_PROMPT = (date, story) => `Today is ${date}. The reader of Updatr, a magazine of video games, film, TV and culture, follows this story, to be told when what it points to happens:
+
+"${story.title}" (${story.source}${story.date ? `, ${story.date}` : ""})
+${story.dek ?? ""}
+${story.url ?? ""}
+
+Find the next thing it points to that has not happened yet (the release, launch, season, episode, premiere, event or update the story is about) and the day it happens. Search the maker's own pages first; a few searches at most. When the maker hasn't given the day, a credible estimate counts, as "expected": a trusted outlet's report of the schedule; give its day, or its window ("Late January"), and its site.
+
+Answer with one JSON object and nothing else:
+{"label": what it is, short, at most 28 characters ("Season 4", "Spyro: A Realm Beyond", "The White Lotus S4"), "name": null, "state": "dated" if the maker gave the date, "expected" for someone else's estimate, "tba" if nothing is announced, "at": "YYYY-MM-DD" as announced, or an ISO instant in UTC only when a source gives the time with its zone, else null, "window": for an estimate without a day ("Late January"), else null, "now": null, "source": the site, "url": the page that gives the date, or null}
+Never guess a date: no source, no date.`;
+
+/** At most this many queries a run for the entries the reader follows. */
+export const WATCH_ASKS = 4;
+const WEEK = 7 * 86400000;
+
+/** A poster in the audit's shape as the edition stores it: no nulls. */
+const stored = (poster) => Object.fromEntries(Object.entries(poster).filter(([, v]) => v !== null && v !== undefined));
+
+/**
+ * The followed entries' dates: `ids` the reader's follows, newest first;
+ * `entries` every entry the editions hold; `old` the edition's `watching`.
+ * Returns the new `watching`, one per followed entry found.
+ */
+export async function dateWatched({ ids = [], entries, old = [], date, store, cap, most = WATCH_ASKS, log = console.log }) {
+  const byId = new Map(entries.map((e) => [e.id, e]));
+  const before = new Map(old.filter((n) => n.item).map((n) => [n.item, n]));
+  const out = [];
+  let asks = 0;
+  let client = null;
+  let spent = null;
+  const canAsk = !!(process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN) && store?.kind !== "none";
+  for (const id of ids.slice(0, 24)) {
+    const e = byId.get(id);
+    const was = before.get(id);
+    // Its own date, ahead: the app reads it off the entry.
+    if (e?.when && e.when > date) continue;
+    // Asked before: a date stands until it passes; no date waits a week.
+    const recent = !!was?.checked && Date.parse(`${date}T12:00:00Z`) - Date.parse(`${was.checked}T12:00:00Z`) < WEEK;
+    if (was && (was.at ? was.at.slice(0, 10) >= date : was.state !== "tba" || recent)) {
+      out.push(was);
+      continue;
+    }
+    if (!e) continue;
+    if (!canAsk || asks >= most) {
+      if (was) out.push(was);
+      continue;
+    }
+    try {
+      spent ??= await store.spent();
+      if (spent + DATE_BUDGET > cap) {
+        log(`dates: month at $${spent.toFixed(2)} of $${cap}, followed "${e.title.slice(0, 40)}" not asked`);
+        if (was) out.push(was);
+        continue;
+      }
+      client ??= new Anthropic();
+      asks++;
+      const { raw, used } = await ask(client, WATCH_PROMPT(date, e));
+      const cost = used.reduce((sum, m) => sum + costOf(m.model ?? MODEL, m.usage), 0);
+      spent = await store.charge(cost, "dates").catch(() => spent + cost);
+      const poster = posterOf(raw, e.franchise, date);
+      const at = poster?.at && poster.at.slice(0, 10) >= date ? poster.at : null;
+      const found = !!poster && poster.state !== "tba" && !!(at || poster.window);
+      out.push(
+        found
+          ? { ...stored({ ...poster, at }), item: id, checked: date }
+          : { item: id, franchise: e.franchise, label: str(e.title, 28) ?? "Followed", state: "tba", source: e.source ?? "Updatr tracker", checked: date },
+      );
+      log(`dates: followed "${e.title.slice(0, 40)}" ${found ? `${poster.state} ${at ?? poster.window}` : "no date"}; $${cost.toFixed(3)} (month $${spent.toFixed(2)} of $${cap})`);
+    } catch (err) {
+      log(`dates: followed "${e.title.slice(0, 40)}" query failed (${err instanceof Error ? err.message : err})`);
+      if (was) out.push(was);
     }
   }
   return out;

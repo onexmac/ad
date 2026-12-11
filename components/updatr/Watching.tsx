@@ -6,7 +6,7 @@ import { haptic } from "@/lib/histok/haptic";
 import { kindLabel, type Franchise, type Item } from "@/data/updatr/types";
 import { countdown, daysFrom, pad, weekday } from "@/lib/updatr/format";
 import { useWatching } from "@/lib/updatr/watch";
-import { Bookmark } from "./Bookmark";
+import { Bookmark, Eye } from "./Bookmark";
 
 const ddmm = (iso: string) => `${iso.slice(8, 10)}.${iso.slice(5, 7)}`;
 
@@ -28,14 +28,17 @@ export function Watching({
   byId,
   page,
   onOpen,
+  lookup,
 }: {
   items: Item[];
   byId: Record<string, Franchise>;
   page: string;
   onOpen: (item: Item) => void;
+  /** Where an entry no edition kept still is: this device's copy (lib/updatr/saved.ts). */
+  lookup?: (id: string) => Item | undefined;
 }) {
   const watch = useWatching();
-  const followed = order(watch.ids.map((id) => items.find((i) => i.id === id)).filter(Boolean) as Item[]);
+  const followed = order(watch.ids.map((id) => items.find((i) => i.id === id) ?? lookup?.(id)).filter(Boolean) as Item[]);
   const next = followed.find((i) => i.when && daysFrom(i.when) >= 0);
 
   return (
@@ -108,7 +111,7 @@ export function Watching({
                     className="grid w-11 shrink-0 place-items-start justify-end pt-6 text-ink"
                     style={{ WebkitTapHighlightColor: "transparent" }}
                   >
-                    <Bookmark on size="18px" />
+                    <Eye on size="18px" />
                   </motion.button>
                 </motion.li>
               );
@@ -119,7 +122,7 @@ export function Watching({
         <div className="mt-8 border-y border-rule-soft py-10">
           <p className="text-[19px] leading-[1.3] tracking-[-0.015em]">Nothing followed yet.</p>
           <p className="mono mt-3 flex items-center gap-2 text-ink-soft">
-            Open an entry and tap <Bookmark on={false} size="13px" /> to watch its date
+            Open an entry, hold <Bookmark on={false} size="13px" /> and slide left to watch its date
           </p>
         </div>
       )}

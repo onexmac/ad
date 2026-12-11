@@ -6,11 +6,12 @@ import { springs } from "@/lib/histok/springs";
 import { haptic } from "@/lib/histok/haptic";
 import type { Item } from "@/data/updatr/types";
 import { pad, spell } from "@/lib/updatr/format";
-import { PREVIEW } from "@/lib/updatr/lab";
+import { CUT, PREVIEW } from "@/lib/updatr/lab";
+import { summaryOf } from "@/lib/updatr/summary";
 import { ripple } from "../ripple";
 import { useStay } from "@/lib/updatr/telemetry";
 import { recordForward } from "@/lib/updatr/taste";
-import { plan, roman } from "@/lib/updatr/layout.mjs";
+import { LAYOUTS, QUIET_TWO, plan, roman } from "@/lib/updatr/layout.mjs";
 import { blockOf, isCredit, isRoundup } from "@/lib/updatr/prose";
 import { Arrow } from "../Arrow";
 import { useFrame } from "../Frame";
@@ -22,7 +23,7 @@ import { CLAMP, CoverClip, CoverFade, HoldMark, Kick, PaperPlayer, PlatesPage, P
 type Card = { id: string; pool: string; words?: number; image?: boolean; video?: boolean; name?: string; long?: boolean; rich?: boolean; group?: string };
 
 /*
- * folio (the app, eva01 and eva02; Marcos, 10 Dec: "Hasshin"): hyperion's pages laid out as a contemporary literary
+ * folio (the app, eva01, eva02 and eva07; Marcos, 10 Dec: "Hasshin"): hyperion's pages laid out as a contemporary literary
  * magazine (Marcos, 10 Dec: "contemporary editorial minimalist", after Rust's
  * cover, Emergence Magazine, Apple News+ and Push Pop Press; "make the ui
  * feel breadth and some times compact, but most of the time roomie"). The
@@ -51,7 +52,7 @@ type Card = { id: string; pool: string; words?: number; image?: boolean; video?:
 /* ---------- small parts ---------- */
 
 /** Is this block on screen (by a share of it). */
-function useHere(ref: RefObject<HTMLElement | null>, amount = 0.5) {
+export function useHere(ref: RefObject<HTMLElement | null>, amount = 0.5) {
   return useInView(ref, { root: useFrame(), amount });
 }
 
@@ -62,7 +63,7 @@ function useHere(ref: RefObject<HTMLElement | null>, amount = 0.5) {
  * with them; the two keys come in where the picture was. `box` is where the
  * keys stand (the picture's place); the page takes the finger (`judge.bind`).
  */
-function useSlide(item: Item, box: RefObject<HTMLElement | null>) {
+export function useSlide(item: Item, box: RefObject<HTMLElement | null>) {
   const judge = useJudge(item, box);
   const x = useTransform(judge.out, (v) => -56 * v);
   const opacity = useTransform(judge.out, (v) => 1 - Math.min(1, Math.max(0, (v - 0.04) / 0.76)));
@@ -70,7 +71,7 @@ function useSlide(item: Item, box: RefObject<HTMLElement | null>) {
   return { judge, picture: { x, opacity }, words };
 }
 /** What a page that takes the slide needs on its own element. */
-const slidable = { touchAction: "pan-y pinch-zoom" } as const;
+export const slidable = { touchAction: "pan-y pinch-zoom" } as const;
 
 /**
  * A tap on a piece's words opens its post (Marcos, 10 Dec: "Tapping in the
@@ -78,7 +79,7 @@ const slidable = { touchAction: "pan-y pinch-zoom" } as const;
  * the slide's keys out, the tap puts them away instead. The native click, so a
  * touch that stops a scroll opens nothing.
  */
-function tapOpen(ctx: Ctx, item: Item, k: string, judge: Judge) {
+export function tapOpen(ctx: Ctx, item: Item, k: string, judge: Judge) {
   return {
     role: "link",
     tabIndex: -1,
@@ -144,7 +145,7 @@ function Upright({ text, share, className = "" }: { text: string; share: number;
  * slides and fades over them. A tap opens its post (Pic flies it there, and
  * lifts it on a hold).
  */
-function SlidePlate({
+export function SlidePlate({
   ctx,
   item,
   k,
@@ -181,7 +182,7 @@ function SlidePlate({
 }
 
 /** What opens a piece from its words. */
-function Opens({ ctx, item, k, className = "", children }: { ctx: Ctx; item: Item; k: string; className?: string; children: ReactNode }) {
+export function Opens({ ctx, item, k, className = "", children }: { ctx: Ctx; item: Item; k: string; className?: string; children: ReactNode }) {
   return (
     <motion.button
       type="button"
@@ -214,7 +215,7 @@ function ReadOn({ ctx, item, k, label = "Read the piece" }: { ctx: Ctx; item: It
 }
 
 /** Its paragraphs, as the post has them. */
-const textOf = (item: Item) => (item.body.length ? item.body : item.dek ? [item.dek] : []);
+export const textOf = (item: Item) => (item.body.length ? item.body : item.dek ? [item.dek] : []);
 /** How much it has to say. */
 const wordsOf = (item: Item) => item.body.join(" ").length;
 /** Long enough to be a section of its own: a spread, then all of it to read. */
@@ -382,8 +383,13 @@ function dropped(text: string, fold: ReactNode) {
   );
 }
 
-/** How many screens a piece's page takes: one, or two when it has more to say than one holds. Never a part of one, so every slide lands on a whole screen. */
-const screensOf = (item: Item) => (wordsOf(item) > 1300 ? 2 : 1);
+/**
+ * How many screens a piece's page takes: one, or two when it has more to say
+ * than one holds. Never a part of one, so every slide lands on a whole screen.
+ * The quiet cut's type is larger and its margins wider, so its two pages start
+ * sooner (lib/updatr/layout.mjs, QUIET_TWO).
+ */
+const screensOf = (item: Item) => (wordsOf(item) > (CUT === "quiet" ? QUIET_TWO : 1300) ? 2 : 1);
 
 /**
  * A piece on its page (Marcos, 10 Dec: "remember you can have full articles
@@ -423,7 +429,7 @@ function Article({ ctx, item, folio, label, right, layout }: { ctx: Ctx; item: I
       <ReadOn ctx={ctx} item={item} k={k} label={clipped ? "Continue reading" : "Read the piece"} />
     </motion.div>
   );
-  if (layout === "bleed")
+  if (layout === "bleed" && CUT !== "quiet")
     return (
       <div ref={page} lang="en" className={`fo-page fo-article fo-bleed ${two}`} style={slidable} {...judge.bind}>
         <div className="fo-bleed-head">
@@ -461,6 +467,47 @@ function Article({ ctx, item, folio, label, right, layout }: { ctx: Ctx; item: I
             </Piece>
           ))}
         </motion.div>
+        {foot}
+      </div>
+    );
+  // The quiet cut's piece (Marcos, 11 Dec: "Like this one on 01. It was two pages. More breathing room tho"). On two
+  // pages, a small picture above the text, which runs as one flow over both screens, so the fold falls between lines
+  // (Marcos, 11 Dec: "Long form articles (the two pages ones), look better with a small image above the text not with
+  // the side image approach, that one keep it for single page sometimes"). On one page, the picture set in from the
+  // margin with the text running round it and on under it, standing over a room the flow keeps for it, outside the
+  // words' fade.
+  if (CUT === "quiet")
+    return (
+      <div ref={page} lang="en" className={`fo-page fo-article fo-column fo-q-art ${two ? `${two} fo-q-top` : "fo-q-side"}`} style={slidable} {...judge.bind}>
+        <div className="fo-column-head">
+          <Piece>{kick}</Piece>
+          <Piece className="mt-3">{title}</Piece>
+          {item.dek && item.body.length ? (
+            <Piece className="mt-4">
+              <motion.p {...tap} className={`fo-dek fo-tap ${CLAMP[3]}`} style={{ opacity: words }}>
+                {item.dek}
+              </motion.p>
+            </Piece>
+          ) : null}
+        </div>
+        <div className="fo-q-art-body">
+          <Piece className="fo-q-art-plate">{plate}</Piece>
+          <motion.div ref={fill} {...tap} className={`fo-column-rest fo-fill fo-tap ${two ? "fo-fold-flow" : ""} ${clipped ? "fo-clipped" : ""}`} style={{ opacity: words }}>
+            {two ? null : <span aria-hidden className="fo-q-art-room" />}
+            {first ? (
+              <Piece>
+                <p className="fo-text fo-drop">{dropped(first, fold)}</p>
+              </Piece>
+            ) : (
+              fold
+            )}
+            {rest.map((p, i) => (
+              <Piece key={i}>
+                <p className="fo-text">{blockOf(p).text}</p>
+              </Piece>
+            ))}
+          </motion.div>
+        </div>
         {foot}
       </div>
     );
@@ -664,7 +711,14 @@ function Single({ ctx, item, folio, label, right, n, mirror = false }: { ctx: Ct
               </h2>
             </Opens>
           </Piece>
-          {item.dek ? (
+          {/* The quiet cut has the room for the summary (lib/updatr/summary.ts). */}
+          {CUT === "quiet" ? (
+            <Piece>
+              <motion.p {...tapOpen(ctx, item, k, judge)} className={`fo-tap fo-q-sum ${CLAMP[5]}`} style={{ opacity: words }}>
+                {summaryOf(item)}
+              </motion.p>
+            </Piece>
+          ) : item.dek ? (
             <Piece className="mt-2">
               <motion.p {...tapOpen(ctx, item, k, judge)} className={`fo-dek fo-dek-s fo-tap ${CLAMP[2]}`} style={{ opacity: words }}>
                 {item.dek}
@@ -1353,7 +1407,13 @@ function TitlePage({ ctx, item, folio, label, right }: { ctx: Ctx; item: Item; f
           </Piece>
         ) : null}
         <Piece draw className="fo-titlepage-rule" />
-        {item.dek ? (
+        {CUT === "quiet" ? (
+          <Piece>
+            <motion.p {...tapOpen(ctx, item, k, judge)} className={`fo-tap fo-q-sum text-center ${CLAMP[4]}`} style={{ opacity: words }}>
+              {summaryOf(item)}
+            </motion.p>
+          </Piece>
+        ) : item.dek ? (
           <Piece>
             <motion.p {...tapOpen(ctx, item, k, judge)} className={`fo-dek fo-dek-s fo-tap text-center ${CLAMP[3]}`} style={{ opacity: words }}>
               {item.dek}
@@ -1420,6 +1480,19 @@ const LABEL: Record<string, string> = {
 const SLOT: Record<string, string> = { story: "h-week", mag: "h-featured", look: "h-wardrobe", shoot: "h-shoots", short: "h-short" };
 
 /**
+ * Another cut of the run (lib/updatr/lab.ts, CUT): the layouts it deals from,
+ * the most a page takes when nothing else will, what has no picture dealt as
+ * pieces of its own (not hyperion's one page of briefs), and its own pages
+ * (`lay`, for a layout folio doesn't draw).
+ */
+export type Cut = {
+  layouts: typeof LAYOUTS;
+  most: number;
+  /** A page of a layout folio doesn't draw: its pieces, which way it faces, their places in their run, its pool's name. */
+  lay: (p: { layout: string; items: Item[]; mirror: boolean; numbers: number[]; label: string }) => Spec["render"] | undefined;
+};
+
+/**
  * The run after the front pages, as s2 lays it (lib/updatr/layout.mjs): the
  * issue dealt as cards, a pool for each kind, and a page a time, each the
  * layout its stories fit and the pages around it leave room for (Marcos, 10
@@ -1429,7 +1502,7 @@ const SLOT: Record<string, string> = { story: "h-week", mag: "h-featured", look:
  * part's first page is its line in the contents, a bead on the circle menu's
  * line.
  */
-function braid(ctx: Ctx, briefs?: Spec): Spec[] {
+function braid(ctx: Ctx, briefs?: Spec, cut?: Cut): Spec[] {
   const { issue } = ctx;
   const byId = new Map<string, Item>();
   const cards = (pool: string, items: Item[]): Card[] =>
@@ -1456,11 +1529,12 @@ function braid(ctx: Ctx, briefs?: Spec): Spec[] {
     mag: cards("mag", issue.featured),
     look: cards("look", issue.wardrobe),
     shoot: cards("shoot", issue.shoots),
-    brief: briefs ? [{ id: "briefs", pool: "brief" }] : [],
+    // The cut deals each brief as a piece; folio lays hyperion's page of them.
+    brief: cut ? cards("brief", issue.briefs.filter((i) => !issue.reels.includes(i))) : briefs ? [{ id: "briefs", pool: "brief" }] : [],
   };
   const totals = Object.fromEntries(Object.entries(pools).map(([k, v]) => [k, v.length]));
   const placeOf = new Map(Object.values(pools).flatMap((list) => list.map((c, i) => [c.id, i + 1] as const)));
-  const laid = plan(pools, { seed: `${ctx.issueNo}:${issue.cover?.id ?? ""}` });
+  const laid = plan(pools, { seed: `${ctx.issueNo}:${issue.cover?.id ?? ""}`, layouts: cut?.layouts, most: cut?.most });
   const out: Spec[] = [];
   const seen: Record<string, number> = {};
   let booted = false;
@@ -1473,10 +1547,10 @@ function braid(ctx: Ctx, briefs?: Spec): Spec[] {
       totals[p.pool] ?? 1,
     );
     const long = p.layout === "article" || p.layout === "spread" || p.layout === "title";
-    const label = long && p.pool === "story" ? "Story" : (LABEL[p.pool] ?? "Latest");
+    const label = long && p.pool === "story" ? "Story" : (LABEL[p.pool] ?? (p.pool === "brief" ? "Briefs" : "Latest"));
     const entry = p.opens ? { label: lead ? shortOf(lead) : label, title: `${roman(p.part + 1)} · ${lead?.title ?? label}` } : undefined;
     const id = `${p.layout}-${p.ids[0]}`;
-    const video = p.layout === "reel" || p.layout === "mosaic" || p.layout === "papers" || p.layout === "shorts";
+    const video = p.layout === "reel" || p.layout === "mosaic" || p.layout === "papers" || p.layout === "duo" || p.layout === "shorts" || (p.layout === "trio" && p.pool === "short");
     const boot = video && !booted;
     if (boot) booted = true;
     // Its layout's name on the page, for the checks (and a look's own styles).
@@ -1486,6 +1560,11 @@ function braid(ctx: Ctx, briefs?: Spec): Spec[] {
       continue;
     }
     if (!lead) continue;
+    const own = cut?.lay({ layout: p.layout, items, mirror: p.mirror, numbers: p.ids.map((i) => placeOf.get(i) ?? 1), label });
+    if (own) {
+      out.push(page(own));
+      continue;
+    }
     switch (p.layout) {
       case "reel":
         out.push(page((folio) => <Reel ctx={ctx} item={lead} folio={folio} label={label} right={right} boot={boot} />));
@@ -1494,16 +1573,18 @@ function braid(ctx: Ctx, briefs?: Spec): Spec[] {
         out.push(page((folio) => <Mosaic ctx={ctx} items={items} folio={folio} label={label} right={right} shape={n} mirror={p.mirror} boot={boot} />));
         break;
       case "papers":
+      case "duo":
         out.push(page((folio) => <TrailersPage ctx={ctx} items={items} folio={folio} label={label} rail={right} boot={boot} />));
         break;
       case "shorts":
       case "rack":
+      case "trio": {
+        const shorts = p.pool === "short";
         out.push(
-          page((folio) => (
-            <PlatesPage ctx={ctx} items={items} folio={folio} label={label} rail={right} slot={SLOT[p.pool]} columns by={p.layout === "shorts"} spines={p.layout === "shorts"} boot={boot} />
-          )),
+          page((folio) => <PlatesPage ctx={ctx} items={items} folio={folio} label={label} rail={right} slot={SLOT[p.pool]} columns by={shorts} spines={shorts} boot={boot} />),
         );
         break;
+      }
       case "plates":
         out.push(page((folio) => <PlatesPage ctx={ctx} items={items} folio={folio} label={label} rail={right} slot={SLOT[p.pool]} />));
         break;
@@ -1524,6 +1605,10 @@ function braid(ctx: Ctx, briefs?: Spec): Spec[] {
         break;
       case "list":
         out.push(page((folio) => <List ctx={ctx} items={items} folio={folio} label={label} right={right} numbers={p.ids.map((i) => placeOf.get(i) ?? 1)} />));
+        break;
+      // The quiet cut's one-page piece, its picture beside the text (lib/updatr/layout.mjs, QUIET_LAYOUTS.aside).
+      case "aside":
+        out.push(page((folio) => <Article ctx={ctx} item={lead} folio={folio} label={label} right={right} layout="column" />));
         break;
       case "article": {
         const layout = n % 2 ? "bleed" : "column";
@@ -1547,14 +1632,15 @@ function braid(ctx: Ctx, briefs?: Spec): Spec[] {
 /** What hyperion lays that the braid lays again, its own way. */
 const BRAIDED = new Set(["Wardrobe", "Featured", "Photoshoots", "Latest", "Trailers", "Shorts", "Film & TV", "Briefs"]);
 
-export function folioPages(ctx: Ctx): Spec[] {
+export function folioPages(ctx: Ctx, cut?: Cut): Spec[] {
   const pages = hyperionPages(ctx);
   const front: Spec[] = [];
   let briefs: Spec | undefined;
   for (const p of pages) {
+    // What the reader saved and the two weeks of editions are above the cover, in the sheet its pull brings down (components/updatr/Saved.tsx).
     if (p.id === "top") front.push({ ...p, className: undefined, render: (folio) => <Cover ctx={ctx} folio={folio} /> });
-    else if (p.id === "briefs") briefs = { ...p, entry: undefined };
+    else if (p.id === "briefs") briefs = cut ? undefined : { ...p, entry: undefined };
     else if (!BRAIDED.has(p.name)) front.push(p);
   }
-  return [...front, ...braid(ctx, briefs)];
+  return [...front, ...braid(ctx, briefs, cut)];
 }

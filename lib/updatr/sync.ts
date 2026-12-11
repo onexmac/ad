@@ -8,6 +8,7 @@ import { mixMark, setMixMark } from "./mix";
 import { commentMarks, setCommentMarks } from "./comments";
 import { seenList, setSeen, setTasteMarks, tasteMarks } from "./taste";
 import { useWatching } from "./watch";
+import { savedMarks, setSavedMarks } from "./saved";
 
 /*
  * The reader, shared between their devices. What a device keeps (the taste
@@ -86,7 +87,16 @@ function ensureKey(): string | null {
 const collect = (): SyncState => {
   const mix = mixMark();
   const comments = commentMarks();
-  return { v: 1, taste: tasteMarks(), watch: useWatching.marks(), seen: seenList(), ...(mix ? { mix } : {}), ...(Object.keys(comments).length ? { comments } : {}) };
+  const saved = savedMarks();
+  return {
+    v: 1,
+    taste: tasteMarks(),
+    watch: useWatching.marks(),
+    seen: seenList(),
+    ...(mix ? { mix } : {}),
+    ...(Object.keys(comments).length ? { comments } : {}),
+    ...(Object.keys(saved).length ? { saved } : {}),
+  };
 };
 
 function apply(s: SyncState) {
@@ -95,6 +105,7 @@ function apply(s: SyncState) {
   setSeen(s.seen);
   setMixMark(s.mix);
   setCommentMarks(s.comments);
+  setSavedMarks(s.saved);
 }
 
 /* ---------- the exchange ---------- */
