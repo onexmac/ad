@@ -11,7 +11,7 @@
 //
 // Then publish <outDir>/updatr.html (or updatr-<lab>.html) with the files in
 // <outDir>/img/ and <outDir>/covers/. A lab (lib/updatr/lab.ts) is the whole app, all in black,
-// white, dark blue-greys and one red: the app, eva01 (the quiet cut, with the
+// white, dark blue-greys and one red: the app (the quiet cut), eva01 (the quiet cut, with the
 // workshop's bench), eva02 (the next release) and eva07 (folio as eva01 was
 // before the quiet cut, with the bench, parked) wear hyperion in the folio
 // paint; eva05 is hyperion bare with the bench (the app and eva01 until 10
@@ -39,8 +39,8 @@ const NAME = LAB ? `updatr-${LAB}.html` : "updatr.html";
 const LOOK = LAB === "eva00" ? "noir" : "hyperion";
 // The app, eva01, eva02 and eva07 wear hyperion in the folio paint (lib/updatr/lab.ts), with its serifs.
 const PAINT = LAB === "eva00" || LAB === "eva05" ? "" : "folio";
-// eva01 is the quiet cut (lib/updatr/lab.ts, CUT).
-const CUT = LAB === "eva01" ? "quiet" : "";
+// The app, eva01 and eva02 are the quiet cut; eva07 keeps the folio as it was (lib/updatr/lab.ts, CUT).
+const CUT = PAINT && LAB !== "eva07" ? "quiet" : "";
 // Black: the issue is a vvt frame on a black screen (components/updatr/Frame.tsx).
 const GROUND = "#000000";
 const TITLE = LAB ? `Updatr ${LAB}` : "Updatr";
