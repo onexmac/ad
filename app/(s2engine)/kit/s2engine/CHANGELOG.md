@@ -32,6 +32,14 @@ The bugs Marcos reported come first in the version that fixed them: his words, t
 
 Open: none.
 
+## 0.5.8 · 2026-12-10 18:00
+
+**Claude:** The backup clock was reading its own schedule instead of the wall. It reads the wall now.
+
+- The edition's workflow (`updatr.yml`, in `_s2`) makes the edition due by Costa Rica's clock when a scheduled run starts, not the one its schedule names: GitHub started all three of the 10th's 13 to 14 hours late (Marcos, 10 Dec: "Why are new editions not running unless I trigger them manually?"). The drawing's BACKUP cell says so.
+- The clock itself still waits for `UPDATR_GITHUB_TOKEN` in the Vercel project.
+- Shipped with Updatr 4.3.9.
+
 ## 0.5.7 · 2026-12-10 11:35
 
 **Claude:** A new shelf for people who know things, and a note under each video saying what they said.

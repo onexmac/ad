@@ -6,7 +6,7 @@ imports it, nothing runs it, and a change made here does nothing. The real files
 can't all live in one folder (Next.js serves routes only from `app/`, GitHub reads workflows only from
 `.github/workflows`, Vercel reads its crons only from `vercel.json`).
 
-Copied from commit `f11cc9d` on 2026-12-10. After a change to s2, refresh it with
+Copied from commit `227f800` on 2026-12-10. After a change to s2, refresh it with
 `node scripts/s2engine/mirror.mjs`; `--check` says whether it is stale.
 
 The route a story takes (the drawing's SHT 01): A feeds → B collect → C gate → D store → E pick → F write →
@@ -63,7 +63,7 @@ Who starts what, and when.
 | :--- | ---: | :--- | :--- | :--- |
 | [`vercel.json`](clock/vercel.json) | 10 | [`vercel.json`](../../../../../vercel.json) | The cron table: the three editions and the collector | E CLOCK, B |
 | [`updatr-s2.yml`](clock/updatr-s2.yml) | 44 | [`.github/workflows/updatr-s2.yml`](../../../../../.github/workflows/updatr-s2.yml) | The collector's workflow (GitHub's schedule as backup) | B COLLECT |
-| [`updatr.yml`](clock/updatr.yml) | 206 | [`.github/workflows/updatr.yml`](../../../../../.github/workflows/updatr.yml) | The edition's workflow: morning, refresh, full; due | E, G EDITION |
+| [`updatr.yml`](clock/updatr.yml) | 228 | [`.github/workflows/updatr.yml`](../../../../../.github/workflows/updatr.yml) | The edition's workflow: morning, refresh, full; due | E, G EDITION |
 | [`updatr-nodes.yml`](clock/updatr-nodes.yml) | 77 | [`.github/workflows/updatr-nodes.yml`](../../../../../.github/workflows/updatr-nodes.yml) | The nodes audit's workflow: the 1st of each month | F NODES |
 
 ## around/

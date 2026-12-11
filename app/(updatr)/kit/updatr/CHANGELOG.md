@@ -54,8 +54,21 @@ The bugs Marcos reported come first in the version that fixed them: his words, t
 - **4.2.9** A screen laid over the app (loading, updating) keeps its own ink; it never takes the page's.
 - **4.3.1** A page builds as it comes and unbuilds as it goes back down, never as it leaves: a page on its way up, or resting a little off, stays whole. Asked to remove one motion, remove that one, never the whole build.
 - **4.3.4** An opened story shows every photo its page has, whatever its kind: never decide by how its headline reads. A game's Steam post keeps its pictures in Steam's news, not on its store page.
+- **4.3.9** A run makes the edition that is due when it starts, never the one its schedule named: GitHub starts them hours late, and a late one sent last night's edition out in the morning.
 
-Still open: 2.5.9's clock waits for its GitHub token in the Vercel project (`UPDATR_GITHUB_TOKEN`); until then the editions come when GitHub's schedule sends them, late or not at all (8 Dec: the 1 pm and 7 pm runs never started). 4.1.2: what threw inside the frame loop on the iPhone is not found yet; the guard keeps the app moving past it, and the lab's bench lists what it catches. 4.2.7: what leaves the snap off on the iPhone is not found yet; the guard carries the page back, and the lab's bench lists every mend.
+Still open: 2.5.9's clock waits for its GitHub token in the Vercel project (`UPDATR_GITHUB_TOKEN`); until then the editions come when GitHub's schedule sends them, late or not at all (8 Dec: the 1 pm and 7 pm runs never started; 10 Dec: all three came 13 to 14 hours late). Only Marcos can add it: a fine-grained token for onexmac/ad, Actions read and write, then a redeploy. 4.1.2: what threw inside the frame loop on the iPhone is not found yet; the guard keeps the app moving past it, and the lab's bench lists what it catches. 4.2.7: what leaves the snap off on the iPhone is not found yet; the guard carries the page back, and the lab's bench lists every mend.
+
+## 4.3.9 · 2026-12-10 18:00
+
+**Claude:** The paperboy has been arriving half a day late with yesterday's paper and calling it this morning's. He now checks the clock before he throws.
+
+Reported by Marcos, 10 Dec: "Why are new editions not running unless I trigger them manually?"
+
+- The cause: the portal's clock (2.5.9) has never started a run: the Vercel project has no `UPDATR_GITHUB_TOKEN`, so each call stops there. What was left is GitHub's own schedule, and on this repository it comes 13 to 14 hours late or not at all: on 10 Dec the 6 am run of the 9th came at 7:26 pm, the 1 pm run came at 1:32 am, and the 7 pm run came at 8:19 am and went out as the 10th's full edition. From the afternoon of 6 Dec to the evening of the 9th, none came. Every other edition was started by hand.
+- A scheduled run now makes the edition due by Costa Rica's clock when it starts: the morning's until noon, the refresh until 6 pm, then the full edition, and stops if that one, or a later one, is made already. A late run still brings a day's news; it can't send last night's edition out in the morning (`.github/workflows/updatr.yml`). Mondays, the morning's carries the weekly audit whichever schedule started it.
+- The hold before the push says what it does: a run more than 90 minutes before its hour pushes at once and says so, no longer "past 1 pm" at 1:32 am.
+- Still open: the token. Until it is in the Vercel project, the editions come when GitHub sends them.
+- What not to do: never trust a run's schedule to say what time it is.
 
 ## 4.3.8 · 2026-12-10 11:35
 

@@ -22,9 +22,13 @@ name: Updatr · edition
 #   cron/[run]), on the minute, with due set. GitHub's own schedule below (at
 #   :07, off the top of the hour, where its scheduler is busiest) is only the
 #   backup: on this repository it ran the edition hours late, some
-#   days not at all (8 Dec). A due run (either way) stops when this run, or a
-#   later one, already made today's edition, so the second to arrive does
-#   nothing; a refresh on a day with no edition yet makes the morning's.
+#   days not at all (8 Dec), and 13 to 14 hours late (10 Dec). A due run
+#   (either way) stops when this run, or a later one, already made today's
+#   edition, so the second to arrive does nothing; a refresh on a day with no
+#   edition yet makes the morning's. A scheduled run makes the edition due by
+#   the clock when it starts, not the one its schedule names (below), so a
+#   late one can't send last night's edition out in the morning. The portal's
+#   cron starts nothing until the Vercel project has UPDATR_GITHUB_TOKEN.
 # GitHub only runs schedules from the default branch's copy of this file.
 on:
   schedule:
@@ -140,11 +144,27 @@ jobs:
             "7 0 * * *") EDITION=full ;;
             "7 11 * * "*) EDITION=morning ;;
           esac
+          # A scheduled run makes the edition due by Costa Rica's clock when it
+          # starts, not the one its schedule names: GitHub starts them hours
+          # late (10 Dec: the 7 pm run came at 8:19 am and went out as that
+          # day's full edition; Marcos: "Why are new editions not running
+          # unless I trigger them manually?"). Due by the clock: the morning's
+          # until noon, the refresh until 6 pm, then the full edition; with
+          # --due it stops if that one, or a later one, is made already.
+          if [ -n "$SCHEDULE" ]; then
+            hour=$((10#$(TZ=America/Costa_Rica date +%H)))
+            if [ "$hour" -lt 12 ]; then due=morning; elif [ "$hour" -lt 18 ]; then due=refresh; else due=full; fi
+            if [ "$due" != "$EDITION" ]; then
+              echo "late: the $EDITION run came at $(TZ=America/Costa_Rica date +%H:%M) in Costa Rica, so it makes the $due edition"
+            fi
+            EDITION=$due
+          fi
           case "${EDITION:-morning}" in
             morning|refresh|full) set -- "$@" --edition "${EDITION:-morning}" ;;
             *) echo "bad edition"; exit 1 ;;
           esac
-          if [ "$SCHEDULE" = "7 11 * * 1" ] || [ "$AUDIT" = "true" ]; then
+          # Mondays in Costa Rica, the morning's carries the weekly audit.
+          if { [ -n "$SCHEDULE" ] && [ "$EDITION" = morning ] && [ "$(TZ=America/Costa_Rica date +%u)" = 1 ]; } || [ "$AUDIT" = "true" ]; then
             set -- "$@" --audit
           fi
           if [ -n "$DATE" ]; then
@@ -187,6 +207,8 @@ jobs:
           if [ "$wait" -gt 0 ] && [ "$wait" -le 5400 ]; then
             echo "holding ${wait} s, until $at in Costa Rica"
             sleep "$wait"
+          elif [ "$wait" -gt 0 ]; then
+            echo "$at is more than 90 min away: pushing now"
           else
             echo "past $at: pushing now"
           fi
