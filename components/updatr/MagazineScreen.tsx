@@ -1675,6 +1675,8 @@ export function MagazineScreen({
           // ...and the abacus, a square a section, rises from the square as the issue scrolls.
           sections={look === "hyperion" ? ctx.toc() : undefined}
           onScrub={scrubTo}
+          // The reading ends with the edition: its ring is full on the last page, before Watching and the archive.
+          readTo={tail[0]?.id}
         />
 
         {calendar ? (

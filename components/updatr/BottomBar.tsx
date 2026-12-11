@@ -15,7 +15,7 @@ import { haptic } from "@/lib/histok/haptic";
 import { freshVelocity, lerp } from "@/lib/updatr/flight";
 import { harmonics } from "@/lib/harmonics";
 import { vvvCorner } from "@/components/vvv/Vvv";
-import { scrollTarget, scrollTop } from "@/lib/updatr/scroller";
+import { scrollTarget, scrollTop, viewHeight } from "@/lib/updatr/scroller";
 import { ARROW_WEIGHT, TURN_ARCS, TURN_HEADS } from "@/lib/updatr/arrows";
 import { FRAME_R, useFrame } from "./Frame";
 import { Abacus, type AbacusDrive, type Section } from "./Abacus";
@@ -148,6 +148,19 @@ const KEY_GAP = 6;
 
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 
+/** An element's top in the scroller's content (the frame, or the page without one), from layout alone: transforms on the way (a bounce, a pull) don't count. */
+function layoutTop(el: HTMLElement, root: HTMLElement | null) {
+  let y = 0;
+  let n: HTMLElement | null = el;
+  while (n && n !== root && (!root || root.contains(n))) {
+    y += n.offsetTop;
+    n = n.offsetParent as HTMLElement | null;
+  }
+  // The chain left the scroller without meeting it (it isn't positioned): its own offset is in every step, take it back.
+  if (n !== root && root) y -= root.offsetTop + root.clientTop;
+  return y;
+}
+
 /**
  * Home: a square in the bottom-right corner whose ink grows from the corner as
  * you read, from a small block at the cover to a full square at the colophon,
@@ -175,6 +188,7 @@ export function BottomBar({
   onJump,
   sections,
   onScrub,
+  readTo,
 }: {
   tabs: Tab[];
   active: string;
@@ -196,9 +210,52 @@ export function BottomBar({
   sections?: Section[];
   /** Take the issue to a section at once as a finger slides on the abacus (null: the finger is off). */
   onScrub?: (anchor: string | null) => void;
+  /** The page the reading ends before (the first after the edition's own): full once the page above it fills the screen. */
+  readTo?: string;
 }) {
   const frame = useFrame();
-  const { scrollYProgress } = useScroll({ container: frame });
+  const { scrollY, scrollYProgress } = useScroll({ container: frame });
+  // The reading runs to the edition's last page, never through Watching or the archive after it (Marcos, 11 Dec:
+  // "The competition ring on the menu circle cannot include archived or watched. It ends with the last page of the
+  // current edition"). Where that page fills the screen is measured once, again when the pages or the frame change
+  // size or a new issue brings new pages, never on a scroll step; in layout terms, so a bounce or a pull that moves
+  // the pages at that moment doesn't move the end.
+  const endAt = useMotionValue(0);
+  const readEnd = useRef<{ el: HTMLElement | null; find: (() => void) | null; looking: boolean }>({ el: null, find: null, looking: false });
+  useEffect(() => {
+    if (!readTo) return;
+    const end = readEnd.current;
+    const measure = () => endAt.set(end.el?.isConnected ? Math.max(1, layoutTop(end.el, frame?.current ?? null) - viewHeight()) : 0);
+    const ro = new ResizeObserver(measure);
+    end.find = () => {
+      end.looking = false;
+      if (end.el?.isConnected) return;
+      if (end.el?.parentElement) ro.unobserve(end.el.parentElement);
+      end.el = document.getElementById(readTo);
+      if (end.el?.parentElement) ro.observe(end.el.parentElement);
+      measure();
+    };
+    if (frame?.current) ro.observe(frame.current);
+    end.find();
+    return () => {
+      ro.disconnect();
+      end.el = null;
+      end.find = null;
+      endAt.set(0);
+    };
+  }, [frame, readTo, endAt]);
+  const reading = useTransform(() => {
+    const y = scrollY.get();
+    const whole = scrollYProgress.get();
+    const at = endAt.get();
+    const end = readEnd.current;
+    // A new issue mounts new pages: look for the end again, after this step.
+    if (end.find && !end.looking && !end.el?.isConnected) {
+      end.looking = true;
+      queueMicrotask(end.find);
+    }
+    return at > 0 && end.el?.isConnected ? clamp01(y / at) : clamp01(whole);
+  });
   const box = useRef<HTMLDivElement>(null);
   const panel = useRef<HTMLDivElement>(null);
   const face = useRef<HTMLButtonElement>(null);
@@ -281,9 +338,9 @@ export function BottomBar({
   // Spoken progress, written straight to the label (no re-render per scroll step).
   useEffect(() => {
     const label = (v: number) => `Sections. ${section}, ${Math.round(v * 100)}% read`;
-    face.current?.setAttribute("aria-label", label(scrollYProgress.get()));
-    return scrollYProgress.on("change", (v) => face.current?.setAttribute("aria-label", label(v)));
-  }, [scrollYProgress, section]);
+    face.current?.setAttribute("aria-label", label(reading.get()));
+    return reading.on("change", (v) => face.current?.setAttribute("aria-label", label(v)));
+  }, [reading, section]);
 
   // The tabs come alive only once they are actually there.
   useEffect(
@@ -326,7 +383,7 @@ export function BottomBar({
   // it outruns the frame so the tabs only ever appear on ink.
   // With an index the square stays the closed box: its ink goes back into the corner as the X comes in, so the two boxes read apart.
   const fill = useTransform(() => {
-    const read = MIN_FILL + (1 - MIN_FILL) * clamp01(scrollYProgress.get());
+    const read = MIN_FILL + (1 - MIN_FILL) * reading.get();
     return lerp(read, index ? 0 : 1, clamp01(open.get() * 1.7));
   });
   const inkW = useTransform(() => (width.get() - 2 * gutter.get()) * fill.get());
@@ -340,7 +397,7 @@ export function BottomBar({
   const redShown = useTransform(() => redMV.get() * (1 - clamp01(open.get() * 2.5)));
   const folioOpacity = useTransform(() => clamp01(1 - open.get() / 0.35) * (1 - redMV.get()));
   // Round: the reading as an arc of the rim, from the top, never quite nothing.
-  const readArc = useTransform(() => 0.02 + 0.98 * clamp01(scrollYProgress.get()));
+  const readArc = useTransform(() => 0.02 + 0.98 * reading.get());
   // The update key by the X comes in with the pop, turning in as the X spins in.
   const keyIn = useTransform(() => 0.6 + 0.4 * clamp01(grow.get()));
   const keyShown = useTransform(() => clamp01(grow.get() * 1.4));
@@ -873,7 +930,7 @@ export function BottomBar({
             <motion.div
               aria-hidden
               className="absolute inset-x-0 top-0 h-[2px] origin-left bg-accent"
-              style={{ scaleX: scrollYProgress }}
+              style={{ scaleX: reading }}
             />
             <motion.div className="relative grid h-full p-[5px]" style={{ gridTemplateColumns: columns }}>
               {/* The lines between the keys, each in the cell to its right (out of the flow, it takes the cell as its box);
