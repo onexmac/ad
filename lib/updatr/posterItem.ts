@@ -12,8 +12,8 @@ import { MONTHS, weekday } from "./format";
  * was read from, and every page it rests on, the video's first.
  */
 
-/** The page of a game's poster: one per game. */
-export const posterId = (n: NextUp) => `next-${n.franchise}`;
+/** The page of a game's poster: one per game; a followed entry's card is that entry. */
+export const posterId = (n: NextUp) => n.item ?? `next-${n.franchise}`;
 
 const CR = "America/Costa_Rica";
 

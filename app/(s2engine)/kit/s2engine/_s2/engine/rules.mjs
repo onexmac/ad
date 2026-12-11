@@ -119,8 +119,12 @@ export function classify(c, R, now = Date.now()) {
     points += s.points;
     if (s.re) titlePoints += s.points;
   }
-  // A point from the title, or a followed game's own post on Steam (its studio's word on it is news).
-  if (!drop && !titlePoints && !c.feed?.startsWith("steam-")) drop = "no signal";
+  // A point from the title, a followed game's own post on Steam (its studio's
+  // word on it is news), or a platform's own blog (Xbox Wire, the PlayStation
+  // Blog: half their posts were dropped here, "New XBOX Announcements from The
+  // Game Awards" among them, and Sources ran dry; the writer still turns away
+  // what isn't news).
+  if (!drop && !titlePoints && !c.feed?.startsWith("steam-") && !c.official) drop = "no signal";
 
   const kind = R.kinds.find(([, rx]) => rx.test(c.title))?.[0] ?? "game";
   const date = c.published ? crDay(c.published) : null;

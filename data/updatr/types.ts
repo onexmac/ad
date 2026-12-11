@@ -164,5 +164,9 @@ export type NextUp = {
   video?: Video;
   /** What else it rests on: its video's page, the story it was told of, the other pages its date was read from. */
   also?: string[];
+  /** A card for an entry the reader follows (lib/updatr/watchCards.ts): the entry's id; a tap opens the entry itself. */
+  item?: string;
+  /** The day its date was last looked up (scripts/updatr/s2/dates.mjs, dateWatched). */
+  checked?: string;
 };
 

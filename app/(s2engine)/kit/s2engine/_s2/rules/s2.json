@@ -17,7 +17,7 @@
   "keepDays": 9,
   "feeds": [
     { "about": "Where stories are read from. part: the mix's part a story counts for unless its title names a followed game (then Watched's). Sources' feeds are the reader's own sources' sites (data/updatr/channels.json); their YouTube channels come in as trailers (scripts/updatr/channels.mjs), IGN's and Nintendo's too. off: not read, with why; a site that refuses automated readers is left out, never read another way. The weekly audit, which searches the web, covers what they publish." },
-    { "id": "ign", "name": "IGN", "url": "https://www.ign.com/rss/articles/feed", "part": "sources", "off": "turns automated readers away (403, Dec 2026)" },
+    { "id": "ign", "name": "IGN", "url": "https://feeds.feedburner.com/ign/news", "part": "sources", "note": "IGN News through Feedburner: ign.com's own feed turns automated readers away (403, Dec 2026); this one does not, and links to ign.com" },
     { "id": "xbox", "name": "Xbox Wire", "url": "https://news.xbox.com/en-us/feed/", "part": "sources", "official": true },
     { "id": "playstation", "name": "PlayStation Blog", "url": "https://blog.playstation.com/feed/", "part": "sources", "official": true },
     { "id": "pcgamer", "name": "PC Gamer", "url": "https://www.pcgamer.com/rss/", "part": "random" },

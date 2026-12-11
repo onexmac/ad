@@ -82,7 +82,7 @@ import { tagEntries } from "./s2/tag.mjs";
 import { readComments } from "./s2/comments.mjs";
 // The magazines' two lanes (Featured's articles, the Photoshoots), apart from the games' everywhere.
 const isMagz = (e) => isMagazine(e) || isShoot(e);
-import { datePosters } from "./s2/dates.mjs";
+import { datePosters, dateWatched } from "./s2/dates.mjs";
 import { aboutPieces, aboutTrailers, aboutVideos } from "./s2/about.mjs";
 import { fillStories } from "./s2/fill.mjs";
 import { fold, namesOf } from "../../lib/updatr/tells.mjs";
@@ -680,6 +680,12 @@ async function main() {
     const dated = await datePosters({ entries: items, official: s2.official, posters: oldPosters, fresh: clean.next, date, store: s2.store, cap: capOf(RULES) });
     posters = [...clean.next.filter((n) => !dated.some((d) => d.franchise === n.franchise)), ...dated];
   }
+  // The entries the reader follows, dated beside the games' posters (s2/dates.mjs, dateWatched): by their own date, else one small query each, a few a run.
+  let watching = current?.watching ?? previous?.watching ?? [];
+  if (s2 && !refresh && taste?.ids?.follows?.length) {
+    const held = [...before.flatMap((e) => [...(e.raw.items ?? []), ...(e.raw.suggestions ?? [])]), ...shot, ...magz, ...shoots];
+    watching = await dateWatched({ ids: taste.ids.follows, entries: held, old: watching, date, store: s2.store, cap: capOf(RULES) });
+  }
   // Each poster's video: the update's own, among the uploads and the stories' videos (posters.mjs).
   const next = refresh
     ? (current?.next ?? [])
@@ -708,6 +714,7 @@ async function main() {
     items: shot.slice(0, lead).map(store),
     suggestions: [...shot.slice(lead), ...magz, ...shoots].map(store),
     next,
+    ...(watching.length ? { watching } : {}),
     ...(current?.cover ? { cover: current.cover } : {}),
     run,
   });

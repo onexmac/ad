@@ -22,6 +22,7 @@ import { HoldImage } from "../HoldImage";
 import { Disliked, FlapWords, JudgeKeys, useGlitch, useGroundOut, useJudge } from "../Judge";
 import { useHoldToUpdate } from "../Updating";
 import { coverOut } from "@/lib/updatr/coverOut";
+import { posterId } from "@/lib/updatr/posterItem";
 import { FILL, LOCK, PaperStill, Papers, Pic, Piece, paceOf, usePiece, usePosterWhen, useUpr, whenLabel, type Ctx, type Pace, type Spec } from "./kit";
 
 /*
@@ -713,7 +714,7 @@ function HyPoster({ ctx, n, franchise, wide = false }: { ctx: Ctx; n: NextUp; fr
   const game = franchise?.name ?? n.franchise;
   const state = when.est ? "Est." : when.time ? `${when.time} CR` : n.state === "tba" ? "No date" : "Official";
   const item = ctx.posterItem(n);
-  const k = `poster-${n.franchise}`;
+  const k = `poster-${posterId(n)}`;
   // A hold lifts it as any picture, but it is no story: no verdict keys.
   const fly = { ...ctx.fly(item, k), like: undefined };
   return (
@@ -730,7 +731,7 @@ function HyPoster({ ctx, n, franchise, wide = false }: { ctx: Ctx; n: NextUp; fr
         </button>
       )}
       <span className="poster-text pointer-events-none" style={{ opacity: ctx.away(k) ? 0 : 1 }}>
-        <Kick what={`${franchise?.code ?? n.franchise} — ${state}`} arrow={n.video ? "play" : "downRight"} />
+        <Kick what={`${n.item ? "Watch" : (franchise?.code ?? n.franchise)} — ${state}`} arrow={n.video ? "play" : "downRight"} />
         <span className="poster-label">{n.label}</span>
         <span className="poster-date">{when.big}</span>
       </span>
@@ -765,7 +766,7 @@ function NextCards({ ctx, cards }: { ctx: Ctx; cards: NextUp[] }) {
   return (
     <div className="hy-cards" data-cards={cards.length}>
       {cards.map((n, i) => (
-        <Piece key={`${i}-${n.franchise}`} className="hy-card-cell">
+        <Piece key={`${i}-${posterId(n)}`} className="hy-card-cell">
           <HyPoster ctx={ctx} n={n} franchise={ctx.byId[n.franchise]} wide={wide(i)} />
         </Piece>
       ))}
@@ -1673,16 +1674,19 @@ export function hyperionPages(ctx: Ctx): Spec[] {
   // page under it, and so on: each snaps up from below like any other.
   const decks = decksOf(ctx.posters);
   const games = ctx.posters.length;
+  // With the entries the reader follows among them (lib/updatr/watchCards.ts), the cards count dates, not games.
+  const mixed = ctx.posters.some((n) => n.item);
+  const counted = mixed ? `${pad(games)} ${games === 1 ? "date" : "dates"}` : `${pad(games)} ${games === 1 ? "game" : "games"}`;
   decks.forEach((cards, pi) => {
     front.push({
       id: pi === 0 ? "next" : `next-${pi + 1}`,
       name: "Next up",
       tab: "issue",
-      entry: pi === 0 ? { label: "Next up", title: `${spell(games)} seasons ahead` } : undefined,
+      entry: pi === 0 ? { label: "Next up", title: `${spell(games)} ${mixed ? "dates" : "seasons"} ahead` } : undefined,
       render: (folio) => (
         <div className="hy-page">
           <div className="hy-head">
-            <Rail n={folio} label="Next up" right={pager(pi, decks.length, `${pad(games)} ${games === 1 ? "game" : "games"}`)} />
+            <Rail n={folio} label="Next up" right={pager(pi, decks.length, counted)} />
           </div>
           <NextCards ctx={ctx} cards={cards} />
         </div>

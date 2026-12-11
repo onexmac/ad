@@ -22,6 +22,8 @@ export type Edition = {
   suggestions: Item[];
   /** Each followed game's next season or update (the posters at the top). */
   next: NextUp[];
+  /** The dates of the entries the reader follows that carry none of their own (scripts/updatr/s2/dates.mjs, dateWatched). */
+  watching?: NextUp[];
   /** The cover's clip and the entry it is of, when the week has one. */
   cover?: Cover;
   /** Which of the day's editions wrote it last: the 7 pm full one runs to more pages a section. */
@@ -72,6 +74,7 @@ const asEdition = (raw: unknown): Edition => {
     items,
     suggestions,
     next: r.next ?? [],
+    ...(r.watching?.length ? { watching: r.watching } : {}),
     ...(r.cover ? { cover: r.cover } : {}),
     ...(r.run ? { run: r.run } : {}),
     ...(daily ? { daily } : {}),

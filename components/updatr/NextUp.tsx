@@ -100,11 +100,17 @@ function windowDay(window: string, ref: string): string | null {
   return `${year}-${pad(m + 1)}-${pad(day)}`;
 }
 
-/** Soonest first, `ref` being today (YYYY-MM-DD): official dates, then estimates, then what is not announced. */
+/**
+ * Soonest first, `ref` being today (YYYY-MM-DD), an estimate by its day or its
+ * window's; on the same day the official date first; what is not announced
+ * last. By the date before the state since the followed entries joined the
+ * games' cards (lib/updatr/watchCards.ts): an official April date no longer
+ * goes ahead of a January estimate.
+ */
 export function orderNext(list: NextUp[], ref: string): NextUp[] {
   const rank = (n: NextUp) => (n.state === "dated" ? 0 : n.state === "expected" ? 1 : 2);
   const key = (n: NextUp) => (n.at ? n.at.slice(0, 10) : n.window ? (windowDay(n.window, ref) ?? "9999") : "9999");
-  return [...list].sort((a, b) => rank(a) - rank(b) || key(a).localeCompare(key(b)));
+  return [...list].sort((a, b) => key(a).localeCompare(key(b)) || rank(a) - rank(b));
 }
 
 /**

@@ -88,6 +88,9 @@ export const StoredNext = z.object({
     .optional(),
   /** What else it rests on: its video's page, the story it was told of, the other pages its date was read from. */
   also: z.array(z.string()).optional(),
+  /** On an entry the reader follows (Edition.watching): the entry's id, and the day its date was last looked up (s2/dates.mjs, dateWatched). */
+  item: z.string().optional(),
+  checked: z.string().optional(),
 });
 
 /**
@@ -197,6 +200,8 @@ export const Edition = z.object({
   items: z.array(Stored),
   suggestions: z.array(Stored),
   next: z.array(StoredNext).optional(),
+  /** The dates of the entries the reader follows, beside the games' posters (s2/dates.mjs, dateWatched). */
+  watching: z.array(StoredNext).optional(),
   cover: StoredCover.optional(),
   /** Which of the day's editions the file is now (edition.mjs, EDITIONS): the 7 pm full one is what the archive keeps. */
   run: z.enum(["morning", "refresh", "full"]).optional(),

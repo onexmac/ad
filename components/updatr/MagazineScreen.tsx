@@ -48,6 +48,8 @@ import { SavedSheet } from "./Saved";
 import { Changes } from "./Changes";
 import { NEW_VERSION, NewVersion } from "./NewVersion";
 import { posterId, posterItem } from "@/lib/updatr/posterItem";
+import { watchCards } from "@/lib/updatr/watchCards";
+import { useWatching } from "@/lib/updatr/watch";
 import { Watching } from "./Watching";
 import { Arrow } from "./Arrow";
 import { frameErrors, guardFrames } from "@/lib/updatr/frame-guard";
@@ -403,11 +405,21 @@ export function MagazineScreen({
   // week's few don't: its bench key (the colophon). Off at the start, since
   // only the posters with a date show and the doubled list would repeat them.
   const [more, setMore] = useState(false);
-  const shownPosters = useMemo(() => (more ? moreNext(demo ?? posters) : (demo ?? posters)), [more, demo, posters]);
-  // Each poster as a page (lib/updatr/posterItem.ts): a tap opens it as a story opens.
+  // The entries the reader follows join the cards, by their dates (lib/updatr/watchCards.ts).
+  const followed = useWatching();
+  const findEntry = useCallback((id: string) => everything.find((i) => i.id === id) ?? cardOf(id), [everything]);
+  const cards = useMemo(
+    () => orderNext([...posters, ...watchCards(followed.ids, findEntry, eds.find((e) => e.watching?.length)?.watching ?? [], newest.date)], newest.date),
+    [posters, followed.ids, findEntry, eds, newest.date],
+  );
+  const shownPosters = useMemo(() => (more ? moreNext(demo ?? cards) : (demo ?? cards)), [more, demo, cards]);
+  // Each poster as a page (lib/updatr/posterItem.ts): a tap opens it as a story opens; a followed entry's card opens the entry.
   const posterItems = useMemo(
-    () => new Map(shownPosters.map((n) => [posterId(n), posterItem(n, byId[n.franchise], [...ed.items, ...ed.suggestions])])),
-    [shownPosters, byId, ed],
+    () =>
+      new Map(
+        shownPosters.map((n) => [posterId(n), (n.item ? findEntry(n.item) : undefined) ?? posterItem(n, byId[n.franchise], [...ed.items, ...ed.suggestions])]),
+      ),
+    [shownPosters, byId, ed, findEntry],
   );
   // The page arrives wearing the look (the layout). Coming back from an older
   // layout it goes on before the paint, and it comes off for them on the way out.
