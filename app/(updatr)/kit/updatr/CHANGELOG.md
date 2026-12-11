@@ -72,7 +72,7 @@ Asked by Marcos, 11 Dec: "What criteria are you using to determine today's cover
 - Now the cover is picked from today's entries and suggestions on what the reader follows: the followed games, the watch list, and anything marked to watch. Entries on one subject are counted together. Each subject scores its most important story, +2 when it is followed, a little for each more story on it, and +1 when it has footage (`pickStory`, `scripts/updatr/cover.mjs`).
 - Footage comes from Steam: a followed game's own page, or a search of Steam's store by the subject's exact name (Spyro, Lords of the Fallen II). Films and shows keep their trailers on YouTube, which refuses servers, so they lead with their own picture. A cover without a clip is a cover all the same: the entry's picture, full page, and a suggestion can lead it (`lib/updatr/issue.ts`).
 - A trailer an earlier cover used is still never used again (4.6.8): the subject leads with its picture instead.
-- Shipped in one push: Updatr 4.4.1 to 4.8.0 and s2 Engine 0.5.9 to 0.7.2.
+- Shipped in one push: Updatr 4.4.1 to 4.8.0 and s2 Engine 0.5.9 to 0.7.2. ([#511](https://github.com/onexmac/ad/pull/511))
 
 ## 4.7.5 · 2026-12-11 10:45
 
@@ -83,7 +83,7 @@ Reported by Marcos, 11 Dec: "Something is off with your algorithm, we have a ton
 - The cause: Sources is fed by the platforms' and the big outlets' own news, four sites (IGN, Xbox Wire, the PlayStation Blog, Nintendo). Two answered: IGN's own feed refuses automated readers and Nintendo publishes none. And half of what Xbox Wire and the PlayStation Blog posted was dropped as "no signal", for want of a keyword in its title. The morning's pick wanted 11/18/7 (Watched/Sources/Random) and got 3/5/28.
 - IGN is read through the copy of its news it publishes on Feedburner, which answers; a platform's own blog no longer needs a title keyword to count (`data/updatr/s2.json`, `scripts/updatr/s2/rules.mjs`). On the same day's feeds the pick goes from 8/14/78 to 8/64/28.
 - What not to do: before blaming the weights, count the outlets that answer and what the rules let through.
-- Shipped in one push: Updatr 4.4.1 to 4.8.0 and s2 Engine 0.5.9 to 0.7.2.
+- Shipped in one push: Updatr 4.4.1 to 4.8.0 and s2 Engine 0.5.9 to 0.7.2. ([#511](https://github.com/onexmac/ad/pull/511))
 
 ## 4.7.3 · 2026-12-11 10:45
 
@@ -95,7 +95,7 @@ Reported by Marcos, 11 Dec: "I'm marking more watching items on update but the w
 - An entry marked to watch joins the cards the moment it is marked, when it has a date: its own, or the one the edition run looks up for it (a few small calls a run, within the cap, kept on the edition as `watching`; a no-date answer is asked again after a week). Its card says Watch, and a tap opens the entry itself (`lib/updatr/watchCards.ts`).
 - The cards run soonest first by date, then official before estimate; the rail counts dates when the cards are mixed.
 - What not to do: a mark reaches every place that shows what's watched, not only the list that keeps it.
-- Shipped in one push: Updatr 4.4.1 to 4.8.0 and s2 Engine 0.5.9 to 0.7.2.
+- Shipped in one push: Updatr 4.4.1 to 4.8.0 and s2 Engine 0.5.9 to 0.7.2. ([#511](https://github.com/onexmac/ad/pull/511))
 
 ## 4.7.0 · 2026-12-11 10:45
 
@@ -105,7 +105,7 @@ Asked by Marcos, 11 Dec: "Could we script on s2 that when webbring a book articl
 
 - s2 finds each cover's book on Amazon: a link round or near the cover, the ISBN its file is named by, or a search for its "Title by Author" line or its alt text (`bookLinks`, `scripts/updatr/s2/magz.mjs`).
 - In a books post each cover is the link, the one at the top too; no line under it (`components/updatr/Detail.tsx`).
-- Shipped in one push: Updatr 4.4.1 to 4.8.0 and s2 Engine 0.5.9 to 0.7.2.
+- Shipped in one push: Updatr 4.4.1 to 4.8.0 and s2 Engine 0.5.9 to 0.7.2. ([#511](https://github.com/onexmac/ad/pull/511))
 
 ## 4.6.8 · 2026-12-11 10:45
 
@@ -116,7 +116,7 @@ Reported by Marcos, 11 Dec: "If it ran why it has the same cover as yesterday?"
 - The cause: the morning run did make a new cover, from the same game's same trailer, cut at the same place: the 11th's clip was the 10th's, byte for byte.
 - A day's clip is never cut from a trailer an earlier cover used: the week's trailers are kept on the edition as `shown` (`scripts/updatr/cover.mjs`).
 - What not to do: never pick a cover's footage without checking what the covers before it used.
-- Shipped in one push: Updatr 4.4.1 to 4.8.0 and s2 Engine 0.5.9 to 0.7.2.
+- Shipped in one push: Updatr 4.4.1 to 4.8.0 and s2 Engine 0.5.9 to 0.7.2. ([#511](https://github.com/onexmac/ad/pull/511))
 
 ## 4.6.7 · 2026-12-11 10:45
 
@@ -125,7 +125,7 @@ Reported by Marcos, 11 Dec: "If it ran why it has the same cover as yesterday?"
 Asked by Marcos, 11 Dec: "Change the font of the new edition update to match the rest of the design."
 
 - The screen that says a new edition is out sets its words in the folio's faces, as the pages do.
-- Shipped in one push: Updatr 4.4.1 to 4.8.0 and s2 Engine 0.5.9 to 0.7.2.
+- Shipped in one push: Updatr 4.4.1 to 4.8.0 and s2 Engine 0.5.9 to 0.7.2. ([#511](https://github.com/onexmac/ad/pull/511))
 
 ## 4.6.6 · 2026-12-11 10:45
 
@@ -134,7 +134,7 @@ Asked by Marcos, 11 Dec: "Change the font of the new edition update to match the
 Asked by Marcos, 11 Dec: "the dot and the line on the circle menu, make it last 0.5 plus animations so it feels like after a user flicks it goes up and down when changing a page"
 
 - The circle menu's line and dot stay up half a second after they have risen and the scroll has stopped, and go down over half a second (`components/updatr/Abacus.tsx`).
-- Shipped in one push: Updatr 4.4.1 to 4.8.0 and s2 Engine 0.5.9 to 0.7.2.
+- Shipped in one push: Updatr 4.4.1 to 4.8.0 and s2 Engine 0.5.9 to 0.7.2. ([#511](https://github.com/onexmac/ad/pull/511))
 
 ## 4.6.5 · 2026-12-11 10:45
 
@@ -144,7 +144,7 @@ Asked by Marcos, 11 Dec: "Where are the two page articles? It makes even more se
 
 - A long piece takes two pages: a small picture above the text, and the text one flow over the fold.
 - Now and then a shorter piece gets a page of its own, its picture beside the text (the aside).
-- Shipped in one push: Updatr 4.4.1 to 4.8.0 and s2 Engine 0.5.9 to 0.7.2.
+- Shipped in one push: Updatr 4.4.1 to 4.8.0 and s2 Engine 0.5.9 to 0.7.2. ([#511](https://github.com/onexmac/ad/pull/511))
 
 ## 4.6.3 · 2026-12-11 10:45
 
@@ -154,7 +154,7 @@ Asked by Marcos, 10 Dec: "we may need to have better summaries (since we are goi
 
 - The s2 writer adds a summary to each story, two or three sentences, and stops writing what the source left out; a new pass writes one for the day's magazine pieces, whose dek was their own first sentence (`scripts/updatr/s2/write.mjs`, `about.mjs`).
 - The pages show it where the dek was, with more lines; an entry made before it shows its first paragraph (`lib/updatr/summary.ts`).
-- Shipped in one push: Updatr 4.4.1 to 4.8.0 and s2 Engine 0.5.9 to 0.7.2.
+- Shipped in one push: Updatr 4.4.1 to 4.8.0 and s2 Engine 0.5.9 to 0.7.2. ([#511](https://github.com/onexmac/ad/pull/511))
 
 ## 4.6.0 · 2026-12-11 10:45
 
@@ -167,7 +167,7 @@ Asked by Marcos, 10 Dec: "Let's rethink eva02, way more minimal, always contempo
 - The type a step up: labels, titles, reading text, summaries; the caps column ragged. The magazines keep their ground.
 - The watched posters stay as they were, four a page.
 - The folio as it was before is kept as the lab eva07.
-- Shipped in one push: Updatr 4.4.1 to 4.8.0 and s2 Engine 0.5.9 to 0.7.2.
+- Shipped in one push: Updatr 4.4.1 to 4.8.0 and s2 Engine 0.5.9 to 0.7.2. ([#511](https://github.com/onexmac/ad/pull/511))
 
 ## 4.5.0 · 2026-12-11 10:45
 
@@ -178,7 +178,7 @@ Asked by Marcos, 10 Dec: "When swiping up away from the cover the first thing th
 - The sheet the cover's pull brings down holds them: the saved entries run up from its foot, the last saved nearest the two weeks of editions under them; a tap on a week opens its issue (`components/updatr/Editions.tsx`, `Saved.tsx`).
 - A row slid right flaps out and two keys come in from its left edge: watch (the eye) and take out of saved (the crossed bookmark). A taken-out row stays two seconds with its key red, then shrinks out; a second tap keeps it. The row's slide is its own, not the sheet's swipe away.
 - A saved or watched entry is found in this issue, the kept editions, or this device's copy, so it outlives its day and its edition (`lib/updatr/saved.ts`).
-- Shipped in one push: Updatr 4.4.1 to 4.8.0 and s2 Engine 0.5.9 to 0.7.2.
+- Shipped in one push: Updatr 4.4.1 to 4.8.0 and s2 Engine 0.5.9 to 0.7.2. ([#511](https://github.com/onexmac/ad/pull/511))
 
 ## 4.4.5 · 2026-12-11 10:45
 
@@ -188,7 +188,7 @@ Asked by Marcos, 10 Dec: "The bookmark icon is goign to have the diamond approac
 
 - The bookmark key opens the like key's diamond, one shared piece now (`DiamondKey`, `components/updatr/LikeFan.tsx`): watch the entry's date on the left (the eye), save it on the right (the flag), stop watching at the top, offered only while it is watched.
 - Saved entries are a store of their own, synced with a card of each, and every saved or watched entry keeps a copy on the device. Watching marks its rows with the eye.
-- Shipped in one push: Updatr 4.4.1 to 4.8.0 and s2 Engine 0.5.9 to 0.7.2.
+- Shipped in one push: Updatr 4.4.1 to 4.8.0 and s2 Engine 0.5.9 to 0.7.2. ([#511](https://github.com/onexmac/ad/pull/511))
 
 ## 4.4.2 · 2026-12-11 10:45
 
@@ -197,7 +197,7 @@ Asked by Marcos, 10 Dec: "The bookmark icon is goign to have the diamond approac
 Asked by Marcos, 10 Dec: "Ok, we are not going to keep any edition older than 16 days. Routine that."
 
 - Every edition run prunes before it writes the list of editions: a week last written more than 16 days ago goes whole, its cover with it; in a week the line crosses, the entries that came before it go (`scripts/updatr/edition.mjs`). The run's commit is named after the week it added or changed, never one it deleted.
-- Shipped in one push: Updatr 4.4.1 to 4.8.0 and s2 Engine 0.5.9 to 0.7.2.
+- Shipped in one push: Updatr 4.4.1 to 4.8.0 and s2 Engine 0.5.9 to 0.7.2. ([#511](https://github.com/onexmac/ad/pull/511))
 
 ## 4.4.1 · 2026-12-11 10:45
 
@@ -208,7 +208,7 @@ Reported by Marcos, 10 Dec: "The competition ring on the menu circle cannot incl
 - The cause: the ring (and the square's ink, the spoken percent and the open bar's line) counted the whole scroll, so Watching, the algorithm, the archive and the colophon took the last eighth of it.
 - It now runs to the page before Watching: full once the edition's last page fills the screen, and full from there on. The end is measured from the layout when the pages or the frame change size or a new issue comes, never on each scroll (`components/updatr/BottomBar.tsx`).
 - What not to do: the ring measures the edition, never the back matter.
-- Shipped in one push: Updatr 4.4.1 to 4.8.0 and s2 Engine 0.5.9 to 0.7.2.
+- Shipped in one push: Updatr 4.4.1 to 4.8.0 and s2 Engine 0.5.9 to 0.7.2. ([#511](https://github.com/onexmac/ad/pull/511))
 
 ## 4.3.9 · 2026-12-10 18:00
 

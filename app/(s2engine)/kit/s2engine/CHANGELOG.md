@@ -41,7 +41,7 @@ Open: none.
 - The edition's cover (`scripts/updatr/cover.mjs`, beside the engine) is picked from today's entries and suggestions on what the reader follows: followed games, the watch list, marks. Subjects are grouped and scored by their top story's importance, +2 when followed, +1 with footage (Marcos, 11 Dec: "Cover can be any noteworthy watched item, not only games").
 - Footage: a followed game's Steam page, or Steam's store search by the subject's exact name; nothing for films and shows, whose trailers are on YouTube. Without fresh footage the cover is the entry's picture.
 - The drawing's EDITION cell says where the cover comes from; its title block reads UPDATR 4.8.0.
-- Shipped with Updatr 4.8.0. Shipped in one push: Updatr 4.4.1 to 4.8.0 and s2 Engine 0.5.9 to 0.7.2.
+- Shipped with Updatr 4.8.0. Shipped in one push: Updatr 4.4.1 to 4.8.0 and s2 Engine 0.5.9 to 0.7.2. ([#511](https://github.com/onexmac/ad/pull/511))
 
 ## 0.6.9 · 2026-12-11 10:45
 
@@ -52,7 +52,7 @@ Reported by Marcos, 11 Dec: "We cannot fill the current 50% or at least get clos
 - The cause: of Sources' four sites, IGN's own feed refuses automated readers and Nintendo has no feed, and half of Xbox Wire's and the PlayStation Blog's posts were dropped as "no signal" (no keyword in the title). The morning's pick got 3/5/28 (Watched/Sources/Random) for a want of 11/18/7.
 - IGN is read from the copy of its news it publishes on Feedburner (`ign` in `rules/s2.json`); an official post needs no title keyword (`rules.mjs`). On the same feeds: 8/14/78 before, 8/64/28 after. The drawing's feed cell lists IGN.
 - What not to do: count a lane's live outlets and what the rules pass before touching its weights.
-- Shipped with Updatr 4.7.5. Shipped in one push: Updatr 4.4.1 to 4.8.0 and s2 Engine 0.5.9 to 0.7.2.
+- Shipped with Updatr 4.7.5. Shipped in one push: Updatr 4.4.1 to 4.8.0 and s2 Engine 0.5.9 to 0.7.2. ([#511](https://github.com/onexmac/ad/pull/511))
 
 ## 0.6.7 · 2026-12-11 10:45
 
@@ -60,7 +60,7 @@ Reported by Marcos, 11 Dec: "We cannot fill the current 50% or at least get clos
 
 - `dateWatched` (`dates.mjs`): each run asks for the dates of up to four marked entries without one, within the cap; a dated answer is kept, a no-date one is asked again after seven days. The edition keeps them as `watching` (Marcos, 11 Dec: "I'm marking more watching items on update but the watched section doesn't show them").
 - The drawing's DATES cell says so.
-- Shipped with Updatr 4.7.3. Shipped in one push: Updatr 4.4.1 to 4.8.0 and s2 Engine 0.5.9 to 0.7.2.
+- Shipped with Updatr 4.7.3. Shipped in one push: Updatr 4.4.1 to 4.8.0 and s2 Engine 0.5.9 to 0.7.2. ([#511](https://github.com/onexmac/ad/pull/511))
 
 ## 0.6.5 · 2026-12-11 10:45
 
@@ -71,35 +71,35 @@ Reported by Marcos, 11 Dec: "If it ran why it has the same cover as yesterday?"
 - The cause: the morning's cover was cut from the trailer the day before used, at the same place, byte for byte.
 - The edition keeps the week's cover trailers as `shown`, and a day's clip is never cut from one of them (`cover.mjs`).
 - What not to do: never pick a cover's footage without checking what the covers before it used.
-- Shipped with Updatr 4.6.8. Shipped in one push: Updatr 4.4.1 to 4.8.0 and s2 Engine 0.5.9 to 0.7.2.
+- Shipped with Updatr 4.6.8. Shipped in one push: Updatr 4.4.1 to 4.8.0 and s2 Engine 0.5.9 to 0.7.2. ([#511](https://github.com/onexmac/ad/pull/511))
 
 ## 0.6.4 · 2026-12-11 10:45
 
 **Claude:** The books lane learned to read barcodes. Every cover in a books piece now knows its way to Amazon.
 
 - `bookLinks` (`magz.mjs`): each cover in a books piece is matched to its Amazon page from a link round or near it, the ISBN its file is named by, or a search for its "Title by Author" line or alt text; kept on the entry as `buy` (Marcos, 11 Dec: "the cover images of the books featured in it (on the post page) have the Amazon link to it").
-- Shipped with Updatr 4.7.0. Shipped in one push: Updatr 4.4.1 to 4.8.0 and s2 Engine 0.5.9 to 0.7.2.
+- Shipped with Updatr 4.7.0. Shipped in one push: Updatr 4.4.1 to 4.8.0 and s2 Engine 0.5.9 to 0.7.2. ([#511](https://github.com/onexmac/ad/pull/511))
 
 ## 0.6.2 · 2026-12-11 10:45
 
 **Claude:** The writer was filing captions. It now files a standfirst, and stops making up what the source didn't say.
 
 - The writer adds `summary` to each story, two or three sentences (`write.mjs`), and a pass in `about.mjs` writes one for the day's magazine pieces, whose dek was their own first sentence; one capped call each (Marcos, 10 Dec: "we may need to have better summaries (since we are going to have more room for them)").
-- Shipped with Updatr 4.6.3. Shipped in one push: Updatr 4.4.1 to 4.8.0 and s2 Engine 0.5.9 to 0.7.2.
+- Shipped with Updatr 4.6.3. Shipped in one push: Updatr 4.4.1 to 4.8.0 and s2 Engine 0.5.9 to 0.7.2. ([#511](https://github.com/onexmac/ad/pull/511))
 
 ## 0.6.0 · 2026-12-11 10:45
 
 **Claude:** The page planner got a quieter set of drawers: two stories a page, three only when they come as a trio.
 
 - `layout.mjs` (in `_s2/around`) deals the quiet cut's pages: pair, plate, notes, duo, trio (`QUIET_LAYOUTS`), some of them two or three pages an issue at most (`cap`), and the two-page pieces (Marcos, 10 Dec: "no more than 2 posts per page. 3 on rare occasions").
-- Shipped with Updatr 4.6.0. Shipped in one push: Updatr 4.4.1 to 4.8.0 and s2 Engine 0.5.9 to 0.7.2.
+- Shipped with Updatr 4.6.0. Shipped in one push: Updatr 4.4.1 to 4.8.0 and s2 Engine 0.5.9 to 0.7.2. ([#511](https://github.com/onexmac/ad/pull/511))
 
 ## 0.5.9 · 2026-12-11 10:45
 
 **Claude:** The engine now takes out the trash: nothing older than sixteen days stays in the house.
 
 - Every edition run prunes before it writes the manifest: a week last written more than 16 days ago goes whole, its cover with it; in a week the line crosses, the entries before it go (Marcos, 10 Dec: "we are not going to keep any edition older than 16 days. Routine that"). The drawing's EDITION cell and its rules say so.
-- Shipped with Updatr 4.4.2. Shipped in one push: Updatr 4.4.1 to 4.8.0 and s2 Engine 0.5.9 to 0.7.2.
+- Shipped with Updatr 4.4.2. Shipped in one push: Updatr 4.4.1 to 4.8.0 and s2 Engine 0.5.9 to 0.7.2. ([#511](https://github.com/onexmac/ad/pull/511))
 
 ## 0.5.8 · 2026-12-10 18:00
 
