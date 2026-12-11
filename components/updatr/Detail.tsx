@@ -211,6 +211,8 @@ export function Detail({
   // A picture that fails tries once through our server (lib/updatr/picture.ts).
   const { src: picSrc, onError: picError, ref: picRef } = usePicture(item.image);
   const ownImage = !carried && !!picSrc;
+  // A book's cover heads a books post: the picture itself is its Amazon page.
+  const heroBuy = item.photos?.[0] ? item.buy?.[item.photos[0]] : undefined;
   // Held by its faces, or a tall one from its top (lib/updatr/focus.ts); a
   // carried picture brings its own position from its plate.
   useHoldLoaded(picRef, item.focus, picSrc);
@@ -760,6 +762,10 @@ export function Detail({
           )}
         </motion.div>
       )}
+      {heroBuy ? (
+        // Marcos, 11 Dec: "The url doesn't show, it is embedded in the book cover image."
+        <a href={heroBuy} target="_blank" rel="noopener noreferrer" aria-label={`${item.title}, on Amazon`} className="absolute inset-0" style={{ WebkitTapHighlightColor: "transparent" }} />
+      ) : null}
       {video && stage === "open" ? (
         started ? (
           <motion.iframe
@@ -1144,7 +1150,6 @@ function SourceLink({ item }: { item: Item }) {
  * its plate. `from`: where its pieces come in the article's cascade.
  */
 function Gallery({ item, from, opacity }: { item: Item; from: number; opacity: MotionValue<number> }) {
-  const first = item.photos?.[0];
   return (
     <motion.div style={{ opacity }}>
       <Cascade i={from} className="mono mt-8 flex justify-between px-5 pb-3 text-ink-soft">
@@ -1152,15 +1157,9 @@ function Gallery({ item, from, opacity }: { item: Item; from: number; opacity: M
         <span>{item.source}</span>
       </Cascade>
       <div className="flex flex-col gap-[3px] border-y border-rule">
-        {/* The picture above is a book's cover too: its Amazon page heads the list. */}
-        {first && item.buy?.[first] ? (
-          <Cascade i={from + 1}>
-            <BuyLine href={item.buy[first]} n={1} />
-          </Cascade>
-        ) : null}
         {(item.photos ?? []).slice(1).map((src, i) => (
           <Cascade key={src} i={from + 1 + Math.min(i, 4)}>
-            <GalleryPhoto src={src} alt={`${item.title}, photo ${i + 2}`} eager={i < 2} buy={item.buy?.[src]} n={i + 2} />
+            <GalleryPhoto src={src} alt={`${item.title}, photo ${i + 2}`} eager={i < 2} buy={item.buy?.[src]} />
           </Cascade>
         ))}
       </div>
@@ -1177,33 +1176,19 @@ function Gallery({ item, from, opacity }: { item: Item; from: number; opacity: M
  * A photo of a story's gallery; one that fails tries once through our server,
  * then leaves the gallery. A book's cover (`buy`, scripts/updatr/s2/magz.mjs,
  * bookLinks; Marcos, 11 Dec: "the cover images of the books featured in it
- * (on the post page) have the Amazon link to it") is that link, with its
- * line under it: a tap on either opens the book on Amazon.
+ * (on the post page) have the Amazon link to it") is that link, and nothing
+ * else says so (Marcos, 11 Dec: "The url doesn't show, it is embedded in the
+ * book cover image"): a tap on the cover opens the book on Amazon.
  */
-function GalleryPhoto({ src, alt, eager, buy, n }: { src: string; alt: string; eager: boolean; buy?: string; n: number }) {
+function GalleryPhoto({ src, alt, eager, buy }: { src: string; alt: string; eager: boolean; buy?: string }) {
   const { src: picSrc, onError: picError, ref: picRef } = usePicture(src);
   if (!picSrc) return null;
   // eslint-disable-next-line @next/next/no-img-element
   const img = <img ref={picRef} src={picSrc} alt={alt} loading={eager ? "eager" : "lazy"} decoding="async" onError={picError} className="u-keep block h-auto w-full bg-scrim" />;
   if (!buy) return img;
   return (
-    <>
-      <a href={buy} target="_blank" rel="noopener noreferrer" aria-label={`${alt}, on Amazon`} className="block" style={{ WebkitTapHighlightColor: "transparent" }}>
-        {img}
-      </a>
-      <BuyLine href={buy} n={n} />
-    </>
-  );
-}
-
-/** A book's line in the gallery: its photo's number, and Amazon with the way out. */
-function BuyLine({ href, n }: { href: string; n: number }) {
-  return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className="u-buy mono flex items-center justify-between px-5 py-3 text-ink-soft" style={{ WebkitTapHighlightColor: "transparent" }}>
-      <span>{pad2(n)}</span>
-      <span className="flex items-center gap-2">
-        Amazon <Arrow dir="out" />
-      </span>
+    <a href={buy} target="_blank" rel="noopener noreferrer" aria-label={`${alt}, on Amazon`} className="block" style={{ WebkitTapHighlightColor: "transparent" }}>
+      {img}
     </a>
   );
 }
