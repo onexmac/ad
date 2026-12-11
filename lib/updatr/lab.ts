@@ -24,9 +24,10 @@
  *   coat: a literary magazine's (Marcos, 9 Dec: "Contemporary Literary
  *   Editorial Minimalism. With influence of fine art and Noema's typography
  *   treatment … a very bold coat of paint"), with folio's own pages, dealt by
- *   s2's layout (lib/updatr/layout.mjs). eva01 is the quiet cut (CUT, below)
- *   with the workshop's bench; eva02 is the next release as the app plays
- *   it; eva07 is folio as eva01 was before the quiet cut came over, with the
+ *   s2's layout (lib/updatr/layout.mjs). The app, eva01 and eva02 are the
+ *   quiet cut (CUT, below), live since 11 Dec (Marcos: "Hasshin"); eva01
+ *   with the workshop's bench, eva02 the next release as the app plays it;
+ *   eva07 is folio as eva01 was before the quiet cut came over, with the
  *   bench, parked (Marcos, 11 Dec: "let's move this to eva01; previous one
  *   goes to eva07"). folio's first look, spine (an editorial column,
  *   components/updatr/looks/spine.tsx), is still in the tree and no lab
@@ -68,8 +69,9 @@ export const firstLook: Look = LAB === "eva00" ? "noir" : "hyperion";
 export const PAINT: Paint | undefined = LAB === "eva00" || LAB === "eva05" ? undefined : "folio";
 
 /**
- * A cut: another set of pages in the same paint. eva01 is the quiet one,
- * begun in eva02 and moved to the workshop the same day (Marcos, 11 Dec:
+ * A cut: another set of pages in the same paint. The quiet one is the app's,
+ * eva01's and eva02's, all but eva07 in the folio paint; begun in eva02, moved
+ * to the workshop the same day and sent live from it (Marcos, 11 Dec:
  * "let's move this to eva01"; first: "Let's rethink eva02, way more minimal, always
  * contemporary editorial. Remove the header, cleaner less repetitive ui, no
  * more than 2 posts per page. 3 on rare occasions"): no rail heading a page
@@ -77,7 +79,7 @@ export const PAINT: Paint | undefined = LAB === "eva00" || LAB === "eva05" ? und
  * rarely (lib/updatr/layout.mjs, QUIET_LAYOUTS; components/updatr/looks/
  * quiet.tsx). It rides on the root as `data-cut`.
  */
-export const CUT: "quiet" | undefined = LAB === "eva01" ? "quiet" : undefined;
+export const CUT: "quiet" | undefined = PAINT === "folio" && LAB !== "eva07" ? "quiet" : undefined;
 
 /** The workshop's bench (made-up dates, more posters, a new edition, the colophon): eva01, and eva05 and eva07 kept with it. */
 export const BENCH = LAB === "eva01" || LAB === "eva05" || LAB === "eva07";
