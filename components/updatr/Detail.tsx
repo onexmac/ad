@@ -5,8 +5,7 @@ import { AnimatePresence, animate, motion, useMotionValue, useTransform, type Mo
 import { springs } from "@/lib/histok/springs";
 import { haptic } from "@/lib/histok/haptic";
 import { kindLabel, type Franchise, type Item, type Video } from "@/data/updatr/types";
-import { countdown, daysFrom, dot, relative } from "@/lib/updatr/format";
-import { useWatching } from "@/lib/updatr/watch";
+import { countdown, dot, relative } from "@/lib/updatr/format";
 import {
   AXIS_LOCK,
   BACK_COMMIT,
@@ -33,7 +32,7 @@ import { videoClock } from "@/lib/updatr/telemetry";
 import { siteOf } from "@/lib/updatr/sites";
 import { FRAME_R, useFrame } from "./Frame";
 import { Arrow } from "./Arrow";
-import { Bookmark } from "./Bookmark";
+import { ItemSave } from "./ItemSave";
 import { usePicture } from "@/lib/updatr/picture";
 import { holdAt, holdLoaded, useHoldLoaded } from "@/lib/updatr/focus";
 import { blockOf, bodyOf } from "@/lib/updatr/prose";
@@ -201,8 +200,6 @@ export function Detail({
   const edge = useFrame() ? harmonics(FRAME_R, 16, 0) : 0;
   const [carried] = useState<Carrier | undefined>(() => origin?.carrier);
   // Follow this entry for updates (the bookmark in the controls).
-  const watch = useWatching();
-  const watched = watch.has(item.id);
   const [note, setNote] = useState<{ key: number; text: string } | null>(null);
   // Lets a control in the bar (the like fan) say what it just did.
   const say = useCallback((text: string) => setNote((n) => ({ key: (n?.key ?? 0) + 1, text })), []);
@@ -1004,34 +1001,8 @@ export function Detail({
           </motion.span>
           <motion.div className="flex items-center gap-2" style={{ opacity: sideOpacity }}>
             {like?.(say)}
-            <motion.button
-              type="button"
-              aria-label={watched ? `${t.unfollow}: ${item.title}` : `${t.follow}: ${item.title}`}
-              aria-pressed={watched}
-              onClick={() => {
-                const on = watch.toggle(item.id);
-                onFollowChange?.(on);
-                if (on) haptic.complete();
-                else haptic.select();
-                setNote({
-                  key: Date.now(),
-                  text: on
-                    ? item.when && daysFrom(item.when) >= 0
-                      ? `Watching · ${item.when.slice(8, 10)}.${item.when.slice(5, 7)} · ${countdown(item.when)}`
-                      : t.watching
-                    : t.stopped,
-                });
-              }}
-              animate={{ scale: [1, watched ? 1.14 : 0.9, 1] }}
-              key={watched ? "on" : "off"}
-              transition={{ duration: 0.32, ease: [0.2, 0, 0, 1] }}
-              className={`pointer-events-auto grid h-12 w-12 place-items-center ${
-                watched ? "bg-ink text-paper" : "border border-ink bg-ground/85 text-ink backdrop-blur-md"
-              }`}
-              style={{ WebkitTapHighlightColor: "transparent", touchAction: "manipulation" }}
-            >
-              <Bookmark on={watched} size="18px" />
-            </motion.button>
+            {/* The bookmark, a diamond as the like key is: watch left, save right, stop watching up (components/updatr/ItemSave.tsx). */}
+            <ItemSave item={item} say={say} onFollowChange={onFollowChange} />
             {source ? (
               like ? (
                 // With the like fan there is room for a key, not a label.
