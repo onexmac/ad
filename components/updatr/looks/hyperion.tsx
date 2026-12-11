@@ -657,6 +657,15 @@ export const CLAMP = { 2: "line-clamp-2", 3: "line-clamp-3", 4: "line-clamp-4", 
 
 /** A folded paper is as tall as its caption: its line and a title of three lines. */
 const BAND = 72;
+/**
+ * In the quiet cut (eva02) a folded paper keeps a good part of the page, so
+ * the open one never squeezes it to a strip (Marcos, 11 Dec: "the selected
+ * image is pushing too hard on the other one here, no need to make it feel so
+ * small. Almost everywhere"): of two, the folded one about two fifths.
+ */
+/** And the papers stand apart, two plates on the paper rather than one stack (folio.css, "the quiet cut"). */
+const QUIET_SEAM = 14;
+const bandOf = (n: number): number | string => (CUT !== "quiet" ? BAND : n <= 2 ? "38cqh" : n === 3 ? "25cqh" : BAND);
 /** The seam between papers (the sheet's unit). */
 const SEAM = 4;
 /**
@@ -966,8 +975,8 @@ function ItemPapers({
   return (
     <Papers
       label={label}
-      band={BAND}
-      gap={SEAM}
+      band={bandOf(items.length)}
+      gap={CUT === "quiet" ? QUIET_SEAM : SEAM}
       onOpen={onOpen}
       pieces
       papers={items.map((item, i) => ({
@@ -1204,7 +1213,7 @@ export function TrailersPage({ ctx, items, folio, rail, boot = false, label = "T
           </Piece>
         </Status>
       </div>
-      <div className="flex min-h-0 flex-1 flex-col">
+      <div className="hy-papers flex min-h-0 flex-1 flex-col">
         <ItemPapers
           ctx={ctx}
           items={items}
@@ -1227,9 +1236,9 @@ export function TrailersPage({ ctx, items, folio, rail, boot = false, label = "T
 
 /* ---------- plates ---------- */
 
-/** The open plate's share of its sheet's width, and of its height. */
-const WIDE = 0.62;
-const TALL = 0.6;
+/** The open plate's share of its sheet's width, and of its height (gentler in the quiet cut: bandOf). */
+const WIDE = CUT === "quiet" ? 0.56 : 0.62;
+const TALL = CUT === "quiet" ? 0.56 : 0.6;
 
 /**
  * Shorts (Marcos, 10 Dec: "Shorts could be almost full screen"): the open one
@@ -1241,9 +1250,11 @@ const TALL = 0.6;
 /** A spine's share: a finger's width on a phone, 44 pt (Marcos, 10 Dec: "the touch point of the columns is too narrow"). */
 const SPINE = 0.115;
 const SPINES_MAX = 4;
+/** In the quiet cut, of two side by side the other keeps a third of the width, more than a spine (bandOf). */
+const spineOf = (m: number) => (CUT === "quiet" && m === 2 ? 0.32 : SPINE);
 const spinesOf = (n: number, open: number) => {
   const m = Math.min(n, SPINES_MAX);
-  return Array.from({ length: SPINES_MAX }, (_, i) => (i >= m ? 0 : m === 1 ? 1 : i === open ? 1 - (m - 1) * SPINE : SPINE));
+  return Array.from({ length: SPINES_MAX }, (_, i) => (i >= m ? 0 : m === 1 ? 1 : i === open ? 1 - (m - 1) * spineOf(m) : spineOf(m)));
 };
 
 /** The first column's and the first row's share of a sheet of `n` plates while plate `open` is the open one. */

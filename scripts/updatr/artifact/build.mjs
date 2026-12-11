@@ -3,7 +3,11 @@
 // images downloaded and resized next to it (artifacts can't hotlink images).
 //
 //   npm i --no-save esbuild@0.24.2      (once per session)
-//   node scripts/updatr/artifact/build.mjs <outDir> [eva00|eva01|eva02|eva05]
+//   node scripts/updatr/artifact/build.mjs <outDir> [eva00|eva01|eva02|eva05] [--latest]
+//
+// --latest: the newest edition only, and only its pictures (Marcos, 11 Dec:
+// "Don't go to previous editions. Just test it out with latest"): the build
+// for trying a redesign in a lab, fast and in one upload.
 //
 // Then publish <outDir>/updatr.html (or updatr-<lab>.html) with the files in
 // <outDir>/img/ and <outDir>/covers/. A lab (lib/updatr/lab.ts) is the whole app, all in black,
@@ -20,8 +24,10 @@ import tailwind from "@tailwindcss/postcss";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../../..");
 const HERE = path.join(ROOT, "scripts/updatr/artifact");
-const OUT = path.resolve(process.argv[2] ?? "updatr-artifact");
-const LAB = process.argv[3] ?? "";
+const args = process.argv.slice(2).filter((a) => !a.startsWith("--"));
+const LATEST = process.argv.includes("--latest");
+const OUT = path.resolve(args[0] ?? "updatr-artifact");
+const LAB = args[1] ?? "";
 if (LAB && !["eva00", "eva01", "eva02", "eva05"].includes(LAB)) {
   console.error(`no lab called ${LAB}: eva00, eva01, eva02 or eva05`);
   process.exit(1);
@@ -39,7 +45,8 @@ const TITLE = LAB ? `Updatr ${LAB}` : "Updatr";
 fs.mkdirSync(path.join(OUT, "img"), { recursive: true });
 
 // 1. Images: download every hotlinked image, resize to 1200px (needs ImageMagick or python3+Pillow).
-const editionFiles = fs.readdirSync(path.join(ROOT, "data/updatr")).filter((f) => /^\d{4}-W\d{2}\.json$/.test(f));
+const allEditions = fs.readdirSync(path.join(ROOT, "data/updatr")).filter((f) => /^\d{4}-W\d{2}\.json$/.test(f));
+const editionFiles = LATEST ? allEditions.sort().slice(-1) : allEditions;
 // An artifact holds at most 511 files: the page, the covers' clips and stills, and the pictures. Every picture a
 // page leads with goes in (an entry's own, a poster's, a video's still); a story's other photos follow, the newest
 // week and day first, while there is room. The page leaves out a photo that isn't there (entry.tsx), so an older
@@ -105,7 +112,7 @@ const js = await esbuild.build({
   target: "es2020",
   jsx: "automatic",
   // A page for the chat has no server and can't play a video inside itself (lib/updatr/lab.ts: PREVIEW).
-  define: { "process.env.NODE_ENV": '"production"', __UPDATR_PREVIEW__: "true", __UPDATR_VERSION__: JSON.stringify(version), __UPDATR_CHANGELOG__: JSON.stringify(changelog), ...(LAB ? { __UPDATR_LAB__: JSON.stringify(LAB) } : {}) },
+  define: { "process.env.NODE_ENV": '"production"', __UPDATR_PREVIEW__: "true", __UPDATR_LATEST__: String(LATEST), __UPDATR_VERSION__: JSON.stringify(version), __UPDATR_CHANGELOG__: JSON.stringify(changelog), ...(LAB ? { __UPDATR_LAB__: JSON.stringify(LAB) } : {}) },
   alias: { "next/link": path.join(HERE, "link.tsx"), "@": ROOT, "updatr-images": imagesJson },
   nodePaths: [path.join(ROOT, "node_modules")],
 });

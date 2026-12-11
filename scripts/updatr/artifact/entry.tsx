@@ -20,9 +20,11 @@ const swap = <T extends { image?: string; video?: { thumb?: string }; photos?: s
   const photos = i.photos?.map((p) => map[p]).filter(Boolean);
   return { ...i, ...(image ? { image } : {}), ...(i.video ? { video: { ...i.video, thumb } } : {}), ...(i.photos ? { photos } : {}) };
 };
+// Built with --latest (build.mjs), the newest edition only.
+declare const __UPDATR_LATEST__: boolean;
 // The artifact can't hotlink: every photo is served from its own img/ folder,
 // and a cover's clip from covers/ (an edition whose clip is not there has none).
-const localEditions = editions.map(({ cover, ...e }) => ({
+const localEditions = (__UPDATR_LATEST__ ? editions.slice(0, 1) : editions).map(({ cover, ...e }) => ({
   ...e,
   items: e.items.map(swap),
   suggestions: e.suggestions.map(swap),

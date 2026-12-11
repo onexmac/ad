@@ -831,8 +831,8 @@ export function Papers({
   onOpen?: (i: number, tap: boolean) => void;
   /** The papers are pieces of their page (above). */
   pieces?: boolean;
-  /** A folded paper's height. */
-  band?: number;
+  /** A folded paper's height: pixels, or a CSS length against the list's own box (`cqh`). */
+  band?: number | string;
   gap?: number;
   /** The one unfolded at the start. */
   first?: number;
@@ -853,13 +853,14 @@ export function Papers({
     },
     home,
   );
-  const rest = (papers.length - 1) * (band + gap);
+  const bandCss = typeof band === "number" ? `${band}px` : band;
+  const rest = `(${papers.length - 1} * (${bandCss} + ${gap}px))`;
   return (
     <div
       role="list"
       aria-label={label}
       className={`flex min-h-0 flex-1 flex-col ${className}`}
-      style={{ containerType: "size", gap, ["--paper-open" as string]: `calc(100cqh - ${rest}px)`, ["--paper-band" as string]: `${band}px` }}
+      style={{ containerType: "size", gap, ["--paper-open" as string]: `calc(100cqh - ${rest})`, ["--paper-band" as string]: bandCss }}
     >
       {papers.map((p, i) => {
         const on = i === open;
@@ -898,7 +899,7 @@ function PaperBox({
 }: {
   on: boolean;
   pace: Pace;
-  band: number;
+  band: number | string;
   piece: boolean;
   className: string;
   children: ReactNode;

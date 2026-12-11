@@ -44,6 +44,7 @@ import { AlgorithmPanel } from "./Algorithm";
 import { beginVisit, endVisit } from "@/lib/updatr/telemetry";
 import { TelemetryReadout } from "./Telemetry";
 import { Editions, EditionsReadout } from "./Editions";
+import { SavedSheet } from "./Saved";
 import { Changes } from "./Changes";
 import { NEW_VERSION, NewVersion } from "./NewVersion";
 import { posterId, posterItem } from "@/lib/updatr/posterItem";
@@ -1701,7 +1702,10 @@ export function MagazineScreen({
               setCalendar(false);
             }}
             shown={calShown}
-          />
+          >
+            {/* The folio paint: what the reader saved, above the two weeks of editions (Saved.tsx). */}
+            {PAINT === "folio" ? <SavedSheet ctx={ctx} /> : undefined}
+          </Editions>
         ) : null}
 
         {fetchTarget !== null ? (

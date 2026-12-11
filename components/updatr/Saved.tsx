@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent as RPointerEvent, type RefObject } from "react";
+import { useContext, useEffect, useLayoutEffect, useRef, useState, type PointerEvent as RPointerEvent, type RefObject } from "react";
 import { AnimatePresence, animate, motion, useMotionValue, useTransform, type MotionValue } from "motion/react";
 import { haptic } from "@/lib/histok/haptic";
 import { springs } from "@/lib/histok/springs";
@@ -10,24 +10,27 @@ import { keepCard, useSaved } from "@/lib/updatr/saved";
 import { scrollTarget } from "@/lib/updatr/scroller";
 import { useWatching } from "@/lib/updatr/watch";
 import { Bookmark, Eye } from "./Bookmark";
+import { SheetPick } from "./Editions";
 import { isHolding } from "./HoldImage";
 import { FlapWords, swallowClick, useGlitch } from "./Judge";
-import { CLAMP, Rail, whatOf, whenOf } from "./looks/hyperion";
+import { CLAMP, whatOf, whenOf } from "./looks/hyperion";
 import { Piece, Pic, type Ctx } from "./looks/kit";
 import { ripple } from "./ripple";
 
 /*
- * Saved, the page after the cover (Marcos, 11 Dec: "When swiping up away from
- * the cover the first thing the user sees at the bottom of this page is the
- * two weeks of the latest editions, and above that we start the list of the
- * bookmarked items, swiping to the right brings (flap out reveal) an icon to
- * remove it from bookmarked and also one to watch it").
+ * Saved, above the cover: the sheet the cover's pull brings down
+ * (Editions.tsx; Marcos, 11 Dec: "the first thing the user sees at the bottom
+ * of this page is the two weeks of the latest editions, and above that we
+ * start the list of the bookmarked items, swiping to the right brings (flap
+ * out reveal) an icon to remove it from bookmarked and also one to watch
+ * it"; then, the same day: "Calendar and bookmarks should go above the cover
+ * like before"). The sheet opens at its end, on the weeks.
  *
  * - At its foot, the two weeks of editions (none is kept past 16 days), the
  *   older week above, as the calendar has them: a tap on a week opens its issue.
  * - Above them, what the bookmark's right choice saved (components/updatr/
- *   ItemSave.tsx), the last saved nearest the weeks, the list running up and
- *   scrolling in its own place once it outgrows the page.
+ *   ItemSave.tsx), the last saved nearest the weeks, the list running up the
+ *   sheet.
  * - A row slid right clears as a post on main does when slid left (Judge.tsx):
  *   its words flap out and its picture glitches out with the finger, and two
  *   keys come in from its left edge, watch (the eye, the diamond's left) and
@@ -134,7 +137,8 @@ function useReveal(box: RefObject<HTMLElement | null>): Reveal {
       closeRef.current();
     };
     const page = scrollTarget();
-    const list = box.current?.closest(".fo-saved-list");
+    // The sheet it is in (Editions.tsx) scrolls, not the page.
+    const list = box.current?.closest("[data-sheet]");
     const onScroll = () => closeRef.current();
     document.addEventListener("pointerdown", away, true);
     page.addEventListener("scroll", onScroll, { passive: true });
@@ -246,7 +250,8 @@ function Row({ ctx, item, watched, leaving, onWatch, onRemove }: { ctx: Ctx; ite
   const when = whenOf(item);
   const off = reveal.open ? ({ pointerEvents: "none" } as const) : undefined;
   return (
-    <div ref={box} className={`fo-saved-row ${leaving ? "fo-saved-leaving" : ""}`} style={{ touchAction: "pan-y pinch-zoom" }} {...reveal.bind}>
+    // data-own-x: the slide right is the row's, not the sheet's swipe away (Editions.tsx).
+    <div ref={box} data-own-x="" className={`fo-saved-row ${leaving ? "fo-saved-leaving" : ""}`} style={{ touchAction: "pan-y pinch-zoom" }} {...reveal.bind}>
       <Keys
         reveal={reveal}
         watched={watched}
@@ -302,7 +307,7 @@ const WEEKDAYS = ["M", "T", "W", "T", "F", "S", "S"];
  * news in ink, today marked in the vermilion, the issue in view boxed on its
  * day. A tap on a week opens its issue.
  */
-function Weeks({ ctx }: { ctx: Ctx }) {
+function Weeks({ ctx, pick }: { ctx: Ctx; pick: (n: number) => void }) {
   const newest = ctx.kept[0];
   // Costa Rica's day, as the calendar takes it (Editions.tsx).
   const [today] = useState(() => new Date(Date.now() - 6 * 3600 * 1000).toISOString().slice(0, 10));
@@ -332,10 +337,8 @@ function Weeks({ ctx }: { ctx: Ctx }) {
             <motion.button
               type="button"
               disabled={!ed}
-              onClick={() => {
-                haptic.select();
-                if (!inView) ctx.pickIssue(n);
-              }}
+              // The sheet's pick: up and away, then that issue (the one in view, only away).
+              onClick={() => pick(n)}
               whileTap={ed ? { scale: 0.98 } : undefined}
               transition={springs.snappy}
               aria-label={ed ? `Issue ${n}${inView ? ", in view" : ""}` : `No edition for week ${n}`}
@@ -362,8 +365,10 @@ function Weeks({ ctx }: { ctx: Ctx }) {
   );
 }
 
-/** The page: what the reader saved, above the two weeks of editions. */
-export function SavedPage({ ctx, folio }: { ctx: Ctx; folio: string }) {
+/** The sheet's page: what the reader saved, above the two weeks of editions (a week's pick: the sheet's, Editions.tsx). */
+export function SavedSheet({ ctx }: { ctx: Ctx }) {
+  const sheetPick = useContext(SheetPick);
+  const pick = sheetPick ?? ctx.pickIssue;
   const saved = useSaved();
   const watch = useWatching();
   // Newest saved first: the list runs up from the weeks (fo-saved-list is column-reverse).
@@ -407,10 +412,11 @@ export function SavedPage({ ctx, folio }: { ctx: Ctx; folio: string }) {
     );
   };
   return (
-    <div className="fo-page fo-saved">
-      <div className="hy-head">
-        <Rail n={folio} label="Saved" right={pad(list.length)} />
-      </div>
+    <div className="fo-saved">
+      <p className="fo-saved-head hy-kick text-ink-soft">
+        <span>Saved</span>
+        <span>{pad(list.length)}</span>
+      </p>
       <div className="fo-saved-list">
         {list.length ? (
           <AnimatePresence initial={false}>
@@ -445,7 +451,7 @@ export function SavedPage({ ctx, folio }: { ctx: Ctx; folio: string }) {
           </Piece>
         )}
       </div>
-      <Weeks ctx={ctx} />
+      <Weeks ctx={ctx} pick={pick} />
     </div>
   );
 }
