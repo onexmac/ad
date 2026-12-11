@@ -1642,3 +1642,185 @@
   background: var(--accent);
   transform: translateX(-50%);
 }
+
+/* ---------- the quiet cut (eva02) ---------- */
+
+/*
+ * eva02 (lib/updatr/lab.ts, CUT; components/updatr/looks/quiet.tsx; Marcos,
+ * 11 Dec: "way more minimal, always contemporary editorial. Remove the
+ * header"): no rail heads a page (the round key carries its number), so what
+ * a page holds starts under the status bar's room. A date in spaced
+ * capitals, a thin vermilion bar beside a title, an italic standfirst, a
+ * hairline: nothing else.
+ */
+[data-theme="hyperion"][data-paint="folio"][data-cut="quiet"] {
+  --fo-top: calc(var(--hy-u) * 9 + var(--sat));
+}
+/* A title keeps to its lines (the title's own display would undo the clamp). */
+[data-theme="hyperion"][data-paint="folio"][data-cut="quiet"] .fo-title:is(.line-clamp-2, .line-clamp-3, .line-clamp-4, .line-clamp-5, .line-clamp-6) {
+  display: -webkit-box;
+}
+/* Two next seasons stand side by side, the height of the page. */
+/* A post's date, in spaced capitals. */
+[data-theme="hyperion"][data-paint="folio"][data-cut="quiet"] .fo-q-date {
+  letter-spacing: 0.2em;
+  color: var(--ink-soft);
+}
+/* Its title, beside a thin bar of the vermilion. */
+[data-theme="hyperion"][data-paint="folio"][data-cut="quiet"] .fo-q-mark {
+  margin-top: calc(var(--hy-u) * 3);
+  padding-left: calc(var(--hy-u) * 3);
+  border-left: 2px solid var(--fo-vermilion);
+}
+/* A post's summary (quiet.tsx, Summary): the text serif, roman, a size under the reading text. */
+[data-theme="hyperion"][data-paint="folio"][data-cut="quiet"] .fo-q-sum {
+  margin-top: calc(var(--hy-u) * 3);
+  font-family: var(--fo-text);
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+  hyphens: auto;
+}
+
+/* Two stories, an editor's picks: one picture left, one right, run off the page's edge. */
+[data-theme="hyperion"][data-paint="folio"][data-cut="quiet"] .fo-q-pair {
+  display: flex;
+  flex-direction: column;
+}
+[data-theme="hyperion"][data-paint="folio"][data-cut="quiet"] .fo-q-pair-rows {
+  display: grid;
+  flex: 1 1 0;
+  grid-template-rows: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  row-gap: calc(var(--hy-u) * 10);
+  min-height: 0;
+  padding: calc(var(--hy-u) * 4) 0 calc(var(--hy-u) * 6);
+}
+[data-theme="hyperion"][data-paint="folio"][data-cut="quiet"] .fo-q-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 52% minmax(0, 1fr);
+  column-gap: calc(var(--hy-u) * 5);
+  min-height: 0;
+}
+[data-theme="hyperion"][data-paint="folio"][data-cut="quiet"] .fo-q-item-plate {
+  position: relative;
+  grid-row: 1;
+  grid-column: 1;
+  min-height: 0;
+}
+[data-theme="hyperion"][data-paint="folio"][data-cut="quiet"] .fo-q-item-words {
+  grid-row: 1;
+  grid-column: 2;
+  align-self: end;
+  min-width: 0;
+  padding-right: var(--fo-m);
+}
+[data-theme="hyperion"][data-paint="folio"][data-cut="quiet"] .fo-q-item.fo-flip {
+  grid-template-columns: minmax(0, 1fr) 52%;
+}
+[data-theme="hyperion"][data-paint="folio"][data-cut="quiet"] .fo-q-item.fo-flip .fo-q-item-plate {
+  grid-column: 2;
+}
+[data-theme="hyperion"][data-paint="folio"][data-cut="quiet"] .fo-q-item.fo-flip .fo-q-item-words {
+  grid-column: 1;
+  padding-right: 0;
+  padding-left: var(--fo-m);
+}
+/* The second stands narrower, its words at its head: the two read down the page on a slant. */
+[data-theme="hyperion"][data-paint="folio"][data-cut="quiet"] .fo-q-second {
+  grid-template-columns: 42% minmax(0, 1fr);
+}
+[data-theme="hyperion"][data-paint="folio"][data-cut="quiet"] .fo-q-second.fo-flip {
+  grid-template-columns: minmax(0, 1fr) 42%;
+}
+[data-theme="hyperion"][data-paint="folio"][data-cut="quiet"] .fo-q-second .fo-q-item-words {
+  align-self: start;
+}
+
+/* One story alone: its picture off-centre on the paper, its words under it to the other side. */
+[data-theme="hyperion"][data-paint="folio"][data-cut="quiet"] .fo-q-plate {
+  --q-pic-top: calc(var(--fo-top) + var(--hy-u) * 8);
+  --q-pic-h: 46cqh;
+  --q-off: 22cqw;
+}
+[data-theme="hyperion"][data-paint="folio"][data-cut="quiet"] .fo-q-plate-pic {
+  position: absolute;
+  top: var(--q-pic-top);
+  right: var(--q-off);
+  left: var(--fo-m);
+  height: var(--q-pic-h);
+}
+[data-theme="hyperion"][data-paint="folio"][data-cut="quiet"] .fo-q-plate.fo-flip .fo-q-plate-pic {
+  right: var(--fo-m);
+  left: var(--q-off);
+}
+[data-theme="hyperion"][data-paint="folio"][data-cut="quiet"] .fo-q-plate-words {
+  position: absolute;
+  top: calc(var(--q-pic-top) + var(--q-pic-h) + var(--hy-u) * 7);
+  right: var(--fo-m);
+  left: 30cqw;
+}
+[data-theme="hyperion"][data-paint="folio"][data-cut="quiet"] .fo-q-plate.fo-flip .fo-q-plate-words {
+  right: 30cqw;
+  left: var(--fo-m);
+}
+[data-theme="hyperion"][data-paint="folio"][data-cut="quiet"] .fo-q-index {
+  display: block;
+  overflow: hidden;
+  font-family: var(--fo-label);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ink-soft);
+}
+[data-theme="hyperion"][data-paint="folio"][data-cut="quiet"] .fo-q-gap {
+  margin-top: calc(var(--hy-u) * 3);
+}
+[data-theme="hyperion"][data-paint="folio"][data-cut="quiet"] .fo-q-hair {
+  width: calc(var(--hy-u) * 12);
+  height: 1px;
+  margin-top: calc(var(--hy-u) * 5);
+  background: var(--ink);
+}
+@container (max-height: 700px) {
+  [data-theme="hyperion"][data-paint="folio"][data-cut="quiet"] .fo-q-plate .fo-q-sum {
+    -webkit-line-clamp: 3;
+  }
+}
+
+/* What has no picture, one or two to a page, as notes between hairlines. */
+[data-theme="hyperion"][data-paint="folio"][data-cut="quiet"] .fo-q-notes {
+  display: flex;
+  flex-direction: column;
+}
+[data-theme="hyperion"][data-paint="folio"][data-cut="quiet"] .fo-q-notes-rows {
+  display: grid;
+  flex: 1 1 0;
+  min-height: 0;
+  padding: calc(var(--hy-u) * 4) var(--fo-m) calc(var(--hy-u) * 6);
+}
+[data-theme="hyperion"][data-paint="folio"][data-cut="quiet"] .fo-q-note {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  padding: calc(var(--hy-u) * 6) 0;
+  border-top: 1px solid var(--rule-soft);
+}
+[data-theme="hyperion"][data-paint="folio"][data-cut="quiet"] .fo-q-note:first-child {
+  padding-top: calc(var(--hy-u) * 2);
+  border-top: 0;
+}
+[data-theme="hyperion"][data-paint="folio"][data-cut="quiet"] .fo-q-note-text {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-height: 0;
+  margin-top: calc(var(--hy-u) * 4);
+}

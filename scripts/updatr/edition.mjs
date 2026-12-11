@@ -83,7 +83,7 @@ import { readComments } from "./s2/comments.mjs";
 // The magazines' two lanes (Featured's articles, the Photoshoots), apart from the games' everywhere.
 const isMagz = (e) => isMagazine(e) || isShoot(e);
 import { datePosters } from "./s2/dates.mjs";
-import { aboutTrailers, aboutVideos } from "./s2/about.mjs";
+import { aboutPieces, aboutTrailers, aboutVideos } from "./s2/about.mjs";
 import { fillStories } from "./s2/fill.mjs";
 import { fold, namesOf } from "../../lib/updatr/tells.mjs";
 
@@ -568,6 +568,8 @@ async function main() {
         score: steer ? (a) => steer.score(steer.of({ ...a, franchise: "magz", tags: [a.home?.beat] }, null)).points : null,
         // A summary under each of today's long videos (s2/about.mjs), within the month's cap.
         summarize: s2 ? (list) => aboutVideos({ list, date, store: s2.store, cap: capOf(RULES) }) : null,
+        // A standfirst for each of today's new pieces (s2/about.mjs), within the month's cap.
+        standfirst: s2 ? (list) => aboutPieces({ list, date, store: s2.store, cap: capOf(RULES) }) : null,
       });
     } catch (err) {
       console.warn(`magz: skipped (${err instanceof Error ? err.message : err})`);

@@ -31,6 +31,8 @@ const NAME = LAB ? `updatr-${LAB}.html` : "updatr.html";
 const LOOK = LAB === "eva00" ? "noir" : "hyperion";
 // The app, eva01 and eva02 wear hyperion in the folio paint (lib/updatr/lab.ts), with its serifs.
 const PAINT = LAB === "eva00" || LAB === "eva05" ? "" : "folio";
+// eva02 is the quiet cut (lib/updatr/lab.ts, CUT).
+const CUT = LAB === "eva02" ? "quiet" : "";
 // Black: the issue is a vvt frame on a black screen (components/updatr/Frame.tsx).
 const GROUND = "#000000";
 const TITLE = LAB ? `Updatr ${LAB}` : "Updatr";
@@ -116,7 +118,7 @@ const css = (await postcss([tailwind({ base: ROOT })]).process(cssIn, { from: pa
 const page = `<meta charset="utf-8">
 <title>${TITLE}</title>
 <meta name="theme-color" content="${GROUND}">
-<script>document.documentElement.dataset.theme=${JSON.stringify(LOOK)}${PAINT ? `;document.documentElement.dataset.paint=${JSON.stringify(PAINT)}` : ""}</script>
+<script>document.documentElement.dataset.theme=${JSON.stringify(LOOK)}${PAINT ? `;document.documentElement.dataset.paint=${JSON.stringify(PAINT)}` : ""}${CUT ? `;document.documentElement.dataset.cut=${JSON.stringify(CUT)}` : ""}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@400;500&family=Anton&family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Michroma&family=Chakra+Petch:wght@600;700${PAINT ? "&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&family=Playfair+Display:wght@800" : ""}&display=swap">
 <style>
 :root { color-scheme: dark; }

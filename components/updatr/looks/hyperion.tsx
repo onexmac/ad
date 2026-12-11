@@ -14,7 +14,7 @@ import { PlayGlyph } from "../Detail";
 import { PressLike } from "../PressLike";
 import { useFrame } from "../Frame";
 import { LD_WAIT, onLoaded } from "@/components/loading/gate";
-import { PAINT, PREVIEW } from "@/lib/updatr/lab";
+import { CUT, PAINT, PREVIEW } from "@/lib/updatr/lab";
 import { likelihood, recordForward } from "@/lib/updatr/taste";
 import { glanceSeconds, useStay } from "@/lib/updatr/telemetry";
 import { FlapText } from "@/components/noticss/b/Flap";
@@ -328,7 +328,16 @@ const smooth = (a: number, b: number, v: number) => {
   return t * t * (3 - 2 * t);
 };
 
-export function Rail({ n, label, right, on = false }: { n: string; label: string; right?: string; on?: boolean }) {
+/**
+ * A page's rail; in the quiet cut (eva02, lib/updatr/lab.ts) none: no header
+ * (Marcos, 11 Dec: "Remove the header"), and the page's number is already on
+ * the round key.
+ */
+export function Rail(props: { n: string; label: string; right?: string; on?: boolean }) {
+  return CUT === "quiet" ? null : <FullRail {...props} />;
+}
+
+function FullRail({ n, label, right, on = false }: { n: string; label: string; right?: string; on?: boolean }) {
   const rail = useRef<HTMLDivElement>(null);
   const ring = useRef<HTMLSpanElement>(null);
   const line = useRef<HTMLSpanElement>(null);
@@ -724,7 +733,8 @@ function HyPoster({ ctx, n, franchise, wide = false }: { ctx: Ctx; n: NextUp; fr
  * As many cards as a page holds: four, two by two, so a card keeps its size
  * and the rest run on to a page of their own instead of shrinking (Marcos,
  * 10 Dec: "I'm pretty sure the watched posters would have to be at least two
- * pages at some point"). Five are three and two.
+ * pages at some point"). Five are three and two. The quiet cut (eva02) keeps
+ * them so (Marcos, 11 Dec: "Leave watched posters as it was").
  */
 const CARDS = 4;
 /** The cards in pages: no page over CARDS, shared evenly, so a last page is never left with one. */

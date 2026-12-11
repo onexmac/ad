@@ -349,7 +349,7 @@ export function stillOn(rules, kept) {
  * new ones (up to `perDay` today), `perWeek` in all, newest first. `seen`:
  * last week's, so a Monday never shows Sunday's again.
  */
-export async function magzArticles({ rules, date, days, kept = [], seen = [], magazine = readMagazine, picture = pagePicture, channel = readChannel, check = checkVideo, page = readPage, score = null, summarize = null, log = console.log }) {
+export async function magzArticles({ rules, date, days, kept = [], seen = [], magazine = readMagazine, picture = pagePicture, channel = readChannel, check = checkVideo, page = readPage, score = null, summarize = null, standfirst = null, log = console.log }) {
   const M = rules.magz;
   if (!M) return kept;
   kept = stillOn(rules, kept);
@@ -645,8 +645,16 @@ export async function magzArticles({ rules, date, days, kept = [], seen = [], ma
     }
   }
   // perWeek counts Featured's pieces; the Shorts, one a channel a run, aren't counted.
-  const featured = new Set(all.filter((e) => !isMagzShort(e)).slice(0, M.perWeek));
-  return all.filter((e) => isMagzShort(e) || featured.has(e));
+  const featured = new Set(all.filter((e) => !isMagzShort(e)).slice(0, M.perWeek).map((e) => e.id));
+  // A standfirst for each of today's new pieces that stays (about.mjs, aboutPieces): its dek is its own first sentence.
+  if (standfirst) {
+    const due = all.filter((e) => featured.has(e.id) && e.added === date && !e.video && !e.summary && e.body.join(" ").length > 240);
+    if (due.length) {
+      const told = await standfirst(due.map((e) => ({ id: e.id, title: e.title, source: e.source, text: e.body.join("\n") })));
+      if (told?.size) all = all.map((e) => (told.has(e.id) ? { ...e, summary: told.get(e.id) } : e));
+    }
+  }
+  return all.filter((e) => isMagzShort(e) || featured.has(e.id));
 }
 /**
  * A channel kept to its women's photoshoots (`only: "her shoots"`: Esquire's,

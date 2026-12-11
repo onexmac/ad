@@ -6,12 +6,13 @@ import { springs } from "@/lib/histok/springs";
 import { haptic } from "@/lib/histok/haptic";
 import type { Item } from "@/data/updatr/types";
 import { pad, spell } from "@/lib/updatr/format";
-import { PREVIEW } from "@/lib/updatr/lab";
+import { CUT, PREVIEW } from "@/lib/updatr/lab";
+import { summaryOf } from "@/lib/updatr/summary";
 import { ripple } from "../ripple";
 import { SavedPage } from "../Saved";
 import { useStay } from "@/lib/updatr/telemetry";
 import { recordForward } from "@/lib/updatr/taste";
-import { plan, roman } from "@/lib/updatr/layout.mjs";
+import { LAYOUTS, plan, roman } from "@/lib/updatr/layout.mjs";
 import { blockOf, isCredit, isRoundup } from "@/lib/updatr/prose";
 import { Arrow } from "../Arrow";
 import { useFrame } from "../Frame";
@@ -52,7 +53,7 @@ type Card = { id: string; pool: string; words?: number; image?: boolean; video?:
 /* ---------- small parts ---------- */
 
 /** Is this block on screen (by a share of it). */
-function useHere(ref: RefObject<HTMLElement | null>, amount = 0.5) {
+export function useHere(ref: RefObject<HTMLElement | null>, amount = 0.5) {
   return useInView(ref, { root: useFrame(), amount });
 }
 
@@ -63,7 +64,7 @@ function useHere(ref: RefObject<HTMLElement | null>, amount = 0.5) {
  * with them; the two keys come in where the picture was. `box` is where the
  * keys stand (the picture's place); the page takes the finger (`judge.bind`).
  */
-function useSlide(item: Item, box: RefObject<HTMLElement | null>) {
+export function useSlide(item: Item, box: RefObject<HTMLElement | null>) {
   const judge = useJudge(item, box);
   const x = useTransform(judge.out, (v) => -56 * v);
   const opacity = useTransform(judge.out, (v) => 1 - Math.min(1, Math.max(0, (v - 0.04) / 0.76)));
@@ -71,7 +72,7 @@ function useSlide(item: Item, box: RefObject<HTMLElement | null>) {
   return { judge, picture: { x, opacity }, words };
 }
 /** What a page that takes the slide needs on its own element. */
-const slidable = { touchAction: "pan-y pinch-zoom" } as const;
+export const slidable = { touchAction: "pan-y pinch-zoom" } as const;
 
 /**
  * A tap on a piece's words opens its post (Marcos, 10 Dec: "Tapping in the
@@ -79,7 +80,7 @@ const slidable = { touchAction: "pan-y pinch-zoom" } as const;
  * the slide's keys out, the tap puts them away instead. The native click, so a
  * touch that stops a scroll opens nothing.
  */
-function tapOpen(ctx: Ctx, item: Item, k: string, judge: Judge) {
+export function tapOpen(ctx: Ctx, item: Item, k: string, judge: Judge) {
   return {
     role: "link",
     tabIndex: -1,
@@ -145,7 +146,7 @@ function Upright({ text, share, className = "" }: { text: string; share: number;
  * slides and fades over them. A tap opens its post (Pic flies it there, and
  * lifts it on a hold).
  */
-function SlidePlate({
+export function SlidePlate({
   ctx,
   item,
   k,
@@ -182,7 +183,7 @@ function SlidePlate({
 }
 
 /** What opens a piece from its words. */
-function Opens({ ctx, item, k, className = "", children }: { ctx: Ctx; item: Item; k: string; className?: string; children: ReactNode }) {
+export function Opens({ ctx, item, k, className = "", children }: { ctx: Ctx; item: Item; k: string; className?: string; children: ReactNode }) {
   return (
     <motion.button
       type="button"
@@ -215,7 +216,7 @@ function ReadOn({ ctx, item, k, label = "Read the piece" }: { ctx: Ctx; item: It
 }
 
 /** Its paragraphs, as the post has them. */
-const textOf = (item: Item) => (item.body.length ? item.body : item.dek ? [item.dek] : []);
+export const textOf = (item: Item) => (item.body.length ? item.body : item.dek ? [item.dek] : []);
 /** How much it has to say. */
 const wordsOf = (item: Item) => item.body.join(" ").length;
 /** Long enough to be a section of its own: a spread, then all of it to read. */
@@ -665,7 +666,14 @@ function Single({ ctx, item, folio, label, right, n, mirror = false }: { ctx: Ct
               </h2>
             </Opens>
           </Piece>
-          {item.dek ? (
+          {/* The quiet cut has the room for the summary (lib/updatr/summary.ts). */}
+          {CUT === "quiet" ? (
+            <Piece>
+              <motion.p {...tapOpen(ctx, item, k, judge)} className={`fo-tap fo-q-sum ${CLAMP[5]}`} style={{ opacity: words }}>
+                {summaryOf(item)}
+              </motion.p>
+            </Piece>
+          ) : item.dek ? (
             <Piece className="mt-2">
               <motion.p {...tapOpen(ctx, item, k, judge)} className={`fo-dek fo-dek-s fo-tap ${CLAMP[2]}`} style={{ opacity: words }}>
                 {item.dek}
@@ -1354,7 +1362,13 @@ function TitlePage({ ctx, item, folio, label, right }: { ctx: Ctx; item: Item; f
           </Piece>
         ) : null}
         <Piece draw className="fo-titlepage-rule" />
-        {item.dek ? (
+        {CUT === "quiet" ? (
+          <Piece>
+            <motion.p {...tapOpen(ctx, item, k, judge)} className={`fo-tap fo-q-sum text-center ${CLAMP[4]}`} style={{ opacity: words }}>
+              {summaryOf(item)}
+            </motion.p>
+          </Piece>
+        ) : item.dek ? (
           <Piece>
             <motion.p {...tapOpen(ctx, item, k, judge)} className={`fo-dek fo-dek-s fo-tap text-center ${CLAMP[3]}`} style={{ opacity: words }}>
               {item.dek}
@@ -1421,6 +1435,19 @@ const LABEL: Record<string, string> = {
 const SLOT: Record<string, string> = { story: "h-week", mag: "h-featured", look: "h-wardrobe", shoot: "h-shoots", short: "h-short" };
 
 /**
+ * Another cut of the run (lib/updatr/lab.ts, CUT): the layouts it deals from,
+ * the most a page takes when nothing else will, what has no picture dealt as
+ * pieces of its own (not hyperion's one page of briefs), and its own pages
+ * (`lay`, for a layout folio doesn't draw).
+ */
+export type Cut = {
+  layouts: typeof LAYOUTS;
+  most: number;
+  /** A page of a layout folio doesn't draw: its pieces, which way it faces, their places in their run, its pool's name. */
+  lay: (p: { layout: string; items: Item[]; mirror: boolean; numbers: number[]; label: string }) => Spec["render"] | undefined;
+};
+
+/**
  * The run after the front pages, as s2 lays it (lib/updatr/layout.mjs): the
  * issue dealt as cards, a pool for each kind, and a page a time, each the
  * layout its stories fit and the pages around it leave room for (Marcos, 10
@@ -1430,7 +1457,7 @@ const SLOT: Record<string, string> = { story: "h-week", mag: "h-featured", look:
  * part's first page is its line in the contents, a bead on the circle menu's
  * line.
  */
-function braid(ctx: Ctx, briefs?: Spec): Spec[] {
+function braid(ctx: Ctx, briefs?: Spec, cut?: Cut): Spec[] {
   const { issue } = ctx;
   const byId = new Map<string, Item>();
   const cards = (pool: string, items: Item[]): Card[] =>
@@ -1457,11 +1484,12 @@ function braid(ctx: Ctx, briefs?: Spec): Spec[] {
     mag: cards("mag", issue.featured),
     look: cards("look", issue.wardrobe),
     shoot: cards("shoot", issue.shoots),
-    brief: briefs ? [{ id: "briefs", pool: "brief" }] : [],
+    // The cut deals each brief as a piece; folio lays hyperion's page of them.
+    brief: cut ? cards("brief", issue.briefs.filter((i) => !issue.reels.includes(i))) : briefs ? [{ id: "briefs", pool: "brief" }] : [],
   };
   const totals = Object.fromEntries(Object.entries(pools).map(([k, v]) => [k, v.length]));
   const placeOf = new Map(Object.values(pools).flatMap((list) => list.map((c, i) => [c.id, i + 1] as const)));
-  const laid = plan(pools, { seed: `${ctx.issueNo}:${issue.cover?.id ?? ""}` });
+  const laid = plan(pools, { seed: `${ctx.issueNo}:${issue.cover?.id ?? ""}`, layouts: cut?.layouts, most: cut?.most });
   const out: Spec[] = [];
   const seen: Record<string, number> = {};
   let booted = false;
@@ -1474,10 +1502,10 @@ function braid(ctx: Ctx, briefs?: Spec): Spec[] {
       totals[p.pool] ?? 1,
     );
     const long = p.layout === "article" || p.layout === "spread" || p.layout === "title";
-    const label = long && p.pool === "story" ? "Story" : (LABEL[p.pool] ?? "Latest");
+    const label = long && p.pool === "story" ? "Story" : (LABEL[p.pool] ?? (p.pool === "brief" ? "Briefs" : "Latest"));
     const entry = p.opens ? { label: lead ? shortOf(lead) : label, title: `${roman(p.part + 1)} · ${lead?.title ?? label}` } : undefined;
     const id = `${p.layout}-${p.ids[0]}`;
-    const video = p.layout === "reel" || p.layout === "mosaic" || p.layout === "papers" || p.layout === "shorts";
+    const video = p.layout === "reel" || p.layout === "mosaic" || p.layout === "papers" || p.layout === "duo" || p.layout === "shorts" || (p.layout === "trio" && p.pool === "short");
     const boot = video && !booted;
     if (boot) booted = true;
     // Its layout's name on the page, for the checks (and a look's own styles).
@@ -1487,6 +1515,11 @@ function braid(ctx: Ctx, briefs?: Spec): Spec[] {
       continue;
     }
     if (!lead) continue;
+    const own = cut?.lay({ layout: p.layout, items, mirror: p.mirror, numbers: p.ids.map((i) => placeOf.get(i) ?? 1), label });
+    if (own) {
+      out.push(page(own));
+      continue;
+    }
     switch (p.layout) {
       case "reel":
         out.push(page((folio) => <Reel ctx={ctx} item={lead} folio={folio} label={label} right={right} boot={boot} />));
@@ -1495,16 +1528,18 @@ function braid(ctx: Ctx, briefs?: Spec): Spec[] {
         out.push(page((folio) => <Mosaic ctx={ctx} items={items} folio={folio} label={label} right={right} shape={n} mirror={p.mirror} boot={boot} />));
         break;
       case "papers":
+      case "duo":
         out.push(page((folio) => <TrailersPage ctx={ctx} items={items} folio={folio} label={label} rail={right} boot={boot} />));
         break;
       case "shorts":
       case "rack":
+      case "trio": {
+        const shorts = p.pool === "short";
         out.push(
-          page((folio) => (
-            <PlatesPage ctx={ctx} items={items} folio={folio} label={label} rail={right} slot={SLOT[p.pool]} columns by={p.layout === "shorts"} spines={p.layout === "shorts"} boot={boot} />
-          )),
+          page((folio) => <PlatesPage ctx={ctx} items={items} folio={folio} label={label} rail={right} slot={SLOT[p.pool]} columns by={shorts} spines={shorts} boot={boot} />),
         );
         break;
+      }
       case "plates":
         out.push(page((folio) => <PlatesPage ctx={ctx} items={items} folio={folio} label={label} rail={right} slot={SLOT[p.pool]} />));
         break;
@@ -1548,7 +1583,7 @@ function braid(ctx: Ctx, briefs?: Spec): Spec[] {
 /** What hyperion lays that the braid lays again, its own way. */
 const BRAIDED = new Set(["Wardrobe", "Featured", "Photoshoots", "Latest", "Trailers", "Shorts", "Film & TV", "Briefs"]);
 
-export function folioPages(ctx: Ctx): Spec[] {
+export function folioPages(ctx: Ctx, cut?: Cut): Spec[] {
   const pages = hyperionPages(ctx);
   const front: Spec[] = [];
   let briefs: Spec | undefined;
@@ -1558,8 +1593,8 @@ export function folioPages(ctx: Ctx): Spec[] {
       // Right after the cover, what the reader saved above the two weeks of editions (components/updatr/Saved.tsx).
       front.push({ id: "saved", name: "Saved", tab: "issue", entry: { label: "Saved", title: "Kept for later" }, render: (folio) => <SavedPage ctx={ctx} folio={folio} /> });
     }
-    else if (p.id === "briefs") briefs = { ...p, entry: undefined };
+    else if (p.id === "briefs") briefs = cut ? undefined : { ...p, entry: undefined };
     else if (!BRAIDED.has(p.name)) front.push(p);
   }
-  return [...front, ...braid(ctx, briefs)];
+  return [...front, ...braid(ctx, briefs, cut)];
 }

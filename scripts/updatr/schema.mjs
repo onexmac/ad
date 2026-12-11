@@ -138,6 +138,8 @@ export const Stored = z.object({
   reel: z.boolean().optional(),
   /** A trailer's about (s2/about.mjs): what the game is and what is different. */
   about: z.string().optional(),
+  /** The standfirst a roomy page shows under the title (s2/write.mjs for news, s2/about.mjs for magazine pieces): two or three sentences. */
+  summary: z.string().optional(),
   /** Random's: from any top source, on the topics the reader sees most (lib/updatr/mix.ts), not only from the reader's sources. */
   random: z.boolean().optional(),
   /**

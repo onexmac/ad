@@ -64,6 +64,17 @@ export const firstLook: Look = LAB === "eva00" ? "noir" : "hyperion";
 /** The app, eva01 and eva02 wear hyperion in the folio paint; eva00 and eva05 wear their look bare. */
 export const PAINT: Paint | undefined = LAB === "eva00" || LAB === "eva05" ? undefined : "folio";
 
+/**
+ * A cut: another set of pages in the same paint. eva02 is the quiet one
+ * (Marcos, 11 Dec: "Let's rethink eva02, way more minimal, always
+ * contemporary editorial. Remove the header, cleaner less repetitive ui, no
+ * more than 2 posts per page. 3 on rare occasions"): no rail heading a page
+ * (the round key carries its number); one piece a page or two, three only
+ * rarely (lib/updatr/layout.mjs, QUIET_LAYOUTS; components/updatr/looks/
+ * quiet.tsx). It rides on the root as `data-cut`.
+ */
+export const CUT: "quiet" | undefined = LAB === "eva02" ? "quiet" : undefined;
+
 /** The workshop's bench (made-up dates, more posters, a new edition, the colophon): eva01, and eva05 kept with it. */
 export const BENCH = LAB === "eva01" || LAB === "eva05";
 

@@ -28,12 +28,13 @@ import { ItemLike } from "./ItemLike";
 import { CommentHost } from "./CommentBox";
 import { PressLike } from "./PressLike";
 import { Poster, demoNext, moreNext, orderNext } from "./NextUp";
-import { BENCH, LAB, LEADS, PAINT, TONES, firstLook, type LeadKind } from "@/lib/updatr/lab";
+import { BENCH, CUT, LAB, LEADS, PAINT, TONES, firstLook, type LeadKind } from "@/lib/updatr/lab";
 import { PieceStage, type Ctx, type Spec } from "./looks/kit";
 import { NoirDates, NoirNextUp, NoirPapers } from "./looks/noir";
 import { HyIndex, hyperionPages } from "./looks/hyperion";
 import { spinePages } from "./looks/spine";
 import { folioPages } from "./looks/folio";
+import { quietPages } from "./looks/quiet";
 import type { NextUp } from "@/data/updatr/types";
 import { catalog, fetchLatest, LATEST_URL, newer, type Edition } from "@/lib/updatr/editions";
 import { cardOf } from "@/lib/updatr/saved";
@@ -1593,7 +1594,7 @@ export function MagazineScreen({
   });
 
   // A look with pages of its own brings them; every look ends on the same three.
-  const custom = look === "hyperion" ? (PAINT === "folio" ? folioPages(ctx) : hyperionPages(ctx)) : look === "spine" ? spinePages(ctx) : null;
+  const custom = look === "hyperion" ? (PAINT === "folio" ? (CUT === "quiet" ? quietPages(ctx) : folioPages(ctx)) : hyperionPages(ctx)) : look === "spine" ? spinePages(ctx) : null;
   // What a channel's video is counted among: in hyperion, the pages it is on (the playlists, the Shorts, the wardrobe for a reveal, Film & TV).
   const playlistOf = (item: Item) => (look === "hyperion" ? ([issue.shorts, issue.wardrobe, issue.reels, issue.screen, issue.featured, issue.shoots].find((l) => l.some((i) => i.id === item.id)) ?? issue.reels) : issue.trailers);
   const pages = [...(custom ?? specs), ...tail];

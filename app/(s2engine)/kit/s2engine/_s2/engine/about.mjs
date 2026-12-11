@@ -79,7 +79,7 @@ export async function ask(client, date, list, prompt = PROMPT, uses = 4) {
         model: MODEL,
         max_tokens: 6000,
         output_config: { effort: "low" },
-        tools: [{ type: "web_search_20260318", name: "web_search", max_uses: uses }],
+        ...(uses ? { tools: [{ type: "web_search_20260318", name: "web_search", max_uses: uses }] } : {}),
         messages,
       })
       .finalMessage();
@@ -167,6 +167,59 @@ ${list
 
 Answer with one JSON object and nothing else, each id to its summary or null:
 {"<id>": "…", …}`;
+
+/**
+ * What a magazine's piece says, as the standfirst a page with room shows under
+ * its title (Marcos, 11 Dec, of eva02's quiet pages: "we may need to have
+ * better summaries (since we are going to have more room for them)"): a
+ * piece's dek is its own first sentence, which opens the story rather than
+ * telling it. From the piece's own text, no searching; one small call for the
+ * day's new pieces, within the cap.
+ */
+const PIECE_WORDS = 55;
+export const PIECE_BUDGET = 0.08;
+
+const PIECE_PROMPT = (date, list) => `Today is ${date}. Updatr, a magazine for one reader, shows pieces from other magazines and studios (Fast Company, Wallpaper*, Noema, Works in Progress, Variety, design studios and others) as pages with a short standfirst under the title. The standfirst tells the reader what the piece says or shows: its news or its argument, and the one detail that makes it worth opening, in plain words. Not hype, not "In this article", not the piece's opening line copied.
+
+For each piece below, write that standfirst: two or three plain sentences, ${PIECE_WORDS} words at most, in the voice of a good magazine, from its text only. Never invent: what the text doesn't say, leave out, and never write that it is missing. When you cannot tell what the piece says, give null.
+
+${list
+  .map(
+    (a, i) => `${i + 1}. id: ${a.id}
+   title: ${a.title}
+   from: ${a.source}
+   text: ${a.text.replace(/\s+/g, " ").slice(0, 2400)}`,
+  )
+  .join("\n\n")}
+
+Answer with one JSON object and nothing else, each id to its standfirst or null:
+{"<id>": "…", …}`;
+
+/** Standfirsts for the day's new magazine pieces (magz.mjs, standfirst): `list` of { id, title, source, text }; a Map of id to standfirst. */
+export async function aboutPieces({ list, date, store, cap, client = null, log = console.log }) {
+  const due = list.slice(0, 16);
+  if (!due.length) return new Map();
+  if (!(process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN) || !store || store.kind === "none") {
+    log(`about: ${due.length} pieces without a standfirst; no key or ledger, skipped`);
+    return new Map();
+  }
+  try {
+    const spent = await store.spent();
+    if (spent + PIECE_BUDGET > cap) {
+      log(`about: month at $${spent.toFixed(2)} of $${cap}, pieces not summed up`);
+      return new Map();
+    }
+    const { raw, used } = await ask(client ?? new Anthropic(), date, due, PIECE_PROMPT, 0);
+    const cost = used.reduce((sum, m) => sum + costOf(m.model ?? MODEL, m.usage), 0);
+    await store.charge(cost, "about").catch(() => {});
+    const got = new Map(due.map((a) => [a.id, aboutOf(raw?.[a.id], PIECE_WORDS)]).filter(([, s]) => s));
+    log(`about: ${got.size} of ${due.length} pieces summed up; $${cost.toFixed(3)}`);
+    return got;
+  } catch (err) {
+    log(`about: pieces failed (${err instanceof Error ? err.message : err})`);
+    return new Map();
+  }
+}
 
 /** Summaries for the day's new videos (magz.mjs, summarize): `list` of { id, title, channel, text, url }; a Map of id to summary. */
 export async function aboutVideos({ list, date, store, cap, client = null, log = console.log }) {

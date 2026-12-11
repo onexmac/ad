@@ -62,6 +62,8 @@ export type Item = {
   reel?: boolean;
   /** A trailer's about (scripts/updatr/s2/about.mjs): what the game is and what is different, two or three sentences; main shows it under the trailer, the article opens on it. */
   about?: string;
+  /** The standfirst a page with room shows under the title, two or three sentences (scripts/updatr/s2/write.mjs for news, s2/about.mjs for magazine pieces); without one, the dek. */
+  summary?: string;
   /** 3 changes what the reader does this week, 2 worth knowing, 1 context. */
   importance?: number;
   tags?: string[];
