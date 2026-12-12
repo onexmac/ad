@@ -56,6 +56,7 @@ const FILES = [
   ["around", "video.mjs", "scripts/updatr/video.mjs", "Checks a video plays", "G"],
   ["around", "tells.mjs", "lib/updatr/tells.mjs", "One thing, once: a video a story tells is the story's; two uploads of one video are one", "G"],
   ["around", "layout.mjs", "lib/updatr/layout.mjs", "The layout: which page each story gets and the order they run in, most deliberate, some chance", "not drawn yet"],
+  ["around", "window.mjs", "lib/updatr/window.mjs", "A release window a story states (\"in Spring 2027\"): a followed entry's ETA by rule, before any query", "F DATES"],
   ["around", "standin.mjs", "scripts/updatr/standin.mjs", "A picture by topic for a story whose pages had none", "SHT 03, STAND-INS"],
   ["around", "photocheck.mjs", "scripts/updatr/photocheck.mjs", "Every picture checked; no photo, no place", "SHT 03, STAND-INS"],
   ["around", "faces.mjs", "scripts/updatr/faces.mjs", "Where each picture is held when its box crops it: by its faces, else a tall one from its top", "not drawn yet"],

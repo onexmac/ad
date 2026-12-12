@@ -680,9 +680,10 @@ async function main() {
     const dated = await datePosters({ entries: items, official: s2.official, posters: oldPosters, fresh: clean.next, date, store: s2.store, cap: capOf(RULES) });
     posters = [...clean.next.filter((n) => !dated.some((d) => d.franchise === n.franchise)), ...dated];
   }
-  // The entries the reader follows, dated beside the games' posters (s2/dates.mjs, dateWatched): by their own date, else one small query each, a few a run.
+  // The entries the reader follows, dated beside the games' posters (s2/dates.mjs, dateWatched): by their own date, a window
+  // their words state, else one small query each. Every run, the refresh's too, so a watch marked in the morning has its ETA by 1 pm.
   let watching = current?.watching ?? previous?.watching ?? [];
-  if (s2 && !refresh && taste?.ids?.follows?.length) {
+  if (s2 && taste?.ids?.follows?.length) {
     const held = [...before.flatMap((e) => [...(e.raw.items ?? []), ...(e.raw.suggestions ?? [])]), ...shot, ...magz, ...shoots];
     watching = await dateWatched({ ids: taste.ids.follows, entries: held, old: watching, date, store: s2.store, cap: capOf(RULES) });
   }

@@ -171,5 +171,7 @@ export type NextUp = {
   item?: string;
   /** The day its date was last looked up (scripts/updatr/s2/dates.mjs, dateWatched). */
   checked?: string;
+  /** Its window read by rule from the entry's own words (lib/updatr/window.mjs), not by a query. */
+  rule?: boolean;
 };
 
