@@ -68,7 +68,7 @@
    ],
    "born": "2026-12-09",
    "by": "seed",
-   "n": 21
+   "n": 23
   },
   "action-rpg": {
    "name": "Action RPG",
@@ -84,7 +84,7 @@
    ],
    "born": "2026-12-09",
    "by": "seed",
-   "n": 11
+   "n": 13
   },
   "activision": {
    "name": "Activision",
@@ -145,7 +145,7 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-mr-records-launches-march-25-2027",
-   "n": 14
+   "n": 17
   },
   "ai": {
    "name": "AI",
@@ -161,7 +161,7 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-crusader-kings-3-game-director-admits-to",
-   "n": 16
+   "n": 23
   },
   "alan-ritchson": {
    "name": "Alan Ritchson",
@@ -257,6 +257,21 @@
    "from": "mag-variety-u7yt3msmito",
    "n": 1
   },
+  "animation": {
+   "name": "animation",
+   "kind": "theme",
+   "subjects": [
+    "tech"
+   ],
+   "parents": [],
+   "match": [
+    "animation"
+   ],
+   "born": "2026-12-12",
+   "by": "model",
+   "from": "rdr-new-pokemon-wild-card-trailer-teases-a-f",
+   "n": 1
+  },
   "anime-style": {
    "name": "anime style",
    "kind": "theme",
@@ -271,7 +286,7 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-anime-grand-theft-auto-shows-off-martial",
-   "n": 8
+   "n": 10
   },
   "anne-carson": {
    "name": "Anne Carson",
@@ -335,6 +350,23 @@
    "born": "2026-12-10",
    "by": "model",
    "from": "rdr-ex-blizzard-cco-s-studio-shuts-down-afte",
+   "n": 1
+  },
+  "armored-core-prisoners-vigil": {
+   "name": "Armored Core: Prisoner's Vigil",
+   "kind": "work",
+   "subjects": [
+    "games"
+   ],
+   "parents": [
+    "sci-fi"
+   ],
+   "match": [
+    "armored core: prisoner's vigil"
+   ],
+   "born": "2026-12-12",
+   "by": "model",
+   "from": "rdr-the-game-awards-2026-highlights-27-games",
    "n": 1
   },
   "art": {
@@ -464,7 +496,7 @@
    "born": "2026-12-11",
    "by": "model",
    "from": "rdr-tabletop-simulator-creator-declares-the",
-   "n": 1
+   "n": 2
   },
   "bethesda": {
    "name": "Bethesda",
@@ -546,7 +578,7 @@
    "born": "2026-12-10",
    "by": "model",
    "from": "mag-cosmo-amazon-just-confirmed-what-i-already-knew-these",
-   "n": 3
+   "n": 6
   },
   "books": {
    "name": "books",
@@ -619,7 +651,7 @@
    ],
    "born": "2026-12-09",
    "by": "seed",
-   "n": 9
+   "n": 12
   },
   "business-news": {
    "name": "business news",
@@ -629,7 +661,8 @@
     "tech",
     "ideas",
     "business",
-    "culture"
+    "culture",
+    "style"
    ],
    "parents": [],
    "match": [
@@ -638,7 +671,7 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-cyberpunk-2077-won-t-get-another-expansi",
-   "n": 18
+   "n": 28
   },
   "call-of-duty": {
    "name": "Call of Duty",
@@ -708,7 +741,8 @@
    "name": "celebrity gossip",
    "kind": "theme",
    "subjects": [
-    "culture"
+    "culture",
+    "people"
    ],
    "parents": [
     "culture"
@@ -719,7 +753,7 @@
    "born": "2026-12-11",
    "by": "model",
    "from": "mag-pagesix-zgapcl8sins",
-   "n": 1
+   "n": 5
   },
   "chan-luu": {
    "name": "Chan Luu",
@@ -781,7 +815,7 @@
    "born": "2026-12-11",
    "by": "model",
    "from": "rdr-the-most-requested-online-co-op-feature",
-   "n": 1
+   "n": 3
   },
   "collab": {
    "name": "collab",
@@ -796,7 +830,7 @@
    ],
    "born": "2026-12-09",
    "by": "seed",
-   "n": 6
+   "n": 7
   },
   "comedians": {
    "name": "comedians",
@@ -831,7 +865,7 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-monster-chef-launches-in-q3-2027",
-   "n": 25
+   "n": 33
   },
   "competitive": {
    "name": "competitive",
@@ -846,22 +880,25 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-hell-let-loose-vietnam-gets-a-2-0-update",
-   "n": 7
+   "n": 9
   },
   "conner-ives": {
    "name": "Conner Ives",
    "kind": "brand",
    "subjects": [
-    "style"
+    "style",
+    "people"
    ],
-   "parents": [],
+   "parents": [
+    "fashion"
+   ],
    "match": [
     "conner ives"
    ],
    "born": "2026-12-11",
    "by": "model",
    "from": "ps-ellemx-el-abrigo-o-pera-es-la-pieza-del-momento-y-esta",
-   "n": 1
+   "n": 2
   },
   "console": {
    "name": "console",
@@ -876,7 +913,7 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-the-most-requested-online-co-op-feature",
-   "n": 15
+   "n": 16
   },
   "control-resonant": {
    "name": "CONTROL Resonant",
@@ -934,7 +971,9 @@
    "kind": "theme",
    "subjects": [
     "games",
-    "film"
+    "film",
+    "people",
+    "ideas"
    ],
    "parents": [],
    "match": [
@@ -943,7 +982,7 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-the-most-requested-online-co-op-feature",
-   "n": 8
+   "n": 14
   },
   "crime": {
    "name": "crime",
@@ -951,7 +990,8 @@
    "subjects": [
     "games",
     "culture",
-    "books"
+    "books",
+    "business"
    ],
    "parents": [],
    "match": [
@@ -960,7 +1000,7 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-anime-grand-theft-auto-shows-off-martial",
-   "n": 9
+   "n": 11
   },
   "crimson-desert": {
    "name": "Crimson Desert",
@@ -1006,7 +1046,7 @@
    ],
    "born": "2026-12-09",
    "by": "seed",
-   "n": 19
+   "n": 25
   },
   "cyberpunk-2077": {
    "name": "Cyberpunk 2077",
@@ -1040,7 +1080,7 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-salt-and-sacrilege-announced-coming-to-p",
-   "n": 21
+   "n": 23
   },
   "dark-energy": {
    "name": "dark energy",
@@ -1152,6 +1192,23 @@
    "from": "rdr-fallout-a-wasteland-full-of-cats-officia",
    "n": 3
   },
+  "digimon-story-time-stranger": {
+   "name": "Digimon Story Time Stranger",
+   "kind": "work",
+   "subjects": [
+    "games"
+   ],
+   "parents": [
+    "monsters"
+   ],
+   "match": [
+    "digimon story time stranger"
+   ],
+   "born": "2026-12-12",
+   "by": "model",
+   "from": "rdr-digimon-story-time-stranger-expansion-a",
+   "n": 1
+  },
   "dlc": {
    "name": "DLC",
    "kind": "theme",
@@ -1165,7 +1222,7 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-crusader-kings-3-game-director-admits-to",
-   "n": 7
+   "n": 9
   },
   "dokev": {
    "name": "DokeV",
@@ -1219,7 +1276,7 @@
    "born": "2026-12-10",
    "by": "model",
    "from": "mag-pagesix-pqrbuue7t9u",
-   "n": 6
+   "n": 7
   },
   "dungeons-of-dusk": {
    "name": "Dungeons of DUSK",
@@ -1251,7 +1308,7 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-flatout-4-total-insanity-vr-for-ps-vr2-l",
-   "n": 8
+   "n": 9
   },
   "elon-musk": {
    "name": "Elon Musk",
@@ -1313,7 +1370,7 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-action-adventure-metroidvania-game-xplor",
-   "n": 8
+   "n": 9
   },
   "fallout": {
    "name": "Fallout",
@@ -1370,7 +1427,10 @@
    "name": "family-friendly",
    "kind": "theme",
    "subjects": [
-    "games"
+    "games",
+    "culture",
+    "ideas",
+    "tech"
    ],
    "parents": [],
    "match": [
@@ -1379,14 +1439,15 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-gran-turismo-7-spec-iv-part-2-launches-t",
-   "n": 4
+   "n": 9
   },
   "fantasy": {
    "name": "fantasy",
    "kind": "theme",
    "subjects": [
     "games",
-    "tv"
+    "tv",
+    "ideas"
    ],
    "parents": [],
    "match": [
@@ -1395,7 +1456,7 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-fire-emblem-fortune-s-weave-dlc-expansio",
-   "n": 16
+   "n": 22
   },
   "fashion": {
    "name": "Fashion",
@@ -1411,7 +1472,7 @@
    ],
    "born": "2026-12-09",
    "by": "seed",
-   "n": 20
+   "n": 27
   },
   "fate-extra-record": {
    "name": "Fate/EXTRA Record",
@@ -1523,6 +1584,23 @@
    "from": "mag-pagesix-pqrbuue7t9u",
    "n": 1
   },
+  "for-the-stars": {
+   "name": "For the Stars",
+   "kind": "work",
+   "subjects": [
+    "games"
+   ],
+   "parents": [
+    "survival"
+   ],
+   "match": [
+    "for the stars"
+   ],
+   "born": "2026-12-12",
+   "by": "model",
+   "from": "rdr-for-the-stars-the-game-awards-2026-trail",
+   "n": 1
+  },
   "fps": {
    "name": "FPS",
    "kind": "genre",
@@ -1537,7 +1615,7 @@
    ],
    "born": "2026-12-09",
    "by": "seed",
-   "n": 8
+   "n": 9
   },
   "frank-herbert": {
    "name": "Frank Herbert",
@@ -1567,7 +1645,24 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-ananta-game-overview-trailer-ps5-pre-ord",
-   "n": 7
+   "n": 9
+  },
+  "gallipoli": {
+   "name": "Gallipoli",
+   "kind": "work",
+   "subjects": [
+    "games"
+   ],
+   "parents": [
+    "war"
+   ],
+   "match": [
+    "gallipoli"
+   ],
+   "born": "2026-12-12",
+   "by": "model",
+   "from": "rdr-brave-the-flooded-banks-of-the-tigris-in",
+   "n": 1
   },
   "game-awards": {
    "name": "Game Awards",
@@ -1582,7 +1677,7 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-injustice-3-art-and-screenshots-appear-t",
-   "n": 14
+   "n": 15
   },
   "games": {
    "name": "games",
@@ -1596,7 +1691,7 @@
    ],
    "born": "2026-12-09",
    "by": "seed",
-   "n": 128
+   "n": 148
   },
   "ghost-haunting": {
    "name": "Ghost Haunting",
@@ -1651,7 +1746,8 @@
    "name": "gift guide",
    "kind": "format",
    "subjects": [
-    "style"
+    "style",
+    "people"
    ],
    "parents": [
     "fashion"
@@ -1662,7 +1758,7 @@
    "born": "2026-12-11",
    "by": "model",
    "from": "mag-bazaar-qusrwhzxcli",
-   "n": 1
+   "n": 2
   },
   "glamorous": {
    "name": "glamorous",
@@ -1670,7 +1766,8 @@
    "subjects": [
     "style",
     "people",
-    "culture"
+    "culture",
+    "tech"
    ],
    "parents": [],
    "match": [
@@ -1679,7 +1776,7 @@
    "born": "2026-12-10",
    "by": "model",
    "from": "mag-pagesix-pqrbuue7t9u",
-   "n": 20
+   "n": 29
   },
   "grim": {
    "name": "grim",
@@ -1688,7 +1785,9 @@
     "tv",
     "culture",
     "games",
-    "ideas"
+    "ideas",
+    "business",
+    "people"
    ],
    "parents": [],
    "match": [
@@ -1697,7 +1796,7 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-salt-and-sacrilege-announced-coming-to-p",
-   "n": 8
+   "n": 14
   },
   "gta-6": {
    "name": "GTA 6",
@@ -1750,6 +1849,23 @@
    "from": "rdr-monster-chef-launches-in-q3-2027",
    "n": 1
   },
+  "harry-potter-and-the-sorcerers-stone": {
+   "name": "Harry Potter and the Sorcerer's Stone",
+   "kind": "work",
+   "subjects": [
+    "ideas"
+   ],
+   "parents": [
+    "fantasy"
+   ],
+   "match": [
+    "harry potter and the sorcerer's stone"
+   ],
+   "born": "2026-12-12",
+   "by": "model",
+   "from": "mag-newyorker-who-owns-harry-potter",
+   "n": 1
+  },
   "hasan-minhaj": {
    "name": "Hasan Minhaj",
    "kind": "person",
@@ -1765,6 +1881,38 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "mag-variety-hasan-minhaj-and-ronny-chieng-set-netflix-comedy",
+   "n": 1
+  },
+  "heated-rivalry": {
+   "name": "Heated Rivalry",
+   "kind": "work",
+   "subjects": [
+    "culture"
+   ],
+   "parents": [
+    "romance"
+   ],
+   "match": [
+    "heated rivalry"
+   ],
+   "born": "2026-12-12",
+   "by": "model",
+   "from": "mag-pagesix-pwxqcl_helq",
+   "n": 1
+  },
+  "heist": {
+   "name": "heist",
+   "kind": "theme",
+   "subjects": [
+    "games"
+   ],
+   "parents": [],
+   "match": [
+    "heist"
+   ],
+   "born": "2026-12-12",
+   "by": "model",
+   "from": "rdr-payday-aces-high-coming-to-ps-vr2-in-ear",
    "n": 1
   },
   "hidden-object": {
@@ -1789,7 +1937,10 @@
     "tv",
     "culture",
     "people",
-    "tech"
+    "tech",
+    "games",
+    "ideas",
+    "style"
    ],
    "parents": [],
    "match": [
@@ -1798,13 +1949,32 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-fourteen-years-of-flames-reveal-trailer",
-   "n": 6
+   "n": 12
+  },
+  "hollow-knight-silksong": {
+   "name": "Hollow Knight: Silksong",
+   "kind": "work",
+   "subjects": [
+    "games"
+   ],
+   "parents": [
+    "metroidvania"
+   ],
+   "match": [
+    "hollow knight: silksong"
+   ],
+   "born": "2026-12-12",
+   "by": "model",
+   "from": "rdr-hollow-knight-silksong-player-counts-exp",
+   "n": 1
   },
   "horror": {
    "name": "horror",
    "kind": "theme",
    "subjects": [
-    "games"
+    "games",
+    "culture",
+    "ideas"
    ],
    "parents": [],
    "match": [
@@ -1813,7 +1983,7 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-persona-6-trailer-hopes-hit-high-as-stea",
-   "n": 13
+   "n": 17
   },
   "hoyoverse": {
    "name": "HoYoverse",
@@ -1843,7 +2013,7 @@
    ],
    "born": "2026-12-09",
    "by": "seed",
-   "n": 15
+   "n": 22
   },
   "inde-navarette": {
    "name": "Inde Navarette",
@@ -1874,7 +2044,7 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-three-in-one-short-comedy-adventure-game",
-   "n": 12
+   "n": 14
   },
   "injustice-3": {
    "name": "Injustice 3",
@@ -1882,14 +2052,16 @@
    "subjects": [
     "games"
    ],
-   "parents": [],
+   "parents": [
+    "superhero"
+   ],
    "match": [
     "injustice 3"
    ],
    "born": "2026-12-11",
    "by": "model",
    "from": "rdr-injustice-3-art-and-screenshots-appear-t",
-   "n": 1
+   "n": 2
   },
   "interview": {
    "name": "interview",
@@ -1909,7 +2081,7 @@
    ],
    "born": "2026-12-09",
    "by": "seed",
-   "n": 23
+   "n": 32
   },
   "irem-revival": {
    "name": "irem Revival",
@@ -1962,7 +2134,8 @@
    "name": "Japan",
    "kind": "place",
    "subjects": [
-    "ideas"
+    "ideas",
+    "games"
    ],
    "parents": [],
    "match": [
@@ -1971,7 +2144,7 @@
    "born": "2026-12-11",
    "by": "model",
    "from": "rdr-fourteen-years-of-flames-reveal-trailer",
-   "n": 1
+   "n": 2
   },
   "jared-ellner": {
    "name": "Jared Ellner",
@@ -2101,6 +2274,40 @@
    "from": "rdr-sonic-and-amy-travel-through-time-to-ave",
    "n": 1
   },
+  "lady-gaga": {
+   "name": "Lady Gaga",
+   "kind": "person",
+   "subjects": [
+    "games"
+   ],
+   "parents": [
+    "actors"
+   ],
+   "match": [
+    "lady gaga"
+   ],
+   "born": "2026-12-12",
+   "by": "model",
+   "from": "rdr-the-witcher-4-got-a-new-trailer-at-the-g",
+   "n": 2
+  },
+  "legolas": {
+   "name": "Legolas",
+   "kind": "work",
+   "subjects": [
+    "games"
+   ],
+   "parents": [
+    "adventure"
+   ],
+   "match": [
+    "legolas"
+   ],
+   "born": "2026-12-12",
+   "by": "model",
+   "from": "rdr-the-lord-of-the-rings-legolas-details-re",
+   "n": 1
+  },
   "light-phone": {
    "name": "Light Phone",
    "kind": "brand",
@@ -2114,7 +2321,7 @@
    "born": "2026-12-10",
    "by": "model",
    "from": "mag-verge-svzqoicrsg8",
-   "n": 1
+   "n": 2
   },
   "linear": {
    "name": "Linear",
@@ -2129,7 +2336,7 @@
    "born": "2026-12-10",
    "by": "model",
    "from": "mag-linear-cqugmrqnsog",
-   "n": 2
+   "n": 3
   },
   "looter-shooter": {
    "name": "Looter shooter",
@@ -2198,6 +2405,23 @@
    "from": "mag-vanityfair-the-23-best-books-of-2026-as-chosen-by-vanity-fa",
    "n": 1
   },
+  "mariana-trevino": {
+   "name": "Mariana Treviño",
+   "kind": "person",
+   "subjects": [
+    "people"
+   ],
+   "parents": [
+    "actors"
+   ],
+   "match": [
+    "mariana trevino"
+   ],
+   "born": "2026-12-12",
+   "by": "model",
+   "from": "ps-mcmx-mariana-trevin-o-la-actuacio-n-y-todas-las-artes",
+   "n": 1
+  },
   "mark-hyman": {
    "name": "Mark Hyman",
    "kind": "person",
@@ -2252,7 +2476,9 @@
    "name": "Men's",
    "kind": "beat",
    "subjects": [
-    "men's"
+    "men's",
+    "style",
+    "people"
    ],
    "parents": [],
    "match": [
@@ -2260,7 +2486,7 @@
    ],
    "born": "2026-12-09",
    "by": "seed",
-   "n": 0
+   "n": 3
   },
   "meteora-the-race-against-spacetime": {
    "name": "METEORA: The Race Against Spacetime",
@@ -2294,7 +2520,22 @@
    "born": "2026-12-10",
    "by": "model",
    "from": "rdr-steampunk-2-5d-metroidvania-under-the-fr",
-   "n": 2
+   "n": 3
+  },
+  "mexico": {
+   "name": "Mexico",
+   "kind": "theme",
+   "subjects": [
+    "people"
+   ],
+   "parents": [],
+   "match": [
+    "mexico"
+   ],
+   "born": "2026-12-12",
+   "by": "model",
+   "from": "ps-mcmx-mariana-trevin-o-la-actuacio-n-y-todas-las-artes",
+   "n": 1
   },
   "midnight-horde": {
    "name": "Midnight Horde",
@@ -2344,6 +2585,21 @@
    "by": "seed",
    "n": 1
   },
+  "misinformation": {
+   "name": "misinformation",
+   "kind": "theme",
+   "subjects": [
+    "tech"
+   ],
+   "parents": [],
+   "match": [
+    "misinformation"
+   ],
+   "born": "2026-12-12",
+   "by": "model",
+   "from": "mag-wired-xvkq_jcay_m",
+   "n": 1
+  },
   "mobile": {
    "name": "mobile",
    "kind": "theme",
@@ -2357,7 +2613,7 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-neverness-to-everness-version-1-6-update",
-   "n": 4
+   "n": 7
   },
   "mongol-invasion": {
    "name": "Mongol invasion",
@@ -2407,7 +2663,7 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-monster-chef-launches-in-q3-2027",
-   "n": 10
+   "n": 11
   },
   "mr-records": {
    "name": "MR. RECORDS",
@@ -2439,7 +2695,24 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-gran-turismo-7-spec-iv-part-2-launches-t",
-   "n": 12
+   "n": 15
+  },
+  "muse-charm": {
+   "name": "Muse Charm",
+   "kind": "work",
+   "subjects": [
+    "tech"
+   ],
+   "parents": [
+    "ai"
+   ],
+   "match": [
+    "muse charm"
+   ],
+   "born": "2026-12-12",
+   "by": "model",
+   "from": "mag-verge-wbgeelnjfnk",
+   "n": 1
   },
   "music": {
    "name": "music",
@@ -2488,6 +2761,21 @@
    "from": "mag-bigthink-vljgnka8qum",
    "n": 1
   },
+  "netflix": {
+   "name": "Netflix",
+   "kind": "theme",
+   "subjects": [
+    "culture"
+   ],
+   "parents": [],
+   "match": [
+    "netflix"
+   ],
+   "born": "2026-12-12",
+   "by": "model",
+   "from": "mag-variety-hasan-minhaj-and-ronny-chieng-set-netflix-comedy",
+   "n": 2
+  },
   "netherrealm": {
    "name": "NetherRealm",
    "kind": "theme",
@@ -2503,7 +2791,7 @@
    "born": "2026-12-11",
    "by": "model",
    "from": "rdr-injustice-3-art-and-screenshots-appear-t",
-   "n": 1
+   "n": 2
   },
   "new-character": {
    "name": "new character",
@@ -2553,7 +2841,7 @@
    "born": "2026-12-11",
    "by": "model",
    "from": "mag-pagesix-zgapcl8sins",
-   "n": 2
+   "n": 3
   },
   "nicole-fitzgerald": {
    "name": "Nicole Fitzgerald",
@@ -2613,7 +2901,7 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-salt-and-sacrilege-announced-coming-to-p",
-   "n": 9
+   "n": 13
   },
   "opinion": {
    "name": "opinion",
@@ -2621,7 +2909,8 @@
    "subjects": [
     "ideas",
     "tech",
-    "business"
+    "business",
+    "culture"
    ],
    "parents": [],
    "match": [
@@ -2630,7 +2919,7 @@
    "born": "2026-12-10",
    "by": "model",
    "from": "mag-verge-vdxiycbout0",
-   "n": 11
+   "n": 26
   },
   "parkour": {
    "name": "parkour",
@@ -2663,7 +2952,7 @@
    ],
    "born": "2026-12-09",
    "by": "seed",
-   "n": 23
+   "n": 26
   },
   "path-of-exile-2": {
    "name": "Path of Exile 2",
@@ -2695,7 +2984,7 @@
    "born": "2026-12-10",
    "by": "model",
    "from": "rdr-payday-aces-high-coming-to-ps-vr2-in-ear",
-   "n": 1
+   "n": 2
   },
   "pc": {
    "name": "PC",
@@ -2708,7 +2997,7 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-the-most-requested-online-co-op-feature",
-   "n": 70
+   "n": 76
   },
   "pearl-abyss": {
    "name": "Pearl Abyss",
@@ -2739,7 +3028,7 @@
    ],
    "born": "2026-12-09",
    "by": "seed",
-   "n": 24
+   "n": 33
   },
   "photoshoot": {
    "name": "photoshoot",
@@ -2756,13 +3045,14 @@
    ],
    "born": "2026-12-09",
    "by": "seed",
-   "n": 21
+   "n": 29
   },
   "physics": {
    "name": "physics",
    "kind": "theme",
    "subjects": [
-    "ideas"
+    "ideas",
+    "tech"
    ],
    "parents": [
     "space"
@@ -2773,7 +3063,7 @@
    "born": "2026-12-10",
    "by": "model",
    "from": "rdr-tabletop-simulator-creator-declares-the",
-   "n": 1
+   "n": 3
   },
   "pixeljunk-monsters-3": {
    "name": "PixelJunk Monsters 3",
@@ -2844,7 +3134,10 @@
    "name": "politics",
    "kind": "theme",
    "subjects": [
-    "ideas"
+    "ideas",
+    "people",
+    "business",
+    "tech"
    ],
    "parents": [],
    "match": [
@@ -2853,7 +3146,7 @@
    "born": "2026-12-11",
    "by": "model",
    "from": "mag-wip-the-tragedy-of-emmanuel-macron",
-   "n": 1
+   "n": 4
   },
   "post-apocalyptic": {
    "name": "post-apocalyptic",
@@ -2888,6 +3181,23 @@
    "from": "rdr-first-trailer-for-fallout-reality-show-h",
    "n": 3
   },
+  "princess-diana": {
+   "name": "Princess Diana",
+   "kind": "person",
+   "subjects": [
+    "style"
+   ],
+   "parents": [
+    "people"
+   ],
+   "match": [
+    "princess diana"
+   ],
+   "born": "2026-12-12",
+   "by": "model",
+   "from": "mag-bazaar-rk3m7zeff9k",
+   "n": 1
+  },
   "ps-vr2": {
    "name": "PS VR2",
    "kind": "theme",
@@ -2901,7 +3211,7 @@
    "born": "2026-12-10",
    "by": "model",
    "from": "rdr-flatout-4-total-insanity-vr-for-ps-vr2-l",
-   "n": 4
+   "n": 5
   },
   "ps4": {
    "name": "PS4",
@@ -2931,7 +3241,7 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-salt-and-sacrilege-announced-coming-to-p",
-   "n": 40
+   "n": 42
   },
   "psychonauts": {
    "name": "Psychonauts",
@@ -2963,7 +3273,7 @@
    "born": "2026-12-10",
    "by": "model",
    "from": "rdr-storyteller-special-edition-coming-to-ps",
-   "n": 3
+   "n": 4
   },
   "puzzle-platformer": {
    "name": "puzzle platformer",
@@ -3023,7 +3333,7 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-gran-turismo-7-spec-iv-part-2-launches-t",
-   "n": 5
+   "n": 6
   },
   "raiden-fighters-remix-collection": {
    "name": "Raiden Fighters Remix Collection",
@@ -3064,7 +3374,8 @@
    "subjects": [
     "games",
     "film",
-    "tv"
+    "tv",
+    "ideas"
    ],
    "parents": [],
    "match": [
@@ -3072,7 +3383,7 @@
    ],
    "born": "2026-12-09",
    "by": "seed",
-   "n": 93
+   "n": 102
   },
   "resident-evil-requiem": {
    "name": "Resident Evil Requiem",
@@ -3095,7 +3406,9 @@
    "name": "review",
    "kind": "format",
    "subjects": [
-    "ideas"
+    "ideas",
+    "people",
+    "tech"
    ],
    "parents": [],
    "match": [
@@ -3103,7 +3416,7 @@
    ],
    "born": "2026-12-09",
    "by": "seed",
-   "n": 7
+   "n": 11
   },
   "rhythm-adventure": {
    "name": "rhythm adventure",
@@ -3184,7 +3497,7 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-blizzard-will-need-to-reset-everyone-s-w",
-   "n": 2
+   "n": 3
   },
   "roguelite": {
    "name": "roguelite",
@@ -3199,13 +3512,15 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-monster-chef-launches-in-q3-2027",
-   "n": 7
+   "n": 8
   },
   "romance": {
    "name": "romance",
    "kind": "genre",
    "subjects": [
-    "people"
+    "people",
+    "tech",
+    "ideas"
    ],
    "parents": [],
    "match": [
@@ -3214,6 +3529,23 @@
    "born": "2026-12-10",
    "by": "model",
    "from": "rdr-rizz-dungeon-skeleton-key-to-my-heart-la",
+   "n": 5
+  },
+  "romance-of-the-three-kingdoms-xv": {
+   "name": "Romance of the Three Kingdoms XV",
+   "kind": "work",
+   "subjects": [
+    "games"
+   ],
+   "parents": [
+    "historical"
+   ],
+   "match": [
+    "romance of the three kingdoms xv"
+   ],
+   "born": "2026-12-12",
+   "by": "model",
+   "from": "rdr-romance-of-the-three-kingdoms-xv-announc",
    "n": 1
   },
   "ronny-chieng": {
@@ -3233,6 +3565,23 @@
    "from": "mag-variety-hasan-minhaj-and-ronny-chieng-set-netflix-comedy",
    "n": 1
   },
+  "royal-family": {
+   "name": "Royal Family",
+   "kind": "group",
+   "subjects": [
+    "people"
+   ],
+   "parents": [
+    "people"
+   ],
+   "match": [
+    "royal family"
+   ],
+   "born": "2026-12-12",
+   "by": "model",
+   "from": "mag-pagesix-why-the-royal-family-still-won-t-reconcile-with",
+   "n": 1
+  },
   "rpg": {
    "name": "RPG",
    "kind": "theme",
@@ -3246,7 +3595,7 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-ananta-game-overview-trailer-ps5-pre-ord",
-   "n": 10
+   "n": 15
   },
   "ruby-franke": {
    "name": "Ruby Franke",
@@ -3331,7 +3680,9 @@
    "name": "satire",
    "kind": "theme",
    "subjects": [
-    "ideas"
+    "ideas",
+    "tech",
+    "culture"
    ],
    "parents": [],
    "match": [
@@ -3340,7 +3691,7 @@
    "born": "2026-12-11",
    "by": "model",
    "from": "rdr-first-spaceballs-sequel-trailer-goes-bey",
-   "n": 1
+   "n": 4
   },
   "sci-fi": {
    "name": "sci-fi",
@@ -3362,7 +3713,22 @@
    "born": "2026-12-10",
    "by": "model",
    "from": "mag-pagesix-pqrbuue7t9u",
-   "n": 11
+   "n": 14
+  },
+  "science": {
+   "name": "science",
+   "kind": "theme",
+   "subjects": [
+    "tech"
+   ],
+   "parents": [],
+   "match": [
+    "science"
+   ],
+   "born": "2026-12-12",
+   "by": "model",
+   "from": "mag-bigthink-ask-ethan-why-did-you-join-the-us-s-scientific-b",
+   "n": 1
   },
   "season": {
    "name": "season",
@@ -3379,7 +3745,7 @@
    ],
    "born": "2026-12-09",
    "by": "seed",
-   "n": 17
+   "n": 21
   },
   "shift-up": {
    "name": "Shift Up",
@@ -3412,6 +3778,41 @@
    "from": "rdr-raiden-fighters-remix-collection-coming",
    "n": 1
   },
+  "short": {
+   "name": "short",
+   "kind": "theme",
+   "subjects": [
+    "culture",
+    "tech",
+    "business",
+    "style"
+   ],
+   "parents": [],
+   "match": [
+    "short"
+   ],
+   "born": "2026-12-12",
+   "by": "model",
+   "from": "mag-pagesix-bnoqkokwwts",
+   "n": 8
+  },
+  "shrek-5": {
+   "name": "Shrek 5",
+   "kind": "work",
+   "subjects": [
+    "tech"
+   ],
+   "parents": [
+    "comedic"
+   ],
+   "match": [
+    "shrek 5"
+   ],
+   "born": "2026-12-12",
+   "by": "model",
+   "from": "mag-verge-jqcvx60rlog",
+   "n": 1
+  },
   "silver-palace": {
    "name": "Silver Palace",
    "kind": "theme",
@@ -3427,6 +3828,23 @@
    "from": "rdr-silver-palace-version-1-0-burned-to-cind",
    "n": 1
   },
+  "simpsons-hit-and-run": {
+   "name": "Simpsons Hit & Run",
+   "kind": "work",
+   "subjects": [
+    "games"
+   ],
+   "parents": [
+    "comedic"
+   ],
+   "match": [
+    "simpsons hit & run"
+   ],
+   "born": "2026-12-12",
+   "by": "model",
+   "from": "rdr-from-springfield-to-okinawa-new-xbox-ann",
+   "n": 1
+  },
   "single-player": {
    "name": "single-player",
    "kind": "theme",
@@ -3440,7 +3858,7 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-salt-and-sacrilege-announced-coming-to-p",
-   "n": 11
+   "n": 14
   },
   "skims": {
    "name": "Skims",
@@ -3537,7 +3955,7 @@
    "born": "2026-12-11",
    "by": "model",
    "from": "rdr-salt-and-sacrilege-announced-coming-to-p",
-   "n": 1
+   "n": 2
   },
   "space": {
    "name": "space",
@@ -3555,7 +3973,7 @@
    "born": "2026-12-10",
    "by": "model",
    "from": "rdr-playful-colony-builder-alien-architects",
-   "n": 8
+   "n": 10
   },
   "spaceballs-the-new-one": {
    "name": "Spaceballs: The New One",
@@ -3671,6 +4089,21 @@
    "from": "rdr-storyteller-special-edition-coming-to-ps",
    "n": 1
   },
+  "strategy": {
+   "name": "strategy",
+   "kind": "theme",
+   "subjects": [
+    "games"
+   ],
+   "parents": [],
+   "match": [
+    "strategy"
+   ],
+   "born": "2026-12-12",
+   "by": "model",
+   "from": "rdr-romance-of-the-three-kingdoms-xv-announc",
+   "n": 2
+  },
   "studios": {
    "name": "studios",
    "kind": "theme",
@@ -3698,13 +4131,31 @@
    ],
    "born": "2026-12-09",
    "by": "seed",
-   "n": 10
+   "n": 12
+  },
+  "super-animal-champions": {
+   "name": "Super Animal Champions",
+   "kind": "work",
+   "subjects": [
+    "games"
+   ],
+   "parents": [
+    "co-op"
+   ],
+   "match": [
+    "super animal champions"
+   ],
+   "born": "2026-12-12",
+   "by": "model",
+   "from": "rdr-how-community-tournaments-inspired-super",
+   "n": 1
   },
   "superhero": {
    "name": "superhero",
    "kind": "genre",
    "subjects": [
-    "culture"
+    "culture",
+    "games"
    ],
    "parents": [
     "action"
@@ -3715,7 +4166,23 @@
    "born": "2026-12-11",
    "by": "model",
    "from": "mag-variety-u7yt3msmito",
-   "n": 1
+   "n": 2
+  },
+  "survival": {
+   "name": "survival",
+   "kind": "theme",
+   "subjects": [
+    "games",
+    "culture"
+   ],
+   "parents": [],
+   "match": [
+    "survival"
+   ],
+   "born": "2026-12-12",
+   "by": "model",
+   "from": "rdr-for-the-stars-the-game-awards-2026-trail",
+   "n": 2
   },
   "survival-horror": {
    "name": "survival horror",
@@ -3730,7 +4197,7 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-resident-evil-requiem-producer-confirms",
-   "n": 5
+   "n": 6
   },
   "switch": {
    "name": "Switch",
@@ -3745,7 +4212,7 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-gunny-ascend-launches-february-11-2027-f",
-   "n": 19
+   "n": 22
   },
   "switch-2": {
    "name": "Switch 2",
@@ -3760,7 +4227,7 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-mr-records-launches-march-25-2027",
-   "n": 16
+   "n": 19
   },
   "tabletop-simulator": {
    "name": "Tabletop Simulator",
@@ -3821,7 +4288,7 @@
    ],
    "born": "2026-12-09",
    "by": "seed",
-   "n": 21
+   "n": 30
   },
   "tense": {
    "name": "tense",
@@ -3832,7 +4299,8 @@
     "film",
     "ideas",
     "business",
-    "tech"
+    "tech",
+    "culture"
    ],
    "parents": [],
    "match": [
@@ -3841,7 +4309,41 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-persona-6-trailer-hopes-hit-high-as-stea",
-   "n": 15
+   "n": 19
+  },
+  "the-body": {
+   "name": "The Body",
+   "kind": "work",
+   "subjects": [
+    "culture"
+   ],
+   "parents": [
+    "horror"
+   ],
+   "match": [
+    "the body"
+   ],
+   "born": "2026-12-12",
+   "by": "model",
+   "from": "mag-pagesix-pwxqcl_helq",
+   "n": 2
+  },
+  "the-duskbloods": {
+   "name": "The Duskbloods",
+   "kind": "work",
+   "subjects": [
+    "games"
+   ],
+   "parents": [
+    "action"
+   ],
+   "match": [
+    "the duskbloods"
+   ],
+   "born": "2026-12-12",
+   "by": "model",
+   "from": "rdr-the-duskbloods-is-getting-a-special-swit",
+   "n": 1
   },
   "the-finals": {
    "name": "The Finals",
@@ -3960,6 +4462,23 @@
    "from": "mag-crimereads-the-trailer-for-the-new-rockford-files-is-here",
    "n": 1
   },
+  "the-witcher-4": {
+   "name": "The Witcher 4",
+   "kind": "work",
+   "subjects": [
+    "games"
+   ],
+   "parents": [
+    "fantasy"
+   ],
+   "match": [
+    "the witcher 4"
+   ],
+   "born": "2026-12-12",
+   "by": "model",
+   "from": "rdr-the-witcher-4-got-a-new-trailer-at-the-g",
+   "n": 2
+  },
   "time-travel": {
    "name": "time travel",
    "kind": "theme",
@@ -3980,7 +4499,8 @@
    "name": "Timothée Chalamet",
    "kind": "person",
    "subjects": [
-    "ideas"
+    "ideas",
+    "people"
    ],
    "parents": [
     "actors"
@@ -3991,7 +4511,7 @@
    "born": "2026-12-10",
    "by": "model",
    "from": "mag-pagesix-pqrbuue7t9u",
-   "n": 1
+   "n": 2
   },
   "trailer": {
    "name": "trailer",
@@ -4008,7 +4528,22 @@
    ],
    "born": "2026-12-09",
    "by": "seed",
-   "n": 50
+   "n": 58
+  },
+  "trend": {
+   "name": "trend",
+   "kind": "theme",
+   "subjects": [
+    "people"
+   ],
+   "parents": [],
+   "match": [
+    "trend"
+   ],
+   "born": "2026-12-12",
+   "by": "model",
+   "from": "ps-elle-2026-was-the-year-of-the-personality-coat",
+   "n": 1
   },
   "tv": {
    "name": "tv",
@@ -4040,12 +4575,30 @@
    "from": "rdr-steampunk-2-5d-metroidvania-under-the-fr",
    "n": 1
   },
+  "until-dawn-2": {
+   "name": "Until Dawn 2",
+   "kind": "work",
+   "subjects": [
+    "games"
+   ],
+   "parents": [
+    "horror"
+   ],
+   "match": [
+    "until dawn 2"
+   ],
+   "born": "2026-12-12",
+   "by": "model",
+   "from": "rdr-the-music-of-until-dawn-2-composer-revea",
+   "n": 1
+  },
   "urban": {
    "name": "urban",
    "kind": "theme",
    "subjects": [
     "games",
-    "ideas"
+    "ideas",
+    "style"
    ],
    "parents": [],
    "match": [
@@ -4054,7 +4607,7 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-anime-grand-theft-auto-shows-off-martial",
-   "n": 6
+   "n": 7
   },
   "victoria-song": {
    "name": "Victoria Song",
@@ -4071,6 +4624,40 @@
    "from": "mag-verge-m569q4o35qa",
    "n": 1
   },
+  "vivid-world": {
+   "name": "Vivid World",
+   "kind": "work",
+   "subjects": [
+    "games"
+   ],
+   "parents": [
+    "roguelike"
+   ],
+   "match": [
+    "vivid world"
+   ],
+   "born": "2026-12-12",
+   "by": "model",
+   "from": "rdr-vivid-world-coming-to-switch-2-and-switc",
+   "n": 1
+  },
+  "vivienne-westwood": {
+   "name": "Vivienne Westwood",
+   "kind": "brand",
+   "subjects": [
+    "people"
+   ],
+   "parents": [
+    "fashion"
+   ],
+   "match": [
+    "vivienne westwood"
+   ],
+   "born": "2026-12-12",
+   "by": "model",
+   "from": "ps-mcmx-vivienne-westwood-presenta-su-coleccio-n-spring",
+   "n": 1
+  },
   "vr": {
    "name": "VR",
    "kind": "theme",
@@ -4082,7 +4669,7 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-flatout-4-total-insanity-vr-for-ps-vr2-l",
-   "n": 5
+   "n": 6
   },
   "war": {
    "name": "war",
@@ -4097,7 +4684,7 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-hell-let-loose-vietnam-gets-a-2-0-update",
-   "n": 2
+   "n": 4
   },
   "wholesome": {
    "name": "wholesome",
@@ -4106,7 +4693,9 @@
     "tv",
     "games",
     "people",
-    "tech"
+    "tech",
+    "culture",
+    "ideas"
    ],
    "parents": [],
    "match": [
@@ -4115,7 +4704,7 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-mr-records-launches-march-25-2027",
-   "n": 6
+   "n": 11
   },
   "william-hanson": {
    "name": "William Hanson",
@@ -4130,6 +4719,56 @@
    "born": "2026-12-11",
    "by": "model",
    "from": "mag-wired-2qgqwdcgrqe",
+   "n": 1
+  },
+  "wired": {
+   "name": "WIRED",
+   "kind": "theme",
+   "subjects": [
+    "people",
+    "tech"
+   ],
+   "parents": [],
+   "match": [
+    "wired"
+   ],
+   "born": "2026-12-12",
+   "by": "model",
+   "from": "mag-wired-jw0s_fzpzn8",
+   "n": 2
+  },
+  "witchfire": {
+   "name": "Witchfire",
+   "kind": "work",
+   "subjects": [
+    "games"
+   ],
+   "parents": [
+    "roguelite"
+   ],
+   "match": [
+    "witchfire"
+   ],
+   "born": "2026-12-12",
+   "by": "model",
+   "from": "rdr-after-more-than-3-years-in-early-access",
+   "n": 1
+  },
+  "workbench": {
+   "name": "Workbench",
+   "kind": "work",
+   "subjects": [
+    "tech"
+   ],
+   "parents": [
+    "ai"
+   ],
+   "match": [
+    "workbench"
+   ],
+   "born": "2026-12-12",
+   "by": "model",
+   "from": "mag-linear-jz7mzmzaifq",
    "n": 1
   },
   "world-of-warcraft-forever": {
@@ -4149,6 +4788,23 @@
    "from": "rdr-wow-forever-patch-buffs-rogues-and-bring",
    "n": 1
   },
+  "wuthering-waves": {
+   "name": "Wuthering Waves",
+   "kind": "work",
+   "subjects": [
+    "games"
+   ],
+   "parents": [
+    "action-rpg"
+   ],
+   "match": [
+    "wuthering waves"
+   ],
+   "born": "2026-12-12",
+   "by": "model",
+   "from": "rdr-wuthering-waves-version-4-0-update-ember",
+   "n": 1
+  },
   "xbox-series": {
    "name": "Xbox Series",
    "kind": "theme",
@@ -4162,7 +4818,7 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-talaka-launches-january-21-2027",
-   "n": 25
+   "n": 28
   },
   "xplorite": {
    "name": "Xplorite",
@@ -4187,14 +4843,16 @@
    "subjects": [
     "people"
    ],
-   "parents": [],
+   "parents": [
+    "actors"
+   ],
    "match": [
     "zendaya"
    ],
    "born": "2026-12-10",
    "by": "model",
    "from": "mag-pagesix-pqrbuue7t9u",
-   "n": 2
+   "n": 3
   },
   "zenless-zone-zero": {
    "name": "Zenless Zone Zero",
@@ -4240,6 +4898,14 @@
    "first": "2026-12-09",
    "from": "rdr-salt-and-sacrilege-announced-coming-to-p"
   },
+  "50-unforgettable-love-stories": {
+   "name": "50 Unforgettable Love Stories",
+   "kind": "work",
+   "parent": "romance",
+   "subject": "ideas",
+   "first": "2026-12-12",
+   "from": "mag-atlantic-an-out-of-the-box-kind-of-travel"
+  },
   "68k-studios": {
    "name": "68k Studios",
    "kind": "brand",
@@ -4255,6 +4921,14 @@
    "subject": "people",
    "first": "2026-12-11",
    "from": "ps-elle-a-90s-it-label-gets-a-very-2020s-revamp"
+  },
+  "a16z": {
+   "name": "a16z",
+   "kind": "theme",
+   "parent": null,
+   "subject": "tech",
+   "first": "2026-12-12",
+   "from": "mag-a16z-rn0rgoebxne"
   },
   "acclaim": {
    "name": "Acclaim",
@@ -4320,6 +4994,14 @@
    "first": "2026-12-11",
    "from": "mag-ft-03mjcjfztta"
   },
+  "aidan-alvidrez": {
+   "name": "Aidan Alvidrez",
+   "kind": "person",
+   "parent": null,
+   "subject": "culture",
+   "first": "2026-12-12",
+   "from": "mag-insideedition-8t9jelq4vta"
+  },
   "alberto-m-carvalho": {
    "name": "Alberto M. Carvalho",
    "kind": "person",
@@ -4368,6 +5050,14 @@
    "first": "2026-12-09",
    "from": "rdr-genshin-impact-version-version-7-3-updat"
   },
+  "ancient-rome": {
+   "name": "Ancient Rome",
+   "kind": "theme",
+   "parent": "history",
+   "subject": "tech",
+   "first": "2026-12-12",
+   "from": "mag-wired-jw0s_fzpzn8"
+  },
   "animals": {
    "name": "animals",
    "kind": "theme",
@@ -4383,14 +5073,6 @@
    "subject": "tv",
    "first": "2026-12-11",
    "from": "rdr-the-games-featured-in-secret-level-seaso"
-  },
-  "animation": {
-   "name": "animation",
-   "kind": "theme",
-   "parent": null,
-   "subject": "film",
-   "first": "2026-12-09",
-   "from": "rdr-new-pokemon-wild-card-trailer-teases-a-f"
   },
   "ankle-boots": {
    "name": "ankle boots",
@@ -4408,6 +5090,14 @@
    "first": "2026-12-10",
    "from": "rdr-storyteller-special-edition-coming-to-ps"
   },
+  "anniversary": {
+   "name": "anniversary",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-12",
+   "from": "rdr-romance-of-the-three-kingdoms-xv-announc"
+  },
   "announcement": {
    "name": "announcement",
    "kind": "theme",
@@ -4416,13 +5106,21 @@
    "first": "2026-12-09",
    "from": "trl-to-every-creature-announcement"
   },
-  "armored-core-prisoners-vigil": {
-   "name": "Armored Core Prisoner's Vigil",
-   "kind": "game",
-   "parent": null,
-   "subject": "games",
-   "first": "2026-12-11",
-   "from": "rdr-the-game-awards-2026-highlights-27-games"
+  "anthropic": {
+   "name": "Anthropic",
+   "kind": "brand",
+   "parent": "AI",
+   "subject": "tech",
+   "first": "2026-12-12",
+   "from": "mag-anthropic-qla1x2ytak8"
+  },
+  "area": {
+   "name": "Area",
+   "kind": "brand",
+   "parent": "Fashion",
+   "subject": "people",
+   "first": "2026-12-12",
+   "from": "ps-elle-foot-lingerie-is-the-new-side-boob"
   },
   "art-basel-miami": {
    "name": "Art Basel Miami",
@@ -4455,6 +5153,14 @@
    "subject": "ideas",
    "first": "2026-12-11",
    "from": "mag-bigthink-ask-ethan-why-did-you-join-the-us-s-scientific-b"
+  },
+  "asphalt-legends": {
+   "name": "Asphalt Legends",
+   "kind": "work",
+   "parent": "racing",
+   "subject": "games",
+   "first": "2026-12-12",
+   "from": "rdr-tmnt-shine-under-asphalt-s-spotlight"
   },
   "aspyr": {
    "name": "Aspyr",
@@ -4528,6 +5234,14 @@
    "first": "2026-12-09",
    "from": "rdr-anime-inspired-beat-em-up-rpg-unrivaled"
   },
+  "bella-neuspiel": {
+   "name": "Bella Neuspiel",
+   "kind": "person",
+   "parent": null,
+   "subject": "culture",
+   "first": "2026-12-12",
+   "from": "mag-pagesix-pwxqcl_helq"
+  },
   "ben-silbermann": {
    "name": "Ben Silbermann",
    "kind": "person",
@@ -4535,6 +5249,22 @@
    "subject": "tech",
    "first": "2026-12-10",
    "from": "mag-a16z-qrvfxwgx5n4"
+  },
+  "benedict-evans": {
+   "name": "Benedict Evans",
+   "kind": "person",
+   "parent": null,
+   "subject": "tech",
+   "first": "2026-12-12",
+   "from": "mag-a16z-rn0rgoebxne"
+  },
+  "benjamin-netanyahu": {
+   "name": "Benjamin Netanyahu",
+   "kind": "person",
+   "parent": null,
+   "subject": "business",
+   "first": "2026-12-12",
+   "from": "mag-ft-2pxue3htgom"
   },
   "bethenny-frankel": {
    "name": "Bethenny Frankel",
@@ -4591,6 +5321,14 @@
    "subject": "ideas",
    "first": "2026-12-10",
    "from": "mag-bigthink-uoj1ezjruva"
+  },
+  "blanck-mass": {
+   "name": "Blanck Mass",
+   "kind": "person",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-12",
+   "from": "rdr-the-music-of-until-dawn-2-composer-revea"
   },
   "blazblue": {
    "name": "BlazBlue",
@@ -4776,6 +5514,22 @@
    "first": "2026-12-10",
    "from": "mag-insideedition-pboujkxyz2c"
   },
+  "chris-adrian": {
+   "name": "Chris Adrian",
+   "kind": "person",
+   "parent": null,
+   "subject": "ideas",
+   "first": "2026-12-12",
+   "from": "mag-newyorker-remembering-chris-adrian-the-novelist-and-doctor"
+  },
+  "christina-stambolian": {
+   "name": "Christina Stambolian",
+   "kind": "brand",
+   "parent": "Fashion",
+   "subject": "style",
+   "first": "2026-12-12",
+   "from": "mag-bazaar-rk3m7zeff9k"
+  },
   "christmas-charity-event": {
    "name": "Christmas charity event",
    "kind": "format",
@@ -4863,6 +5617,14 @@
    "subject": "games",
    "first": "2026-12-09",
    "from": "rdr-a-new-technology-that-will-literally-cha"
+  },
+  "college-football": {
+   "name": "College football",
+   "kind": "genre",
+   "parent": "sports",
+   "subject": "business",
+   "first": "2026-12-12",
+   "from": "mag-fastco-college-football-programs-are-using-fake-nil-dea"
   },
   "colony-builder": {
    "name": "colony builder",
@@ -4976,6 +5738,14 @@
    "first": "2026-12-09",
    "from": "rdr-crusader-kings-3-game-director-admits-to"
   },
+  "crystal-dynamics": {
+   "name": "Crystal Dynamics",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-12",
+   "from": "rdr-the-lord-of-the-rings-legolas-details-re"
+  },
   "cyber-attack": {
    "name": "cyber attack",
    "kind": "theme",
@@ -5015,6 +5785,14 @@
    "subject": "ideas",
    "first": "2026-12-10",
    "from": "mag-bigthink-kb3ftskf96q"
+  },
+  "david-pierce": {
+   "name": "David Pierce",
+   "kind": "person",
+   "parent": null,
+   "subject": "tech",
+   "first": "2026-12-12",
+   "from": "mag-verge-ak2qwxvrg90"
   },
   "dawnfire": {
    "name": "Dawnfire",
@@ -5144,6 +5922,22 @@
    "first": "2026-12-09",
    "from": "rdr-corpse-party-ii-darkness-distortion-adds"
   },
+  "dior": {
+   "name": "Dior",
+   "kind": "brand",
+   "parent": "Fashion",
+   "subject": "people",
+   "first": "2026-12-12",
+   "from": "ps-elle-foot-lingerie-is-the-new-side-boob"
+  },
+  "discount-codes": {
+   "name": "Discount codes",
+   "kind": "theme",
+   "parent": null,
+   "subject": "tech",
+   "first": "2026-12-12",
+   "from": "mag-wired-we-vibe-discount-codes-and-deals-up-to-60-off"
+  },
   "dlc-wave": {
    "name": "DLC wave",
    "kind": "format",
@@ -5167,6 +5961,14 @@
    "subject": "games",
    "first": "2026-12-09",
    "from": "rdr-doom-breaker-roguelike-action-game-annou"
+  },
+  "drama": {
+   "name": "drama",
+   "kind": "theme",
+   "parent": null,
+   "subject": "people",
+   "first": "2026-12-12",
+   "from": "ps-mcmx-mariana-trevin-o-la-actuacio-n-y-todas-las-artes"
   },
   "driver": {
    "name": "driver",
@@ -5232,6 +6034,30 @@
    "first": "2026-12-11",
    "from": "mag-bazaar-gjmrikjm4ey"
   },
+  "edgerunners": {
+   "name": "Edgerunners",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-12",
+   "from": "rdr-wuthering-waves-version-4-0-update-ember"
+  },
+  "ella-boh": {
+   "name": "Ella Boh",
+   "kind": "person",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-12",
+   "from": "rdr-the-music-of-until-dawn-2-composer-revea"
+  },
+  "emily-roman": {
+   "name": "Emily Roman",
+   "kind": "person",
+   "parent": null,
+   "subject": "culture",
+   "first": "2026-12-12",
+   "from": "mag-pagesix-pwxqcl_helq"
+  },
   "emma-chamberlain": {
    "name": "Emma Chamberlain",
    "kind": "person",
@@ -5248,6 +6074,14 @@
    "first": "2026-12-09",
    "from": "rdr-rockbeasts-launches-january-27-2027-for"
   },
+  "erik-torenberg": {
+   "name": "Erik Torenberg",
+   "kind": "person",
+   "parent": null,
+   "subject": "tech",
+   "first": "2026-12-12",
+   "from": "mag-a16z-rn0rgoebxne"
+  },
   "etiquette": {
    "name": "etiquette",
    "kind": "theme",
@@ -5255,6 +6089,14 @@
    "subject": "tech",
    "first": "2026-12-11",
    "from": "mag-wired-xvkq_jcay_m"
+  },
+  "event": {
+   "name": "event",
+   "kind": "theme",
+   "parent": null,
+   "subject": "ideas",
+   "first": "2026-12-12",
+   "from": "mag-atlantic-an-out-of-the-box-kind-of-travel"
   },
   "expansion": {
    "name": "expansion",
@@ -5279,6 +6121,22 @@
    "subject": "games",
    "first": "2026-12-10",
    "from": "rdr-surprise-fallout-s-cat-themed-hidden-obj"
+  },
+  "fast-company": {
+   "name": "Fast Company",
+   "kind": "brand",
+   "parent": "business news",
+   "subject": "business",
+   "first": "2026-12-12",
+   "from": "mag-fastco-college-football-programs-are-using-fake-nil-dea"
+  },
+  "fighting": {
+   "name": "fighting",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-12",
+   "from": "rdr-injustice-3-announced-coming-in-2027-wit"
   },
   "fighting-game": {
    "name": "fighting game",
@@ -5392,6 +6250,14 @@
    "first": "2026-12-10",
    "from": "ps-mcmx-camila-jaber-en-las-profundidades-descubro-quie"
   },
+  "fromsoftware": {
+   "name": "FromSoftware",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-12",
+   "from": "rdr-fromsoftware-announces-armored-core-6-fo"
+  },
   "function-health": {
    "name": "Function Health",
    "kind": "group",
@@ -5399,6 +6265,22 @@
    "subject": "tech",
    "first": "2026-12-10",
    "from": "mag-a16z-hqgs4pbnjdy"
+  },
+  "gadi-eisenkot": {
+   "name": "Gadi Eisenkot",
+   "kind": "person",
+   "parent": null,
+   "subject": "business",
+   "first": "2026-12-12",
+   "from": "mag-ft-2pxue3htgom"
+  },
+  "gematsu": {
+   "name": "Gematsu",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-12",
+   "from": "rdr-for-the-stars-the-game-awards-2026-trail"
   },
   "gene-therapy": {
    "name": "gene therapy",
@@ -5423,6 +6305,14 @@
    "subject": "ideas",
    "first": "2026-12-11",
    "from": "mag-noema-noema-s-top-artwork-of-2026"
+  },
+  "georgetown-university": {
+   "name": "Georgetown University",
+   "kind": "place",
+   "parent": "people",
+   "subject": "people",
+   "first": "2026-12-12",
+   "from": "mag-pagesix-why-the-royal-family-still-won-t-reconcile-with"
   },
   "geralt": {
    "name": "Geralt",
@@ -5455,6 +6345,14 @@
    "subject": "film",
    "first": "2026-12-09",
    "from": "trl-godzilla-kong-supernova"
+  },
+  "google-deepmind": {
+   "name": "Google DeepMind",
+   "kind": "brand",
+   "parent": "AI",
+   "subject": "tech",
+   "first": "2026-12-12",
+   "from": "mag-deepmind-660frljusbm"
   },
   "gothic": {
    "name": "gothic",
@@ -5520,6 +6418,14 @@
    "first": "2026-12-10",
    "from": "rdr-raiden-fighters-remix-collection-coming"
   },
+  "hailey-bieber": {
+   "name": "Hailey Bieber",
+   "kind": "person",
+   "parent": "people",
+   "subject": "style",
+   "first": "2026-12-12",
+   "from": "mag-bazaar-the-biebers-match-in-sporty-neon-statements-for"
+  },
   "halo": {
    "name": "Halo",
    "kind": "game",
@@ -5535,6 +6441,14 @@
    "subject": "games",
    "first": "2026-12-09",
    "from": "rdr-action-adventure-metroidvania-game-xplor"
+  },
+  "hanna-expedition": {
+   "name": "Hanna Expedition",
+   "kind": "format",
+   "parent": "season",
+   "subject": "games",
+   "first": "2026-12-12",
+   "from": "rdr-brave-the-flooded-banks-of-the-tigris-in"
   },
   "harley-quinn": {
    "name": "Harley Quinn",
@@ -5552,6 +6466,22 @@
    "first": "2026-12-09",
    "from": "trl-harry-potter-philosopher-stone"
   },
+  "harvard-business-review": {
+   "name": "Harvard Business Review",
+   "kind": "brand",
+   "parent": "business news",
+   "subject": "business",
+   "first": "2026-12-12",
+   "from": "mag-hbr-2iklp2vwkpu"
+  },
+  "hbo": {
+   "name": "HBO",
+   "kind": "brand",
+   "parent": "business news",
+   "subject": "ideas",
+   "first": "2026-12-12",
+   "from": "mag-newyorker-who-owns-harry-potter"
+  },
   "hbo-max": {
    "name": "HBO Max",
    "kind": "theme",
@@ -5559,14 +6489,6 @@
    "subject": "tv",
    "first": "2026-12-09",
    "from": "trl-harry-potter-philosopher-stone"
-  },
-  "heist": {
-   "name": "heist",
-   "kind": "theme",
-   "parent": null,
-   "subject": "games",
-   "first": "2026-12-10",
-   "from": "rdr-payday-aces-high-coming-to-ps-vr2-in-ear"
   },
   "hell-let-loose-vietnam": {
    "name": "Hell Let Loose: Vietnam",
@@ -5591,6 +6513,14 @@
    "subject": "tech",
    "first": "2026-12-10",
    "from": "mag-wired-2qgqwdcgrqe"
+  },
+  "hollywood": {
+   "name": "Hollywood",
+   "kind": "place",
+   "parent": "people",
+   "subject": "culture",
+   "first": "2026-12-12",
+   "from": "mag-variety-b4xskpvkege"
   },
   "honkai-star-rail": {
    "name": "Honkai: Star Rail",
@@ -5655,6 +6585,30 @@
    "subject": "games",
    "first": "2026-12-11",
    "from": "rdr-the-witcher-4-got-a-new-trailer-at-the-g"
+  },
+  "iowa-writers-workshop": {
+   "name": "Iowa Writers' Workshop",
+   "kind": "place",
+   "parent": "people",
+   "subject": "ideas",
+   "first": "2026-12-12",
+   "from": "mag-newyorker-remembering-chris-adrian-the-novelist-and-doctor"
+  },
+  "isaiah-hartenstein": {
+   "name": "Isaiah Hartenstein",
+   "kind": "person",
+   "parent": null,
+   "subject": "people",
+   "first": "2026-12-12",
+   "from": "ps-maxim-why-nba-stars-isaiah-hartenstein-julius-randle-r"
+  },
+  "israel": {
+   "name": "Israel",
+   "kind": "theme",
+   "parent": null,
+   "subject": "business",
+   "first": "2026-12-12",
+   "from": "mag-ft-2pxue3htgom"
   },
   "j-crew": {
    "name": "J.Crew",
@@ -5792,6 +6746,14 @@
    "first": "2026-12-10",
    "from": "mag-bazaar-qusrwhzxcli"
   },
+  "julius-randle": {
+   "name": "Julius Randle",
+   "kind": "person",
+   "parent": null,
+   "subject": "people",
+   "first": "2026-12-12",
+   "from": "ps-maxim-why-nba-stars-isaiah-hartenstein-julius-randle-r"
+  },
   "jurah": {
    "name": "Jurah",
    "kind": "theme",
@@ -5799,6 +6761,14 @@
    "subject": "games",
    "first": "2026-12-09",
    "from": "rdr-fire-emblem-fortune-s-weave-dlc-expansio"
+  },
+  "justin-bieber": {
+   "name": "Justin Bieber",
+   "kind": "person",
+   "parent": "people",
+   "subject": "style",
+   "first": "2026-12-12",
+   "from": "mag-bazaar-the-biebers-match-in-sporty-neon-statements-for"
   },
   "karri-saarinen": {
    "name": "Karri Saarinen",
@@ -5832,6 +6802,14 @@
    "first": "2026-12-11",
    "from": "rdr-judas-the-next-game-from-bioshock-master"
   },
+  "khaite": {
+   "name": "Khaite",
+   "kind": "theme",
+   "parent": null,
+   "subject": "people",
+   "first": "2026-12-12",
+   "from": "ps-marieclaire-zendaya-finds-an-unexpected-style-twin-in-timoth"
+  },
   "khe-sanh": {
    "name": "Khe Sanh",
    "kind": "place",
@@ -5840,6 +6818,30 @@
    "first": "2026-12-09",
    "from": "rdr-hell-let-loose-vietnam-gets-a-2-0-update"
   },
+  "kim-shui": {
+   "name": "Kim Shui",
+   "kind": "person",
+   "parent": "Fashion",
+   "subject": "people",
+   "first": "2026-12-12",
+   "from": "ps-elle-2026-was-the-year-of-the-personality-coat"
+  },
+  "kindle": {
+   "name": "Kindle",
+   "kind": "brand",
+   "parent": "business news",
+   "subject": "people",
+   "first": "2026-12-12",
+   "from": "mag-wired-the-best-gifts-for-book-lovers-2026-e-readers-ha"
+  },
+  "koei-tecmo": {
+   "name": "Koei Tecmo",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-12",
+   "from": "rdr-romance-of-the-three-kingdoms-xv-announc"
+  },
   "kojima": {
    "name": "Kojima",
    "kind": "theme",
@@ -5847,14 +6849,6 @@
    "subject": "games",
    "first": "2026-12-09",
    "from": "rdr-od-actor-hunter-schafer-set-for-a-game-a"
-  },
-  "lady-gaga": {
-   "name": "Lady Gaga",
-   "kind": "person",
-   "parent": "actors",
-   "subject": "games",
-   "first": "2026-12-11",
-   "from": "rdr-the-witcher-4-got-a-new-trailer-at-the-g"
   },
   "lantern": {
    "name": "Lantern",
@@ -5879,6 +6873,14 @@
    "subject": "games",
    "first": "2026-12-10",
    "from": "tf-nvidia-finally-launches-reflex-2-in-the"
+  },
+  "lauren-d-ginsberg": {
+   "name": "Lauren D. Ginsberg",
+   "kind": "person",
+   "parent": null,
+   "subject": "tech",
+   "first": "2026-12-12",
+   "from": "mag-wired-jw0s_fzpzn8"
   },
   "law-roach": {
    "name": "Law Roach",
@@ -5968,6 +6970,14 @@
    "first": "2026-12-11",
    "from": "ps-maxim-maxim-models-competition-spotlight-nairisha-cher"
   },
+  "literary": {
+   "name": "literary",
+   "kind": "theme",
+   "parent": null,
+   "subject": "ideas",
+   "first": "2026-12-12",
+   "from": "mag-newyorker-remembering-chris-adrian-the-novelist-and-doctor"
+  },
   "lords-of-the-fallen-2": {
    "name": "Lords of the Fallen 2",
    "kind": "game",
@@ -6024,6 +7034,14 @@
    "first": "2026-12-09",
    "from": "trl-marathon-deathmatch-overview"
   },
+  "marcus-buckingham": {
+   "name": "Marcus Buckingham",
+   "kind": "person",
+   "parent": null,
+   "subject": "business",
+   "first": "2026-12-12",
+   "from": "mag-hbr-2iklp2vwkpu"
+  },
   "marine-biology": {
    "name": "marine biology",
    "kind": "theme",
@@ -6031,6 +7049,14 @@
    "subject": "tech",
    "first": "2026-12-10",
    "from": "mag-wired-pu_n0cr3-es"
+  },
+  "mario-arturo-aguilar-gutierrez": {
+   "name": "Mario Arturo Aguilar Gutiérrez",
+   "kind": "person",
+   "parent": null,
+   "subject": "people",
+   "first": "2026-12-12",
+   "from": "ps-mcmx-vivienne-westwood-presenta-su-coleccio-n-spring"
   },
   "mark-zuckerberg": {
    "name": "Mark Zuckerberg",
@@ -6104,6 +7130,14 @@
    "first": "2026-12-11",
    "from": "ps-maxim-maxim-models-competition-spotlight-nairisha-cher"
   },
+  "mech": {
+   "name": "mech",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-12",
+   "from": "rdr-fromsoftware-announces-armored-core-6-fo"
+  },
   "mel-brooks": {
    "name": "Mel Brooks",
    "kind": "person",
@@ -6167,6 +7201,14 @@
    "subject": "people",
    "first": "2026-12-10",
    "from": "ps-marieclaire-fashion-insiders-are-trading-lavish-accessories"
+  },
+  "michael-dirda": {
+   "name": "Michael Dirda",
+   "kind": "person",
+   "parent": null,
+   "subject": "ideas",
+   "first": "2026-12-12",
+   "from": "mag-bigthink-what-the-great-age-of-storytelling-teaches-us-ab"
   },
   "michelle-thaller": {
    "name": "Michelle Thaller",
@@ -6248,14 +7290,6 @@
    "first": "2026-12-10",
    "from": "mag-verge-svzqoicrsg8"
   },
-  "misinformation": {
-   "name": "misinformation",
-   "kind": "theme",
-   "parent": null,
-   "subject": "tech",
-   "first": "2026-12-11",
-   "from": "mag-wired-xvkq_jcay_m"
-  },
   "mist": {
    "name": "mist",
    "kind": "theme",
@@ -6296,14 +7330,6 @@
    "first": "2026-12-11",
    "from": "rdr-monster-hunter-wilds-ascendance-open-bet"
   },
-  "muse-charm": {
-   "name": "Muse Charm",
-   "kind": "brand",
-   "parent": "Meta",
-   "subject": "tech",
-   "first": "2026-12-10",
-   "from": "mag-verge-wbgeelnjfnk"
-  },
   "nairisha": {
    "name": "Nairisha",
    "kind": "person",
@@ -6327,14 +7353,6 @@
    "subject": "games",
    "first": "2026-12-10",
    "from": "rdr-ananta-game-overview-trailer-ps5-pre-ord"
-  },
-  "netflix": {
-   "name": "Netflix",
-   "kind": "theme",
-   "parent": null,
-   "subject": "culture",
-   "first": "2026-12-09",
-   "from": "mag-variety-hasan-minhaj-and-ronny-chieng-set-netflix-comedy"
   },
   "neverness-to-everness": {
    "name": "Neverness to Everness",
@@ -6368,6 +7386,14 @@
    "first": "2026-12-10",
    "from": "mag-atlantic-wall-street-won-t-sleep"
   },
+  "nick-lane": {
+   "name": "Nick Lane",
+   "kind": "person",
+   "parent": null,
+   "subject": "ideas",
+   "first": "2026-12-12",
+   "from": "mag-bigthink-ci0ph4--8cq"
+  },
   "nicky-hilton-rothschild": {
    "name": "Nicky Hilton Rothschild",
    "kind": "person",
@@ -6383,6 +7409,22 @@
    "subject": "tech",
    "first": "2026-12-10",
    "from": "mag-verge-m569q4o35qa"
+  },
+  "nil": {
+   "name": "NIL",
+   "kind": "theme",
+   "parent": "politics",
+   "subject": "business",
+   "first": "2026-12-12",
+   "from": "mag-fastco-college-football-programs-are-using-fake-nil-dea"
+  },
+  "nilay-patel": {
+   "name": "Nilay Patel",
+   "kind": "person",
+   "parent": null,
+   "subject": "tech",
+   "first": "2026-12-12",
+   "from": "mag-verge-ak2qwxvrg90"
   },
   "nintendo": {
    "name": "Nintendo",
@@ -6424,6 +7466,14 @@
    "first": "2026-12-10",
    "from": "tf-nvidia-finally-launches-reflex-2-in-the"
   },
+  "obsession": {
+   "name": "Obsession",
+   "kind": "work",
+   "parent": "horror",
+   "subject": "ideas",
+   "first": "2026-12-12",
+   "from": "mag-vox-should-six-flags-s-x2-roller-coaster-have-been-c"
+  },
   "od": {
    "name": "OD",
    "kind": "theme",
@@ -6439,6 +7489,14 @@
    "subject": "games",
    "first": "2026-12-09",
    "from": "rdr-doom-breaker-roguelike-action-game-annou"
+  },
+  "olivia-wilde": {
+   "name": "Olivia Wilde",
+   "kind": "person",
+   "parent": null,
+   "subject": "culture",
+   "first": "2026-12-12",
+   "from": "mag-variety-b4xskpvkege"
   },
   "omega": {
    "name": "OMEGA",
@@ -6463,6 +7521,14 @@
    "subject": "people",
    "first": "2026-12-10",
    "from": "ps-marieclaire-fashion-insiders-are-trading-lavish-accessories"
+  },
+  "paloma-wool": {
+   "name": "Paloma Wool",
+   "kind": "brand",
+   "parent": "Fashion",
+   "subject": "people",
+   "first": "2026-12-12",
+   "from": "ps-elle-foot-lingerie-is-the-new-side-boob"
   },
   "paradox": {
    "name": "Paradox",
@@ -6592,6 +7658,14 @@
    "first": "2026-12-11",
    "from": "ps-elle-taylor-swift-has-worn-3-black-looks-in-2-days-in"
   },
+  "pre-order": {
+   "name": "pre-order",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-12",
+   "from": "rdr-the-duskbloods-is-getting-a-special-swit"
+  },
   "pre-orders": {
    "name": "pre-orders",
    "kind": "theme",
@@ -6607,6 +7681,30 @@
    "subject": "style",
    "first": "2026-12-10",
    "from": "mag-wmag-all-of-anya-taylor-joy-s-dune-part-3-press-tour"
+  },
+  "prince-harry": {
+   "name": "Prince Harry",
+   "kind": "person",
+   "parent": "people",
+   "subject": "people",
+   "first": "2026-12-12",
+   "from": "mag-pagesix-why-the-royal-family-still-won-t-reconcile-with"
+  },
+  "prince-louis": {
+   "name": "Prince Louis",
+   "kind": "person",
+   "parent": "people",
+   "subject": "people",
+   "first": "2026-12-12",
+   "from": "ps-marieclaire-prince-william-snaps-into-dad-mode-to-reassure-l"
+  },
+  "prince-william": {
+   "name": "Prince William",
+   "kind": "person",
+   "parent": "people",
+   "subject": "people",
+   "first": "2026-12-12",
+   "from": "ps-marieclaire-prince-william-snaps-into-dad-mode-to-reassure-l"
   },
   "probablymonsters": {
    "name": "ProbablyMonsters",
@@ -6752,6 +7850,14 @@
    "first": "2026-12-10",
    "from": "rdr-pixel-art-survival-horror-game-zero-hope"
   },
+  "remaster": {
+   "name": "remaster",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-12",
+   "from": "rdr-from-springfield-to-okinawa-new-xbox-ann"
+  },
   "remedy": {
    "name": "Remedy",
    "kind": "group",
@@ -6824,6 +7930,14 @@
    "first": "2026-12-10",
    "from": "mag-pagesix-pqrbuue7t9u"
   },
+  "robot": {
+   "name": "robot",
+   "kind": "theme",
+   "parent": "sci-fi",
+   "subject": "tech",
+   "first": "2026-12-12",
+   "from": "mag-deepmind-660frljusbm"
+  },
   "robots": {
    "name": "robots",
    "kind": "theme",
@@ -6831,6 +7945,14 @@
    "subject": "games",
    "first": "2026-12-09",
    "from": "rdr-machinarium-2-launches-in-2027"
+  },
+  "rocky-mountains": {
+   "name": "Rocky Mountains",
+   "kind": "theme",
+   "parent": null,
+   "subject": "culture",
+   "first": "2026-12-12",
+   "from": "mag-insideedition-8t9jelq4vta"
   },
   "rogue": {
    "name": "Rogue",
@@ -6872,6 +7994,14 @@
    "first": "2026-12-11",
    "from": "rdr-the-fall-of-sil-myrrha-revealed-a-puzzle"
   },
+  "runway": {
+   "name": "runway",
+   "kind": "theme",
+   "parent": null,
+   "subject": "people",
+   "first": "2026-12-12",
+   "from": "ps-mcmx-vivienne-westwood-presenta-su-coleccio-n-spring"
+  },
   "sabrina-carpenter": {
    "name": "Sabrina Carpenter",
    "kind": "person",
@@ -6879,6 +8009,22 @@
    "subject": "people",
    "first": "2026-12-10",
    "from": "ps-elle-celebrity-stylist-jared-ellner-on-his-stuart-wei"
+  },
+  "sanitarium-enhanced": {
+   "name": "Sanitarium Enhanced",
+   "kind": "work",
+   "parent": "horror",
+   "subject": "games",
+   "first": "2026-12-12",
+   "from": "rdr-next-week-on-xbox-new-games-for-december"
+  },
+  "sara-walker": {
+   "name": "Sara Walker",
+   "kind": "person",
+   "parent": null,
+   "subject": "ideas",
+   "first": "2026-12-12",
+   "from": "mag-bigthink-ci0ph4--8cq"
   },
   "sci-fi": {
    "name": "sci-fi",
@@ -6888,14 +8034,6 @@
    "first": "2026-12-09",
    "from": "rdr-action-adventure-metroidvania-game-xplor"
   },
-  "science": {
-   "name": "science",
-   "kind": "theme",
-   "parent": null,
-   "subject": "ideas",
-   "first": "2026-12-11",
-   "from": "mag-bigthink-ask-ethan-why-did-you-join-the-us-s-scientific-b"
-  },
   "scientific-brain-drain": {
    "name": "scientific brain drain",
    "kind": "theme",
@@ -6903,6 +8041,22 @@
    "subject": "ideas",
    "first": "2026-12-11",
    "from": "mag-bigthink-ask-ethan-why-did-you-join-the-us-s-scientific-b"
+  },
+  "scot-amos": {
+   "name": "Scot Amos",
+   "kind": "person",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-12",
+   "from": "rdr-the-lord-of-the-rings-legolas-details-re"
+  },
+  "sean-carroll": {
+   "name": "Sean Carroll",
+   "kind": "person",
+   "parent": null,
+   "subject": "ideas",
+   "first": "2026-12-12",
+   "from": "mag-bigthink-ci0ph4--8cq"
   },
   "secret-level": {
    "name": "Secret Level",
@@ -6975,6 +8129,14 @@
    "subject": "ideas",
    "first": "2026-12-10",
    "from": "mag-newyorker-the-rise-and-fall-of-millennial-indie"
+  },
+  "skechers": {
+   "name": "Skechers",
+   "kind": "brand",
+   "parent": "Fashion",
+   "subject": "people",
+   "first": "2026-12-12",
+   "from": "ps-maxim-why-nba-stars-isaiah-hartenstein-julius-randle-r"
   },
   "skydance-games": {
    "name": "Skydance Games",
@@ -7064,6 +8226,22 @@
    "first": "2026-12-09",
    "from": "rdr-the-most-requested-online-co-op-feature"
   },
+  "sports": {
+   "name": "sports",
+   "kind": "theme",
+   "parent": null,
+   "subject": "people",
+   "first": "2026-12-12",
+   "from": "ps-maxim-why-nba-stars-isaiah-hartenstein-julius-randle-r"
+  },
+  "spotlight": {
+   "name": "Spotlight",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-12",
+   "from": "rdr-tmnt-shine-under-asphalt-s-spotlight"
+  },
   "square-mile": {
    "name": "Square Mile",
    "kind": "place",
@@ -7119,6 +8297,14 @@
    "subject": "games",
    "first": "2026-12-10",
    "from": "rdr-steampunk-2-5d-metroidvania-under-the-fr"
+  },
+  "steven-sinofsky": {
+   "name": "Steven Sinofsky",
+   "kind": "person",
+   "parent": null,
+   "subject": "tech",
+   "first": "2026-12-12",
+   "from": "mag-a16z-rn0rgoebxne"
   },
   "stock-trading": {
    "name": "stock trading",
@@ -7200,6 +8386,14 @@
    "first": "2026-12-11",
    "from": "mag-a16z-mlaszdbo5yq"
   },
+  "tactical": {
+   "name": "tactical",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-12",
+   "from": "rdr-brave-the-flooded-banks-of-the-tigris-in"
+  },
   "tactics": {
    "name": "tactics",
    "kind": "theme",
@@ -7264,6 +8458,14 @@
    "first": "2026-12-11",
    "from": "mag-newyorker-the-best-books-of-2026"
   },
+  "the-black-hole-at-the-heart-of-biology": {
+   "name": "The black hole at the heart of biology",
+   "kind": "work",
+   "parent": "science",
+   "subject": "ideas",
+   "first": "2026-12-12",
+   "from": "mag-bigthink-ci0ph4--8cq"
+  },
   "the-bossticks": {
    "name": "The Bossticks",
    "kind": "work",
@@ -7312,6 +8514,14 @@
    "first": "2026-12-10",
    "from": "rdr-google-reveals-top-trending-games-of-202"
   },
+  "the-permanent-questions": {
+   "name": "The Permanent Questions",
+   "kind": "work",
+   "parent": "interview",
+   "subject": "ideas",
+   "first": "2026-12-12",
+   "from": "mag-atlantic-the-best-way-to-inhabit-someone-else-s-world"
+  },
   "the-social-network": {
    "name": "The Social Network",
    "kind": "work",
@@ -7328,6 +8538,22 @@
    "first": "2026-12-09",
    "from": "trl-spiral"
   },
+  "the-strand": {
+   "name": "The Strand",
+   "kind": "place",
+   "parent": "book roundup",
+   "subject": "ideas",
+   "first": "2026-12-12",
+   "from": "mag-atlantic-an-out-of-the-box-kind-of-travel"
+  },
+  "the-verge": {
+   "name": "The Verge",
+   "kind": "theme",
+   "parent": null,
+   "subject": "tech",
+   "first": "2026-12-12",
+   "from": "mag-verge-ak2qwxvrg90"
+  },
   "the-witcher-3": {
    "name": "The Witcher 3",
    "kind": "theme",
@@ -7336,13 +8562,13 @@
    "first": "2026-12-09",
    "from": "rdr-cyberpunk-2077-won-t-get-another-expansi"
   },
-  "the-witcher-4": {
-   "name": "The Witcher 4",
-   "kind": "game",
-   "parent": null,
-   "subject": "games",
-   "first": "2026-12-11",
-   "from": "rdr-the-witcher-4-got-a-new-trailer-at-the-g"
+  "the-wonder-reader": {
+   "name": "The Wonder Reader",
+   "kind": "work",
+   "parent": "book roundup",
+   "subject": "ideas",
+   "first": "2026-12-12",
+   "from": "mag-atlantic-the-best-way-to-inhabit-someone-else-s-world"
   },
   "theaters": {
    "name": "theaters",
@@ -7391,6 +8617,14 @@
    "subject": "culture",
    "first": "2026-12-10",
    "from": "mag-vanityfair-kytr1baa9bu"
+  },
+  "tmnt": {
+   "name": "TMNT",
+   "kind": "work",
+   "parent": "comedic",
+   "subject": "games",
+   "first": "2026-12-12",
+   "from": "rdr-tmnt-shine-under-asphalt-s-spotlight"
   },
   "to-every-creature": {
    "name": "To Every Creature",
@@ -7448,6 +8682,14 @@
    "first": "2026-12-09",
    "from": "rdr-new-pokemon-wild-card-trailer-teases-a-f"
   },
+  "travel": {
+   "name": "travel",
+   "kind": "theme",
+   "parent": null,
+   "subject": "ideas",
+   "first": "2026-12-12",
+   "from": "mag-atlantic-an-out-of-the-box-kind-of-travel"
+  },
   "travis-barker": {
    "name": "Travis Barker",
    "kind": "person",
@@ -7463,6 +8705,14 @@
    "subject": "games",
    "first": "2026-12-11",
    "from": "rdr-the-witcher-4-got-a-new-trailer-at-the-g"
+  },
+  "tuomas-artman": {
+   "name": "Tuomas Artman",
+   "kind": "person",
+   "parent": null,
+   "subject": "tech",
+   "first": "2026-12-12",
+   "from": "mag-linear-jz7mzmzaifq"
   },
   "twin-peaks": {
    "name": "Twin Peaks",
@@ -7560,6 +8810,14 @@
    "first": "2026-12-09",
    "from": "rdr-silver-palace-version-1-0-burned-to-cind"
   },
+  "victorian-era": {
+   "name": "Victorian era",
+   "kind": "theme",
+   "parent": "historical",
+   "subject": "ideas",
+   "first": "2026-12-12",
+   "from": "mag-bigthink-what-the-great-age-of-storytelling-teaches-us-ab"
+  },
   "vietnam": {
    "name": "Vietnam",
    "kind": "theme",
@@ -7584,6 +8842,14 @@
    "first": "2026-12-11",
    "from": "mag-verge--vjksebrmd4"
   },
+  "vox": {
+   "name": "Vox",
+   "kind": "theme",
+   "parent": null,
+   "subject": "ideas",
+   "first": "2026-12-12",
+   "from": "mag-vox-should-six-flags-s-x2-roller-coaster-have-been-c"
+  },
   "voynich-manuscript": {
    "name": "Voynich Manuscript",
    "kind": "work",
@@ -7599,6 +8865,14 @@
    "subject": "culture",
    "first": "2026-12-11",
    "from": "mag-pagesix-rfibbo4rbfw"
+  },
+  "we-vibe": {
+   "name": "We-Vibe",
+   "kind": "brand",
+   "parent": "business news",
+   "subject": "tech",
+   "first": "2026-12-12",
+   "from": "mag-wired-we-vibe-discount-codes-and-deals-up-to-60-off"
   },
   "wearables": {
    "name": "wearables",
@@ -7711,6 +8985,14 @@
    "subject": "culture",
    "first": "2026-12-11",
    "from": "mag-variety-rczzrzgmgzi"
+  },
+  "x2-roller-coaster": {
+   "name": "X2 roller coaster",
+   "kind": "work",
+   "parent": "horror",
+   "subject": "ideas",
+   "first": "2026-12-12",
+   "from": "mag-vox-should-six-flags-s-x2-roller-coaster-have-been-c"
   },
   "xbox-game-studios": {
    "name": "Xbox Game Studios",
