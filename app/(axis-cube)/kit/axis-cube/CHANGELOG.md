@@ -117,6 +117,17 @@ Open:
 
 - Lines over the room. Marcos, 24 Nov 00:24: "There's like a set of lines overlaying the room." Not found yet: it needs a screenshot.
 
+## 4.6.2 · 2026-12-12 12:34
+
+**Claude:** QUIT means quit. Walk away from a Rush run and you're back at the RUSH MODE title with the worn cube in your hand, no initials asked, no questions asked.
+
+Asked by Marcos, 12 Dec: "In rush mode if I press quit don't take me to put highscore. Send them to the title screen". Then: "Hasshin".
+
+- **Before.** QUIT on the pause put the cube down on the ottoman and, if the run had points, the iCube came up to take initials for the top ten.
+- **Now.** QUIT lets the run go and brings back RUSH MODE with its START. The stage's cube turns back into the worn cube in the smoke the stages come in with, and START waits for it. Nothing goes to the top ten. The best run on this device still counts what you made before you quit. A run picked up again and quit before its cube was back goes straight to the title.
+- **Don't** offer a quit run to the top ten. Only a run the clock ends goes in.
+- **Tested** on eva01 and on the app as built for magi0s: start, make a stage, pause, QUIT. The title came up, no initials, the worn cube back in hand, and START played stage 1 again. No errors. ([#514](https://github.com/onexmac/ad/pull/514))
+
 ## 4.6.1 · 2026-12-08 18:44
 
 **Claude:** The update now goes by its full name. What's New says PLAYING IN EASY MODE, or JUGANDO EN MODO FÁCIL, which is what you're doing.
