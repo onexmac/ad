@@ -85,6 +85,8 @@ export type Item = {
    * bookLinks). Opened, a cover is its link (components/updatr/Detail.tsx).
    */
   buy?: Record<string, string>;
+  /** The book on each of a books piece's covers, by the photo's address (scripts/updatr/s2/magz.mjs, bookShelf): its title and author. */
+  shelf?: Record<string, { title: string; author?: string }>;
   /**
    * Where its picture is held when a box crops it (object-fit: cover), 0 to 1
    * of the picture's width and height: its faces' (scripts/updatr/faces.mjs),
@@ -171,5 +173,7 @@ export type NextUp = {
   item?: string;
   /** The day its date was last looked up (scripts/updatr/s2/dates.mjs, dateWatched). */
   checked?: string;
+  /** Its window read by rule from the entry's own words (lib/updatr/window.mjs), not by a query. */
+  rule?: boolean;
 };
 

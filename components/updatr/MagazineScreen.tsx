@@ -48,9 +48,9 @@ import { SavedSheet } from "./Saved";
 import { Changes } from "./Changes";
 import { NEW_VERSION, NewVersion } from "./NewVersion";
 import { posterId, posterItem } from "@/lib/updatr/posterItem";
-import { watchCards } from "@/lib/updatr/watchCards";
+import { watchCards, watchRows } from "@/lib/updatr/watchCards";
 import { useWatching } from "@/lib/updatr/watch";
-import { Watching } from "./Watching";
+import { Watching, watchDecks } from "./Watching";
 import { Arrow } from "./Arrow";
 import { frameErrors, guardFrames } from "@/lib/updatr/frame-guard";
 import { GROW_SPRING, Grow } from "./Grow";
@@ -412,10 +412,11 @@ export function MagazineScreen({
   // The entries the reader follows join the cards, by their dates (lib/updatr/watchCards.ts).
   const followed = useWatching();
   const findEntry = useCallback((id: string) => everything.find((i) => i.id === id) ?? cardOf(id), [everything]);
-  const cards = useMemo(
-    () => orderNext([...posters, ...watchCards(followed.ids, findEntry, eds.find((e) => e.watching?.length)?.watching ?? [], newest.date)], newest.date),
-    [posters, followed.ids, findEntry, eds, newest.date],
-  );
+  // What the edition run looked up for them (scripts/updatr/s2/dates.mjs, dateWatched): the newest edition that has it.
+  const looked = useMemo(() => eds.find((e) => e.watching?.length)?.watching ?? [], [eds]);
+  const cards = useMemo(() => orderNext([...posters, ...watchCards(followed.ids, findEntry, looked, newest.date)], newest.date), [posters, followed.ids, findEntry, looked, newest.date]);
+  // The Watching list: every followed entry, with its ETA (lib/updatr/watchCards.ts).
+  const watchRowsNow = useMemo(() => watchRows(followed.ids, findEntry, looked, newest.date), [followed.ids, findEntry, looked, newest.date]);
   const shownPosters = useMemo(() => (more ? moreNext(demo ?? cards) : (demo ?? cards)), [more, demo, cards]);
   // Each poster as a page (lib/updatr/posterItem.ts): a tap opens it as a story opens; a followed entry's card opens the entry.
   const posterItems = useMemo(
@@ -1447,17 +1448,27 @@ export function MagazineScreen({
     });
   }
 
-  // Watching and the archive run as long as they need, paged a screen at a time.
-  tail.push({
-    id: "watching",
-    name: "Watching",
-    tab: "watch",
-    tall: true,
-    render: (folio) => (
-      <div className="pb-[92px] pt-[calc(28px+var(--sat))]">
-        <Watching items={everything} byId={byId} page={folio} onOpen={(item) => opener.open(item.id, undefined, "b")} lookup={cardOf} />
-      </div>
-    ),
+  // Watching: every followed entry with its ETA, in as many pages as it takes
+  // (components/updatr/Watching.tsx, watchDecks), each a frame tall. The archive runs as long as it needs.
+  const watchList = watchDecks(watchRowsNow);
+  watchList.forEach((rows, pi) => {
+    tail.push({
+      id: pi === 0 ? "watching" : `watching-${pi + 1}`,
+      name: "Watching",
+      tab: "watch",
+      render: (folio) => (
+        <Watching
+          rows={rows}
+          total={watchRowsNow.length}
+          next={watchRowsNow.find((r) => r.eta)}
+          index={pi}
+          pages={watchList.length}
+          byId={byId}
+          page={folio}
+          onOpen={(item) => opener.open(item.id, undefined, "b")}
+        />
+      ),
+    });
   });
   // The algorithm's slider, after Watching however many screens it runs to.
   tail.push({

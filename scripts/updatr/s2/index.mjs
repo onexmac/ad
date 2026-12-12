@@ -78,6 +78,7 @@ export async function s2Brief({ date, days, current, previous, taste, extraSeen 
       .map(([k, n]) => `${k} ${n}`)
       .join(", ")}; ${tally.twins} twins, ${tally.told} already told${tally.back ? ` (${tally.back} back from last week, moved on)` : ""}, ${tally.saw} seen by the reader (${tally.moved} moved on); ` +
       `mix ${mix.watched}:${mix.sources}:${mix.random} → shares ${caps.watched}/${caps.sources}/${caps.random} of ${room.size}, picked ${picks.watched.length}/${picks.sources.length}/${picks.random.length}` +
+      `${tally.headlines?.length ? `; ${tally.headlines.length} headline${tally.headlines.length > 1 ? "s" : ""} (${tally.headlines.map((h) => `${h.title.slice(0, 48)} ×${h.outlets}`).join("; ")})` : ""}` +
       `${tally.nodes ? `; ${tally.nodes} moved by the nodes` : ""}${Object.keys(tally.filled).length ? ` (filled: ${Object.entries(tally.filled).map(([p, n]) => `${p} +${n}`).join(", ")})` : ""}${tally.short ? `, ${tally.short} short` : ""}`,
   );
 

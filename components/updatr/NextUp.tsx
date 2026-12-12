@@ -3,6 +3,8 @@
 import { useSyncExternalStore } from "react";
 import type { Franchise, NextUp } from "@/data/updatr/types";
 import { usePicture } from "@/lib/updatr/picture";
+// A window such as "Late January" or "Spring 2027" as a sortable day, never shown (the same reading the edition run uses).
+import { windowDay } from "@/lib/updatr/window.mjs";
 
 /*
  * The posters at the top of the issue: each followed game's next season or
@@ -83,21 +85,6 @@ export function whenOf(n: NextUp, now: number | null): When {
     if (days <= COUNT_DAYS) return { big: `${pad(days)} ${days === 1 ? "DAY" : "DAYS"}`, time, est: false };
   }
   return { big: day, est };
-}
-
-/**
- * A window such as "Late January" as a sortable day (YYYY-MM-DD): early, mid
- * and late are the 5th, 15th and 25th, and the month is the next one on or
- * after `ref`'s. Only for ordering; never shown.
- */
-function windowDay(window: string, ref: string): string | null {
-  const w = window.toLowerCase();
-  const m = MONTHS.findIndex((x) => w.includes(x));
-  if (m < 0) return null;
-  const day = w.includes("early") ? 5 : w.includes("late") ? 25 : 15;
-  const [y, rm] = ref.split("-").map(Number);
-  const year = m + 1 < rm ? y + 1 : y;
-  return `${year}-${pad(m + 1)}-${pad(day)}`;
 }
 
 /**

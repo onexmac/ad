@@ -37,6 +37,7 @@
 import fs from "node:fs";
 import Anthropic from "@anthropic-ai/sdk";
 import { costOf } from "./store.mjs";
+import { windowDays, windowIn } from "../../../lib/updatr/window.mjs";
 
 const MODEL = process.env.UPDATR_S2_MODEL || "claude-sonnet-5-5";
 /** What one query may cost at most, held against the cap before it starts (a usual one is a few cents). */
@@ -332,12 +333,22 @@ export async function datePosters({ entries, official = [], posters, fresh = [],
  * on update but the watched section doesn't show them"). The cards up front
  * were only the followed games' posters; an entry the reader marks to watch
  * now gets a card too, dated. One that carries its date (`when`, ahead) the
- * app dates itself. For the others each run looks up what the entry points
- * to and when, one small query each, the newest follows first, a few a run,
- * within the month's cap: an entry is asked once, and one that found no date
- * again after a week. Kept on the edition as `watching`, one per entry
- * (`item`); one with no date stays off the cards (Marcos, 7 Dec: "Only the
- * ones where you have set dates") and on the Watching list.
+ * app dates itself. Every other one gets its ETA here, every run, the
+ * refresh's too (Marcos, 11 Dec: "Watching can be many pages (all needed to
+ * show all the currently watches with etas"):
+ *
+ *   1. by rule: the window its own words state ("heads to Xbox in Spring
+ *      2027", "a February release"; lib/updatr/window.mjs), with no query;
+ *   2. else one small query on what it points to and when, the newest
+ *      follows first; then, with asks to spare, a query for the day of one
+ *      the rule found only a window for. At most WATCH_ASKS a run, and only
+ *      within WATCH_SHARE of the month's cap, so the writer keeps its last
+ *      part. An entry is asked once; one that found no date, again after a
+ *      week.
+ *
+ * Kept on the edition as `watching`, one per entry (`item`); one with no
+ * date stays off the cards (Marcos, 7 Dec: "Only the ones where you have set
+ * dates") and on the Watching list as being looked up, or not announced.
  */
 const WATCH_PROMPT = (date, story) => `Today is ${date}. The reader of Updatr, a magazine of video games, film, TV and culture, follows this story, to be told when what it points to happens:
 
@@ -352,11 +363,20 @@ Answer with one JSON object and nothing else:
 Never guess a date: no source, no date.`;
 
 /** At most this many queries a run for the entries the reader follows. */
-export const WATCH_ASKS = 4;
+export const WATCH_ASKS = 10;
+/** Their queries stop at this share of the month's cap: the writer keeps the rest. */
+export const WATCH_SHARE = 0.8;
 const WEEK = 7 * 86400000;
 
 /** A poster in the audit's shape as the edition stores it: no nulls. */
 const stored = (poster) => Object.fromEntries(Object.entries(poster).filter(([, v]) => v !== null && v !== undefined));
+
+/** A looked-up date that still stands on `date`: a day ahead; a window not yet over (a rule's, once asked about); none found, for a week. */
+function stands(was, date) {
+  if (was.at) return was.at.slice(0, 10) >= date;
+  if (was.window) return (windowDays(was.window, was.checked ?? date)?.to ?? "9999-12-31") >= date && (!was.rule || !!was.checked);
+  return !!was.checked && Date.parse(`${date}T12:00:00Z`) - Date.parse(`${was.checked}T12:00:00Z`) < WEEK;
+}
 
 /**
  * The followed entries' dates: `ids` the reader's follows, newest first;
@@ -367,31 +387,48 @@ export async function dateWatched({ ids = [], entries, old = [], date, store, ca
   const byId = new Map(entries.map((e) => [e.id, e]));
   const before = new Map(old.filter((n) => n.item).map((n) => [n.item, n]));
   const out = [];
-  let asks = 0;
-  let client = null;
-  let spent = null;
-  const canAsk = !!(process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN) && store?.kind !== "none";
-  for (const id of ids.slice(0, 24)) {
+  const queue = [];
+  for (const id of ids) {
     const e = byId.get(id);
     const was = before.get(id);
     // Its own date, ahead: the app reads it off the entry.
     if (e?.when && e.when > date) continue;
-    // Asked before: a date stands until it passes; no date waits a week.
-    const recent = !!was?.checked && Date.parse(`${date}T12:00:00Z`) - Date.parse(`${was.checked}T12:00:00Z`) < WEEK;
-    if (was && (was.at ? was.at.slice(0, 10) >= date : was.state !== "tba" || recent)) {
+    if (was && stands(was, date)) {
       out.push(was);
       continue;
     }
-    if (!e) continue;
-    if (!canAsk || asks >= most) {
+    if (!e) {
       if (was) out.push(was);
+      continue;
+    }
+    // By rule: the window its words state, kept until a query finds its day.
+    const w = windowIn(`${e.title}. ${e.dek ?? ""}`, e.date ?? date, date);
+    const ruled = w
+      ? { item: id, franchise: e.franchise, label: str(e.title, 28) ?? "Followed", state: "expected", window: w.window, source: e.source ?? "Updatr tracker", ...(e.url ? { url: e.url } : {}), rule: true }
+      : null;
+    queue.push({ id, e, was, ruled });
+  }
+  // Ask first for those with nothing, then for the day of those the rule gave a window.
+  queue.sort((a, b) => Number(!!a.ruled) - Number(!!b.ruled));
+  let asks = 0;
+  let client = null;
+  let spent = null;
+  const canAsk = !!(process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN) && store?.kind !== "none";
+  const keep = (q) => {
+    const k = q.ruled ?? q.was;
+    if (k) out.push(k);
+  };
+  for (const q of queue) {
+    const { id, e, ruled } = q;
+    if (!canAsk || asks >= most) {
+      keep(q);
       continue;
     }
     try {
       spent ??= await store.spent();
-      if (spent + DATE_BUDGET > cap) {
-        log(`dates: month at $${spent.toFixed(2)} of $${cap}, followed "${e.title.slice(0, 40)}" not asked`);
-        if (was) out.push(was);
+      if (spent + DATE_BUDGET > cap * WATCH_SHARE) {
+        log(`dates: month at $${spent.toFixed(2)} of $${cap} (followed stop at ${Math.round(WATCH_SHARE * 100)}%), "${e.title.slice(0, 40)}" not asked`);
+        keep(q);
         continue;
       }
       client ??= new Anthropic();
@@ -405,13 +442,17 @@ export async function dateWatched({ ids = [], entries, old = [], date, store, ca
       out.push(
         found
           ? { ...stored({ ...poster, at }), item: id, checked: date }
-          : { item: id, franchise: e.franchise, label: str(e.title, 28) ?? "Followed", state: "tba", source: e.source ?? "Updatr tracker", checked: date },
+          : ruled
+            ? { ...ruled, checked: date }
+            : { item: id, franchise: e.franchise, label: str(e.title, 28) ?? "Followed", state: "tba", source: e.source ?? "Updatr tracker", checked: date },
       );
-      log(`dates: followed "${e.title.slice(0, 40)}" ${found ? `${poster.state} ${at ?? poster.window}` : "no date"}; $${cost.toFixed(3)} (month $${spent.toFixed(2)} of $${cap})`);
+      log(`dates: followed "${e.title.slice(0, 40)}" ${found ? `${poster.state} ${at ?? poster.window}` : ruled ? `kept ${ruled.window}` : "no date"}; $${cost.toFixed(3)} (month $${spent.toFixed(2)} of $${cap})`);
     } catch (err) {
       log(`dates: followed "${e.title.slice(0, 40)}" query failed (${err instanceof Error ? err.message : err})`);
-      if (was) out.push(was);
+      keep(q);
     }
   }
+  const byRule = out.filter((n) => n.rule && !n.checked).length;
+  if (queue.length) log(`dates: ${ids.length} followed, ${out.length} dated or looked up (${byRule} by their own words), ${asks} asked`);
   return out;
 }

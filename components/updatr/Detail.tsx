@@ -30,6 +30,7 @@ import { lockScroll } from "@/lib/updatr/scroller";
 import { harmonics } from "@/lib/harmonics";
 import { videoClock } from "@/lib/updatr/telemetry";
 import { siteOf } from "@/lib/updatr/sites";
+import { isbnLink } from "@/lib/updatr/isbn.mjs";
 import { FRAME_R, useFrame } from "./Frame";
 import { Arrow } from "./Arrow";
 import { ItemSave } from "./ItemSave";
@@ -212,7 +213,7 @@ export function Detail({
   const { src: picSrc, onError: picError, ref: picRef } = usePicture(item.image);
   const ownImage = !carried && !!picSrc;
   // A book's cover heads a books post: the picture itself is its Amazon page.
-  const heroBuy = item.photos?.[0] ? item.buy?.[item.photos[0]] : undefined;
+  const heroBuy = item.photos?.[0] ? buyOf(item, item.photos[0]) : undefined;
   // Held by its faces, or a tall one from its top (lib/updatr/focus.ts); a
   // carried picture brings its own position from its plate.
   useHoldLoaded(picRef, item.focus, picSrc);
@@ -1150,6 +1151,7 @@ function SourceLink({ item }: { item: Item }) {
  * its plate. `from`: where its pieces come in the article's cascade.
  */
 function Gallery({ item, from, opacity }: { item: Item; from: number; opacity: MotionValue<number> }) {
+  if (isShelf(item)) return <Shelf item={item} from={from} opacity={opacity} />;
   return (
     <motion.div style={{ opacity }}>
       <Cascade i={from} className="mono mt-8 flex justify-between px-5 pb-3 text-ink-soft">
@@ -1159,7 +1161,7 @@ function Gallery({ item, from, opacity }: { item: Item; from: number; opacity: M
       <div className="flex flex-col gap-[3px] border-y border-rule">
         {(item.photos ?? []).slice(1).map((src, i) => (
           <Cascade key={src} i={from + 1 + Math.min(i, 4)}>
-            <GalleryPhoto src={src} alt={`${item.title}, photo ${i + 2}`} eager={i < 2} buy={item.buy?.[src]} />
+            <GalleryPhoto src={src} alt={`${item.title}, photo ${i + 2}`} eager={i < 2} buy={buyOf(item, src)} />
           </Cascade>
         ))}
       </div>
@@ -1169,6 +1171,122 @@ function Gallery({ item, from, opacity }: { item: Item; from: number; opacity: M
         </Cascade>
       </div>
     </motion.div>
+  );
+}
+
+/** A cover's Amazon page: the one the run kept (s2/magz.mjs, bookLinks), else the one its file's ISBN gives (lib/updatr/isbn.mjs). */
+const buyOf = (item: Item, src: string): string | undefined => item.buy?.[src] ?? isbnLink(src) ?? undefined;
+
+/** A books piece: two or more of its photos (after the first, the picture above) are books' covers. */
+const isShelf = (item: Item) => (item.photos ?? []).slice(1).filter((src) => item.shelf?.[src] || buyOf(item, src)).length >= 2;
+
+/**
+ * A books piece's covers as a shelf (Marcos, 12 Dec, with Editor's Picks as
+ * the model: "Can we have the book covers be smaller? Like this"; a cover
+ * the width of the page was a page of its own). A book the run named
+ * (`shelf`, s2/magz.mjs, bookShelf) is a line: its cover small, its title
+ * and author beside it, the line Amazon's page for it; the covers it could
+ * not name stand three to a row under them, each its own link; a photo that
+ * is no book's goes under those, whole, as in any gallery. Nothing says
+ * Amazon: the cover is the link (Marcos, 11 Dec: "it is embedded in the book
+ * cover image").
+ */
+function Shelf({ item, from, opacity }: { item: Item; from: number; opacity: MotionValue<number> }) {
+  const rest = (item.photos ?? []).slice(1);
+  const named = rest.filter((src) => item.shelf?.[src]);
+  const covers = rest.filter((src) => !item.shelf?.[src] && buyOf(item, src));
+  const other = rest.filter((src) => !item.shelf?.[src] && !buyOf(item, src));
+  const count = named.length + covers.length;
+  return (
+    <motion.div style={{ opacity }}>
+      <Cascade i={from} className="mono mt-8 flex justify-between px-5 pb-3 text-ink-soft">
+        <span>{pad2(count)} books</span>
+        <span>{item.source}</span>
+      </Cascade>
+      {named.length ? (
+        <ul className="border-y border-rule">
+          {named.map((src, i) => {
+            const book = item.shelf![src];
+            const buy = buyOf(item, src);
+            const line = (
+              <>
+                <ShelfCover src={src} alt={`${book.title}${book.author ? `, by ${book.author}` : ""}`} eager={i < 4} className="w-[64px] shrink-0" />
+                <span className="min-w-0 flex-1 pt-0.5">
+                  <span className="u-card block text-[22px] font-medium leading-[1.08] tracking-[-0.02em] text-ink">{book.title}</span>
+                  {book.author ? <span className="mono mt-2 block text-ink-soft">{book.author}</span> : null}
+                </span>
+              </>
+            );
+            return (
+              <Cascade key={src} i={from + 1 + Math.min(i, 4)} className={i ? "border-t border-rule-soft" : ""}>
+                {buy ? (
+                  <motion.a
+                    href={buy}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${book.title}, on Amazon`}
+                    whileTap={{ scale: 0.98 }}
+                    transition={springs.popping}
+                    className="flex items-start gap-4 px-5 py-4"
+                    style={{ WebkitTapHighlightColor: "transparent" }}
+                  >
+                    {line}
+                  </motion.a>
+                ) : (
+                  <div className="flex items-start gap-4 px-5 py-4">{line}</div>
+                )}
+              </Cascade>
+            );
+          })}
+        </ul>
+      ) : null}
+      {covers.length ? (
+        <div className={`grid grid-cols-3 gap-x-4 gap-y-5 px-5 py-5 ${named.length ? "" : "border-y border-rule"}`}>
+          {covers.map((src, i) => (
+            <Cascade key={src} i={from + 1 + Math.min(named.length + i, 5)}>
+              <motion.a
+                href={buyOf(item, src)}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${item.title}, book ${named.length + i + 1}, on Amazon`}
+                whileTap={{ scale: 0.96 }}
+                transition={springs.popping}
+                className="block"
+                style={{ WebkitTapHighlightColor: "transparent" }}
+              >
+                <ShelfCover src={src} alt={`${item.title}, book ${named.length + i + 1}`} eager={i < 6} className="w-full" />
+              </motion.a>
+            </Cascade>
+          ))}
+        </div>
+      ) : null}
+      {other.length ? (
+        <div className="flex flex-col gap-[3px] border-b border-rule">
+          {other.map((src, i) => (
+            <Cascade key={src} i={from + 6}>
+              <GalleryPhoto src={src} alt={`${item.title}, photo ${count + i + 2}`} eager={false} />
+            </Cascade>
+          ))}
+        </div>
+      ) : null}
+      <div className="px-5">
+        <Cascade i={from + 6}>
+          <SourceLink item={item} />
+        </Cascade>
+      </div>
+    </motion.div>
+  );
+}
+
+/** A book's cover on the shelf: a book's shape (2:3), whole, on the page's ground; one that fails leaves the shelf. */
+function ShelfCover({ src, alt, eager, className }: { src: string; alt: string; eager: boolean; className: string }) {
+  const { src: picSrc, onError: picError, ref: picRef } = usePicture(src);
+  if (!picSrc) return null;
+  return (
+    <span className={`${className} block aspect-[2/3] overflow-hidden bg-scrim`}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img ref={picRef} src={picSrc} alt={alt} loading={eager ? "eager" : "lazy"} decoding="async" onError={picError} className="u-keep block h-full w-full object-cover" />
+    </span>
   );
 }
 

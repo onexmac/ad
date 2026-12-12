@@ -91,6 +91,8 @@ export const StoredNext = z.object({
   /** On an entry the reader follows (Edition.watching): the entry's id, and the day its date was last looked up (s2/dates.mjs, dateWatched). */
   item: z.string().optional(),
   checked: z.string().optional(),
+  /** Its window read by rule from the entry's own words (lib/updatr/window.mjs), not by a query. */
+  rule: z.boolean().optional(),
 });
 
 /**
@@ -158,6 +160,8 @@ export const Stored = z.object({
   photos: z.array(z.string()).optional(),
   /** A books piece's covers, each to the book's page on Amazon, by the photo's address (s2/magz.mjs, bookLinks). */
   buy: z.record(z.string(), z.string()).optional(),
+  /** The book on each of a books piece's covers, by the photo's address (s2/magz.mjs, bookShelf): its title and author. */
+  shelf: z.record(z.string(), z.object({ title: z.string(), author: z.string().optional() })).optional(),
   /**
    * Where its picture is held when a box crops it (scripts/updatr/faces.mjs):
    * 0 to 1 of the picture's width and height, its faces' (Marcos, 10 Dec:

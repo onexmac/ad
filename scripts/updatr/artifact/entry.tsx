@@ -8,19 +8,24 @@ import { GridScreen } from "@/components/updatr/GridScreen";
 import { IndexScreen } from "@/components/updatr/IndexScreen";
 import imageMap from "updatr-images";
 import { UpdatrLoading } from "@/components/loading/apps";
+import { isbnLink } from "@/lib/updatr/isbn.mjs";
 
 // The app's version and its list of changes, carried in the page by the build (a lab has neither).
 declare const __UPDATR_VERSION__: string;
 
 const map = imageMap as Record<string, string>;
-const swap = <T extends { image?: string; video?: { thumb?: string }; photos?: string[]; buy?: Record<string, string> }>(i: T): T => {
+type Swapped = { image?: string; video?: { thumb?: string }; photos?: string[]; buy?: Record<string, string>; shelf?: Record<string, { title: string; author?: string }> };
+const swap = <T extends Swapped>(i: T): T => {
   const image = i.image && map[i.image] ? map[i.image] : i.image;
   const thumb = i.video?.thumb && map[i.video.thumb] ? map[i.video.thumb] : i.video?.thumb;
   // A photoshoot's photos: the ones the build could fetch.
   const photos = i.photos?.map((p) => map[p]).filter(Boolean);
-  // A book's Amazon page follows its cover to where the build put it.
-  const buy = i.buy ? Object.fromEntries(Object.entries(i.buy).map(([p, url]) => [map[p] ?? p, url])) : undefined;
-  return { ...i, ...(image ? { image } : {}), ...(i.video ? { video: { ...i.video, thumb } } : {}), ...(i.photos ? { photos } : {}), ...(buy ? { buy } : {}) };
+  // A book's Amazon page and its title follow its cover to where the build put it; a cover the run gave no link keeps
+  // the one its file's ISBN gives (lib/updatr/isbn.mjs), read here, while its address still has the ISBN in it.
+  const buyAt = Object.fromEntries((i.photos ?? []).map((p) => [p, i.buy?.[p] ?? isbnLink(p)]).filter(([, url]) => url));
+  const buy = Object.keys(buyAt).length ? Object.fromEntries(Object.entries(buyAt).map(([p, url]) => [map[p] ?? p, url])) : undefined;
+  const shelf = i.shelf ? Object.fromEntries(Object.entries(i.shelf).map(([p, book]) => [map[p] ?? p, book])) : undefined;
+  return { ...i, ...(image ? { image } : {}), ...(i.video ? { video: { ...i.video, thumb } } : {}), ...(i.photos ? { photos } : {}), ...(buy ? { buy } : {}), ...(shelf ? { shelf } : {}) };
 };
 // Built with --latest (build.mjs), the newest edition only.
 declare const __UPDATR_LATEST__: boolean;

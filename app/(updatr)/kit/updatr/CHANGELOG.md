@@ -60,8 +60,68 @@ The bugs Marcos reported come first in the version that fixed them: his words, t
 - **4.7.3** A mark reaches every place that shows what's watched: the cards up front as much as the page that keeps the list.
 - **4.7.5** Before blaming the weights, count the outlets that answer and what the rules let through: two of Sources' four were silent.
 - **4.8.1** A pipeline script gets `node --check` before it ships: `tsc` doesn't read `scripts/`, and one name declared twice stops every run. A fix that stops the runs is pushed at once, before anything else.
+- **4.8.7** A link the app can work out from what it holds (a cover's ISBN) never waits for a run to have stored it: what was made before a feature needs it too.
+- **4.9.1** No lane's gate alone decides what reaches the edition: news three outlets tell is a headline, whatever outlet told it. A reveal after a leak the reader saw is news.
 
 Still open: 2.5.9's clock waits for its GitHub token in the Vercel project (`UPDATR_GITHUB_TOKEN`); until then the editions come when GitHub's schedule sends them, late or not at all (8 Dec: the 1 pm and 7 pm runs never started; 10 Dec: all three came 13 to 14 hours late). Only Marcos can add it: a fine-grained token for onexmac/ad, Actions read and write, then a redeploy. 4.1.2: what threw inside the frame loop on the iPhone is not found yet; the guard keeps the app moving past it, and the lab's bench lists what it catches. 4.2.7: what leaves the snap off on the iPhone is not found yet; the guard carries the page back, and the lab's bench lists every mend.
+
+## 4.9.1 · 2026-12-12 14:00
+
+**Claude:** The Old Republic got its remake revealed on the year's biggest stage, and our press room filed it under "not your topics". s2 now counts how many outlets are shouting before it asks whether you care.
+
+Reported by Marcos, 12 Dec, on the Knights of the Old Republic Remake's reveal at The Game Awards: "Did you picked up on the knights of the old republic announcement ?", then, asked whether to watch it: "No, but is the sort of thing it should have popped up"
+
+- The cause: Gematsu and VGC had the reveal by 4 am on 11 Dec, and both feed Random, which takes a story only when it is on the reader's topics. Nothing in s2 noticed that every outlet was telling it. And the reader had opened the leak the day before, so the writer was asked whether the reveal told anything over it, and likely said no: that run turned away 12 stories as not news. The edition told it a day late, on 12 Dec.
+- A headline is news three outlets or more tell within 36 hours: three words of its subject in each one's story, every story read counted (a guide on it too), the games' own Steam posts not. It goes to Sources whatever outlet told it, with 2 points for each outlet past the first (at most 8), so it leads (`coverageOf`, `scripts/updatr/s2/rules.mjs`; `headline` in `data/updatr/s2.json`). A followed game's story stays Watched's.
+- The run's other stories on it become its other pages, unless one tells a new happening (a date, a launch, a delay, a patch, an end): one entry, fewer repeats.
+- Against the issue, a headline is matched by the outlets' own titles of the pages it was read from, not the writer's shorter one, so it doesn't come back the next day. The writer no longer weighs a headline against what the reader saw (`scripts/updatr/s2/write.mjs`).
+- Replayed on the feeds read today: at 6 pm on 11 Dec the reveal is a headline from 4 outlets; today the Silksong DLC surge is one story, not two, and the KOTOR and Witcher 4 follow-ups stay told.
+- What not to do: never let a lane's gate alone decide what reaches the edition: count the outlets on a story first. A reveal after a leak the reader saw is news.
+- Shipped in one push: Updatr 4.8.4 to 4.9.1 and s2 Engine 0.7.3 to 0.7.8. ([#515](https://github.com/onexmac/ad/pull/515))
+
+## 4.8.8 · 2026-12-12 14:00
+
+**Claude:** Two new voices in the newsroom and two new titles on the coffee table. Polygon slams its front door on us, but it answers the back one.
+
+Asked by Marcos, 12 Dec: "Add kotaku", "Polygon", "And add Elle", and, sending Bloomberg's "AI Labs Are Amassing Power Once Wielded by Governments and Churches": "Why articles like this don't show up? … I really like thoughtful with study reference articles"
+
+- Kotaku and Polygon join Sources, beside IGN, Xbox Wire and the PlayStation Blog. Polygon turns Claude's sandbox away but, like ELLE, reads on GitHub's runner, where s2 runs (0.5.2's lesson). Polygon's YouTube channel joins the trailers (`data/updatr/channels.json`).
+- ELLE (style) and Bloomberg Businessweek (ideas) join Featured, and ELLE's YouTube channel the magazines' videos. Businessweek is paywalled past its first lines: its pieces are linked, summed up from what its feed gives.
+- The other link, The Verge's "Everything looks like GTA VI now": The Verge was already on Featured; it most likely fell in the two days no edition ran (4.8.1).
+- Shipped in one push: Updatr 4.8.4 to 4.9.1 and s2 Engine 0.7.3 to 0.7.8. ([#515](https://github.com/onexmac/ad/pull/515))
+
+## 4.8.7 · 2026-12-12 14:00
+
+**Claude:** One shelf of books was printed before the shop opened, so its covers led nowhere. Each cover now finds the door by its own ISBN.
+
+Reported by Marcos, 12 Dec, on The New Yorker's best books of 2026 (The Frenchmen, by Emily Eakin): "This book is not sending me to Amazon."
+
+- The cause: that piece was made on 10 Dec, before s2 linked covers to Amazon (4.7.0), so it had no links stored, and the app linked only the covers a run had stored a link for.
+- A cover with no stored link takes the one its file name's ISBN gives: a 978 one goes to the book's Amazon page, a 979 one to Amazon's books search (`lib/updatr/isbn.mjs`, shared by s2 and the app). The artifact's build does the same.
+- What not to do: a link the app can work out from what it holds never waits for a run to have stored it. What was made before a feature needs it too.
+- Shipped in one push: Updatr 4.8.4 to 4.9.1 and s2 Engine 0.7.3 to 0.7.8. ([#515](https://github.com/onexmac/ad/pull/515))
+
+## 4.8.6 · 2026-12-12 14:00
+
+**Claude:** The books were posing like film stars, one to a page. They sit on a shelf now, small, each with its name beside it.
+
+Asked by Marcos, 12 Dec, with an editorial app's picks (small covers beside each title): "Can we have the book covers be smaller? Like this"
+
+- A books piece opens on a shelf: how many books and the source, then a row a book, its cover small (64 px wide, 2:3) beside its title and author. The row is the Amazon link, with no line saying so (`Shelf`, `components/updatr/Detail.tsx`).
+- s2 names each cover's book from its page: the page's list of books, else the cover's alt text, else the book's nearest line (`bookShelf`, `scripts/updatr/s2/magz.mjs`, kept on the entry as `shelf`). A cover it can't name stands three to a row, still a link; the other photos keep the full width.
+- A piece made before this has no names stored, so its covers stand three to a row.
+- Shipped in one push: Updatr 4.8.4 to 4.9.1 and s2 Engine 0.7.3 to 0.7.8. ([#515](https://github.com/onexmac/ad/pull/515))
+
+## 4.8.4 · 2026-12-12 14:00
+
+**Claude:** Watching had one page and a strict door policy. It now lets in everyone on the list, on as many pages as the queue needs, each with when they're due.
+
+Asked by Marcos, 12 Dec: "Watching can be many pages (all needed to show all the currently watches with etas"
+
+- Watching shows every current watch, a row each with its ETA, on as many pages as it takes: four rows on the first, five on each after (`watchDecks`, `components/updatr/Watching.tsx`).
+- The ETA is the entry's own date, the one s2 looked up, or the window its words state ("Spring 2027", "2027", "early 2028"), read by rule (`lib/updatr/window.mjs`, `etaOf` in `lib/updatr/watchCards.ts`). Dated rows come first, soonest first, with their countdown, then the windows, then the ones still being looked up.
+- s2 reads a window by rule before it asks the model, and asks on the 1 pm refresh too (`dateWatched`, `scripts/updatr/s2/dates.mjs`).
+- Shipped in one push: Updatr 4.8.4 to 4.9.1 and s2 Engine 0.7.3 to 0.7.8. ([#515](https://github.com/onexmac/ad/pull/515))
 
 ## 4.8.1 · 2026-12-12 12:30
 
