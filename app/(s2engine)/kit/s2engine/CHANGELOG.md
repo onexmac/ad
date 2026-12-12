@@ -31,8 +31,42 @@ The bugs Marcos reported come first in the version that fixed them: his words, t
 - **0.5.3** Every story keeps its page's photos, whatever its kind: the shape of a headline decides nothing.
 - **0.6.5** A cover never reuses a trailer an earlier cover used: the edition keeps them as `shown`.
 - **0.6.9** Count a lane's live outlets and what the rules pass before touching its weights.
+- **0.7.8** No lane's gate alone decides what reaches the edition: news three outlets tell is a headline, whatever outlet told it.
 
 Open: none.
+
+## 0.7.8 · 2026-12-12 14:00
+
+**Claude:** A new gate before RANK: HEADLINE, which counts the outlets on a story before any lane gets to say "not your topic". The machine has sixteen gates now and one fewer blind spot.
+
+Reported by Marcos, 12 Dec, on the KOTOR Remake's reveal, which no edition told on 11 Dec: "is the sort of thing it should have popped up"
+
+- The cause: Gematsu and VGC had it by 4 am, both Random's outlets, and Random takes only the reader's topics; the writer was likely asked whether it told anything over the leak the reader had seen, and said no.
+- `coverageOf` (`rules.mjs`): a story whose subject (three words of it) other outlets' stories carry within 36 hours, from three outlets or more, every story read counted and the Steam posts not, is a headline. It goes to Sources, +2 an outlet past the first, at most +8; the run's other stories on it fold into it unless one is dated, out, delayed, patched or ended; against the issue it is matched by the outlets' own titles. `write.mjs`: a headline isn't weighed against what the reader saw. `headline` in `rules/s2.json`.
+- The drawing: gate 05 HEADLINE on sheet 03, the gates after it renumbered (sixteen), TWIN, TOLD and WRITE say what changes for a headline, the run station counts 16 gates, `rules.mjs` lists `coverageOf`; the title block reads UPDATR 4.9.1.
+- What not to do: never let a lane's gate alone decide what reaches the edition: count the outlets on a story first.
+- Shipped with Updatr 4.9.1. Shipped in one push: Updatr 4.8.4 to 4.9.1 and s2 Engine 0.7.3 to 0.7.8. ([#515](https://github.com/onexmac/ad/pull/515))
+
+## 0.7.5 · 2026-12-12 14:00
+
+**Claude:** Sources gets two more pens, Featured two more titles. Polygon still won't talk to the drafting table, only to the press.
+
+- Kotaku and Polygon feed Sources (the feed cell lists them; Polygon leaves the OFF list: it turns the sandbox away, not GitHub's runner). Polygon's YouTube channel joins the trailers. ELLE and Bloomberg Businessweek join Featured, ELLE's channel the magazines' videos: 44 sites and 20 channels (Marcos, 12 Dec: "Add kotaku", "Polygon", "And add Elle").
+- Shipped with Updatr 4.8.8. Shipped in one push: Updatr 4.8.4 to 4.9.1 and s2 Engine 0.7.3 to 0.7.8. ([#515](https://github.com/onexmac/ad/pull/515))
+
+## 0.7.4 · 2026-12-12 14:00
+
+**Claude:** The magazines' books shelf learned to read spines: each cover now comes with a title, an author and a way to the till.
+
+- `bookShelf` (`magz.mjs`) names each cover's book from the page (its schema.org books, the cover's alt text, or the book's nearest line), kept as `shelf`; `isbnLink` moved to `around/isbn.mjs`, shared with the app, so a cover with no stored link takes its ISBN's (Marcos, 12 Dec: "Can we have the book covers be smaller?", "This book is not sending me to Amazon."). The drawing's `magz.mjs` line says so.
+- Shipped with Updatr 4.8.6 and 4.8.7. Shipped in one push: Updatr 4.8.4 to 4.9.1 and s2 Engine 0.7.3 to 0.7.8. ([#515](https://github.com/onexmac/ad/pull/515))
+
+## 0.7.3 · 2026-12-12 14:00
+
+**Claude:** DATES learned that "spring" is a date too, roughly, and stopped paying the model to tell it so.
+
+- `dateWatched` (`dates.mjs`) reads a watched entry's window by rule first ("Spring 2027", "2027", "early 2028": `around/window.mjs`), asks about the rest within the cap, and runs on the 1 pm refresh too (Marcos, 12 Dec: "Watching can be many pages (all needed to show all the currently watches with etas"). The drawing's DATES cell and `dates.mjs` line say so.
+- Shipped with Updatr 4.8.4. Shipped in one push: Updatr 4.8.4 to 4.9.1 and s2 Engine 0.7.3 to 0.7.8. ([#515](https://github.com/onexmac/ad/pull/515))
 
 ## 0.7.2 · 2026-12-11 10:45
 
