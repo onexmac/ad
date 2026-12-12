@@ -62,8 +62,20 @@ The bugs Marcos reported come first in the version that fixed them: his words, t
 - **4.8.1** A pipeline script gets `node --check` before it ships: `tsc` doesn't read `scripts/`, and one name declared twice stops every run. A fix that stops the runs is pushed at once, before anything else.
 - **4.8.7** A link the app can work out from what it holds (a cover's ISBN) never waits for a run to have stored it: what was made before a feature needs it too.
 - **4.9.1** No lane's gate alone decides what reaches the edition: news three outlets tell is a headline, whatever outlet told it. A reveal after a leak the reader saw is news.
+- **4.9.3** One picture is one photo, whatever size its address asks for: a page names each picture at many sizes, and every image service has its own way of saying so. Count a gallery after the sizes are folded, never before.
 
 Still open: 2.5.9's clock waits for its GitHub token in the Vercel project (`UPDATR_GITHUB_TOKEN`); until then the editions come when GitHub's schedule sends them, late or not at all (8 Dec: the 1 pm and 7 pm runs never started; 10 Dec: all three came 13 to 14 hours late). Only Marcos can add it: a fine-grained token for onexmac/ad, Actions read and write, then a redeploy. 4.1.2: what threw inside the frame loop on the iPhone is not found yet; the guard keeps the app moving past it, and the lab's bench lists what it catches. 4.2.7: what leaves the snap off on the iPhone is not found yet; the guard carries the page back, and the lab's bench lists every mend.
+
+## 4.9.3 · 2026-12-12 16:02
+
+**Claude:** Racers Paradise showed you the same two pictures twelve times, because the press room filed every size of a photo as a new photo. It reads the sizes now: eight different shots of Okinawa instead.
+
+- **Bug fix.** Marcos, 12 Dec, on Forza Horizon 6's Racers Paradise, its pictures stacked one under the other: "Some posts are repeating images a lot"
+  - Cause: Xbox Wire and VGC are WordPress sites that keep their pictures outside WordPress's usual uploads folder, and a page names each picture at every size it has (768, 960, 1024, 1536, 1600 and more wide). s2 tells sizes of one picture apart from different pictures by the address (`photoOf`, `scripts/updatr/s2/shoots.mjs`), and it knew WordPress's sizes only inside `/wp-content/uploads/`, so each size counted as a photo of its own. VGC also names one picture with and without `www.`. Racers Paradise had two pictures at six sizes each: twelve, the gallery's cap, so the six other photos of its page never got in.
+  - Don't: never count a gallery's photos before their sizes are folded into one; a size in a picture's name (`-1024x576`) is the same picture, wherever the site keeps it.
+- `photoOf` reads a `-WxH` size at the end of any picture's name as that picture at that size, keeps the largest the page names (never the original blind: a press kit's original can be huge), and drops sizes under 300 px as thumbnails. A picture's host counts the same with or without `www.`.
+- This week's 13 stories it hit were read again from their pages: Racers Paradise has 8 photos (was 2 pictures, 12 times), Sil Myrrha and Spyro 7, ARK, Super Animal Royale and Asphalt's TMNT 5, Gallipoli 4, three more 2; KOTOR, Injustice 3 and Astro Bot have their one picture (their extra 5 or 6 were all sizes of it).
+- s2 Engine 0.7.9 shows the change. Shipped in one push with it.
 
 ## 4.9.1 · 2026-12-12 14:00
 
