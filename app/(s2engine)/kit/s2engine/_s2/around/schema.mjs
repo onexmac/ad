@@ -91,6 +91,8 @@ export const StoredNext = z.object({
   /** On an entry the reader follows (Edition.watching): the entry's id, and the day its date was last looked up (s2/dates.mjs, dateWatched). */
   item: z.string().optional(),
   checked: z.string().optional(),
+  /** Its window read by rule from the entry's own words (lib/updatr/window.mjs), not by a query. */
+  rule: z.boolean().optional(),
 });
 
 /**
