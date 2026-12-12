@@ -73,7 +73,7 @@ Reported by Marcos, 12 Dec: "Or today edition didn't run or s2 is displaying a t
 - The cause: 4.6.8 kept the trailers earlier covers were cut from in a `const shown`, in the same function as the stories' own `shown` (the trailers a story already carries). JavaScript refuses a file that declares one name twice, so the whole edition script failed to load. Claude found it on 11 Dec while working on Watching, but the fix wasn't pushed before the session restarted.
 - Now they are two names: the stories' `shown`, and `cutFrom`, the covers' trailers (`scripts/updatr/edition.mjs`). What each does is unchanged. Today's edition was run again by hand as soon as this was merged.
 - What not to do: never ship a pipeline script on the type check alone. `tsc` doesn't read `scripts/`, so run `node --check` on every changed `.mjs` before a push. And push a fix that stops the runs right away, before any other work.
-- Shipped in its own push. (PRLINK)
+- Shipped in its own push. ([#513](https://github.com/onexmac/ad/pull/513))
 
 ## 4.8.0 · 2026-12-11 10:45
 
