@@ -59,8 +59,21 @@ The bugs Marcos reported come first in the version that fixed them: his words, t
 - **4.6.8** A cover's footage is checked against what the covers before it used: never cut a day's clip from a trailer an earlier cover used.
 - **4.7.3** A mark reaches every place that shows what's watched: the cards up front as much as the page that keeps the list.
 - **4.7.5** Before blaming the weights, count the outlets that answer and what the rules let through: two of Sources' four were silent.
+- **4.8.1** A pipeline script gets `node --check` before it ships: `tsc` doesn't read `scripts/`, and one name declared twice stops every run. A fix that stops the runs is pushed at once, before anything else.
 
 Still open: 2.5.9's clock waits for its GitHub token in the Vercel project (`UPDATR_GITHUB_TOKEN`); until then the editions come when GitHub's schedule sends them, late or not at all (8 Dec: the 1 pm and 7 pm runs never started; 10 Dec: all three came 13 to 14 hours late). Only Marcos can add it: a fine-grained token for onexmac/ad, Actions read and write, then a redeploy. 4.1.2: what threw inside the frame loop on the iPhone is not found yet; the guard keeps the app moving past it, and the lab's bench lists what it catches. 4.2.7: what leaves the snap off on the iPhone is not found yet; the guard carries the page back, and the lab's bench lists every mend.
+
+## 4.8.1 · 2026-12-12 12:30
+
+**Claude:** 4.8.0 went out with two things called `shown` in one room, and the parser won't open a file like that. Three runs knocked and left. The newcomer has its own name now, and the presses are running again.
+
+Reported by Marcos, 12 Dec: "Or today edition didn't run or s2 is displaying a ton of dupes"
+
+- It was the first: no edition ran after 4.8.0 went live. The 10 pm run on 11 Dec and the 3 am and 8:41 am runs on 12 Dec all stopped at the first line, so the app kept showing 11 Dec's morning edition. That's the repeat: the same edition, not s2 picking dupes.
+- The cause: 4.6.8 kept the trailers earlier covers were cut from in a `const shown`, in the same function as the stories' own `shown` (the trailers a story already carries). JavaScript refuses a file that declares one name twice, so the whole edition script failed to load. Claude found it on 11 Dec while working on Watching, but the fix wasn't pushed before the session restarted.
+- Now they are two names: the stories' `shown`, and `cutFrom`, the covers' trailers (`scripts/updatr/edition.mjs`). What each does is unchanged. Today's edition was run again by hand as soon as this was merged.
+- What not to do: never ship a pipeline script on the type check alone. `tsc` doesn't read `scripts/`, so run `node --check` on every changed `.mjs` before a push. And push a fix that stops the runs right away, before any other work.
+- Shipped in its own push. ([#513](https://github.com/onexmac/ad/pull/513))
 
 ## 4.8.0 · 2026-12-11 10:45
 
