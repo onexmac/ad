@@ -28,7 +28,8 @@
     { "id": "gematsu", "name": "Gematsu", "url": "https://www.gematsu.com/feed", "part": "random" },
     { "id": "gamespot", "name": "GameSpot", "url": "https://www.gamespot.com/feeds/mashup/", "part": "random" },
     { "id": "verge", "name": "The Verge", "url": "https://www.theverge.com/rss/games/index.xml", "part": "random", "off": "turns automated readers away (403, Dec 2026)" },
-    { "id": "polygon", "name": "Polygon", "url": "https://www.polygon.com/rss/index.xml", "part": "random", "off": "turns automated readers away (403, Dec 2026)" }
+    { "id": "polygon", "name": "Polygon", "url": "https://www.polygon.com/rss/index.xml", "part": "sources", "about": "Back on (Marcos, 12 Dec: \"Polygon\"): it turned this container away (403), but ELLE does the same here and reads on GitHub's runner; its YouTube channel comes in with the trailers either way (channels.json)." },
+    { "id": "kotaku", "name": "Kotaku", "url": "https://kotaku.com/rss", "part": "sources", "about": "Marcos, 12 Dec: \"Add kotaku\"." }
   ],
   "games": {
     "about": "The followed games: their official Steam announcements, and any feed's story whose title names them (regular expressions, case as written). A story that names one is Watched's, whatever feed it came from.",
@@ -168,6 +169,7 @@
       { "id": "psychologies", "name": "Psychologies", "url": "https://www.psychologies.co.uk/feed/", "beat": "mind" },
       { "id": "cultured", "name": "Cultured", "url": "https://www.culturedmag.com/feed", "beat": "art" },
       { "id": "atlantic", "name": "The Atlantic", "url": "https://www.theatlantic.com/feed/all/", "beat": "ideas" },
+      { "id": "businessweek", "name": "Bloomberg Businessweek", "url": "https://feeds.bloomberg.com/businessweek/news.rss", "beat": "ideas", "about": "Marcos, 12 Dec, of its \"AI Labs Are Amassing Power Once Wielded by Governments and Churches\": \"I really like thoughtful with study reference articles\". Its pages are paid: the piece is written from what its feed and page give." },
       { "id": "edge", "name": "Edge", "off": "no feed of its own: GamesRadar hosts it, and its section lists articles only in the browser (Dec 2026)" },
       { "id": "gq", "name": "GQ", "url": "https://www.gq.com/feed/rss", "beat": "style" },
       { "id": "vogue", "name": "Vogue", "url": "https://www.vogue.com/feed/rss", "beat": "style" },
@@ -202,6 +204,7 @@
       { "id": "pagesix", "name": "Page Six", "url": "https://pagesix.com/feed/", "beat": "culture" },
       { "id": "vanityfair", "name": "Vanity Fair", "url": "https://www.vanityfair.com/feed/rss", "beat": "culture" },
       { "id": "bazaar", "name": "Harper's BAZAAR", "url": "https://www.harpersbazaar.com/rss/all.xml/", "beat": "style" },
+      { "id": "elle", "name": "ELLE", "url": "https://www.elle.com/rss/all.xml/", "beat": "style" },
       { "id": "esquire", "name": "Esquire", "url": "https://www.esquire.com/rss/all.xml/", "off": "kept to her photoshoots (Marcos, 9 Dec: 'esquire but (just female photoshoots)'): its channel gives those; its site's pieces are not" },
       { "id": "syrn", "name": "SYRN", "url": "https://syrn.com/", "off": "a shop (Shopify) with no feed, journal or lookbook, and it refuses automated readers (403, Dec 2026)" },
       { "id": "anthropic", "name": "Anthropic", "off": "no feed of its own (Dec 2026)" },
@@ -241,6 +244,7 @@
       { "id": "UCNWsXxEbKkKXOYzw-SwaXoA", "slug": "pagesix", "name": "Page Six", "beat": "culture" },
       { "id": "UCIsbLox_y9dCIMLd8tdC6qg", "slug": "vanityfair", "name": "Vanity Fair", "beat": "culture" },
       { "id": "UCzsF1ghKHeif7AmTNlRYAzQ", "slug": "bazaar", "name": "Harper's BAZAAR", "beat": "style" },
+      { "id": "UCV8Do0nwSrYP7lwPBS4LWpw", "slug": "elle", "name": "ELLE", "beat": "style" },
       { "id": "UCgRQHK8Ttr1j9xCEpCAlgbQ", "slug": "variety", "name": "Variety", "beat": "culture" },
       { "id": "UCLPVHOw25Eu8CCKTxL5TgCA", "slug": "esquire", "name": "Esquire", "beat": "style", "only": "her shoots" },
       { "id": "UC9ISPZsMaBi5mutsgX6LC1g", "slug": "id", "name": "i-D", "beat": "style" },

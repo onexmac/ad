@@ -47,6 +47,9 @@ import { blurb, cleanTitle, parseFeed as parseChannel, shortTitle } from "../cha
 import { checkVideo } from "../video.mjs";
 import { canonical, clip, decode, keyOf, parseFeed, plain, steamPostPhotos, textIn } from "./feeds.mjs";
 import { photoOf } from "./shoots.mjs";
+import { isbnLink } from "../../../lib/updatr/isbn.mjs";
+
+export { isbnLink };
 
 const HOUR = 3600000;
 const CR = 6 * HOUR;
@@ -280,7 +283,21 @@ export function galleryOf(a, html, rules = {}) {
  * collage) has none; null when none has.
  */
 export function bookLinks(html, base, photos = []) {
+  return bookShelf(html, base, photos).buy;
+}
+
+/**
+ * A books piece's shelf (Marcos, 12 Dec, Editor's Picks as the model: "Can
+ * we have the book covers be smaller? Like this"): each cover's link
+ * (`buy`, bookLinks above) and the book on it (`shelf`): its title and
+ * author, from the page's own list of books (its JSON-LD, The New Yorker's)
+ * by the cover's file, else from its book's line or its alt text, the same
+ * line its link was found by. Either null when no cover has one.
+ */
+export function bookShelf(html, base, photos = []) {
   const body = articleOf(html);
+  const listed = booksListed(html);
+  const names = {};
   const want = new Map();
   for (const u of photos) {
     const id = photoOf(u)?.id;
@@ -319,6 +336,8 @@ export function bookLinks(html, base, photos = []) {
     // What the cover says of itself: the ISBN its file is named by (The New Yorker's), else its words, "The book cover of “Title” by Author".
     const isbn = isbnLink(c.u);
     const alt = bookLine(decode(c.tag.match(/\balt="([^"]*)"/i)?.[1] ?? "").replace(COVER_OF, ""));
+    const named = listed.get(photoOf(c.u)?.id) ?? listed.get(isbnOf(c.u));
+    if (named) names[c.u] = named;
     // Its book's line: the nearest one that is nearer to it than to any other photo (a collage has none).
     const line = nearest(
       lines.filter((l) => nearest(covers, l.pos) === c),
@@ -330,43 +349,67 @@ export function bookLinks(html, base, photos = []) {
       const next = lines.length ? null : shops.find((s) => s.pos > c.pos && s.pos < after);
       const said = next?.url ?? isbn ?? (alt ? search(alt) : null);
       if (said) out[c.u] = said;
+      if (!names[c.u] && alt && said) names[c.u] = { title: alt.title, author: alt.author };
       return;
     }
     // Its book's link: one that names the title, else the nearest one that is nearer to this line than to any other.
     const same = lines.filter((l) => l.title.toLowerCase() === line.title.toLowerCase());
     const gap = (s) => Math.min(...same.map((l) => Math.abs(s.pos - l.pos)));
-    const named = shops.filter((s) => line.words.some((w) => s.words.includes(w)) && gap(s) < 12000);
+    const said = shops.filter((s) => line.words.some((w) => s.words.includes(w)) && gap(s) < 12000);
     const theirs = shops.filter((s) => same.includes(nearest(lines, s.pos)));
-    const shop = [...(named.length ? named : theirs)].sort((a, b) => gap(a) - gap(b))[0];
+    const shop = [...(said.length ? said : theirs)].sort((a, b) => gap(a) - gap(b))[0];
     out[c.u] = shop?.url ?? isbn ?? search(line);
+    if (!names[c.u]) names[c.u] = { title: line.title, author: line.author };
   });
-  return Object.keys(out).length ? out : null;
+  return { buy: Object.keys(out).length ? out : null, shelf: Object.keys(names).length ? names : null };
+}
+
+/** The ISBN-13 a cover's file is named by, or undefined. */
+const isbnOf = (url) => {
+  try {
+    return new URL(url).pathname.split("/").pop()?.match(/(?<!\d)(97[89]\d{10})(?!\d)/)?.[1];
+  } catch {
+    return undefined;
+  }
+};
+
+/**
+ * The books a page lists in its own data (JSON-LD, schema.org's Book: The
+ * New Yorker's best books, each with its name, its author and its cover),
+ * by the cover's photo id and by the ISBN its file is named by.
+ */
+export function booksListed(html) {
+  const out = new Map();
+  for (const m of html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)) {
+    let data;
+    try {
+      data = JSON.parse(m[1]);
+    } catch {
+      continue;
+    }
+    const walk = (o) => {
+      if (Array.isArray(o)) return o.forEach(walk);
+      if (!o || typeof o !== "object") return;
+      const kind = [o["@type"]].flat();
+      const image = [o.image].flat()[0];
+      const url = typeof image === "string" ? image : image?.url;
+      if (kind.includes("Book") && typeof o.name === "string" && url) {
+        const author = [o.author].flat().map((a) => (typeof a === "string" ? a : a?.name)).filter(Boolean).join(", ");
+        const book = { title: decode(o.name).trim(), ...(author ? { author: decode(author).trim() } : {}) };
+        const id = photoOf(url)?.id;
+        if (id && !out.has(id)) out.set(id, book);
+        const isbn = isbnOf(url);
+        if (isbn && !out.has(isbn)) out.set(isbn, book);
+      }
+      Object.values(o).forEach(walk);
+    };
+    walk(data);
+  }
+  return out;
 }
 
 /** "The book cover of", "Cover for" and the like, ahead of a book's line in a cover's alt text. */
 const COVER_OF = /^\s*(?:an?\s+|the\s+)?(?:book\s+|front\s+)?(?:cover|jacket)(?:\s+art)?\s+(?:of|for)\s+/i;
-
-/**
- * Amazon's page for a book whose cover's file is named by its ISBN-13: a
- * 978 one is also an ISBN-10, which is the print book's Amazon number; a 979
- * one has none, so Amazon's books are searched for it. Null without one.
- */
-export function isbnLink(url) {
-  let name = "";
-  try {
-    name = new URL(url).pathname.split("/").pop() ?? "";
-  } catch {
-    return null;
-  }
-  const isbn = name.match(/(?<!\d)(97[89]\d{10})(?!\d)/)?.[1];
-  if (!isbn) return null;
-  const digits = [...isbn].map(Number);
-  if (digits.reduce((sum, d, i) => sum + d * (i % 2 ? 3 : 1), 0) % 10) return null;
-  if (isbn.startsWith("979")) return `https://www.amazon.com/s?${new URLSearchParams({ k: isbn, i: "stripbooks" })}`;
-  const nine = digits.slice(3, 12);
-  const check = (11 - (nine.reduce((sum, d, i) => sum + d * (10 - i), 0) % 11)) % 11;
-  return `https://www.amazon.com/dp/${nine.join("")}${check === 10 ? "X" : check}`;
-}
 
 /** An <a> tag whole, even with a ">" inside a quoted attribute (Cosmopolitan's aria-labels hold "&lt;em>"). */
 const TAG_A = /<a\b(?:[^>"']|"[^"]*"|'[^']*')*>/gi;
@@ -703,8 +746,8 @@ export async function magzArticles({ rules, date, days, kept = [], seen = [], ma
         const photos = galleryOf(p.a, html, books ? { ...M.gallery, max: Math.max(M.gallery?.max ?? GALLERY.max, B.photos ?? 30) } : M.gallery);
         if (photos) {
           galleries++;
-          const buy = books ? bookLinks(html, p.a.url, photos) : null;
-          p.a = { ...p.a, photos, ...(buy ? { buy } : {}) };
+          const { buy, shelf } = books ? bookShelf(html, p.a.url, photos) : { buy: null, shelf: null };
+          p.a = { ...p.a, photos, ...(buy ? { buy } : {}), ...(shelf ? { shelf } : {}) };
         }
       }),
   );
@@ -730,6 +773,7 @@ export async function magzArticles({ rules, date, days, kept = [], seen = [], ma
         image: a.image,
         ...(a.photos ? { photos: a.photos } : {}),
         ...(a.buy ? { buy: a.buy } : {}),
+        ...(a.shelf ? { shelf: a.shelf } : {}),
       };
     }
     const { v, video } = p;

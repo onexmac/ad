@@ -160,6 +160,8 @@ export const Stored = z.object({
   photos: z.array(z.string()).optional(),
   /** A books piece's covers, each to the book's page on Amazon, by the photo's address (s2/magz.mjs, bookLinks). */
   buy: z.record(z.string(), z.string()).optional(),
+  /** The book on each of a books piece's covers, by the photo's address (s2/magz.mjs, bookShelf): its title and author. */
+  shelf: z.record(z.string(), z.object({ title: z.string(), author: z.string().optional() })).optional(),
   /**
    * Where its picture is held when a box crops it (scripts/updatr/faces.mjs):
    * 0 to 1 of the picture's width and height, its faces' (Marcos, 10 Dec:
