@@ -3,7 +3,7 @@
   "year": 2026,
   "week": 50,
   "date": "2026-12-12",
-  "updatedAt": "2026-12-12T19:08:26.313Z",
+  "updatedAt": "2026-12-12T20:01:45.633Z",
   "isSample": false,
   "items": [
     {
@@ -136,6 +136,7 @@
         "https://cdn.mos.cms.futurecdn.net/eGamKtyphm56YS2LYUXS5m-1920-80.jpg",
         "https://cdn.mos.cms.futurecdn.net/p9g4j3vAuo4CkpWLUeSgKV-1600-80.jpg"
       ],
+      "away": "2026-12-12T20:01:18.889Z",
       "nodes": [
         "the-finals",
         "arena-shooter",
@@ -319,7 +320,8 @@
       "source": "Steam",
       "url": "https://store.steampowered.com/news/app/1938090/view/1851095567573506",
       "image": "https://clan.akamai.steamstatic.com/images/42501705/72557d51fa56d6f869fc7d9512314ca4ffaf1a8f.jpg",
-      "added": "2026-12-07"
+      "added": "2026-12-07",
+      "away": "2026-12-12T20:01:18.889Z"
     },
     {
       "id": "tf-update-12-6-0",
@@ -344,7 +346,8 @@
       "source": "Steam",
       "url": "https://store.steampowered.com/news/app/2073850/view/1851095567572273",
       "image": "https://clan.akamai.steamstatic.com/images/42849803/6eaeb0a8eed3c4426689d71644859ca834f89d92.png",
-      "added": "2026-12-07"
+      "added": "2026-12-07",
+      "away": "2026-12-12T20:01:18.889Z"
     },
     {
       "id": "zzz-version-3-4-the-finality-of-the-day-upda",
@@ -377,10 +380,257 @@
         "by": "Zenless Zone Zero",
         "thumb": "https://i.ytimg.com/vi/oSNwzOoxpM4/maxresdefault.jpg"
       },
-      "added": "2026-12-07"
+      "added": "2026-12-07",
+      "away": "2026-12-12T20:01:18.889Z"
     }
   ],
   "suggestions": [
+    {
+      "id": "rdr-fortnite-officially-reveals-winterfest-2",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Fortnite reveals Winterfest 2026 in a trailer",
+      "dek": "Epic's big winter event gets a two-minute reveal trailer.",
+      "body": [
+        "Winterfest follows this year's Halloween event, which brought in many franchises."
+      ],
+      "date": "2026-12-12",
+      "tags": [
+        "fortnite",
+        "winterfest"
+      ],
+      "source": "Polygon",
+      "url": "https://polygon.com/fortnite-winterfest-2026-reveal-trailer",
+      "image": "https://static0.polygonimages.com/wordpress/wp-content/uploads/2026/12/fortnite-winterfest-art-2026.jpg",
+      "added": "2026-12-12",
+      "focus": {
+        "x": 0.796,
+        "y": 0.347
+      },
+      "nodes": [
+        "games",
+        "fortnite",
+        "trailer",
+        "season",
+        "release-date",
+        "multiplayer",
+        "free-to-play",
+        "epic",
+        "ps5",
+        "pc",
+        "console",
+        "winterfest",
+        "cozy",
+        "collab",
+        "action"
+      ]
+    },
+    {
+      "id": "rdr-fortnite-officially-reveals-big-plans-fo",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Epic plans a Fortnite overhaul for its 10th anniversary",
+      "dek": "A wonkier art style and a new UI are coming, with Fortnite OG rebooting.",
+      "body": [
+        "Epic wants to bring back \"more wonk\", meaning a style that is \"not fully straight-edged\", visible in new art assets and the UI.",
+        "The style is expected to peak with the anniversary and the reboot of Fortnite OG. Yu's motto is \"Fortnite is Fortnite again.\""
+      ],
+      "date": "2026-12-12",
+      "tags": [
+        "fortnite",
+        "roadmap"
+      ],
+      "source": "Polygon",
+      "url": "https://polygon.com/fortnite-future-plans-wonk-style-ui-overhaul-2027",
+      "image": "https://static0.polygonimages.com/wordpress/wp-content/uploads/2026/10/one-piece-luffy-and-zoro.jpg",
+      "added": "2026-12-12",
+      "photos": [
+        "https://static0.polygonimages.com/wordpress/wp-content/uploads/2026/10/one-piece-luffy-and-zoro.jpg",
+        "https://static0.polygonimages.com/wordpress/wp-content/uploads/2026/07/homer-and-john-wick-fortnite.jpg"
+      ],
+      "focus": {
+        "x": 0.473,
+        "y": 0.406
+      },
+      "nodes": [
+        "games",
+        "fortnite",
+        "patch-notes",
+        "fortnite-og",
+        "yu",
+        "epic",
+        "art-style",
+        "free-to-play",
+        "multiplayer",
+        "fortnite-10th-anniversary",
+        "fallout",
+        "fantasy",
+        "comedic"
+      ]
+    },
+    {
+      "id": "rdr-inside-ark-survival-ascended-s-2026-and",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "live",
+      "importance": 2,
+      "title": "ARK: Survival Ascended looks back on 2026",
+      "dek": "Wildcard recaps the year with the Dragontopia expansion now live.",
+      "body": [
+        "2026 brought Genesis Ascended Part 1 with expanded seas, dynamic waves and realistic buoyancy, plus Tides of Fortune with customisable sailing ships and naval combat.",
+        "The post also looks ahead to what comes next."
+      ],
+      "date": "2026-12-11",
+      "tags": [
+        "ark",
+        "dragontopia"
+      ],
+      "source": "Xbox Wire",
+      "url": "https://news.xbox.com/en-us/2026/12/11/ark-survival-ascended-2026-and-beyond",
+      "image": "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/ASA_TidesOfFortune_1920x1080-ae078cc937af503a213e-1024x576.jpg",
+      "video": {
+        "id": "zRqiVNZrWKY",
+        "kind": "video",
+        "title": "ARK: Dragontopia Launch Trailer | XBOX",
+        "by": "XBOX",
+        "thumb": "https://i.ytimg.com/vi/zRqiVNZrWKY/maxresdefault.jpg"
+      },
+      "added": "2026-12-12",
+      "photos": [
+        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/ASA_TidesOfFortune_1920x1080-ae078cc937af503a213e-1024x576.jpg",
+        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/ASA_Dragontopia_1920x1080-5a9bf2c0d6de744c9566-1600x900.jpg",
+        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/ASA_Dragontopia_1920x1080-5a9bf2c0d6de744c9566-768x432.jpg",
+        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/ASA_Dragontopia_1920x1080-5a9bf2c0d6de744c9566-1024x576.jpg",
+        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/ASA_Dragontopia_1920x1080-5a9bf2c0d6de744c9566-1536x864.jpg",
+        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/ASA_Dragontopia_1920x1080-5a9bf2c0d6de744c9566-960x540.jpg",
+        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/ASA_Dragontopia_1920x1080-5a9bf2c0d6de744c9566.jpg",
+        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/ASA_TidesOfFortune_1920x1080-ae078cc937af503a213e.jpg",
+        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/ASA_TidesOfFortune_1920x1080-ae078cc937af503a213e-768x432.jpg",
+        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/ASA_TidesOfFortune_1920x1080-ae078cc937af503a213e-1536x864.jpg",
+        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/ASA_TidesOfFortune_1920x1080-ae078cc937af503a213e-960x540.jpg",
+        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/ASA_TidesOfFortune_1920x1080-ae078cc937af503a213e-1600x900.jpg"
+      ],
+      "nodes": [
+        "games",
+        "ark-survival-ascended",
+        "survival",
+        "survival-horror",
+        "wildcard",
+        "dlc",
+        "dragontopia",
+        "sailing",
+        "naval-combat",
+        "xbox-series",
+        "pc",
+        "ps5",
+        "open-world",
+        "exploration",
+        "co-op"
+      ]
+    },
+    {
+      "id": "rdr-race-to-the-top-in-forza-horizon-6-racer",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Forza Horizon 6 Racers Paradise expansion lands January 21",
+      "dek": "A new Okinawa expansion with the largest expansion map yet.",
+      "body": [
+        "It adds a new campaign with four Racing Scenes: Machina Tunes, Habu Offroad, Emerald Custom Imports and Sunset Americana, plus Knockout Races, with Sung Kang as the Legend of the South.",
+        "It will be playable on Xbox Series X|S, Xbox on PC, Steam and PS5."
+      ],
+      "date": "2026-12-10",
+      "when": "2027-01-21",
+      "tags": [
+        "forza horizon 6",
+        "expansion"
+      ],
+      "genre": "Racing",
+      "source": "Xbox Wire",
+      "url": "https://news.xbox.com/en-us/2026/12/10/forza-horizon-6-dlc-racers-paradise",
+      "image": "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/FH6-Exp1Reveal_PressKit-01-01-Racers_Paradise-16x9-1-d667bd8d5abce84703aa-1024x576.jpg",
+      "video": {
+        "id": "1pM1-WsXtVs",
+        "kind": "video",
+        "title": "Forza Horizon 6: Racers Paradise – Official Expansion Reveal Trailer",
+        "by": "XBOX",
+        "thumb": "https://i.ytimg.com/vi/1pM1-WsXtVs/maxresdefault.jpg"
+      },
+      "added": "2026-12-12",
+      "photos": [
+        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/FH6-Exp1Reveal_PressKit-01-01-Racers_Paradise-16x9-1-d667bd8d5abce84703aa-1024x576.jpg",
+        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/FH6_Exp-1-Reveal_KeyArt_Horizontal_1920x1080_RGB-441796eaff3f9b82b895-1600x900.jpg",
+        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/FH6_Exp-1-Reveal_KeyArt_Horizontal_1920x1080_RGB-441796eaff3f9b82b895-768x432.jpg",
+        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/FH6_Exp-1-Reveal_KeyArt_Horizontal_1920x1080_RGB-441796eaff3f9b82b895-1024x576.jpg",
+        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/FH6_Exp-1-Reveal_KeyArt_Horizontal_1920x1080_RGB-441796eaff3f9b82b895-1536x864.jpg",
+        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/FH6_Exp-1-Reveal_KeyArt_Horizontal_1920x1080_RGB-441796eaff3f9b82b895-960x540.jpg",
+        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/FH6_Exp-1-Reveal_KeyArt_Horizontal_1920x1080_RGB-441796eaff3f9b82b895.jpg",
+        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/FH6-Exp1Reveal_PressKit-01-01-Racers_Paradise-16x9-1-d667bd8d5abce84703aa.jpg",
+        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/FH6-Exp1Reveal_PressKit-01-01-Racers_Paradise-16x9-1-d667bd8d5abce84703aa-768x432.jpg",
+        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/FH6-Exp1Reveal_PressKit-01-01-Racers_Paradise-16x9-1-d667bd8d5abce84703aa-1536x864.jpg",
+        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/FH6-Exp1Reveal_PressKit-01-01-Racers_Paradise-16x9-1-d667bd8d5abce84703aa-960x540.jpg",
+        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/FH6-Exp1Reveal_PressKit-01-01-Racers_Paradise-16x9-1-d667bd8d5abce84703aa-1600x900.jpg"
+      ],
+      "nodes": [
+        "games",
+        "forza-horizon-6",
+        "racing",
+        "dlc",
+        "okinawa",
+        "sung-kang",
+        "xbox-series",
+        "pc",
+        "ps5",
+        "open-world",
+        "multiplayer",
+        "japan",
+        "release-date"
+      ]
+    },
+    {
+      "id": "rdr-asia-playstation-store-november-2026-s-t",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 1,
+      "title": "GTA VI tops PlayStation downloads in November",
+      "dek": "Phantom Blade Zero took second place in Asia's PS5 chart.",
+      "body": [
+        "The post lists PS5, PS4, PS VR2 and free-to-play charts."
+      ],
+      "date": "2026-12-10",
+      "tags": [
+        "playstation",
+        "charts"
+      ],
+      "source": "PlayStation Blog",
+      "url": "https://blog.playstation.com/2026/12/10/20261211-top",
+      "image": "https://blog.playstation.com/tachyon/2026/12/7e5d8d923d7c95ea940215479ee6189f8a7d2ad4.jpg",
+      "added": "2026-12-12",
+      "focus": {
+        "x": 0.604,
+        "y": 0.232
+      },
+      "nodes": [
+        "games",
+        "gta-6",
+        "playstation-blog",
+        "ps5",
+        "ps4",
+        "ps-vr2",
+        "free-to-play",
+        "phantom-blade-zero",
+        "business-news",
+        "console",
+        "asia",
+        "action"
+      ]
+    },
     {
       "id": "rdr-the-music-of-until-dawn-2-composer-revea",
       "franchise": "radar",
@@ -972,6 +1222,7 @@
         "x": 0.714,
         "y": 0.243
       },
+      "away": "2026-12-12T20:01:18.889Z",
       "nodes": [
         "games",
         "god-of-war-laufey",
@@ -1189,6 +1440,7 @@
         "thumb": "https://i.ytimg.com/vi/PmTO4BWAUFA/maxresdefault.jpg"
       },
       "added": "2026-12-09",
+      "away": "2026-12-12T20:01:18.889Z",
       "nodes": [
         "games",
         "gran-turismo-7",
@@ -1262,7 +1514,8 @@
         "by": "ID@XBOX",
         "thumb": "https://i.ytimg.com/vi/yJcibx-_gww/maxresdefault.jpg"
       },
-      "added": "2026-12-08"
+      "added": "2026-12-08",
+      "away": "2026-12-12T20:01:18.889Z"
     },
     {
       "id": "rdr-cairn-is-coming-to-xbox-learn-more-about",
@@ -1287,7 +1540,8 @@
       "source": "Xbox Wire",
       "url": "https://news.xbox.com/en-us/2026/12/08/cairn-is-coming-to-xbox-beautiful-survival-climber-adventure",
       "image": "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/Cairn_OnlyTheMountain_2-1408b3b615a2ad22744e-1024x576.jpg",
-      "added": "2026-12-08"
+      "added": "2026-12-08",
+      "away": "2026-12-12T20:01:18.889Z"
     },
     {
       "id": "rdr-invasion-of-the-automatons-in-helldivers",
@@ -1319,7 +1573,8 @@
         "by": "PlayStation",
         "thumb": "https://i.ytimg.com/vi/ySYOynqgczk/maxresdefault.jpg"
       },
-      "added": "2026-12-08"
+      "added": "2026-12-08",
+      "away": "2026-12-12T20:01:18.889Z"
     },
     {
       "id": "rdr-announcing-nickelodeon-cozy-adventures-c",
@@ -1377,7 +1632,8 @@
         "by": "XBOX",
         "thumb": "https://i.ytimg.com/vi/mUj_5SsmBMc/maxresdefault.jpg"
       },
-      "added": "2026-12-07"
+      "added": "2026-12-07",
+      "away": "2026-12-12T20:01:18.889Z"
     },
     {
       "id": "rdr-ananta-launches-on-ps5-january-15-2027-n",
@@ -1413,7 +1669,8 @@
         "by": "PlayStation",
         "thumb": "https://i.ytimg.com/vi/p5qLy5r5fY8/maxresdefault.jpg"
       },
-      "added": "2026-12-07"
+      "added": "2026-12-07",
+      "away": "2026-12-12T20:01:18.889Z"
     },
     {
       "id": "rdr-marvel-s-wolverine-december-update-out-t",
@@ -1503,7 +1760,8 @@
         "by": "PlayStation",
         "thumb": "https://i.ytimg.com/vi/tQ0QGyKxDog/maxresdefault.jpg"
       },
-      "added": "2026-12-07"
+      "added": "2026-12-07",
+      "away": "2026-12-12T20:01:18.889Z"
     },
     {
       "id": "rdr-playstation-portal-update-brings-cloud-s",
@@ -1535,7 +1793,8 @@
         "by": "PlayStation",
         "thumb": "https://i.ytimg.com/vi/zO43OCrxtNM/maxresdefault.jpg"
       },
-      "added": "2026-12-07"
+      "added": "2026-12-07",
+      "away": "2026-12-12T20:01:18.889Z"
     },
     {
       "id": "rdr-how-tiny-bookshop-s-new-expansion-hides",
@@ -1560,7 +1819,8 @@
       "source": "Xbox Wire",
       "url": "https://news.xbox.com/en-us/2026/12/07/how-tiny-bookshops-new-expansion-hides-a-mystery",
       "image": "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/School_Xbox_1920x1080-a70a63f8767d77964c86-scaled.jpeg",
-      "added": "2026-12-07"
+      "added": "2026-12-07",
+      "away": "2026-12-12T20:01:18.889Z"
     },
     {
       "id": "rdr-survival-machine-arrives-on-xbox-how-we",
@@ -1619,7 +1879,8 @@
       "source": "Xbox Wire",
       "url": "https://news.xbox.com/en-us/2026/12/03/rayman-legends-retold-art-direction",
       "image": "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/RLR_SC_Hairlico_4K-ba92be7f9066161cf1a5-1024x576.jpg",
-      "added": "2026-12-07"
+      "added": "2026-12-07",
+      "away": "2026-12-12T20:01:18.889Z"
     },
     {
       "id": "rdr-how-one-ghost-sketch-became-waltz-and-ja",
@@ -1666,6 +1927,142 @@
       "url": "https://news.xbox.com/en-us/2026/12/07/blizzard-announces-blizzcon-2028",
       "image": "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/2026_EOY_XboxWire_Hero_1920x1080-34deeacf9f45bf85a69e.jpg",
       "added": "2026-12-07"
+    },
+    {
+      "id": "rdr-kingdom-hearts-4-launches-late-2027-conf",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Kingdom Hearts 4 trailer shows Zootopia and Haunted Mansion",
+      "dek": "The Game Awards trailer confirms worlds and Vincent Valentine for late 2027.",
+      "body": [
+        "The trailer focuses mostly on Haunted Mansion, with Vincent in a coffin.",
+        "Kingdom Hearts 4 is the first entry in 'The Lost Master Arc' and launches late 2027."
+      ],
+      "date": "2026-12-10",
+      "tags": [
+        "kingdom hearts 4",
+        "trailer"
+      ],
+      "genre": "RPG",
+      "source": "GamesRadar+",
+      "url": "https://gamesradar.com/games/kingdom-hearts/kingdom-hearts-4-trailer-confirms-zootopia-haunted-mansion-and-final-fantasy-7s-vincent-valentine",
+      "image": "https://cdn.mos.cms.futurecdn.net/T3WbZVaXZuiQPDjWmkpAcM-1920-80.jpg",
+      "random": true,
+      "added": "2026-12-12",
+      "photos": [
+        "https://cdn.mos.cms.futurecdn.net/T3WbZVaXZuiQPDjWmkpAcM-1920-80.jpg",
+        "https://img.youtube.com/vi/FBlKkt0Vj3Y/maxresdefault.jpg"
+      ],
+      "nodes": [
+        "games",
+        "kingdom-hearts-4",
+        "game-awards",
+        "trailer",
+        "haunted-mansion",
+        "zootopia",
+        "vincent-valentine",
+        "release-date",
+        "rpg",
+        "action-rpg",
+        "fantasy",
+        "disney",
+        "wholesome",
+        "the-lost-master-arc"
+      ]
+    },
+    {
+      "id": "rdr-ex-blizzard-lead-s-studio-makes-new-pvp",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Arkheron goes free after Bonfire Studios shutdown news",
+      "dek": "Studio head Min Kim says \"Let's fight for Arkheron\" days after the closure.",
+      "body": [
+        "Rob Pardo said the launch fell well short of the population and revenue needed.",
+        "Kim thanked fans of the game in his video response to the shutdown news."
+      ],
+      "date": "2026-12-10",
+      "tags": [
+        "arkheron",
+        "pvp"
+      ],
+      "genre": "PvP",
+      "source": "GamesRadar+",
+      "url": "https://gamesradar.com/games/battle-royale/former-blizzard-execs-studio-makes-new-pvp-game-free-days-after-catastrophic-early-access-launch-inviting-fans-to-play-until-the-lights-turn-off-as-devs-fight-to-prevent-shutdown",
+      "image": "https://cdn.mos.cms.futurecdn.net/hW3M9dL7pqwkAPTanDH5We-1920-80.jpg",
+      "random": true,
+      "added": "2026-12-12",
+      "focus": {
+        "x": 0.439,
+        "y": 0.283
+      },
+      "nodes": [
+        "games",
+        "arkheron",
+        "bonfire-studios",
+        "min-kim",
+        "rob-pardo",
+        "business-news",
+        "free-to-play",
+        "shutdown",
+        "blizzard",
+        "sci-fi",
+        "space",
+        "survival",
+        "grim",
+        "multiplayer",
+        "studios",
+        "short"
+      ]
+    },
+    {
+      "id": "rdr-fate-extra-record-characters-trailer-ran",
+      "franchise": "radar",
+      "kind": "character",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Fate/EXTRA Record trailer introduces Rani faction",
+      "dek": "New trailer shows Rani VIII and her Servant; the game launches January 28.",
+      "body": [
+        "It's due on PS5, Switch 2, PS4, Switch and PC via Steam."
+      ],
+      "date": "2026-12-10",
+      "when": "2027-01-28",
+      "tags": [
+        "fate/extra record",
+        "trailer"
+      ],
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/fate-extra-record-characters-trailer-rani-faction",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Fate-Extra-Record-PV_12-10-26.jpg",
+      "random": true,
+      "added": "2026-12-12",
+      "focus": {
+        "x": 0.043,
+        "y": 0.507
+      },
+      "nodes": [
+        "new-character",
+        "games",
+        "fate-extra-record",
+        "trailer",
+        "rani-viii",
+        "servant",
+        "release-date",
+        "ps5",
+        "switch-2",
+        "ps4",
+        "switch",
+        "pc",
+        "rpg",
+        "fantasy",
+        "anime-style",
+        "tense",
+        "type-moon"
+      ]
     },
     {
       "id": "rdr-digimon-story-time-stranger-expansion-a",
@@ -2834,6 +3231,7 @@
         "https://videogameschronicle.com/files/2024/10/Astro-Bot-5-1920x1080.jpg",
         "https://videogameschronicle.com/files/2024/10/Astro-Bot-5.jpg"
       ],
+      "away": "2026-12-12T20:01:18.889Z",
       "nodes": [
         "games",
         "astro-bot",
@@ -3034,6 +3432,7 @@
         "https://cdn.mos.cms.futurecdn.net/tQcDMNUXUgHf9mmmDifb5H-1920-80.jpg",
         "https://img.youtube.com/vi/Y5-9bOc_Lm0/maxresdefault.jpg"
       ],
+      "away": "2026-12-12T20:01:18.889Z",
       "nodes": [
         "film",
         "pokemon-wild-card",
@@ -3113,6 +3512,7 @@
         "x": 0.815,
         "y": 0.126
       },
+      "away": "2026-12-12T20:01:18.889Z",
       "nodes": [
         "games",
         "gta-6",
@@ -3772,6 +4172,7 @@
         "thumb": "https://i.ytimg.com/vi/DC8LYmFn3TY/maxresdefault.jpg"
       },
       "reel": true,
+      "about": "A movie about a mother who arrives at her daughter's apartment during a storm to confess a lie that undermines the family, setting off a dark chain reaction. The trailer sets it up as an Italian horror-thriller, Italy's Oscar submission, directed by Paolo Strippoli (A Classic Horror Story).",
       "added": "2026-12-09",
       "nodes": [
         "film",
@@ -10034,7 +10435,7 @@
     "url": "https://store.steampowered.com/app/2073850/",
     "trailer": 257470601
   },
-  "run": "morning",
+  "run": "refresh",
   "led": [
     "zzz-version-3-4-the-finality-of-the-day-upda",
     "cod-call-of-duty-modern-warfare-4-season-1-r",
