@@ -256,6 +256,14 @@
     "minPoints": 1,
     "spread": 2
   },
+  "headline": {
+    "about": "The headlines (Marcos, 12 Dec, on the KOTOR Remake's reveal, which no edition told: 'is the sort of thing it should have popped up'): news every outlet tells, found without a model. A story whose subject (`shared` words of it, the game's name included) other outlets' stories carry within `hours`, from `outlets` outlets or more (every story read counts, the dropped ones too; a game's own Steam posts don't), is a headline: it goes to Sources whatever outlet told it, past Random's topics, with `points` for each outlet past the first (at most `most`), and the run's other stories on it that tell no new happening (a date, a launch, a delay, a patch, an end) become its other pages. A followed game's story stays Watched's. On a story the issue told, it is told unless it moved, matched by the outlets' own titles, not the writer's.",
+    "outlets": 3,
+    "hours": 36,
+    "shared": 3,
+    "points": 2,
+    "most": 8
+  },
   "nodes": {
     "about": "The nodes (scripts/updatr/s2/nodes.mjs, tag.mjs; Marcos, 9 Dec: 'Each article create 20 topic tags, and let's create a node system to start to trickledown what tags a user favors'): every entry carries up to 20 topics, hidden, and what the reader did with the stories on a node, over how many were in front of them, is that node's lift. A story moves by its best nodes' lift and, against it, its worst's: lift × perLift points, at most `most` either way. Random takes a story its nodes lift by randomPoints as well as one that names a topic. The magazines' pieces are taken in each magazine's favored order (magz.mjs). The month's audit (nodeaudit.mjs) tidies the graph.",
     "perLift": 10,

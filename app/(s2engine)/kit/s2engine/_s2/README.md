@@ -6,7 +6,7 @@ imports it, nothing runs it, and a change made here does nothing. The real files
 can't all live in one folder (Next.js serves routes only from `app/`, GitHub reads workflows only from
 `.github/workflows`, Vercel reads its crons only from `vercel.json`).
 
-Copied from commit `b570d07` on 2026-12-12. After a change to s2, refresh it with
+Copied from commit `98b0e62` on 2026-12-12. After a change to s2, refresh it with
 `node scripts/s2engine/mirror.mjs`; `--check` says whether it is stale.
 
 The route a story takes (the drawing's SHT 01): A feeds → B collect → C gate → D store → E pick → F write →
@@ -18,7 +18,7 @@ What s2 decides by. To change a rule, change the real file (not this copy), neve
 
 | File | Lines | Real place | What it does | Drawing |
 | :--- | ---: | :--- | :--- | :--- |
-| [`s2.json`](rules/s2.json) | 265 | [`data/updatr/s2.json`](../../../../../data/updatr/s2.json) | The rules, as data: feeds, followed games, drops, signals, kinds, run size, fill, cap, nodes | SHT 03, every threshold |
+| [`s2.json`](rules/s2.json) | 273 | [`data/updatr/s2.json`](../../../../../data/updatr/s2.json) | The rules, as data: feeds, followed games, drops, signals, kinds, run size, fill, cap, nodes | SHT 03, every threshold |
 | [`nodes.json`](rules/nodes.json) | 9030 | [`data/updatr/nodes.json`](../../../../../data/updatr/nodes.json) | The nodes' graph: names, kinds, parents, links, phrases; never a taste | SHT 03, NODES |
 
 ## engine/
@@ -30,9 +30,9 @@ The engine itself (scripts/updatr/s2/): no network but the feeds, no model but t
 | [`feeds.mjs`](engine/feeds.mjs) | 240 | [`scripts/updatr/s2/feeds.mjs`](../../../../../scripts/updatr/s2/feeds.mjs) | Reads RSS, Atom and Steam news into one shape | A FEEDS |
 | [`collect.mjs`](engine/collect.mjs) | 58 | [`scripts/updatr/s2/collect.mjs`](../../../../../scripts/updatr/s2/collect.mjs) | The collector run: read, gates 01–04, keep in the store | B COLLECT |
 | [`store.mjs`](engine/store.mjs) | 152 | [`scripts/updatr/s2/store.mjs`](../../../../../scripts/updatr/s2/store.mjs) | The store from a run: the route, a folder or none; prices; the cap | D STORE, SHT 04 |
-| [`rules.mjs`](engine/rules.mjs) | 596 | [`scripts/updatr/s2/rules.mjs`](../../../../../scripts/updatr/s2/rules.mjs) | Classify, drop, dedupe, rank, room by the mix, fill: the picks | E PICK, SHT 03 |
-| [`index.mjs`](engine/index.mjs) | 112 | [`scripts/updatr/s2/index.mjs`](../../../../../scripts/updatr/s2/index.mjs) | One run's brief: stored ∪ read now → pick → entries → write | E PICK |
-| [`write.mjs`](engine/write.mjs) | 141 | [`scripts/updatr/s2/write.mjs`](../../../../../scripts/updatr/s2/write.mjs) | The writer: words the picks, within the cap | F WRITE |
+| [`rules.mjs`](engine/rules.mjs) | 677 | [`scripts/updatr/s2/rules.mjs`](../../../../../scripts/updatr/s2/rules.mjs) | Classify, drop, dedupe, rank, room by the mix, fill: the picks | E PICK, SHT 03 |
+| [`index.mjs`](engine/index.mjs) | 113 | [`scripts/updatr/s2/index.mjs`](../../../../../scripts/updatr/s2/index.mjs) | One run's brief: stored ∪ read now → pick → entries → write | E PICK |
+| [`write.mjs`](engine/write.mjs) | 143 | [`scripts/updatr/s2/write.mjs`](../../../../../scripts/updatr/s2/write.mjs) | The writer: words the picks, within the cap | F WRITE |
 | [`dates.mjs`](engine/dates.mjs) | 458 | [`scripts/updatr/s2/dates.mjs`](../../../../../scripts/updatr/s2/dates.mjs) | A followed game's poster gets its day | F DATES |
 | [`about.mjs`](engine/about.mjs) | 248 | [`scripts/updatr/s2/about.mjs`](../../../../../scripts/updatr/s2/about.mjs) | A trailer gets its about (a game, movie or TV show about what, and what is different); a magazine's video, a summary of what it says | F WRITE |
 | [`fill.mjs`](engine/fill.mjs) | 141 | [`scripts/updatr/s2/fill.mjs`](../../../../../scripts/updatr/s2/fill.mjs) | A game's Steam post filled from the press: what outlets add, their pages, their photos after Steam's | not drawn yet |

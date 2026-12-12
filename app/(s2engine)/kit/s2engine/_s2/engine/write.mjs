@@ -93,7 +93,9 @@ export async function write(entries, picks, { date, store, cap, log = console.lo
   if (spent + WRITER_BUDGET > cap) return skip(`month at $${spent.toFixed(2)} of $${cap}`);
 
   // `saw`: the story the reader already saw on this topic (rules.mjs, pick): this one goes on only if it moved.
-  const stories = picks.map((p, i) => ({ ...entries[i], key: p.c.key, part: p.v.part, game: p.v.game, text: p.c.text, saw: p.update?.of }));
+  // A headline isn't asked: the rules already found it moved, and every outlet telling it is the news (12 Dec:
+  // the KOTOR Remake's reveal, after the reader saw its leak, was likely turned away as the same news).
+  const stories = picks.map((p, i) => ({ ...entries[i], key: p.c.key, part: p.v.part, game: p.v.game, text: p.c.text, saw: p.headline ? undefined : p.update?.of }));
   try {
     const client = new Anthropic();
     const message = await client.beta.messages

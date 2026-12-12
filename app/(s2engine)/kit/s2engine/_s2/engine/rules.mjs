@@ -344,6 +344,49 @@ export function movedFrom(story, seen, { strict = false, plainYear = strict } = 
   return fresh.length >= 2 ? fresh.slice(0, 3).join(", ") : null;
 }
 
+/* ---------- the headlines ---------- */
+
+/*
+ * Marcos, 12 Dec, on the Knights of the Old Republic Remake's reveal at The
+ * Game Awards, which no edition told that morning (Gematsu and VGC had it by
+ * 4 am, both Random's outlets, and Random takes only the reader's topics):
+ * "is the sort of thing it should have popped up". A headline is news every
+ * outlet tells: a story whose subject (three words of it at least, the
+ * game's name included) other outlets' stories carry within `hours`, from
+ * `outlets` outlets or more, counting every story read, the dropped ones too
+ * (a guide or a list on it says it is big as well). The game's own posts on
+ * Steam don't count: they are one outlet's word.
+ */
+const subjectWords = (title) => new Set([...subjectOf(title, "radar")].filter((w) => w.length >= 3 && /[a-z]/.test(w)));
+const sharedOf = (a, b) => [...a].filter((w) => b.has(w)).length;
+/** What happened that makes another story on a headline news of its own. */
+const APART = new Set(["dated", "out", "delayed", "patched", "ended"]);
+/** Which outlets tell each story (its key → the outlets, its own included, and the stories on it). */
+export function coverageOf(candidates, { now = Date.now(), hours = 36, shared = 3 } = {}) {
+  const recent = candidates
+    .filter((c) => c.published && !c.feed?.startsWith("steam-"))
+    .filter((c) => {
+      const t = Date.parse(c.published);
+      return Number.isFinite(t) && t <= now + 3600000 && now - t <= hours * 3600000;
+    })
+    .map((c) => ({ c, s: subjectWords(c.title) }));
+  const out = new Map();
+  for (const a of recent) {
+    const outlets = new Set([a.c.feed]);
+    const on = [];
+    for (const b of recent) {
+      if (b === a) continue;
+      let n = 0;
+      for (const w of a.s) if (b.s.has(w)) n++;
+      if (n < shared) continue;
+      outlets.add(b.c.feed);
+      on.push(b.c.key);
+    }
+    out.set(a.c.key, { outlets, on });
+  }
+  return out;
+}
+
 /**
  * The run's picks: candidates classified, the dropped left out, one story
  * told once (the same page, or titles that share half their words: the best
@@ -358,10 +401,13 @@ export function movedFrom(story, seen, { strict = false, plainYear = strict } = 
 export function pick(candidates, { rules: R, mix, topics = [], seen = [], before = [], read = [], now = Date.now(), full = false, limit = null, have = null, nodes = null }) {
   // `full`: the 7 pm edition holds more (editionOf); `limit`: the refresh adds as many as it rotated out, part by part.
   const room = roomOf(R, mix, { full, limit, have });
-  const tally = { read: candidates.length, dropped: {}, twins: 0, told: 0, back: 0, saw: 0, moved: 0 };
+  const tally = { read: candidates.length, dropped: {}, twins: 0, told: 0, back: 0, saw: 0, moved: 0, headlines: [] };
+  // The headlines: news three outlets or more tell (coverageOf, s2.json `headline`).
+  const H = R.headline ?? null;
+  const cov = H ? coverageOf(candidates, { now, hours: H.hours ?? 36, shared: H.shared ?? 3 }) : new Map();
   const live = [];
   for (const c of candidates) {
-    const v = classify(c, R, now);
+    let v = classify(c, R, now);
     if (v.drop) {
       tally.dropped[v.drop] = (tally.dropped[v.drop] ?? 0) + 1;
       continue;
@@ -370,11 +416,16 @@ export function pick(candidates, { rules: R, mix, topics = [], seen = [], before
       tally.dropped.old = (tally.dropped.old ?? 0) + 1;
       continue;
     }
-    live.push({ c, v, w: words(c.title), also: [] });
+    const cover = cov.get(c.key) ?? null;
+    const n = cover?.outlets.size ?? 0;
+    const headline = H && n >= (H.outlets ?? 3) && v.part !== "watched" ? n : 0;
+    if (headline)
+      v = { ...v, part: "sources", points: v.points + Math.min(H.most ?? 8, (n - 1) * (H.points ?? 2)), hits: [...v.hits, "headline"], importance: Math.max(v.importance, n >= 4 ? 3 : 2) };
+    live.push({ c, v, w: words(c.title), also: [], cover, headline });
   }
   live.sort(rank);
   // One story, one entry: the first (best ranked) of its twins stands for them.
-  const kept = [];
+  let kept = [];
   const byKey = new Set();
   for (const s of live) {
     if (byKey.has(s.c.key)) {
@@ -391,6 +442,26 @@ export function pick(candidates, { rules: R, mix, topics = [], seen = [], before
     byKey.add(s.c.key);
     kept.push(s);
   }
+  // A headline stands for the run's other stories on it, unless one tells a
+  // new happening (a date, a launch, a delay, a patch, an end): the reveal,
+  // its trailer and the outlets' takes on them are one entry, the rest its
+  // other pages. The best ranked headline of a story stands; a followed
+  // game's stories are Watched's own.
+  const folded = new Set();
+  for (const k of kept) {
+    if (!k.headline || folded.has(k)) continue;
+    const on = new Set(k.cover.on);
+    const says = saysOf(k.c.title);
+    for (const o of kept) {
+      if (o === k || folded.has(o) || !on.has(o.c.key) || o.v.part === "watched") continue;
+      if ([...saysOf(o.c.title)].some((x) => APART.has(x) && !says.has(x))) continue;
+      folded.add(o);
+      tally.twins++;
+      if (k.also.length < 3) k.also.push(o.c.url);
+      if (!k.c.image && o.c.image) k.c = { ...k.c, image: o.c.image };
+    }
+  }
+  if (folded.size) kept = kept.filter((s) => !folded.has(s));
   // What the issue already tells (this week's and last week's, rotated out
   // or not): any page it was read from, nearly its title, or its topic with
   // nothing new happened and no new fact (Marcos, 9 Dec: "Each daily edition
@@ -410,13 +481,22 @@ export function pick(candidates, { rules: R, mix, topics = [], seen = [], before
   const back = seenOf(before).map((t) => ({ ...t, w: words(t.title) }));
   // What the reader saw: its topic stays closed until it moves.
   const saw = seenOf(read);
+  // A headline on a story the issue told: the writer's title says it in its
+  // own words ("KOTOR Remake confirmed…"), so the outlets' own titles of the
+  // pages it was read from are matched instead, three words of subject.
+  const pages = new Map(candidates.map((c) => [canonical(c.url), c.title]));
+  const toldBy = (list) =>
+    list.flatMap((t) => [...t.urls].filter((u) => pages.has(u)).map((u) => ({ t, s: subjectWords(pages.get(u)) })));
+  const toldPages = H ? toldBy(told) : [];
+  const backPages = H ? toldBy(back) : [];
+  const onPages = (s, list) => [...new Set(list.filter((p) => sharedOf(subjectWords(s.c.title), p.s) >= (H.shared ?? 3)).map((p) => p.t))];
   const fresh = kept.filter((s) => {
     const game = s.v.game ?? "radar";
     const story = { url: s.c.url, game, subject: subjectOf(s.c.title, game), says: saysOf(s.c.title), facts: factsOf(s.c.title) };
     const dup = [...told, ...back].some((t) => t.urls.has(s.c.url) || jaccard(t.w, s.w) >= 0.6);
-    const onTold = dup ? [] : told.filter((t) => sameTopic(story, t));
+    const onTold = dup ? [] : [...new Set([...told.filter((t) => sameTopic(story, t)), ...(s.headline ? onPages(s, toldPages) : [])])];
     const movedOn = onTold.length ? movedFrom(story, onTold, { strict: true }) : null;
-    const onBack = dup || (onTold.length && !movedOn) ? [] : back.filter((t) => sameTopic(story, t));
+    const onBack = dup || (onTold.length && !movedOn) ? [] : [...new Set([...back.filter((t) => sameTopic(story, t)), ...(s.headline ? onPages(s, backPages) : [])])];
     const since = onBack.map((t) => t.date).filter(Boolean).sort().at(-1);
     const day = s.c.published && Number.isFinite(Date.parse(s.c.published)) ? new Date(s.c.published).toISOString().slice(0, 10) : null;
     const movedBack = onBack.length ? movedFrom(story, onBack, { strict: !(day && since && day > since), plainYear: true }) : null;
@@ -530,6 +610,7 @@ export function pick(candidates, { rules: R, mix, topics = [], seen = [], before
     filled.reserve = reserve.length;
   }
   tally.filled = filled;
+  tally.headlines = out.sources.filter((s) => s.headline).map((s) => ({ title: s.c.title, outlets: s.headline }));
   tally.short = room.size - took;
   return { picks: out, caps: room.want, room, tally };
 }
