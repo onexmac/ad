@@ -75,7 +75,7 @@ Still open: 2.5.9's clock waits for its GitHub token in the Vercel project (`UPD
   - Don't: never count a gallery's photos before their sizes are folded into one; a size in a picture's name (`-1024x576`) is the same picture, wherever the site keeps it.
 - `photoOf` reads a `-WxH` size at the end of any picture's name as that picture at that size, keeps the largest the page names (never the original blind: a press kit's original can be huge), and drops sizes under 300 px as thumbnails. A picture's host counts the same with or without `www.`.
 - This week's 13 stories it hit were read again from their pages: Racers Paradise has 8 photos (was 2 pictures, 12 times), Sil Myrrha and Spyro 7, ARK, Super Animal Royale and Asphalt's TMNT 5, Gallipoli 4, three more 2; KOTOR, Injustice 3 and Astro Bot have their one picture (their extra 5 or 6 were all sizes of it).
-- s2 Engine 0.7.9 shows the change. Shipped in one push with it.
+- s2 Engine 0.7.9 shows the change. Shipped in one push with it. ([#516](https://github.com/onexmac/ad/pull/516))
 
 ## 4.9.1 · 2026-12-12 14:00
 

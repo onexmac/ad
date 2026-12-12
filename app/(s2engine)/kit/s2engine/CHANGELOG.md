@@ -44,7 +44,7 @@ Open: none.
   - Cause: `photoOf` (`shoots.mjs`) folded WordPress's sized copies (`-1024x576`) only under `/wp-content/uploads/`; Xbox Wire (`/sites/2/…`) and VGC (`/files/…`) keep theirs elsewhere, so every size in a page's srcset was a photo of its own, and VGC's `www.` and bare host were two pictures.
   - Don't: never count a gallery's photos before their sizes are folded into one.
 - `photoOf`: any picture named `<file>-WxH.<ext>` is `<file>` at that size, kept at the largest the page names, under 300 px a thumbnail; the host is the same with or without `www.`. The drawing's `shoots.mjs` line says 290 L, its title block UPDATR 4.9.3; the copy in `_s2/` is refreshed.
-- Shipped with Updatr 4.9.3, in one push.
+- Shipped with Updatr 4.9.3, in one push. ([#516](https://github.com/onexmac/ad/pull/516))
 
 ## 0.7.8 · 2026-12-12 14:00
 
