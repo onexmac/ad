@@ -728,8 +728,9 @@ async function main() {
   if (led.length) edition.led = led;
   // The trailers this week's covers were cut from, and last week's last one, so a new day's clip is never one seen
   // before (Marcos, 11 Dec: "If it ran why it has the same cover as yesterday?").
-  const shown = [...new Set([...(current?.shown ?? []), ...[current?.cover?.trailer, previous?.cover?.trailer].filter((t) => typeof t === "number")])];
-  if (shown.length) edition.shown = shown;
+  // Its own name: `shown` above is the trailers the stories already carry (4.8.1: one name twice and no run starts).
+  const cutFrom = [...new Set([...(current?.shown ?? []), ...[current?.cover?.trailer, previous?.cover?.trailer].filter((t) => typeof t === "number")])];
+  if (cutFrom.length) edition.shown = cutFrom;
   const today = !!current?.cover && (current.cover.clip ? path.basename(current.cover.clip, ".mp4") === coverName(edition) : current.cover.day === edition.date);
   if (!flag("no-cover") && !today) {
     try {
@@ -739,11 +740,11 @@ async function main() {
       // What the reader marked to watch: today's entries on it can be the cover too.
       const entries = new Map([...before.flatMap((e) => [...(e.raw.items ?? []), ...(e.raw.suggestions ?? [])]), ...edition.items, ...edition.suggestions].map((e) => [e.id, e]));
       const follows = (taste?.ids?.follows ?? []).map((id) => entries.get(id)).filter(Boolean).map((e) => ({ id: e.id, title: e.title }));
-      const cover = await makeCover(edition, FRANCHISES, { force: true, avoid: led, not, shown, follows });
+      const cover = await makeCover(edition, FRANCHISES, { force: true, avoid: led, not, shown: cutFrom, follows });
       if (cover) {
         edition.cover = cover;
         edition.led = [...new Set([...led, cover.item])];
-        if (cover.trailer) edition.shown = [...new Set([...shown, cover.trailer])];
+        if (cover.trailer) edition.shown = [...new Set([...cutFrom, cover.trailer])];
       }
     } catch (err) {
       console.warn(`cover: skipped (${err instanceof Error ? err.message : err})`);
