@@ -3,6 +3,5 @@
 import e0 from "./2026-W50.json";
 import e1 from "./2026-W49.json";
 import e2 from "./2026-W48.json";
-import e3 from "./2026-W47.json";
 
-export const rawEditions = [e0, e1, e2, e3];
+export const rawEditions = [e0, e1, e2];
