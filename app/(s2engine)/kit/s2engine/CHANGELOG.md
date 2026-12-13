@@ -32,8 +32,19 @@ The bugs Marcos reported come first in the version that fixed them: his words, t
 - **0.6.5** A cover never reuses a trailer an earlier cover used: the edition keeps them as `shown`.
 - **0.6.9** Count a lane's live outlets and what the rules pass before touching its weights.
 - **0.7.8** No lane's gate alone decides what reaches the edition: news three outlets tell is a headline, whatever outlet told it.
+- **0.7.9** A size in a picture's name (`-1024x576`) is the same picture, wherever the site keeps it: fold the sizes before counting a gallery.
 
 Open: none.
+
+## 0.7.9 · 2026-12-12 16:02
+
+**Claude:** `photoOf` learned that a picture's size in its name is still the same picture, on any WordPress, not only the ones that keep the usual folder. Twelve copies of two shots become eight real ones.
+
+- **Bug fix.** Marcos, 12 Dec, on Forza Horizon 6's Racers Paradise in Updatr: "Some posts are repeating images a lot"
+  - Cause: `photoOf` (`shoots.mjs`) folded WordPress's sized copies (`-1024x576`) only under `/wp-content/uploads/`; Xbox Wire (`/sites/2/…`) and VGC (`/files/…`) keep theirs elsewhere, so every size in a page's srcset was a photo of its own, and VGC's `www.` and bare host were two pictures.
+  - Don't: never count a gallery's photos before their sizes are folded into one.
+- `photoOf`: any picture named `<file>-WxH.<ext>` is `<file>` at that size, kept at the largest the page names, under 300 px a thumbnail; the host is the same with or without `www.`. The drawing's `shoots.mjs` line says 290 L, its title block UPDATR 4.9.3; the copy in `_s2/` is refreshed.
+- Shipped with Updatr 4.9.3, in one push. ([#516](https://github.com/onexmac/ad/pull/516))
 
 ## 0.7.8 · 2026-12-12 14:00
 

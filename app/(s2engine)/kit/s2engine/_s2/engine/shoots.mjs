@@ -100,8 +100,23 @@ export function photoOf(raw) {
   m = u.match(/^(https:\/\/[^/?]*imgix[^/?]*\/[^?]+?\.(?:jpe?g|png|webp))(\?.*)?$/i);
   if (m) return { id: m[1], long: 1200, url: `${m[1]}?w=1200&fit=max`, tall: 0 };
   if (!/\.(jpe?g|png|webp)(\?|$)/i.test(u)) return null;
+  // The rest: one picture whatever its host is called (www. or not, VGC names
+  // it both ways on one page)...
+  const bare = u.replace(/\?.*$/, "").replace(/^https:\/\/www\./i, "https://");
+  // ...and WordPress's sized copies where its uploads folder is named
+  // otherwise (Xbox Wire's /sites/2/…, VGC's /files/…): <file>-WxH.<ext> is
+  // <file>.<ext> at that size, each size its own address in the page's
+  // srcset (Marcos, 12 Dec, Forza Horizon 6's Racers Paradise: "Some posts
+  // are repeating images a lot": two pictures, at six sizes each, made
+  // twelve). Kept at the largest size the page names, never the original
+  // blind: a press kit's original can be tens of megabytes.
+  m = bare.match(/^(.+?)(-scaled)?-(\d{2,4})x(\d{2,4})(\.(?:jpe?g|png|webp))$/i);
+  if (m) {
+    if (Math.max(num(m[3]), num(m[4])) < 300) return null;
+    return { id: `${m[1]}${m[5]}`, long: Math.max(num(m[3]), num(m[4])), url: u, tall: ratio(m[3], m[4]) };
+  }
   m = u.match(/[?&](?:w|width)=(\d+)/);
-  return { id: u.replace(/\?.*$/, ""), long: num(m?.[1]), url: u, tall: 0 };
+  return { id: bare, long: num(m?.[1]), url: u, tall: 0 };
 }
 
 /**

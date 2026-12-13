@@ -68,7 +68,7 @@
    ],
    "born": "2026-12-09",
    "by": "seed",
-   "n": 23
+   "n": 25
   },
   "action-rpg": {
    "name": "Action RPG",
@@ -84,7 +84,7 @@
    ],
    "born": "2026-12-09",
    "by": "seed",
-   "n": 13
+   "n": 14
   },
   "activision": {
    "name": "Activision",
@@ -286,7 +286,7 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-anime-grand-theft-auto-shows-off-martial",
-   "n": 10
+   "n": 11
   },
   "anne-carson": {
    "name": "Anne Carson",
@@ -350,7 +350,7 @@
    "born": "2026-12-10",
    "by": "model",
    "from": "rdr-ex-blizzard-cco-s-studio-shuts-down-afte",
-   "n": 1
+   "n": 2
   },
   "armored-core-prisoners-vigil": {
    "name": "Armored Core: Prisoner's Vigil",
@@ -543,7 +543,7 @@
    "born": "2026-12-10",
    "by": "model",
    "from": "rdr-wow-forever-patch-buffs-rogues-and-bring",
-   "n": 1
+   "n": 2
   },
   "bonfire-studios": {
    "name": "Bonfire Studios",
@@ -560,7 +560,7 @@
    "born": "2026-12-10",
    "by": "model",
    "from": "rdr-ex-blizzard-cco-s-studio-shuts-down-afte",
-   "n": 1
+   "n": 2
   },
   "book-roundup": {
    "name": "book roundup",
@@ -671,7 +671,7 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-cyberpunk-2077-won-t-get-another-expansi",
-   "n": 28
+   "n": 30
   },
   "call-of-duty": {
    "name": "Call of Duty",
@@ -815,7 +815,7 @@
    "born": "2026-12-11",
    "by": "model",
    "from": "rdr-the-most-requested-online-co-op-feature",
-   "n": 3
+   "n": 4
   },
   "collab": {
    "name": "collab",
@@ -830,7 +830,7 @@
    ],
    "born": "2026-12-09",
    "by": "seed",
-   "n": 7
+   "n": 8
   },
   "comedians": {
    "name": "comedians",
@@ -865,7 +865,7 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-monster-chef-launches-in-q3-2027",
-   "n": 33
+   "n": 34
   },
   "competitive": {
    "name": "competitive",
@@ -913,7 +913,7 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-the-most-requested-online-co-op-feature",
-   "n": 16
+   "n": 18
   },
   "control-resonant": {
    "name": "CONTROL Resonant",
@@ -982,7 +982,7 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-the-most-requested-online-co-op-feature",
-   "n": 14
+   "n": 15
   },
   "crime": {
    "name": "crime",
@@ -1222,7 +1222,7 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-crusader-kings-3-game-director-admits-to",
-   "n": 9
+   "n": 11
   },
   "dokev": {
    "name": "DokeV",
@@ -1356,6 +1356,21 @@
    "from": "mag-wip-the-tragedy-of-emmanuel-macron",
    "n": 1
   },
+  "epic": {
+   "name": "Epic",
+   "kind": "theme",
+   "subjects": [
+    "games"
+   ],
+   "parents": [],
+   "match": [
+    "epic"
+   ],
+   "born": "2026-12-12",
+   "by": "model",
+   "from": "rdr-fortnite-officially-reveals-winterfest-2",
+   "n": 1
+  },
   "exploration": {
    "name": "exploration",
    "kind": "theme",
@@ -1370,7 +1385,7 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-action-adventure-metroidvania-game-xplor",
-   "n": 9
+   "n": 10
   },
   "fallout": {
    "name": "Fallout",
@@ -1386,7 +1401,7 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-first-trailer-for-fallout-reality-show-h",
-   "n": 8
+   "n": 9
   },
   "fallout-a-wasteland-full-of-cats": {
    "name": "Fallout: A Wasteland Full of Cats",
@@ -1456,7 +1471,7 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-fire-emblem-fortune-s-weave-dlc-expansio",
-   "n": 22
+   "n": 25
   },
   "fashion": {
    "name": "Fashion",
@@ -1489,7 +1504,7 @@
    "born": "2026-12-10",
    "by": "model",
    "from": "rdr-fate-extra-record-characters-trailer-ran",
-   "n": 1
+   "n": 2
   },
   "film": {
    "name": "film",
@@ -1601,6 +1616,38 @@
    "from": "rdr-for-the-stars-the-game-awards-2026-trail",
    "n": 1
   },
+  "fortnite": {
+   "name": "Fortnite",
+   "kind": "theme",
+   "subjects": [
+    "games"
+   ],
+   "parents": [],
+   "match": [
+    "fortnite"
+   ],
+   "born": "2026-12-12",
+   "by": "model",
+   "from": "rdr-fortnite-officially-reveals-winterfest-2",
+   "n": 1
+  },
+  "forza-horizon-6": {
+   "name": "Forza Horizon 6",
+   "kind": "work",
+   "subjects": [
+    "games"
+   ],
+   "parents": [
+    "racing"
+   ],
+   "match": [
+    "forza horizon 6"
+   ],
+   "born": "2026-12-12",
+   "by": "model",
+   "from": "rdr-google-reveals-top-trending-games-of-202",
+   "n": 1
+  },
   "fps": {
    "name": "FPS",
    "kind": "genre",
@@ -1645,7 +1692,7 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-ananta-game-overview-trailer-ps5-pre-ord",
-   "n": 9
+   "n": 13
   },
   "gallipoli": {
    "name": "Gallipoli",
@@ -1677,7 +1724,7 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-injustice-3-art-and-screenshots-appear-t",
-   "n": 15
+   "n": 16
   },
   "games": {
    "name": "games",
@@ -1691,7 +1738,7 @@
    ],
    "born": "2026-12-09",
    "by": "seed",
-   "n": 148
+   "n": 156
   },
   "ghost-haunting": {
    "name": "Ghost Haunting",
@@ -1796,7 +1843,7 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-salt-and-sacrilege-announced-coming-to-p",
-   "n": 14
+   "n": 15
   },
   "gta-6": {
    "name": "GTA 6",
@@ -1813,7 +1860,7 @@
    "born": "2026-12-10",
    "by": "model",
    "from": "rdr-new-gta-6-update-fixes-progression-block",
-   "n": 3
+   "n": 4
   },
   "gunny-ascend": {
    "name": "Gunny Ascend",
@@ -2144,7 +2191,7 @@
    "born": "2026-12-11",
    "by": "model",
    "from": "rdr-fourteen-years-of-flames-reveal-trailer",
-   "n": 2
+   "n": 3
   },
   "jared-ellner": {
    "name": "Jared Ellner",
@@ -2571,6 +2618,21 @@
    "from": "rdr-new-pokemon-wild-card-trailer-teases-a-f",
    "n": 1
   },
+  "min-kim": {
+   "name": "Min Kim",
+   "kind": "person",
+   "subjects": [
+    "games"
+   ],
+   "parents": [],
+   "match": [
+    "min kim"
+   ],
+   "born": "2026-12-12",
+   "by": "model",
+   "from": "rdr-ex-blizzard-lead-s-studio-makes-new-pvp",
+   "n": 1
+  },
   "mind": {
    "name": "mind",
    "kind": "subject",
@@ -2695,7 +2757,7 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-gran-turismo-7-spec-iv-part-2-launches-t",
-   "n": 15
+   "n": 19
   },
   "muse-charm": {
    "name": "Muse Charm",
@@ -2808,7 +2870,7 @@
    ],
    "born": "2026-12-09",
    "by": "seed",
-   "n": 8
+   "n": 9
   },
   "nexon": {
    "name": "Nexon",
@@ -2901,7 +2963,7 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-salt-and-sacrilege-announced-coming-to-p",
-   "n": 13
+   "n": 15
   },
   "opinion": {
    "name": "opinion",
@@ -2952,7 +3014,7 @@
    ],
    "born": "2026-12-09",
    "by": "seed",
-   "n": 26
+   "n": 27
   },
   "path-of-exile-2": {
    "name": "Path of Exile 2",
@@ -2997,7 +3059,7 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-the-most-requested-online-co-op-feature",
-   "n": 76
+   "n": 80
   },
   "pearl-abyss": {
    "name": "Pearl Abyss",
@@ -3211,7 +3273,7 @@
    "born": "2026-12-10",
    "by": "model",
    "from": "rdr-flatout-4-total-insanity-vr-for-ps-vr2-l",
-   "n": 5
+   "n": 6
   },
   "ps4": {
    "name": "PS4",
@@ -3226,7 +3288,7 @@
    "born": "2026-12-10",
    "by": "model",
    "from": "trl-talaka-release-date",
-   "n": 3
+   "n": 5
   },
   "ps5": {
    "name": "PS5",
@@ -3241,7 +3303,7 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-salt-and-sacrilege-announced-coming-to-p",
-   "n": 42
+   "n": 47
   },
   "psychonauts": {
    "name": "Psychonauts",
@@ -3333,7 +3395,7 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-gran-turismo-7-spec-iv-part-2-launches-t",
-   "n": 6
+   "n": 7
   },
   "raiden-fighters-remix-collection": {
    "name": "Raiden Fighters Remix Collection",
@@ -3383,7 +3445,7 @@
    ],
    "born": "2026-12-09",
    "by": "seed",
-   "n": 102
+   "n": 106
   },
   "resident-evil-requiem": {
    "name": "Resident Evil Requiem",
@@ -3465,7 +3527,7 @@
    "born": "2026-12-10",
    "by": "model",
    "from": "rdr-ex-blizzard-cco-s-studio-shuts-down-afte",
-   "n": 1
+   "n": 2
   },
   "rockbeasts": {
    "name": "Rockbeasts",
@@ -3595,7 +3657,7 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-ananta-game-overview-trailer-ps5-pre-ord",
-   "n": 15
+   "n": 17
   },
   "ruby-franke": {
    "name": "Ruby Franke",
@@ -3713,7 +3775,7 @@
    "born": "2026-12-10",
    "by": "model",
    "from": "mag-pagesix-pqrbuue7t9u",
-   "n": 14
+   "n": 15
   },
   "science": {
    "name": "science",
@@ -3745,7 +3807,7 @@
    ],
    "born": "2026-12-09",
    "by": "seed",
-   "n": 21
+   "n": 22
   },
   "shift-up": {
    "name": "Shift Up",
@@ -3794,7 +3856,7 @@
    "born": "2026-12-12",
    "by": "model",
    "from": "mag-pagesix-bnoqkokwwts",
-   "n": 8
+   "n": 9
   },
   "shrek-5": {
    "name": "Shrek 5",
@@ -3973,7 +4035,7 @@
    "born": "2026-12-10",
    "by": "model",
    "from": "rdr-playful-colony-builder-alien-architects",
-   "n": 10
+   "n": 11
   },
   "spaceballs-the-new-one": {
    "name": "Spaceballs: The New One",
@@ -4117,7 +4179,7 @@
    "born": "2026-12-10",
    "by": "model",
    "from": "rdr-after-5-years-pokemon-like-dokev-reemerg",
-   "n": 3
+   "n": 4
   },
   "style": {
    "name": "style",
@@ -4182,7 +4244,7 @@
    "born": "2026-12-12",
    "by": "model",
    "from": "rdr-for-the-stars-the-game-awards-2026-trail",
-   "n": 2
+   "n": 4
   },
   "survival-horror": {
    "name": "survival horror",
@@ -4197,7 +4259,7 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-resident-evil-requiem-producer-confirms",
-   "n": 6
+   "n": 7
   },
   "switch": {
    "name": "Switch",
@@ -4212,7 +4274,7 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-gunny-ascend-launches-february-11-2027-f",
-   "n": 22
+   "n": 23
   },
   "switch-2": {
    "name": "Switch 2",
@@ -4227,7 +4289,7 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-mr-records-launches-march-25-2027",
-   "n": 19
+   "n": 20
   },
   "tabletop-simulator": {
    "name": "Tabletop Simulator",
@@ -4309,7 +4371,7 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-persona-6-trailer-hopes-hit-high-as-stea",
-   "n": 19
+   "n": 20
   },
   "the-body": {
    "name": "The Body",
@@ -4528,7 +4590,7 @@
    ],
    "born": "2026-12-09",
    "by": "seed",
-   "n": 58
+   "n": 61
   },
   "trend": {
    "name": "trend",
@@ -4704,7 +4766,7 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-mr-records-launches-march-25-2027",
-   "n": 11
+   "n": 12
   },
   "william-hanson": {
    "name": "William Hanson",
@@ -4818,7 +4880,7 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-talaka-launches-january-21-2027",
-   "n": 28
+   "n": 30
   },
   "xplorite": {
    "name": "Xplorite",
@@ -5122,6 +5184,14 @@
    "first": "2026-12-12",
    "from": "ps-elle-foot-lingerie-is-the-new-side-boob"
   },
+  "ark-survival-ascended": {
+   "name": "ARK: Survival Ascended",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-12",
+   "from": "rdr-inside-ark-survival-ascended-s-2026-and"
+  },
   "art-basel-miami": {
    "name": "Art Basel Miami",
    "kind": "place",
@@ -5129,6 +5199,14 @@
    "subject": "people",
    "first": "2026-12-10",
    "from": "ps-maxim-alessandra-ambrosio-celebrates-new-fae-bikini-li"
+  },
+  "art-style": {
+   "name": "art style",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-12",
+   "from": "rdr-fortnite-officially-reveals-big-plans-fo"
   },
   "artwork-roundup": {
    "name": "artwork roundup",
@@ -5145,6 +5223,14 @@
    "subject": "people",
    "first": "2026-12-10",
    "from": "ps-marieclaire-the-olsen-twins-favorite-boot-is-having-a-renais"
+  },
+  "asia": {
+   "name": "Asia",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-12",
+   "from": "rdr-asia-playstation-store-november-2026-s-t"
   },
   "ask-ethan": {
    "name": "Ask Ethan",
@@ -5938,6 +6024,14 @@
    "first": "2026-12-12",
    "from": "mag-wired-we-vibe-discount-codes-and-deals-up-to-60-off"
   },
+  "disney": {
+   "name": "Disney",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-12",
+   "from": "rdr-kingdom-hearts-4-launches-late-2027-conf"
+  },
   "dlc-wave": {
    "name": "DLC wave",
    "kind": "format",
@@ -5961,6 +6055,14 @@
    "subject": "games",
    "first": "2026-12-09",
    "from": "rdr-doom-breaker-roguelike-action-game-annou"
+  },
+  "dragontopia": {
+   "name": "Dragontopia",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-12",
+   "from": "rdr-inside-ark-survival-ascended-s-2026-and"
   },
   "drama": {
    "name": "drama",
@@ -6202,13 +6304,21 @@
    "first": "2026-12-10",
    "from": "mag-a16z-hqgs4pbnjdy"
   },
-  "forza-horizon-6": {
-   "name": "Forza Horizon 6",
-   "kind": "work",
-   "parent": "racing",
+  "fortnite-10th-anniversary": {
+   "name": "Fortnite 10th anniversary",
+   "kind": "event",
+   "parent": "season",
    "subject": "games",
-   "first": "2026-12-10",
-   "from": "rdr-google-reveals-top-trending-games-of-202"
+   "first": "2026-12-12",
+   "from": "rdr-fortnite-officially-reveals-big-plans-fo"
+  },
+  "fortnite-og": {
+   "name": "Fortnite OG",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-12",
+   "from": "rdr-fortnite-officially-reveals-big-plans-fo"
   },
   "fourteen-years-of-flames": {
    "name": "Fourteen Years of Flames",
@@ -6473,6 +6583,14 @@
    "subject": "business",
    "first": "2026-12-12",
    "from": "mag-hbr-2iklp2vwkpu"
+  },
+  "haunted-mansion": {
+   "name": "Haunted Mansion",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-12",
+   "from": "rdr-kingdom-hearts-4-launches-late-2027-conf"
   },
   "hbo": {
    "name": "HBO",
@@ -6833,6 +6951,14 @@
    "subject": "people",
    "first": "2026-12-12",
    "from": "mag-wired-the-best-gifts-for-book-lovers-2026-e-readers-ha"
+  },
+  "kingdom-hearts-4": {
+   "name": "Kingdom Hearts 4",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-12",
+   "from": "rdr-kingdom-hearts-4-launches-late-2027-conf"
   },
   "koei-tecmo": {
    "name": "Koei Tecmo",
@@ -7274,14 +7400,6 @@
    "first": "2026-12-10",
    "from": "mag-newyorker-the-rise-and-fall-of-millennial-indie"
   },
-  "min-kim": {
-   "name": "Min Kim",
-   "kind": "person",
-   "parent": null,
-   "subject": "games",
-   "first": "2026-12-10",
-   "from": "rdr-ex-blizzard-lead-s-studio-makes-new-pvp"
-  },
   "minimalism": {
    "name": "minimalism",
    "kind": "theme",
@@ -7345,6 +7463,14 @@
    "subject": "culture",
    "first": "2026-12-11",
    "from": "mag-insideedition-koc0c5th-mw"
+  },
+  "naval-combat": {
+   "name": "naval combat",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-12",
+   "from": "rdr-inside-ark-survival-ascended-s-2026-and"
   },
   "netease": {
    "name": "NetEase",
@@ -7490,6 +7616,14 @@
    "first": "2026-12-09",
    "from": "rdr-doom-breaker-roguelike-action-game-annou"
   },
+  "okinawa": {
+   "name": "Okinawa",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-12",
+   "from": "rdr-race-to-the-top-in-forza-horizon-6-racer"
+  },
   "olivia-wilde": {
    "name": "Olivia Wilde",
    "kind": "person",
@@ -7594,6 +7728,14 @@
    "first": "2026-12-10",
    "from": "rdr-dunk-meets-a-new-love-interest-and-egg-g"
   },
+  "phantom-blade-zero": {
+   "name": "Phantom Blade Zero",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-12",
+   "from": "rdr-asia-playstation-store-november-2026-s-t"
+  },
   "phantom-liberty": {
    "name": "Phantom Liberty",
    "kind": "work",
@@ -7625,6 +7767,14 @@
    "subject": "games",
    "first": "2026-12-09",
    "from": "rdr-playstation-s-game-of-the-year-winner-is"
+  },
+  "playstation-blog": {
+   "name": "PlayStation Blog",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-12",
+   "from": "rdr-asia-playstation-store-november-2026-s-t"
   },
   "playstation-plus": {
    "name": "PlayStation Plus",
@@ -7826,6 +7976,14 @@
    "first": "2026-12-11",
    "from": "ps-elle-taylor-swift-has-worn-3-black-looks-in-2-days-in"
   },
+  "rani-viii": {
+   "name": "Rani VIII",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-12",
+   "from": "rdr-fate-extra-record-characters-trailer-ran"
+  },
   "rare-disease-drugs": {
    "name": "rare disease drugs",
    "kind": "theme",
@@ -8010,6 +8168,14 @@
    "first": "2026-12-10",
    "from": "ps-elle-celebrity-stylist-jared-ellner-on-his-stuart-wei"
   },
+  "sailing": {
+   "name": "sailing",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-12",
+   "from": "rdr-inside-ark-survival-ascended-s-2026-and"
+  },
   "sanitarium-enhanced": {
    "name": "Sanitarium Enhanced",
    "kind": "work",
@@ -8098,6 +8264,14 @@
    "first": "2026-12-09",
    "from": "trl-harry-potter-philosopher-stone"
   },
+  "servant": {
+   "name": "Servant",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-12",
+   "from": "rdr-fate-extra-record-characters-trailer-ran"
+  },
   "shadow": {
    "name": "Shadow",
    "kind": "theme",
@@ -8113,6 +8287,14 @@
    "subject": "games",
    "first": "2026-12-10",
    "from": "rdr-raiden-fighters-remix-collection-coming"
+  },
+  "shutdown": {
+   "name": "shutdown",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-12",
+   "from": "rdr-ex-blizzard-lead-s-studio-makes-new-pvp"
   },
   "silk-and-silver": {
    "name": "Silk & Silver",
@@ -8354,6 +8536,14 @@
    "first": "2026-12-10",
    "from": "rdr-monster-chef-launches-in-q3-2027"
   },
+  "sung-kang": {
+   "name": "Sung Kang",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-12",
+   "from": "rdr-race-to-the-top-in-forza-horizon-6-racer"
+  },
   "supernatural": {
    "name": "supernatural",
    "kind": "theme",
@@ -8513,6 +8703,14 @@
    "subject": "games",
    "first": "2026-12-10",
    "from": "rdr-google-reveals-top-trending-games-of-202"
+  },
+  "the-lost-master-arc": {
+   "name": "The Lost Master Arc",
+   "kind": "franchise",
+   "parent": "Kingdom Hearts",
+   "subject": "games",
+   "first": "2026-12-12",
+   "from": "rdr-kingdom-hearts-4-launches-late-2027-conf"
   },
   "the-permanent-questions": {
    "name": "The Permanent Questions",
@@ -8722,6 +8920,14 @@
    "first": "2026-12-10",
    "from": "rdr-day-of-the-devs-the-game-awards-2026-sho"
   },
+  "type-moon": {
+   "name": "Type-Moon",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-12",
+   "from": "rdr-fate-extra-record-characters-trailer-ran"
+  },
   "ui": {
    "name": "UI",
    "kind": "theme",
@@ -8826,6 +9032,14 @@
    "first": "2026-12-09",
    "from": "rdr-hell-let-loose-vietnam-gets-a-2-0-update"
   },
+  "vincent-valentine": {
+   "name": "Vincent Valentine",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-12",
+   "from": "rdr-kingdom-hearts-4-launches-late-2027-conf"
+  },
   "vindictus-defying-fate": {
    "name": "Vindictus: Defying Fate",
    "kind": "game",
@@ -8906,6 +9120,14 @@
    "first": "2026-12-11",
    "from": "mag-verge-4h7ihrxyyny"
   },
+  "wildcard": {
+   "name": "Wildcard",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-12",
+   "from": "rdr-inside-ark-survival-ascended-s-2026-and"
+  },
   "wildlife": {
    "name": "wildlife",
    "kind": "theme",
@@ -8929,6 +9151,14 @@
    "subject": "people",
    "first": "2026-12-10",
    "from": "ps-ellemx-the-north-face-x-skims-regresa-con-una-nueva-col"
+  },
+  "winterfest": {
+   "name": "Winterfest",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-12",
+   "from": "rdr-fortnite-officially-reveals-winterfest-2"
   },
   "wired-productions": {
    "name": "Wired Productions",
@@ -9018,6 +9248,14 @@
    "first": "2026-12-09",
    "from": "rdr-stranger-than-heaven-act-4-atami-act-5-s"
   },
+  "yu": {
+   "name": "Yu",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-12",
+   "from": "rdr-fortnite-officially-reveals-big-plans-fo"
+  },
   "zombies": {
    "name": "zombies",
    "kind": "theme",
@@ -9025,6 +9263,14 @@
    "subject": "games",
    "first": "2026-12-10",
    "from": "rdr-back-4-blood-2-leaked-by-steamdb-beta-te"
+  },
+  "zootopia": {
+   "name": "Zootopia",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-12",
+   "from": "rdr-kingdom-hearts-4-launches-late-2027-conf"
   }
  }
 }
