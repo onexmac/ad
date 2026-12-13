@@ -3,7 +3,7 @@
   "year": 2026,
   "week": 50,
   "date": "2026-12-12",
-  "updatedAt": "2026-12-12T20:01:45.633Z",
+  "updatedAt": "2026-12-13T02:51:07.654Z",
   "isSample": false,
   "items": [
     {
@@ -136,7 +136,6 @@
         "https://cdn.mos.cms.futurecdn.net/eGamKtyphm56YS2LYUXS5m-1920-80.jpg",
         "https://cdn.mos.cms.futurecdn.net/p9g4j3vAuo4CkpWLUeSgKV-1600-80.jpg"
       ],
-      "away": "2026-12-12T20:01:18.889Z",
       "nodes": [
         "the-finals",
         "arena-shooter",
@@ -172,7 +171,8 @@
       "source": "Steam",
       "url": "https://store.steampowered.com/news/app/2073850/view/1851729137113873",
       "also": [
-        "https://www.youtube.com/shorts/gAkIMzb4yGs"
+        "https://www.youtube.com/shorts/gAkIMzb4yGs",
+        "https://www.youtube.com/shorts/vBMi0ZhefKc"
       ],
       "image": "https://clan.akamai.steamstatic.com/images/42849803/70a5b06a2fd373843be10a03ccf4c2b42d1722fd.png",
       "video": {
@@ -320,8 +320,7 @@
       "source": "Steam",
       "url": "https://store.steampowered.com/news/app/1938090/view/1851095567573506",
       "image": "https://clan.akamai.steamstatic.com/images/42501705/72557d51fa56d6f869fc7d9512314ca4ffaf1a8f.jpg",
-      "added": "2026-12-07",
-      "away": "2026-12-12T20:01:18.889Z"
+      "added": "2026-12-07"
     },
     {
       "id": "tf-update-12-6-0",
@@ -346,8 +345,7 @@
       "source": "Steam",
       "url": "https://store.steampowered.com/news/app/2073850/view/1851095567572273",
       "image": "https://clan.akamai.steamstatic.com/images/42849803/6eaeb0a8eed3c4426689d71644859ca834f89d92.png",
-      "added": "2026-12-07",
-      "away": "2026-12-12T20:01:18.889Z"
+      "added": "2026-12-07"
     },
     {
       "id": "zzz-version-3-4-the-finality-of-the-day-upda",
@@ -380,11 +378,109 @@
         "by": "Zenless Zone Zero",
         "thumb": "https://i.ytimg.com/vi/oSNwzOoxpM4/maxresdefault.jpg"
       },
-      "added": "2026-12-07",
-      "away": "2026-12-12T20:01:18.889Z"
+      "added": "2026-12-07"
     }
   ],
   "suggestions": [
+    {
+      "id": "rdr-invincible-season-5-images-show-first-lo",
+      "franchise": "radar",
+      "kind": "tv",
+      "status": "upcoming",
+      "importance": 1,
+      "title": "Invincible Season 5 first-look images released",
+      "dek": "Prime Video shows five stills ahead of a February rollout.",
+      "body": [
+        "The images feature the Guardians of the Globe, Oliver, Allen the Alien and Tech Jacket, plus Atom Eve flying a boxed-up Mark.",
+        "Season 4 ended in March this year."
+      ],
+      "date": "2026-12-11",
+      "tags": [
+        "invincible",
+        "prime video"
+      ],
+      "source": "IGN",
+      "url": "https://ign.com/articles/invincible-season-5-images-show-first-look-before-2027-premiere",
+      "image": "https://assets-prd.ignimgs.com/2026/12/11/invincible-season-5-images-1797017153465.png",
+      "added": "2026-12-12",
+      "focus": {
+        "x": 0.419,
+        "y": 0.196
+      },
+      "nodes": [
+        "tv",
+        "invincible",
+        "prime-video",
+        "animation",
+        "superhero",
+        "season"
+      ]
+    },
+    {
+      "id": "rdr-avengers-doomsday-fans-stunned-after-mar",
+      "franchise": "radar",
+      "kind": "movie",
+      "status": "upcoming",
+      "importance": 1,
+      "title": "Avengers: Doomsday teaser uses MF DOOM track",
+      "dek": "Marvel's new teaser plays 'All Caps' with one week to go.",
+      "body": [
+        "Joe Russo had hinted at an MF DOOM homage, saying maybe more than one.",
+        "MF DOOM took his persona from Doctor Doom."
+      ],
+      "date": "2026-12-11",
+      "tags": [
+        "marvel",
+        "movie"
+      ],
+      "source": "IGN",
+      "url": "https://ign.com/articles/avengers-doomsday-fans-stunned-after-marvel-actually-uses-mf-doom-song-in-official-teaser",
+      "image": "https://assets-prd.ignimgs.com/2026/12/12/avengers-doomsday-mf-doom-1797040852169.png",
+      "added": "2026-12-12",
+      "nodes": [
+        "film",
+        "avengers-doomsday",
+        "trailer",
+        "superhero",
+        "mf-doom"
+      ]
+    },
+    {
+      "id": "rdr-spaceballs-the-new-one-reveals-first-loo",
+      "franchise": "radar",
+      "kind": "movie",
+      "status": "upcoming",
+      "importance": 1,
+      "title": "Josh Gad's Spew revealed in Spaceballs: The New One",
+      "dek": "First look at Barf's son, plus new characters.",
+      "body": [
+        "Gad says the film draws inspiration from The Force Awakens. There is a square droid called DIY."
+      ],
+      "date": "2026-12-11",
+      "tags": [
+        "spaceballs",
+        "movie"
+      ],
+      "source": "IGN",
+      "url": "https://ign.com/articles/spaceballs-the-new-one-reveals-first-look-at-josh-gad-as-barfs-son-spew",
+      "image": "https://assets-prd.ignimgs.com/2026/12/11/spaceballs-john-candy-barf-1280a-1797018107066.jpg",
+      "added": "2026-12-12",
+      "focus": {
+        "x": 0.493,
+        "y": 0.374
+      },
+      "nodes": [
+        "film",
+        "spaceballs-the-new-one",
+        "comedic",
+        "satire",
+        "sci-fi",
+        "space",
+        "josh-gad",
+        "star-wars",
+        "new-character"
+      ]
+    },
     {
       "id": "rdr-fortnite-officially-reveals-winterfest-2",
       "franchise": "radar",
@@ -1169,7 +1265,6 @@
         "x": 0.714,
         "y": 0.243
       },
-      "away": "2026-12-12T20:01:18.889Z",
       "nodes": [
         "games",
         "god-of-war-laufey",
@@ -1377,7 +1472,6 @@
         "thumb": "https://i.ytimg.com/vi/PmTO4BWAUFA/maxresdefault.jpg"
       },
       "added": "2026-12-09",
-      "away": "2026-12-12T20:01:18.889Z",
       "nodes": [
         "games",
         "gran-turismo-7",
@@ -1451,8 +1545,7 @@
         "by": "ID@XBOX",
         "thumb": "https://i.ytimg.com/vi/yJcibx-_gww/maxresdefault.jpg"
       },
-      "added": "2026-12-08",
-      "away": "2026-12-12T20:01:18.889Z"
+      "added": "2026-12-08"
     },
     {
       "id": "rdr-cairn-is-coming-to-xbox-learn-more-about",
@@ -1477,8 +1570,7 @@
       "source": "Xbox Wire",
       "url": "https://news.xbox.com/en-us/2026/12/08/cairn-is-coming-to-xbox-beautiful-survival-climber-adventure",
       "image": "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/Cairn_OnlyTheMountain_2-1408b3b615a2ad22744e-1024x576.jpg",
-      "added": "2026-12-08",
-      "away": "2026-12-12T20:01:18.889Z"
+      "added": "2026-12-08"
     },
     {
       "id": "rdr-invasion-of-the-automatons-in-helldivers",
@@ -1510,8 +1602,7 @@
         "by": "PlayStation",
         "thumb": "https://i.ytimg.com/vi/ySYOynqgczk/maxresdefault.jpg"
       },
-      "added": "2026-12-08",
-      "away": "2026-12-12T20:01:18.889Z"
+      "added": "2026-12-08"
     },
     {
       "id": "rdr-announcing-nickelodeon-cozy-adventures-c",
@@ -1569,8 +1660,7 @@
         "by": "XBOX",
         "thumb": "https://i.ytimg.com/vi/mUj_5SsmBMc/maxresdefault.jpg"
       },
-      "added": "2026-12-07",
-      "away": "2026-12-12T20:01:18.889Z"
+      "added": "2026-12-07"
     },
     {
       "id": "rdr-ananta-launches-on-ps5-january-15-2027-n",
@@ -1606,8 +1696,7 @@
         "by": "PlayStation",
         "thumb": "https://i.ytimg.com/vi/p5qLy5r5fY8/maxresdefault.jpg"
       },
-      "added": "2026-12-07",
-      "away": "2026-12-12T20:01:18.889Z"
+      "added": "2026-12-07"
     },
     {
       "id": "rdr-marvel-s-wolverine-december-update-out-t",
@@ -1697,8 +1786,7 @@
         "by": "PlayStation",
         "thumb": "https://i.ytimg.com/vi/tQ0QGyKxDog/maxresdefault.jpg"
       },
-      "added": "2026-12-07",
-      "away": "2026-12-12T20:01:18.889Z"
+      "added": "2026-12-07"
     },
     {
       "id": "rdr-playstation-portal-update-brings-cloud-s",
@@ -1730,8 +1818,7 @@
         "by": "PlayStation",
         "thumb": "https://i.ytimg.com/vi/zO43OCrxtNM/maxresdefault.jpg"
       },
-      "added": "2026-12-07",
-      "away": "2026-12-12T20:01:18.889Z"
+      "added": "2026-12-07"
     },
     {
       "id": "rdr-how-tiny-bookshop-s-new-expansion-hides",
@@ -1756,8 +1843,7 @@
       "source": "Xbox Wire",
       "url": "https://news.xbox.com/en-us/2026/12/07/how-tiny-bookshops-new-expansion-hides-a-mystery",
       "image": "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/School_Xbox_1920x1080-a70a63f8767d77964c86-scaled.jpeg",
-      "added": "2026-12-07",
-      "away": "2026-12-12T20:01:18.889Z"
+      "added": "2026-12-07"
     },
     {
       "id": "rdr-survival-machine-arrives-on-xbox-how-we",
@@ -1816,8 +1902,7 @@
       "source": "Xbox Wire",
       "url": "https://news.xbox.com/en-us/2026/12/03/rayman-legends-retold-art-direction",
       "image": "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/RLR_SC_Hairlico_4K-ba92be7f9066161cf1a5-1024x576.jpg",
-      "added": "2026-12-07",
-      "away": "2026-12-12T20:01:18.889Z"
+      "added": "2026-12-07"
     },
     {
       "id": "rdr-how-one-ghost-sketch-became-waltz-and-ja",
@@ -1864,6 +1949,693 @@
       "url": "https://news.xbox.com/en-us/2026/12/07/blizzard-announces-blizzcon-2028",
       "image": "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/2026_EOY_XboxWire_Hero_1920x1080-34deeacf9f45bf85a69e.jpg",
       "added": "2026-12-07"
+    },
+    {
+      "id": "rdr-star-wars-knights-of-the-old-republic-re",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "KOTOR Remake store page appears ahead of Game Awards",
+      "dek": "A Microsoft Store listing with trailer and screenshots surfaced.",
+      "body": [
+        "Announced in 2021 for PS5 and PC, development moved from Aspyr to Saber in 2022."
+      ],
+      "date": "2026-12-10",
+      "tags": [
+        "kotor"
+      ],
+      "genre": "RPG",
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/star-wars-knights-of-the-old-republic-remake-microsoft-store-page-appears-with-trailer-screenshots",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/KOTOR-Remake-Leak_12-10-26_002.jpg",
+      "random": true,
+      "added": "2026-12-12",
+      "photos": [
+        "https://www.gematsu.com/wp-content/uploads/2026/12/KOTOR-Remake-Leak_12-10-26_002.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/KOTOR-Remake-Leak_12-10-26_001.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/KOTOR-Remake-Leak_12-10-26_003.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/KOTOR-Remake-Leak_12-10-26_004.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/KOTOR-Remake-Leak_12-10-26_005.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/KOTOR-Remake-Leak_12-10-26_006.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/KOTOR-Remake-Leak_12-10-26_007.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/KOTOR-Remake-Leak_12-10-26_008.jpg"
+      ],
+      "focus": {
+        "x": 0.504,
+        "y": 0.182
+      },
+      "nodes": [
+        "games",
+        "star-wars",
+        "action-rpg",
+        "game-awards",
+        "trailer",
+        "ps5",
+        "pc",
+        "saber-interactive",
+        "aspyr"
+      ]
+    },
+    {
+      "id": "rdr-first-spaceballs-sequel-trailer-goes-bey",
+      "franchise": "radar",
+      "kind": "movie",
+      "status": "upcoming",
+      "importance": 1,
+      "title": "First Spaceballs sequel trailer",
+      "dek": "Dark Helmet returns in Spaceballs: The New One.",
+      "body": [
+        "Lewis Pullman plays Prince Starburst and Keke Palmer plays Destiny."
+      ],
+      "date": "2026-12-09",
+      "tags": [
+        "spaceballs"
+      ],
+      "source": "GamesRadar+",
+      "url": "https://gamesradar.com/entertainment/sci-fi-movies/first-trailer-for-spaceballs-sequel-goes-beyond-star-wars-parody-with-a-dune-3-jab-and-delightfully-gross-avatar-joke",
+      "image": "https://cdn.mos.cms.futurecdn.net/WUrNSPHBp3j2Jmbp5uFsbd-1920-80.jpg",
+      "random": true,
+      "added": "2026-12-12",
+      "photos": [
+        "https://cdn.mos.cms.futurecdn.net/WUrNSPHBp3j2Jmbp5uFsbd-1920-80.jpg",
+        "https://img.youtube.com/vi/ykEF7XkoZUY/maxresdefault.jpg"
+      ],
+      "focus": {
+        "x": 0.511,
+        "y": 0.204
+      },
+      "nodes": [
+        "film",
+        "spaceballs-the-new-one",
+        "trailer",
+        "comedic",
+        "satire",
+        "sci-fi",
+        "space",
+        "lewis-pullman",
+        "keke-palmer",
+        "dark"
+      ]
+    },
+    {
+      "id": "rdr-ex-blizzard-cco-s-studio-shuts-down-afte",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Arkheron servers shut down December 31",
+      "dek": "Rob Pardo's Bonfire Studios is closing after weak early access.",
+      "body": [
+        "The studio opened in 2016 and worked on the game since 2018."
+      ],
+      "date": "2026-12-08",
+      "tags": [
+        "arkheron",
+        "shutdown"
+      ],
+      "source": "PC Gamer",
+      "url": "https://pcgamer.com/games/action/ex-blizzard-ccos-studio-shuts-down-after-its-first-games-early-access-were-clearly-much-better-at-making-games-than-we-are-at-marketing-them",
+      "image": "https://cdn.mos.cms.futurecdn.net/oLrVTyJmcbJF6e84fPKViX-1920-80.png",
+      "random": true,
+      "added": "2026-12-12",
+      "focus": {
+        "x": 0.361,
+        "y": 0.278
+      },
+      "nodes": [
+        "games",
+        "arkheron",
+        "bonfire-studios",
+        "rob-pardo",
+        "early-access",
+        "business-news",
+        "studios"
+      ]
+    },
+    {
+      "id": "rdr-judas-is-coming-in-2027-and-tracking-you",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Judas gets 2027 launch and soul-implant trailer",
+      "dek": "Ken Levine's narrative FPS tracks your choices.",
+      "body": [
+        "The trailer shows choices feeding into the implant through puzzle inserts."
+      ],
+      "date": "2026-12-10",
+      "tags": [
+        "judas"
+      ],
+      "genre": "FPS",
+      "source": "PC Gamer",
+      "url": "https://pcgamer.com/games/fps/judas-is-coming-in-2027-and-tracking-your-choices-with-a-hand-implanted-soul",
+      "image": "https://cdn.mos.cms.futurecdn.net/MgdpfxgZLAmfqX7SN9Ruof-1920-80.png",
+      "random": true,
+      "added": "2026-12-12",
+      "photos": [
+        "https://cdn.mos.cms.futurecdn.net/MgdpfxgZLAmfqX7SN9Ruof-1920-80.png",
+        "https://img.youtube.com/vi/mjnP7ZsvyFI/maxresdefault.jpg",
+        "https://cdn.mos.cms.futurecdn.net/98hDoA4Qg4FW3qSgV9W98d-1600-80.png"
+      ],
+      "focus": {
+        "x": 0.473,
+        "y": 0.201
+      },
+      "nodes": [
+        "games",
+        "judas",
+        "fps",
+        "ken-levine",
+        "trailer",
+        "release-date",
+        "puzzle"
+      ]
+    },
+    {
+      "id": "rdr-lost-order-launches-in-2027-for-pc-ios-a",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Lost Order coming 2027 to PC and mobile",
+      "dek": "Cygames' free turn-based RPG heads to Steam, iOS, Android.",
+      "body": [
+        "Director Yuji Okada says other platforms are being explored."
+      ],
+      "date": "2026-12-10",
+      "tags": [
+        "lost order"
+      ],
+      "genre": "RPG",
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/lost-order-launches-in-2027-for-pc-ios-and-android",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Lost-Order-Ann_12-10-26.jpg",
+      "random": true,
+      "added": "2026-12-12",
+      "photos": [
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Lost-Order-Ann_12-10-26.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Lost-Order_2026_12-10-26_001.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Lost-Order_2026_12-10-26_002.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Lost-Order_2026_12-10-26_003.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Lost-Order_2026_12-10-26_004.png",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Lost-Order_2026_12-10-26_005.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Lost-Order_2026_12-10-26_006.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Lost-Order_2026_12-10-26_007.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Lost-Order_2026_12-10-26_008.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Lost-Order_2026_12-10-26_009.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Lost-Order_2026_12-10-26_010.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Lost-Order_2026_12-10-26_011.jpg"
+      ],
+      "focus": {
+        "x": 0.631,
+        "y": 0.276
+      },
+      "nodes": [
+        "games",
+        "lost-order",
+        "rpg",
+        "free-to-play",
+        "mobile",
+        "pc",
+        "release-date",
+        "cygames",
+        "yuji-okada"
+      ]
+    },
+    {
+      "id": "rdr-latest-persona-6-reveal-at-least-shows-u",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 1,
+      "title": "Persona 6 reveal shows possible protagonist",
+      "dek": "A brief Game Awards segment shows a blond, green-eyed figure.",
+      "body": [
+        "It is not a full trailer."
+      ],
+      "date": "2026-12-10",
+      "tags": [
+        "persona 6"
+      ],
+      "genre": "JRPG",
+      "source": "GamesRadar+",
+      "url": "https://gamesradar.com/games/persona/latest-persona-6-reveal-at-least-shows-us-what-looks-like-the-main-character",
+      "image": "https://cdn.mos.cms.futurecdn.net/XMaTXanZQC52M9Zxj5zBwj-1920-80.jpg",
+      "random": true,
+      "added": "2026-12-12",
+      "photos": [
+        "https://cdn.mos.cms.futurecdn.net/XMaTXanZQC52M9Zxj5zBwj-1920-80.jpg",
+        "https://img.youtube.com/vi/haQL9u5-Y4I/maxresdefault.jpg"
+      ],
+      "nodes": [
+        "games",
+        "persona-6",
+        "game-awards",
+        "rpg",
+        "new-character",
+        "trailer"
+      ]
+    },
+    {
+      "id": "rdr-control-resonant-gets-a-free-demo-on-ste",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "live",
+      "importance": 3,
+      "title": "Control Resonant demo and big update live",
+      "dek": "Free Steam demo, photo mode and Story mode difficulty.",
+      "body": [
+        "The game scored 76% in PC Gamer's review."
+      ],
+      "date": "2026-12-10",
+      "tags": [
+        "control resonant",
+        "demo"
+      ],
+      "genre": "Action",
+      "source": "PC Gamer",
+      "url": "https://pcgamer.com/games/action/control-resonant-gets-a-free-demo-on-steam-plus-a-major-update-that-adds-photo-mode-and-story-mode-difficulty",
+      "image": "https://cdn.mos.cms.futurecdn.net/CXGp73XHJmyU6RY9MzfGzM-1920-80.jpg",
+      "video": {
+        "id": "zVhe0POxzm8",
+        "kind": "video",
+        "title": "Control Resonant - Official Update 1.5 Trailer",
+        "by": "GameTrailers",
+        "thumb": "https://i.ytimg.com/vi/zVhe0POxzm8/maxresdefault.jpg"
+      },
+      "random": true,
+      "added": "2026-12-12",
+      "photos": [
+        "https://cdn.mos.cms.futurecdn.net/CXGp73XHJmyU6RY9MzfGzM-1920-80.jpg",
+        "https://img.youtube.com/vi/O19gRyGTJ04/maxresdefault.jpg",
+        "https://img.youtube.com/vi/db4jhb1W9cg/maxresdefault.jpg"
+      ],
+      "focus": {
+        "x": 0.314,
+        "y": 0.227
+      },
+      "nodes": [
+        "games",
+        "control-resonant",
+        "action",
+        "pc",
+        "patch-notes",
+        "review"
+      ]
+    },
+    {
+      "id": "rdr-nekome-nazi-hunter-launches-in-early-202",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 1,
+      "title": "Nekome: Nazi Hunter dated early 2027",
+      "dek": "Grindhouse revenge action for PS5, Xbox Series and PC.",
+      "body": [
+        "It is a single-player third-person action game with a grindhouse style."
+      ],
+      "date": "2026-12-10",
+      "tags": [
+        "nekome"
+      ],
+      "genre": "Action",
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/nekome-nazi-hunter-launches-in-early-2027",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Nekome-Nazi-Hunter_2026_12-10-26_006.jpg",
+      "random": true,
+      "added": "2026-12-12",
+      "photos": [
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Nekome-Nazi-Hunter_2026_12-10-26_006.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Nekome-Nazi-Hunter_2026_12-10-26_001.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Nekome-Nazi-Hunter_2026_12-10-26_002.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Nekome-Nazi-Hunter_2026_12-10-26_003.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Nekome-Nazi-Hunter_2026_12-10-26_004.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Nekome-Nazi-Hunter_2026_12-10-26_005.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Nekome-Nazi-Hunter_2026_12-10-26_007.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Nekome-Nazi-Hunter_2026_12-10-26_008.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Nekome-Nazi-Hunter_2026_12-10-26_009.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Nekome-Nazi-Hunter_2026_12-10-26_010.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Nekome-Nazi-Hunter_2026_12-10-26_011.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Nekome-Nazi-Hunter_2026_12-10-26_012.jpg"
+      ],
+      "focus": {
+        "x": 0.42,
+        "y": 0.244
+      },
+      "nodes": [
+        "games",
+        "nekome-nazi-hunter",
+        "action",
+        "war",
+        "single-player",
+        "ps5",
+        "xbox-series",
+        "pc",
+        "release-date",
+        "grindhouse"
+      ]
+    },
+    {
+      "id": "rdr-path-of-exile-2-s-1-0-patch-notes-are-36",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "live",
+      "importance": 3,
+      "title": "Path of Exile 2 1.0 patch brings 36,000-word notes",
+      "dek": "Full release December 11 adds final acts and two classes.",
+      "body": [
+        "Early access began in 2024."
+      ],
+      "date": "2026-12-08",
+      "when": "2026-12-11",
+      "tags": [
+        "path of exile 2"
+      ],
+      "genre": "Action RPG",
+      "source": "PC Gamer",
+      "url": "https://pcgamer.com/games/rpg/path-of-exile-2s-1-0-patch-notes-are-36-000-words-long-heres-what-you-need-to-know-before-launch",
+      "image": "https://cdn.mos.cms.futurecdn.net/B5VRFa6jD3SfMuD84K8N2H-1920-80.jpg",
+      "video": {
+        "id": "DIvu2oVc7jY",
+        "kind": "video",
+        "title": "Path of Exile 2: Keyboard/Mouse & Controller Hotswapping",
+        "by": "Path of Exile",
+        "thumb": "https://i.ytimg.com/vi/DIvu2oVc7jY/maxresdefault.jpg"
+      },
+      "random": true,
+      "added": "2026-12-12",
+      "focus": {
+        "x": 0.5,
+        "y": 0.15
+      },
+      "nodes": [
+        "games",
+        "path-of-exile-2",
+        "action-rpg",
+        "patch-notes",
+        "release-date",
+        "early-access"
+      ]
+    },
+    {
+      "id": "rdr-final-fantasy-7-revelation-s-game-awards",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "FF7 Revelation trailer teases Kadaj",
+      "dek": "A teenage Sephiroth-like figure appears at the end.",
+      "body": [
+        "Kadaj is one of three shards of Sephiroth's soul."
+      ],
+      "date": "2026-12-10",
+      "tags": [
+        "final fantasy 7"
+      ],
+      "genre": "RPG",
+      "source": "GamesRadar+",
+      "url": "https://gamesradar.com/games/final-fantasy/final-fantasy-7-revelations-game-awards-trailer-is-for-the-dozens-of-advent-children-fans-out-there",
+      "image": "https://cdn.mos.cms.futurecdn.net/Gns7ahZtKawCCSwLTW3UWW-1920-80.jpg",
+      "random": true,
+      "added": "2026-12-12",
+      "photos": [
+        "https://cdn.mos.cms.futurecdn.net/Gns7ahZtKawCCSwLTW3UWW-1920-80.jpg",
+        "https://img.youtube.com/vi/qWS8wAAXM1w/maxresdefault.jpg"
+      ],
+      "focus": {
+        "x": 0.64,
+        "y": 0.297
+      },
+      "nodes": [
+        "games",
+        "final-fantasy-vii-revelation",
+        "trailer",
+        "rpg",
+        "kadaj",
+        "sephiroth"
+      ]
+    },
+    {
+      "id": "rdr-cyberpunk-night-city-stories-animated-an",
+      "franchise": "radar",
+      "kind": "tv",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Cyberpunk anthology series coming to Netflix",
+      "dek": "Eight animated episodes in 2027.",
+      "body": [
+        "Bartosz Sztybor is showrunner. Reeves appears in 'The Pen & The Sword'."
+      ],
+      "date": "2026-12-10",
+      "tags": [
+        "cyberpunk",
+        "netflix"
+      ],
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/cyberpunk-night-city-stories-animated-anthology-series-announced",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Cyberpunk-NCS-Ann_12-10-26.jpg",
+      "random": true,
+      "added": "2026-12-12",
+      "nodes": [
+        "tv",
+        "cyberpunk-anthology",
+        "netflix",
+        "animation",
+        "cyberpunk-2077",
+        "sci-fi",
+        "bartosz-sztybor",
+        "release-date"
+      ]
+    },
+    {
+      "id": "rdr-josef-fares-drops-a-couple-f-bombs-annou",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "It Takes Another Two announced for 2028",
+      "dek": "Hazelight teases its co-op sequel.",
+      "body": [
+        "Hazelight showed a teaser."
+      ],
+      "date": "2026-12-10",
+      "tags": [
+        "hazelight"
+      ],
+      "genre": "Co-op puzzle",
+      "source": "PC Gamer",
+      "url": "https://pcgamer.com/games/puzzle/josef-fares-drops-a-couple-f-bombs-announces-it-takes-two-sequel",
+      "image": "https://cdn.mos.cms.futurecdn.net/VhEDCGfwejz5wihFkmmooh-1920-80.jpg",
+      "random": true,
+      "added": "2026-12-12",
+      "photos": [
+        "https://cdn.mos.cms.futurecdn.net/VhEDCGfwejz5wihFkmmooh-1920-80.jpg",
+        "https://img.youtube.com/vi/c5oHb1s-aiQ/maxresdefault.jpg"
+      ],
+      "focus": {
+        "x": 0.374,
+        "y": 0.177
+      },
+      "nodes": [
+        "games",
+        "it-takes-another-two",
+        "co-op",
+        "trailer",
+        "release-date",
+        "hazelight"
+      ]
+    },
+    {
+      "id": "rdr-dead-cells-developer-s-co-op-action-rogu",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Windblown 1.0 set for March 4, 2027",
+      "dek": "Motion Twin's co-op roguelike leaves early access.",
+      "body": [
+        "Motion Twin made Dead Cells."
+      ],
+      "date": "2026-12-10",
+      "when": "2027-03-04",
+      "tags": [
+        "windblown"
+      ],
+      "genre": "Roguelike",
+      "source": "GamesRadar+",
+      "url": "https://gamesradar.com/games/roguelike/dead-cells-developers-co-op-action-roguelike-windblown-leaves-early-access-in-march-2027-with-1-0-trailer-revealing-a-whole-new-area-boss-and-more",
+      "image": "https://cdn.mos.cms.futurecdn.net/o9DJgKu3dHc7NmzPE2JhBa-1920-80.jpg",
+      "video": {
+        "id": "lt4V2Qfu6IA",
+        "kind": "video",
+        "title": "Windblown | 1.0 Release Date Trailer | March 4, 2027",
+        "by": "Motion Twin",
+        "thumb": "https://i.ytimg.com/vi/lt4V2Qfu6IA/maxresdefault.jpg"
+      },
+      "random": true,
+      "added": "2026-12-12",
+      "nodes": [
+        "games",
+        "windblown",
+        "co-op",
+        "roguelike",
+        "early-access",
+        "release-date",
+        "motion-twin"
+      ]
+    },
+    {
+      "id": "rdr-sword-fairy-4-remake-sword-fairy-the-twi",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 1,
+      "title": "Sword & Fairy remake dated May 28, 2027",
+      "dek": "The Twin Blades comes to PS5 and PC.",
+      "body": [
+        "It remakes Sword & Fairy 4, a turn-based RPG."
+      ],
+      "date": "2026-12-10",
+      "when": "2027-05-28",
+      "tags": [
+        "sword and fairy"
+      ],
+      "genre": "RPG",
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/sword-fairy-4-remake-sword-fairy-the-twin-blades-launches-may-28-2027-for-ps5-pc",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Sword-Fairy-Twin-Blades_12-10-26.jpg",
+      "random": true,
+      "added": "2026-12-12",
+      "photos": [
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Sword-Fairy-Twin-Blades_12-10-26.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Sword-and-Fairy-The-Twin-Blades_2026_12-10-26_001.jpeg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Sword-and-Fairy-The-Twin-Blades_2026_12-10-26_002.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Sword-and-Fairy-The-Twin-Blades_2026_12-10-26_003.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Sword-and-Fairy-The-Twin-Blades_2026_12-10-26_004.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Sword-and-Fairy-The-Twin-Blades_2026_12-10-26_005.jpeg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Sword-and-Fairy-The-Twin-Blades_2026_12-10-26_006.jpeg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Sword-and-Fairy-The-Twin-Blades_2026_12-10-26_007.jpeg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Sword-and-Fairy-The-Twin-Blades_2026_12-10-26_008.jpeg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Sword-and-Fairy-The-Twin-Blades_2026_12-10-26_009.jpeg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Sword-and-Fairy-The-Twin-Blades_2026_12-10-26_010.jpeg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Sword-and-Fairy-The-Twin-Blades_2026_12-10-26_011.jpeg"
+      ],
+      "nodes": [
+        "games",
+        "sword-and-fairy-4",
+        "rpg",
+        "ps5",
+        "pc",
+        "release-date"
+      ]
+    },
+    {
+      "id": "rdr-chants-of-sennaar-studio-reveals-its-nex",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 1,
+      "title": "Rundisc reveals The Fall of Sil Myrrha",
+      "dek": "Chants of Sennaar studio's next puzzle adventure.",
+      "body": [
+        "It has a Steam listing."
+      ],
+      "date": "2026-12-10",
+      "tags": [
+        "rundisc"
+      ],
+      "genre": "Puzzle adventure",
+      "source": "PC Gamer",
+      "url": "https://pcgamer.com/games/puzzle/chants-of-sennaar-studio-reveals-its-next-game-a-puzzle-adventure-where-youll-ensure-a-citys-survival-or-seal-its-downfall",
+      "image": "https://cdn.mos.cms.futurecdn.net/JHsxZEteNfanP9TcmK8mSf-1920-80.jpg",
+      "random": true,
+      "added": "2026-12-12",
+      "photos": [
+        "https://cdn.mos.cms.futurecdn.net/JHsxZEteNfanP9TcmK8mSf-1920-80.jpg",
+        "https://img.youtube.com/vi/OSNReUs7-1I/maxresdefault.jpg",
+        "https://cdn.mos.cms.futurecdn.net/eBbrUApqr2xs5Brh7NufNU-1600-80.png"
+      ],
+      "focus": {
+        "x": 0.269,
+        "y": 0.328
+      },
+      "nodes": [
+        "games",
+        "the-fall-of-sil-myrrha",
+        "puzzle",
+        "adventure",
+        "pc",
+        "indie"
+      ]
+    },
+    {
+      "id": "rdr-raiden-fighters-remix-collection-coming",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Raiden Fighters Remix Collection hits PC Dec 24",
+      "dek": "Three arcade shooters come to Steam.",
+      "body": [
+        "Features include rapid-fire configuration, Practice Mode and a restart function."
+      ],
+      "date": "2026-12-10",
+      "when": "2026-12-24",
+      "tags": [
+        "raiden fighters"
+      ],
+      "genre": "Shoot 'em up",
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/raiden-fighters-remix-collection-coming-to-pc-on-december-24",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Raiden-Fighters-Remix-Steam_12-10-26.jpg",
+      "random": true,
+      "added": "2026-12-12",
+      "nodes": [
+        "games",
+        "raiden-fighters-remix-collection",
+        "shmup",
+        "pc",
+        "release-date",
+        "action"
+      ]
+    },
+    {
+      "id": "rdr-after-its-demo-was-cancelled-to-avoid-ai",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Drunken Goddess Reflux hits 128,399 players",
+      "dek": "The roguelite is a Steam hit two days after release.",
+      "body": [
+        "Its demo was cancelled over AI cloning fears."
+      ],
+      "date": "2026-12-10",
+      "tags": [
+        "drunken goddess reflux"
+      ],
+      "genre": "Roguelite",
+      "source": "PC Gamer",
+      "url": "https://pcgamer.com/games/roguelike/after-its-demo-was-cancelled-to-avoid-ai-vibe-coders-drunken-goddess-reflux-scores-a-spot-on-steams-most-played-list-with-128-399-concurrent-players-in-just-2-days",
+      "image": "https://cdn.mos.cms.futurecdn.net/wfJJ98tuFh9XAYfNfbJbsH-1920-80.jpg",
+      "random": true,
+      "added": "2026-12-12",
+      "photos": [
+        "https://cdn.mos.cms.futurecdn.net/wfJJ98tuFh9XAYfNfbJbsH-1920-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/qCupYzsmy6kWgopTGA6C5J-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/HeiioBFaPaZMbxEhckFP8J-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/3ssR284BbfvwV6NscPFcxH-1600-80.jpg"
+      ],
+      "nodes": [
+        "games",
+        "drunken-goddess-reflux",
+        "roguelite",
+        "pc",
+        "ai",
+        "business-news"
+      ]
     },
     {
       "id": "rdr-kingdom-hearts-4-launches-late-2027-conf",
@@ -2021,6 +2793,13 @@
       "source": "Gematsu",
       "url": "https://gematsu.com/2026/12/digimon-story-time-stranger-expansion-a-heros-eternal-legacy-story-trailer",
       "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Digimon-Story-DLC_12-12-26.jpg",
+      "video": {
+        "id": "aIUBZ6_AIZA",
+        "kind": "video",
+        "title": "Digimon Story Time Stranger: A Hero’s Eternal Legacy - Story Trailer | PS5 Games",
+        "by": "PlayStation",
+        "thumb": "https://i.ytimg.com/vi/aIUBZ6_AIZA/maxresdefault.jpg"
+      },
       "random": true,
       "added": "2026-12-12",
       "focus": {
@@ -2153,48 +2932,6 @@
         "trailer",
         "pc",
         "interview"
-      ]
-    },
-    {
-      "id": "rdr-star-wars-knights-of-the-old-republic-re",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "upcoming",
-      "importance": 2,
-      "title": "KOTOR Remake confirmed for Xbox and Switch 2",
-      "dek": "Trailer shows PS5, Xbox and Switch 2 versions.",
-      "body": [
-        "Saber Interactive is developing it; it was announced in 2021 as a timed PS5 exclusive.",
-        "Game Pass and 2027 were not confirmed by the trailer."
-      ],
-      "date": "2026-12-10",
-      "tags": [
-        "kotor",
-        "star wars"
-      ],
-      "genre": "RPG",
-      "source": "VGC",
-      "url": "https://videogameschronicle.com/news/star-wars-knights-of-the-old-republic-remake-trailer-confirms-2027-release-xbox-game-pass-on-day-one",
-      "also": [
-        "https://gematsu.com/2026/12/star-wars-knights-of-the-old-republic-remake-re-revealed-for-ps5-xbox-series-switch-2-and-pc"
-      ],
-      "image": "https://www.videogameschronicle.com/files/2026/12/star-wars-kotor.jpg",
-      "random": true,
-      "added": "2026-12-12",
-      "focus": {
-        "x": 0.503,
-        "y": 0.195
-      },
-      "nodes": [
-        "games",
-        "star-wars",
-        "action-rpg",
-        "game-awards",
-        "trailer",
-        "ps5",
-        "pc",
-        "saber-interactive",
-        "aspyr"
       ]
     },
     {
@@ -2990,6 +3727,13 @@
       "source": "GamesRadar+",
       "url": "https://gamesradar.com/games/monster-hunter/monster-hunter-wilds-ascendance-open-beta-test-shadow-drops-at-the-game-awards-capcom-opens-the-gates-ahead-of-dlcs-2027-release",
       "image": "https://cdn.mos.cms.futurecdn.net/8wG3pq72xTz7WooXib2tYa-1920-80.jpg",
+      "video": {
+        "id": "ssuI5cfWY94",
+        "kind": "video",
+        "title": "Monster Hunter Wilds: Ascendance - Open Beta Test Trailer | PS5 Games",
+        "by": "PlayStation",
+        "thumb": "https://i.ytimg.com/vi/ssuI5cfWY94/maxresdefault.jpg"
+      },
       "random": true,
       "added": "2026-12-11",
       "photos": [
@@ -3103,6 +3847,13 @@
       "source": "GameSpot",
       "url": "https://gamespot.com/articles/dawnfire-takes-players-to-a-colorful-fantasy-world-in-new-game-awards-trailer",
       "image": "https://www.gamespot.com/wp-content/uploads/2026/12/Ananta.jpg?w=1280",
+      "video": {
+        "id": "x4JCbv9ZT-w",
+        "kind": "video",
+        "title": "Dawnfire - Announcement Trailer | PS5 Games",
+        "by": "PlayStation",
+        "thumb": "https://i.ytimg.com/vi/x4JCbv9ZT-w/maxresdefault.jpg"
+      },
       "random": true,
       "added": "2026-12-11",
       "nodes": [
@@ -3142,7 +3893,6 @@
       "image": "https://www.videogameschronicle.com/files/2024/10/Astro-Bot-5.jpg",
       "random": true,
       "added": "2026-12-11",
-      "away": "2026-12-12T20:01:18.889Z",
       "nodes": [
         "games",
         "astro-bot",
@@ -3343,7 +4093,6 @@
         "https://cdn.mos.cms.futurecdn.net/tQcDMNUXUgHf9mmmDifb5H-1920-80.jpg",
         "https://img.youtube.com/vi/Y5-9bOc_Lm0/maxresdefault.jpg"
       ],
-      "away": "2026-12-12T20:01:18.889Z",
       "nodes": [
         "film",
         "pokemon-wild-card",
@@ -3423,7 +4172,6 @@
         "x": 0.815,
         "y": 0.126
       },
-      "away": "2026-12-12T20:01:18.889Z",
       "nodes": [
         "games",
         "gta-6",
@@ -3476,6 +4224,72 @@
         "68k-studios",
         "studios"
       ]
+    },
+    {
+      "id": "trl-halo-campaign-evolved-firefight-update",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Halo: Campaign Evolved – Firefight Update Trailer",
+      "dek": "Trailer from Xbox's channel; the same one is on PlayStation and IGN.",
+      "body": [
+        "Fight or fall. Firefight is back and meaner than ever in Halo: Campaign Evolved.",
+        "Each wave of Halo's classic PvE survival gauntlet spawns a bigger, badder batch of alien uglies, and it's up to your team of up to four Spartans to hold the line.",
+        "That is Xbox's own description of the video. The same trailer is on PlayStation and IGN too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-12",
+      "tags": [
+        "trailer",
+        "update"
+      ],
+      "source": "Xbox",
+      "url": "https://www.youtube.com/watch?v=aiCXIZ5u-2o",
+      "image": "https://i.ytimg.com/vi/aiCXIZ5u-2o/maxresdefault.jpg",
+      "video": {
+        "id": "aiCXIZ5u-2o",
+        "kind": "video",
+        "title": "Halo: Campaign Evolved | Firefight Update Trailer",
+        "by": "XBOX",
+        "thumb": "https://i.ytimg.com/vi/aiCXIZ5u-2o/maxresdefault.jpg"
+      },
+      "reel": true,
+      "about": "A game update to Halo: Campaign Evolved that brings back Firefight, Halo's PvE survival mode. Teams of up to four Spartans hold the line against waves of aliens, and each wave brings a bigger batch of enemies than the one before.",
+      "focus": {
+        "x": 0.466,
+        "y": 0.28
+      }
+    },
+    {
+      "id": "trl-happy-holidays-finals",
+      "franchise": "finals",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "HAPPY HOLIDAYS – THE FINALS",
+      "dek": "Trailer from The Finals' channel.",
+      "body": [
+        "From The Finals' channel."
+      ],
+      "date": "2026-12-11",
+      "tags": [
+        "trailer"
+      ],
+      "source": "The Finals",
+      "url": "https://www.youtube.com/watch?v=Me9IIgfx5Cc",
+      "image": "https://i.ytimg.com/vi/Me9IIgfx5Cc/maxresdefault.jpg",
+      "video": {
+        "id": "Me9IIgfx5Cc",
+        "kind": "video",
+        "title": "HAPPY HOLIDAYS | THE FINALS",
+        "by": "THE FINALS",
+        "thumb": "https://i.ytimg.com/vi/Me9IIgfx5Cc/maxresdefault.jpg"
+      },
+      "reel": true,
+      "focus": {
+        "x": 0.584,
+        "y": 0.17
+      }
     },
     {
       "id": "trl-hollow-knight-silksong-sea-of-sorrow-launch",
@@ -3578,6 +4392,36 @@
       }
     },
     {
+      "id": "trl-attack-on-titan-3-launch",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Attack on Titan 3 – Launch Trailer",
+      "dek": "Trailer from PlayStation's channel; the same one is on Xbox, IGN and GameTrailers.",
+      "body": [
+        "Attack on Titan 3 is the riveting culmination of the action game series, depicting the story of Attack on Titan from its Survey Corps beginnings to its dramatic conclusion.",
+        "That is PlayStation's own description of the video. The same trailer is on Xbox, IGN and GameTrailers too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-10",
+      "tags": [
+        "trailer",
+        "launch"
+      ],
+      "source": "PlayStation",
+      "url": "https://www.youtube.com/watch?v=y5RG0Cg9Xvg",
+      "image": "https://i.ytimg.com/vi/y5RG0Cg9Xvg/maxresdefault.jpg",
+      "video": {
+        "id": "y5RG0Cg9Xvg",
+        "kind": "video",
+        "title": "Attack on Titan 3 - Launch Trailer | PS5 Games",
+        "by": "PlayStation",
+        "thumb": "https://i.ytimg.com/vi/y5RG0Cg9Xvg/maxresdefault.jpg"
+      },
+      "reel": true,
+      "about": "A game about the story of Attack on Titan, from the Survey Corps' beginnings to its conclusion. The launch trailer presents this third entry as the culmination of the action game series."
+    },
+    {
       "id": "trl-duskbloods-release-date",
       "franchise": "radar",
       "kind": "game",
@@ -3606,6 +4450,69 @@
       },
       "reel": true,
       "about": "A game about the Bloodsworn of Dusk, supernatural beings given special abilities by the power of blood, who fight at the Dusk of Humanity. This trailer gives the release date for FromSoftware's multiplayer RPG, which has online battles of up to eight players."
+    },
+    {
+      "id": "trl-final-fantasy-vii-revelation-battle-for-plan",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "FINAL FANTASY VII REVELATION – Battle for the Planet Trailer",
+      "dek": "Trailer from Xbox's channel; the same one is on PlayStation.",
+      "body": [
+        "A vast planet awaits. Everything leads here.",
+        "New to the world of FINAL FANTASY VII? For a limited time, purchase the FINAL FANTASY VII Remake Series Trilogy Edition at a limited-time price* and experience the complete trilogy. Get immediate access to FINAL FANTASY VII REMAKE and FINAL FANTASY VII REBIRTH, then receive FINAL FANTASY VII REVELATION when it launches on April 8, 2027.",
+        "That is Xbox's own description of the video. The same trailer is on PlayStation too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-10",
+      "tags": [
+        "trailer"
+      ],
+      "source": "Xbox",
+      "url": "https://www.youtube.com/watch?v=GPMuxakXq8U",
+      "image": "https://i.ytimg.com/vi/GPMuxakXq8U/maxresdefault.jpg",
+      "video": {
+        "id": "GPMuxakXq8U",
+        "kind": "video",
+        "title": "FINAL FANTASY VII REVELATION | Battle for the Planet Trailer",
+        "by": "XBOX",
+        "thumb": "https://i.ytimg.com/vi/GPMuxakXq8U/maxresdefault.jpg"
+      },
+      "reel": true,
+      "about": "A game about the final part of the Final Fantasy VII Remake trilogy, due April 8, 2027. The trailer's story details are sparse. Players new to the series can buy the Trilogy Edition at a limited-time price and get Remake and Rebirth now, with Revelation to follow at launch.",
+      "focus": {
+        "x": 0.405,
+        "y": 0.13
+      }
+    },
+    {
+      "id": "trl-fortnite-x-kung-fu-panda",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Fortnite x Kung Fu Panda – Trailer",
+      "dek": "Trailer from GameTrailers' channel; the same one is on IGN.",
+      "body": [
+        "'Skadoosh!' Check out the Fortnite x Kung Fu Panda trailer, as characters from the DreamWorks Kung Fu Panda animated movie series are coming to Fortnite this week.",
+        "That is GameTrailers' own description of the video. The same trailer is on IGN too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-10",
+      "tags": [
+        "trailer"
+      ],
+      "source": "GameTrailers",
+      "url": "https://www.youtube.com/watch?v=pEQ6afeMsuA",
+      "image": "https://i.ytimg.com/vi/pEQ6afeMsuA/maxresdefault.jpg",
+      "video": {
+        "id": "pEQ6afeMsuA",
+        "kind": "video",
+        "title": "Fortnite x Kung Fu Panda - Official Trailer",
+        "by": "GameTrailers",
+        "thumb": "https://i.ytimg.com/vi/pEQ6afeMsuA/maxresdefault.jpg"
+      },
+      "reel": true,
+      "about": "An update to Fortnite that brings in characters from DreamWorks' Kung Fu Panda animated movie series. The crossover arrives this week, and the trailer shows the collaboration."
     },
     {
       "id": "trl-how-to-train-your-dragon-2-mason-thames-gera",
@@ -3672,6 +4579,41 @@
       "about": "A game about Spyro the Dragon, stranded in the realm of Emestria, where long-dormant magick has suddenly awakened. It is an all-new adventure. The trailer shows the world, from tranquil valleys to battle-scarred sands, and opens pre-orders."
     },
     {
+      "id": "trl-stage-tour-launch",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Stage Tour – Launch Trailer",
+      "dek": "Trailer from PlayStation's channel; the same one is on IGN.",
+      "body": [
+        "Stage Tour is available now on PlayStation®5!",
+        "No instrument controller required. Rock out with a DualSense® wireless controller, plug in a compatible legacy guitar controller, or take the stage with the new range of official Stage Tour hardware. Play solo or with up to four players locally, online, or cross-platform.",
+        "That is PlayStation's own description of the video. The same trailer is on IGN too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-10",
+      "tags": [
+        "trailer",
+        "launch"
+      ],
+      "source": "PlayStation",
+      "url": "https://www.youtube.com/watch?v=kyawsvqy1rw",
+      "image": "https://i.ytimg.com/vi/kyawsvqy1rw/maxresdefault.jpg",
+      "video": {
+        "id": "kyawsvqy1rw",
+        "kind": "video",
+        "title": "Stage Tour - Launch Trailer | PS5 Games",
+        "by": "PlayStation",
+        "thumb": "https://i.ytimg.com/vi/kyawsvqy1rw/maxresdefault.jpg"
+      },
+      "reel": true,
+      "about": "A music game for PlayStation 5, now released, that plays without an instrument controller. You can use a DualSense controller, a compatible legacy guitar controller, or new official Stage Tour hardware. Up to four people can play locally, online, or cross-platform.",
+      "focus": {
+        "x": 0.693,
+        "y": 0.165
+      }
+    },
+    {
       "id": "trl-street-fighter-6-tifa-gameplay",
       "franchise": "radar",
       "kind": "game",
@@ -3705,6 +4647,36 @@
         "x": 0.392,
         "y": 0.094
       }
+    },
+    {
+      "id": "trl-tales-of-abyss-reprise-announcement",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Tales of the Abyss Reprise – Announcement Trailer",
+      "dek": "Trailer from Xbox's channel; the same one is on PlayStation.",
+      "body": [
+        "The Score foretold everything. Until now. In a modern reimagining of Tales of the Abyss, defy fate, discover the truth, and join Luke fon Fabre on a journey to confront a destiny he never chose.",
+        "That is Xbox's own description of the video. The same trailer is on PlayStation too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-10",
+      "tags": [
+        "trailer",
+        "announcement"
+      ],
+      "source": "Xbox",
+      "url": "https://www.youtube.com/watch?v=TmbfUPWsHhk",
+      "image": "https://i.ytimg.com/vi/TmbfUPWsHhk/maxresdefault.jpg",
+      "video": {
+        "id": "TmbfUPWsHhk",
+        "kind": "video",
+        "title": "Tales of the Abyss Reprise - Announcement Trailer",
+        "by": "XBOX",
+        "thumb": "https://i.ytimg.com/vi/TmbfUPWsHhk/maxresdefault.jpg"
+      },
+      "reel": true,
+      "about": "A game about Luke fon Fabre, who sets out to confront a destiny he never chose in a world where the Score foretells everything. It is a modern reimagining of Tales of the Abyss, and this announcement trailer reveals it."
     },
     {
       "id": "trl-tomb-raider-legacy-of-atlantis-story",
@@ -4750,6 +5722,212 @@
       "added": "2026-12-08"
     },
     {
+      "id": "mag-pagesix-azkpiqd8nkm",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 1,
+      "title": "Jack Black is always a vibe during his movie press tours",
+      "dek": "Short from Page Six's channel.",
+      "body": [
+        "Jack Black is always a vibe during his movie press tours 🕺 🎥: @backgrid_usa",
+        "Page Six is your source for celebrity news, gossip, entertainment, pop culture, photos, video and more.",
+        "From Page Six's channel."
+      ],
+      "date": "2026-12-11",
+      "tags": [
+        "culture",
+        "short"
+      ],
+      "source": "Page Six",
+      "url": "https://www.youtube.com/shorts/aZkPiQD8nKM",
+      "image": "https://i.ytimg.com/vi/aZkPiQD8nKM/oar2.jpg",
+      "video": {
+        "id": "aZkPiQD8nKM",
+        "kind": "short",
+        "title": "Jack Black is always a vibe during his movie press tours 🕺 #shorts",
+        "by": "Page Six",
+        "thumb": "https://i.ytimg.com/vi/aZkPiQD8nKM/oar2.jpg"
+      },
+      "added": "2026-12-12",
+      "focus": {
+        "x": 0.729,
+        "y": 0.489
+      },
+      "nodes": [
+        "culture",
+        "jack-black",
+        "comedic",
+        "celebrity-gossip",
+        "short"
+      ]
+    },
+    {
+      "id": "mag-ft-pmjk4ulm0da",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 1,
+      "title": "Can Europe and Russia stumble into war? – FT",
+      "dek": "Short from Financial Times's channel.",
+      "body": [
+        "After five years of conflict, could the war in Ukraine escalate further — and spread to the rest of Europe?",
+        "► Enjoying FT content? Get a daily slice of the very best FT journalism with FT Edit. Free for 30 days then just £4.99 a month",
+        "From Financial Times's channel."
+      ],
+      "date": "2026-12-10",
+      "tags": [
+        "business",
+        "short"
+      ],
+      "source": "Financial Times",
+      "url": "https://www.youtube.com/shorts/pMJK4ULm0dA",
+      "image": "https://i.ytimg.com/vi/pMJK4ULm0dA/oar2.jpg",
+      "video": {
+        "id": "pMJK4ULm0dA",
+        "kind": "short",
+        "title": "Can Europe and Russia stumble into war? | FT #shorts",
+        "by": "Financial Times",
+        "thumb": "https://i.ytimg.com/vi/pMJK4ULm0dA/oar2.jpg"
+      },
+      "added": "2026-12-12",
+      "focus": {
+        "x": 0.487,
+        "y": 0.404
+      },
+      "nodes": [
+        "business",
+        "ukraine-war",
+        "war",
+        "politics",
+        "business-news",
+        "short"
+      ]
+    },
+    {
+      "id": "mag-verge-8mm8qv7la94",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 1,
+      "title": "What went wrong with the Ferrari Luce?",
+      "dek": "Short from The Verge's channel.",
+      "body": [
+        "What went wrong with the Ferrari Luce? Ferrari’s CEO says the colors were to blame for its polarizing debut earlier this year, especially the pale blue colorway.",
+        "From The Verge's channel."
+      ],
+      "date": "2026-12-11",
+      "tags": [
+        "tech",
+        "short"
+      ],
+      "source": "The Verge",
+      "url": "https://www.youtube.com/shorts/8MM8Qv7LA94",
+      "image": "https://i.ytimg.com/vi/8MM8Qv7LA94/oar2.jpg",
+      "video": {
+        "id": "8MM8Qv7LA94",
+        "kind": "short",
+        "title": "What went wrong with the Ferrari Luce? #Vergecast",
+        "by": "The Verge",
+        "thumb": "https://i.ytimg.com/vi/8MM8Qv7LA94/oar2.jpg"
+      },
+      "added": "2026-12-12",
+      "focus": {
+        "x": 0.546,
+        "y": 0.389
+      },
+      "nodes": [
+        "tech",
+        "ferrari-luce",
+        "business-news",
+        "short",
+        "ferrari"
+      ]
+    },
+    {
+      "id": "mag-variety-8ml9rqk1990",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 1,
+      "title": "Sebastian Stan says 'The Batman 2' is shooting in chronological order: \"it's harder than I thought.\"",
+      "dek": "Short from Variety's channel.",
+      "body": [
+        "From Variety's channel."
+      ],
+      "date": "2026-12-11",
+      "tags": [
+        "culture",
+        "short"
+      ],
+      "source": "Variety",
+      "url": "https://www.youtube.com/shorts/8Ml9RQK1990",
+      "image": "https://i.ytimg.com/vi/8Ml9RQK1990/oar2.jpg",
+      "video": {
+        "id": "8Ml9RQK1990",
+        "kind": "short",
+        "title": "Sebastian Stan says 'The Batman 2' is shooting in chronological order: \"it's harder than I thought.\"",
+        "by": "Variety",
+        "thumb": "https://i.ytimg.com/vi/8Ml9RQK1990/oar2.jpg"
+      },
+      "added": "2026-12-12",
+      "focus": {
+        "x": 0.527,
+        "y": 0.201
+      },
+      "nodes": [
+        "culture",
+        "sebastian-stan",
+        "superhero",
+        "interview",
+        "short",
+        "the-batman-2"
+      ]
+    },
+    {
+      "id": "mag-insideedition-chaqu5zlj-k",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 1,
+      "title": "What Did Ruby Franke's Son Say After Her Parole Hearing?",
+      "dek": "Short from Inside Edition's channel.",
+      "body": [
+        "Chad Franke is calling his youngest siblings heroes after they faced their mom for the first time since her 2024 conviction.",
+        "From Inside Edition's channel."
+      ],
+      "date": "2026-12-12",
+      "tags": [
+        "culture",
+        "short"
+      ],
+      "source": "Inside Edition",
+      "url": "https://www.youtube.com/shorts/chaQu5ZLj-k",
+      "image": "https://i.ytimg.com/vi/chaQu5ZLj-k/oar2.jpg",
+      "video": {
+        "id": "chaQu5ZLj-k",
+        "kind": "short",
+        "title": "What Did Ruby Franke's Son Say After Her Parole Hearing? #shorts",
+        "by": "Inside Edition",
+        "thumb": "https://i.ytimg.com/vi/chaQu5ZLj-k/oar2.jpg"
+      },
+      "added": "2026-12-12",
+      "focus": {
+        "x": 0.5,
+        "y": 0
+      },
+      "nodes": [
+        "culture",
+        "ruby-franke",
+        "crime",
+        "dark",
+        "grim",
+        "celebrity-gossip",
+        "short",
+        "chad-franke"
+      ]
+    },
+    {
       "id": "mag-wired-jw0s_fzpzn8",
       "franchise": "magz",
       "kind": "article",
@@ -5338,6 +6516,7 @@
       "source": "The New Yorker",
       "url": "https://newyorker.com/culture/postscript/remembering-chris-adrian-the-novelist-and-doctor",
       "image": "https://media.newyorker.com/photos/6b19a3b00a2ad8f7d1ba14d3/master/pass/Englander-Chris-Adrian.jpg",
+      "summary": "A fellow Iowa Writers' Workshop student remembers Chris Adrian, the novelist and doctor, as both kind and mischievous. He once told classmates the writer was the drummer from Ratt, a prank over a bad haircut. The piece recalls a friendship begun when both were twenty-four and starting their writing lives.",
       "added": "2026-12-12",
       "photos": [
         "https://media.newyorker.com/photos/6b19a3b00a2ad8f7d1ba14d3/master/pass/Englander-Chris-Adrian.jpg",
@@ -8930,6 +10109,109 @@
       ]
     },
     {
+      "id": "ps-elle-zendaya-and-timothe-e-chalamet-coordinate-in-edg",
+      "franchise": "shoots",
+      "kind": "shoot",
+      "status": "out",
+      "importance": 2,
+      "title": "Zendaya and Timothée Chalamet Coordinate in Edgy Leather Looks for the Dune: Part Three Press Tour",
+      "dek": "Zendaya’s Dune: Part Three press tour didn’t end with the London premiere on December 9.",
+      "body": [
+        "Zendaya’s Dune: Part Three press tour didn’t end with the London premiere on December 9. Both today and yesterday, the actress stepped out in new leather looks to promote the sci-fi film.",
+        "This evening in London, Zendaya’s stylist, Law Roach, shared a video of her posing in a structural cutout design from Gareth Pugh’s spring/summer 2012 collection, paired with Christian Louboutin shoes.",
+        "The night before, Zendaya and her co-star Timothée Chalamet stepped out in matching black leather outfits for a Dune Q&A at London’s Cineworld IMAX. They arrived at the event separately, with Chalamet wearing a wrinkled leather set that included a funnel jacket, pants, black gloves, and sunglasses."
+      ],
+      "date": "2026-12-12",
+      "tags": [
+        "Fashion",
+        "photoshoot"
+      ],
+      "source": "ELLE",
+      "url": "https://elle.com/culture/celebrities/a74684175/zendaya-timothee-chalamet-leather-outfits-london-dune-photos",
+      "image": "https://hips.hearstapps.com/hmg-prod/images/2eac333d-031c-45eb-8039-18ff438d4617.jpg?resize=1600:*",
+      "added": "2026-12-12",
+      "photos": [
+        "https://hips.hearstapps.com/hmg-prod/images/2eac333d-031c-45eb-8039-18ff438d4617.jpg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/5e96d7d2-30da-4679-9073-4f0a06709504.jpeg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/1a41af7e-7fba-4b70-9dc0-67142168a58e.jpeg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/d02025dd-c415-49e6-bba9-24f3a466aaff.jpeg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/fe2e29f6-df75-4838-8943-3735b487e48d.jpeg?resize=1600:*"
+      ],
+      "focus": {
+        "x": 0.466,
+        "y": 0.15
+      },
+      "nodes": [
+        "photoshoot",
+        "people",
+        "zendaya",
+        "fashion",
+        "glamorous",
+        "timothee-chalamet",
+        "dune-part-three",
+        "sci-fi",
+        "law-roach",
+        "christian-louboutin"
+      ]
+    },
+    {
+      "id": "ps-marieclaire-hailey-bieber-trades-her-winter-coat-for-a-sport",
+      "franchise": "shoots",
+      "kind": "shoot",
+      "status": "out",
+      "importance": 2,
+      "title": "Hailey Bieber Trades Her Winter Coat for a Sporty '90s Windbreaker",
+      "dek": "Right before Thanksgiving , when Hailey Bieber 's new Rhode collection released a limited-edition windbreaker , I figured the beauty…",
+      "body": [
+        "Right before Thanksgiving , when Hailey Bieber 's new Rhode collection released a limited-edition windbreaker , I figured the beauty brand founder wouldn't retire the unseasonably sporty silhouette for winter. What's more, on December 10, Bieber lengthened the jacket trend 's lifespan on L.A.'s street style circuit, wearing a sold-out neon orange style . Perhaps she's saving the Rhode windbreaker for an even windier day in West Hollywood.",
+        "During an afternoon coffee run, the Biebers made themselves unmissable in similarly bright shades. Opposite her husband's oversized magenta hoodie and pink sweatpants, she wore Polo Ralph Lauren's Water-Resistant Fleece-Lined Jacket . According to the New York-based brand, the baggy high-collar bomber was inspired by a \"vintage Polo jacket from the ’90s and updated with an aviation-style pocket at the right sleeve.\" The interior is lined with cobalt blue fleece.",
+        "She let the jacket's striking orange shade do all the talking, styling it with black yoga pants and (what seem to be) her chunky Nike Shox TL Sneakers . ( Bella Hadid is also a fan of wearing the supportive running shoes with leggings and sporty outerwear.)"
+      ],
+      "date": "2026-12-12",
+      "tags": [
+        "Fashion",
+        "photoshoot"
+      ],
+      "source": "Marie Claire",
+      "url": "https://marieclaire.com/fashion/celebrity-style/hailey-bieber-winter-windbreaker-polo-ralph-lauren",
+      "image": "https://cdn.mos.cms.futurecdn.net/QrV2HAeUVmojMGn99Yo2mV-1600-80.jpg",
+      "added": "2026-12-12",
+      "photos": [
+        "https://cdn.mos.cms.futurecdn.net/QrV2HAeUVmojMGn99Yo2mV-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/NrFmcCJBHGpAAXwypfmJSP-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/XuHkQNbHAcRBkGTGezK8hX-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/pVVo4MsFsvr62UhTMXuULL-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/ytPRR4xhqjr4JxxNaD4t2b-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/C5hwCLEpXwsZDtEKx8dnck-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/bQTkYNwyx5PwYouvgCavri-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/jxfzYfYbVr2ex5asU5PENX-1600-80.png",
+        "https://cdn.mos.cms.futurecdn.net/nr7Gm6Fyy3i8t2i7iBoSSh-1600-80.webp",
+        "https://cdn.mos.cms.futurecdn.net/FvNfkJij6sYgDdUKk4Ehic-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/wxw55WNiDrFXYcwXhYxgkW-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/owKWvKwYFdzDTA22YtMpGN-1600-80.png",
+        "https://cdn.mos.cms.futurecdn.net/3TsWtZY2NedAyj582FEGLK-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/jccVLsy7BkBGR8Kbs4eYrk-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/ZM5AA4SVWFbudF6LUG5LjX-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/WDmFz5tRcj7Z5QHL3aE5LC-1600-80.jpg"
+      ],
+      "focus": {
+        "x": 0.481,
+        "y": 0.192
+      },
+      "nodes": [
+        "photoshoot",
+        "people",
+        "hailey-bieber",
+        "fashion",
+        "glamorous",
+        "rhode",
+        "celebrity-gossip",
+        "urban",
+        "trend",
+        "brand"
+      ]
+    },
+    {
       "id": "ps-marieclaire-zendaya-finds-an-unexpected-style-twin-in-timoth",
       "franchise": "shoots",
       "kind": "shoot",
@@ -10283,14 +11565,14 @@
     {
       "franchise": "descendant",
       "label": "Season 4 Episode 3",
-      "name": "Regular reruns begin, with a rebalance; Nightmare Launcher r",
+      "name": "Regular reruns begin with a rebalance; Nightmare Launcher re",
       "state": "expected",
       "window": "January 2027",
-      "now": "Season 4 Episode 2 liv",
+      "now": "1.4.11 is live",
       "source": "tfd.nexon.com",
       "url": "https://tfd.nexon.com/en/news/3598247",
       "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2074920/0d3a1011d4b069e509d8a5b0d712940c8e986576/capsule_616x353.jpg?t=1794892609",
-      "asked": "tfd-the-first-descendant-hotfix-1-4-11b",
+      "asked": "tfd-the-first-descendant-update-1-4-11",
       "video": {
         "id": "tLot3qGLic4",
         "kind": "video",
@@ -10300,17 +11582,22 @@
       },
       "also": [
         "https://www.youtube.com/watch?v=tLot3qGLic4",
+        "https://store.steampowered.com/news/app/2074920/view/1851729137113011",
         "https://store.steampowered.com/news/app/2074920/view/1851729137117874"
       ]
     },
     {
       "franchise": "finals",
       "label": "Season 13",
-      "state": "tba",
-      "source": "THE FINALS (Embark Studios)",
+      "state": "expected",
+      "window": "Late January",
+      "now": "12.7.0 is live",
+      "source": "ggseason.com",
+      "url": "https://ggseason.com/thefinals/",
       "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2073850/0048d02ed92d8c2aa38af578ddec7510ece8d034/capsule_616x353.jpg?t=1796292146",
-      "asked": "tf-nvidia-finally-launches-reflex-2-in-the",
+      "asked": "tf-jingle-blast-is-live-with-update-12-7-0",
       "also": [
+        "https://store.steampowered.com/news/app/2073850/view/1851729137113873",
         "https://pcgamer.com/hardware/nvidia-finally-launches-reflex-2-in-the-finals-claims-up-to-74-percent-latency-reduction-and-hopefully-more-games-to-join-soon"
       ]
     },
@@ -10334,6 +11621,17 @@
       "also": [],
       "item": "zzz-version-3-4-the-finality-of-the-day-upda",
       "checked": "2026-12-12"
+    },
+    {
+      "franchise": "radar",
+      "label": "Tomb Raider: Legacy of Atlantis",
+      "state": "dated",
+      "at": "2027-02-12",
+      "source": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Tomb_Raider:_Legacy_of_Atlantis",
+      "also": [],
+      "item": "trl-tomb-raider-legacy-of-atlantis-story",
+      "checked": "2026-12-12"
     }
   ],
   "cover": {
@@ -10346,7 +11644,7 @@
     "url": "https://store.steampowered.com/app/2073850/",
     "trailer": 257470601
   },
-  "run": "refresh",
+  "run": "full",
   "led": [
     "zzz-version-3-4-the-finality-of-the-day-upda",
     "cod-call-of-duty-modern-warfare-4-season-1-r",
