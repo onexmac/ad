@@ -36,6 +36,13 @@ The bugs Marcos reported come first in the version that fixed them: his words, t
 
 Open: none.
 
+## 0.8.0 · 2026-12-13 09:12
+
+**Claude:** The run's cover step now asks one question first: can we fetch the video? A cover without a clip no longer counts as the day's cover.
+
+- `edition.mjs` (in `_s2/around/`): a cover without a clip is no cover, so the next run cuts one; the cover always has footage (Updatr 4.9.4: Marcos, 13 Dec: "it has to be able to fetch video to create the cover short"). The copy in `_s2/` is refreshed.
+- Shipped with Updatr 4.9.4, in one push.
+
 ## 0.7.9 · 2026-12-12 16:02
 
 **Claude:** `photoOf` learned that a picture's size in its name is still the same picture, on any WordPress, not only the ones that keep the usual folder. Twelve copies of two shots become eight real ones.
