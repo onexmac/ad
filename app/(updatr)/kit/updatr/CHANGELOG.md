@@ -78,7 +78,7 @@ Still open: 2.5.9's clock waits for its GitHub token in the Vercel project (`UPD
 - If not one story in the issue has footage that cuts, the edition keeps the clip it had; it never puts a still in its place.
 - A cover without a clip, as this morning's was, counts as none: the next run cuts one (`scripts/updatr/edition.mjs`).
 - Today's cover was cut again: Zenless Zone Zero, the "Version 3.4 Teaser: The Finality of the Day", 2.4 s from 89.6 s, swung.
-- s2 Engine 0.8.0 shows the change. Shipped in one push with it.
+- s2 Engine 0.8.0 shows the change. Shipped in one push with it. ([#517](https://github.com/onexmac/ad/pull/517))
 
 ## 4.9.3 · 2026-12-12 16:02
 
