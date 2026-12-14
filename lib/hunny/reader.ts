@@ -868,8 +868,11 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     // the author and year alone in a foil of their own (book.ts, `Cover.by`)
     const bf = b.cover.words || b.cover.by ? ` data-foil="${b.cover.words ?? b.cover.by}"` : "";
     const plate = card.querySelector<HTMLElement>(".bk-plate")!;
-    plate.classList.toggle("fill", !!art?.fill);
-    plate.innerHTML = `
+    plate.classList.toggle("fill", !!art?.fill && !b.cover.script);
+    plate.classList.toggle("script", !!b.cover.script);
+    // a script cover is its title and nothing else (book.ts, `Cover.script`)
+    if (b.cover.script) plate.innerHTML = `<h2 class="lib-title"${wf}>${b.title}</h2>`;
+    else plate.innerHTML = `
         <div class="lib-art"${art?.size && !art.fill ? ` style="height:${art.size}cqi"` : ""}>${art ? `<span class="ink" data-src="${addr(art.src)}"${art.fade ? ` data-fade="${art.fade}"` : ""}${art.baked ? " data-baked" : ""} style="aspect-ratio:${art.w}/${art.h}"></span>` : ""}</div>
         <h2 class="lib-title"${wf}>${b.title}</h2>
         ${b.subtitle ? `<i class="lib-orn"${wf}></i><p class="lib-sub"${wf}>${b.subtitle}</p>` : art?.fill ? `<i class="lib-orn"${wf}></i>` : ""}

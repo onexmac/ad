@@ -482,7 +482,7 @@ function measure(cover: HTMLElement, w: number, h: number): Op[] | null {
         k: "t",
         font: `${cs.fontStyle} ${cs.fontWeight} ${at}px ${cs.fontFamily}`,
         z: size / at,
-        face: el.classList.contains("lib-title") ? "title" : el.classList.contains("lib-sub") ? "sub" : el.classList.contains("lib-by") ? "by" : "",
+        face: el.classList.contains("lib-title") ? (plate.classList.contains("script") ? "" : "title") : el.classList.contains("lib-sub") ? "sub" : el.classList.contains("lib-by") ? "by" : "",
         size,
         ...(el.dataset.foil ? { w: 1 as const } : {}),
         a: alphaOf(cs.color) * (parseFloat(cs.opacity) || 1),
