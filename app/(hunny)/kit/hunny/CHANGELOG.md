@@ -63,7 +63,7 @@ The Book of Hunny's text is copied here from `onexmac/magi` (`books_of_hunny/hun
 - **Bug fix.** Marcos, 14 Dec: "the 2 next to the 4 should have the same size, is kinda hard to read it as 24 de Rethe"
   - Cause: a chapter's first paragraph takes a drop cap from its first letter, and a date's first letter is only its first figure.
   - Don't: set a drop cap on a paragraph that opens on a number.
-- A first paragraph that opens on a figure now has no drop cap: its line starts flush, the date in bold at the text's size, as every other day in the diary. Every other book keeps its drop caps. Shipped in the same push as 3.2.4 and 3.2.5.
+- A first paragraph that opens on a figure now has no drop cap: its line starts flush, the date in bold at the text's size, as every other day in the diary. Every other book keeps its drop caps. Shipped in the same push as 3.2.4 and 3.2.5. ([#521](https://github.com/onexmac/ad/pull/521))
 
 ## 3.2.5 · 2026-12-14 07:54
 
@@ -71,7 +71,7 @@ The Book of Hunny's text is copied here from `onexmac/magi` (`books_of_hunny/hun
 
 Asked by Marcos, 14 Dec: "can we make the title smaller on the first page (before index)"
 
-- The title on the title page is set so its longest word fills at most 85% of the text's measure. HOBBITACIONES goes from about 37 px, running past the margins into the frame's edge, to about 27 px on an iPhone 15 Pro. A short title, which already fit, keeps its 2.15em. Shipped in the same push as 3.2.4 and 3.2.6.
+- The title on the title page is set so its longest word fills at most 85% of the text's measure. HOBBITACIONES goes from about 37 px, running past the margins into the frame's edge, to about 27 px on an iPhone 15 Pro. A short title, which already fit, keeps its 2.15em. Shipped in the same push as 3.2.4 and 3.2.6. ([#521](https://github.com/onexmac/ad/pull/521))
 
 ## 3.2.4 · 2026-12-14 07:53
 
@@ -80,7 +80,7 @@ Asked by Marcos, 14 Dec: "can we make the title smaller on the first page (befor
 - **Bug fix.** Marcos, 14 Dec, a screenshot of the frame shrunk to a bare strip above the keyboard: "There's this bug when I open the keyboard with vvv in hunny app"
   - Cause: the frame's foot followed the visual viewport, which the keyboard shortens, so the frame shrank to sit above it; the phone also slid the page up to the line being typed, so the frame was cut a second time from the top. What was left was a short strip, and the pages were laid again for it, empty of words.
   - Don't: count a keyboard as a bar in the frame's foot.
-- While a word is being typed (a page's words, a field), or whenever the visual viewport is short by more than 150 px, which no bar is, the frame keeps its size and the keyboard covers its foot. The phone slides the page to the line being typed, and the frame's top is drawn again below the cut, now below the status bar too. The pages are not laid again while typing. The frame is measured again as the focus comes and goes, and once more after the keyboard has gone down. Shipped in the same push as 3.2.5 and 3.2.6. Not tried on an iPhone yet.
+- While a word is being typed (a page's words, a field), or whenever the visual viewport is short by more than 150 px, which no bar is, the frame keeps its size and the keyboard covers its foot. The phone slides the page to the line being typed, and the frame's top is drawn again below the cut, now below the status bar too. The pages are not laid again while typing. The frame is measured again as the focus comes and goes, and once more after the keyboard has gone down. Shipped in the same push as 3.2.5 and 3.2.6. Not tried on an iPhone yet. ([#521](https://github.com/onexmac/ad/pull/521))
 
 ## 3.2.2 · 2026-12-14 07:43
 
