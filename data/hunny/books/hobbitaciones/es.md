@@ -48,6 +48,8 @@ Todavía no sé para qué escribo, pero ya no me siento tan chiquito.
 
 **9 de Astron.** Pan de los jueves. Cuatro tazas de harina, una y media de agua tibia, sal en la palma de la mano y un puño de la madre del pan que Rose guarda en la alacena. Se amasa hasta que deje de pegarse en los dedos, se tapa con un trapo junto al fogón y se deja hasta que doble. No hay manera de apurarla: mamá decía que la masa sabe cuándo uno está impaciente, y se pone terca. Horno bien caliente, hasta que suene hueco cuando se le golpea por abajo.
 
+**13 de Astron.** Hoy, contando los días para la lista, me di cuenta de que el 6 cumplí cuarenta y uno. Ese día bailaron debajo del árbol de papá, en el Campo de la Fiesta, unos porque dicen que es el cumpleaños de papá y otros porque fue el día que floreció. Yo estuve en la huerta. Y nadie se acordó, como todos los años. Yo tampoco.
+
 **19 de Astron.** Conté las cebollas de pasada y me dieron once. Las volví a contar despacio y eran doce. Había una cebolla entre los tomates.
 
 **28 de Astron.** Ruby y Daisy otra vez peleando por la vajilla azul de mamá. Desde que ella no está, la mesa del domingo se pelea más de lo que se come. Hoy se la voy a llevar a Ela.
@@ -315,6 +317,8 @@ En la noche volví a la lista de Rethe y taché lo último.
 **1 de Astron.** Mañana toca sembrar papas.
 
 **2 de Astron.** Sembramos las papas, Hamfast y yo, un surco cada uno. Él los mide con el ojo y yo con el pie, y quedaron igual de derechos. Dice que el mío de casualidad.
+
+**13 de Astron.** Otra vez una semana tarde: el 6 cumplí cuarenta y dos. Papá contaba que nací en Gondor, en la ciudad blanca, a los pocos días de que llegaron, y que esa noche tocaron las campanas. No por mí, decía, que allá tocan por todo. Soy el único de los trece que no nació en la Comarca, y el que menos se acuerda de cuándo.
 
 **20 de Astron.** Carta de Berry, de Los Gamos. El tío Merry y el tío Pippin les dejan todo a sus hijos y se van al Sur por el Vado de Sarn. Dicen que los mandó llamar el rey de los caballos, que se está muriendo. Papá habría querido ir con ellos. Antes de irse hacen un banquete en Casa Brandi, y estamos todos invitados.
 
@@ -1725,11 +1729,17 @@ Las papas de siembra de la ventana redonda ya tienen brotes del largo de un dedo
 
 **2 de Astron.** Sembramos las papas, Hamfast, el sobrino y yo, un surco cada uno, la papa a un palmo y los brotes para arriba. Antes de dejarnos empezar, Hamfast estiró un mecate de punta a punta del bancal, para que no saliera ningún surco torcido. Dice que torcidos ya hubo. El sobrino tapaba con la pala más rápido de lo que yo abría. Yo a su edad también tapaba antes de que abrieran.
 
+**4 de Astron.** Martes. Cuando salí del gallinero, Raya estaba en la puerta de la cocina con harina hasta los codos. Me preguntó qué quiero. Le pregunté que para qué. Me dijo que eso no se pregunta, que contestara. No supe. Le dije que algo para la huerta, supongo. Se metió a la cocina sin decir nada más. Hasta el portón olía a anís.
+
 **5 de Astron.** Mercado. Raya me contó trece. No dije nada, y ella tampoco.
 
 **6 de Astron.** Jueves. Hice el pan temprano, porque en la tarde era el baile debajo del árbol de plata, el que sembró papá, que ya empieza a echar la flor amarilla. Fue media Colina y medio Delagua, y tocaron dos violines de Delagua y un tambor de los Coto. Yo me senté en la banca con Hamfast, a ver, por las rodillas.
 
-Raya llegó con la gente de ella y vino derecho a la banca. Me dijo:
+Raya llegó con la gente de ella y vino derecho a la banca, con una canasta tapada con un trapo. Traía una torta de miel, bizcochos de anís, tartaletas de grosella y un budín de pan todavía tibio, todo hecho en su cocina desde el sábado, con la luz prendida antes de que aclarara. Dijo que eran para mí, porque hoy cumplo cuarenta y cuatro. No me acordaba. Hamfast tampoco, y se quedó viendo la canasta.
+
+Debajo de los dulces venía otra cosa, envuelta en papel de estraza: un desplantador y una navaja de podar, nuevos, con los mangos de avellano que torneó su papá. Le dije que así no se hace, que el que cumple es el que regala. Me dijo que en la Colina nadie se acuerda de mi cumpleaños, ni yo, así que alguien tiene que empezar por el otro lado, y que empezaba ella.
+
+Le di las gracias. Se las volví a dar, y a la tercera me dijo que ya. Tuve el desplantador en la mano hasta que Hamfast me lo quitó, para que no me sentara encima. Después me dijo:
 
 —Usted, a bailar.
 
@@ -2182,6 +2192,8 @@ Hamfast hizo la cuenta de la Candelaria: a esta altura tiene que quedar la mitad
 —Ya voy, Lola.
 
 Esta vez la pisé yo, una vez. Se rió igual, y me dijo que ya era hora. Las rodillas aguantaron tres piezas. La cuarta la vi sentado, con un pastel.
+
+El pastel era de ella. Se acordó otra vez: trajo la canasta llena, como el año pasado, de dulces que hizo desde el lunes, y el martes me había preguntado qué quiero. Tampoco supe. Me regaló una regadera de cobre, con la flor de agujeros finitos, para los almácigos. Le di las gracias, y esta vez no le dije que así no se hace.
 
 **9 de Astron.** Domingo. Lola le puso nombre a mi gallo, que no tenía, porque yo a los gallos no les pongo. Le dice Hamfast, porque se para en la cerca a ver todo lo que uno hace, y no ayuda. Hamfast todavía no sabe.
 

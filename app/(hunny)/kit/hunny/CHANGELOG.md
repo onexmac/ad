@@ -56,6 +56,18 @@ Open: from Marcos's notes on Bees of 5 Dec, still to be drawn: Mica smaller on t
 
 The Book of Hunny's text is copied here from `onexmac/magi` (`books_of_hunny/hunny.md` and `miel.md`), with Marcos's yes (3 Dec). `magi` stays the source: when the book changes there, copy it again, leaving out the author's working note.
 
+## 3.2.7 · 2026-12-14 08:45
+
+**Claude:** Tolman has a birthday now, which is more than he can say for himself: he keeps missing it. Born in Gondor, on the day the whole Shire dances for somebody else.
+
+Asked by Marcos, 14 Dec: "We need a birthday for tolman"; "Everybody forgets his birthday, even himself. Before pallando he remembers a week later. Once he is with Raya she does and cooks lots of deserts days before and asks tolman what he wants, he isn't sure, I guess tools for the garden, he is very grateful"; "Y nadie se acordó cómo todos los años"; "Yes he was born in Gondor"; "Lola is the one that starts giving presents to the birthday hobbit instead of the other way around with tolman"; "Go astron the 6th".
+
+- Hobbitaciones, copied again from the diary's own files: Tolman was born in Minas Tirith on 6 Astron 1442, the day the Westfarthing dances under his father's mallorn. Four days gain a word or a scene:
+  - 13 Astron 1483 and 1484: he finds out a week late. "Y nadie se acordó, como todos los años."
+  - 4 Astron 1486: Raya, floured to the elbows, asks him what he wants; he says something for the garden, he supposes.
+  - 6 Astron 1486: a basket of her sweets, and under it a trowel and a pruning knife with hazel handles. In the Shire the one with the birthday gives the presents; she starts it the other way round, and he thanks her three times.
+  - 6 Astron 1487: she remembers again, with a copper watering can for the seedlings.
+
 ## 3.2.6 · 2026-12-14 07:55
 
 **Claude:** Tolman's days read whole again: a chapter that opens on a date starts flush, its figures all one size. The 2 has stopped lording it over the 4.
