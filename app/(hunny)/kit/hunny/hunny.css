@@ -829,21 +829,19 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 /* a block's words, changed (reader.ts, openEdit): a page of its own over the book, the keyboard up; it rises in
    and sinks out on the frame's own ground, so nothing inside it has a corner to keep */
 /* a reader whose words can be changed (reader.ts, "the words, changed where they stand"): the words are typed in where
-   they stand, and the first change brings Revert and Save in at the frame's top right. The frame's corner is 28 and
-   the keys stand 10 from both its edges: harmonics(28, 10) = 18, so the row is a pill 36 tall; its keys sit 4 inside
-   it, harmonics(18, 4) = 14, pills 28 tall. */
+   they stand, and the first change brings Revert and Save in at the frame's top right, in a panel dressed as the bar
+   at its foot (.hb-dock): 8 from the frame's edges, so harmonics(28, 8) = 20, the bar's own radius; its keys are
+   rounded squares 6 inside it, harmonics(20, 6) = 14. */
 .pg-text [contenteditable] { outline: none; caret-color: var(--accent); }
-.ed-keys { position: absolute; top: var(--ky, 10px); right: 10px; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; z-index: 20; display: flex; gap: 2px; padding: 4px; border-radius: 18px; background: var(--surf); color: var(--ink); box-shadow: 0 0 0 1px var(--line), 0 8px 24px rgba(0, 0, 0, .14); transform-origin: 100% 0; opacity: 0; transform: scale(.82) translateY(-4px); pointer-events: none; transition: opacity .18s ease, transform .2s ease; }
-.ed-keys.on { opacity: 1; transform: none; pointer-events: auto; transition: opacity .22s ease, transform .46s cubic-bezier(.3, 1.35, .5, 1), top .42s cubic-bezier(.3, 1.15, .5, 1); }
-.ed-keys button { height: 28px; padding: 0 13px; border: 0; border-radius: 14px; background: none; color: inherit; font: 500 14px/28px var(--ui); cursor: pointer; }
-.ed-keys button:active { background: color-mix(in srgb, var(--ink) 9%, transparent); }
+.ed-keys { position: absolute; top: 8px; right: 8px; z-index: 20; display: flex; gap: 4px; padding: 6px; border-radius: 20px; background: var(--surf); color: var(--ink); box-shadow: 0 0 0 1px var(--line), 0 10px 34px rgba(0, 0, 0, .10); -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; transform-origin: 100% 0; opacity: 0; transform: scale(.82) translateY(-4px); pointer-events: none; transition: opacity .18s ease, transform .2s ease; }
+.ed-keys.on { opacity: 1; transform: none; pointer-events: auto; transition: opacity .22s ease, transform .46s cubic-bezier(.3, 1.35, .5, 1); }
+.ed-keys button { position: relative; overflow: hidden; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 14px; background: transparent; color: var(--ink); display: grid; place-items: center; cursor: pointer; transition: background .25s ease, transform .4s cubic-bezier(.3, 1.1, .5, 1); }
+.ed-keys button:active { transform: scale(.9); transition-duration: .1s; }
+.ed-keys button svg { position: relative; display: block; }
+.ed-keys .ed-ok { background: var(--accent); color: var(--surf); }
 /* Revert held: it fills from its left over the hold; full, everything since the last save goes back */
-.ed-keys .ed-no { position: relative; overflow: hidden; }
-.ed-keys .ed-no span { position: relative; }
-.ed-keys .ed-no::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: color-mix(in srgb, var(--ink) 16%, transparent); transform: scaleX(0); transform-origin: 0 50%; transition: transform .18s ease; }
+.ed-keys .ed-no::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: color-mix(in srgb, var(--ink) 14%, transparent); transform: scaleX(0); transform-origin: 0 50%; transition: transform .18s ease; }
 .ed-keys .ed-no.hold::before { transform: scaleX(1); transition: transform .65s linear; }
-.ed-keys .ed-ok { background: var(--accent); color: var(--surf); font-weight: 600; }
-.ed-keys .ed-ok:active { background: color-mix(in srgb, var(--accent) 82%, var(--ink)); }
 @media (prefers-reduced-motion: reduce) { .ed-keys, .ed-keys.on { transition: opacity .2s ease; transform: none; } }
 .qt-hint { margin: 10px 0 0; text-align: center; font: italic 400 13px/1.4 var(--face); color: var(--mute); min-height: 1.4em; }
 
