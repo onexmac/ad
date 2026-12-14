@@ -1,0 +1,2483 @@
+{
+  "schemaVersion": 1,
+  "year": 2026,
+  "week": 51,
+  "date": "2026-12-14",
+  "updatedAt": "2026-12-14T07:46:40.117Z",
+  "isSample": false,
+  "items": [
+    {
+      "id": "tfd-summary-of-the-december-7th-mon-develope",
+      "franchise": "descendant",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 3,
+      "title": "Winter Pass opens Dec 17",
+      "dek": "Nexon's Winter Pass starts Dec 17 with Taurus and Serena skins, plus other winter cosmetics.",
+      "body": [
+        "Nexon's Dec 7 dev-stream recap says the Winter Pass event pass opens on December 17. It includes the female universal skin \"Armed Mobility Gear: Taurus\" and Serena's \"Royal Kingston Academy\" skin.",
+        "A Thunderclap item is listed too, but the snippet I have cuts off, so I cannot say which one. No go-live time or time zone was given.",
+        "Questlog's summary of the Nov 17 update also lists for Dec 17: 2026 Skin Contest skins, Nell's premium skin, and desert-island vacation skins for Raven and Monet."
+      ],
+      "date": "2026-12-07",
+      "when": "2026-12-17",
+      "tags": [
+        "winter pass",
+        "skins"
+      ],
+      "genre": "Looter shooter",
+      "source": "Nexon",
+      "url": "https://tfd.nexon.com/en/news/3598247",
+      "also": [
+        "https://questlog.gg/the-first-descendant/en/patch-notes/november-17-update-monet-excava-pulsar",
+        "https://popgeeks.com/the-first-descendant-december-10-update/"
+      ],
+      "image": "https://dszw1qtcnsa5e.cloudfront.net/community/20261207/1e82c4f6-a751-4302-9288-5e3ae80ddf04/17%EC%9A%94%EC%95%BD%EA%B3%B5%EC%A7%80%EA%B3%B5%ED%99%88%EC%83%81%EB%8B%A82108x460.png",
+      "added": "2026-12-14",
+      "nodes": [
+        "the-first-descendant",
+        "looter-shooter",
+        "games",
+        "nexon",
+        "skins",
+        "free-to-play",
+        "season",
+        "release-date"
+      ]
+    },
+    {
+      "id": "tfd-in-game-12-10-thu-event-info",
+      "franchise": "descendant",
+      "kind": "game",
+      "status": "live",
+      "importance": 2,
+      "title": "Winter Soldier Muster attendance event",
+      "dek": "A 49-day attendance event runs to Jan 28, 2027 with Nell and Ines cosmetic rewards.",
+      "body": [
+        "Inven Global reports the \"Winter Soldier Muster Operation\" attendance event runs until January 28, 2027. PopGeeks describes it as a 49-day event.",
+        "Nell's \"Frost Rose\" makeup is the day 14 reward, and Ines's Winter Soldier costume skin comes on day 42."
+      ],
+      "date": "2026-12-11",
+      "tags": [
+        "event",
+        "attendance"
+      ],
+      "genre": "Looter shooter",
+      "source": "Inven Global",
+      "url": "https://www.invenglobal.com/articles/29835/the-first-descendant-updates-3v3-mode-colosseum-a",
+      "also": [
+        "https://popgeeks.com/the-first-descendant-december-10-update/"
+      ],
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2074920/ss_a502e524f9a0e9142ffb38638cb867a7cb448147.1920x1080.jpg?t=1794892609",
+      "added": "2026-12-14",
+      "photos": [
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2074920/ss_a502e524f9a0e9142ffb38638cb867a7cb448147.1920x1080.jpg?t=1794892609",
+        "https://static.invenglobal.com/upload/image/2026/12/11/i1796948947105853.jpeg"
+      ],
+      "nodes": [
+        "the-first-descendant",
+        "looter-shooter",
+        "games",
+        "skins",
+        "new-character",
+        "free-to-play",
+        "release-date"
+      ]
+    },
+    {
+      "id": "cod-mw4-season-2-timing",
+      "franchise": "cod",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "MW4 Season 2 date is an estimate",
+      "dek": "Activision has not confirmed a Season 2 date; esports.gg guesses January 7, 2027.",
+      "body": [
+        "esports.gg reports Activision has not officially confirmed a Season 2 date. Its own estimate is January 7, 2027, based on when the current season expires.",
+        "An earlier fanboydestroy piece expects Season 2 in January or February 2027 and says no date has been named. Treat both as estimates. No time of day is given."
+      ],
+      "date": "2026-12-10",
+      "tags": [
+        "season 2",
+        "estimate"
+      ],
+      "genre": "First-person shooter",
+      "source": "esports.gg",
+      "url": "https://esports.gg/guides/call-of-duty/when-is-season-2-in-modern-warfare-4-warzone-answered/",
+      "also": [
+        "https://fanboydestroy.com/games/call-of-duty-mw4-ranked-play-season-2-release/"
+      ],
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1938090/3b091c0e1911b3b070baa3ae40471a9ec4a98ab7/ss_3b091c0e1911b3b070baa3ae40471a9ec4a98ab7.1920x1080.jpg?t=1797010951",
+      "added": "2026-12-14",
+      "focus": {
+        "x": 0.519,
+        "y": 0.328
+      },
+      "standin": {
+        "from": "Steam",
+        "topic": "Call of Duty"
+      },
+      "nodes": [
+        "call-of-duty",
+        "fps",
+        "games",
+        "modern-warfare-4",
+        "multiplayer",
+        "season",
+        "release-date",
+        "activision"
+      ]
+    },
+    {
+      "id": "stellar-physical-soundtrack",
+      "franchise": "stellar",
+      "kind": "article",
+      "status": "upcoming",
+      "importance": 1,
+      "title": "Stellar Blade physical soundtrack, Dec 21",
+      "dek": "A 189-track, 9-CD soundtrack is up for pre-order and launches December 21, 2026.",
+      "body": [
+        "Noisy Pixel reports pre-orders are open for a physical soundtrack with 189 tracks across 9 CDs. It includes a lenticular card, with limited pre-order extras.",
+        "It launches December 21, 2026. This appears to come from Shift Up, but I did not see the official post, so it is not confirmed here."
+      ],
+      "date": "2026-12-09",
+      "when": "2026-12-21",
+      "tags": [
+        "soundtrack"
+      ],
+      "genre": "Action",
+      "source": "Noisy Pixel",
+      "url": "https://noisypixel.net/stellar-blade-physical-soundtrack-189-tracks-9-cds-pre-orders/",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3489700/ss_2d4ad1a81618920416e7b68d02dc266ac898f144.1920x1080.jpg?t=1776466244",
+      "added": "2026-12-14",
+      "standin": {
+        "from": "Steam",
+        "topic": "Stellar Blade"
+      },
+      "nodes": [
+        "stellar-blade",
+        "action",
+        "games",
+        "shift-up",
+        "release-date",
+        "business-news"
+      ]
+    },
+    {
+      "id": "zzz-3-5-date-estimates",
+      "franchise": "zzz",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Version 3.5 date: sources disagree",
+      "dek": "No official 3.5 date yet; estimates range from Jan 13 to Jan 22, 2027.",
+      "body": [
+        "Game8 says 3.5 will likely release January 22, 2027, likely debuting Cecilia and Hugie. patchcountdown.org lists January 13, 2027, and updatecountdown.info says \"drops Jan 13\".",
+        "None of these is official, and they disagree, so treat all as estimates. No official time was found."
+      ],
+      "date": "2026-11-28",
+      "tags": [
+        "version 3.5",
+        "estimate"
+      ],
+      "genre": "Action RPG",
+      "source": "Game8",
+      "url": "https://game8.co/games/Zenless-Zone-Zero/archives/641208",
+      "also": [
+        "https://patchcountdown.org/zenless-zone-zero/",
+        "https://updatecountdown.info/zenless-zone-zero"
+      ],
+      "image": "https://patchcountdown.org/img/og-default.jpg",
+      "added": "2026-12-14",
+      "focus": {
+        "x": 0.573,
+        "y": 0.218
+      },
+      "nodes": [
+        "zenless-zone-zero",
+        "action-rpg",
+        "games",
+        "patch-notes",
+        "new-character",
+        "release-date"
+      ]
+    },
+    {
+      "id": "tf-jingle-blast-is-live-with-update-12-7-0",
+      "franchise": "finals",
+      "kind": "game",
+      "status": "live",
+      "importance": 2,
+      "title": "Season 12 estimated to end Jan 21",
+      "dek": "Season 12 \"Prime Time\" is live; end date is only a third-party estimate.",
+      "body": [
+        "Season 12 \"Prime Time\" launched Oct 20, and the Jingle Blast event with update 12.7.0 is live. Embark announced no end date as of Oct 20.",
+        "battlepasstrack.com estimates around January 21, 2027, unconfirmed. No Season 13 name or date was found."
+      ],
+      "date": null,
+      "tags": [
+        "season 12"
+      ],
+      "genre": "First-person shooter",
+      "source": "battlepasstrack.com",
+      "url": "https://battlepasstrack.com/the-finals",
+      "also": [
+        "https://gamerstogether.cz/en/the-finals-season-12/",
+        "https://www.youtube.com/shorts/gAkIMzb4yGs"
+      ],
+      "image": "https://clan.akamai.steamstatic.com/images/42849803/70a5b06a2fd373843be10a03ccf4c2b42d1722fd.png",
+      "added": "2026-12-14",
+      "photos": [
+        "https://clan.akamai.steamstatic.com/images/42849803/70a5b06a2fd373843be10a03ccf4c2b42d1722fd.png",
+        "https://battlepasstrack.com/_astro/rocket-league.90d111Ih_2JiKc.webp",
+        "https://battlepasstrack.com/_astro/rocket-league.90d111Ih_2slSoi.webp",
+        "https://battlepasstrack.com/_astro/rocket-league.90d111Ih_PcwEl.webp",
+        "https://battlepasstrack.com/_astro/rocket-league.90d111Ih_24PkI7.webp"
+      ],
+      "nodes": [
+        "the-finals",
+        "arena-shooter",
+        "games",
+        "season",
+        "multiplayer",
+        "competitive",
+        "release-date"
+      ]
+    }
+  ],
+  "suggestions": [
+    {
+      "id": "rdr-behind-the-gran-turismo-7-spec-iv-update",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "live",
+      "importance": 2,
+      "title": "Yamauchi on Gran Turismo 7 Spec IV",
+      "dek": "The series producer explains the thinking behind Spec IV, including Family Mode and a kid-friendly push.",
+      "body": [
+        "Part 2 of the free Spec IV update launched December 10. It brings back the Autumn Ring circuit with new layouts, seven new cars and Family Mode, which teaches driving basics.",
+        "Yamauchi says GT7 still sells steadily five years after launch and player numbers keep growing, so new content for that community came first. He also stressed preserving car culture by creating experiences that resonate with kids, since parents and children often play together."
+      ],
+      "date": "2026-12-10",
+      "when": "2026-12-10",
+      "tags": [
+        "gran turismo 7",
+        "interview"
+      ],
+      "genre": "Racing",
+      "source": "PlayStation Blog",
+      "url": "https://blog.playstation.com/2026/12/10/behind-the-gran-turismo-7-spec-iv-update-an-interview-with-series-producer-kazunori-yamauchi",
+      "image": "https://live.staticflickr.com/65535/55698882991_de2d0253ff_k.jpg",
+      "added": "2026-12-14",
+      "photos": [
+        "https://live.staticflickr.com/65535/55698882991_de2d0253ff_k.jpg",
+        "https://blog.playstation.com/tachyon/2048/12/a58e921979cab87bcfd25f61066736c256919a40.jpg?resize=1088%2C612&crop_strategy=smart&zoom=1",
+        "https://live.staticflickr.com/65535/55698995968_a811b62a8a_k.jpg",
+        "https://live.staticflickr.com/65535/55698995988_76c0167c00_k.jpg",
+        "https://live.staticflickr.com/65535/55699068444_d43b9d87d7_k.jpg",
+        "https://live.staticflickr.com/65535/55698883011_502f2d64d7_k.jpg",
+        "https://live.staticflickr.com/65535/55699068484_92b258ca2f_k.jpg",
+        "https://live.staticflickr.com/65535/55698996018_5384f174fd_k.jpg"
+      ],
+      "focus": {
+        "x": 0.508,
+        "y": 0.246
+      },
+      "nodes": [
+        "games",
+        "gran-turismo-7",
+        "racing",
+        "interview",
+        "family-friendly",
+        "wholesome",
+        "dlc"
+      ]
+    },
+    {
+      "id": "rdr-silver-palace-version-1-0-burned-to-cind",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Silver Palace launches December 14",
+      "dek": "Free-to-play open-world detective ARPG hits mobile, PC and PS5 with 30 million pre-registrations.",
+      "body": [
+        "A launch preview showed content, launch rewards and global collaboration plans. The game is free to play.",
+        "You play a Detective in a Victorian-inspired metropolis driven by a substance called Silverium, teaming with companions."
+      ],
+      "date": "2026-12-05",
+      "when": "2026-12-14",
+      "tags": [
+        "silver palace",
+        "launch"
+      ],
+      "genre": "Open-world ARPG",
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/silver-palace-version-1-0-burned-to-cinders-launch-trailer-details",
+      "also": [
+        "https://www.youtube.com/shorts/ZVsaLX_lH1U"
+      ],
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Silver-Palace_2026_12-05-26_004.jpg",
+      "random": true,
+      "added": "2026-12-14",
+      "photos": [
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Silver-Palace_2026_12-05-26_004.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Silver-Palace_2026_12-05-26_001.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Silver-Palace_2026_12-05-26_002.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Silver-Palace_2026_12-05-26_003.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Silver-Palace_2026_12-05-26_005.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Silver-Palace_2026_12-05-26_006.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Silver-Palace_2026_12-05-26_007.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Silver-Palace_2026_12-05-26_008.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Silver-Palace_2026_12-05-26_009.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Silver-Palace_2026_12-05-26_010.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Silver-Palace_2026_12-05-26_011.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Silver-Palace_2026_12-05-26_012.jpg"
+      ],
+      "nodes": [
+        "games",
+        "silver-palace",
+        "free-to-play",
+        "mobile",
+        "pc",
+        "ps5",
+        "open-world",
+        "mystery",
+        "historical",
+        "release-date"
+      ]
+    },
+    {
+      "id": "rdr-monster-hunter-wilds-ascendance-open-bet",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "live",
+      "importance": 3,
+      "title": "Monster Hunter Wilds: Ascendance beta runs to December 14",
+      "dek": "Open beta offers two hunts, including the new Araketa, through today.",
+      "body": [
+        "The beta previews the expansion arriving next year.",
+        "The trailer showed the Araketa dive-bombing the player."
+      ],
+      "date": "2026-12-10",
+      "when": "2026-12-10",
+      "tags": [
+        "monster hunter wilds",
+        "beta"
+      ],
+      "genre": "Action RPG",
+      "source": "GamesRadar+",
+      "url": "https://gamesradar.com/games/monster-hunter/monster-hunter-wilds-ascendance-open-beta-test-shadow-drops-at-the-game-awards-capcom-opens-the-gates-ahead-of-dlcs-2027-release",
+      "image": "https://cdn.mos.cms.futurecdn.net/8wG3pq72xTz7WooXib2tYa-1920-80.jpg",
+      "random": true,
+      "added": "2026-12-14",
+      "photos": [
+        "https://cdn.mos.cms.futurecdn.net/8wG3pq72xTz7WooXib2tYa-1920-80.jpg",
+        "https://img.youtube.com/vi/I26erRsmm-c/maxresdefault.jpg"
+      ],
+      "nodes": [
+        "games",
+        "monster-hunter-wilds",
+        "monsters",
+        "open-beta",
+        "beta",
+        "dlc",
+        "co-op",
+        "trailer"
+      ]
+    },
+    {
+      "id": "rdr-fromsoftware-announces-armored-core-6-fo",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "FromSoftware announces Armored Core: Prisoner's Vigil",
+      "dek": "Armored Core 6 follow-up arrives in 2027 as the series' largest entry, with co-op.",
+      "body": [
+        "The pre-rendered trailer showed mech combat among megastructures, with a yellow mech and a katana-style melee weapon.",
+        "The tone follows Armored Core 6."
+      ],
+      "date": "2026-12-10",
+      "tags": [
+        "armored core",
+        "fromsoftware"
+      ],
+      "genre": "Mech action",
+      "source": "PC Gamer",
+      "url": "https://pcgamer.com/games/action/fromsoftware-announces-armored-core-6-follow-up-prisoners-vigil",
+      "image": "https://cdn.mos.cms.futurecdn.net/M4t3obqZ265kThQrcF47Ga-1920-80.jpg",
+      "video": {
+        "id": "F5d_0lerlL8",
+        "kind": "video",
+        "title": "ARMORED CORE PRISONER'S VIGIL | Announcement Trailer",
+        "by": "Bandai Namco Entertainment America",
+        "thumb": "https://i.ytimg.com/vi/F5d_0lerlL8/maxresdefault.jpg"
+      },
+      "random": true,
+      "added": "2026-12-14",
+      "photos": [
+        "https://cdn.mos.cms.futurecdn.net/M4t3obqZ265kThQrcF47Ga-1920-80.jpg",
+        "https://img.youtube.com/vi/F5d_0lerlL8/maxresdefault.jpg",
+        "https://cdn.mos.cms.futurecdn.net/VLwsEqtf7CTbbRpTaCR2o9-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/4nLQ58skJBLNYyDwvEKpq9-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/TxQKidDCekYZ5oiBA4Beq9-1600-80.jpg"
+      ],
+      "nodes": [
+        "games",
+        "armored-core-prisoners-vigil",
+        "fromsoftware",
+        "co-op",
+        "trailer",
+        "action",
+        "release-date"
+      ]
+    },
+    {
+      "id": "rdr-three-in-one-short-comedy-adventure-game",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 1,
+      "title": "Quest Quest comedy collection out on Steam",
+      "dek": "Three short adventure games for $8.49 until December 23.",
+      "body": [
+        "The games are Troll Bridge, a riddle typing game, Blorbo's Party, a team-building adventure, and Hotel Botel, a point-and-click mystery.",
+        "Each is meant to be finished in one evening."
+      ],
+      "date": "2026-12-09",
+      "when": "2026-12-09",
+      "tags": [
+        "quest quest",
+        "steam"
+      ],
+      "genre": "Adventure",
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/three-in-one-short-comedy-adventure-games-collection-quest-quest-announced-for-pc-now-available",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Quest-Quest-Launch_12-09-26.jpg",
+      "random": true,
+      "added": "2026-12-14",
+      "focus": {
+        "x": 0.484,
+        "y": 0.23
+      },
+      "nodes": [
+        "games",
+        "adventure",
+        "puzzle",
+        "point-and-click",
+        "mystery",
+        "comedic",
+        "short",
+        "pc"
+      ]
+    },
+    {
+      "id": "rdr-after-more-than-3-years-in-early-access",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Witchfire 1.0 launch date set",
+      "dek": "The Astronauts' roguelite shooter leaves early access after more than three years.",
+      "body": [
+        "Witchfire combines guns, powers and puzzles with roguelite play in a grim fantasy world.",
+        "The Astronauts was founded by People Can Fly veterans."
+      ],
+      "date": "2026-12-11",
+      "when": "2027-02-16",
+      "tags": [
+        "witchfire",
+        "1.0"
+      ],
+      "genre": "Roguelite shooter",
+      "source": "PC Gamer",
+      "url": "https://pcgamer.com/games/fps/after-more-than-3-years-in-early-access-witchfire-the-rpg-shooter-where-you-do-murders-for-the-vatican-is-set-to-launch-in-february",
+      "image": "https://cdn.mos.cms.futurecdn.net/9kHrVWkvexSA3zchspfSgN-1920-80.jpg",
+      "random": true,
+      "added": "2026-12-14",
+      "photos": [
+        "https://cdn.mos.cms.futurecdn.net/9kHrVWkvexSA3zchspfSgN-1920-80.jpg",
+        "https://img.youtube.com/vi/TPX_zvZ497s/maxresdefault.jpg",
+        "https://img.youtube.com/vi/CDHGXgIDUSA/maxresdefault.jpg"
+      ],
+      "focus": {
+        "x": 0.493,
+        "y": 0.156
+      },
+      "nodes": [
+        "games",
+        "witchfire",
+        "roguelite",
+        "fps",
+        "grim",
+        "fantasy",
+        "early-access",
+        "1-0",
+        "release-date",
+        "pc",
+        "puzzle"
+      ]
+    },
+    {
+      "id": "rdr-playstation-s-game-of-the-year-winner-is",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 3,
+      "title": "Astro Bot joins PlayStation Plus on December 15",
+      "dek": "The 2024 Game of the Year winner hits Extra and Premium catalogs.",
+      "body": [
+        "Team Asobi's platformer took top prize at The Game Awards in 2024.",
+        "It is available to Extra and Premium members from December 15."
+      ],
+      "date": "2026-12-09",
+      "when": "2026-12-15",
+      "tags": [
+        "astro bot",
+        "playstation plus"
+      ],
+      "genre": "Platformer",
+      "source": "VGC",
+      "url": "https://videogameschronicle.com/news/playstations-game-of-the-year-winner-is-coming-to-playstation-plus",
+      "image": "https://www.videogameschronicle.com/files/2024/10/Astro-Bot-5.jpg",
+      "random": true,
+      "added": "2026-12-14",
+      "nodes": [
+        "games",
+        "astro-bot",
+        "ps-plus",
+        "platformer",
+        "family-friendly",
+        "the-game-awards",
+        "release-date",
+        "game-awards"
+      ]
+    },
+    {
+      "id": "rdr-path-of-exile-2-s-1-0-free-to-play-launc",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Path of Exile 2 hits nearly 630,000 Steam players",
+      "dek": "The 1.0 free-to-play launch set a new peak, 18th highest in Steam history.",
+      "body": [
+        "It passed Apex Legends, Hollow Knight Silksong, Fallout 4 and Terraria, but trails Marvel Rivals. Console players are not counted.",
+        "The patch notes ran over 35,000 words, covering 24 new areas and 18 new bosses."
+      ],
+      "date": "2026-12-13",
+      "tags": [
+        "path of exile 2"
+      ],
+      "genre": "ARPG",
+      "source": "GamesRadar+",
+      "url": "https://gamesradar.com/games/action-rpg/path-of-exile-2s-1-0-free-to-play-launch-reaches-almost-630-000-concurrent-players-on-steam-the-18th-highest-all-time-peak-of-any-game",
+      "image": "https://cdn.mos.cms.futurecdn.net/v9sMmG7w9nkb9jvfKRHoCi-1920-80.jpg",
+      "random": true,
+      "added": "2026-12-14",
+      "focus": {
+        "x": 0.328,
+        "y": 0.332
+      },
+      "nodes": [
+        "games",
+        "path-of-exile-2",
+        "free-to-play",
+        "1-0",
+        "patch-notes",
+        "pc",
+        "action-rpg",
+        "multiplayer",
+        "console",
+        "fallout"
+      ]
+    },
+    {
+      "id": "rdr-ghost-of-tsushima-anime-gets-first-trail",
+      "franchise": "radar",
+      "kind": "tv",
+      "status": "upcoming",
+      "importance": 1,
+      "title": "Ghost of Tsushima: Legends anime trailer",
+      "dek": "Crunchyroll's first look at the brutal 2028 adaptation.",
+      "body": [
+        "Khotun Kan, a Kublai Khan stand-in, leads the invasion in the trailer.",
+        "It is mostly 3D animation."
+      ],
+      "date": "2026-12-08",
+      "when": "2026-12-08",
+      "tags": [
+        "ghost of tsushima",
+        "anime"
+      ],
+      "source": "GameSpot",
+      "url": "https://gamespot.com/articles/ghost-of-tsushima-anime-gets-first-trailer-and-it-looks-gruesome",
+      "also": [
+        "https://gematsu.com/2026/12/ghost-of-tsushima-legends-anime-first-look-trailer"
+      ],
+      "image": "https://www.gamespot.com/wp-content/uploads/2026/12/gotla-image.jpg?w=1280",
+      "random": true,
+      "added": "2026-12-14",
+      "nodes": [
+        "tv",
+        "ghost-of-tsushima-legends",
+        "anime-style",
+        "crunchyroll",
+        "trailer",
+        "animation",
+        "samurai",
+        "war",
+        "grim",
+        "ghost-of-tsushima"
+      ]
+    },
+    {
+      "id": "rdr-honkai-star-rail-x-final-fantasy-vii-rem",
+      "franchise": "radar",
+      "kind": "collab",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Honkai: Star Rail x Final Fantasy VII Remake collab",
+      "dek": "Tifa joins the game in Q3 2027.",
+      "body": [
+        "The announcement follows Version 4.7, which closed the Planarcadia chapter.",
+        "Star Rail is a free-to-play space fantasy RPG."
+      ],
+      "date": "2026-12-10",
+      "tags": [
+        "honkai star rail",
+        "ffvii"
+      ],
+      "genre": "RPG",
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/honkai-star-rail-x-final-fantasy-vii-remake-series-collaboration-announced",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Honkai-FF7_12-10-26.jpg",
+      "random": true,
+      "added": "2026-12-14",
+      "nodes": [
+        "collab",
+        "games",
+        "honkai-star-rail",
+        "new-character",
+        "free-to-play",
+        "rpg",
+        "space",
+        "fantasy",
+        "final-fantasy-vii-remake"
+      ]
+    },
+    {
+      "id": "rdr-dunk-meets-a-new-love-interest-and-egg-g",
+      "franchise": "radar",
+      "kind": "tv",
+      "status": "upcoming",
+      "importance": 1,
+      "title": "A Knight of the Seven Kingdoms season 2 trailer",
+      "dek": "HBO's season 2 premieres February 22, 2027 with Lucy Boynton as Lady Rohanne Webber.",
+      "body": [
+        "Peter Claffey returns as Ser Duncan and Dexter Sol Ansell as Egg.",
+        "Egg is eager for another quest while Dunk is more cautious."
+      ],
+      "date": "2026-12-10",
+      "when": "2027-02-22",
+      "tags": [
+        "game of thrones",
+        "hbo"
+      ],
+      "source": "GamesRadar+",
+      "url": "https://gamesradar.com/entertainment/fantasy-shows/dunk-meets-a-new-love-interest-and-egg-gets-sunburned-in-first-trailer-for-a-knight-of-the-seven-kingdoms-season-2",
+      "image": "https://cdn.mos.cms.futurecdn.net/WUTSuuVvJZMUUbuWQmXWpe-1920-80.jpg",
+      "random": true,
+      "added": "2026-12-14",
+      "photos": [
+        "https://cdn.mos.cms.futurecdn.net/WUTSuuVvJZMUUbuWQmXWpe-1920-80.jpg",
+        "https://img.youtube.com/vi/FO7n-DOtRaQ/maxresdefault.jpg"
+      ],
+      "focus": {
+        "x": 0.475,
+        "y": 0.22
+      },
+      "nodes": [
+        "tv",
+        "a-knight-of-the-seven-kingdoms",
+        "trailer",
+        "medieval",
+        "fantasy",
+        "release-date",
+        "season"
+      ]
+    },
+    {
+      "id": "rdr-first-trailer-for-fallout-reality-show-h",
+      "franchise": "radar",
+      "kind": "tv",
+      "status": "upcoming",
+      "importance": 1,
+      "title": "Fallout reality show trailer",
+      "dek": "Fallout Shelter: The Experiment premieres January 13 with a $1 million prize.",
+      "body": [
+        "One vault is governed collectively and the other by an elected overseer.",
+        "It is produced by the team behind the Fallout show."
+      ],
+      "date": "2026-12-08",
+      "when": "2027-01-13",
+      "tags": [
+        "fallout",
+        "prime video"
+      ],
+      "source": "GameSpot",
+      "url": "https://gamespot.com/articles/first-trailer-for-fallout-reality-show-has-30-people-competing-to-win-1-million",
+      "image": "https://www.gamespot.com/wp-content/uploads/2026/12/fallout.png?w=1280",
+      "random": true,
+      "added": "2026-12-14",
+      "focus": {
+        "x": 0.486,
+        "y": 0.27
+      },
+      "nodes": [
+        "tv",
+        "fallout-shelter-the-experiment",
+        "fallout",
+        "reality-competition",
+        "trailer",
+        "release-date",
+        "post-apocalyptic",
+        "tense"
+      ]
+    },
+    {
+      "id": "rdr-the-hong-kong-massacre-dlc-the-reaper-an",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 1,
+      "title": "Hong Kong Massacre gets 'The Reaper' DLC",
+      "dek": "12 new scenarios arrive on PC December 17 for $2.99.",
+      "body": [
+        "One map is entirely new and three are redesigned with new layouts and enemy placements.",
+        "The game is a John Woo-inspired top-down shooter from 2019."
+      ],
+      "date": "2026-12-08",
+      "when": "2026-12-17",
+      "tags": [
+        "the hong kong massacre",
+        "dlc"
+      ],
+      "genre": "Top-down shooter",
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/the-hong-kong-massacre-dlc-the-reaper-announced",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Hong-Kong-Massacre-DLC_12-08-26.jpg",
+      "random": true,
+      "added": "2026-12-14",
+      "focus": {
+        "x": 0.349,
+        "y": 0.256
+      },
+      "nodes": [
+        "games",
+        "the-reaper",
+        "dlc",
+        "pc",
+        "release-date",
+        "crime",
+        "action",
+        "hong-kong-massacre"
+      ]
+    },
+    {
+      "id": "rdr-surprise-fallout-s-cat-themed-hidden-obj",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 1,
+      "title": "Fallout cat game A Wasteland Full of Cats out now",
+      "dek": "Devcats' hidden-object spin-off launched with a pet celebration and charity donation.",
+      "body": [
+        "It is part of a Fallout pets celebration, including the Fallout 76 World Pets update from December 1.",
+        "That update lets players summon pets, and a German Shepherd is free in the in-game store."
+      ],
+      "date": "2026-12-09",
+      "when": "2026-12-09",
+      "tags": [
+        "fallout",
+        "cats"
+      ],
+      "genre": "Hidden object",
+      "source": "PC Gamer",
+      "url": "https://pcgamer.com/games/fallout/surprise-fallouts-cat-themed-hidden-object-spin-off-is-out-today-as-part-of-a-larger-celebration-of-pets-in-fallout",
+      "image": "https://cdn.mos.cms.futurecdn.net/ihCVmjEU6bvoWnNujnhjbc-1920-80.jpg",
+      "random": true,
+      "added": "2026-12-14",
+      "photos": [
+        "https://cdn.mos.cms.futurecdn.net/ihCVmjEU6bvoWnNujnhjbc-1920-80.jpg",
+        "https://img.youtube.com/vi/zZsgW-6xTbw/maxresdefault.jpg"
+      ],
+      "nodes": [
+        "games",
+        "a-wasteland-full-of-cats",
+        "fallout",
+        "hidden-object",
+        "cats",
+        "animals",
+        "devcats",
+        "cozy",
+        "fallout-76"
+      ]
+    },
+    {
+      "id": "rdr-star-wars-galactic-racer-gets-free-speed",
+      "franchise": "radar",
+      "kind": "character",
+      "status": "live",
+      "importance": 2,
+      "title": "Star Wars Galactic Racer Speed Legends update",
+      "dek": "Free update adds two podracers, eight scenarios and private lobbies, plus paid speeders.",
+      "body": [
+        "Paid DLC adds the M-68 Landspeeder and three Mandalorian-inspired speeders, each with its own Arcade event.",
+        "Top-three finishes in scenarios earn perks and stat boosts."
+      ],
+      "date": "2026-12-07",
+      "when": "2026-12-07",
+      "tags": [
+        "star wars galactic racer",
+        "update"
+      ],
+      "genre": "Racing",
+      "source": "VGC",
+      "url": "https://videogameschronicle.com/news/star-wars-galactic-racer-gets-free-speed-legends-update-adding-new-racers-scenarios-and-private-lobbies",
+      "image": "https://www.videogameschronicle.com/files/2026/12/videoframe_14075.jpg",
+      "random": true,
+      "added": "2026-12-14",
+      "nodes": [
+        "new-character",
+        "games",
+        "star-wars",
+        "star-wars-galactic-racer",
+        "racing",
+        "dlc",
+        "patch-notes",
+        "multiplayer",
+        "space"
+      ]
+    },
+    {
+      "id": "rdr-injustice-3-announced-coming-in-2027-wit",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Injustice 3 announced for April 27, 2027",
+      "dek": "NetherRealm returns to DC fighting a decade after Injustice 2.",
+      "body": [
+        "NetherRealm developed the game; the series is set in a world where Superman became a tyrant.",
+        "It is the first Injustice since 2017."
+      ],
+      "date": "2026-12-10",
+      "when": "2027-04-27",
+      "tags": [
+        "injustice 3",
+        "netherrealm"
+      ],
+      "genre": "Fighting",
+      "source": "GamesRadar+",
+      "url": "https://gamesradar.com/games/fighting/injustice-3-announced-coming-in-2027-with-fan-favorite-characters-like-static-shock-and-beast-boy",
+      "image": "https://cdn.mos.cms.futurecdn.net/pPAAYYKiDL9RrZsPcEJ3Rg-1920-80.jpg",
+      "random": true,
+      "added": "2026-12-14",
+      "photos": [
+        "https://cdn.mos.cms.futurecdn.net/pPAAYYKiDL9RrZsPcEJ3Rg-1920-80.jpg",
+        "https://img.youtube.com/vi/gkBKupFHmWc/maxresdefault.jpg"
+      ],
+      "focus": {
+        "x": 0.5,
+        "y": 0.167
+      },
+      "nodes": [
+        "games",
+        "injustice-3",
+        "netherrealm",
+        "fighting-game",
+        "dc",
+        "superhero",
+        "trailer",
+        "release-date",
+        "tense"
+      ]
+    },
+    {
+      "id": "trl-ace-attorney-next-chapter-announcement",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Ace Attorney: Next Chapter – Announcement Trailer – The Game Awards 2026",
+      "dek": "Trailer from GameTrailers' channel; the same one is on IGN.",
+      "body": [
+        "Phoenix Wright fans should have no objection to this announcement trailer for Ace Attorney: Next Chapter, currently in development at Capcom. This trailer thanks fans for waiting and promises a brand new recipe for the cult classic courtroom series. Ace Attorney: Next Chapter is coming to PlayStation 5, Xbox Series X|S, Nintendo Switch 2, and PC.",
+        "That is GameTrailers' own description of the video. The same trailer is on IGN too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-10",
+      "tags": [
+        "trailer",
+        "announcement"
+      ],
+      "source": "GameTrailers",
+      "url": "https://www.youtube.com/watch?v=m6czSuxaNws",
+      "image": "https://i.ytimg.com/vi/m6czSuxaNws/maxresdefault.jpg",
+      "video": {
+        "id": "m6czSuxaNws",
+        "kind": "video",
+        "title": "Ace Attorney: Next Chapter - Official Announcement Trailer | The Game Awards 2026",
+        "by": "GameTrailers",
+        "thumb": "https://i.ytimg.com/vi/m6czSuxaNws/maxresdefault.jpg"
+      },
+      "reel": true,
+      "about": "A game about courtroom defense, from Capcom's Ace Attorney series. The announcement trailer thanks fans for their wait and promises a brand new recipe for the series. It is in development for PlayStation 5, Xbox Series X|S, Nintendo Switch 2 and PC.",
+      "focus": {
+        "x": 0.746,
+        "y": 0.127
+      }
+    },
+    {
+      "id": "trl-dead-rising-wreckoning-announcement",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Dead Rising Wreckoning Announcement Trailer",
+      "dek": "Trailer from Xbox's channel; the same one is on PlayStation.",
+      "body": [
+        "Frank West is back in Dead Rising Wreckoning! Coming in 2028 to XBOX Series X|S, this new entry in the hit Dead Rising series is set against the backdrop of a nightmarish film studio. A one-of-a-kind zombie paradise action spectacle is about to begin.",
+        "That is Xbox's own description of the video. The same trailer is on PlayStation too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-10",
+      "tags": [
+        "trailer",
+        "announcement"
+      ],
+      "source": "Xbox",
+      "url": "https://www.youtube.com/watch?v=_Oam2gtRydQ",
+      "image": "https://i.ytimg.com/vi/_Oam2gtRydQ/maxresdefault.jpg",
+      "video": {
+        "id": "_Oam2gtRydQ",
+        "kind": "video",
+        "title": "Dead Rising Wreckoning Announcement Trailer",
+        "by": "XBOX",
+        "thumb": "https://i.ytimg.com/vi/_Oam2gtRydQ/maxresdefault.jpg"
+      },
+      "reel": true,
+      "about": "A game about zombie-slaying action, set in a nightmarish film studio. Frank West returns in this new Dead Rising entry, announced for Xbox Series X|S in 2028. The trailer introduces the studio setting.",
+      "focus": {
+        "x": 0.532,
+        "y": 0.275
+      }
+    },
+    {
+      "id": "trl-fortnite-x-kung-fu-panda",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Fortnite x Kung Fu Panda – Trailer",
+      "dek": "Trailer from IGN's channel; the same one is on GameTrailers.",
+      "body": [
+        "'Skadoosh!' Check out the Fortnite x Kung Fu Panda trailer, as characters from the DreamWorks Kung Fu Panda animated movie series are coming to Fortnite this week.",
+        "That is IGN's own description of the video. The same trailer is on GameTrailers too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-10",
+      "tags": [
+        "trailer"
+      ],
+      "source": "IGN",
+      "url": "https://www.youtube.com/watch?v=LyjqWH9sMHU",
+      "image": "https://i.ytimg.com/vi/LyjqWH9sMHU/maxresdefault.jpg",
+      "video": {
+        "id": "LyjqWH9sMHU",
+        "kind": "video",
+        "title": "Fortnite x Kung Fu Panda - Official Trailer",
+        "by": "IGN",
+        "thumb": "https://i.ytimg.com/vi/LyjqWH9sMHU/maxresdefault.jpg"
+      },
+      "reel": true,
+      "about": "An update to Fortnite that adds characters from DreamWorks' Kung Fu Panda animated movie series. The trailer shows the crossover, which arrives in the game this week."
+    },
+    {
+      "id": "trl-knight-seven-kingdoms-season",
+      "franchise": "tv",
+      "kind": "tv",
+      "status": "upcoming",
+      "importance": 3,
+      "title": "A Knight of the Seven Kingdoms Season 2 – Teaser",
+      "dek": "Trailer from HBO Max's channel.",
+      "body": [
+        "Dunk and Egg are back. And they're going places.",
+        "Season 2 of A Knight of the Seven Kingdoms premieres February 21 on HBO Max.",
+        "That is HBO Max's own description of the video."
+      ],
+      "date": "2026-12-10",
+      "when": "2027-02-21",
+      "tags": [
+        "trailer",
+        "series"
+      ],
+      "source": "HBO Max",
+      "url": "https://www.youtube.com/watch?v=FO7n-DOtRaQ",
+      "image": "https://i.ytimg.com/vi/FO7n-DOtRaQ/maxresdefault.jpg",
+      "video": {
+        "id": "FO7n-DOtRaQ",
+        "kind": "video",
+        "title": "A Knight of the Seven Kingdoms Season 2 | Official Teaser | HBO Max",
+        "by": "HBO Max",
+        "thumb": "https://i.ytimg.com/vi/FO7n-DOtRaQ/maxresdefault.jpg"
+      },
+      "reel": true,
+      "about": "A TV show about Dunk and Egg, the pair at the heart of A Knight of the Seven Kingdoms. This teaser for season 2 hints that the two are going places. The season premieres February 21 on HBO Max.",
+      "focus": {
+        "x": 0.486,
+        "y": 0.27
+      }
+    },
+    {
+      "id": "trl-resident-evil-veronica-gameplay",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Resident Evil Veronica – Gameplay Trailer – The Game Awards 2026",
+      "dek": "Trailer from GameTrailers' channel; the same one is on IGN.",
+      "body": [
+        "Resident Evil Veronica is the upcoming remake of 2000's Resident Evil Code: Veronica, and it will be released in Fall 2027 on PlayStation 5 (PS5), Xbox Series X/S, Nintendo Switch 2, and Steam.",
+        "In this remake, which will feature modernized gameplay, a reimagined storyline, and vividly detailed graphics, we will follow Claire Redfield as she travels to France to search for her brother, Chris Redfield.",
+        "That is GameTrailers' own description of the video. The same trailer is on IGN too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-10",
+      "tags": [
+        "trailer",
+        "gameplay"
+      ],
+      "source": "GameTrailers",
+      "url": "https://www.youtube.com/watch?v=LUdiHJy0gpI",
+      "image": "https://i.ytimg.com/vi/LUdiHJy0gpI/maxresdefault.jpg",
+      "video": {
+        "id": "LUdiHJy0gpI",
+        "kind": "video",
+        "title": "Resident Evil Veronica - Official Gameplay Trailer | The Game Awards 2026",
+        "by": "GameTrailers",
+        "thumb": "https://i.ytimg.com/vi/LUdiHJy0gpI/maxresdefault.jpg"
+      },
+      "reel": true,
+      "about": "A game about Claire Redfield, who travels to France to search for her brother Chris. It is a remake of 2000's Resident Evil Code: Veronica. The gameplay trailer shows the modernized gameplay, reimagined storyline and detailed graphics. It is due Fall 2027.",
+      "focus": {
+        "x": 0.788,
+        "y": 0.264
+      }
+    },
+    {
+      "id": "trl-street-fighter-6-tifa-gameplay",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Street Fighter 6 – Tifa Gameplay Trailer",
+      "dek": "Trailer from PlayStation's channel; the same one is on GameTrailers.",
+      "body": [
+        "With Unbridled Strength and a staggering force, Tifa from the FINAL FANTASY VII Remake Series dives into Street Fighter 6 on January 26, 2027!",
+        "Pull up for her Zangan-ryu Martial Arts and fight on!",
+        "That is PlayStation's own description of the video. The same trailer is on GameTrailers too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-10",
+      "tags": [
+        "trailer",
+        "gameplay"
+      ],
+      "source": "PlayStation",
+      "url": "https://www.youtube.com/watch?v=oWtHGZV5BxI",
+      "image": "https://i.ytimg.com/vi/oWtHGZV5BxI/maxresdefault.jpg",
+      "video": {
+        "id": "oWtHGZV5BxI",
+        "kind": "video",
+        "title": "Street Fighter 6 - Tifa Gameplay Trailer | PS5 & PS4 Games",
+        "by": "PlayStation",
+        "thumb": "https://i.ytimg.com/vi/oWtHGZV5BxI/maxresdefault.jpg"
+      },
+      "reel": true,
+      "about": "An update to Street Fighter 6 that adds Tifa from the Final Fantasy VII Remake series as a fighter. The trailer shows her gameplay and her Zangan-ryu martial arts. She arrives January 26, 2027.",
+      "focus": {
+        "x": 0.392,
+        "y": 0.094
+      }
+    },
+    {
+      "id": "trl-tomb-raider-legacy-of-atlantis-story",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Tomb Raider: Legacy of Atlantis – Story Trailer",
+      "dek": "Trailer from Nintendo's channel; the same one is on Xbox and PlayStation.",
+      "body": [
+        "A mysterious puzzle box arrives at Croft Manor, and with it, a danger Lara never saw coming...",
+        "As Lara Croft, harness your wits and athleticism to explore exotic locations lost to time. Traverse treacherous landscapes, solve deadly contraptions, and face lethal predators in this reimagining of her 1996 debut adventure!",
+        "That is Nintendo's own description of the video. The same trailer is on Xbox and PlayStation too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-10",
+      "tags": [
+        "trailer"
+      ],
+      "source": "Nintendo",
+      "url": "https://www.youtube.com/watch?v=HTFkfCmkmlI",
+      "image": "https://i.ytimg.com/vi/HTFkfCmkmlI/maxresdefault.jpg",
+      "video": {
+        "id": "HTFkfCmkmlI",
+        "kind": "video",
+        "title": "Tomb Raider: Legacy of Atlantis – Story Trailer – Nintendo Switch 2",
+        "by": "Nintendo of America",
+        "thumb": "https://i.ytimg.com/vi/HTFkfCmkmlI/maxresdefault.jpg"
+      },
+      "reel": true,
+      "about": "A game about Lara Croft, reimagining her 1996 debut adventure. The story trailer shows a mysterious puzzle box arriving at Croft Manor, bringing a danger Lara never saw coming. Players explore, solve contraptions and face predators.",
+      "focus": {
+        "x": 0.329,
+        "y": 0.226
+      }
+    },
+    {
+      "id": "trl-train-dragon",
+      "franchise": "film",
+      "kind": "movie",
+      "status": "upcoming",
+      "importance": 3,
+      "title": "How To Train Your Dragon 2 – Trailer",
+      "dek": "Trailer from Universal Pictures's channel.",
+      "body": [
+        "How To Train Your Dragon 2 - In Theaters Summer 2027",
+        "That is Universal Pictures's own description of the video."
+      ],
+      "date": "2026-12-10",
+      "tags": [
+        "trailer",
+        "film"
+      ],
+      "source": "Universal Pictures",
+      "url": "https://www.youtube.com/watch?v=M34P44nuRRc",
+      "image": "https://i.ytimg.com/vi/M34P44nuRRc/maxresdefault.jpg",
+      "video": {
+        "id": "M34P44nuRRc",
+        "kind": "video",
+        "title": "How To Train Your Dragon 2 | Official Trailer",
+        "by": "Universal Pictures",
+        "thumb": "https://i.ytimg.com/vi/M34P44nuRRc/maxresdefault.jpg"
+      },
+      "reel": true,
+      "about": "A movie about the dragon-riding world of How To Train Your Dragon. This trailer is for the sequel, How To Train Your Dragon 2, which is due in theaters in Summer 2027. The sources give no plot details."
+    },
+    {
+      "id": "trl-behind-strings-finals",
+      "franchise": "finals",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "BEHIND THE STRINGS – THE FINALS",
+      "dek": "Trailer from The Finals' channel.",
+      "body": [
+        "Music is your constant companion in the Arena…",
+        "Let’s join Carl & Olof from THE FINALS Audio Team as they pull back the curtain on the PRIME TIME Soundtrack and offer you a look behind the scenes!",
+        "That is The Finals' own description of the video."
+      ],
+      "date": "2026-12-09",
+      "tags": [
+        "trailer"
+      ],
+      "source": "The Finals",
+      "url": "https://www.youtube.com/watch?v=oChjZjD0bZo",
+      "image": "https://i.ytimg.com/vi/oChjZjD0bZo/maxresdefault.jpg",
+      "video": {
+        "id": "oChjZjD0bZo",
+        "kind": "video",
+        "title": "BEHIND THE STRINGS | THE FINALS",
+        "by": "THE FINALS",
+        "thumb": "https://i.ytimg.com/vi/oChjZjD0bZo/maxresdefault.jpg"
+      },
+      "reel": true,
+      "about": "A behind-the-scenes video about the PRIME TIME soundtrack for THE FINALS. Carl and Olof of the game's audio team pull back the curtain on how the music that accompanies players in the Arena is made.",
+      "focus": {
+        "x": 0.692,
+        "y": 0.218
+      }
+    },
+    {
+      "id": "trl-mr-records-release-date",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 3,
+      "title": "MR. RECORDS – Release Date Trailer",
+      "dek": "Trailer from Nintendo's channel; the same one is on Indie Games Hub and PlayStation.",
+      "body": [
+        "MR. RECORDS is coming to Nintendo Switch 2 on March 25, 2027!",
+        "In this uplifting adventure, every vinyl transports you into a world of memories and emotion! Jump, slide, and move though psychedelic landscapes in time with the music.",
+        "That is Nintendo's own description of the video. The same trailer is on Indie Games Hub and PlayStation too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-09",
+      "tags": [
+        "trailer",
+        "release date"
+      ],
+      "source": "Nintendo",
+      "url": "https://www.youtube.com/watch?v=3o6F8MXL_k8",
+      "image": "https://i.ytimg.com/vi/3o6F8MXL_k8/maxresdefault.jpg",
+      "video": {
+        "id": "3o6F8MXL_k8",
+        "kind": "video",
+        "title": "MR. RECORDS – Release Date Trailer – Nintendo Switch 2",
+        "by": "Nintendo of America",
+        "thumb": "https://i.ytimg.com/vi/3o6F8MXL_k8/maxresdefault.jpg"
+      },
+      "reel": true,
+      "about": "A game about vinyl records that carry you into worlds of memories and emotion. Players jump, slide and move through psychedelic landscapes in time with the music. The release date trailer sets it for Nintendo Switch 2 on March 25, 2027."
+    },
+    {
+      "id": "trl-twin-peaks-game-announcement",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Twin Peaks The Game – Announcement Trailer",
+      "dek": "Trailer from PlayStation's channel; the same one is on Indie Games Hub.",
+      "body": [
+        "A surreal, retro detective adventure. The body of a girl has been found, wrapped in plastic. Experience the town of Twin Peaks and the case of Laura Palmer like never before.",
+        "That is PlayStation's own description of the video. The same trailer is on Indie Games Hub too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-09",
+      "tags": [
+        "trailer",
+        "announcement"
+      ],
+      "source": "PlayStation",
+      "url": "https://www.youtube.com/watch?v=BkFUzZSbJ2U",
+      "image": "https://i.ytimg.com/vi/BkFUzZSbJ2U/maxresdefault.jpg",
+      "video": {
+        "id": "BkFUzZSbJ2U",
+        "kind": "video",
+        "title": "Twin Peaks The Game - Announcement Trailer | PS5 Games",
+        "by": "PlayStation",
+        "thumb": "https://i.ytimg.com/vi/BkFUzZSbJ2U/maxresdefault.jpg"
+      },
+      "reel": true,
+      "about": "A game about the case of Laura Palmer, whose body is found wrapped in plastic. It is a surreal, retro detective adventure set in the town of Twin Peaks. The announcement trailer shows the town and case in a new way."
+    },
+    {
+      "id": "trl-exd-extra-dimensional",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "EXD – Extra Dimensional – Launch Trailer – PS VR2 Games",
+      "dek": "Trailer from PlayStation's channel; the same one is on GameTrailers.",
+      "body": [
+        "EXD – Extra Dimensional is coming very soon to PlayStation VR2. Explore strange worlds in a dark fantasy adventure built for virtual reality, with physics-based combat, elemental spellcasting, puzzles, and discoveries across dimensions.",
+        "That is PlayStation's own description of the video. The same trailer is on GameTrailers too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-08",
+      "tags": [
+        "trailer",
+        "launch"
+      ],
+      "source": "PlayStation",
+      "url": "https://www.youtube.com/watch?v=LPUICTtQ8ak",
+      "image": "https://i.ytimg.com/vi/LPUICTtQ8ak/maxresdefault.jpg",
+      "video": {
+        "id": "LPUICTtQ8ak",
+        "kind": "video",
+        "title": "EXD - Extra Dimensional - Launch Trailer | PS VR2 Games",
+        "by": "PlayStation",
+        "thumb": "https://i.ytimg.com/vi/LPUICTtQ8ak/maxresdefault.jpg"
+      },
+      "reel": true,
+      "about": "A game about exploring strange worlds, a dark fantasy adventure built for virtual reality. The launch trailer shows physics-based combat, elemental spellcasting, puzzles and discoveries across dimensions. It is coming very soon to PlayStation VR2."
+    },
+    {
+      "id": "trl-harry-potter-philosopher-stone",
+      "franchise": "tv",
+      "kind": "tv",
+      "status": "upcoming",
+      "importance": 3,
+      "title": "Harry Potter and the Philosopher’s Stone – Final Trailer",
+      "dek": "Trailer from HBO Max's channel.",
+      "body": [
+        "Watch the official trailer and get ready for the two-episode premiere event of the HBO Original Series Harry Potter and the Philosopher’s Stone, Christmas morning on HBO Max.",
+        "About HBO Max: HBO Max is the premier global streaming platform from Skydance that delivers the most unique and captivating stories, ranging from the highest quality in scripted programming, movies, documentaries, true crime, adult animation, and live sports and news (where available).",
+        "That is HBO Max's own description of the video."
+      ],
+      "date": "2026-12-08",
+      "tags": [
+        "trailer",
+        "series"
+      ],
+      "source": "HBO Max",
+      "url": "https://www.youtube.com/watch?v=5wUzpKCAD6k",
+      "image": "https://i.ytimg.com/vi/5wUzpKCAD6k/maxresdefault.jpg",
+      "video": {
+        "id": "5wUzpKCAD6k",
+        "kind": "video",
+        "title": "Harry Potter and the Philosopher’s Stone | Official Final Trailer | HBO Max",
+        "by": "HBO Max",
+        "thumb": "https://i.ytimg.com/vi/5wUzpKCAD6k/maxresdefault.jpg"
+      },
+      "reel": true,
+      "focus": {
+        "x": 0.587,
+        "y": 0.225
+      }
+    },
+    {
+      "id": "trl-marathon-expedition-overview",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Expedition Overview – Marathon PvE",
+      "dek": "Trailer from Marathon's channel; the same one is on IGN and PlayStation.",
+      "body": [
+        "In Expedition, brave a multi-run PvE series with a crew or solo. Power up with gear and Flash Boosts as you fight to survive, then take on the most dangerous enemies in Challenge Runs. Each series rewards permanent power to start the next one stronger.",
+        "That is Marathon's own description of the video. The same trailer is on IGN and PlayStation too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-08",
+      "tags": [
+        "trailer"
+      ],
+      "source": "Marathon",
+      "url": "https://www.youtube.com/watch?v=a9-ociU9GVM",
+      "image": "https://i.ytimg.com/vi/a9-ociU9GVM/maxresdefault.jpg",
+      "video": {
+        "id": "a9-ociU9GVM",
+        "kind": "video",
+        "title": "Expedition Overview | Marathon PvE",
+        "by": "Marathon",
+        "thumb": "https://i.ytimg.com/vi/a9-ociU9GVM/maxresdefault.jpg"
+      },
+      "reel": true
+    },
+    {
+      "id": "trl-minecraft-deep-freeze",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Minecraft – Deep Freeze DLC Launch Trailer",
+      "dek": "Trailer from GameTrailers' channel; the same one is on Nintendo, PlayStation and Xbox.",
+      "body": [
+        "Check out the Deep Freeze DLC Launch Trailer for Minecraft, an adventure survival creation game developed by Mojang. Players can now access the latest Deep Freeze DLC, packed with ice caves, frostbites, music, and more to bring in the holiday season. The Deep Freeze DLC is available now for Minecraft on PlayStation 5 (PS5), Xbox Series X|S, Xbox Game Pass, Nintendo Switch, Nintendo Switch 2, and PC.",
+        "That is GameTrailers' own description of the video. The same trailer is on Nintendo, PlayStation and Xbox too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-08",
+      "tags": [
+        "trailer",
+        "launch"
+      ],
+      "source": "GameTrailers",
+      "url": "https://www.youtube.com/watch?v=nYfjWJQvG6E",
+      "image": "https://i.ytimg.com/vi/nYfjWJQvG6E/maxresdefault.jpg",
+      "video": {
+        "id": "nYfjWJQvG6E",
+        "kind": "video",
+        "title": "Minecraft - Official Deep Freeze DLC Launch Trailer",
+        "by": "GameTrailers",
+        "thumb": "https://i.ytimg.com/vi/nYfjWJQvG6E/maxresdefault.jpg"
+      },
+      "reel": true
+    },
+    {
+      "id": "trl-spiral",
+      "franchise": "film",
+      "kind": "movie",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "THE SPIRAL – Trailer",
+      "dek": "Trailer from Warner Bros. Pictures's channel.",
+      "body": [
+        "\"A twisty thriller that will keep audiences glued to the screen” (Next Best Picture)",
+        "THE SPIRAL opens in theaters Friday. Tickets on sale now.",
+        "That is Warner Bros. Pictures's own description of the video."
+      ],
+      "date": "2026-12-08",
+      "tags": [
+        "trailer",
+        "film"
+      ],
+      "source": "Warner Bros. Pictures",
+      "url": "https://www.youtube.com/watch?v=DC8LYmFn3TY",
+      "image": "https://i.ytimg.com/vi/DC8LYmFn3TY/maxresdefault.jpg",
+      "video": {
+        "id": "DC8LYmFn3TY",
+        "kind": "video",
+        "title": "THE SPIRAL | Official Trailer",
+        "by": "Warner Bros.",
+        "thumb": "https://i.ytimg.com/vi/DC8LYmFn3TY/maxresdefault.jpg"
+      },
+      "reel": true
+    },
+    {
+      "id": "trl-talaka-release-date",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Talaka – Release Date Trailer",
+      "dek": "Trailer from PlayStation's channel; the same one is on Indie Games Hub.",
+      "body": [
+        "Talaka launches on PlayStation 5 and PlayStation 4 on January 21, 2027. Fight through hand-painted Brazilian landscapes in this action roguelite where myths, beasts and even the Orishas go rogue, afraid of being forgotten. Wield god-blessed weapons, fight alongside the Orishas and face creatures from Brazilian folklore across the Sertão, Pantanal, São Paulo and the Dark Orun.",
+        "That is PlayStation's own description of the video. The same trailer is on Indie Games Hub too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-08",
+      "tags": [
+        "trailer",
+        "release date"
+      ],
+      "source": "PlayStation",
+      "url": "https://www.youtube.com/watch?v=IebosohgtDk",
+      "image": "https://i.ytimg.com/vi/IebosohgtDk/maxresdefault.jpg",
+      "video": {
+        "id": "IebosohgtDk",
+        "kind": "video",
+        "title": "Talaka - Release Date Trailer | PS5 & PS4 Games",
+        "by": "PlayStation",
+        "thumb": "https://i.ytimg.com/vi/IebosohgtDk/maxresdefault.jpg"
+      },
+      "reel": true,
+      "focus": {
+        "x": 0.838,
+        "y": 0.195
+      }
+    },
+    {
+      "id": "trl-to-every-creature-announcement",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 1,
+      "title": "To Every Creature – Announcement Trailer",
+      "dek": "Trailer from Indie Games Hub's channel.",
+      "body": [
+        "You are a solitary traveler crossing a mist-covered land of restless waters, abandoned vessels and creatures waiting to be found. The lights carried upon your staff become more than a way of seeing the path ahead. They can be protected, raised or released—each action allowing them to reach the world in a different way.",
+        "There are no enemies to defeat and no darkness to conquer by force.",
+        "That is Indie Games Hub's own description of the video."
+      ],
+      "date": "2026-12-08",
+      "tags": [
+        "trailer",
+        "announcement"
+      ],
+      "source": "Indie Games Hub",
+      "url": "https://www.youtube.com/watch?v=6dXBV0h7OY0",
+      "image": "https://i.ytimg.com/vi/6dXBV0h7OY0/maxresdefault.jpg",
+      "video": {
+        "id": "6dXBV0h7OY0",
+        "kind": "video",
+        "title": "To Every Creature - Official Announcement Trailer",
+        "by": "Indie Games Hub",
+        "thumb": "https://i.ytimg.com/vi/6dXBV0h7OY0/maxresdefault.jpg"
+      },
+      "reel": true
+    },
+    {
+      "id": "trl-overwatch-season-6-chasing-shadows",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Overwatch – Season 6: Chasing Shadows Trailer",
+      "dek": "Trailer from Nintendo's channel; the same one is on Xbox.",
+      "body": [
+        "A mysterious new chapter begins with the arrival of Overwatch's newest Damage Hero, Hudson. This streetwise detective can hold his own with ease using his Interrogator pistol, his Weatherproof umbrella, a handy dandy High Line grapple, and an Ultimate that makes enemies' plans go up in smoke. He’ll need all the help he can get with his next big case, leading us right into next year’s story arc.",
+        "Lend a helping hand around Midtown during Hudson’s Winter Wonderland Meta Event! Complete in-game challenges to earn Coupons and then trade them in at the Merry Market Bodega for some holiday-themed rewards.",
+        "That is Nintendo's own description of the video. The same trailer is on Xbox too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-07",
+      "tags": [
+        "trailer"
+      ],
+      "source": "Nintendo",
+      "url": "https://www.youtube.com/watch?v=cPGWzqtETfc",
+      "image": "https://i.ytimg.com/vi/cPGWzqtETfc/maxresdefault.jpg",
+      "video": {
+        "id": "cPGWzqtETfc",
+        "kind": "video",
+        "title": "Overwatch – Season 6: Chasing Shadows Trailer – Nintendo Switch 2",
+        "by": "Nintendo of America",
+        "thumb": "https://i.ytimg.com/vi/cPGWzqtETfc/maxresdefault.jpg"
+      },
+      "reel": true
+    },
+    {
+      "id": "sht-baron-jalovec-set-the-finals",
+      "franchise": "finals",
+      "kind": "skin",
+      "status": "out",
+      "importance": 1,
+      "title": "BARON JALOVEC SET – THE FINALS",
+      "dek": "Short from The Finals' channel.",
+      "body": [
+        "Somewhere from the highest mountains, through the thickest blizzards, comes Baron Jalovec and his trusty but silent companion. ❄️",
+        "Get the new Baron Jalovec Set for a full winter-ready outfit and 2400 Multibucks!",
+        "From The Finals' channel."
+      ],
+      "date": "2026-12-11",
+      "tags": [
+        "short",
+        "skin"
+      ],
+      "source": "The Finals",
+      "url": "https://www.youtube.com/shorts/vBMi0ZhefKc",
+      "image": "https://i.ytimg.com/vi/vBMi0ZhefKc/oar2.jpg",
+      "video": {
+        "id": "vBMi0ZhefKc",
+        "kind": "short",
+        "title": "BARON JALOVEC SET | THE FINALS",
+        "by": "THE FINALS",
+        "thumb": "https://i.ytimg.com/vi/vBMi0ZhefKc/oar2.jpg"
+      },
+      "reel": true,
+      "focus": {
+        "x": 0.5,
+        "y": 0
+      }
+    },
+    {
+      "id": "sht-a-first-look-at-the-winter-festival-the-firs",
+      "franchise": "descendant",
+      "kind": "game",
+      "status": "out",
+      "importance": 1,
+      "title": "A First Look at the Winter Festival – The First Descendant",
+      "dek": "Short from The First Descendant's channel.",
+      "body": [
+        "he Lobby and Albion are getting cozy ❄️: A first look at the Winter Festival decorations, arriving Dec 17.",
+        "From The First Descendant's channel."
+      ],
+      "date": "2026-12-09",
+      "tags": [
+        "short"
+      ],
+      "source": "The First Descendant",
+      "url": "https://www.youtube.com/shorts/zLGCSV9_oLs",
+      "image": "https://i.ytimg.com/vi/zLGCSV9_oLs/oar2.jpg",
+      "video": {
+        "id": "zLGCSV9_oLs",
+        "kind": "short",
+        "title": "A First Look at the Winter Festival | The First Descendant",
+        "by": "The First Descendant",
+        "thumb": "https://i.ytimg.com/vi/zLGCSV9_oLs/oar2.jpg"
+      },
+      "reel": true,
+      "focus": {
+        "x": 0.5,
+        "y": 0
+      }
+    },
+    {
+      "id": "mag-anthropic-eog15bldmh4",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "What could AI help us discover?",
+      "dek": "Anthropic scientists take up an idea called the compressed 21st century: that the best human scientists, working with powerful AI, could…",
+      "body": [
+        "Could AI compress a century of scientific progress into a decade? Meet the scientists trying to make that happen, and hear the story behind one of their first findings.",
+        "What do you want to know about AI? Send your questions to podcast@anthropic.com.",
+        "That is Anthropic's own description of the video."
+      ],
+      "date": "2026-12-11",
+      "tags": [
+        "tech",
+        "video"
+      ],
+      "source": "Anthropic",
+      "url": "https://www.youtube.com/watch?v=eog15BLdmh4",
+      "image": "https://i.ytimg.com/vi/eog15BLdmh4/maxresdefault.jpg",
+      "video": {
+        "id": "eog15BLdmh4",
+        "kind": "video",
+        "title": "What could AI help us discover?",
+        "by": "Anthropic",
+        "thumb": "https://i.ytimg.com/vi/eog15BLdmh4/maxresdefault.jpg"
+      },
+      "about": "Anthropic scientists take up an idea called the compressed 21st century: that the best human scientists, working with powerful AI, could fit a century of scientific progress into a decade. Some of them are building a prototype biology discovery machine. It lets researchers manage and deploy a team of AI agents, and the humans then look over what the agents find for anything of interest. The team wants to share such tools with other scientists early, so the whole field can adopt them. The episode also tells the story behind one of their first findings.",
+      "added": "2026-12-14",
+      "nodes": [
+        "tech",
+        "anthropic",
+        "ai",
+        "science",
+        "interview",
+        "trend"
+      ]
+    },
+    {
+      "id": "mag-inc-lawmakers-push-a-novel-high-tech-fix-to-keep-nvi",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "Lawmakers Push a Novel High-Tech Fix to Keep Nvidia’s AI Chips Out of China",
+      "dek": "A bipartisan proposal would implement a 1-millisecond test to detect smuggled chips.",
+      "body": [
+        "A bipartisan proposal would implement a 1-millisecond test to detect smuggled chips. Nvidia CEO Jensen Huang initially dismissed the idea, but the company now supports stronger tracking measures."
+      ],
+      "date": "2026-12-13",
+      "tags": [
+        "business",
+        "magazine"
+      ],
+      "source": "Inc.",
+      "url": "https://inc.com/kevin-haynes/lawmakers-push-a-novel-high-tech-fix-to-keep-nvidias-ai-chips-out-of-china/91450910",
+      "image": "https://img-cdn.inc.com/image/upload/f_webp,q_auto,c_fit/vip/2026/12/NVIDIA-CHIPS.jpg",
+      "added": "2026-12-14",
+      "nodes": [
+        "business",
+        "ai",
+        "china",
+        "politics",
+        "business-news",
+        "crime",
+        "tense",
+        "nvidia"
+      ]
+    },
+    {
+      "id": "mag-wallpaper-a-new-book-celebrates-the-architecture-of-the-am",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "A new book celebrates the architecture of the American Northwest",
+      "dek": "A new publication has landed, putting the spotlight on a US region that might not get as much airtime as others, such as the California desert or New York.",
+      "body": [
+        "A new publication has landed, putting the spotlight on a US region that might not get as much airtime as others, such as the California desert or New York. New Northwest: Residential Architecture in the Evergreen State endeavours to remedy that, expertly authored by architecture writer Lauren Gallow and zooming in on a wealth of standout houses from that part of the world. The result? An exciting and informative journey through the American Northwest.",
+        "Discover 'New Northwest' and its collection of cool homes",
+        "'Today’s designers working in Seattle and the Northwest are dealing with similar concerns as the generation before them. In this part of the world, nature looms large, and designers of yesterday and today acknowledge the power, beauty, and fragility of the natural world. Today’s designers simply have different strategies, technologies, and materials that let them connect to nature in a way that is both gentle and welcoming,' says Gallow."
+      ],
+      "date": "2026-12-13",
+      "tags": [
+        "design",
+        "magazine"
+      ],
+      "source": "Wallpaper*",
+      "url": "https://wallpaper.com/architecture/residential/book-new-northwest-tide-pool-house-usa",
+      "image": "https://cdn.mos.cms.futurecdn.net/Q8YDjZ39WzxqKLpsU3EaRe-1920-80.jpg",
+      "summary": "Lauren Gallow's New Northwest: Residential Architecture in the Evergreen State turns attention to a region that gets less airtime than the California desert or New York. It profiles standout houses around Seattle. Gallow says today's designers still answer the power and fragility of nature, with new tools and materials.",
+      "added": "2026-12-14",
+      "photos": [
+        "https://cdn.mos.cms.futurecdn.net/Q8YDjZ39WzxqKLpsU3EaRe-1920-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/n9oN6UYQEApzGGP7CoQh2F-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/3bq6xj6G3j44DaynUZKqne-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/4PCahvxMLZk3PmBpv3eWRf-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/GELY9S6ABJtiY7orsKFwne-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/yg87u2CeXKhvfgAPptaWRf-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/PYwSH7kLLTVNZUQ9sZrZEf-1600-80.jpg"
+      ],
+      "nodes": [
+        "design",
+        "people",
+        "book-roundup",
+        "residential-architecture",
+        "cozy"
+      ]
+    },
+    {
+      "id": "mag-a16z-daisy-wolf",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "Daisy Wolf",
+      "dek": "Our investment team was sitting around a table, with a band of futuristic founders pitching a new company at the front of the room.",
+      "body": [
+        "Our investment team was sitting around a table, with a band of futuristic founders pitching a new company at the front of the room. Their ideas might have sounded like science fiction, but their conviction was high. It’s often easy to look for reasons why a startup might fail, why the idea won’t work, or how steep the hurdles are likely to be. But for Daisy, it is more instinctive to ask: “What if it works?”",
+        "This is why we are so thrilled to announce Daisy Wolf as our newest General Partner on the a16z Bio + Health team. If you’ve worked with Daisy in any capacity, you already know her infectious optimism for the impact of technology, and her ability to back and support founders working on the most diverse range of new ideas.",
+        "The investments Daisy has led read like a map of how each of our lives – in sickness and in health – might evolve: Function , Protege , Slingshot AI , Telepatia , Ease Health , and Aleph , to name a few. Daisy is uniquely suited to bring forward the future of medicine: a world in which consumers take control of their own health, autonomous robots transform complex work like surgery, clinical intelligence is democratized by AI, and new medicines reach patients faster. This is certainly the world we want to live in, and we’re lucky to have the chance to back founders who are committed to transforming what we value most: our health, longevity, and…"
+      ],
+      "date": "2026-12-10",
+      "tags": [
+        "tech",
+        "magazine"
+      ],
+      "source": "a16z",
+      "url": "https://a16z.news/p/daisy-wolf",
+      "image": "https://substackcdn.com/image/fetch/$s_!JNX3!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F3f37999c-e5e5-439e-ac03-fd07dd1c34d2_2400x1260.jpeg",
+      "summary": "a16z has named Daisy Wolf a General Partner on its Bio + Health team. Her instinct when founders pitch is to ask \"What if it works?\" Her investments include Function, Slingshot AI and Telepatia, and the firm says she is suited to a future of AI-driven clinical intelligence, surgical robots and faster new medicines.",
+      "added": "2026-12-14",
+      "photos": [
+        "https://substackcdn.com/image/fetch/$s_!JNX3!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F3f37999c-e5e5-439e-ac03-fd07dd1c34d2_2400x1260.jpeg",
+        "https://substackcdn.com/image/fetch/$s_!x83d!,w_1456,c_limit,f_webp,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fbdfa26cc-8980-41ca-a3bb-7ece793bed5b_3098x158.png"
+      ],
+      "focus": {
+        "x": 0.496,
+        "y": 0.18
+      },
+      "nodes": [
+        "tech",
+        "daisy-wolf",
+        "business-news",
+        "science",
+        "profile"
+      ]
+    },
+    {
+      "id": "mag-bookpage-the-misogynists",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "The Misogynists",
+      "dek": "Should we separate loathsome artists from their beloved artworks?",
+      "body": [
+        "Should we separate loathsome artists from their beloved artworks? Art historian Allison Leigh explores the lives and work of six modernist painters in her rich work of criticism, The Misogynists ."
+      ],
+      "date": "2026-12-14",
+      "tags": [
+        "books",
+        "magazine"
+      ],
+      "source": "BookPage",
+      "url": "https://bookpage.com/reviews/misogynists-allison-leigh-review",
+      "image": "https://t1.bookpage.com/wp-content/uploads/2026/11/19083227/misogynists.jpg",
+      "added": "2026-12-14",
+      "focus": {
+        "x": 0.5,
+        "y": 0
+      },
+      "nodes": [
+        "books",
+        "review",
+        "historical",
+        "opinion",
+        "art-criticism"
+      ]
+    },
+    {
+      "id": "mag-nytbooks-book-reviews-weird-era-by-ryan-schreiber-and-it",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "Book Reviews: ‘Weird Era,’ by Ryan Schreiber, and ‘It’s Got to Be Funky,’ by Alan Leeds",
+      "dek": "In new memoirs, the founder of Pitchfork and a right-hand man to Prince take us to hipster havens and concert arenas, while wrenching changes loom.",
+      "body": [
+        "In new memoirs, the founder of Pitchfork and a right-hand man to Prince take us to hipster havens and concert arenas, while wrenching changes loom."
+      ],
+      "date": "2026-12-13",
+      "tags": [
+        "books",
+        "magazine"
+      ],
+      "source": "The New York Times Books",
+      "url": "https://nytimes.com/2026/12/13/books/review/weird-era-pitchfork-ryan-schreiber-alan-leeds.html",
+      "image": "https://static01.nyt.com/images/2026/12/13/books/13tbr-pitchfork-funky/13tbr-pitchfork-funky-mediumSquareAt3X.jpg",
+      "added": "2026-12-14",
+      "focus": {
+        "x": 0.701,
+        "y": 0.268
+      },
+      "nodes": [
+        "books",
+        "review",
+        "book-roundup",
+        "ryan-schreiber",
+        "alan-leeds"
+      ]
+    },
+    {
+      "id": "mag-lithub-sarah-chihaya-bibliophile-and-memoirist-has-died",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "Sarah Chihaya, bibliophile and memoirist, has died at 44.",
+      "dek": "In April, the beloved author Sarah Chihaya was diagnosed with multiple system atrophy-C, a rare neurodegenerative disorder.",
+      "body": [
+        "In April, the beloved author Sarah Chihaya was diagnosed with multiple system atrophy-C, a rare neurodegenerative disorder. Chihaya died yesterday in Toronto, surrounded by family. She was 44.",
+        "A renowned critic , essayist, and professor, Chihaya wrote academic reviews and candid, searching nonfiction about a life shaped by illness and intellectual pursuits.",
+        "Chihaya was twice nominated for the National Book Critics Circle’s Nona Balakian award for excellence in reporting. In 2025, her literary memoir Bibliophobia was a finalist for the Pulitzer Prize. Nominators described the book as “an incisive account that illustrates how literary devotion can sustain but also endanger the self.”"
+      ],
+      "date": "2026-12-11",
+      "tags": [
+        "books",
+        "magazine"
+      ],
+      "source": "Lit Hub",
+      "url": "https://lithub.com/sarah-chihaya-bibliophile-and-memoirist-has-died-at-44",
+      "image": "https://s26162.pcdn.co/wp-content/uploads/2026/12/Untitled-Design-27-768x384.png",
+      "summary": "Critic, essayist and professor Sarah Chihaya has died in Toronto at 44, months after a diagnosis of multiple system atrophy-C. Her literary memoir Bibliophobia was a 2025 Pulitzer finalist, described by nominators as an account of how literary devotion can both sustain and endanger the self.",
+      "added": "2026-12-14",
+      "photos": [
+        "https://s26162.pcdn.co/wp-content/uploads/2026/12/Untitled-Design-27-768x384.png",
+        "https://s26162.pcdn.co/wp-content/uploads/2026/12/tim-gouw-VvQSzMJ_h0U-unsplash-scaled-e1797013969824.jpg"
+      ],
+      "focus": {
+        "x": 0.468,
+        "y": 0.181
+      },
+      "nodes": [
+        "books",
+        "sarah-chihaya",
+        "grim",
+        "memoir",
+        "multiple-system-atrophy",
+        "review"
+      ]
+    },
+    {
+      "id": "mag-id-karlie-kloss-celebrates-michiel-steur-at-the-che",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "Karlie Kloss Celebrates Michiel Steur at The Chelsea Counter",
+      "dek": "On a hectic December evening, with the city caught up in its usual end-of-year rush, well-dressed guests gathered in West London beneath Chelsea Counter’s warm amber lighting.",
+      "body": [
+        "On a hectic December evening, with the city caught up in its usual end-of-year rush, well-dressed guests gathered in West London beneath Chelsea Counter’s warm amber lighting. It may be the busiest month of the year, but the room was full. The restaurant slowly filled with flowing cocktails and the low hum of a good dinner party, as friends of i-D came together to celebrate Michiel Steur hosted by Karlie Kloss, marking a new chapter for the magazine and its first-ever CEO.",
+        "Every corner of the fashion and cultural world seemed to be represented, from designers Petra Fagerström, Dilara Findikoglu, and Tolu Coker to cult musician John Glacier and DJ Peggy Gou, alongside model Rosie Huntington-Whiteley, and image stylist Law Roach. The evening began with Franciacorta and margaritas, before guests took their seats for speeches from the night’s host, Karlie Kloss, followed by Steur.",
+        "Celebrating the people who have helped shape i-D’s recent history were very much part of the evening’s spirit. There were plenty of reasons to raise a glass (preferably a margarita) to what comes next."
+      ],
+      "date": "2026-12-11",
+      "tags": [
+        "style",
+        "magazine"
+      ],
+      "source": "i-D",
+      "url": "https://i-d.co/article/chelsea-counter-event-recap",
+      "image": "https://media.i-d.co/cdn-cgi/image/format=auto,quality=85/wp-content/uploads/2026/12/Simao-Nogueira-%40simaonogueira__0S0A3993-scaled.jpg",
+      "summary": "At a December dinner at The Chelsea Counter in West London, Karlie Kloss hosted a celebration of Michiel Steur, i-D's first-ever CEO, marking a new chapter for the magazine. Guests included Dilara Findikoglu, Peggy Gou, Rosie Huntington-Whiteley and Law Roach, with speeches from Kloss and Steur.",
+      "added": "2026-12-14",
+      "photos": [
+        "https://media.i-d.co/cdn-cgi/image/format=auto,quality=85/wp-content/uploads/2026/12/Simao-Nogueira-%40simaonogueira__0S0A3993-scaled.jpg",
+        "https://media.i-d.co/wp-content/uploads/2026/12/Simao-Nogueira-%40simaonogueira__0S0A1791-2-scaled-e1797005119317.jpg",
+        "https://media.i-d.co/wp-content/uploads/2026/12/Simao-Nogueira-%40simaonogueira__0S0A4642-scaled.jpg",
+        "https://media.i-d.co/wp-content/uploads/2026/12/Simao-Nogueira-%40simaonogueira__0S0A4477-scaled.jpg",
+        "https://media.i-d.co/wp-content/uploads/2026/12/Simao-Nogueira-%40simaonogueira__0S0A4310-scaled.jpg",
+        "https://media.i-d.co/wp-content/uploads/2026/12/Simao-Nogueira-%40simaonogueira__0S0A4284-scaled.jpg",
+        "https://media.i-d.co/wp-content/uploads/2026/12/Simao-Nogueira-%40simaonogueira__0S0A4276-2-scaled.jpg",
+        "https://media.i-d.co/wp-content/uploads/2026/12/Simao-Nogueira-%40simaonogueira__0S0A4202-scaled.jpg",
+        "https://media.i-d.co/wp-content/uploads/2026/12/Simao-Nogueira-%40simaonogueira__0S0A2574-scaled.jpg",
+        "https://media.i-d.co/wp-content/uploads/2026/12/Simao-Nogueira-%40simaonogueira__0S0A2553-scaled.jpg",
+        "https://media.i-d.co/wp-content/uploads/2026/12/Simao-Nogueira-%40simaonogueira__0S0A4628-scaled.jpg",
+        "https://media.i-d.co/wp-content/uploads/2026/12/Simao-Nogueira-%40simaonogueira__0S0A4184-scaled.jpg"
+      ],
+      "focus": {
+        "x": 0.419,
+        "y": 0.348
+      },
+      "nodes": [
+        "style",
+        "people",
+        "karlie-kloss",
+        "michiel-steur",
+        "fashion",
+        "glamorous",
+        "celebrity-gossip"
+      ]
+    },
+    {
+      "id": "mag-electriclit-the-best-book-covers-of-2026-the-finals",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "The Best Book Covers of 2026: The Finals!",
+      "dek": "Four rounds and hundreds of votes later, only two book covers remain!",
+      "body": [
+        "Four rounds and hundreds of votes later, only two book covers remain! Your finalists are: Staying Still and Unprecedented Times .",
+        "Staying Still has been a favorite throughout the competition, receiving the second-most votes in Round Two before dominating Round Three with 177 votes, beating Attention-Seeking Behavior by a whopping 98 votes. Its closest call came in the Semifinals against Kitten . The two tied on our website, but with 136 Instagram votes to Kitten ’s 127, Staying Still narrowly escaped elimination.",
+        "Unprecedented Times has had a knack for upsetting the competition. In Round Three, it knocked out an early favorite, Seasons of Glass & Iron , by 19 votes despite losing the website poll. In the Semifinals against Spoiled Milk , it once again lost the website poll but won on Instagram by 25 votes, bringing its total to 156 votes, the most of any cover that round."
+      ],
+      "date": "2026-12-11",
+      "tags": [
+        "books",
+        "magazine"
+      ],
+      "source": "Electric Literature",
+      "url": "https://electricliterature.com/the-best-book-covers-of-2026-the-finals",
+      "image": "https://electricliterature.com/wp-content/uploads/2026/12/Best-Book-Covers-of-2025-24-1024x819.png",
+      "summary": "Electric Literature's book cover tournament is down to two: Staying Still and Unprecedented Times. Staying Still has led throughout and survived a semifinal tie with Kitten only on Instagram votes, 136 to 127. Unprecedented Times has kept upsetting favorites, winning twice on Instagram after losing the website poll.",
+      "added": "2026-12-14",
+      "photos": [
+        "https://electricliterature.com/wp-content/uploads/2026/12/Best-Book-Covers-of-2025-24-1024x819.png",
+        "https://electricliterature.com/wp-content/uploads/2026/12/Best-Book-Covers-2026-Feature-Images-6.png"
+      ],
+      "nodes": [
+        "books",
+        "book-roundup",
+        "design",
+        "competitive",
+        "trend",
+        "the-finals",
+        "season"
+      ]
+    },
+    {
+      "id": "mag-atlantic-what-does-it-mean-to-believe",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "What Does It Mean to Believe?",
+      "dek": "Subscribe here: Apple Podcasts | Spotify | YouTube",
+      "body": [
+        "Subscribe here: Apple Podcasts | Spotify | YouTube",
+        "Although he was raised in a Jewish family and attended Episcopal services at school and camp throughout his childhood, David Brooks spent most of his life feeling removed from the experience of religious faith, which seemed to involve firm convictions about challenging and mysterious spiritual questions. An encounter with the work of the poet Christian Wiman helped to change this understanding. In Wiman’s work, faith emerges from uncertainty rather than conviction. It is less a sense of enduring belief than a way to do justice to certain fleeting moments of transcendence during the long stretches when those moments seem distant.",
+        "In this episode of The Permanent Questions , David speaks with Wiman about faith, doubt, and sitting through bad sermons."
+      ],
+      "date": "2026-12-13",
+      "tags": [
+        "ideas",
+        "magazine"
+      ],
+      "source": "The Atlantic",
+      "url": "https://theatlantic.com/podcasts/2026/12/what-does-it-mean-to-believe/689721",
+      "image": "https://cdn.theatlantic.com/thumbor/a65RD1p4etaXxf6NYLie-2drfIE=/0x0:1919x1079/media/img/mt/2026/12/Permanent_Questions_Ollie_V2-2/original.png",
+      "summary": "David Brooks spent most of his life feeling distant from religious faith, which seemed to demand firm conviction. On The Permanent Questions he talks with poet Christian Wiman, whose work treats faith as emerging from uncertainty, a way of honoring fleeting moments of transcendence. They also discuss doubt and sitting through bad sermons.",
+      "added": "2026-12-14",
+      "focus": {
+        "x": 0.498,
+        "y": 0.195
+      },
+      "nodes": [
+        "ideas",
+        "david-brooks",
+        "christian-wiman",
+        "opinion",
+        "faith"
+      ]
+    },
+    {
+      "id": "mag-newyorker-ethan-coen-on-feeling-your-way-forward-in-a-stor",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "Ethan Coen on Feeling Your Way Forward in a Story",
+      "dek": "Your story “ Beginner ,” about a family on a trip, is told from three perspectives: the husband, the wife, their young daughter.",
+      "body": [
+        "Your story “ Beginner ,” about a family on a trip, is told from three perspectives: the husband, the wife, their young daughter. Why did you choose to tell it that way—and in that order?",
+        "One person led to another. I actually didn’t “choose” to tell the story in that order, or, for that matter, with shifting perspectives. The question supposes that the narrative and its characters existed before those choices were made, but it didn’t and they didn’t. None of it existed till I got there. The story fully existed when I finished writing it. The process of beginning and then feeling your way forward—it’s interesting. You can get somewhere just by trying to be faithful to a first thought.",
+        "The story shows us the dynamics of the marriage, or at least how each side views it. The husband: “He had never, over the years, blamed Anne for being cold to him. Her disdain had always seemed to him an expression of strength.” The wife: “She hated being the bad sport. But sometimes, it seemed, her husband recognized that fear in her and played it.” Do you think the marriage is a strong one, or vulnerable? Unusual, or par for the course? Do these two see each other clearly?"
+      ],
+      "date": "2026-12-13",
+      "tags": [
+        "ideas",
+        "magazine"
+      ],
+      "source": "The New Yorker",
+      "url": "https://newyorker.com/books/this-week-in-fiction/ethan-coen-12-21-26",
+      "image": "https://media.newyorker.com/photos/6b19d97bd81f842ae9ed929d/master/pass/TNY_This_Week_In_Fiction_Ethan-Coen.jpg",
+      "summary": "Asked about his story \"Beginner,\" told through a husband, wife and young daughter on a family trip, Ethan Coen rejects the idea that he chose its structure. Nothing existed until he wrote it, he says, and you can get somewhere by staying faithful to a first thought.",
+      "added": "2026-12-14",
+      "photos": [
+        "https://media.newyorker.com/photos/6b19d97bd81f842ae9ed929d/master/pass/TNY_This_Week_In_Fiction_Ethan-Coen.jpg",
+        "https://media.newyorker.com/photos/5ec2ef6f9f4c64b49d30fb0a/master/w_1600,c_limit/deborah-treisman.png"
+      ],
+      "focus": {
+        "x": 0.618,
+        "y": 0.197
+      },
+      "nodes": [
+        "ideas",
+        "ethan-coen",
+        "interview",
+        "short",
+        "writing-craft"
+      ]
+    },
+    {
+      "id": "mag-noema-noema-s-top-10-reads-of-2026",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "Noema’s Top 10 Reads Of 2026",
+      "dek": "Your new favorite playlist : Listen to Noema’s Top 10 Reads of 2026 via the sidebar player on your desktop or click here on your mobile phone.",
+      "body": [
+        "Your new favorite playlist : Listen to Noema’s Top 10 Reads of 2026 via the sidebar player on your desktop or click here on your mobile phone.",
+        "Artificial intelligence is coming for the meritocracy.",
+        "Your Perception Of Time Is, In Fact, Warped"
+      ],
+      "date": "2026-12-08",
+      "tags": [
+        "ideas",
+        "magazine"
+      ],
+      "source": "Noema",
+      "url": "https://noemamag.com/noemas-top-10-reads-of-2026",
+      "image": "https://noemamag.imgix.net/2026/12/website-TOP-10-READS-OF-2024-1.jpg?fm=pjpg&ixlib=php-3.3.1&s=585f4b5a62e6034753d499bf590f0fff",
+      "added": "2026-12-14",
+      "photos": [
+        "https://noemamag.imgix.net/2026/12/website-TOP-10-READS-OF-2024-1.jpg?fm=pjpg&ixlib=php-3.3.1&s=585f4b5a62e6034753d499bf590f0fff"
+      ],
+      "nodes": [
+        "ideas",
+        "ai",
+        "book-roundup",
+        "science",
+        "opinion",
+        "mobile"
+      ]
+    },
+    {
+      "id": "mag-bigthink-juno-s-new-icy-insights-go-deep-into-europa-and",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "Juno’s new icy insights go deep into Europa and Ganymede",
+      "dek": "Even in our Solar System , extraterrestrial life may exist.",
+      "body": [
+        "Even in our Solar System , extraterrestrial life may exist.",
+        "Four worlds — Ganymede, Titan, Callisto, and Europa — contain more water than Earth .",
+        "Although they’re far from the Sun, Jupiter’s gravity tidally heats its Galilean moons."
+      ],
+      "date": "2026-12-14",
+      "tags": [
+        "ideas",
+        "magazine"
+      ],
+      "source": "Big Think",
+      "url": "https://bigthink.com/starts-with-a-bang/juno-icy-insights-europa-ganymede",
+      "image": "https://bigthink.com/wp-content/uploads/2026/12/Juno-Jupiter-Ganymede-Europa-Io-scaled-1.jpg?quality=85&w=640",
+      "added": "2026-12-14",
+      "nodes": [
+        "ideas",
+        "space",
+        "science",
+        "europa",
+        "ganymede"
+      ]
+    },
+    {
+      "id": "mag-vox-i-left-my-religion-should-i-still-raise-my-kid-w",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "I left my religion. Should I still raise my kid with it?",
+      "dek": "Editor’s note, December 13 , 8 am ET: We’re bringing you some of our best-loved Your Mileage May Vary .",
+      "body": [
+        "Editor’s note, December 13 , 8 am ET: We’re bringing you some of our best-loved Your Mileage May Vary . The one below was originally published in October 2024.",
+        "This unconventional advice column offers you a unique framework for thinking through moral dilemmas. It’s based on value pluralism: the idea that each of us has multiple values that are equally valid but that often conflict with each other. Here is a Vox reader’s question, condensed and edited for clarity.",
+        "I was raised evangelical Christian and was very devout until my 20s, when I moved away from religion. Now I don’t believe in the Christian dogmas I was raised with. But I think being raised that way did give me something very valuable — a scaffolding for spirituality and morality. It allowed me to develop values like kindness and charity, to help others even when it’s not convenient."
+      ],
+      "date": "2026-12-13",
+      "tags": [
+        "ideas",
+        "magazine"
+      ],
+      "source": "Vox",
+      "url": "https://vox.com/future-perfect/378423/religion-humanism-atheism-parenting-good-without-god",
+      "image": "https://platform.vox.com/wp-content/uploads/sites/2/2024/10/Vox_PeteGamlen_Upbringing.jpg?quality=90&strip=all&crop=0,0,100,100",
+      "summary": "In this Your Mileage May Vary column, first published in October 2024, a reader raised evangelical has left the faith but values the scaffolding for spirituality and morality it gave them, including kindness and charity. They ask whether to raise their own child in it. The column weighs the question through value pluralism.",
+      "added": "2026-12-14",
+      "nodes": [
+        "ideas",
+        "opinion",
+        "religion",
+        "parenting",
+        "value-pluralism"
+      ]
+    },
+    {
+      "id": "mag-atlantic-when-your-child-trusts-ai-more-than-they-trust-y",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "When Your Child Trusts AI More Than They Trust You",
+      "dek": "This article was featured in the One Story to Read Today newsletter.",
+      "body": [
+        "This article was featured in the One Story to Read Today newsletter. Sign up for it here.",
+        "Back in the late ’90s, a tenth grader stopped me in the middle of the courtyard at the school where I was then a young dean of students. “Can I talk to you?” she asked me. I could tell that she was nervous. We found our way to an empty classroom, where she told me that two of her classmates were selling drugs on campus. She was worried, she told me. But she didn’t want to get in trouble—with her friends or with the school.",
+        "She didn’t share the kids’ names, but she gave me enough information that I could talk with other students and piece together what was happening. Both dealers were eventually expelled. Several other students were suspended. And something that had been endangering kids stopped, at least on school grounds."
+      ],
+      "date": "2026-12-13",
+      "tags": [
+        "ideas",
+        "magazine"
+      ],
+      "source": "The Atlantic",
+      "url": "https://theatlantic.com/family/2026/12/ai-chatbot-kid-confidant/689713",
+      "image": "https://cdn.theatlantic.com/thumbor/4gS8iXFTVtVmBe2NmNSvnY1Tsrw=/media/img/mt/2026/12/2026_12_8_Kids_and_Chatbots_3/original.gif",
+      "summary": "A former school dean recalls a late-'90s tenth grader who quietly told her that two classmates were selling drugs on campus, afraid of getting in trouble with friends or the school. Her tip let the dean piece it together, and the dealers were expelled. The story opens a piece on children trusting AI over parents.",
+      "added": "2026-12-14",
+      "nodes": [
+        "ideas",
+        "ai",
+        "parenting",
+        "opinion",
+        "tense",
+        "teen-drug-dealing"
+      ]
+    },
+    {
+      "id": "ps-elle-angelina-jolie-s-first-india-visit-in-20-years-i",
+      "franchise": "shoots",
+      "kind": "shoot",
+      "status": "out",
+      "importance": 2,
+      "title": "Angelina Jolie’s First India Visit in 20 Years Included This Special Red Carpet Look",
+      "dek": "On Saturday, December 12, Angelina Jolie attended the inaugural TIME100 Next India Gala wearing a custom ensemble that put Indian craftsmanship center stage.",
+      "body": [
+        "On Saturday, December 12, Angelina Jolie attended the inaugural TIME100 Next India Gala wearing a custom ensemble that put Indian craftsmanship center stage. She has been in the country since Thursday.",
+        "For the occasion, Jolie wore a custom kaftan by Indian designer Anamika Khanna, created for Swadesh , an initiative focused on promoting India’s traditional arts, crafts, and handloom heritage.",
+        "As stylist Anaita Shroff Adajania shared on Instagram, the piece was crafted from handwoven ivory-and-gold silk Chanderi and featured intricate Mukaish and Dori embroidery. She explained that she wanted to move away from a conventional structured red carpet gown in favor of something more natural and effortless. “I wanted something more fluid, sensual and easy on her body,” she wrote, adding that the intention was to allow Jolie’s natural grace to come through. “The idea was to let the craft be the star,” she continued."
+      ],
+      "date": "2026-12-13",
+      "tags": [
+        "Fashion",
+        "photoshoot"
+      ],
+      "source": "ELLE",
+      "url": "https://elle.com/culture/celebrities/a74687819/angelina-jolie-india-visit-time-gala-mumbia-red-carpet-look-details",
+      "image": "https://hips.hearstapps.com/hmg-prod/images/58f2bc00-e4b1-43fe-ae74-472bd8bd80da.jpeg?resize=1600:*",
+      "added": "2026-12-14",
+      "photos": [
+        "https://hips.hearstapps.com/hmg-prod/images/58f2bc00-e4b1-43fe-ae74-472bd8bd80da.jpeg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/e9d47ead-73d6-4afc-9215-47e9b88ebebd.jpeg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/911a40b5-ea00-4234-839d-fb4f7c282448.jpeg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/11fbcaa2-087f-4437-8458-b9b9aa1f3d03.jpeg?resize=1600:*",
+        "https://hips.hearstapps.com/scribe-users-prod/user_images/2072a2f4-26fa-43b4-8981-ca30a63d29a7.jpg?resize=1600:*"
+      ],
+      "focus": {
+        "x": 0.454,
+        "y": 0.105
+      },
+      "nodes": [
+        "photoshoot",
+        "people",
+        "angelina-jolie",
+        "fashion",
+        "glamorous",
+        "celebrity-gossip",
+        "anamika-khanna"
+      ]
+    },
+    {
+      "id": "ps-marieclaire-hailey-bieber-s-30-year-old-valentino-dress-is-r",
+      "franchise": "shoots",
+      "kind": "shoot",
+      "status": "out",
+      "importance": 2,
+      "title": "Hailey Bieber's 30-Year-Old Valentino Dress Is Right on Time",
+      "dek": "The holiday season is here and celebrities have started unveiling their long-awaited holiday party outfits .",
+      "body": [
+        "The holiday season is here and celebrities have started unveiling their long-awaited holiday party outfits . While Kendall Jenner opted for vintage Tom Ford from 2013, Hailey Bieber chose an even older archival gown from Valentino .",
+        "The Rhode founder was photographed in Los Angeles wearing a long dress taken from Valentino's Fall/Winter 1998 collection—sourced by The Vintage Cypher and styled by Dani Michelle.",
+        "Notably, Bieber's dress features furry shoulder caps, tapping into Winter 2026's fur-trimmed trend in an unexpected way. While a plethora of It girls have opted for fur-trimmed coats this season, Bieber appears to have favored a fur-trimmed dress."
+      ],
+      "date": "2026-12-13",
+      "tags": [
+        "Fashion",
+        "photoshoot"
+      ],
+      "source": "Marie Claire",
+      "url": "https://marieclaire.com/fashion/celebrity-style/hailey-bieber-valentino-vintage-dress-fur-trimmed-trend",
+      "image": "https://cdn.mos.cms.futurecdn.net/ZTXdidsGN8bALZDhmHsAND-1600-80.jpg",
+      "added": "2026-12-14",
+      "photos": [
+        "https://cdn.mos.cms.futurecdn.net/ZTXdidsGN8bALZDhmHsAND-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/zXHLoLPSECqJkfYuB2XqQD-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/voRMHaJRNuH2RKHuhWo4qE-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/YNva8NyuTiYs3FGfdqXXt9-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/Bm3ThbEw9VJZyeG2moDKD6-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/4NzWua637Db65doZE5ijQD-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/Cjg9jYGucgMNBUtxKfopB3-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/WSy7PfMfDL83dAWEnRLrDo-1600-80.webp",
+        "https://cdn.mos.cms.futurecdn.net/v9xS6FbwhrXtkFh4QyaBxW-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/XohH3Jirrg4Vy4VfJYp8DS-1600-80.webp",
+        "https://cdn.mos.cms.futurecdn.net/JSzokZZuZpjSCszqH8T7AJ-1600-80.webp",
+        "https://cdn.mos.cms.futurecdn.net/YdLeQ448yE7K27s8VBapgc-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/9UGWKvUmdtR9vQmV8t2689-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/PGDrAKqoF5bg4xiVpYsxCi-1600-80.webp",
+        "https://cdn.mos.cms.futurecdn.net/kiMdQJcjmMxGNZh5WR9Mm5-1600-80.webp",
+        "https://cdn.mos.cms.futurecdn.net/JDmz3dH9Vz5YBZXASRrDoH-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/fwxXDEz2VDzGucToAR67VJ-1600-80.webp",
+        "https://cdn.mos.cms.futurecdn.net/Px5LbRbfUGK6DRSWgSiYbV-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/pVVo4MsFsvr62UhTMXuULL-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/Gb2zdsRmiyRVv4SeWxAPMH-1600-80.jpg"
+      ],
+      "focus": {
+        "x": 0.502,
+        "y": 0.202
+      },
+      "nodes": [
+        "photoshoot",
+        "people",
+        "hailey-bieber",
+        "fashion",
+        "glamorous",
+        "celebrity-gossip",
+        "valentino",
+        "season",
+        "trend"
+      ]
+    },
+    {
+      "id": "ps-ellemx-dior-en-dubli-n-jonathan-anderson-reinventa-el-n",
+      "franchise": "shoots",
+      "kind": "shoot",
+      "status": "out",
+      "importance": 2,
+      "title": "Dior en Dublín: Jonathan Anderson reinventa el New Look con un acento irlandés",
+      "dek": "Si algo nos encanta del Dior de Jonathan Anderson (aunque, en realidad, son muchas cosas) es su capacidad de combinar referencias históricas con elementos mucho más cotidianos.",
+      "body": [
+        "Si algo nos encanta del Dior de Jonathan Anderson (aunque, en realidad, son muchas cosas) es su capacidad de combinar referencias históricas con elementos mucho más cotidianos. Y es que, al ver sus desfiles, podemos enamorarnos perdidamente de un abrigo de inspiración napoleónica y, al mismo tiempo, imaginarnos llevándolo con nuestros jeans favoritos. En su última colección, Dior Otoño 2027, presentada en Dublín , el diseñador vuelve a encontrar ese equilibrio entre las cinturas definidas, las faldas ligeras, las prendas de aire aristocrático y los jeans de silueta relajada. Una vez más, Anderson demuestra su dominio de las texturas , los colores , la fluidez y, sobre todo, la elegancia .",
+        "De Sybil Connolly a Christian Dior: un homenaje a la artesanía irlandesa",
+        "Jonathan Anderson quiso rendir homenaje a la tradición artesanal de su tierra natal a través de la figura de la diseñadora Sybil Connolly . Contemporánea de Christian Dior, la diseñadora irlandesa encontró en las técnicas artesanales y los textiles tradicionales de su país, como el encaje de Carrickmacross , el crochet irlandés y el tweed de Donegal , el punto de partida para sus creaciones. Un ejercicio no muy distinto al que realizaba Monsieur Dior con las técnicas tradicionales de la alta costura francesa . Esa capacidad de crear moda contemporánea a partir de referencias y técnicas del pasado es algo que ambos…"
+      ],
+      "date": "2026-12-07",
+      "tags": [
+        "Fashion",
+        "photoshoot"
+      ],
+      "source": "ELLE México",
+      "url": "https://elle.mx/moda/2026/12/07/dior-en-dublin-jonathan-anderson-reinventa-el-new-look-con-un-acento-irlandes",
+      "image": "https://cdn-3.expansion.mx/dims4/default/5393f0a/2147483647/strip/true/crop/1200x630+0+23/resize/1200x630!/format/jpg/quality/80/?url=https%3A%2F%2Fcdn-3.expansion.mx%2F11%2F92%2Fe30bf82e42c896fc5e099c42473d%2Fdestacada.jpg",
+      "added": "2026-12-14",
+      "photos": [
+        "https://cdn-3.expansion.mx/dims4/default/5393f0a/2147483647/strip/true/crop/1200x630+0+23/resize/1200x630!/format/jpg/quality/80/?url=https%3A%2F%2Fcdn-3.expansion.mx%2F11%2F92%2Fe30bf82e42c896fc5e099c42473d%2Fdestacada.jpg",
+        "https://cdn-3.expansion.mx/dims4/default/2c98bbc/2147483647/strip/true/crop/3996x5994+0+0/resize/1200x1800!/format/webp/quality/60/?url=https%3A%2F%2Fcdn-3.expansion.mx%2Fb1%2Fd0%2F9c2f1e4b46a7a764b4ce54d5edf1%2Fdior-w-rtw-pf27-front-look-70-2x3.jpg",
+        "https://cdn-3.expansion.mx/dims4/default/7af4f6f/2147483647/strip/true/crop/2117x3144+0+0/resize/1200x1782!/format/webp/quality/60/?url=https%3A%2F%2Fcdn-3.expansion.mx%2Fbe%2F29%2F4a0ddbe54d2080a576c7a5754299%2Fchristian-dior-at-work-in-his-paris-studio.jpg",
+        "https://cdn-3.expansion.mx/dims4/default/f7ed0c4/2147483647/strip/true/crop/3872x5808+0+0/resize/1200x1800!/format/webp/quality/60/?url=https%3A%2F%2Fcdn-3.expansion.mx%2Fd1%2F90%2Fe152a26f4fe386e58bb4e086c50a%2Fdior-w-rtw-pf27-front-look-13-2x3.jpg",
+        "https://cdn-3.expansion.mx/dims4/default/367fc9a/2147483647/strip/true/crop/3745x5617+0+0/resize/1200x1800!/format/webp/quality/60/?url=https%3A%2F%2Fcdn-3.expansion.mx%2F0d%2F5e%2Fcabdb35640e8a8bf07ceadaa71db%2Fdior-w-rtw-pf27-front-look-49-2x3.jpg",
+        "https://cdn-3.expansion.mx/dims4/default/7c2c169/2147483647/strip/true/crop/4025x6037+0+0/resize/1200x1800!/format/webp/quality/60/?url=https%3A%2F%2Fcdn-3.expansion.mx%2Fca%2F6d%2Fd7226bf44264bb76482fb1b1b53b%2Fdior-w-rtw-pf27-front-look-56-2x3.jpg",
+        "https://cdn-3.expansion.mx/dims4/default/e47c085/2147483647/strip/true/crop/3588x5382+0+0/resize/1200x1800!/format/webp/quality/60/?url=https%3A%2F%2Fcdn-3.expansion.mx%2F1a%2Ff5%2Fb27d664a4556b21b2101c90952f6%2Fdior-w-rtw-pf27-front-look-72-2x3.jpg",
+        "https://cdn-3.expansion.mx/dims4/default/8b101ac/2147483647/strip/true/crop/4205x6308+0+0/resize/1200x1800!/format/webp/quality/60/?url=https%3A%2F%2Fcdn-3.expansion.mx%2F5e%2F1c%2F63b96d7d43dfa66f44f564ab4d2f%2Fdior-w-rtw-pf27-front-look-01-2x3.jpg",
+        "https://cdn-3.expansion.mx/dims4/default/08dda08/2147483647/strip/true/crop/4053x6080+0+0/resize/1200x1800!/format/webp/quality/60/?url=https%3A%2F%2Fcdn-3.expansion.mx%2F59%2F58%2F9f02e69841908971490775a1e9c4%2Fdior-w-rtw-pf27-front-look-64-2x3.jpg",
+        "https://cdn-3.expansion.mx/dims4/default/735e73c/2147483647/strip/true/crop/4019x6029+0+0/resize/1200x1800!/format/webp/quality/60/?url=https%3A%2F%2Fcdn-3.expansion.mx%2F8b%2F1b%2Fdbdb25fc4a5b9b38769533b90fa7%2Fdior-w-rtw-pf27-front-look-61-2x3.jpg",
+        "https://cdn-3.expansion.mx/dims4/default/6a7e27a/2147483647/strip/true/crop/3913x5870+0+0/resize/1200x1800!/format/webp/quality/60/?url=https%3A%2F%2Fcdn-3.expansion.mx%2F03%2F20%2Ffb28105843d0b3180813a850a98a%2Fdior-w-rtw-pf27-front-look-69-2x3.jpg",
+        "https://cdn-3.expansion.mx/dims4/default/c568646/2147483647/strip/true/crop/3881x5822+0+0/resize/1200x1800!/format/webp/quality/60/?url=https%3A%2F%2Fcdn-3.expansion.mx%2Fcf%2Fc0%2F73c79eb34503ab7386cb91fcce7e%2Fdior-w-rtw-pf27-front-look-02-2x3.jpg"
+      ],
+      "focus": {
+        "x": 0.307,
+        "y": 0.301
+      },
+      "nodes": [
+        "photoshoot",
+        "people",
+        "jonathan-anderson",
+        "dior",
+        "fashion",
+        "glamorous"
+      ]
+    },
+    {
+      "id": "ps-marieclaire-kendall-jenner-s-vintage-dress-is-dramatically-s",
+      "franchise": "shoots",
+      "kind": "shoot",
+      "status": "out",
+      "importance": 2,
+      "title": "Kendall Jenner's Vintage Dress Is Dramatically-Sleeved",
+      "dek": "It's the holiday season , which guarantees one thing: everyone's favorite It girls are bringing out their best vintage finds from the year.",
+      "body": [
+        "It's the holiday season , which guarantees one thing: everyone's favorite It girls are bringing out their best vintage finds from the year. Case in point: Kendall Jenner wearing an archival Tom Ford dress featuring seriously dramatic sleeves and cut-outs.",
+        "Jenner—who is styled by Dani Michelle—attended a Christmas party this weekend wearing a Tom Ford dress from 2013, sourced by Resurrection Vintage . The cobalt blue backless dress with a bateau neckline features a well-fitted bodice and gives the appearance of side cut-outs. The dress's long oversized sleeves only add some extra drama to the outfit.",
+        "The reality star and model kept the rest of her look simple, pairing the archival dress with The Row 's Morgan Suede Bag in a similarly vibrant shade of blue. Unfortunately, the classic bag has long since sold out."
+      ],
+      "date": "2026-12-13",
+      "tags": [
+        "Fashion",
+        "photoshoot"
+      ],
+      "source": "Marie Claire",
+      "url": "https://marieclaire.com/fashion/celebrity-style/kendall-jenner-vintage-gucci-tom-ford-dress-the-row-suede-bag-trend",
+      "image": "https://cdn.mos.cms.futurecdn.net/TubJYPvpQRYtSzy7BZeUfk-1600-80.jpg",
+      "added": "2026-12-14",
+      "photos": [
+        "https://cdn.mos.cms.futurecdn.net/TubJYPvpQRYtSzy7BZeUfk-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/cZNXtLW3E966kfbsrSegfk-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/9BgACdY76jM5KwaB4rqswa-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/Uw9wyLoDT7gFzRRqYoZRoH-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/dZvwNWTdjX6fPrnDSLjQ7e-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/KKfVmxzL9vRRjZipQNaEdk-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/c4HsWpAwuKHN4LQDVndZJa-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/stXh8TrjAskPoRcr9cwCsV-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/V2JUdukR8zUFwY43agpWAj-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/ySu6nCtUYzZqz7Kyc3FHJH-1600-80.webp",
+        "https://cdn.mos.cms.futurecdn.net/QAL9Z2sLgyFd79gDasA82L-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/GYcMNAvJNgdSfiMVAczkxM-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/hVEvCD8KW4H4iu2ZX6GvjR-1600-80.png",
+        "https://cdn.mos.cms.futurecdn.net/CQS9wXzaGfhwcWUVQXJHeU-1600-80.webp",
+        "https://cdn.mos.cms.futurecdn.net/bqj8oVjYhkHzSoRkczDsHb-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/QtWy4zKTNYHWma5ehKLc28-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/qfpirTqHV7AWLkYPPAu49H-1600-80.webp",
+        "https://cdn.mos.cms.futurecdn.net/iJwcEzhwNRQMtqG67eMsTF-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/nC4E3s4DUs74mwXHFirapf-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/V8Cm4EiUS7pozaTLgyZRqD-1600-80.jpg"
+      ],
+      "focus": {
+        "x": 0.518,
+        "y": 0.226
+      },
+      "nodes": [
+        "photoshoot",
+        "people",
+        "kendall-jenner",
+        "fashion",
+        "glamorous",
+        "celebrity-gossip",
+        "tom-ford",
+        "season"
+      ]
+    }
+  ],
+  "next": [
+    {
+      "franchise": "zzz",
+      "label": "Version 3.5",
+      "name": "Cecilia and Hugie (likely)",
+      "state": "expected",
+      "at": "2027-01-22",
+      "now": "3.4 is live",
+      "source": "Game8",
+      "url": "https://game8.co/games/Zenless-Zone-Zero/archives/641208",
+      "image": "https://gamespace.com/wp-content/uploads/2026/11/Zenless-Zone-Zero-Announced-Two-New-Characters-Cecilia-Hugie.jpg",
+      "asked": "zzz-version-3-4-the-finality-of-the-day-upda",
+      "also": [
+        "https://patchcountdown.org/zenless-zone-zero/",
+        "https://updatecountdown.info/zenless-zone-zero",
+        "https://store.steampowered.com/news/app/4162040/view/1850460853003049"
+      ]
+    },
+    {
+      "franchise": "cod",
+      "label": "Season 2",
+      "state": "expected",
+      "at": "2027-01-07",
+      "now": "S1 Reloaded live",
+      "source": "esports.gg",
+      "url": "https://esports.gg/guides/call-of-duty/when-is-season-2-in-modern-warfare-4-warzone-answered/",
+      "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/mw4/meta/MW4_LP_Meta.webp",
+      "asked": "cod-call-of-duty-modern-warfare-4-season-1-r",
+      "also": [
+        "https://fanboydestroy.com/games/call-of-duty-mw4-ranked-play-season-2-release/",
+        "https://store.steampowered.com/news/app/1938090/view/1851095567573506"
+      ]
+    },
+    {
+      "franchise": "descendant",
+      "label": "Winter Pass",
+      "name": "Winter Pass, Nell skin, beach skins",
+      "state": "dated",
+      "at": "2026-12-17",
+      "now": "1.4.11 is live",
+      "source": "Nexon",
+      "url": "https://tfd.nexon.com/en/news/3598247",
+      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2074920/0d3a1011d4b069e509d8a5b0d712940c8e986576/capsule_616x353.jpg?t=1794892609",
+      "asked": "tfd-the-first-descendant-update-1-4-11",
+      "video": {
+        "id": "xrMilJq7rxM",
+        "kind": "short",
+        "title": "6 New Winter Skins | The First Descendant",
+        "by": "The First Descendant",
+        "thumb": "https://i.ytimg.com/vi/xrMilJq7rxM/hqdefault.jpg"
+      },
+      "also": [
+        "https://www.youtube.com/watch?v=xrMilJq7rxM",
+        "https://questlog.gg/the-first-descendant/en/patch-notes/november-17-update-monet-excava-pulsar"
+      ]
+    },
+    {
+      "franchise": "finals",
+      "label": "Season 13",
+      "state": "tba",
+      "now": "Jingle Blast is live",
+      "source": "store.steampowered.com",
+      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2073850/0048d02ed92d8c2aa38af578ddec7510ece8d034/capsule_616x353.jpg?t=1796292146",
+      "asked": "stm-b96822a6c80d1564",
+      "also": [
+        "https://store.steampowered.com/news/app/2073850/view/1851729137113873",
+        "https://pcgamer.com/hardware/nvidia-finally-launches-reflex-2-in-the-finals-claims-up-to-74-percent-latency-reduction-and-hopefully-more-games-to-join-soon"
+      ]
+    },
+    {
+      "franchise": "stellar",
+      "label": "Next collab",
+      "state": "tba",
+      "now": "Bayonetta collab out",
+      "source": "Noisy Pixel",
+      "url": "https://noisypixel.net/stellar-blade-physical-soundtrack-189-tracks-9-cds-pre-orders/",
+      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3489700/library_600x900_2x.jpg"
+    }
+  ],
+  "watching": [
+    {
+      "franchise": "radar",
+      "label": "CINDER CITY closed beta",
+      "state": "expected",
+      "window": "March 2027",
+      "source": "Niche Gamer",
+      "url": "https://nichegamer.com/cinder-city-reveals-new-gameplay-and-closed-beta-for-2027/",
+      "also": [],
+      "item": "rdr-cinder-city-closed-beta-test-set-for-mar",
+      "checked": "2026-12-13"
+    },
+    {
+      "franchise": "radar",
+      "label": "007 First Light (Switch 2)",
+      "state": "dated",
+      "at": "2027-03-18",
+      "source": "ioi.dk",
+      "url": "https://ioi.dk/007firstlightgame/news/2026/007-first-light-switch-2-date-confirmed",
+      "also": [],
+      "item": "trl-007-first-light-you-only-live-once-free-dlc",
+      "checked": "2026-12-13"
+    },
+    {
+      "franchise": "shoots",
+      "label": "The Perfect Couple Season 2:",
+      "state": "tba",
+      "source": "ELLE",
+      "item": "ps-elle-the-perfect-couple-season-2-everything-we-know",
+      "checked": "2026-12-13"
+    },
+    {
+      "franchise": "radar",
+      "label": "Tomb Raider: Legacy of Atlantis",
+      "state": "dated",
+      "at": "2027-02-12",
+      "source": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Tomb_Raider:_Legacy_of_Atlantis",
+      "also": [],
+      "item": "trl-tomb-raider-legacy-of-atlantis-story",
+      "checked": "2026-12-12"
+    },
+    {
+      "franchise": "zzz",
+      "label": "Zenless Zone Zero 3.5",
+      "state": "expected",
+      "at": "2027-01-22",
+      "source": "game8.co",
+      "url": "https://game8.co/games/Zenless-Zone-Zero/archives/435682",
+      "also": [],
+      "item": "zzz-version-3-4-the-finality-of-the-day-upda",
+      "checked": "2026-12-12"
+    }
+  ],
+  "run": "morning",
+  "cover": {
+    "item": "tfd-summary-of-the-december-7th-mon-develope",
+    "clip": "/kit/updatr/covers/2026-W51-12-14.mp4",
+    "still": "/kit/updatr/covers/2026-W51-12-14.jpg",
+    "day": "2026-12-14",
+    "name": "Season 4 Episode 2 - Monet Trailer",
+    "source": "Steam",
+    "url": "https://store.steampowered.com/app/2074920/",
+    "trailer": 257509689
+  },
+  "led": [
+    "tfd-summary-of-the-december-7th-mon-develope"
+  ],
+  "shown": [
+    257509689
+  ]
+}
