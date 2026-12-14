@@ -19,6 +19,7 @@ The second and third numbers are single digits and roll over like an odometer (1
 
 ## Bugs Marcos reported
 
+- **3.2.8** A key over words being typed is pressed by where the finger lands, never by the phone's tap: with the keyboard up the tap came out in the words under Save, and nothing was kept. Tap Save and Revert with the keyboard up, near the top of the page and with the page slid, before shipping.
 - **3.2.2** A book meant to read as leather is bound in leather: on a dark cloth the weave barely shows, and Hobbitaciones looked flat after the calf it loads in.
 - **3.2.4** A keyboard is not a bar: never shrink a vvv frame for it, or the phone's own slide cuts it a second time and the pages are laid again for a strip. The frame stays whole and the keyboard covers its foot. Type in a page on the phone, near its top and near its foot, before shipping.
 - **3.2.6** A drop cap never splits a number: "24 de Rethe" read as a big 2 and a small 4.
@@ -55,6 +56,17 @@ The second and third numbers are single digits and roll over like an odometer (1
 Open: from Marcos's notes on Bees of 5 Dec, still to be drawn: Mica smaller on the first-age map, and the bridge scene (not in the book yet) with Lena watching from the water. Whether the first-age map's lake should be made smaller too, as the later one was, waits for Marcos, and so does whether 1.9.5's bees should be bigger. Twelve waits for Marcos's pick of the band of bears. The sixteen books of 2.4.0 went out with the choices their sessions had made, and Marcos's answers are still to come: in batch 1, the voice of the two samples, whether Panchita's later tales stay (all seven, four, or none), and Peter and Wendy's 1911 wording (as printed, with a note, or softened); in batch 2, The War of the Buttons' slurs (softened or exact), Becky's accent in A Little Princess, "Tuanis", Anne's miles or km, and Mis montañas' 1914 or modern spelling. Five of batch 1's books are in English only so far, and two in Spanish only. On the maps the jagulars' place is named, not drawn. Not tried on an iPhone yet: the shelf of eighteen books, the three shelf fixes of the last push (1.9.3's canvas put back after an arrival, 1.9.7's covers coming back from a book, 1.9.8's turned book held up), the sections and moving books between them, the page turn, the chapter card, the sideways slide, the box that pushes the words aside, the cloth ribbon, its hollow pull and its lean with the phone, the shelf's footer, where the selection's card sits against the phone's own menu, and the copy on a kept row's long press. Also not tried on an iPhone: the bedside and its library books fetched on tap, the list view, the fade-in at a hard start, the felt, the overlapped arrival, and the salmon cloth with its brick foil.
 
 The Book of Hunny's text is copied here from `onexmac/magi` (`books_of_hunny/hunny.md` and `miel.md`), with Marcos's yes (3 Dec). `magi` stays the source: when the book changes there, copy it again, leaving out the author's working note.
+
+## 3.2.8 · 2026-12-14 09:08
+
+**Claude:** The Save key now listens to the finger instead of waiting for the phone to pass the tap along. The phone was keeping the taps for itself.
+
+Reported by Marcos, 14 Dec: "The save button is not registering when tapped".
+
+- Cause: Save and Revert waited for the click the phone makes of a tap. With the keyboard up, the phone slides the page and the frame is drawn again below the cut; a tap on a key could come out as a tap in the words under it, so the caret moved and nothing was kept. The one change Hobbitaciones holds (1 Lithe, 08:59) was kept by leaving the chapter, not by the key.
+- Now a touch that starts on a key, by where the key is on the screen, belongs to it: the phone's tap is held back (the caret stays, no click reaches the words) and the key acts when the finger lets go on it, up to 24 px off its edge. Revert keeps its two ways: a tap goes back a word, a hold puts back everything since the last save. The keys stand still while a finger is on them. A mouse presses them as before, and Enter or Space on a focused key still works.
+- Don't: wait for the click on anything that floats over editable words, or let it move under a finger.
+- Checked on a phone emulator against a local portal: tap, hold, mouse, and a tap with something laid over the key all keep or revert. Not tried on an iPhone yet. ([#523](https://github.com/onexmac/ad/pull/523))
 
 ## 3.2.7 · 2026-12-14 08:45
 
