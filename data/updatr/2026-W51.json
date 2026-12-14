@@ -2465,19 +2465,21 @@
   ],
   "run": "morning",
   "cover": {
-    "item": "tfd-summary-of-the-december-7th-mon-develope",
+    "item": "rdr-injustice-3-announced-coming-in-2027-wit",
     "clip": "/kit/updatr/covers/2026-W51-12-14.mp4",
     "still": "/kit/updatr/covers/2026-W51-12-14.jpg",
     "day": "2026-12-14",
-    "name": "Season 4 Episode 2 - Monet Trailer",
+    "name": "Official Reveal Trailer ESRB",
     "source": "Steam",
-    "url": "https://store.steampowered.com/app/2074920/",
-    "trailer": 257509689
+    "url": "https://store.steampowered.com/app/4266320/",
+    "trailer": 257550921
   },
   "led": [
-    "tfd-summary-of-the-december-7th-mon-develope"
+    "tfd-summary-of-the-december-7th-mon-develope",
+    "rdr-injustice-3-announced-coming-in-2027-wit"
   ],
   "shown": [
-    257509689
+    257509689,
+    257550921
   ]
 }
