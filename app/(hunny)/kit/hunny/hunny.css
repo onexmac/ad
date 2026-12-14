@@ -272,6 +272,10 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 [data-cloth="magenta"] { --cloth: #a0205f; --cloth-hi: #bb2f74; --cloth-lo: #6d1240; }
 [data-cloth="olive"] { --cloth: #5b6633; --cloth-hi: #707d42; --cloth-lo: #3b4320; }
 [data-cloth="coffee"] { --cloth: #4a2f1f; --cloth-hi: #614030; --cloth-lo: #2e1c11; }
+/* a crest: a darker cloth across the head of the board, the binding at the head come down onto it, as a quarter
+   binding's (book.ts, `Cover.crest`; cover.ts and book3d.ts draw it, and the head below wears it). Hobbitaciones'
+   is espresso over its coffee (Marcos, 14 Dec: "a darker brown as a thicker crest on top") */
+[data-crest="espresso"] { --crest: #2a1a10; --crest-hi: #3a2619; --crest-lo: #170d07; }
 [data-cloth="ivory"] { --cloth: #f5f3d1; --cloth-hi: #fbfae6; --cloth-lo: #d6d2a9; }
 [data-cloth="calf"] { --cloth: #6b4a33; --cloth-hi: #84603f; --cloth-lo: #432c1c; }
 [data-foil="gold"] { --foil: #e3bd5f; --foil-hi: #fbeeb4; --foil-lo: #b3842a; }
@@ -294,7 +298,7 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 @property --cloth-lo { syntax: "<color>"; inherits: true; initial-value: #5c554c; }
 /* a book whose head is in still lies in calf until it is whole (reader.ts, "a book arrives whole": `due`): it is
    bound already, so its own cloth is named on it, and the calf is kept here until it is let out */
-.lib-card.plain { --cloth: #6b4a33; --cloth-hi: #84603f; --cloth-lo: #432c1c; }
+.lib-card.plain { --cloth: #6b4a33; --cloth-hi: #84603f; --cloth-lo: #432c1c; --crest: #6b4a33; --crest-hi: #84603f; --crest-lo: #432c1c; }
 .lib-card.plain .bk-plate, .lib-card.plain .lib-go { opacity: 0; }
 .lib-card.struck:not(.lifted) { transition: transform .5s cubic-bezier(.22, 1, .36, 1), --cloth .7s ease, --cloth-hi .7s ease, --cloth-lo .7s ease; }
 .lib-card.struck .bk-plate, .lib-card.struck .lib-go { transition: opacity .6s ease .2s; }
@@ -363,11 +367,11 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
    so it is the darker of the two; it runs a hair past the corner so no seam opens between them. */
 .bk-pg-r, .bk-pg-l { top: 0; bottom: var(--q); width: var(--pg); }
 .bk-pg-r { left: calc(100% - var(--q)); transform-origin: 0 50%; transform: translateZ(calc(-1 * var(--b))) rotateY(90deg); background:
-  linear-gradient(to bottom, var(--cloth-lo) 0 3.5px, rgba(0, 0, 0, .34) 3.5px, transparent 8px),
+  linear-gradient(to bottom, var(--crest-lo, var(--cloth-lo)) 0 3.5px, rgba(0, 0, 0, .34) 3.5px, transparent 8px),
   var(--leaves-x) 0 0 / 100% 100%,
   linear-gradient(to right, var(--edge-deep), var(--edge-dim) 42%, var(--edge-dim) 74%, var(--edge-deep)); }
 .bk-pg-l { right: calc(100% - var(--q)); transform-origin: 100% 50%; transform: translateZ(calc(-1 * var(--b))) rotateY(-90deg); background:
-  linear-gradient(to bottom, var(--cloth) 0 3.5px, rgba(0, 0, 0, .2) 3.5px, transparent 8px),
+  linear-gradient(to bottom, var(--crest, var(--cloth)) 0 3.5px, rgba(0, 0, 0, .2) 3.5px, transparent 8px),
   var(--leaves-x) 0 0 / 100% 100%,
   linear-gradient(to left, var(--edge-lo), var(--edge) 42%, var(--edge) 74%, var(--edge-lo)); }
 .bk-pg-b { top: calc(100% - var(--q)); left: var(--q); right: calc(var(--q) - .6px); height: var(--pg); transform-origin: 50% 0; transform: translateZ(calc(-1 * var(--b))) rotateX(-90deg); background:
@@ -379,7 +383,7 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
    depth has it: book3d.ts, "spine", its crown), square at its ends, so it is seen in the notches the boards' round
    top corners leave. It stays with the block when the board swings. A book rendered in depth lies over its painted
    one with the same outline, so the one taking the other's place does not move. */
-.bk-head { left: 0; right: 0; top: -1px; height: 4px; transform: translateZ(calc(-1 * var(--b) - .5px)); background: linear-gradient(to bottom, var(--cloth-lo), var(--cloth-hi) 1px); }
+.bk-head { left: 0; right: 0; top: -1px; height: 4px; transform: translateZ(calc(-1 * var(--b) - .5px)); background: linear-gradient(to bottom, var(--crest-lo, var(--cloth-lo)), var(--crest-hi, var(--cloth-hi)) 1px); }
 .lib-card, .hb-lift {
   --leaves-x: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='240' preserveAspectRatio='none' viewBox='0 0 14 120'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95 .012' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .16  0 0 0 0 .1  0 0 0 0 .03  0 0 0 1.5 -.5'/%3E%3C/filter%3E%3Crect width='14' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
   --leaves-y: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='28' preserveAspectRatio='none' viewBox='0 0 120 14'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .95' numOctaves='2' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 .16  0 0 0 0 .1  0 0 0 0 .03  0 0 0 1.5 -.5'/%3E%3C/filter%3E%3Crect width='120' height='14' filter='url(%23n)'/%3E%3C/svg%3E"); }

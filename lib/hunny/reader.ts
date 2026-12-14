@@ -851,6 +851,14 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     card.dataset.foil = b.cover.foil;
     if (b.cover.words || b.cover.by) card.dataset.words = b.cover.words ?? b.cover.by;
     else delete card.dataset.words;
+    // a crest: the darker cloth at the head (book.ts, `Cover.crest`)
+    if (b.cover.crest) {
+      card.dataset.crest = b.cover.crest.tone;
+      card.dataset.crestH = String(b.cover.crest.h);
+    } else {
+      delete card.dataset.crest;
+      delete card.dataset.crestH;
+    }
     card.removeAttribute("aria-busy");
     card.removeAttribute("aria-label");
     const pos = store.pos[id];
@@ -1873,6 +1881,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       layer.dataset.cloth = cardEl.dataset.cloth ?? "";
       layer.dataset.foil = cardEl.dataset.foil ?? "";
       if (cardEl.dataset.words) layer.dataset.words = cardEl.dataset.words;
+      if (cardEl.dataset.crest) layer.dataset.crest = cardEl.dataset.crest;
       layer.appendChild(lid);
       return lid;
     };

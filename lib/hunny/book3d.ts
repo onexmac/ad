@@ -237,6 +237,10 @@ function block(w: number, h: number, d: number, bow: number): BufferGeometry {
     const dy = y < -h + 0.01 ? -k : 0;
     p.setXYZ(i, x + dx, y + dy, p.getZ(i));
   }
+  // the head wears the binding's cloth, all of it a crest's where there is one (clothMat): its uv at 0
+  const n = g.attributes.normal;
+  const uv = g.attributes.uv;
+  for (let i = 0; i < n.count; i++) if (n.getY(i) > 0.5) uv.setXY(i, 0, 0);
   g.computeVertexNormals();
   return g;
 }
@@ -311,6 +315,9 @@ uniform float uWR;
 uniform float uWM;
 uniform vec3 uC0;
 uniform vec3 uC1;
+uniform vec3 uCr0;
+uniform vec3 uCr1;
+uniform vec4 uCrH;
 uniform vec3 uF;
 uniform vec3 uShC;
 uniform vec2 uR;
@@ -376,7 +383,13 @@ const FRAG_COLOR = /* glsl */ `
   }
   near = clamp(near / 9., 0., 1.) * uS * (1. - b3foil);
   float tint = .6 + .8 * g.b;
-  vec3 cloth = mix(uC0, uC1, b3k) * tint * (1. - .1 * bed * (1. - b3foil)) * (1. - uImp * near);
+  // a crest (book.ts, Cover.crest): the darker cloth at the head, down to uCrH.x of the board (uCrH.y px high; .z
+  // and .w, whether the binding it crosses from and the one it crosses to have one). The board's cloth is laid over
+  // its edge: the crest in a little shade under the lip, the lip catching the light (cover.ts, wash)
+  float cd = (vCov.y - uCrH.x) * uCrH.y;
+  float ck = clamp(.5 - cd / 1.2, 0., 1.) * step(.001, uCrH.x);
+  float lip = 1. + mix(uCrH.z, uCrH.w, b3k) * (cd < 0. ? -.3 * clamp(1. + cd / 1.6, 0., 1.) : .12 * clamp(1. - cd / .7, 0., 1.));
+  vec3 cloth = mix(mix(uC0, uC1, b3k), mix(uCr0, uCr1, b3k), ck) * lip * tint * (1. - .1 * bed * (1. - b3foil)) * (1. - uImp * near);
   // the ring is light, warm, over whatever it passes
   cloth = mix(cloth, vec3(1., .93, .8), min(b3ring, 1.));
   diffuseColor.rgb = mix(cloth, mix(uF, uW, b3w), b3foil);
@@ -399,6 +412,9 @@ type CoverU = {
   uWM: { value: number };
   uC0: { value: Color };
   uC1: { value: Color };
+  uCr0: { value: Color };
+  uCr1: { value: Color };
+  uCrH: { value: Vector4 };
   uF: { value: Color };
   uShC: { value: Color };
   uR: { value: Vector2 };
@@ -424,6 +440,21 @@ function coverMat(u: CoverU, spec: number): MeshPhysicalMaterial {
   };
   m.specularIntensity = spec;
   m.customProgramCacheKey = () => "b3-cover";
+  return m;
+}
+
+type ClothU = { uCr: { value: Color }; uCrH: { value: number } };
+/** The binding's cloth where it is not the cover's face: the boards' edges, the binding at the head and the leaves'
+ *  head under it. With a crest (book.ts, `Cover.crest`) the edges take it down to uCrH of the board, as the face
+ *  does, and the binding at the head is all of it (its uv, and the leaves' head's, are 0: `spine`, `block`). */
+function clothMat(u: ClothU, spec: number): MeshPhysicalMaterial {
+  const m = new MeshPhysicalMaterial({ roughness: 0.9, specularIntensity: spec, sheen: 1, sheenRoughness: 0.5, sheenColor: new Color(0.5, 0.5, 0.5) });
+  m.onBeforeCompile = (sh) => {
+    Object.assign(sh.uniforms, u);
+    sh.vertexShader = "varying float vB3y;\n" + sh.vertexShader.replace("#include <uv_vertex>", "#include <uv_vertex>\nvB3y = uv.y;");
+    sh.fragmentShader = "varying float vB3y;\nuniform vec3 uCr;\nuniform float uCrH;\n" + sh.fragmentShader.replace("#include <color_fragment>", "#include <color_fragment>\nif (vB3y <= uCrH) diffuseColor.rgb = uCr;");
+  };
+  m.customProgramCacheKey = () => "b3-cloth";
   return m;
 }
 
@@ -563,7 +594,9 @@ const flip = (m: Matrix4) => new Matrix4().multiplyMatrices(F, m).multiply(F);
 const smooth = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
 const clamp = (v: number, a: number, b: number) => (v < a ? a : v > b ? b : v);
 
-type Bind = { key: string; leather: boolean; cloth: Color; sheen: Color; rough: number; shine: number; ground: Texture; lining: CanvasTexture };
+/** A binding as the book in depth wears it. `crest`: the darker cloth at the head, down to `crestH` of the board,
+ *  `h` px high (the cloth itself, and 0, with none: book.ts, `Cover.crest`). */
+type Bind = { key: string; leather: boolean; cloth: Color; crest: Color; crestH: number; h: number; sheen: Color; rough: number; shine: number; ground: Texture; lining: CanvasTexture };
 
 type Book = {
   id: string;
@@ -588,6 +621,7 @@ type Book = {
   cover: MeshPhysicalMaterial;
   backM: MeshPhysicalMaterial;
   cloth: MeshPhysicalMaterial;
+  clothU: ClothU;
   lining: MeshStandardMaterial;
   bind: Bind | null; // the binding it has (or is crossing to)
   was: Bind | null; // the one it is crossing from
@@ -748,6 +782,9 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
       key: `${i.binding}|${i.leather}`,
       leather: i.leather,
       cloth,
+      crest: c.crestH > 0 ? lin(c.crest) : cloth,
+      crestH: c.crestH,
+      h: i.h,
       sheen: lin(c.hi).multiplyScalar(tune.sheen),
       rough: i.leather ? 0.52 : 0.9,
       shine: i.leather ? 0.12 : 0.85,
@@ -783,6 +820,9 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
       uWM: { value: 1 },
       uC0: { value: new Color() },
       uC1: { value: new Color() },
+      uCr0: { value: new Color() },
+      uCr1: { value: new Color() },
+      uCrH: { value: new Vector4() },
       uF: { value: new Color() },
       uShC: { value: new Color() },
       uR: { value: new Vector2(0.9, 0.9) },
@@ -795,7 +835,8 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
     const bu = u();
     const cover = coverMat(cu, tune.spec);
     const backM = coverMat(bu, tune.spec);
-    const cloth = new MeshPhysicalMaterial({ roughness: 0.9, specularIntensity: tune.spec, sheen: 1, sheenRoughness: 0.5, sheenColor: new Color(0.5, 0.5, 0.5) });
+    const clothU: ClothU = { uCr: { value: new Color() }, uCrH: { value: 0 } };
+    const cloth = clothMat(clothU, tune.spec);
     const lining = new MeshStandardMaterial({ roughness: 0.88, envMapIntensity: 0.8 });
     const root = new Group();
     root.matrixAutoUpdate = false;
@@ -848,6 +889,7 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
       cover,
       backM,
       cloth,
+      clothU,
       lining,
       bind: null,
       was: null,
@@ -927,6 +969,9 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
       u.tG1.value = to.ground;
       u.uC0.value.copy((b.was ?? to).cloth);
       u.uC1.value.copy(to.cloth);
+      u.uCr0.value.copy((b.was ?? to).crest);
+      u.uCr1.value.copy(to.crest);
+      u.uCrH.value.set(Math.max((b.was ?? to).crestH, to.crestH), to.h, (b.was ?? to).crestH > 0 ? 1 : 0, to.crestH > 0 ? 1 : 0);
       u.uR.value.set((b.was ?? to).rough, to.rough);
       u.uSh.value.set((b.was ?? to).shine, to.shine);
       u.uShC.value.copy(to.sheen);
@@ -936,13 +981,16 @@ export function shelf3d(o: Shelf3DOpts): Shelf3D | null {
     b.lining.needsUpdate = true;
     tone(b);
   }
-  /** The cloth's edges and the binding take the cover's colour as it crosses over. */
+  /** The cloth's edges and the binding take the cover's colour as it crosses over (the binding, and the edges at the
+   *  head, a crest's: `clothMat`). */
   function tone(b: Book) {
     // in a bloom the edges are the last of the board it reaches
     const k = b.u.uBloom.value ? b.u.uK.value ** 2.2 : b.u.uK.value;
     const to = b.bind!;
     const from = b.was ?? to;
     b.cloth.color.lerpColors(from.cloth, to.cloth, k);
+    b.clothU.uCr.value.lerpColors(from.crest, to.crest, k);
+    b.clothU.uCrH.value = Math.max(from.crestH, to.crestH);
     b.cloth.sheenColor.lerpColors(from.sheen, to.sheen, k).multiplyScalar(from.shine + (to.shine - from.shine) * k);
     b.cloth.roughness = from.rough + (to.rough - from.rough) * k;
   }
