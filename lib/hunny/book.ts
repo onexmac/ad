@@ -58,6 +58,8 @@ export type Book = {
   order: number;
   /** It starts on a new reader's My bookshelf (book.json `start`). */
   start?: true;
+  /** Its words can be changed where they stand (book.json `edit`). */
+  edit?: true;
   title: string;
   subtitle: string;
   author: string;

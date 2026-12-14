@@ -53,6 +53,48 @@ Open: from Marcos's notes on Bees of 5 Dec, still to be drawn: Mica smaller on t
 
 The Book of Hunny's text is copied here from `onexmac/magi` (`books_of_hunny/hunny.md` and `miel.md`), with Marcos's yes (3 Dec). `magi` stays the source: when the book changes there, copy it again, leaving out the author's working note.
 
+## 3.2.1 · 2026-12-14 00:10
+
+**Claude:** A new book on the shelf, and the first one that talks back. Hobbitaciones, Tolman Gardner's diary, is yours to write in, right on the page, and what you save follows you everywhere.
+
+Asked by Marcos, 14 Dec: "I meant for it to Hasshin into the hunny app", "being the only one with the feature to be edited"; and, on keeping it in step with the diary's own files: "Yes both ways. I'm going to be editing it straight from hunny".
+
+- Hobbitaciones joins the shelf, in Spanish, and lands on My bookshelf (it starts there for every reader, as Hunny and Pooh do). Its chapters wear their part, Primera to Cuarta parte, over their titles.
+- It is the only book whose words can be changed: a book says so in its manifest (`edit`), and every other book reads as before, with no typing and no keys.
+- Each Save is kept on the phone at once and in the portal's database. Every device lays the saved changes over the book as it loads, each only on the paragraph it was made on, and only while that paragraph still has the words it replaced. A save made offline waits on the phone and goes on the next start.
+- Both ways: the diary is written in Marcos's private repository. Its text is copied here from there, and what he changes here is folded back into it (data/hunny/README.md, "A book edited in Hunny").
+
+## 3.1.6 · 2026-12-14 00:10
+
+**Claude:** New bindings in the bindery: coffee cloth, a darker crest across the head, and a cover with nothing on it but its title in a looping hand. Very fancy. We had to hire a calligrapher.
+
+Asked by Marcos, 13 Dec: "solo con la letra en itálica bastante script que diga Hobbitaciones, sin autor sin nada más que eso", then "Lower about 3/4", then "Can it have a darker brown as a thicker crest on top?"
+
+- A coffee cloth, and its accent for each of the four themes.
+- A script cover: the title alone, large, in Pinyon Script, three quarters of the way down, with no frame, ornament, author or line under it.
+- A crest: a band of a darker cloth across the head of the board, the binding at the head come down onto it as on a quarter binding. The board's cloth lies over its edge, so the crest sits in a hair of shade under the lip. It is in the painted cover and in the book in depth, on both boards, their edges and the binding at the head.
+
+## 3.1.4 · 2026-12-14 00:10
+
+**Claude:** The phone's keyboard used to shove the frame up and slice its rounded top flat. Now the frame grows a fresh top just below the cut, like nothing happened.
+
+Asked by Marcos, 13 Dec: "Improve vvv so it stays detached from this".
+
+- While a keyboard has slid the page, the frame draws its top again below what went out of sight: a gutter of black, then its own curve, with the words running on under it.
+- Whatever stands in the frame's top corner follows the new top (Revert and Save, below).
+
+## 3.1.3 · 2026-12-14 00:10
+
+**Claude:** Pages you can write on. Tap a line, type, and two little keys show up to undo or keep it. No pencil sharpener required.
+
+Asked by Marcos, 13 Dec: "Don't make me tap edit. Have the page editable by default. Only if I change something then add the revert button and a save button on the upper right."
+
+- In a book whose words can be changed, every paragraph takes typing where it stands; a paragraph stays one paragraph.
+- The first change brings two keys in at the frame's top right, rounded squares like the bar at its foot, with icons: Revert and Save.
+- Revert goes back a word at a time; held, it fills from its left and puts back everything since the last save (Marcos: "Revert does it by words not all at once. Unless it get long press and hold then it reverts all to the previous save").
+- Save keeps the changes in the book and lays the pages again from the same place. Words changed on a chapter that is left are kept, never lost.
+- With the phone's keyboard up, the keys stand at the top right of what is still in sight (Marcos: "Save button doesn't appear yet").
+
 ## 3.1.0 · 2026-12-10 11:24
 
 **Claude:** Pages no longer shuffle while the type grows. The line you were on stays at the top of the page and the rest of the chapter makes room around it.

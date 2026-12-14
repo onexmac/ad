@@ -5372,8 +5372,12 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     // nothing kept to step back through (words typed before this way of reverting): all of them, then
     revertEdits();
   }
+  /** Whether the book in hand is one whose words can be changed: a reader that takes changes (`data.edit`), and a
+   *  book that is marked so (book.json `edit`; Hobbitaciones alone on magi0s, Marcos, 14 Dec: "being the only one
+   *  with the feature to be edited"). */
+  const canEdit = () => !!data.edit && !!book && !!data.shelf.find((x) => x.id === book!.id)?.edit;
   function editable() {
-    if (!data.edit) return;
+    if (!canEdit()) return;
     for (const el of blockEls) {
       if (el.matches("figure") || el.querySelector(".ink")) continue;
       el.contentEditable = "true";

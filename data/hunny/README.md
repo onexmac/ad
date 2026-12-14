@@ -61,14 +61,20 @@ address a reader's place is kept under, so it is not changed once the book is ou
 - `order`: its place on the shelf. One number a book, none shared.
 - `start`: `true` for a book that starts on a new reader's My bookshelf, in `order`. Every other book starts in the
   library, and a reader moves books between the two as they like.
+- `edit`: `true` for a book whose words can be changed where they stand, in the reader ("A book edited in Hunny",
+  below). Only a book of Marcos's own that he edits from Hunny: Hobbitaciones.
 - `author`, `year`, `publisher`, `place`: its imprint, as its title page gives it. An edition may say any of them
   again for itself (a translated `place`).
 - `cover.cloth` and `cover.foil`: by name. Cloths: `linen`, `honey`, `crimson`, `forest`, `navy`, `plum`, `teal`,
-  `slate`, `tan`. Foils: `cream`, `gold`, `silver`, `copper`, `ink` (for a pale cloth). Their colours are in
+  `slate`, `tan`, `coffee`. Foils: `cream`, `gold`, `silver`, `copper`, `ink` (for a pale cloth). Their colours are in
   `hunny.css` and nowhere else; a book that needs another asks for it in its pull request rather than adding one.
   Pick a cloth no neighbour on the shelf wears.
 - `cover.art`: the drawing stamped on the cover, a file in the book's picture folder, with its size. Small and
   simple reads best: one figure, not a scene. A cover without one is only type.
+- `cover.script`: the title alone, large, in a script face, three quarters of the way down; nothing else on the
+  cover (Hobbitaciones).
+- `cover.crest`: a band of a darker cloth across the head of the board, `{ "tone": "espresso", "h": 0.14 }`: its
+  colours by name (`[data-crest]` in `hunny.css`) and its depth, a share of the board's height.
 - `cover.author`: the name stamped on the cover, where it is shorter than the title page's `author` (The Book of
   Hunny: "M. Navarro" on the cover, "Marcos Navarro Jiménez" inside). Without it the cover has `author`.
 - `editions`: `en`, `es`, or both. For each:
@@ -79,6 +85,8 @@ address a reader's place is kept under, so it is not changed once the book is ou
   - `note`: a line for the imprint page and the foot of the shelf (whose drawings, whose translation).
   - `copyright`: only for a book still in copyright that its owner has put here.
   - `dedication`: `{ "to": "To Her", "lines": ["…", "…"] }`, set on its own page.
+  - `kickers`: the line over a chapter's title, where the heading's own is not the one to show, by the chapter that
+    starts it and for every one after it up to the next named: `{ "c1": "Primera parte", "c6": "Segunda parte" }`.
   - `file`: the text's file, when it is not `<lang>.md`.
   - **`source` and `rights`: required.** Where the words came from, and why they may be published here. They are
     for whoever reviews the book; the reader does not show them.
@@ -189,6 +197,24 @@ What it asks of a book: its first pages are what every reader fetches with the s
 unit with a kicker (`# Chapter One`) ends them, four units at the most; a book with no chapters gives its first
 three units. `check.mjs` says how large each part is (`parts  <id>: en 26 KB + 141 KB`) and warns when a head is
 heavy: a long introduction before chapter one is the usual reason.
+
+## A book edited in Hunny
+
+A book with `edit` takes typing where its words stand (reader.ts, "the words, changed where they stand"). A change
+is kept on the device at once and, with each Save, in the portal's database (`/kit/hunny/edits`,
+`lib/hunny/edits.ts`): one record a block, with the words it had in the book as shipped. Every device lays the
+changes over the book as it loads, each only on a block that still has the words it replaced.
+
+Hobbitaciones is Marcos's, written in his private repository, and is kept in step with it both ways with his
+standing yes (14 Dec 2026): no new yes for each copy.
+
+- From there to here: its build writes this folder (`node hobbitaciones/lector/build.mjs --ad`, in `onexmac/magi`),
+  and it ships to `main` with a Hunny changelog entry.
+- From here to there: `node hobbitaciones/lector/sync.mjs` (also in `onexmac/magi`) reads the changes from the
+  portal and writes them into the diary's own files, and says which it could not place.
+
+Always the second before the first, so nothing typed in Hunny is copied over. Once a change is in the text, its
+record rests: the block no longer has the words it replaced.
 
 ## Before the pull request
 
