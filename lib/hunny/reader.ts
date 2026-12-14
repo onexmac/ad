@@ -878,6 +878,9 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     card.dataset.foil = b.cover.foil;
     if (b.cover.words || b.cover.by) card.dataset.words = b.cover.words ?? b.cover.by;
     else delete card.dataset.words;
+    // leather of its cloth's colours (book.ts, `Cover.leather`)
+    if (b.cover.leather) card.dataset.leather = "1";
+    else delete card.dataset.leather;
     // a crest: the darker cloth at the head (book.ts, `Cover.crest`)
     if (b.cover.crest) {
       card.dataset.crest = b.cover.crest.tone;
@@ -1909,6 +1912,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       layer.dataset.foil = cardEl.dataset.foil ?? "";
       if (cardEl.dataset.words) layer.dataset.words = cardEl.dataset.words;
       if (cardEl.dataset.crest) layer.dataset.crest = cardEl.dataset.crest;
+      if (cardEl.dataset.leather) layer.dataset.leather = cardEl.dataset.leather;
       layer.appendChild(lid);
       return lid;
     };

@@ -19,6 +19,7 @@ The second and third numbers are single digits and roll over like an odometer (1
 
 ## Bugs Marcos reported
 
+- **3.2.2** A book meant to read as leather is bound in leather: on a dark cloth the weave barely shows, and Hobbitaciones looked flat after the calf it loads in.
 - **3.1.0** While the type changes, the line being read stays put: pages are laid from it, never from the chapter's top, and a place is held by its letter. Drag the size slider frame by frame before shipping.
 - **3.0.8** Pages are laid for the column as it is now: the frame moves with Safari's bars and the safe areas without the window resizing. Walk a chapter's pages on the phone and check that each page's last line shows.
 - **3.0.2** Several events can start the same ask at once (the app coming back fires three): one ask at a time, and never a second key.
@@ -52,6 +53,16 @@ The second and third numbers are single digits and roll over like an odometer (1
 Open: from Marcos's notes on Bees of 5 Dec, still to be drawn: Mica smaller on the first-age map, and the bridge scene (not in the book yet) with Lena watching from the water. Whether the first-age map's lake should be made smaller too, as the later one was, waits for Marcos, and so does whether 1.9.5's bees should be bigger. Twelve waits for Marcos's pick of the band of bears. The sixteen books of 2.4.0 went out with the choices their sessions had made, and Marcos's answers are still to come: in batch 1, the voice of the two samples, whether Panchita's later tales stay (all seven, four, or none), and Peter and Wendy's 1911 wording (as printed, with a note, or softened); in batch 2, The War of the Buttons' slurs (softened or exact), Becky's accent in A Little Princess, "Tuanis", Anne's miles or km, and Mis montañas' 1914 or modern spelling. Five of batch 1's books are in English only so far, and two in Spanish only. On the maps the jagulars' place is named, not drawn. Not tried on an iPhone yet: the shelf of eighteen books, the three shelf fixes of the last push (1.9.3's canvas put back after an arrival, 1.9.7's covers coming back from a book, 1.9.8's turned book held up), the sections and moving books between them, the page turn, the chapter card, the sideways slide, the box that pushes the words aside, the cloth ribbon, its hollow pull and its lean with the phone, the shelf's footer, where the selection's card sits against the phone's own menu, and the copy on a kept row's long press. Also not tried on an iPhone: the bedside and its library books fetched on tap, the list view, the fade-in at a hard start, the felt, the overlapped arrival, and the salmon cloth with its brick foil.
 
 The Book of Hunny's text is copied here from `onexmac/magi` (`books_of_hunny/hunny.md` and `miel.md`), with Marcos's yes (3 Dec). `magi` stays the source: when the book changes there, copy it again, leaving out the author's working note.
+
+## 3.2.2 · 2026-12-14 07:43
+
+**Claude:** Hobbitaciones traded its cloth for proper leather. You can feel the grain from here. Well, almost.
+
+- **Bug fix.** Marcos, 14 Dec: "Hobbitaciones cover lacks the leather texture".
+  - Cause: the book was bound in a coffee cloth. On a dark brown a weave barely shows, so when the book arrived, the calf's grain it lies in while loading gave way to what looked like a flat board.
+  - Don't: bind a book meant to read as leather in a dark cloth and trust the weave to carry it.
+- A cover can now be bound in leather of its cloth's colours (`cover.leather`): the calf's fine grain and soft shine in place of the weave, on the painted cover and on the book in depth.
+- Hobbitaciones is bound so, the espresso crest included. Arriving, only its colour changes; the grain stays.
 
 ## 3.2.1 · 2026-12-14 00:10
 
