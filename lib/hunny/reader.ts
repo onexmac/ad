@@ -12,6 +12,7 @@
 //   select:  native selection, then Highlight / Quote / Copy. A quote becomes a picture to share.
 
 import { FRONT, inline, type Block, type Book, type Lang, type Unit } from "./book";
+import { watchVvvCut } from "../../components/vvv/measure";
 import { drawings, join, partial, type Head, type Rest, type ShelfBook } from "./parts";
 import type { Pop } from "./popular";
 import { Clock, rubber, Spring, SPRINGS, Tracker } from "./spring";
@@ -546,6 +547,19 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
 
   const frame = h("div", "hb-frame");
   root.appendChild(frame);
+  // vvv under a keyboard (components/vvv/measure.ts, watchVvvCut): the frame's top, slid out of sight, is drawn again
+  // below the cut, a gutter of black under it and the frame's own curve, so it never shows cropped flat
+  const GUTTER = 6;
+  let cutNow = 0;
+  let cutSeen = false;
+  cleanups.push(
+    watchVvvCut(frame, (cut) => {
+      cutNow = cut;
+      if (cut > 0) cutSeen = true;
+      frame.style.setProperty("--cut", cut > 0 ? `${cut + GUTTER}px` : "0px");
+      if (data.edit) placeKeys();
+    }),
+  );
 
   // ---------- the veil ----------
   // Hunny starting, or a new Hunny coming in: the screen goes to the shelf's felt with Sanders in gold on it and a line
@@ -5261,44 +5275,26 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     placeKeys();
   };
   // ---- the top right of the frame in sight ----
-  // How much of the frame's top is out of sight, read three ways: the visual viewport's top (a page of its own, in
-  // Safari); the part of the frame the screen still shows (an observer of the frame, which also sees a page slid in
-  // the page this one is framed in); and, until that has ever seen the frame cut, when a touch keyboard came up and
-  // the frame did not shrink for it, from the caret, which the phone keeps in sight: the keys then stand just above
-  // the line being typed.
+  // A keyboard that slides the page takes the frame's top out of sight; the frame stays whole, its top drawn again
+  // below the cut (watchVvvCut, the vvv rule; `frameCut` below), and the keys stand in its new top right. Until the
+  // cut has ever been seen, when a touch keyboard came up and the frame did not shrink for it, the keys stand just
+  // above the line being typed, which the phone keeps in sight.
   const coarse = typeof matchMedia === "function" && matchMedia("(pointer: coarse)").matches;
-  let hidTop = 0;
-  let cutSeen = false;
   let slid = false;
   let keysY = 8;
   function placeKeys() {
-    const fr = frame.getBoundingClientRect();
-    const vv = window.visualViewport;
-    const off = Math.max(vv && vv.offsetTop > 1 ? vv.offsetTop - fr.top : 0, hidTop);
     let y = 8;
-    if (off > 1) y = 8 + off;
+    if (cutNow > 0) y = 8 + cutNow + GUTTER;
     else if (slid && !cutSeen && isEd(document.activeElement)) {
+      const fr = frame.getBoundingClientRect();
       const sl = window.getSelection();
       const r = sl && sl.rangeCount ? (sl.getRangeAt(0).getClientRects()[0] ?? (document.activeElement as HTMLElement).getBoundingClientRect()) : null;
       if (r) y = r.top - fr.top - 56 - 8;
     }
-    y = Math.round(Math.min(Math.max(8, y), fr.height - 64));
+    y = Math.round(Math.min(Math.max(8, y), frame.clientHeight - 64));
     if (y === keysY) return;
     keysY = y;
     edKeysEl.style.setProperty("--ky", `${y}px`);
-  }
-  if (data.edit && typeof IntersectionObserver === "function") {
-    const io = new IntersectionObserver(
-      (es) => {
-        const e = es[es.length - 1];
-        hidTop = e.intersectionRatio > 0 ? Math.max(0, e.intersectionRect.top - e.boundingClientRect.top) : 0;
-        if (hidTop > 1) cutSeen = true;
-        placeKeys();
-      },
-      { threshold: Array.from({ length: 201 }, (_, i) => i / 200) },
-    );
-    io.observe(frame);
-    cleanups.push(() => io.disconnect());
   }
   // ---- Revert a word at a time: the words of a block as they were before each word typed or taken away ----
   type Step = { el: HTMLElement; html: string; at: number };
@@ -5462,8 +5458,6 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       undoStep();
     };
     edOk.onclick = () => keepEdits();
-    window.visualViewport?.addEventListener("scroll", placeKeys);
-    window.visualViewport?.addEventListener("resize", placeKeys);
     let tall = 0;
     page.addEventListener("focusin", (e) => {
       if (!isEd(e.target)) return;

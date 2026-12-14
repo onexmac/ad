@@ -136,7 +136,7 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
    top or its foot shows more shelf, not paper (Marcos, 6 Dec: "Bg should keep going, same at the very bottom") */
 .hb-frame {
   position: absolute; left: 0; right: 0; top: var(--ft, 6px); bottom: var(--fb, 6px);
-  border-radius: var(--frame-r); clip-path: inset(0 round var(--frame-r)); overflow: hidden; overflow: clip;
+  border-radius: var(--frame-r); clip-path: inset(var(--cut, 0px) 0 0 0 round var(--frame-r)); transition: clip-path .12s linear; overflow: hidden; overflow: clip;
   background: var(--lib-felt), var(--lib-bg); background-blend-mode: overlay, normal; isolation: isolate;
 }
 @media (min-width: 600px) { .hb-frame { left: 6px; right: 6px; } }
