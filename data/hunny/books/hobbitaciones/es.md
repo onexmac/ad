@@ -94,7 +94,7 @@ Todavía no sé para qué escribo, pero ya no me siento tan chiquito.
 
 **29 de Forelithe.** Juntamos fresas en la ladera de abajo, y comimos más de las que juntamos, como todos los años. La primera que encontré se la di al sobrino de los almácigos. No le dije nada, y él tampoco, pero se quedó juntando conmigo hasta el final.
 
-**1 de Lithe.** Feria Libre en las Quebradas Blancas, la de cada siete años, en la que se elige alcalde. Salió Barnaby Puddingfoot, de Cavada Grande, y en el banquete habló una hora entera. Lo único que de verdad le toca a un alcalde es presidir banquetes, y ni eso: se enfrió la comida. Papá fue alcalde cuarenta y nueve años, y en sus banquetes se comía caliente. Este quiere poner letreros en todos los puentes. Papá contaba lo que le pasó a la Comarca la vez que se llenó de letreros.
+**1 de Lithe.** Feria Libre en las Quebradas Blancas, la de cada siete años, en la que se elige alcalde. Salió Barnaby Puddingfoot, de Cavada Grande, y en el banquete habló una hora entera. Lo único que de verdad le toca a un alcalde es presidir banquetes, y ni eso: se enfrió la comida. Papá fue alcalde cuarenta y nueve años, y en sus banquetes se comía caliente. Este quiere poner letreros en todos los puentes.
 
 Berry vino desde Los Gamos para la feria y se queda en casa hasta pasado mañana. Es el menor del tío Merry. Al tío Merry y al tío Pippin les decimos tíos aunque no lo son: eran los amigos de papá, los que se fueron con él cuando era joven, y papá les puso sus nombres a dos de mis hermanos. Berry tiene cinco años menos que yo. De chiquitos nos sentaban juntos en las fiestas para que no estorbáramos, y desde entonces no hemos dejado de estorbar juntos.
 
@@ -111,9 +111,9 @@ Nadie lloró mientras repartíamos. Después sí, cada uno en su casa. Berry se 
 
 **2 de Lithe.** Anoche prendieron las hogueras en las lomas, una detrás de otra hasta Delagua; desde la Colina se veían como un collar. Los sobrinos saltaron la más chica. La grande la saltó Hamfast, que lo hace todos los años, y esta vez se le chamuscaron los pelos de los pies. Berry se fue esta mañana con un frasco de mermelada debajo de cada brazo.
 
-**2 de Afterlithe.** Ya van tres reuniones del comité de los letreros, y todavía no hay ni un letrero. Cuando uno espera algo demasiado tiempo, termina haciéndole una casa a la espera, y esa casa casi siempre es un comité.
+**2 de Afterlithe.** Ya van tres reuniones del comité de los letreros, y todavía no hay ni un letrero.
 
-**3 de Afterlithe.** Ruby le llevó al platero de Cavada Grande el broche que le tocó de las cosas de mamá, para saber cuánto valía. Es vidrio. Dice que igual le gusta, y se lo puso para volver a casa. Me parece que ahora le gusta más.
+**3 de Afterlithe.** Ruby le llevó al platero de Cavada Grande el broche que le tocó de las cosas de mamá, para saber cuánto valía. Es metal. Dice que igual le gusta, y se lo puso para volver a casa. Me parece que ahora le gusta más.
 
 **5 de Afterlithe.** Mermelada de frambuesa. Fruta y azúcar, peso por peso. La fruta sola en la olla hasta que suelte el jugo, después el azúcar, y a hervir fuerte, revolviendo, hasta que una gota en un plato frío se arrugue cuando se le pasa el dedo. A los frascos calientes, un papel mojado en aguardiente encima, amarrado con hilo. En la repisa de la despensa, de tres en tres, como los ponía mamá. No sé por qué de tres en tres. Así se ponen.
 
@@ -121,7 +121,6 @@ Nadie lloró mientras repartíamos. Después sí, cada uno en su casa. Berry se 
 | ☑ Huevos, en el mercado de Delagua
 | ☑ Hilo para las tapas
 | ☑ Velas
-| ☐ La cerca derecha
 
 **10 de Afterlithe.** Hoy, en el puente de Delagua, encontré tirada en el suelo una bolsita de cuero. Adentro no había plata, sino un papel con un nombre, Bodo Tunnelly, y una carta vieja, doblada tantas veces que ya estaba blanda como un trapo. No la debí leer. Leí lo suficiente para saber que era una carta de amores, de una muchacha a la que su familia no dejaba casarse, y que la firmaba una tal Linaria, en el año treinta. Hace cincuenta y tres años.
 

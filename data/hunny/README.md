@@ -215,8 +215,13 @@ standing yes (14 Dec 2026): no new yes for each copy.
 - From here to there: `node hobbitaciones/lector/sync.mjs` (also in `onexmac/magi`) reads the changes from the
   portal and writes them into the diary's own files, and says which it could not place.
 
-Always the second before the first, so nothing typed in Hunny is copied over. Once a change is in the text, its
-record rests: the block no longer has the words it replaced.
+Always the second before the first, so nothing typed in Hunny is copied over: `build.mjs --ad` runs `sync.mjs`
+itself first, and stops if the portal doesn't answer. **Every push that changes Hunny brings the edits back first**,
+whether or not it touches the book (Marcos, 14 Dec: "Every new update should check back edits on the book and bring
+it"): run `build.mjs --ad`, commit what `sync.mjs` wrote in `onexmac/magi`, and ship the book it wrote with the push.
+Once a change is in the text, its record rests: the block no longer has the words it replaced. A change made on the
+phone after that build still shows: the reader lays it on its block by number, or, when words were added above it,
+on the block that still has the words it replaced.
 
 ## Before the pull request
 

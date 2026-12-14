@@ -12,7 +12,7 @@
 //   select:  native selection, then Highlight / Quote / Copy. A quote becomes a picture to share.
 
 import { FRONT, inline, type Block, type Book, type Lang, type Unit } from "./book";
-import { watchVvvCut } from "../../components/vvv/measure";
+import { BAR_MAX, holdVvv, typingNow, watchVvvCut } from "../../components/vvv/measure";
 import { drawings, join, partial, type Head, type Rest, type ShelfBook } from "./parts";
 import type { Pop } from "./popular";
 import { Clock, rubber, Spring, SPRINGS, Tracker } from "./spring";
@@ -58,7 +58,21 @@ type Mode = "scroll" | "snap" | "pages";
  *  default, whatever was stored. `pop`: the book's popular quotes are underlined (popular.ts). `lang`: the language
  *  the books are read in, a setting like the typeface (Marcos, 4 Dec: "Can we have the language as a Aa feature
  *  instead of different book"); until it is chosen it is the device's. The app's own words stay in the device's. */
-type Settings = { size: number; face: FaceId; lead: number; theme: ThemeId; mode: Mode; picked?: number; pop: boolean; lang?: Lang };
+type Settings = {
+  size: number;
+  face: FaceId;
+  lead: number;
+  theme: ThemeId;
+  /** the way of reading now: the book in hand's own (`modes`) or else the one picked for every book (`home`) */
+  mode: Mode;
+  /** the way of reading picked for every book */
+  home?: Mode;
+  /** a book with a way of its own (a book whose words can be changed: Scroll unless another is picked in it) */
+  modes?: Record<string, Mode>;
+  picked?: number;
+  pop: boolean;
+  lang?: Lang;
+};
 const PICKED = 2; // 1: chosen while Snap was the default
 /** A place: a unit, a block in it and how far into the block (0 to 1). In pages, also the letter the page begins
  *  on (`c`, counted in the block's text), so a page kept through a change of type starts on the same words. `c`
@@ -223,7 +237,14 @@ function loadStore(fresh = false, key = KEY): Store {
     const s = { ...def.s, ...st.s };
     // Pages is where a reader starts (Marcos, 3 Dec: "pagination by default"). A way of reading stored before that
     // was chosen against another default, or never chosen: it starts over from this one, once.
-    if (s.picked !== PICKED) s.mode = def.s.mode;
+    if (s.picked !== PICKED) {
+      s.mode = def.s.mode;
+      delete s.home;
+    }
+    // the reader starts on the shelf, in the way of reading every book has; a book of its own puts on its own as it
+    // opens (`modeFor`)
+    s.home = s.home ?? s.mode;
+    s.mode = s.home;
     const out: Store = { ...def, ...st, s, v: 3 };
     const v = st.v ?? 1;
     if (v < 3) {
@@ -268,11 +289,7 @@ function loadStore(fresh = false, key = KEY): Store {
 // frame was cut twice, down to a strip of paper with the page laid again inside it. While words are being typed, or
 // whenever the visual viewport is short by more than a bar could be, the frame stays whole and the keyboard goes over
 // its foot; the phone slides the page to the caret, and the frame's top is drawn again below the cut (watchVvvCut).
-const BAR_MAX = 150;
-const typing = () => {
-  const a = document.activeElement;
-  return a instanceof HTMLElement && (a.isContentEditable || a.tagName === "INPUT" || a.tagName === "TEXTAREA" || a.tagName === "SELECT");
-};
+// (BAR_MAX and typingNow: components/vvv/measure.ts, shared by every vvv)
 
 function frameInsets(root: HTMLElement, gutter = 6, onSat?: (sat: number) => void) {
   const probe = h("div");
@@ -291,7 +308,7 @@ function frameInsets(root: HTMLElement, gutter = 6, onSat?: (sat: number) => voi
     const L = vh[0].getBoundingClientRect().height;
     const seen = window.visualViewport?.height ?? window.innerHeight;
     const short = L - seen;
-    const bar = Math.max(0, L - vh[1].getBoundingClientRect().height, L - vh[2].getBoundingClientRect().height, short <= BAR_MAX && !typing() ? short : 0);
+    const bar = Math.max(0, L - vh[1].getBoundingClientRect().height, L - vh[2].getBoundingClientRect().height, short <= BAR_MAX && !typingNow() ? short : 0);
     root.style.setProperty("--ft", `${Math.round(sat + gutter)}px`);
     root.style.setProperty("--fb", `${Math.round(Math.max(bar, sab) + gutter)}px`);
     onSat?.(sat);
@@ -478,10 +495,34 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   function changed(id: string, lang: Lang, u: string, blocks: Block[]) {
     if (!data.edits) return;
     const same = (a: string, b: string) => a.replace(/\s+/g, " ").trim() === b.replace(/\s+/g, " ").trim();
+    const pre = `${id}:${lang}:${u}:`;
+    const lost: { md: string; was: string }[] = [];
     for (const b of blocks) {
-      const e = b.i === undefined ? undefined : data.edits[`${id}:${lang}:${u}:${b.i}`];
+      const e = b.i === undefined ? undefined : data.edits[`${pre}${b.i}`];
       // a change is kept with the words it replaced: if the book has moved on under it, it stays out
-      if (e && same(toMd(b.html ?? ""), e.was)) b.html = toHtml(e.md, b.k);
+      if (!e) continue;
+      if (same(toMd(b.html ?? ""), e.was)) b.html = toHtml(e.md, b.k);
+      else lost.push(e);
+    }
+    // A change whose block moved (words added above it in a new Hunny) is found by the words it replaced, anywhere in
+    // the unit (Marcos, 14 Dec: "when you push changes to hunny is overwriting the edits I've made of hobbitaciones").
+    // One the book has since taken in has no block with those words left, and rests.
+    for (const e of lost) {
+      if (same(e.md, e.was)) continue;
+      moved(e);
+    }
+    for (const [k, e] of Object.entries(data.edits)) if (k.startsWith(pre) && !blocks.some((b) => `${pre}${b.i}` === k)) moved(e);
+    // laid on the block where its words are now, and kept under that block too, so the next change to it is sent
+    // with the words the book had
+    function moved(e: { md: string; was: string }) {
+      const b = blocks.find((x) => x.html !== undefined && x.i !== undefined && same(toMd(x.html), e.was));
+      if (!b) return;
+      const k = `${pre}${b.i}`;
+      const later = data.edits![k];
+      // a change made since on top of this one, under the block's new place: it is the one shown
+      const md = later && same(later.was, e.md) ? later.md : e.md;
+      b.html = toHtml(md, b.k);
+      data.edits![k] = { md, was: e.was };
     }
   }
   /** The language a book is read in now: the one set, or, when the book has no edition in it, the one it has. */
@@ -561,6 +602,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   root.dataset.theme = S.theme;
   root.dataset.face = S.face;
   if (!["scroll", "snap", "pages"].includes(S.mode)) S.mode = "snap";
+  S.home = S.home ?? S.mode; // (a store made fresh has no way picked for every book yet: the one it starts in)
   root.dataset.mode = S.mode;
   root.dataset.pop = S.pop ? "1" : "0";
   root.style.setProperty("--fs", `${S.size}px`);
@@ -585,6 +627,21 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       if (cut > 0) cutSeen = true;
       frame.style.setProperty("--cut", cut > 0 ? `${cut + satNow + GUTTER}px` : "0px");
       if (data.edit) placeKeys();
+    }),
+  );
+  // A keyboard never moves, shrinks or cuts the frame (components/vvv/measure.ts, holdVvv; Marcos, 14 Dec: "the
+  // keyboard shrinking the vignette should be something that cannot happen on vvv"): it goes over the frame's foot,
+  // the words make room under them as tall as it is (`--kb`), and the line being typed is kept above it (`keepCaret`).
+  let kbNow = 0;
+  cleanups.push(
+    holdVvv(root, (kb) => {
+      if (kb === kbNow) return;
+      kbNow = kb;
+      root.style.setProperty("--kb", `${kb}px`);
+      if (data.edit) {
+        placeKeys();
+        keepCaret();
+      }
     }),
   );
 
@@ -1639,6 +1696,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     book = b;
     root.dataset.book = b.id;
     root.dataset.cloth = b.cover.cloth; // the cloth it is bound in colours the reader's accent
+    wearMode(modeFor(b.id));
     store.open = id;
     if (shelve(id)) shelfStale = true;
     save();
@@ -2066,7 +2124,10 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     const b = card ? ed(card.dataset.book!) : null;
     if (!b) return dropAhead();
     const { u, at } = placeOf(b);
+    const m0 = S.mode;
+    S.mode = modeFor(b.id); // made in the way the book will be read
     const key = aheadKey(b, u, at);
+    S.mode = m0;
     if (primed?.key !== key) {
       // its columns are laid out as they are made: not while anything moves but it, waiting (again in a while)
       if (!stillFor(card)) return void later(makeAhead);
@@ -2074,9 +2135,11 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       // built as the opening builds them, as though the book were open (`book`, its accent), and given back
       const was = book;
       const cloth = root.dataset.cloth;
+      const mode = S.mode;
       try {
         book = b;
         root.dataset.cloth = b.cover.cloth;
+        S.mode = modeFor(b.id);
         const accent = getComputedStyle(root).getPropertyValue("--accent").trim();
         const pass = passing(u, at);
         if (!pass.masters.length) return void aheadNone.add(b.id);
@@ -2085,6 +2148,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
         primed = { key, id: b.id, pass, tries: 0, waits: 0, faces: new Faces(frame, read.style.getPropertyValue("--page-h"), pass.masters, { bg, grain, foot: PAD_B }, false, accent) };
       } finally {
         book = was;
+        S.mode = mode;
         if (cloth === undefined) delete root.dataset.cloth;
         else root.dataset.cloth = cloth;
       }
@@ -2174,6 +2238,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     atShelf(true);
     const gone = () => {
       book = null;
+      wearMode(S.home ?? S.mode);
       aheadSoon();
     };
     const cardEl = !slide && id && !stillPlease() && !listView() ? lib.querySelector<HTMLElement>(`.lib-card[data-book="${id}"]`) : null;
@@ -2754,8 +2819,31 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   // the line a page began on, so reading the place off the screen at every change walked it back a page: while the
   // reader has not moved since the last change, the place is the one that change carried.
   let modeHold: { pos: Pos; top: number; pn: number } | null = null;
+  /** A book with a way of reading of its own: one whose words can be changed reads in Scroll unless another is picked
+   *  in it (Marcos, 14 Dec: "let's have the endless scroll default for hobbitaciones, that'll fix the do we scroll or
+   *  change page problem"). Every other book reads in the way picked for all. */
+  function ownMode(id: string) {
+    return !!data.shelf.find((x) => x.id === id)?.edit;
+  }
+  function modeFor(id: string): Mode {
+    return ownMode(id) ? (S.modes?.[id] ?? "scroll") : (S.home ?? S.mode);
+  }
+  /** Puts on a way of reading as a book comes to hand or goes, before its words are laid (no place to carry) */
+  function wearMode(m: Mode) {
+    if (S.mode === m) return;
+    held = null;
+    finishFlip();
+    clearTimeout(snapT);
+    snapOn = true;
+    scroller.style.scrollSnapType = "";
+    S.mode = m;
+    root.dataset.mode = m;
+    modeHold = null;
+  }
   function setMode(m: Mode) {
     if (S.mode === m) return;
+    if (!shelf && book && ownMode(book.id)) S.modes = { ...S.modes, [book.id]: m };
+    else S.home = m;
     if (shelf) {
       S.mode = m;
       S.picked = PICKED;
@@ -5349,6 +5437,28 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     keysY = y;
     edKeysEl.style.setProperty("--ky", `${y}px`);
   }
+  // ---- the line being typed, above the keyboard ----
+  // The phone would slide the page to show it; the frame is held still instead (holdVvv), so the words scroll it into
+  // what the keyboard leaves, with room to spare under it. In Pages the page stays as it is (Scroll is the way of
+  // reading of a book whose words can be changed).
+  let caretF = 0;
+  function keepCaret() {
+    cancelAnimationFrame(caretF);
+    caretF = requestAnimationFrame(() => {
+      const v = window.visualViewport;
+      if (!kbNow || !v || S.mode === "pages" || !isEd(document.activeElement)) return;
+      const sl = window.getSelection();
+      const r = sl && sl.rangeCount ? (sl.getRangeAt(0).getClientRects()[0] ?? (document.activeElement as HTMLElement).getBoundingClientRect()) : null;
+      if (!r) return;
+      const fr = frame.getBoundingClientRect();
+      const seen = v.height - (fr.top - root.getBoundingClientRect().top); // the frame's height above the keyboard
+      const ROOM = 32;
+      const below = r.bottom - fr.top - (seen - ROOM);
+      if (below > 0) scroller.scrollTop += below;
+      else if (r.top - fr.top < 8) scroller.scrollTop -= 8 - (r.top - fr.top);
+    });
+  }
+  cleanups.push(() => cancelAnimationFrame(caretF));
   // ---- Revert a word at a time: the words of a block as they were before each word typed or taken away ----
   type Step = { el: HTMLElement; html: string; at: number };
   const steps: Step[] = [];
@@ -5623,6 +5733,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     });
     document.addEventListener("selectionchange", () => {
       if (slid && !cutSeen && isEd(document.activeElement)) placeKeys();
+      if (kbNow) keepCaret();
     });
     const touched = (el: HTMLElement) => {
       if (!dirty.has(el) && book && unit) dirty.set(el, { was: el.innerHTML, b: book, u: unit });

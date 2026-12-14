@@ -3,7 +3,7 @@
 // scrolling inside itself, clipped by radius and clip-path, the document locked so it never scrolls or bounces.
 // Without this, a page that scrolls its document shows whatever is behind it in the bounce: white in the Claude
 // app's artifact viewer (Marcos, 7 Dec, Beehive: "see the white bar on top when i scroll").
-import { vvvClip, watchVvvCut, watchVvvInset } from "./measure";
+import { holdVvv, vvvClip, watchVvvCut, watchVvvInset } from "./measure";
 
 export function mountVvv(
   host: HTMLElement,
@@ -35,6 +35,11 @@ export function mountVvv(
 
   // a keyboard that slides the page: the frame stays whole, its top drawn again below what went out of sight
   const stopCut = watchVvvCut(frame, (cut) => (frame.style.clipPath = vvvClip(radius, tall, cut, gutter)));
+  // a keyboard never moves or shrinks the frame (holdVvv): it goes over the frame's foot
+  const stopHold = holdVvv(ground, (kb) => {
+    ground.style.setProperty("--vvv-kb", `${kb}px`);
+    frame.style.scrollPaddingBottom = kb ? `${kb + 24}px` : "";
+  });
 
   const html = document.documentElement;
   const prev = [html.style.overflow, html.style.overscrollBehavior, document.body.style.overflow];
@@ -47,6 +52,7 @@ export function mountVvv(
     stop() {
       stop();
       stopCut();
+      stopHold();
       [html.style.overflow, html.style.overscrollBehavior, document.body.style.overflow] = prev;
       ground.remove();
     },
