@@ -9,6 +9,7 @@
     "cloth": "coffee",
     "foil": "gold",
     "script": true,
+    "leather": true,
     "crest": {
       "tone": "espresso",
       "h": 0.14
