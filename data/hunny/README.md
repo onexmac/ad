@@ -73,6 +73,8 @@ address a reader's place is kept under, so it is not changed once the book is ou
   simple reads best: one figure, not a scene. A cover without one is only type.
 - `cover.script`: the title alone, large, in a script face, three quarters of the way down; nothing else on the
   cover (Hobbitaciones).
+- `cover.leather`: bound in leather of its cloth's colours: the calf's fine grain and soft shine instead of a
+  weave (Hobbitaciones).
 - `cover.crest`: a band of a darker cloth across the head of the board, `{ "tone": "espresso", "h": 0.14 }`: its
   colours by name (`[data-crest]` in `hunny.css`) and its depth, a share of the board's height.
 - `cover.author`: the name stamped on the cover, where it is shorter than the title page's `author` (The Book of

@@ -645,7 +645,7 @@ export type CoverInfo = {
    *  cover is always whole). Until it is, the book in depth does not take over (book3d.ts). */
   whole: boolean;
   leather: boolean;
-  binding: string; // "<cloth>|<foil>", as the book names them (the cloth "<cloth>+<crest>@<h>" with a crest)
+  binding: string; // "<cloth>|<foil>", as the book names them (the cloth "<cloth>~leather+<crest>@<h>" in leather, with a crest)
   colors: Pick<Binding, "cloth" | "hi" | "lo" | "crest" | "crestH" | "foil" | "foilHi" | "foilLo" | "word" | "wordHi" | "wordLo" | "edge" | "edgeLo" | "edgeDim" | "edgeDeep">;
   key: string; // changes whenever the size, the binding or the stamping does
   /** The ground at `s` px of map to a px of cover (cached; shared with the painting at the same scale). */
@@ -748,8 +748,8 @@ export function covers(root: HTMLElement, fonts?: string): Covers {
   swatch.className = "bk-swatch";
   swatch.hidden = true;
   root.appendChild(swatch);
-  function bindingOf(cloth: string, foil: string, words = "", crest = "", crestH = 0): Binding {
-    const key = `${cloth}${crest && crestH > 0 ? `+${crest}@${crestH}` : ""}|${foil}${words ? `|${words}` : ""}`;
+  function bindingOf(cloth: string, foil: string, words = "", crest = "", crestH = 0, leather = false): Binding {
+    const key = `${cloth}${leather ? "~leather" : ""}${crest && crestH > 0 ? `+${crest}@${crestH}` : ""}|${foil}${words ? `|${words}` : ""}`;
     let b = bindings.get(key);
     if (b) return b;
     if (cloth) swatch.dataset.cloth = cloth;
@@ -762,7 +762,8 @@ export function covers(root: HTMLElement, fonts?: string): Covers {
     };
     b = {
       key,
-      leather: cloth === "calf",
+      // calf, and a book bound in leather of its cloth's colours (book.ts, `Cover.leather`)
+      leather: cloth === "calf" || leather,
       cloth: read("--cloth"),
       hi: read("--cloth-hi"),
       lo: read("--cloth-lo"),
@@ -911,7 +912,7 @@ export function covers(root: HTMLElement, fonts?: string): Covers {
     // due: the book is in (its binding and its plate are on the card) but the face keeps the calf until it is
     // whole and drawn in depth, or painted in one crossing (reader.ts, "a book arrives whole")
     const due = isPlain && card.classList.contains("due");
-    const b = bindingOf(card.dataset.cloth ?? "", card.dataset.foil ?? "", card.dataset.words ?? "", card.dataset.crest ?? "", +(card.dataset.crestH ?? 0) || 0);
+    const b = bindingOf(card.dataset.cloth ?? "", card.dataset.foil ?? "", card.dataset.words ?? "", card.dataset.crest ?? "", +(card.dataset.crestH ?? 0) || 0, card.dataset.leather === "1");
     const shown = due ? bindingOf("calf", "") : b;
     const sized = f.canvas.width !== W || f.canvas.height !== H;
     const was = f.plain;
