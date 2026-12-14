@@ -432,10 +432,11 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
    it, about where the garland runs between its scenes, in a foil of their own (cover.ts clears a margin about them).
    Marcos, 9 Dec: "the illustration bigger almost touching the frame", "Black text on top of the illustration" */
 .bk-plate.fill { padding: 0 4cqi; justify-content: flex-start; }
-/* a script cover: the title alone, large, a touch above the middle (book.ts, `Cover.script`; core) */
-.bk-plate.script { border: 0; padding: 0 0 9cqi; justify-content: center; }
+/* a script cover: the title alone, large, three quarters of the way down the cover (book.ts, `Cover.script`;
+   Marcos, 14 Dec: "Lower about 3/4") */
+.bk-plate.script { border: 0; padding: 0; }
 .bk-plate.script::before { content: none; }
-.bk-plate.script .lib-title { font: 400 15cqi/1.35 var(--script); letter-spacing: 0; text-transform: none; margin: 0; padding: 0; font-variation-settings: normal; white-space: nowrap; }
+.bk-plate.script .lib-title { position: absolute; left: 0; right: 0; top: 77%; transform: translateY(-50%); text-align: center; font: 400 15cqi/1.35 var(--script); letter-spacing: 0; text-transform: none; margin: 0; padding: 0; font-variation-settings: normal; white-space: nowrap; }
 .bk-plate.fill .lib-art { position: absolute; inset: 3.4cqi; height: auto; margin: 0; }
 .bk-plate.fill .lib-title { position: relative; margin: 64cqi 0 0; padding: 0 0 0 .1em; font-size: 7.4cqi; }
 .bk-plate.fill .lib-orn { position: relative; margin-top: 5cqi; } /* the other covers' gem, under the title (Marcos, 9 Dec) */
