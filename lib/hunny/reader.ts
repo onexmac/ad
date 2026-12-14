@@ -11,7 +11,8 @@
 //   ribbon:  a bookmark hangs from the top of the page while its paragraph is on screen: cloth, dropped and drawn back.
 //   select:  native selection, then Highlight / Quote / Copy. A quote becomes a picture to share.
 
-import { FRONT, type Block, type Book, type Lang, type Unit } from "./book";
+import { FRONT, inline, type Block, type Book, type Lang, type Unit } from "./book";
+import { watchVvvCut } from "../../components/vvv/measure";
 import { drawings, join, partial, type Head, type Rest, type ShelfBook } from "./parts";
 import type { Pop } from "./popular";
 import { Clock, rubber, Spring, SPRINGS, Tracker } from "./spring";
@@ -40,7 +41,15 @@ import { GRAIN, grainTile } from "./grain";
 // a book's inside comes in (`inside`)
 // `fresh`: eva01 keeps nothing on the device, and every visit opens as a new reader's would (Marcos, 8 Dec: "eva01
 // should not have cache memory, always open as default view")
-export type HunnyData = { shelf: ShelfBook[]; base: string; fonts?: string; keep?: boolean; version?: string; changelog?: string; logUrl?: string; paceUrl?: string; bench?: boolean; start?: string; replay?: boolean; slow?: boolean; fresh?: boolean; /** a lab shows the gold reload key from the start, to be seen */ newer?: boolean; /** and the start's veil, as a returning reader sees it */ veil?: boolean; place?: Record<string, { u: string; i: number }>; packs?: Record<string, [string, number, number]> };
+export type HunnyData = { shelf: ShelfBook[]; base: string; fonts?: string; keep?: boolean; version?: string; changelog?: string; logUrl?: string; paceUrl?: string; bench?: boolean; start?: string; replay?: boolean; slow?: boolean; fresh?: boolean; /** a lab shows the gold reload key from the start, to be seen */ newer?: boolean; /** and the start's veil, as a returning reader sees it */ veil?: boolean; place?: Record<string, { u: string; i: number }>; packs?: Record<string, [string, number, number]>;
+  /** A reader whose words can be changed (a book of one's own, in a page of its own): where its place is kept, when it is
+   *  not Hunny's (`key`); the words changed so far, as the books are written (markdown), by "id:lang:unit:block",
+   *  each with the words it replaced, so a change lands only on the block it was made on (`edits`); where a change goes (`edit`, and with it the Edit key on a selection); and where the store goes
+   *  each time it is kept (`onStore`, so a place can follow the reader to another device). */
+  /** its name over the shelf (`name`, Hunny's when not said) */
+  name?: string; key?: string; edits?: Record<string, { md: string; was: string }>; edit?: (e: Edit) => void; onStore?: (json: string) => void };
+/** A change to a block's words: its book, language, unit and block, its words now and before, as markdown. */
+export type Edit = { book: string; lang: Lang; u: string; i: number; k: string; md: string; was: string };
 
 type FaceId = "news" | "garamond" | "literata" | "inter";
 type ThemeId = "paper" | "hunny" | "wood" | "night";
@@ -107,6 +116,7 @@ const T = {
     noneMine: "The books you open come to lie here.", noneLib: "Every book is on your shelves.", noneOwn: "Nothing on this shelf.",
     coming: "This book is on its way", noBook: "This book could not be fetched. Try again in a moment.",
     noRest: "The rest of this book did not arrive. Tap here to ask for it again.",
+    revert: "Revert", saved: "Saved",
   },
   es: {
     contents: "Índice", settings: "Ajustes", share: "Compartir una cita",
@@ -128,6 +138,7 @@ const T = {
     noneMine: "Los libros que abrís vienen a quedar acá.", noneLib: "Todos los libros están en tus estantes.", noneOwn: "Nada en este estante.",
     coming: "Este libro está en camino", noBook: "No se pudo traer este libro. Probá de nuevo en un momento.",
     noRest: "El resto del libro no llegó. Tocá acá para pedirlo de nuevo.",
+    revert: "Revertir", saved: "Guardado",
   },
 };
 
@@ -144,6 +155,9 @@ const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const uid = () => Math.random().toString(36).slice(2, 10);
 
 const ICON = {
+  // Revert (a turn back) and Save (a tick): the keys of a reader whose words can be changed
+  undo: `<svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3.8L5.8 7 9 10.2"/><path d="M6.2 7H13a5 5 0 0 1 0 10H8.5"/></svg>`,
+  tick: `<svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.2 11.6l3.9 3.9 7.7-8.8"/></svg>`,
   toc: `<svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M3.5 6.5h15M9.5 11h9M3.5 15.5h15"/></svg>`,
   aa: `<svg width="24" height="22" viewBox="0 0 24 22" fill="currentColor" style="font-variation-settings:'opsz' 6"><text x="0" y="17" font-family="Bodoni Moda, Georgia, serif" font-weight="600" font-size="13">A</text><text x="9" y="17" font-family="Bodoni Moda, Georgia, serif" font-weight="600" font-size="19">A</text></svg>`,
   mark: `<svg width="18" height="22" viewBox="0 0 18 22" fill="none"><path d="M3.75 2.75h10.5v16.5L9 15.2l-5.25 4.05z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter"/><path class="bm-fill" d="M3.75 2.75h10.5v16.5L9 15.2l-5.25 4.05z" stroke-width="1.5"/></svg>`,
@@ -199,11 +213,11 @@ function deviceLang(): Lang {
   return "en";
 }
 
-function loadStore(fresh = false): Store {
+function loadStore(fresh = false, key = KEY): Store {
   const def: Store = { v: 3, s: { size: 19, face: "news", lead: 1, theme: "paper", mode: "pages", pop: true }, pos: {}, marks: [], highs: [] };
   if (fresh) return def;
   try {
-    const raw = localStorage.getItem(KEY);
+    const raw = localStorage.getItem(key);
     if (!raw) return def;
     const st = JSON.parse(raw) as Store;
     const s = { ...def.s, ...st.s };
@@ -369,11 +383,11 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   // a reader who has been here before starts behind the veil (below): Sanders in gold on the felt
   let cached = !!data.veil;
   try {
-    cached ||= !data.fresh && !!localStorage.getItem(KEY);
+    cached ||= !data.fresh && !!localStorage.getItem(data.key ?? KEY);
   } catch {
     // a private window
   }
-  const store = loadStore(!!data.fresh);
+  const store = loadStore(!!data.fresh, data.key ?? KEY);
   if (data.packs) usePacks(data.packs); // an artifact's drawings come packed (pictures.ts, "packed")
   // a lab's own start (eva01, eva02): a book with no place yet, or one still at its front, lies open where the thing
   // being checked shows, so its first opening passes its pages (Marcos, 5 Dec: "You didn't do the multiple page flip
@@ -387,9 +401,11 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     clearTimeout(saveT);
     saveT = window.setTimeout(() => {
       if (data.fresh) return;
+      const json = JSON.stringify(store);
       try {
-        localStorage.setItem(KEY, JSON.stringify(store));
+        localStorage.setItem(data.key ?? KEY, json);
       } catch {}
+      data.onStore?.(json);
     }, 250);
   };
   const S = store.s;
@@ -420,6 +436,29 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   const heads = new Map<string, Promise<Book | null>>(); // on their way
   const rests = new Map<string, Promise<boolean>>();
   const part = <P>(at: string): Promise<P> => text(at, !data.keep).then((json) => JSON.parse(json) as P);
+  // a block's words as the books are written (markdown) and back: verse keeps its lines, a heading its own words
+  const toHtml = (md: string, k: string) => (k === "v" ? md.split("\n").map(inline).join("<br>") : inline(md));
+  const toMd = (html: string) =>
+    html
+      .replace(/<br>/g, "\n")
+      .replace(/<\/?(strong|b)>/g, "**")
+      .replace(/<\/?(em|i)>/g, "*")
+      .replace(/<\/?s>/g, "~~")
+      .replace(/<[^>]+>/g, "")
+      .replace(/&lt;/g, "<")
+      .replace(/&gt;/g, ">")
+      .replace(/&nbsp;|\u00a0/g, " ")
+      .replace(/&amp;/g, "&");
+  /** The words changed in a reader whose words can be changed (`data.edits`) go into a unit's blocks as they arrive. */
+  function changed(id: string, lang: Lang, u: string, blocks: Block[]) {
+    if (!data.edits) return;
+    const same = (a: string, b: string) => a.replace(/\s+/g, " ").trim() === b.replace(/\s+/g, " ").trim();
+    for (const b of blocks) {
+      const e = b.i === undefined ? undefined : data.edits[`${id}:${lang}:${u}:${b.i}`];
+      // a change is kept with the words it replaced: if the book has moved on under it, it stays out
+      if (e && same(toMd(b.html ?? ""), e.was)) b.html = toHtml(e.md, b.k);
+    }
+  }
   /** The language a book is read in now: the one set, or, when the book has no edition in it, the one it has. */
   const langOf = (id: string): Lang | undefined => (partsOf(id, S.lang) ? S.lang : (["en", "es"] as Lang[]).find((l) => partsOf(id, l)));
   /** A book as it is read now, once it is in hand: its edition in the language set, or, when it has none, in the
@@ -438,6 +477,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
           heads.delete(key);
           if (!Array.isArray(hd?.book?.units)) return null; // not a head: as good as not had
           Object.assign(stamps, hd.stamps);
+          for (const u of hd.book.units) if (!u.late) changed(hd.book.id, hd.book.lang, u.id, u.blocks);
           pops.set(key, hd.pop ?? []);
           have.set(key, hd.book);
           headIn(hd.book);
@@ -463,6 +503,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
         (r) => {
           rests.delete(key);
           if (r?.units) {
+            for (const [u, blocks] of Object.entries(r.units)) changed(b.id, b.lang, u, blocks);
             join(b, r);
             pops.set(key, [...(pops.get(key) ?? []), ...(r.pop ?? [])]);
           }
@@ -506,6 +547,19 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
 
   const frame = h("div", "hb-frame");
   root.appendChild(frame);
+  // vvv under a keyboard (components/vvv/measure.ts, watchVvvCut): the frame's top, slid out of sight, is drawn again
+  // below the cut, a gutter of black under it and the frame's own curve, so it never shows cropped flat
+  const GUTTER = 6;
+  let cutNow = 0;
+  let cutSeen = false;
+  cleanups.push(
+    watchVvvCut(frame, (cut) => {
+      cutNow = cut;
+      if (cut > 0) cutSeen = true;
+      frame.style.setProperty("--cut", cut > 0 ? `${cut + GUTTER}px` : "0px");
+      if (data.edit) placeKeys();
+    }),
+  );
 
   // ---------- the veil ----------
   // Hunny starting, or a new Hunny coming in: the screen goes to the shelf's felt with Sanders in gold on it and a line
@@ -652,6 +706,11 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   // ---------- toast ----------
   const toastY = new Spring(-80, (y) => (toast.style.transform = `translate(-50%, ${y}px)`));
   let toastT = 0;
+  /** Typing in the words (data.edit): the reader's own keys stand aside. */
+  const isEd = (el: EventTarget | null) => el instanceof HTMLElement && el.isContentEditable;
+  /** the blocks changed on the page and not yet kept, each with its words before and whose they are (`keepEdits`) */
+  const dirty = new Map<HTMLElement, { was: string; b: Book; u: Unit }>();
+  let edT = 0;
   const say = (s: string) => {
     toast.textContent = s;
     toastY.to(16, SPRINGS.lively);
@@ -792,6 +851,14 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     card.dataset.foil = b.cover.foil;
     if (b.cover.words || b.cover.by) card.dataset.words = b.cover.words ?? b.cover.by;
     else delete card.dataset.words;
+    // a crest: the darker cloth at the head (book.ts, `Cover.crest`)
+    if (b.cover.crest) {
+      card.dataset.crest = b.cover.crest.tone;
+      card.dataset.crestH = String(b.cover.crest.h);
+    } else {
+      delete card.dataset.crest;
+      delete card.dataset.crestH;
+    }
     card.removeAttribute("aria-busy");
     card.removeAttribute("aria-label");
     const pos = store.pos[id];
@@ -809,8 +876,11 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     // the author and year alone in a foil of their own (book.ts, `Cover.by`)
     const bf = b.cover.words || b.cover.by ? ` data-foil="${b.cover.words ?? b.cover.by}"` : "";
     const plate = card.querySelector<HTMLElement>(".bk-plate")!;
-    plate.classList.toggle("fill", !!art?.fill);
-    plate.innerHTML = `
+    plate.classList.toggle("fill", !!art?.fill && !b.cover.script);
+    plate.classList.toggle("script", !!b.cover.script);
+    // a script cover is its title and nothing else (book.ts, `Cover.script`)
+    if (b.cover.script) plate.innerHTML = `<h2 class="lib-title"${wf}>${b.title}</h2>`;
+    else plate.innerHTML = `
         <div class="lib-art"${art?.size && !art.fill ? ` style="height:${art.size}cqi"` : ""}>${art ? `<span class="ink" data-src="${addr(art.src)}"${art.fade ? ` data-fade="${art.fade}"` : ""}${art.baked ? " data-baked" : ""} style="aspect-ratio:${art.w}/${art.h}"></span>` : ""}</div>
         <h2 class="lib-title"${wf}>${b.title}</h2>
         ${b.subtitle ? `<i class="lib-orn"${wf}></i><p class="lib-sub"${wf}>${b.subtitle}</p>` : art?.fill ? `<i class="lib-orn"${wf}></i>` : ""}
@@ -1336,7 +1406,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     const top = h("div", "lib-top");
     const keys = h("div", "lib-keys");
     keys.append(...(newer ? [reloadKey()] : []), viewKey());
-    top.append(h("span", "lib-mark", "Hunny"), keys);
+    top.append(h("span", "lib-mark", data.name ?? "Hunny"), keys);
     inner.appendChild(top);
     // the book being read, alone and larger, over the rest (`bed`)
     const b0 = bed();
@@ -1811,6 +1881,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       layer.dataset.cloth = cardEl.dataset.cloth ?? "";
       layer.dataset.foil = cardEl.dataset.foil ?? "";
       if (cardEl.dataset.words) layer.dataset.words = cardEl.dataset.words;
+      if (cardEl.dataset.crest) layer.dataset.crest = cardEl.dataset.crest;
       layer.appendChild(lid);
       return lid;
     };
@@ -2060,6 +2131,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
    *  finger, and carries on that way. */
   function closeBook(velocity = 0, slide = false) {
     if (opening) return;
+    keepEdits(false); // words changed and not yet kept go with the book, kept
     closePane();
     hideSel();
     showGauge(false);
@@ -2263,6 +2335,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     const had = text.children.length - 1; // its first drawings, which are there already
     fillUnit(u, page, text);
     blockEls = [...page.querySelectorAll<HTMLElement>(".pg-text [data-i]")];
+    editable();
     const at = lateAt;
     const dir = lateDir;
     lateAt = null;
@@ -2353,12 +2426,14 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   /** Show a unit in the reader's column: built now, or handed over already built (`from`: the card it came in on,
    *  whose very words and drawings become the page). */
   function renderUnit(u: Unit, from?: HTMLElement) {
+    keepEdits(false); // words changed on the page that is going: kept, never lost
     if (from) page.replaceChildren(...Array.from(from.childNodes));
     else buildUnit(u, page);
     // (a card built while its chapter's words were still on their way, which have come since)
     const late = page.querySelector<HTMLElement>(":scope > .pg-text.late");
     if (late && !u.late) fillUnit(u, page, late);
     blockEls = [...page.querySelectorAll<HTMLElement>(".pg-text [data-i]")];
+    editable();
   }
 
   // ---------- anchoring: the line you are reading stays put while the type changes ----------
@@ -5185,6 +5260,297 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     openPane("quote", build);
   }
 
+  // ---------- the words, changed where they stand (a reader whose words can be changed: data.edit) ----------
+  // Marcos, 14 Dec: "Don't make me tap edit. Have the page editable by default. Only if I change something then add
+  // the revert button and a save button on the upper right." Every block of words on the page can be typed in as it
+  // stands, each on its own (a paragraph stays one paragraph: Enter is a new line only in verse). The first change
+  // brings two keys in at the frame's top right. Revert goes back a word at a time; held, it puts back everything
+  // since the last save (Marcos, 14 Dec: "Revert does it by words not all at once. Unless it get long press and hold
+  // then it reverts all to the previous save"). Save keeps the changes, into the book in hand and out to
+  // `data.edit`, the place held. Words changed on a page that goes (another chapter, the shelf) are kept, so nothing
+  // typed is lost. The keys stand in the frame's top right, a panel like the bar at its foot, with icons (Marcos,
+  // 14 Dec: "Upper right, be sure to put it inside vvv. Also the buttons have to be rounded squares similar design of
+  // the footer. Icons instead of words"). A phone's keyboard slides the page up under whatever stands above it, the
+  // frame's top with it (Marcos, 14 Dec, a screenshot: "Save button doesn't appear yet"): the keys stand at the top
+  // right of the part of the frame still in sight (`placeKeys`).
+  const edKeysEl = h("div", "ed-keys");
+  edKeysEl.innerHTML = `<button type="button" class="ed-no">${ICON.undo}</button><button type="button" class="ed-ok">${ICON.tick}</button>`;
+  const edNo = edKeysEl.querySelector<HTMLElement>(".ed-no")!;
+  const edOk = edKeysEl.querySelector<HTMLElement>(".ed-ok")!;
+  edNo.setAttribute("aria-label", t().revert);
+  edOk.setAttribute("aria-label", t().save);
+  if (data.edit) frame.appendChild(edKeysEl);
+  const blockOf = (n: EventTarget | null) => (n instanceof HTMLElement ? n.closest<HTMLElement>(".pg-text [data-i]") : null);
+  // a block once touched keeps the words it had until they are kept or put back; the keys show while any differs
+  const edKeys = () => {
+    edKeysEl.classList.toggle("on", [...dirty].some(([el, d]) => toMd(el.innerHTML) !== toMd(d.was)));
+    placeKeys();
+  };
+  // ---- the top right of the frame in sight ----
+  // A keyboard that slides the page takes the frame's top out of sight; the frame stays whole, its top drawn again
+  // below the cut (watchVvvCut, the vvv rule; `frameCut` below), and the keys stand in its new top right. Until the
+  // cut has ever been seen, when a touch keyboard came up and the frame did not shrink for it, the keys stand just
+  // above the line being typed, which the phone keeps in sight.
+  const coarse = typeof matchMedia === "function" && matchMedia("(pointer: coarse)").matches;
+  let slid = false;
+  let keysY = 8;
+  function placeKeys() {
+    let y = 8;
+    if (cutNow > 0) y = 8 + cutNow + GUTTER;
+    else if (slid && !cutSeen && isEd(document.activeElement)) {
+      const fr = frame.getBoundingClientRect();
+      const sl = window.getSelection();
+      const r = sl && sl.rangeCount ? (sl.getRangeAt(0).getClientRects()[0] ?? (document.activeElement as HTMLElement).getBoundingClientRect()) : null;
+      if (r) y = r.top - fr.top - 56 - 8;
+    }
+    y = Math.round(Math.min(Math.max(8, y), frame.clientHeight - 64));
+    if (y === keysY) return;
+    keysY = y;
+    edKeysEl.style.setProperty("--ky", `${y}px`);
+  }
+  // ---- Revert a word at a time: the words of a block as they were before each word typed or taken away ----
+  type Step = { el: HTMLElement; html: string; at: number };
+  const steps: Step[] = [];
+  let lastEl: HTMLElement | null = null;
+  let lastKind = "";
+  let lastDel = "";
+  /** the caret, as the count of the block's characters before it (-1: not in the block) */
+  const caretIn = (el: HTMLElement) => {
+    const sl = window.getSelection();
+    if (!sl || !sl.rangeCount) return -1;
+    const r = sl.getRangeAt(0);
+    if (!el.contains(r.startContainer)) return -1;
+    const pre = document.createRange();
+    pre.selectNodeContents(el);
+    pre.setEnd(r.startContainer, r.startOffset);
+    return pre.toString().length;
+  };
+  const caretTo = (el: HTMLElement, n: number) => {
+    const sl = window.getSelection();
+    if (!sl || n < 0) return;
+    const r = document.createRange();
+    const ts = textsOf(el);
+    const hit = ts.find((x) => n <= x.at + x.node.length) ?? ts[ts.length - 1];
+    if (hit) r.setStart(hit.node, Math.min(Math.max(0, n - hit.at), hit.node.length));
+    else r.selectNodeContents(el);
+    r.collapse(true);
+    sl.removeAllRanges();
+    sl.addRange(r);
+  };
+  /** Before a change to a block: a step is kept where a word ends (a space typed after a letter), where a word has
+   *  been taken away (a space reached after letters), and wherever the typing changes block or kind. */
+  function stepBefore(el: HTMLElement, e: InputEvent) {
+    const kind = e.inputType.startsWith("delete") ? "d" : "i";
+    const sl = window.getSelection();
+    const r = sl && sl.rangeCount ? sl.getRangeAt(0) : null;
+    const pre = document.createRange();
+    pre.selectNodeContents(el);
+    if (r && el.contains(r.startContainer)) pre.setEnd(r.startContainer, r.startOffset);
+    const before = pre.toString();
+    const last = before.slice(-1);
+    let step = el !== lastEl || kind !== lastKind || (!!r && !r.collapsed) || e.inputType !== "insertText" && kind === "i";
+    if (!step && kind === "i") step = /^\s/.test(e.data ?? "") && /\S/.test(last);
+    if (!step && kind === "d") step = /\s/.test(last) && /\S/.test(lastDel);
+    if (kind === "d") lastDel = last;
+    lastEl = el;
+    lastKind = kind;
+    if (step && steps[steps.length - 1]?.html !== el.innerHTML) steps.push({ el, html: el.innerHTML, at: caretIn(el) });
+  }
+  function undoStep() {
+    while (steps.length) {
+      const st = steps.pop()!;
+      if (!st.el.isConnected || st.el.innerHTML === st.html) continue;
+      st.el.innerHTML = st.html;
+      if (document.activeElement === st.el) caretTo(st.el, st.at);
+      lastEl = null;
+      haptic.select();
+      edKeys();
+      clearTimeout(edT);
+      edT = window.setTimeout(edFlow, 500);
+      return;
+    }
+    // nothing kept to step back through (words typed before this way of reverting): all of them, then
+    revertEdits();
+  }
+  /** Whether the book in hand is one whose words can be changed: a reader that takes changes (`data.edit`), and a
+   *  book that is marked so (book.json `edit`; Hobbitaciones alone on magi0s, Marcos, 14 Dec: "being the only one
+   *  with the feature to be edited"). */
+  const canEdit = () => !!data.edit && !!book && !!data.shelf.find((x) => x.id === book!.id)?.edit;
+  function editable() {
+    if (!canEdit()) return;
+    for (const el of blockEls) {
+      if (el.matches("figure") || el.querySelector(".ink")) continue;
+      el.contentEditable = "true";
+      el.spellcheck = true;
+    }
+  }
+  /** After a pause in the typing, in pages: the pages laid again from the same start, and turned to the caret when
+   *  the words it is in have gone over. */
+  function edFlow() {
+    if (!unit || S.mode !== "pages" || !edKeysEl.classList.contains("on")) return;
+    relayout(capture());
+    const sl = window.getSelection();
+    if (!sl || !sl.rangeCount) return;
+    const r = sl.getRangeAt(0).getClientRects()[0] ?? sl.anchorNode?.parentElement?.getBoundingClientRect();
+    if (!r) return;
+    const n = pageAt(r.top + r.height / 2 - pageTop());
+    if (n !== pn) setPage(n);
+    placeKeys();
+  }
+  function keepEdits(lay = true) {
+    if (!dirty.size) return;
+    clearTimeout(edT);
+    const at = lay ? capture() : null;
+    let n = 0;
+    for (const [el, d] of dirty) {
+      const i = +el.dataset.i!;
+      const blk = d.u.blocks.find((x) => x.i === i);
+      if (!blk) continue;
+      const was = toMd(d.was).trim();
+      let md = toMd(el.innerHTML).replace(/[ \t]+/g, " ").trim();
+      md = blk.k === "v" ? md.replace(/ ?\n ?/g, "\n").replace(/\n{2,}/g, "\n") : md.replace(/\s+/g, " ");
+      if (md === was) {
+        el.innerHTML = d.was;
+        continue;
+      }
+      blk.html = toHtml(md, blk.k);
+      if (el.isConnected) {
+        el.innerHTML = blk.html;
+        for (const hh of store.highs) if (hh.book === d.b.id && hh.lang === d.b.lang && hh.u === d.u.id && hh.a.i <= i && hh.b.i >= i) wrapHigh(hh, false, [el]);
+      }
+      const k = `${d.b.id}:${d.b.lang}:${d.u.id}:${i}`;
+      if (data.edits) data.edits[k] = { md, was: data.edits[k]?.was ?? was };
+      data.edit!({ book: d.b.id, lang: d.b.lang, u: d.u.id, i, k: blk.k, md, was });
+      n++;
+    }
+    dirty.clear();
+    steps.length = 0;
+    lastEl = null;
+    edKeys();
+    if (n) say(t().saved);
+    if (!lay) return;
+    if (isEd(document.activeElement)) (document.activeElement as HTMLElement).blur();
+    relayout(at);
+    haptic.select();
+  }
+  function revertEdits() {
+    clearTimeout(edT);
+    const at = capture();
+    for (const [el, d] of dirty) el.innerHTML = d.was;
+    dirty.clear();
+    steps.length = 0;
+    lastEl = null;
+    edKeys();
+    if (isEd(document.activeElement)) (document.activeElement as HTMLElement).blur();
+    relayout(at);
+    haptic.select();
+  }
+  if (data.edit) {
+    // the keys keep the caret where it is until they are let go
+    edKeysEl.addEventListener("pointerdown", (e) => e.preventDefault());
+    // Revert: a tap goes back a word; held, it fills from its left, and full it puts back all since the last save
+    let holdT = 0;
+    let held = false;
+    const HOLD = 650;
+    edNo.addEventListener("pointerdown", () => {
+      held = false;
+      edNo.classList.add("hold");
+      holdT = window.setTimeout(() => {
+        held = true;
+        edNo.classList.remove("hold");
+        revertEdits();
+      }, HOLD);
+    });
+    const letGo = () => {
+      clearTimeout(holdT);
+      edNo.classList.remove("hold");
+    };
+    edNo.addEventListener("pointerup", letGo);
+    edNo.addEventListener("pointercancel", letGo);
+    edNo.addEventListener("pointerleave", letGo);
+    edNo.addEventListener("contextmenu", (e) => e.preventDefault());
+    edNo.onclick = () => {
+      if (held) return void (held = false);
+      undoStep();
+    };
+    edOk.onclick = () => keepEdits();
+    let tall = 0;
+    page.addEventListener("focusin", (e) => {
+      if (!isEd(e.target)) return;
+      tall = window.innerHeight;
+      const vh = window.visualViewport?.height ?? tall;
+      window.setTimeout(() => {
+        slid = coarse && isEd(document.activeElement) && window.innerHeight > tall - 40 && (window.visualViewport?.height ?? tall) > vh - 40;
+        placeKeys();
+      }, 650);
+    });
+    page.addEventListener("focusout", () => {
+      window.setTimeout(() => {
+        if (isEd(document.activeElement)) return;
+        slid = false;
+        placeKeys();
+      }, 0);
+    });
+    document.addEventListener("selectionchange", () => {
+      if (slid && !cutSeen && isEd(document.activeElement)) placeKeys();
+    });
+    const touched = (el: HTMLElement) => {
+      if (!dirty.has(el) && book && unit) dirty.set(el, { was: el.innerHTML, b: book, u: unit });
+    };
+    const lineBreak = () => {
+      const sl = window.getSelection();
+      if (!sl || !sl.rangeCount) return;
+      const r = sl.getRangeAt(0);
+      r.deleteContents();
+      const br = document.createElement("br");
+      r.insertNode(br);
+      // a line broken at the very end needs a second break to show
+      if (!br.nextSibling || (br.nextSibling.nodeType === 3 && !br.nextSibling.textContent)) br.after(document.createElement("br"));
+      r.setStartAfter(br);
+      r.collapse(true);
+      sl.removeAllRanges();
+      sl.addRange(r);
+    };
+    const changedNow = () => {
+      edKeys();
+      clearTimeout(edT);
+      edT = window.setTimeout(edFlow, 500);
+    };
+    page.addEventListener("beforeinput", (e) => {
+      const el = blockOf(e.target);
+      if (!el || !el.isContentEditable) return;
+      touched(el);
+      stepBefore(el, e);
+      if (e.inputType === "insertParagraph" || e.inputType === "insertLineBreak") {
+        e.preventDefault();
+        if (el.classList.contains("v")) {
+          lineBreak();
+          changedNow();
+        }
+      }
+      // no formatting by the keyboard's shortcuts: the words are written in markdown, and only bold and italics are
+      // kept (typed as ** and *)
+      else if (e.inputType.startsWith("format")) e.preventDefault();
+    });
+    page.addEventListener("input", (e) => {
+      const el = blockOf(e.target);
+      if (el && dirty.has(el)) changedNow();
+    });
+    page.addEventListener("paste", (e) => {
+      const el = blockOf(e.target);
+      if (!el || !el.isContentEditable) return;
+      e.preventDefault();
+      const txt = (e.clipboardData?.getData("text/plain") ?? "").replace(/\r/g, "").replace(/\s*\n\s*/g, " ");
+      touched(el);
+      if (steps[steps.length - 1]?.html !== el.innerHTML) steps.push({ el, html: el.innerHTML, at: caretIn(el) });
+      lastEl = null;
+      document.execCommand("insertText", false, txt);
+    });
+    page.addEventListener("drop", (e) => {
+      if (blockOf(e.target)?.isContentEditable) e.preventDefault();
+    });
+  }
+
   // ---------- pictures: the drawing itself flies up to fill the page, and home again ----------
   let flying = false;
   function openPicture(fig: HTMLElement) {
@@ -5583,12 +5949,14 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   // ---------- keys ----------
   const onKey = (e: KeyboardEvent) => {
     if (e.key !== "Escape" || flying) return;
+    if (isEd(e.target)) return void (e.target as HTMLElement).blur(); // out of the words, not out of the book
     if (logOpen) return closeLog();
     if (selOn) return hideSel();
     if (paneId) return closePane();
     if (book) closeBook();
   };
   const onTurnKey = (e: KeyboardEvent) => {
+    if (isEd(e.target)) return; // a space typed is a space, an arrow moves the caret
     if (S.mode !== "pages" || !book || paneId || logOpen || flying || readX.x > 0.5) return;
     const d = ["ArrowDown", "PageDown", " ", "ArrowRight"].includes(e.key) ? 1 : ["ArrowUp", "PageUp", "ArrowLeft"].includes(e.key) ? -1 : 0;
     if (!d) return;

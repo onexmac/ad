@@ -40,3 +40,63 @@ export function watchVvvInset(gutter: number, onChange: (inset: VvvInset) => voi
     for (const el of [probe, lvh, svh, dvh]) el.remove();
   };
 }
+
+/**
+ * How much of a frame's top is out of sight: slid up under whatever stands above the page, as a phone's keyboard
+ * slides it (Marcos, 14 Dec, a screenshot of a reader cut flat under the Claude app's bar: "Improve vvv so it stays
+ * detached from this. See how it looks cropped at the top."). Read two ways: the visual viewport's top, for a page of
+ * its own (Safari); and what of the frame's ground the screen still shows (an IntersectionObserver), which also sees a page slid
+ * inside the page it is framed in, as Claude's artifact viewer frames one. Calls `onChange` with the pixels out of
+ * sight (0: all of it shows) each time that changes; returns the stop. The frame then clips its own top that far down
+ * plus its gutter, with its own curve, so it stays whole: `vvvClip`.
+ */
+export function watchVvvCut(frame: HTMLElement, onChange: (cut: number) => void): () => void {
+  let seen = 0;
+  let vv = 0;
+  let last = -1;
+  const emit = () => {
+    const c = Math.round(Math.max(seen, vv));
+    if (c === last) return;
+    last = c;
+    onChange(c);
+  };
+  const fromViewport = () => {
+    const v = window.visualViewport;
+    vv = v && v.offsetTop > 1 ? Math.max(0, v.offsetTop - frame.getBoundingClientRect().top) : 0;
+    emit();
+  };
+  // What shows is read off the black ground the frame sits on, never the frame: a browser counts an element's own clip
+  // path in what of it shows, and the frame's clip is what this moves.
+  const ground = frame.parentElement ?? frame;
+  const io =
+    typeof IntersectionObserver === "function"
+      ? new IntersectionObserver(
+          (es) => {
+            const e = es[es.length - 1];
+            const hid = e.intersectionRatio > 0 ? Math.max(0, e.intersectionRect.top - e.boundingClientRect.top) : 0;
+            seen = Math.max(0, hid - (frame.getBoundingClientRect().top - e.boundingClientRect.top));
+            emit();
+          },
+          // fine steps, so the clip follows the slide closely (a ground 800 tall: 4 px a step)
+          { threshold: Array.from({ length: 201 }, (_, i) => i / 200) },
+        )
+      : null;
+  io?.observe(ground);
+  window.visualViewport?.addEventListener("scroll", fromViewport);
+  window.visualViewport?.addEventListener("resize", fromViewport);
+  return () => {
+    io?.disconnect();
+    window.visualViewport?.removeEventListener("scroll", fromViewport);
+    window.visualViewport?.removeEventListener("resize", fromViewport);
+  };
+}
+
+/**
+ * The frame's clip path: its curve on every corner (vvt: the bottom ones only), and, while a keyboard has slid its top
+ * out of sight (`cut`, from watchVvvCut), its top drawn again below the cut, a gutter of black under it and the
+ * frame's own curve, vvt's too, so the frame never shows cropped flat.
+ */
+export function vvvClip(radius: number, tall: boolean, cut = 0, gutter = 6): string {
+  if (cut > 0) return `inset(${Math.round(cut + gutter)}px 0 0 0 round ${radius}px)`;
+  return tall ? `inset(0 round 0 0 ${radius}px ${radius}px)` : `inset(0 round ${radius}px)`;
+}

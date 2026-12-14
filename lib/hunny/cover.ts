@@ -21,7 +21,9 @@ import { picture, pictureNow } from "./pictures";
 export type RGB = [number, number, number];
 /** `word`, `wordHi`, `wordLo`: the foil the words are struck in, the cover's own unless the book names another
  *  (book.ts, `Cover.words`). */
-export type Binding = { key: string; leather: boolean; cloth: RGB; hi: RGB; lo: RGB; foil: RGB; foilHi: RGB; foilLo: RGB; word: RGB; wordHi: RGB; wordLo: RGB; edge: RGB; edgeLo: RGB; edgeDim: RGB; edgeDeep: RGB };
+/** A binding's colours. `crest`, `crestHi`, `crestLo`: the darker cloth at the head (book.ts, `Cover.crest`), down to
+ *  `crestH` of the board's height (0, and the cloth's own colours, for a book with none). */
+export type Binding = { key: string; leather: boolean; cloth: RGB; hi: RGB; lo: RGB; crest: RGB; crestHi: RGB; crestLo: RGB; crestH: number; foil: RGB; foilHi: RGB; foilLo: RGB; word: RGB; wordHi: RGB; wordLo: RGB; edge: RGB; edgeLo: RGB; edgeDim: RGB; edgeDeep: RGB };
 
 /** What is stamped on a cover, in the cover's own px: glyphs (each where the page laid it), ruled boxes, the
  *  drawing, the ornament. `a`: how much foil (a fine rule takes less). */
@@ -237,8 +239,10 @@ function ground(w: number, h: number, s: number, leather: boolean, r: number): G
 
 // ---------- the paint ----------
 /** The cloth's colour at a place before the light's fine work: the cloth's lit side at the upper left crossing to
- *  its shaded side at the lower right, and a soft pool of light near the head. */
-function wash(b: Binding, W: number, H: number) {
+ *  its shaded side at the lower right, and a soft pool of light near the head. A crest is the same light on its
+ *  darker cloth, the board's cloth laid over its edge: a shade on the crest under the lip, a catch of light on it
+ *  (book3d.ts draws it so, FRAG_COLOR). */
+function wash(b: Binding, W: number, H: number, s: number) {
   const dx = Math.sin((140 * Math.PI) / 180);
   const dy = -Math.cos((140 * Math.PI) / 180);
   const len = Math.abs(W * dx) + Math.abs(H * dy);
@@ -248,14 +252,21 @@ function wash(b: Binding, W: number, H: number) {
   const span = b.leather ? 0.28 : 1;
   const g0 = b.leather ? 0.04 : 0.13;
   const warm = b.leather ? [1.045, 1, 1.03] : [1, 1, 1]; // the light the book in depth is lit by
+  // the crest's edge, in px of this map (`s` of them to a px of cover)
+  const cy = b.crestH * H;
+  const px = s;
   return (x: number, y: number, out: Float32Array) => {
     const t = clamp(((x - W / 2) * dx + (y - H / 2) * dy) / len + 0.5, 0, 1);
     const e = Math.hypot((x / W - 0.22) / 1.2, (y / H - 0.12) / 0.9);
     const glow = e < 0.6 ? g0 * (1 - e / 0.6) : 0;
+    const d = b.crestH ? (y + 0.5 - cy) / px : 1e9; // px of cover below the crest's edge
+    const k = clamp(0.5 - d / 1.2, 0, 1); // how much of the crest is here
+    const lip = b.crestH ? (d < 0 ? 1 - 0.3 * clamp(1 + d / 1.6, 0, 1) : 1 + 0.12 * clamp(1 - d / 0.7, 0, 1)) : 1;
     for (let c = 0; c < 3; c++) {
-      const hi = b.cloth[c] + (b.hi[c] - b.cloth[c]) * span;
-      const lo = b.cloth[c] + (b.lo[c] - b.cloth[c]) * span;
-      const v = t < 0.46 ? hi + (b.cloth[c] - hi) * (t / 0.46) : b.cloth[c] + (lo - b.cloth[c]) * ((t - 0.46) / 0.54);
+      const base = b.cloth[c] + (b.crest[c] - b.cloth[c]) * k;
+      const hi = base + (b.hi[c] + (b.crestHi[c] - b.hi[c]) * k - base) * span;
+      const lo = base + (b.lo[c] + (b.crestLo[c] - b.lo[c]) * k - base) * span;
+      const v = (t < 0.46 ? hi + (base - hi) * (t / 0.46) : base + (lo - base) * ((t - 0.46) / 0.54)) * lip;
       out[c] = (v + (255 - v) * glow) * warm[c];
     }
   };
@@ -269,11 +280,11 @@ const slope = (g: Float32Array, W: number, H: number, x: number, y: number, out:
 const lit = (gx: number, gy: number) => (LIGHT.z - gx * LIGHT.x - gy * LIGHT.y) / Math.sqrt(1 + gx * gx + gy * gy) / LIGHT.z;
 
 /** The cloth with nothing stamped on it. */
-function paintPlain(g: Ground, b: Binding): ImageData {
+function paintPlain(g: Ground, b: Binding, s: number): ImageData {
   const { W, H, h, tint } = g;
   const img = new ImageData(W, H);
   const d = img.data;
-  const base = wash(b, W, H);
+  const base = wash(b, W, H, s);
   const col = new Float32Array(3);
   const gr = new Float32Array(2);
   // calf as the book in depth lights it: its pebble a little softer than a cloth's weave, its dye more even
@@ -328,7 +339,7 @@ function paintStamped(g: Ground, b: Binding, plain: ImageData, mask: Uint8Clampe
   for (let i = 0; i < n; i++) hs[i] = h[i] * (1 - 0.5 * bed[i]) * (1 - 0.96 * m0[i]) - depth * bed[i];
   const img = new ImageData(new Uint8ClampedArray(plain.data), W, H);
   const d = img.data;
-  const base = wash(b, W, H);
+  const base = wash(b, W, H, s);
   const sky = field(8, 10, 21); // the room the foil shows is not even
   const col = new Float32Array(3);
   const gr = new Float32Array(2);
@@ -482,7 +493,7 @@ function measure(cover: HTMLElement, w: number, h: number): Op[] | null {
         k: "t",
         font: `${cs.fontStyle} ${cs.fontWeight} ${at}px ${cs.fontFamily}`,
         z: size / at,
-        face: el.classList.contains("lib-title") ? "title" : el.classList.contains("lib-sub") ? "sub" : el.classList.contains("lib-by") ? "by" : "",
+        face: el.classList.contains("lib-title") ? (plate.classList.contains("script") ? "" : "title") : el.classList.contains("lib-sub") ? "sub" : el.classList.contains("lib-by") ? "by" : "",
         size,
         ...(el.dataset.foil ? { w: 1 as const } : {}),
         a: alphaOf(cs.color) * (parseFloat(cs.opacity) || 1),
@@ -634,8 +645,8 @@ export type CoverInfo = {
    *  cover is always whole). Until it is, the book in depth does not take over (book3d.ts). */
   whole: boolean;
   leather: boolean;
-  binding: string; // "<cloth>|<foil>", as the book names them
-  colors: Pick<Binding, "cloth" | "hi" | "lo" | "foil" | "foilHi" | "foilLo" | "word" | "wordHi" | "wordLo" | "edge" | "edgeLo" | "edgeDim" | "edgeDeep">;
+  binding: string; // "<cloth>|<foil>", as the book names them (the cloth "<cloth>+<crest>@<h>" with a crest)
+  colors: Pick<Binding, "cloth" | "hi" | "lo" | "crest" | "crestH" | "foil" | "foilHi" | "foilLo" | "word" | "wordHi" | "wordLo" | "edge" | "edgeLo" | "edgeDim" | "edgeDeep">;
   key: string; // changes whenever the size, the binding or the stamping does
   /** The ground at `s` px of map to a px of cover (cached; shared with the painting at the same scale). */
   ground(s: number): Ground;
@@ -737,8 +748,8 @@ export function covers(root: HTMLElement, fonts?: string): Covers {
   swatch.className = "bk-swatch";
   swatch.hidden = true;
   root.appendChild(swatch);
-  function bindingOf(cloth: string, foil: string, words = ""): Binding {
-    const key = `${cloth}|${foil}${words ? `|${words}` : ""}`;
+  function bindingOf(cloth: string, foil: string, words = "", crest = "", crestH = 0): Binding {
+    const key = `${cloth}${crest && crestH > 0 ? `+${crest}@${crestH}` : ""}|${foil}${words ? `|${words}` : ""}`;
     let b = bindings.get(key);
     if (b) return b;
     if (cloth) swatch.dataset.cloth = cloth;
@@ -755,6 +766,10 @@ export function covers(root: HTMLElement, fonts?: string): Covers {
       cloth: read("--cloth"),
       hi: read("--cloth-hi"),
       lo: read("--cloth-lo"),
+      crest: [0, 0, 0],
+      crestHi: [0, 0, 0],
+      crestLo: [0, 0, 0],
+      crestH: 0,
       foil: read("--foil"),
       foilHi: read("--foil-hi"),
       foilLo: read("--foil-lo"),
@@ -766,6 +781,19 @@ export function covers(root: HTMLElement, fonts?: string): Covers {
       edgeDim: read("--edge-dim"),
       edgeDeep: read("--edge-deep"),
     };
+    // the crest's colours, from its `[data-crest]` (hunny.css); none, the cloth's own
+    if (crest && crestH > 0) {
+      swatch.dataset.crest = crest;
+      b.crest = read("--crest");
+      b.crestHi = read("--crest-hi");
+      b.crestLo = read("--crest-lo");
+      b.crestH = crestH;
+      delete swatch.dataset.crest;
+    } else {
+      b.crest = b.cloth;
+      b.crestHi = b.hi;
+      b.crestLo = b.lo;
+    }
     if (words) swatch.dataset.foil = words;
     b.word = words ? read("--foil") : b.foil;
     b.wordHi = words ? read("--foil-hi") : b.foilHi;
@@ -802,7 +830,7 @@ export function covers(root: HTMLElement, fonts?: string): Covers {
     let p = plains.get(key);
     if (!p) {
       if (plains.size > 11) plains.delete(plains.keys().next().value!);
-      const img = paintPlain(groundOf(w, h, s, b.leather, r), b);
+      const img = paintPlain(groundOf(w, h, s, b.leather, r), b, s);
       p = { img, canvas: canvasOf(img) };
       plains.set(key, p);
     }
@@ -883,7 +911,7 @@ export function covers(root: HTMLElement, fonts?: string): Covers {
     // due: the book is in (its binding and its plate are on the card) but the face keeps the calf until it is
     // whole and drawn in depth, or painted in one crossing (reader.ts, "a book arrives whole")
     const due = isPlain && card.classList.contains("due");
-    const b = bindingOf(card.dataset.cloth ?? "", card.dataset.foil ?? "", card.dataset.words ?? "");
+    const b = bindingOf(card.dataset.cloth ?? "", card.dataset.foil ?? "", card.dataset.words ?? "", card.dataset.crest ?? "", +(card.dataset.crestH ?? 0) || 0);
     const shown = due ? bindingOf("calf", "") : b;
     const sized = f.canvas.width !== W || f.canvas.height !== H;
     const was = f.plain;

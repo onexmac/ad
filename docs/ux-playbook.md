@@ -574,6 +574,18 @@ same as a card's).
      (`env(safe-area-inset-bottom)`) when there is no bar.
    - Re-measure on `resize` and on the visual viewport's `resize`
      (`useVvvInset`).
+   - **A keyboard never crops it.** A phone's keyboard slides the page up
+     under whatever stands above it (the status bar, or the Claude app's
+     own bar over an artifact), and the frame's top would show cut flat
+     (Marcos, 14 Dec: "Improve vvv so it stays detached from this").
+     While it is slid, the frame draws its top again below what went out
+     of sight: a gutter of black, then its own curve (vvt's too), its
+     content running on under it. `watchVvvCut` reads the cut from the
+     visual viewport's top, or, in a framed page, from what of the frame
+     the screen still shows (an IntersectionObserver); `vvvClip` is the
+     clip path. `<Vvv>` and `mountVvv` do it themselves; a page that lays
+     its own frame (Hunny's reader) calls the two. Whatever stands in the
+     frame's top corner follows the new top (Hunny's Revert and Save).
 5. **Everything that reads scroll reads the frame, not the window.**
    - Snap: `<Vvv snap>`, with children marked `snap-start` / `snap-end`.
      Their `scroll-margin` is the gutter.

@@ -3,7 +3,7 @@
 // scrolling inside itself, clipped by radius and clip-path, the document locked so it never scrolls or bounces.
 // Without this, a page that scrolls its document shows whatever is behind it in the bounce: white in the Claude
 // app's artifact viewer (Marcos, 7 Dec, Beehive: "see the white bar on top when i scroll").
-import { watchVvvInset } from "./measure";
+import { vvvClip, watchVvvCut, watchVvvInset } from "./measure";
 
 export function mountVvv(
   host: HTMLElement,
@@ -21,7 +21,7 @@ export function mountVvv(
     // vvt has no top curve: the phone's own corners round the top. The clip path too: Safari won't clip
     // composited children to a scroller's radius alone.
     `border-radius:${tall ? `0 0 ${radius}px ${radius}px` : `${radius}px`};` +
-    `clip-path:${tall ? `inset(0 round 0 0 ${radius}px ${radius}px)` : `inset(0 round ${radius}px)`}`;
+    `clip-path:${vvvClip(radius, tall)};transition:clip-path .12s linear`;
   ground.appendChild(frame);
   host.prepend(ground);
 
@@ -33,6 +33,9 @@ export function mountVvv(
     frame.style.scrollPaddingTop = tall ? `${i.sat}px` : "";
   });
 
+  // a keyboard that slides the page: the frame stays whole, its top drawn again below what went out of sight
+  const stopCut = watchVvvCut(frame, (cut) => (frame.style.clipPath = vvvClip(radius, tall, cut, gutter)));
+
   const html = document.documentElement;
   const prev = [html.style.overflow, html.style.overscrollBehavior, document.body.style.overflow];
   html.style.overflow = "hidden";
@@ -43,6 +46,7 @@ export function mountVvv(
     frame,
     stop() {
       stop();
+      stopCut();
       [html.style.overflow, html.style.overscrollBehavior, document.body.style.overflow] = prev;
       ground.remove();
     },

@@ -36,8 +36,14 @@ export type Unit = {
  *  cover's (Marcos, 9 Dec: the Book of Hunny's in dark chocolate); `words`, when given too, wins. `art.baked`: the drawing comes finished, its foil already as it is to be struck (made outside the app, Marcos,
  *  9 Dec: "feed the finished illustration into Hunny, don't run anything to change it in app"): struck once, as it is.
  *  `art.fade`: how much foil the drawing takes (1, all), less
- *  where words lie on it, so they stay clear (Marcos, 9 Dec: "bring down a bit the bronze"). */
-export type Cover = { cloth: string; foil: string; words?: string; by?: string; author?: string; year?: string; frontis?: { src: string; w: number; h: number }; art?: { src: string; w: number; h: number; size?: number; fill?: boolean; fade?: number; baked?: boolean } };
+ *  where words lie on it, so they stay clear (Marcos, 9 Dec: "bring down a bit the bronze"). `script`: the title
+ *  alone, in a script face (`--script`), and nothing else on the cover: no frame, no ornament, no line under it, no
+ *  name (Hobbitaciones; Marcos, 14 Dec: "solo con la letra en itálica bastante script que diga Hobbitaciones, sin
+ *  autor sin nada más que eso"). The page that hosts it loads the face. `crest`: a band of a darker cloth across the
+ *  head of the board, `h` of its height, the cloth of the binding at the head come down onto it, as a quarter
+ *  binding's (a `[data-crest]` in hunny.css names its colours; Hobbitaciones, Marcos, 14 Dec: "a darker brown as a
+ *  thicker crest on top"). */
+export type Cover = { cloth: string; foil: string; script?: boolean; crest?: { tone: string; h: number }; words?: string; by?: string; author?: string; year?: string; frontis?: { src: string; w: number; h: number }; art?: { src: string; w: number; h: number; size?: number; fill?: boolean; fade?: number; baked?: boolean } };
 /** A dedication page: who it is to, and its lines. */
 export type Dedication = { to: string; lines: string[] };
 /** A line of thanks, set in the front pages before the contents, and who signs it. */
@@ -52,6 +58,8 @@ export type Book = {
   order: number;
   /** It starts on a new reader's My bookshelf (book.json `start`). */
   start?: true;
+  /** Its words can be changed where they stand (book.json `edit`). */
+  edit?: true;
   title: string;
   subtitle: string;
   author: string;
@@ -118,11 +126,12 @@ function curl(s: string): string {
     .replace(/'/g, "’");
 }
 
-/** One line of the book's markdown to HTML: bold, italics, curly quotes. */
+/** One line of the book's markdown to HTML: bold, italics, words struck through (`~~`, a diary's list), curly quotes. */
 export function inline(s: string): string {
   return curl(esc(s.trim()))
     .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
-    .replace(/\*([^*]+)\*/g, "<em>$1</em>");
+    .replace(/\*([^*]+)\*/g, "<em>$1</em>")
+    .replace(/~~([^~]+)~~/g, "<s>$1</s>");
 }
 
 const plain = (html: string) => html.replace(/<[^>]+>/g, "");
