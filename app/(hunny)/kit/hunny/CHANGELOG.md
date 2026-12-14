@@ -66,7 +66,7 @@ Reported by Marcos, 14 Dec: "The save button is not registering when tapped".
 - Cause: Save and Revert waited for the click the phone makes of a tap. With the keyboard up, the phone slides the page and the frame is drawn again below the cut; a tap on a key could come out as a tap in the words under it, so the caret moved and nothing was kept. The one change Hobbitaciones holds (1 Lithe, 08:59) was kept by leaving the chapter, not by the key.
 - Now a touch that starts on a key, by where the key is on the screen, belongs to it: the phone's tap is held back (the caret stays, no click reaches the words) and the key acts when the finger lets go on it, up to 24 px off its edge. Revert keeps its two ways: a tap goes back a word, a hold puts back everything since the last save. The keys stand still while a finger is on them. A mouse presses them as before, and Enter or Space on a focused key still works.
 - Don't: wait for the click on anything that floats over editable words, or let it move under a finger.
-- Checked on a phone emulator against a local portal: tap, hold, mouse, and a tap with something laid over the key all keep or revert. Not tried on an iPhone yet.
+- Checked on a phone emulator against a local portal: tap, hold, mouse, and a tap with something laid over the key all keep or revert. Not tried on an iPhone yet. ([#523](https://github.com/onexmac/ad/pull/523))
 
 ## 3.2.7 · 2026-12-14 08:45
 
