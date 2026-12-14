@@ -11,7 +11,12 @@ const OUT = path.resolve(process.argv[2] ?? "costanera-artifact");
 const APP = path.join(ROOT, "app/(costanera)/kit/costanera");
 fs.mkdirSync(OUT, { recursive: true });
 
-const css = fs.readFileSync(path.join(APP, "globals.css"), "utf8");
+// the stylesheets as the layout imports them: The Cubes' Rush Mode (its faces inlined), then Costanera's own
+const woff2 = (dir, f) => `url("data:font/woff2;base64,${fs.readFileSync(path.join(ROOT, "public/kit", dir, f)).toString("base64")}")`;
+let rush = fs.readFileSync(path.join(ROOT, "app/(axis-cube)/kit/axis-cube/rush.css"), "utf8");
+for (const f of ["rush-jersey", "rush-silk", "rush-kana", "rush-script", "rush-block"]) rush = rush.replace(`url("/kit/axis-cube/${f}.woff2")`, woff2("axis-cube", f + ".woff2"));
+const own = fs.readFileSync(path.join(APP, "globals.css"), "utf8").replace('url("/kit/costanera/cs-kana.woff2")', woff2("costanera", "cs-kana.woff2"));
+const css = rush + "\n" + own;
 const js = (
   await esbuild.build({
     stdin: { contents: `import { mountCostanera } from "./lib/costanera/app.js"; mountCostanera(document.getElementById("costanera"));`, resolveDir: ROOT },

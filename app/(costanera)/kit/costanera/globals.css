@@ -1,6 +1,15 @@
 /* Costanera: a race on a coastal freeway, in a vvs. Beyond the frame black; inside it the game fills the frame, the
-   pixel HUD over it, the wheel and the pedals at its foot. Every colour a token. */
+   HUD over it, the wheel and the pedals at its foot. The HUD is The Cubes' Rush Mode (its rush.css, imported by the
+   layout: words, kana, starbursts, frames, keys and pills); here are its colours, as Costanera's own tokens, and where
+   a race puts its pieces. Every colour a token. */
 :root{
+  /* Rush's poster (The Cubes, rush.css): a word's sunset bands and its hot ones, its line, the scanlines, the split */
+  --rush-sun-1:#fff6a0; --rush-sun-2:#ffd23a; --rush-sun-3:#ff8a1a; --rush-sun-4:#e8400a;
+  --rush-hot-1:#ffd0d8; --rush-hot-2:#ff6a8a; --rush-hot-3:#ff1a4a; --rush-hot-4:#a0002a;
+  --rush-side:#5a1000; --rush-side-hot:#3a0010; --rush-scan:rgba(30,0,0,.42);
+  --rush-split-red:#ff1a4a; --rush-split-blue:#1a8cff; --rush-white:#ffffff;
+  --rush-green:#3cff8a; --rush-green-ink:#06120a; --rush-gold:#ffd23a; --rush-red:#ff1a4a; --rush-cream:#f2e6c0;
+  --rush-panel:rgba(6,18,10,.86); --rush-dot:#ff3a6a; --rush-wine:#3a0a1a; --rush-veil:rgba(0,0,0,.74);
   --ink:#05070c; --plate:rgba(8,11,18,.62); --plate-on:rgba(8,11,18,.8); --hair:rgba(255,255,255,.16);
   --gas:#7cdc2c; --brake:#ff3a24; --mark:#ffd23a; --frame:#0b1020;
   --spr-soft:linear(0, 0.031, 0.112, 0.226, 0.357, 0.493, 0.626, 0.747, 0.853, 0.942, 1.011, 1.063, 1.097, 1.118, 1.126, 1.124, 1.116, 1.103, 1.087, 1.07, 1.053, 1.037, 1.023, 1.011, 1.001, 0.994, 0.989, 0.986, 0.984, 0.984, 0.985, 0.986, 1);
@@ -19,20 +28,80 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* the white flash of a heavy crash */
 .cs-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;border-radius:inherit}
 
-/* the look key: ARCADE, PS2 or HD, small, top centre */
-.cs-look{position:absolute;top:8px;left:50%;transform:translateX(-50%);height:22px;padding:0 9px;border-radius:7px;
-  background:var(--plate);border:1px solid var(--hair);color:#fff;font:700 10px/20px ui-monospace,Menlo,monospace;letter-spacing:.12em;
-  transition:transform .35s var(--spr-soft)}
-.cs-look:active{transform:translateX(-50%) scale(.92)}
+/* the kana of the calls: DotGothic16 (OFL), cut down to Costanera's calls (public/kit/costanera/cs-kana.woff2) */
+@font-face{font-family:"Cs Kana";src:url("/kit/costanera/cs-kana.woff2") format("woff2");font-display:block}
+.cs .rush-kana{font-family:"Cs Kana","Rush Kana",monospace}
+
+/* the HUD's root: over the race, nothing in it takes a touch but its keys */
+.cs-rush{z-index:3}
+.cs-hud-dom{position:absolute;inset:0;border-radius:inherit;opacity:0;transition:opacity .2s steps(2,end)}
+.cs-rush.cs-hud-on .cs-hud-dom{opacity:1}
+/* two poster panels, 16 in from the sides and 28 down, their tags on their top line */
+.cs-panel{position:absolute;top:28px;height:96px;box-sizing:border-box}
+.cs-panel-l{left:16px;width:148px;display:flex;align-items:center;gap:10px;padding:12px 12px 4px}
+.cs-panel-r{right:16px;width:156px;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:6px;padding:14px 14px 6px}
+.cs-tag{top:-12px;left:16px}
+.cs-map{flex:none;width:44px;height:68px;image-rendering:pixelated}
+.cs-pos{display:flex;flex-direction:column;gap:4px;min-width:0}
+.cs-pos-row{display:flex;align-items:flex-end;gap:4px}
+.cs-pos-side{display:flex;flex-direction:column;gap:2px;padding-bottom:6px}
+.cs-gold{color:var(--rush-gold)}
+.cs-km{color:var(--rush-cream)}
+.cs-speed{margin-right:-4px}
+/* the revs: blocks rising to the right, green, then gold, then red */
+.cs-rev{display:flex;align-items:flex-end;gap:4px;height:16px}
+.cs-rev-b{width:4px;background:var(--rush-green-ink);box-shadow:0 0 0 0 transparent}
+.cs-rev-b.on[data-tone="g"]{background:var(--rush-green)}
+.cs-rev-b.on[data-tone="y"]{background:var(--rush-gold)}
+.cs-rev-b.on[data-tone="r"]{background:var(--rush-red)}
+.cs-rush.cs-redline .cs-rev-b.on[data-tone="r"]{animation:rush-blink .2s steps(1,end) infinite}
+.cs-line{display:flex;align-items:center;gap:8px}
+.cs-gear{padding:2px 6px}
+/* the look key: a pill under the speed's panel */
+.cs-lookkey{position:absolute;top:140px;right:16px;pointer-events:auto;cursor:pointer;touch-action:manipulation}
+.cs-lookkey:active{transform:translateY(4px)}
+
+/* a call across the frame */
+.cs-call{pointer-events:none}
+/* the title and the results: a sheet over the race, its keys live */
+.cs-sheet{position:absolute;left:0;right:0;display:flex;justify-content:center;pointer-events:none}
+.cs-sheet > div{display:flex;flex-direction:column;align-items:center;gap:14px}
+.cs-title{top:72px}
+.cs-sub{position:relative;margin-top:22px;letter-spacing:2px;padding:4px 8px;background:var(--rush-panel)}
+.cs-start{margin-top:300px}
+.cs-hint{letter-spacing:2px}
+.cs-garage-key{pointer-events:auto;cursor:pointer;touch-action:manipulation;letter-spacing:2px;padding:6px 12px}
+.cs-garage-key:active{transform:translateY(4px)}
+/* the garage: the name at the top, ◀ ▶ over the controls */
+.cs-garage{top:72px}
+.cs-garage-row{display:flex;gap:150px;margin-top:300px}
+.cs-gk{min-width:0;width:72px;height:56px;padding:0 12px}
+.cs-gk .rush-w{display:none}
+.cs-gk .rush-tri{width:16px;height:28px;animation:none}
+.cs-gk-l .rush-tri{transform:scaleX(-1)}
+.cs-results{top:120px;padding:0 16px}
+.cs-card{width:min(100%,332px)}
+.cs-row{display:flex;align-items:center;gap:10px}
+.cs-rpos{width:36px;color:var(--rush-gold)}
+.cs-rname{color:var(--rush-cream)}
+.cs-me .cs-rname{color:var(--rush-gold)}
+.cs-lead{flex:1;height:4px;background:linear-gradient(90deg,var(--rush-green) 0 4px,transparent 4px 8px) 0 0/8px 4px repeat-x;opacity:.6}
+.cs-again{min-width:0;width:100%;margin-top:6px}
 
 /* the hands and feet, at the frame's foot */
-.cs-ctl{position:absolute;left:12px;right:12px;bottom:12px;height:156px;display:flex;align-items:flex-end;justify-content:space-between;pointer-events:none}
+.cs-ctl{position:absolute;left:12px;right:12px;bottom:12px;height:156px;display:flex;align-items:flex-end;justify-content:space-between;pointer-events:none;z-index:4}
 .cs-wheel{pointer-events:auto;width:148px;height:148px;border-radius:50%;touch-action:none;position:relative}
 .cs-wheel canvas{width:100%;height:100%;display:block}
-.cs-pedals{display:flex;align-items:flex-end;gap:10px;pointer-events:auto}
-.cs-pedal{position:relative;background:var(--plate);border:1px solid var(--hair);touch-action:none;overflow:hidden;
-  transition:transform .3s var(--spr-soft),background .15s}
-.cs-pedal canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.cs-pedal.on{background:var(--plate-on);transform:scale(.97)}
-.cs-brake{width:82px;height:108px}
-.cs-gas{width:66px;height:156px}
+.cs-pedals{display:flex;align-items:flex-end;gap:12px;pointer-events:auto}
+/* a pedal: a poster panel (rush-hud.js cuts its corners), its fill rising in steps, its name across it */
+.cs-pedal{position:relative;touch-action:none;transition:transform .12s steps(2,end)}
+.cs-pedal.on{transform:translateY(4px)}
+.cs-pedal.on > .rush-glow{opacity:1}
+.cs-fill{position:absolute;left:8px;right:8px;bottom:8px;top:8px;transform-origin:50% 100%;transform:scaleY(0);
+  background:repeating-linear-gradient(180deg,transparent 0 4px,var(--rush-green-ink) 4px 8px),var(--rush-green)}
+.cs-brake .cs-fill{background:repeating-linear-gradient(180deg,transparent 0 4px,var(--rush-green-ink) 4px 8px),var(--rush-red)}
+.cs-plabel{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;color:var(--rush-cream);
+  text-shadow:2px 0 var(--rush-green-ink),-2px 0 var(--rush-green-ink),0 2px var(--rush-green-ink),0 -2px var(--rush-green-ink)}
+.cs-brake{width:84px;height:108px}
+.cs-gas{width:68px;height:156px}
+.cs-brake > .rush-ring{background:var(--rush-red)}
