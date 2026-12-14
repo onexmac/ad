@@ -5332,7 +5332,10 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   const coarse = typeof matchMedia === "function" && matchMedia("(pointer: coarse)").matches;
   let slid = false;
   let keysY = 8;
+  /** a finger is on one of the keys: they stand still under it */
+  let keysHeld = () => false;
   function placeKeys() {
+    if (keysHeld()) return;
     let y = 8;
     if (cutNow > 0) y = 8 + cutNow + satNow + GUTTER;
     else if (slid && !cutSeen && isEd(document.activeElement)) {
@@ -5484,34 +5487,123 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     haptic.select();
   }
   if (data.edit) {
-    // the keys keep the caret where it is until they are let go
-    edKeysEl.addEventListener("pointerdown", (e) => e.preventDefault());
+    // The keys are pressed by where the finger lands on them, not by the tap the phone makes of it (Marcos, 14 Dec:
+    // "The save button is not registering when tapped"). With the keyboard up the phone slides the page and draws the
+    // frame again below the cut, and a tap on a key could come out as a tap in the words under it: the caret moved and
+    // nothing was kept. A touch that starts on a key, by the key's own place on the screen, is the key's: the phone's
+    // tap is held back (the caret stays where it is, no click goes on to the words) and the key acts when the finger
+    // lets go on it. The keys stand still while a finger is on them. A mouse and the keyboard press them as buttons.
+    const KEY_SLACK = 6; // px past a key's edge that still land on it
+    const LET_GO = 24; // px past it the finger may slide and still press it
+    const keyAt = (x: number, y: number, slack: number) => {
+      if (!edKeysEl.classList.contains("on") || !edKeysEl.isConnected) return null;
+      for (const k of [edNo, edOk]) {
+        const r = k.getBoundingClientRect();
+        if (r.width && x >= r.left - slack && x <= r.right + slack && y >= r.top - slack && y <= r.bottom + slack) return k;
+      }
+      return null;
+    };
     // Revert: a tap goes back a word; held, it fills from its left, and full it puts back all since the last save
     let holdT = 0;
     let held = false;
+    let pressed: HTMLElement | null = null;
     const HOLD = 650;
-    edNo.addEventListener("pointerdown", () => {
+    const press = (k: HTMLElement) => {
+      pressed = k;
       held = false;
+      k.classList.add("down");
+      if (k !== edNo) return;
       edNo.classList.add("hold");
       holdT = window.setTimeout(() => {
         held = true;
         edNo.classList.remove("hold");
         revertEdits();
       }, HOLD);
-    });
-    const letGo = () => {
+    };
+    const letGo = (tap: boolean) => {
+      const k = pressed;
+      pressed = null;
       clearTimeout(holdT);
       edNo.classList.remove("hold");
+      edNo.classList.remove("down");
+      edOk.classList.remove("down");
+      if (!k || !tap || held) return void (held = false);
+      if (k === edOk) keepEdits();
+      else undoStep();
+      placeKeys();
     };
-    edNo.addEventListener("pointerup", letGo);
-    edNo.addEventListener("pointercancel", letGo);
-    edNo.addEventListener("pointerleave", letGo);
+    keysHeld = () => !!pressed;
+    let touchId = -1;
+    let lastTouch = 0;
+    const keysAc = new AbortController();
+    cleanups.push(() => keysAc.abort());
+    document.addEventListener(
+      "touchstart",
+      (e) => {
+        if (pressed || e.touches.length > 1) return;
+        const t0 = e.changedTouches[0];
+        const k = keyAt(t0.clientX, t0.clientY, KEY_SLACK);
+        if (!k) return;
+        e.preventDefault();
+        e.stopPropagation();
+        touchId = t0.identifier;
+        press(k);
+      },
+      { capture: true, passive: false, signal: keysAc.signal },
+    );
+    document.addEventListener(
+      "touchend",
+      (e) => {
+        if (touchId < 0) return;
+        const t1 = [...e.changedTouches].find((x) => x.identifier === touchId);
+        if (!t1) return;
+        e.preventDefault();
+        e.stopPropagation();
+        touchId = -1;
+        lastTouch = Date.now();
+        const k = pressed;
+        const r = k?.getBoundingClientRect();
+        letGo(!!r && t1.clientX >= r.left - LET_GO && t1.clientX <= r.right + LET_GO && t1.clientY >= r.top - LET_GO && t1.clientY <= r.bottom + LET_GO);
+      },
+      { capture: true, passive: false, signal: keysAc.signal },
+    );
+    document.addEventListener(
+      "touchcancel",
+      () => {
+        if (touchId < 0) return;
+        touchId = -1;
+        letGo(false);
+      },
+      { capture: true, signal: keysAc.signal },
+    );
+    // a mouse (or a pen without touches): the keys keep the caret where it is until they are let go
+    edKeysEl.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      if (e.pointerType === "touch" || pressed) return;
+      const k = (e.target as HTMLElement).closest<HTMLElement>(".ed-no, .ed-ok");
+      if (!k) return;
+      press(k);
+      try {
+        edKeysEl.setPointerCapture(e.pointerId);
+      } catch {}
+    });
+    edKeysEl.addEventListener("pointerup", (e) => {
+      if (e.pointerType === "touch" || !pressed) return;
+      letGo(!!keyAt(e.clientX, e.clientY, LET_GO));
+    });
+    edKeysEl.addEventListener("pointercancel", (e) => {
+      if (e.pointerType !== "touch" && pressed) letGo(false);
+    });
     edNo.addEventListener("contextmenu", (e) => e.preventDefault());
-    edNo.onclick = () => {
-      if (held) return void (held = false);
-      undoStep();
+    edOk.addEventListener("contextmenu", (e) => e.preventDefault());
+    // a click with no press behind it: the keyboard's Enter or Space on a key (a touch's own click is held back)
+    const keyClick = (k: HTMLElement) => (e: MouseEvent) => {
+      if (e.detail !== 0 || Date.now() - lastTouch < 800) return;
+      if (k === edOk) keepEdits();
+      else undoStep();
     };
-    edOk.onclick = () => keepEdits();
+    edNo.onclick = keyClick(edNo);
+    edOk.onclick = keyClick(edOk);
     let tall = 0;
     page.addEventListener("focusin", (e) => {
       if (!isEd(e.target)) return;
