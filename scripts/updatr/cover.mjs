@@ -15,11 +15,12 @@
  *   1. The story. Any watched entry of the day (Marcos, 11 Dec: "Cover can
  *      be any noteworthy watched item, not only games"): the issue's own and
  *      the ones on what the reader marked to watch, the one that says most
- *      (pickStory), a point more with footage. The footage is a Steam
- *      trailer: a followed game's, or the one Steam's search finds by the
- *      entry's name. A film's or a show's are only on YouTube, so such a
- *      cover is the entry's own picture, with no clip. That entry leads the
- *      issue (lib/updatr/issue.ts).
+ *      (rankStories), and only one with footage (Marcos, 13 Dec: "it has to
+ *      be able to fetch video to create the cover short"). The footage is a
+ *      Steam trailer: a followed game's, or the one Steam's search finds by
+ *      the entry's name. A film's or a show's are only on YouTube, so they
+ *      never cover the issue. When no watched entry has footage, any of the
+ *      day's stories can. That entry leads the issue (lib/updatr/issue.ts).
  *   2. The shot. One pass over the trailer's smallest rendition gives each
  *      frame's light, how much moved in it and how far it is from the frame
  *      before. The stretch kept is one with no cut and no flash in it, lit,
@@ -42,8 +43,8 @@
  *   node scripts/updatr/cover.mjs --dry           say what it would take, write nothing
  *
  * Needs ffmpeg and ffprobe (the daily run installs them when its runner has
- * none). An issue stays without a cover clip rather than the run failing:
- * the app then shows the cover story's picture.
+ * none). A day that finds no footage that cuts keeps the clip the edition
+ * had rather than the run failing; never a still in its place.
  */
 import fs from "node:fs";
 import os from "node:os";
@@ -147,21 +148,25 @@ export async function steamApp(name) {
 const worth = (i, followed) => (i.importance ?? 1) + (followed(i) ? 2 : 0);
 
 /**
- * Which entry covers the issue, and its footage: { key, name, item, trailer,
- * app } or null; `trailer` null when there is none to cut (the cover is then
- * the entry's picture). Any watched entry can (Marcos, 11 Dec: "Cover can be
- * any noteworthy watched item, not only games"): `items`, the issue's own
- * (the followed games', shows' and the rest of Watched's), and `follows`,
- * entries the reader marked to watch, whose subject any of today's entries
- * (`more`) may carry. Ranked by what they say (importance, two more for a
- * follow), a point for footage and one for each word the trailer shares with
- * the entry. The footage is the game's newest trailer on Steam: a followed
- * game's own store page (`franchises`, `steam`), else the one Steam finds by
- * the entry's name; films and shows have theirs only on YouTube, which
- * refuses a server. `shown`: the trailers earlier covers were cut from, never
- * again; `avoid`: stories that led this week; `not`: the last cover's subject.
+ * The entries that can cover the issue, best first: [{ key, name, item,
+ * trailer, app }]. Only one with footage can (Marcos, 13 Dec, after a day's
+ * cover came out as a blown-up YouTube still: "Whatever article you pick for
+ * cover a requirement is that it has to be able to fetch video to create the
+ * cover short"): a trailer on Steam no cover has been cut from yet. Any
+ * watched entry can (Marcos, 11 Dec: "Cover can be any noteworthy watched
+ * item, not only games"): `items`, the issue's own (the followed games',
+ * shows' and the rest of Watched's), and `follows`, entries the reader marked
+ * to watch, whose subject any of today's entries (`more`) may carry; with
+ * `any`, every one of `more` too. Ranked by what they say (importance, two
+ * more for a follow) and a point for each word the trailer shares with the
+ * entry. The footage is the game's newest trailer on Steam: a followed game's
+ * own store page (`franchises`, `steam`), else the one Steam finds by the
+ * entry's name; films and shows have theirs only on YouTube, which refuses a
+ * server, so they can't. `shown`: the trailers earlier covers were cut from,
+ * never again; `avoid`: stories that led this week; `not`: the last cover's
+ * subject, last (each edition looks like a new one).
  */
-export async function pickStory(items, franchises, { avoid = [], not = null, shown = [], follows = [], more = [] } = {}) {
+export async function rankStories(items, franchises, { avoid = [], not = null, shown = [], follows = [], more = [], any = false } = {}) {
   const skip = new Set(avoid);
   const seen = new Set(shown);
   const games = new Map(franchises.filter((f) => f.steam).map((f) => [f.id, f]));
@@ -169,7 +174,7 @@ export async function pickStory(items, franchises, { avoid = [], not = null, sho
   const names = follows.map((f) => words(nameIn(f.title))).filter((w) => w.size);
   const followed = (i) => marked.has(i.id) || names.some((n) => [...n].every((w) => words(i.title).has(w)));
   const ok = (i) => !i.mock && !i.away && !skip.has(i.id) && !i.reel;
-  const pool = [...items.filter(ok), ...more.filter((i) => ok(i) && followed(i) && !items.some((x) => x.id === i.id))];
+  const pool = [...items.filter(ok), ...more.filter((i) => ok(i) && (any || followed(i)) && !items.some((x) => x.id === i.id))];
   // Each subject once: a followed game is one, whatever its stories; any other entry is its own name.
   const subjects = new Map();
   for (const i of pool) {
@@ -185,18 +190,24 @@ export async function pickStory(items, franchises, { avoid = [], not = null, sho
     // Its newest trailer no cover has been cut from yet (Marcos, 11 Dec: "If it ran why it has the same cover as
     // yesterday?": the same game led again, its newest trailer had one stretch, and the clip came out the same).
     const trailer = app ? ((await steamTrailers(app).catch(() => [])).find((t) => !seen.has(t.id)) ?? null) : null;
-    const said = trailer ? words(trailer.name) : new Set();
+    // No footage, no cover.
+    if (!trailer) continue;
+    const said = words(trailer.name);
     // The game's own name says nothing about which entry.
     for (const w of words(name)) said.delete(w);
     const ranked = mine
       .map((i) => ({ i, hit: shared(said, words(`${i.title} ${i.dek}`)) }))
       .sort((a, b) => b.hit - a.hit || worth(b.i, followed) - worth(a.i, followed) || (b.i.date ?? "").localeCompare(a.i.date ?? ""));
     const weight = Math.max(...mine.map((i) => worth(i, followed))) + (mine.length - 1) * 0.5;
-    out.push({ key, name, item: ranked[0].i, trailer, app, score: weight + ranked[0].hit + (trailer ? 1 : 0) });
+    out.push({ key, name, item: ranked[0].i, trailer, app, score: weight + ranked[0].hit });
   }
-  out.sort((a, b) => b.score - a.score);
-  // Another subject than the last cover's, when the issue has one: each edition looks like a new one.
-  return out.find((o) => o.key !== not) ?? out[0] ?? null;
+  // Another subject than the last cover's first, when the issue has one.
+  return out.sort((a, b) => (a.key === not) - (b.key === not) || b.score - a.score);
+}
+
+/** The entry that covers the issue, and its footage (rankStories' first), or null when none has footage. */
+export async function pickStory(items, franchises, opts = {}) {
+  return (await rankStories(items, franchises, opts))[0] ?? null;
 }
 
 /**
@@ -419,12 +430,6 @@ export function hasCover(edition) {
   return [c.clip, c.still].every((served) => served && fs.existsSync(path.join(OUT, path.basename(served))));
 }
 
-/** A cover with no clip: the entry leads with its own picture. */
-const still = (edition, item, log, why) => {
-  log(`cover: ${item.title.slice(0, 60)}, its picture (${why})`);
-  return { item: item.id, day: edition.date, ...(item.source ? { source: item.source } : {}), ...(item.url ? { url: item.url } : {}) };
-};
-
 /**
  * The edition's cover: the one it has, or a new one. One a day (Marcos,
  * 8 Dec: "Mmm no cover change per day. Just one"; scripts/updatr/edition.mjs
@@ -432,8 +437,14 @@ const still = (edition, item, log, why) => {
  * days led with, and `not`, the last cover's game, so the next is another
  * story, another game's when the issue has one (a story again only when
  * nothing else has a trailer), and `shown`, the trailers earlier covers were
- * cut from, so no day's clip is one seen before. Returns the `cover`
- * to store, or null when there is no trailer or no stretch to make one from.
+ * cut from, so no day's clip is one seen before.
+ *
+ * Always a clip (Marcos, 13 Dec: "it has to be able to fetch video to create
+ * the cover short"): the stories are tried in turn, best first, until one's
+ * trailer gives a swing: today's watched ones, then the issue's, then any of
+ * today's stories, then any of the issue's. Returns the `cover` to store, or
+ * null when not one story has footage that cuts; the edition then keeps the
+ * clip it had, never a still in its place.
  */
 export async function makeCover(edition, franchises, { force = false, dry = false, log = console.log, avoid = [], not = null, shown = [], follows = [] } = {}) {
   const name = coverName(edition);
@@ -441,24 +452,43 @@ export async function makeCover(edition, franchises, { force = false, dry = fals
   if (hasCover(edition) && !force) return edition.cover;
 
   // Today's stories first: the day's issue holds only what came today (Item.added; lib/updatr/editions.ts). Never a
-  // trailer an earlier cover was cut from; a story that led this week only when nothing else is watched today.
+  // trailer an earlier cover was cut from; a story that led this week only when nothing else has footage.
   const fresh = (list) => (list ?? []).filter((i) => i.added === edition.date);
   const today = fresh(edition.items);
   const more = fresh(edition.suggestions);
-  const story =
-    (today.length || more.length ? ((await pickStory(today, franchises, { avoid, not, shown, follows, more })) ?? (await pickStory(today, franchises, { not, shown, follows, more }))) : null) ??
-    (await pickStory(edition.items, franchises, { avoid, not, shown, follows, more: edition.suggestions })) ??
-    (await pickStory(edition.items, franchises, { not, shown, follows, more: edition.suggestions }));
-  if (!story) {
-    log("cover: nothing watched in the issue");
-    return null;
+  const all = edition.suggestions ?? [];
+  const tiers = [
+    [today, { avoid, more }],
+    [today, { more }],
+    [edition.items, { avoid, more: all }],
+    [edition.items, { more: all }],
+    [today, { avoid, more, any: true }],
+    [edition.items, { avoid, more: all, any: true }],
+    [edition.items, { more: all, any: true }],
+  ];
+  const tried = new Set();
+  for (const [items, opts] of tiers) {
+    if (!items.length && !opts.more.length) continue;
+    for (const story of await rankStories(items, franchises, { not, shown, follows, ...opts })) {
+      const at = `${story.item.id}|${story.trailer.id}`;
+      if (tried.has(at)) continue;
+      tried.add(at);
+      const cover = await cutCover(edition, story, { base, name, dry, log, avoid });
+      if (cover) return cover;
+      if (dry && cover === undefined) return null;
+    }
   }
+  log("cover: no story in the issue has footage to cut; the clip it had stays");
+  return null;
+}
+
+/** One story's trailer cut into the day's clip: the `cover` to store, null when it has no stretch to swing in (the next story is tried), undefined on a dry run that found one. */
+async function cutCover(edition, story, { base, name, dry, log, avoid }) {
   const { item, trailer, app } = story;
-  if (!trailer) return dry ? null : still(edition, item, log, `no trailer of ${story.name} on Steam`);
-  const sizes = await renditions(trailer.hls);
+  const sizes = await renditions(trailer.hls).catch(() => []);
   if (!sizes.length) {
-    log(`cover: ${trailer.name}: nothing to read`);
-    return dry ? null : still(edition, item, log, "its trailer had nothing to read");
+    log(`cover: ${trailer.name}: nothing to read, the next story`);
+    return null;
   }
   // Looked at small; cut from the smallest rendition that is at least as tall as the clip.
   const small = sizes[0];
@@ -475,13 +505,13 @@ export async function makeCover(edition, franchises, { force = false, dry = fals
     if (found.length) break;
   }
   if (!found.length) {
-    log(`cover: ${trailer.name}: no stretch to swing in`);
-    return dry ? null : still(edition, item, log, "its trailer had no stretch to swing in");
+    log(`cover: ${trailer.name}: no stretch to swing in, the next story`);
+    return null;
   }
   // The same trailer another week, or another day: another of its stretches.
   const stretch = found[(edition.week + avoid.length) % found.length];
   log(`cover: ${story.name}, "${trailer.name}" → ${item.id}; ${take} s from ${stretch.start.toFixed(1)} s, one of ${found.length} (moving ${stretch.moved.toFixed(1)}, lit ${stretch.lit.toFixed(0)}, picture ${Math.round(picture.tall * 100)}% of the frame)`);
-  if (dry) return null;
+  if (dry) return undefined;
   const cut = await swing(big, picture, stretch.start, take, base);
   const size = fs.statSync(`${base}.mp4`).size;
   log(`cover: ${path.relative(ROOT, base)}.mp4, ${(size / 1024).toFixed(0)} KB (from ${big.width}×${big.height} at ${Math.round(big.fps)} a second, cut ${Math.round(cut.focus * 100)}% across)`);
@@ -521,7 +551,10 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   }
   const edition = JSON.parse(fs.readFileSync(path.join(DATA, file), "utf8"));
   const franchises = JSON.parse(fs.readFileSync(path.join(DATA, "franchises.json"), "utf8"));
-  const cover = await makeCover(edition, franchises, { force: flag("force"), dry: flag("dry") });
+  // This week's earlier covers, as the run passes them (edition.mjs): another story, never a trailer cut before.
+  const led = (edition.led ?? []).filter((id) => id !== edition.cover?.item || !flag("force"));
+  const shown = (edition.shown ?? []).filter((t) => t !== edition.cover?.trailer || !flag("force"));
+  const cover = await makeCover(edition, franchises, { force: flag("force"), dry: flag("dry"), avoid: led, shown });
   if (cover && !flag("dry")) {
     edition.cover = cover;
     fs.writeFileSync(path.join(DATA, file), `${JSON.stringify(edition, null, 2)}\n`);

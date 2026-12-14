@@ -29,12 +29,26 @@ The bugs Marcos reported come first in the version that fixed them: his words, t
 
 - **0.5.2** A refusal is tested where s2 runs, on GitHub's runner, never from Claude's sandbox: some sites turn the sandbox away and answer s2.
 - **0.5.3** Every story keeps its page's photos, whatever its kind: the shape of a headline decides nothing.
-- **0.6.5** A cover never reuses a trailer an earlier cover used: the edition keeps them as `shown`.
+- **0.6.5** A cover never reuses a trailer an earlier cover used: the edition keeps them as `shown`. (0.8.1: every issue's, not only this week's.)
 - **0.6.9** Count a lane's live outlets and what the rules pass before touching its weights.
 - **0.7.8** No lane's gate alone decides what reaches the edition: news three outlets tell is a headline, whatever outlet told it.
 - **0.7.9** A size in a picture's name (`-1024x576`) is the same picture, wherever the site keeps it: fold the sizes before counting a gallery.
 
 Open: none.
+
+## 0.8.1 · 2026-12-14 11:04
+
+**Claude:** 0.6.5 had a gap at the start of each week. Now the cover step reads the `shown` list of every issue on disk.
+
+- `edition.mjs` (in `_s2/around/`): the trailers a new cover must skip are every issue's `shown` and cover trailer, not just this issue's and the last week's final cover (Updatr 4.9.5: Marcos, 14 Dec: "Why does it have an old cover?", Monet again, four days after it was used). The copy in `_s2/` is refreshed; the title block reads UPDATR 4.9.5.
+- Shipped with Updatr 4.9.5, in one push. ([#517](https://github.com/onexmac/ad/pull/517))
+
+## 0.8.0 · 2026-12-13 09:12
+
+**Claude:** The run's cover step now asks one question first: can we fetch the video? A cover without a clip no longer counts as the day's cover.
+
+- `edition.mjs` (in `_s2/around/`): a cover without a clip is no cover, so the next run cuts one; the cover always has footage (Updatr 4.9.4: Marcos, 13 Dec: "it has to be able to fetch video to create the cover short"). The copy in `_s2/` is refreshed.
+- Shipped with Updatr 4.9.4, in one push. ([#517](https://github.com/onexmac/ad/pull/517))
 
 ## 0.7.9 · 2026-12-12 16:02
 

@@ -13130,10 +13130,14 @@
     }
   ],
   "cover": {
-    "item": "rdr-god-of-war-laufey-s-new-story-trailer-sh",
+    "item": "zzz-version-3-4-the-finality-of-the-day-upda",
+    "clip": "/kit/updatr/covers/2026-W50-12-13.mp4",
+    "still": "/kit/updatr/covers/2026-W50-12-13.jpg",
     "day": "2026-12-13",
-    "source": "PlayStation Blog",
-    "url": "https://blog.playstation.com/2026/12/10/god-of-war-laufeys-new-story-trailer-showcases-fayes-deadly-magic"
+    "name": "Version 3.4 Teaser - \"The Finality of the Day\"",
+    "source": "Steam",
+    "url": "https://store.steampowered.com/app/4162040/",
+    "trailer": 257520589
   },
   "run": "full",
   "led": [
@@ -13147,6 +13151,7 @@
   ],
   "shown": [
     257509689,
-    257470601
+    257470601,
+    257520589
   ]
 }
