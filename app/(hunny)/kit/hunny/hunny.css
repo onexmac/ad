@@ -542,8 +542,9 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 .leaf.fr { justify-content: center; }
 .lf-fr { display: block; width: min(100%, calc(var(--page-h, 70vh) * .94 * var(--fr-w) / var(--fr-h))); height: auto; }
 .lf-half { font: 500 .74em/1.5 var(--face); letter-spacing: .3em; text-transform: uppercase; text-wrap: balance; }
-.leaf.tp { justify-content: space-between; padding: 14% 0 5%; }
-.lf-title { font-size: 2.15em; max-width: 9em; margin: 0 auto; font-variation-settings: "opsz" 11; }
+.leaf.tp { justify-content: space-between; padding: 14% 0 5%; container-type: inline-size; }
+/* the longest word (--tw, its letters) fits in 85% of the page's measure; a short title keeps 2.15em */
+.lf-title { font-size: min(2.15em, calc(85cqi / (var(--tw, 6) * .74))); max-width: 9em; margin: 0 auto; font-variation-settings: "opsz" 11; }
 .lf-sub { font: italic 400 1.05em/1.35 var(--face); margin: 1.1em 0 0; text-wrap: balance; }
 .lf-by { font: 500 .74em/1.5 var(--face); letter-spacing: .2em; text-transform: uppercase; margin: 3.2em 0 0; }
 .lf-by small { display: block; font: italic 400 1.15em/1.5 var(--face); letter-spacing: 0; text-transform: none; color: var(--mute); margin-bottom: .5em; }
@@ -571,7 +572,7 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 .lf-row:active { color: var(--accent); }
 .pg-lead { font: 600 1em/1.45 var(--face); margin: 1.15em 0 0; text-wrap: pretty; }
 .pg-text p { margin: 0; text-indent: 1.3em; hyphens: auto; -webkit-hyphens: auto; text-align: left; }
-.pg-text p.first, .pg-text .hr + p, .pg-text .h + p, .pg-text .ill + p, .pg-text .v + p, .pg-text .q + p, .pg-text .n + p { text-indent: 0; }
+.pg-text p.first, .pg-text p.first-n, .pg-text .hr + p, .pg-text .h + p, .pg-text .ill + p, .pg-text .v + p, .pg-text .q + p, .pg-text .n + p { text-indent: 0; }
 .pg-text p.first::first-letter { float: left; font-family: var(--display); font-size: 3.55em; line-height: .86; padding: .04em .09em 0 0; color: var(--accent); font-variation-settings: "opsz" 20; }
 .pg-text .v { margin: 1em 0 1em 1.4em; font-style: italic; line-height: 1.5; }
 .pg-text .q { margin: 1.2em 0; text-align: center; font: 600 .74em/1.6 var(--ui); letter-spacing: .14em; text-transform: uppercase; }

@@ -263,7 +263,18 @@ function loadStore(fresh = false, key = KEY): Store {
 
 // ---------- the frame (vvs), measured as components/vvv/inset.ts does ----------
 
-function frameInsets(root: HTMLElement, gutter = 6) {
+// A keyboard is not a bar (Marcos, 14 Dec, typing in Hobbitaciones: "There's this bug when I open the keyboard with
+// vvv"): the visual viewport shrinks for it, the frame shrank with it, and the phone slid the page as well, so the
+// frame was cut twice, down to a strip of paper with the page laid again inside it. While words are being typed, or
+// whenever the visual viewport is short by more than a bar could be, the frame stays whole and the keyboard goes over
+// its foot; the phone slides the page to the caret, and the frame's top is drawn again below the cut (watchVvvCut).
+const BAR_MAX = 150;
+const typing = () => {
+  const a = document.activeElement;
+  return a instanceof HTMLElement && (a.isContentEditable || a.tagName === "INPUT" || a.tagName === "TEXTAREA" || a.tagName === "SELECT");
+};
+
+function frameInsets(root: HTMLElement, gutter = 6, onSat?: (sat: number) => void) {
   const probe = h("div");
   probe.style.cssText = "position:fixed;left:0;top:0;width:0;visibility:hidden;pointer-events:none;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)";
   const vh = ["100lvh", "100svh", "100dvh"].map((v) => {
@@ -279,16 +290,30 @@ function frameInsets(root: HTMLElement, gutter = 6) {
     const sab = parseFloat(cs.paddingBottom) || 0;
     const L = vh[0].getBoundingClientRect().height;
     const seen = window.visualViewport?.height ?? window.innerHeight;
-    const bar = Math.max(0, L - vh[1].getBoundingClientRect().height, L - vh[2].getBoundingClientRect().height, L - seen);
+    const short = L - seen;
+    const bar = Math.max(0, L - vh[1].getBoundingClientRect().height, L - vh[2].getBoundingClientRect().height, short <= BAR_MAX && !typing() ? short : 0);
     root.style.setProperty("--ft", `${Math.round(sat + gutter)}px`);
     root.style.setProperty("--fb", `${Math.round(Math.max(bar, sab) + gutter)}px`);
+    onSat?.(sat);
   };
   measure();
+  // the keyboard going down sends its last resize before the focus has gone: measure again once it has settled
+  let later = 0;
+  const onFocus = () => {
+    clearTimeout(later);
+    measure();
+    later = window.setTimeout(measure, 450);
+  };
   window.addEventListener("resize", measure);
   window.visualViewport?.addEventListener("resize", measure);
+  document.addEventListener("focusin", onFocus);
+  document.addEventListener("focusout", onFocus);
   return () => {
+    clearTimeout(later);
     window.removeEventListener("resize", measure);
     window.visualViewport?.removeEventListener("resize", measure);
+    document.removeEventListener("focusin", onFocus);
+    document.removeEventListener("focusout", onFocus);
     [probe, ...vh].forEach((e) => e.remove());
   };
 }
@@ -542,7 +567,9 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   root.style.setProperty("--lh", `${LEADS[S.lead]}`);
   host.appendChild(root);
   const cleanups: (() => void)[] = [];
-  cleanups.push(frameInsets(root));
+  // the status bar's height: a frame slid up by a keyboard is drawn again below it, as a vvs frame starts below it
+  let satNow = 0;
+  cleanups.push(frameInsets(root, 6, (sat) => (satNow = sat)));
   document.documentElement.lang = UI;
 
   const frame = h("div", "hb-frame");
@@ -556,7 +583,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     watchVvvCut(frame, (cut) => {
       cutNow = cut;
       if (cut > 0) cutSeen = true;
-      frame.style.setProperty("--cut", cut > 0 ? `${cut + GUTTER}px` : "0px");
+      frame.style.setProperty("--cut", cut > 0 ? `${cut + satNow + GUTTER}px` : "0px");
       if (data.edit) placeKeys();
     }),
   );
@@ -2171,7 +2198,11 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     }
     if (b.k === "hr") return h("div", "hr", "<i></i><i></i><i></i>");
     const tag = b.k === "p" ? "p" : "div";
-    const el = h(tag as "div", b.k === "p" ? (first ? "first" : "") : b.k, b.html ?? "");
+    // a drop cap never splits a number: a diary's day ("24 de Rethe") read as a big 2 and a small 4 (Marcos, 14 Dec:
+    // "the 2 next to the 4 should have the same size"). A first paragraph that opens on a figure keeps its line flush
+    // and its figures in one size.
+    const num = first && b.k === "p" && /^\d/.test((b.html ?? "").replace(/<[^>]*>/g, "").trimStart());
+    const el = h(tag as "div", b.k === "p" ? (num ? "first-n" : first ? "first" : "") : b.k, b.html ?? "");
     el.dataset.i = `${b.i}`;
     return el;
   }
@@ -2390,9 +2421,12 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     // the frontispiece: a page to itself, facing the title page, the drawing in the colour its file is in
     const fr = b.cover.frontis;
     if (fr) leaf("fr", `<img class="lf-fr" alt="" src="${addr(fr.src)}" data-src="${addr(fr.src)}" width="${fr.w}" height="${fr.h}" style="--fr-w:${fr.w};--fr-h:${fr.h}">`);
+    // a title is set no wider than the page's measure: its longest word sets how small it goes (Marcos, 14 Dec, on
+    // Hobbitaciones running from edge to edge: "can we make the title smaller on the first page")
+    const longest = Math.max(...b.title.replace(/<[^>]*>/g, "").split(/[\s-]+/).map((w) => w.length));
     leaf(
       "tp",
-      `<div><h1 class="pg-title lf-title">${b.title}</h1><p class="lf-sub">${b.subtitle}</p><p class="lf-by"><small>${tb().by}</small>${b.author}</p></div>
+      `<div><h1 class="pg-title lf-title" style="--tw:${longest}">${b.title}</h1><p class="lf-sub">${b.subtitle}</p><p class="lf-by"><small>${tb().by}</small>${b.author}</p></div>
        <div class="lf-imp"><b>${b.publisher}</b><span>${[b.place, b.year].filter(Boolean).join(" · ")}</span></div>`,
     );
     const who = [b.publisher, b.place].filter(Boolean).join(", ");
@@ -5300,7 +5334,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   let keysY = 8;
   function placeKeys() {
     let y = 8;
-    if (cutNow > 0) y = 8 + cutNow + GUTTER;
+    if (cutNow > 0) y = 8 + cutNow + satNow + GUTTER;
     else if (slid && !cutSeen && isEd(document.activeElement)) {
       const fr = frame.getBoundingClientRect();
       const sl = window.getSelection();
