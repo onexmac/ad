@@ -58,6 +58,12 @@
           "name": "s2 Engine",
           "description": "El motor s2 de Updatr como plano técnico: la ruta de una noticia, sus librerías, las trece compuertas y el libro de gastos",
           "code": "app/(s2engine)/kit/s2engine"
+        },
+        {
+          "slug": "costanera",
+          "name": "Costanera",
+          "description": "Una carrera en vertical por la costa del Pacífico: autopistas y carretera de dos vías, con tráfico, en 3D bajo píxeles de arcade",
+          "code": "app/(costanera)/kit/costanera"
         }
       ]
     },

@@ -1,0 +1,36 @@
+/* Costanera: a race on a coastal freeway, in a vvs. Beyond the frame black; inside it the game fills the frame, the
+   pixel HUD over it, the wheel and the pedals at its foot. Every colour a token. */
+:root{
+  --ink:#05070c; --plate:rgba(8,11,18,.62); --plate-on:rgba(8,11,18,.8); --hair:rgba(255,255,255,.16);
+  --gas:#7cdc2c; --brake:#ff3a24; --mark:#ffd23a; --frame:#0b1020;
+  --spr-soft:linear(0, 0.031, 0.112, 0.226, 0.357, 0.493, 0.626, 0.747, 0.853, 0.942, 1.011, 1.063, 1.097, 1.118, 1.126, 1.124, 1.116, 1.103, 1.087, 1.07, 1.053, 1.037, 1.023, 1.011, 1.001, 0.994, 0.989, 0.986, 0.984, 0.984, 0.985, 0.986, 1);
+}
+@supports not (transition-timing-function:linear(0, 1)){ :root{ --spr-soft:cubic-bezier(.34,1.3,.64,1); } }
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#000;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+.cs-frame{background:var(--frame);scrollbar-width:none}
+.cs-frame::-webkit-scrollbar{display:none}
+.cs{position:relative;height:100%;width:100%;overflow:hidden;touch-action:none;border-radius:inherit}
+.cs-gl,.cs-hud{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:inherit}
+.cs-hud{pointer-events:none}
+.cs-px{image-rendering:pixelated;image-rendering:crisp-edges}
+
+/* the look key: ARCADE, PS2 or HD, small, top centre */
+.cs-look{position:absolute;top:8px;left:50%;transform:translateX(-50%);height:22px;padding:0 9px;border-radius:7px;
+  background:var(--plate);border:1px solid var(--hair);color:#fff;font:700 10px/20px ui-monospace,Menlo,monospace;letter-spacing:.12em;
+  transition:transform .35s var(--spr-soft)}
+.cs-look:active{transform:translateX(-50%) scale(.92)}
+
+/* the hands and feet, at the frame's foot */
+.cs-ctl{position:absolute;left:12px;right:12px;bottom:12px;height:156px;display:flex;align-items:flex-end;justify-content:space-between;pointer-events:none}
+.cs-wheel{pointer-events:auto;width:148px;height:148px;border-radius:50%;touch-action:none;position:relative}
+.cs-wheel canvas{width:100%;height:100%;display:block}
+.cs-pedals{display:flex;align-items:flex-end;gap:10px;pointer-events:auto}
+.cs-pedal{position:relative;background:var(--plate);border:1px solid var(--hair);touch-action:none;overflow:hidden;
+  transition:transform .3s var(--spr-soft),background .15s}
+.cs-pedal canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cs-pedal.on{background:var(--plate-on);transform:scale(.97)}
+.cs-brake{width:82px;height:108px}
+.cs-gas{width:66px;height:156px}

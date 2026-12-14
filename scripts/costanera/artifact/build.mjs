@@ -1,0 +1,39 @@
+// Costanera as one self-contained page for a Claude artifact: the app's own stylesheet and script (three.js bundled in).
+//   npm i --no-save esbuild@0.24.2      (once per session)
+//   node scripts/costanera/artifact/build.mjs <outDir>
+// Then publish <outDir>/costanera.html.
+import fs from "node:fs";
+import path from "node:path";
+import * as esbuild from "esbuild";
+
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../../..");
+const OUT = path.resolve(process.argv[2] ?? "costanera-artifact");
+const APP = path.join(ROOT, "app/(costanera)/kit/costanera");
+fs.mkdirSync(OUT, { recursive: true });
+
+const css = fs.readFileSync(path.join(APP, "globals.css"), "utf8");
+const js = (
+  await esbuild.build({
+    stdin: { contents: `import { mountCostanera } from "./lib/costanera/app.js"; mountCostanera(document.getElementById("costanera"));`, resolveDir: ROOT },
+    bundle: true,
+    minify: true,
+    format: "iife",
+    write: false,
+    target: "es2020",
+    charset: "utf8",
+  })
+).outputFiles[0].text;
+
+const html = `<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Costanera</title>
+<meta name="claude:search" content="Costanera: un juego de carreras en vertical por una autopista costera del Pacífico, 3D escondido bajo píxeles de arcade de 16 bits. Seis autos corren ocho kilómetros entre tráfico pesado, con tramos de autopista de varios carriles y carretera de dos vías. Volante abajo a la izquierda (tocar para dar un golpe de timón, deslizar para girar), freno y acelerador abajo a la derecha (tocar es a fondo, deslizar dosifica). Tecla ARCADE, PS2 o HD arriba.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>${css}</style></head>
+<body><div id="costanera"></div>
+<script>${js.replace(/<\/script/g, "<\\/script")}</script>
+</body></html>
+`;
+fs.writeFileSync(path.join(OUT, "costanera.html"), html);
+console.log(path.join(OUT, "costanera.html"), (html.length / 1024).toFixed(0) + " KB");
