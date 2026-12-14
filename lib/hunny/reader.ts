@@ -11,7 +11,7 @@
 //   ribbon:  a bookmark hangs from the top of the page while its paragraph is on screen: cloth, dropped and drawn back.
 //   select:  native selection, then Highlight / Quote / Copy. A quote becomes a picture to share.
 
-import { FRONT, type Block, type Book, type Lang, type Unit } from "./book";
+import { FRONT, inline, type Block, type Book, type Lang, type Unit } from "./book";
 import { drawings, join, partial, type Head, type Rest, type ShelfBook } from "./parts";
 import type { Pop } from "./popular";
 import { Clock, rubber, Spring, SPRINGS, Tracker } from "./spring";
@@ -40,7 +40,15 @@ import { GRAIN, grainTile } from "./grain";
 // a book's inside comes in (`inside`)
 // `fresh`: eva01 keeps nothing on the device, and every visit opens as a new reader's would (Marcos, 8 Dec: "eva01
 // should not have cache memory, always open as default view")
-export type HunnyData = { shelf: ShelfBook[]; base: string; fonts?: string; keep?: boolean; version?: string; changelog?: string; logUrl?: string; paceUrl?: string; bench?: boolean; start?: string; replay?: boolean; slow?: boolean; fresh?: boolean; /** a lab shows the gold reload key from the start, to be seen */ newer?: boolean; /** and the start's veil, as a returning reader sees it */ veil?: boolean; place?: Record<string, { u: string; i: number }>; packs?: Record<string, [string, number, number]> };
+export type HunnyData = { shelf: ShelfBook[]; base: string; fonts?: string; keep?: boolean; version?: string; changelog?: string; logUrl?: string; paceUrl?: string; bench?: boolean; start?: string; replay?: boolean; slow?: boolean; fresh?: boolean; /** a lab shows the gold reload key from the start, to be seen */ newer?: boolean; /** and the start's veil, as a returning reader sees it */ veil?: boolean; place?: Record<string, { u: string; i: number }>; packs?: Record<string, [string, number, number]>;
+  /** A reader whose words can be changed (a book of one's own, in a page of its own): where its place is kept, when it is
+   *  not Hunny's (`key`); the words changed so far, as the books are written (markdown), by "id:lang:unit:block",
+   *  each with the words it replaced, so a change lands only on the block it was made on (`edits`); where a change goes (`edit`, and with it the Edit key on a selection); and where the store goes
+   *  each time it is kept (`onStore`, so a place can follow the reader to another device). */
+  /** its name over the shelf (`name`, Hunny's when not said) */
+  name?: string; key?: string; edits?: Record<string, { md: string; was: string }>; edit?: (e: Edit) => void; onStore?: (json: string) => void };
+/** A change to a block's words: its book, language, unit and block, its words now and before, as markdown. */
+export type Edit = { book: string; lang: Lang; u: string; i: number; k: string; md: string; was: string };
 
 type FaceId = "news" | "garamond" | "literata" | "inter";
 type ThemeId = "paper" | "hunny" | "wood" | "night";
@@ -107,6 +115,7 @@ const T = {
     noneMine: "The books you open come to lie here.", noneLib: "Every book is on your shelves.", noneOwn: "Nothing on this shelf.",
     coming: "This book is on its way", noBook: "This book could not be fetched. Try again in a moment.",
     noRest: "The rest of this book did not arrive. Tap here to ask for it again.",
+    edit: "Edit", editT: "Edit", cancel: "Cancel", saved: "Saved",
   },
   es: {
     contents: "Índice", settings: "Ajustes", share: "Compartir una cita",
@@ -128,6 +137,7 @@ const T = {
     noneMine: "Los libros que abrís vienen a quedar acá.", noneLib: "Todos los libros están en tus estantes.", noneOwn: "Nada en este estante.",
     coming: "Este libro está en camino", noBook: "No se pudo traer este libro. Probá de nuevo en un momento.",
     noRest: "El resto del libro no llegó. Tocá acá para pedirlo de nuevo.",
+    edit: "Editar", editT: "Editar", cancel: "Cancelar", saved: "Guardado",
   },
 };
 
@@ -144,6 +154,8 @@ const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const uid = () => Math.random().toString(36).slice(2, 10);
 
 const ICON = {
+  // a pencil: the Edit key, on a reader whose words can be changed
+  ed: `<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M10.6 2.6l2.8 2.8L6 12.8l-3.4.6.6-3.4z"/><path d="M9.2 4l2.8 2.8"/></svg>`,
   toc: `<svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M3.5 6.5h15M9.5 11h9M3.5 15.5h15"/></svg>`,
   aa: `<svg width="24" height="22" viewBox="0 0 24 22" fill="currentColor" style="font-variation-settings:'opsz' 6"><text x="0" y="17" font-family="Bodoni Moda, Georgia, serif" font-weight="600" font-size="13">A</text><text x="9" y="17" font-family="Bodoni Moda, Georgia, serif" font-weight="600" font-size="19">A</text></svg>`,
   mark: `<svg width="18" height="22" viewBox="0 0 18 22" fill="none"><path d="M3.75 2.75h10.5v16.5L9 15.2l-5.25 4.05z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter"/><path class="bm-fill" d="M3.75 2.75h10.5v16.5L9 15.2l-5.25 4.05z" stroke-width="1.5"/></svg>`,
@@ -199,11 +211,11 @@ function deviceLang(): Lang {
   return "en";
 }
 
-function loadStore(fresh = false): Store {
+function loadStore(fresh = false, key = KEY): Store {
   const def: Store = { v: 3, s: { size: 19, face: "news", lead: 1, theme: "paper", mode: "pages", pop: true }, pos: {}, marks: [], highs: [] };
   if (fresh) return def;
   try {
-    const raw = localStorage.getItem(KEY);
+    const raw = localStorage.getItem(key);
     if (!raw) return def;
     const st = JSON.parse(raw) as Store;
     const s = { ...def.s, ...st.s };
@@ -369,11 +381,11 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   // a reader who has been here before starts behind the veil (below): Sanders in gold on the felt
   let cached = !!data.veil;
   try {
-    cached ||= !data.fresh && !!localStorage.getItem(KEY);
+    cached ||= !data.fresh && !!localStorage.getItem(data.key ?? KEY);
   } catch {
     // a private window
   }
-  const store = loadStore(!!data.fresh);
+  const store = loadStore(!!data.fresh, data.key ?? KEY);
   if (data.packs) usePacks(data.packs); // an artifact's drawings come packed (pictures.ts, "packed")
   // a lab's own start (eva01, eva02): a book with no place yet, or one still at its front, lies open where the thing
   // being checked shows, so its first opening passes its pages (Marcos, 5 Dec: "You didn't do the multiple page flip
@@ -387,9 +399,11 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     clearTimeout(saveT);
     saveT = window.setTimeout(() => {
       if (data.fresh) return;
+      const json = JSON.stringify(store);
       try {
-        localStorage.setItem(KEY, JSON.stringify(store));
+        localStorage.setItem(data.key ?? KEY, json);
       } catch {}
+      data.onStore?.(json);
     }, 250);
   };
   const S = store.s;
@@ -420,6 +434,28 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   const heads = new Map<string, Promise<Book | null>>(); // on their way
   const rests = new Map<string, Promise<boolean>>();
   const part = <P>(at: string): Promise<P> => text(at, !data.keep).then((json) => JSON.parse(json) as P);
+  // a block's words as the books are written (markdown) and back: verse keeps its lines, a heading its own words
+  const toHtml = (md: string, k: string) => (k === "v" ? md.split("\n").map(inline).join("<br>") : inline(md));
+  const toMd = (html: string) =>
+    html
+      .replace(/<br>/g, "\n")
+      .replace(/<\/?strong>/g, "**")
+      .replace(/<\/?em>/g, "*")
+      .replace(/<\/?s>/g, "~~")
+      .replace(/<[^>]+>/g, "")
+      .replace(/&lt;/g, "<")
+      .replace(/&gt;/g, ">")
+      .replace(/&amp;/g, "&");
+  /** The words changed in a reader whose words can be changed (`data.edits`) go into a unit's blocks as they arrive. */
+  function changed(id: string, lang: Lang, u: string, blocks: Block[]) {
+    if (!data.edits) return;
+    const same = (a: string, b: string) => a.replace(/\s+/g, " ").trim() === b.replace(/\s+/g, " ").trim();
+    for (const b of blocks) {
+      const e = b.i === undefined ? undefined : data.edits[`${id}:${lang}:${u}:${b.i}`];
+      // a change is kept with the words it replaced: if the book has moved on under it, it stays out
+      if (e && same(toMd(b.html ?? ""), e.was)) b.html = toHtml(e.md, b.k);
+    }
+  }
   /** The language a book is read in now: the one set, or, when the book has no edition in it, the one it has. */
   const langOf = (id: string): Lang | undefined => (partsOf(id, S.lang) ? S.lang : (["en", "es"] as Lang[]).find((l) => partsOf(id, l)));
   /** A book as it is read now, once it is in hand: its edition in the language set, or, when it has none, in the
@@ -438,6 +474,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
           heads.delete(key);
           if (!Array.isArray(hd?.book?.units)) return null; // not a head: as good as not had
           Object.assign(stamps, hd.stamps);
+          for (const u of hd.book.units) if (!u.late) changed(hd.book.id, hd.book.lang, u.id, u.blocks);
           pops.set(key, hd.pop ?? []);
           have.set(key, hd.book);
           headIn(hd.book);
@@ -463,6 +500,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
         (r) => {
           rests.delete(key);
           if (r?.units) {
+            for (const [u, blocks] of Object.entries(r.units)) changed(b.id, b.lang, u, blocks);
             join(b, r);
             pops.set(key, [...(pops.get(key) ?? []), ...(r.pop ?? [])]);
           }
@@ -1336,7 +1374,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     const top = h("div", "lib-top");
     const keys = h("div", "lib-keys");
     keys.append(...(newer ? [reloadKey()] : []), viewKey());
-    top.append(h("span", "lib-mark", "Hunny"), keys);
+    top.append(h("span", "lib-mark", data.name ?? "Hunny"), keys);
     inner.appendChild(top);
     // the book being read, alone and larger, over the rest (`bed`)
     const b0 = bed();
@@ -4917,6 +4955,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
           { html: ICON.hi, label: t().highlight, on: () => addHigh(s) },
           { html: ICON.qt, label: t().quote, on: () => (window.getSelection()?.removeAllRanges(), openQuote(s.text, unit!)) },
           { html: ICON.cp, label: t().copy, on: () => copy(s.text) },
+          ...(data.edit ? [{ html: ICON.ed, label: t().edit, on: () => openEdit(s.a.i) }] : []),
         ],
         s.rect,
       );
@@ -5183,6 +5222,60 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       return el;
     };
     openPane("quote", build);
+  }
+
+  // ---------- a block's words, changed (a reader whose words can be changed: data.edit) ----------
+  // The block the selection starts in opens as a page of its own over the book, its words as they are written, the
+  // keyboard up. Kept, they go into the book in hand and onto its page at once, the place held, and out to `data.edit`.
+  function openEdit(i: number) {
+    const b = book;
+    const u = unit;
+    const blk = u?.blocks.find((x) => x.i === i);
+    if (!b || !u || !blk || blk.k === "img" || blk.k === "hr" || !data.edit) return;
+    window.getSelection()?.removeAllRanges();
+    hideSel();
+    const was = toMd(blk.html ?? "");
+    const ov = h("div", "ed-ov");
+    ov.innerHTML = `<div class="ed-bar"><button type="button" class="ed-x"></button><span class="ed-t"></span><button type="button" class="ed-ok"></button></div><textarea class="ed-ta" spellcheck="true"></textarea>`;
+    ov.querySelector(".ed-x")!.textContent = t().cancel;
+    ov.querySelector(".ed-t")!.textContent = [u.kicker, u.title].filter(Boolean).join(" · ") || t().editT;
+    ov.querySelector(".ed-ok")!.textContent = t().save;
+    const ta = ov.querySelector("textarea")!;
+    ta.value = was;
+    ta.lang = b.lang;
+    frame.appendChild(ov);
+    requestAnimationFrame(() => ov.classList.add("on"));
+    ta.focus({ preventScroll: true });
+    ta.setSelectionRange(0, 0);
+    haptic.select();
+    const close = () => {
+      ov.classList.remove("on");
+      ta.blur();
+      setTimeout(() => ov.remove(), 320);
+    };
+    const keep = () => {
+      const md = ta.value.replace(/\r/g, "").replace(/\n{2,}/g, "\n").trim();
+      if (!md || md === was) return close();
+      const at = capture();
+      blk.html = toHtml(md, blk.k);
+      page.querySelectorAll<HTMLElement>(`.pg-text [data-i="${i}"]`).forEach((el) => (el.innerHTML = blk.html!));
+      if (data.edits) {
+        const k = `${b.id}:${b.lang}:${u.id}:${i}`;
+        data.edits[k] = { md, was: data.edits[k]?.was ?? was };
+      }
+      relayout(at);
+      data.edit!({ book: b.id, lang: b.lang, u: u.id, i, k: blk.k, md, was });
+      say(t().saved);
+      haptic.select();
+      close();
+    };
+    (ov.querySelector(".ed-x") as HTMLElement).onclick = close;
+    (ov.querySelector(".ed-ok") as HTMLElement).onclick = keep;
+    ov.addEventListener("keydown", (e) => {
+      e.stopPropagation();
+      if (e.key === "Escape") close();
+      else if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) keep();
+    });
   }
 
   // ---------- pictures: the drawing itself flies up to fill the page, and home again ----------

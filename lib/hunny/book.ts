@@ -118,11 +118,12 @@ function curl(s: string): string {
     .replace(/'/g, "’");
 }
 
-/** One line of the book's markdown to HTML: bold, italics, curly quotes. */
+/** One line of the book's markdown to HTML: bold, italics, words struck through (`~~`, a diary's list), curly quotes. */
 export function inline(s: string): string {
   return curl(esc(s.trim()))
     .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
-    .replace(/\*([^*]+)\*/g, "<em>$1</em>");
+    .replace(/\*([^*]+)\*/g, "<em>$1</em>")
+    .replace(/~~([^~]+)~~/g, "<s>$1</s>");
 }
 
 const plain = (html: string) => html.replace(/<[^>]+>/g, "");

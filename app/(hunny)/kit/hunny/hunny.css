@@ -826,6 +826,16 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 .btn { flex: 1; height: 44px; border-radius: 22px; border: 0; font: 600 14px/44px var(--ui); cursor: pointer; background: color-mix(in srgb, var(--ink) 7%, transparent); color: var(--ink); transition: transform .4s cubic-bezier(.3, 1.1, .5, 1); }
 .btn:active { transform: scale(.96); transition-duration: .1s; }
 .btn.pri { background: var(--ink); color: var(--bg); }
+/* a block's words, changed (reader.ts, openEdit): a page of its own over the book, the keyboard up; it rises in
+   and sinks out on the frame's own ground, so nothing inside it has a corner to keep */
+.ed-ov { position: absolute; inset: 0; z-index: 80; display: flex; flex-direction: column; background: var(--bg); color: var(--ink); opacity: 0; transform: translateY(18px); transition: opacity .28s ease, transform .42s cubic-bezier(.3, 1.2, .5, 1); }
+.ed-ov.on { opacity: 1; transform: none; }
+.ed-bar { flex: none; display: flex; align-items: center; gap: 8px; height: 56px; padding: 0 8px; border-bottom: 1px solid var(--line); }
+.ed-bar button { flex: none; min-width: 44px; height: 44px; padding: 0 12px; border: 0; background: none; font: 500 16px/44px var(--ui); color: var(--mute); cursor: pointer; }
+.ed-bar .ed-ok { font-weight: 600; color: var(--accent); }
+.ed-t { flex: 1; min-width: 0; text-align: center; font: 600 13px/1.2 var(--ui); color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ed-ta { flex: 1; min-height: 0; width: 100%; box-sizing: border-box; padding: 18px 22px 40vh; border: 0; outline: none; resize: none; background: none; color: var(--ink); caret-color: var(--accent); font: 400 19px/1.6 var(--face); -webkit-user-select: text; user-select: text; }
+@media (prefers-reduced-motion: reduce) { .ed-ov { transition: opacity .2s ease; transform: none; } }
 .qt-hint { margin: 10px 0 0; text-align: center; font: italic 400 13px/1.4 var(--face); color: var(--mute); min-height: 1.4em; }
 
 /* what to do with the words in hand: a small bar of keys under them, no words on it. 14 px corners, 4 px in, keys 10. */
