@@ -528,6 +528,9 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 .hb-scroll { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y; scrollbar-width: none; }
 /* a page laid out of sight to be painted onto a sheet a book passes as it opens (sheets.ts): unseen, but there (the
    painter skips what is hidden) */
+/* under a keyboard the words make room as tall as it is, so the last of them can be scrolled up above it (--kb,
+   holdVvv); in Pages a page stays a page */
+.hb:not([data-mode="pages"]) .hb-scroll::after { content: ""; display: block; height: var(--kb, 0px); }
 .hb-scroll.hb-ghost { overflow: hidden; opacity: 0; pointer-events: none; z-index: -1; }
 .hb-page { position: relative; box-sizing: border-box; max-width: calc(34em + 84px); margin: 0 auto; padding: 84px 42px 150px; font-family: var(--face); font-size: var(--fs); line-height: var(--lh); color: var(--ink); will-change: transform, opacity; }
 .hb-page.swap { transition: opacity .16s ease, filter .16s ease; opacity: .12; filter: blur(1.5px); }

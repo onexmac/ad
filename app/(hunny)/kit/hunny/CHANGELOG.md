@@ -19,6 +19,8 @@ The second and third numbers are single digits and roll over like an odometer (1
 
 ## Bugs Marcos reported
 
+- **3.3.1** Every push of Hunny brings Marcos's Hobbitaciones edits back into the book first (`build.mjs --ad` runs `sync.mjs` itself), and a change is found by the words it replaced, never only by its place. Before shipping, check that each record in the portal shows on its paragraph.
+- **3.3.0** A keyboard never moves, shrinks or cuts a vvv frame: the phone's slide is put back (`holdVvv`), the keyboard goes over the frame's foot, and the words scroll above it. Never answer the slide with a clip: the one Hunny tried came out black to the middle of the screen.
 - **3.2.8** A key over words being typed is pressed by where the finger lands, never by the phone's tap: with the keyboard up the tap came out in the words under Save, and nothing was kept. Tap Save and Revert with the keyboard up, near the top of the page and with the page slid, before shipping.
 - **3.2.2** A book meant to read as leather is bound in leather: on a dark cloth the weave barely shows, and Hobbitaciones looked flat after the calf it loads in.
 - **3.2.4** A keyboard is not a bar: never shrink a vvv frame for it, or the phone's own slide cuts it a second time and the pages are laid again for a strip. The frame stays whole and the keyboard covers its foot. Type in a page on the phone, near its top and near its foot, before shipping.
@@ -56,6 +58,37 @@ The second and third numbers are single digits and roll over like an odometer (1
 Open: from Marcos's notes on Bees of 5 Dec, still to be drawn: Mica smaller on the first-age map, and the bridge scene (not in the book yet) with Lena watching from the water. Whether the first-age map's lake should be made smaller too, as the later one was, waits for Marcos, and so does whether 1.9.5's bees should be bigger. Twelve waits for Marcos's pick of the band of bears. The sixteen books of 2.4.0 went out with the choices their sessions had made, and Marcos's answers are still to come: in batch 1, the voice of the two samples, whether Panchita's later tales stay (all seven, four, or none), and Peter and Wendy's 1911 wording (as printed, with a note, or softened); in batch 2, The War of the Buttons' slurs (softened or exact), Becky's accent in A Little Princess, "Tuanis", Anne's miles or km, and Mis montañas' 1914 or modern spelling. Five of batch 1's books are in English only so far, and two in Spanish only. On the maps the jagulars' place is named, not drawn. Not tried on an iPhone yet: the shelf of eighteen books, the three shelf fixes of the last push (1.9.3's canvas put back after an arrival, 1.9.7's covers coming back from a book, 1.9.8's turned book held up), the sections and moving books between them, the page turn, the chapter card, the sideways slide, the box that pushes the words aside, the cloth ribbon, its hollow pull and its lean with the phone, the shelf's footer, where the selection's card sits against the phone's own menu, and the copy on a kept row's long press. Also not tried on an iPhone: the bedside and its library books fetched on tap, the list view, the fade-in at a hard start, the felt, the overlapped arrival, and the salmon cloth with its brick foil.
 
 The Book of Hunny's text is copied here from `onexmac/magi` (`books_of_hunny/hunny.md` and `miel.md`), with Marcos's yes (3 Dec). `magi` stays the source: when the book changes there, copy it again, leaving out the author's working note.
+
+## 3.3.2 · 2026-12-14 10:12
+
+**Claude:** Hobbitaciones now reads as one long scroll of paper. You no longer have to decide between scrolling and turning the page while you write in it.
+
+Asked by Marcos, 14 Dec: "let's have the endless scroll default for hobbitaciones, that'll fix the do we scroll or change page problem".
+
+- A book whose words can be changed (Hobbitaciones alone) has a way of reading of its own: Scroll, until another is picked in it. Picking one in it keeps it for that book; every other book keeps the way picked for all of them, Pages unless changed. The way changes as the book opens, before its words are laid, and goes back as it closes; the opening made ahead on the shelf is made in the book's own way.
+- Checked against a local portal on a phone emulator: Hobbitaciones opens in Scroll, The Book of Hunny after it in Pages, Save and Revert as before. ([#524](https://github.com/onexmac/ad/pull/524))
+
+## 3.3.1 · 2026-12-14 10:12
+
+**Claude:** Your edits come home before every update now. The book is rebuilt from them first, so an update can't write over them.
+
+Reported by Marcos, 14 Dec: "when you push changes to hunny is overwriting the edits I've made of hobbitaciones. Every new update should check back edits on the book and bring it".
+
+- Cause: a change is kept in the portal with its paragraph's number and the words it replaced, and the reader laid it only on that number. A push that added words to the book (3.2.7's birthdays) moved paragraphs down, so a change could land on nothing, and the change itself stayed out of the diary's files until someone ran the sync.
+- Now the four changes in the portal (1 Lithe, 2 and 3 Afterlithe, and the list before 10 Afterlithe) are in the diary's own files and in this book. The book's build runs the sync itself first, and won't copy without it. A change whose paragraph moved is found by the words it replaced, and kept under its new number.
+- Don't: ship Hunny without bringing the edits back first, or find a change by its place alone.
+- ([#524](https://github.com/onexmac/ad/pull/524))
+
+## 3.3.0 · 2026-12-14 10:12
+
+**Claude:** The keyboard sits on the paper now instead of cutting it. The frame stays where it is and the keys come up over its foot.
+
+Reported by Marcos, 14 Dec, with screenshots of the bar alone on black and the page cut halfway down: "Bringing the keyboard up still does the weird vignette to the vvv"; "Also keyboard doesn't allow me to scroll, so I cannot see what's behind it"; "the keyboard shrinking the vignette should be something that cannot happen on vvv".
+
+- Cause: the phone slides the page up to show the line being typed. 3.2.4 answered the slide by cutting the frame's top down below the status bar, and on the iPhone the cut came out far too deep, black to the middle of the screen. In Pages, nothing could be scrolled to see the words under the keyboard.
+- Now the slide is put back as it happens (`holdVvv`, in components/vvv, for every vvv): the frame doesn't move, shrink or get cut, and the keyboard goes over its foot. The words make room under their last line as tall as the keyboard, and the line being typed is kept above it, with room to spare. Revert and Save stay at the frame's top right. Every vvv app gets the same; Puncheo's search bar, which rode the shrinking frame, now rises over the keyboard by itself.
+- Don't: shrink or clip a vvv frame for a keyboard.
+- Not tried on an iPhone yet: a phone emulator can't raise a keyboard. ([#524](https://github.com/onexmac/ad/pull/524))
 
 ## 3.2.8 · 2026-12-14 09:08
 
