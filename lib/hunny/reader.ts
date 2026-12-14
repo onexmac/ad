@@ -5236,19 +5236,111 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   // Marcos, 14 Dec: "Don't make me tap edit. Have the page editable by default. Only if I change something then add
   // the revert button and a save button on the upper right." Every block of words on the page can be typed in as it
   // stands, each on its own (a paragraph stays one paragraph: Enter is a new line only in verse). The first change
-  // brings two keys in at the frame's top right: Revert puts back every block changed since, Save keeps them, into
-  // the book in hand and out to `data.edit`, the place held. Words changed on a page that goes (another chapter, the
-  // shelf) are kept, so nothing typed is lost.
+  // brings two keys in at the frame's top right. Revert goes back a word at a time; held, it puts back everything
+  // since the last save (Marcos, 14 Dec: "Revert does it by words not all at once. Unless it get long press and hold
+  // then it reverts all to the previous save"). Save keeps the changes, into the book in hand and out to
+  // `data.edit`, the place held. Words changed on a page that goes (another chapter, the shelf) are kept, so nothing
+  // typed is lost. A phone's keyboard can slide the top of the page out of sight (Marcos: "Where are the revert and
+  // save buttons?"): while it does, the keys stand just above the line being typed (`placeKeys`).
   const edKeysEl = h("div", "ed-keys");
-  edKeysEl.innerHTML = `<button type="button" class="ed-no"></button><button type="button" class="ed-ok"></button>`;
+  edKeysEl.innerHTML = `<button type="button" class="ed-no"><span></span></button><button type="button" class="ed-ok"></button>`;
   const edNo = edKeysEl.querySelector<HTMLElement>(".ed-no")!;
   const edOk = edKeysEl.querySelector<HTMLElement>(".ed-ok")!;
-  edNo.textContent = t().revert;
+  edNo.querySelector("span")!.textContent = t().revert;
   edOk.textContent = t().save;
   if (data.edit) frame.appendChild(edKeysEl);
   const blockOf = (n: EventTarget | null) => (n instanceof HTMLElement ? n.closest<HTMLElement>(".pg-text [data-i]") : null);
   // a block once touched keeps the words it had until they are kept or put back; the keys show while any differs
-  const edKeys = () => edKeysEl.classList.toggle("on", [...dirty].some(([el, d]) => toMd(el.innerHTML) !== toMd(d.was)));
+  const edKeys = () => {
+    edKeysEl.classList.toggle("on", [...dirty].some(([el, d]) => toMd(el.innerHTML) !== toMd(d.was)));
+    placeKeys();
+  };
+  // ---- where the keys stand: the frame's top right, unless a keyboard has slid that out of sight ----
+  // In a page of its own (Safari), the keyboard moves the visual viewport: the keys follow its top. In a frame inside
+  // another page (Claude's), nothing says how far the page was slid; when a touch keyboard came up and the frame did
+  // not shrink for it, the keys stand just above the line being typed, which the phone keeps in sight.
+  const coarse = typeof matchMedia === "function" && matchMedia("(pointer: coarse)").matches;
+  let slid = false;
+  let keysY = 10;
+  function placeKeys() {
+    let y = 10;
+    const fr = frame.getBoundingClientRect();
+    const vv = window.visualViewport;
+    const focused = isEd(document.activeElement);
+    if (vv && vv.offsetTop > 1 && focused) y = Math.max(10, vv.offsetTop - fr.top + 10);
+    else if (slid && focused) {
+      const sl = window.getSelection();
+      const r = sl && sl.rangeCount ? (sl.getRangeAt(0).getClientRects()[0] ?? (document.activeElement as HTMLElement).getBoundingClientRect()) : null;
+      if (r) y = Math.min(Math.max(10, r.top - fr.top - 36 - 12), fr.height - 56);
+    }
+    if (Math.abs(y - keysY) < 1) return;
+    keysY = y;
+    edKeysEl.style.setProperty("--ky", `${Math.round(y)}px`);
+  }
+  // ---- Revert a word at a time: the words of a block as they were before each word typed or taken away ----
+  type Step = { el: HTMLElement; html: string; at: number };
+  const steps: Step[] = [];
+  let lastEl: HTMLElement | null = null;
+  let lastKind = "";
+  let lastDel = "";
+  /** the caret, as the count of the block's characters before it (-1: not in the block) */
+  const caretIn = (el: HTMLElement) => {
+    const sl = window.getSelection();
+    if (!sl || !sl.rangeCount) return -1;
+    const r = sl.getRangeAt(0);
+    if (!el.contains(r.startContainer)) return -1;
+    const pre = document.createRange();
+    pre.selectNodeContents(el);
+    pre.setEnd(r.startContainer, r.startOffset);
+    return pre.toString().length;
+  };
+  const caretTo = (el: HTMLElement, n: number) => {
+    const sl = window.getSelection();
+    if (!sl || n < 0) return;
+    const r = document.createRange();
+    const ts = textsOf(el);
+    const hit = ts.find((x) => n <= x.at + x.node.length) ?? ts[ts.length - 1];
+    if (hit) r.setStart(hit.node, Math.min(Math.max(0, n - hit.at), hit.node.length));
+    else r.selectNodeContents(el);
+    r.collapse(true);
+    sl.removeAllRanges();
+    sl.addRange(r);
+  };
+  /** Before a change to a block: a step is kept where a word ends (a space typed after a letter), where a word has
+   *  been taken away (a space reached after letters), and wherever the typing changes block or kind. */
+  function stepBefore(el: HTMLElement, e: InputEvent) {
+    const kind = e.inputType.startsWith("delete") ? "d" : "i";
+    const sl = window.getSelection();
+    const r = sl && sl.rangeCount ? sl.getRangeAt(0) : null;
+    const pre = document.createRange();
+    pre.selectNodeContents(el);
+    if (r && el.contains(r.startContainer)) pre.setEnd(r.startContainer, r.startOffset);
+    const before = pre.toString();
+    const last = before.slice(-1);
+    let step = el !== lastEl || kind !== lastKind || (!!r && !r.collapsed) || e.inputType !== "insertText" && kind === "i";
+    if (!step && kind === "i") step = /^\s/.test(e.data ?? "") && /\S/.test(last);
+    if (!step && kind === "d") step = /\s/.test(last) && /\S/.test(lastDel);
+    if (kind === "d") lastDel = last;
+    lastEl = el;
+    lastKind = kind;
+    if (step && steps[steps.length - 1]?.html !== el.innerHTML) steps.push({ el, html: el.innerHTML, at: caretIn(el) });
+  }
+  function undoStep() {
+    while (steps.length) {
+      const st = steps.pop()!;
+      if (!st.el.isConnected || st.el.innerHTML === st.html) continue;
+      st.el.innerHTML = st.html;
+      if (document.activeElement === st.el) caretTo(st.el, st.at);
+      lastEl = null;
+      haptic.select();
+      edKeys();
+      clearTimeout(edT);
+      edT = window.setTimeout(edFlow, 500);
+      return;
+    }
+    // nothing kept to step back through (words typed before this way of reverting): all of them, then
+    revertEdits();
+  }
   function editable() {
     if (!data.edit) return;
     for (const el of blockEls) {
@@ -5268,6 +5360,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     if (!r) return;
     const n = pageAt(r.top + r.height / 2 - pageTop());
     if (n !== pn) setPage(n);
+    placeKeys();
   }
   function keepEdits(lay = true) {
     if (!dirty.size) return;
@@ -5296,6 +5389,8 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       n++;
     }
     dirty.clear();
+    steps.length = 0;
+    lastEl = null;
     edKeys();
     if (n) say(t().saved);
     if (!lay) return;
@@ -5308,6 +5403,8 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     const at = capture();
     for (const [el, d] of dirty) el.innerHTML = d.was;
     dirty.clear();
+    steps.length = 0;
+    lastEl = null;
     edKeys();
     if (isEd(document.activeElement)) (document.activeElement as HTMLElement).blur();
     relayout(at);
@@ -5316,8 +5413,56 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   if (data.edit) {
     // the keys keep the caret where it is until they are let go
     edKeysEl.addEventListener("pointerdown", (e) => e.preventDefault());
-    edNo.onclick = revertEdits;
+    // Revert: a tap goes back a word; held, it fills from its left, and full it puts back all since the last save
+    let holdT = 0;
+    let held = false;
+    const HOLD = 650;
+    edNo.addEventListener("pointerdown", () => {
+      held = false;
+      edNo.classList.add("hold");
+      holdT = window.setTimeout(() => {
+        held = true;
+        edNo.classList.remove("hold");
+        revertEdits();
+      }, HOLD);
+    });
+    const letGo = () => {
+      clearTimeout(holdT);
+      edNo.classList.remove("hold");
+    };
+    edNo.addEventListener("pointerup", letGo);
+    edNo.addEventListener("pointercancel", letGo);
+    edNo.addEventListener("pointerleave", letGo);
+    edNo.addEventListener("contextmenu", (e) => e.preventDefault());
+    edNo.onclick = () => {
+      if (held) return void (held = false);
+      undoStep();
+    };
     edOk.onclick = () => keepEdits();
+    // the keyboard: in a page of its own it moves the visual viewport; in a frame, whether it slid the page shows in
+    // the frame not having shrunk for it
+    window.visualViewport?.addEventListener("scroll", placeKeys);
+    window.visualViewport?.addEventListener("resize", placeKeys);
+    let tall = 0;
+    page.addEventListener("focusin", (e) => {
+      if (!isEd(e.target)) return;
+      tall = window.innerHeight;
+      const vh = window.visualViewport?.height ?? tall;
+      window.setTimeout(() => {
+        slid = coarse && isEd(document.activeElement) && window.innerHeight > tall - 40 && (window.visualViewport?.height ?? tall) > vh - 40;
+        placeKeys();
+      }, 650);
+    });
+    page.addEventListener("focusout", () => {
+      window.setTimeout(() => {
+        if (isEd(document.activeElement)) return;
+        slid = false;
+        placeKeys();
+      }, 0);
+    });
+    document.addEventListener("selectionchange", () => {
+      if (slid && isEd(document.activeElement)) placeKeys();
+    });
     const touched = (el: HTMLElement) => {
       if (!dirty.has(el) && book && unit) dirty.set(el, { was: el.innerHTML, b: book, u: unit });
     };
@@ -5344,6 +5489,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       const el = blockOf(e.target);
       if (!el || !el.isContentEditable) return;
       touched(el);
+      stepBefore(el, e);
       if (e.inputType === "insertParagraph" || e.inputType === "insertLineBreak") {
         e.preventDefault();
         if (el.classList.contains("v")) {
@@ -5365,6 +5511,8 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       e.preventDefault();
       const txt = (e.clipboardData?.getData("text/plain") ?? "").replace(/\r/g, "").replace(/\s*\n\s*/g, " ");
       touched(el);
+      if (steps[steps.length - 1]?.html !== el.innerHTML) steps.push({ el, html: el.innerHTML, at: caretIn(el) });
+      lastEl = null;
       document.execCommand("insertText", false, txt);
     });
     page.addEventListener("drop", (e) => {
