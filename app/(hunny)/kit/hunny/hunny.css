@@ -831,10 +831,12 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 /* a reader whose words can be changed (reader.ts, "the words, changed where they stand"): the words are typed in where
    they stand, and the first change brings Revert and Save in at the frame's top right, in a panel dressed as the bar
    at its foot (.hb-dock): 8 from the frame's edges, so harmonics(28, 8) = 20, the bar's own radius; its keys are
-   rounded squares 6 inside it, harmonics(20, 6) = 14. */
+   rounded squares 6 inside it, harmonics(20, 6) = 14. While a keyboard has slid the frame's top out of sight they
+   stand at the top right of what is still in sight (--ky, reader.ts `placeKeys`), away from the corner, at their own
+   radius. */
 .pg-text [contenteditable] { outline: none; caret-color: var(--accent); }
-.ed-keys { position: absolute; top: 8px; right: 8px; z-index: 20; display: flex; gap: 4px; padding: 6px; border-radius: 20px; background: var(--surf); color: var(--ink); box-shadow: 0 0 0 1px var(--line), 0 10px 34px rgba(0, 0, 0, .10); -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; transform-origin: 100% 0; opacity: 0; transform: scale(.82) translateY(-4px); pointer-events: none; transition: opacity .18s ease, transform .2s ease; }
-.ed-keys.on { opacity: 1; transform: none; pointer-events: auto; transition: opacity .22s ease, transform .46s cubic-bezier(.3, 1.35, .5, 1); }
+.ed-keys { position: absolute; top: var(--ky, 8px); right: 8px; z-index: 20; display: flex; gap: 4px; padding: 6px; border-radius: 20px; background: var(--surf); color: var(--ink); box-shadow: 0 0 0 1px var(--line), 0 10px 34px rgba(0, 0, 0, .10); -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; transform-origin: 100% 0; opacity: 0; transform: scale(.82) translateY(-4px); pointer-events: none; transition: opacity .18s ease, transform .2s ease, top .42s cubic-bezier(.3, 1.15, .5, 1); }
+.ed-keys.on { opacity: 1; transform: none; pointer-events: auto; transition: opacity .22s ease, transform .46s cubic-bezier(.3, 1.35, .5, 1), top .42s cubic-bezier(.3, 1.15, .5, 1); }
 .ed-keys button { position: relative; overflow: hidden; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 14px; background: transparent; color: var(--ink); display: grid; place-items: center; cursor: pointer; transition: background .25s ease, transform .4s cubic-bezier(.3, 1.1, .5, 1); }
 .ed-keys button:active { transform: scale(.9); transition-duration: .1s; }
 .ed-keys button svg { position: relative; display: block; }

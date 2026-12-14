@@ -5244,7 +5244,9 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   // `data.edit`, the place held. Words changed on a page that goes (another chapter, the shelf) are kept, so nothing
   // typed is lost. The keys stand in the frame's top right, a panel like the bar at its foot, with icons (Marcos,
   // 14 Dec: "Upper right, be sure to put it inside vvv. Also the buttons have to be rounded squares similar design of
-  // the footer. Icons instead of words").
+  // the footer. Icons instead of words"). A phone's keyboard slides the page up under whatever stands above it, the
+  // frame's top with it (Marcos, 14 Dec, a screenshot: "Save button doesn't appear yet"): the keys stand at the top
+  // right of the part of the frame still in sight (`placeKeys`).
   const edKeysEl = h("div", "ed-keys");
   edKeysEl.innerHTML = `<button type="button" class="ed-no">${ICON.undo}</button><button type="button" class="ed-ok">${ICON.tick}</button>`;
   const edNo = edKeysEl.querySelector<HTMLElement>(".ed-no")!;
@@ -5254,7 +5256,50 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   if (data.edit) frame.appendChild(edKeysEl);
   const blockOf = (n: EventTarget | null) => (n instanceof HTMLElement ? n.closest<HTMLElement>(".pg-text [data-i]") : null);
   // a block once touched keeps the words it had until they are kept or put back; the keys show while any differs
-  const edKeys = () => edKeysEl.classList.toggle("on", [...dirty].some(([el, d]) => toMd(el.innerHTML) !== toMd(d.was)));
+  const edKeys = () => {
+    edKeysEl.classList.toggle("on", [...dirty].some(([el, d]) => toMd(el.innerHTML) !== toMd(d.was)));
+    placeKeys();
+  };
+  // ---- the top right of the frame in sight ----
+  // How much of the frame's top is out of sight, read three ways: the visual viewport's top (a page of its own, in
+  // Safari); the part of the frame the screen still shows (an observer of the frame, which also sees a page slid in
+  // the page this one is framed in); and, until that has ever seen the frame cut, when a touch keyboard came up and
+  // the frame did not shrink for it, from the caret, which the phone keeps in sight: the keys then stand just above
+  // the line being typed.
+  const coarse = typeof matchMedia === "function" && matchMedia("(pointer: coarse)").matches;
+  let hidTop = 0;
+  let cutSeen = false;
+  let slid = false;
+  let keysY = 8;
+  function placeKeys() {
+    const fr = frame.getBoundingClientRect();
+    const vv = window.visualViewport;
+    const off = Math.max(vv && vv.offsetTop > 1 ? vv.offsetTop - fr.top : 0, hidTop);
+    let y = 8;
+    if (off > 1) y = 8 + off;
+    else if (slid && !cutSeen && isEd(document.activeElement)) {
+      const sl = window.getSelection();
+      const r = sl && sl.rangeCount ? (sl.getRangeAt(0).getClientRects()[0] ?? (document.activeElement as HTMLElement).getBoundingClientRect()) : null;
+      if (r) y = r.top - fr.top - 56 - 8;
+    }
+    y = Math.round(Math.min(Math.max(8, y), fr.height - 64));
+    if (y === keysY) return;
+    keysY = y;
+    edKeysEl.style.setProperty("--ky", `${y}px`);
+  }
+  if (data.edit && typeof IntersectionObserver === "function") {
+    const io = new IntersectionObserver(
+      (es) => {
+        const e = es[es.length - 1];
+        hidTop = e.intersectionRatio > 0 ? Math.max(0, e.intersectionRect.top - e.boundingClientRect.top) : 0;
+        if (hidTop > 1) cutSeen = true;
+        placeKeys();
+      },
+      { threshold: Array.from({ length: 201 }, (_, i) => i / 200) },
+    );
+    io.observe(frame);
+    cleanups.push(() => io.disconnect());
+  }
   // ---- Revert a word at a time: the words of a block as they were before each word typed or taken away ----
   type Step = { el: HTMLElement; html: string; at: number };
   const steps: Step[] = [];
@@ -5338,6 +5383,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     if (!r) return;
     const n = pageAt(r.top + r.height / 2 - pageTop());
     if (n !== pn) setPage(n);
+    placeKeys();
   }
   function keepEdits(lay = true) {
     if (!dirty.size) return;
@@ -5416,6 +5462,28 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       undoStep();
     };
     edOk.onclick = () => keepEdits();
+    window.visualViewport?.addEventListener("scroll", placeKeys);
+    window.visualViewport?.addEventListener("resize", placeKeys);
+    let tall = 0;
+    page.addEventListener("focusin", (e) => {
+      if (!isEd(e.target)) return;
+      tall = window.innerHeight;
+      const vh = window.visualViewport?.height ?? tall;
+      window.setTimeout(() => {
+        slid = coarse && isEd(document.activeElement) && window.innerHeight > tall - 40 && (window.visualViewport?.height ?? tall) > vh - 40;
+        placeKeys();
+      }, 650);
+    });
+    page.addEventListener("focusout", () => {
+      window.setTimeout(() => {
+        if (isEd(document.activeElement)) return;
+        slid = false;
+        placeKeys();
+      }, 0);
+    });
+    document.addEventListener("selectionchange", () => {
+      if (slid && !cutSeen && isEd(document.activeElement)) placeKeys();
+    });
     const touched = (el: HTMLElement) => {
       if (!dirty.has(el) && book && unit) dirty.set(el, { was: el.innerHTML, b: book, u: unit });
     };
