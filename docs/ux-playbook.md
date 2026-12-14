@@ -574,6 +574,29 @@ same as a card's).
      (`env(safe-area-inset-bottom)`) when there is no bar.
    - Re-measure on `resize` and on the visual viewport's `resize`
      (`useVvvInset`).
+   - **A keyboard never moves, shrinks or cuts it** (Marcos, 14 Dec: "the
+     keyboard shrinking the vignette should be something that cannot happen
+     on vvv"). A keyboard is not a bar: the visual viewport's shortfall counts
+     as Safari's bar only while nothing is being typed in and only up to
+     `BAR_MAX` (150 px). The phone also slides the page up under the status
+     bar to show the line being typed; in a page of its own, `holdVvv` puts
+     the ground back down by exactly that much (`visualViewport.offsetTop`,
+     as a `translate`), so the frame stays where it was and the keyboard goes
+     over its foot. It reports the keyboard's height (`--vvv-kb` on the
+     ground, and the frame's `scroll-padding-bottom`): whatever scrolls makes
+     room under its last line as tall as the keyboard, and keeps the line
+     being typed above it (Hunny's `keepCaret`). Never chase the slide with a
+     clip: in 3.2.4 to 3.2.8 Hunny cut its frame down below the status bar
+     for it, and on the iPhone the cut came out far too deep, black to the
+     middle of the screen.
+   - In a page framed in another (Claude's artifact viewer), the host slides
+     the whole frame and the page can't hold it; there, while it is slid,
+     the frame draws its top again below what went out of sight: a gutter of
+     black, then its own curve (vvt's too). `watchVvvCut` reads it from what
+     of the frame the screen still shows (an IntersectionObserver), and
+     `vvvClip` is the clip path. `<Vvv>` and `mountVvv` do all of it
+     themselves; a page that lays its own frame (Hunny's reader) calls
+     `holdVvv`, `watchVvvCut` and `vvvClip`.
 5. **Everything that reads scroll reads the frame, not the window.**
    - Snap: `<Vvv snap>`, with children marked `snap-start` / `snap-end`.
      Their `scroll-margin` is the gutter.

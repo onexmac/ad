@@ -18,19 +18,34 @@ import { shelfPopular, type Popular, type PopularQuote } from "./popular.ts";
  * (parts.ts; `shelfParts` below makes them, `siteShelf` is the site's).
  *
  * The Book of Hunny is Marcos's and lives in his private repo: its files here are a copy made with his yes (3 Dec),
- * and a new copy needs it again.
+ * and a new copy needs it again. Hobbitaciones is his too, and is kept in step with his private repo both ways
+ * with his standing yes (14 Dec: "Yes both ways. I'm going to be editing it straight from hunny"): its text comes
+ * from there, and what he changes here goes back (data/hunny/README.md, "A book edited in Hunny").
  */
 export const BOOKS = path.join(process.cwd(), "data/hunny/books");
 
 /** What a book's manifest says of one language. `file` is its markdown (`<lang>.md` when not said). `source` and
  *  `rights` are for whoever reviews the book, not for the reader: where the words came from and why they may be
  *  published here. Whatever the manifest says for the whole book, an edition may say again for itself. */
-export type EditionJson = Partial<Omit<BookJson, "editions" | "order" | "cover" | "start">> & { file?: string; title?: string; titles?: Record<string, string>; subtitle?: string; source: string; rights: string };
+export type EditionJson = Partial<Omit<BookJson, "editions" | "order" | "cover" | "start" | "edit">> & {
+  file?: string;
+  title?: string;
+  titles?: Record<string, string>;
+  subtitle?: string;
+  /** The line over a chapter's title, where it is not the heading's own ("Capítulo 3"): by the chapter that starts
+   *  it, for that chapter and every one after it up to the next named (Hobbitaciones: `{ "c1": "Primera parte" }`). */
+  kickers?: Record<string, string>;
+  source: string;
+  rights: string;
+};
 /** A book's manifest (data/hunny/books/<id>/book.json). */
 export type BookJson = {
   order: number;
   /** It starts on a new reader's My bookshelf (the rest start in the library). */
   start?: boolean;
+  /** Its words can be changed where they stand, in the reader, and the changes are kept in the portal's database
+   *  (app/(hunny)/kit/hunny/edits). Only a book of Marcos's own that he edits from Hunny (Hobbitaciones). */
+  edit?: boolean;
   author: string;
   year: string;
   publisher: string;
@@ -102,6 +117,15 @@ export function loadShelf(dir = BOOKS, over: Record<string, string> = {}, only?:
       need(meta.author && meta.year && meta.publisher, `"${lang}" needs an author, a year and a publisher`);
       const book = withPictures(parseBook(id, lang, fs.readFileSync(file, "utf8"), meta), pics);
       if (m.start) book.start = true;
+      if (m.edit) book.edit = true;
+      if (e.kickers) {
+        let k = "";
+        for (const u of book.units) {
+          if (!/^c\d+$/.test(u.id)) continue;
+          k = e.kickers[u.id] ?? k;
+          if (k) u.kicker = k;
+        }
+      }
       books.push(book);
     }
   }
@@ -157,7 +181,7 @@ export function shelfParts(books: Book[], popular: Popular, stamps: Record<strin
   const files: PartFile[] = [];
   for (const b of books) {
     let entry = shelf.find((x) => x.id === b.id);
-    if (!entry) shelf.push((entry = { id: b.id, eds: {}, ...(b.start ? { start: true as const } : {}) }));
+    if (!entry) shelf.push((entry = { id: b.id, eds: {}, ...(b.start ? { start: true as const } : {}), ...(b.edit ? { edit: true as const } : {}) }));
     const { head, rest } = split(b, popular[`${b.id}:${b.lang}`], stamps);
     const file = (part: string, data: unknown) => {
       const f = { name: `${b.id}.${b.lang}.${part}.json`, body: JSON.stringify(data) };

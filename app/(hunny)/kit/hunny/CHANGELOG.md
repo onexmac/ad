@@ -19,6 +19,12 @@ The second and third numbers are single digits and roll over like an odometer (1
 
 ## Bugs Marcos reported
 
+- **3.3.1** Every push of Hunny brings Marcos's Hobbitaciones edits back into the book first (`build.mjs --ad` runs `sync.mjs` itself), and a change is found by the words it replaced, never only by its place. Before shipping, check that each record in the portal shows on its paragraph.
+- **3.3.0** A keyboard never moves, shrinks or cuts a vvv frame: the phone's slide is put back (`holdVvv`), the keyboard goes over the frame's foot, and the words scroll above it. Never answer the slide with a clip: the one Hunny tried came out black to the middle of the screen.
+- **3.2.8** A key over words being typed is pressed by where the finger lands, never by the phone's tap: with the keyboard up the tap came out in the words under Save, and nothing was kept. Tap Save and Revert with the keyboard up, near the top of the page and with the page slid, before shipping.
+- **3.2.2** A book meant to read as leather is bound in leather: on a dark cloth the weave barely shows, and Hobbitaciones looked flat after the calf it loads in.
+- **3.2.4** A keyboard is not a bar: never shrink a vvv frame for it, or the phone's own slide cuts it a second time and the pages are laid again for a strip. The frame stays whole and the keyboard covers its foot. Type in a page on the phone, near its top and near its foot, before shipping.
+- **3.2.6** A drop cap never splits a number: "24 de Rethe" read as a big 2 and a small 4.
 - **3.1.0** While the type changes, the line being read stays put: pages are laid from it, never from the chapter's top, and a place is held by its letter. Drag the size slider frame by frame before shipping.
 - **3.0.8** Pages are laid for the column as it is now: the frame moves with Safari's bars and the safe areas without the window resizing. Walk a chapter's pages on the phone and check that each page's last line shows.
 - **3.0.2** Several events can start the same ask at once (the app coming back fires three): one ask at a time, and never a second key.
@@ -52,6 +58,138 @@ The second and third numbers are single digits and roll over like an odometer (1
 Open: from Marcos's notes on Bees of 5 Dec, still to be drawn: Mica smaller on the first-age map, and the bridge scene (not in the book yet) with Lena watching from the water. Whether the first-age map's lake should be made smaller too, as the later one was, waits for Marcos, and so does whether 1.9.5's bees should be bigger. Twelve waits for Marcos's pick of the band of bears. The sixteen books of 2.4.0 went out with the choices their sessions had made, and Marcos's answers are still to come: in batch 1, the voice of the two samples, whether Panchita's later tales stay (all seven, four, or none), and Peter and Wendy's 1911 wording (as printed, with a note, or softened); in batch 2, The War of the Buttons' slurs (softened or exact), Becky's accent in A Little Princess, "Tuanis", Anne's miles or km, and Mis montañas' 1914 or modern spelling. Five of batch 1's books are in English only so far, and two in Spanish only. On the maps the jagulars' place is named, not drawn. Not tried on an iPhone yet: the shelf of eighteen books, the three shelf fixes of the last push (1.9.3's canvas put back after an arrival, 1.9.7's covers coming back from a book, 1.9.8's turned book held up), the sections and moving books between them, the page turn, the chapter card, the sideways slide, the box that pushes the words aside, the cloth ribbon, its hollow pull and its lean with the phone, the shelf's footer, where the selection's card sits against the phone's own menu, and the copy on a kept row's long press. Also not tried on an iPhone: the bedside and its library books fetched on tap, the list view, the fade-in at a hard start, the felt, the overlapped arrival, and the salmon cloth with its brick foil.
 
 The Book of Hunny's text is copied here from `onexmac/magi` (`books_of_hunny/hunny.md` and `miel.md`), with Marcos's yes (3 Dec). `magi` stays the source: when the book changes there, copy it again, leaving out the author's working note.
+
+## 3.3.2 · 2026-12-14 10:12
+
+**Claude:** Hobbitaciones now reads as one long scroll of paper. You no longer have to decide between scrolling and turning the page while you write in it.
+
+Asked by Marcos, 14 Dec: "let's have the endless scroll default for hobbitaciones, that'll fix the do we scroll or change page problem".
+
+- A book whose words can be changed (Hobbitaciones alone) has a way of reading of its own: Scroll, until another is picked in it. Picking one in it keeps it for that book; every other book keeps the way picked for all of them, Pages unless changed. The way changes as the book opens, before its words are laid, and goes back as it closes; the opening made ahead on the shelf is made in the book's own way.
+- Checked against a local portal on a phone emulator: Hobbitaciones opens in Scroll, The Book of Hunny after it in Pages, Save and Revert as before. ([#524](https://github.com/onexmac/ad/pull/524))
+
+## 3.3.1 · 2026-12-14 10:12
+
+**Claude:** Your edits come home before every update now. The book is rebuilt from them first, so an update can't write over them.
+
+Reported by Marcos, 14 Dec: "when you push changes to hunny is overwriting the edits I've made of hobbitaciones. Every new update should check back edits on the book and bring it".
+
+- Cause: a change is kept in the portal with its paragraph's number and the words it replaced, and the reader laid it only on that number. A push that added words to the book (3.2.7's birthdays) moved paragraphs down, so a change could land on nothing, and the change itself stayed out of the diary's files until someone ran the sync.
+- Now the four changes in the portal (1 Lithe, 2 and 3 Afterlithe, and the list before 10 Afterlithe) are in the diary's own files and in this book. The book's build runs the sync itself first, and won't copy without it. A change whose paragraph moved is found by the words it replaced, and kept under its new number.
+- Don't: ship Hunny without bringing the edits back first, or find a change by its place alone.
+- ([#524](https://github.com/onexmac/ad/pull/524))
+
+## 3.3.0 · 2026-12-14 10:12
+
+**Claude:** The keyboard sits on the paper now instead of cutting it. The frame stays where it is and the keys come up over its foot.
+
+Reported by Marcos, 14 Dec, with screenshots of the bar alone on black and the page cut halfway down: "Bringing the keyboard up still does the weird vignette to the vvv"; "Also keyboard doesn't allow me to scroll, so I cannot see what's behind it"; "the keyboard shrinking the vignette should be something that cannot happen on vvv".
+
+- Cause: the phone slides the page up to show the line being typed. 3.2.4 answered the slide by cutting the frame's top down below the status bar, and on the iPhone the cut came out far too deep, black to the middle of the screen. In Pages, nothing could be scrolled to see the words under the keyboard.
+- Now the slide is put back as it happens (`holdVvv`, in components/vvv, for every vvv): the frame doesn't move, shrink or get cut, and the keyboard goes over its foot. The words make room under their last line as tall as the keyboard, and the line being typed is kept above it, with room to spare. Revert and Save stay at the frame's top right. Every vvv app gets the same; Puncheo's search bar, which rode the shrinking frame, now rises over the keyboard by itself.
+- Don't: shrink or clip a vvv frame for a keyboard.
+- Not tried on an iPhone yet: a phone emulator can't raise a keyboard. ([#524](https://github.com/onexmac/ad/pull/524))
+
+## 3.2.8 · 2026-12-14 09:08
+
+**Claude:** The Save key now listens to the finger instead of waiting for the phone to pass the tap along. The phone was keeping the taps for itself.
+
+Reported by Marcos, 14 Dec: "The save button is not registering when tapped".
+
+- Cause: Save and Revert waited for the click the phone makes of a tap. With the keyboard up, the phone slides the page and the frame is drawn again below the cut; a tap on a key could come out as a tap in the words under it, so the caret moved and nothing was kept. The one change Hobbitaciones holds (1 Lithe, 08:59) was kept by leaving the chapter, not by the key.
+- Now a touch that starts on a key, by where the key is on the screen, belongs to it: the phone's tap is held back (the caret stays, no click reaches the words) and the key acts when the finger lets go on it, up to 24 px off its edge. Revert keeps its two ways: a tap goes back a word, a hold puts back everything since the last save. The keys stand still while a finger is on them. A mouse presses them as before, and Enter or Space on a focused key still works.
+- Don't: wait for the click on anything that floats over editable words, or let it move under a finger.
+- Checked on a phone emulator against a local portal: tap, hold, mouse, and a tap with something laid over the key all keep or revert. Not tried on an iPhone yet. ([#523](https://github.com/onexmac/ad/pull/523))
+
+## 3.2.7 · 2026-12-14 08:45
+
+**Claude:** Tolman has a birthday now, which is more than he can say for himself: he keeps missing it. Born in Gondor, on the day the whole Shire dances for somebody else.
+
+Asked by Marcos, 14 Dec: "We need a birthday for tolman"; "Everybody forgets his birthday, even himself. Before pallando he remembers a week later. Once he is with Raya she does and cooks lots of deserts days before and asks tolman what he wants, he isn't sure, I guess tools for the garden, he is very grateful"; "Y nadie se acordó cómo todos los años"; "Yes he was born in Gondor"; "Lola is the one that starts giving presents to the birthday hobbit instead of the other way around with tolman"; "Go astron the 6th".
+
+- Hobbitaciones, copied again from the diary's own files: Tolman was born in Minas Tirith on 6 Astron 1442, the day the Westfarthing dances under his father's mallorn. Four days gain a word or a scene:
+  - 13 Astron 1483 and 1484: he finds out a week late. "Y nadie se acordó, como todos los años."
+  - 4 Astron 1486: Raya, floured to the elbows, asks him what he wants; he says something for the garden, he supposes.
+  - 6 Astron 1486: a basket of her sweets, and under it a trowel and a pruning knife with hazel handles. In the Shire the one with the birthday gives the presents; she starts it the other way round, and he thanks her three times.
+  - 6 Astron 1487: she remembers again, with a copper watering can for the seedlings.
+
+## 3.2.6 · 2026-12-14 07:55
+
+**Claude:** Tolman's days read whole again: a chapter that opens on a date starts flush, its figures all one size. The 2 has stopped lording it over the 4.
+
+- **Bug fix.** Marcos, 14 Dec: "the 2 next to the 4 should have the same size, is kinda hard to read it as 24 de Rethe"
+  - Cause: a chapter's first paragraph takes a drop cap from its first letter, and a date's first letter is only its first figure.
+  - Don't: set a drop cap on a paragraph that opens on a number.
+- A first paragraph that opens on a figure now has no drop cap: its line starts flush, the date in bold at the text's size, as every other day in the diary. Every other book keeps its drop caps. Shipped in the same push as 3.2.4 and 3.2.5. ([#521](https://github.com/onexmac/ad/pull/521))
+
+## 3.2.5 · 2026-12-14 07:54
+
+**Claude:** The title page breathes: a long title no longer runs from edge to edge, it sits inside the page's measure with room on both sides.
+
+Asked by Marcos, 14 Dec: "can we make the title smaller on the first page (before index)"
+
+- The title on the title page is set so its longest word fills at most 85% of the text's measure. HOBBITACIONES goes from about 37 px, running past the margins into the frame's edge, to about 27 px on an iPhone 15 Pro. A short title, which already fit, keeps its 2.15em. Shipped in the same push as 3.2.4 and 3.2.6. ([#521](https://github.com/onexmac/ad/pull/521))
+
+## 3.2.4 · 2026-12-14 07:53
+
+**Claude:** Typing in Hobbitaciones no longer squeezes the book into a strip of paper. The keyboard comes up over the page and the page stays a page.
+
+- **Bug fix.** Marcos, 14 Dec, a screenshot of the frame shrunk to a bare strip above the keyboard: "There's this bug when I open the keyboard with vvv in hunny app"
+  - Cause: the frame's foot followed the visual viewport, which the keyboard shortens, so the frame shrank to sit above it; the phone also slid the page up to the line being typed, so the frame was cut a second time from the top. What was left was a short strip, and the pages were laid again for it, empty of words.
+  - Don't: count a keyboard as a bar in the frame's foot.
+- While a word is being typed (a page's words, a field), or whenever the visual viewport is short by more than 150 px, which no bar is, the frame keeps its size and the keyboard covers its foot. The phone slides the page to the line being typed, and the frame's top is drawn again below the cut, now below the status bar too. The pages are not laid again while typing. The frame is measured again as the focus comes and goes, and once more after the keyboard has gone down. Shipped in the same push as 3.2.5 and 3.2.6. Not tried on an iPhone yet. ([#521](https://github.com/onexmac/ad/pull/521))
+
+## 3.2.2 · 2026-12-14 07:43
+
+**Claude:** Hobbitaciones traded its cloth for proper leather. You can feel the grain from here. Well, almost.
+
+- **Bug fix.** Marcos, 14 Dec: "Hobbitaciones cover lacks the leather texture".
+  - Cause: the book was bound in a coffee cloth. On a dark brown a weave barely shows, so when the book arrived, the calf's grain it lies in while loading gave way to what looked like a flat board.
+  - Don't: bind a book meant to read as leather in a dark cloth and trust the weave to carry it.
+- A cover can now be bound in leather of its cloth's colours (`cover.leather`): the calf's fine grain and soft shine in place of the weave, on the painted cover and on the book in depth.
+- Hobbitaciones is bound so, the espresso crest included. Arriving, only its colour changes; the grain stays.
+
+## 3.2.1 · 2026-12-14 00:10
+
+**Claude:** A new book on the shelf, and the first one that talks back. Hobbitaciones, Tolman Gardner's diary, is yours to write in, right on the page, and what you save follows you everywhere.
+
+Asked by Marcos, 14 Dec: "I meant for it to Hasshin into the hunny app", "being the only one with the feature to be edited"; and, on keeping it in step with the diary's own files: "Yes both ways. I'm going to be editing it straight from hunny".
+
+- Hobbitaciones joins the shelf, in Spanish, and lands on My bookshelf (it starts there for every reader, as Hunny and Pooh do). Its chapters wear their part, Primera to Cuarta parte, over their titles.
+- It is the only book whose words can be changed: a book says so in its manifest (`edit`), and every other book reads as before, with no typing and no keys.
+- Each Save is kept on the phone at once and in the portal's database. Every device lays the saved changes over the book as it loads, each only on the paragraph it was made on, and only while that paragraph still has the words it replaced. A save made offline waits on the phone and goes on the next start.
+- Both ways: the diary is written in Marcos's private repository. Its text is copied here from there, and what he changes here is folded back into it (data/hunny/README.md, "A book edited in Hunny").
+
+## 3.1.6 · 2026-12-14 00:10
+
+**Claude:** New bindings in the bindery: coffee cloth, a darker crest across the head, and a cover with nothing on it but its title in a looping hand. Very fancy. We had to hire a calligrapher.
+
+Asked by Marcos, 13 Dec: "solo con la letra en itálica bastante script que diga Hobbitaciones, sin autor sin nada más que eso", then "Lower about 3/4", then "Can it have a darker brown as a thicker crest on top?"
+
+- A coffee cloth, and its accent for each of the four themes.
+- A script cover: the title alone, large, in Pinyon Script, three quarters of the way down, with no frame, ornament, author or line under it.
+- A crest: a band of a darker cloth across the head of the board, the binding at the head come down onto it as on a quarter binding. The board's cloth lies over its edge, so the crest sits in a hair of shade under the lip. It is in the painted cover and in the book in depth, on both boards, their edges and the binding at the head.
+
+## 3.1.4 · 2026-12-14 00:10
+
+**Claude:** The phone's keyboard used to shove the frame up and slice its rounded top flat. Now the frame grows a fresh top just below the cut, like nothing happened.
+
+Asked by Marcos, 13 Dec: "Improve vvv so it stays detached from this".
+
+- While a keyboard has slid the page, the frame draws its top again below what went out of sight: a gutter of black, then its own curve, with the words running on under it.
+- Whatever stands in the frame's top corner follows the new top (Revert and Save, below).
+
+## 3.1.3 · 2026-12-14 00:10
+
+**Claude:** Pages you can write on. Tap a line, type, and two little keys show up to undo or keep it. No pencil sharpener required.
+
+Asked by Marcos, 13 Dec: "Don't make me tap edit. Have the page editable by default. Only if I change something then add the revert button and a save button on the upper right."
+
+- In a book whose words can be changed, every paragraph takes typing where it stands; a paragraph stays one paragraph.
+- The first change brings two keys in at the frame's top right, rounded squares like the bar at its foot, with icons: Revert and Save.
+- Revert goes back a word at a time; held, it fills from its left and puts back everything since the last save (Marcos: "Revert does it by words not all at once. Unless it get long press and hold then it reverts all to the previous save").
+- Save keeps the changes in the book and lays the pages again from the same place. Words changed on a chapter that is left are kept, never lost.
+- With the phone's keyboard up, the keys stand at the top right of what is still in sight (Marcos: "Save button doesn't appear yet").
 
 ## 3.1.0 · 2026-12-10 11:24
 

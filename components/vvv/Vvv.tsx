@@ -4,7 +4,9 @@ import {
   createContext,
   useContext,
   useEffect,
+  useLayoutEffect,
   useRef,
+  useState,
   type ReactNode,
   type RefObject,
 } from "react";
@@ -12,6 +14,7 @@ import { motion, useScroll, useSpring, useTransform } from "motion/react";
 import { GROW_SPRING } from "@/components/updatr/Grow";
 import { harmonics } from "@/lib/harmonics";
 import { useVvvInset } from "./inset";
+import { holdVvv, vvvClip, watchVvvCut } from "./measure";
 
 /**
  * vvv: the vintage vignette viewport.
@@ -83,9 +86,25 @@ export function Vvv({
   const inset = useVvvInset(gutter);
   const tall = fit === "tall";
   useLockDocument();
+  // a keyboard that slides the page: the frame stays whole, its top drawn again below what went out of sight
+  const [cut, setCut] = useState(0);
+  useLayoutEffect(() => (frame.current ? watchVvvCut(frame.current, setCut) : undefined), []);
+  // a keyboard never moves or shrinks the frame (holdVvv): it goes over the frame's foot, and the scroller keeps room
+  // under the line being typed (`--vvv-kb`, the keyboard's height, for content that wants to make room for it)
+  const ground = useRef<HTMLDivElement>(null);
+  useLayoutEffect(
+    () =>
+      ground.current
+        ? holdVvv(ground.current, (kb) => {
+            ground.current?.style.setProperty("--vvv-kb", `${kb}px`);
+            if (frame.current) frame.current.style.scrollPaddingBottom = kb ? `${kb + 24}px` : "";
+          })
+        : undefined,
+    [],
+  );
 
   return (
-    <div className="fixed inset-x-0 top-0 h-[100lvh] overflow-hidden" style={{ background: "#000" }}>
+    <div ref={ground} className="fixed inset-x-0 top-0 h-[100lvh] overflow-hidden" style={{ background: "#000" }}>
       <div
         ref={frame}
         data-vvv
@@ -100,7 +119,9 @@ export function Vvv({
           borderRadius: tall ? `0 0 ${radius}px ${radius}px` : radius,
           // A clip path as well as the radius: Safari won't clip composited
           // children (anything animating a transform) to a scroller's radius.
-          clipPath: tall ? `inset(0 round 0 0 ${radius}px ${radius}px)` : `inset(0 round ${radius}px)`,
+          // While a keyboard has slid the page, the top is drawn again below the cut (vvvClip).
+          clipPath: vvvClip(radius, tall, cut, gutter),
+          transition: "clip-path .12s linear",
           // vvt: the content (and every snap stop) starts below the status bar.
           paddingTop: tall ? inset.sat : undefined,
           scrollPaddingTop: tall ? inset.sat : undefined,

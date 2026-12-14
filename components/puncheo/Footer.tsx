@@ -112,7 +112,7 @@ export function Footer({
   /** B: a rooms key that raises the rooms as filter keys from behind the bar. */
   rooms?: boolean;
   /** Inside a vvv frame: the bar sticks to the frame's bottom (the frame itself
-      shrinks above the keyboard), and the home indicator is out in the black. */
+      stays put under the keyboard: the bar rides on top of it), and the home indicator is out in the black. */
   framed?: boolean;
 }) {
   const bar = kind === "bar";
@@ -163,11 +163,28 @@ export function Footer({
 
   // The phone's keyboard covers the bottom of the screen; while the search is open
   // the bar rides on top of it (the visual viewport says how much it covers).
+  // In a vvv frame the keyboard goes over the frame's foot and the frame stays put (holdVvv, components/vvv): the bar
+  // rises by as much of the keyboard as reaches above the frame's foot (`--vvv-kb`, the keyboard's height over the
+  // frame's ground).
   useEffect(() => {
     const vv = window.visualViewport;
     const el = nav.current;
-    if (framed || !open || !vv || !el) return;
+    if (!open || !vv || !el) return;
+    let raf = 0;
     const fit = () => {
+      if (framed) {
+        // after holdVvv has had the same event (the ground's --vvv-kb), and measured without the bar's own lift
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(() => {
+          const ground = el.closest("[data-vvv]")?.parentElement;
+          const kb = parseFloat(getComputedStyle(el).getPropertyValue("--vvv-kb")) || 0;
+          el.style.transform = "";
+          const gap = ground ? ground.getBoundingClientRect().bottom - el.getBoundingClientRect().bottom : 0;
+          const rise = kb > 40 ? Math.max(0, kb - gap + 8) : 0;
+          el.style.transform = rise > 0 ? `translateY(${-rise}px)` : "";
+        });
+        return;
+      }
       const kb = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
       el.style.transform = kb > 40 ? `translateY(${-kb}px)` : "";
     };
@@ -175,6 +192,7 @@ export function Footer({
     vv.addEventListener("resize", fit);
     vv.addEventListener("scroll", fit);
     return () => {
+      cancelAnimationFrame(raf);
       vv.removeEventListener("resize", fit);
       vv.removeEventListener("scroll", fit);
       el.style.transform = "";

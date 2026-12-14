@@ -3,7 +3,7 @@
   "year": 2026,
   "week": 50,
   "date": "2026-12-13",
-  "updatedAt": "2026-12-13T07:33:51.424Z",
+  "updatedAt": "2026-12-14T02:30:12.180Z",
   "isSample": false,
   "items": [
     {
@@ -172,7 +172,8 @@
       "url": "https://store.steampowered.com/news/app/2073850/view/1851729137113873",
       "also": [
         "https://www.youtube.com/shorts/gAkIMzb4yGs",
-        "https://www.youtube.com/shorts/vBMi0ZhefKc"
+        "https://www.youtube.com/shorts/vBMi0ZhefKc",
+        "https://www.youtube.com/watch?v=LUuSih4Ucx8"
       ],
       "image": "https://clan.akamai.steamstatic.com/images/42849803/70a5b06a2fd373843be10a03ccf4c2b42d1722fd.png",
       "video": {
@@ -383,6 +384,131 @@
   ],
   "suggestions": [
     {
+      "id": "rdr-new-warhammer-age-of-sigmar-logo-hidden",
+      "franchise": "radar",
+      "kind": "tv",
+      "status": "upcoming",
+      "importance": 1,
+      "title": "Secret Level trailer hints at new Age of Sigmar logo",
+      "dek": "A Warhammer episode in Secret Level season 2 uses a logo unlike Age of Sigmar's current one, sparking reboot talk.",
+      "body": [
+        "Secret Level's second season was announced at The Game Awards. The trailer is a montage of episodes adapted from popular games, including a Warhammer segment from the fantasy Age of Sigmar universe rather than 40k.",
+        "The segment's logo is not the one used for the past decade. Its imperfect line work looks like a chipped sword edge, and it prompts speculation about an incoming reboot."
+      ],
+      "date": "2026-12-11",
+      "tags": [
+        "secret level",
+        "warhammer"
+      ],
+      "source": "IGN",
+      "url": "https://ign.com/articles/new-warhammer-age-of-sigmar-logo-hidden-in-secret-level-season-2-trailer-prompts-speculation-of-incoming-reboot",
+      "image": "https://assets-prd.ignimgs.com/2026/12/11/age-of-sigmar-1797006404320.jpg",
+      "added": "2026-12-13",
+      "focus": {
+        "x": 0.551,
+        "y": 0.209
+      },
+      "nodes": [
+        "tv",
+        "trailer",
+        "secret-level",
+        "season",
+        "animation",
+        "fantasy",
+        "age-of-sigmar",
+        "reboot",
+        "game-awards"
+      ]
+    },
+    {
+      "id": "rdr-fortnite-officially-teams-up-with-avenge",
+      "franchise": "radar",
+      "kind": "collab",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Fortnite teams up with Avengers: Doomsday for a trailer",
+      "dek": "Epic and Marvel link Fortnite to Avengers: Doomsday with an exclusive trailer.",
+      "body": [
+        "Fortnite is officially partnering with Avengers: Doomsday for an exclusive trailer.",
+        "Epic and Marvel have worked together many times, starting with the Infinity Gauntlet limited-time mode where a player became Thanos. Dozens of crossover events and cosmetic collabs have followed."
+      ],
+      "date": "2026-12-13",
+      "tags": [
+        "fortnite",
+        "marvel"
+      ],
+      "source": "Polygon",
+      "url": "https://polygon.com/fortnite-avengers-doomsday-trailer",
+      "image": "https://static0.polygonimages.com/wordpress/wp-content/uploads/2026/12/magneto-doomsday.jpg",
+      "added": "2026-12-13",
+      "photos": [
+        "https://static0.polygonimages.com/wordpress/wp-content/uploads/2026/12/magneto-doomsday.jpg",
+        "https://static0.polygonimages.com/wordpress/wp-content/uploads/2026/12/dr-doom-avengers-fortnite.jpg"
+      ],
+      "focus": {
+        "x": 0.377,
+        "y": 0.134
+      },
+      "nodes": [
+        "collab",
+        "games",
+        "trailer",
+        "fortnite",
+        "avengers-doomsday",
+        "superhero",
+        "marvel",
+        "free-to-play",
+        "skins",
+        "epic"
+      ]
+    },
+    {
+      "id": "rdr-playstation-plus-game-catalog-for-decemb",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 3,
+      "title": "PS Plus Game Catalog adds Astro Bot and Mass Effect",
+      "dek": "December's lineup lands December 15, with Astro Bot, Mass Effect Legendary Edition and Dynasty Warriors: Origins.",
+      "body": [
+        "The December Game Catalog lineup arrives December 15 unless noted otherwise.",
+        "Astro Bot is on PS5, and Mass Effect Legendary Edition is on PS4. Premium adds Ratchet & Clank and Tetris Forever."
+      ],
+      "date": "2026-12-09",
+      "when": "2026-12-15",
+      "tags": [
+        "playstation plus"
+      ],
+      "source": "PlayStation Blog",
+      "url": "https://blog.playstation.com/2026/12/09/playstation-plus-game-catalog-for-december-astro-bot-mass-effect-legendary-edition-dynasty-warriors-origins-and-more",
+      "image": "https://blog.playstation.com/tachyon/2026/12/4a982bfbdf936406e63590b72d1091563c3872f2.jpeg?fit=1024%2C1024",
+      "added": "2026-12-13",
+      "photos": [
+        "https://blog.playstation.com/tachyon/2026/12/4a982bfbdf936406e63590b72d1091563c3872f2.jpeg?fit=1024%2C1024",
+        "https://blog.playstation.com/tachyon/2026/12/b14078d23ed34108ec1d9a62f08bf3ece54c334a-scaled.jpg?resize=1088%2C612&crop_strategy=smart&zoom=1",
+        "https://blog.playstation.com/tachyon/2026/12/05c94a35e582d37ba6ed5598ee2649e7e014b6d6.jpg?fit=1024%2C576&zoom=1",
+        "https://blog.playstation.com/tachyon/2026/12/dcdbe44eb034de4f8ef0064e5fb9ae046d7b427d.jpeg?fit=1024%2C576&zoom=1",
+        "https://blog.playstation.com/tachyon/2026/12/ea90df38d02dc5acc94f6b960f726716b5329e6a.jpeg?fit=1024%2C576&zoom=1",
+        "https://blog.playstation.com/tachyon/2026/12/d41ae8fcc4f0044ee850b87255fdab143f4ef34c.jpeg?fit=1024%2C576&zoom=1",
+        "https://blog.playstation.com/tachyon/2026/12/294605cf0dcdb942f09bf7030177a115ce89b957.jpeg?fit=1024%2C576&zoom=1",
+        "https://blog.playstation.com/tachyon/2026/12/b3a3805a63ee6968297c32e4ecfb9c9249735985.jpeg?fit=1024%2C576&zoom=1",
+        "https://blog.playstation.com/tachyon/2026/12/6a347efa1b8590bb7582f41f62cd4e7097f99294.jpg?fit=1024%2C576&zoom=1",
+        "https://blog.playstation.com/tachyon/2026/12/d36433e77290b78315537ef61ecf8551aa7333e0.jpeg?fit=1024%2C576&zoom=1"
+      ],
+      "nodes": [
+        "games",
+        "ps5",
+        "ps4",
+        "astro-bot",
+        "release-date",
+        "ps-plus",
+        "mass-effect",
+        "sci-fi",
+        "action",
+        "business-news"
+      ]
+    },
+    {
       "id": "rdr-invincible-season-5-images-show-first-lo",
       "franchise": "radar",
       "kind": "tv",
@@ -500,6 +626,13 @@
       "source": "Polygon",
       "url": "https://polygon.com/fortnite-winterfest-2026-reveal-trailer",
       "image": "https://static0.polygonimages.com/wordpress/wp-content/uploads/2026/12/fortnite-winterfest-art-2026.jpg",
+      "video": {
+        "id": "zzV40sGybFI",
+        "kind": "video",
+        "title": "Fortnite - Official Winterfest 2026 Cinematic Trailer",
+        "by": "IGN",
+        "thumb": "https://i.ytimg.com/vi/zzV40sGybFI/maxresdefault.jpg"
+      },
       "added": "2026-12-12",
       "focus": {
         "x": 0.796,
@@ -1295,6 +1428,9 @@
       ],
       "source": "Xbox Wire",
       "url": "https://news.xbox.com/en-us/2026/12/10/bioshock-memento-mori-and-bioshock-2028-revealed",
+      "also": [
+        "https://www.youtube.com/watch?v=lxMd6R0kKqY"
+      ],
       "image": "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/Winslow-Key-Art-5794aeb7797bd8e7a2ed-1024x576.jpg",
       "video": {
         "id": "re9dmFJrWbg",
@@ -1949,6 +2085,1007 @@
       "url": "https://news.xbox.com/en-us/2026/12/07/blizzard-announces-blizzcon-2028",
       "image": "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/2026_EOY_XboxWire_Hero_1920x1080-34deeacf9f45bf85a69e.jpg",
       "added": "2026-12-07"
+    },
+    {
+      "id": "rdr-vindictus-defying-fate-gets-first-gamepl",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Vindictus: Defying Fate sets January betas",
+      "dek": "Nexon's dark fantasy action RPG gets an open beta and technical test in January 2027.",
+      "body": [
+        "The action RPG from Nexon CAG Studio draws on Celtic mythology, with players as recruits of the Kalbram Mercenaries.",
+        "Characters include dual-swordsman Lann, balanced Fiona and Delia, who builds up a devastating blow."
+      ],
+      "date": "2026-12-10",
+      "tags": [
+        "vindictus",
+        "beta"
+      ],
+      "genre": "Action RPG",
+      "source": "GameSpot",
+      "url": "https://gamespot.com/articles/vindictus-defying-fate-gets-first-gameplay-trailer-open-beta-coming-in-january",
+      "image": "https://www.gamespot.com/wp-content/uploads/2026/12/Vindictus.jpg?w=1280",
+      "random": true,
+      "added": "2026-12-13",
+      "focus": {
+        "x": 0.48,
+        "y": 0.232
+      },
+      "nodes": [
+        "games",
+        "action-rpg",
+        "dark",
+        "fantasy",
+        "beta",
+        "open-beta",
+        "nexon",
+        "vindictus-defying-fate",
+        "celtic-mythology",
+        "medieval",
+        "release-date"
+      ]
+    },
+    {
+      "id": "rdr-metro-2039-doubles-down-on-february-rele",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Metro 2039 trailer confirms February release",
+      "dek": "A 35mm-remastered trailer shows the shooter, which leaves Artyom behind.",
+      "body": [
+        "The post-apocalyptic shooter's development has been affected by the Russo-Ukrainian War, which the developers have discussed openly.",
+        "It continues the story four years after Metro Exodus, following a former Metro resident instead of Artyom."
+      ],
+      "date": "2026-12-10",
+      "tags": [
+        "metro 2039"
+      ],
+      "genre": "Shooter",
+      "source": "GamesRadar+",
+      "url": "https://gamesradar.com/games/fps/metro-2039-doubles-down-on-february-release-date-in-a-dark-35mm-trailer-at-the-game-awards",
+      "image": "https://cdn.mos.cms.futurecdn.net/tHqsrgchX63U7bZSbXokWN-1920-80.jpg",
+      "random": true,
+      "added": "2026-12-13",
+      "nodes": [
+        "games",
+        "post-apocalyptic",
+        "fps",
+        "shooter",
+        "war",
+        "ukraine-war",
+        "trailer",
+        "release-date",
+        "dark",
+        "grim",
+        "metro-2039",
+        "exodus"
+      ]
+    },
+    {
+      "id": "rdr-for-the-stars-the-game-awards-2026-trail",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 1,
+      "title": "For the Stars shows open-universe survival trailer",
+      "dek": "Snail's multiplayer space survival game gets a Game Awards trailer and screenshots.",
+      "body": [
+        "You play an explorer and scientist traveling between worlds, uncovering alien civilizations and gathering resources across diverse biomes.",
+        "Outposts can be expanded with labs, factories and living quarters, and vehicle choice matters for hauling cargo. Ecosystems are fully organic."
+      ],
+      "date": "2026-12-10",
+      "tags": [
+        "for the stars"
+      ],
+      "genre": "Survival",
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/for-the-stars-the-game-awards-2026-trailer-screenshots",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/For-the-Stars_2026_12-10-26_004.jpg",
+      "random": true,
+      "added": "2026-12-13",
+      "photos": [
+        "https://www.gematsu.com/wp-content/uploads/2026/12/For-the-Stars_2026_12-10-26_004.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/For-the-Stars_2026_12-10-26_001.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/For-the-Stars_2026_12-10-26_002.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/For-the-Stars_2026_12-10-26_003.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/For-the-Stars_2026_12-10-26_005.jpg"
+      ],
+      "nodes": [
+        "games",
+        "survival",
+        "space",
+        "multiplayer",
+        "exploration",
+        "trailer",
+        "game-awards",
+        "sci-fi",
+        "open-world",
+        "for-the-stars",
+        "snail"
+      ]
+    },
+    {
+      "id": "rdr-capcom-announces-a-new-dead-rising-the-f",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Dead Rising: Wreckoning announced for 2028",
+      "dek": "Capcom revives the zombie series after 10 years, with Frank West back on a film studio lot.",
+      "body": [
+        "The trailer opens with a knight, revealed as performance capture for a medieval fantasy movie.",
+        "The series' improvised weapons and zombie crowds return, with the studio lot offering varied environments."
+      ],
+      "date": "2026-12-10",
+      "tags": [
+        "dead rising",
+        "capcom"
+      ],
+      "genre": "Action",
+      "source": "PC Gamer",
+      "url": "https://pcgamer.com/games/action/dead-rising-is-finally-coming-back-after-10-years",
+      "image": "https://cdn.mos.cms.futurecdn.net/L869wEdmFp9RFihj8rwbv6-1920-80.png",
+      "video": {
+        "id": "_1V5KWylgHY",
+        "kind": "video",
+        "title": "Dead Rising: Wreckoning World Premiere Trailer from The Game Awards 2026",
+        "by": "thegameawards",
+        "thumb": "https://i.ytimg.com/vi/_1V5KWylgHY/maxresdefault.jpg"
+      },
+      "random": true,
+      "added": "2026-12-13",
+      "photos": [
+        "https://cdn.mos.cms.futurecdn.net/L869wEdmFp9RFihj8rwbv6-1920-80.png",
+        "https://img.youtube.com/vi/_1V5KWylgHY/maxresdefault.jpg"
+      ],
+      "focus": {
+        "x": 0.53,
+        "y": 0.182
+      },
+      "nodes": [
+        "games",
+        "capcom",
+        "trailer",
+        "release-date",
+        "horror",
+        "survival-horror",
+        "zombies",
+        "medieval",
+        "fantasy",
+        "dead-rising-wreckoning",
+        "frank-west"
+      ]
+    },
+    {
+      "id": "rdr-marathon-is-getting-pve-cryo-archive-lat",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 3,
+      "title": "Marathon gets PvE Cryo Archive Dec 15, new map in March",
+      "dek": "Bungie plans Cryo Archive in Expeditions on December 15 and a new map in March 2027.",
+      "body": [
+        "Cryo Archive has been retooled for Expeditions with new challenges, playable as pure PvE.",
+        "A bigger update in March 2027 adds a new, still-unnamed map on Tau Ceti IV."
+      ],
+      "date": "2026-12-13",
+      "when": "2026-12-15",
+      "tags": [
+        "marathon",
+        "bungie"
+      ],
+      "genre": "Extraction shooter",
+      "source": "PC Gamer",
+      "url": "https://pcgamer.com/games/fps/marathon-is-getting-pve-cryo-archive-later-this-month-and-a-new-map-in-march-next-year-this-ones-definitely-leaning-more-into-the-alien-and-weird",
+      "image": "https://cdn.mos.cms.futurecdn.net/oSkZFntjoJSp2WERSC49od-1920-80.jpg",
+      "random": true,
+      "added": "2026-12-13",
+      "photos": [
+        "https://cdn.mos.cms.futurecdn.net/oSkZFntjoJSp2WERSC49od-1920-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/N2zFsXpSWvTQD2n2mJycm3-1600-80.png"
+      ],
+      "nodes": [
+        "games",
+        "looter-shooter",
+        "multiplayer",
+        "patch-notes",
+        "season",
+        "sci-fi",
+        "space",
+        "release-date",
+        "fps",
+        "marathon",
+        "bungie"
+      ]
+    },
+    {
+      "id": "rdr-injustice-3-has-been-officially-confirme",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Injustice 3 announced for April 27",
+      "dek": "NetherRealm's DC fighter returns after a decade, with pre-order early access and Harley Quinn.",
+      "body": [
+        "It is the first Injustice since 2017's sequel. NetherRealm's last game was Mortal Kombat 1.",
+        "Artwork and screenshots leaked on Wednesday before being taken down."
+      ],
+      "date": "2026-12-10",
+      "when": "2027-04-27",
+      "tags": [
+        "injustice 3"
+      ],
+      "genre": "Fighting",
+      "source": "VGC",
+      "url": "https://videogameschronicle.com/news/injustice-3-has-been-officially-confirmed-with-an-april-2027-release-date",
+      "image": "https://www.videogameschronicle.com/files/2026/12/injustice-3.jpg",
+      "random": true,
+      "added": "2026-12-13",
+      "focus": {
+        "x": 0.447,
+        "y": 0.225
+      },
+      "nodes": [
+        "games",
+        "injustice-3",
+        "netherrealm",
+        "superhero",
+        "action",
+        "release-date",
+        "harley-quinn",
+        "dc",
+        "fighting-game",
+        "early-access"
+      ]
+    },
+    {
+      "id": "rdr-here-s-everything-announced-at-the-game",
+      "franchise": "radar",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "Everything announced at The Game Awards 2026",
+      "dek": "Nearly 60 announcements, including a BioShock remake, Witcher 4 in 2028 and Dead Rising.",
+      "body": [
+        "Certain Affinity is making the BioShock remake. The Witcher 4's trailer showed Geralt and said Lady Gaga plays a villain.",
+        "Dead Rising Wreckoning is due in 2028, set in a movie studio from Hell."
+      ],
+      "date": "2026-12-10",
+      "tags": [
+        "game awards"
+      ],
+      "source": "VGC",
+      "url": "https://videogameschronicle.com/news/heres-everything-announced-at-the-game-awards-2026",
+      "also": [
+        "https://gematsu.com/2026/12/the-game-awards-2026-winners-announced"
+      ],
+      "image": "https://www.videogameschronicle.com/files/2026/11/56601a04-2026_tga_keyart_16x9-copy-scaled-1.webp",
+      "random": true,
+      "added": "2026-12-13",
+      "photos": [
+        "https://www.videogameschronicle.com/files/2026/11/56601a04-2026_tga_keyart_16x9-copy-scaled-1.webp",
+        "https://videogameschronicle.com/files/2026/12/grand-theft-auto-6-game-of-the-year-2560x1440.jpg"
+      ],
+      "nodes": [
+        "games",
+        "game-awards",
+        "the-witcher-4",
+        "lady-gaga",
+        "dead-rising-wreckoning",
+        "bioshock",
+        "release-date",
+        "capcom",
+        "certain-affinity",
+        "survival-horror",
+        "horror",
+        "trailer"
+      ]
+    },
+    {
+      "id": "rdr-wuthering-waves-version-4-0-update-ember",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 3,
+      "title": "Wuthering Waves 4.0 arrives December 22",
+      "dek": "Embers of the Everbright begins a year-long chapter with a new region, Resonators and Edgerunners return.",
+      "body": [
+        "Rover journeys through the New Federation, ruled by three oligarchs. Sierra Buffalo is about 20 square kilometers.",
+        "The update also brings new events and rewards."
+      ],
+      "date": "2026-12-11",
+      "when": "2026-12-22",
+      "tags": [
+        "wuthering waves"
+      ],
+      "genre": "Action RPG",
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/wuthering-waves-version-4-0-update-embers-of-the-everbright-launches-december-22",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Wuthering-Waves-Update_12-11-26.jpg",
+      "random": true,
+      "added": "2026-12-13",
+      "photos": [
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Wuthering-Waves-Update_12-11-26.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Wuthering-Waves-Update_12-11-26_Info.jpg"
+      ],
+      "nodes": [
+        "games",
+        "wuthering-waves",
+        "anime-style",
+        "patch-notes",
+        "season",
+        "action-rpg",
+        "free-to-page",
+        "open-world",
+        "sci-fi",
+        "cyberpunk-anthology",
+        "kuro-games"
+      ]
+    },
+    {
+      "id": "rdr-the-games-featured-in-secret-level-seaso",
+      "franchise": "radar",
+      "kind": "tv",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Secret Level season 2 lineup revealed",
+      "dek": "Halo, Warcraft, Slay the Spire and more are adapted this time.",
+      "body": [
+        "Season one included Pac-Man and Warhammer 40,000, but Microsoft declined Master Chief then.",
+        "This time Halo is in."
+      ],
+      "date": "2026-12-10",
+      "tags": [
+        "secret level",
+        "halo"
+      ],
+      "source": "PC Gamer",
+      "url": "https://pcgamer.com/movies-tv/the-games-featured-in-secret-level-season-2-have-been-announced-and-i-guess-this-time-microsoft-said-yes-when-they-asked-for-halo",
+      "image": "https://cdn.mos.cms.futurecdn.net/Q8g2yxfo6GrySoLQSt25b4-1920-80.jpg",
+      "random": true,
+      "added": "2026-12-13",
+      "photos": [
+        "https://cdn.mos.cms.futurecdn.net/Q8g2yxfo6GrySoLQSt25b4-1920-80.jpg",
+        "https://img.youtube.com/vi/Z4-Pyoz8RT4/maxresdefault.jpg"
+      ],
+      "nodes": [
+        "tv",
+        "secret-level",
+        "season",
+        "animation",
+        "halo",
+        "warcraft",
+        "slay-the-spire",
+        "warhammer-40-000",
+        "microsoft",
+        "trend"
+      ]
+    },
+    {
+      "id": "rdr-guilty-gear-strive-dlc-character-ragna-t",
+      "franchise": "radar",
+      "kind": "character",
+      "status": "out",
+      "importance": 2,
+      "title": "Ragna joins Guilty Gear Strive as DLC",
+      "dek": "BlazBlue's Ragna the Bloodedge arrives December 11 in Season Pass 5.",
+      "body": [
+        "Guilty Gear: Strive is available on PS5, Xbox Series, PS4, Xbox One, Switch and PC via Steam."
+      ],
+      "date": "2026-12-10",
+      "when": "2026-12-11",
+      "tags": [
+        "guilty gear strive"
+      ],
+      "genre": "Fighting",
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/guilty-gear-strive-dlc-character-ragna-the-bloodedge-from-blazblue-announced",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/GG-Strive-Ragna_12-10-26.jpg",
+      "random": true,
+      "added": "2026-12-13",
+      "nodes": [
+        "new-character",
+        "games",
+        "dlc",
+        "season",
+        "action",
+        "ps5",
+        "xbox-series",
+        "ps4",
+        "switch",
+        "pc",
+        "release-date",
+        "guilty-gear-strive",
+        "blazblue"
+      ]
+    },
+    {
+      "id": "rdr-everyone-s-favorite-communism-hating-rob",
+      "franchise": "radar",
+      "kind": "tv",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Fallout season 3 teaser shows Liberty Prime",
+      "dek": "The Game Awards teaser points to summer 2027.",
+      "body": [
+        "Liberty Prime was teased at the end of season 2. A voice tells the Ghoul he's not the scariest thing out there anymore.",
+        "Max wears Legion armor, and Lucy is in the desert with a Legion member."
+      ],
+      "date": "2026-12-10",
+      "tags": [
+        "fallout"
+      ],
+      "source": "PC Gamer",
+      "url": "https://pcgamer.com/games/fallout/everyones-favorite-communism-hating-robot-liberty-prime-just-appeared-in-the-teaser-for-fallout-season-3",
+      "image": "https://cdn.mos.cms.futurecdn.net/UCsCBT4Xnvanozm2HcBvGU-1920-80.jpg",
+      "random": true,
+      "added": "2026-12-13",
+      "photos": [
+        "https://cdn.mos.cms.futurecdn.net/UCsCBT4Xnvanozm2HcBvGU-1920-80.jpg",
+        "https://img.youtube.com/vi/qw-dMjc7qKw/maxresdefault.jpg"
+      ],
+      "focus": {
+        "x": 0.529,
+        "y": 0.17
+      },
+      "nodes": [
+        "tv",
+        "fallout",
+        "season",
+        "trailer",
+        "game-awards",
+        "post-apocalyptic",
+        "tense",
+        "dark",
+        "prime-video",
+        "liberty-prime",
+        "the-ghoul"
+      ]
+    },
+    {
+      "id": "rdr-ace-attorney-next-chapter-announced-but",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Ace Attorney: Next Chapter announced, release far off",
+      "dek": "The Game Awards closer revives Phoenix Wright with no release window.",
+      "body": [
+        "The title may be a placeholder, suggesting early development.",
+        "The last new entry was in 2017."
+      ],
+      "date": "2026-12-10",
+      "tags": [
+        "ace attorney",
+        "capcom"
+      ],
+      "genre": "Adventure",
+      "source": "GameSpot",
+      "url": "https://gamespot.com/articles/ace-attorney-next-chapter-announced-but-you-still-may-have-to-wait-a-while",
+      "image": "https://www.gamespot.com/wp-content/uploads/2026/12/Screenshot-2026-12-10-at-11.06.52-PM.png?w=1280",
+      "random": true,
+      "added": "2026-12-13",
+      "focus": {
+        "x": 0.478,
+        "y": 0.157
+      },
+      "nodes": [
+        "games",
+        "ace-attorney",
+        "mystery",
+        "crime",
+        "comedic",
+        "game-awards",
+        "point-and-click",
+        "release-date",
+        "ace-attorney-next-chapter",
+        "phoenix-wright"
+      ]
+    },
+    {
+      "id": "rdr-dead-rising-wreckoning-trailer-gameplay",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 1,
+      "title": "Dead Rising Wreckoning trailer's rough frame rate delights fans",
+      "dek": "Fans joke they're back over the trailer's low frame rate, despite its 2028 date.",
+      "body": [
+        "Capcom also showed Resident Evil Veronica gameplay, Tifa in Street Fighter 6 and a Resident Evil Requiem DLC.",
+        "Some fans are turned off by the rough look."
+      ],
+      "date": "2026-12-11",
+      "tags": [
+        "dead rising"
+      ],
+      "source": "GamesRadar+",
+      "url": "https://gamesradar.com/games/action/dead-rising-wreckoning-trailers-rough-framerate-caught-fans-attention-but-not-the-way-you-would-think-runs-like-complete-dogs-t-were-so-back",
+      "also": [
+        "https://www.youtube.com/watch?v=Z_BqCzSgX6U"
+      ],
+      "image": "https://cdn.mos.cms.futurecdn.net/CBBi7NbJkQQvooGj97STHV-1920-80.png",
+      "video": {
+        "id": "GpwsYZO64JU",
+        "kind": "video",
+        "title": "Resident Evil Veronica - 2nd Trailer | PS5 Games",
+        "by": "PlayStation",
+        "thumb": "https://i.ytimg.com/vi/GpwsYZO64JU/maxresdefault.jpg"
+      },
+      "random": true,
+      "added": "2026-12-13",
+      "focus": {
+        "x": 0.256,
+        "y": 0.185
+      },
+      "nodes": [
+        "games",
+        "horror",
+        "survival-horror",
+        "trailer",
+        "dlc",
+        "capcom",
+        "bug",
+        "resident-evil-requiem",
+        "resident-evil-veronica",
+        "tifa",
+        "street-fighter-6"
+      ]
+    },
+    {
+      "id": "rdr-the-witcher-4-got-a-new-trailer-at-the-g",
+      "franchise": "radar",
+      "kind": "character",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Witcher 4 trailer shows Cintra, Iorveth and Geralt",
+      "dek": "The Game Awards trailer reveals Cintra, celebrity-voiced new characters and a returning favorite.",
+      "body": [
+        "The trailer shows Ciri doing witcher work in a new region.",
+        "Geralt's scene could be a flashback."
+      ],
+      "date": "2026-12-10",
+      "tags": [
+        "the witcher 4"
+      ],
+      "genre": "RPG",
+      "source": "PC Gamer",
+      "url": "https://pcgamer.com/games/the-witcher/the-witcher-4-got-a-new-trailer-at-the-game-awards-revealing-new-characters-celebrity-actors-and-a-returning-fan-favourite-from-the-witcher-2",
+      "image": "https://cdn.mos.cms.futurecdn.net/wABM4JG3jkF9YeDdjw5vN3-1920-80.jpg",
+      "random": true,
+      "added": "2026-12-13",
+      "photos": [
+        "https://cdn.mos.cms.futurecdn.net/wABM4JG3jkF9YeDdjw5vN3-1920-80.jpg",
+        "https://img.youtube.com/vi/9m71sMCwWFU/maxresdefault.jpg"
+      ],
+      "focus": {
+        "x": 0.553,
+        "y": 0.314
+      },
+      "nodes": [
+        "new-character",
+        "games",
+        "the-witcher-4",
+        "trailer",
+        "game-awards",
+        "rpg",
+        "fantasy",
+        "cintra",
+        "iorveth",
+        "geralt",
+        "ciri"
+      ]
+    },
+    {
+      "id": "rdr-vivid-world-coming-to-switch-2-and-switc",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Vivid World heads to Switch 2 and Switch",
+      "dek": "Roguelike auto-battler lands December 24 in Asia and December 28 in the west.",
+      "body": [
+        "It is a party-building roguelike auto-battler where heroes are transformed into jewels, with hundreds of gem combinations and equippable orbs."
+      ],
+      "date": "2026-12-11",
+      "when": "2026-12-24",
+      "tags": [
+        "vivid world",
+        "switch 2"
+      ],
+      "genre": "Roguelike",
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/vivid-world-coming-to-switch-2-and-switch-on-december-24-in-japan-and-asia-december-28-in-the-west",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Vivid-World-Switch_12-11-26.webp",
+      "random": true,
+      "added": "2026-12-13",
+      "nodes": [
+        "games",
+        "vivid-world",
+        "roguelike",
+        "switch-2",
+        "switch",
+        "release-date",
+        "strategy",
+        "fantasy",
+        "auto-battler",
+        "gem-puzzle"
+      ]
+    },
+    {
+      "id": "rdr-dawnfire-takes-players-to-a-colorful-fan",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 1,
+      "title": "Dawnfire shown in colorful fantasy trailer",
+      "dek": "ProbablyMonsters' action RPG sends Runeguards against the Grim.",
+      "body": [
+        "You battle monsters, explore dungeons and solve puzzles, alone or with others.",
+        "Team Games From Beyond is part of ProbablyMonsters."
+      ],
+      "date": "2026-12-10",
+      "tags": [
+        "dawnfire"
+      ],
+      "genre": "Action RPG",
+      "source": "GameSpot",
+      "url": "https://gamespot.com/articles/dawnfire-takes-players-to-a-colorful-fantasy-world-in-new-game-awards-trailer",
+      "image": "https://www.gamespot.com/wp-content/uploads/2026/12/Dawnfire_764166.jpg?w=1280",
+      "random": true,
+      "added": "2026-12-13",
+      "nodes": [
+        "games",
+        "action-rpg",
+        "fantasy",
+        "monsters",
+        "trailer",
+        "co-op",
+        "puzzle",
+        "dark",
+        "dawnfire",
+        "probablymonsters",
+        "team-games-from-beyond",
+        "grim"
+      ]
+    },
+    {
+      "id": "rdr-the-duskbloods-is-getting-a-special-swit",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "The Duskbloods uses game-key card, gets custom Switch 2",
+      "dek": "FromSoftware's Switch 2 game needs a download from its card, but a special console exists.",
+      "body": [
+        "The reveal came with a release date at The Game Awards and a new trailer.",
+        "The physical card holds minimal data."
+      ],
+      "date": "2026-12-11",
+      "tags": [
+        "the duskbloods",
+        "switch 2"
+      ],
+      "genre": "Action RPG",
+      "source": "GamesRadar+",
+      "url": "https://gamesradar.com/games/action/the-duskbloods-is-getting-a-sleek-limited-edition-switch-2-which-might-help-balance-out-the-fact-that-fromsoftwares-new-action-rpg-will-be-on-a-controversial-game-key-card",
+      "image": "https://cdn.mos.cms.futurecdn.net/hyNVcJoTWHtA8zG2Evh949-1920-80.jpg",
+      "video": {
+        "id": "_qIJaMTmutE",
+        "kind": "video",
+        "title": "The Duskbloods - Official Release Date Trailer | The Game Awards 2026",
+        "by": "GameTrailers",
+        "thumb": "https://i.ytimg.com/vi/_qIJaMTmutE/maxresdefault.jpg"
+      },
+      "random": true,
+      "added": "2026-12-13",
+      "nodes": [
+        "games",
+        "the-duskbloods",
+        "switch-2",
+        "console",
+        "trailer",
+        "game-awards",
+        "release-date",
+        "action",
+        "fromsoftware",
+        "switch"
+      ]
+    },
+    {
+      "id": "rdr-judas-the-next-game-from-bioshock-master",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Judas returns with a trailer and 2027 date year",
+      "dek": "Ken Levine's BioShock-style game is due in 2027 after a near three-year wait.",
+      "body": [
+        "The trailer opens with a \"from the creator of BioShock\" tag and a bioprinter revival, and you keep a magnum revolver."
+      ],
+      "date": "2026-12-10",
+      "tags": [
+        "judas",
+        "ken levine"
+      ],
+      "genre": "Shooter",
+      "source": "GamesRadar+",
+      "url": "https://gamesradar.com/games/fps/judas-the-next-game-from-bioshock-mastermind-ken-levine-is-coming-in-2027-and-has-a-new-trailer-after-nearly-3-quiet-years",
+      "also": [
+        "https://videogameschronicle.com/news/judas-the-next-game-from-bioshock-creator-ken-levine-has-returned-with-a-trailer"
+      ],
+      "image": "https://cdn.mos.cms.futurecdn.net/MN3hFtBpD5J6P89JuJRgqj-1920-80.jpg",
+      "random": true,
+      "added": "2026-12-13",
+      "photos": [
+        "https://cdn.mos.cms.futurecdn.net/MN3hFtBpD5J6P89JuJRgqj-1920-80.jpg",
+        "https://img.youtube.com/vi/mjnP7ZsvyFI/maxresdefault.jpg"
+      ],
+      "focus": {
+        "x": 0.473,
+        "y": 0.211
+      },
+      "nodes": [
+        "games",
+        "judas",
+        "ken-levine",
+        "bioshock",
+        "trailer",
+        "release-date",
+        "fps",
+        "single-player",
+        "horror",
+        "sci-fi"
+      ]
+    },
+    {
+      "id": "rdr-ace-attorney-next-chapter-announced-for",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Ace Attorney: Next Chapter heads to PS5, Xbox, Switch 2, PC",
+      "dek": "Capcom's first new Ace Attorney since 2017 brings back Phoenix Wright with a mysterious barman.",
+      "body": [
+        "A mysterious barman wearing an attorney's badge is introduced, and Phoenix Wright returns for a twisting case.",
+        "The story digs into the series' beginnings."
+      ],
+      "date": "2026-12-10",
+      "tags": [
+        "ace attorney"
+      ],
+      "genre": "Adventure",
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/ace-attorney-next-chapter-announced-for-ps5-xbox-series-switch-2-and-pc",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/AA-Next-Ann_12-10-26.jpg",
+      "random": true,
+      "added": "2026-12-13",
+      "photos": [
+        "https://www.gematsu.com/wp-content/uploads/2026/12/AA-Next-Ann_12-10-26.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Ace-Attorney-Next-Chapter_2026_12-10-26_001.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Ace-Attorney-Next-Chapter_2026_12-10-26_002.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Ace-Attorney-Next-Chapter_2026_12-10-26_003.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Ace-Attorney-Next-Chapter_2026_12-10-26_004.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Ace-Attorney-Next-Chapter_2026_12-10-26_005.jpg"
+      ],
+      "focus": {
+        "x": 0.504,
+        "y": 0.17
+      },
+      "nodes": [
+        "games",
+        "ace-attorney-next-chapter",
+        "ps5",
+        "xbox-series",
+        "switch-2",
+        "pc",
+        "release-date",
+        "mystery",
+        "crime",
+        "phoenix-wright",
+        "mysterious-barman",
+        "switch",
+        "capcom"
+      ]
+    },
+    {
+      "id": "rdr-fantasy-action-adventure-rpg-dawnfire-an",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 1,
+      "title": "Dawnfire confirmed for 2027 on consoles and PC",
+      "dek": "ProbablyMonsters' fantasy action RPG heads to PS5, Xbox Series, Switch 2 and PC in 2027.",
+      "body": [
+        "Players save the world of Kalon from the Grim.",
+        "The team focuses on original titles and mentoring new developers."
+      ],
+      "date": "2026-12-10",
+      "tags": [
+        "dawnfire"
+      ],
+      "genre": "Action RPG",
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/fantasy-action-adventure-rpg-dawnfire-announced-for-ps5-xbox-series-switch-2-and-pc",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Dawnfire_2026_12-10-26_010.jpg",
+      "random": true,
+      "added": "2026-12-13",
+      "photos": [
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Dawnfire_2026_12-10-26_010.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Dawnfire_2026_12-10-26_001.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Dawnfire_2026_12-10-26_002.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Dawnfire_2026_12-10-26_003.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Dawnfire_2026_12-10-26_004.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Dawnfire_2026_12-10-26_005.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Dawnfire_2026_12-10-26_006.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Dawnfire_2026_12-10-26_007.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Dawnfire_2026_12-10-26_008.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Dawnfire_2026_12-10-26_009.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Dawnfire_2026_12-10-26_011.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Dawnfire_2026_12-10-26_012.jpg"
+      ],
+      "nodes": [
+        "games",
+        "dawnfire",
+        "ps5",
+        "xbox-series",
+        "switch-2",
+        "pc",
+        "release-date",
+        "action-rpg",
+        "fantasy",
+        "monsters",
+        "kalon",
+        "console",
+        "probablymonsters",
+        "switch",
+        "grim"
+      ]
+    },
+    {
+      "id": "rdr-avengers-doomsday-soundtrack-reveal-may",
+      "franchise": "radar",
+      "kind": "movie",
+      "status": "upcoming",
+      "importance": 1,
+      "title": "Avengers: Doomsday soundtrack may hint at cameo",
+      "dek": "A track resembles Doc Ock's theme, feeding Spider-Man rumors.",
+      "body": [
+        "Fans link it to a \"Peter\" chair in an RDJ Instagram post and to X-Men universe incursion theories."
+      ],
+      "date": "2026-12-10",
+      "tags": [
+        "avengers doomsday"
+      ],
+      "source": "GamesRadar+",
+      "url": "https://gamesradar.com/entertainment/marvel-movies/avengers-doomsday-soundtrack-reveal-may-have-spoiled-a-major-surprise-cameo-from-a-beloved-marvel-hero",
+      "image": "https://cdn.mos.cms.futurecdn.net/MfUu3vz2T9Q6wuRAW7mKNS-1920-80.jpg",
+      "random": true,
+      "added": "2026-12-13",
+      "focus": {
+        "x": 0.487,
+        "y": 0.285
+      },
+      "nodes": [
+        "film",
+        "avengers-doomsday",
+        "superhero",
+        "spider-man",
+        "doctor-octopus",
+        "robert-downey-jr",
+        "x-men",
+        "misinformation"
+      ]
+    },
+    {
+      "id": "rdr-crossfire-launches-in-2027",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 1,
+      "title": "Crossfire single-player confirmed for 2027",
+      "dek": "That's No Moon's tactical action adventure stars Claudia Doumit and Ricky Whittle.",
+      "body": [
+        "Publisher Team K1 and developer That's No Moon announced it. It is set around the Atlas Mountains."
+      ],
+      "date": "2026-12-10",
+      "tags": [
+        "crossfire"
+      ],
+      "genre": "Tactical action",
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/crossfire-launches-in-2027",
+      "also": [
+        "https://gematsu.com/2026/12/judas-launches-in-2027"
+      ],
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Crossfire-2027_12-10-26.jpg",
+      "random": true,
+      "added": "2026-12-13",
+      "photos": [
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Crossfire-2027_12-10-26.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Crossfire_2026_12-10-26_001.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Crossfire_2026_12-10-26_002.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Crossfire_2026_12-10-26_003.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Crossfire_2026_12-10-26_004.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Crossfire_2026_12-10-26_005.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Crossfire_2026_12-10-26_006.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Crossfire_2026_12-10-26_007.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Crossfire_2026_12-10-26_008.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Crossfire_2026_12-10-26_009.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Crossfire_2026_12-10-26_010.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Crossfire_2026_12-10-26_011.jpg"
+      ],
+      "focus": {
+        "x": 0.464,
+        "y": 0.316
+      },
+      "nodes": [
+        "games",
+        "single-player",
+        "action",
+        "adventure",
+        "strategy",
+        "release-date",
+        "crossfire",
+        "tactical",
+        "claudia-doumit",
+        "ricky-whittle",
+        "team-k1",
+        "thats-no-moon"
+      ]
+    },
+    {
+      "id": "rdr-lords-of-the-fallen-ii-launches-april-29",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Lords of the Fallen II launches April 29, 2027",
+      "dek": "Ultimate Edition costs $79.99 and includes an upcoming expansion.",
+      "body": [
+        "The main adventure runs 35 to 40 hours, according to CI Games.",
+        "Hexworks developed it."
+      ],
+      "date": "2026-12-10",
+      "when": "2027-04-29",
+      "tags": [
+        "lords of the fallen"
+      ],
+      "genre": "Soulslike",
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/lords-of-the-fallen-ii-launches-april-29-2027",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Lords-of-the-Fallen-II_2026_12-10-26_002.jpg",
+      "random": true,
+      "added": "2026-12-13",
+      "photos": [
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Lords-of-the-Fallen-II_2026_12-10-26_002.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Lords-of-the-Fallen-II_2026_12-10-26_001.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Lords-of-the-Fallen-II_2026_12-10-26_003.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Lords-of-the-Fallen-II_2026_12-10-26_004.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Lords-of-the-Fallen-II_2026_12-10-26_005.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Lords-of-the-Fallen-II_2026_12-10-26_006.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Lords-of-the-Fallen-II_2026_12-10-26_007.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Lords-of-the-Fallen-II_2026_12-10-26_008.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Lords-of-the-Fallen-II_2026_12-10-26_009.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Lords-of-the-Fallen-II_2026_12-10-26_010.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Lords-of-the-Fallen-II_2026_12-10-26_011.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Lords-of-the-Fallen-II_2026_12-10-26_012.jpg"
+      ],
+      "nodes": [
+        "games",
+        "soulslike",
+        "action-rpg",
+        "dark",
+        "fantasy",
+        "release-date",
+        "dlc",
+        "lords-of-the-fallen-ii",
+        "hexworks",
+        "ci-games",
+        "adventure"
+      ]
     },
     {
       "id": "rdr-leaked-kotor-remake-trailer-has-me-hooti",
@@ -2782,6 +3919,13 @@
       "source": "PC Gamer",
       "url": "https://pcgamer.com/games/puzzle/josef-fares-drops-a-couple-f-bombs-announces-it-takes-two-sequel",
       "image": "https://cdn.mos.cms.futurecdn.net/VhEDCGfwejz5wihFkmmooh-1920-80.jpg",
+      "video": {
+        "id": "T4Fh6bnPTuQ",
+        "kind": "video",
+        "title": "It Takes Another Two - Teaser Trailer | PS5 Games",
+        "by": "PlayStation",
+        "thumb": "https://i.ytimg.com/vi/T4Fh6bnPTuQ/maxresdefault.jpg"
+      },
       "random": true,
       "added": "2026-12-12",
       "photos": [
@@ -3211,209 +4355,102 @@
       ]
     },
     {
-      "id": "rdr-romance-of-the-three-kingdoms-xv-announc",
+      "id": "trl-evil-dead-welcome-home-reveal",
       "franchise": "radar",
       "kind": "game",
-      "status": "upcoming",
-      "importance": 1,
-      "title": "Romance of the Three Kingdoms XV announced",
-      "dek": "Koei Tecmo marks the series' 40th anniversary.",
+      "status": "out",
+      "importance": 2,
+      "title": "Evil Dead: Welcome Home – Reveal Trailer – Upload VR Showcase 2026",
+      "dek": "Trailer from GameTrailers' channel; the same one is on IGN.",
       "body": [
-        "Developer Kou Shibusawa is making it."
+        "Take a look at the Reveal Trailer Evil Dead: Welcome Home an all-new VR experience officially set in the iconic Evil Dead universe developed by BackLight Studio. Combining atmospheric horror, immersive storytelling, and the series' trademark blend of scares and dark humor, this standalone VR experience plunges players into an original Evil Dead tale.",
+        "That is GameTrailers' own description of the video. The same trailer is on IGN too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-13",
+      "tags": [
+        "trailer",
+        "reveal"
+      ],
+      "source": "GameTrailers",
+      "url": "https://www.youtube.com/watch?v=h2U_7PPi6h0",
+      "image": "https://i.ytimg.com/vi/h2U_7PPi6h0/maxresdefault.jpg",
+      "video": {
+        "id": "h2U_7PPi6h0",
+        "kind": "video",
+        "title": "Evil Dead: Welcome Home - Official Reveal Trailer | Upload VR Showcase 2026",
+        "by": "GameTrailers",
+        "thumb": "https://i.ytimg.com/vi/h2U_7PPi6h0/maxresdefault.jpg"
+      },
+      "reel": true,
+      "about": "A game about an original Evil Dead story, set in the franchise's universe. It is a standalone VR experience, not a tie-in to a film, and this reveal trailer is its first look. It mixes atmospheric horror with the series' dark humor. BackLight Studio develops it.",
+      "focus": {
+        "x": 0.642,
+        "y": 0.247
+      }
+    },
+    {
+      "id": "trl-fortnite-reload-doctor-doom-avengers-doomsda",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 1,
+      "title": "Fortnite Reload – Doctor Doom + Avengers: Doomsday Sneak Peek Trailer",
+      "dek": "Trailer from IGN's channel.",
+      "body": [
+        "Check out the latest Fortnite Reload trailer as Marvel's Doctor Doom arrives with an all-new Marvel-themed map, along with a special sneak peek at Marvel Studios' upcoming film, Avengers: Doomsday!",
+        "Doctor Doom lands in Fortnite Reload December 17!",
+        "That is IGN's own description of the video."
+      ],
+      "date": "2026-12-13",
+      "tags": [
+        "trailer"
+      ],
+      "source": "IGN",
+      "url": "https://www.youtube.com/watch?v=Hvn5UytSA8U",
+      "image": "https://i.ytimg.com/vi/Hvn5UytSA8U/maxresdefault.jpg",
+      "video": {
+        "id": "Hvn5UytSA8U",
+        "kind": "video",
+        "title": "Fortnite Reload - Official Doctor Doom + Avengers: Doomsday Sneak Peek Trailer",
+        "by": "IGN",
+        "thumb": "https://i.ytimg.com/vi/Hvn5UytSA8U/maxresdefault.jpg"
+      },
+      "reel": true,
+      "about": "A game update about Marvel's Doctor Doom arriving in Fortnite Reload on December 17. The trailer shows a new Marvel-themed map for the mode. It also includes a sneak peek at the upcoming Marvel Studios film Avengers: Doomsday.",
+      "focus": {
+        "x": 0.774,
+        "y": 0.165
+      }
+    },
+    {
+      "id": "trl-animaly-zone-for-baby",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 1,
+      "title": "Animaly Zone: FOR THE BABY! – Trailer",
+      "dek": "Trailer from Indie Games Hub's channel.",
+      "body": [
+        "Years have passed since the war between humans and animals. The world is now under animal rule, and humans are struggling to survive as a minority. However, some humans still lurk in the shadows, posing a threat to this new order.",
+        "You play as a BEAR border guard in Animaly Zone. Inspect the tickets, identities, vehicles, license plates, and much more of travelers attempting to cross the border. Don't overlook even the slightest inconsistency as you search for humans disguised as animals, trying to infiltrate our society.",
+        "That is Indie Games Hub's own description of the video."
       ],
       "date": "2026-12-12",
       "tags": [
-        "koei tecmo"
+        "trailer"
       ],
-      "genre": "Strategy",
-      "source": "Gematsu",
-      "url": "https://gematsu.com/2026/12/romance-of-the-three-kingdoms-xv-announced",
-      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Sangokushi-15-Ann_12-12-26.jpg",
-      "random": true,
-      "added": "2026-12-12",
-      "nodes": [
-        "games",
-        "romance-of-the-three-kingdoms-xv",
-        "historical",
-        "war",
-        "rpg",
-        "strategy",
-        "anniversary",
-        "koei-tecmo",
-        "japan",
-        "romance"
-      ]
-    },
-    {
-      "id": "rdr-the-witcher-4-gameplay-looks-just-as-goo",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "upcoming",
-      "importance": 1,
-      "title": "CDPR says Witcher 4 gameplay will match trailer",
-      "dek": "Trailer is game engine footage; release 2028 at earliest.",
-      "body": [
-        "Cinematic director Kajetan Kapucscinski says the scenes were made in-game for the trailer.",
-        "The game is set for 2028 at the earliest."
-      ],
-      "date": "2026-12-11",
-      "tags": [
-        "witcher 4"
-      ],
-      "source": "GamesRadar+",
-      "url": "https://gamesradar.com/games/rpg/the-witcher-4-gameplay-looks-just-as-good-as-its-cinematic-trailer-cd-projekt-red-says",
-      "image": "https://cdn.mos.cms.futurecdn.net/GBWUJEEqSPkCAGvUb4ekqK-1920-80.jpg",
+      "source": "Indie Games Hub",
+      "url": "https://www.youtube.com/watch?v=yDUpV7EK7CM",
+      "image": "https://i.ytimg.com/vi/yDUpV7EK7CM/maxresdefault.jpg",
       "video": {
-        "id": "cYkYPbFvzII",
+        "id": "yDUpV7EK7CM",
         "kind": "video",
-        "title": "CDPR answers our questions about Witcher 4 new trailer [Exclusive]",
-        "by": "FYNG - Find Your Next Game",
-        "thumb": "https://i.ytimg.com/vi/cYkYPbFvzII/maxresdefault.jpg"
+        "title": "Animaly Zone: FOR THE BABY! - Official Trailer",
+        "by": "Indie Games Hub",
+        "thumb": "https://i.ytimg.com/vi/yDUpV7EK7CM/maxresdefault.jpg"
       },
-      "random": true,
-      "added": "2026-12-12",
-      "focus": {
-        "x": 0.537,
-        "y": 0.171
-      },
-      "nodes": [
-        "games",
-        "the-witcher-4",
-        "fantasy",
-        "rpg",
-        "release-date",
-        "open-world",
-        "trailer",
-        "pc",
-        "interview"
-      ]
-    },
-    {
-      "id": "rdr-after-more-than-3-years-in-early-access",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "upcoming",
-      "importance": 2,
-      "title": "Witchfire 1.0 launch date set",
-      "dek": "The Astronauts' RPG shooter leaves early access in February.",
-      "body": [
-        "It combines guns, powers and puzzles with roguelite play.",
-        "The source text gives February 16 for the launch."
-      ],
-      "date": "2026-12-11",
-      "when": "2017-02-16",
-      "tags": [
-        "witchfire"
-      ],
-      "genre": "RPG shooter",
-      "source": "PC Gamer",
-      "url": "https://pcgamer.com/games/fps/after-more-than-3-years-in-early-access-witchfire-the-rpg-shooter-where-you-do-murders-for-the-vatican-is-set-to-launch-in-february",
-      "image": "https://cdn.mos.cms.futurecdn.net/9kHrVWkvexSA3zchspfSgN-1920-80.jpg",
-      "random": true,
-      "added": "2026-12-12",
-      "photos": [
-        "https://cdn.mos.cms.futurecdn.net/9kHrVWkvexSA3zchspfSgN-1920-80.jpg",
-        "https://img.youtube.com/vi/TPX_zvZ497s/maxresdefault.jpg",
-        "https://img.youtube.com/vi/CDHGXgIDUSA/maxresdefault.jpg"
-      ],
-      "focus": {
-        "x": 0.493,
-        "y": 0.156
-      },
-      "nodes": [
-        "games",
-        "witchfire",
-        "roguelite",
-        "rpg",
-        "fps",
-        "puzzle",
-        "release-date",
-        "early-access",
-        "pc"
-      ]
-    },
-    {
-      "id": "rdr-fromsoftware-announces-armored-core-6-fo",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "upcoming",
-      "importance": 2,
-      "title": "Armored Core: Prisoner's Vigil announced for 2027",
-      "dek": "FromSoftware's follow-up promises a branching story and co-op.",
-      "body": [
-        "The trailer shows a yellow mech with a katana-style melee weapon.",
-        "It follows Armored Core 6's themes."
-      ],
-      "date": "2026-12-10",
-      "tags": [
-        "armored core",
-        "fromsoftware"
-      ],
-      "genre": "Mech action",
-      "source": "PC Gamer",
-      "url": "https://pcgamer.com/games/action/fromsoftware-announces-armored-core-6-follow-up-prisoners-vigil",
-      "image": "https://cdn.mos.cms.futurecdn.net/M4t3obqZ265kThQrcF47Ga-1920-80.jpg",
-      "video": {
-        "id": "F5d_0lerlL8",
-        "kind": "video",
-        "title": "ARMORED CORE PRISONER'S VIGIL | Announcement Trailer",
-        "by": "Bandai Namco Entertainment America",
-        "thumb": "https://i.ytimg.com/vi/F5d_0lerlL8/maxresdefault.jpg"
-      },
-      "random": true,
-      "added": "2026-12-12",
-      "photos": [
-        "https://cdn.mos.cms.futurecdn.net/M4t3obqZ265kThQrcF47Ga-1920-80.jpg",
-        "https://img.youtube.com/vi/F5d_0lerlL8/maxresdefault.jpg",
-        "https://cdn.mos.cms.futurecdn.net/VLwsEqtf7CTbbRpTaCR2o9-1600-80.jpg",
-        "https://cdn.mos.cms.futurecdn.net/4nLQ58skJBLNYyDwvEKpq9-1600-80.jpg",
-        "https://cdn.mos.cms.futurecdn.net/TxQKidDCekYZ5oiBA4Beq9-1600-80.jpg"
-      ],
-      "nodes": [
-        "games",
-        "armored-core-prisoners-vigil",
-        "sci-fi",
-        "mech",
-        "action-rpg",
-        "co-op",
-        "trailer",
-        "release-date",
-        "fromsoftware"
-      ]
-    },
-    {
-      "id": "rdr-hollow-knight-silksong-player-counts-exp",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "live",
-      "importance": 2,
-      "title": "Silksong's Sea of Sorrow draws 250k Steam players",
-      "dek": "Free expansion nearly doubles the game's player count.",
-      "body": [
-        "Launch peak on PC was nearly 600k players.",
-        "The expansion is free, as will be future ones."
-      ],
-      "date": "2026-12-11",
-      "tags": [
-        "silksong",
-        "dlc"
-      ],
-      "source": "GamesRadar+",
-      "url": "https://gamesradar.com/games/action/hollow-knight-silksong-player-counts-explode-on-steam-to-celebrate-the-launch-of-sea-of-sorrow-dlc",
-      "image": "https://cdn.mos.cms.futurecdn.net/dMHK7T7ccjFjyV5QbRHtCf-1920-80.jpg",
-      "random": true,
-      "added": "2026-12-12",
-      "nodes": [
-        "games",
-        "hollow-knight-silksong",
-        "metroidvania",
-        "dlc",
-        "indie",
-        "pc",
-        "soulslike",
-        "adventure",
-        "business-news"
-      ]
+      "reel": true,
+      "about": "A game about guarding a border in a world ruled by animals after a war with humans. You play a bear who checks travelers' tickets, identities, vehicles and license plates. The aim is to spot humans disguised as animals. The trailer shows these inspection tasks."
     },
     {
       "id": "trl-halo-campaign-evolved-firefight-update",
@@ -3449,6 +4486,35 @@
         "x": 0.466,
         "y": 0.28
       }
+    },
+    {
+      "id": "trl-palworld-tower-bosses-will-soon-be-by-your-s",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 1,
+      "title": "Palworld – 'Tower Bosses Will Soon Be By Your Side' Trailer",
+      "dek": "Trailer from IGN's channel.",
+      "body": [
+        "Check out the Tower Bosses Will Soon Be By Your Side trailer for Palworld's Side by Side Update, the hit open-world survival RPG developed by Pocket Pair. Players can soon experience the new Side by Side update that allows players to recruit the tower bosses as allies.",
+        "That is IGN's own description of the video."
+      ],
+      "date": "2026-12-12",
+      "tags": [
+        "trailer"
+      ],
+      "source": "IGN",
+      "url": "https://www.youtube.com/watch?v=y5R8AwlhW3g",
+      "image": "https://i.ytimg.com/vi/y5R8AwlhW3g/maxresdefault.jpg",
+      "video": {
+        "id": "y5R8AwlhW3g",
+        "kind": "video",
+        "title": "Palworld - Official 'Tower Bosses Will Soon Be By Your Side' Trailer",
+        "by": "IGN",
+        "thumb": "https://i.ytimg.com/vi/y5R8AwlhW3g/maxresdefault.jpg"
+      },
+      "reel": true,
+      "about": "A game update about Palworld, the open-world survival RPG from Pocket Pair. The Side by Side Update lets players recruit the tower bosses as allies. This trailer shows that change."
     },
     {
       "id": "trl-happy-holidays-finals",
@@ -3513,6 +4579,37 @@
       "about": "A game update about Hollow Knight: Silksong, in which Hornet explores the forgotten ocean beneath Pharloom. Sea of Sorrow, a nautically themed expansion, adds new areas, bosses and tools. The launch trailer shows them."
     },
     {
+      "id": "trl-pain-t-release-date",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 1,
+      "title": "PAIN(T) – Release Date Trailer",
+      "dek": "Trailer from Indie Games Hub's channel.",
+      "body": [
+        "PAIN(T) will be released on 9 February 2027 for PC.",
+        "You have one job: paint the wall yellow. All of it. PAIN(T) is a co-op dystopian comedy for 1-8 colleagues sharing one shaky lift, with proximity voice chat. Whoever drives it ruins everyone's stroke. Buy bigger rollers, and try not to ask what the doors are for.",
+        "That is Indie Games Hub's own description of the video."
+      ],
+      "date": "2026-12-11",
+      "tags": [
+        "trailer",
+        "release date"
+      ],
+      "source": "Indie Games Hub",
+      "url": "https://www.youtube.com/watch?v=NfhV7o7M_VQ",
+      "image": "https://i.ytimg.com/vi/NfhV7o7M_VQ/maxresdefault.jpg",
+      "video": {
+        "id": "NfhV7o7M_VQ",
+        "kind": "video",
+        "title": "PAIN(T) - Official Release Date Trailer",
+        "by": "Indie Games Hub",
+        "thumb": "https://i.ytimg.com/vi/NfhV7o7M_VQ/maxresdefault.jpg"
+      },
+      "reel": true,
+      "about": "A game about painting a wall yellow, all of it, from a shaky lift shared by 1 to 8 co-op colleagues. It is a dystopian comedy with proximity voice chat. Whoever drives the lift ruins everyone's strokes. The trailer announces a PC release on February 9, 2027."
+    },
+    {
       "id": "trl-resident-evil-requiem-echoes-of-spencer-reve",
       "franchise": "radar",
       "kind": "game",
@@ -3548,37 +4645,38 @@
       }
     },
     {
-      "id": "trl-resident-evil-veronica-2nd",
+      "id": "trl-star-wars-knights-of-old-republic-remake-ann",
       "franchise": "radar",
       "kind": "game",
       "status": "out",
-      "importance": 3,
-      "title": "Resident Evil Veronica – 2nd Trailer",
-      "dek": "Trailer from PlayStation's channel.",
+      "importance": 1,
+      "title": "STAR WARS: Knights of the Old Republic Remake – Announcement Trailer",
+      "dek": "Trailer from Xbox's channel.",
       "body": [
-        "Survive the Deranged Terror Resident Evil Veronica is a remake of 2000's Resident Evil Code: Veronica. This new title preserves the essence of the original game, while introducing modernized gameplay, a reimagined storyline, and vividly detailed graphics. In 2027, madness and intrigue, love and hate all combine to create a chilling new entry in survival horror. For more official news and updates, follow us on:",
-        "Resident Evil Veronica Release Date: Fall 2027",
-        "That is PlayStation's own description of the video."
+        "Rediscover a deeply narrative-driven RPG in STAR WARS: Knights of the Old Republic Remake™, created by Saber Interactive, in collaboration with Lucasfilm Games. Rebuilt from the ground up, this remake brings one of the most beloved STAR WARS™ adventures to the modern age.",
+        "Four thousand years before the Galactic Empire, hundreds of Jedi Knights have fallen in battle against the ruthless Sith. You begin as a soldier of the Republic, drawn into a mystery at the heart of the Force. As the last hope of the Jedi Order, can you master the power of the Force to save the Republic, or will you fall to the lure of the dark side?",
+        "That is Xbox's own description of the video."
       ],
       "date": "2026-12-11",
       "tags": [
-        "trailer"
+        "trailer",
+        "announcement"
       ],
-      "source": "PlayStation",
-      "url": "https://www.youtube.com/watch?v=GpwsYZO64JU",
-      "image": "https://i.ytimg.com/vi/GpwsYZO64JU/maxresdefault.jpg",
+      "source": "Xbox",
+      "url": "https://www.youtube.com/watch?v=IB3B7MAv15w",
+      "image": "https://i.ytimg.com/vi/IB3B7MAv15w/maxresdefault.jpg",
       "video": {
-        "id": "GpwsYZO64JU",
+        "id": "IB3B7MAv15w",
         "kind": "video",
-        "title": "Resident Evil Veronica - 2nd Trailer | PS5 Games",
-        "by": "PlayStation",
-        "thumb": "https://i.ytimg.com/vi/GpwsYZO64JU/maxresdefault.jpg"
+        "title": "STAR WARS: Knights of the Old Republic Remake™ | Announcement Trailer",
+        "by": "XBOX",
+        "thumb": "https://i.ytimg.com/vi/IB3B7MAv15w/maxresdefault.jpg"
       },
       "reel": true,
-      "about": "A game about survival horror, Resident Evil Veronica is Capcom's remake of 2000's Resident Evil Code: Veronica, with a reimagined storyline and modernized gameplay. This second trailer, shown at The Game Awards, confirms PS5, Switch 2, Xbox Series X|S and PC, with a fall 2027 release.",
+      "about": "A game about a Republic soldier drawn into a mystery at the heart of the Force, four thousand years before the Empire. This is a remake of the Star Wars RPG, rebuilt from the ground up. Saber Interactive makes it in collaboration with Lucasfilm Games. The trailer is its announcement.",
       "focus": {
-        "x": 0.723,
-        "y": 0.099
+        "x": 0.223,
+        "y": 0.314
       }
     },
     {
@@ -3615,36 +4713,6 @@
         "x": 0.703,
         "y": 0.216
       }
-    },
-    {
-      "id": "trl-duskbloods-release-date",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "out",
-      "importance": 2,
-      "title": "The Duskbloods – Release Date Trailer – The Game Awards 2026",
-      "dek": "Trailer from GameTrailers' channel; the same one is on IGN and Nintendo.",
-      "body": [
-        "Not long to go now! Get a fresh look at The Duskbloods, the brand new multiplayer RPG from FromSoftware. Become a Bloodsworn of Dusk, a supernatural being imbued with special abilities by the power of blood, and leap into online battles of up to eight players. The Bloodsworn have been summoned to do battle at the Dusk of Humanity.",
-        "That is GameTrailers' own description of the video. The same trailer is on IGN and Nintendo too; one upload is shown, and the channels take turns."
-      ],
-      "date": "2026-12-10",
-      "tags": [
-        "trailer",
-        "release date"
-      ],
-      "source": "GameTrailers",
-      "url": "https://www.youtube.com/watch?v=_qIJaMTmutE",
-      "image": "https://i.ytimg.com/vi/_qIJaMTmutE/maxresdefault.jpg",
-      "video": {
-        "id": "_qIJaMTmutE",
-        "kind": "video",
-        "title": "The Duskbloods - Official Release Date Trailer | The Game Awards 2026",
-        "by": "GameTrailers",
-        "thumb": "https://i.ytimg.com/vi/_qIJaMTmutE/maxresdefault.jpg"
-      },
-      "reel": true,
-      "about": "A game about the Bloodsworn of Dusk, supernatural beings given special abilities by the power of blood, who fight at the Dusk of Humanity. This trailer gives the release date for FromSoftware's multiplayer RPG, which has online battles of up to eight players."
     },
     {
       "id": "trl-final-fantasy-vii-revelation-battle-for-plan",
@@ -4258,6 +5326,38 @@
       "added": "2026-12-07"
     },
     {
+      "id": "sht-colosseum-a-every-point-counts-the-first-des",
+      "franchise": "descendant",
+      "kind": "game",
+      "status": "out",
+      "importance": 1,
+      "title": "Colosseum-A: Every Point Counts – The First Descendant",
+      "dek": "Short from The First Descendant's channel.",
+      "body": [
+        "Every point counts in Colosseum-A. Occupy bases, rack up Tactical Points, and set up a last-minute comeback. Now live with the December 10 update.",
+        "From The First Descendant's channel."
+      ],
+      "date": "2026-12-11",
+      "tags": [
+        "short"
+      ],
+      "source": "The First Descendant",
+      "url": "https://www.youtube.com/shorts/i52SBwNWGi0",
+      "image": "https://i.ytimg.com/vi/i52SBwNWGi0/oar2.jpg",
+      "video": {
+        "id": "i52SBwNWGi0",
+        "kind": "short",
+        "title": "Colosseum-A: Every Point Counts | The First Descendant",
+        "by": "The First Descendant",
+        "thumb": "https://i.ytimg.com/vi/i52SBwNWGi0/oar2.jpg"
+      },
+      "reel": true,
+      "focus": {
+        "x": 0.5,
+        "y": 0
+      }
+    },
+    {
       "id": "sht-factions-welcome-to-marathon",
       "franchise": "radar",
       "kind": "game",
@@ -4753,6 +5853,265 @@
       },
       "reel": true,
       "added": "2026-12-08"
+    },
+    {
+      "id": "mag-insideedition-5don8ggzt2k",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "How Beloved Punch The Monkey Died",
+      "dek": "Punch, the snow monkey who became the best-known resident of Japan's Ichikawa City Zoo, has died.",
+      "body": [
+        "The world woke up to the sad news today of the death of Punch the monkey. The little primate captured hearts when he became attached to a stuffed orangutan toy after the other monkeys initially shunned him. The snow monkey gained a viral following, becoming the most famous resident at Japan's Ichikawa City Zoo. But vets at the zoo knew something was wrong after Punch lost his appetite earlier this week.",
+        "That is Inside Edition's own description of the video."
+      ],
+      "date": "2026-12-11",
+      "tags": [
+        "culture",
+        "video"
+      ],
+      "source": "Inside Edition",
+      "url": "https://www.youtube.com/watch?v=5don8GgzT2k",
+      "image": "https://i.ytimg.com/vi/5don8GgzT2k/maxresdefault.jpg",
+      "video": {
+        "id": "5don8GgzT2k",
+        "kind": "video",
+        "title": "How Beloved Punch The Monkey Died",
+        "by": "Inside Edition",
+        "thumb": "https://i.ytimg.com/vi/5don8GgzT2k/maxresdefault.jpg"
+      },
+      "about": "Punch, the snow monkey who became the best-known resident of Japan's Ichikawa City Zoo, has died. He won a viral following after the other monkeys first shunned him and he became attached to a stuffed orangutan toy. Vets at the zoo knew something was wrong when he lost his appetite earlier this week. The news of his death reached people around the world today.",
+      "added": "2026-12-13",
+      "focus": {
+        "x": 0.207,
+        "y": 0.318
+      },
+      "nodes": [
+        "culture",
+        "punch-the-monkey",
+        "wholesome",
+        "japan",
+        "trend",
+        "animals",
+        "cozy",
+        "sad"
+      ]
+    },
+    {
+      "id": "mag-variety-tj9xzt7afso",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 1,
+      "title": "‘The Office’ cast debates whether a reboot should happen",
+      "dek": "Short from Variety's channel.",
+      "body": [
+        "From Variety's channel."
+      ],
+      "date": "2026-12-11",
+      "tags": [
+        "culture",
+        "short"
+      ],
+      "source": "Variety",
+      "url": "https://www.youtube.com/shorts/tJ9xzT7afso",
+      "image": "https://i.ytimg.com/vi/tJ9xzT7afso/oar2.jpg",
+      "video": {
+        "id": "tJ9xzT7afso",
+        "kind": "short",
+        "title": "‘The Office’ cast debates whether a reboot should happen",
+        "by": "Variety",
+        "thumb": "https://i.ytimg.com/vi/tJ9xzT7afso/oar2.jpg"
+      },
+      "added": "2026-12-13",
+      "focus": {
+        "x": 0.466,
+        "y": 0.192
+      },
+      "nodes": [
+        "culture",
+        "comedic",
+        "trend",
+        "reboot",
+        "the-office",
+        "interview",
+        "short"
+      ]
+    },
+    {
+      "id": "mag-pagesix-au-e3wgw6fm",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 1,
+      "title": "Sienna Spiro stuns on the carpet at iHeartRadio’s 2026 Jingle Ball",
+      "dek": "Short from Page Six's channel.",
+      "body": [
+        "Oh, hello! Sienna Spiro stuns on the carpet at iHeartRadio’s 2026 Jingle Ball at Madison Square Garden.",
+        "Page Six is your source for celebrity news, gossip, entertainment, pop culture, photos, video and more.",
+        "From Page Six's channel."
+      ],
+      "date": "2026-12-12",
+      "tags": [
+        "culture",
+        "short"
+      ],
+      "source": "Page Six",
+      "url": "https://www.youtube.com/shorts/AU-e3wgW6fM",
+      "image": "https://i.ytimg.com/vi/AU-e3wgW6fM/oar2.jpg",
+      "video": {
+        "id": "AU-e3wgW6fM",
+        "kind": "short",
+        "title": "Sienna Spiro stuns on the carpet at iHeartRadio’s 2026 Jingle Ball #shorts",
+        "by": "Page Six",
+        "thumb": "https://i.ytimg.com/vi/AU-e3wgW6fM/oar2.jpg"
+      },
+      "added": "2026-12-13",
+      "focus": {
+        "x": 0.551,
+        "y": 0.201
+      },
+      "nodes": [
+        "culture",
+        "sienna-spiro",
+        "glamorous",
+        "celebrity-gossip",
+        "photoshoot",
+        "fashion",
+        "iheartradio-jingle-ball",
+        "short"
+      ]
+    },
+    {
+      "id": "mag-ft-h70zq7fctec",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 1,
+      "title": "How the plan to topple Iran's regime fell apart – FT",
+      "dek": "Short from Financial Times's channel.",
+      "body": [
+        "What really happened in Kurdistan when Israel and the US launched their assault on the Islamic Republic?⁠ ⁠",
+        "► Enjoying FT content? Get a daily slice of the very best FT journalism with FT Edit. Free for 30 days then just £4.99 a month",
+        "From Financial Times's channel."
+      ],
+      "date": "2026-12-12",
+      "tags": [
+        "business",
+        "short"
+      ],
+      "source": "Financial Times",
+      "url": "https://www.youtube.com/shorts/h70ZQ7FcTEc",
+      "image": "https://i.ytimg.com/vi/h70ZQ7FcTEc/oar2.jpg",
+      "video": {
+        "id": "h70ZQ7FcTEc",
+        "kind": "short",
+        "title": "How the plan to topple Iran's regime fell apart | FT #shorts",
+        "by": "Financial Times",
+        "thumb": "https://i.ytimg.com/vi/h70ZQ7FcTEc/oar2.jpg"
+      },
+      "added": "2026-12-13",
+      "focus": {
+        "x": 0.564,
+        "y": 0.314
+      },
+      "nodes": [
+        "business",
+        "politics",
+        "war",
+        "grim",
+        "dark",
+        "tense",
+        "business-news",
+        "financial-times",
+        "kurdistan",
+        "iran",
+        "israel",
+        "short"
+      ]
+    },
+    {
+      "id": "mag-verge-csncckmks9q",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 1,
+      "title": "Will AI interfaces be more like Windows or the multitouch screen?",
+      "dek": "Short from The Verge's channel.",
+      "body": [
+        "Will AI interfaces be more like Windows or the multitouch screen? Windows enabled an entire generation of computing devices, while multitouch became a defining part of the smartphone era.",
+        "From The Verge's channel."
+      ],
+      "date": "2026-12-12",
+      "tags": [
+        "tech",
+        "short"
+      ],
+      "source": "The Verge",
+      "url": "https://www.youtube.com/shorts/csncCkmks9Q",
+      "image": "https://i.ytimg.com/vi/csncCkmks9Q/oar2.jpg",
+      "video": {
+        "id": "csncCkmks9Q",
+        "kind": "short",
+        "title": "Will AI interfaces be more like Windows or the multitouch screen?  #Vergecast",
+        "by": "The Verge",
+        "thumb": "https://i.ytimg.com/vi/csncCkmks9Q/oar2.jpg"
+      },
+      "added": "2026-12-13",
+      "focus": {
+        "x": 0.517,
+        "y": 0.344
+      },
+      "nodes": [
+        "tech",
+        "ai",
+        "opinion",
+        "multitouch",
+        "windows",
+        "short"
+      ]
+    },
+    {
+      "id": "mag-insideedition-m8cxyeldwpy",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 1,
+      "title": "What Is Alpha-Gal Syndrome?",
+      "dek": "Short from Inside Edition's channel.",
+      "body": [
+        "Allergist Dr. Zachary Rubin told Inside Edition Digital that Alpha Gal syndrome is spread by tick bites.",
+        "From Inside Edition's channel."
+      ],
+      "date": "2026-12-13",
+      "tags": [
+        "culture",
+        "short"
+      ],
+      "source": "Inside Edition",
+      "url": "https://www.youtube.com/shorts/M8CXyeldwpY",
+      "image": "https://i.ytimg.com/vi/M8CXyeldwpY/oar2.jpg",
+      "video": {
+        "id": "M8CXyeldwpY",
+        "kind": "short",
+        "title": "What Is Alpha-Gal Syndrome? #shorts",
+        "by": "Inside Edition",
+        "thumb": "https://i.ytimg.com/vi/M8CXyeldwpY/oar2.jpg"
+      },
+      "added": "2026-12-13",
+      "focus": {
+        "x": 0.447,
+        "y": 0.456
+      },
+      "nodes": [
+        "culture",
+        "science",
+        "alpha-gal-syndrome",
+        "tick-borne-illness",
+        "health",
+        "short"
+      ]
     },
     {
       "id": "mag-pagesix-5zbrz0lhcji",
@@ -9799,6 +11158,229 @@
       ]
     },
     {
+      "id": "ps-marieclaire-princess-lilibet-is-very-talented-at-a-special-s",
+      "franchise": "shoots",
+      "kind": "shoot",
+      "status": "out",
+      "importance": 2,
+      "title": "Princess Lilibet Is \"Very\" Talented at a Special Skill",
+      "dek": "Earlier this week, Meghan Markle attended an engagement alongside Prince Harry, during which she embraced her London girl style , as well as one of Winter 2026's coat trends.",
+      "body": [
+        "Earlier this week, Meghan Markle attended an engagement alongside Prince Harry, during which she embraced her London girl style , as well as one of Winter 2026's coat trends. While meeting Team U.K. athletes who are set to compete at the 2027 Invictus Games , the Duchess of Sussex got candid about one of daughter Princess Lilibet's special skills .",
+        "As reported by Hello! magazine, Duchess Meghan spoke to British veteran Suzanne Cumberland at the Royal British Legion's Battle Back Centre on December 11. According to the outlet, Cumberland revealed, \"[Meghan] said Lili is also a very fast runner.\"",
+        "At the same engagement, the Duchess of Sussex opened up about son Archie 's recent sporting endeavors, too."
+      ],
+      "date": "2026-12-13",
+      "tags": [
+        "Fashion",
+        "photoshoot"
+      ],
+      "source": "Marie Claire",
+      "url": "https://marieclaire.com/celebrity/royals/meghan-markle-reveals-princess-lilibet-very-talented-special-skill-charlotte",
+      "image": "https://cdn.mos.cms.futurecdn.net/UZKP8hjNzX6x7jnMs3sQ4e-1600-80.jpg",
+      "added": "2026-12-13",
+      "photos": [
+        "https://cdn.mos.cms.futurecdn.net/UZKP8hjNzX6x7jnMs3sQ4e-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/WtQJPwtaKwAuavdkxiCamN-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/qCDWdBvyyv7hQZ5Te7FjnL-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/bnxAkEUB683csQ9nkqHHnJ-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/ccUZi97gD4ZANGt9WFPD5H-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/pm6qzkyP2K4pFcxHBd9K3W-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/Cz7zgdf9YyiYnvuwu8KxFM-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/sEJvjAirxUEoESsStxWePP-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/KrzUGbgbkebzhekRu5Q4sR-1600-80.jpg"
+      ],
+      "focus": {
+        "x": 0.465,
+        "y": 0.246
+      },
+      "nodes": [
+        "photoshoot",
+        "people",
+        "royal-family",
+        "fashion",
+        "celebrity-gossip",
+        "wholesome",
+        "princess-lilibet",
+        "meghan-markle",
+        "prince-harry",
+        "trend"
+      ]
+    },
+    {
+      "id": "ps-elle-amal-clooney-s-dazzling-red-gown-brings-a-dose-o",
+      "franchise": "shoots",
+      "kind": "shoot",
+      "status": "out",
+      "importance": 2,
+      "title": "Amal Clooney’s Dazzling Red Gown Brings a Dose of Holiday Glamour to the Vatican",
+      "dek": "On Saturday, December 12, Amal Clooney attended the XXXIV Vatican Christmas Concert in Vatican City alongside her husband, George…",
+      "body": [
+        "On Saturday, December 12, Amal Clooney attended the XXXIV Vatican Christmas Concert in Vatican City alongside her husband, George Clooney, where she made a glamorous entrance in a head-turning red gown.",
+        "Covered in shimmering red sequins, the sleeveless dress featured a sweetheart neckline, thin spaghetti straps, and a skirt with cascading ruffles. Amal chose the festive Armani gown for a poignant reason: to pay tribute to the late designer.",
+        "“Amal honored Giorgio Armani in a beautiful red Armani dress, a design he conceived before his passing,” hairstylist Dimitris Giannetos told Vogue . “The red felt perfect for the season.”"
+      ],
+      "date": "2026-12-13",
+      "tags": [
+        "Fashion",
+        "photoshoot"
+      ],
+      "source": "ELLE",
+      "url": "https://elle.com/culture/celebrities/a74687247/amal-clooney-red-armani-gown-vatican-christmas-concert-details",
+      "image": "https://hips.hearstapps.com/hmg-prod/images/e27431e8-42f0-4063-a241-701b3ba5a8f6.jpeg?resize=1600:*",
+      "added": "2026-12-13",
+      "photos": [
+        "https://hips.hearstapps.com/hmg-prod/images/e27431e8-42f0-4063-a241-701b3ba5a8f6.jpeg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/71410aa9-0642-4480-803a-28c3de9014c3.jpeg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/e453fcb0-72ba-46e1-ab1e-acc07052d85a.jpeg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/6df8dd5e-5e9d-4fef-a5f6-9e4e13ad4a58.jpeg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/4eceef55-f817-415d-aa97-b76f6fb9d0df.jpeg?resize=1600:*"
+      ],
+      "focus": {
+        "x": 0.327,
+        "y": 0.137
+      },
+      "nodes": [
+        "photoshoot",
+        "people",
+        "amal-clooney",
+        "glamorous",
+        "fashion",
+        "celebrity-gossip",
+        "giorgio-armani",
+        "armani",
+        "george-clooney",
+        "vatican",
+        "season"
+      ]
+    },
+    {
+      "id": "ps-marieclaire-meghan-markle-delivers-her-take-on-london-girl-s",
+      "franchise": "shoots",
+      "kind": "shoot",
+      "status": "out",
+      "importance": 2,
+      "title": "Meghan Markle Delivers Her Take on London Girl Style",
+      "dek": "Meghan Markle moved back to the U.K. from California just a few months ago, but her closet was seemingly ready for the major change.",
+      "body": [
+        "Meghan Markle moved back to the U.K. from California just a few months ago, but her closet was seemingly ready for the major change. For an outing with Prince Harry on December 11, the Duchess of Sussex delivered her own take on London girl style , while incorporating one of Winter 2026 's most popular coat trends .",
+        "For an appearance at the Royal British Legion 's Battle Back Centre, Duchess Meghan wore Uniqlo : C's—designer Clare Waight Keller 's collaboration with the brand—Stand Collar Dress in Navy. Waight Keller, of course, designed the Duchess of Sussex's royal wedding gown while she was the artistic director at Givenchy.",
+        "The affordable dress was recently reduced to $29.90. While Meghan's navy shade has already sold out, the dress remains available to shop in blue and beige."
+      ],
+      "date": "2026-12-13",
+      "tags": [
+        "Fashion",
+        "photoshoot"
+      ],
+      "source": "Marie Claire",
+      "url": "https://marieclaire.com/celebrity/royals/meghan-markle-london-girl-style-uniqlo-dress-winter-2026-coat-trend",
+      "image": "https://cdn.mos.cms.futurecdn.net/cYHFaGwCau9x9D89QkaU5W-1600-80.jpg",
+      "added": "2026-12-13",
+      "photos": [
+        "https://cdn.mos.cms.futurecdn.net/cYHFaGwCau9x9D89QkaU5W-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/UCwXNNDSJGbUS2zenPP8xV-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/G96xcdcGT6KtcrLGPFivcV-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/LeEj9Qnv58kgrXnPWvQnb6-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/quTsTEfjAGntmdZmWhRWjJ-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/8mRXSAACDXQm39zYwEwEbg-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/hr2DCsq964cH8XDdS9BHEF-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/cmx4hKL5wDbjSXCEEc6nxV-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/EeyQa7desTban5vPYsSU4W-1600-80.webp",
+        "https://cdn.mos.cms.futurecdn.net/yJvRzgMmHUV8TVMpR4o8U5-1600-80.webp",
+        "https://cdn.mos.cms.futurecdn.net/y7ufrvXLpM6UfJ28rMQBv8-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/YCfjegHWESZESiHtcM5ctA-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/jHaXvrF5fXyyydyDrVcKNM-1600-80.webp",
+        "https://cdn.mos.cms.futurecdn.net/UgBMKUFBaYMRhihfNFWdhA-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/ncY8noPpAwGXk47uAif3uY-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/3TMHsHsqMZy7vEWtGk6ABW-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/e8WzGHFPYbZkZCRra54j3Z-1600-80.webp",
+        "https://cdn.mos.cms.futurecdn.net/9f8yeuWUwyQsmsVTivFUgZ-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/HkdKyTKDEFjRxf8G2rgqwf-1600-80.jpg"
+      ],
+      "focus": {
+        "x": 0.44,
+        "y": 0.21
+      },
+      "nodes": [
+        "photoshoot",
+        "people",
+        "meghan-markle",
+        "fashion",
+        "trend",
+        "glamorous",
+        "royal-family",
+        "uniqlo",
+        "clare-waight-keller",
+        "celebrity-gossip",
+        "prince-harry",
+        "brand"
+      ]
+    },
+    {
+      "id": "ps-elle-a-complete-timeline-of-george-clooney-and-amal-c",
+      "franchise": "shoots",
+      "kind": "shoot",
+      "status": "out",
+      "importance": 2,
+      "title": "A Complete Timeline of George Clooney and Amal Clooney’s Relationship",
+      "dek": "Every item on this page was chosen by an ELLE editor.",
+      "body": [
+        "Every item on this page was chosen by an ELLE editor. We may earn commission on some of the items you choose to buy.",
+        "After 10 years together, George and Amal Clooney seem like one of the most stable couples in Hollywood—and also one of the most glamorous. Before their marriage, George did not seem very interested in settling down, and Amal was making waves as an activist and human rights lawyer. After living their very separate lives, it’s now hard to imagine them apart.",
+        "Hands down, these two are one of the most inspirational couples in Hollywood. Here’s a look back at their epic romance."
+      ],
+      "date": "2026-12-13",
+      "tags": [
+        "Fashion",
+        "photoshoot"
+      ],
+      "source": "ELLE",
+      "url": "https://elle.com/culture/celebrities/a42561172/amal-and-george-clooney-relationship-timeline",
+      "image": "https://hips.hearstapps.com/hmg-prod/images/64365326-02f8-4eb7-9278-75742e5d909f.jpeg?resize=1600:*",
+      "added": "2026-12-13",
+      "photos": [
+        "https://hips.hearstapps.com/hmg-prod/images/64365326-02f8-4eb7-9278-75742e5d909f.jpeg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/0006545b-0de5-45a1-a9ee-5cdd1a70dd71.jpeg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/0ea51835-38a0-42ce-9371-ceca94efb57d.jpeg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/15167ce1-7b6a-419f-86df-a2d57ffd440d.jpeg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/828c20dd-7947-4d85-899b-7b55040bdbf0.jpeg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/dbb05c9f-818b-4f49-99e9-06b838509e62.jpeg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/9364de84-8f92-43f9-9a64-bdbad8641e2d.jpeg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/a0bbc0ca-5263-4f65-91ab-cdc680b8dfb3.jpeg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/77bdb684-e41e-47cd-b6fd-b4cedd87faf5.jpeg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/dba36a75-3976-4a9f-a3b1-142e6a267c33.jpeg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/98073232-9477-4b30-9e31-7497729a3225.jpeg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/170e8bb7-ca08-4286-9a31-2afa4d1ed369.jpeg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/329d910a-d285-445a-ab85-94dea8dbec3d.jpeg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/3c7c12fb-1f3d-467f-ad0e-aaf40b5d6bb0.jpeg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/amal-clooney-and-george-clooney-attend-the-wedding-of-news-photo-1674097471.jpg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/actor-george-clooney-and-his-wife-lebanese-british-news-photo-1674098430.jpg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/honoree-george-clooney-and-amal-clooney-attend-the-45th-news-photo-1674098547.jpg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/amal-clooney-and-george-clooney-are-seen-arriving-ahead-of-news-photo-1693318203.jpg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/amal-clooney-and-george-clooney-attend-the-mgm-seattle-news-photo-1702140360.jpg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/george-clooney-and-amal-clooney-attend-the-uk-premiere-of-news-photo-1702140547.jpg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/amal-clooney-and-george-clooney-attend-the-wolfs-red-carpet-news-photo-1725308007.jpg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/amal-clooney-and-george-clooney-attend-the-2024-albie-news-photo-1727439106.jpg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/03550158-e5ca-4ea9-9631-6bbb2f8e6dfb.jpeg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/3fcfd2f4-10a6-4a7e-a01b-ae3d49d71a38.jpeg?resize=1600:*"
+      ],
+      "focus": {
+        "x": 0.529,
+        "y": 0.153
+      },
+      "nodes": [
+        "photoshoot",
+        "people",
+        "romance",
+        "celebrity-gossip",
+        "glamorous",
+        "amal-clooney",
+        "george-clooney",
+        "hollywood",
+        "epic"
+      ]
+    },
+    {
       "id": "ps-marieclaire-the-royal-family-takes-part-in-a-secret-traditio",
       "franchise": "shoots",
       "kind": "shoot",
@@ -11450,13 +13032,14 @@
     {
       "franchise": "descendant",
       "label": "Season 4 Episode 3",
-      "name": "Regular reruns return with a rebalance; Nightmare Launcher",
+      "name": "Regular reruns return with a rebalance; Nightmare Launcher r",
       "state": "expected",
       "window": "January 2027",
-      "now": "Hotfix 1.4.11b is live",
-      "source": "Steam",
+      "now": "1.4.11 is live",
+      "source": "Steam Community (The First Descendant)",
+      "url": "https://steamcommunity.com/app/2074920/announcements/",
       "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2074920/0d3a1011d4b069e509d8a5b0d712940c8e986576/capsule_616x353.jpg?t=1794892609",
-      "asked": "tfd-the-first-descendant-hotfix-1-4-11b",
+      "asked": "tfd-the-first-descendant-update-1-4-11",
       "video": {
         "id": "tLot3qGLic4",
         "kind": "video",
@@ -11466,20 +13049,21 @@
       },
       "also": [
         "https://www.youtube.com/watch?v=tLot3qGLic4",
-        "https://store.steampowered.com/news/app/2074920/view/1851729137117874",
-        "https://store.steampowered.com/news/app/2074920/view/1851729137113011"
+        "https://store.steampowered.com/news/app/2074920/view/1851729137113011",
+        "https://store.steampowered.com/news/app/2074920/view/1851729137117874"
       ]
     },
     {
       "franchise": "finals",
       "label": "Season 13",
       "state": "tba",
-      "source": "reachthefinals.com",
+      "now": "12.7.0 is live",
+      "source": "Steam",
       "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2073850/0048d02ed92d8c2aa38af578ddec7510ece8d034/capsule_616x353.jpg?t=1796292146",
-      "asked": "tf-nvidia-finally-launches-reflex-2-in-the",
+      "asked": "tf-jingle-blast-is-live-with-update-12-7-0",
       "also": [
-        "https://pcgamer.com/hardware/nvidia-finally-launches-reflex-2-in-the-finals-claims-up-to-74-percent-latency-reduction-and-hopefully-more-games-to-join-soon",
-        "https://store.steampowered.com/news/app/2073850/view/1851729137113873"
+        "https://store.steampowered.com/news/app/2073850/view/1851729137113873",
+        "https://pcgamer.com/hardware/nvidia-finally-launches-reflex-2-in-the-finals-claims-up-to-74-percent-latency-reduction-and-hopefully-more-games-to-join-soon"
       ]
     },
     {
@@ -11513,6 +13097,36 @@
       "also": [],
       "item": "zzz-version-3-4-the-finality-of-the-day-upda",
       "checked": "2026-12-12"
+    },
+    {
+      "franchise": "radar",
+      "label": "007 First Light (Switch 2)",
+      "state": "dated",
+      "at": "2027-03-18",
+      "source": "ioi.dk",
+      "url": "https://ioi.dk/007firstlightgame/news/2026/007-first-light-switch-2-date-confirmed",
+      "also": [],
+      "item": "trl-007-first-light-you-only-live-once-free-dlc",
+      "checked": "2026-12-13"
+    },
+    {
+      "franchise": "shoots",
+      "label": "The Perfect Couple Season 2:",
+      "state": "tba",
+      "source": "ELLE",
+      "item": "ps-elle-the-perfect-couple-season-2-everything-we-know",
+      "checked": "2026-12-13"
+    },
+    {
+      "franchise": "radar",
+      "label": "CINDER CITY closed beta",
+      "state": "expected",
+      "window": "March 2027",
+      "source": "Niche Gamer",
+      "url": "https://nichegamer.com/cinder-city-reveals-new-gameplay-and-closed-beta-for-2027/",
+      "also": [],
+      "item": "rdr-cinder-city-closed-beta-test-set-for-mar",
+      "checked": "2026-12-13"
     }
   ],
   "cover": {
@@ -11525,7 +13139,7 @@
     "url": "https://store.steampowered.com/app/4162040/",
     "trailer": 257520589
   },
-  "run": "morning",
+  "run": "full",
   "led": [
     "zzz-version-3-4-the-finality-of-the-day-upda",
     "cod-call-of-duty-modern-warfare-4-season-1-r",

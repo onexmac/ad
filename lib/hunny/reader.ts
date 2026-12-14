@@ -11,7 +11,8 @@
 //   ribbon:  a bookmark hangs from the top of the page while its paragraph is on screen: cloth, dropped and drawn back.
 //   select:  native selection, then Highlight / Quote / Copy. A quote becomes a picture to share.
 
-import { FRONT, type Block, type Book, type Lang, type Unit } from "./book";
+import { FRONT, inline, type Block, type Book, type Lang, type Unit } from "./book";
+import { BAR_MAX, holdVvv, typingNow, watchVvvCut } from "../../components/vvv/measure";
 import { drawings, join, partial, type Head, type Rest, type ShelfBook } from "./parts";
 import type { Pop } from "./popular";
 import { Clock, rubber, Spring, SPRINGS, Tracker } from "./spring";
@@ -40,7 +41,15 @@ import { GRAIN, grainTile } from "./grain";
 // a book's inside comes in (`inside`)
 // `fresh`: eva01 keeps nothing on the device, and every visit opens as a new reader's would (Marcos, 8 Dec: "eva01
 // should not have cache memory, always open as default view")
-export type HunnyData = { shelf: ShelfBook[]; base: string; fonts?: string; keep?: boolean; version?: string; changelog?: string; logUrl?: string; paceUrl?: string; bench?: boolean; start?: string; replay?: boolean; slow?: boolean; fresh?: boolean; /** a lab shows the gold reload key from the start, to be seen */ newer?: boolean; /** and the start's veil, as a returning reader sees it */ veil?: boolean; place?: Record<string, { u: string; i: number }>; packs?: Record<string, [string, number, number]> };
+export type HunnyData = { shelf: ShelfBook[]; base: string; fonts?: string; keep?: boolean; version?: string; changelog?: string; logUrl?: string; paceUrl?: string; bench?: boolean; start?: string; replay?: boolean; slow?: boolean; fresh?: boolean; /** a lab shows the gold reload key from the start, to be seen */ newer?: boolean; /** and the start's veil, as a returning reader sees it */ veil?: boolean; place?: Record<string, { u: string; i: number }>; packs?: Record<string, [string, number, number]>;
+  /** A reader whose words can be changed (a book of one's own, in a page of its own): where its place is kept, when it is
+   *  not Hunny's (`key`); the words changed so far, as the books are written (markdown), by "id:lang:unit:block",
+   *  each with the words it replaced, so a change lands only on the block it was made on (`edits`); where a change goes (`edit`, and with it the Edit key on a selection); and where the store goes
+   *  each time it is kept (`onStore`, so a place can follow the reader to another device). */
+  /** its name over the shelf (`name`, Hunny's when not said) */
+  name?: string; key?: string; edits?: Record<string, { md: string; was: string }>; edit?: (e: Edit) => void; onStore?: (json: string) => void };
+/** A change to a block's words: its book, language, unit and block, its words now and before, as markdown. */
+export type Edit = { book: string; lang: Lang; u: string; i: number; k: string; md: string; was: string };
 
 type FaceId = "news" | "garamond" | "literata" | "inter";
 type ThemeId = "paper" | "hunny" | "wood" | "night";
@@ -49,7 +58,21 @@ type Mode = "scroll" | "snap" | "pages";
  *  default, whatever was stored. `pop`: the book's popular quotes are underlined (popular.ts). `lang`: the language
  *  the books are read in, a setting like the typeface (Marcos, 4 Dec: "Can we have the language as a Aa feature
  *  instead of different book"); until it is chosen it is the device's. The app's own words stay in the device's. */
-type Settings = { size: number; face: FaceId; lead: number; theme: ThemeId; mode: Mode; picked?: number; pop: boolean; lang?: Lang };
+type Settings = {
+  size: number;
+  face: FaceId;
+  lead: number;
+  theme: ThemeId;
+  /** the way of reading now: the book in hand's own (`modes`) or else the one picked for every book (`home`) */
+  mode: Mode;
+  /** the way of reading picked for every book */
+  home?: Mode;
+  /** a book with a way of its own (a book whose words can be changed: Scroll unless another is picked in it) */
+  modes?: Record<string, Mode>;
+  picked?: number;
+  pop: boolean;
+  lang?: Lang;
+};
 const PICKED = 2; // 1: chosen while Snap was the default
 /** A place: a unit, a block in it and how far into the block (0 to 1). In pages, also the letter the page begins
  *  on (`c`, counted in the block's text), so a page kept through a change of type starts on the same words. `c`
@@ -107,6 +130,7 @@ const T = {
     noneMine: "The books you open come to lie here.", noneLib: "Every book is on your shelves.", noneOwn: "Nothing on this shelf.",
     coming: "This book is on its way", noBook: "This book could not be fetched. Try again in a moment.",
     noRest: "The rest of this book did not arrive. Tap here to ask for it again.",
+    revert: "Revert", saved: "Saved",
   },
   es: {
     contents: "Índice", settings: "Ajustes", share: "Compartir una cita",
@@ -128,6 +152,7 @@ const T = {
     noneMine: "Los libros que abrís vienen a quedar acá.", noneLib: "Todos los libros están en tus estantes.", noneOwn: "Nada en este estante.",
     coming: "Este libro está en camino", noBook: "No se pudo traer este libro. Probá de nuevo en un momento.",
     noRest: "El resto del libro no llegó. Tocá acá para pedirlo de nuevo.",
+    revert: "Revertir", saved: "Guardado",
   },
 };
 
@@ -144,6 +169,9 @@ const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const uid = () => Math.random().toString(36).slice(2, 10);
 
 const ICON = {
+  // Revert (a turn back) and Save (a tick): the keys of a reader whose words can be changed
+  undo: `<svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3.8L5.8 7 9 10.2"/><path d="M6.2 7H13a5 5 0 0 1 0 10H8.5"/></svg>`,
+  tick: `<svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.2 11.6l3.9 3.9 7.7-8.8"/></svg>`,
   toc: `<svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M3.5 6.5h15M9.5 11h9M3.5 15.5h15"/></svg>`,
   aa: `<svg width="24" height="22" viewBox="0 0 24 22" fill="currentColor" style="font-variation-settings:'opsz' 6"><text x="0" y="17" font-family="Bodoni Moda, Georgia, serif" font-weight="600" font-size="13">A</text><text x="9" y="17" font-family="Bodoni Moda, Georgia, serif" font-weight="600" font-size="19">A</text></svg>`,
   mark: `<svg width="18" height="22" viewBox="0 0 18 22" fill="none"><path d="M3.75 2.75h10.5v16.5L9 15.2l-5.25 4.05z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter"/><path class="bm-fill" d="M3.75 2.75h10.5v16.5L9 15.2l-5.25 4.05z" stroke-width="1.5"/></svg>`,
@@ -199,17 +227,24 @@ function deviceLang(): Lang {
   return "en";
 }
 
-function loadStore(fresh = false): Store {
+function loadStore(fresh = false, key = KEY): Store {
   const def: Store = { v: 3, s: { size: 19, face: "news", lead: 1, theme: "paper", mode: "pages", pop: true }, pos: {}, marks: [], highs: [] };
   if (fresh) return def;
   try {
-    const raw = localStorage.getItem(KEY);
+    const raw = localStorage.getItem(key);
     if (!raw) return def;
     const st = JSON.parse(raw) as Store;
     const s = { ...def.s, ...st.s };
     // Pages is where a reader starts (Marcos, 3 Dec: "pagination by default"). A way of reading stored before that
     // was chosen against another default, or never chosen: it starts over from this one, once.
-    if (s.picked !== PICKED) s.mode = def.s.mode;
+    if (s.picked !== PICKED) {
+      s.mode = def.s.mode;
+      delete s.home;
+    }
+    // the reader starts on the shelf, in the way of reading every book has; a book of its own puts on its own as it
+    // opens (`modeFor`)
+    s.home = s.home ?? s.mode;
+    s.mode = s.home;
     const out: Store = { ...def, ...st, s, v: 3 };
     const v = st.v ?? 1;
     if (v < 3) {
@@ -249,7 +284,14 @@ function loadStore(fresh = false): Store {
 
 // ---------- the frame (vvs), measured as components/vvv/inset.ts does ----------
 
-function frameInsets(root: HTMLElement, gutter = 6) {
+// A keyboard is not a bar (Marcos, 14 Dec, typing in Hobbitaciones: "There's this bug when I open the keyboard with
+// vvv"): the visual viewport shrinks for it, the frame shrank with it, and the phone slid the page as well, so the
+// frame was cut twice, down to a strip of paper with the page laid again inside it. While words are being typed, or
+// whenever the visual viewport is short by more than a bar could be, the frame stays whole and the keyboard goes over
+// its foot; the phone slides the page to the caret, and the frame's top is drawn again below the cut (watchVvvCut).
+// (BAR_MAX and typingNow: components/vvv/measure.ts, shared by every vvv)
+
+function frameInsets(root: HTMLElement, gutter = 6, onSat?: (sat: number) => void) {
   const probe = h("div");
   probe.style.cssText = "position:fixed;left:0;top:0;width:0;visibility:hidden;pointer-events:none;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)";
   const vh = ["100lvh", "100svh", "100dvh"].map((v) => {
@@ -265,16 +307,30 @@ function frameInsets(root: HTMLElement, gutter = 6) {
     const sab = parseFloat(cs.paddingBottom) || 0;
     const L = vh[0].getBoundingClientRect().height;
     const seen = window.visualViewport?.height ?? window.innerHeight;
-    const bar = Math.max(0, L - vh[1].getBoundingClientRect().height, L - vh[2].getBoundingClientRect().height, L - seen);
+    const short = L - seen;
+    const bar = Math.max(0, L - vh[1].getBoundingClientRect().height, L - vh[2].getBoundingClientRect().height, short <= BAR_MAX && !typingNow() ? short : 0);
     root.style.setProperty("--ft", `${Math.round(sat + gutter)}px`);
     root.style.setProperty("--fb", `${Math.round(Math.max(bar, sab) + gutter)}px`);
+    onSat?.(sat);
   };
   measure();
+  // the keyboard going down sends its last resize before the focus has gone: measure again once it has settled
+  let later = 0;
+  const onFocus = () => {
+    clearTimeout(later);
+    measure();
+    later = window.setTimeout(measure, 450);
+  };
   window.addEventListener("resize", measure);
   window.visualViewport?.addEventListener("resize", measure);
+  document.addEventListener("focusin", onFocus);
+  document.addEventListener("focusout", onFocus);
   return () => {
+    clearTimeout(later);
     window.removeEventListener("resize", measure);
     window.visualViewport?.removeEventListener("resize", measure);
+    document.removeEventListener("focusin", onFocus);
+    document.removeEventListener("focusout", onFocus);
     [probe, ...vh].forEach((e) => e.remove());
   };
 }
@@ -369,11 +425,11 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   // a reader who has been here before starts behind the veil (below): Sanders in gold on the felt
   let cached = !!data.veil;
   try {
-    cached ||= !data.fresh && !!localStorage.getItem(KEY);
+    cached ||= !data.fresh && !!localStorage.getItem(data.key ?? KEY);
   } catch {
     // a private window
   }
-  const store = loadStore(!!data.fresh);
+  const store = loadStore(!!data.fresh, data.key ?? KEY);
   if (data.packs) usePacks(data.packs); // an artifact's drawings come packed (pictures.ts, "packed")
   // a lab's own start (eva01, eva02): a book with no place yet, or one still at its front, lies open where the thing
   // being checked shows, so its first opening passes its pages (Marcos, 5 Dec: "You didn't do the multiple page flip
@@ -387,9 +443,11 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     clearTimeout(saveT);
     saveT = window.setTimeout(() => {
       if (data.fresh) return;
+      const json = JSON.stringify(store);
       try {
-        localStorage.setItem(KEY, JSON.stringify(store));
+        localStorage.setItem(data.key ?? KEY, json);
       } catch {}
+      data.onStore?.(json);
     }, 250);
   };
   const S = store.s;
@@ -420,6 +478,53 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   const heads = new Map<string, Promise<Book | null>>(); // on their way
   const rests = new Map<string, Promise<boolean>>();
   const part = <P>(at: string): Promise<P> => text(at, !data.keep).then((json) => JSON.parse(json) as P);
+  // a block's words as the books are written (markdown) and back: verse keeps its lines, a heading its own words
+  const toHtml = (md: string, k: string) => (k === "v" ? md.split("\n").map(inline).join("<br>") : inline(md));
+  const toMd = (html: string) =>
+    html
+      .replace(/<br>/g, "\n")
+      .replace(/<\/?(strong|b)>/g, "**")
+      .replace(/<\/?(em|i)>/g, "*")
+      .replace(/<\/?s>/g, "~~")
+      .replace(/<[^>]+>/g, "")
+      .replace(/&lt;/g, "<")
+      .replace(/&gt;/g, ">")
+      .replace(/&nbsp;|\u00a0/g, " ")
+      .replace(/&amp;/g, "&");
+  /** The words changed in a reader whose words can be changed (`data.edits`) go into a unit's blocks as they arrive. */
+  function changed(id: string, lang: Lang, u: string, blocks: Block[]) {
+    if (!data.edits) return;
+    const same = (a: string, b: string) => a.replace(/\s+/g, " ").trim() === b.replace(/\s+/g, " ").trim();
+    const pre = `${id}:${lang}:${u}:`;
+    const lost: { md: string; was: string }[] = [];
+    for (const b of blocks) {
+      const e = b.i === undefined ? undefined : data.edits[`${pre}${b.i}`];
+      // a change is kept with the words it replaced: if the book has moved on under it, it stays out
+      if (!e) continue;
+      if (same(toMd(b.html ?? ""), e.was)) b.html = toHtml(e.md, b.k);
+      else lost.push(e);
+    }
+    // A change whose block moved (words added above it in a new Hunny) is found by the words it replaced, anywhere in
+    // the unit (Marcos, 14 Dec: "when you push changes to hunny is overwriting the edits I've made of hobbitaciones").
+    // One the book has since taken in has no block with those words left, and rests.
+    for (const e of lost) {
+      if (same(e.md, e.was)) continue;
+      moved(e);
+    }
+    for (const [k, e] of Object.entries(data.edits)) if (k.startsWith(pre) && !blocks.some((b) => `${pre}${b.i}` === k)) moved(e);
+    // laid on the block where its words are now, and kept under that block too, so the next change to it is sent
+    // with the words the book had
+    function moved(e: { md: string; was: string }) {
+      const b = blocks.find((x) => x.html !== undefined && x.i !== undefined && same(toMd(x.html), e.was));
+      if (!b) return;
+      const k = `${pre}${b.i}`;
+      const later = data.edits![k];
+      // a change made since on top of this one, under the block's new place: it is the one shown
+      const md = later && same(later.was, e.md) ? later.md : e.md;
+      b.html = toHtml(md, b.k);
+      data.edits![k] = { md, was: e.was };
+    }
+  }
   /** The language a book is read in now: the one set, or, when the book has no edition in it, the one it has. */
   const langOf = (id: string): Lang | undefined => (partsOf(id, S.lang) ? S.lang : (["en", "es"] as Lang[]).find((l) => partsOf(id, l)));
   /** A book as it is read now, once it is in hand: its edition in the language set, or, when it has none, in the
@@ -438,6 +543,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
           heads.delete(key);
           if (!Array.isArray(hd?.book?.units)) return null; // not a head: as good as not had
           Object.assign(stamps, hd.stamps);
+          for (const u of hd.book.units) if (!u.late) changed(hd.book.id, hd.book.lang, u.id, u.blocks);
           pops.set(key, hd.pop ?? []);
           have.set(key, hd.book);
           headIn(hd.book);
@@ -463,6 +569,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
         (r) => {
           rests.delete(key);
           if (r?.units) {
+            for (const [u, blocks] of Object.entries(r.units)) changed(b.id, b.lang, u, blocks);
             join(b, r);
             pops.set(key, [...(pops.get(key) ?? []), ...(r.pop ?? [])]);
           }
@@ -495,17 +602,48 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   root.dataset.theme = S.theme;
   root.dataset.face = S.face;
   if (!["scroll", "snap", "pages"].includes(S.mode)) S.mode = "snap";
+  S.home = S.home ?? S.mode; // (a store made fresh has no way picked for every book yet: the one it starts in)
   root.dataset.mode = S.mode;
   root.dataset.pop = S.pop ? "1" : "0";
   root.style.setProperty("--fs", `${S.size}px`);
   root.style.setProperty("--lh", `${LEADS[S.lead]}`);
   host.appendChild(root);
   const cleanups: (() => void)[] = [];
-  cleanups.push(frameInsets(root));
+  // the status bar's height: a frame slid up by a keyboard is drawn again below it, as a vvs frame starts below it
+  let satNow = 0;
+  cleanups.push(frameInsets(root, 6, (sat) => (satNow = sat)));
   document.documentElement.lang = UI;
 
   const frame = h("div", "hb-frame");
   root.appendChild(frame);
+  // vvv under a keyboard (components/vvv/measure.ts, watchVvvCut): the frame's top, slid out of sight, is drawn again
+  // below the cut, a gutter of black under it and the frame's own curve, so it never shows cropped flat
+  const GUTTER = 6;
+  let cutNow = 0;
+  let cutSeen = false;
+  cleanups.push(
+    watchVvvCut(frame, (cut) => {
+      cutNow = cut;
+      if (cut > 0) cutSeen = true;
+      frame.style.setProperty("--cut", cut > 0 ? `${cut + satNow + GUTTER}px` : "0px");
+      if (data.edit) placeKeys();
+    }),
+  );
+  // A keyboard never moves, shrinks or cuts the frame (components/vvv/measure.ts, holdVvv; Marcos, 14 Dec: "the
+  // keyboard shrinking the vignette should be something that cannot happen on vvv"): it goes over the frame's foot,
+  // the words make room under them as tall as it is (`--kb`), and the line being typed is kept above it (`keepCaret`).
+  let kbNow = 0;
+  cleanups.push(
+    holdVvv(root, (kb) => {
+      if (kb === kbNow) return;
+      kbNow = kb;
+      root.style.setProperty("--kb", `${kb}px`);
+      if (data.edit) {
+        placeKeys();
+        keepCaret();
+      }
+    }),
+  );
 
   // ---------- the veil ----------
   // Hunny starting, or a new Hunny coming in: the screen goes to the shelf's felt with Sanders in gold on it and a line
@@ -652,6 +790,11 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   // ---------- toast ----------
   const toastY = new Spring(-80, (y) => (toast.style.transform = `translate(-50%, ${y}px)`));
   let toastT = 0;
+  /** Typing in the words (data.edit): the reader's own keys stand aside. */
+  const isEd = (el: EventTarget | null) => el instanceof HTMLElement && el.isContentEditable;
+  /** the blocks changed on the page and not yet kept, each with its words before and whose they are (`keepEdits`) */
+  const dirty = new Map<HTMLElement, { was: string; b: Book; u: Unit }>();
+  let edT = 0;
   const say = (s: string) => {
     toast.textContent = s;
     toastY.to(16, SPRINGS.lively);
@@ -792,6 +935,17 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     card.dataset.foil = b.cover.foil;
     if (b.cover.words || b.cover.by) card.dataset.words = b.cover.words ?? b.cover.by;
     else delete card.dataset.words;
+    // leather of its cloth's colours (book.ts, `Cover.leather`)
+    if (b.cover.leather) card.dataset.leather = "1";
+    else delete card.dataset.leather;
+    // a crest: the darker cloth at the head (book.ts, `Cover.crest`)
+    if (b.cover.crest) {
+      card.dataset.crest = b.cover.crest.tone;
+      card.dataset.crestH = String(b.cover.crest.h);
+    } else {
+      delete card.dataset.crest;
+      delete card.dataset.crestH;
+    }
     card.removeAttribute("aria-busy");
     card.removeAttribute("aria-label");
     const pos = store.pos[id];
@@ -809,8 +963,11 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     // the author and year alone in a foil of their own (book.ts, `Cover.by`)
     const bf = b.cover.words || b.cover.by ? ` data-foil="${b.cover.words ?? b.cover.by}"` : "";
     const plate = card.querySelector<HTMLElement>(".bk-plate")!;
-    plate.classList.toggle("fill", !!art?.fill);
-    plate.innerHTML = `
+    plate.classList.toggle("fill", !!art?.fill && !b.cover.script);
+    plate.classList.toggle("script", !!b.cover.script);
+    // a script cover is its title and nothing else (book.ts, `Cover.script`)
+    if (b.cover.script) plate.innerHTML = `<h2 class="lib-title"${wf}>${b.title}</h2>`;
+    else plate.innerHTML = `
         <div class="lib-art"${art?.size && !art.fill ? ` style="height:${art.size}cqi"` : ""}>${art ? `<span class="ink" data-src="${addr(art.src)}"${art.fade ? ` data-fade="${art.fade}"` : ""}${art.baked ? " data-baked" : ""} style="aspect-ratio:${art.w}/${art.h}"></span>` : ""}</div>
         <h2 class="lib-title"${wf}>${b.title}</h2>
         ${b.subtitle ? `<i class="lib-orn"${wf}></i><p class="lib-sub"${wf}>${b.subtitle}</p>` : art?.fill ? `<i class="lib-orn"${wf}></i>` : ""}
@@ -1336,7 +1493,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     const top = h("div", "lib-top");
     const keys = h("div", "lib-keys");
     keys.append(...(newer ? [reloadKey()] : []), viewKey());
-    top.append(h("span", "lib-mark", "Hunny"), keys);
+    top.append(h("span", "lib-mark", data.name ?? "Hunny"), keys);
     inner.appendChild(top);
     // the book being read, alone and larger, over the rest (`bed`)
     const b0 = bed();
@@ -1539,6 +1696,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     book = b;
     root.dataset.book = b.id;
     root.dataset.cloth = b.cover.cloth; // the cloth it is bound in colours the reader's accent
+    wearMode(modeFor(b.id));
     store.open = id;
     if (shelve(id)) shelfStale = true;
     save();
@@ -1811,6 +1969,8 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       layer.dataset.cloth = cardEl.dataset.cloth ?? "";
       layer.dataset.foil = cardEl.dataset.foil ?? "";
       if (cardEl.dataset.words) layer.dataset.words = cardEl.dataset.words;
+      if (cardEl.dataset.crest) layer.dataset.crest = cardEl.dataset.crest;
+      if (cardEl.dataset.leather) layer.dataset.leather = cardEl.dataset.leather;
       layer.appendChild(lid);
       return lid;
     };
@@ -1964,7 +2124,10 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     const b = card ? ed(card.dataset.book!) : null;
     if (!b) return dropAhead();
     const { u, at } = placeOf(b);
+    const m0 = S.mode;
+    S.mode = modeFor(b.id); // made in the way the book will be read
     const key = aheadKey(b, u, at);
+    S.mode = m0;
     if (primed?.key !== key) {
       // its columns are laid out as they are made: not while anything moves but it, waiting (again in a while)
       if (!stillFor(card)) return void later(makeAhead);
@@ -1972,9 +2135,11 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
       // built as the opening builds them, as though the book were open (`book`, its accent), and given back
       const was = book;
       const cloth = root.dataset.cloth;
+      const mode = S.mode;
       try {
         book = b;
         root.dataset.cloth = b.cover.cloth;
+        S.mode = modeFor(b.id);
         const accent = getComputedStyle(root).getPropertyValue("--accent").trim();
         const pass = passing(u, at);
         if (!pass.masters.length) return void aheadNone.add(b.id);
@@ -1983,6 +2148,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
         primed = { key, id: b.id, pass, tries: 0, waits: 0, faces: new Faces(frame, read.style.getPropertyValue("--page-h"), pass.masters, { bg, grain, foot: PAD_B }, false, accent) };
       } finally {
         book = was;
+        S.mode = mode;
         if (cloth === undefined) delete root.dataset.cloth;
         else root.dataset.cloth = cloth;
       }
@@ -2060,6 +2226,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
    *  finger, and carries on that way. */
   function closeBook(velocity = 0, slide = false) {
     if (opening) return;
+    keepEdits(false); // words changed and not yet kept go with the book, kept
     closePane();
     hideSel();
     showGauge(false);
@@ -2071,6 +2238,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     atShelf(true);
     const gone = () => {
       book = null;
+      wearMode(S.home ?? S.mode);
       aheadSoon();
     };
     const cardEl = !slide && id && !stillPlease() && !listView() ? lib.querySelector<HTMLElement>(`.lib-card[data-book="${id}"]`) : null;
@@ -2095,7 +2263,11 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     }
     if (b.k === "hr") return h("div", "hr", "<i></i><i></i><i></i>");
     const tag = b.k === "p" ? "p" : "div";
-    const el = h(tag as "div", b.k === "p" ? (first ? "first" : "") : b.k, b.html ?? "");
+    // a drop cap never splits a number: a diary's day ("24 de Rethe") read as a big 2 and a small 4 (Marcos, 14 Dec:
+    // "the 2 next to the 4 should have the same size"). A first paragraph that opens on a figure keeps its line flush
+    // and its figures in one size.
+    const num = first && b.k === "p" && /^\d/.test((b.html ?? "").replace(/<[^>]*>/g, "").trimStart());
+    const el = h(tag as "div", b.k === "p" ? (num ? "first-n" : first ? "first" : "") : b.k, b.html ?? "");
     el.dataset.i = `${b.i}`;
     return el;
   }
@@ -2263,6 +2435,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     const had = text.children.length - 1; // its first drawings, which are there already
     fillUnit(u, page, text);
     blockEls = [...page.querySelectorAll<HTMLElement>(".pg-text [data-i]")];
+    editable();
     const at = lateAt;
     const dir = lateDir;
     lateAt = null;
@@ -2313,9 +2486,12 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     // the frontispiece: a page to itself, facing the title page, the drawing in the colour its file is in
     const fr = b.cover.frontis;
     if (fr) leaf("fr", `<img class="lf-fr" alt="" src="${addr(fr.src)}" data-src="${addr(fr.src)}" width="${fr.w}" height="${fr.h}" style="--fr-w:${fr.w};--fr-h:${fr.h}">`);
+    // a title is set no wider than the page's measure: its longest word sets how small it goes (Marcos, 14 Dec, on
+    // Hobbitaciones running from edge to edge: "can we make the title smaller on the first page")
+    const longest = Math.max(...b.title.replace(/<[^>]*>/g, "").split(/[\s-]+/).map((w) => w.length));
     leaf(
       "tp",
-      `<div><h1 class="pg-title lf-title">${b.title}</h1><p class="lf-sub">${b.subtitle}</p><p class="lf-by"><small>${tb().by}</small>${b.author}</p></div>
+      `<div><h1 class="pg-title lf-title" style="--tw:${longest}">${b.title}</h1><p class="lf-sub">${b.subtitle}</p><p class="lf-by"><small>${tb().by}</small>${b.author}</p></div>
        <div class="lf-imp"><b>${b.publisher}</b><span>${[b.place, b.year].filter(Boolean).join(" · ")}</span></div>`,
     );
     const who = [b.publisher, b.place].filter(Boolean).join(", ");
@@ -2353,12 +2529,14 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   /** Show a unit in the reader's column: built now, or handed over already built (`from`: the card it came in on,
    *  whose very words and drawings become the page). */
   function renderUnit(u: Unit, from?: HTMLElement) {
+    keepEdits(false); // words changed on the page that is going: kept, never lost
     if (from) page.replaceChildren(...Array.from(from.childNodes));
     else buildUnit(u, page);
     // (a card built while its chapter's words were still on their way, which have come since)
     const late = page.querySelector<HTMLElement>(":scope > .pg-text.late");
     if (late && !u.late) fillUnit(u, page, late);
     blockEls = [...page.querySelectorAll<HTMLElement>(".pg-text [data-i]")];
+    editable();
   }
 
   // ---------- anchoring: the line you are reading stays put while the type changes ----------
@@ -2641,8 +2819,31 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   // the line a page began on, so reading the place off the screen at every change walked it back a page: while the
   // reader has not moved since the last change, the place is the one that change carried.
   let modeHold: { pos: Pos; top: number; pn: number } | null = null;
+  /** A book with a way of reading of its own: one whose words can be changed reads in Scroll unless another is picked
+   *  in it (Marcos, 14 Dec: "let's have the endless scroll default for hobbitaciones, that'll fix the do we scroll or
+   *  change page problem"). Every other book reads in the way picked for all. */
+  function ownMode(id: string) {
+    return !!data.shelf.find((x) => x.id === id)?.edit;
+  }
+  function modeFor(id: string): Mode {
+    return ownMode(id) ? (S.modes?.[id] ?? "scroll") : (S.home ?? S.mode);
+  }
+  /** Puts on a way of reading as a book comes to hand or goes, before its words are laid (no place to carry) */
+  function wearMode(m: Mode) {
+    if (S.mode === m) return;
+    held = null;
+    finishFlip();
+    clearTimeout(snapT);
+    snapOn = true;
+    scroller.style.scrollSnapType = "";
+    S.mode = m;
+    root.dataset.mode = m;
+    modeHold = null;
+  }
   function setMode(m: Mode) {
     if (S.mode === m) return;
+    if (!shelf && book && ownMode(book.id)) S.modes = { ...S.modes, [book.id]: m };
+    else S.home = m;
     if (shelf) {
       S.mode = m;
       S.picked = PICKED;
@@ -5185,6 +5386,412 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     openPane("quote", build);
   }
 
+  // ---------- the words, changed where they stand (a reader whose words can be changed: data.edit) ----------
+  // Marcos, 14 Dec: "Don't make me tap edit. Have the page editable by default. Only if I change something then add
+  // the revert button and a save button on the upper right." Every block of words on the page can be typed in as it
+  // stands, each on its own (a paragraph stays one paragraph: Enter is a new line only in verse). The first change
+  // brings two keys in at the frame's top right. Revert goes back a word at a time; held, it puts back everything
+  // since the last save (Marcos, 14 Dec: "Revert does it by words not all at once. Unless it get long press and hold
+  // then it reverts all to the previous save"). Save keeps the changes, into the book in hand and out to
+  // `data.edit`, the place held. Words changed on a page that goes (another chapter, the shelf) are kept, so nothing
+  // typed is lost. The keys stand in the frame's top right, a panel like the bar at its foot, with icons (Marcos,
+  // 14 Dec: "Upper right, be sure to put it inside vvv. Also the buttons have to be rounded squares similar design of
+  // the footer. Icons instead of words"). A phone's keyboard slides the page up under whatever stands above it, the
+  // frame's top with it (Marcos, 14 Dec, a screenshot: "Save button doesn't appear yet"): the keys stand at the top
+  // right of the part of the frame still in sight (`placeKeys`).
+  const edKeysEl = h("div", "ed-keys");
+  edKeysEl.innerHTML = `<button type="button" class="ed-no">${ICON.undo}</button><button type="button" class="ed-ok">${ICON.tick}</button>`;
+  const edNo = edKeysEl.querySelector<HTMLElement>(".ed-no")!;
+  const edOk = edKeysEl.querySelector<HTMLElement>(".ed-ok")!;
+  edNo.setAttribute("aria-label", t().revert);
+  edOk.setAttribute("aria-label", t().save);
+  if (data.edit) frame.appendChild(edKeysEl);
+  const blockOf = (n: EventTarget | null) => (n instanceof HTMLElement ? n.closest<HTMLElement>(".pg-text [data-i]") : null);
+  // a block once touched keeps the words it had until they are kept or put back; the keys show while any differs
+  const edKeys = () => {
+    edKeysEl.classList.toggle("on", [...dirty].some(([el, d]) => toMd(el.innerHTML) !== toMd(d.was)));
+    placeKeys();
+  };
+  // ---- the top right of the frame in sight ----
+  // A keyboard that slides the page takes the frame's top out of sight; the frame stays whole, its top drawn again
+  // below the cut (watchVvvCut, the vvv rule; `frameCut` below), and the keys stand in its new top right. Until the
+  // cut has ever been seen, when a touch keyboard came up and the frame did not shrink for it, the keys stand just
+  // above the line being typed, which the phone keeps in sight.
+  const coarse = typeof matchMedia === "function" && matchMedia("(pointer: coarse)").matches;
+  let slid = false;
+  let keysY = 8;
+  /** a finger is on one of the keys: they stand still under it */
+  let keysHeld = () => false;
+  function placeKeys() {
+    if (keysHeld()) return;
+    let y = 8;
+    if (cutNow > 0) y = 8 + cutNow + satNow + GUTTER;
+    else if (slid && !cutSeen && isEd(document.activeElement)) {
+      const fr = frame.getBoundingClientRect();
+      const sl = window.getSelection();
+      const r = sl && sl.rangeCount ? (sl.getRangeAt(0).getClientRects()[0] ?? (document.activeElement as HTMLElement).getBoundingClientRect()) : null;
+      if (r) y = r.top - fr.top - 56 - 8;
+    }
+    y = Math.round(Math.min(Math.max(8, y), frame.clientHeight - 64));
+    if (y === keysY) return;
+    keysY = y;
+    edKeysEl.style.setProperty("--ky", `${y}px`);
+  }
+  // ---- the line being typed, above the keyboard ----
+  // The phone would slide the page to show it; the frame is held still instead (holdVvv), so the words scroll it into
+  // what the keyboard leaves, with room to spare under it. In Pages the page stays as it is (Scroll is the way of
+  // reading of a book whose words can be changed).
+  let caretF = 0;
+  function keepCaret() {
+    cancelAnimationFrame(caretF);
+    caretF = requestAnimationFrame(() => {
+      const v = window.visualViewport;
+      if (!kbNow || !v || S.mode === "pages" || !isEd(document.activeElement)) return;
+      const sl = window.getSelection();
+      const r = sl && sl.rangeCount ? (sl.getRangeAt(0).getClientRects()[0] ?? (document.activeElement as HTMLElement).getBoundingClientRect()) : null;
+      if (!r) return;
+      const fr = frame.getBoundingClientRect();
+      const seen = v.height - (fr.top - root.getBoundingClientRect().top); // the frame's height above the keyboard
+      const ROOM = 32;
+      const below = r.bottom - fr.top - (seen - ROOM);
+      if (below > 0) scroller.scrollTop += below;
+      else if (r.top - fr.top < 8) scroller.scrollTop -= 8 - (r.top - fr.top);
+    });
+  }
+  cleanups.push(() => cancelAnimationFrame(caretF));
+  // ---- Revert a word at a time: the words of a block as they were before each word typed or taken away ----
+  type Step = { el: HTMLElement; html: string; at: number };
+  const steps: Step[] = [];
+  let lastEl: HTMLElement | null = null;
+  let lastKind = "";
+  let lastDel = "";
+  /** the caret, as the count of the block's characters before it (-1: not in the block) */
+  const caretIn = (el: HTMLElement) => {
+    const sl = window.getSelection();
+    if (!sl || !sl.rangeCount) return -1;
+    const r = sl.getRangeAt(0);
+    if (!el.contains(r.startContainer)) return -1;
+    const pre = document.createRange();
+    pre.selectNodeContents(el);
+    pre.setEnd(r.startContainer, r.startOffset);
+    return pre.toString().length;
+  };
+  const caretTo = (el: HTMLElement, n: number) => {
+    const sl = window.getSelection();
+    if (!sl || n < 0) return;
+    const r = document.createRange();
+    const ts = textsOf(el);
+    const hit = ts.find((x) => n <= x.at + x.node.length) ?? ts[ts.length - 1];
+    if (hit) r.setStart(hit.node, Math.min(Math.max(0, n - hit.at), hit.node.length));
+    else r.selectNodeContents(el);
+    r.collapse(true);
+    sl.removeAllRanges();
+    sl.addRange(r);
+  };
+  /** Before a change to a block: a step is kept where a word ends (a space typed after a letter), where a word has
+   *  been taken away (a space reached after letters), and wherever the typing changes block or kind. */
+  function stepBefore(el: HTMLElement, e: InputEvent) {
+    const kind = e.inputType.startsWith("delete") ? "d" : "i";
+    const sl = window.getSelection();
+    const r = sl && sl.rangeCount ? sl.getRangeAt(0) : null;
+    const pre = document.createRange();
+    pre.selectNodeContents(el);
+    if (r && el.contains(r.startContainer)) pre.setEnd(r.startContainer, r.startOffset);
+    const before = pre.toString();
+    const last = before.slice(-1);
+    let step = el !== lastEl || kind !== lastKind || (!!r && !r.collapsed) || e.inputType !== "insertText" && kind === "i";
+    if (!step && kind === "i") step = /^\s/.test(e.data ?? "") && /\S/.test(last);
+    if (!step && kind === "d") step = /\s/.test(last) && /\S/.test(lastDel);
+    if (kind === "d") lastDel = last;
+    lastEl = el;
+    lastKind = kind;
+    if (step && steps[steps.length - 1]?.html !== el.innerHTML) steps.push({ el, html: el.innerHTML, at: caretIn(el) });
+  }
+  function undoStep() {
+    while (steps.length) {
+      const st = steps.pop()!;
+      if (!st.el.isConnected || st.el.innerHTML === st.html) continue;
+      st.el.innerHTML = st.html;
+      if (document.activeElement === st.el) caretTo(st.el, st.at);
+      lastEl = null;
+      haptic.select();
+      edKeys();
+      clearTimeout(edT);
+      edT = window.setTimeout(edFlow, 500);
+      return;
+    }
+    // nothing kept to step back through (words typed before this way of reverting): all of them, then
+    revertEdits();
+  }
+  /** Whether the book in hand is one whose words can be changed: a reader that takes changes (`data.edit`), and a
+   *  book that is marked so (book.json `edit`; Hobbitaciones alone on magi0s, Marcos, 14 Dec: "being the only one
+   *  with the feature to be edited"). */
+  const canEdit = () => !!data.edit && !!book && !!data.shelf.find((x) => x.id === book!.id)?.edit;
+  function editable() {
+    if (!canEdit()) return;
+    for (const el of blockEls) {
+      if (el.matches("figure") || el.querySelector(".ink")) continue;
+      el.contentEditable = "true";
+      el.spellcheck = true;
+    }
+  }
+  /** After a pause in the typing, in pages: the pages laid again from the same start, and turned to the caret when
+   *  the words it is in have gone over. */
+  function edFlow() {
+    if (!unit || S.mode !== "pages" || !edKeysEl.classList.contains("on")) return;
+    relayout(capture());
+    const sl = window.getSelection();
+    if (!sl || !sl.rangeCount) return;
+    const r = sl.getRangeAt(0).getClientRects()[0] ?? sl.anchorNode?.parentElement?.getBoundingClientRect();
+    if (!r) return;
+    const n = pageAt(r.top + r.height / 2 - pageTop());
+    if (n !== pn) setPage(n);
+    placeKeys();
+  }
+  function keepEdits(lay = true) {
+    if (!dirty.size) return;
+    clearTimeout(edT);
+    const at = lay ? capture() : null;
+    let n = 0;
+    for (const [el, d] of dirty) {
+      const i = +el.dataset.i!;
+      const blk = d.u.blocks.find((x) => x.i === i);
+      if (!blk) continue;
+      const was = toMd(d.was).trim();
+      let md = toMd(el.innerHTML).replace(/[ \t]+/g, " ").trim();
+      md = blk.k === "v" ? md.replace(/ ?\n ?/g, "\n").replace(/\n{2,}/g, "\n") : md.replace(/\s+/g, " ");
+      if (md === was) {
+        el.innerHTML = d.was;
+        continue;
+      }
+      blk.html = toHtml(md, blk.k);
+      if (el.isConnected) {
+        el.innerHTML = blk.html;
+        for (const hh of store.highs) if (hh.book === d.b.id && hh.lang === d.b.lang && hh.u === d.u.id && hh.a.i <= i && hh.b.i >= i) wrapHigh(hh, false, [el]);
+      }
+      const k = `${d.b.id}:${d.b.lang}:${d.u.id}:${i}`;
+      if (data.edits) data.edits[k] = { md, was: data.edits[k]?.was ?? was };
+      data.edit!({ book: d.b.id, lang: d.b.lang, u: d.u.id, i, k: blk.k, md, was });
+      n++;
+    }
+    dirty.clear();
+    steps.length = 0;
+    lastEl = null;
+    edKeys();
+    if (n) say(t().saved);
+    if (!lay) return;
+    if (isEd(document.activeElement)) (document.activeElement as HTMLElement).blur();
+    relayout(at);
+    haptic.select();
+  }
+  function revertEdits() {
+    clearTimeout(edT);
+    const at = capture();
+    for (const [el, d] of dirty) el.innerHTML = d.was;
+    dirty.clear();
+    steps.length = 0;
+    lastEl = null;
+    edKeys();
+    if (isEd(document.activeElement)) (document.activeElement as HTMLElement).blur();
+    relayout(at);
+    haptic.select();
+  }
+  if (data.edit) {
+    // The keys are pressed by where the finger lands on them, not by the tap the phone makes of it (Marcos, 14 Dec:
+    // "The save button is not registering when tapped"). With the keyboard up the phone slides the page and draws the
+    // frame again below the cut, and a tap on a key could come out as a tap in the words under it: the caret moved and
+    // nothing was kept. A touch that starts on a key, by the key's own place on the screen, is the key's: the phone's
+    // tap is held back (the caret stays where it is, no click goes on to the words) and the key acts when the finger
+    // lets go on it. The keys stand still while a finger is on them. A mouse and the keyboard press them as buttons.
+    const KEY_SLACK = 6; // px past a key's edge that still land on it
+    const LET_GO = 24; // px past it the finger may slide and still press it
+    const keyAt = (x: number, y: number, slack: number) => {
+      if (!edKeysEl.classList.contains("on") || !edKeysEl.isConnected) return null;
+      for (const k of [edNo, edOk]) {
+        const r = k.getBoundingClientRect();
+        if (r.width && x >= r.left - slack && x <= r.right + slack && y >= r.top - slack && y <= r.bottom + slack) return k;
+      }
+      return null;
+    };
+    // Revert: a tap goes back a word; held, it fills from its left, and full it puts back all since the last save
+    let holdT = 0;
+    let held = false;
+    let pressed: HTMLElement | null = null;
+    const HOLD = 650;
+    const press = (k: HTMLElement) => {
+      pressed = k;
+      held = false;
+      k.classList.add("down");
+      if (k !== edNo) return;
+      edNo.classList.add("hold");
+      holdT = window.setTimeout(() => {
+        held = true;
+        edNo.classList.remove("hold");
+        revertEdits();
+      }, HOLD);
+    };
+    const letGo = (tap: boolean) => {
+      const k = pressed;
+      pressed = null;
+      clearTimeout(holdT);
+      edNo.classList.remove("hold");
+      edNo.classList.remove("down");
+      edOk.classList.remove("down");
+      if (!k || !tap || held) return void (held = false);
+      if (k === edOk) keepEdits();
+      else undoStep();
+      placeKeys();
+    };
+    keysHeld = () => !!pressed;
+    let touchId = -1;
+    let lastTouch = 0;
+    const keysAc = new AbortController();
+    cleanups.push(() => keysAc.abort());
+    document.addEventListener(
+      "touchstart",
+      (e) => {
+        if (pressed || e.touches.length > 1) return;
+        const t0 = e.changedTouches[0];
+        const k = keyAt(t0.clientX, t0.clientY, KEY_SLACK);
+        if (!k) return;
+        e.preventDefault();
+        e.stopPropagation();
+        touchId = t0.identifier;
+        press(k);
+      },
+      { capture: true, passive: false, signal: keysAc.signal },
+    );
+    document.addEventListener(
+      "touchend",
+      (e) => {
+        if (touchId < 0) return;
+        const t1 = [...e.changedTouches].find((x) => x.identifier === touchId);
+        if (!t1) return;
+        e.preventDefault();
+        e.stopPropagation();
+        touchId = -1;
+        lastTouch = Date.now();
+        const k = pressed;
+        const r = k?.getBoundingClientRect();
+        letGo(!!r && t1.clientX >= r.left - LET_GO && t1.clientX <= r.right + LET_GO && t1.clientY >= r.top - LET_GO && t1.clientY <= r.bottom + LET_GO);
+      },
+      { capture: true, passive: false, signal: keysAc.signal },
+    );
+    document.addEventListener(
+      "touchcancel",
+      () => {
+        if (touchId < 0) return;
+        touchId = -1;
+        letGo(false);
+      },
+      { capture: true, signal: keysAc.signal },
+    );
+    // a mouse (or a pen without touches): the keys keep the caret where it is until they are let go
+    edKeysEl.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      if (e.pointerType === "touch" || pressed) return;
+      const k = (e.target as HTMLElement).closest<HTMLElement>(".ed-no, .ed-ok");
+      if (!k) return;
+      press(k);
+      try {
+        edKeysEl.setPointerCapture(e.pointerId);
+      } catch {}
+    });
+    edKeysEl.addEventListener("pointerup", (e) => {
+      if (e.pointerType === "touch" || !pressed) return;
+      letGo(!!keyAt(e.clientX, e.clientY, LET_GO));
+    });
+    edKeysEl.addEventListener("pointercancel", (e) => {
+      if (e.pointerType !== "touch" && pressed) letGo(false);
+    });
+    edNo.addEventListener("contextmenu", (e) => e.preventDefault());
+    edOk.addEventListener("contextmenu", (e) => e.preventDefault());
+    // a click with no press behind it: the keyboard's Enter or Space on a key (a touch's own click is held back)
+    const keyClick = (k: HTMLElement) => (e: MouseEvent) => {
+      if (e.detail !== 0 || Date.now() - lastTouch < 800) return;
+      if (k === edOk) keepEdits();
+      else undoStep();
+    };
+    edNo.onclick = keyClick(edNo);
+    edOk.onclick = keyClick(edOk);
+    let tall = 0;
+    page.addEventListener("focusin", (e) => {
+      if (!isEd(e.target)) return;
+      tall = window.innerHeight;
+      const vh = window.visualViewport?.height ?? tall;
+      window.setTimeout(() => {
+        slid = coarse && isEd(document.activeElement) && window.innerHeight > tall - 40 && (window.visualViewport?.height ?? tall) > vh - 40;
+        placeKeys();
+      }, 650);
+    });
+    page.addEventListener("focusout", () => {
+      window.setTimeout(() => {
+        if (isEd(document.activeElement)) return;
+        slid = false;
+        placeKeys();
+      }, 0);
+    });
+    document.addEventListener("selectionchange", () => {
+      if (slid && !cutSeen && isEd(document.activeElement)) placeKeys();
+      if (kbNow) keepCaret();
+    });
+    const touched = (el: HTMLElement) => {
+      if (!dirty.has(el) && book && unit) dirty.set(el, { was: el.innerHTML, b: book, u: unit });
+    };
+    const lineBreak = () => {
+      const sl = window.getSelection();
+      if (!sl || !sl.rangeCount) return;
+      const r = sl.getRangeAt(0);
+      r.deleteContents();
+      const br = document.createElement("br");
+      r.insertNode(br);
+      // a line broken at the very end needs a second break to show
+      if (!br.nextSibling || (br.nextSibling.nodeType === 3 && !br.nextSibling.textContent)) br.after(document.createElement("br"));
+      r.setStartAfter(br);
+      r.collapse(true);
+      sl.removeAllRanges();
+      sl.addRange(r);
+    };
+    const changedNow = () => {
+      edKeys();
+      clearTimeout(edT);
+      edT = window.setTimeout(edFlow, 500);
+    };
+    page.addEventListener("beforeinput", (e) => {
+      const el = blockOf(e.target);
+      if (!el || !el.isContentEditable) return;
+      touched(el);
+      stepBefore(el, e);
+      if (e.inputType === "insertParagraph" || e.inputType === "insertLineBreak") {
+        e.preventDefault();
+        if (el.classList.contains("v")) {
+          lineBreak();
+          changedNow();
+        }
+      }
+      // no formatting by the keyboard's shortcuts: the words are written in markdown, and only bold and italics are
+      // kept (typed as ** and *)
+      else if (e.inputType.startsWith("format")) e.preventDefault();
+    });
+    page.addEventListener("input", (e) => {
+      const el = blockOf(e.target);
+      if (el && dirty.has(el)) changedNow();
+    });
+    page.addEventListener("paste", (e) => {
+      const el = blockOf(e.target);
+      if (!el || !el.isContentEditable) return;
+      e.preventDefault();
+      const txt = (e.clipboardData?.getData("text/plain") ?? "").replace(/\r/g, "").replace(/\s*\n\s*/g, " ");
+      touched(el);
+      if (steps[steps.length - 1]?.html !== el.innerHTML) steps.push({ el, html: el.innerHTML, at: caretIn(el) });
+      lastEl = null;
+      document.execCommand("insertText", false, txt);
+    });
+    page.addEventListener("drop", (e) => {
+      if (blockOf(e.target)?.isContentEditable) e.preventDefault();
+    });
+  }
+
   // ---------- pictures: the drawing itself flies up to fill the page, and home again ----------
   let flying = false;
   function openPicture(fig: HTMLElement) {
@@ -5583,12 +6190,14 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   // ---------- keys ----------
   const onKey = (e: KeyboardEvent) => {
     if (e.key !== "Escape" || flying) return;
+    if (isEd(e.target)) return void (e.target as HTMLElement).blur(); // out of the words, not out of the book
     if (logOpen) return closeLog();
     if (selOn) return hideSel();
     if (paneId) return closePane();
     if (book) closeBook();
   };
   const onTurnKey = (e: KeyboardEvent) => {
+    if (isEd(e.target)) return; // a space typed is a space, an arrow moves the caret
     if (S.mode !== "pages" || !book || paneId || logOpen || flying || readX.x > 0.5) return;
     const d = ["ArrowDown", "PageDown", " ", "ArrowRight"].includes(e.key) ? 1 : ["ArrowUp", "PageUp", "ArrowLeft"].includes(e.key) ? -1 : 0;
     if (!d) return;
