@@ -115,7 +115,7 @@ const T = {
     noneMine: "The books you open come to lie here.", noneLib: "Every book is on your shelves.", noneOwn: "Nothing on this shelf.",
     coming: "This book is on its way", noBook: "This book could not be fetched. Try again in a moment.",
     noRest: "The rest of this book did not arrive. Tap here to ask for it again.",
-    edit: "Edit", editT: "Edit", cancel: "Cancel", saved: "Saved",
+    revert: "Revert", saved: "Saved",
   },
   es: {
     contents: "Índice", settings: "Ajustes", share: "Compartir una cita",
@@ -137,7 +137,7 @@ const T = {
     noneMine: "Los libros que abrís vienen a quedar acá.", noneLib: "Todos los libros están en tus estantes.", noneOwn: "Nada en este estante.",
     coming: "Este libro está en camino", noBook: "No se pudo traer este libro. Probá de nuevo en un momento.",
     noRest: "El resto del libro no llegó. Tocá acá para pedirlo de nuevo.",
-    edit: "Editar", editT: "Editar", cancel: "Cancelar", saved: "Guardado",
+    revert: "Revertir", saved: "Guardado",
   },
 };
 
@@ -155,7 +155,6 @@ const uid = () => Math.random().toString(36).slice(2, 10);
 
 const ICON = {
   // a pencil: the Edit key, on a reader whose words can be changed
-  ed: `<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M10.6 2.6l2.8 2.8L6 12.8l-3.4.6.6-3.4z"/><path d="M9.2 4l2.8 2.8"/></svg>`,
   toc: `<svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M3.5 6.5h15M9.5 11h9M3.5 15.5h15"/></svg>`,
   aa: `<svg width="24" height="22" viewBox="0 0 24 22" fill="currentColor" style="font-variation-settings:'opsz' 6"><text x="0" y="17" font-family="Bodoni Moda, Georgia, serif" font-weight="600" font-size="13">A</text><text x="9" y="17" font-family="Bodoni Moda, Georgia, serif" font-weight="600" font-size="19">A</text></svg>`,
   mark: `<svg width="18" height="22" viewBox="0 0 18 22" fill="none"><path d="M3.75 2.75h10.5v16.5L9 15.2l-5.25 4.05z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter"/><path class="bm-fill" d="M3.75 2.75h10.5v16.5L9 15.2l-5.25 4.05z" stroke-width="1.5"/></svg>`,
@@ -439,12 +438,13 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   const toMd = (html: string) =>
     html
       .replace(/<br>/g, "\n")
-      .replace(/<\/?strong>/g, "**")
-      .replace(/<\/?em>/g, "*")
+      .replace(/<\/?(strong|b)>/g, "**")
+      .replace(/<\/?(em|i)>/g, "*")
       .replace(/<\/?s>/g, "~~")
       .replace(/<[^>]+>/g, "")
       .replace(/&lt;/g, "<")
       .replace(/&gt;/g, ">")
+      .replace(/&nbsp;|\u00a0/g, " ")
       .replace(/&amp;/g, "&");
   /** The words changed in a reader whose words can be changed (`data.edits`) go into a unit's blocks as they arrive. */
   function changed(id: string, lang: Lang, u: string, blocks: Block[]) {
@@ -690,6 +690,11 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   // ---------- toast ----------
   const toastY = new Spring(-80, (y) => (toast.style.transform = `translate(-50%, ${y}px)`));
   let toastT = 0;
+  /** Typing in the words (data.edit): the reader's own keys stand aside. */
+  const isEd = (el: EventTarget | null) => el instanceof HTMLElement && el.isContentEditable;
+  /** the blocks changed on the page and not yet kept, each with its words before and whose they are (`keepEdits`) */
+  const dirty = new Map<HTMLElement, { was: string; b: Book; u: Unit }>();
+  let edT = 0;
   const say = (s: string) => {
     toast.textContent = s;
     toastY.to(16, SPRINGS.lively);
@@ -2098,6 +2103,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
    *  finger, and carries on that way. */
   function closeBook(velocity = 0, slide = false) {
     if (opening) return;
+    keepEdits(false); // words changed and not yet kept go with the book, kept
     closePane();
     hideSel();
     showGauge(false);
@@ -2301,6 +2307,7 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     const had = text.children.length - 1; // its first drawings, which are there already
     fillUnit(u, page, text);
     blockEls = [...page.querySelectorAll<HTMLElement>(".pg-text [data-i]")];
+    editable();
     const at = lateAt;
     const dir = lateDir;
     lateAt = null;
@@ -2391,12 +2398,14 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   /** Show a unit in the reader's column: built now, or handed over already built (`from`: the card it came in on,
    *  whose very words and drawings become the page). */
   function renderUnit(u: Unit, from?: HTMLElement) {
+    keepEdits(false); // words changed on the page that is going: kept, never lost
     if (from) page.replaceChildren(...Array.from(from.childNodes));
     else buildUnit(u, page);
     // (a card built while its chapter's words were still on their way, which have come since)
     const late = page.querySelector<HTMLElement>(":scope > .pg-text.late");
     if (late && !u.late) fillUnit(u, page, late);
     blockEls = [...page.querySelectorAll<HTMLElement>(".pg-text [data-i]")];
+    editable();
   }
 
   // ---------- anchoring: the line you are reading stays put while the type changes ----------
@@ -4955,7 +4964,6 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
           { html: ICON.hi, label: t().highlight, on: () => addHigh(s) },
           { html: ICON.qt, label: t().quote, on: () => (window.getSelection()?.removeAllRanges(), openQuote(s.text, unit!)) },
           { html: ICON.cp, label: t().copy, on: () => copy(s.text) },
-          ...(data.edit ? [{ html: ICON.ed, label: t().edit, on: () => openEdit(s.a.i) }] : []),
         ],
         s.rect,
       );
@@ -5224,57 +5232,143 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
     openPane("quote", build);
   }
 
-  // ---------- a block's words, changed (a reader whose words can be changed: data.edit) ----------
-  // The block the selection starts in opens as a page of its own over the book, its words as they are written, the
-  // keyboard up. Kept, they go into the book in hand and onto its page at once, the place held, and out to `data.edit`.
-  function openEdit(i: number) {
-    const b = book;
-    const u = unit;
-    const blk = u?.blocks.find((x) => x.i === i);
-    if (!b || !u || !blk || blk.k === "img" || blk.k === "hr" || !data.edit) return;
-    window.getSelection()?.removeAllRanges();
-    hideSel();
-    const was = toMd(blk.html ?? "");
-    const ov = h("div", "ed-ov");
-    ov.innerHTML = `<div class="ed-bar"><button type="button" class="ed-x"></button><span class="ed-t"></span><button type="button" class="ed-ok"></button></div><textarea class="ed-ta" spellcheck="true"></textarea>`;
-    ov.querySelector(".ed-x")!.textContent = t().cancel;
-    ov.querySelector(".ed-t")!.textContent = [u.kicker, u.title].filter(Boolean).join(" · ") || t().editT;
-    ov.querySelector(".ed-ok")!.textContent = t().save;
-    const ta = ov.querySelector("textarea")!;
-    ta.value = was;
-    ta.lang = b.lang;
-    frame.appendChild(ov);
-    requestAnimationFrame(() => ov.classList.add("on"));
-    ta.focus({ preventScroll: true });
-    ta.setSelectionRange(0, 0);
-    haptic.select();
-    const close = () => {
-      ov.classList.remove("on");
-      ta.blur();
-      setTimeout(() => ov.remove(), 320);
-    };
-    const keep = () => {
-      const md = ta.value.replace(/\r/g, "").replace(/\n{2,}/g, "\n").trim();
-      if (!md || md === was) return close();
-      const at = capture();
-      blk.html = toHtml(md, blk.k);
-      page.querySelectorAll<HTMLElement>(`.pg-text [data-i="${i}"]`).forEach((el) => (el.innerHTML = blk.html!));
-      if (data.edits) {
-        const k = `${b.id}:${b.lang}:${u.id}:${i}`;
-        data.edits[k] = { md, was: data.edits[k]?.was ?? was };
+  // ---------- the words, changed where they stand (a reader whose words can be changed: data.edit) ----------
+  // Marcos, 14 Dec: "Don't make me tap edit. Have the page editable by default. Only if I change something then add
+  // the revert button and a save button on the upper right." Every block of words on the page can be typed in as it
+  // stands, each on its own (a paragraph stays one paragraph: Enter is a new line only in verse). The first change
+  // brings two keys in at the frame's top right: Revert puts back every block changed since, Save keeps them, into
+  // the book in hand and out to `data.edit`, the place held. Words changed on a page that goes (another chapter, the
+  // shelf) are kept, so nothing typed is lost.
+  const edKeysEl = h("div", "ed-keys");
+  edKeysEl.innerHTML = `<button type="button" class="ed-no"></button><button type="button" class="ed-ok"></button>`;
+  const edNo = edKeysEl.querySelector<HTMLElement>(".ed-no")!;
+  const edOk = edKeysEl.querySelector<HTMLElement>(".ed-ok")!;
+  edNo.textContent = t().revert;
+  edOk.textContent = t().save;
+  if (data.edit) frame.appendChild(edKeysEl);
+  const blockOf = (n: EventTarget | null) => (n instanceof HTMLElement ? n.closest<HTMLElement>(".pg-text [data-i]") : null);
+  // a block once touched keeps the words it had until they are kept or put back; the keys show while any differs
+  const edKeys = () => edKeysEl.classList.toggle("on", [...dirty].some(([el, d]) => toMd(el.innerHTML) !== toMd(d.was)));
+  function editable() {
+    if (!data.edit) return;
+    for (const el of blockEls) {
+      if (el.matches("figure") || el.querySelector(".ink")) continue;
+      el.contentEditable = "true";
+      el.spellcheck = true;
+    }
+  }
+  /** After a pause in the typing, in pages: the pages laid again from the same start, and turned to the caret when
+   *  the words it is in have gone over. */
+  function edFlow() {
+    if (!unit || S.mode !== "pages" || !edKeysEl.classList.contains("on")) return;
+    relayout(capture());
+    const sl = window.getSelection();
+    if (!sl || !sl.rangeCount) return;
+    const r = sl.getRangeAt(0).getClientRects()[0] ?? sl.anchorNode?.parentElement?.getBoundingClientRect();
+    if (!r) return;
+    const n = pageAt(r.top + r.height / 2 - pageTop());
+    if (n !== pn) setPage(n);
+  }
+  function keepEdits(lay = true) {
+    if (!dirty.size) return;
+    clearTimeout(edT);
+    const at = lay ? capture() : null;
+    let n = 0;
+    for (const [el, d] of dirty) {
+      const i = +el.dataset.i!;
+      const blk = d.u.blocks.find((x) => x.i === i);
+      if (!blk) continue;
+      const was = toMd(d.was).trim();
+      let md = toMd(el.innerHTML).replace(/[ \t]+/g, " ").trim();
+      md = blk.k === "v" ? md.replace(/ ?\n ?/g, "\n").replace(/\n{2,}/g, "\n") : md.replace(/\s+/g, " ");
+      if (md === was) {
+        el.innerHTML = d.was;
+        continue;
       }
-      relayout(at);
-      data.edit!({ book: b.id, lang: b.lang, u: u.id, i, k: blk.k, md, was });
-      say(t().saved);
-      haptic.select();
-      close();
+      blk.html = toHtml(md, blk.k);
+      if (el.isConnected) {
+        el.innerHTML = blk.html;
+        for (const hh of store.highs) if (hh.book === d.b.id && hh.lang === d.b.lang && hh.u === d.u.id && hh.a.i <= i && hh.b.i >= i) wrapHigh(hh, false, [el]);
+      }
+      const k = `${d.b.id}:${d.b.lang}:${d.u.id}:${i}`;
+      if (data.edits) data.edits[k] = { md, was: data.edits[k]?.was ?? was };
+      data.edit!({ book: d.b.id, lang: d.b.lang, u: d.u.id, i, k: blk.k, md, was });
+      n++;
+    }
+    dirty.clear();
+    edKeys();
+    if (n) say(t().saved);
+    if (!lay) return;
+    if (isEd(document.activeElement)) (document.activeElement as HTMLElement).blur();
+    relayout(at);
+    haptic.select();
+  }
+  function revertEdits() {
+    clearTimeout(edT);
+    const at = capture();
+    for (const [el, d] of dirty) el.innerHTML = d.was;
+    dirty.clear();
+    edKeys();
+    if (isEd(document.activeElement)) (document.activeElement as HTMLElement).blur();
+    relayout(at);
+    haptic.select();
+  }
+  if (data.edit) {
+    // the keys keep the caret where it is until they are let go
+    edKeysEl.addEventListener("pointerdown", (e) => e.preventDefault());
+    edNo.onclick = revertEdits;
+    edOk.onclick = () => keepEdits();
+    const touched = (el: HTMLElement) => {
+      if (!dirty.has(el) && book && unit) dirty.set(el, { was: el.innerHTML, b: book, u: unit });
     };
-    (ov.querySelector(".ed-x") as HTMLElement).onclick = close;
-    (ov.querySelector(".ed-ok") as HTMLElement).onclick = keep;
-    ov.addEventListener("keydown", (e) => {
-      e.stopPropagation();
-      if (e.key === "Escape") close();
-      else if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) keep();
+    const lineBreak = () => {
+      const sl = window.getSelection();
+      if (!sl || !sl.rangeCount) return;
+      const r = sl.getRangeAt(0);
+      r.deleteContents();
+      const br = document.createElement("br");
+      r.insertNode(br);
+      // a line broken at the very end needs a second break to show
+      if (!br.nextSibling || (br.nextSibling.nodeType === 3 && !br.nextSibling.textContent)) br.after(document.createElement("br"));
+      r.setStartAfter(br);
+      r.collapse(true);
+      sl.removeAllRanges();
+      sl.addRange(r);
+    };
+    const changedNow = () => {
+      edKeys();
+      clearTimeout(edT);
+      edT = window.setTimeout(edFlow, 500);
+    };
+    page.addEventListener("beforeinput", (e) => {
+      const el = blockOf(e.target);
+      if (!el || !el.isContentEditable) return;
+      touched(el);
+      if (e.inputType === "insertParagraph" || e.inputType === "insertLineBreak") {
+        e.preventDefault();
+        if (el.classList.contains("v")) {
+          lineBreak();
+          changedNow();
+        }
+      }
+      // no formatting by the keyboard's shortcuts: the words are written in markdown, and only bold and italics are
+      // kept (typed as ** and *)
+      else if (e.inputType.startsWith("format")) e.preventDefault();
+    });
+    page.addEventListener("input", (e) => {
+      const el = blockOf(e.target);
+      if (el && dirty.has(el)) changedNow();
+    });
+    page.addEventListener("paste", (e) => {
+      const el = blockOf(e.target);
+      if (!el || !el.isContentEditable) return;
+      e.preventDefault();
+      const txt = (e.clipboardData?.getData("text/plain") ?? "").replace(/\r/g, "").replace(/\s*\n\s*/g, " ");
+      touched(el);
+      document.execCommand("insertText", false, txt);
+    });
+    page.addEventListener("drop", (e) => {
+      if (blockOf(e.target)?.isContentEditable) e.preventDefault();
     });
   }
 
@@ -5676,12 +5770,14 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
   // ---------- keys ----------
   const onKey = (e: KeyboardEvent) => {
     if (e.key !== "Escape" || flying) return;
+    if (isEd(e.target)) return void (e.target as HTMLElement).blur(); // out of the words, not out of the book
     if (logOpen) return closeLog();
     if (selOn) return hideSel();
     if (paneId) return closePane();
     if (book) closeBook();
   };
   const onTurnKey = (e: KeyboardEvent) => {
+    if (isEd(e.target)) return; // a space typed is a space, an arrow moves the caret
     if (S.mode !== "pages" || !book || paneId || logOpen || flying || readX.x > 0.5) return;
     const d = ["ArrowDown", "PageDown", " ", "ArrowRight"].includes(e.key) ? 1 : ["ArrowUp", "PageUp", "ArrowLeft"].includes(e.key) ? -1 : 0;
     if (!d) return;

@@ -828,14 +828,18 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 .btn.pri { background: var(--ink); color: var(--bg); }
 /* a block's words, changed (reader.ts, openEdit): a page of its own over the book, the keyboard up; it rises in
    and sinks out on the frame's own ground, so nothing inside it has a corner to keep */
-.ed-ov { position: absolute; inset: 0; z-index: 80; display: flex; flex-direction: column; background: var(--bg); color: var(--ink); opacity: 0; transform: translateY(18px); transition: opacity .28s ease, transform .42s cubic-bezier(.3, 1.2, .5, 1); }
-.ed-ov.on { opacity: 1; transform: none; }
-.ed-bar { flex: none; display: flex; align-items: center; gap: 8px; height: 56px; padding: 0 8px; border-bottom: 1px solid var(--line); }
-.ed-bar button { flex: none; min-width: 44px; height: 44px; padding: 0 12px; border: 0; background: none; font: 500 16px/44px var(--ui); color: var(--mute); cursor: pointer; }
-.ed-bar .ed-ok { font-weight: 600; color: var(--accent); }
-.ed-t { flex: 1; min-width: 0; text-align: center; font: 600 13px/1.2 var(--ui); color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ed-ta { flex: 1; min-height: 0; width: 100%; box-sizing: border-box; padding: 18px 22px 40vh; border: 0; outline: none; resize: none; background: none; color: var(--ink); caret-color: var(--accent); font: 400 19px/1.6 var(--face); -webkit-user-select: text; user-select: text; }
-@media (prefers-reduced-motion: reduce) { .ed-ov { transition: opacity .2s ease; transform: none; } }
+/* a reader whose words can be changed (reader.ts, "the words, changed where they stand"): the words are typed in where
+   they stand, and the first change brings Revert and Save in at the frame's top right. The frame's corner is 28 and
+   the keys stand 10 from both its edges: harmonics(28, 10) = 18, so the row is a pill 36 tall; its keys sit 4 inside
+   it, harmonics(18, 4) = 14, pills 28 tall. */
+.pg-text [contenteditable] { outline: none; caret-color: var(--accent); }
+.ed-keys { position: absolute; top: 10px; right: 10px; z-index: 20; display: flex; gap: 2px; padding: 4px; border-radius: 18px; background: var(--surf); color: var(--ink); box-shadow: 0 0 0 1px var(--line), 0 8px 24px rgba(0, 0, 0, .14); transform-origin: 100% 0; opacity: 0; transform: scale(.82) translateY(-4px); pointer-events: none; transition: opacity .18s ease, transform .2s ease; }
+.ed-keys.on { opacity: 1; transform: none; pointer-events: auto; transition: opacity .22s ease, transform .46s cubic-bezier(.3, 1.35, .5, 1); }
+.ed-keys button { height: 28px; padding: 0 13px; border: 0; border-radius: 14px; background: none; color: inherit; font: 500 14px/28px var(--ui); cursor: pointer; }
+.ed-keys button:active { background: color-mix(in srgb, var(--ink) 9%, transparent); }
+.ed-keys .ed-ok { background: var(--accent); color: var(--surf); font-weight: 600; }
+.ed-keys .ed-ok:active { background: color-mix(in srgb, var(--accent) 82%, var(--ink)); }
+@media (prefers-reduced-motion: reduce) { .ed-keys, .ed-keys.on { transition: opacity .2s ease; transform: none; } }
 .qt-hint { margin: 10px 0 0; text-align: center; font: italic 400 13px/1.4 var(--face); color: var(--mute); min-height: 1.4em; }
 
 /* what to do with the words in hand: a small bar of keys under them, no words on it. 14 px corners, 4 px in, keys 10. */
