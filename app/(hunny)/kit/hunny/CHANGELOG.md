@@ -20,6 +20,8 @@ The second and third numbers are single digits and roll over like an odometer (1
 ## Bugs Marcos reported
 
 - **3.2.2** A book meant to read as leather is bound in leather: on a dark cloth the weave barely shows, and Hobbitaciones looked flat after the calf it loads in.
+- **3.2.4** A keyboard is not a bar: never shrink a vvv frame for it, or the phone's own slide cuts it a second time and the pages are laid again for a strip. The frame stays whole and the keyboard covers its foot. Type in a page on the phone, near its top and near its foot, before shipping.
+- **3.2.6** A drop cap never splits a number: "24 de Rethe" read as a big 2 and a small 4.
 - **3.1.0** While the type changes, the line being read stays put: pages are laid from it, never from the chapter's top, and a place is held by its letter. Drag the size slider frame by frame before shipping.
 - **3.0.8** Pages are laid for the column as it is now: the frame moves with Safari's bars and the safe areas without the window resizing. Walk a chapter's pages on the phone and check that each page's last line shows.
 - **3.0.2** Several events can start the same ask at once (the app coming back fires three): one ask at a time, and never a second key.
@@ -53,6 +55,32 @@ The second and third numbers are single digits and roll over like an odometer (1
 Open: from Marcos's notes on Bees of 5 Dec, still to be drawn: Mica smaller on the first-age map, and the bridge scene (not in the book yet) with Lena watching from the water. Whether the first-age map's lake should be made smaller too, as the later one was, waits for Marcos, and so does whether 1.9.5's bees should be bigger. Twelve waits for Marcos's pick of the band of bears. The sixteen books of 2.4.0 went out with the choices their sessions had made, and Marcos's answers are still to come: in batch 1, the voice of the two samples, whether Panchita's later tales stay (all seven, four, or none), and Peter and Wendy's 1911 wording (as printed, with a note, or softened); in batch 2, The War of the Buttons' slurs (softened or exact), Becky's accent in A Little Princess, "Tuanis", Anne's miles or km, and Mis montañas' 1914 or modern spelling. Five of batch 1's books are in English only so far, and two in Spanish only. On the maps the jagulars' place is named, not drawn. Not tried on an iPhone yet: the shelf of eighteen books, the three shelf fixes of the last push (1.9.3's canvas put back after an arrival, 1.9.7's covers coming back from a book, 1.9.8's turned book held up), the sections and moving books between them, the page turn, the chapter card, the sideways slide, the box that pushes the words aside, the cloth ribbon, its hollow pull and its lean with the phone, the shelf's footer, where the selection's card sits against the phone's own menu, and the copy on a kept row's long press. Also not tried on an iPhone: the bedside and its library books fetched on tap, the list view, the fade-in at a hard start, the felt, the overlapped arrival, and the salmon cloth with its brick foil.
 
 The Book of Hunny's text is copied here from `onexmac/magi` (`books_of_hunny/hunny.md` and `miel.md`), with Marcos's yes (3 Dec). `magi` stays the source: when the book changes there, copy it again, leaving out the author's working note.
+
+## 3.2.6 · 2026-12-14 07:55
+
+**Claude:** Tolman's days read whole again: a chapter that opens on a date starts flush, its figures all one size. The 2 has stopped lording it over the 4.
+
+- **Bug fix.** Marcos, 14 Dec: "the 2 next to the 4 should have the same size, is kinda hard to read it as 24 de Rethe"
+  - Cause: a chapter's first paragraph takes a drop cap from its first letter, and a date's first letter is only its first figure.
+  - Don't: set a drop cap on a paragraph that opens on a number.
+- A first paragraph that opens on a figure now has no drop cap: its line starts flush, the date in bold at the text's size, as every other day in the diary. Every other book keeps its drop caps. Shipped in the same push as 3.2.4 and 3.2.5.
+
+## 3.2.5 · 2026-12-14 07:54
+
+**Claude:** The title page breathes: a long title no longer runs from edge to edge, it sits inside the page's measure with room on both sides.
+
+Asked by Marcos, 14 Dec: "can we make the title smaller on the first page (before index)"
+
+- The title on the title page is set so its longest word fills at most 85% of the text's measure. HOBBITACIONES goes from about 37 px, running past the margins into the frame's edge, to about 27 px on an iPhone 15 Pro. A short title, which already fit, keeps its 2.15em. Shipped in the same push as 3.2.4 and 3.2.6.
+
+## 3.2.4 · 2026-12-14 07:53
+
+**Claude:** Typing in Hobbitaciones no longer squeezes the book into a strip of paper. The keyboard comes up over the page and the page stays a page.
+
+- **Bug fix.** Marcos, 14 Dec, a screenshot of the frame shrunk to a bare strip above the keyboard: "There's this bug when I open the keyboard with vvv in hunny app"
+  - Cause: the frame's foot followed the visual viewport, which the keyboard shortens, so the frame shrank to sit above it; the phone also slid the page up to the line being typed, so the frame was cut a second time from the top. What was left was a short strip, and the pages were laid again for it, empty of words.
+  - Don't: count a keyboard as a bar in the frame's foot.
+- While a word is being typed (a page's words, a field), or whenever the visual viewport is short by more than 150 px, which no bar is, the frame keeps its size and the keyboard covers its foot. The phone slides the page to the line being typed, and the frame's top is drawn again below the cut, now below the status bar too. The pages are not laid again while typing. The frame is measured again as the focus comes and goes, and once more after the keyboard has gone down. Shipped in the same push as 3.2.5 and 3.2.6. Not tried on an iPhone yet.
 
 ## 3.2.2 · 2026-12-14 07:43
 
