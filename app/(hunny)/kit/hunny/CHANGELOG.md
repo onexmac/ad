@@ -58,7 +58,14 @@ The second and third numbers are single digits and roll over like an odometer (1
 
 Open: from Marcos's notes on Bees of 5 Dec, still to be drawn: Mica smaller on the first-age map, and the bridge scene (not in the book yet) with Lena watching from the water. Whether the first-age map's lake should be made smaller too, as the later one was, waits for Marcos, and so does whether 1.9.5's bees should be bigger. Twelve waits for Marcos's pick of the band of bears. The sixteen books of 2.4.0 went out with the choices their sessions had made, and Marcos's answers are still to come: in batch 1, the voice of the two samples, whether Panchita's later tales stay (all seven, four, or none), and Peter and Wendy's 1911 wording (as printed, with a note, or softened); in batch 2, The War of the Buttons' slurs (softened or exact), Becky's accent in A Little Princess, "Tuanis", Anne's miles or km, and Mis montañas' 1914 or modern spelling. Five of batch 1's books are in English only so far, and two in Spanish only. On the maps the jagulars' place is named, not drawn. Not tried on an iPhone yet: the shelf of eighteen books, the three shelf fixes of the last push (1.9.3's canvas put back after an arrival, 1.9.7's covers coming back from a book, 1.9.8's turned book held up), the sections and moving books between them, the page turn, the chapter card, the sideways slide, the box that pushes the words aside, the cloth ribbon, its hollow pull and its lean with the phone, the shelf's footer, where the selection's card sits against the phone's own menu, and the copy on a kept row's long press. Also not tried on an iPhone: the bedside and its library books fetched on tap, the list view, the fade-in at a hard start, the felt, the overlapped arrival, and the salmon cloth with its brick foil.
 
-The Book of Hunny's text is copied here from `onexmac/magi` (`books_of_hunny/hunny.md` and `miel.md`), with Marcos's yes (3 Dec). `magi` stays the source: when the book changes there, copy it again, leaving out the author's working note.
+The Book of Hunny's text is copied here from `onexmac/seele` (once `onexmac/magi`) (`books_of_hunny/hunny.md` and `miel.md`), with Marcos's yes (3 Dec). `seele` stays the source: when the book changes there, copy it again, leaving out the author's working note.
+
+## 3.3.4 · 2026-12-15 13:08
+
+**Claude:** Hobbitaciones moved house without moving: the private repo it lives in is onexmac/seele now, and the book says so.
+
+- Marcos, 15 Dec: "Big Central Dogma so everywhere it reflects the new repo names". `onexmac/magi` is now `onexmac/seele`: Hobbitaciones' source line (`data/hunny/books/hobbitaciones/book.json`), the round trip in `data/hunny/README.md` and the note above name it.
+- Shipped in one push with Updatr 4.9.6.
 
 ## 3.3.3 · 2026-12-15 12:36
 

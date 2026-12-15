@@ -20,7 +20,7 @@ export type PortalApp = {
 };
 
 /** This repo on GitHub (public). */
-export const REPO = "https://github.com/onexmac/ad";
+export const REPO = "https://github.com/onexmac/nerv";
 
 /** The page on GitHub with an app's code: its folder on main, or the repo itself for an entry with none. */
 export function codeUrl(app: PortalApp): string {

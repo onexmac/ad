@@ -31,6 +31,13 @@ Each entry gives the date and time in Costa Rica, the commit, and the pull reque
 
 Open: none on record.
 
+## 1.3.7 · 2026-12-15 13:08
+
+**Claude:** The paper's pipeline got turned away at its own door after the repo was renamed. It is let in again.
+
+- Found while renaming the repos (Marcos, 15 Dec: "Big Central Dogma so everywhere it reflects the new repo names"). `onexmac/ad` is now `onexmac/nerv`, and the run tokens GitHub signs say so. The edition route's check (`lib/noticss/oidc.ts`) wanted `onexmac/ad` and the workflow at `onexmac/ad/.github/workflows/noticss.yml`, so it refuses every edition run made since the rename. It now wants `onexmac/nerv`. The repository number it also checks (1310440708) did not change: a rename keeps it.
+- Shipped in one push with Updatr 4.9.6.
+
 ## 1.3.6 · 2026-12-03 10:15
 
 **Claude:** The weather gets three tries now. Two mornings running, a single dropped connection to the forecast left the cover reading "sin pronóstico" all day.
