@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+/* Hello World: one panel in a vvs, technical minimalism (the portal's indices, components/tech-index). Black beyond
+   the frame, the frame's deck, and on it one light panel on a 6 px gutter. Every colour the page uses is a token
+   here. Tailwind is imported for the frame's own classes (components/vvv/Vvv.tsx). */
+:root {
+  --void: #000;              /* beyond the frame: vvv is always black */
+  --deck: #191c22;           /* the frame's surface, the gutter */
+  --panel: #f2f2f2;
+  --panel-2: #e6e6e8;
+  --hair: #d0d3d8;
+  --ink: #191c22;
+  --ink-soft: #5d636c;
+  --ink-faint: #959ca7;
+  --signal: #86ad00;
+  --dim: rgba(0, 0, 0, 0.56);
+  --gutter: 6px;
+  --frame: 28px;             /* the frame: panel radius + gutter (harmonics: 22 + 6); <Vvs radius={28}> */
+  --cell: 22px;              /* panel radius: 28 − 6 */
+  --key: 10px;               /* the sheet's close key: 22 − 12 (it sits 12 px from the sheet's side and foot) */
+  --font-label: var(--font-mono-face), ui-monospace, monospace;
+  --font-body: var(--font-inter), system-ui, sans-serif;
+  --font-num: var(--font-tech), var(--font-label);
+}
+html, body { height: 100%; margin: 0; background: var(--void); overflow: hidden; overscroll-behavior: none; }
+body { color: var(--ink); font-family: var(--font-body); -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+
+.hw-deck { background: var(--deck); }
+/* the frame holds exactly one panel: nothing scrolls */
+.hw-main { height: 100%; box-sizing: border-box; padding: var(--gutter); display: flex; }
+.hw-panel {
+  position: relative; flex: 1 1 auto; min-height: 0; border-radius: var(--cell); background: var(--panel);
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+}
+
+/* core: the words' centre sits a touch above the panel's middle (1.5% of its height), and 0.04 em higher again,
+   because a lowercase line with no descenders has its ink low in its line box (playbook, Principles 8) */
+.hw-word {
+  position: absolute; left: 50%; top: 48.5%; margin: 0; white-space: nowrap;
+  transform: translate(-50%, calc(-50% - 0.04em));
+  font: 500 40px/1 var(--font-body); letter-spacing: -0.02em; color: var(--ink);
+}
+
+/* the version: quiet, at the panel's bottom right; a tap opens the list of changes. Its box is a thumb tall, with
+   no surface of its own, so it owes the corner nothing. */
+.hw-ver {
+  position: absolute; right: 6px; bottom: 6px; min-height: 44px; padding: 0 12px; display: flex; align-items: center; gap: 6px;
+  font: 500 10px/1 var(--font-label); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-faint);
+  transition: color 0.2s ease;
+}
+.hw-ver b { font: 600 12px/1 var(--font-num); letter-spacing: 0.04em; }
+.hw-ver:active { color: var(--ink); }
+
+/* the list of changes (Changes.tsx): a sheet over the panel, inside the frame. It springs up from the foot; under a
+   finger it follows (Changes.tsx writes its translate) and springs back or away on release. The dim takes the
+   frame's own curve, and clips the sheet while it waits below: a sheet out of sight must not give the frame
+   something to scroll to. The sheet sits a gutter in, at the panel's radius. */
+.hw-log-dim { position: absolute; inset: 0; z-index: 4; border-radius: inherit; overflow: hidden; background: var(--dim); opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+.hw-log-dim.open { opacity: 1; pointer-events: auto; }
+.hw-log {
+  position: absolute; inset: var(--gutter); border-radius: var(--cell); background: var(--panel); color: var(--ink);
+  display: flex; flex-direction: column; overflow: hidden;
+  translate: 0 105%; transition: translate 0.34s cubic-bezier(0.5, 0, 0.9, 0.4);
+}
+.hw-log-dim.open .hw-log { translate: 0 0; transition: translate 0.62s linear(0, 0.18 6%, 0.5 15%, 0.82 25%, 1.0 36%, 1.045 45%, 1.03 54%, 1.006 66%, 0.997 78%, 1); }
+.hw-log-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 22px 20px 8px; }
+.hw-log-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 18px; }
+.hw-log-head b { font: 700 26px/1 var(--font-num); letter-spacing: 0.02em; }
+.hw-label { font: 500 10px/1 var(--font-label); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-faint); }
+.hw-log-note { font: 500 10px/1 var(--font-label); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-faint); padding: 12px 0; }
+.hw-rel { padding: 14px 0 16px; border-top: 1px solid var(--hair); }
+.hw-rel h3 { margin: 0 0 8px; display: flex; align-items: baseline; gap: 10px; font: 500 10px/1 var(--font-label); letter-spacing: 0.1em; color: var(--ink-faint); }
+.hw-rel h3 .num { font: 700 17px/1 var(--font-num); letter-spacing: 0.04em; color: var(--ink); }
+.hw-rel .line { display: block; width: 100%; margin: 0; text-align: left; font: 400 15px/1.45 var(--font-body); color: var(--ink); -webkit-user-select: text; user-select: text; }
+.hw-rel .line b, .hw-rel .said b { display: block; font: 500 9px/1 var(--font-label); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-faint); }
+/* the line's OUTPUT title is there only while its input is open */
+.hw-rel .line b { max-height: 0; opacity: 0; overflow: hidden; transition: max-height 0.3s ease, opacity 0.3s ease, margin 0.3s ease; }
+.hw-rel.on .line b { max-height: 12px; opacity: 1; margin-bottom: 6px; }
+/* what Marcos said: folded to nothing, and let out above the line, in grey */
+.hw-rel .fold { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.36s cubic-bezier(0.3, 0.8, 0.3, 1); }
+.hw-rel.on .fold { grid-template-rows: 1fr; }
+.hw-rel .fold > div { overflow: hidden; min-height: 0; }
+.hw-rel .said { margin: 0; padding-bottom: 12px; font: 400 15px/1.45 var(--font-body); color: var(--ink-soft); opacity: 0; transition: opacity 0.3s ease; }
+.hw-rel.on .said { opacity: 1; transition-delay: 0.08s; }
+.hw-rel .said b { margin-bottom: 6px; }
+/* the foot cuts the scroll: a line marks the cut, so the list reads as sliding under it */
+.hw-log-foot { flex: none; margin: 0 12px; padding: 12px 0; border-top: 1px solid var(--hair); }
+.hw-key {
+  height: 44px; border-radius: var(--key); background: var(--panel-2);
+  font: 500 10px/1 var(--font-label); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft);
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+.hw-key:active { transform: scale(0.97); }
+.hw-log-close { width: 100%; }
+@media (prefers-reduced-motion: reduce) { .hw-log, .hw-log-dim.open .hw-log { transition: none; } }
