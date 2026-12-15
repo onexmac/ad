@@ -37,6 +37,14 @@ The bugs Marcos reported come first in the version that fixed them: his words, t
 
 Open: none.
 
+## 0.8.5 · 2026-12-15 14:12
+
+**Claude:** Featured gets a games seat. Three of them a day, outside the ten, for any magazine piece that talks video games.
+
+- `magz.mjs`: `games` rules (`perDay` 3, `words`): a piece about video games gets places of its own after the turn and the thinking places, and goes first in its magazine's shelf after books. It is tagged `games` (Updatr 4.9.9: Marcos, 15 Dec: "Gq article about video games should've been picked up by updatr").
+- The copy in `_s2/` is refreshed. The drawing's `magz.mjs` line reads 887 L with 3 places for video games, and the title block reads UPDATR 4.9.9.
+- Shipped with Updatr 4.9.9, in one push. ([#528](https://github.com/onexmac/nerv/pull/528))
+
 ## 0.8.4 · 2026-12-15 14:08
 
 **Claude:** The lanes now look back a week before they post. Film trailers check last week's, game trailers check the stories, and YouTube stills fold their sizes.

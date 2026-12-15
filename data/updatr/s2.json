@@ -155,6 +155,11 @@
       "perDay": 3,
       "words": "\\b(books?|novels?|novelists?|memoirs?|reading lists?|must[- ]reads?|to read|bestsellers?|fiction|nonfiction|non-fiction|poetry|poets?|authors?|literary|literature|librar(y|ies)|bookshops?|bookstores?|booksellers?|publishers?)\\b"
     },
+    "games": {
+      "about": "A magazine writing about video games (Marcos, 15 Dec: 'Gq article about video games should've been picked up by updatr': GQ's 'The 15 Video Games That Deserve a Remake ASAP' lost GQ's two places to its style pieces): a piece whose headline or first lines say video games (`words`) has places of its own beside the day's perDay, perDay a day, any magazine's, the one shown least first, and goes after books, first in its own magazine's shelf. It stays a magazine piece (Featured), tagged games.",
+      "perDay": 3,
+      "words": "\\b(video ?games?|videogames?|gaming|gamers?|e-?sports|playstation|ps5|xbox|nintendo|switch 2|steam deck|game of the year|game awards|consoles?|gta ?(6|vi)?|grand theft auto|fortnite|minecraft|zelda|mario)\\b"
+    },
     "gallery": {
       "least": 2,
       "max": 12
