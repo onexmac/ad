@@ -2,10 +2,12 @@
 
 # MAGI portal — working rules
 
-- This repo is **public**; `onexmac/magi` is the private one. Never commit
-  secrets, tokens, `.env` files, or content copied from `onexmac/magi` without
+- This repo is **public**; `onexmac/seele` is the private one. Never commit
+  secrets, tokens, `.env` files, or content copied from `onexmac/seele` without
   Marcos's explicit yes on the exact diff. App code from the legacy repos
   (`onexmac/root` and the per-app repos) belongs here: move it in without asking.
+  Renamed 15 Dec: `onexmac/magi` is now `onexmac/seele`, and this repo, once
+  `onexmac/ad`, is `onexmac/nerv`; the portal is still magi0s.
 - All apps live in this repo under `app/<section>/<slug>/`, listed in
   `lib/apps.json`. Sections are `kit` (personal) and `ad` (Adelante). Do not
   create or suggest new repositories for apps.
@@ -30,7 +32,7 @@
   - Links at the end: what Marcos gets closes the message, with nothing after
     it; the active Evas' one-liners go just above. An artifact is given as its
     card (the Artifact publish call, last in the turn), never as a typed link.
-    The full rule is in `onexmac/magi`'s `CLAUDE.md` ("Links al final").
+    The full rule is in `onexmac/seele`'s `CLAUDE.md` ("Links al final").
   - Changelog (an Eva rule): every app keeps a `CHANGELOG.md` in its folder
     (The Cubes: `app/(axis-cube)/kit/axis-cube/CHANGELOG.md`). Its first push
     to Vercel is 0.1.0; every push after it that changes the app adds an entry
@@ -61,13 +63,13 @@
     commit, and he gets both links. The mode stays as it was afterwards.
   - **unison fix** (Marcos, 8 Dec): a one-time `unison` for the fix he asks
     for in that message, then back to `dummy`. No lab goes live, only that
-    fix. The full rule is in `onexmac/magi`'s `CLAUDE.md` ("Publicar").
+    fix. The full rule is in `onexmac/seele`'s `CLAUDE.md` ("Publicar").
   - He can set it in his first message (`eva dummy …`, `eva unison …`) and
     switch any time by typing the word; `unison` mid-session also ships what
     is there now.
   - Never a Vercel branch preview (it sits behind a Vercel login), never
     screenshots instead of the artifact or the link. The only stop before
-    `main` is the first rule above: secrets or content from `magi`.
+    `main` is the first rule above: secrets or content from `seele`.
   - The artifact is built from this repo's own code, not a copy. For Updatr:
     `npm i --no-save esbuild@0.24.2`, then
     `node scripts/updatr/artifact/build.mjs <outDir>`, and publish `updatr.html`
@@ -193,8 +195,8 @@
   yes. In this repo: a rule for every app → this file, short, with its detail
   in `docs/ux-playbook.md` or the doc it belongs to; one app's lesson → that
   app's `CHANGELOG.md` (lessons at the top) or its doc; never content from
-  `onexmac/magi`. How Claude works with Marcos, or anything about MAGI, goes
-  to `onexmac/magi`, whose `CLAUDE.md` holds the full map. Then one line
+  `onexmac/seele`. How Claude works with Marcos, or anything about MAGI, goes
+  to `onexmac/seele`, whose `CLAUDE.md` holds the full map. Then one line
   back: what went where.
 - Look: technical minimalism is the starting point for a new app, not a
   mandate: an app can take its own look when Marcos wants one. It is what the

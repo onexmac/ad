@@ -12,7 +12,7 @@
 
 const ISSUER = "https://token.actions.githubusercontent.com";
 export const AUDIENCE = "magi0s-noticss";
-const REPOSITORY = "onexmac/ad";
+const REPOSITORY = "onexmac/nerv";
 /** The repository's number, which a renamed or recreated one would not keep. */
 const REPOSITORY_ID = "1310440708";
 const WORKFLOW = `${REPOSITORY}/.github/workflows/noticss.yml@refs/heads/main`;

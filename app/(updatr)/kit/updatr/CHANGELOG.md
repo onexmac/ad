@@ -66,7 +66,15 @@ The bugs Marcos reported come first in the version that fixed them: his words, t
 - **4.9.4** The cover is always a clip: only a story whose trailer can be fetched and cut leads the issue, and a story whose cut fails hands it to the next. Footage was a point in the ranking, so a story without any could win and the cover came out a blown-up YouTube still.
 - **4.9.5** "Never seen before" means in any issue, not only this one: a new week starts its own list of trailers, so the cover checks every earlier issue's too.
 
-Still open: 2.5.9's clock waits for its GitHub token in the Vercel project (`UPDATR_GITHUB_TOKEN`); until then the editions come when GitHub's schedule sends them, late or not at all (8 Dec: the 1 pm and 7 pm runs never started; 10 Dec: all three came 13 to 14 hours late). Only Marcos can add it: a fine-grained token for onexmac/ad, Actions read and write, then a redeploy. 4.1.2: what threw inside the frame loop on the iPhone is not found yet; the guard keeps the app moving past it, and the lab's bench lists what it catches. 4.2.7: what leaves the snap off on the iPhone is not found yet; the guard carries the page back, and the lab's bench lists every mend.
+Still open: 2.5.9's clock waits for its GitHub token in the Vercel project (`UPDATR_GITHUB_TOKEN`); until then the editions come when GitHub's schedule sends them, late or not at all (8 Dec: the 1 pm and 7 pm runs never started; 10 Dec: all three came 13 to 14 hours late). Only Marcos can add it: a fine-grained token for onexmac/nerv (once onexmac/ad), Actions read and write, then a redeploy. 4.1.2: what threw inside the frame loop on the iPhone is not found yet; the guard keeps the app moving past it, and the lab's bench lists what it catches. 4.2.7: what leaves the snap off on the iPhone is not found yet; the guard carries the page back, and the lab's bench lists every mend.
+
+## 4.9.6 · 2026-12-15 13:08
+
+**Claude:** The repo changed its name and GitHub now signs Updatr's runs as onexmac/nerv. Updatr only trusted onexmac/ad, so it would have shut the door on its own pipeline. It knows the new name now.
+
+- Found while renaming the repos (Marcos, 15 Dec: "Big Central Dogma so everywhere it reflects the new repo names"). `onexmac/ad` is now `onexmac/nerv`, and the run tokens GitHub signs say so. The routes that check those tokens (`s2`, `sync/taste`) asked for the old name, so they turn away every run made since the rename; the clock (`cron/[run]`) asked GitHub to start runs under it.
+- All three now name `onexmac/nerv`. A token made for onexmac/ad keeps working: GitHub ties it to the repo, not its name. The still-open note above now names the new repo.
+- Shipped in one push with s2 Engine 0.8.2, Noticss 1.3.7 and Hunny 3.3.4. ([#527](https://github.com/onexmac/nerv/pull/527))
 
 ## 4.9.5 · 2026-12-14 11:04
 

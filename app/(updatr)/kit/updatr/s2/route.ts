@@ -9,7 +9,7 @@ import { AUDIENCE, verifyRunToken } from "@/lib/updatr/oidc";
 // here reaches a page.
 export const dynamic = "force-dynamic";
 
-const REPOSITORY = "onexmac/ad";
+const REPOSITORY = "onexmac/nerv";
 const REF = "refs/heads/main";
 const KEY = "updatr:s2";
 /** Days a day's stories are kept (the rules' keepDays, at most). */

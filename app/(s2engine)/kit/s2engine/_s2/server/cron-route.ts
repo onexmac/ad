@@ -11,7 +11,7 @@ import { live, redis } from "@/lib/kv";
 // made and stops.
 //
 // It needs a GitHub token that can start this repository's workflows
-// (fine-grained, onexmac/ad only, Actions: read and write) in the Vercel
+// (fine-grained, onexmac/nerv only, Actions: read and write) in the Vercel
 // project as UPDATR_GITHUB_TOKEN; without one it answers 503 and the backup
 // schedules are all there is. If the project has a CRON_SECRET, Vercel sends
 // it with each call and nothing else gets in. Without it, a call counts only
@@ -19,7 +19,7 @@ import { live, redis } from "@/lib/kv";
 // start nothing the cron would not have.
 export const dynamic = "force-dynamic";
 
-const REPOSITORY = "onexmac/ad";
+const REPOSITORY = "onexmac/nerv";
 const WINDOW_MIN = 20;
 
 type Job = { workflow: string; /** UTC [hour, minute]; hour -1 with `every`: every N hours at the minute */ at: [number, number]; every?: number; edition?: string };

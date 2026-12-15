@@ -13,7 +13,7 @@ import { readerDigest } from "@/lib/updatr/syncServer";
 // instructions (scripts/updatr/s2/comments.mjs), and never logs.
 export const dynamic = "force-dynamic";
 
-const REPOSITORY = "onexmac/ad";
+const REPOSITORY = "onexmac/nerv";
 const REF = "refs/heads/main";
 
 const json = (body: unknown, status = 200) => Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
