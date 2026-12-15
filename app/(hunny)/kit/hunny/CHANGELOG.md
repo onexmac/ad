@@ -19,6 +19,7 @@ The second and third numbers are single digits and roll over like an odometer (1
 
 ## Bugs Marcos reported
 
+- **3.3.3** A turn still on its way is landed before the next one reads the page: a back turn sets its page only as it lands, and a quick second swipe read the old one and went a chapter back. Swipe back fast, several times, through a chapter and into the contents before shipping.
 - **3.3.1** Every push of Hunny brings Marcos's Hobbitaciones edits back into the book first (`build.mjs --ad` runs `sync.mjs` itself), and a change is found by the words it replaced, never only by its place. Before shipping, check that each record in the portal shows on its paragraph.
 - **3.3.0** A keyboard never moves, shrinks or cuts a vvv frame: the phone's slide is put back (`holdVvv`), the keyboard goes over the frame's foot, and the words scroll above it. Never answer the slide with a clip: the one Hunny tried came out black to the middle of the screen.
 - **3.2.8** A key over words being typed is pressed by where the finger lands, never by the phone's tap: with the keyboard up the tap came out in the words under Save, and nothing was kept. Tap Save and Revert with the keyboard up, near the top of the page and with the page slid, before shipping.
@@ -58,6 +59,16 @@ The second and third numbers are single digits and roll over like an odometer (1
 Open: from Marcos's notes on Bees of 5 Dec, still to be drawn: Mica smaller on the first-age map, and the bridge scene (not in the book yet) with Lena watching from the water. Whether the first-age map's lake should be made smaller too, as the later one was, waits for Marcos, and so does whether 1.9.5's bees should be bigger. Twelve waits for Marcos's pick of the band of bears. The sixteen books of 2.4.0 went out with the choices their sessions had made, and Marcos's answers are still to come: in batch 1, the voice of the two samples, whether Panchita's later tales stay (all seven, four, or none), and Peter and Wendy's 1911 wording (as printed, with a note, or softened); in batch 2, The War of the Buttons' slurs (softened or exact), Becky's accent in A Little Princess, "Tuanis", Anne's miles or km, and Mis montañas' 1914 or modern spelling. Five of batch 1's books are in English only so far, and two in Spanish only. On the maps the jagulars' place is named, not drawn. Not tried on an iPhone yet: the shelf of eighteen books, the three shelf fixes of the last push (1.9.3's canvas put back after an arrival, 1.9.7's covers coming back from a book, 1.9.8's turned book held up), the sections and moving books between them, the page turn, the chapter card, the sideways slide, the box that pushes the words aside, the cloth ribbon, its hollow pull and its lean with the phone, the shelf's footer, where the selection's card sits against the phone's own menu, and the copy on a kept row's long press. Also not tried on an iPhone: the bedside and its library books fetched on tap, the list view, the fade-in at a hard start, the felt, the overlapped arrival, and the salmon cloth with its brick foil.
 
 The Book of Hunny's text is copied here from `onexmac/magi` (`books_of_hunny/hunny.md` and `miel.md`), with Marcos's yes (3 Dec). `magi` stays the source: when the book changes there, copy it again, leaving out the author's working note.
+
+## 3.3.3 · 2026-12-15 12:36
+
+**Claude:** Leafing back in a hurry now goes one page per swipe. Before, every second quick swipe jumped a whole chapter, and from Chapter One it dropped you on the Contents early.
+
+- **Bug fix.** Marcos, 12 Dec: "There's a weird bug when we try to go back, like the index makes the page turning to skip pages, and it appears before time."
+  - Cause: a turn back changes the page only as it lands. A swipe that came while the last turn back was still on its way read the page before landing it, asked for the page already up, found nothing to turn and went on into the chapter before (from Chapter One, the front pages, which end on the Contents).
+  - Don't: read the page a turn starts from before the turn still on its way has landed.
+- A new swipe lands any turn in flight first, then reads the page and turns from it. Keyboard and wheel turns already did.
+- Checked with real touch swipes on a phone emulator, 120 ms apart: before, every second swipe back skipped a chapter; now each swipe moves one page, back and forward, across chapters as ever. ([#519](https://github.com/onexmac/ad/pull/519))
 
 ## 3.3.2 · 2026-12-14 10:12
 
