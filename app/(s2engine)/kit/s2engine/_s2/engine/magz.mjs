@@ -546,6 +546,7 @@ export async function magzArticles({ rules, date, days, kept = [], seen = [], ma
   // runs together bring up to perDay, never one an earlier day showed.
   const I = M.ideas ?? {};
   const B = M.books ?? {};
+  const G = M.games ?? {};
   const ideaBeats = new Set(I.beats ?? []);
   const isIdea = (e) => ideaBeats.has(e.tags?.[0]) && !e.video;
   // An explainer (below) is in a place of its own, outside the day's perDay.
@@ -558,6 +559,13 @@ export async function magzArticles({ rules, date, days, kept = [], seen = [], ma
   // How much a piece is about books: a magazine writing about them (2) before a books site's own (1).
   const bookish = (a) => (a.home.beat === "books" ? 1 : booksWords?.test(`${a.title} ${(a.text ?? "").slice(0, 400)}`) ? 2 : 0);
   const booksToday = kept.filter((e) => e.added === date && !e.video && (e.tags?.[0] === "books" || booksWords?.test(e.title))).length;
+  // A magazine writing about video games (`games.words` in its headline or first lines) has places of its own, beside
+  // the day's perDay, `games.perDay` a day (Marcos, 15 Dec: "Gq article about video games should've been picked up by
+  // updatr": GQ's "The 15 Video Games That Deserve a Remake ASAP" lost GQ's two places to its style pieces).
+  const gamesWords = G.words ? new RegExp(G.words, "i") : null;
+  const gamey = (a) => !a.video && !!gamesWords?.test(`${a.title} ${(a.text ?? "").slice(0, 400)}`);
+  const gamesToday = kept.filter((e) => e.added === date && e.tags?.includes("games")).length;
+  const gamesRoom = Math.max(0, (G.perDay ?? 0) - gamesToday);
   const have = new Set([...kept, ...seen].map((e) => e.url));
   const titles = (M.titles ?? []).filter((t) => t.url && !t.off);
   const channels = (M.channels ?? []).filter((c) => !c.off);
@@ -577,9 +585,9 @@ export async function magzArticles({ rules, date, days, kept = [], seen = [], ma
           const pts = new Map(fresh.map((a) => [a, score({ ...a, home: t })]));
           fresh.sort((a, b) => pts.get(b) - pts.get(a) || b.published.localeCompare(a.published));
         }
-        // Books first in their own magazine's shelf (stable: the reader's favor, then the newest, after).
-        if (booksWords) {
-          const b = new Map(fresh.map((a) => [a, bookish({ ...a, home: t }) ? 1 : 0]));
+        // Books first in their own magazine's shelf, then video games (stable: the reader's favor, then the newest, after).
+        if (booksWords || gamesWords) {
+          const b = new Map(fresh.map((a) => [a, (bookish({ ...a, home: t }) ? 2 : 0) + (gamey(a) ? 1 : 0)]));
           fresh.sort((x, y) => b.get(y) - b.get(x));
         }
         // A site whose feed gives no picture: its page's, for the few the turn can take (and its dek, if longer).
@@ -680,9 +688,9 @@ export async function magzArticles({ rules, date, days, kept = [], seen = [], ma
   const regular = shelves.filter((s) => s.length && !ideaBeats.has(s[0].home.beat));
   const ideas = shelves.filter((s) => s.length && ideaBeats.has(s[0].home.beat));
   const taken = new Set();
-  const take = (a) => {
+  const take = (a, games = false) => {
     taken.add(a.url);
-    picks.push({ a });
+    picks.push({ a, ...(games ? { games } : {}) });
   };
   const ofTitle = (id) => picks.filter((p) => p.a?.home.id === id).length;
   // Books before the turn: a magazine writing about them first, then the books sites, the newest first.
@@ -727,6 +735,15 @@ export async function magzArticles({ rules, date, days, kept = [], seen = [], ma
     }
   }
 
+  // Video games' own places: any magazine's piece about them not taken yet, the one shown least first.
+  let gamesTaken = 0;
+  for (const a of shelves.flat().filter(gamey).sort(least)) {
+    if (gamesTaken >= gamesRoom) break;
+    if (taken.has(a.url)) continue;
+    take(a, true);
+    gamesTaken++;
+  }
+
   // Each piece's own page, read once now: its paragraphs when its feed gave a
   // line or two, all its photos (galleryOf). A site that
   // says no keeps its feed's words and its one picture.
@@ -767,7 +784,7 @@ export async function magzArticles({ rules, date, days, kept = [], seen = [], ma
         body: body.length ? body : [a.title],
         date: crDay(Date.parse(a.published)),
         added: date,
-        tags: [a.home.beat, "magazine"].filter(Boolean),
+        tags: [a.home.beat, "magazine", ...(p.games || gamey(a) ? ["games"] : [])].filter(Boolean),
         source: a.home.name,
         url: a.url,
         image: a.image,
@@ -821,7 +838,7 @@ export async function magzArticles({ rules, date, days, kept = [], seen = [], ma
   log(
     `magz: ${Object.entries(health)
       .map(([k, n]) => `${k} ${n}`)
-      .join(", ")}; ${out.length} added (${ideasTaken} thinking, ${booksTaken} books, ${out.filter((e) => e.video && !isMagzShort(e)).length} videos, ${out.filter(isMagzShort).length} Shorts, ${galleries} galleries); ${kept.length + out.length} this week`,
+      .join(", ")}; ${out.length} added (${ideasTaken} thinking, ${booksTaken} books, ${gamesTaken} video games, ${out.filter((e) => e.video && !isMagzShort(e)).length} videos, ${out.filter(isMagzShort).length} Shorts, ${galleries} galleries); ${kept.length + out.length} this week`,
   );
   // What each of today's long videos says, under it (about.mjs, aboutVideos): from its channel's
   // own description and chapters, read now from the channel's feed; the day's earlier ones too.

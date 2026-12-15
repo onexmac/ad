@@ -33,8 +33,27 @@ The bugs Marcos reported come first in the version that fixed them: his words, t
 - **0.6.9** Count a lane's live outlets and what the rules pass before touching its weights.
 - **0.7.8** No lane's gate alone decides what reaches the edition: news three outlets tell is a headline, whatever outlet told it.
 - **0.7.9** A size in a picture's name (`-1024x576`) is the same picture, wherever the site keeps it: fold the sizes before counting a gallery.
+- **0.8.4** Every lane checks what last week told too, by subject, not by id: a trailer of a told story, last week's film trailer, and a YouTube still at another size are repeats.
 
 Open: none.
+
+## 0.8.5 · 2026-12-15 14:12
+
+**Claude:** Featured gets a games seat. Three of them a day, outside the ten, for any magazine piece that talks video games.
+
+- `magz.mjs`: `games` rules (`perDay` 3, `words`): a piece about video games gets places of its own after the turn and the thinking places, and goes first in its magazine's shelf after books. It is tagged `games` (Updatr 4.9.9: Marcos, 15 Dec: "Gq article about video games should've been picked up by updatr").
+- The copy in `_s2/` is refreshed. The drawing's `magz.mjs` line reads 887 L with 3 places for video games, and the title block reads UPDATR 4.9.9.
+- Shipped with Updatr 4.9.9, in one push. ([#528](https://github.com/onexmac/nerv/pull/528))
+
+## 0.8.4 · 2026-12-15 14:08
+
+**Claude:** The lanes now look back a week before they post. Film trailers check last week's, game trailers check the stories, and YouTube stills fold their sizes.
+
+- `screen.mjs`: `screenTrailers({ before })` holds last week's film and TV trailers out, by upload and by film (Updatr 4.9.8: Marcos, 15 Dec: "why do I still see so many repeated posts?").
+- `channels.mjs`: `toldAbout` holds out a trailer whose subject a story told this week or last, within ten days.
+- `shoots.mjs`: `photoOf` folds YouTube's stills of one video (`hqdefault`, `sddefault`, `maxresdefault`, webp) into one picture.
+- `edition.mjs` passes last week's screen trailers. The copy in `_s2/` is refreshed. The drawing's line counts are `shoots.mjs` 298 L and `screen.mjs` 153 L, and the title block reads UPDATR 4.9.8.
+- Shipped with Updatr 4.9.8, in one push. ([#528](https://github.com/onexmac/nerv/pull/528))
 
 ## 0.8.2 · 2026-12-15 13:08
 
