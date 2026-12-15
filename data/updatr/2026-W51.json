@@ -3,7 +3,7 @@
   "year": 2026,
   "week": 51,
   "date": "2026-12-15",
-  "updatedAt": "2026-12-15T08:36:16.639Z",
+  "updatedAt": "2026-12-15T19:29:58.321Z",
   "isSample": false,
   "items": [
     {
@@ -530,6 +530,110 @@
       ]
     },
     {
+      "id": "rdr-the-9th-dragon-for-pc-launches-january-2",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "The 9th Dragon for PC launches January 28, 2027",
+      "dek": "The 9th Dragon [1 article]\" href=\"https://www.gematsu.com/games/the-9th-dragon\">The 9th Dragon , a narrative-driven action game set in…",
+      "body": [
+        "The 9th Dragon [1 article]\" href=\"https://www.gematsu.com/games/the-9th-dragon\">The 9th Dragon , a narrative-driven action game set in 1980s Kowloon Walled City, will launch for PC [28,307 articles]\" href=\"https://www.gematsu.com/platforms/pc\">PC via Steam , Epic Games Store , and GOG on January 28, 2027, publisher Headup [152 articles]\" href=\"https://www.gematsu.com/companies/headup\">Headup and developer FrameOver [1 article]\" href=\"https://www.gematsu.com/companies/frameover\">FrameOver announced. PlayStation 5,…"
+      ],
+      "date": "2026-12-15",
+      "when": "2027-01-28",
+      "tags": [
+        "action",
+        "release"
+      ],
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/the-9th-dragon-for-pc-launches-january-28-2027",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/9th-Dragon-PC_12-15-26.jpg",
+      "random": true,
+      "added": "2026-12-15",
+      "nodes": [
+        "games",
+        "action",
+        "epic"
+      ]
+    },
+    {
+      "id": "rdr-terranigma-new-arrangements-trailer",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Terranigma ‘New Arrangements’ trailer",
+      "dek": "Clear River Games [51 articles]\" href=\"https://www.gematsu.com/companies/clear-river-games\">Clear River Games has released a new trailer…",
+      "body": [
+        "Both re-arranged tracks will be available to listen to through the game’s music player alongside the rest of the soundtrack.",
+        "Here are comments from Kobayashi and Hikichi on the new arrangements:",
+        "“I couldn’t be happier that Terranigma is finally being rereleased! It still feels like a dream that it will be playable by you all on modern platforms, even though more than 30 years have passed since it was originally released.",
+        "“I believe Ark’s story has been given new life due to the passionate voice and undying love shown…"
+      ],
+      "date": "2026-12-15",
+      "tags": [
+        "action",
+        "reveal"
+      ],
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/terranigma-new-arrangements-trailer",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Terranigma-New-Arrange_12-15-26_001.jpg",
+      "random": true,
+      "added": "2026-12-15",
+      "photos": [
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Terranigma-New-Arrange_12-15-26_001.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Terranigma-New-Arrange_12-15-26_002.jpg"
+      ],
+      "nodes": [
+        "games",
+        "trailer"
+      ]
+    },
+    {
+      "id": "rdr-swen-vincke-sniffs-lizard-semen-and-thro",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Swen Vincke sniffs lizard semen and throws his dev team into a cauldron to announce Larian will reveal Divinity gameplay at PAX East",
+      "dek": "Larian Studios will reveal the first gameplay footage of Divinity at PAX East in April next year.",
+      "body": [
+        "Larian Studios will reveal the first gameplay footage of Divinity at PAX East in April next year. In the studio's first community update video for the upcoming fantasy RPG, CEO Swen Vincke announced that Larian would show \"more than an hour\" of the game to a live audience.",
+        "The announcement was made in rather extravagant and typically Larian fashion, with an armour-clad Vincke accompanied by Larian writing director Adam Smith as they departed Baldursgata (which is an actual street in Reykjavík) on a globetrotting…"
+      ],
+      "date": "2026-12-14",
+      "tags": [
+        "action rpg",
+        "reveal"
+      ],
+      "source": "PC Gamer",
+      "url": "https://pcgamer.com/games/rpg/swen-vinke-sniffs-lizard-semen-and-throws-his-dev-team-into-a-cauldron-to-announce-larian-will-reveal-divinity-gameplay-at-pax-east",
+      "image": "https://cdn.mos.cms.futurecdn.net/2qA4x2XKKyvHrjZBnQPMkn-1920-80.jpg",
+      "video": {
+        "id": "XJhawYZwvPI",
+        "kind": "video",
+        "title": "Baldur's Gate 3 Gameplay Reveal - PAX East 2020 Live Stream",
+        "by": "IGN",
+        "thumb": "https://i.ytimg.com/vi/XJhawYZwvPI/maxresdefault.jpg"
+      },
+      "random": true,
+      "added": "2026-12-15",
+      "photos": [
+        "https://cdn.mos.cms.futurecdn.net/2qA4x2XKKyvHrjZBnQPMkn-1920-80.jpg",
+        "https://img.youtube.com/vi/auLNxjs8-ME/maxresdefault.jpg"
+      ],
+      "focus": {
+        "x": 0.451,
+        "y": 0.242
+      },
+      "nodes": [
+        "games",
+        "fantasy",
+        "studios"
+      ]
+    },
+    {
       "id": "rdr-the-witcher-4-gameplay-looks-just-as-goo",
       "franchise": "radar",
       "kind": "game",
@@ -562,6 +666,7 @@
         "x": 0.537,
         "y": 0.171
       },
+      "away": "2026-12-15T19:29:51.175Z",
       "nodes": [
         "games",
         "the-witcher-4",
@@ -600,6 +705,7 @@
         "x": 0.506,
         "y": 0.172
       },
+      "away": "2026-12-15T19:29:51.175Z",
       "nodes": [
         "games",
         "they-are-here",
@@ -637,6 +743,7 @@
       "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Sangokushi-15-Ann_12-12-26.jpg",
       "random": true,
       "added": "2026-12-15",
+      "away": "2026-12-15T19:29:51.175Z",
       "nodes": [
         "games",
         "romance-of-the-three-kingdoms-xv",
@@ -3980,19 +4087,16 @@
       "added": "2026-12-15",
       "photos": [
         "https://cdn.mos.cms.futurecdn.net/dHXwxt5f3fTnkQkZwXAyU8-1600-80.jpg",
-        "https://cdn.mos.cms.futurecdn.net/342bDioUixVAtAkV2DN24N-1600-80.jpg",
         "https://cdn.mos.cms.futurecdn.net/LSh2dFaxsT69b2KEBeLR9N-1600-80.webp",
         "https://cdn.mos.cms.futurecdn.net/chJhosvPPu934B8zfcSVkb-1600-80.webp",
         "https://cdn.mos.cms.futurecdn.net/TbmXyqxh3EfMo8HDgWZUaj-1600-80.jpg",
-        "https://cdn.mos.cms.futurecdn.net/TKJfxPy6EhVnApku2cZJGj-1600-80.jpg",
         "https://cdn.mos.cms.futurecdn.net/nd3jcjUGzE8rHZgoYTs9Nc-1600-80.jpg",
         "https://cdn.mos.cms.futurecdn.net/N8pbqaSp8vhKLoZC9VYXKi-1600-80.jpg",
         "https://cdn.mos.cms.futurecdn.net/LNMpC3KLM9cubfFPPx4b27-1600-80.webp",
         "https://cdn.mos.cms.futurecdn.net/mrJNKCFV7pnvAxxguD9jN-1600-80.jpg",
         "https://cdn.mos.cms.futurecdn.net/8dhHaaJdxjE8NiUC7oKQn6-1600-80.webp",
         "https://cdn.mos.cms.futurecdn.net/QwaaVfu9GsqHfviGgva25F-1600-80.webp",
-        "https://cdn.mos.cms.futurecdn.net/F4xJ4b32BBtragQx3MtraF-1600-80.jpg",
-        "https://cdn.mos.cms.futurecdn.net/7D5wm7e8mZ76CDSN7jk8R9-1600-80.jpg"
+        "https://cdn.mos.cms.futurecdn.net/F4xJ4b32BBtragQx3MtraF-1600-80.jpg"
       ],
       "focus": {
         "x": 0.493,
@@ -4410,7 +4514,7 @@
     "url": "https://store.steampowered.com/app/1938090/",
     "trailer": 257493700
   },
-  "run": "morning",
+  "run": "refresh",
   "led": [
     "tfd-summary-of-the-december-7th-mon-develope",
     "rdr-injustice-3-announced-coming-in-2027-wit",
