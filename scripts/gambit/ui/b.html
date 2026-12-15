@@ -1,0 +1,31 @@
+<style>
+/* b · Duel: a chess clock. Each player is a graphite bar with his captures and a big clock; the moves run between; a dock of round keys at the thumb. */
+.app{--chrome:356px;gap:12px}
+.bar{display:flex;align-items:center;gap:12px;height:72px;padding:0 18px 0 14px;background:var(--tile);border-radius:22px;flex:none}
+.bar .id{display:flex;flex-direction:column;gap:6px;flex:1}
+.bar small{font-size:13px;color:var(--mute);transition:color .2s}
+.bar small.on{color:var(--red)}
+.bar .hand{height:24px;width:100%}
+.bar .clk{font-size:32px}
+.under{height:34px}
+.under .strip{flex:1}
+.dock{display:flex;justify-content:space-between;flex:none;padding:0 6px}
+.dk{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:0;color:var(--ink);font:500 13px/1 var(--ff);cursor:pointer;width:64px}
+.dk .c{width:60px;height:60px;border-radius:50%;background:var(--key);display:grid;place-items:center;transition:background .2s,color .2s,transform .15s}
+.dk:active .c{transform:scale(.95)}
+.dk[aria-pressed=true] .c{background:var(--ink);color:var(--bg)}
+.dk:disabled{opacity:.35;cursor:default}
+.dk .kkt{font:600 15px/1 var(--ff)}
+</style>
+<main class="app">
+  <section class="bar" id="opp"><div class="av" id="oppAv"></div><div class="id"><small>Keres</small><div class="hand" id="oppHand" data-none="No captures"></div></div><span class="clk" id="oppClk">5:00</span></section>
+  <section class="bw" id="board" role="grid" aria-label="Chess board"><div class="sqs" id="sqs"></div><div class="pcs" id="pcs"></div></section>
+  <section class="under" id="under"><div class="strip off" id="strip" aria-live="polite"></div><span class="lg"><i class="m"></i>Momentum<i class="p"></i>Position<i class="s"></i>Control</span></section>
+  <section class="bar" id="me"><div class="av" id="meAv"></div><div class="id"><small id="meLbl">Your move</small><div class="hand" id="meHand" data-none="No captures"></div></div><span class="clk" id="meClk">5:00</span></section>
+  <nav class="dock">
+    <button class="dk" id="undo" type="button"><span class="c"><svg viewBox="0 0 24 24"><path d="M9 5 4 10l5 5M4 10h10a5 5 0 0 1 0 10h-3"/></svg></span>Undo</button>
+    <button class="dk" id="pri" type="button"><span class="c"><svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="2.5"/></svg></span><span class="l">Hint</span></button>
+    <button class="dk" id="kk" type="button" aria-pressed="false"><span class="c"><span class="kkt">kk</span></span>Study</button>
+    <button class="dk" id="new" type="button"><span class="c"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 3.5V9h-5.5"/></svg></span>New</button>
+  </nav>
+</main>

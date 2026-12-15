@@ -1,0 +1,42 @@
+<style>
+/* d · Score: both players side by side on top, the board, kk marks one by one, and the moves on a paper score sheet, folded like the pieces. */
+.app{--chrome:400px;gap:12px}
+.hdr{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:none}
+.pl{background:var(--tile);border-radius:18px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.pl .top{display:flex;align-items:center;gap:8px}
+.pl .av{width:30px;height:30px}.pl .av svg{width:24px;height:24px}
+.pl small{flex:1;font-size:14px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl small.on{color:var(--red)}
+.pl .clk{font-size:22px}
+.pl .hand{height:22px}
+.chips{display:flex;gap:8px;flex:none}
+.chip{height:32px;padding:0 12px 0 7px;border:0;border-radius:16px;background:var(--key);color:var(--ink);font:500 13px/1 var(--ff);display:flex;align-items:center;gap:7px;cursor:pointer;transition:background .2s,color .2s}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+/* the score sheet is paper: the same gradient and fold as the white pieces */
+.card{position:relative;flex:1;min-height:96px;border-radius:18px;background:var(--paper);color:var(--ink2);overflow:hidden}
+.card::after{content:"";position:absolute;top:0;bottom:0;left:52%;right:0;background:rgba(0,0,0,.05);pointer-events:none}
+#score{position:absolute;inset:0;overflow-y:auto;padding:6px 16px;scrollbar-width:none}
+.row{display:grid;grid-template-columns:32px 1fr 1fr;height:30px;align-items:center;border-bottom:1px solid rgba(0,0,0,.08);font:500 15px/1 var(--ff);font-variant-numeric:tabular-nums}
+.row b{font-weight:500;font-size:13px;color:rgba(28,28,33,.42)}
+.row .now,.row.res span{color:var(--red)}
+.row.res span{grid-column:2/-1}
+.keys{display:flex;gap:10px;flex:none}
+</style>
+<main class="app">
+  <section class="hdr">
+    <div class="pl" id="opp"><div class="top"><div class="av" id="oppAv"></div><small>Keres</small><span class="clk" id="oppClk">5:00</span></div><div class="hand" id="oppHand" data-none="No captures"></div></div>
+    <div class="pl" id="me"><div class="top"><div class="av" id="meAv"></div><small id="meLbl">You</small><span class="clk" id="meClk">5:00</span></div><div class="hand" id="meHand" data-none="No captures"></div></div>
+  </section>
+  <section class="bw" id="board" role="grid" aria-label="Chess board"><div class="sqs" id="sqs"></div><div class="pcs" id="pcs"></div></section>
+  <section class="chips" aria-label="kk study marks">
+    <button class="chip" type="button" data-kk="m" aria-pressed="false"><i class="m"></i>Momentum</button>
+    <button class="chip" type="button" data-kk="p" aria-pressed="false"><i class="p"></i>Position</button>
+    <button class="chip" type="button" data-kk="s" aria-pressed="false"><i class="s"></i>Control</button>
+  </section>
+  <section class="card"><div id="score" aria-live="polite"></div></section>
+  <nav class="keys">
+    <button class="k" id="undo" type="button">Undo</button>
+    <button class="k" id="pri" type="button">Hint</button>
+    <button class="k round" id="new" type="button" aria-label="New game"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 3.5V9h-5.5"/></svg></button>
+  </nav>
+</main>
