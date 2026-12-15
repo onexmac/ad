@@ -83,7 +83,7 @@ Still open: 2.5.9's clock waits for its GitHub token in the Vercel project (`UPD
 - `channelTrailers` skips a trailer whose subject (its title's words, its kind left out: announcement, launch, gameplay and so on) is all in a story told this week or last, within ten days of it (`toldAbout`). On last week's and this week's data it drops exactly the two repeats above.
 - `photoOf` reads YouTube stills (`i.ytimg.com/vi/<id>/…`) as one picture of the video, kept at its largest size. The numbered frames stay separate pictures.
 - This week's issue is cleaned: the five repeated trailers are out, and Outbound's gallery is down from 6 photos to 4.
-- s2 Engine 0.8.4 shows the change. Shipped in one push with it.
+- s2 Engine 0.8.4 shows the change. Shipped in one push with it. ([#528](https://github.com/onexmac/nerv/pull/528))
 
 ## 4.9.6 · 2026-12-15 13:08
 

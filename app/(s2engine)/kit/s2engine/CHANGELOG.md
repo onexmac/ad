@@ -45,7 +45,7 @@ Open: none.
 - `channels.mjs`: `toldAbout` holds out a trailer whose subject a story told this week or last, within ten days.
 - `shoots.mjs`: `photoOf` folds YouTube's stills of one video (`hqdefault`, `sddefault`, `maxresdefault`, webp) into one picture.
 - `edition.mjs` passes last week's screen trailers. The copy in `_s2/` is refreshed. The drawing's line counts are `shoots.mjs` 298 L and `screen.mjs` 153 L, and the title block reads UPDATR 4.9.8.
-- Shipped with Updatr 4.9.8, in one push.
+- Shipped with Updatr 4.9.8, in one push. ([#528](https://github.com/onexmac/nerv/pull/528))
 
 ## 0.8.2 · 2026-12-15 13:08
 
