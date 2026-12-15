@@ -33,6 +33,21 @@ matched; when they differ, Updatr is the newer and better-tested one.
     blocks hotlinks.
   - The artifact page has no viewport meta tag. To test it locally, wrap it in
     one, or the page lays out at 980px wide.
+- **Weave takes Marcos's pictures by URL** (Marcos, 15 Dec: "you already know
+  how to url the photos back into weave"). Never ask him to upload what he
+  already sent in the chat, and never say Weave can't have it.
+  - The images he sends are in the session's transcript,
+    `/root/.claude/projects/<project>/<session>.jsonl`, as base64 blocks of
+    type `image` in his `user` messages: decode them to files.
+  - Crop what the model needs (the car, not the road), then commit them to
+    `scratch/<app>/` on the work branch and push. This repo is public, so
+    `https://raw.githubusercontent.com/onexmac/ad/<branch>/scratch/<app>/<file>`
+    is a URL Weave can fetch: pass it as the model's image input.
+  - `scratch/` is temporary and branch only: remove it in the commit that
+    takes what came back, and it never reaches `main` (Hunny's style
+    reference, #469, is the worked case).
+  - Each run costs his Weave credits: show the quoted cost and get his yes
+    before running it.
 - **Feedback arrives as artifact comments** anchored to an element, and as
   phone screenshots. Read a screenshot for what is actually wrong: the "white
   background" bug turned out to be the Claude app's own frame bouncing.
