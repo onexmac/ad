@@ -74,7 +74,7 @@ Still open: 2.5.9's clock waits for its GitHub token in the Vercel project (`UPD
 
 - Found while renaming the repos (Marcos, 15 Dec: "Big Central Dogma so everywhere it reflects the new repo names"). `onexmac/ad` is now `onexmac/nerv`, and the run tokens GitHub signs say so. The routes that check those tokens (`s2`, `sync/taste`) asked for the old name, so they turn away every run made since the rename; the clock (`cron/[run]`) asked GitHub to start runs under it.
 - All three now name `onexmac/nerv`. A token made for onexmac/ad keeps working: GitHub ties it to the repo, not its name. The still-open note above now names the new repo.
-- Shipped in one push with s2 Engine 0.8.2, Noticss 1.3.7 and Hunny 3.3.4.
+- Shipped in one push with s2 Engine 0.8.2, Noticss 1.3.7 and Hunny 3.3.4. ([#527](https://github.com/onexmac/nerv/pull/527))
 
 ## 4.9.5 · 2026-12-14 11:04
 

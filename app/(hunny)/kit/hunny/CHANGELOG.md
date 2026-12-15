@@ -65,7 +65,7 @@ The Book of Hunny's text is copied here from `onexmac/seele` (once `onexmac/magi
 **Claude:** Hobbitaciones moved house without moving: the private repo it lives in is onexmac/seele now, and the book says so.
 
 - Marcos, 15 Dec: "Big Central Dogma so everywhere it reflects the new repo names". `onexmac/magi` is now `onexmac/seele`: Hobbitaciones' source line (`data/hunny/books/hobbitaciones/book.json`), the round trip in `data/hunny/README.md` and the note above name it.
-- Shipped in one push with Updatr 4.9.6.
+- Shipped in one push with Updatr 4.9.6. ([#527](https://github.com/onexmac/nerv/pull/527))
 
 ## 3.3.3 · 2026-12-15 12:36
 

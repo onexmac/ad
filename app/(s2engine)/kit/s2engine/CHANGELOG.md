@@ -42,7 +42,7 @@ Open: none.
 
 - Found while renaming the repos (Marcos, 15 Dec: "Big Central Dogma so everywhere it reflects the new repo names"). `onexmac/ad` is now `onexmac/nerv`, and the run tokens GitHub signs say so; `_s2/server/store-route.ts` and `cron-route.ts` asked for `onexmac/ad` (the same fix as Updatr 4.9.6).
 - The drawing's GitHub box reads repo onexmac/nerv, its link to the code goes to onexmac/nerv, and the title block reads UPDATR 4.9.6.
-- Shipped in one push with Updatr 4.9.6.
+- Shipped in one push with Updatr 4.9.6. ([#527](https://github.com/onexmac/nerv/pull/527))
 
 ## 0.8.1 · 2026-12-14 11:04
 

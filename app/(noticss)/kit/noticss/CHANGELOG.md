@@ -36,7 +36,7 @@ Open: none on record.
 **Claude:** The paper's pipeline got turned away at its own door after the repo was renamed. It is let in again.
 
 - Found while renaming the repos (Marcos, 15 Dec: "Big Central Dogma so everywhere it reflects the new repo names"). `onexmac/ad` is now `onexmac/nerv`, and the run tokens GitHub signs say so. The edition route's check (`lib/noticss/oidc.ts`) wanted `onexmac/ad` and the workflow at `onexmac/ad/.github/workflows/noticss.yml`, so it refuses every edition run made since the rename. It now wants `onexmac/nerv`. The repository number it also checks (1310440708) did not change: a rename keeps it.
-- Shipped in one push with Updatr 4.9.6.
+- Shipped in one push with Updatr 4.9.6. ([#527](https://github.com/onexmac/nerv/pull/527))
 
 ## 1.3.6 · 2026-12-03 10:15
 
