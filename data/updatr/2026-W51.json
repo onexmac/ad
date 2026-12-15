@@ -370,8 +370,6 @@
       "photos": [
         "https://i.ytimg.com/vi/lG6vXgiv1ok/hqdefault.jpg",
         "https://blog.playstation.com/tachyon/2026/12/a4d5e67efeeef6fff19cd27e9d2d9728dce4ee01.jpg?resize=1088%2C612&crop_strategy=smart&zoom=1",
-        "https://i.ytimg.com/vi/lG6vXgiv1ok/sddefault.jpg",
-        "https://i.ytimg.com/vi/lG6vXgiv1ok/maxresdefault.jpg",
         "https://live.staticflickr.com/65535/55688657023_d4f2f41db1_k.jpg",
         "https://live.staticflickr.com/65535/55688541161_066213e750_3k.jpg"
       ],
@@ -1591,74 +1589,6 @@
       "about": "A game about a young student on the run from the law and from Martian invaders in 1890s Russia, inspired by H. G. Wells' novel. This story trailer shows the start of the invasion of the Russian Empire, the destruction of Petrograd, and the heroes' journey to Siberia. It is coming to PC."
     },
     {
-      "id": "trl-ace-attorney-next-chapter-announcement",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "out",
-      "importance": 2,
-      "title": "Ace Attorney: Next Chapter – Announcement Trailer – The Game Awards 2026",
-      "dek": "Trailer from GameTrailers' channel; the same one is on IGN.",
-      "body": [
-        "Phoenix Wright fans should have no objection to this announcement trailer for Ace Attorney: Next Chapter, currently in development at Capcom. This trailer thanks fans for waiting and promises a brand new recipe for the cult classic courtroom series. Ace Attorney: Next Chapter is coming to PlayStation 5, Xbox Series X|S, Nintendo Switch 2, and PC.",
-        "That is GameTrailers' own description of the video. The same trailer is on IGN too; one upload is shown, and the channels take turns."
-      ],
-      "date": "2026-12-10",
-      "tags": [
-        "trailer",
-        "announcement"
-      ],
-      "source": "GameTrailers",
-      "url": "https://www.youtube.com/watch?v=m6czSuxaNws",
-      "image": "https://i.ytimg.com/vi/m6czSuxaNws/maxresdefault.jpg",
-      "video": {
-        "id": "m6czSuxaNws",
-        "kind": "video",
-        "title": "Ace Attorney: Next Chapter - Official Announcement Trailer | The Game Awards 2026",
-        "by": "GameTrailers",
-        "thumb": "https://i.ytimg.com/vi/m6czSuxaNws/maxresdefault.jpg"
-      },
-      "reel": true,
-      "about": "A game about courtroom defense, from Capcom's Ace Attorney series. The announcement trailer thanks fans for their wait and promises a brand new recipe for the series. It is in development for PlayStation 5, Xbox Series X|S, Nintendo Switch 2 and PC.",
-      "focus": {
-        "x": 0.746,
-        "y": 0.127
-      }
-    },
-    {
-      "id": "trl-dead-rising-wreckoning-announcement",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "out",
-      "importance": 2,
-      "title": "Dead Rising Wreckoning Announcement Trailer",
-      "dek": "Trailer from Xbox's channel; the same one is on PlayStation.",
-      "body": [
-        "Frank West is back in Dead Rising Wreckoning! Coming in 2028 to XBOX Series X|S, this new entry in the hit Dead Rising series is set against the backdrop of a nightmarish film studio. A one-of-a-kind zombie paradise action spectacle is about to begin.",
-        "That is Xbox's own description of the video. The same trailer is on PlayStation too; one upload is shown, and the channels take turns."
-      ],
-      "date": "2026-12-10",
-      "tags": [
-        "trailer",
-        "announcement"
-      ],
-      "source": "Xbox",
-      "url": "https://www.youtube.com/watch?v=_Oam2gtRydQ",
-      "image": "https://i.ytimg.com/vi/_Oam2gtRydQ/maxresdefault.jpg",
-      "video": {
-        "id": "_Oam2gtRydQ",
-        "kind": "video",
-        "title": "Dead Rising Wreckoning Announcement Trailer",
-        "by": "XBOX",
-        "thumb": "https://i.ytimg.com/vi/_Oam2gtRydQ/maxresdefault.jpg"
-      },
-      "reel": true,
-      "about": "A game about zombie-slaying action, set in a nightmarish film studio. Frank West returns in this new Dead Rising entry, announced for Xbox Series X|S in 2028. The trailer introduces the studio setting.",
-      "focus": {
-        "x": 0.532,
-        "y": 0.275
-      }
-    },
-    {
       "id": "trl-fortnite-x-kung-fu-panda",
       "franchise": "radar",
       "kind": "game",
@@ -1828,36 +1758,6 @@
       }
     },
     {
-      "id": "trl-train-dragon",
-      "franchise": "film",
-      "kind": "movie",
-      "status": "upcoming",
-      "importance": 3,
-      "title": "How To Train Your Dragon 2 – Trailer",
-      "dek": "Trailer from Universal Pictures's channel.",
-      "body": [
-        "How To Train Your Dragon 2 - In Theaters Summer 2027",
-        "That is Universal Pictures's own description of the video."
-      ],
-      "date": "2026-12-10",
-      "tags": [
-        "trailer",
-        "film"
-      ],
-      "source": "Universal Pictures",
-      "url": "https://www.youtube.com/watch?v=M34P44nuRRc",
-      "image": "https://i.ytimg.com/vi/M34P44nuRRc/maxresdefault.jpg",
-      "video": {
-        "id": "M34P44nuRRc",
-        "kind": "video",
-        "title": "How To Train Your Dragon 2 | Official Trailer",
-        "by": "Universal Pictures",
-        "thumb": "https://i.ytimg.com/vi/M34P44nuRRc/maxresdefault.jpg"
-      },
-      "reel": true,
-      "about": "A movie about the dragon-riding world of How To Train Your Dragon. This trailer is for the sequel, How To Train Your Dragon 2, which is due in theaters in Summer 2027. The sources give no plot details."
-    },
-    {
       "id": "trl-behind-strings-finals",
       "franchise": "finals",
       "kind": "game",
@@ -1923,41 +1823,6 @@
       "about": "A game about vinyl records that carry you into worlds of memories and emotion. Players jump, slide and move through psychedelic landscapes in time with the music. The release date trailer sets it for Nintendo Switch 2 on March 25, 2027."
     },
     {
-      "id": "trl-harry-potter-philosopher-stone",
-      "franchise": "tv",
-      "kind": "tv",
-      "status": "upcoming",
-      "importance": 3,
-      "title": "Harry Potter and the Philosopher’s Stone – Final Trailer",
-      "dek": "Trailer from HBO Max's channel.",
-      "body": [
-        "Watch the official trailer and get ready for the two-episode premiere event of the HBO Original Series Harry Potter and the Philosopher’s Stone, Christmas morning on HBO Max.",
-        "About HBO Max: HBO Max is the premier global streaming platform from Skydance that delivers the most unique and captivating stories, ranging from the highest quality in scripted programming, movies, documentaries, true crime, adult animation, and live sports and news (where available).",
-        "That is HBO Max's own description of the video."
-      ],
-      "date": "2026-12-08",
-      "tags": [
-        "trailer",
-        "series"
-      ],
-      "source": "HBO Max",
-      "url": "https://www.youtube.com/watch?v=5wUzpKCAD6k",
-      "image": "https://i.ytimg.com/vi/5wUzpKCAD6k/maxresdefault.jpg",
-      "video": {
-        "id": "5wUzpKCAD6k",
-        "kind": "video",
-        "title": "Harry Potter and the Philosopher’s Stone | Official Final Trailer | HBO Max",
-        "by": "HBO Max",
-        "thumb": "https://i.ytimg.com/vi/5wUzpKCAD6k/maxresdefault.jpg"
-      },
-      "reel": true,
-      "about": "A TV show about Harry Potter's first year, adapting Philosopher's Stone as an HBO Original Series. This final trailer sets up a two-episode premiere event on Christmas morning on HBO Max.",
-      "focus": {
-        "x": 0.587,
-        "y": 0.225
-      }
-    },
-    {
       "id": "trl-marathon-expedition-overview",
       "franchise": "radar",
       "kind": "game",
@@ -1985,36 +1850,6 @@
       },
       "reel": true,
       "about": "An update to Marathon, adding Expedition, a PvE mode. You play a multi-run series, solo or with a crew, and gain gear and Flash Boosts. Challenge Runs pit you against the toughest enemies. Each series grants permanent power, so the next one starts stronger."
-    },
-    {
-      "id": "trl-spiral",
-      "franchise": "film",
-      "kind": "movie",
-      "status": "upcoming",
-      "importance": 2,
-      "title": "THE SPIRAL – Trailer",
-      "dek": "Trailer from Warner Bros. Pictures's channel.",
-      "body": [
-        "\"A twisty thriller that will keep audiences glued to the screen” (Next Best Picture)",
-        "THE SPIRAL opens in theaters Friday. Tickets on sale now.",
-        "That is Warner Bros. Pictures's own description of the video."
-      ],
-      "date": "2026-12-08",
-      "tags": [
-        "trailer",
-        "film"
-      ],
-      "source": "Warner Bros. Pictures",
-      "url": "https://www.youtube.com/watch?v=DC8LYmFn3TY",
-      "image": "https://i.ytimg.com/vi/DC8LYmFn3TY/maxresdefault.jpg",
-      "video": {
-        "id": "DC8LYmFn3TY",
-        "kind": "video",
-        "title": "THE SPIRAL | Official Trailer",
-        "by": "Warner Bros.",
-        "thumb": "https://i.ytimg.com/vi/DC8LYmFn3TY/maxresdefault.jpg"
-      },
-      "reel": true
     },
     {
       "id": "sht-with-intention-marathon",

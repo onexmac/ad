@@ -65,8 +65,25 @@ The bugs Marcos reported come first in the version that fixed them: his words, t
 - **4.9.3** One picture is one photo, whatever size its address asks for: a page names each picture at many sizes, and every image service has its own way of saying so. Count a gallery after the sizes are folded, never before.
 - **4.9.4** The cover is always a clip: only a story whose trailer can be fetched and cut leads the issue, and a story whose cut fails hands it to the next. Footage was a point in the ranking, so a story without any could win and the cover came out a blown-up YouTube still.
 - **4.9.5** "Never seen before" means in any issue, not only this one: a new week starts its own list of trailers, so the cover checks every earlier issue's too.
+- **4.9.8** A repeat is the same news, not the same id: a trailer of a story already told, last week's film trailer, and a video's still at three sizes are all repeats. Check each lane against what the issue and last week's told, and fold a picture's sizes wherever it comes from.
 
 Still open: 2.5.9's clock waits for its GitHub token in the Vercel project (`UPDATR_GITHUB_TOKEN`); until then the editions come when GitHub's schedule sends them, late or not at all (8 Dec: the 1 pm and 7 pm runs never started; 10 Dec: all three came 13 to 14 hours late). Only Marcos can add it: a fine-grained token for onexmac/nerv (once onexmac/ad), Actions read and write, then a redeploy. 4.1.2: what threw inside the frame loop on the iPhone is not found yet; the guard keeps the app moving past it, and the lab's bench lists what it catches. 4.2.7: what leaves the snap off on the iPhone is not found yet; the guard carries the page back, and the lab's bench lists every mend.
+
+## 4.9.8 · 2026-12-15 14:08
+
+**Claude:** Three leaks in the pipe, all plugged. Last week's movie trailers were sneaking back in, a game's trailer could re-announce what a story had already announced, and one YouTube still came in three sizes. Plumbing: not glamorous, but your feed stops saying the same thing twice.
+
+- **Bug fix.** Marcos, 15 Dec: "On updatr (use updatr 2) why do I still see so many repeated posts?"
+  - Cause, three leaks:
+    - The film and TV trailer lane (`scripts/updatr/s2/screen.mjs`) only checked this week's issue. A new week starts empty, so last week's trailers came back as new posts: Harry Potter's final trailer, The Spiral, and another upload of How To Train Your Dragon 2.
+    - The game trailer lane (`scripts/updatr/channels.mjs`) only knew a story by the video it carries. A trailer of news a story had already told came in as a new post: Dead Rising Wreckoning's announcement (told 13 Dec, its trailer back on the 14th), and Ace Attorney: Next Chapter.
+    - A YouTube still came in at each of its sizes (`hqdefault`, `sddefault`, `maxresdefault`), so Outbound's gallery showed the same picture three times.
+  - Don't: never check a lane only against this week, and never treat a repeat as "the same id". A new week remembers last week; a trailer of a told story is that story's; a picture is one picture whatever its size.
+- `screenTrailers` takes `before`, last week's film and TV trailers: none of their uploads, and no other upload of their films, comes back (`scripts/updatr/edition.mjs` passes it).
+- `channelTrailers` skips a trailer whose subject (its title's words, its kind left out: announcement, launch, gameplay and so on) is all in a story told this week or last, within ten days of it (`toldAbout`). On last week's and this week's data it drops exactly the two repeats above.
+- `photoOf` reads YouTube stills (`i.ytimg.com/vi/<id>/…`) as one picture of the video, kept at its largest size. The numbered frames stay separate pictures.
+- This week's issue is cleaned: the five repeated trailers are out, and Outbound's gallery is down from 6 photos to 4.
+- s2 Engine 0.8.4 shows the change. Shipped in one push with it.
 
 ## 4.9.6 · 2026-12-15 13:08
 

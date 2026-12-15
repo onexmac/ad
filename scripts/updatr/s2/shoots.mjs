@@ -99,6 +99,14 @@ export function photoOf(raw) {
   // imgix (Bustle's: W Magazine): <host>/<path>.<ext>?w=…&h=…&fit=crop… (the whole picture, 1200 wide, as its feed gives it)
   m = u.match(/^(https:\/\/[^/?]*imgix[^/?]*\/[^?]+?\.(?:jpe?g|png|webp))(\?.*)?$/i);
   if (m) return { id: m[1], long: 1200, url: `${m[1]}?w=1200&fit=max`, tall: 0 };
+  // YouTube's stills of one video (i.ytimg.com/vi/<id>/hqdefault.jpg, sddefault, maxresdefault, the webp
+  // ones): one picture, each size its own name (Marcos, 15 Dec: "why do I still see so many repeated posts?",
+  // Outbound's story had its video's still three times). The numbered frames (1.jpg…) are other pictures.
+  m = u.match(/^https:\/\/i\d?\.ytimg\.com\/vi(?:_webp)?\/([\w-]{11})\/([a-z0-9]+?)(?:_live)?\.(?:jpe?g|webp)(?:\?.*)?$/i);
+  if (m) {
+    const long = { maxresdefault: 1280, hq720: 1280, sddefault: 640, hqdefault: 480, mqdefault: 320, default: 120 }[m[2].toLowerCase()];
+    return { id: long ? `https://i.ytimg.com/vi/${m[1]}` : `https://i.ytimg.com/vi/${m[1]}/${m[2]}`, long: long ?? 0, url: u, tall: 0 };
+  }
   if (!/\.(jpe?g|png|webp)(\?|$)/i.test(u)) return null;
   // The rest: one picture whatever its host is called (www. or not, VGC names
   // it both ways on one page)...

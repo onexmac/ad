@@ -336,6 +336,24 @@ function franchiseOf(title) {
   return hit ? hit.id : "radar";
 }
 
+/** The words of a trailer's title that say what kind it is, not what it is of. */
+const KIND_WORDS = /^(launch|reveal|announcement|announce|release|date|gameplay|update|expansion|dlc|teaser|story|overview|first|look|cinematic|season|accolades|showcase|deep|dive|world|premiere|final|character|spotlight|pc|ps5|ps4|playstation|series|x|s|out|now|coming|soon)$/;
+
+/**
+ * The story a trailer's news is already in: one whose title has every word of
+ * what the trailer is of (two words at least, its kind left out), told within
+ * ten days of it.
+ */
+export function toldAbout(real, told) {
+  for (const m of real) {
+    const name = m.key.filter((w) => !KIND_WORDS.test(w));
+    if (name.length < 2) continue;
+    const hit = told.find((t) => Math.abs(t.at - m.at) <= 10 * 24 * HOUR && name.every((w) => t.w.has(w)));
+    if (hit) return hit;
+  }
+  return null;
+}
+
 const dekOf = (by, with_) => (with_.length ? `Trailer from ${whose(by)} channel; the same one is on ${list(with_)}.` : `Trailer from ${whose(by)} channel.`);
 
 /** Where the words come from, and who else has the trailer: the entry's last paragraph. */
@@ -387,6 +405,8 @@ export async function channelTrailers({ date, days, kept = [], stories = [], rea
   }
 
   const ids = new Set([...kept, ...stories].map((e) => e.id));
+  // The stories (not trailers) the two weeks told, by the words of their titles.
+  const told_ = stories.filter((e) => !e.reel && e.title && e.franchise !== "magz" && e.franchise !== "shoots").map((e) => ({ id: e.id, at: noon(e.date ?? e.added ?? date), w: new Set(wordsOf(e.title)) }));
   const out = [];
   const told = new Set();
   /** How many have watched each trailer (its most watched upload): what ranks them when the week has too many. */
@@ -427,6 +447,14 @@ export async function channelTrailers({ date, days, kept = [], stories = [], rea
       continue;
     }
     if (!real.some((m) => m.game || saysTrailer(m.title)) || (channels < 2 && views < barOf(real[0].channel))) continue;
+    // A trailer of news a story already told, this week or last, is that story's, not a new post (Marcos, 15 Dec:
+    // "why do I still see so many repeated posts?": Dead Rising Wreckoning's announcement, told on the 13th, came
+    // back on the 14th as its trailer).
+    const about = toldAbout(real, told_);
+    if (about) {
+      log(`channels: "${real[0].title}" is ${about.id}'s news, told already`);
+      continue;
+    }
     news.push({ real, weight, views, first: Math.min(...real.map((m) => m.at)) });
   }
   // Kept trailers the feeds no longer reach stay as they are.

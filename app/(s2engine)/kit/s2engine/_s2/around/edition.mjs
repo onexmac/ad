@@ -549,7 +549,9 @@ async function main() {
   let screen = keptScreen;
   if (channels) {
     try {
-      screen = await screenTrailers({ rules: RULES, date, days, kept: keptScreen, taste });
+      // Last week's film and TV trailers stay shown: the same trailer, or another upload of the same film, never comes back the next week
+      // (Marcos, 15 Dec: "why do I still see so many repeated posts?": Harry Potter's final trailer, The Spiral and How To Train Your Dragon 2, again in Nº51).
+      screen = await screenTrailers({ rules: RULES, date, days, kept: keptScreen, before: (previous?.suggestions ?? []).filter(isScreen), taste });
     } catch (err) {
       console.warn(`screen: skipped (${err instanceof Error ? err.message : err})`);
     }

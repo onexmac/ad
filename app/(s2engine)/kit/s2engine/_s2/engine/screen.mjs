@@ -65,9 +65,11 @@ const screenTitles = (lines = []) => lines.filter((l) => /\[(film|tv),/.test(l))
 
 /**
  * The week's screen trailers: the ones the week keeps, plus at most `perRun`
- * new ones, `perWeek` in all. `taste` is the reader's (reader.mjs), or null.
+ * new ones, `perWeek` in all. `before`: last week's, which none of the new
+ * ones repeats (the same upload or the same film). `taste` is the reader's
+ * (reader.mjs), or null.
  */
-export async function screenTrailers({ rules, date, days, kept = [], taste = null, read = readFeed, check = checkVideo, log = console.log }) {
+export async function screenTrailers({ rules, date, days, kept = [], before = [], taste = null, read = readFeed, check = checkVideo, log = console.log }) {
   const S = rules.screen;
   if (!S?.channels?.length) return kept;
   const like = re(S.like);
@@ -89,8 +91,9 @@ export async function screenTrailers({ rules, date, days, kept = [], taste = nul
       }
     }),
   );
-  const keptVids = new Set(kept.map((e) => e.video?.id).filter(Boolean));
-  const keptWords = kept.map((e) => filmWords(e.title));
+  // `before`: last week's, shown already: none of their trailers, and no other upload of their films.
+  const keptVids = new Set([...kept, ...before].map((e) => e.video?.id).filter(Boolean));
+  const keptWords = [...kept, ...before].map((e) => filmWords(e.title));
   const fresh = [];
   for (const u of feeds.flat()) {
     if (u.short || !saysTrailer(u.title) || !(u.at >= start && u.at <= end) || keptVids.has(u.vid)) continue;
