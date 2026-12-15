@@ -29,6 +29,9 @@ const js = (
   })
 ).outputFiles[0].text;
 
+// your car's model (public/kit/costanera/hatch.bin, hatch.js), carried inside the page: the artifact can't fetch it
+const hatch = fs.readFileSync(path.join(ROOT, "public/kit/costanera/hatch.bin")).toString("base64");
+
 const html = `<!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -37,6 +40,7 @@ const html = `<!DOCTYPE html>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>${css}</style></head>
 <body><div id="costanera"></div>
+<script>globalThis.__CS_HATCH = "data:application/octet-stream;base64,${hatch}";</script>
 <script>${js.replace(/<\/script/g, "<\\/script")}</script>
 </body></html>
 `;
