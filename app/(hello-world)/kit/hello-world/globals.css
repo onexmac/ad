@@ -25,7 +25,9 @@
 html, body { height: 100%; margin: 0; background: var(--void); overflow: hidden; overscroll-behavior: none; }
 body { color: var(--ink); font-family: var(--font-body); -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; }
-:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+/* the focus ring is drawn inside its element, on the element's own corners: a ring outside the box would cross a
+   corner's curve (the version sits 6 px from the panel's corner) and an overflow: hidden ancestor would cut it */
+:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--signal); }
 
 .hw-deck { background: var(--deck); }
 /* the frame holds exactly one panel: nothing scrolls */
@@ -44,9 +46,11 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 
 /* the version: quiet, at the panel's bottom right; a tap opens the list of changes. Its box is a thumb tall, with
-   no surface of its own, so it owes the corner nothing. */
+   no surface of its own, but its focus ring draws its box: the corner that faces the panel's is the panel's curve
+   drawn in by the 6 px between them (Hello.tsx, harmonics), the others its own 8 px. */
 .hw-ver {
   position: absolute; right: 6px; bottom: 6px; min-height: 44px; padding: 0 12px; display: flex; align-items: center; gap: 6px;
+  border-radius: 8px;
   font: 500 10px/1 var(--font-label); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-faint);
   transition: color 0.2s ease;
 }
