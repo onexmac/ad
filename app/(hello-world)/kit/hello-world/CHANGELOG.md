@@ -40,3 +40,4 @@ Asked by Marcos, 15 Dec: "Let's show it so we can see the results."
 - The words hello world sit on the panel's core: their centre 1.5% of the panel's height above its middle, in Inter at 40 px.
 - The version sits at the panel's bottom right, in mono with its number in Chakra Petch, read from this file when the site is built. A tap opens this list in a sheet that closes by a pull down, a slide right, a push past its end, Escape or its Cerrar key.
 - Listed on /kit as "Prueba del pipeline NERV".
+- First push. ([#529](https://github.com/onexmac/nerv/pull/529))
