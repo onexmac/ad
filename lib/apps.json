@@ -58,6 +58,12 @@
           "name": "s2 Engine",
           "description": "El motor s2 de Updatr como plano técnico: la ruta de una noticia, sus librerías, las trece compuertas y el libro de gastos",
           "code": "app/(s2engine)/kit/s2engine"
+        },
+        {
+          "slug": "hello-world",
+          "name": "Hello World",
+          "description": "Prueba del pipeline NERV",
+          "code": "app/(hello-world)/kit/hello-world"
         }
       ]
     },
