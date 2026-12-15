@@ -3692,6 +3692,11 @@ export function mountHunny(host: HTMLElement, data: HunnyData): () => void {
           dir = dy < 0 ? 1 : -1;
           col = x0 - sr.left;
           tilt = tiltAt(col / sr.width);
+          // a turn back still on its way has not set its page yet (it does as it lands): land it first, so the page
+          // this one starts from is the one on screen. Read before it, a quick second swipe back asked for the page
+          // already there, found nothing to turn and went into the chapter before (Marcos, 14 Dec: "the index makes
+          // the page turning to skip pages, and it appears before time")
+          finishFlip();
           if (!curlOn()) lock = "plain";
           else lock = (startFlip(pn + dir) || edgeFlip(dir)) === "flip" ? "y" : "no";
         }
