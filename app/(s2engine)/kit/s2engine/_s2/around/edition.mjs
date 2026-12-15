@@ -723,16 +723,21 @@ async function main() {
   // change per day. Just one"): the day's first run cuts it, the 6 am one, and
   // the 1 pm refresh and the 7 pm full edition keep it, its story with it. A
   // new day's is led by a story no earlier day of the week led with, another
-  // game's when there is one. Never worth failing the run for: without one
-  // the app shows the cover story's picture.
+  // game's when there is one, and always one with footage (cover.mjs). Never
+  // worth failing the run for: without a new one the day keeps the last clip.
   const led = [...new Set([...(current?.led ?? []), ...(current?.cover ? [current.cover.item] : [])])];
   if (led.length) edition.led = led;
-  // The trailers this week's covers were cut from, and last week's last one, so a new day's clip is never one seen
-  // before (Marcos, 11 Dec: "If it ran why it has the same cover as yesterday?").
+  // The trailers every earlier cover was cut from, this week's and every week's before it, so a new day's clip is
+  // never one seen before (Marcos, 11 Dec: "If it ran why it has the same cover as yesterday?"; 14 Dec, the first
+  // cover of a new week cut from a trailer 10 Dec had used: "Why does it have an old cover?"). The list is this
+  // issue's own; the older issues are read for theirs, not copied into it.
   // Its own name: `shown` above is the trailers the stories already carry (4.8.1: one name twice and no run starts).
-  const cutFrom = [...new Set([...(current?.shown ?? []), ...[current?.cover?.trailer, previous?.cover?.trailer].filter((t) => typeof t === "number")])];
+  const used = (e) => [...(e?.shown ?? []), e?.cover?.trailer].filter((t) => typeof t === "number");
+  const cutFrom = [...new Set(used(current))];
+  const everCut = [...new Set([...cutFrom, ...before.filter((e) => e.file !== file).flatMap((e) => used(e.raw))])];
   if (cutFrom.length) edition.shown = cutFrom;
-  const today = !!current?.cover && (current.cover.clip ? path.basename(current.cover.clip, ".mp4") === coverName(edition) : current.cover.day === edition.date);
+  // A cover without a clip (a still, as covers could be before 4.9.4) is no cover: the next run cuts one.
+  const today = !!current?.cover?.clip && path.basename(current.cover.clip, ".mp4") === coverName(edition);
   if (!flag("no-cover") && !today) {
     try {
       const last = current?.cover && [...(current.items ?? []), ...(current.suggestions ?? [])].find((i) => i.id === current.cover.item);
@@ -741,7 +746,7 @@ async function main() {
       // What the reader marked to watch: today's entries on it can be the cover too.
       const entries = new Map([...before.flatMap((e) => [...(e.raw.items ?? []), ...(e.raw.suggestions ?? [])]), ...edition.items, ...edition.suggestions].map((e) => [e.id, e]));
       const follows = (taste?.ids?.follows ?? []).map((id) => entries.get(id)).filter(Boolean).map((e) => ({ id: e.id, title: e.title }));
-      const cover = await makeCover(edition, FRANCHISES, { force: true, avoid: led, not, shown: cutFrom, follows });
+      const cover = await makeCover(edition, FRANCHISES, { force: true, avoid: led, not, shown: everCut, follows });
       if (cover) {
         edition.cover = cover;
         edition.led = [...new Set([...led, cover.item])];

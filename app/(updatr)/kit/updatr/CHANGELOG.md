@@ -63,8 +63,33 @@ The bugs Marcos reported come first in the version that fixed them: his words, t
 - **4.8.7** A link the app can work out from what it holds (a cover's ISBN) never waits for a run to have stored it: what was made before a feature needs it too.
 - **4.9.1** No lane's gate alone decides what reaches the edition: news three outlets tell is a headline, whatever outlet told it. A reveal after a leak the reader saw is news.
 - **4.9.3** One picture is one photo, whatever size its address asks for: a page names each picture at many sizes, and every image service has its own way of saying so. Count a gallery after the sizes are folded, never before.
+- **4.9.4** The cover is always a clip: only a story whose trailer can be fetched and cut leads the issue, and a story whose cut fails hands it to the next. Footage was a point in the ranking, so a story without any could win and the cover came out a blown-up YouTube still.
+- **4.9.5** "Never seen before" means in any issue, not only this one: a new week starts its own list of trailers, so the cover checks every earlier issue's too.
 
 Still open: 2.5.9's clock waits for its GitHub token in the Vercel project (`UPDATR_GITHUB_TOKEN`); until then the editions come when GitHub's schedule sends them, late or not at all (8 Dec: the 1 pm and 7 pm runs never started; 10 Dec: all three came 13 to 14 hours late). Only Marcos can add it: a fine-grained token for onexmac/ad, Actions read and write, then a redeploy. 4.1.2: what threw inside the frame loop on the iPhone is not found yet; the guard keeps the app moving past it, and the lab's bench lists what it catches. 4.2.7: what leaves the snap off on the iPhone is not found yet; the guard carries the page back, and the lab's bench lists every mend.
+
+## 4.9.5 · 2026-12-14 11:04
+
+**Claude:** Monday's cover was a trailer the cover had already played on Wednesday. The new week forgot the old one; now every issue remembers every cover that came before it.
+
+- **Bug fix.** Marcos, 14 Dec, on the morning's cover, The First Descendant's "Season 4 Episode 2: Monet Trailer": "Why does it have an old cover?"
+  - Cause: the trailers covers were cut from are kept in each issue (`shown`), and a new issue only carried the last week's final cover. Issue Nº50 had used the Monet trailer on 10 Dec, but its final cover (13 Dec) was the God of War still, which had no trailer, so Nº51 started with nothing to avoid and cut Monet again for its first cover.
+  - Don't: never limit "a trailer no cover has used" to this week or the last cover; check the covers of every issue on disk.
+- A new day's cover skips every trailer that any issue's cover was cut from (`scripts/updatr/edition.mjs`). Each issue still records only its own trailers.
+- s2 Engine 0.8.1 shows the change. Shipped in one push with it, and with 4.9.4. ([#517](https://github.com/onexmac/ad/pull/517))
+
+## 4.9.4 · 2026-12-13 09:12
+
+**Claude:** The cover was a 480-pixel YouTube still stretched to fill your phone, because God of War had no trailer we could fetch and still won the vote. No footage, no cover now: today it's Zenless Zone Zero's 3.4 teaser, swinging.
+
+- **Bug fix.** Marcos, 13 Dec, on the morning's cover, God of War Laufey's Faye blurred across the screen: "What's this is this a photo?", then: "Whatever article you pick for cover a requirement is that it has to be able to fetch video to create the cover short."
+  - Cause: the cover's footage is a game's trailer on Steam (YouTube refuses a server). Footage was only one point in the ranking of stories, so God of War Laufey, the day's most important watched story, won without any (it isn't on Steam), and the cover fell back to the story's own picture: YouTube's smallest still of the trailer, 480×360. The run also pruned yesterday's clip, since the edition no longer named it.
+  - Don't: never let a story without footage cover the issue; footage is the entry ticket, not a point.
+- Only a story with a Steam trailer no cover was cut from can cover the issue (`rankStories`, `scripts/updatr/cover.mjs`). The stories are tried best first until one's trailer gives a swing: today's watched ones, then the issue's, then any of today's stories, then any of the issue's. A trailer with nothing to read or no stretch to swing in hands the cover to the next story.
+- If not one story in the issue has footage that cuts, the edition keeps the clip it had; it never puts a still in its place.
+- A cover without a clip, as this morning's was, counts as none: the next run cuts one (`scripts/updatr/edition.mjs`).
+- Today's cover was cut again: Zenless Zone Zero, the "Version 3.4 Teaser: The Finality of the Day", 2.4 s from 89.6 s, swung.
+- s2 Engine 0.8.0 shows the change. Shipped in one push with it. ([#517](https://github.com/onexmac/ad/pull/517))
 
 ## 4.9.3 · 2026-12-12 16:02
 
