@@ -414,7 +414,13 @@ export function MagazineScreen({
   const findEntry = useCallback((id: string) => everything.find((i) => i.id === id) ?? cardOf(id), [everything]);
   // What the edition run looked up for them (scripts/updatr/s2/dates.mjs, dateWatched): the newest edition that has it.
   const looked = useMemo(() => eds.find((e) => e.watching?.length)?.watching ?? [], [eds]);
-  const cards = useMemo(() => orderNext([...posters, ...watchCards(followed.ids, findEntry, looked, newest.date)], newest.date), [posters, followed.ids, findEntry, looked, newest.date]);
+  // Every watch has a card (Marcos, 16 Dec: "Watching posters should always show all the watches"): the dated ones
+  // soonest first among the games' seasons, then the TBA ones, then what is out, the latest first.
+  const cards = useMemo(() => {
+    const watch = watchCards(followed.ids, findEntry, looked, newest.date);
+    const out = (n: NextUp) => !!n.item && !!n.at && n.at.slice(0, 10) < newest.date;
+    return [...orderNext([...posters, ...watch.filter((n) => !out(n))], newest.date), ...watch.filter(out).sort((a, b) => (b.at ?? "").localeCompare(a.at ?? ""))];
+  }, [posters, followed.ids, findEntry, looked, newest.date]);
   // The Watching list: every followed entry, with its ETA (lib/updatr/watchCards.ts).
   const watchRowsNow = useMemo(() => watchRows(followed.ids, findEntry, looked, newest.date), [followed.ids, findEntry, looked, newest.date]);
   const shownPosters = useMemo(() => (more ? moreNext(demo ?? cards) : (demo ?? cards)), [more, demo, cards]);

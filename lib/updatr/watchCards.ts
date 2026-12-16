@@ -9,12 +9,15 @@ import { windowDay, windowDays, windowIn } from "./window.mjs";
  * them, the moment it is marked, when it has a date: its own (`when`, today
  * or ahead), or the one the edition run looked up for it
  * (scripts/updatr/s2/dates.mjs, dateWatched), or the window its own words
- * state ("heads to Xbox in Spring 2027", lib/updatr/window.mjs). One with no
- * date stays off the cards (Marcos, 7 Dec: "Only the ones where you have set
- * dates") and on the Watching list, which shows every one with its ETA, or
- * that its date is being looked up, over as many pages as it takes (Marcos,
- * 11 Dec: "Watching can be many pages (all needed to show all the currently
- * watches with etas"). A tap on its card opens the entry itself.
+ * state ("heads to Xbox in Spring 2027", lib/updatr/window.mjs). Every one is
+ * a card (Marcos, 16 Dec: "Watching posters should always show all the
+ * watches"): one with no date yet says TBA, and one whose day has passed
+ * says out now; they come after the dated ones (MagazineScreen). The games'
+ * own seasons keep their rule (Marcos, 7 Dec: "Only the ones where you have
+ * set dates"). The Watching list shows every one with its ETA, over as many
+ * pages as it takes (Marcos, 11 Dec: "Watching can be many pages (all needed
+ * to show all the currently watches with etas"). A tap on its card opens the
+ * entry itself.
  */
 
 /** A card's line: a title cut to what the card holds, at its first break when that reads whole. */
@@ -48,7 +51,7 @@ export function etaOf(item: Item | undefined, looked: NextUp | undefined, today:
 /** An ETA's day to sort by (YYYY-MM-DD). */
 export const etaDay = (eta: Eta, today: string) => (eta.at ? eta.at.slice(0, 10) : (windowDay(eta.window, eta.looked?.checked ?? today) ?? "9999-12-31"));
 
-/** The cards of the followed entries that have a date, newest follow first: `find` an entry by id; `looked`, the edition's `watching`. */
+/** A card of every followed entry, newest follow first: `find` an entry by id; `looked`, the edition's `watching`. Undated: state tba; passed: its day, behind today. */
 export function watchCards(ids: string[], find: (id: string) => Item | undefined, looked: NextUp[], today: string): NextUp[] {
   const byItem = new Map(looked.filter((n) => n.item).map((n) => [n.item as string, n]));
   const out: NextUp[] = [];
@@ -57,7 +60,6 @@ export function watchCards(ids: string[], find: (id: string) => Item | undefined
     if (item?.mock) continue;
     const n = byItem.get(id);
     const eta = etaOf(item, n, today);
-    if (!eta) continue;
     if (!item) {
       // Its entry is gone from the editions and this device: the run's look-up still says what and when.
       if (n) out.push({ ...n, item: id });
@@ -70,7 +72,11 @@ export function watchCards(ids: string[], find: (id: string) => Item | undefined
       ...(item.url ? { url: item.url } : {}),
       ...(item.video ? { video: item.video } : {}),
     };
-    if (eta.looked) out.push({ ...base, ...eta.looked, item: id, ...(item.image ?? eta.looked.image ? { image: item.image ?? eta.looked.image } : {}) });
+    if (!eta) {
+      // No date ahead: its day passed (out now), or none yet (TBA).
+      const passed = item.when ?? (n?.at ? n.at.slice(0, 10) : undefined);
+      out.push({ ...base, label: shortOf(item.title), ...(passed && passed < today ? { state: "dated" as const, at: passed } : { state: "tba" as const }), ...(item.image ? { image: item.image } : {}) });
+    } else if (eta.looked) out.push({ ...base, ...eta.looked, item: id, ...(item.image ?? eta.looked.image ? { image: item.image ?? eta.looked.image } : {}) });
     else out.push({ ...base, label: shortOf(item.title), state: eta.state, ...(eta.at ? { at: eta.at } : {}), ...(eta.window ? { window: eta.window } : {}), ...(item.image ? { image: item.image } : {}) });
   }
   return out;
