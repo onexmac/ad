@@ -86,6 +86,7 @@ import { datePosters, dateWatched } from "./s2/dates.mjs";
 import { aboutPieces, aboutTrailers, aboutVideos } from "./s2/about.mjs";
 import { fillStories } from "./s2/fill.mjs";
 import { fold, namesOf } from "../../lib/updatr/tells.mjs";
+import { gate, loadLedger, remember, saveLedger } from "./ledger.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const DATA = path.join(ROOT, "data/updatr");
@@ -559,9 +560,11 @@ async function main() {
   const keptScreen = pool.filter(isScreen);
   // A trailer a story already carries (this week's or last week's) is not added again.
   const shown = [...told, ...(previous?.items ?? []), ...(previous?.suggestions ?? [])];
-  // Every video this issue and last week's ever carried, the dropped ones too (schema.mjs, aired): a trailer or Short
-  // the issues let go never comes back as new.
-  const aired = new Set([...(current?.aired ?? []), ...(previous?.aired ?? [])]);
+  // Everything Updatr ever showed (ledger.mjs), and what this issue holds already, which is not new. The trailers'
+  // and Shorts' lanes skip every video in it, so no place goes to one the check (below) would take back out.
+  const ledger = loadLedger();
+  const inIssue = new Set([...(current?.items ?? []), ...(current?.suggestions ?? [])].map((e) => e.id));
+  const aired = new Set(ledger.filter((r) => !inIssue.has(r.id)).flatMap((r) => [r.video, r.page?.startsWith("yt:") ? r.page.slice(3) : null]).filter(Boolean));
   // The refresh moves nothing but the stories it rotates.
   const channels = !flag("no-channels") && !refresh;
   let screen = keptScreen;
@@ -630,6 +633,22 @@ async function main() {
   [told, reels, shorts] = fold([told, reels, shorts], namesOf(FRANCHISES));
   let shot = await attachShots([...told, ...reels, ...shorts]);
   let lead = items.length;
+  // The one check (ledger.mjs, gate), on every lane's new posts together: a post Updatr already showed, the same page,
+  // the same trailer or the same headline, in any lane, any week in the last two months, stays out (Marcos, 16 Dec:
+  // "Do you think we can make this work? If not I'll be pulling the plug", after Mr. Records ran in five editions).
+  {
+    const all = [...shot, ...magz, ...shoots];
+    const { out } = gate(all, { records: ledger, held: inIssue });
+    if (out.length) {
+      const gone = new Set(out.map((o) => o.e));
+      const first = shot.slice(0, lead).filter((e) => !gone.has(e));
+      shot = [...first, ...shot.slice(lead).filter((e) => !gone.has(e))];
+      lead = first.length;
+      magz = magz.filter((e) => !gone.has(e));
+      shoots = shoots.filter((e) => !gone.has(e));
+    }
+    console.log(`ledger: ${out.length} repeat${out.length === 1 ? "" : "s"} of ${all.filter((e) => !inIssue.has(e.id)).length} new posts left out (${ledger.length} remembered)`);
+  }
   // No photo, no place (Marcos, 9 Dec: "S2 cannot feed articles without
   // photos onto the edition"). The run's pictures are fetched and checked
   // (photocheck.mjs): a failing one is mended or cleared; a story without one
@@ -745,9 +764,6 @@ async function main() {
   // new day's is led by a story no earlier day of the week led with, another
   // game's when there is one, and always one with footage (cover.mjs). Never
   // worth failing the run for: without a new one the day keeps the last clip.
-  // What the issue ever carried: what it held before this run and what it holds now (channelTrailers, aired).
-  const vidOf = (e) => (e.video && typeof e.video === "object" ? e.video.id : null);
-  edition.aired = [...new Set([...(current?.aired ?? []), ...[...edition.items, ...edition.suggestions].map(vidOf).filter(Boolean)])];
   const led = [...new Set([...(current?.led ?? []), ...(current?.cover ? [current.cover.item] : [])])];
   if (led.length) edition.led = led;
   // The trailers every earlier cover was cut from, this week's and every week's before it, so a new day's clip is
@@ -781,6 +797,8 @@ async function main() {
   }
   if (edition.cover && !hasCover(edition)) delete edition.cover;
   await fs.writeFile(path.join(DATA, file), JSON.stringify(edition, null, 2) + "\n");
+  // What this edition shows goes on the ledger: the next run's check knows it, whatever happens to it after.
+  saveLedger(remember(ledger, [...edition.items, ...edition.suggestions], date));
   if (s2) await s2.store.log({ ...s2.run, audit: audited, edition: run, file, items: edition.items.length, suggestions: edition.suggestions.length }).catch(() => {});
   console.log(
     `wrote ${file} (${run}): Nº${week}, ${edition.items.length} entries (${clean.items.length} new or updated), ` +

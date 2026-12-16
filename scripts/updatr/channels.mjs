@@ -447,10 +447,9 @@ export async function channelTrailers({ date, days, aired = new Set(), kept = []
       continue;
     }
     if (!real.some((m) => m.game || saysTrailer(m.title)) || (channels < 2 && views < barOf(real[0].channel))) continue;
-    // Carried by an issue before, this week's or last week's, and dropped since: never new again (Marcos, 16 Dec:
-    // "why I have seen this records guy like in five editions!?": MR. RECORDS' 9 Dec trailer left Nº50 in its last
-    // runs and came back new in Nº51, whose first run looks seven days back). `aired` is every video the issues ever
-    // carried (edition.mjs), not just what they hold now.
+    // Shown before and let go: never new again (Marcos, 16 Dec: "why I have seen this records guy like in five
+    // editions!?": MR. RECORDS' 9 Dec trailer left Nº50 in its last runs and came back new in Nº51). `aired` is every
+    // video on the ledger (scripts/updatr/ledger.mjs) the issue doesn't hold now.
     const again = real.find((m) => aired.has(m.vid));
     if (again) {
       log(`channels: "${real[0].title}" was in an issue before, not new again`);

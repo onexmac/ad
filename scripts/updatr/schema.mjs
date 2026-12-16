@@ -216,8 +216,6 @@ export const Edition = z.object({
   led: z.array(z.string()).optional(),
   /** The Steam trailers this week's covers were cut from, so no day's clip is one seen before (scripts/updatr/cover.mjs). */
   shown: z.array(z.number().int()).optional(),
-  /** Every video the issue ever carried, its dropped ones too, so none comes back as new (edition.mjs, channels.mjs). */
-  aired: z.array(z.string()).optional(),
 });
 
 const slug = (s) =>

@@ -6,8 +6,8 @@ name: Updatr · edition
 #   edition, then holds it (below, "Hold until its hour") and pushes it to
 #   main at 6 am, 1 pm and 7 pm sharp. Costa Rica is UTC-6:
 #   11:00 UTC = 05:00  the 6 am edition (--edition morning): the day's
-#                      stories, trailers, Shorts and posters; Mondays, as a
-#                      new issue starts, the weekly audit's research on top.
+#                      stories, trailers, Shorts and posters (the weekly
+#                      audit, by hand only since 16 Dec).
 #   18:00 UTC = 12:00  the 1 pm refresh (--edition refresh): only the stories
 #                      the reader saw (opened, expanded, judged) rotate out
 #                      for new ones.
@@ -163,8 +163,8 @@ jobs:
             morning|refresh|full) set -- "$@" --edition "${EDITION:-morning}" ;;
             *) echo "bad edition"; exit 1 ;;
           esac
-          # Mondays in Costa Rica, the morning's carries the weekly audit.
-          if { [ -n "$SCHEDULE" ] && [ "$EDITION" = morning ] && [ "$(TZ=America/Costa_Rica date +%u)" = 1 ]; } || [ "$AUDIT" = "true" ]; then
+          # The weekly audit, by hand only (Marcos, 16 Dec: it posted the followed games' state, news or not).
+          if [ "$AUDIT" = "true" ]; then
             set -- "$@" --audit
           fi
           if [ -n "$DATE" ]; then

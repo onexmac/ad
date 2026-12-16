@@ -6,7 +6,7 @@ imports it, nothing runs it, and a change made here does nothing. The real files
 can't all live in one folder (Next.js serves routes only from `app/`, GitHub reads workflows only from
 `.github/workflows`, Vercel reads its crons only from `vercel.json`).
 
-Copied from commit `228c01a` on 2026-12-16. After a change to s2, refresh it with
+Copied from commit `8c0d539` on 2026-12-16. After a change to s2, refresh it with
 `node scripts/s2engine/mirror.mjs`; `--check` says whether it is stale.
 
 The route a story takes (the drawing's SHT 01): A feeds → B collect → C gate → D store → E pick → F write →
@@ -72,11 +72,12 @@ Outside s2: what takes its picks, and what it reads.
 
 | File | Lines | Real place | What it does | Drawing |
 | :--- | ---: | :--- | :--- | :--- |
-| [`edition.mjs`](around/edition.mjs) | 795 | [`scripts/updatr/edition.mjs`](../../../../../scripts/updatr/edition.mjs) | Takes s2's brief and makes the week's issue | G EDITION |
-| [`generate.mjs`](around/generate.mjs) | 198 | [`scripts/updatr/generate.mjs`](../../../../../scripts/updatr/generate.mjs) | The Monday audit, on top of s2 | F MON |
-| [`schema.mjs`](around/schema.mjs) | 316 | [`scripts/updatr/schema.mjs`](../../../../../scripts/updatr/schema.mjs) | The shape of a brief and an entry | G |
+| [`edition.mjs`](around/edition.mjs) | 813 | [`scripts/updatr/edition.mjs`](../../../../../scripts/updatr/edition.mjs) | Takes s2's brief and makes the week's issue | G EDITION |
+| [`generate.mjs`](around/generate.mjs) | 198 | [`scripts/updatr/generate.mjs`](../../../../../scripts/updatr/generate.mjs) | The audit, by hand only since 16 Dec | F MON |
+| [`schema.mjs`](around/schema.mjs) | 314 | [`scripts/updatr/schema.mjs`](../../../../../scripts/updatr/schema.mjs) | The shape of a brief and an entry | G |
 | [`reader.mjs`](around/reader.mjs) | 122 | [`scripts/updatr/reader.mjs`](../../../../../scripts/updatr/reader.mjs) | The reader's mix and taste, read by the run | I TASTE |
-| [`channels.mjs`](around/channels.mjs) | 643 | [`scripts/updatr/channels.mjs`](../../../../../scripts/updatr/channels.mjs) | Game trailers from YouTube channels | G |
+| [`channels.mjs`](around/channels.mjs) | 642 | [`scripts/updatr/channels.mjs`](../../../../../scripts/updatr/channels.mjs) | Game trailers from YouTube channels | G |
+| [`ledger.mjs`](around/ledger.mjs) | 201 | [`scripts/updatr/ledger.mjs`](../../../../../scripts/updatr/ledger.mjs) | Everything shown, and the one check new posts pass: no repeat, whatever lane brings it | not drawn yet |
 | [`video.mjs`](around/video.mjs) | 100 | [`scripts/updatr/video.mjs`](../../../../../scripts/updatr/video.mjs) | Checks a video plays | G |
 | [`tells.mjs`](around/tells.mjs) | 170 | [`lib/updatr/tells.mjs`](../../../../../lib/updatr/tells.mjs) | One thing, once: a video a story tells is the story's; two uploads of one video are one | G |
 | [`layout.mjs`](around/layout.mjs) | 507 | [`lib/updatr/layout.mjs`](../../../../../lib/updatr/layout.mjs) | The layout: which page each story gets and the order they run in, most deliberate, some chance | not drawn yet |

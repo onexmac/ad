@@ -973,67 +973,6 @@
       ]
     },
     {
-      "id": "rdr-resident-evil-veronica-launches-in-fall",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "out",
-      "importance": 2,
-      "title": "Resident Evil: Veronica launches in fall 2027",
-      "dek": "Resident Evil: Code Veronica remake Resident Evil Veronica [2 articles]\"…",
-      "body": [
-        "Resident Evil Veronica , a remake of the beloved classic Resident Evil Code: Veronica , is set to release in fall 2027 across PlayStation 5, Xbox Series X|S, Nintendo Switch 2, and PC via Steam! Set on the iconic Rockfort Island, fan-favorite protagonist Claire Redfield encounters Alfred Ashord and other mysterious characters as she desperately seeks to escape her captors.",
-        "Alfred Ashford, current head of the Ashford family and ruthless ruler of the isolated Rockfort Island, is responsible for Claire’s imprisonment…"
-      ],
-      "date": "2026-12-10",
-      "tags": [
-        "release"
-      ],
-      "source": "Gematsu",
-      "url": "https://gematsu.com/2026/12/resident-evil-veronica-launches-in-fall-2027",
-      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/RE-Veronica-Date_12-10-26.jpg",
-      "video": {
-        "id": "LUdiHJy0gpI",
-        "kind": "video",
-        "title": "Resident Evil Veronica - Official Gameplay Trailer | The Game Awards 2026",
-        "by": "GameTrailers",
-        "thumb": "https://i.ytimg.com/vi/LUdiHJy0gpI/maxresdefault.jpg"
-      },
-      "random": true,
-      "added": "2026-12-16",
-      "photos": [
-        "https://www.gematsu.com/wp-content/uploads/2026/12/RE-Veronica-Date_12-10-26.jpg",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Resident-Evil-Veronica_2026_12-10-26_001.jpg",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Resident-Evil-Veronica_2026_12-10-26_002.jpg",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Resident-Evil-Veronica_2026_12-10-26_003.jpg",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Resident-Evil-Veronica_2026_12-10-26_004.jpg",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Resident-Evil-Veronica_2026_12-10-26_005.jpg",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Resident-Evil-Veronica_2026_12-10-26_006.jpg",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Resident-Evil-Veronica_2026_12-10-26_007.jpg",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Resident-Evil-Veronica_2026_12-10-26_008.jpg",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Resident-Evil-Veronica_2026_12-10-26_009.jpg",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Resident-Evil-Veronica_2026_12-10-26_010.jpg",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Resident-Evil-Veronica_2026_12-10-26_011.jpg"
-      ],
-      "focus": {
-        "x": 0.723,
-        "y": 0.1
-      },
-      "nodes": [
-        "games",
-        "resident-evil-veronica",
-        "survival-horror",
-        "horror",
-        "release-date",
-        "ps5",
-        "xbox-series",
-        "switch-2",
-        "pc",
-        "capcom",
-        "dark",
-        "switch"
-      ]
-    },
-    {
       "id": "rdr-persona-4-revival-costume-change-vol-1-t",
       "franchise": "radar",
       "kind": "skin",
@@ -1632,82 +1571,6 @@
       ]
     },
     {
-      "id": "rdr-halo-campaign-evolved-firefight-update-l",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "live",
-      "importance": 3,
-      "title": "Halo: Campaign Evolved ‘Firefight’ update launches December 15",
-      "dek": "Publisher Xbox Game Studios [993 articles]\" href=\"https://www.gematsu.com/companies/xbox-game-studios\">Xbox Game Studios and developer…",
-      "body": [
-        "Firefight is an intense wave-based player-versus-environment experience that turns greenhorns into mean, green, fighting machines. Featuring matchmaking, dedicated servers, and two-player split-screen cooperative play on consoles, it’s the ultimate proving grounds for Spartan heroes.",
-        "In Firefight, you can also switch between first- and third-person perspectives at any time from the settings menu, with each player able to control their own camera view independently. In Campaign, third-person perspective can still be…"
-      ],
-      "date": "2026-12-12",
-      "when": "2026-12-15",
-      "tags": [
-        "release",
-        "update"
-      ],
-      "source": "Gematsu",
-      "url": "https://gematsu.com/2026/12/halo-campaign-evolved-firefight-update-launches-december-15",
-      "also": [
-        "https://news.xbox.com/en-us/2026/12/14/halo-campaign-evolved-firefight-release-date"
-      ],
-      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Halo-Firefight_12-12-26.jpg",
-      "random": true,
-      "added": "2026-12-15",
-      "focus": {
-        "x": 0.465,
-        "y": 0.326
-      },
-      "nodes": [
-        "games",
-        "halo",
-        "co-op",
-        "multiplayer",
-        "patch-notes",
-        "xbox-series",
-        "pc",
-        "ps5",
-        "console",
-        "studios",
-        "switch"
-      ]
-    },
-    {
-      "id": "rdr-hollow-knight-silksong-player-counts-exp",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "live",
-      "importance": 2,
-      "title": "Hollow Knight: Silksong player counts explode on PC to celebrate the launch of Sea of Sorrow DLC",
-      "dek": "Hollow Knight: Silksong is indie gaming's equivalent of GTA 6 , so it should come as no surprise that the game was a hit when it finally…",
-      "body": [
-        "Hollow Knight: Silksong is indie gaming's equivalent of GTA 6 , so it should come as no surprise that the game was a hit when it finally arrived in late 2025 and became a de facto GOTY contender, selling many millions of copies right out the gate. While fervor around the long-awaited sequel has died down with time, there are still many with Hollow Knight fever (yours truly included) especially going off the numbers that Silksong's first expansion just pulled on Steam alone."
-      ],
-      "date": "2026-12-11",
-      "tags": [
-        "release",
-        "update"
-      ],
-      "source": "GamesRadar+",
-      "url": "https://gamesradar.com/games/action/hollow-knight-silksong-player-counts-explode-on-steam-to-celebrate-the-launch-of-sea-of-sorrow-dlc",
-      "image": "https://cdn.mos.cms.futurecdn.net/dMHK7T7ccjFjyV5QbRHtCf-1920-80.jpg",
-      "random": true,
-      "added": "2026-12-15",
-      "nodes": [
-        "games",
-        "hollow-knight-silksong",
-        "dlc",
-        "pc",
-        "indie",
-        "metroidvania",
-        "trend",
-        "gta-6"
-      ]
-    },
-    {
       "id": "rdr-tainted-grail-a-king-foretold-announced",
       "franchise": "radar",
       "kind": "game",
@@ -2096,49 +1959,6 @@
       ]
     },
     {
-      "id": "rdr-the-witcher-4-gameplay-looks-just-as-goo",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "upcoming",
-      "importance": 1,
-      "title": "CD Projekt says Witcher 4 gameplay will match the trailer",
-      "dek": "No gameplay yet; the game is set for 2028 at the earliest.",
-      "body": [
-        "The team set expectations in an interview with Find Your Next Game.",
-        "Fans have so far seen cinematics and a tech demo."
-      ],
-      "date": "2026-12-11",
-      "tags": [
-        "witcher 4"
-      ],
-      "genre": "RPG",
-      "source": "GamesRadar+",
-      "url": "https://gamesradar.com/games/rpg/the-witcher-4-gameplay-looks-just-as-good-as-its-cinematic-trailer-cd-projekt-red-says",
-      "image": "https://cdn.mos.cms.futurecdn.net/GBWUJEEqSPkCAGvUb4ekqK-1920-80.jpg",
-      "video": {
-        "id": "cYkYPbFvzII",
-        "kind": "video",
-        "title": "CDPR answers our questions about Witcher 4 new trailer [Exclusive]",
-        "by": "FYNG - Find Your Next Game",
-        "thumb": "https://i.ytimg.com/vi/cYkYPbFvzII/maxresdefault.jpg"
-      },
-      "random": true,
-      "added": "2026-12-15",
-      "focus": {
-        "x": 0.537,
-        "y": 0.171
-      },
-      "nodes": [
-        "games",
-        "the-witcher-4",
-        "geralt",
-        "rpg",
-        "interview",
-        "trailer",
-        "release-date"
-      ]
-    },
-    {
       "id": "rdr-they-are-here-alien-abduction-horror-lau",
       "franchise": "radar",
       "kind": "game",
@@ -2180,38 +2000,6 @@
         "pc",
         "release-date",
         "linear"
-      ]
-    },
-    {
-      "id": "rdr-romance-of-the-three-kingdoms-xv-announc",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "upcoming",
-      "importance": 1,
-      "title": "Koei Tecmo announces Romance of the Three Kingdoms XV",
-      "dek": "The 40th anniversary entry in the strategy series.",
-      "body": [
-        "Kou Shibusawa developed the game for Koei Tecmo."
-      ],
-      "date": "2026-12-12",
-      "tags": [
-        "koei tecmo"
-      ],
-      "genre": "Strategy",
-      "source": "Gematsu",
-      "url": "https://gematsu.com/2026/12/romance-of-the-three-kingdoms-xv-announced",
-      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Sangokushi-15-Ann_12-12-26.jpg",
-      "random": true,
-      "added": "2026-12-15",
-      "nodes": [
-        "games",
-        "romance-of-the-three-kingdoms-xv",
-        "strategy",
-        "historical",
-        "china",
-        "koei-tecmo",
-        "japan",
-        "romance"
       ]
     },
     {
@@ -2505,71 +2293,6 @@
       },
       "reel": true,
       "about": "A TV show about Peter Parker's sophomore year as Spider-Man. Season 2 brings an evil alien symbiote, while Lonnie, Harry, Nico and Gwen Stacy each go through their own transformations. The trailer shows loyalties tested as the line between hero and villain thins."
-    },
-    {
-      "id": "trl-fortnite-x-kung-fu-panda",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "out",
-      "importance": 2,
-      "title": "Fortnite x Kung Fu Panda – Trailer",
-      "dek": "Trailer from IGN's channel; the same one is on GameTrailers.",
-      "body": [
-        "'Skadoosh!' Check out the Fortnite x Kung Fu Panda trailer, as characters from the DreamWorks Kung Fu Panda animated movie series are coming to Fortnite this week.",
-        "That is IGN's own description of the video. The same trailer is on GameTrailers too; one upload is shown, and the channels take turns."
-      ],
-      "date": "2026-12-10",
-      "tags": [
-        "trailer"
-      ],
-      "source": "IGN",
-      "url": "https://www.youtube.com/watch?v=LyjqWH9sMHU",
-      "image": "https://i.ytimg.com/vi/LyjqWH9sMHU/maxresdefault.jpg",
-      "video": {
-        "id": "LyjqWH9sMHU",
-        "kind": "video",
-        "title": "Fortnite x Kung Fu Panda - Official Trailer",
-        "by": "IGN",
-        "thumb": "https://i.ytimg.com/vi/LyjqWH9sMHU/maxresdefault.jpg"
-      },
-      "reel": true,
-      "about": "An update to Fortnite that adds characters from DreamWorks' Kung Fu Panda animated movie series. The trailer shows the crossover, which arrives in the game this week."
-    },
-    {
-      "id": "trl-knight-seven-kingdoms-season",
-      "franchise": "tv",
-      "kind": "tv",
-      "status": "upcoming",
-      "importance": 3,
-      "title": "A Knight of the Seven Kingdoms Season 2 – Teaser",
-      "dek": "Trailer from HBO Max's channel.",
-      "body": [
-        "Dunk and Egg are back. And they're going places.",
-        "Season 2 of A Knight of the Seven Kingdoms premieres February 21 on HBO Max.",
-        "That is HBO Max's own description of the video."
-      ],
-      "date": "2026-12-10",
-      "when": "2027-02-21",
-      "tags": [
-        "trailer",
-        "series"
-      ],
-      "source": "HBO Max",
-      "url": "https://www.youtube.com/watch?v=FO7n-DOtRaQ",
-      "image": "https://i.ytimg.com/vi/FO7n-DOtRaQ/maxresdefault.jpg",
-      "video": {
-        "id": "FO7n-DOtRaQ",
-        "kind": "video",
-        "title": "A Knight of the Seven Kingdoms Season 2 | Official Teaser | HBO Max",
-        "by": "HBO Max",
-        "thumb": "https://i.ytimg.com/vi/FO7n-DOtRaQ/maxresdefault.jpg"
-      },
-      "reel": true,
-      "about": "A TV show about Dunk and Egg, the pair at the heart of A Knight of the Seven Kingdoms. This teaser for season 2 hints that the two are going places. The season premieres February 21 on HBO Max.",
-      "focus": {
-        "x": 0.486,
-        "y": 0.27
-      }
     },
     {
       "id": "sht-some-things-come-before-the-infil",
@@ -6795,95 +6518,5 @@
     257550921,
     257493700,
     257350960
-  ],
-  "aired": [
-    "-36fS2_ESJA",
-    "-UcrbIE1Mu0",
-    "0iM8wv9ngmE",
-    "1Nj4Uj7tUYk",
-    "1OnPDEvr_pY",
-    "1VSE7szTivg",
-    "2ajG3xHUcoU",
-    "3o6F8MXL_k8",
-    "3p02kbxEi2o",
-    "4BwyGu_f8is",
-    "5XSC_rLvjHM",
-    "5rg4M7RC6e8",
-    "5wUzpKCAD6k",
-    "6dXBV0h7OY0",
-    "8UrXwBnTo3k",
-    "9n0XTYudafQ",
-    "A-bwdsl-t_0",
-    "A9EDINVUl9k",
-    "BkFUzZSbJ2U",
-    "BtOsK8mI7p8",
-    "CI3Ra-ZCDqM",
-    "D-IR3CNzEfs",
-    "DC8LYmFn3TY",
-    "Ebi4kSzitKA",
-    "F5d_0lerlL8",
-    "FO7n-DOtRaQ",
-    "FSj2a3C-Oss",
-    "HTFkfCmkmlI",
-    "IB3B7MAv15w",
-    "IebosohgtDk",
-    "JJMVmlauiqU",
-    "JQnMjj3bQIc",
-    "LPUICTtQ8ak",
-    "LUdiHJy0gpI",
-    "Loa-_5Pp4A0",
-    "LyjqWH9sMHU",
-    "M34P44nuRRc",
-    "MW02iB7Q3aE",
-    "MyjsdK2kvD0",
-    "OQhcbtc0-Dk",
-    "QQZ_dX5oFe4",
-    "RPeIhzAJz4c",
-    "RksWS067Do4",
-    "SBkm2PvxQbQ",
-    "SZFi9EzKgvk",
-    "U5M1Ay77cxY",
-    "U5cD7FByR0g",
-    "XJhawYZwvPI",
-    "XoaSswMNr6Y",
-    "_Oam2gtRydQ",
-    "_fn6sHzHZeE",
-    "a9-ociU9GVM",
-    "cPGWzqtETfc",
-    "cYkYPbFvzII",
-    "dsjzpbkaMDQ",
-    "eXsAsIV7lCY",
-    "eog15BLdmh4",
-    "fb32-VpqBUg",
-    "hg8QTEOByds",
-    "ifWiMczFyYs",
-    "j7zHRLpFD1E",
-    "kFaq56Xp_Z8",
-    "lG6vXgiv1ok",
-    "m6czSuxaNws",
-    "migfC3cCDDk",
-    "nYfjWJQvG6E",
-    "oChjZjD0bZo",
-    "oWtHGZV5BxI",
-    "pscrTcbobG4",
-    "rdlmQ6PeJC8",
-    "s2D_8uyJ9bA",
-    "sM7fukk-DYA",
-    "sjl-K0lCZaw",
-    "skKZYBAvVPw",
-    "tOhDjgBgUH0",
-    "tejmasZ0AzM",
-    "ueYDBKHQXx4",
-    "uiyohK1n4yA",
-    "ul7Qdyhls3U",
-    "vBMi0ZhefKc",
-    "vlT9QC6IDTQ",
-    "wUeVtguSd-Y",
-    "xD8fqsy8718",
-    "xkNcpnwD8zE",
-    "ycEaGWFnyik",
-    "zLGCSV9_oLs",
-    "zZDvT546CCk",
-    "zfCHMtV8gVE"
   ]
 }
