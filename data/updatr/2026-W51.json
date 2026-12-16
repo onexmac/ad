@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "year": 2026,
   "week": 51,
-  "date": "2026-12-15",
-  "updatedAt": "2026-12-16T05:03:02.137Z",
+  "date": "2026-12-16",
+  "updatedAt": "2026-12-16T08:32:05.505Z",
   "isSample": false,
   "items": [
     {
@@ -1025,6 +1025,211 @@
         "family-friendly",
         "wholesome",
         "dlc"
+      ]
+    },
+    {
+      "id": "rdr-iron-saga-vs-for-ps5-launches-december-1",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 3,
+      "title": "Iron Saga VS for PS5 launches December 18",
+      "dek": "The PS5 [13,717 articles]\" href=\"https://www.gematsu.com/platforms/playstation/ps5\">PlayStation 5 version of mecha fighting game Iron…",
+      "body": [
+        "The PS5 [13,717 articles]\" href=\"https://www.gematsu.com/platforms/playstation/ps5\">PlayStation 5 version of mecha fighting game Iron Saga VS [1 article]\" href=\"https://www.gematsu.com/games/iron-saga-vs\">Iron Saga VS will launch on December 18, developer Gameduchy [1 article]\" href=\"https://www.gematsu.com/companies/gameduchy\">Gameduchy announced. Wishlisting is available now via PlayStation Store .",
+        "Iron Saga VS first launched for PC via Steam on March 21, 2025."
+      ],
+      "date": "2026-12-16",
+      "when": "2026-12-18",
+      "tags": [
+        "release"
+      ],
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/iron-saga-vs-for-ps5-launches-december-18",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/11/Iron-Saga-VS-PS5-Date_11-30-26.jpg",
+      "random": true,
+      "added": "2026-12-16",
+      "nodes": [
+        "games",
+        "ps5",
+        "release-date",
+        "fighting-game",
+        "iron-saga-vs",
+        "pc",
+        "console",
+        "action",
+        "mecha",
+        "gameduchy"
+      ]
+    },
+    {
+      "id": "rdr-willem-dafoe-reveals-what-keeps-drawing",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Willem Dafoe reveals what keeps drawing him back to disturbing movies as he and Robert Eggers break down his morally corrupt Werwulf character",
+      "dek": "Willem Dafoe is no stranger to starring in disturbing projects, from Lars Von Trier's Antichrist to Robert Eggers' upcoming horror movie…",
+      "body": [
+        "Willem Dafoe is no stranger to starring in disturbing projects, from Lars Von Trier's Antichrist to Robert Eggers' upcoming horror movie Werwulf. However, Dafoe says his love of the dark side of cinema comes from a place of curiosity.",
+        "\"I think we all walk around with disturbing, dark thoughts, but they're usually suppressed. So, when we call them out in these stories, it gives us permission to consider them in a safe way,\" says Dafoe to GamesRadar+. \"It makes us think about really dealing with the unspeakable,…"
+      ],
+      "date": "2026-12-16",
+      "tags": [
+        "reveal"
+      ],
+      "source": "GamesRadar+",
+      "url": "https://gamesradar.com/entertainment/horror-movies/willem-dafoe-reveals-what-keeps-drawing-him-back-to-disturbing-movies-as-he-and-robert-eggers-break-down-his-morally-corrupt-werwulf-character",
+      "image": "https://cdn.mos.cms.futurecdn.net/bmfsvjBt9eqZrZsuHXzYTj-1920-80.jpg",
+      "random": true,
+      "added": "2026-12-16",
+      "photos": [
+        "https://cdn.mos.cms.futurecdn.net/bmfsvjBt9eqZrZsuHXzYTj-1920-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/4ZYaXoeE4kw4xNpnYFBWNj-1600-80.jpg"
+      ],
+      "focus": {
+        "x": 0.492,
+        "y": 0.182
+      },
+      "nodes": [
+        "games",
+        "horror",
+        "dark",
+        "werwulf",
+        "robert-eggers",
+        "willem-dafoe",
+        "monsters",
+        "interview",
+        "tense"
+      ]
+    },
+    {
+      "id": "rdr-reanimal-dlc-red-flags-now-available",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "live",
+      "importance": 2,
+      "title": "REANIMAL DLC ‘Red Flags’ now available",
+      "dek": "Publisher THQ Nordic [584 articles]\" href=\"https://www.gematsu.com/companies/thq-nordic\">THQ Nordic and developer Tarsier Studios [39…",
+      "body": [
+        "Here is an overview of the downloadable content, via THQ Nordic:",
+        "After narrowly escaping the flamethrower and other horrors in the downloadable content “The Prisoner,” The Prisoner and The Soldier take refuge in an abandoned office building. The unlikely pair soon learn that the deeper they venture into this mysterious structure, the closer they get to the darkness that has haunted their steps. With only each other to rely on, The Prisoner and The Soldier must find a way to survive the horrors of the present and…"
+      ],
+      "date": "2026-12-15",
+      "tags": [
+        "update"
+      ],
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/reanimal-dlc-red-flags-now-available",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/REANIMAL-DLC_12-15-26.jpg",
+      "random": true,
+      "added": "2026-12-16",
+      "nodes": [
+        "games",
+        "dlc",
+        "survival-horror",
+        "horror",
+        "co-op",
+        "dark",
+        "reanimal",
+        "tense",
+        "thq-nordic",
+        "studios"
+      ]
+    },
+    {
+      "id": "rdr-divinity-gameplay-reveal-set-for-pax-eas",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Divinity gameplay reveal set for PAX East 2027",
+      "dek": "Larian Studios [46 articles]\" href=\"https://www.gematsu.com/companies/larian-studios\">Larian Studios will reveal over an hour of live…",
+      "body": [
+        "The 90-minute gameplay reveal will feature Larian Studios founder and game director Sven\" href=\"https://www.gematsu.com/companies/sven\">Sven Vincke, who will share the first look live on stage. The panel will also be live streamed.",
+        "PAX East 2027 attendees will also be able to go behind closed doors for an exclusive look at alternative permutations of the gameplay.",
+        "The news comes via the first Divinity community update video posted today, featuring Vincke as he “reunites the gang to face their greatest challenge yet,…"
+      ],
+      "date": "2026-12-14",
+      "tags": [
+        "reveal"
+      ],
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/divinity-gameplay-reveal-set-for-pax-east-2027",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Divinity-Pax-East_12-14-26.jpg",
+      "random": true,
+      "added": "2026-12-16",
+      "nodes": [
+        "games",
+        "divinity",
+        "rpg",
+        "larian-studios",
+        "sven-vincke",
+        "trailer",
+        "pc",
+        "co-op",
+        "studios"
+      ]
+    },
+    {
+      "id": "rdr-resident-evil-veronica-launches-in-fall",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Resident Evil: Veronica launches in fall 2027",
+      "dek": "Resident Evil: Code Veronica remake Resident Evil Veronica [2 articles]\"…",
+      "body": [
+        "Resident Evil Veronica , a remake of the beloved classic Resident Evil Code: Veronica , is set to release in fall 2027 across PlayStation 5, Xbox Series X|S, Nintendo Switch 2, and PC via Steam! Set on the iconic Rockfort Island, fan-favorite protagonist Claire Redfield encounters Alfred Ashord and other mysterious characters as she desperately seeks to escape her captors.",
+        "Alfred Ashford, current head of the Ashford family and ruthless ruler of the isolated Rockfort Island, is responsible for Claire’s imprisonment…"
+      ],
+      "date": "2026-12-10",
+      "tags": [
+        "release"
+      ],
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/resident-evil-veronica-launches-in-fall-2027",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/RE-Veronica-Date_12-10-26.jpg",
+      "video": {
+        "id": "LUdiHJy0gpI",
+        "kind": "video",
+        "title": "Resident Evil Veronica - Official Gameplay Trailer | The Game Awards 2026",
+        "by": "GameTrailers",
+        "thumb": "https://i.ytimg.com/vi/LUdiHJy0gpI/maxresdefault.jpg"
+      },
+      "random": true,
+      "added": "2026-12-16",
+      "photos": [
+        "https://www.gematsu.com/wp-content/uploads/2026/12/RE-Veronica-Date_12-10-26.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Resident-Evil-Veronica_2026_12-10-26_001.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Resident-Evil-Veronica_2026_12-10-26_002.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Resident-Evil-Veronica_2026_12-10-26_003.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Resident-Evil-Veronica_2026_12-10-26_004.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Resident-Evil-Veronica_2026_12-10-26_005.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Resident-Evil-Veronica_2026_12-10-26_006.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Resident-Evil-Veronica_2026_12-10-26_007.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Resident-Evil-Veronica_2026_12-10-26_008.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Resident-Evil-Veronica_2026_12-10-26_009.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Resident-Evil-Veronica_2026_12-10-26_010.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Resident-Evil-Veronica_2026_12-10-26_011.jpg"
+      ],
+      "focus": {
+        "x": 0.723,
+        "y": 0.1
+      },
+      "nodes": [
+        "games",
+        "resident-evil-veronica",
+        "survival-horror",
+        "horror",
+        "release-date",
+        "ps5",
+        "xbox-series",
+        "switch-2",
+        "pc",
+        "capcom",
+        "dark",
+        "switch"
       ]
     },
     {
@@ -2209,689 +2414,6 @@
       ]
     },
     {
-      "id": "rdr-silksong-patched-after-sea-of-sorrow-dlc",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "out",
-      "importance": 2,
-      "title": "Silksong patch quiets Abyss screams and eases fishing",
-      "dek": "Team Cherry patched Sea of Sorrow after launch.",
-      "body": [
-        "Fishing odds now reset properly after quitting to the main menu.",
-        "You also have a greater chance of getting a different reelbug than your previous catch."
-      ],
-      "date": "2026-12-14",
-      "tags": [
-        "silksong",
-        "patch"
-      ],
-      "source": "GamesRadar+",
-      "url": "https://gamesradar.com/games/action/hollow-knight-silksong-patched-immediately-after-sea-of-sorrow-dlc-release-making-the-screaming-quieter-and-the-fishing-easier",
-      "image": "https://cdn.mos.cms.futurecdn.net/5G2jJbkbM58xVXDkeebGp6-1920-80.jpg",
-      "random": true,
-      "added": "2026-12-15",
-      "photos": [
-        "https://cdn.mos.cms.futurecdn.net/5G2jJbkbM58xVXDkeebGp6-1920-80.jpg",
-        "https://img.youtube.com/vi/7hj4g173FhM/maxresdefault.jpg"
-      ],
-      "nodes": [
-        "games",
-        "hollow-knight-silksong",
-        "patch-notes",
-        "metroidvania",
-        "indie",
-        "bug",
-        "team-cherry"
-      ]
-    },
-    {
-      "id": "rdr-silver-palace-version-1-0-burned-to-cind",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "upcoming",
-      "importance": 2,
-      "title": "Silver Palace launches December 14",
-      "dek": "Free-to-play open-world detective ARPG hits mobile, PC and PS5 with 30 million pre-registrations.",
-      "body": [
-        "A launch preview showed content, launch rewards and global collaboration plans. The game is free to play.",
-        "You play a Detective in a Victorian-inspired metropolis driven by a substance called Silverium, teaming with companions."
-      ],
-      "date": "2026-12-05",
-      "when": "2026-12-14",
-      "tags": [
-        "silver palace",
-        "launch"
-      ],
-      "genre": "Open-world ARPG",
-      "source": "Gematsu",
-      "url": "https://gematsu.com/2026/12/silver-palace-version-1-0-burned-to-cinders-launch-trailer-details",
-      "also": [
-        "https://www.youtube.com/shorts/ZVsaLX_lH1U"
-      ],
-      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Silver-Palace_2026_12-05-26_004.jpg",
-      "random": true,
-      "added": "2026-12-14",
-      "photos": [
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Silver-Palace_2026_12-05-26_004.jpg",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Silver-Palace_2026_12-05-26_001.jpg",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Silver-Palace_2026_12-05-26_002.jpg",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Silver-Palace_2026_12-05-26_003.jpg",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Silver-Palace_2026_12-05-26_005.jpg",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Silver-Palace_2026_12-05-26_006.jpg",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Silver-Palace_2026_12-05-26_007.jpg",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Silver-Palace_2026_12-05-26_008.jpg",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Silver-Palace_2026_12-05-26_009.jpg",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Silver-Palace_2026_12-05-26_010.jpg",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Silver-Palace_2026_12-05-26_011.jpg",
-        "https://www.gematsu.com/wp-content/uploads/2026/12/Silver-Palace_2026_12-05-26_012.jpg"
-      ],
-      "nodes": [
-        "games",
-        "silver-palace",
-        "free-to-play",
-        "mobile",
-        "pc",
-        "ps5",
-        "open-world",
-        "mystery",
-        "historical",
-        "release-date"
-      ]
-    },
-    {
-      "id": "rdr-monster-hunter-wilds-ascendance-open-bet",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "live",
-      "importance": 3,
-      "title": "Monster Hunter Wilds: Ascendance beta runs to December 14",
-      "dek": "Open beta offers two hunts, including the new Araketa, through today.",
-      "body": [
-        "The beta previews the expansion arriving next year.",
-        "The trailer showed the Araketa dive-bombing the player."
-      ],
-      "date": "2026-12-10",
-      "when": "2026-12-10",
-      "tags": [
-        "monster hunter wilds",
-        "beta"
-      ],
-      "genre": "Action RPG",
-      "source": "GamesRadar+",
-      "url": "https://gamesradar.com/games/monster-hunter/monster-hunter-wilds-ascendance-open-beta-test-shadow-drops-at-the-game-awards-capcom-opens-the-gates-ahead-of-dlcs-2027-release",
-      "image": "https://cdn.mos.cms.futurecdn.net/8wG3pq72xTz7WooXib2tYa-1920-80.jpg",
-      "random": true,
-      "added": "2026-12-14",
-      "photos": [
-        "https://cdn.mos.cms.futurecdn.net/8wG3pq72xTz7WooXib2tYa-1920-80.jpg",
-        "https://img.youtube.com/vi/I26erRsmm-c/maxresdefault.jpg"
-      ],
-      "nodes": [
-        "games",
-        "monster-hunter-wilds",
-        "monsters",
-        "open-beta",
-        "beta",
-        "dlc",
-        "co-op",
-        "trailer"
-      ]
-    },
-    {
-      "id": "rdr-fromsoftware-announces-armored-core-6-fo",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "upcoming",
-      "importance": 2,
-      "title": "FromSoftware announces Armored Core: Prisoner's Vigil",
-      "dek": "Armored Core 6 follow-up arrives in 2027 as the series' largest entry, with co-op.",
-      "body": [
-        "The pre-rendered trailer showed mech combat among megastructures, with a yellow mech and a katana-style melee weapon.",
-        "The tone follows Armored Core 6."
-      ],
-      "date": "2026-12-10",
-      "tags": [
-        "armored core",
-        "fromsoftware"
-      ],
-      "genre": "Mech action",
-      "source": "PC Gamer",
-      "url": "https://pcgamer.com/games/action/fromsoftware-announces-armored-core-6-follow-up-prisoners-vigil",
-      "image": "https://cdn.mos.cms.futurecdn.net/M4t3obqZ265kThQrcF47Ga-1920-80.jpg",
-      "video": {
-        "id": "F5d_0lerlL8",
-        "kind": "video",
-        "title": "ARMORED CORE PRISONER'S VIGIL | Announcement Trailer",
-        "by": "Bandai Namco Entertainment America",
-        "thumb": "https://i.ytimg.com/vi/F5d_0lerlL8/maxresdefault.jpg"
-      },
-      "random": true,
-      "added": "2026-12-14",
-      "photos": [
-        "https://cdn.mos.cms.futurecdn.net/M4t3obqZ265kThQrcF47Ga-1920-80.jpg",
-        "https://img.youtube.com/vi/F5d_0lerlL8/maxresdefault.jpg",
-        "https://cdn.mos.cms.futurecdn.net/VLwsEqtf7CTbbRpTaCR2o9-1600-80.jpg",
-        "https://cdn.mos.cms.futurecdn.net/4nLQ58skJBLNYyDwvEKpq9-1600-80.jpg",
-        "https://cdn.mos.cms.futurecdn.net/TxQKidDCekYZ5oiBA4Beq9-1600-80.jpg"
-      ],
-      "nodes": [
-        "games",
-        "armored-core-prisoners-vigil",
-        "fromsoftware",
-        "co-op",
-        "trailer",
-        "action",
-        "release-date"
-      ]
-    },
-    {
-      "id": "rdr-three-in-one-short-comedy-adventure-game",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "out",
-      "importance": 1,
-      "title": "Quest Quest comedy collection out on Steam",
-      "dek": "Three short adventure games for $8.49 until December 23.",
-      "body": [
-        "The games are Troll Bridge, a riddle typing game, Blorbo's Party, a team-building adventure, and Hotel Botel, a point-and-click mystery.",
-        "Each is meant to be finished in one evening."
-      ],
-      "date": "2026-12-09",
-      "when": "2026-12-09",
-      "tags": [
-        "quest quest",
-        "steam"
-      ],
-      "genre": "Adventure",
-      "source": "Gematsu",
-      "url": "https://gematsu.com/2026/12/three-in-one-short-comedy-adventure-games-collection-quest-quest-announced-for-pc-now-available",
-      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Quest-Quest-Launch_12-09-26.jpg",
-      "random": true,
-      "added": "2026-12-14",
-      "focus": {
-        "x": 0.484,
-        "y": 0.23
-      },
-      "nodes": [
-        "games",
-        "adventure",
-        "puzzle",
-        "point-and-click",
-        "mystery",
-        "comedic",
-        "short",
-        "pc"
-      ]
-    },
-    {
-      "id": "rdr-after-more-than-3-years-in-early-access",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "upcoming",
-      "importance": 2,
-      "title": "Witchfire 1.0 launch date set",
-      "dek": "The Astronauts' roguelite shooter leaves early access after more than three years.",
-      "body": [
-        "Witchfire combines guns, powers and puzzles with roguelite play in a grim fantasy world.",
-        "The Astronauts was founded by People Can Fly veterans."
-      ],
-      "date": "2026-12-11",
-      "when": "2027-02-16",
-      "tags": [
-        "witchfire",
-        "1.0"
-      ],
-      "genre": "Roguelite shooter",
-      "source": "PC Gamer",
-      "url": "https://pcgamer.com/games/fps/after-more-than-3-years-in-early-access-witchfire-the-rpg-shooter-where-you-do-murders-for-the-vatican-is-set-to-launch-in-february",
-      "image": "https://cdn.mos.cms.futurecdn.net/9kHrVWkvexSA3zchspfSgN-1920-80.jpg",
-      "random": true,
-      "added": "2026-12-14",
-      "photos": [
-        "https://cdn.mos.cms.futurecdn.net/9kHrVWkvexSA3zchspfSgN-1920-80.jpg",
-        "https://img.youtube.com/vi/TPX_zvZ497s/maxresdefault.jpg",
-        "https://img.youtube.com/vi/CDHGXgIDUSA/maxresdefault.jpg"
-      ],
-      "focus": {
-        "x": 0.493,
-        "y": 0.156
-      },
-      "nodes": [
-        "games",
-        "witchfire",
-        "roguelite",
-        "fps",
-        "grim",
-        "fantasy",
-        "early-access",
-        "1-0",
-        "release-date",
-        "pc",
-        "puzzle"
-      ]
-    },
-    {
-      "id": "rdr-playstation-s-game-of-the-year-winner-is",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "upcoming",
-      "importance": 3,
-      "title": "Astro Bot joins PlayStation Plus on December 15",
-      "dek": "The 2024 Game of the Year winner hits Extra and Premium catalogs.",
-      "body": [
-        "Team Asobi's platformer took top prize at The Game Awards in 2024.",
-        "It is available to Extra and Premium members from December 15."
-      ],
-      "date": "2026-12-09",
-      "when": "2026-12-15",
-      "tags": [
-        "astro bot",
-        "playstation plus"
-      ],
-      "genre": "Platformer",
-      "source": "VGC",
-      "url": "https://videogameschronicle.com/news/playstations-game-of-the-year-winner-is-coming-to-playstation-plus",
-      "image": "https://www.videogameschronicle.com/files/2024/10/Astro-Bot-5.jpg",
-      "random": true,
-      "added": "2026-12-14",
-      "nodes": [
-        "games",
-        "astro-bot",
-        "ps-plus",
-        "platformer",
-        "family-friendly",
-        "the-game-awards",
-        "release-date",
-        "game-awards"
-      ]
-    },
-    {
-      "id": "rdr-path-of-exile-2-s-1-0-free-to-play-launc",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "out",
-      "importance": 2,
-      "title": "Path of Exile 2 hits nearly 630,000 Steam players",
-      "dek": "The 1.0 free-to-play launch set a new peak, 18th highest in Steam history.",
-      "body": [
-        "It passed Apex Legends, Hollow Knight Silksong, Fallout 4 and Terraria, but trails Marvel Rivals. Console players are not counted.",
-        "The patch notes ran over 35,000 words, covering 24 new areas and 18 new bosses."
-      ],
-      "date": "2026-12-13",
-      "tags": [
-        "path of exile 2"
-      ],
-      "genre": "ARPG",
-      "source": "GamesRadar+",
-      "url": "https://gamesradar.com/games/action-rpg/path-of-exile-2s-1-0-free-to-play-launch-reaches-almost-630-000-concurrent-players-on-steam-the-18th-highest-all-time-peak-of-any-game",
-      "image": "https://cdn.mos.cms.futurecdn.net/v9sMmG7w9nkb9jvfKRHoCi-1920-80.jpg",
-      "random": true,
-      "added": "2026-12-14",
-      "focus": {
-        "x": 0.328,
-        "y": 0.332
-      },
-      "nodes": [
-        "games",
-        "path-of-exile-2",
-        "free-to-play",
-        "1-0",
-        "patch-notes",
-        "pc",
-        "action-rpg",
-        "multiplayer",
-        "console",
-        "fallout"
-      ]
-    },
-    {
-      "id": "rdr-ghost-of-tsushima-anime-gets-first-trail",
-      "franchise": "radar",
-      "kind": "tv",
-      "status": "upcoming",
-      "importance": 1,
-      "title": "Ghost of Tsushima: Legends anime trailer",
-      "dek": "Crunchyroll's first look at the brutal 2028 adaptation.",
-      "body": [
-        "Khotun Kan, a Kublai Khan stand-in, leads the invasion in the trailer.",
-        "It is mostly 3D animation."
-      ],
-      "date": "2026-12-08",
-      "when": "2026-12-08",
-      "tags": [
-        "ghost of tsushima",
-        "anime"
-      ],
-      "source": "GameSpot",
-      "url": "https://gamespot.com/articles/ghost-of-tsushima-anime-gets-first-trailer-and-it-looks-gruesome",
-      "also": [
-        "https://gematsu.com/2026/12/ghost-of-tsushima-legends-anime-first-look-trailer"
-      ],
-      "image": "https://www.gamespot.com/wp-content/uploads/2026/12/gotla-image.jpg?w=1280",
-      "random": true,
-      "added": "2026-12-14",
-      "nodes": [
-        "tv",
-        "ghost-of-tsushima-legends",
-        "anime-style",
-        "crunchyroll",
-        "trailer",
-        "animation",
-        "samurai",
-        "war",
-        "grim",
-        "ghost-of-tsushima"
-      ]
-    },
-    {
-      "id": "rdr-honkai-star-rail-x-final-fantasy-vii-rem",
-      "franchise": "radar",
-      "kind": "collab",
-      "status": "upcoming",
-      "importance": 2,
-      "title": "Honkai: Star Rail x Final Fantasy VII Remake collab",
-      "dek": "Tifa joins the game in Q3 2027.",
-      "body": [
-        "The announcement follows Version 4.7, which closed the Planarcadia chapter.",
-        "Star Rail is a free-to-play space fantasy RPG."
-      ],
-      "date": "2026-12-10",
-      "tags": [
-        "honkai star rail",
-        "ffvii"
-      ],
-      "genre": "RPG",
-      "source": "Gematsu",
-      "url": "https://gematsu.com/2026/12/honkai-star-rail-x-final-fantasy-vii-remake-series-collaboration-announced",
-      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Honkai-FF7_12-10-26.jpg",
-      "random": true,
-      "added": "2026-12-14",
-      "nodes": [
-        "collab",
-        "games",
-        "honkai-star-rail",
-        "new-character",
-        "free-to-play",
-        "rpg",
-        "space",
-        "fantasy",
-        "final-fantasy-vii-remake"
-      ]
-    },
-    {
-      "id": "rdr-dunk-meets-a-new-love-interest-and-egg-g",
-      "franchise": "radar",
-      "kind": "tv",
-      "status": "upcoming",
-      "importance": 1,
-      "title": "A Knight of the Seven Kingdoms season 2 trailer",
-      "dek": "HBO's season 2 premieres February 22, 2027 with Lucy Boynton as Lady Rohanne Webber.",
-      "body": [
-        "Peter Claffey returns as Ser Duncan and Dexter Sol Ansell as Egg.",
-        "Egg is eager for another quest while Dunk is more cautious."
-      ],
-      "date": "2026-12-10",
-      "when": "2027-02-22",
-      "tags": [
-        "game of thrones",
-        "hbo"
-      ],
-      "source": "GamesRadar+",
-      "url": "https://gamesradar.com/entertainment/fantasy-shows/dunk-meets-a-new-love-interest-and-egg-gets-sunburned-in-first-trailer-for-a-knight-of-the-seven-kingdoms-season-2",
-      "image": "https://cdn.mos.cms.futurecdn.net/WUTSuuVvJZMUUbuWQmXWpe-1920-80.jpg",
-      "random": true,
-      "added": "2026-12-14",
-      "photos": [
-        "https://cdn.mos.cms.futurecdn.net/WUTSuuVvJZMUUbuWQmXWpe-1920-80.jpg",
-        "https://img.youtube.com/vi/FO7n-DOtRaQ/maxresdefault.jpg"
-      ],
-      "focus": {
-        "x": 0.475,
-        "y": 0.22
-      },
-      "nodes": [
-        "tv",
-        "a-knight-of-the-seven-kingdoms",
-        "trailer",
-        "medieval",
-        "fantasy",
-        "release-date",
-        "season"
-      ]
-    },
-    {
-      "id": "rdr-first-trailer-for-fallout-reality-show-h",
-      "franchise": "radar",
-      "kind": "tv",
-      "status": "upcoming",
-      "importance": 1,
-      "title": "Fallout reality show trailer",
-      "dek": "Fallout Shelter: The Experiment premieres January 13 with a $1 million prize.",
-      "body": [
-        "One vault is governed collectively and the other by an elected overseer.",
-        "It is produced by the team behind the Fallout show."
-      ],
-      "date": "2026-12-08",
-      "when": "2027-01-13",
-      "tags": [
-        "fallout",
-        "prime video"
-      ],
-      "source": "GameSpot",
-      "url": "https://gamespot.com/articles/first-trailer-for-fallout-reality-show-has-30-people-competing-to-win-1-million",
-      "image": "https://www.gamespot.com/wp-content/uploads/2026/12/fallout.png?w=1280",
-      "random": true,
-      "added": "2026-12-14",
-      "focus": {
-        "x": 0.486,
-        "y": 0.27
-      },
-      "nodes": [
-        "tv",
-        "fallout-shelter-the-experiment",
-        "fallout",
-        "reality-competition",
-        "trailer",
-        "release-date",
-        "post-apocalyptic",
-        "tense"
-      ]
-    },
-    {
-      "id": "rdr-the-hong-kong-massacre-dlc-the-reaper-an",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "upcoming",
-      "importance": 1,
-      "title": "Hong Kong Massacre gets 'The Reaper' DLC",
-      "dek": "12 new scenarios arrive on PC December 17 for $2.99.",
-      "body": [
-        "One map is entirely new and three are redesigned with new layouts and enemy placements.",
-        "The game is a John Woo-inspired top-down shooter from 2019."
-      ],
-      "date": "2026-12-08",
-      "when": "2026-12-17",
-      "tags": [
-        "the hong kong massacre",
-        "dlc"
-      ],
-      "genre": "Top-down shooter",
-      "source": "Gematsu",
-      "url": "https://gematsu.com/2026/12/the-hong-kong-massacre-dlc-the-reaper-announced",
-      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Hong-Kong-Massacre-DLC_12-08-26.jpg",
-      "random": true,
-      "added": "2026-12-14",
-      "focus": {
-        "x": 0.349,
-        "y": 0.256
-      },
-      "nodes": [
-        "games",
-        "the-reaper",
-        "dlc",
-        "pc",
-        "release-date",
-        "crime",
-        "action",
-        "hong-kong-massacre"
-      ]
-    },
-    {
-      "id": "rdr-surprise-fallout-s-cat-themed-hidden-obj",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "out",
-      "importance": 1,
-      "title": "Fallout cat game A Wasteland Full of Cats out now",
-      "dek": "Devcats' hidden-object spin-off launched with a pet celebration and charity donation.",
-      "body": [
-        "It is part of a Fallout pets celebration, including the Fallout 76 World Pets update from December 1.",
-        "That update lets players summon pets, and a German Shepherd is free in the in-game store."
-      ],
-      "date": "2026-12-09",
-      "when": "2026-12-09",
-      "tags": [
-        "fallout",
-        "cats"
-      ],
-      "genre": "Hidden object",
-      "source": "PC Gamer",
-      "url": "https://pcgamer.com/games/fallout/surprise-fallouts-cat-themed-hidden-object-spin-off-is-out-today-as-part-of-a-larger-celebration-of-pets-in-fallout",
-      "image": "https://cdn.mos.cms.futurecdn.net/ihCVmjEU6bvoWnNujnhjbc-1920-80.jpg",
-      "random": true,
-      "added": "2026-12-14",
-      "photos": [
-        "https://cdn.mos.cms.futurecdn.net/ihCVmjEU6bvoWnNujnhjbc-1920-80.jpg",
-        "https://img.youtube.com/vi/zZsgW-6xTbw/maxresdefault.jpg"
-      ],
-      "nodes": [
-        "games",
-        "a-wasteland-full-of-cats",
-        "fallout",
-        "hidden-object",
-        "cats",
-        "animals",
-        "devcats",
-        "cozy",
-        "fallout-76"
-      ]
-    },
-    {
-      "id": "rdr-star-wars-galactic-racer-gets-free-speed",
-      "franchise": "radar",
-      "kind": "character",
-      "status": "live",
-      "importance": 2,
-      "title": "Star Wars Galactic Racer Speed Legends update",
-      "dek": "Free update adds two podracers, eight scenarios and private lobbies, plus paid speeders.",
-      "body": [
-        "Paid DLC adds the M-68 Landspeeder and three Mandalorian-inspired speeders, each with its own Arcade event.",
-        "Top-three finishes in scenarios earn perks and stat boosts."
-      ],
-      "date": "2026-12-07",
-      "when": "2026-12-07",
-      "tags": [
-        "star wars galactic racer",
-        "update"
-      ],
-      "genre": "Racing",
-      "source": "VGC",
-      "url": "https://videogameschronicle.com/news/star-wars-galactic-racer-gets-free-speed-legends-update-adding-new-racers-scenarios-and-private-lobbies",
-      "image": "https://www.videogameschronicle.com/files/2026/12/videoframe_14075.jpg",
-      "random": true,
-      "added": "2026-12-14",
-      "nodes": [
-        "new-character",
-        "games",
-        "star-wars",
-        "star-wars-galactic-racer",
-        "racing",
-        "dlc",
-        "patch-notes",
-        "multiplayer",
-        "space"
-      ]
-    },
-    {
-      "id": "rdr-injustice-3-announced-coming-in-2027-wit",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "upcoming",
-      "importance": 2,
-      "title": "Injustice 3 announced for April 27, 2027",
-      "dek": "NetherRealm returns to DC fighting a decade after Injustice 2.",
-      "body": [
-        "NetherRealm developed the game; the series is set in a world where Superman became a tyrant.",
-        "It is the first Injustice since 2017."
-      ],
-      "date": "2026-12-10",
-      "when": "2027-04-27",
-      "tags": [
-        "injustice 3",
-        "netherrealm"
-      ],
-      "genre": "Fighting",
-      "source": "GamesRadar+",
-      "url": "https://gamesradar.com/games/fighting/injustice-3-announced-coming-in-2027-with-fan-favorite-characters-like-static-shock-and-beast-boy",
-      "image": "https://cdn.mos.cms.futurecdn.net/pPAAYYKiDL9RrZsPcEJ3Rg-1920-80.jpg",
-      "random": true,
-      "added": "2026-12-14",
-      "photos": [
-        "https://cdn.mos.cms.futurecdn.net/pPAAYYKiDL9RrZsPcEJ3Rg-1920-80.jpg",
-        "https://img.youtube.com/vi/gkBKupFHmWc/maxresdefault.jpg"
-      ],
-      "focus": {
-        "x": 0.5,
-        "y": 0.167
-      },
-      "nodes": [
-        "games",
-        "injustice-3",
-        "netherrealm",
-        "fighting-game",
-        "dc",
-        "superhero",
-        "trailer",
-        "release-date",
-        "tense"
-      ]
-    },
-    {
-      "id": "trl-ananta-gameplay-breakdown-burning-questions",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "out",
-      "importance": 1,
-      "title": "ANANTA Gameplay Trailer Breakdown & Burning Questions",
-      "dek": "Trailer from IGN's channel.",
-      "body": [
-        "Can you become an influencer and save the city at the same time? In this ANANTA Trailer Breakdown, we're analyzing the latest footage from Naked Rain Studio’s urban open-world RPG.",
-        "We're unpacking the traversal mechanics - yes, including swinging and runaway toilets - customizable vehicles, martial arts combat combos, and the unique gameplay styles of ACD agents Taffy, Richie, and Seymour. We'll also dive into Naked Rain’s confirmation that ANANTA will not feature character gacha, focusing instead on outfits, vehicles, and home cosmetics.",
-        "That is IGN's own description of the video."
-      ],
-      "date": "2026-12-15",
-      "tags": [
-        "trailer",
-        "gameplay"
-      ],
-      "source": "IGN",
-      "url": "https://www.youtube.com/watch?v=-36fS2_ESJA",
-      "image": "https://i.ytimg.com/vi/-36fS2_ESJA/maxresdefault.jpg",
-      "video": {
-        "id": "-36fS2_ESJA",
-        "kind": "video",
-        "title": "ANANTA Gameplay Trailer Breakdown & Burning Questions",
-        "by": "IGN",
-        "thumb": "https://i.ytimg.com/vi/-36fS2_ESJA/maxresdefault.jpg"
-      },
-      "reel": true,
-      "about": "A game about becoming an influencer and saving the city as an ACD agent, an urban open-world RPG from Naked Rain Studio. This breakdown of the latest footage covers swinging traversal, customizable vehicles and martial-arts combos. The studio also confirms there will be no character gacha; outfits, vehicles and home cosmetics are the focus.",
-      "focus": {
-        "x": 0.717,
-        "y": 0.236
-      }
-    },
-    {
       "id": "trl-exodus-salt-until-tide-returns-cinematic",
       "franchise": "radar",
       "kind": "game",
@@ -2926,68 +2448,39 @@
       }
     },
     {
-      "id": "trl-half-grip-release-date",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "out",
-      "importance": 1,
-      "title": "Half Grip – Release Date Trailer",
-      "dek": "Trailer from Indie Games Hub's channel.",
+      "id": "trl-karoshi",
+      "franchise": "film",
+      "kind": "movie",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Karōshi Trailer #2",
+      "dek": "Trailer from Lionsgate Movies's channel.",
       "body": [
-        "Half Grip will be released on 14 January 2027 fo PC.",
-        "Get hooked on this brutal one-handed roguelike combat racing game where every action could end in a crash. Steer, shoot and reload - each split-second counts as you compete against armed rivals across atmospheric tracks rendered in harsh pixelated detail.",
-        "That is Indie Games Hub's own description of the video."
+        "There’s no going back after this. Watch the new trailer for KARŌSHI - only in theaters February 5, 2027.",
+        "Produced by Chad Stahelski (John Wick franchise), and written and directed by Takashi Doscher, KARŌSHI is an action-thriller set in a near-future Manhattan, where corporate loyalty and cultural tradition have reshaped everyday life. When a mysterious outsider infiltrates a powerful company after a worker’s death, he exposes the violent system hidden beneath its polished surface.",
+        "That is Lionsgate Movies's own description of the video."
       ],
       "date": "2026-12-15",
+      "when": "2027-02-05",
       "tags": [
         "trailer",
-        "release date"
+        "film"
       ],
-      "source": "Indie Games Hub",
-      "url": "https://www.youtube.com/watch?v=U5cD7FByR0g",
-      "image": "https://i.ytimg.com/vi/U5cD7FByR0g/maxresdefault.jpg",
+      "source": "Lionsgate Movies",
+      "url": "https://www.youtube.com/watch?v=kFaq56Xp_Z8",
+      "image": "https://i.ytimg.com/vi/kFaq56Xp_Z8/maxresdefault.jpg",
       "video": {
-        "id": "U5cD7FByR0g",
+        "id": "kFaq56Xp_Z8",
         "kind": "video",
-        "title": "Half Grip - Official Release Date Trailer",
-        "by": "Indie Games Hub",
-        "thumb": "https://i.ytimg.com/vi/U5cD7FByR0g/maxresdefault.jpg"
+        "title": "Karōshi (2027) Official Trailer #2 - Teo Yoo, Isabel May, Giancarlo Esposito and Cynthia Erivo",
+        "by": "Lionsgate Movies",
+        "thumb": "https://i.ytimg.com/vi/kFaq56Xp_Z8/maxresdefault.jpg"
       },
       "reel": true,
-      "about": "A game about racing with one hand, a brutal roguelike combat racer in harsh pixelated detail. You steer, shoot and reload against armed rivals across atmospheric tracks, and any action could end in a crash. This trailer sets the PC release for January 14, 2027."
-    },
-    {
-      "id": "trl-marvel-tokon-fighting-souls-doom-conqueror",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "out",
-      "importance": 1,
-      "title": "Marvel Tokon: Fighting Souls – Doom, The Conqueror! Trailer",
-      "dek": "Trailer from IGN's channel.",
-      "body": [
-        "'Kneel, Battle Park! You dare laugh at the size of Latveria’s sovereign?' A tiny Doctor Doom aims to conquer the Open Lobby in this latest trailer for Marvel Tōkon: Fighting Souls.",
-        "Marvel Tōkon: Fighting Souls is available now on PlayStation 5 (PS5) and PC (Steam and Epic Games Store).",
-        "That is IGN's own description of the video."
-      ],
-      "date": "2026-12-15",
-      "tags": [
-        "trailer"
-      ],
-      "source": "IGN",
-      "url": "https://www.youtube.com/watch?v=hg8QTEOByds",
-      "image": "https://i.ytimg.com/vi/hg8QTEOByds/maxresdefault.jpg",
-      "video": {
-        "id": "hg8QTEOByds",
-        "kind": "video",
-        "title": "Marvel Tokon: Fighting Souls - Official Doom, The Conqueror! Trailer",
-        "by": "IGN",
-        "thumb": "https://i.ytimg.com/vi/hg8QTEOByds/maxresdefault.jpg"
-      },
-      "reel": true,
-      "about": "A game about Marvel heroes and villains in tag-team fighting, Marvel Tōkon: Fighting Souls is out on PS5 and PC. This trailer shows a tiny Doctor Doom trying to conquer the Open Lobby, the game's online social space, with a jab at the size of Latveria's ruler.",
+      "about": "A movie about a mysterious outsider who infiltrates a powerful company in near-future Manhattan after a worker's death, and uncovers the violent system under its polished surface. It is an action-thriller where corporate loyalty and cultural tradition shape daily life. Takashi Doscher writes and directs, and John Wick's Chad Stahelski produces. It opens February 5, 2027.",
       "focus": {
-        "x": 0.828,
-        "y": 0.394
+        "x": 0.786,
+        "y": 0.25
       }
     },
     {
@@ -3118,36 +2611,6 @@
       "about": "An expansion for the strategy game Frostpunk 2, The Surge. It is set in 1899, when survivors aboard the dreadnought Titan reach Tesla Valley in former Missouri. The launch trailer shows the new focus on electrical power and rule by a triumvirate. It is out now on PC, Xbox Series X/S and PS5."
     },
     {
-      "id": "trl-john-carpenters-toxic-commando-cataclysm-upd",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "out",
-      "importance": 1,
-      "title": "John Carpenter's Toxic Commando – Cataclysm Update Launch Trailer",
-      "dek": "Trailer from IGN's channel.",
-      "body": [
-        "Get a look at the Cataclysm Update Launch Trailer for John Carpenter's Toxic Commando, a first-person action shooter developed by Saber Interactive. Players will take on the dead with the latest update fitted with new enemies, weapons, offline mode for PC, and so much more.",
-        "That is IGN's own description of the video."
-      ],
-      "date": "2026-12-14",
-      "tags": [
-        "trailer",
-        "launch"
-      ],
-      "source": "IGN",
-      "url": "https://www.youtube.com/watch?v=9n0XTYudafQ",
-      "image": "https://i.ytimg.com/vi/9n0XTYudafQ/maxresdefault.jpg",
-      "video": {
-        "id": "9n0XTYudafQ",
-        "kind": "video",
-        "title": "John Carpenter's Toxic Commando - Official Cataclysm Update Launch Trailer",
-        "by": "IGN",
-        "thumb": "https://i.ytimg.com/vi/9n0XTYudafQ/maxresdefault.jpg"
-      },
-      "reel": true,
-      "about": "John Carpenter's Toxic Commando, a first-person action shooter from Saber Interactive in which players take on the dead, gets its Cataclysm Update. This launch trailer shows the new enemies and weapons, plus an offline mode for PC."
-    },
-    {
       "id": "trl-stardust-wish-of-witch-launch",
       "franchise": "radar",
       "kind": "game",
@@ -3183,36 +2646,6 @@
       }
     },
     {
-      "id": "trl-titanic-escape-simulator-launch",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "out",
-      "importance": 1,
-      "title": "Titanic Escape Simulator – Launch Trailer",
-      "dek": "Trailer from PlayStation's channel.",
-      "body": [
-        "Titanic Escape Simulator is out now on PS5. Investigate a mysterious death aboard the RMS Titanic, explore its iconic interiors, and uncover hidden secrets. When the ship strikes an iceberg, navigate rising waters and blocked passages, make difficult choices, and race to escape before it sinks.",
-        "That is PlayStation's own description of the video."
-      ],
-      "date": "2026-12-14",
-      "tags": [
-        "trailer",
-        "launch"
-      ],
-      "source": "PlayStation",
-      "url": "https://www.youtube.com/watch?v=QQZ_dX5oFe4",
-      "image": "https://i.ytimg.com/vi/QQZ_dX5oFe4/maxresdefault.jpg",
-      "video": {
-        "id": "QQZ_dX5oFe4",
-        "kind": "video",
-        "title": "Titanic Escape Simulator - Launch Trailer | PS5 Games",
-        "by": "PlayStation",
-        "thumb": "https://i.ytimg.com/vi/QQZ_dX5oFe4/maxresdefault.jpg"
-      },
-      "reel": true,
-      "about": "A game about a mysterious death aboard the RMS Titanic, out now on PS5. You investigate and explore the ship's iconic interiors, then, when it strikes the iceberg, navigate rising waters and blocked passages, make difficult choices and race to escape before it sinks."
-    },
-    {
       "id": "trl-war-of-worlds-siberia-they-arrived-story",
       "franchise": "radar",
       "kind": "game",
@@ -3243,36 +2676,6 @@
       "about": "A game about a young student on the run from the law and from Martian invaders in 1890s Russia, inspired by H. G. Wells' novel. This story trailer shows the start of the invasion of the Russian Empire, the destruction of Petrograd, and the heroes' journey to Siberia. It is coming to PC."
     },
     {
-      "id": "trl-witch-on-holy-night-english-dub",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "out",
-      "importance": 1,
-      "title": "Witch on the Holy Night – English Dub Trailer (2027)",
-      "dek": "Trailer from IGN's channel.",
-      "body": [
-        "Check out the English Dub trailer for Witch on the Holy Night, an upcoming anime movie adapted from the visual novel by TYPE-MOON. The film is animated by ufotable, the animation studio behind the film Demon Slayer: Kimetsu no Yaiba Infinity Castle I. Witch on the Holy Night will be the first installment in a two-part film series.",
-        "Aoko Aozaki, an ordinary high school girl, is actually a Magician who lives in the modern world...though she is still only an apprentice. As she spends her days living alongside her housemate, Alice…",
-        "That is IGN's own description of the video."
-      ],
-      "date": "2026-12-14",
-      "tags": [
-        "trailer"
-      ],
-      "source": "IGN",
-      "url": "https://www.youtube.com/watch?v=migfC3cCDDk",
-      "image": "https://i.ytimg.com/vi/migfC3cCDDk/maxresdefault.jpg",
-      "video": {
-        "id": "migfC3cCDDk",
-        "kind": "video",
-        "title": "Witch on the Holy Night - Official English Dub Trailer (2027)",
-        "by": "IGN",
-        "thumb": "https://i.ytimg.com/vi/migfC3cCDDk/maxresdefault.jpg"
-      },
-      "reel": true,
-      "about": "An anime movie about Aoko Aozaki, an ordinary high school girl who is secretly an apprentice Magician living with her housemate Alice. Adapted from the TYPE-MOON visual novel and animated by ufotable, it is the first of two films. This trailer presents the English dub."
-    },
-    {
       "id": "trl-your-friendly-neighborhood-spider-man-season",
       "franchise": "radar",
       "kind": "game",
@@ -3301,127 +2704,6 @@
       },
       "reel": true,
       "about": "A TV show about Peter Parker's sophomore year as Spider-Man. Season 2 brings an evil alien symbiote, while Lonnie, Harry, Nico and Gwen Stacy each go through their own transformations. The trailer shows loyalties tested as the line between hero and villain thins."
-    },
-    {
-      "id": "trl-cycle-of-echoes-gameplay",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "out",
-      "importance": 1,
-      "title": "Cycle of Echoes – Gameplay Trailer",
-      "dek": "Trailer from Indie Games Hub's channel.",
-      "body": [
-        "You walked away from humanity's wars looking for quiet space on the frontier. Instead, you found what's left of the civilizations that came before us.",
-        "Cycle of Echoes is a sci-fi action RPG combining top-down combat with select third-person encounters. Upgrade your exosuit, shape your loadout, and recruit allies across derelict stations, hostile worlds, and frontier hubs as a fight for survival turns into a race to break an ancient cycle",
-        "That is Indie Games Hub's own description of the video."
-      ],
-      "date": "2026-12-13",
-      "tags": [
-        "trailer",
-        "gameplay"
-      ],
-      "source": "Indie Games Hub",
-      "url": "https://www.youtube.com/watch?v=JQnMjj3bQIc",
-      "image": "https://i.ytimg.com/vi/JQnMjj3bQIc/maxresdefault.jpg",
-      "video": {
-        "id": "JQnMjj3bQIc",
-        "kind": "video",
-        "title": "Cycle of Echoes - Official Gameplay Trailer",
-        "by": "Indie Games Hub",
-        "thumb": "https://i.ytimg.com/vi/JQnMjj3bQIc/maxresdefault.jpg"
-      },
-      "reel": true,
-      "about": "A game about a veteran who leaves humanity's wars for the frontier and finds the remains of earlier civilizations, a sci-fi action RPG. It mixes top-down combat with select third-person encounters. The gameplay trailer shows exosuit upgrades, loadouts, recruited allies and derelict stations."
-    },
-    {
-      "id": "trl-epiphora-announcement",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "out",
-      "importance": 1,
-      "title": "Epiphora – Announcement Trailer",
-      "dek": "Trailer from Indie Games Hub's channel.",
-      "body": [
-        "Epiphora is an introspective exploration of the human condition conveyed through the work of a taxidermist. Your knowledge will be the blade with which to explore depths once stitched shut. A reinterpretation of the MetroidBrainia genre, where puzzles and perception intertwine with the eternity of flesh.",
-        "That is Indie Games Hub's own description of the video."
-      ],
-      "date": "2026-12-13",
-      "tags": [
-        "trailer",
-        "announcement"
-      ],
-      "source": "Indie Games Hub",
-      "url": "https://www.youtube.com/watch?v=FSj2a3C-Oss",
-      "image": "https://i.ytimg.com/vi/FSj2a3C-Oss/maxresdefault.jpg",
-      "video": {
-        "id": "FSj2a3C-Oss",
-        "kind": "video",
-        "title": "Epiphora - Official Announcement Trailer",
-        "by": "Indie Games Hub",
-        "thumb": "https://i.ytimg.com/vi/FSj2a3C-Oss/maxresdefault.jpg"
-      },
-      "reel": true,
-      "about": "A game about the human condition told through the work of a taxidermist. Epiphora reinterprets the MetroidBrainia genre, blending puzzles and perception, with knowledge as your tool for exploring sealed depths. This announcement trailer is the first look."
-    },
-    {
-      "id": "trl-steelblood-allied-front-gameplay",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "out",
-      "importance": 1,
-      "title": "Steelblood: Allied Front – Gameplay Trailer",
-      "dek": "Trailer from Indie Games Hub's channel.",
-      "body": [
-        "Steelblood: Allied Front is an old-school first-person shooter set during World War II, inspired by classics such as Medal of Honor and Half-Life.",
-        "Step into the role of an OSS agent and experience an old-school first-person shooter inspired by classics such as Medal of Honor and Half-Life. Face a variety of enemies and challenges in a seamless story campaign that takes you from the Normandy landings to the deserts of North Africa and the secret weapons facilities of Norway.",
-        "That is Indie Games Hub's own description of the video."
-      ],
-      "date": "2026-12-13",
-      "tags": [
-        "trailer",
-        "gameplay"
-      ],
-      "source": "Indie Games Hub",
-      "url": "https://www.youtube.com/watch?v=OQhcbtc0-Dk",
-      "image": "https://i.ytimg.com/vi/OQhcbtc0-Dk/maxresdefault.jpg",
-      "video": {
-        "id": "OQhcbtc0-Dk",
-        "kind": "video",
-        "title": "Steelblood: Allied Front - Official Gameplay Trailer",
-        "by": "Indie Games Hub",
-        "thumb": "https://i.ytimg.com/vi/OQhcbtc0-Dk/maxresdefault.jpg"
-      },
-      "reel": true,
-      "about": "A game about an OSS agent in World War II, an old-school first-person shooter inspired by Medal of Honor and Half-Life. The gameplay trailer shows a seamless story campaign running from the Normandy landings to North Africa's deserts and secret weapons facilities in Norway."
-    },
-    {
-      "id": "trl-tessera-river-sea-fishing-gameplay",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "out",
-      "importance": 1,
-      "title": "Tessera – River Sea Fishing Gameplay Trailer",
-      "dek": "Trailer from Indie Games Hub's channel.",
-      "body": [
-        "Tessera is an open-world sandbox fantasy RPG. Customize your own character, explore a vast continent, gather and craft, take on dungeons, and grow your own territory. Play solo or with friends.",
-        "That is Indie Games Hub's own description of the video."
-      ],
-      "date": "2026-12-13",
-      "tags": [
-        "trailer",
-        "gameplay"
-      ],
-      "source": "Indie Games Hub",
-      "url": "https://www.youtube.com/watch?v=5rg4M7RC6e8",
-      "image": "https://i.ytimg.com/vi/5rg4M7RC6e8/maxresdefault.jpg",
-      "video": {
-        "id": "5rg4M7RC6e8",
-        "kind": "video",
-        "title": "Tessera - Official River Sea Fishing Gameplay Trailer",
-        "by": "Indie Games Hub",
-        "thumb": "https://i.ytimg.com/vi/5rg4M7RC6e8/maxresdefault.jpg"
-      },
-      "reel": true
     },
     {
       "id": "trl-fortnite-x-kung-fu-panda",
@@ -3486,41 +2768,6 @@
       "focus": {
         "x": 0.486,
         "y": 0.27
-      }
-    },
-    {
-      "id": "trl-resident-evil-veronica-gameplay",
-      "franchise": "radar",
-      "kind": "game",
-      "status": "out",
-      "importance": 2,
-      "title": "Resident Evil Veronica – Gameplay Trailer – The Game Awards 2026",
-      "dek": "Trailer from GameTrailers' channel; the same one is on IGN.",
-      "body": [
-        "Resident Evil Veronica is the upcoming remake of 2000's Resident Evil Code: Veronica, and it will be released in Fall 2027 on PlayStation 5 (PS5), Xbox Series X/S, Nintendo Switch 2, and Steam.",
-        "In this remake, which will feature modernized gameplay, a reimagined storyline, and vividly detailed graphics, we will follow Claire Redfield as she travels to France to search for her brother, Chris Redfield.",
-        "That is GameTrailers' own description of the video. The same trailer is on IGN too; one upload is shown, and the channels take turns."
-      ],
-      "date": "2026-12-10",
-      "tags": [
-        "trailer",
-        "gameplay"
-      ],
-      "source": "GameTrailers",
-      "url": "https://www.youtube.com/watch?v=LUdiHJy0gpI",
-      "image": "https://i.ytimg.com/vi/LUdiHJy0gpI/maxresdefault.jpg",
-      "video": {
-        "id": "LUdiHJy0gpI",
-        "kind": "video",
-        "title": "Resident Evil Veronica - Official Gameplay Trailer | The Game Awards 2026",
-        "by": "GameTrailers",
-        "thumb": "https://i.ytimg.com/vi/LUdiHJy0gpI/maxresdefault.jpg"
-      },
-      "reel": true,
-      "about": "A game about Claire Redfield, who travels to France to search for her brother Chris. It is a remake of 2000's Resident Evil Code: Veronica. The gameplay trailer shows the modernized gameplay, reimagined storyline and detailed graphics. It is due Fall 2027.",
-      "focus": {
-        "x": 0.788,
-        "y": 0.264
       }
     },
     {
@@ -3841,6 +3088,1196 @@
         "x": 0.5,
         "y": 0
       }
+    },
+    {
+      "id": "mag-wired-jjmvmlauiqu",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "Mathematician Answers Math Questions",
+      "dek": "Po-Shen Loh, a mathematician and professor of mathematics, answers the internet's math questions.",
+      "body": [
+        "Mathematician and Professor of Mathematics Po-Shen Loh joins WIRED to answer the internet’s burning math questions. How did math happen: did it always exist? Can you really win the lottery with maths? Why can’t you divide by zero? Answers to these questions and many more await on Math Support.",
+        "00:00 - Math Support: 00:11 - ∞ 01:53 - You must be 2a, because I'm -b ± √(b²−4ac) and I'm all over you 🫦 02:49 - Math came first. The headaches came later 03:44 - Even aliens can’t find x… 05:27 - Dinner table division 07:07 - 1 ÷ 0 = 08:59 - Nature’s math 11:19 - Toilet paper math 11:44 - 1.618 never looked so good 12:57 - The birthday paradox 14:51 - Math can beat the lottery 16:49 - Shout out to my ten fingers,…",
+        "That is WIRED's own description of the video."
+      ],
+      "date": "2026-12-15",
+      "tags": [
+        "tech",
+        "video",
+        "explainer"
+      ],
+      "source": "WIRED",
+      "url": "https://www.youtube.com/watch?v=JJMVmlauiqU",
+      "image": "https://i.ytimg.com/vi/JJMVmlauiqU/maxresdefault.jpg",
+      "video": {
+        "id": "JJMVmlauiqU",
+        "kind": "video",
+        "title": "Mathematician Answers Math Questions",
+        "by": "WIRED",
+        "thumb": "https://i.ytimg.com/vi/JJMVmlauiqU/maxresdefault.jpg"
+      },
+      "about": "Po-Shen Loh, a mathematician and professor of mathematics, answers the internet's math questions. He takes on whether math always existed, why you can't divide by zero, the birthday paradox and the golden ratio. He also covers whether math can beat the lottery, why metric units beat imperial, and how the Babylonians gave us 360 degrees. He ends with a quick trick for multiplying by 11.",
+      "added": "2026-12-16",
+      "focus": {
+        "x": 0.78,
+        "y": 0.28
+      },
+      "nodes": [
+        "tech",
+        "science",
+        "comedic",
+        "po-shen-loh",
+        "wired",
+        "interview",
+        "short"
+      ]
+    },
+    {
+      "id": "mag-insideedition-vlt9qc6idtq",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "CNBC Anchor Named In Warren Buffett's Will, And She’s Turning Down The Money",
+      "dek": "CNBC's Becky Quick says she is named in Warren Buffett's will.",
+      "body": [
+        "CNBC “Squawk Box” anchor Becky Quick announced she was named as a beneficiary in Warren Buffett’s will. She said Buffett left instructions to create a $20 million medical trust fund to which 28 people would have access, and she was one of them. Quick interviewed Buffett a number of times over the years and had told him about her daughter Kaylie, who suffered from a rare genetic brain disorder.",
+        "That is Inside Edition's own description of the video."
+      ],
+      "date": "2026-12-15",
+      "tags": [
+        "culture",
+        "video"
+      ],
+      "source": "Inside Edition",
+      "url": "https://www.youtube.com/watch?v=vlT9QC6IDTQ",
+      "image": "https://i.ytimg.com/vi/vlT9QC6IDTQ/maxresdefault.jpg",
+      "video": {
+        "id": "vlT9QC6IDTQ",
+        "kind": "video",
+        "title": "CNBC Anchor Named In Warren Buffett's Will, And She’s Turning Down The Money",
+        "by": "Inside Edition",
+        "thumb": "https://i.ytimg.com/vi/vlT9QC6IDTQ/maxresdefault.jpg"
+      },
+      "about": "CNBC's Becky Quick says she is named in Warren Buffett's will. He left instructions for a $20 million medical trust fund that 28 people can use, and she is one of them. Buffett knew about her daughter Kaylie, who had a rare genetic brain disorder, because Quick had told him about her during interviews over the years. Quick says she was moved by the gesture but is turning down the money.",
+      "added": "2026-12-16",
+      "focus": {
+        "x": 0.523,
+        "y": 0.206
+      },
+      "nodes": [
+        "culture",
+        "business-news",
+        "becky-quick",
+        "warren-buffett",
+        "celebrity-gossip",
+        "tense"
+      ]
+    },
+    {
+      "id": "mag-variety-tohdjgbguh0",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "Pedro Pascal & Penélope Cruz – Actors on Actors",
+      "dek": "Actors Pedro Pascal and Penélope Cruz talk about each other's work.",
+      "body": [
+        "Pedro Pascal starts his conversation with Penélope Cruz by telling her that she has been in three of his favorite movies this year (‘La Bola Negra’, ‘The Invite’ and ‘Bunker’). They break down the three very different roles while Cruz praises Pascal’s work in ‘Behemoth!’. She is shocked to learn that he didn’t play the cello before filming the movie.",
+        "That is Variety's own description of the video."
+      ],
+      "date": "2026-12-14",
+      "tags": [
+        "culture",
+        "video"
+      ],
+      "source": "Variety",
+      "url": "https://www.youtube.com/watch?v=tOhDjgBgUH0",
+      "image": "https://i.ytimg.com/vi/tOhDjgBgUH0/maxresdefault.jpg",
+      "video": {
+        "id": "tOhDjgBgUH0",
+        "kind": "video",
+        "title": "Pedro Pascal & Penélope Cruz | Actors on Actors",
+        "by": "Variety",
+        "thumb": "https://i.ytimg.com/vi/tOhDjgBgUH0/maxresdefault.jpg"
+      },
+      "about": "Actors Pedro Pascal and Penélope Cruz talk about each other's work. Pascal says Cruz was in three of his favorite films this year, 'La Bola Negra', 'The Invite' and 'Bunker', and they discuss her three very different roles. Cruz praises his work in 'Behemoth!' and is surprised to learn he hadn't played the cello before filming. Pascal then urges her to host 'Saturday Night Live', and she says she will do it only on one condition.",
+      "added": "2026-12-16",
+      "focus": {
+        "x": 0.554,
+        "y": 0.208
+      },
+      "nodes": [
+        "culture",
+        "interview",
+        "pedro-pascal",
+        "penelope-cruz",
+        "celebrity-gossip",
+        "comedic",
+        "actors"
+      ]
+    },
+    {
+      "id": "mag-verge-skkzybavvpw",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "We fight over the weirdest gadgets of 2026 – The Vergecast",
+      "dek": "From The Verge's channel.",
+      "body": [
+        "As we wind toward the holidays, we grabbed a bunch of Verge employees to play a gift-giving game. You might call it White Elephant, or Yankee Swap, or something else, but we call it fun — and a good chance to give each other some gifts of seriously mixed quality.",
+        "00:00 Intro: 00:26 Holiday White Elephant Setup 04:01 Gift One The Bee 07:10 Gift Two Ferrari Luce 11:18 Steals and Werewolf Dongle 15:04 Google Book Disaster 17:48 Home View Punishment 25:07 Dyson Toothbrush Reveal 30:50 Mystery Gift Twist 34:02 Best Gift Battery Pack 37:11 Wrap-up",
+        "That is The Verge's own description of the video."
+      ],
+      "date": "2026-12-14",
+      "tags": [
+        "tech",
+        "video"
+      ],
+      "source": "The Verge",
+      "url": "https://www.youtube.com/watch?v=skKZYBAvVPw",
+      "image": "https://i.ytimg.com/vi/skKZYBAvVPw/maxresdefault.jpg",
+      "video": {
+        "id": "skKZYBAvVPw",
+        "kind": "video",
+        "title": "We fight over the weirdest gadgets of 2026 | The Vergecast",
+        "by": "The Verge",
+        "thumb": "https://i.ytimg.com/vi/skKZYBAvVPw/maxresdefault.jpg"
+      },
+      "added": "2026-12-16",
+      "focus": {
+        "x": 0.479,
+        "y": 0.585
+      },
+      "nodes": [
+        "tech",
+        "comedic",
+        "gift-guide",
+        "ferrari-luce",
+        "wholesome",
+        "short",
+        "mystery"
+      ]
+    },
+    {
+      "id": "mag-elle-rpeihzajz4c",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "David Corenswet Talks Superman, the Eagles & ‘Mr. Irrelevant’ – Ask Me Anything – ELLE",
+      "dek": "Actor David Corenswet, star of 'Superman' and the new film 'Mr.",
+      "body": [
+        "David Corenswet sits down with ELLE for an episode of “Ask Me Anything.” The ‘Mr. Irrelevant’ and ‘Superman’ star reveals the hardest part of wearing a superhero suit, how his Eagles fandom survived playing a New York Giant, and the HBO audition moment he still thinks about.",
+        "‘Mr. Irrelevant’ is in theaters Christmas Day. Catch David on Broadway this spring in ‘Three Days of Rain.’",
+        "That is ELLE's own description of the video."
+      ],
+      "date": "2026-12-14",
+      "tags": [
+        "style",
+        "video"
+      ],
+      "source": "ELLE",
+      "url": "https://www.youtube.com/watch?v=RPeIhzAJz4c",
+      "image": "https://i.ytimg.com/vi/RPeIhzAJz4c/maxresdefault.jpg",
+      "video": {
+        "id": "RPeIhzAJz4c",
+        "kind": "video",
+        "title": "David Corenswet Talks Superman, the Eagles & ‘Mr. Irrelevant’ | Ask Me Anything | ELLE",
+        "by": "ELLE",
+        "thumb": "https://i.ytimg.com/vi/RPeIhzAJz4c/maxresdefault.jpg"
+      },
+      "about": "Actor David Corenswet, star of 'Superman' and the new film 'Mr. Irrelevant', answers questions. He talks about keeping his Eagles fandom while playing a New York Giant on screen. He also covers the hardest part of wearing a superhero suit, the water-ski stunt training that nearly sank him, and an HBO audition he still thinks about. He shares the best advice Nicholas Hoult gave him, his view of astrology, why 'Mad Men' is his comfort show, and why Sam Rockwell is his dream co-star.",
+      "added": "2026-12-16",
+      "focus": {
+        "x": 0.492,
+        "y": 0.166
+      },
+      "nodes": [
+        "style",
+        "interview",
+        "superhero",
+        "superman",
+        "david-corenswet",
+        "sports",
+        "comedic",
+        "mr-irrelevant"
+      ]
+    },
+    {
+      "id": "mag-a16z-1vse7sztivg",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "Alan Waxman on Power, Chips, and the Capital Behind the AI Boom",
+      "dek": "Alan Waxman, co-founder and CEO of Sixth Street, argues that AI's heavy need for capital forces Silicon Valley to rethink a playbook built on near-zero marginal cost per customer.",
+      "body": [
+        "Sixth Street co-founder and CEO Alan Waxman joins a16z General Partner David Haber to discuss why the capital intensity of AI is forcing Silicon Valley to rethink a playbook built for businesses where the marginal cost of adding a customer was close to zero.",
+        "Alan explains how bottlenecks in power, data center construction financing, and chip financing are creating what he calls “indigestion” across the AI infrastructure buildout, including Sixth Street’s estimate that roughly $200 billion of chips are currently sitting in warehouses.",
+        "That is a16z's own description of the video."
+      ],
+      "date": "2026-12-15",
+      "tags": [
+        "tech",
+        "video"
+      ],
+      "source": "a16z",
+      "url": "https://www.youtube.com/watch?v=1VSE7szTivg",
+      "image": "https://i.ytimg.com/vi/1VSE7szTivg/maxresdefault.jpg",
+      "video": {
+        "id": "1VSE7szTivg",
+        "kind": "video",
+        "title": "Alan Waxman on Power, Chips, and the Capital Behind the AI Boom",
+        "by": "a16z",
+        "thumb": "https://i.ytimg.com/vi/1VSE7szTivg/maxresdefault.jpg"
+      },
+      "about": "Alan Waxman, co-founder and CEO of Sixth Street, argues that AI's heavy need for capital forces Silicon Valley to rethink a playbook built on near-zero marginal cost per customer. He describes \"indigestion\" in AI infrastructure, with bottlenecks in power, data center construction financing and chip financing. Sixth Street estimates about $200 billion of chips are sitting in warehouses. He currently finds parts of the application layer more attractive than infrastructure credit. He also says the best investment organizations are firms, not collections of funds, with culture and incentives as lasting advantages.",
+      "added": "2026-12-16",
+      "focus": {
+        "x": 0.278,
+        "y": 0.328
+      },
+      "nodes": [
+        "tech",
+        "ai",
+        "business-news",
+        "interview",
+        "alan-waxman",
+        "sixth-street",
+        "trend"
+      ]
+    },
+    {
+      "id": "mag-maxim-taschen-celebrates-legendary-photographer-with-n",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "Taschen Celebrates Legendary Photographer With New Edition Of ‘Helmut Newton Femmes Secrètes’",
+      "dek": "Five decades on, the iconic photography of Helmut Newton takes on a fresh perspective in an international re-edition celebrating his first-ever photo book.",
+      "body": [
+        "Five decades on, the iconic photography of Helmut Newton takes on a fresh perspective in an international re-edition celebrating his first-ever photo book.",
+        "Dubbed Helmut Newton. Femmes secrètes , the lavish coffee table book serves as a 50th-anniversary reissue of his 1976 debut, White Women and Femmes secrètes . Known for his groundbreaking erotic photography and a keen eye for sensual art, Newton’s work has also been collected by Taschen in other volumes , including Berlin, Berlin and A Gun For Hire.",
+        "Across the years, Newton’s work for the likes of VOGUE helped make him of the most celebrated photographers of all-time. Now available in English, French and German as of this January, the special edition clocks in at 132 pages, celebrating what the luxury publisher calls “ Helmut Newton ’s signature visual language – provocative, erotic, untouchable.”"
+      ],
+      "date": "2026-12-15",
+      "tags": [
+        "style",
+        "magazine"
+      ],
+      "source": "Maxim",
+      "url": "https://maxim.com/style/taschen-celebrates-helmut-newton-with-new-edition-of-helmut-newton-femmes-secretes-photo-book",
+      "image": "https://www.maxim.com/wp-content/uploads/2026/12/Helmut-Newton-Photo-Book-Promo-Option-1.jpg",
+      "summary": "Taschen is reissuing Helmut Newton's 1976 debut, White Women and Femmes secrètes, as Helmut Newton. Femmes secrètes, for its 50th anniversary. The 132-page book is out this January in English, French and German.",
+      "added": "2026-12-16",
+      "photos": [
+        "https://www.maxim.com/wp-content/uploads/2026/12/Helmut-Newton-Photo-Book-Promo-Option-1.jpg",
+        "https://www.maxim.com/wp-content/uploads/2026/12/Taschen-Helmut-Newton-Book-Detail.jpg",
+        "https://www.maxim.com/wp-content/uploads/2026/12/Taschen-Helmut-Newton.webp",
+        "https://www.maxim.com/wp-content/uploads/2026/12/Taschen-Helmut-Newton-Book.webp"
+      ],
+      "nodes": [
+        "style",
+        "photoshoot",
+        "nudity",
+        "glamorous",
+        "helmut-newton",
+        "taschen",
+        "book-roundup",
+        "fashion"
+      ]
+    },
+    {
+      "id": "mag-cultured-the-10-best-books-of-2026-and-exactly-who-to-gif",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "The 10 Best Books of 2026—and Exactly Who to Gift Them To",
+      "dek": "Scuttled affairs, crime capers, bedridden celebrities, conservatism allegations, omens of illiteracy, and succulent love stories: this…",
+      "body": [
+        "Scuttled affairs, crime capers, bedridden celebrities, conservatism allegations, omens of illiteracy, and succulent love stories: this year in literature saw striking prose, overblown micro-controversies, and a rash of unnerving, compelling titles. Below are the 2026 books that left me catching my breath, underlining furiously, choking in laughter, and, yes, crying. In case you’re looking for a literary gift, I’ve noted who would be best suited to receive each one, whether you’re looking to heal a friend, beguile a crush, condescend to a colleague, befuddle a frenemy, or giggle with a gay guy. I can’t say there’s something for everyone here, but there are certainly a few things for some very specific situations. Sorry! You’re welcome.",
+        "A girl with a boy’s name lives like it: raucously, racing against more than just the mores of her time. Stuck, solitary in the tawdry interstitial space that is a hotel room, she dials desire. Literally—she orders an escort over the phone, from a company called DIAL YOUR DESIRE. First published in 1983 and reissued in paperback this year, the novel is a distilled cognac best sipped slowly, by a fire, recovering from a hangover that might change everything. A still-wet portrait of a woman reckoning with eros, race, and gender, it is one of the final books Toni Morrison acquired as an editor at Random House before she left…"
+      ],
+      "date": "2026-12-14",
+      "tags": [
+        "art",
+        "magazine"
+      ],
+      "source": "Cultured",
+      "url": "https://culturedmag.com/article/2026/12/14/literature-best-books-of-2026-gift-guide",
+      "image": "https://i0.wp.com/media.culturedmag.com/uploads/2026/12/Diego_Velazquez_-_Rokeby_Venus-1-scaled.jpg?fit=2560%2C1756&ssl=1",
+      "summary": "Cultured's critic picks ten books from 2026 and pairs each with the person who should get it, from a heartbroken friend to a frenemy. The list opens with a 1983 novel reissued this year, about a woman who orders an escort by phone. It was one of the last books Toni Morrison acquired as an editor.",
+      "added": "2026-12-16",
+      "photos": [
+        "https://i0.wp.com/media.culturedmag.com/uploads/2026/12/Diego_Velazquez_-_Rokeby_Venus-1-scaled.jpg?fit=2560%2C1756&ssl=1",
+        "https://i0.wp.com/media.culturedmag.com/uploads/2026/12/9780374608804.jpeg?w=1000&ssl=1",
+        "https://i0.wp.com/media.culturedmag.com/uploads/2026/03/The-Life-You-Want-Book-Cover-by-Adam-Phillips.jpg?w=1102&ssl=1",
+        "https://i0.wp.com/media.culturedmag.com/uploads/2026/08/Switzy.jpg?w=746&ssl=1",
+        "https://i0.wp.com/media.culturedmag.com/uploads/2026/12/ADomesticAnimal9781961341708.jpeg?w=750&ssl=1",
+        "https://i0.wp.com/media.culturedmag.com/uploads/2026/12/9780385548533-scaled.jpg?w=1760&ssl=1",
+        "https://i0.wp.com/media.culturedmag.com/uploads/2026/12/9780374618384.jpeg?w=1200&ssl=1",
+        "https://i0.wp.com/media.culturedmag.com/uploads/2026/12/9781250459060.jpg?w=1800&ssl=1",
+        "https://i0.wp.com/media.culturedmag.com/uploads/2026/12/9781662603341-1.jpg?w=1650&ssl=1",
+        "https://i0.wp.com/media.culturedmag.com/uploads/2026/12/9780385551571.jpg?w=1650&ssl=1"
+      ],
+      "buy": {
+        "https://i0.wp.com/media.culturedmag.com/uploads/2026/12/9780374608804.jpeg?w=1000&ssl=1": "https://www.amazon.com/dp/0374608806",
+        "https://i0.wp.com/media.culturedmag.com/uploads/2026/08/Switzy.jpg?w=746&ssl=1": "https://www.amazon.com/s?k=Booker+Longlist+novel+Switzy+author+and+Cult+100+cover+star+Emma+Cline+for+books+this+coming+fall&i=stripbooks",
+        "https://i0.wp.com/media.culturedmag.com/uploads/2026/12/ADomesticAnimal9781961341708.jpeg?w=750&ssl=1": "https://www.amazon.com/dp/1961341700",
+        "https://i0.wp.com/media.culturedmag.com/uploads/2026/12/9780385548533-scaled.jpg?w=1760&ssl=1": "https://www.amazon.com/dp/0385548532",
+        "https://i0.wp.com/media.culturedmag.com/uploads/2026/12/9780374618384.jpeg?w=1200&ssl=1": "https://www.amazon.com/dp/0374618380",
+        "https://i0.wp.com/media.culturedmag.com/uploads/2026/12/9781250459060.jpg?w=1800&ssl=1": "https://www.amazon.com/dp/1250459060",
+        "https://i0.wp.com/media.culturedmag.com/uploads/2026/12/9781662603341-1.jpg?w=1650&ssl=1": "https://www.amazon.com/dp/1662603347",
+        "https://i0.wp.com/media.culturedmag.com/uploads/2026/12/9780385551571.jpg?w=1650&ssl=1": "https://www.amazon.com/dp/0385551576"
+      },
+      "shelf": {
+        "https://i0.wp.com/media.culturedmag.com/uploads/2026/12/9780374608804.jpeg?w=1000&ssl=1": {
+          "title": "Fish Tales",
+          "author": "Nettie Jones"
+        },
+        "https://i0.wp.com/media.culturedmag.com/uploads/2026/08/Switzy.jpg?w=746&ssl=1": {
+          "title": "Booker Longlist novel Switzy",
+          "author": "author and Cult 100 cover star Emma Cline for books this coming fall"
+        },
+        "https://i0.wp.com/media.culturedmag.com/uploads/2026/12/ADomesticAnimal9781961341708.jpeg?w=750&ssl=1": {
+          "title": "A Domestic Animal",
+          "author": "Francis King"
+        },
+        "https://i0.wp.com/media.culturedmag.com/uploads/2026/12/9780385548533-scaled.jpg?w=1760&ssl=1": {
+          "title": "London Falling",
+          "author": "Patrick Radden Keefe"
+        },
+        "https://i0.wp.com/media.culturedmag.com/uploads/2026/12/9780374618384.jpeg?w=1200&ssl=1": {
+          "title": "Life of M",
+          "author": "Rachel Cusk"
+        },
+        "https://i0.wp.com/media.culturedmag.com/uploads/2026/12/9781662603341-1.jpg?w=1650&ssl=1": {
+          "title": "Presence: A Hidden History of the Female Body",
+          "author": "Erin Maglaque"
+        },
+        "https://i0.wp.com/media.culturedmag.com/uploads/2026/12/9780385551571.jpg?w=1650&ssl=1": {
+          "title": "Will and Attention",
+          "author": "Meghan O'Gieblyn"
+        }
+      },
+      "focus": {
+        "x": 0.421,
+        "y": 0.341
+      },
+      "nodes": [
+        "art",
+        "people",
+        "book-roundup",
+        "crime",
+        "mystery",
+        "comedic",
+        "romance",
+        "gift-guide",
+        "memoir"
+      ]
+    },
+    {
+      "id": "mag-wallpaper-rolex-releases-the-first-authorised-history-of-i",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "Rolex releases the first authorised history of its Oyster Perpetual",
+      "dek": "Marking the culmination of the Oyster’s centenary year, Oyster Perpetual – The Quintessential Rolex Watch (Phaidon) makes an ideal Christmas gift for watch enthusiasts.",
+      "body": [
+        "Marking the culmination of the Oyster’s centenary year, Oyster Perpetual – The Quintessential Rolex Watch (Phaidon) makes an ideal Christmas gift for watch enthusiasts. It is the third in a series of official titles exploring Rolex’s emblematic watches, following author Nicholas Foulkes’ histories of the Oyster Perpetual Submariner and the Oyster Perpetual Datejust , published jointly by Rolex and Wallpaper* in 2024 and 2025, respectively.",
+        "This new volume charts a century of innovation and achievement, tracing the legacy of founder Hans Wilsdorf and his early pursuit of precision. The Oyster Perpetual brought together two landmark innovations: the Oyster’s pioneering waterproof case and the perpetual rotor’s self-winding mechanism. Together, they helped establish the watch as one of the defining creations in modern horology, inspiring generations of wearers, from medal-scoring athletes to leading figures in the arts.",
+        "To document the watch’s history, Foulkes was granted access to Rolex’s archives. His research forms the basis of a lavishly illustrated 252-page monograph, featuring rare historical documents and original images, alongside bespoke contemporary imagery photography."
+      ],
+      "date": "2026-12-16",
+      "tags": [
+        "design",
+        "magazine"
+      ],
+      "source": "Wallpaper*",
+      "url": "https://wallpaper.com/watches-jewellery/classic-watches/oyster-perpetual-the-quintessential-rolex-book-review",
+      "image": "https://cdn.mos.cms.futurecdn.net/PF4v6zu7Em8ZBXUSrqkvcL-1920-80.jpg",
+      "summary": "Phaidon's Oyster Perpetual – The Quintessential Rolex Watch closes the Oyster's centenary year. Nicholas Foulkes, given access to Rolex's archives, traces a century from Hans Wilsdorf's pursuit of precision to the waterproof case and self-winding rotor. The 252-page monograph is the third in an official series.",
+      "added": "2026-12-16",
+      "photos": [
+        "https://cdn.mos.cms.futurecdn.net/PF4v6zu7Em8ZBXUSrqkvcL-1920-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/JUoorbkRCLjHKwjurqb2rX-1600-80.jpg"
+      ],
+      "buy": {
+        "https://cdn.mos.cms.futurecdn.net/PF4v6zu7Em8ZBXUSrqkvcL-1920-80.jpg": "https://www.amazon.com/dp/1805218956"
+      },
+      "nodes": [
+        "design",
+        "gift-guide",
+        "brand",
+        "rolex",
+        "oyster-perpetual",
+        "nicholas-foulkes",
+        "fashion"
+      ]
+    },
+    {
+      "id": "mag-bookmarks-the-best-reviewed-nonfiction-of-2026",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "The Best Reviewed Nonfiction of 2026",
+      "dek": "Apparently, we are in the midst of a nonfiction sales crisis .",
+      "body": [
+        "Apparently, we are in the midst of a nonfiction sales crisis . Yes, after enjoying a boom during the pandemic, the nonfiction market is now in a multi-year slump. There are even reports that publishers are beginning to shy away from the category in general, which means that, by the end of the decade, the nonfiction bestseller lists might be dominated by influencer memoirs, manosphere self-help books, and tell-all dispatches from Trump administration penitents—all written by AI, of course.",
+        "Still, before that dystopian future arrives, let’s celebrate some of the wonderful nonfiction that is still being published. From a courageous memoir by a sexual assault survivor to a deep dive into the oeuvre of Toni Morrison, from a chronicle of a sex panic in nineteenth-century Prussia to an epic biography of a true American monster, here are the best reviewed nonfiction titles of 2026.",
+        "1. A Hymn to Life: Shame Has to Change Sides by Gisèle Pelicot"
+      ],
+      "date": "2026-12-15",
+      "tags": [
+        "books",
+        "magazine"
+      ],
+      "source": "Book Marks",
+      "url": "https://bookmarks.reviews/the-best-reviewed-nonfiction-of-2026",
+      "image": "https://s26162.pcdn.co/wp-content/uploads/sites/2/2026/12/Nonfiction-2026.png",
+      "summary": "Nonfiction is in a multi-year sales slump, and publishers may be backing away from it. Book Marks counters with the year's best-reviewed titles, from Gisèle Pelicot's memoir A Hymn to Life to a study of Toni Morrison and a account of a sex panic in nineteenth-century Prussia.",
+      "added": "2026-12-16",
+      "photos": [
+        "https://s26162.pcdn.co/wp-content/uploads/sites/2/2026/12/Nonfiction-2026.png"
+      ],
+      "buy": {
+        "https://s26162.pcdn.co/wp-content/uploads/sites/2/2026/08/american-scoundrel-9781668031575_lg.jpg": "https://www.amazon.com/dp/1668031574"
+      },
+      "shelf": {
+        "https://s26162.pcdn.co/wp-content/uploads/sites/2/2026/08/american-scoundrel-9781668031575_lg.jpg": {
+          "title": "Anita Brookner: Art and Life",
+          "author": "Hermione Lee (Knopf)"
+        }
+      },
+      "focus": {
+        "x": 0.489,
+        "y": 0.481
+      },
+      "nodes": [
+        "books",
+        "book-roundup",
+        "memoir",
+        "trend",
+        "politics",
+        "ai",
+        "opinion"
+      ]
+    },
+    {
+      "id": "mag-vox-the-words-that-defined-2026",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "The words that defined 2026",
+      "dek": "This story appeared in Today, Explained, a daily newsletter that helps you understand the most compelling news and stories of the day.",
+      "body": [
+        "This story appeared in Today, Explained, a daily newsletter that helps you understand the most compelling news and stories of the day. Subscribe here .",
+        "Naming a “word of the year” is a time-honored — and occasionally baffling — tradition. English linguists and publishers have been crowning their annual winners since at least 1990, when the American Dialect Society declared “bushlips” (?!) that year’s standout expression.",
+        "These designations are inherently arbitrary, and plenty of them are duds. But the confluence of several top words around a single theme can tell us something meaningful about the year that was."
+      ],
+      "date": "2026-12-15",
+      "tags": [
+        "ideas",
+        "magazine"
+      ],
+      "source": "Vox",
+      "url": "https://vox.com/today-explained-newsletter/513990/ai-words-of-the-year-2026",
+      "image": "https://platform.vox.com/wp-content/uploads/sites/2/2026/12/gettyimages-2308568134.jpg?quality=90&strip=all&crop=0,0,100,100",
+      "summary": "Vox looks at 2026's words of the year, a tradition running since at least 1990, when the American Dialect Society chose \"bushlips.\" Such picks are arbitrary, it argues, but when several winners cluster around one theme, they can reveal something meaningful about the year.",
+      "added": "2026-12-16",
+      "focus": {
+        "x": 0.155,
+        "y": 0.258
+      },
+      "nodes": [
+        "ideas",
+        "trend",
+        "ai",
+        "politics",
+        "opinion",
+        "misinformation"
+      ]
+    },
+    {
+      "id": "mag-atlantic-is-this-book-trying-to-trick-me",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "Is This Book Trying to Trick Me?",
+      "dek": "Something is wrong with the way I’m reading.",
+      "body": [
+        "Something is wrong with the way I’m reading. I noticed it recently when I opened an essay published in a major newspaper and was disturbed by something I couldn’t quite name; the cadence of the sentences was weirdly familiar and, at the same time, alien. I felt like I’d entered a house I recognized from a movie, as though I was wandering through rooms I’d never been inside whose shape I could still somehow predict.",
+        "Ah, it’s AI , I thought, recognizing the shadow presence of Claude or ChatGPT, and closed the tab.",
+        "More and more of the words on the internet, and in the world, are being generated by large language models. Reams of text pour out of these systems every day, and some portion of that text is seemingly being passed off as human. Many readers are struggling to tell the difference : Articles in mainstream news outlets, fiction that won prestigious prizes, and books from big publishing houses are being flagged as AI-generated. And hey, I’ve been fooled myself because, well, my baseline assumption when I sit down to read some writing is that a person wrote it. That this assumption no longer holds is, in fact, totally bizarre, a historical anomaly, a revolution in our relationship with language. The ground has shifted dizzyingly."
+      ],
+      "date": "2026-12-15",
+      "tags": [
+        "ideas",
+        "magazine"
+      ],
+      "source": "The Atlantic",
+      "url": "https://theatlantic.com/culture/2026/12/ai-reading-paranoia/689770",
+      "image": "https://cdn.theatlantic.com/thumbor/R7Iz9XueAPPHYzDc6qRh-LB-_mg=/media/img/mt/2026/12/TheAlantic_AIDetector_1.1/original.jpg",
+      "summary": "A writer describes how reading has changed now that AI-generated text is everywhere and often passed off as human. After abandoning an essay whose cadence felt eerily familiar, she considers how readers can no longer assume a person wrote what they read, and what that shift means for our relationship with language.",
+      "added": "2026-12-16",
+      "nodes": [
+        "ideas",
+        "ai",
+        "opinion",
+        "tense",
+        "misinformation",
+        "trend",
+        "mystery"
+      ]
+    },
+    {
+      "id": "mag-wip-cycles-of-taste",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "Cycles of taste",
+      "dek": "Architectural writing from the past is often full of surprises.",
+      "body": [
+        "Architectural writing from the past is often full of surprises. For example, many writers of the nineteenth century were scathing about their own built environment, comparing it unfavorably with that of the distant past. Perhaps the most famous case was the architect AWN Pugin. Pugin wrote an extremely influential book called Contrasts , in which he juxtaposed ‘the noble edifices of the Middle Ages’ against ‘the present decay of taste’. Some of the buildings Pugin selects to exemplify this so-called ‘present decay’ are recognizably ugly to us, but most show classical buildings that strike us as rather appealing, though they apparently seemed self-evidently bad to Pugin.",
+        "Pugin was far from alone. The critic John Ruskin thought that post-Renaissance European architecture was ‘utterly devoid of all life, virtue, honorableness, or power of doing good’. In fact he was unconvinced by any architectural style from later than the thirteenth century. In France, medieval architecture was influentially championed by the novelist Victor Hugo, with the curious twist that he believed it to have been introduced by the Germanic barbarians. ‘This magnificent art produced by the Vandals has been slain by the academies’, he remarked. Meanwhile the designer William Morris prized the ‘pretty, carefully whitened houses’ of the English rural vernacular and regretted that they would soon be submerged…"
+      ],
+      "date": "2026-12-15",
+      "tags": [
+        "ideas",
+        "magazine"
+      ],
+      "source": "Works in Progress",
+      "url": "https://worksinprogress.co/issue/cycles-of-taste",
+      "image": "https://assets.worksinprogress.co/wp-content/uploads/2026/12/Love_Modern-Architecture_Feature_Image-scaled.jpg",
+      "summary": "Nineteenth-century architecture writers often despised their own built world. Pugin's Contrasts set medieval buildings against the \"present decay of taste,\" even though many of his targets look appealing to us. Ruskin, Hugo and Morris shared the disdain, which shows how much architectural taste shifts over time.",
+      "added": "2026-12-16",
+      "nodes": [
+        "ideas",
+        "opinion",
+        "design",
+        "historical",
+        "a-w-n-pugin",
+        "architecture"
+      ]
+    },
+    {
+      "id": "mag-bigthink-the-unaffordable-true-cost-of-1-million-ai-data",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "The unaffordable true cost of 1 million AI data centers in space",
+      "dek": "As 2026 nears its end, there are more objects in space, including in low-Earth orbit, than ever before.",
+      "body": [
+        "As 2026 nears its end, there are more objects in space, including in low-Earth orbit, than ever before. As of right now, there are:",
+        "over 11,000 of which are active Starlink satellites ,",
+        "along with more than 3000 dead (inactive) satellite payloads,"
+      ],
+      "date": "2026-12-16",
+      "tags": [
+        "ideas",
+        "magazine"
+      ],
+      "source": "Big Think",
+      "url": "https://bigthink.com/starts-with-a-bang/true-cost-million-ai-data-centers-space",
+      "image": "https://bigthink.com/wp-content/uploads/2026/12/261125-starmind2-1260x709-1.jpg?quality=85&w=640",
+      "added": "2026-12-16",
+      "photos": [
+        "https://bigthink.com/wp-content/uploads/2026/12/261125-starmind2-1260x709-1.jpg?quality=85&w=640",
+        "https://bigthink.com/wp-content/uploads/2026/12/re-entry.jpg",
+        "https://bigthink.com/wp-content/uploads/2021/10/https___specials-images.forbesimg.com_imageserve_60e680d1df98c6fcd9591b3f_A-simulation-of-the-full-network-of-Starlink-satellites-with-12-000-satellites-_960x0.jpg",
+        "https://bigthink.com/wp-content/uploads/2026/03/Debris_objects_in_low-Earth_orbit_LEO.jpg",
+        "https://bigthink.com/wp-content/uploads/2024/02/conjunction-streaming-service.jpg",
+        "https://bigthink.com/wp-content/uploads/2025/05/ISS4-3_0.jpg",
+        "https://bigthink.com/wp-content/uploads/2026/02/sts098-335-015.jpg",
+        "https://bigthink.com/wp-content/uploads/2024/02/gallery_302361_20884_5489676-e1709163915883.jpg",
+        "https://bigthink.com/wp-content/uploads/2021/10/https___specials-images.forbesimg.com_imageserve_5be0f6d34bbe6f78bda70deb_Thousands-of-human-made-objects-including-space-junk-occupy-low-and-medium-Earth_960x0.jpg",
+        "https://bigthink.com/wp-content/uploads/2021/10/https___specials-images.forbesimg.com_imageserve_577c12c8d7c6ee6a37c4485b_The-atmospheric-re-entry-of-the-ATV-1-satellite-_960x0.jpg"
+      ],
+      "nodes": [
+        "ideas",
+        "people",
+        "ai",
+        "space",
+        "science",
+        "business-news",
+        "sci-fi",
+        "orbital-data-centers"
+      ]
+    },
+    {
+      "id": "mag-newyorker-daily-cartoon-tuesday-december-15th",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "Daily Cartoon: Tuesday, December 15th",
+      "dek": "A drawing that riffs on the latest news and happenings.",
+      "body": [
+        "A drawing that riffs on the latest news and happenings."
+      ],
+      "date": "2026-12-15",
+      "tags": [
+        "ideas",
+        "magazine"
+      ],
+      "source": "The New Yorker",
+      "url": "https://newyorker.com/cartoons/daily-cartoon/tuesday-december-15th-your-parents",
+      "image": "https://media.newyorker.com/cartoons/6b215818dfaa60c926264a16/master/pass/A62446.jpg",
+      "added": "2026-12-16",
+      "focus": {
+        "x": 0.675,
+        "y": 0.507
+      },
+      "nodes": [
+        "ideas",
+        "satire",
+        "comedic",
+        "politics",
+        "opinion"
+      ]
+    },
+    {
+      "id": "mag-atlantic-the-wrong-question-to-ask-about-cities",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "The Wrong Question to Ask About Cities",
+      "dek": "Some years ago, I asked the architectural historian Greg Hise what he thought made a city feel authentic.",
+      "body": [
+        "Some years ago, I asked the architectural historian Greg Hise what he thought made a city feel authentic. At the time, I was working on a book about Los Angeles, which—with the possible exception of Las Vegas, where Hise was a professor—is the American metropolis most often dismissed by critics as inorganic. Hise, however, resisted any distinction between the real and the fake. “The organic city we admire so much in places like New York is itself an invention,” he told me. “The city we take for granted was built.” His idea was “to get away from this kind of binary thinking.”",
+        "The Imperfect City , Paul Goldberger’s new book about what makes cities work, is in the business of exploding all kinds of false binaries—not just realness versus fakery, but also design versus serendipity. Goldberger, a former architecture critic at The New York Times and The New Yorker , uses case studies of several global cities, including Los Angeles and New York, to frame a capacious vision of the urban landscape as a place where different values and approaches intersect. “Has any neighborhood in New York, or the city itself, ever felt entirely natural?” he asks. “Every piece of urban architecture is, to some degree or another, possessed of artifice.” Goldberger, who received a Pulitzer Prize in 1984, has written or collaborated on 16 previous books. The most effective aspect of this new work is the…"
+      ],
+      "date": "2026-12-15",
+      "tags": [
+        "ideas",
+        "magazine"
+      ],
+      "source": "The Atlantic",
+      "url": "https://theatlantic.com/books/2026/12/paul-goldberger-what-makes-cities-work-book-review/689776",
+      "image": "https://cdn.theatlantic.com/thumbor/uY7iRplWwm8ZAZSOPWGb_IDYNY8=/media/img/mt/2026/12/2026_12_09_The_Productive_Chaos_of_Cities_David_Ulin_1/original.jpg",
+      "summary": "Reviewing Paul Goldberger's The Imperfect City, the piece argues that asking whether a city is authentic or fake is the wrong question. Goldberger uses cases like Los Angeles and New York to dissolve such binaries, including design versus serendipity, and insists every urban place carries some artifice.",
+      "added": "2026-12-16",
+      "nodes": [
+        "ideas",
+        "urban",
+        "opinion",
+        "design",
+        "greg-hise",
+        "los-angeles"
+      ]
+    },
+    {
+      "id": "mag-popmech-the-7-best-xbox-controllers-for-every-kind-of-pl",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "The 7 Best Xbox Controllers for Every Kind of Player",
+      "dek": "After playing platformers, RPGs, and fighters, these pads stood out from the rest.",
+      "body": [
+        "After playing platformers, RPGs, and fighters, these pads stood out from the rest.",
+        "Gear-obsessed editors choose every product we review. We may earn commission if you buy from a link. Why Trust Us?",
+        "Xbox controllers are better now than they have ever been. The gamepad that comes with a Series X or Series S is one of the best around, and if you want something different, you are picking from a deep field of strong options. Brands like 8BitDo, Razer, and GameSir all make Xbox pads worth owning, so it is hard to end up with a bad one."
+      ],
+      "date": "2026-12-15",
+      "tags": [
+        "tech",
+        "magazine",
+        "games"
+      ],
+      "source": "Popular Mechanics",
+      "url": "https://popularmechanics.com/technology/g37282048/best-xbox-controllers",
+      "image": "https://hips.hearstapps.com/hmg-prod/images/xbox-controllers-0039-6579d55566053.jpg",
+      "summary": "Popular Mechanics picks seven Xbox controllers after testing them on platformers, RPGs and fighters. Its premise is that the pad bundled with the Series X or S is already among the best, and that makers like 8BitDo, Razer and GameSir offer strong alternatives, so a bad choice is hard.",
+      "added": "2026-12-16",
+      "photos": [
+        "https://hips.hearstapps.com/hmg-prod/images/xbox-controllers-0039-6579d55566053.jpg",
+        "https://hips.hearstapps.com/hmg-prod/images/6c1a7a29-d235-41c2-abf9-ba8f23c56cd3.jpg?resize=1600:*"
+      ],
+      "nodes": [
+        "tech",
+        "review",
+        "xbox-series",
+        "console",
+        "8bitdo",
+        "razer",
+        "gift-guide",
+        "platformer",
+        "brand"
+      ]
+    },
+    {
+      "id": "mag-variety-uiyohk1n4ya",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 1,
+      "title": "Pedro Pascal adores Penélope Cruz and says he wouldn't do Actors on Actors with anyone else",
+      "dek": "Short from Variety's channel.",
+      "body": [
+        "From Variety's channel."
+      ],
+      "date": "2026-12-15",
+      "tags": [
+        "culture",
+        "short"
+      ],
+      "source": "Variety",
+      "url": "https://www.youtube.com/shorts/uiyohK1n4yA",
+      "image": "https://i.ytimg.com/vi/uiyohK1n4yA/oar2.jpg",
+      "video": {
+        "id": "uiyohK1n4yA",
+        "kind": "short",
+        "title": "Pedro Pascal adores Penélope Cruz and says he wouldn't do Actors on Actors with anyone else",
+        "by": "Variety",
+        "thumb": "https://i.ytimg.com/vi/uiyohK1n4yA/oar2.jpg"
+      },
+      "added": "2026-12-16",
+      "focus": {
+        "x": 0.506,
+        "y": 0.194
+      },
+      "nodes": [
+        "culture",
+        "interview",
+        "pedro-pascal",
+        "celebrity-gossip",
+        "short",
+        "penelope-cruz",
+        "actors"
+      ]
+    },
+    {
+      "id": "mag-pagesix-yceagwfnyik",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 1,
+      "title": "Justin Timberlake says he and his family wish his ex Britney Spears nothing but the best",
+      "dek": "Short from Page Six's channel.",
+      "body": [
+        "Justin Timberlake says he and his family wish his ex Britney Spears nothing but the best. 🎥: \"Baby, This Is Keke Palmer\"",
+        "Page Six is your source for celebrity news, gossip, entertainment, pop culture, photos, video and more.",
+        "From Page Six's channel."
+      ],
+      "date": "2026-12-15",
+      "tags": [
+        "culture",
+        "short"
+      ],
+      "source": "Page Six",
+      "url": "https://www.youtube.com/shorts/ycEaGWFnyik",
+      "image": "https://i.ytimg.com/vi/ycEaGWFnyik/oar2.jpg",
+      "video": {
+        "id": "ycEaGWFnyik",
+        "kind": "short",
+        "title": "Justin Timberlake says he and his family wish his ex Britney Spears nothing but the best #shorts",
+        "by": "Page Six",
+        "thumb": "https://i.ytimg.com/vi/ycEaGWFnyik/oar2.jpg"
+      },
+      "added": "2026-12-16",
+      "focus": {
+        "x": 0.489,
+        "y": 0.353
+      },
+      "nodes": [
+        "culture",
+        "celebrity-gossip",
+        "justin-timberlake",
+        "britney-spears",
+        "short",
+        "comedic"
+      ]
+    },
+    {
+      "id": "mag-wired-myjsdk2kvd0",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 1,
+      "title": "Toilet Paper Math",
+      "dek": "Short from WIRED's channel.",
+      "body": [
+        "Mathematician and Professor of Mathematics Po-Shen Loh joins WIRED to answer the internet’s burning math questions. How did math happen: did it always exist? Can you really win the lottery with maths? Why can’t you divide by zero? Answers to these questions and many more await on Math Support.",
+        "From WIRED's channel."
+      ],
+      "date": "2026-12-15",
+      "tags": [
+        "tech",
+        "short"
+      ],
+      "source": "WIRED",
+      "url": "https://www.youtube.com/shorts/MyjsdK2kvD0",
+      "image": "https://i.ytimg.com/vi/MyjsdK2kvD0/oar2.jpg",
+      "video": {
+        "id": "MyjsdK2kvD0",
+        "kind": "short",
+        "title": "Toilet Paper Math",
+        "by": "WIRED",
+        "thumb": "https://i.ytimg.com/vi/MyjsdK2kvD0/oar2.jpg"
+      },
+      "added": "2026-12-16",
+      "focus": {
+        "x": 0.364,
+        "y": 0.237
+      },
+      "nodes": [
+        "tech",
+        "science",
+        "comedic",
+        "po-shen-loh",
+        "short",
+        "wired"
+      ]
+    },
+    {
+      "id": "mag-ft-tejmasz0azm",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 1,
+      "title": "What caused this deadly explosion in Serbia? – FT",
+      "dek": "Short from Financial Times's channel.",
+      "body": [
+        "Early on Saturday, a series of deadly blasts destroyed one of Serbia's biggest arms factories. The explosions devastated Barič, a town of 6,600 residents, with almost 2,000 people injured and 13 people confirmed dead so far.⁠ ⁠ What's behind these explosions?⁠",
+        "► Enjoying FT content? Get a daily slice of the very best FT journalism with FT Edit. Free for 30 days then just £4.99 a month",
+        "From Financial Times's channel."
+      ],
+      "date": "2026-12-14",
+      "tags": [
+        "business",
+        "short"
+      ],
+      "source": "Financial Times",
+      "url": "https://www.youtube.com/shorts/tejmasZ0AzM",
+      "image": "https://i.ytimg.com/vi/tejmasZ0AzM/oar2.jpg",
+      "video": {
+        "id": "tejmasZ0AzM",
+        "kind": "short",
+        "title": "What caused this deadly explosion in Serbia? | FT #shorts",
+        "by": "Financial Times",
+        "thumb": "https://i.ytimg.com/vi/tejmasZ0AzM/oar2.jpg"
+      },
+      "added": "2026-12-16",
+      "focus": {
+        "x": 0.493,
+        "y": 0.229
+      },
+      "nodes": [
+        "business",
+        "politics",
+        "grim",
+        "tense",
+        "dark",
+        "business-news",
+        "short"
+      ]
+    },
+    {
+      "id": "mag-insideedition-xoasswmnr6y",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 1,
+      "title": "Harry & Meghan's Passports Revealed In Data Breach",
+      "dek": "Short from Inside Edition's channel.",
+      "body": [
+        "The royals' documents contained some surprising bits of information.",
+        "From Inside Edition's channel."
+      ],
+      "date": "2026-12-15",
+      "tags": [
+        "culture",
+        "short"
+      ],
+      "source": "Inside Edition",
+      "url": "https://www.youtube.com/shorts/XoaSswMNr6Y",
+      "image": "https://i.ytimg.com/vi/XoaSswMNr6Y/oar2.jpg",
+      "video": {
+        "id": "XoaSswMNr6Y",
+        "kind": "short",
+        "title": "Harry & Meghan's Passports Revealed In Data Breach #shorts",
+        "by": "Inside Edition",
+        "thumb": "https://i.ytimg.com/vi/XoaSswMNr6Y/oar2.jpg"
+      },
+      "added": "2026-12-16",
+      "focus": {
+        "x": 0.515,
+        "y": 0.216
+      },
+      "nodes": [
+        "culture",
+        "celebrity-gossip",
+        "royal-family",
+        "prince-harry",
+        "meghan-markle",
+        "misinformation",
+        "short"
+      ]
+    },
+    {
+      "id": "mag-a16z-2ajg3xhucou",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 1,
+      "title": "How a Bottle of Hot Sauce Started Instacart",
+      "dek": "Short from a16z's channel.",
+      "body": [
+        "Apoorva Mehta, co-founder of Instacart, on the bet behind Instacart.",
+        "Source: Fireside chat with Elad Gil, 2023.",
+        "From a16z's channel."
+      ],
+      "date": "2026-12-15",
+      "tags": [
+        "tech",
+        "short"
+      ],
+      "source": "a16z",
+      "url": "https://www.youtube.com/shorts/2ajG3xHUcoU",
+      "image": "https://i.ytimg.com/vi/2ajG3xHUcoU/oar2.jpg",
+      "video": {
+        "id": "2ajG3xHUcoU",
+        "kind": "short",
+        "title": "How a Bottle of Hot Sauce Started Instacart",
+        "by": "a16z",
+        "thumb": "https://i.ytimg.com/vi/2ajG3xHUcoU/oar2.jpg"
+      },
+      "added": "2026-12-16",
+      "focus": {
+        "x": 0.337,
+        "y": 0.185
+      },
+      "nodes": [
+        "tech",
+        "business-news",
+        "apoorva-mehta",
+        "instacart",
+        "interview",
+        "short"
+      ]
+    },
+    {
+      "id": "mag-hbr-zfchmtv8gve",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 1,
+      "title": "How CEOs Can Tell They're Losing the Board's Confidence",
+      "dek": "Short from Harvard Business Review's channel.",
+      "body": [
+        "Why are so many CEOs blindsided when their boards decide to replace them?",
+        "When a company is struggling, CEOs often believe they have more time to turn things around than their boards are actually willing to give them. But poor performance isn’t the only reason directors lose confidence in a leader. A lack of transparency or an attempt to exert too much control over the board can also erode trust.",
+        "From Harvard Business Review's channel."
+      ],
+      "date": "2026-12-14",
+      "tags": [
+        "business",
+        "short"
+      ],
+      "source": "Harvard Business Review",
+      "url": "https://www.youtube.com/shorts/zfCHMtV8gVE",
+      "image": "https://i.ytimg.com/vi/zfCHMtV8gVE/oar2.jpg",
+      "video": {
+        "id": "zfCHMtV8gVE",
+        "kind": "short",
+        "title": "How CEOs Can Tell They're Losing the Board's Confidence",
+        "by": "Harvard Business Review",
+        "thumb": "https://i.ytimg.com/vi/zfCHMtV8gVE/oar2.jpg"
+      },
+      "added": "2026-12-16",
+      "focus": {
+        "x": 0.506,
+        "y": 0.238
+      },
+      "nodes": [
+        "business",
+        "business-news",
+        "opinion",
+        "tense",
+        "short",
+        "review"
+      ]
+    },
+    {
+      "id": "mag-vanityfair-loa-_5pp4a0",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 1,
+      "title": "Jesse Eisenberg looks back at writing 'Nosy Neighbors' for his film, The Debut.",
+      "dek": "Short from Vanity Fair's channel.",
+      "body": [
+        "Jesse Eisenberg looks back at writing 'Nosy Neighbors' for his film, The Debut.",
+        "ABOUT VANITY FAIR: Arts and entertainment, business and media, politics, and world affairs—Vanity Fair’s features and exclusive videos capture the people, places, and ideas that define modern culture.",
+        "From Vanity Fair's channel."
+      ],
+      "date": "2026-12-15",
+      "tags": [
+        "culture",
+        "short"
+      ],
+      "source": "Vanity Fair",
+      "url": "https://www.youtube.com/shorts/Loa-_5Pp4A0",
+      "image": "https://i.ytimg.com/vi/Loa-_5Pp4A0/oar2.jpg",
+      "video": {
+        "id": "Loa-_5Pp4A0",
+        "kind": "short",
+        "title": "Jesse Eisenberg looks back at writing 'Nosy Neighbors' for his film, The Debut.",
+        "by": "Vanity Fair",
+        "thumb": "https://i.ytimg.com/vi/Loa-_5Pp4A0/oar2.jpg"
+      },
+      "added": "2026-12-16",
+      "focus": {
+        "x": 0.462,
+        "y": 0.239
+      },
+      "nodes": [
+        "culture",
+        "interview",
+        "jesse-eisenberg",
+        "comedic",
+        "the-debut",
+        "short",
+        "politics"
+      ]
+    },
+    {
+      "id": "mag-verge-sbkm2pvxqbq",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 1,
+      "title": "Playing white elephant on The Vergecast. Presented by @verizon",
+      "dek": "Short from The Verge's channel.",
+      "body": [
+        "Today on The Vergecast, we’re playing our own version of white elephant. Watch the full episode on YouTube to see us fight over some of the weirdest gadgets.",
+        "From The Verge's channel."
+      ],
+      "date": "2026-12-14",
+      "tags": [
+        "tech",
+        "short"
+      ],
+      "source": "The Verge",
+      "url": "https://www.youtube.com/shorts/SBkm2PvxQbQ",
+      "image": "https://i.ytimg.com/vi/SBkm2PvxQbQ/oar2.jpg",
+      "video": {
+        "id": "SBkm2PvxQbQ",
+        "kind": "short",
+        "title": "Playing white elephant on The Vergecast. Presented by @verizon",
+        "by": "The Verge",
+        "thumb": "https://i.ytimg.com/vi/SBkm2PvxQbQ/oar2.jpg"
+      },
+      "added": "2026-12-16",
+      "focus": {
+        "x": 0.642,
+        "y": 0.317
+      },
+      "nodes": [
+        "tech",
+        "comedic",
+        "gift-guide",
+        "wholesome",
+        "short"
+      ]
+    },
+    {
+      "id": "mag-cosmo-wuevtgusd-y",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 1,
+      "title": "Do these gamers actually know what they are talking about?",
+      "dek": "Short from Cosmopolitan's channel.",
+      "body": [
+        "Hamzah and Martin of Slushy Noobz are gamers, so picking the expensive controller should be easy, right? 🎮 They test the buttons, the sound, the font, and the ergonomics to figure out which one costs $190 and which costs $59.99. Watch to see if their gaming expertise holds up.",
+        "Watch the full Expensive Taste Test with Slushy Noobz on our channel! 💸",
+        "From Cosmopolitan's channel."
+      ],
+      "date": "2026-12-15",
+      "tags": [
+        "style",
+        "short"
+      ],
+      "source": "Cosmopolitan",
+      "url": "https://www.youtube.com/shorts/wUeVtguSd-Y",
+      "image": "https://i.ytimg.com/vi/wUeVtguSd-Y/oar2.jpg",
+      "video": {
+        "id": "wUeVtguSd-Y",
+        "kind": "short",
+        "title": "Do these gamers actually know what they are talking about?",
+        "by": "Cosmopolitan",
+        "thumb": "https://i.ytimg.com/vi/wUeVtguSd-Y/oar2.jpg"
+      },
+      "added": "2026-12-16",
+      "focus": {
+        "x": 0.499,
+        "y": 0.439
+      },
+      "nodes": [
+        "style",
+        "review",
+        "comedic",
+        "short",
+        "console",
+        "slushy-noobz"
+      ]
+    },
+    {
+      "id": "mag-elle-mw02ib7q3ae",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 1,
+      "title": "David Corenswet’s secret Eagles rebellion while playing a Giant",
+      "dek": "Short from ELLE's channel.",
+      "body": [
+        "David Corenswet is a die-hard Philadelphia Eagles fan, so playing a New York Giant in Mr. Irrelevant came with some complications 🏈 Wearing the uniform on screen was fine, but promoting the movie as himself? He had to find a compromise 😂 Eagles or Giants fans, sound off 👇",
+        "From ELLE’s Ask Me Anything with David Corenswet. Watch the full episode on the ELLE channel. Mr. Irrelevant is in theaters Christmas Day.",
+        "From ELLE's channel."
+      ],
+      "date": "2026-12-15",
+      "tags": [
+        "style",
+        "short"
+      ],
+      "source": "ELLE",
+      "url": "https://www.youtube.com/shorts/MW02iB7Q3aE",
+      "image": "https://i.ytimg.com/vi/MW02iB7Q3aE/oar2.jpg",
+      "video": {
+        "id": "MW02iB7Q3aE",
+        "kind": "short",
+        "title": "David Corenswet’s secret Eagles rebellion while playing a Giant 🦅",
+        "by": "ELLE",
+        "thumb": "https://i.ytimg.com/vi/MW02iB7Q3aE/oar2.jpg"
+      },
+      "added": "2026-12-16",
+      "focus": {
+        "x": 0.462,
+        "y": 0.114
+      },
+      "nodes": [
+        "style",
+        "comedic",
+        "sports",
+        "superhero",
+        "superman",
+        "david-corenswet",
+        "short"
+      ]
     },
     {
       "id": "mag-popmech-the-7-best-portable-monitors-for-working-and-gam",
@@ -5699,6 +6136,235 @@
       ]
     },
     {
+      "id": "ps-marieclaire-finding-unique-bags-is-my-secret-talent-25-i-m-c",
+      "franchise": "shoots",
+      "kind": "shoot",
+      "status": "out",
+      "importance": 2,
+      "title": "Finding Unique Bags Is My Secret Talent—25 I'm Currently Obsessed With",
+      "dek": "I have a knack for finding bags that feel a little different from everything else on the market.",
+      "body": [
+        "I have a knack for finding bags that feel a little different from everything else on the market. Whether it's an unexpected silhouette, a vintage-inspired design, or a cool under-the-radar brand , I'm always on the hunt for pieces that make an outfit feel more interesting. I've come across so many standout styles lately that narrowing them down was no easy feat, but these are the 25 unique bags currently at the top of my wish list.",
+        "This glossy patent leather mini bag is such a fun way to add personality to an outfit, especially when you want your accessories to do the talking.",
+        "I love the unexpected color and elegant shape of this little bag, especially for dressing up a simple look."
+      ],
+      "date": "2026-12-15",
+      "tags": [
+        "Fashion",
+        "photoshoot"
+      ],
+      "source": "Marie Claire",
+      "url": "https://marieclaire.com/fashion/winter-fashion/unique-bags",
+      "image": "https://cdn.mos.cms.futurecdn.net/8Zr9BBAZNB9wzcXyfXUKwn-1600-80.jpg",
+      "added": "2026-12-16",
+      "photos": [
+        "https://cdn.mos.cms.futurecdn.net/8Zr9BBAZNB9wzcXyfXUKwn-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/JgwtwZwyX45cXY5KNYwMVL-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/hQetG9SH6iNx5SVcSwyWtG-1600-80.png",
+        "https://cdn.mos.cms.futurecdn.net/ztk2aTGm8chJRjcPrp7NFL-1600-80.png",
+        "https://cdn.mos.cms.futurecdn.net/rS6zKaahmKe4mJHNwnec95-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/g7St3sTR3p7amCXCz3xY3i-1600-80.webp",
+        "https://cdn.mos.cms.futurecdn.net/FqpRxRiKB2sRdYw56BYcN5-1600-80.png",
+        "https://cdn.mos.cms.futurecdn.net/hQrCL58x9AG7vouVSxhQkW-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/Zwtm9xW9H3bV6H7cPNCYFV-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/232tsAd4PDEadhsRabHZYU-1600-80.png",
+        "https://cdn.mos.cms.futurecdn.net/PLJsapoeM8r7jo4We84GpR-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/FRQQx8WhSJLqXwczgCcfHT-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/tDELQMhvLAJgFCrkXziQz7-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/ggGAKnv3jUNSDeRyFPhkAg-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/FcNy4BM4n4ScDfxpb4LpEM-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/npi4rXuhEvmY3YgF22cQbX-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/2wgJcJo4jbLoYQQ4M8HW9f-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/dFZwcQRDPaPbHTjKnKGwWc-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/6seCgFGNAycidmQ8EmHdDK-1600-80.png",
+        "https://cdn.mos.cms.futurecdn.net/rnWM595WButFHZk7c6biJG-1600-80.png",
+        "https://cdn.mos.cms.futurecdn.net/oGNfxhhNwqWZ6sx9pW7vmM-1600-80.png",
+        "https://cdn.mos.cms.futurecdn.net/GwJMTRGrypzEeMx6sJ4W38-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/JXWSfDAs2T5xJKmx6smNRn-1600-80.jpg"
+      ],
+      "nodes": [
+        "photoshoot",
+        "people",
+        "fashion",
+        "glamorous",
+        "gift-guide",
+        "trend",
+        "brand"
+      ]
+    },
+    {
+      "id": "ps-elle-how-to-actually-wear-a-skirt-suit",
+      "franchise": "shoots",
+      "kind": "shoot",
+      "status": "out",
+      "importance": 2,
+      "title": "How to Actually Wear a Skirt Suit",
+      "dek": "The look was surprisingly one of the runway’s favorite silhouettes for winter.",
+      "body": [
+        "The look was surprisingly one of the runway’s favorite silhouettes for winter.",
+        "Every item on this page was chosen by an ELLE editor. We may earn commission on some of the items you choose to buy.",
+        "Are you ready for the skirt suit revival? The ’80s are so back , Dynasty -era power dressing has reached a fever pitch at brands like Saint Laurent , and at Prada the skirt is the premier hero piece that rules the entire outfit. Along with all that, the skirt suit is making its sharp reintroduction into fashion via the fall/winter 2026 and spring/summer 2027 runways."
+      ],
+      "date": "2026-12-15",
+      "tags": [
+        "Fashion",
+        "photoshoot"
+      ],
+      "source": "ELLE",
+      "url": "https://elle.com/fashion/trend-reports/a74689779/how-to-style-skirt-suits-winter-outfits",
+      "image": "https://hips.hearstapps.com/hmg-prod/images/759c9fec-5ca2-443e-b308-91fc12269dec.jpeg?resize=1600:*",
+      "added": "2026-12-16",
+      "photos": [
+        "https://hips.hearstapps.com/hmg-prod/images/759c9fec-5ca2-443e-b308-91fc12269dec.jpeg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/59153923-6c4e-4158-9d70-9375900e2d18.jpg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/1a6440f4-f5dc-4543-9196-6151a48f1e1d.jpg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/e9a94a36-3c16-4ce5-9364-27bce35acabb.jpg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/1b9bf403-48dd-42fd-89c8-e55c9ad40d3c.jpg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/3d35134f-9b11-40e3-aa8f-6fbd35d128b5.jpg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/1fb4042b-88b4-4792-8349-a2cec1c78dfa.jpg?resize=1600:*",
+        "https://hips.hearstapps.com/vader-prod.s3.amazonaws.com/product-images/4d85e254-dbbf-4b6f-a445-56eeca24bd30/a694fd34-537b-48ec-bc4a-20db487991a7.jpeg?resize=1600:*",
+        "https://hips.hearstapps.com/vader-prod.s3.amazonaws.com/product-images/899058d0-77e0-4c83-b4ba-136b50d98889/8ddc90ad-5f2e-4c18-aa5f-dc0d10245a3a.jpeg?resize=1600:*",
+        "https://hips.hearstapps.com/vader-prod.s3.amazonaws.com/product-images/3bc476db-d557-4eb0-b5be-484a925a1b3b/4d7d0afc-3256-4267-b284-ed3996ca83a9.jpeg?resize=1600:*",
+        "https://hips.hearstapps.com/vader-prod.s3.amazonaws.com/product-images/55701e19-9bbd-4ef2-b94a-7205d93756f9/1a131855-96ff-4afa-996f-4810e4dd5fe9.jpeg?resize=1600:*",
+        "https://hips.hearstapps.com/vader-prod.s3.amazonaws.com/product-images/b9ba0225-1dca-42dc-b8ad-bbe0cccba2ae/62d4ca23-3777-4dcd-980a-455426755bd1.jpeg?resize=1600:*",
+        "https://hips.hearstapps.com/vader-prod.s3.amazonaws.com/product-images/a0cf0459-079e-413e-b8c6-acfe4102c7a4/90e78692-8ef6-4dcf-9e53-0756a3d824bc.jpeg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/ab1c89f1-618b-4f44-ae78-8b188ea56b9d.jpeg?resize=1600:*",
+        "https://vader-prod.s3.amazonaws.com/product-images/4d85e254-dbbf-4b6f-a445-56eeca24bd30/a694fd34-537b-48ec-bc4a-20db487991a7.jpeg",
+        "https://cdn.modaoperandi.com/assets/images/products/1085718/735975/large_des_phemmes-light-grey-embellished-blazer.jpg?_v=1787163304",
+        "https://vader-prod.s3.amazonaws.com/product-images/899058d0-77e0-4c83-b4ba-136b50d98889/8ddc90ad-5f2e-4c18-aa5f-dc0d10245a3a.jpeg",
+        "https://cdn.modaoperandi.com/assets/images/products/1094691/745769/large_conner-ives-yellow-crane-embroidered-silk-jacket.jpg?_v=1787247343"
+      ],
+      "focus": {
+        "x": 0.499,
+        "y": 0.124
+      },
+      "nodes": [
+        "photoshoot",
+        "people",
+        "fashion",
+        "trend",
+        "glamorous",
+        "saint-laurent",
+        "prada",
+        "brand"
+      ]
+    },
+    {
+      "id": "ps-marieclaire-the-unexpected-accessory-micro-trends-that-will",
+      "franchise": "shoots",
+      "kind": "shoot",
+      "status": "out",
+      "importance": 2,
+      "title": "The Unexpected Accessory Micro-Trends That Will Define Spring 2027",
+      "dek": "Whenever I revisit the runway collections in anticipation of a new season, I find myself preoccupied with the smaller details.",
+      "body": [
+        "Whenever I revisit the runway collections in anticipation of a new season, I find myself preoccupied with the smaller details. Beyond the dominant silhouettes, enduring color stories , and inescapable revival of a bygone decade, the more inconspicuous developments, to my eye, offer a far more interesting representation of how we’ll actually dress. For spring 2027, accessories warranted a closer look. Michael Rider’s Celine collection renewed my fascination with statement hardware, while Tory Burch made me reconsider the merits of a scarf that prioritizes decoration over warmth. At Kallmeyer, the introduction of a traditionally formal waist accessory into a wardrobe of sophisticated separates felt like an especially clever styling proposition. In each instance, the accessory was less of a finishing touch and more of a focal point. We’re so back!",
+        "What interests me most about this particular moment in fashion is the renewed enthusiasm for accessories that serve little practical purpose—like the resurgence of the evening bag or the ornate party flat . The sculptural neck adornments at Jonathan Anderson’s Dior, the intricately decorated handbags at Altuzarra and Dries Van Noten, and the inventive belt styling at Ferragamo suggest that designers are finding pleasure in the ornamental again. There’s an undercurrent of nostalgia, too, that draws upon the extravagance of early…"
+      ],
+      "date": "2026-12-15",
+      "tags": [
+        "Fashion",
+        "photoshoot"
+      ],
+      "source": "Marie Claire",
+      "url": "https://marieclaire.com/fashion/spring-fashion/spring-2027-accessory-micro-trends",
+      "image": "https://cdn.mos.cms.futurecdn.net/jPPUAd8CNiattj7uqRpj7n-1600-80.jpg",
+      "added": "2026-12-16",
+      "photos": [
+        "https://cdn.mos.cms.futurecdn.net/jPPUAd8CNiattj7uqRpj7n-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/uXxSxk53sQHLy9rsW9qKrK-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/SpAVVxZ8KFQDFzNJuv4dcm-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/dHyhe7mu6bCaic2axs9SaA-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/WzxY8zzUZwajRAZJy8aB4J-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/diwv8tdPyTRtz5uiCBSAmA-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/5D6zNMcJEMQp6PQuHHNT4A-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/Qn3doP7q7QUN2nfRbBgugA-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/7hxLm6HHc4o4EhnW67uqZA-1600-80.webp",
+        "https://cdn.mos.cms.futurecdn.net/qA9gALfao9VyYdxWYmT8Ym-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/NRPBVWif2Dx8NtStvvXWRE-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/7tGtDyGh3ZaUC9HTQrhvFP-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/fbkbPFTc7kbPLBQoDmqPHD-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/sbNJSfnTyWCixv6CwvzXzU-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/YSFzUQwBxviaPCxN3rZNtC-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/e23RxVmX9AsNsAUuSA9N9D-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/AWVjbYgPbFzHoLeQi36otm-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/zQ8J7KjrtkoRZh9SHmoEcJ-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/KhRxUME4ahBk223W6hEQcJ-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/P5LAhyFwbT2AppkqyxD3UJ-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/uveQVQTYXVwWb6aZx8M3dK-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/NA4tZokW5Hrv6VtVJyVL3M-1600-80.png",
+        "https://cdn.mos.cms.futurecdn.net/5CRptdKou8fi6we8SAghrJ-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/65m92WyR5Gt2qL3otbPRmm-1600-80.jpg"
+      ],
+      "focus": {
+        "x": 0.397,
+        "y": 0.229
+      },
+      "nodes": [
+        "photoshoot",
+        "people",
+        "trend",
+        "fashion",
+        "michael-rider",
+        "celine",
+        "tory-burch",
+        "season"
+      ]
+    },
+    {
+      "id": "ps-elle-the-2026-holiday-look-starts-with-lingerie",
+      "franchise": "shoots",
+      "kind": "shoot",
+      "status": "out",
+      "importance": 2,
+      "title": "The 2026 Holiday Look Starts With Lingerie",
+      "dek": "La Perla’s “Until Late” collection invites you to play with sensuality, from the first toast to the last dance.",
+      "body": [
+        "La Perla’s “Until Late” collection invites you to play with sensuality, from the first toast to the last dance.",
+        "Some evenings, getting dressed is part of the celebration. You choose your lingerie, slip a jacket over your shoulders, and take a moment in front of the mirror. You’re ready to go out—but first, a little time for yourself.",
+        "That’s where “ Until Late ,” La Perla’s capsule collection, begins: with pieces designed for nights you wish would never end. Tulle feels weightless against the skin, embroidery catches the light, and velvet invites you to unwind. Wear a piece beneath a jacket, let it peek through, or make it the centerpiece of your look. Each way to style offers an avenue to feel sensual, free, daring—or simply like yourself. This holiday season, the look starts with what you choose to wear for yourself—and what you feel like showing."
+      ],
+      "date": "2026-12-15",
+      "tags": [
+        "Fashion",
+        "photoshoot"
+      ],
+      "source": "ELLE",
+      "url": "https://elle.com/promotions-all-access/a74642714/the-2026-holiday-look-starts-with-lingerie",
+      "image": "https://hips.hearstapps.com/hmg-prod/images/f70b434a-57ef-4cf7-a89c-922f0ffe3ec6.jpeg?resize=1600:*",
+      "added": "2026-12-16",
+      "photos": [
+        "https://hips.hearstapps.com/hmg-prod/images/f70b434a-57ef-4cf7-a89c-922f0ffe3ec6.jpeg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/5f4a5bec-4bb1-4868-8f7a-b1874d88e9ba.jpeg?resize=1600:*",
+        "https://hips.hearstapps.com/vader-prod.s3.amazonaws.com/product-images/3ca2f859-867f-4d1b-a649-418dfc04ad7f/ef033ea1-853b-409f-a489-4f9dc37910b9.jpeg?resize=1600:*",
+        "https://hips.hearstapps.com/vader-prod.s3.amazonaws.com/product-images/fff5713c-aef7-4323-be66-697e2aa4434e/0ec1d932-c9ff-46fa-adf3-6228ff0dc406.jpg?resize=1600:*",
+        "https://hips.hearstapps.com/vader-prod.s3.amazonaws.com/product-images/15b7c05a-d03f-47f2-a84c-d6e0a3903d19/0ab636e4-6c76-41ab-bd2a-c558d05af749.jpeg?resize=1600:*",
+        "https://hips.hearstapps.com/vader-prod.s3.amazonaws.com/product-images/a3669359-fefb-45d3-9edc-32f0b3b549e2/36c39efa-9c70-4271-9e8e-0a58ef152ace.jpeg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/d6afd91d-a56c-47e5-824a-7914f3a4106e.jpg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/2623c7bf-19c0-4384-832f-6210500dc741.jpg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/63641850-0bed-4a3c-aa59-38123b502190.jpg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/0102b951-7f8e-4f05-b2f0-591e2366d698.jpg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/347f1d61-90b2-4497-bb55-12b63599a412.png?resize=1600:*",
+        "https://vader-prod.s3.amazonaws.com/product-images/3ca2f859-867f-4d1b-a649-418dfc04ad7f/ef033ea1-853b-409f-a489-4f9dc37910b9.jpeg",
+        "https://vader-prod.s3.amazonaws.com/product-images/fff5713c-aef7-4323-be66-697e2aa4434e/0ec1d932-c9ff-46fa-adf3-6228ff0dc406.jpg",
+        "https://vader-prod.s3.amazonaws.com/product-images/15b7c05a-d03f-47f2-a84c-d6e0a3903d19/0ab636e4-6c76-41ab-bd2a-c558d05af749.jpeg",
+        "https://vader-prod.s3.amazonaws.com/product-images/a3669359-fefb-45d3-9edc-32f0b3b549e2/36c39efa-9c70-4271-9e8e-0a58ef152ace.jpeg"
+      ],
+      "focus": {
+        "x": 0.456,
+        "y": 0.237
+      },
+      "nodes": [
+        "photoshoot",
+        "people",
+        "fashion",
+        "glamorous",
+        "nudity",
+        "romance",
+        "la-perla"
+      ]
+    },
+    {
       "id": "ps-maxim-sydney-sweeney-channels-the-nightmare-before-chr",
       "franchise": "shoots",
       "kind": "shoot",
@@ -6406,23 +7072,32 @@
     },
     {
       "franchise": "descendant",
-      "label": "Patch 1.4.12",
-      "state": "dated",
-      "at": "2026-12-16",
-      "now": "1.4.11 is live",
-      "source": "Steam",
-      "url": "https://store.steampowered.com/news/app/2074920/view/1851729137132168",
+      "label": "Season 4",
+      "state": "tba",
+      "now": "1.4.12 patch",
+      "source": "store.steampowered.com",
       "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2074920/0d3a1011d4b069e509d8a5b0d712940c8e986576/capsule_616x353.jpg?t=1794892609",
-      "asked": "tfd-patch-1-4-12-schedule-for-december-16-we"
+      "asked": "stm-50a32c1683232b7f",
+      "video": {
+        "id": "tLot3qGLic4",
+        "kind": "video",
+        "title": "Season 4 Episode 2 December Update Preview│Dev Livestream│The First Descendant",
+        "by": "The First Descendant",
+        "thumb": "https://i.ytimg.com/vi/tLot3qGLic4/maxresdefault.jpg"
+      },
+      "also": [
+        "https://www.youtube.com/watch?v=tLot3qGLic4"
+      ]
     },
     {
       "franchise": "finals",
       "label": "Season 13",
       "state": "tba",
-      "now": "12.7.0 is live",
-      "source": "store.steampowered.com",
+      "now": "12.6.0 is live",
+      "source": "Steam",
+      "url": "https://store.steampowered.com/news/app/2073850/view/1851095567572273",
       "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2073850/0048d02ed92d8c2aa38af578ddec7510ece8d034/capsule_616x353.jpg?t=1796292146",
-      "asked": "stm-b96822a6c80d1564",
+      "asked": "stm-e029e03a6d45cdc5",
       "also": [
         "https://store.steampowered.com/news/app/2073850/view/1851729137113873",
         "https://pcgamer.com/hardware/nvidia-finally-launches-reflex-2-in-the-finals-claims-up-to-74-percent-latency-reduction-and-hopefully-more-games-to-join-soon"
@@ -6493,24 +7168,26 @@
     }
   ],
   "cover": {
-    "item": "cod-mw4-season-2-timing",
-    "clip": "/kit/updatr/covers/2026-W51-12-15.mp4",
-    "still": "/kit/updatr/covers/2026-W51-12-15.jpg",
-    "day": "2026-12-15",
-    "name": "MW4 S1",
+    "item": "zzz-3-5-date-estimates",
+    "clip": "/kit/updatr/covers/2026-W51-12-16.mp4",
+    "still": "/kit/updatr/covers/2026-W51-12-16.jpg",
+    "day": "2026-12-16",
+    "name": "Zenless Zone Zero Steam Launch Trailer",
     "source": "Steam",
-    "url": "https://store.steampowered.com/app/1938090/",
-    "trailer": 257493700
+    "url": "https://store.steampowered.com/app/4162040/",
+    "trailer": 257350960
   },
-  "run": "full",
+  "run": "morning",
   "led": [
     "tfd-summary-of-the-december-7th-mon-develope",
     "rdr-injustice-3-announced-coming-in-2027-wit",
-    "cod-mw4-season-2-timing"
+    "cod-mw4-season-2-timing",
+    "zzz-3-5-date-estimates"
   ],
   "shown": [
     257509689,
     257550921,
-    257493700
+    257493700,
+    257350960
   ]
 }
