@@ -376,7 +376,7 @@ const credit = (by, others, quoted) =>
  *   uploads      or the uploads already read (readUploads), for both runs
  *   limit        how many the week keeps (TRAILERS, less the screen's)
  */
-export async function channelTrailers({ date, days, kept = [], stories = [], read = readFeed, check = checkVideo, log = console.log, uploads: given, limit = TRAILERS }) {
+export async function channelTrailers({ date, days, aired = new Set(), kept = [], stories = [], read = readFeed, check = checkVideo, log = console.log, uploads: given, limit = TRAILERS }) {
   const end = Date.parse(`${date}T23:59:59-06:00`);
   const start = Date.parse(`${date}T00:00:00-06:00`) - days * 24 * HOUR;
 
@@ -447,6 +447,15 @@ export async function channelTrailers({ date, days, kept = [], stories = [], rea
       continue;
     }
     if (!real.some((m) => m.game || saysTrailer(m.title)) || (channels < 2 && views < barOf(real[0].channel))) continue;
+    // Carried by an issue before, this week's or last week's, and dropped since: never new again (Marcos, 16 Dec:
+    // "why I have seen this records guy like in five editions!?": MR. RECORDS' 9 Dec trailer left Nº50 in its last
+    // runs and came back new in Nº51, whose first run looks seven days back). `aired` is every video the issues ever
+    // carried (edition.mjs), not just what they hold now.
+    const again = real.find((m) => aired.has(m.vid));
+    if (again) {
+      log(`channels: "${real[0].title}" was in an issue before, not new again`);
+      continue;
+    }
     // A trailer of news a story already told, this week or last, is that story's, not a new post (Marcos, 15 Dec:
     // "why do I still see so many repeated posts?": Dead Rising Wreckoning's announcement, told on the 13th, came
     // back on the 14th as its trailer).
@@ -552,11 +561,13 @@ export const shortTitle = (title) =>
  * Wardrobe's), or the `limit` and `reveals` a run asks for. Once in the week
  * a Short stays.
  */
-export async function channelShorts({ date, days, kept = [], taken = [], read = readFeed, check = checkVideo, log = console.log, uploads: given, limit = SHORTS, reveals = REVEALS }) {
+export async function channelShorts({ date, days, aired = new Set(), kept = [], taken = [], read = readFeed, check = checkVideo, log = console.log, uploads: given, limit = SHORTS, reveals = REVEALS }) {
   const end = Date.parse(`${date}T23:59:59-06:00`);
   const start = Date.parse(`${date}T00:00:00-06:00`) - days * 24 * HOUR;
   const { uploads: all } = given ?? (await readUploads({ read, log }));
-  const vids = new Set([...taken, ...kept].map((e) => (e.video && typeof e.video === "object" ? e.video.id : null)).filter(Boolean));
+  // What an issue carried before and dropped never comes back new (channelTrailers, aired); what it holds now stays.
+  const holds = new Set(kept.map((e) => (e.video && typeof e.video === "object" ? e.video.id : null)).filter(Boolean));
+  const vids = new Set([...[...aired].filter((v) => !holds.has(v)), ...[...taken, ...kept].map((e) => (e.video && typeof e.video === "object" ? e.video.id : null)).filter(Boolean)]);
   // A trailer's own Short: the same words, from the same channel.
   const trailers = taken.filter((e) => e.video && typeof e.video === "object").map((e) => ({ by: e.source, key: new Set(keyOf(e.video.title ?? e.title)) }));
   const twin = (u) => {

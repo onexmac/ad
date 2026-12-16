@@ -333,6 +333,9 @@ function merge(old, fresh, cap = Infinity, aside = (e) => !!e.away) {
   return all.filter((e) => aside(e) || n++ < cap);
 }
 
+/** A day's news came out after `since` (a time), when it has a day at all: an undated estimate is never news. */
+export const newSince = (day, since) => typeof day === "string" && /^\d{4}-\d{2}-\d{2}$/.test(day) && Date.parse(`${day}T23:59:59-06:00`) > since;
+
 /**
  * The weekly audit: the model's research, smaller (generate.mjs, audit), when
  * the month's ledger has room for it. Each call's cost goes on the ledger as
@@ -403,6 +406,8 @@ async function main() {
   }
   const refresh = run === "refresh";
   const days = Number(arg("days") || (current ? 2 : 7));
+  // When last week's issue last ran: what came out before it was that issue's to show, never new in this one.
+  const since = Date.parse(previous?.updatedAt ?? "") || 0;
   // What the tracker already carries, so a continuing story keeps its id.
   const known = [...(current?.items ?? []), ...(previous?.items ?? [])]
     .filter((e) => !e.mock)
@@ -481,8 +486,18 @@ async function main() {
       s2 = await s2Brief({ date, days, current, previous, taste, limit, nodes: steer });
     } else {
       audit = flag("audit") ? await runAudit({ date, label, days, known, bare, taste }) : null;
+      // The audit's research is the followed games' state, news or not: what it found that came out after last week's
+      // issue last ran is a post; the rest (an estimate with no date, last week's news again) stays out, a game with
+      // no news has no post (Marcos, 16 Dec: "If there are no watching news don't repeat. I'm tired of seeing the same
+      // articles of the finals": Nº51 opened on THE FINALS' "Season 12 estimated to end Jan 21" and five more like it).
+      // What it found still counts as told, so s2 doesn't bring it back either.
+      if (audit) {
+        const stale = audit.items.filter((e) => !newSince(e.date, since));
+        if (stale.length) console.log(`audit: ${stale.length} of ${audit.items.length} stories are no news since last week's issue (${stale.map((e) => e.id).join(", ")}), not posted`);
+        audit = { ...audit, items: audit.items.filter((e) => newSince(e.date, since)), told: stale };
+      }
       audited = !!audit;
-      s2 = await s2Brief({ date, days, current, previous, taste, extraSeen: audit?.items ?? [], full, nodes: steer });
+      s2 = await s2Brief({ date, days, current, previous, taste, extraSeen: audit?.items ?? [], told: audit?.told ?? [], full, nodes: steer });
     }
     brief = Brief.parse(audit ? { ...s2.brief, items: [...audit.items, ...s2.brief.items], pictures: audit.pictures, next: audit.next } : s2.brief);
   }
@@ -544,6 +559,9 @@ async function main() {
   const keptScreen = pool.filter(isScreen);
   // A trailer a story already carries (this week's or last week's) is not added again.
   const shown = [...told, ...(previous?.items ?? []), ...(previous?.suggestions ?? [])];
+  // Every video this issue and last week's ever carried, the dropped ones too (schema.mjs, aired): a trailer or Short
+  // the issues let go never comes back as new.
+  const aired = new Set([...(current?.aired ?? []), ...(previous?.aired ?? [])]);
   // The refresh moves nothing but the stories it rotates.
   const channels = !flag("no-channels") && !refresh;
   let screen = keptScreen;
@@ -596,8 +614,8 @@ async function main() {
       // screen's have pages of their own (Film & TV) and take none of them.
       const uploads = await readUploads({ stored: s2?.uploads ?? [] });
       read = uploads;
-      reels = await channelTrailers({ date, days, kept, stories: [...shown, ...screen], uploads, limit: most.trailers });
-      shorts = await channelShorts({ date, days, kept: keptShorts, taken: [...shown, ...screen, ...reels], uploads, limit: most.shorts, reveals: most.reveals });
+      reels = await channelTrailers({ date, days, aired, kept, stories: [...shown, ...screen], uploads, limit: most.trailers });
+      shorts = await channelShorts({ date, days, aired, kept: keptShorts, taken: [...shown, ...screen, ...reels], uploads, limit: most.shorts, reveals: most.reveals });
     } catch (err) {
       console.warn(`channels: skipped (${err instanceof Error ? err.message : err})`);
     }
@@ -727,6 +745,9 @@ async function main() {
   // new day's is led by a story no earlier day of the week led with, another
   // game's when there is one, and always one with footage (cover.mjs). Never
   // worth failing the run for: without a new one the day keeps the last clip.
+  // What the issue ever carried: what it held before this run and what it holds now (channelTrailers, aired).
+  const vidOf = (e) => (e.video && typeof e.video === "object" ? e.video.id : null);
+  edition.aired = [...new Set([...(current?.aired ?? []), ...[...edition.items, ...edition.suggestions].map(vidOf).filter(Boolean)])];
   const led = [...new Set([...(current?.led ?? []), ...(current?.cover ? [current.cover.item] : [])])];
   if (led.length) edition.led = led;
   // The trailers every earlier cover was cut from, this week's and every week's before it, so a new day's clip is

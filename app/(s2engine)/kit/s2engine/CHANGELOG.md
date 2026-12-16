@@ -34,8 +34,26 @@ The bugs Marcos reported come first in the version that fixed them: his words, t
 - **0.7.8** No lane's gate alone decides what reaches the edition: news three outlets tell is a headline, whatever outlet told it.
 - **0.7.9** A size in a picture's name (`-1024x576`) is the same picture, wherever the site keeps it: fold the sizes before counting a gallery.
 - **0.8.4** Every lane checks what last week told too, by subject, not by id: a trailer of a told story, last week's film trailer, and a YouTube still at another size are repeats.
+- **0.8.6** Seen is everything an issue ever carried, not what it holds at its last run.
+- **0.8.7** The audit's findings are posts only when they are news since last week's issue.
 
 Open: none.
+
+## 0.8.7 · 2026-12-16 07:24
+
+**Claude:** The audit learns the difference between "here's the state of things" and "here's news".
+
+- `edition.mjs`: `newSince(day, since)`. The audit's stories dated after last week's issue last ran (`previous.updatedAt`) are posts; the rest are no news, not posted, and passed to `s2Brief` as `told` so the news lane counts them as told too (Updatr 5.0.1: Marcos, 16 Dec: "I'm tired of seeing the same articles of the finals").
+- `s2/index.mjs`: `s2Brief` takes `told`, added to what the issue has seen.
+- Shipped with Updatr 5.0.1, in one push.
+
+## 0.8.6 · 2026-12-16 07:22
+
+**Claude:** Memory upgrade. The issue no longer forgets a trailer the moment it leaves the page.
+
+- `schema.mjs`: an edition's `aired`, every video it ever carried. `edition.mjs` keeps it from run to run and passes this issue's and last week's to the lanes. `channels.mjs`: `channelTrailers` and `channelShorts` take `aired` and never bring back a video in it that the issue doesn't hold now (Updatr 5.0.0: Marcos, 16 Dec: "why I have seen this records guy like in five editions!?").
+- The copy in `_s2/` is refreshed, and the drawing's title block reads UPDATR 5.0.1.
+- Shipped with Updatr 5.0.0, in one push.
 
 ## 0.8.5 · 2026-12-15 14:12
 

@@ -6,7 +6,7 @@ imports it, nothing runs it, and a change made here does nothing. The real files
 can't all live in one folder (Next.js serves routes only from `app/`, GitHub reads workflows only from
 `.github/workflows`, Vercel reads its crons only from `vercel.json`).
 
-Copied from commit `46e8986` on 2026-12-15. After a change to s2, refresh it with
+Copied from commit `228c01a` on 2026-12-16. After a change to s2, refresh it with
 `node scripts/s2engine/mirror.mjs`; `--check` says whether it is stale.
 
 The route a story takes (the drawing's SHT 01): A feeds → B collect → C gate → D store → E pick → F write →
@@ -19,7 +19,7 @@ What s2 decides by. To change a rule, change the real file (not this copy), neve
 | File | Lines | Real place | What it does | Drawing |
 | :--- | ---: | :--- | :--- | :--- |
 | [`s2.json`](rules/s2.json) | 278 | [`data/updatr/s2.json`](../../../../../data/updatr/s2.json) | The rules, as data: feeds, followed games, drops, signals, kinds, run size, fill, cap, nodes | SHT 03, every threshold |
-| [`nodes.json`](rules/nodes.json) | 11997 | [`data/updatr/nodes.json`](../../../../../data/updatr/nodes.json) | The nodes' graph: names, kinds, parents, links, phrases; never a taste | SHT 03, NODES |
+| [`nodes.json`](rules/nodes.json) | 12996 | [`data/updatr/nodes.json`](../../../../../data/updatr/nodes.json) | The nodes' graph: names, kinds, parents, links, phrases; never a taste | SHT 03, NODES |
 
 ## engine/
 
@@ -31,7 +31,7 @@ The engine itself (scripts/updatr/s2/): no network but the feeds, no model but t
 | [`collect.mjs`](engine/collect.mjs) | 58 | [`scripts/updatr/s2/collect.mjs`](../../../../../scripts/updatr/s2/collect.mjs) | The collector run: read, gates 01–04, keep in the store | B COLLECT |
 | [`store.mjs`](engine/store.mjs) | 152 | [`scripts/updatr/s2/store.mjs`](../../../../../scripts/updatr/s2/store.mjs) | The store from a run: the route, a folder or none; prices; the cap | D STORE, SHT 04 |
 | [`rules.mjs`](engine/rules.mjs) | 677 | [`scripts/updatr/s2/rules.mjs`](../../../../../scripts/updatr/s2/rules.mjs) | Classify, drop, dedupe, rank, room by the mix, fill: the picks | E PICK, SHT 03 |
-| [`index.mjs`](engine/index.mjs) | 113 | [`scripts/updatr/s2/index.mjs`](../../../../../scripts/updatr/s2/index.mjs) | One run's brief: stored ∪ read now → pick → entries → write | E PICK |
+| [`index.mjs`](engine/index.mjs) | 114 | [`scripts/updatr/s2/index.mjs`](../../../../../scripts/updatr/s2/index.mjs) | One run's brief: stored ∪ read now → pick → entries → write | E PICK |
 | [`write.mjs`](engine/write.mjs) | 143 | [`scripts/updatr/s2/write.mjs`](../../../../../scripts/updatr/s2/write.mjs) | The writer: words the picks, within the cap | F WRITE |
 | [`dates.mjs`](engine/dates.mjs) | 458 | [`scripts/updatr/s2/dates.mjs`](../../../../../scripts/updatr/s2/dates.mjs) | A followed game's poster gets its day | F DATES |
 | [`about.mjs`](engine/about.mjs) | 248 | [`scripts/updatr/s2/about.mjs`](../../../../../scripts/updatr/s2/about.mjs) | A trailer gets its about (a game, movie or TV show about what, and what is different); a magazine's video, a summary of what it says | F WRITE |
@@ -72,11 +72,11 @@ Outside s2: what takes its picks, and what it reads.
 
 | File | Lines | Real place | What it does | Drawing |
 | :--- | ---: | :--- | :--- | :--- |
-| [`edition.mjs`](around/edition.mjs) | 774 | [`scripts/updatr/edition.mjs`](../../../../../scripts/updatr/edition.mjs) | Takes s2's brief and makes the week's issue | G EDITION |
+| [`edition.mjs`](around/edition.mjs) | 795 | [`scripts/updatr/edition.mjs`](../../../../../scripts/updatr/edition.mjs) | Takes s2's brief and makes the week's issue | G EDITION |
 | [`generate.mjs`](around/generate.mjs) | 198 | [`scripts/updatr/generate.mjs`](../../../../../scripts/updatr/generate.mjs) | The Monday audit, on top of s2 | F MON |
-| [`schema.mjs`](around/schema.mjs) | 314 | [`scripts/updatr/schema.mjs`](../../../../../scripts/updatr/schema.mjs) | The shape of a brief and an entry | G |
+| [`schema.mjs`](around/schema.mjs) | 316 | [`scripts/updatr/schema.mjs`](../../../../../scripts/updatr/schema.mjs) | The shape of a brief and an entry | G |
 | [`reader.mjs`](around/reader.mjs) | 122 | [`scripts/updatr/reader.mjs`](../../../../../scripts/updatr/reader.mjs) | The reader's mix and taste, read by the run | I TASTE |
-| [`channels.mjs`](around/channels.mjs) | 632 | [`scripts/updatr/channels.mjs`](../../../../../scripts/updatr/channels.mjs) | Game trailers from YouTube channels | G |
+| [`channels.mjs`](around/channels.mjs) | 643 | [`scripts/updatr/channels.mjs`](../../../../../scripts/updatr/channels.mjs) | Game trailers from YouTube channels | G |
 | [`video.mjs`](around/video.mjs) | 100 | [`scripts/updatr/video.mjs`](../../../../../scripts/updatr/video.mjs) | Checks a video plays | G |
 | [`tells.mjs`](around/tells.mjs) | 170 | [`lib/updatr/tells.mjs`](../../../../../lib/updatr/tells.mjs) | One thing, once: a video a story tells is the story's; two uploads of one video are one | G |
 | [`layout.mjs`](around/layout.mjs) | 507 | [`lib/updatr/layout.mjs`](../../../../../lib/updatr/layout.mjs) | The layout: which page each story gets and the order they run in, most deliberate, some chance | not drawn yet |

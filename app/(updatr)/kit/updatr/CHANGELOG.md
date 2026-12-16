@@ -67,8 +67,30 @@ The bugs Marcos reported come first in the version that fixed them: his words, t
 - **4.9.5** "Never seen before" means in any issue, not only this one: a new week starts its own list of trailers, so the cover checks every earlier issue's too.
 - **4.9.8** A repeat is the same news, not the same id: a trailer of a story already told, last week's film trailer, and a video's still at three sizes are all repeats. Check each lane against what the issue and last week's told, and fold a picture's sizes wherever it comes from.
 - **4.9.9** Updatr is about games first: a magazine writing about video games is never left out because the magazine's other pieces took its places.
+- **5.0.0** What an issue let go is still seen: remember every video an issue ever carried, not only what it holds at its last run, or the next week's first run brings the dropped ones back as new.
+- **5.0.1** The weekly audit reports state, not news: a followed game gets a post only when something came out since last week's issue, never an estimate or last week's news restated.
 
 Still open: 2.5.9's clock waits for its GitHub token in the Vercel project (`UPDATR_GITHUB_TOKEN`); until then the editions come when GitHub's schedule sends them, late or not at all (8 Dec: the 1 pm and 7 pm runs never started; 10 Dec: all three came 13 to 14 hours late). Only Marcos can add it: a fine-grained token for onexmac/nerv (once onexmac/ad), Actions read and write, then a redeploy. 4.1.2: what threw inside the frame loop on the iPhone is not found yet; the guard keeps the app moving past it, and the lab's bench lists what it catches. 4.2.7: what leaves the snap off on the iPhone is not found yet; the guard carries the page back, and the lab's bench lists every mend.
+
+## 5.0.1 · 2026-12-16 07:24
+
+**Claude:** The Monday research desk was filing "nothing new, still Season 12" as a headline every week. It now keeps those notes to itself: no news, no post.
+
+- **Bug fix.** Marcos, 16 Dec: "If there are no watching news don't repeat. I'm tired of seeing the same articles of the finals"
+  - Cause: the weekly audit (the first run of each issue, `runAudit` in `scripts/updatr/edition.mjs`) researches the state of every game Marcos follows and posted whatever it wrote, news or not. Nº51 opened on THE FINALS' "Season 12 estimated to end Jan 21" (no date, a third-party estimate) under the id of last week's Jingle Blast story, along with four more posts on news from before the issue (7–11 Dec: The First Descendant's Dec 7 notes and Dec 10 event, MW4's season estimate, Stellar Blade's soundtrack).
+  - Don't: never post a followed game's state as news. A post needs something that came out after last week's issue last ran, with its date.
+- An audit story is posted only when its date falls after last week's issue last ran. An undated one, or one from before, is no news: it stays out, and it still counts as told, so s2 doesn't bring it back either. The run's log names what was held back.
+- Nº51 loses those five posts. Zenless Zone Zero's 3.5 date stays because it is today's cover story; from next week an estimate like it is never a post.
+
+## 5.0.0 · 2026-12-16 07:22
+
+**Claude:** Version five, brought to you by a man with a bow tie and a vinyl. Mr. Records will not be back. Every issue now remembers every video it ever carried, not just the ones still on its pages.
+
+- **Bug fix.** Marcos, 16 Dec: "why I have seen this records guy like in five editions!?"
+  - Cause: MR. RECORDS' release date trailer (Nintendo, 9 Dec) ran in Nº50, then left it in its last runs (a later run let it go). The new week's first run looks seven days back, and it checked last week only against what Nº50 held at the end, so the trailer came back new on 14 Dec and stayed through every edition since. Five more did the same: THE FINALS' Behind the Strings, Street Fighter 6's Tifa, Tomb Raider: Legacy of Atlantis, Marathon's expedition overview and The First Descendant's Winter Festival Short.
+  - Don't: never take what an issue holds at its last run as what it showed. What it let go was seen too.
+- Each issue keeps `aired`: every video it ever carried, kept from run to run. The trailers and Shorts lanes (`scripts/updatr/channels.mjs`) never bring back one that this issue or last week's ever carried, unless it is still in the issue. Nº50's and Nº51's lists were rebuilt from every run in the history.
+- Nº51 loses the six reruns. The Fortnite × Kung Fu Panda trailer stays: Nº50 never showed it.
 
 ## 4.9.9 · 2026-12-15 14:12
 

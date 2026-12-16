@@ -30,7 +30,7 @@ const FRANCHISES = JSON.parse(fs.readFileSync(new URL("../../../data/updatr/fran
 /** A chosen story with fewer words than this has its page read for more. */
 const THIN = 300;
 
-export async function s2Brief({ date, days, current, previous, taste, extraSeen = [], full = false, limit = null, nodes = null, log = console.log }) {
+export async function s2Brief({ date, days, current, previous, taste, extraSeen = [], told = [], full = false, limit = null, nodes = null, log = console.log }) {
   const R = compile(RULES);
   const store = await openStore();
   let kept = [];
@@ -55,7 +55,8 @@ export async function s2Brief({ date, days, current, previous, taste, extraSeen 
   const lastDay = new Date(Date.parse(`${date}T12:00:00Z`) - 864e5).toISOString().slice(0, 10);
   const lastWeek = [...(previous?.items ?? []), ...(previous?.suggestions ?? [])];
   const late = (e) => Boolean(e.added) && e.added >= lastDay;
-  const seen = [...(current?.items ?? []), ...(current?.suggestions ?? []), ...lastWeek.filter(late), ...extraSeen];
+  // The audit's stories that were no news (edition.mjs) stay told, though not posted.
+  const seen = [...(current?.items ?? []), ...(current?.suggestions ?? []), ...lastWeek.filter(late), ...extraSeen, ...told];
   const before = lastWeek.filter((e) => !late(e));
   const mix = taste?.mix ?? DEFAULT_MIX;
   const topics = taste?.topics?.length ? taste.topics : [...new Set(FRANCHISES.map((f) => f.genre).filter(Boolean))];
