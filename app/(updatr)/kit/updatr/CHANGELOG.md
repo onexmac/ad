@@ -69,8 +69,30 @@ The bugs Marcos reported come first in the version that fixed them: his words, t
 - **4.9.9** Updatr is about games first: a magazine writing about video games is never left out because the magazine's other pieces took its places.
 - **5.0.4** One memory and one check for every lane: a repeat is fixed where all posts pass, never in the lane it came through. What an issue let go is still seen.
 - **5.0.5** State is not news: a followed game gets a post only when something came out since last week's issue, never an estimate or last week's news restated.
+- **5.0.7** In the issue is not on the page: Featured shows 16 of the week's 50-odd pieces, so check what the page shows, never only what the file holds. A piece is placed by the day it came in, never by the day it was posted.
 
 Still open: 2.5.9's clock waits for its GitHub token in the Vercel project (`UPDATR_GITHUB_TOKEN`); until then the editions come when GitHub's schedule sends them, late or not at all (8 Dec: the 1 pm and 7 pm runs never started; 10 Dec: all three came 13 to 14 hours late). Only Marcos can add it: a fine-grained token for onexmac/nerv (once onexmac/ad), Actions read and write, then a redeploy. 4.1.2: what threw inside the frame loop on the iPhone is not found yet; the guard keeps the app moving past it, and the lab's bench lists what it catches. 4.2.7: what leaves the snap off on the iPhone is not found yet; the guard carries the page back, and the lab's bench lists every mend.
+
+## 5.0.8 · 2026-12-16 09:18
+
+**Claude:** The Verge's games desk was locked out since 7 Dec over a 403 it never actually served us. The door was open the whole time.
+
+- Marcos, 16 Dec: "I don't see much from the verge"
+  - Cause: The Verge's games feed (`theverge.com/rss/games/index.xml`, in s2's sources in `data/updatr/s2.json`) was switched off on 7 Dec for turning automated readers away (403). That 403 came from the sandbox, not from the runner, as it did for Vox and Vanity Fair. It answers fine today, and its main feed was being read by the runner all along.
+  - Don't: never switch a source off for a 403 seen only from the sandbox; check it from the runner first.
+- On again, so The Verge's games news competes for the news pages like any other source's.
+
+## 5.0.7 · 2026-12-16 09:16
+
+**Claude:** Anthropic was in the issue all week and you never saw it. The video arrived on Sunday but was posted on Thursday, so it filed itself behind fifty newer pieces and the Featured pages ran out first. New rule: favourites sit in the front row, and everything is filed by the day it came in.
+
+- **Bug fix.** Marcos, 16 Dec: "Why I don't see anything from Anthropic?", then "YouTube channel mostly but yea news too", then "I don't see much from the verge"
+  - Cause: Featured (`buildIssue`, `lib/updatr/issue.ts`) shows 16 pieces (24 in the full edition) of the week's 52, the newest first by the day each was posted. Anthropic's channel posted three videos on 11 Dec and nothing since. All three were taken, one a day (12, 13 and 14 Dec), but dated 11 Dec they sorted below the cut, so none of them ever showed. The Verge had five pieces in Nº51 and showed one: each magazine gets one place a round, and the 16 places run out in the first round. Anthropic's site was off, with no feed.
+  - Don't: never take "it's in the issue" for "he sees it". Check the page's own list. Never place a piece by the day it was posted when it came in later.
+- Favourites (`first` in `data/updatr/s2.json`, `scripts/updatr/s2/magz.mjs`): a magazine with `first: N` gives its N newest a day, and a channel with `first: N` its N most watched long videos a run. They take places of their own, beside the day's ten and the five videos, and carry the tag `favourite`. Anthropic's channel: all its videos (up to 5 a run). Anthropic's site: 3 a day. The Verge's site: 2 a day. The Verge's channel: 1 a run.
+- Featured opens on the favourites, each one's three newest, then the rest in turn as before. Every piece is placed by the day it came in, then by its own date.
+- Anthropic's news is read from its page (`anthropic.com/news`, which has no feed): `list` takes a pattern, since its build renames its classes, and `link: "headline"` takes the story's link over the category's. 26 posts read today, the newest from 15 Dec.
+- Nº51's Verge and Anthropic pieces are tagged: Featured now opens on The Verge's two and Anthropic's "What could AI help us discover?".
 
 ## 5.0.5 · 2026-12-16 07:40
 

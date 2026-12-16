@@ -39,6 +39,21 @@ The bugs Marcos reported come first in the version that fixed them: his words, t
 
 Open: none.
 
+## 0.8.9 · 2026-12-16 09:18
+
+**Claude:** The Verge's games feed is back in the sources; its 7 Dec 403 was the sandbox's, not the runner's.
+
+- `data/updatr/s2.json`: `verge` (games) loses its `off` (Updatr 5.0.8: Marcos, 16 Dec: "I don't see much from the verge").
+- Shipped with Updatr 5.0.8, in one push.
+
+## 0.8.8 · 2026-12-16 09:16
+
+**Claude:** Favourites get a front-row seat: places of their own in the magazines lane, and the top of Featured.
+
+- `magz.first`: a title's N newest a day, a channel's N most watched long videos a run, beside `perDay` and `videosPerDay`, tagged `favourite` (Updatr 5.0.7: Marcos, 16 Dec: "Why I don't see anything from Anthropic?", "I don't see much from the verge"). Anthropic's channel 5, its site 3; The Verge's site 2, its channel 1.
+- Anthropic's site on, read from its news page: `list` takes a class pattern, `link: "headline"` the link around the headline (`parseList`).
+- Shipped with Updatr 5.0.7, in one push.
+
 ## 0.8.7 · 2026-12-16 07:40
 
 **Claude:** The audit learns the difference between "here's the state of things" and "here's news", and loses its Monday slot.

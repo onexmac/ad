@@ -122,6 +122,8 @@ const MAX_SHOOTS = 9;
  * edition. 6 could be of this type").
  */
 const MAX_FEATURED = 16;
+/** Featured's favourites (magz.mjs `first`): each one's newest this many lead it. */
+const FAVOURITE_ROUNDS = 3;
 
 /** The picture a story is shown by on the Trailers page: its video's still, else its own. */
 export const stillOf = (i: Item) => i.video?.thumb ?? i.image;
@@ -267,24 +269,41 @@ export function buildIssue(
       free(leading)[0],
   );
 
-  // Featured: the magazines' pieces, newest first, one magazine after another
-  // so no two in a row are the same one's when it can be helped, each with a
-  // picture the issue hasn't shown. A channel's Shorts go to the Shorts pages.
+  // Featured: the magazines' pieces, the newest to arrive first (the day the
+  // issue took it, then its own date: a video posted Thursday and taken
+  // Sunday is Sunday's), one magazine after another so no two in a row are
+  // the same one's when it can be helped, each with a picture the issue
+  // hasn't shown. The favourites lead (tag `favourite`, magz.mjs; Marcos, 16
+  // Dec: "Why I don't see anything from Anthropic?", then "I don't see much
+  // from the verge"): their FAVOURITE_ROUNDS newest each, before the rest's
+  // turn. A channel's Shorts go to the Shorts pages.
   const tall = (i: Item) => i.video?.kind === "short";
+  const byArrival = (a: Item, b: Item) => (b.added ?? b.date ?? "").localeCompare(a.added ?? a.date ?? "") || byNewest(a, b);
+  const fav = (i: Item) => !!i.tags?.includes("favourite");
   const shelf = new Map<string, Item[]>();
-  for (const i of [...(parts.magz ?? [])].filter((i) => !tall(i)).sort(byNewest)) {
+  for (const i of [...(parts.magz ?? [])].filter((i) => !tall(i)).sort(byArrival)) {
     const by = i.source ?? "";
     if (!shelf.has(by)) shelf.set(by, []);
     shelf.get(by)!.push(i);
   }
   const featured: Item[] = [];
+  const place = (i: Item) => {
+    const still = stillOf(i);
+    if (i.mock || !still || shown.has(still)) return;
+    featured.push(i);
+    shown.add(still);
+  };
+  const favourites = [...shelf.values()].flatMap((l) => l.filter(fav).slice(0, FAVOURITE_ROUNDS));
+  for (const i of favourites.sort(byArrival)) {
+    if (featured.length >= maxFeatured) break;
+    place(i);
+  }
+  const led = new Set(favourites);
+  for (const [by, l] of shelf) shelf.set(by, l.filter((i) => !led.has(i)));
   for (let round = 0; featured.length < maxFeatured && [...shelf.values()].some((l) => l.length > round); round++) {
-    for (const i of [...shelf.values()].map((l) => l[round]).filter(Boolean).sort(byNewest)) {
+    for (const i of [...shelf.values()].map((l) => l[round]).filter(Boolean).sort(byArrival)) {
       if (featured.length >= maxFeatured) break;
-      const still = stillOf(i);
-      if (i.mock || !still || shown.has(still)) continue;
-      featured.push(i);
-      shown.add(still);
+      place(i);
     }
   }
 
