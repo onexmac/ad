@@ -34,8 +34,25 @@ The bugs Marcos reported come first in the version that fixed them: his words, t
 - **0.7.8** No lane's gate alone decides what reaches the edition: news three outlets tell is a headline, whatever outlet told it.
 - **0.7.9** A size in a picture's name (`-1024x576`) is the same picture, wherever the site keeps it: fold the sizes before counting a gallery.
 - **0.8.4** Every lane checks what last week told too, by subject, not by id: a trailer of a told story, last week's film trailer, and a YouTube still at another size are repeats.
+- **0.8.6** One memory and one check for every lane; seen is everything ever shown, not what an issue holds at its last run.
+- **0.8.7** The audit's findings are posts only when they are news since last week's issue.
 
 Open: none.
+
+## 0.8.7 · 2026-12-16 07:40
+
+**Claude:** The audit learns the difference between "here's the state of things" and "here's news", and loses its Monday slot.
+
+- `updatr.yml`: no audit on Mondays; by hand only. `edition.mjs`: `newSince(day, since)`: an audit story is a post only when dated after last week's issue last ran (`previous.updatedAt`); the rest go to `s2Brief` as `told` (`s2/index.mjs`) so the news lane counts them as told too (Updatr 5.0.5: Marcos, 16 Dec: "I'm tired of seeing the same articles of the finals").
+- Shipped with Updatr 5.0.5, in one push.
+
+## 0.8.6 · 2026-12-16 07:38
+
+**Claude:** One memory for the whole machine. Every lane's posts now pass one gate on their way out.
+
+- `ledger.mjs` (new, mirrored in `_s2/around/`): the ledger of every post shown in 60 days and `gate`, the check every run's new posts pass together in `edition.mjs`; the trailers' and Shorts' lanes (`channels.mjs`, `aired`) skip the ledger's videos. Replaying the history: 194 repeats let in over 33 editions, 30 on 14 Dec (Updatr 5.0.4: Marcos, 16 Dec: "why I have seen this records guy like in five editions!?").
+- The copy in `_s2/` is refreshed, and the drawing's title block reads UPDATR 5.0.5.
+- Shipped with Updatr 5.0.4, in one push.
 
 ## 0.8.5 · 2026-12-15 14:12
 

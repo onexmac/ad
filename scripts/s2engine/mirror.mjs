@@ -49,10 +49,11 @@ const FILES = [
   ["clock", "updatr-nodes.yml", ".github/workflows/updatr-nodes.yml", "The nodes audit's workflow: the 1st of each month", "F NODES"],
 
   ["around", "edition.mjs", "scripts/updatr/edition.mjs", "Takes s2's brief and makes the week's issue", "G EDITION"],
-  ["around", "generate.mjs", "scripts/updatr/generate.mjs", "The Monday audit, on top of s2", "F MON"],
+  ["around", "generate.mjs", "scripts/updatr/generate.mjs", "The audit, by hand only since 16 Dec", "F MON"],
   ["around", "schema.mjs", "scripts/updatr/schema.mjs", "The shape of a brief and an entry", "G"],
   ["around", "reader.mjs", "scripts/updatr/reader.mjs", "The reader's mix and taste, read by the run", "I TASTE"],
   ["around", "channels.mjs", "scripts/updatr/channels.mjs", "Game trailers from YouTube channels", "G"],
+  ["around", "ledger.mjs", "scripts/updatr/ledger.mjs", "Everything shown, and the one check new posts pass: no repeat, whatever lane brings it", "not drawn yet"],
   ["around", "video.mjs", "scripts/updatr/video.mjs", "Checks a video plays", "G"],
   ["around", "tells.mjs", "lib/updatr/tells.mjs", "One thing, once: a video a story tells is the story's; two uploads of one video are one", "G"],
   ["around", "layout.mjs", "lib/updatr/layout.mjs", "The layout: which page each story gets and the order they run in, most deliberate, some chance", "not drawn yet"],
