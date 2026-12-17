@@ -68,9 +68,10 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
    still moves them, unseen, and the scene follows. */
 .gl{position:absolute;left:-12%;top:-42%;width:124%;height:150%;pointer-events:none;display:block}
 .gl-under{z-index:0}
-/* the far rail stained red above the square where the pawn is crowned, on the first puzzles (game.js CROWN_HINT, crownCol): a
-   strip inlaid in the rail over that column, inset from the rail's top (0.3% to 6.1% of the tray's height in the render), its grain through the stain */
-.crown-edge{position:absolute;z-index:1;left:calc(var(--fl) + var(--fw)*(var(--cc,0) + .06)/4);width:calc(var(--fw)*.88/4);top:1.5%;height:3.7%;border-radius:2px;pointer-events:none;
+/* the far rail marked red above the square where the pawn is crowned, on the first puzzles (game.js CROWN_HINT, crownCol): a
+   ribbon laid over the rail, from its outer edge across its top and down its inner face to the square (Marcos, 17 Dec:
+   "like a ribbon from the side to the top"); the render's own light and shade on the rail fold it, its grain through */
+.crown-edge{position:absolute;z-index:1;left:calc(var(--fl) + var(--fw)*(var(--cc,0) + .06)/4);width:calc(var(--fw)*.88/4);top:.2%;height:calc(var(--ft) - .2%);border-radius:0;pointer-events:none;
  background:var(--crown-stain);mix-blend-mode:var(--crown-blend);opacity:0;transition:opacity .5s ease}
 .crown-hint .crown-edge{opacity:1}
 /* once the tray's renders are in, the lower canvas draws the tray itself, relit by the tilt, and takes its drop */
@@ -191,7 +192,7 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .mini{aspect-ratio:var(--tray-ar,.975);border-radius:4.2%/4.1%;padding:8.33% 8.14% 11.72%;
  background:linear-gradient(0deg,var(--edge-b) 0 6.9%,transparent 6.9%),linear-gradient(151deg,var(--rail-hi),var(--rail) 50%,var(--rail-lo));
  box-shadow:0 8px 16px color-mix(in srgb,var(--drop) 55%,transparent)}
-.mini.crown{background:linear-gradient(0deg,var(--edge-b) 0 6.9%,transparent 6.9%),linear-gradient(#b4472b,#b4472b) calc(11.52% + 25.66%*var(--cc)) 1.6% / 18.42% 3.7% no-repeat,linear-gradient(151deg,var(--rail-hi),var(--rail) 50%,var(--rail-lo))}
+.mini.crown{background:linear-gradient(0deg,var(--edge-b) 0 6.9%,transparent 6.9%),linear-gradient(#b4472b,#b4472b) calc(11.52% + 25.66%*var(--cc)) 0 / 18.42% 8.13% no-repeat,linear-gradient(151deg,var(--rail-hi),var(--rail) 50%,var(--rail-lo))}
 .mini-grid{display:grid;grid-template-columns:repeat(4,1fr);height:100%;border-radius:1px;overflow:hidden} /* harmonics: the rail (~8 px) is past twice the tray's corner (~4 px), so its own */
 .mini-grid i{display:grid;place-items:center;background:var(--sq-a1)}
 .mini-grid i:nth-child(8n+2),.mini-grid i:nth-child(8n+4),.mini-grid i:nth-child(8n+5),.mini-grid i:nth-child(8n+7){background:var(--sq-b2)}
