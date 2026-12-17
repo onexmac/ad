@@ -37,6 +37,12 @@
  * words` in its headline or first lines; a books site's are all about books)
  * is taken before the turn, a magazine writing about books before a books
  * site, at most `books.perDay` a day, and first in its own magazine's shelf.
+ * Favourites go first (Marcos, 16 Dec: "Why I don't see anything from
+ * Anthropic?", then "I don't see much from the verge"): a magazine marked
+ * `first: N` gives its N newest a day before the books and the turn, and a
+ * channel marked `first: N` its N most watched long videos of the window a
+ * run, all of them in places of their own, beside perDay and videosPerDay.
+ * Their pieces carry the tag `favourite`, and they lead Featured (issue.ts).
  * A magazine that turns automated readers away (403), or a channel whose
  * videos won't play embedded (F1's), is `off`, with why, and never read
  * another way.
@@ -96,7 +102,8 @@ const MONTHS = "JanFebMarAprMayJunJulAugSepOctNovDec";
 /**
  * A site with no feed whose own page lists its pieces, each with its date
  * (Pentagram's news, Marcos, 9 Dec: "Add pentagram site"), read as a feed:
- * `list` is the class every entry on that page carries. Only the site's own
+ * `list` is the class every entry on that page carries (a pattern, for a
+ * site whose build renames its classes' prefix: Anthropic's). Only the site's own
  * pages; a piece's picture and words come from its page (`picture`). A day
  * without an hour is taken at noon, Costa Rica.
  */
@@ -107,13 +114,17 @@ export function parseList(html, m) {
   const have = new Set();
   marks.forEach((at, i) => {
     const b = html.slice(at, marks[i + 1] ?? at + 20000);
+    const head = b.match(/<h[1-4]\b[^>]*>([\s\S]*?)<\/h[1-4]>/i);
+    // The entry's first link; with `link: "headline"`, the one that holds the
+    // headline (Anthropic's tiles open on a category link and an icon's first).
+    const links = m.link === "headline" ? [...b.slice(0, head?.index ?? b.length).matchAll(/<a\b[^>]*\bhref="([^"]+)"/gi)] : [];
     let url;
     try {
-      url = new URL(decode(b.match(/href="([^"]+)"/i)?.[1] ?? ""), m.url);
+      url = new URL(decode(links.at(-1)?.[1] ?? b.match(/href="([^"]+)"/i)?.[1] ?? ""), m.url);
     } catch {
       return;
     }
-    const title = plain(b.match(/<h[1-4]\b[^>]*>([\s\S]*?)<\/h[1-4]>/i)?.[1] ?? "").replace(/\n/g, " ");
+    const title = plain(head?.[1] ?? "").replace(/\n/g, " ");
     const d = plain(b).match(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]* (\d{1,2}),? (\d{4})\b/);
     if (url.host !== host || !title || !d || have.has(url.href)) return;
     have.add(url.href);
@@ -551,7 +562,9 @@ export async function magzArticles({ rules, date, days, kept = [], seen = [], ma
   const isIdea = (e) => ideaBeats.has(e.tags?.[0]) && !e.video;
   // An explainer (below) is in a place of its own, outside the day's perDay.
   const explains = (e) => !!e.tags?.includes("explainer");
-  const today = kept.filter((e) => e.added === date && !isMagzShort(e) && !isIdea(e) && !explains(e)).length;
+  // A favourite's pieces are in places of their own, outside perDay and videosPerDay.
+  const favourite = (e) => !!e.tags?.includes("favourite");
+  const today = kept.filter((e) => e.added === date && !isMagzShort(e) && !isIdea(e) && !explains(e) && !favourite(e)).length;
   let room = Math.max(0, Math.min(M.perRun, (M.perDay ?? M.perRun) - today));
   const ideasToday = kept.filter((e) => e.added === date && isIdea(e)).length;
   const ideasRoom = Math.max(0, Math.min(I.perRun ?? I.perDay ?? 0, (I.perDay ?? 0) - ideasToday));
@@ -638,10 +651,11 @@ export async function magzArticles({ rules, date, days, kept = [], seen = [], ma
         const explainers = feed.filter((u) => isExplainer(u, c) && fresh(u, explainStart));
         health[c.id] = ups.length;
         const of = (u) => ({ ...u, home: c, lift: u.views / (u.short ? shorts : longs), explainer: isExplainer(u, c) });
+        const longs_ = ups.filter((u) => !u.short && !isExplainer(u, c)).sort(byViews);
         return {
           long: [
             ...explainers.sort(byViews).slice(0, E.perChannel ?? 0),
-            ...ups.filter((u) => !u.short && !isExplainer(u, c)).sort(byViews).slice(0, M.perChannel ?? 1),
+            ...longs_.slice(0, Math.max(M.perChannel ?? 1, c.first ?? 0)),
           ].map(of),
           short: ups.filter((u) => u.short).sort(byViews).slice(0, M.shortsPerChannel ?? 0).map(of),
         };
@@ -660,7 +674,7 @@ export async function magzArticles({ rules, date, days, kept = [], seen = [], ma
   const shown = new Map();
   for (const e of [...kept, ...seen]) if (isMagz(e) && !e.video) shown.set(e.source, (shown.get(e.source) ?? 0) + 1);
   const least = (a, b) => (shown.get(a.home.name) ?? 0) - (shown.get(b.home.name) ?? 0) || b.published.localeCompare(a.published);
-  const todayVideos = kept.filter((e) => e.added === date && e.video && !isMagzShort(e) && !explains(e)).length;
+  const todayVideos = kept.filter((e) => e.added === date && e.video && !isMagzShort(e) && !explains(e) && !favourite(e)).length;
   const videoRoom = Math.max(0, Math.min(room, (M.videosPerDay ?? room) - todayVideos));
   // The explainers first, in their own places: the best doing for their channel first.
   const explainerRoom = Math.max(0, (E.perDay ?? 0) - kept.filter((e) => e.added === date && explains(e)).length);
@@ -669,8 +683,18 @@ export async function magzArticles({ rules, date, days, kept = [], seen = [], ma
     const video = await check(`https://www.youtube.com/watch?v=${u.vid}`);
     if (video && video.kind !== "short") picks.push({ v: u, video });
   }
+  // The favourite channels' videos, in places of their own: their most watched first, `first` of each a run.
+  const firstOf = new Map();
+  for (const u of videos.flat().filter((u) => !u.explainer && u.home.first).sort(byViews)) {
+    if ((firstOf.get(u.home.id) ?? 0) >= u.home.first) continue;
+    const video = await check(`https://www.youtube.com/watch?v=${u.vid}`);
+    if (!video || video.kind === "short") continue;
+    picks.push({ v: u, video });
+    u.taken = true;
+    firstOf.set(u.home.id, (firstOf.get(u.home.id) ?? 0) + 1);
+  }
   room += picks.length;
-  const vids = videos.flat().filter((u) => !u.explainer).sort(byLift);
+  const vids = videos.flat().filter((u) => !u.explainer && !u.taken).sort(byLift);
   let next = 0;
   const takeVideos = async (upTo) => {
     for (; next < vids.length && picks.length < upTo; next++) {
@@ -688,11 +712,21 @@ export async function magzArticles({ rules, date, days, kept = [], seen = [], ma
   const regular = shelves.filter((s) => s.length && !ideaBeats.has(s[0].home.beat));
   const ideas = shelves.filter((s) => s.length && ideaBeats.has(s[0].home.beat));
   const taken = new Set();
-  const take = (a, games = false) => {
+  const take = (a, games = false, first = false) => {
     taken.add(a.url);
-    picks.push({ a, ...(games ? { games } : {}) });
+    picks.push({ a, ...(games ? { games } : {}), ...(first ? { first } : {}) });
   };
-  const ofTitle = (id) => picks.filter((p) => p.a?.home.id === id).length;
+  // A favourite's own places don't count against its perTitle.
+  const ofTitle = (id) => picks.filter((p) => p.a?.home.id === id && !p.first).length;
+  // The favourite magazines before the books, in places of their own: each its `first` newest a day.
+  for (const s of shelves.filter((s) => s.length && s[0].home.first)) {
+    const t = s[0].home;
+    const had = kept.filter((e) => e.added === date && e.source === t.name && !e.video && e.tags?.includes("favourite")).length;
+    for (const a of s.slice(0, Math.max(0, t.first - had))) {
+      take(a, false, true);
+      room++;
+    }
+  }
   // Books before the turn: a magazine writing about them first, then the books sites, the newest first.
   const bookRoom = Math.max(0, Math.min(room - picks.length, (B.perDay ?? 0) - booksToday));
   const books = regular
@@ -703,7 +737,7 @@ export async function magzArticles({ rules, date, days, kept = [], seen = [], ma
   let booksTaken = 0;
   for (const { a } of books) {
     if (picks.length >= room || booksTaken >= bookRoom) break;
-    if (ofTitle(a.home.id) >= per) continue;
+    if (taken.has(a.url) || ofTitle(a.home.id) >= per) continue;
     take(a);
     booksTaken++;
   }
@@ -726,7 +760,7 @@ export async function magzArticles({ rules, date, days, kept = [], seen = [], ma
   for (let round = 0; round < perIdea && ideasTaken < ideasRoom; round++) {
     const turn = ideas
       .map((s) => s[round])
-      .filter(Boolean)
+      .filter((a) => a && !taken.has(a.url))
       .sort((a, b) => bookish(b) - bookish(a) || least(a, b));
     for (const a of turn) {
       if (ideasTaken >= ideasRoom) break;
@@ -784,7 +818,7 @@ export async function magzArticles({ rules, date, days, kept = [], seen = [], ma
         body: body.length ? body : [a.title],
         date: crDay(Date.parse(a.published)),
         added: date,
-        tags: [a.home.beat, "magazine", ...(p.games || gamey(a) ? ["games"] : [])].filter(Boolean),
+        tags: [a.home.beat, "magazine", ...(p.games || gamey(a) ? ["games"] : []), ...(a.home.first ? ["favourite"] : [])].filter(Boolean),
         source: a.home.name,
         url: a.url,
         image: a.image,
@@ -827,7 +861,7 @@ export async function magzArticles({ rules, date, days, kept = [], seen = [], ma
       body: [...words, words.length ? `That is ${v.home.name}'s own description of the video.` : `From ${v.home.name}'s channel.`],
       date: crDay(v.at),
       added: date,
-      tags: [v.home.beat, "video", v.explainer ? "explainer" : null].filter(Boolean),
+      tags: [v.home.beat, "video", v.explainer ? "explainer" : null, v.home.first ? "favourite" : null].filter(Boolean),
       source: v.home.name,
       url: `https://www.youtube.com/watch?v=${v.vid}`,
       video,

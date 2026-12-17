@@ -89,9 +89,19 @@ const MAX_BRIEFS = 4;
  * (Marcos, 9 Dec: "Why shorts have limited? Same with wardrobe and watched posters (if it paginates then it paginates)"); it was three pages, the third when there was enough (8 Dec).
  */
 const WARDROBE = Infinity;
-const MAX_TRAILERS = 19;
-/** How many of those are the channels' (the week keeps as many: TRAILERS, scripts/updatr/channels.mjs): three playlists of five. */
-const MAX_REELS = 15;
+/**
+ * The sections run to what the day brought (Marcos, 16 Dec: "Feel free to
+ * make some sections bigger if they have more content. (Manage it cuz we have
+ * some slow days too)"): Trailers, Featured and Photoshoots have no most of
+ * their own any more, so a full day runs on to more pages and a slow one
+ * keeps to fewer, never padded. What a day can bring is the run's to manage
+ * (data/updatr/s2.json: perDay, videosPerDay and the rest; channels.mjs,
+ * TRAILERS). They were 19 trailers, 15 of them the channels', 16 pieces and
+ * 9 shoots, and a busy day lost up to 4 pieces and 9 trailers to them.
+ */
+const MAX_TRAILERS = Infinity;
+/** How many of those are the channels' (the week keeps them: TRAILERS, scripts/updatr/channels.mjs), in playlists of five. */
+const MAX_REELS = Infinity;
 /** The Shorts' most: none, as many pages of four as the week brings (SHORTS, scripts/updatr/channels.mjs; Marcos, 9 Dec: "Why shorts have limited? Same with wardrobe and watched posters (if it paginates then it paginates)"). */
 const MAX_SHORTS = Infinity;
 /** The other half's stories' videos only fill the pages up to here: they are stories elsewhere. */
@@ -114,14 +124,17 @@ const MAX_SCREEN = Infinity;
 export const isMagz = (i: Item) => i.franchise === "magz";
 /** One of the magazines' photoshoots (scripts/updatr/s2/shoots.mjs). */
 export const isShoot = (i: Item) => i.franchise === "shoots";
-/** The Photoshoots' most: a day's nine (perDay in data/updatr/s2.json; Marcos, 10 Dec: "4 more of photo shoots"), three sheets of three. */
-const MAX_SHOOTS = 9;
+/** The Photoshoots' most: none (above); a day brings nine (perDay in data/updatr/s2.json; Marcos, 10 Dec: "4 more of photo shoots"). */
+const MAX_SHOOTS = Infinity;
 /**
- * Featured's most: a day's ten and thinking's six (magz perDay and ideas.perDay
- * in data/updatr/s2.json; Marcos, 10 Dec: "let's add 10 more stories per
- * edition. 6 could be of this type").
+ * Featured's most: none (above). A day brings ten, thinking's six (magz perDay
+ * and ideas.perDay in data/updatr/s2.json; Marcos, 10 Dec: "let's add 10 more
+ * stories per edition. 6 could be of this type"), the games' three, the
+ * explainers' four and the favourites'.
  */
-const MAX_FEATURED = 16;
+const MAX_FEATURED = Infinity;
+/** Featured's favourites (magz.mjs `first`): each one's newest this many lead it. */
+const FAVOURITE_ROUNDS = 3;
 
 /** The picture a story is shown by on the Trailers page: its video's still, else its own. */
 export const stillOf = (i: Item) => i.video?.thumb ?? i.image;
@@ -267,24 +280,41 @@ export function buildIssue(
       free(leading)[0],
   );
 
-  // Featured: the magazines' pieces, newest first, one magazine after another
-  // so no two in a row are the same one's when it can be helped, each with a
-  // picture the issue hasn't shown. A channel's Shorts go to the Shorts pages.
+  // Featured: the magazines' pieces, the newest to arrive first (the day the
+  // issue took it, then its own date: a video posted Thursday and taken
+  // Sunday is Sunday's), one magazine after another so no two in a row are
+  // the same one's when it can be helped, each with a picture the issue
+  // hasn't shown. The favourites lead (tag `favourite`, magz.mjs; Marcos, 16
+  // Dec: "Why I don't see anything from Anthropic?", then "I don't see much
+  // from the verge"): their FAVOURITE_ROUNDS newest each, before the rest's
+  // turn. A channel's Shorts go to the Shorts pages.
   const tall = (i: Item) => i.video?.kind === "short";
+  const byArrival = (a: Item, b: Item) => (b.added ?? b.date ?? "").localeCompare(a.added ?? a.date ?? "") || byNewest(a, b);
+  const fav = (i: Item) => !!i.tags?.includes("favourite");
   const shelf = new Map<string, Item[]>();
-  for (const i of [...(parts.magz ?? [])].filter((i) => !tall(i)).sort(byNewest)) {
+  for (const i of [...(parts.magz ?? [])].filter((i) => !tall(i)).sort(byArrival)) {
     const by = i.source ?? "";
     if (!shelf.has(by)) shelf.set(by, []);
     shelf.get(by)!.push(i);
   }
   const featured: Item[] = [];
+  const place = (i: Item) => {
+    const still = stillOf(i);
+    if (i.mock || !still || shown.has(still)) return;
+    featured.push(i);
+    shown.add(still);
+  };
+  const favourites = [...shelf.values()].flatMap((l) => l.filter(fav).slice(0, FAVOURITE_ROUNDS));
+  for (const i of favourites.sort(byArrival)) {
+    if (featured.length >= maxFeatured) break;
+    place(i);
+  }
+  const led = new Set(favourites);
+  for (const [by, l] of shelf) shelf.set(by, l.filter((i) => !led.has(i)));
   for (let round = 0; featured.length < maxFeatured && [...shelf.values()].some((l) => l.length > round); round++) {
-    for (const i of [...shelf.values()].map((l) => l[round]).filter(Boolean).sort(byNewest)) {
+    for (const i of [...shelf.values()].map((l) => l[round]).filter(Boolean).sort(byArrival)) {
       if (featured.length >= maxFeatured) break;
-      const still = stillOf(i);
-      if (i.mock || !still || shown.has(still)) continue;
-      featured.push(i);
-      shown.add(still);
+      place(i);
     }
   }
 

@@ -740,13 +740,14 @@ function HyPoster({ ctx, n, franchise, wide = false }: { ctx: Ctx; n: NextUp; fr
 }
 
 /**
- * As many cards as a page holds: four, two by two, so a card keeps its size
- * and the rest run on to a page of their own instead of shrinking (Marcos,
- * 10 Dec: "I'm pretty sure the watched posters would have to be at least two
- * pages at some point"). Five are three and two. The quiet cut (eva01) keeps
- * them so (Marcos, 11 Dec: "Leave watched posters as it was").
+ * As many cards as a page holds: six, two by three (Marcos, 16 Dec: "Can we
+ * show 6 per page?"; it was four, two by two), and the rest run on to a page
+ * of their own instead of shrinking (Marcos, 10 Dec: "I'm pretty sure the
+ * watched posters would have to be at least two pages at some point"). Seven
+ * are four and three. The quiet cut (eva01) keeps them so (Marcos, 11 Dec:
+ * "Leave watched posters as it was").
  */
-const CARDS = 4;
+const CARDS = 6;
 /** The cards in pages: no page over CARDS, shared evenly, so a last page is never left with one. */
 const decksOf = (posters: NextUp[]) => (posters.length ? chunk(posters, Math.ceil(posters.length / Math.ceil(posters.length / CARDS))) : []);
 
@@ -761,8 +762,8 @@ const decksOf = (posters: NextUp[]) => (posters.length ? chunk(posters, Math.cei
  * scroll snap the next ones from below").
  */
 function NextCards({ ctx, cards }: { ctx: Ctx; cards: NextUp[] }) {
-  // A card that runs the page's width: every card of one or two, the first of three.
-  const wide = (i: number) => cards.length < 3 || (cards.length === 3 && i === 0);
+  // A card that runs the page's width: every card of one or two, the first of three or five.
+  const wide = (i: number) => cards.length < 3 || ((cards.length === 3 || cards.length === 5) && i === 0);
   return (
     <div className="hy-cards" data-cards={cards.length}>
       {cards.map((n, i) => (
@@ -1676,13 +1677,13 @@ export function hyperionPages(ctx: Ctx): Spec[] {
   const games = ctx.posters.length;
   // With the entries the reader follows among them (lib/updatr/watchCards.ts), the cards count dates, not games.
   const mixed = ctx.posters.some((n) => n.item);
-  const counted = mixed ? `${pad(games)} ${games === 1 ? "date" : "dates"}` : `${pad(games)} ${games === 1 ? "game" : "games"}`;
+  const counted = mixed ? `${pad(games)} ${games === 1 ? "watch" : "watches"}` : `${pad(games)} ${games === 1 ? "game" : "games"}`;
   decks.forEach((cards, pi) => {
     front.push({
       id: pi === 0 ? "next" : `next-${pi + 1}`,
       name: "Next up",
       tab: "issue",
-      entry: pi === 0 ? { label: "Next up", title: `${spell(games)} ${mixed ? "dates" : "seasons"} ahead` } : undefined,
+      entry: pi === 0 ? { label: "Next up", title: `${spell(games)} ${mixed ? "watches" : "seasons"} ahead` } : undefined,
       render: (folio) => (
         <div className="hy-page">
           <div className="hy-head">
@@ -1803,7 +1804,7 @@ export function hyperionPages(ctx: Ctx): Spec[] {
   }));
 
   // Trailers: what is only a video (the channels' trailers), as playlists of
-  // up to five, shared evenly, three at most. A story's own video plays from
+  // up to five, shared evenly, as many as the week keeps. A story's own video plays from
   // the story.
   const reels = issue.reels;
   const lists = reels.length ? chunk(reels, Math.ceil(reels.length / Math.ceil(reels.length / 5))) : [];

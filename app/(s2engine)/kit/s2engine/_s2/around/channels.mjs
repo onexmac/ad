@@ -57,7 +57,7 @@ export const GAME_CHANNELS = FRANCHISES.filter((f) => f.youtube).map((f) => ({ i
 /** Every channel read: the outlets the reader named, then the games' own. */
 export const ALL_CHANNELS = [...CHANNELS, ...GAME_CHANNELS];
 
-/** How many trailers a week keeps: what the Trailers pages show, three of five (MAX_REELS, lib/updatr/issue.ts). They are counted apart from the research's stories. */
+/** How many trailers a week keeps: what the Trailers pages show, in playlists of five (MAX_REELS, lib/updatr/issue.ts, has no most of its own). They are counted apart from the research's stories. */
 export const TRAILERS = 15;
 /**
  * How many Shorts a week keeps, and how many reveals besides (the
