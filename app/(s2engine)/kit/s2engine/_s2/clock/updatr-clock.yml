@@ -1,0 +1,97 @@
+name: Updatr · clock
+
+# Updatr's clock inside GitHub (Marcos, 17 Dec: "Why? I'm tired of this. Every
+#   single day", then "Do the GitHub clock"). GitHub's schedules start the
+#   edition hours late, some days not at all (17 Dec: the 6 am edition had not
+#   started at 9:46 am), and the portal's cron, which is on time, can start
+#   nothing without a GitHub key in the Vercel project (UPDATR_GITHUB_TOKEN,
+#   only Marcos can make one). A run started by another run is started at
+#   once, and every run holds a key for that (GITHUB_TOKEN, actions: write).
+#   So this run waits for the next time on the list below, starts what is due
+#   then, and starts the next clock run, which waits for the time after.
+# The list, Costa Rica (UTC-6), as the two workflows' own schedules say it:
+#   05:00, 12:00, 18:00  the edition (updatr.yml: morning, refresh, full),
+#                        made an hour ahead and held until 6 am, 1 pm, 7 pm;
+#                        started with due, so a run that finds it made stops.
+#   every 4 h at :41     the collector (updatr-s2.yml).
+# A job may run six hours at most, so a longer wait is two runs, the first
+#   starting the second without starting anything else.
+# One clock at a time: a clock started while one waits is held pending, and
+#   the waiting one's own next run takes its place when it ends. GitHub's
+#   schedule below (late or not) only starts a clock when the chain broke; a
+#   clock started by hand does the same.
+# GitHub only runs schedules from the default branch's copy of this file.
+on:
+  schedule:
+    - cron: "23 */4 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: updatr-clock
+  cancel-in-progress: false
+
+permissions:
+  actions: write
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    steps:
+      # The next time on the list, at least a minute ahead, so the run a clock
+      # starts as it fires never fires the same time again.
+      - name: Wait for the next time
+        id: wait
+        run: |
+          now=$(date -u +%s)
+          next=""
+          what=""
+          for d in 0 1; do
+            day=$(date -u -d "@$((now + d * 86400))" +%F)
+            for slot in 00:00/full 11:00/morning 18:00/refresh 01:41/collect 05:41/collect 09:41/collect 13:41/collect 17:41/collect 21:41/collect; do
+              t=$(date -u -d "$day ${slot%/*}" +%s)
+              if [ "$t" -gt $((now + 60)) ] && { [ -z "$next" ] || [ "$t" -lt "$next" ]; }; then
+                next=$t
+                what=${slot#*/}
+              fi
+            done
+          done
+          wait=$((next - now))
+          most=20700
+          at=$(TZ=America/Costa_Rica date -d "@$next" +%H:%M)
+          if [ "$wait" -gt "$most" ]; then
+            # Ten minutes at least are left to the next clock, so it never starts too close to the time to see it.
+            part=$(( wait - 600 < most ? wait - 600 : most ))
+            echo "next: $what at $at in Costa Rica, $((wait / 60)) min away; waiting $((part / 60)) min, then the next clock waits the rest"
+            echo "fire=" >> "$GITHUB_OUTPUT"
+            sleep "$part"
+          else
+            echo "next: $what at $at in Costa Rica; waiting $((wait / 60)) min"
+            echo "fire=$what" >> "$GITHUB_OUTPUT"
+            sleep "$wait"
+          fi
+
+      - name: Start the edition
+        if: steps.wait.outputs.fire == 'morning' || steps.wait.outputs.fire == 'refresh' || steps.wait.outputs.fire == 'full'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EDITION: ${{ steps.wait.outputs.fire }}
+        run: gh workflow run updatr.yml --repo "$GITHUB_REPOSITORY" --ref main -f edition="$EDITION" -f due=true
+
+      - name: Start the collector
+        if: steps.wait.outputs.fire == 'collect'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run updatr-s2.yml --repo "$GITHUB_REPOSITORY" --ref main
+
+      # The next clock, whatever happened above, unless this one was stopped.
+      - name: Start the next clock
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in 1 2 3; do
+            gh workflow run updatr-clock.yml --repo "$GITHUB_REPOSITORY" --ref main && exit 0
+            sleep $((i * 20))
+          done
+          exit 1

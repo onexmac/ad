@@ -46,6 +46,7 @@ const FILES = [
   ["clock", "vercel.json", "vercel.json", "The cron table: the three editions and the collector", "E CLOCK, B"],
   ["clock", "updatr-s2.yml", ".github/workflows/updatr-s2.yml", "The collector's workflow (GitHub's schedule as backup)", "B COLLECT"],
   ["clock", "updatr.yml", ".github/workflows/updatr.yml", "The edition's workflow: morning, refresh, full; due", "E, G EDITION"],
+  ["clock", "updatr-clock.yml", ".github/workflows/updatr-clock.yml", "The clock inside GitHub: waits, starts the edition and the collector on their hour, starts the next clock", "E CLOCK"],
   ["clock", "updatr-nodes.yml", ".github/workflows/updatr-nodes.yml", "The nodes audit's workflow: the 1st of each month", "F NODES"],
 
   ["around", "edition.mjs", "scripts/updatr/edition.mjs", "Takes s2's brief and makes the week's issue", "G EDITION"],

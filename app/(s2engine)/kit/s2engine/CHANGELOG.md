@@ -39,6 +39,13 @@ The bugs Marcos reported come first in the version that fixed them: his words, t
 
 Open: none.
 
+## 0.9.0 · 2026-12-17 10:16
+
+**Claude:** The engine gets a clock it can wind itself. `updatr-clock.yml` waits inside GitHub and starts the edition and the collector on their hour.
+
+- `.github/workflows/updatr-clock.yml`, in the mirror under `clock/`: the edition at 5 am, 12 pm and 6 pm (with `due`), the collector at :41 every four hours, each clock starting the next with the run's own key (Updatr 5.1.2: Marcos, 17 Dec: "Why? I'm tired of this. Every single day"). `updatr.yml` and `updatr-s2.yml` name it as who starts them; GitHub's schedules and the portal's cron stay as backups.
+- Shipped with Updatr 5.1.2, in one push. ([#533](https://github.com/onexmac/nerv/pull/533))
+
 ## 0.8.9 · 2026-12-16 22:14
 
 **Claude:** The Verge's games feed is back in the sources; its 7 Dec 403 was the sandbox's, not the runner's.

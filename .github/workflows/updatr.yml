@@ -18,8 +18,11 @@ name: Updatr · edition
 #   story that moved on is replaced under the same id, so a followed one is
 #   found again. The stories are the s2 engine's (scripts/updatr/s2/): read
 #   from news feeds by its collector (updatr-s2.yml) and chosen by rule.
-# Who starts it: the portal's cron (vercel.json → app/(updatr)/kit/updatr/
-#   cron/[run]), on the minute, with due set. GitHub's own schedule below (at
+# Who starts it: Updatr's clock (updatr-clock.yml, 17 Dec), on the hour, with
+#   due set: a run that waits inside GitHub and starts this one, since GitHub
+#   starts a run another run asks for at once. The portal's cron (vercel.json →
+#   app/(updatr)/kit/updatr/cron/[run]) would too, once the Vercel project has
+#   UPDATR_GITHUB_TOKEN. GitHub's own schedule below (at
 #   :07, off the top of the hour, where its scheduler is busiest) is only the
 #   backup: on this repository it ran the edition hours late, some
 #   days not at all (8 Dec), and 13 to 14 hours late (10 Dec). A due run
