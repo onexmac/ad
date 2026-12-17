@@ -125,7 +125,7 @@ Asked by Marcos, 17 Dec: "Can we try on what's new to make a pixel monochrome ve
 
 - **Now.** What's New opens with EASY MODE (MODO FÁCIL), V4.7.0: "Meet Cubo. Under Rush, a mode with no clock: all 30 stages, as slow as you like, and your time on its own top ten. Give up and he cries." Cubo stands beside it in the card's two colours: his white blocks paper with ink rings, his three blues as dithers of the two (a dot in four, a checker, three in four), his face in ink. No dark line round him there, so the gaps between his blocks stay paper. He idles and clacks in the card.
 - **Don't** give him his game outline on paper: with it the gaps went ink and he read as a black block with holes.
-- **Tested** on eva01: the card opened with the line and Cubo beside it, clacking. No errors. (PR_LINK)
+- **Tested** on eva01: the card opened with the line and Cubo beside it, clacking. No errors. ([#534](https://github.com/onexmac/nerv/pull/534))
 
 ## 4.7.1 · 2026-12-17 11:36
 
@@ -135,7 +135,7 @@ Asked by Marcos, 17 Dec: "he is that very kawaii face, he is two blocks at once,
 
 - **Now.** Cubo (`lib/axis-cube/cubo.js`), Easy Mode's character, in Rush's pixel art: nine blocks of a cube's face in a blue ring, his face (^▽^, • ‿ •, worried, 😭) two of them wide, the rest his body in three whites and three blues. A clack is a burst of three to five turns, a tenth of a second each: a row slides a slot sideways or a column a slot up or down, and the block pushed off one edge comes round onto the other, as on a Rubik's. His face turns with its row, and its two columns together; it never goes round an edge itself. With each turn he hops and leans the other way, and lands with a squash. At rest he only breathes. On the title he idles in Easy Mode's corner and clacks when picked; on the results he's glad if you made all 30, and if you gave up he cries two rivers of tears, clacks twice, and cries again, for as long as the card is up.
 - **Don't** move only his face: every line of him turns. And don't sway him at rest: the hop and lean belong to the clack.
-- **Tested** on eva07 (Cubo alone, each face and clack, frame by frame) and eva01: after 25 bursts in a row every slot still held one block and his face. No errors. (PR_LINK)
+- **Tested** on eva07 (Cubo alone, each face and clack, frame by frame) and eva01: after 25 bursts in a row every slot still held one block and his face. No errors. ([#534](https://github.com/onexmac/nerv/pull/534))
 
 ## 4.7.0 · 2026-12-17 11:36
 
@@ -146,7 +146,7 @@ Asked by Marcos, 17 Dec: "Below rush mode ... I want to create this character ..
 - **Before.** The worn cube's title was RUSH MODE alone, and every run was against the clock.
 - **Now.** On the RUSH MODE title, Cubo sits in the bottom-right corner with EASY MODE under him. A tap on him swaps the two: Rush goes small to the bottom-left, and EASY MODE takes the middle in blues (its words in ice, its call in light blue, Cubo on a dark blue starburst, START and BEST in blue). A tap on Rush's corner swaps back. An Easy run plays Rush's 30 stages with the clock counting up and nothing running out. Its first fifteen stages wear blues and blue-grey where Rush has yellow (ice, then periwinkle for Beat Beat, frost for the lightning), and from the fire on, Rush's own colours. The pause says GIVE UP, a soft red key, and it goes straight to the results: NICE TRY! with the stages made and the time, or ALL CLEAR! after all 30. Easy has its own top ten, EASY on the ICM, where more stages always beat fewer and, on the same stages, less time wins; its best run on this device shows as BEST on its title. A run left paused comes back as it was, Easy or not. The scores route keeps Easy's board as one number, the stages short of 100 and then the hundredths, so the least is best.
 - **Don't** let a run with more time and fewer stages rank above one with more stages. And don't put Cubo on the pause: GIVE UP is a key, and he cries on the results.
-- **Tested** on eva01: the title swap both ways, an Easy run through all 30 stages to ALL CLEAR!, pause and GIVE UP to NICE TRY!, the colours at stages 1, 12, 17, 22 and 27. The scores route's check takes 30 stages and a time, and refuses a 31st stage. No errors. (PR_LINK)
+- **Tested** on eva01: the title swap both ways, an Easy run through all 30 stages to ALL CLEAR!, pause and GIVE UP to NICE TRY!, the colours at stages 1, 12, 17, 22 and 27. The scores route's check takes 30 stages and a time, and refuses a 31st stage. No errors. ([#534](https://github.com/onexmac/nerv/pull/534))
 
 ## 4.6.2 · 2026-12-12 12:34
 
