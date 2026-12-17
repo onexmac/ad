@@ -112,10 +112,33 @@ The bugs Marcos reported come first in the version that fixed them: his words, t
 - **4.3.8** Whatever opens something for a show closes it on every way out, not only at the show's end: a run picked up again skipped the show, and its cube stayed open.
 - **4.3.9** A timed game's clock stops whenever the player can't play: a look at the top ten is not playing.
 - **4.4.0** Mix a stage with the moves its goal asks for and no others: an inner slice carried a 4×4 face's middle away, a puzzle the face stage never meant to set.
+- **4.7.3** Every kind of turn tells the game it turned: the Skewb's had its own way to finish and never said so, and a stage is tested by turning, not by the cheat.
 
 Open:
 
 - Lines over the room. Marcos, 24 Nov 00:24: "There's like a set of lines overlaying the room." Not found yet: it needs a screenshot.
+
+## 4.7.4 · 2026-12-17 13:35
+
+**Claude:** The bee is back on the job in Rush. It had been told to hide behind the stage box; now it sits right under it, ready for a long press.
+
+Asked by Marcos, 17 Dec: "Two things below the stage box the bee should be visible." Then: "Unison fix".
+
+- **Before.** While Rush or Easy Mode was on, the bee was hidden with the app's own corner HUD, so a player stuck in a run had no way to report it.
+- **Now.** In Rush and Easy Mode the bee shows under the stage box, its left on the box's, and works as it does everywhere: press and hold to report. Its dot follows it there.
+- **Tested** on eva01, Easy Mode at stage 6: the bee shows 10 px under the stage box, aligned to its left. No errors.
+
+## 4.7.3 · 2026-12-17 13:35
+
+**Claude:** Stage 6 was a locked door with no keyhole. The Skewb turned fine, it just never told Rush it had turned, so a solved face sat there being ignored. Its turns report in now.
+
+Reported by Marcos, 17 Dec: "There's a bug that just happen on easy mode, stage 6 was complete and the player didn't advance. Check the logs because he was unable to report since the bee wasn't visible". Then: "Unison fix".
+
+- **Cause.** Rush checks a stage's goal after each turn, through the scene's turn hook. The Skewb's turns finish in their own function (`finishSkewb`), and it never called that hook, so a Skewb stage (6 and 8 of every loop, in Rush and in Easy Mode) could never be made by hand: only the eva02 cheat made it. In Rush the clock ran out and it looked like a loss; in Easy, with no clock, the run just stopped.
+- **The logs.** Telemetry keeps no Rush stages and no visit without a bug report, and there was none (the bee was hidden), so this run couldn't be read back. The cause was found in the code.
+- **Now.** A Skewb turn tells Rush it turned, as the cube's and the Square-1's do, and a stage it makes clears and moves on.
+- **Don't** give a new kind of turn its own finish without the hooks every turn calls; and don't test a stage with the cheat alone: turn it.
+- **Tested** on eva01: Easy Mode to stage 6, the Skewb one turn from made, turned by hand: the stage cleared. No errors.
 
 ## 4.7.2 · 2026-12-17 11:36
 
