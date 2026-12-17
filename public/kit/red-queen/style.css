@@ -10,6 +10,7 @@
  --bg:#1d2731;--panel:#27333f;--ink:#e4e9ee;--mute:#8794a2;--line:#364452;--key:#33414f;--gold:#e2b04a;--on-gold:#1d2731;--crimson:#d9482b;--drop:#0a0f14;--well:#0c1116;--on-well:#9aa7b4;
  /* the tray in wood stained blue-black (Marcos, 16 Dec: "dark should have darker blueish wood") */
 --block:url(blocks/dark.webp);--block-shade:url(shadows/block-dark.webp);
+ --crown-stain:#a4493d;--crown-blend:color;   /* the red square's own red, read off the render, over the rail's light and dark */
  --rail-hi:#3c4a5c;--rail:#232c38;--rail-lo:#121820;--edge-b:#0b0f14;--sq-a1:#5d6876;--sq-b2:#252d38;--coord:#4b5969;--coord-dark:#414a57;--coord-goal:#8e3520;--coord-lip:#ffffff1f;--coord-wall:#0000003d;
  --ui:"Inter",system-ui,-apple-system,sans-serif;--serif:"Newsreader",Georgia,serif;
  --frame-r:28px;--gap:8px;
@@ -20,6 +21,7 @@
  --wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8'%3E%3Cpath d='M0 4 Q4 0 8 4 T16 4' fill='none' stroke='%23b9a17f' stroke-width='1.4'/%3E%3C/svg%3E");
  --bg:#dfd0b4;--panel:#f6eee0;--ink:#3b2a1d;--mute:#8d7760;--line:#d9c8aa;--key:#eadcc3;--gold:#c08a24;--on-gold:#fff8ea;--crimson:#c23d22;--drop:#5a3d20;--well:#d2bf9c;--on-well:#7d6650;
 --block:url(blocks/light.webp);--block-shade:url(shadows/block-light.webp);
+ --crown-stain:#f392b0;--crown-blend:multiply;   /* the rail × this is the red square's red */
  --rail-hi:#e0b47e;--rail:#b98450;--rail-lo:#7c4f2c;--edge-b:#5c341b;--sq-a1:#e4c08f;--sq-b2:#6e4426;--coord:#cfa576;--coord-dark:#8b6444;--coord-goal:#93301b;--coord-lip:#fff3dc66;--coord-wall:#4a2a1229;
  color-scheme:light}}
 *{box-sizing:border-box;min-width:0}
@@ -66,6 +68,11 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
    still moves them, unseen, and the scene follows. */
 .gl{position:absolute;left:-12%;top:-42%;width:124%;height:150%;pointer-events:none;display:block}
 .gl-under{z-index:0}
+/* the far rail stained red where the pawn is crowned, on the first puzzles (game.js CROWN_HINT): a strip inlaid in the rail between
+   the field's edges, inset from the rail's top (0.3% to 6.1% of the tray's height in the render), its grain through the stain */
+.crown-edge{position:absolute;z-index:1;left:var(--fl);width:var(--fw);top:1.5%;height:3.7%;border-radius:2px;pointer-events:none;
+ background:var(--crown-stain);mix-blend-mode:var(--crown-blend);opacity:0;transition:opacity .5s ease}
+.crown-hint .crown-edge{opacity:1}
 /* once the tray's renders are in, the lower canvas draws the tray itself, relit by the tilt, and takes its drop */
 .relit .tray{visibility:hidden}
 .relit .gl-under{filter:drop-shadow(0 14px 22px color-mix(in srgb,var(--drop) 45%,transparent));transition:filter .6s ease}
@@ -184,6 +191,7 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .mini{aspect-ratio:var(--tray-ar,.975);border-radius:4.2%/4.1%;padding:8.33% 8.14% 11.72%;
  background:linear-gradient(0deg,var(--edge-b) 0 6.9%,transparent 6.9%),linear-gradient(151deg,var(--rail-hi),var(--rail) 50%,var(--rail-lo));
  box-shadow:0 8px 16px color-mix(in srgb,var(--drop) 55%,transparent)}
+.mini.crown{background:linear-gradient(0deg,var(--edge-b) 0 6.9%,transparent 6.9%),linear-gradient(#b4472b,#b4472b) 50% 1.6% / 83.7% 3.7% no-repeat,linear-gradient(151deg,var(--rail-hi),var(--rail) 50%,var(--rail-lo))}
 .mini-grid{display:grid;grid-template-columns:repeat(4,1fr);height:100%;border-radius:1px;overflow:hidden} /* harmonics: the rail (~8 px) is past twice the tray's corner (~4 px), so its own */
 .mini-grid i{display:grid;place-items:center;background:var(--sq-a1)}
 .mini-grid i:nth-child(8n+2),.mini-grid i:nth-child(8n+4),.mini-grid i:nth-child(8n+5),.mini-grid i:nth-child(8n+7){background:var(--sq-b2)}
