@@ -256,10 +256,12 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
    quarters down; both spring in after 140 ms (a quick load shows nothing), spring out, then the black fades.
    harmonics: the pill's 6 less its 1.5 border and 2 padding asks 2.5 of the fill */
 .ld{position:fixed;inset:0;z-index:2147483000;background:#000;transition:opacity .42s cubic-bezier(.4,0,.6,1)}
-.ld-stage{position:absolute;inset:0;animation:ld-fade .26s cubic-bezier(.2,.8,.3,1) .14s both,ld-grow .64s cubic-bezier(.34,1.4,.64,1) .14s both}
+/* the mark and the pill as one group, centred on the screen (Marcos, 17 Dec: "Can you center the assets of the loading
+   screen"), the group a touch above the middle, where the eye puts the centre (core) */
+.ld-stage{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:min(5vh,36px);padding-bottom:2vh;box-sizing:border-box;animation:ld-fade .26s cubic-bezier(.2,.8,.3,1) .14s both,ld-grow .64s cubic-bezier(.34,1.4,.64,1) .14s both}
 @supports (animation-timing-function:linear(0,1)){.ld-stage{animation-timing-function:cubic-bezier(.2,.8,.3,1),linear(0,.037,.133,.266,.417,.573,.719,.849,.958,1.042,1.103,1.141,1.16,1.162,1.153,1.135,1.112,1.087,1.062,1.039,1.019,1.002,.99,.981,.976,.974,.974,.976,1)}}
-.ld-mark{position:absolute;left:50%;top:50%;height:min(13vh,92px);transform:translate(-50%,-50%)}
-.ld-bar{position:absolute;left:50%;top:75%;transform:translate(-50%,-50%);box-sizing:border-box;display:block;width:min(48vw,200px);height:12px;
+.ld-mark{display:block;height:min(13vh,92px)}
+.ld-bar{box-sizing:border-box;display:block;flex:none;width:min(48vw,200px);height:12px;
  padding:2px;border:1.5px solid #c9352a;border-radius:6px}
 .ld-track{display:block;height:100%;border-radius:2.5px;overflow:hidden}
 .ld-fill{display:block;height:100%;border-radius:2.5px;background:#c9352a;transform:translateX(-100%);transition:transform .32s cubic-bezier(.2,.8,.3,1)}
