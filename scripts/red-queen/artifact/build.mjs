@@ -1,11 +1,12 @@
 // Red Queen as a Claude artifact, from this repo's own files: node scripts/red-queen/artifact/build.mjs <out> [app|eva01]
 // Copies public/kit/red-queen into <out>. The app build carries its version on <html data-version> and the changelog
 // in the page (window.RQ_CHANGELOG, escaped to plain ASCII), as /kit/red-queen does through route.ts and its
-// changelog page. A lab shows neither (docs/changelog.md): eva01 is the same page with no version.
+// changelog page. A lab shows neither (docs/changelog.md): eva01 is the same page with no version. A lab may open on the
+// puzzle being tried, its own start, which never leaves it: build.mjs <out> eva01 <puzzle number, from 1>.
 import fs from "node:fs";
 import path from "node:path";
 
-const [out, kind = "app"] = process.argv.slice(2);
+const [out, kind = "app", start] = process.argv.slice(2);
 if (!out) throw new Error("usage: build.mjs <out> [app|eva01]");
 const src = "public/kit/red-queen", dir = "app/(red-queen)/kit/red-queen";
 fs.rmSync(out, { recursive: true, force: true });
@@ -20,6 +21,7 @@ if (kind === "app") {
     .replace("<head>", `<head><script>window.RQ_CHANGELOG=${ascii}</script>`);
 } else {
   html = html.replace("<title>Red Queen</title>", `<title>Red Queen · ${kind}</title>`);
+  if (start) html = html.replace("<head>", `<head><script>window.RQ_START=${(+start - 1) | 0}</script>`);
 }
 fs.writeFileSync(path.join(out, "index.html"), html);
 console.log(`${kind} → ${out}`);

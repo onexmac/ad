@@ -1,4 +1,4 @@
-import {moves,apply,solved,reply,stuck,lost,attacked,attackLines,square,step,useTable} from './engine.js';
+import {moves,apply,solved,reply,stuck,lost,attacked,attackLines,square,turn,rise,useTable} from './engine.js';
 import * as log from './log.js';
 import {puzzles} from './levels.js';
 import {landing,liftFor,squareAt,setTouch} from './drop.js';
@@ -19,7 +19,7 @@ const saved=(()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{ret
 saved.best??={};saved.stars3??={};
 const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(saved))}catch{}};
 
-let index=Math.min(saved.at|0,puzzles.length-1),p,state,count=0,selected=-1,gest=null,crowned=false,view='play',busy=false,eatTimer,taken='',ending=false,took=0,gave=0,history=[];
+let index=Math.min(window.RQ_START??saved.at|0,puzzles.length-1),p,state,count=0,selected=-1,gest=null,crowned=false,view='play',busy=false,eatTimer,taken='',ending=false,took=0,gave=0,history=[];
 const isBlack=t=>/^[nbrq]$/.test(t), movable=t=>t&&t!=='.'&&t!=='#'&&t!=='_'&&!isBlack(t);
 const rows=()=>p.rows||p.n;
 // efficiency leans on material the way the stars do: seven parts material, three parts moves
@@ -67,7 +67,7 @@ function tally(){
   $('big').textContent='Solved';$('small').textContent=`${count} moves · ${took} taken · ${gave} lost`;
  }else{
   const out=ending||(!busy&&stuck(state,p)),gone=out&&lost(state);
-  $('big').textContent=gone?(taken==='@'?'Queen taken':'Pawn taken'):out?'No moves':count===1?'1 move':count+' moves';const hero=Math.max(state.indexOf('*'),state.indexOf('@')),seen=!out&&!busy&&hero>=0&&attacked(state,p,hero);
+  $('big').textContent=gone?(taken[0]==='@'?'Queen':'Pawn')+(taken[1]==='k'?' kicked out':' taken'):out?'No moves':count===1?'1 move':count+' moves';const hero=Math.max(state.indexOf('*'),state.indexOf('@')),seen=!out&&!busy&&hero>=0&&attacked(state,p,hero);
   $('small').textContent=evaText&&!out?evaText:out?'Setting up again':seen?(state[hero]==='@'?'Queen':'Pawn')+' under attack':/[nbrq]/.test(p.start)?`Taken ${took} · lost ${gave}`:'Fewest '+p.par;
  }
  $('reset').disabled=view==='home';window.resetGlyph?.();
@@ -86,13 +86,15 @@ function render(){
   // each square wears its name small in the lower-right corner, as a chess board does (Marcos, 17 Dec: "a small A1 in
   // the lower right corner like a chess board"); under the pieces, in the other square colour, drawn into the tray's tilt
   const cls=['cell'];
-  if(wall)cls.push('wall');if(goal)cls.push('goal');if(Math.floor(i/p.n)===rows()-1||state[i+p.n]==='_')cls.push('ledge');if(i===selected)cls.push('selected');
+  const up=!wall&&(p.rise||[]).find(r=>r[0]===i&&r[1]>=count),left=up?up[1]-count:0;
+  if(wall)cls.push('wall');if(goal)cls.push('goal');if(up)cls.push('riser',left<=1?'due':left===2?'near':'far');if(Math.floor(i/p.n)===rows()-1||state[i+p.n]==='_')cls.push('ledge');if(i===selected)cls.push('selected');
   if(options.includes(i)){cls.push('legal');if(isBlack(t))cls.push('take');const next=apply(state,selected,i,p),r=!solved(next,p)&&reply(next,p);if(r&&(r.to===i||r.hero))cls.push('risk')}
   const promoting=red&&crowned;if(promoting)cls.push('promoting');
   const key=t!=='.'&&!wall?(promoting?'p':asset(kind,red)):'';
   const label=t==='.'?'empty':wall?'block':(hero&&!red?'your pawn':red?'red queen':(isBlack(t)?'black ':'')+({P:'pawn',R:'rook',B:'bishop',N:'knight',Q:'queen'})[kind.toUpperCase()]);
-  return `<button type="button" class="${cls.join(' ')}" data-i="${i}" style="--c:${i%p.n};--r:${Math.floor(i/p.n)}" aria-label="${'ABCD'[i%p.n]}${rows()-Math.floor(i/p.n)}, ${label}${goal?', red square':''}">`
+  return `<button type="button" class="${cls.join(' ')}" data-i="${i}" style="--c:${i%p.n};--r:${Math.floor(i/p.n)}" aria-label="${'ABCD'[i%p.n]}${rows()-Math.floor(i/p.n)}, ${label}${goal?', red square':''}${up&&left?`, a block rises in ${left} move${left>1?'s':''}`:''}">`
    +(wall?'':`<span class="coord${(i%p.n+Math.floor(i/p.n))%2?' on-dark':''}" aria-hidden="true">${'abcd'[i%p.n]}${rows()-Math.floor(i/p.n)}</span>`)
+   +(up?`<span class="slot" aria-hidden="true"><b>${left||''}</b></span>`:'')
    +(wall?'<span class="shade block"></span><span class="figure block"><i class="ft"></i><i class="tp"></i></span>':'')
    +(key?`<span class="shade"><img src="shadows/${key}.webp" alt="" draggable="false" onerror="this.parentNode.remove()"></span><span class="figure"><img src="${art(key)}" alt="" draggable="false"><i class="ft"></i><i class="tp"></i></span>`:'')
    +(hero&&!done&&t==='*'?'<span class="hero-dot"></span>':'')+'</button>';
@@ -133,7 +135,11 @@ function attempt(from,to){
   const answer=()=>{const r=reply(state,p,true),go=r&&!r.none?r:null;
    log.turn({n:count,you:yours,black:go?{move:`${state[go.from]}${square(go.from,p)}-${square(go.to,p)}${go.quiet?'':' takes '+state[go.to]}`,why:go.why,weighed:go.options}:{move:'stays',why:r?.why,weighed:r?.options},board:go?go.b:state});
    if(go){busy=true;eatTimer=setTimeout(()=>eat(go),reduce.matches?0:wait?120:crowned?PROMOTE+120:330)}else if(wait){busy=false;render();deadEnd()}};
-  const wait=!ready();if(wait)busy=true;whenReady(answer);
+  const wait=!ready();
+  // the blocks due at this move come up first, kicking what stands on them; then black answers
+  const up=rise(state,p,count);
+  if(up.b!==state){busy=true;eatTimer=setTimeout(()=>{raise(up);if(lost(state)){busy=false;tally();deadEnd();return}busy=wait;whenReady(answer);if(!busy){tally();deadEnd()}},reduce.matches?0:crowned?PROMOTE+60:300)}
+  else{if(wait)busy=true;whenReady(answer)}
  }
  render();kick(ghost,dx,dy,.06);if(!busy)deadEnd();return true;
 }
@@ -163,6 +169,21 @@ function kick(g,dx,dy,delay){
  g.style.setProperty('--kr',(dx>=0?1:-1)*(200+Math.random()*80|0)+'deg');g.style.setProperty('--kd',delay+'s');
  g.classList.add('kicked');setTimeout(()=>g.remove(),(delay+.75)*1000);
 }
+// a block comes up out of its slot (scene3d grows it from the floor by --up) and tosses whatever stood there up and off
+// the board, past the far rail
+function raise(up){
+ const out=up.kicked.map(i=>{const t=state[i];if(t==='*'||t==='@')taken=t+'k';else if(/[RBNQ]/.test(t))gave++;else took++;return lift(i)});
+ state=up.b;render();
+ for(const g of out)kick(g,(Math.random()-.5)*.6,-1,.04);
+ navigator.vibrate?.(out.length?25:12);
+ for(const [sq,at] of p.rise)if(at===count){
+  const c=board.children[sq];if(!c||reduce.matches)continue;c.classList.add('rising');const t0=performance.now();
+  // up past its height and back, as it bursts out of the slot
+  const f=now=>{const k=Math.min(1,(now-t0)/520),v=k<.62?1.1*(1-Math.pow(1-k/.62,3)):1.1-.1*Math.sin((k-.62)/.38*Math.PI/2);
+   c.style.setProperty('--up',v.toFixed(3));if(k<1&&c.isConnected)requestAnimationFrame(f);else{c.style.removeProperty('--up');c.classList.remove('rising')}};
+  c.style.setProperty('--up','0');requestAnimationFrame(f);
+ }
+}
 // A dead end resigns itself (Marcos, 16 Dec): with no move left the pawn tips over on its square, as a king is laid
 // down; then the board sets up again, every piece floating in from the edge, swaying, back to where it started.
 // A pawn knocked off the board goes straight to the setting up.
@@ -171,7 +192,7 @@ function deadEnd(){
  busy=ending=true;tally();log.end(lost(state)?'pawn taken':'no moves');
  const hero=Math.max(state.indexOf('*'),state.indexOf('@')),c=hero>=0?board.children[hero]:null;
  if(c)c.classList.add('resign');
- eatTimer=setTimeout(reload,reduce.matches?400:c?1500:500);
+ eatTimer=setTimeout(reload,reduce.matches?400:c?1500:taken[1]==='k'?1400:500);
 }
 function reload(){
  if(gest)cancelDrag(false);waiting=null;
@@ -467,7 +488,7 @@ board.addEventListener('click',e=>{if(e.detail===0){const c=e.target.closest('.c
 // home: the puzzle box
 function shelf(){
  $('box').innerHTML=puzzles.map((q,i)=>{
-  const cells=[...q.start].map((t,j)=>`<i class="${j===q.goal?'g ':''}${t==='_'?'x':t==='#'?'w':t==='*'?'h':isBlack(t)?'s':t!=='.'?'p':''}"></i>`).join('');
+  const cells=[...q.start].map((t,j)=>`<i class="${j===q.goal?'g ':''}${t==='_'?'x':t==='#'?'w':(q.rise||[]).some(r=>r[0]===j)?'r'+(t==='*'?' h':isBlack(t)?' s':t!=='.'?' p':''):t==='*'?'h':isBlack(t)?'s':t!=='.'?'p':''}"></i>`).join('');
   const b=saved.best[i],st=saved.stars3[i]||0;
   return `<button class="tile${i===index?' current':''}" type="button" data-l="${i}"><span class="mini"><span class="mini-grid">${cells}</span></span><b>${pad(i)}<small class="${b?'done':''}" aria-label="${st?st+' stars':'not solved'}">${st?'★'.repeat(st)+'☆'.repeat(3-st):'—'}</small></b></button>`;
  }).join('');
@@ -606,7 +627,7 @@ function defend(i){
 }
 function onLine(at){
  if(!p.line)return null;let b=p.start;
- for(let k=0;k<p.line.length;k++){if(b===at)return {move:p.line[k],left:p.line.length-k};b=step(b,p.line[k][0],p.line[k][1],p)}
+ for(let k=0;k<p.line.length;k++){if(b===at&&k===count)return {move:p.line[k],left:p.line.length-k};b=turn(b,p.line[k][0],p.line[k][1],p,k+1)}
  return null;
 }
 $('eva').onclick=async()=>{
@@ -615,8 +636,8 @@ $('eva').onclick=async()=>{
  // on the puzzle's own best line the answer is already known: no waiting
  const known=onLine(at);
  const answer=known||await new Promise(res=>{
-  try{evaWorker??=new Worker(new URL('./hint-worker.js',import.meta.url),{type:'module'});evaWorker.onmessage=m=>res(m.data);evaWorker.onerror=()=>res(null);evaWorker.postMessage({start:at,p,table:tables[index]||null})}
-  catch{import('./solve.js').then(({material})=>{const r=material(at,p,900000);res(r&&r.path.length?{move:r.path[0],left:r.moves}:{move:null})})}
+  try{evaWorker??=new Worker(new URL('./hint-worker.js',import.meta.url),{type:'module'});evaWorker.onmessage=m=>res(m.data);evaWorker.onerror=()=>res(null);evaWorker.postMessage({start:at,p:{...p,count0:count},table:tables[index]||null})}
+  catch{import('./solve.js').then(({material})=>{const r=material(at,{...p,count0:count},900000);res(r&&r.path.length?{move:r.path[0],left:r.moves}:{move:null})})}
  });
  $('eva').classList.remove('busy');
  if(state!==at||index!==puzzle){evaText='';tally();return}

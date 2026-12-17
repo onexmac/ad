@@ -66,6 +66,14 @@ export function isBackRank(i,p){const [dx,dy]=p.forward||[0,-1],n=W(p),h=H(p),x=
 const put=(b,i,t)=>b.slice(0,i)+t+b.slice(i+1);
 export function apply(b,from,to,p){const t=p?.hero==='P'&&b[from]==='*'&&isBackRank(to,p)?'@':b[from];return put(put(b,to,t),from,'.')}
 export function solved(b,p){return b[p.goal]===(p.hero==='P'?'@':'*')}
+// Rising blocks (Marcos, 17 Dec: "a special square that has the block indented and it starts to glow from the cracks,
+// and in the next turn the block appears and kicks any piece that's there ... So those squares become disabled after
+// that turn ... And if the block corners the pawn or the queen the puzzle is over"): p.rise lists [square, move]; as
+// your move numbered `move` lands, the block comes up there for good and whatever stood on it is kicked off the board.
+// Returns the board after it and the squares whose pieces were kicked.
+export function rise(b,p,n){const kicked=[];for(const [sq,at] of p.rise||[])if(at===n){if(b[sq]!=='.'&&!isWall(b[sq]))kicked.push(sq);b=put(b,sq,'#')}return {b,kicked}}
+// a whole turn: your move, then the blocks due at its number (n), then black's answer
+export function turn(b,from,to,p,n){let nb=apply(b,from,to,p);if(solved(nb,p))return nb;if(p.rise)nb=rise(nb,p,n).b;if(lost(nb))return nb;const r=reply(nb,p);return r?r.b:nb}
 // Black answers every move (Marcos, 16 Dec: "black pieces attack, they eat pieces per turn"), one move a turn, as an
 // engine looking one exchange ahead: each of its moves (standing still too) against your best answer to it. What it
 // wants, in this order (Marcos, 17 Dec: "best engine moves trying to capture the pawn, then gaining material. They
