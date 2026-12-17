@@ -44,6 +44,8 @@ Todavía no sé para qué escribo, pero ya no me siento tan chiquito.
 
 **3 de Astron.** Taché la gotera de la lista: la arreglé con los clavos nuevos mientras llovía.
 
+**4 de Astron.** Con la gotera arreglada, el agua del techo del cobertizo baja toda por el canal. Le puse debajo el barril viejo de la sidra. Desde que se pudrió el barril de papá yo subía baldes del pozo para los almácigos, mañana y tarde, porque así se hacía. Hamfast dice que eso es de flojo. En la tarde lo vi llenando su regadera en mi barril.
+
 **5 de Astron.** Casi arranco lo que creí maleza contra la cerca, y era la ruda que sembró mamá. Antes de arrancar algo hay que mirarlo dos veces.
 
 **9 de Astron.** Pan de los jueves. Cuatro tazas de harina, una y media de agua tibia, sal en la palma de la mano y un puño de la madre del pan que Rose guarda en la alacena. Se amasa hasta que deje de pegarse en los dedos, se tapa con un trapo junto al fogón y se deja hasta que doble. No hay manera de apurarla: mamá decía que la masa sabe cuándo uno está impaciente, y se pone terca. Horno bien caliente, hasta que suene hueco cuando se le golpea por abajo.
@@ -57,6 +59,8 @@ Todavía no sé para qué escribo, pero ya no me siento tan chiquito.
 **1 de Thrimidge.** Hoy comimos, y nadie se acordó del problema de la vajilla.
 
 **3 de Thrimidge.** Una de las sobrinas me preguntó por qué las abejas bailan cuando vuelven a la colmena. Le dije que no sé, y que eso era lo mejor: averiguarlo iba a ser una aventura, y mañana me tenía que contar lo que viera. Se le iluminó la cara y salió corriendo a mirarlas. Un «no sé», bien dado, es un regalo.
+
+**8 de Thrimidge.** El primer desayuno es el mismo todos los días: el pan de los jueves, tostado, mantequilla y la mermelada que esté abierta. Rose me preguntó cómo no me aburro. Me aburro el primer bocado. Para el segundo ya estoy pensando en las coles.
 
 # Capítulo 2
 ### *Verano*
@@ -116,6 +120,8 @@ Nadie lloró mientras repartíamos. Después sí, cada uno en su casa. Berry se 
 **3 de Afterlithe.** Ruby le llevó al platero de Cavada Grande el broche que le tocó de las cosas de mamá, para saber cuánto valía. Es metal. Dice que igual le gusta, y se lo puso para volver a casa. Me parece que ahora le gusta más.
 
 **5 de Afterlithe.** Mermelada de frambuesa. Fruta y azúcar, peso por peso. La fruta sola en la olla hasta que suelte el jugo, después el azúcar, y a hervir fuerte, revolviendo, hasta que una gota en un plato frío se arrugue cuando se le pasa el dedo. A los frascos calientes, un papel mojado en aguardiente encima, amarrado con hilo. En la repisa de la despensa, de tres en tres, como los ponía mamá. No sé por qué de tres en tres. Así se ponen.
+
+**6 de Afterlithe.** Se acabó la vela de la cocina y saqué la última de la caja. Mamá tenía dos de todo en la despensa, el que se usa y el de atrás, y cuando se empezaba el de atrás iba a la lista ese mismo día, no el día que se acababa. En esta casa nunca se ha acabado la sal.
 
 **7 de Afterlithe.** Lo de la semana:
 | ☑ Huevos, en el mercado de Delagua
@@ -190,6 +196,8 @@ Raya y yo bailamos una vez, en un cumpleaños, cuando yo tenía treinta y tres. 
 
 **10 de Winterfilth.** La tarta al revés, con las manzanas del árbol de abajo. Azúcar en la sartén hasta que agarre color de miel oscura, un buen pedazo de mantequilla, las manzanas en cuartos bien apretadas, y la masa encima como una cobija. Al horno, y cuando sale se le da vuelta sobre el plato, rápido y sin pensarlo mucho. Ela dice que la inventó alguien que se equivocó, y que así se inventa casi todo.
 
+**13 de Winterfilth.** Hamfast juntó las hojas del manzano en un montón, bien alto, para el abono. Me tiré encima de espaldas, como de chiquito. Me dijo que tengo cuarenta y un años, y las volvió a juntar. Después se tiró él.
+
 **17 de Winterfilth.** Guardamos las manzanas de invierno en las repisas de listones del cuarto del fondo, una por una, sin que se toquen, porque la que se pudre pudre a la de al lado. El cuarto va a oler a manzana hasta Rethe.
 
 **25 de Winterfilth.** Estofado de conejo con hierbas, el de papá. Él contaba que lo cocinó una vez en el peor lugar del mundo y le supo a gloria, aunque le faltaron las papas; desde entonces nunca más le faltaron. Conejo en presas, dorado en grasa caliente. En la misma olla, cebolla, ajo y zanahoria. Una taza de sidra, agua hasta cubrir, laurel y tomillo, y a fuego bajo un par de horas. Las papas en la última media hora. Papá decía que lo que hace un estofado no son las hierbas sino la gente con quien se come. Esta noche éramos nueve, y alcanzó para nueve, pero no para diez.
@@ -235,6 +243,8 @@ Raya y yo bailamos una vez, en un cumpleaños, cuando yo tenía treinta y tres. 
 **20 de Foreyule.** El pan de miel y especias de mamá, el de Yule. Un tarro de miel tibia, sin que hierva, con un poco de mantequilla. Se mezcla con harina de centeno, más o menos lo mismo que de miel, anís, canela, jengibre si hay, una pizca de soda y un huevo. Queda una masa espesa y pegajosa. Al molde, y horno suave un buen rato. Lo difícil viene después: guardarlo envuelto tres días antes de partirlo, porque sabe mejor cuando uno espera. Raspé el tarro hasta el fondo. Un tarro de miel tiene fondo, y por eso la cuchara se lame despacio.
 
 **23 de Foreyule.** Esta noche estuvimos todos en la cocina haciendo los regalos de Yule, con una sola vela en el centro de la mesa, para que durara. Los que cosían se sentaron cerca de la luz. Los que tallábamos nos quedamos más lejos, porque la madera se ve con las manos. Yo tallé una pipa para Hamfast, que va a decir que tira mal, y la va a fumar.
+
+**29 de Foreyule.** Los pasteles de cerdo para Yule los compré hechos, a la de los pasteles de Delagua, y los calenté en casa con rodajas de manzana del cuarto del fondo encima. Rose los olió y preguntó si eran de mamá. Le dije que de Delagua, con manzanas de la casa. Dijo que entonces eran de la casa, y se comió uno antes de tiempo. Mañana viene Ela con los suyos. Quiero estar en la mesa, no en el fogón.
 
 **30 de Foreyule.** Lo que falta para mañana:
 | ☑ El leño de Yule
