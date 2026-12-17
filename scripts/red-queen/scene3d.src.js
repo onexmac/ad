@@ -115,7 +115,10 @@ function renderer(canvas) {
   const r = new THREE.WebGLRenderer({canvas, antialias: true, alpha: true});
   r.setClearColor(0, 0); r.outputColorSpace = THREE.SRGBColorSpace;
   r.toneMapping = THREE.NeutralToneMapping; r.toneMappingExposure = q('exp', .92);
-  r.shadowMap.enabled = true; r.shadowMap.type = THREE.VSMShadowMap;
+  // PCF, not VSM: the variance map darkened a strip of the tray's floor by the left wall and laid a fine hatch over
+  // the squares where no piece stands, worst on real GPUs (Marcos, 17 Dec, on desktop: "There's a rendering bug").
+  // PCF still takes the shadow's radius, so the soft edges and the lifted piece's blur stay as they were.
+  r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap;
   r.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   const pm = new THREE.PMREMGenerator(r); r.env = pm.fromScene(new RoomEnvironment(), .04).texture; pm.dispose();
   return r;

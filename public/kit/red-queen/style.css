@@ -173,7 +173,7 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .lifted.sliding .model{transform:scale(1);filter:drop-shadow(0 2px 2px #0a0f1440);transition:transform .14s,filter .14s}
 
 /* home: the puzzle box, laid as Hunny's shelf */
-.box{flex:1;overflow-y:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 14px;align-content:start;padding:22px 4px calc(110px + var(--gap));scrollbar-width:none}
+.box{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 14px;align-content:start;padding:22px 4px calc(110px + var(--gap));scrollbar-width:none}
 .tile{display:flex;flex-direction:column;gap:9px;text-align:left}
 .mini{aspect-ratio:4/5;border-radius:7px;padding:4px;background:linear-gradient(151deg,var(--rail-hi),var(--rail) 50%,var(--rail-lo));box-shadow:0 8px 16px color-mix(in srgb,var(--drop) 55%,transparent),0 3px var(--edge-b)}
 .mini-grid{display:grid;grid-template-columns:repeat(4,1fr);height:100%;border-radius:4px;overflow:hidden} /* harmonics: 7 − 4 is 3, under half of 7, so 4 */
@@ -301,3 +301,23 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .rel .said{margin:0 0 12px;font:400 14px/1.45 var(--ui);color:var(--mute)}
 .log-foot{display:flex;justify-content:center;padding:10px;border-top:1px solid var(--line)}
 .log-close{width:auto;height:44px;padding:0 26px;border-radius:22px;background:var(--key);font:600 13px/1 var(--ui);letter-spacing:.04em}
+
+/* in 3D the pawn is a real piece: the 2D sprite's marker stays off */
+.three .hero-dot{display:none}
+/* the box is one scrolling page from the frame's top: the header above rides its scroll (game.js) */
+#home{position:absolute;inset:0;z-index:1;display:block;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:none;
+ padding:var(--top-h,31px) 16px 0}
+#home::-webkit-scrollbar{display:none}
+#home[hidden]{display:none}
+.top{position:relative;z-index:2;transition:translate .28s ease}
+.bar{z-index:3}
+/* the board flying to and from its tile (game.js, fly): the board above the box while it flies, the play view's
+   other words out of the way, the box's other tiles fading in or out around it */
+.rs.flying #play{position:relative;z-index:2;pointer-events:none}
+.rs.flying #play>:not(.stage){transition:opacity .25s;opacity:0}
+.rs.to-play #play>:not(.stage){opacity:1;transition:opacity .3s .25s}
+.rs.flying #home{pointer-events:none}
+.rs.to-home #home .tile:not(.hold){animation:tile-in .42s both}
+.rs.to-play #home .tile:not(.hold),.rs.to-play #home .label{transition:opacity .25s;opacity:0}
+@keyframes tile-in{from{opacity:0;scale:.94}}
+.board-shell{transform-origin:50% 50%}
