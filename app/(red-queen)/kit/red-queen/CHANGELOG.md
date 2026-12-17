@@ -40,7 +40,7 @@ Open: none.
     Hour a rook in another file rode along.
   - Don't: build a push's crew from the whole board. It is the run of pieces directly ahead of the one in hand, in
     the push's direction, and it ends at the first square that isn't one of them.
-- Shipped in the same push as 0.1.0.
+- Shipped in the same push as 0.1.0. ([#535](https://github.com/onexmac/nerv/pull/535))
 
 ## 0.1.0 · 2026-12-17 11:43
 
@@ -66,4 +66,4 @@ Asked by Marcos, 17 Dec: "Hasshin"
   reaching the end, efficiency and material.
 - The version sits at the end of the puzzle box's label; a tap opens this list.
 - The icon: the queen's silhouette in white on a red gradient.
-- First push.
+- First push. ([#535](https://github.com/onexmac/nerv/pull/535))
