@@ -595,6 +595,19 @@
 /* Cubo (eva01; Marcos, 17 Dec), Easy Mode's: nine blocks of a cube's face, his face two of them wide (lib/axis-cube/
    cubo.js draws and moves him). A dark line a pixel of his own round him, and one more under, as round a word. */
 .cubo { position: relative; flex: none; line-height: 0; }
+/* his body: the bop he keeps up while he waits (a hop on a beat, leaning one way then the other), and each clack's lean
+   and hop, written by cubo.js on .cubo-sway; both from his feet */
+.cubo-bop, .cubo-sway { position: relative; transform-origin: 50% 100%; }
+.cubo.cubo-idle:not(.cubo-busy):not(.cubo-crying) .cubo-bop { animation: cubo-bop 0.9s cubic-bezier(.3,1.6,.5,1) infinite; }
+@keyframes cubo-bop {
+  0%, 100% { transform: translateY(0) rotate(0) scale(1, 1); }
+  12% { transform: translateY(0) rotate(0) scale(1.05, 0.95); }
+  30% { transform: translateY(calc(var(--cu) * -1.5)) rotate(-3deg) scale(0.98, 1.03); }
+  50% { transform: translateY(0) rotate(0) scale(1.04, 0.96); }
+  62% { transform: translateY(0) rotate(0) scale(1.05, 0.95); }
+  80% { transform: translateY(calc(var(--cu) * -1.5)) rotate(3deg) scale(0.98, 1.03); }
+}
+@media (prefers-reduced-motion: reduce) { .cubo .cubo-bop { animation: none !important; } }
 .cubo svg.cubo-wet { position: absolute; left: 0; top: 0; filter: none; }
 .cubo svg { display: block; overflow: visible;
   filter: drop-shadow(var(--cu) 0 0 var(--rush-cubo-line)) drop-shadow(calc(var(--cu) * -1) 0 0 var(--rush-cubo-line)) drop-shadow(0 var(--cu) 0 var(--rush-cubo-line)) drop-shadow(0 calc(var(--cu) * -1) 0 var(--rush-cubo-line)) drop-shadow(0 var(--cu) 0 var(--rush-cubo-line)); }
