@@ -183,7 +183,7 @@ function facing(m) {
 }
 function dress() {
   const t = THEMES[dark.matches ? 'dark' : 'light'];
-  const m = k => wood(t[k][0], t[k][1], k === 'box' || k === 'ebony' || k === 'crimson' ? {rough: .48, coat: .7, coatRough: .22, relief: .3, env: .4} : {});
+  const m = k => wood(t[k][0], t[k][1], k === 'box' || k === 'ebony' || k === 'crimson' ? {rough: .48, coat: .7, coatRough: .22, relief: .3, env: .4} : {relief: .3});   // the block's grain quieter (Marcos, 17 Dec: "The veta wood is too visible")
   mats = {block: m('frame'), box: m('box'), ebony: m('ebony'), crimson: m('crimson'),
     catcher: facing(new THREE.ShadowMaterial({color: new THREE.Color(...t.shade), opacity: q('shade', t.shadeA)})),
     lifted: facing(new THREE.ShadowMaterial({color: new THREE.Color(...t.shade), opacity: q('shade', t.shadeA)}))};
@@ -296,6 +296,16 @@ function make(key) {
   scene.add(obj, shadow); obj.userData.key = key;
   return {obj, shadow, key, body, accent, h: 0, k};
 }
+// a piece knocked off the board fades out as it tumbles (Marcos, 17 Dec: "it fades as well as roll, you disappear it in
+// a snap"): it takes its own copy of its woods, see-through, and its shadow thins out with it
+const fades = new Set();
+function fade(p, op) {
+  if (op >= .999 && !p.faded) return;
+  if (!p.faded) {p.faded = []; p.obj.traverse(o => {if (o.isMesh) {const m = o.material.clone(); m.transparent = true; fades.add(m); p.faded.push(m); o.material = m}})}
+  for (const m of p.faded) m.opacity = op;
+  p.obj.traverse(o => {if (o.isMesh) o.castShadow = op > .45});
+}
+const drop = p => {scene.remove(p.obj, p.shadow); for (const m of p.faded || []) {fades.delete(m); m.dispose()}};
 const keyOf = fig => fig.classList.contains('block') ? 'block' : (fig.querySelector('img')?.getAttribute('src') || '').match(/pieces\/(.+)-(front|left|right)\.webp/)?.[1];
 
 // ---- the camera: the render's own (52° up, straight down the board, no perspective), laid so the squares fall exactly
@@ -346,6 +356,7 @@ function place(fig, p, dt, mode) {
   // a rising block grows up out of its slot (game.js raise): its height follows the square's --up, past full and back
   const up = cell?.classList.contains('rising') ? parseFloat(cell.style.getPropertyValue('--up')) : NaN;
   if (up >= 0) p.obj.scale.y = sc * Math.max(.001, up);
+  fade(p, op);
   p.hand = mode === 'hand'; if (p.hand && op > .02 && h / .9 > lift) {lift = Math.min(1, h / .9); handAt.set(x, 0, z)}
   p.obj.visible = op > .02; p.shadow.visible = op > .02 && h < 1.5 && p.k !== 'block';
   p.shadow.position.set(x, .003, z); p.shadow.material = blob; p.shadow.scale.setScalar(Math.max(0, 1 - h / .3) * (p.k === 'block' ? 1.05 : .7));   // the dark of a foot on wood: gone once it leaves it
@@ -367,14 +378,14 @@ function tick(now) {
   const seen = new Set(); lift = -1;
   const take = (fig, mode) => {
     const key = keyOf(fig); if (!key) return;
-    let p = live.get(fig); if (p && p.key !== key) {scene.remove(p.obj, p.shadow); p = null}
+    let p = live.get(fig); if (p && p.key !== key) {drop(p); p = null}
     if (!p) {p = make(key); live.set(fig, p)}
     seen.add(fig); place(fig, p, dt, mode);
   };
   for (const fig of board.querySelectorAll('.figure')) take(fig, 'board');
   for (const fig of kicks.querySelectorAll('.figure')) take(fig, 'flying');
   for (const fig of document.querySelectorAll('.lifted .model')) take(fig, 'hand');
-  for (const [el, p] of live) if (!seen.has(el)) {scene.remove(p.obj, p.shadow); live.delete(el)}
+  for (const [el, p] of live) if (!seen.has(el)) {drop(p); live.delete(el)}
   if (sig === lastSig && dirty <= 0) return;
   if (sig !== lastSig) dirty = 2; lastSig = sig; dirty--;
   draw();
@@ -382,7 +393,7 @@ function tick(now) {
 let lastSig = '';
 // the tray and its squares under the page's marks, the pieces over them
 function draw() {
-  const tw = [mats.catcher], pw = [mats.box, mats.ebony, mats.crimson, mats.block];
+  const tw = [mats.catcher], pw = [mats.box, mats.ebony, mats.crimson, mats.block, ...fades];
   const set = (list, on) => {for (const m of list) {m.colorWrite = on; m.depthWrite = true}};
   set(tw, true); for (const m of pw) {m.colorWrite = false; m.depthWrite = false}
   scene.environment = rUnder.env;

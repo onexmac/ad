@@ -224,14 +224,17 @@ def make(kind, m, accent):
     if kind == 'n':
         prof = foot(89, 48, 75, 74) + [(78, 57, 2), (71, 59, 1), (66, 61, 2), (48, 80, 3), (45, 84, 1), (0, 84, 0)]
         lathe(prof, 'Knight base')
-        # the flat cut-out head, facing right, as in the photographs (x right, z up, in photo pixels)
-        sil = [(-40, 80), (-62, 108), (-80, 142), (-88, 180), (-86, 214), (-76, 244), (-58, 270), (-34, 293), (-12, 309),
-               (2, 322), (6, 318), (8, 302),                                   # ear
-               (22, 296), (44, 284), (66, 272), (84, 264), (92, 256), (93, 244), (88, 236),   # brow, face, nose
-               (78, 232), (84, 226), (74, 220),                                 # the mouth
-               (52, 216), (32, 222), (20, 208), (19, 180), (24, 150), (36, 122), (50, 98), (58, 80)]
-        ear = sil[9:12]; mouth = sil[19:22]
-        sil = [(p[0], p[1]) for p in smooth(sil[:10], 3)] + list(ear[1:]) + [(p[0], p[1]) for p in smooth(sil[11:20], 3)][1:-1] + list(mouth) + [(p[0], p[1]) for p in smooth(sil[21:], 3)][1:]
+        # the flat cut-out head, facing right, traced from the smooth Soviet knight's photograph (Marcos, 17 Dec: "3d
+        # Knight"): its outline at 2 px, in photo pixels × .2163 about the piece's axis, z from the base's top (80)
+        sil = [(3.5, 327), (1.1, 325.9), (-5.6, 314), (-13.8, 302.6), (-25.5, 289.8), (-40, 279), (-63.8, 265.6),
+               (-74, 256.9), (-80.2, 248.5), (-84.6, 240.1), (-87.6, 231.4), (-89.3, 223.4), (-90.6, 208.9), (-89.3,
+               188.6), (-85.7, 169.5), (-79.8, 150.3), (-73.8, 135.8), (-64.7, 117.9), (-49.5, 92.5), (-40.9, 80),
+               (36.6, 80), (50.2, 111.1), (56.2, 126.9), (58.8, 140.8), (58, 152.2),
+               (54.9, 161.1), (48, 170.6), (41.7, 176.5), (19.3, 193.3), (16.2, 196.4), (13, 202.9), (13, 209.3),
+               (14.5, 212.4), (16.9, 214.8), (22.5, 217.1), (68.4, 213.9), (74.2, 214.3), (79.2, 216.1), (82.6,
+               218.9), (85.7, 224.1), (86.7, 230.3), (85.2, 232.1), (85.2, 234.2), (88.3, 235.5), (88.9, 236.6),
+               (93, 253.9), (92.6, 260.4), (91.3, 263.4), (88.9, 266), (39.8, 282.5), (27.9, 287.4), (26.8, 288.7),
+               (25.5, 297.6), (23.6, 301.5), (20.3, 303.7), (12.3, 305.8), (9.3, 308.2), (9.5, 324), (8.7, 325.3)]
         sil = [(x * U, z * U) for x, z in sil]
         bm = bmesh.new()
         half = lambda z: (26 - (z / U - 80) * .018) * U
@@ -292,6 +295,7 @@ def sq_center(r, c): return (-FIELD/2 + (c + .5) * S, DEPTH/2 - (r + .5) * S)
 # projection on the object; a frame's side rails take the grain along their own length; each square is cut from a
 # different part of the sheet.
 SCANS = os.environ.get('RS_SCANS', '')
+CALM = float(os.environ.get('RS_CALM', .5))   # how much of the scans' grain is taken out: 0 the photograph's, 1 none
 # light squares maple stained to birch gold, dark ones figured rosewood (its grain runs down its sheet: turn = 90), the
 # frame teak; at night the same woods under a blue stain
 SCAN = {'light': dict(frame=('teak_veneer', (1.0, .86, .72)), a=('cherry_veneer', (1.0, .9, .72)), b=('rosewood_veneer1', (.9, .72, .6), .24, 90),
@@ -332,11 +336,17 @@ def scanwood(name, scan, tint, k=.4, turn=0, dye=False, rails=False, coat=.8):
         col, rough = mc.outputs['Result'], mr.outputs['Result']
     else: col, rough = c0, r0
     tintn = nd.new('ShaderNodeMix'); tintn.data_type = 'RGBA'; tintn.blend_type = 'MULTIPLY'; tintn.inputs['Factor'].default_value = 1
+    if CALM and not dye:   # the grain quieter, its mean colour kept (Marcos, 17 Dec: "The veta wood is too visible")
+        im = bpy.data.images.load(os.path.join(SCANS, f'{scan}-diff.jpg'), check_existing=True); px = im.pixels[:]
+        lin = lambda v: v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4
+        mean = [sum(lin(v) for v in px[i::4 * 16]) / len(px[i::4 * 16]) for i in range(3)]
+        cm = nd.new('ShaderNodeMix'); cm.data_type = 'RGBA'; cm.inputs['Factor'].default_value = CALM
+        ln.new(col, cm.inputs['A']); cm.inputs['B'].default_value = (*mean, 1); col = cm.outputs['Result']
     if dye:   # the grain's light and dark only, about 1 on average, so the dye's colour is the wood's
         im = bpy.data.images.load(os.path.join(SCANS, f'{scan}-diff.jpg'), check_existing=True); px = im.pixels[:]
         avg = (sum(px[0::4]) * .2126 + sum(px[1::4]) * .7152 + sum(px[2::4]) * .0722) / (len(px) / 4)
         bw = nd.new('ShaderNodeRGBToBW'); ln.new(col, bw.inputs[0])
-        nm = nd.new('ShaderNodeMath'); nm.operation = 'MULTIPLY_ADD'; c = .5 if k < .3 else .7   # the dye calms a loud figure
+        nm = nd.new('ShaderNodeMath'); nm.operation = 'MULTIPLY_ADD'; c = (.5 if k < .3 else .7) * (1 - CALM)   # the dye calms a loud figure
         nm.inputs[1].default_value = c / max(.02, avg ** 2.2); nm.inputs[2].default_value = 1 - c; ln.new(bw.outputs[0], nm.inputs[0])
         cc = nd.new('ShaderNodeCombineXYZ')
         for i in range(3): ln.new(nm.outputs[0], cc.inputs[i])
@@ -352,7 +362,7 @@ def scanwood(name, scan, tint, k=.4, turn=0, dye=False, rails=False, coat=.8):
     rr = nd.new('ShaderNodeMapRange'); rr.inputs['To Min'].default_value = .3; rr.inputs['To Max'].default_value = .62
     bw = nd.new('ShaderNodeRGBToBW'); ln.new(rough, bw.inputs[0]); ln.new(bw.outputs[0], rr.inputs['Value']); ln.new(rr.outputs['Result'], bs.inputs['Roughness'])
     bw2 = nd.new('ShaderNodeRGBToBW'); ln.new(col, bw2.inputs[0])
-    bump = nd.new('ShaderNodeBump'); bump.inputs['Strength'].default_value = .12; bump.inputs['Distance'].default_value = .004; bump.invert = True
+    bump = nd.new('ShaderNodeBump'); bump.inputs['Strength'].default_value = .12 * (1 - .5 * CALM); bump.inputs['Distance'].default_value = .004; bump.invert = True
     ln.new(bw2.outputs[0], bump.inputs['Height']); ln.new(bump.outputs[0], bs.inputs['Normal'])
     return m
 

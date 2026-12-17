@@ -111,13 +111,15 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .figure.going{z-index:6}
 .kicks{position:absolute;left:var(--fl);top:var(--ft);width:var(--fw);height:var(--fh);pointer-events:none;z-index:9}
 .cell.ghost{position:absolute}
-.cell.kicked .figure{z-index:8;animation:kicked .7s var(--kd,.2s) cubic-bezier(.25,.6,.4,1) both}
+.cell.kicked .figure{z-index:8;animation:kicked .7s var(--kd,.2s) cubic-bezier(.25,.6,.4,1) both,kickfade .7s var(--kd,.2s) linear both}
 .cell.kicked .shade{transition:opacity .12s var(--kd,.2s);opacity:0}
 .cell.kicked .hero-dot{display:none}
-@keyframes kicked{0%{translate:0 0;rotate:0deg;opacity:1}
- 35%{translate:calc(var(--kx)*.4) calc(var(--ky)*.4 - 30%);rotate:calc(var(--kr)*.35);opacity:1}
- 75%{opacity:1}
- 100%{translate:var(--kx) calc(var(--ky) + 10%);rotate:var(--kr);opacity:0}}
+@keyframes kicked{0%{translate:0 0;rotate:0deg}
+ 35%{translate:calc(var(--kx)*.4) calc(var(--ky)*.4 - 30%);rotate:calc(var(--kr)*.35)}
+ 100%{translate:var(--kx) calc(var(--ky) + 10%);rotate:var(--kr)}}
+/* it fades as it tumbles, evenly from the top of its arc to the end (Marcos, 17 Dec: "it fades as well as roll, you
+   disappear it in a snap"); scene3d fades the 3D piece by this */
+@keyframes kickfade{0%,30%{opacity:1}100%{opacity:0}}
 .cell.resign .figure{z-index:6;animation:resign 1.1s cubic-bezier(.55,0,.75,.35) both}
 .cell.resign .shade{transition:opacity .5s .3s;opacity:.25}
 .cell.resign .hero-dot{display:none}
@@ -175,8 +177,14 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 /* home: the puzzle box, laid as Hunny's shelf */
 .box{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 14px;align-content:start;padding:22px 4px calc(110px + var(--gap));scrollbar-width:none}
 .tile{display:flex;flex-direction:column;gap:9px;text-align:left}
-.mini{aspect-ratio:4/5;border-radius:7px;padding:4px;background:linear-gradient(151deg,var(--rail-hi),var(--rail) 50%,var(--rail-lo));box-shadow:0 8px 16px color-mix(in srgb,var(--drop) 55%,transparent),0 3px var(--edge-b)}
-.mini-grid{display:grid;grid-template-columns:repeat(4,1fr);height:100%;border-radius:4px;overflow:hidden} /* harmonics: 7 − 4 is 3, under half of 7, so 4 */
+/* a puzzle's board in the box is the 3D tray in small, measured off its render (sprites.js): its shape, its rails, its
+   front face and its corner, so the flight between them is a scale and nothing else (Marcos, 17 Dec: "Make the boards
+   on the menu a bit shorter so the transform looks more seamless into the 3d board"). Padding is a share of the width:
+   top 8.13% of the height, sides 8.14%, foot 11.44% of the height with the face's 6.9% in it */
+.mini{aspect-ratio:var(--tray-ar,.975);border-radius:4.2%/4.1%;padding:8.33% 8.14% 11.72%;
+ background:linear-gradient(0deg,var(--edge-b) 0 6.9%,transparent 6.9%),linear-gradient(151deg,var(--rail-hi),var(--rail) 50%,var(--rail-lo));
+ box-shadow:0 8px 16px color-mix(in srgb,var(--drop) 55%,transparent)}
+.mini-grid{display:grid;grid-template-columns:repeat(4,1fr);height:100%;border-radius:1px;overflow:hidden} /* harmonics: the rail (~8 px) is past twice the tray's corner (~4 px), so its own */
 .mini-grid i{display:grid;place-items:center;background:var(--sq-a1)}
 .mini-grid i:nth-child(8n+2),.mini-grid i:nth-child(8n+4),.mini-grid i:nth-child(8n+5),.mini-grid i:nth-child(8n+7){background:var(--sq-b2)}
 .mini-grid i.x{background:var(--rail)}.mini-grid i.g{background:#b4472b}.mini-grid i.w{background:var(--rail-lo);box-shadow:inset 0 0 0 2px var(--rail-hi)}
