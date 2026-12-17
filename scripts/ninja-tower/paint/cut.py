@@ -4,7 +4,9 @@
 #   python3 scripts/ninja-tower/paint/cut.py <dir with snow, market, windmill, shrine .png and the sheet> [sheet name]
 #
 # The sheet was charA (the masked ninja, 17 Dec); now herB (17 Dec, Marcos: "Let's make her look like this ones. Matching
-# style. The main character see almost flat chest, thick thighs, not so tiny nose"): she, in the light climber's kit.
+# style. The main character see almost flat chest, thick thighs, not so tiny nose"): she, in the light climber's kit;
+# now herR (17 Dec, Marcos: "Can we try HER with the current 2d artstyle of the ninja tower and put it on eva01"): his
+# red-suit character in this style, herB's six poses redrawn with her face, ponytail, cropped jacket, suit and boots.
 #
 # The paintings (1536 x 2752) are kept whole as JPEGs: the PAINT view takes its far plate from the middle and the
 # walls from the side strips of the same picture. The character sheet (2752 x 1536, six poses in a 3 x 2 grid on
@@ -26,7 +28,7 @@ for n in ["snow", "market", "windmill", "shrine"]:
 
 # ---- the character: key the cream out. Cream joined to the border goes (the ink outline closes every figure), and
 # so does any enclosed pocket of the same cream (between an arm and the body) ----
-SHEET = sys.argv[2] if len(sys.argv) > 2 else "herB"
+SHEET = sys.argv[2] if len(sys.argv) > 2 else "herR"
 sh = np.asarray(Image.open(os.path.join(SRC, SHEET + ".png")).convert("RGB")).astype(float)
 Hs, Ws = sh.shape[:2]
 bg = np.median(np.concatenate([sh[:20].reshape(-1, 3), sh[-20:].reshape(-1, 3)]), axis=0)
