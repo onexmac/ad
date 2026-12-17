@@ -71,7 +71,7 @@
   --rush-bd-metal: #23466a; --rush-bd-metal-2: #0f2038; --rush-bd-rib: #3a6690;
   /* Cubo (Easy Mode, eva01): blocks in a blue ring, his face white, his body a mid blue (darker since 17 Dec, against his white blocks), his ink, his mouth and his
      blush, and his tears; and Easy Mode's starburst, sky dots on a deep blue */
-  --rush-cubo-ring: #5b8fe6; --rush-cubo-face: #ffffff; --rush-cubo-body: #a6c2f0; --rush-cubo-shine: #ffffff;
+  --rush-cubo-ring: #5b8fe6; --rush-cubo-face: #ffffff; --rush-cubo-body: #a6c2f0; --rush-cubo-pale: #d3e3fb; --rush-cubo-deep: #7fa5ec; --rush-cubo-shine: #ffffff;
   --rush-cubo-ink: #141418; --rush-cubo-mouth: #c0645a; --rush-cubo-tongue: #ff9aa6; --rush-cubo-blush: #ffb3c4;
   --rush-cubo-tear: #8fdcff; --rush-cubo-tear2: #e6f7ff; --rush-cubo-line: #0a1630;
   --rush-sky-dot: #2458a8; --rush-sky-wine: #050e24;
@@ -617,7 +617,7 @@
 .cubo svg.cubo-wet { position: absolute; left: 0; top: 0; filter: none; }
 .cubo svg { display: block; overflow: visible;
   filter: drop-shadow(var(--cu) 0 0 var(--rush-cubo-line)) drop-shadow(calc(var(--cu) * -1) 0 0 var(--rush-cubo-line)) drop-shadow(0 var(--cu) 0 var(--rush-cubo-line)) drop-shadow(0 calc(var(--cu) * -1) 0 var(--rush-cubo-line)) drop-shadow(0 var(--cu) 0 var(--rush-cubo-line)); }
-.cubo-ring { fill: var(--rush-cubo-ring); } .cubo-face { fill: var(--rush-cubo-face); } .cubo-body { fill: var(--rush-cubo-body); }
+.cubo-ring { fill: var(--rush-cubo-ring); } .cubo-face { fill: var(--rush-cubo-face); } .cubo-body { fill: var(--rush-cubo-body); } .cubo-pale { fill: var(--rush-cubo-pale); } .cubo-deep { fill: var(--rush-cubo-deep); }
 .cubo-shine { fill: var(--rush-cubo-shine); } .cubo-ink { fill: var(--rush-cubo-ink); } .cubo-mouth { fill: var(--rush-cubo-mouth); }
 .cubo-tongue { fill: var(--rush-cubo-tongue); } .cubo-blush { fill: var(--rush-cubo-blush); }
 .cubo-tear { fill: var(--rush-cubo-tear); } .cubo-tear2 { fill: var(--rush-cubo-tear2); }
