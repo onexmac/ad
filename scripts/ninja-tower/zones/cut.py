@@ -97,7 +97,7 @@ def blob(im, p, x, y):
     if lum(p[x, y]) < 110: return False
     n = sum(1 for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)) if 0 <= x + dx < im.width and 0 <= y + dy < im.height and p[x + dx, y + dy][3] and lum(p[x + dx, y + dy]) >= 110)
     return n >= 2
-for i in (1, 2): save(scrub(keyed(load(f"mid{i}"), 0, 0.9), purple), f"mid{i}")     # a band of magenta haze along their bottoms
+for i in (1, 2): save(scrub(keyed(load(f"mid{i}"), 0, 0.8), purple), f"mid{i}")     # a band of magenta haze along their bottoms
 for i in (3, 4): save(keyed(load(f"mid{i}")), f"mid{i}")
 save(scrub(keyed(load("mid5")), blob), "mid5")
 save(keyed(load("mid6"), 0, 0.575), "mid6")
