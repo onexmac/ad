@@ -69,6 +69,12 @@
   --rush-bd-yellow: #fdb93a; --rush-bd-yellow-hi: #ffe286; --rush-bd-yellow-lo: #b97c0c;
   --rush-bd-violet: #8f7bff; --rush-bd-magenta: #ff3fb4; --rush-bd-sun: #ffd21f;
   --rush-bd-metal: #23466a; --rush-bd-metal-2: #0f2038; --rush-bd-rib: #3a6690;
+  /* Cubo (Easy Mode, eva01): blocks in a blue ring, his face white, his body a pale blue, his ink, his mouth and his
+     blush, and his tears; and Easy Mode's starburst, sky dots on a deep blue */
+  --rush-cubo-ring: #5b8fe6; --rush-cubo-face: #ffffff; --rush-cubo-body: #d6e5fb; --rush-cubo-shine: #ffffff;
+  --rush-cubo-ink: #141418; --rush-cubo-mouth: #c0645a; --rush-cubo-tongue: #ff9aa6; --rush-cubo-blush: #ffb3c4;
+  --rush-cubo-tear: #8fdcff; --rush-cubo-tear2: #e6f7ff; --rush-cubo-line: #0a1630;
+  --rush-sky-dot: #5fb8ff; --rush-sky-wine: #0a1a3a;
 }
 
 /* The three faces, the app's own (public/kit/axis-cube), cut down to what Rush says. All OFL. */
@@ -420,7 +426,7 @@
 .rush-rise { animation: rush-rise 0.4s steps(1, end) both; }
 /* (eva01) the title in the room (rush-ui.js, space()): the sheet a plane under the camera's perspective, its pieces at
    depths of their own; nothing of it takes a touch while the camera is away, and the dark behind it follows the camera */
-.rush-root.rush-3d :is(.rush-sheet, .rush-title, .rush-block, .rush-lines) { transform-style: preserve-3d; }
+.rush-root.rush-3d :is(.rush-sheet, .rush-title, .rush-mode, .rush-block, .rush-lines) { transform-style: preserve-3d; }
 .rush-root.rush-3d .rush-key, .rush-root.rush-held .rush-key { pointer-events: none; }   /* (the title away in the room, or under a finger: START off) */
 .rush-root.rush-3d .rush-veil { transition: none; }
 .rush-wait { opacity: 0; }
@@ -453,7 +459,8 @@
   flex: none; width: 16px; height: 28px; background: var(--rush-gold);
   clip-path: polygon(0 0, 4px 0, 4px 4px, 8px 4px, 8px 8px, 12px 8px, 12px 12px, 16px 12px, 16px 16px, 12px 16px, 12px 20px, 8px 20px, 8px 24px, 4px 24px, 4px 28px, 0 28px);
 }
-.rush-wait .rush-key, .rush-leave .rush-key { pointer-events: none; }
+.rush-wait .rush-key, .rush-leave .rush-key, .rush-leaving .rush-key, .rush-leaving .rush-key-quit { pointer-events: none; }
+.rush-slot { margin-bottom: 16px; }
 /* PAUSE (Marcos, 6 Dec: "have the current time show in the title letters, continue button all part of the same big ui
    body"): one poster panel, PAUSE on its tag, its call, the clock as it stood in the title's letters hopping on their
    starburst, the stage under it, CONTINUE, and a small QUIT. The same panel when a run kept from before is back. */
@@ -584,3 +591,35 @@
 .rush-root.rush-still *, .rush-root.rush-still { animation: none !important; transition: none !important; }
 .rush-root.rush-still .rush-sprite-b { opacity: 0; }
 @media (prefers-reduced-motion: reduce) { .rush-root, .rush-root * { animation: none !important; transition: none !important; } .rush-root .rush-sprite-b { opacity: 0; } }
+
+/* Cubo (eva01; Marcos, 17 Dec), Easy Mode's: nine blocks of a cube's face, his face two of them wide (lib/axis-cube/
+   cubo.js draws and moves him). A dark line a pixel of his own round him, and one more under, as round a word. */
+.cubo { position: relative; flex: none; line-height: 0; }
+.cubo svg.cubo-wet { position: absolute; left: 0; top: 0; filter: none; }
+.cubo svg { display: block; overflow: visible;
+  filter: drop-shadow(var(--cu) 0 0 var(--rush-cubo-line)) drop-shadow(calc(var(--cu) * -1) 0 0 var(--rush-cubo-line)) drop-shadow(0 var(--cu) 0 var(--rush-cubo-line)) drop-shadow(0 calc(var(--cu) * -1) 0 var(--rush-cubo-line)) drop-shadow(0 var(--cu) 0 var(--rush-cubo-line)); }
+.cubo-ring { fill: var(--rush-cubo-ring); } .cubo-face { fill: var(--rush-cubo-face); } .cubo-body { fill: var(--rush-cubo-body); }
+.cubo-shine { fill: var(--rush-cubo-shine); } .cubo-ink { fill: var(--rush-cubo-ink); } .cubo-mouth { fill: var(--rush-cubo-mouth); }
+.cubo-tongue { fill: var(--rush-cubo-tongue); } .cubo-blush { fill: var(--rush-cubo-blush); }
+.cubo-tear { fill: var(--rush-cubo-tear); } .cubo-tear2 { fill: var(--rush-cubo-tear2); }
+/* Easy Mode's starburst: the same halftone, in sky blue */
+.rush-burst.rush-sky { --rush-dotc: var(--rush-sky-dot); --rush-wine: var(--rush-sky-wine); }
+/* The title's two modes (eva01): the one played in the middle, the other small in a corner of its own, a key to
+   swap them. Each is one element, placed by rush-ui.js (transform, from its top left) and carried between the two. */
+.rush-mode { position: absolute; left: 0; top: 0; transform-origin: 0 0; display: flex; flex-direction: column; align-items: center; gap: 10px;
+  pointer-events: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.rush-mode.rush-cornered { pointer-events: auto; cursor: pointer; }
+.rush-root.rush-3d .rush-mode, .rush-root.rush-held .rush-mode { pointer-events: none; }
+.rush-mode > .rush-block { margin: 0; }
+.rush-slot { flex: none; }
+.rush-easy-best { white-space: pre; }
+/* the bits that are only there in the middle (the calls, Easy's starburst): gone at once in the corner, in steps back */
+.rush-mode .rush-mid { transition: opacity 0.12s steps(1, end); }
+.rush-mode.rush-cornered .rush-mid { opacity: 0; }
+/* GIVE UP, with Cubo beside it: he wells up on the pause, and cries when it is pressed */
+.rush-give { display: flex; align-items: center; justify-content: center; gap: 4px; margin-top: 2px; }
+.rush-give > .rush-cubo-at { width: 48px; height: 48px; flex: none; }
+.rush-give > .rush-cubo-at > .cubo { transform: scale(0.375); transform-origin: 0 0; }
+.rush-card .rush-cubo-row { display: flex; justify-content: center; padding: 4px 0 10px; }
+.rush-card .rush-cubo-row > .rush-cubo-at { width: 64px; height: 64px; }
+.rush-card .rush-cubo-row > .rush-cubo-at > .cubo { transform: scale(0.5); transform-origin: 0 0; }
