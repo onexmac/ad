@@ -45,7 +45,10 @@ function showResult(){
 }
 function hideResult(){clearTimeout(resultTimer);$('bar').classList.remove('open');$('result').style.height='0px';rs.style.setProperty('--lift','0px')}
 let holdGather=false;
-const CROWN_HINT=4;   // how many puzzles show the red far rail
+const CROWN_HINT=4;   // how many puzzles show the red mark on the far rail
+// the column the pawn is crowned in, on the puzzle's own line: the rail above that square is the one marked
+// (Marcos, 17 Dec: "just the bar above the block")
+function crownCol(q){let h=q.start.indexOf('*');for(const [f,t] of q.line||[]){if(f===h)h=t;if(h<q.n)return h%q.n}return -1}
 function open(i){
  if(gest)cancelDrag(false);waiting=null;
  clearTimeout(eatTimer);hideResult();clearTimeout(evaTimer);evaText='';if(log.active())log.end('left');busy=false;taken='';ending=false;took=gave=0;history=[];index=i;p=puzzles[i];state=p.start;count=0;selected=-1;crowned=false;saved.at=i;keep();
@@ -55,7 +58,7 @@ function open(i){
  document.documentElement.dataset.tray=key;document.dispatchEvent(new CustomEvent('tray',{detail:key}));
  // the first puzzles stain the far rail red where the pawn is crowned, until the goal is learnt (Marcos, 17 Dec: "This
  // part ought to be red so player knows that's where the pawn needs to go ... the rest won't need them")
- board.parentElement.classList.toggle('crown-hint',i<CROWN_HINT);
+ const cc=i<CROWN_HINT?crownCol(p):-1;board.parentElement.classList.toggle('crown-hint',cc>=0);board.parentElement.style.setProperty('--cc',Math.max(0,cc));
  defend(i);
  $('label').textContent='Puzzle '+pad(i)+(p.name?' · '+p.name:'');$('count').textContent=pad(i)+' / '+pad(puzzles.length-1);
  render();
@@ -494,7 +497,7 @@ function shelf(){
  $('box').innerHTML=puzzles.map((q,i)=>{
   const cells=[...q.start].map((t,j)=>`<i class="${j===q.goal?'g ':''}${t==='_'?'x':t==='#'?'w':(q.rise||[]).some(r=>r[0]===j)?'r'+(t==='*'?' h':isBlack(t)?' s':t!=='.'?' p':''):t==='*'?'h':isBlack(t)?'s':t!=='.'?'p':''}"></i>`).join('');
   const b=saved.best[i],st=saved.stars3[i]||0;
-  return `<button class="tile${i===index?' current':''}" type="button" data-l="${i}"><span class="mini${i<CROWN_HINT?' crown':''}"><span class="mini-grid">${cells}</span></span><b>${pad(i)}<small class="${b?'done':''}" aria-label="${st?st+' stars':'not solved'}">${st?'★'.repeat(st)+'☆'.repeat(3-st):'—'}</small></b></button>`;
+  return `<button class="tile${i===index?' current':''}" type="button" data-l="${i}"><span class="mini${i<CROWN_HINT&&crownCol(q)>=0?' crown':''}" style="--cc:${Math.max(0,crownCol(q))}"><span class="mini-grid">${cells}</span></span><b>${pad(i)}<small class="${b?'done':''}" aria-label="${st?st+' stars':'not solved'}">${st?'★'.repeat(st)+'☆'.repeat(3-st):'—'}</small></b></button>`;
  }).join('');
 }
 function show(v){
