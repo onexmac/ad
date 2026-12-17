@@ -84,6 +84,7 @@
      fire, the candy and the chrome as they are ("later ones keep their og colors like the candy cane") */
   --rush-steel-1: #f4f7fb; --rush-steel-2: #c9d3e1; --rush-steel-3: #97a6bd; --rush-steel-4: #6b7b97; --rush-steel-side: #101826;
   --rush-steel: #a9b7cc; --rush-steel-ink: #0a111c;
+  --rush-give: #e0646f; --rush-give-ink: #ffffff;                 /* Easy's GIVE UP: a soft red, white on it */
   --rush-peri: #8f9bff; --rush-peri-ink: #060a2a; --rush-peri-panel: rgba(6, 8, 34, 0.92);
   --rush-frost: #cbd8ea; --rush-frost-ink: #0b1220; --rush-frost-panel: rgba(8, 12, 22, 0.92);
 }
@@ -503,6 +504,10 @@
   touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .rush-key-quit:active { transform: translateY(4px); }
 .rush-key-quit:focus-visible { outline: 2px solid var(--rush-gold); outline-offset: 2px; }
+/* Easy's GIVE UP (Marcos, 17 Dec: "a tad bigger, filled soft red button with text in white. More padding there"): a
+   soft red plate in steps, white letters, room round it */
+.rush-key-give { margin-top: 16px; padding: 16px 32px; background: var(--rush-give); color: var(--rush-give-ink);
+  clip-path: polygon(4px 0, calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 4px), 0 calc(100% - 4px), 0 4px, 4px 4px); }
 /* ADVANCE RE-ROLL! (Marcos, 6 Dec: "very over the top the mix up of titles when we show re-roll"): the screen shakes,
    the poster runs through every colour, the game's titles flick through the letters and its rows turn as a cube's
    layers do until the words come out, then it slams */
