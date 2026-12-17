@@ -22,7 +22,7 @@ const js = await esbuild.build({
   write: false,
   format: "iife",
   target: "es2020",
-  loader: { ".png": "dataurl" },
+  loader: { ".png": "dataurl", ".jpg": "dataurl" },
 });
 const css = fs.readFileSync(path.join(ROOT, "app/(ninja-tower)/kit/ninja-tower/globals.css"), "utf8");
 const page = `<!DOCTYPE html>
