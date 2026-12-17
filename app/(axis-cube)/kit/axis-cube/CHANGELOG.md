@@ -126,7 +126,7 @@ Asked by Marcos, 17 Dec: "Two things below the stage box the bee should be visib
 
 - **Before.** While Rush or Easy Mode was on, the bee was hidden with the app's own corner HUD, so a player stuck in a run had no way to report it.
 - **Now.** In Rush and Easy Mode the bee shows under the stage box, its left on the box's, and works as it does everywhere: press and hold to report. Its dot follows it there.
-- **Tested** on eva01, Easy Mode at stage 6: the bee shows 10 px under the stage box, aligned to its left. No errors.
+- **Tested** on eva01, Easy Mode at stage 6: the bee shows 10 px under the stage box, aligned to its left. No errors. ([#538](https://github.com/onexmac/nerv/pull/538))
 
 ## 4.7.3 · 2026-12-17 13:35
 
@@ -138,7 +138,7 @@ Reported by Marcos, 17 Dec: "There's a bug that just happen on easy mode, stage 
 - **The logs.** Telemetry keeps no Rush stages and no visit without a bug report, and there was none (the bee was hidden), so this run couldn't be read back. The cause was found in the code.
 - **Now.** A Skewb turn tells Rush it turned, as the cube's and the Square-1's do, and a stage it makes clears and moves on.
 - **Don't** give a new kind of turn its own finish without the hooks every turn calls; and don't test a stage with the cheat alone: turn it.
-- **Tested** on eva01: Easy Mode to stage 6, the Skewb one turn from made, turned by hand: the stage cleared. No errors.
+- **Tested** on eva01: Easy Mode to stage 6, the Skewb one turn from made, turned by hand: the stage cleared. No errors. ([#538](https://github.com/onexmac/nerv/pull/538))
 
 ## 4.7.2 · 2026-12-17 11:36
 
