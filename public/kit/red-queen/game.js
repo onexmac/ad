@@ -87,14 +87,14 @@ function render(){
   // the lower right corner like a chess board"); under the pieces, in the other square colour, drawn into the tray's tilt
   const cls=['cell'];
   const up=!wall&&(p.rise||[]).find(r=>r[0]===i&&r[1]>=count),left=up?up[1]-count:0;
-  if(wall)cls.push('wall');if(goal)cls.push('goal');if(up)cls.push('riser',left<=1?'due':left===2?'near':'far');if(Math.floor(i/p.n)===rows()-1||state[i+p.n]==='_')cls.push('ledge');if(i===selected)cls.push('selected');
+  if(wall)cls.push('wall');if(goal)cls.push('goal');if(up)cls.push('riser');if(up&&left<=1)cls.push('due');if(Math.floor(i/p.n)===rows()-1||state[i+p.n]==='_')cls.push('ledge');if(i===selected)cls.push('selected');
   if(options.includes(i)){cls.push('legal');if(isBlack(t))cls.push('take');const next=apply(state,selected,i,p),r=!solved(next,p)&&reply(next,p);if(r&&(r.to===i||r.hero))cls.push('risk')}
   const promoting=red&&crowned;if(promoting)cls.push('promoting');
   const key=t!=='.'&&!wall?(promoting?'p':asset(kind,red)):'';
   const label=t==='.'?'empty':wall?'block':(hero&&!red?'your pawn':red?'red queen':(isBlack(t)?'black ':'')+({P:'pawn',R:'rook',B:'bishop',N:'knight',Q:'queen'})[kind.toUpperCase()]);
   return `<button type="button" class="${cls.join(' ')}" data-i="${i}" style="--c:${i%p.n};--r:${Math.floor(i/p.n)}" aria-label="${'ABCD'[i%p.n]}${rows()-Math.floor(i/p.n)}, ${label}${goal?', red square':''}${up&&left?`, a block rises in ${left} move${left>1?'s':''}`:''}">`
    +(wall?'':`<span class="coord${(i%p.n+Math.floor(i/p.n))%2?' on-dark':''}" aria-hidden="true">${'abcd'[i%p.n]}${rows()-Math.floor(i/p.n)}</span>`)
-   +(up?`<span class="slot" aria-hidden="true"><b>${left||''}</b></span>`:'')
+   +(up?'<span class="slot" aria-hidden="true"></span>':'')
    +(wall?'<span class="shade block"></span><span class="figure block"><i class="ft"></i><i class="tp"></i></span>':'')
    +(key?`<span class="shade"><img src="shadows/${key}.webp" alt="" draggable="false" onerror="this.parentNode.remove()"></span><span class="figure"><img src="${art(key)}" alt="" draggable="false"><i class="ft"></i><i class="tp"></i></span>`:'')
    +(hero&&!done&&t==='*'?'<span class="hero-dot"></span>':'')+'</button>';
