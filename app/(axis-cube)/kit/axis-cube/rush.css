@@ -79,6 +79,13 @@
      and START's ring, fill and triangle when Easy is the one picked */
   --rush-ice-1: #f2fbff; --rush-ice-2: #a8e0ff; --rush-ice-3: #4f9cff; --rush-ice-4: #2456d6; --rush-ice-side: #041033;
   --rush-ice-scan: rgba(0, 10, 40, 0.38); --rush-ice: #8fd0ff; --rush-ice-ink: #031028; --rush-ice-panel: rgba(3, 12, 34, 0.92);
+  /* and inside an Easy run (Marcos, 17 Dec: "Instead of yellow in the ui, blueish gray on easy mode once inside"): the
+     big words in steel, blue-grey for the gold; its later colours (lightning, Beat Beat) in its own blues, and the
+     fire, the candy and the chrome as they are ("later ones keep their og colors like the candy cane") */
+  --rush-steel-1: #f4f7fb; --rush-steel-2: #c9d3e1; --rush-steel-3: #97a6bd; --rush-steel-4: #6b7b97; --rush-steel-side: #101826;
+  --rush-steel: #a9b7cc; --rush-steel-ink: #0a111c;
+  --rush-peri: #8f9bff; --rush-peri-ink: #060a2a; --rush-peri-panel: rgba(6, 8, 34, 0.92);
+  --rush-frost: #cbd8ea; --rush-frost-ink: #0b1220; --rush-frost-panel: rgba(8, 12, 22, 0.92);
 }
 
 /* The three faces, the app's own (public/kit/axis-cube), cut down to what Rush says. All OFL. */
@@ -268,6 +275,16 @@
 .rush-root.rush-purple { --rush-green: var(--rush-purple); --rush-green-ink: var(--rush-purple-ink); --rush-panel: var(--rush-purple-panel); }
 .rush-root.rush-volt { --rush-green: var(--rush-volt); --rush-green-ink: var(--rush-volt-ink); --rush-panel: var(--rush-volt-panel); --rush-zap: var(--rush-volt); }
 .rush-root.rush-bolt { --rush-green: var(--rush-bolt); --rush-green-ink: var(--rush-bolt-ink); --rush-panel: var(--rush-bolt-panel); --rush-zap: var(--rush-bolt); }
+/* an Easy run's first three colours: ice for the poster's green, periwinkle for the Beat Beat blue, frost for the
+   lightning's yellow; the words in steel and blue-grey for gold, the bursts in the deep blue of its title. From the
+   fire on, the run wears Rush's own. */
+.rush-root.rush-easy:not(.rush-fire, .rush-candy, .rush-chrome) {
+  --rush-green: var(--rush-ice); --rush-green-ink: var(--rush-ice-ink); --rush-panel: var(--rush-ice-panel);
+  --rush-gold: var(--rush-steel); --rush-dot: var(--rush-sky-dot); --rush-wine: var(--rush-sky-wine); --rush-scan: var(--rush-ice-scan); }
+.rush-root.rush-easy.rush-blue { --rush-green: var(--rush-peri); --rush-green-ink: var(--rush-peri-ink); --rush-panel: var(--rush-peri-panel); }
+.rush-root.rush-easy.rush-volt { --rush-green: var(--rush-frost); --rush-green-ink: var(--rush-frost-ink); --rush-panel: var(--rush-frost-panel); --rush-zap: var(--rush-frost); }
+.rush-root.rush-easy:not(.rush-fire, .rush-candy, .rush-chrome) .rush-w:not(.rush-hot) {
+  --rush-b1: var(--rush-steel-1); --rush-b2: var(--rush-steel-2); --rush-b3: var(--rush-steel-3); --rush-b4: var(--rush-steel-4); --rush-sd: var(--rush-steel-side); }
 /* the fire stages' red (17 and 18): the panels' rings burn from the bottom (Marcos, 6 Dec: "The red borders of the fire
    ui should have white yellow at the bottom and waving like fire gas", then, of three ways to paint it, "Dither"):
    white at the bottom, then yellow, then orange, red to the top, the bands joined by a checker a pixel high, the
