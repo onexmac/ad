@@ -1,0 +1,411 @@
+// eva01: the board in live 3D (Marcos, 17 Dec: "That's why I wanted a 3d approach"; "it gotta look like I want to lick
+// the wood"). The game is untouched: it still lays out, moves and animates its pieces in the page as before, only
+// unseen. Every frame this reads where each of them stands (a marker at its foot and one at its crown, so every
+// slide, nudge, kick, tip and float the game plays comes through as it is) and stands the real model there, in one
+// scene with the tray, lit by a window: shadows fall on the rim, the stones and each other, and the rim hides what
+// stands behind it.
+//
+// The tray itself is the Blender render (Cycles, scanned veneer): no live renderer draws wood that well. The scene
+// holds the same tray, unseen, to take the pieces' shadows and to stand in front of what is behind the rim. Two
+// canvases, one scene: the one under the page lays every live shadow on the rendered tray, the marks the game draws
+// on the squares (targets, dots, names) sit on top of it, as paint on wood; the one over the page draws the pieces
+// and stones, hidden where the rim stands in front of them, lit by a panorama of the render's own room.
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
+import {MeshoptDecoder} from 'three/examples/jsm/libs/meshopt_decoder.module.js';
+import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
+import {HDRLoader} from 'three/examples/jsm/loaders/HDRLoader.js';
+
+// ---- loading: every asset is counted, and the loading screen lifts only on a board that is all there (Marcos, 17
+// Dec: "Assets must be in place after loading"): the models, every scan of wood, the room, each tray's renders
+// each weighed roughly by its size, so the pill fills as the bytes arrive, not the files
+const want = new Map(), got = new Map(), pending = [], sum = m => [...m.values()].reduce((a, b) => a + b, 0);
+function track(name, p, w = 1) {
+  want.set(name, w);
+  const done = () => {got.set(name, w); document.dispatchEvent(new CustomEvent('rq-progress', {detail: sum(got) / sum(want)}))};
+  p.then(done, done); pending.push(p); return p;
+}
+const assets = track('models', import('./assets3d.js'), 24);
+const bytes = async path => {const b = atob((await assets).files[path]), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u.buffer};
+const E = 52 * Math.PI / 180, sinE = Math.sin(E), cosE = Math.cos(E);
+const S = .9, FIELD = 4 * S, DEPTH = 5 * S, FY = .7185;      // FY: where a sprite's foot sits down its frame (sprites.js)
+const $ = id => document.getElementById(id);
+const board = $('board'), kicks = $('kicks'), under = $('glUnder'), over = $('glOver'), shell = board.parentElement;
+const dark = matchMedia('(prefers-color-scheme: dark)');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+
+// ---- the light: a window on the left, behind; the room fills the rest
+const scene = new THREE.Scene();
+const sun = new THREE.DirectionalLight(0xfff1e0, 2.6);
+sun.position.set(-6.4, 9, -2.2); sun.castShadow = true;
+Object.assign(sun.shadow.camera, {left: -3.6, right: 3.6, top: 3.6, bottom: -3.6, near: 1, far: 20});
+sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 4; sun.shadow.blurSamples = 16; sun.shadow.bias = -.0004; sun.shadow.normalBias = .015;
+scene.add(sun, sun.target);
+// the piece in hand throws its shadow by a lamp that lights nothing, standing where the window is but near: lifted, the
+// piece comes closer to it, so its shadow grows, and goes softer and fainter (Marcos, 17 Dec: "when I lift the piece
+// its shadow should blur a tiny bit and lose strength"; "lifted is closer to the source so it should be casting a
+// bigger shadow and blurrier one"). On the wood, the lamp's shadow is the window's. Layer 1 is the piece in hand; layer
+// 31 holds nothing, a shadow switched off.
+const handSun = new THREE.SpotLight(0xffffff, 0, 0, .4, 0, 0); handSun.castShadow = true;
+handSun.shadow.camera.near = .3; handSun.shadow.camera.far = 20;
+handSun.shadow.mapSize.set(1024, 1024); handSun.shadow.blurSamples = 16; handSun.shadow.bias = -.0004; handSun.shadow.normalBias = .015;
+handSun.shadow.camera.layers.set(31); scene.add(handSun, handSun.target);
+let lift = -1; const handAt = new THREE.Vector3();
+// (a shadow camera that sees layer 0 alone takes the view's layers instead: layer 30, empty, keeps the window's to its own)   // how high the piece in hand is, 0 on the wood to 1 at full lift; -1 none
+const sky = new THREE.HemisphereLight(0xfff4e6, 0x3a2a1c, .05); scene.add(sky);
+// the render's two others: a cool fill from the front right, a rim from behind on the right
+const fill = new THREE.DirectionalLight(0xe8efff, .45); fill.position.set(2, 4, 9);
+const rim = new THREE.DirectionalLight(0xfff4e6, .7); rim.position.set(4, 4.5, -6.5); scene.add(fill, rim);
+const Q = new URLSearchParams(location.search), q = (k, d) => Q.has(k) ? +Q.get(k) : d;
+
+// ---- the tilt (Marcos, 17 Dec: "I would like the lighting to change based on accelerometer"). Tipping the phone tips
+// the board under the room's window: the window's light, the lacquer's glow and every shadow swing with it. The pose
+// you hold drifts to level over a few seconds, so only a turn of the hand reads as a tilt. Without a sensor (a
+// computer), the pointer leans the light a little instead.
+const clamp = v => Math.max(-1, Math.min(1, v));
+const tilt = {x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0}; let rest = null, sensing = false;
+function orient(e) {
+  if (e.beta == null || e.gamma == null) return; sensing = true;
+  const a = screen.orientation?.angle ?? window.orientation ?? 0;
+  let g = e.gamma, b = e.beta;
+  if (a === 90) [g, b] = [b, -g]; else if (a === -90 || a === 270) [g, b] = [-b, g];
+  if (!rest) rest = [g, b];
+  rest[0] += (g - rest[0]) * .004; rest[1] += (b - rest[1]) * .004;
+  // the board's right side going down turns the room the other way about it: the window drops toward the left edge
+  tilt.tx = clamp(-(g - rest[0]) / 20); tilt.ty = clamp(-(b - rest[1]) / 16);
+}
+let asked = false;
+function ask() {
+  if (asked) return; asked = true;
+  const D = window.DeviceOrientationEvent;
+  if (D?.requestPermission) D.requestPermission().then(r => {if (r === 'granted') addEventListener('deviceorientation', orient)}).catch(() => {});
+}
+if (window.DeviceOrientationEvent && !DeviceOrientationEvent.requestPermission) addEventListener('deviceorientation', orient);
+else for (const t of ['touchend', 'click']) addEventListener(t, ask, {passive: true});
+addEventListener('pointermove', e => {
+  if (sensing || e.pointerType !== 'mouse') return;
+  tilt.tx = clamp((e.clientX / innerWidth - .5) * 1.2); tilt.ty = clamp((e.clientY / innerHeight - .5) * 1.2);
+}, {passive: true});
+if (Q.has('tilt')) {const [x, y] = Q.get('tilt').split(',').map(Number); tilt.tx = tilt.x = x; tilt.ty = tilt.y = y; sensing = true}
+function lean(dt) {   // critically damped: the light follows the hand with weight, and never overshoots
+  const k = 45, c = 2 * Math.sqrt(k);
+  for (let i = 0; i < 4; i++) {
+    const h = dt / 4;
+    tilt.vx += (k * (tilt.tx - tilt.x) - c * tilt.vx) * h; tilt.x += tilt.vx * h;
+    tilt.vy += (k * (tilt.ty - tilt.y) - c * tilt.vy) * h; tilt.y += tilt.vy * h;
+  }
+}
+// how much of each render of the tray: its window at the middle, left, right, toward you, away
+const STATES = {c: [0, 0], l: [0, -24], r: [0, 24], f: [18, 0], b: [-18, 0]};
+function weights(x, y) {
+  const w = {r: Math.max(x, 0), l: Math.max(-x, 0), f: Math.max(y, 0), b: Math.max(-y, 0)};
+  w.c = Math.max(0, 1 - w.r - w.l - w.f - w.b); const sum = w.c + w.r + w.l + w.f + w.b;
+  for (const k in w) w[k] /= sum; return w;
+}
+// the window where the render had it (Blender's axes), turned as the tray was turned for each render, in the scene's
+const WIN = new THREE.Vector3(-6.4, 2.2, 9.0);
+function windowAt(w) {
+  const v = new THREE.Vector3();
+  for (const [k, [rx, ry]] of Object.entries(STATES)) v.addScaledVector(WIN.clone().applyEuler(new THREE.Euler(rx * Math.PI / 180, ry * Math.PI / 180, 0)), w[k]);
+  return new THREE.Vector3(v.x, v.z, -v.y);
+}
+const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, .1, 60);
+
+function renderer(canvas) {
+  const r = new THREE.WebGLRenderer({canvas, antialias: true, alpha: true});
+  r.setClearColor(0, 0); r.outputColorSpace = THREE.SRGBColorSpace;
+  r.toneMapping = THREE.NeutralToneMapping; r.toneMappingExposure = q('exp', .92);
+  r.shadowMap.enabled = true; r.shadowMap.type = THREE.VSMShadowMap;
+  r.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  const pm = new THREE.PMREMGenerator(r); r.env = pm.fromScene(new RoomEnvironment(), .04).texture; pm.dispose();
+  return r;
+}
+const rUnder = renderer(under), rOver = renderer(over);
+// the room the tray was rendered in, seen from just above the squares: the window, the fill and the rim in it, so a
+// piece's coat shines where the render's would
+track('room', bytes('tex/room.hdr'), 2).then(buf => {
+  const hl = new HDRLoader(), t = new THREE.DataTexture(); hl._applyTexData(t, hl.parse(buf)); t.needsUpdate = true;
+  t.mapping = THREE.EquirectangularReflectionMapping;
+  for (const r of [rUnder, rOver]) {const pm = new THREE.PMREMGenerator(r); r.env = pm.fromEquirectangular(t).texture; pm.dispose()}
+  t.dispose(); dirty = 6;
+});
+scene.environmentRotation.y = q('envRot', 0) * Math.PI / 180; scene.environmentIntensity = q('envI', .45);
+
+// ---- the woods: scans (Poly Haven, CC0) of real veneer, each with its colour, its grain's relief and its sheen
+const tl = new THREE.TextureLoader(), maxAniso = rUnder.capabilities.getMaxAnisotropy();
+const tex = (name, srgb) => {let t; track(`tex/${name}`, new Promise(ok => {t = tl.load(`tex/${name}.webp`, () => {dirty = 6; ok()}, undefined, ok)}));
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = maxAniso; if (srgb) t.colorSpace = THREE.SRGBColorSpace; return t};
+const scans = {};
+// a name ending in :dye is that wood under the night's stain: its grain's light and dark only, the colour the dye's
+const scan = n => scans[n] ??= (([w, dye]) => ({map: tex(`${w}${dye ? '-dye' : ''}-diff`, true), normalMap: tex(`${w}-nor_gl`), roughnessMap: tex(`${w}-rough`)}))(n.split(':'));
+// finished wood: a waxed, buffed coat over the grain
+function wood(n, tint, o = {}) {
+  return new THREE.MeshPhysicalMaterial({...scan(n), color: new THREE.Color(...tint), roughness: o.rough ?? .62,
+    normalScale: new THREE.Vector2(o.relief ?? .55, o.relief ?? .55), clearcoat: o.coat ?? .55, clearcoatRoughness: o.coatRough ?? .28,
+    sheen: o.sheen ?? .15, sheenRoughness: .6, sheenColor: new THREE.Color(1, .92, .8), envMapIntensity: q('env', 1) * (o.env ?? .32), specularIntensity: .6});
+}
+const THEMES = {
+  light: {frame: ['teak_veneer', [1.05, 1.2, 1.8]],
+          red: ['sapele_veneer_02', [.95, .2, .14]], box: ['white_maple_veneer', [.93, .76, .5]], ebony: ['flamed_black_veneer', [.2, .19, .21]],
+          crimson: ['sapele_veneer_02', [.85, .12, .1]], sun: 3.2, sky: .12, shade: [.12, .06, .03], shadeA: .5},
+  dark: {frame: ['teak_veneer:dye', [.146, .19, .29]],
+         red: ['sapele_veneer_02', [.85, .2, .16]], box: ['white_maple_veneer', [1.0, .84, .58]], ebony: ['flamed_black_veneer', [.4, .4, .46]],
+         crimson: ['sapele_veneer_02', [1.0, .2, .16]], sun: 2.8, sky: .1, shade: [.01, .02, .05], shadeA: .55},
+};
+let mats = null;
+// live shadows only on wood that faces the window: what is turned away from it is already dark in the render, and
+// there the soft shadow map draws a false band (Marcos, 17 Dec, the tray's front edge: "What is this weird line here?")
+function facing(m) {
+  m.onBeforeCompile = sh => {
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vFaceN;')
+      .replace('#include <defaultnormal_vertex>', '#include <defaultnormal_vertex>\nvFaceN = normalize(transformedNormal);');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vFaceN;')
+      .replace('gl_FragColor = vec4( color, opacity * ( 1.0 - getShadowMask() ) );',
+        '#if NUM_DIR_LIGHTS > 0\n float face = smoothstep(.02, .2, dot(normalize(vFaceN), directionalLights[0].direction));\n#else\n float face = 1.;\n#endif\n gl_FragColor = vec4(color, opacity * face * (1.0 - getShadowMask()));');
+  };
+  return m;
+}
+function dress() {
+  const t = THEMES[dark.matches ? 'dark' : 'light'];
+  const m = k => wood(t[k][0], t[k][1], k === 'box' || k === 'ebony' || k === 'crimson' ? {rough: .48, coat: .7, coatRough: .22, relief: .3, env: .4} : {});
+  mats = {block: m('frame'), box: m('box'), ebony: m('ebony'), crimson: m('crimson'),
+    catcher: facing(new THREE.ShadowMaterial({color: new THREE.Color(...t.shade), opacity: q('shade', t.shadeA)})),
+    lifted: facing(new THREE.ShadowMaterial({color: new THREE.Color(...t.shade), opacity: q('shade', t.shadeA)}))};
+  sun.intensity = q('sun', t.sun); sky.intensity = q('sky', t.sky); fill.intensity = q('fill', .45); rim.intensity = q('rim', .7);
+}
+dress();
+
+// ---- grain: the scans have no UVs to ride on, so each surface takes the wood laid the way a joiner would: boards along
+// their length, squares as a parquet, pieces turned with the grain running up them
+function boxUV(geo, k, scale = [1, 1, 1], along = () => 'x', off = [0, 0]) {
+  const p = geo.attributes.position, n = geo.attributes.normal, uv = new Float32Array(p.count * 2);
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i) * scale[0], y = p.getY(i) * scale[1], z = p.getZ(i) * scale[2], ax = Math.abs(n.getX(i)), ay = Math.abs(n.getY(i)), az = Math.abs(n.getZ(i));
+    let u, v;
+    if (ay >= ax && ay >= az) [u, v] = along(x, z) === 'x' ? [x, z] : [z, x];
+    else if (ax >= az) [u, v] = [z, y]; else [u, v] = [x, y];
+    uv[i * 2] = u * k + off[0]; uv[i * 2 + 1] = v * k + off[1];
+  }
+  geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+}
+function turnedUV(geo, k = .9) {
+  const p = geo.attributes.position, uv = new Float32Array(p.count * 2);
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i), y = p.getY(i), z = p.getZ(i), a = Math.atan2(x, z) / (2 * Math.PI) + .5;
+    uv[i * 2] = y * k; uv[i * 2 + 1] = a * 1.4;
+  }
+  geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+}
+
+// ---- the tray: its renders, summed by the tilt's weights (light adds up), drawn under everything on the lower canvas
+const LAYERS = ['room', ...Object.keys(STATES)];
+const trayMat = new THREE.ShaderMaterial({
+  uniforms: Object.fromEntries([...LAYERS.map(k => [k, {value: null}]), ['w', {value: new THREE.Vector4()}], ['wc', {value: 1}]]),
+  vertexShader: 'varying vec2 vUv; void main(){vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.);}',
+  fragmentShader: `uniform sampler2D room, c, l, r, f, b; uniform vec4 w; uniform float wc; varying vec2 vUv;
+    void main(){
+      vec4 base = texture2D(room, vUv);
+      vec3 lit = base.rgb + wc * texture2D(c, vUv).rgb + w.x * texture2D(l, vUv).rgb + w.y * texture2D(r, vUv).rgb
+               + w.z * texture2D(f, vUv).rgb + w.w * texture2D(b, vUv).rgb;
+      gl_FragColor = vec4(lit, base.a);
+      #include <colorspace_fragment>
+    }`,
+  transparent: true, toneMapped: false, depthTest: false, depthWrite: false,
+});
+const trayScene = new THREE.Scene(), trayCam = new THREE.OrthographicCamera(0, 1, 0, -1, -1, 1);
+const trayQuad = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), trayMat); trayScene.add(trayQuad);
+let relitKey = '', relit = false;
+// each tray's renders, fetched once and kept: the trays the puzzles use (a pawn's pocket and the red square's)
+const TRAYS = ['01', '02', '10'], relits = {};
+const relitOf = key => relits[key] ??= track(`relit/${key}`, Promise.all(LAYERS.map(n => new Promise((ok, no) =>
+  tl.load(`relit/${key}-${n}.webp`, t => {t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = maxAniso; ok([n, t])}, undefined, no)))), 5);
+const theme = () => dark.matches ? 'dark' : 'light';
+for (const k of TRAYS) relitOf(`${theme()}-${k}`);
+function relight() {
+  const key = `${theme()}-${trayKey}`;
+  if (!trayKey || key === relitKey) return relits[key]; relitKey = key;
+  return relitOf(key).then(ts => {
+    if (key !== relitKey) return;
+    for (const [n, t] of ts) trayMat.uniforms[n].value = t;
+    if (!relit) {relit = true; document.documentElement.classList.add('relit')}
+    dirty = 6;
+  }).catch(e => console.warn('relit tray', e));
+}
+
+// ---- models
+const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+const load = path => bytes(path).then(buf => new Promise((ok, no) => loader.parse(buf, '', g => ok(g.scene), no)));
+const trays = {}; let tray = null, trayKey = '';
+async function setTray(key) {
+  if (!key || key === trayKey) return; trayKey = key;
+  const g = trays[key] ??= await load(`models/tray-${key}.glb`).then(s => {
+    s.traverse(o => {
+      if (!o.isMesh) return;
+      // the render already shades the tray by itself; here it only takes the shadows of what stands on it
+      o.castShadow = false; o.receiveShadow = true;
+    });
+    return s;
+  });
+  if (trayKey !== key) return;
+  if (tray) scene.remove(tray); tray = g; scene.add(tray); paint(); dirty = 6; await relight();
+}
+function paint() {
+  tray?.traverse(o => {if (o.isMesh) o.material = mats.catcher});
+  for (const p of live.values()) p.obj.traverse(o => {if (o.isMesh) o.material = o.userData.body ? mats[p.body] : mats[p.accent]});
+}
+const kinds = {}; let blockModel = null;
+const ready = Promise.all([...'prbnq'].map(k => load(`models/piece-${k}.glb`).then(s => {
+  s.traverse(o => {if (o.isMesh) {turnedUV(o.geometry); o.userData.body = o.material.name === 'Body'}}); kinds[k] = s;
+})).concat(load('models/block.glb').then(s => {s.traverse(o => {if (o.isMesh) {o.userData.body = true; boxUV(o.geometry, .95, [o.scale.x, o.scale.y, o.scale.z])}}); blockModel = s})));
+
+// a soft dark where a piece meets the wood, under its live shadow
+const blob = (() => {
+  const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d');
+  const g = x.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, 'rgba(0,0,0,.55)'); g.addColorStop(.45, 'rgba(0,0,0,.28)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+  x.fillStyle = g; x.fillRect(0, 0, 128, 128); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  return new THREE.MeshBasicMaterial({map: t, transparent: true, depthWrite: false, toneMapped: false});
+})();
+const blobGeo = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2);
+
+// ---- the pieces, one model for each element the game draws
+const live = new Map();   // element -> {obj, shadow, key, body, accent, h}
+function make(key) {
+  const black = key.startsWith('black-'), red = key.startsWith('red-'), k = key === 'block' ? 'block' : key.slice(-1);
+  const obj = (k === 'block' ? blockModel : kinds[k]).clone(true);
+  const body = key === 'block' ? 'block' : black ? 'ebony' : red ? 'crimson' : 'box', accent = 'box';
+  obj.traverse(o => {if (o.isMesh) {o.castShadow = o.receiveShadow = true; o.material = o.userData.body ? (mats[body]) : mats[accent]}});
+  const shadow = new THREE.Mesh(blobGeo, blob); shadow.renderOrder = 1; shadow.position.y = .003;
+  const s = k === 'block' ? 1.05 : {p: .62, r: .7, b: .68, n: .7, q: .74}[k]; shadow.scale.set(s, 1, s);
+  scene.add(obj, shadow); obj.userData.key = key;
+  return {obj, shadow, key, body, accent, h: 0, k};
+}
+const keyOf = fig => fig.classList.contains('block') ? 'block' : (fig.querySelector('img')?.getAttribute('src') || '').match(/pieces\/(.+)-(front|left|right)\.webp/)?.[1];
+
+// ---- the camera: the render's own (52° up, straight down the board, no perspective), laid so the squares fall exactly
+// on the page's squares
+let scale = 1, origin = [0, 0];
+function frameCamera() {
+  const b = board.getBoundingClientRect(), c = under.getBoundingClientRect();
+  if (!b.width || !c.width) return false;
+  scale = b.width / FIELD; origin = [b.left + b.width / 2, b.top + b.height / 2];
+  const cx = c.left + c.width / 2, cy = c.top + c.height / 2, tx = (cx - origin[0]) / scale, tz = (cy - origin[1]) / (scale * sinE);
+  Object.assign(camera, {left: -c.width / 2 / scale, right: c.width / 2 / scale, top: c.height / 2 / scale, bottom: -c.height / 2 / scale});
+  camera.position.set(tx, 20 * sinE, tz + 20 * cosE); camera.lookAt(tx, 0, tz); camera.updateProjectionMatrix();
+  for (const r of [rUnder, rOver]) {const w = Math.round(c.width), h = Math.round(c.height); if (r.domElement.width !== Math.round(w * r.getPixelRatio())) r.setSize(w, h, false)}
+  const sh = shell.getBoundingClientRect();
+  Object.assign(trayCam, {left: 0, right: c.width, top: 0, bottom: -c.height}); trayCam.updateProjectionMatrix();
+  trayQuad.position.set(sh.left - c.left + sh.width / 2, -(sh.top - c.top + sh.height / 2), 0); trayQuad.scale.set(sh.width, sh.height, 1);
+  return true;
+}
+// a point on the page, and how high above the wood it stands, to the place on the board beneath it
+const ground = (x, y, h) => [(x - origin[0]) / scale, (y + h * cosE * scale - origin[1]) / (scale * sinE)];
+
+// where the finger is: a piece in hand hovers over it
+let finger = null;
+addEventListener('pointermove', e => {finger = [e.clientX, e.clientY]}, {passive: true});
+addEventListener('pointerdown', e => {finger = [e.clientX, e.clientY]}, {passive: true});
+
+let dirty = 6, last = performance.now(), sig = '';
+function place(fig, p, dt, mode) {
+  const ft = fig.querySelector('.ft')?.getBoundingClientRect(), tp = fig.querySelector('.tp')?.getBoundingClientRect();
+  if (!ft || !tp) return;
+  const fx = ft.left, fy = ft.top, vx = tp.left - fx, vy = tp.top - fy, rest = (fig.offsetHeight || 1) * FY;
+  let sc = Math.hypot(vx, vy) / rest, roll = Math.atan2(vx, -vy), h = 0, yaw = 0;
+  const cell = fig.parentElement;
+  if (mode === 'hand') {
+    const lifted = fig.closest('.lifted'), down = lifted.classList.contains('settle') || lifted.classList.contains('sliding');
+    const want = down || !finger ? 0 : Math.max(0, (finger[1] - fy) / (scale * cosE));
+    p.h += (want - p.h) * (down ? 1 - Math.exp(-dt / .07) : 1 - Math.exp(-dt / .045)); h = p.h;
+    yaw = -(parseFloat(lifted.style.getPropertyValue('--sway')) || 0) * Math.PI / 180 * 2.2; roll = 0; sc = 1;
+  } else if (cell?.classList.contains('promoting')) {
+    const r = cell.getBoundingClientRect(); h = Math.max(0, (r.top + r.height / 2 - fy)) / (scale * cosE);
+  } else if (mode === 'flying' || cell?.classList.contains('arrive')) {
+    const r = cell.getBoundingClientRect(), d = Math.hypot(fx - (r.left + r.width / 2), fy - (r.top + r.height / 2));
+    h = Math.min(1.1, d / scale * .55);
+  }
+  const [x, z] = ground(fx, fy, h), op = +getComputedStyle(fig).opacity * (mode === 'flying' ? +getComputedStyle(fig.parentElement).opacity : 1);
+  p.obj.position.set(x, h, z); p.obj.rotation.set(0, yaw, -roll); p.obj.scale.setScalar(sc);
+  p.hand = mode === 'hand'; if (p.hand && op > .02 && h / .9 > lift) {lift = Math.min(1, h / .9); handAt.set(x, 0, z)}
+  p.obj.visible = op > .02; p.shadow.visible = op > .02 && h < 1.5 && p.k !== 'block';
+  p.shadow.position.set(x, .003, z); p.shadow.material = blob; p.shadow.scale.setScalar(Math.max(0, 1 - h / .3) * (p.k === 'block' ? 1.05 : .7));   // the dark of a foot on wood: gone once it leaves it
+  sig += `${p.key}${x.toFixed(3)},${h.toFixed(3)},${z.toFixed(3)},${roll.toFixed(3)},${yaw.toFixed(3)},${sc.toFixed(3)},${op > .02};`;
+}
+
+let booted = false;
+function tick(now) {
+  requestAnimationFrame(tick);
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  if (!booted || !tray || !frameCamera()) return;
+  lean(dt);
+  sig = `${scale.toFixed(3)},${origin[0].toFixed(1)},${origin[1].toFixed(1)},${Math.round(tilt.x * 160)},${Math.round(tilt.y * 160)};`;   // a sensor's tremor below a step redraws nothing
+  const w = weights(tilt.x, tilt.y);
+  trayMat.uniforms.w.value.set(w.l, w.r, w.f, w.b); trayMat.uniforms.wc.value = w.c;
+  sun.position.copy(windowAt(w));
+  const rx = 18 * (w.f - w.b) * Math.PI / 180, ry = 24 * (w.r - w.l) * Math.PI / 180;
+  scene.environmentRotation.set(rx, q('envRot', 0) * Math.PI / 180, -ry);
+  const seen = new Set(); lift = -1;
+  const take = (fig, mode) => {
+    const key = keyOf(fig); if (!key) return;
+    let p = live.get(fig); if (p && p.key !== key) {scene.remove(p.obj, p.shadow); p = null}
+    if (!p) {p = make(key); live.set(fig, p)}
+    seen.add(fig); place(fig, p, dt, mode);
+  };
+  for (const fig of board.querySelectorAll('.figure')) take(fig, 'board');
+  for (const fig of kicks.querySelectorAll('.figure')) take(fig, 'flying');
+  for (const fig of document.querySelectorAll('.lifted .model')) take(fig, 'hand');
+  for (const [el, p] of live) if (!seen.has(el)) {scene.remove(p.obj, p.shadow); live.delete(el)}
+  if (sig === lastSig && dirty <= 0) return;
+  if (sig !== lastSig) dirty = 2; lastSig = sig; dirty--;
+  draw();
+}
+let lastSig = '';
+// the tray and its squares under the page's marks, the pieces over them
+function draw() {
+  const tw = [mats.catcher], pw = [mats.box, mats.ebony, mats.crimson, mats.block];
+  const set = (list, on) => {for (const m of list) {m.colorWrite = on; m.depthWrite = true}};
+  set(tw, true); for (const m of pw) {m.colorWrite = false; m.depthWrite = false}
+  scene.environment = rUnder.env;
+  rUnder.autoClear = true; if (relit) {rUnder.render(trayScene, trayCam); rUnder.autoClear = false}
+  const hands = [...live.values()].filter(p => p.hand);
+  const layer = m => {for (const p of hands) p.obj.traverse(o => o.layers.mask = m)};
+  camera.layers.enable(1);
+  layer(2);   // in hand: off the window's own shadow, onto its twin's
+  sun.shadow.camera.layers.set(0); sun.shadow.camera.layers.enable(30); handSun.shadow.camera.layers.set(31);
+  rUnder.render(scene, camera); rUnder.autoClear = true;
+  if (hands.length && lift >= 0) {
+    // the piece in hand's shadow alone, drawn over: a touch softer and fainter the higher it goes
+    // as it rises the lamp comes in and climbs toward overhead: the shadow grows a little and stays near where it
+    // stood, not thrown far off (Marcos: "a tad smaller and closer to the original shadow, not that far apart");
+    // at rest the lamp is far and on the window's line, the window's own shadow
+    const sd = sun.position.clone().normalize(), k = 1 - .5 * lift, u = new THREE.Vector3(sd.x * k, sd.y, sd.z * k).normalize();
+    handSun.target.position.copy(handAt); handSun.position.copy(handAt).addScaledVector(u, (q('lamp', 4.2) + 16 * (1 - lift) ** 2) / u.y);
+    handSun.target.updateMatrixWorld(); handSun.updateMatrixWorld();
+    handSun.shadow.radius = 3 + 5 * lift; mats.lifted.opacity = mats.catcher.opacity * (1 - .28 * lift);
+    sun.shadow.camera.layers.set(31); handSun.shadow.camera.layers.set(1);
+    for (const p of live.values()) p.shadow.visible = false;
+    tray?.traverse(o => {if (o.isMesh) o.material = mats.lifted});
+    rUnder.autoClear = false; rUnder.render(scene, camera); rUnder.autoClear = true;
+    tray?.traverse(o => {if (o.isMesh) o.material = mats.catcher});
+    sun.shadow.camera.layers.set(0); sun.shadow.camera.layers.enable(30); handSun.shadow.camera.layers.set(31);
+  }
+  layer(3);   // over the page, the piece in hand shades what stands below it as any other
+  set([...tw, mats.lifted], false); for (const m of pw) {m.colorWrite = true; m.depthWrite = true}
+  for (const p of live.values()) p.shadow.visible = false;
+  scene.environment = rOver.env; rOver.render(scene, camera);
+  for (const m of [...tw, mats.lifted]) m.colorWrite = true;
+}
+
+dark.addEventListener('change', () => {dress(); paint(); relight(); dirty = 6});
+document.addEventListener('tray', e => setTray(e.detail));
+track('fonts', document.fonts?.ready ?? Promise.resolve());
+for (const k of TRAYS) track(`tray-${k}`, load(`models/tray-${k}.glb`).then(s => (s.traverse(o => {if (o.isMesh) {o.castShadow = false; o.receiveShadow = true}}), trays[k] = s)));
+const frame = () => new Promise(r => requestAnimationFrame(() => r()));
+const settled = async () => {let n; do {n = pending.length; await Promise.allSettled(pending)} while (n !== pending.length)};
+track('pieces', ready).then(async () => {
+  await settled(); await setTray(document.documentElement.dataset.tray);
+  booted = true; dirty = 8;
+  // the page's own pictures step aside once the board stands in 3D, drawn once already
+  await frame(); await frame(); document.documentElement.classList.add('three'); await frame();
+}).catch(e => console.error('3D board did not load', e))
+  .finally(() => document.dispatchEvent(new CustomEvent('rq-ready')));
+requestAnimationFrame(tick);

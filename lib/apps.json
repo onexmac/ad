@@ -29,6 +29,12 @@
           "code": "app/(axis-cube)/kit/axis-cube"
         },
         {
+          "slug": "red-queen",
+          "name": "Red Queen",
+          "description": "Un puzzle de ajedrez de bolsillo en una bandeja de madera: mové las piezas por las reglas y subí al peón hasta coronarlo reina roja",
+          "code": "app/(red-queen)/kit/red-queen"
+        },
+        {
           "slug": "ex30",
           "name": "EX30",
           "description": "Mi Volvo EX30 en 3D, trazado de fotos, para diseñarle un livery",
