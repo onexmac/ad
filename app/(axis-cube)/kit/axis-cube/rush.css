@@ -69,9 +69,9 @@
   --rush-bd-yellow: #fdb93a; --rush-bd-yellow-hi: #ffe286; --rush-bd-yellow-lo: #b97c0c;
   --rush-bd-violet: #8f7bff; --rush-bd-magenta: #ff3fb4; --rush-bd-sun: #ffd21f;
   --rush-bd-metal: #23466a; --rush-bd-metal-2: #0f2038; --rush-bd-rib: #3a6690;
-  /* Cubo (Easy Mode, eva01): blocks in a blue ring, his face white, his body a pale blue, his ink, his mouth and his
+  /* Cubo (Easy Mode, eva01): blocks in a blue ring, his face white, his body a mid blue (darker since 17 Dec, against his white blocks), his ink, his mouth and his
      blush, and his tears; and Easy Mode's starburst, sky dots on a deep blue */
-  --rush-cubo-ring: #5b8fe6; --rush-cubo-face: #ffffff; --rush-cubo-body: #d6e5fb; --rush-cubo-shine: #ffffff;
+  --rush-cubo-ring: #5b8fe6; --rush-cubo-face: #ffffff; --rush-cubo-body: #a6c2f0; --rush-cubo-shine: #ffffff;
   --rush-cubo-ink: #141418; --rush-cubo-mouth: #c0645a; --rush-cubo-tongue: #ff9aa6; --rush-cubo-blush: #ffb3c4;
   --rush-cubo-tear: #8fdcff; --rush-cubo-tear2: #e6f7ff; --rush-cubo-line: #0a1630;
   --rush-sky-dot: #5fb8ff; --rush-sky-wine: #0a1a3a;
@@ -595,18 +595,11 @@
 /* Cubo (eva01; Marcos, 17 Dec), Easy Mode's: nine blocks of a cube's face, his face two of them wide (lib/axis-cube/
    cubo.js draws and moves him). A dark line a pixel of his own round him, and one more under, as round a word. */
 .cubo { position: relative; flex: none; line-height: 0; }
-/* his body: the bop he keeps up while he waits (a hop on a beat, leaning one way then the other), and each clack's lean
-   and hop, written by cubo.js on .cubo-sway; both from his feet */
+/* his body: a slow breath while he waits, no sway (Marcos, 17 Dec: "When it's idle it shouldn't sway that much. Just
+   when it's clacking"), and each clack's lean and hop, written by cubo.js on .cubo-sway; both from his feet */
 .cubo-bop, .cubo-sway { position: relative; transform-origin: 50% 100%; }
-.cubo.cubo-idle:not(.cubo-busy):not(.cubo-crying) .cubo-bop { animation: cubo-bop 0.9s cubic-bezier(.3,1.6,.5,1) infinite; }
-@keyframes cubo-bop {
-  0%, 100% { transform: translateY(0) rotate(0) scale(1, 1); }
-  12% { transform: translateY(0) rotate(0) scale(1.05, 0.95); }
-  30% { transform: translateY(calc(var(--cu) * -1.5)) rotate(-3deg) scale(0.98, 1.03); }
-  50% { transform: translateY(0) rotate(0) scale(1.04, 0.96); }
-  62% { transform: translateY(0) rotate(0) scale(1.05, 0.95); }
-  80% { transform: translateY(calc(var(--cu) * -1.5)) rotate(3deg) scale(0.98, 1.03); }
-}
+.cubo.cubo-idle:not(.cubo-busy):not(.cubo-crying) .cubo-bop { animation: cubo-bop 1.8s ease-in-out infinite; }
+@keyframes cubo-bop { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.015, 0.985); } }
 @media (prefers-reduced-motion: reduce) { .cubo .cubo-bop { animation: none !important; } }
 .cubo svg.cubo-wet { position: absolute; left: 0; top: 0; filter: none; }
 .cubo svg { display: block; overflow: visible;
