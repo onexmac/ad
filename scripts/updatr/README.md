@@ -4,11 +4,15 @@ One edition a week (Nº = ISO week), updated three times a day by
 `.github/workflows/updatr.yml` (started at 05:00, 12:00 and 18:00 in Costa Rica,
 an hour ahead, and held until 6 am, 1 pm and 7 pm: the 6 am edition, the 1 pm
 refresh and the 7 pm full edition), then committed to `main` on the hour, which
-deploys it. The portal's cron starts each run on the minute (`vercel.json`
-→ `app/(updatr)/kit/updatr/cron/[run]`, with a GitHub token in the Vercel
-project as `UPDATR_GITHUB_TOKEN`); GitHub's own schedule is only the backup,
-since it came hours late or not at all (8 Dec). A run started either way is
-`--due`: it stops when the day's edition is already made. The same system as Noticss (`scripts/noticss/`), shaped for
+deploys it. Updatr's clock starts each run on the hour
+(`.github/workflows/updatr-clock.yml`, 17 Dec): a run that waits inside GitHub
+for the next time, starts what is due (the edition, or the collector at :41
+every four hours) and starts the next clock, since GitHub starts a run another
+run asks for at once. The portal's cron would do the same (`vercel.json` →
+`app/(updatr)/kit/updatr/cron/[run]`) once the Vercel project has a GitHub
+token as `UPDATR_GITHUB_TOKEN`. GitHub's own schedule is only the backup,
+since it came hours late or not at all (8 Dec to 17 Dec). A run started any
+way is `--due`: it stops when the day's edition is already made. The same system as Noticss (`scripts/noticss/`), shaped for
 releases instead of storylines.
 
 | Step | File | What it does |
@@ -32,7 +36,7 @@ Rules carry the routine; a model only writes. Everything lives in GitHub
 |---|---|---|
 | Rules | `data/updatr/s2.json` | The feeds and which part of the mix each feeds; the followed games (Steam app ids, title patterns); what is never chosen (deals, guides, reviews, lists, business, hardware, film and TV); the signals a story earns points for; kinds; how many stories a run takes per part, scaled by the reader's mix; the month's cap. Edit these, not prompts. A feed that turns automated readers away is marked `off`, never read another way. |
 | Feeds | `s2/feeds.mjs` | RSS, Atom and Steam's news for the followed games, read with plain fetch, no packages: every story as one candidate (key, page, title, its first words, picture, video, date). |
-| Collector | `s2/collect.mjs` | Every four hours at :41 (`.github/workflows/updatr-s2.yml`, started by the portal's cron): reads the feeds and keeps what the rules would consider, so a feed that lists only its last few loses none between runs. |
+| Collector | `s2/collect.mjs` | Every four hours at :41 (`.github/workflows/updatr-s2.yml`, started by Updatr's clock): reads the feeds and keeps what the rules would consider, so a feed that lists only its last few loses none between runs. |
 | Store | `s2/store.mjs`, `app/(updatr)/kit/updatr/s2/route.ts` | Redis behind the portal's route: the collected stories (a hash a day, ten days), the month's spend (the ledger) and a run log. Only this repository's runs on `main` get in, by the token GitHub signs for them. `UPDATR_S2_LOCAL=<folder>` keeps it in a folder instead. |
 | Pick | `s2/rules.mjs` | Classify (a story naming a followed game is Watched's), drop, dedupe (same page, or titles sharing half their words: the others' pages become `also`), skip what the issue already tells, rank by points, cap each part by the reader's mix. Random takes only stories on the reader's top topics, two at most per outlet. |
 | Write | `s2/write.mjs` | One call at low effort: each chosen story's title, dek and body in the magazine's words, from its source text only; it may say a story is not news. Model: the repository variable `UPDATR_S2_MODEL`, else the default in the file. Without a key, past the cap, or on any failure: the feeds' own lines. |

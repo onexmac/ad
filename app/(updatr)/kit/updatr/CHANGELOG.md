@@ -70,8 +70,22 @@ The bugs Marcos reported come first in the version that fixed them: his words, t
 - **5.0.4** One memory and one check for every lane: a repeat is fixed where all posts pass, never in the lane it came through. What an issue let go is still seen.
 - **5.0.5** State is not news: a followed game gets a post only when something came out since last week's issue, never an estimate or last week's news restated.
 - **5.0.7** Answer "why don't I see it" from the page, never from the file: the app shows each day its own pieces, so check what the page showed on the day.
+- **5.1.2** A schedule GitHub runs when it can is no clock, and a fix that waits on a key only Marcos can make is no fix until he makes it: a run started by another run starts at once, so the clock lives inside GitHub.
 
-Still open: 2.5.9's clock waits for its GitHub token in the Vercel project (`UPDATR_GITHUB_TOKEN`); until then the editions come when GitHub's schedule sends them, late or not at all (8 Dec: the 1 pm and 7 pm runs never started; 10 Dec: all three came 13 to 14 hours late). Only Marcos can add it: a fine-grained token for onexmac/nerv (once onexmac/ad), Actions read and write, then a redeploy. 4.1.2: what threw inside the frame loop on the iPhone is not found yet; the guard keeps the app moving past it, and the lab's bench lists what it catches. 4.2.7: what leaves the snap off on the iPhone is not found yet; the guard carries the page back, and the lab's bench lists every mend.
+Still open: 2.5.9's clock on Vercel still waits for its GitHub token in the Vercel project (`UPDATR_GITHUB_TOKEN`: a fine-grained token for onexmac/nerv, Actions read and write, then a redeploy; only Marcos can add it). Since 5.1.2 the clock inside GitHub starts the runs without it; until that clock has run a few days, watch that each edition lands on its hour. 4.1.2: what threw inside the frame loop on the iPhone is not found yet; the guard keeps the app moving past it, and the lab's bench lists what it catches. 4.2.7: what leaves the snap off on the iPhone is not found yet; the guard carries the page back, and the lab's bench lists every mend.
+
+## 5.1.2 · 2026-12-17 10:15
+
+**Claude:** Updatr now owns a wristwatch. A small job waits inside GitHub, starts each edition and each story sweep right on its hour, then winds the next one. GitHub's own alarm clock stays plugged in as the backup.
+
+- **Bug fix.** Marcos, 17 Dec, the 6 am edition still not out at 9:46 am: "Why? I'm tired of this. Every single day", then "Do the GitHub clock"
+  - Cause: the editions run on GitHub's schedule (`.github/workflows/updatr.yml`), which GitHub starts when it can. Since 8 Dec they came 3 to 14 hours late or not at all: today's 6 am edition hadn't started by 9:46 am, and last night's 7 pm full one started at 11:41 pm. The fix from 8 Dec (2.5.9), the portal's cron on Vercel, fires on time but can start nothing: the Vercel project still has no GitHub key (`UPDATR_GITHUB_TOKEN`). The collector (`updatr-s2.yml`), due six times a day, ran two or three.
+  - Don't: never leave the editions to a schedule GitHub runs when it can, and never ship a fix that only works once Marcos does something, without saying every day that it still waits on him.
+- `.github/workflows/updatr-clock.yml`: a run that waits for the next time on Updatr's list, starts what is due then, and starts the next clock. The list is the edition at 5 am, 12 pm and 6 pm (made an hour ahead and held until 6, 1 and 7, as before; started with `due`, so a second start stops) and the collector at :41 every four hours. GitHub starts a run another run asks for at once, with the key every run holds (`GITHUB_TOKEN`, actions: write), so nothing waits on Marcos.
+- One clock at a time: a clock started while one waits is held, and the waiting one's own next run replaces it. A job runs six hours at most, so a longer wait is split, with ten minutes left to the second. GitHub's schedules stay as backups: the edition's, the collector's, and the clock's own every four hours, which only matters if the chain breaks.
+- The first clock is started by hand with this push. The next edition it starts is the 1 pm refresh, at 12:00.
+- Today's 6 am edition was started by hand at 9:48 am and went out at 9:54.
+- s2 Engine 0.9.0 shows the change. Shipped in one push with it. ([#533](https://github.com/onexmac/nerv/pull/533))
 
 ## 5.1.1 · 2026-12-16 22:16
 
