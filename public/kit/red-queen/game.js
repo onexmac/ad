@@ -119,8 +119,13 @@ const PROMOTE=1300;
 function promote(i){
  const c=board.children[i],fig=c?.querySelector('.figure'),img=fig?.querySelector('img'),sh=c?.querySelector('.shade img');if(!fig)return;
  if(reduce.matches){img.src=art('red-q');if(sh)sh.src='shadows/red-q.webp';c.classList.remove('promoting');return}
- setTimeout(()=>{img.src=art('red-q');if(sh)sh.src='shadows/red-q.webp';fig.classList.add('flash')},PROMOTE*.55);
- setTimeout(()=>{c.classList.remove('promoting');fig.classList.remove('flash')},PROMOTE);
+ // it starts once the pawn has landed: until then the square's own pawn is hidden under the one coming down onto it,
+ // its spin held at the start (style.css), so it never shows up already in the air (Marcos, 17 Dec: "There's a flicker
+ // before the red queen transformation happens")
+ const go=()=>{if(!c.isConnected)return;if(c.classList.contains('landing-piece')){requestAnimationFrame(go);return}
+  setTimeout(()=>{img.src=art('red-q');if(sh)sh.src='shadows/red-q.webp';fig.classList.add('flash')},PROMOTE*.55);
+  setTimeout(()=>{c.classList.remove('promoting');fig.classList.remove('flash')},PROMOTE)};
+ go();
 }
 // the win (Marcos, 17 Dec: "Once it reaches the red square it should fade in grow by square flap flap flap a red hue to
 // cover the whole board in red, the og red square becomes light that shines into the red queen, she should also do a spin
@@ -132,14 +137,17 @@ function celebrate(){
  const fl=$('flood'),g=p.goal,n=p.n,R=rows(),gr=Math.floor(g/n),gc=g%n;
  fl.style.gridTemplateColumns=`repeat(${n},minmax(0,1fr))`;fl.style.gridTemplateRows=`repeat(${R},minmax(0,1fr))`;
  fl.innerHTML=Array.from({length:n*R},(_,i)=>{const d=Math.max(Math.abs(Math.floor(i/n)-gr),Math.abs(i%n-gc));
-  return `<i class="${i===g?'g':''}" style="--fd:${i===g?0:140+(d-1)*120}ms"></i>`}).join('');
- fl.classList.add('on');
+  const fd=i===g?0:140+(d-1)*120;board.children[i]?.style.setProperty('--fd',`${fd}ms`);
+  return `<i class="${i===g?'g':''}" style="--fd:${fd}ms"></i>`}).join('');
+ // the 3D tray's own red renders flap in from this moment, ring by ring out from the red square
+ Object.assign(fl.dataset,{t0:performance.now()-(reduce.matches?5e3:0),gc,gr});
+ fl.classList.add('on');board.parentElement.classList.add('flooded');
  if(reduce.matches)return;
  const go=()=>{const c=board.children[g];if(!c||c.classList.contains('landing-piece')){requestAnimationFrame(go);return}
   c.classList.add('celebrate');setTimeout(()=>c.classList.remove('celebrate'),CELEBRATE)};
  setTimeout(go,220);
 }
-function unflood(){const fl=$('flood');fl.classList.remove('on');fl.innerHTML='';board.querySelector('.celebrate')?.classList.remove('celebrate')}
+function unflood(){const fl=$('flood');fl.classList.remove('on');fl.innerHTML='';board.parentElement.classList.remove('flooded');board.querySelector('.celebrate')?.classList.remove('celebrate')}
 function attempt(from,to){
  if(busy||solved(state,p)||!moves(state,p,from).includes(to)){selected=-1;render();return false}
  clearTimeout(evaTimer);evaText='';
@@ -162,11 +170,11 @@ function attempt(from,to){
  }else{
   const answer=()=>{const r=reply(state,p,true),go=r&&!r.none?r:null;
    log.turn({n:count,you:yours,black:go?{move:`${state[go.from]}${square(go.from,p)}-${square(go.to,p)}${go.quiet?'':' takes '+state[go.to]}`,why:go.why,weighed:go.options}:{move:'stays',why:r?.why,weighed:r?.options},board:go?go.b:state});
-   if(go){busy=true;eatTimer=setTimeout(()=>eat(go),reduce.matches?0:wait?120:crowned?PROMOTE+120:330)}else if(wait){busy=false;render();deadEnd()}};
+   if(go){busy=true;eatTimer=setTimeout(()=>eat(go),reduce.matches?0:wait?120:crowned?PROMOTE+320:330)}else if(wait){busy=false;render();deadEnd()}};
   const wait=!ready();
   // the blocks due at this move come up first, kicking what stands on them; then black answers
   const up=rise(state,p,count);
-  if(up.b!==state){busy=true;eatTimer=setTimeout(()=>{raise(up);if(lost(state)){busy=false;tally();deadEnd();return}busy=wait;whenReady(answer);if(!busy){tally();deadEnd()}},reduce.matches?0:crowned?PROMOTE+60:300)}
+  if(up.b!==state){busy=true;eatTimer=setTimeout(()=>{raise(up);if(lost(state)){busy=false;tally();deadEnd();return}busy=wait;whenReady(answer);if(!busy){tally();deadEnd()}},reduce.matches?0:crowned?PROMOTE+260:300)}
   else{if(wait)busy=true;whenReady(answer)}
  }
  render();kick(ghost,dx,dy,.06);if(!busy)deadEnd();return true;

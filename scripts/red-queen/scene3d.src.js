@@ -221,13 +221,34 @@ function turnedUV(geo, k = .9) {
 // ---- the tray: its renders, summed by the tilt's weights (light adds up), drawn under everything on the lower canvas
 const LAYERS = ['room', ...Object.keys(STATES)];
 const trayMat = new THREE.ShaderMaterial({
-  uniforms: Object.fromEntries([...LAYERS.map(k => [k, {value: null}]), ['w', {value: new THREE.Vector4()}], ['wc', {value: 1}]]),
+  uniforms: Object.fromEntries([...LAYERS.flatMap(k => [[k, {value: null}], [k + 'W', {value: null}]]), ['w', {value: new THREE.Vector4()}], ['wc', {value: 1}],
+    ['wt', {value: -1}], ['goal', {value: new THREE.Vector2()}]]),
   vertexShader: 'varying vec2 vUv; void main(){vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.);}',
-  fragmentShader: `uniform sampler2D room, c, l, r, f, b; uniform vec4 w; uniform float wc; varying vec2 vUv;
+  // the won tray (Marcos, 17 Dec: "real light on the square, render it ... it should also include the frame"): its own
+  // renders, the whole tray stained red and the red square a lamp, come in square by square in rings out from the red
+  // square, each flapping down from its top edge on a spring, the frame in squares of the same size as the rings reach it
+  fragmentShader: `uniform sampler2D room, c, l, r, f, b, roomW, cW, lW, rW, fW, bW; uniform vec4 w; uniform float wc, wt; uniform vec2 goal;
+    varying vec2 vUv;
     void main(){
       vec4 base = texture2D(room, vUv);
       vec3 lit = base.rgb + wc * texture2D(c, vUv).rgb + w.x * texture2D(l, vUv).rgb + w.y * texture2D(r, vUv).rgb
                + w.z * texture2D(f, vUv).rgb + w.w * texture2D(b, vUv).rgb;
+      if (wt >= 0.) {
+        // the squares as the renders lay them: the field from (128, 157.42) to (992, 1008.47) of the 1120 × 1290
+        // render, cut at (44, 71) to 1032 × 1058; four columns of 216 px, five rows of 170.21
+        vec2 cell = vec2((vUv.x * 1032. + 44. - 128.) / 216., ((1. - vUv.y) * 1058. + 71. - 157.42) / 170.21);
+        vec2 ic = floor(cell), fc = cell - ic;
+        float d = max(abs(ic.x - goal.x), abs(ic.y - goal.y));
+        float p = clamp((wt - (d < .5 ? .02 : .14 + (d - 1.) * .12)) / .46, 0., 1.), q = p - 1.;
+        float e = 1. + 2.70158 * q * q * q + 1.70158 * q * q;
+        float hw = .5 * mix(.35, 1., e);
+        float m = smoothstep(e + .02, e - .02, fc.y) * smoothstep(hw + .02, hw - .02, abs(fc.x - .5)) * min(1., p * 4.);
+        if (p >= 1.) m = 1.;
+        vec4 wb = texture2D(roomW, vUv);
+        vec3 won = wb.rgb + wc * texture2D(cW, vUv).rgb + w.x * texture2D(lW, vUv).rgb + w.y * texture2D(rW, vUv).rgb
+                 + w.z * texture2D(fW, vUv).rgb + w.w * texture2D(bW, vUv).rgb;
+        lit = mix(lit, won, m); base.a = mix(base.a, wb.a, m);
+      }
       gl_FragColor = vec4(lit, base.a);
       #include <colorspace_fragment>
     }`,
@@ -245,11 +266,20 @@ for (const k of TRAYS) relitOf(`${theme()}-${k}`);
 function relight() {
   const key = `${theme()}-${trayKey}`;
   if (!trayKey || key === relitKey) return relits[key]; relitKey = key;
+  // the won tray's renders follow the tray's own, fetched once it stands; until they are in, the page's flood stands in
+  document.documentElement.classList.remove('relit-win');
   return relitOf(key).then(ts => {
     if (key !== relitKey) return;
     for (const [n, t] of ts) trayMat.uniforms[n].value = t;
     if (!relit) {relit = true; document.documentElement.classList.add('relit')}
     dirty = 6;
+    relits[key + 'w'] ??= Promise.all(LAYERS.map(n => new Promise((ok, no) =>
+      tl.load(`relit/${key}w-${n}.webp`, t => {t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = maxAniso; ok([n, t])}, undefined, no))));
+    return relits[key + 'w'].then(ws => {
+      if (key !== relitKey) return;
+      for (const [n, t] of ws) trayMat.uniforms[n + 'W'].value = t;
+      document.documentElement.classList.add('relit-win');
+    });
   }).catch(e => console.warn('relit tray', e));
 }
 
@@ -305,6 +335,15 @@ function make(key) {
 const fades = new Set();
 function fade(p, op) {
   if (op >= .999 && !p.faded) return;
+  // back to whole: its own woods again, solid, casting (Marcos, 17 Dec: "There's a flicker before the red queen
+  // transformation happens ... Also when she is placed": a piece hidden under the one landing on it kept see-through
+  // copies of its woods once it showed again, drawn in the see-through pass)
+  if (op >= .999) {
+    p.obj.traverse(o => {if (o.isMesh) {o.material = o.userData.body ? mats[p.body] : mats[p.accent]; o.castShadow = true}});
+    for (const m of p.faded) {fades.delete(m); m.dispose()} p.faded = null; return;
+  }
+  // hidden outright (under a piece landing on its square): nothing to fade, it is simply not drawn
+  if (op <= .02 && !p.faded) return;
   if (!p.faded) {p.faded = []; p.obj.traverse(o => {if (o.isMesh) {const m = o.material.clone(); m.transparent = true; fades.add(m); p.faded.push(m); o.material = m}})}
   for (const m of p.faded) m.opacity = op;
   p.obj.traverse(o => {if (o.isMesh) o.castShadow = op > .45});
@@ -404,6 +443,12 @@ function tick(now) {
   winLamp.intensity = gl * q('lampI', 2.2);
   if (gl > 0) {const c = board.querySelector('.cell.goal')?.getBoundingClientRect(); if (c) {const [x, z] = ground(c.left + c.width / 2, c.top + c.height / 2, 0); winLamp.position.set(x, .14, z + S * .42)}}
   sig += `${gl.toFixed(2)};`;
+  // the won tray coming in: drawn every frame while its squares flap in, then held
+  const t0 = fl?.classList.contains('on') && document.documentElement.classList.contains('relit-win') ? +fl.dataset.t0 : NaN;
+  const wt = Number.isFinite(t0) ? window.__rqWt ?? Math.min(2.4, (now - t0) / 1000) : -1;   // __rqWt: a test's clock
+  trayMat.uniforms.wt.value = wt;
+  if (wt >= 0) trayMat.uniforms.goal.value.set(+fl.dataset.gc, +fl.dataset.gr);
+  sig += `${wt.toFixed(3)};`;
   const seen = new Set(); lift = -1;
   const take = (fig, mode) => {
     const key = keyOf(fig); if (!key) return;

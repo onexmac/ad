@@ -366,11 +366,32 @@ def scanwood(name, scan, tint, k=.4, turn=0, dye=False, rails=False, coat=.8):
     ln.new(bw2.outputs[0], bump.inputs['Height']); ln.new(bump.outputs[0], bs.inputs['Normal'])
     return m
 
+# the won tray (Marcos, 17 Dec: "real light on the square, render it, the light comes from the square itself, not a
+# cheap gradient, it should also include the frame ... shall we do a red board"): RS_WIN=1 stains every wood of the tray
+# red, frame and squares, and the red square becomes a lamp: its face glows and a light sits just above it, so the
+# rails, the squares around it and the frame catch its light as they would. Its light is the room's: it is on in the
+# room's render only, so the tilt layers add the window over it.
+WIN = os.environ.get('RS_WIN') == '1'
+WIN_SCAN = {'light': dict(frame=('teak_veneer', (.84, .17, .14)), a=('cherry_veneer', (.95, .19, .16)), b=('rosewood_veneer1', (.6, .1, .1), .24, 90)),
+            'dark':  dict(frame=('teak_veneer', (.1, .01, .01), .4, 0, True), a=('cherry_veneer', (.3, .025, .025), .4, 0, True),
+                          b=('rosewood_veneer1', (.15, .012, .014), .24, 90, True))}
+WIN_GLOW = []   # (light, emission node, strength): put out for the window's renders
+def lamp(m, th, x, y):
+    nt = m.node_tree; nd = nt.nodes; out = nd.get('Material Output'); bs = nd.get('Principled BSDF')
+    em = nd.new('ShaderNodeEmission'); em.inputs['Color'].default_value = (1, .58, .44, 1)
+    k = float(os.environ.get('RS_LAMPE', 1.5 if th == 'light' else .9)); em.inputs['Strength'].default_value = k
+    ad = nd.new('ShaderNodeAddShader'); nt.links.new(bs.outputs[0], ad.inputs[0]); nt.links.new(em.outputs[0], ad.inputs[1])
+    nt.links.new(ad.outputs[0], out.inputs['Surface'])
+    d = bpy.data.lights.new('Red square light', 'POINT'); d.color = (1, .62, .5); d.shadow_soft_size = .45
+    d.energy = float(os.environ.get('RS_LAMPW', 26 if th == 'light' else 9))
+    o = bpy.data.objects.new('Red square light', d); scene.collection.objects.link(o); o.location = (x, y, float(os.environ.get('RS_LAMPZ', .55)))
+    WIN_GLOW.append((o, em, k)); return o
+
 def build_board(th, pawn_col, goal_col):
     """the tray in one piece: a thick board, its rim standing proud of a well of sixteen squares, and below them a
     ledge of the rim's own wood with two pockets cut down to the squares: the pawn's and the red square"""
     t = THEMES[th]; objs = []
-    fw = scanwood(f'Frame {th}', *SCAN[th]['frame'], rails=True, coat=.65) if SCANS else boardwood(f'Frame {th}', *t['frame'])
+    fw = scanwood(f'Frame {th}', *(WIN_SCAN if WIN else SCAN)[th]['frame'], rails=True, coat=.65) if SCANS else boardwood(f'Frame {th}', *t['frame'])
     W = FIELD + 2 * RAIL; D = DEPTH + 2 * RAIL
     tray = rounded(W, D, CR, -T, RIM, 'Tray'); objs.append(tray)
     cutters = [rounded(FIELD + .01, FIELD + .01, .03, -.02, RIM + 1, 'Well', cy0=DEPTH/2 - FIELD/2)]
@@ -385,7 +406,10 @@ def build_board(th, pawn_col, goal_col):
     tray.data.materials.append(fw)
     for f in tray.data.polygons: f.use_smooth = True
     tray.modifiers.new('Normals', 'WEIGHTED_NORMAL')
-    if SCANS:
+    if SCANS and WIN:
+        ma = scanwood(f'Light squares {th}', *WIN_SCAN[th]['a']); mb = scanwood(f'Dark squares {th}', *WIN_SCAN[th]['b']); mr = scanwood(f'Red square {th}', *SCAN[th]['red'])
+        x, y = sq_center(4, goal_col); objs.append(lamp(mr, th, x, y))
+    elif SCANS:
         ma = scanwood(f'Light squares {th}', *SCAN[th]['a']); mb = scanwood(f'Dark squares {th}', *SCAN[th]['b']); mr = scanwood(f'Red square {th}', *SCAN[th]['red'])
     else:
         ma = boardwood(f'Light squares {th}', *t['a']); mb = boardwood(f'Dark squares {th}', *t['b'])
@@ -437,10 +461,13 @@ if 'layers' in WHAT:
             objs, cutters = build_board(th, int(key[0]), int(key[1])); card = glow_card(th); chome = card.location.copy()
             frame((0, -.25, -.1), 1120, 1290)
             def shot(name):
-                scene.render.filepath = os.path.join(OUT, 'layers', f'{th}-{key}-{name}.png'); bpy.ops.render.render(write_still=True)
+                if os.environ.get('RS_SHOTS') and name not in os.environ['RS_SHOTS'].split(): return
+                scene.render.filepath = os.path.join(OUT, 'layers', f'{th}-{key}{"w" if WIN else ""}-{name}.png'); bpy.ops.render.render(write_still=True)
             win.hide_render = card.hide_render = True; bg.inputs[1].default_value = sky
             for f in fills: f.hide_render = False
+            for o, em, k in WIN_GLOW: o.hide_render = False; em.inputs['Strength'].default_value = k
             shot('room')
+            for o, em, k in WIN_GLOW: o.hide_render = True; em.inputs['Strength'].default_value = 0
             win.hide_render = card.hide_render = False; bg.inputs[1].default_value = 0
             for f in fills: f.hide_render = True
             for name, (rx, ry) in TILT.items():
@@ -451,6 +478,7 @@ if 'layers' in WHAT:
             win.location = home; aim(win, (0, 0, 0)); bg.inputs[1].default_value = sky
             for f in fills: f.hide_render = False
             for o in objs + cutters + [card]: bpy.data.objects.remove(o, do_unlink=True)
+            WIN_GLOW.clear()
     sys.exit(0)
 
 # the room as the pieces see it, for the live board: a panorama from just above the middle of the squares, the window
