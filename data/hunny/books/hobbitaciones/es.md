@@ -60,7 +60,7 @@ Todavía no sé para qué escribo, pero ya no me siento tan chiquito.
 
 **3 de Thrimidge.** Una de las sobrinas me preguntó por qué las abejas bailan cuando vuelven a la colmena. Le dije que no sé, y que eso era lo mejor: averiguarlo iba a ser una aventura, y mañana me tenía que contar lo que viera. Se le iluminó la cara y salió corriendo a mirarlas. Un «no sé», bien dado, es un regalo.
 
-**8 de Thrimidge.** El primer desayuno es el mismo todos los días: el pan de los jueves, tostado, mantequilla y la mermelada que esté abierta. Rose me preguntó cómo no me aburro. Me aburro el primer bocado. Para el segundo ya estoy pensando en las coles.
+**8 de Thrimidge.** En la mesa del domingo cada uno se sienta donde se sentaba de chiquito, aunque ya no quepamos en esas sillas. Nadie lo decidió nunca. Nadie pelea por el puesto, y la comida se come despacio, que es a lo que uno vino.
 
 # Capítulo 2
 ### *Verano*
