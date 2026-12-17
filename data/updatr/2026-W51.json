@@ -3,7 +3,7 @@
   "year": 2026,
   "week": 51,
   "date": "2026-12-16",
-  "updatedAt": "2026-12-16T08:32:05.505Z",
+  "updatedAt": "2026-12-16T20:16:29.397Z",
   "isSample": false,
   "items": [
     {
@@ -818,6 +818,7 @@
         "x": 0.508,
         "y": 0.246
       },
+      "away": "2026-12-16T20:16:23.289Z",
       "nodes": [
         "games",
         "gran-turismo-7",
@@ -960,6 +961,7 @@
       "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Divinity-Pax-East_12-14-26.jpg",
       "random": true,
       "added": "2026-12-16",
+      "away": "2026-12-16T20:16:23.289Z",
       "nodes": [
         "games",
         "divinity",
@@ -6509,7 +6511,7 @@
     "url": "https://store.steampowered.com/app/4162040/",
     "trailer": 257350960
   },
-  "run": "morning",
+  "run": "refresh",
   "led": [
     "tfd-summary-of-the-december-7th-mon-develope",
     "rdr-injustice-3-announced-coming-in-2027-wit",
