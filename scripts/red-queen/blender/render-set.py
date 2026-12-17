@@ -40,7 +40,15 @@ def area(name, loc, power, size, color):
     d = bpy.data.lights.new(name, 'AREA'); d.energy = power; d.shape = 'DISK'; d.size = size; d.color = color
     o = bpy.data.objects.new(name, d); scene.collection.objects.link(o); o.location = loc; aim(o, (0, 0, 0))
 # a window on the left, a little behind: everything is modelled by it and throws its shadow right and toward you
-area('Window, left', (-6.4, 2.2, 9.0), 1150, 5.0, (1, .9, .76))
+# the light theme in the sun (Marcos, 17 Dec: "It feels too sunset, kinda dark, like we are playing straight into a lamp.
+# I want it to feel for the light version more like in the sun"): RS_SUN=1 makes the window the sun itself, white and
+# high, crisp but not hard, and the room an open blue sky that fills every shadow
+SUNLIT = os.environ.get('RS_SUN') == '1'
+if SUNLIT:
+    d = bpy.data.lights.new('Window, left', 'SUN'); d.energy = float(os.environ.get('RS_SUNW', 4.2)); d.angle = math.radians(2.5); d.color = (1, .975, .94)
+    o = bpy.data.objects.new('Window, left', d); scene.collection.objects.link(o); o.location = (-6.4, 2.2, 9.0); aim(o, (0, 0, 0))
+    bg.inputs[0].default_value = (.66, .78, 1, 1); bg.inputs[1].default_value = float(os.environ.get('RS_SKY', .75))
+else: area('Window, left', (-6.4, 2.2, 9.0), 1150, 5.0, (1, .9, .76))
 area('Front fill', (2.0, -9.0, 4.0), 130, 8.0, (.92, .95, 1))
 area('Back rim', (4.0, 6.5, 4.5), 240, 4.0, (1, .96, .9))
 # the lacquer's glow: a tall pale card where the coat mirrors the room for this camera (up and behind, at the camera's
@@ -53,7 +61,7 @@ def glow_card(th):
     tc = nt.nodes.new('ShaderNodeTexCoord'); sep = nt.nodes.new('ShaderNodeSeparateXYZ'); nt.links.new(tc.outputs['Generated'], sep.inputs[0])
     pw = nt.nodes.new('ShaderNodeMath'); pw.operation = 'POWER'; pw.inputs[1].default_value = 3; nt.links.new(sep.outputs['Y'], pw.inputs[0])
     st = nt.nodes.new('ShaderNodeMath'); st.operation = 'MULTIPLY'; st.inputs[1].default_value = float(os.environ.get('RS_GLOW', 5 if th == 'light' else .16)); nt.links.new(pw.outputs[0], st.inputs[0])
-    em = nt.nodes.new('ShaderNodeEmission'); em.inputs['Color'].default_value = (1, .95, .88, 1) if th == 'light' else (.8, .88, 1, 1); nt.links.new(st.outputs[0], em.inputs['Strength'])
+    em = nt.nodes.new('ShaderNodeEmission'); em.inputs['Color'].default_value = ((.9, .95, 1, 1) if SUNLIT else (1, .95, .88, 1)) if th == 'light' else (.8, .88, 1, 1); nt.links.new(st.outputs[0], em.inputs['Strength'])
     out = nt.nodes.new('ShaderNodeOutputMaterial'); nt.links.new(em.outputs[0], out.inputs['Surface']); g.data.materials.append(m)
     g.visible_camera = g.visible_diffuse = g.visible_transmission = g.visible_volume_scatter = g.visible_shadow = False
     return g
@@ -286,12 +294,12 @@ def sq_center(r, c): return (-FIELD/2 + (c + .5) * S, DEPTH/2 - (r + .5) * S)
 SCANS = os.environ.get('RS_SCANS', '')
 # light squares maple stained to birch gold, dark ones figured rosewood (its grain runs down its sheet: turn = 90), the
 # frame teak; at night the same woods under a blue stain
-SCAN = {'light': dict(frame=('teak_veneer', (1.0, .86, .72)), a=('cherry_veneer', (1.0, .9, .72)), b=('rosewood_veneer1', (.9, .72, .6), .36, 90),
+SCAN = {'light': dict(frame=('teak_veneer', (1.0, .86, .72)), a=('cherry_veneer', (1.0, .9, .72)), b=('rosewood_veneer1', (.9, .72, .6), .24, 90),
                       red=('sapele_veneer_02', (.95, .2, .14))),
         # at night the stain takes the wood's own colour away and leaves its grain: a blue-black dye, the colour given here
-        'dark':  dict(frame=('teak_veneer', (.045, .07, .14), .62, 0, True), a=('cherry_veneer', (.14, .2, .33), .62, 0, True),
-                      b=('rosewood_veneer1', (.065, .095, .17), .36, 90, True), red=('sapele_veneer_02', (.8, .16, .12)))}
-def scanwood(name, scan, tint, k=.62, turn=0, dye=False, rails=False, coat=.8):
+        'dark':  dict(frame=('teak_veneer', (.045, .07, .14), .4, 0, True), a=('cherry_veneer', (.14, .2, .33), .4, 0, True),
+                      b=('rosewood_veneer1', (.065, .095, .17), .24, 90, True), red=('sapele_veneer_02', (.8, .16, .12)))}
+def scanwood(name, scan, tint, k=.4, turn=0, dye=False, rails=False, coat=.8):
     m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; nd = nt.nodes; ln = nt.links
     bs = nd.get('Principled BSDF')
     bs.inputs['Specular IOR Level'].default_value = .4; bs.inputs['Coat Weight'].default_value = coat
@@ -328,7 +336,7 @@ def scanwood(name, scan, tint, k=.62, turn=0, dye=False, rails=False, coat=.8):
         im = bpy.data.images.load(os.path.join(SCANS, f'{scan}-diff.jpg'), check_existing=True); px = im.pixels[:]
         avg = (sum(px[0::4]) * .2126 + sum(px[1::4]) * .7152 + sum(px[2::4]) * .0722) / (len(px) / 4)
         bw = nd.new('ShaderNodeRGBToBW'); ln.new(col, bw.inputs[0])
-        nm = nd.new('ShaderNodeMath'); nm.operation = 'MULTIPLY_ADD'; c = .5 if k < .5 else .7   # the dye calms a loud figure
+        nm = nd.new('ShaderNodeMath'); nm.operation = 'MULTIPLY_ADD'; c = .5 if k < .3 else .7   # the dye calms a loud figure
         nm.inputs[1].default_value = c / max(.02, avg ** 2.2); nm.inputs[2].default_value = 1 - c; ln.new(bw.outputs[0], nm.inputs[0])
         cc = nd.new('ShaderNodeCombineXYZ')
         for i in range(3): ln.new(nm.outputs[0], cc.inputs[i])
@@ -441,7 +449,8 @@ if 'env' in WHAT:
     objs, cutters = build_board('light', 1, 0)
     # the lights themselves are unseen by a camera; a glowing disc in each one's place, seen only straight on, so a
     # piece's coat catches the window
-    for o in [o for o in scene.objects if o.type == 'LIGHT']:
+    # the sun has no disc here: the live scene's own sun is its light and its glint, and twice over it glares
+    for o in [o for o in scene.objects if o.type == 'LIGHT' and o.data.type != 'SUN']:
         d = o.data; r = d.size / 2
         bpy.ops.mesh.primitive_circle_add(vertices=48, radius=r, fill_type='NGON', location=o.location, rotation=o.rotation_euler)
         g = bpy.context.object; m = bpy.data.materials.new(o.name + ' glow'); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear()
