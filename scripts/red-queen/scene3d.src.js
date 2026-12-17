@@ -56,6 +56,10 @@ const sky = new THREE.HemisphereLight(0xfff4e6, 0x3a2a1c, .05); scene.add(sky);
 // the render's two others: a cool fill from the front right, a rim from behind on the right
 const fill = new THREE.DirectionalLight(0xe8efff, .45); fill.position.set(2, 4, 9);
 const rim = new THREE.DirectionalLight(0xfff4e6, .7); rim.position.set(4, 4.5, -6.5); scene.add(fill, rim);
+// the red square turned to light when the puzzle is won (game.js celebrate): a lamp at its foot, in front of the queen,
+// lighting her from below; its strength is the flood layer's --glow. In the scene from the start, off, so lighting it
+// compiles nothing new
+const winLamp = new THREE.PointLight(0xffd0bc, 0, 0, 1.2); scene.add(winLamp);
 const Q = new URLSearchParams(location.search), q = (k, d) => Q.has(k) ? +Q.get(k) : d;
 
 // ---- the tilt (Marcos, 17 Dec: "I would like the lighting to change based on accelerometer"). Tipping the phone tips
@@ -305,7 +309,26 @@ function fade(p, op) {
   for (const m of p.faded) m.opacity = op;
   p.obj.traverse(o => {if (o.isMesh) o.castShadow = op > .45});
 }
-const drop = p => {scene.remove(p.obj, p.shadow); for (const m of p.faded || []) {fades.delete(m); m.dispose()}};
+const drop = p => {trail(p, 0); scene.remove(p.obj, p.shadow); for (const m of p.faded || []) {fades.delete(m); m.dispose()}};
+// a spin blur: copies of the piece trailing its turn, each fainter, see-through, casting nothing (Marcos, 17 Dec: "spin
+// blur into a red queen")
+function trail(p, blur, op = 1) {
+  const n = 6;
+  if (blur < .02) {
+    if (p.trail) {for (const t of p.trail) {scene.remove(t.o); for (const m of t.m) {fades.delete(m); m.dispose()}} p.trail = null}
+    return;
+  }
+  p.trail ??= Array.from({length: n}, () => {
+    const o = p.obj.clone(true), m = [];
+    o.traverse(x => {if (x.isMesh) {x.material = x.material.clone(); x.material.transparent = true; x.castShadow = false; fades.add(x.material); m.push(x.material)}});
+    scene.add(o); return {o, m};
+  });
+  p.trail.forEach((t, i) => {
+    const k = (i + 1) / n;
+    t.o.position.copy(p.obj.position); t.o.scale.copy(p.obj.scale); t.o.rotation.set(0, p.obj.rotation.y - k * blur * 2.4, p.obj.rotation.z);
+    for (const m of t.m) m.opacity = op * blur * .6 * (1 - k * .75);
+  });
+}
 const keyOf = fig => fig.classList.contains('block') ? 'block' : (fig.querySelector('img')?.getAttribute('src') || '').match(/pieces\/(.+)-(front|left|right)\.webp/)?.[1];
 
 // ---- the camera: the render's own (52° up, straight down the board, no perspective), laid so the squares fall exactly
@@ -338,15 +361,17 @@ function place(fig, p, dt, mode) {
   const ft = fig.querySelector('.ft')?.getBoundingClientRect(), tp = fig.querySelector('.tp')?.getBoundingClientRect();
   if (!ft || !tp) return;
   const fx = ft.left, fy = ft.top, vx = tp.left - fx, vy = tp.top - fy, rest = (fig.offsetHeight || 1) * FY;
-  let sc = Math.hypot(vx, vy) / rest, roll = Math.atan2(vx, -vy), h = 0, yaw = 0;
+  let sc = Math.hypot(vx, vy) / rest, roll = Math.atan2(vx, -vy), h = 0, yaw = 0, blur = 0;
   const cell = fig.parentElement;
   if (mode === 'hand') {
     const lifted = fig.closest('.lifted'), down = lifted.classList.contains('settle') || lifted.classList.contains('sliding');
     const want = down || !finger ? 0 : Math.max(0, (finger[1] - fy) / (scale * cosE));
     p.h += (want - p.h) * (down ? 1 - Math.exp(-dt / .07) : 1 - Math.exp(-dt / .045)); h = p.h;
     yaw = -(parseFloat(lifted.style.getPropertyValue('--sway')) || 0) * Math.PI / 180 * 2.2; roll = 0; sc = 1;
-  } else if (cell?.classList.contains('promoting')) {
+  } else if (cell?.classList.contains('promoting') || cell?.classList.contains('celebrate')) {
     const r = cell.getBoundingClientRect(); h = Math.max(0, (r.top + r.height / 2 - fy)) / (scale * cosE);
+    // the crowning spin and the winner's hop turn her about her own axis (--spin, in turns); fast, she leaves a trail
+    const cs = getComputedStyle(fig); yaw = (parseFloat(cs.getPropertyValue('--spin')) || 0) * 2 * Math.PI; blur = parseFloat(cs.getPropertyValue('--blur')) || 0;
   } else if (mode === 'flying' || cell?.classList.contains('arrive')) {
     const r = cell.getBoundingClientRect(), d = Math.hypot(fx - (r.left + r.width / 2), fy - (r.top + r.height / 2));
     h = Math.min(1.1, d / scale * .55);
@@ -356,11 +381,11 @@ function place(fig, p, dt, mode) {
   // a rising block grows up out of its slot (game.js raise): its height follows the square's --up, past full and back
   const up = cell?.classList.contains('rising') ? parseFloat(cell.style.getPropertyValue('--up')) : NaN;
   if (up >= 0) p.obj.scale.y = sc * Math.max(.001, up);
-  fade(p, op);
+  fade(p, op * (1 - .4 * blur)); trail(p, blur, op);   // in the blur the piece itself thins, its trail carrying the rest
   p.hand = mode === 'hand'; if (p.hand && op > .02 && h / .9 > lift) {lift = Math.min(1, h / .9); handAt.set(x, 0, z)}
   p.obj.visible = op > .02; p.shadow.visible = op > .02 && h < 1.5 && p.k !== 'block';
   p.shadow.position.set(x, .003, z); p.shadow.material = blob; p.shadow.scale.setScalar(Math.max(0, 1 - h / .3) * (p.k === 'block' ? 1.05 : .7));   // the dark of a foot on wood: gone once it leaves it
-  sig += `${p.key}${x.toFixed(3)},${h.toFixed(3)},${z.toFixed(3)},${roll.toFixed(3)},${yaw.toFixed(3)},${sc.toFixed(3)},${p.obj.scale.y.toFixed(3)},${op > .02};`;
+  sig += `${p.key}${x.toFixed(3)},${h.toFixed(3)},${z.toFixed(3)},${roll.toFixed(3)},${yaw.toFixed(3)},${sc.toFixed(3)},${p.obj.scale.y.toFixed(3)},${op > .02},${blur.toFixed(2)};`;
 }
 
 let booted = false;
@@ -375,6 +400,10 @@ function tick(now) {
   sun.position.copy(windowAt(w));
   const rx = 18 * (w.f - w.b) * Math.PI / 180, ry = 24 * (w.r - w.l) * Math.PI / 180;
   scene.environmentRotation.set(rx, q('envRot', 0) * Math.PI / 180, -ry);
+  const fl = document.getElementById('flood'), gl = fl?.classList.contains('on') ? parseFloat(getComputedStyle(fl).getPropertyValue('--glow')) || 0 : 0;
+  winLamp.intensity = gl * q('lampI', 2.2);
+  if (gl > 0) {const c = board.querySelector('.cell.goal')?.getBoundingClientRect(); if (c) {const [x, z] = ground(c.left + c.width / 2, c.top + c.height / 2, 0); winLamp.position.set(x, .14, z + S * .42)}}
+  sig += `${gl.toFixed(2)};`;
   const seen = new Set(); lift = -1;
   const take = (fig, mode) => {
     const key = keyOf(fig); if (!key) return;

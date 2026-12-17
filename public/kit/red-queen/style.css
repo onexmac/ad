@@ -160,12 +160,49 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .shade.block{background:var(--block-shade) 0 0/100% 100% no-repeat}
 .figure img,.shade img{display:block;width:100%;height:100%;-webkit-user-drag:none}
 .cell.lift-origin .figure,.cell.lift-origin .shade,.cell.landing-piece .figure,.cell.landing-piece .shade{opacity:0}
-.cell.promoting .figure{z-index:7;animation:promote 1.1s cubic-bezier(.3,.1,.3,1) both}
-.cell.promoting .shade{animation:promote-shade 1.1s ease both}
+/* the 3D piece's turn about its own axis (in turns) and the trail it leaves (0 to 1): scene3d reads them off the figure */
+@property --spin{syntax:'<number>';inherits:false;initial-value:0}
+@property --blur{syntax:'<number>';inherits:false;initial-value:0}
+@property --glow{syntax:'<number>';inherits:false;initial-value:0}
+.cell.promoting .figure{z-index:7;animation:promote 1.3s linear both}
+.cell.promoting .shade{animation:promote-shade 1.3s ease both}
 .figure.flash img{animation:flash .5s ease-out both}
-@keyframes promote{0%{translate:0 0;rotate:0deg;scale:1}24%{translate:0 -20%;rotate:0deg}31%{rotate:-8deg}37%{rotate:8deg}43%{rotate:-7deg}49%{rotate:6deg}
- 54%{translate:0 -22%;rotate:-3deg;scale:1}60%{rotate:0deg;scale:1.14}72%{translate:0 -22%;scale:1}100%{translate:0 0;scale:1}}
-@keyframes promote-shade{0%,100%{opacity:.85;scale:1}24%,72%{opacity:.35;scale:.8}}
+/* up, then a spin that speeds up, tilted like a top so the turn shows, into a blur; the queen at its height (55%); it
+   slows out of the blur and she settles back down */
+@keyframes promote{
+ 0%{translate:0 0;rotate:0deg;scale:1;--spin:0;--blur:0;animation-timing-function:cubic-bezier(.3,.1,.3,1)}
+ 16%{translate:0 -22%;rotate:0deg;scale:1;--spin:0;--blur:0;animation-timing-function:cubic-bezier(.5,0,1,1)}
+ 38%{translate:0 -24%;rotate:15deg;--spin:.9;--blur:.8;animation-timing-function:linear}
+ 55%{translate:0 -25%;rotate:15deg;scale:1.06;--spin:2.6;--blur:1;animation-timing-function:linear}
+ 70%{translate:0 -24%;rotate:9deg;--spin:3.6;--blur:.6;animation-timing-function:cubic-bezier(0,0,.4,1)}
+ 86%{translate:0 -22%;rotate:0deg;scale:1;--spin:4;--blur:0;animation-timing-function:cubic-bezier(.45,0,.6,1)}
+ 100%{translate:0 0;rotate:0deg;scale:1;--spin:4;--blur:0}}
+@keyframes promote-shade{0%,100%{opacity:.85;scale:1}18%,84%{opacity:.35;scale:.8}}
+/* the win: she crouches, hops with a full turn, lands on a squash and wiggles it off (game.js celebrate) */
+.cell.celebrate .figure{z-index:7;animation:celebrate 1.4s linear both}
+@keyframes celebrate{
+ 0%{translate:0 0;scale:1;rotate:0deg;--spin:0;animation-timing-function:ease-out}
+ 10%{translate:0 0;scale:1.05 .9;rotate:0deg;--spin:0;animation-timing-function:cubic-bezier(.2,.7,.4,1)}
+ 38%{translate:0 -34%;scale:.98 1.04;rotate:6deg;--spin:.55;animation-timing-function:cubic-bezier(.6,0,.9,.5)}
+ 60%{translate:0 0;scale:1.07 .9;rotate:0deg;--spin:1;animation-timing-function:ease-out}
+ 68%{scale:1;rotate:-9deg}76%{rotate:8deg}84%{rotate:-5deg}92%{rotate:2deg}
+ 100%{translate:0 0;scale:1;rotate:0deg;--spin:1}}
+/* the red that covers the board, a square at a time out from the red square, each flapping up into place and growing
+   in out of a fade; the red square itself turns to light, a glow rising off it into the queen. No z-index and no
+   opacity on the layer: its squares blend with the tray under them (the far rail's ribbon does the same) */
+.flood{position:absolute;left:var(--fl);top:var(--ft);width:var(--fw);height:var(--fh);display:grid;pointer-events:none}
+.flood.on{animation:glow 1.8s ease-out both}
+@keyframes glow{0%{--glow:0}30%{--glow:1.5}100%{--glow:1}}
+.flood i{position:relative;background:var(--crown-stain);mix-blend-mode:var(--crown-blend);opacity:0;
+ transform:perspective(240px) rotateX(75deg) scale(.35);animation:flood .46s var(--fd) cubic-bezier(.3,1.5,.5,1) both}
+@keyframes flood{to{opacity:1;transform:perspective(240px) rotateX(0) scale(1)}}
+.flood i.g{background:radial-gradient(closest-side,#fff6ec 0,#ffd6c2 45%,#ff9c8000 100%);mix-blend-mode:screen;
+ transform:none;animation:lit .7s ease-out both}
+@keyframes lit{from{opacity:0;scale:.4}60%{opacity:1;scale:1.15}to{opacity:.9;scale:1}}
+.flood i.g::after{content:"";position:absolute;left:18%;right:18%;bottom:45%;height:190%;border-radius:50% 50% 0 0/30% 30% 0 0;
+ background:linear-gradient(to top,#ffe2d2c0,#ffe2d200);filter:blur(5px);mix-blend-mode:screen;transform-origin:50% 100%;
+ animation:beam .9s .15s cubic-bezier(.2,.8,.3,1) both}
+@keyframes beam{from{opacity:0;scale:1 0}to{opacity:1;scale:1 1}}
 @keyframes flash{0%{filter:brightness(2.4) saturate(.3) drop-shadow(0 0 14px #ffd27a)}100%{filter:none}}
 
 /* the lifted piece: a point at the foot, the sprite hung from it */
@@ -267,7 +304,7 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .k:disabled{opacity:.3;cursor:default}
 .k.go{background:var(--gold);color:var(--on-gold)}
 
-@media(prefers-reduced-motion:reduce){.figure,.lifted,.lifted .model,.view,.result,.stars svg{transition:none}.cell.promoting .figure,.cell.promoting .shade,.figure.flash img,.cell.kicked .figure,.cell.resign .figure,.cell.arrive .figure,.cell.arrive .shade{animation:none}}
+@media(prefers-reduced-motion:reduce){.figure,.lifted,.lifted .model,.view,.result,.stars svg{transition:none}.cell.promoting .figure,.cell.promoting .shade,.cell.celebrate .figure,.flood.on,.flood i,.flood i.g,.flood i.g::after,.figure.flash img,.cell.kicked .figure,.cell.resign .figure,.cell.arrive .figure,.cell.arrive .shade{animation:none}.flood i{opacity:1;transform:none}.flood.on{--glow:1}}
 
 /* loading (the portal's BarGate on black: components/loading/BarGate.tsx): the red queen at the middle, the pill three
    quarters down; both spring in after 140 ms (a quick load shows nothing), spring out, then the black fades.

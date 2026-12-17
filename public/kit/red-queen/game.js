@@ -50,7 +50,7 @@ const CROWN_HINT=4;   // how many puzzles show the red mark on the far rail
 // (Marcos, 17 Dec: "just the bar above the block")
 function crownCol(q){let h=q.start.indexOf('*');for(const [f,t] of q.line||[]){if(f===h)h=t;if(h<q.n)return h%q.n}return -1}
 function open(i){
- if(gest)cancelDrag(false);waiting=null;
+ if(gest)cancelDrag(false);waiting=null;unflood();
  clearTimeout(eatTimer);hideResult();clearTimeout(evaTimer);evaText='';if(log.active())log.end('left');busy=false;taken='';ending=false;took=gave=0;history=[];index=i;p=puzzles[i];state=p.start;count=0;selected=-1;crowned=false;saved.at=i;keep();
  board.style.gridTemplateColumns=`repeat(${p.n},minmax(0,1fr))`;
  // each puzzle has its own tray: the ledge's two pockets sit under the pawn's and the red square's columns
@@ -111,15 +111,35 @@ function render(){
  tally();
  if(at>=0)promote(at);
 }
-// the pawn that reaches the far edge floats up, shakes, and turns into the red queen in the air: one piece, its picture
-// swapped at the top of the shake (Marcos, 16 Dec: "float shake him into a red queen")
-const PROMOTE=1100;
+// the pawn that reaches the far edge floats up, spins faster and faster, tilted like a top, into a blur, and comes out of
+// it the red queen: one piece, its picture swapped at the height of the spin (Marcos, 16 Dec: "float shake him into a red
+// queen"; 17 Dec: "Red queen transformation should spin blur into a red queen"). The spin and the blur are --spin and
+// --blur on the figure (style.css), which scene3d turns into the 3D piece's turn and its trail.
+const PROMOTE=1300;
 function promote(i){
  const c=board.children[i],fig=c?.querySelector('.figure'),img=fig?.querySelector('img'),sh=c?.querySelector('.shade img');if(!fig)return;
  if(reduce.matches){img.src=art('red-q');if(sh)sh.src='shadows/red-q.webp';c.classList.remove('promoting');return}
- setTimeout(()=>{img.src=art('red-q');if(sh)sh.src='shadows/red-q.webp';fig.classList.add('flash')},600);
+ setTimeout(()=>{img.src=art('red-q');if(sh)sh.src='shadows/red-q.webp';fig.classList.add('flash')},PROMOTE*.55);
  setTimeout(()=>{c.classList.remove('promoting');fig.classList.remove('flash')},PROMOTE);
 }
+// the win (Marcos, 17 Dec: "Once it reaches the red square it should fade in grow by square flap flap flap a red hue to
+// cover the whole board in red, the og red square becomes light that shines into the red queen, she should also do a spin
+// wiggle hop as celebration"): a red stain flaps in square by square, ring by ring out from the red square; the red
+// square turns to light (in scene3d a lamp at its foot lights her from below, by the layer's --glow); she hops, spins
+// and wiggles on it. The stain lives in a layer of its own under the board, so a redraw of the board leaves it be.
+const CELEBRATE=1400;
+function celebrate(){
+ const fl=$('flood'),g=p.goal,n=p.n,R=rows(),gr=Math.floor(g/n),gc=g%n;
+ fl.style.gridTemplateColumns=`repeat(${n},minmax(0,1fr))`;fl.style.gridTemplateRows=`repeat(${R},minmax(0,1fr))`;
+ fl.innerHTML=Array.from({length:n*R},(_,i)=>{const d=Math.max(Math.abs(Math.floor(i/n)-gr),Math.abs(i%n-gc));
+  return `<i class="${i===g?'g':''}" style="--fd:${i===g?0:140+(d-1)*120}ms"></i>`}).join('');
+ fl.classList.add('on');
+ if(reduce.matches)return;
+ const go=()=>{const c=board.children[g];if(!c||c.classList.contains('landing-piece')){requestAnimationFrame(go);return}
+  c.classList.add('celebrate');setTimeout(()=>c.classList.remove('celebrate'),CELEBRATE)};
+ setTimeout(go,220);
+}
+function unflood(){const fl=$('flood');fl.classList.remove('on');fl.innerHTML='';board.querySelector('.celebrate')?.classList.remove('celebrate')}
 function attempt(from,to){
  if(busy||solved(state,p)||!moves(state,p,from).includes(to)){selected=-1;render();return false}
  clearTimeout(evaTimer);evaText='';
@@ -137,7 +157,8 @@ function attempt(from,to){
   log.turn({n:count,you:yours,board:state});
   log.end('won',{stars:st,moves:count,taken:took,lost:gave,par:p.par,best:{take:p.take,lose:p.lose}});
   // the card rises once the queen has settled on the red square
-  resultTimer=setTimeout(showResult,reduce.matches?0:crowned?PROMOTE+250:480);
+  celebrate();
+  resultTimer=setTimeout(showResult,reduce.matches?0:crowned?PROMOTE+250:1900);
  }else{
   const answer=()=>{const r=reply(state,p,true),go=r&&!r.none?r:null;
    log.turn({n:count,you:yours,black:go?{move:`${state[go.from]}${square(go.from,p)}-${square(go.to,p)}${go.quiet?'':' takes '+state[go.to]}`,why:go.why,weighed:go.options}:{move:'stays',why:r?.why,weighed:r?.options},board:go?go.b:state});
@@ -202,7 +223,7 @@ function deadEnd(){
  eatTimer=setTimeout(reload,reduce.matches?400:c?1500:taken[1]==='k'?1400:500);
 }
 function reload(){
- if(gest)cancelDrag(false);waiting=null;
+ if(gest)cancelDrag(false);waiting=null;unflood();
  clearTimeout(eatTimer);hideResult();clearTimeout(evaTimer);evaText='';if(log.active())log.end('reset');state=p.start;count=0;took=gave=0;history=[];selected=-1;crowned=false;taken='';ending=false;
  render();
  gather();
