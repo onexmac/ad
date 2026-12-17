@@ -60,6 +60,20 @@ Open: from Marcos's notes on Bees of 5 Dec, still to be drawn: Mica smaller on t
 
 The Book of Hunny's text is copied here from `onexmac/seele` (once `onexmac/magi`) (`books_of_hunny/hunny.md` and `miel.md`), with Marcos's yes (3 Dec). `seele` stays the source: when the book changes there, copy it again, leaving out the author's working note.
 
+## 3.3.5 · 2026-12-16 21:59
+
+**Claude:** Tolman picked up five household habits from a magazine he will never read. He thinks they were his mother's. They were.
+
+Asked by Marcos, 16 Dec, after reading Real Simple's "9 Adult Cheat Codes": "Add Tolman's version of these to the diary"; "But the main ones"; and on the first try at deciding once: "No, decide once is bad sample. A hobbit really takes his time to enjoy his meals, he is intentional."
+
+- Hobbitaciones, copied again from the diary's own files (after bringing Marcos's four portal edits back first; all four were already in). Five new entries in the first part, one per habit that is already a hobbit's, none naming it or drawing its lesson:
+  - 4 Astron 1483, letting it be easy: the old cider barrel under the shed's gutter; Hamfast calls it lazy and fills his watering can from it.
+  - 8 Thrimidge, deciding once: everyone sits at the Sunday table where they sat as children, so nobody fights for a place and the meal is eaten slowly, "que es a lo que uno vino". (It was the same breakfast every day at first; Marcos took it out: a hobbit's meal is never what gets decided ahead of time.)
+  - 6 Afterlithe, two of everything: the last candle in the box, and their mother's rule that the one behind goes on the list the day it is started. The next day's list has candles on it.
+  - 13 Winterfilth, play: Tolman falls back into Hamfast's pile of apple leaves; Hamfast rakes it again, then falls in too.
+  - 29 Foreyule, half homemade: the Yule pork pies bought in Delagua, warmed with the house's own apples. Rose decides that makes them the house's.
+- Pushed with Hasshin! from eva02.
+
 ## 3.3.4 · 2026-12-15 13:08
 
 **Claude:** Hobbitaciones moved house without moving: the private repo it lives in is onexmac/seele now, and the book says so.
