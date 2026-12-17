@@ -1,0 +1,303 @@
+/* Red Queen: a pocket chess puzzle.
+   VOICE: Hunny's shelf (kit/hunny): quiet, warm, a felt table under one wooden tray.
+   PICTURE: the tray and its Soviet chessmen, boxwood and crimson, lit from a window on the left.
+   TYPE: Newsreader for the numbers that matter; Inter for labels, tracked capitals as Hunny sets them.
+   COLOUR: Hunny's shelf tokens (felt, panel, ink, mute, wave, gold); crimson from the red queen's own stain.
+   LAYOUT: vvt. Everything you touch sits in the bar at the bottom: the tally, reset, home, next. */
+:root{
+ --felt:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='f' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .62' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 .55'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23f)'/%3E%3C/svg%3E");
+ --wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8'%3E%3Cpath d='M0 4 Q4 0 8 4 T16 4' fill='none' stroke='%2351657b' stroke-width='1.4'/%3E%3C/svg%3E");
+ --bg:#1d2731;--panel:#27333f;--ink:#e4e9ee;--mute:#8794a2;--line:#364452;--key:#33414f;--gold:#e2b04a;--on-gold:#1d2731;--crimson:#d9482b;--drop:#0a0f14;--well:#0c1116;--on-well:#9aa7b4;
+ /* the tray in wood stained blue-black (Marcos, 16 Dec: "dark should have darker blueish wood") */
+--block:url(blocks/dark.webp);--block-shade:url(shadows/block-dark.webp);
+ --rail-hi:#3c4a5c;--rail:#232c38;--rail-lo:#121820;--edge-b:#0b0f14;--sq-a1:#5d6876;--sq-b2:#252d38;--coord:#4b5969;--coord-dark:#414a57;--coord-goal:#8e3520;--coord-lip:#ffffff1f;--coord-wall:#0000003d;
+ --ui:"Inter",system-ui,-apple-system,sans-serif;--serif:"Newsreader",Georgia,serif;
+ --frame-r:28px;--gap:8px;
+ color-scheme:dark;
+}
+/* light: the felt and the bar in creams and beiges, the tray in maple and walnut (Marcos, 16 Dec) */
+@media(prefers-color-scheme:light){:root{
+ --wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8'%3E%3Cpath d='M0 4 Q4 0 8 4 T16 4' fill='none' stroke='%23b9a17f' stroke-width='1.4'/%3E%3C/svg%3E");
+ --bg:#dfd0b4;--panel:#f6eee0;--ink:#3b2a1d;--mute:#8d7760;--line:#d9c8aa;--key:#eadcc3;--gold:#c08a24;--on-gold:#fff8ea;--crimson:#c23d22;--drop:#5a3d20;--well:#d2bf9c;--on-well:#7d6650;
+--block:url(blocks/light.webp);--block-shade:url(shadows/block-light.webp);
+ --rail-hi:#e0b47e;--rail:#b98450;--rail-lo:#7c4f2c;--edge-b:#5c341b;--sq-a1:#e4c08f;--sq-b2:#6e4426;--coord:#cfa576;--coord-dark:#8b6444;--coord-goal:#93301b;--coord-lip:#fff3dc66;--coord-wall:#4a2a1229;
+ color-scheme:light}}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#000;overflow:hidden;overscroll-behavior:none}
+body{position:fixed;inset:0;-webkit-tap-highlight-color:transparent;font-family:var(--ui);color:var(--ink)}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+
+[data-vvv]{background:var(--felt),var(--bg);background-blend-mode:overlay,normal;background-size:220px,auto}
+.rs{position:relative;height:100%;display:flex;flex-direction:column;padding:0 16px}
+.top{display:flex;align-items:baseline;justify-content:space-between;padding:18px 4px 0}
+.brand{font:600 13px/1 var(--ui);letter-spacing:.22em}
+.count{font:500 12px/1 var(--ui);letter-spacing:.16em;color:var(--mute)}
+/* Eva's perch (Marcos, 17 Dec): top right, a quiet key that shows the next step from where you are */
+.perch{display:flex;align-items:center;gap:12px;margin:-7px 0}
+.eva{display:flex;align-items:center;gap:5px;height:28px;padding:0 10px 0 8px;border-radius:14px;border:1px solid var(--line);color:var(--gold);font:600 10px/1 var(--ui);letter-spacing:.2em;transition:background .2s,opacity .2s}
+.eva svg{width:12px;height:12px;fill:currentColor}
+.eva:active,.eva.busy{background:var(--key)}
+.eva.busy svg{animation:eva-spin 1s linear infinite}
+@keyframes eva-spin{to{rotate:90deg}}
+.eva:disabled{opacity:.35}
+.cell.hint-from{box-shadow:inset 0 0 0 2px var(--gold)}
+.cell.hint-to{animation:hint-to 1.1s ease-in-out 3}
+@keyframes hint-to{0%,100%{box-shadow:inset 0 0 0 2px #e2b04a00}50%{box-shadow:inset 0 0 0 2px var(--gold),inset 0 0 18px 2px #e2b04a66}}
+.label{display:flex;align-items:center;gap:14px;margin:30px 4px 0;font:600 12px/1 var(--ui);letter-spacing:.2em;color:var(--mute);text-transform:uppercase}
+.label i{flex:1;height:8px;background:var(--wave) repeat-x left center/16px 8px;opacity:.9}
+
+.view{flex:1;display:flex;flex-direction:column;min-height:0;transition:opacity .28s ease}
+.view.out{opacity:0}
+.stage{flex:1;display:grid;place-items:center;padding:12px 0 calc(92px + var(--gap));translate:0 calc(-1 * var(--lift,0px));transition:translate .55s cubic-bezier(.3,1.25,.5,1)}
+
+/* the tray is a render (Marcos, 16 Dec: "3d render the board with texture and put it in place instead of faking it in
+   2d"; "shadows should also come from 3d engine"): one camera for the tray, its stones and every piece, so a sprite
+   drawn with its foot on a square's centre stands there. The squares you touch are laid exactly over the rendered
+   ones (sprites.js gives their corners); they carry no picture of their own, only marks. */
+.board-shell{--s:min(calc(100vw - 24px),calc((100svh - 300px)*var(--tray-ar)),460px);position:relative;width:var(--s);aspect-ratio:var(--tray-ar)}
+.tray{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;user-select:none;-webkit-user-drag:none;
+ filter:drop-shadow(0 14px 22px color-mix(in srgb,var(--drop) 45%,transparent));transition:filter .6s ease}
+.won .tray{filter:drop-shadow(0 14px 22px color-mix(in srgb,var(--drop) 45%,transparent)) drop-shadow(0 0 22px color-mix(in srgb,var(--gold) 55%,transparent))}
+/* eva01: the board in live 3D (scene3d.js). Two canvases around the page's own board, wider and taller than the tray so
+   a tall piece on the far row or one kicked off still shows: under it the tray and its squares, the page's marks drawn
+   over them as paint; over it the pieces and stones. Once the scene stands, the page's pictures step aside; the game
+   still moves them, unseen, and the scene follows. */
+.gl{position:absolute;left:-12%;top:-42%;width:124%;height:150%;pointer-events:none;display:block}
+.gl-under{z-index:0}
+/* once the tray's renders are in, the lower canvas draws the tray itself, relit by the tilt, and takes its drop */
+.relit .tray{visibility:hidden}
+.relit .gl-under{filter:drop-shadow(0 14px 22px color-mix(in srgb,var(--drop) 45%,transparent));transition:filter .6s ease}
+.relit .won .gl-under,.won.relit .gl-under,.relit.won .gl-under{filter:drop-shadow(0 14px 22px color-mix(in srgb,var(--drop) 45%,transparent)) drop-shadow(0 0 22px color-mix(in srgb,var(--gold) 55%,transparent))}
+.gl-over{z-index:7}
+.board{z-index:1}
+.three .figure img,.three .lifted img,.three .shade,.three .lifted .spot{visibility:hidden}
+.three .figure.block{background:none}
+.three .lifted .model{filter:none}
+.ft,.tp{position:absolute;left:calc(var(--fx)*100%);width:0;height:0;pointer-events:none}
+.ft{top:calc(var(--fy)*100%)}.tp{top:0}
+.board{position:absolute;left:var(--fl);top:var(--ft);width:var(--fw);height:var(--fh);display:grid;grid-auto-rows:minmax(0,1fr);
+ touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.cell{position:relative;display:block;padding:0;container-type:size;touch-action:none;-webkit-user-select:none;user-select:none}
+/* the ledge's wood between its two pockets: no square, nothing to touch. The red square is in the render itself. */
+.cell.off{pointer-events:none}
+.cell.selected{box-shadow:inset 0 0 0 2px #fff0b7b5}
+/* a push's crew: the pieces that will follow it, leaning its way */
+.cell.crew{box-shadow:inset 0 0 0 2px #fff0b780}
+/* the crew in a push is moved frame by frame from the script; it rides above its neighbours */
+.figure.pushed{z-index:6}
+.figure.pushed,.shade.pushed{transition:none}
+.cell.drop-target{box-shadow:inset 0 0 0 2px #fff2b1,inset 0 0 19px 3px #ffd67b88}
+.cell.drop-blocked{box-shadow:inset 0 0 0 2px #922c22c0,inset 0 0 18px #a928263c}
+.cell.threatened{box-shadow:inset 0 0 0 2px #ad3728b0,inset 0 0 17px #dc492474}
+/* marks lie on the squares, so they are drawn foreshortened like them (k is the camera's sine) */
+.cell.legal::after{content:"";position:absolute;left:50%;top:50%;width:15cqw;height:calc(15cqw*var(--k));translate:-50% -50%;border-radius:50%;
+ background:#fae4ad;box-shadow:0 1px 1px #3a1f0e88;z-index:2;pointer-events:none}
+.cell.legal.risk::after{background:#e0573a;box-shadow:0 0 0 2px #e0573a44,0 1px 1px #3a1f0e88}
+.cell.legal.take::after{width:80cqw;height:calc(80cqw*var(--k));background:none;border:2px solid #fae4adcc;box-shadow:0 0 6px #fae4ad66}
+.cell.legal.take.risk::after{border-color:#e0573acc;box-shadow:0 0 6px #e0573a66}
+.coord{position:absolute;right:6cqw;bottom:5cqh;z-index:0;font:600 13cqw/1 var(--ui);letter-spacing:.02em;font-variant-numeric:tabular-nums;
+ color:var(--coord);scale:1 var(--k);transform-origin:100% 100%;pointer-events:none;
+ /* stamped into the wood, not printed on it: the window is up and to the left, so the cut's upper lip falls in shadow
+    and its lower wall catches the light (Marcos, 17 Dec: "less bright and imprinted on the board") */
+ text-shadow:0 -.6px 0 var(--coord-wall),0 .7px 0 var(--coord-lip)}
+.coord.on-dark{color:var(--coord-dark)}
+.goal .coord{color:var(--coord-goal)}
+/* the ledge's pockets show less floor than a square (their front wall hides the rest): the name sits higher in them */
+.ledge .coord{bottom:17cqh}
+.hero-dot{position:absolute;left:7%;bottom:9%;width:8cqw;height:calc(8cqw*var(--k));border-radius:50%;background:#f0bf70;border:1px solid #443226;z-index:4;pointer-events:none}
+.figure.going,.shade.going{translate:var(--mx) var(--my);transition:translate .3s cubic-bezier(.4,0,.2,1)}
+.figure.going{z-index:6}
+.kicks{position:absolute;left:var(--fl);top:var(--ft);width:var(--fw);height:var(--fh);pointer-events:none;z-index:9}
+.cell.ghost{position:absolute}
+.cell.kicked .figure{z-index:8;animation:kicked .7s var(--kd,.2s) cubic-bezier(.25,.6,.4,1) both}
+.cell.kicked .shade{transition:opacity .12s var(--kd,.2s);opacity:0}
+.cell.kicked .hero-dot{display:none}
+@keyframes kicked{0%{translate:0 0;rotate:0deg;opacity:1}
+ 35%{translate:calc(var(--kx)*.4) calc(var(--ky)*.4 - 30%);rotate:calc(var(--kr)*.35);opacity:1}
+ 75%{opacity:1}
+ 100%{translate:var(--kx) calc(var(--ky) + 10%);rotate:var(--kr);opacity:0}}
+.cell.resign .figure{z-index:6;animation:resign 1.1s cubic-bezier(.55,0,.75,.35) both}
+.cell.resign .shade{transition:opacity .5s .3s;opacity:.25}
+.cell.resign .hero-dot{display:none}
+/* laid down like a resigned king: it leans, holds, falls on its foot and settles with a knock */
+@keyframes resign{0%{rotate:0deg}22%{rotate:-6deg}34%{rotate:-4deg}80%{rotate:84deg}88%{rotate:76deg}94%{rotate:82deg}100%{rotate:80deg;filter:brightness(.92)}}
+.cell.arrive .figure{animation:arrive .95s var(--ad) cubic-bezier(.25,.7,.3,1) both}
+.cell.arrive .shade,.cell.arrive .hero-dot{animation:arrive-shade .95s var(--ad) ease-out both}
+/* setting up again: floats in from beyond the rim, high, swaying, and comes down onto its square */
+@keyframes arrive{0%{translate:var(--ax) calc(var(--ay) - 40%);rotate:var(--as);opacity:0}
+ 18%{opacity:1}
+ 55%{translate:calc(var(--ax)*.12) -22%;rotate:calc(var(--as)*-.7)}
+ 75%{translate:0 -9%;rotate:calc(var(--as)*.4)}
+ 90%{translate:0 -2%;rotate:calc(var(--as)*-.15)}
+ 100%{translate:0 0;rotate:0deg;opacity:1}}
+@keyframes arrive-shade{0%,40%{opacity:0;scale:.6}100%{opacity:1;scale:1}}
+.cell.eaten .figure,.cell.eaten .shade{opacity:0;scale:.55;transition:opacity .16s .14s,scale .24s .08s cubic-bezier(.5,0,.8,.4)}
+
+/* a sprite: its foot (sprites.js: fx, fy) on the square's centre, sw squares wide, sr its height over its width */
+.figure,.shade{position:absolute;pointer-events:none;width:calc(var(--sw)*100cqw);height:calc(var(--sw)*var(--sr)*100cqw);
+ left:calc(50cqw - var(--fx)*var(--sw)*100cqw);top:calc(50cqh - var(--fy)*var(--sw)*var(--sr)*100cqw)}
+/* a shadow has its own, larger frame (sprites.js: hw, hr, hx, hy), its foot on the same point: it runs right and toward you */
+/* a piece leaning out of the way carries its shadow with it: left behind, the dark under its foot showed as a black
+   crescent (Marcos, 17 Dec: "a weird black cut or strong shadow beneath one of them when this one gets closer") */
+.shade{transform:translate3d(var(--nudge-x,0px),var(--nudge-y,0px),0);transition:transform 140ms cubic-bezier(.18,.79,.35,1),opacity 110ms;
+ z-index:1;width:calc(var(--hw)*100cqw);height:calc(var(--hw)*var(--hr)*100cqw);left:calc(50cqw - var(--hx)*var(--hw)*100cqw);
+ top:calc(50cqh - var(--hy)*var(--hw)*var(--hr)*100cqw);transform-origin:calc(var(--hx)*100%) calc(var(--hy)*100%)}
+.figure{z-index:3;transform:translate3d(var(--nudge-x,0px),var(--nudge-y,0px),0) rotate(var(--nudge-r,0deg));transform-origin:calc(var(--fx)*100%) calc(var(--fy)*100%);
+ transition:transform 140ms cubic-bezier(.18,.79,.35,1),opacity 110ms}
+.figure.block{background:var(--block) 0 0/100% 100% no-repeat}
+.shade.block{background:var(--block-shade) 0 0/100% 100% no-repeat}
+.figure img,.shade img{display:block;width:100%;height:100%;-webkit-user-drag:none}
+.cell.lift-origin .figure,.cell.lift-origin .shade,.cell.landing-piece .figure,.cell.landing-piece .shade{opacity:0}
+.cell.promoting .figure{z-index:7;animation:promote 1.1s cubic-bezier(.3,.1,.3,1) both}
+.cell.promoting .shade{animation:promote-shade 1.1s ease both}
+.figure.flash img{animation:flash .5s ease-out both}
+@keyframes promote{0%{translate:0 0;rotate:0deg;scale:1}24%{translate:0 -20%;rotate:0deg}31%{rotate:-8deg}37%{rotate:8deg}43%{rotate:-7deg}49%{rotate:6deg}
+ 54%{translate:0 -22%;rotate:-3deg;scale:1}60%{rotate:0deg;scale:1.14}72%{translate:0 -22%;scale:1}100%{translate:0 0;scale:1}}
+@keyframes promote-shade{0%,100%{opacity:.85;scale:1}24%,72%{opacity:.35;scale:.8}}
+@keyframes flash{0%{filter:brightness(2.4) saturate(.3) drop-shadow(0 0 14px #ffd27a)}100%{filter:none}}
+
+/* the lifted piece: a point at the foot, the sprite hung from it */
+.lifted{position:fixed;left:0;top:0;width:0;height:0;z-index:20;pointer-events:none;will-change:transform}
+.lifted .model{position:absolute;width:calc(var(--cell)*var(--sw));height:calc(var(--cell)*var(--sw)*var(--sr));left:calc(var(--cell)*var(--sw)*var(--fx)*-1);
+ top:calc(var(--cell)*var(--sw)*var(--sr)*var(--fy)*-1);transform-origin:calc(var(--fx)*100%) calc(var(--fy)*100%);
+ transform:rotateZ(var(--sway,0deg)) scale(1.08);transition:transform 92ms cubic-bezier(.18,.75,.38,1);filter:drop-shadow(0 10px 8px #0a0f1470)}
+.lifted .model img{width:100%;height:100%;display:block}
+.lifted .spot{position:absolute;left:calc(var(--cell)*-.25);top:calc(var(--cell)*-.1);width:calc(var(--cell)*.5);height:calc(var(--cell)*.2);
+ border-radius:50%;background:radial-gradient(closest-side,#1a0e0880,transparent);transition:opacity .15s}
+.lifted.settle{transition:transform var(--settle-ms) cubic-bezier(.23,.78,.28,1.02)}
+.lifted.settle .model{transform:scale(1);filter:none;transition:transform var(--settle-ms),filter var(--settle-ms)}
+.lifted.settle .spot{opacity:0}
+/* pushing a line, the piece in hand is down on the board, sliding */
+.lifted.sliding .model{transform:scale(1);filter:drop-shadow(0 2px 2px #0a0f1440);transition:transform .14s,filter .14s}
+
+/* home: the puzzle box, laid as Hunny's shelf */
+.box{flex:1;overflow-y:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 14px;align-content:start;padding:22px 4px calc(110px + var(--gap));scrollbar-width:none}
+.tile{display:flex;flex-direction:column;gap:9px;text-align:left}
+.mini{aspect-ratio:4/5;border-radius:7px;padding:4px;background:linear-gradient(151deg,var(--rail-hi),var(--rail) 50%,var(--rail-lo));box-shadow:0 8px 16px color-mix(in srgb,var(--drop) 55%,transparent),0 3px var(--edge-b)}
+.mini-grid{display:grid;grid-template-columns:repeat(4,1fr);height:100%;border-radius:4px;overflow:hidden} /* harmonics: 7 − 4 is 3, under half of 7, so 4 */
+.mini-grid i{display:grid;place-items:center;background:var(--sq-a1)}
+.mini-grid i:nth-child(8n+2),.mini-grid i:nth-child(8n+4),.mini-grid i:nth-child(8n+5),.mini-grid i:nth-child(8n+7){background:var(--sq-b2)}
+.mini-grid i.x{background:var(--rail)}.mini-grid i.g{background:#b4472b}.mini-grid i.w{background:var(--rail-lo);box-shadow:inset 0 0 0 2px var(--rail-hi)}
+.mini-grid i::after{content:"";width:38%;aspect-ratio:1;border-radius:50%}
+.mini-grid i.p::after{background:#f3dfae;box-shadow:0 1px #6d4b28}.mini-grid i.s::after{background:#2b2420}.mini-grid i.h::after{background:#f3dfae;outline:2px solid var(--gold)}
+.tile.current .mini{outline:2px solid var(--gold);outline-offset:3px}
+.tile b{font:500 17px/1 var(--serif);display:flex;justify-content:space-between;align-items:baseline;padding:0 2px}
+.tile b small{font:600 10px/1 var(--ui);letter-spacing:.14em;color:var(--mute)}
+.tile b small.done{color:var(--gold)}
+
+/* the bar: Hunny's, floating at the frame's foot. harmonics: the frame's 28 drawn in by the 8 gap is 20 */
+.bar{color:var(--ink);position:absolute;left:var(--gap);right:var(--gap);bottom:var(--gap);display:flex;flex-direction:column;padding:8px;
+ border-radius:calc(var(--frame-r) - var(--gap));background:color-mix(in srgb,var(--panel) 92%,transparent);border:1px solid var(--line);
+ box-shadow:0 10px 30px color-mix(in srgb,var(--drop) 45%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);z-index:10}
+.row{display:flex;align-items:center;gap:6px;min-height:54px}
+.tally{padding-left:8px}
+/* the next arrow lives only on the win card; back lives only in play (Marcos, 17 Dec) */
+#next{display:none}.bar.open #next{display:grid}.bar.open #undo{display:none}
+.tally{flex:1;display:flex;flex-direction:column;gap:5px}
+/* the win: the bar itself grows up into the result, a touch past its height and back (Marcos, 16 Dec: "a popup with
+   efficiency, time, next, repeat, and 3 star rating"); the stars pop in one at a time; reset and next widen into
+   Repeat and Next. harmonics: the bar's 20 less its 1 border and 8 padding asks 11 of the keys; a 48 pill is 24 */
+.result{height:0;overflow:hidden;transition:height .55s cubic-bezier(.3,1.45,.5,1)}
+.result-in{padding:16px 8px 12px}
+.stars{display:flex;justify-content:center;gap:12px}
+.stars svg{width:42px;height:42px;scale:.2;opacity:0;rotate:-25deg;transition:scale .5s cubic-bezier(.3,1.8,.5,1),opacity .15s,rotate .5s cubic-bezier(.3,1.6,.5,1)}
+.stars path{fill:none;stroke:var(--mute);stroke-width:1.5;stroke-linejoin:round}
+.stars svg.on path{fill:var(--gold);stroke:var(--gold)}
+.bar.open .stars svg{scale:1;opacity:1;rotate:0deg}
+.bar.open .stars svg:nth-child(1){transition-delay:.3s}.bar.open .stars svg:nth-child(2){transition-delay:.45s}.bar.open .stars svg:nth-child(3){transition-delay:.6s}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:18px 0 0;text-align:center}
+.stats div{display:flex;flex-direction:column-reverse;gap:7px}
+.stats dt{font:600 10px/1 var(--ui);letter-spacing:.18em;color:var(--mute);text-transform:uppercase}
+.stats dd{margin:0;font:400 24px/1 var(--serif);font-variant-numeric:lining-nums tabular-nums}
+.stats dd small{font-size:15px;color:var(--mute)}
+.k .kl{display:none}
+/* reset (Marcos, 17 Dec): flush at rest, a key like the others. A tap arms it: it grows leftward into a sunk well
+   holding its key (Adelante's SolicitarSlider), and stays armed a few seconds with a nudge as the hint. The key keeps the
+   keys' colour while it stretches with the finger and turns red once letting go would reset; at the end of the well it
+   never runs past it: the pull squishes the key instead. At the puzzle's start there is nothing to reset: the same key
+   goes back a puzzle (to the menu from the first), keeping its icon (Marcos: "Keep the recycle icon").
+   harmonics, one chain from the frame: frame 28, less the 8 gap, is the bar's 20; the well fills the 54 row, 9 in
+   (1 border + 8 padding) on both sides of the corner: 20 − 9 = 11; the key sits 3 inside the well: 11 − 3 = 8. */
+.slide{position:relative;width:54px;height:54px;flex:none;touch-action:none}
+.slide #reset{touch-action:none}
+.slide .track{position:absolute;right:0;top:0;height:54px;width:54px;border-radius:11px;background:transparent;pointer-events:none;overflow:hidden;
+ transition:width .42s cubic-bezier(.3,1.25,.5,1),background .2s,box-shadow .2s}
+.slide.active .track{width:calc(54px + var(--T,120px));background:var(--well);box-shadow:inset 0 1px 3px rgba(0,0,0,.4)}
+.slide .track span{position:absolute;left:0;right:54px;top:50%;translate:0 -50%;text-align:center;white-space:nowrap;font:600 10px/1 var(--ui);letter-spacing:.16em;text-transform:uppercase;color:var(--on-well);opacity:calc(1 - var(--fill,0)*1.6)}
+.slide:not(.active) .track span{opacity:0;transition:opacity .15s}
+.slide #reset{position:absolute;right:3px;top:3px;z-index:1;width:48px;height:48px;border-radius:8px;background:transparent;transform-origin:100% 50%;
+ transition:width .38s cubic-bezier(.3,1.3,.5,1),background .2s,color .2s,box-shadow .2s}
+.slide.active #reset{background:var(--key);box-shadow:0 1px 2px color-mix(in srgb,var(--drop) 40%,transparent)}
+.slide.active.ready #reset{background:var(--crimson);color:#fff}
+#reset svg{grid-area:1/1;transition:opacity .2s,scale .3s cubic-bezier(.3,1.6,.5,1)}
+#reset .g-ok{opacity:0;scale:.6}
+.slide.done #reset .g-ok{opacity:1;scale:1}.slide.done #reset .g-rs{opacity:0;scale:.6}
+/* the win card: Repeat and Next fill the row, 9 in from the bar's corner like the well: 11 */
+.bar.open .slide{flex:1;width:auto}.bar.open .slide .track{display:none}
+.bar.open .slide #reset{position:relative;right:auto;top:auto;width:100%;box-shadow:none;background:var(--key);color:var(--ink)}
+.bar.open .tally{display:none}
+.bar.open #reset,.bar.open #next{flex:1;width:auto;height:54px;border-radius:11px;grid-auto-flow:column;gap:8px;place-content:center}
+.bar.open #reset{background:var(--key)}
+.bar.open .kl{display:inline;font:600 12px/1 var(--ui);letter-spacing:.16em;text-transform:uppercase}
+.tally b{font:400 24px/1 var(--serif);font-variant-numeric:lining-nums tabular-nums}
+.tally small{font:600 11px/1 var(--ui);letter-spacing:.18em;color:var(--mute);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.won .tally b{color:var(--gold)}
+.k{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:var(--ink);transition:background .2s,color .2s,opacity .2s}
+.k:active{background:var(--key)}
+.k svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.k:disabled{opacity:.3;cursor:default}
+.k.go{background:var(--gold);color:var(--on-gold)}
+
+@media(prefers-reduced-motion:reduce){.figure,.lifted,.lifted .model,.view,.result,.stars svg{transition:none}.cell.promoting .figure,.cell.promoting .shade,.figure.flash img,.cell.kicked .figure,.cell.resign .figure,.cell.arrive .figure,.cell.arrive .shade{animation:none}}
+
+/* loading (the portal's BarGate on black: components/loading/BarGate.tsx): the red queen at the middle, the pill three
+   quarters down; both spring in after 140 ms (a quick load shows nothing), spring out, then the black fades.
+   harmonics: the pill's 6 less its 1.5 border and 2 padding asks 2.5 of the fill */
+.ld{position:fixed;inset:0;z-index:2147483000;background:#000;transition:opacity .42s cubic-bezier(.4,0,.6,1)}
+.ld-stage{position:absolute;inset:0;animation:ld-fade .26s cubic-bezier(.2,.8,.3,1) .14s both,ld-grow .64s cubic-bezier(.34,1.4,.64,1) .14s both}
+@supports (animation-timing-function:linear(0,1)){.ld-stage{animation-timing-function:cubic-bezier(.2,.8,.3,1),linear(0,.037,.133,.266,.417,.573,.719,.849,.958,1.042,1.103,1.141,1.16,1.162,1.153,1.135,1.112,1.087,1.062,1.039,1.019,1.002,.99,.981,.976,.974,.974,.976,1)}}
+.ld-mark{position:absolute;left:50%;top:50%;height:min(13vh,92px);transform:translate(-50%,-50%)}
+.ld-bar{position:absolute;left:50%;top:75%;transform:translate(-50%,-50%);box-sizing:border-box;display:block;width:min(48vw,200px);height:12px;
+ padding:2px;border:1.5px solid #c9352a;border-radius:6px}
+.ld-track{display:block;height:100%;border-radius:2.5px;overflow:hidden}
+.ld-fill{display:block;height:100%;border-radius:2.5px;background:#c9352a;transform:translateX(-100%);transition:transform .32s cubic-bezier(.2,.8,.3,1)}
+.ld.ld-out .ld-stage{animation:ld-shrink .46s cubic-bezier(.34,1.4,.64,1) both,ld-unfade .3s cubic-bezier(.4,0,.6,1) both}
+.rq-in .ld{opacity:0;pointer-events:none}
+.ld.ld-skip .ld-stage{display:none}
+@keyframes ld-fade{from{opacity:0}to{opacity:1}}
+@keyframes ld-unfade{from{opacity:1}to{opacity:0}}
+@keyframes ld-grow{from{transform:scale(.94)}to{transform:scale(1)}}
+@keyframes ld-shrink{from{transform:scale(1)}to{transform:scale(.94)}}
+@media(prefers-reduced-motion:reduce){.ld-stage,.ld.ld-out .ld-stage{animation-duration:1ms}}
+/* the version and its list of changes (changes.js). The sheet sits a gutter in from the frame, so its corners are the
+   frame's drawn in by the gap (harmonics: 28 − 8 = 20), as the bar's are. */
+.ver{font:500 11px/1 var(--ui);letter-spacing:.06em;color:var(--mute);padding:8px 2px 8px 6px;margin:-8px 0;font-variant-numeric:tabular-nums}
+.ver[hidden]{display:none}
+.log-dim{position:absolute;inset:0;z-index:60;background:#0008;opacity:0;pointer-events:none;transition:opacity .3s ease}
+.log-dim.open{opacity:1;pointer-events:auto}
+.log{position:absolute;left:var(--gap);right:var(--gap);bottom:var(--gap);top:calc(env(safe-area-inset-top) + 48px);display:flex;flex-direction:column;
+ border-radius:calc(var(--frame-r) - var(--gap));background:var(--panel);border:1px solid var(--line);color:var(--ink);overflow:hidden;
+ translate:0 105%;transition:translate .5s cubic-bezier(.2,.9,.25,1)}
+.log-dim.open .log{translate:0 0}
+.log-scroll{flex:1;overflow:auto;overscroll-behavior:contain;padding:22px 20px 12px}
+.log-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px}
+.log-head b{font:500 26px/1.1 var(--serif)}
+.log-head span{font:600 10px/1 var(--ui);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.log-note{color:var(--mute);font:400 14px/1.4 var(--ui)}
+.rel{padding:14px 0;border-top:1px solid var(--line)}
+.rel h3{display:flex;gap:10px;align-items:baseline;margin:0 0 6px;font:600 13px/1 var(--ui)}
+.rel .num{font-variant-numeric:tabular-nums;color:var(--crimson)}
+.rel .when{font-weight:400;color:var(--mute)}
+.rel .line{display:block;text-align:left;font:400 15px/1.45 var(--serif);color:var(--ink);margin:0}
+.rel .line b,.rel .said b{display:block;font:600 9px/1 var(--ui);letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin:0 0 5px}
+.rel .line b{display:none}
+.rel.on .line b{display:block}
+.rel .fold{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s cubic-bezier(.2,.9,.25,1)}
+.rel .fold>div{overflow:hidden;opacity:0;transition:opacity .3s}
+.rel.on .fold{grid-template-rows:1fr}
+.rel.on .fold>div{opacity:1}
+.rel .said{margin:0 0 12px;font:400 14px/1.45 var(--ui);color:var(--mute)}
+.log-foot{display:flex;justify-content:center;padding:10px;border-top:1px solid var(--line)}
+.log-close{width:auto;height:44px;padding:0 26px;border-radius:22px;background:var(--key);font:600 13px/1 var(--ui);letter-spacing:.04em}
