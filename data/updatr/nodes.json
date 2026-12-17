@@ -181,7 +181,7 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-mr-records-launches-march-25-2027",
-   "n": 31
+   "n": 32
   },
   "ai": {
    "name": "AI",
@@ -413,7 +413,24 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-anime-grand-theft-auto-shows-off-martial",
-   "n": 17
+   "n": 18
+  },
+  "aniplex": {
+   "name": "Aniplex",
+   "kind": "brand",
+   "subjects": [
+    "games"
+   ],
+   "parents": [
+    "brand"
+   ],
+   "match": [
+    "aniplex"
+   ],
+   "born": "2026-12-17",
+   "by": "model",
+   "from": "rdr-demon-slayer-kimetsu-no-yaiba-mobile-ken",
+   "n": 1
   },
   "anita-brookner": {
    "name": "Anita Brookner",
@@ -777,7 +794,7 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-fallout-a-wasteland-full-of-cats-officia",
-   "n": 3
+   "n": 4
   },
   "billie-eilish": {
    "name": "Billie Eilish",
@@ -1010,7 +1027,7 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-cyberpunk-2077-won-t-get-another-expansi",
-   "n": 72
+   "n": 73
   },
   "call-of-duty": {
    "name": "Call of Duty",
@@ -1365,7 +1382,7 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-the-most-requested-online-co-op-feature",
-   "n": 37
+   "n": 38
   },
   "control-resonant": {
    "name": "CONTROL Resonant",
@@ -1853,7 +1870,7 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-crusader-kings-3-game-director-admits-to",
-   "n": 27
+   "n": 28
   },
   "dokev": {
    "name": "DokeV",
@@ -2119,7 +2136,7 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-first-trailer-for-fallout-reality-show-h",
-   "n": 13
+   "n": 14
   },
   "fallout-76": {
    "name": "Fallout 76",
@@ -2244,7 +2261,7 @@
    "born": "2026-12-10",
    "by": "model",
    "from": "rdr-fate-extra-record-characters-trailer-ran",
-   "n": 2
+   "n": 3
   },
   "fer-millan": {
    "name": "Fer Millán",
@@ -2617,7 +2634,7 @@
    ],
    "born": "2026-12-09",
    "by": "seed",
-   "n": 307
+   "n": 309
   },
   "george-clooney": {
    "name": "George Clooney",
@@ -3417,7 +3434,7 @@
    "born": "2026-12-11",
    "by": "model",
    "from": "rdr-fourteen-years-of-flames-reveal-trailer",
-   "n": 16
+   "n": 17
   },
   "jared-ellner": {
    "name": "Jared Ellner",
@@ -4232,7 +4249,7 @@
    "born": "2026-12-13",
    "by": "model",
    "from": "rdr-microsoft-confirms-some-pcs-aren-t-start",
-   "n": 3
+   "n": 4
   },
   "midnight-horde": {
    "name": "Midnight Horde",
@@ -4595,7 +4612,7 @@
    ],
    "born": "2026-12-09",
    "by": "seed",
-   "n": 21
+   "n": 22
   },
   "nexon": {
    "name": "Nexon",
@@ -4722,7 +4739,7 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-salt-and-sacrilege-announced-coming-to-p",
-   "n": 23
+   "n": 24
   },
   "opinion": {
    "name": "opinion",
@@ -4854,7 +4871,7 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-the-most-requested-online-co-op-feature",
-   "n": 142
+   "n": 144
   },
   "pearl-abyss": {
    "name": "Pearl Abyss",
@@ -5309,7 +5326,7 @@
    "born": "2026-12-10",
    "by": "model",
    "from": "trl-talaka-release-date",
-   "n": 12
+   "n": 13
   },
   "ps5": {
    "name": "PS5",
@@ -5325,7 +5342,7 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-salt-and-sacrilege-announced-coming-to-p",
-   "n": 81
+   "n": 82
   },
   "psychonauts": {
    "name": "Psychonauts",
@@ -5536,7 +5553,7 @@
    ],
    "born": "2026-12-09",
    "by": "seed",
-   "n": 182
+   "n": 183
   },
   "remake": {
    "name": "remake",
@@ -5837,7 +5854,7 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-ananta-game-overview-trailer-ps5-pre-ord",
-   "n": 40
+   "n": 42
   },
   "ruby-franke": {
    "name": "Ruby Franke",
@@ -5993,7 +6010,7 @@
    "born": "2026-12-10",
    "by": "model",
    "from": "mag-pagesix-pqrbuue7t9u",
-   "n": 42
+   "n": 43
   },
   "science": {
    "name": "science",
@@ -6029,7 +6046,7 @@
    ],
    "born": "2026-12-09",
    "by": "seed",
-   "n": 57
+   "n": 58
   },
   "sebastian-stan": {
    "name": "Sebastian Stan",
@@ -6176,7 +6193,7 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-salt-and-sacrilege-announced-coming-to-p",
-   "n": 24
+   "n": 25
   },
   "skims": {
    "name": "Skims",
@@ -6328,7 +6345,7 @@
    "born": "2026-12-10",
    "by": "model",
    "from": "rdr-playful-colony-builder-alien-architects",
-   "n": 32
+   "n": 33
   },
   "spaceballs-the-new-one": {
    "name": "Spaceballs: The New One",
@@ -6626,7 +6643,7 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-resident-evil-requiem-producer-confirms",
-   "n": 14
+   "n": 15
   },
   "switch": {
    "name": "Switch",
@@ -6642,7 +6659,7 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-gunny-ascend-launches-february-11-2027-f",
-   "n": 48
+   "n": 49
   },
   "switch-2": {
    "name": "Switch 2",
@@ -6659,7 +6676,7 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-mr-records-launches-march-25-2027",
-   "n": 34
+   "n": 35
   },
   "sword-and-fairy-4": {
    "name": "Sword & Fairy 4",
@@ -7170,6 +7187,23 @@
    "from": "mag-pagesix-pqrbuue7t9u",
    "n": 6
   },
+  "tohsaka-rin": {
+   "name": "Tohsaka Rin",
+   "kind": "person",
+   "subjects": [
+    "games"
+   ],
+   "parents": [
+    "fate-extra-record"
+   ],
+   "match": [
+    "tohsaka rin"
+   ],
+   "born": "2026-12-17",
+   "by": "model",
+   "from": "rdr-fate-extra-record-characters-trailer-toh",
+   "n": 1
+  },
   "total-war-warhammer-40-000": {
    "name": "Total War: Warhammer 40,000",
    "kind": "work",
@@ -7202,7 +7236,7 @@
    ],
    "born": "2026-12-09",
    "by": "seed",
-   "n": 99
+   "n": 100
   },
   "trend": {
    "name": "trend",
@@ -7238,6 +7272,23 @@
    "born": "2026-12-09",
    "by": "seed",
    "n": 19
+  },
+  "type-moon": {
+   "name": "TYPE-MOON",
+   "kind": "group",
+   "subjects": [
+    "games"
+   ],
+   "parents": [
+    "studios"
+   ],
+   "match": [
+    "type-moon"
+   ],
+   "born": "2026-12-17",
+   "by": "model",
+   "from": "rdr-fate-extra-record-characters-trailer-ran",
+   "n": 1
   },
   "ukraine-war": {
    "name": "Ukraine war",
@@ -7679,7 +7730,7 @@
    "born": "2026-12-09",
    "by": "model",
    "from": "rdr-talaka-launches-january-21-2027",
-   "n": 55
+   "n": 56
   },
   "xplorite": {
    "name": "Xplorite",
@@ -8050,14 +8101,6 @@
    "subject": "tv",
    "first": "2026-12-11",
    "from": "rdr-the-games-featured-in-secret-level-seaso"
-  },
-  "aniplex": {
-   "name": "Aniplex",
-   "kind": "brand",
-   "parent": "brand",
-   "subject": "games",
-   "first": "2026-12-15",
-   "from": "rdr-demon-slayer-kimetsu-no-yaiba-mobile-ken"
   },
   "ankle-boots": {
    "name": "ankle boots",
@@ -9667,6 +9710,14 @@
    "first": "2026-12-15",
    "from": "mag-bigthink-3-cosmic-records-to-watch-from-new-supermassive"
   },
+  "game-pass": {
+   "name": "Game Pass",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-17",
+   "from": "rdr-six-bethesda-dlc-packs-arrive-for-xbox-g"
+  },
   "gameduchy": {
    "name": "Gameduchy",
    "kind": "group",
@@ -9962,6 +10013,14 @@
    "subject": "games",
    "first": "2026-12-09",
    "from": "rdr-hell-let-loose-vietnam-gets-a-2-0-update"
+  },
+  "holiday": {
+   "name": "holiday",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-17",
+   "from": "rdr-six-bethesda-dlc-packs-arrive-for-xbox-g"
   },
   "holiday-etiquette": {
    "name": "holiday etiquette",
@@ -10842,6 +10901,14 @@
    "subject": "film",
    "first": "2026-12-09",
    "from": "rdr-sonic-and-amy-travel-through-time-to-ave"
+  },
+  "meteorise": {
+   "name": "Meteorise",
+   "kind": "group",
+   "parent": "studios",
+   "subject": "games",
+   "first": "2026-12-17",
+   "from": "rdr-fate-extra-record-characters-trailer-toh"
   },
   "method-dressing": {
    "name": "method dressing",
@@ -12347,6 +12414,14 @@
    "first": "2026-12-09",
    "from": "rdr-outliving-bioware-star-wars-the-old-repu"
   },
+  "starfield": {
+   "name": "Starfield",
+   "kind": "theme",
+   "parent": null,
+   "subject": "games",
+   "first": "2026-12-17",
+   "from": "rdr-six-bethesda-dlc-packs-arrive-for-xbox-g"
+  },
   "startups": {
    "name": "startups",
    "kind": "theme",
@@ -13058,14 +13133,6 @@
    "subject": "games",
    "first": "2026-12-10",
    "from": "rdr-day-of-the-devs-the-game-awards-2026-sho"
-  },
-  "type-moon": {
-   "name": "Type-Moon",
-   "kind": "theme",
-   "parent": null,
-   "subject": "games",
-   "first": "2026-12-12",
-   "from": "rdr-fate-extra-record-characters-trailer-ran"
   },
   "ui": {
    "name": "UI",
