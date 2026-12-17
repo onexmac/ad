@@ -85,6 +85,7 @@ Still open: 2.5.9's clock on Vercel still waits for its GitHub token in the Verc
 - One clock at a time: a clock started while one waits is held, and the waiting one's own next run replaces it. A job runs six hours at most, so a longer wait is split, with ten minutes left to the second. GitHub's schedules stay as backups: the edition's, the collector's, and the clock's own every four hours, which only matters if the chain breaks.
 - The first clock is started by hand with this push. The next edition it starts is the 1 pm refresh, at 12:00.
 - Today's 6 am edition was started by hand at 9:48 am and went out at 9:54.
+- s2 Engine 0.9.0 shows the change. Shipped in one push with it. ([#533](https://github.com/onexmac/nerv/pull/533))
 
 ## 5.1.1 · 2026-12-16 22:16
 
