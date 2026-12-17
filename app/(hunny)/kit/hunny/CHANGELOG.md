@@ -72,7 +72,7 @@ Asked by Marcos, 16 Dec, after reading Real Simple's "9 Adult Cheat Codes": "Add
   - 6 Afterlithe, two of everything: the last candle in the box, and their mother's rule that the one behind goes on the list the day it is started. The next day's list has candles on it.
   - 13 Winterfilth, play: Tolman falls back into Hamfast's pile of apple leaves; Hamfast rakes it again, then falls in too.
   - 29 Foreyule, half homemade: the Yule pork pies bought in Delagua, warmed with the house's own apples. Rose decides that makes them the house's.
-- Pushed with Hasshin! from eva02.
+- Pushed with Hasshin! from eva02. ([#532](https://github.com/onexmac/nerv/pull/532))
 
 ## 3.3.4 · 2026-12-15 13:08
 
