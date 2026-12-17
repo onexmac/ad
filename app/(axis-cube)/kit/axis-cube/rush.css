@@ -69,6 +69,24 @@
   --rush-bd-yellow: #fdb93a; --rush-bd-yellow-hi: #ffe286; --rush-bd-yellow-lo: #b97c0c;
   --rush-bd-violet: #8f7bff; --rush-bd-magenta: #ff3fb4; --rush-bd-sun: #ffd21f;
   --rush-bd-metal: #23466a; --rush-bd-metal-2: #0f2038; --rush-bd-rib: #3a6690;
+  /* Cubo (Easy Mode, eva01): blocks in a blue ring, his face white, his body a mid blue (darker since 17 Dec, against his white blocks), his ink, his mouth and his
+     blush, and his tears; and Easy Mode's starburst, sky dots on a deep blue */
+  --rush-cubo-ring: #5b8fe6; --rush-cubo-face: #ffffff; --rush-cubo-body: #a6c2f0; --rush-cubo-pale: #d3e3fb; --rush-cubo-deep: #7fa5ec; --rush-cubo-shine: #ffffff;
+  --rush-cubo-ink: #141418; --rush-cubo-mouth: #c0645a; --rush-cubo-tongue: #ff9aa6; --rush-cubo-blush: #ffb3c4;
+  --rush-cubo-tear: #8fdcff; --rush-cubo-tear2: #e6f7ff; --rush-cubo-line: #0a1630;
+  --rush-sky-dot: #2458a8; --rush-sky-wine: #050e24;
+  /* Easy Mode's title all in blues (Marcos, 17 Dec): its words ice, top to bottom, with their dark line; its call;
+     and START's ring, fill and triangle when Easy is the one picked */
+  --rush-ice-1: #f2fbff; --rush-ice-2: #a8e0ff; --rush-ice-3: #4f9cff; --rush-ice-4: #2456d6; --rush-ice-side: #041033;
+  --rush-ice-scan: rgba(0, 10, 40, 0.38); --rush-ice: #8fd0ff; --rush-ice-ink: #031028; --rush-ice-panel: rgba(3, 12, 34, 0.92);
+  /* and inside an Easy run (Marcos, 17 Dec: "Instead of yellow in the ui, blueish gray on easy mode once inside"): the
+     big words in steel, blue-grey for the gold; its later colours (lightning, Beat Beat) in its own blues, and the
+     fire, the candy and the chrome as they are ("later ones keep their og colors like the candy cane") */
+  --rush-steel-1: #f4f7fb; --rush-steel-2: #c9d3e1; --rush-steel-3: #97a6bd; --rush-steel-4: #6b7b97; --rush-steel-side: #101826;
+  --rush-steel: #a9b7cc; --rush-steel-ink: #0a111c;
+  --rush-give: #e0646f; --rush-give-ink: #ffffff;                 /* Easy's GIVE UP: a soft red, white on it */
+  --rush-peri: #8f9bff; --rush-peri-ink: #060a2a; --rush-peri-panel: rgba(6, 8, 34, 0.92);
+  --rush-frost: #cbd8ea; --rush-frost-ink: #0b1220; --rush-frost-panel: rgba(8, 12, 22, 0.92);
 }
 
 /* The three faces, the app's own (public/kit/axis-cube), cut down to what Rush says. All OFL. */
@@ -258,6 +276,16 @@
 .rush-root.rush-purple { --rush-green: var(--rush-purple); --rush-green-ink: var(--rush-purple-ink); --rush-panel: var(--rush-purple-panel); }
 .rush-root.rush-volt { --rush-green: var(--rush-volt); --rush-green-ink: var(--rush-volt-ink); --rush-panel: var(--rush-volt-panel); --rush-zap: var(--rush-volt); }
 .rush-root.rush-bolt { --rush-green: var(--rush-bolt); --rush-green-ink: var(--rush-bolt-ink); --rush-panel: var(--rush-bolt-panel); --rush-zap: var(--rush-bolt); }
+/* an Easy run's first three colours: ice for the poster's green, periwinkle for the Beat Beat blue, frost for the
+   lightning's yellow; the words in steel and blue-grey for gold, the bursts in the deep blue of its title. From the
+   fire on, the run wears Rush's own. */
+.rush-root.rush-easy:not(.rush-fire, .rush-candy, .rush-chrome) {
+  --rush-green: var(--rush-ice); --rush-green-ink: var(--rush-ice-ink); --rush-panel: var(--rush-ice-panel);
+  --rush-gold: var(--rush-steel); --rush-dot: var(--rush-sky-dot); --rush-wine: var(--rush-sky-wine); --rush-scan: var(--rush-ice-scan); }
+.rush-root.rush-easy.rush-blue { --rush-green: var(--rush-peri); --rush-green-ink: var(--rush-peri-ink); --rush-panel: var(--rush-peri-panel); }
+.rush-root.rush-easy.rush-volt { --rush-green: var(--rush-frost); --rush-green-ink: var(--rush-frost-ink); --rush-panel: var(--rush-frost-panel); --rush-zap: var(--rush-frost); }
+.rush-root.rush-easy:not(.rush-fire, .rush-candy, .rush-chrome) .rush-w:not(.rush-hot) {
+  --rush-b1: var(--rush-steel-1); --rush-b2: var(--rush-steel-2); --rush-b3: var(--rush-steel-3); --rush-b4: var(--rush-steel-4); --rush-sd: var(--rush-steel-side); }
 /* the fire stages' red (17 and 18): the panels' rings burn from the bottom (Marcos, 6 Dec: "The red borders of the fire
    ui should have white yellow at the bottom and waving like fire gas", then, of three ways to paint it, "Dither"):
    white at the bottom, then yellow, then orange, red to the top, the bands joined by a checker a pixel high, the
@@ -412,6 +440,15 @@
 .rush-title { display: flex; flex-direction: column; align-items: center; gap: 24px; position: relative; top: -13%; }   /* above the middle, so the iCube shows beside RUSH, under it (Marcos, 6 Dec: "raise it a little bit so the icm is visible from there") */
 .rush-title > .rush-block { margin-bottom: 16px; }
 .rush-title .rush-lines { gap: 10px; }
+.rush-mode-easy .rush-lines { gap: 24px; }                         /* (more room round Cubo: Marcos, 17 Dec) */
+.rush-title .rush-mode-easy .rush-lines > .rush-kana { margin-bottom: 8px; }   /* (and over him, for his hop) */
+.rush-mode-easy, .rush-easy-on .rush-key-go { --rush-scan: var(--rush-ice-scan); }
+.rush-mode-easy .rush-w, .rush-easy-on .rush-key-go .rush-w { --rush-b1: var(--rush-ice-1); --rush-b2: var(--rush-ice-2); --rush-b3: var(--rush-ice-3); --rush-b4: var(--rush-ice-4); --rush-sd: var(--rush-ice-side); }
+.rush-mode-easy .rush-kana { color: var(--rush-ice); --rush-green-ink: var(--rush-ice-ink); }
+.rush-easy-on .rush-key-go .rush-ring { background: var(--rush-ice); }
+.rush-easy-on .rush-key-go .rush-fill { background: var(--rush-ice-panel); }
+.rush-easy-on .rush-key-go .rush-tri { background: var(--rush-ice); }
+.rush-easy-on .rush-best { color: var(--rush-ice-2); }
 .rush-title .rush-lines > .rush-kana { margin-bottom: 0; }
 .rush-hops { display: flex; }
 .rush-hop { animation: rush-hop 1.4s steps(1, end) infinite; }
@@ -420,7 +457,7 @@
 .rush-rise { animation: rush-rise 0.4s steps(1, end) both; }
 /* (eva01) the title in the room (rush-ui.js, space()): the sheet a plane under the camera's perspective, its pieces at
    depths of their own; nothing of it takes a touch while the camera is away, and the dark behind it follows the camera */
-.rush-root.rush-3d :is(.rush-sheet, .rush-title, .rush-block, .rush-lines) { transform-style: preserve-3d; }
+.rush-root.rush-3d :is(.rush-sheet, .rush-title, .rush-mode, .rush-block, .rush-lines) { transform-style: preserve-3d; }
 .rush-root.rush-3d .rush-key, .rush-root.rush-held .rush-key { pointer-events: none; }   /* (the title away in the room, or under a finger: START off) */
 .rush-root.rush-3d .rush-veil { transition: none; }
 .rush-wait { opacity: 0; }
@@ -454,6 +491,7 @@
   clip-path: polygon(0 0, 4px 0, 4px 4px, 8px 4px, 8px 8px, 12px 8px, 12px 12px, 16px 12px, 16px 16px, 12px 16px, 12px 20px, 8px 20px, 8px 24px, 4px 24px, 4px 28px, 0 28px);
 }
 .rush-wait .rush-key, .rush-leave .rush-key { pointer-events: none; }
+.rush-slot { margin-bottom: 16px; }
 /* PAUSE (Marcos, 6 Dec: "have the current time show in the title letters, continue button all part of the same big ui
    body"): one poster panel, PAUSE on its tag, its call, the clock as it stood in the title's letters hopping on their
    starburst, the stage under it, CONTINUE, and a small QUIT. The same panel when a run kept from before is back. */
@@ -466,6 +504,10 @@
   touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .rush-key-quit:active { transform: translateY(4px); }
 .rush-key-quit:focus-visible { outline: 2px solid var(--rush-gold); outline-offset: 2px; }
+/* Easy's GIVE UP (Marcos, 17 Dec: "a tad bigger, filled soft red button with text in white. More padding there"): a
+   soft red plate in steps, white letters, room round it */
+.rush-key-give { margin-top: 16px; padding: 16px 32px; background: var(--rush-give); color: var(--rush-give-ink);
+  clip-path: polygon(4px 0, calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 4px), 0 calc(100% - 4px), 0 4px, 4px 4px); }
 /* ADVANCE RE-ROLL! (Marcos, 6 Dec: "very over the top the mix up of titles when we show re-roll"): the screen shakes,
    the poster runs through every colour, the game's titles flick through the letters and its rows turn as a cube's
    layers do until the words come out, then it slams */
@@ -584,3 +626,43 @@
 .rush-root.rush-still *, .rush-root.rush-still { animation: none !important; transition: none !important; }
 .rush-root.rush-still .rush-sprite-b { opacity: 0; }
 @media (prefers-reduced-motion: reduce) { .rush-root, .rush-root * { animation: none !important; transition: none !important; } .rush-root .rush-sprite-b { opacity: 0; } }
+
+/* Cubo (eva01; Marcos, 17 Dec), Easy Mode's: nine blocks of a cube's face, his face two of them wide (lib/axis-cube/
+   cubo.js draws and moves him). A dark line a pixel of his own round him, and one more under, as round a word. */
+.cubo { position: relative; flex: none; line-height: 0; }
+/* his body: a slow breath while he waits, no sway (Marcos, 17 Dec: "When it's idle it shouldn't sway that much. Just
+   when it's clacking"), and each clack's lean and hop, written by cubo.js on .cubo-sway; both from his feet */
+.cubo-bop, .cubo-sway { position: relative; transform-origin: 50% 100%; }
+.cubo.cubo-idle:not(.cubo-busy):not(.cubo-crying) .cubo-bop { animation: cubo-bop 1.8s ease-in-out infinite; }
+@keyframes cubo-bop { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.015, 0.985); } }
+@media (prefers-reduced-motion: reduce) { .cubo .cubo-bop { animation: none !important; } }
+.cubo svg.cubo-wet { position: absolute; left: 0; top: 0; filter: none; }
+.cubo svg { display: block; overflow: visible;
+  filter: drop-shadow(var(--cu) 0 0 var(--rush-cubo-line)) drop-shadow(calc(var(--cu) * -1) 0 0 var(--rush-cubo-line)) drop-shadow(0 var(--cu) 0 var(--rush-cubo-line)) drop-shadow(0 calc(var(--cu) * -1) 0 var(--rush-cubo-line)) drop-shadow(0 var(--cu) 0 var(--rush-cubo-line)); }
+.cubo-ring { fill: var(--rush-cubo-ring); } .cubo-face { fill: var(--rush-cubo-face); } .cubo-body { fill: var(--rush-cubo-body); } .cubo-pale { fill: var(--rush-cubo-pale); } .cubo-deep { fill: var(--rush-cubo-deep); }
+.cubo-shine { fill: var(--rush-cubo-shine); } .cubo-ink { fill: var(--rush-cubo-ink); } .cubo-mouth { fill: var(--rush-cubo-mouth); }
+.cubo-tongue { fill: var(--rush-cubo-tongue); } .cubo-blush { fill: var(--rush-cubo-blush); }
+/* Cubo in one bit, on What's New (eva01): the card's ink and paper only, his blues dithered (cubo.js, mono) */
+.cubo-mono { --rush-cubo-ring: var(--log-text); --rush-cubo-face: var(--log-bg); --rush-cubo-shine: var(--log-bg); --rush-cubo-ink: var(--log-text);
+  --rush-cubo-mouth: var(--log-text); --rush-cubo-tongue: var(--log-bg); --rush-cubo-blush: var(--log-bg); --rush-cubo-line: var(--log-text);
+  --rush-cubo-tear: var(--log-bg); --rush-cubo-tear2: var(--log-text); }
+.cubo-mono-ink { fill: var(--log-text); } .cubo-mono-paper { fill: var(--log-bg); }
+.cubo.cubo-mono svg { filter: none; }   /* (no dark line round him on paper: his rings are the line, the gaps paper) */
+.cubo-tear { fill: var(--rush-cubo-tear); } .cubo-tear2 { fill: var(--rush-cubo-tear2); }
+/* Easy Mode's starburst: the same halftone, in sky blue */
+.rush-burst.rush-sky { --rush-dotc: var(--rush-sky-dot); --rush-wine: var(--rush-sky-wine); }
+/* The title's two modes (eva01): the one played in the middle, the other small in a corner of its own, a key to
+   swap them. Each is one element, placed by rush-ui.js (transform, from its top left) and carried between the two. */
+.rush-mode { position: absolute; left: 0; top: 0; transform-origin: 0 0; display: flex; flex-direction: column; align-items: center; gap: 10px;
+  pointer-events: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.rush-mode.rush-cornered { pointer-events: auto; cursor: pointer; }
+.rush-root.rush-3d .rush-mode, .rush-root.rush-held .rush-mode { pointer-events: none; }
+.rush-mode > .rush-block { margin: 0; }
+.rush-slot { flex: none; }
+.rush-easy-best { white-space: pre; }
+/* the bits that are only there in the middle (the calls, Easy's starburst): gone at once in the corner, in steps back */
+.rush-mode .rush-mid { transition: opacity 0.12s steps(1, end); }
+.rush-mode.rush-cornered .rush-mid { opacity: 0; }
+.rush-card .rush-cubo-row { display: flex; justify-content: center; padding: 4px 0 10px; }
+.rush-card .rush-cubo-row > .rush-cubo-at { width: 64px; height: 64px; }
+.rush-card .rush-cubo-row > .rush-cubo-at > .cubo { transform: scale(0.5); transform-origin: 0 0; }

@@ -52,10 +52,12 @@ export interface RushResult {
   near: number; partial: number;
   /** score + partial: what goes on the board. */
   points: number;
+  /** An Easy Mode run (4.7.0): no clock running out; finished: all of its stages made. */
+  easy: boolean; finished: boolean;
 }
 
 /** A run as it can be kept and brought back (makeRun({ from })): plain data. */
-export interface RushSnapshot { v: 1; i: number; time: number; owed: number; cleared: number; streak: number; bestStreak: number; beaten: boolean; elapsed: number; took: number; keep: number[] | null; log: RushLogLine[]; score?: number }
+export interface RushSnapshot { v: 1; i: number; time: number; owed: number; cleared: number; streak: number; bestStreak: number; beaten: boolean; elapsed: number; took: number; keep: number[] | null; log: RushLogLine[]; score?: number; easy?: boolean }
 
 export type RushEvent =
   | { type: "intro"; stage: RushStage }
@@ -66,6 +68,7 @@ export type RushEvent =
   | { type: "pause" }
   | { type: "resume" }
   | { type: "timeup"; result: RushResult }
+  | { type: "done"; result: RushResult }
   | { type: "quit"; result: RushResult };
 
 /** A run of Rush. Every call returns whether it did anything: in the wrong state it does nothing and returns false. */
@@ -89,6 +92,9 @@ export interface RushRun {
   readonly hurry: boolean;
   /** Seconds earned and not yet paid: from a stage made to the next START, when they go into the clock. */
   readonly owed: number;
+  /** Easy Mode (4.7.0): time counts up, nothing runs out; finished once its last stage is made (finish()). */
+  readonly easy: boolean;
+  readonly finished: boolean;
   readonly log: readonly RushLogLine[];
   /** Made from a snapshot, and its stage not brought back yet (resume() brings it). */
   readonly away: boolean;
@@ -102,6 +108,8 @@ export interface RushRun {
   made(): boolean;
   /** 'cleared' -> 'intro' on the next stage. */
   next(): boolean;
+  /** Easy Mode's end: from its last stage made, the run over and finished ({ type: 'done' }). */
+  finish(): boolean;
   /** A bench's (eva02's cheat): in 'play', straight to stage j (0-based), forward or back; neither made nor lost. */
   goto(j: number): boolean;
   /** 'play' -> 'paused': the clock stopped. */
@@ -124,6 +132,10 @@ export function pointsFor(loop: number): number;
 export function partialFor(near: number, loop: number): number;
 /** The clock as the HUD shows it: whole seconds, rounded up, on three digits (60 -> "060"). */
 export function clockText(t: number): string;
+/** Easy Mode's clock, counting up: m:ss, or h:mm:ss past the hour. */
+export function upText(t: number): string;
+/** How many stages an Easy Mode run has. */
+export function EASY_STAGES(): number;
 /** Stage i (0-based, endless). keep is chosen with rnd (0..1), so call it once per stage and hold on to the result. */
 export function stageAt(i: number, rnd?: () => number): RushStage;
-export function makeRun(options?: { onEvent?: (event: RushEvent) => void; rnd?: () => number; from?: RushSnapshot | null; near?: (stage: RushStage) => number }): RushRun;
+export function makeRun(options?: { onEvent?: (event: RushEvent) => void; rnd?: () => number; from?: RushSnapshot | null; near?: (stage: RushStage) => number; at?: number; easy?: boolean }): RushRun;

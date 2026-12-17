@@ -327,6 +327,9 @@ html:has(.axis-loader:not(.out)), html:has(.axis-loader:not(.out)) body { backgr
    bar, its version in grey, its line */
 .axis .news-lede { margin: 4px 0 16px; color: var(--log-input); }
 .axis .news .rel { padding: 16px 0 18px; }
+.axis .news .news-cubo { display: flex; align-items: center; gap: 20px; }   /* (eva01: Cubo in one bit beside Easy Mode's line) */
+.axis .news .news-cubo > .cubo { padding: 4px 0 8px 2px; }
+.axis .news .news-cubo > p { margin: 0; }
 .axis .news .news-lede + .rel { border-top: 0; padding-top: 4px; }
 .axis .news .rel h3 { margin-bottom: 10px; }
 .axis .news .rel h3 .v { flex: none; color: var(--log-input); }

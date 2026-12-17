@@ -117,6 +117,37 @@ Open:
 
 - Lines over the room. Marcos, 24 Nov 00:24: "There's like a set of lines overlaying the room." Not found yet: it needs a screenshot.
 
+## 4.7.2 · 2026-12-17 11:36
+
+**Claude:** Cubo made the newsletter. What's New leads with EASY MODE, and beside it Cubo in one bit: the card's ink and paper only, his blues done in dither like it's 1987, still clacking.
+
+Asked by Marcos, 17 Dec: "Can we try on what's new to make a pixel monochrome version of cubo?" Then: "Hasshin".
+
+- **Now.** What's New opens with EASY MODE (MODO FÁCIL), V4.7.0: "Meet Cubo. Under Rush, a mode with no clock: all 30 stages, as slow as you like, and your time on its own top ten. Give up and he cries." Cubo stands beside it in the card's two colours: his white blocks paper with ink rings, his three blues as dithers of the two (a dot in four, a checker, three in four), his face in ink. No dark line round him there, so the gaps between his blocks stay paper. He idles and clacks in the card.
+- **Don't** give him his game outline on paper: with it the gaps went ink and he read as a black block with holes.
+- **Tested** on eva01: the card opened with the line and Cubo beside it, clacking. No errors. ([#534](https://github.com/onexmac/nerv/pull/534))
+
+## 4.7.1 · 2026-12-17 11:36
+
+**Claude:** Say hi to Cubo. He's a cube's face with a face on it, two blocks wide, and he can't sit still: clack clack clack clack, every row and column turning like the real thing. Give up on him and he cries. A lot.
+
+Asked by Marcos, 17 Dec: "he is that very kawaii face, he is two blocks at once, on a 3x3 grid, so the rest are like his body, he likes to swap his face places by clacks ... have Cubo (that's his name) kawaii anime 😭 cry". Then, seeing him: "make him clack faster, it's like clack clack clack clack and whole body bouncy sway. He gotta feel like an energetic character", "When it's idle it shouldn't sway that much. Just when it's clacking", "darkening the blue blocks", "When cubo clacks not only his face, the other cubes clack as well. The ought to clack like a rubik", "Don't restrict yourself to two white cubes", "sad cubo should cry clack clack and cray again". Then: "Hasshin".
+
+- **Now.** Cubo (`lib/axis-cube/cubo.js`), Easy Mode's character, in Rush's pixel art: nine blocks of a cube's face in a blue ring, his face (^▽^, • ‿ •, worried, 😭) two of them wide, the rest his body in three whites and three blues. A clack is a burst of three to five turns, a tenth of a second each: a row slides a slot sideways or a column a slot up or down, and the block pushed off one edge comes round onto the other, as on a Rubik's. His face turns with its row, and its two columns together; it never goes round an edge itself. With each turn he hops and leans the other way, and lands with a squash. At rest he only breathes. On the title he idles in Easy Mode's corner and clacks when picked; on the results he's glad if you made all 30, and if you gave up he cries two rivers of tears, clacks twice, and cries again, for as long as the card is up.
+- **Don't** move only his face: every line of him turns. And don't sway him at rest: the hop and lean belong to the clack.
+- **Tested** on eva07 (Cubo alone, each face and clack, frame by frame) and eva01: after 25 bursts in a row every slot still held one block and his face. No errors. ([#534](https://github.com/onexmac/nerv/pull/534))
+
+## 4.7.0 · 2026-12-17 11:36
+
+**Claude:** Easy Mode! Same 30 stages as Rush, no clock running out on you. Take a coffee break between stages. The top ten wants to know how far you got and how long it took, so nobody gets bored.
+
+Asked by Marcos, 17 Dec: "Below rush mode ... I want to create this character ... He lives on the lower right corner and below it reads easy mode. Tapping him shapes rush mode with easy mode start screen (it makes rush mode goes to the lower left corner). Easy mode is like rush mode but with no time limit. The goal is to see how much time a user takes to finish them all, instead of quit, both screens should read give up ... After quiting the leaderboard is how far and how less time it took. Of course more stages even with more time has a better rating". Then: "Easy mode should have all blue hues on the title art, more padding please", "Instead of yellow in the ui, blueish gray on easy mode once inside. Next stages arrenge accordingly but later ones keep their og colors like the candy cane", "Give up shouldn't have cubo. Just the game over screen", "Give up let's make it a tad bigger, filled soft red button with text in white". Then: "Hasshin".
+
+- **Before.** The worn cube's title was RUSH MODE alone, and every run was against the clock.
+- **Now.** On the RUSH MODE title, Cubo sits in the bottom-right corner with EASY MODE under him. A tap on him swaps the two: Rush goes small to the bottom-left, and EASY MODE takes the middle in blues (its words in ice, its call in light blue, Cubo on a dark blue starburst, START and BEST in blue). A tap on Rush's corner swaps back. An Easy run plays Rush's 30 stages with the clock counting up and nothing running out. Its first fifteen stages wear blues and blue-grey where Rush has yellow (ice, then periwinkle for Beat Beat, frost for the lightning), and from the fire on, Rush's own colours. The pause says GIVE UP, a soft red key, and it goes straight to the results: NICE TRY! with the stages made and the time, or ALL CLEAR! after all 30. Easy has its own top ten, EASY on the ICM, where more stages always beat fewer and, on the same stages, less time wins; its best run on this device shows as BEST on its title. A run left paused comes back as it was, Easy or not. The scores route keeps Easy's board as one number, the stages short of 100 and then the hundredths, so the least is best.
+- **Don't** let a run with more time and fewer stages rank above one with more stages. And don't put Cubo on the pause: GIVE UP is a key, and he cries on the results.
+- **Tested** on eva01: the title swap both ways, an Easy run through all 30 stages to ALL CLEAR!, pause and GIVE UP to NICE TRY!, the colours at stages 1, 12, 17, 22 and 27. The scores route's check takes 30 stages and a time, and refuses a 31st stage. No errors. ([#534](https://github.com/onexmac/nerv/pull/534))
+
 ## 4.6.2 · 2026-12-12 12:34
 
 **Claude:** QUIT means quit. Walk away from a Rush run and you're back at the RUSH MODE title with the worn cube in your hand, no initials asked, no questions asked.
