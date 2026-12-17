@@ -115,20 +115,33 @@ function renderer(canvas) {
   const r = new THREE.WebGLRenderer({canvas, antialias: true, alpha: true});
   r.setClearColor(0, 0); r.outputColorSpace = THREE.SRGBColorSpace;
   r.toneMapping = THREE.NeutralToneMapping; r.toneMappingExposure = q('exp', .92);
-  r.shadowMap.enabled = true; r.shadowMap.type = THREE.VSMShadowMap;
+  // PCF, not VSM: the variance map darkened a strip of the tray's floor by the left wall and laid a fine hatch over
+  // the squares where no piece stands, worst on real GPUs (Marcos, 17 Dec, on desktop: "There's a rendering bug").
+  // PCF still takes the shadow's radius, so the soft edges and the lifted piece's blur stay as they were.
+  r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap;
   r.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   const pm = new THREE.PMREMGenerator(r); r.env = pm.fromScene(new RoomEnvironment(), .04).texture; pm.dispose();
   return r;
 }
 const rUnder = renderer(under), rOver = renderer(over);
 // the room the tray was rendered in, seen from just above the squares: the window, the fill and the rim in it, so a
-// piece's coat shines where the render's would
-track('room', bytes('tex/room.hdr'), 2).then(buf => {
-  const hl = new HDRLoader(), t = new THREE.DataTexture(); hl._applyTexData(t, hl.parse(buf)); t.needsUpdate = true;
-  t.mapping = THREE.EquirectangularReflectionMapping;
-  for (const r of [rUnder, rOver]) {const pm = new THREE.PMREMGenerator(r); r.env = pm.fromEquirectangular(t).texture; pm.dispose()}
-  t.dispose(); dirty = 6;
-});
+// piece's coat shines where the render's would. The light theme's room is the open sky and the sun (room-sun.hdr);
+// the other theme's is fetched only when it is first worn
+const envs = {}, roomOf = () => dark.matches ? 'room' : 'room-sun';
+function roomEnv() {
+  const k = roomOf();
+  if (!envs[k]) {
+    const load = bytes(`tex/${k}.hdr`).then(buf => {
+      const hl = new HDRLoader(), t = new THREE.DataTexture(); hl._applyTexData(t, hl.parse(buf)); t.needsUpdate = true;
+      t.mapping = THREE.EquirectangularReflectionMapping;
+      const out = [rUnder, rOver].map(r => {const pm = new THREE.PMREMGenerator(r), e = pm.fromEquirectangular(t).texture; pm.dispose(); return e});
+      t.dispose(); return out;
+    });
+    envs[k] = Object.keys(envs).length ? load : track('room', load, 2);   // the first room counts toward the loading pill
+  }
+  envs[k].then(([a, b]) => {if (k === roomOf()) {rUnder.env = a; rOver.env = b; dirty = 6}});
+}
+roomEnv();
 scene.environmentRotation.y = q('envRot', 0) * Math.PI / 180; scene.environmentIntensity = q('envI', .45);
 
 // ---- the woods: scans (Poly Haven, CC0) of real veneer, each with its colour, its grain's relief and its sheen
@@ -145,12 +158,15 @@ function wood(n, tint, o = {}) {
     sheen: o.sheen ?? .15, sheenRoughness: .6, sheenColor: new THREE.Color(1, .92, .8), envMapIntensity: q('env', 1) * (o.env ?? .32), specularIntensity: .6});
 }
 const THEMES = {
-  light: {frame: ['teak_veneer', [1.05, 1.2, 1.8]],
+  light: {frame: ['teak_veneer', [1.21, 1.28, 1.84]],   // the block in the tray's own colour (Marcos, 17 Dec: "the wooden block should match the color of the board")
           red: ['sapele_veneer_02', [.95, .2, .14]], box: ['white_maple_veneer', [.93, .76, .5]], ebony: ['flamed_black_veneer', [.2, .19, .21]],
-          crimson: ['sapele_veneer_02', [.85, .12, .1]], sun: 3.2, sky: .12, shade: [.12, .06, .03], shadeA: .5},
-  dark: {frame: ['teak_veneer:dye', [.146, .19, .29]],
+          crimson: ['sapele_veneer_02', [.85, .12, .1]], sun: 3.4, sky: .45, shade: [.05, .08, .16], shadeA: .32,   // a shadow in the sun is the sky's blue, and light (Marcos, 17 Dec: "Shadows are too strong")
+          // in the sun (Marcos, 17 Dec: "It feels too sunset ... I want it to feel for the light version more like in the sun")
+          sunC: 0xfffaf2, skyC: 0xcfe0ff, groundC: 0x9a7650},
+  dark: {frame: ['teak_veneer:dye', [.169, .218, .333]],
          red: ['sapele_veneer_02', [.85, .2, .16]], box: ['white_maple_veneer', [1.0, .84, .58]], ebony: ['flamed_black_veneer', [.4, .4, .46]],
-         crimson: ['sapele_veneer_02', [1.0, .2, .16]], sun: 2.8, sky: .1, shade: [.01, .02, .05], shadeA: .55},
+         crimson: ['sapele_veneer_02', [1.0, .2, .16]], sun: 2.8, sky: .1, shade: [.01, .02, .05], shadeA: .42,
+         sunC: 0xfff1e0, skyC: 0xfff4e6, groundC: 0x3a2a1c},
 };
 let mats = null;
 // live shadows only on wood that faces the window: what is turned away from it is already dark in the render, and
@@ -171,6 +187,7 @@ function dress() {
   mats = {block: m('frame'), box: m('box'), ebony: m('ebony'), crimson: m('crimson'),
     catcher: facing(new THREE.ShadowMaterial({color: new THREE.Color(...t.shade), opacity: q('shade', t.shadeA)})),
     lifted: facing(new THREE.ShadowMaterial({color: new THREE.Color(...t.shade), opacity: q('shade', t.shadeA)}))};
+  sun.color.set(t.sunC); sky.color.set(t.skyC); sky.groundColor.set(t.groundC);
   sun.intensity = q('sun', t.sun); sky.intensity = q('sky', t.sky); fill.intensity = q('fill', .45); rim.intensity = q('rim', .7);
 }
 dress();
@@ -256,12 +273,12 @@ function paint() {
 const kinds = {}; let blockModel = null;
 const ready = Promise.all([...'prbnq'].map(k => load(`models/piece-${k}.glb`).then(s => {
   s.traverse(o => {if (o.isMesh) {turnedUV(o.geometry); o.userData.body = o.material.name === 'Body'}}); kinds[k] = s;
-})).concat(load('models/block.glb').then(s => {s.traverse(o => {if (o.isMesh) {o.userData.body = true; boxUV(o.geometry, .95, [o.scale.x, o.scale.y, o.scale.z])}}); blockModel = s})));
+})).concat(load('models/block.glb').then(s => {s.traverse(o => {if (o.isMesh) {o.userData.body = true; boxUV(o.geometry, q('bk', .4), [o.scale.x, o.scale.y, o.scale.z])}}); blockModel = s})));
 
 // a soft dark where a piece meets the wood, under its live shadow
 const blob = (() => {
   const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d');
-  const g = x.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, 'rgba(0,0,0,.55)'); g.addColorStop(.45, 'rgba(0,0,0,.28)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+  const g = x.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, 'rgba(0,0,0,.4)'); g.addColorStop(.45, 'rgba(0,0,0,.2)'); g.addColorStop(1, 'rgba(0,0,0,0)');
   x.fillStyle = g; x.fillRect(0, 0, 128, 128); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
   return new THREE.MeshBasicMaterial({map: t, transparent: true, depthWrite: false, toneMapped: false});
 })();
@@ -291,7 +308,8 @@ function frameCamera() {
   const cx = c.left + c.width / 2, cy = c.top + c.height / 2, tx = (cx - origin[0]) / scale, tz = (cy - origin[1]) / (scale * sinE);
   Object.assign(camera, {left: -c.width / 2 / scale, right: c.width / 2 / scale, top: c.height / 2 / scale, bottom: -c.height / 2 / scale});
   camera.position.set(tx, 20 * sinE, tz + 20 * cosE); camera.lookAt(tx, 0, tz); camera.updateProjectionMatrix();
-  for (const r of [rUnder, rOver]) {const w = Math.round(c.width), h = Math.round(c.height); if (r.domElement.width !== Math.round(w * r.getPixelRatio())) r.setSize(w, h, false)}
+  // the buffer at the canvas's own size, not its drawn one: a board flying to its tile is scaled, never reallocated
+  for (const r of [rUnder, rOver]) {const w = under.offsetWidth, h = under.offsetHeight; if (r.domElement.width !== Math.round(w * r.getPixelRatio())) r.setSize(w, h, false)}
   const sh = shell.getBoundingClientRect();
   Object.assign(trayCam, {left: 0, right: c.width, top: 0, bottom: -c.height}); trayCam.updateProjectionMatrix();
   trayQuad.position.set(sh.left - c.left + sh.width / 2, -(sh.top - c.top + sh.height / 2), 0); trayQuad.scale.set(sh.width, sh.height, 1);
@@ -395,7 +413,7 @@ function draw() {
   for (const m of [...tw, mats.lifted]) m.colorWrite = true;
 }
 
-dark.addEventListener('change', () => {dress(); paint(); relight(); dirty = 6});
+dark.addEventListener('change', () => {dress(); roomEnv(); paint(); relight(); dirty = 6});
 document.addEventListener('tray', e => setTray(e.detail));
 track('fonts', document.fonts?.ready ?? Promise.resolve());
 for (const k of TRAYS) track(`tray-${k}`, load(`models/tray-${k}.glb`).then(s => (s.traverse(o => {if (o.isMesh) {o.castShadow = false; o.receiveShadow = true}}), trays[k] = s)));

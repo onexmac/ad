@@ -7,6 +7,7 @@ const prefix = process.env.RQ_BUILD || "/tmp/rq-build";
 const esbuild = createRequire(prefix + "/")("esbuild");
 await esbuild.build({
   entryPoints: ["scripts/red-queen/scene3d.src.js"], bundle: true, format: "esm", minify: true,
-  external: ["./assets3d.js"], nodePaths: [prefix + "/node_modules"], outfile: "public/kit/red-queen/scene3d.js",
+  external: ["./assets3d.js"], alias: { three: prefix + "/node_modules/three" },   // never the portal's own three
+  outfile: "public/kit/red-queen/scene3d.js",
 });
 console.log("public/kit/red-queen/scene3d.js");

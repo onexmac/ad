@@ -44,6 +44,7 @@ function showResult(){
  $('bar').classList.add('open');$('result').style.height=H+'px';
 }
 function hideResult(){clearTimeout(resultTimer);$('bar').classList.remove('open');$('result').style.height='0px';rs.style.setProperty('--lift','0px')}
+let holdGather=false;
 function open(i){
  if(gest)cancelDrag(false);waiting=null;
  clearTimeout(eatTimer);hideResult();clearTimeout(evaTimer);evaText='';if(log.active())log.end('left');busy=false;taken='';ending=false;took=gave=0;history=[];index=i;p=puzzles[i];state=p.start;count=0;selected=-1;crowned=false;saved.at=i;keep();
@@ -54,7 +55,7 @@ function open(i){
  defend(i);
  $('label').textContent='Puzzle '+pad(i)+(p.name?' · '+p.name:'');$('count').textContent=pad(i)+' / '+pad(puzzles.length-1);
  render();
- if(window.__rqIn)gather();else{busy=true;document.addEventListener('rq-reveal',()=>{if(p===puzzles[i])gather()},{once:true})}
+ if(holdGather)busy=true;else if(window.__rqIn)gather();else{busy=true;document.addEventListener('rq-reveal',()=>{if(p===puzzles[i])gather()},{once:true})}
 }
 function tally(){
  const done=solved(state,p);
@@ -180,7 +181,7 @@ function reload(){
 }
 // the pieces come in from beyond the rim and set the puzzle up: on a reset, and as a puzzle starts, the first one
 // once the loading screen lifts (Marcos, 17 Dec: "pieces come from outside to form the puzzle once it starts")
-function gather(){
+function gather(after=0){
  if(reduce.matches){busy=false;return}
  busy=true;
  const bw=board.offsetWidth,bh=board.offsetHeight;let k=0;
@@ -189,10 +190,10 @@ function gather(){
   // out from the middle of the tray, past its rim, on the side the piece is nearest
   const x=c.offsetLeft+c.offsetWidth/2-bw/2,y=c.offsetTop+c.offsetHeight/2-bh/2,l=Math.hypot(x,y)||1;
   c.style.setProperty('--ax',x/l*bw*.75+'px');c.style.setProperty('--ay',y/l*bh*.75+'px');
-  c.style.setProperty('--ad',k++*55+'ms');c.style.setProperty('--as',(k%2?1:-1)*7+'deg');
+  c.style.setProperty('--ad',after+k++*55+'ms');c.style.setProperty('--as',(k%2?1:-1)*7+'deg');
   c.classList.add('arrive');
  }
- eatTimer=setTimeout(()=>{for(const c of board.querySelectorAll('.arrive'))c.classList.remove('arrive');busy=false;tally()},1100+k*55);
+ eatTimer=setTimeout(()=>{for(const c of board.querySelectorAll('.arrive'))c.classList.remove('arrive');busy=false;tally()},after+1100+k*55);
 }
 function tap(i){
  if(busy||solved(state,p))return;
@@ -476,12 +477,59 @@ function show(v){
  from.classList.add('out');
  setTimeout(()=>{from.hidden=true;from.classList.remove('out');to.classList.add('out');to.hidden=false;view=v;tally();requestAnimationFrame(()=>requestAnimationFrame(()=>to.classList.remove('out')))},reduce.matches?0:200);
 }
-$('box').addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t)return;open(+t.dataset.l);show('play')});
-$('homeKey').onclick=()=>{if(view==='home')show('play');else{shelf();show('home')}};
+// the puzzle box scrolls as one page (Marcos, 17 Dec: "the whole title should move with the puzzles, this fake indented
+// mask under the squiggle line looks awful"): the box runs from the frame's top, and the header rides its scroll, so
+// header, title and puzzles go up together and off the top of the frame, with no cut between them.
+{const top=document.querySelector('.top'),home=$('home');
+ const tall=()=>rs.style.setProperty('--top-h',top.offsetHeight+'px');tall();addEventListener('resize',tall);
+ home.addEventListener('scroll',()=>{if(view==='home'){top.style.transition='none';top.style.translate=`0 ${-home.scrollTop}px`}},{passive:true});
+ // leaving the box, the header comes home with the fade; coming back, it takes the box's scroll again
+ const was=show;show=v=>{if(v===view)return;top.style.transition='';top.style.translate=v==='home'?`0 ${-home.scrollTop}px`:'';was(v)}}
+// the board and its tile are one thing (Marcos, 17 Dec: "When going back home the board should convert itself into the
+// flat one that represents it and go into it. When coming back or opening the puzzle the pieces fly into the board"):
+// going home, the board shrinks and flies into its tile in the box, handing over to the flat tile as it lands; coming
+// back or opening a puzzle, it grows out of its tile into its place, empty, and the pieces fly in as it settles.
+// Smoother (Marcos, 17 Dec: "Transition ought to be smoother. Between screens"): the heavy part (building the puzzle,
+// shelving the pieces) is done first and the flight waits two frames for it to paint, so its first frames are never the
+// ones that drop; a longer, softer ease, the same both ways; and the two boards cross for longer, one fading into the other.
+const FLY=+new URLSearchParams(location.search).get('fly')||640,EASE='cubic-bezier(.22,.75,.2,1)',X=Math.round(FLY*.45);
+function fly(toHome,i){
+ const home=$('home'),play=$('play'),shell=document.querySelector('.board-shell'),top=document.querySelector('.top');
+ if(reduce.matches||busy&&!toHome){if(toHome){shelf();show('home')}else{if(i!==index)open(i);show('play')}return}
+ clearTimeout(eatTimer);for(const c of board.querySelectorAll('.arrive'))c.classList.remove('arrive');
+ if(toHome)shelf();
+ home.hidden=false;play.hidden=false;home.classList.remove('out');play.classList.remove('out');
+ const tile=$('box').querySelector(`.tile[data-l="${i}"]`),mini=tile.querySelector('.mini');
+ if(toHome){const r=tile.getBoundingClientRect(),h=home.getBoundingClientRect(),foot=h.bottom-120;
+  if(r.bottom>foot)home.scrollTop+=r.bottom-foot;else if(r.top<h.top+60)home.scrollTop-=h.top+60-r.top}
+ else{holdGather=true;if(i!==index)open(i);holdGather=false}
+ busy=true;tile.classList.add('hold');
+ shell.style.transition='none';mini.style.transition='none';
+ const A=shell.getBoundingClientRect(),B=mini.getBoundingClientRect(),sc=Math.min(B.width/A.width,B.height/A.height);
+ const at=`${B.left+B.width/2-A.left-A.width/2}px ${B.top+B.height/2-A.top-A.height/2}px`;
+ if(toHome){shell.style.translate='0 0';shell.style.scale='1';shell.style.opacity='1';mini.style.opacity='0'}
+ else{shell.style.translate=at;shell.style.scale=sc;shell.style.opacity='0';mini.style.opacity='1'}
+ rs.classList.add('flying');
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  rs.classList.add(toHome?'to-home':'to-play');
+  shell.style.transition=`translate ${FLY}ms ${EASE},scale ${FLY}ms ${EASE},opacity ${X}ms ease ${toHome?FLY-X:0}ms`;
+  mini.style.transition=`opacity ${X}ms ease ${toHome?FLY-X-60:0}ms`;
+  top.style.transition='';top.style.translate=toHome?`0 ${-home.scrollTop}px`:'';
+  if(toHome){shell.style.translate=at;shell.style.scale=sc;shell.style.opacity='0';mini.style.opacity='1'}
+  else{shell.style.translate='0 0';shell.style.scale='1';shell.style.opacity='1';mini.style.opacity='0';gather(FLY*.5)}
+  setTimeout(()=>{
+   (toHome?play:home).hidden=true;rs.classList.remove('flying','to-home','to-play');tile.classList.remove('hold');
+   for(const e of [shell,mini]){e.style.transition='';e.style.translate='';e.style.scale='';e.style.opacity=''}
+   view=toHome?'home':'play';if(toHome)busy=false;tally();
+  },FLY+40);
+ }));
+}
+$('box').addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t||rs.classList.contains('flying'))return;fly(false,+t.dataset.l)});
+$('homeKey').onclick=()=>{if(rs.classList.contains('flying'))return;if(view==='home')fly(false,index);else fly(true,index)};
 // reset (Marcos, 17 Dec): always a slide to confirm ("Reset requires slide always, even when going back to the menu");
 // at the start, where there is nothing to reset, the slide goes back a puzzle (the menu from the first). A keyboard press, or Repeat on the win card, acts straight away.
 function atStart(){return !history.length&&!count&&!ending}
-function back(){if(index>0)open(index-1);else{shelf();show('home')}}
+function back(){if(index>0)open(index-1);else fly(true,index)}
 $('reset').onclick=e=>{if(view!=='play'||ending)return;if($('bar').classList.contains('open'))return reload();if(e.detail===0)atStart()?back():reload()};
 {
  // Adelante's SolicitarSlider, in plain DOM: the key stretches (width = 48 + pull) and never past the well: pulled on,
