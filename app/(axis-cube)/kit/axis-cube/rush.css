@@ -74,7 +74,11 @@
   --rush-cubo-ring: #5b8fe6; --rush-cubo-face: #ffffff; --rush-cubo-body: #a6c2f0; --rush-cubo-shine: #ffffff;
   --rush-cubo-ink: #141418; --rush-cubo-mouth: #c0645a; --rush-cubo-tongue: #ff9aa6; --rush-cubo-blush: #ffb3c4;
   --rush-cubo-tear: #8fdcff; --rush-cubo-tear2: #e6f7ff; --rush-cubo-line: #0a1630;
-  --rush-sky-dot: #5fb8ff; --rush-sky-wine: #0a1a3a;
+  --rush-sky-dot: #2458a8; --rush-sky-wine: #050e24;
+  /* Easy Mode's title all in blues (Marcos, 17 Dec): its words ice, top to bottom, with their dark line; its call;
+     and START's ring, fill and triangle when Easy is the one picked */
+  --rush-ice-1: #f2fbff; --rush-ice-2: #a8e0ff; --rush-ice-3: #4f9cff; --rush-ice-4: #2456d6; --rush-ice-side: #041033;
+  --rush-ice-scan: rgba(0, 10, 40, 0.38); --rush-ice: #8fd0ff; --rush-ice-ink: #031028; --rush-ice-panel: rgba(3, 12, 34, 0.92);
 }
 
 /* The three faces, the app's own (public/kit/axis-cube), cut down to what Rush says. All OFL. */
@@ -418,7 +422,15 @@
 .rush-title { display: flex; flex-direction: column; align-items: center; gap: 24px; position: relative; top: -13%; }   /* above the middle, so the iCube shows beside RUSH, under it (Marcos, 6 Dec: "raise it a little bit so the icm is visible from there") */
 .rush-title > .rush-block { margin-bottom: 16px; }
 .rush-title .rush-lines { gap: 10px; }
-.rush-mode-easy .rush-lines > .rush-kana { margin-bottom: 18px; }   /* (room over Cubo for his hop) */
+.rush-mode-easy .rush-lines { gap: 24px; }                         /* (more room round Cubo: Marcos, 17 Dec) */
+.rush-title .rush-mode-easy .rush-lines > .rush-kana { margin-bottom: 8px; }   /* (and over him, for his hop) */
+.rush-mode-easy, .rush-easy-on .rush-key-go { --rush-scan: var(--rush-ice-scan); }
+.rush-mode-easy .rush-w, .rush-easy-on .rush-key-go .rush-w { --rush-b1: var(--rush-ice-1); --rush-b2: var(--rush-ice-2); --rush-b3: var(--rush-ice-3); --rush-b4: var(--rush-ice-4); --rush-sd: var(--rush-ice-side); }
+.rush-mode-easy .rush-kana { color: var(--rush-ice); --rush-green-ink: var(--rush-ice-ink); }
+.rush-easy-on .rush-key-go .rush-ring { background: var(--rush-ice); }
+.rush-easy-on .rush-key-go .rush-fill { background: var(--rush-ice-panel); }
+.rush-easy-on .rush-key-go .rush-tri { background: var(--rush-ice); }
+.rush-easy-on .rush-best { color: var(--rush-ice-2); }
 .rush-title .rush-lines > .rush-kana { margin-bottom: 0; }
 .rush-hops { display: flex; }
 .rush-hop { animation: rush-hop 1.4s steps(1, end) infinite; }
