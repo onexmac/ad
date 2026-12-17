@@ -642,6 +642,12 @@
 .cubo-ring { fill: var(--rush-cubo-ring); } .cubo-face { fill: var(--rush-cubo-face); } .cubo-body { fill: var(--rush-cubo-body); } .cubo-pale { fill: var(--rush-cubo-pale); } .cubo-deep { fill: var(--rush-cubo-deep); }
 .cubo-shine { fill: var(--rush-cubo-shine); } .cubo-ink { fill: var(--rush-cubo-ink); } .cubo-mouth { fill: var(--rush-cubo-mouth); }
 .cubo-tongue { fill: var(--rush-cubo-tongue); } .cubo-blush { fill: var(--rush-cubo-blush); }
+/* Cubo in one bit, on What's New (eva01): the card's ink and paper only, his blues dithered (cubo.js, mono) */
+.cubo-mono { --rush-cubo-ring: var(--log-text); --rush-cubo-face: var(--log-bg); --rush-cubo-shine: var(--log-bg); --rush-cubo-ink: var(--log-text);
+  --rush-cubo-mouth: var(--log-text); --rush-cubo-tongue: var(--log-bg); --rush-cubo-blush: var(--log-bg); --rush-cubo-line: var(--log-text);
+  --rush-cubo-tear: var(--log-bg); --rush-cubo-tear2: var(--log-text); }
+.cubo-mono-ink { fill: var(--log-text); } .cubo-mono-paper { fill: var(--log-bg); }
+.cubo.cubo-mono svg { filter: none; }   /* (no dark line round him on paper: his rings are the line, the gaps paper) */
 .cubo-tear { fill: var(--rush-cubo-tear); } .cubo-tear2 { fill: var(--rush-cubo-tear2); }
 /* Easy Mode's starburst: the same halftone, in sky blue */
 .rush-burst.rush-sky { --rush-dotc: var(--rush-sky-dot); --rush-wine: var(--rush-sky-wine); }
