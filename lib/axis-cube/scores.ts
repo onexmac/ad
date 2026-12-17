@@ -9,7 +9,7 @@
  * Each puzzle is a sorted set of its times in hundredths of a second, each member the initials, the time and a
  * random tag (so two equal entries are two entries), trimmed to its best fifty. Rush's board is kept in
  * points, not time, the more the better: its set holds them as negative numbers, so that its best come first too and
- * everything below reads it as it reads the others.
+ * everything below reads it as it reads the others. Easy Mode's holds stages and time in one number (KEYS).
  */
 
 const env = (...names: string[]) => names.map((n) => process.env[n]).find(Boolean) || "";
@@ -20,7 +20,10 @@ export const live = !!(URL_ && TOKEN);
 export const PUZZLES = ["axis", "cube3", "cube2", "ghost", "puppet", "cube4", "crazy", "sq1", "mirror", "skewb"] as const;
 export type Puzzle = (typeof PUZZLES)[number];
 // and Rush Mode's (Marcos, 7 Dec: "Rush mode has to have global top 10, only difference it doesn't count seconds")
-export const KEYS = [...PUZZLES, "rush"] as const;
+// and Easy Mode's (4.7.0; Marcos, 17 Dec: "the leaderboard is how far and how less time it took. Of course more
+// stages even with more time has a better rating"): one number, the stages short of 100 and then the hundredths,
+// (100 - stages) * 1e8 + cs, so that the least is best, as a puzzle's time is
+export const KEYS = [...PUZZLES, "rush", "easy"] as const;
 export type Key = (typeof KEYS)[number];
 export type Row = [number, string];                 // hundredths of a second (Rush: points), initials
 export type Boards = Record<Key, Row[]>;
@@ -29,6 +32,8 @@ export type Boards = Record<Key, Row[]>;
 const FLOOR: Record<Puzzle, number> = { axis: 500, cube3: 500, cube2: 200, ghost: 500, puppet: 300, cube4: 1000, crazy: 500, sq1: 500, mirror: 500, skewb: 200 };
 const CEIL = (99 * 3600 + 59 * 60 + 59) * 100 + 99;   // 99:59:59.99, the clock's last
 const PTS_CEIL = 999999;                             // Rush: as many points as its board has figures for
+const EASY_OF = 30;                                  // Easy: its stages (lib/axis-cube/rush.js, EASY_STAGES)
+const easyOk = (v: number) => { const st = 100 - Math.floor(v / 1e8), cs = v % 1e8; return st >= 1 && st <= EASY_OF && cs >= 100 && cs <= 99999999; };
 const KEEP = 50, SHOW = 10;                          // the top ten go out: the screen shows them in two pages of five
 const PER_MINUTE = 6;                                // entries one address may send in a minute
 const setOf = (p: Key) => `axis-cube:top:${p}`;
@@ -96,7 +101,7 @@ export function checkEntry(body: unknown): Entry | null {
   if (typeof key !== "string" || !(KEYS as readonly string[]).includes(key)) return null;
   const v = key === "rush" ? pts : cs;
   if (typeof v !== "number" || !Number.isInteger(v)) return null;
-  if (key === "rush" ? v < 1 || v > PTS_CEIL : v < FLOOR[key as Puzzle] || v > CEIL) return null;
+  if (key === "rush" ? v < 1 || v > PTS_CEIL : key === "easy" ? !easyOk(v) : v < FLOOR[key as Puzzle] || v > CEIL) return null;
   if (typeof ini !== "string" || !/^[A-Z]{1,3}$/.test(ini)) return null;
   return { key: key as Key, v, ini, tag: typeof tag === "string" && /^[a-z0-9]{6,12}$/.test(tag) ? tag : undefined };
 }

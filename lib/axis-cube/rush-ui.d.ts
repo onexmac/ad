@@ -27,7 +27,9 @@ export interface RushResult {
 
 export interface RushUI {
   /** The title: RUSH MODE on its starburst, the best run on this device (in points, or null), a START key (onStart). */
-  title(o?: { best?: number | null }): void;
+  title(o?: { best?: number | null; easyBest?: { st: number; sec: number } | null; mode?: 'rush' | 'easy' }): void;
+  /** An Easy Mode run under way (or not): its first colours in blues and blue-grey. */
+  easy(on: boolean): void;
   /** Between stages, the clock stopped: STAGE 03 and stage.say, big, while the cube mixes. */
   intro(stage: RushStage): void;
   /** START! (about 0.7 s, then gone); the HUD is live: clock, stage label, goal. With a bonus, the +20 flies into the
@@ -77,7 +79,7 @@ export interface RushUI {
  */
 export function makeRushUI(
   host: HTMLElement,
-  opts?: { tr?: (s: string) => string; reduceMotion?: boolean; sign?: 'cyber' | 'card' | 'neon' | 'stripes' | 'tiles' | 'stack' | 'marquee'; onStart?: () => void; onDone?: () => void;
+  opts?: { tr?: (s: string) => string; reduceMotion?: boolean; sign?: 'cyber' | 'card' | 'neon' | 'stripes' | 'tiles' | 'stack' | 'marquee'; onStart?: (mode?: 'rush' | 'easy') => void; onDone?: () => void;
     /** The clock's panel tapped: pause, if a stage is being played. */
-    onPause?: () => void; onContinue?: () => void; onQuit?: () => void },
+    onPause?: () => void; onContinue?: () => void; onQuit?: () => void; onMode?: (mode: 'rush' | 'easy') => void; easy?: boolean },
 ): RushUI;
