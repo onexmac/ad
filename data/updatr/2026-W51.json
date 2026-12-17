@@ -3,9 +3,59 @@
   "year": 2026,
   "week": 51,
   "date": "2026-12-16",
-  "updatedAt": "2026-12-16T20:16:29.397Z",
+  "updatedAt": "2026-12-17T05:46:21.921Z",
   "isSample": false,
   "items": [
+    {
+      "id": "tf-hotfix-12-7-1",
+      "franchise": "finals",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "The Finals hotfix 12.7.1 fixes crashes and stutter",
+      "dek": "Hotfix targets crashes, frame drops, an AMD RX 7000 GPU crash and endless fire damage.",
+      "body": [
+        "Performance fixes cover client crashes and stutter and frame drops in matches. A temporary solution addresses a GPU crash on AMD RX 7000 cards.",
+        "Gameplay: contestants no longer keep taking fire damage after leaving a fire source. UI: missing Store bundles are restored and the wrong end-of-season date in the Main Menu is corrected.",
+        "Console PC Gaming describes the hotfix as a response to crashes and match stuttering introduced by Update 12.7. It adds that the crash fixes include one that could hit during the end-of-match outro. A separate change targets frame drops during matches.",
+        "The outlet also says the fire-damage fix stops contestants from taking damage indefinitely after they leave a fire source. It says the AMD RX 7000 change is a temporary mitigation, not a permanent fix. It also notes that missing Store bundles are back and that the Main Menu's end-of-season date is corrected.",
+        "Patched.gg says the hotfix adds no content and changes no game systems. It puts the fire-damage fix first among the key changes. The wiki's patch list shows the hotfix landed on Dec 16, six days after Update 12.7.0 on Dec 10. The sources I found were patch-note summaries, with no reviews or player reaction."
+      ],
+      "date": "2026-12-16",
+      "when": "2026-12-16",
+      "tags": [
+        "the finals",
+        "hotfix"
+      ],
+      "genre": "Arena shooter",
+      "source": "Steam",
+      "url": "https://store.steampowered.com/news/app/2073850/view/1852363463723721",
+      "also": [
+        "https://consolepcgaming.com/the-finals-hotfix-12-7-1-fixes-crashes-and-match-stuttering/",
+        "https://patched.gg/games/the-finals/hotfix-1271",
+        "https://www.thefinals.wiki/wiki/Patchnotes"
+      ],
+      "image": "https://clan.akamai.steamstatic.com/images/42849803/5c60886e037b309d98d4cbc9c2b368522a3ba3b9.png",
+      "added": "2026-12-16",
+      "photos": [
+        "https://clan.akamai.steamstatic.com/images/42849803/5c60886e037b309d98d4cbc9c2b368522a3ba3b9.png",
+        "https://consolepcgaming.com/wp-content/uploads/2026/12/the-finals-hotfix-12-7-1-hardhat-mascot.webp"
+      ],
+      "filled": "2026-12-16",
+      "nodes": [
+        "the-finals",
+        "arena-shooter",
+        "games",
+        "patch-notes",
+        "bug",
+        "pc",
+        "competitive",
+        "multiplayer",
+        "fps",
+        "console",
+        "season"
+      ]
+    },
     {
       "id": "tfd-patch-1-4-12-schedule-for-december-16-we",
       "franchise": "descendant",
@@ -88,6 +138,316 @@
     }
   ],
   "suggestions": [
+    {
+      "id": "rdr-mega-man-dual-override-launches-april-23",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Mega Man: Dual Override dated April 23, 2027",
+      "dek": "Pre-orders open on Xbox Store for the 40th anniversary Mega Man game.",
+      "body": [
+        "The game celebrates the franchise's 40th anniversary and keeps its high challenge while refining balance.",
+        "A Deluxe Edition adds the Super Adaptor Neo and Metal Blade Action Chips, a Roll, Dr. Light and Dr. Wily costume skin set, and eight arranged stage tracks from earlier games."
+      ],
+      "date": "2026-12-16",
+      "when": "2027-04-23",
+      "tags": [
+        "mega man",
+        "xbox"
+      ],
+      "genre": "Action",
+      "source": "Xbox Wire",
+      "url": "https://news.xbox.com/en-us/2026/12/16/mega-man-dual-override-launches-april-23-2027-for-xbox",
+      "also": [
+        "https://blog.playstation.com/2026/12/16/mega-man-dual-override-launches-april-23-on-ps5-ps4",
+        "https://ign.com/articles/mega-man-dual-override-gets-april-23-2027-release-date",
+        "https://gematsu.com/2026/12/mega-man-dual-override-launches-april-23-2027"
+      ],
+      "image": "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/v2-5ca1b20cd6a21693a717-1024x576.jpg",
+      "video": {
+        "id": "SKqYJreayKw",
+        "kind": "video",
+        "title": "Mega Man: Dual Override - Pre-Order Trailer",
+        "by": "XBOX",
+        "thumb": "https://i.ytimg.com/vi/SKqYJreayKw/maxresdefault.jpg"
+      },
+      "added": "2026-12-16",
+      "photos": [
+        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/v2-5ca1b20cd6a21693a717-1024x576.jpg",
+        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/1920x1080_hero_image_EN-021c4e9a715439c9e5f9.jpg",
+        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/Art-31410423f1ff00007259.jpg",
+        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/g_01-1fab4f203fdceca98765.jpg",
+        "https://i0.wp.com/xboxwire.thesourcemediaassets.com/sites/2/2026/12/02-dd2aca9863dda04a9aa8-1024x576.jpg?strip=info&w=1920&ssl=1",
+        "https://i0.wp.com/xboxwire.thesourcemediaassets.com/sites/2/2026/12/03-5d1dd7476a83d6d84cf4-1024x576.jpg?strip=info&w=1920&ssl=1",
+        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/04-74884436f5ac1b87cad4.jpg",
+        "https://i0.wp.com/xboxwire.thesourcemediaassets.com/sites/2/2026/12/05-93a4e0b202516ad64c0a-1024x576.jpg?strip=info&w=1920&ssl=1",
+        "https://i0.wp.com/xboxwire.thesourcemediaassets.com/sites/2/2026/12/08-40490c2c8a075cc9941d-1024x576.jpg?strip=info&w=1920&ssl=1",
+        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/01-75c94489ef237f5f2a9a.jpg",
+        "https://i0.wp.com/xboxwire.thesourcemediaassets.com/sites/2/2026/12/10-6b6229fd2db88d5ffd01-1024x576.jpg?strip=info&w=1920&ssl=1",
+        "https://i0.wp.com/xboxwire.thesourcemediaassets.com/sites/2/2026/12/09-efeeae7f65265b4cb799-1024x576.jpg?strip=info&w=1920&ssl=1"
+      ],
+      "nodes": [
+        "games",
+        "release-date",
+        "capcom",
+        "platformer",
+        "skins",
+        "action",
+        "mega-man-dual-override"
+      ]
+    },
+    {
+      "id": "rdr-it-s-the-most-plunder-ful-time-in-sea-of",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 3,
+      "title": "Sea of Thieves Festival of Giving starts December 17",
+      "dek": "Season 22 brings gift rewards, Last Ship Standing and Grogmanay.",
+      "body": [
+        "Pirate Legends can use a time-limited Legends of Giving Emote to hand out the cutlass.",
+        "Last Ship Standing returns for Brigantine crews, and Grogmanay gives a special tankard or adds a notch to yours."
+      ],
+      "date": "2026-12-16",
+      "when": "2026-12-17",
+      "tags": [
+        "sea of thieves",
+        "event"
+      ],
+      "source": "Xbox Wire",
+      "url": "https://news.xbox.com/en-us/2026/12/16/its-the-most-plunder-ful-time-in-sea-of-thieves-season-22",
+      "image": "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/SailorScrap_ModeImage_1080p-63a495bd87609ee7aed3-1024x576.jpg",
+      "added": "2026-12-16",
+      "photos": [
+        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/SailorScrap_ModeImage_1080p-63a495bd87609ee7aed3-1024x576.jpg",
+        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/FestivalOfGiving_2024_1080p-45c81c1795aa6d6d87d1.jpg",
+        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/Season22_Key_Art_1920x1080_Unbranded-3a29227bdc3bb250188a.jpg",
+        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/AncientCoinCaper_KeyArt_1080p-0d8f710dc43f4d9f4364.jpg",
+        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/Social_16x9-bf7e967b3173401cfd38.jpg"
+      ],
+      "nodes": [
+        "games",
+        "season",
+        "wholesome",
+        "multiplayer",
+        "co-op",
+        "sea-of-thieves"
+      ]
+    },
+    {
+      "id": "rdr-exclusive-critical-role-campaign-4-revea",
+      "franchise": "radar",
+      "kind": "article",
+      "status": "live",
+      "importance": 1,
+      "title": "Critical Role Campaign 4 concept art revealed",
+      "dek": "Polygon shows unseen art of the harsh world of Aramán.",
+      "body": [
+        "Campaign 4 departs from the world of Exandria. Killing gods has serious consequences in this setting."
+      ],
+      "date": "2026-12-16",
+      "tags": [
+        "critical role"
+      ],
+      "source": "Polygon",
+      "url": "https://polygon.com/critical-role-campaign-4-exclusive-concept-art-spoilers",
+      "image": "https://static0.polygonimages.com/wordpress/wp-content/uploads/2025/09/critical-role-campaign-4-cast-picture.jpg",
+      "added": "2026-12-16",
+      "photos": [
+        "https://static0.polygonimages.com/wordpress/wp-content/uploads/2025/09/critical-role-campaign-4-cast-picture.jpg",
+        "https://static0.polygonimages.com/wordpress/wp-content/uploads/2026/12/screenshot-2026-12-02-at-1-00-49-pm.png",
+        "https://static0.polygonimages.com/wordpress/wp-content/uploads/2026/12/screenshot-2026-12-02-at-1-00-32-pm.png"
+      ],
+      "focus": {
+        "x": 0.481,
+        "y": 0.225
+      },
+      "nodes": [
+        "games",
+        "fantasy",
+        "rpg",
+        "grim",
+        "dark",
+        "critical-role-campaign-4"
+      ]
+    },
+    {
+      "id": "rdr-dokev-gets-new-gameplay-trailer-with-soc",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "DokeV dated 2028 with new gameplay",
+      "dek": "Pearl Abyss shows soccer, baseball and water gun combat.",
+      "body": [
+        "You collect Dokebi, spirits from Korean folklore, in a Korean-inspired open world with skateboards, jetskis, alpacas and gliders.",
+        "Combat uses toys such as water pistols and giant hammers."
+      ],
+      "date": "2026-12-16",
+      "tags": [
+        "dokev",
+        "pearl abyss"
+      ],
+      "genre": "Open-world",
+      "source": "IGN",
+      "url": "https://ign.com/articles/dokev-new-gameplay-trailer-release-window",
+      "image": "https://assets-prd.ignimgs.com/2026/12/09/dokev-1796834307103.png",
+      "added": "2026-12-16",
+      "focus": {
+        "x": 0.502,
+        "y": 0.364
+      },
+      "nodes": [
+        "games",
+        "dokev",
+        "pearl-abyss",
+        "open-world",
+        "adventure",
+        "comedic",
+        "release-date",
+        "dokebi"
+      ]
+    },
+    {
+      "id": "rdr-achievement-unlocked-the-story-behind-fi",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Fiesta Online arrives on Xbox Game Preview",
+      "dek": "Nearly two-decade-old MMORPG gets controller support.",
+      "body": [
+        "The game began in South Korea at Ons On Soft; gamigo now runs it."
+      ],
+      "date": "2026-12-16",
+      "when": "2026-12-16",
+      "tags": [
+        "fiesta online",
+        "xbox"
+      ],
+      "genre": "MMORPG",
+      "source": "Xbox Wire",
+      "url": "https://news.xbox.com/en-us/2026/12/16/achievement-unlocked-the-story-behind-fiesta-online",
+      "image": "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/FiestaUnicorn_1920x1080-37537a957c36855fc95c-1024x576.jpg",
+      "added": "2026-12-16",
+      "photos": [
+        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/FiestaUnicorn_1920x1080-37537a957c36855fc95c-1024x576.jpg",
+        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/Snipe-thumb-f44aac699745eab9a1ac.jpg",
+        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/screen_4-b5f37fe08199009b026c.jpg",
+        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/screen_28_1920x1080-32ab1e71910ba7fd5120.jpg",
+        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/screen_12-31301f5368ccb251be41.jpg",
+        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/screen_20-dbef1fcd45665f1df2d9.jpg",
+        "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/screen_19-7f2e12f61dc748a51431.jpg"
+      ],
+      "focus": {
+        "x": 0.503,
+        "y": 0.306
+      },
+      "nodes": [
+        "games",
+        "mmorpg",
+        "multiplayer",
+        "console",
+        "fantasy"
+      ]
+    },
+    {
+      "id": "rdr-world-of-warcraft-forever-s-hardcore-mod",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "WoW Forever Hardcore launches February 4",
+      "dek": "Permadeath ruleset comes with some changed mechanics.",
+      "body": [
+        "No corpse runs or resurrections. A 24-hour dungeon lockout applies under level 60, and Paladins can't Hearthstone while bubbled."
+      ],
+      "date": "2026-12-16",
+      "when": "2027-02-04",
+      "tags": [
+        "wow forever",
+        "hardcore"
+      ],
+      "genre": "MMORPG",
+      "source": "IGN",
+      "url": "https://ign.com/articles/world-of-warcraft-forevers-hardcore-mode-launches-february-4",
+      "image": "https://assets-prd.ignimgs.com/2026/11/05/rulesetsthumb-1793902309981.png",
+      "added": "2026-12-16",
+      "nodes": [
+        "games",
+        "world-of-warcraft-forever",
+        "blizzard",
+        "survival",
+        "mmorpg",
+        "multiplayer",
+        "release-date"
+      ]
+    },
+    {
+      "id": "rdr-south-park-spoofs-skydance-merger-and-co",
+      "franchise": "radar",
+      "kind": "tv",
+      "status": "upcoming",
+      "importance": 1,
+      "title": "South Park returns in 2027 for Season 30",
+      "dek": "Title reverts; ten episodes split spring and fall.",
+      "body": [
+        "It airs on Comedy Central, Paramount+ and HBO Max."
+      ],
+      "date": "2026-12-16",
+      "tags": [
+        "south park"
+      ],
+      "source": "IGN",
+      "url": "https://ign.com/articles/south-park-spoofs-skydance-merger-and-confirms-season-30-for-2027-release",
+      "image": "https://assets-prd.ignimgs.com/2026/12/16/mixcollage-16-dec-2026-11-31-am-7822-1797438703754.jpg",
+      "added": "2026-12-16",
+      "nodes": [
+        "tv",
+        "south-park",
+        "comedic",
+        "satire",
+        "animation",
+        "release-date",
+        "season"
+      ]
+    },
+    {
+      "id": "rdr-fortnite-gets-uncanny-new-paul-atreides",
+      "franchise": "radar",
+      "kind": "skin",
+      "status": "live",
+      "importance": 2,
+      "title": "Fortnite adds Paul Atreides skin for Dune: Part Three",
+      "dek": "Chalamet-likeness skin in Fortnite's new realistic style.",
+      "body": [
+        "The skin has the Eyes of Ibad, a rebreather and a hood."
+      ],
+      "date": "2026-12-16",
+      "when": "2026-12-16",
+      "tags": [
+        "fortnite",
+        "dune"
+      ],
+      "source": "IGN",
+      "url": "https://ign.com/articles/fortnite-gets-uncanny-new-paul-atreides-skin-dune-part-3",
+      "image": "https://assets-prd.ignimgs.com/2026/12/16/fortnitedune-1797432744008.png",
+      "added": "2026-12-16",
+      "focus": {
+        "x": 0.479,
+        "y": 0.268
+      },
+      "nodes": [
+        "skins",
+        "games",
+        "fortnite",
+        "dune-part-three",
+        "timothee-chalamet",
+        "collab",
+        "sci-fi"
+      ]
+    },
     {
       "id": "rdr-the-lord-of-the-rings-the-hunt-for-gollu",
       "franchise": "radar",
@@ -818,7 +1178,6 @@
         "x": 0.508,
         "y": 0.246
       },
-      "away": "2026-12-16T20:16:23.289Z",
       "nodes": [
         "games",
         "gran-turismo-7",
@@ -827,6 +1186,448 @@
         "family-friendly",
         "wholesome",
         "dlc"
+      ]
+    },
+    {
+      "id": "rdr-marathon-free-starter-edition-announced",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Marathon gets a Free Starter Edition in March 2027",
+      "dek": "Arrives with the Evolved update.",
+      "body": [
+        "It offers loot and many of Marathon's activities across Tau Ceti IV."
+      ],
+      "date": "2026-12-16",
+      "tags": [
+        "marathon",
+        "free"
+      ],
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/marathon-free-starter-edition-announced",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Marathon-F2P_12-16-26.jpg",
+      "random": true,
+      "added": "2026-12-16",
+      "nodes": [
+        "games",
+        "marathon",
+        "bungie",
+        "looter-shooter",
+        "fps",
+        "free-to-play",
+        "space",
+        "release-date"
+      ]
+    },
+    {
+      "id": "rdr-a-new-nintendo-direct-focused-on-metroid",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Metroid Ravenous Direct set for January 7",
+      "dek": "15-minute Direct at 6am PT.",
+      "body": [
+        "It's a 2D Metroidvania announced in September."
+      ],
+      "date": "2026-12-15",
+      "when": "2027-01-07",
+      "tags": [
+        "metroid ravenous",
+        "nintendo direct"
+      ],
+      "genre": "Metroidvania",
+      "source": "VGC",
+      "url": "https://videogameschronicle.com/news/a-new-nintendo-direct-focused-on-metroid-ravenous-is-coming-early-next-month",
+      "image": "https://www.videogameschronicle.com/files/2026/09/NS2_16x9_MetroidRavenous_KeyArt.png",
+      "random": true,
+      "added": "2026-12-16",
+      "nodes": [
+        "games",
+        "metroidvania",
+        "platformer",
+        "trailer",
+        "sci-fi",
+        "adventure",
+        "release-date"
+      ]
+    },
+    {
+      "id": "rdr-the-legend-of-heroes-trails-in-the-sky-t",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Falcom remakes Trails in the Sky the 3rd and Trails from Zero",
+      "dek": "Full-scale remakes greenlit.",
+      "body": [
+        "The 3rd covers Kevin Graham's past; Zero is set in Crossbell."
+      ],
+      "date": "2026-12-16",
+      "tags": [
+        "trails",
+        "falcom"
+      ],
+      "genre": "JRPG",
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/the-legend-of-heroes-trails-in-the-sky-the-3rd-and-the-legend-of-heroes-trails-from-zero-remakes-announced",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Trails-3rd-Zero-Remakes-Ann_12-17-26.jpg",
+      "random": true,
+      "added": "2026-12-16",
+      "focus": {
+        "x": 0.288,
+        "y": 0.304
+      },
+      "nodes": [
+        "games",
+        "rpg",
+        "japan",
+        "remake",
+        "trails-in-the-sky"
+      ]
+    },
+    {
+      "id": "rdr-the-legend-of-heroes-trails-beyond-the-h",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Trails beyond the Horizon II announced",
+      "dek": "Finale of the Calvard arc, 2027 in Japan.",
+      "body": [
+        "It's a direct sequel to Trails beyond the Horizon."
+      ],
+      "date": "2026-12-16",
+      "tags": [
+        "trails",
+        "falcom"
+      ],
+      "genre": "JRPG",
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/the-legend-of-heroes-trails-beyond-the-horizon-ii-announced-for-ps5-switch-2-and-pc",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Trails-Beyond-Horizon-2-Ann_12-17-26.jpg",
+      "random": true,
+      "added": "2026-12-16",
+      "photos": [
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Trails-Beyond-Horizon-2-Ann_12-17-26.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/The-Legend-of-Heroes-Trails-beyond-the-Horizon-II_2026_12-17-26_001.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/The-Legend-of-Heroes-Trails-beyond-the-Horizon-II_2026_12-17-26_002.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/The-Legend-of-Heroes-Trails-beyond-the-Horizon-II_2026_12-17-26_003.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/The-Legend-of-Heroes-Trails-beyond-the-Horizon-II_2026_12-17-26_004.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/The-Legend-of-Heroes-Trails-beyond-the-Horizon-II_2026_12-17-26_005.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/The-Legend-of-Heroes-Trails-beyond-the-Horizon-II_2026_12-17-26_006.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/The-Legend-of-Heroes-Trails-beyond-the-Horizon-II_2026_12-17-26_007.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/The-Legend-of-Heroes-Trails-beyond-the-Horizon-II_2026_12-17-26_008.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/The-Legend-of-Heroes-Trails-beyond-the-Horizon-II_2026_12-17-26_009.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/The-Legend-of-Heroes-Trails-beyond-the-Horizon-II_2026_12-17-26_010.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/The-Legend-of-Heroes-Trails-beyond-the-Horizon-II_2026_12-17-26_011.jpg"
+      ],
+      "nodes": [
+        "games",
+        "rpg",
+        "japan",
+        "release-date",
+        "trails-beyond-the-horizon"
+      ]
+    },
+    {
+      "id": "rdr-anime-rilakkuma-goyururi-chara-cross-ann",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 1,
+      "title": "Anime Rilakkuma puzzle game due March 18",
+      "dek": "Picture crossword on Switch 2 and Switch in Japan.",
+      "body": [
+        "Switch 2 version ships on a game-key card."
+      ],
+      "date": "2026-12-16",
+      "when": "2027-03-18",
+      "tags": [
+        "puzzle",
+        "switch 2"
+      ],
+      "genre": "Puzzle",
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/anime-rilakkuma-goyururi-chara-cross-announced-for-switch-2-switch",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Rilakkuma-Chara-Cross-Ann_12-16-26.jpg",
+      "random": true,
+      "added": "2026-12-16",
+      "nodes": [
+        "games",
+        "puzzle",
+        "switch-2",
+        "switch",
+        "cozy",
+        "japan",
+        "release-date"
+      ]
+    },
+    {
+      "id": "rdr-sunsoft-is-back-retro-game-selection-3-a",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 1,
+      "title": "SUNSOFT is Back! Retro Game Selection 3 on March 25",
+      "dek": "Sci-fi classics collection.",
+      "body": [
+        "Japan physical edition costs 5,478 yen; Collector's Box 9,999 yen."
+      ],
+      "date": "2026-12-16",
+      "when": "2027-03-25",
+      "tags": [
+        "retro"
+      ],
+      "genre": "Retro collection",
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/sunsoft-is-back-retro-game-selection-3-announced-for-ps5-switch-and-pc",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/SUNSOFT-is-Back-Retro-Game-Selection-3-Ann_12-16-26.jpg",
+      "random": true,
+      "added": "2026-12-16",
+      "focus": {
+        "x": 0.467,
+        "y": 0.281
+      },
+      "nodes": [
+        "games",
+        "sci-fi",
+        "japan",
+        "release-date",
+        "retro-collection"
+      ]
+    },
+    {
+      "id": "rdr-curse-of-the-crimson-stag-launches-janua",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 1,
+      "title": "Curse of the Crimson Stag dated January 18",
+      "dek": "Mystery adventure; PC demo out.",
+      "body": [
+        "You play Brit, uncovering what emptied the Whiteroot Hotel."
+      ],
+      "date": "2026-12-16",
+      "when": "2027-01-18",
+      "tags": [
+        "adventure"
+      ],
+      "genre": "Mystery adventure",
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/curse-of-the-crimson-stag-launches-january-18-2027",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Curse-Crimson-Stag_12-16-26.jpg",
+      "random": true,
+      "added": "2026-12-16",
+      "nodes": [
+        "games",
+        "mystery",
+        "adventure",
+        "pc",
+        "release-date",
+        "tense"
+      ]
+    },
+    {
+      "id": "rdr-palworld-palfarm-reveals-new-details-in",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 1,
+      "title": "Palworld: Palfarm developer interview",
+      "dek": "New footage and concept art.",
+      "body": [
+        "Furniture reflects Pals' personalities; Zoe returns plus new characters."
+      ],
+      "date": "2026-12-16",
+      "tags": [
+        "palfarm"
+      ],
+      "genre": "Farming sim",
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/palworld-palfarm-reveals-new-details-in-developer-interview",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Palworld-Palfarm_2026_12-16-26_003.jpg",
+      "random": true,
+      "added": "2026-12-16",
+      "photos": [
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Palworld-Palfarm_2026_12-16-26_003.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Palworld-Palfarm_2026_12-16-26_001.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Palworld-Palfarm_2026_12-16-26_002.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Palworld-Palfarm_2026_12-16-26_004.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Palworld-Palfarm_2026_12-16-26_005.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Palworld-Palfarm_2026_12-16-26_006.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Palworld-Palfarm_2026_12-16-26_007.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Palworld-Palfarm_2026_12-16-26_008.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Palworld-Palfarm_2026_12-16-26_009.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Palworld-Palfarm_2026_12-16-26_010.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Palworld-Palfarm_2026_12-16-26_011.jpg",
+        "https://www.gematsu.com/wp-content/uploads/2026/12/Palworld-Palfarm_2026_12-16-26_012.jpg"
+      ],
+      "nodes": [
+        "games",
+        "interview",
+        "cozy",
+        "palworld",
+        "new-character"
+      ]
+    },
+    {
+      "id": "rdr-rideshare-stimulator-launches-february-9",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 1,
+      "title": "Rideshare Stimulator launches February 9",
+      "dek": "Driving game from Saber and UNIGINE.",
+      "body": [
+        "You run a rideshare business, ferrying quirky passengers."
+      ],
+      "date": "2026-12-16",
+      "when": "2027-02-09",
+      "tags": [
+        "driving"
+      ],
+      "genre": "Driving",
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/rideshare-stimulator-launches-february-9-2027",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Rideshare-Stimulator-Date_12-16-26.jpg",
+      "random": true,
+      "added": "2026-12-16",
+      "nodes": [
+        "games",
+        "racing",
+        "comedic",
+        "saber-interactive",
+        "release-date"
+      ]
+    },
+    {
+      "id": "rdr-bless-you-again-launches-january-26-2027",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 1,
+      "title": "Bless You Again launches January 26",
+      "dek": "Anime roguelite for $16.99.",
+      "body": [
+        "Inspired by Hades and Little Witch Nobeta."
+      ],
+      "date": "2026-12-16",
+      "when": "2027-01-26",
+      "tags": [
+        "roguelite"
+      ],
+      "genre": "Roguelite",
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/bless-you-again-launches-january-26-2027",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Bless-You-Again-Date_12-16-26.jpg",
+      "random": true,
+      "added": "2026-12-16",
+      "nodes": [
+        "games",
+        "roguelite",
+        "anime-style",
+        "release-date",
+        "bless-you-again"
+      ]
+    },
+    {
+      "id": "rdr-console-archives-nekozamurai-launches-de",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 1,
+      "title": "Console Archives Nekozamurai out December 17",
+      "dek": "1999 game for $7.99.",
+      "body": [
+        "You live as a Nekomata in Edo, with over 150 events."
+      ],
+      "date": "2026-12-16",
+      "when": "2026-12-17",
+      "tags": [
+        "retro"
+      ],
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/console-archives-nekozamurai-launches-december-17",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Console-Archives-Nekozamurai_12-16-26.jpg",
+      "random": true,
+      "added": "2026-12-16",
+      "nodes": [
+        "games",
+        "historical",
+        "japan",
+        "cats",
+        "monsters",
+        "release-date",
+        "console"
+      ]
+    },
+    {
+      "id": "rdr-arcade-archives-ridge-racer-2-launches-d",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 1,
+      "title": "Arcade Archives Ridge Racer 2 out December 17",
+      "dek": "Priced $14.99 and $16.99.",
+      "body": [
+        "Arcade Archives 2 costs $16.99; original $14.99; upgrade $2.99."
+      ],
+      "date": "2026-12-16",
+      "when": "2026-12-17",
+      "tags": [
+        "retro"
+      ],
+      "genre": "Racing",
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/arcade-archives-ridge-racer-2-launches-december-17",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Arcade-Archives-RR2_12-16-26.jpg",
+      "random": true,
+      "added": "2026-12-16",
+      "nodes": [
+        "games",
+        "racing",
+        "ridge-racer-2",
+        "release-date"
+      ]
+    },
+    {
+      "id": "rdr-into-the-dead-our-darkest-days-launches",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "upcoming",
+      "importance": 2,
+      "title": "Into the Dead: Our Darkest Days leaves early access March 10",
+      "dek": "1.0 on consoles and PC.",
+      "body": [
+        "Early access began April 9, 2025."
+      ],
+      "date": "2026-12-16",
+      "when": "2027-03-10",
+      "tags": [
+        "survival"
+      ],
+      "genre": "Survival",
+      "source": "Gematsu",
+      "url": "https://gematsu.com/2026/12/into-the-dead-our-darkest-days-launches-march-10-2027",
+      "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Into-the-Dead-Our-Darkest-Days-Date_12-16-26.jpg",
+      "random": true,
+      "added": "2026-12-16",
+      "focus": {
+        "x": 0.688,
+        "y": 0.323
+      },
+      "nodes": [
+        "games",
+        "zombies",
+        "survival",
+        "horror",
+        "1-0",
+        "console",
+        "pc",
+        "release-date",
+        "early-access"
       ]
     },
     {
@@ -961,7 +1762,6 @@
       "image": "https://www.gematsu.com/wp-content/uploads/2026/12/Divinity-Pax-East_12-14-26.jpg",
       "random": true,
       "added": "2026-12-16",
-      "away": "2026-12-16T20:16:23.289Z",
       "nodes": [
         "games",
         "divinity",
@@ -2005,6 +2805,519 @@
       ]
     },
     {
+      "id": "trl-armatus-launch",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Armatus – Launch Trailer",
+      "dek": "Trailer from Xbox's channel; the same one is on PlayStation and GameTrailers.",
+      "body": [
+        "Armatus is a third-person roguelite shooter set in the demon-infested ruins of Paris. As the last supernatural warrior of an ancient order, armed with powerful firearms and incredible celestial powers, scour the city in search of a lost gateway to heaven - the Sunless Gate.",
+        "That is Xbox's own description of the video. The same trailer is on PlayStation and GameTrailers too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-16",
+      "tags": [
+        "trailer",
+        "launch"
+      ],
+      "source": "Xbox",
+      "url": "https://www.youtube.com/watch?v=harPcXOrScc",
+      "image": "https://i.ytimg.com/vi/harPcXOrScc/maxresdefault.jpg",
+      "video": {
+        "id": "harPcXOrScc",
+        "kind": "video",
+        "title": "Armatus - Launch Trailer",
+        "by": "XBOX",
+        "thumb": "https://i.ytimg.com/vi/harPcXOrScc/maxresdefault.jpg"
+      },
+      "reel": true,
+      "about": "A game about the last supernatural warrior of an ancient order, who hunts through the demon-infested ruins of Paris for the Sunless Gate, a lost gateway to heaven. It is a third-person roguelite shooter, and this launch trailer marks its release."
+    },
+    {
+      "id": "trl-dokev-development-update-gameplay",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "DokeV – Development Update: 2026 Gameplay",
+      "dek": "Trailer from PlayStation's channel; the same one is on Xbox, IGN and GameTrailers.",
+      "body": [
+        "The DokeV team at Pearl Abyss shares a quick update on the game's latest development progress with a gameplay video ahead of its planned release in 2028.",
+        "About DokeV: DokeV is an upcoming creature-collecting open-world action-adventure game from Pearl Abyss set in a unique, vibrant world. Get ready to meet the charming and personality-filled Dokebi, embark on an adventure, and rock the world!",
+        "That is PlayStation's own description of the video. The same trailer is on Xbox, IGN and GameTrailers too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-16",
+      "tags": [
+        "trailer",
+        "gameplay"
+      ],
+      "source": "PlayStation",
+      "url": "https://www.youtube.com/watch?v=1oZjwUUNIpU",
+      "image": "https://i.ytimg.com/vi/1oZjwUUNIpU/maxresdefault.jpg",
+      "video": {
+        "id": "1oZjwUUNIpU",
+        "kind": "video",
+        "title": "DokeV - Development Update: 2026 Gameplay | PS5 Games",
+        "by": "PlayStation",
+        "thumb": "https://i.ytimg.com/vi/1oZjwUUNIpU/maxresdefault.jpg"
+      },
+      "reel": true,
+      "about": "A game about collecting creatures in a vibrant open world and meeting the Dokebi, from Pearl Abyss. This update from the team shows new gameplay footage of the action-adventure's progress, ahead of its planned 2028 release."
+    },
+    {
+      "id": "trl-fate-extra-record-archer-battle-system",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Fate/EXTRA Record – Archer: Battle System Trailer",
+      "dek": "Trailer from IGN's channel; the same one is on GameTrailers.",
+      "body": [
+        "Meet Archer and learn about this warrior's abilities in this latest trailer for Fate/EXTRA Record, an upcoming RPG. Fate/EXTRA Record will be available on Nintendo Switch 2, Nintendo Switch, PlayStation 5 (PS5), PlayStation 4 (PS4), and Steam on January 28, 2027. A demo will be available on December 18, and your save progress can be carried over to the full game when it launches.",
+        "One of the Servants the protagonist can make a contract with, Archer is a warrior capable of using a variety of weapons. Even though he specializes in ranged and thrown weapons and can be sarcastic at times, he is very efficient in his tasks and will immediately follow orders.",
+        "That is IGN's own description of the video. The same trailer is on GameTrailers too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-16",
+      "tags": [
+        "trailer"
+      ],
+      "source": "IGN",
+      "url": "https://www.youtube.com/watch?v=CMo1hO3fQ0E",
+      "image": "https://i.ytimg.com/vi/CMo1hO3fQ0E/maxresdefault.jpg",
+      "video": {
+        "id": "CMo1hO3fQ0E",
+        "kind": "video",
+        "title": "Fate/EXTRA Record - Official Archer: Battle System Trailer",
+        "by": "IGN",
+        "thumb": "https://i.ytimg.com/vi/CMo1hO3fQ0E/maxresdefault.jpg"
+      },
+      "reel": true,
+      "about": "A game about making contracts with Servants, in the Fate/EXTRA RPG. This trailer introduces Archer, a warrior who favors ranged and thrown weapons, and shows how he fights. A demo arrives December 18, and its saves carry over to the January 28, 2027 release.",
+      "focus": {
+        "x": 0.745,
+        "y": 0.15
+      }
+    },
+    {
+      "id": "trl-history-of-mega-man-celebrating-39-years",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "The History of Mega Man – Celebrating 39 Years – PlayStation",
+      "dek": "Trailer from PlayStation's channel; the same one is on GameTrailers and IGN.",
+      "body": [
+        "For the past 39 years, Mega Man has developed a rich legacy of games, iterations, and of course, fans. For those that have been battling since 1987, and to those who have recently joined the cause, thank you for continuing to fight for everlasting peace.",
+        "That is PlayStation's own description of the video. The same trailer is on GameTrailers and IGN too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-16",
+      "tags": [
+        "trailer"
+      ],
+      "source": "PlayStation",
+      "url": "https://www.youtube.com/watch?v=80Hk3Dc4XsE",
+      "image": "https://i.ytimg.com/vi/80Hk3Dc4XsE/maxresdefault.jpg",
+      "video": {
+        "id": "80Hk3Dc4XsE",
+        "kind": "video",
+        "title": "The History of Mega Man - Celebrating 39 Years | PlayStation",
+        "by": "PlayStation",
+        "thumb": "https://i.ytimg.com/vi/80Hk3Dc4XsE/maxresdefault.jpg"
+      },
+      "reel": true,
+      "about": "A look back at Mega Man, the long-running game series that began in 1987. Rather than showing a new game, this video marks 39 years of the series by surveying its many games and iterations."
+    },
+    {
+      "id": "trl-huntdown-overtime-loadout-update",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Huntdown: Overtime – Loadout Update Trailer",
+      "dek": "Trailer from IGN's channel; the same one is on GameTrailers.",
+      "body": [
+        "A new update comes to Huntdown: Overtime, bringing player-selected loadouts, weapon Expertise Levels, the Weapon Wall, and six new weapons and gear, including the Chainsaw, Thunder Gun and Ripper Drone. Check out the latest trailer for Huntdown: Overtime to see what to expect from the Loadout Update for the grindhouse roguelite prequel game. Huntdown: Overtime is available in Early Access in Steam.",
+        "Corporations turned crime-infested streets into profit margins for bounty hunters and John Sawyer is going to make a killing. Hunt, die, upgrade, repeat in Huntdown: Overtime, where every strategic upgrade strips away more flesh and builds a cybernetic fighter one chrome limb at a time.",
+        "That is IGN's own description of the video. The same trailer is on GameTrailers too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-16",
+      "tags": [
+        "trailer",
+        "update"
+      ],
+      "source": "IGN",
+      "url": "https://www.youtube.com/watch?v=TiboI5B631s",
+      "image": "https://i.ytimg.com/vi/TiboI5B631s/maxresdefault.jpg",
+      "video": {
+        "id": "TiboI5B631s",
+        "kind": "video",
+        "title": "Huntdown: Overtime - Official Loadout Update Trailer",
+        "by": "IGN",
+        "thumb": "https://i.ytimg.com/vi/TiboI5B631s/maxresdefault.jpg"
+      },
+      "reel": true,
+      "about": "A game about John Sawyer, a bounty hunter who builds himself into a cybernetic fighter in a grindhouse roguelite prequel. The Loadout Update adds player-selected loadouts, weapon Expertise Levels, a Weapon Wall, and six new weapons and gear, including the Chainsaw and Ripper Drone. It is in Early Access.",
+      "focus": {
+        "x": 0.632,
+        "y": 0.245
+      }
+    },
+    {
+      "id": "trl-miniopolis-demo",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Miniopolis – Demo Launch Trailer",
+      "dek": "Trailer from IGN's channel; the same one is on GameTrailers and Indie Games Hub.",
+      "body": [
+        "Get a fresh look at gameplay as you build skyscrapers and more in this new trailer for Miniopolis, an upcoming city-building sim game. Create, shape, and customize a miniature metropolis with intuitive and satisfying tools. Construct towering cityscapes, fine-tune their look and layout, and give every structure its own distinctive character. Build the way you want in this resource-free city-building sandbox.",
+        "Miniopolis will be available on February 5, 2027. A demo is out now on Steam.",
+        "That is IGN's own description of the video. The same trailer is on GameTrailers and Indie Games Hub too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-16",
+      "tags": [
+        "trailer",
+        "launch"
+      ],
+      "source": "IGN",
+      "url": "https://www.youtube.com/watch?v=H-JrakNn5pE",
+      "image": "https://i.ytimg.com/vi/H-JrakNn5pE/maxresdefault.jpg",
+      "video": {
+        "id": "H-JrakNn5pE",
+        "kind": "video",
+        "title": "Miniopolis - Official Demo Launch Trailer",
+        "by": "IGN",
+        "thumb": "https://i.ytimg.com/vi/H-JrakNn5pE/maxresdefault.jpg"
+      },
+      "reel": true,
+      "about": "A game about building a miniature metropolis, with skyscrapers you shape and customize, in a city-building sandbox that has no resources to manage. This trailer gives a fresh look at the gameplay and announces a demo, available now on Steam, ahead of the February 5, 2027 release."
+    },
+    {
+      "id": "trl-monster-chef",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 1,
+      "title": "Monster Chef – Trailer",
+      "dek": "Trailer from Indie Games Hub's channel.",
+      "body": [
+        "FIGHT! COOK! SERVE! Monster Chef is an action RPG blending monster hunting by day and inn management by night. Fight big monsters, cook delicious dishes, serve picky customers and build a thriving inn as you uncover the secrets of the Monster Chef Order.",
+        "Join Pranzo, a tiny chef-warrior with a big ambition: earn a place among the legends of the ancient Monster Chef Order. Be ready to set off on a grand culinary adventure, set in a colorful world filled with bizarre creatures, eccentric characters, unexpected encounters and long-forgotten secrets.",
+        "That is Indie Games Hub's own description of the video."
+      ],
+      "date": "2026-12-16",
+      "tags": [
+        "trailer"
+      ],
+      "source": "Indie Games Hub",
+      "url": "https://www.youtube.com/watch?v=-3HWOOgbJg4",
+      "image": "https://i.ytimg.com/vi/-3HWOOgbJg4/maxresdefault.jpg",
+      "video": {
+        "id": "-3HWOOgbJg4",
+        "kind": "video",
+        "title": "Monster Chef - Official Trailer",
+        "by": "Indie Games Hub",
+        "thumb": "https://i.ytimg.com/vi/-3HWOOgbJg4/maxresdefault.jpg"
+      },
+      "reel": true,
+      "about": "A game about Pranzo, a tiny chef-warrior who hunts big monsters by day and runs an inn by night. This action RPG blends monster hunting with cooking and serving picky customers, while Pranzo uncovers the secrets of the ancient Monster Chef Order."
+    },
+    {
+      "id": "trl-neuromancer-introducing-bridge",
+      "franchise": "tv",
+      "kind": "tv",
+      "status": "upcoming",
+      "importance": 1,
+      "title": "Neuromancer – Introducing Bridge – Teaser",
+      "dek": "Trailer from Apple TV's channel.",
+      "body": [
+        "From Apple TV's channel."
+      ],
+      "date": "2026-12-16",
+      "when": "2027-01-22",
+      "tags": [
+        "trailer",
+        "series"
+      ],
+      "source": "Apple TV",
+      "url": "https://www.youtube.com/watch?v=PdsH5UWTePs",
+      "image": "https://i.ytimg.com/vi/PdsH5UWTePs/maxresdefault.jpg",
+      "video": {
+        "id": "PdsH5UWTePs",
+        "kind": "video",
+        "title": "Neuromancer — Introducing Bridge | Official Teaser | Apple TV",
+        "by": "Apple TV",
+        "thumb": "https://i.ytimg.com/vi/PdsH5UWTePs/maxresdefault.jpg"
+      },
+      "reel": true,
+      "focus": {
+        "x": 0.78,
+        "y": 0.318
+      }
+    },
+    {
+      "id": "trl-rideshare-stimulator-stimulation-depth",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Rideshare \"Stimulator\" – Stimulation Depth Trailer",
+      "dek": "Trailer from Xbox's channel; the same one is on PlayStation.",
+      "body": [
+        "From Xbox's channel. The same trailer is on PlayStation too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-16",
+      "tags": [
+        "trailer"
+      ],
+      "source": "Xbox",
+      "url": "https://www.youtube.com/watch?v=hksoVax9mgU",
+      "image": "https://i.ytimg.com/vi/hksoVax9mgU/maxresdefault.jpg",
+      "video": {
+        "id": "hksoVax9mgU",
+        "kind": "video",
+        "title": "Rideshare \"Stimulator\" - Stimulation Depth Trailer",
+        "by": "XBOX",
+        "thumb": "https://i.ytimg.com/vi/hksoVax9mgU/maxresdefault.jpg"
+      },
+      "reel": true,
+      "focus": {
+        "x": 0.166,
+        "y": 0.208
+      }
+    },
+    {
+      "id": "trl-sanitarium-enhanced-launch",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Sanitarium Enhanced – Launch Trailer",
+      "dek": "Trailer from GameTrailers' channel; the same one is on Indie Games Hub.",
+      "body": [
+        "Step into the unsettling world of Sanitarium Enhanced, a psychological horror point-and-click adventure game that returns with new enhancements. Originally released in 1998, Sanitarium Enhanced adds full controller support, quality-of-life improvements, and never-before-seen bonus materials. Sanitarium Enhanced is available now on PC, PlayStation, and Xbox. It is coming soon to Nintendo Switch.",
+        "That is GameTrailers' own description of the video. The same trailer is on Indie Games Hub too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-16",
+      "tags": [
+        "trailer",
+        "launch"
+      ],
+      "source": "GameTrailers",
+      "url": "https://www.youtube.com/watch?v=kFNmKpfGZu0",
+      "image": "https://i.ytimg.com/vi/kFNmKpfGZu0/maxresdefault.jpg",
+      "video": {
+        "id": "kFNmKpfGZu0",
+        "kind": "video",
+        "title": "Sanitarium Enhanced - Official Launch Trailer",
+        "by": "GameTrailers",
+        "thumb": "https://i.ytimg.com/vi/kFNmKpfGZu0/maxresdefault.jpg"
+      },
+      "reel": true,
+      "about": "A game about a psychological horror story, in a point-and-click adventure first released in 1998. Sanitarium Enhanced adds full controller support, quality-of-life improvements and never-before-seen bonus materials. It is out now on PC, PlayStation and Xbox, with Switch to follow.",
+      "focus": {
+        "x": 0.466,
+        "y": 0.094
+      }
+    },
+    {
+      "id": "trl-squadron-42-release-date",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Squadron 42 – Release Date Trailer",
+      "dek": "Trailer from GameTrailers' channel; the same one is on IGN.",
+      "body": [
+        "Get a fresh look at Squadron 42 in this new trailer for the upcoming cinematic single-player sci-fi adventure set in the Star Citizen universe. Squadron 42 will e avaialble on PC via Steam on June 30, 2027.",
+        "Set in the year 2945, the United Empire of Earth faces an uncertain future as threats from outlaws and hostile alien forces emerge from the darkest reaches of space. As a new recruit in the UEE Navy, players are thrust into the heart of the conflict, stationed aboard a massive capital ship, where they’ll live and work alongside a dynamic crew, forging relationships and navigating the sacrifices and split-second…",
+        "That is GameTrailers' own description of the video. The same trailer is on IGN too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-16",
+      "tags": [
+        "trailer",
+        "release date"
+      ],
+      "source": "GameTrailers",
+      "url": "https://www.youtube.com/watch?v=oTw2fI0o7Jw",
+      "image": "https://i.ytimg.com/vi/oTw2fI0o7Jw/maxresdefault.jpg",
+      "video": {
+        "id": "oTw2fI0o7Jw",
+        "kind": "video",
+        "title": "Squadron 42 - Official Release Date Trailer",
+        "by": "GameTrailers",
+        "thumb": "https://i.ytimg.com/vi/oTw2fI0o7Jw/maxresdefault.jpg"
+      },
+      "reel": true,
+      "about": "A game about a new recruit in the UEE Navy, stationed aboard a capital ship in the year 2945 as outlaws and hostile aliens threaten Earth's empire. The single-player sci-fi adventure is set in the Star Citizen universe, and this trailer sets its release for June 30, 2027 on PC via Steam.",
+      "focus": {
+        "x": 0.654,
+        "y": 0.239
+      }
+    },
+    {
+      "id": "trl-wardens-of-avalon-commentated-gameplay-overv",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Wardens of Avalon – Commentated Gameplay Overview Trailer",
+      "dek": "Trailer from IGN's channel; the same one is on GameTrailers.",
+      "body": [
+        "Join the creative director at developer Runes Studio for a deep dive into the gameplay and more from Wardens of Avalon in this new trailer for the upcoming 1-4 player action RPG. Wardens of Avalon will be available on PC on February 9, 2027.",
+        "Restore the former glory of a corrupt Camelot in Wardens of Avalon, an Action RPG set in a Dark Arthurian world. As a new member of the Twilight Knights, establish your fiefdom, explore, craft and gear up for thrilling adventures against the fallen Knights of the Round Table, alone or with friends.",
+        "That is IGN's own description of the video. The same trailer is on GameTrailers too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-16",
+      "tags": [
+        "trailer",
+        "gameplay"
+      ],
+      "source": "IGN",
+      "url": "https://www.youtube.com/watch?v=ZVM9sA4rv64",
+      "image": "https://i.ytimg.com/vi/ZVM9sA4rv64/maxresdefault.jpg",
+      "video": {
+        "id": "ZVM9sA4rv64",
+        "kind": "video",
+        "title": "Wardens of Avalon - Official Commentated Gameplay Overview Trailer",
+        "by": "IGN",
+        "thumb": "https://i.ytimg.com/vi/ZVM9sA4rv64/maxresdefault.jpg"
+      },
+      "reel": true,
+      "about": "A game about restoring a corrupt Camelot as a member of the Twilight Knights, in a dark Arthurian action RPG for one to four players. Here the creative director at developer Runes Studio narrates a deep dive into the gameplay. It is due on PC on February 9, 2027.",
+      "focus": {
+        "x": 0.475,
+        "y": 0.07
+      }
+    },
+    {
+      "id": "trl-warhammer-40-000-dark-heresy-touma-ortos",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Warhammer 40,000: Dark Heresy – Touma Ortos Trailer",
+      "dek": "Trailer from IGN's channel; the same one is on GameTrailers.",
+      "body": [
+        "Meet Touma Ortos and learn about this companion and disgraced ex-Interrogator in this new trailer for Warhammer 40,000: Dark Heresy, an upcoming grim dark, party-based, story-driven cRPG.",
+        "Touma Ortos is a ruthless operative, known for his cold demeanor and efficient methods and bears deep physical and mental scars from his dedication to the Imperium. He grew up in the Schola Progenium and served Inquisitor Leander de Taraal with distinction, becoming an Interrogator and was well on his way to rising to the rank of Inquisitor himself.",
+        "That is IGN's own description of the video. The same trailer is on GameTrailers too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-16",
+      "tags": [
+        "trailer"
+      ],
+      "source": "IGN",
+      "url": "https://www.youtube.com/watch?v=ISg0TwehmfM",
+      "image": "https://i.ytimg.com/vi/ISg0TwehmfM/maxresdefault.jpg",
+      "video": {
+        "id": "ISg0TwehmfM",
+        "kind": "video",
+        "title": "Warhammer 40,000: Dark Heresy - Official Touma Ortos Trailer",
+        "by": "IGN",
+        "thumb": "https://i.ytimg.com/vi/ISg0TwehmfM/maxresdefault.jpg"
+      },
+      "reel": true,
+      "focus": {
+        "x": 0.763,
+        "y": 0.199
+      }
+    },
+    {
+      "id": "trl-where-winds-meet-jiangnan-expansion-gameplay",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 2,
+      "title": "Where Winds Meet: Beyond – Jiangnan Expansion Gameplay Trailer",
+      "dek": "Trailer from PlayStation's channel; the same one is on IGN and GameTrailers.",
+      "body": [
+        "Step into a Jiangnan veiled in mist and rain, brought to life with the help of Academy Award winner Tim Yip, who was invited to contribute to its environment design. Beyond the mist-covered waters and tranquil landscapes lies a world of untold stories, unexpected encounters, and formidable challenges.",
+        "Watch the new Jiangnan gameplay trailer and prepare to set out on your next adventure in Where Winds Meet.",
+        "That is PlayStation's own description of the video. The same trailer is on IGN and GameTrailers too; one upload is shown, and the channels take turns."
+      ],
+      "date": "2026-12-16",
+      "tags": [
+        "trailer",
+        "gameplay"
+      ],
+      "source": "PlayStation",
+      "url": "https://www.youtube.com/watch?v=8wonJxyZZVw",
+      "image": "https://i.ytimg.com/vi/8wonJxyZZVw/maxresdefault.jpg",
+      "video": {
+        "id": "8wonJxyZZVw",
+        "kind": "video",
+        "title": "Where Winds Meet: Beyond - Jiangnan Expansion Gameplay Trailer | PS5 Games",
+        "by": "PlayStation",
+        "thumb": "https://i.ytimg.com/vi/8wonJxyZZVw/maxresdefault.jpg"
+      },
+      "reel": true
+    },
+    {
+      "id": "trl-battlefield-rats-announcement",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 1,
+      "title": "Battlefield Rats – Announcement Trailer",
+      "dek": "Trailer from IGN's channel.",
+      "body": [
+        "Check out the Announcement Trailer for Battlefield Rats, a medieval co-op looter simulation game developed by Emirion Games. Players will take to quiet battlefields to secure loot from fallen soldiers. Upgrade gear and avoid danger in Battlefield Rats, coming soon to PC (Steam).",
+        "That is IGN's own description of the video."
+      ],
+      "date": "2026-12-15",
+      "tags": [
+        "trailer",
+        "announcement"
+      ],
+      "source": "IGN",
+      "url": "https://www.youtube.com/watch?v=aY7KM15vvrw",
+      "image": "https://i.ytimg.com/vi/aY7KM15vvrw/maxresdefault.jpg",
+      "video": {
+        "id": "aY7KM15vvrw",
+        "kind": "video",
+        "title": "Battlefield Rats - Official Announcement Trailer",
+        "by": "IGN",
+        "thumb": "https://i.ytimg.com/vi/aY7KM15vvrw/maxresdefault.jpg"
+      },
+      "reel": true,
+      "focus": {
+        "x": 0.469,
+        "y": 0.394
+      }
+    },
+    {
+      "id": "trl-dome-keeper-launch",
+      "franchise": "radar",
+      "kind": "game",
+      "status": "out",
+      "importance": 1,
+      "title": "Dome Keeper – Launch Trailer",
+      "dek": "Trailer from Nintendo's channel.",
+      "body": [
+        "Defend against waves of alien monsters in this roguelike action miner. Dig for resources, collect useful gadgets, and upgrade equipment to increase your odds of survival. Make sure to hurry back before your dome is destroyed!",
+        "That is Nintendo's own description of the video."
+      ],
+      "date": "2026-12-15",
+      "tags": [
+        "trailer",
+        "launch"
+      ],
+      "source": "Nintendo",
+      "url": "https://www.youtube.com/watch?v=bLT7F8bw6us",
+      "image": "https://i.ytimg.com/vi/bLT7F8bw6us/maxresdefault.jpg",
+      "video": {
+        "id": "bLT7F8bw6us",
+        "kind": "video",
+        "title": "Dome Keeper – Launch Trailer – Nintendo Switch",
+        "by": "Nintendo of America",
+        "thumb": "https://i.ytimg.com/vi/bLT7F8bw6us/maxresdefault.jpg"
+      },
+      "reel": true
+    },
+    {
       "id": "trl-exodus-salt-until-tide-returns-cinematic",
       "franchise": "radar",
       "kind": "game",
@@ -2075,40 +3388,34 @@
       }
     },
     {
-      "id": "trl-vampire-survivors-final-update-terraria-cros",
+      "id": "trl-yooka-laylee-impossible-lair-definitive-edit",
       "franchise": "radar",
-      "kind": "collab",
+      "kind": "game",
       "status": "out",
-      "importance": 1,
-      "title": "Vampire Survivors: Final Update – Terraria Crossover Trailer",
-      "dek": "Trailer from Indie Games Hub's channel.",
+      "importance": 2,
+      "title": "Yooka-Laylee and the Impossible Lair: Definitive Edition – Launch Trailer",
+      "dek": "Trailer from Nintendo's channel; the same one is on PlayStation.",
       "body": [
-        "Adventure awaits the Survivors in the world of Terraria! Battle hordes of monsters, collect Biome Souls to unlock new weapon evolutions based on the Soul types you gather. Help the locals rebuild ruined houses and settle in. There goes the neighbourhood.",
-        "Available February 2027 on Steam, Xbox Series X|S, Xbox One, PlayStation 5, PlayStation 4, Nintendo Switch, Android & iOS.",
-        "That is Indie Games Hub's own description of the video."
+        "Do you have what it takes to conquer the Impossible Lair?",
+        "Run, jump, and roll your way through a challenging platforming adventure. Explore a puzzling 3D overworld and take on Capital B's ultimate test!",
+        "That is Nintendo's own description of the video. The same trailer is on PlayStation too; one upload is shown, and the channels take turns."
       ],
       "date": "2026-12-15",
       "tags": [
         "trailer",
-        "update",
-        "collab"
+        "launch"
       ],
-      "source": "Indie Games Hub",
-      "url": "https://www.youtube.com/watch?v=0iM8wv9ngmE",
-      "image": "https://i.ytimg.com/vi/0iM8wv9ngmE/maxresdefault.jpg",
+      "source": "Nintendo",
+      "url": "https://www.youtube.com/watch?v=frr6b9WaZoM",
+      "image": "https://i.ytimg.com/vi/frr6b9WaZoM/maxresdefault.jpg",
       "video": {
-        "id": "0iM8wv9ngmE",
+        "id": "frr6b9WaZoM",
         "kind": "video",
-        "title": "Vampire Survivors: Final Update - Official Terraria Crossover Trailer",
-        "by": "Indie Games Hub",
-        "thumb": "https://i.ytimg.com/vi/0iM8wv9ngmE/maxresdefault.jpg"
+        "title": "Yooka-Laylee and the Impossible Lair: Definitive Edition – Launch Trailer – Nintendo Switch 2",
+        "by": "Nintendo of America",
+        "thumb": "https://i.ytimg.com/vi/frr6b9WaZoM/maxresdefault.jpg"
       },
-      "reel": true,
-      "about": "A game about surviving hordes of monsters, Vampire Survivors gets a final update that crosses over with Terraria. Survivors collect Biome Souls to unlock weapon evolutions based on the Soul types, and help locals rebuild ruined houses. It arrives in February 2027 on PC, consoles and mobile.",
-      "focus": {
-        "x": 0.779,
-        "y": 0.345
-      }
+      "reel": true
     },
     {
       "id": "trl-as-above-so-below-top-10-community-highlight",
@@ -2419,6 +3726,752 @@
         "x": 0.5,
         "y": 0
       }
+    },
+    {
+      "id": "mag-verge-dsqrcjbrabi",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "Do you really want to talk to your computer? – The Vergecast",
+      "dek": "On this Vergecast, hosts David and Travis answer listener questions sent by email and voicemail, mostly about AI.",
+      "body": [
+        "“Is it Windows or multitouch” is not a question many people would understand, but you did, and we’re thrilled. On this episode, David and Travis dig into our email inbox (vergecast@theverge.com!) and the Hotline voicemail (866-VERGE11) to address your questions on AI, Kattan PLUS, and everything in between.",
+        "0:00 Intro: 01:03 Interacting With AI Agents 08:38 The Agentic Web 14:40 iOS Keyboard Security 19:23 Is AI Windows or Multitouch? 25:52 Can You Trust AI Agents? 32:26 Chris Kattan Launches Kattan PLUS 35:24 Wrap Up",
+        "That is The Verge's own description of the video."
+      ],
+      "date": "2026-12-16",
+      "tags": [
+        "tech",
+        "video",
+        "favourite"
+      ],
+      "source": "The Verge",
+      "url": "https://www.youtube.com/watch?v=dsQRCjBrAbI",
+      "image": "https://i.ytimg.com/vi/dsQRCjBrAbI/maxresdefault.jpg",
+      "video": {
+        "id": "dsQRCjBrAbI",
+        "kind": "video",
+        "title": "Do you really want to talk to your computer? | The Vergecast",
+        "by": "The Verge",
+        "thumb": "https://i.ytimg.com/vi/dsQRCjBrAbI/maxresdefault.jpg"
+      },
+      "about": "On this Vergecast, hosts David and Travis answer listener questions sent by email and voicemail, mostly about AI. They discuss how people should interact with AI agents and what an agentic web might look like. They also ask whether AI is more like Windows or like multitouch, and whether AI agents can be trusted. Along the way they cover iOS keyboard security and Chris Kattan's new Kattan PLUS.",
+      "added": "2026-12-16",
+      "focus": {
+        "x": 0.459,
+        "y": 0.597
+      },
+      "nodes": [
+        "tech",
+        "ai",
+        "opinion",
+        "trend"
+      ]
+    },
+    {
+      "id": "mag-insideedition-orcrhzcisls",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "Man Who Survived Push Onto Subway Tracks Speaks Out",
+      "dek": "Joe Lynskey was pushed onto New York subway tracks two years ago, just as a train was coming into the station, and he survived.",
+      "body": [
+        "The fatal attack of Jie Cai “Jacky” Liang on a New York subway by three teens continues to send shock waves across the country. The incident brought back horrible memories for one man who was also attacked on the transit system. Two years ago, Joe Lynskey was pushed onto the tracks just as a train was coming into the station. Thankfully, he survived. Lynskey spoke with Inside Edition about his traumatic experience.",
+        "That is Inside Edition's own description of the video."
+      ],
+      "date": "2026-12-15",
+      "tags": [
+        "culture",
+        "video"
+      ],
+      "source": "Inside Edition",
+      "url": "https://www.youtube.com/watch?v=oRcrHZcisls",
+      "image": "https://i.ytimg.com/vi/oRcrHZcisls/maxresdefault.jpg",
+      "video": {
+        "id": "oRcrHZcisls",
+        "kind": "video",
+        "title": "Man Who Survived Push Onto Subway Tracks Speaks Out",
+        "by": "Inside Edition",
+        "thumb": "https://i.ytimg.com/vi/oRcrHZcisls/maxresdefault.jpg"
+      },
+      "about": "Joe Lynskey was pushed onto New York subway tracks two years ago, just as a train was coming into the station, and he survived. He speaks about that experience after the fatal attack on Jie Cai \"Jacky\" Liang by three teens. The attack brought back painful memories for him. He describes the trauma of what happened to him.",
+      "added": "2026-12-16",
+      "focus": {
+        "x": 0.424,
+        "y": 0.116
+      },
+      "nodes": [
+        "culture",
+        "crime",
+        "grim",
+        "tense",
+        "interview"
+      ]
+    },
+    {
+      "id": "mag-verge-alexa-is-coming-to-the-amazon-photos-app",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "Alexa is coming to the Amazon Photos app",
+      "dek": "One of the most useful features of Amazon's recently-launched Alexa Photo Frame is coming to the Amazon Photos mobile app .",
+      "body": [
+        "One of the most useful features of Amazon's recently-launched Alexa Photo Frame is coming to the Amazon Photos mobile app . Alexa is being added to the app so instead of having to manually hunt and sort through potentially thousands of image you can ask the smart assistant to find specific photos in your library that can then be turned into organized albums. Alexa for Amazon Photos is rolling out \"over the coming weeks\" on iOS and Android for users in the US with an Amazon Prime membership or a $19.99/month Alexa Plus subscription.",
+        "You'll be able to search for images using natural language descriptions such as \"Show me the girls playing in t …"
+      ],
+      "date": "2026-12-16",
+      "tags": [
+        "tech",
+        "magazine",
+        "favourite"
+      ],
+      "source": "The Verge",
+      "url": "https://theverge.com/tech/1057600/amazon-alexa-smart-assistant-photos-mobile-app-search",
+      "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/alexaphotos.jpg?quality=90&strip=all&crop=0,0,100,100",
+      "summary": "Alexa is coming to the Amazon Photos mobile app, so you can ask it to find specific pictures in your library and turn them into organized albums, using natural descriptions rather than scrolling. It rolls out in the US over the coming weeks for Prime members or $19.99-a-month Alexa Plus subscribers.",
+      "added": "2026-12-16",
+      "focus": {
+        "x": 0.373,
+        "y": 0.456
+      },
+      "nodes": [
+        "tech",
+        "ai",
+        "business-news",
+        "alexa-for-amazon-photos",
+        "mobile"
+      ]
+    },
+    {
+      "id": "mag-verge-avengers-doomsday-is-the-quintessential-marvel-d",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "Avengers: Doomsday is the quintessential Marvel disappointment",
+      "dek": "One of the more frustrating things about modern superhero comics is the way they can get stuck in repetitive patterns.",
+      "body": [
+        "One of the more frustrating things about modern superhero comics is the way they can get stuck in repetitive patterns. Characters seldom change in ways that really matter, and they usually wind up fighting the same kinds of battles over and over again. While one creative team's run on a book might temporarily take things in fascinating new directions, it's never too long before publishers try to goose sales numbers by starting the series over and bringing in new artists and writers. This is why there are always so many \"first\" issues of long-running books like Marvel's Avengers - something that often makes it very difficult for newcomers to …"
+      ],
+      "date": "2026-12-16",
+      "tags": [
+        "tech",
+        "magazine",
+        "favourite"
+      ],
+      "source": "The Verge",
+      "url": "https://theverge.com/entertainment/1057402/avengers-doomsday-review",
+      "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/XFT2760_comp_ILM_v0008.1027.jpg?quality=90&strip=all&crop=8.0325012207031,7.0143745936492,91.967498779297,92.985625406351",
+      "added": "2026-12-16",
+      "photos": [
+        "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/XFT2760_comp_ILM_v0008.1027.jpg?quality=90&strip=all&crop=8.0325012207031,7.0143745936492,91.967498779297,92.985625406351",
+        "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/Avengers_Doomsday_Trailer_Still_1.jpeg"
+      ],
+      "focus": {
+        "x": 0.448,
+        "y": 0.248
+      },
+      "nodes": [
+        "tech",
+        "avengers-doomsday",
+        "superhero",
+        "review",
+        "opinion"
+      ]
+    },
+    {
+      "id": "mag-anthropic-advancing-the-model-hardware-standard-with-arm",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "Advancing the Model Hardware Standard with Arm",
+      "dek": "For the past year, Anthropic and HHMI Janelia Research Campus have been working with the compute platform company Arm to bring the Model…",
+      "body": [
+        "For the past year, Anthropic and HHMI Janelia Research Campus have been working with the compute platform company Arm to bring the Model Hardware Standard (MHS) to a wider range of equipment, from sensors to robots. MHS is a specification that allows AI agents to safely operate physical devices. As a leading co-developer of MHS, Arm has also helped build the standard’s networking features and is working with its hardware and cloud partners as they adopt MHS.",
+        "MHS, currently in research preview, lets agents control different devices from a single interface, with safety limits set for each device. Companies across the life sciences, advanced manufacturing, robotics, aerospace, and more use it to let AI agents connect to and operate their equipment.",
+        "Arm has helped take MHS from single devices to large fleets, so authorized agents can find and operate many devices across a network. On a factory floor, for instance, an agent can coordinate robots and cameras from different manufacturers. Arm’s work also extends to devices with limited memory and power. For example, MHS can run on the chip inside a temperature sensor so an agent can take readings without needing a separate computer to relay them."
+      ],
+      "date": "2026-12-16",
+      "tags": [
+        "tech",
+        "magazine",
+        "favourite"
+      ],
+      "source": "Anthropic",
+      "url": "https://anthropic.com/news/model-hardware-standard-arm",
+      "image": "https://assets.claude.com/d21ec8a92c5f5f5fe61cfaa1dde688b9598de4e4.jpg",
+      "summary": "Anthropic, HHMI Janelia and Arm are extending the Model Hardware Standard, a research-preview specification that lets AI agents safely operate physical devices, from single machines to whole fleets. The detail: it can run on the chip inside a temperature sensor, so an agent can take readings without a relay computer.",
+      "added": "2026-12-16",
+      "photos": [
+        "https://assets.claude.com/d21ec8a92c5f5f5fe61cfaa1dde688b9598de4e4.jpg",
+        "https://assets.claude.com/138818d5275374a761717300d1a8613660cf2947.jpg?w=2560&q=70&fm=webp&fit=max"
+      ],
+      "nodes": [
+        "tech",
+        "anthropic",
+        "ai",
+        "science",
+        "arm"
+      ]
+    },
+    {
+      "id": "mag-anthropic-disrupting-the-use-of-claude-in-a-deceptive-recr",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "Disrupting the use of Claude in a deceptive recruitment operation for Russia’s war in Ukraine",
+      "dek": "In 2026, Anthropic, OpenAI, and Meta each detected and disrupted activity on our respective services that was part of an effort to…",
+      "body": [
+        "In 2026, Anthropic, OpenAI, and Meta each detected and disrupted activity on our respective services that was part of an effort to deceptively recruit foreign nationals to support Russia’s war against Ukraine. Together, we’re sharing details of this case in order to help other platforms recognize similar activity on their own services, give governments and civil society a clearer view of how these networks operate, and support the coordinated response needed to detect and disrupt future operations of this kind as early as possible .",
+        "The report below focuses on how Claude was used in the operation, and includes a section contributed by Meta about how the actors used its platforms and how Meta responded. OpenAI has published its own report detailing the activity it found and disrupted .",
+        "In September 2026, Anthropic’s automated systems flagged an account for violating our usage policy. We banned the account, which had been active for about three and a half months. When our Threat Intelligence team investigated further, they found that it was one of at least 12 accounts being used in a larger operation to recruit foreign nationals into the Russian Armed Forces. The operation was run by a team of at least 52 people who worked for a software company registered in Moscow, which our investigation found was serving as a front for the recruitment activity. The actors targeted…"
+      ],
+      "date": "2026-12-15",
+      "tags": [
+        "tech",
+        "magazine",
+        "favourite"
+      ],
+      "source": "Anthropic",
+      "url": "https://anthropic.com/news/disrupting-deceptive-recruitment-russia",
+      "image": "https://assets.claude.com/0e4f1f705b3d2e48f42be98bdf6e572af63647a0.webp",
+      "summary": "Anthropic, OpenAI and Meta each disrupted parts of one operation deceptively recruiting foreign nationals for Russia's war in Ukraine. Anthropic's report traces one banned account to at least 12 accounts, run by a team of at least 52 people at a Moscow software company serving as a front.",
+      "added": "2026-12-16",
+      "photos": [
+        "https://assets.claude.com/0e4f1f705b3d2e48f42be98bdf6e572af63647a0.webp",
+        "https://assets.claude.com/a8a4a9c0f511950f85d7929afb4687c35a04555b.webp?w=2560&q=70&fm=webp&fit=max"
+      ],
+      "nodes": [
+        "tech",
+        "ukraine-war",
+        "war",
+        "politics",
+        "misinformation",
+        "ai",
+        "anthropic",
+        "actors"
+      ]
+    },
+    {
+      "id": "mag-anthropic-policy-principles-for-embedding-independent-eval",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "Policy principles for embedding independent evaluators in frontier AI companies",
+      "dek": "As AI models grow more powerful, the public should not have to take developers at their word that these systems are safe.",
+      "body": [
+        "As AI models grow more powerful, the public should not have to take developers at their word that these systems are safe. In June, our policy framework called for mandatory independent evaluation of frontier models, and in September, our CEO Dario Amodei built on this by urging developers to embed evaluators inside their companies with access similar to that of internal safety staff. We have since embedded a team from METR at Anthropic and are expanding our work with other independent evaluators as well. We believe embedded evaluation should be required across the industry, and we urge policymakers to pass such laws in 2027.",
+        "The most capable AI models could pose serious risks to global security and safety if they are not trained, secured, and deployed with adequate risk mitigations. Right now, only a handful of companies, including Anthropic, are building these models, and governments have limited visibility into how well those companies are managing those risks. Giving ongoing, embedded access to outside evaluators, also known as independent verification organizations (IVOs), can help governments stay informed and, if action is needed, base their decisions on empirical evidence and expert judgment.",
+        "This kind of practice is still experimental, and there are many open questions to work through, such as how best to protect security details and trade secrets, and how to build a…"
+      ],
+      "date": "2026-12-15",
+      "tags": [
+        "tech",
+        "magazine",
+        "favourite"
+      ],
+      "source": "Anthropic",
+      "url": "https://anthropic.com/news/policy-principles-embedded-evaluators",
+      "image": "https://assets.claude.com/8b97bc734afd803d127c621680d270f04e9a56f6.jpg",
+      "summary": "Anthropic argues the public shouldn't have to take AI developers' word that their systems are safe, and calls for law requiring independent evaluators embedded inside frontier AI companies. It has already embedded a team from METR, and urges policymakers to pass such laws in 2027, while admitting open questions such as protecting trade secrets.",
+      "added": "2026-12-16",
+      "photos": [
+        "https://assets.claude.com/8b97bc734afd803d127c621680d270f04e9a56f6.jpg",
+        "https://assets.claude.com/4d62f2645e62fe0d88504a434efb92c70e65a42b.jpg?w=2560&q=70&fm=webp&fit=max"
+      ],
+      "nodes": [
+        "tech",
+        "ai",
+        "anthropic",
+        "politics",
+        "opinion"
+      ]
+    },
+    {
+      "id": "mag-verge-i-tested-several-cases-for-the-switch-2-and-thes",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "I tested several cases for the Switch 2 and these are the best",
+      "dek": "You might find it kind of sad to put your hard-earned Switch 2 into a protective case.",
+      "body": [
+        "You might find it kind of sad to put your hard-earned Switch 2 into a protective case. To me, it’s freeing. Sure, it can take away from the slick design. But using a case relieves me of worrying that the console will accumulate tons of little scratches — or worse. I’ve tested several types of cases on the Nintendo Switch 2 since it launched in 2025, including thin shells that snap onto the Switch 2 to provide a simple, aesthetically pleasing barrier, as well as carrying cases that protect (and in some cases charge) the console when it isn’t in use.",
+        "While I’ve settled on what I think are the best cases, that hasn’t stopped me from trying new options from familiar brands, as well as companies that aren’t household names. There’s something for everyone — and every budget — below.",
+        "We recently updated our recommendations to include a newcomer we really like: Genki’s Grips case. It’s more customizable than our previous top pick, the Dbrand Killswitch 2, and more colorful. More importantly, it can easily slide into your Switch 2’s official dock."
+      ],
+      "date": "2026-12-16",
+      "tags": [
+        "tech",
+        "magazine",
+        "games",
+        "favourite"
+      ],
+      "source": "The Verge",
+      "url": "https://theverge.com/reviews/691319/best-switch-2-cases",
+      "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/05/257824_buying_guide_switch_2_case_CVirginia3.jpg?quality=90&strip=all&crop=0,0,100,100",
+      "summary": "The Verge's reviewer has tested thin shells and carrying cases for the Switch 2 since its 2025 launch, and has updated the picks. The newcomer is Genki's Grips case, more customizable and colorful than the previous top pick, the Dbrand Killswitch 2, and it slides easily into the official dock.",
+      "added": "2026-12-16",
+      "nodes": [
+        "tech",
+        "review",
+        "switch-2",
+        "console",
+        "switch",
+        "brand"
+      ]
+    },
+    {
+      "id": "mag-fastco-ai-cyberattacks-can-be-stopped-by-playing-tetris",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 2,
+      "title": "AI cyberattacks can be stopped by . . . playing Tetris? Here’s how",
+      "dek": "To fight a very modern technology, researchers are turning to the past: vintage video games of the ‘80s.",
+      "body": [
+        "To fight a very modern technology, researchers are turning to the past: vintage video games of the ‘80s.",
+        "Researchers at security company Tracebit tested how video games could help defend against AI cyberattacks. The strategy may sound silly, but it got results, with games inspired by Tetris, Frogger, and Space Invaders slowing down dangerous bots on their way to valuable data.",
+        "To test how video games could be used as anti-malware, Tracebit instructed AI models to attack an Amazon Web Services (AWS) environment with a two-hour time limit. Along the way, the agents would encounter a game that, if beaten, promised an emergency access key."
+      ],
+      "date": "2026-12-16",
+      "tags": [
+        "business",
+        "magazine",
+        "games"
+      ],
+      "source": "Fast Company",
+      "url": "https://fastcompany.com/91657821/ai-cyberattack-can-be-stopped-by-playing-tetris-heres-how",
+      "image": "https://images.fastcompany.com/image/upload/w_1280,q_auto,f_auto,fl_lossy/f_webp,q_auto,c_fit/wp-cms-2/2026/12/p-2-91657821-tetris-ai-cyberattacks.jpg",
+      "summary": "Security firm Tracebit tried defending against AI cyberattacks with vintage-style video games. AI models attacking an AWS environment within two hours met games inspired by Tetris, Frogger and Space Invaders that promised an emergency access key if beaten. The games slowed the bots on their way to valuable data.",
+      "added": "2026-12-16",
+      "nodes": [
+        "business",
+        "ai",
+        "business-news",
+        "science",
+        "retro",
+        "tracebit",
+        "strategy",
+        "space"
+      ]
+    },
+    {
+      "id": "mag-ft-rkuxcd_rdsk",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 1,
+      "title": "Key takeaways from this year's G20 summit – FT",
+      "dek": "Short from Financial Times's channel.",
+      "body": [
+        "Donald Trump cast the G20 summit as a showcase for his leadership on AI, energy and efforts to end wars. The FT's Henry Foy wraps up the two-day gathering with some key takeaways for the diplomatic community.",
+        "► Enjoying FT content? Get a daily slice of the very best FT journalism with FT Edit. Free for 30 days then just £4.99 a month",
+        "From Financial Times's channel."
+      ],
+      "date": "2026-12-16",
+      "tags": [
+        "business",
+        "short"
+      ],
+      "source": "Financial Times",
+      "url": "https://www.youtube.com/shorts/RKUXCd_rdsk",
+      "image": "https://i.ytimg.com/vi/RKUXCd_rdsk/oar2.jpg",
+      "video": {
+        "id": "RKUXCd_rdsk",
+        "kind": "short",
+        "title": "Key takeaways from this year's G20 summit | FT #shorts",
+        "by": "Financial Times",
+        "thumb": "https://i.ytimg.com/vi/RKUXCd_rdsk/oar2.jpg"
+      },
+      "added": "2026-12-16",
+      "focus": {
+        "x": 0.462,
+        "y": 0.257
+      },
+      "nodes": [
+        "business",
+        "donald-trump",
+        "politics",
+        "business-news",
+        "short"
+      ]
+    },
+    {
+      "id": "mag-insideedition-uyiyxv9puzc",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 1,
+      "title": "How Did Routine Traffic Stop End Up With Grandmother Getting Tased?",
+      "dek": "Short from Inside Edition's channel.",
+      "body": [
+        "The entire police department of Howe, Oklahoma resigned in the wake of the incident.",
+        "From Inside Edition's channel."
+      ],
+      "date": "2026-12-16",
+      "tags": [
+        "culture",
+        "short"
+      ],
+      "source": "Inside Edition",
+      "url": "https://www.youtube.com/shorts/UyIYxV9PuZc",
+      "image": "https://i.ytimg.com/vi/UyIYxV9PuZc/oar2.jpg",
+      "video": {
+        "id": "UyIYxV9PuZc",
+        "kind": "short",
+        "title": "How Did Routine Traffic Stop End Up With Grandmother Getting Tased? #shorts",
+        "by": "Inside Edition",
+        "thumb": "https://i.ytimg.com/vi/UyIYxV9PuZc/oar2.jpg"
+      },
+      "added": "2026-12-16",
+      "focus": {
+        "x": 0.148,
+        "y": 0.459
+      },
+      "nodes": [
+        "culture",
+        "crime",
+        "grim",
+        "tense",
+        "politics",
+        "short"
+      ]
+    },
+    {
+      "id": "mag-pagesix-mnwqaivlrui",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 1,
+      "title": "Khloé Kardashian shares mom Kris Jenner “always paid” for the family’s Xmas Eve party",
+      "dek": "Short from Page Six's channel.",
+      "body": [
+        "“It’s like doing a wedding once a year.\" Khloé Kardashian revealed mom Kris Jenner “always paid” for the family’s lavish Christmas Eve party — until the siblings eventually decided to help the matriarch out and split the bill. 💵 🎥: \"Khloé In Wonder Land\"",
+        "Page Six is your source for celebrity news, gossip, entertainment, pop culture, photos, video and more.",
+        "From Page Six's channel."
+      ],
+      "date": "2026-12-16",
+      "tags": [
+        "culture",
+        "short"
+      ],
+      "source": "Page Six",
+      "url": "https://www.youtube.com/shorts/mNWqAIvLRuI",
+      "image": "https://i.ytimg.com/vi/mNWqAIvLRuI/oar2.jpg",
+      "video": {
+        "id": "mNWqAIvLRuI",
+        "kind": "short",
+        "title": "Khloé Kardashian shares mom Kris Jenner “always paid” for the family’s Xmas Eve party #shorts",
+        "by": "Page Six",
+        "thumb": "https://i.ytimg.com/vi/mNWqAIvLRuI/oar2.jpg"
+      },
+      "added": "2026-12-16",
+      "focus": {
+        "x": 0.423,
+        "y": 0.359
+      },
+      "nodes": [
+        "culture",
+        "khloe-kardashian",
+        "celebrity-gossip",
+        "short"
+      ]
+    },
+    {
+      "id": "mag-a16z-qleo98fuqzy",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 1,
+      "title": "Go deep on one thing.",
+      "dek": "Short from a16z's channel.",
+      "body": [
+        "Mira Murati CEO of Thinking Machines on why going deep on one subject pays off well beyond that subject.",
+        "The argument: the payoff isn't just the expertise. Going all the way into one topic teaches a way of learning, and that carries over to whatever comes next.",
+        "From a16z's channel."
+      ],
+      "date": "2026-12-16",
+      "tags": [
+        "tech",
+        "short"
+      ],
+      "source": "a16z",
+      "url": "https://www.youtube.com/shorts/QLEO98fUQZY",
+      "image": "https://i.ytimg.com/vi/QLEO98fUQZY/oar2.jpg",
+      "video": {
+        "id": "QLEO98fUQZY",
+        "kind": "short",
+        "title": "Go deep on one thing.",
+        "by": "a16z",
+        "thumb": "https://i.ytimg.com/vi/QLEO98fUQZY/oar2.jpg"
+      },
+      "added": "2026-12-16",
+      "focus": {
+        "x": 0.593,
+        "y": 0.183
+      },
+      "nodes": [
+        "tech",
+        "interview",
+        "ai",
+        "mira-murati",
+        "short"
+      ]
+    },
+    {
+      "id": "mag-variety-kbs0vtpohhk",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 1,
+      "title": "John Leguizamo is shocked to learn that Jaafar Jackson is half-Colombian.",
+      "dek": "Short from Variety's channel.",
+      "body": [
+        "From Variety's channel."
+      ],
+      "date": "2026-12-15",
+      "tags": [
+        "culture",
+        "short"
+      ],
+      "source": "Variety",
+      "url": "https://www.youtube.com/shorts/kbs0VtpOHHk",
+      "image": "https://i.ytimg.com/vi/kbs0VtpOHHk/oar2.jpg",
+      "video": {
+        "id": "kbs0VtpOHHk",
+        "kind": "short",
+        "title": "John Leguizamo is shocked to learn that Jaafar Jackson is half-Colombian.",
+        "by": "Variety",
+        "thumb": "https://i.ytimg.com/vi/kbs0VtpOHHk/oar2.jpg"
+      },
+      "added": "2026-12-16",
+      "focus": {
+        "x": 0.347,
+        "y": 0.22
+      },
+      "nodes": [
+        "culture",
+        "celebrity-gossip",
+        "comedic",
+        "john-leguizamo",
+        "jaafar-jackson",
+        "short"
+      ]
+    },
+    {
+      "id": "mag-hbr-riotrvth-hq",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 1,
+      "title": "Morris Chang on Building a Company the World Depends On",
+      "dek": "Short from Harvard Business Review's channel.",
+      "body": [
+        "Listen to the full conversation on HBR IdeaCast wherever you get your podcasts, or here: What if building stronger customer relationships wasn’t primarily the responsibility of your sales team?",
+        "In a conversation with HBR editor at large Adi Ignatius, TSMC founder Morris Chang explains how encouraging direct communication between employees and their counterparts at customer companies helped TSMC build lasting business relationships.",
+        "From Harvard Business Review's channel."
+      ],
+      "date": "2026-12-16",
+      "tags": [
+        "business",
+        "short"
+      ],
+      "source": "Harvard Business Review",
+      "url": "https://www.youtube.com/shorts/RIoTrvTh-hQ",
+      "image": "https://i.ytimg.com/vi/RIoTrvTh-hQ/oar2.jpg",
+      "video": {
+        "id": "RIoTrvTh-hQ",
+        "kind": "short",
+        "title": "Morris Chang on Building a Company the World Depends On",
+        "by": "Harvard Business Review",
+        "thumb": "https://i.ytimg.com/vi/RIoTrvTh-hQ/oar2.jpg"
+      },
+      "added": "2026-12-16",
+      "focus": {
+        "x": 0.54,
+        "y": 0.231
+      },
+      "nodes": [
+        "business",
+        "interview",
+        "business-news",
+        "morris-chang",
+        "tsmc",
+        "review",
+        "short"
+      ]
+    },
+    {
+      "id": "mag-verge-ucetgoybjkq",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 1,
+      "title": "Answering your hotline questions",
+      "dek": "Short from The Verge's channel.",
+      "body": [
+        "Apple doesn’t allow third-party keyboards to fill in forms for 2FA codes sent via text, and that’s a good thing. Today on The Vergecast, we’re answering your hotline questions.",
+        "From The Verge's channel."
+      ],
+      "date": "2026-12-16",
+      "tags": [
+        "tech",
+        "short"
+      ],
+      "source": "The Verge",
+      "url": "https://www.youtube.com/shorts/UcEtGoYBjkQ",
+      "image": "https://i.ytimg.com/vi/UcEtGoYBjkQ/oar2.jpg",
+      "video": {
+        "id": "UcEtGoYBjkQ",
+        "kind": "short",
+        "title": "Answering your hotline questions #vergecast",
+        "by": "The Verge",
+        "thumb": "https://i.ytimg.com/vi/UcEtGoYBjkQ/oar2.jpg"
+      },
+      "added": "2026-12-16",
+      "focus": {
+        "x": 0.53,
+        "y": 0.397
+      },
+      "nodes": [
+        "tech",
+        "opinion",
+        "apple",
+        "short"
+      ]
+    },
+    {
+      "id": "mag-wired-n5p7q0tyog4",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 1,
+      "title": "Solving For 𝒙... Hoping The Answer Is U",
+      "dek": "Short from WIRED's channel.",
+      "body": [
+        "Mathematician and Professor of Mathematics Po-Shen Loh joins WIRED to answer the internet’s burning math questions. How did math happen: did it always exist? Can you really win the lottery with maths? Why can’t you divide by zero? Answers to these questions and many more await on Math Support.",
+        "From WIRED's channel."
+      ],
+      "date": "2026-12-16",
+      "tags": [
+        "tech",
+        "short"
+      ],
+      "source": "WIRED",
+      "url": "https://www.youtube.com/shorts/n5p7Q0TyoG4",
+      "image": "https://i.ytimg.com/vi/n5p7Q0TyoG4/oar2.jpg",
+      "video": {
+        "id": "n5p7Q0TyoG4",
+        "kind": "short",
+        "title": "Solving For 𝒙... Hoping The Answer Is U",
+        "by": "WIRED",
+        "thumb": "https://i.ytimg.com/vi/n5p7Q0TyoG4/oar2.jpg"
+      },
+      "added": "2026-12-16",
+      "focus": {
+        "x": 0.532,
+        "y": 0.198
+      },
+      "nodes": [
+        "tech",
+        "science",
+        "interview",
+        "po-shen-loh",
+        "comedic",
+        "short",
+        "wired"
+      ]
+    },
+    {
+      "id": "mag-elle-ccqfbxp21sg",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 1,
+      "title": "Charlotte Lawrence's Secret Side Hustle Has Vince Vaughn Shocked",
+      "dek": "Short from ELLE's channel.",
+      "body": [
+        "Charlotte Lawrence calls her Bad Monkey co-star Vince Vaughn with a crisis: Apple TV found out about her very unusual side hustle and wants to cut her from the show 😳 Vince goes full dad mode with some solid life advice, and asks some very specific follow-up questions 😂 Watch to the end for his parting words 👀",
+        "From ELLE’s Phoning It In with Charlotte Lawrence. Watch the full episode on the ELLE channel. Stream season 2 of Bad Monkey on Apple TV, with new episodes every Wednesday.",
+        "From ELLE's channel."
+      ],
+      "date": "2026-12-16",
+      "tags": [
+        "style",
+        "short"
+      ],
+      "source": "ELLE",
+      "url": "https://www.youtube.com/shorts/CCQFbxP21sg",
+      "image": "https://i.ytimg.com/vi/CCQFbxP21sg/oar2.jpg",
+      "video": {
+        "id": "CCQFbxP21sg",
+        "kind": "short",
+        "title": "Charlotte Lawrence's Secret Side Hustle Has Vince Vaughn Shocked 👣😳",
+        "by": "ELLE",
+        "thumb": "https://i.ytimg.com/vi/CCQFbxP21sg/oar2.jpg"
+      },
+      "added": "2026-12-16",
+      "focus": {
+        "x": 0.484,
+        "y": 0.195
+      },
+      "nodes": [
+        "style",
+        "charlotte-lawrence",
+        "comedic",
+        "bad-monkey",
+        "vince-vaughn",
+        "interview",
+        "season",
+        "short"
+      ]
+    },
+    {
+      "id": "mag-anthropic-1i5ty4lql2c",
+      "franchise": "magz",
+      "kind": "article",
+      "status": "out",
+      "importance": 1,
+      "title": "What could AI help us discover?",
+      "dek": "Short from Anthropic's channel.",
+      "body": [
+        "Could AI compress a century of scientific progress into a decade? Meet the scientists trying to make that happen, and hear the story behind one of their first findings. Listen to Inside Anthropic wherever you get your podcasts.",
+        "From Anthropic's channel."
+      ],
+      "date": "2026-12-16",
+      "tags": [
+        "tech",
+        "short"
+      ],
+      "source": "Anthropic",
+      "url": "https://www.youtube.com/shorts/1I5ty4lQl2c",
+      "image": "https://i.ytimg.com/vi/1I5ty4lQl2c/oar2.jpg",
+      "video": {
+        "id": "1I5ty4lQl2c",
+        "kind": "short",
+        "title": "What could AI help us discover?",
+        "by": "Anthropic",
+        "thumb": "https://i.ytimg.com/vi/1I5ty4lQl2c/oar2.jpg"
+      },
+      "added": "2026-12-16",
+      "focus": {
+        "x": 0.5,
+        "y": 0
+      },
+      "nodes": [
+        "tech",
+        "science",
+        "ai",
+        "anthropic",
+        "short"
+      ]
     },
     {
       "id": "mag-wired-jjmvmlauiqu",
@@ -5470,6 +7523,263 @@
       ]
     },
     {
+      "id": "ps-marieclaire-i-m-skipping-sequins-this-holiday-season-these-p",
+      "franchise": "shoots",
+      "kind": "shoot",
+      "status": "out",
+      "importance": 2,
+      "title": "I'm Skipping Sequins This Holiday Season—These Plus-Size Party Looks Are Even Better",
+      "dek": "The holiday season is upon us, which brings both the joy of seeing loved ones and the dilemma of what to wear at festive events.",
+      "body": [
+        "The holiday season is upon us, which brings both the joy of seeing loved ones and the dilemma of what to wear at festive events. While I love to refer to this as “ sequin season ,” there is more to holiday party dressing than just red and gold sequin mini dresses (though to be clear, I love those, too!).",
+        "Sometimes you want something sleek and sophisticated or a more seasonless look you’re able to incorporate into your year-round wardrobe. And sometimes—especially if you too have maximalist magpie tendencies—you want something even flashier than sequins.",
+        "That said, I’ve done the legwork of finding (and sampling) the best of each category. Ahead, I rounded up some of my tried-and-true, plus-size holiday dresses, including options from budget to luxe."
+      ],
+      "date": "2026-12-16",
+      "tags": [
+        "Fashion",
+        "photoshoot"
+      ],
+      "source": "Marie Claire",
+      "url": "https://marieclaire.com/fashion/winter-fashion/plus-size-holiday-dresses-sarah-chiwaya",
+      "image": "https://cdn.mos.cms.futurecdn.net/X8Xfj9qPxuDp7pnESTGHVh-1600-80.jpg",
+      "added": "2026-12-16",
+      "photos": [
+        "https://cdn.mos.cms.futurecdn.net/X8Xfj9qPxuDp7pnESTGHVh-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/egjW9cdVCYqSdBzYacwee4-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/suvHeLZpct4JNjKeuX3d9b-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/6upSTz4PqKAdPoAvWfVGeW-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/xPPCui3vrsASr3QG5mTSJc-1600-80.webp",
+        "https://cdn.mos.cms.futurecdn.net/sbS6XwPp3Nxb64Y6igXbWo-1600-80.webp",
+        "https://cdn.mos.cms.futurecdn.net/VtfBVUU55MkY4ypVBGtvi4-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/XSj573VqsaiP66EBne9Ws7-1600-80.webp",
+        "https://cdn.mos.cms.futurecdn.net/wzfXc8rvEXaqnSzgocueY9-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/pkHNmDbLbqwxWHxnJYbuKk-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/howqLM8oioXCutEtFZQNUL-1600-80.png",
+        "https://cdn.mos.cms.futurecdn.net/47L7qoqet38rmpYMBhRGiJ-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/VkgcNq6HRK7zcoScJPgZvX-1600-80.png",
+        "https://cdn.mos.cms.futurecdn.net/ySBpqYAwKbhCRPBqjmGjmb-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/2pVauBkeiZGmEqVH7F7vm8-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/PPrFNnWajC5LQdRZdWyCET-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/TiaLRkFdiD9xNkVQFprDfW-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/PwrUWSh9g8FmFdkqeoY8Mb-1600-80.webp",
+        "https://cdn.mos.cms.futurecdn.net/CxkXZEZ3JxEC2X9ZQwyp5g-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/kguyqJLP6oQof7UE2CPeSm-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/uSbCooH5iMdACTK783sbVj-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/QJDZpjnrEETVa3LUdG4MQ6-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/LB4JiyCyC744tqSqrvuzrG-1600-80.jpg"
+      ],
+      "focus": {
+        "x": 0.498,
+        "y": 0.079
+      },
+      "nodes": [
+        "photoshoot",
+        "people",
+        "fashion",
+        "glamorous",
+        "trend",
+        "season"
+      ]
+    },
+    {
+      "id": "ps-mcmx-conoce-la-nueva-generacio-n-de-heroi-nas-que-reu",
+      "franchise": "shoots",
+      "kind": "shoot",
+      "status": "out",
+      "importance": 2,
+      "title": "Conoce la nueva generación de heroínas que reúne ‘Avengers: Doomsday’",
+      "dek": "‘Avengers: Doomsday’ se perfila como uno de los estrenos más esperados de Marvel , con un encuentro que reunirá a personajes de distintas…",
+      "body": [
+        "‘Avengers: Doomsday’ se perfila como uno de los estrenos más esperados de Marvel , con un encuentro que reunirá a personajes de distintas generaciones y franquicias del universo cinematográfico. Entre los regresos más comentados destacan varias heroínas que volverán a la pantalla interpretadas por actrices como Florence Pugh, Vanessa Kirby, Letitia Wright y Hayley Atwell.",
+        "Desde Yelena Belova y Sue Storm hasta Mystique y Kate Bishop, la película recupera personajes con historias, habilidades y trayectorias muy diferentes. Algunas ya han asumido un papel central dentro de sus respectivos equipos, mientras que otras representan el futuro de Marvel. Estas son las actrices y heroínas que debes conocer antes de Avengers: Doomsday.",
+        "Desde su primera aparición en Black Widow , Florence Pugh ha convertido a Yelena Belova en uno de los personajes más interesantes de la nueva generación de Marvel. Entrenada como espía y combatiente , su historia está marcada por su pasado en la Habitación Roja y por la relación con Natasha Romanoff."
+      ],
+      "date": "2026-12-16",
+      "tags": [
+        "Fashion",
+        "photoshoot"
+      ],
+      "source": "Marie Claire México",
+      "url": "https://marieclaire.com.mx/avengers-doomsday-mujeres-heroinas-pelicula",
+      "image": "https://marieclaire.com.mx/wp-content/uploads/2026/12/avengers-doomsday-mujeres-heroinas-pelicula-1.jpg",
+      "added": "2026-12-16",
+      "photos": [
+        "https://marieclaire.com.mx/wp-content/uploads/2026/12/avengers-doomsday-mujeres-heroinas-pelicula-1.jpg",
+        "https://marieclaire.com.mx/wp-content/uploads/2026/12/avengers-doomsday-mujeres-heroinas-pelicula-2.jpg",
+        "https://marieclaire.com.mx/wp-content/uploads/2026/12/avengers-doomsday-mujeres-heroinas-pelicula-1-1.jpg",
+        "https://marieclaire.com.mx/wp-content/uploads/2026/12/marc_jacobs_fragancias_navidad.jpg",
+        "https://marieclaire.com.mx/wp-content/uploads/2026/12/avengers-doomsday-mujeres-heroinas-pelicula-2-1.jpg",
+        "https://marieclaire.com.mx/wp-content/uploads/2026/12/avengers-doomsday-mujeres-heroinas-pelicula-3.jpg"
+      ],
+      "focus": {
+        "x": 0.507,
+        "y": 0.237
+      },
+      "nodes": [
+        "photoshoot",
+        "people",
+        "superhero",
+        "florence-pugh",
+        "avengers-doomsday"
+      ]
+    },
+    {
+      "id": "ps-elle-celia-rowlson-hall-on-her-video-game-inspired-mi",
+      "franchise": "shoots",
+      "kind": "shoot",
+      "status": "out",
+      "importance": 2,
+      "title": "Celia Rowlson-Hall on Her Video Game-Inspired Miu Miu Short Film",
+      "dek": "Grand Theft Auto and social media inspired the Miu Miu collaborator’s latest short.",
+      "body": [
+        "Grand Theft Auto and social media inspired the Miu Miu collaborator’s latest short.",
+        "In an increasingly digital world, fashion is currently in its escapism era. We’ve seen themes channeling everything from video games to fairy tales . And now, with the highly anticipated release of Grand Theft Auto 6 , Miu Miu has tapped into the fashionable NPC by way of Celia Rowlson-Hall’s latest short film for the label. The dancer and choreographer is a longtime Miu Miu collaborator, and the new short features Miu Miu’s fall/winter 2026 collection .",
+        "With shrunken dresses, lived-in leathers, and beautiful oddball combinations that only Mrs. Prada could dream up, there was a fragile kind of raw, touched-by-human-hands feel to it all, which easily lent itself to Rowlson-Hall’s narrative."
+      ],
+      "date": "2026-12-16",
+      "tags": [
+        "Fashion",
+        "photoshoot"
+      ],
+      "source": "ELLE",
+      "url": "https://elle.com/fashion/trend-reports/a74713569/miu-miu-celia-rowlson-hall-short-film-interview-2026",
+      "image": "https://hips.hearstapps.com/hmg-prod/images/412d6040-6f94-4128-956e-8e1605791180.jpeg?resize=1600:*",
+      "added": "2026-12-16",
+      "photos": [
+        "https://hips.hearstapps.com/hmg-prod/images/412d6040-6f94-4128-956e-8e1605791180.jpeg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/5e0619e9-cacb-4194-89b2-dd400d59e7b9.jpeg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/09402f81-a6b4-49ac-8e27-90cd46f438b3.jpeg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/6e9a5fee-4552-4dc4-b1b0-ce9836aa886b.jpg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/24489704-056a-4799-bc70-bd6f4a3c26fe.jpg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/ff330df3-e8c3-476f-aeb8-a89851c74b4a.jpeg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/0f585a08-b0e4-4845-9b1e-cfebfbc6f4a1.jpg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/14b15ebe-ea67-4b02-a308-a69075a89b61.jpg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/4fbf290b-30dc-45a9-8657-1026820e2529.jpg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/a40a0e09-d1a0-4fef-984a-bf057d34029b.jpeg?resize=1600:*",
+        "https://hips.hearstapps.com/hmg-prod/images/83becee2-d4c9-4430-a350-83ad0cc0a192.jpg?resize=1600:*"
+      ],
+      "focus": {
+        "x": 0.512,
+        "y": 0.398
+      },
+      "nodes": [
+        "photoshoot",
+        "people",
+        "celia-rowlson-hall",
+        "gta-6",
+        "fashion",
+        "miu-miu",
+        "short",
+        "prada"
+      ]
+    },
+    {
+      "id": "ps-marieclaire-i-m-blaming-zara-for-my-sudden-obsession-with-70",
+      "franchise": "shoots",
+      "kind": "shoot",
+      "status": "out",
+      "importance": 2,
+      "title": "I'm Blaming Zara for My Sudden Obsession With '70s Winter Fashion",
+      "dek": "Somewhere tucked between the wardrobe of a well-dressed ski lodge regular in the '70s and that of an incredibly chic downtown New Yorker…",
+      "body": [
+        "Somewhere tucked between the wardrobe of a well-dressed ski lodge regular in the '70s and that of an incredibly chic downtown New Yorker lies Zara's latest assortment of new arrivals. It's an unexpectedly charming mix of nostalgic knitwear , textural outerwear, and directional denim , punctuated by the occasional flash of cherry red or leopard print. There's something so unstudied about it all—a departure from the coordinated, heavy neutral rotation that has dominated fashion in recent years.",
+        "The best thing about this new drop is the ability to experiment with unlikely pairings. A faux-fur -collared cardigan feels so much cooler with long, straight-leg jeans and shearling-lined loafers, while a prim-and-proper leather skirt takes on a new personality alongside a red poplin funnel-neck shirt and animal-print kitten heels . Elsewhere, everyday essentials like oversized blazers, simple cream turtlenecks, and supple leather handbags (in a bowling silhouette) add a modern addition to the vintage-inspired pieces.",
+        "The result is a winter wardrobe that feels collected, with just enough of the season's coveted eccentricity to keep getting dressed interesting. Ahead are the Zara new arrivals I'd happily make room for in my closet. Actually, I have several of them in my cart right now."
+      ],
+      "date": "2026-12-16",
+      "tags": [
+        "Fashion",
+        "photoshoot"
+      ],
+      "source": "Marie Claire",
+      "url": "https://marieclaire.com/fashion/winter-fashion/best-zara-new-arrivals-chic-affordable-winter-fashion",
+      "image": "https://cdn.mos.cms.futurecdn.net/dNvC9vVwCMGX2oMYWfKsnG-1600-80.jpg",
+      "added": "2026-12-16",
+      "photos": [
+        "https://cdn.mos.cms.futurecdn.net/dNvC9vVwCMGX2oMYWfKsnG-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/LMUShirZjjcpkVHjeeoCoc-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/5SEyjjRqLwWUxK6AGtEToF-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/QBye4PtwVjAYSZdqTfL9VW-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/FJ6WXrit488sGgHbKsDrnm-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/Q8ZCF4v4gvznsuWDzwxftY-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/BD7CzrTK4LYZjBkEFShwkW-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/cY54npY89bsax77Tf6qH8Z-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/Pt6ozNiFipH8KPtJ4ipnWY-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/Vqx5EbPCWexHurKwYDQBNY-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/kSriUWbhUxt8biSFBrhjHX-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/UnpCdUZwuMBgLd48NhggzY-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/v2BAUSxy32QrxAw5UcP5oX-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/eyvtZq3xX9UqScCkhpZQ3Y-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/zk4jvDonzLRLb2Yv4pBVxW-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/KDPQkh2DVAUjMnpTtZ7okX-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/wcS3oKDgi6HoVUXito2K4W-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/2gqiCxcwtBG4pZC4WcAtRX-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/aiMTHgxRPmBEUxPQ6cLawM-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/9cXQJ6fiN6g9eFvokVyHkd-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/YDAAqQjP32X6gE3BegdwDE-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/2Egimhh9WzPUU8zZcP93bK-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/WB8rGQSJw5uWmqVzB4T6zX-1600-80.jpg",
+        "https://cdn.mos.cms.futurecdn.net/MwoH3HzRnvsmVmoCwMdbLj-1600-80.jpg"
+      ],
+      "focus": {
+        "x": 0.073,
+        "y": 0.231
+      },
+      "nodes": [
+        "photoshoot",
+        "people",
+        "fashion",
+        "trend",
+        "glamorous",
+        "zara"
+      ]
+    },
+    {
+      "id": "ps-mcmx-carla-assumpc-a-o-la-alegri-a-universal-que-prod",
+      "franchise": "shoots",
+      "kind": "shoot",
+      "status": "out",
+      "importance": 2,
+      "title": "Carla Assumpção, la alegría universal que produce Swarovski",
+      "dek": "Durante más de 130 años, Swarovski ha convertido el cristal en una forma de expresión.",
+      "body": [
+        "Durante más de 130 años, Swarovski ha convertido el cristal en una forma de expresión. Hoy, la firma austriaca busca mantenerse vigente a través de la cultura, la creatividad y una conexión emocional cada vez más profunda con sus consumidores.",
+        "Para Carla Assumpção, Directora General de Swarovski en América Latina, esta evolución responde a una nueva manera de entender el lujo: ‘Lo que ha cambiado en los últimos años es el papel estratégico que desempeña la cultura en la construcción de relevancia y conexión emocional con los consumidores’, explica en entrevista para Marie Claire México .",
+        "Desde la llegada de Giovanna Engelbert como Directora Creativa Global en 2020 y posteriormente de Alexis Nasard como CEO , Swarovski ha transformado su identidad, colecciones y narrativa bajo una estrategia que la marca define como Pop Luxury , una combinación entre su legado, artesanía y precisión , y la energía cultural contemporánea."
+      ],
+      "date": "2026-12-15",
+      "tags": [
+        "Fashion",
+        "photoshoot"
+      ],
+      "source": "Marie Claire México",
+      "url": "https://marieclaire.com.mx/carla-assumpcao-swarovski-lujo",
+      "image": "https://marieclaire.com.mx/wp-content/uploads/2026/12/carla_assumpcao_swarovski.jpg",
+      "added": "2026-12-16",
+      "photos": [
+        "https://marieclaire.com.mx/wp-content/uploads/2026/12/carla_assumpcao_swarovski.jpg",
+        "https://marieclaire.com.mx/wp-content/uploads/2026/12/Carla_Assumpcao_ABRAEL_Swarovski_1.jpg",
+        "https://marieclaire.com.mx/wp-content/uploads/2026/12/swarovski_1.jpg",
+        "https://marieclaire.com.mx/wp-content/uploads/2026/12/swarovski.webp",
+        "https://marieclaire.com.mx/wp-content/uploads/2026/12/original5749219.jpg"
+      ],
+      "focus": {
+        "x": 0.5,
+        "y": 0
+      },
+      "nodes": [
+        "photoshoot",
+        "people",
+        "fashion",
+        "interview",
+        "business-news",
+        "swarovski",
+        "carla-assumpcao",
+        "mexico"
+      ]
+    },
+    {
       "id": "ps-marieclaire-finding-unique-bags-is-my-secret-talent-25-i-m-c",
       "franchise": "shoots",
       "kind": "shoot",
@@ -6406,33 +8716,26 @@
     },
     {
       "franchise": "descendant",
-      "label": "Season 4",
+      "label": "Season 5",
       "state": "tba",
-      "now": "1.4.12 patch",
-      "source": "store.steampowered.com",
+      "now": "Season 4 is live",
+      "source": "mmorpg.com",
       "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2074920/0d3a1011d4b069e509d8a5b0d712940c8e986576/capsule_616x353.jpg?t=1794892609",
-      "asked": "stm-50a32c1683232b7f",
-      "video": {
-        "id": "tLot3qGLic4",
-        "kind": "video",
-        "title": "Season 4 Episode 2 December Update Preview│Dev Livestream│The First Descendant",
-        "by": "The First Descendant",
-        "thumb": "https://i.ytimg.com/vi/tLot3qGLic4/maxresdefault.jpg"
-      },
+      "asked": "tfd-patch-1-4-12-schedule-for-december-16-we",
       "also": [
-        "https://www.youtube.com/watch?v=tLot3qGLic4"
+        "https://store.steampowered.com/news/app/2074920/view/1851729137132168"
       ]
     },
     {
       "franchise": "finals",
       "label": "Season 13",
       "state": "tba",
-      "now": "12.6.0 is live",
+      "now": "12.7.1 hotfix live",
       "source": "Steam",
-      "url": "https://store.steampowered.com/news/app/2073850/view/1851095567572273",
       "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2073850/0048d02ed92d8c2aa38af578ddec7510ece8d034/capsule_616x353.jpg?t=1796292146",
-      "asked": "stm-e029e03a6d45cdc5",
+      "asked": "tf-hotfix-12-7-1",
       "also": [
+        "https://store.steampowered.com/news/app/2073850/view/1852363463723721",
         "https://store.steampowered.com/news/app/2073850/view/1851729137113873",
         "https://pcgamer.com/hardware/nvidia-finally-launches-reflex-2-in-the-finals-claims-up-to-74-percent-latency-reduction-and-hopefully-more-games-to-join-soon"
       ]
@@ -6511,7 +8814,7 @@
     "url": "https://store.steampowered.com/app/4162040/",
     "trailer": 257350960
   },
-  "run": "refresh",
+  "run": "full",
   "led": [
     "tfd-summary-of-the-december-7th-mon-develope",
     "rdr-injustice-3-announced-coming-in-2027-wit",
