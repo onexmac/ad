@@ -489,7 +489,10 @@ function show(v){
 // flat one that represents it and go into it. When coming back or opening the puzzle the pieces fly into the board"):
 // going home, the board shrinks and flies into its tile in the box, handing over to the flat tile as it lands; coming
 // back or opening a puzzle, it grows out of its tile into its place, empty, and the pieces fly in as it settles.
-const FLY=+new URLSearchParams(location.search).get('fly')||560,EASE='cubic-bezier(.3,.7,.15,1)';
+// Smoother (Marcos, 17 Dec: "Transition ought to be smoother. Between screens"): the heavy part (building the puzzle,
+// shelving the pieces) is done first and the flight waits two frames for it to paint, so its first frames are never the
+// ones that drop; a longer, softer ease, the same both ways; and the two boards cross for longer, one fading into the other.
+const FLY=+new URLSearchParams(location.search).get('fly')||640,EASE='cubic-bezier(.22,.75,.2,1)',X=Math.round(FLY*.45);
 function fly(toHome,i){
  const home=$('home'),play=$('play'),shell=document.querySelector('.board-shell'),top=document.querySelector('.top');
  if(reduce.matches||busy&&!toHome){if(toHome){shelf();show('home')}else{if(i!==index)open(i);show('play')}return}
@@ -500,24 +503,26 @@ function fly(toHome,i){
  if(toHome){const r=tile.getBoundingClientRect(),h=home.getBoundingClientRect(),foot=h.bottom-120;
   if(r.bottom>foot)home.scrollTop+=r.bottom-foot;else if(r.top<h.top+60)home.scrollTop-=h.top+60-r.top}
  else{holdGather=true;if(i!==index)open(i);holdGather=false}
+ busy=true;tile.classList.add('hold');
+ shell.style.transition='none';mini.style.transition='none';
  const A=shell.getBoundingClientRect(),B=mini.getBoundingClientRect(),sc=Math.min(B.width/A.width,B.height/A.height);
  const at=`${B.left+B.width/2-A.left-A.width/2}px ${B.top+B.height/2-A.top-A.height/2}px`;
- rs.classList.add('flying',toHome?'to-home':'to-play');busy=true;
- tile.classList.add('hold');
- shell.style.transition='none';
  if(toHome){shell.style.translate='0 0';shell.style.scale='1';shell.style.opacity='1';mini.style.opacity='0'}
  else{shell.style.translate=at;shell.style.scale=sc;shell.style.opacity='0';mini.style.opacity='1'}
- shell.offsetWidth;
- shell.style.transition=`translate ${FLY}ms ${EASE},scale ${FLY}ms ${EASE},opacity ${toHome?'200ms '+(FLY-230)+'ms':'150ms'}`;
- mini.style.transition=`opacity ${toHome?'220ms '+(FLY-250)+'ms':'140ms'}`;
- top.style.transition='';top.style.translate=toHome?`0 ${-home.scrollTop}px`:'';
- if(toHome){shell.style.translate=at;shell.style.scale=sc;shell.style.opacity='0';mini.style.opacity='1'}
- else{shell.style.translate='0 0';shell.style.scale='1';shell.style.opacity='1';mini.style.opacity='0';gather(FLY*.55)}
- setTimeout(()=>{
-  (toHome?play:home).hidden=true;rs.classList.remove('flying','to-home','to-play');tile.classList.remove('hold');
-  for(const e of [shell,mini]){e.style.transition='';e.style.translate='';e.style.scale='';e.style.opacity=''}
-  view=toHome?'home':'play';if(toHome)busy=false;tally();
- },FLY+40);
+ rs.classList.add('flying');
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  rs.classList.add(toHome?'to-home':'to-play');
+  shell.style.transition=`translate ${FLY}ms ${EASE},scale ${FLY}ms ${EASE},opacity ${X}ms ease ${toHome?FLY-X:0}ms`;
+  mini.style.transition=`opacity ${X}ms ease ${toHome?FLY-X-60:0}ms`;
+  top.style.transition='';top.style.translate=toHome?`0 ${-home.scrollTop}px`:'';
+  if(toHome){shell.style.translate=at;shell.style.scale=sc;shell.style.opacity='0';mini.style.opacity='1'}
+  else{shell.style.translate='0 0';shell.style.scale='1';shell.style.opacity='1';mini.style.opacity='0';gather(FLY*.5)}
+  setTimeout(()=>{
+   (toHome?play:home).hidden=true;rs.classList.remove('flying','to-home','to-play');tile.classList.remove('hold');
+   for(const e of [shell,mini]){e.style.transition='';e.style.translate='';e.style.scale='';e.style.opacity=''}
+   view=toHome?'home':'play';if(toHome)busy=false;tally();
+  },FLY+40);
+ }));
 }
 $('box').addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t||rs.classList.contains('flying'))return;fly(false,+t.dataset.l)});
 $('homeKey').onclick=()=>{if(rs.classList.contains('flying'))return;if(view==='home')fly(false,index);else fly(true,index)};
