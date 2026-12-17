@@ -418,6 +418,7 @@
 .rush-title { display: flex; flex-direction: column; align-items: center; gap: 24px; position: relative; top: -13%; }   /* above the middle, so the iCube shows beside RUSH, under it (Marcos, 6 Dec: "raise it a little bit so the icm is visible from there") */
 .rush-title > .rush-block { margin-bottom: 16px; }
 .rush-title .rush-lines { gap: 10px; }
+.rush-mode-easy .rush-lines > .rush-kana { margin-bottom: 18px; }   /* (room over Cubo for his hop) */
 .rush-title .rush-lines > .rush-kana { margin-bottom: 0; }
 .rush-hops { display: flex; }
 .rush-hop { animation: rush-hop 1.4s steps(1, end) infinite; }
