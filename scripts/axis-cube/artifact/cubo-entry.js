@@ -17,7 +17,7 @@ stage.append(big.el, name, tag);
 
 const sizes = document.createElement("div"); sizes.className = "e7-sizes";
 const small = [];
-for (const [u, label] of [[2, "TITLE"], [1.5, "PAUSE"]]) {
+for (const [u, label] of [[2, "TITLE AND RESULTS"]]) {
   const c = makeCubo(document, { u }); small.push(c);
   const box = document.createElement("div"); box.className = "e7-size";
   const l = document.createElement("div"); l.className = "e7-small"; l.textContent = label;
