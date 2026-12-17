@@ -85,7 +85,7 @@ frame.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', (
 const spin = frame.querySelector('[data-spin]');
 spin.addEventListener('click', () => {orbit.autoRotate = !orbit.autoRotate; spin.setAttribute('aria-pressed', orbit.autoRotate)});
 canvas.addEventListener('pointerdown', () => {orbit.autoRotate = false; spin.setAttribute('aria-pressed', false)});
-show('carved');
+show(extra.woven ? 'woven' : 'carved');   // the lab opens on what it was built to show
 
 function size() {const w = stage.clientWidth, h = stage.clientHeight; r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix()}
 new ResizeObserver(size).observe(stage); size();
