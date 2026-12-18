@@ -86,6 +86,9 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
   const place = useCallback((id: string, mv: { x: MotionValue<number>; y: MotionValue<number> } | null) => { if (mv) places.current.set(id, mv); else places.current.delete(id); }, []);
   const [slider, setSlider] = useState<{ line: string; tok: string; v0: number } | null>(null); // Tydlig's slider on one number
   const widths = useRef(new Map<string, number>()); // each line's last measured width: lines off screen aren't mounted
+  // inverted: how far the canvas card's foot has come down over the keypad (the grip's pull)
+  const lift = useMotionValue(0);
+  const cardFoot = useTransform(lift, (v) => -v);
   const [delays, setDelays] = useState<Map<string, number>>(new Map());
   const [toast, setToast] = useState<string | null>(null);
   const [folded, setFolded] = useState(false); // the keypad pulled down out of the way
@@ -1095,7 +1098,7 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
   return (
     <Vvt radius={28} gutter={6} className={`cal-frame${inverted ? " inv" : ""}`}>
       <div className="cal">
-        <div className="cal-card">
+        <motion.div className="cal-card" style={inverted ? { marginBottom: cardFoot } : undefined}>
         <header className="cal-top">
           {open && snapOpen ? (
             <div className="cal-snaphead">
@@ -1208,7 +1211,7 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
             )}
           </div>
         </div>
-        </div>
+        </motion.div>
 
         {snapping && (
           <div className="cal-banner">
@@ -1232,7 +1235,7 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
         )}
 
         <Profiler id="bar" onRender={tm.onRender}>
-        <Bar sheet={sheet} page={!sheet && !folded ? page : undefined} close={() => setSheet(null)} fold={() => setFolded(true)} onHeight={(h) => (barH.current = h)}>
+        <Bar lift={inverted ? lift : undefined} sheet={sheet} page={!sheet && !folded ? page : undefined} close={() => setSheet(null)} fold={() => setFolded(true)} onHeight={(h) => (barH.current = h)}>
           {sheet?.kind === "search" ? (
             <Search sheet={sheet} setText={(text) => setSheet({ ...sheet, text })} insert={insertCaptures} />
           ) : sheet?.kind === "log" ? (
@@ -1345,7 +1348,7 @@ const LineView = memo(function LineView({ line, caps, value, res, curs, active, 
 
 // ----- the bar: the keypad, and the sheets it turns into (one element: it takes the sheet's shape on a spring) -----
 
-function Bar({ children, sheet, page, close, fold, onHeight }: { children: ReactNode; sheet: Sheet; page?: number; close: () => void; fold: () => void; onHeight: (h: number) => void }) {
+function Bar({ children, sheet, page, close, fold, onHeight, lift }: { children: ReactNode; sheet: Sheet; page?: number; close: () => void; fold: () => void; onHeight: (h: number) => void; lift?: MotionValue<number> }) {
   const outer = useRef<HTMLDivElement>(null);
   const inner = useRef<HTMLDivElement>(null);
   // its height follows what it holds, written straight to the element (no render per resize), on a spring
@@ -1371,7 +1374,10 @@ function Bar({ children, sheet, page, close, fold, onHeight }: { children: React
   // Pull down to close a sheet, or to fold the keypad. One value, 0 at rest; the finger writes it, against tension
   // past the first pixels (Losa Flotante: travel = MAX·(1 − e^(−finger/MAX))); let go, it closes on distance or on
   // a flick, and springs home carrying the finger's speed. No CSS transition on it, no render per frame.
+  // Inverted (`lift`), the keypad stays put and the canvas card above comes down over it: the finger writes the
+  // card's foot, nearly one to one down to the bar's height; folding, the foot rides the bar's shrinking top home.
   const y = useMotionValue(0);
+  const tgt = () => (lift && !sheet ? lift : y);
   const pull = useRef<{ y0: number; s: [number, number][] } | null>(null);
   const MAX = 150;
   const cornerL = useVvvCorner(8, 8, 20);
@@ -1384,10 +1390,12 @@ function Bar({ children, sheet, page, close, fold, onHeight }: { children: React
     if (!p) return;
     const s = p.s, a = s[0], z = s[s.length - 1];
     const v = s.length > 1 && z[0] > a[0] ? (z[1] - a[1]) / (z[0] - a[0]) : 0; // px/ms over the last moves
-    const go = !cancel && (y.get() > 56 || (v > 0.45 && y.get() > 10));
+    const m = tgt();
+    const go = !cancel && (m.get() > 56 || (v > 0.45 && m.get() > 10));
     tm.end("bar-pull", go ? "close" : "back");
     if (go) { haptic.select(); if (sheet) close(); else fold(); }
-    animate(y, 0, { ...springs.snappy, velocity: go ? 0 : -Math.abs(v) * 300 });
+    if (go && m === lift) animate(m, 0, springs.expanding); // with the bar's height spring, so the foot lands on the folded bar
+    else animate(m, 0, { ...springs.snappy, velocity: go ? 0 : -Math.abs(v) * 300 });
   };
   return (
     <motion.div
@@ -1397,15 +1405,16 @@ function Bar({ children, sheet, page, close, fold, onHeight }: { children: React
       onPointerDown={(e) => {
         if (!(e.target as HTMLElement).closest(".cal-grip")) return;
         e.currentTarget.setPointerCapture(e.pointerId);
-        y.stop();
-        pull.current = { y0: e.clientY - y.get(), s: [[e.timeStamp, e.clientY]] };
+        tgt().stop();
+        pull.current = { y0: e.clientY - tgt().get(), s: [[e.timeStamp, e.clientY]] };
         tm.begin("bar-pull");
       }}
       onPointerMove={(e) => {
         const p = pull.current;
         if (!p) return;
         const raw = e.clientY - p.y0;
-        y.set(raw > 0 ? MAX * (1 - Math.exp(-raw / MAX)) : -6 * (1 - Math.exp(raw / 30)));
+        const m = tgt(), max = m === lift ? Math.max(MAX, (outer.current?.offsetHeight ?? 300) * 1.6) : MAX;
+        m.set(raw > 0 ? max * (1 - Math.exp(-raw / max)) : m === lift ? 0 : -6 * (1 - Math.exp(raw / 30)));
         p.s.push([e.timeStamp, e.clientY]);
         if (p.s.length > 5) p.s.shift();
       }}
