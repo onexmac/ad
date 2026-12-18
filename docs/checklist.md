@@ -57,11 +57,13 @@ A line that doesn't apply says so. The detail behind every line is in
 16. (script) Icons are hairlines with square caps and mitred joins.
 17. (script) No colours in code: tokens in the app's stylesheet.
 18. (eye) No characters iOS turns into emoji (↘ ← →): drawn as SVG.
-19. (eye) Wherever a scroll is cut, a line marks the cut.
-20. (eye) The vvv fit as chosen; a keyboard never moves the frame.
+19. (eye) LCL: every odd shape, and every shape inside another, centred by
+    volume (ink and the space around it), not by its box (`lib/lcl.ts`).
+20. (eye) Wherever a scroll is cut, a line marks the cut.
+21. (eye) The vvv fit as chosen; a keyboard never moves the frame.
 
 ## Release
-21. (script) A live app (in `lib/apps.json`) keeps `CHANGELOG.md` and shows its
+22. (script) A live app (in `lib/apps.json`) keeps `CHANGELOG.md` and shows its
     version.
-22. (eye) Tested in Chromium only? Say what still needs a real phone.
-23. (eye) Motion changed? Checked frame by frame in a recording.
+23. (eye) Tested in Chromium only? Say what still needs a real phone.
+24. (eye) Motion changed? Checked frame by frame in a recording.

@@ -143,6 +143,23 @@ matched; when they differ, Updatr is the newer and better-tested one.
      `lib/noticss/wordmark.ts`). The N's body sits on the card's optical
      middle; the curl is left out and runs two thirds of its width off the
      card, white on the black.
+   - **LCL: the volume centres** (Eva lingo: Liquid Center Link; Marcos, 18
+     Dec: "The proper way a human brain centers things is by volume both in
+     the centered elements as in the white space they create … they know it
+     doesn't look right but they cannot understand why if it is software
+     centered"). core weighs the ink; LCL is the whole rule. The eye balances
+     two volumes: the ink, and the space it leaves on each side. Software
+     centres the box and counts a shape's empty corners as filled; equal
+     distances can still hold unequal space, and that is the "something's
+     off" nobody can name.
+   - A shape inside a container (a cross in a key cap, a triangle in a circle,
+     an icon in a squircle) sits on the container's area centre, not its box's
+     middle: `lcl(points)` in `lib/lcl.ts`. Then look at it.
+   - Worked case: Cal35's delete key. The cap's flat body runs 8–21 and its
+     point reaches 3, so its box middle is 12 and its body's 14.5; the cross
+     first sat at 14.5 and read right ("Move the x a little to the left, it
+     doesn't feel centered there"). The cap's area centre is 13.2, and that is
+     where the cross went.
 9. **harmonics: a corner inside a corner is drawn from it** (Eva lingo: the
    sync between pilot and Eva; when Marcos says harmonics, this is it). The
    first thing to check on any UI. Marcos, 29 Nov: "It's gotta be strong and
@@ -428,8 +445,9 @@ matched; when they differ, Updatr is the newer and better-tested one.
   Draw them as SVG.
 - **Don't add ©/® or other decoration to wordmarks** unless asked.
 - **Don't add inline colours.** Use the tokens.
-- **Don't centre an odd shape by its bounding box.** Centre it on its core
-  (Principles, 8): the N with a curl first sat off to the right.
+- **Don't centre an odd shape by its bounding box.** Centre it on its core,
+  with the space around it balanced by area (Principles 8, core and LCL): the
+  N with a curl first sat off to the right; Cal35's delete cross, read right.
 - **Don't fill empty states with nothing.** Say what to do, and use the real
   icon.
 

@@ -175,6 +175,12 @@
   centre lies between the box's middle and the
   ink's centre of mass, set a touch above the frame's middle. When Marcos says
   core, this is it (playbook, Principles 8; Noticss's icon is the worked case).
+- **LCL** (Eva lingo: Liquid Center Link; Marcos, 18 Dec: "it is volume that
+  centers"). Centring is by volume: the ink's, and the space it makes around
+  it, weighed by area on every side, never by the box or by equal distances.
+  A shape inside a container sits on the container's area centre (`lcl()` in
+  `lib/lcl.ts`), then is checked by eye. core weighs the ink; LCL is the whole
+  rule. Cal35's delete key is the worked case (playbook, Principles 8).
 - **eva01** and **eva02** (Eva lingo; once the Sidecar and the Sidebar,
   Marcos, 1 Dec): an app's labs, builds for trying things before they reach
   the app. Each is shown as an artifact (the `dummy` way, whatever the mode),
