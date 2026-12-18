@@ -5,7 +5,7 @@
 <meta name="claude:search" content="Red Queen is a pocket chess puzzle on a small wooden tray: move boxwood chessmen by chess rules, and walk the pawn up from its pocket in the tray's ledge to the far edge, where it becomes a crimson queen, then bring her back down to the red square in the ledge. Black answers every move like an engine: it hunts the pawn, gives up its own pieces to keep it from the red square, and takes the biggest piece it can; three stars for the most material at par. A vintage Soviet set on a rendered maple tray by day and a blue-stained one at night, with a puzzle box to pick from.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
-<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="style.css"></head>
 <body>
 <div class="ld" id="ld" role="progressbar" aria-label="Loading Red Queen"><div class="ld-stage">
@@ -29,7 +29,7 @@ document.addEventListener('rq-ready',out);setTimeout(out,20000);})();
  <header class="top"><span class="brand">RED QUEEN</span><span class="perch"><span class="count" id="count"></span><button class="eva" id="eva" type="button" aria-label="Eva: show the next step"><svg viewBox="0 0 16 16"><path d="M8 1.5 9.6 6.4 14.5 8 9.6 9.6 8 14.5 6.4 9.6 1.5 8 6.4 6.4z"/></svg>EVA</button></span></header>
  <section class="view" id="play">
   <div class="label"><span id="label"></span><i></i></div>
-  <div class="stage"><div class="board-shell"><picture><source id="trayDark" media="(prefers-color-scheme: dark)"><img id="trayLight" class="tray" alt="" draggable="false"></picture><canvas class="gl gl-under" id="glUnder" aria-hidden="true"></canvas><div class="board" id="board" role="group" aria-label="Puzzle board"></div><canvas class="gl gl-over" id="glOver" aria-hidden="true"></canvas><div class="kicks" id="kicks" aria-hidden="true"></div></div></div>
+  <div class="stage"><div class="board-shell"><picture><source id="trayDark" media="(prefers-color-scheme: dark)"><img id="trayLight" class="tray" alt="" draggable="false"></picture><canvas class="gl gl-under" id="glUnder" aria-hidden="true"></canvas><span class="crown-edge" aria-hidden="true"></span><div class="flood" id="flood" aria-hidden="true"></div><div class="board" id="board" role="group" aria-label="Puzzle board"></div><canvas class="gl gl-over" id="glOver" aria-hidden="true"></canvas><div class="kicks" id="kicks" aria-hidden="true"></div></div></div>
  </section>
  <section class="view" id="home" hidden>
   <div class="label"><span>Puzzle box</span><i></i><button class="ver" id="ver" type="button" aria-label="Version and changes" hidden></button></div>

@@ -1,4 +1,4 @@
-import {moves,apply,solved,reply,stuck,lost,attacked,attackLines,square,step,useTable} from './engine.js';
+import {moves,apply,solved,reply,stuck,lost,attacked,attackLines,square,turn,rise,useTable} from './engine.js';
 import * as log from './log.js';
 import {puzzles} from './levels.js';
 import {landing,liftFor,squareAt,setTouch} from './drop.js';
@@ -19,7 +19,7 @@ const saved=(()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{ret
 saved.best??={};saved.stars3??={};
 const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(saved))}catch{}};
 
-let index=Math.min(saved.at|0,puzzles.length-1),p,state,count=0,selected=-1,gest=null,crowned=false,view='play',busy=false,eatTimer,taken='',ending=false,took=0,gave=0,history=[];
+let index=Math.min(window.RQ_START??saved.at|0,puzzles.length-1),p,state,count=0,selected=-1,gest=null,crowned=false,view='play',busy=false,eatTimer,taken='',ending=false,took=0,gave=0,history=[];
 const isBlack=t=>/^[nbrq]$/.test(t), movable=t=>t&&t!=='.'&&t!=='#'&&t!=='_'&&!isBlack(t);
 const rows=()=>p.rows||p.n;
 // efficiency leans on material the way the stars do: seven parts material, three parts moves
@@ -45,13 +45,20 @@ function showResult(){
 }
 function hideResult(){clearTimeout(resultTimer);$('bar').classList.remove('open');$('result').style.height='0px';rs.style.setProperty('--lift','0px')}
 let holdGather=false;
+const CROWN_HINT=4;   // how many puzzles show the red mark on the far rail
+// the column the pawn is crowned in, on the puzzle's own line: the rail above that square is the one marked
+// (Marcos, 17 Dec: "just the bar above the block")
+function crownCol(q){let h=q.start.indexOf('*');for(const [f,t] of q.line||[]){if(f===h)h=t;if(h<q.n)return h%q.n}return -1}
 function open(i){
- if(gest)cancelDrag(false);waiting=null;
+ if(gest)cancelDrag(false);waiting=null;unflood();
  clearTimeout(eatTimer);hideResult();clearTimeout(evaTimer);evaText='';if(log.active())log.end('left');busy=false;taken='';ending=false;took=gave=0;history=[];index=i;p=puzzles[i];state=p.start;count=0;selected=-1;crowned=false;saved.at=i;keep();
  board.style.gridTemplateColumns=`repeat(${p.n},minmax(0,1fr))`;
  // each puzzle has its own tray: the ledge's two pockets sit under the pawn's and the red square's columns
  const key=`${state.indexOf('*')%p.n}${p.goal%p.n}`;$('trayDark').srcset=`board/dark-${key}.webp`;$('trayLight').src=`board/light-${key}.webp`;
  document.documentElement.dataset.tray=key;document.dispatchEvent(new CustomEvent('tray',{detail:key}));
+ // the first puzzles stain the far rail red where the pawn is crowned, until the goal is learnt (Marcos, 17 Dec: "This
+ // part ought to be red so player knows that's where the pawn needs to go ... the rest won't need them")
+ const cc=i<CROWN_HINT?crownCol(p):-1;board.parentElement.classList.toggle('crown-hint',cc>=0);board.parentElement.style.setProperty('--cc',Math.max(0,cc));
  defend(i);
  $('label').textContent='Puzzle '+pad(i)+(p.name?' · '+p.name:'');$('count').textContent=pad(i)+' / '+pad(puzzles.length-1);
  render();
@@ -67,7 +74,7 @@ function tally(){
   $('big').textContent='Solved';$('small').textContent=`${count} moves · ${took} taken · ${gave} lost`;
  }else{
   const out=ending||(!busy&&stuck(state,p)),gone=out&&lost(state);
-  $('big').textContent=gone?(taken==='@'?'Queen taken':'Pawn taken'):out?'No moves':count===1?'1 move':count+' moves';const hero=Math.max(state.indexOf('*'),state.indexOf('@')),seen=!out&&!busy&&hero>=0&&attacked(state,p,hero);
+  $('big').textContent=gone?(taken[0]==='@'?'Queen':'Pawn')+(taken[1]==='k'?' kicked out':' taken'):out?'No moves':count===1?'1 move':count+' moves';const hero=Math.max(state.indexOf('*'),state.indexOf('@')),seen=!out&&!busy&&hero>=0&&attacked(state,p,hero);
   $('small').textContent=evaText&&!out?evaText:out?'Setting up again':seen?(state[hero]==='@'?'Queen':'Pawn')+' under attack':/[nbrq]/.test(p.start)?`Taken ${took} · lost ${gave}`:'Fewest '+p.par;
  }
  $('reset').disabled=view==='home';window.resetGlyph?.();
@@ -86,13 +93,15 @@ function render(){
   // each square wears its name small in the lower-right corner, as a chess board does (Marcos, 17 Dec: "a small A1 in
   // the lower right corner like a chess board"); under the pieces, in the other square colour, drawn into the tray's tilt
   const cls=['cell'];
-  if(wall)cls.push('wall');if(goal)cls.push('goal');if(Math.floor(i/p.n)===rows()-1||state[i+p.n]==='_')cls.push('ledge');if(i===selected)cls.push('selected');
+  const up=!wall&&(p.rise||[]).find(r=>r[0]===i&&r[1]>=count),left=up?up[1]-count:0;
+  if(wall)cls.push('wall');if(goal)cls.push('goal');if(up)cls.push('riser');if(up&&left<=1)cls.push('due');if(Math.floor(i/p.n)===rows()-1||state[i+p.n]==='_')cls.push('ledge');if(i===selected)cls.push('selected');
   if(options.includes(i)){cls.push('legal');if(isBlack(t))cls.push('take');const next=apply(state,selected,i,p),r=!solved(next,p)&&reply(next,p);if(r&&(r.to===i||r.hero))cls.push('risk')}
   const promoting=red&&crowned;if(promoting)cls.push('promoting');
   const key=t!=='.'&&!wall?(promoting?'p':asset(kind,red)):'';
   const label=t==='.'?'empty':wall?'block':(hero&&!red?'your pawn':red?'red queen':(isBlack(t)?'black ':'')+({P:'pawn',R:'rook',B:'bishop',N:'knight',Q:'queen'})[kind.toUpperCase()]);
-  return `<button type="button" class="${cls.join(' ')}" data-i="${i}" style="--c:${i%p.n};--r:${Math.floor(i/p.n)}" aria-label="${'ABCD'[i%p.n]}${rows()-Math.floor(i/p.n)}, ${label}${goal?', red square':''}">`
+  return `<button type="button" class="${cls.join(' ')}" data-i="${i}" style="--c:${i%p.n};--r:${Math.floor(i/p.n)}" aria-label="${'ABCD'[i%p.n]}${rows()-Math.floor(i/p.n)}, ${label}${goal?', red square':''}${up&&left?`, a block rises in ${left} move${left>1?'s':''}`:''}">`
    +(wall?'':`<span class="coord${(i%p.n+Math.floor(i/p.n))%2?' on-dark':''}" aria-hidden="true">${'abcd'[i%p.n]}${rows()-Math.floor(i/p.n)}</span>`)
+   +(up?'<span class="slot" aria-hidden="true"></span>':'')
    +(wall?'<span class="shade block"></span><span class="figure block"><i class="ft"></i><i class="tp"></i></span>':'')
    +(key?`<span class="shade"><img src="shadows/${key}.webp" alt="" draggable="false" onerror="this.parentNode.remove()"></span><span class="figure"><img src="${art(key)}" alt="" draggable="false"><i class="ft"></i><i class="tp"></i></span>`:'')
    +(hero&&!done&&t==='*'?'<span class="hero-dot"></span>':'')+'</button>';
@@ -102,15 +111,43 @@ function render(){
  tally();
  if(at>=0)promote(at);
 }
-// the pawn that reaches the far edge floats up, shakes, and turns into the red queen in the air: one piece, its picture
-// swapped at the top of the shake (Marcos, 16 Dec: "float shake him into a red queen")
-const PROMOTE=1100;
+// the pawn that reaches the far edge floats up, spins faster and faster, tilted like a top, into a blur, and comes out of
+// it the red queen: one piece, its picture swapped at the height of the spin (Marcos, 16 Dec: "float shake him into a red
+// queen"; 17 Dec: "Red queen transformation should spin blur into a red queen"). The spin and the blur are --spin and
+// --blur on the figure (style.css), which scene3d turns into the 3D piece's turn and its trail.
+const PROMOTE=1300;
 function promote(i){
  const c=board.children[i],fig=c?.querySelector('.figure'),img=fig?.querySelector('img'),sh=c?.querySelector('.shade img');if(!fig)return;
  if(reduce.matches){img.src=art('red-q');if(sh)sh.src='shadows/red-q.webp';c.classList.remove('promoting');return}
- setTimeout(()=>{img.src=art('red-q');if(sh)sh.src='shadows/red-q.webp';fig.classList.add('flash')},600);
- setTimeout(()=>{c.classList.remove('promoting');fig.classList.remove('flash')},PROMOTE);
+ // it starts once the pawn has landed: until then the square's own pawn is hidden under the one coming down onto it,
+ // its spin held at the start (style.css), so it never shows up already in the air (Marcos, 17 Dec: "There's a flicker
+ // before the red queen transformation happens")
+ const go=()=>{if(!c.isConnected)return;if(c.classList.contains('landing-piece')){requestAnimationFrame(go);return}
+  setTimeout(()=>{img.src=art('red-q');if(sh)sh.src='shadows/red-q.webp';fig.classList.add('flash')},PROMOTE*.55);
+  setTimeout(()=>{c.classList.remove('promoting');fig.classList.remove('flash')},PROMOTE)};
+ go();
 }
+// the win (Marcos, 17 Dec: "Once it reaches the red square it should fade in grow by square flap flap flap a red hue to
+// cover the whole board in red, the og red square becomes light that shines into the red queen, she should also do a spin
+// wiggle hop as celebration"): a red stain flaps in square by square, ring by ring out from the red square; the red
+// square turns to light (in scene3d a lamp at its foot lights her from below, by the layer's --glow); she hops, spins
+// and wiggles on it. The stain lives in a layer of its own under the board, so a redraw of the board leaves it be.
+const CELEBRATE=1400;
+function celebrate(){
+ const fl=$('flood'),g=p.goal,n=p.n,R=rows(),gr=Math.floor(g/n),gc=g%n;
+ fl.style.gridTemplateColumns=`repeat(${n},minmax(0,1fr))`;fl.style.gridTemplateRows=`repeat(${R},minmax(0,1fr))`;
+ fl.innerHTML=Array.from({length:n*R},(_,i)=>{const d=Math.max(Math.abs(Math.floor(i/n)-gr),Math.abs(i%n-gc));
+  const fd=i===g?0:140+(d-1)*120;board.children[i]?.style.setProperty('--fd',`${fd}ms`);
+  return `<i class="${i===g?'g':''}" style="--fd:${fd}ms"></i>`}).join('');
+ // the 3D tray's own red renders flap in from this moment, ring by ring out from the red square
+ Object.assign(fl.dataset,{t0:performance.now()-(reduce.matches?5e3:0),gc,gr});
+ fl.classList.add('on');board.parentElement.classList.add('flooded');
+ if(reduce.matches)return;
+ const go=()=>{const c=board.children[g];if(!c||c.classList.contains('landing-piece')){requestAnimationFrame(go);return}
+  c.classList.add('celebrate');setTimeout(()=>c.classList.remove('celebrate'),CELEBRATE)};
+ setTimeout(go,220);
+}
+function unflood(){const fl=$('flood');fl.classList.remove('on');fl.innerHTML='';board.parentElement.classList.remove('flooded');board.querySelector('.celebrate')?.classList.remove('celebrate')}
 function attempt(from,to){
  if(busy||solved(state,p)||!moves(state,p,from).includes(to)){selected=-1;render();return false}
  clearTimeout(evaTimer);evaText='';
@@ -128,12 +165,17 @@ function attempt(from,to){
   log.turn({n:count,you:yours,board:state});
   log.end('won',{stars:st,moves:count,taken:took,lost:gave,par:p.par,best:{take:p.take,lose:p.lose}});
   // the card rises once the queen has settled on the red square
-  resultTimer=setTimeout(showResult,reduce.matches?0:crowned?PROMOTE+250:480);
+  celebrate();
+  resultTimer=setTimeout(showResult,reduce.matches?0:crowned?PROMOTE+250:1900);
  }else{
   const answer=()=>{const r=reply(state,p,true),go=r&&!r.none?r:null;
    log.turn({n:count,you:yours,black:go?{move:`${state[go.from]}${square(go.from,p)}-${square(go.to,p)}${go.quiet?'':' takes '+state[go.to]}`,why:go.why,weighed:go.options}:{move:'stays',why:r?.why,weighed:r?.options},board:go?go.b:state});
-   if(go){busy=true;eatTimer=setTimeout(()=>eat(go),reduce.matches?0:wait?120:crowned?PROMOTE+120:330)}else if(wait){busy=false;render();deadEnd()}};
-  const wait=!ready();if(wait)busy=true;whenReady(answer);
+   if(go){busy=true;eatTimer=setTimeout(()=>eat(go),reduce.matches?0:wait?120:crowned?PROMOTE+320:330)}else if(wait){busy=false;render();deadEnd()}};
+  const wait=!ready();
+  // the blocks due at this move come up first, kicking what stands on them; then black answers
+  const up=rise(state,p,count);
+  if(up.b!==state){busy=true;eatTimer=setTimeout(()=>{raise(up);if(lost(state)){busy=false;tally();deadEnd();return}busy=wait;whenReady(answer);if(!busy){tally();deadEnd()}},reduce.matches?0:crowned?PROMOTE+260:300)}
+  else{if(wait)busy=true;whenReady(answer)}
  }
  render();kick(ghost,dx,dy,.06);if(!busy)deadEnd();return true;
 }
@@ -163,6 +205,21 @@ function kick(g,dx,dy,delay){
  g.style.setProperty('--kr',(dx>=0?1:-1)*(200+Math.random()*80|0)+'deg');g.style.setProperty('--kd',delay+'s');
  g.classList.add('kicked');setTimeout(()=>g.remove(),(delay+.75)*1000);
 }
+// a block comes up out of its slot (scene3d grows it from the floor by --up) and tosses whatever stood there up and off
+// the board, past the far rail
+function raise(up){
+ const out=up.kicked.map(i=>{const t=state[i];if(t==='*'||t==='@')taken=t+'k';else if(/[RBNQ]/.test(t))gave++;else took++;return lift(i)});
+ state=up.b;render();
+ for(const g of out)kick(g,(Math.random()-.5)*.6,-1,.04);
+ navigator.vibrate?.(out.length?25:12);
+ for(const [sq,at] of p.rise)if(at===count){
+  const c=board.children[sq];if(!c||reduce.matches)continue;c.classList.add('rising');const t0=performance.now();
+  // up past its height and back, as it bursts out of the slot
+  const f=now=>{const k=Math.min(1,(now-t0)/520),v=k<.62?1.1*(1-Math.pow(1-k/.62,3)):1.1-.1*Math.sin((k-.62)/.38*Math.PI/2);
+   c.style.setProperty('--up',v.toFixed(3));if(k<1&&c.isConnected)requestAnimationFrame(f);else{c.style.removeProperty('--up');c.classList.remove('rising')}};
+  c.style.setProperty('--up','0');requestAnimationFrame(f);
+ }
+}
 // A dead end resigns itself (Marcos, 16 Dec): with no move left the pawn tips over on its square, as a king is laid
 // down; then the board sets up again, every piece floating in from the edge, swaying, back to where it started.
 // A pawn knocked off the board goes straight to the setting up.
@@ -171,10 +228,10 @@ function deadEnd(){
  busy=ending=true;tally();log.end(lost(state)?'pawn taken':'no moves');
  const hero=Math.max(state.indexOf('*'),state.indexOf('@')),c=hero>=0?board.children[hero]:null;
  if(c)c.classList.add('resign');
- eatTimer=setTimeout(reload,reduce.matches?400:c?1500:500);
+ eatTimer=setTimeout(reload,reduce.matches?400:c?1500:taken[1]==='k'?1400:500);
 }
 function reload(){
- if(gest)cancelDrag(false);waiting=null;
+ if(gest)cancelDrag(false);waiting=null;unflood();
  clearTimeout(eatTimer);hideResult();clearTimeout(evaTimer);evaText='';if(log.active())log.end('reset');state=p.start;count=0;took=gave=0;history=[];selected=-1;crowned=false;taken='';ending=false;
  render();
  gather();
@@ -467,9 +524,9 @@ board.addEventListener('click',e=>{if(e.detail===0){const c=e.target.closest('.c
 // home: the puzzle box
 function shelf(){
  $('box').innerHTML=puzzles.map((q,i)=>{
-  const cells=[...q.start].map((t,j)=>`<i class="${j===q.goal?'g ':''}${t==='_'?'x':t==='#'?'w':t==='*'?'h':isBlack(t)?'s':t!=='.'?'p':''}"></i>`).join('');
+  const cells=[...q.start].map((t,j)=>`<i class="${j===q.goal?'g ':''}${t==='_'?'x':t==='#'?'w':(q.rise||[]).some(r=>r[0]===j)?'r'+(t==='*'?' h':isBlack(t)?' s':t!=='.'?' p':''):t==='*'?'h':isBlack(t)?'s':t!=='.'?'p':''}"></i>`).join('');
   const b=saved.best[i],st=saved.stars3[i]||0;
-  return `<button class="tile${i===index?' current':''}" type="button" data-l="${i}"><span class="mini"><span class="mini-grid">${cells}</span></span><b>${pad(i)}<small class="${b?'done':''}" aria-label="${st?st+' stars':'not solved'}">${st?'★'.repeat(st)+'☆'.repeat(3-st):'—'}</small></b></button>`;
+  return `<button class="tile${i===index?' current':''}" type="button" data-l="${i}"><span class="mini${i<CROWN_HINT&&crownCol(q)>=0?' crown':''}" style="--cc:${Math.max(0,crownCol(q))}"><span class="mini-grid">${cells}</span></span><b>${pad(i)}<small class="${b?'done':''}" aria-label="${st?st+' stars':'not solved'}">${st?'★'.repeat(st)+'☆'.repeat(3-st):'—'}</small></b></button>`;
  }).join('');
 }
 function show(v){
@@ -492,7 +549,16 @@ function show(v){
 // Smoother (Marcos, 17 Dec: "Transition ought to be smoother. Between screens"): the heavy part (building the puzzle,
 // shelving the pieces) is done first and the flight waits two frames for it to paint, so its first frames are never the
 // ones that drop; a longer, softer ease, the same both ways; and the two boards cross for longer, one fading into the other.
-const FLY=+new URLSearchParams(location.search).get('fly')||640,EASE='cubic-bezier(.22,.75,.2,1)',X=Math.round(FLY*.45);
+const FLY=+new URLSearchParams(location.search).get('fly')||640;
+// springs (Marcos, 18 Dec: "let's add a springy tap interaction (on tap and while going back, not when it gets put on
+// the felt)"): out of its tile the board flies on an underdamped spring, past its place a touch and back, and tips
+// down from overhead to the angle it is played at, past it a little and back (scene3d.js turns the camera by
+// window.__rqTip, read on the same clock). Going back it is lifted first, a small pop up off the tray's place, then
+// flies home and tips up on a critically damped spring: it comes down onto the felt and stays, no bounce.
+const under=(w,z)=>{const d=w*Math.sqrt(1-z*z);return t=>1-Math.exp(-z*w*t)*(Math.cos(d*t)+z*w/d*Math.sin(d*t))};
+const crit=w=>t=>1-(1+w*t)*Math.exp(-w*t);
+const sstep=(a,b,t)=>{const x=Math.min(1,Math.max(0,(t-a)/(b-a)));return x*x*(3-2*x)};
+const OUT={move:under(14,.7),tip:under(12,.62),end:.8},HOME={pop:.13,move:crit(13),tip:crit(12),end:.79};
 function fly(toHome,i){
  const home=$('home'),play=$('play'),shell=document.querySelector('.board-shell'),top=document.querySelector('.top');
  if(reduce.matches||busy&&!toHome){if(toHome){shelf();show('home')}else{if(i!==index)open(i);show('play')}return}
@@ -506,24 +572,50 @@ function fly(toHome,i){
  busy=true;tile.classList.add('hold');
  shell.style.transition='none';mini.style.transition='none';
  const A=shell.getBoundingClientRect(),B=mini.getBoundingClientRect(),sc=Math.min(B.width/A.width,B.height/A.height);
- const at=`${B.left+B.width/2-A.left-A.width/2}px ${B.top+B.height/2-A.top-A.height/2}px`;
- if(toHome){shell.style.translate='0 0';shell.style.scale='1';shell.style.opacity='1';mini.style.opacity='0'}
- else{shell.style.translate=at;shell.style.scale=sc;shell.style.opacity='0';mini.style.opacity='1'}
- rs.classList.add('flying');
- requestAnimationFrame(()=>requestAnimationFrame(()=>{
-  rs.classList.add(toHome?'to-home':'to-play');
-  shell.style.transition=`translate ${FLY}ms ${EASE},scale ${FLY}ms ${EASE},opacity ${X}ms ease ${toHome?FLY-X:0}ms`;
-  mini.style.transition=`opacity ${X}ms ease ${toHome?FLY-X-60:0}ms`;
+ const dx=B.left+B.width/2-A.left-A.width/2,dy=B.top+B.height/2-A.top-A.height/2;
+ // the 3D board tips only once it stands in 3D; before that the flat render flies as it did
+ const tips=document.documentElement.classList.contains('relit');
+ const S=toHome?HOME:OUT,T=S.end*1000;
+ // where the board is at a time t (s) since the flight began: how far along its way (0 at its place, 1 in its tile), its
+ // tip, its pop, and the two boards' share of the picture
+ const at=t=>{
+  if(toHome){const u=Math.max(0,t-S.pop),m=S.move(u),pop=.035*Math.sin(Math.PI*Math.min(1,t/(S.pop*2)))*(1-sstep(0,S.pop*2,u));
+   return{p:m,tip:S.tip(u),k:1+pop,op:1-sstep(T/1000-.34,T/1000-.04,t),mop:sstep(T/1000-.4,T/1000-.1,t)}}
+  const m=S.move(t);return{p:1-m,tip:1-S.tip(t),k:1,op:sstep(0,.28,t),mop:1-sstep(0,.28,t)};
+ };
+ // the drawing and the board are one thing in flight (Marcos, 18 Dec: "the board and the drawing has to match in motion
+ // and proportions so it feels like a natural transition"): the tile's drawing rides on the board, the same width, and
+ // it is the tray's top seen from the angle the board is at: in an orthographic view its depth shortens by the sine of
+ // the angle, and it sits above the tray's middle (the point the board turns about, halfway down its thickness) by
+ // that height times the cosine. So wherever one hands over to the other, square lies on square. Its size is taken
+ // unscaled, so a tile still pressed goes on from where it was
+ const Bw=mini.offsetWidth||B.width,E=52*Math.PI/180,TW=4.28,UP=.04+.115;   // the tray 4.28 wide; its top .155 above its middle
+ const put=t=>{const f=at(t),s=(1+(sc-1)*f.p)*f.k,m=A.width*s/Bw,a=E+(tips?f.tip:0)*(Math.PI/2-E),u=A.width*s*.9953/TW;
+  shell.style.translate=`${dx*f.p}px ${dy*f.p}px`;shell.style.scale=s;
+  mini.style.translate=`${-dx*(1-f.p)}px ${-dy*(1-f.p)-UP*Math.cos(a)*u}px`;mini.style.scale=`${m} ${m*Math.sin(a)}`;
+  const o=window.__rqFlyOp;shell.style.opacity=o?o[0]:f.op;mini.style.opacity=o?o[1]:f.mop;shell.style.setProperty('--tip',tips?f.tip:0)};   // __rqFlyOp: a test's fixed share
+ let t0=null;
+ const clock=now=>window.__rqFlyT??(t0===null?0:Math.max(0,(now-t0)/1000));   // __rqFlyT: a test's clock
+ window.__rqTip=tips?now=>at(clock(now)).tip:null;
+ put(0);rs.classList.add('flying');
+ requestAnimationFrame(()=>requestAnimationFrame(now0=>{
+  t0=now0;rs.classList.add(toHome?'to-home':'to-play');
   top.style.transition='';top.style.translate=toHome?`0 ${-home.scrollTop}px`:'';
-  if(toHome){shell.style.translate=at;shell.style.scale=sc;shell.style.opacity='0';mini.style.opacity='1'}
-  else{shell.style.translate='0 0';shell.style.scale='1';shell.style.opacity='1';mini.style.opacity='0';gather(FLY*.5)}
-  setTimeout(()=>{
+  if(!toHome)gather(FLY*.5);
+  const step=now=>{const t=clock(now);put(t);if(t*1000<T||window.__rqFlyT!=null)requestAnimationFrame(step);else done()};
+  requestAnimationFrame(step);
+  const done=()=>{
+   window.__rqTip=null;
    (toHome?play:home).hidden=true;rs.classList.remove('flying','to-home','to-play');tile.classList.remove('hold');
-   for(const e of [shell,mini]){e.style.transition='';e.style.translate='';e.style.scale='';e.style.opacity=''}
+   for(const e of [shell,mini]){e.style.transition='';e.style.translate='';e.style.scale='';e.style.opacity=''}shell.style.removeProperty('--tip');
    view=toHome?'home':'play';if(toHome)busy=false;tally();
-  },FLY+40);
+  };
  }));
 }
+// a tile pressed gives under the finger and springs back when let go (Marcos, 18 Dec: "a springy tap interaction")
+$('box').addEventListener('pointerdown',e=>{const t=e.target.closest('.tile');if(t)t.classList.add('press')});
+for(const ev of ['pointerup','pointercancel','pointerleave'])$('box').addEventListener(ev,e=>{for(const t of $('box').querySelectorAll('.tile.press'))t.classList.remove('press')});
+$('box').addEventListener('scroll',()=>{for(const t of $('box').querySelectorAll('.tile.press'))t.classList.remove('press')},{passive:true});
 $('box').addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t||rs.classList.contains('flying'))return;fly(false,+t.dataset.l)});
 $('homeKey').onclick=()=>{if(rs.classList.contains('flying'))return;if(view==='home')fly(false,index);else fly(true,index)};
 // reset (Marcos, 17 Dec): always a slide to confirm ("Reset requires slide always, even when going back to the menu");
@@ -606,7 +698,7 @@ function defend(i){
 }
 function onLine(at){
  if(!p.line)return null;let b=p.start;
- for(let k=0;k<p.line.length;k++){if(b===at)return {move:p.line[k],left:p.line.length-k};b=step(b,p.line[k][0],p.line[k][1],p)}
+ for(let k=0;k<p.line.length;k++){if(b===at&&k===count)return {move:p.line[k],left:p.line.length-k};b=turn(b,p.line[k][0],p.line[k][1],p,k+1)}
  return null;
 }
 $('eva').onclick=async()=>{
@@ -615,8 +707,8 @@ $('eva').onclick=async()=>{
  // on the puzzle's own best line the answer is already known: no waiting
  const known=onLine(at);
  const answer=known||await new Promise(res=>{
-  try{evaWorker??=new Worker(new URL('./hint-worker.js',import.meta.url),{type:'module'});evaWorker.onmessage=m=>res(m.data);evaWorker.onerror=()=>res(null);evaWorker.postMessage({start:at,p,table:tables[index]||null})}
-  catch{import('./solve.js').then(({material})=>{const r=material(at,p,900000);res(r&&r.path.length?{move:r.path[0],left:r.moves}:{move:null})})}
+  try{evaWorker??=new Worker(new URL('./hint-worker.js',import.meta.url),{type:'module'});evaWorker.onmessage=m=>res(m.data);evaWorker.onerror=()=>res(null);evaWorker.postMessage({start:at,p:{...p,count0:count},table:tables[index]||null})}
+  catch{import('./solve.js').then(({material})=>{const r=material(at,{...p,count0:count},900000);res(r&&r.path.length?{move:r.path[0],left:r.moves}:{move:null})})}
  });
  $('eva').classList.remove('busy');
  if(state!==at||index!==puzzle){evaText='';tally();return}

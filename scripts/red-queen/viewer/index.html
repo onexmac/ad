@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Red Queen · eva02</title>
+<style>
+:root{--ground:#efe5d3;--panel:#f6eee0;--ink:#3b2a1d;--mute:#8d7760;--line:#d9c8aa;--key:#eadcc3;--on:#3b2a1d;--on-ink:#f6eee0;
+ --ui:ui-monospace,SFMono-Regular,Menlo,monospace}
+@media(prefers-color-scheme:dark){:root{--ground:#141a22;--panel:#1b222c;--ink:#d9e1ea;--mute:#7f8b99;--line:#2a333f;--key:#232c38;--on:#d9e1ea;--on-ink:#141a22}}
+html,body{margin:0;height:100%;background:#000;overflow:hidden;overscroll-behavior:none}
+body{font-family:var(--ui);color:var(--ink);-webkit-tap-highlight-color:transparent}
+[data-vvv]{background:var(--ground);display:flex;flex-direction:column}
+.stage{position:relative;flex:1;min-height:0}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+.title{position:absolute;left:20px;top:14px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);pointer-events:none}
+.photos{position:absolute;inset:0;display:none;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:44px 24px 12px;box-sizing:border-box;scrollbar-width:none}
+.on-photos .photos{display:flex}.on-photos .stage canvas{visibility:hidden}
+.photos figure{flex:0 0 82%;margin:0;scroll-snap-align:center;display:flex;flex-direction:column;gap:8px}
+.photos img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;border-radius:14px;user-select:none}
+.photos figcaption{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);text-align:center}
+/* the bar: the frame's foot, its keys drawn from the frame's 44 px corner (harmonics: 44 − 10 = 34, then the pill) */
+.bar{display:flex;gap:6px;padding:10px 10px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--panel)}
+.bar button{flex:1;height:46px;border:0;border-radius:23px;background:var(--key);color:var(--ink);font:600 12px/1 var(--ui);letter-spacing:.1em;text-transform:uppercase}
+.bar button[aria-pressed=true]{background:var(--on);color:var(--on-ink)}
+.bar button:disabled{opacity:.35}
+.bar [data-spin]{flex:0 0 46px;font-size:18px;letter-spacing:0}
+</style>
+</head>
+<body>
+<div class="bench stage"><canvas></canvas><div class="title">Knight · eva02</div><div class="photos"></div></div>
+<nav class="bench bar">
+ <button data-view="carved" aria-pressed="true">Carved</button>
+ <button data-view="woven">Woven</button>
+ <button data-view="photos">Photos</button>
+ <button data-spin aria-pressed="true" aria-label="Turn">↻</button>
+</nav>
+<script src="vvv.js"></script>
+<script type="module" src="viewer.js"></script>
+</body>
+</html>

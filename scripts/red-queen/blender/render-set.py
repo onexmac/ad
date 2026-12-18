@@ -184,6 +184,91 @@ def foot(R, top, lip, stem):
 def collar(z, r, neck, t=12):
     return [(neck, z, 2), (r, z + 3, 4), (r, z + t, 4), (neck, z + t + 3, 2)]
 
+def delaunay(pts):
+    """Bowyer–Watson over a few thousand points: the triangles, as index triples"""
+    import numpy as np
+    P = [tuple(p) for p in pts]; lo = np.min(pts, 0); hi = np.max(pts, 0); d = (hi - lo).max() * 20; c = (lo + hi) / 2
+    P += [(c[0] - d, c[1] - d), (c[0] + d, c[1] - d), (c[0], c[1] + d)]; n = len(pts)
+    def circ(t):
+        (ax, ay), (bx, by), (cx, cy) = P[t[0]], P[t[1]], P[t[2]]
+        D = 2 * (ax * (by - cy) + bx * (cy - ay) + cx * (ay - by))
+        ux = ((ax*ax + ay*ay) * (by - cy) + (bx*bx + by*by) * (cy - ay) + (cx*cx + cy*cy) * (ay - by)) / D
+        uy = ((ax*ax + ay*ay) * (cx - bx) + (bx*bx + by*by) * (ax - cx) + (cx*cx + cy*cy) * (bx - ax)) / D
+        return ux, uy, (ax - ux) ** 2 + (ay - uy) ** 2
+    tris = {(n, n + 1, n + 2): circ((n, n + 1, n + 2))}
+    for i in range(n):
+        x, y = P[i]; bad = [t for t, (ux, uy, r2) in tris.items() if (x - ux) ** 2 + (y - uy) ** 2 < r2]
+        edges = {}
+        for t in bad:
+            for e in ((t[0], t[1]), (t[1], t[2]), (t[2], t[0])):
+                k = tuple(sorted(e)); edges[k] = edges.get(k, 0) + 1
+            del tris[t]
+        for (a, b), k in edges.items():
+            if k == 1: t = (a, b, i); tris[t] = circ(t)
+    return [t for t in tris if max(t) < n]
+
+def carve(sil, name):
+    """the knight's head carved, not cut (Marcos, 17 Dec: "Yours is to flat like a cookie cut, look how rounded and
+    beautifully volumetric ... the soviet is"): its outline filled with points, each pushed out to either side by the
+    head's thickness there, rounded down to nothing at the outline over a carving radius, so every edge is a round and
+    the sides swell. Thick at the cheek and where the neck enters the collar, thinner down the muzzle, thin at the crest
+    and the ear. sil in photo pixels × U, its straight bottom edge (z = 80) sunk into the collar and left open."""
+    import numpy as np
+    poly = np.array(sil, float)
+    # the outline at about 3 px a point; the bottom edge carries points too but does not round the head
+    pts, onb = [], []
+    for i in range(len(poly)):
+        a, b = poly[i], poly[(i + 1) % len(poly)]; k = max(1, int(np.hypot(*(b - a)) / 3))
+        bottom = abs(a[1] - 77) < .01 and abs(b[1] - 77) < .01
+        for j in range(k): pts.append(a + (b - a) * j / k); onb.append(bottom)
+    edge = np.array(pts); onb = np.array(onb)
+    seg = [(poly[i], poly[(i + 1) % len(poly)]) for i in range(len(poly)) if not (abs(poly[i][1] - 77) < .01 and abs(poly[(i + 1) % len(poly)][1] - 77) < .01)]
+    A = np.array([a for a, b in seg]); B = np.array([b for a, b in seg])
+    def dist(q):
+        ab = B - A; t = np.clip(((q[:, None, :] - A) * ab).sum(-1) / (ab * ab).sum(-1), 0, 1)
+        return np.linalg.norm(q[:, None, :] - (A + ab * t[..., None]), axis=-1).min(1)
+    def inside(q):
+        x, y = q[:, 0:1], q[:, 1:2]; a, b = poly, np.roll(poly, -1, 0)
+        c = ((a[:, 1] > y) != (b[:, 1] > y)) & (x < (b[:, 0] - a[:, 0]) * (y - a[:, 1]) / (b[:, 1] - a[:, 1] + 1e-9) + a[:, 0])
+        return c.sum(1) % 2 == 1
+    g = 4.2; xs, zs = np.meshgrid(np.arange(-95, 96, g), np.arange(77, 330, g * .866))
+    xs = xs + (np.arange(xs.shape[0])[:, None] % 2) * g / 2
+    grid = np.stack([xs.ravel(), zs.ravel()], 1); grid = grid[inside(grid)]
+    near = np.linalg.norm(grid[:, None, :] - edge[None], axis=-1).min(1); grid = grid[near > g * .55]
+    allp = np.concatenate([edge, grid]); ne = len(edge)
+    tris = [t for t in delaunay(allp) if inside(allp[list(t)].mean(0)[None])[0]]
+    x, z = allp[:, 0], allp[:, 1]
+    sm = lambda v: np.clip(v, 0, 1) ** 2 * (3 - 2 * np.clip(v, 0, 1))
+    T = 35 + 4 * sm((110 - z) / 30)                                         # the neck swells into the collar
+    T = T * (1 - .42 * sm((x - 35) / 55))                                   # the muzzle tapers to its nose
+    T = T * (1 - .45 * sm((z - 262) / 60))                                  # the crest thins to the ear
+    T = T * (1 - .12 * sm((-x - 55) / 35))                                  # the mane's back a touch lean
+    T = T + 6 * np.exp(-((x - 22) ** 2 + (z - 238) ** 2) / (2 * 28 ** 2))  # the cheek
+    # the belly, rounded, not a flat cut (Marcos, 17 Dec): the chest swells under the jaw and its edge carves deeper
+    T = T + 7 * np.exp(-((x - 32) ** 2 + (z - 140) ** 2) / (2 * 30 ** 2))
+    R = 38 + 14 * np.exp(-((x - 40) ** 2 + (z - 140) ** 2) / (2 * 35 ** 2)); s_ = np.clip(dist(allp) / R, 0, 1); h = T * np.sqrt(1 - (1 - s_) ** 2)
+    h[:ne][~onb] = 0
+    # the carving's ridges (where the outline's two sides meet inside a thin part, the distance folds) sanded off:
+    # each point's height eased toward its neighbours', the outline held
+    nb = [set() for _ in range(len(allp))]
+    for a_, b_, c_ in tris: nb[a_] |= {b_, c_}; nb[b_] |= {a_, c_}; nb[c_] |= {a_, b_}
+    nb = [list(n_) for n_ in nb]; fixed = np.zeros(len(allp), bool); fixed[:ne][~onb] = True
+    for _ in range(int(os.environ.get('RS_SAND', 10))):
+        h = np.where(fixed, h, .5 * h + .5 * np.array([h[n_].mean() if n_ else h[i] for i, n_ in enumerate(nb)]))
+    bm = bmesh.new()
+    front = [bm.verts.new((x[i] * U, -h[i] * U, z[i] * U)) for i in range(len(allp))]
+    back = [front[i] if (i < ne and not onb[i]) else bm.verts.new((x[i] * U, h[i] * U, z[i] * U)) for i in range(len(allp))]
+    for t in tris:
+        a, b, c = t
+        try: bm.faces.new((front[a], front[b], front[c]))
+        except ValueError: pass
+        try: bm.faces.new((back[c], back[b], back[a]))
+        except ValueError: pass
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-6)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
+    o = bpy.data.objects.new(name, me); scene.collection.objects.link(o); return o
+
 def make(kind, m, accent):
     global root, mat
     mat = m
@@ -224,31 +309,20 @@ def make(kind, m, accent):
     if kind == 'n':
         prof = foot(89, 48, 75, 74) + [(78, 57, 2), (71, 59, 1), (66, 61, 2), (48, 80, 3), (45, 84, 1), (0, 84, 0)]
         lathe(prof, 'Knight base')
-        # the flat cut-out head, facing right, as in the photographs (x right, z up, in photo pixels)
-        sil = [(-40, 80), (-62, 108), (-80, 142), (-88, 180), (-86, 214), (-76, 244), (-58, 270), (-34, 293), (-12, 309),
-               (2, 322), (6, 318), (8, 302),                                   # ear
-               (22, 296), (44, 284), (66, 272), (84, 264), (92, 256), (93, 244), (88, 236),   # brow, face, nose
-               (78, 232), (84, 226), (74, 220),                                 # the mouth
-               (52, 216), (32, 222), (20, 208), (19, 180), (24, 150), (36, 122), (50, 98), (58, 80)]
-        ear = sil[9:12]; mouth = sil[19:22]
-        sil = [(p[0], p[1]) for p in smooth(sil[:10], 3)] + list(ear[1:]) + [(p[0], p[1]) for p in smooth(sil[11:20], 3)][1:-1] + list(mouth) + [(p[0], p[1]) for p in smooth(sil[21:], 3)][1:]
-        sil = [(x * U, z * U) for x, z in sil]
-        bm = bmesh.new()
-        half = lambda z: (26 - (z / U - 80) * .018) * U
-        front = [bm.verts.new((x, -half(z), z)) for x, z in sil]
-        back = [bm.verts.new((x, half(z), z)) for x, z in sil]
-        bm.faces.new(front); bm.faces.new(list(reversed(back)))
-        n = len(sil)
-        for i in range(n):
-            j = (i + 1) % n; bm.faces.new((front[i], front[j], back[j], back[i]))
-        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-        me = bpy.data.meshes.new('Knight head'); bm.to_mesh(me); bm.free()
-        o = bpy.data.objects.new('Knight head', me); scene.collection.objects.link(o); link(o)
-        b = o.modifiers.new('Rounded edge', 'BEVEL'); b.width = 11 * U; b.segments = 6; b.limit_method = 'ANGLE'
-        b.angle_limit = math.radians(60); b.profile = .62
-        o.modifiers.new('Normals', 'WEIGHTED_NORMAL')
+        # the flat cut-out head, facing right, traced from the smooth Soviet knight's photograph (Marcos, 17 Dec: "3d
+        # Knight"): its outline at 2 px, in photo pixels × .2163 about the piece's axis, z from the base's top (80)
+        sil = [(3.5, 327), (1.1, 325.9), (-5.6, 314), (-13.8, 302.6), (-25.5, 289.8), (-40, 279), (-63.8, 265.6),
+               (-74, 256.9), (-80.2, 248.5), (-84.6, 240.1), (-87.6, 231.4), (-89.3, 223.4), (-90.6, 208.9), (-89.3,
+               188.6), (-85.7, 169.5), (-79.8, 150.3), (-73.8, 135.8), (-64.7, 117.9), (-49.5, 92.5), (-42.5, 77),
+               (38, 77), (50.2, 111.1), (56.2, 126.9), (58.8, 140.8), (58, 152.2),
+               (54.9, 161.1), (48, 170.6), (41.7, 176.5), (19.3, 193.3), (16.2, 196.4), (13, 202.9), (13, 209.3),
+               (14.5, 212.4), (16.9, 214.8), (22.5, 217.1), (68.4, 213.9), (74.2, 214.3), (79.2, 216.1), (82.6,
+               218.9), (85.7, 224.1), (86.7, 230.3), (85.2, 232.1), (85.2, 234.2), (88.3, 235.5), (88.9, 236.6),
+               (93, 253.9), (92.6, 260.4), (91.3, 263.4), (88.9, 266), (39.8, 282.5), (27.9, 287.4), (26.8, 288.7),
+               (25.5, 297.6), (23.6, 301.5), (20.3, 303.7), (12.3, 305.8), (9.3, 308.2), (9.5, 324), (8.7, 325.3)]
+        o = carve(sil, 'Knight head'); link(o)
+        o.modifiers.new('Smooth', 'SUBSURF').levels = 1
         for f in o.data.polygons: f.use_smooth = True
-        o.data.shade_auto_smooth if hasattr(o.data, 'shade_auto_smooth') else None
     return root
 
 
@@ -292,6 +366,7 @@ def sq_center(r, c): return (-FIELD/2 + (c + .5) * S, DEPTH/2 - (r + .5) * S)
 # projection on the object; a frame's side rails take the grain along their own length; each square is cut from a
 # different part of the sheet.
 SCANS = os.environ.get('RS_SCANS', '')
+CALM = float(os.environ.get('RS_CALM', .5))   # how much of the scans' grain is taken out: 0 the photograph's, 1 none
 # light squares maple stained to birch gold, dark ones figured rosewood (its grain runs down its sheet: turn = 90), the
 # frame teak; at night the same woods under a blue stain
 SCAN = {'light': dict(frame=('teak_veneer', (1.0, .86, .72)), a=('cherry_veneer', (1.0, .9, .72)), b=('rosewood_veneer1', (.9, .72, .6), .24, 90),
@@ -332,11 +407,17 @@ def scanwood(name, scan, tint, k=.4, turn=0, dye=False, rails=False, coat=.8):
         col, rough = mc.outputs['Result'], mr.outputs['Result']
     else: col, rough = c0, r0
     tintn = nd.new('ShaderNodeMix'); tintn.data_type = 'RGBA'; tintn.blend_type = 'MULTIPLY'; tintn.inputs['Factor'].default_value = 1
+    if CALM and not dye:   # the grain quieter, its mean colour kept (Marcos, 17 Dec: "The veta wood is too visible")
+        im = bpy.data.images.load(os.path.join(SCANS, f'{scan}-diff.jpg'), check_existing=True); px = im.pixels[:]
+        lin = lambda v: v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4
+        mean = [sum(lin(v) for v in px[i::4 * 16]) / len(px[i::4 * 16]) for i in range(3)]
+        cm = nd.new('ShaderNodeMix'); cm.data_type = 'RGBA'; cm.inputs['Factor'].default_value = CALM
+        ln.new(col, cm.inputs['A']); cm.inputs['B'].default_value = (*mean, 1); col = cm.outputs['Result']
     if dye:   # the grain's light and dark only, about 1 on average, so the dye's colour is the wood's
         im = bpy.data.images.load(os.path.join(SCANS, f'{scan}-diff.jpg'), check_existing=True); px = im.pixels[:]
         avg = (sum(px[0::4]) * .2126 + sum(px[1::4]) * .7152 + sum(px[2::4]) * .0722) / (len(px) / 4)
         bw = nd.new('ShaderNodeRGBToBW'); ln.new(col, bw.inputs[0])
-        nm = nd.new('ShaderNodeMath'); nm.operation = 'MULTIPLY_ADD'; c = .5 if k < .3 else .7   # the dye calms a loud figure
+        nm = nd.new('ShaderNodeMath'); nm.operation = 'MULTIPLY_ADD'; c = (.5 if k < .3 else .7) * (1 - CALM)   # the dye calms a loud figure
         nm.inputs[1].default_value = c / max(.02, avg ** 2.2); nm.inputs[2].default_value = 1 - c; ln.new(bw.outputs[0], nm.inputs[0])
         cc = nd.new('ShaderNodeCombineXYZ')
         for i in range(3): ln.new(nm.outputs[0], cc.inputs[i])
@@ -352,15 +433,51 @@ def scanwood(name, scan, tint, k=.4, turn=0, dye=False, rails=False, coat=.8):
     rr = nd.new('ShaderNodeMapRange'); rr.inputs['To Min'].default_value = .3; rr.inputs['To Max'].default_value = .62
     bw = nd.new('ShaderNodeRGBToBW'); ln.new(rough, bw.inputs[0]); ln.new(bw.outputs[0], rr.inputs['Value']); ln.new(rr.outputs['Result'], bs.inputs['Roughness'])
     bw2 = nd.new('ShaderNodeRGBToBW'); ln.new(col, bw2.inputs[0])
-    bump = nd.new('ShaderNodeBump'); bump.inputs['Strength'].default_value = .12; bump.inputs['Distance'].default_value = .004; bump.invert = True
+    bump = nd.new('ShaderNodeBump'); bump.inputs['Strength'].default_value = .12 * (1 - .5 * CALM); bump.inputs['Distance'].default_value = .004; bump.invert = True
     ln.new(bw2.outputs[0], bump.inputs['Height']); ln.new(bump.outputs[0], bs.inputs['Normal'])
     return m
+
+# the won tray (Marcos, 17 Dec: "real light on the square, render it, the light comes from the square itself, not a
+# cheap gradient, it should also include the frame ... shall we do a red board"): RS_WIN=1 stains every wood of the tray
+# red, frame and squares, and the red square becomes a lamp: its face glows and a light sits just above it, so the
+# rails, the squares around it and the frame catch its light as they would. Its light is the room's: it is on in the
+# room's render only, so the tilt layers add the window over it.
+WIN = os.environ.get('RS_WIN') == '1'
+WIN_SCAN = {'light': dict(frame=('teak_veneer', (.84, .17, .14)), a=('cherry_veneer', (.66, .13, .11)), b=('rosewood_veneer1', (.6, .1, .1), .24, 90)),
+            'dark':  dict(frame=('teak_veneer', (.1, .01, .01), .4, 0, True), a=('cherry_veneer', (.3, .025, .025), .4, 0, True),
+                          b=('rosewood_veneer1', (.15, .012, .014), .24, 90, True))}
+WIN_GLOW = []   # (light, emission node, strength): put out for the window's renders
+def lamp(m, th, x, y):
+    """the red square as a light panel (Marcos, 18 Dec: "The shining light from the square still has a cheap 2d gradient
+    ... render that properly in 3d"): its face glows evenly, and an area light the size of the square lies on it facing
+    up, so its light spreads as a panel's does, over the pocket's walls, the rails and the frame, with no hot spot"""
+    nt = m.node_tree; nd = nt.nodes; out = nd.get('Material Output'); bs = nd.get('Principled BSDF')
+    em = nd.new('ShaderNodeEmission')
+    # lit from within, as veneer over a lamp: the glow is the red wood's own colour, grain and all, warmed
+    src = bs.inputs['Base Color'].links[0].from_socket if bs.inputs['Base Color'].links else None
+    tint = nd.new('ShaderNodeMix'); tint.data_type = 'RGBA'; tint.blend_type = 'MULTIPLY'; tint.inputs['Factor'].default_value = 1
+    tint.inputs['B'].default_value = (1, .62, .42, 1)
+    if src: nt.links.new(src, tint.inputs['A'])
+    else: tint.inputs['A'].default_value = (.55, .08, .05, 1)
+    # and a light's core runs hot (Marcos, 18 Dec: "Still the glowing square doesn't feel like light"): a warm white under
+    # the red, so the face burns pale at its brightest and only the light it throws stays red
+    hot = nd.new('ShaderNodeMix'); hot.data_type = 'RGBA'; hot.blend_type = 'ADD'; hot.inputs['Factor'].default_value = 1
+    nt.links.new(tint.outputs['Result'], hot.inputs['A']); hot.inputs['B'].default_value = (.35, .19, .11, 1)
+    nt.links.new(hot.outputs['Result'], em.inputs['Color'])
+    k = float(os.environ.get('RS_LAMPE', 3 if th == 'light' else 2.2)); em.inputs['Strength'].default_value = k
+    ad = nd.new('ShaderNodeAddShader'); nt.links.new(bs.outputs[0], ad.inputs[0]); nt.links.new(em.outputs[0], ad.inputs[1])
+    nt.links.new(ad.outputs[0], out.inputs['Surface'])
+    d = bpy.data.lights.new('Red square light', 'AREA'); d.shape = 'SQUARE'; d.size = S * .9; d.color = (1, .68, .54)
+    d.energy = float(os.environ.get('RS_LAMPW', 400 if th == 'light' else 160))
+    o = bpy.data.objects.new('Red square light', d); scene.collection.objects.link(o)
+    o.location = (x, y, .012); o.rotation_euler = (math.pi, 0, 0)   # an area light shines down its -Z: turned over, up
+    WIN_GLOW.append((o, em, k)); return o
 
 def build_board(th, pawn_col, goal_col):
     """the tray in one piece: a thick board, its rim standing proud of a well of sixteen squares, and below them a
     ledge of the rim's own wood with two pockets cut down to the squares: the pawn's and the red square"""
     t = THEMES[th]; objs = []
-    fw = scanwood(f'Frame {th}', *SCAN[th]['frame'], rails=True, coat=.65) if SCANS else boardwood(f'Frame {th}', *t['frame'])
+    fw = scanwood(f'Frame {th}', *(WIN_SCAN if WIN else SCAN)[th]['frame'], rails=True, coat=.65) if SCANS else boardwood(f'Frame {th}', *t['frame'])
     W = FIELD + 2 * RAIL; D = DEPTH + 2 * RAIL
     tray = rounded(W, D, CR, -T, RIM, 'Tray'); objs.append(tray)
     cutters = [rounded(FIELD + .01, FIELD + .01, .03, -.02, RIM + 1, 'Well', cy0=DEPTH/2 - FIELD/2)]
@@ -375,7 +492,10 @@ def build_board(th, pawn_col, goal_col):
     tray.data.materials.append(fw)
     for f in tray.data.polygons: f.use_smooth = True
     tray.modifiers.new('Normals', 'WEIGHTED_NORMAL')
-    if SCANS:
+    if SCANS and WIN:
+        ma = scanwood(f'Light squares {th}', *WIN_SCAN[th]['a']); mb = scanwood(f'Dark squares {th}', *WIN_SCAN[th]['b']); mr = scanwood(f'Red square {th}', *SCAN[th]['red'])
+        x, y = sq_center(4, goal_col); objs.append(lamp(mr, th, x, y))
+    elif SCANS:
         ma = scanwood(f'Light squares {th}', *SCAN[th]['a']); mb = scanwood(f'Dark squares {th}', *SCAN[th]['b']); mr = scanwood(f'Red square {th}', *SCAN[th]['red'])
     else:
         ma = boardwood(f'Light squares {th}', *t['a']); mb = boardwood(f'Dark squares {th}', *t['b'])
@@ -427,10 +547,13 @@ if 'layers' in WHAT:
             objs, cutters = build_board(th, int(key[0]), int(key[1])); card = glow_card(th); chome = card.location.copy()
             frame((0, -.25, -.1), 1120, 1290)
             def shot(name):
-                scene.render.filepath = os.path.join(OUT, 'layers', f'{th}-{key}-{name}.png'); bpy.ops.render.render(write_still=True)
+                if os.environ.get('RS_SHOTS') and name not in os.environ['RS_SHOTS'].split(): return
+                scene.render.filepath = os.path.join(OUT, 'layers', f'{th}-{key}{"w" if WIN else ""}-{name}.png'); bpy.ops.render.render(write_still=True)
             win.hide_render = card.hide_render = True; bg.inputs[1].default_value = sky
             for f in fills: f.hide_render = False
+            for o, em, k in WIN_GLOW: o.hide_render = False; em.inputs['Strength'].default_value = k
             shot('room')
+            for o, em, k in WIN_GLOW: o.hide_render = True; em.inputs['Strength'].default_value = 0
             win.hide_render = card.hide_render = False; bg.inputs[1].default_value = 0
             for f in fills: f.hide_render = True
             for name, (rx, ry) in TILT.items():
@@ -441,6 +564,7 @@ if 'layers' in WHAT:
             win.location = home; aim(win, (0, 0, 0)); bg.inputs[1].default_value = sky
             for f in fills: f.hide_render = False
             for o in objs + cutters + [card]: bpy.data.objects.remove(o, do_unlink=True)
+            WIN_GLOW.clear()
     sys.exit(0)
 
 # the room as the pieces see it, for the live board: a panorama from just above the middle of the squares, the window
@@ -559,6 +683,8 @@ if 'pieces' in WHAT:
             ('q', CRIMSON, BOX, 'red-q'),
             ('r', EBONY, EBONY, 'black-r'), ('b', EBONY, EBONY, 'black-b'), ('n', EBONY, EBONY, 'black-n'),
             ('q', EBONY, BOX, 'black-q')]
+    if os.environ.get('RS_PIECES'): jobs = [j for j in jobs if j[3] in os.environ['RS_PIECES'].split()]
+    if os.environ.get('RS_ANGLES'): FRAMES = [(f'a{a}', int(a)) for a in os.environ['RS_ANGLES'].split()]
     for kind, m, accent, name in jobs:
         r = make(kind, m, accent); kids = list(r.children)
         for fr, angle in FRAMES:
