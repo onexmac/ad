@@ -73,7 +73,7 @@ The Book of Hunny's text is copied here from `onexmac/seele` (once `onexmac/magi
   - Don't: copy one element's motion onto another; hang a ribbon from a corner; pull cloth to a shape it cannot reach at its own length.
 - The ribbon (`lib/hunny/drape.ts`) is a strip of short lengths kept at their length, carried on by their own speed and slowed by the air, which holds it broadside and lets it slip along itself, so it glides instead of swinging. It lies in one smooth sweep from the edge, tight at first and opening to about 80 degrees, its foot clear of the words.
 - Laid, it slides in flat from the right along the paragraph's first line and is let go as the slide eases off; its curve turns in from flat as a weight falls, so the cloth by the edge goes down first and the foot trails. A finger sliding the words carries it in flat the same way and lets it fall on letting go. Taken up, the band is drawn back over the edge and the cloth is dragged after it. A ribbon that comes to rest out of its curve works itself back into it.
-- The ribbon where you left off falls in the same way when you come back. In Pages nothing changed.
+- The ribbon where you left off falls in the same way when you come back. In Pages nothing changed. ([#544](https://github.com/onexmac/nerv/pull/544))
 
 ## 3.4.1 · 2026-12-17 20:27
 
