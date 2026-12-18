@@ -36,7 +36,7 @@ Open: none.
 Asked by Marcos, 17 Dec: "Hasshin so we can test it. It has telemetry for you right?"
 
 - On the portal, every result goes to /ad/cal35/results a beat after it changes: the four rates, where it ran, the screen, the pixel ratio and the browser's user agent (for the iOS version). Nothing else. Kept in the portal's Upstash, the newest 300 reports; a GET gives the last report of each of the newest 60 visits.
-- In the artifact, results still go to the artifact's own database, as in 0.1.0.
+- In the artifact, results still go to the artifact's own database, as in 0.1.0. ([#543](https://github.com/onexmac/nerv/pull/543))
 
 ## 0.1.0 · 2026-12-17 21:20
 
@@ -53,4 +53,4 @@ Asked by Marcos, 17 Dec: "Ok let's built a ad/cal35 just for the 129hz test"
 - Where it runs, at the top: Safari, the app on the home screen, embedded, a WebView, or Claude's artifact; with the screen size and pixel ratio.
 - The result, as one line to copy, with how to read it: 60 is Safari's default cap, 120 is ProMotion, and where Safari's flag is to try 120.
 - The panels scroll inside a still vvt frame (28 px, a 6 px gutter, 22 px panels); the version sits at the bottom right of the last panel and opens this list.
-- First push.
+- First push. ([#543](https://github.com/onexmac/nerv/pull/543))
