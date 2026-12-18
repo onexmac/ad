@@ -404,6 +404,8 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 #home::-webkit-scrollbar{display:none}
 #home[hidden]{display:none}
 .top{position:relative;z-index:2;transition:translate .28s ease}
+/* in the box, the header is carried by its scroll (game.js dock) */
+.top.docked{position:absolute;margin:0;box-sizing:border-box}
 .bar{z-index:3}
 /* the board flying to and from its tile (game.js, fly): the board above the box while it flies, the play view's
    other words out of the way, the box's other tiles fading in or out around it */

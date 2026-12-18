@@ -549,11 +549,29 @@ function show(v){
 // the puzzle box scrolls as one page (Marcos, 17 Dec: "the whole title should move with the puzzles, this fake indented
 // mask under the squiggle line looks awful"): the box runs from the frame's top, and the header rides its scroll, so
 // header, title and puzzles go up together and off the top of the frame, with no cut between them.
-{const top=document.querySelector('.top'),home=$('home');
- const tall=()=>rs.style.setProperty('--top-h',top.offsetHeight+'px');tall();addEventListener('resize',tall);
- home.addEventListener('scroll',()=>{if(view==='home'){top.style.transition='none';top.style.translate=`0 ${-home.scrollTop}px`}},{passive:true});
+// Pulled down, the header stuttered (Marcos, 18 Dec: "When swiping down on the menu the upper most header text
+// stutters"): it was moved by script from the scroll, a frame behind, and iOS's bounce runs off the main thread. Now, as
+// a finger or wheel starts on the box, the header is docked into the box at the very place it shows, so the box carries
+// it natively, bounce and all; leaving, it is undocked where it shows and eases home. One header, moved between parents.
+let undock=()=>{};
+{const top=document.querySelector('.top'),home=$('home');let docked=false;
+ const tall=()=>{if(!docked)rs.style.setProperty('--top-h',top.offsetHeight+'px')};tall();
+ const dock=()=>{
+  if(docked||view!=='home'||rs.classList.contains('flying'))return;
+  const hr=top.getBoundingClientRect(),mr=home.getBoundingClientRect();docked=true;
+  top.style.transition='none';top.style.translate='0px';top.classList.add('docked');
+  Object.assign(top.style,{top:hr.top-mr.top-home.clientTop+home.scrollTop+'px',left:hr.left-mr.left-home.clientLeft+'px',width:hr.width+'px'});
+  home.prepend(top);
+ };
+ undock=()=>{
+  if(!docked)return;docked=false;top.classList.remove('docked');for(const k of ['top','left','width'])top.style[k]='';
+  top.style.transition='none';top.style.translate=`0 ${-home.scrollTop}px`;rs.insertBefore(top,rs.firstElementChild);top.offsetHeight;
+ };
+ addEventListener('resize',()=>{undock();tall()});
+ for(const ev of ['touchstart','pointerdown','wheel'])home.addEventListener(ev,dock,{passive:true,capture:true});
+ home.addEventListener('scroll',()=>{if(view==='home'&&!docked){top.style.transition='none';top.style.translate=`0 ${-home.scrollTop}px`}},{passive:true});
  // leaving the box, the header comes home with the fade; coming back, it takes the box's scroll again
- const was=show;show=v=>{if(v===view)return;top.style.transition='';top.style.translate=v==='home'?`0 ${-home.scrollTop}px`:'';was(v)}}
+ const was=show;show=v=>{if(v===view)return;undock();top.style.transition='';top.style.translate=v==='home'?`0 ${-home.scrollTop}px`:'';was(v)}}
 // the board and its tile are one thing (Marcos, 17 Dec: "When going back home the board should convert itself into the
 // flat one that represents it and go into it. When coming back or opening the puzzle the pieces fly into the board"):
 // going home, the board shrinks and flies into its tile in the box, handing over to the flat tile as it lands; coming
@@ -573,6 +591,7 @@ const sstep=(a,b,t)=>{const x=Math.min(1,Math.max(0,(t-a)/(b-a)));return x*x*(3-
 const OUT={move:under(14,.7),tip:under(12,.62),end:.8},HOME={pop:.13,move:crit(13),tip:crit(12),end:.79};
 function fly(toHome,i){
  const home=$('home'),play=$('play'),shell=document.querySelector('.board-shell'),top=document.querySelector('.top');
+ undock();
  if(reduce.matches||busy&&!toHome){if(toHome){shelf();show('home')}else{if(i!==index)open(i);show('play')}return}
  clearTimeout(eatTimer);for(const c of board.querySelectorAll('.arrive'))c.classList.remove('arrive');
  if(toHome)shelf();
@@ -620,7 +639,7 @@ function fly(toHome,i){
  const swapAt=setTimeout(()=>{view=toHome?'home':'play';tally();rs.classList.remove('swap')},Math.round(T*.42));
  requestAnimationFrame(()=>requestAnimationFrame(now0=>{
   t0=now0;rs.classList.add(toHome?'to-home':'to-play');rs.classList.remove('pre-home','pre-play');
-  top.style.transition='';top.style.translate=toHome?`0 ${-home.scrollTop}px`:'';
+  undock();top.style.transition='';top.style.translate=toHome?`0 ${-home.scrollTop}px`:'';
   if(!toHome)gather(FLY*.5);
   const step=now=>{const t=clock(now);put(t);if(t*1000<T||window.__rqFlyT!=null)requestAnimationFrame(step);else done()};
   requestAnimationFrame(step);
