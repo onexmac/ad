@@ -30,13 +30,17 @@ const pad=i=>String(i+1).padStart(2,'0');
 // Stars (Marcos, 17 Dec: "if I can eat all the blacks and don't suffer any losses the better for me"): one for the red
 // square; the second for material as good as the best win's (black taken less white lost); the third for that within
 // its moves too. A quick win that loses pieces, or leaves black's standing, stays at one star.
+// material counts wherever a piece can be won or lost: black to take, or a rising block that crushes what stands on it
+// (Marcos, 18 Dec: "There was some material lost here due to the blocks": the stars and efficiency counted the loss, the
+// material line showed a dash)
+const stakes=()=>/[nbrq]/.test(p.start)||!!(p.rise||[]).length||took>0||gave>0;
 const starsFor=m=>took-gave<p.take-p.lose?1:m>p.par?2:3;
 let resultTimer;
 function showResult(){
  const st=starsFor(count);
  [...$('stars').children].forEach((s,k)=>s.classList.toggle('on',k<st));$('stars').setAttribute('aria-label',st+' of 3 stars');
  const sign=v=>(v>0?'+':v<0?'−':'')+Math.abs(v);
- $('rEaten').innerHTML=/[nbrq]/.test(p.start)?`${sign(took-gave)}<small> / ${sign(p.take-p.lose)}</small>`:'—';$('rMoves').innerHTML=`${count}<small> / ${p.par}</small>`;$('rEff').textContent=score(count)+'%';
+ $('rEaten').innerHTML=stakes()?`${sign(took-gave)}<small> / ${sign(p.take-p.lose)}</small>`:'—';$('rMoves').innerHTML=`${count}<small> / ${p.par}</small>`;$('rEff').textContent=score(count)+'%';
  const H=$('result').firstElementChild.offsetHeight,shell=document.querySelector('.board-shell').getBoundingClientRect();
  // the card pushes the board up rather than cover it, as far as the room under the puzzle's label allows
  const room=shell.top-$('label').getBoundingClientRect().bottom-6,need=shell.bottom-($('bar').getBoundingClientRect().top-H)+10;
@@ -76,7 +80,7 @@ function tally(){
  }else{
   const out=ending||(!busy&&stuck(state,p)),gone=out&&lost(state);
   $('big').textContent=gone?(taken[0]==='@'?'Queen':'Pawn')+(taken[1]==='k'?' kicked out':' taken'):out?'No moves':count===1?'1 move':count+' moves';const hero=Math.max(state.indexOf('*'),state.indexOf('@')),seen=!out&&!busy&&hero>=0&&attacked(state,p,hero);
-  $('small').textContent=evaText&&!out?evaText:out?'Setting up again':seen?(state[hero]==='@'?'Queen':'Pawn')+' under attack':/[nbrq]/.test(p.start)?`Taken ${took} · lost ${gave}`:'Fewest '+p.par;
+  $('small').textContent=evaText&&!out?evaText:out?'Setting up again':seen?(state[hero]==='@'?'Queen':'Pawn')+' under attack':stakes()?`Taken ${took} · lost ${gave}`:'Fewest '+p.par;
  }
  $('reset').disabled=view==='home';window.resetGlyph?.();
  $('reset').setAttribute('aria-label',atStart()?(index?'Back to the previous puzzle':'Back to the menu'):'Reset (slide left)');
