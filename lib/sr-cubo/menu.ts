@@ -3,7 +3,9 @@
 // whiter, like light version colors of hunny app"). Our own, in that spirit, all on the tower's pixel:
 // - A title screen on black: the name in big letters built as the cubes are (./font.ts, logo), Sr. Cubo at twice the
 //   pixel, blinking, and a menu of bold capitals with a pointer blinking at the chosen one.
-// - Play on black: a key for the menu and the count of moves on top, the tower in its dark well, Mix and Reset below.
+// - Play on black (Marcos, 18 Dec: "menu buttons go on top, big bottom buttons are, cargo, flip and ship"): the menu key,
+//   the time and the score on top; the warehouse in its dark well, and the truck under it, brought up by Flip; three
+//   big keys at the foot, lit like lamps when on: Cargo, Flip and Ship, which goes on a slide.
 // - Pop-ups in Hunny's light colours (paper, honey, ink): a header with the name and a key to close, bold labels in
 //   the accent, white cards with an ink line, honey keys lit along the top and shaded along the foot. Each opens out
 //   of the key that called it in two moves of the same box (2xpop: out to its width, then up to its height, a touch
@@ -12,12 +14,33 @@
 // Colours are tokens in tower.css (.sc-b); text takes a colour class.
 import { harmonics } from "../harmonics";
 import { logo, pixText } from "./font";
-import { box, el, RADIUS, three, type Chrome } from "./pix";
+import { box, el, RADIUS } from "./pix";
 import { buzz, feel } from "./prefs";
 import { LOOK, SHADES, type Mood } from "./skins";
 import { clack, wake } from "./sound";
 
 type Box4 = [number, number, number, number];
+/** What the interface asks of the game. */
+export type Game = {
+  start(): void; restart(): void; quit(): void;
+  cargo(on: boolean): void; flip(on: boolean): void;
+  ship(): void; canShip(): boolean;
+};
+export type Chrome = {
+  stage: HTMLElement; panel: HTMLElement; tower: HTMLElement; truck: HTMLElement;
+  edge: { u: number; px: number };                        // what the panel adds round the tower on each side
+  uiW: number;                                            // how many pixels across the interface needs
+  fit(u: number, pad: number): void;                      // corners, once the pixel is known
+  stop(): void;
+  score(n: number): void; time(s: number): void;
+  lamp(which: "cargo" | "flip", on: boolean): void;       // (the game turning one off: Cargo, when the truck flips)
+  full(on: boolean): void;                                // the truck full: Ship shines
+  float(text: string, x: number, y: number): void;        // points, rising off a place in the frame
+  busy(): boolean;                                        // the title or a pop-up is up: the clock stops
+  over(score: number, best: number): void;
+};
+const pad5 = (n: number) => String(n).padStart(5, "0");
+const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 type Rect = { x: number; y: number; w: number; h: number };
 const all = (k: number): Box4 => [k, k, k, k];
 
@@ -30,8 +53,8 @@ function honeyKey(label: string | HTMLElement, aria: string, cls = "") {
   return { wrap, key };
 }
 
-export function cubeDesk(frame: HTMLElement): Chrome {
-  let u = 3, n = 0;
+export function cubeDesk(frame: HTMLElement, game: Game): Chrome {
+  let u = 3, points = 0;
   const timers = new Set<number>();
   const later = (ms: number, f: () => void) => { const t = window.setTimeout(() => { timers.delete(t); f(); }, ms); timers.add(t); return t; };
   const snap = (v: number) => Math.round(v / u) * u;
@@ -41,22 +64,93 @@ export function cubeDesk(frame: HTMLElement): Chrome {
     if (done) later(33 * 4 + 1, done);
   };
 
-  // ---- play, on black
+  // ---- play, on black: the menu key, the time, the score
   const page = el("div", "sc-page"), hud = el("header", "sc-hud");
   const menuKey = honeyKey(pixText("‖", { cls: "sc-t-key", shadow: false }), "Menu", "sc-menu");
-  const moves = el("div", "sc-moves");
-  hud.append(menuKey.wrap, moves);
-  const stage = el("main", "sc-stage"), panel = el("div", "sc-panel sc-box"), tower = el("div", "sc-tower");
-  panel.append(tower); stage.append(panel);
+  const timeBox = el("div", "sc-time"), scoreBox = el("div", "sc-score");
+  hud.append(menuKey.wrap, timeBox, scoreBox);
+  // the warehouse in its well, and the truck under it (Flip brings it up and pushes the warehouse out over the top)
+  const stage = el("main", "sc-stage"), panel = el("div", "sc-panel sc-wh sc-box"), tower = el("div", "sc-tower");
+  const truck = el("div", "sc-panel sc-truck sc-box");
+  panel.append(tower); stage.append(panel, truck);
+  // ---- the foot: Cargo, Flip and Ship, big, lit like lamps when on
   const foot = el("footer", "sc-bar");
-  const mix = honeyKey("Mix", "Mix", "sc-key-l"), reset = honeyKey("Reset", "Reset", "sc-key-r");
-  foot.append(mix.wrap, reset.wrap);
+  const cargo = honeyKey("CARGO", "Cargo", "sc-lamp sc-key-l"), flip = honeyKey("FLIP", "Flip", "sc-lamp");
+  const ship = honeyKey("SHIP", "Ship (slide left)", "sc-lamp sc-ship sc-key-r");
+  const slot = el("span", "sc-slot"), track = el("div", "sc-track sc-box");
+  track.append(pixText("◀ SLIDE TO SHIP", { cls: "sc-t-mute", bold: true }));
+  slot.append(ship.wrap);
+  foot.append(track, cargo.wrap, flip.wrap, slot);
   page.append(hud, stage, foot);
   frame.append(page);
-  const count = (k: number) => {
-    n = k;
-    moves.replaceChildren(pixText("Moves", { cls: "sc-t-mute" }), pixText(three(k), { cls: "sc-t-white", bold: true }));
+  const on = { cargo: false, flip: false };
+  const lamp = (which: "cargo" | "flip", v: boolean) => {
+    on[which] = v;
+    (which === "cargo" ? cargo : flip).wrap.classList.toggle("sc-on", v);
+    if (which === "flip") stage.classList.toggle("sc-flipped", v);
   };
+  cargo.key.addEventListener("click", () => { wake(); buzz.select(); clack(on.cargo ? 0.9 : 1.3, true); lamp("cargo", !on.cargo); game.cargo(on.cargo); });
+  flip.key.addEventListener("click", () => { wake(); buzz.select(); clack(on.flip ? 0.9 : 1.3, true); lamp("flip", !on.flip); game.flip(on.flip); });
+  const score = (n: number) => {
+    points = n;
+    scoreBox.replaceChildren(pixText("SCORE", { cls: "sc-t-mute" }), pixText(pad5(n), { cls: "sc-t-white", bold: true }));
+  };
+  const time = (secs: number) => {
+    timeBox.replaceChildren(pixText(clock(Math.max(0, Math.ceil(secs))), { cls: secs <= 10 ? "sc-t-honey" : "sc-t-white", bold: true }));
+    timeBox.classList.toggle("sc-low", secs <= 10 && secs > 0);
+  };
+
+  // ---- Ship goes on a slide, as Red Queen's reset does (Marcos, 18 Dec: "Ship does the same trick as reset a puzzle on
+  // red queen, tapping it hints that's a slider, sliding it confirms"): a tap pushes the key out a little and back, the
+  // track showing under it; pulled left the key stretches along the track, ticking at each quarter, ready from half
+  // way, where letting go ships; short of that it folds back. One element: the key itself grows.
+  {
+    const TAP = 4, NUDGE = 10, ARMED = 1600, TAPPED = 1100;
+    let g: null | { id: number; x: number; s: number; tick: number } = null, K = 0, foldT = 0;
+    const reach = () => Math.max(0, slot.getBoundingClientRect().right - track.getBoundingClientRect().left - K);
+    const knob = (s: number, how: "drag" | "back" | "slam") => {
+      const m = reach(), w = snap(K + Math.min(s, m));
+      ship.wrap.style.transition = how === "drag" ? "none" : `width ${how === "slam" ? 0.18 : 0.3}s steps(${how === "slam" ? 3 : 6}, end)`;
+      ship.wrap.style.width = `${w}px`;
+      foot.classList.toggle("sc-ready", s >= m * 0.5);
+    };
+    const disarm = () => { clearTimeout(foldT); knob(0, "back"); foot.classList.remove("sc-ready"); later(320, () => { if (!g) foot.classList.remove("sc-armed"); }); };
+    ship.key.addEventListener("pointerdown", (e) => {
+      if (!e.isPrimary || g) return;
+      wake();
+      if (!game.canShip()) { buzz.error(); clack(0.6, true); return; }
+      e.preventDefault();
+      clearTimeout(foldT);
+      K = K || ship.wrap.offsetWidth;
+      ship.key.setPointerCapture(e.pointerId);
+      g = { id: e.pointerId, x: e.clientX, s: 0, tick: 0 };
+      foot.classList.add("sc-armed");
+      knob(0, "drag"); buzz.select();
+    });
+    ship.key.addEventListener("pointermove", (e) => {
+      if (!g || e.pointerId !== g.id) return;
+      g.s = Math.max(0, g.x - e.clientX);
+      knob(g.s, "drag");
+      const t = Math.floor(Math.min(1, g.s / Math.max(1, reach())) * 4);
+      if (t !== g.tick && t > 0) { buzz.select(); clack(1 + t * 0.15, true); g.tick = t; }
+    });
+    const up = (e: PointerEvent) => {
+      if (!g || e.pointerId !== g.id) return;
+      const s = g.s;
+      g = null;
+      if (s < TAP) {
+        // a tap: the hint, out and back, and the track stays a moment
+        knob(NUDGE * u, "slam"); later(180, () => { if (!g) knob(0, "back"); });
+        foldT = later(TAPPED, disarm);
+      } else if (s >= reach() * 0.5) {
+        knob(reach(), "slam"); buzz.select(); clack(1.6, true);
+        later(300, () => { game.ship(); disarm(); });
+      } else { knob(0, "back"); foot.classList.remove("sc-ready"); foldT = later(ARMED, disarm); }
+    };
+    ship.key.addEventListener("pointerup", up);
+    ship.key.addEventListener("pointercancel", up);
+    ship.key.addEventListener("click", (e) => { if (e.detail === 0 && game.canShip()) game.ship(); });   // (a keyboard press ships at once)
+  }
 
   // ---- the title screen, over the play
   const title = el("div", "sc-titles");
@@ -86,8 +180,8 @@ export function cubeDesk(frame: HTMLElement): Chrome {
   const blinkHero = () => { face("blink"); later(150, () => face("smile")); later(1600 + Math.random() * 2400, blinkHero); };
   later(1800, blinkHero);
 
-  function play() { fade(title, 1, 0, () => { title.hidden = true; }); }
-  function toTitle() { title.hidden = false; title.style.opacity = "0"; choose(0); fade(title, 0, 1); }
+  function play() { game.start(); fade(title, 1, 0, () => { title.hidden = true; }); }
+  function toTitle() { game.quit(); title.hidden = false; title.style.opacity = "0"; choose(0); fade(title, 0, 1); }
 
   // ---- pop-ups
   const layer = el("div", "sc-layer");
@@ -131,7 +225,7 @@ export function cubeDesk(frame: HTMLElement): Chrome {
     return () => cancelAnimationFrame(raf);
   }
 
-  function openPanel(label: string, fill: (body: HTMLElement, W: number) => void, from: HTMLElement | null) {
+  function openPanel(label: string, fill: (body: HTMLElement, W: number) => void, from: HTMLElement | null, onClose?: () => void) {
     shut?.(true);
     const back = el("div", "sc-back"), pop = el("div", "sc-pop sc-box"), inner = el("div", "sc-pop-in");
     const head = el("div", "sc-pop-head"), body = el("div", "sc-pop-body");
@@ -160,6 +254,7 @@ export function cubeDesk(frame: HTMLElement): Chrome {
     const close = (now = false) => {
       if (shut !== close) return;
       shut = null;
+      onClose?.();
       stopFly();
       if (now) { back.remove(); pop.remove(); if (!shut) layer.classList.remove("sc-up"); return; }
       clack(1.1, true);
@@ -201,9 +296,10 @@ export function cubeDesk(frame: HTMLElement): Chrome {
 
   function pause(from: HTMLElement) {
     openPanel("Paused", (body) => {
-      body.append(row(label("Moves"), pixText(three(n), { cls: "sc-t-head", bold: true })));
+      body.append(row(label("Score"), pixText(pad5(points), { cls: "sc-t-head", bold: true })));
       body.append(card(
         wide("Resume", () => shut?.()),
+        wide("Restart", () => { shut?.(); later(200, () => game.restart()); }),
         wide("How to play", () => how(menuKey.key)),
         wide("Options", () => options(menuKey.key)),
         wide("Title screen", () => { shut?.(); later(200, toTitle); }),
@@ -213,9 +309,11 @@ export function cubeDesk(frame: HTMLElement): Chrome {
   function how(from: HTMLElement) {
     openPanel("How to play", (body, w) => {
       body.append(label("Turning"));
-      body.append(card(text("Tap near an edge: that line moves a step toward it. Drag a line to slide it as far as you like.", w)));
-      body.append(label("Sr. Cubo"));
-      body.append(card(text("Two wide, never split. Sideways he moves two steps at once; up and down he goes round whole.", w)));
+      body.append(card(text("Tap near an edge: its line steps. Drag a line to slide it.", w)));
+      body.append(label("Cubos"));
+      body.append(card(text("Hold Sr. Cubo: he makes a box of one colour. Bigger, more points.", w)));
+      body.append(label("Cargo"));
+      body.append(card(text("Cargo on: tap a lit cubo to load it. Slide Ship to send the truck for time.", w)));
     }, from);
   }
   function options(from: HTMLElement) {
@@ -224,25 +322,51 @@ export function cubeDesk(frame: HTMLElement): Chrome {
       body.append(card(row(text("Clacks", w - 30), toggle(() => feel.sound, (v) => { feel.sound = v; }))));
       body.append(label("Haptics"));
       body.append(card(row(text("Taps", w - 30), toggle(() => feel.haptics, (v) => { feel.haptics = v; }))));
-      body.append(label("Tower"));
-      body.append(card(text("A fresh mix, from where it stands.", w), wide("Mix", () => { shut?.(); later(220, () => mix.key.click()); })));
     }, from);
+  }
+  // time's up: the score and the best, again or back to the title (closing it is the title too)
+  function over(n: number, best: number) {
+    let chose = false;
+    const close = openPanel("Time's up", (body) => {
+      body.append(row(label("Score"), pixText(pad5(n), { cls: "sc-t-head", bold: true })));
+      body.append(row(label("Best"), pixText(pad5(best), { cls: "sc-t-head", bold: true })));
+      body.append(card(
+        wide("Play again", () => { chose = true; shut?.(); later(200, () => game.restart()); }),
+        wide("Title screen", () => { chose = true; shut?.(); later(200, toTitle); }),
+      ));
+    }, null, () => { if (!chose) later(200, toTitle); });
+    return close;
   }
   menuKey.key.addEventListener("click", () => { wake(); pause(menuKey.wrap); });
 
   return {
-    stage, panel, tower, mix: mix.key, reset: reset.key, count,
+    stage, panel, tower, truck,
     edge: { u: 1, px: 0 },
     uiW: 70,
     fit(nu, pad) {
       u = nu;
-      // the keys at the foot sit in the frame's bottom corners: that corner's curve drawn in by their distance, in
-      // stairs; the menu key under the frame's straight top keeps its own; the well holds the cubes' step and a rim
+      // the keys at the foot's ends sit in the frame's bottom corners: that corner's curve drawn in by their distance,
+      // in stairs; the others keep their own; the wells hold the cubes' step and a rim
       const kb = Math.max(1, Math.round(harmonics(RADIUS, 4 * u, u) / u)), w = Math.round(1 + pad / u + 1);
-      box(mix.wrap, [1, 1, 1, kb], u); box(reset.wrap, [1, 1, kb, 1], u);
+      box(cargo.wrap, [1, 1, 1, kb], u); box(flip.wrap, all(1), u); box(ship.wrap, [1, 1, kb, 1], u);
+      box(track, [1, 1, kb, kb], u);
       box(menuKey.wrap, all(1), u);
-      box(panel, all(w), u);
+      box(panel, all(w), u); box(truck, all(w), u);
+      ship.wrap.style.width = "";
+      slot.style.width = `${ship.wrap.offsetWidth}px`;
     },
+    score, time, lamp,
+    full(v) { ship.wrap.classList.toggle("sc-shine", v); },
+    float(t, x, y) {
+      const f = pixText(t, { cls: "sc-t-honey", bold: true });
+      f.classList.add("sc-float");
+      f.style.left = `${snap(x)}px`; f.style.top = `${snap(y)}px`;
+      frame.append(f);
+      for (let k = 1; k <= 8; k++) later(60 * k, () => { f.style.transform = `translate(-50%, ${-k * u}px)`; if (k > 4) f.style.opacity = String((8 - k) / 4); });
+      later(60 * 9, () => f.remove());
+    },
+    busy: () => !title.hidden || layer.classList.contains("sc-up"),
+    over,
     stop() { for (const t of timers) clearTimeout(t); timers.clear(); shut?.(true); },
   };
 }

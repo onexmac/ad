@@ -24,7 +24,6 @@ html, body { margin: 0; background: #000; }
 .sc-cell.sc-cubo { width: calc(var(--cell) * 2 + var(--gap)); }
 .sc-bar { flex: none; display: flex; align-items: center; justify-content: space-between; box-sizing: border-box; }
 .sc-key { border: 0; padding: 0; font: inherit; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
-.sc-count b { font-weight: inherit; }
 
 /* behind the tower: an empty socket at every place */
 .sc-ground { position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
@@ -55,24 +54,80 @@ html, body { margin: 0; background: #000; }
 .sc-t-accent { --tf: var(--hp-accent); --ts: var(--hp-hunny); }
 .sc-t-ink { --tf: var(--hp-ink); --ts: var(--hp-rule); }
 
-/* play: the menu key and the moves on top, the well, Mix and Reset below */
-.sc-b { --key-shadow: var(--honey-sh); }
-.sc-b .sc-hud { flex: none; display: flex; align-items: center; justify-content: space-between; padding: calc(var(--u) * 3) calc(var(--u) * 4) 0; }
-.sc-b .sc-moves { display: flex; align-items: flex-end; gap: calc(var(--u) * 3); }
+/* play: the menu key, the time and the score on top; the warehouse's well, and the truck's under it; Cargo, Flip and
+   Ship below */
+.sc-b { --key-shadow: var(--honey-sh); --lamp: #6e5218; --lamp-hi: #8a6a26; --lamp-lo: #4e390e; --lamp-ink: #2a2015;
+  --glow: rgba(246, 196, 83, 0.75); --red: #ff3b4e; --red-glow: rgba(255, 59, 78, 0.85); --seg: #e0e7f4; --seg-off: #3a3d4e; }
+.sc-b .sc-hud { flex: none; display: flex; align-items: center; justify-content: space-between; gap: calc(var(--u) * 3); padding: calc(var(--u) * 3) calc(var(--u) * 4) 0; }
+.sc-time { display: flex; }
+.sc-time.sc-low { animation: sc-blink 0.5s steps(1, end) infinite; }
+.sc-score { display: flex; flex-direction: column; align-items: flex-end; gap: var(--u); }
+@keyframes sc-blink { 50% { opacity: 0.35; } }
 .sc-b .sc-panel { --box-line: var(--rim); --box-fill: var(--well); padding: var(--u); }
-.sc-b .sc-bar { height: calc(var(--u) * 16); padding: 0 calc(var(--u) * 4); }
+.sc-b .sc-bar { position: relative; height: calc(var(--u) * 20); padding: 0 calc(var(--u) * 4); }
+/* the two views: Flip brings the truck up from below, growing in out of a fade, and pushes the warehouse up and out
+   over the top, shrinking into one; off, the other way round */
+.sc-stage { position: relative; }
+.sc-wh, .sc-truck { transition: transform 0.32s steps(8, end), opacity 0.32s steps(4, end); }
+.sc-b .sc-truck { padding: var(--u) calc(var(--u) * 3) var(--u) var(--u); }
+.sc-truck { position: absolute; display: flex; gap: calc(var(--u) * 3); opacity: 0; transform: translateY(45%) scale(0.7); pointer-events: none; }
+.sc-flipped .sc-wh { opacity: 0; transform: translateY(-45%) scale(0.7); pointer-events: none; }
+.sc-flipped .sc-truck { opacity: 1; transform: none; pointer-events: auto; }
+/* the truck's bed: an empty socket at every free place, its loads over them */
+.sc-bed { position: relative; }
+.sc-sock { position: absolute; background: var(--belt-lo); box-shadow: inset 0 0 0 var(--u) var(--belt); }
+.sc-load { position: absolute; transform-origin: 50% 100%; }
+.sc-load svg { display: block; width: 100%; height: 100%; }
+.sc-pop-in { animation: sc-pop-in 0.36s steps(6, end); }
+.sc-drop { animation: sc-drop 0.42s steps(7, end); }
+.sc-away { transition: transform 0.4s steps(8, end), opacity 0.4s steps(4, end); transform: translateX(calc(var(--u) * 60)); opacity: 0; }
+@keyframes sc-pop-in { 0% { transform: scale(0.3); } 70% { transform: scale(1.08); } 100% { transform: none; } }
+@keyframes sc-drop { 0% { transform: translateY(calc(var(--u) * -30)); opacity: 0; } 60% { transform: translateY(calc(var(--u) * 2)); opacity: 1; } 100% { transform: none; } }
+/* the gauge: ten segments in an outline, lit from the foot up, the empty ones dotted; full, it shines */
+.sc-gauge { flex: none; width: calc(var(--u) * 8); display: flex; flex-direction: column; gap: var(--u); padding: var(--u); box-sizing: border-box;
+  box-shadow: inset 0 0 0 var(--u) var(--seg); }
+.sc-seg { flex: 1; display: block; margin: 0 var(--u);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2 2' shape-rendering='crispEdges'%3E%3Crect width='1' height='1' fill='%235a5e72'/%3E%3C/svg%3E") 0 0 / calc(var(--u) * 2) calc(var(--u) * 2); }
+.sc-seg.sc-on { background: var(--seg); }
+.sc-gauge.sc-full { animation: sc-shine 0.8s steps(2, end) infinite; }
+.sc-gauge.sc-full .sc-seg.sc-on { background: var(--honey); }
+@keyframes sc-shine { 50% { filter: drop-shadow(0 0 calc(var(--u) * 2) var(--glow)); } }
+/* the foot's keys: lamps, dark when off and lit, glowing, when on; Ship shines when the truck is full */
+.sc-b .sc-bar .sc-keyw .sc-key { padding: calc(var(--u) * 4) calc(var(--u) * 5) calc(var(--u) * 5); }
+.sc-lamp:not(.sc-on):not(.sc-shine) .sc-key::before { background: linear-gradient(var(--lamp-hi) 0 var(--u), var(--lamp) var(--u) calc(100% - var(--u) * 2), var(--lamp-lo) calc(100% - var(--u) * 2)); }
+.sc-lamp:not(.sc-on):not(.sc-shine) .sc-key .sc-tx { opacity: 0.6; }
+.sc-lamp.sc-on { filter: drop-shadow(0 0 calc(var(--u) * 2) var(--glow)); }
+.sc-lamp.sc-shine { animation: sc-shine 0.8s steps(2, end) infinite; }
+/* Ship's slide: the key stretches left along a track laid over the other keys; ready from half way */
+.sc-slot { position: relative; display: block; height: 100%; }
+.sc-slot .sc-ship { position: absolute; right: 0; top: 50%; translate: 0 -50%; z-index: 2; }
+.sc-b .sc-slot .sc-ship .sc-key { width: 100%; box-sizing: border-box; justify-content: flex-end; }
+.sc-track { position: absolute; z-index: 1; left: calc(var(--u) * 4); right: calc(var(--u) * 4); top: 50%; translate: 0 -50%;
+  height: calc(var(--u) * 17); --box-line: var(--rim); --box-fill: var(--well); display: flex; align-items: center; padding-left: calc(var(--u) * 5);
+  opacity: 0; pointer-events: none; transition: opacity 0.12s steps(3, end); }
+.sc-armed .sc-track { opacity: 1; }
+.sc-bar.sc-ready .sc-ship.sc-lamp .sc-key .sc-tx { opacity: 1; }
+.sc-bar.sc-ready .sc-ship.sc-lamp .sc-key::before { background: linear-gradient(var(--white) 0 var(--u), var(--honey-hi) var(--u) calc(100% - var(--u) * 2), var(--honey) calc(100% - var(--u) * 2)); }
+/* Cargo on: the cubos that fit lit, the ones that don't flashing red; one tapped that won't go shakes */
+.sc-lit svg { filter: drop-shadow(var(--u) 0 0 var(--honey)) drop-shadow(calc(var(--u) * -1) 0 0 var(--honey))
+  drop-shadow(0 var(--u) 0 var(--honey)) drop-shadow(0 calc(var(--u) * -1) 0 var(--honey)) drop-shadow(0 0 calc(var(--u) * 2) var(--glow)); }
+.sc-nofit svg { animation: sc-nofit 0.6s steps(1, end) infinite; }
+@keyframes sc-nofit { 0% { filter: drop-shadow(0 0 calc(var(--u) * 2) var(--red-glow)) drop-shadow(var(--u) 0 0 var(--red)) drop-shadow(calc(var(--u) * -1) 0 0 var(--red)); } 50% { filter: none; } }
+.sc-nope { animation: sc-nope 0.3s steps(6, end); }
+@keyframes sc-nope { 25% { translate: calc(var(--u) * -2) 0; } 75% { translate: calc(var(--u) * 2) 0; } }
+/* points rising off where they were made */
+.sc-float { position: absolute; z-index: 7; pointer-events: none; transform: translate(-50%, 0); white-space: nowrap; }
 
 /* the belts under the rows: rugged rubber, raised treads in staggered pairs (a lit pixel, its shadow under it), in
-   stairs at the ends where it turns round; it rolls in steps as its row lands. Over the treads, a column of
-   chevrons a place apart, resting in the gaps between the squares, pointing the way the belt last went (.sc-belt-l:
-   left) */
+   stairs at the ends where it turns round; it rolls in steps as its row lands. Over the treads, one big chevron a
+   place, in the middle of the place, pointing the way the belt last went (.sc-belt-l: left) */
 .sc-belt { position: absolute; clip-path: var(--out); background-color: var(--belt);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 5' shape-rendering='crispEdges'%3E%3Crect width='2' height='5' fill='%2322232b'/%3E%3Crect x='0' y='1' width='1' height='1' fill='%237a7f96'/%3E%3Crect x='1' y='2' width='1' height='1' fill='%237a7f96'/%3E%3Crect x='0' y='3' width='1' height='1' fill='%237a7f96'/%3E%3C/svg%3E"),
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 20' shape-rendering='crispEdges'%3E%3Crect x='5' y='4' width='2' height='1' fill='%234a4e62'/%3E%3Crect x='5' y='15' width='2' height='1' fill='%234a4e62'/%3E%3Crect x='6' y='5' width='2' height='1' fill='%234a4e62'/%3E%3Crect x='6' y='14' width='2' height='1' fill='%234a4e62'/%3E%3Crect x='7' y='6' width='2' height='1' fill='%234a4e62'/%3E%3Crect x='7' y='13' width='2' height='1' fill='%234a4e62'/%3E%3Crect x='8' y='7' width='2' height='1' fill='%234a4e62'/%3E%3Crect x='8' y='12' width='2' height='1' fill='%234a4e62'/%3E%3Crect x='9' y='8' width='2' height='1' fill='%234a4e62'/%3E%3Crect x='9' y='11' width='2' height='1' fill='%234a4e62'/%3E%3Crect x='10' y='9' width='2' height='1' fill='%234a4e62'/%3E%3Crect x='10' y='10' width='2' height='1' fill='%234a4e62'/%3E%3C/svg%3E"),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 4' shape-rendering='crispEdges'%3E%3Crect width='2' height='1' fill='%233d3f4c'/%3E%3Crect y='1' width='2' height='1' fill='%23121318'/%3E%3Crect x='2' y='2' width='2' height='1' fill='%233d3f4c'/%3E%3Crect x='2' y='3' width='2' height='1' fill='%23121318'/%3E%3C/svg%3E");
-  background-size: calc(var(--u) * 18) calc(var(--u) * 5), calc(var(--u) * 4) calc(var(--u) * 4);
+  background-size: calc(var(--u) * 18) calc(var(--u) * 20), calc(var(--u) * 4) calc(var(--u) * 4);
   box-shadow: inset 0 var(--u) 0 var(--belt-rim), inset 0 calc(var(--u) * -1) 0 var(--belt-lo);
   transition: background-position-x 0.24s steps(7, end); }
-.sc-belt.sc-belt-l { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 5' shape-rendering='crispEdges'%3E%3Crect width='2' height='5' fill='%2322232b'/%3E%3Crect x='1' y='1' width='1' height='1' fill='%237a7f96'/%3E%3Crect x='0' y='2' width='1' height='1' fill='%237a7f96'/%3E%3Crect x='1' y='3' width='1' height='1' fill='%237a7f96'/%3E%3C/svg%3E"),
+.sc-belt.sc-belt-l { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 20' shape-rendering='crispEdges'%3E%3Crect x='9' y='4' width='2' height='1' fill='%234a4e62'/%3E%3Crect x='9' y='15' width='2' height='1' fill='%234a4e62'/%3E%3Crect x='8' y='5' width='2' height='1' fill='%234a4e62'/%3E%3Crect x='8' y='14' width='2' height='1' fill='%234a4e62'/%3E%3Crect x='7' y='6' width='2' height='1' fill='%234a4e62'/%3E%3Crect x='7' y='13' width='2' height='1' fill='%234a4e62'/%3E%3Crect x='6' y='7' width='2' height='1' fill='%234a4e62'/%3E%3Crect x='6' y='12' width='2' height='1' fill='%234a4e62'/%3E%3Crect x='5' y='8' width='2' height='1' fill='%234a4e62'/%3E%3Crect x='5' y='11' width='2' height='1' fill='%234a4e62'/%3E%3Crect x='4' y='9' width='2' height='1' fill='%234a4e62'/%3E%3Crect x='4' y='10' width='2' height='1' fill='%234a4e62'/%3E%3C/svg%3E"),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 4' shape-rendering='crispEdges'%3E%3Crect width='2' height='1' fill='%233d3f4c'/%3E%3Crect y='1' width='2' height='1' fill='%23121318'/%3E%3Crect x='2' y='2' width='2' height='1' fill='%233d3f4c'/%3E%3Crect x='2' y='3' width='2' height='1' fill='%23121318'/%3E%3C/svg%3E"); }
 .sc-belt.sc-belt-held { transition: none; }
 /* honey keys: an ink line, lit a pixel along the top, shaded two along the foot */
@@ -88,7 +143,7 @@ html, body { margin: 0; background: #000; }
 .sc-titles[hidden] { display: none; }
 .sc-hero { width: calc(var(--u) * 66); height: calc(var(--u) * 36); }
 .sc-hero svg { display: block; width: 100%; height: 100%; }
-.sc-list { display: flex; flex-direction: column; align-items: flex-start; gap: calc(var(--u) * 9); }
+.sc-list { display: flex; flex-direction: column; align-items: flex-start; gap: calc(var(--u) * 14); }
 .sc-item { display: flex; align-items: flex-start; gap: calc(var(--u) * 3); border: 0; padding: 0; background: none; cursor: pointer;
   touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .sc-item .sc-ptr { visibility: hidden; }

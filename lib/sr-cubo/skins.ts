@@ -9,7 +9,7 @@ import { FACES } from "../axis-cube/cubo.js";
 
 export type Mood = "smile" | "blink" | "happy" | "sad";
 export type Kind = "red" | "orange" | "yellow" | "green" | "blue" | "pink" | "cubo";
-type Square = Exclude<Kind, "cubo">;
+export type Square = Exclude<Kind, "cubo">;
 type R = [number, number, number, number, string];
 
 export type Skin = {
@@ -18,6 +18,10 @@ export type Skin = {
   belt?: boolean;                                        // each row on a belt that rolls with it
   square(kind: Square): string;
   cubo(m: Mood): string;
+  // a cubo Sr. Cubo made: w × h places of one colour, his face on it
+  block(kind: Square, w: number, h: number, m: Mood): string;
+  // a crate the truck comes with: a place nothing fills
+  crate(): string;
   // what stands behind the tower, reaching `over` pixels above it and `under` below it
   ground(cols: number, rows: number): { svg: string; over: number; under: number };
 };
@@ -53,7 +57,7 @@ const ROWS_B = [
 ];
 export type Shades = { D: string; M: string; L: string; H: string };
 // mid is the hue's own colour; the others keep the readout's steps from it (dark ~0.64 of mid, light 1.15, hi 1.34)
-export const SHADES: Record<Square | "cubo", Shades> = {
+export const SHADES: Record<Square | "cubo" | "crate", Shades> = {
   red: { D: "#a3172b", M: "#ee3b4e", L: "#ff8c97", H: "#ffd3d8" },
   orange: { D: "#a84600", M: "#ff7a14", L: "#ffad66", H: "#ffe1c4" },
   yellow: { D: "#7f8400", M: "#d9e02a", L: "#f2f67a", H: "#fdfed2" },
@@ -61,6 +65,7 @@ export const SHADES: Record<Square | "cubo", Shades> = {
   blue: { D: "#1c5fc4", M: "#47a6ff", L: "#93caff", H: "#d6ebff" },
   pink: { D: "#a8137a", M: "#ff4fc4", L: "#ff9ade", H: "#ffd8f2" },
   cubo: { D: "#56709f", M: "#e0e7f4", L: "#eff3fa", H: "#ffffff" },   // (a tad lighter, Marcos, 18 Dec)
+  crate: { D: "#3a3d4e", M: "#7d8296", L: "#a4a9bb", H: "#d3d6e0" },  // (a crate in the truck: grey, no colour's)
 };
 // a square's front is a little envelope, its flaps folded in (Marcos, 18 Dec: "the not sr. Cubo lets have a fold like a
 // car board package"; "No the crest stays clean is at the front"; then, drawing it on a square: "Like a cute envelop
@@ -80,10 +85,12 @@ const mix = (a: string, b: string, t: number) => "#" + [1, 3, 5].map((i) => {
   const x = parseInt(a.slice(i, i + 2), 16), y = parseInt(b.slice(i, i + 2), 16);
   return Math.round(x + (y - x) * t).toString(16).padStart(2, "0");
 }).join("");
-function cube(w: number, k: Shades, fold = false) {
+// a cube w pixels across and h down (18 a place): the readout's rows, its flat front stretched to the height
+function cube(w: number, k: Shades, fold = false, h = 18) {
   const tone = { ...k, c: mix(k.M, k.D, 0.38), s: mix(k.M, k.D, 0.28), h: mix(k.M, k.L, 0.5) };
   let out = "";
-  ROWS_B.forEach(([l, m, r], y) => {
+  const rows = [...ROWS_B.slice(0, 7), ...Array.from({ length: 9 + h - 18 }, () => ROWS_B[7]), ...ROWS_B.slice(16)];
+  rows.forEach(([l, m, r], y) => {
     let row = l + m.repeat(w - 6) + r;
     if (fold) for (const [fx, fy, f] of FOLD) if (fy === y) row = row.slice(0, fx) + f + row.slice(fx + 1);
     for (let x = 0; x < w;) {
@@ -98,14 +105,24 @@ function cube(w: number, k: Shades, fold = false) {
 // his face (Cubo's, lib/axis-cube/cubo.js) in his own four shades, low on the front as on the readout: eyes on rows
 // 9 and 10 of 18 as on the readout, the mouth under them, centred across his two places
 const CUBO_FACE = { ink: SHADES.cubo.D, mouth: SHADES.cubo.D, tongue: SHADES.cubo.L, blush: SHADES.cubo.L, tear: SHADES.cubo.H };
-const lowFace = (m: Mood, w: number): R[] =>
-  pixFace(m).filter(([, , , , c]) => c !== "face").map(([x, y, fw, h, c]) => [x + (w - 21) / 2, y + 6, fw, h, c] as R);
+const lowFace = (m: Mood, w: number, h = 18, k = 1): R[] =>
+  pixFace(m).filter(([, , , , c]) => c !== "face")
+    .map(([x, y, fw, fh, c]) => [x * k + (w - 21 * k) / 2, y * k + 6 + (h - 18) / 2 - (k - 1) * 4, fw * k, fh * k, c] as R);
+// a place across and down, in the look's pixels (the gap between places included)
+const span = (n: number, px: number) => n * px + (n - 1) * 2;
 const cubes: Skin = {
   px: 16, py: 18, gap: 2, pad: 2, belt: true,      // (two apart, so the belts show between them)
   square(kind) { return svg(16, 18, cube(16, SHADES[kind], true), true); },
   cubo(m) {
     return svg(33, 18, cube(33, SHADES.cubo) + rects(lowFace(m, 33), CUBO_FACE), true);
   },
+  block(kind, w, h, m) {
+    // his face on the colour, in its own dark and light; twice the size on a cubo three across and two down or more
+    const W = span(w, 16), H = span(h, 18), k = SHADES[kind], big = w >= 3 && h >= 2 ? 2 : 1;
+    const pal = { ink: k.D, mouth: k.D, tongue: k.L, blush: k.L, tear: k.H };
+    return svg(W, H, cube(W, k, false, H) + rects(lowFace(m, W, H, big), pal), true);
+  },
+  crate() { return svg(16, 18, cube(16, SHADES.crate, true), true); },
   // behind the tower: nothing drawn here; the tower lays a belt under each row (tower.css, .sc-belt)
   ground(cols, rows) {
     const { px, gap, pad } = cubes, py = cubes.py!, W = 2 * pad + cols * px + (cols - 1) * gap, H = 2 * pad + rows * py + (rows - 1) * gap;

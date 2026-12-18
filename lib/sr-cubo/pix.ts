@@ -1,4 +1,4 @@
-// Sr. Cubo's pixel pieces shared by its looks: boxes cut in stairs, the chrome a look lays round the tower.
+// Sr. Cubo's pixel pieces: boxes cut in stairs.
 export const el = (tag: string, cls = "", text = "") => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
 
 // a pixel box: each corner cut in stairs of u (tl, tr, br, bl: how many), as a clip path
@@ -16,18 +16,7 @@ export function stairs(k: number | [number, number, number, number], u: number) 
   return `polygon(${pts.join(",")})`;
 }
 
-export type Chrome = {
-  stage: HTMLElement; panel: HTMLElement; tower: HTMLElement;
-  mix: HTMLElement; reset: HTMLElement;
-  count(n: number): void;
-  edge: { u: number; px: number };                        // what the panel adds round the tower on each side
-  uiW?: number;                                           // how many pixels across the interface needs (B, C)
-  fit(u: number, pad: number): void;                      // corners, once the pixel is known
-  stop?(): void;                                          // its own timers, when the tower is taken down
-};
-
 export const RADIUS = 28;
-export const three = (n: number) => String(n).padStart(3, "0");
 
 // a box drawn in pixels: an outline a pixel wide in stairs, its fill inside (tower.css: .sc-box, --out, --in; set on a
 // wrapper, the box inside it and its shadow both read them)
