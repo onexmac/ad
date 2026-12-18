@@ -3,6 +3,8 @@ import * as log from './log.js';
 import {puzzles} from './levels.js';
 import {landing,liftFor,squareAt,setTouch} from './drop.js';
 import sprite from './sprites.js';
+import {t,tt,paint as paintWords} from './lang.js';
+import * as snd from './sound.js';
 
 const $=id=>document.getElementById(id), board=$('board'), rs=$('rs');
 // the render's numbers (sprites.js, written by setprep.py): where the squares sit on the tray picture, and how a sprite hangs from its foot
@@ -44,7 +46,7 @@ const starsFor=m=>haul(state)<could()?1:m>p.par?2:3;
 let resultTimer;
 function showResult(){
  const st=starsFor(count);
- [...$('stars').children].forEach((s,k)=>s.classList.toggle('on',k<st));$('stars').setAttribute('aria-label',st+' of 3 stars');
+ [...$('stars').children].forEach((s,k)=>s.classList.toggle('on',k<st));$('stars').setAttribute('aria-label',tt(st+' of 3 stars',st+' de 3 estrellas'));
   $('rEaten').innerHTML=stakes()?`${haul(state)}<small> / ${could()}</small>`:'—';$('rMoves').innerHTML=`${count}<small> / ${p.par}</small>`;$('rEff').textContent=score(count)+'%';
  const H=$('result').firstElementChild.offsetHeight,shell=document.querySelector('.board-shell').getBoundingClientRect();
  // the card pushes the board up rather than cover it, as far as the room under the puzzle's label allows
@@ -70,25 +72,25 @@ function open(i){
  // part ought to be red so player knows that's where the pawn needs to go ... the rest won't need them")
  const cc=i<CROWN_HINT?crownCol(p):-1;board.parentElement.classList.toggle('crown-hint',cc>=0);board.parentElement.style.setProperty('--cc',Math.max(0,cc));
  defend(i);
- $('label').textContent='Puzzle '+pad(i)+(p.name?' · '+p.name:'');$('count').textContent=pad(i)+' / '+pad(puzzles.length-1);
+ $('label').textContent=t('Puzzle')+' '+pad(i)+(p.name?' · '+t(p.name):'');$('count').textContent=pad(i)+' / '+pad(puzzles.length-1);
  render();
  if(holdGather)busy=true;else if(window.__rqIn)gather();else{busy=true;document.addEventListener('rq-reveal',()=>{if(p===puzzles[i])gather()},{once:true})}
 }
 function tally(){
  const done=solved(state,p);
- rs.classList.toggle('won',done&&view!=='home');
+ rs.classList.toggle('won',done&&view!=='home');rs.classList.toggle('at-home',view==='home');
  if(view==='home'){
   const solvedN=puzzles.filter((_,i)=>saved.best[i]).length;
-  $('big').textContent='Puzzle box';$('small').textContent=`${solvedN} of ${puzzles.length} solved`;
+  $('big').textContent=t('Puzzle box');$('small').textContent=tt(`${solvedN} of ${puzzles.length} solved`,`${solvedN} de ${puzzles.length} resueltos`);
  }else if(done){
-  $('big').textContent='Solved';$('small').textContent=`${count} moves · ${took} taken · ${gave} lost`;
+  $('big').textContent=t('Solved');$('small').textContent=tt(`${count} moves · ${took} taken · ${gave} lost`,`${count} jugadas · ${took} capturadas · ${gave} perdidas`);
  }else{
   const out=ending||(!busy&&stuck(state,p)),gone=out&&lost(state);
-  $('big').textContent=gone?(taken[0]==='@'?'Queen':'Pawn')+(taken[1]==='k'?' kicked out':' taken'):out?'No moves':count===1?'1 move':count+' moves';const hero=Math.max(state.indexOf('*'),state.indexOf('@')),seen=!out&&!busy&&hero>=0&&attacked(state,p,hero);
-  $('small').textContent=evaText&&!out?evaText:out?'Setting up again':seen?(state[hero]==='@'?'Queen':'Pawn')+' under attack':stakes()?`Taken ${took} · lost ${gave}`:'Fewest '+p.par;
+  $('big').textContent=gone?t((taken[0]==='@'?'Queen':'Pawn')+(taken[1]==='k'?' kicked out':' taken')):out?t('No moves'):tt(count===1?'1 move':count+' moves',count===1?'1 jugada':count+' jugadas');const hero=Math.max(state.indexOf('*'),state.indexOf('@')),seen=!out&&!busy&&hero>=0&&attacked(state,p,hero);
+  $('small').textContent=evaText&&!out?evaText:out?t('Setting up again'):seen?t((state[hero]==='@'?'Queen':'Pawn')+' under attack'):stakes()?tt(`Taken ${took} · lost ${gave}`,`Comidas ${took} · bajas ${gave}`):t('Fewest')+' '+p.par;
  }
  $('reset').disabled=view==='home';window.resetGlyph?.();
- $('reset').setAttribute('aria-label',atStart()?(index?'Back to the previous puzzle':'Back to the menu'):'Reset (slide left)');
+ $('reset').setAttribute('aria-label',t(atStart()?(index?'Back to the previous puzzle':'Back to the menu'):'Reset (slide left)'));
  $('undo').disabled=view==='home'||!history.length||busy||ending||done;
  $('eva').disabled=view==='home'||done;
  $('next').hidden=view==='home';
@@ -128,7 +130,7 @@ function render(){
 const PROMOTE=1300;
 function promote(i){
  const c=board.children[i],fig=c?.querySelector('.figure'),img=fig?.querySelector('img'),sh=c?.querySelector('.shade img');if(!fig)return;
- if(reduce.matches){img.src=art('red-q');if(sh)sh.src='shadows/red-q.webp';c.classList.remove('promoting');return}
+ if(reduce.matches){img.src=art('red-q');snd.crown();if(sh)sh.src='shadows/red-q.webp';c.classList.remove('promoting');return}
  // it starts once the pawn has landed: until then the square's own pawn is hidden under the one coming down onto it,
  // its spin held at the start (style.css), so it never shows up already in the air (Marcos, 17 Dec: "There's a flicker
  // before the red queen transformation happens")
@@ -154,6 +156,7 @@ function promote(i){
 // and wiggles on it. The stain lives in a layer of its own under the board, so a redraw of the board leaves it be.
 const CELEBRATE=1400;
 function celebrate(){
+ snd.win(.25);
  const fl=$('flood'),g=p.goal,n=p.n,R=rows(),gr=Math.floor(g/n),gc=g%n;
  fl.style.gridTemplateColumns=`repeat(${n},minmax(0,1fr))`;fl.style.gridTemplateRows=`repeat(${R},minmax(0,1fr))`;
  fl.innerHTML=Array.from({length:n*R},(_,i)=>{const d=Math.max(Math.abs(Math.floor(i/n)-gr),Math.abs(i%n-gc));
@@ -198,7 +201,7 @@ function attempt(from,to){
   if(up.b!==state){busy=true;eatTimer=setTimeout(()=>{raise(up);if(lost(state)){busy=false;tally();deadEnd();return}busy=wait;whenReady(answer);if(!busy){tally();deadEnd()}},reduce.matches?0:crowned?PROMOTE+260:300)}
   else{if(wait)busy=true;whenReady(answer)}
  }
- render();kick(ghost,dx,dy,.06);if(!busy)deadEnd();return true;
+ render();kick(ghost,dx,dy,.06);if(isBlack(victim))snd.take(.1);else snd.knock(1,1,.1);if(!busy)deadEnd();return true;
 }
 // black's answer: the sentry slides onto the piece it takes, or, with nothing to take, to where it does the most harm.
 // Whatever is taken, by either side, is knocked off the board the way it was hit, tumbling out past the rail
@@ -208,6 +211,7 @@ function eat(r,then){
  const dx=v.offsetLeft-a.offsetLeft,dy=v.offsetTop-a.offsetTop;
  for(const el of a.querySelectorAll('.figure,.shade')){el.style.setProperty('--mx',dx+'px');el.style.setProperty('--my',dy+'px');el.classList.add('going')}
  if(!r.quiet){if(r.hero)taken=state[r.to];else gave++;kick(lift(r.to),dx,dy,.2);if(r.hero)navigator.vibrate?.(25)}
+ r.quiet?snd.knock(.85,.9,ms/1000):snd.take(ms/1000);
  // a quiet move is a threat: once it lands, its line to your piece lights up
  eatTimer=setTimeout(()=>{state=r.b;if(!then)busy=false;render();if(r.quiet)showThreat(r.to);if(then)eatTimer=setTimeout(then,reduce.matches?0:110);else deadEnd()},r.hero&&!reduce.matches?ms+700:ms+20);
 }
@@ -232,7 +236,7 @@ function raise(up){
  const out=up.kicked.map(i=>{const t=state[i];if(t==='*'||t==='@')taken=t+'k';else if(/[RBNQ]/.test(t))gave++;else took++;return lift(i)});
  state=up.b;render();
  for(const g of out)kick(g,(Math.random()-.5)*.6,-1,.04);
- navigator.vibrate?.(out.length?25:12);
+ navigator.vibrate?.(out.length?25:12);snd.thud();if(out.length)snd.take(.06);
  for(const [sq,at] of p.rise)if(at===count){
   const c=board.children[sq];if(!c||reduce.matches)continue;c.classList.add('rising');const t0=performance.now();
   // up past its height and back, as it bursts out of the slot
@@ -246,7 +250,7 @@ function raise(up){
 // A pawn knocked off the board goes straight to the setting up.
 function deadEnd(){
  if(solved(state,p)||!stuck(state,p))return;
- busy=ending=true;tally();log.end(lost(state)?'pawn taken':'no moves');
+ busy=ending=true;tally();snd.knock(.55,.8);log.end(lost(state)?'pawn taken':'no moves');
  const hero=Math.max(state.indexOf('*'),state.indexOf('@')),c=hero>=0?board.children[hero]:null;
  if(c)c.classList.add('resign');
  eatTimer=setTimeout(reload,reduce.matches?400:c?1500:taken[1]==='k'?1400:500);
@@ -710,7 +714,7 @@ $('reset').onclick=e=>{if(view!=='play'||ending)return;if($('bar').classList.con
  key.addEventListener('pointerdown',e=>{
   if($('bar').classList.contains('open')||view!=='play'||ending||key.disabled||!e.isPrimary||slide.classList.contains('done'))return;
   e.preventDefault();
-  measure();slide.querySelector('.track span').textContent=atStart()?(index?'‹ Previous':'‹ Menu'):'‹ Reset';
+  measure();slide.querySelector('.track span').textContent=t(atStart()?(index?'‹ Previous':'‹ Menu'):'‹ Reset');
   key.setPointerCapture(e.pointerId);Object.assign(g,{on:true,id:e.pointerId,x:e.clientX,s:0,tick:0});arm();knob(0,'drag');navigator.vibrate?.(4);
  });
  key.addEventListener('pointermove',e=>{if(!g.on||e.pointerId!==g.id)return;g.s=Math.max(0,g.x-e.clientX);knob(g.s,'drag');
@@ -751,7 +755,7 @@ function onLine(at){
 }
 $('eva').onclick=async()=>{
  if(view!=='play'||busy||ending||solved(state,p)||$('eva').classList.contains('busy'))return;
- const at=state,puzzle=index;$('eva').classList.add('busy');evaText='Eva is looking…';tally();
+ const at=state,puzzle=index;$('eva').classList.add('busy');evaText=t('Eva is looking…');tally();
  // on the puzzle's own best line the answer is already known: no waiting
  const known=onLine(at);
  const answer=known||await new Promise(res=>{
@@ -761,13 +765,13 @@ $('eva').onclick=async()=>{
  $('eva').classList.remove('busy');
  if(state!==at||index!==puzzle){evaText='';tally();return}
  clearTimeout(evaTimer);
- if(!answer||!answer.move){evaText='Eva · no way through · undo';tally();evaTimer=setTimeout(()=>{evaText='';tally()},3200);return}
- const [f,t]=answer.move,pc=state[f]==='*'?'P':state[f]==='@'?'Q':state[f];
- evaText=`Eva · ${pc}${square(f,p)}→${square(t,p)} · ${answer.left} left`;
- if(!log.active())log.begin(index+1,state);log.turn({n:count,eva:`${pc}${square(f,p)}-${square(t,p)}`,left:answer.left});
+ if(!answer||!answer.move){evaText=t('Eva · no way through · undo');tally();evaTimer=setTimeout(()=>{evaText='';tally()},3200);return}
+ const [f,to]=answer.move,pc=state[f]==='*'?'P':state[f]==='@'?'Q':state[f];
+ evaText=`Eva · ${pc}${square(f,p)}→${square(to,p)} · `+tt(`${answer.left} left`,`faltan ${answer.left}`);
+ if(!log.active())log.begin(index+1,state);log.turn({n:count,eva:`${pc}${square(f,p)}-${square(to,p)}`,left:answer.left});
  // and plays it (Marcos, 17 Dec: "pressing Eva button should do the move"): the two squares light, then the piece goes
- render();board.children[f]?.classList.add('hint-from');board.children[t]?.classList.add('hint-to');busy=true;
- evaTimer=setTimeout(()=>{busy=false;board.querySelectorAll('.hint-from,.hint-to').forEach(c=>c.classList.remove('hint-from','hint-to'));if(state===at&&index===puzzle)attempt(f,t);evaText='';tally()},reduce.matches?0:420);
+ render();board.children[f]?.classList.add('hint-from');board.children[to]?.classList.add('hint-to');busy=true;
+ evaTimer=setTimeout(()=>{busy=false;board.querySelectorAll('.hint-from,.hint-to').forEach(c=>c.classList.remove('hint-from','hint-to'));if(state===at&&index===puzzle)attempt(f,to);evaText='';tally()},reduce.matches?0:420);
 };
 $('next').onclick=()=>{open((index+1)%puzzles.length)};
 // back one move: yours and black's answer to it (Marcos, 17 Dec)
@@ -776,4 +780,7 @@ $('undo').onclick=()=>{
  const h=history.pop();state=h.state;count=h.count;took=h.took;gave=h.gave;selected=-1;crowned=false;
  log.turn({n:count+1,undo:true,board:state});render();
 };
+// a change of language rewrites what is up now (lang.js)
+addEventListener('rq-lang',()=>{if(p)$('label').textContent=t('Puzzle')+' '+pad(index)+(p.name?' · '+t(p.name):'');tally();if($('bar').classList.contains('open'))showResult()});
+paintWords();
 open(index);

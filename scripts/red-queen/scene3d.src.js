@@ -78,6 +78,7 @@ const clamp = v => Math.max(-1, Math.min(1, v));
 const tilt = {x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0}; let rest = null, sensing = false;
 function orient(e) {
   if (e.beta == null || e.gamma == null) return; sensing = true;
+  if (window.__rqTiltOff) {tilt.tx = tilt.ty = 0; return}   // the menu's Tilt off: the light rests where it is when still
   const a = screen.orientation?.angle ?? window.orientation ?? 0;
   let g = e.gamma, b = e.beta;
   if (a === 90) [g, b] = [b, -g]; else if (a === -90 || a === 270) [g, b] = [-b, g];
