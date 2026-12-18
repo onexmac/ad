@@ -322,90 +322,64 @@ export function iconSvg() {
 // ---- the driver (Marcos, 18 Dec: "a square cubo with a trucker hat (red with front white not the visor that one
 // red)"; then "Remember he is trying to be 3d that was you main mistake when drawing the hat"): a cube two places by
 // two in Sr. Cubo's white, seen as every cube is, a little from above, its top a face of its own; his cap sits on that
-// top in the same view. So the cap is modelled, not drawn: a crown, half an ellipsoid on the cube's top, its front a
-// white panel, its back a red mesh; the visor a curved sheet coming forward off the crown's foot and bending down over
-// the cube's front edge. Seen from the cube's angle, lit from above and a little left and front, in the red's own four
-// shades and the white's, outlined dark where it meets what's behind; under the visor a shadow falls on his front.
-// Modelled, it turns: cocked to a side, bounced up, rolled, and every pose is pixels of its own, never a blurred
+// top in the same view. His cap is Weave's own (below), worn on his top's right corner, bouncing on a spring of its
+// own; every pose is its own pixels, never a blurred
 // rotation. His faces are redrawn from the Weave sheet (18 Dec): eyes as rings that look about, clenched teeth.
 export type DriverFace = "sleep" | "smile" | "blink" | "happy" | "confused" | "anxious" | "tense";
-// his picture: room round the cube for the visor and the cap's bounce; the cube's foot on the bottom row
-export const DRIVER = { w: 46, h: 60, cube: 34, cubeH: 38 };
-const ELEV = (9 * Math.PI) / 180;                       // how far from above we see him (the cube's top: 5 rows of 34)
-const LIGHT = (() => { const v = [-0.35, 0.85, 0.4], n = Math.hypot(...v); return v.map((x) => x / n); })();
-// the cap perched on his top's left corner, tipped that way, the visor turned to his left, its mesh to his right
-// (Marcos, 18 Dec, ringing the sixth cap on the Weave sheet: "This, but tilted on the left corner and smaller")
-const CAP = { yaw: -38, roll: 14, tx: -6, tz: 1 };
+// his picture: room round the cube for the visor and the cap's bounce, more on his right where the cap's back hangs
+// (cx: the cube that far off the middle); the cube's foot on the bottom row
+export const DRIVER = { w: 54, h: 66, cube: 34, cubeH: 38, cx: -3 };
+// the cap is the sixth on the Weave sheet, lifted off it pixel for pixel at its own size (Marcos, 18 Dec: "The very
+// cap the same one I highlighted, just tilt it and put it on a corner"; "No cuts. Just move it and put it there"):
+// its back dropped over his top's right corner, as he drew it. The tilt only moves its pixels, three shears in a
+// row, so every one of them is still there, none redrawn, none lost.
+const CAP_ART = [
+  ".......................DDDD.........",
+  "..............ooooooooooord.........",
+  ".............oooWWWWWWWgoDD.........",
+  "............oWWWWWWWWWWWWWgrdD......",
+  "...........oWWWWWWWWWWWWWWWDrdDD....",
+  "...........oWWWWWWWWWWWWWWWgDmrMD...",
+  "..........oWWWWWWWWWWWWWWWWWgMmrrD..",
+  "..........oWWWWWWWWWWWWWWWWWgDMMMmD.",
+  "..........gWWWWWWWWWWWWWWWWWgDMmrmr.",
+  ".........ogWWWWWWWWWWWWWWWWWgDmMrrr.",
+  ".........oWWWWWWWWWWWWWWWWWWgDmmrMMD",
+  ".....DDDDDmMMMDDDWWWWWWWWWWggDmrrddD",
+  "..DDDDmMMMMMMMMMmDDWWWWWWWWggDMmmmrD",
+  ".DDMMMMmmmMMMMMMMMMMMDWWWWWggrmdrrrD",
+  "DDDDDDDDDMmmMMMMMMMMMDDWWWWgDMdMMMmD",
+  "DDDDDDDdDDMMmMMMMMMMMMMmDWWgDddddddD",
+  "DDDDDDDDDDDMMmMMMMMMMMMMMDggddddddDD",
+  ".DDDDDD......mmMMMMMMMMMMrMDDdddddD.",
+  ".............DMMMMMMMMMMMMMDDDDdddD.",
+  "...............MMrdddrMMrdD.........",
+  "...............DDDMMMMrDDD..........",
+  "..................DDDDD.............",
+];
+const CAP_INK: Record<string, string> = {
+  W: "#ffffff", g: "#e6e1ec", o: "#516a9b",                                     // its foam front and outline
+  M: "#f1334b", m: "#f44257", r: "#dc2f46", d: "#bf1f3a", D: "#991930",          // its reds, as the sheet has them
+};
+// how far it is tipped (clockwise, its back down), and where it sits: the point under its back (PIV, on the art)
+// goes on his top's right corner, moved by AT
+const CAP = { tilt: 12, piv: [35, 20] as const, at: [2, 6] as const };
 type CapPx = { x: number; y: number; c: string }[];
-const capCache = new Map<string, CapPx>();
-/** The cap's pixels for a pose, relative to the middle of the cube's top (x right, y down). */
+const capCache = new Map<number, CapPx>();
+/** The cap's pixels at a tilt, relative to the point that sits on his top's right corner (x right, y down). */
 function capPixels(rollExtra: number): CapPx {
-  const key = String(rollExtra);
-  const hit = capCache.get(key);
+  const hit = capCache.get(rollExtra);
   if (hit) return hit;
-  // (as the Weave sheet has it, 18 Dec, from Marcos's photo: "look at the curved visor"): the crown small on him,
-  // tall and boxy, its white foam front square, red mesh round its sides and back, a button on top
-  const P = CAP, A = 10, B = 9.5, C = 11, N = 2.6, R = SHADES.red;
-  const yaw = (P.yaw * Math.PI) / 180, roll = ((P.roll + rollExtra) * Math.PI) / 180;
-  const cy = Math.cos(yaw), sy = Math.sin(yaw), cr = Math.cos(roll), sr = Math.sin(roll), ce = Math.cos(ELEV), se = Math.sin(ELEV);
-  // local → world: turned about the upright (yaw), tipped sideways (roll, about the line of sight), set on the top
-  const world = (x: number, y: number, z: number): [number, number, number] => {
-    const x1 = x * cy + z * sy, z1 = -x * sy + z * cy;
-    return [x1 * cr - y * sr + P.tx, x1 * sr + y * cr, z1 + P.tz];
-  };
-  const W = 72, H = 48, OX = 36, OY = 36;                  // a scratch grid round the top's middle
-  const depth = new Float32Array(W * H).fill(-1e9), part = new Int8Array(W * H).fill(0), tone = new Array<string>(W * H);
-  const red = (l: number) => (l > 0.95 ? R.L : l > 0.6 ? R.M : l > 0.4 ? mix(R.M, R.D, 0.38) : R.D);
-  const white = (l: number) => (l > 0.7 ? "#ffffff" : l > 0.46 ? SHADES.cubo.L : "#d5dcea");
-  // (a surface seen from behind, the visor's underside, is lit from below: darker)
-  const splat = (lx: number, ly: number, lz: number, nl: [number, number, number], id: number, mat: (px: number, py: number, l: number, under: boolean) => string) => {
-    const [X, Y, Z] = world(lx, ly, lz), [nx0, ny, nz0] = nl;
-    const nx1 = nx0 * cy + nz0 * sy, nz = -nx0 * sy + nz0 * cy, nx = nx1 * cr - ny * sr, ny2 = nx1 * sr + ny * cr;
-    const sx = Math.round(OX + X), syy = Math.round(OY - (Y * ce - Z * se)), d = Z * ce + Y * se;
-    if (sx < 0 || syy < 0 || sx >= W || syy >= H) return;
-    const i = syy * W + sx;
-    if (d <= depth[i]) return;
-    const nn = Math.hypot(nx, ny2, nz) || 1, under = ny2 * se + nz * ce < 0;
-    const l = 0.22 + 0.78 * Math.max(0, ((under ? -1 : 1) * (nx * LIGHT[0] + ny2 * LIGHT[1] + nz * LIGHT[2])) / nn);
-    depth[i] = d; part[i] = id; tone[i] = mat(sx, syy, under ? l * 0.6 : l, under);
-  };
-  // the crown: a squarish dome, |r|^N + |y/C|^N = 1 (r across its ellipse of A by B)
-  for (let t = 0; t < 480; t++) for (let f = 0; f <= 140; f++) {
-    const th = (t / 480) * 2 * Math.PI, rr = f / 140;
-    const y = C * Math.pow(Math.max(0, 1 - Math.pow(rr, N)), 1 / N), x = A * rr * Math.cos(th), z = B * rr * Math.sin(th);
-    const gr = N * Math.pow(rr, N - 1), gy = (N * Math.pow(y / C, N - 1)) / C;
-    splat(x, y, z, [(gr * Math.cos(th)) / A, gy, (gr * Math.sin(th)) / B], 1, (px, py, l) => {
-      if (y > C * 0.96 && Math.abs(x) < 1.6 && Math.abs(z) < 1.6) return R.M;               // the button
-      if (z > B * 0.15 && Math.abs(x) < A * 0.64 && y > C * 0.12) return white(l);           // the foam front
-      if (y <= C * 0.12 && z > 0) return red(l);                                             // its seam
-      return (px + py) % 2 ? red(l) : mix(red(l), R.D, 0.3);                                 // the mesh
-    });
-  }
-  // the visor: pre-curved, arched hard so its sides bend down (Marcos's photo), wider than the crown, coming forward
-  // off the crown's foot and down over the cube's front edge; its top lit, its underside dark with stitch rings
-  const VA = A + 2.5, VL = B + 8, BEND = B * 0.55, DROP = Math.tan((22 * Math.PI) / 180), ARCH = 5;
-  for (let i = -VA * 5; i <= VA * 5; i++) for (let j = 0; j <= VL * 5; j++) {
-    const x = i / 5, z = j / 5, q = (x / VA) ** 2 + (z / VL) ** 2;
-    if (q > 1) continue;
-    const y = 0.5 - Math.max(0, z - BEND) * DROP - ARCH * (x / VA) ** 2;
-    const dydx = (-2 * ARCH * x) / (VA * VA), dydz = z > BEND ? -DROP : 0;
-    splat(x, y, z, [-dydx, 1, -dydz], 2, (_px, _py, l, under) => {
-      if (!under) return red(l * 0.84);                                                       // its top, the cap's own red
-      return Math.round(Math.sqrt(q) * 8) % 2 ? mix(R.M, R.D, 0.55) : R.D;                    // the stitching
-    });
-  }
+  const t = ((CAP.tilt + rollExtra) * Math.PI) / 180, a = -Math.tan(t / 2), b = Math.sin(t);
   const out: CapPx = [];
-  const at = (x: number, y: number) => (x < 0 || y < 0 || x >= W || y >= H ? 0 : part[y * W + x]);
-  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-    const p = at(x, y);
-    if (!p) continue;
-    let c = tone[y * W + x];
-    // the outline: dark where the cap meets what's behind it; the crown shadowed just over the visor
-    if ([[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => !at(x + dx, y + dy))) c = R.D;
-    else if (p === 1 && at(x, y + 1) === 2 && depth[(y + 1) * W + x] > depth[y * W + x] + 1) c = R.D;
-    out.push({ x: x - OX, y: y - OY, c });
-  }
-  capCache.set(key, out);
+  CAP_ART.forEach((row, y0) => [...row].forEach((k, x0) => {
+    if (k === ".") return;
+    // three shears, each a whole-pixel shift of a row or a column: a turn that keeps every pixel
+    let x = x0 - CAP.piv[0], y = y0 - CAP.piv[1];
+    x += Math.round(a * y); y += Math.round(b * x); x += Math.round(a * y);
+    out.push({ x: x + CAP.at[0], y: y + CAP.at[1], c: CAP_INK[k] });
+  }));
+  capCache.set(rollExtra, out);
   return out;
 }
 // his faces, on a box 24 across centred on his front (Weave, 18 Dec, redrawn): ink is his dark, as Sr. Cubo's
@@ -441,7 +415,7 @@ export type DriverPose = {
 export function driverSvg(p: DriverPose) {
   const { w: W, h: H } = DRIVER, sq = Math.round(p.squash ?? 0), cw = DRIVER.cube + 2 * sq, ch = DRIVER.cubeH - 2 * sq;
   const hop = Math.round(p.hop ?? 0), lean = Math.round(p.lean ?? 0);
-  const left = Math.round((W - cw) / 2), top = H - ch - hop;
+  const left = Math.round((W - cw) / 2) + DRIVER.cx, top = H - ch - hop;
   const grid: string[] = new Array(W * H).fill(""), cubeAt = new Uint8Array(W * H);
   const put = (x: number, y: number, c: string) => { if (x >= 0 && y >= 0 && x < W && y < H) grid[y * W + x] = c; };
   const tone = tones(SHADES.cubo) as Record<string, string>;
@@ -450,8 +424,8 @@ export function driverSvg(p: DriverPose) {
   const pal: Record<string, string> = { ink: SHADES.cubo.D, mouth: SHADES.cubo.D, tongue: BLUSH, blush: BLUSH, tooth: "#ffffff", sweat: SWEAT_C };
   const fx = left + Math.floor((cw - 24) / 2) + lean, fy = top + Math.round((ch * 2) / 3) - 5;
   for (const [x, y, w, h, c] of driverFace(p.face, p.look ?? [0, 0])) for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) put(fx + x + i, fy + y + j, pal[c] ?? c);
-  // the cap on the middle of his top (the top's middle row is its third), and its shadow on him
-  const cx = left + cw / 2 + lean, ty = top + 2 - Math.round(p.capLift ?? 0);
+  // the cap on his top's right corner, and its shadow on him
+  const cx = left + cw - 1 + lean, ty = top - Math.round(p.capLift ?? 0);
   const cap = capPixels(Math.round((p.capRoll ?? 0) / 3) * 3), low = new Map<number, number>();
   for (const q of cap) {
     const x = Math.round(cx + q.x), y = ty + q.y;
