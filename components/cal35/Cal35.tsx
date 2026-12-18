@@ -625,19 +625,15 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
           dragX.set(c.x);
           dragY.set(c.y);
           tm.begin(`drag-${kind}`);
-          setDrag({ kind, line: l.id, src: src ?? l.id, ox: l.x - c.x, oy: l.y - c.y, sx: o.x, sy: o.y });
+          const d = { kind, line: l.id, src: src ?? l.id, ox: l.x - c.x, oy: l.y - c.y, sx: o.x, sy: o.y } as const;
+          setDrag(d);
+          edgeStart(d, e.clientX, e.clientY);
         }
       }
     }
     if (drag) {
-      const c = toCanvas(e.clientX, e.clientY);
-      dragX.set(c.x);
-      dragY.set(c.y);
-      if (drag.kind === "move") {
-        const mv = places.current.get(drag.line);
-        mv?.x.set(Math.max(8, c.x + drag.ox));
-        mv?.y.set(Math.max(8, c.y + drag.oy));
-      }
+      edge.current.pt = { x: e.clientX, y: e.clientY };
+      follow(e.clientX, e.clientY);
     }
   };
 
@@ -649,8 +645,9 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
     ended.current = s;
     if (drag) {
       tm.end(`drag-${drag.kind}`);
+      edgeEnd(e.clientY);
       if (drag.kind === "result") link(drag.src, drag.line, e.clientX, e.clientY);
-      else { const c = toCanvas(e.clientX, e.clientY); land(drag.line, c.x + drag.ox, c.y + drag.oy); }
+      else { const c = toCanvas(e.clientX, e.clientY); land(drag.line, c.x + drag.ox, c.y + drag.oy); reveal(drag.line); }
       setDrag(null);
       return;
     }
@@ -1012,6 +1009,91 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
     animate(lift, down ? max : 0, { ...springs.snappy, velocity: g.moved ? v * 1000 : 0 });
   };
 
+  // ----- a drag at the edge: it pushes the frame on (Marcos, 18 Dec: "Dragging down an element should push the
+  // frame down as well to make it easier to place") -----
+  // Inverted, the card's foot is in the way: what is dragged toward it shoves it down over the keys, one to one with
+  // the finger. With nothing left to push (folded, or the keypad's top in eva01) the canvas scrolls under the finger,
+  // faster the deeper it goes into the edge; the top edge scrolls back up. Let go below where the foot would come
+  // back to, or with the foot more than half down, the keys stay folded so what was placed stays in sight.
+  const PUSH = 56; // the foot starts to give when the finger is this close
+  const EDGE = 56; // the band at either edge that scrolls
+  const edge = useRef<{ raf: number; pt: { x: number; y: number } | null; d: { kind: "result" | "move"; ox: number; oy: number; line: string } | null; base: number; pushed: boolean; full: boolean }>({ raf: 0, pt: null, d: null, base: 0, pushed: false, full: false });
+  /** Puts what is dragged under the finger: the arrow's tip, or the moved line itself. */
+  const follow = (cx: number, cy: number) => {
+    const d = edge.current.d;
+    const c = toCanvas(cx, cy);
+    dragX.set(c.x);
+    dragY.set(c.y);
+    if (d?.kind === "move") {
+      const mv = places.current.get(d.line);
+      mv?.x.set(Math.max(8, c.x + d.ox));
+      mv?.y.set(Math.max(8, c.y + d.oy));
+    }
+  };
+  const edgeStep = () => {
+    const E = edge.current, sc = scroller.current, p = E.pt;
+    if (!E.d || !sc) { E.raf = 0; return; }
+    if (p) {
+      if (inverted && !sheet) {
+        const max = footMax(), open = sc.getBoundingClientRect().bottom - lift.get();
+        const want = Math.min(max, Math.max(E.base, p.y + PUSH - open));
+        if (Math.abs(want - lift.get()) > 0.25) {
+          if (!E.pushed) { E.pushed = true; lift.stop(); tm.log("push", Math.round(p.y)); }
+          lift.set(want);
+        }
+        const full = want >= max - 0.5;
+        if (full && !E.full) haptic.select();
+        E.full = full;
+      }
+      const r = sc.getBoundingClientRect();
+      const free = !inverted || !!sheet || E.full;
+      const speed = (d: number) => (d <= 0 ? 0 : Math.min(1, d / EDGE) ** 2 * 16);
+      const v = (free ? speed(p.y - (r.bottom - EDGE)) : 0) - speed(r.top + EDGE - p.y);
+      if (v) {
+        const before = sc.scrollTop;
+        sc.scrollTop = before + v;
+        if (sc.scrollTop !== before) follow(p.x, p.y);
+      }
+    }
+    E.raf = requestAnimationFrame(edgeStep);
+  };
+  const edgeStart = (d: { kind: "result" | "move"; ox: number; oy: number; line: string }, cx: number, cy: number) => {
+    const E = edge.current;
+    E.d = d;
+    E.pt = { x: cx, y: cy };
+    E.base = inverted && !sheet && folded ? footMax() : 0;
+    E.pushed = false;
+    E.full = E.base > 0;
+    if (!E.raf) E.raf = requestAnimationFrame(edgeStep);
+  };
+  /** A line let go at the edge may land on a row past the card's foot: the canvas scrolls on, gently, just enough to
+   *  show it whole, once it has settled. Never a jump to put it at the top. */
+  const reveal = (id: string) => {
+    window.setTimeout(() => {
+      const sc = scroller.current, el = sc?.querySelector<HTMLElement>(`.cal-line[data-line="${id}"]`);
+      if (!sc || !el) return;
+      const r = el.getBoundingClientRect(), v = sc.getBoundingClientRect();
+      const over = r.bottom + 24 - v.bottom, under = v.top + 24 - r.top;
+      if (over > 0) sc.scrollBy({ top: over, behavior: "smooth" });
+      else if (under > 0) sc.scrollBy({ top: -under, behavior: "smooth" });
+    }, 260);
+  };
+  /** The drag is over: the loop stops, and a pushed foot settles, folded or back. `cy` null: cancelled. */
+  const edgeEnd = (cy: number | null) => {
+    const E = edge.current;
+    cancelAnimationFrame(E.raf);
+    E.raf = 0;
+    E.d = null;
+    E.pt = null;
+    if (!E.pushed || !inverted || sheet) return;
+    E.pushed = false;
+    const max = footMax(), sc = scroller.current;
+    const open = sc ? sc.getBoundingClientRect().bottom - lift.get() : Infinity;
+    const down = folded || (cy !== null && (lift.get() > max / 2 || cy > open - 24));
+    if (down !== folded) { footSkip.current = true; setFolded(down); }
+    animate(lift, down ? max : 0, springs.snappy);
+  };
+
   // ----- render -----
   const lines = space.lines;
   // Only lines near the screen are mounted (the canvas grows forever; the DOM doesn't). The window moves in bands,
@@ -1230,7 +1312,7 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
             onPointerMove={onMove}
             onPointerUp={onUp}
             onClick={onClick}
-            onPointerCancel={() => { if (g.current) clearTimeout(g.current.timer); g.current = null; if (drag) { tm.end(`drag-${drag.kind}`, "cancel"); if (drag.kind === "move") land(drag.line, places.current.get(drag.line)?.x.get() ?? 0, places.current.get(drag.line)?.y.get() ?? 0); } setDrag(null); }}
+            onPointerCancel={() => { if (g.current) clearTimeout(g.current.timer); g.current = null; if (drag) { tm.end(`drag-${drag.kind}`, "cancel"); edgeEnd(null); if (drag.kind === "move") land(drag.line, places.current.get(drag.line)?.x.get() ?? 0, places.current.get(drag.line)?.y.get() ?? 0); } setDrag(null); }}
             onContextMenu={(e) => e.preventDefault()}
           >
             {!lines.length && !(doc.snaps.length && !open) && (
@@ -2050,8 +2132,16 @@ const IcTag = () => <svg {...S}><path d="M4 12V5a1 1 0 0 1 1-1h7l8 8-8 8z" /><ci
 const IcX = () => <svg {...S}><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" /></svg>;
 const IcUnlock = () => <svg {...S}><rect x="5.5" y="10.5" width="13" height="9" rx="2" /><path d="M8.5 10.5V8a3.5 3.5 0 0 1 6.8-1.2" /></svg>;
 const IcUnlink = () => <svg {...S}><path d="M9 7.5 7.4 9.1a3.6 3.6 0 0 0 5.1 5.1M15 16.5l1.6-1.6a3.6 3.6 0 0 0-5.1-5.1M4 4l16 16" /></svg>;
-/** A calculator in blocks: the display, and six keys under it. */
-const IcCalc = () => <svg {...S}><rect x="4" y="3.5" width="16" height="5" /><rect x="4" y="11" width="4" height="4" /><rect x="10" y="11" width="4" height="4" /><rect x="16" y="11" width="4" height="4" /><rect x="4" y="17" width="4" height="4" /><rect x="10" y="17" width="4" height="4" /><rect x="16" y="17" width="4" height="4" /></svg>;
+/** A calculator in blocks, filled: the display, and six keys under it. A frame within the key's frame (Marcos, 18 Dec):
+ *  its outline is the key's, drawn inward by the 9 px between them: harmonics(12, 9, 0) = 3 at three corners and
+ *  harmonics(16, 9, 0) = 7 at the lower right, where the key takes the card's curve. */
+const IcCalc = () => (
+  <svg width={26} height={26} viewBox="0 0 26 26" fill="currentColor" aria-hidden>
+    <path d="M0 7V3a3 3 0 0 1 3-3h20a3 3 0 0 1 3 3v4z" />
+    <rect x="0" y="9.5" width="7" height="7" /><rect x="9.5" y="9.5" width="7" height="7" /><rect x="19" y="9.5" width="7" height="7" />
+    <path d="M0 19h7v7H3a3 3 0 0 1-3-3z" /><rect x="9.5" y="19" width="7" height="7" /><path d="M19 19h7a7 7 0 0 1-7 7z" />
+  </svg>
+);
 const IcKeys = () => <svg {...S}><rect x="3.5" y="6" width="17" height="12" rx="2" /><path d="M7 10h.01M10.5 10h.01M14 10h.01M17 10h.01M8 14h8" /></svg>;
 const IcOpen = () => <svg {...S}><path d="M6 9l6 6 6-6" /></svg>;
 const IcLock = () => <svg {...S}><rect x="5.5" y="10.5" width="13" height="9" rx="2" /><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" /></svg>;
