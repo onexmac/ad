@@ -27,6 +27,16 @@ const FEATURES: [string, string][] = [
   ["The mesh: records name what they were built from", "Trace any number to its sources; old records get harder to change over time"],
   ["Missing records show: gaps in a stream's numbering", "A deleted event can't hide"],
 ];
+/** [where, what it gets from Babychain at its core] */
+const STACK: [string, string][] = [
+  ["Redis · hot", "Holds only each stream's head and the open block. A write checks one key, so thousands of streams append at once with no locks and little memory"],
+  ["Postgres · cold", "Takes whole sealed blocks, one transaction each: one disk sync for a hundred writes, into tables that only ever grow"],
+  ["Confirmed means kept", "A write is confirmed once its block is in Postgres, about 100 ms later. Redis is never the only copy of something a person was told is saved"],
+  ["Hand edits show", "An UPDATE in Postgres or a key changed in Redis no longer matches its fingerprint, and verify() names the block"],
+  ["Copies prove themselves", "A backup, a replica or a restore checks itself: replay its blocks, compare its head with the anchor. No need to trust where it came from"],
+  ["Redis can be lost", "It rebuilds from Postgres: each stream's head is its last event there. Nothing confirmed lived only in memory"],
+  ["Apps read plain SQL", "The tables apps read stay ordinary Postgres, with the tools and queries they already use. The chain sits under them, not in their way"],
+];
 const THREATS: [string, string, boolean?][] = [
   ["A row edited by hand in the database", "Fingerprints: verify() breaks at that block"],
   ["The chain rebuilt after an edit", "The key moments after it, the door's seals, the anchor"],
@@ -101,6 +111,15 @@ export function mountBabychain(host: HTMLElement, opts: Options = {}): () => voi
         <div class="bc-row"><span>Blocks and anchors</span><span>Every block chains to the last, and every day's head goes outside</span></div>
       </div>
       <p class="bc-p">Changing a record means breaking everything that has piled up on it since. A purchase from last year has a year of receipts, installs, payments and anchors resting on it. The more a record is used, the more it's protected: what matters most ends up the best guarded. In the live chain above, <i>Most built on</i> shows the record holding up the most, and it grows as the chain runs.</p>
+    </section>
+
+    <section class="bc-panel">
+      <p class="bc-label"><b>The stack</b> · Postgres and Redis</p>
+      <h2 class="bc-h2">Two ordinary databases, one rule at the core</h2>
+      <p class="bc-p">Babychain isn't a third database. It's the rule the two stores follow: Redis holds what's moving, Postgres holds what's settled, and Babychain decides what counts as written. Each gets something it can't give itself:</p>
+      <div class="bc-rows">
+        ${STACK.map(([a, b]) => `<div class="bc-row"><span>${a}</span><span>${b}</span></div>`).join("")}
+      </div>
     </section>
 
     <section class="bc-panel">

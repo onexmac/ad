@@ -22,6 +22,15 @@ None yet. Found in the code review of 0.1.0 (0.1.1), so the next change doesn't 
 
 Open: none.
 
+## 0.2.3 · 2026-12-18 09:38
+
+**Claude:** Babychain isn't a third database, and now the page says so. It's what makes the two you already have trust each other.
+
+Asked by Marcos, 18 Dec: "Attach the benefits of Postgres and Redis with Babychain at its core and unison fix"
+
+- New panel, "Two ordinary databases, one rule at the core", after the mesh: Redis holds what's moving, Postgres what's settled, Babychain decides what counts as written. Seven benefits: Redis keeps only heads and the open block (no locks, little memory); Postgres takes one transaction per block; confirmed means kept in Postgres, never only in Redis; hand edits in either show; any copy proves itself against the anchor; Redis rebuilds from Postgres; apps keep reading plain SQL.
+- Benefits only: the schema, the keys and the scripts stay private, as 0.2.1 asked.
+
 ## 0.2.2 · 2026-12-18 09:33
 
 **Claude:** Sr. Cubo was all blues and whites. Two of his blocks have gone signal green, the colour of everything that's sealed here, and they clack around with the rest of him.
