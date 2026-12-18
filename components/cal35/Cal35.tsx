@@ -12,7 +12,7 @@
 //   press & hold   a number or a result: the menu
 //   double-tap     empty canvas: the menu (search, snap). The first tap acts at once; the second upgrades it.
 //   the keypad     Calcbot's: slide it left for more keys (₡, $, ⇄, √, x², %, π…); swipe it right for the tape, the
-//                  latest results and BC numbers, newest at the foot, a search bar under them.
+//                  latest results and AD numbers, newest at the foot, a search bar under them.
 //   Deslizar       (the menu, on a number) Tydlig's slider: drag along it and the number and all that reads from
 //                  it move with the finger; one entry goes on the chain when it's let go.
 //
@@ -31,6 +31,7 @@ import { Flap, setQuiet } from "./Flap";
 import { currencies, depths, draftValue, fmt, fmtCur, inputsOf, results, TC, uid, wantsValue, type Cur, type Line, type Op, type Tok } from "@/lib/cal35/engine";
 import { append, head, pack, unpack, verify, WHY_ES, type Chain } from "@/lib/cal35/chain";
 import * as sys from "@/lib/cal35/system";
+import * as bud from "@/lib/cal35/budgets";
 import { haptic } from "@/lib/histok/haptic";
 import { springs } from "@/lib/histok/springs";
 import { AnimatePresence, animate, motion, useMotionValue, useSpring, useTransform, type MotionValue } from "motion/react";
@@ -41,8 +42,8 @@ type Caps = Record<string, sys.Capture>;
 type Space = { lines: Line[]; caps: Caps; chains: Record<string, Chain> };
 type Version = Space & { id: string; who: string; t: number; parent?: string };
 type Snap = { id: string; name: string; x: number; y: number; owner: string; versions: Version[]; chain: Chain };
-/** The tape: what was closed with =, and what came from BC, newest last. `line`: where it lives, while it does. */
-type Tape = { id: string; t: number; expr: string; v: number; cur?: Cur; label?: string; src: "Cal35" | "BC"; line?: string };
+/** The tape: what was closed with =, and what came from AD (the company's system), newest last. `line`: where it lives, while it does. */
+type Tape = { id: string; t: number; expr: string; v: number; cur?: Cur; label?: string; src: "Cal35" | "AD"; line?: string };
 type Doc = Space & { snaps: Snap[]; tape: Tape[] };
 
 type Target =
@@ -56,6 +57,7 @@ type Sheet =
   | { kind: "search"; cx?: number; cy?: number; text: string }
   | { kind: "log"; node: string; title: string; snap?: string }
   | { kind: "label"; line: string; text: string }
+  | { kind: "budget"; model: string }
   | null;
 
 const STORE = "cal35.doc";
@@ -212,7 +214,7 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
             const now = sys.live(c.q);
             if (now.v === c.v && now.version === c.version) { if (c.drift) caps[c.id] = { ...c, drift: undefined }; continue; }
             if (c.frozen) { caps[c.id] = { ...c, drift: { ...now, at: Date.now() } }; continue; }
-            caps[c.id] = { ...c, v: now.v, version: now.version, chain: append(c.chain, { t: Date.now(), who, v: now.v, why: "refreshed", src: "BC", q: sys.describe(c.q), ref: sys.recordId(c.q, now.version), note: `antes ${fmt(c.v, true)}` }) };
+            caps[c.id] = { ...c, v: now.v, version: now.version, chain: append(c.chain, { t: Date.now(), who, v: now.v, why: "refreshed", src: "AD", q: sys.describe(c.q), ref: sys.recordId(c.q, now.version), note: `antes ${fmt(c.v, true)}` }) };
             changed.add(c.id);
           }
           if (changed.size) {
@@ -228,7 +230,7 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
         };
         if (!target) {
           const { s, moved } = run(d);
-          if (moved) window.setTimeout(() => say(`${moved} ${moved === 1 ? "número cambió" : "números cambiaron"} en BC desde la última vez`));
+          if (moved) window.setTimeout(() => say(`${moved} ${moved === 1 ? "número cambió" : "números cambiaron"} en AD desde la última vez`));
           return { ...d, ...s };
         }
         return {
@@ -769,6 +771,8 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
       const t = line.toks.find((x) => x.id === tg.tok)!;
       commit();
       setPicked(null);
+      // a double tap on a number from AD opens what it comes from: its presupuesto, all its lines, and its versions
+      if (t.k === "cap" && double && space.caps[t.cap]) { setActive(null); tm.log("budget", "open"); setSheet({ kind: "budget", model: sys.modelOf(space.caps[t.cap].q) }); setFolded(false); return; }
       if (t.k === "num") { setActive({ line: line.id, tok: t.id, draft: String(t.v), fresh: true }); setFolded(false); window.setTimeout(() => scrollTo(line.x, line.y), 120); }
       else setActive({ line: line.id });
       return;
@@ -885,11 +889,11 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
       y += H;
       made.push({ id: uid("l"), x, y, label: "Desvío %", toks: [{ k: "ref", id: uid("r"), to: made[2].id }, { k: "op", id: uid("o"), op: "÷" }, { k: "ref", id: uid("r"), to: made[0].id }, { k: "op", id: uid("o"), op: "×" }, { k: "num", id: uid("n"), v: 100 }] });
     }
-    record(made.filter((l) => l.toks[0].k === "cap").map((l) => { const c = caps[(l.toks[0] as Extract<Tok, { k: "cap" }>).cap]; return { expr: c.label, v: c.v, cur: "CRC" as const, label: c.label, src: "BC" as const, line: l.id }; }));
+    record(made.filter((l) => l.toks[0].k === "cap").map((l) => { const c = caps[(l.toks[0] as Extract<Tok, { k: "cap" }>).cap]; return { expr: c.label, v: c.v, cur: "CRC" as const, label: c.label, src: "AD" as const, line: l.id }; }));
     const lowest = Math.max(...made.map((l) => l.y));
     edit((s) => ({ ...s, caps: { ...s.caps, ...caps }, lines: [...pushDown(s.lines, x, made[0].y, lowest + H - made[0].y), ...made] }));
     setSheet(null);
-    // one value brought from BC: the caret waits right after it, the keys up on their main page, so the next key
+    // one value brought from AD: the caret waits right after it, the keys up on their main page, so the next key
     // (an operation, most likely) chains on to it (Marcos, 18 Dec)
     if (made.length === 1) { setActive({ line: made[0].id }); setPage(1); setFolded(false); }
     else setActive(null);
@@ -943,7 +947,7 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
     setDelays(m);
     edit((s) => {
       const k = s.caps[capId];
-      return { ...s, caps: { ...s.caps, [capId]: { ...k, v: k.drift!.v, version: k.drift!.version, drift: undefined, chain: append(k.chain, { t: Date.now(), who, v: k.drift!.v, why: "refreshed", src: "BC", q: sys.describe(k.q), ref: sys.recordId(k.q, k.drift!.version), note: `a mano, sigue congelado; antes ${fmt(k.v, true)}` }) } } };
+      return { ...s, caps: { ...s.caps, [capId]: { ...k, v: k.drift!.v, version: k.drift!.version, drift: undefined, chain: append(k.chain, { t: Date.now(), who, v: k.drift!.v, why: "refreshed", src: "AD", q: sys.describe(k.q), ref: sys.recordId(k.q, k.drift!.version), note: `a mano, sigue congelado; antes ${fmt(k.v, true)}` }) } } };
     });
     window.setTimeout(settle);
   };
@@ -958,7 +962,7 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
     const q = Object.values(doc.caps)[0]?.q ?? doc.snaps.flatMap((s) => s.versions.flatMap((v) => Object.values(v.caps)))[0]?.q;
     const m = sys.postLate(q);
     setLate(sys.lateCount());
-    if (m) say(`BC: ${m.id} por ${fmt(m.v, true)}. Se ve al abrir.`);
+    if (m) say(`AD: ${m.id} por ${fmt(m.v, true)}. Se ve al abrir.`);
   };
   const reset = () => {
     try { localStorage.removeItem(STORE); localStorage.removeItem("cal35.system"); } catch {}
@@ -1177,7 +1181,7 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
     if (tg.kind === "empty")
       return [
         ...(clip ? [{ label: "Pegar", word: true, act: () => paste(m.cx, m.cy) }] : []),
-        { label: "Buscar en BC", icon: <IcSearch />, act: () => openSearch(m.cx, m.cy) },
+        { label: "Buscar en AD", icon: <IcSearch />, act: () => openSearch(m.cx, m.cy) },
         ...(open ? [] : [{ label: "Snap", icon: <IcSnap />, act: () => startSnap(m.cx, m.cy) }]),
       ];
     if (tg.kind === "snap") {
@@ -1318,7 +1322,7 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
           {bench && (
             <div className="cal-bench">
               <span>Banco</span>
-              <button onClick={postLate}>+ movimiento BC{late ? ` · ${late}` : ""}</button>
+              <button onClick={postLate}>+ movimiento AD{late ? ` · ${late}` : ""}</button>
               <button onClick={() => setWho((w) => (w === "Marcos" ? "Daniela" : "Marcos"))}>Quién: {who}</button>
               <button onClick={reset}>Reiniciar</button>
               {inverted && <button onClick={swapHandle}>Manija: {handle.toUpperCase()}</button>}
@@ -1352,7 +1356,7 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
               <div className="cal-hint">
                 Tocá para escribir.
                 <br />
-                Doble toque para buscar en BC o hacer un snap.
+                Doble toque para buscar en AD o hacer un snap.
               </div>
             )}
             {!open &&
@@ -1458,6 +1462,8 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
             <Search sheet={sheet} setText={(text) => setSheet({ ...sheet, text })} insert={insertCaptures} />
           ) : sheet?.kind === "log" ? (
             <LogView sheet={sheet} space={space} doc={doc} />
+          ) : sheet?.kind === "budget" ? (
+            <BudgetView key={sheet.model} model={sheet.model} who={who} />
           ) : sheet?.kind === "label" ? (
             <LabelEdit
               sheet={sheet}
@@ -1470,7 +1476,7 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
             <div className="cal-folded">
               <button className="cal-key fn" onClick={() => setFolded(false)} aria-label="Teclado"><IcKeys /></button>
               <span>Tocá un número o el canvas para escribir</span>
-              <button className="cal-key find" onClick={() => openSearch()} aria-label="Buscar en BC"><IcSearch /></button>
+              <button className="cal-key find" onClick={() => openSearch()} aria-label="Buscar en AD"><IcSearch /></button>
             </div>
           ) : (
             <>
@@ -1549,7 +1555,7 @@ const LineView = memo(function LineView({ line, caps, value, res, curs, active, 
           if (!c) return <span key={t.id} className="cal-cap">?</span>;
           return (
             <span key={t.id} className={`cal-cap ${c.frozen ? "frozen" : ""} ${c.drift ? "drift" : ""}${mk(t.id)}`} data-k="tok" data-line={line.id} data-tok={t.id}>
-              <b className="cal-src">BC</b>
+              <b className="cal-src">AD</b>
               {c.frozen && <IcLockS />}
               <Flap text={fmt(c.v, true)} delay={delays.get(t.id)} />
               {c.drift && <em className="cal-driftmark">ahora {fmt(c.drift.v, true)} · {c.drift.v >= c.v ? "+" : "−"}{fmt(Math.abs((c.drift.v - c.v) / (c.v || 1)) * 100)} %</em>}
@@ -1830,7 +1836,7 @@ function Keys({ rows, press }: { rows: Layout; press: (k: string) => void }) {
             press(k);
             requestAnimationFrame(() => requestAnimationFrame(() => { const ms = performance.now() - t; if (ms > 40) tm.log("key", k, Math.round(ms)); }));
           }}
-          aria-label={k === "search" ? "Buscar en BC" : k === "⇄" ? "Pasar de moneda" : k === "±" ? "Más o menos" : k}
+          aria-label={k === "search" ? "Buscar en AD" : k === "⇄" ? "Pasar de moneda" : k === "±" ? "Más o menos" : k}
         >
           {k === "search" ? <IcSearch /> : k === "⌫" ? <IcBackspace /> : k === "⇄" ? (
             <span className="cal-key-tc"><IcSwap /><small>TC {fmt(TC)}</small></span>
@@ -1850,8 +1856,8 @@ function Keys({ rows, press }: { rows: Layout; press: (k: string) => void }) {
   );
 }
 
-/** The tape: the latest results and the numbers brought from BC, newest at the foot, by the search bar. A tap puts
- *  one on the canvas (a link while its line still lives). What the search doesn't find, it can look for in BC. */
+/** The tape: the latest results and the numbers brought from AD, newest at the foot, by the search bar. A tap puts
+ *  one on the canvas (a link while its line still lives). What the search doesn't find, it can look for in AD. */
 function TapeView({ tape, lives, pick, findBC }: { tape: Tape[]; lives: (line: string) => boolean; pick: (e: Tape) => void; findBC: (q: string) => void }) {
   const [q, setQ] = useState("");
   const list = useRef<HTMLDivElement>(null);
@@ -1861,17 +1867,17 @@ function TapeView({ tape, lives, pick, findBC }: { tape: Tape[]; lives: (line: s
   return (
     <div className="cal-tape">
       <div ref={list} className="cal-tape-list">
-        {!tape.length && <p className="cal-tape-empty">Lo que cerrás con = queda aquí, con lo que traés de BC. Tocá uno para usarlo.</p>}
+        {!tape.length && <p className="cal-tape-empty">Lo que cerrás con = queda aquí, con lo que traés de AD. Tocá uno para usarlo.</p>}
         {tape.length > 0 && !shown.length && <p className="cal-tape-empty">Nada en la cinta con «{q.trim()}».</p>}
         {shown.map((e) => (
           <button key={e.id} className="cal-tape-row" onClick={() => pick(e)}>
             <span className="cal-tape-l">
               <small>
-                {e.src === "BC" && <b className="cal-src">BC</b>}
+                {e.src !== "Cal35" && <b className="cal-src">AD</b>}
                 {new Date(e.t).toLocaleTimeString("es-CR", { hour: "2-digit", minute: "2-digit" })}
                 {e.line && lives(e.line) ? " · en el canvas" : ""}
               </small>
-              <span>{e.src === "BC" ? e.label : e.label ? `${e.label} · ${e.expr}` : e.expr}</span>
+              <span>{e.src !== "Cal35" ? e.label : e.label ? `${e.label} · ${e.expr}` : e.expr}</span>
             </span>
             <em>{fmtCur(e.v, e.cur)}</em>
           </button>
@@ -1890,7 +1896,7 @@ function TapeView({ tape, lives, pick, findBC }: { tape: Tape[]; lives: (line: s
         </label>
         {q.trim() && !shown.length && (
           <button className="cal-tape-bc" onClick={() => findBC(q.trim())}>
-            En BC
+            En AD
           </button>
         )}
       </div>
@@ -1907,7 +1913,7 @@ function Search({ sheet, setText, insert }: { sheet: Extract<Sheet, { kind: "sea
   const cycle = <T,>(list: T[], cur: T) => list[(list.indexOf(cur) + 1) % list.length];
   return (
     <div className="cal-search">
-      <div className="cal-sheet-title">Buscar en BC</div>
+      <div className="cal-sheet-title">Buscar en AD</div>
       <textarea className="cal-input" rows={2} value={sheet.text} onChange={(e) => { setText(e.target.value); setOver({}); }} placeholder="Ej.: conciliación de costos de los Burgos de los últimos 3 meses en Castilla" />
       <div className="cal-chips">
         <button className="cal-chip" onClick={() => setOver({ ...over, project: cycle([undefined, ...sys.PROJECTS.map((x) => x.id)], q.project) })}>{sys.projectName(q.project)}</button>
@@ -1960,7 +1966,7 @@ function LogView({ sheet, space, doc }: { sheet: Extract<Sheet, { kind: "log" }>
               <b>{WHY_ES[e.why]}</b>
               <span>{new Date(e.t).toLocaleString("es-CR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</span>
             </div>
-            {e.v !== undefined && <div className="cal-entry-v">{fmt(e.v, e.src === "BC")}</div>}
+            {e.v !== undefined && <div className="cal-entry-v">{fmt(e.v, !!e.src && e.src !== "Cal35")}</div>}
             <div className="cal-entry-meta">
               {e.who} · {e.src}
               {e.ref ? ` · ${e.ref}` : ""}
@@ -1976,6 +1982,132 @@ function LogView({ sheet, space, doc }: { sheet: Extract<Sheet, { kind: "log" }>
     </div>
   );
 }
+
+/** A presupuesto from AD, opened from a number on the canvas (a double tap): its lines, and its versions as tags at
+ *  the upper right, "original" first, the default marked; the three dots at the far right archive one ("delete") or
+ *  merge them (the one picked stays the default, the rest archived). An edit is a new version: it shows as a dashed
+ *  tag at once and is sealed when the sheet closes or another tag is picked. Nothing is ever deleted (lib/cal35/budgets). */
+function BudgetView({ model, who }: { model: string; who: string }) {
+  const [b, setB] = useState(() => bud.budget(model));
+  const [view, setView] = useState(b.current);
+  const [draft, setDraft] = useState<Record<string, number> | null>(null);
+  const [editing, setEditing] = useState<{ p: string; text: string } | null>(null);
+  const [mode, setMode] = useState<null | "menu" | "merge" | "log">(null);
+  const [pick, setPick] = useState<string | null>(null);
+  const [showArch, setShowArch] = useState(false);
+  const v = b.versions.find((x) => x.id === view) ?? b.versions[0];
+  const lines = draft ?? v.lines;
+  const live = b.versions.filter((x) => !x.archived);
+  const arch = b.versions.filter((x) => x.archived);
+  // the edit becomes a version when the sheet goes, too: kept in a ref the unmount can read
+  const pending = useRef<{ from: string; lines: Record<string, number> } | null>(null);
+  useEffect(() => { pending.current = draft ? { from: view, lines: draft } : null; }, [draft, view]);
+  useEffect(() => () => { const p = pending.current; if (p) { bud.addVersion(model, p.from, p.lines, who); haptic.select(); } }, [model, who]);
+  /** Seals the edit as a new version, the default from now on. */
+  const seal = (): bud.Budget => {
+    if (!draft || bud.PARTIDA_IDS.every((id) => draft[id] === v.lines[id])) { setDraft(null); return b; }
+    const nb = bud.addVersion(model, view, draft, who);
+    pending.current = null;
+    setDraft(null);
+    setB(nb);
+    setView(nb.current);
+    haptic.select();
+    return nb;
+  };
+  const show = (id: string) => { seal(); setView(id); setMode(null); haptic.select(); };
+  const set = (p: string, text: string) => {
+    setEditing(null);
+    const n = Math.round(Number(text.replace(/[^0-9.]/g, "")));
+    if (!Number.isFinite(n) || n === lines[p]) return;
+    setDraft({ ...lines, [p]: n });
+  };
+  const nextTag = (() => { const today = new Date().toDateString(); const k = b.versions.filter((x) => x.t && new Date(x.t).toDateString() === today).length; const d = new Date().toLocaleDateString("es-CR", { day: "numeric", month: "short" }).replace(".", "").toLowerCase(); return k ? `${k}. ${d}` : d; })();
+  const base = v.from ? b.versions.find((x) => x.id === v.from) : undefined;
+  return (
+    <div className="cal-bud">
+      <div className="cal-bud-head">
+        <div className="cal-bud-title">
+          <b>Presupuesto</b>
+          <span>{bud.modelName(model)} · por casa</span>
+        </div>
+        <div className="cal-bud-tags">
+          {live.map((x) => (
+            <button key={x.id} className={`cal-chip${x.id === view && !draft ? " on" : ""}${x.id === b.current ? " def" : ""}`} onClick={() => show(x.id)}>{x.tag}</button>
+          ))}
+          {draft && <span className="cal-chip draft">{nextTag}</span>}
+        </div>
+        <button className="cal-bud-more" aria-label="Más" onClick={() => { seal(); setMode(mode ? null : "menu"); setPick(null); haptic.select(); }}><IcDots /></button>
+      </div>
+      {mode === "menu" ? (
+        <div className="cal-bud-menu">
+          <button onClick={() => { const nb = bud.archive(model, view, who); setB(nb); setView(nb.current); setMode(null); haptic.select(); }} disabled={live.length < 2 || !!v.archived}>
+            <b>Borrar {v.tag}</b>
+            <small>{live.length < 2 ? "Es la única a la vista: queda." : `Se archiva, no se borra${bud.uses(b, v.id) ? `: ${bud.uses(b, v.id)} casas la siguen usando` : ""}.`}</small>
+          </button>
+          <button onClick={() => { setMode("merge"); setPick(b.current); }} disabled={live.length < 2}>
+            <b>Unir versiones</b>
+            <small>Elegís una: queda como la predeterminada, las demás se archivan.</small>
+          </button>
+          <button onClick={() => setMode("log")}>
+            <b>Historial</b>
+            <small>{b.chain.length} entradas en la cadena, ninguna se borra.</small>
+          </button>
+        </div>
+      ) : mode === "merge" ? (
+        <div className="cal-bud-menu">
+          {live.map((x) => (
+            <button key={x.id} className={`cal-bud-pick${pick === x.id ? " on" : ""}`} onClick={() => { setPick(x.id); haptic.select(); }}>
+              <b>{x.tag}{x.id === b.current ? " · predeterminada" : ""}</b>
+              <small>{fmt(bud.total(x), true)} · {bud.uses(b, x.id)} casas</small>
+            </button>
+          ))}
+          <button className="cal-primary" disabled={!pick} onClick={() => { const nb = bud.merge(model, pick!, who); setB(nb); setView(nb.current); setMode(null); haptic.select(); }}>Usar esta</button>
+        </div>
+      ) : mode === "log" ? (
+        <div className="cal-log-list">
+          {[...b.chain].reverse().map((e) => (
+            <div key={e.seal} className="cal-entry">
+              <div className="cal-entry-top"><b>{WHY_ES[e.why]}</b><span>{new Date(e.t).toLocaleString("es-CR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</span></div>
+              {e.v !== undefined && <div className="cal-entry-v">{fmt(e.v, true)}</div>}
+              <div className="cal-entry-meta">{e.who} · {e.src}{e.ref ? ` · ${e.ref}` : ""}</div>
+              {e.note && <div className="cal-entry-q">{e.note}</div>}
+              <div className="cal-entry-seal">#{e.seal.slice(0, 8)} ← #{e.prev === "genesis" ? "génesis" : e.prev.slice(0, 8)}</div>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <>
+          <div className="cal-bud-lines">
+            {sys.PARTIDAS.map((p) => (
+              <div key={p.id} className={`cal-bud-line${draft && draft[p.id] !== v.lines[p.id] ? " changed" : base && base.lines[p.id] !== v.lines[p.id] ? " was" : ""}`}>
+                <span>{p.name}</span>
+                {editing?.p === p.id ? (
+                  <input className="cal-bud-in" inputMode="numeric" autoFocus value={editing.text} onChange={(e) => setEditing({ p: p.id, text: e.target.value })} onBlur={() => set(p.id, editing.text)} onKeyDown={(e) => e.key === "Enter" && set(p.id, editing.text)} />
+                ) : (
+                  <button onClick={() => setEditing({ p: p.id, text: String(lines[p.id]) })}>{fmt(lines[p.id], true)}</button>
+                )}
+              </div>
+            ))}
+          </div>
+          <div className="cal-bud-foot">
+            <span>{draft ? `Nueva, ${nextTag} · se guarda al cerrar` : `${v.id === b.current ? "Predeterminada" : v.archived ? "Archivada" : "Versión"} · ${bud.uses(b, v.id)} casas la usan`}</span>
+            <b>{fmt(Object.values(lines).reduce((a, c) => a + c, 0), true)}</b>
+          </div>
+          {arch.length > 0 && (
+            <div className="cal-bud-arch">
+              <button className="cal-bud-archt" onClick={() => setShowArch(!showArch)}>Archivadas ({arch.length})</button>
+              {showArch && arch.map((x) => (
+                <button key={x.id} className={`cal-chip arch${x.id === view ? " on" : ""}`} onClick={() => show(x.id)}>{x.tag} · {bud.uses(b, x.id)} casas</button>
+              ))}
+            </div>
+          )}
+        </>
+      )}
+    </div>
+  );
+}
+
+const IcDots = () => <svg width={20} height={20} viewBox="0 0 20 20" fill="currentColor" aria-hidden><rect x="3" y="9" width="2.4" height="2.4" /><rect x="8.8" y="9" width="2.4" height="2.4" /><rect x="14.6" y="9" width="2.4" height="2.4" /></svg>;
 
 function LabelEdit({ sheet, save }: { sheet: Extract<Sheet, { kind: "label" }>; save: (t: string) => void }) {
   const [t, setT] = useState(sheet.text);

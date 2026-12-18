@@ -1,4 +1,4 @@
-// A stand-in for Adelante's system, shaped like Business Central: projects, house models, lots, cost lines
+// A stand-in for Adelante's system (AD: the numbers come from the company, Marcos, 18 Dec), shaped like its ERP: projects, house models, lots, cost lines
 // (partidas), the budget per lot and line, and the movements posted against them. Every figure here is invented
 // (seeded, so it is the same on every visit) and marked DEMO in the app. When the dev stack serves the real thing,
 // only this file changes: Cal35 asks it the same questions (`query`, `children`, `live`) and gets the same shape back.
@@ -91,7 +91,7 @@ function build(anchor: number, late: Mov[]): Db {
         for (let j = 0; j < k; j++) {
           const v = j === k - 1 ? left : Math.round((real / k) * (0.7 + r() * 0.6));
           left -= v;
-          movs.push({ id: `BC-MOV-${mid++}`, lot: lot.id, partida: pa.id, t: delivered - (k - j) * 9 * DAY - Math.floor(r() * 6) * DAY, v: Math.round(v) });
+          movs.push({ id: `AD-MOV-${mid++}`, lot: lot.id, partida: pa.id, t: delivered - (k - j) * 9 * DAY - Math.floor(r() * 6) * DAY, v: Math.round(v) });
         }
       }
     }
@@ -124,6 +124,17 @@ const lotsIn = (q: Query) =>
       (q.from === undefined || l.delivered >= q.from) &&
       (q.to === undefined || l.delivered <= q.to),
   );
+
+/** The houses of one model, with when each was sold and delivered: what reads a presupuesto version. */
+export const lotsOf = (model: string) => load().lots.filter((l) => l.model === model);
+
+/** The house model a number belongs to: its own, its lot's, or the first of its lots'. */
+export function modelOf(q: Query): string {
+  if (q.model) return q.model;
+  const d = load();
+  if (q.mov) { const m = d.movs.find((x) => x.id === q.mov); const l = m && d.lots.find((x) => x.id === m.lot); if (l) return l.model; }
+  return lotsIn(q)[0]?.model ?? MODELS[0].id;
+}
 
 /** The value the system gives for a query now, and how many records stand behind it. */
 export function live(q: Query): { v: number; version: number } {
@@ -180,12 +191,12 @@ export function children(q: Query): Query[] {
 /** A new capture, with the system's own entry for the record and the capture on top of it. */
 export function capture(q: Query, who: string, id: string): Capture {
   const { v, version } = live(q);
-  let chain: Chain = append([], { t: Date.now(), who: "BC · sincronización", v, why: "posted", src: "BC", q: describe(q), ref: recordId(q, version) });
-  chain = append(chain, { t: Date.now(), who, v, why: "captured", src: "BC", q: describe(q), ref: recordId(q, version) });
+  let chain: Chain = append([], { t: Date.now(), who: "AD · sincronización", v, why: "posted", src: "AD", q: describe(q), ref: recordId(q, version) });
+  chain = append(chain, { t: Date.now(), who, v, why: "captured", src: "AD", q: describe(q), ref: recordId(q, version) });
   return { id, q, label: shortLabel(q), v, version, frozen: false, chain };
 }
 
-export const recordId = (q: Query, version: number) => q.mov || `BC-Q-${Math.abs(hashQ(q)).toString(36).toUpperCase()}.${version}`;
+export const recordId = (q: Query, version: number) => q.mov || `AD-Q-${Math.abs(hashQ(q)).toString(36).toUpperCase()}.${version}`;
 const hashQ = (q: Query) => JSON.stringify(q).split("").reduce((h, c) => (Math.imul(31, h) + c.charCodeAt(0)) | 0, 7);
 
 /** Bench tool (eva01): post a late movement in the system (an adjustment on a lot delivered in the window). */
@@ -195,7 +206,7 @@ export function postLate(q?: Query): Mov | null {
   if (!pool.length) return null;
   const lot = pool[Math.floor(Math.random() * pool.length)];
   const pa = PARTIDAS[Math.floor(Math.random() * PARTIDAS.length)];
-  const m: Mov = { id: `BC-MOV-${50_000 + d.movs.filter((x) => x.late).length}`, lot: lot.id, partida: pa.id, t: Date.now(), v: Math.round(150_000 + Math.random() * 900_000), late: true };
+  const m: Mov = { id: `AD-MOV-${50_000 + d.movs.filter((x) => x.late).length}`, lot: lot.id, partida: pa.id, t: Date.now(), v: Math.round(150_000 + Math.random() * 900_000), late: true };
   d.movs.push(m);
   save();
   return m;

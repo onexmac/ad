@@ -7,7 +7,7 @@
 // missing entry shows. Until the dev stack can take them, Cal35's own entries live on the device.
 
 export type Why =
-  | "posted" // the system recorded it (a movement in BC)
+  | "posted" // the system recorded it (a movement in AD, the company's system)
   | "captured" // brought onto the canvas from the system
   | "typed" // entered by hand
   | "edited" // changed by hand
@@ -20,7 +20,11 @@ export type Why =
   | "snapped"
   | "forked"
   | "labelled"
-  | "checkpoint"; // older entries folded into one, on the device (the full chain lives in the system)
+  | "checkpoint" // older entries folded into one, on the device (the full chain lives in the system)
+  | "versioned" // a container (a presupuesto) changed by hand: a new version, the old one kept
+  | "archived" // a version taken out of sight: kept, and still read by whatever used it
+  | "merged" // versions brought into one: the chosen one stays, the rest archived
+  | "defaulted"; // the version new work reads from
 
 export type Entry = {
   seq: number;
@@ -28,7 +32,7 @@ export type Entry = {
   who: string;
   v?: number;
   why: Why;
-  src?: string; // BC, H4, B0 … or Cal35
+  src?: string; // AD, H4, B0 … or Cal35
   q?: string; // the query exactly as it ran, with real dates
   ref?: string; // the system's own id for the record
   from?: { node: string; seal: string }[]; // the entries this one was built from
@@ -104,6 +108,10 @@ export const WHY_ES: Record<Why, string> = {
   forked: "Fork",
   labelled: "Etiqueta",
   checkpoint: "Historia anterior, resumida",
+  versioned: "Nueva versión",
+  archived: "Archivada",
+  merged: "Unidas",
+  defaulted: "Predeterminada",
 };
 
 // ----- on the device: packed -----
