@@ -8,7 +8,8 @@
 // A corner counts when the inner shape's corner is within twice the outer radius of the outer's corner, on both
 // axes; it is in harmony when it is within 1.5 px (or 12%) of what harmonics asks on each axis. A circle or pill
 // is in harmony when it is at least that round (Marcos, 29 Nov). Not counted: hidden shapes (by themselves or an
-// ancestor), marks under 10 px (dots, pips), and content passing a scroller's bottom edge (pinned bars count).
+// ancestor), marks under 10 px (dots, pips), content passing a scroller's bottom edge (pinned bars count), and
+// content in a scroller nested inside the rounded box (it slides under the corner).
 // Prints a level per page (corners in harmony / corners checked, identical repeats once) and every miss.
 //
 // States: the first screen never shows a menu, a sheet or a line being edited, and that is where corners go wrong
@@ -95,6 +96,14 @@ const AUDIT = () => {
         for (let e = el; e && e !== A.el; e = e.parentElement) { const ps = getComputedStyle(e).position; if (ps === 'fixed' || ps === 'sticky') { pinned = true; break; } }
         if (!pinned) continue;
       }
+      // ...nor content in a scroller inside it (a canvas in a rounded card): it slides under the corner, unpinned.
+      let inner = false;
+      for (let e = el.parentElement; e && e !== A.el; e = e.parentElement) {
+        const c = getComputedStyle(e);
+        if (c.position === 'fixed' || c.position === 'sticky') break;
+        if ((/auto|scroll/.test(c.overflowY) && e.scrollHeight > e.clientHeight + 1) || (/auto|scroll/.test(c.overflowX) && e.scrollWidth > e.clientWidth + 1)) { inner = true; break; }
+      }
+      if (inner) continue;
       nested[k] = { R, gx: Math.max(0, gx), gy: Math.max(0, gy), A };
     }
     const keys = Object.keys(nested);

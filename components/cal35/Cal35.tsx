@@ -62,7 +62,9 @@ const H = 68; // a line's pitch on the canvas
 const EMPTY: Doc = { lines: [], caps: {}, chains: {}, snaps: [], tape: [] };
 const clone = <T,>(x: T): T => JSON.parse(JSON.stringify(x));
 
-export function Cal35({ bench = true }: { bench?: boolean }) {
+/** `lab`: the Eva this build is (its label). `inverted`: the canvas as a card on black and the numpad under it on
+ *  the black, dark keys (eva04's trial, after an iOS reply sheet over its keyboard). */
+export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench?: boolean; lab?: string; inverted?: boolean }) {
   const [doc, setDoc] = useState<Doc>(EMPTY);
   const [ready, setReady] = useState(false);
   const [open, setOpen] = useState<{ snap: string; version: string } | null>(null);
@@ -865,7 +867,7 @@ export function Cal35({ bench = true }: { bench?: boolean }) {
   const scrollTo = (x: number, y: number) => {
     const sc = scroller.current;
     if (!sc) return;
-    const open = sc.clientHeight - barH.current - 16;
+    const open = sc.clientHeight - (inverted ? 0 : barH.current) - 16; // inverted, the numpad is under the canvas, not over it
     if (y < sc.scrollTop + 40 || y > sc.scrollTop + open - 90) sc.scrollTo({ top: Math.max(0, y - 40), behavior: "smooth" });
     if (x < sc.scrollLeft || x > sc.scrollLeft + sc.clientWidth - 160) sc.scrollTo({ left: Math.max(0, x - 24), behavior: "smooth" });
   };
@@ -1091,8 +1093,9 @@ export function Cal35({ bench = true }: { bench?: boolean }) {
   });
 
   return (
-    <Vvt radius={28} gutter={6} className="cal-frame">
+    <Vvt radius={28} gutter={6} className={`cal-frame${inverted ? " inv" : ""}`}>
       <div className="cal">
+        <div className="cal-card">
         <header className="cal-top">
           {open && snapOpen ? (
             <div className="cal-snaphead">
@@ -1114,7 +1117,7 @@ export function Cal35({ bench = true }: { bench?: boolean }) {
               <span>Cal35</span>
               <i />
               <b className="cal-demo">DEMO</b>
-              <b className="cal-eva">eva01</b>
+              <b className="cal-eva">{lab}</b>
             </div>
           )}
           {bench && (
@@ -1204,6 +1207,7 @@ export function Cal35({ bench = true }: { bench?: boolean }) {
               />
             )}
           </div>
+        </div>
         </div>
 
         {snapping && (
@@ -1372,6 +1376,8 @@ function Bar({ children, sheet, page, close, fold, onHeight }: { children: React
   const MAX = 150;
   const cornerL = useVvvCorner(8, 8, 20);
   const cornerR = useVvvCorner(8, 8, 20);
+  // inverted, the bar has no surface: the corner keys are what sits by the frame's corners (8 in from each edge)
+  const keyCorner = useVvvCorner(8, 8, 11);
   const release = (cancel: boolean) => {
     const p = pull.current;
     pull.current = null;
@@ -1387,7 +1393,7 @@ function Bar({ children, sheet, page, close, fold, onHeight }: { children: React
     <motion.div
       ref={outer}
       className={`cal-bar ${sheet ? "sheet" : ""}`}
-      style={{ y, borderBottomLeftRadius: cornerL, borderBottomRightRadius: cornerR }}
+      style={{ y, borderBottomLeftRadius: cornerL, borderBottomRightRadius: cornerR, ["--kc" as string]: keyCorner }}
       onPointerDown={(e) => {
         if (!(e.target as HTMLElement).closest(".cal-grip")) return;
         e.currentTarget.setPointerCapture(e.pointerId);

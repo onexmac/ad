@@ -2,8 +2,9 @@
 // esbuild and its stylesheet (Tailwind for the vvv frame) compiled.
 //
 //   npm i --no-save esbuild@0.24.2      (once per session)
-//   node scripts/cal35/artifact/build.mjs <outDir>
+//   node scripts/cal35/artifact/build.mjs <outDir> [eva01|eva04]
 //
+// eva04 is eva01 with the numpad card inverted: the canvas a card on black, the keys under it.
 // Then publish <outDir>/cal35.html.
 import fs from "node:fs";
 import path from "node:path";
@@ -14,6 +15,7 @@ import tailwind from "@tailwindcss/postcss";
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../../..");
 const HERE = path.join(ROOT, "scripts/cal35/artifact");
 const OUT = path.resolve(process.argv[2] ?? "cal35-artifact");
+const LAB = process.argv[3] ?? "eva01";
 fs.mkdirSync(OUT, { recursive: true });
 
 const js = await esbuild.build({
@@ -24,7 +26,7 @@ const js = await esbuild.build({
   format: "iife",
   target: "es2020",
   jsx: "automatic",
-  define: { "process.env.NODE_ENV": '"production"' },
+  define: { "process.env.NODE_ENV": '"production"', __LAB__: JSON.stringify(LAB) },
   alias: { "@": ROOT },
   nodePaths: [path.join(ROOT, "node_modules")],
 });
@@ -35,7 +37,7 @@ const css = (await postcss([tailwind({ base: ROOT })]).process(cssIn, { from: pa
 const page = `<!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<title>Cal35 · eva01</title>
+<title>Cal35 · ${LAB}</title>
 <meta name="claude:search" content="A calculator on an open canvas, in the manner of Tydlig: write sums anywhere, drag a result onto another line to link it, and every result updates when a number changes. It searches construction cost data (budget and actual cost per house model and project) and captures each number with its history. Areas of the canvas can be saved as snaps, folders that update when opened and fork when someone else edits them. Light paper ground, grey keypad, green capture chips.">
 <meta name="theme-color" content="#000000">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap">
