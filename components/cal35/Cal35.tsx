@@ -33,7 +33,7 @@ import { append, head, pack, unpack, verify, WHY_ES, type Chain } from "@/lib/ca
 import * as sys from "@/lib/cal35/system";
 import { haptic } from "@/lib/histok/haptic";
 import { springs } from "@/lib/histok/springs";
-import { animate, motion, useMotionValue, useTransform, type MotionValue } from "motion/react";
+import { animate, motion, useMotionValue, useSpring, useTransform, type MotionValue } from "motion/react";
 import * as tm from "@/lib/cal35/telemetry";
 
 type Caps = Record<string, sys.Capture>;
@@ -91,6 +91,13 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
   const lift = useMotionValue(0);
   const cardFoot = useTransform(lift, (v) => -v);
   const footG = useRef<{ y0: number; l0: number; s: [number, number][]; moved: boolean } | null>(null);
+  // the keypad recedes as the foot comes down: a touch smaller, a touch fainter, never gone; on a spring of its own
+  // behind the foot, so it gives a little after the finger, both ways
+  const barHeight = useMotionValue(300);
+  const covered = useTransform(() => Math.max(0, Math.min(1, lift.get() / Math.max(1, barHeight.get() + 2))));
+  const recede = useSpring(covered, { stiffness: springs.popping.stiffness, damping: springs.popping.damping, mass: springs.popping.mass });
+  const keysScale = useTransform(recede, (p) => 1 - 0.08 * p);
+  const keysFade = useTransform(recede, (p) => 1 - 0.5 * p);
   const footSkip = useRef(false);
   const [delays, setDelays] = useState<Map<string, number>>(new Map());
   const [toast, setToast] = useState<string | null>(null);
@@ -1287,7 +1294,7 @@ export function Cal35({ bench = true, lab = "eva01", inverted = false }: { bench
         )}
 
         <Profiler id="bar" onRender={tm.onRender}>
-        <Bar sheet={sheet} page={!sheet && !folded ? page : undefined} close={() => setSheet(null)} fold={() => setFolded(true)} onHeight={(h) => (barH.current = h)}>
+        <Bar recede={inverted ? { scale: keysScale, opacity: keysFade } : undefined} sheet={sheet} page={!sheet && !folded ? page : undefined} close={() => setSheet(null)} fold={() => setFolded(true)} onHeight={(h) => { barH.current = h; barHeight.set(h); }}>
           {sheet?.kind === "search" ? (
             <Search sheet={sheet} setText={(text) => setSheet({ ...sheet, text })} insert={insertCaptures} />
           ) : sheet?.kind === "log" ? (
@@ -1400,7 +1407,7 @@ const LineView = memo(function LineView({ line, caps, value, res, curs, active, 
 
 // ----- the bar: the keypad, and the sheets it turns into (one element: it takes the sheet's shape on a spring) -----
 
-function Bar({ children, sheet, page, close, fold, onHeight }: { children: ReactNode; sheet: Sheet; page?: number; close: () => void; fold: () => void; onHeight: (h: number) => void }) {
+function Bar({ children, sheet, page, close, fold, onHeight, recede }: { children: ReactNode; sheet: Sheet; page?: number; close: () => void; fold: () => void; onHeight: (h: number) => void; recede?: { scale: MotionValue<number>; opacity: MotionValue<number> } }) {
   const outer = useRef<HTMLDivElement>(null);
   const inner = useRef<HTMLDivElement>(null);
   // its height follows what it holds, written straight to the element (no render per resize), on a spring
@@ -1467,7 +1474,7 @@ function Bar({ children, sheet, page, close, fold, onHeight }: { children: React
       onPointerUp={() => release(false)}
       onPointerCancel={() => release(true)}
     >
-      <div ref={inner} className="cal-bar-in">
+      <motion.div ref={inner} className="cal-bar-in" style={recede && !sheet ? { scale: recede.scale, opacity: recede.opacity, transformOrigin: "50% 100%" } : undefined}>
         <div className="cal-grip">
           {/* on the keypad the grip is also its page dots: the page you're on is the long one */}
           {page !== undefined &&
@@ -1479,7 +1486,7 @@ function Bar({ children, sheet, page, close, fold, onHeight }: { children: React
             Cerrar
           </button>
         )}
-      </div>
+      </motion.div>
     </motion.div>
   );
 }
