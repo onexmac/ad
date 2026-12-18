@@ -36,6 +36,7 @@ const page = `<!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>Cal35 · eva01</title>
+<meta name="claude:search" content="A calculator on an open canvas, in the manner of Tydlig: write sums anywhere, drag a result onto another line to link it, and every result updates when a number changes. It searches construction cost data (budget and actual cost per house model and project) and captures each number with its history. Areas of the canvas can be saved as snaps, folders that update when opened and fork when someone else edits them. Light paper ground, grey keypad, green capture chips.">
 <meta name="theme-color" content="#000000">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap">
 <style>
