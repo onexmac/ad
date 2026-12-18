@@ -55,6 +55,7 @@ function open(i){
  board.style.gridTemplateColumns=`repeat(${p.n},minmax(0,1fr))`;
  // each puzzle has its own tray: the ledge's two pockets sit under the pawn's and the red square's columns
  const key=`${state.indexOf('*')%p.n}${p.goal%p.n}`;$('trayDark').srcset=`board/dark-${key}.webp`;$('trayLight').src=`board/light-${key}.webp`;
+ {const sh=board.parentElement.style;sh.setProperty('--tray-l',`url(board/light-${key}.webp)`);sh.setProperty('--tray-d',`url(board/dark-${key}.webp)`)}
  document.documentElement.dataset.tray=key;document.dispatchEvent(new CustomEvent('tray',{detail:key}));
  // the first puzzles stain the far rail red where the pawn is crowned, until the goal is learnt (Marcos, 17 Dec: "This
  // part ought to be red so player knows that's where the pawn needs to go ... the rest won't need them")
@@ -66,7 +67,7 @@ function open(i){
 }
 function tally(){
  const done=solved(state,p);
- rs.classList.toggle('won',done);
+ rs.classList.toggle('won',done&&view!=='home');
  if(view==='home'){
   const solvedN=puzzles.filter((_,i)=>saved.best[i]).length;
   $('big').textContent='Puzzle box';$('small').textContent=`${solvedN} of ${puzzles.length} solved`;
@@ -122,9 +123,19 @@ function promote(i){
  // it starts once the pawn has landed: until then the square's own pawn is hidden under the one coming down onto it,
  // its spin held at the start (style.css), so it never shows up already in the air (Marcos, 17 Dec: "There's a flicker
  // before the red queen transformation happens")
+ // She takes the pawn's place at the height of the spin, read off the spin itself, never off a timer: a late frame used
+ // to swap them after the blur had cleared, and the pawn blinked into a queen in plain sight (Marcos, 18 Dec: "There's
+ // a tiny flicker between pawn and queen")
  const go=()=>{if(!c.isConnected)return;if(c.classList.contains('landing-piece')){requestAnimationFrame(go);return}
-  setTimeout(()=>{img.src=art('red-q');if(sh)sh.src='shadows/red-q.webp';fig.classList.add('flash')},PROMOTE*.55);
-  setTimeout(()=>{c.classList.remove('promoting');fig.classList.remove('flash')},PROMOTE)};
+  let swapped=false;
+  const swap=()=>{if(swapped||!c.isConnected)return;swapped=true;img.src=art('red-q');if(sh)sh.src='shadows/red-q.webp';fig.classList.add('flash')};
+  const watch=()=>{if(swapped||!c.isConnected||!c.classList.contains('promoting'))return;
+   if((parseFloat(getComputedStyle(fig).getPropertyValue('--spin'))||0)>=2.4)swap();else requestAnimationFrame(watch)};
+  requestAnimationFrame(watch);
+  // and the spin ends when its animation does, not on a clock beside it
+  const end=()=>{clearTimeout(late);fig.removeEventListener('animationend',onEnd);swap();c.classList.remove('promoting');fig.classList.remove('flash')};
+  const onEnd=e=>{if(e.animationName==='promote')end()};
+  fig.addEventListener('animationend',onEnd);const late=setTimeout(end,PROMOTE+600)};
  go();
 }
 // the win (Marcos, 17 Dec: "Once it reaches the red square it should fade in grow by square flap flap flap a red hue to
@@ -137,7 +148,8 @@ function celebrate(){
  const fl=$('flood'),g=p.goal,n=p.n,R=rows(),gr=Math.floor(g/n),gc=g%n;
  fl.style.gridTemplateColumns=`repeat(${n},minmax(0,1fr))`;fl.style.gridTemplateRows=`repeat(${R},minmax(0,1fr))`;
  fl.innerHTML=Array.from({length:n*R},(_,i)=>{const d=Math.max(Math.abs(Math.floor(i/n)-gr),Math.abs(i%n-gc));
-  const fd=i===g?0:140+(d-1)*120;board.children[i]?.style.setProperty('--fd',`${fd}ms`);
+  const dr=Math.floor(i/n)-gr,dc=i%n-gc,sw=((Math.atan2(dr,dc)/(2*Math.PI))%1+1)%1;
+  const fd=i===g?0:Math.round(180+(d-1)*240+160*sw);   // scene3d's shader: a ring every 240 ms, its squares around it in 160board.children[i]?.style.setProperty('--fd',`${fd}ms`);
   return `<i class="${i===g?'g':''}" style="--fd:${fd}ms"></i>`}).join('');
  // the 3D tray's own red renders flap in from this moment, ring by ring out from the red square
  Object.assign(fl.dataset,{t0:performance.now()-(reduce.matches?5e3:0),gc,gr});
@@ -147,7 +159,7 @@ function celebrate(){
   c.classList.add('celebrate');setTimeout(()=>c.classList.remove('celebrate'),CELEBRATE)};
  setTimeout(go,220);
 }
-function unflood(){const fl=$('flood');fl.classList.remove('on');fl.innerHTML='';board.parentElement.classList.remove('flooded');board.querySelector('.celebrate')?.classList.remove('celebrate')}
+function unflood(){const fl=$('flood');fl.classList.remove('on','leave');fl.innerHTML='';board.parentElement.classList.remove('flooded');board.querySelector('.celebrate')?.classList.remove('celebrate')}
 function attempt(from,to){
  if(busy||solved(state,p)||!moves(state,p,from).includes(to)){selected=-1;render();return false}
  clearTimeout(evaTimer);evaText='';
@@ -568,7 +580,12 @@ function fly(toHome,i){
  const tile=$('box').querySelector(`.tile[data-l="${i}"]`),mini=tile.querySelector('.mini');
  if(toHome){const r=tile.getBoundingClientRect(),h=home.getBoundingClientRect(),foot=h.bottom-120;
   if(r.bottom>foot)home.scrollTop+=r.bottom-foot;else if(r.top<h.top+60)home.scrollTop-=h.top+60-r.top}
- else{holdGather=true;if(i!==index)open(i);holdGather=false}
+ // out of its tile a puzzle always starts from its beginning: nothing of a game left half way, or won, is kept (Marcos,
+ // 18 Dec: "if user completes a puzzle and goes to main it stays red, it should go back to the beginning. Don't save mid
+ // states")
+ else{holdGather=true;open(i);holdGather=false}
+ // a won board takes its red home with it, fading as it flies, so it lands as the tile it is (style.css, .flood.leave)
+ if(toHome){$('flood').classList.add('leave');if($('bar').classList.contains('open'))hideResult()}
  busy=true;tile.classList.add('hold');
  shell.style.transition='none';mini.style.transition='none';
  const A=shell.getBoundingClientRect(),B=mini.getBoundingClientRect(),sc=Math.min(B.width/A.width,B.height/A.height);
@@ -597,15 +614,18 @@ function fly(toHome,i){
  let t0=null;
  const clock=now=>window.__rqFlyT??(t0===null?0:Math.max(0,(now-t0)/1000));   // __rqFlyT: a test's clock
  window.__rqTip=tips?now=>at(clock(now)).tip:null;
- put(0);rs.classList.add('flying');
+ // the bar and the header's keys swap from one screen's to the other's by a fade, half way, never at once (Marcos, 18
+ // Dec: "When coming back and forth the menu the ui flickers into the other one. Looks bad. Fade it")
+ put(0);rs.classList.add('flying','swap',toHome?'pre-home':'pre-play');
+ const swapAt=setTimeout(()=>{view=toHome?'home':'play';tally();rs.classList.remove('swap')},Math.round(T*.42));
  requestAnimationFrame(()=>requestAnimationFrame(now0=>{
-  t0=now0;rs.classList.add(toHome?'to-home':'to-play');
+  t0=now0;rs.classList.add(toHome?'to-home':'to-play');rs.classList.remove('pre-home','pre-play');
   top.style.transition='';top.style.translate=toHome?`0 ${-home.scrollTop}px`:'';
   if(!toHome)gather(FLY*.5);
   const step=now=>{const t=clock(now);put(t);if(t*1000<T||window.__rqFlyT!=null)requestAnimationFrame(step);else done()};
   requestAnimationFrame(step);
   const done=()=>{
-   window.__rqTip=null;
+   window.__rqTip=null;clearTimeout(swapAt);rs.classList.remove('swap');
    (toHome?play:home).hidden=true;rs.classList.remove('flying','to-home','to-play');tile.classList.remove('hold');
    for(const e of [shell,mini]){e.style.transition='';e.style.translate='';e.style.scale='';e.style.opacity=''}shell.style.removeProperty('--tip');
    view=toHome?'home':'play';if(toHome)busy=false;tally();

@@ -78,8 +78,19 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .crown-hint.flooded .crown-edge{opacity:0}
 /* once the tray's renders are in, the lower canvas draws the tray itself, relit by the tilt, and takes its drop */
 .relit .tray{visibility:hidden}
-.relit .gl-under{filter:drop-shadow(0 14px 22px color-mix(in srgb,var(--drop) 45%,transparent));transition:filter .6s ease}
-.relit .won .gl-under,.won.relit .gl-under,.relit.won .gl-under{filter:drop-shadow(0 14px 22px color-mix(in srgb,var(--drop) 45%,transparent)) drop-shadow(0 0 22px color-mix(in srgb,var(--gold) 55%,transparent))}
+/* its drop is a layer of its own under it, the tray's shape blurred once, never a filter on the canvas: a filter there is
+   worked out again every frame the scene draws, the whole canvas wide (Marcos, 18 Dec: "Some animations are
+   stuttering"). Two layers, the shadow and the win's gold, each the tray picture's shape (game.js open sets --tray-l and
+   --tray-d), blurred as the old drop-shadow was (22 px is a deviation of 11); the blur on the outer, the shape on the
+   inner, so the blur spreads past the shape */
+.tray-drop{position:absolute;inset:0;z-index:0;pointer-events:none;display:none;filter:blur(11px)}
+.relit .tray-drop{display:block}
+.tray-drop i{position:absolute;inset:0;translate:0 14px;background:color-mix(in srgb,var(--drop) 45%,transparent);
+ -webkit-mask:var(--tray-l) 0 0/100% 100% no-repeat;mask:var(--tray-l) 0 0/100% 100% no-repeat}
+@media(prefers-color-scheme:dark){.tray-drop i{-webkit-mask-image:var(--tray-d);mask-image:var(--tray-d)}}
+.tray-drop i.g{translate:none;background:color-mix(in srgb,var(--gold) 55%,transparent);opacity:0;transition:opacity .6s ease}
+.won .tray-drop i.g{opacity:1}
+.rs.flying .tray-drop{opacity:clamp(0,1 - 4*var(--tip,0),1)}
 .gl-over{z-index:7}
 .board{z-index:1}
 .three .figure img,.three .lifted img,.three .shade,.three .lifted .spot{visibility:hidden}
@@ -170,6 +181,9 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 @property --spin{syntax:'<number>';inherits:false;initial-value:0}
 @property --blur{syntax:'<number>';inherits:false;initial-value:0}
 @property --glow{syntax:'<number>';inherits:false;initial-value:0}
+@property --won{syntax:'<number>';inherits:false;initial-value:1}
+/* going home from a win the red and its light leave with the board as it flies (scene3d reads --won) */
+.flood.leave{--won:0;transition:--won .45s ease}
 .cell.promoting .figure{z-index:7;animation:promote 1.3s linear both}
 .cell.promoting .shade{animation:promote-shade 1.3s ease both}
 .cell.promoting.landing-piece .figure,.cell.promoting.landing-piece .shade{animation-play-state:paused}
@@ -208,7 +222,7 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .flooded .goal .coord{opacity:0}
 @keyframes glow{0%{--glow:0}30%{--glow:1.5}100%{--glow:1}}
 .flood i{position:relative;background:var(--crown-stain);mix-blend-mode:var(--crown-blend);opacity:0;
- transform:perspective(240px) rotateX(75deg) scale(.35);animation:flood .46s var(--fd) cubic-bezier(.3,1.5,.5,1) both}
+ transform:perspective(240px) rotateX(75deg) scale(.35);animation:flood .55s var(--fd) cubic-bezier(.3,1.5,.5,1) both}
 @keyframes flood{to{opacity:1;transform:perspective(240px) rotateX(0) scale(1)}}
 .flood i.g{background:radial-gradient(closest-side,#fff6ec 0,#ffd6c2 45%,#ff9c8000 100%);mix-blend-mode:screen;
  transform:none;animation:lit .7s ease-out both}
@@ -397,6 +411,13 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .rs.flying #play>:not(.stage){transition:opacity .25s;opacity:0}
 .rs.to-play #play>:not(.stage){opacity:1;transition:opacity .3s .25s}
 .rs.flying #home{pointer-events:none}
+/* the chrome changing screens: out, its words and keys swapped half way, back in (game.js fly) */
+.tally,#count,#eva,#undo,#slide,#next{transition:filter .16s ease}
+.rs.swap :is(.tally,#count,#eva,#undo,#slide,#next){filter:opacity(0)}
+/* the two frames before a flight starts: going home the box is shown already, its tiles and title not yet */
+.rs.pre-home #home .tile:not(.hold),.rs.pre-home #home .label{opacity:0}
+.rs.to-home #home .label{animation:label-in .35s .12s both}
+@keyframes label-in{from{opacity:0}}
 .rs.to-home #home .tile:not(.hold){animation:tile-in .42s both}
 .rs.to-play #home .tile:not(.hold),.rs.to-play #home .label{transition:opacity .25s;opacity:0}
 @keyframes tile-in{from{opacity:0;scale:.94}}
