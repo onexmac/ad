@@ -20,8 +20,21 @@ None yet. Found in the code review of 0.1.0 (0.1.1), so the next change doesn't 
 
 - **0.1.8** Key moments: a signature on a later event must cover the earlier ones, so a routine event's proof carries the events up to the key moment that signed for it.
 - **0.2.5** A proof is only as good as the weakest thing it takes on trust: a vouching key moment carries its own place in a sealed block, and a device's signature carries the door's enrolment of its key, sealed before it.
+- **0.3.0** Borrow a look, not its ornaments: Hunny's drop cap opens a book's chapter, so it stays in Hunny (Marcos: "Without the signature capital letter").
 
 Open: none.
+
+## 0.3.0 · 2026-12-18 10:10
+
+**Claude:** Babychain moved out of the server room and into the library. Same engine, paper pages, and a chair by the window.
+
+Asked by Marcos, 18 Dec: "Without the signature capital letter (how do you call it?). Have the ui of Babychain feel like a mix between cal35 and hunny app"; then: "there is room to breathe"
+
+- From Cal35: the dark frame and its panels on a 6 px gutter, the mono labels, Chakra Petch for every number. The Numbers panel reads as Cal35's measurements, the figure big and its unit under it.
+- From Hunny: the paper and its warm ink, Bodoni Moda for the titles (at a low optical size, so its thin strokes hold), Newsreader for the words at 17 px on a reading measure, the line under Sr. Cubo in italic.
+- Room to breathe: panels padded 22 px instead of 16, and more air above Sr. Cubo, around each figure, between paragraphs and between rows.
+- No drop cap. Don't: bring Hunny's chapter opening to a page that isn't a chapter.
+- Kept: signal green for what's sealed, red for what breaks, Sr. Cubo and his two green blocks, the figures' technical drawing.
 
 ## 0.2.5 · 2026-12-18 09:55
 
