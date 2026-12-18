@@ -27,7 +27,7 @@ Shipped in the same push as 0.1.1.
 
 - "Start over" (or leaving the page) while the last device key was being enrolled let the old run start its clock anyway: it kept appending with the old devices into the new strip, and on a page that had gone it ran on until 420 events. The run now checks it is still the current one before it starts.
 - The changelog sheet read "Marcos, 25 Nov 21:50: …" wrong. The time's colon cut the date short, so his words dropped out of any entry with a time in it. It reads the date up to the colon before the quote now, and the Spanish marks ("Lo pidió Marcos", "Bicho arreglado") too.
-- The numbers, measured again on 5,000 events, old code against new: 4.5k to 5.6k appends a second and 1.1 to 1.25 s to verify, depending on the machine's load; 86 to 101 bytes an event, depending on how much the bodies hold. The panel and the README show the ranges.
+- The numbers, measured again on 5,000 events, old code against new: 4.5k to 5.6k appends a second and 1.1 to 1.25 s to verify, depending on the machine's load; 86 to 101 bytes an event, depending on how much the bodies hold. The panel and the README show the ranges. ([#546](https://github.com/onexmac/nerv/pull/546))
 
 ## 0.1.1 · 2026-12-17 22:45
 
@@ -42,7 +42,7 @@ Shipped in the same push as 0.1.2.
 - **verify() while sealing.** verify() awaits each signature check, and a block that sealed in the meantime was checked with no events, so a healthy chain read BROKEN. In the demo that could happen on "Edit a row"; in production, sealing every 100 ms, on almost every verify. It now replays a snapshot taken when it starts.
 - **Decoding.** A body with a key named `__proto__` (JSON.parse makes one) lost that key when a packed copy was read back, so an untouched chain looked tampered. Map keys are now defined rather than assigned, and maps whose keys are out of order or repeated are refused, as SPEC §1.3 requires.
 - **The key cache.** Imported public keys were cached by their 8-byte id, and two keys sharing an id (about 2³² tries to find) would have been checked against each other. The cache now uses the whole key.
-- Tests: 19, all passing; the 4 new ones fail on 0.1.0's code.
+- Tests: 19, all passing; the 4 new ones fail on 0.1.0's code. ([#546](https://github.com/onexmac/nerv/pull/546))
 
 ## 0.1.0 · 2026-12-17 22:27
 
